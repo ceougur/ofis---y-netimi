@@ -22,6 +22,7 @@ Devirsiz dosyada değişen sayı / ileti YOK (100 bin veride altı okuma eski = 
 - `server/lib/devir/plan.mjs` — (c) K'de açık satıştan iade ayrı kalem (`returnDocOf` ile tek anlamlı eşlenen); şüpheli satırına `vade` = asıl gün (birden çok kalemde EN ESKİ).
 - `server/routes/report-center.mjs` — devirli açık kalem kolunda `returns: true` (öneri yaması AYNEN).
 - Testler: yeni `test/birlesik-d-kdv-olgu-252`, `-eiv-pos-bag-252`, `-ktaiade-252`, `-ktb-supheli-252`, `-pos-iptal-252`; BEKLENTİ BİLEREK DEĞİŞTİ: `test/devir-ktaiade-c-iade-kalemi` (satıştan iade kalemi artık var), `test/devir-ktb-tur11-kabul` (şüpheli satır vadesi `2026-09-01`, 'ayrık tutma' kaldırıldı).
+- `test/bank-post-izinli.json` — K6 statik izin listesine `posTraceBondsCut` satırı (tür 'ayri-baglanti', keepPosTrace ile aynı gerekçe düzeni). Komşu p00 iki TZ'de 163 / 164 yakaladı (§15); düzeltmeden sonra iki TZ 6 / 6.
 - Yazılmadı: integrity.mjs, bank/**, pos.mjs, invoices.mjs, hof-devir.js, receivable-aging.mjs (okuyucu zaten `due_date`'i kullanıyor), göç YOK.
 
 ## 3. TARAMA (git grep — değişen işlevlerin çağıranları)
@@ -86,13 +87,14 @@ Sonuç: devirli = devirsiz kilitli (ikisi de reddeder, durum aynı) → kod YOK,
 - s188 = İş 1 (KDV olgusu) — kapandı (§4).
 - s174a (DENE + SINIFLA; `birlesik-d-6`): K'den sonra (03.01.2027) devirden önce kilitsiz yazılmış iade. 10.01 / 20.01 / 15.03 / 15.04.2027 × iki seçenek × iki TZ × taban / sen: bakiye 45.000, Gecikmiş borç 15.000 (15.04'te 45.000, taksit 30.000), kart Kalan 30.000, açık kalem (F2 15.000), Yaşlandırma, Mutabakat devirli = devirsiz. Fark yalnız açılışın DAĞILIMI: Cari Ekstre (devirsiz "Dönem başı bakiye 80.000" ↔ devirli Borç Toplamı 60.000 / Alacak Toplamı 30.000 / F2 20.000 / F1 30.000; genel toplam aynı) ve 120'de Ocak açılış fişi (80.000; kapanış 45.000 aynı) → para / gecikmiş / kart etkisi YOK → SONRAKİ SÜRÜME (2.5.3), kod yok. Sürücü s174a sende iki TZ `# tests 74 / fail 16`, P satırları tabanla AYNI (kâhinin K resmi ↔ programın K resmi; kâhin bakımına girdi).
 
-## 11. KÂHİN (taban ↔ sen; kâhin DEĞİŞMEZ) — ⏳ İST ve defter sürüyor
+## 11. KÂHİN (taban ↔ sen; kâhin DEĞİŞMEZ; `birlesik-d-7`, sen = sunucu kodu f6089d2ed'den beri aynı)
 | Kâhin · TZ | Taban | Sen | Fark |
 |---|---|---|---|
 | cari · UTC | 136 senaryo, 30.721 denetim, 0 fark, 7 bilinen, 622 yapım aşaması, 0 yakalanmayan mutasyon, çıkış 0 | AYNI (günlük satır satır aynı; yalnız ham çıktı yolu farklı) | 0 |
-| cari · İstanbul | ⏳ | ⏳ | ⏳ |
-| defter · UTC | ⏳ | ⏳ | ⏳ |
-| defter · İstanbul | ⏳ | ⏳ | ⏳ |
+| cari · İstanbul | aynı sayılar, çıkış 0 | AYNI (`diff`: yalnız ham çıktı yolu satırı) | 0 |
+| defter · UTC | 187 denetim, 0 fark, 0 atlanan / reddedilen olay, 0 yakalanmayan mutasyon, çıkış 0 | AYNI (yalnız ham çıktı yolu) | 0 |
+| defter · İstanbul | aynı sayılar, çıkış 0 | AYNI (yalnız ham çıktı yolu) | 0 |
+Yapım aşaması (622) paket dağılımı ve tek tek sonuçları taban = sen (günlükler satır satır aynı) — bu turun değişiklikleri kâhinin hiçbir denetimini değiştirmedi; KTB / KTA-IADE / (e)-iv / KDV olgusu kâhin senaryolarında yok (kâhin bakımına girdi §23).
 
 ## 12. MUTANT TABLOSU (ayrı kopya `/root/destek-ortam/birlesik-d/mut`, DİSKTE; iki TZ; `birlesik-d-9`)
 | Mutant | Değişiklik | UTC | İST | Yakalayan test (kırmızı nedeni) |
