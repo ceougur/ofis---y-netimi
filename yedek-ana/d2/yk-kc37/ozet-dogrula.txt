@@ -2,3 +2,5 @@
 04:45:50 DENEME2 = f7e917614; liste sha256 f5716956dc46f572; kos.mjs sha256 53cf7777226bb1d0
 04:45:52 BAŞLA yk-kc37-d2-tarayicilar (TZ=UTC) yük 1.80 2.68 2.36
 04:45:55 BİTTİ yk-kc37-d2-tarayicilar çıkış 0
+04:45:57 BAŞLA yk-kc37-d2-kahin-cari-UTC (TZ=UTC) yük 1.73 2.66 2.35
+04:57:11 BİTTİ yk-kc37-d2-kahin-cari-UTC çıkış 0
