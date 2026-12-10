@@ -2,7 +2,7 @@
 
 Taban: `t252-s7-d` (c319431b4). Yedek dalı: `claude/ajan-252-birlesik-d`. Görev metni: `docs/devir/2.5.2-DEVAM/birlesik-d-istem.txt`.
 
-SÜREN KOŞU: İş 4 KTB ölçümü İST + İş 5 iptal DENE İST (arka plan). Bitenler: İş 0, İş 1 (09cfa263a), İş 2 (21569996d), İş 3 (a)(c) (dee4d8380), İş 4 (bu commit; kanıt birlesik-d-4). İş 5 kalıcı testi UTC 5/5 (commit bekliyor).
+SÜREN KOŞU: İş 6 (s174a DENE) hazırlanıyor. Bitenler: İş 0, İş 1 (09cfa263a), İş 2 (21569996d), İş 3 (a)(c) (dee4d8380), İş 4 (f6089d2ed; İST ölçümü birlesik-d-4), İş 5 (bu commit; DENE iki dünya iki TZ: iptal izni / ret ve sayılar devirli = devirsiz, yalnız ileti kodu farklı → 2.5.3; kalıcı test yeni + taban iki TZ 5/5).
 
 ## İş sırası
 0 tabanda yeniden üretim → 1 KDV olgusu (S-DKD2-2 = A, YAYIN KAPISI) → 2 (e)-iv → 3 KTA-IADE (a)(c)(b) → 4 KTB (a) Şüpheli satırının yaşı → 5 kısmen taşınmış POS satışının iptali (DENE) → 6 GİRDİ (D: s188 = İş 1; s174a DENE + SINIFLA) → 7–10 doğrulama.
