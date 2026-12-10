@@ -5,5 +5,10 @@ SÜREN KOŞU: yok (10.12.2026).
 ## Durum
 - Adım 0 tasarım notu: 387be0e7b (docs/devir/2.5.2-DEVAM/ktapos-tasarim.md); taban yeniden üretimi: b37552c90 (docs/kanit/2026-12-10/ktapos-taban-yeniden-uretim/).
 - Madde 1 (fatura peşini) + 2 (kısmi aktarım): 46a92bdd5 — test/devir-ktapos.test.mjs ilk describe (13/13 iki TZ); tabanda kuru koşu 409 'on-denetim' (13 iptal).
-- Madde 5 (dürüst iletiler): bu commit — 'devri bekletin' kalktı; valörü K ve öncesinde olan tahsilatta "bankaya geçişini işleyin" (işlenince durdurmanın kalktığı sınamayla
-  kanıtlı), sonrasında "beklemek bu nedeni gidermez"; ekrandan giderilemeyen türde destek cümlesi nedeniyle.
+- Madde 5 (dürüst iletiler): b3a7fbee8 — 'devri bekletin' kalktı; valörü K ve öncesinde olan tahsilatta "bankaya geçişini işleyin" (işlenince durdurmanın kalktığı sınamayla
+  kanıtlı), sonrasında "beklemek bu nedeni gidermez"; ekrandan giderilemeyen türde destek cümlesi nedeniyle. Kanıt 678489785 (iki TZ 54/54; tabanda 5/6 beklenen nedenle kırmızı).
+- Madde 6 (Devir Raporu 'Bekleyen POS' bölümü): 32d566556 — sunucu satırları (istemci değişmedi); yeni ekran senaryosu senaryo-ktapos-devir-252 18/18 (ekran görüntüleri
+  not defterinde, kanıt commit'inde depoya); madde 5 kodunda bölüm boş → kırmızı (iki TZ).
+- Madde 7 (POS iadesi ölçümü): a48c1e61e — dört iade devirli = devirsiz; kısmi kaydın iade tavanı AYRIŞIYOR (devirsiz 1.200'e göre kabul, devirli 400'e göre ret) → S-KTAPOS-1.
+- Madde 3 (kayıt tahsilatı) + 4 (stok satışı): KODLANMADI → 'SONRAKİ DEVİR TURUNA' + BAŞ MİMAR KARARI GEREKİYOR (stok izi ya Mutabakat'ın "miktar > 0" kuralına ya da
+  Devri Yenile'nin devir_run silmesine (renew.mjs — yazılmaz) çarpıyor; ayrıntı son raporda). İletileri dürüst (madde 5).
