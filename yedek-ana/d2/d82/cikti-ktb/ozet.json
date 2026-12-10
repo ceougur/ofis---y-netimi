@@ -1,0 +1,38 @@
+{
+ "kip": "2.5.0",
+ "ozet": [
+  {
+   "ad": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi",
+   "toplam": 34,
+   "fark": 0,
+   "bulgu": 0,
+   "bilinen": 0
+  }
+ ],
+ "oncekiKural": "2.4.9",
+ "degisen": [
+  {
+   "senaryo": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi",
+   "adet": 9
+  }
+ ],
+ "farkSinifi": {
+  "ic": 0,
+  "ks9": 0,
+  "dis": 0
+ },
+ "genelToplam": 34,
+ "genelFark": 0,
+ "okumaHatasi": 0,
+ "kacan": 0,
+ "bilinen": 0,
+ "bilinenKayitlar": [],
+ "bilinenListesiHatalari": [],
+ "atlanan": [],
+ "gecersizDenetim": [],
+ "goIsareti": [],
+ "yapimAsamasi": 0,
+ "yapimAsamasiDenetim": 0,
+ "yapimAsamasiKayitlar": [],
+ "yapimAsamasiListesiHatalari": []
+}

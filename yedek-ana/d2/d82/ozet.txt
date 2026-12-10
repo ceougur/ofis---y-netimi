@@ -1,0 +1,7 @@
+15:22:30 taban (be4da99a3) çıkış 0 · d82-c5c-fazla-odeme-taksitli-fatura-iadesi: 34/34 tuttu · SIP açık program 30000
+15:22:36 ktb (6298aec5d) çıkış 0 · d82-c5c-fazla-odeme-taksitli-fatura-iadesi: 34/34 tuttu · SIP açık program 30000
+15:22:42 kta2 (5edca61e0) çıkış 1 · d82-c5c-fazla-odeme-taksitli-fatura-iadesi: 31/34 tuttu · SIP açık program 0
+15:22:48 ktapos (a2564b477) çıkış 1 · d82-c5c-fazla-odeme-taksitli-fatura-iadesi: 31/34 tuttu · SIP açık program 0
+15:22:54 s7a (a81f6f6e9) çıkış 1 · d82-c5c-fazla-odeme-taksitli-fatura-iadesi: 31/34 tuttu · SIP açık program 0
+15:23:01 s7b (62d6f6da1) çıkış 1 · d82-c5c-fazla-odeme-taksitli-fatura-iadesi: 31/34 tuttu · SIP açık program 0
+15:23:08 s7c (3ce43bafa) çıkış 1 · d82-c5c-fazla-odeme-taksitli-fatura-iadesi: 31/34 tuttu · SIP açık program 0
