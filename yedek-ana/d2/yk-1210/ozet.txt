@@ -6,3 +6,5 @@
 03:03:07 KOPYA mobil-eski = a3a5f814b
 03:03:09 BAŞLA yk-ktah-yeni-UTC (TZ=UTC) yük 3.42 3.25 3.09
 03:03:22 BİTTİ yk-ktah-yeni-UTC çıkış 0
+03:03:24 BAŞLA yk-ktah-eski-UTC (TZ=UTC) yük 4.53 3.50 3.18
+03:03:35 BİTTİ yk-ktah-eski-UTC çıkış 1
