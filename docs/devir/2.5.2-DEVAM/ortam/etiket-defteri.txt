@@ -26,3 +26,4 @@ t252-d2-birlesim c5579a16e
 t252-ktb-taban a95d08a5f
 t252-kta2-taban 2b5262568
 t252-kc38-taban be4da99a3
+t252-ktapos2-taban a2564b477
