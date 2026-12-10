@@ -1,0 +1,14 @@
+SÜRDÜRME EKİ — sur8 (muhasebe sürücü bakımı 8) — 10.12.2026, kapsayıcı 17:00 UTC'de yeniden başladıktan sonra
+Kullanıcı 10.12.2026 ~16:58 UTC, AYNEN: "önerini uygula" (S-KESIK-1 = A; iş listesi C / D BM-SORU-27).
+
+Görev metnin (sur8-istem.txt) AYNEN geçerli. Bu ek yalnız NEREDEN sürdüreceğini söyler; görev metniyle çakışırsa yalnız aşağıdaki 2–4. maddeler geçer.
+
+1. NE OLDU: önceki sur8 ajanı 16:40 UTC'de başladı, 16:48 UTC'de kullanıcının kesmesiyle durdu (~10 dk çalıştı); 17:00 UTC'de kapsayıcı da yeniden başladı (disk yerinde). Sen temiz bağlamlı YENİ ajansın (ders 46).
+
+2. YEDEK DALIN VAR — oradan sürdür: claude/ajan-252-sur8, ucu 171fdf1d2 (taban c319431b4 = t252-s7-d). İçinde docs/devir/2.5.2-DEVAM/sur8-rapor.md (rapor taslağı, 54 satır): 'SÜREN KOŞU: sur8-taban-UTC' satırı, Hazırlık (ağaç t252-s7-d) ve 0. adımın EŞLEME TABLOSU EKİ (bakım 15–18 ↔ program; koddan önce). Kendi çalışma ağacında: `git fetch origin claude/ajan-252-sur8` → `git checkout -B ajan-252-sur8 FETCH_HEAD` (yerel dal adı serbest); gönderme görev metnindeki gibi `git push origin HEAD:refs/heads/claude/ajan-252-sur8` (ileri sarar; zorlama YOK). Taslağı ve eşleme tablosunu OKU, kendi okumanla doğrula (eksik / yanlış satırı düzelt; 'eşleme koddan önce' kuralı aynen), sürdür.
+
+3. TABAN KOŞUSU (UTC) BİTMİŞTİ — YENİDEN KOŞMA: konsol /root/destek-ortam/sur8/taban-UTC.konsol.txt, son satırı '[kanit] sur8-taban-UTC: BAŞARISIZ (çıkış 1; 348 başarısız, 0 iptal) · çıkış 1 · 11678/12273 geçti, 348 başarısız, 0 iptal, 247 atlanan · commit c319431 +1 izlenmeyen'; çıktı /root/destek-ortam/sur8/cikti/taban-UTC (öteki taban koşuları başlamamıştı — cikti/ altında yalnız taban-UTC var). Önce tam olduğunu doğrula (kanıt satırı, 0 iptal, hangi ağaçta ve hangi komutla koşulduğu — taslaktaki 'SÜREN KOŞU' satırı ve konsol; '+1 izlenmeyen'in ne olduğunu yaz); tamsa taslaktaki 'SÜREN KOŞU' satırını sonuçla değiştir (commit + yedek dalı) ve görev metnindeki sıradaki adıma geç. Eksik / bozuk görürsen yalnız onu yeniden koş ve nedenini yaz. taban-UTC.pid'deki süreç (19932) yaşamıyor.
+
+4. NOT DEFTERİN /root/destek-ortam/sur8 önceki ajandan kalanları taşır (cikti/, kanit/, tmp/, istem-sarili.txt, oku, sar.py, taban-UTC.*): okuyup kullanabilirsin; uymayanı yalnız TAM yolla sil.
+
+5. ANA OTURUMUN SÜREN / SIRADAKİ KOŞULARI (yük kuralı; senin ağır koşun görev metnindeki kilit / yük kuralıyla başlar): tam test 1. kısmın kalan iki parçası yeniden koşuluyor (kopma yarım bıraktı), sonra 100 binlik hız ölçümü (dört koşu, ÖZEL kilit — o sırada ağır koşun bekler), tam test 2. kısım, komşu (İstanbul), d3. 7. adımın dar kontrolü (dk-s7) seninle aynı anda yeni ajanla yeniden başlıyor — ayrı ajan; onun not defterine / dalına dokunma.
