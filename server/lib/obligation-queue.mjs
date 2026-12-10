@@ -126,15 +126,19 @@ export function bondLockOf(input = {}) {
  * küçültür)"): iadenin asıl faturaya mahsubundaki (sıra 4) S-KLDK-2 = A kilit dalı YALNIZ kilit VARKEN yazılmış iadeye uygulanır. Önceden her iade kilide tabiydi ve dal yalnız GÜNCEL kilide
  * bakıyordu: kilitsizken yazılmış iade, kilit SONRADAN konunca kilit kuralına giriyordu (d81: SKF2 açık 0 / kart ödenen 0; 2.5.1'de ve kilitsiz eşinde SKF2 300 açık, kart 600 / 300 / 300).
  * YAZIM ANI ÖLÇÜSÜ TEK (kart tarafıyla — routes/invoices.mjs lockAwareOf / underLock — AYNI): satış iadesinde KİLİT TUR 4b-4'ün yazdığı işaret (payment_json.lockAwareReturn; girdi
- * `lockMark` 1 / 0 — lib/obligation-input.mjs); işaret yoksa (alış iadesi; 2.5.1'in yazdığı iade) kilit geçmişinden (girdinin `lockAt` okuyucusu — lockAtOf) iadenin yazıldığı andaki kilit:
+ * `lockMark` 1 / 0 — lib/obligation-input.mjs); işaret yoksa (yalnız alış iadesi — işaretsiz satış iadesi aşağıda S-KTA2-1 = B) kilit geçmişinden (girdinin `lockAt` okuyucusu — lockAtOf) iadenin yazıldığı andaki kilit:
  * o gün dolu ve asıl fatura ≤ o gün → kilitli yazılmış. İşaretli / kilitli yazılmış iadede kural bugünkü gibi (bağın tarihi + GÜNCEL kilit zinciri — bondLockOf; kilit kalkınca düşer).
- * 2.5.1'in kilitliyken yazdığı işaretsiz iade bugünkü gibi kural içinde kalır (iki okuma ayrışıyor — 2.5.1'de dal yoktu; rapor 'KULLANICIYA SORULMALI'); kilitsizken yazdığı iadede iki okuma
- * aynı (kural yok).
+ * 2.5.2 BİRLEŞİK DÜZELTME TURU K — S-KTA2-1 = B (KULLANICI 10.12.2026 10:21 UTC, AYNEN: "önerini uygula"; BM-SORU-23 — "2.5.1'in (ve öncesinin) yazdığı, yazım anı işareti OLMAYAN
+ * satış iadesi 2.5.1'deki gibi kalır — güncellemede açık fatura / Gecikmiş Borç / kart kalanı DEĞİŞMEZ … kilit kuralı (S-KLDK-2 = A) yalnız 2.5.2'nin yazdığı (işaretli) iadeye"):
+ * işaretsiz SATIŞ iadesi kilit geçmişinden 'kilit varken yazıldı' diye OKUNMAZ — kural dışı (2.5.1'de bu dal yoktu). 2.5.2 her satış iadesine işareti yazdığı için (routes/invoices.mjs
+ * retarget) işaretsiz satış iadesi yalnız 2.5.1 ve öncesinin kaydıdır (ya da onun Düzenle'si — işaret taşınmaz). Alış iadesi bu karara GİRMEZ (yazım anı işareti yok — BM-KTA2-R (8)):
+ * işaretsiz alış iadesi kilit geçmişinden okunmaya devam eder (BİLİNEN SINIR).
  */
 export function returnBondGate(note, at, lockAt) {
   const mark = note?.lockMark;
   if (mark === 1 || mark === true) return {};
   if (mark === 0 || mark === false) return { lockable: false };
+  if (note?.kind === "sale_return") return { lockable: false };
   return { writeLock: String((typeof lockAt === "function" ? lockAt(String(note?.issuedAt || at || "")) : "") || "") };
 }
 const returnWrittenLocked = (link, target) => link.writeLock === undefined || Boolean(link.writeLock && target.date <= link.writeLock);
