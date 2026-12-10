@@ -13,3 +13,9 @@ devir-d4c4-sifirla-kilit, devir-d4a13-sifirla-kapsam, c7b-sifirla-kdv-mahsup-250
 | ktb-taban0-utc | UTC | GEÇTİ 44/44 |
 | ktb-taban0-ist | Europe/Istanbul | GEÇTİ 44/44 |
 Kanıt: docs/kanit/2026-12-10/ktb-taban0-*.
+
+## (a) 'SIRAYLA MAHSUP ET' — kod bitti (3790a0b00, 3b88ba0de); kanıt adımları (eski kod kırmızısı ayrı kopyada, mutant, hız, kâhin, komşu) sonra
+- Sunucu: GET/POST /api/workspace/tax/vat-offset/sequential; GET vat-offset yanıtına `sirayla` { gorunur, yil, aylar, pasifNeden }. Tek ay mahsubu `writeOffset`'e alındı (tek ay ucu ve düğme AYNI işlev).
+- Onay planı yazımsız: `preview(month, ctx)` — önceki ayların fişi defterin satırlarıyla (vatOffsetLines) bellekte eklenir; plan = yazılan (test).
+- Ön denetim: eski 'ne yapmalı' cümlesi AYNEN + düğme adımı (yalnız düğmenin yılı = devredilen yıl).
+- İstemci: hof-tax.js düğme + onay + sonuç pencereleri; e2e senaryo-ktb-sirayla-mahsup-252 (UTC 19/19).
