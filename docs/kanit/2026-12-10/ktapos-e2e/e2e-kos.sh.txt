@@ -1,0 +1,14 @@
+#!/bin/bash
+# KTA-POS e2e koşusu: "<senaryo adları>" (test/e2e/<ad>.mjs) bir kod kökünde, bir TZ'de; her biri ayrı süre sınırıyla, yük kilidinin paylaşılan tarafında.
+# Çağrı: bash e2e-kos.sh <kod kökü> <TZ> <etiket> "<ad …>"
+K=$1; TZV=$2; ET=$3
+O=/root/destek-ortam/ktapos/e2e
+mkdir -p "$O" /root/destek-ortam/ktapos-tmp || exit 1
+cd "$K" || exit 1
+for s in $4; do
+  n=$(echo "$TZV" | tr / -)
+  echo "$s $ET $TZV başladı $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg)"
+  D5_V251=/root/destek-ortam/ktapos-v251 ESKI=/root/destek-ortam/ktapos-eski CIKTI=/root/destek-ortam/ktapos/e2e/cikti-$s-$ET-$n EKRAN_DIR=/root/destek-ortam/ktapos/e2e/ekran-$s-$ET-$n TMPDIR=/root/destek-ortam/ktapos-tmp TZ=$TZV LANG=tr_TR.UTF-8 HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 YUK_KILIT_BEKLE=5400 timeout -k 5 7000 bash /root/destek-ortam/yuk-kilit.sh node test/e2e/$s.mjs > "$O/$s-$ET-$n.log" 2>&1
+  c=$?
+  echo "$s $ET $TZV çıkış $c $(date -u +%H:%M:%S) · $(grep -E '✓|✗|geçti|başarısız|GEÇTİ|BAŞARISIZ' "$O/$s-$ET-$n.log" | tail -2 | tr '\n' ' ' | cut -c1-200)"
+done
