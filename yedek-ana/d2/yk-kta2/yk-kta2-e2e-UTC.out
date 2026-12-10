@@ -1,0 +1,22 @@
+(node:18695) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ Ön Denetim temiz (durduran: yok)
+CUMLE {"tz":"UTC","yer":"devir-denetimi-tutmadi","metin":"Devri Durduran Nedenler 1 Devir Denetimi Tutmadı Ne OlduDevrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın hesap bakiyeleri devir yapılmamış hâliyle tutmadı, yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı ve yeni yılın Mutabakat Testi kırmızı çıktı. İlk 3 fark: Yeni yılda 100 Kasa (Nakit): beklenen borç yönünde 50.900,00 TL, bulunan borç yönünde 50.901,00 TL; Yeni yılda 519 Eşleştirilecek Açılış Bakiyeleri: beklenen alacak yönünde 50.000,00 TL, bulunan alacak yönünde 50.001,00 TL; Yeni yılda Mutabakat Testi'nin “İşlem Başlığı (kopya = satır)” maddesi 1 kayıtta tutmadı. Neden DuruyorDenetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır. Verileriniz değişmedi; hazırlanan kopyalar silindi. Ne YapmalıDevir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde. NereyeDevir Raporu Uyarılar 0Uyarı yok."}
+  ✓ başlık 'Devir Denetimi Tutmadı'
+  ✓ dört alanlı neden kartı
+  ✓ fark yeriyle ('Yeni yılda 100 Kasa')
+  ✓ kullanıcı cümlesi: canlı yeşil → program hatası, Devir Raporu'nu destek ekibine iletin
+  ✓ teknik ad / iç kod yok ()
+  ✓ canlı dosya değişmedi (devir satırı yok)
+  ✓ kanca boşken Denetle: 'Denetim Tamam'
+  ✓ devir tamam, program bir kez yeniden başladı (1)
+  ✓ Sıfırlanan Cari'nin yeni yılda satırı yok (bakiye 0 devretti)
+  [ekran] Sil düğmesi PASİF; neden: “Silinemez: Sıfırlanan Cari carisinin 2026 yılında kaydı var; o yılın kayıtları yıl sonu devriyle arşive taşındığı ve bakiyesi sıfır devrettiği için yeni yılda hareketi görünmüyor. Hareketi olan cari silinmez; devir yapılmamış olsaydı bu cari o yılın hareketleri yüzünden yine silinmezdi. Yapılacak: Kullanmayacaksanız Pasife Al ile pasife alın (geçmişi ve bakiyesi korunur, cari listede Pasif altında durur). Gidilecek yer: Cari. Verileriniz değişmedi.”
+CUMLE {"tz":"UTC","yer":"devirli-cari-sil-pasif","metin":"Silinemez: Sıfırlanan Cari carisinin 2026 yılında kaydı var; o yılın kayıtları yıl sonu devriyle arşive taşındığı ve bakiyesi sıfır devrettiği için yeni yılda hareketi görünmüyor. Hareketi olan cari silinmez; devir yapılmamış olsaydı bu cari o yılın hareketleri yüzünden yine silinmezdi. Yapılacak: Kullanmayacaksanız Pasife Al ile pasife alın (geçmişi ve bakiyesi korunur, cari listede Pasif altında durur). Gidilecek yer: Cari. Verileriniz değişmedi."}
+  ✓ Sil pasif, nedeni devrin cümlesiyle: “Silinemez: Sıfırlanan Cari carisinin 2026 yılında kaydı var; o yılın kayıtları yıl sonu devriyle arşive taşındığı ve bakiyesi sıfır devrettiği için yeni yılda hareketi görünmüyor. Hareketi olan cari s”
+  ✓ veri tabanı: Sıfırlanan Cari silinmedi
+  ✓ sayfa hatası yok ()
+
+senaryo-kta2-ileti-252: 13 denetim geçti, 0 başarısız
+
+[kanit] yk-kta2-e2e-UTC: GEÇTİ · çıkış 0 · 13/13 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit bfa7d08 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
