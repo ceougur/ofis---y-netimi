@@ -22,3 +22,5 @@
 11:44:13 BİTTİ yk-ktaiade-eski-Europe_Istanbul çıkış 1; # tests 19 # pass 5 # fail 14 # cancelled 0 # skipped 0 ; grup bellek 12879 / 13674 MB, failcnt 3779669
 11:44:16 BAŞLA yk-ktaiade-eski-degisen-Europe_Istanbul (TZ=Europe/Istanbul) yük 4.50 3.57 4.31; grup bellek 12877 / 13674 MB, failcnt 3779669
 11:44:20 BİTTİ yk-ktaiade-eski-degisen-Europe_Istanbul çıkış 1; # tests 17 # pass 16 # fail 1 # cancelled 0 # skipped 0 ; grup bellek 12880 / 13674 MB, failcnt 3779669
+11:44:22 BAŞLA yk-ktaiade-eski-e2e-Europe_Istanbul (TZ=Europe/Istanbul) yük 4.38 3.56 4.30; grup bellek 12884 / 13674 MB, failcnt 3779669
+11:44:40 BİTTİ yk-ktaiade-eski-e2e-Europe_Istanbul çıkış 1; ; grup bellek 12885 / 13674 MB, failcnt 3779669

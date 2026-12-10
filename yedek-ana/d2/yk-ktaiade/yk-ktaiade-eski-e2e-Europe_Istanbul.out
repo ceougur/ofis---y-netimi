@@ -1,0 +1,28 @@
+(node:23833) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23833) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ ön izleme bitti (done)
+  ✓ kuru koşu bitti (done)
+  ✓ program bir kez yeniden başladı (1)
+  ✓ devirden sonra geçen yılın faturası yeni yılda yok (arşivde)
+  ✓ ön koşul: cari bakiyesi 1.200 + 120 = 1.320 (1320)
+  ✗ grup başlığı '2026 (Devredilmiş Yıl)' ()
+  ✗ geçen yılın faturası: 
+  ✗ görünüm (ders 57): canlı {"family":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","weight":"650","height":55,"border":"1px"} ↔ devredilmiş null
+  ✗ Tab ile geçen yılın faturasına gelindi (INPUT)
+  ✗ kalem miktarı iade edilebilir 2 (1)
+  ✗ beklenmeyen: page.$eval: Failed to find element matching selector ".hof-invoices-modal .hof-inv-return-chosen"
+    at /root/destek-ortam/ana-yk/ktaiade-eski/test/e2e/senaryo-ktaiade-iade-devir-252.mjs:202:29
+
+senaryo-ktaiade-iade-devir-252: 5 denetim geçti, 6 başarısız
+
+[kanit] başarısız testler (6):
+  ✖ grup başlığı '2026 (Devredilmiş Yıl)' ()
+  ✖ geçen yılın faturası:
+  ✖ görünüm (ders 57): canlı {"family":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","weight":"650","height":55,"border":"1px"} ↔ devredilmiş null
+  ✖ Tab ile geçen yılın faturasına gelindi (INPUT)
+  ✖ kalem miktarı iade edilebilir 2 (1)
+  ✖ beklenmeyen: page.$eval: Failed to find element matching selector ".hof-invoices-modal .hof-inv-return-chosen"
+
+[kanit] yk-ktaiade-eski-e2e-Europe_Istanbul: BAŞARISIZ (çıkış 1; 6 başarısız, 0 iptal) · çıkış 1 · 5/11 geçti, 6 başarısız, 0 iptal, 0 atlanan · commit 2b52625 +1 değişmiş dosya +9 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
