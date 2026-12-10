@@ -20,3 +20,5 @@
 11:12:23 BİTTİ yk-ktapos-e2e-Europe_Istanbul çıkış 0; ; grup bellek 11867 / 13674 MB, failcnt 3779669
 11:12:25 BAŞLA yk-ktapos-eski-Europe_Istanbul (TZ=Europe/Istanbul) yük 7.95 6.73 6.21; grup bellek 11893 / 13674 MB, failcnt 3779669
 11:12:37 BİTTİ yk-ktapos-eski-Europe_Istanbul çıkış 1; # tests 39 # pass 1 # fail 6 # cancelled 32 # skipped 0 ; grup bellek 11448 / 13674 MB, failcnt 3779669
+11:12:39 BAŞLA yk-ktapos-eski-degisen-Europe_Istanbul (TZ=Europe/Istanbul) yük 7.59 6.71 6.22; grup bellek 11084 / 13674 MB, failcnt 3779669
+11:13:01 BİTTİ yk-ktapos-eski-degisen-Europe_Istanbul çıkış 1; # tests 30 # pass 29 # fail 1 # cancelled 0 # skipped 0 ; grup bellek 11345 / 13674 MB, failcnt 3779669
