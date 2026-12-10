@@ -1,0 +1,405 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Can Bağsız POS",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-09-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Cem Geri Alınan Kilit",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-09-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Ceren Kilitli Kalan",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-09-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-7ca16daf-d43d-4d12-aac4-acceb2cd8e70",
+     "qty": 1,
+     "unitPrice": "500,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-4726894c-0cef-446a-93d5-da92a98f829d",
+   "issueDate": "2026-09-20",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-7ca16daf-d43d-4d12-aac4-acceb2cd8e70",
+     "qty": 1,
+     "unitPrice": "500,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-f6c778dd-fc3a-4ac4-b8e9-8d076fdbb740",
+   "issueDate": "2026-09-20",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-7ca16daf-d43d-4d12-aac4-acceb2cd8e70",
+     "qty": 1,
+     "unitPrice": "500,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-bff57475-4a4f-4d3a-b4ff-7402afae21c9",
+   "issueDate": "2026-09-20",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/accounts",
+  "body": {
+   "bankName": "Ziraat Bankası",
+   "name": "Kâhin POS Bankası",
+   "kind": "demand",
+   "currency": "TRY",
+   "opening": {
+    "date": "2026-09-01",
+    "amount": "0,00",
+    "confirmed": true
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "PUT",
+  "url": "/api/workspace/bank/accounts/bacc-3091cf70-f18c-4266-8553-6bdb11d1d959",
+  "body": {
+   "usePos": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/pos",
+  "body": {
+   "name": "Kâhin POS",
+   "bankAccountId": "bacc-3091cf70-f18c-4266-8553-6bdb11d1d959",
+   "providerKind": "bank",
+   "tax": "bsmv_incl",
+   "valorRule": "calendar",
+   "valorDays": 1,
+   "installmentPayout": "monthly",
+   "refundCommission": "none",
+   "provisionDays": 0,
+   "validFrom": "2026-08-31",
+   "rates": [
+    {
+     "installments": 1,
+     "rate": "2",
+     "valorDays": 1
+    }
+   ]
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-bff57475-4a4f-4d3a-b4ff-7402afae21c9/entries",
+  "body": {
+   "kind": "in",
+   "amount": "500,00",
+   "date": "2026-10-01",
+   "method": "card",
+   "posId": "pos-c80553e1-cc7a-434b-b947-53aa65c5c239",
+   "installments": 1,
+   "cashForce": true,
+   "similarOk": true,
+   "note": "p3",
+   "invoiceId": "invoice-75e9730f-727f-4c6b-ba12-2a423480edd2"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-bff57475-4a4f-4d3a-b4ff-7402afae21c9",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-4726894c-0cef-446a-93d5-da92a98f829d/entries",
+  "body": {
+   "kind": "in",
+   "amount": "500,00",
+   "date": "2026-10-05",
+   "method": "card",
+   "posId": "pos-c80553e1-cc7a-434b-b947-53aa65c5c239",
+   "installments": 1,
+   "cashForce": true,
+   "similarOk": true,
+   "note": "p1"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-4726894c-0cef-446a-93d5-da92a98f829d",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-f6c778dd-fc3a-4ac4-b8e9-8d076fdbb740/entries",
+  "body": {
+   "kind": "in",
+   "amount": "500,00",
+   "date": "2026-10-05",
+   "method": "card",
+   "posId": "pos-c80553e1-cc7a-434b-b947-53aa65c5c239",
+   "installments": 1,
+   "cashForce": true,
+   "similarOk": true,
+   "note": "p2",
+   "invoiceId": "invoice-e1d4bf76-f9c5-4be4-ae8a-bfbce83bba5f"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-f6c778dd-fc3a-4ac4-b8e9-8d076fdbb740",
+  "status": 200
+ },
+ {
+  "method": "PUT",
+  "url": "/api/admin/period-lock",
+  "body": {
+   "lockedUntil": "2026-10-31",
+   "force": true
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/bank/pos/sales?row=account_entries%3Aaentry-a86efca3-3c2f-4a00-b384-83ebd5cda6d7",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/pos/sales/psale-47750717-b615-40ff-a001-d6b1530dc6be/refund",
+  "body": {
+   "amount": "100,00",
+   "date": "2026-11-05",
+   "note": "i1"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/bank/pos/sales?row=account_entries%3Aaentry-cc4c51f8-440c-499c-b123-d75061172eb6",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/pos/sales/psale-e71e6fa4-5381-47c4-8b5a-b94eae370fb2/refund",
+  "body": {
+   "amount": "100,00",
+   "date": "2026-11-05",
+   "note": "i2"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/bank/pos/sales?row=account_entries%3Aaentry-5c19cffb-17e0-4a5c-a43e-5f410d3f90ab",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/pos/sales/psale-e43a0f7c-91a3-400f-b6a4-0c60a4929435/refund",
+  "body": {
+   "amount": "100,00",
+   "date": "2026-11-05",
+   "note": "i3"
+  },
+  "status": 200
+ },
+ {
+  "method": "PUT",
+  "url": "/api/admin/period-lock",
+  "body": {
+   "lockedUntil": "2026-10-03",
+   "force": true
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-4726894c-0cef-446a-93d5-da92a98f829d",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-f6c778dd-fc3a-4ac4-b8e9-8d076fdbb740",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-bff57475-4a4f-4d3a-b4ff-7402afae21c9",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-b18f3c48-96c2-4f7e-b253-ec8441348a55",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-e1d4bf76-f9c5-4be4-ae8a-bfbce83bba5f",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-75e9730f-727f-4c6b-ba12-2a423480edd2",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-12-02",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-12-02&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-12-02&to=2027-01-01&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-12-02&to=2027-01-01&overdue=1&table=1",
+  "status": 200
+ }
+]

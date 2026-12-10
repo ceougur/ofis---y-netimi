@@ -1,0 +1,88 @@
+{
+ "toplam": 40,
+ "farklar": [
+  {
+   "anahtar": "k1:hareket:i3:beklenen",
+   "beklenen": "",
+   "program": "okunamadı",
+   "etiket": "BAŞ MİMAR",
+   "kural": "K6.2 hareketlerde Beklenen Ödeme Tarihi (boş = yok)",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:hareket:i3:kalan",
+   "beklenen": 10000,
+   "program": "okunamadı",
+   "etiket": "BAŞ MİMAR",
+   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:hareket:i3:vade",
+   "beklenen": "",
+   "program": "okunamadı",
+   "etiket": "BAŞ MİMAR",
+   "kural": "K6.2 hareketlerde Vade Tarihi (boş = yok)",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:hareket:i3:var",
+   "beklenen": true,
+   "program": "okunamadı",
+   "etiket": "BAŞ MİMAR",
+   "kural": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:projeksiyon:hareket:i3",
+   "beklenen": {
+    "amount": 10000,
+    "date": "2026-11-05",
+    "direction": "in"
+   },
+   "program": "okunamadı",
+   "etiket": "YAYGIN",
+   "kural": "KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil)",
+   "sinif": "İNCELE",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:i3",
+   "beklenen": {
+    "amount": 10000,
+    "cari": "C3",
+    "days": -27,
+    "direction": "in",
+    "dueDate": "2026-11-05",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Ceren Kilitli Kalan",
+    "state": "overdue"
+   },
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün · C16.1 S91 A: vadesiz kayıt kayıt gününde vadeli kalem (gün = kayıt günü)",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:vadeTakip:hareket:i3",
+   "beklenen": {
+    "amount": 10000,
+    "date": "2026-11-05",
+    "direction": "in"
+   },
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  }
+ ],
+ "bilinen": [],
+ "hatalar": [],
+ "yapimAsamasi": []
+}

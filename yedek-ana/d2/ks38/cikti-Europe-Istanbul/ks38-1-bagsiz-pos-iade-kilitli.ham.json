@@ -1,0 +1,205 @@
+{
+ "pos:kurulum": {
+  "banka": 200,
+  "ayar": 200,
+  "pos": 200
+ },
+ "iade:i1": {
+  "tahsilat": "p1",
+  "hareket": "aentry-a93b4d00-05be-40d2-babf-73c0334b27be",
+  "satislar": 200,
+  "sale": "psale-1c4fe7b9-d822-40d6-bd81-a84e1d20f769"
+ },
+ "k1:cari:C1:deleteBlock": "Bu carinin 2 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:F1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:F2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-03f2d9bf-5711-4900-bf10-d7fbbe2bb3ec",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000002",
+   "displayNo": "FIS2026000000002",
+   "internalNumber": false,
+   "ettn": "c56b0fbe-5add-4ebb-ae70-3b0f8f3a5653",
+   "issueDate": "2026-12-10",
+   "issueTime": "09:00",
+   "accountId": "account-626db78e-b284-4848-96a3-11788ba96125",
+   "accountName": "Kaan Bağsız POS",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 200,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 200,
+   "tryNet": 200,
+   "tryVat": 0,
+   "tryPayable": 200,
+   "dueDate": "2026-12-10",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-20T06:00:00.467Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 200,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-a93b4d00-05be-40d2-babf-73c0334b27be",
+     "date": "2026-12-05",
+     "label": "Tahsilat",
+     "note": "p1",
+     "method": "card",
+     "amount": 200,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": "POS / Kredi Kartı"
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:takvim": [
+  {
+   "id": "account|aentry-5c1adbb1-bea3-47d1-a17e-5bc191fd5abb",
+   "source": "account",
+   "accountId": "account-626db78e-b284-4848-96a3-11788ba96125",
+   "entryId": "aentry-5c1adbb1-bea3-47d1-a17e-5bc191fd5abb",
+   "direction": "in",
+   "person": "Kaan Bağsız POS",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2027-01-08",
+   "dueText": "08.01.2027",
+   "amount": 200,
+   "days": -12,
+   "state": "overdue",
+   "note": "i1",
+   "entryDate": "2027-01-08",
+   "entryAmount": 200,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "account|aentry-5c1adbb1-bea3-47d1-a17e-5bc191fd5abb",
+    "source": "account",
+    "accountId": "account-626db78e-b284-4848-96a3-11788ba96125",
+    "entryId": "aentry-5c1adbb1-bea3-47d1-a17e-5bc191fd5abb",
+    "direction": "in",
+    "person": "Kaan Bağsız POS",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2027-01-08",
+    "dueText": "08.01.2027",
+    "amount": 200,
+    "days": -12,
+    "state": "overdue",
+    "note": "i1",
+    "entryDate": "2027-01-08",
+    "entryAmount": 200,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2027-01-08",
+   "direction": "in",
+   "amount": 200,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Kaan Bağsız POS",
+   "phone": "",
+   "detail": "i1 · Kayıt 08.01.2027 · 200,00 TL",
+   "id": "account|aentry-5c1adbb1-bea3-47d1-a17e-5bc191fd5abb",
+   "entryId": "aentry-5c1adbb1-bea3-47d1-a17e-5bc191fd5abb",
+   "ref": {
+    "type": "account",
+    "id": "account-626db78e-b284-4848-96a3-11788ba96125",
+    "entryId": "aentry-5c1adbb1-bea3-47d1-a17e-5bc191fd5abb"
+   },
+   "days": -12,
+   "state": "overdue"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2027-01-08",
+   "direction": "in",
+   "amount": 200,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Kaan Bağsız POS",
+   "phone": "",
+   "detail": "i1 · Kayıt 08.01.2027 · 200,00 TL",
+   "id": "account|aentry-5c1adbb1-bea3-47d1-a17e-5bc191fd5abb",
+   "entryId": "aentry-5c1adbb1-bea3-47d1-a17e-5bc191fd5abb",
+   "ref": {
+    "type": "account",
+    "id": "account-626db78e-b284-4848-96a3-11788ba96125",
+    "entryId": "aentry-5c1adbb1-bea3-47d1-a17e-5bc191fd5abb"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -12
+   }
+  }
+ ]
+}

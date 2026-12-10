@@ -1,0 +1,26 @@
+{
+ "toplam": 21,
+ "farklar": [
+  {
+   "anahtar": "k1:projeksiyon:cari",
+   "beklenen": 0,
+   "program": 1,
+   "etiket": "BAŞ MİMAR",
+   "kural": "KS10 madde 11: Nakit Akış Projeksiyonu cari vadeli kalemleri KATAR (2.4.5 BİLİNEN SINIR kapandı) — kalem sayısı",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:takvim:cariKalemSayisi",
+   "beklenen": 0,
+   "program": 1,
+   "etiket": "BAŞ MİMAR",
+   "kural": "K6.3 takvimdeki cari kalemlerinin sayısı",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  }
+ ],
+ "bilinen": [],
+ "hatalar": [],
+ "yapimAsamasi": []
+}
