@@ -201,6 +201,37 @@ BA parçası (UTC; yeni → eski; 16:56:48–17:15:07 UTC; İKİ YARI DA GEÇERL
 | devirli cari türü değiştirme | 409 · 5 | 409 · 5 | — | aynı |
 | tür işareti (archive_refs accounts/type) | 1 | 0 | beklenen | — |
 
+AB2 parçası (UTC; eski → yeni; 10.12 00:57:22–01:10:11 UTC; kapsayıcı yenilendikten sonra, eski kopya diskte /root/destek-ortam/kta-hazir-eski; İKİ YARI DA GEÇERLİ). Kanıt hiz-ab2-*.
+BA'daki iki artışın (ön izleme +24 %, devirli Cari Listesi +19 %) yeniden üretimi için koşuldu (ders 6).
+| ölçüm | eski (taban) | yeni (bu tur) | fark | özet eski = yeni |
+|---|---|---|---|---|
+| başlangıç yükü | 0.60 1.09 1.82 GEÇERLİ | 1.45 1.42 1.73 GEÇERLİ (sonda 1.61) | — | — |
+| devirsiz Cari Listesi | 682 | 459 | −33 % | EVET |
+| devirsiz cari kartı | 125 | 113 | −10 % | EVET |
+| devirsiz Açık Faturalar | 570 | 501 | −12 % | EVET |
+| devirsiz Alacak Yaşlandırma | 1.581 | 1.343 | −15 % | EVET |
+| ön izleme (mahsuptan sonra) | 14.314 | 13.777 | −4 % | DURDURUR [] / [] |
+| kuru koşu | 40.733 | 45.438 | +12 % | kırmızı değişmez YOK / YOK |
+| ön izleme (kuru koşudan sonra) | 14.644 | 13.753 | −6 % | DURDURUR [] / [] |
+| takaslı devir (uygula) | 40.935 | 44.560 | +9 % | hata yok / yok |
+| yeni yıl Mutabakat | 2.034 · 92 / 92 | 2.279 · 92 / 92 | — | aynı |
+| devirli Cari Listesi | 441 | 490 | +11 % | EVET |
+| devirli cari kartı | 15 | 15 | — | EVET |
+| devirli Açık Faturalar | 53 | 51 | — | EVET |
+| devirli Alacak Yaşlandırma | 975 | 1.033 | +6 % | EVET |
+| devirli cari türü değiştirme | 409 · 4 | 409 · 4 | — | aynı |
+| tür işareti | 0 | 1 | beklenen | — |
+
+HIZ OKUMASI (üç parça; geçerli çiftler BA ve AB2):
+- Ön izleme: BA'nın +24 %'ü AB2'de YENİDEN ÜRETİLMEDİ (−4 %); aynı işin ikinci ön izlemesi iki çiftte de ±6 % içinde. Ön izleme kod yolu değişen satırlara uğramıyor (runPreview writeOpenings'i
+  çağırmaz; obligation-queue'daki değişen satır yalnız invoice_offsets satırı varken çalışır — 100 binlik veride invoice_offsets 0 satır, sqlite ile sayıldı).
+- Kuru koşu / takaslı devir: BA +1 % / +3 %, AB2 +12 % / +9 % (değişen tek parça: cari döngüsündeki tür işareti bloğu — cari başına bir Map güncellemesi + 1 archive_refs satırı); kötü parçada
+  ~4,5 sn. KUŞKU olarak yazıldı: ikinci çift tutarlı değil (BA'da fark yok), ana oturumun hız kabul ölçümü bu iki yolu yeniden okumalı.
+- Devirli Cari Listesi: üç çiftte yeni yavaş (AB 646 / 615 — eski yarı GEÇERSİZ; BA 654 / 549; AB2 490 / 441) — +50…105 ms. Kod yolu analizi: liste değişen hiçbir satırı çalıştırmaz
+  (archive_refs'i okumaz — §3b; Mahsup satırı yok; tür reddi yalnız tür değiştirme isteğinde). Açıklanamayan küçük fark; GERİLEME DİYE KANITLANMADI, YOK DİYE DE KANITLANMADI →
+  ana oturum hız kabulünde bakmalı. Devirsiz ekranlar üç çiftte de yeni ≤ eski.
+- Bütün yanıt özetleri (sha256) üç çiftte eski = yeni; Mutabakat 92 / 92; devir DURDURUR / kırmızı değişmez YOK.
+
 ## 12. SONRAKİ DEVİR TURUNA
 1. **Devirli Açık Faturalar'ın Açık Alacak'ı (YENİ BULGU, tabanda da).** Aynı carinin yeni yıldaki AÇIK alış faturası, Mahsup olmadan, devir satış kaleminin Kalan'ını düşürüyor: ≤K satış 1.200 +
    05.01 alış 600 → devirsiz Açık Alacak 1.200 / Açık Borç 600; devirli 600 / 600 (sonda: tabanda ve bu turun kodunda aynı sayı). Neden: lib/devir/open-items.mjs kalem Kalan'ını
