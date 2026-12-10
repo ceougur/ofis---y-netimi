@@ -1,0 +1,37 @@
+{
+ "kip": "2.5.0",
+ "ozet": [
+  {
+   "ad": "d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit-KILITSIZ",
+   "toplam": 48,
+   "fark": 3,
+   "bulgu": 3,
+   "bilinen": 0
+  }
+ ],
+ "oncekiKural": "2.4.9",
+ "degisen": [
+  {
+   "senaryo": "d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit-KILITSIZ",
+   "adet": 22
+  }
+ ],
+ "farkSinifi": {
+  "ic": 1,
+  "ks9": 0,
+  "dis": 2
+ },
+ "genelToplam": 48,
+ "genelFark": 3,
+ "okumaHatasi": 0,
+ "kacan": 0,
+ "bilinen": 0,
+ "bilinenKayitlar": [],
+ "bilinenListesiHatalari": [],
+ "atlanan": [],
+ "gecersizDenetim": [],
+ "yapimAsamasi": 0,
+ "yapimAsamasiDenetim": 0,
+ "yapimAsamasiKayitlar": [],
+ "yapimAsamasiListesiHatalari": []
+}

@@ -1,0 +1,35 @@
+{
+ "toplam": 49,
+ "farklar": [
+  {
+   "anahtar": "k1:kart:KS:odenen",
+   "beklenen": 0,
+   "program": 30000,
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:kart:KS:toplam",
+   "beklenen": 30000,
+   "program": 60000,
+   "etiket": "KULLANICI",
+   "kural": "B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:kasaRapor:giris",
+   "beklenen": 0,
+   "program": 30000,
+   "etiket": "KULLANICI",
+   "kural": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  }
+ ],
+ "bilinen": [],
+ "hatalar": [],
+ "yapimAsamasi": []
+}

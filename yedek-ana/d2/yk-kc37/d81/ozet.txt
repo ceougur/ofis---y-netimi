@@ -9,3 +9,25 @@
 03:58:33 BAŞLA D-v251-d81 TZ=UTC yük 1.86 1.43 1.49
 03:58:35 BİTTİ D-v251-d81 TZ=UTC çıkış 0
 03:58:35 BAŞLA D-v251-d81-kilitsiz TZ=UTC yük 1.86 1.43 1.49
+03:59:56 BİTTİ D-v251-d81-kilitsiz TZ=UTC çıkış 0
+03:59:56 BAŞLA A-bugun-d81 TZ=Europe/Istanbul yük 1.30 1.39 1.47
+03:59:58 BİTTİ A-bugun-d81 TZ=Europe/Istanbul çıkış 0
+03:59:58 BAŞLA B-bugun-d81-kilitsiz TZ=Europe/Istanbul yük 1.30 1.39 1.47
+03:59:59 BİTTİ B-bugun-d81-kilitsiz TZ=Europe/Istanbul çıkış 0
+03:59:59 BAŞLA C-bugun-d79 TZ=Europe/Istanbul yük 1.35 1.40 1.48
+04:00:00 BİTTİ C-bugun-d79 TZ=Europe/Istanbul çıkış 0
+04:00:00 BAŞLA D-v251-d81 TZ=Europe/Istanbul yük 1.35 1.40 1.48
+04:00:02 BİTTİ D-v251-d81 TZ=Europe/Istanbul çıkış 0
+04:00:02 BAŞLA D-v251-d81-kilitsiz TZ=Europe/Istanbul yük 1.35 1.40 1.48
+04:00:03 BİTTİ D-v251-d81-kilitsiz TZ=Europe/Istanbul çıkış 0
+A-bugun-d81-Europe_Istanbul/d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit.program.json {'adim:si:durum': 'ok', 'k1:fatura:SKF2:acik': 0, 'k1:cari:S:gecikmis': 0, 'k1:kart:KS:toplam': 60000, 'k1:kart:KS:kalan': 60000, 'k1:kart:KS:odenen': 0, 'k1:cari:S:bakiye': 60000}
+A-bugun-d81-UTC/d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit.program.json {'adim:si:durum': 'ok', 'k1:fatura:SKF2:acik': 0, 'k1:cari:S:gecikmis': 0, 'k1:kart:KS:toplam': 60000, 'k1:kart:KS:kalan': 60000, 'k1:kart:KS:odenen': 0, 'k1:cari:S:bakiye': 60000}
+B-bugun-d81-kilitsiz-Europe_Istanbul/d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit-KILITSIZ.program.json {'adim:si:durum': 'ok', 'k1:fatura:SKF2:acik': 30000, 'k1:cari:S:gecikmis': 30000, 'k1:kart:KS:toplam': 60000, 'k1:kart:KS:kalan': 30000, 'k1:kart:KS:odenen': 30000, 'k1:cari:S:bakiye': 60000}
+B-bugun-d81-kilitsiz-UTC/d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit-KILITSIZ.program.json {'adim:si:durum': 'ok', 'k1:fatura:SKF2:acik': 30000, 'k1:cari:S:gecikmis': 30000, 'k1:kart:KS:toplam': 60000, 'k1:kart:KS:kalan': 30000, 'k1:kart:KS:odenen': 30000, 'k1:cari:S:bakiye': 60000}
+C-bugun-d79-Europe_Istanbul/d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade.program.json {'adim:si:durum': 'ok', 'k1:fatura:SKF2:acik': 0, 'k1:cari:S:gecikmis': 0, 'k1:kart:KS:toplam': 60000, 'k1:kart:KS:kalan': 60000, 'k1:kart:KS:odenen': 0, 'k1:cari:S:bakiye': 60000}
+C-bugun-d79-UTC/d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade.program.json {'adim:si:durum': 'ok', 'k1:fatura:SKF2:acik': 0, 'k1:cari:S:gecikmis': 0, 'k1:kart:KS:toplam': 60000, 'k1:kart:KS:kalan': 60000, 'k1:kart:KS:odenen': 0, 'k1:cari:S:bakiye': 60000}
+D-v251-d81-Europe_Istanbul/d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit.program.json {'adim:si:durum': 'ok', 'k1:fatura:SKF2:acik': 30000, 'k1:cari:S:gecikmis': 30000, 'k1:kart:KS:toplam': 60000, 'k1:kart:KS:kalan': 30000, 'k1:kart:KS:odenen': 30000, 'k1:cari:S:bakiye': 60000}
+D-v251-d81-UTC/d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit.program.json {'adim:si:durum': 'ok', 'k1:fatura:SKF2:acik': 30000, 'k1:cari:S:gecikmis': 30000, 'k1:kart:KS:toplam': 60000, 'k1:kart:KS:kalan': 30000, 'k1:kart:KS:odenen': 30000, 'k1:cari:S:bakiye': 60000}
+D-v251-d81-kilitsiz-Europe_Istanbul/d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit-KILITSIZ.program.json {'adim:si:durum': 'ok', 'k1:fatura:SKF2:acik': 30000, 'k1:cari:S:gecikmis': 30000, 'k1:kart:KS:toplam': 60000, 'k1:kart:KS:kalan': 30000, 'k1:kart:KS:odenen': 30000, 'k1:cari:S:bakiye': 60000}
+D-v251-d81-kilitsiz-UTC/d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit-KILITSIZ.program.json {'adim:si:durum': 'ok', 'k1:fatura:SKF2:acik': 30000, 'k1:cari:S:gecikmis': 30000, 'k1:kart:KS:toplam': 60000, 'k1:kart:KS:kalan': 30000, 'k1:kart:KS:odenen': 30000, 'k1:cari:S:bakiye': 60000}
+04:00:03 HEPSİ BİTTİ
