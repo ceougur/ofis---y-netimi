@@ -1,0 +1,4 @@
+taban klasör /root/destek-ortam/kta2-tmpk/surucu-muhasebe-2558 · ben klasör /root/destek-ortam/kta2-tmpk/surucu-muhasebe-16295
+taban ozet.say {"AYNI": 9952, "U": 497, "P": 9, "K": 47, "R": 1, "SINIFLANMADI": 8, "OLCULEMEDI": 205, "SUSMA": 11}
+ben ozet.say {"AYNI": 9952, "U": 497, "P": 9, "K": 47, "R": 1, "SINIFLANMADI": 8, "OLCULEMEDI": 205, "SUSMA": 11}
+dosya: taban 193 · ben 193 · yalnız tabanda 0 · yalnız bende 0 · içerik farklı 0

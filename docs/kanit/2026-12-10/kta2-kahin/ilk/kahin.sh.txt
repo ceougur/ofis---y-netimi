@@ -1,0 +1,12 @@
+#!/bin/bash
+# KTA-2 kâhin karşılaştırması: taban (/root/destek-ortam/kta2-eski) ve ben (/root/destek-ortam/kta2-ben), iki TZ; kâhin cari, kâhin defter, muhasebe sürücüsü. Her biri ayrı süre sınırıyla.
+# Kullanım: kahin.sh <eski|ben> <UTC|Europe/Istanbul> <cari|defter|surucu>
+k=$1; Z=$2; ne=$3
+O=/root/destek-ortam/kta2/kahin; mkdir -p $O /root/destek-ortam/kta2-tmpk
+export HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/root/destek-ortam/kta2-tmpk
+case $ne in cari) c="test/bagimsiz/cari/kos.mjs";; defter) c="test/bagimsiz/defter/kos.mjs";; surucu) c="test/bagimsiz/muhasebe-surucu/kos.mjs --tz $Z";; *) exit 2;; esac
+z=$(echo $Z | tr / -)
+s=$(date -u +%s)
+(cd /root/destek-ortam/kta2-$k && TZ=$Z timeout -k 5 900 bash /root/destek-ortam/yuk-kilit.sh node --disable-warning=ExperimentalWarning $c > $O/$ne-$k-$z.out 2>&1); rc=$?
+echo "== $ne $k $z çıkış $rc süre $(( $(date -u +%s) - s )) sn yük $(cut -d' ' -f1 /proc/loadavg)" >> $O/ozet.txt
+tail -4 $O/$ne-$k-$z.out | sed 's/^/   /' >> $O/ozet.txt

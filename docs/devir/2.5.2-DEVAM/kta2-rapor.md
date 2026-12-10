@@ -1,6 +1,6 @@
 # KTA-2 raporu — DEVİR KOD TURU A'nın kalanı (2.5.2, 10.12.2026)
 
-SÜREN KOŞU: kâhin cari (ben UTC, taban İst) + muhasebe sürücüsü (etiketli ağaçlarda, taban ↔ ben, iki TZ; /root/destek-ortam/kta2/kahin2/) — sonuç gelince §16'ya yazılır. HIZ BİTTİ (§15).
+SÜREN KOŞU: YOK (kâhin / sürücü §16 ve hız §15 bitti).
 
 Yedek dalı: `claude/ajan-252-kta2` · taban `t252-kta2-taban` (2b5262568) · kod ucu 79e266bd8 (sonrası yalnız test + kanıt + rapor; (a)'ya eksik test a3781b829, e2e acd214aaa).
 
@@ -165,8 +165,16 @@ Olay döngüsü en çok: yeni kod yeni bir uzun blok getirmiyor (kilitli ilk ça
 **OKUMA**: kilitsiz okumalarda tutarlı fark YOK (sıra değişince yön değişiyor). Kilitli borç sırası okumalarında (Açık Faturalar, Alacak Yaşlandırma, Genel Bakış) KÜÇÜK ama dört koşuda da aynı yönde yavaşlama: +2 … +10 % (Genel Bakış bir koşuda +42 % = +54 ms); kilit konduktan sonraki İLK Genel Bakış üç koşuda +0,2 … +1,4 sn. Muhtemel kaynak (a): kilitli dosyada her satış iadesi için yazım anı denetimi (returnWrittenLocked) — DOĞRULANMADI (profil alınmadı). BM-HIZ-D1 / D2 ölçeğinde 'bu civarda' sayılabilir; karar ana oturumun / kullanıcının (§24 #5).
 Ölçüm düzeni notları: ilk koşu (ilk/) KDV mahsubunu kilitli aylarda denediği için devir 'kdv-mahsup-yapilmamis' ile durdu (betik hatası — kilit kaldırılıp yeniden); ikinci koşuda Yenile yanıtı sarmallı okunmadı, eski kodun koşusu kesildi (yalnız kendi süreci), yeni kodunki Bitir'i ölçmedi — ikisi de ölçüme sayılmadı. Eski kodun etiketli ağacı (`git worktree add`, ~10 sn dosya yazımı) ikinci koşunun yeni kod kısmı sürerken açıldı — o koşu zaten sayılmadı.
 
-## 16. KÂHİN / SÜRÜCÜ
-(SÜRÜYOR — sonuç gelince yazılır.)
+## 16. KÂHİN / SÜRÜCÜ (taban 2b5262568 ↔ ben (sunucu kodu 79e266bd8), iki TZ; kanıt docs/kanit/2026-12-10/kta2-kahin/)
+| koşu | TZ | taban | ben | taban ↔ ben |
+|---|---|---|---|---|
+| kâhin cari | UTC | 129 senaryo, 30.417 denetim, 0 fark (BULGU 0), 7 bilinen sınır, 611 yapım aşaması, 0 yakalanmayan mutasyon, 12 atlanan (2.4.5 kararı, --legacy) | AYNI sayılar | program çıktısı (258 dosya, zaman / kimlik hariç) **farksız** |
+| kâhin cari | İst | aynı | aynı | **farksız** (258 dosya) |
+| kâhin defter | UTC / İst | 187 denetim, 0 fark, 0 atlanan, 0 reddedilen, 0 yakalanmayan mutasyon | aynı | özet aynı |
+| muhasebe sürücüsü (ETİKETLİ ağaçlar) | UTC | 10.742 test, 10.449 geçti, 77 kaldı, 216 atlandı; sınıflar AYNI 9.952 · U 497 · P 9 · K 47 · R 1 · SINIFLANMADI 8 · ÖLÇÜLEMEDİ 205 · SUSMA 11; 1 KOŞU HATASI (s165-b16-kdv-sirayla-mahsup — kâhin modelinde, Sırayla Mahsup Et sonraki sürümde) | birebir aynı sayılar | 193 fark dosyası (UUID / sıra normalleştirilerek) **içerik farkı 0** |
+| muhasebe sürücüsü | İst | aynı | aynı | **içerik farkı 0** |
+Sonuç: bu dalın değişiklikleri kâhinlerin / sürücünün hiçbir senaryosunda programın çıktısını değiştirmedi; 77 kalan ve KOŞU HATASI tabanda da aynı (bu dalın getirdiği değil). Kâhin senaryolarında d81 sınıfı (kilit sonradan konmuş, kilitsiz yazılmış iade), devirli cari silme ve Yenile denetimi YOK — kalıcı testlerle sınandı (§4); kâhin bakımına girdi (§30).
+Koşu notu: ilk düzende (arşiv kopyaları, süre sınırı kilit beklemesini de sayıyordu) iki cari ve iki sürücü koşusu 900 sn sınırında kesildi (BELİRSİZ, sayılmadı), sürücünün 97 eski sürüm senaryosu etiket olmadığı için koşamadı; ikinci düzen (kahin2.sh: etiketli ağaçlar — taban için `git worktree add --detach`; sınır yalnız komutu sayar) yukarıdaki tabloyu verdi. İlk düzenin geçerli koşuları (cari taban UTC / ben İst, defter ×4) ikinci düzenle aynı sayıları verdi (ilk/).
 
 ## 17. KOMŞU tablosu (docs/kanit/2026-12-10/kta2-komsu/)
 | parça | kapsam | TZ | dosya | test | geçti | kaldı |
