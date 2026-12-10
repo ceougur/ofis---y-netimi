@@ -1,0 +1,3 @@
+22:01:38 BAŞLADI tam-1 birleşik 7244baf60; yük 2.86 2.91 3.64 5/170 5471; disk 21G; grup bellek 5996 / 13674 MB
+22:01:38 KOMŞU DOSYASI YOK (listeden düştü): test/devir-ktb-kilit-cari.test.mjs
+22:01:38 LİSTE: tüm birim 860 dosya (5 parça × ≤172), komşu 586 dosya (4 parça × ≤147)
