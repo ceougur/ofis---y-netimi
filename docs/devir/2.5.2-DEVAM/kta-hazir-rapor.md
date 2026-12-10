@@ -151,7 +151,17 @@ müşteri → tedarikçi (Z) ve tedarikçi → müşteri (T) ayrı.
 Kanıt: docs/kanit/2026-12-09/kta-hazir-mut-*-{UTC,Europe_Istanbul}.{json,log}, kta-hazir-mutant-p1.log / -p2.log. Kopya sonunda tabana döndürüldü (mutant.py taban).
 
 ## 9. KOMŞU (ders 10 + ders 60; komşu listesi test/ taramasıyla — 385 dosya, dört parça; iki TZ; --test-concurrency=3)
-BEKLİYOR — parça sonuçları geldikçe yazılır.
+Liste: `grep -rlE` ile test/ taraması (değişen üç modülün ve archive_refs / devir / Mahsup / cari türü / obligation-queue okuyucularının adları) + ders 60 (bütün mutabakat ve güvenilirlik testleri) +
+ders 10 (sema-kapisi-bs7, geri yükleme / yedek testleri) + ders 58 (beş kaynak tarayıcı: lisans-servisi-izolasyonu p3, platform-tasinabilirlik p4, yazim-duzeni p4, ci-kapi-listesi p1, kanit-araci p3) +
+dört yeni test. 385 dosya, dört parça (not defteri kta-hazir/komsu-p{1..4}.txt; kanıt json'larında dosya listesi). İlk koşu eşzamanlılık 3; koordinatör bildiriminden (10.12 01:16) sonra
+parçalar ikiye bölündü (p1a / p1b …), eşzamanlılık 1. Ders 60 dosyaları: p3 guvenilirlik-221-{ariza,bulgular,goc,rastgele,tatbikat}; p4 mutabakat-213, mutabakat-araci-uyari-250,
+mutabakat-cekirdek, mutabakat-yil-donumu, banka-210-mutabakat-araci, sema-kapisi-bs7, yedek-220, yedek-220-inceleme.
+| parça | TZ | sonuç | not |
+|---|---|---|---|
+| p1 (97 dosya) | UTC | 958 / 959 (09.12 14:59–15:05) | banka-210-gg-kapi SIGKILL — OOM (koordinatör: ~14:58–15:01 bellek yetersizliği) |
+| p1 | UTC | **OOM — yeniden koşuldu** (10.12 01:11–01:20): 959 / 960, 0 iptal | banka-210-gg-kapi GEÇTİ. Düşen: banka-210-rapor-is-parcacigi-kapanis H2 ('sorgusu süren iş parçacığı yuvada: 0') — makine yükü 8 iken (dört ajan aynı anda; koordinatör 01:16 bildirimi). Aynı dosya tek başına taban ve bende ikişer kez 5 / 5 geçti (yük 6,3–6,5); p1 Europe/Istanbul'da da geçti. Değişen koda dokunmayan zamanlama testi (rapor iş parçacığı). |
+| p1a (49) | Europe/Istanbul | 622 / 622 | eşzamanlılık 1 |
+| p1b (48) | Europe/Istanbul | 338 / 338 | eşzamanlılık 1 |
 
 ## 10. KÂHİN / SÜRÜCÜ (kâhin DEĞİŞMEDİ; `npm run test:kahin-cari`, `npm run test:kahin-defter`, taban ↔ ben, iki TZ)
 Taban kopyası /root/destek-ortam/kta-hazir-eski (git archive fdc1f9dd8; kapsayıcı yenilenince diske kuruldu). Betik docs/kanit/2026-12-09/kta-hazir-kahin/kahin.sh.txt (komut: `node test/bagimsiz/<cari|defter>/kos.mjs`
