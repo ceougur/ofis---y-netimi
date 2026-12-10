@@ -1,8 +1,8 @@
-# DEVİR KOD TURU B (KTB) — RAPOR TASLAĞI (adım adım yazılır)
+# DEVİR KOD TURU B (KTB) — RAPOR
 
 Taban: t252-ktb-taban = a95d08a5f (doğrulandı: `git log --oneline -1`). Yedek dalı: claude/ajan-252-ktb.
 
-SÜREN KOŞU: kâhin karşılaştırması (kahin.sh; önce UTC, sonra İstanbul) — çıktılar /root/destek-ortam/ktb/kahin/.
+SÜREN KOŞU: yok (kâhin UTC parçası bitti; İstanbul parçası ana oturumun 'bitir ve raporla' iletisi üzerine başlatılmadı).
 
 ## 0. TABAN YEŞİL Mİ (iki TZ)
 Değişecek alanın testleri (KDV mahsup / ön denetim / KDV Özeti zinciri / O1 / O2 / yaşlandırma / sıfırlama) — 11 dosya, 44 test:
@@ -146,6 +146,23 @@ Kanıt: docs/kanit/2026-12-10/ktb-hiz/ (hiz-1/2/3 .jsonl, hiz.mjs, hiz.sh, prof.
 | P6 (yaşlandırma / devir raporları) | devir-d4a11-yaslandirma, devir-d4a14-iade-kart, yaslandirma-carisiz-evrak-250, raporlar-224, devir-d4c3-b5, devir-d4a1-uzman, devir-d4c3-g, devir-d2-yedek-250 | 86/86 | 86/86 | 28 / 28 |
 Kısa mutabakat / güvenilirlik koşuları (`test:mutabakat`, `test:guvenilirlik`) ve uzun koşular: DENENMEYEN (son aday, GitHub). P1'in güvenilirlik-221 testleri rastgele sıra + arıza + göç + tatbikatı kısa hacimde içerir.
 
+## KÂHİN / SÜRÜCÜ (taban /dev/shm/ktb-eski = t252-ktb-taban ↔ KTB ağacı bdb97aa00; kanıt docs/kanit/2026-12-10/ktb-kahin/, betik kahin.sh)
+| Koşu | UTC eski (taban) | UTC yeni (KTB) | Hüküm |
+|---|---|---|---|
+| Cari kâhini (test/bagimsiz/cari) | 29.806/29.806 GEÇTİ | 29.806/29.806 GEÇTİ | aynı |
+| Defter kâhini (test/bagimsiz/defter) | 187/187 GEÇTİ | 187/187 GEÇTİ | aynı |
+| Muhasebe sürücüsü devirli A (33 senaryo) | 3.959/4.133; 15 başarısız, 159 atlanan | 3.959/4.133; 15 başarısız, 159 atlanan | başarısız küme AYNI (tabanda da var — bu turun değil) |
+| Muhasebe sürücüsü devirli B (45 senaryo) | 3.913/3.958; 39 başarısız, 6 atlanan | 3.913/3.958; 39 başarısız, 6 atlanan | başarısız küme AYNI |
+Gerileme (gerileme.py, eski ↔ yeni program çıktısı): A 33/33, B 45/45 'FARKLI'. Okundu: farkların çoğu dizi SIRASI (cariler / kapanış bakiyeleri dizisinde ad ve tutar yer değiştiriyor,
+öğeler aynı) + olay kimliği + zamanlama. Sıradan bağımsız, kimliksiz, zamanlamasız karşılaştırma (sirasiz.py — gerileme.py'nin KIMLIK / ATLA tanımlarıyla): A 59 aynı / 7 farklı, B 84 aynı / 5 farklı.
+Kalan 12 farkın hepsi okundu:
+- s04, s130 (A), s163, s165 (B) program + kâhin fark dosyası: yalnız mahsupsuz ay iletisi — 'ne yapmalı'ya (2) 'Sırayla Mahsup Et' adımı eklendi (bu turun BİLEREK değişikliği; DEVİR NEDEN DURDU tablosu). Kâhinin fark kümesi aynı anahtarlarda, yalnız ileti metni değişti.
+- rastgele-1/2/3 (A), s151, s27 (B): yalnız 'chqcol-…' tahsil fişi kimliği (gerileme.py'nin kimlik deseni bu biçimi tanımıyor — 'chqcol-0mxh…' onaltılık değil) — koşudan koşuya değişen kimlik, gürültü.
+Sonuç: para / defter sayısında eski ↔ yeni fark YOK. Not: gerileme.py dizi sırasına ve 'chqcol-' kimliğine duyarlı — sürücü bakımına (KÂHİN BAKIMINA GİRDİ).
+İSTANBUL KISMI KOŞULMADI: kahin.sh TZ başına parçaya bölündü (ders 55); UTC parçası bitince ana oturumun 'bitir ve raporla' iletisi geldi ('yeni koşu açma') — İstanbul parçası
+başlatılmadı. Komut: `TZLER=Europe/Istanbul bash /root/destek-ortam/ktb/kahin.sh` (≈30 dk; sonra `python3 -I test/bagimsiz/muhasebe-surucu/gerileme.py <eski> <yeni> Europe-Istanbul` ve
+`python3 -I /root/destek-ortam/ktb/sirasiz.py <eski> <yeni> Europe-Istanbul`). Yeni testler, e2e ve komşular İstanbul'da da koşuldu (yukarıda).
+
 ## KURU BİRLEŞİM (`git merge-tree --write-tree --name-only HEAD <uç>`, HEAD 53d24293d)
 | Hedef | Uç | Sonuç |
 |---|---|---|
@@ -181,6 +198,8 @@ ilk aydan başlayarak listeler; sayıları onaylayınca her ayın fişini sıray
 - Şüpheli alacak devir satırının yaşı (BAŞ MİMAR KARARI — aşağıda).
 
 ## KÂHİN BAKIMINA GİRDİ
+- gerileme.py: dizi sırasına duyarlı (devir planının cariler / kapanış bakiyeleri dizisi koşudan koşuya farklı sırada) ve 'chqcol-…' kimliğini tanımıyor — her koşu 'FARKLI' çıkıyor; sırasız karşılaştırma önerisi (sirasiz.py).
+- Mahsupsuz ay iletisinin 'ne yapmalı'sı iki adımlı (düğmenin yılı = devredilen yılsa): kâhin beklenen metni güncellemeli.
 - 'Sırayla Mahsup Et': aynı fişleri tek tek mahsupla yazar; engelde durur, önceki aylar kalır; öbür isteğin yazdığı ay atlanır ('durdu' yok); yalnız bugünün yılı − 1.
 - Mutabakat 'Kilit Günündeki Cari Bakiyeleri': kilit günü (≤) cari ekstresi bakiyesi = karma defter bakiyesi; yalnız ayrışınca.
 - Nakit Akış yetkisiz göz: devir fatura kalemi Satış / Alış faturası olarak (devirsizle aynı).
@@ -202,6 +221,7 @@ Yok — şema / göç dosyası değişmedi (yeni denetim var olan ledger_snapsho
 - (b) kırmızı durum ekranı: ayrışma ekranda üretilemiyor (kilitli dönem yazılamaz); yalnız süreç içi sarıcıyla testte görüldü.
 
 ## DENENMEYEN
+- Kâhin / sürücü karşılaştırmasının İstanbul kısmı (yukarıda; komut verildi).
 - Uzun koşular (mutabakat 5.000 × 10, güvenilirlik 10.000 × 5, ölçek) — kural gereği yalnız son adayda, GitHub'da.
 - Tam `npm test` (görev metni: YOK); ci.yml'nin bütün e2e listesi (son aday kapısı).
 - Ders 9: Sırayla Mahsup Et'in toplu yükleme / Excel / geri yükleme yolu yok (düğme yalnız KDV Mahsup Fişi penceresinde); geri yükleme komşusu O2 testinde ve komşu P5'te.
@@ -224,3 +244,23 @@ Yok — şema / göç dosyası değişmedi (yeni denetim var olan ledger_snapsho
 
 ## KULLANICIYA SORULMALI
 Yok (para / kapama kuralı ayrışması çıkmadı; (d)(a) bir yaşlandırma görünümü sorusu — baş mimara).
+
+## COMMIT LİSTESİ (t252-ktb-taban a95d08a5f..; hepsi claude/ajan-252-ktb'de)
+Kod / test: e748c171f, 3790a0b00, 3b88ba0de ((a) Sırayla Mahsup Et — test, sunucu, pencere + e2e) · 8715f4030, c74bdf393 ((d) TUR 11 kabulü + Nakit Akış yetkisiz göz düzeltmesi) ·
+911ac88fc ((c) O2) · 621588c66, 45beeecd2, 1470bd458 ((b) ölçüm betiği, denetim + test, SQL toplamı) · 4c945c8c5 (eşzamanlı istek testi güçlendirildi) · 8b2b3cc87 ((a) olay döngüsüne sıra).
+Kanıt / rapor: 5bee5feb2, b066119bf, 5babdbb7d, 0e96a09a3, 30fe1c871, 53d24293d, 7afb3c8c4, bd9557b21, 0f02a4d52, 101f3b405, a5636069c, be3ad6922, 3e847e740, 9332b9f54, bdb97aa00 + bu raporun son commit'i.
+Değişen ürün dosyaları: server/routes/tax.mjs, client/assets/hof-tax.js, server/lib/devir/preflight.mjs (yalnız mahsupsuz ay iletisi), server/lib/integrity.mjs (yalnız yeni denetim), server/routes/overview.mjs.
+app.mjs ve receivable-aging.mjs DEĞİŞMEDİ ((c) bulgu yok; (d) yaşlandırma okuyucusu zaten doğru).
+
+## ANA OTURUM İÇİN KOMUTLAR
+- Yeni testler (iki TZ): `TZ=<tz> node --test --test-concurrency=2 test/devir-ktb-sirayla-mahsup.test.mjs test/devir-d4a8-kdv-mahsup.test.mjs test/devir-ktb-tur11-kabul.test.mjs test/devir-ktb-o2-iki-sirket.test.mjs test/devir-ktb-kilit-cari.test.mjs` → 26/26.
+- e2e: `PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 TZ=<tz> node test/e2e/senaryo-ktb-sirayla-mahsup-252.mjs` → 19/19.
+- Eski kod kırmızısı: t252-ktb-taban'ın ayrı kopyasına yalnız yeni test dosyaları + devir-d4a8-kdv-mahsup → 13/26 kırmızı (nedenler KANIT bölümünde).
+- Yanlış alarm ölçümü: `node test/fixtures/ktb-kilit-cari-olcum.mjs --veri <veri klasörü> --gunler 2025-12-31,2026-06-30 [--parola <ölçüm verisinin parolası>]` → farklı cari 0.
+- Hız: `bash docs/kanit/2026-12-10/ktb-hiz/hiz.sh` (ESKI / YENI yollarını düzelt; YALNIZ=kilit,mutabakat,sirayla ile daraltılır).
+- Mutant: `python3 -I docs/kanit/2026-12-10/ktb-mutant/mut.py <kopya kökü> <a1|a2|a3|b1|b2|c1|d1|d2>`.
+- Kâhin İstanbul kısmı: `TZLER=Europe/Istanbul bash /root/destek-ortam/ktb/kahin.sh` (taban kopyası /dev/shm/ktb-eski BIRAKILDI — bu koşu için; işi bitince `git worktree remove --force /dev/shm/ktb-eski`).
+
+## TEMİZLİK
+/dev/shm/ktb-mut (git worktree remove), /dev/shm/ktb-tmp, /root/destek-ortam/ktb/tmp100k silindi (tam yolla). /dev/shm/ktb-eski kâhin İstanbul kısmı için bırakıldı. Disk boş 47 GB.
+

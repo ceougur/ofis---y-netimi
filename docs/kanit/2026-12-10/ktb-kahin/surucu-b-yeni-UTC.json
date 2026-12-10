@@ -1,0 +1,32 @@
+{
+  "ad": "surucu-b-yeni-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo s143a,s143b,s145,s146a,s147,s148a,s148b,s149a,s149b,s150,s151,s152,s155,s156,s163,s164,s165,s166,s167,s168,s171,s21,s22,s23,s24,s25,s26a,s26b,s27,s28,s29,s31,s32,s34,s39,s45,s46,s47,s48,s50,s56,s63,s66,s72,s73 --tz UTC --cikti /root/destek-ortam/ktb/kahin/surucu-b-yeni-UTC --program /home/user/ofis---y-netimi/.claude/worktrees/agent-a0d63a48de412f5ec",
+  "commit": "bdb97aa0012e18781d1c9a768dd72599d06979aa",
+  "dal": "worktree-agent-a0d63a48de412f5ec",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T05:15:10.195Z",
+  "sure_sn": 57.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 3958,
+    "gecen": 3913,
+    "basarisiz": 39,
+    "iptal": 0,
+    "atlanan": 6
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 39 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ktb/kahin/kanit/2026-12-10/surucu-b-yeni-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0d63a48de412f5ec",
+  "ham_cikti_sha256": "d8dcadbf50c451173f41d21874311a75dd1219090659dd0ecf6f1d7892fba86f",
+  "ham_cikti_bayt": 32218
+}
