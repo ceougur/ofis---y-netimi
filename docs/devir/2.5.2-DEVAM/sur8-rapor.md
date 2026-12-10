@@ -4,11 +4,9 @@ Görev metni docs/devir/2.5.2-DEVAM/sur8-istem.txt + sürdürme eki sur8-surdurm
 
 ## 1. SONUÇ
 
-Yeni sürücü (bakım 15–18 eşlemeleri: Sırayla Mahsup Et, kaynaklı POS tahsilatı (kayıt / stok), devir reddinde KDV `aylar`, iade belgesinin Düzenle'si, `yedekten` kilit açmada eski sürüm sınırı, N13'te diğer alt defter, programın atladığı Excel satırları, açık iade kalemi) × 226 senaryo × iki saat dilimi koşuldu: SINIFLANMADI UTC 0 · İstanbul (İSTANBUL KOŞUSU SÜRÜYOR); sınıfsız red / uygulanamayan / adım farkı ve koşu hatası her iki dilimde 0 (taban: 248 / 13 / 8 / 21 / 1 her dilimde). Bir YENİ P var: **s188** — mahsuptan sonra değişen KDV ayı devri DURDURMUYOR; KTA-2 kuralı kodlamış ama olguyu üreten okuyucu bağı yok (`facts.kdvMahsupSonrasi` hiçbir yerde doldurulmuyor) → BİRLEŞİK DÜZELTME TURUNA. Bir P ADAYI var: **s174a** — K'den sonra yazılmış kilitsiz iade devir planına (K anının resmine) sızıyor; toplam tutuyor, kart / açık kalem dağılımı ve 'Borç Toplamı' farklı; 7. adımdan önce de var (67b4de43 ve t252-s7-oncesi'nde aynı) → BİRLEŞİK DÜZELTME TURUNA (plan susarsa ders 43 sorusu). Madde 3: G1'in s181a / s181b cari C2 farkı (G1 öncesi mz31 C2 program 180.000 · kâhin 240.000) t252-s7-d'de KAPANDI. Öz denetim 20 / 20 bozma KIRMIZI (UTC ve İstanbul: İSTANBUL SÜRÜYOR); gerileme: taban sürücü ↔ yeni sürücü aynı programda 216 senaryo BİREBİR / yalnız sıra, 10 FARKLI senaryonun hepsi yeni eşlemenin beklenen sonucu (UTC; İstanbul SÜRÜYOR). Kabul A ve B boş (kâhin / cari kâhini / program dosyalarına dokunulmadı).
+Yeni sürücü (bakım 15–18 eşlemeleri: Sırayla Mahsup Et, kaynaklı POS tahsilatı (kayıt / stok), devir reddinde KDV `aylar`, iade belgesinin Düzenle'si, `yedekten` kilit açmada eski sürüm sınırı, N13'te diğer alt defter, programın atladığı Excel satırları, açık iade kalemi) × 226 senaryo × iki saat dilimi koşuldu: SINIFLANMADI UTC 0 · İstanbul 0; sınıfsız red / uygulanamayan / adım farkı ve koşu hatası her iki dilimde 0 (taban: 248 / 13 / 8 / 21 / 1 her dilimde). Bir YENİ P var: **s188** — mahsuptan sonra değişen KDV ayı devri DURDURMUYOR; KTA-2 kuralı kodlamış ama olguyu üreten okuyucu bağı yok (`facts.kdvMahsupSonrasi` hiçbir yerde doldurulmuyor) → BİRLEŞİK DÜZELTME TURUNA. Bir P ADAYI var: **s174a** — K'den sonra yazılmış kilitsiz iade devir planına (K anının resmine) sızıyor; toplam tutuyor, kart / açık kalem dağılımı ve 'Borç Toplamı' farklı; 7. adımdan önce de var (67b4de43 ve t252-s7-oncesi'nde aynı) → BİRLEŞİK DÜZELTME TURUNA (plan susarsa ders 43 sorusu). Madde 3: G1'in s181a / s181b cari C2 farkı (G1 öncesi mz31 C2 program 180.000 · kâhin 240.000) t252-s7-d'de KAPANDI. Öz denetim 20 / 20 bozma KIRMIZI (UTC ve İstanbul: 20 / 20); gerileme: taban sürücü ↔ yeni sürücü aynı programda 216 senaryo BİREBİR / yalnız sıra, 10 FARKLI senaryonun hepsi yeni eşlemenin beklenen sonucu (UTC; İstanbul AYNI 10 senaryo). Kabul A ve B boş (kâhin / cari kâhini / program dosyalarına dokunulmadı).
 
-## 2. EŞLEME TABLOSU
-
-## 0. EŞLEME TABLOSU EKİ (bakım 15–18 ↔ program; KODDAN ÖNCE yazıldı)
+## 2. EŞLEME TABLOSU EKİ (bakım 15–18 ↔ program; 0.1–0.4 KODDAN ÖNCE yazıldı, 0.5 kod yazılırken)
 
 Kaynak: kâhin README 'SÜRÜCÜ İÇİN' (bakım 15 / 16 / 17 / 18) + kc36 / kc37 §3 / kc38 'Yeni dil adımları'; programın uçları server/routes/** (yalnız uç / plan / 409 kodu okundu). Senaryo kullanımı kâhin senaryo dosyalarından sayıldı.
 Bakım 15'in GÖ (Gider Ödemesi) olayları SE2'de (03.12, a529ffd2d / da2653580 / 9d0170ddf) eşlendi: program Gider Ödemesi'ni bu sürümde YAPMIYOR (kullanıcı 04.12 17:24 — kod sonraki sürüme) → `uygulanmadi` (iş "Gider Ödemesi (GÖ)") → U; aşağıda yalnız durum.
@@ -80,11 +78,11 @@ Sınıf sayıları kos.mjs'nin son satırından (rapor + red + adım düzeyi bir
 | sur8-taban-Istanbul | 11.167 | 511 | 9 | 47 | 1 | 248 | 236 | 11 | 13 | 8 | 21 | 1 | 12273 / 11678 / 348 / 247 |
 | sur8-yeni1-UTC (yeni sürücü, eski kurallar) | 11.324 | 511 | 9 | 47 | 1 | 172 | 235 | 11 | 7 | 4 | 21 | 0 | 12342 / 11835 / 261 / 246 |
 | **sur8-son-UTC** (yeni sürücü + yeni kurallar; sürücü commit 39e9e67f2) | **11.324** | **511** | **26** | **93** | **3** | **0** | **353** | **11** | **0** | **0** | **0** | **0** | 12321 / 11835 / 122 / 364 |
-| **sur8-son-Europe-Istanbul** | SÜRÜYOR | | | | | | | | | | | |  |
+| **sur8-son-Europe-Istanbul** | **11.324** | **511** | **26** | **93** | **3** | **0** | **353** | **11** | **0** | **0** | **0** | **0** | 12321 / 11835 / 122 / 364 |
 
 Taban → son (her dilim): AYNI +157 (yeni eşlemeler: s04 / s130 / s163 / s165 / s175 / s177a / s177b / s187a / s187b / s169 / s176a T1 / s181a C1); SINIFLANMADI −248; P +17 (s174a 16 + s188 1); K +46 (s176 hijyen 44 (40 rapor + 2 red + 2 uygulanamayan), S-KSEML-1 s138b / s149c redleri 2); R +2 (s67); ÖLÇÜLEMEDİ +117 (aşağıda §11); red / uygulanamayan / adım sınıfsızı 13 / 8 / 21 → 0; koşu hatası 1 → 0. Taban iki dilim toplamı = s7-c (TAM). `# tests` değişimi: yeni kurallar 'fail'leri sınıflı satıra (skip) çevirir; testler kâhin ↔ program satırları olduğu için sayı sınıflamayla oynar, kapsam düşmedi (AYNI arttı).
 
-Bekleyen kural kimlikleri (U; son-UTC, İstanbul sürüyor): Gider Ödemesi (GÖ) 7 senaryo / 266 satır · D4-YENI-YIL-KAYIT 39 / 255 · D4-YENI-YIL-RAPOR 72 / 223 · Ç5-C 28 / 127 · GÖRÜNÜM-YOK (açık kalemler) 49 / 96 · D4-ARSIV 27 / 48 · D4-YENI-YIL-BILANCO 34 / 37 · 2.5.1-Ç7b-B1 5 / 20 · D4-DEVRI-YENILE 8 / 11 · D4-IKINCI-DEVIR 6 / 11 · D4-YENI-YIL-HATIRLATMA 3 / 5 · D4-DEVIR-TABANI 1 / 4 · D4-CARI-TURU 2 / 4 · D4-DEVRI-GERI-AL 3 / 3 · D4-KILITLI-DONEM 1 / 1 · D4-DEFTER-TURU 1 / 1 · GÖRÜNÜM-YOK (kilit bağ notu) 1 / 1 · D4-M2 · Ç5-(2) · Ç5-(3) · Ç5-B1 · Ç5-S8 (birer). U toplamı 511 tabanla AYNI. **D4-* etiketleri ESKİ** (program devri uyguluyor) — 0.4 (1).
+Bekleyen kural kimlikleri (U; son-UTC, İstanbul BİREBİR aynı): Gider Ödemesi (GÖ) 7 senaryo / 266 satır · D4-YENI-YIL-KAYIT 39 / 255 · D4-YENI-YIL-RAPOR 72 / 223 · Ç5-C 28 / 127 · GÖRÜNÜM-YOK (açık kalemler) 49 / 96 · D4-ARSIV 27 / 48 · D4-YENI-YIL-BILANCO 34 / 37 · 2.5.1-Ç7b-B1 5 / 20 · D4-DEVRI-YENILE 8 / 11 · D4-IKINCI-DEVIR 6 / 11 · D4-YENI-YIL-HATIRLATMA 3 / 5 · D4-DEVIR-TABANI 1 / 4 · D4-CARI-TURU 2 / 4 · D4-DEVRI-GERI-AL 3 / 3 · D4-KILITLI-DONEM 1 / 1 · D4-DEFTER-TURU 1 / 1 · GÖRÜNÜM-YOK (kilit bağ notu) 1 / 1 · D4-M2 · Ç5-(2) · Ç5-(3) · Ç5-B1 · Ç5-S8 (birer). U toplamı 511 tabanla AYNI. **D4-* etiketleri ESKİ** (program devri uyguluyor) — 0.4 (1).
 
 ## 4. P (YENİ önce)
 
@@ -123,11 +121,11 @@ Kaynak: son koşunun devir ön izleme durdurma maddeleri (araç: not defteri dur
 
 ## 9. ÖZ DENETİM
 
-`devir_oz_denetim.py --kok <ağaç> --cikti <koşu> --tz <dilim>` (programın girdisini bellekte bozar, karşılaştırıcı KIRMIZI vermeli): **UTC 20 / 20 KIRMIZI** (`# tests 20 pass 20 fail 0`), İstanbul SÜRÜYOR. Eski 13: vade, isaret, sira (s22), aktarim (s47), kart (s127), ondenetim (s124a), redkod (s139a), olayatla (s143a), olayatla_kilit (s139b), olayatla_kapanis (s143b), kayitgunu (s140), poskod (s161), olayatla_go (gp01). YENİ 7 (her yeni eşleme için; commit 44fa7a96f, iadekalem 28da218d0): kdvaylar (s04, s163: devir reddinin `aylar`ına '1999-01'), olayatla_sirayla (s165), olayatla_kaynakpos (s187a / s187b), olayatla_iadeduzen (s177a / s175), iadekalem (s176a / s176b: iade kaleminin belge no'su tanınmaz → kırmızı 40 → 42), altdefter (s187a: `digerAltDefter` boşaltılır → 0 → 6), atlandi (s181a / s181b: 'atlandi' → 'yapildi' → 0 → 19). İlk koşuda iadekalem 'UYGULANAMADI' (süzgeç alacak yönlü kalem arıyordu; s176a'nın iade kalemi borç yönlü, rol 'odeme') → süzgeç açıklamadaki 'İade (' ile düzeltildi, yeniden koşuda KIRMIZI. Koşuların içindeki `--boz` öz denetimi: 'öz denetim bozuk 0' (iki dilim).
+`devir_oz_denetim.py --kok <ağaç> --cikti <koşu> --tz <dilim>` (programın girdisini bellekte bozar, karşılaştırıcı KIRMIZI vermeli): **UTC 20 / 20 KIRMIZI** (`# tests 20 pass 20 fail 0`), İstanbul **20 / 20 KIRMIZI** (`# tests 20 pass 20 fail 0`; aynı bozmalar, aynı senaryolar). Eski 13: vade, isaret, sira (s22), aktarim (s47), kart (s127), ondenetim (s124a), redkod (s139a), olayatla (s143a), olayatla_kilit (s139b), olayatla_kapanis (s143b), kayitgunu (s140), poskod (s161), olayatla_go (gp01). YENİ 7 (her yeni eşleme için; commit 44fa7a96f, iadekalem 28da218d0): kdvaylar (s04, s163: devir reddinin `aylar`ına '1999-01'), olayatla_sirayla (s165), olayatla_kaynakpos (s187a / s187b), olayatla_iadeduzen (s177a / s175), iadekalem (s176a / s176b: iade kaleminin belge no'su tanınmaz → kırmızı 40 → 42), altdefter (s187a: `digerAltDefter` boşaltılır → 0 → 6), atlandi (s181a / s181b: 'atlandi' → 'yapildi' → 0 → 19). İlk koşuda iadekalem 'UYGULANAMADI' (süzgeç alacak yönlü kalem arıyordu; s176a'nın iade kalemi borç yönlü, rol 'odeme') → süzgeç açıklamadaki 'İade (' ile düzeltildi, yeniden koşuda KIRMIZI. Koşuların içindeki `--boz` öz denetimi: 'öz denetim bozuk 0' (iki dilim).
 
 ## 10. GERİLEME (taban sürücü t252-s7-d ↔ yeni sürücü, AYNI program)
 
-`gerileme.py <taban> <son> <dilim>`: UTC 226 koşu — BİREBİR 216 (bir kısmı 'yalnız sıra': devir planı dizilerinin sırası, FARK sayılmaz), FARKLI 10; İstanbul SÜRÜYOR. FARKLI 10'un hepsi yeni eşlemenin beklenen sonucu (yeni1 ↔ son listesi de AYNI):
+`gerileme.py <taban> <son> <dilim>`: UTC 226 koşu — BİREBİR 216 (bir kısmı 'yalnız sıra': devir planı dizilerinin sırası, FARK sayılmaz), FARKLI 10; İstanbul aynı: BİREBİR 216, FARKLI 10 — UTC'dekiyle aynı 10 senaryo, aynı fark sayıları. FARKLI 10'un hepsi yeni eşlemenin beklenen sonucu (yeni1 ↔ son listesi de AYNI):
 - s04, s130, s163: yalnız devir reddine eklenen `aylar` alanı (['2026-05'] / ['2026-11'] / ['2026-12']).
 - s165: Sırayla Mahsup Et uygulandı → devir geçiyor (531 fark; taban sürücüde koşu hatasıydı).
 - s169: `yedekten` kilit açma sınırı çekmiyor → eski sürüm geçişi olay 6 → 2; Mutabakat 'ledger:rule-diff:1' uyarısı (senaryonun konusu fazla fiş — beklenen).
@@ -178,11 +176,22 @@ Yeni elle sınıflar (siniflama.json `sur8_252`, 125 kural; her biri kanıtlı):
 
 ## 17. COMMIT LİSTESİ (claude/ajan-252-sur8; taban c319431b4)
 
-{{COMMITLER}}
+- b26254a6e sur8 rapor: son UTC koşusu (SINIFLANMADI 0), öz denetim 20/20, gerileme 10 açıklanmış; SÜREN KOŞU İstanbul
+- 28da218d0 test(sur8): öz denetim iadekalem bozması iade kalemini hedefler; gerileme zamanlamayı dışarıda bırakır
+- 39e9e67f2 sürücü bakımı 8: dar elle sınıflar (s188 P yeni, s174a P aday, s67 R, s138b / s149c / s176 K, Ş12 / v2.4.9 aynı ad / kalemsiz iade / POS iadesi adımı / s169 ÖLÇÜLEMEDİ)
+- 44fa7a96f sürücü bakımı 8: yeni eşlemelere öz denetim bozmaları (kdvaylar, olayatla_sirayla / _kaynakpos / _iadeduzen, iadekalem, altdefter, atlandi)
+- 95d1c37be sur8 taslak: değişiklik 2, doğduğu yer ölçümleri, süren koşu yeni1-UTC
+- 7c0f12e93 sürücü bakımı 8: iade Düzenle eşlemesi, kilit açmadaki yedekten sınırı, N13 alt defter
+- 234826613 Sürücü bakımı 8: taban İstanbul tam; eşleme kodu 1 (Sırayla Mahsup Et, kaynaklı POS, KDV devir kodları, atlanan Excel, iade kalemi, gerileme sırası)
+- 7c542df36 Sürücü bakımı 8: SÜREN KOŞU taban İstanbul
+- 18994d364 Sürücü bakımı 8 (sürdürme): taban UTC koşusu tam — SÜREN KOŞU satırı sonuçla değişti
+- 171fdf1d2 Sürücü bakımı 8: eşleme tablosu eki (bakım 15–18 ↔ program; koddan önce)
+- f3d0567c2 Sürücü bakımı 8: rapor taslağı başladı (SÜREN KOŞU: taban UTC)
+- (son) sur8 rapor: son hâli — iki dilim tam, kanıt; bu commit dal ucudur
 
 ## 18. DAL UCU
 
-{{DALUCU}}
+`git ls-remote origin claude/ajan-252-sur8` son gönderimden sonra okunur ve devir iletisine yazılır; bu dosyanın girdiği commit dal ucudur (bir commit kendi kimliğini içeremez).
 
 ## 19. YENİDEN KOŞU KOMUTLARI (ağaç = dal ucu; not defteri /root/destek-ortam/sur8)
 
@@ -201,8 +210,8 @@ $ORTAK node test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo s188-b18-mahsuptan-s
 
 ## KABUL
 
-- A `git diff --stat t252-s7-d -- test/bagimsiz/muhasebe test/bagimsiz/cari` BOŞ. B `git diff --stat t252-s7-d -- server client tools package.json .github` BOŞ. C öz denetim 20 / 20 KIRMIZI. D gerileme: 10 FARKLI, hepsi açıklandı. E SINIFLANMADI UTC 0 · İstanbul (İSTANBUL KOŞUSU SÜRÜYOR).
-- Kanıt: docs/kanit/2026-12-10/sur8-{taban-UTC,taban-Istanbul,yeni1-UTC,son-UTC,son-Europe-Istanbul}.{json,log} + -ozet.json; sur8-oz-*.txt, sur8-gerileme-*.txt, sur8-sinif-*.txt, sur8-durdu-UTC.txt. Son koşu sırasında `devir_karsilastir.py`'nin yalnız `boz()` işlevi değişti (iadekalem süzgeci; olağan karşılaştırmaya etkisi yok); kanit kaydındaki commit 39e9e67 bu yüzden.
+- A `git diff --stat t252-s7-d -- test/bagimsiz/muhasebe test/bagimsiz/cari` BOŞ. B `git diff --stat t252-s7-d -- server client tools package.json .github` BOŞ. C öz denetim 20 / 20 KIRMIZI. D gerileme: 10 FARKLI, hepsi açıklandı. E SINIFLANMADI UTC 0 · İstanbul 0.
+- Kanıt: docs/kanit/2026-12-10/sur8-{taban-UTC,taban-Istanbul,yeni1-UTC,son-UTC,son-Europe-Istanbul}.{json,log} + -ozet.json; sur8-oz-*.txt, sur8-gerileme-*.txt, sur8-sinif-*.txt, sur8-durdu-UTC.txt. Son koşu sırasında `devir_karsilastir.py`'nin yalnız `boz()` işlevi değişti (iadekalem süzgeci; olağan karşılaştırmaya etkisi yok); sur8-son-UTC'nin kanit kaydındaki commit 39e9e67 bu yüzden; sur8-son-Europe-Istanbul'un b26254a (28da218d0'dan sonra yalnız rapor / kanıt dosyası değişti).
 
 ## EK — KOŞU KAYITLARI (zaman sıralı)
 
@@ -218,7 +227,7 @@ HEDEFLİ KOŞULAR (UTC; sınıflama dosyası henüz değişmedi): dene1 (değiş
 
 DOĞDUĞU YER ÖLÇÜMLERİ (ders 6; eski kod `git archive <rev> server client package.json test/helpers.mjs test/fixtures` ayrı klasörde + node_modules bağı, `--program`): s67 g2b / g2c (gecikmiş C2 program 0 · kâhin 10.000) 67b4de43 (sürücü bakımı 7 tabanı, 03.12) ve t252-s7-oncesi'nde AYNI fark → 7. adım getirmedi; kilit paketi (kilit tur 3) s73 g2b ile aynı kök (BM-SUR7-2 (3) / BM-KLDK-0 (5) 'program kararla — S-T4-1-K = A — uyumlu, bulgu değil → muhasebe kâhininin sonraki bakımına'); BM-KC35-1 (2) kâhinin 'yazıldığı anın kilidi' (Y11 / Y12) okumasının bağlar için güncel kilide çevrilmesi hâlâ yapılmadı → R (kâhin bakımı bekliyor). s174a (16 satır) 67b4de43'te ve t252-s7-oncesi'nde AYNI → 7. adım getirmedi. s188 (yeni P) t252-s7-oncesi'nde kural yok; KTA-2 (bfa7d0816) kuralı kodladı ama okuyucu bağı yok (`facts.kdvMahsupSonrasi` hiçbir yerde üretilmiyor — `git grep` bfa7d0816 yalnız preflight.mjs).
 
-SON KOŞULAR: sur8-son-UTC 17:4x UTC bitti (çıkış 1 = sınıflı farklar 'fail' sayılır; koşu hatası 0); sur8-son-Europe-Istanbul ölçüm kilidinde sırada (ana oturumun ölçümü).
+SON KOŞULAR: sur8-son-UTC 17:4x UTC bitti (çıkış 1 = sınıflı farklar 'fail' sayılır; koşu hatası 0); sur8-son-Europe-Istanbul 18:14–18:22 UTC (ölçüm kilidinde ~27 dk sırada bekledi; çıkış 1, koşu hatası 0). İki dilimin senaryo × sınıf tablosu ve DEVİR NEDEN DURDU dökümü BİREBİR aynı (diff boş).
 
 ## EK — HAZIRLIK
 - Ağaç `git reset --hard t252-s7-d` → `c319431b4 sınama (yerel): 7. adım s7-d — çalışma dalı (ZIP + O2 testleri, belgeler) birleşti` (doğrulandı 16:3x UTC).

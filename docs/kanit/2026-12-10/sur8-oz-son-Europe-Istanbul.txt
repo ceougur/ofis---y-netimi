@@ -1,0 +1,76 @@
+Europe-Istanbul    vade       s22-devir-temel                          KIRMIZI      kırmızı 0 → 2 · devir: account-59b3933a-2f9e-487f-ba34-85e79d2a01b3 açık kalem inv:invoice-5c0c1c33-d991-4470-bb1e-0759520197ff vadesi +1 gün
+                              devir acik_kalem:T1
+                              devir ekstre_satirlar:T1
+Europe-Istanbul    isaret     s22-devir-temel                          KIRMIZI      kırmızı 0 → 6 · devir: account-59b3933a-2f9e-487f-ba34-85e79d2a01b3 'Devir — Borç Toplamı' satırının yönü ters
+                              devir yeni:320|T1
+                              devir yeni:519
+                              devir yeni_ana:320
+                              devir yeni_ana:519
+                              devir ekstre_toplam:T1
+                              devir ekstre_satirlar:T1
+Europe-Istanbul    sira       s22-devir-temel                          KIRMIZI      kırmızı 0 → 1 · devir: kapanış fişleri N-01 ↔ N-07 yer değişti
+                              devir kapanis:fiş sırası
+Europe-Istanbul    aktarim    s47-m4-onceki-yil-kilitli                KIRMIZI      kırmızı 0 → 1 · devir: önceki yıl sonucu fişi onceki-yil-2024 çıkarıldı
+                              devir kapanis:onceki_yil 2024 fiş (570 / 580.2024)
+Europe-Istanbul    kart       s127-kd-kapali-odenmis-kart-devir        KIRMIZI      kırmızı 0 → 1 · devir: kapalı / ödenmiş kart plan-1c7b6c3a-b1e6-4163-a2d8-70d8cadf966a listeden düştü
+                              devir kart_var:TK3
+Europe-Istanbul    ondenetim  s124a-kd-acilis-olabilir-onay-devir      KIRMIZI      kırmızı 0 → 1 · devir_red: DURDURUR maddeleri kaldırıldı (devir geçer)
+                              RED #3 KAHIN_REDDETTI
+Europe-Istanbul    redkod     s139a-kd2-kilit-K-fis-yeni-yila          KIRMIZI      kırmızı 0 → 1 · olay 4: programın 'kural-farki-kilit' maddesi 'kural-farki' diye okundu
+                              RED #4 KOD_FARKLI
+Europe-Istanbul    olayatla   s143a-kd2-hesapsiz-pos-devir-kapanissiz  KIRMIZI      kırmızı 0 → 1 · olay 3 hesapsiz_pos atlandı (api_yok)
+                              OLAY #3 hesapsiz_pos api_yok
+Europe-Istanbul    olayatla_kilit s139b-kd2-kilit-tamamen-acilir           KIRMIZI      kırmızı 0 → 1 · olay 5 donem_kilidi_ac atlandı (api_yok)
+                              OLAY #5 donem_kilidi_ac api_yok
+Europe-Istanbul    olayatla_kapanis s143b-kd2-hesapsiz-pos-devir-kapanisli   KIRMIZI      kırmızı 0 → 1 · olay 4 devir_kapanisi atlandı (api_yok)
+                              OLAY #4 devir_kapanisi api_yok
+Europe-Istanbul    kayitgunu  s140-kd2-excel-kayit-tarihi-devir        KIRMIZI      kırmızı 0 → 8 · devir: EX3 (Kayıt Tarihi 2027-01-01) bir gün kaydı — maddesi K kapanışına eklendi
+                              devir arsiv:120|C2
+                              devir arsiv:519
+                              devir arsiv_ana:120
+                              devir arsiv_ana:519
+                              devir@sadece_bakiye arsiv:120|C2
+                              devir@sadece_bakiye arsiv:519
+Europe-Istanbul    poskod     s161-b15-pos-iade-asimi                  KIRMIZI      kırmızı 0 → 1 · olay 4: aşan POS iadesinin kodu 'period-locked' okundu
+                              RED #4 KOD_FARKLI
+Europe-Istanbul    olayatla_go gp01-b15-gider-odemesi-temel             KIRMIZI      kırmızı 0 → 1 · olay 2 odeme (GÖ) atlandı (api_yok)
+                              OLAY #2 odeme api_yok
+Europe-Istanbul    kdvaylar   s04-gider-yansitma-stopaj-devir          KIRMIZI      kırmızı 0 → 1 · olay 10: devir reddinin KDV aylarına 1999-01 eklendi
+                              RED #10 AYLAR_FARKLI
+Europe-Istanbul    olayatla_sirayla s165-b16-kdv-sirayla-mahsup              KIRMIZI      kırmızı 0 → 1 · olay 4 kdv_sirayla_mahsup atlandı (api_yok)
+                              OLAY #4 kdv_sirayla_mahsup api_yok
+Europe-Istanbul    olayatla_kaynakpos s187a-b18-pos-turleri-devirli            KIRMIZI      kırmızı 0 → 1 · olay 5 tahsilat atlandı (api_yok)
+                              OLAY #5 tahsilat api_yok
+Europe-Istanbul    olayatla_iadeduzen s177a-b17-odenmis-kart-iade-kilitten-sonra KIRMIZI      kırmızı 0 → 4 · olay 7 duzenle atlandı (api_yok)
+                              mz ana:120
+                              mz ana:610
+                              mz cari:C1
+                              OLAY #7 duzenle api_yok
+Europe-Istanbul    iadekalem  s176a-b17-acik-iade-devirli              KIRMIZI      kırmızı 40 → 42 · devir: account-2c7984f0-7b93-4854-aa77-8810c53ddf45 iade kaleminin açıklamasındaki belge no 'Devir: FIS2026000000001 Alıştan İade (05.12.2026)' → tanınmaz
+                              devir arsiv:120|C2
+                              devir arsiv:591
+                              devir arsiv_ana:120
+                              devir arsiv_ana:591
+                              devir yeni:120|C2
+                              devir yeni:591
+Europe-Istanbul    altdefter  s187a-b18-pos-turleri-devirli            KIRMIZI      kırmızı 0 → 6 · devir: digerAltDefter kalemleri çıkarıldı
+                              devir yeni:336.90
+                              devir yeni:519
+                              devir yeni_ana:336
+                              devir yeni_ana:519
+                              devir N13:336.90
+                              devir N13:519 (fiş − Σ vergi)
+Europe-Istanbul    atlandi    s181a-b17-excel-kartlari-tek-dosya-devirli KIRMIZI      kırmızı 0 → 19 · olay 1 taksit_excel: programın atladığı satır 'yapıldı' okundu
+                              devir cari_bakiye:C1
+                              devir cari_net:C1
+                              devir ekstre_cariler:küme
+                              devir ekstre_toplam:C1
+                              devir ekstre_satirlar:C1
+                              devir ekstre_aciklama:C1
+
+# tests 20
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

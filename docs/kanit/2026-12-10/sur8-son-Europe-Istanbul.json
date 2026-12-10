@@ -1,0 +1,32 @@
+{
+  "ad": "sur8-son-Europe-Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs --tz Europe/Istanbul --cikti /root/destek-ortam/sur8/cikti/son-Europe-Istanbul --veri /root/destek-ortam/sur8/tmp/veri-son-Europe-Istanbul --paralel 2",
+  "commit": "b26254a6e967db057f76e009210ebb0376990994",
+  "dal": "ajan-252-sur8",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T18:14:01.580Z",
+  "sure_sn": 495.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 12321,
+    "gecen": 11835,
+    "basarisiz": 122,
+    "iptal": 0,
+    "atlanan": 364
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 122 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/sur8/kanit/2026-12-10/sur8-son-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a9079eaca6ff59881",
+  "ham_cikti_sha256": "bca25cdf4d3a51e93d191904ae7f7303b3f916f10d028a2dd574451e40820c1a",
+  "ham_cikti_bayt": 147547
+}
