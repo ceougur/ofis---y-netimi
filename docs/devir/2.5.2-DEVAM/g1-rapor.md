@@ -97,7 +97,10 @@ aynı, Mutabakat temiz); taban = sen.
 Not: Cari Ekstre'nin devirli / devirsiz ilk satır ETİKETİ farklı ("Açılış (devir) / Devir Açılışı" ↔ "Devir / Dönem başı bakiye") — bakiye aynı; taban ile aynı (bu turun değişikliği değil).
 
 ## 9. 100 BİN BAYT BAYT
-(hız ölçümünün yanıt özetleri — §11)
+Temiz 100 bin verinin taze kopyasında yedi okuma (Cari Listesi, cari kartı — en çok satırlı cari, Cari Ekstre — aynı cari 2026, Cari Mizanı 2026, plan kartı — en çok satırlı kart, Alacak
+Yaşlandırma, Mutabakat tam tarama) eski ↔ yeni, 8 koşunun HEPSİNDE yanıt özeti AYNI (zaman alanları hariç sha256 ilk 16): Cari Listesi 34f888a6208b3833, cari kartı 824dcc8a4e93a23e,
+Cari Ekstre 8ea013ffa995d337, Cari Mizanı 7c33b5b4b0bf3286, plan kartı 278bc42648f878a9, Alacak Yaşlandırma 20320c71be81f300, Mutabakat b301a0f7c382b913 (hiz/hiz-s{1,2}.log).
+Not: bu veride Excel'den yüklenmiş kart 0, 2.4.9 kurallı bölge 0 (olc-g1 'veri' satırı) — değişen dal hiç çalışmıyor; aynılık beklenen.
 
 ## 10. DERS 59 (hangi yanlış kod bu testi geçerdi?) ve MUTANT TABLOSU (iki TZ; kopya /root/destek-ortam/g1/mut; betik g1-mutasyon.py; ham mutasyon/ ve mutasyon-ilk/)
 | mutant | ilk koşu (test 258b37ed8) | son koşu (test 73ec3c564) | yakalayan iddia |
@@ -116,7 +119,19 @@ bölgede, eski maddelerden biri bölge DIŞINDA' kartta (sınıf (a)) ayrışır
 donmuş satırlarda var, (a) testi M3'te de geçer). İki durumun ortak ön koşulu 'kilitli dönemde kayıtlı ama donmuş defterde maddesi olmayan kart' — program yoluyla kurulamıyor.
 Eksik test sayılmaz; SONRAKİ SÜRÜME (2.5.1'E BIRAK kuralı — yaşayan mutantın gösterdiği eksik test): veritabanına doğrudan yazılmış birim düzeyinde test (yalnız oldRulePinnedPlans).
 
-## 11. HIZ (100 bin temiz veri) — §15'e bakın (süren / DOĞRULANMADI)
+## 11. HIZ (100 bin temiz veri; `flock -x -w 3600 /root/destek-ortam/olcum.lock bash hiz.sh UTC "<sıra>" <etiket>`; her koşu taze kopya; okuma başına 3 tekrar)
+İki sıra: s1 = eski yeni yeni eski (13:33–13:36 UTC), s2 = yeni eski eski yeni (13:59–14:02 UTC). Koşu başındaki 1 dk yük > 2 → GEÇERSİZ (s1'in 1., s2'nin 1. koşusu); geçerli 3 + 3.
+| yol | eski medyan (ms; döngü en çok) | yeni medyan (ms; döngü en çok) | hüküm |
+|---|---|---|---|
+| Cari Listesi | 508 (1.272) | 498 (1.274) | aynı |
+| cari kartı | 118 (131) | 119 (130) | aynı |
+| Cari Ekstre | 117 (115) | 117 (0) | aynı |
+| Cari Mizanı | 1.158 (1.164) | 1.148 (1.242) | aynı |
+| plan kartı | 2 (0) | 2 (0) | aynı |
+| Alacak Yaşlandırma | 1.580 (1.463) | 1.434 (0) | aynı (gürültü) |
+| Mutabakat tam tarama | 5.447 (5.583) | 5.145 (5.847) | aynı (gürültü) |
+Koşu koşu tablo hiz/hiz-tablo.txt (betik hiz-tablo.py). s1'de yeni koşular cari kartı / Cari Ekstre'de ~20 ms yavaş göründü; s2'de sıra ters çevrilince eski de aynı düzeye çıktı (118 / 117)
+— sıra / ısınma etkisi, kod etkisi değil. Değişen dal bu veride çalışmıyor (§9); yük 5 dk ortalaması 1,8–3,4 (başka ajanlar). Kötüleşme YOK.
 
 ## 12. KÂHİN / SÜRÜCÜ — §15'e bakın
 

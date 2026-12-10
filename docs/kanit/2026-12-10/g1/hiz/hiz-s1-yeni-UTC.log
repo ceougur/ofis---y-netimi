@@ -1,0 +1,9 @@
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a3ca6cf092180ad48 · TZ UTC · yük 1.37 2.03 3.72
+veri: {"cari":"account-7377c48f-b750-41f3-a39e-61a732935357","kart":"plan-c5e883ca-b439-44c4-8203-dcdc1ee40085","yuklenenKart":0,"eskiKuralBolge":0}
+cariListesi: 200 · ms 1233 / 485 / 466 (medyan 485) · döngü en çok 1224 · özet 34f888a6208b3833 · satır 300
+cariKarti: 200 · ms 131 / 117 / 112 (medyan 117) · döngü en çok 129 · özet 824dcc8a4e93a23e · satır null
+cariEkstre: 200 · ms 114 / 112 / 115 (medyan 114) · döngü en çok 0 · özet 8ea013ffa995d337 · satır 111
+cariMizani: 200 · ms 1062 / 964 / 981 (medyan 981) · döngü en çok 1059 · özet 7c33b5b4b0bf3286 · satır 200
+planKarti: 200 · ms 3 / 2 / 1 (medyan 2) · döngü en çok 0 · özet 278bc42648f878a9 · satır null
+alacakYaslandirma: 200 · ms 1536 / 1465 / 1376 (medyan 1465) · döngü en çok 0 · özet 20320c71be81f300 · satır 200
+mutabakatTam: 200 · ms 5316 / 5200 / 5006 (medyan 5200) · döngü en çok 5008 · özet b301a0f7c382b913 · satır null
