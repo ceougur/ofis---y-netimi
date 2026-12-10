@@ -25,7 +25,7 @@ import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
 import { onBilgi, startGeriAl, waitUndo } from "./fixtures/devir-d4c1-ortak.mjs";
 import { ROOT, dataDigest, restart, takas } from "./fixtures/devir-d4b2-ortak.mjs";
 import { yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
-import { bitir001 } from "./fixtures/d4c3-ortak.mjs";
+import { bitir001, oturumOf } from "./fixtures/d4c3-ortak.mjs";
 
 const K = "2026-12-31";
 const NOW = { time: "2027-01-05T10:00:00+03:00", fixed: true };
@@ -516,5 +516,46 @@ describe("KTA-POS2 — kayıt tahsilatı + stok satışı izli devir → Devri Y
     assert.deepEqual(sonra.izCalisma, [done.yeniCalisma], "iz yeni çalışmada, tek çalışma");
     assert.notEqual(sonra.izCalisma[0], once.izCalisma[0]);
     assert.deepEqual({ ...sonra, izCalisma: null }, { ...once, izCalisma: null });
+  });
+
+  // Rolü bilen silme (renew.mjs): eski çalışmanın 'pos' rollü payments izi ancak oturumda iz kaynağı bekleyen POS'u olmaktan çıkarsa kalır. Bekleyen POS'lu bir kaydın her
+  // düzeltmesi (silme, tutar, tarih) K sonrası taksitlerine de dokunur → Yenile, "Düzeltme Yeni Yıla Dokunuyor" ile durur (bu sınama). Düzeltmesiz Bitir'de bütün izler yeni
+  // çalışmaya geçer — mutasyon M10 (silme satırı yok) bu yüzden YAŞADI: ulaşılabilen yollarda EŞDEĞER (rapor §MUTANT). DEVİR NEDEN DURDU: ileti ne oldu / neden / ne yapmalı /
+  // nereye dört alanıyla, Türkçe; durmadan sonra yeni yıl AYNEN (iz iki kayıt, K2 yerinde).
+  it("oturumda bekleyen POS'lu DOSYA-K2 tahsilatı silinir → Bitir DURUR ('Düzeltme Yeni Yıla Dokunuyor', dört alan, Türkçe); yeni yıl aynen: iz, Stok Listesi, Ocak 108, Mutabakat", async () => {
+    const snapshot = async s => {
+      const store = s.server.app.store;
+      const jan = await must("Ocak mizanı", s.api.get(`/api/workspace/ledger?${JAN}`));
+      const row = jan.trial.accounts.find(item => item.code === "108");
+      const stok = await must("Stok Listesi", s.api.get("/api/workspace/stock"));
+      return {
+        izKayit: store.all("SELECT case_key AS a, amount AS b FROM payments WHERE devir_role = 'pos' ORDER BY a").map(r => `${r.a}:${Number(r.b)}`),
+        izStok: store.all("SELECT qty AS a, amount AS b FROM stock_moves WHERE devir_role = 'pos' ORDER BY amount").map(r => `${Number(r.a)}:${Number(r.b)}`),
+        k2: store.get("SELECT COUNT(*) AS n FROM payments WHERE case_key = 'DOSYA-K2'").n,
+        stokListe: Object.fromEntries(stok.items.map(item => [item.name, [Number(item.qty), minor(item.value)]])),
+        ocak108: [minor(row?.debit), minor(row?.balance)],
+        mutabakat: (await must("Mutabakat", s.api.get("/api/workspace/ledger/integrity"))).checks.filter(check => check.ok === false).map(check => check.code),
+      };
+    };
+    const first = track(await boot({ now: NOW, env: ENV }));
+    await kur(first);
+    const { job } = await takas(first.api, { company: ROOT });
+    assert.equal(job.state, "done", JSON.stringify(job.nedenler || []).slice(0, 600));
+    const side = track(await restart(first, { now: NOW }));
+    const once = await snapshot(side);
+    assert.deepEqual([once.izKayit, once.k2, once.ocak108[0], once.mutabakat], [["DOSYA-K1:900", "DOSYA-K2:500"], 1, 222000, []]);
+    const oturum = await yenileBaslat(side.api, ROOT, { ikinciOnay: true });
+    const silinecek = side.server.app.store.get("SELECT id FROM payments WHERE case_key = 'DOSYA-K2'").id;
+    await must("K2 sil (Yenile oturumunda, eski yıl)", side.api.del(oturumOf(`/api/workspace/payments/${silinecek}`, ROOT, oturum)));
+    const done = await bitir001(side.api, oturum);
+    assert.equal(done.state, "stopped", JSON.stringify(done).slice(0, 600));
+    const neden = (done.nedenler || []).find(item => item.kod === "yenile:k-sonrasi");
+    assert.ok(neden, JSON.stringify(done.nedenler || []).slice(0, 600));
+    assert.equal(neden.baslik, "Düzeltme Yeni Yıla Dokunuyor");
+    assert.match(neden.neOldu, /31\.12\.2026 tarihinden sonra tarihli \d+ kayıt eklendi, değiştirildi ya da silindi/);
+    assert.ok(neden.neden && neden.neYapmali?.length && neden.nereye?.ekran, "dört alan");
+    assert.doesNotMatch(JSON.stringify([neden.baslik, neden.neOldu, neden.neden, neden.neYapmali]), /\b(error|undefined|null|stopped)\b/i);
+    const sonra = await snapshot(track(await restart(side, { now: NOW })));
+    assert.deepEqual(sonra, once);
   });
 });
