@@ -3,7 +3,7 @@
 Taban: t252-d2b = fdc1f9dd8 (doğrulandı: `git log --oneline -1` → fdc1f9dd8 "2.5.2: DALGA 2 birleşimi adayı …"). Yedek dalı: claude/ajan-252-kta-hazir.
 Ortam (başlangıç 09.12 ~14:22 UTC): yük 2,01 / 4 çekirdek, bellek boş 15 GB, disk boş 53 GB.
 
-SÜREN KOŞU: kâhin Europe/Istanbul (yeni kâhin-cari) + komşu p1a Europe/Istanbul (yarı parçalar, eşzamanlılık 1; çıktı not defteri kta-hazir/komsu-p1a-Europe_Istanbul.log) — 10.12 ~01:32 UTC. Kapsayıcı 10.12 00:22 UTC yeniden başladı: hız BA ondan ÖNCE bitmişti; eski kod kopyası diske yeniden kuruldu (/root/destek-ortam/kta-hazir-eski = git archive fdc1f9dd8). Biten: hız AB / BA / AB2, kâhin UTC, komşu p1 UTC yeniden (OOM).
+SÜREN KOŞU: YOK (10.12 02:53 UTC — bütün koşular bitti: hız AB / BA / AB2, kâhin iki TZ, komşu dört parça × iki TZ). Kapsayıcı 10.12 00:22 UTC yeniden başladı; eski kod kopyası diske yeniden kuruldu (/root/destek-ortam/kta-hazir-eski = git archive fdc1f9dd8).
 Biten: komşu p1 UTC 958/959 — banka-210-gg-kapi SIGKILL (OOM: koordinatör bildirimi, ~14:58–15:01 UTC bellek yetersizliği) → yeniden koşulacak.
 Kaynak daraltması (koordinatör 09.12 ~15:00): /dev/shm'de en çok BİR eski kod kopyası — v2.5.1 kopyası silindi (fikstür commit'li; yeniden üretim `git archive v2.5.1`).
 
@@ -168,6 +168,16 @@ mutabakat-cekirdek, mutabakat-yil-donumu, banka-210-mutabakat-araci, sema-kapisi
 | p2b (48) | UTC | 451 / 451 | archive_refs sayan diğer üç test (devir-d4a2-defter, devir-d4a7-yenile-okuyucu, devir-d4c3-g) p2'de GEÇTİ |
 | p2a (49) | Europe/Istanbul | 316 / 316 | uyarlanmış is5 dahil |
 | p2b (48) | Europe/Istanbul | 451 / 451 | |
+| p3a (49) | UTC | 561 / 561 | ders 60: guvenilirlik-221-* beşi; ders 58: kanit-araci, lisans-servisi-izolasyonu |
+| p3b (48) | UTC | 668 / 668 | |
+| p3a (49) | Europe/Istanbul | 561 / 561 | |
+| p3b (48) | Europe/Istanbul | 668 / 668 | |
+| p4a (47) | UTC | 641 / 641 | ders 60: mutabakat-213 / -araci-uyari-250 / -cekirdek / -yil-donumu; sema-kapisi-bs7; ders 58: platform-tasinabilirlik |
+| p4b (47) | UTC | 604 / 604 | ders 58: yazim-duzeni; yedek-220 / -inceleme; banka-210-mutabakat-araci |
+| p4a (47) | Europe/Istanbul | 641 / 641 | |
+| p4b (47) | Europe/Istanbul | 604 / 604 | |
+SONUÇ: 385 dosya × iki TZ — 0 iptal, 0 atlanan; tek gerçek uyumsuzluk devir-d4a12-is5 (5a) (beklenen nedenle, test uyarlandı, iki TZ'de yeniden yeşil); diğer iki düşüş ortam kaynaklı
+(OOM SIGKILL — yeniden koşuldu ve geçti; yük 8'de zamanlama testi — tek başına ve öbür TZ'de geçti). Parça listeleri kta-hazir-komsu-p{1..4}{,a,b}.txt; sarıcılar kta-hazir-{kos,komsu-kos,kanit-kopya}.sh.txt.
 DEĞİŞEN ESKİ TEST: `test/devir-d4a12-is5.test.mjs` (5a) — önce: elle eklenen 1 satırdan sonra archive_refs = 1 beklenir, geri yüklemeden sonra 1. Sonra: önce / sonra sayısı
 `tür işareti + 1` olarak okunup EŞİTLİK denetlenir (sıfırlamadan sonra 0 denetimi AYNEN). Testin amacı (sıfırlama başvuruyu siler, geri yükleme geri getirir) değişmedi; ders 59: yalnız işaret
 yazmayan ya da geri yüklemede işareti kaybeden kod eşitliği bozar.

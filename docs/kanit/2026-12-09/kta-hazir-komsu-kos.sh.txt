@@ -1,0 +1,11 @@
+#!/bin/bash
+# KTA-HAZIR komşu yarı parçası: komsu-kos.sh <parça: p1a ...> <TZ> — eşzamanlılık 1 (koordinatör 10.12 01:16), süre 1800 sn, yük kilidi PAYLAŞILAN.
+S=/tmp/claude-0/s/464153500745/scratchpad/kta-hazir
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a01d1b56ed0b84622
+T=$(echo "$2" | tr / _)
+echo "başlangıç $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg) · bellek kullanılabilir $(free -g | awk '/Mem/{print $7}') GB"
+TZLER=$2 SURE=1800 EK=--test-concurrency=1 timeout -k 5 2000 bash /root/destek-ortam/yuk-kilit.sh bash $S/kos.sh $W kta-hazir-komsu-$1 $(cat $S/komsu-$1.txt) > $S/komsu-$1-$T.log 2>&1
+C=$?
+echo "çıkış $C · bitiş $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg)"
+grep -E "^\[kanit\] kta-hazir|^  ✖" $S/komsu-$1-$T.log | cut -c1-300
+exit $C
