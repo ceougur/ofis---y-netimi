@@ -1,0 +1,62 @@
+TAP version 13
+# (node:9801) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9801) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# KTA-POS iade ölçümü: {"devirsiz":{"posBekleyenNet":-72520,"b108":-73450,"b519":0,"h653":-1550,"b102":309020,"iadeler":[{"asil":"psale-09158afc-0cef-4fcf-a8e7-d285cdbff3e2","brut":15000,"komisyon":0,"net":14370,"taksit":"15000/525/2027-01-27"},{"asil":"psale-26dfaca1-be54-4ff2-bfef-9d8399d0aa97","brut":30000,"komisyon":0,"net":28950,"taksit":"30000/1050/2027-01-27"},{"asil":"psale-28388223-57e1-414b-b793-5c95d36fe4be","brut":10000,"komisyon":0,"net":9700,"taksit":"10000/250/2027-01-27"},{"asil":"psale-b5a4bd5e-0f62-40fd-a375-a6a16bc14de9","brut":20000,"komisyon":0,"net":19500,"taksit":"20000/500/2027-01-27"}],"mutabakat":[],"cari":{"t":810000,"u":425000,"f":60000,"g":10000}},"devirli":{"posBekleyenNet":-72520,"b108":-73450,"b519":0,"h653":-1550,"b102":309020,"iadeler":[{"asil":"psale-09158afc-0cef-4fcf-a8e7-d285cdbff3e2","brut":15000,"komisyon":0,"net":14370,"taksit":"15000/525/2027-01-27"},{"asil":"psale-26dfaca1-be54-4ff2-bfef-9d8399d0aa97","brut":30000,"komisyon":0,"net":28950,"taksit":"30000/1050/2027-01-27"},{"asil":"psale-28388223-57e1-414b-b793-5c95d36fe4be","brut":10000,"komisyon":0,"net":9700,"taksit":"10000/250/2027-01-27"},{"asil":"psale-b5a4bd5e-0f62-40fd-a375-a6a16bc14de9","brut":20000,"komisyon":0,"net":19500,"taksit":"20000/500/2027-01-27"}],"mutabakat":[],"cari":{"t":810000,"u":425000,"f":60000,"g":10000}}}
+# Subtest: KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden
+    # Subtest: POS İadesi (yeni yıl) — fatura peşini (600 / 500) ve kısmi kayıt (taşınan taksit 400 / 300) iadesi: devirli = devirsiz (kabul, iade taksiti, POS Bekleyen, 108 / 519 / 653 / 102, Mutabakat)
+    ok 1 - POS İadesi (yeni yıl) — fatura peşini (600 / 500) ve kısmi kayıt (taşınan taksit 400 / 300) iadesi: devirli = devirsiz (kabul, iade taksiti, POS Bekleyen, 108 / 519 / 653 / 102, Mutabakat)
+      ---
+      duration_ms: 411.862412
+      type: 'test'
+      ...
+# \# KTA-POS iade tavanı: {"devirsiz":{"status":200,"kod":"","ileti":""},"borc-alacak":{"status":409,"kod":"pos-refund-exceeds","ileti":"İade toplamı satışı aşıyor: satış 400,00 TL, önceki iadeler 300,00 TL, bu iade 500,00 TL."},"sadece-bakiye":{"status":409,"kod":"pos-refund-exceeds","ileti":"İade toplamı satışı aşıyor: satış 400,00 TL, önceki iadeler 300,00 TL, bu iade 500,00 TL."}}
+    # Subtest: POS İadesi (yeni yıl) — kısmi kaydın iade TAVANI: taşınan kısmı (400) aşan iade (ölçüm; ayrım KULLANICIYA SORULMALI)
+    ok 2 - POS İadesi (yeni yıl) — kısmi kaydın iade TAVANI: taşınan kısmı (400) aşan iade (ölçüm; ayrım KULLANICIYA SORULMALI)
+      ---
+      duration_ms: 32.023511
+      type: 'test'
+      ...
+    1..2
+ok 1 - KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden
+  ---
+  duration_ms: 7643.084194
+  type: 'suite'
+  ...
+# (node:9801) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9801) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# KTA-POS iade ölçümü: {"devirsiz":{"posBekleyenNet":-72520,"b108":-73450,"b519":0,"h653":-1550,"b102":309020,"iadeler":[{"asil":"psale-10b2c84d-02a2-4667-9170-9b6cc78d380a","brut":20000,"komisyon":0,"net":19500,"taksit":"20000/500/2027-01-27"},{"asil":"psale-3de74267-f2ca-4647-9bcd-5e461d13f811","brut":10000,"komisyon":0,"net":9700,"taksit":"10000/250/2027-01-27"},{"asil":"psale-5ba29d58-5c7c-41aa-b17b-004141abc6e0","brut":15000,"komisyon":0,"net":14370,"taksit":"15000/525/2027-01-27"},{"asil":"psale-62f4c4af-0184-4aa3-b41c-47dde20b342f","brut":30000,"komisyon":0,"net":28950,"taksit":"30000/1050/2027-01-27"}],"mutabakat":[],"cari":{"t":810000,"u":425000,"f":60000,"g":10000}},"devirli":{"posBekleyenNet":-72520,"b108":-73450,"b519":0,"h653":-1550,"b102":309020,"iadeler":[{"asil":"psale-10b2c84d-02a2-4667-9170-9b6cc78d380a","brut":20000,"komisyon":0,"net":19500,"taksit":"20000/500/2027-01-27"},{"asil":"psale-3de74267-f2ca-4647-9bcd-5e461d13f811","brut":10000,"komisyon":0,"net":9700,"taksit":"10000/250/2027-01-27"},{"asil":"psale-5ba29d58-5c7c-41aa-b17b-004141abc6e0","brut":15000,"komisyon":0,"net":14370,"taksit":"15000/525/2027-01-27"},{"asil":"psale-62f4c4af-0184-4aa3-b41c-47dde20b342f","brut":30000,"komisyon":0,"net":28950,"taksit":"30000/1050/2027-01-27"}],"mutabakat":[],"cari":{"t":810000,"u":425000,"f":60000,"g":10000}}}
+# Subtest: KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.5.1'in GERÇEK kodundan
+    # Subtest: POS İadesi (yeni yıl) — fatura peşini (600 / 500) ve kısmi kayıt (taşınan taksit 400 / 300) iadesi: devirli = devirsiz (kabul, iade taksiti, POS Bekleyen, 108 / 519 / 653 / 102, Mutabakat)
+    ok 1 - POS İadesi (yeni yıl) — fatura peşini (600 / 500) ve kısmi kayıt (taşınan taksit 400 / 300) iadesi: devirli = devirsiz (kabul, iade taksiti, POS Bekleyen, 108 / 519 / 653 / 102, Mutabakat)
+      ---
+      duration_ms: 443.374323
+      type: 'test'
+      ...
+# \# KTA-POS iade tavanı: {"devirsiz":{"status":200,"kod":"","ileti":""},"borc-alacak":{"status":409,"kod":"pos-refund-exceeds","ileti":"İade toplamı satışı aşıyor: satış 400,00 TL, önceki iadeler 300,00 TL, bu iade 500,00 TL."},"sadece-bakiye":{"status":409,"kod":"pos-refund-exceeds","ileti":"İade toplamı satışı aşıyor: satış 400,00 TL, önceki iadeler 300,00 TL, bu iade 500,00 TL."}}
+    # Subtest: POS İadesi (yeni yıl) — kısmi kaydın iade TAVANI: taşınan kısmı (400) aşan iade (ölçüm; ayrım KULLANICIYA SORULMALI)
+    ok 2 - POS İadesi (yeni yıl) — kısmi kaydın iade TAVANI: taşınan kısmı (400) aşan iade (ölçüm; ayrım KULLANICIYA SORULMALI)
+      ---
+      duration_ms: 31.317995
+      type: 'test'
+      ...
+    1..2
+ok 2 - KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.5.1'in GERÇEK kodundan
+  ---
+  duration_ms: 7523.86193
+  type: 'suite'
+  ...
+1..2
+# tests 4
+# suites 2
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15640.709367
+
+[kanit] ktapos2-taban-tavan-Europe-Istanbul: GEÇTİ · çıkış 0 · 4/4 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit a2564b4 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
