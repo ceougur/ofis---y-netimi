@@ -2,7 +2,7 @@
 
 Taban: t252-ktb-taban = a95d08a5f (doğrulandı: `git log --oneline -1`). Yedek dalı: claude/ajan-252-ktb.
 
-SÜREN KOŞU: yok.
+SÜREN KOŞU: mutant koşusu (/root/destek-ortam/ktb/mut.sh, 03:40 UTC; çıktı /root/destek-ortam/ktb/mutant/, özet mutant-ozet.txt).
 
 ## 0. TABAN YEŞİL Mİ (iki TZ)
 Değişecek alanın testleri (KDV mahsup / ön denetim / KDV Özeti zinciri / O1 / O2 / yaşlandırma / sıfırlama) — 11 dosya, 44 test:
