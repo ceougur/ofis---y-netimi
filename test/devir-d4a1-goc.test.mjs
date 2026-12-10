@@ -90,7 +90,7 @@ describe("D4a tur 1 — v2.5.0'ın GERÇEK verisinde zincirleme göç (54 → 57
   it("şema 57; göç öncesi yedek alındı", () => {
     assert.equal(server.app.store.get("PRAGMA user_version").user_version, 67); // 2.5.2 D4a TUR 6 — BEKLENTİ BİLEREK DEĞİŞTİ (göç 60–63 eklendi (kayıt tahsilatı açılışı, ürün kartı fiyat geçmişi, BM-6 devir_role, KDV Özeti detayı)); 2.5.2 D4a tur 2 — BEKLENTİ BİLEREK DEĞİŞTİ (göç 58 / 59) — KTA-POS2: BEKLENTİ BİLEREK DEĞİŞTİ (göç 67)
     const names = readdirSync(path.join(root, "backups"), { recursive: true }).map(String);
-    assert.ok(names.some(name => name.includes("pre-migration-v63")), `göç öncesi yedek: ${names.join(", ")}`);
+    assert.ok(names.some(name => name.includes("pre-migration-v67")), `göç öncesi yedek: ${names.join(", ")}`);
   });
 
   it("olaylar rowid'leriyle (boşluk dahil) ve değerleriyle AYNEN; devir_run boş", () => {

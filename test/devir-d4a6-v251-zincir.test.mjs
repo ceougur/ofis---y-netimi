@@ -82,7 +82,7 @@ describe("D4a TUR 6 — İş 5: v2.5.1'in GERÇEK verisinde zincirleme göç (54
     const store = devirsiz.side.store;
     assert.equal(store.get("PRAGMA user_version").user_version, 67); // KTA-POS2: BEKLENTİ BİLEREK DEĞİŞTİ (göç 67 — bekleyen POS izinin rolü)
     const names = readdirSync(path.join(devirsiz.root, "backups"), { recursive: true }).map(String);
-    assert.ok(names.some(name => name.includes("pre-migration-v63")), `göç öncesi yedek: ${names.join(", ")}`);
+    assert.ok(names.some(name => name.includes("pre-migration-v67")), `göç öncesi yedek: ${names.join(", ")}`);
     for (const [table, n] of Object.entries(OLD.sayilar)) assert.equal(store.get(`SELECT COUNT(*) AS n FROM ${table}`).n, n, `${table} satır sayısı`);
     for (const table of ["vat_openings", "archive_refs", "payment_openings", "stock_price_history", "vat_invoice_openings"]) assert.equal(store.get(`SELECT COUNT(*) AS n FROM ${table}`).n, 0, `${table} boş`);
     assert.equal(store.get("SELECT COUNT(*) AS n FROM account_entries WHERE devir_role <> ''").n, 0, "devir_role boş");

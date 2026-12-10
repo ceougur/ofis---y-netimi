@@ -90,7 +90,7 @@ describe("D4a tur 2 — v2.5.0'ın GERÇEK verisinde zincirleme göç (54 → 59
     // 2.5.2 D4a TUR 6 — BEKLENTİ BİLEREK DEĞİŞTİ: göç 60–63 eklendi (kayıt tahsilatı açılışı, ürün kartı fiyat geçmişi, BM-6 devir_role, KDV Özeti detayı) (yedeğin adı son göçün numarasını taşır).
     assert.equal(store.get("PRAGMA user_version").user_version, 67); // KTA-POS2: BEKLENTİ BİLEREK DEĞİŞTİ (göç 67 — bekleyen POS izinin rolü)
     const names = readdirSync(path.join(root, "backups"), { recursive: true }).map(String);
-    assert.ok(names.some(name => name.includes("pre-migration-v63")), `göç öncesi yedek: ${names.join(", ")}`);
+    assert.ok(names.some(name => name.includes("pre-migration-v67")), `göç öncesi yedek: ${names.join(", ")}`);
     assert.equal(store.get("SELECT COUNT(*) AS n FROM vat_openings").n, 0);
     assert.equal(store.get("SELECT COUNT(*) AS n FROM archive_refs").n, 0);
     assert.equal(store.get("SELECT COUNT(*) AS n FROM cheque_events").n, OLD.olaylar.length);
