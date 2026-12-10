@@ -87,13 +87,13 @@ describe("KTB (d)(a) — v2.5.1'in GERÇEK verisinde devirli Alacak Yaşlandırm
     it(`${option}: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz`, async () => {
       const a = await agingOf(devirsiz.api);
       const b = await agingOf(devirli[option].api);
-      // BAŞ MİMAR KARARI GEREKİYOR (KTB raporu, (d)(a) bulgusu): devrin şüpheli alacak satırı (`devir-<yıl>-supheli-<kayıt>`, vadesiz, 01.01 tarihli) kalanı devir gününden yaşlanır
-      // (devirsizde şüpheli tutar altındaki borcun hareket gününden — fikstürde 01.09.2026 → 90+); o carinin DİLİMLERİ karar gelene kadar karşılaştırma dışı, Vade Gecikme /
-      // Şüpheli / Toplam Gecikmiş / Toplam yine eşit olmalı. Öbür bütün carilerde satır AYNEN.
-      const supheli = new Set(devirli[option].store.all("SELECT DISTINCT a.name FROM account_entries e JOIN accounts a ON a.id = e.account_id WHERE e.devir_run <> '' AND e.id LIKE 'devir-____-supheli-%'").map(row => row.name));
-      assert.deepEqual([...supheli], ["Şüpheli Müşteri"], "ön koşul: fikstürde şüpheli devir satırı olan tek cari");
+      // 2.5.2 birleşik tur D (4) — BEKLENTİ BİLEREK DEĞİŞTİ (BM-KTB-R (a), BAŞ MİMAR KARARI B): devrin şüpheli alacak satırı (`devir-<yıl>-supheli-<kayıt>`) planın yazdığı ASIL günle
+      // (borcun hareket günü — fikstürde 01.09.2026; kaydın günü 15.09.2026) yaşlanır → 'Şüpheli Müşteri'nin dilimleri de devirli = devirsiz (90+ 1.800; önceden 1–30 Gün 1.300 + 90+ 500
+      // olduğu için karşılaştırma dışı tutuluyordu). Bütün carilerde satır AYNEN.
+      const supheli = devirli[option].store.all("SELECT a.name, e.due_date AS vade FROM account_entries e JOIN accounts a ON a.id = e.account_id WHERE e.devir_run <> '' AND e.id LIKE 'devir-____-supheli-%'").map(row => [row.name, row.vade]);
+      assert.deepEqual(supheli, [["Şüpheli Müşteri", "2026-09-01"]], "ön koşul: fikstürde şüpheli devir satırı olan tek cari; vadesi borcun asıl günü (kaydın günü değil)");
       const names = [...new Set([...a.rows.keys(), ...b.rows.keys()])];
-      const view = (name, row) => (row && supheli.has(name) ? [row[0], row[1], row[8], row[9], row[10]] : strip(row || null));
+      const view = (name, row) => strip(row || null);
       const diffs = names.filter(name => JSON.stringify(view(name, a.rows.get(name))) !== JSON.stringify(view(name, b.rows.get(name)))).map(name => ({ cari: name, devirsiz: a.rows.get(name) || null, devirli: b.rows.get(name) || null }));
       assert.deepEqual(diffs, [], JSON.stringify(diffs, null, 1));
       assert.ok(names.length >= 4, `ön koşul: karşılaştırılan cari sayısı ${names.length}`);

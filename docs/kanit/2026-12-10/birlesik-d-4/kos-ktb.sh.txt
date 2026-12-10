@@ -1,0 +1,13 @@
+#!/bin/bash
+# Birleşik D (4) KTB (a) ölçümü: ktb-olc.mjs taban (eski kopya) ve yeni ağaçta; TZ listesi ($2, varsayılan UTC). Çıktı /root/destek-ortam/birlesik-d/ktb-<taraf>-<tz>.json
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec
+E=/root/destek-ortam/birlesik-d/eski
+TZS=${2:-UTC}
+for taraf in ${1:-eski yeni}; do
+  R=$W; [ "$taraf" = eski ] && R=$E
+  for tz in $TZS; do
+    s=$(echo $tz | tr / _)
+    ( cd "$R" && ROOT=$R TZ=$tz TMPDIR=/root/destek-ortam/birlesik-d/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 timeout -k 5 900 bash /root/destek-ortam/yuk-kilit.sh node /root/destek-ortam/birlesik-d/betik/ktb-olc.mjs > /root/destek-ortam/birlesik-d/ktb-$taraf-$s.json 2>/root/destek-ortam/birlesik-d/ktb-$taraf-$s.err )
+    echo "$taraf $tz rc=$?"
+  done
+done

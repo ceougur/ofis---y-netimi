@@ -756,7 +756,9 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
     if (row.kalanMinor > 0 && row.cari) {
       if (!accountExists.get(row.cari)) throw Object.assign(new Error(`devir: şüpheli kaydın carisi bulunamadı (${row.cari})`), { devirNeden: "yazim-reddedildi" });
       const note = `Devir: Şüpheli Alacak (Kayıt ${String(row.kayitTarihi || "").split("-").reverse().join(".")})`;
-      insertEntry.run(row.kimlik, row.cari, "debt", row.kalanMinor / 100, row.tarih || next, note, "", "", 1, by, dayStart, runId, "");
+      // 2.5.2 birleşik tur D (4) — BM-KTB-R (a): vade = planın asıl günü (borcun devirsiz yaşlandırmadaki günü) — Alacak Yaşlandırma devir satırını vadesiyle okur (devirli = devirsiz);
+      // şüpheli pay gecikmişe girmez (borç sırası şüpheliyi düşer), bakiye / defter değişmez. Eski plan (vade yok) eskisi gibi boş.
+      insertEntry.run(row.kimlik, row.cari, "debt", row.kalanMinor / 100, row.tarih || next, note, row.vade || "", "", 1, by, dayStart, runId, "");
       written.cari += 1;
     }
     written.supheli += 1;

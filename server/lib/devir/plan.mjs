@@ -486,6 +486,13 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       if (rowsMinor !== out.balance) problems.push({ kod: "cari-satir-farki", cari: id, hesap: account, beklenenMinor: out.balance, bulunanMinor: rowsMinor });
       cover(account, "", id, out.balance);
       const doubtful = mine ? doubtfulByParty.get(id) : null;
+      // 2.5.2 birleşik tur D (4) — BM-KTB-R (a), BAŞ MİMAR KARARI B: şüpheli alacak devir satırının ASIL günü planda (okuyucu not metnini ayrıştırmaz; tek kaynak plan). Şüpheli pay
+      // borç sırasında kalemlere düşülmüştür (item.doubtful); asıl gün o kalemin devirsiz yaşlandırmadaki günüdür — faturada vadesi, faturasız harekette hareket günü (kalem satırlarıyla
+      // aynı düzen: fatura kalemi vadesiyle, cari kalemi hareket gününden yaşlanır). Birden çok kalemde pay varsa EN ESKİ gün (devirsiz dağıtım kalanı en eski harekete bırakır).
+      if (doubtful?.remainingMinor) {
+        const days = items.filter(item => minorOf(item.doubtful) > 0).map(item => (item.invoiceId ? item.vade || item.date : item.date)).filter(Boolean).sort(cmp);
+        if (days.length) doubtful.asilGun = days[0];
+      }
       if (!out.rows.length && !doubtful?.remainingMinor && !doubtful?.provisionMinor && !mine) continue;
       accounts.push({
         cari: id,
@@ -510,7 +517,7 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
   const doubtful = [];
   for (const [party, row] of [...doubtfulByParty.entries()].sort(([a], [b]) => cmp(a, b))) {
     for (const record of row.records.sort((a, b) => cmp(a.date, b.date) || cmp(a.id, b.id))) {
-      doubtful.push({ kimlik: `devir-${year}-supheli-${record.id}`, kayit: record.id, cari: party, tarih: nextDay, kayitTarihi: record.date, kalanMinor: record.remainingMinor, karsilikMinor: record.provisionMinor, ...(record.invoiceNo ? { faturaNo: record.invoiceNo } : {}) });
+      doubtful.push({ kimlik: `devir-${year}-supheli-${record.id}`, kayit: record.id, cari: party, tarih: nextDay, vade: row.asilGun || "", kayitTarihi: record.date, kalanMinor: record.remainingMinor, karsilikMinor: record.provisionMinor, ...(record.invoiceNo ? { faturaNo: record.invoiceNo } : {}) });
     }
     cover("128", "", party, row.remainingMinor);
   }
