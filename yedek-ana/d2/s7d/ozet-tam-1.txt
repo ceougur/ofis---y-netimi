@@ -1,0 +1,3 @@
+16:40:23 BAŞLADI tam-1 s7-d c319431b4; yük 0.03 0.58 1.29 2/161 18936; disk 22G; grup bellek 8843 / 13674 MB
+16:40:23 BAŞLA s7d-tam-UTC-p00 (TZ=UTC) yük 0.03 0.58 1.29; grup bellek 8844 / 13674 MB
+16:50:46 BİTTİ s7d-tam-UTC-p00 çıkış 1; # tests 1666 # pass 1664 # fail 2 # cancelled 0 # skipped 0 ; [kanit] s7d-tam-UTC-p00: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 1664/1666 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit c319431 +1 izlenmeyen · linux 6.18.44-fc-v1; grup bellek 12778 / 13674 MB

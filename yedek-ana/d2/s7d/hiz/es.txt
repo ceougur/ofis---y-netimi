@@ -1,0 +1,4 @@
+EŞDEĞERLİK 7. adım · 16:44:25 · yük 3.37 1.88 1.63 · bellek boş 14 GB
+=== es taban · 16:44:34 · yük 3.51 1.93 1.65
+çıkış 0 · bitti · geçerli HAYIR (1 dk yük > 2) · yük başta 3.51 1.93 1.65 · sonda 6.10 3.94 2.51
+=== es yeni · 16:47:57 · yük 6.10 3.94 2.51
