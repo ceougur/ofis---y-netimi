@@ -5,3 +5,5 @@
 Auto-merging server/lib/devir/apply.mjs
 Auto-merging server/routes/accounts.mjs
 03:20:59 BİRLEŞİK = 7baebec51 (üstler: cfee96018119b0faad439a46201695422ee6947f + f0ddf68a5 + 53cbdc316); ağaç 0 değişik
+03:21:01 BAŞLA yk-ktax-yeni-UTC (TZ=UTC) yük 0.36 0.50 1.60
+03:21:12 BİTTİ yk-ktax-yeni-UTC çıkış 0
