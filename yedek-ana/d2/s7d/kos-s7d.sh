@@ -12,7 +12,7 @@ Y=/root/destek-ortam/ana-yedek
 D=$Y/yedek-ana/d2/s7d
 KD=$D/kanit
 W=/root/destek-ortam/ana-yk/s7c-ci
-IS=${1:?iş adı: e2e | tam-1 | tam-2 | komsu-1 | komsu-2}
+IS=${1:?iş adı: e2e | tam-1 | tam-1b | tam-2 | komsu-1 | komsu-2}
 CG=/sys/fs/cgroup/memory$(grep ':memory:' /proc/self/cgroup | cut -d: -f3)
 grup() { [ -r "$CG/memory.usage_in_bytes" ] && echo "grup bellek $(( $(cat $CG/memory.usage_in_bytes) / 1048576 )) / $(( $(cat $CG/memory.limit_in_bytes) / 1048576 )) MB"; }
 export HUKUK_LICENSE_URL=http://127.0.0.1:9
@@ -64,10 +64,10 @@ case $IS in
     for e in senaryo-kta-x-pos-devir-252 senaryo-kta2-ileti-252 senaryo-ktaiade-iade-devir-252 senaryo-ktapos-devir-252 senaryo-ktb-sirayla-mahsup-252 senaryo-d5-devir-252 senaryo-d5t3-v251; do
       kos s7d-e2e-$e-IST Europe/Istanbul 1200 node test/e2e/$e.mjs
     done ;;
-  tam-1|tam-2)
+  tam-1|tam-1b|tam-2)
     exec 9>/root/destek-ortam/tam-npm-test.lock
     flock -n 9 || { echo "$(date -u +%H:%M:%S) tam npm test kilidi DOLU — durdu" >> "$OZ"; yedekle "kilit dolu"; exit 1; }
-    case $IS in tam-1) PS="00 01 02";; tam-2) PS="03 04";; esac
+    case $IS in tam-1) PS="00 01 02";; tam-1b) PS="01 02";; tam-2) PS="03 04";; esac  # tam-1b: 10.12 ~17:00 kopmasında yarım kalan p01 + p02 (p00 bitmişti — D BM-KOPMA-1012)
     for p in $PS; do kos s7d-tam-UTC-p$p UTC 2700 node --disable-warning=ExperimentalWarning --test --test-concurrency=1 $(cat "$D/tum-p$p"); done ;;
   komsu-1|komsu-2)
     case $IS in komsu-1) PS="00 01";; komsu-2) PS="02 03";; esac
