@@ -1,0 +1,19 @@
+zorla kopya yazıldı
+zorla kopya yazıldı
+kopyalar: 164M
+== (3) mobil-ozet-olcek-247 (Linux, Node v22.23.5) yük başta: 0.36 0.16 0.06 1/149 1013
+yeni #1 çıkış 1 ·  · # fail 1
+eski #1 çıkış 1 ·  · # fail 1
+yeni #2 çıkış 1 ·  · # fail 1
+eski #2 çıkış 1 ·  · # fail 1
+yeni #3 çıkış 1 ·  · # fail 1
+eski #3 çıkış 1 ·  · # fail 1
+yük sonda: 0.36 0.16 0.06 1/152 1131
+== (2) edm-gercek-duzenek (yeni) yük başta: 0.36 0.16 0.06 1/152 1134
+edm yeni çıkış 0 · # tests 17 # pass 17 # fail 0 # cancelled 0 
+e2e yeni senaryo-d4a11-rapor-merkezi-252 çıkış 0 · Senaryo D4a TUR 11 İş R (Rapor Merkezi düşen ön izleme): 22 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo- · 
+e2e yeni senaryo-d4a11-zorla-ci1166 çıkış 1 · Senaryo D4a TUR 11 İş R (Rapor Merkezi düşen ön izleme): 21 geçti, 1 kaldı. Ekranlar: test/e2e/artifacts/senaryo- ·   ✗ (b) bağlanışta eşitleme gerçekten oldu (eşitleme 0) — adım ayırt edici 
+e2e eski senaryo-d4a11-rapor-merkezi-252 çıkış 0 · Senaryo D4a TUR 11 İş R (Rapor Merkezi düşen ön izleme): 22 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo- · 
+e2e eski senaryo-d4a11-zorla-ci1166 çıkış 1 · Senaryo D4a TUR 11 İş R (Rapor Merkezi düşen ön izleme): 21 geçti, 1 kaldı. Ekranlar: test/e2e/artifacts/senaryo- ·   ✗ (b) bağlanışta eşitleme gerçekten oldu (eşitleme 0) — adım ayırt edici 
+BİTTİ 00:36 yük 4.12 3.29 1.58 3/212 4402
+cikis=0

@@ -177,6 +177,11 @@ try {
   await shot("n0-ag-hatasiz");
 
   // T1 — ön izleme ağ hatasıyla düşer; Başlangıç'a bugünden farklı tarih yazılır, Ön İzle'ye basılmaz; başka kullanıcı nakit tahsilat girer.
+  // (b)'nin ön koşulu (ders 20; CI #1166 c5579a16e'de kırmızı): düşen okumanın işareti planlı yenilemede (hello) eşitlemeyle silinir — o yenileme düşüşle
+  // 'before1' arasına denk gelirse eşitleme ölçüm penceresinin DIŞINDA kalır ve (b) 'eşitleme 0' der (ürün doğru, ölçüm kaçırır). Bu yüzden planlı yenilemeye
+  // eşlenip hemen düşürülür (sonraki yenileme LIFE_MS sonra) ve ölçüm başında işaret OKUNUR — işaret yoksa ön koşul kurulamamıştır: (b) yanıltmaz, nedeniyle düşer.
+  await nextHellos(1);
+  const dropAt = Date.now();
   await dropPreview("cari-tahsilat", "today", false);
   await page.unroute("**/api/workspace/report-center/cari-tahsilat*");
   ok(/Sunucuya ulaşılamadı/.test(await mainText()), "T1: düşen ön izlemede 'Sunucuya ulaşılamadı' yazısı");
@@ -184,6 +189,8 @@ try {
   await page.focus(`${RC} [data-param="to"]`);
   await watchMain();
   const before1 = await counters();
+  const stale1 = await page.evaluate(() => window.HOF.live?.stale?.() ?? null);
+  ok(Array.isArray(stale1) && stale1.length >= 1, `(b) ön koşul: ölçüm başında düşen okuma işareti duruyor (işaretler ${JSON.stringify(stale1)}; düşüş → ölçüm ${Date.now() - dropAt} ms, planlı yenileme ömrü ${LIFE_MS} ms)`);
   mark = Date.now();
   await cashByOther(11);
   ok((await fromValue()) === TYPED, `T1 para olayı: Başlangıç kutusu '${TYPED}' kalır (kutu '${await fromValue()}')`);

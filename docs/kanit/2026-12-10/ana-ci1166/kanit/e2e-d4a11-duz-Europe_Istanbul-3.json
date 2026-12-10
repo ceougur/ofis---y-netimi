@@ -1,0 +1,32 @@
+{
+  "ad": "e2e-d4a11-duz-Europe_Istanbul-3",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-d4a11-rapor-merkezi-252.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T01:17:12.771Z",
+  "sure_sn": 82.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 23,
+    "gecen": 23,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/ci1166/kanit/2026-12-10/e2e-d4a11-duz-Europe_Istanbul-3.log",
+  "klasor": "/root/destek-ortam/ci1166/duz",
+  "ham_cikti_sha256": "92bcc62d0aaf2dbcf390593e3119b367231184778dd7e11c74edece35a734224",
+  "ham_cikti_bayt": 1761
+}
