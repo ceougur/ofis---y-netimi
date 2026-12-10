@@ -2,7 +2,7 @@
 
 Taban: t252-ktb-taban = a95d08a5f (doğrulandı: `git log --oneline -1`). Yedek dalı: claude/ajan-252-ktb.
 
-SÜREN KOŞU: hız ölçümü (/root/destek-ortam/ktb/hiz.sh, ~04:35 UTC; çıktı /root/destek-ortam/ktb/hiz/hiz.jsonl).
+SÜREN KOŞU: son kod kanıtı (kanit2.sh: yeni testler + e2e iki TZ), sonra komşu (komsu.sh), sonra kâhin (kahin.sh) — çıktılar /root/destek-ortam/ktb/.
 
 ## 0. TABAN YEŞİL Mİ (iki TZ)
 Değişecek alanın testleri (KDV mahsup / ön denetim / KDV Özeti zinciri / O1 / O2 / yaşlandırma / sıfırlama) — 11 dosya, 44 test:
@@ -117,6 +117,24 @@ Kanıt: docs/kanit/2026-12-10/ktb-eski/, ktb-yeni-*, ktb-e2e-sirayla-*. Not: gö
 b1 / b2 donmuş satırların SQL toplamıyla yazılan son kodda (1470bd458) YENİDEN uygulandı (mut.py güncellendi) — iki TZ'de yine 1/3 kırmızı, neden 'satır yok'.
 Yaşayan mutant: yok (a2'nin testi güçlendirildi — 4c945c8c5). Kanıt: docs/kanit/2026-12-10/ktb-mutant/.
 
+## HIZ (ders 47 / 52 / 53 (a); temiz 100 bin verisi /root/destek-ortam/temiz-100k, kopyası her koşuda yeniden; ÖZEL ölçüm kilidi `flock -x`; eski = /dev/shm/ktb-eski (taban), yeni = KTB ağacı; UTC eski→yeni, İstanbul yeni→eski; her koşudan önce /proc/loadavg 1,2–1,8 / 4 çekirdek → GEÇERLİ)
+Ölçüm 1 = ilk kod (cari tarafı defterden türetir); 2 = donmuş defter satırlarının SQL toplamı (1470bd458); 3 = Sırayla'da olay döngüsüne sıra (8b2b3cc87; yalnız kilit / Mutabakat / Sırayla). ms; 'en çok' = olay döngüsü en uzun blok.
+| Yol (değişen dosya) | Eski (taban) | Yeni — ölçüm 1 | Yeni — ölçüm 2 | Yeni — ölçüm 3 | Hüküm |
+|---|---|---|---|---|---|
+| KDV Mahsup ön izleme (tax.mjs — yanıta 'sirayla') | 2.843–3.647 | 2.960–3.677 | 2.926–3.311 | — | aynı |
+| Sırayla Mahsup Et, 10 ay (tax.mjs) ↔ eski eşdeğeri 12 tek ay POST | 70.285–75.803; en çok 3.316–3.672 | 19.868–20.599; en çok 4.238–4.247 | 21.004–22.047; en çok 4.509–5.239 | 20.491–21.343; en çok 2.953–3.037 | toplam ~3,5 kat hızlı; en uzun blok sıra verdikten sonra eskiden KÜÇÜK |
+| Devir ön izleme (preflight.mjs) | 11.961–14.839 | 12.832–14.521 | 12.946–14.913 | — | aynı (gürültü içinde) |
+| Nakit Akış yönetici (overview.mjs) | 2.580–3.979 | 2.732–4.195 | 2.615–4.288 | — | aynı |
+| Nakit Akış Cari yetkisiz göz (overview.mjs — devir fatura kalemi) | 2.458–3.162 | 2.575–3.285 | 2.525–2.827 | — | aynı |
+| Dönem kilidi koy 31.12.2025 | 5.420–6.449 | 5.338–5.868 | 5.767–6.494 | 5.740–5.828 | aynı |
+| Mutabakat tam tarama, süreç içi run() (integrity.mjs) | 6.572–7.812 | 8.671–9.546 | 8.067–9.355 | 7.817–8.536 | KÖTÜLEŞTİ ~+1,4 sn (ölçüm 3 ortalama eski 6,99 → yeni 8,35 sn; ~%19) |
+| Mutabakat API sıcak (2. / 3. çağrı) | 6.765–7.829 | 7.834–9.983 | 7.834–9.323 | 8.180–8.637 | KÖTÜLEŞTİ ~+1 sn |
+| Mutabakat API ilk (soğuk) | 16.122–18.202 | 17.825–18.035 | 16.795–19.516 | 18.140–19.079 | ~+1 sn (soğuk gürültüsü içinde) |
+Yazım yolları (her kayıtta çalışan dar Mutabakat) DEĞİŞMEDİ: yeni denetim yalnız tam taramada (`!touched`) koşar.
+Neden (prof.jsonl): yeni denetimin süresinin ~%90'ı cari tarafındaki `allLedgers()` (bütün carilerin ekstre satırları, 100 bin veride ~1 sn); defter tarafı SQL ile ~0,1 sn (ilk kodda ~1 sn).
+Sırayla'nın ilk ölçümlerdeki en uzun bloğu (4,2–5,2 sn > eski 3,3–3,7) kapının defter türetmesi ile ilk ayın yazımının aynı turda birikmesindendi; 8b2b3cc87 araya bir sıra verdi → 2,95–3,04 sn.
+Kanıt: docs/kanit/2026-12-10/ktb-hiz/ (hiz-1/2/3 .jsonl, hiz.mjs, hiz.sh, prof.mjs, prof.jsonl).
+
 ## KURU BİRLEŞİM (`git merge-tree --write-tree --name-only HEAD <uç>`, HEAD 53d24293d)
 | Hedef | Uç | Sonuç |
 |---|---|---|
@@ -157,6 +175,11 @@ ilk aydan başlayarak listeler; sayıları onaylayınca her ayın fişini sıray
 - Nakit Akış yetkisiz göz: devir fatura kalemi Satış / Alış faturası olarak (devirsizle aynı).
 
 ## BAŞ MİMAR KARARI GEREKİYOR
+- (b) MUTABAKAT TAM TARAMASI ~+1,4 sn (100 bin veride ~%19; HIZ tablosu). Yalnız tam taramada: açılış, Yönetim › Mutabakat Testi, arka plan taraması; kayıt yazımları ve raporlar
+  değişmedi. Bedelin ~%90'ı cari ekstre satırlarının toplanması (allLedgers). Seçenekler: A — kabul (öneri: kilitli dönem bütünlüğünü cari tarafından da tutan tek denetim; kullanıcının
+  beklediği ekran Mutabakat Testi ~8 sn'de kalır); B — denetim yalnız Mutabakat Testi düğmesinde ve arka plan taramasında koşsun, açılışta koşmasın (açılış eski hızda; kodu ~3 satır);
+  C — cari tarafı da SQL'le (kilit gününe kadar cari ekstre satırları) — integrity.mjs'te ikinci bir 'cari bakiyesi' hesabı doğar, accounts.mjs ile ayrışma riski (önerilmez);
+  D — denetim çıkar (bu tur (b) maddesi düşer). ÖNERİ: A; hız kabulü baş mimarda (ders 53 (a) — 'kötüleşen yol birleşmez').
 - (d)(a) ŞÜPHELİ ALACAK DEVİR SATIRININ YAŞI: devrin şüpheli alacak satırı (v2.5.1 verisinde 'Şüpheli Müşteri' 1.300, not "Devir: Şüpheli Alacak (Kayıt 15.09.2026)", gün 01.01.2027,
   vadesiz) Alacak Yaşlandırma'da devir gününden yaşlanıyor: devirli 1–30 Gün 1.300 + 90+ 500; devirsiz 90+ 1.800. Toplam / Toplam Gecikmiş / Şüpheli / Vade Gecikme aynı.
   Seçenekler: A — okuyucu nottaki "(Kayıt gg.aa.yyyy)" gününü asıl gün sayar (~3 satır; bu veride tutar, genelde kesin değil); B — devir planı (plan.mjs — YAZILMAZ) şüpheli satırına asıl günü
