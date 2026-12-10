@@ -1,0 +1,3 @@
+03:23:51 BAŞLADI; yük 1.04 0.77 1.52 2/158 15296; bellek 10 GB; disk 51G
+03:23:55 KOPYA kc37-yeni = 294b2cc8c
+03:23:59 KOPYA kc37-eski = fdc1f9dd8

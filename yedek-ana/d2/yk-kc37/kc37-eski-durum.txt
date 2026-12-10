@@ -1,0 +1,53 @@
+ M test/bagimsiz/muhasebe/senaryolar/beklenen/s137d-kd2-mahsup-kilit-K-iken-yazildi.json
+ M test/bagimsiz/muhasebe/senaryolar/beklenen/s139a-kd2-kilit-K-fis-yeni-yila.json
+ M test/bagimsiz/muhasebe/senaryolar/beklenen/s139b-kd2-kilit-tamamen-acilir.json
+ M test/bagimsiz/muhasebe/senaryolar/beklenen/s141-kd2-ret-nedenleri-kumesi.json
+ M test/bagimsiz/muhasebe/senaryolar/beklenen/s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi.json
+ M test/bagimsiz/muhasebe/senaryolar/beklenen/s148b-kd3-kilidi-ac-etkin-fis-kilit-K.json
+ M test/bagimsiz/muhasebe/senaryolar/beklenen/s157-b15-kldk1-kilidi-ac-duzelttigi-gun.json
+ M test/bagimsiz/muhasebe/senaryolar/beklenen/s172-b16-mahsup-alis-yonu-kilit.json
+ M test/bagimsiz/muhasebe/senaryolar/s137d-kd2-mahsup-kilit-K-iken-yazildi.json
+ M test/bagimsiz/muhasebe/senaryolar/s172-b16-mahsup-alis-yonu-kilit.json
+ M test/bagimsiz/muhasebe/senaryolar_elle.py
+ M test/bagimsiz/muhasebe/test_model.py
+?? node_modules
+?? test/bagimsiz/muhasebe/senaryolar/beklenen/s174a-b17-kilitsiz-iade-devirli.json
+?? test/bagimsiz/muhasebe/senaryolar/beklenen/s174b-b17-kilitsiz-iade-devirsiz.json
+?? test/bagimsiz/muhasebe/senaryolar/beklenen/s175-b17-kilitsiz-iade-kilit-duzenle.json
+?? test/bagimsiz/muhasebe/senaryolar/beklenen/s176a-b17-acik-iade-devirli.json
+?? test/bagimsiz/muhasebe/senaryolar/beklenen/s176b-b17-acik-iade-devirsiz.json
+?? test/bagimsiz/muhasebe/senaryolar/beklenen/s177a-b17-odenmis-kart-iade-kilitten-sonra.json
+?? test/bagimsiz/muhasebe/senaryolar/beklenen/s177b-b17-odenmis-kart-iade-kilitten-once.json
+?? test/bagimsiz/muhasebe/senaryolar/beklenen/s178a-b17-kf-adim-bir-kilit.json
+?? test/bagimsiz/muhasebe/senaryolar/beklenen/s178b-b17-kf-adim-kilit-ileride.json
+?? test/bagimsiz/muhasebe/senaryolar/beklenen/s178c-b17-kf-adim-251-duzeni.json
+?? test/bagimsiz/muhasebe/senaryolar/beklenen/s178d-b17-kf-adim-dizisi-yurur.json
+?? test/bagimsiz/muhasebe/senaryolar/beklenen/s179a-b17-pos-iade-devirli.json
+?? test/bagimsiz/muhasebe/senaryolar/beklenen/s179b-b17-pos-iade-devirsiz.json
+?? test/bagimsiz/muhasebe/senaryolar/beklenen/s180a-b17-sifir-bakiyeli-cari-turu-devirli.json
+?? test/bagimsiz/muhasebe/senaryolar/beklenen/s180b-b17-sifir-bakiyeli-cari-turu-devirsiz.json
+?? test/bagimsiz/muhasebe/senaryolar/beklenen/s181a-b17-excel-kartlari-tek-dosya-devirli.json
+?? test/bagimsiz/muhasebe/senaryolar/beklenen/s181b-b17-excel-kartlari-tek-dosya-devirsiz.json
+?? test/bagimsiz/muhasebe/senaryolar/beklenen/s182-b17-kdv-mahsup-k-oncesi-ay.json
+?? test/bagimsiz/muhasebe/senaryolar/beklenen/s183a-b17-kf-fisi-excel-devirli.json
+?? test/bagimsiz/muhasebe/senaryolar/beklenen/s183b-b17-kf-fisi-excel-devirsiz.json
+?? test/bagimsiz/muhasebe/senaryolar/s174a-b17-kilitsiz-iade-devirli.json
+?? test/bagimsiz/muhasebe/senaryolar/s174b-b17-kilitsiz-iade-devirsiz.json
+?? test/bagimsiz/muhasebe/senaryolar/s175-b17-kilitsiz-iade-kilit-duzenle.json
+?? test/bagimsiz/muhasebe/senaryolar/s176a-b17-acik-iade-devirli.json
+?? test/bagimsiz/muhasebe/senaryolar/s176b-b17-acik-iade-devirsiz.json
+?? test/bagimsiz/muhasebe/senaryolar/s177a-b17-odenmis-kart-iade-kilitten-sonra.json
+?? test/bagimsiz/muhasebe/senaryolar/s177b-b17-odenmis-kart-iade-kilitten-once.json
+?? test/bagimsiz/muhasebe/senaryolar/s178a-b17-kf-adim-bir-kilit.json
+?? test/bagimsiz/muhasebe/senaryolar/s178b-b17-kf-adim-kilit-ileride.json
+?? test/bagimsiz/muhasebe/senaryolar/s178c-b17-kf-adim-251-duzeni.json
+?? test/bagimsiz/muhasebe/senaryolar/s178d-b17-kf-adim-dizisi-yurur.json
+?? test/bagimsiz/muhasebe/senaryolar/s179a-b17-pos-iade-devirli.json
+?? test/bagimsiz/muhasebe/senaryolar/s179b-b17-pos-iade-devirsiz.json
+?? test/bagimsiz/muhasebe/senaryolar/s180a-b17-sifir-bakiyeli-cari-turu-devirli.json
+?? test/bagimsiz/muhasebe/senaryolar/s180b-b17-sifir-bakiyeli-cari-turu-devirsiz.json
+?? test/bagimsiz/muhasebe/senaryolar/s181a-b17-excel-kartlari-tek-dosya-devirli.json
+?? test/bagimsiz/muhasebe/senaryolar/s181b-b17-excel-kartlari-tek-dosya-devirsiz.json
+?? test/bagimsiz/muhasebe/senaryolar/s182-b17-kdv-mahsup-k-oncesi-ay.json
+?? test/bagimsiz/muhasebe/senaryolar/s183a-b17-kf-fisi-excel-devirli.json
+?? test/bagimsiz/muhasebe/senaryolar/s183b-b17-kf-fisi-excel-devirsiz.json
