@@ -1,0 +1,14 @@
+== (3) mobil-ozet-olcek-247 YENİDEN (Linux, Node v22.23.5) yük başta: 0.22 1.10 1.86 1/171 8072
+yeni #1 çıkış 0 ·     # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra) · # pass 3 # fail 0 
+eski #1 çıkış 0 ·     # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra) · # pass 3 # fail 0 
+yeni #2 çıkış 0 ·     # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra) · # pass 3 # fail 0 
+eski #2 çıkış 0 ·     # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra) · # pass 3 # fail 0 
+yeni #3 çıkış 0 ·     # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra) · # pass 3 # fail 0 
+eski #3 çıkış 0 ·     # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra) · # pass 3 # fail 0 
+yeni #4 çıkış 0 ·     # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra) · # pass 3 # fail 0 
+eski #4 çıkış 0 ·     # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra) · # pass 3 # fail 0 
+yeni #5 çıkış 0 ·     # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra) · # pass 3 # fail 0 
+eski #5 çıkış 0 ·     # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra) · # pass 3 # fail 0 
+yük sonda: 0.57 1.09 1.83 1/172 8376
+ÖLÇÜM GEÇERLİ (yük ≤ 2)
+cikis=0

@@ -14,3 +14,16 @@ e2e yeni senaryo-d4a11-zorla-ci1166 çıkış 1 · Senaryo D4a TUR 11 İş R (Ra
 e2e eski senaryo-d4a11-rapor-merkezi-252 çıkış 0 · Senaryo D4a TUR 11 İş R (Rapor Merkezi düşen ön izleme): 22 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo- · 
 e2e eski senaryo-d4a11-zorla-ci1166 çıkış 1 · Senaryo D4a TUR 11 İş R (Rapor Merkezi düşen ön izleme): 21 geçti, 1 kaldı. Ekranlar: test/e2e/artifacts/senaryo- ·   ✗ (b) bağlanışta eşitleme gerçekten oldu (eşitleme 0) — adım ayırt edici 
 BİTTİ 00:36 yük 4.12 3.29 1.58 3/212 4402
+== (3) mobil-ozet-olcek-247 YENİDEN (Linux, Node v22.23.5) yük başta: 0.22 1.10 1.86 1/171 8072
+yeni #1 çıkış 0 ·     # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra) · # pass 3 # fail 0 
+eski #1 çıkış 0 ·     # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra) · # pass 3 # fail 0 
+yeni #2 çıkış 0 ·     # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra) · # pass 3 # fail 0 
+eski #2 çıkış 0 ·     # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra) · # pass 3 # fail 0 
+yeni #3 çıkış 0 ·     # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra) · # pass 3 # fail 0 
+eski #3 çıkış 0 ·     # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra) · # pass 3 # fail 0 
+yeni #4 çıkış 0 ·     # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra) · # pass 3 # fail 0 
+eski #4 çıkış 0 ·     # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra) · # pass 3 # fail 0 
+yeni #5 çıkış 0 ·     # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra) · # pass 3 # fail 0 
+eski #5 çıkış 0 ·     # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra) · # pass 3 # fail 0 
+yük sonda: 0.57 1.09 1.83 1/172 8376
+ÖLÇÜM GEÇERLİ (yük ≤ 2)
