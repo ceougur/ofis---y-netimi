@@ -2,7 +2,7 @@
 
 Taban: `t252-s7-d` (c319431b4). Yedek dalı: `claude/ajan-252-birlesik-d`. Görev metni: `docs/devir/2.5.2-DEVAM/birlesik-d-istem.txt`.
 
-SÜREN KOŞU (19:50 UTC): İş 7 kâhin cari İST + defter UTC / İST (taban ↔ yeni; cari UTC bitti: 0 fark, taban = yeni); İş 10 komşu ders60 + tarayıcı + p00 (iki TZ, kilit bekliyor); İş 8 hız UTC (eski → yeni; ölçüm kilidi bekliyor). Bitenler: İş 0–6, İş 9 mutasyon (953652139; m12 eksik testi), kuru birleşim (dört hedef çakışmasız). Rapor taslağı birlesik-d-rapor.md.
+SÜREN KOŞU: YOK (bitti; kâhin, hız, komşu, birleşik ağaç tamam — rapor `birlesik-d-rapor.md`).. Bitenler: İş 0–6, İş 9 mutasyon (953652139; m12 eksik testi), kuru birleşim (dört hedef çakışmasız). Rapor taslağı birlesik-d-rapor.md.
 
 ## İş sırası
 0 tabanda yeniden üretim → 1 KDV olgusu (S-DKD2-2 = A, YAYIN KAPISI) → 2 (e)-iv → 3 KTA-IADE (a)(c)(b) → 4 KTB (a) Şüpheli satırının yaşı → 5 kısmen taşınmış POS satışının iptali (DENE) → 6 GİRDİ (D: s188 = İş 1; s174a DENE + SINIFLA) → 7–10 doğrulama.

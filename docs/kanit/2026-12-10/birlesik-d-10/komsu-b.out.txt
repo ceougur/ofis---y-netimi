@@ -1,0 +1,22 @@
+p01 UTC rc=0 sn=37 · # tests 122 # pass 122 # fail 0 # cancelled 0 # skipped 0  · yük 7.68
+p01 Europe/Istanbul rc=0 sn=36 · # tests 122 # pass 122 # fail 0 # cancelled 0 # skipped 0  · yük 7.93
+p02 UTC rc=0 sn=67 · # tests 112 # pass 112 # fail 0 # cancelled 0 # skipped 0  · yük 11.31
+p02 Europe/Istanbul rc=0 sn=67 · # tests 112 # pass 112 # fail 0 # cancelled 0 # skipped 0  · yük 12.14
+p03 UTC rc=0 sn=68 · # tests 92 # pass 92 # fail 0 # cancelled 0 # skipped 0  · yük 12.24
+p03 Europe/Istanbul rc=0 sn=65 · # tests 92 # pass 92 # fail 0 # cancelled 0 # skipped 0  · yük 11.53
+p04 UTC rc=0 sn=62 · # tests 107 # pass 107 # fail 0 # cancelled 0 # skipped 0  · yük 11.78
+p04 Europe/Istanbul rc=0 sn=61 · # tests 107 # pass 107 # fail 0 # cancelled 0 # skipped 0  · yük 12.14
+p05 UTC rc=0 sn=209 · # tests 170 # pass 170 # fail 0 # cancelled 0 # skipped 0  · yük 7.64
+p05 Europe/Istanbul rc=0 sn=178 · # tests 170 # pass 170 # fail 0 # cancelled 0 # skipped 0  · yük 6.17
+p06 UTC rc=0 sn=47 · # tests 242 # pass 242 # fail 0 # cancelled 0 # skipped 0  · yük 6.74
+p06 Europe/Istanbul rc=0 sn=25 · # tests 242 # pass 242 # fail 0 # cancelled 0 # skipped 0  · yük 5.65
+p07 UTC rc=0 sn=43 · # tests 199 # pass 199 # fail 0 # cancelled 0 # skipped 0  · yük 4.40
+p07 Europe/Istanbul rc=0 sn=43 · # tests 199 # pass 199 # fail 0 # cancelled 0 # skipped 0  · yük 3.85
+p08 UTC rc=0 sn=60 · # tests 232 # pass 232 # fail 0 # cancelled 0 # skipped 0  · yük 4.34
+p08 Europe/Istanbul rc=0 sn=91 · # tests 232 # pass 232 # fail 0 # cancelled 0 # skipped 0  · yük 5.49
+p09 UTC rc=0 sn=8 · # tests 39 # pass 39 # fail 0 # cancelled 0 # skipped 0  · yük 5.70
+p09 Europe/Istanbul rc=0 sn=8 · # tests 39 # pass 39 # fail 0 # cancelled 0 # skipped 0  · yük 5.67
+duman-mutabakat UTC rc=0 sn=92 ·  · yük 4.58
+duman-mutabakat Europe/Istanbul rc=0 sn=100 ·  · yük 4.59
+duman-guvenilirlik UTC rc=0 sn=387 ·  · yük 3.91
+duman-guvenilirlik Europe/Istanbul rc=0 sn=374 ·  · yük 4.30

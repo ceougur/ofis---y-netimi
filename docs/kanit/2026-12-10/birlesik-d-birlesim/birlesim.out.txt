@@ -1,0 +1,2 @@
+UTC rc=0 · # tests 174 # pass 174 # fail 0 # cancelled 0 # skipped 0 
+Europe/Istanbul rc=0 · # tests 174 # pass 174 # fail 0 # cancelled 0 # skipped 0 

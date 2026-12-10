@@ -72,7 +72,7 @@ Kart / Mutabakat: S1 120 / 120, S2 70 / 70, M −120 / 0; Mutabakat [] — önce
 | Şüpheli Faturasız (1.000 20.10; şüpheli 600) | 61–90 1.000, Şüpheli 600 | 61–90 400 + 1–30 600 | 61–90 1.000 (satır vadesi 2026-10-20) |
 | Şüpheli Faturalı (fatura 25.09, vade 20.11; şüpheli 600) | 31–60 1.000 | 31–60 400 + 1–30 600 | 31–60 1.000 (vade 2026-11-20) |
 | v2.5.1 gerçek verisi (tur11) Şüpheli Müşteri | 90+ 1.800 | 1–30 1.300 + 90+ 500 | 90+ 1.800 (vade 2026-09-01) |
-| Şüpheli İki Kalem (1.000 20.08 + 1.000 20.11; şüpheli 1.500) — m12'nin eksik testi | 90+ 1.000, 31–60 1.000 | şüpheli 1.500 1–30 | 90+ 1.500 + 31–60 500 — BİLİNEN SINIR (§19) |
+| Şüpheli İki Kalem (1.000 20.08 + 1.000 20.11; şüpheli 1.500) — m12'nin eksik testi | 90+ 1.000, 31–60 1.000 | şüpheli 1.500 1–30 | 90+ 1.500 + 31–60 500 — KULLANICIYA SORULMALI S-BRLD-2 (§20; öneri C = BİLİNEN SINIR) |
 Kart (bakiye / gecikmiş), özet, Toplam, Toplam Gecikmiş, Şüpheli sütunu: devirli = devirsiz (her satır). 'Faturasız Alacak' sütunu karşılaştırma dışı (B5 / D5 bilinen sınırı). Sayılar: taban iki TZ 7/11 → (m12 eki sonrası) 2/6 + tur11; sen iki TZ 11/11 ve 6/6; komşu 32 dosya iki TZ 489/489. Nakit Akış Projeksiyonu 'Faturasız Cari Alacağı' (tur11 (d)(b)) değişmedi.
 
 ## 9. İPTAL DENEMESİ TABLOSU (DENE; `birlesik-d-5/iptal-oz-cikti.txt`; iki dünya × iki TZ; banka POS'u + ödeme kuruluşu)
@@ -147,16 +147,26 @@ Olay döngüsü en çok tabanla aynı düzeyde (devirsiz Mutabakat ~6,2–7,4 sn
 | Mutabakat | 11743c492233e611 | 11743c492233e611 |
 DEVİRLİ dosyada tek değişen okuma: Alacak Yaşlandırma 7fe74e3deba48915 (taban) → 224930ff15e334b7 (sen) = DEVİRSİZ okumanın sha'sı — 100 bin veride devirli yaşlandırma artık devirsizle bayt bayt AYNI (KTB (a)). Öbür devirli okumalar (Açık Faturalar 879aee…, Nakit 2bb4d6…, Genel 0b4d3d…, Cari 8b9342…, Mutabakat 36b705…) taban = sen. Kalıcı Devir Raporu özeti her koşuda farklı (çalışma kimliği; taban ↔ taban da farklı — karşılaştırılamaz).
 
-## 15. KOMŞU — ⏳
+## 15. KOMŞU (`birlesik-d-10`; iki TZ; her parça `yuk-kilit.sh` + `timeout 1790` ile, kanit.mjs; 1 dk yük 3,9–12,2 — diğer ajanlar)
+| Parça | İçerik | UTC | İstanbul |
+|---|---|---|---|
+| ders60 | ders 60'ın on dosyası (mutabakat / güvenilirlik) | 60 / 60, çıkış 0 | 60 / 60, çıkış 0 |
+| tarayici | beş kaynak tarayıcı + şema kapısı + geri yükleme / yedek (ders 10 / 58) | 99 / 99 | 99 / 99 |
+| p00 | komşu listesi 1. dilim (18 dosya) | İLK KOŞU 163 / 164 KIRMIZI → düzeltme → 164 / 164 | İLK KOŞU 163 / 164 KIRMIZI → 164 / 164 |
+| p01–p09 | komşu listesinin kalanı (153 dosya; liste git grep ile, `komsu-liste.txt` 171 dosya) | 122, 112, 92, 107, 170, 242, 199, 232, 39 — hepsi geçti, 0 başarısız / iptal / atlanan | aynı sayılar, hepsi geçti |
+| duman-mutabakat | `test/mutabakat/kos.mjs --islem 500 --tohumlar 2` | 2 / 2 tohum, çıkış 0 ("her işlemden sonra … kuruşu kuruşuna tutarlı") | 2 / 2, çıkış 0 |
+| duman-guvenilirlik | `test/guvenilirlik/kos.mjs --islem 500 --tohumlar 2` | 4 / 4, çıkış 0 | 4 / 4, çıkış 0 |
+**p00 kırmızısı (yeniden üretildi, NEDENİ okundu):** `test/banka-210-post-statik` "gerçek kod: liste dışında ham yazım yeri yok" — gerçek `['server/lib/devir/apply.mjs:432 UPDATE $ (posTraceBondsCut)']`, beklenen `[]` (K6: para tablosuna yazan her yer bank.post içinde ya da `test/bank-post-izinli.json`'da). Kök neden: İş 2'nin yeni işlevi izin listesine yazılmamıştı (ders 58 / 10 — tarayıcı testi dar testimde yoktu). Yazım devir KOPYASINDA, kopyanın kendi bağlantısında, yalnız bağ alanını '' yapar (para alanı yok) → keepPosTrace ile aynı tür 'ayri-baglanti' izin satırı eklendi (test/** — sınır içi). Düzeltmeden sonra `banka-210-post-statik` iki TZ 6 / 6, p00 iki TZ 164 / 164. Kırmızı ham çıktı `duzeltme-oncesi-kirmizi-p00-*`. Mutantlar bunu kapsamıyordu (statik test).
 
-## 16. KURU BİRLEŞİM (`git merge-tree --write-tree HEAD <hedef>`, dal ucu 953652139)
+## 16. KURU BİRLEŞİM (`git merge-tree --write-tree HEAD <hedef>`; `birlesik-d-birlesim/kuru-birlesim.txt`)
+İLK tur (dal ucu 953652139) dört hedefte çakışmasızdı; K dalı sonra ilerlediği için BİTİŞTE yeniden yapıldı (dal ucu 6c14bebbd, taban c319431b4):
 | Hedef | Uç | Sonuç | Ortak dosya |
 |---|---|---|---|
-| claude/epic-thompson-w0lc2l | 48e63c4a5 (ortak ata 476cae1d2; 23 commit, server / client'a dokunmuyor) | çakışmasız (ağaç 2ce4c30ee) | yok |
-| claude/ajan-252-birlesik-k | 65f01542b (integrity.mjs −30, obligation-queue.mjs, testler) | çakışmasız (ağaç c591a9999) | yok |
-| claude/ajan-252-kc39 | e6058e3c5 (yalnız test/bagimsiz/**) | çakışmasız (ağaç 19a514c23) | yok |
-| claude/ajan-252-sur8 | 4075481ae (yalnız test/bagimsiz/muhasebe-surucu/**) | çakışmasız (ağaç 43649f8d4) | yok |
-Etkileşen testler D + K birleşik ağacında (yerel birleşim commit'i d0cb1badc, gönderilmedi; integrity.mjs / obligation-queue.mjs K'de değişti): ⏳
+| claude/epic-thompson-w0lc2l | 4115222c1 (ortak ata 476cae1d2; 25 commit, server / client'a dokunmuyor) | çakışmasız (çıkış 0) | yok |
+| claude/ajan-252-birlesik-k | 07f78882f (21 commit; server: integrity.mjs −30, obligation-queue.mjs; test: kta2-d81-iade-bag-252 değişti, devir-ktb-kilit-cari + fikstürü silindi) | çakışmasız (ağaç 21e1e2f07) | yok |
+| claude/ajan-252-kc39 | 032e8c5e0 (yalnız test/bagimsiz/**) | çakışmasız | yok |
+| claude/ajan-252-sur8 | 4075481ae (yalnız test/bagimsiz/muhasebe-surucu/**) | çakışmasız | yok |
+Etkileşen testler D + K birleşik ağacında (yerel birleşim commit'i a3da7d423 = ağaç 21e1e2f07, ebeveynler 6c14bebbd + 07f78882f; GÖNDERİLMEDİ; ağaç `/root/destek-ortam/birlesik-d/birlesik`): 19 dosya — beş yeni birlesik-d testi, devir-ktaiade-c, devir-ktb-tur11, kta2-d81 / kdv-mahsup-sonrasi / kc37-pos-iade, devir-ktapos2, devir-kta-x-pos, devir-ktaiade-b-alis / -iade, mutabakat-cekirdek, mutabakat-yil-donumu, banka-210-post-statik, devir-d4a14-iade-kart, banka-210-gg2-devir → **UTC 174 / 174, İstanbul 174 / 174**, çıkış 0, 0 iptal / atlanan.
 
 ## 17. CI LİSTESİNE EKLENECEK
 Yeni e2e YOK. Yeni node testleri (`test/birlesik-d-*.test.mjs`, beş dosya) `npm test` kalıbına zaten girer (test/*.test.mjs); ci.yml'ye ek gerekmez.
@@ -190,10 +200,36 @@ YOK (dosya sınırı dışına çıkılmadı).
 
 ## 24. DOĞRULANMADI / DENENMEYEN
 - DENENMEYEN (görev metni (8) — ana oturum / CI): tam `npm test`, ci.yml e2e listesi, uzun mutabakat / güvenilirlik, muhasebe sürücüsünün tam koşusu (yalnız s188 / s174a senaryoları koşuldu), Windows.
-- DOĞRULANMADI: ekran görüntüleri (§18). ⏳ hız / bayt bayt / komşu durumları sona yazılır.
+- DOĞRULANMADI: ekran görüntüleri (§18); Windows (CI); birleşik ağacın tam `npm test`'i (yalnız etkileşen 19 dosya, §16).
+- DENENEN: kâhin cari + defter iki TZ (§11), 15 mutant iki TZ (§12), hız iki sıra (§13), devirsiz bayt bayt (§14), komşu 171 dosya + ders 60 + tarayıcılar + kısa duman iki TZ (§15), kuru birleşim dört hedef + D+K birleşik ağacı iki TZ (§16). Eski kod kırmızısı: her yeni test tabanda (`/root/destek-ortam/birlesik-d/eski`) kırmızı görüldü, nedeni okundu (§4, §5, §7, §8, §9; m12 için §12).
+- Ders uygulamaları: 2 (kanit.mjs sayıları), 7 (kırmızı + mutasyon), 10 / 58 / 60 (komşu + tarayıcı + mutabakat — p00 kırmızısını bu yakaladı), 13 (sahte saat NOW 05.01.2027), 15 / 52 (ölçüm `flock -x`, yük < 2), 19, 23 (eski kod ayrı worktree), 33 (dosya adları), 36, 44, 51, 55 (her parça `timeout 1790`, sarıcının İÇİNDE), 59 (KTB ikinci verisi m12'yi ayırt ediyor).
 - Yük: ölçüm dışı koşular 1 dk yük 4'ün üstündeyken yapıldı (diğer ajanların yükü; sarıcı ölçüme yol verdi) — sonuç sayılarını etkilemez, süreleri ölçüm sayılmaz.
 
 ## 25. KILAVUZ ÖNERİSİ (kısa 'nasıl yapılır')
 "Yıl Sonu Devri 'Mahsuptan Sonra Değişen KDV Ayı Var' diye durursa: Raporlar › KDV Özeti › KDV Mahsup Fişi penceresinde o ayın satırında Geri Al'ı seçin, ayı yeniden mahsup edin, sonra devri yeniden başlatın."
 
-## 26. COMMIT LİSTESİ / DAL UCU / YENİDEN KOŞU KOMUTLARI — ⏳
+## 26. COMMIT LİSTESİ / DAL UCU / YENİDEN KOŞU KOMUTLARI
+Commit'ler (t252-s7-d..dal ucu, eskiden yeniye):
+- d4f845921 İş 0: tasarım notu iskeleti + (e)-iv ana oturum betiği
+- 761b2f90d İş 0: tabanda yeniden üretim — (e)-iv, KDV olgusu (s188), s174a
+- 09cfa263a İş 1: KDV olgusu plan-reader'da + uçtan uca test
+- 21569996d İş 2: (e)-iv — POS iz bağı kesilir + arşiv başvurusu, Yenile taşır
+- dee4d8380 İş 3: KTA-IADE (a)(c)
+- f6089d2ed İş 4: KTB (a) şüpheli satırı asıl günüyle
+- e37f1c04c İş 5: POS iptali DENE + kalıcı test (kod yok)
+- 6f2eea27d İş 6: GİRDİ s174a DENE + SINIFLA (kod yok)
+- 953652139 İş 9: mutasyon + m12 eksik testi
+- 448704627 rapor taslağı · 45b1273fb İş 8 hız kanıtı · d7c992cb0 rapor (hız / bayt bayt)
+- d00d3586d İş 2 eki: K6 statik izin satırı (komşu p00 kırmızısı)
+- 6c14bebbd İş 7 kâhin kanıtı · bf2bf1362 rapor (kâhin)
+- bu commit: komşu + birleşik ağaç kanıtı, rapor sonu
+Dal ucu: `git ls-remote origin claude/ajan-252-birlesik-d` (son iletinin sonunda okunan değer yazılır).
+
+Ana oturumun yeniden koşacağı komutlar (depo kökünde, `HUKUK_LICENSE_URL=http://127.0.0.1:9`, iki TZ: `TZ=UTC` ve `TZ=Europe/Istanbul`):
+1. Yeni / değişen testler: `node tools/kanit.mjs kos d-yeni -- node --test test/birlesik-d-kdv-olgu-252.test.mjs test/birlesik-d-eiv-pos-bag-252.test.mjs test/birlesik-d-ktaiade-252.test.mjs test/birlesik-d-ktb-supheli-252.test.mjs test/birlesik-d-pos-iptal-252.test.mjs test/devir-ktaiade-c-iade-kalemi.test.mjs test/devir-ktb-tur11-kabul.test.mjs test/banka-210-post-statik.test.mjs`
+2. Eski kod kırmızısı: `git worktree add --detach <klasör> t252-s7-d`, yeni test dosyalarını oraya kopyala (değişen iki eski testin ESKİ hâli kalır — ders 51), aynı komut → beklenen kırmızılar: kdv-olgu bayat / alisiade 'durdurur []'; eiv 'Devir Denetimi Tutmadı'; ktaiade (a)(c); ktb vade '' ve dilimler (ikinci bölüm 2/6 kırmızı: vade '' ↔ 2026-08-20); pos-iptal tabanda da yeşil (DENE — davranış zaten doğru).
+3. Kâhin: `npm run test:kahin-cari`, `npm run test:kahin-defter` — beklenen 136 senaryo / 30.721 denetim / 0 fark / 7 bilinen / 622 yapım aşaması; defter 187 / 0 fark (taban = sen).
+4. Komşu: `bash /root/destek-ortam/birlesik-d/betik/komsu.sh "ders60 tarayici p00 p01 p02 p03 p04 p05 p06 p07 p08 p09 duman-mutabakat duman-guvenilirlik" "UTC Europe/Istanbul"` (kopyası `birlesik-d-10/komsu.sh.txt`; W değişkeni ajan ağacını gösterir — ana oturum kendi ağacına çevirir).
+5. Mutasyon: `python3 -I /root/destek-ortam/birlesik-d/betik/mutasyon.py [m01 … m15]` (kopyası `birlesik-d-9`).
+6. Hız: `birlesik-d-8/hiz.sh.txt` + `olc-birlesik-d.mjs.txt` (`flock -x` ölçüm kilidi, temiz-100k taze kopya; parola bellekte üretilir).
+7. Birleşik ağaç: `birlesik-d-birlesim/birlesik-kos.sh.txt` (D + K yerel birleşimi; K dalı ilerlerse yeniden `git merge-tree`).

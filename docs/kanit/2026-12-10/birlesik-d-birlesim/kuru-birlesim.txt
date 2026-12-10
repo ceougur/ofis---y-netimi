@@ -1,0 +1,18 @@
+HEAD 6c14bebbd00404a46b09dd29a520f8838f43e1a8 · taban t252-s7-d c319431b4adac9a19c5043c855c9ef322fa7a515
+== claude/epic-thompson-w0lc2l uç 4115222c159b28e4f8e483e29892e31c6af9fcf9 · ortak ata 476cae1d20ae9955be64f51e896308bc15e04b49 · hedefte HEAD'de olmayan commit 25
+3b61c4beea2e77602e0d0b2d3bc8fc0d4f3d30f2
+merge-tree çıkış 0
+ortak dosyalar (bu dal ↔ hedef, ortak atadan):
+== claude/ajan-252-birlesik-k uç 07f78882f35b4a21468adc138dd60c8ab9ee6d15 · ortak ata c319431b4adac9a19c5043c855c9ef322fa7a515 · hedefte HEAD'de olmayan commit 21
+ 2 files changed, 7 insertions(+), 33 deletions(-)
+21e1e2f07af147384a7f92b7df38a204b84ef825
+merge-tree çıkış 0
+ortak dosyalar (bu dal ↔ hedef, ortak atadan):
+== claude/ajan-252-kc39 uç 032e8c5e0ebdb5b7cb1672b2f03022a9e4362d86 · ortak ata c319431b4adac9a19c5043c855c9ef322fa7a515 · hedefte HEAD'de olmayan commit 12
+222aca5b4f4e87fceedcf796652ca43bc9071e29
+merge-tree çıkış 0
+ortak dosyalar (bu dal ↔ hedef, ortak atadan):
+== claude/ajan-252-sur8 uç 4075481ae8f720d57f914734d5a10b48025ab1da · ortak ata c319431b4adac9a19c5043c855c9ef322fa7a515 · hedefte HEAD'de olmayan commit 12
+44af171b9a49bccd4b97df128a28d9be3ab20a02
+merge-tree çıkış 0
+ortak dosyalar (bu dal ↔ hedef, ortak atadan):
