@@ -176,4 +176,13 @@ Kılavuzda "Kilit Günündeki Cari Bakiyeleri" geçmiyor (tarandı) — değişi
 (bitişte)
 
 ## Ana oturumun yeniden koşacağı komutlar
-(bitişte)
+Her biri `TMPDIR=… HUKUK_LICENSE_URL=http://127.0.0.1:9 bash /root/destek-ortam/yuk-kilit.sh node tools/kanit.mjs kos <ad> -- <komut>` ile, iki TZ (`TZ=UTC`, `TZ=Europe/Istanbul`), etiketli ağaçta (git worktree — v2.5.1 etiketi görünür olmalı; etiketsiz kopyada v2.5.1 bölümleri SESSİZ atlanır):
+1. Değişen / kabul testleri: `node --test test/kta2-d81-iade-bag-252.test.mjs test/s127-tek-kez-250.test.mjs test/banka-210-onarim.test.mjs test/t3hiz-esdegerlik-250.test.mjs` — beklenen 18 + 15 = 33 / 33.
+2. Eski kod kırmızısı (ayrı kopya `git worktree add --detach <yer> t252-s7-d`; eski kopyaya YENİ test dosyası kopyalanır — beklenti S-KTA2-1 = B kararıyla değişti, kırmızı eski kodun kararla uyuşmamasını gösterir; yardımcı dosya değişmedi): `test/kta2-d81-iade-bag-252.test.mjs` → 15 / 18 (3 kırmızı: birim `writeLock '2026-12-31'` ≠ `{lockable:false}`; v2.5.1 iki testi `yeni` = KURAL ≠ ESKI_GIBI). S7-B1 üç dosyası tabanda 10 / 15 (beşi `party:accounts-at-lock`).
+3. Kilit ailesi: `node --test test/kilit4b2-iade-mahsup-252.test.mjs test/kilit4b3-iade-kart-252.test.mjs test/kilit4b4-iade-kart-252.test.mjs test/kta2-*.test.mjs`.
+4. Ders 60 on dosyası + kısa duman: `node --test test/banka-210-mutabakat-araci.test.mjs test/guvenilirlik-221-*.test.mjs test/mutabakat-213.test.mjs test/mutabakat-araci-uyari-250.test.mjs test/mutabakat-cekirdek.test.mjs test/mutabakat-yil-donumu.test.mjs`; `node test/mutabakat/kos.mjs --islem 500 --tohumlar 2`; `node test/guvenilirlik/kos.mjs --islem 500 --tohumlar 2`.
+5. Kaynak tarayıcılar: `node --test test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs` (73 / 73).
+6. Kâhin: `npm run test:kahin-cari`, `npm run test:kahin-defter` (cari 30.099 / 30.099, yapımda d82 3 + KALEM-KALAN 4; defter 187 / 187).
+7. Mutasyon: `bash docs/kanit/2026-12-10/birlesik-k-2/mutasyon/mut.sh <TZ> m1-… m7-…` (betik kopya yolunu `/root/destek-ortam/birlesik-k/mut` olarak bekler; `mutant.py` aynı klasörde).
+8. Hız: `bash docs/kanit/2026-12-10/birlesik-k-2/hiz/hiz.sh <TZ> "<sıra>" <etiket>` (kopyalar `/root/destek-ortam/birlesik-k/{oncesi,eski}` — `git worktree add --detach … t252-s7-oncesi` / `t252-s7-d`).
+9. İz taraması: `git grep -n -I -e 'accounts-at-lock' -e 'ktb-kilit-cari' -e 'Kilit Günündeki Cari' -- server client test tools .github package.json` → boş.
