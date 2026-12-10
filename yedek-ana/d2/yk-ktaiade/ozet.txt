@@ -8,3 +8,5 @@
 11:42:40 BİTTİ yk-ktaiade-e2e-UTC çıkış 0; ; grup bellek 12444 / 13674 MB, failcnt 3779669
 11:42:42 BAŞLA yk-ktaiade-eski-UTC (TZ=UTC) yük 2.72 3.06 4.25; grup bellek 12430 / 13674 MB, failcnt 3779669
 11:42:52 BİTTİ yk-ktaiade-eski-UTC çıkış 1; # tests 19 # pass 5 # fail 14 # cancelled 0 # skipped 0 ; grup bellek 12441 / 13674 MB, failcnt 3779669
+11:42:54 BAŞLA yk-ktaiade-eski-degisen-UTC (TZ=UTC) yük 3.07 3.13 4.25; grup bellek 12440 / 13674 MB, failcnt 3779669
+11:42:57 BİTTİ yk-ktaiade-eski-degisen-UTC çıkış 1; # tests 17 # pass 16 # fail 1 # cancelled 0 # skipped 0 ; grup bellek 12442 / 13674 MB, failcnt 3779669
