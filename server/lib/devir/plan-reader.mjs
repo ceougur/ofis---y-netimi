@@ -78,18 +78,21 @@ const columns = (store, table) => new Set(store.all(`PRAGMA table_info(${table})
 // banka aktarımı ona bağlı. Defterde iz satırı K+1'de B 108.POS brüt / A 519 açılışıdır; ≤K'de yazılmış satış günü komisyonu K+1'de ters satırla (B 519 / A 108.POS; ödeme kuruluşunda 0) —
 // routes/ledger.mjs rows(). Cari okuyucuları izi 0 sayar (bakiye carinin devir açılışında).
 // Desteklenmeyen alt durumlar (yeni yılda bu sürümde doğru açılamaz — ön izleme ve takas DURDURUR, ileti 'pos-bekleyen-kismi'): kaydın kaynağı kayıt (dosya) tahsilatı ya da stok satışı
-// (payments / stock_moves — okuyucuları devir izini tanımıyor), taksitlerinden biri K ve öncesinde bankaya geçmiş kayıt (≤K gün fişi arşivde), Onarım Bekliyor kaydı, Banka Fişi'nden POS satırı.
+// (payments / stock_moves — okuyucuları devir izini tanımıyor), Onarım Bekliyor kaydı, Banka Fişi'nden POS satırı, iadesi olan kısmi kayıt.
+// KTA-POS (S-KTAX-1 = A): fatura peşini (iz yeni yıl kopyasında cari tahsilatı izine çevrilir — apply.mjs keepPosTrace) ve kısmi aktarım (yalnız bekleyen taksitler taşınır —
+// apply.mjs carryPartialPos) artık DURDURMAZ.
 // Kâhin / tasarım: docs/devir/2.5.2-DEVAM/kta-x-istem.txt. Bekleyen kümesi apply.mjs pruneNewYear'ın 'done' tanımının tümleyeni (AYNI koşul).
 const POS_CARRY_SIGMA = "(CASE WHEN i.role = 'refund' THEN -1 ELSE 1 END) * (i.commission_minor + CASE WHEN s.tax_mode = 'excluded' THEN i.tax_minor ELSE 0 END + i.fee_minor)";
 // lib/bank/pos-commission.mjs SCOPE ile AYNI (satış günü komisyonu yazılan kalemler; ödeme kuruluşu — tax_kind 'vat' — dışarıda).
 const POS_CARRY_SCOPE = "s.status NOT IN ('void', 'repair') AND s.tax_kind <> 'vat' AND i.status IN ('pending', 'settled') AND i.role IN ('sale', 'refund')";
+// KTA-POS: kaydın yeni yıla taşınan taksiti — K ve öncesinde bankaya geçmemiş (bekleyen ya da K'den sonra geçmiş). ?2 = K.
+export const POS_CARRY_PART = "NOT (i.status = 'settled' AND i.settled_on <> '' AND i.settled_on <= ?2)";
 export const POS_CARRY_SALES_SQL = "SELECT s.id, s.event_id AS eventId, s.pos_id AS posId, s.kind, s.src, s.status, s.date, s.gross_minor AS gross FROM pos_sales s WHERE s.date <= ?1 AND EXISTS (SELECT 1 FROM pos_items i WHERE i.sale_id = s.id AND (i.status = 'pending' OR i.settled_on > ?1))";
 /**
  * K'de bankaya geçmemiş POS kayıtlarının yeni yıla taşınması (KTA-X). store: canlı (budamadan önce) ya da yeni yıl kopyası (budamadan sonra — aynı küme kalır). Dönüş:
  * { satislar: [{ id, eventId, posId, kind, date, grossMinor, sigmaMinor, satirlar: [{ tablo, id }] }], posBazinda: { posId: { brutMinor, komisyonMinor, netMinor, adet } },
- *   desteklenmeyen: [{ posId, satis, tarih, tutarMinor, neden }] } — neden: 'kayit-tahsilati' | 'stok-satisi' | 'fatura-pesini' | 'kismi-aktarim' | 'onarim' | 'banka-fisi' | 'kaynaksiz'.
- * Fatura peşini (account_entries source 'invoice'): ≤K fatura yeni yılda budanır; para satırı okuyucusu (lib/bank/money-lines.mjs kaynak 4) satırı faturasıyla birlikte okur — iz satırı
- * yetim kalır (Mutabakat invoice:orphan, 108 beklenen eksik). money-lines KTA-X sınırı DIŞINDA → daraltılmış durdurma (BAŞ MİMAR KARARI GEREKİYOR, rapor).
+ *   desteklenmeyen: [{ posId, satis, tarih, tutarMinor, neden }] } — neden: 'kayit-tahsilati' | 'stok-satisi' | 'kismi-iade' | 'onarim' | 'banka-fisi' | 'kaynaksiz'.
+ * Kısmi kayıtta (taksitlerinden biri K ve öncesinde bankaya geçmiş) grossMinor / signedMinor / sigmaMinor yalnız taşınan taksitlerden; kismi: true, kayitBrutMinor kaydın bütünü.
  */
 export function posCarryOf(store, K) {
   const out = { satislar: [], posBazinda: {}, desteklenmeyen: [] };
@@ -106,7 +109,6 @@ export function posCarryOf(store, K) {
       const source = table === "account_entries" ? "source" : "''";
       for (const row of store.all(`SELECT id, ${table === "stock_moves" ? "CASE kind WHEN 'in' THEN 'out' ELSE 'in' END" : table === "payments" ? "'in'" : "kind"} AS kind, amount, ${source} AS source FROM ${table} WHERE event_id = ? AND event_id <> ''`, sale.eventId)) {
         if (table === "payments") why.push("kayit-tahsilati");
-        else if (row.source === "invoice") why.push("fatura-pesini");
         else if (table === "stock_moves") why.push("stok-satisi");
         rows.push({ tablo: table, id: row.id });
         signed += (row.kind === "out" ? -1 : 1) * Math.round(Math.abs(Number(row.amount) || 0) * 100);
@@ -114,10 +116,15 @@ export function posCarryOf(store, K) {
     }
     if (bankLines && Number(store.get("SELECT COUNT(*) AS n FROM bank_lines WHERE event_id = ?", sale.eventId).n)) why.push("banka-fisi");
     if (sale.status === "repair") why.push("onarim");
-    if (Number(store.get("SELECT COUNT(*) AS n FROM pos_items WHERE sale_id = ? AND status = 'settled' AND settled_on <> '' AND settled_on <= ?", sale.id, K).n)) why.push("kismi-aktarim");
+    // KTA-POS (S-KTAX-1 = A) — kısmi aktarım: K ve öncesinde bankaya geçmiş taksitler eski yılda kalır; yeni yıla yalnız bekleyen taksitler (brüt, komisyon, valör AYNEN) taşınır
+    // (apply.mjs carryPartialPos). Kaydın tutarı ve ≤K komisyonu yalnız bu taksitlerden (POS_CARRY_PART). İadesi olan ya da kendisi iade olan kısmi kayıt durdurmaya devam eder ('kismi-iade').
+    const settledK = Number(store.get(`SELECT COUNT(*) AS n FROM pos_items i WHERE i.sale_id = ? AND NOT ${POS_CARRY_PART}`, sale.id, K).n) || 0;
+    if (settledK && (sale.kind !== "sale" || Number(store.get("SELECT COUNT(*) AS n FROM pos_sales WHERE origin_id = ? AND kind = 'refund' AND status <> 'void'", sale.id).n))) why.push("kismi-iade");
     if (sale.status === "active" && sale.src !== "cancel" && !rows.length) why.push("kaynaksiz");
-    const sigma = Number(store.get(`SELECT COALESCE(SUM(${POS_CARRY_SIGMA}), 0) AS n FROM pos_items i JOIN pos_sales s ON s.id = i.sale_id WHERE s.id = ? AND ${POS_CARRY_SCOPE}`, sale.id).n) || 0;
-    const item = { id: sale.id, eventId: sale.eventId, posId: sale.posId, kind: sale.kind, date: sale.date, grossMinor: Number(sale.gross) || 0, sigmaMinor: sigma, signedMinor: signed, satirlar: rows };
+    const sigma = Number(store.get(`SELECT COALESCE(SUM(${POS_CARRY_SIGMA}), 0) AS n FROM pos_items i JOIN pos_sales s ON s.id = i.sale_id WHERE s.id = ? AND ${POS_CARRY_SCOPE} AND ${POS_CARRY_PART}`, sale.id, K).n) || 0;
+    const gross = settledK ? Number(store.get(`SELECT COALESCE(SUM(i.gross_minor), 0) AS n FROM pos_items i WHERE i.sale_id = ? AND i.status <> 'void' AND ${POS_CARRY_PART}`, sale.id, K).n) || 0 : Number(sale.gross) || 0;
+    if (settledK) signed = (signed < 0 ? -1 : 1) * gross;
+    const item = { id: sale.id, eventId: sale.eventId, posId: sale.posId, kind: sale.kind, date: sale.date, grossMinor: gross, sigmaMinor: sigma, signedMinor: signed, satirlar: rows, ...(settledK ? { kismi: true, kayitBrutMinor: Number(sale.gross) || 0 } : {}) };
     out.satislar.push(item);
     const pos = (out.posBazinda[sale.posId] ||= { brutMinor: 0, komisyonMinor: 0, netMinor: 0, adet: 0 });
     pos.brutMinor += signed;
