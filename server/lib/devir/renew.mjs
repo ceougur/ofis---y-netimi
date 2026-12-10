@@ -8,7 +8,7 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import { DEVIR_TABLE_CLASSES } from "./plan-reader.mjs";
+import { DEVIR_TABLE_CLASSES, POS_CARRY_SALES_SQL } from "./plan-reader.mjs";
 import { removeDevirVouchers } from "../ledger-vouchers.mjs";
 import { nextDayOf, writeOpenings } from "./apply.mjs";
 import { ARCHIVE_ROOT, archiveDirOf, archiveFileOf, readArchiveFacts, readDevirYears } from "./archives.mjs";
@@ -268,16 +268,18 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   if (clash.length) throw stop("yenile-iki-yerde", { kayitlar: clash.slice(0, 40), adet: clash.length });
   // 3b. KTA-2 (d) — KTA-X raporu §5 X.4 #6: K'de bankaya geçmemiş POS kaydının yeni yılda İZ olarak kalan ≤K satırları (apply.mjs keepPosTrace — devrin YAZMADIĞI, kullanıcının kendi satırları;
   // yalnız devir_run ile işaretli) silinmez, YENİ çalışmaya işaretlenir (devrin budamasıyla aynı sonuç: writeOpenings kartın iz toplamını yeni kimlikle okur; yeni yıldaki banka aktarımı ve
-  // Asıl POS İşlemi onlara bağlı). Önceden 4. adım onları devrin yazdıkları sanıp siliyordu → Yenile POS izli dosyada Mutabakat'a takılıyordu. Devrin YAZDIKLARINDAN ayrım: cari satırında
-  // POS rolü + işlem bağı (writeOpenings cari satırına işlem bağı yazmaz), kart satırında açılış değil + işlem bağı, işlem başlığında kaynak devir değil. Küme oturumda değişmez (1. adım).
+  // Asıl POS İşlemi onlara bağlı). Önceden 4. adım onları devrin yazdıkları sanıp siliyordu → Yenile POS izli dosyada Mutabakat'a takılıyordu. Küme: devrin KENDİ ölçüsü (plan-reader.mjs
+  // POS_CARRY_SALES_SQL — keepPosTrace'in kümesi; KTA-POS'un yeni taşıdığı türler ek kodsuz) — oturumda değişmez (1. adım). Yalnız önceki devrin işaretli satırları; devrin yazdığı açılışların
+  // işlem bağı bu kümede değildir.
   out.posIz = {};
-  const keepTrace = (table, where) => {
-    if (!has(store, table) || !columnsOf(store, table).includes("devir_run")) return;
-    out.posIz[table] = Number(store.run(`UPDATE main.${table} SET devir_run = ?1 WHERE devir_run = ?2 AND ${where}`, runId, oldRunId).changes) || 0;
-  };
-  if (has(store, "account_entries") && columnsOf(store, "account_entries").includes("devir_role")) keepTrace("account_entries", "devir_role = 'pos' AND event_id <> ''");
-  if (has(store, "plan_entries") && columnsOf(store, "plan_entries").includes("event_id")) keepTrace("plan_entries", "opening = 0 AND event_id <> ''");
-  if (has(store, "fin_events") && columnsOf(store, "fin_events").includes("origin")) keepTrace("fin_events", "origin <> 'devir'");
+  if (has(store, "pos_sales") && has(store, "pos_items")) {
+    const events = `SELECT c.eventId FROM (${POS_CARRY_SALES_SQL}) c WHERE c.eventId <> ''`;
+    for (const table of ["account_entries", "plan_entries", "payments", "stock_moves"]) {
+      if (!has(store, table) || !columnsOf(store, table).includes("devir_run") || !columnsOf(store, table).includes("event_id")) continue;
+      out.posIz[table] = Number(store.run(`UPDATE main.${table} SET devir_run = ?2 WHERE devir_run = ?3 AND event_id IN (${events})`, K, runId, oldRunId).changes) || 0;
+    }
+    if (has(store, "fin_events") && columnsOf(store, "fin_events").includes("devir_run")) out.posIz.fin_events = Number(store.run(`UPDATE main.fin_events SET devir_run = ?2 WHERE devir_run = ?3 AND id IN (${events})`, K, runId, oldRunId).changes) || 0;
+  }
   // 4. Önceki devrin yazdıkları kalkar (yalnız devir izli satırlar; kullanıcı satırı devir_run = '').
   const voucher = removeDevirVouchers(store, oldRunId);
   if (voucher.tersKayitli) throw stop("yenile-fis-ters", { adet: voucher.tersKayitli });
