@@ -1,0 +1,63 @@
+== d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit.json
+   k1:kart:KS:toplam elle 60000 kahin 30000
+   k1:kart:KS:odenen elle 30000 kahin 0
+   k1:kart:KS:taksit1:odenen elle 20000 kahin ANAHTAR YOK
+   k1:kart:KS:taksit2:odenen elle 10000 kahin ANAHTAR YOK
+   k1:kart:KS:taksit3:odenen elle 0 kahin ANAHTAR YOK
+== d85-c5c-s-kc37-1-sus-kalanlar.json
+   adim:i1:durum elle ok kahin ANAHTAR YOK
+   k1:cari:C1:bakiye elle 10000 kahin ANAHTAR YOK
+   k1:cari:C1:gecikmis elle 10000 kahin ANAHTAR YOK
+   k1:fatura:F1:acik elle 10000 kahin ANAHTAR YOK
+   k1:hareket:i1:var elle False kahin ANAHTAR YOK
+   adim:i2:durum elle ok kahin ANAHTAR YOK
+   k1:fatura:F2:acik elle 10000 kahin ANAHTAR YOK
+   k1:cari:C2:bakiye elle 10000 kahin ANAHTAR YOK
+   k1:cari:C2:gecikmis elle 10000 kahin ANAHTAR YOK
+   k1:hareket:i2:var elle False kahin ANAHTAR YOK
+== d86-c5c-s-k4b3-2-kilitsiz-iade-15-03.json
+   k1:kart:KS:toplam elle 60000 kahin 30000
+   k1:kart:KS:odenen elle 30000 kahin 0
+   k1:kart:KS:taksit1:odenen elle 20000 kahin ANAHTAR YOK
+   k1:kart:KS:taksit2:odenen elle 10000 kahin ANAHTAR YOK
+   k1:kart:KS:taksit3:odenen elle 0 kahin ANAHTAR YOK
+== d87-c5c-s-k4b3-2-kilitsiz-iade-15-04.json
+   k1:kart:KS:toplam elle 60000 kahin 30000
+   k1:kart:KS:odenen elle 30000 kahin 0
+   k1:kart:KS:taksit1:odenen elle 20000 kahin ANAHTAR YOK
+   k1:kart:KS:taksit2:odenen elle 10000 kahin ANAHTAR YOK
+   k1:kart:KS:taksit3:odenen elle 0 kahin ANAHTAR YOK
+== d88-c5c-ks38-1-bagsiz-pos-iade-08-01.json
+   adim:i1:durum elle ok kahin ANAHTAR YOK
+   k1:fatura:F2:acik elle 0 kahin ANAHTAR YOK
+   k1:cari:B:bakiye elle 20000 kahin ANAHTAR YOK
+   k1:cari:B:gecikmis elle 0 kahin ANAHTAR YOK
+   k1:hareket:i1:var elle True kahin ANAHTAR YOK
+   k1:hareket:i1:kalan elle 20000 kahin ANAHTAR YOK
+== d89-c5c-ks38-1-bagsiz-pos-iade-20-01.json
+   adim:i1:durum elle ok kahin ANAHTAR YOK
+   k1:fatura:F2:acik elle 0 kahin ANAHTAR YOK
+   k1:cari:B:bakiye elle 20000 kahin ANAHTAR YOK
+   k1:cari:B:gecikmis elle 20000 kahin ANAHTAR YOK
+   k1:hareket:i1:var elle True kahin ANAHTAR YOK
+   k1:hareket:i1:kalan elle 20000 kahin ANAHTAR YOK
+HATA d90-c5c-ks38-1-kartli-pos-iade-08-01.json SystemExit('tahsilat_iade i1: tahsilat pk etkin bir POS tahsilatı değil (§47 Y35-10 (b) — senaryo hatası)')
+HATA d91-c5c-ks38-1-kartli-pos-iade-20-01.json SystemExit('tahsilat_iade i1: tahsilat pk etkin bir POS tahsilatı değil (§47 Y35-10 (b) — senaryo hatası)')
+== d92-c5c-ks38-2-kilit-kaldirilir.json
+   adim:i2:durum elle ok kahin ANAHTAR YOK
+   k1:fatura:F2:acik elle 10000 kahin ANAHTAR YOK
+   k1:cari:E:bakiye elle 10000 kahin ANAHTAR YOK
+   k1:cari:E:gecikmis elle 10000 kahin ANAHTAR YOK
+   k1:hareket:i2:var elle False kahin ANAHTAR YOK
+== d94-c5c-ks38-2-kilit-geri-sonra-ileri.json
+   adim:i2:durum elle ok kahin ANAHTAR YOK
+   k1:cari:E:bakiye elle 10000 kahin ANAHTAR YOK
+   k1:cari:E:gecikmis elle 10000 kahin ANAHTAR YOK
+   belirsiz yok KS39-1+Y39-2
+== d95-c5c-ks38-3-kilitsiz-iade-02-03.json
+   k1:kart:KS:toplam elle 60000 kahin 30000
+   k1:kart:KS:odenen elle 30000 kahin 0
+   k1:kart:KS:taksit1:odenen elle 20000 kahin ANAHTAR YOK
+   k1:kart:KS:taksit2:odenen elle 10000 kahin ANAHTAR YOK
+   k1:kart:KS:taksit3:odenen elle 0 kahin ANAHTAR YOK
+AYRISAN DOSYA 11
