@@ -1,0 +1,17 @@
+// KTA-POS keşif 0: tabanda her alt durum ön izlemede ne diyor (409 / durdurur + ileti AYNEN). Kullanım: KTAPOS_KOK=<kod kökü> TZ=... node kesif-taban.mjs [durum] [posTur]
+const { bootDunya, previewOf, K } = await import("./kesif-dunya.mjs");
+const durumlar = process.argv[2] ? [process.argv[2]] : ["pesin", "kismi", "kayit", "stok"];
+const turler = process.argv[3] ? [process.argv[3]] : ["banka", "kurulus"];
+for (const durum of durumlar) for (const tur of turler) {
+  const { side } = await bootDunya(durum, tur);
+  try {
+    const items = side.store.all("SELECT s.kind, s.gross_minor AS gross, s.tax_kind AS taxKind, (SELECT group_concat(i.status || ':' || i.value_date || ':' || COALESCE(i.settled_on,''), ',') FROM pos_items i WHERE i.sale_id = s.id) AS items FROM pos_sales s");
+    const preview = await previewOf(side.api, {});
+    const stops = preview.result?.onDenetim?.durdurur || [];
+    const pos = stops.filter(row => /^pos/.test(row.kod));
+    const dry = await side.api.post("/api/admin/devir/uygula-dene", { company: "sirket-001", cutoff: K, option: "borc-alacak", previewId: preview.id });
+    console.log(JSON.stringify({ durum, tur, TZ: process.env.TZ, satislar: items, onIzleme: preview.state, durdurur: stops.map(row => row.kod), pos, kuruKosu: { status: dry.status, kod: dry.code, hata: String(dry.error || "").slice(0, 160), veri: JSON.stringify(dry.data).slice(0, 300) } }, null, 1));
+  } finally {
+    await side.server.close().catch(() => {});
+  }
+}

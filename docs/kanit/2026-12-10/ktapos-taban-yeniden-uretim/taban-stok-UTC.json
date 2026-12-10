@@ -1,0 +1,92 @@
+{
+ "durum": "stok",
+ "tur": "banka",
+ "TZ": "UTC",
+ "satislar": [
+  {
+   "kind": "sale",
+   "gross": 30000,
+   "taxKind": "bsmv",
+   "items": "pending:2027-01-04:"
+  }
+ ],
+ "onIzleme": "done",
+ "durdurur": [
+  "pos-bekleyen-kismi"
+ ],
+ "pos": [
+  {
+   "kod": "pos-bekleyen-kismi",
+   "seviye": "durdurur",
+   "baslik": "Bankaya Geçmemiş POS Tahsilatı Yeni Yıla Taşınamıyor",
+   "neOldu": "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatlarından biri yeni yıla taşınamıyor — Ziraat POS: 30.12.2026 tarihli 300,00 TL tahsilat bir stok satışında alınmış; bu tür yeni yıla bu sürümde taşınamıyor.",
+   "neden": "Bankaya geçmemiş POS tahsilatı yeni yıla POS kaydıyla birlikte açılır; bu tahsilatların türü programın bu sürümünde yeni yıla taşınamadığı için devredilirse yeni yıldaki banka aktarımı yanlış bakiye üretir, bu yüzden devir duruyor.",
+   "neYapmali": [
+    "Kayıt tahsilatından, stok satışından ya da Banka Fişi'nden alınmış POS tahsilatı için: valörü son işlem tarihinde ya da öncesindeyse bankaya geçişini işleyin; değilse destek ekibine başvurun.",
+    "Sonra Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın."
+   ],
+   "nereye": {
+    "ekran": "Banka › POS",
+    "hedef": "bank:pos"
+   },
+   "git": {
+    "ekran": "Banka › POS",
+    "hedef": "bank:pos"
+   },
+   "metin": "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatlarından biri yeni yıla taşınamıyor — Ziraat POS: 30.12.2026 tarihli 300,00 TL tahsilat bir stok satışında alınmış; bu tür yeni yıla bu sürümde taşınamıyor. Bankaya geçmemiş POS tahsilatı yeni yıla POS kaydıyla birlikte açılır; bu tahsilatların türü programın bu sürümünde yeni yıla taşınamadığı için devredilirse yeni yıldaki banka aktarımı yanlış bakiye üretir, bu yüzden devir duruyor. Yapılacaklar: (1) Kayıt tahsilatından, stok satışından ya da Banka Fişi'nden alınmış POS tahsilatı için: valörü son işlem tarihinde ya da öncesindeyse bankaya geçişini işleyin; değilse destek ekibine başvurun. (2) Sonra Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın. Gidilecek yer: Banka › POS. Verileriniz değişmedi.",
+   "guvence": "Verileriniz değişmedi."
+  }
+ ],
+ "kuruKosu": {
+  "status": 409,
+  "kod": "on-denetim",
+  "hata": "Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; de",
+  "veri": "{\"ok\":false,\"error\":\"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön "
+ }
+}
+{
+ "durum": "stok",
+ "tur": "kurulus",
+ "TZ": "UTC",
+ "satislar": [
+  {
+   "kind": "sale",
+   "gross": 30000,
+   "taxKind": "vat",
+   "items": "pending:2027-01-04:"
+  }
+ ],
+ "onIzleme": "done",
+ "durdurur": [
+  "pos-bekleyen-kismi"
+ ],
+ "pos": [
+  {
+   "kod": "pos-bekleyen-kismi",
+   "seviye": "durdurur",
+   "baslik": "Bankaya Geçmemiş POS Tahsilatı Yeni Yıla Taşınamıyor",
+   "neOldu": "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatlarından biri yeni yıla taşınamıyor — Ziraat POS: 30.12.2026 tarihli 300,00 TL tahsilat bir stok satışında alınmış; bu tür yeni yıla bu sürümde taşınamıyor.",
+   "neden": "Bankaya geçmemiş POS tahsilatı yeni yıla POS kaydıyla birlikte açılır; bu tahsilatların türü programın bu sürümünde yeni yıla taşınamadığı için devredilirse yeni yıldaki banka aktarımı yanlış bakiye üretir, bu yüzden devir duruyor.",
+   "neYapmali": [
+    "Kayıt tahsilatından, stok satışından ya da Banka Fişi'nden alınmış POS tahsilatı için: valörü son işlem tarihinde ya da öncesindeyse bankaya geçişini işleyin; değilse destek ekibine başvurun.",
+    "Sonra Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın."
+   ],
+   "nereye": {
+    "ekran": "Banka › POS",
+    "hedef": "bank:pos"
+   },
+   "git": {
+    "ekran": "Banka › POS",
+    "hedef": "bank:pos"
+   },
+   "metin": "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatlarından biri yeni yıla taşınamıyor — Ziraat POS: 30.12.2026 tarihli 300,00 TL tahsilat bir stok satışında alınmış; bu tür yeni yıla bu sürümde taşınamıyor. Bankaya geçmemiş POS tahsilatı yeni yıla POS kaydıyla birlikte açılır; bu tahsilatların türü programın bu sürümünde yeni yıla taşınamadığı için devredilirse yeni yıldaki banka aktarımı yanlış bakiye üretir, bu yüzden devir duruyor. Yapılacaklar: (1) Kayıt tahsilatından, stok satışından ya da Banka Fişi'nden alınmış POS tahsilatı için: valörü son işlem tarihinde ya da öncesindeyse bankaya geçişini işleyin; değilse destek ekibine başvurun. (2) Sonra Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın. Gidilecek yer: Banka › POS. Verileriniz değişmedi.",
+   "guvence": "Verileriniz değişmedi."
+  }
+ ],
+ "kuruKosu": {
+  "status": 409,
+  "kod": "on-denetim",
+  "hata": "Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; de",
+  "veri": "{\"ok\":false,\"error\":\"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön "
+ }
+}
