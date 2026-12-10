@@ -1,0 +1,16 @@
+kod /root/destek-ortam/birlesik-k/oncesi · TZ UTC · yük 1.66 3.79 5.56
+kilitsiz-cariListesi: 200 · ms 1446 / 689 / 712 (medyan 712) · döngü en çok 1439 · özet 426c16298831b6e8 · satır 300
+kilitsiz-cariKarti: 200 · ms 120 / 110 / 128 (medyan 120) · döngü en çok 118 · özet 6fd58dfad5632bbe · satır null
+kilitsiz-acikFaturalar: 200 · ms 1037 / 1033 / 795 (medyan 1033) · döngü en çok 1036 · özet 5674d7eaa0681054 · satır 200
+kilitsiz-genelBakis: 200 · ms 2263 / 137 / 138 (medyan 138) · döngü en çok 0 · özet c47ae3bba3dfabe8 · satır null
+kilitsiz-mutabakat: 200 · ms 6378 / 6545 / 6489 (medyan 6489) · döngü en çok 0 · özet 9c3d3fc10e969e46 · satır null
+kilitKoy 200 7430 ms
+kilitli-cariListesi: 200 · ms 9611 / 715 / 591 (medyan 715) · döngü en çok 9605 · özet e478a34a0d3d7765 · satır 300
+kilitli-cariKarti: 200 · ms 150 / 140 / 148 (medyan 148) · döngü en çok 148 · özet 6fd58dfad5632bbe · satır null
+kilitli-acikFaturalar: 200 · ms 771 / 776 / 703 (medyan 771) · döngü en çok 770 · özet 5674d7eaa0681054 · satır 200
+kilitli-genelBakis: 200 · ms 2248 / 127 / 127 (medyan 127) · döngü en çok 0 · özet c47ae3bba3dfabe8 · satır null
+kilitli-mutabakat: 200 · ms 10937 / 7764 / 8909 (medyan 8909) · döngü en çok 8909 · özet 0ca6b8d129d3a30d · satır null
+kilitli-integrityRun: ms 7998 / 8445 / 8691 (medyan 8445) · döngü en çok 0 · denetim 90
+acilisSonrasiYazim1: 200 · ms 115 · döngü en çok 0 · kapı scoped 23 ms 
+acilisSonrasiYazim2: 200 · ms 108 · döngü en çok 0 · kapı scoped 20 ms 
+yük (sonda) 1.24 2.79 4.93
