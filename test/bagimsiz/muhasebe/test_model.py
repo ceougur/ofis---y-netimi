@@ -1698,10 +1698,11 @@ class BakimKD3(unittest.TestCase):
     def test_SSUR1_kilit_ya_da_devir_capraz_iade_susar(self):
         # KD3-1 (a): tahsilat kilitli dönemde (≤ L), kısmi iadesi kilitten sonra — S11 / karar (3) ile kararın genel sözü iki okuma → kâhin SUSAR (KULLANICIYA SORULMALI 1);
         # devirde tahsilat arşivde, iade yeni yılda — aynı sınıf
+        # bakım 17 (README İ17-13): SUS DARALDI — senaryo bütünüyle değil, o carinin kalem raporu susar (`susmalar` kural KD3-1a, rapor None); defter karşılaştırılır
         for ara in ([o("donem_kilitle", tarih="2026-12-31")], [o("devir", K="2026-12-31", bugun="2027-01-02")]):
-            with self.assertRaises(AssertionError) as c:
-                self.model(self.POS + ara + [o("pos_iade", "2027-01-02", tahsilat="P1", cari="C1", tutar=1000), E.R("g", "gecikmis", cari="C1", tarih="2027-01-03")])
-            self.assertIn("S-SUR-1", str(c.exception))
+            _, r = self.model(self.POS + ara + [o("pos_iade", "2027-01-02", tahsilat="P1", cari="C1", tutar=1000), E.R("g", "gecikmis", cari="C1", tarih="2027-01-03")])
+            self.assertIsNone(r["raporlar"]["g"])
+            self.assertIn(("KD3-1a", "C1", "g"), [(x.get("kural"), x.get("cari"), x.get("rapor")) for x in r.get("susmalar", [])])
         # kilit tahsilattan ÖNCE (≤ L değil) → kural geçer: F1 10,00 açık, KENDİ vadesiyle (15.12) → 03.01'de gecikmiş 1000
         m, r = self.model(self.POS + [o("donem_kilitle", tarih="2026-12-20"), o("pos_iade", "2027-01-02", tahsilat="P1", cari="C1", tutar=1000),
                                       E.R("g", "gecikmis", cari="C1", tarih="2027-01-02")])
@@ -2122,7 +2123,9 @@ class BakimB16(unittest.TestCase):
         self.assertEqual([x["kod"] for x in r["redler"]], [])
         self.assertTrue(M.tumu_tuttu(r["degismezler"]), r["degismezler"])
         self.assertTrue(M.tumu_tuttu(r["devirler"][0]["degismezler"]), r["devirler"][0]["degismezler"])
-        self.assertIn(("İ16-13-gecikmis", "C8", "gec_son"), [(x.get("kural"), x.get("cari"), x.get("rapor")) for x in r.get("susmalar", [])])
+        # bakım 17 (README İ17-1, S-DKD1-1 = A): İ16-13-gecikmis susması KALKTI — C8'in gecikmişi artık hesaplanır ve devirsiz eşiyle aynı
+        self.assertNotIn("İ16-13-gecikmis", [x.get("kural") for x in r.get("susmalar", [])])
+        self.assertIsNotNone(r["raporlar"]["gec_son"])
         r2 = M.kos(U.devirsiz(s))
         self.assertEqual([x["kod"] for x in r2["redler"]], [])
         self.assertEqual(r["raporlar"]["bil_yeni"]["aktif"], r2["raporlar"]["bil_yeni"]["aktif"])

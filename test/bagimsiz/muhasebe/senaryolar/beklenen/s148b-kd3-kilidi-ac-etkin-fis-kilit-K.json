@@ -248,6 +248,15 @@
    },
    "redler": [
     {
+     "adimlar": [
+      {
+       "adim": "kilidi_geri_al",
+       "once": "2026-12-31"
+      },
+      {
+       "adim": "kural_farki_duzelt"
+      }
+     ],
      "kod": "DEVIR_KURAL_FARKI",
      "neden": "DEVIR_KURAL_FARKI: Önce Kural Farkı Düzeltme Fişi'ni yazın · DEVIR_KURAL_FARKI_YENI_YIL: kilit 2026-12-31: düzeltme fişi yeni yıla düşer — kilidi 2026 içine geri alın, fişi 2026'da yazın",
      "nedenler": [
@@ -258,6 +267,17 @@
      "tur": "devir"
     },
     {
+     "adimlar": [
+      {
+       "adim": "ters_kaydet",
+       "fis": "KF1",
+       "tarih": "2027-01-01"
+      },
+      {
+       "adim": "kilidi_geri_al",
+       "tarih": "2026-11-30"
+      }
+     ],
      "kod": "KILIDI_AC_DUZELTME_FISI",
      "neden": "ne oldu: 2027-01-01 tarihli Kural Farkı Düzeltme Fişi (KF1) etkin, düzelttiği gün 2026-12-31 · neden: kilit o günün öncesine alınınca fark ikinci kez düzeltilebilir · ne yapmalı: kilidi önce o güne alın, fişi Ters Kaydedin, sonra kilidi istediğiniz güne alın · nereye: Dönem Kilidi → Kural Farkı Düzeltme Fişi",
      "olay": 6,

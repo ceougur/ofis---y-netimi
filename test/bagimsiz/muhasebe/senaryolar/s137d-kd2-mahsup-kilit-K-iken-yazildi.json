@@ -51,6 +51,8 @@
    "devir/acilis/acik_kalemler/0/kalan": 25000,
    "devir/yeni_acilis/120|C1": 25000,
    "g1/gecikmis": 25000,
+   "g2/gecikmis": 40000,
+   "g3/gecikmis": 55000,
    "redler": []
   }
  },

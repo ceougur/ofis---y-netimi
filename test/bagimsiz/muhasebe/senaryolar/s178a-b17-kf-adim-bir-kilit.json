@@ -1,0 +1,140 @@
+{
+ "aciklama": "Bakım 17 İ17-10: tek kilit, tek fiş — devir ön denetimi ve Kilidi Aç reddi ADIM DİZİSİ taşır (ilk adım Ters Kaydet).",
+ "ad": "s178a-b17-kf-adim-bir-kilit",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "redler": [
+    "DEVIR_KURAL_FARKI_YENI_YIL",
+    "KILIDI_AC_DUZELTME_FISI"
+   ],
+   "redler/0/adimlar": [
+    {
+     "adim": "ters_kaydet",
+     "fis": "FIS1",
+     "tarih": "2027-01-01"
+    },
+    {
+     "adim": "kilidi_geri_al",
+     "once": "2026-12-31"
+    },
+    {
+     "adim": "kural_farki_duzelt"
+    }
+   ],
+   "redler/1/adimlar": [
+    {
+     "adim": "ters_kaydet",
+     "fis": "FIS1",
+     "tarih": "2027-01-01"
+    },
+    {
+     "adim": "kilidi_geri_al",
+     "tarih": "2026-11-30"
+    }
+   ]
+  }
+ },
+ "kapsam": [
+  "S-DKK4A-1",
+  "S-KS35-4",
+  "DEVİR NEDEN DURDU"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "tarih": "2026-06-01",
+   "tur": "kasa_acilis",
+   "tutar": 2230000
+  },
+  {
+   "kural": "2.4.9",
+   "tarih": "2026-12-31",
+   "tur": "donem_kilitle"
+  },
+  {
+   "id": "FIS1",
+   "tur": "kural_farki_duzelt"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "devir0",
+   "bugun": "2027-01-10",
+   "tur": "devir"
+  },
+  {
+   "tarih": "2026-11-30",
+   "tur": "donem_kilidi_ac"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

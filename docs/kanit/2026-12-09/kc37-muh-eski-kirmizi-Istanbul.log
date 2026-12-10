@@ -1,0 +1,101 @@
+....F.....F..F...EEE.F........
+======================================================================
+ERROR: test_s178a_b17_kf_adim_bir_kilit (__main__.ElleSenaryolar.test_s178a_b17_kf_adim_bir_kilit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/kc37-a/eski-k/test_model.py", line 1854, in test
+    gercek = yol_al(r, yol, bek)
+  File "/root/destek-ortam/kc37-a/eski-k/test_model.py", line 37, in yol_al
+    raise KeyError(f"{yol}: '{seg}' yok")
+KeyError: "redler/0/adimlar: 'adimlar' yok"
+
+======================================================================
+ERROR: test_s178b_b17_kf_adim_kilit_ileride (__main__.ElleSenaryolar.test_s178b_b17_kf_adim_kilit_ileride)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/kc37-a/eski-k/test_model.py", line 1854, in test
+    gercek = yol_al(r, yol, bek)
+  File "/root/destek-ortam/kc37-a/eski-k/test_model.py", line 37, in yol_al
+    raise KeyError(f"{yol}: '{seg}' yok")
+KeyError: "redler/0/adimlar: 'adimlar' yok"
+
+======================================================================
+ERROR: test_s178c_b17_kf_adim_251_duzeni (__main__.ElleSenaryolar.test_s178c_b17_kf_adim_251_duzeni)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/kc37-a/eski-k/test_model.py", line 1854, in test
+    gercek = yol_al(r, yol, bek)
+  File "/root/destek-ortam/kc37-a/eski-k/test_model.py", line 37, in yol_al
+    raise KeyError(f"{yol}: '{seg}' yok")
+KeyError: "redler/0/adimlar: 'adimlar' yok"
+
+======================================================================
+FAIL: test_B16_rastgele_tohum_ekleri (__main__.BakimB16.test_B16_rastgele_tohum_ekleri)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/kc37-a/eski-k/test_model.py", line 2126, in test_B16_rastgele_tohum_ekleri
+    self.assertNotIn("İ16-13-gecikmis", [x.get("kural") for x in r.get("susmalar", [])])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'İ16-13-gecikmis' unexpectedly found in ['İ16-13-gecikmis']
+
+======================================================================
+FAIL: test_s174a_b17_kilitsiz_iade_devirli (__main__.ElleSenaryolar.test_s174a_b17_kilitsiz_iade_devirli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/kc37-a/eski-k/test_model.py", line 1855, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 15000 : s174a-b17-kilitsiz-iade-devirli [A] g20/gecikmis
+
+======================================================================
+FAIL: test_s176a_b17_acik_iade_devirli (__main__.ElleSenaryolar.test_s176a_b17_acik_iade_devirli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/kc37-a/eski-k/test_model.py", line 1855, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'devir_net:C2' != 'iade:SI'
+- devir_net:C2
++ iade:SI
+ : s176a-b17-acik-iade-devirli [A] akC/0/k
+
+======================================================================
+FAIL: test_s179a_b17_pos_iade_devirli (__main__.ElleSenaryolar.test_s179a_b17_pos_iade_devirli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/kc37-a/eski-k/test_model.py", line 1852, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/kc37-a/eski-k/model.py", line 5003, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/kc37-a/eski-k/model.py", line 3169, in kos
+    return self.sonuc()
+           ~~~~~~~~~~^^
+  File "/root/destek-ortam/kc37-a/eski-k/model.py", line 4429, in sonuc
+    deg = {"canli": degismezler(self.canli, self.son_tarih(self.canli))}
+                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/kc37-a/eski-k/model.py", line 4687, in degismezler
+    out["tyk"] = tyk_degismezleri(d, t)
+                 ~~~~~~~~~~~~~~~~^^^^^^
+  File "/root/destek-ortam/kc37-a/eski-k/model.py", line 4740, in tyk_degismezleri
+    hat = d.hatirlatma(tt)
+  File "/root/destek-ortam/kc37-a/eski-k/model.py", line 2967, in hatirlatma
+    g = self.gecikmis(c, t)
+  File "/root/destek-ortam/kc37-a/eski-k/model.py", line 2932, in gecikmis
+    q = self.kuyruk(c, t)
+  File "/root/destek-ortam/kc37-a/eski-k/model.py", line 2848, in kuyruk
+    olaylar, susulan = self._kuyruk_olaylari(c, t)
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/root/destek-ortam/kc37-a/eski-k/model.py", line 2614, in _kuyruk_olaylari
+    raise AssertionError(f"senaryo hatası: S-SUR-1 — POS iadesi ({m.kaynak}, {m.tarih}) kilitli / devredilmiş dönemdeki tahsilatın ({pk}); kapanışın değişip "
+                         "değişmeyeceği iki okumalı — kâhin susar (README KD3-1 (a), KULLANICIYA SORULMALI 1)")
+AssertionError: senaryo hatası: S-SUR-1 — POS iadesi (k10, 2027-01-08) kilitli / devredilmiş dönemdeki tahsilatın (P1); kapanışın değişip değişmeyeceği iki okumalı — kâhin susar (README KD3-1 (a), KULLANICIYA SORULMALI 1)
+
+----------------------------------------------------------------------
+Ran 30 tests in 28.426s
+
+FAILED (failures=4, errors=3)
+# tests 30
+# pass 23
+# fail 7
+# skipped 0

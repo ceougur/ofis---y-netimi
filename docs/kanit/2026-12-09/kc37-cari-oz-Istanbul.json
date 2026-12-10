@@ -1,0 +1,32 @@
+{
+  "ad": "kc37-cari-oz-Istanbul",
+  "komut": "python3 -I -B test/bagimsiz/cari/oz-test.py",
+  "commit": "3ff8b1007d43432d9f2db2cbe4e7402a328d225b",
+  "dal": "worktree-agent-a6ec3902b27214c82",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1422 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-09T15:46:59.581Z",
+  "sure_sn": 671.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 17746,
+    "gecen": 17746,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kc37-a/kanit/2026-12-09/kc37-cari-oz-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a6ec3902b27214c82",
+  "ham_cikti_sha256": "b80995a99221cdea70475bb3e033645ee4d950d7fbd85daa8a8bdb3111bc5760",
+  "ham_cikti_bayt": 59665
+}

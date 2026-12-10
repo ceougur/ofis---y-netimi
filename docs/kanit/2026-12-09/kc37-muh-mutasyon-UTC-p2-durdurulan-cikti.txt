@@ -1,0 +1,4 @@
+temel (bozulmamış model): 344 test, 0 kırmızı
+aralık 111:222: 111 / 442 mutant
+Terminated
+cikis 143 basla 00:45:37 bitis 01:15:57

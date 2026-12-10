@@ -161,6 +161,15 @@
    },
    "redler": [
     {
+     "adimlar": [
+      {
+       "adim": "kilidi_geri_al",
+       "once": "2026-12-31"
+      },
+      {
+       "adim": "kural_farki_duzelt"
+      }
+     ],
      "kod": "DEVIR_ACILIS_OLABILIR",
      "neden": "DEVIR_ACILIS_OLABILIR: Açılış Olabilir Kayıtları Onaylayın: BY9 · DEVIR_KURAL_FARKI: Önce Kural Farkı Düzeltme Fişi'ni yazın · DEVIR_KURAL_FARKI_YENI_YIL: kilit 2026-12-31: düzeltme fişi yeni yıla düşer — kilidi 2026 içine geri alın, fişi 2026'da yazın",
      "nedenler": [
@@ -172,6 +181,15 @@
      "tur": "devir"
     },
     {
+     "adimlar": [
+      {
+       "adim": "kilidi_geri_al",
+       "once": "2026-12-31"
+      },
+      {
+       "adim": "kural_farki_duzelt"
+      }
+     ],
      "kod": "DEVIR_KURAL_FARKI",
      "neden": "DEVIR_KURAL_FARKI: Önce Kural Farkı Düzeltme Fişi'ni yazın · DEVIR_KURAL_FARKI_YENI_YIL: kilit 2026-12-31: düzeltme fişi yeni yıla düşer — kilidi 2026 içine geri alın, fişi 2026'da yazın",
      "nedenler": [

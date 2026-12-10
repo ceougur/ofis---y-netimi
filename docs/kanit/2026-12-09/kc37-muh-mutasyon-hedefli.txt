@@ -1,0 +1,15 @@
+temel (bozulmamış model): 344 test, 0 kırmızı
+aralık 433:442: 9 / 442 mutant
+B151 İ17-1 S-DKD1-1 = A: Mahsup Et avansı gecikmiş borca girmez                ÖLDÜ       (2/344 test kırmızı: test_s137d_kd2_mahsup_kilit_K_iken_yazildi, test_s172_b16_mahsup_alis_yonu_kilit)
+B152 İ17-2 S-K4B4-1 = A: ölçü ilk yazılış değil son kilit anı (kilitsizken yazılan iade kilitten sonra küçültmez) ÖLDÜ       (1/344 test kırmızı: test_s174a_b17_kilitsiz_iade_devirli)
+B153 İ17-2 S-K4B2-3: devirli dosyada arşivdeki kartı iade küçültmez            ÖLDÜ       (1/344 test kırmızı: test_s174a_b17_kilitsiz_iade_devirli)
+B154 İ17-7: devirli dosyada açık iade ayrı devir kalemi değil (karşı kalemle netleşir) ÖLDÜ       (1/344 test kırmızı: test_s176a_b17_acik_iade_devirli)
+B155 İ17-10 S-DKK4A-1 = A: adım dizisinde kilidi önce geri alma adımı yok      ÖLDÜ       (2/344 test kırmızı: test_s178b_b17_kf_adim_kilit_ileride, test_s178c_b17_kf_adim_251_duzeni)
+B156 İ17-10: devir reddi adım dizisini taşımaz                                 ÖLDÜ       (2/344 test kırmızı: test_s178a_b17_kf_adim_bir_kilit, test_s178b_b17_kf_adim_kilit_ileride)
+B157 İ17-10: adım dizisinde Ters Kaydet adımı atlanır                          ÖLDÜ       (3/344 test kırmızı: test_s178a_b17_kf_adim_bir_kilit, test_s178b_b17_kf_adim_kilit_ileride, test_s178c_b17_kf_adim_251_duzeni)
+B159 S-K4B4-1 = A: Düzenle iadenin kilit ölçüsünü düzenleme anına taşır (B okuması) ÖLDÜ       (1/344 test kırmızı: test_s175_b17_kilitsiz_iade_kilit_duzenle)
+B158 İ17-13: kilitli dönemdeki POS iadesinin susması bütün senaryoyu susturur  ÖLDÜ       (2/344 test kırmızı: test_SSUR1_kilit_ya_da_devir_capraz_iade_susar, test_s179a_b17_pos_iade_devirli)
+# tests 9
+# pass 9
+# fail 0
+cikis 0

@@ -7522,3 +7522,35 @@ Girmeyenler (girdi §3): Gider Ödemesi (bakım 35 senaryolarına dokunulmadı),
   netleşen" 2; muhasebe kâhini o raporu susar).
 - **Planlanan mutantlar 448 / 449 / 450 KULLANILMADI** (kural kodlanmadı; mutasyon listesi aynen).
 - **Soru listesi ve BAŞ MİMAR maddeleri tek yerde:** muhasebe README "KULLANICIYA SORULMALI (kc36 …)" (KS36-1 cari tarafı da kapsar: cari kâhini o sınıfta zaten SUSAR — SK-60) ve "BAŞ MİMAR KARARI GEREKİYOR (kc36)" 2 / 3.
+
+
+## 49. 2.5.2 — Cari kâhini bakımı 37: S-DKD1-1 = A (KS36-1 geri alındı), S-K4B3-2 = B / S-K4B4-1 = A / S-K4B3-1 = C (kilitsiz yazılan iade), KS36-2 = A, devir / Excel / yaşlandırma kapsam ekleri (09.12.2026; girdi `docs/devir/2.5.2-DEVAM/kc37-kararlar.md`; kodu görmeyen AYRI el; muhasebe kâhini bakımı 17 / K-D 5 ile aynı toplu bakım) — kural seti `2.5.0` = §13 + … + §48 + bu bölüm
+
+Okuma kuralı (girdi): "program / yeni kod / taban / ölçüldü / 2.5.1'de" cümleleri ölçümdür; kural "= X" şıkkı ve "KÂHİNE DÜŞEN" satırıdır; "SENARYO VERİSİ" yalnız kurulumdur. İki okuma → kodlanmaz (SUS
++ KULLANICIYA SORULMALI). Konusu dilde HİÇ olmayan madde yalnız buraya yazılır (DENENMEYEN). Bu bölüm KODDAN ÖNCE yazıldı (ders 40); kod sırasında netleşen yer ayrı alt bölümde.
+Okunan / okunmayan dosyalar muhasebe README "Kâhin bakımı 17 / K-D 5 — Kaynaklar ve bağımsızlık" ile aynı (cari tarafında ek: bu dosyanın başlıkları, §47 başı, §48 tamamı, Y35-13 / KS35-1 / KS35-2
+satırları; `model.py` `iade` / `_s234_plan` çevresi ve `MUTASYONLAR` sonu; `oz-test.py` başı; `senaryolar/` d79; `kos.mjs` KOŞULMADI, DEĞİŞMEDİ, YAPIM-ASAMASI.json / BILINEN.json OKUNMADI).
+
+### Kural başına yorum (Y37-1 … Y37-8)
+
+| No | Girdi | Kâhinin bugünkü okuması | Ne değişir | SUS'a dönen / çıkan | Eski → yeni beklenti | Dayanak |
+|---|---|---|---|---|---|---|
+| Y37-1 | 1.1 S-DKD1-1 = A (KS36-1 geri alındı) | Mahsup Et'in alış bağında kilitte netleşmiş belge → net kuyruk kurulamıyor, SK-60 SUS (§48 Y36-2 "kod sırasında netleşen": SUS'un NEDENİ S134 = C — kilitli dönemde netleşmiş kalemin kilitten sonraki bağla yeniden açılması — KS36-1 DEĞİL) | yok — KS36-1'in yanıtı (gecikmiş 550) bu SUS'u kaldırmaz; S134 = C (BİLİNEN SINIR) AYNEN. Kararın sayısı muhasebe kâhininde kurulur (İ17-1: s172 / s137d) | yok (SK-60 AYNEN) | yok | girdi 1.1; §48 Y36-2; DENENMEYEN (cari tarafı) |
+| Y37-2 | 1.2 (a) S-K4B3-2 = B | §47 Y35-13 (a): kilit kuralı `iade` adımının YAZILDIĞI andaki `self.kilit` ile (sonradan konan kilit adımı geriye etkilemez) → kilitsiz yazılan iade S234 ile kartı küçültür → **zaten var — Y35-13 (a)** | yok (kural); yeni elle senaryo d81 (kilitsiz iade → sonra kilit; kart küçülür) + mutant 451 (kilitsiz yazılan iadeye de kural) | yok | yok (yeni senaryo) | girdi 1.2 (a) |
+| Y37-3 | 1.2 (b) S-K4B4-1 = A | Dilde iade DÜZENLE adımı YOK (`fatura_duzenle` yalnız satış faturası; iadesi olan faturayı S251 ile reddeder) | **kapsam dışı — dilde iade Düzenle yok** (§4 (a) yalnız alan verir, adım değil) | — | — | girdi 1.2 (b); DENENMEYEN + SÜRÜCÜ İÇİN |
+| Y37-4 | 1.2 (c) S-K4B3-1 = C | Kartın 'Tahsil Edilen'i (`odenen`) iadeyi saymaz (S158); S-K4B3-1'in sınıfı (kilitten sonra kilitli TAKSİTLİ faturanın kendi kartına iade) Y35-13 (c) ile SUS (§48 Y36-1 kod sırasında: Ç7b sınırı) | yok — **zaten SUS (Y35-13 (c))**; 'İade ile Kapandı' / Hareketler / ayrı gösterge alanı dilde YOK | yok | yok | girdi 1.2 (c) |
+| Y37-5 | 1.3 KS36-2 = A | Dilde DEVİR YOK (§48 Y36-3 / Y36-4) | **kapsam dışı — devir yok** (muhasebe İ17-5) | — | — | DENENMEYEN |
+| Y37-6 | 1.4 S-D4A11-3, 1.5 BAŞ MİMAR, 1.6 S-DKA611-1 | Devir, Alacak Yaşlandırma, Excel / Sheets kartı, kilit kural sürümü dilde YOK (§48 Y36-7 … Y36-9) | **kapsam dışı** (muhasebe İ17-6 / İ17-7 / İ17-8) | — | — | DENENMEYEN |
+| Y37-7 | 1.7 BAŞ MİMAR (fazla ödeme + kilitli taksitli faturanın iadesi Düzenle) | (i) kilit VARKEN yazılan iade taksitli faturanın kendi kartında → Y35-13 (c) SUS; (ii) kilit YOKKEN yazılan iade: S234 / taksitli fatura (Ç7b) — kâhinin koşusu: fatura gösterimi Y23-6 (ii) SUS, cari bakiye / iade belgesi açığı / gecikmiş değerle; iade Düzenle dilde yok | yok (kural); yeni elle senaryo d82 (iki cari: (i) SUS, (ii) değerle — Düzenle'siz) | yok | yok (yeni senaryo) | girdi 1.7; Düzenle kısmı DENENMEYEN |
+| Y37-8 | 2.1 … 2.4 | Kural Farkı, KDV mahsubu, devir, POS valörü cari dilinde YOK | **kapsam dışı** (muhasebe İ17-10 … İ17-13) | — | — | DENENMEYEN |
+
+
+### Kod sırasında netleşen (bakım 37; yorum tablosu DEĞİŞMEDİ)
+
+- **Y37-2:** yeni elle senaryo d81 (d79'un iadesi kilit YOKKEN, kilit SONRA): kart KS toplam 300 / kalan 300 / tahsil 0, SKF2 300 açık, gecikmiş 300, bakiye 600. Mutant 451 (`iade` adımında kilit yokken de kilit kuralı — asıl faturanın günü kilit sayılır) d81'i kırmızıya çevirmeli. Kural kodu DEĞİŞMEDİ.
+- **Y37-7:** yeni elle senaryo d82 — iki cari: P (iade kilitsiz, sonra kilit) değerle: bakiye −350, iade belgesi SIP 300 açık, TFP açık 0, gecikmiş 0; R (iade kilitten sonra) cari R tanımsız (`elleBelirsiz` "cari R" + "tanımsız"; `elleYok` gecikmiş), bakiye −350 (her okumada aynı); TF gösterimi iki caride Y23-6 (ii) SUS. d82'nin elle sayıları önce elle yazıldı; anahtar adları (`fatura:SIP:acik`) bir deneme koşusuyla bulundu (sayılar o koşudan alınmadı).
+- 448 / 449 / 450 numaraları boş (bakım 36'da planlanıp kullanılmadı); yeni mutant 451.
+
+### SÜRÜCÜ İÇİN (bakım 37)
+
+- Yeni adım / alan YOK. İade Düzenle (Y37-3) cari dilinde yok — programda iade Düzenle'yi sürecek bir adım gerekirse dil eki ayrı bakımda (SONRAKİ SÜRÜME).
