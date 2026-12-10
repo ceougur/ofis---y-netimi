@@ -1,0 +1,188 @@
+TAP version 13
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-2 (a) d81 — iade bağının kilit dalı yalnız kilit VARKEN yazılmış iadede (tek tablo)
+    # Subtest: d81 — kilitsiz yazıldı, kilit SONRA 31.12: 2.5.1 gibi (SKF2 300 açık, gecikmiş 300, kart 600 / 300 / 300)
+    ok 1 - d81 — kilitsiz yazıldı, kilit SONRA 31.12: 2.5.1 gibi (SKF2 300 açık, gecikmiş 300, kart 600 / 300 / 300)
+      ---
+      duration_ms: 817.248085
+      type: 'test'
+      ...
+    # d81 — kilitsiz yazıldı, kilit SONRA 31.12: 2.5.1 gibi (SKF2 300 açık, gecikmiş 300, kart 600 / 300 / 300): {"kart":[60000,30000,30000],"skf":30000,"skf2":30000,"gecikmis":30000,"bakiye":60000}
+    # Subtest: kilitsiz yazıldı, kilit hiç yok (kontrol — d81 kilitsiz eşi)
+    ok 2 - kilitsiz yazıldı, kilit hiç yok (kontrol — d81 kilitsiz eşi)
+      ---
+      duration_ms: 374.678091
+      type: 'test'
+      ...
+    # kilitsiz yazıldı, kilit hiç yok (kontrol — d81 kilitsiz eşi): {"kart":[60000,30000,30000],"skf":30000,"skf2":30000,"gecikmis":30000,"bakiye":60000}
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilitsiz yazıldı, kilit 31.12 sonra ve İLERİ 07.01'e taşındı: kural yine yok
+    ok 3 - kilitsiz yazıldı, kilit 31.12 sonra ve İLERİ 07.01'e taşındı: kural yine yok
+      ---
+      duration_ms: 874.929027
+      type: 'test'
+      ...
+    # kilitsiz yazıldı, kilit 31.12 sonra ve İLERİ 07.01'e taşındı: kural yine yok: {"kart":[60000,30000,30000],"skf":30000,"skf2":30000,"gecikmis":30000,"bakiye":60000}
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilitsiz yazıldı, kilit 31.12 sonra konup KALDIRILDI: kural yok
+    ok 4 - kilitsiz yazıldı, kilit 31.12 sonra konup KALDIRILDI: kural yok
+      ---
+      duration_ms: 827.657922
+      type: 'test'
+      ...
+    # kilitsiz yazıldı, kilit 31.12 sonra konup KALDIRILDI: kural yok: {"kart":[60000,30000,30000],"skf":30000,"skf2":30000,"gecikmis":30000,"bakiye":60000}
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit öne çekilir — yazılırken kilit 30.11 (SKF 01.12 kilitli DEĞİL), sonra 31.12: kural yok (yazım anı ölçüsü)
+    ok 5 - kilit öne çekilir — yazılırken kilit 30.11 (SKF 01.12 kilitli DEĞİL), sonra 31.12: kural yok (yazım anı ölçüsü)
+      ---
+      duration_ms: 978.262989
+      type: 'test'
+      ...
+    # kilit öne çekilir — yazılırken kilit 30.11 (SKF 01.12 kilitli DEĞİL), sonra 31.12: kural yok (yazım anı ölçüsü): {"kart":[60000,30000,30000],"skf":30000,"skf2":30000,"gecikmis":30000,"bakiye":60000}
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ d79 — kilit 31.12 VARKEN yazıldı: S-KLDK-2 = A (SKF2 0, gecikmiş 0, kart 600 / 600 / 0)
+    ok 6 - DEĞİŞMEZ d79 — kilit 31.12 VARKEN yazıldı: S-KLDK-2 = A (SKF2 0, gecikmiş 0, kart 600 / 600 / 0)
+      ---
+      duration_ms: 660.708075
+      type: 'test'
+      ...
+    # DEĞİŞMEZ d79 — kilit 31.12 VARKEN yazıldı: S-KLDK-2 = A (SKF2 0, gecikmiş 0, kart 600 / 600 / 0): {"kart":[60000,60000,0],"skf":60000,"skf2":0,"gecikmis":0,"bakiye":60000}
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — kilitliyken yazıldı, kilit İLERİ 07.01'e taşındı: kural sürer
+    ok 7 - DEĞİŞMEZ — kilitliyken yazıldı, kilit İLERİ 07.01'e taşındı: kural sürer
+      ---
+      duration_ms: 1004.930687
+      type: 'test'
+      ...
+    # DEĞİŞMEZ — kilitliyken yazıldı, kilit İLERİ 07.01'e taşındı: kural sürer: {"kart":[60000,60000,0],"skf":60000,"skf2":0,"gecikmis":0,"bakiye":60000}
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — kilitliyken yazıldı, kilit GERİ 30.11'e çekildi (SKF artık kilitli değil): kural düşer
+    ok 8 - DEĞİŞMEZ — kilitliyken yazıldı, kilit GERİ 30.11'e çekildi (SKF artık kilitli değil): kural düşer
+      ---
+      duration_ms: 917.664288
+      type: 'test'
+      ...
+    # DEĞİŞMEZ — kilitliyken yazıldı, kilit GERİ 30.11'e çekildi (SKF artık kilitli değil): kural düşer: {"kart":[60000,30000,30000],"skf":30000,"skf2":30000,"gecikmis":30000,"bakiye":60000}
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — kilitliyken yazıldı, kilit KALDIRILDI: kural düşer (4b-4 kart tarafı KS35-1 = A ile aynı)
+    ok 9 - DEĞİŞMEZ — kilitliyken yazıldı, kilit KALDIRILDI: kural düşer (4b-4 kart tarafı KS35-1 = A ile aynı)
+      ---
+      duration_ms: 774.805131
+      type: 'test'
+      ...
+    # DEĞİŞMEZ — kilitliyken yazıldı, kilit KALDIRILDI: kural düşer (4b-4 kart tarafı KS35-1 = A ile aynı): {"kart":[60000,30000,30000],"skf":30000,"skf2":30000,"gecikmis":30000,"bakiye":60000}
+    1..9
+ok 1 - KTA-2 (a) d81 — iade bağının kilit dalı yalnız kilit VARKEN yazılmış iadede (tek tablo)
+  ---
+  duration_ms: 7232.403503
+  type: 'suite'
+  ...
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-2 (a) — kuyruk girdisi iadenin yazım anı işaretini taşır (lockMark)
+    # Subtest: kilit 31.12 VARKEN yazılmış satış iadesi → lockMark 1
+    ok 1 - kilit 31.12 VARKEN yazılmış satış iadesi → lockMark 1
+      ---
+      duration_ms: 732.700862
+      type: 'test'
+      ...
+    # Subtest: kilitsizken yazılmış satış iadesi → lockMark 0
+    ok 2 - kilitsizken yazılmış satış iadesi → lockMark 0
+      ---
+      duration_ms: 397.919
+      type: 'test'
+      ...
+    1..2
+ok 2 - KTA-2 (a) — kuyruk girdisi iadenin yazım anı işaretini taşır (lockMark)
+  ---
+  duration_ms: 1130.893318
+  type: 'suite'
+  ...
+# Subtest: KTA-2 (a) — yazım anı ölçüsü (returnBondGate): işaret önce, işaretsizde kilit geçmişi; satış ve alış iadesi aynı
+    # Subtest: işaret true → kural (bugünkü dal); işaret false → kural yok
+    ok 1 - işaret true → kural (bugünkü dal); işaret false → kural yok
+      ---
+      duration_ms: 0.194376
+      type: 'test'
+      ...
+    # Subtest: işaretsiz (alıştan iade / 2.5.1 iadesi): yazım anındaki kilit — kilitten ÖNCE yazılmış '' , SONRA yazılmış 31.12
+    ok 2 - işaretsiz (alıştan iade / 2.5.1 iadesi): yazım anındaki kilit — kilitten ÖNCE yazılmış '' , SONRA yazılmış 31.12
+      ---
+      duration_ms: 0.17944
+      type: 'test'
+      ...
+    1..2
+ok 3 - KTA-2 (a) — yazım anı ölçüsü (returnBondGate): işaret önce, işaretsizde kilit geçmişi; satış ve alış iadesi aynı
+  ---
+  duration_ms: 0.449237
+  type: 'suite'
+  ...
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-2 (a) — 2.5.1'in yazdığı iade (işaretsiz): kilitsiz yazılmışta eski ↔ yeni AYNI; kilitliyken yazılmışta bugünkü kural AYNEN
+    # Subtest: 2.5.1'de kilitsiz yazıldı, kilit 2.5.1'de SONRA: eski ↔ yeni AYNI (SKF2 300, gecikmiş 300, kart 600 / 300 / 300)
+    ok 1 - 2.5.1'de kilitsiz yazıldı, kilit 2.5.1'de SONRA: eski ↔ yeni AYNI (SKF2 300, gecikmiş 300, kart 600 / 300 / 300)
+      ---
+      duration_ms: 1108.172069
+      type: 'test'
+      ...
+    # eski {"kart":[60000,30000,30000],"skf":30000,"skf2":30000,"gecikmis":30000,"bakiye":60000} · yeni {"kart":[60000,30000,30000],"skf":30000,"skf2":30000,"gecikmis":30000,"bakiye":60000}
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 2.5.1'de kilitsiz yazıldı, kilit 2.5.2'de SONRA: eski ↔ yeni AYNI
+    ok 2 - 2.5.1'de kilitsiz yazıldı, kilit 2.5.2'de SONRA: eski ↔ yeni AYNI
+      ---
+      duration_ms: 1183.13679
+      type: 'test'
+      ...
+    # eski {"kart":[60000,30000,30000],"skf":30000,"skf2":30000,"gecikmis":30000,"bakiye":60000} · yeni {"kart":[60000,30000,30000],"skf":30000,"skf2":30000,"gecikmis":30000,"bakiye":60000}
+# (node:31925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 2.5.1'de kilitliyken yazıldı: bugünkü kural AYNEN (S-KLDK-2 = A; 2.5.1'in kendi sayısı ayrışıyor — KULLANICIYA SORULMALI)
+    ok 3 - 2.5.1'de kilitliyken yazıldı: bugünkü kural AYNEN (S-KLDK-2 = A; 2.5.1'in kendi sayısı ayrışıyor — KULLANICIYA SORULMALI)
+      ---
+      duration_ms: 826.568866
+      type: 'test'
+      ...
+    # eski {"kart":[60000,30000,30000],"skf":30000,"skf2":30000,"gecikmis":30000,"bakiye":60000} · yeni {"kart":[60000,60000,0],"skf":60000,"skf2":0,"gecikmis":0,"bakiye":60000}
+    1..3
+ok 4 - KTA-2 (a) — 2.5.1'in yazdığı iade (işaretsiz): kilitsiz yazılmışta eski ↔ yeni AYNI; kilitliyken yazılmışta bugünkü kural AYNEN
+  ---
+  duration_ms: 3118.12372
+  type: 'suite'
+  ...
+1..4
+# tests 16
+# suites 4
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11910.073222

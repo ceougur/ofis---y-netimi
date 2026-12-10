@@ -1,0 +1,87 @@
+== banka-210-mutabakat-araci 05:30:27 yük 4.49
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== defter-kaynak-iz-250 05:30:31 yük 5.09
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-esdeger 05:30:35 yük 5.64
+   çıkış 0 # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a3-kuyruk 05:30:38 yük 5.75
+   çıkış 0 # tests 7 # pass 7 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-kta-is9-mahsup 05:30:48 yük 6.10
+   çıkış 0 # tests 9 # pass 9 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== guvenilirlik-221-ariza 05:30:53 yük 6.74
+   çıkış 0 # tests 19 # pass 19 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== guvenilirlik-221-bulgular 05:31:05 yük 6.62
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== guvenilirlik-221-goc 05:31:07 yük 6.62
+   çıkış 0 # tests 7 # pass 7 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== guvenilirlik-221-rastgele 05:31:24 yük 6.02
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== guvenilirlik-221-tatbikat 05:32:08 yük 7.15
+   çıkış 0 # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== iade-kesinti-tarama-249 05:32:20 yük 7.75
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== izt2-izleyen-tur-250 05:32:23 yük 8.57
+   çıkış 0 # tests 17 # pass 17 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit-s-kd3-1-251 05:32:32 yük 8.93
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit-s-t4-1-251 05:32:35 yük 9.09
+   çıkış 0 # tests 16 # pass 16 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit2-s-sur-1-251 05:32:40 yük 9.33
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit2-s-t4-1-k-251 05:32:46 yük 9.46
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit3-sk65-252 05:32:58 yük 9.91
+   çıkış 0 # tests 12 # pass 12 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit4b2-iade-mahsup-252 05:33:08 yük 9.93
+   çıkış 0 # tests 18 # pass 18 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit4b3-iade-kart-252 05:33:21 yük 10.37
+   çıkış 0 # tests 9 # pass 9 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit4b4-iade-kart-252 05:33:28 yük 9.92
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kta2-d81-iade-bag-252 05:33:35 yük 9.69
+   çıkış 0 # tests 11 # pass 11 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kta2-devir-denetimi-ileti-252 05:33:43 yük 9.12
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kta2-devirli-cari-silme-252 05:33:45 yük 9.12
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kta2-kc37-pos-iade-252 05:33:48 yük 8.95
+   çıkış 0 # tests 7 # pass 7 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kta2-kdv-mahsup-sonrasi-252 05:33:56 yük 8.79
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kta2-yenile-denetim-252 05:33:56 yük 8.79
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== mi2-kuyruk-girdisi-251 05:34:00 yük 8.49
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== mutabakat-213 05:34:02 yük 8.49
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== mutabakat-araci-uyari-250 05:34:03 yük 8.45
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== mutabakat-cekirdek 05:34:05 yük 8.45
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== mutabakat-yil-donumu 05:34:58 yük 5.87
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== obligation-input-250 05:35:48 yük 5.92
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== supheli-kuyruk-defter-250 05:35:53 yük 5.85
+   çıkış 0 # tests 32 # pass 32 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== t3hiz-esdegerlik-250 05:36:13 yük 6.80
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== tyk-250 05:36:19 yük 7.38
+   çıkış 0 # tests 50 # pass 50 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== tyk-iade-geri-odeme-ud3-250 05:36:21 yük 7.38
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== tyk-kapanis-250 05:36:22 yük 7.38
+   çıkış 0 # tests 35 # pass 35 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== tyk-kapanis-dis-250 05:36:27 yük 7.27
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== tyk-kapanis-sigma-250 05:36:29 yük 7.16
+   çıkış 0 # tests 15 # pass 15 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== tyk-kilit-olcum-250 05:36:35 yük 7.15
+   çıkış 0 # tests 14 # pass 14 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== tyk-kilit-taksitli-250 05:36:48 yük 7.05
+   çıkış 0 # tests 1 # pass 1 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== tyk-son-250 05:36:49 yük 6.89
+   çıkış 0 # tests 20 # pass 20 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== tyk-tur2b2-250 05:36:51 yük 6.89
+   çıkış 0 # tests 31 # pass 31 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== bitti 05:36:52

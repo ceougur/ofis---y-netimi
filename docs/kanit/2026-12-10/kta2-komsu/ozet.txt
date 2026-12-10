@@ -7,4 +7,8 @@ UTC: son-UTC-00..03 — 102 dosya, 1.231 test, 1.229 geçti, 2 kaldı: t3hiz-esd
      hakem ifadesinde yoktu -> f2d51fc7a BEKLENTİ BİLEREK DEĞİŞTİ, coverCuts / editCuts emsaliyle).
      ek-UTC: t3hiz 4/4, iade-kesinti-tarama-249 4/4, izt2-izleyen-tur-250 17/17, kilit4b2-iade-mahsup-252 18/18, kilit4b4-iade-kart-252 8/8,
      kilit4b3-iade-kart-252 SIGKILL (çekirdek belleği yetmedi — test hatası değil; /dev/shm'deki eski kopyalarım silindi) -> ek-UTC-2 9/9.
-İstanbul: son-IST (komsu-ist.txt, 43 dosya: borç + mutabakat / güvenilirlik + KTA-2 + ek beş + t3hiz) — sonuç son-IST/ozet.txt.
+İstanbul: son-IST (komsu-ist.txt, 43 dosya: borç + mutabakat / güvenilirlik + KTA-2 + ek beş + t3hiz) — 43 dosya, 431 test, 431 geçti, 0 kaldı.
+ETİKET UYARISI: arşiv kopyasında git etiketi yok; yedi dosyada eski sürüm describe'ı '# SKIP … etiketi yok' ile atlandı ('# skipped' sayısı bunu SAYMAZ):
+     cari-hareket-249 (v2.4.7), ebelge-244-gonderim-izi (v2.4.3), kilit4b1-tablo-252 (v2.5.1 ×3), kta2-d81-iade-bag-252, kilit4b3-iade-kart-252, kilit4b4-iade-kart-252 (v2.5.1).
+     Bu altı dosya ETİKETLİ ağaçta (kendi çalışma ağacım, d81 testinin yeni hâliyle) iki TZ'de yeniden koşuldu: etiketli-UTC / etiketli-Europe-Istanbul — hepsi yeşil, SKIP 0
+     (cari-hareket 15/15, ebelge-244 23/23, kilit4b1-tablo 101/101, kta2-d81 16/16, kilit4b3 11/11, kilit4b4 10/10; iki TZ aynı).

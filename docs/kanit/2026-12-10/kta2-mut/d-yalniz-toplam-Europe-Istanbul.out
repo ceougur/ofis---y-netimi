@@ -1,0 +1,126 @@
+TAP version 13
+# (node:27541) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-2 (d) — Devri Yenile'nin denetimi: yeni yılın devir satırları = devrin denetlenmiş yeni yılı (S-DKD2-1 = A, B1)
+    # Subtest: gerçek devrin yeni yılında fark yok; cari başına ±1,00 TL (toplam aynı), kasa +1,00 TL ve açılış fişinin bir hesap çifti → her fark adıyla; ileti dört alanlı ve temiz
+    not ok 1 - gerçek devrin yeni yılında fark yok; cari başına ±1,00 TL (toplam aynı), kasa +1,00 TL ve açılış fişinin bir hesap çifti → her fark adıyla; ileti dört alanlı ve temiz
+      ---
+      duration_ms: 1625.368331
+      type: 'test'
+      location: '/root/destek-ortam/kta2-mut/test/kta2-yenile-denetim-252.test.mjs:57:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+        -     'cari',
+        -     '“Düzeltilecek Cari” carisinin devir açılışı',
+        -     70000,
+        -     70100
+        -   ],
+        -   [
+        -     'cari',
+        -     '“Faturalı Cari” carisinin devir açılışı',
+        -     120000,
+        -     119900
+        -   ],
+        -   [
+        -     'fis',
+        -     'Açılış fişinde 519 hesabı',
+        -     337600,
+        -     337500
+        -   ],
+        -   [
+        -     'fis',
+        -     'Açılış fişinde 590 hesabı',
+        -     -337600,
+        -     -337500
+        -   ],
+        -   [
+              'kasa',
+              'Kasanın devir açılışı',
+              5097500,
+              5097600
+            ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'cari'
+          1: '“Düzeltilecek Cari” carisinin devir açılışı'
+          2: 70000
+          3: 70100
+        1:
+          0: 'cari'
+          1: '“Faturalı Cari” carisinin devir açılışı'
+          2: 120000
+          3: 119900
+        2:
+          0: 'fis'
+          1: 'Açılış fişinde 519 hesabı'
+          2: 337600
+          3: 337500
+        3:
+          0: 'fis'
+          1: 'Açılış fişinde 590 hesabı'
+          2: -337600
+          3: -337500
+        4:
+          0: 'kasa'
+          1: 'Kasanın devir açılışı'
+          2: 5097500
+          3: 5097600
+      actual:
+        0:
+          0: 'kasa'
+          1: 'Kasanın devir açılışı'
+          2: 5097500
+          3: 5097600
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kta2-mut/test/kta2-yenile-denetim-252.test.mjs:97:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 1 - KTA-2 (d) — Devri Yenile'nin denetimi: yeni yılın devir satırları = devrin denetlenmiş yeni yılı (S-DKD2-1 = A, B1)
+  ---
+  duration_ms: 1626.339321
+  type: 'suite'
+  location: '/root/destek-ortam/kta2-mut/test/kta2-yenile-denetim-252.test.mjs:56:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:27541) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27541) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-2 (d) — X.4 \#6: Devri Yenile POS izli dosyada (K'de bankaya geçmemiş POS)
+    # Subtest: devir → Yenile (Aralık'ta yeni cari borcu 50,00) → yeniden başlatma: iz satırları 3 (iki kez taşınmaz), Ocak 108 aynı (brüt 1.502,50 / bakiye 1.375), POS carileri ve 519 aynı, Mutabakat yeşil
+    ok 1 - devir → Yenile (Aralık'ta yeni cari borcu 50,00) → yeniden başlatma: iz satırları 3 (iki kez taşınmaz), Ocak 108 aynı (brüt 1.502,50 / bakiye 1.375), POS carileri ve 519 aynı, Mutabakat yeşil
+      ---
+      duration_ms: 2298.283216
+      type: 'test'
+      ...
+    1..1
+ok 2 - KTA-2 (d) — X.4 \#6: Devri Yenile POS izli dosyada (K'de bankaya geçmemiş POS)
+  ---
+  duration_ms: 2298.526692
+  type: 'suite'
+  ...
+1..2
+# tests 2
+# suites 2
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4355.828446

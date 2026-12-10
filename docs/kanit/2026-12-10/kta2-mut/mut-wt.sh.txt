@@ -1,0 +1,18 @@
+#!/bin/bash
+# KTA-2 (a) mutantları ETİKETLİ ağaçta (v2.5.1 describe'ı ancak burada koşar): kendi çalışma ağacıma mutant uygulanır, test iki TZ, dosya git checkout ile geri alınır.
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a4c1cd449130e90aa
+O=/root/destek-ortam/kta2/mut
+export HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/kta2-tmp
+cd $W || exit 1
+[ -z "$(git status --porcelain -- server)" ] || { echo "server/ temiz değil"; exit 1; }
+for ad in "$@"; do
+  python3 -I /root/destek-ortam/kta2/bin/mutasyon.py $W $ad > $O/wt-$ad.uygula 2>&1 || { echo "== wt $ad UYGULANAMADI" >> $O/ozet-wt.txt; git checkout -- server; continue; }
+  for Z in UTC Europe/Istanbul; do
+    z=$(echo $Z | tr / -)
+    TZ=$Z timeout -k 5 1500 bash /root/destek-ortam/yuk-kilit.sh node --test test/kta2-d81-iade-bag-252.test.mjs > $O/wt-$ad-$z.out 2>&1; rc=$?
+    echo "== wt $ad $z çıkış $rc $(grep -E '^# (tests|pass|fail|skipped)' $O/wt-$ad-$z.out | tr '\n' ' ') SKIP $(grep -c '# SKIP' $O/wt-$ad-$z.out) $(date -u +%H:%M:%S)" >> $O/ozet-wt.txt
+  done
+  git checkout -- server
+done
+git status --porcelain -- server >> $O/ozet-wt.txt
+echo "== wt bitti $(date -u +%H:%M:%S)" >> $O/ozet-wt.txt

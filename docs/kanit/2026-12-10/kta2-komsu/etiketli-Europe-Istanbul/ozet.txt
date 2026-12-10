@@ -1,0 +1,13 @@
+== cari-hareket-249 05:39:17 yük 7.39
+   çıkış 0 # tests 15 # pass 15 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== ebelge-244-gonderim-izi 05:39:21 yük 7.36
+   çıkış 0 # tests 23 # pass 23 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit4b1-tablo-252 05:39:35 yük 7.28
+   çıkış 0 # tests 101 # pass 101 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kta2-d81-iade-bag-252 05:40:23 yük 7.00
+   çıkış 0 # tests 16 # pass 16 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit4b3-iade-kart-252 05:40:35 yük 6.77
+   çıkış 0 # tests 11 # pass 11 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit4b4-iade-kart-252 05:40:43 yük 6.88
+   çıkış 0 # tests 10 # pass 10 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== bitti 05:40:51
