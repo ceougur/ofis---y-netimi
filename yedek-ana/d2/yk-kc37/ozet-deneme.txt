@@ -3,3 +3,5 @@
 03:35:27 DENEME = 551378bc1 (üstler: 32a6804656ffc4c1be044240ff46c89acfc4093f + 294b2cc8c); değişen yollar (ilk üst → birleşim):       1 docs/devir/2.5.2-DEVAM;     51 docs/kanit/2026-12-09;      4 test/bagimsiz/cari;     55 test/bagimsiz/muhasebe;
 03:35:29 BAŞLA yk-kc37-den-kahin-defter-UTC (TZ=UTC) yük 1.11 2.08 2.00
 03:35:33 BİTTİ yk-kc37-den-kahin-defter-UTC çıkış 0
+03:35:35 BAŞLA yk-kc37-den-kahin-cari-UTC (TZ=UTC) yük 1.10 2.06 1.99
+03:46:23 BİTTİ yk-kc37-den-kahin-cari-UTC çıkış 1
