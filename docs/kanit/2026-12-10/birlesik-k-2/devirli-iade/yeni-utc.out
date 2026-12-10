@@ -1,0 +1,115 @@
+(node:1312) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1312) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1312) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1312) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1312) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1312) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1312) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+ "tz": "UTC",
+ "kok": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a410c1a592262eeaa",
+ "out": {
+  "devirsiz": {
+   "W1_S": {
+    "kart": [
+     60000,
+     60000,
+     0
+    ],
+    "SKF2": 0,
+    "cari_bakiye_gecikmis": [
+     60000,
+     0
+    ],
+    "iade": 200,
+    "hata": ""
+   },
+   "W2_T_d81": {
+    "kart": [
+     60000,
+     30000,
+     30000
+    ],
+    "SKF2": 30000,
+    "cari_bakiye_gecikmis": [
+     60000,
+     30000
+    ],
+    "iade": 200
+   },
+   "W2_U_d79": {
+    "kart": [
+     60000,
+     60000,
+     0
+    ],
+    "SKF2": 0,
+    "cari_bakiye_gecikmis": [
+     60000,
+     0
+    ],
+    "iade": 200
+   },
+   "isaret": [
+    "2027-01-10:1",
+    "2027-01-12:0",
+    "2027-01-12:1"
+   ]
+  },
+  "devirli": {
+   "W1_S": {
+    "kart": [
+     60000,
+     60000,
+     0
+    ],
+    "SKF2": 0,
+    "cari_bakiye_gecikmis": [
+     60000,
+     0
+    ],
+    "iade": 200,
+    "hata": ""
+   },
+   "W2_T_d81": {
+    "kart": [
+     60000,
+     30000,
+     30000
+    ],
+    "SKF2": 30000,
+    "cari_bakiye_gecikmis": [
+     60000,
+     30000
+    ],
+    "iade": 200
+   },
+   "W2_U_d79": {
+    "kart": [
+     60000,
+     60000,
+     0
+    ],
+    "SKF2": 0,
+    "cari_bakiye_gecikmis": [
+     60000,
+     0
+    ],
+    "iade": 200
+   },
+   "isaret": [
+    "2027-01-10:null",
+    "2027-01-12:0",
+    "2027-01-12:1"
+   ]
+  }
+ }
+}
+DEVIRLI-IADE-SONUC {"tz":"UTC","farkli":[]}
