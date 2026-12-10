@@ -1,0 +1,3 @@
+mutparca: başlıyor 19:47:15 yük 2.75 bellek 14 GB
+yuk-kilit: 3600 sn içinde paylaşılan kilit alınamadı
+mutparca: bitti 20:47:15 rc=75
