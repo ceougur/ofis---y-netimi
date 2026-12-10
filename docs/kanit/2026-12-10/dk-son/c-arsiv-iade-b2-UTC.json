@@ -1,0 +1,124 @@
+{
+ "tz": "UTC",
+ "root": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aaebf7b4992318192",
+ "devirsiz": {
+  "hit": "invoice-ff82c817-ffbb-4bd6-8f7e-7a081f078510",
+  "af": [
+   "30.11.2026 | Alacak (Satış) | 1.200,00 TL | 1.200,00 TL | 31–60 Gün",
+   "31.03.2027 | Alacak (Satış) | 1.200,00 TL | 600,00 TL | Vadesi Gelmemiş"
+  ],
+  "ozet": [
+   [
+    "Açık Alacak",
+    "1.800,00 TL"
+   ],
+   [
+    "Açık Borç",
+    "0,00 TL"
+   ]
+  ],
+  "ay": [
+   "Ayırt Müşteri | 36 | 600,00 TL | 0,00 TL | 1.200,00 TL | 0,00 TL | 0,00 TL |  |  | 1.200,00 TL | 1.800,00 TL"
+  ],
+  "kart": [
+   1800,
+   1200
+  ],
+  "genel": [
+   1800,
+   1200
+  ],
+  "mutabakatKirmizi": [],
+  "lockAwareReturn": true
+ },
+ "devirsizTaslak": {
+  "hit": "invoice-674f8253-4226-43a6-9556-b3d2dc52fa55",
+  "af": [
+   "30.11.2026 | Alacak (Satış) | 1.200,00 TL | 1.200,00 TL | 31–60 Gün",
+   "31.03.2027 | Alacak (Satış) | 1.200,00 TL | 600,00 TL | Vadesi Gelmemiş"
+  ],
+  "ozet": [
+   [
+    "Açık Alacak",
+    "1.800,00 TL"
+   ],
+   [
+    "Açık Borç",
+    "0,00 TL"
+   ]
+  ],
+  "ay": [
+   "Ayırt Müşteri | 36 | 600,00 TL | 0,00 TL | 1.200,00 TL | 0,00 TL | 0,00 TL |  |  | 1.200,00 TL | 1.800,00 TL"
+  ],
+  "kart": [
+   1800,
+   1200
+  ],
+  "genel": [
+   1800,
+   1200
+  ],
+  "mutabakatKirmizi": [],
+  "lockAwareReturn": true
+ },
+ "devirli": {
+  "hit": "arsiv:2026:invoice-5d90be3b-1624-49f8-b903-24bf0c2ee04b",
+  "af": [
+   "30.11.2026 | Alacak (Satış) | 1.200,00 TL | 1.200,00 TL | 31–60 Gün",
+   "31.03.2027 | Alacak (Satış) | 1.200,00 TL | 600,00 TL | Vadesi Gelmemiş"
+  ],
+  "ozet": [
+   [
+    "Açık Alacak",
+    "1.800,00 TL"
+   ],
+   [
+    "Açık Borç",
+    "0,00 TL"
+   ]
+  ],
+  "ay": [
+   "Ayırt Müşteri | 36 | 600,00 TL | 0,00 TL | 1.200,00 TL | 0,00 TL | 0,00 TL |  |  | 1.200,00 TL | 1.800,00 TL"
+  ],
+  "kart": [
+   1800,
+   1200
+  ],
+  "genel": [
+   1800,
+   1200
+  ],
+  "mutabakatKirmizi": [],
+  "lockAwareReturn": null
+ },
+ "devirliKullaniciKilidi": {
+  "hit": "arsiv:2026:invoice-706c4554-ead1-48ad-b5d6-4fc5c5fdb7bb",
+  "af": [
+   "30.11.2026 | Alacak (Satış) | 1.200,00 TL | 1.200,00 TL | 31–60 Gün",
+   "31.03.2027 | Alacak (Satış) | 1.200,00 TL | 600,00 TL | Vadesi Gelmemiş"
+  ],
+  "ozet": [
+   [
+    "Açık Alacak",
+    "1.800,00 TL"
+   ],
+   [
+    "Açık Borç",
+    "0,00 TL"
+   ]
+  ],
+  "ay": [
+   "Ayırt Müşteri | 36 | 600,00 TL | 0,00 TL | 1.200,00 TL | 0,00 TL | 0,00 TL |  |  | 1.200,00 TL | 1.800,00 TL"
+  ],
+  "kart": [
+   1800,
+   1200
+  ],
+  "genel": [
+   1800,
+   1200
+  ],
+  "mutabakatKirmizi": [],
+  "lockAwareReturn": null
+ }
+}
