@@ -138,8 +138,9 @@ export function createAccountLines({ store }) {
     }
     const cutsOf = returnCuts();
     // 2.5.2 D4a TUR 13 — O1 (S-DKA611-1 = A): 2.4.9 kuralıyla donmuş dönemin iki yanına düşen yüklenen kart eski yapısıyla (Ana Defter'in AYNI kararı — tek kaynak; lib/accounts.mjs
-    // excelPaid). Donmuş eski kurallı koşu yoksa sorgu yok, nesne bayt bayt aynı.
-    const pinned = oldRulePinnedPlans(store, { ids: plans.filter(plan => plan.importId && !plan.coversBalance).map(plan => plan.id) });
+    // excelPaid). Donmuş eski kurallı koşu yoksa sorgu yok, nesne bayt bayt aynı. 2.5.2 G1 (S-DKA611-1 = A, BM-G1-0): cari tarafı frozenInside verir — 'ikisi de içeride' kart da
+    // (donmuş defterde maddesi varsa) eski yerinde, Ana Defter'in donmuş dönemde gösterdiği yerde (Ana Defter'in kendi kararı routes/ledger.mjs'te değişmez).
+    const pinned = oldRulePinnedPlans(store, { ids: plans.filter(plan => plan.importId && !plan.coversBalance).map(plan => plan.id), frozenInside: true });
     const sales = saleSources(plans.filter(plan => plan.coversBalance && !plan.importId).map(plan => plan.id));
     for (const plan of plans) {
       const own = entries.get(plan.id) || [];
@@ -173,8 +174,9 @@ export function createAccountLines({ store }) {
     }
     const cutsOf = returnCuts();
     // 2.5.2 D4a TUR 13 — O1 (S-DKA611-1 = A): 2.4.9 kuralıyla donmuş dönemin iki yanına düşen yüklenen kart eski yapısıyla (Ana Defter'in AYNI kararı — tek kaynak; lib/accounts.mjs
-    // excelPaid). Donmuş eski kurallı koşu yoksa sorgu yok, nesne bayt bayt aynı.
-    const pinned = oldRulePinnedPlans(store, { ids: plans.filter(plan => plan.importId && !plan.coversBalance).map(plan => plan.id) });
+    // excelPaid). Donmuş eski kurallı koşu yoksa sorgu yok, nesne bayt bayt aynı. 2.5.2 G1 (S-DKA611-1 = A, BM-G1-0): cari tarafı frozenInside verir — 'ikisi de içeride' kart da
+    // (donmuş defterde maddesi varsa) eski yerinde, Ana Defter'in donmuş dönemde gösterdiği yerde (Ana Defter'in kendi kararı routes/ledger.mjs'te değişmez).
+    const pinned = oldRulePinnedPlans(store, { ids: plans.filter(plan => plan.importId && !plan.coversBalance).map(plan => plan.id), frozenInside: true });
     const sales = saleSources(plans.filter(plan => plan.coversBalance && !plan.importId).map(plan => plan.id));
     for (const plan of plans) {
       const own = entries.get(plan.id) || [];
