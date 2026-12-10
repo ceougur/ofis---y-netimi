@@ -1,0 +1,135 @@
+{"veri":"c6h-v249/acilis-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilit":"2026-06-30","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/acilis-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-06-30","cari":1,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":4,"difference":6900,"sample":["stock-open:smove-1268ae75-c0c6-4c95-ab6b-91661b536adc (02.01.2025)","cash:cash-11b58c5d-8284-4a47-aeee-6eefae69d56f (02.01.2025)","account:aentry-b1488905-6287-45af-9cdf-b2a5e0d12dda (02.01.2025)"]}]}
+{"veri":"c6h-v249/acilis-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-12-31","cari":1,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":4,"difference":6900,"sample":["stock-open:smove-1268ae75-c0c6-4c95-ab6b-91661b536adc (02.01.2025)","cash:cash-11b58c5d-8284-4a47-aeee-6eefae69d56f (02.01.2025)","account:aentry-b1488905-6287-45af-9cdf-b2a5e0d12dda (02.01.2025)"]}]}
+{"veri":"c6h-v249/acilis-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/acilis-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/acilis-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/alis-fatura-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilit":"2026-06-30","cari":3,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/alis-fatura-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-06-30","cari":3,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/alis-fatura-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-12-31","cari":3,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/alis-fatura-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":3,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/alis-fatura-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":3,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/alis-fatura-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":3,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/banka-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilit":"2026-06-30","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/banka-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-06-30","cari":1,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":1,"difference":25000,"sample":["bank:ev-0mwp2yea30000-c2b52153-262e-4bcb (02.01.2025)"]}]}
+{"veri":"c6h-v249/banka-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-12-31","cari":1,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":1,"difference":25000,"sample":["bank:ev-0mwp2yea30000-c2b52153-262e-4bcb (02.01.2025)"]}]}
+{"veri":"c6h-v249/banka-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/banka-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/banka-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/bos-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilit":"2026-06-30","cari":0,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/bos-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-06-30","cari":0,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/bos-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-12-31","cari":0,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/bos-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":0,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/bos-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":0,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/bos-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":0,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/cek-senet-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilit":"2026-06-30","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/cek-senet-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-06-30","cari":1,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":1,"difference":0,"sample":["account:aentry-20dda716-554b-4148-aa85-056d9ec3a760 (01.11.2025)"]}]}
+{"veri":"c6h-v249/cek-senet-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-12-31","cari":1,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":1,"difference":0,"sample":["account:aentry-20dda716-554b-4148-aa85-056d9ec3a760 (01.11.2025)"]}]}
+{"veri":"c6h-v249/cek-senet-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/cek-senet-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/cek-senet-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/elle-borc-alacak-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilit":"2026-06-30","cari":4,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/elle-borc-alacak-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-06-30","cari":4,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":3,"difference":0,"sample":["account:aentry-2a1c1d36-0b11-4275-86f1-83d817b22fa2 (01.10.2025)","account:aentry-e30ed974-10ad-4bc3-9123-0e877933c276 (01.03.2026)","account:aentry-4ce7a8fe-74eb-4dd2-a0ba-bb6aebdf2c65 (01.04.2026)"]}]}
+{"veri":"c6h-v249/elle-borc-alacak-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-12-31","cari":4,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":3,"difference":0,"sample":["account:aentry-2a1c1d36-0b11-4275-86f1-83d817b22fa2 (01.10.2025)","account:aentry-e30ed974-10ad-4bc3-9123-0e877933c276 (01.03.2026)","account:aentry-4ce7a8fe-74eb-4dd2-a0ba-bb6aebdf2c65 (01.04.2026)"]}]}
+{"veri":"c6h-v249/elle-borc-alacak-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":4,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/elle-borc-alacak-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":4,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/elle-borc-alacak-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":4,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/kasa-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilit":"2026-06-30","cari":0,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/kasa-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-06-30","cari":0,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":3,"difference":5000,"sample":["cash:cash-39b3a50f-374e-4f3f-9a1c-c8946f64d9b7 (02.01.2025)","cash:cash-837a6429-757c-400f-9a8f-ba07ddffd8a8 (01.06.2025)","cash:cash-528c8b51-5d77-4cdb-966d-5fb010157ab9 (15.02.2026)"]}]}
+{"veri":"c6h-v249/kasa-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-12-31","cari":0,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":3,"difference":5000,"sample":["cash:cash-39b3a50f-374e-4f3f-9a1c-c8946f64d9b7 (02.01.2025)","cash:cash-837a6429-757c-400f-9a8f-ba07ddffd8a8 (01.06.2025)","cash:cash-528c8b51-5d77-4cdb-966d-5fb010157ab9 (15.02.2026)"]}]}
+{"veri":"c6h-v249/kasa-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":0,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/kasa-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":0,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/kasa-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":0,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/pos-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilit":"2026-06-30","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/pos-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-06-30","cari":1,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":1,"difference":0,"sample":["account:aentry-76193271-687f-4f44-a890-dd0b6fe83a91 (10.01.2026)"]}]}
+{"veri":"c6h-v249/pos-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-12-31","cari":1,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":1,"difference":0,"sample":["account:aentry-76193271-687f-4f44-a890-dd0b6fe83a91 (10.01.2026)"]}]}
+{"veri":"c6h-v249/pos-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/pos-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/pos-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/satis-fatura-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilit":"2026-06-30","cari":4,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/satis-fatura-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-06-30","cari":4,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":1,"difference":1500,"sample":["stock-open:smove-52995da4-1017-4c5e-998b-67f1be090ac2 (10.01.2025)"]}]}
+{"veri":"c6h-v249/satis-fatura-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-12-31","cari":4,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":1,"difference":1500,"sample":["stock-open:smove-52995da4-1017-4c5e-998b-67f1be090ac2 (10.01.2025)"]}]}
+{"veri":"c6h-v249/satis-fatura-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":4,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/satis-fatura-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":4,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/satis-fatura-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":4,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/stok-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilit":"2026-06-30","cari":2,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/stok-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-06-30","cari":2,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":2,"difference":0,"sample":["account:aentry-d0ee20ca-3df5-4b22-befe-31f234f93d11 (01.03.2026)","account:aentry-a64ef2ff-abb0-49fc-9f1c-e296a155399d (01.04.2026)"]}]}
+{"veri":"c6h-v249/stok-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-12-31","cari":2,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":2,"difference":0,"sample":["account:aentry-d0ee20ca-3df5-4b22-befe-31f234f93d11 (01.03.2026)","account:aentry-a64ef2ff-abb0-49fc-9f1c-e296a155399d (01.04.2026)"]}]}
+{"veri":"c6h-v249/stok-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":2,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/stok-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":2,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/stok-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":2,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/supheli-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilit":"2026-06-30","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/supheli-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-06-30","cari":1,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":1,"difference":0,"sample":["account:aentry-bf89aace-d96a-47dc-a455-1d2ccb247263 (01.09.2025)"]}]}
+{"veri":"c6h-v249/supheli-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-12-31","cari":1,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":1,"difference":0,"sample":["account:aentry-bf89aace-d96a-47dc-a455-1d2ccb247263 (01.09.2025)"]}]}
+{"veri":"c6h-v249/supheli-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/supheli-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/supheli-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/taksit-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilit":"2026-06-30","cari":2,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/taksit-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-06-30","cari":2,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":1,"difference":1200,"sample":["plan:plan-4400bc9a-4555-4f0a-b2ef-f64589fbe307 (01.01.2025)"]}]}
+{"veri":"c6h-v249/taksit-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-12-31","cari":2,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":1,"difference":1200,"sample":["plan:plan-4400bc9a-4555-4f0a-b2ef-f64589fbe307 (01.01.2025)"]}]}
+{"veri":"c6h-v249/taksit-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":2,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/taksit-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":2,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/taksit-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":2,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/vergi-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilit":"2026-06-30","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/vergi-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-06-30","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/vergi-kilitli.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-06-30","kilitKoy":"200","kilit":"2026-12-31","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/vergi-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/vergi-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"c6h-v249/vergi-kilitsiz.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"d3t6-v2012/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":5,"status":200,"ok":true,"bozuk":[]}
+{"veri":"d3t6-v2012/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":5,"status":200,"ok":true,"bozuk":[]}
+{"veri":"d3t6-v2012/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":5,"status":200,"ok":true,"bozuk":[]}
+{"veri":"d4a1-v250/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-10-31","kilit":"2026-10-31","cari":2,"status":200,"ok":true,"bozuk":[]}
+{"veri":"d4a1-v250/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-10-31","kilitKoy":"200","kilit":"2026-06-30","cari":2,"status":200,"ok":true,"bozuk":[]}
+{"veri":"d4a1-v250/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-10-31","kilitKoy":"200","kilit":"2026-12-31","cari":2,"status":200,"ok":true,"bozuk":[]}
+{"veri":"d4a13-dka611/v249-251.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-11-30","kilit":"2026-11-30","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"d4a13-dka611/v249-251.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-11-30","kilitKoy":"200","kilit":"2026-06-30","cari":1,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":1,"difference":2400,"sample":["plan:plan-6c05049f-6837-46a2-b628-e25eb04b3cf0 (15.06.2026)"]}]}
+{"veri":"d4a13-dka611/v249-251.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-11-30","kilitKoy":"200","kilit":"2026-12-31","cari":1,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":1,"difference":2400,"sample":["plan:plan-6c05049f-6837-46a2-b628-e25eb04b3cf0 (15.06.2026)"]}]}
+{"veri":"d4a14-v251-iade/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":3,"status":200,"ok":true,"bozuk":[]}
+{"veri":"d4a14-v251-iade/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":3,"status":200,"ok":true,"bozuk":[]}
+{"veri":"d4a14-v251-iade/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":3,"status":200,"ok":true,"bozuk":[]}
+{"veri":"d4a6-v251/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":7,"status":200,"ok":true,"bozuk":[]}
+{"veri":"d4a6-v251/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":7,"status":200,"ok":true,"bozuk":[]}
+{"veri":"d4a6-v251/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":7,"status":200,"ok":true,"bozuk":[]}
+{"veri":"kta-v251/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":5,"status":200,"ok":true,"bozuk":[]}
+{"veri":"kta-v251/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":5,"status":200,"ok":true,"bozuk":[]}
+{"veri":"kta-v251/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":5,"status":200,"ok":true,"bozuk":[]}
+{"veri":"kta-x-v251/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":3,"status":200,"ok":true,"bozuk":[]}
+{"veri":"kta-x-v251/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":3,"status":200,"ok":true,"bozuk":[]}
+{"veri":"kta-x-v251/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":3,"status":200,"ok":true,"bozuk":[]}
+{"veri":"kta2-g1/v249-kilitsiz-251.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"kta2-g1/v249-kilitsiz-251.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"kta2-g1/v249-kilitsiz-251.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"ktaiade-v251/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":3,"status":200,"ok":true,"bozuk":[]}
+{"veri":"ktaiade-v251/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":3,"status":200,"ok":true,"bozuk":[]}
+{"veri":"ktaiade-v251/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":3,"status":200,"ok":true,"bozuk":[]}
+{"veri":"ktapos-v251/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":5,"status":200,"ok":true,"bozuk":[]}
+{"veri":"ktapos-v251/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":5,"status":200,"ok":true,"bozuk":[]}
+{"veri":"ktapos-v251/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":5,"status":200,"ok":true,"bozuk":[]}
+{"veri":"ktapos2-v251/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"ktapos2-v251/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"ktapos2-v251/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"m2t2-v250-iptal/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"m2t2-v250-iptal/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"m2t2-v250-iptal/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"supheli-kuyruk-v249/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-07-12","kilit":"2026-07-12","cari":7,"status":200,"ok":true,"bozuk":[]}
+{"veri":"supheli-kuyruk-v249/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-07-12","kilitKoy":"200","kilit":"2026-06-30","cari":7,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":2,"difference":0,"sample":["account:aentry-bd327f25-1f6f-4f26-a7c2-4154b7ec0595 (23.01.2026)","account:aentry-5981f840-b142-465e-8a00-4369d79ce0ae (04.03.2026)"]}]}
+{"veri":"supheli-kuyruk-v249/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-07-12","kilitKoy":"200","kilit":"2026-12-31","cari":7,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":3,"difference":100,"sample":["account:aentry-bd327f25-1f6f-4f26-a7c2-4154b7ec0595 (23.01.2026)","account:aentry-5981f840-b142-465e-8a00-4369d79ce0ae (04.03.2026)","account:aentry-13b04e2f-e6ac-49cc-91c8-c894e846587b (02.07.2026)"]}]}
+{"veri":"tyk-fark-v249/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-09-25","kilit":"2026-09-25","cari":50,"status":200,"ok":true,"bozuk":[]}
+{"veri":"tyk-fark-v249/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-09-25","kilitKoy":"200","kilit":"2026-06-30","cari":50,"status":200,"ok":true,"bozuk":[]}
+{"veri":"tyk-fark-v249/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"2026-09-25","kilitKoy":"200","kilit":"2026-12-31","cari":50,"status":200,"ok":false,"bozuk":[{"code":"ledger:rule-diff","count":20,"difference":1900,"sample":["plan:plan-fd1e0d67-f094-4e6d-972b-02c8522c51fe (21.08.2026)","plan:plan-c5d00657-7a54-4336-8152-077ac5c5b70b (21.08.2026)","account:aentry-8b2b824a-507a-4fd6-accc-6a8d9133a829 (31.08.2026)"]}]}
+{"veri":"whatsapp-kanca-v249-iki/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"whatsapp-kanca-v249-iki/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"whatsapp-kanca-v249-iki/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"whatsapp-kanca-v249-tek/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"whatsapp-kanca-v249-tek/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"whatsapp-kanca-v249-tek/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":1,"status":200,"ok":true,"bozuk":[]}
+{"veri":"whatsapp-kvkk-329d5d1b/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":2,"status":200,"ok":true,"bozuk":[]}
+{"veri":"whatsapp-kvkk-329d5d1b/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":2,"status":200,"ok":true,"bozuk":[]}
+{"veri":"whatsapp-kvkk-329d5d1b/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":2,"status":200,"ok":true,"bozuk":[]}
+{"veri":"whatsapp-kvkk-hata-329d5d1b/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":2,"status":200,"ok":true,"bozuk":[]}
+{"veri":"whatsapp-kvkk-hata-329d5d1b/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":2,"status":200,"ok":true,"bozuk":[]}
+{"veri":"whatsapp-kvkk-hata-329d5d1b/destekofis.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":2,"status":200,"ok":true,"bozuk":[]}
+{"veri":"whatsapp-pdf-v248/001.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilit":"","cari":0,"status":200,"ok":true,"bozuk":[]}
+{"veri":"whatsapp-pdf-v248/001.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-06-30","cari":0,"status":200,"ok":true,"bozuk":[]}
+{"veri":"whatsapp-pdf-v248/001.sqlite.gz","kod":"eski","tz":"","kilitOnce":"","kilitKoy":"200","kilit":"2026-12-31","cari":0,"status":200,"ok":true,"bozuk":[]}

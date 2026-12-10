@@ -1,0 +1,150 @@
+== c6h-v249__acilis-kilitli Istanbul fark 0
+== c6h-v249__acilis-kilitli UTC fark 0
+== c6h-v249__acilis-kilitsiz Istanbul fark 0
+== c6h-v249__acilis-kilitsiz UTC fark 0
+== c6h-v249__alis-fatura-kilitli Istanbul fark 0
+== c6h-v249__alis-fatura-kilitli UTC fark 0
+== c6h-v249__alis-fatura-kilitsiz Istanbul fark 0
+== c6h-v249__alis-fatura-kilitsiz UTC fark 0
+== c6h-v249__banka-kilitli Istanbul fark 0
+== c6h-v249__banka-kilitli UTC fark 0
+== c6h-v249__banka-kilitsiz Istanbul fark 0
+== c6h-v249__banka-kilitsiz UTC fark 0
+== c6h-v249__bos-kilitli Istanbul fark 0
+== c6h-v249__bos-kilitli UTC fark 0
+== c6h-v249__bos-kilitsiz Istanbul fark 0
+== c6h-v249__bos-kilitsiz UTC fark 0
+== c6h-v249__cek-senet-kilitli Istanbul fark 0
+== c6h-v249__cek-senet-kilitli UTC fark 0
+== c6h-v249__cek-senet-kilitsiz Istanbul fark 0
+== c6h-v249__cek-senet-kilitsiz UTC fark 0
+== c6h-v249__elle-borc-alacak-kilitli Istanbul fark 0
+== c6h-v249__elle-borc-alacak-kilitli UTC fark 0
+== c6h-v249__elle-borc-alacak-kilitsiz Istanbul fark 0
+== c6h-v249__elle-borc-alacak-kilitsiz UTC fark 0
+== c6h-v249__kasa-kilitli Istanbul fark 0
+== c6h-v249__kasa-kilitli UTC fark 0
+== c6h-v249__kasa-kilitsiz Istanbul fark 0
+== c6h-v249__kasa-kilitsiz UTC fark 0
+== c6h-v249__pos-kilitli Istanbul fark 0
+== c6h-v249__pos-kilitli UTC fark 0
+== c6h-v249__pos-kilitsiz Istanbul fark 0
+== c6h-v249__pos-kilitsiz UTC fark 0
+== c6h-v249__satis-fatura-kilitli Istanbul fark 0
+== c6h-v249__satis-fatura-kilitli UTC fark 0
+== c6h-v249__satis-fatura-kilitsiz Istanbul fark 0
+== c6h-v249__satis-fatura-kilitsiz UTC fark 0
+== c6h-v249__stok-kilitli Istanbul fark 0
+== c6h-v249__stok-kilitli UTC fark 0
+== c6h-v249__stok-kilitsiz Istanbul fark 0
+== c6h-v249__stok-kilitsiz UTC fark 0
+== c6h-v249__supheli-kilitli Istanbul fark 0
+== c6h-v249__supheli-kilitli UTC fark 0
+== c6h-v249__supheli-kilitsiz Istanbul fark 0
+== c6h-v249__supheli-kilitsiz UTC fark 0
+== c6h-v249__taksit-kilitli Istanbul fark 0
+== c6h-v249__taksit-kilitli UTC fark 0
+== c6h-v249__taksit-kilitsiz Istanbul fark 0
+== c6h-v249__taksit-kilitsiz UTC fark 0
+== c6h-v249__vergi-kilitli Istanbul fark 0
+== c6h-v249__vergi-kilitli UTC fark 0
+== c6h-v249__vergi-kilitsiz Istanbul fark 0
+== c6h-v249__vergi-kilitsiz UTC fark 0
+== d3t6-v2012__destekofis Istanbul fark 0
+== d3t6-v2012__destekofis UTC fark 0
+== d4a1-v250__destekofis Istanbul fark 0
+== d4a1-v250__destekofis UTC fark 0
+== d4a13-dka611__v249-251 Istanbul fark 0
+== d4a13-dka611__v249-251 UTC fark 0
+== d4a14-v251-iade__destekofis Istanbul fark 0
+== d4a14-v251-iade__destekofis UTC fark 0
+== d4a6-v251__destekofis Istanbul fark 1
+    ('/api/workspace/bank/movements/data/rows[1]/eventId', "'ev-0mxhtpyni0000-1a4eed2c-b9bd-46d6'", "'ev-0mxhtpwq40000-c876f2f0-9c6d-4bdd'")
+== d4a6-v251__destekofis UTC fark 1
+    ('/api/workspace/bank/movements/data/rows[1]/eventId', "'ev-0mxhtpxp70000-bc3cd82c-3388-42bc'", "'ev-0mxhtpvrn0000-3db3623c-cac1-4441'")
+== kta-v251__destekofis Istanbul fark 0
+== kta-v251__destekofis UTC fark 0
+== kta-x-v251__destekofis Istanbul fark 16
+    ('/api/workspace/bank/movements/data/rows[0]/eventId', "'ev-0mxhtq5zn0000-52d10243-2acd-457a'", "'ev-0mxhtq48x0000-320ee437-e4f6-4980'")
+    ('/api/workspace/bank/movements/data/rows[1]/eventId', "'ev-0mxhtq5zk0000-6ea8a737-412d-47a3'", "'ev-0mxhtq48u0000-8d8d5a4a-b84b-41d0'")
+    ('/api/workspace/dues/data/items[3]/entryId', "'aentry-a58bffe2-af74-4ac9-a86c-c212336d388e'", "'aentry-faee0491-e9da-4702-b6ba-02e90e6330fa'")
+    ('/api/workspace/dues/data/items[3]/id', "'account|aentry-a58bffe2-af74-4ac9-a86c-c212336d388e'", "'account|aentry-faee0491-e9da-4702-b6ba-02e90e6330fa'")
+    ('/api/workspace/overview/nakit-akisi/data/overdue[2]/entryId', "'aentry-a58bffe2-af74-4ac9-a86c-c212336d388e'", "'aentry-faee0491-e9da-4702-b6ba-02e90e6330fa'")
+    ('/api/workspace/overview/nakit-akisi/data/overdue[2]/id', "'account|aentry-a58bffe2-af74-4ac9-a86c-c212336d388e'", "'account|aentry-faee0491-e9da-4702-b6ba-02e90e6330fa'")
+    ('/api/workspace/overview/nakit-akisi/data/overdue[2]/ref/entryId', "'aentry-a58bffe2-af74-4ac9-a86c-c212336d388e'", "'aentry-faee0491-e9da-4702-b6ba-02e90e6330fa'")
+    ('/api/workspace/overview/vade-takip/data/rows[2]/entryId', "'aentry-a58bffe2-af74-4ac9-a86c-c212336d388e'", "'aentry-faee0491-e9da-4702-b6ba-02e90e6330fa'")
+    ('/api/workspace/overview/vade-takip/data/rows[2]/id', "'account|aentry-a58bffe2-af74-4ac9-a86c-c212336d388e'", "'account|aentry-faee0491-e9da-4702-b6ba-02e90e6330fa'")
+    ('/api/workspace/overview/vade-takip/data/rows[2]/ref/entryId', "'aentry-a58bffe2-af74-4ac9-a86c-c212336d388e'", "'aentry-faee0491-e9da-4702-b6ba-02e90e6330fa'")
+    ('C:/api/workspace/accounts/account-a74c930c-c879-4721-80f6-36dc5b8b06b0/data/entries[0]/id', "'aentry-a58bffe2-af74-4ac9-a86c-c212336d388e'", "'aentry-faee0491-e9da-4702-b6ba-02e90e6330fa'")
+    ('C:/api/workspace/accounts/account-a74c930c-c879-4721-80f6-36dc5b8b06b0/data/entries[0]/sourceId', "'ev-0mxhtq5zn0000-52d10243-2acd-457a'", "'ev-0mxhtq48x0000-320ee437-e4f6-4980'")
+    ('C:/api/workspace/accounts/account-a74c930c-c879-4721-80f6-36dc5b8b06b0/data/ledger[0]/id', "'aentry-a58bffe2-af74-4ac9-a86c-c212336d388e'", "'aentry-faee0491-e9da-4702-b6ba-02e90e6330fa'")
+    ('C:/api/workspace/accounts/account-a74c930c-c879-4721-80f6-36dc5b8b06b0/data/ledger[0]/sourceId', "'ev-0mxhtq5zn0000-52d10243-2acd-457a'", "'ev-0mxhtq48x0000-320ee437-e4f6-4980'")
+    ('C:/api/workspace/overview/ekstre?account=account-a74c930c-c879-4721-80f6-36dc5b8b06b0&from=2025-01-01&to=2027-12-31/data/lines[0]/id', "'aentry-a58bffe2-af74-4ac9-a86c-c212336d388e'", "'aentry-faee0491-e9da-4702-b6ba-02e90e6330fa'")
+    ('C:/api/workspace/overview/ekstre?account=account-a74c930c-c879-4721-80f6-36dc5b8b06b0&from=2025-01-01&to=2027-12-31/data/lines[0]/sourceId', "'ev-0mxhtq5zn0000-52d10243-2acd-457a'", "'ev-0mxhtq48x0000-320ee437-e4f6-4980'")
+== kta-x-v251__destekofis UTC fark 27
+    ('/api/workspace/bank/movements/data/rows[0]/eventId', "'ev-0mxhtq5360000-9838ccc1-8160-4ee8'", "'ev-0mxhtq37n0000-10a3c695-9837-4801'")
+    ('/api/workspace/bank/movements/data/rows[1]/eventId', "'ev-0mxhtq5340000-d2abab0d-c7ad-455b'", "'ev-0mxhtq37k0000-2eb39b03-cea9-46cc'")
+    ('/api/workspace/dues/data/items[3]/entryId', "'aentry-b340e98f-d2a9-4469-a6eb-91be381d7e5c'", "'aentry-f278fb38-912f-443e-adfb-f37597d47d35'")
+    ('/api/workspace/dues/data/items[3]/id', "'account|aentry-b340e98f-d2a9-4469-a6eb-91be381d7e5c'", "'account|aentry-f278fb38-912f-443e-adfb-f37597d47d35'")
+    ('/api/workspace/overview/nakit-akisi/data/overdue[2]/entryId', "'aentry-b340e98f-d2a9-4469-a6eb-91be381d7e5c'", "'aentry-f278fb38-912f-443e-adfb-f37597d47d35'")
+    ('/api/workspace/overview/nakit-akisi/data/overdue[2]/id', "'account|aentry-b340e98f-d2a9-4469-a6eb-91be381d7e5c'", "'account|aentry-f278fb38-912f-443e-adfb-f37597d47d35'")
+    ('/api/workspace/overview/nakit-akisi/data/overdue[2]/ref/entryId', "'aentry-b340e98f-d2a9-4469-a6eb-91be381d7e5c'", "'aentry-f278fb38-912f-443e-adfb-f37597d47d35'")
+    ('/api/workspace/overview/vade-takip/data/rows[2]/entryId', "'aentry-b340e98f-d2a9-4469-a6eb-91be381d7e5c'", "'aentry-f278fb38-912f-443e-adfb-f37597d47d35'")
+    ('/api/workspace/overview/vade-takip/data/rows[2]/id', "'account|aentry-b340e98f-d2a9-4469-a6eb-91be381d7e5c'", "'account|aentry-f278fb38-912f-443e-adfb-f37597d47d35'")
+    ('/api/workspace/overview/vade-takip/data/rows[2]/ref/entryId', "'aentry-b340e98f-d2a9-4469-a6eb-91be381d7e5c'", "'aentry-f278fb38-912f-443e-adfb-f37597d47d35'")
+    ('/api/workspace/report-center/banka-pos-hareketleri/data/rows[3][2]', "'Banka Fişi'", "'bank'")
+    ('/api/workspace/report-center/banka-pos-hareketleri/data/rows[3][3]', "'POS Gün Sonu · Kuruluş POS (Transfer Çıkış: 388,00 TL)'", "'POS Komisyon Kesintisi · Kuruluş POS · Valör 04.01.2027'")
+    ('/api/workspace/report-center/banka-pos-hareketleri/data/rows[3][5]', "''", "'12,00 TL'")
+    ('/api/workspace/report-center/banka-pos-hareketleri/data/rows[3][6]', "'1.377,00 TL'", "'1.753,00 TL'")
+    ('/api/workspace/report-center/banka-pos-hareketleri/data/rows[4][1]', "'Havale / EFT'", "'Kredi Kartı'")
+    ('/api/workspace/report-center/banka-pos-hareketleri/data/rows[4][3]', "'POS Gün Sonu · Kuruluş POS (Transfer Giriş: 388,00 TL)'", "'POS Gün Sonu · Kuruluş POS (Transfer Çıkış: 388,00 TL)'")
+    ('/api/workspace/report-center/banka-pos-hareketleri/data/rows[4][6]', "'1.765,00 TL'", "'1.365,00 TL'")
+    ('/api/workspace/report-center/banka-pos-hareketleri/data/rows[5][1]', "'Kredi Kartı'", "'Havale / EFT'")
+    ('/api/workspace/report-center/banka-pos-hareketleri/data/rows[5][2]', "'bank'", "'Banka Fişi'")
+    ('/api/workspace/report-center/banka-pos-hareketleri/data/rows[5][3]', "'POS Komisyon Kesintisi · Kuruluş POS · Valör 04.01.2027'", "'POS Gün Sonu · Kuruluş POS (Transfer Giriş: 388,00 TL)'")
+    ('/api/workspace/report-center/banka-pos-hareketleri/data/rows[5][5]', "'12,00 TL'", "''")
+    ('C:/api/workspace/accounts/account-a74c930c-c879-4721-80f6-36dc5b8b06b0/data/entries[0]/id', "'aentry-b340e98f-d2a9-4469-a6eb-91be381d7e5c'", "'aentry-f278fb38-912f-443e-adfb-f37597d47d35'")
+    ('C:/api/workspace/accounts/account-a74c930c-c879-4721-80f6-36dc5b8b06b0/data/entries[0]/sourceId', "'ev-0mxhtq5360000-9838ccc1-8160-4ee8'", "'ev-0mxhtq37n0000-10a3c695-9837-4801'")
+    ('C:/api/workspace/accounts/account-a74c930c-c879-4721-80f6-36dc5b8b06b0/data/ledger[0]/id', "'aentry-b340e98f-d2a9-4469-a6eb-91be381d7e5c'", "'aentry-f278fb38-912f-443e-adfb-f37597d47d35'")
+    ('C:/api/workspace/accounts/account-a74c930c-c879-4721-80f6-36dc5b8b06b0/data/ledger[0]/sourceId', "'ev-0mxhtq5360000-9838ccc1-8160-4ee8'", "'ev-0mxhtq37n0000-10a3c695-9837-4801'")
+    ('C:/api/workspace/overview/ekstre?account=account-a74c930c-c879-4721-80f6-36dc5b8b06b0&from=2025-01-01&to=2027-12-31/data/lines[0]/id', "'aentry-b340e98f-d2a9-4469-a6eb-91be381d7e5c'", "'aentry-f278fb38-912f-443e-adfb-f37597d47d35'")
+    ('C:/api/workspace/overview/ekstre?account=account-a74c930c-c879-4721-80f6-36dc5b8b06b0&from=2025-01-01&to=2027-12-31/data/lines[0]/sourceId', "'ev-0mxhtq5360000-9838ccc1-8160-4ee8'", "'ev-0mxhtq37n0000-10a3c695-9837-4801'")
+== kta2-g1__v249-kilitsiz-251 Istanbul fark 0
+== kta2-g1__v249-kilitsiz-251 UTC fark 0
+== ktaiade-v251__destekofis Istanbul fark 0
+== ktaiade-v251__destekofis UTC fark 0
+== ktapos-v251__destekofis Istanbul fark 0
+== ktapos-v251__destekofis UTC fark 0
+== ktapos2-v251__destekofis Istanbul fark 0
+== ktapos2-v251__destekofis UTC fark 0
+== m2t2-v250-iptal__destekofis Istanbul fark 0
+== m2t2-v250-iptal__destekofis UTC fark 0
+== supheli-kuyruk-v249__destekofis Istanbul fark 0
+== supheli-kuyruk-v249__destekofis UTC fark 0
+== tyk-fark-v249__destekofis Istanbul fark 0
+== tyk-fark-v249__destekofis UTC fark 0
+== whatsapp-kanca-v249-iki__destekofis Istanbul fark 0
+== whatsapp-kanca-v249-iki__destekofis UTC fark 0
+== whatsapp-kanca-v249-tek__destekofis Istanbul fark 0
+== whatsapp-kanca-v249-tek__destekofis UTC fark 0
+== whatsapp-kvkk-329d5d1b__destekofis Istanbul fark 0
+== whatsapp-kvkk-329d5d1b__destekofis UTC fark 0
+== whatsapp-kvkk-hata-329d5d1b__destekofis Istanbul fark 0
+== whatsapp-kvkk-hata-329d5d1b__destekofis UTC fark 0
+--- yol sınıfları
+11 /api/workspace/report-center/banka-pos-hareketleri/data/rows[][]
+6 /api/workspace/bank/movements/data/rows[]/eventId
+2 /api/workspace/dues/data/items[]/entryId
+2 /api/workspace/dues/data/items[]/id
+2 /api/workspace/overview/nakit-akisi/data/overdue[]/entryId
+2 /api/workspace/overview/nakit-akisi/data/overdue[]/id
+2 /api/workspace/overview/nakit-akisi/data/overdue[]/ref/entryId
+2 /api/workspace/overview/vade-takip/data/rows[]/entryId
+2 /api/workspace/overview/vade-takip/data/rows[]/id
+2 /api/workspace/overview/vade-takip/data/rows[]/ref/entryId
+2 C:/api/workspace/accounts/<id>/data/entries[]/id
+2 C:/api/workspace/accounts/<id>/data/entries[]/sourceId
+2 C:/api/workspace/accounts/<id>/data/ledger[]/id
+2 C:/api/workspace/accounts/<id>/data/ledger[]/sourceId
+2 C:/api/workspace/overview/ekstre?account=<id>&from=2025-01-01&to=2027-12-31/data/lines[]/id
+2 C:/api/workspace/overview/ekstre?account=<id>&from=2025-01-01&to=2027-12-31/data/lines[]/sourceId
