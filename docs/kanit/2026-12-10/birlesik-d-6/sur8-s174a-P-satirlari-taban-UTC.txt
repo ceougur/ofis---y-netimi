@@ -1,0 +1,16 @@
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir acik_kalem:C1 program 2026-12-01>2027-04-01:30000,2026-12-20>2027-01-05:20000 · kâhin 2026-12-20>2027-01-05:20000 · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir acik_kalem_turu:C1 program [object Object] · kâhin [object Object] · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir cari_net:C1 program 30000 · kâhin 60000 · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir ekstre_acik_kalem_sayisi:C1 program 2 · kâhin 1 · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir ekstre_aciklama:C1 program Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: F2 (2026-12-20),Devir: F1 (2026-12-01) · kâhin Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: F2 (2026-12-20) · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir ekstre_satirlar:C1 program 2027-01-01,60000,0,,60000,2027-01-01,0,30000,,30000,2027-01-01,20000,0,2027-01-05,50000,2027-01-01,30000,0,2027-04-01,80000 · kâhin 2027-01-01,90000,0,,90000,2027-01-01,0,30000,,60000,2027-01-01,20000,0,2027-01-05,80000 · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir ekstre_toplam:C1 program [object Object] · kâhin [object Object] · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir kart_acik_taksitler:KF program 2027-04-01,30000 · kâhin 2027-03-01,30000,2027-04-01,30000 · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir@sadece_bakiye acik_kalem:C1 program 2026-12-01>2027-04-01:30000,2026-12-20>2027-01-05:20000 · kâhin 2026-12-20>2027-01-05:20000 · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir@sadece_bakiye acik_kalem_turu:C1 program [object Object] · kâhin [object Object] · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir@sadece_bakiye cari_net:C1 program 30000 · kâhin 60000 · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir@sadece_bakiye ekstre_acik_kalem_sayisi:C1 program 2 · kâhin 1 · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir@sadece_bakiye ekstre_aciklama:C1 program Devir Bakiyesi,Devir: F2 (2026-12-20),Devir: F1 (2026-12-01) · kâhin Devir Bakiyesi,Devir: F2 (2026-12-20) · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir@sadece_bakiye ekstre_satirlar:C1 program 2027-01-01,30000,0,,30000,2027-01-01,20000,0,2027-01-05,50000,2027-01-01,30000,0,2027-04-01,80000 · kâhin 2027-01-01,60000,0,,60000,2027-01-01,20000,0,2027-01-05,80000 · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir@sadece_bakiye ekstre_toplam:C1 program [object Object] · kâhin [object Object] · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir@sadece_bakiye kart_acik_taksitler:KF program 2027-04-01,30000 · kâhin 2027-03-01,30000,2027-04-01,30000 · bugün — → P

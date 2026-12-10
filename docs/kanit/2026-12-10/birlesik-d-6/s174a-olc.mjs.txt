@@ -1,0 +1,102 @@
+// Birleşik D (6) GİRDİ (D) s174a — DENE + SINIFLA: K'den SONRA (03.01.2027), devirden ÖNCE kilitsiz yazılmış iade. Ürün API'siyle aynı verinin DEVİRLİ ↔ DEVİRSİZ son durumu.
+// Veri (sur8 s174a-b17 ile aynı): F1 90.000 (01.12.2026; kart 3 × 30.000, vade 01.02 / 01.03 / 01.04.2027), 10.12 karttan 30.000 tahsil; F2 20.000 (15.12.2026, vade 05.01.2027);
+// 03.01.2027 F1'e iade 30.000 (1 adet); 04.01.2027 cariye 5.000 nakit tahsilat. Devir K = 31.12.2026 (bugün 10.01.2027). Devirsiz eş: aynı veri + Dönem Kilidi 31.12.
+// Ölçüm günleri 10.01, 20.01, 15.03, 15.04.2027: açık kalemler (Açık Faturalar), Gecikmiş (cari kartı), Alacak Yaşlandırma, kart taksitleri / Kalan, bakiye, Cari Ekstre (2027), Ana Defter 120.
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+const ROOT = process.env.ROOT;
+const imp = p => import(pathToFileURL(path.join(ROOT, p)).href);
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const { restart, takas } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+const NOW = { time: "2027-01-10T10:00:00+03:00", fixed: true };
+const ENV = { HUKUK_LICENSE_URL: "http://127.0.0.1:9" };
+const pay = { cash: [], cheques: [], endorse: [], rest: "open" };
+const GUNLER = ["2027-01-10", "2027-01-20", "2027-03-15", "2027-04-15"];
+const OPTION = process.env.OPTION || "borc-alacak";
+const out = { TZ: process.env.TZ || "", OPTION };
+const roots = [];
+const servers = [];
+const minor = v => (v === null || v === undefined || v === "" ? v : Math.round(Number(v) * 100));
+
+async function ac() {
+  const root = mkdtempSync(path.join(tmpdir(), "bd-s174a-"));
+  roots.push(root);
+  const dataDir = path.join(root, "data");
+  mkdirSync(dataDir, { recursive: true });
+  const side = await boot({ dataDir, backupDir: path.join(root, "backups"), now: NOW, env: ENV });
+  servers.push(side.server);
+  return side;
+}
+async function kur(api) {
+  const C = (await must("cari", api.post("/api/workspace/accounts", { name: "S174a Carisi", type: "customer", registeredOn: "2026-10-01" }))).id;
+  const f1 = await must("F1", api.post("/api/workspace/invoices", { kind: "sale", accountId: C, issueDate: "2026-12-01", lines: [{ name: "Hizmet", qty: 3, unitPrice: 30000, discountRate: 0, vatRate: 0 }], payment: { ...pay, rest: "installments", installments: { count: 3, firstDue: "2027-02-01" } }, force: true, cashForce: true }));
+  const P = f1.planId || f1.plan?.id;
+  const line = f1.lines?.[0]?.id || (await must("F1 oku", api.get(`/api/workspace/invoices/${f1.id}`))).lines[0].id;
+  await must("10.12 kart tahsilatı", api.post(`/api/workspace/plans/${P}/entries`, { kind: "in", amount: "30000", method: "cash", date: "2026-12-10", cashForce: true }));
+  const f2 = await must("F2", api.post("/api/workspace/invoices", { kind: "sale", accountId: C, issueDate: "2026-12-15", lines: [{ name: "Hizmet", qty: 1, unitPrice: 20000, discountRate: 0, vatRate: 0 }], payment: { ...pay, dueDate: "2027-01-05" }, force: true }));
+  const R = (await must("03.01 iade", api.post("/api/workspace/invoices", { kind: "sale_return", accountId: C, originalId: f1.id, issueDate: "2027-01-03", lines: [{ originLineId: line, qty: 1 }], payment: {}, force: true }))).id;
+  await must("04.01 tahsilat", api.post(`/api/workspace/accounts/${C}/entries`, { kind: "in", amount: "5000", date: "2027-01-04", method: "cash", note: "Tahsilat", cashForce: true, similarOk: true }));
+  return { C, F1: f1.id, F2: f2.id, P, R };
+}
+async function oku(side, ids, day) {
+  side.server.clock.set(`${day}T10:00:00+03:00`);
+  const store = side.server.app.store;
+  const api = side.api;
+  const acc = await must("cari", api.get(`/api/workspace/accounts/${ids.C}`));
+  const t = (acc.data ?? acc).totals || {};
+  const plan = await api.get(`/api/workspace/plans/${ids.P}`);
+  const af = await must("Açık Faturalar", api.get("/api/workspace/report-center/acik-faturalar"));
+  const yas = await must("Alacak Yaşlandırma", api.get("/api/workspace/report-center/alacak-yaslandirma"));
+  const eks = await must("Cari Ekstre", api.get(`/api/workspace/report-center/cari-ekstre?account=${ids.C}&from=2027-01-01&to=${day}&items=1`));
+  const led = await must("Ana Defter", api.get(`/api/workspace/ledger?from=2027-01-01&to=${day}`));
+  const r120 = (led.trial?.accounts || []).filter(row => /^120/.test(row.code)).map(row => [row.code, minor(row.debit), minor(row.credit), minor(row.balance)]);
+  const integ = await must("Mutabakat", api.get("/api/workspace/ledger/integrity"));
+  return {
+    bakiye: minor(t.balance),
+    gecikmis: Object.fromEntries(["overdue", "overdueCount", "overdueInstallments", "overdueDebt", "overdueDebtCount", "overdueSince", "planTotal", "planRemaining"].map(k => [k, t[k]])),
+    kart: { get: plan.status, toplam: plan.data?.total ?? null, totals: plan.data?.totals ?? null, durum: plan.data?.state ?? plan.data?.status ?? null, kalan: plan.data?.remaining ?? plan.data?.plan?.remaining ?? null, apiKalem: (plan.data?.items || plan.data?.plan?.items || []).map(i => [i.dueDate || i.due_date, i.amount, i.remaining ?? i.left ?? i.rest ?? null, i.status ?? i.state ?? null]), kalemler: store.all("SELECT due_date AS d, amount AS a FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq", ids.P).map(r => ({ ...r })) },
+    acikKalem: { satir: (af.rows || []), ozet: af.summary },
+    yaslandirma: { satir: (yas.rows || []), ozet: yas.summary },
+    ekstre: { satir: (eks.rows || []), ozet: eks.summary || eks.totals || null },
+    defter120: r120,
+    mutabakat: (integ.checks || []).filter(c => c.ok === false).map(c => `${c.code}:${c.count ?? ""}`),
+  };
+}
+function tutmayan(node, acc = []) {
+  if (Array.isArray(node)) for (const item of node) tutmayan(item, acc);
+  else if (node && typeof node === "object") {
+    if (node.ok === false || node.kabul === false) acc.push({ kod: node.kod || node.code, ad: node.ad || node.label });
+    for (const value of Object.values(node)) tutmayan(value, acc);
+  }
+  return acc;
+}
+try {
+  // Devirsiz eş
+  const a = await ac();
+  const ids = await kur(a.api);
+  out.ids = ids;
+  await must("Dönem Kilidi", a.api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
+  out.devirsiz = {};
+  for (const day of GUNLER) out.devirsiz[day] = await oku(a, ids, day);
+  // Devirli
+  let b = await ac();
+  const idsB = await kur(b.api);
+  const { job } = await takas(b.api, { option: OPTION });
+  out.devirState = job.state;
+  if (job.state !== "done") out.devirTutmayan = tutmayan(job).slice(0, 20);
+  b = await restart(b, { now: NOW });
+  servers.push(b.server);
+  out.devirli = {};
+  for (const day of GUNLER) out.devirli[day] = await oku(b, idsB, day);
+  out.idsB = idsB;
+  out.devirSatir = b.server.app.store.all("SELECT e.id, e.kind, e.amount, e.date, e.due_date AS vade, e.note FROM account_entries e WHERE e.devir_run <> '' ORDER BY e.date, e.id").map(r => ({ ...r }));
+} catch (error) {
+  out.hata = String(error?.stack || error).slice(0, 6000);
+} finally {
+  for (const server of servers) await server.app.close().catch(() => {});
+  for (const root of roots) rmSync(root, { recursive: true, force: true });
+}
+console.log(JSON.stringify(out));
+process.exit(0);

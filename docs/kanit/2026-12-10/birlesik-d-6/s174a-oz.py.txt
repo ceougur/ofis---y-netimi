@@ -1,0 +1,23 @@
+import json, sys
+# Birleşik D (6) s174a: devirli ↔ devirsiz son durum karşılaştırması (gün × alan). Kullanım: s174a-oz.py <json>...
+for f in sys.argv[1:]:
+    d = json.load(open(f))
+    print("=====", f, "TZ", d.get("TZ"), "OPTION", d.get("OPTION"), "devir", d.get("devirState"))
+    if "hata" in d:
+        print("HATA", d["hata"][:1500]); continue
+    print("devir satırları:", json.dumps(d.get("devirSatir"), ensure_ascii=False))
+    for day in d["devirsiz"]:
+        a = d["devirsiz"][day]; b = d["devirli"][day]
+        print("--", day)
+        for k in ["bakiye", "gecikmis", "kart", "acikKalem", "yaslandirma", "ekstre", "defter120", "mutabakat"]:
+            av, bv = a.get(k), b.get(k)
+            if k == "yaslandirma":
+                av = {"satir": [r for r in av["satir"] if "S174a" in str(r)], "ozet": av["ozet"]}
+                bv = {"satir": [r for r in bv["satir"] if "S174a" in str(r)], "ozet": bv["ozet"]}
+            same = json.dumps(av, ensure_ascii=False, sort_keys=True) == json.dumps(bv, ensure_ascii=False, sort_keys=True)
+            if same:
+                print(f"  {k}: AYNI  {json.dumps(av, ensure_ascii=False)[:300]}")
+            else:
+                print(f"  {k}: FARKLI")
+                print(f"     devirsiz {json.dumps(av, ensure_ascii=False)[:1200]}")
+                print(f"     devirli  {json.dumps(bv, ensure_ascii=False)[:1200]}")

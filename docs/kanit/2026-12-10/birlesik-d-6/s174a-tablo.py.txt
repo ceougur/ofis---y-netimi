@@ -1,0 +1,20 @@
+import json, sys, glob, os
+# Birleşik D (6) s174a: matris özeti — her dosya × gün: farklı alanlar; 120 kapanış bakiyesi ve Ekstre genel toplamı aynı mı.
+B = "/root/destek-ortam/birlesik-d"
+for f in sorted(glob.glob(f"{B}/s174a-*-*-*.json")):
+    d = json.load(open(f))
+    name = os.path.basename(f)
+    if "hata" in d:
+        print(name, "HATA", d["hata"][:400]); continue
+    rows = []
+    for day in d["devirsiz"]:
+        a = d["devirsiz"][day]; b = d["devirli"][day]
+        def norm(k, x):
+            if k == "yaslandirma":
+                return {"satir": [r for r in x["satir"] if "S174a" in str(r)], "ozet": x["ozet"]}
+            return x
+        diff = [k for k in ["bakiye", "gecikmis", "kart", "acikKalem", "yaslandirma", "mutabakat", "ekstre", "defter120"] if json.dumps(norm(k, a[k]), sort_keys=True) != json.dumps(norm(k, b[k]), sort_keys=True)]
+        rows.append({"gun": day, "farkli": diff, "120kapanisAyni": a["defter120"][0][3] == b["defter120"][0][3], "ekstreGenelToplamAyni": a["ekstre"]["ozet"][-1] == b["ekstre"]["ozet"][-1], "bakiye": a["bakiye"], "gecikmisBorc": a["gecikmis"]["overdueDebt"], "gecikmisTaksit": a["gecikmis"]["overdueInstallments"], "kartKalan": a["kart"]["totals"]["remaining"]})
+    print(name, "devir", d["devirState"])
+    for r in rows:
+        print("   ", json.dumps(r, ensure_ascii=False))
