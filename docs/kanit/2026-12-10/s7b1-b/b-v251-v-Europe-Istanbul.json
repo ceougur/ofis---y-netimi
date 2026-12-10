@@ -1,0 +1,228 @@
+{
+ "etiket": "v251-v-Europe-Istanbul",
+ "tz": "Europe/Istanbul",
+ "lock": "2025-12-31",
+ "at": "2026-12-10T14:15:12.584Z",
+ "mutabakat": {
+  "status": 200,
+  "ok": true,
+  "failures": []
+ },
+ "coverage": "2025-12-31",
+ "cariMizaniBaslik": [
+  "Cari No",
+  "Cari",
+  "Tür",
+  "Devir",
+  "Borç",
+  "Alacak",
+  "Bakiye",
+  "Durum"
+ ],
+ "hesapMizaniBaslik": [
+  "Hesap",
+  "Hesap Adı",
+  "Devir",
+  "Borç",
+  "Alacak",
+  "Bakiye",
+  "Yön"
+ ],
+ "hesap120": [
+  "120",
+  "Alıcılar (Müşteri Carileri)",
+  "0,00 TL",
+  "11.400,00 TL",
+  "0,00 TL",
+  "11.400,00 TL",
+  "Borç"
+ ],
+ "cariMizaniToplam": 5,
+ "cariSayisi": 7,
+ "cariToplamKilit": 12300,
+ "anaDefterCariToplamKilit": 11400,
+ "farkliSayisi": 2,
+ "farkli": [
+  {
+   "id": "account-0efe2889-d67e-4541-9d97-63a0e2e21d58",
+   "ref": "5",
+   "ad": "Kart Bir",
+   "tur": "customer",
+   "anaDefter": 4500,
+   "anaDefterSql": 4500,
+   "cariEkstresi": 6000,
+   "fark": -1500,
+   "cariMizani": [
+    "5",
+    "Kart Bir",
+    "Müşteri",
+    "0,00 TL",
+    "6.000,00 TL",
+    "0,00 TL",
+    "6.000,00 TL",
+    "Borçlu"
+   ],
+   "ekstreSatirlari": [
+    [
+     "01.01.2025",
+     "Devir",
+     "Dönem başı bakiye",
+     "",
+     "",
+     "0,00 TL"
+    ],
+    [
+     "01.10.2025",
+     "Taksit Planı",
+     "Kart Bir · 6 taksit",
+     "6.000,00 TL",
+     "",
+     "6.000,00 TL B"
+    ]
+   ],
+   "ekstreBaslik": [
+    "Tarih",
+    "İşlem",
+    "Açıklama",
+    "Borç",
+    "Alacak",
+    "Bakiye"
+   ],
+   "defterSatirlari": [
+    {
+     "entry": "plan:plan-fb700def-860e-4e1e-849c-2f9c53f31df4",
+     "date": "2025-10-01",
+     "source": "Taksit kartı açılışı (Excel / tablo)",
+     "account": "120",
+     "net": 4500
+    }
+   ],
+   "canliSatirlar": [
+    {
+     "entry": "plan:plan-fb700def-860e-4e1e-849c-2f9c53f31df4",
+     "date": "2025-10-01",
+     "source": "Taksit kartı açılışı (Excel / tablo)",
+     "account": "120",
+     "net": 4500
+    }
+   ],
+   "cariSatirlari": [
+    {
+     "date": "2025-10-01",
+     "kind": "plan",
+     "id": "plan:plan-fb700def-860e-4e1e-849c-2f9c53f31df4",
+     "desc": "Kart Bir · 6 taksit",
+     "debit": 6000,
+     "credit": 0
+    },
+    {
+     "date": "2026-11-10",
+     "kind": "plan-in",
+     "id": "plan-entry:entry-23050b4f-f995-4113-93a2-060b1bb94948",
+     "desc": "Excel'de ödenmiş (açılış)",
+     "debit": 0,
+     "credit": 1000
+    },
+    {
+     "date": "2026-11-10",
+     "kind": "plan-in",
+     "id": "plan-entry:entry-44cb2ad0-048d-484c-bad3-8f5d795c280a",
+     "desc": "Excel'de ödenmiş (açılış)",
+     "debit": 0,
+     "credit": 500
+    }
+   ]
+  },
+  {
+   "id": "account-11acf4fe-6a32-44c3-affd-db41078d6246",
+   "ref": "3",
+   "ad": "Ters Kart",
+   "tur": "customer",
+   "anaDefter": 0,
+   "anaDefterSql": 0,
+   "cariEkstresi": -600,
+   "fark": 600,
+   "cariMizani": [
+    "3",
+    "Ters Kart",
+    "Müşteri",
+    "0,00 TL",
+    "0,00 TL",
+    "600,00 TL",
+    "600,00 TL",
+    "Alacaklı"
+   ],
+   "ekstreSatirlari": [
+    [
+     "01.01.2025",
+     "Devir",
+     "Dönem başı bakiye",
+     "",
+     "",
+     "0,00 TL"
+    ],
+    [
+     "10.11.2025",
+     "Açılış (devir) · 1. taksit",
+     "Excel'de ödenmiş (açılış)",
+     "",
+     "500,00 TL",
+     "500,00 TL A"
+    ],
+    [
+     "10.11.2025",
+     "Açılış (devir) · 2. taksit",
+     "Excel'de ödenmiş (açılış)",
+     "",
+     "100,00 TL",
+     "600,00 TL A"
+    ]
+   ],
+   "ekstreBaslik": [
+    "Tarih",
+    "İşlem",
+    "Açıklama",
+    "Borç",
+    "Alacak",
+    "Bakiye"
+   ],
+   "defterSatirlari": [],
+   "canliSatirlar": [
+    {
+     "entry": "plan:plan-94fad820-e44d-46af-908f-84d71ea2757a",
+     "date": "2026-01-15",
+     "source": "Taksit kartı açılışı (Excel / tablo)",
+     "account": "120",
+     "net": 2400
+    }
+   ],
+   "cariSatirlari": [
+    {
+     "date": "2025-11-10",
+     "kind": "plan-in",
+     "id": "plan-entry:entry-5df19eb0-3eb6-40e1-b0de-6d7644fbd5a3",
+     "desc": "Excel'de ödenmiş (açılış)",
+     "debit": 0,
+     "credit": 500
+    },
+    {
+     "date": "2025-11-10",
+     "kind": "plan-in",
+     "id": "plan-entry:entry-e0c4e907-02f1-43eb-b8f5-88edc0817c43",
+     "desc": "Excel'de ödenmiş (açılış)",
+     "debit": 0,
+     "credit": 100
+    },
+    {
+     "date": "2026-01-15",
+     "kind": "plan",
+     "id": "plan:plan-94fad820-e44d-46af-908f-84d71ea2757a",
+     "desc": "Ters Kart · 6 taksit",
+     "debit": 3000,
+     "credit": 0
+    }
+   ]
+  }
+ ],
+ "integrityLog": []
+}

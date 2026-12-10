@@ -1,0 +1,318 @@
+{
+ "etiket": "s7-sonra-Europe-Istanbul",
+ "tz": "Europe/Istanbul",
+ "lock": "2026-05-23",
+ "at": "2026-12-10T14:18:48.222Z",
+ "coverage": "2026-05-23",
+ "cariMizaniBaslik": [
+  "Cari No",
+  "Cari",
+  "Tür",
+  "Devir",
+  "Borç",
+  "Alacak",
+  "Bakiye",
+  "Durum"
+ ],
+ "hesapMizaniBaslik": [
+  "Hesap",
+  "Hesap Adı",
+  "Devir",
+  "Borç",
+  "Alacak",
+  "Bakiye",
+  "Yön"
+ ],
+ "hesap120": [
+  "120",
+  "Alıcılar (Müşteri Carileri)",
+  "100,00 TL",
+  "7.930,00 TL",
+  "5.050,00 TL",
+  "2.980,00 TL",
+  "Borç"
+ ],
+ "cariMizaniToplam": 7,
+ "cariSayisi": 7,
+ "cariToplamKilit": 5840,
+ "anaDefterCariToplamKilit": 5830,
+ "farkliSayisi": 1,
+ "farkli": [
+  {
+   "id": "account-8471b3b6-b7fa-44b5-87ba-8f072de2f031",
+   "ref": "1",
+   "ad": "Şüpheli S168 001",
+   "tur": "customer",
+   "anaDefter": 500,
+   "anaDefterSql": 500,
+   "cariEkstresi": 510,
+   "fark": -10,
+   "cariMizani": [
+    "1",
+    "Şüpheli S168 001",
+    "Müşteri",
+    "510,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "510,00 TL",
+    "Borçlu"
+   ],
+   "ekstreSatirlari": [
+    [
+     "01.01.2026",
+     "Devir",
+     "Dönem başı bakiye",
+     "",
+     "",
+     "510,00 TL B"
+    ]
+   ],
+   "ekstreBaslik": [
+    "Tarih",
+    "İşlem",
+    "Açıklama",
+    "Borç",
+    "Alacak",
+    "Bakiye"
+   ],
+   "defterSatirlari": [
+    {
+     "entry": "invoice:invoice-3c31cb1b-58f0-4fc2-b2c0-d01236a749a4",
+     "date": "2025-12-25",
+     "source": "Satış faturası",
+     "account": "120",
+     "net": 1000
+    },
+    {
+     "entry": "doubtful-take:dbt-977c0359-bcb7-468c-902b-971b8af33119",
+     "date": "2025-12-26",
+     "source": "Şüpheli Alacağa Al",
+     "account": "128",
+     "net": 1000
+    },
+    {
+     "entry": "doubtful-take:dbt-977c0359-bcb7-468c-902b-971b8af33119",
+     "date": "2025-12-26",
+     "source": "Şüpheli Alacağa Al",
+     "account": "120",
+     "net": -1000
+    },
+    {
+     "entry": "invoice:invoice-5da079f8-2121-439d-b751-7e5c127b6919",
+     "date": "2025-12-27",
+     "source": "Satış faturası",
+     "account": "120",
+     "net": 500
+    },
+    {
+     "entry": "account:aentry-ec95ab89-27c5-4170-bb11-5ba4cb31ad55",
+     "date": "2025-12-28",
+     "source": "Cari tahsilat",
+     "account": "120",
+     "net": -400
+    },
+    {
+     "entry": "account:aentry-f370d9bd-a8d6-44f8-afeb-22dba0344772",
+     "date": "2025-12-29",
+     "source": "Cari tahsilat",
+     "account": "128",
+     "net": -300
+    },
+    {
+     "entry": "account:aentry-32187863-dd62-4319-9b60-44231aae41d3",
+     "date": "2025-12-30",
+     "source": "Çek / Senet",
+     "account": "128",
+     "net": -200
+    },
+    {
+     "entry": "account:aentry-16b860b4-2502-4047-8199-173ca0942517",
+     "date": "2025-12-31",
+     "source": "Cari tahsilat",
+     "account": "128",
+     "net": -100
+    }
+   ],
+   "canliSatirlar": [
+    {
+     "entry": "invoice:invoice-3c31cb1b-58f0-4fc2-b2c0-d01236a749a4",
+     "date": "2025-12-25",
+     "source": "Satış faturası",
+     "account": "120",
+     "net": 1000
+    },
+    {
+     "entry": "doubtful-take:dbt-977c0359-bcb7-468c-902b-971b8af33119",
+     "date": "2025-12-26",
+     "source": "Şüpheli Alacağa Al",
+     "account": "128",
+     "net": 1000
+    },
+    {
+     "entry": "doubtful-take:dbt-977c0359-bcb7-468c-902b-971b8af33119",
+     "date": "2025-12-26",
+     "source": "Şüpheli Alacağa Al",
+     "account": "120",
+     "net": -1000
+    },
+    {
+     "entry": "invoice:invoice-5da079f8-2121-439d-b751-7e5c127b6919",
+     "date": "2025-12-27",
+     "source": "Satış faturası",
+     "account": "120",
+     "net": 500
+    },
+    {
+     "entry": "account:aentry-ec95ab89-27c5-4170-bb11-5ba4cb31ad55",
+     "date": "2025-12-28",
+     "source": "Cari tahsilat",
+     "account": "120",
+     "net": -400
+    },
+    {
+     "entry": "account:aentry-f370d9bd-a8d6-44f8-afeb-22dba0344772",
+     "date": "2025-12-29",
+     "source": "Cari tahsilat",
+     "account": "128",
+     "net": -300
+    },
+    {
+     "entry": "account:aentry-32187863-dd62-4319-9b60-44231aae41d3",
+     "date": "2025-12-30",
+     "source": "Çek / Senet",
+     "account": "128",
+     "net": -200
+    },
+    {
+     "entry": "account:aentry-16b860b4-2502-4047-8199-173ca0942517",
+     "date": "2025-12-31",
+     "source": "Cari tahsilat",
+     "account": "128",
+     "net": -90
+    },
+    {
+     "entry": "invoice:invoice-26a20df3-8af6-4d68-9414-77eefacfc754",
+     "date": "2026-10-08",
+     "source": "Satış faturası",
+     "account": "120",
+     "net": 300
+    },
+    {
+     "entry": "account:aentry-56835210-329d-4bfc-96c3-735b287bfc84",
+     "date": "2026-10-10",
+     "source": "Cari tahsilat",
+     "account": "120",
+     "net": -25
+    }
+   ],
+   "cariSatirlari": [
+    {
+     "date": "2025-12-25",
+     "kind": "debt",
+     "id": "aentry-d959dd4a-50cb-4514-92cb-62e75f11261e",
+     "desc": "Satış Faturası FIS2025000000001",
+     "debit": 1000,
+     "credit": 0
+    },
+    {
+     "date": "2025-12-27",
+     "kind": "debt",
+     "id": "aentry-864fab21-ef56-425b-9629-11470edb23e5",
+     "desc": "Satış Faturası FIS2025000000002",
+     "debit": 500,
+     "credit": 0
+    },
+    {
+     "date": "2025-12-28",
+     "kind": "in",
+     "id": "aentry-ec95ab89-27c5-4170-bb11-5ba4cb31ad55",
+     "desc": "Tahsilat",
+     "debit": 0,
+     "credit": 400
+    },
+    {
+     "date": "2025-12-29",
+     "kind": "in",
+     "id": "aentry-f370d9bd-a8d6-44f8-afeb-22dba0344772",
+     "desc": "Tahsilat",
+     "debit": 0,
+     "credit": 300
+    },
+    {
+     "date": "2025-12-30",
+     "kind": "credit",
+     "id": "aentry-32187863-dd62-4319-9b60-44231aae41d3",
+     "desc": "Çek alındı · No T3H001-2 · Akbank · vade 19.12.2026",
+     "debit": 0,
+     "credit": 200
+    },
+    {
+     "date": "2025-12-31",
+     "kind": "in",
+     "id": "aentry-16b860b4-2502-4047-8199-173ca0942517",
+     "desc": "Tahsilat",
+     "debit": 0,
+     "credit": 90
+    },
+    {
+     "date": "2026-10-08",
+     "kind": "debt",
+     "id": "aentry-ad6ac45d-b3cf-4c26-8d62-837d00be01bd",
+     "desc": "Satış Faturası FIS2026000000012",
+     "debit": 300,
+     "credit": 0
+    },
+    {
+     "date": "2026-10-10",
+     "kind": "in",
+     "id": "aentry-56835210-329d-4bfc-96c3-735b287bfc84",
+     "desc": "Tahsilat",
+     "debit": 0,
+     "credit": 25
+    }
+   ]
+  }
+ ],
+ "integrityLog": [],
+ "run": [
+  {
+   "code": "ledger:snapshot",
+   "severity": "warning",
+   "count": 1,
+   "sample": [
+    "Donmuş Dönemin Kaynağı Değişti: 23.05.2026 ve öncesinin kaynak kayıtları dondurmadan sonra kapının görmediği bir yolla (eski sürüm, dış yazım) değişti; Kilidi Aç → Yeniden Kilitle ile güncel veri donar"
+   ]
+  },
+  {
+   "code": "ledger:rule-diff",
+   "severity": "warning",
+   "count": 1,
+   "difference": 10,
+   "sample": [
+    "account:aentry-16b860b4-2502-4047-8199-173ca0942517 (31.12.2025)"
+   ]
+  },
+  {
+   "code": "party:accounts-at-lock",
+   "count": 1,
+   "difference": -10,
+   "sample": [
+    "1 Şüpheli S168 001: defter 500 / cari ekstresi 510"
+   ]
+  },
+  {
+   "code": "bank:event",
+   "count": 1,
+   "gateCount": 1,
+   "sample": [
+    "ev-0mxhn7aw00000-b9ed89c1-a1a6-476c: kopya satırla uyuşmuyor"
+   ]
+  }
+ ],
+ "aFree": {
+  "id": "aentry-16b860b4-2502-4047-8199-173ca0942517",
+  "date": "2025-12-31",
+  "amount": 90,
+  "kind": "in"
+ }
+}

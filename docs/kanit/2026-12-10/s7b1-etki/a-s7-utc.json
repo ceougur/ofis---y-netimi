@@ -1,0 +1,132 @@
+{
+ "ad": "a-s7-utc",
+ "kod": "/root/destek-ortam/s7b1/s7",
+ "tz": "UTC",
+ "adimlar": [
+  {
+   "ad": "açılış",
+   "kilit": "2026-11-30",
+   "acilistaYeniGunluk": [
+    {
+     "action": "baseline",
+     "summary": "POS Bekleyen Mutabakatı (108.01 POS-ON · POS-ON); POS Valör Takvimi"
+    },
+    {
+     "action": "repair",
+     "summary": "Açılış onarımı (eski sürümden): Hesabı Belirsiz Yeni Hareketler (2); geri alınan eşleşme 1; iptal edilen işlem başlığı 3; yenilenen kopya 2; temizlenen hesap bağı 1; iptal edilen POS satışı 1; kapanan tahsil kaydı 3; Onarım Bekliyor 2"
+    },
+    {
+     "action": "baseline",
+     "summary": "Donmuş Defter (30.11.2026 ve Öncesi); Kilit Günündeki Cari Bakiyeleri (Ana Defter = Cari Ekstresi); İşlem Başlığı (kopya = satır) (ON-TL · ON-TL); POS Bekleyen Mutabakatı (108.01 POS-ON · POS-ON); İşlem Başlığı Olmayan Para Satırı (v20'den sonra)"
+    }
+   ]
+  },
+  {
+   "ad": "Mutabakat Testi",
+   "status": 200,
+   "failures": [
+    "ledger:snapshot[warning] count=1 gate= fark=",
+    "ledger:rule-diff[warning] count=1 gate= fark=5",
+    "party:accounts-at-lock count=1 gate= fark=5",
+    "bank:event:acc-on[warning] count=1 gate=0 fark=",
+    "pos:terminal:108.01 count= gate= fark=80",
+    "money:event[warning] count=2 gate=0 fark="
+   ],
+   "ekranCumlesi": "KIRMIZI: Mutabakat: 5 denetimde sapma var (Donmuş Defter (30.11.2026 ve Öncesi), Kilit Günündeki Cari Bakiyeleri (Ana Defter = Cari Ekstresi), İşlem Başlığı (kopya = satır) (ON-TL · ON-TL) — eski sürümden kalan, POS Bekleyen Mutabakatı (108.01 POS-ON · POS-ON), İşlem Başlığı Olmayan Para Satırı (v20'den sonra) — eski sürümden kalan)",
+   "yeniDenetim": {
+    "code": "party:accounts-at-lock",
+    "name": "Kilit Günündeki Cari Bakiyeleri (Ana Defter = Cari Ekstresi)",
+    "ok": false,
+    "count": 1,
+    "difference": 5,
+    "sample": [
+     "1 Onarım Müşterisi: defter -70 / cari ekstresi -75"
+    ],
+    "lock": "2026-11-30",
+    "hint": "Kilitli dönemde carinin defteri ile cari ekstresi ayrıştı: 1 carinin 30.11.2026 günündeki bakiyesi Ana Defter'de ve Cari Ekstresi'nde farklı. Kilitli dönemin kayıtları değişmemeli; destek ekibine başvurun."
+   },
+   "yeniGunluk": []
+  },
+  {
+   "ad": "Genel Bakış",
+   "status": 200,
+   "mutabakatGeciyor": false
+  },
+  {
+   "ad": "yazım 1 (ilgisiz Kasa)",
+   "status": 200,
+   "hata": "",
+   "kapi": {
+    "path": "full",
+    "reason": "taban sapması (all)",
+    "rejected": false,
+    "ms": 36
+   }
+  },
+  {
+   "ad": "yazım 2 (aynı cariye tahsilat: Onarım Müşterisi)",
+   "status": 200,
+   "hata": "",
+   "kapi": {
+    "path": "scoped",
+    "rejected": false,
+    "ms": 12
+   }
+  },
+  {
+   "ad": "arka plan taraması (yazımlardan sonra)",
+   "bulgular": [],
+   "yeniScanGunlugu": 0,
+   "zil": []
+  },
+  {
+   "ad": "Kilidi Kaldır → Yeniden Kilitle (aynı gün) → Mutabakat Testi",
+   "kaldir": 200,
+   "koy": 200,
+   "hata": [],
+   "failures": [
+    "bank:event:acc-on[warning] fark=",
+    "pos:terminal:108.01 fark=80",
+    "money:event[warning] fark="
+   ],
+   "yeniDenetim": null,
+   "zil": [
+    {
+     "type": "integrity.alert",
+     "codes": [
+      "pos:terminal:108.01"
+     ]
+    }
+   ],
+   "sonGunluk": [
+    "baseline: Donmuş Defter (30.11.2026 ve Öncesi); Kilit Günündeki Cari Bakiyeleri (Ana Defter = Cari Ekstresi); İşlem Başlığı (kopya = satır) (ON-TL · ON-TL); POS Bekleyen Mutabakatı (108.01 POS-ON · POS-ON); İşlem Başlığı Olmayan Para Satırı (v20'den sonra)",
+    "scan: POS Bekleyen Mutabakatı (108.01 POS-ON · POS-ON)"
+   ]
+  },
+  {
+   "ad": "yedek",
+   "status": 200,
+   "hata": ""
+  },
+  {
+   "ad": "devir ön izlemesi (K 2025-12-31)",
+   "baslat": 200,
+   "red": "",
+   "durum": "done",
+   "durdurur": [],
+   "uyarir": [
+    {
+     "kod": "aralik-mahsubu",
+     "baslik": "Önce Aralık Mahsubunu Yapın",
+     "neOldu": "Aralık 2025 KDV Mahsup Fişi yapılmamış."
+    },
+    {
+     "kod": "yeniden-baslatma",
+     "baslik": "Program Yeniden Başlatılacak",
+     "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+    }
+   ],
+   "hata": ""
+  }
+ ]
+}

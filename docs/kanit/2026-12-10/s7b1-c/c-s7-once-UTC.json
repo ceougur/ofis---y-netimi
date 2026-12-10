@@ -1,0 +1,49 @@
+{
+ "etiket": "s7-once-UTC",
+ "tz": "UTC",
+ "lock": "2026-05-23",
+ "at": "2026-12-10T14:18:41.979Z",
+ "coverage": "2026-05-23",
+ "cariMizaniBaslik": [
+  "Cari No",
+  "Cari",
+  "Tür",
+  "Devir",
+  "Borç",
+  "Alacak",
+  "Bakiye",
+  "Durum"
+ ],
+ "hesapMizaniBaslik": [
+  "Hesap",
+  "Hesap Adı",
+  "Devir",
+  "Borç",
+  "Alacak",
+  "Bakiye",
+  "Yön"
+ ],
+ "hesap120": [
+  "120",
+  "Alıcılar (Müşteri Carileri)",
+  "100,00 TL",
+  "7.930,00 TL",
+  "5.050,00 TL",
+  "2.980,00 TL",
+  "Borç"
+ ],
+ "cariMizaniToplam": 7,
+ "cariSayisi": 7,
+ "cariToplamKilit": 5830,
+ "anaDefterCariToplamKilit": 5830,
+ "farkliSayisi": 0,
+ "farkli": [],
+ "integrityLog": [],
+ "run": [],
+ "aFree": {
+  "id": "aentry-3268bcea-497e-43fe-861a-7ee50691d263",
+  "date": "2025-12-31",
+  "amount": 100,
+  "kind": "in"
+ }
+}
