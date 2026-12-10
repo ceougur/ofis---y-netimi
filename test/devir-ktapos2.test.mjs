@@ -199,6 +199,23 @@ for (const [kaynak, kurulum] of Object.entries(KAYNAKLAR)) describe(`KTA-POS2 �
     assert.equal(onIzleme.state, "done", JSON.stringify(onIzleme.result?.durdurma || onIzleme.error || ""));
   });
 
+  // Devir Raporu'nun "Bekleyen POS" bölümü yeni türleri de sayar (kaynağa bakmaz). DERS 59: kısmilerin BÜTÜNÜNÜ yazan kod Ziraat brütünü 1.400 yerine 2.700, komisyonu bütün taksitlerden
+  // alan kod 59,50 yerine 90 + 21 + 7,50 yazar; ödeme kuruluşunda komisyon 0.
+  it("Devir Raporu: 'Bekleyen POS' — Ziraat 1.400 (kayıt 900 + Toner 200 + 300; komisyon 45 + 7 + 7,50), Kuruluş 820 (kayıt 500 + Kağıt 320), alt TOPLAM", () => {
+    const section = onIzleme.result.rapor.rows.filter(row => row[0] === "Bekleyen POS").map(row => row.slice(1).join(" | "));
+    assert.deepEqual(section, [
+      "Kuruluş POS | Brüt — Bankaya Geçmemiş, Yeni Yıla Taşınan Tahsilat (2 Tahsilat · Valör 04.01.2027) | 820,00 TL | 820,00 TL | 0,00 TL",
+      "Kuruluş POS | Komisyon — Kesim Gününe Kadar Yazılan (Yeni Yılda Ters Satırla Açılır) | 0,00 TL | 0,00 TL | 0,00 TL",
+      "Kuruluş POS | Net — Bankaya Geçecek | 820,00 TL | 820,00 TL | 0,00 TL",
+      "Ziraat POS | Brüt — Bankaya Geçmemiş, Yeni Yıla Taşınan Tahsilat (3 Tahsilat · Valör 04.01.2027–15.03.2027) | 1.400,00 TL | 1.400,00 TL | 0,00 TL",
+      "Ziraat POS | Komisyon — Kesim Gününe Kadar Yazılan (Yeni Yılda Ters Satırla Açılır) | 59,50 TL | 59,50 TL | 0,00 TL",
+      "Ziraat POS | Net — Bankaya Geçecek | 1.340,50 TL | 1.340,50 TL | 0,00 TL",
+      "TOPLAM | Bekleyen POS Brüt | 2.220,00 TL | 2.220,00 TL | 0,00 TL",
+      "TOPLAM | Bekleyen POS Komisyon | 59,50 TL | 59,50 TL | 0,00 TL",
+      "TOPLAM | Bekleyen POS Net | 2.160,50 TL | 2.160,50 TL | 0,00 TL",
+    ]);
+  });
+
   for (const option of OPTIONS) {
     it(`${option}: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)`, async () => {
       const side = devirli[option];
