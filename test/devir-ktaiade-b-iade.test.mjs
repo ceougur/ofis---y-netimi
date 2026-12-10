@@ -184,8 +184,9 @@ describe("KTA-IADE (b) — S-DKD2-3 = A: devirden sonra geçen yılın faturası
       assert.deepEqual(v.asil.slice(0, 2), [ids.inv1No, "2026-12-10"], `${ad}: iade kartında asıl fatura`);
     }
     assert.equal(r.devirli.asil[2], YIL);
-    const refs = sides.devirli.store.all("SELECT src_id AS src, field, year, doc_no AS no, archive_id AS id FROM archive_refs WHERE src_table = 'invoices' AND src_id IN (?, ?, ?) ORDER BY doc_no, src_id", ids.rX_devirli, ids.rY_devirli, ids.rZ_devirli);
+    const refs = sides.devirli.store.all("SELECT src_id AS src, field, year, doc_no AS no, archive_id AS id, devir_run AS run FROM archive_refs WHERE src_table = 'invoices' AND src_id IN (?, ?, ?) ORDER BY doc_no, src_id", ids.rX_devirli, ids.rY_devirli, ids.rZ_devirli);
     assert.deepEqual(refs.map(row => [row.id, row.field, row.year]).sort(), [[ids.inv1, "original_id", YIL], [ids.invY, "original_id", YIL], [ids.invZ, "original_id", YIL]].sort(), "arşiv başvurusu (yıl, belge no, eski hedef)");
+    assert.deepEqual(refs.map(row => row.run), ["", "", ""], "başvuru kullanıcının iadesine ait (devir_run '' — Devri Yenile silmez)");
     const cols = Object.fromEntries(sides.devirli.store.all("SELECT id, original_id AS o FROM invoices WHERE id IN (?, ?, ?)", ids.rX_devirli, ids.rY_devirli, ids.rZ_devirli).map(row => [row.id, row.o]));
     assert.equal(cols[ids.rX_devirli], `devir-${YIL}-kalem-inv:${ids.inv1}`, "açık faturada bağ devir kalemine");
     assert.equal(cols[ids.rY_devirli], "", "taksitli faturada (kalemsiz — kart taşır) bağ '' + başvuru");

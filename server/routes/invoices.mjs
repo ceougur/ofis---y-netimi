@@ -732,14 +732,15 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const kalem = `devir-${original.archived.year}-kalem-inv:${original.id}`;
     return store.get("SELECT 1 AS found FROM account_entries WHERE id = ?", kalem) ? kalem : "";
   }
-  // Arşiv başvurusu (archive_refs; apply.mjs 9b biçimi — kimlik `<devir çalışması>:invoices:<iade>:original_id`). Aynı işlemin içinde, belge yazıldıktan sonra.
+  // Arşiv başvurusu (archive_refs; apply.mjs 9b ile aynı sütunlar). Aynı işlemin içinde, belge yazıldıktan sonra. Satır KULLANICININ iadesine aittir, devrin değil: devir_run = ''
+  // (kimlik `kullanici:invoices:<iade>:original_id`). Devri Yenile önceki devrin satırlarını (devir_run = önceki çalışma) siler ve yeni planı yalnız ≤K veriden kurar; devrin biçimiyle
+  // yazılsaydı Yenile'den sonra iadenin asıl fatura künyesi (kart, e-Belge BillingReference) kaybolurdu. Devri Geri Al dosyayı devir öncesine döndürür (iade de gider).
   function writeArchiveRef(returnId, original, stamp) {
     if (!original?.archived || !archiveRefsReady()) return;
-    const run = original.archived.runId || String(store.get("SELECT devir_run AS run FROM account_entries WHERE devir_run <> '' AND id LIKE ? LIMIT 1", `devir-${original.archived.year}-%`)?.run || "");
     store.run("DELETE FROM archive_refs WHERE src_table = 'invoices' AND src_id = ? AND field = 'original_id'", returnId);
     store.run(
-      "INSERT OR REPLACE INTO archive_refs (id, devir_run, src_table, src_id, field, year, doc_no, doc_date, archive_id, created_at) VALUES (?, ?, 'invoices', ?, 'original_id', ?, ?, ?, ?, ?)",
-      `${run}:invoices:${returnId}:original_id`, run, returnId, String(original.archived.year), String(original.number || ""), String(original.issueDate || ""), original.id, stamp,
+      "INSERT OR REPLACE INTO archive_refs (id, devir_run, src_table, src_id, field, year, doc_no, doc_date, archive_id, created_at) VALUES (?, '', 'invoices', ?, 'original_id', ?, ?, ?, ?, ?)",
+      `kullanici:invoices:${returnId}:original_id`, returnId, String(original.archived.year), String(original.number || ""), String(original.issueDate || ""), original.id, stamp,
     );
   }
 
