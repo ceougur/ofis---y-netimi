@@ -5677,8 +5677,9 @@ S("s178d-b17-kf-adim-dizisi-yurur", ["S-DKK4A-1", "S-KS35-4", "İ16-9"], _S178 +
 }}, aciklama="Bakım 17 İ17-10 / İ17-12: adım dizisi yürününce devir geçer; fiş bir kez sayılır.")
 
 # ------------------------------------------------------------------------------------------------ S179 — İ17-13 (2.4 (iii)): devredilmiş dönemdeki POS tahsilatının yeni yılda iadesi — defter (iki dal)
-_S179 = [o("satis_faturasi", "2026-12-30", id="F1", cari="C1", M=80000, K=0),
-         o("satis_faturasi", "2026-12-15", id="F0", cari="C1", M=10000, K=0, vade="2027-01-25"),
+# SENARYO DÜZELTMESİ (öz test, SenaryoHijyeni VUK sıra-tarih): F0 (15.12) F1'den (30.12) önce girilir — sayılar değişmez.
+_S179 = [o("satis_faturasi", "2026-12-15", id="F0", cari="C1", M=10000, K=0, vade="2027-01-25"),
+         o("satis_faturasi", "2026-12-30", id="F1", cari="C1", M=80000, K=0),
          o("tahsilat", "2026-12-30", id="P1", cari="C1", yol="pos", pos="POS1", tutar=80000, komisyon=2000, valor="2027-01-05", fatura="F1")]
 _R179 = [MZ("mz0", "2027-01-01", "2027-01-04"), MZ("mz5", "2027-01-01", "2027-01-05"),
          o("pos_iade", "2027-01-08", cari="C1", tahsilat="P1", tutar=20000), MZ("mz", "2027-01-01", "2027-01-31")]

@@ -81,20 +81,20 @@
  "olaylar": [
   {
    "K": 0,
-   "M": 80000,
-   "cari": "C1",
-   "id": "F1",
-   "tarih": "2026-12-30",
-   "tur": "satis_faturasi"
-  },
-  {
-   "K": 0,
    "M": 10000,
    "cari": "C1",
    "id": "F0",
    "tarih": "2026-12-15",
    "tur": "satis_faturasi",
    "vade": "2027-01-25"
+  },
+  {
+   "K": 0,
+   "M": 80000,
+   "cari": "C1",
+   "id": "F1",
+   "tarih": "2026-12-30",
+   "tur": "satis_faturasi"
   },
   {
    "cari": "C1",
