@@ -1,0 +1,22 @@
+BAŞLADI 18:28:14 commit 4075481ae yük 2.91 3.02 2.66
+== s188-b18-mahsuptan-sonra-degisen-ay UTC 18:28:14 yük 2.91
+çıkış 1 — son satırlar:
+# skipped 0
+# todo 0
+Çıktı: /root/destek-ortam/ana-yk/sur8-yk-cikti/s188-b18-mahsuptan-sonra-degisen-ay-UTC
+== s188-b18-mahsuptan-sonra-degisen-ay Europe/Istanbul 18:28:16 yük 2.91
+çıkış 1 — son satırlar:
+# skipped 0
+# todo 0
+Çıktı: /root/destek-ortam/ana-yk/sur8-yk-cikti/s188-b18-mahsuptan-sonra-degisen-ay-Europe-Istanbul
+== s174a-b17-kilitsiz-iade-devirli UTC 18:28:18 yük 2.91
+çıkış 1 — son satırlar:
+# skipped 0
+# todo 0
+Çıktı: /root/destek-ortam/ana-yk/sur8-yk-cikti/s174a-b17-kilitsiz-iade-devirli-UTC
+== s174a-b17-kilitsiz-iade-devirli Europe/Istanbul 18:28:20 yük 2.91
+çıkış 1 — son satırlar:
+# skipped 0
+# todo 0
+Çıktı: /root/destek-ortam/ana-yk/sur8-yk-cikti/s174a-b17-kilitsiz-iade-devirli-Europe-Istanbul
+BİTTİ 18:28:22
