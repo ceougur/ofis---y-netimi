@@ -17,11 +17,11 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { after, describe, test } from "node:test";
 import { EDM_SMM_URLS, EDM_URLS, createEdmSmmClient, resetEdmCaches } from "../server/lib/einvoice/edm.mjs";
 import { startMockEdm } from "./einvoice-mock.mjs";
-import { TEST_URLS, ardisikNumara, bekciFetch, edmOkuyucu, izinliAdres, izleyiciFetch, maskeci, soapIslemi, unvanDenetimi, uretimBayraklari } from "../tools/edm-gercek.mjs";
+import { TEST_URLS, ardisikNumara, askiKapisi, bekciFetch, edmOkuyucu, izinliAdres, izleyiciFetch, maskeci, smmNumarasi, soapIslemi, unvanDenetimi, uretimBayraklari } from "../tools/edm-gercek.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TOOL = path.join(ROOT, "tools", "edm-gercek.mjs");
@@ -36,9 +36,10 @@ after(() => {
   for (const dir of dirs) rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 });
 // Betik ayrı süreçte (gerçek kullanım gibi); ders 30: lisans servisi yerel ölü adres (betik kendisi de verir).
-const runTool = (args, env) => {
-  const clean = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("EDM_TEST_")));
-  return spawnSync(process.execPath, ["--disable-warning=ExperimentalWarning", TOOL, ...args], { cwd: ROOT, env: { ...clean, HUKUK_LICENSE_URL: "http://127.0.0.1:9", ...env }, encoding: "utf8", timeout: 240_000 });
+// nodeArgs: betikten önce yüklenecek düğüm seçenekleri (ör. yavaş EDM yolu ön yüklemesi --import).
+const runTool = (args, env, nodeArgs = []) => {
+  const clean = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("EDM_TEST_") && !key.startsWith("EDM_YAVAS_")));
+  return spawnSync(process.execPath, ["--disable-warning=ExperimentalWarning", ...nodeArgs, TOOL, ...args], { cwd: ROOT, env: { ...clean, HUKUK_LICENSE_URL: "http://127.0.0.1:9", ...env }, encoding: "utf8", timeout: 240_000 });
 };
 const files = dir => readdirSync(dir).flatMap(name => (statSync(path.join(dir, name)).isDirectory() ? files(path.join(dir, name)).map(item => path.join(name, item)) : [name]));
 const json = (dir, name) => JSON.parse(readFileSync(path.join(dir, name), "utf8"));
@@ -247,6 +248,39 @@ describe("--eszamanli: yardımcılar", () => {
     assert.equal(soapIslemi("POST", "<Envelope><Body><LoginRequest>"), "Login");
     assert.equal(soapIslemi("GET", ""), "WSDL");
   });
+  test("askı kapısı (CIK 2.5.2): k. SendSMM EDM'ye ulaşır, yanıtı öbür istekler bitene kadar tutulur; tutulanı BEKLEYEN istek de bırakılmadan yanıt alamaz (üst sınır)", async () => {
+    const smmBody = no => `<s:Envelope><s:Body><SendSMMRequest><REQUEST_HEADER/><SMM TRXID="0"><ID>${no}</ID><UUID>u</UUID></SMM></SendSMMRequest></s:Body></s:Envelope>`;
+    assert.equal(smmNumarasi(smmBody("TES2026000000007")), "TES2026000000007");
+    assert.equal(smmNumarasi("<LoginRequest/>"), "");
+    const reached = [];
+    const inner = async (url, init) => {
+      reached.push(smmNumarasi(init.body));
+      return { ok: true, no: smmNumarasi(init.body) };
+    };
+    // 1) Bağımsız istekler: 2. gönderim tutulur, öbürleri yanıt alınca bırakılır.
+    const kapi = askiKapisi(inner, { k: 2, ustSinirMs: 5_000 });
+    kapi.ac();
+    const send = no => kapi.fetch("http://127.0.0.1:1/EFaturaEDM21ea/ESmmEDM.svc", { method: "POST", body: smmBody(no) });
+    const calls = ["N1", "N2", "N3"].map((no, i) => kapi.izle(`A0${i + 1}`, send(no)));
+    await Promise.all(calls);
+    kapi.kapat();
+    assert.deepEqual(reached, ["N1", "N2", "N3"], "tutulan gönderim de EDM'ye ulaştı");
+    assert.equal(kapi.no, "N2");
+    assert.equal(kapi.nedeni, "öbür istekler yanıt aldı");
+    assert.deepEqual([...kapi.once].sort(), ["A01", "A03"], "tutulan yanıt bırakılmadan yanıt alanlar");
+    // 2) Gönderimleri sıraya sokan program (3. gönderim 2.'nin yanıtını bekler): tutulan yanıt ancak üst sınırda bırakılır, A03 de askıda sayılır.
+    const sirali = askiKapisi(inner, { k: 2, ustSinirMs: 50 });
+    sirali.ac();
+    const sendS = no => sirali.fetch("http://127.0.0.1:1/EFaturaEDM21ea/ESmmEDM.svc", { method: "POST", body: smmBody(no) });
+    const first = sirali.izle("A01", sendS("S1"));
+    const second = sendS("S2");
+    const third = sirali.izle("A03", second.then(() => sendS("S3")));
+    sirali.izle("A02", second);
+    await Promise.all([first, second, third]);
+    sirali.kapat();
+    assert.equal(sirali.nedeni, "üst sınır");
+    assert.deepEqual([...sirali.once].sort(), ["A01"], "sıraya sokan programda A03 tutulan yanıt bırakılmadan yanıt alamadı");
+  });
   test("izleyici en çok eşzamanlı isteği ve işlem sayısını yazar, hatayı aynen yükseltir", async () => {
     const kayit = {};
     let release;
@@ -347,7 +381,9 @@ describe("--eszamanli: kuru koşu (sahte EDM)", () => {
       ["kayip", [], [/ye-edm-okuyucu: A\d\d TES\d{13}: EDM'de 0 kayıt/, /numaralı ama EDM'de olmayan belge: 1 — A\d\d TES\d{13} programda sent/]],
       ["cift", [], [/ye-edm-okuyucu: A\d\d (TES\d{13}): EDM'de 1 kayıt, EDM'deki numara (?!\1)TES\d{13}/, /sahte EDM'nin defterinde numaralar tekil \(29\/30\)/]],
       ["durum", [], [/yc-durum: A\d\d TES\d{13}: EDM son durum error \(PACKAGE - FAIL\)/]],
-      ["aski", ["--zaman-asimi", "3000"], [/ya-eszamanli-kayit: A\d\d \(\w+, (VKN|TCKN)\) ASKIDA: 3 sn içinde yanıt yok/]],
+      // CIK 2.5.2 (CI #1166): askı mutlak 3 sn ile değil, tutulan yanıtla ölçülür (tools/edm-gercek.mjs askiKapisi) — yavaş makinede öbür istekler
+      // 3 sn'yi aşsa da tutulan yanıt bırakılmadan yanıt aldılarsa askıda sayılmaz; tutulanı bekleyen program kırmızıdır.
+      ["aski", [], [/ya-eszamanli-kayit: A\d\d \(\w+, (VKN|TCKN)\) ASKIDA: EDM'nin tuttuğu yanıt bırakılana kadar yanıt yok/]],
     ];
     for (const [fault, extra, reasons] of cases) {
       const out = tempDir();
@@ -355,8 +391,33 @@ describe("--eszamanli: kuru koşu (sahte EDM)", () => {
       const failed = failedChecks(out);
       assert.equal(run.status, 1, `${fault}: çıkış ${run.status}\n${failed.join("\n")}\n${run.stdout.slice(-1500)}`);
       for (const reason of reasons) assert.ok(failed.some(item => reason.test(item)), `${fault}: beklenen neden ${reason} iletide yok:\n${failed.join("\n")}`);
-      if (fault === "aski") assert.equal(failed.length, 1, `askıda yalnız o istek kalır; belge yine izlenir ve öbür değişmezler geçer:\n${failed.join("\n")}`);
+      if (fault === "aski") {
+        assert.equal(failed.length, 1, `askıda yalnız o istek kalır; belge yine izlenir ve öbür değişmezler geçer:\n${failed.join("\n")}`);
+        const ya = json(out, "ya-eszamanli-kayit.json");
+        const aski = ya.kayit.aski;
+        const held = ya.kayit.istekler.filter(item => item.askida);
+        assert.deepEqual(held.map(item => item.numaraYanit), [aski.no], `askıdaki istek EDM'nin yanıtını tuttuğu belgenin isteği (${JSON.stringify(aski)})`);
+        assert.equal(aski.birakmaNedeni, "öbür istekler yanıt aldı", "tutulan yanıt üst sınırda değil, öbür istekler bitince bırakıldı");
+        assert.equal(aski.birakmadanOnceYanit.length, 30, "29 istek + yetkisiz istek tutulan yanıt bırakılmadan yanıt aldı");
+      }
     }
+  });
+
+  // CIK 2.5.2 (CI #1166 Windows Node 22: askıda 1 yerine 19 istek; zaman çizelgesi deseni: ilk gönderim çabuk, öbür gönderimler ~3 sn+). Yavaş EDM yolu
+  // ZORLA kurulur (test/fixtures/edm-yavas-yol.mjs: 2.–20. SendSMM 3,2 sn bekler); ön koşul düzenekten okunur (≥ 10 Kaydet ve Gönder 3 sn'yi aştı —
+  // eski düzenekte bunların hepsi "3 sn içinde yanıt yok" diye askıya düşerdi). Yeşil yalnız ön koşul oluştuysa sayılır (ders 20).
+  test("yavaş makine / yavaş EDM yolu: öbür gönderimler 3 sn'yi aşsa da askıda yalnız tutulan istek kalır (askı tutulan yanıtla ölçülür, mutlak süreyle değil)", () => {
+    const out = tempDir();
+    const preload = pathToFileURL(path.join(ROOT, "test", "fixtures", "edm-yavas-yol.mjs")).href;
+    const run = runTool(["--kuru", "--eszamanli", "--ariza", "aski", "--cikti", out], { ...MOCK, EDM_YAVAS_MS: "3200", EDM_YAVAS_ILK: "1", EDM_YAVAS_SON: "20" }, [`--import=${preload}`]);
+    const failed = failedChecks(out);
+    const ya = json(out, "ya-eszamanli-kayit.json");
+    const slow = ya.kayit.istekler.filter(item => item.asama === "A" && !item.askida && item.sureMs > 3000);
+    assert.ok(slow.length >= 10, `ön koşul: 3 sn'yi aşan (askıda olmayan) Kaydet ve Gönder ${slow.length} ≥ 10 — ${ya.kayit.istekler.map(item => `${item.kod}:${item.sureMs}`).join(" ")}`);
+    assert.equal(run.status, 1, `çıkış ${run.status}\n${failed.join("\n")}`);
+    assert.equal(failed.length, 1, `askıda yalnız tutulan istek:\n${failed.join("\n")}`);
+    assert.match(failed[0], /ya-eszamanli-kayit: A\d\d \(\w+, (VKN|TCKN)\) ASKIDA: EDM'nin tuttuğu yanıt bırakılana kadar yanıt yok/);
+    assert.equal(ya.kayit.aski.birakmaNedeni, "öbür istekler yanıt aldı");
   });
 
   test("hata enjeksiyonu / zorla / kısa zaman aşımı gerçek kipte ya da --eszamanli'siz reddedilir; hiçbir istek yapılmaz, çıktı klasörü açılmaz (çıkış 4)", () => {

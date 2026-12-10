@@ -96,8 +96,6 @@ export function smmReply(state, { body, action, credentials }) {
       state.statuses.set(smm.uuid, state.statusAfterSend?.[k] ? [state.statusAfterSend[k]] : ["PACKAGE - PROCESSING", "SEND - SUCCEED"]);
     }
     const answered = state.renumber ? state.renumber(smm.id) : smm.id;
-    // Askı tanısı (CIK 2.5.2): tutulan gönderimin numarası ve geliş anı (zaman çizelgesi için; davranış değişmez).
-    if (state.holdSend?.k === k) Object.assign(state.holdSend, { no: smm.id, at: Date.now() });
     return { status: 200, cut, hold: state.holdSend?.k === k ? state.holdSend.ms : 0, xml: envelope(op, `${RETURN}<SMM TRXID="8563409" xmlns=""><ID>${answered}</ID><UUID>${smm.uuid}</UUID>${head()}</SMM>`) };
   }
   if (op === "GetSMMStatus") {
