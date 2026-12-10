@@ -14,7 +14,7 @@
 import assert from "node:assert/strict";
 import { rmSync } from "node:fs";
 import { after, before, describe, it } from "node:test";
-import { boot, must, rawRun } from "./banka-210-ortak.mjs";
+import { boot, must, pdfText, rawRun, xlsxSheets } from "./banka-210-ortak.mjs";
 import { devirliKur } from "./fixtures/devir-d4a-yeni-yil.mjs";
 import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
 
@@ -118,9 +118,11 @@ describe("KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl
   const devirli = {};
   const roots = [];
   const okunan = {};
+  let onIzleme;
   before(async () => {
     devirsiz = await boot({ now: NOW, env: ENV });
     ids = await kur(devirsiz);
+    onIzleme = await previewOf(devirsiz.api, {});
     for (const option of OPTIONS) {
       devirli[option] = await devirliKur({ server: devirsiz.server, api: devirsiz.api }, { K, option, now: NOW });
       roots.push(devirli[option].root);
@@ -145,6 +147,45 @@ describe("KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl
     const pending = devirsiz.store.all("SELECT s.pos_id AS pos, s.gross_minor AS gross, (SELECT COUNT(*) FROM pos_items i WHERE i.sale_id = s.id AND i.status = 'settled' AND i.settled_on <= ?1) AS gecmis FROM pos_sales s WHERE s.date <= ?1 AND EXISTS (SELECT 1 FROM pos_items i WHERE i.sale_id = s.id AND (i.status = 'pending' OR i.settled_on > ?1)) ORDER BY s.date, s.gross_minor", K);
     assert.deepEqual(pending.map(row => [row.pos === ids.bank.id ? "banka" : "kurulus", row.gross, row.gecmis]), [["kurulus", 90000, 2], ["banka", 120000, 2], ["kurulus", 50000, 0], ["banka", 60000, 0]]);
     assert.equal(devirsiz.store.get("SELECT COUNT(*) AS n FROM account_entries WHERE source = 'invoice' AND method = 'card'").n, 2);
+  });
+
+  // KTA-POS (6): Devir Raporu'nun "Bekleyen POS" bölümü — POS başına brüt / K'ye kadar yazılan komisyon / net + valör aralığı, alt TOPLAM; ekran = PDF = Excel.
+  // DERS 59: kısmi kaydın BÜTÜNÜ (1.200 / 900) yazan, ≤K bankaya geçmiş taksitlerin komisyonunu da sayan ya da valörü bütün taksitlerden (ilk valör 15.11 / 15.12) alan kod farklı sayı verir;
+  // ödeme kuruluşunda komisyon 0 (aylık faturalanır) — banka POS'unun kuralını ona da uygulayan kod 0 dışı yazar.
+  it("Devir Raporu: 'Bekleyen POS' bölümü (yeni yıla taşınan) — POS başına brüt / komisyon / net, valör, alt TOPLAM; ekran = PDF = Excel", async () => {
+    assert.equal(onIzleme.state, "done");
+    const rapor = onIzleme.result.rapor;
+    const section = rapor.rows.filter(row => row[0] === "Bekleyen POS").map(row => row.slice(1));
+    const valorOf = posId => devirsiz.store.get("SELECT MIN(i.value_date) AS ilk, MAX(i.value_date) AS son FROM pos_items i JOIN pos_sales s ON s.id = i.sale_id WHERE s.pos_id = ? AND s.date <= ?2 AND i.status <> 'void' AND NOT (i.status = 'settled' AND i.settled_on <> '' AND i.settled_on <= ?2)", posId, K);
+    const gun = iso => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}`;
+    const vb = valorOf(ids.bank.id);
+    const vk = valorOf(ids.inst.id);
+    assert.ok(vb.ilk > K && vk.ilk > K, `taşınan taksitlerin valörü K'den sonra (${JSON.stringify([vb, vk])})`);
+    const aralik = v => (v.ilk === v.son ? gun(v.ilk) : `${gun(v.ilk)}–${gun(v.son)}`);
+    assert.deepEqual(section, [
+      ["Kuruluş POS", `Brüt — Bankaya Geçmemiş, Yeni Yıla Taşınan Tahsilat (2 Tahsilat · Valör ${aralik(vk)})`, "800,00 TL", "800,00 TL", "0,00 TL"],
+      ["Kuruluş POS", "Komisyon — Kesim Gününe Kadar Yazılan (Yeni Yılda Ters Satırla Açılır)", "0,00 TL", "0,00 TL", "0,00 TL"],
+      ["Kuruluş POS", "Net — Bankaya Geçecek", "800,00 TL", "800,00 TL", "0,00 TL"],
+      ["Ziraat POS", `Brüt — Bankaya Geçmemiş, Yeni Yıla Taşınan Tahsilat (2 Tahsilat · Valör ${aralik(vb)})`, "1.000,00 TL", "1.000,00 TL", "0,00 TL"],
+      ["Ziraat POS", "Komisyon — Kesim Gününe Kadar Yazılan (Yeni Yılda Ters Satırla Açılır)", "29,00 TL", "29,00 TL", "0,00 TL"],
+      ["Ziraat POS", "Net — Bankaya Geçecek", "971,00 TL", "971,00 TL", "0,00 TL"],
+      ["TOPLAM", "Bekleyen POS Brüt", "1.800,00 TL", "1.800,00 TL", "0,00 TL"],
+      ["TOPLAM", "Bekleyen POS Komisyon", "29,00 TL", "29,00 TL", "0,00 TL"],
+      ["TOPLAM", "Bekleyen POS Net", "1.771,00 TL", "1.771,00 TL", "0,00 TL"],
+    ]);
+    assert.ok(rapor.sections.some(item => item.kod === "bekleyen-pos" && item.satirSayisi === 9));
+    const xlsx = await devirsiz.api.raw("GET", `/api/admin/devir/preview/${onIzleme.id}/report.xlsx`);
+    assert.equal(xlsx.status, 200);
+    const sheet = xlsxSheets(xlsx.buffer)["Devir Raporu"];
+    const header = sheet.findIndex(row => row[0] === "Bölüm");
+    const body = sheet.slice(header + 1).filter(row => row.length && row[0] === "Bekleyen POS");
+    assert.deepEqual(body.map(row => [String(row[1]), String(row[2])]), section.map(row => [row[0], row[1]]), "Excel kod / ad");
+    const tl = n => Math.round(Number(n) * 100);
+    assert.deepEqual(body.map(row => [tl(row[3]), tl(row[4]), tl(row[5])]), [[80000, 80000, 0], [0, 0, 0], [80000, 80000, 0], [100000, 100000, 0], [2900, 2900, 0], [97100, 97100, 0], [180000, 180000, 0], [2900, 2900, 0], [177100, 177100, 0]], "Excel tutarlar");
+    const pdf = await devirsiz.api.raw("GET", `/api/admin/devir/preview/${onIzleme.id}/report.pdf`);
+    assert.equal(pdf.status, 200);
+    const flat = pdfText(pdf.buffer).replace(/\s+/g, "");
+    for (const cell of ["Bekleyen POS", ...section.flatMap(row => [row[0], row[1], row[2]])]) assert.ok(flat.includes(cell.replace(/\s+/g, "")), `PDF'te yok: ${cell}`);
   });
 
   for (const option of OPTIONS) {

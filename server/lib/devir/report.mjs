@@ -190,6 +190,36 @@ export function devirReport(plan, preflight = null, { companyLabel = "", measure
   for (const item of plan.newYear.vergi) moduleRow(item.hesap, `${accountName(item.hesap)}${item.donem ? ` — ${monthText(item.donem)}` : ""}`, item.minor);
   for (const item of plan.newYear.supheli) moduleRow("Şüpheli Alacak", `${partyLabel(item.cari)} — Karşılık ${tl(item.karsilikMinor)}`, item.kalanMinor);
   for (const item of plan.newYear.digerAltDefter || []) moduleRow(`${item.hesap}${item.alt ? ` · ${item.alt}` : ""}`, item.neden === "kayit-tahsilati" ? "Kayıt Tahsilatları (Carisiz)" : `${accountName(item.hesap)} (Carisiz)`, item.minor);
+  // 3a. KTA-POS (S-KTAX-1 = A): "Bekleyen POS" bölümü — K'de bankaya geçmemiş, yeni yıla taşınan POS tahsilatları — POS başına brüt, K'ye kadar yazılan komisyon (yeni yılda ters satırla açılır; ödeme
+  // kuruluşunda 0) ve bankaya geçecek net; valör aralığı adda. Alt TOPLAM üç satır. Ekran = PDF = Excel aynı satırlar. Taşınan kayıt yoksa bölüm YOK (öbür raporlar aynen).
+  const posSales = plan.newYear.pos?.satislar || [];
+  if (posSales.length) {
+    open("bekleyen-pos", "Bekleyen POS");
+    const posName = new Map((plan.newYear.banka || []).filter(item => item.posTerminali).map(item => [item.posTerminali, item.ad]));
+    const byPos = new Map();
+    for (const sale of posSales) {
+      const acc = byPos.get(sale.pos) || { ad: posName.get(sale.pos) || "POS", adet: 0, brut: 0, komisyon: 0, ilk: "", son: "" };
+      acc.adet += 1;
+      acc.brut += sale.brutMinor || 0;
+      acc.komisyon += sale.komisyonMinor || 0;
+      if (sale.valorIlk && (!acc.ilk || sale.valorIlk < acc.ilk)) acc.ilk = sale.valorIlk;
+      if (sale.valorSon && sale.valorSon > acc.son) acc.son = sale.valorSon;
+      byPos.set(sale.pos, acc);
+    }
+    let brut = 0;
+    let komisyon = 0;
+    for (const acc of [...byPos.values()].sort((a, b) => a.ad.localeCompare(b.ad, "tr"))) {
+      const valor = acc.ilk ? `Valör ${dayText(acc.ilk)}${acc.son && acc.son !== acc.ilk ? `–${dayText(acc.son)}` : ""}` : "";
+      row(acc.ad, `Brüt — Bankaya Geçmemiş, Yeni Yıla Taşınan Tahsilat (${count(acc.adet)} Tahsilat${valor ? ` · ${valor}` : ""})`, acc.brut, acc.brut, 0);
+      row(acc.ad, "Komisyon — Kesim Gününe Kadar Yazılan (Yeni Yılda Ters Satırla Açılır)", acc.komisyon, acc.komisyon, 0);
+      row(acc.ad, "Net — Bankaya Geçecek", acc.brut - acc.komisyon, acc.brut - acc.komisyon, 0);
+      brut += acc.brut;
+      komisyon += acc.komisyon;
+    }
+    total("Bekleyen POS Brüt", brut, brut);
+    total("Bekleyen POS Komisyon", komisyon, komisyon);
+    total("Bekleyen POS Net", brut - komisyon, brut - komisyon);
+  }
   // 4. Hareket sayıları: devir öncesi = arşiv ≤K + yeni yıl >K (kitap §6.6).
   open("hareketler", "Hareketler");
   let le = 0;

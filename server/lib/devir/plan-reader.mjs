@@ -124,7 +124,9 @@ export function posCarryOf(store, K) {
     const sigma = Number(store.get(`SELECT COALESCE(SUM(${POS_CARRY_SIGMA}), 0) AS n FROM pos_items i JOIN pos_sales s ON s.id = i.sale_id WHERE s.id = ? AND ${POS_CARRY_SCOPE} AND ${POS_CARRY_PART}`, sale.id, K).n) || 0;
     const gross = settledK ? Number(store.get(`SELECT COALESCE(SUM(i.gross_minor), 0) AS n FROM pos_items i WHERE i.sale_id = ? AND i.status <> 'void' AND ${POS_CARRY_PART}`, sale.id, K).n) || 0 : Number(sale.gross) || 0;
     if (settledK) signed = (signed < 0 ? -1 : 1) * gross;
-    const item = { id: sale.id, eventId: sale.eventId, posId: sale.posId, kind: sale.kind, date: sale.date, grossMinor: gross, sigmaMinor: sigma, signedMinor: signed, satirlar: rows, ...(settledK ? { kismi: true, kayitBrutMinor: Number(sale.gross) || 0 } : {}) };
+    // KTA-POS (5, 6): kaydın taşınan taksitlerinin ilk / son valörü — Devir Raporu'nun bekleyen POS bölümü ve dürüst ileti (aşağıda) aynı sorgudan.
+    const valors = store.get(`SELECT MIN(i.value_date) AS ilk, MAX(i.value_date) AS son FROM pos_items i WHERE i.sale_id = ? AND i.status <> 'void' AND ${POS_CARRY_PART}`, sale.id, K) || {};
+    const item = { id: sale.id, eventId: sale.eventId, posId: sale.posId, kind: sale.kind, date: sale.date, grossMinor: gross, sigmaMinor: sigma, signedMinor: signed, valorIlk: String(valors.ilk || ""), valorSon: String(valors.son || ""), satirlar: rows, ...(settledK ? { kismi: true, kayitBrutMinor: Number(sale.gross) || 0 } : {}) };
     out.satislar.push(item);
     const pos = (out.posBazinda[sale.posId] ||= { brutMinor: 0, komisyonMinor: 0, netMinor: 0, adet: 0 });
     pos.brutMinor += signed;
@@ -133,7 +135,7 @@ export function posCarryOf(store, K) {
     pos.adet += 1;
     // KTA-POS (5): dürüst ileti — kaydın taşınan taksitlerinin en geç valörü. Valörü K ve öncesindeyse bankaya geçişi işlenince geçiş günü valör olur (lib/bank/pos.mjs settleDateOf;
     // dönem kilidi yoksa) ve kayıt bekleyen kümeden çıkar; valörü K'den sonraysa beklemek kümeyi DEĞİŞTİRMEZ (küme K gününün durumuna göre).
-    const valor = why.length ? String(store.get(`SELECT MAX(i.value_date) AS v FROM pos_items i WHERE i.sale_id = ? AND i.status <> 'void' AND ${POS_CARRY_PART}`, sale.id, K)?.v || "") : "";
+    const valor = item.valorSon;
     for (const neden of new Set(why)) out.desteklenmeyen.push({ posId: sale.posId, satis: sale.id, tarih: sale.date, tutarMinor: Number(sale.gross) || 0, neden, valor });
   }
   return out;
