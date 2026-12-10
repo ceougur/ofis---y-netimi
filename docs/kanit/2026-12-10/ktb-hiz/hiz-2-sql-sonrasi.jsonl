@@ -1,0 +1,86 @@
+{"adim":"kilit","beklemeSn":604}
+{"etiket":"eski","tz":"UTC","adim":"once-loadavg","loadavg":"1.00 1.08 1.26 2/164 29299","saat":"04:11:00"}
+{"etiket":"eski","tz":"UTC","adim":"yuk","loadavg":"1.00 1.07 1.26 1/171 29440"}
+{"etiket":"eski","tz":"UTC","adim":"kdv-mahsup-onizleme-1","ms":3021,"olayDongusuEnCokMs":0,"izinli":true,"sirayla":"yok"}
+{"etiket":"eski","tz":"UTC","adim":"kdv-mahsup-onizleme-2","ms":3191,"olayDongusuEnCokMs":3190,"izinli":true,"sirayla":"yok"}
+{"etiket":"eski","tz":"UTC","adim":"kdv-mahsup-onizleme-3","ms":2977,"olayDongusuEnCokMs":0,"izinli":true,"sirayla":"yok"}
+{"etiket":"eski","tz":"UTC","adim":"nakit-akis-yonetici-1","ms":3932,"olayDongusuEnCokMs":3823,"satir":189}
+{"etiket":"eski","tz":"UTC","adim":"nakit-akis-yonetici-2","ms":3198,"olayDongusuEnCokMs":3089,"satir":189}
+{"etiket":"eski","tz":"UTC","adim":"nakit-akis-yonetici-3","ms":2781,"olayDongusuEnCokMs":2699,"satir":189}
+{"etiket":"eski","tz":"UTC","adim":"nakit-akis-yetkisiz-goz-1","ms":2751,"olayDongusuEnCokMs":2684,"satir":189}
+{"etiket":"eski","tz":"UTC","adim":"nakit-akis-yetkisiz-goz-2","ms":2517,"olayDongusuEnCokMs":2456,"satir":189}
+{"etiket":"eski","tz":"UTC","adim":"nakit-akis-yetkisiz-goz-3","ms":2675,"olayDongusuEnCokMs":2424,"satir":189}
+{"etiket":"eski","tz":"UTC","adim":"devir-onizleme-1","ms":13707,"olayDongusuEnCokMs":141,"durum":"done","durdurur":["taslak-fatura","kdv-mahsup-yapilmamis"]}
+{"etiket":"eski","tz":"UTC","adim":"devir-onizleme-2","ms":14134,"olayDongusuEnCokMs":146,"durum":"done","durdurur":["taslak-fatura","kdv-mahsup-yapilmamis"]}
+{"etiket":"eski","tz":"UTC","adim":"kilit-31.12.2025","ms":5745,"olayDongusuEnCokMs":13}
+{"etiket":"eski","tz":"UTC","adim":"mutabakat-api-1","ms":17792,"olayDongusuEnCokMs":17801,"ok":true,"basarisiz":[],"denetim":90}
+{"etiket":"eski","tz":"UTC","adim":"mutabakat-api-2","ms":7825,"olayDongusuEnCokMs":0,"ok":true,"basarisiz":[],"denetim":90}
+{"etiket":"eski","tz":"UTC","adim":"mutabakat-api-3","ms":7174,"olayDongusuEnCokMs":0,"ok":true,"basarisiz":[],"denetim":90}
+{"etiket":"eski","tz":"UTC","adim":"mutabakat-run-1","ms":7006,"olayDongusuEnCokMs":0,"ok":true,"denetim":90}
+{"etiket":"eski","tz":"UTC","adim":"mutabakat-run-2","ms":7664,"olayDongusuEnCokMs":0,"ok":true,"denetim":90}
+{"etiket":"eski","tz":"UTC","adim":"mutabakat-run-3","ms":7288,"olayDongusuEnCokMs":0,"ok":true,"denetim":90}
+{"etiket":"eski","tz":"UTC","adim":"sirayla-mahsup","ms":75803,"olayDongusuEnCokMs":3590,"yol":"tek-ay-ucu","yapilan":12,"durdu":""}
+{"etiket":"yeni","tz":"UTC","adim":"once-loadavg","loadavg":"1.05 1.08 1.22 1/166 29813","saat":"04:14:27"}
+{"etiket":"yeni","tz":"UTC","adim":"yuk","loadavg":"1.11 1.09 1.23 1/173 29837"}
+{"etiket":"yeni","tz":"UTC","adim":"kdv-mahsup-onizleme-1","ms":2926,"olayDongusuEnCokMs":0,"izinli":true,"sirayla":10}
+{"etiket":"yeni","tz":"UTC","adim":"kdv-mahsup-onizleme-2","ms":3311,"olayDongusuEnCokMs":0,"izinli":true,"sirayla":10}
+{"etiket":"yeni","tz":"UTC","adim":"kdv-mahsup-onizleme-3","ms":3097,"olayDongusuEnCokMs":0,"izinli":true,"sirayla":10}
+{"etiket":"yeni","tz":"UTC","adim":"nakit-akis-yonetici-1","ms":4288,"olayDongusuEnCokMs":7,"satir":189}
+{"etiket":"yeni","tz":"UTC","adim":"nakit-akis-yonetici-2","ms":3240,"olayDongusuEnCokMs":3139,"satir":189}
+{"etiket":"yeni","tz":"UTC","adim":"nakit-akis-yonetici-3","ms":3158,"olayDongusuEnCokMs":3077,"satir":189}
+{"etiket":"yeni","tz":"UTC","adim":"nakit-akis-yetkisiz-goz-1","ms":2785,"olayDongusuEnCokMs":2720,"satir":189}
+{"etiket":"yeni","tz":"UTC","adim":"nakit-akis-yetkisiz-goz-2","ms":2748,"olayDongusuEnCokMs":2676,"satir":189}
+{"etiket":"yeni","tz":"UTC","adim":"nakit-akis-yetkisiz-goz-3","ms":2827,"olayDongusuEnCokMs":2749,"satir":189}
+{"etiket":"yeni","tz":"UTC","adim":"devir-onizleme-1","ms":14184,"olayDongusuEnCokMs":155,"durum":"done","durdurur":["taslak-fatura","kdv-mahsup-yapilmamis"]}
+{"etiket":"yeni","tz":"UTC","adim":"devir-onizleme-2","ms":12946,"olayDongusuEnCokMs":139,"durum":"done","durdurur":["taslak-fatura","kdv-mahsup-yapilmamis"]}
+{"etiket":"yeni","tz":"UTC","adim":"kilit-31.12.2025","ms":5767,"olayDongusuEnCokMs":19}
+{"etiket":"yeni","tz":"UTC","adim":"mutabakat-api-1","ms":16795,"olayDongusuEnCokMs":0,"ok":true,"basarisiz":[],"denetim":90}
+{"etiket":"yeni","tz":"UTC","adim":"mutabakat-api-2","ms":7834,"olayDongusuEnCokMs":7835,"ok":true,"basarisiz":[],"denetim":90}
+{"etiket":"yeni","tz":"UTC","adim":"mutabakat-api-3","ms":7947,"olayDongusuEnCokMs":0,"ok":true,"basarisiz":[],"denetim":90}
+{"etiket":"yeni","tz":"UTC","adim":"mutabakat-run-1","ms":9074,"olayDongusuEnCokMs":0,"ok":true,"denetim":90}
+{"etiket":"yeni","tz":"UTC","adim":"mutabakat-run-2","ms":8091,"olayDongusuEnCokMs":0,"ok":true,"denetim":90}
+{"etiket":"yeni","tz":"UTC","adim":"mutabakat-run-3","ms":8067,"olayDongusuEnCokMs":0,"ok":true,"denetim":90}
+{"etiket":"yeni","tz":"UTC","adim":"sirayla-mahsup","ms":21004,"olayDongusuEnCokMs":4509,"yol":"sequential","planAy":10,"durum":200,"yapilan":10,"durdu":""}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"once-loadavg","loadavg":"1.14 1.14 1.22 1/159 30050","saat":"04:17:02"}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"yuk","loadavg":"1.17 1.15 1.23 1/171 30076"}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"kdv-mahsup-onizleme-1","ms":3072,"olayDongusuEnCokMs":0,"izinli":true,"sirayla":10}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"kdv-mahsup-onizleme-2","ms":3167,"olayDongusuEnCokMs":3167,"izinli":true,"sirayla":10}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"kdv-mahsup-onizleme-3","ms":3040,"olayDongusuEnCokMs":0,"izinli":true,"sirayla":10}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"nakit-akis-yonetici-1","ms":4156,"olayDongusuEnCokMs":4039,"satir":189}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"nakit-akis-yonetici-2","ms":3244,"olayDongusuEnCokMs":3160,"satir":189}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"nakit-akis-yonetici-3","ms":2615,"olayDongusuEnCokMs":2540,"satir":189}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"nakit-akis-yetkisiz-goz-1","ms":2525,"olayDongusuEnCokMs":2458,"satir":189}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"nakit-akis-yetkisiz-goz-2","ms":2558,"olayDongusuEnCokMs":2494,"satir":189}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"nakit-akis-yetkisiz-goz-3","ms":2613,"olayDongusuEnCokMs":2399,"satir":189}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"devir-onizleme-1","ms":14277,"olayDongusuEnCokMs":169,"durum":"done","durdurur":["taslak-fatura","kdv-mahsup-yapilmamis"]}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"devir-onizleme-2","ms":14913,"olayDongusuEnCokMs":168,"durum":"done","durdurur":["taslak-fatura","kdv-mahsup-yapilmamis"]}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"kilit-31.12.2025","ms":6494,"olayDongusuEnCokMs":14}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"mutabakat-api-1","ms":19516,"olayDongusuEnCokMs":19529,"ok":true,"basarisiz":[],"denetim":90}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"mutabakat-api-2","ms":9190,"olayDongusuEnCokMs":0,"ok":true,"basarisiz":[],"denetim":90}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"mutabakat-api-3","ms":9323,"olayDongusuEnCokMs":0,"ok":true,"basarisiz":[],"denetim":90}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"mutabakat-run-1","ms":8840,"olayDongusuEnCokMs":0,"ok":true,"denetim":90}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"mutabakat-run-2","ms":8869,"olayDongusuEnCokMs":0,"ok":true,"denetim":90}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"mutabakat-run-3","ms":9355,"olayDongusuEnCokMs":0,"ok":true,"denetim":90}
+{"etiket":"yeni","tz":"Europe/Istanbul","adim":"sirayla-mahsup","ms":22047,"olayDongusuEnCokMs":5239,"yol":"sequential","planAy":10,"durum":200,"yapilan":10,"durdu":""}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"once-loadavg","loadavg":"1.40 1.25 1.25 1/161 30219","saat":"04:19:48"}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"yuk","loadavg":"1.29 1.23 1.24 1/169 30246"}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"kdv-mahsup-onizleme-1","ms":3247,"olayDongusuEnCokMs":0,"izinli":true,"sirayla":"yok"}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"kdv-mahsup-onizleme-2","ms":3647,"olayDongusuEnCokMs":0,"izinli":true,"sirayla":"yok"}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"kdv-mahsup-onizleme-3","ms":3187,"olayDongusuEnCokMs":0,"izinli":true,"sirayla":"yok"}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"nakit-akis-yonetici-1","ms":3952,"olayDongusuEnCokMs":3865,"satir":189}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"nakit-akis-yonetici-2","ms":3441,"olayDongusuEnCokMs":3326,"satir":189}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"nakit-akis-yonetici-3","ms":3079,"olayDongusuEnCokMs":2984,"satir":189}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"nakit-akis-yetkisiz-goz-1","ms":3105,"olayDongusuEnCokMs":3028,"satir":189}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"nakit-akis-yetkisiz-goz-2","ms":2871,"olayDongusuEnCokMs":2796,"satir":189}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"nakit-akis-yetkisiz-goz-3","ms":3162,"olayDongusuEnCokMs":2911,"satir":189}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"devir-onizleme-1","ms":12439,"olayDongusuEnCokMs":118,"durum":"done","durdurur":["taslak-fatura","kdv-mahsup-yapilmamis"]}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"devir-onizleme-2","ms":14267,"olayDongusuEnCokMs":160,"durum":"done","durdurur":["taslak-fatura","kdv-mahsup-yapilmamis"]}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"kilit-31.12.2025","ms":5503,"olayDongusuEnCokMs":21}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"mutabakat-api-1","ms":16972,"olayDongusuEnCokMs":16970,"ok":true,"basarisiz":[],"denetim":90}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"mutabakat-api-2","ms":7814,"olayDongusuEnCokMs":7814,"ok":true,"basarisiz":[],"denetim":90}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"mutabakat-api-3","ms":7248,"olayDongusuEnCokMs":0,"ok":true,"basarisiz":[],"denetim":90}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"mutabakat-run-1","ms":7252,"olayDongusuEnCokMs":0,"ok":true,"denetim":90}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"mutabakat-run-2","ms":6938,"olayDongusuEnCokMs":0,"ok":true,"denetim":90}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"mutabakat-run-3","ms":7154,"olayDongusuEnCokMs":0,"ok":true,"denetim":90}
+{"etiket":"eski","tz":"Europe/Istanbul","adim":"sirayla-mahsup","ms":73883,"olayDongusuEnCokMs":3316,"yol":"tek-ay-ucu","yapilan":12,"durdu":""}
+{"adim":"BITTI"}

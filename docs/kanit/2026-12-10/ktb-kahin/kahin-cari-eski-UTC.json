@@ -1,0 +1,32 @@
+{
+  "ad": "kahin-cari-eski-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos.mjs",
+  "commit": "a95d08a5f2392cac6d344af534201ccfcbff0a5a",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T04:42:36.825Z",
+  "sure_sn": 659.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 29806,
+    "gecen": 29806,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../root/destek-ortam/ktb/kahin/kanit/2026-12-10/kahin-cari-eski-UTC.log",
+  "klasor": "/dev/shm/ktb-eski",
+  "ham_cikti_sha256": "4007d6fe49446b1e9e39ecad90d15ebae23045dc7049b04eaa04f8c93a8a4cf7",
+  "ham_cikti_bayt": 104902
+}

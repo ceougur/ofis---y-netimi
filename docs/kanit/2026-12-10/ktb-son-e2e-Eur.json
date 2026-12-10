@@ -1,0 +1,32 @@
+{
+  "ad": "ktb-son-e2e-Eur",
+  "komut": "node test/e2e/senaryo-ktb-sirayla-mahsup-252.mjs",
+  "commit": "101f3b405ac3bb6e3a99ff571b20f5592158885d",
+  "dal": "worktree-agent-a0d63a48de412f5ec",
+  "kirli": 1,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T04:34:11.644Z",
+  "sure_sn": 7.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 19,
+    "gecen": 19,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-10/2026-12-10/ktb-son-e2e-Eur.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0d63a48de412f5ec",
+  "ham_cikti_sha256": "534f3cbef6c16800b233f51071c0672a64a042ab398c71509ce4082be0a67965",
+  "ham_cikti_bayt": 3466
+}
