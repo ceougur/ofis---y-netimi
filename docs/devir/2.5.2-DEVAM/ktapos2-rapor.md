@@ -4,7 +4,7 @@ Yazan: KTA-POS2 kod ajanı (taban `t252-ktapos2-taban` a2564b477; yedek dalı `c
 tasarım notu `docs/devir/2.5.2-DEVAM/ktapos2-tasarim.md` (adım 0'da, koddan ÖNCE). Bu rapor adım adım yazılır ve her bölüm hemen commit edilir.
 Bu rapordaki sayılar AJANIN BİLDİRDİĞİDİR — ana oturum yeniden koşmadan kanıt değildir (ders 16).
 
-SÜREN KOŞU: kâhin cari UTC (/root/destek-ortam/ktapos2/kahin/cari-UTC.out) ve komşu parça 0 UTC (/root/destek-ortam/ktapos2/komsu/ktapos2-komsu-UTC-p0.log). Kesilirse yalnız yarım parça yeniden koşulur.
+SÜREN KOŞU: muhasebe sürücüsü TAM, UTC, parça 1 (/root/destek-ortam/ktapos2/kahin/surucu-tam-UTC-{taban,yeni}.log; 30 dk'da kesilir). Sonra komşu parçaları (sıra 03, 02, 00, 01; /root/destek-ortam/ktapos2/komsu/). Kesilirse yalnız yarım parça yeniden koşulur.
 
 ## 1. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞ (önce → sonra)
 
@@ -151,6 +151,16 @@ Yanıt özeti = zaman alanları çıkarılmış yanıtın sha256'sı (ilk 16), h
 Çalışma alanı farkı ayrıştırıldı (ders 6; `durum-dok.mjs`): anahtar anahtar özetlerde 13 anahtarın 12'si aynı — kayıt tahsilatları (`payments`, 3.710 satır) 3b7a433536deba99 iki kodda aynı; ayrışan tek anahtar `events` (son 500 denetim izi). Taslak silmeden (`taslaksiz`) de ayrışıyor; 500 olayın türü / varlığı / kişisi / içeriği iki kodda BİREBİR aynı, en yenisi ölçümün kendi girişi (`auth.login`) — fark o satırın her açılışta yeni üretilen kimliği (iki eski koşusu da birbirinden böyle ayrışır). Program farkı DEĞİL.
 
 Göç süresi: açılış (göç dahil) eski 20.825 ms (sürüm 63, göç yok) / yeni 26.364 ms (63 → 67: üç sütun + iki kısmi dizin) — yük 7,1 / 14,4 iken ölçüldü, GEÇERSİZ. Ana oturum düşük yükte yeniden ölçer (§BİRLEŞİK SINAMADA KOŞULACAK).
+
+## 8b. HIZ (ders 47 / 53 (a); betik `docs/kanit/2026-12-10/ktapos2-hiz/olc-ktapos2.mjs.txt`, `hiz.sh`)
+
+| Ölçüm | Sonuç | Geçerli mi |
+| --- | --- | --- |
+| Devirsiz 100 bin, 17 okuma, eski ↔ yeni (§8a) | içerik 17 / 17 aynı; medyanlar yeni tarafta yüksek (ör. Mutabakat 8.974 → 10.612 ms, Ana Defter 3.503 → 4.279 ms) | SÜRELER GEÇERSİZ — yük eski koşuda 6,8–7,1, yeni koşuda 11–14,4 (dört çekirdek; ders 52: yük > 2 iken ölçüm geçersiz). Değişen okumalar yalnız `devir_role = ''` koşulu ekledi (devirsiz dosyada sütun boş — kısmi dizin); gerçek fark beklenmiyor ama ölçülmedi. |
+| Göç 63 → 67 açılış süresi (100 bin) | eski 20,8 sn / yeni 26,4 sn | GEÇERSİZ (yük 7 / 14) |
+| Devirli dosyada (OLC_POS = bekleyen POS'lu kayıt / stok satışı) ön izleme, Bitir, Mutabakat, Ana Defter, Kasa / Banka okumaları | ÖLÇÜLMEDİ — yük ajan çalıştığı sürece 5–14 arasında kaldı; ölçüm kilidi alınamadı | DENENMEYEN → ana oturum 7. adımda (BM-HIZ-D2, S-KTB-1 düzeniyle; aynı kopyayla önce / sonra) |
+
+Ana oturumun koşacağı: `bash /root/destek-ortam/ktapos2/hiz/hiz.sh` (ESKİ = taban kopyası, YENİ = bu dal; her koşu taze 100 bin kopya; yük > 2 ise kendisi GEÇERSİZ yazar). Devirli ölçüm: `OLC_KIP=yalniz-ay OLC_POS=<n> node olc-ktapos2.mjs` (betik kanıt klasöründe).
 
 ## 9. DERS 59 — hangi yanlış kod bu testleri geçerdi?
 
