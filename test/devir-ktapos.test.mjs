@@ -248,6 +248,65 @@ describe("KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl
       assert.equal(a.kasaOcak, b.kasaOcak);
     });
   }
+
+  // KTA-POS (7) — yeni yılda POS İadesi (Banka › POS İşlemleri › İade): taşınan kayda iade devirli ve devirsiz dosyada AYNI istekle; POS tarafı (kabul / ret, iade taksitinin
+  // brüt / komisyon / net, POS Bekleyen, 108 / 653 / 519, Mutabakat) ölçülür. Carinin hangi kalemi açılır (S-KC37-1 = B) KTA-2'nin — burada cari bakiyesi yalnız ölçülür, ayrışırsa
+  // 'BİRLEŞİK SINAMADA KOŞULACAK'. Sıra: bu testler describe'ın SONUNDA (veriyi değiştirir). Ölçülen ayrım (kısmi kaydın iade tavanı) ayrı testte, raporda KULLANICIYA SORULMALI.
+  const IADE_AT = "2027-01-25T10:00:00+03:00";
+  const iadeOlc = {};
+  const iade = async (side, saleId, amount) => {
+    side.server.clock.set(IADE_AT);
+    const res = await side.api.post(`${BANK}/pos/sales/${saleId}/refund`, { amount, date: "2027-01-25", requestId: `ktapos-iade-${saleId}-${amount}` });
+    return { status: res.status, kod: res.data?.code || res.data?.error?.code || "", ileti: String(res.data?.message || res.data?.error?.message || res.data?.error || "").slice(0, 300) };
+  };
+  const iadeOkuma = async (side, idsOf) => {
+    const pos = await must("POS", side.api.get(`${BANK}/pos`));
+    const whole = await must("defter", side.api.get("/api/workspace/ledger"));
+    const hesap = code => minor(whole.trial.accounts.find(row => row.code === code)?.balance);
+    // 653 gelir tablosu hesabı: yeni yılın hareketi (devirsizde 2026 komisyonları da bakiyede — yıl süzgeciyle iki dosyada aynı dönem).
+    const yil = await must("2027 mizanı", side.api.get("/api/workspace/ledger?from=2027-01-01&to=2027-12-31"));
+    const g653 = yil.trial.accounts.find(row => row.code === "653");
+    const refunds = side.store.all("SELECT s.origin_id AS asil, s.gross_minor AS brut, s.commission_minor AS komisyon, s.net_minor AS net, (SELECT GROUP_CONCAT(i.gross_minor || '/' || i.commission_minor || '/' || i.value_date, ' ') FROM pos_items i WHERE i.sale_id = s.id) AS taksit FROM pos_sales s WHERE s.kind = 'refund' AND s.date > ? ORDER BY s.origin_id, s.rowid", K).map(row => ({ ...row }));
+    const mut = await must("Mutabakat", side.api.get("/api/workspace/ledger/integrity"));
+    const cari = {};
+    for (const [key, id] of Object.entries({ t: idsOf.t, u: idsOf.u, f: idsOf.f, g: idsOf.g })) cari[key] = minor((await must(`cari ${key}`, side.api.get(`/api/workspace/accounts/${id}`))).totals?.balance);
+    return { posBekleyenNet: pos.stats?.netMinor, b108: hesap("108"), b519: hesap("519"), h653: minor(g653?.debit) - minor(g653?.credit), b102: hesap("102"), iadeler: refunds, mutabakat: mut.checks.filter(check => check.ok === false).map(check => check.code), cari };
+  };
+  const saleBy = (side, posId, gross) => side.store.get("SELECT id FROM pos_sales WHERE pos_id = ? AND gross_minor = ? AND kind = 'sale' AND date <= ?", posId, gross, K)?.id;
+
+  it("POS İadesi (yeni yıl) — fatura peşini (600 / 500) ve kısmi kayıt (taşınan taksit 400 / 300) iadesi: devirli = devirsiz (kabul, iade taksiti, POS Bekleyen, 108 / 519 / 653 / 102, Mutabakat)", async () => {
+    const sides = { devirsiz, ...devirli };
+    for (const [name, side] of Object.entries(sides)) {
+      const fSale = saleBy(side, ids.bank.id, 60000);
+      const gSale = saleBy(side, ids.inst.id, 50000);
+      const tSale = side.store.get("SELECT id FROM pos_sales WHERE id = ?", ids.kismiBanka)?.id;
+      const uSale = side.store.get("SELECT id FROM pos_sales WHERE id = ?", ids.kismiKurulus)?.id;
+      assert.ok(fSale && gSale && tSale && uSale, `${name}: dört asıl kayıt yeni yılda (${[fSale, gSale, tSale, uSale]})`);
+      iadeOlc[name] = { yanit: [await iade(side, fSale, "200"), await iade(side, gSale, "100"), await iade(side, tSale, "300"), await iade(side, uSale, "150")] };
+      Object.assign(iadeOlc[name], await iadeOkuma(side, ids));
+    }
+    for (const option of OPTIONS) {
+      assert.deepEqual(iadeOlc[option].yanit.map(row => row.status), [200, 200, 200, 200], `${option} yanıtlar ${JSON.stringify(iadeOlc[option].yanit)}`);
+      assert.deepEqual(iadeOlc[option].mutabakat, [], `${option} Mutabakat`);
+      for (const key of ["posBekleyenNet", "b108", "b519", "h653", "b102", "iadeler", "cari"]) assert.deepEqual(iadeOlc[option][key], iadeOlc.devirsiz[key], `${option}: ${key}`);
+    }
+    assert.deepEqual(iadeOlc.devirsiz.mutabakat, []);
+    console.log(`# KTA-POS iade ölçümü: ${JSON.stringify({ devirsiz: { ...iadeOlc.devirsiz, yanit: undefined }, devirli: { ...iadeOlc[OPTIONS[0]], yanit: undefined } })}`);
+  });
+
+  it("POS İadesi (yeni yıl) — kısmi kaydın iade TAVANI: taşınan kısmı (400) aşan iade (ölçüm; ayrım KULLANICIYA SORULMALI)", async () => {
+    for (const [name, side] of Object.entries({ devirsiz, ...devirli })) iadeOlc[name].tavan = await iade(side, ids.kismiBanka, "500");
+    // Ölçüm kaydı (rapor tablosu bunu yazar): devirsiz ↔ devirli yanıt.
+    console.log(`# KTA-POS iade tavanı: ${JSON.stringify(Object.fromEntries(Object.entries(iadeOlc).map(([name, row]) => [name, row.tavan])))}`);
+    // ÖLÇÜLEN AYRIM (S-KTAPOS-1 — kullanıcı kararına kadar bugünkü hâl sabitlenir): devirsiz dosya kaydın bütününe (1.200) göre kabul eder; devirli dosyada kaydın tutarı taşınan
+    // taksit (400) olduğu için 300 + 500 > 400 reddedilir. Ret iletisindeki "satış 400,00 TL" lib/bank/pos.mjs'in (bekçi — bu turda yazılmaz) cümlesi.
+    assert.equal(iadeOlc.devirsiz.tavan.status, 200);
+    for (const option of OPTIONS) {
+      assert.equal(iadeOlc[option].tavan.status, 409, `${option}: ${JSON.stringify(iadeOlc[option].tavan)}`);
+      assert.equal(iadeOlc[option].tavan.kod, "pos-refund-exceeds");
+      assert.match(iadeOlc[option].tavan.ileti, /satış 400,00 TL, önceki iadeler 300,00 TL, bu iade 500,00 TL/);
+    }
+  });
 });
 
 /** Tek banka POS'lu küçük dünya (durdurma vakaları): Ziraat POS, cari M (borç 9.000). */
