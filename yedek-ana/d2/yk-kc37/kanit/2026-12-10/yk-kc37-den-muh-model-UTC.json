@@ -1,0 +1,32 @@
+{
+  "ad": "yk-kc37-den-muh-model-UTC",
+  "komut": "python3 test/bagimsiz/muhasebe/test_model.py",
+  "commit": "551378bc12475bcf327471cf803659a693e90151",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T04:23:16.260Z",
+  "sure_sn": 86.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 350,
+    "gecen": 350,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../root/destek-ortam/ana-yedek/yedek-ana/d2/yk-kc37/kanit/2026-12-10/yk-kc37-den-muh-model-UTC.log",
+  "klasor": "/dev/shm/ana-yk/kc37-den",
+  "ham_cikti_sha256": "5c5685243c52c2b144d22f06e9726d800aa67ce920b7d7672e00eab095b43d88",
+  "ham_cikti_bayt": 503
+}
