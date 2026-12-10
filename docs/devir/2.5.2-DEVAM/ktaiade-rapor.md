@@ -30,3 +30,11 @@ SÜREN KOŞU: kâhin karşılaştırması (test:kahin-cari, test:kahin-defter, t
   S1 120, S2 70 — Ocak geri ödemesi 50). Varsayılan AYNEN.
 - BAŞ MİMAR KARARI GEREKİYOR: Açık Faturalar çağrısı (routes/report-center.mjs, sınır dışı) returns: true vermeli — öneri yaması + kanıt (yamayla Açık Faturalar devirli = devirsiz: 120 / 70).
   Alacak Yaşlandırma dilimi devirli 1–30 (devir özet satırı K+1) ↔ devirsiz Vadesi Gelmemiş — receivable-aging (sınır dışı) kararı. Satıştan iade için devir kalemi yok (net satır).
+
+## KURU BİRLEŞİM (10.12 05:24 UTC; git merge-tree --write-tree HEAD <hedef>, yazma yok; betik ve çıktı kanıtta)
+| Hedef | Uç | Sonuç | Benim değiştirdiğim dosyalarla ortak |
+|---|---|---|---|
+| claude/epic-thompson-w0lc2l | 6576db1ba | ÇAKIŞMASIZ | yok |
+| claude/ajan-252-ktb | 171c5ccf7 | ÇAKIŞMASIZ | yok (ortak atadan beri ortak görünen preflight.mjs / integrity.mjs tabanın geçmişinden; ben dokunmadım) |
+| claude/ajan-252-kta2 | c03daada6 | ÇAKIŞMASIZ | server/lib/obligation-queue.mjs (metin çakışması yok; birleşik sınamada koşulacak) |
+| claude/ajan-252-ktapos | 5ea6d43b4 | ÇAKIŞMASIZ | server/lib/devir/plan.mjs (metin çakışması yok; birleşik sınamada koşulacak) |
