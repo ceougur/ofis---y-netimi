@@ -1,0 +1,240 @@
+TAP version 13
+# Subtest: G1 — 2.4.9 kilidinin içindeki Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A; dört sınıf birlikte — ders 59)
+    # Subtest: 'ikisi de içeride' (G1) — Kayıt Tarihi 15.06 VE yükleme 20.11 2.4.9 kilidinin (30.11) içinde: kilitli dönemde Cari Mizanı = Hesap 120, satır 20.11'de (2.5.1'deki gibi)
+    not ok 1 - 'ikisi de içeride' (G1) — Kayıt Tarihi 15.06 VE yükleme 20.11 2.4.9 kilidinin (30.11) içinde: kilitli dönemde Cari Mizanı = Hesap 120, satır 20.11'de (2.5.1'deki gibi)
+      ---
+      duration_ms: 438.805536
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7b-eski-g1/test/kta2-g1-252.test.mjs:143:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"2026-06-30":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["2.400,00 TL","0,00 TL","2.400,00 TL"]},"2026-11-30":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["2.400,00 TL","600,00 TL","1.800,00 TL"]},"2026-12-31":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["2.400,00 TL","600,00 TL","1.800,00 TL"]},"ekstreAcilis":[["15.06.2026","Açılış (devir) · 1. taksit","600,00 TL"]],"acilisGunu":["2026-06-15"],"kartBakiye":1800,"bakiye":1800,"planKarti":[["2026-11-20","in",600]],"cariListesi":[["2.400,00 TL","600,00 TL","1.800,00 TL"]],"yaslandirma":[["0,00 TL","0,00 TL","600,00 TL","600,00 TL","600,00 TL","","","1.800,00 TL","1.800,00 TL"]],"mutabakat":[["ledger:rule-diff",2400]]}
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            '2026-06-30': {
+              cari: [
+                '2.400,00 TL',
+        +       '600,00 TL',
+        +       '1.800,00 TL'
+        -       '0,00 TL',
+        -       '2.400,00 TL'
+              ],
+              hesap120: [
+                '2.400,00 TL',
+                '0,00 TL',
+                '2.400,00 TL'
+        ...
+            acilisGunu: [
+        +     '2026-06-15'
+        -     '2026-11-20'
+            ],
+            bakiye: 1800,
+            cariListesi: [
+              [
+                '2.400,00 TL',
+        ...
+              [
+        +       '15.06.2026',
+        -       '20.11.2026',
+                'Açılış (devir) · 1. taksit',
+                '600,00 TL'
+              ]
+            ],
+            kartBakiye: 1800,
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        2026-06-30:
+          cari:
+            0: '2.400,00 TL'
+            1: '0,00 TL'
+            2: '2.400,00 TL'
+          hesap120:
+            0: '2.400,00 TL'
+            1: '0,00 TL'
+            2: '2.400,00 TL'
+        2026-11-30:
+          cari:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+          hesap120:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+        2026-12-31: <Circular>
+        ekstreAcilis:
+          0:
+            0: '20.11.2026'
+            1: 'Açılış (devir) · 1. taksit'
+            2: '600,00 TL'
+        acilisGunu:
+          0: '2026-11-20'
+        planKarti:
+          0:
+            0: '2026-11-20'
+            1: 'in'
+            2: 600
+        kartBakiye: 1800
+        bakiye: 1800
+        cariListesi:
+          0:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+        yaslandirma:
+          0:
+            0: '0,00 TL'
+            1: '0,00 TL'
+            2: '600,00 TL'
+            3: '600,00 TL'
+            4: '600,00 TL'
+            5: ''
+            6: ''
+            7: '1.800,00 TL'
+            8: '1.800,00 TL'
+        mutabakat:
+          0:
+            0: 'ledger:rule-diff'
+            1: 2400
+      actual:
+        2026-06-30:
+          cari:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+          hesap120:
+            0: '2.400,00 TL'
+            1: '0,00 TL'
+            2: '2.400,00 TL'
+        2026-11-30:
+          cari:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+          hesap120:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+        2026-12-31:
+          cari:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+          hesap120:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+        ekstreAcilis:
+          0:
+            0: '15.06.2026'
+            1: 'Açılış (devir) · 1. taksit'
+            2: '600,00 TL'
+        acilisGunu:
+          0: '2026-06-15'
+        kartBakiye: 1800
+        bakiye: 1800
+        planKarti:
+          0:
+            0: '2026-11-20'
+            1: 'in'
+            2: 600
+        cariListesi:
+          0:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+        yaslandirma:
+          0:
+            0: '0,00 TL'
+            1: '0,00 TL'
+            2: '600,00 TL'
+            3: '600,00 TL'
+            4: '600,00 TL'
+            5: ''
+            6: ''
+            7: '1.800,00 TL'
+            8: '1.800,00 TL'
+        mutabakat:
+          0:
+            0: 'ledger:rule-diff'
+            1: 2400
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7b-eski-g1/test/kta2-g1-252.test.mjs:146:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: sınıf (a) — Kayıt Tarihi kilidin içinde, yükleme (03.12) dışında: TUR 13 O1 AYNEN
+    ok 2 - sınıf (a) — Kayıt Tarihi kilidin içinde, yükleme (03.12) dışında: TUR 13 O1 AYNEN
+      ---
+      duration_ms: 330.171224
+      type: 'test'
+      ...
+    # Subtest: sınıf (b) — 2.5.1'de kilitlenmiş: S-SUR7-2 = A AYNEN (açılış Kayıt Tarihi'nde)
+    ok 3 - sınıf (b) — 2.5.1'de kilitlenmiş: S-SUR7-2 = A AYNEN (açılış Kayıt Tarihi'nde)
+      ---
+      duration_ms: 193.464633
+      type: 'test'
+      ...
+    # Subtest: kilitsiz dosya (v2.4.9'da aynı gün yüklenmiş, kilit yok): S-SUR7-2 = A AYNEN
+    ok 4 - kilitsiz dosya (v2.4.9'da aynı gün yüklenmiş, kilit yok): S-SUR7-2 = A AYNEN
+      ---
+      duration_ms: 187.721923
+      type: 'test'
+      ...
+    # Subtest: 'ikisi de içeride' — Ana Defter (Hesap Planı Mizanı, yevmiye) tabanla AYNI: cari tarafı seçeneği Ana Defter'e girmez
+    ok 5 - 'ikisi de içeride' — Ana Defter (Hesap Planı Mizanı, yevmiye) tabanla AYNI: cari tarafı seçeneği Ana Defter'e girmez
+      ---
+      duration_ms: 280.467779
+      type: 'test'
+      ...
+    # Subtest: 'ikisi de içeride' — kilit kaldırılıp 2.5.x kuralıyla yeniden konunca eski kurallı bölge kalmaz: kart yeni kuralla (S-SUR7-2 = A — sınıf (b) ile aynı)
+    ok 6 - 'ikisi de içeride' — kilit kaldırılıp 2.5.x kuralıyla yeniden konunca eski kurallı bölge kalmaz: kart yeni kuralla (S-SUR7-2 = A — sınıf (b) ile aynı)
+      ---
+      duration_ms: 565.994227
+      type: 'test'
+      ...
+    # Subtest: devirli dosya — 'ikisi de içeride': cari tarafı devirli = devirsiz
+    ok 7 - devirli dosya — 'ikisi de içeride': cari tarafı devirli = devirsiz
+      ---
+      duration_ms: 2122.240735
+      type: 'test'
+      ...
+    # Subtest: devirli dosya — (b): cari tarafı devirli = devirsiz
+    ok 8 - devirli dosya — (b): cari tarafı devirli = devirsiz
+      ---
+      duration_ms: 1635.228739
+      type: 'test'
+      ...
+    # Subtest: devirli dosya — kilitsiz: cari tarafı devirli = devirsiz
+    ok 9 - devirli dosya — kilitsiz: cari tarafı devirli = devirsiz
+      ---
+      duration_ms: 1603.554978
+      type: 'test'
+      ...
+    1..9
+not ok 1 - G1 — 2.4.9 kilidinin içindeki Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A; dört sınıf birlikte — ders 59)
+  ---
+  duration_ms: 7359.484689
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/s7b-eski-g1/test/kta2-g1-252.test.mjs:141:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 9
+# suites 1
+# pass 8
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7796.062729
