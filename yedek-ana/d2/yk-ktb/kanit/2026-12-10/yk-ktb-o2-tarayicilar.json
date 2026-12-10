@@ -1,0 +1,32 @@
+{
+  "ad": "yk-ktb-o2-tarayicilar",
+  "komut": "node --test test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
+  "commit": "dadb5f026e238825b913d00a1bc8f244f2a80637",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T09:16:24.662Z",
+  "sure_sn": 12.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 73,
+    "gecen": 73,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/yk-ktb/kanit/2026-12-10/yk-ktb-o2-tarayicilar.log",
+  "klasor": "/root/destek-ortam/ana-yk/o2-calisma",
+  "ham_cikti_sha256": "e54b411a330a60192cff007481d9ad3c42e9fc94cdf04cefd495b53677d4968d",
+  "ham_cikti_bayt": 21594
+}
