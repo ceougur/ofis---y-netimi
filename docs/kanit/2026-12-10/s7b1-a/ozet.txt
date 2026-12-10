@@ -1,0 +1,90 @@
+== a-ktb-taban-v2.0.25-UTC.json · TZ UTC · kilit 2026-11-30 · kapsam 2026-11-30 · cari 2 · farklı 1 · cari toplam(kilit) -75 · AnaDefter cari toplam(kilit) -70
+   Hesap 120 (kilit günü): ['120', 'Alıcılar (Müşteri Carileri)', '0,00 TL', '0,00 TL', '70,00 TL', '70,00 TL', 'Alacak']
+   Başarısız: ledger:snapshot[sev=warning,notice=None,count=1,gate=None,fark=None]; ledger:rule-diff[sev=warning,notice=None,count=1,gate=None,fark=5]; bank:event:acc-on[sev=warning,notice=None,count=1,gate=0,fark=None]; pos:terminal:108.01[sev=None,notice=None,count=None,gate=None,fark=80]; money:event[sev=warning,notice=None,count=2,gate=0,fark=None]
+   Testin 'engelleyen' süzgeci: []
+   FARK 1 Onarım Müşterisi: AnaDefter -70 (SQL -70) · cari ekstresi -75 · fark 5 · Cari Mizanı ['1', 'Onarım Müşterisi', 'Müşteri', '0,00 TL', '0,00 TL', '75,00 TL', '75,00 TL', 'Alacaklı']
+      defter(≤kilit) 2026-11-20 account:aentry-9836ce09-9a2d-46dc-b9e2-7c7e1221dc63 120 -70
+      cari(≤kilit)   2026-11-20 aentry-9836ce09-9a2d-46dc-b9e2-7c7e1221dc63 in B0 A75 Tahsilat
+   LOG baseline 2026-12-10T14:13:05.037Z ['pos:terminal:108.01|80|', 'pos:schedule||1']
+   LOG baseline 2026-12-10T14:13:05.490Z ['ledger:snapshot||1', 'bank:event:acc-on||0', 'pos:terminal:108.01|80|', 'money:event||0']
+== a-ktb-taban-v2.0.26-UTC.json · TZ UTC · kilit 2026-11-30 · kapsam 2026-11-30 · cari 2 · farklı 1 · cari toplam(kilit) -75 · AnaDefter cari toplam(kilit) -70
+   Hesap 120 (kilit günü): ['120', 'Alıcılar (Müşteri Carileri)', '0,00 TL', '0,00 TL', '70,00 TL', '70,00 TL', 'Alacak']
+   Başarısız: ledger:snapshot[sev=warning,notice=None,count=1,gate=None,fark=None]; ledger:rule-diff[sev=warning,notice=None,count=1,gate=None,fark=5]; bank:event:acc-on[sev=warning,notice=None,count=1,gate=0,fark=None]; pos:terminal:108.01[sev=None,notice=None,count=None,gate=None,fark=80]; money:event[sev=warning,notice=None,count=2,gate=0,fark=None]
+   Testin 'engelleyen' süzgeci: []
+   FARK 1 Onarım Müşterisi: AnaDefter -70 (SQL -70) · cari ekstresi -75 · fark 5 · Cari Mizanı ['1', 'Onarım Müşterisi', 'Müşteri', '0,00 TL', '0,00 TL', '75,00 TL', '75,00 TL', 'Alacaklı']
+      defter(≤kilit) 2026-11-20 account:aentry-52e12de2-9814-44d8-a2a4-7350be571eea 120 -70
+      cari(≤kilit)   2026-11-20 aentry-52e12de2-9814-44d8-a2a4-7350be571eea in B0 A75 Tahsilat
+   LOG baseline 2026-12-10T14:13:03.103Z ['pos:terminal:108.01|80|', 'pos:schedule||1']
+   LOG baseline 2026-12-10T14:13:03.535Z ['ledger:snapshot||1', 'bank:event:acc-on||0', 'pos:terminal:108.01|80|', 'money:event||0']
+== a-s7-v2.0.25-Europe-Istanbul.json · TZ Europe/Istanbul · kilit 2026-11-30 · kapsam 2026-11-30 · cari 2 · farklı 1 · cari toplam(kilit) -75 · AnaDefter cari toplam(kilit) -70
+   Hesap 120 (kilit günü): ['120', 'Alıcılar (Müşteri Carileri)', '0,00 TL', '0,00 TL', '70,00 TL', '70,00 TL', 'Alacak']
+   Başarısız: ledger:snapshot[sev=warning,notice=None,count=1,gate=None,fark=None]; ledger:rule-diff[sev=warning,notice=None,count=1,gate=None,fark=5]; party:accounts-at-lock[sev=None,notice=None,count=1,gate=None,fark=5]; bank:event:acc-on[sev=warning,notice=None,count=1,gate=0,fark=None]; pos:terminal:108.01[sev=None,notice=None,count=None,gate=None,fark=80]; money:event[sev=warning,notice=None,count=2,gate=0,fark=None]
+   Testin 'engelleyen' süzgeci: ['party:accounts-at-lock']
+   FARK 1 Onarım Müşterisi: AnaDefter -70 (SQL -70) · cari ekstresi -75 · fark 5 · Cari Mizanı ['1', 'Onarım Müşterisi', 'Müşteri', '0,00 TL', '0,00 TL', '75,00 TL', '75,00 TL', 'Alacaklı']
+      defter(≤kilit) 2026-11-20 account:aentry-1a062d8e-9dd6-4931-bfdc-dc0163dfd5d4 120 -70
+      cari(≤kilit)   2026-11-20 aentry-1a062d8e-9dd6-4931-bfdc-dc0163dfd5d4 in B0 A75 Tahsilat
+   LOG baseline 2026-12-10T14:12:51.352Z ['pos:terminal:108.01|80|', 'pos:schedule||1']
+   LOG baseline 2026-12-10T14:12:51.759Z ['ledger:snapshot||1', 'party:accounts-at-lock|5|1', 'bank:event:acc-on||0', 'pos:terminal:108.01|80|', 'money:event||0']
+== a-s7-v2.0.25-UTC.json · TZ UTC · kilit 2026-11-30 · kapsam 2026-11-30 · cari 2 · farklı 1 · cari toplam(kilit) -75 · AnaDefter cari toplam(kilit) -70
+   Hesap 120 (kilit günü): ['120', 'Alıcılar (Müşteri Carileri)', '0,00 TL', '0,00 TL', '70,00 TL', '70,00 TL', 'Alacak']
+   Başarısız: ledger:snapshot[sev=warning,notice=None,count=1,gate=None,fark=None]; ledger:rule-diff[sev=warning,notice=None,count=1,gate=None,fark=5]; party:accounts-at-lock[sev=None,notice=None,count=1,gate=None,fark=5]; bank:event:acc-on[sev=warning,notice=None,count=1,gate=0,fark=None]; pos:terminal:108.01[sev=None,notice=None,count=None,gate=None,fark=80]; money:event[sev=warning,notice=None,count=2,gate=0,fark=None]
+   Testin 'engelleyen' süzgeci: ['party:accounts-at-lock']
+   FARK 1 Onarım Müşterisi: AnaDefter -70 (SQL -70) · cari ekstresi -75 · fark 5 · Cari Mizanı ['1', 'Onarım Müşterisi', 'Müşteri', '0,00 TL', '0,00 TL', '75,00 TL', '75,00 TL', 'Alacaklı']
+      defter(≤kilit) 2026-11-20 account:aentry-438e1ab9-dca5-4335-9890-66e470fc5560 120 -70
+      cari(≤kilit)   2026-11-20 aentry-438e1ab9-dca5-4335-9890-66e470fc5560 in B0 A75 Tahsilat
+   LOG baseline 2026-12-10T14:12:28.851Z ['pos:terminal:108.01|80|', 'pos:schedule||1']
+   LOG baseline 2026-12-10T14:12:29.511Z ['ledger:snapshot||1', 'party:accounts-at-lock|5|1', 'bank:event:acc-on||0', 'pos:terminal:108.01|80|', 'money:event||0']
+== a-s7-v2.0.26-Europe-Istanbul.json · TZ Europe/Istanbul · kilit 2026-11-30 · kapsam 2026-11-30 · cari 2 · farklı 1 · cari toplam(kilit) -75 · AnaDefter cari toplam(kilit) -70
+   Hesap 120 (kilit günü): ['120', 'Alıcılar (Müşteri Carileri)', '0,00 TL', '0,00 TL', '70,00 TL', '70,00 TL', 'Alacak']
+   Başarısız: ledger:snapshot[sev=warning,notice=None,count=1,gate=None,fark=None]; ledger:rule-diff[sev=warning,notice=None,count=1,gate=None,fark=5]; party:accounts-at-lock[sev=None,notice=None,count=1,gate=None,fark=5]; bank:event:acc-on[sev=warning,notice=None,count=1,gate=0,fark=None]; pos:terminal:108.01[sev=None,notice=None,count=None,gate=None,fark=80]; money:event[sev=warning,notice=None,count=2,gate=0,fark=None]
+   Testin 'engelleyen' süzgeci: ['party:accounts-at-lock']
+   FARK 1 Onarım Müşterisi: AnaDefter -70 (SQL -70) · cari ekstresi -75 · fark 5 · Cari Mizanı ['1', 'Onarım Müşterisi', 'Müşteri', '0,00 TL', '0,00 TL', '75,00 TL', '75,00 TL', 'Alacaklı']
+      defter(≤kilit) 2026-11-20 account:aentry-976fb39b-07d8-4475-bd47-550cbb4034b0 120 -70
+      cari(≤kilit)   2026-11-20 aentry-976fb39b-07d8-4475-bd47-550cbb4034b0 in B0 A75 Tahsilat
+   LOG baseline 2026-12-10T14:12:49.152Z ['pos:terminal:108.01|80|', 'pos:schedule||1']
+   LOG baseline 2026-12-10T14:12:49.705Z ['ledger:snapshot||1', 'party:accounts-at-lock|5|1', 'bank:event:acc-on||0', 'pos:terminal:108.01|80|', 'money:event||0']
+== a-s7-v2.0.26-UTC.json · TZ UTC · kilit 2026-11-30 · kapsam 2026-11-30 · cari 2 · farklı 1 · cari toplam(kilit) -75 · AnaDefter cari toplam(kilit) -70
+   Hesap 120 (kilit günü): ['120', 'Alıcılar (Müşteri Carileri)', '0,00 TL', '0,00 TL', '70,00 TL', '70,00 TL', 'Alacak']
+   Başarısız: ledger:snapshot[sev=warning,notice=None,count=1,gate=None,fark=None]; ledger:rule-diff[sev=warning,notice=None,count=1,gate=None,fark=5]; party:accounts-at-lock[sev=None,notice=None,count=1,gate=None,fark=5]; bank:event:acc-on[sev=warning,notice=None,count=1,gate=0,fark=None]; pos:terminal:108.01[sev=None,notice=None,count=None,gate=None,fark=80]; money:event[sev=warning,notice=None,count=2,gate=0,fark=None]
+   Testin 'engelleyen' süzgeci: ['party:accounts-at-lock']
+   FARK 1 Onarım Müşterisi: AnaDefter -70 (SQL -70) · cari ekstresi -75 · fark 5 · Cari Mizanı ['1', 'Onarım Müşterisi', 'Müşteri', '0,00 TL', '0,00 TL', '75,00 TL', '75,00 TL', 'Alacaklı']
+      defter(≤kilit) 2026-11-20 account:aentry-77f87372-4fa2-48d2-82aa-6411c21b0895 120 -70
+      cari(≤kilit)   2026-11-20 aentry-77f87372-4fa2-48d2-82aa-6411c21b0895 in B0 A75 Tahsilat
+   LOG baseline 2026-12-10T14:12:26.135Z ['pos:terminal:108.01|80|', 'pos:schedule||1']
+   LOG baseline 2026-12-10T14:12:26.849Z ['ledger:snapshot||1', 'party:accounts-at-lock|5|1', 'bank:event:acc-on||0', 'pos:terminal:108.01|80|', 'money:event||0']
+== a-v251-v2.0.25-Europe-Istanbul.json · TZ Europe/Istanbul · kilit 2026-11-30 · kapsam 2026-11-30 · cari 2 · farklı 1 · cari toplam(kilit) -75 · AnaDefter cari toplam(kilit) -70
+   Hesap 120 (kilit günü): ['120', 'Alıcılar (Müşteri Carileri)', '0,00 TL', '0,00 TL', '70,00 TL', '70,00 TL', 'Alacak']
+   Başarısız: ledger:snapshot[sev=warning,notice=None,count=1,gate=None,fark=None]; ledger:rule-diff[sev=warning,notice=None,count=1,gate=None,fark=5]; bank:event:acc-on[sev=warning,notice=None,count=1,gate=0,fark=None]; pos:terminal:108.01[sev=None,notice=None,count=None,gate=None,fark=80]; money:event[sev=warning,notice=None,count=2,gate=0,fark=None]
+   Testin 'engelleyen' süzgeci: []
+   FARK 1 Onarım Müşterisi: AnaDefter -70 (SQL -70) · cari ekstresi -75 · fark 5 · Cari Mizanı ['1', 'Onarım Müşterisi', 'Müşteri', '0,00 TL', '0,00 TL', '75,00 TL', '75,00 TL', 'Alacaklı']
+      defter(≤kilit) 2026-11-20 account:aentry-43d51284-29c4-47fc-900b-70ce3e3e6b81 120 -70
+      cari(≤kilit)   2026-11-20 aentry-43d51284-29c4-47fc-900b-70ce3e3e6b81 in B0 A75 Tahsilat
+   LOG baseline 2026-12-10T14:13:00.548Z ['pos:terminal:108.01|80|', 'pos:schedule||1']
+   LOG baseline 2026-12-10T14:13:00.933Z ['ledger:snapshot||1', 'bank:event:acc-on||0', 'pos:terminal:108.01|80|', 'money:event||0']
+== a-v251-v2.0.25-UTC.json · TZ UTC · kilit 2026-11-30 · kapsam 2026-11-30 · cari 2 · farklı 1 · cari toplam(kilit) -75 · AnaDefter cari toplam(kilit) -70
+   Hesap 120 (kilit günü): ['120', 'Alıcılar (Müşteri Carileri)', '0,00 TL', '0,00 TL', '70,00 TL', '70,00 TL', 'Alacak']
+   Başarısız: ledger:snapshot[sev=warning,notice=None,count=1,gate=None,fark=None]; ledger:rule-diff[sev=warning,notice=None,count=1,gate=None,fark=5]; bank:event:acc-on[sev=warning,notice=None,count=1,gate=0,fark=None]; pos:terminal:108.01[sev=None,notice=None,count=None,gate=None,fark=80]; money:event[sev=warning,notice=None,count=2,gate=0,fark=None]
+   Testin 'engelleyen' süzgeci: []
+   FARK 1 Onarım Müşterisi: AnaDefter -70 (SQL -70) · cari ekstresi -75 · fark 5 · Cari Mizanı ['1', 'Onarım Müşterisi', 'Müşteri', '0,00 TL', '0,00 TL', '75,00 TL', '75,00 TL', 'Alacaklı']
+      defter(≤kilit) 2026-11-20 account:aentry-dc53274f-886d-4d1b-aa7e-bd738f256c8b 120 -70
+      cari(≤kilit)   2026-11-20 aentry-dc53274f-886d-4d1b-aa7e-bd738f256c8b in B0 A75 Tahsilat
+   LOG baseline 2026-12-10T14:12:56.134Z ['pos:terminal:108.01|80|', 'pos:schedule||1']
+   LOG baseline 2026-12-10T14:12:56.497Z ['ledger:snapshot||1', 'bank:event:acc-on||0', 'pos:terminal:108.01|80|', 'money:event||0']
+== a-v251-v2.0.26-Europe-Istanbul.json · TZ Europe/Istanbul · kilit 2026-11-30 · kapsam 2026-11-30 · cari 2 · farklı 1 · cari toplam(kilit) -75 · AnaDefter cari toplam(kilit) -70
+   Hesap 120 (kilit günü): ['120', 'Alıcılar (Müşteri Carileri)', '0,00 TL', '0,00 TL', '70,00 TL', '70,00 TL', 'Alacak']
+   Başarısız: ledger:snapshot[sev=warning,notice=None,count=1,gate=None,fark=None]; ledger:rule-diff[sev=warning,notice=None,count=1,gate=None,fark=5]; bank:event:acc-on[sev=warning,notice=None,count=1,gate=0,fark=None]; pos:terminal:108.01[sev=None,notice=None,count=None,gate=None,fark=80]; money:event[sev=warning,notice=None,count=2,gate=0,fark=None]
+   Testin 'engelleyen' süzgeci: []
+   FARK 1 Onarım Müşterisi: AnaDefter -70 (SQL -70) · cari ekstresi -75 · fark 5 · Cari Mizanı ['1', 'Onarım Müşterisi', 'Müşteri', '0,00 TL', '0,00 TL', '75,00 TL', '75,00 TL', 'Alacaklı']
+      defter(≤kilit) 2026-11-20 account:aentry-fc1fc525-8c5b-44a0-90a8-b01fa25ef443 120 -70
+      cari(≤kilit)   2026-11-20 aentry-fc1fc525-8c5b-44a0-90a8-b01fa25ef443 in B0 A75 Tahsilat
+   LOG baseline 2026-12-10T14:12:58.642Z ['pos:terminal:108.01|80|', 'pos:schedule||1']
+   LOG baseline 2026-12-10T14:12:59.096Z ['ledger:snapshot||1', 'bank:event:acc-on||0', 'pos:terminal:108.01|80|', 'money:event||0']
+== a-v251-v2.0.26-UTC.json · TZ UTC · kilit 2026-11-30 · kapsam 2026-11-30 · cari 2 · farklı 1 · cari toplam(kilit) -75 · AnaDefter cari toplam(kilit) -70
+   Hesap 120 (kilit günü): ['120', 'Alıcılar (Müşteri Carileri)', '0,00 TL', '0,00 TL', '70,00 TL', '70,00 TL', 'Alacak']
+   Başarısız: ledger:snapshot[sev=warning,notice=None,count=1,gate=None,fark=None]; ledger:rule-diff[sev=warning,notice=None,count=1,gate=None,fark=5]; bank:event:acc-on[sev=warning,notice=None,count=1,gate=0,fark=None]; pos:terminal:108.01[sev=None,notice=None,count=None,gate=None,fark=80]; money:event[sev=warning,notice=None,count=2,gate=0,fark=None]
+   Testin 'engelleyen' süzgeci: []
+   FARK 1 Onarım Müşterisi: AnaDefter -70 (SQL -70) · cari ekstresi -75 · fark 5 · Cari Mizanı ['1', 'Onarım Müşterisi', 'Müşteri', '0,00 TL', '0,00 TL', '75,00 TL', '75,00 TL', 'Alacaklı']
+      defter(≤kilit) 2026-11-20 account:aentry-5319c87f-5903-4bbb-a2cf-9b9edb441b17 120 -70
+      cari(≤kilit)   2026-11-20 aentry-5319c87f-5903-4bbb-a2cf-9b9edb441b17 in B0 A75 Tahsilat
+   LOG baseline 2026-12-10T14:12:54.217Z ['pos:terminal:108.01|80|', 'pos:schedule||1']
+   LOG baseline 2026-12-10T14:12:54.656Z ['ledger:snapshot||1', 'bank:event:acc-on||0', 'pos:terminal:108.01|80|', 'money:event||0']

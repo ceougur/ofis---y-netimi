@@ -1,0 +1,286 @@
+{
+ "etiket": "s7-v2.0.25-UTC",
+ "tz": "UTC",
+ "lock": "2026-11-30",
+ "at": "2026-12-10T14:12:29.597Z",
+ "mutabakat": {
+  "status": 200,
+  "ok": false,
+  "failures": [
+   {
+    "code": "ledger:snapshot",
+    "name": "Donmuş Defter (30.11.2026 ve Öncesi)",
+    "count": 1,
+    "severity": "warning",
+    "sample": [
+     "Donmuş Dönemin Kaynağı Değişti: 30.11.2026 ve öncesinin kaynak kayıtları dondurmadan sonra kapının görmediği bir yolla (eski sürüm, dış yazım) değişti; Kilidi Aç → Yeniden Kilitle ile güncel veri donar"
+    ],
+    "hint": "Kilitli dönemin raporları donmuş defterden okunur. Kaynak kayıtlar kilitliyken değiştiyse (eski sürüm, dış yazım) yönetici kilidi açıp yeniden kilitleyince güncel veri donar."
+   },
+   {
+    "code": "ledger:rule-diff",
+    "name": "Kural Değişikliği Farkı (Kilitli Dönem: 30.11.2026 ve Öncesi)",
+    "count": 1,
+    "severity": "warning",
+    "difference": 5,
+    "sample": [
+     "account:aentry-438e1ab9-dca5-4335-9890-66e470fc5560 (20.11.2026)"
+    ],
+    "hint": "Kilitli dönemin kaynak kayıtları dondurmadan sonra değişti (Donmuş Defter denetimi); fark bundan ya da defter kuralının değişmesinden olabilir. Kilitli dönemin raporları donmuş defterden okunur, değişmez. Yönetici kilidi açıp yeniden kilitleyince güncel veri donar."
+   },
+   {
+    "code": "party:accounts-at-lock",
+    "name": "Kilit Günündeki Cari Bakiyeleri (Ana Defter = Cari Ekstresi)",
+    "count": 1,
+    "difference": 5,
+    "sample": [
+     "1 Onarım Müşterisi: defter -70 / cari ekstresi -75"
+    ],
+    "hint": "Kilitli dönemde carinin defteri ile cari ekstresi ayrıştı: 1 carinin 30.11.2026 günündeki bakiyesi Ana Defter'de ve Cari Ekstresi'nde farklı. Kilitli dönemin kayıtları değişmemeli; destek ekibine başvurun."
+   },
+   {
+    "code": "bank:event:acc-on",
+    "name": "İşlem Başlığı (kopya = satır) (ON-TL · ON-TL)",
+    "count": 1,
+    "gateCount": 0,
+    "severity": "warning",
+    "sample": [
+     "ev-0mxhmz8nk0000-d545f06a-c510-4128: kopya satırla uyuşmuyor"
+    ]
+   },
+   {
+    "code": "pos:terminal:108.01",
+    "name": "POS Bekleyen Mutabakatı (108.01 POS-ON · POS-ON)",
+    "difference": 80,
+    "sample": []
+   },
+   {
+    "code": "money:event",
+    "name": "İşlem Başlığı Olmayan Para Satırı (v20'den sonra)",
+    "count": 2,
+    "gateCount": 0,
+    "severity": "warning",
+    "sample": [
+     "cash_entries:cash-5b436df8-0ac5-43ab-8461-2da1c9008991",
+     "cheque_events:cevent-69e44f2f-93d7-458b-9b6e-5b4c96503091"
+    ],
+    "hint": "Eski sürümle girilmiş hareketler (Hesabı Belirsiz Yeni Hareketler). Banka modülünde hesaba atanabilir."
+   }
+  ]
+ },
+ "coverage": "2026-11-30",
+ "cariMizaniBaslik": [
+  "Cari No",
+  "Cari",
+  "Tür",
+  "Devir",
+  "Borç",
+  "Alacak",
+  "Bakiye",
+  "Durum"
+ ],
+ "hesapMizaniBaslik": [
+  "Hesap",
+  "Hesap Adı",
+  "Devir",
+  "Borç",
+  "Alacak",
+  "Bakiye",
+  "Yön"
+ ],
+ "hesap120": [
+  "120",
+  "Alıcılar (Müşteri Carileri)",
+  "0,00 TL",
+  "0,00 TL",
+  "70,00 TL",
+  "70,00 TL",
+  "Alacak"
+ ],
+ "cariMizaniToplam": 1,
+ "cariSayisi": 2,
+ "cariToplamKilit": -75,
+ "anaDefterCariToplamKilit": -70,
+ "farkliSayisi": 1,
+ "farkli": [
+  {
+   "id": "account-a112c48a-1e43-444c-ba22-f93607ef1358",
+   "ref": "1",
+   "ad": "Onarım Müşterisi",
+   "tur": "customer",
+   "anaDefter": -70,
+   "anaDefterSql": -70,
+   "cariEkstresi": -75,
+   "fark": 5,
+   "cariMizani": [
+    "1",
+    "Onarım Müşterisi",
+    "Müşteri",
+    "0,00 TL",
+    "0,00 TL",
+    "75,00 TL",
+    "75,00 TL",
+    "Alacaklı"
+   ],
+   "ekstreSatirlari": [
+    [
+     "01.01.2026",
+     "Devir",
+     "Dönem başı bakiye",
+     "",
+     "",
+     "0,00 TL"
+    ],
+    [
+     "20.11.2026",
+     "Tahsilat",
+     "Makbuz 5",
+     "",
+     "75,00 TL",
+     "75,00 TL A"
+    ]
+   ],
+   "ekstreBaslik": [
+    "Tarih",
+    "İşlem",
+    "Açıklama",
+    "Borç",
+    "Alacak",
+    "Bakiye"
+   ],
+   "defterSatirlari": [
+    {
+     "entry": "account:aentry-438e1ab9-dca5-4335-9890-66e470fc5560",
+     "date": "2026-11-20",
+     "source": "Cari tahsilat",
+     "account": "120",
+     "net": -70
+    }
+   ],
+   "canliSatirlar": [
+    {
+     "entry": "account:aentry-438e1ab9-dca5-4335-9890-66e470fc5560",
+     "date": "2026-11-20",
+     "source": "Cari tahsilat",
+     "account": "120",
+     "net": -75
+    },
+    {
+     "entry": "account:aentry-a9ae331a-2691-4a93-a7e5-5ff457534d8f",
+     "date": "2026-12-10",
+     "source": "Cari tahsilat",
+     "account": "120",
+     "net": -550
+    },
+    {
+     "entry": "account:aentry-328c954e-6221-458d-a60f-c092d4845f21",
+     "date": "2026-12-10",
+     "source": "Cari tahsilat",
+     "account": "120",
+     "net": -300
+    },
+    {
+     "entry": "account:aentry-69d9ae84-d995-4827-b6eb-255fe55969d8",
+     "date": "2026-12-10",
+     "source": "Çek / Senet",
+     "account": "120",
+     "net": -250
+    },
+    {
+     "entry": "account:aentry-419ad6bc-7960-4ae0-b189-b988ceeec11d",
+     "date": "2026-12-10",
+     "source": "Çek / Senet",
+     "account": "120",
+     "net": -250
+    }
+   ],
+   "cariSatirlari": [
+    {
+     "date": "2026-11-20",
+     "kind": "in",
+     "id": "aentry-438e1ab9-dca5-4335-9890-66e470fc5560",
+     "desc": "Tahsilat",
+     "debit": 0,
+     "credit": 75
+    },
+    {
+     "date": "2026-12-10",
+     "kind": "in",
+     "id": "aentry-a9ae331a-2691-4a93-a7e5-5ff457534d8f",
+     "desc": "Tahsilat",
+     "debit": 0,
+     "credit": 550
+    },
+    {
+     "date": "2026-12-10",
+     "kind": "in",
+     "id": "aentry-328c954e-6221-458d-a60f-c092d4845f21",
+     "desc": "Tahsilat",
+     "debit": 0,
+     "credit": 300
+    },
+    {
+     "date": "2026-12-10",
+     "kind": "credit",
+     "id": "aentry-69d9ae84-d995-4827-b6eb-255fe55969d8",
+     "desc": "Çek alındı · No ON-1 · vade 25.12.2026",
+     "debit": 0,
+     "credit": 250
+    },
+    {
+     "date": "2026-12-10",
+     "kind": "credit",
+     "id": "aentry-419ad6bc-7960-4ae0-b189-b988ceeec11d",
+     "desc": "Çek alındı · No ON-2 · vade 25.12.2026",
+     "debit": 0,
+     "credit": 250
+    }
+   ]
+  }
+ ],
+ "integrityLog": [
+  {
+   "at": "2026-12-10T14:12:28.122Z",
+   "action": "rolled-back",
+   "codes": [
+    "pos:terminal:108.01|80|"
+   ]
+  },
+  {
+   "at": "2026-12-10T14:12:28.140Z",
+   "action": "rolled-back",
+   "codes": [
+    "pos:terminal:108.01|80|"
+   ]
+  },
+  {
+   "at": "2026-12-10T14:12:28.851Z",
+   "action": "baseline",
+   "codes": [
+    "pos:terminal:108.01|80|",
+    "pos:schedule||1"
+   ]
+  },
+  {
+   "at": "2026-12-10T14:12:29.438Z",
+   "action": "repair",
+   "codes": [
+    "(ayrıştırılamadı)"
+   ]
+  },
+  {
+   "at": "2026-12-10T14:12:29.511Z",
+   "action": "baseline",
+   "codes": [
+    "ledger:snapshot||1",
+    "party:accounts-at-lock|5|1",
+    "bank:event:acc-on||0",
+    "pos:terminal:108.01|80|",
+    "money:event||0"
+   ]
+  }
+ ],
+ "testinEngelleyenListesi": [
+  "party:accounts-at-lock"
+ ]
+}
