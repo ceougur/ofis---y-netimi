@@ -154,7 +154,9 @@ MUTANTLAR = [
      [('for y in (secim if secim is not None else self.acik("b")):\n                    if y["kart"] or kalan <= 0 or y.get("bekle"):',
        'for y in []:\n                    if y["kart"] or kalan <= 0 or y.get("bekle"):')]),
     ("N25 bağ, hedefin bağsız kapanmış kısmını geri almaz (karar (2))",
-     [('if x["tur"] != "kart_vazgec":                # 3. hedefin', 'if False:                # 3. hedefin')]),
+     # bakım 19 (İ19-6): iade bağında geri alma kart küçülmesinden önceye taşındı (ayir_once) — mutant iki yeri birlikte kapatır
+     [('if x["tur"] != "kart_vazgec" and not ayir_once:   # 3. hedefin', 'if False:   # 3. hedefin'),
+      ('if ayir_once:\n            self._ayir_iste(hed, x["kalan"], x["kaynak"], x)', 'if False:\n            self._ayir_iste(hed, x["kalan"], x["kaynak"], x)')]),
     # bakım 16: N27'nin eski hâli ("kısmi düşüşte de çakışma") S-YEN-1 = A ile KURAL oldu (İ16-11; tersi B148) — mutant yeni kuralın başka bir bozuluşuna yazıldı
     ("N27 M9 / İ16-11: çakışma yeni kalanla değil eski kalanla ölçülür",
      [("                if b and b > yk and (yk < ok or not yk):", "                if b and b > ok:")]),
@@ -631,8 +633,9 @@ MUTANTLAR = [
     ("B118f Ü6 güncelleme öncesi dönem yeni yönle (eski mahsubun tutarları yeni yönle)",
      [('        if d.guncelleme_bekliyor:\n            return True', '        if False:\n            return True')]),
     ("B118g Ü5 geçiş günü sonraki 2.5.0 kilidiyle ilerler",
-     [('        d.kilit = max(t, d.kilit) if d.kilit else t\n        d.degisti()',
-       '        d.kilit = max(t, d.kilit) if d.kilit else t\n        if d.gecis_gunu:\n            d.gecis_gunu = d.kilit\n        d.degisti()')]),
+     # bakım 19 (İ19-2): kilit_izi satırı araya girdi — parça ona göre (mutantın anlamı aynı)
+     [('        d.kilit = max(t, d.kilit) if d.kilit else t\n        d.kilit_izi',
+       '        d.kilit = max(t, d.kilit) if d.kilit else t\n        if d.gecis_gunu:\n            d.gecis_gunu = d.kilit\n        d.kilit_izi')]),
     ("B119 Ü8 KG-7 B: KDV İndirim Dönemi yok sayılır — hep belge ayı",
      [('ia = e.get("indirim_ayi") if (s["h"] == "191" and kg7 == "A") else None', 'ia = None')]),
     ("B119b Ü8 dönem belge ayından önce kabul",
