@@ -1,6 +1,6 @@
 # KTA-POS — rapor (DEVİR KOD TURU A'nın kalanı; S-KTAX-1 = A)
 
-SÜREN KOŞU: güncel dal uçlarıyla ikinci kuru birleşim sınaması (etkileşen 26 dosya, iki TZ — /root/destek-ortam/ktapos/birlesik-kos.sh). Kesilirse yalnız o yeniden.
+SÜREN KOŞU: yok (bütün koşular bitti).
 
 Taban: `t252-kta2-taban` (2b5262568). Dal: `claude/ajan-252-ktapos`. Tasarım notu: `docs/devir/2.5.2-DEVAM/ktapos-tasarim.md` (387be0e7b).
 
@@ -233,6 +233,7 @@ Sürücünün 154 kırmızısı TABANDA da aynı (bu turla ilgisiz; kâhin bakı
 | claude/ajan-252-kta2 | 0e5606646 | çakışmasız; ortak dosya `server/lib/devir/iletiler.mjs` (kta2: 'Devir Denetimi Tutmadı' fark satırı — POS iletisine dokunmuyor) |
 | claude/ajan-252-ktaiade | a4a338931 | çakışmasız; ortak dosya `server/lib/devir/plan.mjs` (iade kalemi açıklaması — POS'a dokunmuyor) |
 | DÖRDÜ BİRDEN (yerel zincir, ağaç f7ed8ac92) | — | çakışmasız; etkileşen 26 dosya (KTA-POS, KTA-X, K6 statik, kta2 — KC37 POS iadesi dahil —, ktaiade, ktb, devir ileti / takas / durma) iki TZ 202/202 (`docs/kanit/2026-12-10/ktapos-birlesik/`) |
+| GÜNCEL UÇLAR (10:2x UTC: çalışma dalı 2e6e07906, ktb 171c5ccf7, kta2 bfa7d0816, ktaiade 648bd6343; yerel zincir, ağaç f8655ace4) | — | dördü de çakışmasız; yeni ortak dosya yok; aynı 26 dosya iki TZ 204/204 (`OKU-2.txt`) |
 
 ## 18. CI LİSTESİ / EKRAN
 
