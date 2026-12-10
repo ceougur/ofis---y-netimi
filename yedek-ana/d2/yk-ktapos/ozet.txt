@@ -2,3 +2,5 @@
 11:09:09 KOPYALAR: YENİ 8b792e41c (v2.5.1 görünür), ESKİ 2b5262568 + 6 dosya; ürün kodu farkı taban↔uç:  5 files changed, 113 insertions(+), 19 deletions(-)
 11:09:12 BAŞLA yk-ktapos-yeni-UTC (TZ=UTC) yük 3.89 5.99 5.93; grup bellek 9195 / 13674 MB, failcnt 3779669
 11:09:34 BİTTİ yk-ktapos-yeni-UTC çıkış 0; # tests 39 # pass 39 # fail 0 # cancelled 0 # skipped 0 ; grup bellek 10171 / 13674 MB, failcnt 3779669
+11:09:37 BAŞLA yk-ktapos-degisen-UTC (TZ=UTC) yük 4.89 6.04 5.95; grup bellek 10093 / 13674 MB, failcnt 3779669
+11:09:58 BİTTİ yk-ktapos-degisen-UTC çıkış 0; # tests 30 # pass 30 # fail 0 # cancelled 0 # skipped 0 ; grup bellek 10165 / 13674 MB, failcnt 3779669
