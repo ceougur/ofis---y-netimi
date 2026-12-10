@@ -7602,3 +7602,22 @@ bu iki alanda fark çıkarsa: fark yeniden üretilir (ders 6); kâhinin seçimi 
 **Ders 59 (planlanan):** Y38-1 — "fatura yeniden açılır" okuması (A) d83'te (bakış 08.01) F1 açık 200 + gecikmiş 200 verir (B: F1 0, gecikmiş 0 — iade kaleminin vadesi 08.01, "vade < bugün" değil);
 "ayrı kalemin vadesi asıl tahsilat günü" kodu d83'te gecikmiş 200 verir; d84 (20.01) iki okumada gecikmiş 200 — yalnız F1 açık ayırır. Y38-4 — d86 / d87 bakış günleri iki okumayı ayırmaz (tablo);
 ayıran yalnız kart toplamı / tahsil edilen (d81'de zaten var — mutant 451 ve "küçültmeyi tahsilatlı taksitten yapan" kod d81'i kırmızıya çevirir).
+
+
+### Kod sırasında netleşen (bakım 38; yorum tablosu DEĞİŞMEDİ — ders 40)
+
+- **Y38-1 — tahsilat_iade:** kuralın alanı = faturaya BAĞLI (`fatura`), taksit kartına bağlı OLMAYAN, şüpheliden düşmemiş (S168) POS tahsilatı; güncel kilitte (tahsilat ≤ L < iade). Ayrı kalem elle Borç Yaz
+  yoluyla kurulur (`borc` — tarihi iade günü, vadesiz → vade = tarih, "vade < bugün" ertesi gün; C16.4 / S1); bu yüzden adımdan sonra `mizanBilinir` false (elle borcun karşı hesabı — banka — planda
+  yok; bakım 35'ten beri kilitsiz POS iadesinde mizan tahsilat tutarından türer). Aşım sayacı (S-SUR-1) ayrı kalemde de işler (iade toplamı ilk tutarla karşılaştırılır).
+- **Y38-1 (b) SUS dünyası:** iki dünyalı SUS (adım kabul / adım yok) ayrı kalem DURURKEN koşulsaydı F2 açığı iki dünyada aynı (0) çıkıp YAZILIRDI — oysa "fatura yeniden açılır" okumasında 100. Bu
+  yüzden kilit kalkınca (ya da tahsilattan önceye alınınca) kâhin o adımı ÖBÜR okumaya (tahsilat iade kadar azalır, kalem kalkar) çevirir; iki dünyada farklı çıkan fatura açığı / bakiye / gecikmiş
+  yazılmaz (d85 C2). Kilitli kalan cari (d85 C3) değerle.
+- **d77 C4:** elle tablo kâhin koşulmadan yazıldı (F4 0 / bakiye 100 / gecikmiş 100), ilk koşuda tuttu. d83 / d84: kararın F0'ı (vade 25.01) cari dilinde fatura vadesi olmadığından **vadeli elle
+  Borç Yaz** (B0) ile kuruldu — kararın bakiye 300 / 20.01 gecikmiş 200 sayıları aynen; "Açık Faturalar yalnız F0" cari dilinde ölçülmez (muhasebe s179 / s190 ölçer).
+- **Mutantlar:** 452 (A okuması — fatura yeniden açılır), 453 (ayrı kalem asıl tahsilat gününde), 454 (Y38-1 (b) SUS yok — `SUSMA_MUTANTLARI`'na eklendi). Hedefli ön bakış: 452 → d77 / d83 / d84 / d85,
+  453 → d83, 454 → d85 kırmızı; eski 438 (d76 / d77), 447 (d77 / d85), 451 (d81 / d86 / d87) hâlâ kırmızı. Kanıt koşusu aşağıda.
+
+### SÜRÜCÜ İÇİN (bakım 38)
+
+- Kilitli dönemde faturaya bağlı POS tahsilatının kilitten sonraki iadesi: programda iade, faturayı AÇMAMALI; carinin açık kalemlerinde / gecikmişinde iade gününde (vadesi iade günü) ayrı borç kalemi
+  ("POS İadesi <gün>") görünmeli; tahsilat kaydının tutarı değişmemeli. Kâhinin dil adımı aynı (`tahsilat_iade`); yeni alan yok.
