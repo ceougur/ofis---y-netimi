@@ -123,3 +123,43 @@ Yaşayan mutant: yok (a2'nin testi güçlendirildi — 4c945c8c5). Kanıt: docs/
 | claude/ajan-252-kta-x | f0ddf68a5 | çakışmasız |
 | claude/ajan-252-kta-hazir | 53cbdc316 | çakışmasız |
 | claude/ajan-252-cik | 4af093024 | çakışmasız |
+
+## EKRAN GÖRÜNTÜLERİ
+docs/kanit/2026-12-10/ktb-ekran/ (UTC) ve ktb-ekran-ist/ (İstanbul): a1 pencere (düğme etkin), a2 başka yıl seçili (pasif + neden yazısı), a3 onay (Mart devreden 400 · Nisan devreden 100 ·
+Haziran ödenecek 400; toplam 391 1.200 / 191 800 — kâhinle aynı, bakıldı), a4 sonuç, a5 bitti. DERS 57: e2e hesaplanmış stil denetimi — Kapat · Sırayla Mahsup Et · Mahsup Fişini Oluştur
+aynı yazı ailesi ("DM Sans"), 13px, 40px yükseklik, 1px çerçeve → GEÇTİ (iki TZ).
+
+## EKRAN YÜRÜYÜŞÜ İÇİN (ana oturum)
+1. Sahte saat 05.01.2027; 2026'da Mart (satış 1.000 + %20, alış 3.000 + %20), Nisan, Haziran (satıştan iade) KDV'li; Kasım 2025 mahsupsuz bırak.
+   Raporlar › Tüm Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur → 'Sırayla Mahsup Et' görünür ve etkin; 2025'in bir ayı seçiliyken pasif, altında neden: "Sırayla Mahsup Et yalnız geçen yılın (2026) …".
+2. Düğme → onay penceresi: 3 ay, sayılar yukarıdaki gibi; Vazgeç → hiçbir fiş yazılmaz. Onay → sonuç penceresi 3 ay yazıldı; KDV Özeti'nde üç ayın fişi; Kasım 2025 hâlâ mahsupsuz.
+3. Yönetim › Yıl Sonu Devri › Ön İzleme (mahsupsuz Aralık 2026 varken): 'ne yapmalı'nın ikinci adımı yukarıdaki SONRA cümlesi.
+4. Nakit Akış Projeksiyonu, devirli dosyada, Cari görüntüleme yetkisi kaldırılmış muhasebe kullanıcısıyla: geçen yılın açık alış faturası 'Alış Faturası' çıkışı olarak görünür (devirsizle aynı gün / tutar).
+5. Kilitli dosyada Yönetim › Mutabakat Testi: 'Kilit Günündeki Cari Bakiyeleri' satırı sağlıklıyken GÖRÜNMEZ (bu tur yalnız ayrışmada görünür — ekranda üretilemez; testte süreç içi sarıcıyla).
+
+## KILAVUZ ÖNERİSİ (kılavuza dokunulmadı)
+"Geçen yılın KDV mahsuplarını tek seferde yapmak: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinde Sırayla Mahsup Et'e basın. Program geçen yılın mahsubu yapılmamış aylarını
+ilk aydan başlayarak listeler; sayıları onaylayınca her ayın fişini sırayla yazar. Bir ayda engel çıkarsa orada durur, o aya kadar yazılanlar kalır; engeli giderip yeniden basın."
+
+## D5'E
+- Mutabakat ekranında yeni satır sunucudan gelen adla / ipucuyla görünür — istemci değişikliği GEREKMEDİ.
+- (Öneri) Yönetici gözünde devir fatura kalemi Nakit Akış'ta 'cari kalemi' (Tahsil Edilecek / Ödenecek Borç) yazıyor; devirsizde 'Satış / Alış faturası'. Tutar / gün aynı; etiket birliği D5'te değerlendirilebilir.
+
+## SONRAKİ DEVİR TURUNA
+- 'party:accounts-at-lock' ailesini lib/integrity-scope.mjs familyOf'ta 'party'ye almak (kırmızıyken her yazım tam kapıya düşmesin).
+- Devir fatura kaleminin yetkisiz gözdeki 'Faturasız' karşılığında '(kalan)' eki yok (devir satırı tutarı = kalan) — görünüm, sayı aynı.
+- Şüpheli alacak devir satırının yaşı (BAŞ MİMAR KARARI — aşağıda).
+
+## KÂHİN BAKIMINA GİRDİ
+- 'Sırayla Mahsup Et': aynı fişleri tek tek mahsupla yazar; engelde durur, önceki aylar kalır; öbür isteğin yazdığı ay atlanır ('durdu' yok); yalnız bugünün yılı − 1.
+- Mutabakat 'Kilit Günündeki Cari Bakiyeleri': kilit günü (≤) cari ekstresi bakiyesi = karma defter bakiyesi; yalnız ayrışınca.
+- Nakit Akış yetkisiz göz: devir fatura kalemi Satış / Alış faturası olarak (devirsizle aynı).
+
+## BAŞ MİMAR KARARI GEREKİYOR
+- (d)(a) ŞÜPHELİ ALACAK DEVİR SATIRININ YAŞI: devrin şüpheli alacak satırı (v2.5.1 verisinde 'Şüpheli Müşteri' 1.300, not "Devir: Şüpheli Alacak (Kayıt 15.09.2026)", gün 01.01.2027,
+  vadesiz) Alacak Yaşlandırma'da devir gününden yaşlanıyor: devirli 1–30 Gün 1.300 + 90+ 500; devirsiz 90+ 1.800. Toplam / Toplam Gecikmiş / Şüpheli / Vade Gecikme aynı.
+  Seçenekler: A — okuyucu nottaki "(Kayıt gg.aa.yyyy)" gününü asıl gün sayar (~3 satır; bu veride tutar, genelde kesin değil); B — devir planı (plan.mjs — YAZILMAZ) şüpheli satırına asıl günü
+  yazar (kalem satırları gibi); C — BİLİNEN SINIR. ÖNERİ: B (kalem satırlarıyla aynı düzen; not ayrıştırmaya dayanmaz). Uç durumsa C. Test bu carinin dilimlerini karar gelene kadar ayrık tutar.
+
+## KULLANICIYA SORULMALI
+Yok (para / kapama kuralı ayrışması çıkmadı; (d)(a) bir yaşlandırma görünümü sorusu — baş mimara).
