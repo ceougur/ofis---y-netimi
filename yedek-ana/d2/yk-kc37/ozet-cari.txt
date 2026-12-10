@@ -3,3 +3,4 @@
 03:28:54 BİTTİ yk-kc37-cari-oz-UTC çıkış 0
 03:28:57 BAŞLA yk-kc37-cari-oz-Europe_Istanbul (TZ=Europe/Istanbul) yük 2.53 1.73 1.72
 03:33:50 BİTTİ yk-kc37-cari-oz-Europe_Istanbul çıkış 0
+03:33:52 HEPSİ BİTTİ; yük 2.59 2.57 2.13 4/164 18668
