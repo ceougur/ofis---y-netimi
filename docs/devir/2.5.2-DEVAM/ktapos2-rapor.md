@@ -341,7 +341,7 @@ tahsilatı) ve `stok` (stok satışı) POS tahsilatlarını programa yazamıyor 
 
 Taban `t252-ktapos2-taban` (a2564b477). Kod / test commit'leri: b862d471c göç 67 · 002fff233 kayıt / stok bekleyen POS'u yeni yıla + okuyucular · f1b7d840e göç öncesi yedek adı
 iğnesi · c55a029af S-KTAPOS-1 = B · 186626d7c (2b) · 752a29824 kabul testi + fikstür · d3b1a69cd göç testi · 5a1852075 Devir Raporu bölümü · 0b3892389 kilit · 0d447abd3 Yenile /
-Stok Değerleme · ea618006c Yenile'de silme durdurur · 6af68ef.. d4c3-v251 şema iğnesi · ec74a1558 banka-210-goc sütunu + bank-post-izinli keepPosTrace. Geri kalanlar 'Kanıt:' ve rapor
+Stok Değerleme · ea618006c Yenile'de silme durdurur · 6af68ef31 d4c3-v251 şema iğnesi · ec74a1558 banka-210-goc sütunu + bank-post-izinli keepPosTrace. Geri kalanlar 'Kanıt:' ve rapor
 commit'leri. Yedek dalı `claude/ajan-252-ktapos2` (son ucu teslim iletisinde).
 
 Yeniden koşma (ana oturum; kendi kopyasında):
