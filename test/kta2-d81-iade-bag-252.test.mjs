@@ -133,6 +133,26 @@ describe("KTA-2 (a) d81 — iade bağının kilit dalı yalnız kilit VARKEN yaz
   });
 });
 
+// Mutasyon 'a-satis-alis' (girdinin SQL'i işareti satış iadesinden okumaz) yukarıdaki tabloyu GEÇİYORDU — işaretsizde kilit geçmişi aynı cevabı verir (AYIRT EDİLEMEYEN). Bu yüzden
+// işaretin kuyruk girdisine GELDİĞİ ayrıca okunur: 4b-4'ün yazdığı işaret (kilitliyken true, kilitsizken false) girdide lockMark 1 / 0; işaretsiz belgede alan null.
+describe("KTA-2 (a) — kuyruk girdisi iadenin yazım anı işaretini taşır (lockMark)", () => {
+  const girdi = async (preLock, beklenen) => {
+    const ctx = await boot({ now: NOW });
+    try {
+      const ids = await kur(ctx.api, { preLock });
+      const { createObligationInput } = await import("../server/lib/obligation-input.mjs");
+      const input = createObligationInput({ store: ctx.store }).accountInput(ids.S, "2027-01-15");
+      const mark = id => input.invoices.find(item => item.id === id)?.lockMark;
+      assert.equal(mark(ids.SI), beklenen, `iade lockMark ${mark(ids.SI)}`);
+      assert.equal(mark(ids.SKF), null, "satış faturasında işaret alanı boş");
+    } finally {
+      await ctx.server.close();
+    }
+  };
+  it("kilit 31.12 VARKEN yazılmış satış iadesi → lockMark 1", { timeout: 180_000 }, () => girdi("2026-12-31", 1));
+  it("kilitsizken yazılmış satış iadesi → lockMark 0", { timeout: 180_000 }, () => girdi("", 0));
+});
+
 describe("KTA-2 (a) — yazım anı ölçüsü (returnBondGate): işaret önce, işaretsizde kilit geçmişi; satış ve alış iadesi aynı", () => {
   const history = lockAtOf([{ at: "2027-01-12T08:00:00.000Z", value: "2026-12-31" }]);
   it("işaret true → kural (bugünkü dal); işaret false → kural yok", () => {
