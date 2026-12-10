@@ -4,7 +4,7 @@ Yazan: KTA-POS2 kod ajanı (taban `t252-ktapos2-taban` a2564b477; yedek dalı `c
 tasarım notu `docs/devir/2.5.2-DEVAM/ktapos2-tasarim.md` (adım 0'da, koddan ÖNCE). Bu rapor adım adım yazılır ve her bölüm hemen commit edilir.
 Bu rapordaki sayılar AJANIN BİLDİRDİĞİDİR — ana oturum yeniden koşmadan kanıt değildir (ders 16).
 
-SÜREN KOŞU: (yok — bölüm yazılırken)
+SÜREN KOŞU: mutasyon A bölümü (M01–M09, UTC) — /root/destek-ortam/ktapos2/mut kopyasında, çıktı /root/destek-ortam/ktapos2/mutasyon/mut-a-UTC.*; kesilirse yalnız bu parça yeniden koşulur.
 
 ## 1. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞ (önce → sonra)
 
@@ -90,7 +90,8 @@ seçeneğinde (Borç ve Alacakları Aktar / Sadece Bakiye) ve iki veri kaynağı
 | Stok Hareketleri (Ocak) | 0 satır | yalnız 2 Açılış Stoku satırı; "Açılış Stoku Değeri = 1.300,00 TL" | iz satırı YOK |
 | Stok Özeti (Ocak) | Dönem Başı 16 / 5 | Dönem Başı 0, Giriş 16 / 5 (açılış giriş olarak); Dönem Sonu miktar / fiyat / değer ve özet = devirsiz | sütun dağılımı devrin genel gösterimi (POS'tan bağımsız) — §SONRAKİ DEVİR TURUNA |
 | Mutabakat stok kuralı (stock:qty) | yeşil | yeşil | |
-| Maliyet (Stok Değerleme) | — | (HIZ / komşu bölümünde) | |
+| Maliyet (Stok Değerleme, 31.01.2027) | DBS 1.300, Açılış 0; DSS 1.300; Toner 5 / 500 / 100, Kağıt 16 / 800 / 50 (ortalama) | DBS 0, Açılış 1.300; DSS, SMM payı, ürün miktar / değer / birim maliyet = devirsiz | DBS ↔ Açılış sütun ayrımı devrin genel gösterimi (Stok Özeti ile aynı sınıf; POS'tan bağımsız) — §SONRAKİ DEVİR TURUNA. Sınama DBS + açılış toplamını karşılaştırır (kabul3 iki TZ 40 / 40; ham ayrım kabul2 kanıtında) |
+| Devri Yenile (düzeltmesiz Bitir) sonrası | — | iz satırları yeni çalışmanın kimliğine geçer (eski kimlikte 0), iz sayısı / tutarı, Stok Listesi, Ocak 108, Kullanıcı Raporu tahsilatı, Mutabakat aynı | kabul3 |
 
 ## 6. POS İADESİ TABLOSU (S-KTAPOS-1 = B)
 
@@ -130,7 +131,7 @@ zararsız).
 | Taban (türler durdurur) | kabul `before` | kuru koşu 409 `on-denetim` "bu tür yeni yıla bu sürümde taşınamıyor" (iki TZ kırmızı) |
 | İzi rolsüz bırakan | kabul stok tarafı / kayıt | Toner 0 (5 − 5); Kullanıcı Raporu Tahsilat 1.400 (0 değil) |
 | Kısmi kaydın BÜTÜNÜNÜ taşıyan | Ocak 108 borcu, iz tutarı, Devir Raporu | 2.220 yerine 3.520; iz 1.800 / 600 |
-| Komisyonu bütün taksitlerden alan | Devir Raporu komisyonu, 653 | 59,50 yerine 111,50 |
+| Komisyonu bütün taksitlerden alan | Devir Raporu komisyonu, 653 | 59,50 yerine 118,50 (90 + 21 + 7,50) |
 | İade tavanı 'taşınan kısım' | (2b) yeni yıl 600 | devirlide 409 (devirsiz 200) |
 | İade tavanı 'yalnız yeni yıl iadeleri' (taşınan 400 + 600 = 1.000 ≤ 1.200) | (2b) ikinci 200 | devirlide 200 (devirsiz 409 "önceki iadeler 1.100,00 TL") |
 | ≤K iadeli kısmiyi durduran | (2b) `before` | devirliKur 409 |

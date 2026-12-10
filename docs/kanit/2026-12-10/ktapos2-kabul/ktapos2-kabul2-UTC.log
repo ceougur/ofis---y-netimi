@@ -1,0 +1,405 @@
+TAP version 13
+# (node:2282) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2282) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2282) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2282) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2282) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2282) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden
+    # Subtest: ön koşul (veri tabanı): K'de bekleyen kayıt tahsilatı (1.800 kısmi + 500) ve stok satışı (600 kısmi + 300 + 320); ön izleme durmadan biter
+    ok 1 - ön koşul (veri tabanı): K'de bekleyen kayıt tahsilatı (1.800 kısmi + 500) ve stok satışı (600 kısmi + 300 + 320); ön izleme durmadan biter
+      ---
+      duration_ms: 6.511993
+      type: 'test'
+      ...
+    # Subtest: Devir Raporu: 'Bekleyen POS' — Ziraat 1.400 (kayıt 900 + Toner 200 + 300; komisyon 45 + 7 + 7,50), Kuruluş 820 (kayıt 500 + Kağıt 320), alt TOPLAM
+    ok 2 - Devir Raporu: 'Bekleyen POS' — Ziraat 1.400 (kayıt 900 + Toner 200 + 300; komisyon 45 + 7 + 7,50), Kuruluş 820 (kayıt 500 + Kağıt 320), alt TOPLAM
+      ---
+      duration_ms: 0.229343
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+    ok 3 - borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+      ---
+      duration_ms: 38.247409
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+    ok 4 - borc-alacak: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+      ---
+      duration_ms: 0.405189
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+    ok 5 - borc-alacak: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+      ---
+      duration_ms: 0.119212
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+    ok 6 - borc-alacak: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+      ---
+      duration_ms: 0.146624
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+    ok 7 - borc-alacak: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+      ---
+      duration_ms: 8.657223
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+    not ok 8 - borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+      ---
+      duration_ms: 0.955584
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0503a9749c6e7c2a/test/devir-ktapos2.test.mjs:268:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        stokDegerleme
+        + actual - expected
+        
+        + '{"date":"2027-01-31","year":2027,"totals":{"dbsMinor":0,"openingMinor":130000,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":0},"negative":[],"clipped":[],"warnings":[],"products":[{"id":"stock-34e761ab-54c9-4046-8876-9d41d1b1d080","code":"","name":"Toner","unit":"Adet","qty":5,"dbsQty":0,"dbsMinor":0,"openingQty":5,"openingMinor":50000,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":100,"basis":"ortalama","valueMinor":50000,"deleted":false},{"id":"stock-2ee4faa8-8033-47e6-be95-574b427a56a0","code":"","name":"Kağıt","unit":"Adet","qty":16,"dbsQty":0,"dbsMinor":0,"openingQty":16,"openingMinor":80000,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":50,"basis":"ortalama","valueMinor":80000,"deleted":false}],"previousYearEnd":{"dbsMinor":0,"openingMinor":0,"purchaseMinor":0,"returnMinor":0,"dssMinor":0,"smmStockMinor":0}}'
+        - '{"date":"2027-01-31","year":2027,"totals":{"dbsMinor":130000,"openingMinor":0,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":0},"negative":[],"clipped":[],"warnings":[],"products":[{"id":"stock-34e761ab-54c9-4046-8876-9d41d1b1d080","code":"","name":"Toner","unit":"Adet","qty":5,"dbsQty":5,"dbsMinor":50000,"openingQty":0,"openingMinor":0,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":100,"basis":"ortalama","valueMinor":50000,"deleted":false},{"id":"stock-2ee4faa8-8033-47e6-be95-574b427a56a0","code":"","name":"Kağıt","unit":"Adet","qty":16,"dbsQty":16,"dbsMinor":80000,"openingQty":0,"openingMinor":0,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":50,"basis":"ortalama","valueMinor":80000,"deleted":false}],"previousYearEnd":{"dbsMinor":0,"openingMinor":200000,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":70000}}'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '{"date":"2027-01-31","year":2027,"totals":{"dbsMinor":130000,"openingMinor":0,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":0},"negative":[],"clipped":[],"warnings":[],"products":[{"id":"stock-34e761ab-54c9-4046-8876-9d41d1b1d080","code":"","name":"Toner","unit":"Adet","qty":5,"dbsQty":5,"dbsMinor":50000,"openingQty":0,"openingMinor":0,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":100,"basis":"ortalama","valueMinor":50000,"deleted":false},{"id":"stock-2ee4faa8-8033-47e6-be95-574b427a56a0","code":"","name":"Kağıt","unit":"Adet","qty":16,"dbsQty":16,"dbsMinor":80000,"openingQty":0,"openingMinor":0,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":50,"basis":"ortalama","valueMinor":80000,"deleted":false}],"previousYearEnd":{"dbsMinor":0,"openingMinor":200000,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":70000}}'
+      actual: '{"date":"2027-01-31","year":2027,"totals":{"dbsMinor":0,"openingMinor":130000,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":0},"negative":[],"clipped":[],"warnings":[],"products":[{"id":"stock-34e761ab-54c9-4046-8876-9d41d1b1d080","code":"","name":"Toner","unit":"Adet","qty":5,"dbsQty":0,"dbsMinor":0,"openingQty":5,"openingMinor":50000,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":100,"basis":"ortalama","valueMinor":50000,"deleted":false},{"id":"stock-2ee4faa8-8033-47e6-be95-574b427a56a0","code":"","name":"Kağıt","unit":"Adet","qty":16,"dbsQty":0,"dbsMinor":0,"openingQty":16,"openingMinor":80000,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":50,"basis":"ortalama","valueMinor":80000,"deleted":false}],"previousYearEnd":{"dbsMinor":0,"openingMinor":0,"purchaseMinor":0,"returnMinor":0,"dssMinor":0,"smmStockMinor":0}}'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0503a9749c6e7c2a/test/devir-ktapos2.test.mjs:274:81)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: borc-alacak: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+    ok 9 - borc-alacak: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+      ---
+      duration_ms: 22.762391
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+    ok 10 - sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+      ---
+      duration_ms: 20.676619
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+    ok 11 - sadece-bakiye: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+      ---
+      duration_ms: 0.302115
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+    ok 12 - sadece-bakiye: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+      ---
+      duration_ms: 0.062098
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+    ok 13 - sadece-bakiye: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+      ---
+      duration_ms: 0.037275
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+    ok 14 - sadece-bakiye: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+      ---
+      duration_ms: 12.918082
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+    not ok 15 - sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+      ---
+      duration_ms: 1.087205
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0503a9749c6e7c2a/test/devir-ktapos2.test.mjs:268:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        stokDegerleme
+        + actual - expected
+        
+        + '{"date":"2027-01-31","year":2027,"totals":{"dbsMinor":0,"openingMinor":130000,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":0},"negative":[],"clipped":[],"warnings":[],"products":[{"id":"stock-34e761ab-54c9-4046-8876-9d41d1b1d080","code":"","name":"Toner","unit":"Adet","qty":5,"dbsQty":0,"dbsMinor":0,"openingQty":5,"openingMinor":50000,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":100,"basis":"ortalama","valueMinor":50000,"deleted":false},{"id":"stock-2ee4faa8-8033-47e6-be95-574b427a56a0","code":"","name":"Kağıt","unit":"Adet","qty":16,"dbsQty":0,"dbsMinor":0,"openingQty":16,"openingMinor":80000,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":50,"basis":"ortalama","valueMinor":80000,"deleted":false}],"previousYearEnd":{"dbsMinor":0,"openingMinor":0,"purchaseMinor":0,"returnMinor":0,"dssMinor":0,"smmStockMinor":0}}'
+        - '{"date":"2027-01-31","year":2027,"totals":{"dbsMinor":130000,"openingMinor":0,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":0},"negative":[],"clipped":[],"warnings":[],"products":[{"id":"stock-34e761ab-54c9-4046-8876-9d41d1b1d080","code":"","name":"Toner","unit":"Adet","qty":5,"dbsQty":5,"dbsMinor":50000,"openingQty":0,"openingMinor":0,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":100,"basis":"ortalama","valueMinor":50000,"deleted":false},{"id":"stock-2ee4faa8-8033-47e6-be95-574b427a56a0","code":"","name":"Kağıt","unit":"Adet","qty":16,"dbsQty":16,"dbsMinor":80000,"openingQty":0,"openingMinor":0,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":50,"basis":"ortalama","valueMinor":80000,"deleted":false}],"previousYearEnd":{"dbsMinor":0,"openingMinor":200000,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":70000}}'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '{"date":"2027-01-31","year":2027,"totals":{"dbsMinor":130000,"openingMinor":0,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":0},"negative":[],"clipped":[],"warnings":[],"products":[{"id":"stock-34e761ab-54c9-4046-8876-9d41d1b1d080","code":"","name":"Toner","unit":"Adet","qty":5,"dbsQty":5,"dbsMinor":50000,"openingQty":0,"openingMinor":0,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":100,"basis":"ortalama","valueMinor":50000,"deleted":false},{"id":"stock-2ee4faa8-8033-47e6-be95-574b427a56a0","code":"","name":"Kağıt","unit":"Adet","qty":16,"dbsQty":16,"dbsMinor":80000,"openingQty":0,"openingMinor":0,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":50,"basis":"ortalama","valueMinor":80000,"deleted":false}],"previousYearEnd":{"dbsMinor":0,"openingMinor":200000,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":70000}}'
+      actual: '{"date":"2027-01-31","year":2027,"totals":{"dbsMinor":0,"openingMinor":130000,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":0},"negative":[],"clipped":[],"warnings":[],"products":[{"id":"stock-34e761ab-54c9-4046-8876-9d41d1b1d080","code":"","name":"Toner","unit":"Adet","qty":5,"dbsQty":0,"dbsMinor":0,"openingQty":5,"openingMinor":50000,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":100,"basis":"ortalama","valueMinor":50000,"deleted":false},{"id":"stock-2ee4faa8-8033-47e6-be95-574b427a56a0","code":"","name":"Kağıt","unit":"Adet","qty":16,"dbsQty":0,"dbsMinor":0,"openingQty":16,"openingMinor":80000,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":50,"basis":"ortalama","valueMinor":80000,"deleted":false}],"previousYearEnd":{"dbsMinor":0,"openingMinor":0,"purchaseMinor":0,"returnMinor":0,"dssMinor":0,"smmStockMinor":0}}'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0503a9749c6e7c2a/test/devir-ktapos2.test.mjs:274:81)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+    ok 16 - sadece-bakiye: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+      ---
+      duration_ms: 19.699275
+      type: 'test'
+      ...
+    # Subtest: iz satırları yeni yılda düzenlenemez / silinemez (dönem kilidi): kayıt tahsilatı izi ve stok satışı izi reddedilir, satırlar yerinde
+    ok 17 - iz satırları yeni yılda düzenlenemez / silinemez (dönem kilidi): kayıt tahsilatı izi ve stok satışı izi reddedilir, satırlar yerinde
+      ---
+      duration_ms: 14.829848
+      type: 'test'
+      ...
+    1..17
+not ok 1 - KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden
+  ---
+  duration_ms: 9252.273967
+  type: 'suite'
+  location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0503a9749c6e7c2a/test/devir-ktapos2.test.mjs:163:60'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:2282) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2282) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2282) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2282) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2282) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2282) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2282) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.4.4 → v2.5.1'in GERÇEK kodundan
+    # Subtest: ön koşul (veri tabanı): K'de bekleyen kayıt tahsilatı (1.800 kısmi + 500) ve stok satışı (600 kısmi + 300 + 320); ön izleme durmadan biter
+    ok 1 - ön koşul (veri tabanı): K'de bekleyen kayıt tahsilatı (1.800 kısmi + 500) ve stok satışı (600 kısmi + 300 + 320); ön izleme durmadan biter
+      ---
+      duration_ms: 0.4141
+      type: 'test'
+      ...
+    # Subtest: Devir Raporu: 'Bekleyen POS' — Ziraat 1.400 (kayıt 900 + Toner 200 + 300; komisyon 45 + 7 + 7,50), Kuruluş 820 (kayıt 500 + Kağıt 320), alt TOPLAM
+    ok 2 - Devir Raporu: 'Bekleyen POS' — Ziraat 1.400 (kayıt 900 + Toner 200 + 300; komisyon 45 + 7 + 7,50), Kuruluş 820 (kayıt 500 + Kağıt 320), alt TOPLAM
+      ---
+      duration_ms: 0.055322
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+    ok 3 - borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+      ---
+      duration_ms: 46.52055
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+    ok 4 - borc-alacak: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+      ---
+      duration_ms: 0.296754
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+    ok 5 - borc-alacak: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+      ---
+      duration_ms: 0.060331
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+    ok 6 - borc-alacak: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+      ---
+      duration_ms: 0.037601
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+    ok 7 - borc-alacak: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+      ---
+      duration_ms: 8.246685
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+    not ok 8 - borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+      ---
+      duration_ms: 0.384907
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0503a9749c6e7c2a/test/devir-ktapos2.test.mjs:268:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        stokDegerleme
+        + actual - expected
+        
+        + '{"date":"2027-01-31","year":2027,"totals":{"dbsMinor":0,"openingMinor":130000,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":0},"negative":[],"clipped":[],"warnings":[],"products":[{"id":"stock-19d14155-21a8-4e83-b02b-98ce425ba18b","code":"","name":"Toner","unit":"Adet","qty":5,"dbsQty":0,"dbsMinor":0,"openingQty":5,"openingMinor":50000,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":100,"basis":"ortalama","valueMinor":50000,"deleted":false},{"id":"stock-dfced83b-e981-4efd-9d4a-06e0c3268bf6","code":"","name":"Kağıt","unit":"Adet","qty":16,"dbsQty":0,"dbsMinor":0,"openingQty":16,"openingMinor":80000,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":50,"basis":"ortalama","valueMinor":80000,"deleted":false}],"previousYearEnd":{"dbsMinor":0,"openingMinor":0,"purchaseMinor":0,"returnMinor":0,"dssMinor":0,"smmStockMinor":0}}'
+        - '{"date":"2027-01-31","year":2027,"totals":{"dbsMinor":130000,"openingMinor":0,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":0},"negative":[],"clipped":[],"warnings":[],"products":[{"id":"stock-19d14155-21a8-4e83-b02b-98ce425ba18b","code":"","name":"Toner","unit":"Adet","qty":5,"dbsQty":5,"dbsMinor":50000,"openingQty":0,"openingMinor":0,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":100,"basis":"ortalama","valueMinor":50000,"deleted":false},{"id":"stock-dfced83b-e981-4efd-9d4a-06e0c3268bf6","code":"","name":"Kağıt","unit":"Adet","qty":16,"dbsQty":16,"dbsMinor":80000,"openingQty":0,"openingMinor":0,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":50,"basis":"ortalama","valueMinor":80000,"deleted":false}],"previousYearEnd":{"dbsMinor":0,"openingMinor":200000,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":70000}}'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '{"date":"2027-01-31","year":2027,"totals":{"dbsMinor":130000,"openingMinor":0,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":0},"negative":[],"clipped":[],"warnings":[],"products":[{"id":"stock-19d14155-21a8-4e83-b02b-98ce425ba18b","code":"","name":"Toner","unit":"Adet","qty":5,"dbsQty":5,"dbsMinor":50000,"openingQty":0,"openingMinor":0,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":100,"basis":"ortalama","valueMinor":50000,"deleted":false},{"id":"stock-dfced83b-e981-4efd-9d4a-06e0c3268bf6","code":"","name":"Kağıt","unit":"Adet","qty":16,"dbsQty":16,"dbsMinor":80000,"openingQty":0,"openingMinor":0,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":50,"basis":"ortalama","valueMinor":80000,"deleted":false}],"previousYearEnd":{"dbsMinor":0,"openingMinor":200000,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":70000}}'
+      actual: '{"date":"2027-01-31","year":2027,"totals":{"dbsMinor":0,"openingMinor":130000,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":0},"negative":[],"clipped":[],"warnings":[],"products":[{"id":"stock-19d14155-21a8-4e83-b02b-98ce425ba18b","code":"","name":"Toner","unit":"Adet","qty":5,"dbsQty":0,"dbsMinor":0,"openingQty":5,"openingMinor":50000,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":100,"basis":"ortalama","valueMinor":50000,"deleted":false},{"id":"stock-dfced83b-e981-4efd-9d4a-06e0c3268bf6","code":"","name":"Kağıt","unit":"Adet","qty":16,"dbsQty":0,"dbsMinor":0,"openingQty":16,"openingMinor":80000,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":50,"basis":"ortalama","valueMinor":80000,"deleted":false}],"previousYearEnd":{"dbsMinor":0,"openingMinor":0,"purchaseMinor":0,"returnMinor":0,"dssMinor":0,"smmStockMinor":0}}'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0503a9749c6e7c2a/test/devir-ktapos2.test.mjs:274:81)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: borc-alacak: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+    ok 9 - borc-alacak: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+      ---
+      duration_ms: 23.97981
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+    ok 10 - sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+      ---
+      duration_ms: 46.192893
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+    ok 11 - sadece-bakiye: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+      ---
+      duration_ms: 0.326825
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+    ok 12 - sadece-bakiye: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+      ---
+      duration_ms: 0.058203
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+    ok 13 - sadece-bakiye: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+      ---
+      duration_ms: 0.089109
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+    ok 14 - sadece-bakiye: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+      ---
+      duration_ms: 7.031816
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+    not ok 15 - sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+      ---
+      duration_ms: 0.222578
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0503a9749c6e7c2a/test/devir-ktapos2.test.mjs:268:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        stokDegerleme
+        + actual - expected
+        
+        + '{"date":"2027-01-31","year":2027,"totals":{"dbsMinor":0,"openingMinor":130000,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":0},"negative":[],"clipped":[],"warnings":[],"products":[{"id":"stock-19d14155-21a8-4e83-b02b-98ce425ba18b","code":"","name":"Toner","unit":"Adet","qty":5,"dbsQty":0,"dbsMinor":0,"openingQty":5,"openingMinor":50000,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":100,"basis":"ortalama","valueMinor":50000,"deleted":false},{"id":"stock-dfced83b-e981-4efd-9d4a-06e0c3268bf6","code":"","name":"Kağıt","unit":"Adet","qty":16,"dbsQty":0,"dbsMinor":0,"openingQty":16,"openingMinor":80000,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":50,"basis":"ortalama","valueMinor":80000,"deleted":false}],"previousYearEnd":{"dbsMinor":0,"openingMinor":0,"purchaseMinor":0,"returnMinor":0,"dssMinor":0,"smmStockMinor":0}}'
+        - '{"date":"2027-01-31","year":2027,"totals":{"dbsMinor":130000,"openingMinor":0,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":0},"negative":[],"clipped":[],"warnings":[],"products":[{"id":"stock-19d14155-21a8-4e83-b02b-98ce425ba18b","code":"","name":"Toner","unit":"Adet","qty":5,"dbsQty":5,"dbsMinor":50000,"openingQty":0,"openingMinor":0,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":100,"basis":"ortalama","valueMinor":50000,"deleted":false},{"id":"stock-dfced83b-e981-4efd-9d4a-06e0c3268bf6","code":"","name":"Kağıt","unit":"Adet","qty":16,"dbsQty":16,"dbsMinor":80000,"openingQty":0,"openingMinor":0,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":50,"basis":"ortalama","valueMinor":80000,"deleted":false}],"previousYearEnd":{"dbsMinor":0,"openingMinor":200000,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":70000}}'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '{"date":"2027-01-31","year":2027,"totals":{"dbsMinor":130000,"openingMinor":0,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":0},"negative":[],"clipped":[],"warnings":[],"products":[{"id":"stock-19d14155-21a8-4e83-b02b-98ce425ba18b","code":"","name":"Toner","unit":"Adet","qty":5,"dbsQty":5,"dbsMinor":50000,"openingQty":0,"openingMinor":0,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":100,"basis":"ortalama","valueMinor":50000,"deleted":false},{"id":"stock-dfced83b-e981-4efd-9d4a-06e0c3268bf6","code":"","name":"Kağıt","unit":"Adet","qty":16,"dbsQty":16,"dbsMinor":80000,"openingQty":0,"openingMinor":0,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":50,"basis":"ortalama","valueMinor":80000,"deleted":false}],"previousYearEnd":{"dbsMinor":0,"openingMinor":200000,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":70000}}'
+      actual: '{"date":"2027-01-31","year":2027,"totals":{"dbsMinor":0,"openingMinor":130000,"purchaseMinor":0,"returnMinor":0,"dssMinor":130000,"smmStockMinor":0},"negative":[],"clipped":[],"warnings":[],"products":[{"id":"stock-19d14155-21a8-4e83-b02b-98ce425ba18b","code":"","name":"Toner","unit":"Adet","qty":5,"dbsQty":0,"dbsMinor":0,"openingQty":5,"openingMinor":50000,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":100,"basis":"ortalama","valueMinor":50000,"deleted":false},{"id":"stock-dfced83b-e981-4efd-9d4a-06e0c3268bf6","code":"","name":"Kağıt","unit":"Adet","qty":16,"dbsQty":0,"dbsMinor":0,"openingQty":16,"openingMinor":80000,"purchaseQty":0,"purchaseMinor":0,"returnQty":0,"returnMinor":0,"unitCost":50,"basis":"ortalama","valueMinor":80000,"deleted":false}],"previousYearEnd":{"dbsMinor":0,"openingMinor":0,"purchaseMinor":0,"returnMinor":0,"dssMinor":0,"smmStockMinor":0}}'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0503a9749c6e7c2a/test/devir-ktapos2.test.mjs:274:81)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+    ok 16 - sadece-bakiye: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+      ---
+      duration_ms: 16.659708
+      type: 'test'
+      ...
+    # Subtest: iz satırları yeni yılda düzenlenemez / silinemez (dönem kilidi): kayıt tahsilatı izi ve stok satışı izi reddedilir, satırlar yerinde
+    ok 17 - iz satırları yeni yılda düzenlenemez / silinemez (dönem kilidi): kayıt tahsilatı izi ve stok satışı izi reddedilir, satırlar yerinde
+      ---
+      duration_ms: 13.33541
+      type: 'test'
+      ...
+    1..17
+not ok 2 - KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.4.4 → v2.5.1'in GERÇEK kodundan
+  ---
+  duration_ms: 8259.738155
+  type: 'suite'
+  location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0503a9749c6e7c2a/test/devir-ktapos2.test.mjs:163:60'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:2282) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2282) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-POS2 — kendi ≤K iadesi olan kısmi kayıt taşınır ((2b)); yeni yıl iadesinin tavanı kaydın BÜTÜNÜ (S-KTAPOS-1 = B): devirli = devirsiz (iki seçenek)
+    # Subtest: ön koşul: K'de kısmi kayıt (iki taksit geçti) + kendi ≤K iadesi (500: son taksitten 400, ikinciden 100)
+    ok 1 - ön koşul: K'de kısmi kayıt (iki taksit geçti) + kendi ≤K iadesi (500: son taksitten 400, ikinciden 100)
+      ---
+      duration_ms: 0.392241
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: devir 'done'; satış ve iade yalnız bekleyen kısımla taşındı (400 / 400); satışın bütünü devir_base'te (1.200, ≤K'de kalan iade 100)
+    ok 2 - borc-alacak: devir 'done'; satış ve iade yalnız bekleyen kısımla taşındı (400 / 400); satışın bütünü devir_base'te (1.200, ≤K'de kalan iade 100)
+      ---
+      duration_ms: 0.313395
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: devir 'done'; satış ve iade yalnız bekleyen kısımla taşındı (400 / 400); satışın bütünü devir_base'te (1.200, ≤K'de kalan iade 100)
+    ok 3 - sadece-bakiye: devir 'done'; satış ve iade yalnız bekleyen kısımla taşındı (400 / 400); satışın bütünü devir_base'te (1.200, ≤K'de kalan iade 100)
+      ---
+      duration_ms: 0.095882
+      type: 'test'
+      ...
+    # Subtest: yeni yıl iadesi: 600 kabul, sonra 200 ret ('satış 1.200,00 TL, önceki iadeler 1.100,00 TL, bu iade 200,00 TL') — iki dosyada AYNI; iade taksiti, 108 / 102 / 653, POS bekleyen, Mutabakat aynı (DERS 59 e)
+    ok 4 - yeni yıl iadesi: 600 kabul, sonra 200 ret ('satış 1.200,00 TL, önceki iadeler 1.100,00 TL, bu iade 200,00 TL') — iki dosyada AYNI; iade taksiti, 108 / 102 / 653, POS bekleyen, Mutabakat aynı (DERS 59 e)
+      ---
+      duration_ms: 430.276398
+      type: 'test'
+      ...
+    1..4
+ok 3 - KTA-POS2 — kendi ≤K iadesi olan kısmi kayıt taşınır ((2b)); yeni yıl iadesinin tavanı kaydın BÜTÜNÜ (S-KTAPOS-1 = B): devirli = devirsiz (iki seçenek)
+  ---
+  duration_ms: 7821.199596
+  type: 'suite'
+  ...
+# (node:2282) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-POS2 — kayıt tahsilatı + stok satışı izli devir → Devri Geri Al → eski yıl AYNEN → yeniden devir aynı iz ve sayılar
+    # Subtest: takas 'done' → Geri Al → veri özeti devir öncesiyle aynı, iz yok, kayıtlar bütün tutarıyla → yeniden takas 'done': iz (2 kayıt + 3 stok satırı), Stok Listesi ve Ocak 108 aynı
+    ok 1 - takas 'done' → Geri Al → veri özeti devir öncesiyle aynı, iz yok, kayıtlar bütün tutarıyla → yeniden takas 'done': iz (2 kayıt + 3 stok satırı), Stok Listesi ve Ocak 108 aynı
+      ---
+      duration_ms: 5667.79737
+      type: 'test'
+      ...
+    1..1
+ok 4 - KTA-POS2 — kayıt tahsilatı + stok satışı izli devir → Devri Geri Al → eski yıl AYNEN → yeniden devir aynı iz ve sayılar
+  ---
+  duration_ms: 5677.815069
+  type: 'suite'
+  ...
+# Subtest: KTA-POS2 — kayıt tahsilatı + stok satışı izli devir → Devri Yenile (düzeltmesiz Bitir) → yeniden başlatma: iz bir kez, yeni çalışmada; sayılar aynı
+    # Subtest: iz 2 kayıt + 3 stok satırı (yeni çalışma kimliğiyle), Stok Listesi, Ocak 108, Kullanıcı Raporu, Mutabakat yenilemeden öncekiyle aynı
+    ok 1 - iz 2 kayıt + 3 stok satırı (yeni çalışma kimliğiyle), Stok Listesi, Ocak 108, Kullanıcı Raporu, Mutabakat yenilemeden öncekiyle aynı
+      ---
+      duration_ms: 3660.269813
+      type: 'test'
+      ...
+    1..1
+ok 5 - KTA-POS2 — kayıt tahsilatı + stok satışı izli devir → Devri Yenile (düzeltmesiz Bitir) → yeniden başlatma: iz bir kez, yeni çalışmada; sayılar aynı
+  ---
+  duration_ms: 3675.732159
+  type: 'suite'
+  ...
+1..5
+# tests 40
+# suites 5
+# pass 36
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35225.999101
