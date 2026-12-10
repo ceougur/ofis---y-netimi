@@ -2,7 +2,7 @@
 
 Taban: t252-kta2-taban (2b5262568). Yedek dalı: claude/ajan-252-ktaiade.
 
-SÜREN KOŞU: kâhin karşılaştırması (test:kahin-cari, test:kahin-defter, test:surucu-muhasebe; iki TZ) — başlangıç 10.12 05:19 UTC, kanıt /root/destek-ortam/ktaiade/kanit (ktaiade-kahin-*).
+SÜREN KOŞU: (1) kâhin karşılaştırması (test:kahin-cari, test:kahin-defter, test:surucu-muhasebe; iki TZ; sen + taban) — başlangıç 10.12 05:18 UTC, kanıt /root/destek-ortam/ktaiade/kanit (ktaiade-kahin-*); sen UTC kahin-cari 05:29'da bellek sınırında öldürüldü (çıkış 137, BELİRSİZ — yeniden koşulacak). (2) mutasyon (9 mutant × iki TZ) — başlangıç 05:53 UTC, /root/destek-ortam/ktaiade/mutasyon.
 
 ## 0 — Tasarım ve taban yeniden üretimi
 - docs/devir/2.5.2-DEVAM/ktaiade-tasarim.md (commit b3a566475); ham çıktı docs/kanit/2026-12-10/ktaiade-0/ (iki TZ sayıları aynı).
