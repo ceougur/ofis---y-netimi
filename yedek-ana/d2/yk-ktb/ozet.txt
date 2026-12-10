@@ -5,3 +5,5 @@
 05:56:37 KOPYALAR: YENİ 171c5ccf7, ESKİ a95d08a5f + 7 dosya, O2 dadb5f026 + 1 dosya; ürün kodu farkı O2↔taban: 
 05:56:39 BAŞLA yk-ktb-yeni-UTC (TZ=UTC) yük 3.15 4.36 5.25; grup bellek 10570 / 13674 MB, failcnt 1634891
 06:06:55 BİTTİ yk-ktb-yeni-UTC çıkış 0; # tests 26 # pass 26 # fail 0 # cancelled 0 # skipped 0 ; grup bellek 11874 / 13674 MB, failcnt 1678595
+06:06:58 BAŞLA yk-ktb-eski-UTC (TZ=UTC) yük 9.56 4.18 4.22; grup bellek 11755 / 13674 MB, failcnt 1678595
+06:07:52 BİTTİ yk-ktb-eski-UTC çıkış 1; # tests 26 # pass 13 # fail 13 # cancelled 0 # skipped 0 ; grup bellek 12053 / 13674 MB, failcnt 1678595
