@@ -879,7 +879,9 @@ MUTANTLAR = [
     ("B159 S-K4B4-1 = A: Düzenle iadenin kilit ölçüsünü düzenleme anına taşır (B okuması)",
      [("        self._s83_susma(d, k, dg)                    # S83 A dışı", "        k.kilit = d.kilit; self._s83_susma(d, k, dg)                    # S83 A dışı")]),
     ("B158 İ17-13: kilitli dönemdeki POS iadesinin susması bütün senaryoyu susturur",
-     [('                raise PosIadeSus(f"senaryo hatası: S-SUR-1 — POS iadesi ({m.kaynak}', '                raise AssertionError(f"senaryo hatası: S-SUR-1 — POS iadesi ({m.kaynak}')]),
+     # bakım 19 (İ19-1): bağsız / kartlı kol SUS'tan çıktı — eski parçanın raise'i yalnız "tahsilat hiçbir dosyada yok" (senaryo hatası) yoluna kaldı, mutant EŞDEĞER oldu
+     # (KC-39 tam mutasyonunda SAĞ KALDI). Parça, kalan canlı SUS'a (KS39-1 — İ19-2) taşındı: susma o carinin raporu yerine bütün senaryoyu düşürür → s193d kırmızı
+     [('                    raise PosIadeSus(f"senaryo hatası: KS39-1 — POS iadesi ({m.kaynak}', '                    raise AssertionError(f"senaryo hatası: KS39-1 — POS iadesi ({m.kaynak}')]),
 
     # ---------------------------------------------------------------------------------------------- kâhin bakımı 18 / K-D 6 (README İ18-1 … İ18-6; her yeni kuralın tersi)
     ("B160 İ18-1 (a) S-KC37-1 = A okuması: kilitli / devredilmiş dönemde faturaya bağlı POS tahsilatının iadesi kapanışı değiştirir (bugünkü SUS'a döner)",
