@@ -1941,6 +1941,32 @@ export const MIGRATIONS = [
       });
     },
   },
+  {
+    version: 67,
+    name: "v2.5.2 KTA-POS2 bekleyen POS izinin rolü (stock_moves / payments devir_role, payments devir_run) ve kısmi taşınan POS kaydının asıl değerleri (pos_sales.devir_base; yalnız ekleyici)",
+    up(store) {
+      // 2.5.2 KTA-POS2 (S-KTAPOS-2 = A, S-KTAPOS-1 = B — kullanıcı 10.12.2026 11:10 UTC; BAŞ MİMAR KARARI BM-KTAPOS-R (2) seçenek A; tasarım docs/devir/2.5.2-DEVAM/ktapos2-tasarim.md §2):
+      // K'de bankaya geçmemiş POS kaydının kayıt (dosya) tahsilatı ya da stok satışı olan ≤K modül satırı yeni yıl dosyasında İZ olarak kalır (lib/devir/apply.mjs keepPosTrace) —
+      // devrin var olan 'devir koşusu' işaretiyle (devir_run) ve cari izindeki gibi rolüyle (devir_role 'pos'; göç 62). Stok / kayıt okuyucuları izi süzer (miktar 0, tutar 0), para
+      // okuyucuları POS kaydının karşılığı olarak okur. payments'ta devir_run yoktu (göç 56 atlamıştı) — iz budama, Devri Yenile ve Geri Al'da aynı düzenle tanınsın diye eklenir.
+      // pos_sales.devir_base: yeni yıl kopyasında kısmi taşınan kaydın asıl değerleri (JSON) — POS iade denetimi devirsizdeki üst sınırı ve dağılımı onunla kurar (lib/bank/pos.mjs).
+      // Eski bütün satırlar '' (devirsiz dosyada hiçbir sayı değişmez). Satırları yalnız devir uygulayıcısı yazar. Kısmi dizinler: boş değer yer tutmaz. Eşgüçlü.
+      store.raw("migration.v67", () => {
+        const table = name => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", name));
+        if (table("stock_moves")) {
+          addColumn(store, "stock_moves", "devir_role", "TEXT NOT NULL DEFAULT ''");
+          store.exec("CREATE INDEX IF NOT EXISTS idx_stock_moves_devir_role ON stock_moves(devir_role) WHERE devir_role <> ''");
+        }
+        if (table("payments")) {
+          addColumn(store, "payments", "devir_run", "TEXT NOT NULL DEFAULT ''");
+          addColumn(store, "payments", "devir_role", "TEXT NOT NULL DEFAULT ''");
+          store.exec("CREATE INDEX IF NOT EXISTS idx_payments_devir_run ON payments(devir_run) WHERE devir_run <> ''");
+          store.exec("CREATE INDEX IF NOT EXISTS idx_payments_devir_role ON payments(devir_role) WHERE devir_role <> ''");
+        }
+        if (table("pos_sales")) addColumn(store, "pos_sales", "devir_base", "TEXT NOT NULL DEFAULT ''");
+      });
+    },
+  },
 ];
 /** Excel / Sheets "Açılış portföyü" evrakının ilk olay notu (routes/cheques.mjs OPENING_PORTFOLIO_NOTE ile AYNI metin; göç 49). */
 const OPENING_PORTFOLIO_NOTE = "Açılış portföyü (Excel/Sheets)";

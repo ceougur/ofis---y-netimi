@@ -80,7 +80,7 @@ describe("D4a TUR 6 — İş 5: v2.5.1'in GERÇEK verisinde zincirleme göç (54
 
   it("göç: şema 63; göç öncesi yedek alındı; satır sayıları aynen; yeni tablolar boş; Mutabakat yeşil (devirsiz dosya)", async () => {
     const store = devirsiz.side.store;
-    assert.equal(store.get("PRAGMA user_version").user_version, 63);
+    assert.equal(store.get("PRAGMA user_version").user_version, 67); // KTA-POS2: BEKLENTİ BİLEREK DEĞİŞTİ (göç 67 — bekleyen POS izinin rolü)
     const names = readdirSync(path.join(devirsiz.root, "backups"), { recursive: true }).map(String);
     assert.ok(names.some(name => name.includes("pre-migration-v63")), `göç öncesi yedek: ${names.join(", ")}`);
     for (const [table, n] of Object.entries(OLD.sayilar)) assert.equal(store.get(`SELECT COUNT(*) AS n FROM ${table}`).n, n, `${table} satır sayısı`);
