@@ -1,0 +1,32 @@
+{
+  "ad": "s7d-muh-model-UTC",
+  "komut": "python3 -I -B test/bagimsiz/muhasebe/test_model.py",
+  "commit": "83887143b60642cbfdac0b0780417a73f0b2cb9b",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T15:32:26.404Z",
+  "sure_sn": 85.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 365,
+    "gecen": 365,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/s7d/kanit/2026-12-10/s7d-muh-model-UTC.log",
+  "klasor": "/root/destek-ortam/ana-yk/s7c-ci",
+  "ham_cikti_sha256": "5925972a3519eb9ba671bdd7b958b8dfe6f7082d028c092212db19896ec0b4e4",
+  "ham_cikti_bayt": 518
+}
