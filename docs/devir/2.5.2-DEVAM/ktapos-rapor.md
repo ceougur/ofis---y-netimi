@@ -1,6 +1,6 @@
 # KTA-POS — rapor taslağı (adım adım yazılır; son hâli ajanın son iletisidir)
 
-SÜREN KOŞU: yok (10.12.2026).
+SÜREN KOŞU: komşu koşusu parça 00 (31 dosya) UTC + Europe/Istanbul — /root/destek-ortam/ktapos/komsu-kos.sh; kesilirse yalnız yarım parça yeniden (parça listeleri /root/destek-ortam/ktapos/k-parca-0*).
 
 ## Durum
 - Adım 0 tasarım notu: 387be0e7b (docs/devir/2.5.2-DEVAM/ktapos-tasarim.md); taban yeniden üretimi: b37552c90 (docs/kanit/2026-12-10/ktapos-taban-yeniden-uretim/).
@@ -12,3 +12,5 @@ SÜREN KOŞU: yok (10.12.2026).
 - Madde 7 (POS iadesi ölçümü): a48c1e61e — dört iade devirli = devirsiz; kısmi kaydın iade tavanı AYRIŞIYOR (devirsiz 1.200'e göre kabul, devirli 400'e göre ret) → S-KTAPOS-1.
 - Madde 3 (kayıt tahsilatı) + 4 (stok satışı): KODLANMADI → 'SONRAKİ DEVİR TURUNA' + BAŞ MİMAR KARARI GEREKİYOR (stok izi ya Mutabakat'ın "miktar > 0" kuralına ya da
   Devri Yenile'nin devir_run silmesine (renew.mjs — yazılmaz) çarpıyor; ayrıntı son raporda). İletileri dürüst (madde 5).
+- v2.5.1 gerçek kod verisi + Geri Al → yeniden devir: 549fb423f (tabanda 409 ile kırmızı).
+- Mutasyon: 9a8864b75 — 11 mutant iki TZ'de öldü (docs/kanit/2026-12-10/ktapos-mutasyon/).
