@@ -326,3 +326,16 @@ Yıl Sonu Devri bölümüne kısa hap: "Bankaya henüz geçmemiş POS tahsilatla
 - DOĞRULANMADI: case-collections (Kasa tahsilat raporunda POS izinin 0 sayılması) ve ledger devirDate yolu için ayrı kalıcı test YOK (kabul testi dolaylı okuyor; mutant tablosunda bu iki satır yok).
 - DENENMEYEN: taşınamayan alt durumların yalnız 'fatura-pesini' denendi (birim + devir-hiz-onizleme); kayit-tahsilati, stok-satisi, kismi-aktarim, onarim, banka-fisi, kaynaksiz ve 'bakiye tutmuyor' satırı test edilmedi (ileti kodu okundu). Devri Yenile POS izli dosyada (D4c TUR 2). Windows (CI'de görülecek). 1 milyon satır (S-HIZ20-1: son adayda UD). İki şirket. HIZ İstanbul'da koşulmadı (UTC ABBA + OLC_POS).
 - Ders listesinden uygulananlar: 2, 3, 5 (kâhin kodu görmeden; taban ↔ yeni), 6, 7 (taban kırmızısı + 28 mutant), 10 / 58 / 60 (komşu taraması, tarayıcılar, mutabakat / güvenilirlik ayrı satır), 12 (e2e insan hızı + klavye), 13 (sahte saat), 15 / 52 (ABBA, özel kilit, loadavg), 17 (v2.5.1 gerçek kodu verisi), 23 (eski kod ayrı worktree), 24 (disk), 36, 44, 47 / 53, 55 (parça ≤ 30 dk), 56, 59.
+
+## 28. COMMIT'LER, DAL UCU, YENİDEN KOŞMA KOMUTLARI
+Commit'ler (taban fdc1f9dd8 → uç; kod: c49e99ffb, e4e5008ba, b5c8d093d, 0ce9e0983, 88e8de992, 5a607be48, 4b9c7c2e2, f8e81885c — kalanı rapor / kanıt): `git log --oneline fdc1f9dd8..claude/ajan-252-kta-x` (30 commit).
+Dal ucu: `git ls-remote origin claude/ajan-252-kta-x` → (son iletide yazılır).
+Yeniden koşma (dal ucunda; çalışma kökünde):
+- Birim: `TZ=UTC HUKUK_LICENSE_URL=http://127.0.0.1:9 node --test test/devir-kta-x-pos.test.mjs` ve `TZ=Europe/Istanbul …` (beklenen 25 / 25).
+- Taban kırmızısı: `git worktree add --detach <ayrı klasör> fdc1f9dd8`, yeni test dosyasını oraya kopyala, aynı komut (beklenen 1 geçti / 2 başarısız / 22 iptal; neden 409 'Ön Denetim Devri Durdurdu', `["pos-bekleyen"]`).
+- E2E: `TZ=UTC HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 node --disable-warning=ExperimentalWarning test/e2e/senaryo-kta-x-pos-devir-252.mjs` (beklenen 23 / 23; ekran görüntüleri çıktı klasöründe).
+- Komşu: test/ taraması listesi docs/kanit/2026-12-09/kta-x-komsu/*.json'daki `komut` alanında AYNEN (12 parça, --test-concurrency=1).
+- Kâhin: `npm run test:kahin-cari`, `npm run test:kahin-defter` (iki TZ; taban kopyasında da).
+- Mutasyon: docs/kanit/2026-12-09/kta-x-mutant2/ (mutant listesi ve özetler; M14 ayrı).
+- Hız: docs/kanit/2026-12-09/kta-x-hiz/ (betik + ABBA çıktıları; `flock -x -w 3600 /root/destek-ortam/olcum.lock`).
+Temizlik: taban kopyası (diskteki worktree) ve geçici klasör kaldırıldı; mutasyon kopyası daha önce kaldırılmıştı. /dev/shm'deki eski taban worktree'sinin git kaydı (kapsayıcı yeniden başlamasıyla klasörü silinmiş) budanmadı — `git worktree prune` başka ajanların kayıtlarına da dokunabileceği için ana oturuma bırakıldı.
