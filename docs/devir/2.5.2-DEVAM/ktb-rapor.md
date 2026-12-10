@@ -114,6 +114,7 @@ Kanıt: docs/kanit/2026-12-10/ktb-eski/, ktb-yeni-*, ktb-e2e-sirayla-*. Not: gö
 | c1 002 sıfırlaması 001'in dosyasına dokunur | app.mjs | ktb-o2 | 4/4 kırmızı | 4/4 kırmızı | 001 tablo farkı |
 | d1 devir satırı yine önce (summaryLast kalkar) | lib/receivable-aging.mjs | ktb-tur11-kabul | 4/8 kırmızı | 4/8 kırmızı | dilimler + Nakit Akış farkı |
 | d2 overview düzeltmesi geri (taban dosyası) | routes/overview.mjs | ktb-tur11-kabul | 4/8 kırmızı | 4/8 kırmızı | yetkisiz gözde Satış / Alış faturası yok |
+b1 / b2 donmuş satırların SQL toplamıyla yazılan son kodda (1470bd458) YENİDEN uygulandı (mut.py güncellendi) — iki TZ'de yine 1/3 kırmızı, neden 'satır yok'.
 Yaşayan mutant: yok (a2'nin testi güçlendirildi — 4c945c8c5). Kanıt: docs/kanit/2026-12-10/ktb-mutant/.
 
 ## KURU BİRLEŞİM (`git merge-tree --write-tree --name-only HEAD <uç>`, HEAD 53d24293d)
