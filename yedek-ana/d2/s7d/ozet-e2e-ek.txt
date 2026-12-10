@@ -3,3 +3,5 @@
 16:31:57 BİTTİ s7d-e2e-senaryo-d5-v251-devir-252-UTC-ek çıkış 0; [kanit] s7d-e2e-senaryo-d5-v251-devir-252-UTC-ek: GEÇTİ · çıkış 0 · 17/17 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit c319431 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
 16:31:59 BAŞLA s7d-e2e-senaryo-d5t2-devirsiz-UTC-ek yük 0.71 1.58 1.88
 16:36:39 BİTTİ s7d-e2e-senaryo-d5t2-devirsiz-UTC-ek çıkış 0; [kanit] s7d-e2e-senaryo-d5t2-devirsiz-UTC-ek: GEÇTİ · çıkış 0 · 23/23 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit c319431 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+16:36:41 BAŞLA s7d-e2e-senaryo-d5t3-v251-UTC-ek yük 0.46 1.05 1.60
+16:36:55 BİTTİ s7d-e2e-senaryo-d5t3-v251-UTC-ek çıkış 0; [kanit] s7d-e2e-senaryo-d5t3-v251-UTC-ek: GEÇTİ · çıkış 0 · 20/20 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit c319431 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
