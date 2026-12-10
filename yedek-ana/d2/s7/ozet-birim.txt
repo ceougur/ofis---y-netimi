@@ -1,2 +1,4 @@
 11:47:24 BAŞLADI s7 a81f6f6e9; yük 2.62 3.37 4.11 2/182 25129; disk 27G; grup bellek 12742 / 13674 MB, failcnt 3779669
 11:47:24 LİSTE: tüm birim 853 dosya (3 parça × ≤285), komşu 580 dosya (2 parça × ≤290)
+11:47:26 BAŞLA s7-tam-UTC-p00 (TZ=UTC) yük 2.49 3.33 4.10; grup bellek 12744 / 13674 MB, failcnt 3779669
+12:06:14 BİTTİ s7-tam-UTC-p00 çıkış 1; # tests 2423 # pass 2421 # fail 2 # cancelled 0 # skipped 0 ; grup bellek 12136 / 13674 MB, failcnt 3779669
