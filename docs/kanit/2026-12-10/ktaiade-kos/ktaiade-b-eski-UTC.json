@@ -1,0 +1,58 @@
+{
+  "ad": "ktaiade-b-eski-UTC",
+  "komut": "node --test test/devir-ktaiade-b-iade.test.mjs",
+  "commit": "2b5262568214189073485a7b895c000ed2a70b57",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T04:51:56.151Z",
+  "sure_sn": 3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 7,
+    "gecen": 2,
+    "basarisiz": 5,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 5 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "KTA-IADE (b) — S-DKD2-3 = A: devirden sonra geçen yılın faturasına iade (devirli = devirsiz K kilitli eş) › iade penceresi: geçen yılın faturası '<yıl> (Devredilmiş Yıl)' grubunda, salt okunur; iade edilebilir = arşiv miktarı − arşivdeki iade (3 − 1 = 2)",
+      "konum": "test/devir-ktaiade-b-iade.test.mjs:112:3",
+      "hata": "devirli: arama listesinde inv1 yok"
+    },
+    {
+      "ad": "KTA-IADE (b) — S-DKD2-3 = A: devirden sonra geçen yılın faturasına iade (devirli = devirsiz K kilitli eş) › ret: K ve öncesi tarih (kilit), kalanı aşan miktar, arşivde olmayan fatura (dört alanlı ileti) — devirli = devirsiz",
+      "konum": "test/devir-ktaiade-b-iade.test.mjs:129:3",
+      "hata": "Cannot read properties of undefined (reading 'id')"
+    },
+    {
+      "ad": "KTA-IADE (b) — S-DKD2-3 = A: devirden sonra geçen yılın faturasına iade (devirli = devirsiz K kilitli eş) › iade yazılır: X 1 adet (600 — inv1 kapanır, inv2 100 kalır), Y 1 adet (300 — taksitli; kart küçülmez), Z 1 adet (480 — kapanmış fatura); arşiv dosyası DEĞİŞMEZ",
+      "konum": "test/devir-ktaiade-b-iade.test.mjs:162:3",
+      "hata": "devirli: X arama listesinde yok"
+    },
+    {
+      "ad": "KTA-IADE (b) — S-DKD2-3 = A: devirden sonra geçen yılın faturasına iade (devirli = devirsiz K kilitli eş) › sonuç devirli = devirsiz: bakiye, Açık Faturalar, gecikmiş, kart, Alacak Yaşlandırma, KDV Özeti (Ocak), stok, Hesap Mizanı 610/191/120, Cari Mizanı, Mutabakat",
+      "konum": "test/devir-ktaiade-b-iade.test.mjs:198:3",
+      "hata": "devirli: 120 farkı {\"100\":0,\"120\":0,\"153\":0,\"191\":0,\"391\":0,\"600\":0,\"610\":0,\"621\":0} · 0 !== -1380 (beklenen -1380, gelen 0)"
+    },
+    {
+      "ad": "KTA-IADE (b) — S-DKD2-3 = A: devirden sonra geçen yılın faturasına iade (devirli = devirsiz K kilitli eş) › e-Belge (yalnız XML üretimi — ağ yok): iade belgesinde asıl belgeye başvuru (BillingReference: belge no + tarih) devirli = devirsiz",
+      "konum": "test/devir-ktaiade-b-iade.test.mjs:253:3",
+      "hata": "iade kartı: 404 {\"ok\":false,\"error\":\"Fatura bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    }
+  ],
+  "ham_cikti": "../../../root/destek-ortam/ktaiade/kanit/2026-12-10/ktaiade-b-eski-UTC.log",
+  "klasor": "/dev/shm/ktaiade-eski",
+  "ham_cikti_sha256": "f83cceadc6cc3887087734217e3cf2c031e074646b2e9b8fac0bb1eda6948841",
+  "ham_cikti_bayt": 10945
+}

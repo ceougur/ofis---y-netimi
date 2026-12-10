@@ -1,0 +1,32 @@
+{
+  "ad": "ktaiade-komsu-p03-UTC",
+  "komut": "node --test --test-concurrency=2 test/devir-d4on-belge-temizligi-251.test.mjs test/devir-d4on-yedek-tasima-251.test.mjs test/devir-d4on-yol-251.test.mjs test/devir-d5-saf.test.mjs test/devir-d5t2-saf.test.mjs test/devir-d5t3-saf.test.mjs test/devir-hiz-onizleme.test.mjs test/devir-hiz-yedek.test.mjs test/devir-kta-is9-mahsup.test.mjs test/devir-kta-ks362-tur.test.mjs test/devir-kta-v251.test.mjs test/devir-kta-x-pos.test.mjs test/devir-kta-yenile-geri-al.test.mjs test/devir-ktaiade-a-acik.test.mjs test/devir-ktaiade-b-alis.test.mjs test/devir-ktaiade-b-iade.test.mjs test/devir-ktaiade-b-v251.test.mjs test/devir-ktaiade-b-yenile.test.mjs test/devir-ktaiade-c-iade-kalemi.test.mjs test/dkfix-s234-kapali-kart-250.test.mjs test/ebelge-240-ek-secenekler.test.mjs test/ebelge-uygunluk.test.mjs test/einvoice-edm.test.mjs test/ekstre-ayrinti-245.test.mjs test/ekstre-ayrinti-247.test.mjs test/ertelenen-224.test.mjs test/fatura-215.test.mjs test/fatura-216.test.mjs test/fatura-217.test.mjs test/fatura-244-numara-tarih-onay.test.mjs test/fatura-durum-222.test.mjs test/fatura-liste-243-fark.test.mjs test/gg243-dar-kontrol-ek.test.mjs test/gg243-dar2-iade-sira.test.mjs test/goc-243-iade-ref.test.mjs test/goc-246-iade-bagi.test.mjs test/guvenilirlik-221-ariza.test.mjs test/guvenilirlik-221-bulgular.test.mjs test/guvenilirlik-221-goc.test.mjs test/guvenilirlik-221-rastgele.test.mjs test/guvenilirlik-221-tatbikat.test.mjs test/hesap-plani-sinif-250.test.mjs test/iade-210-fazla-tahsilat.test.mjs test/iade-210-onarim.test.mjs",
+  "commit": "648bd634300813e52f56e0455924bccc258caf08",
+  "dal": "worktree-agent-aa1d805e344370971",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T11:02:54.139Z",
+  "sure_sn": 205.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 548,
+    "gecen": 548,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ktaiade/kanit/2026-12-10/ktaiade-komsu-p03-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971",
+  "ham_cikti_sha256": "d364801cc3941d11eea719b60077549a7463b3387752cfe4ded90eb8578e79c1",
+  "ham_cikti_bayt": 211070
+}

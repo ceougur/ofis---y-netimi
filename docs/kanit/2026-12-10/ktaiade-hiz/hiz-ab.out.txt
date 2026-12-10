@@ -1,0 +1,54 @@
+kilit alındı 06:56:15 · yük 0.09 0.40 1.51 · bellek kullanılabilir 14 GB · /dev/shm boş 16G
+=== eski · 06:56:15 · yük 0.09 0.40 1.51 · GEÇERLİ
+çıkış 0
+kod /root/destek-ortam/ktaiade-eski · TZ UTC · yük 0.09 0.40 1.51
+taslak silme: 954 taslak, 0 başarısız (hazırlık)
+devirsiz-cariListesi: 200 · ms 8244 / 471 / 526 (medyan 526) · döngü en çok 8242 · özet 426c16298831b6e8 · satır null
+devirsiz-acikFaturalar: 200 · ms 801 / 557 / 568 (medyan 568) · döngü en çok 800 · özet 5674d7eaa0681054 · satır 200
+devirsiz-alacakYaslandirma: 200 · ms 1320 / 1500 / 1534 (medyan 1500) · döngü en çok 0 · özet 224930ff15e334b7 · satır 200
+devirsiz-genelBakis: 200 · ms 2011 / 132 / 125 (medyan 132) · döngü en çok 0 · özet 5160af773a183888 · satır null
+devirsiz-iadeArama: 200 · ms 6 / 4 / 11 (medyan 6) · döngü en çok 0 · özet 897d15509a031717 · satır null
+devirsiz-iadeAramaTum: 200 · ms 101 / 103 / 104 (medyan 103) · döngü en çok 100 · özet 159d076764b1d5e6 · satır null
+mahsup: 51 ay yazıldı
+onIzleme2 done 13955 ms · DURDURUR []
+kuru koşu done 41548 ms · kırmızı değişmez YOK
+onIzleme3 done 12577 ms · DURDURUR []
+takas done 44738 ms · ""
+yeni yıl Mutabakat 2082 ms: 92 / 92
+devirli-cariListesi: 200 · ms 443 / 458 / 445 (medyan 445) · döngü en çok 456 · özet 8b93426e29a85749 · satır null
+devirli-acikFaturalar: 200 · ms 57 / 55 / 52 (medyan 55) · döngü en çok 55 · özet 879aee346d88472b · satır 200
+devirli-alacakYaslandirma: 200 · ms 1000 / 1040 / 956 (medyan 1000) · döngü en çok 0 · özet 7fe74e3deba48915 · satır 200
+devirli-genelBakis: 200 · ms 552 / 45 / 44 (medyan 45) · döngü en çok 551 · özet 0b4d3d1c45a57c6e · satır null
+devirli-iadeArama: 200 · ms 2 / 2 / 2 (medyan 2) · döngü en çok 0 · özet 0dd3ce96c77eb66e · satır null
+devirli-iadeAramaTum: 200 · ms 2 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 0dd3ce96c77eb66e · satır null
+devirli-iadeYaz: iade edilebilir fatura yok
+iade kalemi (açıklamalı): 0 []
+yük (sonda) 1.60 1.16 1.47
+--- sonda yük 1.60 1.16 1.47
+=== yeni · 07:02:31 · yük 1.60 1.16 1.47 · GEÇERLİ
+çıkış 0
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971 · TZ UTC · yük 1.60 1.16 1.47
+taslak silme: 954 taslak, 0 başarısız (hazırlık)
+devirsiz-cariListesi: 200 · ms 8945 / 545 / 559 (medyan 559) · döngü en çok 8942 · özet 426c16298831b6e8 · satır null
+devirsiz-acikFaturalar: 200 · ms 711 / 667 / 1155 (medyan 711) · döngü en çok 710 · özet 5674d7eaa0681054 · satır 200
+devirsiz-alacakYaslandirma: 200 · ms 1503 / 1458 / 1410 (medyan 1458) · döngü en çok 1410 · özet 224930ff15e334b7 · satır 200
+devirsiz-genelBakis: 200 · ms 1861 / 114 / 131 (medyan 131) · döngü en çok 0 · özet 5160af773a183888 · satır null
+devirsiz-iadeArama: 200 · ms 5 / 3 / 9 (medyan 5) · döngü en çok 0 · özet 897d15509a031717 · satır null
+devirsiz-iadeAramaTum: 200 · ms 88 / 93 / 110 (medyan 93) · döngü en çok 88 · özet 159d076764b1d5e6 · satır null
+mahsup: 51 ay yazıldı
+onIzleme2 done 14640 ms · DURDURUR []
+kuru koşu done 43587 ms · kırmızı değişmez YOK
+onIzleme3 done 12477 ms · DURDURUR []
+takas done 44699 ms · ""
+yeni yıl Mutabakat 2167 ms: 92 / 92
+devirli-cariListesi: 200 · ms 434 / 501 / 422 (medyan 434) · döngü en çok 498 · özet 8b93426e29a85749 · satır null
+devirli-acikFaturalar: 200 · ms 75 / 46 / 46 (medyan 46) · döngü en çok 72 · özet 879aee346d88472b · satır 200
+devirli-alacakYaslandirma: 200 · ms 1036 / 1086 / 972 (medyan 1036) · döngü en çok 0 · özet 7fe74e3deba48915 · satır 200
+devirli-genelBakis: 200 · ms 586 / 38 / 40 (medyan 40) · döngü en çok 0 · özet 0b4d3d1c45a57c6e · satır null
+devirli-iadeArama: 200 · ms 79 / 74 / 69 (medyan 74) · döngü en çok 0 · özet 0fa60b22f69a95cc · satır null
+devirli-iadeAramaTum: 200 · ms 202 / 197 / 188 (medyan 197) · döngü en çok 0 · özet 606fc87da19ee36d · satır null
+devirli-iadeYaz: 200  · arşiv true · ms 80 · döngü en çok 0
+iade kalemi (açıklamalı): 0 []
+yük (sonda) 1.46 1.24 1.38
+--- sonda yük 1.46 1.24 1.38
+=== bitti 07:08:59 · 1.46 1.24 1.38 1/207 13974

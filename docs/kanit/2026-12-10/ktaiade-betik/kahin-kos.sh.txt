@@ -1,0 +1,19 @@
+#!/bin/bash
+# KTA-IADE kâhin karşılaştırması: kendi kodum (iki TZ) + taban (iki TZ). Kanıt /root/destek-ortam/ktaiade/kanit.
+export TMPDIR=/dev/shm/ktaiade-tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=/root/destek-ortam/ktaiade/kanit
+for kok in /home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971 /dev/shm/ktaiade-eski; do
+  ad=sen; [ "$kok" = /dev/shm/ktaiade-eski ] && ad=taban
+  cd "$kok" || exit 1
+  for tz in UTC Europe/Istanbul; do
+    n=${tz##*/}
+    for s in kahin-cari kahin-defter surucu-muhasebe; do
+      echo "== $ad $n $s $(date -u +%H:%M:%S) yuk $(cut -d' ' -f1 /proc/loadavg)"
+      if [ "$ad" = sen ]; then
+        TZ=$tz timeout -k 5 1500 bash /root/destek-ortam/yuk-kilit.sh node tools/kanit.mjs kos ktaiade-kahin-$ad-$s-$n -- npm run -s test:$s 2>&1 | tail -3
+      else
+        TZ=$tz timeout -k 5 1500 bash /root/destek-ortam/yuk-kilit.sh npm run -s test:$s > /root/destek-ortam/ktaiade/kanit/ktaiade-kahin-$ad-$s-$n.log 2>&1; echo "cikis $?"; tail -3 /root/destek-ortam/ktaiade/kanit/ktaiade-kahin-$ad-$s-$n.log
+      fi
+    done
+  done
+done
+echo "== bitti $(date -u +%H:%M:%S)"

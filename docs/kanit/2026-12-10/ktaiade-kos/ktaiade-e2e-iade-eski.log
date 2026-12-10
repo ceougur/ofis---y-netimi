@@ -1,0 +1,16 @@
+(node:20500) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ ön izleme bitti (done)
+  ✓ kuru koşu bitti (done)
+  ✓ program bir kez yeniden başladı (1)
+  ✓ devirden sonra geçen yılın faturası yeni yılda yok (arşivde)
+  ✓ ön koşul: cari bakiyesi 1.200 + 120 = 1.320 (1320)
+  ✗ grup başlığı '2026 (Devredilmiş Yıl)' ()
+  ✗ geçen yılın faturası: 
+  ✗ görünüm (ders 57): canlı {"family":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","weight":"650","height":55,"border":"1px"} ↔ devredilmiş null
+  ✗ Tab ile geçen yılın faturasına gelindi (INPUT)
+  ✗ kalem miktarı iade edilebilir 2 (1)
+  ✗ beklenmeyen: page.$eval: Failed to find element matching selector ".hof-invoices-modal .hof-inv-return-chosen"
+    at /dev/shm/ktaiade-eski/test/e2e/senaryo-ktaiade-iade-devir-252.mjs:196:29
+
+senaryo-ktaiade-iade-devir-252: 5 denetim geçti, 6 başarısız

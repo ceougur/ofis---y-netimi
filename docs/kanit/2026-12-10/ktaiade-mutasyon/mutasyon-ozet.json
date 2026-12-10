@@ -1,0 +1,291 @@
+[
+ {
+  "mutant": "M1-iade-yonu-ters",
+  "dosya": "server/lib/devir/open-items.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": "28",
+   "pass": "27",
+   "fail": "1",
+   "cancelled": "0",
+   "dusen": [
+    "2 - açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirl",
+    "7 - KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)"
+   ],
+   "sn": 39.3
+  },
+  "Istanbul": {
+   "cikis": 1,
+   "tests": "28",
+   "pass": "27",
+   "fail": "1",
+   "cancelled": "0",
+   "dusen": [
+    "2 - açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirl",
+    "7 - KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)"
+   ],
+   "sn": 37.6
+  },
+  "hukum": "YAKALANDI"
+ },
+ {
+  "mutant": "M2-kalan-yerine-kalem-tutari",
+  "dosya": "server/lib/devir/open-items.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": "28",
+   "pass": "27",
+   "fail": "1",
+   "cancelled": "0",
+   "dusen": [
+    "2 - açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirl",
+    "7 - KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)"
+   ],
+   "sn": 38.4
+  },
+  "Istanbul": {
+   "cikis": 1,
+   "tests": "28",
+   "pass": "27",
+   "fail": "1",
+   "cancelled": "0",
+   "dusen": [
+    "2 - açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirl",
+    "7 - KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)"
+   ],
+   "sn": 34.6
+  },
+  "hukum": "YAKALANDI"
+ },
+ {
+  "mutant": "M3-fatura-durumu-yerine-net-gecis",
+  "dosya": "server/lib/devir/open-items.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": "28",
+   "pass": "25",
+   "fail": "3",
+   "cancelled": "0",
+   "dusen": [
+    "9 - H — bütünlük (invoice:offset) temiz; Açık Faturalar / Alacak Yaşlandırma özetleri, cari kartı ve 120 devirli = devirsiz (120 = 420)",
+    "1 - KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatır (devirli = devirsiz)",
+    "1 - Açık Faturalar: Açık Alacak 1.100 / Açık Borç 600, satış Kalan 1.100, ikinci cari 600 — devirli = devirsiz; bakiye, Yaşlandırma özeti, 120, Mutabakat aynı",
+    "2 - KTA-IADE (a) — S-KTAH-1 = A: devirli Açık Faturalar'da devir satış kalemi karşı yönlü açık alışla düşmez (devirli = devirsiz)",
+    "2 - açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirl",
+    "7 - KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)"
+   ],
+   "sn": 40.4
+  },
+  "Istanbul": {
+   "cikis": 1,
+   "tests": "28",
+   "pass": "25",
+   "fail": "3",
+   "cancelled": "0",
+   "dusen": [
+    "9 - H — bütünlük (invoice:offset) temiz; Açık Faturalar / Alacak Yaşlandırma özetleri, cari kartı ve 120 devirli = devirsiz (120 = 420)",
+    "1 - KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatır (devirli = devirsiz)",
+    "1 - Açık Faturalar: Açık Alacak 1.100 / Açık Borç 600, satış Kalan 1.100, ikinci cari 600 — devirli = devirsiz; bakiye, Yaşlandırma özeti, 120, Mutabakat aynı",
+    "2 - KTA-IADE (a) — S-KTAH-1 = A: devirli Açık Faturalar'da devir satış kalemi karşı yönlü açık alışla düşmez (devirli = devirsiz)",
+    "2 - açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirl",
+    "7 - KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)"
+   ],
+   "sn": 38.8
+  },
+  "hukum": "YAKALANDI"
+ },
+ {
+  "mutant": "M4-arsiv-basvurusu-devir-calismasiyla",
+  "dosya": "server/routes/invoices.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": "28",
+   "pass": "25",
+   "fail": "3",
+   "cancelled": "0",
+   "dusen": [
+    "3 - iade yazılır (04.01, 1 Adet = 240); ikinci 2 Adet reddedilir; sonuç devirli = devirsiz (bakiye, Açık Faturalar, Hesap Mizanı farkı, KDV Özeti, stok, Cari Mi",
+    "3 - KTA-IADE (b) — alıştan iade: devirden sonra geçen yılın alış faturasına iade (devirli = devirsiz K kilitli eş)",
+    "5 - iade yazılır: X 1 adet (600 — inv1 kapanır, inv2 100 kalır), Y 1 adet (300 — taksitli; kart küçülmez), Z 1 adet (480 — kapanmış fatura); arşiv dosyası DEĞİŞ",
+    "4 - KTA-IADE (b) — S-DKD2-3 = A: devirden sonra geçen yılın faturasına iade (devirli = devirsiz K kilitli eş)",
+    "2 - Devri Yenile: iade KORUNUR — bağ, arşiv başvurusu, iade kartı, bakiye, Açık Faturalar ve Mutabakat Yenile öncesiyle aynı",
+    "6 - KTA-IADE (b) — geçen yılın faturasına iade × Devri Yenile (korunur) × Devri Geri Al (gider)"
+   ],
+   "sn": 36.0
+  },
+  "Istanbul": {
+   "cikis": 1,
+   "tests": "28",
+   "pass": "25",
+   "fail": "3",
+   "cancelled": "0",
+   "dusen": [
+    "3 - iade yazılır (04.01, 1 Adet = 240); ikinci 2 Adet reddedilir; sonuç devirli = devirsiz (bakiye, Açık Faturalar, Hesap Mizanı farkı, KDV Özeti, stok, Cari Mi",
+    "3 - KTA-IADE (b) — alıştan iade: devirden sonra geçen yılın alış faturasına iade (devirli = devirsiz K kilitli eş)",
+    "5 - iade yazılır: X 1 adet (600 — inv1 kapanır, inv2 100 kalır), Y 1 adet (300 — taksitli; kart küçülmez), Z 1 adet (480 — kapanmış fatura); arşiv dosyası DEĞİŞ",
+    "4 - KTA-IADE (b) — S-DKD2-3 = A: devirden sonra geçen yılın faturasına iade (devirli = devirsiz K kilitli eş)",
+    "2 - Devri Yenile: iade KORUNUR — bağ, arşiv başvurusu, iade kartı, bakiye, Açık Faturalar ve Mutabakat Yenile öncesiyle aynı",
+    "6 - KTA-IADE (b) — geçen yılın faturasına iade × Devri Yenile (korunur) × Devri Geri Al (gider)"
+   ],
+   "sn": 33.0
+  },
+  "hukum": "YAKALANDI"
+ },
+ {
+  "mutant": "M5-arsivdeki-onceki-iade-sayilmaz",
+  "dosya": "server/routes/invoices.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": "28",
+   "pass": "23",
+   "fail": "5",
+   "cancelled": "0",
+   "dusen": [
+    "3 - iade yazılır (04.01, 1 Adet = 240); ikinci 2 Adet reddedilir; sonuç devirli = devirsiz (bakiye, Açık Faturalar, Hesap Mizanı farkı, KDV Özeti, stok, Cari Mi",
+    "3 - KTA-IADE (b) — alıştan iade: devirden sonra geçen yılın alış faturasına iade (devirli = devirsiz K kilitli eş)",
+    "4 - ret: K ve öncesi tarih (kilit), kalanı aşan miktar, arşivde olmayan fatura (dört alanlı ileti) — devirli = devirsiz",
+    "5 - iade yazılır: X 1 adet (600 — inv1 kapanır, inv2 100 kalır), Y 1 adet (300 — taksitli; kart küçülmez), Z 1 adet (480 — kapanmış fatura); arşiv dosyası DEĞİŞ",
+    "6 - sonuç devirli = devirsiz: bakiye, Açık Faturalar, gecikmiş, kart, Alacak Yaşlandırma, KDV Özeti (Ocak), stok, Hesap Mizanı 610/191/120, Cari Mizanı, Mutabak",
+    "7 - e-Belge (yalnız XML üretimi — ağ yok): iade belgesinde asıl belgeye başvuru (BillingReference: belge no + tarih) devirli = devirsiz"
+   ],
+   "sn": 30.8
+  },
+  "Istanbul": {
+   "cikis": 1,
+   "tests": "28",
+   "pass": "23",
+   "fail": "5",
+   "cancelled": "0",
+   "dusen": [
+    "3 - iade yazılır (04.01, 1 Adet = 240); ikinci 2 Adet reddedilir; sonuç devirli = devirsiz (bakiye, Açık Faturalar, Hesap Mizanı farkı, KDV Özeti, stok, Cari Mi",
+    "3 - KTA-IADE (b) — alıştan iade: devirden sonra geçen yılın alış faturasına iade (devirli = devirsiz K kilitli eş)",
+    "4 - ret: K ve öncesi tarih (kilit), kalanı aşan miktar, arşivde olmayan fatura (dört alanlı ileti) — devirli = devirsiz",
+    "5 - iade yazılır: X 1 adet (600 — inv1 kapanır, inv2 100 kalır), Y 1 adet (300 — taksitli; kart küçülmez), Z 1 adet (480 — kapanmış fatura); arşiv dosyası DEĞİŞ",
+    "6 - sonuç devirli = devirsiz: bakiye, Açık Faturalar, gecikmiş, kart, Alacak Yaşlandırma, KDV Özeti (Ocak), stok, Hesap Mizanı 610/191/120, Cari Mizanı, Mutabak",
+    "7 - e-Belge (yalnız XML üretimi — ağ yok): iade belgesinde asıl belgeye başvuru (BillingReference: belge no + tarih) devirli = devirsiz"
+   ],
+   "sn": 30.5
+  },
+  "hukum": "YAKALANDI"
+ },
+ {
+  "mutant": "M6-iade-acik-kaleme-baglanmaz",
+  "dosya": "server/routes/invoices.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": "28",
+   "pass": "23",
+   "fail": "5",
+   "cancelled": "0",
+   "dusen": [
+    "3 - iade yazılır (04.01, 1 Adet = 240); ikinci 2 Adet reddedilir; sonuç devirli = devirsiz (bakiye, Açık Faturalar, Hesap Mizanı farkı, KDV Özeti, stok, Cari Mi",
+    "3 - KTA-IADE (b) — alıştan iade: devirden sonra geçen yılın alış faturasına iade (devirli = devirsiz K kilitli eş)",
+    "5 - iade yazılır: X 1 adet (600 — inv1 kapanır, inv2 100 kalır), Y 1 adet (300 — taksitli; kart küçülmez), Z 1 adet (480 — kapanmış fatura); arşiv dosyası DEĞİŞ",
+    "6 - sonuç devirli = devirsiz: bakiye, Açık Faturalar, gecikmiş, kart, Alacak Yaşlandırma, KDV Özeti (Ocak), stok, Hesap Mizanı 610/191/120, Cari Mizanı, Mutabak",
+    "4 - KTA-IADE (b) — S-DKD2-3 = A: devirden sonra geçen yılın faturasına iade (devirli = devirsiz K kilitli eş)",
+    "2 - iade penceresi + üç iade (04.01) + sonuç: bakiye, Açık Faturalar, kart künyesi, stok, Mutabakat — devirli = devirsiz"
+   ],
+   "sn": 30.3
+  },
+  "Istanbul": {
+   "cikis": 1,
+   "tests": "28",
+   "pass": "23",
+   "fail": "5",
+   "cancelled": "0",
+   "dusen": [
+    "3 - iade yazılır (04.01, 1 Adet = 240); ikinci 2 Adet reddedilir; sonuç devirli = devirsiz (bakiye, Açık Faturalar, Hesap Mizanı farkı, KDV Özeti, stok, Cari Mi",
+    "3 - KTA-IADE (b) — alıştan iade: devirden sonra geçen yılın alış faturasına iade (devirli = devirsiz K kilitli eş)",
+    "5 - iade yazılır: X 1 adet (600 — inv1 kapanır, inv2 100 kalır), Y 1 adet (300 — taksitli; kart küçülmez), Z 1 adet (480 — kapanmış fatura); arşiv dosyası DEĞİŞ",
+    "6 - sonuç devirli = devirsiz: bakiye, Açık Faturalar, gecikmiş, kart, Alacak Yaşlandırma, KDV Özeti (Ocak), stok, Hesap Mizanı 610/191/120, Cari Mizanı, Mutabak",
+    "4 - KTA-IADE (b) — S-DKD2-3 = A: devirden sonra geçen yılın faturasına iade (devirli = devirsiz K kilitli eş)",
+    "2 - iade penceresi + üç iade (04.01) + sonuç: bakiye, Açık Faturalar, kart künyesi, stok, Mutabakat — devirli = devirsiz"
+   ],
+   "sn": 32.4
+  },
+  "hukum": "YAKALANDI"
+ },
+ {
+  "mutant": "M7-iade-etiketi-ters",
+  "dosya": "server/lib/devir/plan.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": "28",
+   "pass": "26",
+   "fail": "2",
+   "cancelled": "0",
+   "dusen": [
+    "1 - devir planı açık alıştan iade kalemini belge numarası + türüyle yazar (tutar 120, rol ödeme, vade asıl gün)",
+    "2 - açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirl",
+    "7 - KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)"
+   ],
+   "sn": 33.1
+  },
+  "Istanbul": {
+   "cikis": 1,
+   "tests": "28",
+   "pass": "26",
+   "fail": "2",
+   "cancelled": "0",
+   "dusen": [
+    "1 - devir planı açık alıştan iade kalemini belge numarası + türüyle yazar (tutar 120, rol ödeme, vade asıl gün)",
+    "2 - açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirl",
+    "7 - KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)"
+   ],
+   "sn": 32.6
+  },
+  "hukum": "YAKALANDI"
+ },
+ {
+  "mutant": "M8-kapsayan-kart-payi-sayilmaz",
+  "dosya": "server/lib/obligation-queue.mjs",
+  "UTC": {
+   "cikis": 0,
+   "tests": "28",
+   "pass": "28",
+   "fail": "0",
+   "cancelled": "0",
+   "dusen": [],
+   "sn": 34.1
+  },
+  "Istanbul": {
+   "cikis": 0,
+   "tests": "28",
+   "pass": "28",
+   "fail": "0",
+   "cancelled": "0",
+   "dusen": [],
+   "sn": 33.6
+  },
+  "hukum": "YAŞADI"
+ },
+ {
+  "mutant": "M9-iade-kalemi-acik-faturalara-girmez",
+  "dosya": "server/lib/devir/open-items.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": "28",
+   "pass": "27",
+   "fail": "1",
+   "cancelled": "0",
+   "dusen": [
+    "2 - açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirl",
+    "7 - KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)"
+   ],
+   "sn": 32.5
+  },
+  "Istanbul": {
+   "cikis": 1,
+   "tests": "28",
+   "pass": "27",
+   "fail": "1",
+   "cancelled": "0",
+   "dusen": [
+    "2 - açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirl",
+    "7 - KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)"
+   ],
+   "sn": 33.4
+  },
+  "hukum": "YAKALANDI"
+ }
+]

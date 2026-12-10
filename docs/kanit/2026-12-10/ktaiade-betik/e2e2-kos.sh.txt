@@ -1,0 +1,13 @@
+#!/bin/bash
+# KTA-IADE e2e ikinci koşu: (1) kendi senaryom (yeniden başlatma yarışı düzeltildi), (2) yuruyus-s229-250 (ROOT / OUT ister — ilk koşuda verilmedi),
+# (tarayıcılar ayrı: kanıt toplandıktan sonra). Kilit beklemesi süre sınırına sayılmaz.
+export TMPDIR=/dev/shm/ktaiade-tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=/root/destek-ortam/ktaiade/kanit YUK_KILIT_BEKLE=14400 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194
+A=/home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971
+mkdir -p /dev/shm/ktaiade-tmp /root/destek-ortam/ktaiade/ekran-yuruyus || exit 1
+cd $A || exit 1
+echo "== senaryo-ktaiade-iade-devir-252 $(date -u +%H:%M:%S) yuk $(cut -d' ' -f1 /proc/loadavg)"
+bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 900 node tools/kanit.mjs kos ktaiade-e2e2-senaryo-ktaiade-iade-devir-252 -- node test/e2e/senaryo-ktaiade-iade-devir-252.mjs 2>&1 | tail -1
+echo "== yuruyus-s229-250 $(date -u +%H:%M:%S) yuk $(cut -d' ' -f1 /proc/loadavg)"
+ROOT=$A OUT=/root/destek-ortam/ktaiade/ekran-yuruyus bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 900 node tools/kanit.mjs kos ktaiade-e2e2-yuruyus-s229-250 -- node test/e2e/yuruyus-s229-250.mjs 2>&1 | tail -1
+python3 -I /root/destek-ortam/ktaiade/tmp-temizle.py
+echo "== bitti $(date -u +%H:%M:%S)"

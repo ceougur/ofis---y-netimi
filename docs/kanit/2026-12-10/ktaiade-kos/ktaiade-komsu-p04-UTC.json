@@ -1,0 +1,32 @@
+{
+  "ad": "ktaiade-komsu-p04-UTC",
+  "komut": "node --test --test-concurrency=2 test/iade-210.test.mjs test/iade-224.test.mjs test/iade-geri-odeme-246.test.mjs test/iade-kapama-k1.test.mjs test/iade-kesinti-tarama-249.test.mjs test/izt-izleyen-tur-250.test.mjs test/izt2-izleyen-tur-250.test.mjs test/izt4-s255-bagli-odeme-250.test.mjs test/kanit-araci.test.mjs test/kapama-ks7-245.test.mjs test/kapama-rastgele-223.test.mjs test/kapama-tek-gecis-245.test.mjs test/kasa-acilis-iz-250.test.mjs test/kasa-acilis-once-250.test.mjs test/kdv-ozeti-devreden-251.test.mjs test/kilit4b2-iade-mahsup-252.test.mjs test/kilit4b3-iade-kart-252.test.mjs test/kilit4b4-iade-kart-252.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/mutabakat-213.test.mjs test/mutabakat-araci-uyari-250.test.mjs test/mutabakat-cekirdek.test.mjs test/mutabakat-yil-donumu.test.mjs test/numara-silinen-244.test.mjs test/obligation-input-250.test.mjs test/platform-tasinabilirlik.test.mjs test/rapor-220.test.mjs test/rapor-230-iz5.test.mjs test/raporlar-210-banka.test.mjs test/raporlar-224.test.mjs test/s229-acik-fatura-kart-payi-250.test.mjs test/s229-eski-surum-250.test.mjs test/silinenler-donem-kilidi-244.test.mjs test/stopaj-tevkifat-iade-244.test.mjs test/supheli-degersiz-iptal-iade-m2t2-251.test.mjs test/supheli-degersiz-m2t3-251.test.mjs test/t3hiz-esdegerlik-250.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs test/tyk-kapanis-dis-250.test.mjs test/tyk-tur2b1-250.test.mjs test/uiux-b-243.test.mjs test/ux18-cek-fatura-244.test.mjs test/yazim-duzeni.test.mjs",
+  "commit": "648bd634300813e52f56e0455924bccc258caf08",
+  "dal": "worktree-agent-aa1d805e344370971",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T11:06:20.005Z",
+  "sure_sn": 137.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 577,
+    "gecen": 577,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ktaiade/kanit/2026-12-10/ktaiade-komsu-p04-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971",
+  "ham_cikti_sha256": "348de514fc3eaa7698b026a2437a74dfd2beadb7c8345296f1922c3ad3e2444b",
+  "ham_cikti_bayt": 242625
+}
