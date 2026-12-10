@@ -10,3 +10,4 @@
 03:26:59 BAŞLA yk-kc37-muh-eski-Europe_Istanbul (TZ=Europe/Istanbul) yük 2.04 1.40 1.63
 03:27:06 BİTTİ yk-kc37-muh-eski-Europe_Istanbul çıkış 1
 03:27:08 BAŞLA yk-kc37-muh-mut-433-442-UTC (TZ=UTC) yük 2.03 1.42 1.63
+03:33:16 BİTTİ yk-kc37-muh-mut-433-442-UTC çıkış 0
