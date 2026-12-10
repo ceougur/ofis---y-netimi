@@ -1,0 +1,38 @@
+{
+  "ad": "mut-b2-yalniz-tutar-Eur",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=2 test/devir-ktb-kilit-cari.test.mjs",
+  "commit": "30fe1c871838829440b7411b83af3a1b32311a76",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T03:40:31.015Z",
+  "sure_sn": 0.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 3,
+    "gecen": 2,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "KTB (b) — Mutabakat: kilit günündeki cari bakiyeleri (Ana Defter = Cari Ekstresi) › O1 sınıf (a)'nın gerilemesi (cari tarafı 600'ü Kayıt Tarihi'ne taşır): yeni satır KIRMIZI, eski 'party:accounts' yeşil kalır",
+      "konum": "test/devir-ktb-kilit-cari.test.mjs:60:3",
+      "hata": "satır yok: [\"ledger:rule-diff\"]"
+    }
+  ],
+  "ham_cikti": "../../../root/destek-ortam/ktb/mutant/kanit/2026-12-10/mut-b2-yalniz-tutar-Eur.log",
+  "klasor": "/dev/shm/ktb-mut",
+  "ham_cikti_sha256": "5e56647327c03b3a61d46ab4a7b14343517b56bbd4022bb04831ec8bb9829a70",
+  "ham_cikti_bayt": 2170
+}

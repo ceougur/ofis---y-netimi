@@ -153,6 +153,10 @@ describe("KTB (a) — 'Sırayla Mahsup Et' (S-D4A8-2 = C, S-D4A11-1 = A)", () =>
     assert.equal(b.status, 200, JSON.stringify(b.data).slice(0, 300));
     assert.equal(a.data.yapilan.length + b.data.yapilan.length, 3, "iki istek birlikte üç ay");
     assert.deepEqual(offsetRows(side).map(dbFig), EXPECTED, "her ay bir kez");
+    // Öbür isteğin yazdığı ay ATLANIR (sessiz) — 'durdu' iletisi çıkmaz (mutasyon a2: işlem içi etkin fiş denetimi kalkarsa tek ay ön izlemesinin engeli isteği yarıda 'durdu' ile keser).
+    assert.equal(a.data.durdu, null, `a durdu: ${JSON.stringify(a.data.durdu)}`);
+    assert.equal(b.data.durdu, null, `b durdu: ${JSON.stringify(b.data.durdu)}`);
+    assert.ok(a.data.atlanan.length + b.data.atlanan.length >= 1, `atlanan: ${JSON.stringify([a.data.atlanan, b.data.atlanan])}`);
   });
 
   it("yıl seçimi (iki yıldan uzun devir yapılmamış dosya): düğme 2026'yı mahsup eder (B: 2024, C: seçili ayın yılı 2025 olurdu); ekranda başka yıl seçiliyken pasif ve nedeni yazılı; başka yıl istenirse 409", { timeout: 300_000 }, async () => {

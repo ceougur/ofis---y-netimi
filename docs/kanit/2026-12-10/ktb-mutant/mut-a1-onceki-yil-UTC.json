@@ -1,0 +1,53 @@
+{
+  "ad": "mut-a1-onceki-yil-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=2 test/devir-ktb-sirayla-mahsup.test.mjs",
+  "commit": "30fe1c871838829440b7411b83af3a1b32311a76",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T03:39:56.181Z",
+  "sure_sn": 4.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 6,
+    "gecen": 2,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "KTB (a) — 'Sırayla Mahsup Et' (S-D4A8-2 = C, S-D4A11-1 = A) › üç mahsupsuz ay (devredenli, iadeli) sırayla; onay sayıları = yazılan fişler; KDV Özeti, 191 / 391 / 190 / 360 ve fişler tek tek mahsupla bayt bayt aynı; önceki yıl dokunulmadı; ikinci basış fiş yazmaz",
+      "konum": "test/devir-ktb-sirayla-mahsup.test.mjs:80:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "KTB (a) — 'Sırayla Mahsup Et' (S-D4A8-2 = C, S-D4A11-1 = A) › ortada engel (başka kullanıcı Aralık'ı mahsup etti): Mart KALIR, Nisan'da durur, ileti ayı ve bugünkü engel cümlesini söyler; Haziran yazılmaz",
+      "konum": "test/devir-ktb-sirayla-mahsup.test.mjs:129:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTB (a) — 'Sırayla Mahsup Et' (S-D4A8-2 = C, S-D4A11-1 = A) › eşzamanlı iki istek: her ay TEK fiş (toplam 3); onay sayıları yine tek tek mahsupla aynı",
+      "konum": "test/devir-ktb-sirayla-mahsup.test.mjs:148:3",
+      "hata": "iki istek birlikte üç ay · 4 !== 3 (beklenen 3, gelen 4)"
+    },
+    {
+      "ad": "KTB (a) — 'Sırayla Mahsup Et' (S-D4A8-2 = C, S-D4A11-1 = A) › yıl seçimi (iki yıldan uzun devir yapılmamış dosya): düğme 2026'yı mahsup eder (B: 2024, C: seçili ayın yılı 2025 olurdu); ekranda başka yıl seçiliyken pasif ve nedeni yazılı; başka yıl istenirse 409",
+      "konum": "test/devir-ktb-sirayla-mahsup.test.mjs:158:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../root/destek-ortam/ktb/mutant/kanit/2026-12-10/mut-a1-onceki-yil-UTC.log",
+  "klasor": "/dev/shm/ktb-mut",
+  "ham_cikti_sha256": "f184a301f3c8be54fd1e42fe5067be4bf32b865c4f1247dced8d5f8226969909",
+  "ham_cikti_bayt": 6628
+}
