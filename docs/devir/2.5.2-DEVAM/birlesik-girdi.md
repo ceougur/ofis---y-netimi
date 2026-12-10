@@ -1,7 +1,8 @@
 # Birleşik düzeltme turu — ana oturumun yeniden ürettiği bulgular (girdi)
 
 Ana oturum yazar (10.12.2026). Kaynak: 7. adımın TEK dar kontrolü (dk-s7) ve muhasebe sürücü bakımı 8 (sur8) raporları — yalnız
-ana oturumun YENİDEN ÜRETTİĞİ YÜKSEK / ORTA bulgular girer (ders 16, prensip §9); DÜŞÜK olanlar BİLİNEN SINIR / sonraki sürüm (S-LIMIT-2 = A).
+ana oturumun YENİDEN ÜRETTİĞİ ve BİTİŞ ÇİZGİSİNİN süzgecinden geçen (para / defter / KDV sayısı, veri, devir — S-BITIS-1 = A (2); D BM-SORU-28) bulgular girer (ders 16, prensip §9);
+gerisi iş listesi B'nin 2.5.3 satırına.
 Üretici (`birlesik-uret.py`) '## K' bölümünü K ajanının, '## D' bölümünü D ajanının görev metnine AYNEN koyar.
 
 ## K
