@@ -272,7 +272,8 @@ Hüküm: devirsiz dosyada gözlenebilir SAYI değişmedi. Cari kartı yanıtına
 | defter | UTC | 187 / 187 GEÇTİ | 187 / 187 GEÇTİ |
 | defter | İstanbul | 187 / 187 GEÇTİ | 187 / 187 GEÇTİ |
 | cari | UTC | 29806 / 29806 GEÇTİ | 29806 / 29806 GEÇTİ |
-| cari | İstanbul | §KAHIN_CARI_TABAN_IST§ | §KAHIN_CARI_YENI_IST§ |
+| cari | İstanbul | 29806 / 29806 GEÇTİ | 29806 / 29806 GEÇTİ |
+HÜKÜM: sekiz koşunun sekizi GEÇTİ; taban ↔ yeni sayılar aynı (iki TZ). Kâhin cari ve defter POS bekleyen devir durumunu içermiyor → X'in yeni davranışını kâhin DENETLEMİYOR (§ 25 KÂHİN BAKIMINA GİRDİ); bu koşu yalnız 'X başka bir sayıyı bozmadı' kanıtıdır.
 Kâhin cari taban UTC ilk zincirde koşmamıştı (yük kilidi beklemesi — 75 çıkışı olası; günlük okunamadı); 10.12 00:43'te yeniden koşuldu, GEÇTİ. 10.12 00:22 kapsayıcı yeniden başlaması /dev/shm kopyasını sildi; taban kopyası diske yeniden kuruldu (koşular ondan sonra).
 
 ## 18. KURU BİRLEŞİM (`git merge-tree --write-tree`)
