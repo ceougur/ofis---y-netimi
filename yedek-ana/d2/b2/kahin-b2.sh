@@ -78,6 +78,10 @@ case "$1" in
     mkdir -p "$D/cikti-cari-$n" || exit 1
     kos b2-kahin-defter-$n "$1" 1200 npm run test:kahin-defter
     kos b2-kahin-cari-$n "$1" 3000 npm run test:kahin-cari -- --cikti "$D/cikti-cari-$n" ;;
+  mut2)
+    # 10.12.2026 23:20 — B2 commit'i yazıldıktan SONRA (mut 'oncesi' ister; dosyalar aynı): muhasebe mutasyonu 375:460 UTC (KC-39'un yeni / değişen mutantları)
+    sonrasi "$2"
+    kos b2-muh-mut-375-460-UTC UTC 2700 env MUTASYON_ARALIK=375:460 MUTASYON_HIZLI=1 MUTASYON_PARALEL=2 python3 -I -B test/bagimsiz/muhasebe/mutasyon.py ;;
   okuyan)
     [ -n "$2" ] || { echo "TZ ver" >> "$OZ"; exit 2; }
     sonrasi "$3"
@@ -88,5 +92,5 @@ case "$1" in
     sonrasi "$3"
     n=${2//\//_}
     kos b2-surucu-$n "$2" 6600 npm run test:surucu-muhasebe ;;
-  *) echo "kullanım: oz | mut | yapim | UTC|Europe/Istanbul <commit> | okuyan <TZ> <commit> | surucu <TZ> <commit>" >> "$OZ"; exit 2 ;;
+  *) echo "kullanım: oz | mut | mut2 <commit> | yapim | UTC|Europe/Istanbul <commit> | okuyan <TZ> <commit> | surucu <TZ> <commit>" >> "$OZ"; exit 2 ;;
 esac
