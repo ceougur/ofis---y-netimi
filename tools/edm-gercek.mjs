@@ -52,6 +52,7 @@
 //     EDM_TEST_KULLANICI=… EDM_TEST_PAROLA=… node --disable-warning=ExperimentalWarning tools/edm-gercek.mjs --gercek --eszamanli [--sicak] [--cikti <klasör>]
 import { execFileSync } from "node:child_process";
 import { randomBytes, randomUUID } from "node:crypto";
+import diagnosticsChannel from "node:diagnostics_channel";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -227,6 +228,39 @@ export function cizelgeOf({ burstStart, answers, cizelge = [], numaraOf = () => 
     tutulan: hold ? { k: hold.k, no: hold.no || "", ms: hold.ms, gelis: rel(hold.at), birakma: hold.at ? rel(hold.at + hold.ms) : null } : null,
     olayDongusu: dongu ? { enCokMs: ms(dongu.max), ortalamaMs: ms(dongu.mean), yuzde99Ms: ms(dongu.percentile(99)) } : null,
     istekler,
+  };
+}
+/**
+ * Yeni TCP bağlantılarının izi (tanı; Node'un fetch'i undici'nin tanı kanallarını yayımlar): her bağlantının hedef portu, kuruluş başı / bitişi.
+ * bitir(t0, edmPort): adım başına göre ms; edm: sahte EDM'ye mi (program → EDM) yoksa programa mı (kullanıcı oturumu → program).
+ */
+export function baglantiIzi() {
+  const satirlar = [];
+  // Kanal iletileri aynı nesneyi taşımayabilir: bitiş, aynı porta açılmış en eski bitmemiş bağlantıya yazılır (sıra).
+  const acik = port => satirlar.find(item => !item.bit && item.port === port);
+  const portOf = connectParams => String(connectParams?.port || "");
+  const kanallar = {
+    "undici:client:beforeConnect": ({ connectParams }) => {
+      satirlar.push({ port: portOf(connectParams), bas: Date.now(), bit: 0, hata: "" });
+    },
+    "undici:client:connected": ({ connectParams }) => {
+      const satir = acik(portOf(connectParams));
+      if (satir) satir.bit = Date.now();
+    },
+    "undici:client:connectError": ({ connectParams, error }) => {
+      const satir = acik(portOf(connectParams));
+      if (satir) Object.assign(satir, { bit: Date.now(), hata: String(error?.code || error?.message || error).slice(0, 80) });
+    },
+  };
+  for (const [ad, dinle] of Object.entries(kanallar)) diagnosticsChannel.subscribe(ad, dinle);
+  return {
+    bitir(t0, edmPort = "") {
+      for (const [ad, dinle] of Object.entries(kanallar)) diagnosticsChannel.unsubscribe(ad, dinle);
+      const liste = satirlar.map(item => ({ edm: Boolean(edmPort) && item.port === edmPort, bas: item.bas - t0, sure: item.bit ? item.bit - item.bas : null, ...(item.hata ? { hata: item.hata } : {}) }));
+      const edm = liste.filter(item => item.edm);
+      const sureler = edm.map(item => item.sure).filter(Number.isFinite).sort((a, b) => a - b);
+      return { edmYeni: edm.length, edmKurulusEnCokMs: sureler.at(-1) ?? null, edmKurulusMedyanMs: sureler.length ? sureler[Math.floor(sureler.length / 2)] : null, programaYeni: liste.length - edm.length, liste };
+    },
   };
 }
 /** SendSMM gövdesindeki makbuz numarası (SMM/ID); yoksa "". */
@@ -597,6 +631,7 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     izleme.program.cizelge = [];
     const dongu = monitorEventLoopDelay({ resolution: 10 });
     dongu.enable();
+    const baglantilar = baglantiIzi();
     const burstStart = Date.now();
     const [answers, unauthorized] = await Promise.all([
       Promise.all(order.map(item => timed(sessions[item.oturum].post("/api/workspace/invoices", bodyOf(item))).then(r => ({ item, r })))),
@@ -606,6 +641,7 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     await settle();
     dongu.disable();
     current.kayit.cizelge = cizelgeOf({ burstStart, answers, cizelge: izleme.program.cizelge, numaraOf: kod => store.get("SELECT number FROM invoices WHERE note = ?", bodyNote(kod))?.number || "", dongu, hold: mock?.state.smm.holdSend || null });
+    current.kayit.cizelge.baglantilar = baglantilar.bitir(burstStart, mock ? new URL(mock.url).port : "");
     izleme.program.cizelge = null;
     const docs = [];
     for (const { item, r } of answers.sort((x, y) => x.item.kod.localeCompare(y.item.kod))) {
