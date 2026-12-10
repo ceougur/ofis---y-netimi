@@ -1,6 +1,6 @@
 # KTA-POS — rapor taslağı (adım adım yazılır; son hâli ajanın son iletisidir)
 
-SÜREN KOŞU: komşu parça 04 (ders 60: mutabakat + güvenilirlik + beş tarayıcı + devir-ktapos) UTC + Europe/Istanbul — /root/destek-ortam/ktapos/komsu-kos2.sh 04 (TMPDIR diskte); kesilirse yalnız bu parça yeniden.
+SÜREN KOŞU: cari kâhini taban (/root/destek-ortam/ktapos-eski) + yeni, iki TZ — /root/destek-ortam/ktapos/kahin.sh cari; sonra defter ve muhasebe sürücüsü. Kesilirse yalnız yarım kalan (kâhin × taraf × TZ) yeniden.
 
 ## Durum
 - Adım 0 tasarım notu: 387be0e7b (docs/devir/2.5.2-DEVAM/ktapos-tasarim.md); taban yeniden üretimi: b37552c90 (docs/kanit/2026-12-10/ktapos-taban-yeniden-uretim/).
@@ -15,3 +15,4 @@ SÜREN KOŞU: komşu parça 04 (ders 60: mutabakat + güvenilirlik + beş taray�
 - v2.5.1 gerçek kod verisi + Geri Al → yeniden devir: 549fb423f (tabanda 409 ile kırmızı).
 - Mutasyon: 9a8864b75 — 11 mutant iki TZ'de öldü (docs/kanit/2026-12-10/ktapos-mutasyon/).
 - Komşu parçaları 00–03 (156 dosyalık taramanın 120 birim dosyası): a087e18d7 — 199+171+212+405 iki TZ geçti (5ea6d43). Parça 00'ın ilk koşusu K6 statik taramada kırmızıydı (carryPartialPos izinli listede yoktu) → 5ea6d43.
+- Komşu parça 04 (ders 60): d9f9f5ea6 — iki TZ 172/172. Kuru birleşim (dört dal, çakışmasız) + etkileşen 26 dosya: 0c8d8a9ec — iki TZ 202/202.
