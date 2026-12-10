@@ -1,0 +1,75 @@
+{
+ "tablo:t1:onizleme": [],
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:takvim": [],
+ "k1:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [],
+ "k1:projeksiyon": [],
+ "k1:raporGenis": [
+  {
+   "cari": "Ece Ak",
+   "debit": 3000,
+   "credit": 0,
+   "keys": [
+    "2026/971"
+   ]
+  },
+  {
+   "cari": "Fuat Er",
+   "debit": 2000,
+   "credit": 0,
+   "keys": [
+    "2026/972"
+   ]
+  },
+  {
+   "cari": "Gaye Su",
+   "debit": 9000,
+   "credit": 0,
+   "keys": [
+    "2026/973"
+   ]
+  },
+  {
+   "cari": "Hakan Ok",
+   "debit": 5000,
+   "credit": 0,
+   "keys": [
+    "2026/974"
+   ]
+  }
+ ],
+ "k1:rapor": [
+  {
+   "cari": "Fuat Er",
+   "debit": 2000,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Sözleşmeler · 2026/972",
+     "borc": 2000,
+     "alacak": null,
+     "key": "2026/972"
+    }
+   ]
+  }
+ ]
+}

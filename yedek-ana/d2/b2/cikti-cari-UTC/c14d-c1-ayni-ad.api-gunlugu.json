@@ -1,0 +1,533 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Ayşe Yılmaz",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-06-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Ayşe Yılmaz",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-06-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Rıza Eski",
+   "type": "customer",
+   "phone": "05321234567",
+   "registeredOn": "2026-06-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-c8a949df-e5e4-4184-99c8-17d82668d95b/entries",
+  "body": {
+   "kind": "in",
+   "amount": "250,00",
+   "date": "2026-06-04",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "t-a1"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-c8a949df-e5e4-4184-99c8-17d82668d95b",
+  "status": 200
+ },
+ {
+  "method": "DELETE",
+  "url": "/api/workspace/accounts/account-b85fc509-737a-497e-9e47-942da9abe096",
+  "status": 200
+ },
+ {
+  "method": "DELETE",
+  "url": "/api/workspace/accounts/account-c8a949df-e5e4-4184-99c8-17d82668d95b",
+  "status": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+   "code": "account-has-movements",
+   "counts": {
+    "entries": 1,
+    "stock": 0,
+    "invoices": 0,
+    "offsets": 0,
+    "plans": 0,
+    "cheques": 0,
+    "doubtful": 0,
+    "vouchers": 0
+   },
+   "passive": false
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Ayşe Yılmaz",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-06-05"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-fbd03a0f-9999-4931-a9d9-9232ce0c103b/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "400,00",
+   "date": "2026-06-05",
+   "note": "b-a3"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-fbd03a0f-9999-4931-a9d9-9232ce0c103b",
+  "status": 200
+ },
+ {
+  "method": "DELETE",
+  "url": "/api/workspace/accounts/account-fbd03a0f-9999-4931-a9d9-9232ce0c103b",
+  "status": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+   "code": "account-has-movements",
+   "counts": {
+    "entries": 1,
+    "stock": 0,
+    "invoices": 0,
+    "offsets": 0,
+    "plans": 0,
+    "cheques": 0,
+    "doubtful": 0,
+    "vouchers": 0
+   },
+   "passive": false
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-c8a949df-e5e4-4184-99c8-17d82668d95b",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-b85fc509-737a-497e-9e47-942da9abe096",
+  "status": 404,
+  "yanit": {
+   "ok": false,
+   "error": "Cari bulunamadı. Silinmiş olabilir."
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-9f1316f8-f6c7-46ea-a19f-4823c4250dad",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-fbd03a0f-9999-4931-a9d9-9232ce0c103b",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-15&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1&table=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/admin/trash/restore",
+  "body": {
+   "id": "account:account-b85fc509-737a-497e-9e47-942da9abe096",
+   "cashForce": true
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-c8a949df-e5e4-4184-99c8-17d82668d95b",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-b85fc509-737a-497e-9e47-942da9abe096",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-9f1316f8-f6c7-46ea-a19f-4823c4250dad",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-fbd03a0f-9999-4931-a9d9-9232ce0c103b",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-15&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1&table=1",
+  "status": 200
+ },
+ {
+  "method": "DELETE",
+  "url": "/api/workspace/accounts/account-b85fc509-737a-497e-9e47-942da9abe096",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/admin/trash/restore",
+  "body": {
+   "id": "account:account-b85fc509-737a-497e-9e47-942da9abe096",
+   "cashForce": true
+  },
+  "status": 200
+ },
+ {
+  "method": "DELETE",
+  "url": "/api/workspace/accounts/account-b85fc509-737a-497e-9e47-942da9abe096",
+  "status": 200
+ },
+ {
+  "method": "DELETE",
+  "url": "/api/workspace/accounts/account-b85fc509-737a-497e-9e47-942da9abe096",
+  "status": 404,
+  "yanit": {
+   "ok": false,
+   "error": "Cari bulunamadı. Silinmiş olabilir."
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-9f1316f8-f6c7-46ea-a19f-4823c4250dad",
+  "status": 200
+ },
+ {
+  "method": "PUT",
+  "url": "/api/workspace/accounts/account-9f1316f8-f6c7-46ea-a19f-4823c4250dad",
+  "body": {
+   "name": "Rıza Yeni",
+   "type": "customer",
+   "taxNo": "",
+   "partyKind": "",
+   "firstName": "Rıza",
+   "familyName": "Yeni",
+   "city": "",
+   "district": "",
+   "phone": "05321234567",
+   "similarOk": true,
+   "updatedAt": "2026-06-15T09:00:00.278Z"
+  },
+  "status": 200
+ },
+ {
+  "method": "DELETE",
+  "url": "/api/workspace/accounts/account-9f1316f8-f6c7-46ea-a19f-4823c4250dad",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-c8a949df-e5e4-4184-99c8-17d82668d95b",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-b85fc509-737a-497e-9e47-942da9abe096",
+  "status": 404,
+  "yanit": {
+   "ok": false,
+   "error": "Cari bulunamadı. Silinmiş olabilir."
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-9f1316f8-f6c7-46ea-a19f-4823c4250dad",
+  "status": 404,
+  "yanit": {
+   "ok": false,
+   "error": "Cari bulunamadı. Silinmiş olabilir."
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-fbd03a0f-9999-4931-a9d9-9232ce0c103b",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-15&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1&table=1",
+  "status": 200
+ }
+]

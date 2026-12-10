@@ -1,0 +1,988 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Ata İade Sonra Ret",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-03-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Aysel İade Sonra Avans Yaz",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-03-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Rıza Örnek Tam Kalan",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-03-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Rana Örnek Aşan Yanıtsız",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-03-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Rüya Örnek Aşan Seçenekli",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-03-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Kaan Avanslı Yanıtsız",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Kerem Avanslı Aşan Seçenekli",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Kenan Avanslı Aşan Yanıtsız",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-6b8c11d2-547a-4f5a-aa1b-e302a8782f71/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "900,00",
+   "date": "2026-03-01",
+   "note": "a7x"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-6b8c11d2-547a-4f5a-aa1b-e302a8782f71",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-6b8c11d2-547a-4f5a-aa1b-e302a8782f71/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "500,00",
+   "date": "2026-03-01",
+   "note": "a7z",
+   "dueDate": "2026-06-30"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-6b8c11d2-547a-4f5a-aa1b-e302a8782f71",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Ata İade Sonra Ret",
+   "registeredOn": "2026-03-15",
+   "total": "900,00",
+   "accountId": "account-6b8c11d2-547a-4f5a-aa1b-e302a8782f71",
+   "mode": "auto",
+   "count": "3",
+   "firstDue": "2026-04-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "goods",
+   "code": "KAHIN-MAL",
+   "name": "Kâhin Malı",
+   "unit": "Adet",
+   "openingQty": "100000",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-43e9757e-011d-4df7-a105-971999499a29/moves",
+  "body": {
+   "kind": "in",
+   "reason": "return",
+   "qty": "1",
+   "unitPrice": "300,00",
+   "pay": "account",
+   "accountId": "account-6b8c11d2-547a-4f5a-aa1b-e302a8782f71",
+   "date": "2026-04-10"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-12e28f25-295e-436c-b670-2e0fbdc08c29/entries",
+  "body": {
+   "kind": "in",
+   "amount": "700,00",
+   "date": "2026-05-10",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-b078cd1c-2402-42fe-bcbb-621c043e748a/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "900,00",
+   "date": "2026-03-01",
+   "note": "a8x"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-b078cd1c-2402-42fe-bcbb-621c043e748a",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-b078cd1c-2402-42fe-bcbb-621c043e748a/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "500,00",
+   "date": "2026-03-01",
+   "note": "a8z",
+   "dueDate": "2026-06-30"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-b078cd1c-2402-42fe-bcbb-621c043e748a",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Aysel İade Sonra Avans Yaz",
+   "registeredOn": "2026-03-15",
+   "total": "900,00",
+   "accountId": "account-b078cd1c-2402-42fe-bcbb-621c043e748a",
+   "mode": "auto",
+   "count": "3",
+   "firstDue": "2026-04-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-43e9757e-011d-4df7-a105-971999499a29/moves",
+  "body": {
+   "kind": "in",
+   "reason": "return",
+   "qty": "1",
+   "unitPrice": "300,00",
+   "pay": "account",
+   "accountId": "account-b078cd1c-2402-42fe-bcbb-621c043e748a",
+   "date": "2026-04-10"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-db453359-25c0-40b6-a00e-f63fea0f7da6/entries",
+  "body": {
+   "kind": "in",
+   "amount": "700,00",
+   "date": "2026-05-10",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-12e28f25-295e-436c-b670-2e0fbdc08c29/entries",
+  "body": {
+   "kind": "in",
+   "amount": "600,00",
+   "date": "2026-05-20",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true
+  },
+  "status": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 200,00 TL, girilen 600,00 TL, fazlası 400,00 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+   "code": "plan-overpay",
+   "planId": "plan-12e28f25-295e-436c-b670-2e0fbdc08c29",
+   "remaining": 200,
+   "amount": 600,
+   "excess": 400
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-db453359-25c0-40b6-a00e-f63fea0f7da6/entries",
+  "body": {
+   "kind": "in",
+   "amount": "600,00",
+   "date": "2026-05-20",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "overpay": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-8460a952-0246-4dd0-80b3-06bbc1eeccca/entries",
+  "body": {
+   "kind": "in",
+   "amount": "1000,00",
+   "date": "2026-05-01",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "q7t"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-8460a952-0246-4dd0-80b3-06bbc1eeccca",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-43e9757e-011d-4df7-a105-971999499a29/moves",
+  "body": {
+   "kind": "out",
+   "qty": "1",
+   "unitPrice": "600,00",
+   "pay": "account",
+   "accountId": "account-8460a952-0246-4dd0-80b3-06bbc1eeccca",
+   "date": "2026-05-05",
+   "installments": {
+    "count": "2",
+    "firstDue": "2026-06-01",
+    "everyMonths": 1
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-7f103e66-d19d-474f-950f-543b416ba978/entries",
+  "body": {
+   "kind": "in",
+   "amount": "300,00",
+   "date": "2026-05-10",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-4a896f91-578c-4796-b35f-b338ccc1f463/entries",
+  "body": {
+   "kind": "in",
+   "amount": "1000,00",
+   "date": "2026-05-01",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "q8t"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-4a896f91-578c-4796-b35f-b338ccc1f463",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-43e9757e-011d-4df7-a105-971999499a29/moves",
+  "body": {
+   "kind": "out",
+   "qty": "1",
+   "unitPrice": "600,00",
+   "pay": "account",
+   "accountId": "account-4a896f91-578c-4796-b35f-b338ccc1f463",
+   "date": "2026-05-05",
+   "installments": {
+    "count": "2",
+    "firstDue": "2026-06-01",
+    "everyMonths": 1
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-9ca424e2-5c6d-42c8-981f-45f9e056fc80/entries",
+  "body": {
+   "kind": "in",
+   "amount": "700,00",
+   "date": "2026-05-10",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "overpay": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-a6f58207-28b1-4235-9461-c566c6161ce8/entries",
+  "body": {
+   "kind": "in",
+   "amount": "1000,00",
+   "date": "2026-05-01",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "q9t"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-a6f58207-28b1-4235-9461-c566c6161ce8",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-43e9757e-011d-4df7-a105-971999499a29/moves",
+  "body": {
+   "kind": "out",
+   "qty": "1",
+   "unitPrice": "600,00",
+   "pay": "account",
+   "accountId": "account-a6f58207-28b1-4235-9461-c566c6161ce8",
+   "date": "2026-05-05",
+   "installments": {
+    "count": "2",
+    "firstDue": "2026-06-01",
+    "everyMonths": 1
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-2eab4b95-8440-4e22-b101-77961d4550dc/entries",
+  "body": {
+   "kind": "in",
+   "amount": "700,00",
+   "date": "2026-05-10",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true
+  },
+  "status": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 600,00 TL, girilen 700,00 TL, fazlası 100,00 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+   "code": "plan-overpay",
+   "planId": "plan-2eab4b95-8440-4e22-b101-77961d4550dc",
+   "remaining": 600,
+   "amount": 700,
+   "excess": 100
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-966cb242-3126-40d3-af14-4f4de61227ba/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "1000,00",
+   "date": "2026-03-01",
+   "note": "r1x"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-966cb242-3126-40d3-af14-4f4de61227ba",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-966cb242-3126-40d3-af14-4f4de61227ba/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "200,00",
+   "date": "2026-03-02",
+   "note": "r1y"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-966cb242-3126-40d3-af14-4f4de61227ba",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Rıza Örnek Tam Kalan",
+   "registeredOn": "2026-03-15",
+   "total": "1000,00",
+   "accountId": "account-966cb242-3126-40d3-af14-4f4de61227ba",
+   "mode": "auto",
+   "count": "2",
+   "firstDue": "2026-04-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Rıza Örnek Tam Kalan",
+   "registeredOn": "2026-03-16",
+   "total": "200,00",
+   "accountId": "account-966cb242-3126-40d3-af14-4f4de61227ba",
+   "mode": "auto",
+   "count": "1",
+   "firstDue": "2026-07-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-bd3a100f-c0af-43c6-91d4-882bc4a40390/entries",
+  "body": {
+   "kind": "in",
+   "amount": "300,00",
+   "date": "2026-04-05",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-e2f954eb-d674-49e0-92e3-c655c854746f/entries",
+  "body": {
+   "kind": "in",
+   "amount": "300,00",
+   "date": "2026-04-06",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "overpay": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-bd3a100f-c0af-43c6-91d4-882bc4a40390/entries",
+  "body": {
+   "kind": "in",
+   "amount": "700,00",
+   "date": "2026-05-10",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-9a7d4b29-dae2-486c-aa8f-d08d2be9e5ea/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "1000,00",
+   "date": "2026-03-01",
+   "note": "r2x"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-9a7d4b29-dae2-486c-aa8f-d08d2be9e5ea",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-9a7d4b29-dae2-486c-aa8f-d08d2be9e5ea/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "200,00",
+   "date": "2026-03-02",
+   "note": "r2y"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-9a7d4b29-dae2-486c-aa8f-d08d2be9e5ea",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Rana Örnek Aşan Yanıtsız",
+   "registeredOn": "2026-03-15",
+   "total": "1000,00",
+   "accountId": "account-9a7d4b29-dae2-486c-aa8f-d08d2be9e5ea",
+   "mode": "auto",
+   "count": "2",
+   "firstDue": "2026-04-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Rana Örnek Aşan Yanıtsız",
+   "registeredOn": "2026-03-16",
+   "total": "200,00",
+   "accountId": "account-9a7d4b29-dae2-486c-aa8f-d08d2be9e5ea",
+   "mode": "auto",
+   "count": "1",
+   "firstDue": "2026-07-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-40b16a27-4f41-441b-b46a-a9aee920f4b9/entries",
+  "body": {
+   "kind": "in",
+   "amount": "300,00",
+   "date": "2026-04-05",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-a92068fa-cd20-4709-97f4-457cd55b76ef/entries",
+  "body": {
+   "kind": "in",
+   "amount": "300,00",
+   "date": "2026-04-06",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "overpay": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-40b16a27-4f41-441b-b46a-a9aee920f4b9/entries",
+  "body": {
+   "kind": "in",
+   "amount": "701,00",
+   "date": "2026-05-10",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true
+  },
+  "status": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 700,00 TL, girilen 701,00 TL, fazlası 1,00 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+   "code": "plan-overpay",
+   "planId": "plan-40b16a27-4f41-441b-b46a-a9aee920f4b9",
+   "remaining": 700,
+   "amount": 701,
+   "excess": 1
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-69705159-c60e-422c-8566-2f88b2e1596b/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "1000,00",
+   "date": "2026-03-01",
+   "note": "r3x"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-69705159-c60e-422c-8566-2f88b2e1596b",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-69705159-c60e-422c-8566-2f88b2e1596b/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "200,00",
+   "date": "2026-03-02",
+   "note": "r3y"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-69705159-c60e-422c-8566-2f88b2e1596b",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Rüya Örnek Aşan Seçenekli",
+   "registeredOn": "2026-03-15",
+   "total": "1000,00",
+   "accountId": "account-69705159-c60e-422c-8566-2f88b2e1596b",
+   "mode": "auto",
+   "count": "2",
+   "firstDue": "2026-04-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Rüya Örnek Aşan Seçenekli",
+   "registeredOn": "2026-03-16",
+   "total": "200,00",
+   "accountId": "account-69705159-c60e-422c-8566-2f88b2e1596b",
+   "mode": "auto",
+   "count": "1",
+   "firstDue": "2026-07-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-6328547b-d4de-4e0c-bf37-fa28abdfbc72/entries",
+  "body": {
+   "kind": "in",
+   "amount": "300,00",
+   "date": "2026-04-05",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-a9abbf48-1c98-4b59-b013-826cbd83cec0/entries",
+  "body": {
+   "kind": "in",
+   "amount": "300,00",
+   "date": "2026-04-06",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "overpay": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-6328547b-d4de-4e0c-bf37-fa28abdfbc72/entries",
+  "body": {
+   "kind": "in",
+   "amount": "701,00",
+   "date": "2026-05-10",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "overpay": true
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-6b8c11d2-547a-4f5a-aa1b-e302a8782f71",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-b078cd1c-2402-42fe-bcbb-621c043e748a",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-966cb242-3126-40d3-af14-4f4de61227ba",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-9a7d4b29-dae2-486c-aa8f-d08d2be9e5ea",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-69705159-c60e-422c-8566-2f88b2e1596b",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-8460a952-0246-4dd0-80b3-06bbc1eeccca",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-4a896f91-578c-4796-b35f-b338ccc1f463",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-a6f58207-28b1-4235-9461-c566c6161ce8",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-12e28f25-295e-436c-b670-2e0fbdc08c29",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-db453359-25c0-40b6-a00e-f63fea0f7da6",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-7f103e66-d19d-474f-950f-543b416ba978",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-9ca424e2-5c6d-42c8-981f-45f9e056fc80",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-2eab4b95-8440-4e22-b101-77961d4550dc",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-bd3a100f-c0af-43c6-91d4-882bc4a40390",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-e2f954eb-d674-49e0-92e3-c655c854746f",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-40b16a27-4f41-441b-b46a-a9aee920f4b9",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-a92068fa-cd20-4709-97f4-457cd55b76ef",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-6328547b-d4de-4e0c-bf37-fa28abdfbc72",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-a9abbf48-1c98-4b59-b013-826cbd83cec0",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-15&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1&table=1",
+  "status": 200
+ }
+]

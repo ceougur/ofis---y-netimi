@@ -1,0 +1,255 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Tuna Kartlı POS",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-09-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-eadb11c2-dd21-4910-b594-411e0530903c",
+     "qty": 3,
+     "unitPrice": "200,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-b02fed5b-cbc1-4ea4-9899-bae6d20a1943",
+   "issueDate": "2026-10-01",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Tuna Kartlı POS",
+   "registeredOn": "2026-10-01",
+   "total": "600,00",
+   "accountId": "account-b02fed5b-cbc1-4ea4-9899-bae6d20a1943",
+   "mode": "auto",
+   "count": "3",
+   "firstDue": "2026-11-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/accounts",
+  "body": {
+   "bankName": "Ziraat Bankası",
+   "name": "Kâhin POS Bankası",
+   "kind": "demand",
+   "currency": "TRY",
+   "opening": {
+    "date": "2026-09-01",
+    "amount": "0,00",
+    "confirmed": true
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "PUT",
+  "url": "/api/workspace/bank/accounts/bacc-f5066177-bc7c-47bd-990b-2fcc1ccbce52",
+  "body": {
+   "usePos": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/pos",
+  "body": {
+   "name": "Kâhin POS",
+   "bankAccountId": "bacc-f5066177-bc7c-47bd-990b-2fcc1ccbce52",
+   "providerKind": "bank",
+   "tax": "bsmv_incl",
+   "valorRule": "calendar",
+   "valorDays": 1,
+   "installmentPayout": "monthly",
+   "refundCommission": "none",
+   "provisionDays": 0,
+   "validFrom": "2026-08-31",
+   "rates": [
+    {
+     "installments": 1,
+     "rate": "2",
+     "valorDays": 1
+    }
+   ]
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-2eb94183-22d4-48b2-b481-0a15f6dbf0ea/entries",
+  "body": {
+   "kind": "in",
+   "amount": "400,00",
+   "date": "2026-12-05",
+   "method": "card",
+   "posId": "pos-83ee9dac-6f4b-4937-b5ef-884a4c3b1e57",
+   "installments": 1,
+   "cashForce": true,
+   "similarOk": true
+  },
+  "status": 200
+ },
+ {
+  "method": "PUT",
+  "url": "/api/admin/period-lock",
+  "body": {
+   "lockedUntil": "2026-12-31",
+   "force": true
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/bank/pos/sales?row=plan_entries%3Aentry-c9d53f53-4489-4333-a77a-e7383e02e66d",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/pos/sales/psale-442a5654-ec6e-4ec0-a431-aeed5adc9f94/refund",
+  "body": {
+   "amount": "150,00",
+   "date": "2027-01-08",
+   "note": "i1"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-b02fed5b-cbc1-4ea4-9899-bae6d20a1943",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-b02fed5b-cbc1-4ea4-9899-bae6d20a1943",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-cab24c23-abb7-4f53-ba21-2e014c872c0f",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-2eb94183-22d4-48b2-b481-0a15f6dbf0ea",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2027-01-01&to=2027-01-08",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2027-01-01&to=2027-01-08&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2027-01-08&to=2027-02-07&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2027-01-08&to=2027-02-07&overdue=1&table=1",
+  "status": 200
+ }
+]

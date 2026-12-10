@@ -1,0 +1,610 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/dataset/stage",
+  "body": {
+   "kind": "excel",
+   "fileName": "c2-tablodan-aktar-kapisi.xlsx",
+   "sheets": [
+    {
+     "name": "Taksitler",
+     "matrix": [
+      [
+       "Müşteri No",
+       "Müşteri",
+       "Telefon",
+       "Toplam",
+       "1. Taksit Tarihi",
+       "1. Taksit Tutarı",
+       "2. Taksit Tarihi",
+       "2. Taksit Tutarı",
+       "3. Taksit Tarihi",
+       "3. Taksit Tutarı"
+      ],
+      [
+       "M-1",
+       "Ayşe Kara",
+       "",
+       "3.000,00 ₺",
+       "20.06.2026",
+       "1.000,00 ₺",
+       "20.07.2026",
+       "1.000,00 ₺",
+       "20.08.2026",
+       "1.000,00 ₺"
+      ],
+      [
+       "M-2",
+       "Burak Ak",
+       "",
+       "1.000,00 ₺",
+       "25.06.2026",
+       "500,00 ₺",
+       "25.07.2026",
+       "500,00 ₺",
+       "",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/dataset/commit",
+  "body": {
+   "stageId": "stage-ed0017ff-a7d5-4b96-9930-dd0da6d869d1",
+   "mode": "replace"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/from-table",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Ayşe Kara",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-06-01",
+   "caseKey": "satir:9c638d876e47cf0c",
+   "caseTitle": "Ayşe Kara"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Burak Ak",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-06-01",
+   "caseKey": "satir:eb7ce21084d08a4e",
+   "caseTitle": "Burak Ak"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-bc52a863-80f4-4674-a51a-30bf52f517e7/entries",
+  "body": {
+   "kind": "in",
+   "amount": "400,00",
+   "date": "2026-06-10",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "ta"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-bc52a863-80f4-4674-a51a-30bf52f517e7",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-0d0bd49f-1062-4fe2-a8cb-4da4c291f3c7/entries",
+  "body": {
+   "kind": "in",
+   "amount": "200,00",
+   "date": "2026-06-11",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "tb"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-0d0bd49f-1062-4fe2-a8cb-4da4c291f3c7",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/from-table?accountIn=1&coverDebt=0",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/from-table?accountIn=1&coverDebt=0",
+  "body": {
+   "keys": [
+    "satir:9c638d876e47cf0c"
+   ],
+   "fingerprint": "dataset://ofis|0:|dataset://ofis|2|0/|0/|0|2026-12-10T23:47:33.430Z|c2-tablodan-aktar-kapisi.xlsx|2026-5-15|0/|0/|0:|0:|0|0/|0/|0//0|0//0|2/2026-06-15T09:00:00.374Z|2/2026-06-15T09:00:00.410Z/600|0|",
+   "accountIn": true,
+   "coverDebt": false
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-bc52a863-80f4-4674-a51a-30bf52f517e7",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-0d0bd49f-1062-4fe2-a8cb-4da4c291f3c7",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-76e8dd50-99bb-4c2d-b59b-335bae352fb7",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-15&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1&table=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/from-table?accountIn=1&coverDebt=0",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/from-table?accountIn=1&coverDebt=0",
+  "body": {
+   "keys": [
+    "satir:eb7ce21084d08a4e"
+   ],
+   "fingerprint": "dataset://ofis|0:|dataset://ofis|2|0/|0/|0|2026-12-10T23:47:33.430Z|c2-tablodan-aktar-kapisi.xlsx|2026-5-15|0/|0/|0:|0:|0|1/2026-06-15T09:00:00.445Z|3/2026-06-15T09:00:00.444Z|1/2026-06-15T09:00:00.444Z/0|0//0|2/2026-06-15T09:00:00.374Z|1/2026-06-15T09:00:00.410Z/200|0|",
+   "accountIn": true,
+   "coverDebt": false
+  },
+  "status": 410,
+  "yanit": {
+   "ok": false,
+   "error": "Tablodan Aktar kapatıldı; taksit kartı Cari'den ya da Taksitler → Excel / Sheets’ten Yükle ile açılır.",
+   "code": "table-transfer-closed"
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-bc52a863-80f4-4674-a51a-30bf52f517e7",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-0d0bd49f-1062-4fe2-a8cb-4da4c291f3c7",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-76e8dd50-99bb-4c2d-b59b-335bae352fb7",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-15&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1&table=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/imports/import-50e16604-e843-49d5-b4bf-6d93d0802396/undo",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-bc52a863-80f4-4674-a51a-30bf52f517e7",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-0d0bd49f-1062-4fe2-a8cb-4da4c291f3c7",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-15&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1&table=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/from-table?accountIn=1&coverDebt=0",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/from-table?accountIn=1&coverDebt=0",
+  "body": {
+   "keys": [
+    "satir:9c638d876e47cf0c"
+   ],
+   "fingerprint": "dataset://ofis|0:|dataset://ofis|2|0/|0/|0|2026-12-10T23:47:33.430Z|c2-tablodan-aktar-kapisi.xlsx|2026-5-15|0/|0/|0:|0:|0|0/|0/|0//0|0//0|2/2026-06-15T09:00:00.374Z|2/2026-06-15T09:00:00.410Z/600|0|",
+   "accountIn": true,
+   "coverDebt": false
+  },
+  "status": 410,
+  "yanit": {
+   "ok": false,
+   "error": "Tablodan Aktar kapatıldı; taksit kartı Cari'den ya da Taksitler → Excel / Sheets’ten Yükle ile açılır.",
+   "code": "table-transfer-closed"
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-bc52a863-80f4-4674-a51a-30bf52f517e7",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-0d0bd49f-1062-4fe2-a8cb-4da4c291f3c7",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-15&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1&table=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ }
+]

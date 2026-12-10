@@ -1,0 +1,206 @@
+{
+ "tablo:t:onizleme": [
+  {
+   "key": "satir:b2932a859a31bf2f",
+   "tab": "Taksitler",
+   "name": "Tuna Aktar",
+   "caseNo": "T-1",
+   "phone": "",
+   "shape": "series",
+   "total": 600,
+   "paid": 0,
+   "programPaid": 0,
+   "paymentCount": 0,
+   "accountMoved": 0,
+   "accountMoveCount": 0,
+   "accountKept": 0,
+   "cover": false,
+   "remaining": 600,
+   "groupName": "Taksitler",
+   "subgroupName": "",
+   "account": "new",
+   "accountName": "",
+   "linkPlanId": "",
+   "linkPlanName": "",
+   "status": "ready",
+   "selectable": true,
+   "selected": true
+  },
+  {
+   "key": "satir:245c0985fa1ed5c3",
+   "tab": "Taksitler",
+   "name": "Tülay Aktar",
+   "caseNo": "T-2",
+   "phone": "",
+   "shape": "series",
+   "total": 600,
+   "paid": 0,
+   "programPaid": 0,
+   "paymentCount": 0,
+   "accountMoved": 0,
+   "accountMoveCount": 0,
+   "accountKept": 0,
+   "cover": false,
+   "remaining": 600,
+   "groupName": "Taksitler",
+   "subgroupName": "",
+   "account": "new",
+   "accountName": "",
+   "linkPlanId": "",
+   "linkPlanName": "",
+   "status": "ready",
+   "selectable": true,
+   "selected": true
+  }
+ ],
+ "k1:cari:TA:deleteBlock": "Bu carinin 1 cari hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:TB:deleteBlock": "Bu carinin 1 cari hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:kart:KTA": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2027-02-01",
+    null,
+    600,
+    0
+   ]
+  ]
+ },
+ "k1:takvim": [],
+ "k1:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2027-02-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Tuna Aktar",
+   "ref": {
+    "type": "plan",
+    "id": "plan-1a1ffe2e-5f60-4762-bf73-473dba5e913a"
+   },
+   "seq": 1,
+   "fullAmount": 600,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-3137d145-a4b9-44eb-ae04-80c3cd916d9f",
+   "accountName": "Tuna Aktar",
+   "detail": "Kart 1",
+   "days": 17,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-02-20",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Tülay Aktar",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ad2e9408-408a-43c6-8c21-54da5a371923"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "T-2",
+   "accountId": "account-3cb3c8ad-a55a-4424-b2bc-e7d4ee86d296",
+   "accountName": "Tülay Aktar",
+   "detail": "Kart T-2",
+   "days": 36,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-03-20",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Tülay Aktar",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ad2e9408-408a-43c6-8c21-54da5a371923"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "T-2",
+   "accountId": "account-3cb3c8ad-a55a-4424-b2bc-e7d4ee86d296",
+   "accountName": "Tülay Aktar",
+   "detail": "Kart T-2",
+   "days": 64,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2027-02-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Tuna Aktar",
+   "ref": {
+    "type": "plan",
+    "id": "plan-1a1ffe2e-5f60-4762-bf73-473dba5e913a"
+   },
+   "seq": 1,
+   "fullAmount": 600,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-3137d145-a4b9-44eb-ae04-80c3cd916d9f",
+   "accountName": "Tuna Aktar",
+   "balance": 600
+  }
+ ],
+ "k1:raporGenis": [],
+ "k1:rapor": [],
+ "k1:not:T-1": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k1:kayip:T-1": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ },
+ "k1:not:T-2": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k1:kayip:T-2": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ }
+}

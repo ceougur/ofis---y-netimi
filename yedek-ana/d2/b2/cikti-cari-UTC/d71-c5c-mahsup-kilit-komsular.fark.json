@@ -1,0 +1,118 @@
+{
+ "toplam": 348,
+ "farklar": [],
+ "bilinen": [
+  {
+   "anahtar": "k1:kart:KIK:odenen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
+   "sinif": "BİLİNEN",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:kart:KIK:taksit1:odenen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
+   "sinif": "BİLİNEN",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:kart:KIK:taksit2:odenen",
+   "beklenen": 0,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
+   "sinif": "BİLİNEN",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:kart:KIK:taksit3:odenen",
+   "beklenen": 0,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
+   "sinif": "BİLİNEN",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:kart:KIK:toplam",
+   "beklenen": 90000,
+   "program": 30000,
+   "etiket": "PLAN",
+   "kural": "B1.3 kart tutarı = tablodaki kalan",
+   "sinif": "BİLİNEN",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:kart:KIK:toplam",
+   "beklenen": 90000,
+   "program": 30000,
+   "etiket": "PLAN",
+   "kural": "B1.3 kart tutarı = tablodaki kalan",
+   "sinif": "BİLİNEN",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k3:kart:KIK:odenen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
+   "sinif": "BİLİNEN",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k3:kart:KIK:taksit1:odenen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
+   "sinif": "BİLİNEN",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k3:kart:KIK:taksit2:odenen",
+   "beklenen": 0,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
+   "sinif": "BİLİNEN",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k3:kart:KIK:taksit3:odenen",
+   "beklenen": 0,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
+   "sinif": "BİLİNEN",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k3:kart:KIK:toplam",
+   "beklenen": 90000,
+   "program": 30000,
+   "etiket": "PLAN",
+   "kural": "B1.3 kart tutarı = tablodaki kalan",
+   "sinif": "BİLİNEN",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  }
+ ],
+ "hatalar": [],
+ "yapimAsamasi": []
+}

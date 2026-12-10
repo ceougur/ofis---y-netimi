@@ -1,0 +1,601 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Hasan Hata",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-06-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-70dfc0ed-ee89-4054-a8ba-831630001f60/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "100,00",
+   "date": "2026-06-10",
+   "note": "v1",
+   "dueDate": "2026-06-09"
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Vade Tarihi (09.06.2026) kaydın tarihinden (10.06.2026) önce olamaz.",
+   "code": "due-date-before",
+   "field": "dueDate"
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-70dfc0ed-ee89-4054-a8ba-831630001f60/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "100,00",
+   "date": "2026-06-10",
+   "note": "v2",
+   "expectedDate": "2026-06-01"
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Beklenen Ödeme Tarihi (01.06.2026) kaydın tarihinden (10.06.2026) önce olamaz.",
+   "code": "due-date-before",
+   "field": "expectedDate"
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-70dfc0ed-ee89-4054-a8ba-831630001f60/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "100,00",
+   "date": "2026-06-10",
+   "note": "v3",
+   "dueDate": "2026-13-01"
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Vade Tarihi için geçerli bir tarih seçin.",
+   "code": "due-date-invalid",
+   "field": "dueDate"
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-70dfc0ed-ee89-4054-a8ba-831630001f60/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "100,00",
+   "date": "2026-06-10",
+   "note": "v4",
+   "dueDate": "15.06.2026"
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Vade Tarihi için geçerli bir tarih seçin.",
+   "code": "due-date-invalid",
+   "field": "dueDate"
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-70dfc0ed-ee89-4054-a8ba-831630001f60/entries",
+  "body": {
+   "kind": "credit",
+   "amount": "100,00",
+   "date": "2026-06-10",
+   "note": "v5",
+   "expectedDate": "2026-02-30"
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Beklenen Ödeme Tarihi için geçerli bir tarih seçin.",
+   "code": "due-date-invalid",
+   "field": "expectedDate"
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-70dfc0ed-ee89-4054-a8ba-831630001f60/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "100,00",
+   "date": "2026-06-10",
+   "note": "v6",
+   "dueDate": "2026-06-10"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-70dfc0ed-ee89-4054-a8ba-831630001f60",
+  "status": 200
+ },
+ {
+  "method": "PUT",
+  "url": "/api/workspace/accounts/account-70dfc0ed-ee89-4054-a8ba-831630001f60/entries/aentry-dbf38d5f-819e-45ff-9090-c05982c80c59",
+  "body": {
+   "dueDate": "2026-06-05"
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Vade Tarihi (05.06.2026) kaydın tarihinden (10.06.2026) önce olamaz.",
+   "code": "due-date-before",
+   "field": "dueDate"
+  }
+ },
+ {
+  "method": "PUT",
+  "url": "/api/workspace/accounts/account-70dfc0ed-ee89-4054-a8ba-831630001f60/entries/aentry-dbf38d5f-819e-45ff-9090-c05982c80c59",
+  "body": {
+   "date": "2026-06-12"
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Vade Tarihi (10.06.2026) kaydın tarihinden (12.06.2026) önce olamaz.",
+   "code": "due-date-before",
+   "field": "dueDate"
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Xenon Hatalı Açılış",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-06-01",
+   "openingBalance": "500,00",
+   "openingSide": "auto",
+   "openingDueDate": "2026-05-20"
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Vade Tarihi (20.05.2026) açılış bakiyesinin tarihinden (01.06.2026) önce olamaz.",
+   "code": "due-date-before",
+   "field": "openingDueDate"
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Zeki Açılış",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-06-01",
+   "openingBalance": "500,00",
+   "openingSide": "auto",
+   "openingExpectedDate": "2026-06-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-70dfc0ed-ee89-4054-a8ba-831630001f60/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "100,00",
+   "date": "2026-06-10",
+   "note": "v9",
+   "dueDate": "2026-06-20",
+   "expectedDate": "2026-06-12"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-70dfc0ed-ee89-4054-a8ba-831630001f60",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Kemal Açılışsız",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-06-01",
+   "openingDueDate": "2026-06-20"
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Vade Tarihi ve Beklenen Ödeme Tarihi açılış bakiyesiyle birlikte girilir; Açılış Bakiyesi'ni yazın ya da tarihleri silin.",
+   "code": "opening-missing",
+   "field": "openingDueDate"
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-70dfc0ed-ee89-4054-a8ba-831630001f60",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-db0fd927-66d2-41d8-b6fe-eb14ff882fba",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-15&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1&table=1",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Ece Er",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-06-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-877172d8-e9f4-43b9-a12f-e3fdbcf32e42/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "400,00",
+   "date": "2026-06-02",
+   "note": "eb",
+   "dueDate": "2026-06-12"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-877172d8-e9f4-43b9-a12f-e3fdbcf32e42",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-877172d8-e9f4-43b9-a12f-e3fdbcf32e42/entries",
+  "body": {
+   "kind": "credit",
+   "amount": "150,00",
+   "date": "2026-06-03",
+   "note": "ea",
+   "dueDate": "2026-06-13"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-877172d8-e9f4-43b9-a12f-e3fdbcf32e42",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-70dfc0ed-ee89-4054-a8ba-831630001f60",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-db0fd927-66d2-41d8-b6fe-eb14ff882fba",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-877172d8-e9f4-43b9-a12f-e3fdbcf32e42",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-15&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1&table=1",
+  "status": 200
+ },
+ {
+  "method": "PUT",
+  "url": "/api/admin/period-lock",
+  "body": {
+   "lockedUntil": "2026-06-05",
+   "force": true
+  },
+  "status": 200
+ },
+ {
+  "method": "PUT",
+  "url": "/api/workspace/accounts/account-877172d8-e9f4-43b9-a12f-e3fdbcf32e42/entries/aentry-37e65f86-0531-490a-bb49-2361d6784341",
+  "body": {
+   "dueDate": "2026-06-14"
+  },
+  "status": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Bu cari hareketi 02.06.2026 tarihli; 05.06.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı.",
+   "code": "period-locked",
+   "lockedUntil": "2026-06-05"
+  }
+ },
+ {
+  "method": "PUT",
+  "url": "/api/workspace/accounts/account-70dfc0ed-ee89-4054-a8ba-831630001f60/entries/aentry-dbf38d5f-819e-45ff-9090-c05982c80c59",
+  "body": {
+   "dueDate": "2026-06-21"
+  },
+  "status": 200
+ },
+ {
+  "method": "PUT",
+  "url": "/api/admin/period-lock",
+  "body": {
+   "lockedUntil": "",
+   "force": true
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-70dfc0ed-ee89-4054-a8ba-831630001f60",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-db0fd927-66d2-41d8-b6fe-eb14ff882fba",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-877172d8-e9f4-43b9-a12f-e3fdbcf32e42",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-15&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1&table=1",
+  "status": 200
+ }
+]

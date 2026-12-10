@@ -1,0 +1,293 @@
+{
+ "pos:kurulum": {
+  "banka": 200,
+  "ayar": 200,
+  "pos": 200
+ },
+ "iade:i1": {
+  "tahsilat": "p1",
+  "hareket": "aentry-5577cce0-80f8-4a74-b669-d71184ad1131",
+  "satislar": 200,
+  "sale": "psale-28c15a6b-873d-4cf1-bfe7-9397efe27c5b"
+ },
+ "k1:cari:K:deleteBlock": "Bu carinin 3 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:F1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-46d4f8c5-f751-413d-bd99-e94bf9955eb6",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000001",
+   "displayNo": "FIS2026000000001",
+   "internalNumber": false,
+   "ettn": "871c7f8e-0751-4f81-be48-869cb4b3d442",
+   "issueDate": "2026-12-30",
+   "issueTime": "09:00",
+   "accountId": "account-e1625c8c-8485-4686-ada3-bd0980e31ec0",
+   "accountName": "Kemal Kilitli İade",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 800,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 800,
+   "tryNet": 800,
+   "tryVat": 0,
+   "tryPayable": 800,
+   "dueDate": "2026-12-30",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-20T09:00:00.338Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 800,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-5577cce0-80f8-4a74-b669-d71184ad1131",
+     "date": "2026-12-30",
+     "label": "Tahsilat",
+     "note": "p1",
+     "method": "card",
+     "amount": 800,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": "POS / Kredi Kartı"
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:takvim": [
+  {
+   "id": "account|aentry-61f6ded8-244e-4dcb-be1a-523cfad24c67",
+   "source": "account",
+   "accountId": "account-e1625c8c-8485-4686-ada3-bd0980e31ec0",
+   "entryId": "aentry-61f6ded8-244e-4dcb-be1a-523cfad24c67",
+   "direction": "in",
+   "person": "Kemal Kilitli İade",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2027-01-08",
+   "dueText": "08.01.2027",
+   "amount": 200,
+   "days": -12,
+   "state": "overdue",
+   "note": "i1",
+   "entryDate": "2027-01-08",
+   "entryAmount": 200,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-ba8abf0f-1d3b-46fa-9408-c01055f83ff0",
+   "source": "account",
+   "accountId": "account-e1625c8c-8485-4686-ada3-bd0980e31ec0",
+   "entryId": "aentry-ba8abf0f-1d3b-46fa-9408-c01055f83ff0",
+   "direction": "in",
+   "person": "Kemal Kilitli İade",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2027-01-25",
+   "dueText": "25.01.2027",
+   "amount": 100,
+   "days": 5,
+   "state": "upcoming",
+   "note": "b0",
+   "entryDate": "2026-12-15",
+   "entryAmount": 100,
+   "entryDueDate": "2027-01-25",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "account|aentry-61f6ded8-244e-4dcb-be1a-523cfad24c67",
+    "source": "account",
+    "accountId": "account-e1625c8c-8485-4686-ada3-bd0980e31ec0",
+    "entryId": "aentry-61f6ded8-244e-4dcb-be1a-523cfad24c67",
+    "direction": "in",
+    "person": "Kemal Kilitli İade",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2027-01-08",
+    "dueText": "08.01.2027",
+    "amount": 200,
+    "days": -12,
+    "state": "overdue",
+    "note": "i1",
+    "entryDate": "2027-01-08",
+    "entryAmount": 200,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-ba8abf0f-1d3b-46fa-9408-c01055f83ff0",
+    "source": "account",
+    "accountId": "account-e1625c8c-8485-4686-ada3-bd0980e31ec0",
+    "entryId": "aentry-ba8abf0f-1d3b-46fa-9408-c01055f83ff0",
+    "direction": "in",
+    "person": "Kemal Kilitli İade",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2027-01-25",
+    "dueText": "25.01.2027",
+    "amount": 100,
+    "days": 5,
+    "state": "upcoming",
+    "note": "b0",
+    "entryDate": "2026-12-15",
+    "entryAmount": 100,
+    "entryDueDate": "2027-01-25",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2027-01-08",
+   "direction": "in",
+   "amount": 200,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Kemal Kilitli İade",
+   "phone": "",
+   "detail": "i1 · Kayıt 08.01.2027 · 200,00 TL",
+   "id": "account|aentry-61f6ded8-244e-4dcb-be1a-523cfad24c67",
+   "entryId": "aentry-61f6ded8-244e-4dcb-be1a-523cfad24c67",
+   "ref": {
+    "type": "account",
+    "id": "account-e1625c8c-8485-4686-ada3-bd0980e31ec0",
+    "entryId": "aentry-61f6ded8-244e-4dcb-be1a-523cfad24c67"
+   },
+   "days": -12,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-25",
+   "direction": "in",
+   "amount": 100,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Kemal Kilitli İade",
+   "phone": "",
+   "detail": "b0 · Kayıt 15.12.2026 · 100,00 TL",
+   "id": "account|aentry-ba8abf0f-1d3b-46fa-9408-c01055f83ff0",
+   "entryId": "aentry-ba8abf0f-1d3b-46fa-9408-c01055f83ff0",
+   "ref": {
+    "type": "account",
+    "id": "account-e1625c8c-8485-4686-ada3-bd0980e31ec0",
+    "entryId": "aentry-ba8abf0f-1d3b-46fa-9408-c01055f83ff0"
+   },
+   "days": 5,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2027-01-25",
+   "direction": "in",
+   "amount": 100,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Kemal Kilitli İade",
+   "phone": "",
+   "detail": "b0 · Kayıt 15.12.2026 · 100,00 TL",
+   "id": "account|aentry-ba8abf0f-1d3b-46fa-9408-c01055f83ff0",
+   "entryId": "aentry-ba8abf0f-1d3b-46fa-9408-c01055f83ff0",
+   "ref": {
+    "type": "account",
+    "id": "account-e1625c8c-8485-4686-ada3-bd0980e31ec0",
+    "entryId": "aentry-ba8abf0f-1d3b-46fa-9408-c01055f83ff0"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 5
+   },
+   "balance": 884
+  },
+  {
+   "date": "2027-01-08",
+   "direction": "in",
+   "amount": 200,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Kemal Kilitli İade",
+   "phone": "",
+   "detail": "i1 · Kayıt 08.01.2027 · 200,00 TL",
+   "id": "account|aentry-61f6ded8-244e-4dcb-be1a-523cfad24c67",
+   "entryId": "aentry-61f6ded8-244e-4dcb-be1a-523cfad24c67",
+   "ref": {
+    "type": "account",
+    "id": "account-e1625c8c-8485-4686-ada3-bd0980e31ec0",
+    "entryId": "aentry-61f6ded8-244e-4dcb-be1a-523cfad24c67"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -12
+   }
+  }
+ ]
+}

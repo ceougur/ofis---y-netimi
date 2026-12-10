@@ -1,0 +1,1065 @@
+{
+ "k1:cari:A:deleteBlock": "Bu carinin 4 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:B:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:T:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:X": {
+  "open": 800,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:TK": {
+  "open": 900,
+  "status": "issued",
+  "payState": "installment"
+ },
+ "k1:fatura:P": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:U": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:RU": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:fatura:D": {
+  "open": 0,
+  "status": "draft",
+  "payState": "draft"
+ },
+ "k1:fatura:Y": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-6656b1dc-e613-4ce6-aefa-8d44b993abb6",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "cancelled",
+   "statusLabel": "İptal Edildi",
+   "number": "FIS2026000000004",
+   "displayNo": "FIS2026000000004",
+   "internalNumber": false,
+   "ettn": "9f7cfa11-099d-4d8f-a00b-d70ce7d8fc43",
+   "issueDate": "2026-06-07",
+   "issueTime": "09:00",
+   "accountId": "account-96d1516c-d75d-48a4-9a13-a3ac3f6338bb",
+   "accountName": "RT Alfa",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 400,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 400,
+   "tryNet": 400,
+   "tryVat": 0,
+   "tryPayable": 400,
+   "dueDate": "2026-06-07",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-20T09:00:00.432Z",
+   "payState": "cancelled",
+   "payStateLabel": "İptal",
+   "paid": 0,
+   "open": 0,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:takvim": [
+  {
+   "id": "invoice|invoice-7b50aed0-75d3-4570-b322-5fbaf3c60d20",
+   "source": "invoice",
+   "invoiceId": "invoice-7b50aed0-75d3-4570-b322-5fbaf3c60d20",
+   "direction": "out",
+   "person": "RT Tedarik",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Ödenecek Fatura KH-A1",
+   "kind": "date",
+   "dueDate": "2026-06-03",
+   "dueText": "03.06.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -17,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-ee88a714-e0da-4663-a8da-d32a0318f28d",
+   "source": "invoice",
+   "invoiceId": "invoice-ee88a714-e0da-4663-a8da-d32a0318f28d",
+   "direction": "in",
+   "person": "RT Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-06-01",
+   "dueText": "01.06.2026",
+   "amount": 800,
+   "partial": false,
+   "days": -19,
+   "state": "overdue"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-7b50aed0-75d3-4570-b322-5fbaf3c60d20",
+    "source": "invoice",
+    "invoiceId": "invoice-7b50aed0-75d3-4570-b322-5fbaf3c60d20",
+    "direction": "out",
+    "person": "RT Tedarik",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Ödenecek Fatura KH-A1",
+    "kind": "date",
+    "dueDate": "2026-06-03",
+    "dueText": "03.06.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -17,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-ee88a714-e0da-4663-a8da-d32a0318f28d",
+    "source": "invoice",
+    "invoiceId": "invoice-ee88a714-e0da-4663-a8da-d32a0318f28d",
+    "direction": "in",
+    "person": "RT Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-06-01",
+    "dueText": "01.06.2026",
+    "amount": 800,
+    "partial": false,
+    "days": -19,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 800,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001",
+   "party": "RT Alfa",
+   "phone": "",
+   "detail": "Fatura tarihi 01.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-ee88a714-e0da-4663-a8da-d32a0318f28d"
+   },
+   "days": -19,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-03",
+   "direction": "out",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Alış faturası KH-A1",
+   "party": "RT Tedarik",
+   "phone": "",
+   "detail": "Fatura tarihi 03.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-7b50aed0-75d3-4570-b322-5fbaf3c60d20"
+   },
+   "days": -17,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "RT Alfa",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c4cf65cc-2bd9-4616-af35-888d2cdfe875"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-96d1516c-d75d-48a4-9a13-a3ac3f6338bb",
+   "accountName": "RT Alfa",
+   "detail": "Kart 1",
+   "days": 11,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "RT Alfa",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c4cf65cc-2bd9-4616-af35-888d2cdfe875"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-96d1516c-d75d-48a4-9a13-a3ac3f6338bb",
+   "accountName": "RT Alfa",
+   "detail": "Kart 1",
+   "days": 42,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-09-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "RT Alfa",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c4cf65cc-2bd9-4616-af35-888d2cdfe875"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-96d1516c-d75d-48a4-9a13-a3ac3f6338bb",
+   "accountName": "RT Alfa",
+   "detail": "Kart 1",
+   "days": 73,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "RT Alfa",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c4cf65cc-2bd9-4616-af35-888d2cdfe875"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-96d1516c-d75d-48a4-9a13-a3ac3f6338bb",
+   "accountName": "RT Alfa",
+   "balance": 600
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 800,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001",
+   "party": "RT Alfa",
+   "phone": "",
+   "detail": "Fatura tarihi 01.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-ee88a714-e0da-4663-a8da-d32a0318f28d"
+   }
+  },
+  {
+   "date": "2026-06-03",
+   "direction": "out",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Alış faturası KH-A1",
+   "party": "RT Tedarik",
+   "phone": "",
+   "detail": "Fatura tarihi 03.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-7b50aed0-75d3-4570-b322-5fbaf3c60d20"
+   }
+  }
+ ],
+ "k2:cari:A:deleteBlock": "Bu carinin 4 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:B:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:T:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:fatura:X": {
+  "open": 800,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:TK": {
+  "open": 900,
+  "status": "issued",
+  "payState": "installment"
+ },
+ "k2:fatura:P": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:U": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:RU": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k2:fatura:D": {
+  "open": 0,
+  "status": "draft",
+  "payState": "draft"
+ },
+ "k2:fatura:Y": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-6656b1dc-e613-4ce6-aefa-8d44b993abb6",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "cancelled",
+   "statusLabel": "İptal Edildi",
+   "number": "FIS2026000000004",
+   "displayNo": "FIS2026000000004",
+   "internalNumber": false,
+   "ettn": "9f7cfa11-099d-4d8f-a00b-d70ce7d8fc43",
+   "issueDate": "2026-06-07",
+   "issueTime": "09:00",
+   "accountId": "account-96d1516c-d75d-48a4-9a13-a3ac3f6338bb",
+   "accountName": "RT Alfa",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 400,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 400,
+   "tryNet": 400,
+   "tryVat": 0,
+   "tryPayable": 400,
+   "dueDate": "2026-06-07",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-20T09:00:00.432Z",
+   "payState": "cancelled",
+   "payStateLabel": "İptal",
+   "paid": 0,
+   "open": 0,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k2:takvim": [
+  {
+   "id": "invoice|invoice-7b50aed0-75d3-4570-b322-5fbaf3c60d20",
+   "source": "invoice",
+   "invoiceId": "invoice-7b50aed0-75d3-4570-b322-5fbaf3c60d20",
+   "direction": "out",
+   "person": "RT Tedarik",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Ödenecek Fatura KH-A1",
+   "kind": "date",
+   "dueDate": "2026-06-03",
+   "dueText": "03.06.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -17,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-ee88a714-e0da-4663-a8da-d32a0318f28d",
+   "source": "invoice",
+   "invoiceId": "invoice-ee88a714-e0da-4663-a8da-d32a0318f28d",
+   "direction": "in",
+   "person": "RT Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-06-01",
+   "dueText": "01.06.2026",
+   "amount": 800,
+   "partial": false,
+   "days": -19,
+   "state": "overdue"
+  }
+ ],
+ "k2:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-7b50aed0-75d3-4570-b322-5fbaf3c60d20",
+    "source": "invoice",
+    "invoiceId": "invoice-7b50aed0-75d3-4570-b322-5fbaf3c60d20",
+    "direction": "out",
+    "person": "RT Tedarik",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Ödenecek Fatura KH-A1",
+    "kind": "date",
+    "dueDate": "2026-06-03",
+    "dueText": "03.06.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -17,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-ee88a714-e0da-4663-a8da-d32a0318f28d",
+    "source": "invoice",
+    "invoiceId": "invoice-ee88a714-e0da-4663-a8da-d32a0318f28d",
+    "direction": "in",
+    "person": "RT Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-06-01",
+    "dueText": "01.06.2026",
+    "amount": 800,
+    "partial": false,
+    "days": -19,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 800,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001",
+   "party": "RT Alfa",
+   "phone": "",
+   "detail": "Fatura tarihi 01.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-ee88a714-e0da-4663-a8da-d32a0318f28d"
+   },
+   "days": -19,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-03",
+   "direction": "out",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Alış faturası KH-A1",
+   "party": "RT Tedarik",
+   "phone": "",
+   "detail": "Fatura tarihi 03.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-7b50aed0-75d3-4570-b322-5fbaf3c60d20"
+   },
+   "days": -17,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "RT Alfa",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c4cf65cc-2bd9-4616-af35-888d2cdfe875"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-96d1516c-d75d-48a4-9a13-a3ac3f6338bb",
+   "accountName": "RT Alfa",
+   "detail": "Kart 1",
+   "days": 11,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "RT Alfa",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c4cf65cc-2bd9-4616-af35-888d2cdfe875"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-96d1516c-d75d-48a4-9a13-a3ac3f6338bb",
+   "accountName": "RT Alfa",
+   "detail": "Kart 1",
+   "days": 42,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-09-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "RT Alfa",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c4cf65cc-2bd9-4616-af35-888d2cdfe875"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-96d1516c-d75d-48a4-9a13-a3ac3f6338bb",
+   "accountName": "RT Alfa",
+   "detail": "Kart 1",
+   "days": 73,
+   "state": "upcoming"
+  }
+ ],
+ "k2:projeksiyon": [
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "RT Alfa",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c4cf65cc-2bd9-4616-af35-888d2cdfe875"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-96d1516c-d75d-48a4-9a13-a3ac3f6338bb",
+   "accountName": "RT Alfa",
+   "balance": 600
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 800,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001",
+   "party": "RT Alfa",
+   "phone": "",
+   "detail": "Fatura tarihi 01.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-ee88a714-e0da-4663-a8da-d32a0318f28d"
+   }
+  },
+  {
+   "date": "2026-06-03",
+   "direction": "out",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Alış faturası KH-A1",
+   "party": "RT Tedarik",
+   "phone": "",
+   "detail": "Fatura tarihi 03.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-7b50aed0-75d3-4570-b322-5fbaf3c60d20"
+   }
+  }
+ ],
+ "k3:cari:A:deleteBlock": "Bu carinin 4 fatura / makbuz (taslak ve iptal dahil), 1 taksit kartı ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:B:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:T:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:fatura:X": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:fatura:TK": {
+  "open": 900,
+  "status": "issued",
+  "payState": "installment"
+ },
+ "k3:fatura:P": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:fatura:U": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:RU": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k3:fatura:D": {
+  "open": 0,
+  "status": "draft",
+  "payState": "draft"
+ },
+ "k3:fatura:Y": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k3:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-6656b1dc-e613-4ce6-aefa-8d44b993abb6",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "cancelled",
+   "statusLabel": "İptal Edildi",
+   "number": "FIS2026000000004",
+   "displayNo": "FIS2026000000004",
+   "internalNumber": false,
+   "ettn": "9f7cfa11-099d-4d8f-a00b-d70ce7d8fc43",
+   "issueDate": "2026-06-07",
+   "issueTime": "09:00",
+   "accountId": "account-96d1516c-d75d-48a4-9a13-a3ac3f6338bb",
+   "accountName": "RT Alfa",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 400,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 400,
+   "tryNet": 400,
+   "tryVat": 0,
+   "tryPayable": 400,
+   "dueDate": "2026-06-07",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-20T09:00:00.432Z",
+   "payState": "cancelled",
+   "payStateLabel": "İptal",
+   "paid": 0,
+   "open": 0,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k3:takvim": [
+  {
+   "id": "cheque|cheque-4ee76d2c-e850-4897-8075-19f532a9fed0",
+   "source": "cheque",
+   "chequeId": "cheque-4ee76d2c-e850-4897-8075-19f532a9fed0",
+   "direction": "in",
+   "person": "RT Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-9",
+   "kind": "date",
+   "dueDate": "2026-06-11",
+   "dueText": "11.06.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -9,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-7b50aed0-75d3-4570-b322-5fbaf3c60d20",
+   "source": "invoice",
+   "invoiceId": "invoice-7b50aed0-75d3-4570-b322-5fbaf3c60d20",
+   "direction": "out",
+   "person": "RT Tedarik",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Ödenecek Fatura KH-A1",
+   "kind": "date",
+   "dueDate": "2026-06-03",
+   "dueText": "03.06.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -17,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-ee88a714-e0da-4663-a8da-d32a0318f28d",
+   "source": "invoice",
+   "invoiceId": "invoice-ee88a714-e0da-4663-a8da-d32a0318f28d",
+   "direction": "in",
+   "person": "RT Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-06-01",
+   "dueText": "01.06.2026",
+   "amount": 500,
+   "partial": true,
+   "days": -19,
+   "state": "overdue"
+  }
+ ],
+ "k3:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-4ee76d2c-e850-4897-8075-19f532a9fed0",
+    "source": "cheque",
+    "chequeId": "cheque-4ee76d2c-e850-4897-8075-19f532a9fed0",
+    "direction": "in",
+    "person": "RT Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-9",
+    "kind": "date",
+    "dueDate": "2026-06-11",
+    "dueText": "11.06.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -9,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-7b50aed0-75d3-4570-b322-5fbaf3c60d20",
+    "source": "invoice",
+    "invoiceId": "invoice-7b50aed0-75d3-4570-b322-5fbaf3c60d20",
+    "direction": "out",
+    "person": "RT Tedarik",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Ödenecek Fatura KH-A1",
+    "kind": "date",
+    "dueDate": "2026-06-03",
+    "dueText": "03.06.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -17,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-ee88a714-e0da-4663-a8da-d32a0318f28d",
+    "source": "invoice",
+    "invoiceId": "invoice-ee88a714-e0da-4663-a8da-d32a0318f28d",
+    "direction": "in",
+    "person": "RT Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-06-01",
+    "dueText": "01.06.2026",
+    "amount": 500,
+    "partial": true,
+    "days": -19,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k3:vadeTakip": [
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "RT Alfa",
+   "phone": "",
+   "detail": "Fatura tarihi 01.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-ee88a714-e0da-4663-a8da-d32a0318f28d"
+   },
+   "days": -19,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-03",
+   "direction": "out",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Alış faturası KH-A1",
+   "party": "RT Tedarik",
+   "phone": "",
+   "detail": "Fatura tarihi 03.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-7b50aed0-75d3-4570-b322-5fbaf3c60d20"
+   },
+   "days": -17,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-11",
+   "direction": "in",
+   "amount": 300,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-9 · Ziraat",
+   "party": "RT Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-4ee76d2c-e850-4897-8075-19f532a9fed0"
+   },
+   "days": -9,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "RT Alfa",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c4cf65cc-2bd9-4616-af35-888d2cdfe875"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-96d1516c-d75d-48a4-9a13-a3ac3f6338bb",
+   "accountName": "RT Alfa",
+   "detail": "Kart 1",
+   "days": 11,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "RT Alfa",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c4cf65cc-2bd9-4616-af35-888d2cdfe875"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-96d1516c-d75d-48a4-9a13-a3ac3f6338bb",
+   "accountName": "RT Alfa",
+   "detail": "Kart 1",
+   "days": 42,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-09-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "RT Alfa",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c4cf65cc-2bd9-4616-af35-888d2cdfe875"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-96d1516c-d75d-48a4-9a13-a3ac3f6338bb",
+   "accountName": "RT Alfa",
+   "detail": "Kart 1",
+   "days": 73,
+   "state": "upcoming"
+  }
+ ],
+ "k3:projeksiyon": [
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "RT Alfa",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c4cf65cc-2bd9-4616-af35-888d2cdfe875"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-96d1516c-d75d-48a4-9a13-a3ac3f6338bb",
+   "accountName": "RT Alfa",
+   "balance": 600
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "RT Alfa",
+   "phone": "",
+   "detail": "Fatura tarihi 01.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-ee88a714-e0da-4663-a8da-d32a0318f28d"
+   }
+  },
+  {
+   "date": "2026-06-03",
+   "direction": "out",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Alış faturası KH-A1",
+   "party": "RT Tedarik",
+   "phone": "",
+   "detail": "Fatura tarihi 03.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-7b50aed0-75d3-4570-b322-5fbaf3c60d20"
+   }
+  },
+  {
+   "date": "2026-06-11",
+   "direction": "in",
+   "amount": 300,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-9 · Ziraat",
+   "party": "RT Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-4ee76d2c-e850-4897-8075-19f532a9fed0"
+   }
+  }
+ ]
+}

@@ -1,0 +1,808 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/dataset/stage",
+  "body": {
+   "kind": "excel",
+   "fileName": "c14f-c1-geri-al-y2.xlsx",
+   "sheets": [
+    {
+     "name": "Taksitler",
+     "matrix": [
+      [
+       "Müşteri No",
+       "Müşteri",
+       "Telefon",
+       "Toplam",
+       "1. Taksit Tarihi",
+       "1. Taksit Tutarı",
+       "2. Taksit Tarihi",
+       "2. Taksit Tutarı"
+      ],
+      [
+       "M-1",
+       "Mert Bir",
+       "",
+       "2.000,00 ₺",
+       "01.07.2026",
+       "1.000,00 ₺",
+       "01.08.2026",
+       "1.000,00 ₺"
+      ],
+      [
+       "M-2",
+       "Melis İki",
+       "",
+       "2.000,00 ₺",
+       "01.07.2026",
+       "1.000,00 ₺",
+       "01.08.2026",
+       "1.000,00 ₺"
+      ],
+      [
+       "M-3",
+       "Murat Üç",
+       "",
+       "2.000,00 ₺",
+       "01.07.2026",
+       "1.000,00 ₺",
+       "01.08.2026",
+       "1.000,00 ₺"
+      ],
+      [
+       "M-4",
+       "Meltem Dört",
+       "",
+       "2.000,00 ₺",
+       "01.07.2026",
+       "1.000,00 ₺",
+       "01.08.2026",
+       "1.000,00 ₺"
+      ],
+      [
+       "M-5",
+       "Mehmet Beş",
+       "",
+       "2.000,00 ₺",
+       "01.07.2026",
+       "1.000,00 ₺",
+       "01.08.2026",
+       "1.000,00 ₺"
+      ],
+      [
+       "M-6",
+       "Mine Altı",
+       "",
+       "2.000,00 ₺",
+       "01.07.2026",
+       "1.000,00 ₺",
+       "01.08.2026",
+       "1.000,00 ₺"
+      ]
+     ]
+    }
+   ]
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/dataset/commit",
+  "body": {
+   "stageId": "stage-a8496074-6f32-4ccd-a256-3f98969460fa",
+   "mode": "replace"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/from-table",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/from-table?accountIn=1&coverDebt=1",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/from-table?accountIn=1&coverDebt=1",
+  "body": {
+   "keys": [
+    "M-1"
+   ],
+   "fingerprint": "dataset://ofis|0:|dataset://ofis|6|0/|0/|0|2026-12-10T23:47:31.636Z|c14f-c1-geri-al-y2.xlsx|2026-5-15|0/|0/|0:|0:|0|0/|0/|0//0|0//0|0/|0//0|0|",
+   "accountIn": true,
+   "coverDebt": true
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/from-table?accountIn=1&coverDebt=1",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/from-table?accountIn=1&coverDebt=1",
+  "body": {
+   "keys": [
+    "M-2"
+   ],
+   "fingerprint": "dataset://ofis|0:|dataset://ofis|6|0/|0/|0|2026-12-10T23:47:31.636Z|c14f-c1-geri-al-y2.xlsx|2026-5-15|0/|0/|0:|0:|0|0/|2/2026-06-15T09:00:00.345Z|1/2026-06-15T09:00:00.345Z/0|0//0|1/2026-06-15T09:00:00.345Z|0//0|0|",
+   "accountIn": true,
+   "coverDebt": true
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/from-table?accountIn=1&coverDebt=1",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/from-table?accountIn=1&coverDebt=1",
+  "body": {
+   "keys": [
+    "M-3"
+   ],
+   "fingerprint": "dataset://ofis|0:|dataset://ofis|6|0/|0/|0|2026-12-10T23:47:31.636Z|c14f-c1-geri-al-y2.xlsx|2026-5-15|0/|0/|0:|0:|0|0/|4/2026-06-15T09:00:00.366Z|2/2026-06-15T09:00:00.366Z/0|0//0|2/2026-06-15T09:00:00.366Z|0//0|0|",
+   "accountIn": true,
+   "coverDebt": true
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/from-table?accountIn=1&coverDebt=1",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/from-table?accountIn=1&coverDebt=1",
+  "body": {
+   "keys": [
+    "M-4"
+   ],
+   "fingerprint": "dataset://ofis|0:|dataset://ofis|6|0/|0/|0|2026-12-10T23:47:31.636Z|c14f-c1-geri-al-y2.xlsx|2026-5-15|0/|0/|0:|0:|0|0/|6/2026-06-15T09:00:00.385Z|3/2026-06-15T09:00:00.385Z/0|0//0|3/2026-06-15T09:00:00.385Z|0//0|0|",
+   "accountIn": true,
+   "coverDebt": true
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/from-table?accountIn=1&coverDebt=1",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/from-table?accountIn=1&coverDebt=1",
+  "body": {
+   "keys": [
+    "M-5"
+   ],
+   "fingerprint": "dataset://ofis|0:|dataset://ofis|6|0/|0/|0|2026-12-10T23:47:31.636Z|c14f-c1-geri-al-y2.xlsx|2026-5-15|0/|0/|0:|0:|0|0/|8/2026-06-15T09:00:00.403Z|4/2026-06-15T09:00:00.403Z/0|0//0|4/2026-06-15T09:00:00.402Z|0//0|0|",
+   "accountIn": true,
+   "coverDebt": true
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/from-table?accountIn=1&coverDebt=1",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/from-table?accountIn=1&coverDebt=1",
+  "body": {
+   "keys": [
+    "M-6"
+   ],
+   "fingerprint": "dataset://ofis|0:|dataset://ofis|6|0/|0/|0|2026-12-10T23:47:31.636Z|c14f-c1-geri-al-y2.xlsx|2026-5-15|0/|0/|0:|0:|0|0/|10/2026-06-15T09:00:00.419Z|5/2026-06-15T09:00:00.419Z/0|0//0|5/2026-06-15T09:00:00.419Z|0//0|0|",
+   "accountIn": true,
+   "coverDebt": true
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-0980bd80-cf70-4fd9-85c5-2eea9ddcd512",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-71fb8f90-2a9d-4228-853d-806a0749c0a5",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-733d55e5-fe62-45fe-a349-2276958eb051",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-573be297-beae-40f2-993e-0d8edabe8340",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-37ad14ba-3f44-42b4-a717-12520710c4d5",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-99cd437f-0fa2-4744-9f13-f07d6be5601c",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-8aece887-1179-4dd3-b501-ea68f644f823",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-4f237170-33d9-4295-80ed-1157c5d98d47",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-30551a1d-ffca-455c-86c4-2ed36cc4fbb6",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-97ea0076-b5c9-4f8b-833b-0b68dd0c0acd",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-bc96434e-26f8-4ec3-b00d-9bec22349651",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-dfe741b7-7ea4-458d-aa53-5efcce616a1a",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-15&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1&table=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-71fb8f90-2a9d-4228-853d-806a0749c0a5/entries",
+  "body": {
+   "kind": "in",
+   "amount": "300,00",
+   "date": "2026-06-12",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "t2"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-71fb8f90-2a9d-4228-853d-806a0749c0a5",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-db5db206-a70e-4569-87a9-447157410fbd",
+     "qty": 1,
+     "unitPrice": "500,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-733d55e5-fe62-45fe-a349-2276958eb051",
+   "issueDate": "2026-06-12",
+   "payment": {
+    "rest": "open"
+   },
+   "status": "draft"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-573be297-beae-40f2-993e-0d8edabe8340/entries",
+  "body": {
+   "kind": "in",
+   "amount": "200,00",
+   "date": "2026-06-12",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "t4"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-573be297-beae-40f2-993e-0d8edabe8340",
+  "status": 200
+ },
+ {
+  "method": "DELETE",
+  "url": "/api/workspace/accounts/account-573be297-beae-40f2-993e-0d8edabe8340/entries/aentry-e54cb1a3-2cc5-4f55-8d13-6b323d3c8777?cashForce=1",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-db5db206-a70e-4569-87a9-447157410fbd",
+     "qty": 1,
+     "unitPrice": "800,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-37ad14ba-3f44-42b4-a717-12520710c4d5",
+   "issueDate": "2026-06-12",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices/invoice-37a9d89d-f4de-42f2-8755-8624fd0cb497/cancel",
+  "body": {
+   "reason": "Kâhin denemesi"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/cheques",
+  "body": {
+   "direction": "in",
+   "instrument": "cheque",
+   "accountId": "account-99cd437f-0fa2-4744-9f13-f07d6be5601c",
+   "amount": "400,00",
+   "issueDate": "2026-06-12",
+   "dueDate": "2026-06-12",
+   "serialNo": "KH-1",
+   "bank": "Ziraat"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/imports/import-302571e7-5965-420c-b8bf-cdf1aaf45d78/undo",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/imports/import-2157bda8-42a7-46ed-be92-1c90b2efc6b0/undo",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/imports/import-a247c5d8-6566-4f6f-990d-3b7fe701d9a6/undo",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/imports/import-9231cd64-f8b4-4892-9a48-7f9902e76981/undo",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/imports/import-2c925cbb-fe54-41be-99aa-56072b4095bf/undo",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/imports/import-635ccc03-bbab-4154-876d-1fcffb74db7e/undo",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-0980bd80-cf70-4fd9-85c5-2eea9ddcd512",
+  "status": 404,
+  "yanit": {
+   "ok": false,
+   "error": "Cari bulunamadı. Silinmiş olabilir."
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-71fb8f90-2a9d-4228-853d-806a0749c0a5",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-733d55e5-fe62-45fe-a349-2276958eb051",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-573be297-beae-40f2-993e-0d8edabe8340",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-37ad14ba-3f44-42b4-a717-12520710c4d5",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-99cd437f-0fa2-4744-9f13-f07d6be5601c",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-79b9894f-015d-4f74-8f99-abadc226dafb",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-37a9d89d-f4de-42f2-8755-8624fd0cb497",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-15&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1&table=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "DELETE",
+  "url": "/api/workspace/accounts/account-71fb8f90-2a9d-4228-853d-806a0749c0a5",
+  "status": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+   "code": "account-has-movements",
+   "counts": {
+    "entries": 1,
+    "stock": 0,
+    "invoices": 0,
+    "offsets": 0,
+    "plans": 0,
+    "cheques": 0,
+    "doubtful": 0,
+    "vouchers": 0
+   },
+   "passive": false
+  }
+ },
+ {
+  "method": "DELETE",
+  "url": "/api/workspace/accounts/account-573be297-beae-40f2-993e-0d8edabe8340",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-0980bd80-cf70-4fd9-85c5-2eea9ddcd512",
+  "status": 404,
+  "yanit": {
+   "ok": false,
+   "error": "Cari bulunamadı. Silinmiş olabilir."
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-71fb8f90-2a9d-4228-853d-806a0749c0a5",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-733d55e5-fe62-45fe-a349-2276958eb051",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-573be297-beae-40f2-993e-0d8edabe8340",
+  "status": 404,
+  "yanit": {
+   "ok": false,
+   "error": "Cari bulunamadı. Silinmiş olabilir."
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-37ad14ba-3f44-42b4-a717-12520710c4d5",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-99cd437f-0fa2-4744-9f13-f07d6be5601c",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-79b9894f-015d-4f74-8f99-abadc226dafb",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-37a9d89d-f4de-42f2-8755-8624fd0cb497",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-15&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1&table=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ }
+]

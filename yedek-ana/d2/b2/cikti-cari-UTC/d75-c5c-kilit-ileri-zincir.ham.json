@@ -1,0 +1,2294 @@
+{
+ "mahsup:mhm": {
+  "http": 200,
+  "offsetId": "offset-29babfb5-40e4-43bf-8d5c-a3accb9a12c1",
+  "satisAcik": 0
+ },
+ "k1:cari:T:deleteBlock": "Bu carinin 3 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:F:deleteBlock": "Bu carinin 3 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:G:deleteBlock": "Bu carinin 1 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:MH:deleteBlock": "Bu carinin 2 cari hareketi, 3 fatura / makbuz (taslak ve iptal dahil) ve 1 mahsup var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:FF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:MHF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:TF": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:GF": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:TI": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:fatura:TF2": {
+  "open": 280,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:MHF3": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:MHA": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:FF3": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-e746e41b-62de-4050-92ad-9d2828a6a175",
+   "kind": "purchase",
+   "kindLabel": "Alış Faturası",
+   "scenario": "expense_purchase",
+   "scenarioLabel": "Hizmet ve Gider Alışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "KH-A1",
+   "displayNo": "KH-A1",
+   "internalNumber": false,
+   "ettn": "4397c39e-c44e-43e8-954d-739e3ea33441",
+   "issueDate": "2027-01-06",
+   "issueTime": "09:00",
+   "accountId": "account-500a752f-0646-4bcb-bf14-18c5d3b09238",
+   "accountName": "Mahir Mahsup Sonra Bağsız",
+   "accountRef": "4",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 10000,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 10000,
+   "tryNet": 10000,
+   "tryVat": 0,
+   "tryPayable": 10000,
+   "dueDate": "2027-01-06",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-15T09:00:00.456Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 10000,
+   "open": 0,
+   "closers": [
+    {
+     "id": "offset:offset-29babfb5-40e4-43bf-8d5c-a3accb9a12c1",
+     "date": "2027-01-07",
+     "label": "Mahsup · Alış KH-A1",
+     "note": "mhm",
+     "method": "",
+     "amount": 10000,
+     "mode": "offset",
+     "modeLabel": "Mahsup",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:takvim": [
+  {
+   "id": "invoice|invoice-271bd834-9a96-480d-942b-f4022a27b8ea",
+   "source": "invoice",
+   "invoiceId": "invoice-271bd834-9a96-480d-942b-f4022a27b8ea",
+   "direction": "in",
+   "person": "Gül Bağsız",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000004",
+   "kind": "date",
+   "dueDate": "2026-12-01",
+   "dueText": "01.12.2026",
+   "amount": 600,
+   "partial": true,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac",
+   "source": "invoice",
+   "invoiceId": "invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac",
+   "direction": "in",
+   "person": "Tülin Kilit İleri",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000005",
+   "kind": "date",
+   "dueDate": "2026-12-22",
+   "dueText": "22.12.2026",
+   "amount": 280,
+   "partial": true,
+   "days": -24,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "source": "account",
+   "accountId": "account-20dcaf61-7e43-4fe3-9f99-4a266831d031",
+   "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "direction": "in",
+   "person": "Tülin Kilit İleri",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2027-01-19",
+   "dueText": "19.01.2027",
+   "amount": 1245.4,
+   "days": 4,
+   "state": "upcoming",
+   "note": "tb",
+   "entryDate": "2026-12-05",
+   "entryAmount": 1245.4,
+   "entryDueDate": "2027-01-19",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-271bd834-9a96-480d-942b-f4022a27b8ea",
+    "source": "invoice",
+    "invoiceId": "invoice-271bd834-9a96-480d-942b-f4022a27b8ea",
+    "direction": "in",
+    "person": "Gül Bağsız",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000004",
+    "kind": "date",
+    "dueDate": "2026-12-01",
+    "dueText": "01.12.2026",
+    "amount": 600,
+    "partial": true,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac",
+    "source": "invoice",
+    "invoiceId": "invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac",
+    "direction": "in",
+    "person": "Tülin Kilit İleri",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000005",
+    "kind": "date",
+    "dueDate": "2026-12-22",
+    "dueText": "22.12.2026",
+    "amount": 280,
+    "partial": true,
+    "days": -24,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+    "source": "account",
+    "accountId": "account-20dcaf61-7e43-4fe3-9f99-4a266831d031",
+    "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+    "direction": "in",
+    "person": "Tülin Kilit İleri",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2027-01-19",
+    "dueText": "19.01.2027",
+    "amount": 1245.4,
+    "days": 4,
+    "state": "upcoming",
+    "note": "tb",
+    "entryDate": "2026-12-05",
+    "entryAmount": 1245.4,
+    "entryDueDate": "2027-01-19",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-12-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004 (kalan)",
+   "party": "Gül Bağsız",
+   "phone": "",
+   "detail": "Fatura tarihi 01.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-271bd834-9a96-480d-942b-f4022a27b8ea"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-22",
+   "direction": "in",
+   "amount": 280,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005 (kalan)",
+   "party": "Tülin Kilit İleri",
+   "phone": "",
+   "detail": "Fatura tarihi 22.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac"
+   },
+   "days": -24,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-19",
+   "direction": "in",
+   "amount": 1245.4,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tülin Kilit İleri",
+   "phone": "",
+   "detail": "tb · Kayıt 05.12.2026 · 1.245,40 TL",
+   "id": "account|aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "ref": {
+    "type": "account",
+    "id": "account-20dcaf61-7e43-4fe3-9f99-4a266831d031",
+    "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b"
+   },
+   "days": 4,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-03-31",
+   "direction": "in",
+   "amount": 10000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ferda Kilit İleri",
+   "phone": "",
+   "detail": "fb2 · Kayıt 05.12.2026 · 10.000,00 TL",
+   "id": "account|aentry-f8372e3b-f886-4ff1-ab82-b21f47fa3f51",
+   "entryId": "aentry-f8372e3b-f886-4ff1-ab82-b21f47fa3f51",
+   "ref": {
+    "type": "account",
+    "id": "account-61dfe1cb-20d4-4a39-a5d6-3d5e2f9e2722",
+    "entryId": "aentry-f8372e3b-f886-4ff1-ab82-b21f47fa3f51"
+   },
+   "days": 75,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-03-31",
+   "direction": "in",
+   "amount": 10000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Mahir Mahsup Sonra Bağsız",
+   "phone": "",
+   "detail": "mb · Kayıt 05.12.2026 · 10.000,00 TL",
+   "id": "account|aentry-df51ce27-1415-4960-a532-fd7d737e221e",
+   "entryId": "aentry-df51ce27-1415-4960-a532-fd7d737e221e",
+   "ref": {
+    "type": "account",
+    "id": "account-500a752f-0646-4bcb-bf14-18c5d3b09238",
+    "entryId": "aentry-df51ce27-1415-4960-a532-fd7d737e221e"
+   },
+   "days": 75,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2027-01-19",
+   "direction": "in",
+   "amount": 1245.4,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tülin Kilit İleri",
+   "phone": "",
+   "detail": "tb · Kayıt 05.12.2026 · 1.245,40 TL",
+   "id": "account|aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "ref": {
+    "type": "account",
+    "id": "account-20dcaf61-7e43-4fe3-9f99-4a266831d031",
+    "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 4
+   },
+   "balance": 32653.4
+  },
+  {
+   "date": "2026-12-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004 (kalan)",
+   "party": "Gül Bağsız",
+   "phone": "",
+   "detail": "Fatura tarihi 01.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-271bd834-9a96-480d-942b-f4022a27b8ea"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "direction": "in",
+   "amount": 280,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005 (kalan)",
+   "party": "Tülin Kilit İleri",
+   "phone": "",
+   "detail": "Fatura tarihi 22.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac"
+   }
+  }
+ ],
+ "k2:cari:T:deleteBlock": "Bu carinin 3 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:F:deleteBlock": "Bu carinin 3 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:G:deleteBlock": "Bu carinin 1 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:MH:deleteBlock": "Bu carinin 2 cari hareketi, 3 fatura / makbuz (taslak ve iptal dahil) ve 1 mahsup var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:fatura:FF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:MHF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:TF": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:GF": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:TI": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k2:fatura:TF2": {
+  "open": 280,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:MHF3": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:MHA": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:FF3": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-e746e41b-62de-4050-92ad-9d2828a6a175",
+   "kind": "purchase",
+   "kindLabel": "Alış Faturası",
+   "scenario": "expense_purchase",
+   "scenarioLabel": "Hizmet ve Gider Alışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "KH-A1",
+   "displayNo": "KH-A1",
+   "internalNumber": false,
+   "ettn": "4397c39e-c44e-43e8-954d-739e3ea33441",
+   "issueDate": "2027-01-06",
+   "issueTime": "09:00",
+   "accountId": "account-500a752f-0646-4bcb-bf14-18c5d3b09238",
+   "accountName": "Mahir Mahsup Sonra Bağsız",
+   "accountRef": "4",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 10000,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 10000,
+   "tryNet": 10000,
+   "tryVat": 0,
+   "tryPayable": 10000,
+   "dueDate": "2027-01-06",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-15T09:00:00.456Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 10000,
+   "open": 0,
+   "closers": [
+    {
+     "id": "offset:offset-29babfb5-40e4-43bf-8d5c-a3accb9a12c1",
+     "date": "2027-01-07",
+     "label": "Mahsup · Alış KH-A1",
+     "note": "mhm",
+     "method": "",
+     "amount": 10000,
+     "mode": "offset",
+     "modeLabel": "Mahsup",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k2:takvim": [
+  {
+   "id": "invoice|invoice-271bd834-9a96-480d-942b-f4022a27b8ea",
+   "source": "invoice",
+   "invoiceId": "invoice-271bd834-9a96-480d-942b-f4022a27b8ea",
+   "direction": "in",
+   "person": "Gül Bağsız",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000004",
+   "kind": "date",
+   "dueDate": "2026-12-01",
+   "dueText": "01.12.2026",
+   "amount": 600,
+   "partial": true,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac",
+   "source": "invoice",
+   "invoiceId": "invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac",
+   "direction": "in",
+   "person": "Tülin Kilit İleri",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000005",
+   "kind": "date",
+   "dueDate": "2026-12-22",
+   "dueText": "22.12.2026",
+   "amount": 280,
+   "partial": true,
+   "days": -24,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "source": "account",
+   "accountId": "account-20dcaf61-7e43-4fe3-9f99-4a266831d031",
+   "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "direction": "in",
+   "person": "Tülin Kilit İleri",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2027-01-19",
+   "dueText": "19.01.2027",
+   "amount": 1245.4,
+   "days": 4,
+   "state": "upcoming",
+   "note": "tb",
+   "entryDate": "2026-12-05",
+   "entryAmount": 1245.4,
+   "entryDueDate": "2027-01-19",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k2:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-271bd834-9a96-480d-942b-f4022a27b8ea",
+    "source": "invoice",
+    "invoiceId": "invoice-271bd834-9a96-480d-942b-f4022a27b8ea",
+    "direction": "in",
+    "person": "Gül Bağsız",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000004",
+    "kind": "date",
+    "dueDate": "2026-12-01",
+    "dueText": "01.12.2026",
+    "amount": 600,
+    "partial": true,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac",
+    "source": "invoice",
+    "invoiceId": "invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac",
+    "direction": "in",
+    "person": "Tülin Kilit İleri",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000005",
+    "kind": "date",
+    "dueDate": "2026-12-22",
+    "dueText": "22.12.2026",
+    "amount": 280,
+    "partial": true,
+    "days": -24,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+    "source": "account",
+    "accountId": "account-20dcaf61-7e43-4fe3-9f99-4a266831d031",
+    "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+    "direction": "in",
+    "person": "Tülin Kilit İleri",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2027-01-19",
+    "dueText": "19.01.2027",
+    "amount": 1245.4,
+    "days": 4,
+    "state": "upcoming",
+    "note": "tb",
+    "entryDate": "2026-12-05",
+    "entryAmount": 1245.4,
+    "entryDueDate": "2027-01-19",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [
+  {
+   "date": "2026-12-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004 (kalan)",
+   "party": "Gül Bağsız",
+   "phone": "",
+   "detail": "Fatura tarihi 01.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-271bd834-9a96-480d-942b-f4022a27b8ea"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-22",
+   "direction": "in",
+   "amount": 280,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005 (kalan)",
+   "party": "Tülin Kilit İleri",
+   "phone": "",
+   "detail": "Fatura tarihi 22.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac"
+   },
+   "days": -24,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-19",
+   "direction": "in",
+   "amount": 1245.4,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tülin Kilit İleri",
+   "phone": "",
+   "detail": "tb · Kayıt 05.12.2026 · 1.245,40 TL",
+   "id": "account|aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "ref": {
+    "type": "account",
+    "id": "account-20dcaf61-7e43-4fe3-9f99-4a266831d031",
+    "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b"
+   },
+   "days": 4,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-03-31",
+   "direction": "in",
+   "amount": 10000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ferda Kilit İleri",
+   "phone": "",
+   "detail": "fb2 · Kayıt 05.12.2026 · 10.000,00 TL",
+   "id": "account|aentry-f8372e3b-f886-4ff1-ab82-b21f47fa3f51",
+   "entryId": "aentry-f8372e3b-f886-4ff1-ab82-b21f47fa3f51",
+   "ref": {
+    "type": "account",
+    "id": "account-61dfe1cb-20d4-4a39-a5d6-3d5e2f9e2722",
+    "entryId": "aentry-f8372e3b-f886-4ff1-ab82-b21f47fa3f51"
+   },
+   "days": 75,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-03-31",
+   "direction": "in",
+   "amount": 10000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Mahir Mahsup Sonra Bağsız",
+   "phone": "",
+   "detail": "mb · Kayıt 05.12.2026 · 10.000,00 TL",
+   "id": "account|aentry-df51ce27-1415-4960-a532-fd7d737e221e",
+   "entryId": "aentry-df51ce27-1415-4960-a532-fd7d737e221e",
+   "ref": {
+    "type": "account",
+    "id": "account-500a752f-0646-4bcb-bf14-18c5d3b09238",
+    "entryId": "aentry-df51ce27-1415-4960-a532-fd7d737e221e"
+   },
+   "days": 75,
+   "state": "upcoming"
+  }
+ ],
+ "k2:projeksiyon": [
+  {
+   "date": "2027-01-19",
+   "direction": "in",
+   "amount": 1245.4,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tülin Kilit İleri",
+   "phone": "",
+   "detail": "tb · Kayıt 05.12.2026 · 1.245,40 TL",
+   "id": "account|aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "ref": {
+    "type": "account",
+    "id": "account-20dcaf61-7e43-4fe3-9f99-4a266831d031",
+    "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 4
+   },
+   "balance": 32653.4
+  },
+  {
+   "date": "2026-12-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004 (kalan)",
+   "party": "Gül Bağsız",
+   "phone": "",
+   "detail": "Fatura tarihi 01.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-271bd834-9a96-480d-942b-f4022a27b8ea"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "direction": "in",
+   "amount": 280,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005 (kalan)",
+   "party": "Tülin Kilit İleri",
+   "phone": "",
+   "detail": "Fatura tarihi 22.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac"
+   }
+  }
+ ],
+ "k3:cari:T:deleteBlock": "Bu carinin 3 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:F:deleteBlock": "Bu carinin 3 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:G:deleteBlock": "Bu carinin 1 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:MH:deleteBlock": "Bu carinin 2 cari hareketi, 3 fatura / makbuz (taslak ve iptal dahil) ve 1 mahsup var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:fatura:FF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:MHF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:TF": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:GF": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:fatura:TI": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k3:fatura:TF2": {
+  "open": 408,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:fatura:MHF3": {
+  "open": 10000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:fatura:MHA": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:FF3": {
+  "open": 10000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-e746e41b-62de-4050-92ad-9d2828a6a175",
+   "kind": "purchase",
+   "kindLabel": "Alış Faturası",
+   "scenario": "expense_purchase",
+   "scenarioLabel": "Hizmet ve Gider Alışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "KH-A1",
+   "displayNo": "KH-A1",
+   "internalNumber": false,
+   "ettn": "4397c39e-c44e-43e8-954d-739e3ea33441",
+   "issueDate": "2027-01-06",
+   "issueTime": "09:00",
+   "accountId": "account-500a752f-0646-4bcb-bf14-18c5d3b09238",
+   "accountName": "Mahir Mahsup Sonra Bağsız",
+   "accountRef": "4",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 10000,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 10000,
+   "tryNet": 10000,
+   "tryVat": 0,
+   "tryPayable": 10000,
+   "dueDate": "2027-01-06",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-15T09:00:00.456Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 10000,
+   "open": 0,
+   "closers": [
+    {
+     "id": "offset:offset-29babfb5-40e4-43bf-8d5c-a3accb9a12c1",
+     "date": "2027-01-07",
+     "label": "Mahsup · Alış KH-A1",
+     "note": "mhm",
+     "method": "",
+     "amount": 10000,
+     "mode": "offset",
+     "modeLabel": "Mahsup",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k3:takvim": [
+  {
+   "id": "invoice|invoice-271bd834-9a96-480d-942b-f4022a27b8ea",
+   "source": "invoice",
+   "invoiceId": "invoice-271bd834-9a96-480d-942b-f4022a27b8ea",
+   "direction": "in",
+   "person": "Gül Bağsız",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000004",
+   "kind": "date",
+   "dueDate": "2026-12-01",
+   "dueText": "01.12.2026",
+   "amount": 600,
+   "partial": true,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac",
+   "source": "invoice",
+   "invoiceId": "invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac",
+   "direction": "in",
+   "person": "Tülin Kilit İleri",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000005",
+   "kind": "date",
+   "dueDate": "2026-12-22",
+   "dueText": "22.12.2026",
+   "amount": 408,
+   "partial": false,
+   "days": -24,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-3b9d8e43-3a02-4db9-8e58-c826a2f225e1",
+   "source": "invoice",
+   "invoiceId": "invoice-3b9d8e43-3a02-4db9-8e58-c826a2f225e1",
+   "direction": "in",
+   "person": "Mahir Mahsup Sonra Bağsız",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2027000000001",
+   "kind": "date",
+   "dueDate": "2027-01-05",
+   "dueText": "05.01.2027",
+   "amount": 10000,
+   "partial": false,
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-2e2ee14d-87d9-45c7-996d-bf2bf38d86e5",
+   "source": "invoice",
+   "invoiceId": "invoice-2e2ee14d-87d9-45c7-996d-bf2bf38d86e5",
+   "direction": "in",
+   "person": "Ferda Kilit İleri",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2027000000002",
+   "kind": "date",
+   "dueDate": "2027-01-05",
+   "dueText": "05.01.2027",
+   "amount": 10000,
+   "partial": false,
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "source": "account",
+   "accountId": "account-20dcaf61-7e43-4fe3-9f99-4a266831d031",
+   "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "direction": "in",
+   "person": "Tülin Kilit İleri",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2027-01-19",
+   "dueText": "19.01.2027",
+   "amount": 1117.4,
+   "days": 4,
+   "state": "upcoming",
+   "note": "tb",
+   "entryDate": "2026-12-05",
+   "entryAmount": 1245.4,
+   "entryDueDate": "2027-01-19",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k3:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-271bd834-9a96-480d-942b-f4022a27b8ea",
+    "source": "invoice",
+    "invoiceId": "invoice-271bd834-9a96-480d-942b-f4022a27b8ea",
+    "direction": "in",
+    "person": "Gül Bağsız",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000004",
+    "kind": "date",
+    "dueDate": "2026-12-01",
+    "dueText": "01.12.2026",
+    "amount": 600,
+    "partial": true,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac",
+    "source": "invoice",
+    "invoiceId": "invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac",
+    "direction": "in",
+    "person": "Tülin Kilit İleri",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000005",
+    "kind": "date",
+    "dueDate": "2026-12-22",
+    "dueText": "22.12.2026",
+    "amount": 408,
+    "partial": false,
+    "days": -24,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-3b9d8e43-3a02-4db9-8e58-c826a2f225e1",
+    "source": "invoice",
+    "invoiceId": "invoice-3b9d8e43-3a02-4db9-8e58-c826a2f225e1",
+    "direction": "in",
+    "person": "Mahir Mahsup Sonra Bağsız",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2027000000001",
+    "kind": "date",
+    "dueDate": "2027-01-05",
+    "dueText": "05.01.2027",
+    "amount": 10000,
+    "partial": false,
+    "days": -10,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-2e2ee14d-87d9-45c7-996d-bf2bf38d86e5",
+    "source": "invoice",
+    "invoiceId": "invoice-2e2ee14d-87d9-45c7-996d-bf2bf38d86e5",
+    "direction": "in",
+    "person": "Ferda Kilit İleri",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2027000000002",
+    "kind": "date",
+    "dueDate": "2027-01-05",
+    "dueText": "05.01.2027",
+    "amount": 10000,
+    "partial": false,
+    "days": -10,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+    "source": "account",
+    "accountId": "account-20dcaf61-7e43-4fe3-9f99-4a266831d031",
+    "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+    "direction": "in",
+    "person": "Tülin Kilit İleri",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2027-01-19",
+    "dueText": "19.01.2027",
+    "amount": 1117.4,
+    "days": 4,
+    "state": "upcoming",
+    "note": "tb",
+    "entryDate": "2026-12-05",
+    "entryAmount": 1245.4,
+    "entryDueDate": "2027-01-19",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k3:vadeTakip": [
+  {
+   "date": "2026-12-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004 (kalan)",
+   "party": "Gül Bağsız",
+   "phone": "",
+   "detail": "Fatura tarihi 01.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-271bd834-9a96-480d-942b-f4022a27b8ea"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-22",
+   "direction": "in",
+   "amount": 408,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005",
+   "party": "Tülin Kilit İleri",
+   "phone": "",
+   "detail": "Fatura tarihi 22.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac"
+   },
+   "days": -24,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 10000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000002",
+   "party": "Ferda Kilit İleri",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-2e2ee14d-87d9-45c7-996d-bf2bf38d86e5"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 10000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000001",
+   "party": "Mahir Mahsup Sonra Bağsız",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-3b9d8e43-3a02-4db9-8e58-c826a2f225e1"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-19",
+   "direction": "in",
+   "amount": 1117.4,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tülin Kilit İleri",
+   "phone": "",
+   "detail": "tb · Kayıt 05.12.2026 · 1.245,40 TL · kalan",
+   "id": "account|aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "ref": {
+    "type": "account",
+    "id": "account-20dcaf61-7e43-4fe3-9f99-4a266831d031",
+    "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b"
+   },
+   "days": 4,
+   "state": "upcoming"
+  }
+ ],
+ "k3:projeksiyon": [
+  {
+   "date": "2027-01-19",
+   "direction": "in",
+   "amount": 1117.4,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tülin Kilit İleri",
+   "phone": "",
+   "detail": "tb · Kayıt 05.12.2026 · 1.245,40 TL · kalan",
+   "id": "account|aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "ref": {
+    "type": "account",
+    "id": "account-20dcaf61-7e43-4fe3-9f99-4a266831d031",
+    "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 4
+   },
+   "balance": 52653.4
+  },
+  {
+   "date": "2026-12-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004 (kalan)",
+   "party": "Gül Bağsız",
+   "phone": "",
+   "detail": "Fatura tarihi 01.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-271bd834-9a96-480d-942b-f4022a27b8ea"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "direction": "in",
+   "amount": 408,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005",
+   "party": "Tülin Kilit İleri",
+   "phone": "",
+   "detail": "Fatura tarihi 22.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 10000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000001",
+   "party": "Mahir Mahsup Sonra Bağsız",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-3b9d8e43-3a02-4db9-8e58-c826a2f225e1"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 10000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000002",
+   "party": "Ferda Kilit İleri",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-2e2ee14d-87d9-45c7-996d-bf2bf38d86e5"
+   }
+  }
+ ],
+ "k4:cari:T:deleteBlock": "Bu carinin 3 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k4:cari:F:deleteBlock": "Bu carinin 3 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k4:cari:G:deleteBlock": "Bu carinin 1 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k4:cari:MH:deleteBlock": "Bu carinin 2 cari hareketi, 3 fatura / makbuz (taslak ve iptal dahil) ve 1 mahsup var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k4:fatura:FF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k4:fatura:MHF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k4:fatura:TF": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k4:fatura:GF": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k4:fatura:TI": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k4:fatura:TF2": {
+  "open": 408,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k4:fatura:MHF3": {
+  "open": 10000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k4:fatura:MHA": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k4:fatura:FF3": {
+  "open": 10000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k4:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-e746e41b-62de-4050-92ad-9d2828a6a175",
+   "kind": "purchase",
+   "kindLabel": "Alış Faturası",
+   "scenario": "expense_purchase",
+   "scenarioLabel": "Hizmet ve Gider Alışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "KH-A1",
+   "displayNo": "KH-A1",
+   "internalNumber": false,
+   "ettn": "4397c39e-c44e-43e8-954d-739e3ea33441",
+   "issueDate": "2027-01-06",
+   "issueTime": "09:00",
+   "accountId": "account-500a752f-0646-4bcb-bf14-18c5d3b09238",
+   "accountName": "Mahir Mahsup Sonra Bağsız",
+   "accountRef": "4",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 10000,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 10000,
+   "tryNet": 10000,
+   "tryVat": 0,
+   "tryPayable": 10000,
+   "dueDate": "2027-01-06",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-15T09:00:00.456Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 10000,
+   "open": 0,
+   "closers": [
+    {
+     "id": "offset:offset-29babfb5-40e4-43bf-8d5c-a3accb9a12c1",
+     "date": "2027-01-07",
+     "label": "Mahsup · Alış KH-A1",
+     "note": "mhm",
+     "method": "",
+     "amount": 10000,
+     "mode": "offset",
+     "modeLabel": "Mahsup",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k4:takvim": [
+  {
+   "id": "invoice|invoice-271bd834-9a96-480d-942b-f4022a27b8ea",
+   "source": "invoice",
+   "invoiceId": "invoice-271bd834-9a96-480d-942b-f4022a27b8ea",
+   "direction": "in",
+   "person": "Gül Bağsız",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000004",
+   "kind": "date",
+   "dueDate": "2026-12-01",
+   "dueText": "01.12.2026",
+   "amount": 600,
+   "partial": true,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac",
+   "source": "invoice",
+   "invoiceId": "invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac",
+   "direction": "in",
+   "person": "Tülin Kilit İleri",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000005",
+   "kind": "date",
+   "dueDate": "2026-12-22",
+   "dueText": "22.12.2026",
+   "amount": 408,
+   "partial": false,
+   "days": -24,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-3b9d8e43-3a02-4db9-8e58-c826a2f225e1",
+   "source": "invoice",
+   "invoiceId": "invoice-3b9d8e43-3a02-4db9-8e58-c826a2f225e1",
+   "direction": "in",
+   "person": "Mahir Mahsup Sonra Bağsız",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2027000000001",
+   "kind": "date",
+   "dueDate": "2027-01-05",
+   "dueText": "05.01.2027",
+   "amount": 10000,
+   "partial": false,
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-2e2ee14d-87d9-45c7-996d-bf2bf38d86e5",
+   "source": "invoice",
+   "invoiceId": "invoice-2e2ee14d-87d9-45c7-996d-bf2bf38d86e5",
+   "direction": "in",
+   "person": "Ferda Kilit İleri",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2027000000002",
+   "kind": "date",
+   "dueDate": "2027-01-05",
+   "dueText": "05.01.2027",
+   "amount": 10000,
+   "partial": false,
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "source": "account",
+   "accountId": "account-20dcaf61-7e43-4fe3-9f99-4a266831d031",
+   "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "direction": "in",
+   "person": "Tülin Kilit İleri",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2027-01-19",
+   "dueText": "19.01.2027",
+   "amount": 1117.4,
+   "days": 4,
+   "state": "upcoming",
+   "note": "tb",
+   "entryDate": "2026-12-05",
+   "entryAmount": 1245.4,
+   "entryDueDate": "2027-01-19",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k4:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-271bd834-9a96-480d-942b-f4022a27b8ea",
+    "source": "invoice",
+    "invoiceId": "invoice-271bd834-9a96-480d-942b-f4022a27b8ea",
+    "direction": "in",
+    "person": "Gül Bağsız",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000004",
+    "kind": "date",
+    "dueDate": "2026-12-01",
+    "dueText": "01.12.2026",
+    "amount": 600,
+    "partial": true,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac",
+    "source": "invoice",
+    "invoiceId": "invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac",
+    "direction": "in",
+    "person": "Tülin Kilit İleri",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000005",
+    "kind": "date",
+    "dueDate": "2026-12-22",
+    "dueText": "22.12.2026",
+    "amount": 408,
+    "partial": false,
+    "days": -24,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-3b9d8e43-3a02-4db9-8e58-c826a2f225e1",
+    "source": "invoice",
+    "invoiceId": "invoice-3b9d8e43-3a02-4db9-8e58-c826a2f225e1",
+    "direction": "in",
+    "person": "Mahir Mahsup Sonra Bağsız",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2027000000001",
+    "kind": "date",
+    "dueDate": "2027-01-05",
+    "dueText": "05.01.2027",
+    "amount": 10000,
+    "partial": false,
+    "days": -10,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-2e2ee14d-87d9-45c7-996d-bf2bf38d86e5",
+    "source": "invoice",
+    "invoiceId": "invoice-2e2ee14d-87d9-45c7-996d-bf2bf38d86e5",
+    "direction": "in",
+    "person": "Ferda Kilit İleri",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2027000000002",
+    "kind": "date",
+    "dueDate": "2027-01-05",
+    "dueText": "05.01.2027",
+    "amount": 10000,
+    "partial": false,
+    "days": -10,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+    "source": "account",
+    "accountId": "account-20dcaf61-7e43-4fe3-9f99-4a266831d031",
+    "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+    "direction": "in",
+    "person": "Tülin Kilit İleri",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2027-01-19",
+    "dueText": "19.01.2027",
+    "amount": 1117.4,
+    "days": 4,
+    "state": "upcoming",
+    "note": "tb",
+    "entryDate": "2026-12-05",
+    "entryAmount": 1245.4,
+    "entryDueDate": "2027-01-19",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k4:vadeTakip": [
+  {
+   "date": "2026-12-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004 (kalan)",
+   "party": "Gül Bağsız",
+   "phone": "",
+   "detail": "Fatura tarihi 01.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-271bd834-9a96-480d-942b-f4022a27b8ea"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-22",
+   "direction": "in",
+   "amount": 408,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005",
+   "party": "Tülin Kilit İleri",
+   "phone": "",
+   "detail": "Fatura tarihi 22.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac"
+   },
+   "days": -24,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 10000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000002",
+   "party": "Ferda Kilit İleri",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-2e2ee14d-87d9-45c7-996d-bf2bf38d86e5"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 10000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000001",
+   "party": "Mahir Mahsup Sonra Bağsız",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-3b9d8e43-3a02-4db9-8e58-c826a2f225e1"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-19",
+   "direction": "in",
+   "amount": 1117.4,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tülin Kilit İleri",
+   "phone": "",
+   "detail": "tb · Kayıt 05.12.2026 · 1.245,40 TL · kalan",
+   "id": "account|aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "ref": {
+    "type": "account",
+    "id": "account-20dcaf61-7e43-4fe3-9f99-4a266831d031",
+    "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b"
+   },
+   "days": 4,
+   "state": "upcoming"
+  }
+ ],
+ "k4:projeksiyon": [
+  {
+   "date": "2027-01-19",
+   "direction": "in",
+   "amount": 1117.4,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tülin Kilit İleri",
+   "phone": "",
+   "detail": "tb · Kayıt 05.12.2026 · 1.245,40 TL · kalan",
+   "id": "account|aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "ref": {
+    "type": "account",
+    "id": "account-20dcaf61-7e43-4fe3-9f99-4a266831d031",
+    "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 4
+   },
+   "balance": 52653.4
+  },
+  {
+   "date": "2026-12-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004 (kalan)",
+   "party": "Gül Bağsız",
+   "phone": "",
+   "detail": "Fatura tarihi 01.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-271bd834-9a96-480d-942b-f4022a27b8ea"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "direction": "in",
+   "amount": 408,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005",
+   "party": "Tülin Kilit İleri",
+   "phone": "",
+   "detail": "Fatura tarihi 22.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 10000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000001",
+   "party": "Mahir Mahsup Sonra Bağsız",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-3b9d8e43-3a02-4db9-8e58-c826a2f225e1"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 10000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000002",
+   "party": "Ferda Kilit İleri",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-2e2ee14d-87d9-45c7-996d-bf2bf38d86e5"
+   }
+  }
+ ],
+ "k5:cari:T:deleteBlock": "Bu carinin 3 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k5:cari:F:deleteBlock": "Bu carinin 3 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k5:cari:G:deleteBlock": "Bu carinin 1 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k5:cari:MH:deleteBlock": "Bu carinin 2 cari hareketi, 3 fatura / makbuz (taslak ve iptal dahil) ve 1 mahsup var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k5:fatura:FF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:MHF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:TF": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:GF": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k5:fatura:TI": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k5:fatura:TF2": {
+  "open": 408,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k5:fatura:MHF3": {
+  "open": 10000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k5:fatura:MHA": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:FF3": {
+  "open": 10000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k5:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-e746e41b-62de-4050-92ad-9d2828a6a175",
+   "kind": "purchase",
+   "kindLabel": "Alış Faturası",
+   "scenario": "expense_purchase",
+   "scenarioLabel": "Hizmet ve Gider Alışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "KH-A1",
+   "displayNo": "KH-A1",
+   "internalNumber": false,
+   "ettn": "4397c39e-c44e-43e8-954d-739e3ea33441",
+   "issueDate": "2027-01-06",
+   "issueTime": "09:00",
+   "accountId": "account-500a752f-0646-4bcb-bf14-18c5d3b09238",
+   "accountName": "Mahir Mahsup Sonra Bağsız",
+   "accountRef": "4",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 10000,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 10000,
+   "tryNet": 10000,
+   "tryVat": 0,
+   "tryPayable": 10000,
+   "dueDate": "2027-01-06",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-15T09:00:00.456Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 10000,
+   "open": 0,
+   "closers": [
+    {
+     "id": "offset:offset-29babfb5-40e4-43bf-8d5c-a3accb9a12c1",
+     "date": "2027-01-07",
+     "label": "Mahsup · Alış KH-A1",
+     "note": "mhm",
+     "method": "",
+     "amount": 10000,
+     "mode": "offset",
+     "modeLabel": "Mahsup",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k5:takvim": [
+  {
+   "id": "invoice|invoice-271bd834-9a96-480d-942b-f4022a27b8ea",
+   "source": "invoice",
+   "invoiceId": "invoice-271bd834-9a96-480d-942b-f4022a27b8ea",
+   "direction": "in",
+   "person": "Gül Bağsız",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000004",
+   "kind": "date",
+   "dueDate": "2026-12-01",
+   "dueText": "01.12.2026",
+   "amount": 600,
+   "partial": true,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac",
+   "source": "invoice",
+   "invoiceId": "invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac",
+   "direction": "in",
+   "person": "Tülin Kilit İleri",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000005",
+   "kind": "date",
+   "dueDate": "2026-12-22",
+   "dueText": "22.12.2026",
+   "amount": 408,
+   "partial": false,
+   "days": -24,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-3b9d8e43-3a02-4db9-8e58-c826a2f225e1",
+   "source": "invoice",
+   "invoiceId": "invoice-3b9d8e43-3a02-4db9-8e58-c826a2f225e1",
+   "direction": "in",
+   "person": "Mahir Mahsup Sonra Bağsız",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2027000000001",
+   "kind": "date",
+   "dueDate": "2027-01-05",
+   "dueText": "05.01.2027",
+   "amount": 10000,
+   "partial": false,
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-2e2ee14d-87d9-45c7-996d-bf2bf38d86e5",
+   "source": "invoice",
+   "invoiceId": "invoice-2e2ee14d-87d9-45c7-996d-bf2bf38d86e5",
+   "direction": "in",
+   "person": "Ferda Kilit İleri",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2027000000002",
+   "kind": "date",
+   "dueDate": "2027-01-05",
+   "dueText": "05.01.2027",
+   "amount": 10000,
+   "partial": false,
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "source": "account",
+   "accountId": "account-20dcaf61-7e43-4fe3-9f99-4a266831d031",
+   "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "direction": "in",
+   "person": "Tülin Kilit İleri",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2027-01-19",
+   "dueText": "19.01.2027",
+   "amount": 1117.4,
+   "days": 4,
+   "state": "upcoming",
+   "note": "tb",
+   "entryDate": "2026-12-05",
+   "entryAmount": 1245.4,
+   "entryDueDate": "2027-01-19",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k5:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-271bd834-9a96-480d-942b-f4022a27b8ea",
+    "source": "invoice",
+    "invoiceId": "invoice-271bd834-9a96-480d-942b-f4022a27b8ea",
+    "direction": "in",
+    "person": "Gül Bağsız",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000004",
+    "kind": "date",
+    "dueDate": "2026-12-01",
+    "dueText": "01.12.2026",
+    "amount": 600,
+    "partial": true,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac",
+    "source": "invoice",
+    "invoiceId": "invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac",
+    "direction": "in",
+    "person": "Tülin Kilit İleri",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000005",
+    "kind": "date",
+    "dueDate": "2026-12-22",
+    "dueText": "22.12.2026",
+    "amount": 408,
+    "partial": false,
+    "days": -24,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-3b9d8e43-3a02-4db9-8e58-c826a2f225e1",
+    "source": "invoice",
+    "invoiceId": "invoice-3b9d8e43-3a02-4db9-8e58-c826a2f225e1",
+    "direction": "in",
+    "person": "Mahir Mahsup Sonra Bağsız",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2027000000001",
+    "kind": "date",
+    "dueDate": "2027-01-05",
+    "dueText": "05.01.2027",
+    "amount": 10000,
+    "partial": false,
+    "days": -10,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-2e2ee14d-87d9-45c7-996d-bf2bf38d86e5",
+    "source": "invoice",
+    "invoiceId": "invoice-2e2ee14d-87d9-45c7-996d-bf2bf38d86e5",
+    "direction": "in",
+    "person": "Ferda Kilit İleri",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2027000000002",
+    "kind": "date",
+    "dueDate": "2027-01-05",
+    "dueText": "05.01.2027",
+    "amount": 10000,
+    "partial": false,
+    "days": -10,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+    "source": "account",
+    "accountId": "account-20dcaf61-7e43-4fe3-9f99-4a266831d031",
+    "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+    "direction": "in",
+    "person": "Tülin Kilit İleri",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2027-01-19",
+    "dueText": "19.01.2027",
+    "amount": 1117.4,
+    "days": 4,
+    "state": "upcoming",
+    "note": "tb",
+    "entryDate": "2026-12-05",
+    "entryAmount": 1245.4,
+    "entryDueDate": "2027-01-19",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k5:vadeTakip": [
+  {
+   "date": "2026-12-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004 (kalan)",
+   "party": "Gül Bağsız",
+   "phone": "",
+   "detail": "Fatura tarihi 01.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-271bd834-9a96-480d-942b-f4022a27b8ea"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-22",
+   "direction": "in",
+   "amount": 408,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005",
+   "party": "Tülin Kilit İleri",
+   "phone": "",
+   "detail": "Fatura tarihi 22.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac"
+   },
+   "days": -24,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 10000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000002",
+   "party": "Ferda Kilit İleri",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-2e2ee14d-87d9-45c7-996d-bf2bf38d86e5"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 10000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000001",
+   "party": "Mahir Mahsup Sonra Bağsız",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-3b9d8e43-3a02-4db9-8e58-c826a2f225e1"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-19",
+   "direction": "in",
+   "amount": 1117.4,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tülin Kilit İleri",
+   "phone": "",
+   "detail": "tb · Kayıt 05.12.2026 · 1.245,40 TL · kalan",
+   "id": "account|aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "ref": {
+    "type": "account",
+    "id": "account-20dcaf61-7e43-4fe3-9f99-4a266831d031",
+    "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b"
+   },
+   "days": 4,
+   "state": "upcoming"
+  }
+ ],
+ "k5:projeksiyon": [
+  {
+   "date": "2027-01-19",
+   "direction": "in",
+   "amount": 1117.4,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tülin Kilit İleri",
+   "phone": "",
+   "detail": "tb · Kayıt 05.12.2026 · 1.245,40 TL · kalan",
+   "id": "account|aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b",
+   "ref": {
+    "type": "account",
+    "id": "account-20dcaf61-7e43-4fe3-9f99-4a266831d031",
+    "entryId": "aentry-18bd490a-ca78-4afa-b6cf-228f51e90f9b"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 4
+   },
+   "balance": 52653.4
+  },
+  {
+   "date": "2026-12-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004 (kalan)",
+   "party": "Gül Bağsız",
+   "phone": "",
+   "detail": "Fatura tarihi 01.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-271bd834-9a96-480d-942b-f4022a27b8ea"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "direction": "in",
+   "amount": 408,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005",
+   "party": "Tülin Kilit İleri",
+   "phone": "",
+   "detail": "Fatura tarihi 22.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-79fd9272-be0b-436b-88e8-b81f9d6dc5ac"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 10000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000001",
+   "party": "Mahir Mahsup Sonra Bağsız",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-3b9d8e43-3a02-4db9-8e58-c826a2f225e1"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 10000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000002",
+   "party": "Ferda Kilit İleri",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-2e2ee14d-87d9-45c7-996d-bf2bf38d86e5"
+   }
+  }
+ ]
+}

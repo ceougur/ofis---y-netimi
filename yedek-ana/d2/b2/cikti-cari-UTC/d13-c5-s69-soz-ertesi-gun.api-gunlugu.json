@@ -1,0 +1,646 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Ayla Örnek",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-34868fb2-855c-4ae5-8a95-75d49e2b58d6/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "1000,00",
+   "date": "2026-05-01",
+   "note": "a1",
+   "dueDate": "2026-06-05",
+   "expectedDate": "2026-06-15"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-34868fb2-855c-4ae5-8a95-75d49e2b58d6",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Burak Dün",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-c92335a9-522f-4e6b-be0c-c58972704721/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "600,00",
+   "date": "2026-05-01",
+   "note": "b1",
+   "dueDate": "2026-06-05",
+   "expectedDate": "2026-06-14"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-c92335a9-522f-4e6b-be0c-c58972704721",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Ceren Geçenhafta",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-93ebbd85-22a6-4d33-8a75-213d2d6d970f/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "400,00",
+   "date": "2026-05-01",
+   "note": "c1",
+   "dueDate": "2026-06-01",
+   "expectedDate": "2026-06-08"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-93ebbd85-22a6-4d33-8a75-213d2d6d970f",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Deniz Vadedün",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-ca63ef59-fa28-499d-9c96-bdb8d00d69f1/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "350,00",
+   "date": "2026-05-01",
+   "note": "d1",
+   "dueDate": "2026-06-14",
+   "expectedDate": "2026-06-15"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-ca63ef59-fa28-499d-9c96-bdb8d00d69f1",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Emre Vadesiz",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-d12fa138-e5bd-4760-9fbd-6e5ae3870fd2/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "200,00",
+   "date": "2026-06-05",
+   "note": "e1",
+   "expectedDate": "2026-06-15"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-d12fa138-e5bd-4760-9fbd-6e5ae3870fd2",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Ebru Vadesiz",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-1b9c74f8-2fce-4fa5-baf8-70ea0823e5a3/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "180,00",
+   "date": "2026-06-01",
+   "note": "e2",
+   "expectedDate": "2026-06-10"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-1b9c74f8-2fce-4fa5-baf8-70ea0823e5a3",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Elif Bugünkü",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-07aedcb6-27ee-479e-85c8-8bb872169fdb/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "160,00",
+   "date": "2026-06-15",
+   "note": "e3",
+   "expectedDate": "2026-06-15"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-07aedcb6-27ee-479e-85c8-8bb872169fdb",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Filiz Vadegünü",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-883bb441-e7ff-4176-a68d-8827059f8230/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "500,00",
+   "date": "2026-05-01",
+   "note": "f1",
+   "dueDate": "2026-06-15",
+   "expectedDate": "2026-06-15"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-883bb441-e7ff-4176-a68d-8827059f8230",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Fikret Önce",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-dd13a355-9381-4e31-bf47-f024bd1f0de4/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "450,00",
+   "date": "2026-05-01",
+   "note": "f2",
+   "dueDate": "2026-06-15",
+   "expectedDate": "2026-06-10"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-dd13a355-9381-4e31-bf47-f024bd1f0de4",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Gül Önce",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-070cabbc-56f9-46d5-a853-957bbd9376df/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "250,00",
+   "date": "2026-05-01",
+   "note": "g1",
+   "dueDate": "2026-06-10",
+   "expectedDate": "2026-06-05"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-070cabbc-56f9-46d5-a853-957bbd9376df",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Gökhan Eşit",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-e4edab03-b56d-4eb9-a282-6cefab65c1eb/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "220,00",
+   "date": "2026-05-01",
+   "note": "g2",
+   "dueDate": "2026-06-05",
+   "expectedDate": "2026-06-05"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-e4edab03-b56d-4eb9-a282-6cefab65c1eb",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Hakan Kısmi",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-e0d38266-b806-4d19-b3de-c35e0737e1ae/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "800,00",
+   "date": "2026-05-01",
+   "note": "h1",
+   "dueDate": "2026-05-20",
+   "expectedDate": "2026-06-10"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-e0d38266-b806-4d19-b3de-c35e0737e1ae",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-e0d38266-b806-4d19-b3de-c35e0737e1ae/entries",
+  "body": {
+   "kind": "in",
+   "amount": "300,00",
+   "date": "2026-06-01",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "th"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-e0d38266-b806-4d19-b3de-c35e0737e1ae",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Tuna Ödenecek",
+   "type": "supplier",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-5f70e23e-2503-40c0-bd96-e2f46b4a6d67/entries",
+  "body": {
+   "kind": "credit",
+   "amount": "700,00",
+   "date": "2026-05-01",
+   "note": "t1",
+   "dueDate": "2026-05-25",
+   "expectedDate": "2026-06-15"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-5f70e23e-2503-40c0-bd96-e2f46b4a6d67",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Tülin Ödenecek",
+   "type": "supplier",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-35ee5246-88c6-4dd0-8250-460989fac594/entries",
+  "body": {
+   "kind": "credit",
+   "amount": "300,00",
+   "date": "2026-05-01",
+   "note": "t2",
+   "dueDate": "2026-06-01",
+   "expectedDate": "2026-06-12"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-35ee5246-88c6-4dd0-8250-460989fac594",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Kaan Açılış",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01",
+   "openingBalance": "900,00",
+   "openingSide": "auto",
+   "openingDueDate": "2026-05-15",
+   "openingExpectedDate": "2026-06-12"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Volkan Vadebugün",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-1f6e9765-bf58-44b7-a2d1-269060de0892/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "330,00",
+   "date": "2026-05-01",
+   "note": "v1",
+   "dueDate": "2026-06-15",
+   "expectedDate": "2026-06-17"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-1f6e9765-bf58-44b7-a2d1-269060de0892",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-34868fb2-855c-4ae5-8a95-75d49e2b58d6",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-c92335a9-522f-4e6b-be0c-c58972704721",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-93ebbd85-22a6-4d33-8a75-213d2d6d970f",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-ca63ef59-fa28-499d-9c96-bdb8d00d69f1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-d12fa138-e5bd-4760-9fbd-6e5ae3870fd2",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-1b9c74f8-2fce-4fa5-baf8-70ea0823e5a3",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-07aedcb6-27ee-479e-85c8-8bb872169fdb",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-883bb441-e7ff-4176-a68d-8827059f8230",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-dd13a355-9381-4e31-bf47-f024bd1f0de4",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-070cabbc-56f9-46d5-a853-957bbd9376df",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-e4edab03-b56d-4eb9-a282-6cefab65c1eb",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-e0d38266-b806-4d19-b3de-c35e0737e1ae",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-5f70e23e-2503-40c0-bd96-e2f46b4a6d67",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-35ee5246-88c6-4dd0-8250-460989fac594",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-564825ef-5323-43f5-9009-150b22a5ade9",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-1f6e9765-bf58-44b7-a2d1-269060de0892",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-16",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-16&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-16&to=2026-07-16&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-16&to=2026-07-16&overdue=1&table=1",
+  "status": 200
+ }
+]

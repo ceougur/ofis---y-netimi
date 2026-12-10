@@ -1,0 +1,1390 @@
+{
+ "k1:cari:P1:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:P2:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:P3:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:P4:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 2 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:P5:deleteBlock": "Bu carinin 1 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:P6:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) ve 2 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:P7:deleteBlock": "Bu carinin 1 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:P8:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:P9:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:FP1": {
+  "open": 20000,
+  "ownOpen": 50000,
+  "inPlan": 30000,
+  "status": "issued",
+  "payState": "overdue",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:FP2": {
+  "open": 0,
+  "ownOpen": 40000,
+  "inPlan": 40000,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:FP3": {
+  "open": 0,
+  "ownOpen": 30000,
+  "inPlan": 30000,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:FP4a": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:FP5": {
+  "open": 6000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FP6": {
+  "open": 0,
+  "ownOpen": 30000,
+  "inPlan": 30000,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:FP7": {
+  "open": 3000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FP8": {
+  "open": 10000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FP9a": {
+  "open": 5000,
+  "ownOpen": 20000,
+  "inPlan": 15000,
+  "status": "issued",
+  "payState": "overdue",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:FP9b": {
+  "open": 30000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FP4b": {
+  "open": 0,
+  "ownOpen": 20000,
+  "inPlan": 20000,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-019627f5-181a-416a-880d-5ca3e50242f1",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000010",
+   "displayNo": "FIS2026000000010",
+   "internalNumber": false,
+   "ettn": "a9e1dc1b-465d-4361-86cb-f063029eec65",
+   "issueDate": "2026-02-06",
+   "issueTime": "09:00",
+   "accountId": "account-dcb6ed85-62b9-4c38-9e97-f6c4c5fc494e",
+   "accountName": "Perihan İki Kart",
+   "accountRef": "4",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 20000,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 20000,
+   "tryNet": 20000,
+   "tryVat": 0,
+   "tryPayable": 20000,
+   "dueDate": "2026-02-06",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-02-16T09:00:00.705Z",
+   "payState": "installment",
+   "payStateLabel": "Taksitte",
+   "paid": 0,
+   "open": 0,
+   "ownOpen": 20000,
+   "ownPayState": "overdue",
+   "inPlan": 20000,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:kart:KP1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 60000,
+  "remaining": 60000,
+  "items": [
+   [
+    "2026-03-01",
+    null,
+    20000,
+    0
+   ],
+   [
+    "2026-04-01",
+    null,
+    20000,
+    0
+   ],
+   [
+    "2026-05-01",
+    null,
+    20000,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KP2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 40000,
+  "remaining": 40000,
+  "items": [
+   [
+    "2026-03-01",
+    null,
+    20000,
+    0
+   ],
+   [
+    "2026-04-01",
+    null,
+    20000,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KP3": {
+  "status": "active",
+  "closedAt": null,
+  "total": 30000,
+  "remaining": 30000,
+  "items": [
+   [
+    "2026-03-01",
+    null,
+    10000,
+    0
+   ],
+   [
+    "2026-04-01",
+    null,
+    10000,
+    0
+   ],
+   [
+    "2026-05-01",
+    null,
+    10000,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KP4a": {
+  "status": "active",
+  "closedAt": null,
+  "total": 30000,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-03-01",
+    null,
+    10000,
+    10000
+   ],
+   [
+    "2026-04-01",
+    null,
+    10000,
+    10000
+   ],
+   [
+    "2026-05-01",
+    null,
+    10000,
+    10000
+   ]
+  ]
+ },
+ "k1:kart:KP6a": {
+  "status": "active",
+  "closedAt": null,
+  "total": 20000,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-03-01",
+    null,
+    10000,
+    10000
+   ],
+   [
+    "2026-04-01",
+    null,
+    10000,
+    10000
+   ]
+  ]
+ },
+ "k1:kart:KP8": {
+  "status": "active",
+  "closedAt": null,
+  "total": 15000,
+  "remaining": 15000,
+  "items": [
+   [
+    "2026-03-01",
+    null,
+    5000,
+    0
+   ],
+   [
+    "2026-04-01",
+    null,
+    5000,
+    0
+   ],
+   [
+    "2026-05-01",
+    null,
+    5000,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KP9": {
+  "status": "active",
+  "closedAt": null,
+  "total": 25000,
+  "remaining": 25000,
+  "items": [
+   [
+    "2026-03-01",
+    null,
+    5000,
+    0
+   ],
+   [
+    "2026-04-01",
+    null,
+    5000,
+    0
+   ],
+   [
+    "2026-05-01",
+    null,
+    5000,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    5000,
+    0
+   ],
+   [
+    "2026-07-01",
+    null,
+    5000,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KP4b": {
+  "status": "active",
+  "closedAt": null,
+  "total": 20000,
+  "remaining": 20000,
+  "items": [
+   [
+    "2026-03-07",
+    null,
+    10000,
+    0
+   ],
+   [
+    "2026-04-07",
+    null,
+    10000,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KP6b": {
+  "status": "active",
+  "closedAt": null,
+  "total": 30000,
+  "remaining": 30000,
+  "items": [
+   [
+    "2026-03-07",
+    null,
+    10000,
+    0
+   ],
+   [
+    "2026-04-07",
+    null,
+    10000,
+    0
+   ],
+   [
+    "2026-05-07",
+    null,
+    10000,
+    0
+   ]
+  ]
+ },
+ "k1:takvim": [
+  {
+   "id": "invoice|invoice-5d88c2e1-efd5-4ffa-b102-2a8802311638",
+   "source": "invoice",
+   "invoiceId": "invoice-5d88c2e1-efd5-4ffa-b102-2a8802311638",
+   "direction": "out",
+   "person": "Pars Tedarik",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Ödenecek Fatura KH-A1",
+   "kind": "date",
+   "dueDate": "2026-01-10",
+   "dueText": "10.01.2026",
+   "amount": 3000,
+   "partial": true,
+   "days": -37,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-471466ef-30ea-4895-ac14-80b4816baae4",
+   "source": "invoice",
+   "invoiceId": "invoice-471466ef-30ea-4895-ac14-80b4816baae4",
+   "direction": "in",
+   "person": "Pelin Kısmi Kart",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-01-10",
+   "dueText": "10.01.2026",
+   "amount": 20000,
+   "partial": true,
+   "days": -37,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-f6cda19a-8206-4322-94ab-5e9f2d21ca02",
+   "source": "invoice",
+   "invoiceId": "invoice-f6cda19a-8206-4322-94ab-5e9f2d21ca02",
+   "direction": "in",
+   "person": "Peker Kartsız",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000005",
+   "kind": "date",
+   "dueDate": "2026-01-10",
+   "dueText": "10.01.2026",
+   "amount": 6000,
+   "partial": true,
+   "days": -37,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-b0dd7b8e-34a7-4ae1-a94f-c912bad0d698",
+   "source": "invoice",
+   "invoiceId": "invoice-b0dd7b8e-34a7-4ae1-a94f-c912bad0d698",
+   "direction": "in",
+   "person": "Pembe Kendi Borcu",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000007",
+   "kind": "date",
+   "dueDate": "2026-01-10",
+   "dueText": "10.01.2026",
+   "amount": 10000,
+   "partial": false,
+   "days": -37,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-9058f980-a3c9-4db3-aa0a-b9bd20790bf4",
+   "source": "invoice",
+   "invoiceId": "invoice-9058f980-a3c9-4db3-aa0a-b9bd20790bf4",
+   "direction": "in",
+   "person": "Poyraz İki Fatura",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000008",
+   "kind": "date",
+   "dueDate": "2026-01-10",
+   "dueText": "10.01.2026",
+   "amount": 5000,
+   "partial": true,
+   "days": -37,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-d6320149-d48c-41b4-b481-6e06100714f6",
+   "source": "invoice",
+   "invoiceId": "invoice-d6320149-d48c-41b4-b481-6e06100714f6",
+   "direction": "in",
+   "person": "Poyraz İki Fatura",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000009",
+   "kind": "date",
+   "dueDate": "2026-01-12",
+   "dueText": "12.01.2026",
+   "amount": 30000,
+   "partial": false,
+   "days": -35,
+   "state": "overdue"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-5d88c2e1-efd5-4ffa-b102-2a8802311638",
+    "source": "invoice",
+    "invoiceId": "invoice-5d88c2e1-efd5-4ffa-b102-2a8802311638",
+    "direction": "out",
+    "person": "Pars Tedarik",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Ödenecek Fatura KH-A1",
+    "kind": "date",
+    "dueDate": "2026-01-10",
+    "dueText": "10.01.2026",
+    "amount": 3000,
+    "partial": true,
+    "days": -37,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-471466ef-30ea-4895-ac14-80b4816baae4",
+    "source": "invoice",
+    "invoiceId": "invoice-471466ef-30ea-4895-ac14-80b4816baae4",
+    "direction": "in",
+    "person": "Pelin Kısmi Kart",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-01-10",
+    "dueText": "10.01.2026",
+    "amount": 20000,
+    "partial": true,
+    "days": -37,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-f6cda19a-8206-4322-94ab-5e9f2d21ca02",
+    "source": "invoice",
+    "invoiceId": "invoice-f6cda19a-8206-4322-94ab-5e9f2d21ca02",
+    "direction": "in",
+    "person": "Peker Kartsız",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000005",
+    "kind": "date",
+    "dueDate": "2026-01-10",
+    "dueText": "10.01.2026",
+    "amount": 6000,
+    "partial": true,
+    "days": -37,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-b0dd7b8e-34a7-4ae1-a94f-c912bad0d698",
+    "source": "invoice",
+    "invoiceId": "invoice-b0dd7b8e-34a7-4ae1-a94f-c912bad0d698",
+    "direction": "in",
+    "person": "Pembe Kendi Borcu",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000007",
+    "kind": "date",
+    "dueDate": "2026-01-10",
+    "dueText": "10.01.2026",
+    "amount": 10000,
+    "partial": false,
+    "days": -37,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-9058f980-a3c9-4db3-aa0a-b9bd20790bf4",
+    "source": "invoice",
+    "invoiceId": "invoice-9058f980-a3c9-4db3-aa0a-b9bd20790bf4",
+    "direction": "in",
+    "person": "Poyraz İki Fatura",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000008",
+    "kind": "date",
+    "dueDate": "2026-01-10",
+    "dueText": "10.01.2026",
+    "amount": 5000,
+    "partial": true,
+    "days": -37,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-d6320149-d48c-41b4-b481-6e06100714f6",
+    "source": "invoice",
+    "invoiceId": "invoice-d6320149-d48c-41b4-b481-6e06100714f6",
+    "direction": "in",
+    "person": "Poyraz İki Fatura",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000009",
+    "kind": "date",
+    "dueDate": "2026-01-12",
+    "dueText": "12.01.2026",
+    "amount": 30000,
+    "partial": false,
+    "days": -35,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-01-10",
+   "direction": "in",
+   "amount": 6000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005 (kalan)",
+   "party": "Peker Kartsız",
+   "phone": "",
+   "detail": "Fatura tarihi 10.01.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-f6cda19a-8206-4322-94ab-5e9f2d21ca02"
+   },
+   "days": -37,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-01-10",
+   "direction": "in",
+   "amount": 20000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "Pelin Kısmi Kart",
+   "phone": "",
+   "detail": "Fatura tarihi 10.01.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-471466ef-30ea-4895-ac14-80b4816baae4"
+   },
+   "days": -37,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-01-10",
+   "direction": "in",
+   "amount": 10000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000007",
+   "party": "Pembe Kendi Borcu",
+   "phone": "",
+   "detail": "Fatura tarihi 10.01.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-b0dd7b8e-34a7-4ae1-a94f-c912bad0d698"
+   },
+   "days": -37,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-01-10",
+   "direction": "in",
+   "amount": 5000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000008 (kalan)",
+   "party": "Poyraz İki Fatura",
+   "phone": "",
+   "detail": "Fatura tarihi 10.01.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-9058f980-a3c9-4db3-aa0a-b9bd20790bf4"
+   },
+   "days": -37,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-01-10",
+   "direction": "out",
+   "amount": 3000,
+   "source": "invoice",
+   "label": "Alış faturası KH-A1 (kalan)",
+   "party": "Pars Tedarik",
+   "phone": "",
+   "detail": "Fatura tarihi 10.01.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5d88c2e1-efd5-4ffa-b102-2a8802311638"
+   },
+   "days": -37,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-01-12",
+   "direction": "in",
+   "amount": 30000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000009",
+   "party": "Poyraz İki Fatura",
+   "phone": "",
+   "detail": "Fatura tarihi 12.01.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-d6320149-d48c-41b4-b481-6e06100714f6"
+   },
+   "days": -35,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 20000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Pelin Kısmi Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a6c57081-3d0a-49ed-8547-01e296f524bf"
+   },
+   "seq": 1,
+   "fullAmount": 20000,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-1938e1c5-9cde-4b79-a8e2-c8202763e84a",
+   "accountName": "Pelin Kısmi Kart",
+   "detail": "Kart 1",
+   "days": 13,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 5000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Pembe Kendi Borcu",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a2c43441-3647-49c0-857c-440daffd7b55"
+   },
+   "seq": 1,
+   "fullAmount": 5000,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-2f86b499-5663-40fd-9182-ea724bf76e8a",
+   "accountName": "Pembe Kendi Borcu",
+   "detail": "Kart 6",
+   "days": 13,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 20000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Pınar Tam Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-9be1244b-ecb5-40e1-8723-b07d7a81ccce"
+   },
+   "seq": 1,
+   "fullAmount": 20000,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-d8c7841f-c1d2-456c-9202-52e0b2e9f25e",
+   "accountName": "Pınar Tam Kart",
+   "detail": "Kart 2",
+   "days": 13,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 10000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Polat Ödenmiş Tam Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-49a0c255-2e76-42fc-964e-7ebaa3d578bf"
+   },
+   "seq": 1,
+   "fullAmount": 10000,
+   "partial": false,
+   "phone": "",
+   "refNo": "3",
+   "accountId": "account-d6cceac6-cfc5-43bc-be36-16c1eb488478",
+   "accountName": "Polat Ödenmiş Tam Kart",
+   "detail": "Kart 3",
+   "days": 13,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 5000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Poyraz İki Fatura",
+   "ref": {
+    "type": "plan",
+    "id": "plan-0bf8c8f0-da99-4c69-9215-80a5196e98f3"
+   },
+   "seq": 1,
+   "fullAmount": 5000,
+   "partial": false,
+   "phone": "",
+   "refNo": "7",
+   "accountId": "account-a2d7277b-f566-4890-a80e-94b53845788d",
+   "accountName": "Poyraz İki Fatura",
+   "detail": "Kart 7",
+   "days": 13,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-03-07",
+   "direction": "in",
+   "amount": 10000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Pakize Faturası Bölünen",
+   "ref": {
+    "type": "plan",
+    "id": "plan-453e785a-82de-4e39-8de6-02a6957db065"
+   },
+   "seq": 1,
+   "fullAmount": 10000,
+   "partial": false,
+   "phone": "",
+   "refNo": "9",
+   "accountId": "account-4979d99b-d204-421f-8d11-f78b4c4ae8e6",
+   "accountName": "Pakize Faturası Bölünen",
+   "detail": "Kart 9",
+   "days": 19,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-03-07",
+   "direction": "in",
+   "amount": 10000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Perihan İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-dda4a911-3ada-4c37-ac70-2c0238bdbad2"
+   },
+   "seq": 1,
+   "fullAmount": 10000,
+   "partial": false,
+   "phone": "",
+   "refNo": "8",
+   "accountId": "account-dcb6ed85-62b9-4c38-9e97-f6c4c5fc494e",
+   "accountName": "Perihan İki Kart",
+   "detail": "Kart 8",
+   "days": 19,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-04-01",
+   "direction": "in",
+   "amount": 20000,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Pelin Kısmi Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a6c57081-3d0a-49ed-8547-01e296f524bf"
+   },
+   "seq": 2,
+   "fullAmount": 20000,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-1938e1c5-9cde-4b79-a8e2-c8202763e84a",
+   "accountName": "Pelin Kısmi Kart",
+   "detail": "Kart 1",
+   "days": 44,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-04-01",
+   "direction": "in",
+   "amount": 5000,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Pembe Kendi Borcu",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a2c43441-3647-49c0-857c-440daffd7b55"
+   },
+   "seq": 2,
+   "fullAmount": 5000,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-2f86b499-5663-40fd-9182-ea724bf76e8a",
+   "accountName": "Pembe Kendi Borcu",
+   "detail": "Kart 6",
+   "days": 44,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-04-01",
+   "direction": "in",
+   "amount": 20000,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Pınar Tam Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-9be1244b-ecb5-40e1-8723-b07d7a81ccce"
+   },
+   "seq": 2,
+   "fullAmount": 20000,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-d8c7841f-c1d2-456c-9202-52e0b2e9f25e",
+   "accountName": "Pınar Tam Kart",
+   "detail": "Kart 2",
+   "days": 44,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-04-01",
+   "direction": "in",
+   "amount": 10000,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Polat Ödenmiş Tam Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-49a0c255-2e76-42fc-964e-7ebaa3d578bf"
+   },
+   "seq": 2,
+   "fullAmount": 10000,
+   "partial": false,
+   "phone": "",
+   "refNo": "3",
+   "accountId": "account-d6cceac6-cfc5-43bc-be36-16c1eb488478",
+   "accountName": "Polat Ödenmiş Tam Kart",
+   "detail": "Kart 3",
+   "days": 44,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-04-01",
+   "direction": "in",
+   "amount": 5000,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Poyraz İki Fatura",
+   "ref": {
+    "type": "plan",
+    "id": "plan-0bf8c8f0-da99-4c69-9215-80a5196e98f3"
+   },
+   "seq": 2,
+   "fullAmount": 5000,
+   "partial": false,
+   "phone": "",
+   "refNo": "7",
+   "accountId": "account-a2d7277b-f566-4890-a80e-94b53845788d",
+   "accountName": "Poyraz İki Fatura",
+   "detail": "Kart 7",
+   "days": 44,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-04-07",
+   "direction": "in",
+   "amount": 10000,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Pakize Faturası Bölünen",
+   "ref": {
+    "type": "plan",
+    "id": "plan-453e785a-82de-4e39-8de6-02a6957db065"
+   },
+   "seq": 2,
+   "fullAmount": 10000,
+   "partial": false,
+   "phone": "",
+   "refNo": "9",
+   "accountId": "account-4979d99b-d204-421f-8d11-f78b4c4ae8e6",
+   "accountName": "Pakize Faturası Bölünen",
+   "detail": "Kart 9",
+   "days": 50,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-04-07",
+   "direction": "in",
+   "amount": 10000,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Perihan İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-dda4a911-3ada-4c37-ac70-2c0238bdbad2"
+   },
+   "seq": 2,
+   "fullAmount": 10000,
+   "partial": false,
+   "phone": "",
+   "refNo": "8",
+   "accountId": "account-dcb6ed85-62b9-4c38-9e97-f6c4c5fc494e",
+   "accountName": "Perihan İki Kart",
+   "detail": "Kart 8",
+   "days": 50,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 20000,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Pelin Kısmi Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a6c57081-3d0a-49ed-8547-01e296f524bf"
+   },
+   "seq": 3,
+   "fullAmount": 20000,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-1938e1c5-9cde-4b79-a8e2-c8202763e84a",
+   "accountName": "Pelin Kısmi Kart",
+   "detail": "Kart 1",
+   "days": 74,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 5000,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Pembe Kendi Borcu",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a2c43441-3647-49c0-857c-440daffd7b55"
+   },
+   "seq": 3,
+   "fullAmount": 5000,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-2f86b499-5663-40fd-9182-ea724bf76e8a",
+   "accountName": "Pembe Kendi Borcu",
+   "detail": "Kart 6",
+   "days": 74,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 10000,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Polat Ödenmiş Tam Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-49a0c255-2e76-42fc-964e-7ebaa3d578bf"
+   },
+   "seq": 3,
+   "fullAmount": 10000,
+   "partial": false,
+   "phone": "",
+   "refNo": "3",
+   "accountId": "account-d6cceac6-cfc5-43bc-be36-16c1eb488478",
+   "accountName": "Polat Ödenmiş Tam Kart",
+   "detail": "Kart 3",
+   "days": 74,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 5000,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Poyraz İki Fatura",
+   "ref": {
+    "type": "plan",
+    "id": "plan-0bf8c8f0-da99-4c69-9215-80a5196e98f3"
+   },
+   "seq": 3,
+   "fullAmount": 5000,
+   "partial": false,
+   "phone": "",
+   "refNo": "7",
+   "accountId": "account-a2d7277b-f566-4890-a80e-94b53845788d",
+   "accountName": "Poyraz İki Fatura",
+   "detail": "Kart 7",
+   "days": 74,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-07",
+   "direction": "in",
+   "amount": 10000,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Pakize Faturası Bölünen",
+   "ref": {
+    "type": "plan",
+    "id": "plan-453e785a-82de-4e39-8de6-02a6957db065"
+   },
+   "seq": 3,
+   "fullAmount": 10000,
+   "partial": false,
+   "phone": "",
+   "refNo": "9",
+   "accountId": "account-4979d99b-d204-421f-8d11-f78b4c4ae8e6",
+   "accountName": "Pakize Faturası Bölünen",
+   "detail": "Kart 9",
+   "days": 80,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 5000,
+   "source": "plan",
+   "label": "4. taksit",
+   "party": "Poyraz İki Fatura",
+   "ref": {
+    "type": "plan",
+    "id": "plan-0bf8c8f0-da99-4c69-9215-80a5196e98f3"
+   },
+   "seq": 4,
+   "fullAmount": 5000,
+   "partial": false,
+   "phone": "",
+   "refNo": "7",
+   "accountId": "account-a2d7277b-f566-4890-a80e-94b53845788d",
+   "accountName": "Poyraz İki Fatura",
+   "detail": "Kart 7",
+   "days": 105,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 5000,
+   "source": "plan",
+   "label": "5. taksit",
+   "party": "Poyraz İki Fatura",
+   "ref": {
+    "type": "plan",
+    "id": "plan-0bf8c8f0-da99-4c69-9215-80a5196e98f3"
+   },
+   "seq": 5,
+   "fullAmount": 5000,
+   "partial": false,
+   "phone": "",
+   "refNo": "7",
+   "accountId": "account-a2d7277b-f566-4890-a80e-94b53845788d",
+   "accountName": "Poyraz İki Fatura",
+   "detail": "Kart 7",
+   "days": 135,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 20000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Pelin Kısmi Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a6c57081-3d0a-49ed-8547-01e296f524bf"
+   },
+   "seq": 1,
+   "fullAmount": 20000,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-1938e1c5-9cde-4b79-a8e2-c8202763e84a",
+   "accountName": "Pelin Kısmi Kart",
+   "balance": 160000
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 20000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Pınar Tam Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-9be1244b-ecb5-40e1-8723-b07d7a81ccce"
+   },
+   "seq": 1,
+   "fullAmount": 20000,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-d8c7841f-c1d2-456c-9202-52e0b2e9f25e",
+   "accountName": "Pınar Tam Kart",
+   "balance": 180000
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 10000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Polat Ödenmiş Tam Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-49a0c255-2e76-42fc-964e-7ebaa3d578bf"
+   },
+   "seq": 1,
+   "fullAmount": 10000,
+   "partial": false,
+   "phone": "",
+   "refNo": "3",
+   "accountId": "account-d6cceac6-cfc5-43bc-be36-16c1eb488478",
+   "accountName": "Polat Ödenmiş Tam Kart",
+   "balance": 190000
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 5000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Pembe Kendi Borcu",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a2c43441-3647-49c0-857c-440daffd7b55"
+   },
+   "seq": 1,
+   "fullAmount": 5000,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-2f86b499-5663-40fd-9182-ea724bf76e8a",
+   "accountName": "Pembe Kendi Borcu",
+   "balance": 195000
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 5000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Poyraz İki Fatura",
+   "ref": {
+    "type": "plan",
+    "id": "plan-0bf8c8f0-da99-4c69-9215-80a5196e98f3"
+   },
+   "seq": 1,
+   "fullAmount": 5000,
+   "partial": false,
+   "phone": "",
+   "refNo": "7",
+   "accountId": "account-a2d7277b-f566-4890-a80e-94b53845788d",
+   "accountName": "Poyraz İki Fatura",
+   "balance": 200000
+  },
+  {
+   "date": "2026-03-07",
+   "direction": "in",
+   "amount": 10000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Perihan İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-dda4a911-3ada-4c37-ac70-2c0238bdbad2"
+   },
+   "seq": 1,
+   "fullAmount": 10000,
+   "partial": false,
+   "phone": "",
+   "refNo": "8",
+   "accountId": "account-dcb6ed85-62b9-4c38-9e97-f6c4c5fc494e",
+   "accountName": "Perihan İki Kart",
+   "balance": 210000
+  },
+  {
+   "date": "2026-03-07",
+   "direction": "in",
+   "amount": 10000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Pakize Faturası Bölünen",
+   "ref": {
+    "type": "plan",
+    "id": "plan-453e785a-82de-4e39-8de6-02a6957db065"
+   },
+   "seq": 1,
+   "fullAmount": 10000,
+   "partial": false,
+   "phone": "",
+   "refNo": "9",
+   "accountId": "account-4979d99b-d204-421f-8d11-f78b4c4ae8e6",
+   "accountName": "Pakize Faturası Bölünen",
+   "balance": 220000
+  },
+  {
+   "date": "2026-01-10",
+   "direction": "out",
+   "amount": 3000,
+   "source": "invoice",
+   "label": "Alış faturası KH-A1 (kalan)",
+   "party": "Pars Tedarik",
+   "phone": "",
+   "detail": "Fatura tarihi 10.01.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5d88c2e1-efd5-4ffa-b102-2a8802311638"
+   }
+  },
+  {
+   "date": "2026-01-10",
+   "direction": "in",
+   "amount": 20000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "Pelin Kısmi Kart",
+   "phone": "",
+   "detail": "Fatura tarihi 10.01.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-471466ef-30ea-4895-ac14-80b4816baae4"
+   }
+  },
+  {
+   "date": "2026-01-10",
+   "direction": "in",
+   "amount": 6000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005 (kalan)",
+   "party": "Peker Kartsız",
+   "phone": "",
+   "detail": "Fatura tarihi 10.01.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-f6cda19a-8206-4322-94ab-5e9f2d21ca02"
+   }
+  },
+  {
+   "date": "2026-01-10",
+   "direction": "in",
+   "amount": 10000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000007",
+   "party": "Pembe Kendi Borcu",
+   "phone": "",
+   "detail": "Fatura tarihi 10.01.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-b0dd7b8e-34a7-4ae1-a94f-c912bad0d698"
+   }
+  },
+  {
+   "date": "2026-01-10",
+   "direction": "in",
+   "amount": 5000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000008 (kalan)",
+   "party": "Poyraz İki Fatura",
+   "phone": "",
+   "detail": "Fatura tarihi 10.01.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-9058f980-a3c9-4db3-aa0a-b9bd20790bf4"
+   }
+  },
+  {
+   "date": "2026-01-12",
+   "direction": "in",
+   "amount": 30000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000009",
+   "party": "Poyraz İki Fatura",
+   "phone": "",
+   "detail": "Fatura tarihi 12.01.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-d6320149-d48c-41b4-b481-6e06100714f6"
+   }
+  }
+ ]
+}

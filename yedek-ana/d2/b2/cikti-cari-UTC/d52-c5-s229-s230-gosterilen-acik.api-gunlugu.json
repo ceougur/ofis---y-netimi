@@ -1,0 +1,857 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Pelin Kısmi Kart",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-01-02"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Pınar Tam Kart",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-01-02"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Polat Ödenmiş Tam Kart",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-01-02"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Perihan İki Kart",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-01-02"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Peker Kartsız",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-01-02"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Pakize Faturası Bölünen",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-01-02"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Pars Tedarik",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-01-02"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Pembe Kendi Borcu",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-01-02"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Poyraz İki Fatura",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-01-02"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-aaeb4905-dcf7-41bc-87c7-9317a80825bc",
+     "qty": 1,
+     "unitPrice": "50000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-1938e1c5-9cde-4b79-a8e2-c8202763e84a",
+   "issueDate": "2026-01-10",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-aaeb4905-dcf7-41bc-87c7-9317a80825bc",
+     "qty": 1,
+     "unitPrice": "40000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-d8c7841f-c1d2-456c-9202-52e0b2e9f25e",
+   "issueDate": "2026-01-10",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-aaeb4905-dcf7-41bc-87c7-9317a80825bc",
+     "qty": 1,
+     "unitPrice": "50000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-d6cceac6-cfc5-43bc-be36-16c1eb488478",
+   "issueDate": "2026-01-10",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-aaeb4905-dcf7-41bc-87c7-9317a80825bc",
+     "qty": 1,
+     "unitPrice": "30000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-dcb6ed85-62b9-4c38-9e97-f6c4c5fc494e",
+   "issueDate": "2026-01-10",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-aaeb4905-dcf7-41bc-87c7-9317a80825bc",
+     "qty": 1,
+     "unitPrice": "10000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-4731bd4e-868c-4146-8b2a-6f873d942ceb",
+   "issueDate": "2026-01-10",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-aaeb4905-dcf7-41bc-87c7-9317a80825bc",
+     "qty": 1,
+     "unitPrice": "50000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-4979d99b-d204-421f-8d11-f78b4c4ae8e6",
+   "issueDate": "2026-01-10",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "purchase",
+   "scenario": "expense_purchase",
+   "lines": [
+    {
+     "name": "Kâhin Gideri",
+     "qty": 1,
+     "unitPrice": "5000,00",
+     "vatRate": 0,
+     "expenseCode": "general"
+    }
+   ],
+   "number": "KH-A1",
+   "accountId": "account-8ec2a6d5-ea13-4a9e-92f0-e24a83de9d68",
+   "issueDate": "2026-01-10",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-aaeb4905-dcf7-41bc-87c7-9317a80825bc",
+     "qty": 1,
+     "unitPrice": "10000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-2f86b499-5663-40fd-9182-ea724bf76e8a",
+   "issueDate": "2026-01-10",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-aaeb4905-dcf7-41bc-87c7-9317a80825bc",
+     "qty": 1,
+     "unitPrice": "20000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-a2d7277b-f566-4890-a80e-94b53845788d",
+   "issueDate": "2026-01-10",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-aaeb4905-dcf7-41bc-87c7-9317a80825bc",
+     "qty": 1,
+     "unitPrice": "30000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-a2d7277b-f566-4890-a80e-94b53845788d",
+   "issueDate": "2026-01-12",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-a2d7277b-f566-4890-a80e-94b53845788d/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "10000,00",
+   "date": "2026-01-05",
+   "note": "bp9"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-a2d7277b-f566-4890-a80e-94b53845788d",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-1938e1c5-9cde-4b79-a8e2-c8202763e84a/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "30000,00",
+   "date": "2026-01-15",
+   "note": "bp1"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-1938e1c5-9cde-4b79-a8e2-c8202763e84a",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-2f86b499-5663-40fd-9182-ea724bf76e8a/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "15000,00",
+   "date": "2026-01-15",
+   "note": "bp8"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-2f86b499-5663-40fd-9182-ea724bf76e8a",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-d6cceac6-cfc5-43bc-be36-16c1eb488478/entries",
+  "body": {
+   "kind": "in",
+   "amount": "20000,00",
+   "date": "2026-01-15",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "tp3",
+   "invoiceId": "invoice-c6098a68-1f4a-4ff4-b36e-1471dc3c768a"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-d6cceac6-cfc5-43bc-be36-16c1eb488478",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-4731bd4e-868c-4146-8b2a-6f873d942ceb/entries",
+  "body": {
+   "kind": "in",
+   "amount": "4000,00",
+   "date": "2026-01-15",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "tp5",
+   "invoiceId": "invoice-f6cda19a-8206-4322-94ab-5e9f2d21ca02"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-4731bd4e-868c-4146-8b2a-6f873d942ceb",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-8ec2a6d5-ea13-4a9e-92f0-e24a83de9d68/entries",
+  "body": {
+   "kind": "out",
+   "amount": "2000,00",
+   "date": "2026-01-15",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "op7",
+   "invoiceId": "invoice-5d88c2e1-efd5-4ffa-b102-2a8802311638"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-8ec2a6d5-ea13-4a9e-92f0-e24a83de9d68",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Pelin Kısmi Kart",
+   "registeredOn": "2026-02-01",
+   "total": "60000,00",
+   "accountId": "account-1938e1c5-9cde-4b79-a8e2-c8202763e84a",
+   "mode": "auto",
+   "count": "3",
+   "firstDue": "2026-03-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Pınar Tam Kart",
+   "registeredOn": "2026-02-01",
+   "total": "40000,00",
+   "accountId": "account-d8c7841f-c1d2-456c-9202-52e0b2e9f25e",
+   "mode": "auto",
+   "count": "2",
+   "firstDue": "2026-03-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Polat Ödenmiş Tam Kart",
+   "registeredOn": "2026-02-01",
+   "total": "30000,00",
+   "accountId": "account-d6cceac6-cfc5-43bc-be36-16c1eb488478",
+   "mode": "auto",
+   "count": "3",
+   "firstDue": "2026-03-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Perihan İki Kart",
+   "registeredOn": "2026-02-01",
+   "total": "30000,00",
+   "accountId": "account-dcb6ed85-62b9-4c38-9e97-f6c4c5fc494e",
+   "mode": "auto",
+   "count": "3",
+   "firstDue": "2026-03-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Pakize Faturası Bölünen",
+   "registeredOn": "2026-02-01",
+   "total": "20000,00",
+   "accountId": "account-4979d99b-d204-421f-8d11-f78b4c4ae8e6",
+   "mode": "auto",
+   "count": "2",
+   "firstDue": "2026-03-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Pembe Kendi Borcu",
+   "registeredOn": "2026-02-01",
+   "total": "15000,00",
+   "accountId": "account-2f86b499-5663-40fd-9182-ea724bf76e8a",
+   "mode": "auto",
+   "count": "3",
+   "firstDue": "2026-03-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Poyraz İki Fatura",
+   "registeredOn": "2026-02-01",
+   "total": "25000,00",
+   "accountId": "account-a2d7277b-f566-4890-a80e-94b53845788d",
+   "mode": "auto",
+   "count": "5",
+   "firstDue": "2026-03-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-ee704a38-9998-41ab-accc-b8b76210ecd6/entries",
+  "body": {
+   "kind": "in",
+   "amount": "30000,00",
+   "date": "2026-02-05",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-75151577-6d73-4139-bd5d-f707e7b459ef/entries",
+  "body": {
+   "kind": "in",
+   "amount": "20000,00",
+   "date": "2026-02-05",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-aaeb4905-dcf7-41bc-87c7-9317a80825bc",
+     "qty": 1,
+     "unitPrice": "20000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-dcb6ed85-62b9-4c38-9e97-f6c4c5fc494e",
+   "issueDate": "2026-02-06",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Perihan İki Kart",
+   "registeredOn": "2026-02-07",
+   "total": "20000,00",
+   "accountId": "account-dcb6ed85-62b9-4c38-9e97-f6c4c5fc494e",
+   "mode": "auto",
+   "count": "2",
+   "firstDue": "2026-03-07",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Pakize Faturası Bölünen",
+   "registeredOn": "2026-02-07",
+   "total": "30000,00",
+   "accountId": "account-4979d99b-d204-421f-8d11-f78b4c4ae8e6",
+   "mode": "auto",
+   "count": "3",
+   "firstDue": "2026-03-07",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-1938e1c5-9cde-4b79-a8e2-c8202763e84a",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-d8c7841f-c1d2-456c-9202-52e0b2e9f25e",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-d6cceac6-cfc5-43bc-be36-16c1eb488478",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-dcb6ed85-62b9-4c38-9e97-f6c4c5fc494e",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-4731bd4e-868c-4146-8b2a-6f873d942ceb",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-4979d99b-d204-421f-8d11-f78b4c4ae8e6",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-8ec2a6d5-ea13-4a9e-92f0-e24a83de9d68",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-2f86b499-5663-40fd-9182-ea724bf76e8a",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-a2d7277b-f566-4890-a80e-94b53845788d",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-471466ef-30ea-4895-ac14-80b4816baae4",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-b645db1d-550d-40c8-ad5a-b970ed5b454e",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-c6098a68-1f4a-4ff4-b36e-1471dc3c768a",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-e51f4cb2-b243-474e-aab6-8260c4ca3449",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-f6cda19a-8206-4322-94ab-5e9f2d21ca02",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-50f53774-c861-4491-8fcb-fbdd3550e8b7",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-5d88c2e1-efd5-4ffa-b102-2a8802311638",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-b0dd7b8e-34a7-4ae1-a94f-c912bad0d698",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-9058f980-a3c9-4db3-aa0a-b9bd20790bf4",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-d6320149-d48c-41b4-b481-6e06100714f6",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-019627f5-181a-416a-880d-5ca3e50242f1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-a6c57081-3d0a-49ed-8547-01e296f524bf",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-9be1244b-ecb5-40e1-8723-b07d7a81ccce",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-49a0c255-2e76-42fc-964e-7ebaa3d578bf",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-ee704a38-9998-41ab-accc-b8b76210ecd6",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-75151577-6d73-4139-bd5d-f707e7b459ef",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-a2c43441-3647-49c0-857c-440daffd7b55",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-0bf8c8f0-da99-4c69-9215-80a5196e98f3",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-dda4a911-3ada-4c37-ac70-2c0238bdbad2",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-453e785a-82de-4e39-8de6-02a6957db065",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-02-16",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-02-16&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-02-16&to=2026-03-18&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-02-16&to=2026-03-18&overdue=1&table=1",
+  "status": 200
+ }
+]

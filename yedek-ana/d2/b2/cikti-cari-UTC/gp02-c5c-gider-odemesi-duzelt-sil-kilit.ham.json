@@ -1,0 +1,438 @@
+{
+ "k1:cari:P2:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:S:deleteBlock": "",
+ "k1:cari:I:deleteBlock": "",
+ "k1:cari:D:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:C1:deleteBlock": "",
+ "k1:cari:C2:deleteBlock": "",
+ "k1:cari:K:deleteBlock": "",
+ "k1:cari:S2:deleteBlock": "",
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:takvim": [
+  {
+   "id": "account|aentry-9a12574e-f8c1-41b0-a93f-f784f986e010",
+   "source": "account",
+   "accountId": "account-de351f9d-9b20-47cf-be68-69fd11e01df4",
+   "entryId": "aentry-9a12574e-f8c1-41b0-a93f-f784f986e010",
+   "direction": "out",
+   "person": "Pelin Düzeltme",
+   "label": "Ödenecek Borç",
+   "dueDate": "2026-10-01",
+   "dueText": "01.10.2026",
+   "amount": 3000,
+   "days": -62,
+   "state": "overdue",
+   "note": "p2a",
+   "entryDate": "2026-10-01",
+   "entryAmount": 3000,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-aa1efec1-b6a2-4c71-830e-f468aa3713f7",
+   "source": "account",
+   "accountId": "account-484ae256-3d33-4378-84b6-4a71738a6929",
+   "entryId": "aentry-aa1efec1-b6a2-4c71-830e-f468aa3713f7",
+   "direction": "out",
+   "person": "Deniz Tarih Taşı",
+   "label": "Ödenecek Borç",
+   "dueDate": "2026-10-01",
+   "dueText": "01.10.2026",
+   "amount": 3000,
+   "days": -62,
+   "state": "overdue",
+   "note": "da",
+   "entryDate": "2026-10-01",
+   "entryAmount": 3000,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "4",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "account|aentry-9a12574e-f8c1-41b0-a93f-f784f986e010",
+    "source": "account",
+    "accountId": "account-de351f9d-9b20-47cf-be68-69fd11e01df4",
+    "entryId": "aentry-9a12574e-f8c1-41b0-a93f-f784f986e010",
+    "direction": "out",
+    "person": "Pelin Düzeltme",
+    "label": "Ödenecek Borç",
+    "dueDate": "2026-10-01",
+    "dueText": "01.10.2026",
+    "amount": 3000,
+    "days": -62,
+    "state": "overdue",
+    "note": "p2a",
+    "entryDate": "2026-10-01",
+    "entryAmount": 3000,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-aa1efec1-b6a2-4c71-830e-f468aa3713f7",
+    "source": "account",
+    "accountId": "account-484ae256-3d33-4378-84b6-4a71738a6929",
+    "entryId": "aentry-aa1efec1-b6a2-4c71-830e-f468aa3713f7",
+    "direction": "out",
+    "person": "Deniz Tarih Taşı",
+    "label": "Ödenecek Borç",
+    "dueDate": "2026-10-01",
+    "dueText": "01.10.2026",
+    "amount": 3000,
+    "days": -62,
+    "state": "overdue",
+    "note": "da",
+    "entryDate": "2026-10-01",
+    "entryAmount": 3000,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "4",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-10-01",
+   "direction": "out",
+   "amount": 3000,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Deniz Tarih Taşı",
+   "phone": "",
+   "detail": "da · Kayıt 01.10.2026 · 3.000,00 TL",
+   "id": "account|aentry-aa1efec1-b6a2-4c71-830e-f468aa3713f7",
+   "entryId": "aentry-aa1efec1-b6a2-4c71-830e-f468aa3713f7",
+   "ref": {
+    "type": "account",
+    "id": "account-484ae256-3d33-4378-84b6-4a71738a6929",
+    "entryId": "aentry-aa1efec1-b6a2-4c71-830e-f468aa3713f7"
+   },
+   "days": -62,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-10-01",
+   "direction": "out",
+   "amount": 3000,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Pelin Düzeltme",
+   "phone": "",
+   "detail": "p2a · Kayıt 01.10.2026 · 3.000,00 TL",
+   "id": "account|aentry-9a12574e-f8c1-41b0-a93f-f784f986e010",
+   "entryId": "aentry-9a12574e-f8c1-41b0-a93f-f784f986e010",
+   "ref": {
+    "type": "account",
+    "id": "account-de351f9d-9b20-47cf-be68-69fd11e01df4",
+    "entryId": "aentry-9a12574e-f8c1-41b0-a93f-f784f986e010"
+   },
+   "days": -62,
+   "state": "overdue"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-10-01",
+   "direction": "out",
+   "amount": 3000,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Pelin Düzeltme",
+   "phone": "",
+   "detail": "p2a · Kayıt 01.10.2026 · 3.000,00 TL",
+   "id": "account|aentry-9a12574e-f8c1-41b0-a93f-f784f986e010",
+   "entryId": "aentry-9a12574e-f8c1-41b0-a93f-f784f986e010",
+   "ref": {
+    "type": "account",
+    "id": "account-de351f9d-9b20-47cf-be68-69fd11e01df4",
+    "entryId": "aentry-9a12574e-f8c1-41b0-a93f-f784f986e010"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -62
+   }
+  },
+  {
+   "date": "2026-10-01",
+   "direction": "out",
+   "amount": 3000,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Deniz Tarih Taşı",
+   "phone": "",
+   "detail": "da · Kayıt 01.10.2026 · 3.000,00 TL",
+   "id": "account|aentry-aa1efec1-b6a2-4c71-830e-f468aa3713f7",
+   "entryId": "aentry-aa1efec1-b6a2-4c71-830e-f468aa3713f7",
+   "ref": {
+    "type": "account",
+    "id": "account-484ae256-3d33-4378-84b6-4a71738a6929",
+    "entryId": "aentry-aa1efec1-b6a2-4c71-830e-f468aa3713f7"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -62
+   }
+  }
+ ],
+ "k2:cari:P2:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:S:deleteBlock": "",
+ "k2:cari:I:deleteBlock": "",
+ "k2:cari:D:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:C1:deleteBlock": "",
+ "k2:cari:C2:deleteBlock": "",
+ "k2:cari:K:deleteBlock": "",
+ "k2:cari:S2:deleteBlock": "",
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k2:takvim": [
+  {
+   "id": "account|aentry-aa1efec1-b6a2-4c71-830e-f468aa3713f7",
+   "source": "account",
+   "accountId": "account-484ae256-3d33-4378-84b6-4a71738a6929",
+   "entryId": "aentry-aa1efec1-b6a2-4c71-830e-f468aa3713f7",
+   "direction": "out",
+   "person": "Deniz Tarih Taşı",
+   "label": "Ödenecek Borç",
+   "dueDate": "2026-10-01",
+   "dueText": "01.10.2026",
+   "amount": 3000,
+   "days": -62,
+   "state": "overdue",
+   "note": "da",
+   "entryDate": "2026-10-01",
+   "entryAmount": 3000,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "4",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-9a12574e-f8c1-41b0-a93f-f784f986e010",
+   "source": "account",
+   "accountId": "account-de351f9d-9b20-47cf-be68-69fd11e01df4",
+   "entryId": "aentry-9a12574e-f8c1-41b0-a93f-f784f986e010",
+   "direction": "out",
+   "person": "Pelin Düzeltme",
+   "label": "Ödenecek Borç",
+   "dueDate": "2026-10-01",
+   "dueText": "01.10.2026",
+   "amount": 3000,
+   "days": -62,
+   "state": "overdue",
+   "note": "p2a",
+   "entryDate": "2026-10-01",
+   "entryAmount": 3000,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k2:takvimV3": {
+  "items": [
+   {
+    "id": "account|aentry-aa1efec1-b6a2-4c71-830e-f468aa3713f7",
+    "source": "account",
+    "accountId": "account-484ae256-3d33-4378-84b6-4a71738a6929",
+    "entryId": "aentry-aa1efec1-b6a2-4c71-830e-f468aa3713f7",
+    "direction": "out",
+    "person": "Deniz Tarih Taşı",
+    "label": "Ödenecek Borç",
+    "dueDate": "2026-10-01",
+    "dueText": "01.10.2026",
+    "amount": 3000,
+    "days": -62,
+    "state": "overdue",
+    "note": "da",
+    "entryDate": "2026-10-01",
+    "entryAmount": 3000,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "4",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-9a12574e-f8c1-41b0-a93f-f784f986e010",
+    "source": "account",
+    "accountId": "account-de351f9d-9b20-47cf-be68-69fd11e01df4",
+    "entryId": "aentry-9a12574e-f8c1-41b0-a93f-f784f986e010",
+    "direction": "out",
+    "person": "Pelin Düzeltme",
+    "label": "Ödenecek Borç",
+    "dueDate": "2026-10-01",
+    "dueText": "01.10.2026",
+    "amount": 3000,
+    "days": -62,
+    "state": "overdue",
+    "note": "p2a",
+    "entryDate": "2026-10-01",
+    "entryAmount": 3000,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [
+  {
+   "date": "2026-10-01",
+   "direction": "out",
+   "amount": 3000,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Deniz Tarih Taşı",
+   "phone": "",
+   "detail": "da · Kayıt 01.10.2026 · 3.000,00 TL",
+   "id": "account|aentry-aa1efec1-b6a2-4c71-830e-f468aa3713f7",
+   "entryId": "aentry-aa1efec1-b6a2-4c71-830e-f468aa3713f7",
+   "ref": {
+    "type": "account",
+    "id": "account-484ae256-3d33-4378-84b6-4a71738a6929",
+    "entryId": "aentry-aa1efec1-b6a2-4c71-830e-f468aa3713f7"
+   },
+   "days": -62,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-10-01",
+   "direction": "out",
+   "amount": 3000,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Pelin Düzeltme",
+   "phone": "",
+   "detail": "p2a · Kayıt 01.10.2026 · 3.000,00 TL",
+   "id": "account|aentry-9a12574e-f8c1-41b0-a93f-f784f986e010",
+   "entryId": "aentry-9a12574e-f8c1-41b0-a93f-f784f986e010",
+   "ref": {
+    "type": "account",
+    "id": "account-de351f9d-9b20-47cf-be68-69fd11e01df4",
+    "entryId": "aentry-9a12574e-f8c1-41b0-a93f-f784f986e010"
+   },
+   "days": -62,
+   "state": "overdue"
+  }
+ ],
+ "k2:projeksiyon": [
+  {
+   "date": "2026-10-01",
+   "direction": "out",
+   "amount": 3000,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Deniz Tarih Taşı",
+   "phone": "",
+   "detail": "da · Kayıt 01.10.2026 · 3.000,00 TL",
+   "id": "account|aentry-aa1efec1-b6a2-4c71-830e-f468aa3713f7",
+   "entryId": "aentry-aa1efec1-b6a2-4c71-830e-f468aa3713f7",
+   "ref": {
+    "type": "account",
+    "id": "account-484ae256-3d33-4378-84b6-4a71738a6929",
+    "entryId": "aentry-aa1efec1-b6a2-4c71-830e-f468aa3713f7"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -62
+   }
+  },
+  {
+   "date": "2026-10-01",
+   "direction": "out",
+   "amount": 3000,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Pelin Düzeltme",
+   "phone": "",
+   "detail": "p2a · Kayıt 01.10.2026 · 3.000,00 TL",
+   "id": "account|aentry-9a12574e-f8c1-41b0-a93f-f784f986e010",
+   "entryId": "aentry-9a12574e-f8c1-41b0-a93f-f784f986e010",
+   "ref": {
+    "type": "account",
+    "id": "account-de351f9d-9b20-47cf-be68-69fd11e01df4",
+    "entryId": "aentry-9a12574e-f8c1-41b0-a93f-f784f986e010"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -62
+   }
+  }
+ ]
+}

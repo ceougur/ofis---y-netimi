@@ -1,0 +1,679 @@
+{
+ "k1:cari:T1:deleteBlock": "Bu carinin 3 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:T6:deleteBlock": "Bu carinin 2 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:T2:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Z:deleteBlock": "Bu carinin 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:M1:deleteBlock": "Bu carinin 2 cari hareketi ve 1 stok hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:T3:deleteBlock": "Bu carinin 2 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:T4:deleteBlock": "Bu carinin 2 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:T5:deleteBlock": "Bu carinin 2 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:AF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:AF6": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:AF2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:AF3": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:AF4": {
+  "open": 50,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:AF5": {
+  "open": 100,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-65ef06c5-45a3-4797-9638-1d0cb94f29d5",
+   "kind": "purchase",
+   "kindLabel": "Alış Faturası",
+   "scenario": "expense_purchase",
+   "scenarioLabel": "Hizmet ve Gider Alışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "KH-A7",
+   "displayNo": "KH-A7",
+   "internalNumber": false,
+   "ettn": "1fd6e99b-22a0-4413-a946-ee3b6f313311",
+   "issueDate": "2026-05-10",
+   "issueTime": "09:00",
+   "accountId": "account-a03edc8e-c25f-41c3-a158-2f911e90f75f",
+   "accountName": "Tamer Anında",
+   "accountRef": "8",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 200,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 200,
+   "tryNet": 200,
+   "tryVat": 0,
+   "tryPayable": 200,
+   "dueDate": "2026-05-10",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-15T09:00:00.636Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 100,
+   "open": 100,
+   "closers": [
+    {
+     "id": "aentry-3cb4e374-b20c-4454-9ff3-f389a38836ad",
+     "date": "2026-05-05",
+     "label": "Ödeme",
+     "note": "o7",
+     "method": "cash",
+     "amount": 100,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": "Nakit"
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:takvim": [
+  {
+   "id": "invoice|invoice-ee246e5e-69cb-4437-aeff-c83e04f6b1ca",
+   "source": "invoice",
+   "invoiceId": "invoice-ee246e5e-69cb-4437-aeff-c83e04f6b1ca",
+   "direction": "out",
+   "person": "Tarık Tarihsıra",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Ödenecek Fatura KH-A6",
+   "kind": "date",
+   "dueDate": "2026-05-01",
+   "dueText": "01.05.2026",
+   "amount": 50,
+   "partial": true,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-65ef06c5-45a3-4797-9638-1d0cb94f29d5",
+   "source": "invoice",
+   "invoiceId": "invoice-65ef06c5-45a3-4797-9638-1d0cb94f29d5",
+   "direction": "out",
+   "person": "Tamer Anında",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Ödenecek Fatura KH-A7",
+   "kind": "date",
+   "dueDate": "2026-05-10",
+   "dueText": "10.05.2026",
+   "amount": 100,
+   "partial": true,
+   "days": -36,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-c6b6442d-4ab2-4b83-8fc1-5a5941d8924c",
+   "source": "account",
+   "accountId": "account-8af7e3b4-2210-4bba-8e4e-b2a820d2aee9",
+   "entryId": "aentry-c6b6442d-4ab2-4b83-8fc1-5a5941d8924c",
+   "direction": "out",
+   "person": "Tuba Vadeli",
+   "label": "Ödenecek Borç",
+   "dueDate": "2026-05-20",
+   "dueText": "20.05.2026",
+   "amount": 100,
+   "days": -26,
+   "state": "overdue",
+   "note": "al2",
+   "entryDate": "2026-05-03",
+   "entryAmount": 200,
+   "entryDueDate": "2026-05-20",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-644b2ceb-10d9-4abb-a259-dcc32030f61a",
+   "source": "account",
+   "accountId": "account-645304bf-3b13-4c2b-89f9-a0367b5b99df",
+   "entryId": "aentry-644b2ceb-10d9-4abb-a259-dcc32030f61a",
+   "direction": "out",
+   "person": "Tuba Vadeli",
+   "label": "Ödenecek Borç",
+   "dueDate": "2026-05-15",
+   "dueText": "15.05.2026",
+   "amount": 300,
+   "days": -31,
+   "state": "overdue",
+   "note": "al8",
+   "entryDate": "2026-05-01",
+   "entryAmount": 300,
+   "entryDueDate": "2026-05-15",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-84abf00e-2266-4c11-9c6c-48175dcceb69",
+   "source": "account",
+   "accountId": "account-b19e6986-674d-4c4c-832b-f67a38e1f86a",
+   "entryId": "aentry-84abf00e-2266-4c11-9c6c-48175dcceb69",
+   "direction": "out",
+   "person": "Tarık Tarihsıra",
+   "label": "Ödenecek Borç",
+   "dueDate": "2026-05-02",
+   "dueText": "02.05.2026",
+   "amount": 100,
+   "days": -44,
+   "state": "overdue",
+   "note": "al6",
+   "entryDate": "2026-05-02",
+   "entryAmount": 100,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "7",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-ee246e5e-69cb-4437-aeff-c83e04f6b1ca",
+    "source": "invoice",
+    "invoiceId": "invoice-ee246e5e-69cb-4437-aeff-c83e04f6b1ca",
+    "direction": "out",
+    "person": "Tarık Tarihsıra",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Ödenecek Fatura KH-A6",
+    "kind": "date",
+    "dueDate": "2026-05-01",
+    "dueText": "01.05.2026",
+    "amount": 50,
+    "partial": true,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-65ef06c5-45a3-4797-9638-1d0cb94f29d5",
+    "source": "invoice",
+    "invoiceId": "invoice-65ef06c5-45a3-4797-9638-1d0cb94f29d5",
+    "direction": "out",
+    "person": "Tamer Anında",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Ödenecek Fatura KH-A7",
+    "kind": "date",
+    "dueDate": "2026-05-10",
+    "dueText": "10.05.2026",
+    "amount": 100,
+    "partial": true,
+    "days": -36,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-c6b6442d-4ab2-4b83-8fc1-5a5941d8924c",
+    "source": "account",
+    "accountId": "account-8af7e3b4-2210-4bba-8e4e-b2a820d2aee9",
+    "entryId": "aentry-c6b6442d-4ab2-4b83-8fc1-5a5941d8924c",
+    "direction": "out",
+    "person": "Tuba Vadeli",
+    "label": "Ödenecek Borç",
+    "dueDate": "2026-05-20",
+    "dueText": "20.05.2026",
+    "amount": 100,
+    "days": -26,
+    "state": "overdue",
+    "note": "al2",
+    "entryDate": "2026-05-03",
+    "entryAmount": 200,
+    "entryDueDate": "2026-05-20",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-644b2ceb-10d9-4abb-a259-dcc32030f61a",
+    "source": "account",
+    "accountId": "account-645304bf-3b13-4c2b-89f9-a0367b5b99df",
+    "entryId": "aentry-644b2ceb-10d9-4abb-a259-dcc32030f61a",
+    "direction": "out",
+    "person": "Tuba Vadeli",
+    "label": "Ödenecek Borç",
+    "dueDate": "2026-05-15",
+    "dueText": "15.05.2026",
+    "amount": 300,
+    "days": -31,
+    "state": "overdue",
+    "note": "al8",
+    "entryDate": "2026-05-01",
+    "entryAmount": 300,
+    "entryDueDate": "2026-05-15",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-84abf00e-2266-4c11-9c6c-48175dcceb69",
+    "source": "account",
+    "accountId": "account-b19e6986-674d-4c4c-832b-f67a38e1f86a",
+    "entryId": "aentry-84abf00e-2266-4c11-9c6c-48175dcceb69",
+    "direction": "out",
+    "person": "Tarık Tarihsıra",
+    "label": "Ödenecek Borç",
+    "dueDate": "2026-05-02",
+    "dueText": "02.05.2026",
+    "amount": 100,
+    "days": -44,
+    "state": "overdue",
+    "note": "al6",
+    "entryDate": "2026-05-02",
+    "entryAmount": 100,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "7",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-05-01",
+   "direction": "out",
+   "amount": 50,
+   "source": "invoice",
+   "label": "Alış faturası KH-A6 (kalan)",
+   "party": "Tarık Tarihsıra",
+   "phone": "",
+   "detail": "Fatura tarihi 01.05.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-ee246e5e-69cb-4437-aeff-c83e04f6b1ca"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-05-02",
+   "direction": "out",
+   "amount": 100,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tarık Tarihsıra",
+   "phone": "",
+   "detail": "al6 · Kayıt 02.05.2026 · 100,00 TL",
+   "id": "account|aentry-84abf00e-2266-4c11-9c6c-48175dcceb69",
+   "entryId": "aentry-84abf00e-2266-4c11-9c6c-48175dcceb69",
+   "ref": {
+    "type": "account",
+    "id": "account-b19e6986-674d-4c4c-832b-f67a38e1f86a",
+    "entryId": "aentry-84abf00e-2266-4c11-9c6c-48175dcceb69"
+   },
+   "days": -44,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-05-10",
+   "direction": "out",
+   "amount": 100,
+   "source": "invoice",
+   "label": "Alış faturası KH-A7 (kalan)",
+   "party": "Tamer Anında",
+   "phone": "",
+   "detail": "Fatura tarihi 10.05.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-65ef06c5-45a3-4797-9638-1d0cb94f29d5"
+   },
+   "days": -36,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-05-15",
+   "direction": "out",
+   "amount": 300,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuba Vadeli",
+   "phone": "",
+   "detail": "al8 · Kayıt 01.05.2026 · 300,00 TL",
+   "id": "account|aentry-644b2ceb-10d9-4abb-a259-dcc32030f61a",
+   "entryId": "aentry-644b2ceb-10d9-4abb-a259-dcc32030f61a",
+   "ref": {
+    "type": "account",
+    "id": "account-645304bf-3b13-4c2b-89f9-a0367b5b99df",
+    "entryId": "aentry-644b2ceb-10d9-4abb-a259-dcc32030f61a"
+   },
+   "days": -31,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-05-20",
+   "direction": "out",
+   "amount": 100,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuba Vadeli",
+   "phone": "",
+   "detail": "al2 · Kayıt 03.05.2026 · 200,00 TL · kalan",
+   "id": "account|aentry-c6b6442d-4ab2-4b83-8fc1-5a5941d8924c",
+   "entryId": "aentry-c6b6442d-4ab2-4b83-8fc1-5a5941d8924c",
+   "ref": {
+    "type": "account",
+    "id": "account-8af7e3b4-2210-4bba-8e4e-b2a820d2aee9",
+    "entryId": "aentry-c6b6442d-4ab2-4b83-8fc1-5a5941d8924c"
+   },
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-30",
+   "direction": "out",
+   "amount": 200,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Mert İade",
+   "phone": "",
+   "detail": "al5 · Kayıt 05.05.2026 · 200,00 TL",
+   "id": "account|aentry-7049ceb6-2495-4296-a965-b71452467130",
+   "entryId": "aentry-7049ceb6-2495-4296-a965-b71452467130",
+   "ref": {
+    "type": "account",
+    "id": "account-9913d008-d0a9-4080-af71-b7ec84022e74",
+    "entryId": "aentry-7049ceb6-2495-4296-a965-b71452467130"
+   },
+   "days": 15,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-30",
+   "direction": "out",
+   "amount": 300,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Taner Ciro",
+   "phone": "",
+   "detail": "al4 · Kayıt 02.05.2026 · 300,00 TL",
+   "id": "account|aentry-46f94962-7415-4845-8ec2-97383e2c58f5",
+   "entryId": "aentry-46f94962-7415-4845-8ec2-97383e2c58f5",
+   "ref": {
+    "type": "account",
+    "id": "account-564ad10d-3bdd-4a7c-b797-af15a613b636",
+    "entryId": "aentry-46f94962-7415-4845-8ec2-97383e2c58f5"
+   },
+   "days": 15,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-30",
+   "direction": "out",
+   "amount": 300,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuba Vadeli",
+   "phone": "",
+   "detail": "al1 · Kayıt 01.05.2026 · 300,00 TL",
+   "id": "account|aentry-f3ac6d96-ff24-4682-bc0e-b55c90a1555c",
+   "entryId": "aentry-f3ac6d96-ff24-4682-bc0e-b55c90a1555c",
+   "ref": {
+    "type": "account",
+    "id": "account-8af7e3b4-2210-4bba-8e4e-b2a820d2aee9",
+    "entryId": "aentry-f3ac6d96-ff24-4682-bc0e-b55c90a1555c"
+   },
+   "days": 15,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-31",
+   "direction": "out",
+   "amount": 400,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tülay Açılış",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.04.2026 · 400,00 TL",
+   "id": "account|aentry-ba570900-120c-445c-a1b1-6e2b49e65d82",
+   "entryId": "aentry-ba570900-120c-445c-a1b1-6e2b49e65d82",
+   "ref": {
+    "type": "account",
+    "id": "account-8a3416c4-e006-4d5a-b6d5-c359d9d9438d",
+    "entryId": "aentry-ba570900-120c-445c-a1b1-6e2b49e65d82"
+   },
+   "days": 46,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-06-30",
+   "direction": "out",
+   "amount": 300,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuba Vadeli",
+   "phone": "",
+   "detail": "al1 · Kayıt 01.05.2026 · 300,00 TL",
+   "id": "account|aentry-f3ac6d96-ff24-4682-bc0e-b55c90a1555c",
+   "entryId": "aentry-f3ac6d96-ff24-4682-bc0e-b55c90a1555c",
+   "ref": {
+    "type": "account",
+    "id": "account-8af7e3b4-2210-4bba-8e4e-b2a820d2aee9",
+    "entryId": "aentry-f3ac6d96-ff24-4682-bc0e-b55c90a1555c"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 15
+   },
+   "balance": -2800
+  },
+  {
+   "date": "2026-06-30",
+   "direction": "out",
+   "amount": 300,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Taner Ciro",
+   "phone": "",
+   "detail": "al4 · Kayıt 02.05.2026 · 300,00 TL",
+   "id": "account|aentry-46f94962-7415-4845-8ec2-97383e2c58f5",
+   "entryId": "aentry-46f94962-7415-4845-8ec2-97383e2c58f5",
+   "ref": {
+    "type": "account",
+    "id": "account-564ad10d-3bdd-4a7c-b797-af15a613b636",
+    "entryId": "aentry-46f94962-7415-4845-8ec2-97383e2c58f5"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 15
+   },
+   "balance": -3100
+  },
+  {
+   "date": "2026-06-30",
+   "direction": "out",
+   "amount": 200,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Mert İade",
+   "phone": "",
+   "detail": "al5 · Kayıt 05.05.2026 · 200,00 TL",
+   "id": "account|aentry-7049ceb6-2495-4296-a965-b71452467130",
+   "entryId": "aentry-7049ceb6-2495-4296-a965-b71452467130",
+   "ref": {
+    "type": "account",
+    "id": "account-9913d008-d0a9-4080-af71-b7ec84022e74",
+    "entryId": "aentry-7049ceb6-2495-4296-a965-b71452467130"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 15
+   },
+   "balance": -3300
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "out",
+   "amount": 50,
+   "source": "invoice",
+   "label": "Alış faturası KH-A6 (kalan)",
+   "party": "Tarık Tarihsıra",
+   "phone": "",
+   "detail": "Fatura tarihi 01.05.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-ee246e5e-69cb-4437-aeff-c83e04f6b1ca"
+   }
+  },
+  {
+   "date": "2026-05-02",
+   "direction": "out",
+   "amount": 100,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tarık Tarihsıra",
+   "phone": "",
+   "detail": "al6 · Kayıt 02.05.2026 · 100,00 TL",
+   "id": "account|aentry-84abf00e-2266-4c11-9c6c-48175dcceb69",
+   "entryId": "aentry-84abf00e-2266-4c11-9c6c-48175dcceb69",
+   "ref": {
+    "type": "account",
+    "id": "account-b19e6986-674d-4c4c-832b-f67a38e1f86a",
+    "entryId": "aentry-84abf00e-2266-4c11-9c6c-48175dcceb69"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -44
+   }
+  },
+  {
+   "date": "2026-05-10",
+   "direction": "out",
+   "amount": 100,
+   "source": "invoice",
+   "label": "Alış faturası KH-A7 (kalan)",
+   "party": "Tamer Anında",
+   "phone": "",
+   "detail": "Fatura tarihi 10.05.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-65ef06c5-45a3-4797-9638-1d0cb94f29d5"
+   }
+  },
+  {
+   "date": "2026-05-15",
+   "direction": "out",
+   "amount": 300,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuba Vadeli",
+   "phone": "",
+   "detail": "al8 · Kayıt 01.05.2026 · 300,00 TL",
+   "id": "account|aentry-644b2ceb-10d9-4abb-a259-dcc32030f61a",
+   "entryId": "aentry-644b2ceb-10d9-4abb-a259-dcc32030f61a",
+   "ref": {
+    "type": "account",
+    "id": "account-645304bf-3b13-4c2b-89f9-a0367b5b99df",
+    "entryId": "aentry-644b2ceb-10d9-4abb-a259-dcc32030f61a"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -31
+   }
+  },
+  {
+   "date": "2026-05-20",
+   "direction": "out",
+   "amount": 100,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuba Vadeli",
+   "phone": "",
+   "detail": "al2 · Kayıt 03.05.2026 · 200,00 TL · kalan",
+   "id": "account|aentry-c6b6442d-4ab2-4b83-8fc1-5a5941d8924c",
+   "entryId": "aentry-c6b6442d-4ab2-4b83-8fc1-5a5941d8924c",
+   "ref": {
+    "type": "account",
+    "id": "account-8af7e3b4-2210-4bba-8e4e-b2a820d2aee9",
+    "entryId": "aentry-c6b6442d-4ab2-4b83-8fc1-5a5941d8924c"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -26
+   }
+  }
+ ]
+}

@@ -1,0 +1,376 @@
+{
+ "k1:cari:A:deleteBlock": "Bu carinin 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:takvim": [
+  {
+   "id": "cheque|cheque-6a66aaca-f394-4f3b-a931-acfba5e939e8",
+   "source": "cheque",
+   "chequeId": "cheque-6a66aaca-f394-4f3b-a931-acfba5e939e8",
+   "direction": "in",
+   "person": "—",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-1",
+   "kind": "date",
+   "dueDate": "2026-06-01",
+   "dueText": "01.06.2026",
+   "amount": 700,
+   "partial": false,
+   "days": -14,
+   "state": "overdue"
+  },
+  {
+   "id": "cheque|cheque-397d2dfe-5444-4896-bd76-71494f676248",
+   "source": "cheque",
+   "chequeId": "cheque-397d2dfe-5444-4896-bd76-71494f676248",
+   "direction": "in",
+   "person": "—",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek senet No KH-2",
+   "kind": "date",
+   "dueDate": "2026-06-02",
+   "dueText": "02.06.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -13,
+   "state": "overdue"
+  },
+  {
+   "id": "cheque|cheque-9778a47f-ae14-42ea-a09e-aaea01295721",
+   "source": "cheque",
+   "chequeId": "cheque-9778a47f-ae14-42ea-a09e-aaea01295721",
+   "direction": "in",
+   "person": "Aras Evrak",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-3",
+   "kind": "date",
+   "dueDate": "2026-06-03",
+   "dueText": "03.06.2026",
+   "amount": 200,
+   "partial": false,
+   "days": -12,
+   "state": "overdue"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-6a66aaca-f394-4f3b-a931-acfba5e939e8",
+    "source": "cheque",
+    "chequeId": "cheque-6a66aaca-f394-4f3b-a931-acfba5e939e8",
+    "direction": "in",
+    "person": "—",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-1",
+    "kind": "date",
+    "dueDate": "2026-06-01",
+    "dueText": "01.06.2026",
+    "amount": 700,
+    "partial": false,
+    "days": -14,
+    "state": "overdue"
+   },
+   {
+    "id": "cheque|cheque-397d2dfe-5444-4896-bd76-71494f676248",
+    "source": "cheque",
+    "chequeId": "cheque-397d2dfe-5444-4896-bd76-71494f676248",
+    "direction": "in",
+    "person": "—",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek senet No KH-2",
+    "kind": "date",
+    "dueDate": "2026-06-02",
+    "dueText": "02.06.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -13,
+    "state": "overdue"
+   },
+   {
+    "id": "cheque|cheque-9778a47f-ae14-42ea-a09e-aaea01295721",
+    "source": "cheque",
+    "chequeId": "cheque-9778a47f-ae14-42ea-a09e-aaea01295721",
+    "direction": "in",
+    "person": "Aras Evrak",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-3",
+    "kind": "date",
+    "dueDate": "2026-06-03",
+    "dueText": "03.06.2026",
+    "amount": 200,
+    "partial": false,
+    "days": -12,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 700,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "—",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-6a66aaca-f394-4f3b-a931-acfba5e939e8"
+   },
+   "days": -14,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-02",
+   "direction": "in",
+   "amount": 300,
+   "source": "note",
+   "label": "Alınan senet · No KH-2 · Ziraat",
+   "party": "—",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-397d2dfe-5444-4896-bd76-71494f676248"
+   },
+   "days": -13,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-03",
+   "direction": "in",
+   "amount": 200,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-3 · Ziraat",
+   "party": "Aras Evrak",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-9778a47f-ae14-42ea-a09e-aaea01295721"
+   },
+   "days": -12,
+   "state": "overdue"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 700,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "—",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-6a66aaca-f394-4f3b-a931-acfba5e939e8"
+   }
+  },
+  {
+   "date": "2026-06-02",
+   "direction": "in",
+   "amount": 300,
+   "source": "note",
+   "label": "Alınan senet · No KH-2 · Ziraat",
+   "party": "—",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-397d2dfe-5444-4896-bd76-71494f676248"
+   }
+  },
+  {
+   "date": "2026-06-03",
+   "direction": "in",
+   "amount": 200,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-3 · Ziraat",
+   "party": "Aras Evrak",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-9778a47f-ae14-42ea-a09e-aaea01295721"
+   }
+  }
+ ],
+ "k2:cari:A:deleteBlock": "Bu carinin 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k2:takvim": [
+  {
+   "id": "cheque|cheque-397d2dfe-5444-4896-bd76-71494f676248",
+   "source": "cheque",
+   "chequeId": "cheque-397d2dfe-5444-4896-bd76-71494f676248",
+   "direction": "in",
+   "person": "—",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek senet No KH-2",
+   "kind": "date",
+   "dueDate": "2026-06-02",
+   "dueText": "02.06.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -13,
+   "state": "overdue"
+  },
+  {
+   "id": "cheque|cheque-9778a47f-ae14-42ea-a09e-aaea01295721",
+   "source": "cheque",
+   "chequeId": "cheque-9778a47f-ae14-42ea-a09e-aaea01295721",
+   "direction": "in",
+   "person": "Aras Evrak",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-3",
+   "kind": "date",
+   "dueDate": "2026-06-03",
+   "dueText": "03.06.2026",
+   "amount": 200,
+   "partial": false,
+   "days": -12,
+   "state": "overdue"
+  }
+ ],
+ "k2:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-397d2dfe-5444-4896-bd76-71494f676248",
+    "source": "cheque",
+    "chequeId": "cheque-397d2dfe-5444-4896-bd76-71494f676248",
+    "direction": "in",
+    "person": "—",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek senet No KH-2",
+    "kind": "date",
+    "dueDate": "2026-06-02",
+    "dueText": "02.06.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -13,
+    "state": "overdue"
+   },
+   {
+    "id": "cheque|cheque-9778a47f-ae14-42ea-a09e-aaea01295721",
+    "source": "cheque",
+    "chequeId": "cheque-9778a47f-ae14-42ea-a09e-aaea01295721",
+    "direction": "in",
+    "person": "Aras Evrak",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-3",
+    "kind": "date",
+    "dueDate": "2026-06-03",
+    "dueText": "03.06.2026",
+    "amount": 200,
+    "partial": false,
+    "days": -12,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [
+  {
+   "date": "2026-06-02",
+   "direction": "in",
+   "amount": 300,
+   "source": "note",
+   "label": "Alınan senet · No KH-2 · Ziraat",
+   "party": "—",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-397d2dfe-5444-4896-bd76-71494f676248"
+   },
+   "days": -13,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-03",
+   "direction": "in",
+   "amount": 200,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-3 · Ziraat",
+   "party": "Aras Evrak",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-9778a47f-ae14-42ea-a09e-aaea01295721"
+   },
+   "days": -12,
+   "state": "overdue"
+  }
+ ],
+ "k2:projeksiyon": [
+  {
+   "date": "2026-06-02",
+   "direction": "in",
+   "amount": 300,
+   "source": "note",
+   "label": "Alınan senet · No KH-2 · Ziraat",
+   "party": "—",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-397d2dfe-5444-4896-bd76-71494f676248"
+   }
+  },
+  {
+   "date": "2026-06-03",
+   "direction": "in",
+   "amount": 200,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-3 · Ziraat",
+   "party": "Aras Evrak",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-9778a47f-ae14-42ea-a09e-aaea01295721"
+   }
+  }
+ ]
+}

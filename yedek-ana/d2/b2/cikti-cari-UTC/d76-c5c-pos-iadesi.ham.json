@@ -1,0 +1,372 @@
+{
+ "pos:kurulum": {
+  "banka": 200,
+  "ayar": 200,
+  "pos": 200
+ },
+ "k0:cari:C1:deleteBlock": "Bu carinin 2 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:C3:deleteBlock": "Bu carinin 1 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:fatura:F1": {
+  "open": 617.63,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k0:fatura:F2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k0:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-700bcc41-4ad4-4b55-9ba0-786f4468cd68",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000002",
+   "displayNo": "FIS2026000000002",
+   "internalNumber": false,
+   "ettn": "6cc7266f-63e0-4510-ac16-e477416bf2bf",
+   "issueDate": "2026-10-16",
+   "issueTime": "09:00",
+   "accountId": "account-113bc8c8-ab52-4e0a-8f48-7dc856456d20",
+   "accountName": "Cüneyt POS Bağsız",
+   "accountRef": "2",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 100,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 100,
+   "tryNet": 100,
+   "tryVat": 0,
+   "tryPayable": 100,
+   "dueDate": "2026-10-16",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-11-12T09:00:00.311Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 100,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-25324fa6-659a-4c24-a99d-179defa8b199",
+     "date": "2026-11-10",
+     "label": "Tahsilat",
+     "note": "p2",
+     "method": "card",
+     "amount": 100,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": "POS / Kredi Kartı"
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k0:takvim": [
+  {
+   "id": "invoice|invoice-283232a4-7496-4eb7-b70a-a56416ba2a1e",
+   "source": "invoice",
+   "invoiceId": "invoice-283232a4-7496-4eb7-b70a-a56416ba2a1e",
+   "direction": "in",
+   "person": "Canan POS Bağlı",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-10-01",
+   "dueText": "01.10.2026",
+   "amount": 617.63,
+   "partial": true,
+   "days": -42,
+   "state": "overdue"
+  }
+ ],
+ "k0:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-283232a4-7496-4eb7-b70a-a56416ba2a1e",
+    "source": "invoice",
+    "invoiceId": "invoice-283232a4-7496-4eb7-b70a-a56416ba2a1e",
+    "direction": "in",
+    "person": "Canan POS Bağlı",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-10-01",
+    "dueText": "01.10.2026",
+    "amount": 617.63,
+    "partial": true,
+    "days": -42,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k0:vadeTakip": [
+  {
+   "date": "2026-10-01",
+   "direction": "in",
+   "amount": 617.63,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "Canan POS Bağlı",
+   "phone": "",
+   "detail": "Fatura tarihi 01.10.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-283232a4-7496-4eb7-b70a-a56416ba2a1e"
+   },
+   "days": -42,
+   "state": "overdue"
+  }
+ ],
+ "k0:projeksiyon": [
+  {
+   "date": "2026-10-01",
+   "direction": "in",
+   "amount": 617.63,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "Canan POS Bağlı",
+   "phone": "",
+   "detail": "Fatura tarihi 01.10.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-283232a4-7496-4eb7-b70a-a56416ba2a1e"
+   }
+  }
+ ],
+ "iade:i1": {
+  "tahsilat": "p1",
+  "hareket": "aentry-11fecb7f-9994-45d6-9c33-9ee8394cdb4a",
+  "satislar": 200,
+  "sale": "psale-edaa9dc1-0da1-48bc-b139-0fb65b85b307"
+ },
+ "iade:i2": {
+  "tahsilat": "p2",
+  "hareket": "aentry-25324fa6-659a-4c24-a99d-179defa8b199",
+  "satislar": 200,
+  "sale": "psale-a8be7b4d-21cc-4e56-817f-060cefaeffd5"
+ },
+ "iade:i3": {
+  "tahsilat": "p1",
+  "hareket": "aentry-11fecb7f-9994-45d6-9c33-9ee8394cdb4a",
+  "satislar": 200,
+  "sale": "psale-edaa9dc1-0da1-48bc-b139-0fb65b85b307"
+ },
+ "k1:cari:C1:deleteBlock": "Bu carinin 3 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:C3:deleteBlock": "Bu carinin 2 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:F1": {
+  "open": 627.63,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:F2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-700bcc41-4ad4-4b55-9ba0-786f4468cd68",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000002",
+   "displayNo": "FIS2026000000002",
+   "internalNumber": false,
+   "ettn": "6cc7266f-63e0-4510-ac16-e477416bf2bf",
+   "issueDate": "2026-10-16",
+   "issueTime": "09:00",
+   "accountId": "account-113bc8c8-ab52-4e0a-8f48-7dc856456d20",
+   "accountName": "Cüneyt POS Bağsız",
+   "accountRef": "2",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 100,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 100,
+   "tryNet": 100,
+   "tryVat": 0,
+   "tryPayable": 100,
+   "dueDate": "2026-10-16",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-11-12T09:00:00.311Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 100,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-25324fa6-659a-4c24-a99d-179defa8b199",
+     "date": "2026-11-10",
+     "label": "Tahsilat",
+     "note": "p2",
+     "method": "card",
+     "amount": 100,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": "POS / Kredi Kartı"
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:takvim": [
+  {
+   "id": "invoice|invoice-283232a4-7496-4eb7-b70a-a56416ba2a1e",
+   "source": "invoice",
+   "invoiceId": "invoice-283232a4-7496-4eb7-b70a-a56416ba2a1e",
+   "direction": "in",
+   "person": "Canan POS Bağlı",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-10-01",
+   "dueText": "01.10.2026",
+   "amount": 627.63,
+   "partial": true,
+   "days": -42,
+   "state": "overdue"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-283232a4-7496-4eb7-b70a-a56416ba2a1e",
+    "source": "invoice",
+    "invoiceId": "invoice-283232a4-7496-4eb7-b70a-a56416ba2a1e",
+    "direction": "in",
+    "person": "Canan POS Bağlı",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-10-01",
+    "dueText": "01.10.2026",
+    "amount": 627.63,
+    "partial": true,
+    "days": -42,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-10-01",
+   "direction": "in",
+   "amount": 627.63,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "Canan POS Bağlı",
+   "phone": "",
+   "detail": "Fatura tarihi 01.10.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-283232a4-7496-4eb7-b70a-a56416ba2a1e"
+   },
+   "days": -42,
+   "state": "overdue"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-11-13",
+   "direction": "out",
+   "amount": 10,
+   "source": "pos",
+   "label": "POS · Kâhin POS",
+   "party": "",
+   "ref": {
+    "type": "pos",
+    "id": "pos-7cd86926-ea45-4907-8ab0-3e7f4ae23756"
+   },
+   "balance": 919.85
+  },
+  {
+   "date": "2026-10-01",
+   "direction": "in",
+   "amount": 627.63,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "Canan POS Bağlı",
+   "phone": "",
+   "detail": "Fatura tarihi 01.10.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-283232a4-7496-4eb7-b70a-a56416ba2a1e"
+   }
+  }
+ ]
+}

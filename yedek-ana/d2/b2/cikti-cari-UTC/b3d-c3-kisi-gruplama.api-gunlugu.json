@@ -1,0 +1,349 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/dataset/stage",
+  "body": {
+   "kind": "excel",
+   "fileName": "b3d-c3-kisi-gruplama.xlsx",
+   "sheets": [
+    {
+     "name": "Üyeler",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "TC Kimlik No",
+       "Tutar"
+      ],
+      [
+       "2026/401",
+       "Ayşe Yıldız",
+       "",
+       "10000000146",
+       "100,00 ₺"
+      ],
+      [
+       "2026/402",
+       "Ayşe Yıldız",
+       "",
+       "12345678950",
+       "200,00 ₺"
+      ],
+      [
+       "2026/403",
+       "Ayşe Yıldız",
+       "",
+       "10000000146",
+       "300,00 ₺"
+      ],
+      [
+       "2026/404",
+       "Mehmet Kara",
+       "",
+       "11111111111",
+       "400,00 ₺"
+      ],
+      [
+       "2026/405",
+       "Zeynep Ak",
+       "",
+       "11111111111",
+       "500,00 ₺"
+      ],
+      [
+       "2026/406",
+       "Ece Su",
+       "",
+       "0000000000",
+       "600,00 ₺"
+      ],
+      [
+       "2026/407",
+       "Ufuk Ay",
+       "",
+       "0000000000",
+       "700,00 ₺"
+      ],
+      [
+       "2026/408",
+       "Gül Tan",
+       "",
+       "2222222222",
+       "800,00 ₺"
+      ],
+      [
+       "2026/409",
+       "Ali Can",
+       "",
+       "2222222222",
+       "900,00 ₺"
+      ],
+      [
+       "2026/410",
+       "Can Er",
+       "",
+       "11223344550",
+       "1.000,00 ₺"
+      ],
+      [
+       "2026/411",
+       "Can Er",
+       "",
+       "",
+       "1.100,00 ₺"
+      ]
+     ]
+    },
+    {
+     "name": "2026 Aidat",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Tutar"
+      ],
+      [
+       "2026/412",
+       "Can Er",
+       "",
+       "1.200,00 ₺"
+      ],
+      [
+       "2026/410",
+       "Can Er",
+       "",
+       "150,00 ₺"
+      ],
+      [
+       "2026/401",
+       "Ayşe Yıldız",
+       "",
+       "150,00 ₺"
+      ]
+     ]
+    },
+    {
+     "name": "Diğer",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "TCKN",
+       "Tutar"
+      ],
+      [
+       "2026/414",
+       "Hande Öz",
+       "",
+       "11223344550",
+       "1.400,00 ₺"
+      ],
+      [
+       "2026/415",
+       "Hande Öz",
+       "",
+       "11223344550",
+       "1.500,00 ₺"
+      ]
+     ]
+    },
+    {
+     "name": "Firmalar",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Vergi No",
+       "Tutar"
+      ],
+      [
+       "2026/421",
+       "Mavi Ltd",
+       "",
+       "1234567890",
+       "1.000,00 ₺"
+      ],
+      [
+       "2026/422",
+       "Mavi Ltd",
+       "",
+       "9876543217",
+       "1.100,00 ₺"
+      ],
+      [
+       "2026/423",
+       "Mavi Ltd",
+       "",
+       "",
+       "1.200,00 ₺"
+      ],
+      [
+       "2026/424",
+       "Yeşil AŞ",
+       "",
+       "1234567891",
+       "1.300,00 ₺"
+      ],
+      [
+       "2026/425",
+       "Yeşil AŞ",
+       "",
+       "",
+       "1.400,00 ₺"
+      ],
+      [
+       "2026/426",
+       "Sarı Koll",
+       "",
+       "9999999999",
+       "1.500,00 ₺"
+      ],
+      [
+       "2026/427",
+       "Mor Ltd",
+       "",
+       "9999999999",
+       "1.600,00 ₺"
+      ],
+      [
+       "2026/428",
+       "Mavi Ltd",
+       "",
+       "1234567890",
+       "1.700,00 ₺"
+      ],
+      [
+       "2026/429",
+       "Yeşil AŞ",
+       "",
+       "1111111114",
+       "1.800,00 ₺"
+      ]
+     ]
+    }
+   ]
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/dataset/commit",
+  "body": {
+   "stageId": "stage-8b0c6c38-bffc-4bed-b792-a24730971cbc",
+   "mode": "replace"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/from-table",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-17",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-17&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-17&to=2026-07-17&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-17&to=2026-07-17&overdue=1&table=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2026-01-01&to=2026-06-17",
+  "status": 200
+ }
+]

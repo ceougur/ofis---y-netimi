@@ -1,0 +1,468 @@
+{
+ "tablo:t:onizleme": [],
+ "k1:cari:N:deleteBlock": "",
+ "k1:cari:A:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:T:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:F1": {
+  "open": 300,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:F2": {
+  "open": 150,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-987853ff-6aa2-46c6-85c3-c652a5189ca5",
+   "kind": "purchase",
+   "kindLabel": "Alış Faturası",
+   "scenario": "expense_purchase",
+   "scenarioLabel": "Hizmet ve Gider Alışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "KH-A2",
+   "displayNo": "KH-A2",
+   "internalNumber": false,
+   "ettn": "f2b2d334-ae00-46f8-8db4-aeff483a62d1",
+   "issueDate": "2026-06-06",
+   "issueTime": "09:00",
+   "accountId": "account-fc70222a-5ba2-47be-8c64-43fcecc75a47",
+   "accountName": "Tuna Tedarik",
+   "accountRef": "3",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 150,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 150,
+   "tryNet": 150,
+   "tryVat": 0,
+   "tryPayable": 150,
+   "dueDate": "2026-06-06",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-15T09:00:00.363Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 0,
+   "open": 150,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:takvim": [
+  {
+   "id": "cheque|cheque-3935ea82-8a08-443d-88c2-3907d9acf050",
+   "source": "cheque",
+   "chequeId": "cheque-3935ea82-8a08-443d-88c2-3907d9acf050",
+   "direction": "in",
+   "person": "Ali Alıcı",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-1",
+   "kind": "date",
+   "dueDate": "2026-06-14",
+   "dueText": "14.06.2026",
+   "amount": 100,
+   "partial": false,
+   "days": -1,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-987853ff-6aa2-46c6-85c3-c652a5189ca5",
+   "source": "invoice",
+   "invoiceId": "invoice-987853ff-6aa2-46c6-85c3-c652a5189ca5",
+   "direction": "out",
+   "person": "Tuna Tedarik",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Ödenecek Fatura KH-A2",
+   "kind": "date",
+   "dueDate": "2026-06-06",
+   "dueText": "06.06.2026",
+   "amount": 150,
+   "partial": false,
+   "days": -9,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-b6b449a7-5adb-4c73-b8e6-c61983c1e4d8",
+   "source": "invoice",
+   "invoiceId": "invoice-b6b449a7-5adb-4c73-b8e6-c61983c1e4d8",
+   "direction": "in",
+   "person": "Ali Alıcı",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-06-05",
+   "dueText": "05.06.2026",
+   "amount": 300,
+   "partial": true,
+   "days": -10,
+   "state": "overdue"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-3935ea82-8a08-443d-88c2-3907d9acf050",
+    "source": "cheque",
+    "chequeId": "cheque-3935ea82-8a08-443d-88c2-3907d9acf050",
+    "direction": "in",
+    "person": "Ali Alıcı",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-1",
+    "kind": "date",
+    "dueDate": "2026-06-14",
+    "dueText": "14.06.2026",
+    "amount": 100,
+    "partial": false,
+    "days": -1,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-987853ff-6aa2-46c6-85c3-c652a5189ca5",
+    "source": "invoice",
+    "invoiceId": "invoice-987853ff-6aa2-46c6-85c3-c652a5189ca5",
+    "direction": "out",
+    "person": "Tuna Tedarik",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Ödenecek Fatura KH-A2",
+    "kind": "date",
+    "dueDate": "2026-06-06",
+    "dueText": "06.06.2026",
+    "amount": 150,
+    "partial": false,
+    "days": -9,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-b6b449a7-5adb-4c73-b8e6-c61983c1e4d8",
+    "source": "invoice",
+    "invoiceId": "invoice-b6b449a7-5adb-4c73-b8e6-c61983c1e4d8",
+    "direction": "in",
+    "person": "Ali Alıcı",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-06-05",
+    "dueText": "05.06.2026",
+    "amount": 300,
+    "partial": true,
+    "days": -10,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": [
+   {
+    "id": "deadline|Takip|2026/3|Duruşma Tarihi|2026-06-16",
+    "caseKey": "2026/3",
+    "tab": "Takip",
+    "person": "Nail Er",
+    "caseNo": "2026/3",
+    "phone": "",
+    "label": "Duruşma Tarihi",
+    "column": "Duruşma Tarihi",
+    "due": "2026-06-16",
+    "dueText": "16.06.2026",
+    "days": 1,
+    "type": "event"
+   },
+   {
+    "id": "deadline|Takip|2026/1|Duruşma Tarihi|2026-06-19",
+    "caseKey": "2026/1",
+    "tab": "Takip",
+    "person": "Kemal Kaya",
+    "caseNo": "2026/1",
+    "phone": "",
+    "label": "Duruşma Tarihi",
+    "column": "Duruşma Tarihi",
+    "due": "2026-06-19",
+    "dueText": "19.06.2026",
+    "days": 4,
+    "type": "event"
+   },
+   {
+    "id": "deadline|Takip|2026/1|Sözleşme Bitiş|2026-06-20",
+    "caseKey": "2026/1",
+    "tab": "Takip",
+    "person": "Kemal Kaya",
+    "caseNo": "2026/1",
+    "phone": "",
+    "label": "Sözleşme Bitiş",
+    "column": "Sözleşme Bitiş",
+    "due": "2026-06-20",
+    "dueText": "20.06.2026",
+    "days": 5,
+    "type": "expiry"
+   },
+   {
+    "id": "deadline|Takip|2026/1|İcra Son Tarihi|2026-06-21",
+    "caseKey": "2026/1",
+    "tab": "Takip",
+    "person": "Kemal Kaya",
+    "caseNo": "2026/1",
+    "phone": "",
+    "label": "İcra Son Tarihi",
+    "column": "İcra Son Tarihi",
+    "due": "2026-06-21",
+    "dueText": "21.06.2026",
+    "days": 6,
+    "type": "expiry"
+   }
+  ]
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-06-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "Ali Alıcı",
+   "phone": "",
+   "detail": "Fatura tarihi 05.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-b6b449a7-5adb-4c73-b8e6-c61983c1e4d8"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-06",
+   "direction": "out",
+   "amount": 150,
+   "source": "invoice",
+   "label": "Alış faturası KH-A2",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "Fatura tarihi 06.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-987853ff-6aa2-46c6-85c3-c652a5189ca5"
+   },
+   "days": -9,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-14",
+   "direction": "in",
+   "amount": 100,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Ali Alıcı",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-3935ea82-8a08-443d-88c2-3907d9acf050"
+   },
+   "days": -1,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-16",
+   "direction": "",
+   "amount": null,
+   "source": "deadline",
+   "label": "Duruşma Tarihi",
+   "party": "Nail Er",
+   "phone": "",
+   "detail": "c4-uyari-kapisi.xlsx · Takip",
+   "ref": {
+    "type": "record",
+    "key": "2026/3",
+    "session": "dataset://ofis",
+    "sessionName": "c4-uyari-kapisi.xlsx",
+    "current": true
+   },
+   "days": 1,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-19",
+   "direction": "",
+   "amount": null,
+   "source": "deadline",
+   "label": "Duruşma Tarihi",
+   "party": "Kemal Kaya",
+   "phone": "",
+   "detail": "c4-uyari-kapisi.xlsx · Takip",
+   "ref": {
+    "type": "record",
+    "key": "2026/1",
+    "session": "dataset://ofis",
+    "sessionName": "c4-uyari-kapisi.xlsx",
+    "current": true
+   },
+   "days": 4,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-20",
+   "direction": "",
+   "amount": null,
+   "source": "deadline",
+   "label": "Sözleşme Bitiş",
+   "party": "Kemal Kaya",
+   "phone": "",
+   "detail": "c4-uyari-kapisi.xlsx · Takip",
+   "ref": {
+    "type": "record",
+    "key": "2026/1",
+    "session": "dataset://ofis",
+    "sessionName": "c4-uyari-kapisi.xlsx",
+    "current": true
+   },
+   "days": 5,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-21",
+   "direction": "",
+   "amount": null,
+   "source": "deadline",
+   "label": "İcra Son Tarihi",
+   "party": "Kemal Kaya",
+   "phone": "",
+   "detail": "c4-uyari-kapisi.xlsx · Takip",
+   "ref": {
+    "type": "record",
+    "key": "2026/1",
+    "session": "dataset://ofis",
+    "sessionName": "c4-uyari-kapisi.xlsx",
+    "current": true
+   },
+   "days": 6,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-06-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "Ali Alıcı",
+   "phone": "",
+   "detail": "Fatura tarihi 05.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-b6b449a7-5adb-4c73-b8e6-c61983c1e4d8"
+   }
+  },
+  {
+   "date": "2026-06-06",
+   "direction": "out",
+   "amount": 150,
+   "source": "invoice",
+   "label": "Alış faturası KH-A2",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "Fatura tarihi 06.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-987853ff-6aa2-46c6-85c3-c652a5189ca5"
+   }
+  },
+  {
+   "date": "2026-06-14",
+   "direction": "in",
+   "amount": 100,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Ali Alıcı",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-3935ea82-8a08-443d-88c2-3907d9acf050"
+   }
+  }
+ ],
+ "k1:raporGenis": [
+  {
+   "cari": "Kemal Kaya",
+   "debit": 2000,
+   "credit": 0,
+   "keys": [
+    "2026/1"
+   ]
+  },
+  {
+   "cari": "Mert Ay",
+   "debit": 800,
+   "credit": 0,
+   "keys": [
+    "2026/4"
+   ]
+  },
+  {
+   "cari": "Nail Er",
+   "debit": 1500,
+   "credit": 0,
+   "keys": [
+    "2026/3"
+   ]
+  }
+ ],
+ "k1:rapor": [
+  {
+   "cari": "Nail Er",
+   "debit": 1500,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Takip · 2026/3",
+     "borc": 1500,
+     "alacak": null,
+     "key": "2026/3"
+    }
+   ]
+  }
+ ],
+ "k1:kayip:2026/2": {
+  "not": false,
+  "notlar": []
+ }
+}

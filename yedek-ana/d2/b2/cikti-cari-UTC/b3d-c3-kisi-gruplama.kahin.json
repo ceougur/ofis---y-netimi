@@ -1,0 +1,422 @@
+{
+ "ad": "b3d-c3-kisi-gruplama",
+ "belirsiz": [],
+ "denetimler": {
+  "adim:t1:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "k1:kasa": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "B1.2 Kasa değişmez / tahsilatlar Kasa'da"
+  },
+  "k1:kasaRapor:cikis": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)"
+  },
+  "k1:kasaRapor:giris": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)"
+  },
+  "k1:mizan:100": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:mizan:101": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:mizan:120": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:mizan:121": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:mizan:320": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:mizan:500": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "C13.1 / C13.2 açılış karşılığı 519 (30.10 açılış düzeni; KG-5 A); 500 yalnız eşleştirme fişiyle; C13.3 carisiz evrak 649 (S49 A)"
+  },
+  "k1:mizan:519": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "C13.1 / C13.2 açılış karşılığı 519 (30.10 açılış düzeni; KG-5 A); 500 yalnız eşleştirme fişiyle; C13.3 carisiz evrak 649 (S49 A)"
+  },
+  "k1:mizan:600": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:nakit:kasaSutunu": {
+   "b": "yok",
+   "e": "BAŞ MİMAR",
+   "k": "KS4 madde 5: Tablodaki Nakit Akışı'nda Kasa sütunu yok"
+  },
+  "k1:rapor:2026/401:alacak": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "B1.8 5c tahsilat bir kez"
+  },
+  "k1:rapor:2026/401:borc": {
+   "b": 55000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/401:etiketKimlik": {
+   "b": "10000000146",
+   "e": "KULLANICI",
+   "k": "C3 aynı adı paylaşan kişinin etiketinde kimlik"
+  },
+  "k1:rapor:2026/401:grup": {
+   "b": [
+    "2026/401",
+    "2026/403"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/402:borc": {
+   "b": 20000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/402:etiketKimlik": {
+   "b": "12345678950",
+   "e": "KULLANICI",
+   "k": "C3 aynı adı paylaşan kişinin etiketinde kimlik"
+  },
+  "k1:rapor:2026/402:grup": {
+   "b": [
+    "2026/402"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/403:borc": {
+   "b": 55000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/403:etiketKimlik": {
+   "b": "10000000146",
+   "e": "KULLANICI",
+   "k": "C3 aynı adı paylaşan kişinin etiketinde kimlik"
+  },
+  "k1:rapor:2026/403:grup": {
+   "b": [
+    "2026/401",
+    "2026/403"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/404:borc": {
+   "b": 40000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/404:grup": {
+   "b": [
+    "2026/404"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/405:borc": {
+   "b": 50000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/405:grup": {
+   "b": [
+    "2026/405"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/406:borc": {
+   "b": 60000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/406:grup": {
+   "b": [
+    "2026/406"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/407:borc": {
+   "b": 70000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/407:grup": {
+   "b": [
+    "2026/407"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/408:borc": {
+   "b": 80000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/408:grup": {
+   "b": [
+    "2026/408"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/409:borc": {
+   "b": 90000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/409:grup": {
+   "b": [
+    "2026/409"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/410:alacak": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "B1.8 5c tahsilat bir kez (aynı adlı iki kişi ayrı satırda: YAYGIN)"
+  },
+  "k1:rapor:2026/410:borc": {
+   "b": 345000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/410:grup": {
+   "b": [
+    "2026/410",
+    "2026/411",
+    "2026/412"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/411:borc": {
+   "b": 345000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/411:grup": {
+   "b": [
+    "2026/410",
+    "2026/411",
+    "2026/412"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/412:borc": {
+   "b": 345000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/412:grup": {
+   "b": [
+    "2026/410",
+    "2026/411",
+    "2026/412"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/414:borc": {
+   "b": 290000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/414:grup": {
+   "b": [
+    "2026/414",
+    "2026/415"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/415:borc": {
+   "b": 290000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/415:grup": {
+   "b": [
+    "2026/414",
+    "2026/415"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/421:borc": {
+   "b": 270000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/421:etiketKimlik": {
+   "b": "1234567890",
+   "e": "KULLANICI",
+   "k": "C3 aynı adı paylaşan kişinin etiketinde kimlik"
+  },
+  "k1:rapor:2026/421:grup": {
+   "b": [
+    "2026/421",
+    "2026/428"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/422:borc": {
+   "b": 110000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/422:etiketKimlik": {
+   "b": "9876543217",
+   "e": "KULLANICI",
+   "k": "C3 aynı adı paylaşan kişinin etiketinde kimlik"
+  },
+  "k1:rapor:2026/422:grup": {
+   "b": [
+    "2026/422"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/423:borc": {
+   "b": 120000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/423:etiketKimlik": {
+   "b": "",
+   "e": "KULLANICI",
+   "k": "C3 aynı adı paylaşan kişinin etiketinde kimlik"
+  },
+  "k1:rapor:2026/423:grup": {
+   "b": [
+    "2026/423"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/424:borc": {
+   "b": 450000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/424:grup": {
+   "b": [
+    "2026/424",
+    "2026/425",
+    "2026/429"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/425:borc": {
+   "b": 450000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/425:grup": {
+   "b": [
+    "2026/424",
+    "2026/425",
+    "2026/429"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/426:borc": {
+   "b": 150000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/426:grup": {
+   "b": [
+    "2026/426"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/427:borc": {
+   "b": 160000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/427:grup": {
+   "b": [
+    "2026/427"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/428:borc": {
+   "b": 270000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/428:etiketKimlik": {
+   "b": "1234567890",
+   "e": "KULLANICI",
+   "k": "C3 aynı adı paylaşan kişinin etiketinde kimlik"
+  },
+  "k1:rapor:2026/428:grup": {
+   "b": [
+    "2026/421",
+    "2026/428"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/429:borc": {
+   "b": 450000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/429:grup": {
+   "b": [
+    "2026/424",
+    "2026/425",
+    "2026/429"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:cokSekmeNotu": {
+   "b": 2,
+   "e": "KULLANICI",
+   "k": "B3 K2 (04:09) Tablodaki Kişiler 'N dosya no birden çok sekmede; ayrı sayıldı' notu (0 = not yok)"
+  },
+  "k1:rapor:tutarli": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "B1.8 ders 11 toplam = satırlar"
+  }
+ },
+ "dil": "destekofis-cari/3",
+ "kural": "2.5.0"
+}

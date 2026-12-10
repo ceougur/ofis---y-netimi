@@ -1,0 +1,369 @@
+{
+ "k0:cari:D:deleteBlock": "",
+ "k0:cari:X:deleteBlock": "Bu carinin 1 cari hareketi ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:T:deleteBlock": "",
+ "k0:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k0:takvim": [
+  {
+   "id": "cheque|cheque-a1884620-b579-4e20-b267-19c9e1e01f00",
+   "source": "cheque",
+   "chequeId": "cheque-a1884620-b579-4e20-b267-19c9e1e01f00",
+   "direction": "in",
+   "person": "Kerem Çek",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-1",
+   "kind": "date",
+   "dueDate": "2026-06-03",
+   "dueText": "03.06.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -12,
+   "state": "overdue"
+  }
+ ],
+ "k0:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-a1884620-b579-4e20-b267-19c9e1e01f00",
+    "source": "cheque",
+    "chequeId": "cheque-a1884620-b579-4e20-b267-19c9e1e01f00",
+    "direction": "in",
+    "person": "Kerem Çek",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-1",
+    "kind": "date",
+    "dueDate": "2026-06-03",
+    "dueText": "03.06.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -12,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k0:vadeTakip": [
+  {
+   "date": "2026-06-03",
+   "direction": "in",
+   "amount": 300,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Kerem Çek",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-a1884620-b579-4e20-b267-19c9e1e01f00"
+   },
+   "days": -12,
+   "state": "overdue"
+  }
+ ],
+ "k0:projeksiyon": [
+  {
+   "date": "2026-06-03",
+   "direction": "in",
+   "amount": 300,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Kerem Çek",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-a1884620-b579-4e20-b267-19c9e1e01f00"
+   }
+  }
+ ],
+ "k1:cari:X:deleteBlock": "Bu carinin 1 cari hareketi ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:takvim": [
+  {
+   "id": "cheque|cheque-a1884620-b579-4e20-b267-19c9e1e01f00",
+   "source": "cheque",
+   "chequeId": "cheque-a1884620-b579-4e20-b267-19c9e1e01f00",
+   "direction": "in",
+   "person": "Kerem Çek",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-1",
+   "kind": "date",
+   "dueDate": "2026-06-03",
+   "dueText": "03.06.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -12,
+   "state": "overdue"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-a1884620-b579-4e20-b267-19c9e1e01f00",
+    "source": "cheque",
+    "chequeId": "cheque-a1884620-b579-4e20-b267-19c9e1e01f00",
+    "direction": "in",
+    "person": "Kerem Çek",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-1",
+    "kind": "date",
+    "dueDate": "2026-06-03",
+    "dueText": "03.06.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -12,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-06-03",
+   "direction": "in",
+   "amount": 300,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Kerem Çek",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-a1884620-b579-4e20-b267-19c9e1e01f00"
+   },
+   "days": -12,
+   "state": "overdue"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-06-03",
+   "direction": "in",
+   "amount": 300,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Kerem Çek",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-a1884620-b579-4e20-b267-19c9e1e01f00"
+   }
+  }
+ ],
+ "k2:cari:D:deleteBlock": "",
+ "k2:cari:X:deleteBlock": "Bu carinin 1 cari hareketi ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k2:takvim": [
+  {
+   "id": "cheque|cheque-a1884620-b579-4e20-b267-19c9e1e01f00",
+   "source": "cheque",
+   "chequeId": "cheque-a1884620-b579-4e20-b267-19c9e1e01f00",
+   "direction": "in",
+   "person": "Kerem Çek",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-1",
+   "kind": "date",
+   "dueDate": "2026-06-03",
+   "dueText": "03.06.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -12,
+   "state": "overdue"
+  }
+ ],
+ "k2:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-a1884620-b579-4e20-b267-19c9e1e01f00",
+    "source": "cheque",
+    "chequeId": "cheque-a1884620-b579-4e20-b267-19c9e1e01f00",
+    "direction": "in",
+    "person": "Kerem Çek",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-1",
+    "kind": "date",
+    "dueDate": "2026-06-03",
+    "dueText": "03.06.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -12,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [
+  {
+   "date": "2026-06-03",
+   "direction": "in",
+   "amount": 300,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Kerem Çek",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-a1884620-b579-4e20-b267-19c9e1e01f00"
+   },
+   "days": -12,
+   "state": "overdue"
+  }
+ ],
+ "k2:projeksiyon": [
+  {
+   "date": "2026-06-03",
+   "direction": "in",
+   "amount": 300,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Kerem Çek",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-a1884620-b579-4e20-b267-19c9e1e01f00"
+   }
+  }
+ ],
+ "k3:cari:X:deleteBlock": "Bu carinin 1 cari hareketi ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k3:takvim": [
+  {
+   "id": "cheque|cheque-a1884620-b579-4e20-b267-19c9e1e01f00",
+   "source": "cheque",
+   "chequeId": "cheque-a1884620-b579-4e20-b267-19c9e1e01f00",
+   "direction": "in",
+   "person": "Kerem Çek",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-1",
+   "kind": "date",
+   "dueDate": "2026-06-03",
+   "dueText": "03.06.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -12,
+   "state": "overdue"
+  }
+ ],
+ "k3:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-a1884620-b579-4e20-b267-19c9e1e01f00",
+    "source": "cheque",
+    "chequeId": "cheque-a1884620-b579-4e20-b267-19c9e1e01f00",
+    "direction": "in",
+    "person": "Kerem Çek",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-1",
+    "kind": "date",
+    "dueDate": "2026-06-03",
+    "dueText": "03.06.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -12,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k3:vadeTakip": [
+  {
+   "date": "2026-06-03",
+   "direction": "in",
+   "amount": 300,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Kerem Çek",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-a1884620-b579-4e20-b267-19c9e1e01f00"
+   },
+   "days": -12,
+   "state": "overdue"
+  }
+ ],
+ "k3:projeksiyon": [
+  {
+   "date": "2026-06-03",
+   "direction": "in",
+   "amount": 300,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Kerem Çek",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-a1884620-b579-4e20-b267-19c9e1e01f00"
+   }
+  }
+ ]
+}

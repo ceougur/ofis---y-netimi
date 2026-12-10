@@ -1,0 +1,682 @@
+{
+ "tablo:t:onizleme": [
+  {
+   "key": "satir:9c638d876e47cf0c",
+   "tab": "Taksitler",
+   "name": "Ayşe Kara",
+   "caseNo": "M-1",
+   "phone": "",
+   "shape": "series",
+   "total": 3000,
+   "paid": 0,
+   "programPaid": 0,
+   "paymentCount": 0,
+   "accountMoved": 0,
+   "accountMoveCount": 0,
+   "accountKept": 0,
+   "cover": false,
+   "remaining": 3000,
+   "groupName": "Taksitler",
+   "subgroupName": "",
+   "account": "new",
+   "accountName": "",
+   "linkPlanId": "",
+   "linkPlanName": "",
+   "status": "ready",
+   "selectable": true,
+   "selected": true
+  }
+ ],
+ "k1:cari:A:deleteBlock": "Bu carinin 1 cari hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:takvim": [
+  {
+   "id": "plan|plan-3767a5d4-bb09-4080-831e-a622c90238cf|item-3b454060-0bf9-45fe-a250-14c9d1ce8fb3",
+   "source": "plan",
+   "planId": "plan-3767a5d4-bb09-4080-831e-a622c90238cf",
+   "itemId": "item-3b454060-0bf9-45fe-a250-14c9d1ce8fb3",
+   "person": "Ayşe Kara",
+   "caseNo": "Taksitler",
+   "caseKey": "satir:9c638d876e47cf0c",
+   "caseSource": "dataset://ofis",
+   "caseTitle": "Ayşe Kara",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-06-20",
+   "dueText": "20.06.2026",
+   "amount": 1000,
+   "partial": false,
+   "days": 5,
+   "state": "upcoming",
+   "phone": "",
+   "accountId": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+   "accountRef": "1",
+   "refNo": "M-1"
+  },
+  {
+   "id": "account|aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+   "source": "account",
+   "accountId": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+   "entryId": "aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+   "direction": "in",
+   "person": "Ayşe Kara",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-01",
+   "dueText": "01.06.2026",
+   "amount": 2000,
+   "days": -14,
+   "state": "overdue",
+   "note": "Açılış bakiyesi",
+   "entryDate": "2026-05-01",
+   "entryAmount": 5000,
+   "entryDueDate": "2026-06-01",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-3767a5d4-bb09-4080-831e-a622c90238cf|item-3b454060-0bf9-45fe-a250-14c9d1ce8fb3",
+    "source": "plan",
+    "planId": "plan-3767a5d4-bb09-4080-831e-a622c90238cf",
+    "itemId": "item-3b454060-0bf9-45fe-a250-14c9d1ce8fb3",
+    "person": "Ayşe Kara",
+    "caseNo": "Taksitler",
+    "caseKey": "satir:9c638d876e47cf0c",
+    "caseSource": "dataset://ofis",
+    "caseTitle": "Ayşe Kara",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-06-20",
+    "dueText": "20.06.2026",
+    "amount": 1000,
+    "partial": false,
+    "days": 5,
+    "state": "upcoming",
+    "phone": "",
+    "accountId": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+    "accountRef": "1",
+    "refNo": "M-1"
+   },
+   {
+    "id": "account|aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+    "source": "account",
+    "accountId": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+    "entryId": "aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+    "direction": "in",
+    "person": "Ayşe Kara",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-01",
+    "dueText": "01.06.2026",
+    "amount": 2000,
+    "days": -14,
+    "state": "overdue",
+    "note": "Açılış bakiyesi",
+    "entryDate": "2026-05-01",
+    "entryAmount": 5000,
+    "entryDueDate": "2026-06-01",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 2000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ayşe Kara",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 5.000,00 TL · kalan",
+   "id": "account|aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+   "entryId": "aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+   "ref": {
+    "type": "account",
+    "id": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+    "entryId": "aentry-135f7458-c9dd-4fe7-9804-3bf822323357"
+   },
+   "days": -14,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-20",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Ayşe Kara",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3767a5d4-bb09-4080-831e-a622c90238cf"
+   },
+   "seq": 1,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+   "accountName": "Ayşe Kara",
+   "detail": "Kart M-1",
+   "days": 5,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-20",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ayşe Kara",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3767a5d4-bb09-4080-831e-a622c90238cf"
+   },
+   "seq": 2,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+   "accountName": "Ayşe Kara",
+   "detail": "Kart M-1",
+   "days": 35,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-20",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Ayşe Kara",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3767a5d4-bb09-4080-831e-a622c90238cf"
+   },
+   "seq": 3,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+   "accountName": "Ayşe Kara",
+   "detail": "Kart M-1",
+   "days": 66,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-06-20",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Ayşe Kara",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3767a5d4-bb09-4080-831e-a622c90238cf"
+   },
+   "seq": 1,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+   "accountName": "Ayşe Kara",
+   "balance": 3000
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 2000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ayşe Kara",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 5.000,00 TL · kalan",
+   "id": "account|aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+   "entryId": "aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+   "ref": {
+    "type": "account",
+    "id": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+    "entryId": "aentry-135f7458-c9dd-4fe7-9804-3bf822323357"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -14
+   }
+  }
+ ],
+ "k1:raporGenis": [],
+ "k1:rapor": [],
+ "k1:not:M-1": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k1:kayip:M-1": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ },
+ "k2:cari:A:deleteBlock": "Bu carinin 1 cari hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k2:takvim": [
+  {
+   "id": "account|aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+   "source": "account",
+   "accountId": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+   "entryId": "aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+   "direction": "in",
+   "person": "Ayşe Kara",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-01",
+   "dueText": "01.06.2026",
+   "amount": 2000,
+   "days": -14,
+   "state": "overdue",
+   "note": "Açılış bakiyesi",
+   "entryDate": "2026-05-01",
+   "entryAmount": 5000,
+   "entryDueDate": "2026-06-01",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k2:takvimV3": {
+  "items": [
+   {
+    "id": "account|aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+    "source": "account",
+    "accountId": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+    "entryId": "aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+    "direction": "in",
+    "person": "Ayşe Kara",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-01",
+    "dueText": "01.06.2026",
+    "amount": 2000,
+    "days": -14,
+    "state": "overdue",
+    "note": "Açılış bakiyesi",
+    "entryDate": "2026-05-01",
+    "entryAmount": 5000,
+    "entryDueDate": "2026-06-01",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 2000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ayşe Kara",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 5.000,00 TL · kalan",
+   "id": "account|aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+   "entryId": "aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+   "ref": {
+    "type": "account",
+    "id": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+    "entryId": "aentry-135f7458-c9dd-4fe7-9804-3bf822323357"
+   },
+   "days": -14,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-07-20",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ayşe Kara",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3767a5d4-bb09-4080-831e-a622c90238cf"
+   },
+   "seq": 2,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+   "accountName": "Ayşe Kara",
+   "detail": "Kart M-1",
+   "days": 35,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-20",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Ayşe Kara",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3767a5d4-bb09-4080-831e-a622c90238cf"
+   },
+   "seq": 3,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+   "accountName": "Ayşe Kara",
+   "detail": "Kart M-1",
+   "days": 66,
+   "state": "upcoming"
+  }
+ ],
+ "k2:projeksiyon": [
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 2000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ayşe Kara",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 5.000,00 TL · kalan",
+   "id": "account|aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+   "entryId": "aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+   "ref": {
+    "type": "account",
+    "id": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+    "entryId": "aentry-135f7458-c9dd-4fe7-9804-3bf822323357"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -14
+   }
+  }
+ ],
+ "k2:raporGenis": [
+  {
+   "cari": "Ayşe Kara",
+   "debit": 0,
+   "credit": 1000,
+   "keys": [
+    "satir:9c638d876e47cf0c"
+   ]
+  }
+ ],
+ "k2:rapor": [
+  {
+   "cari": "Ayşe Kara",
+   "debit": 0,
+   "credit": 1000,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat",
+     "borc": null,
+     "alacak": 1000,
+     "key": "satir:9c638d876e47cf0c"
+    }
+   ]
+  }
+ ],
+ "k2:not:M-1": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k3:cari:A:deleteBlock": "Bu carinin 1 cari hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k3:takvim": [
+  {
+   "id": "account|aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+   "source": "account",
+   "accountId": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+   "entryId": "aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+   "direction": "in",
+   "person": "Ayşe Kara",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-01",
+   "dueText": "01.06.2026",
+   "amount": 2000,
+   "days": -14,
+   "state": "overdue",
+   "note": "Açılış bakiyesi",
+   "entryDate": "2026-05-01",
+   "entryAmount": 5000,
+   "entryDueDate": "2026-06-01",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k3:takvimV3": {
+  "items": [
+   {
+    "id": "account|aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+    "source": "account",
+    "accountId": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+    "entryId": "aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+    "direction": "in",
+    "person": "Ayşe Kara",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-01",
+    "dueText": "01.06.2026",
+    "amount": 2000,
+    "days": -14,
+    "state": "overdue",
+    "note": "Açılış bakiyesi",
+    "entryDate": "2026-05-01",
+    "entryAmount": 5000,
+    "entryDueDate": "2026-06-01",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k3:vadeTakip": [
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 2000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ayşe Kara",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 5.000,00 TL · kalan",
+   "id": "account|aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+   "entryId": "aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+   "ref": {
+    "type": "account",
+    "id": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+    "entryId": "aentry-135f7458-c9dd-4fe7-9804-3bf822323357"
+   },
+   "days": -14,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-07-20",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ayşe Kara",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3767a5d4-bb09-4080-831e-a622c90238cf"
+   },
+   "seq": 2,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+   "accountName": "Ayşe Kara",
+   "detail": "Kart M-1",
+   "days": 35,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-20",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Ayşe Kara",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3767a5d4-bb09-4080-831e-a622c90238cf"
+   },
+   "seq": 3,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+   "accountName": "Ayşe Kara",
+   "detail": "Kart M-1",
+   "days": 66,
+   "state": "upcoming"
+  }
+ ],
+ "k3:projeksiyon": [
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 2000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ayşe Kara",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 5.000,00 TL · kalan",
+   "id": "account|aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+   "entryId": "aentry-135f7458-c9dd-4fe7-9804-3bf822323357",
+   "ref": {
+    "type": "account",
+    "id": "account-c70078ea-f11d-49a9-898d-7e0a5eeaaf59",
+    "entryId": "aentry-135f7458-c9dd-4fe7-9804-3bf822323357"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -14
+   }
+  }
+ ],
+ "k3:raporGenis": [
+  {
+   "cari": "Ayşe Kara",
+   "debit": 0,
+   "credit": 1000,
+   "keys": [
+    "satir:9c638d876e47cf0c"
+   ]
+  }
+ ],
+ "k3:rapor": [
+  {
+   "cari": "Ayşe Kara",
+   "debit": 0,
+   "credit": 1000,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat",
+     "borc": null,
+     "alacak": 1000,
+     "key": "satir:9c638d876e47cf0c"
+    }
+   ]
+  }
+ ],
+ "k3:not:M-1": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ]
+}

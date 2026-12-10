@@ -1,0 +1,75 @@
+{
+ "tablo:t1:onizleme": [],
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:takvim": [],
+ "k1:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [],
+ "k1:projeksiyon": [],
+ "k1:raporGenis": [
+  {
+   "cari": "İpek Ay",
+   "debit": 400,
+   "credit": 0,
+   "keys": [
+    "2026/801"
+   ]
+  },
+  {
+   "cari": "Jale Er",
+   "debit": 1200,
+   "credit": 0,
+   "keys": [
+    "2026/802"
+   ]
+  },
+  {
+   "cari": "Kemal Su",
+   "debit": 900,
+   "credit": 0,
+   "keys": [
+    "2026/803"
+   ]
+  },
+  {
+   "cari": "Leyla Ok",
+   "debit": 700,
+   "credit": 0,
+   "keys": [
+    "2026/804"
+   ]
+  }
+ ],
+ "k1:rapor": [],
+ "k1:not:2026/804": [
+  "“Faizli” sekmesinde “Kalan Borç” boş olan satırların borç sütunu seçilemedi (Aidat, Gecikme Faizi): bu satırlar borç olarak sayılmadı. “Kalan Borç” hücresini doldurun ya da tutar sütununun başlığını “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Faizli” sekmesinde “Kalan Borç” boş olan satırların borç sütunu seçilemedi (Aidat, Gecikme Faizi): bu satırlar borç olarak sayılmadı. “Kalan Borç” hücresini doldurun ya da tutar sütununun başlığını “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k1:not:2026/805": [
+  "“Faizli” sekmesinde “Kalan Borç” boş olan satırların borç sütunu seçilemedi (Aidat, Gecikme Faizi): bu satırlar borç olarak sayılmadı. “Kalan Borç” hücresini doldurun ya da tutar sütununun başlığını “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Faizli” sekmesinde “Kalan Borç” boş olan satırların borç sütunu seçilemedi (Aidat, Gecikme Faizi): bu satırlar borç olarak sayılmadı. “Kalan Borç” hücresini doldurun ya da tutar sütununun başlığını “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k1:kayip:2026/805": {
+  "not": true,
+  "notlar": [
+   "“Faizli” sekmesinde “Kalan Borç” boş olan satırların borç sütunu seçilemedi (Aidat, Gecikme Faizi): bu satırlar borç olarak sayılmadı. “Kalan Borç” hücresini doldurun ya da tutar sütununun başlığını “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Faizli” sekmesinde “Kalan Borç” boş olan satırların borç sütunu seçilemedi (Aidat, Gecikme Faizi): bu satırlar borç olarak sayılmadı. “Kalan Borç” hücresini doldurun ya da tutar sütununun başlığını “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ }
+}
