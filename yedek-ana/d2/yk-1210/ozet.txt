@@ -1,0 +1,6 @@
+03:02:49 BAŞLADI; yük 3.18 3.20 3.07 7/203 3227; bellek 14 GB; disk 50G
+03:02:53 KOPYA ktah-yeni = 53cbdc316
+03:02:57 KOPYA ktah-eski = fdc1f9dd8
+03:03:01 KOPYA cik-yeni = 4af093024
+03:03:05 KOPYA cik-eski = c5579a16e
+03:03:07 KOPYA mobil-eski = a3a5f814b
