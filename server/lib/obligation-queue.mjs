@@ -1563,5 +1563,26 @@ function assemble(input, side, net) {
     // (routes/accounts.mjs). Kuyruğun üst düzey alanları DEĞİŞMEZ (supheli-kuyruk-defter-250 alan bekçisi).
     if (doc?.lockCuts?.length) row.lockCuts = doc.lockCuts.map(cut => ({ id: cut.payer?.lineId || cut.payer?.line?.id || "", date: cut.payer?.line?.date || cut.payer?.date || "", label: cut.payer?.line?.label || "", amount: tl(cut.amount) }));
   }
-  return { invoices: out, entries, items: viewItems, invoiceNet, installments, doubtful: { amount: tl(doubtful.amount), items: doubtful.items }, overdue, coverage, prepaidPasses: { count: Math.max(side.prepaidPasses || 0, net.prepaidPasses || 0), stable: side.prepaidStable !== false && net.prepaidStable !== false } };
+  const result = { invoices: out, entries, items: viewItems, invoiceNet, installments, doubtful: { amount: tl(doubtful.amount), items: doubtful.items }, overdue, coverage, prepaidPasses: { count: Math.max(side.prepaidPasses || 0, net.prepaidPasses || 0), stable: side.prepaidStable !== false && net.prepaidStable !== false } };
+  // 2.5.2 KTA-IADE (a) — S-KTAH-1 = A (KULLANICI 10.12.2026 03:46 UTC, AYNEN: "soruların için önerilerini uygula" — "devirli = devirsiz: karşı yönlü iki belge birbirini yalnız Mahsup Et ile
+  // kapatır"): DEVİR KALEMLERİNİN (`devir-<yıl>-kalem-…`) FATURA DURUMU geçişindeki ('side' — devirsiz faturanın açığını veren geçiş, yukarıdaki `out` ile aynı) Kalan'ı. Devirli Açık
+  // Faturalar kalemin Kalan'ını buradan okur (lib/devir/open-items.mjs); `entries` (NET geçiş — karar (5): alış faturası satış borcuna uygulanır) okuyucuları için AYNEN kalır.
+  // Kalan = kalemin geçişteki açığı + kapsayan Mevcut Borç kartının ödenmeyen payı (faturanın `open`'ı gibi; covered ayrıca). Sayılmayan alan: kuyruğun üst düzey alan listesi DEĞİŞMEZ
+  // (supheli-kuyruk-defter-250 alan bekçisi); yalnız okunduğunda kurulur — devirsiz dosyada (devir kalemi yok) boş harita.
+  let devirSide = null;
+  Object.defineProperty(result, "devirSide", {
+    get: () => {
+      if (devirSide) return devirSide;
+      devirSide = new Map();
+      for (const item of side.items) {
+        if (!item.lineId || !DEVIR_ITEM_LINE.test(String(item.lineId))) continue;
+        const cov = sideCovered.get(item.key);
+        const left = Math.max(0, item.left - (item.refundExcess || 0));
+        devirSide.set(item.lineId, { side: item.sign > 0 ? "receivable" : "payable", remaining: tl(left + (cov?.left || 0)), covered: tl(cov?.left || 0) });
+      }
+      return devirSide;
+    },
+    enumerable: false,
+  });
+  return result;
 }

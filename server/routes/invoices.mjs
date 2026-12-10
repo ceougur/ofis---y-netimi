@@ -663,6 +663,27 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // yol: test/kapama-tek-gecis-245.test.mjs). config.legacyClosing (yalnız testler) fatura durumlarını kendi kuralıyla ayrıca hesaplar.
   // ---------- 2.5.0 Ç5-B: Tek Yükümlülük Kuyruğu (lib/obligation-queue.mjs; docs/erp/C5B-TYK-TASARIM.md) ----------
   let settledCache = { key: "", pay: null, entries: null, tyk: null };
+  // 2.5.2 KTA-IADE (a) — S-KTAH-1 = A: devir kalemlerinin FATURA DURUMU geçişindeki Kalan'ı (lib/obligation-queue.mjs buildObligations `devirSide`) bütün carilerin haritasına sayılmayan
+  // `devirSide` alanı olarak bağlanır (yalnız okunduğunda, carilerin kuyruk sonuçlarından). `entries`'in kendisi (NET geçiş) ve öbür okuyucuları (`get` / yineleme) DEĞİŞMEZ; yalnız devir
+  // açık kalem okuyucusu (lib/devir/open-items.mjs) okur. only: tam yolda allEntryStates'in kendi süzgeci (defteri olan cariler).
+  const withDevirSide = (entries, tyk, only = null) => {
+    let map = null;
+    Object.defineProperty(entries, "devirSide", {
+      get: () => {
+        if (map) return map;
+        map = new Map();
+        for (const [accountId, result] of tyk) {
+          if (only && !only.has(accountId)) continue;
+          const part = result?.devirSide;
+          if (part) for (const [id, state] of part) map.set(id, state);
+        }
+        return map;
+      },
+      enumerable: false,
+      configurable: true,
+    });
+    return entries;
+  };
   // Tek carinin bu veri durumunda (aynı anahtar) kurulmuş kuyruğu — obligationsOf (aşağıda); allSettled'in artımlı yolu da okur.
   let oneCache = { key: "", map: new Map() };
   const ONE_MAX = 16;
@@ -718,7 +739,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
           }
           for (const [invoiceId, state] of result.invoices) pay.set(invoiceId, state);
         }
-        const out = { key, pay, entries, tyk, prints, day };
+        const out = { key, pay, entries: withDevirSide(entries, tyk), tyk, prints, day };
         settledCache = out;
         return out;
       }
@@ -738,7 +759,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     for (const accountId of tables.invoicesOf.keys()) for (const [id, state] of legacyClosing ? settle(inputOf(accountId)) : queue(accountId).invoices) pay.set(id, state);
     const entries = new Map();
     for (const [accountId, result] of tyk) if (ledgers.has(accountId)) for (const [id, state] of result.entries) entries.set(id, state);
-    const out = { key, pay, entries, tyk, prints, day };
+    const out = { key, pay, entries: withDevirSide(entries, tyk, ledgers), tyk, prints, day };
     if (!inTx) settledCache = out;
     return out;
   }

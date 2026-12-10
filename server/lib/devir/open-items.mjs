@@ -43,9 +43,13 @@ export function devirOpenInvoiceItems(store, day, { entryStates } = {}) {
   );
   if (!rows.length) return [];
   const states = typeof entryStates === "function" ? entryStates() : entryStates;
+  // 2.5.2 KTA-IADE (a) — S-KTAH-1 = A (devirli = devirsiz; karşı yönlü iki belge birbirini yalnız Mahsup Et ile kapatır): Kalan tek borç sırasının FATURA DURUMU geçişinden (devirsiz faturanın
+  // açığını veren geçiş — routes/invoices.mjs allEntryStates().devirSide); önceden NET geçişten (entries) okunuyordu: aynı carinin yeni yıldaki açık alış faturası devir satış kaleminin
+  // Kalan'ını düşürüyordu (devirsiz 1.200 / devirli 600). Harita yoksa (eski çağıran) NET geçiş — bugünkü davranış.
+  const sideStates = states?.devirSide || null;
   const out = [];
   for (const row of rows) {
-    const state = states?.get ? states.get(row.id) : null;
+    const state = sideStates?.get ? sideStates.get(row.id) || null : states?.get ? states.get(row.id) : null;
     if (!state) continue;
     const openMinor = cents(state.remaining) - cents(state.covered);
     if (!(openMinor > 0)) continue;
