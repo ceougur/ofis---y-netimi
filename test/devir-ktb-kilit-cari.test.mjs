@@ -18,6 +18,7 @@ import { gunzipSync } from "node:zlib";
 import { after, describe, it } from "node:test";
 import { boot, must } from "./banka-210-ortak.mjs";
 import { removeTestDir } from "./helpers.mjs";
+import { partyBalances } from "../server/lib/general-ledger.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DIR = path.join(HERE, "fixtures", "d4a13-dka611");
@@ -55,6 +56,14 @@ describe("KTB (b) — Mutabakat: kilit günündeki cari bakiyeleri (Ana Defter =
       const integ = await must("Mutabakat", side.api.get("/api/workspace/ledger/integrity"));
       assert.deepEqual((integ.failures || []).map(item => [item.code, item.difference ?? null]), expected);
       assert.equal((integ.checks || []).some(item => item.code === CODE), false, "sağlıklıyken satır listede yok");
+      // Eşdeğerlik (ders 47): denetimin donmuş toplu SQL toplamı = karma yevmiyenin (book) kilit günündeki cari bakiyeleri.
+      const context = side.app.context;
+      const lock = context.period.lockedUntil();
+      assert.ok(context.ledger.snapshots.coverage() >= lock, "ön koşul: kilit günü donmuş kapsamda");
+      const viaBook = new Map([...partyBalances(context.ledger.book({ to: lock, live: context.ledger.build() }).filter(entry => entry.date <= lock))].filter(([, value]) => value));
+      const viaSql = new Map(side.store.all("SELECT party, SUM(debit_minor - credit_minor) AS net FROM ledger_snapshots WHERE date <= ? AND party <> '' GROUP BY party", lock).map(row => [row.party, Number(row.net)]).filter(([, value]) => value));
+      assert.ok(viaBook.size > 0);
+      assert.deepEqual(viaSql, viaBook);
     });
   }
   it("O1 sınıf (a)'nın gerilemesi (cari tarafı 600'ü Kayıt Tarihi'ne taşır): yeni satır KIRMIZI, eski 'party:accounts' yeşil kalır", async () => {

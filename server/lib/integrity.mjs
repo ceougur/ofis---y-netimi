@@ -619,7 +619,12 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
     // test/fixtures/ktb-kilit-cari-olcum.mjs (aynı hesap).
     const lockDay = !touched && lastEntries && service?.book ? period()?.lockedUntil?.() || "" : "";
     if (lockDay && accounts()?.allLedgers) {
-      const atLock = partyBalances(service.book({ to: lockDay, live: lastEntries }).filter(entry => String(entry.date || "") <= lockDay));
+      // Kilit günü donmuş kapsamın içindeyse (olağan durum) Ana Defter tarafı donmuş satırların TOPLU SQL toplamıdır (ders 47 — 100 bin veride ~1 sn yerine ~0,1 sn; book({ to }) ile AYNI
+      // küme: tarih ≤ min(kilit, kapsam), cari alanı dolu satırlar; eşdeğerlik test/devir-ktb-kilit-cari.test.mjs); değilse karma yevmiye.
+      const cover = service.snapshots?.coverage?.() || "";
+      const atLock = cover && lockDay <= cover && has("ledger_snapshots")
+        ? new Map(store.all("SELECT party, SUM(debit_minor - credit_minor) AS net FROM ledger_snapshots WHERE date <= ? AND party <> '' GROUP BY party", lockDay).map(row => [row.party, Number(row.net)]))
+        : partyBalances(service.book({ to: lockDay, live: lastEntries }).filter(entry => String(entry.date || "") <= lockDay));
       const ledgers = accounts().allLedgers();
       const wrong = [];
       let difference = 0;
