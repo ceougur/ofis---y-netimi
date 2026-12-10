@@ -1,0 +1,32 @@
+{
+  "ad": "ktapos2-d4c3v251-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test test/devir-d4c3-v251.test.mjs",
+  "commit": "6af68ef313099e35c3969198b3f6c578c670ec20",
+  "dal": "worktree-agent-a0503a9749c6e7c2a",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T14:02:33.750Z",
+  "sure_sn": 18.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 4,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ktapos2/kanit/2026-12-10/ktapos2-d4c3v251-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0503a9749c6e7c2a",
+  "ham_cikti_sha256": "110a9279ff8a92a0db111bf17773bfbca9eda835a8c5c8bc9dd2d47d51af1388",
+  "ham_cikti_bayt": 2115
+}
