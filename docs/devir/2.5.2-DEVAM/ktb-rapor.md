@@ -63,6 +63,36 @@ Test test/devir-ktb-kilit-cari.test.mjs (3): sağlıklı sınıf (a) / (b) → s
 Satır kırmızıyken açılış tabanına girer; ailesi lib/integrity-scope.mjs familyOf'ta tanımsız → "all" → her yazım tam kapıya düşer (engellemez — tam kapı bu denetimi koşmaz; yalnız yavaşlar).
 Aynı durum öbür tam tarama denetimlerinde de var (opening:review, ledger:snapshot). 'party' ailesine almak integrity-scope.mjs ister (DOSYA SINIRI dışı) → SONRAKİ DEVİR TURUNA.
 
+## O2 İKİ ŞİRKET TABLOSU (test/devir-ktb-o2-iki-sirket.test.mjs; her satır iki kipte (hareketler / hepsi) ve iki TZ'de GEÇTİ — eski kodda da GEÇTİ = bulgu yok)
+| Adım | 001 özeti | 002 sayıları | Beklenen | UTC / İst |
+|---|---|---|---|---|
+| Kurulum: 001 devirsiz (temel senaryo); 002 devirli (temel senaryo + Aralık alış 4.000 + %20 açık, Aralık satış 1.000 + %20, Aralık mahsubu, kasa ödemesi 1.500, Ocak satışı 2.000 + %20) → programın devri; 002 kilidi 03.01.2027 | — | Mutabakat yeşil; açılış tabloları (vat_openings, payment_openings) > 0 | ön koşul | ✓ / ✓ |
+| 002'de Şirket Verisini Sıfırla | tablo tablo döküm: YALNIZ işlem geçmişine 'company.reset' (002) satırı; mantıksal özet aynı; Cari Listesi / Hesap Mizanı / KDV Özeti / Mutabakat aynı | açılış tabloları 0; cari hareket 0; kilit 03.01.2027 → 31.12.2026 (devir tabanı), kilit olayı [kilitlendi 03.01.2027 → 31.12.2026]; Mutabakat yeşil; zorunlu yedek adı var | F tablosu | ✓ / ✓ |
+| Zorunlu yedekten geri yükleme | yine yalnız işlem geçmişi farkı | Cari Listesi, Hesap Mizanı (Ocak), KDV Özeti (Ocak), Mutabakat = sıfırlamadan önceki; açılış tabloları geri | önceki sayılar | ✓ / ✓ |
+| Sıfırlamadan sonra Devri Geri Al | özet aynı | ön bilgi durmaz (neden yok, eklenen 0, silinen 5 / 8); Geri Al biter; Mutabakat yeşil; Kapalı Müşteri 3.889, O2 Tedarikçisi −4.800; devir satırı 0 | d4c2 §A a3 | ✓ / ✓ |
+Not: '001 bayt bayt aynı' sağlanamaz ve sağlanmamalı — 001 ortak katman, sıfırlama izi oraya yazılır (tasarım). İletiler iletiDenetimi'nden geçti (iç kod / İngilizce yok).
+
+## TUR 11 KABUL TABLOSU
+| Kabul | Veri | Karşılaştırma | Taban | Sonra |
+|---|---|---|---|---|
+| (d)(a) devirli Alacak Yaşlandırma | v2.5.1'in gerçek koduyla üretilmiş fikstür (d4a6-v251), iki seçenek | her cari dilimleri ('Faturasız' hariç) + özet devirli = devirsiz | Şüpheli Müşteri dışında AYNI; Şüpheli Müşteri dilimleri FARKLI (aşağıda) | aynı (kod yok — BAŞ MİMAR KARARI GEREKİYOR) |
+| (d)(a) Nakit Akış (aynı veri) | aynı | yetkisiz gözde cari akışları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön | KIRMIZI: yetkisiz gözde Mal Tedarikçisi 28.12.2026 1.200 çıkış yok, Yıl Müşterisi 700 'Faturasız' | GEÇTİ (overview.mjs) |
+| (d)(b) 'Faturasız Cari Alacağı' | ayırt edici veri (F1 Dekontlu Cari, F2 Vadeli Dekontlu Cari, F3 Fatura ve Dekont), iki seçenek | Faturasız satırları (cari, gün, tutar) devirli = devirsiz (≥ 5 satır); yönetici gözü küme | KIRMIZI | GEÇTİ |
+
+## DERS 59 TABLOSU (hangi yanlış kod bu testi geçerdi?)
+| Test | Olası yanlış yol | Bu veride sonuç |
+|---|---|---|
+| (d)(b) Faturasız | eski sıra (devir satırı önce dağıtılır) | F1'in 1.400 @ 01.10 satırı yerine 300 @ 01.01.2027 + 1.100 @ 01.10 → kırmızı (mutant d1 kırmızı) |
+| (d)(b) | devir kalemi fatura sayılmaz (taban) | yetkisiz gözde Satış faturası yerine Faturasız → kırmızı (mutant d2) |
+| (d)(a) | vade yerine devir günü | Şüpheli Müşteri dışı carilerde dilim kayar → kırmızı; Şüpheli Müşteri bu yüzden ayrık (karar bekliyor) |
+| (b) kilit-cari | bugün / yalnız tutar | kırmızı (mutant b1 / b2) |
+| (a) sırayla | önceki yıl / geri alma / çift fiş | kırmızı (a1 / a3 / a2b) |
+
+## DEVİR NEDEN DURDU — değişen ileti (önce / sonra, AYNEN; mahsupsuz ay iletisi, 'ne yapmalı' — yalnız düğmenin yılı = devredilen yılsa)
+ÖNCE: ["Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık 2026'yı mahsup edin, sonra devri yeniden başlatın."]
+SONRA: ["Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık 2026'yı mahsup edin, sonra devri yeniden başlatın.", "Ya da Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresindeki Sırayla Mahsup Et düğmesiyle 2026 yılının mahsubu yapılmamış aylarını ilk aydan başlayarak tek seferde mahsup edin, sonra devri yeniden başlatın."]
+Sırayla Mahsup Et'in kendi iletileri: yıl devredildiyse "<yıl> yılı devredildi; Sırayla Mahsup Et kullanılamaz. Geçen yılın mahsubunu düzeltmek için Yönetim › Yıl Sonu Devri'nde Devri Yenile'yi kullanın."; başka yıl "Sırayla Mahsup Et yalnız geçen yılın (<yıl>) mahsubu yapılmamış aylarını mahsup eder."; durunca "<Ay Yıl> ayında durdu: <tek ay ucunun engel cümlesi>".
+
 ## KANIT — eski kod kırmızısı (ayrı seyrek kopya /dev/shm/ktb-eski = t252-ktb-taban; yalnız YENİ test dosyaları + beklentisi değişen devir-d4a8-kdv-mahsup kopyalandı)
 | Koşu | TZ | Sonuç | Kırmızının nedeni (okundu) |
 |---|---|---|---|
