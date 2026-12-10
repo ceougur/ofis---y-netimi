@@ -313,3 +313,18 @@ YOK — bu turda yeni para / kapama kuralı çıkmadı (S-KTAPOS-1 = B, S-KTAPOS
 SÜRÜCÜ BAKIMINA GİRDİ (kâhin değil, `test/bagimsiz/muhasebe-surucu` — bu turda YAZILMAZ): sürücünün tahsilat eşlemesi her POS tahsilatını cari tahsilatı sanıyor; kaynak `kayit` (dosya
 tahsilatı) ve `stok` (stok satışı) POS tahsilatlarını programa yazamıyor (kc38 s187a RED #5 / #6 "kâhin kabul · program 404"). Bu yüzden kayıt / stok POS'unun devri sürücüde
 ÖLÇÜLEMEDİ; kanıtı yalnız `test/devir-ktapos2.test.mjs` (kabul) ve mutasyon. Ayrıca s165-b16-kdv-sirayla-mahsup'ta kâhin modeli koşu hatası (iki tarafta aynı) — kâhin bakımında.
+
+## 22. DOĞRULANMADI / DENENMEYEN
+
+- DOĞRULANMADI: `server/lib/ledger-rule-249/**` (YAZILMAZ) bekleyen POS izinin rolünden habersiz okuyor — devirli dosyada eski kural farkı hesabına iz satırı girebilir mi bakılmadı.
+- DOĞRULANMADI: Banka Fişi (erken valör) bulunan bekleyen POS satırı — durdurma iletisi kabul testinde var, valörü K'den önce bankaya geçmiş kısmi satırın ayrımı yalnız okumayla.
+- DENENMEYEN: devirli 100 bin dosyada hız (§8b); göç 63 → 67'nin düşük yükte süresi (§8a).
+- DENENMEYEN: muhasebe sürücüsünün TAM koşusu Europe/Istanbul'da (UTC'de taban = yeni; hedefli POS senaryoları iki TZ'de koşuldu); kayıt / stok POS tahsilatı sürücüde ölçülemiyor (§21).
+- DENENMEYEN: arayüz senaryosu (`test/e2e/**`) — bu tur ekrana yalnız Devir Raporu'nun bekleyen POS bölümünü ekledi; e2e'si birleşik sınamada (§20). Ekran yürüyüşü ana oturumda (§15).
+- DENENMEYEN: devirli dosyada kısmi taşınmış satışın İPTALİ (§19).
+- DENENMEYEN: Windows (CI'de; ajan çalışma dalına göndermez).
+- Ders 13: kabul testi sabit sahte saatle (2027-01-05), ayın 1'i / yıl sonu K = 31.12.2026 sınırında; hafta sonu ayrıca denenmedi.
+
+## 23. SONRAKİ SÜRÜME (20.11 kuralı)
+
+- `iletiler.mjs` kullanılmayan POS_KISMI_NEDEN cümleleri (temizlik), `profile.mjs`'in her çağrıda sütun denetimi (önemsiz maliyet), sürücünün kayıt / stok POS tahsilatı eşlemesi (§21).
