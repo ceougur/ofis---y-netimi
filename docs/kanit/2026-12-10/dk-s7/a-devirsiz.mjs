@@ -99,8 +99,7 @@ try {
     else if (k === "plan") await get(`/api/workspace/plans/${id}`, k);
     else {
       await get(`/api/workspace/accounts/${id}`, k);
-      await get(`/api/workspace/accounts/${id}/movements`, k);
-      await get(`/api/workspace/overview/ekstre?accountId=${id}&from=2026-01-01&to=2027-01-05`, k);
+      await get(`/api/workspace/overview/ekstre?account=${id}&from=2026-01-01&to=2027-01-05`, k); await get(`/api/workspace/report-center/cari-ekstre?account=${id}&from=2026-01-01&to=2027-01-05`, k);
       await get(`/api/workspace/invoices/returnable?side=${k === "B" ? "purchase" : "sale"}&account=${id}`, k);
     }
   }

@@ -3,13 +3,13 @@
 Kapsam: t252-s7-oncesi (476cae1d2) .. t252-s7-d (c319431b4) + 595a76c3d, 6b9b79fff, d87eea1ed.
 Yöntem: bulgu yalnız betikle gerçek programda zorla üretilince yazılır; betik ve ham çıktı docs/kanit/2026-12-10/dk-s7/.
 
-SÜREN KOŞU: (a) devirsiz eski ↔ yeni dökümü — a-kos.sh + a-devirsiz.mjs (sürdüren ajan betiği düzeltti: saat / alış no / iade tarih sırası — önceki hâli ilk adımda 400 ile düşüyordu), başladı 10.12 17:15 UTC, çıktı /root/destek-ortam/dk-s7/a/ (sonuç: bekleniyor)
+SÜREN KOŞU: yok (17:12 UTC)
 
 ## BULGULAR
 (henüz yok)
 
 ## (a)–(m)
-(doldurulacak)
+- (a) DENENDİ — a-devirsiz.mjs (yazma yolları: banka + POS 3 taksit, kasa açılışı, 4 cari, stok, satış / alış faturası, kilit öncesi / sonrası iadeler (kilit günü+57..+59), kart planı + tahsilat, POS ile ödenen fatura, POS mahsubu 06-20 / 07-20, KDV mahsubu Şubat–Mayıs, Dönem Kilidi 31.05, aynı gün tahsilat + iade (ders 31), kilitten sonra satış / stok çıkışı / tahsilat) eski (476cae1d2) ↔ yeni (c319431b4) × UTC / Europe/Istanbul; 121 uç (cari başına kart / ekstre / Rapor Merkezi ekstresi / iade arama, fatura başına ayrıntı, 64 Rapor Merkezi raporu, mizan, defter, Mutabakat, KDV, banka, mali tablolar). Adım günlükleri iki kodda AYNI (hepsi 200), farklar YALNIZ: rastgele kimlik (ettn, eventId, banka hesap kimliği), Mutabakat süresi, KDV Mahsup'ta yeni 'sirayla' nesnesi, cari kartında boş 'devirRole' alanı. Kilitli devirsiz dosyada Mutabakat iki kodda ok:true (yeni 'party:accounts-at-lock' yanlış alarm vermedi). Ham: a-kos.log, a-fark-tam.txt, a-eski-UTC.json.gz, a-yeni-UTC.json.gz.
 
 ## DOĞRULANMADI / DENENMEYEN / SONRAKİ SÜRÜME
 (doldurulacak)
