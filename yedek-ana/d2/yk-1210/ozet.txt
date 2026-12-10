@@ -12,3 +12,5 @@
 03:04:41 BİTTİ yk-cik-yeni-UTC çıkış 0
 03:04:43 BAŞLA yk-ktah-yeni-Europe_Istanbul (TZ=Europe/Istanbul) yük 6.28 4.28 3.48
 03:04:59 BİTTİ yk-ktah-yeni-Europe_Istanbul çıkış 0
+03:05:02 BAŞLA yk-ktah-eski-Europe_Istanbul (TZ=Europe/Istanbul) yük 7.20 4.64 3.62
+03:05:16 BİTTİ yk-ktah-eski-Europe_Istanbul çıkış 1
