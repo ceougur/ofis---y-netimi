@@ -1,0 +1,91 @@
+{
+ "ad": "b-v251-v-europe-istanbul",
+ "kod": "/root/destek-ortam/s7b1/v251",
+ "tz": "Europe/Istanbul",
+ "adimlar": [
+  {
+   "ad": "açılış",
+   "kilit": "2025-12-31",
+   "acilistaYeniGunluk": []
+  },
+  {
+   "ad": "Mutabakat Testi",
+   "status": 200,
+   "failures": [],
+   "ekranCumlesi": "yeşil / sarı (sapma yok)",
+   "yeniDenetim": null,
+   "yeniGunluk": []
+  },
+  {
+   "ad": "Genel Bakış",
+   "status": 200,
+   "mutabakatGeciyor": false
+  },
+  {
+   "ad": "yazım 1 (ilgisiz Kasa)",
+   "status": 200,
+   "hata": "",
+   "kapi": {
+    "path": "scoped",
+    "rejected": false,
+    "ms": 7
+   }
+  },
+  {
+   "ad": "yazım 2 (aynı cariye tahsilat: Müşteri Bir)",
+   "status": 200,
+   "hata": "",
+   "kapi": {
+    "path": "scoped",
+    "rejected": false,
+    "ms": 5
+   }
+  },
+  {
+   "ad": "arka plan taraması (yazımlardan sonra)",
+   "bulgular": [],
+   "yeniScanGunlugu": 0,
+   "zil": []
+  },
+  {
+   "ad": "Kilidi Kaldır → Yeniden Kilitle (aynı gün) → Mutabakat Testi",
+   "kaldir": 200,
+   "koy": 200,
+   "hata": [],
+   "failures": [],
+   "yeniDenetim": null,
+   "zil": [],
+   "sonGunluk": []
+  },
+  {
+   "ad": "yedek",
+   "status": 200,
+   "hata": ""
+  },
+  {
+   "ad": "devir ön izlemesi (K 2025-12-31)",
+   "baslat": 200,
+   "red": "",
+   "durum": "done",
+   "durdurur": [],
+   "uyarir": [
+    {
+     "kod": "aralik-mahsubu",
+     "baslik": "Önce Aralık Mahsubunu Yapın",
+     "neOldu": "Aralık 2025 KDV Mahsup Fişi yapılmamış."
+    },
+    {
+     "kod": "ice-aktarma",
+     "baslik": "İçe Aktarmaların Geri Alınması Kapanacak",
+     "neOldu": "31.12.2025 ve öncesinde yapılmış 1 içe aktarma var."
+    },
+    {
+     "kod": "yeniden-baslatma",
+     "baslik": "Program Yeniden Başlatılacak",
+     "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+    }
+   ],
+   "hata": ""
+  }
+ ]
+}
