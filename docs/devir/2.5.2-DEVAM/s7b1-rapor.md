@@ -9,6 +9,7 @@ Kanıt: docs/kanit/2026-12-10/s7b1-a, -b, -c (yeniden üretim, dört bakiye), -e
 ## SÜREN KOŞU
 - (14:12 UTC) Hazırlık bitti; sınıf (A) incelemesi başladı.
 - (14:40 UTC) A / B / C yeniden üretim, etki, ters sıra yeniden üretimi, yamalı kopyada beş alt test + KTB testi iki TZ BİTTİ. Süren: yamalı kopyada (B) komşu testleri iki TZ; sonra 7. soru İstanbul koşusu (parçalı).
+- (15:00 UTC) Yamalı kopyada (B) komşuları iki TZ 48 / 48; ters sıra + ölçüm yamayla farkli 0; 7. soru .test.mjs İstanbul beş parça BİTTİ (yalnız bilinen beş kırmızı). SÜREN: 7. soru e2e (42 dosya) parça 0 İstanbul (15:01 UTC başladı).
 
 ## EN BAŞTA — HÜKÜMLER
 
@@ -74,3 +75,24 @@ YAMALI KOPYADA: test/banka-210-onarim + test/s127-tek-kez-250 + test/t3hiz-esdeg
 
 - A sınıfı: yeni denetimin ağırlığı ve öğüdü (yama-a A1 ya da yalnız test A2). Ayrıca: yeni denetimin hiçbir ağırlık kararı yazılı değil (KTB raporu / BM-KTB-R'de yok) — tam tarama denetimlerinin düzeni (opening:519) mi, ledger:snapshot gibi uyarı mı, ikisinin birleşimi mi (A1) karar ister.
 - familyOf('party:accounts-at-lock') = 'all': tabanda bu sapma varken açılıştan sonraki ilk yazım tam kapıya düşer (ölçülen 13–36 ms küçük veride; büyük veride ölçülmedi — DOĞRULANMADI). 'party' ailesi ya da null önerisi kapı tasarımıdır.
+
+## KOMŞU TARAMASI (7. soru)
+
+KOMUT (s7 = a81f6f6e9): `git grep -l -E "party:accounts|failures|gateCount|ledger/integrity|accounts-at-lock" -- test` → 303 dosya: 176 `*.test.mjs` (liste s7b1-komsu/komsu-liste.txt), 42 `test/e2e/*` (s7b1-komsu/e2e-liste.txt), kalanı yardımcı / kâhin / fikstür (testlerin içinden koşar).
+EK GREP (açık bulundu): t3hiz bu ad kümesine HİÇ takılmıyor — denetimi `integrity.scan().findings` ile okuyor. `git grep -l -E "integrity\.(scan|run|check)|\.findings|scanInBackground"` 6 ek `*.test.mjs` verdi (s7b1-komsu/ek-liste-genis-grep.txt: banka-210-post-kesinti, devir-d3-damga, devir-ktb-o2-iki-sirket, ice-aktarma-istek-kimligi-248, reasoning, t3hiz-esdegerlik-250).
+
+İSTANBUL KOŞUSU (s7, `--test-concurrency=1`, her parça ≤ 13 dk; s7b1-komsu/p0*-europe-istanbul.tap; UTC tarafı ana oturumun 7. adım tam testi — üç parça, beşi dışında kırmızı yok):
+
+| Parça | Dosya | tests | pass | fail | iptal | atlanan | çıkış | Kırmızı (neden okundu) |
+|---|---|---|---|---|---|---|---|---|
+| p00 | 46 | 469 | 467 | 2 | 0 | 0 | 1 | banka-210-onarim v2.0.26 / v2.0.25 — 'engelleyen sapma' listesinde party:accounts-at-lock (A) |
+| p01 | 45 | 291 | 291 | 0 | 0 | 0 | 0 | — |
+| p02 | 45 | 505 | 505 | 0 | 0 | 0 | 0 | — |
+| p03 | 40 | 715 | 713 | 2 | 0 | 0 | 1 | s127 vi + v — failures ['party:accounts-at-lock'] (B) |
+| p04 (ek grep) | 6 | 42 | 41 | 1 | 0 | 0 | 1 | t3hiz H3 '5 store dışı yazım' — + 'party:accounts-at-lock ' (C) |
+| TOPLAM | 182 | 2.022 | 2.017 | 5 | 0 | 0 | — | YALNIZ bilinen beş; BAŞKA KIRMIZI YOK |
+
+KTB'NİN ÖLÇÜM AÇIĞI — NEDEN (KTB raporu docs/devir/2.5.2-DEVAM/ktb-rapor.md satır 36-58 ve 138-151 okundu):
+1. Yanlış alarm ölçümünün verisi yalnız SAĞLIKLI dosyalardı (v2.5.1 gerçek verisi kilitsiz / kilitli / devirli, O1 (a) / (b), 100 bin). Üç veri türü yoktu: (A) eski sürümün (v2.0.25 / 26) kilitli döneme yazdığı v20 dosyası + kapı dışı düzeltme, (B) v2.4.9'un Excel kartlı kilitli verisi (s127 fikstürü — Ters Kart'ı içeren TEK depo verisi), (C) store dışı yazım. Üçü de depoda fikstür / test olarak hazırdı; ölçüm 'yanlış alarm' sorusuna (sağlıklı veride kırmızı var mı) yanıt verdi, 'hangi dosyalarda gerçek fark var / hangi eski testin beklentisini değiştirir' sorusunu sormadı. Ders 17 (eski sürümlerin gerçek verisi) ve ders 10 (komşu listesi taramayla) burada eksik uygulandı.
+2. Komşu listesi (P1–P6) değişen DOSYALARIN konusuna göre elle seçildi (mutabakat / güvenilirlik, kaynak tarayıcılar, Nakit Akış, KDV, sıfırlama / donmuş defter, yaşlandırma) — yeni denetimin ÜRETTİĞİ adı (Mutabakat sonucunu okuyan testler: `failures`, `ledger/integrity`, `integrity.scan`) arayan bir `git grep` yapılmadı. Bu tarama banka-210-onarim ve s127'yi doğrudan verirdi; t3hiz yalnız `integrity.scan|findings` taramasıyla çıkar.
+3. ÖNERİ (süreç; BAŞ MİMAR KARARI): Mutabakat'a denetim ekleyen / değiştiren her turun komşu listesi, ders 60'a ek olarak, `git grep -l -E "ledger/integrity|failures|gateCount|integrity\.(scan|run)|\.findings"` taramasının bütün `*.test.mjs` dosyalarını içerir (bu incelemede 182 dosya, İstanbul'da ~28 dk).
