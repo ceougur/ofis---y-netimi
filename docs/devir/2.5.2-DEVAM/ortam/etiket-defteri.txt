@@ -29,3 +29,5 @@ t252-kc38-taban be4da99a3
 t252-ktapos2-taban a2564b477
 t252-s7-a a81f6f6e9
 t252-g1-taban a81f6f6e9
+# t252-s7-b = t252-s7-a + merge KTA-POS2 54553459a + merge G1 068f98305 (yerel, 10.12 14:4x; kopmada yoksa aynı iki birleşimle yeniden kurulur — D BM-G1-R)
+t252-s7-b 62d6f6da1
