@@ -1,2 +1,5 @@
-05:31:59 BAŞLADI; yük 6.64 4.79 4.36 13/301 24569; bellek 11 GB; disk 44G; /dev/shm boş 15G; grup bellek 5463 / 13674 MB, failcnt 1634891
-05:32:18 KOPYALAR: YENİ 171c5ccf7, ESKİ a95d08a5f + 7 dosya, O2 dadb5f026 + 1 dosya; ürün kodu farkı O2↔taban: 
+05:56:36 BAŞLADI; yük 3.25 4.40 5.27 5/250 12969; bellek 13 GB; disk 38G; /dev/shm boş 16G; grup bellek 10570 / 13674 MB, failcnt 1634891
+05:56:36 /root/destek-ortam/ana-yk/ktb-yeni yeniden kullanıldı (izlenen dosyalar geri alındı, izlenmeyenler silindi)
+05:56:37 /root/destek-ortam/ana-yk/ktb-eski yeniden kullanıldı (izlenen dosyalar geri alındı, izlenmeyenler silindi)
+05:56:37 /root/destek-ortam/ana-yk/o2-calisma yeniden kullanıldı (izlenen dosyalar geri alındı, izlenmeyenler silindi)
+05:56:37 KOPYALAR: YENİ 171c5ccf7, ESKİ a95d08a5f + 7 dosya, O2 dadb5f026 + 1 dosya; ürün kodu farkı O2↔taban: 
