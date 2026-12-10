@@ -186,9 +186,9 @@ satırı yok). Kalıcı sınama iki ucu da tutar.
 
 | Hedef | Uç | Sonuç | Ortak dosya | Etkileşen testler (birleşik ağaç, iki TZ) |
 | --- | --- | --- | --- | --- |
-| claude/epic-thompson-w0lc2l | 995ad0e3d | ÇAKIŞMASIZ (ağaç 007d2875c) | yok (yalnız belgeler) | gerek yok |
-| origin/claude/ajan-252-ktaiade | b3f69c1e5 | ÇAKIŞMASIZ (ağaç 2a42f9cfe) | yok (onlar: hof-invoices.js, hof-ui.css, archive-invoices, open-items, plan.mjs, obligation-queue, invoices.mjs) | (sürüyor — KTAIADE_TEST) |
-| origin/claude/ajan-252-kc38 | bf0c05b44 | ÇAKIŞMASIZ (ağaç dfc231f01) | yok (yalnız test/bagimsiz) | §11 kâhin koşuları bu birleşik ağaçta |
+| claude/epic-thompson-w0lc2l | 995ad0e3d; 12:20 UTC'de bf57634f6 | ÇAKIŞMASIZ (ağaç 007d2875c; yeni uçla 6b28bc5fd) | yok (yalnız belgeler; bf57634f6 yalnız KAYIT satırı ekledi) | gerek yok |
+| origin/claude/ajan-252-ktaiade | b3f69c1e5 | ÇAKIŞMASIZ (ağaç 2a42f9cfe) | yok (onlar: hof-invoices.js, hof-ui.css, archive-invoices, open-items, plan.mjs, obligation-queue, invoices.mjs) | 11 dosya (bu turun kabul + göç, KTA-POS, KTA-X, KTA-IS9 mahsup, KTA-IADE a / b-alış / b-iade / b-v251 / b-yenile / c) iki TZ: UTC 137 / 137, İstanbul 137 / 137, çıkış 0 (birleşik ağaç 4268970cb + bu dalın son test dosyası; kanıt `docs/kanit/2026-12-10/ktapos2-birlesik/`) |
+| origin/claude/ajan-252-kc38 | bf0c05b44; 12:20 UTC'de 5e52d5881 | ÇAKIŞMASIZ (ağaç dfc231f01; yeni uçla 567700651) | yok (yalnız test/bagimsiz; yeni uç yalnız kc38 raporu + kanıt + muhasebe README — kâhin modeli değişmedi) | §11 kâhin koşuları bu birleşik ağaçta |
 
 ## 13. CI LİSTESİ
 
