@@ -18,3 +18,5 @@
 03:06:13 BİTTİ yk-cik-yeni-Europe_Istanbul çıkış 0
 03:06:16 BAŞLA yk-cik-eski-yavas-UTC (TZ=UTC) yük 4.82 4.59 3.69
 03:06:46 BİTTİ yk-cik-eski-yavas-UTC çıkış 1
+03:06:48 BAŞLA yk-mobil-eski-UTC (TZ=UTC) yük 4.03 4.41 3.66
+03:06:50 BİTTİ yk-mobil-eski-UTC çıkış 1
