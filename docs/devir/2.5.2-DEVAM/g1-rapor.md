@@ -1,12 +1,138 @@
-# 2.5.2 DEVİR TURU G1 — rapor (TASLAK; bölümler bittikçe doldurulur)
+# 2.5.2 DEVİR TURU G1 — rapor (S-DKA611-1 = A'nın 'ikisi de içeride' alt sınıfı; BM-G1-0)
 
-SÜREN KOŞU: mutasyon (/root/destek-ortam/g1/out/mut; betik docs/kanit/2026-12-10/g1/g1-mutasyon.py; kopya /root/destek-ortam/g1/mut = 65130f3d4).
+Taban `t252-g1-taban` = a81f6f6e9. Yedek dalı `claude/ajan-252-g1`. Tasarım notu `docs/devir/2.5.2-DEVAM/g1-tasarim.md` (koddan önce). Kanıt `docs/kanit/2026-12-10/g1/`.
+SÜREN KOŞU: (bölümler bittikçe güncellenir — bkz. §15 DOĞRULANMADI / süren koşular)
 
-## 0. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞLAR
-1. 2.5.0'dan ÖNCE (2.4.9 kuralıyla) kilitlenmiş dönemde hem Kayıt Tarihi hem yükleme günü kilidin İÇİNDE olan Excel taksit kartında ('ikisi de içeride' — G1 sınıfı) "Excel'de ödenmiş"
-   kısım cari tarafta yükleme gününde gösterilir (2.5.1'deki gibi, Ana Defter'le aynı yer): Cari Mizanı'nın o iki gün arasındaki kesiti, Cari Ekstre'nin açılış satırının günü ve cari
-   kartındaki açılış satırının günü. G1 dosyası (iki TZ): Cari Mizanı 30.06 taban 2.400 / 600 / 1.800 → 2.400 / 0 / 2.400 (= Hesap 120 30.06); Cari Ekstre ve cari kartı açılış satırı
-   15.06 → 20.11.
-2. Başka gözlenebilir değişiklik YOK: (a) Kayıt Tarihi içeride / yükleme dışarıda, (b) 2.5.1'de kilitlenmiş, kilitsiz ve 2.5.0'dan sonra kilitlenmiş dosyalar taban ile aynı; Ana Defter,
-   yevmiye, Hesap Planı Mizanı, Hesap 120, Mutabakat'ın kural farkı dört dosyada iki TZ'de taban ile bayt bayt aynı; bakiye, Cari Listesi, Alacak Yaşlandırma, Açık Faturalar, plan kartı,
-   Taksit Tahsilatları aynı; devirli hâl (iki seçenek × iki TZ) taban ile aynı.
+## 0. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞLAR (yalnız bunlar)
+1. 2.5.0'dan ÖNCE (2.4.9 kuralıyla) kilitlenmiş dönemde Kayıt Tarihi VE yükleme günü kilidin İÇİNDE olan Excel taksit kartında ('ikisi de içeride' — G1 sınıfı) "Excel'de ödenmiş"
+   kısım cari tarafta yükleme gününde gösterilir (2.5.1'deki gibi, Ana Defter'in donmuş dönemde gösterdiği yer). G1 dosyası, iki TZ:
+   - Cari Mizanı 01.01–30.06: taban 2.400 / 600 / 1.800 → **2.400 / 0 / 2.400** (= Hesap 120 30.06 2.400 / 0 / 2.400 = v2.5.1).
+   - Cari Ekstre (Ayrıntılı) açılış satırı ("Açılış (devir) · 1. taksit" 600): taban 15.06.2026 → **20.11.2026** (= v2.5.1).
+   - cari kartında açılış satırının günü: taban 2026-06-15 → **2026-11-20** (= v2.5.1).
+2. Başka gözlenebilir değişiklik YOK (iki TZ, dört sınıf dosyası, okuma matrisi + kalıcı test):
+   - (a) Kayıt Tarihi içeride / yükleme dışarıda, (b) 2.5.1'de kilitlenmiş, kilitsiz dosya: taban ile AYNI (cari tarafı ve Ana Defter).
+   - Ana Defter, yevmiye, Hesap Planı Mizanı (bütün satırlar 30.06 / 30.11 / 31.12), Hesap 120, Mutabakat (Kural Değişikliği Farkı 2.400), Kural Farkı Düzeltme ön izlemesinin
+     satırları VE 'hangi kayıttan' listesi: dört dosyada taban ile bayt bayt AYNI.
+   - bakiye (1.800), Cari Listesi, Alacak Yaşlandırma, Açık Faturalar, plan kartının kendi satırları (20.11 'in' 600), Taksit Tahsilatları: AYNI.
+   - Devirli hâl (iki seçenek × iki TZ): devri durduran ileti, Kural Farkı Düzeltme Fişi, ön izleme / kuru koşu / takas ve devirli ↔ devirsiz sayılar taban ile AYNI (yalnız fiş kimliği
+     rastgele).
+   - 30.11 ve 31.12 kesitlerinde bütün sınıflarda sayı değişmez (fark yalnız 15.06 ↔ 20.11 arasındaki kesitlerde).
+
+## 1. DEĞİŞEN DOSYALAR (dosya sınırı içinde)
+| dosya | değişiklik |
+|---|---|
+| server/lib/ledger-opening.mjs | oldRulePinnedPlans'a `frozenInside` seçeneği (varsayılan false): 'iki yerleşim de bölgede' (eski maddelerin HEPSİ bölgede) kartı, eski maddelerinden biri donmuş satırlarda GERÇEKTEN varsa bağlı (+ JSDoc). Öbür dallar ve öbür işlevler DEĞİŞMEDİ. |
+| server/lib/account-lines.mjs | YALNIZ iki çağrı (ledgerPlansByAccount, ledgerPlansOf) `frozenInside: true` verir; POS / iz kollarına dokunulmadı. |
+| server/routes/plans.mjs | YALNIZ forAccount çağrısı `frozenInside: true` verir. |
+| test/kta2-g1-252.test.mjs | YENİ kalıcı test (9 test; dört sınıf birlikte + Ana Defter + yeniden kilit + devirli hâl). |
+| server/lib/accounts.mjs | DEĞİŞMEDİ (excelPaid pinnedOld'u zaten okuyor). |
+| server/routes/ledger.mjs (Ana Defter çağrısı) | DEĞİŞMEDİ (yazılmaz listesinde). |
+Göç YOK; client YOK; ci.yml YOK.
+
+## 2. TARAMA (OKUYUCU TABLOSU — `git grep -n "oldRulePinnedPlans\|pinnedOld\|excelPaid\|ledgerPlansByAccount\|ledgerPlansOf\|forAccount(\|allLedgers\|createAccountLines\|createObligationInput" -- server`)
+| okuyucu | dosya:satır | seçeneği alıyor mu | sınama |
+|---|---|---|---|
+| Ana Defter / yevmiye / Hesap Planı Mizanı / Mutabakat'ın Kural Değişikliği Farkı / Kural Farkı Düzeltme ön izlemesi | routes/ledger.mjs:228 | HAYIR | kalıcı test: Hesap Planı Mizanı + yevmiye + fişin satırları + 'hangi kayıttan' listesi = taban |
+| Cari kart haritası (bütün cariler): Cari Mizanı, Cari Listesi, Cari Hareketleri, Cari Tahsilat, Açık Faturalar (allLedgers), Genel Bakış, Mutabakat 'Kilit Günündeki Cari Bakiyeleri', Tek Yükümlülük Kuyruğu / Alacak Yaşlandırma, devir ön izleme / uygulama (plan-reader) | lib/account-lines.mjs:143 (ledgerPlansByAccount) | EVET | Cari Mizanı 3 kesit, Cari Listesi, Alacak Yaşlandırma, Açık Faturalar (matris), Mutabakat, devirli hâl |
+| Cari kart haritası (verilen cariler): şüpheli ↔ kuyruk kesiti, carinin defter bakiyesi (bank/doubtful.mjs) | lib/account-lines.mjs:179 (ledgerPlansOf) | EVET | eşdeğerlik iddiası: ledgerPlansOf([cari]) = ledgerPlansByAccount'un o carisi (pinnedOld dahil) |
+| Cari kartı (detay), WhatsApp önizlemesi (waFacts), cari satırı düzenleme denetimi | routes/plans.mjs:1907 (forAccount) | EVET | cari kartı açılış günü + bakiye |
+| Cari Ekstre (Ayrıntılı) | routes/report-center.mjs → allLedgers → account-lines | EVET (haritadan) | Cari Ekstre açılış satırı |
+| excelPaid (cari satırının günü) | lib/accounts.mjs:169 | okur (değişmez) | yukarıdakilerin hepsi |
+| journal() pinnedOld (Ana Defter'in madde yapısı) | lib/general-ledger.mjs:609 | Ana Defter'in kendi işaretini okur (değişmez) | Ana Defter iddiaları |
+| plan kartı (kartın kendi satırları) | routes/plans.mjs detail | pinnedOld'a bakmaz (üç kodda 20.11) | plan kartı satırı |
+
+## 3. YENİ TEST — KIRMIZI NEDENİ + YEŞİL (iki TZ; `kanit.mjs kos`)
+| koşu | sonuç | kanıt |
+|---|---|---|
+| sen UTC | GEÇTİ 9/9 | g1-sen-test2-UTC.{json,log} (commit 49a13bd ağacı) |
+| sen Europe/Istanbul | GEÇTİ 9/9 | g1-sen-test2-Europe-Istanbul.{json,log} |
+| taban UTC (YENİ test taban kopyasında) | BAŞARISIZ 8/9 — yalnız "'ikisi de içeride' (G1)" | g1-taban-test2-UTC.{json,log}; ham g1-test2-ham.txt |
+| taban Europe/Istanbul | BAŞARISIZ 8/9 — aynı test | g1-taban-test2-Europe-Istanbul.{json,log} |
+KIRMIZININ NEDENİ (iletide okundu, iki TZ aynı): 30.06 Cari Mizanı `+ '600,00 TL', '1.800,00 TL'` ↔ beklenen `'0,00 TL', '2.400,00 TL'` (Hesap 120 2.400 / 0 / 2.400); cari kartı açılış günü
+`'2026-06-15'` ↔ `'2026-11-20'`; Cari Ekstre satırı `15.06.2026` ↔ `20.11.2026`. Tabanda Ana Defter testi (fişin satırları + 'hangi kayıttan' listesi dahil), yeniden kilit testi ve üç devirli
+test GEÇTİ (bunlar 'değişmez' iddiaları — tabanla aynı olmaları beklenir).
+(İlk test sürümü — commit 258b37ed8: sen 9/9 iki TZ, taban 8/9 iki TZ, aynı neden; g1-{sen,taban}-test-*.)
+
+## 4. KABUL SAYILARI (görev metninin hedefleri)
+| hedef | sonuç (iki TZ) |
+|---|---|
+| G1 30.06 Cari Mizanı 2.400 / 0 / 2.400 = Hesap 120 | 2.400 / 0 / 2.400 ✔ (Hesap 120 2.400 / 0 / 2.400) |
+| Cari Ekstre satırı 20.11 | 20.11.2026 ✔ |
+| (a), (b), kilitsiz, 2.5.0'dan sonra kilitlenmiş = taban | AYNI ✔ ((b) 2.5.1'de kilitlenmiş sınıftır; 'kilitsiz' dosyada kilit yok; yeniden kilitli G1 = (b) ✔) |
+| Ana Defter / yevmiye / mizan / Hesap 120 / Mutabakat kural farkı bayt bayt taban | AYNI ✔ (matris özetleri + kalıcı test satır satır) |
+
+## 5. G1 TABLOSU (devirsiz; iki TZ'de AYNI — matris-{v251,taban,sen}-{UTC,Europe-Istanbul}.txt, karsilastir-sen.txt; kalıcı test)
+| sınıf | Cari Mizanı 30.06 B / A / Bakiye — 2.5.1 · taban · sen | Hesap 120 30.06 | Cari Ekstre açılış satırı — 2.5.1 · taban · sen | plan kartı | cari bakiye | Alacak Yaşlandırma |
+|---|---|---|---|---|---|---|
+| G1 'ikisi de içeride' | 2.400/0/2.400 · 2.400/600/1.800 · **2.400/0/2.400** | 2.400/0/2.400 | 20.11 · 15.06 · **20.11** | 20.11 'in' 600 (üçü) | 1.800 (üçü) | aynı (üçü; toplam 1.800) |
+| (a) Kayıt Tarihi içeride, yükleme 03.12 | 2.400/0/2.400 (üçü) | 2.400/0/2.400 | yok (01.01–30.11) (üçü) | 03.12 (üçü) | 1.800 | aynı |
+| (b) 2.5.1'de kilitlenmiş | 2.400/0/2.400 · 2.400/600/1.800 · 2.400/600/1.800 (S-SUR7-2 = A — 2.5.1 farkı beklenen) | 1.800/0/1.800 (net aynı) | yok · 15.06 · 15.06 | 03.12 | 1.800 | aynı |
+| kilitsiz | 2.400/0/2.400 · 2.400/600/1.800 · 2.400/600/1.800 (beklenen) | 1.800/0/1.800 | 20.11 · 15.06 · 15.06 | 20.11 | 1.800 | aynı |
+DEVİRLİ (iki TZ × iki seçenek — §8): G1, (b), kilitsiz devirli = devirsiz (bakiye 1.800, kart 1.800, Cari Mizanı 2027-01 1.800 Borçlu, Cari Ekstre son bakiye 1.800 B, Alacak Yaşlandırma
+aynı, Mutabakat temiz); taban = sen.
+
+## 6. OKUYUCU TABLOSU — bkz. §2 (her okuyucunun sınaması kalıcı testte ya da matriste).
+
+## 7. ANA DEFTER DEĞİŞMEZ
+- Okuma matrisi: dört dosyada iki TZ'de Hesap Planı Mizanı'nın bütün satırlarının özeti (30.06 / 30.11 / 31.12), yevmiye özeti + satır sayısı, Hesap 120, Mutabakat → taban = sen = v2.5.1
+  (karsilastir-sen.txt "ANA DEFTER taban = sen: True" ×8).
+- Kalıcı test (G1 dosyası): Hesap Planı Mizanı satır satır (30.06 / 30.11 / 31.12), yevmiye satır satır, Kural Farkı Düzeltme ön izlemesinin günü (01.12.2026), satırları (500 A 600,
+  519 A 1.800, 602 B 2.400) ve 'hangi kayıttan' listesi (15.06 kart maddesi: 120 −600 / 602 +2.400 / 519 −1.800; 20.11 açılış satırı yalnız donmuş defterde: 500 −600 / 120 +600) —
+  taban okumasıyla AYNI; tabanda da yeşil.
+- MUTASYON M1 (seçenek Ana Defter çağrısına da verilir) ilk koşuda YAŞADI: Ana Defter satırları, Mutabakat toplamı ve fişin hesap / yıl toplamları aynı kalıyor (donmuş dönem donmuş
+  satırlardan; güncel türetmenin değişen kart yapısı yalnız kayıt başına dağılımda görünüyor — m1-sonda-*.txt: M1'de kart maddesi 602 +2.400 / 519 −2.400, açılış satırı güncel türetmede de
+  var). 'hangi kayıttan' listesi iddiası eklendi (commit 73ec3c564) → ikinci koşuda M1 iki TZ'de ÖLDÜ. Not: M1'in kullanıcıya görünen tek etkisi Kural Farkı Düzeltme ön izlemesinin kayıt
+  dökümü olurdu (fiş tutarları aynı).
+
+## 8. DEVİRLİ HÂL (borc-alacak + sadece-bakiye × UTC + İstanbul; taban ve sen — devir-{taban,sen}-v249-g1-251-*.txt; kalıcı test 7–9)
+| adım | sonuç (taban = sen, dört koşuda aynı) |
+|---|---|
+| ön izleme 1 | done |
+| devir denemesi (fişsiz) | 409 — ön denetim, TEK neden `kural-farki` |
+| ileti AYNEN (neOldu) | "Kilitli dönemde (30.11.2026 ve öncesi) 2 kayıtta düzeltilmemiş Kural Değişikliği Farkı var; Kural Farkı Düzeltme Fişi'nin yazacağı tutar 2.400,00 TL (500 Sermaye alacak 600,00 TL, 519 Eşleştirilecek Açılış Bakiyeleri alacak 1.800,00 TL ve 602 Diğer Gelirler (...) borç 2.400,00 TL)." |
+| dört alan | ne oldu (yukarıda) · neden "Kilitli dönemin defteri eski kuralla donmuş; fark düzeltilmeden devredilirse arşivin kapanışı güncel kuralla tutmaz." · ne yapmalı (3 adım, fiş tarihi 01.12.2026) · nereye "Yönetim › Sistem › Kural Farkı Düzeltme Fişi" — iç kod / İngilizce yok |
+| Kural Farkı Düzeltme Fişi | 200 — Fiş 2026-000001, 01.12.2026, satırlar 500 A 600 / 519 A 1.800 / 602 B 2.400 |
+| fişten sonra ön izleme / kuru koşu / takas | done / done (nedenler yok) / done — D4a TUR 13'ün 'Devir Denetimi Tutmadı' bulgusu bu dosyada YENİDEN ÜRETİLMEDİ |
+| devirli = devirsiz | EVET: bakiye 1.800, kart 1.800, Cari Mizanı 2027-01 "1.800,00 TL Borçlu", Cari Ekstre son bakiye "1.800,00 TL B", Alacak Yaşlandırma aynı, Mutabakat temiz |
+Not: Cari Ekstre'nin devirli / devirsiz ilk satır ETİKETİ farklı ("Açılış (devir) / Devir Açılışı" ↔ "Devir / Dönem başı bakiye") — bakiye aynı; taban ile aynı (bu turun değişikliği değil).
+
+## 9. 100 BİN BAYT BAYT
+(hız ölçümünün yanıt özetleri — §11)
+
+## 10. DERS 59 (hangi yanlış kod bu testi geçerdi?) ve MUTANT TABLOSU (iki TZ; kopya /root/destek-ortam/g1/mut; betik g1-mutasyon.py; ham mutasyon/ ve mutasyon-ilk/)
+| mutant | ilk koşu (test 258b37ed8) | son koşu (test 73ec3c564) | yakalayan iddia |
+|---|---|---|---|
+| M1 seçenek Ana Defter çağrısına da verilir | YAŞADI (UTC, İst) | ÖLDÜ (UTC, İst) | Ana Defter testi: Kural Farkı Düzeltme 'hangi kayıttan' listesi |
+| M2 'GERÇEKTEN var' koşulu atlanır | YAŞADI | YAŞADI | — ULAŞILAMAZ DURUM (aşağıda) |
+| M3 'hepsi bölgede' → 'biri bölgede' | YAŞADI | YAŞADI | — ULAŞILAMAZ DURUM (aşağıda) |
+| M4a ledgerPlansByAccount seçeneksiz | ÖLDÜ | ÖLDÜ | G1: 30.06 Cari Mizanı (Alacak 600 / Bakiye 1.800) |
+| M4b ledgerPlansOf seçeneksiz | ÖLDÜ | ÖLDÜ | G1: harita eşdeğerliği (pinnedOld 1 ↔ yok) |
+| M4c forAccount seçeneksiz | ÖLDÜ | ÖLDÜ | G1: cari kartı açılış günü 2026-06-15 ↔ 2026-11-20 |
+| M5 seçenek her kartta, bölge denetimi olmadan | ÖLDÜ (6 başarısız) | ÖLDÜ | (b), kilitsiz, D4a TUR 13 O1 testi (b) sınıfı |
+M2 / M3 neden ulaşılamaz (sonda-UTC.txt — mine ve taban): kilitli döneme Kayıt Tarihi düşen kart Excel'den YÜKLENMEZ (200, created 0, neden "Kartın Kayıt Tarihi (10.06.2026; …) kapatılmış
+(kilitli) dönemde … kart açılmadı."); G1 kartı SİLİNEMEZ (409 period-locked); Silinenler'den geri alma kilitli dönemde reddedilir; kilit kaldırılınca (200) eski kurallı bölge silinir, yeniden
+kilit 2.5.x kuralıyla (bölge değil — kalıcı testte). Yani 'bölgede ama donmuş satırlarda maddesi yok' (M2) ve 'Kayıt Tarihi bölgede, yükleme bölgede, eski maddelerden biri bölge dışında'
+(M3: eski maddeler = Kayıt Tarihi + açılış satırları; ikisi de bölgedeyse hepsi bölgede — tek açılış satırlı kartta 'biri' = 'hepsi') program yoluyla kurulamıyor. Çok satırlı açılışlı
+(Excel'de iki ödeme satırı, biri kilitten sonra) kart M3'ü ayırt ederdi — ama kilitli döneme kart yüklenemediği ve kilitli dönemdeki karta satır eklenemediği için o da ulaşılamaz.
+Eksik test sayılmaz; SONRAKİ SÜRÜME (2.5.1'E BIRAK kuralı — yaşayan mutantın gösterdiği eksik test): veritabanına doğrudan yazılmış birim düzeyinde test (yalnız oldRulePinnedPlans).
+
+## 11. HIZ (100 bin temiz veri) — §15'e bakın (süren / DOĞRULANMADI)
+
+## 12. KÂHİN / SÜRÜCÜ — §15'e bakın
+
+## 13. KOMŞU (ders 10 / 58 / 60) — §15'e bakın
+
+## 14. KURU BİRLEŞİM (zorunlu; `git merge-tree --write-tree`)
+| hedef | uç | sonuç |
+|---|---|---|
+| claude/epic-thompson-w0lc2l | 995ad0e3d | ÇAKIŞMASIZ (ağaç bde9f2acc) — taban sonrası server değişikliği yok |
+| origin/claude/ajan-252-ktapos2 | b039297c7 | ÇAKIŞMASIZ (ağaç 32d917c04) — routes/ledger.mjs (POS izi, payments / stock_moves), devir/plan-reader.mjs; oldRulePinnedPlans / ledgerPlans* dokunulmamış |
+| origin/claude/ajan-252-kc38 | 9a9ec7db0 | ÇAKIŞMASIZ (ağaç d264ec314) — yalnız test/bagimsiz/** (kâhin) |
+| dördü birlikte | 8789ca9dc (yerel, gönderilmedi) | ÇAKIŞMASIZ — birleşik ağaçta etkileşen testler: §15 |
+
+## 15. DOĞRULANMADI / SÜREN
+(doldurulacak)
+
+## 16. YENİDEN ÜRETİM (görev (5))
+G1 ve kilitsiz fikstürleri v2.4.9 (ccf0b0cab) → v2.5.1 (2525b2f98) GERÇEK koduyla, uretim.json komutları AYNEN (TZ=UTC) bir kez yeniden üretildi; sen kodunda okuma (g1-oku) depodaki
+fikstürle 18 alanın 18'inde AYNI (Ana Defter özetleri dahil). Kanıt yeniden-uretim/ (uret.sh, uret.log, oku-*, sha256.txt, karsilastirma.txt).
