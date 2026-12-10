@@ -88,22 +88,24 @@ try {
 
   // ---------- okuma ----------
   const dump = {};
-  const get = async url => {
+  const get = async (url, tag = "") => {
     const r = await api.get(url);
-    dump[url.replace(/[0-9a-z]+-[0-9a-f]{8}-[0-9a-f-]{27}/g, "<id>")] = { status: r.status, data: r.data };
+    dump[tag + url.replace(/[0-9a-z]+-[0-9a-f]{8}-[0-9a-f-]{27}/g, "<id>")] = { status: r.status, data: r.data };
   };
   const ids = { A, B, C, D, U, plan: plan.id };
   for (const u of ["/api/workspace/accounts", "/api/workspace/accounts/group-summary", "/api/workspace/ledger", "/api/workspace/ledger/integrity", "/api/workspace/overview", "/api/workspace/overview/mizan", "/api/workspace/overview/nakit-akisi", "/api/workspace/overview/vade-takip", "/api/workspace/invoices", "/api/workspace/stock", "/api/workspace/tax", "/api/workspace/tax/vat-offset", "/api/workspace/plans", "/api/workspace/cash", "/api/workspace/cheques", "/api/workspace/dues", "/api/workspace/profile", `${BANK}/summary`, `${BANK}/balances`, `${BANK}/sub-trial`, `${BANK}/accounts`, `${BANK}/movements`, `${BANK}/pos/sales`, `${BANK}/pos/calendar`, `${BANK}/pos/commission-invoices`, "/api/workspace/financial-statements/income-statement", "/api/workspace/financial-statements/balance-sheet", "/api/workspace/financial-statements/stock-valuation"]) await get(u);
   for (const [k, id] of Object.entries(ids)) {
-    if (k === "U") await get(`/api/workspace/stock/${id}`);
-    else if (k === "plan") await get(`/api/workspace/plans/${id}`);
+    if (k === "U") await get(`/api/workspace/stock/${id}`, k);
+    else if (k === "plan") await get(`/api/workspace/plans/${id}`, k);
     else {
-      await get(`/api/workspace/accounts/${id}`);
-      await get(`/api/workspace/overview/ekstre?accountId=${id}`);
-      await get(`/api/workspace/invoices/returnable?side=${k === "B" ? "purchase" : "sale"}&account=${id}`);
+      await get(`/api/workspace/accounts/${id}`, k);
+      await get(`/api/workspace/accounts/${id}/movements`, k);
+      await get(`/api/workspace/overview/ekstre?accountId=${id}&from=2026-01-01&to=2027-01-05`, k);
+      await get(`/api/workspace/invoices/returnable?side=${k === "B" ? "purchase" : "sale"}&account=${id}`, k);
     }
   }
-  for (const row of side.server.app.store.all("SELECT id FROM invoices ORDER BY rowid")) await get(`/api/workspace/invoices/${row.id}`);
+  let n = 0;
+  for (const row of side.server.app.store.all("SELECT id FROM invoices ORDER BY rowid")) await get(`/api/workspace/invoices/${row.id}`, `F${n++}`);
   const rc = await api.get("/api/workspace/report-center");
   const list = rc.data?.data?.reports || rc.data?.data?.list || rc.data?.reports || [];
   dump.__rcCount = list.length;
