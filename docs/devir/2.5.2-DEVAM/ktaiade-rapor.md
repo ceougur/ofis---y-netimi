@@ -2,7 +2,7 @@
 
 Taban: t252-kta2-taban (2b5262568). Yedek dalı: claude/ajan-252-ktaiade.
 
-SÜREN KOŞU: yok.
+SÜREN KOŞU: kâhin karşılaştırması (test:kahin-cari, test:kahin-defter, test:surucu-muhasebe; iki TZ) — başlangıç 10.12 05:19 UTC, kanıt /root/destek-ortam/ktaiade/kanit (ktaiade-kahin-*).
 
 ## 0 — Tasarım ve taban yeniden üretimi
 - docs/devir/2.5.2-DEVAM/ktaiade-tasarim.md (commit b3a566475); ham çıktı docs/kanit/2026-12-10/ktaiade-0/ (iki TZ sayıları aynı).
@@ -17,3 +17,16 @@ SÜREN KOŞU: yok.
 - Tabanda kırmızı (ayrı kopya /dev/shm/ktaiade-eski, t252-kta2-taban, yalnız yeni test): 'devirli Açık Faturalar özeti = devirsiz' — gelen [Açık Alacak 1.100, Açık Borç 600], beklenen
   [1.700, 600]. Ham: kanıt ktaiade-a-eski-UTC.
 - Yeşil: UTC (ktaiade-a-UTC 10/10), Europe/Istanbul (ktaiade-a-Istanbul 10/10); yalnız (a) commit'i (5b88aec29) ayrı kopyada UTC 10/10 (ktaiade-a-yalniz-commit-UTC).
+
+## (b) S-DKD2-3 = A — commit'ler c4f8f5f22 (sunucu), de54f7421 (istemci + e2e), 9d83f483a (Yenile), aa1932a83 (alıştan iade), e82635dec (v2.5.1)
+- Devirden sonra geçen yılın (arşivdeki) faturasına iade: arama listesinde '<yıl> (Devredilmiş Yıl)' grubu, salt okunur ayrıntı (arsiv:<yıl>:<fatura>), iade edilebilir = arşiv miktarı −
+  arşivdeki iadeler − yeni yıldaki iadeler; yazımda bağ açık faturada devir kalemine, kapanmış / taksitli faturada '' + arşiv başvurusu (archive_refs, devir_run '' — kullanıcıya ait,
+  Devri Yenile silmez); defter / KDV / stok iade ayında, yeni yılda; e-Belge BillingReference asıl belge no + tarih. Arşiv dosyası iadeden önce / sonra bayt bayt aynı.
+- Testler (iki TZ yeşil, tabanda kırmızı — neden 'arama listesinde geçen yılın faturası yok'): devir-ktaiade-b-iade (7), -b-yenile (3), -b-alis (3), -b-v251 (2), e2e senaryo-ktaiade-iade-devir-252 (19).
+- Yenile ilk yazımda kırmızı (önceki commit de54f7421: başvuru devrin çalışma kimliğiyle → Yenile'de silindi, peşin faturanın iade kartında asıl fatura no boş) → 9d83f483a ile yeşil.
+
+## (c) D4a TUR 14 İş 3 — commit bf5806229
+- Devir planı açık alıştan iade kalemini 'Devir: <no> Alıştan İade (<gün>)' yazar (önce 'Devir: Cari Kalemi (<gün>)'); open-items returns: true ile 'sale' / isReturn satırı (devirsizle aynı:
+  S1 120, S2 70 — Ocak geri ödemesi 50). Varsayılan AYNEN.
+- BAŞ MİMAR KARARI GEREKİYOR: Açık Faturalar çağrısı (routes/report-center.mjs, sınır dışı) returns: true vermeli — öneri yaması + kanıt (yamayla Açık Faturalar devirli = devirsiz: 120 / 70).
+  Alacak Yaşlandırma dilimi devirli 1–30 (devir özet satırı K+1) ↔ devirsiz Vadesi Gelmemiş — receivable-aging (sınır dışı) kararı. Satıştan iade için devir kalemi yok (net satır).
