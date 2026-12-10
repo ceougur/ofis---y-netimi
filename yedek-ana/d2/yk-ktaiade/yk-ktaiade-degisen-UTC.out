@@ -1,0 +1,137 @@
+TAP version 13
+# Subtest: D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnasının gerekçesi (kaynak taraması)
+    # Subtest: tarama boş değil (ders 4): devir uygulayıcısının yazımları ve evrak olayının eklemesi bulunur
+    ok 1 - tarama boş değil (ders 4): devir uygulayıcısının yazımları ve evrak olayının eklemesi bulunur
+      ---
+      duration_ms: 2.969783
+      type: 'test'
+      ...
+    # Subtest: devir_run / devir_open_minor'ı yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi yok)
+    ok 2 - devir_run / devir_open_minor'ı yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi yok)
+      ---
+      duration_ms: 23.866703
+      type: 'test'
+      ...
+    # Subtest: sıfırlama istisnası dar (diş): app.mjs'in listesi dışında, başka tabloda ya da dinamik INSERT varken istisna yok
+    ok 3 - sıfırlama istisnası dar (diş): app.mjs'in listesi dışında, başka tabloda ya da dinamik INSERT varken istisna yok
+      ---
+      duration_ms: 0.366441
+      type: 'test'
+      ...
+    # Subtest: vat_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+    ok 4 - vat_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+      ---
+      duration_ms: 22.517657
+      type: 'test'
+      ...
+    # Subtest: payment_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+    ok 5 - payment_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+      ---
+      duration_ms: 47.681328
+      type: 'test'
+      ...
+    # Subtest: vat_invoice_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+    ok 6 - vat_invoice_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+      ---
+      duration_ms: 22.72952
+      type: 'test'
+      ...
+    # Subtest: evrak olayının yeni durumu (to_status) yalnız eklemede yazılır: hiçbir UPDATE cheque_events to_status'a ya da devir_run'a dokunmaz
+    ok 7 - evrak olayının yeni durumu (to_status) yalnız eklemede yazılır: hiçbir UPDATE cheque_events to_status'a ya da devir_run'a dokunmaz
+      ---
+      duration_ms: 19.920431
+      type: 'test'
+      ...
+    # Subtest: ders 27 / diş: tarayıcı çok satırlı ve CRLF'li deyimi bulur; eklenen bir yazıcı yakalanır
+    ok 8 - ders 27 / diş: tarayıcı çok satırlı ve CRLF'li deyimi bulur; eklenen bir yazıcı yakalanır
+      ---
+      duration_ms: 0.176416
+      type: 'test'
+      ...
+    1..8
+ok 1 - D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnasının gerekçesi (kaynak taraması)
+  ---
+  duration_ms: 141.281538
+  type: 'suite'
+  ...
+# (node:20957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatır (devirli = devirsiz)
+    # Subtest: ön koşul (ders 3): devirli dosyada ≤K faturalar arşivde (sayfa 404), yerlerinde fatura sınıfı devir kalemi (Borç Yaz / Alacak Yaz satırı)
+    ok 1 - ön koşul (ders 3): devirli dosyada ≤K faturalar arşivde (sayfa 404), yerlerinde fatura sınıfı devir kalemi (Borç Yaz / Alacak Yaz satırı)
+      ---
+      duration_ms: 13.418049
+      type: 'test'
+      ...
+    # Subtest: A — tam kapama: 05.01 alış 600, Mahsup 600 (kalem S1) → alış 0 / 600 / [Mahsup 600]; S1 kalanı 600; bakiye 900; 120 = 1.500
+    ok 2 - A — tam kapama: 05.01 alış 600, Mahsup 600 (kalem S1) → alış 0 / 600 / [Mahsup 600]; S1 kalanı 600; bakiye 900; 120 = 1.500
+      ---
+      duration_ms: 72.132942
+      type: 'test'
+      ...
+    # Subtest: B — kısmi + ikinci Mahsup: 06.01 alış 960; Mahsup 400 → 560 / 400 (S1 kalanı 200); Mahsup 200 → 360 / 600, S1 tükenir (aday kaybolur), fazlası 409
+    ok 3 - B — kısmi + ikinci Mahsup: 06.01 alış 960; Mahsup 400 → 560 / 400 (S1 kalanı 200); Mahsup 200 → 360 / 600, S1 tükenir (aday kaybolur), fazlası 409
+      ---
+      duration_ms: 72.979753
+      type: 'test'
+      ...
+    # Subtest: C — Mahsup satırı silinince alış faturası yeniden açılır: 400'lük satır silinir → 760 / 200; S1 kalanı 400 (aday geri gelir)
+    ok 4 - C — Mahsup satırı silinince alış faturası yeniden açılır: 400'lük satır silinir → 760 / 200; S1 kalanı 400 (aday geri gelir)
+      ---
+      duration_ms: 17.313144
+      type: 'test'
+      ...
+    # Subtest: D — ters yön: ≤K açık ALIŞ (Alacak Yaz kalemi 960) ↔ 07.01 satış 360, Mahsup satış sayfasından → satış 0 / 360; alış kalemi kalanı 600
+    ok 5 - D — ters yön: ≤K açık ALIŞ (Alacak Yaz kalemi 960) ↔ 07.01 satış 360, Mahsup satış sayfasından → satış 0 / 360; alış kalemi kalanı 600
+      ---
+      duration_ms: 48.468995
+      type: 'test'
+      ...
+    # Subtest: E — karşı belgenin sayfası: devirsizde Mahsup ≤K satışın (S2) sayfasından; devirlide S2 arşivde (404) → yeni alışın sayfasından; ikisinde alış 0 / 120, S2 kalanı 180
+    ok 6 - E — karşı belgenin sayfası: devirsizde Mahsup ≤K satışın (S2) sayfasından; devirlide S2 arşivde (404) → yeni alışın sayfasından; ikisinde alış 0 / 120, S2 kalanı 180
+      ---
+      duration_ms: 44.674698
+      type: 'test'
+      ...
+    # Subtest: F — aynı adlı ikinci cari değişmez: bakiye 600, kalemi / faturası 600 açık, mahsubu yok
+    ok 7 - F — aynı adlı ikinci cari değişmez: bakiye 600, kalemi / faturası 600 açık, mahsubu yok
+      ---
+      duration_ms: 3.419213
+      type: 'test'
+      ...
+# (node:20957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: G — K+1'de kilit (10.01.2027; KİLİT 4b-3 devir dalı): faturaların durumu değişmez; kilitli Mahsup silinemez
+    ok 8 - G — K+1'de kilit (10.01.2027; KİLİT 4b-3 devir dalı): faturaların durumu değişmez; kilitli Mahsup silinemez
+      ---
+      duration_ms: 374.422862
+      type: 'test'
+      ...
+# KTA-IS9 {"tz":"UTC","A":{"devirsiz":{"kayit":[200,""],"etiket":"fatura","alis":{"acik":0,"odenen":600,"durum":"paid","kapatan":[["offset",600]]},"s1":600,"bakiye":900,"h120":1500},"devirli":{"kayit":[200,""],"etiket":"Borç Yaz","alis":{"acik":0,"odenen":600,"durum":"paid","kapatan":[["offset",600]]},"s1":600,"bakiye":900,"h120":1500}},"B":{"devirsiz":{"m1":[200,"",true],"ara":{"alis":{"acik":560,"odenen":400,"durum":"overdue","kapatan":[["offset",400]]},"s1":200},"m2":[200,""],"son":{"alis":{"acik":360,"odenen":600,"durum":"overdue","kapatan":[["offset",400],["offset",200]]},"s1":null,"s2":300},"fazla":[409,"offset-counter-not-open"],"bakiye":-60},"devirli":{"m1":[200,"",true],"ara":{"alis":{"acik":560,"odenen":400,"durum":"overdue","kapatan":[["offset",400]]},"s1":200},"m2":[200,""],"son":{"alis":{"acik":360,"odenen":600,"durum":"overdue","kapatan":[["offset",400],["offset",200]]},"s1":null,"s2":300},"fazla":[409,"offset-counter-not-open"],"bakiye":-60}},"C":{"devirsiz":{"sil":200,"alis":{"acik":760,"odenen":200,"durum":"overdue","kapatan":[["offset",200]]},"s1":400,"bakiye":-60},"devirli":{"sil":200,"alis":{"acik":760,"odenen":200,"durum":"overdue","kapatan":[["offset",200]]},"s1":400,"bakiye":-60}},"D":{"devirsiz":{"kayit":[200,""],"etiket":"fatura","satis":{"acik":0,"odenen":360,"durum":"paid","kapatan":[["offset",360]]},"p0":600,"bakiye":-600},"devirli":{"kayit":[200,""],"etiket":"Alacak Yaz","satis":{"acik":0,"odenen":360,"durum":"paid","kapatan":[["offset",360]]},"p0":600,"bakiye":-600}},"E":{"devirsiz":{"kayit":[200,""],"alis":{"acik":0,"odenen":120,"durum":"paid","kapatan":[["offset",120]]},"s2":180},"devirli":{"kayit":[200,""],"alis":{"acik":0,"odenen":120,"durum":"paid","kapatan":[["offset",120]]},"s2":180}},"G":{"devirsiz":{"kilit":200,"sil":409,"pa":{"acik":0,"odenen":600,"durum":"paid","kapatan":[["offset",600]]},"pb":{"acik":760,"odenen":200,"durum":"overdue","kapatan":[["offset",200]]},"sy":{"acik":0,"odenen":360,"durum":"paid","kapatan":[["offset",360]]},"pc":{"acik":0,"odenen":120,"durum":"paid","kapatan":[["offset",120]]}},"devirli":{"kilit":200,"sil":409,"pa":{"acik":0,"odenen":600,"durum":"paid","kapatan":[["offset",600]]},"pb":{"acik":760,"odenen":200,"durum":"overdue","kapatan":[["offset",200]]},"sy":{"acik":0,"odenen":360,"durum":"paid","kapatan":[["offset",360]]},"pc":{"acik":0,"odenen":120,"durum":"paid","kapatan":[["offset",120]]}}},"H":{"devirsiz":{"offsetDenetimi":[true,0],"mutabakat":true,"acikOzet":[["Açık Alacak","1.180,00 TL"],["Açık Borç","1.360,00 TL"]],"acikAlislar":[["A-PB","760,00 TL"]],"yaslandirma":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","600,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","600,00 TL"],["Toplam","600,00 TL"],["Faturasız Alacak (dilimlere dahil)","0,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]],"kart":{"bakiye":-180,"gecikmis":0},"h120":420,"ad":"devirsiz"},"devirli":{"offsetDenetimi":[true,0],"mutabakat":true,"acikOzet":[["Açık Alacak","1.180,00 TL"],["Açık Borç","1.360,00 TL"]],"acikAlislar":[["A-PB","760,00 TL"]],"yaslandirma":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","600,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","600,00 TL"],["Toplam","600,00 TL"],["Faturasız Alacak (dilimlere dahil)","0,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]],"kart":{"bakiye":-180,"gecikmis":0},"h120":420,"ad":"devirli"}}}
+    # Subtest: H — bütünlük (invoice:offset) temiz; Açık Faturalar / Alacak Yaşlandırma özetleri, cari kartı ve 120 devirli = devirsiz (120 = 420)
+    ok 9 - H — bütünlük (invoice:offset) temiz; Açık Faturalar / Alacak Yaşlandırma özetleri, cari kartı ve 120 devirli = devirsiz (120 = 420)
+      ---
+      duration_ms: 53.375102
+      type: 'test'
+      ...
+    1..9
+ok 2 - KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatır (devirli = devirsiz)
+  ---
+  duration_ms: 2838.30345
+  type: 'suite'
+  ...
+1..2
+# tests 17
+# suites 2
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3148.826131
+
+[kanit] yk-ktaiade-degisen-UTC: GEÇTİ · çıkış 0 · 17/17 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit b3f69c1 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
