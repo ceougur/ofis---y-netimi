@@ -41,9 +41,9 @@ def bolum(baslik, metin, bitis):
     return '\n'.join(t[b[0]:son]).strip()
 
 
-TABAN = 't252-d2-birlesim'
+TABAN = 't252-ktb-taban'  # 10.12.2026: çalışma dalının ucu (D BM-KTB-0); önceki t252-d2-birlesim = c5579a16e
 UC = _git('rev-parse', '--short=9', TABAN + '^{commit}').strip()
-assert UC == 'c5579a16e', UC
+assert UC == 'a95d08a5f', UC
 
 ADIM6 = tek('6. DEVİR KOD TURU B', IS)
 LIMIT_NOTU = tek('LİMİT NOTU (baş mimar): 6 ile', IS)
@@ -65,9 +65,9 @@ D4C4_DOGR = bolum('## DOĞRULANMADI', I4C4, 'D4c TUR 3 RAPORU')
 IS_D = tek("8. TUR 11'İN İKİ DOĞRULANMAMIŞ KABULÜ", I4A14)  # D4a TUR 14 İş 8
 R11_16 = bolum('## 16. DOĞRULANMADI / DENENMEYEN / BİLİNEN SINIRLAR', R4A11, '## 17.')
 
-KTB = f"""Sen DestekOfis projesinde 2.5.2'nin DEVİR KOD TURU B kod ajanısın (KTB; DEVİR YERİ — kullanıcı 02.12.2026: "devir işine hep bir ajan çalışacak şekilde yapalım"; eforun high). İŞİN DÖRT MADDE: (a) KDV Mahsup Fişi'nde 'Sırayla Mahsup Et' düğmesi, (b) Mutabakat'ta kilit anındaki cari hesapları denetimi, (c) iki şirketli dosyada devir + Şirket Verisini Sıfırla sınaması, (d) TUR 11'in iki doğrulanmamış kabulü. Bunlar 05.12'de limit yüzünden sonraki sürüme bırakılmış, kullanıcı aynı gün 2.5.2'ye geri almıştı. AYNI ANDA dört ajan çalışıyor (KTA-X: bankaya geçmemiş POS satışının devri; KTA-HAZIR: Mahsup Et'te devir kalemi + devirde cari türü; kâhin bakımı; CI kararlılık) — dosya sınırı aşağıda; onların yerlerine dokunma.
+KTB = f"""Sen DestekOfis projesinde 2.5.2'nin DEVİR KOD TURU B kod ajanısın (KTB; DEVİR YERİ — kullanıcı 02.12.2026: "devir işine hep bir ajan çalışacak şekilde yapalım"; eforun high). İŞİN DÖRT MADDE: (a) KDV Mahsup Fişi'nde 'Sırayla Mahsup Et' düğmesi, (b) Mutabakat'ta kilit anındaki cari hesapları denetimi, (c) iki şirketli dosyada devir + Şirket Verisini Sıfırla sınaması, (d) TUR 11'in iki doğrulanmamış kabulü. Bunlar 05.12'de limit yüzünden sonraki sürüme bırakılmış, kullanıcı aynı gün 2.5.2'ye geri almıştı. AYNI ANDA iki ajan daha çalışıyor (KTA-X: bankaya geçmemiş POS satışının devri; kâhin bakımı); KTA-HAZIR (Mahsup Et'te devir kalemi + devirde cari türü) ve CI kararlılık ajanı bitti, işleri birleşimi bekliyor — dosya sınırı aşağıda; onların yerlerine dokunma.
 
-{hazirlik(taban=TABAN, taban_ne=f"{UC} — DALGA 2 birleşimi (çalışma dalının kodu; KTA-X / KTA-HAZIR'ın tabanıyla aynı ürün kodu)")} A tablosunda satırın 6. adım (aşağıda AYNEN); D'de BM-KTB-0 satırını oku.
+{hazirlik(taban=TABAN, taban_ne=f"{UC} — çalışma dalının ucu: DALGA 2 birleşimi + d4a11 e2e ölçüm düzeltmesi cb6d07bb8 + belge (ürün kodu — server / client — KTA-X / KTA-HAZIR'ın tabanı t252-d2b ile aynı)")} A tablosunda satırın 6. adım (aşağıda AYNEN); D'de BM-KTB-0 satırını oku.
 3. Sonra oku (kendi ağacında): D4a TUR 11 görev metni `{DEVAM}/d4a11-istem.txt` (İş 3 — aşağıda AYNEN — ve 'Kabul' bölümü) ve raporu `{DEVAM}/d4a11-rapor.md` (§16 aşağıda AYNEN; İş 1 / B4 ve Nakit Akış bölümleri); D4c TUR 4 görev metni `{DEVAM}/d4c4-istem.txt` (İş 8 ve İş 10 aşağıda AYNEN; F TABLOSU ve DOSYA SINIRI'nın tax.mjs / hof-tax.js satırları) ve raporu `{DEVAM}/d4c4-rapor.md` (§10 F TABLOSU, §13 KDV TABLOSU, §24 DEVİR NEDEN DURDU, §28); D4a TUR 14 görev metni `{DEVAM}/d4a14-istem.txt` (İş 7 / İş 8 ve O1 değerlendirmesi aşağıda AYNEN) ve raporu `{DEVAM}/d4a14-rapor.md` (§10, §12 'İŞ 7 YANLIŞ ALARM ÖLÇÜMÜ — YAPILMADI'); D4c TUR 2 tasarımı `{DEVAM}/d4c2-tasarim.md` §A (a3 — Sıfırla → Geri Al) ve raporu `{DEVAM}/d4c2-rapor.md` (Sıfırla → Geri Al satırları); D4a TUR 13'ün O1 kalıcı testi `test/devir-d4a13-o1.test.mjs`.
 
 ## SATIRIN (iş listesi A, AYNEN)
@@ -128,7 +128,7 @@ YAZAR: (a) `server/routes/tax.mjs` (YALNIZ 'Sırayla Mahsup Et' ucu — tek ay m
 YAZILMAZ (yalnız OKU): KTA-X'in yerleri — `server/routes/ledger.mjs`, `server/lib/general-ledger.mjs`, `server/lib/devir/plan.mjs`, `server/lib/bank/pos-commission.mjs`, `server/lib/bank/pos.mjs`, `server/lib/insight/case-collections.mjs`, `server/routes/devir.mjs`, `server/lib/devir/apply.mjs`, `preflight.mjs` / `iletiler.mjs`'te 'pos-bekleyen' durdurması ve iletisi, `integrity.mjs`'te devir izi okuması; KTA-HAZIR'ın yerleri — `server/lib/obligation-queue.mjs`, `server/routes/accounts.mjs`; 'Devir Denetimi Tutmadı' iletisinin 'Ne Oldu' cümlesi (B1 — sonraki KTA-2 turunun); CI kararlılık ajanının yerleri — `server/lib/einvoice/**`, `test/edm-gercek-duzenek.test.mjs`, `test/esmm-mock.mjs`, `tools/edm-gercek.mjs`, `test/mobil-ozet-olcek-247.test.mjs`; ana oturumun düzeltmesi `test/e2e/senaryo-d4a11-rapor-merkezi-252.mjs`; `server/routes/invoices.mjs`; `server/lib/ledger-rule-249/**`, `server/lib/ledger-opening.mjs`; `server/lib/bank/repair.mjs`; `server/lib/financial-statements.mjs` (Bilanço — sonraki sürüm); `client/**` (hof-tax.js / hof-ui.css HARİÇ; devir ekranı `client/assets/hof-devir.js` D5'in — ekran gerekirse 'D5'E' başlığına); `test/bagimsiz/**`; `.github/**`, `package.json`, `tools/**`.
 DOSYA SINIRI DIŞINDA KALIRSA KODLAMA: bir madde YAZILMAZ dosyalarından birine dokunmadan yapılamıyorsa DUR — 'BAŞ MİMAR KARARI GEREKİYOR' (neden, hangi satır, en küçük değişiklik önerisi + öneri yaması kanıta); öbür maddelere geç.
 BİTİŞTE KURU BİRLEŞİM (ZORUNLU, rapora): `git merge-tree --write-tree HEAD <hedef>` — `claude/epic-thompson-w0lc2l` (bitişte `git fetch origin claude/epic-thompson-w0lc2l`), `origin/claude/ajan-252-kta-x`, `origin/claude/ajan-252-kta-hazir`, `origin/claude/ajan-252-cik` (her biri için önce `git fetch origin <dal>`; yoksa 'gönderim yok' yaz) — çakışma varsa SENİN tarafını daralt.
-ORTAM: aynı makinede dört ajan + ana oturum. Her büyük kopyadan önce `df -h /` ve `free -g` — disk 5 GB'ın altına inecekse kopyayı AÇMA; aynı anda en çok BİR 100 bin kopyası (not defterindeki kendi klasörüne, /dev/shm'ye DEĞİL — bellek); kullanılabilir bellek 2 GB'ın, yük 4'ün altındayken ağır koşu; kendi kopyalarını iş bitince TAM yoluyla sil. Kendi kopyaların `/dev/shm/ktb-*`, not defterin `{SP}/ktb/`.
+ORTAM: aynı makinede en çok dört ajan + ana oturum. Her büyük kopyadan önce `df -h /` ve `free -g` — disk 5 GB'ın altına inecekse kopyayı AÇMA; aynı anda en çok BİR 100 bin kopyası (not defterindeki kendi klasörüne, /dev/shm'ye DEĞİL — bellek); kullanılabilir bellek 2 GB'ın, yük 4'ün altındayken ağır koşu; kendi kopyalarını iş bitince TAM yoluyla sil. Kendi kopyaların `/dev/shm/ktb-*`, not defterin `{SP}/ktb/`.
 
 {kurallar('ktb', taban=TABAN)}
 
