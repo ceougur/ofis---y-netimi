@@ -4,7 +4,7 @@ Yazan: KTA-POS2 kod ajanı (taban `t252-ktapos2-taban` a2564b477; yedek dalı `c
 tasarım notu `docs/devir/2.5.2-DEVAM/ktapos2-tasarim.md` (adım 0'da, koddan ÖNCE). Bu rapor adım adım yazılır ve her bölüm hemen commit edilir.
 Bu rapordaki sayılar AJANIN BİLDİRDİĞİDİR — ana oturum yeniden koşmadan kanıt değildir (ders 16).
 
-SÜREN KOŞU: kâhin cari UTC (taban + yeni yan yana) — /root/destek-ortam/ktapos2/kahin/cari-UTC.out. Kesilirse yalnız yarım parça yeniden koşulur.
+SÜREN KOŞU: kâhin cari UTC (/root/destek-ortam/ktapos2/kahin/cari-UTC.out) ve komşu parça 0 UTC (/root/destek-ortam/ktapos2/komsu/ktapos2-komsu-UTC-p0.log). Kesilirse yalnız yarım parça yeniden koşulur.
 
 ## 1. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞ (önce → sonra)
 
