@@ -243,3 +243,19 @@
   mutasyon 444 (2.5.2 C47 (S-KLDK-2 (b) SUS yok): kilit kaldırılınca da iade bağı değerle yazılır — SUS kuralı): DEĞERLE YAKALANDI (2 elle senaryo; ilk: d71-c5c-mahsup-kilit-komsular.json:belirsiz:k2+cari IK+S-KLDK-2)
   mutasyon 445 (2.5.2 C47 (Y35-11 SK-63 SUS yok): SK-63 sınıfındaki Tablodan Aktar kartının özeti değerle yazılır — SUS kuralı): DEĞERLE YAKALANDI (1 elle senaryo; ilk: d72-c5c-sk63-tablodan-aktar-karti.json:adim:xta:olusan)
   mutasyon 446 (2.5.2 C47 (Y35-9 SUS yok): şüpheli / Müşteri / cari değişimi olan Gider Ödemesi adımları değerle yazılır — SUS kuralı): DEĞERLE YAKALANDI (1 elle senaryo; ilk: gp03-c5c-gider-odemesi-karsiligini-yaz.json:adim:kym:durum)
+  mutasyon 447 (2.5.2 C47 (Y35-10 (c) SUS yok): kilitli / iki okumalı POS iadesi değerle yazılır — SUS kuralı): DEĞERLE YAKALANDI (1 elle senaryo; ilk: d77-c5c-pos-iadesi-sus.json:adim:i4:durum)
+  mutasyon 451 (2.5.2 C49 (Y37-2, S-K4B3-2 = B'nin tersi): kilit YOKKEN yazılan iadeye de kilit kuralı (kart küçülmez)): DEĞERLE YAKALANDI (10 elle senaryo; ilk: d53-c5-s234-kapali-kart-iade.json:k1:cari:P1:gecikmis)
+  çapraz denetim (saf TYK): 241 kalem · tarih sıralı alanda 2.4.9 = 2.5.0: 119 kalem
+  bakım 4 + 5 + 6 çapraz denetim: saf net 190 kalem (karşı yönlü kalemli caride) + 1023 kalem (tek yönde; 74 taksit) · saf belge durumu 229 fatura · avans 428 cari · (ii) 513 cari · gecikmiş (i) 889 cari · susulan: okuma ayrışan (SK-17) 3, tanım alanı dışı 29 · S98 ile kendi tarafından ayrışan 21 cari
+  G1 (bakım 7): 139 elle senaryo, 490 seriden numara alan belge adımı tarih sırasıyla denetlendi
+  M2 (bakım 30): rastgele m2 tohum 1–3 × 120 — 4101 değişmez denetimi
+  C5C (bakım 31): 9 senaryo (elle + rastgele c5c tohum 1–5 × 120) — 647 değişmez denetimi
+  M28 (bakım 32): 9 senaryo (elle d66 + rastgele m28 tohum 1–5 × 120) — 771 değişmez denetimi
+  S-DKM2-2 (bakım 33 + 34): 24 değişiklik adımı saf denetlendi
+  S-KSEML-1 (bakım 34): 12 Mahsup Et adımı saf denetlendi
+# tests 17746
+# pass 17746
+# fail 0
+17746/17746 denetim geçti
+
+[kanit] yk-kc37-cari-oz-Europe_Istanbul: GEÇTİ · çıkış 0 · 17746/17746 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 294b2cc +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
