@@ -3,7 +3,7 @@
 # Her koşudan önce 1 dk yük ≤ 2 beklenir (en çok YUKBEKLE sn; aşarsa GEÇERSİZ). ESKİ = t252-d2-birlesim (süre oranlı test), YENİ = çalışma ağacı (sorgu sayılı test).
 S=/tmp/claude-0/s/464153500745/scratchpad
 W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a3244721946a282a7
-T=$S/mobil/olc-c.txt
+T=$S/mobil/${OLC:-olc-c}.txt
 N=${N:-3}
 yukbekle() {
   local son=$(( $(date +%s) + ${YUKBEKLE:-900} ))
@@ -23,6 +23,7 @@ kos() { # ad kod onek...
   echo "  çıkış $? · $(grep -hE '^    # (en uzun|olay döngüsünün)' "$S/runs/$ad.log" | head -1 | cut -c5-200) · $(grep -ho '\[durak\] [0-9]* [0-9]* duraklama' "$S/runs/$ad.log" | tail -1)" >> "$T"
 }
 DURAK="NODE_OPTIONS=--import=file://$S/mobil/durak.mjs DURAK_ARALIK_MS=250 DURAK_EN_AZ=150 DURAK_EN_COK=300"
+TEK="NODE_OPTIONS=--import=file://$S/mobil/durak.mjs DURAK_GZIP_NO=${GZIP_NO:-14} DURAK_EN_AZ=150 DURAK_EN_COK=300"
 FSYNC="LD_PRELOAD=$S/shim/yavas-fsync.so YAVAS_FSYNC_MS=150"
 for i in $(seq 1 "$N"); do
   for k in "$@"; do
@@ -31,6 +32,8 @@ for i in $(seq 1 "$N"); do
       yeni-durak) kos "cik-z-yeni-durak-$i" "$W" $DURAK ;;
       eski-fsync) kos "cik-z-eski-fsync-$i" /dev/shm/cik-olc/eski $FSYNC ;;
       yeni-fsync) kos "cik-z-yeni-fsync-$i" "$W" $FSYNC ;;
+      eski-tek) kos "cik-z-eski-tek-$i" /dev/shm/cik-olc/eski $TEK ;;
+      yeni-tek) kos "cik-z-yeni-tek-$i" "$W" $TEK ;;
       eski-taban) kos "cik-z-eski-taban-$i" /dev/shm/cik-olc/eski A=1 ;;
     esac
   done

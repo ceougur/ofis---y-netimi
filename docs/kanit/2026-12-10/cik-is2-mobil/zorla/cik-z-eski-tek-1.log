@@ -1,0 +1,43 @@
+TAP version 13
+# Subtest: mobil özet hazırlanırken olay döngüsüne sıra verilir (M-H2)
+    # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra)
+    not ok 1 - en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra)
+      ---
+      duration_ms: 417.422551
+      type: 'test'
+      location: '/dev/shm/cik-olc/eski/test/mobil-ozet-olcek-247.test.mjs:84:3'
+      failureType: 'testCodeFailure'
+      error: 'özet sırasında olay döngüsü 228 ms kesintisiz meşgul (yükleme toplam 410 ms); iç istekler arasında sıra verilmeli'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/cik-olc/eski/test/mobil-ozet-olcek-247.test.mjs:106:12)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # en uzun kesintisiz 228 ms / yükleme 410 ms (oran 0.56; sınır 0,35)
+    1..1
+not ok 1 - mobil özet hazırlanırken olay döngüsüne sıra verilir (M-H2)
+  ---
+  duration_ms: 2375.853845
+  type: 'suite'
+  location: '/dev/shm/cik-olc/eski/test/mobil-ozet-olcek-247.test.mjs:61:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [durak] 30716 1 duraklama, 227 ms; gzipSync 15
+1..1
+# tests 1
+# suites 1
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2650.111444
