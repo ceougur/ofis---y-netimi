@@ -247,8 +247,11 @@ Görünüm: neden kutusu mevcut Sil-neden kutusunun aynı bileşeni (yeni deneti
 - d81 sınıfı: kilit sonra konmuş, kilitsiz yazılmış iade → S-K4B3-2 = B (2.5.1 gibi).
 - (g) devirli dosyada silme reddi (S-KTAH-2 = A); (d) Yenile denetimi (S-DKD2-1 = A); (b) mahsuptan sonra değişmiş ay (S-DKD2-2 = A).
 
-## 31. Commit listesi
-(bitişte yazılır)
+## 31. Commit listesi (taban t252-kta2-taban 2b5262568 → yedek dalı ucu = bu raporun commit'i)
+Kod / test: 3b1b39f6b (a) · a3781b829 (a eksik test) · f2d51fc7a (a komşu: t3hiz hakemi) · 2701e96ec (b) · 8646e9be1 + e604e7c0f (d) · ddaf2357b (b/d komşu) · a3af4c1a7 (e testi) · b4802475d (f) · 79e266bd8 (g) · acd214aaa (e2e).
+Tasarım / rapor: 0514ace2e · 001ef07d6 · 3bc7cc82a · 6b6acf755 · c03daada6 · 2898e2593 · 7bd6b3ce7 · (son rapor commit'i).
+Kanıt: 5edfc8b06 (a) · f73525311 (b) · 36b736b2d (c) · 03f4dcbeb (d) · 96213ec91 (f) · 0e5606646 (komşu UTC + kuru) · 4ce9b02a9 (mutant + komşu İst + etiketli) · 281d814db (ekran) · 0d59c1449 (hız) · 820598361 (kâhin / sürücü). (e) ve (g) kanıtı kod commit'lerinde (a3af4c1a7, c03daada6).
+Temizlik: bütün kopyalar (taban arşivi, ben arşivi, öneri kopyası, etiketli taban ağacı — `git worktree remove`, geçici klasörler, ölçüm veri kopyaları, /dev/shm) tam yollarıyla silindi; not defterinde yalnız /root/destek-ortam/kta2 (betikler + ham çıktılar) kaldı.
 
 ## 32. Ana oturumun yeniden koşacağı komutlar
 - `TZ=UTC node --test test/kta2-*.test.mjs` ve `TZ=Europe/Istanbul …` (ETİKETLİ ağaçta — v2.5.1 describe'ı için).
