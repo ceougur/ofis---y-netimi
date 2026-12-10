@@ -1,0 +1,5 @@
+kilit geçmişi (taban): [{"key": "ledger.lockedUntil", "value": ""}]
+== cariListesi: 1 farklı alan
+   /totals/planRemaining taban 32669643.04 → sen 32738194.15
+== acikFaturalar: 0 farklı alan
+== genelBakis: 0 farklı alan

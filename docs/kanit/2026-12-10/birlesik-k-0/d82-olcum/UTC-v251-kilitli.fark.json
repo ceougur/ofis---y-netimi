@@ -1,0 +1,38 @@
+{
+ "toplam": 34,
+ "farklar": [],
+ "bilinen": [],
+ "hatalar": [],
+ "yapimAsamasi": [
+  {
+   "anahtar": "k1:fatura:SIP:acik",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)",
+   "sinif": "İNCELE",
+   "sinif246": "SINIF DIŞI",
+   "paket": "Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi)"
+  },
+  {
+   "anahtar": "k1:fatura:SIP:gosterilen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "İNCELE",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi)"
+  },
+  {
+   "anahtar": "k1:fatura:SIP:liste:gosterilen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "İNCELE",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi)"
+  }
+ ]
+}

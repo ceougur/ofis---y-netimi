@@ -1,0 +1,28 @@
+(node:21975) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21975) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21975) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Tohum 1: 500 işlem, 502 doğrulama, 124 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 51.4 sn
+  Beklenen retler: invoice-linked 18, cash-negative 14, period-locked 14, date-future 9, date-invalid 7, cash-blocked 7, 400 4, due-before-start 4, issueDate 4, 409 3, stock-negative 3, plan-paid 3, plan-overpay 3, bank-account-flag 3, cash-method 2, payment.rest 2, originalId 2, return-exceeds 2, cheque-duplicate 2, date-missing 2, doubtful-has-writeoffs 2, 404 1, invoice-has-returns 1, vatRate 1, invoice-cancelled 1, payment-exceeds 1, cheque-not-in-portfolio 1, cheque-deposited 1, lines 1, doubtful-provision-exceeds 1, chronology 1, invoice-duplicate 1, bank-already-reversed 1, return-before-original 1, bank-channel 1
+  İşlem türleri: alim 38, kasa 17, banka-benzer 3, pos-iade 5, satis 44, cari-duzelt 7, cari 16, fatura-taslak 11, taksit-tahsil 30, tarih-hatasi 11, kart-kapat 8, iade 14, kayit-sil 10, cek-ode 11, vade-hatasi 8, fatura-iade 16, supheli-al 8, fatura-alis 22, kilit-ihlali 12, kayit-tahsil 6, banka-transfer 10, cek-tahsil 9, kasa-sil 4, fatura-acid 8, banka-fis 11, taksit-sil 11, supheli-sil 4, kart 9, supheli-karsilik 7, banka-ters 5, fatura-hatasi 20, fatura-satis 29, fatura-iptal 10, pos-tahsil 9, cek-tahsile-ver 5, hareket-sil 5, supheli-cikar 4, kart-sil 1, supheli-tahsil 6, supheli-borc 9, kayit-duzelt 4, fatura-bagli 6, cari-sil 4, banka-duzelt 1, supheli-degersiz 2, kasa-duzelt 3, hareket-duzelt 7, geri-yukle 5, banka-transfer-ters 3, pos-sil 1, cek-bankadan-geri-al 2
+  Model: {"kasa":{"cash":"-22588,20","bank":"256364,84","card":"55376,24"},"cariler":12,"urunler":10,"kartlar":18,"kasaHareketi":30,"bankaSatiri":44,"bankaTersKayit":10,"bankalarArasiTransfer":8,"cariHareketi":58,"stokHareketi":195,"taksitHareketi":15,"hesabaBagliModulHavalesi":42,"kurumsalKartaBagli":3,"kurumsalKartBakiyesi":"-3462,48","supheliKayit":3,"supheliAcik":"41619,66"}
+  Fatura: {"kesilen":71,"iptal":5,"taslak":1,"turler":{"purchase":20,"sale":38,"purchase_return":7,"sale_return":7,"smm":4},"cek":22} · seriler {"FIS2026":45,"IAD2026":4,"SMM2026":4} · tekil ETTN 77
+  Mutabakat kapısı süresi: ortanca 20 ms, en çok 73 ms
+  ✓ Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı.
+(node:21975) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21975) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Tohum 2: 500 işlem, 502 doğrulama, 121 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 45.3 sn
+  Beklenen retler: date-invalid 15, due-before-start 13, period-locked 13, stock-negative 12, date-missing 6, date-future 6, plan-paid 6, 400 5, plan-overpay 5, cash-negative 4, invoice-linked 3, bank-account-flag 3, 409 2, lines 2, payment-exceeds 2, issueDate 2, invoice-has-returns 2, bank-channel 2, 404 1, bank-similar 1, return-before-original 1, doubtful-writeoff-exceeds 1, cheque-due-before-issue 1, bank-reversal-of-reversal 1, cheque-duplicate 1, invoice-cancelled 1, doubtful-exceeds-balance 1, bank-account-invalid 1, originalId 1, payment.cheques 1, refund-exceeds 1, cheque-deposited 1, vatRate 1, cash-blocked 1, cash-method 1, return-exceeds 1
+  İşlem türleri: alim 33, kasa 18, banka-fis 10, kart-kapat 4, fatura-hatasi 17, fatura-taslak 7, kilit-ihlali 7, taksit-tahsil 33, fatura-iptal 12, iade 12, satis 37, supheli-tahsil 11, supheli-borc 7, vade-hatasi 10, tarih-hatasi 25, fatura-alis 15, kayit-tahsil 7, pos-tahsil 12, supheli-al 11, banka-duzelt 3, pos-iade 8, kayit-duzelt 7, banka-ters 3, supheli-karsilik 5, fatura-acid 7, cek-bankadan-geri-al 3, cek-ode 8, hareket-sil 3, fatura-satis 35, kart 19, cari-duzelt 8, cari 23, taksit-sil 5, fatura-iade 10, kasa-duzelt 9, supheli-sil 3, banka-transfer-ters 3, hareket-duzelt 8, kart-sil 5, cek-tahsile-ver 9, kasa-sil 5, cari-sil 3, cek-tahsil 8, banka-benzer 1, kayit-sil 2, fatura-bagli 1, supheli-degersiz 4, cek-geri-al 3, pos-sil 2, banka-transfer 7, geri-yukle 3
+  Model: {"kasa":{"cash":"60893,68","bank":"132525,75","card":"79900,65"},"cariler":12,"urunler":10,"kartlar":14,"kasaHareketi":33,"bankaSatiri":56,"bankaTersKayit":7,"bankalarArasiTransfer":4,"cariHareketi":75,"stokHareketi":161,"taksitHareketi":14,"hesabaBagliModulHavalesi":45,"kurumsalKartaBagli":3,"kurumsalKartBakiyesi":"-9268,23","supheliKayit":6,"supheliAcik":"0,00"}
+  Fatura: {"kesilen":58,"iptal":5,"taslak":1,"turler":{"purchase":15,"sale":37,"sale_return":7,"purchase_return":3,"smm":1},"cek":22} · seriler {"FIS2026":40,"SMM2026":1,"IAD2026":4} · tekil ETTN 64
+  Mutabakat kapısı süresi: ortanca 22 ms, en çok 45 ms
+  ✓ Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı.
+
+[kanit] birlesik-k-duman-mutabakat-eur: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 3122fc5 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5

@@ -13,7 +13,13 @@
 //   "yazım anı yerine kilidin konduğu ANDAKİ hedef tarihine bakılır / öne çekilmiş kilit yazım anı sayılır" → 'kilit öne çekilir' satırında SKF2 0 (kırmızı; yazıldığı anda SKF kilitli değildi);
 //   "kilit ileri taşınınca yazım anı yeniden ölçülür" → 'ileri taşındı' satırında SKF2 0 (kırmızı);
 //   "kilit kaldırılsa da kural sürer" → 'kilitliyken yazıldı → kilit kaldırıldı' satırında SKF2 0 (kırmızı; doğrusu 300 — 4b-4 kart tarafı KS35-1 = A ile aynı);
-//   "işaretsiz (2.5.1) iadede kural hiç uygulanmaz" → '2.5.1 kilitliyken yazdı' satırında SKF2 300 (kırmızı; bugünkü davranış AYNEN — iki okuma ayrışıyor, KULLANICIYA SORULMALI).
+//   BİRLEŞİK DÜZELTME TURU K — S-KTA2-1 = B (KULLANICI 10.12.2026 10:21 UTC, AYNEN: "önerini uygula"; karar metni: "2.5.1'in (ve öncesinin) yazdığı, yazım anı işareti OLMAYAN satış
+//     iadesi 2.5.1'deki gibi kalır — güncellemede açık fatura / Gecikmiş Borç / kart kalanı DEĞİŞMEZ (KTA-2 örneğinde SKF2 açık 300, Gecikmiş 300, kart 600 / Kalan 300 / Ödenen 300); kilit
+//     kuralı (S-KLDK-2 = A) yalnız 2.5.2'nin yazdığı (işaretli) iadeye"; BM-SORU-23): beklenti BİLEREK DEĞİŞTİ — '2.5.1 kilitliyken yazdı' satırı artık 2.5.1'in kendi sayısı
+//     (ESKI_GIBI; önceden KURAL — KTA-2'nin A davranışı).
+//   "işaretsiz satış iadesi de kilit geçmişinden okunur" (KTA-2 kodu = A) → '2.5.1 kilitliyken yazdı' satırlarında SKF2 0 / gecikmiş 0 / kart 600 / 600 / 0 (kırmızı; doğrusu ESKI_GIBI);
+//   "işaret hiç okunmaz, her satış iadesi işaretsiz gibi (kural yok)" → d79 satırında SKF2 300 (kırmızı; doğrusu 0); "işaret hiç okunmaz, hep kilit geçmişi" → '2.5.1 kilitliyken yazdı'
+//     satırlarında KURAL (kırmızı). Alıştan iade bu karara GİRMEZ (BM-KTA2-R (8)): işaretsiz alış iadesi kilit geçmişinden okunmaya devam eder (birim testi).
 //   AYIRT EDİLEMEYEN: 4b-4 işareti ile kilit geçmişinden yazım anı tek açılışta aynı cevabı verir (işaret yazım anındaki kilitle yazılır) — "işaret okunmaz, hep geçmiş okunur" yalnız birim
 //   testinde (returnBondGate) ayrılır. Alıştan iadede kartsız dünyada iki okuma aynı kapanış toplamlarını verir (Mevcut Borç kartı yalnız alacak yönünde) — alış kolu birim testinde.
 // Lisans servisi yok (ders 30). Sayılar API yanıtından (ders 3).
@@ -153,7 +159,7 @@ describe("KTA-2 (a) — kuyruk girdisi iadenin yazım anı işaretini taşır (l
   it("kilitsizken yazılmış satış iadesi → lockMark 0", { timeout: 180_000 }, () => girdi("", 0));
 });
 
-describe("KTA-2 (a) — yazım anı ölçüsü (returnBondGate): işaret önce, işaretsizde kilit geçmişi; satış ve alış iadesi aynı", () => {
+describe("KTA-2 (a) — yazım anı ölçüsü (returnBondGate): işaret önce; işaretsiz alış iadesinde kilit geçmişi, işaretsiz satış iadesinde kural yok (S-KTA2-1 = B)", () => {
   const history = lockAtOf([{ at: "2027-01-12T08:00:00.000Z", value: "2026-12-31" }]);
   it("işaret true → kural (bugünkü dal); işaret false → kural yok", () => {
     assert.deepEqual(returnBondGate({ kind: "sale_return", lockMark: 1, issuedAt: "2027-01-10T08:00:00.000Z" }, "", history), {});
@@ -162,12 +168,17 @@ describe("KTA-2 (a) — yazım anı ölçüsü (returnBondGate): işaret önce, 
   it("işaretsiz (alıştan iade / 2.5.1 iadesi): yazım anındaki kilit — kilitten ÖNCE yazılmış '' , SONRA yazılmış 31.12", () => {
     assert.deepEqual(returnBondGate({ kind: "purchase_return", lockMark: null, issuedAt: "2027-01-10T08:00:00.000Z" }, "", history), { writeLock: "" });
     assert.deepEqual(returnBondGate({ kind: "purchase_return", lockMark: null, issuedAt: "2027-01-13T08:00:00.000Z" }, "", history), { writeLock: "2026-12-31" });
-    assert.deepEqual(returnBondGate({ kind: "sale_return", issuedAt: "" }, "2027-01-13T08:00:00.000Z", history), { writeLock: "2026-12-31" }, "işaretsiz satış iadesi aynı ölçü; an yoksa satırın kaydı");
+    assert.deepEqual(returnBondGate({ kind: "purchase_return", issuedAt: "" }, "2027-01-13T08:00:00.000Z", history), { writeLock: "2026-12-31" }, "işaretsiz alış iadesi: an yoksa satırın kaydı");
+  });
+  it("S-KTA2-1 = B: işaretsiz SATIŞ iadesi (2.5.1 ve öncesinin yazdığı) kilit geçmişinden 'kilit varken yazıldı' diye okunmaz — kural yok (2.5.1'deki gibi)", () => {
+    assert.deepEqual(returnBondGate({ kind: "sale_return", lockMark: null, issuedAt: "2027-01-13T08:00:00.000Z" }, "", history), { lockable: false }, "kilitten SONRA yazılmış işaretsiz satış iadesi");
+    assert.deepEqual(returnBondGate({ kind: "sale_return", issuedAt: "" }, "2027-01-13T08:00:00.000Z", history), { lockable: false }, "an yoksa da");
+    assert.deepEqual(returnBondGate({ kind: "sale_return", lockMark: 1, issuedAt: "2027-01-10T08:00:00.000Z" }, "", lockAtOf([])), {}, "işaretli satış iadesi geçmiş boş olsa da kural (d79 değişmez)");
   });
 });
 
 // 2.5.1'in GERÇEK koduyla yazılmış (işaretsiz) iade. Fark testi: veri v2.5.1'de kurulur; aynı okuma bir kopyada 2.5.1'in kendi koduyla, öbüründe bu sürümle (göç zinciri koşar).
-describe("KTA-2 (a) — 2.5.1'in yazdığı iade (işaretsiz): kilitsiz yazılmışta eski ↔ yeni AYNI; kilitliyken yazılmışta bugünkü kural AYNEN", { skip: ESKI_VAR ? false : `${ESKI} etiketi yok` }, () => {
+describe("KTA-2 (a) + S-KTA2-1 = B — 2.5.1'in yazdığı iade (işaretsiz): kilitsiz ve kilitliyken yazılmışta eski ↔ yeni AYNI", { skip: ESKI_VAR ? false : `${ESKI} etiketi yok` }, () => {
   const fark = async ({ preLock = "", lockOld = "", lockNew = "" }) => {
     const root = mkdtempSync(path.join(tmpdir(), "kta2-d81-251-"));
     const dirs = { dataDir: path.join(root, "data"), backupDir: path.join(root, "backups") };
@@ -210,9 +221,16 @@ describe("KTA-2 (a) — 2.5.1'in yazdığı iade (işaretsiz): kilitsiz yazılm�
     t.diagnostic(`eski ${JSON.stringify(eski)} · yeni ${JSON.stringify(yeni)}`);
     assert.deepEqual(yeni, eski, JSON.stringify({ eski, yeni }));
   });
-  it("2.5.1'de kilitliyken yazıldı: bugünkü kural AYNEN (S-KLDK-2 = A; 2.5.1'in kendi sayısı ayrışıyor — KULLANICIYA SORULMALI)", { timeout: 300_000 }, async t => {
+  it("S-KTA2-1 = B — 2.5.1'de kilitliyken yazıldı (kilit 31.12, iade 10.01): eski ↔ yeni AYNI, 2.5.1 sonucu (SKF2 300 açık, gecikmiş 300, kart 600 / 300 / 300)", { timeout: 300_000 }, async t => {
     const { eski, yeni } = await fark({ preLock: "2026-12-31" });
     t.diagnostic(`eski ${JSON.stringify(eski)} · yeni ${JSON.stringify(yeni)}`);
-    assert.deepEqual(yeni, KURAL, JSON.stringify({ eski, yeni }));
+    assert.deepEqual(eski, ESKI_GIBI, `2.5.1'in kendi sayısı (karar metnindeki örnek): ${JSON.stringify(eski)}`);
+    assert.deepEqual(yeni, eski, JSON.stringify({ eski, yeni }));
+  });
+  it("S-KTA2-1 = B — 2.5.1'de kilitliyken yazıldı, kilit İLERİ 07.01'e taşındı: eski ↔ yeni AYNI (kilit geçmişi okunmaz)", { timeout: 300_000 }, async t => {
+    const { eski, yeni } = await fark({ preLock: "2026-12-31", lockNew: "2027-01-07" });
+    t.diagnostic(`eski ${JSON.stringify(eski)} · yeni ${JSON.stringify(yeni)}`);
+    assert.deepEqual(eski, ESKI_GIBI, `2.5.1: ${JSON.stringify(eski)}`);
+    assert.deepEqual(yeni, eski, JSON.stringify({ eski, yeni }));
   });
 });

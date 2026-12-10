@@ -1,0 +1,15 @@
+parça 1 (UTC) çıkış 0 süre 24 sn :: [kanit] birlesik-k-komsu-utc-1: GEÇTİ · çıkış 0 · 79/79 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 845afa2 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 �
+parça 2 (UTC) çıkış 0 süre 28 sn :: [kanit] birlesik-k-komsu-utc-2: GEÇTİ · çıkış 0 · 164/164 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1ed76ef +1 izlenmeyen · linux 6.18.44-fc-v1478 x64
+parça 3 (UTC) çıkış 0 süre 50 sn :: [kanit] birlesik-k-komsu-utc-3: GEÇTİ · çıkış 0 · 143/143 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1ed76ef +1 izlenmeyen · linux 6.18.44-fc-v1478 x64
+parça 4 (UTC) çıkış 0 süre 58 sn :: [kanit] birlesik-k-komsu-utc-4: GEÇTİ · çıkış 0 · 156/156 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1ed76ef +1 izlenmeyen · linux 6.18.44-fc-v1478 x64
+parça 5 (UTC) çıkış 0 süre 60 sn :: [kanit] birlesik-k-komsu-utc-5: GEÇTİ · çıkış 0 · 66/66 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1ed76ef +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 �
+parça 6 (UTC) çıkış 0 süre 74 sn :: [kanit] birlesik-k-komsu-utc-6: GEÇTİ · çıkış 0 · 109/109 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 78cebba +1 izlenmeyen · linux 6.18.44-fc-v1478 x64
+parça 7 (UTC) çıkış 0 süre 11 sn :: [kanit] birlesik-k-komsu-utc-7: GEÇTİ · çıkış 0 · 76/76 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 78cebba +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 �
+parça 8 (UTC) çıkış 0 süre 13 sn :: [kanit] birlesik-k-komsu-utc-8: GEÇTİ · çıkış 0 · 107/107 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 78cebba +1 izlenmeyen · linux 6.18.44-fc-v1478 x64
+parça 9 (UTC) çıkış 0 süre 59 sn :: [kanit] birlesik-k-komsu-utc-9: GEÇTİ · çıkış 0 · 123/123 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 78cebba +1 izlenmeyen · linux 6.18.44-fc-v1478 x64
+parça 10 (UTC) çıkış 0 süre 24 sn :: [kanit] birlesik-k-komsu-utc-10: GEÇTİ · çıkış 0 · 139/139 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 78cebba +1 izlenmeyen · linux 6.18.44-fc-v1478 x6
+parça 11 (UTC) çıkış 0 süre 29 sn :: [kanit] birlesik-k-komsu-utc-11: GEÇTİ · çıkış 0 · 69/69 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 78cebba +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 
+parça 12 (UTC) çıkış 0 süre 84 sn :: [kanit] birlesik-k-komsu-utc-12: GEÇTİ · çıkış 0 · 87/87 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 78cebba +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 
+parça 13 (UTC) çıkış 0 süre 98 sn :: [kanit] birlesik-k-komsu-utc-13: GEÇTİ · çıkış 0 · 79/79 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 78cebba +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 
+
+[exited with code 0]

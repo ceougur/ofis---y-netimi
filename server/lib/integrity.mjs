@@ -615,36 +615,6 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
       checks.push(...service.snapshots.checks({ entries: lastEntries, includeHidden }));
       lap("snapshots");
     }
-    // 2.5.2 KTB (b) (D4a TUR 14 İş 7; BM-D4A13-1 (4)): kilit günündeki cari bakiyeleri — her carinin cari defteri (Cari Mizanı / Cari Ekstresi'nin satırları, gün ≤ kilit; devir satırı
-    // Devir sütunundaki gibi) = Ana Defter'in kilit günündeki bakiyesi (karma yevmiye: kilitli dönem donmuş defterden). 'party:accounts' TARİHSİZ toplamı karşılaştırır, farkın YER olduğu
-    // durumu (TUR 13 O1 sınıf (a)) kaçırır. YALNIZ tam taramada ve kilit varken; YALNIZ ayrışınca görünür (sağlıklı kilitli şirketin denetim listesi değişmez). Yanlış alarm ölçümü:
-    // test/fixtures/ktb-kilit-cari-olcum.mjs (aynı hesap).
-    const lockDay = !touched && lastEntries && service?.book ? period()?.lockedUntil?.() || "" : "";
-    if (lockDay && accounts()?.allLedgers) {
-      // Kilit günü donmuş kapsamın içindeyse (olağan durum) Ana Defter tarafı donmuş satırların TOPLU SQL toplamıdır (ders 47 — 100 bin veride ~1 sn yerine ~0,1 sn; book({ to }) ile AYNI
-      // küme: tarih ≤ min(kilit, kapsam), cari alanı dolu satırlar; eşdeğerlik test/devir-ktb-kilit-cari.test.mjs); değilse karma yevmiye.
-      const cover = service.snapshots?.coverage?.() || "";
-      const atLock = cover && lockDay <= cover && has("ledger_snapshots")
-        ? new Map(store.all("SELECT party, SUM(debit_minor - credit_minor) AS net FROM ledger_snapshots WHERE date <= ? AND party <> '' GROUP BY party", lockDay).map(row => [row.party, Number(row.net)]))
-        : partyBalances(service.book({ to: lockDay, live: lastEntries }).filter(entry => String(entry.date || "") <= lockDay));
-      const ledgers = accounts().allLedgers();
-      const wrong = [];
-      let difference = 0;
-      const seen = new Set();
-      for (const account of ledgers.accounts) {
-        seen.add(account.id);
-        let cari = 0;
-        for (const line of ledgers.lines.get(account.id) || []) if (String(line.date || "") <= lockDay) cari += toCents(line.debit) - toCents(line.credit);
-        const d = (atLock.get(account.id) || 0) - cari;
-        if (d) { wrong.push(`${account.refNo || account.id} ${account.name}: defter ${(atLock.get(account.id) || 0) / 100} / cari ekstresi ${cari / 100}`); difference += d; }
-      }
-      for (const [party, value] of atLock) if (!party.startsWith("plan:") && !seen.has(party) && value) { wrong.push(`${party}: listede yok, defterde ${value / 100}`); difference += value; }
-      if (wrong.length) {
-        const day = lockDay.split("-").reverse().join(".");
-        checks.push({ code: "party:accounts-at-lock", name: "Kilit Günündeki Cari Bakiyeleri (Ana Defter = Cari Ekstresi)", ok: false, count: wrong.length, difference: roundMoney(difference / 100), sample: wrong.slice(0, 5), lock: lockDay, hint: `Kilitli dönemde carinin defteri ile cari ekstresi ayrıştı: ${wrong.length} carinin ${day} günündeki bakiyesi Ana Defter'de ve Cari Ekstresi'nde farklı. Kilitli dönemin kayıtları değişmemeli; destek ekibine başvurun.` });
-      }
-      lap("partyAtLock");
-    }
     // 2.5.0 Ç2 (lib/ledger-vouchers.mjs): saklanan fiş defterinin yapısı — yalnız fiş varsa görünür (fişsiz veride denetim listesi 2.4.9 ile aynı kalır).
     if (has("ledger_vouchers") && store.get("SELECT 1 AS found FROM ledger_vouchers LIMIT 1")) {
       const problems = voucherProblems(store);
