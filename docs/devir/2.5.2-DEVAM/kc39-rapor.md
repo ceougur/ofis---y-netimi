@@ -3,13 +3,13 @@
 Girdi: `docs/devir/2.5.2-DEVAM/kc39-kararlar.md`. Taban `t252-s7-d` (c319431b4). Yedek dalı `claude/ajan-252-kc39`. Kodu GÖRMEYEN el (ders 5 / 40); efor high.
 
 ## Durum
-- Adım 0 (kural başına yorum, KODDAN ÖNCE): 2f2613766. Adım 1–2: e939d3358 (cari), 56b9d8e24 (muhasebe + cari Y39-2 (c) iki okuma dünyası), a1257717 (mutasyon parçaları).
+- Adım 0 (kural başına yorum, KODDAN ÖNCE): 2f2613766. Adım 1–2: e939d3358 (cari), 56b9d8e24 (muhasebe + cari Y39-2 (c) iki okuma dünyası), a12577185 (mutasyon parçaları N25 / B118g), f0246529e (B158).
 - Öz test iki saat diliminde GEÇTİ; eski modelde kırmızılar ve cari G3 commit edildi.
-- SÜREN KOŞU: TAM muhasebe mutasyonu — tablo §7'de (parça parça doldurulur).
+- SÜREN KOŞU: yok (tam muhasebe mutasyonu iki TZ'de bitti — §7). Ölçüm dışı her koşu yük sarıcısıyla; kopyalanabilir araçlar `docs/kanit/2026-12-10/kc39-arac-*`.
 
 ## 1. Sonuç
 
-Kullanıcının üç yanıtı (KS38-1 = A, KS38-2 = B, KS38-3 = A) iki kâhine kodlandı; bakım 38'in iki SUS'u (bağsız / kartlı kilitli POS tahsilatının iadesi; kilit geri alınınca ayrı kalem) KALKTI ve değerle yazılıyor. 1.3'te bakım 38'in Y38-4 okuması ("kart 300 / ödenen 0") geri alındı; yeni sonuç (kart 600 / ödenen 300 / kalan 300, taksit kalanları 0 / 100 / 200) kâhinin kendi C13.4 (3) "bağlar önce" kuralından çıkıyor ve kararın "İKİ SEÇENEKTE AYNI" sayılarıyla birebir. Kod sırasında YENİ bir iki okumalı sınıf çıktı: ayrı kaleme dönmüş POS iadesinin kilidi önce tahsilattan önceye alınıp SONRA yeniden tahsilatı kapsayan güne getirilince cari kâhini "kalem dönmez", muhasebe kâhini "kalem döner" okuyor → iki kâhin de SUSUYOR ve **KULLANICIYA SORULMALI KS39-1**. Muhasebe tarafında var olan 226 senaryonun tam model çıktısı (beklenen dosyaları) HİÇ değişmedi; cari tarafında değişen beklentiler yalnız bu bakımın senaryoları (d81 / d85 / d86 / d87 / d94 + yeni d88–d95). Öz test iki saat diliminde yeşil (cari 18047/18047, muhasebe 380/380); yeni / değişen senaryolar eski modelde beklenen nedenle kırmızı; bütün yeni mutantlar yakalanıyor.
+Kullanıcının üç yanıtı (KS38-1 = A, KS38-2 = B, KS38-3 = A) iki kâhine kodlandı; bakım 38'in iki SUS'u (bağsız / kartlı kilitli POS tahsilatının iadesi; kilit geri alınınca ayrı kalem) KALKTI ve değerle yazılıyor. 1.3'te bakım 38'in Y38-4 okuması ("kart 300 / ödenen 0") geri alındı; yeni sonuç (kart 600 / ödenen 300 / kalan 300, taksit kalanları 0 / 100 / 200) kâhinin kendi C13.4 (3) "bağlar önce" kuralından çıkıyor ve kararın "İKİ SEÇENEKTE AYNI" sayılarıyla birebir. Kod sırasında YENİ bir iki okumalı sınıf çıktı: ayrı kaleme dönmüş POS iadesinin kilidi önce tahsilattan önceye alınıp SONRA yeniden tahsilatı kapsayan güne getirilince cari kâhini "kalem dönmez", muhasebe kâhini "kalem döner" okuyor → iki kâhin de SUSUYOR ve **KULLANICIYA SORULMALI KS39-1**. Muhasebe tarafında var olan 226 senaryonun tam model çıktısı (beklenen dosyaları) HİÇ değişmedi; cari tarafında değişen beklentiler yalnız bu bakımın senaryoları (d81 / d85 / d86 / d87 / d94 + yeni d88–d95). Öz test iki saat diliminde yeşil (cari 18047/18047, muhasebe 380/380); yeni / değişen senaryolar eski modelde beklenen nedenle kırmızı (kapsam ekleri eski modelde de yeşil, adıyla yazıldı); tam muhasebe mutasyonu iki saat diliminde 460 / 460 öldü (yolda eşdeğer olmuş B158 kalan canlı SUS'a taşındı), cari mutantları iki TZ'de yakalandı.
 
 ## 2. Madde madde
 
@@ -85,7 +85,24 @@ Cari yeni mutantlar (oz-test, iki TZ): 455 (KS38-1 B) d85 / d88–d91, 456 (KS38
 
 Muhasebe tam mutasyon (460 mutant; `MUTASYON_HIZLI=1`, `MUTASYON_PARALEL=3`; her parça kendi kanıt commit'iyle):
 
-MUTASYON_TABLOSU
+| Parça | Aralık | TZ | Başladı (UTC) | Süre | Çıkış | Sonuç | Kanıt |
+|---|---|---|---|---|---|---|---|
+| (deneme) | 0:58 | UTC | 18:58 | 65 sn | 1 | parça denetiminde durdu — N25'in parçası kaynakta 0 kez (İ19-6 satırı değiştirmişti); N25 + B118g uyarlandı (a12577185) | kc39-muh-mut-utc-p1-parca-hatasi |
+| p1 | 0:58 | UTC | 19:03 | 560 sn | 0 | 58/58 ÖLDÜ | kc39-muh-mut-utc-p1 |
+| p2 | 58:174 | UTC | 19:23 | 924 sn | 0 | 116/116 ÖLDÜ | kc39-muh-mut-utc-p2 |
+| p3 | 174:290 | UTC | 19:40 | 422 sn | 0 | 116/116 ÖLDÜ | kc39-muh-mut-utc-p3 |
+| (deneme) | 290:460 | UTC | 19:47 | 3600 sn bekleme | 75 | ölçüm kilidi (ana oturumun ölçümleri) 3600 sn boşalmadı; bir kez yeniden koşuldu | kc39-muh-mut-utc-p4-ilk-yuk-kilidi-75.txt |
+| (deneme) | 290:460 | UTC | 20:47 | ~10 dk | 143 | yük 14'e çıkınca 30 dk'yı aşacağı görüldü, KENDİ sürecimle kesildi (BELİRSİZ — sayılmadı), 290:375 + 375:460 diye bölündü | kc39-muh-mut-utc-p4-ikinci-kesildi.txt |
+| p4 | 290:375 | UTC | 20:59 | 356 sn | 0 | 85/85 ÖLDÜ | kc39-muh-mut-utc-p4 |
+| (ilk p5) | 375:460 | UTC | 21:05 | 1006 sn | 1 | 84/85 — **B158 SAĞ KALDI** (§9) | kc39-muh-mut-utc-p5-b158-sag |
+| p5 | 375:460 | UTC | 21:23 | 633 sn | 0 | 85/85 ÖLDÜ (B158 → test_s193d) | kc39-muh-mut-utc-p5 |
+| p1 | 0:58 | Europe/Istanbul | 21:34 | 249 sn | 0 | 58/58 ÖLDÜ | kc39-muh-mut-ist-p1 |
+| p2 | 58:174 | Europe/Istanbul | 21:38 | 450 sn | 0 | 116/116 ÖLDÜ | kc39-muh-mut-ist-p2 |
+| p3 | 174:290 | Europe/Istanbul | 21:46 | 396 sn | 0 | 116/116 ÖLDÜ | kc39-muh-mut-ist-p3 |
+| p4 | 290:375 | Europe/Istanbul | 21:53 | 301 sn | 0 | 85/85 ÖLDÜ | kc39-muh-mut-ist-p4 |
+| p5 | 375:460 | Europe/Istanbul | 21:58 | 654 sn | 0 | 85/85 ÖLDÜ | kc39-muh-mut-ist-p5 |
+
+Toplam: UTC 460 / 460, Europe/Istanbul 460 / 460 ÖLDÜ; her parçanın temel koşusu 374 test, 0 kırmızı. UTC p1–p4 B158 düzeltmesinden önceki `mutasyon.py` ile koştu — o dosyada değişen tek giriş B158 ve B158 p5 aralığında; p1–p4'ün mutantları aynı. Sarıcı (`mutparca.sh`) yük 4'ün altına inene kadar 15 sn arayla bekler (en çok 3600 sn), sonra `yuk-kilit.sh` + `timeout -k 5 1800` + `kanit.mjs kos` ile koşar.
 
 Muhasebe yeni mutantlar B173–B179 (keşif koşusu `mm.py`, ayrıca tam koşuda): B173 → s191b / s192b; B174 → s193a / s193b; B175 → s193d; B176 → s190a, s191a, s192a, s194a; B177 → s195a (neden okundu: açılışa bankaya geçmiş P1 de girmiş, 102 çift sayılmış); B178 → s197 `kt`; B179 → s196a `ak1` devir_net. Not: B173 devirli eşlerde kurulamıyor (devirli dosyada tahsilat arşivde, "kapanışı geri aç" yolu yok) — devirsiz eşler yakalıyor.
 
@@ -96,11 +113,14 @@ Muhasebe yeni mutantlar B173–B179 (keşif koşusu `mm.py`, ayrıca tam koşuda
 
 ## 9. Yaşayan mutantlar
 
-YASAYAN_MUTANTLAR
+- **Son durum: YOK** — cari (öz testin mutasyon bölümü, iki TZ) ve muhasebe (tam mutasyon, iki TZ, 460 / 460).
+- **B158** (İ17-13 "kilitli dönemdeki POS iadesinin susması bütün senaryoyu susturur") ilk UTC p5 koşusunda SAĞ KALDI (0/374 test kırmızı). Neden okundu: İ19-1 bağsız / kartlı kolu SUS'tan çıkarınca B158'in parçası (S-SUR-1 `PosIadeSus`) yalnız "tahsilat hiçbir dosyada yok" (senaryo hatası) yoluna kaldı — mutant EŞDEĞER oldu, eksik test değil. Mutantın anlamı ("susma o carinin raporu yerine bütün senaryoyu düşürür") kalan canlı SUS'a (KS39-1 — İ19-2) taşındı; `mm.py` ile s193d beklenen nedenle (`AssertionError` KS39-1) kırmızı, tam koşuda iki TZ'de `test_s193d_b19_kilit_geri_sonra_ileri_sus` öldürdü (f0246529e; README bakım 19 "Kod sırasında netleşen"e yazıldı).
+- N25 ve B118g: yaşamadı — parçaları kaynakta bulunamadığı için koşu başlamadan durdu; koda uyarlandı (N25 iki yeri birlikte kapatır), tam koşuda N25 `test_TYK_bag_hedefin_bagsiz_kapanisini_geri_alir`, B118g `test_s114_a2_kural_gecis_gunu` ile öldü.
+- Yeni mutantlar tam koşuda: B173 `test_SSUR1_…`, B174 `test_s193a_…`, B175 `test_s193d_…`, B176 `test_s190a_…`, B177 `test_s195a_…`, B178 `test_s197_…`, B179 `test_s176a_…` (failfast — ilk kırmızı; s196a da öldürür, keşif koşusu).
 
 ## 10. G3 (değişen / yeni / kalkan beklenenler; taban cari bakım 38, muhasebe bakım 18)
 
-- **Muhasebe:** `uret_beklenen.py` (beklenen = modelin TAM çıktısı) 241 senaryo yazdı; var olan 226 senaryonun beklenen dosyalarının HİÇBİRİ değişmedi (`git diff c319431b4 HEAD -- test/bagimsiz/muhasebe/senaryolar` yalnız 15 yeni senaryo + 15 yeni beklenen). Değişen birim testi: BakimKD3 `test_SSUR1_kilit_ya_da_devir_capraz_iade_susar` bağsız kolu (SUS → `odeme:PI0` 1000, vade 02.01). Mutasyon listesi: N25 ve B118g parçaları koda uyarlandı (anlam aynı), B173–B179 eklendi.
+- **Muhasebe:** `uret_beklenen.py` (beklenen = modelin TAM çıktısı) 241 senaryo yazdı; var olan 226 senaryonun beklenen dosyalarının HİÇBİRİ değişmedi (`git diff c319431b4 HEAD -- test/bagimsiz/muhasebe/senaryolar` yalnız 15 yeni senaryo + 15 yeni beklenen). Değişen birim testi: BakimKD3 `test_SSUR1_kilit_ya_da_devir_capraz_iade_susar` bağsız kolu (SUS → `odeme:PI0` 1000, vade 02.01). Mutasyon listesi: N25 ve B118g parçaları koda uyarlandı (anlam aynı), B158 kalan canlı SUS'a (KS39-1) taşındı (eşdeğer olmuştu — §9), B173–B179 eklendi.
 - **Cari** (eski ve yeni model, aynı 152 senaryo klasörü, mutant 0 — `kc39-g3-cari.txt`; TOPLAM değişen 12 / yeni 73 / kalkan 10, hepsi bu bakımın senaryolarında):
   - d81 / d86 / d87 / d95: değişen `k1:kart:KS:toplam` 30000 → 60000, `k1:kart:KS:odenen` 0 → 30000; yeni `taksit1/2/3:odenen` 20000 / 10000 / 0; KALKAN `k1:takvim:fatura:SKF` (eski "yok") ve `k1:takvim:fatura:SKF2` (eski 30000 in) — neden okundu: kart artık faturayı küçülmeden içine aldığı için cari S110 alanında değil (`s110` False) ve modelin var olan kuralı kartlı, S110 dışı caride fatura takvim kalemini YAZMIYOR (SUS değil, denetim yok) → kapsam kaybı, sürücüde karşılaştırılmaz; SONRAKİ SÜRÜME'ye yazıldı.
   - d85: 20 yeni beklenen (C1 / C2 değerleri, takvim / projeksiyon `yok`), iki SUS'tan çıkan.
@@ -153,12 +173,36 @@ YASAYAN_MUTANTLAR
 
 ## 17. Commit listesi
 
-COMMIT_LISTESI
+(taban `t252-s7-d` c319431b4'ten; hepsi `claude/ajan-252-kc39`'a gönderildi)
+
+- 2f2613766 KC-39: kural başına yorum (koddan önce — ders 40): cari §51 Y39-1 … Y39-9, muhasebe bakım 19 / K-D 7 İ19-1 … İ19-8
+- e939d3358 KC-39 cari kâhini bakım 39 (§51): KS38-1 A / KS38-2 B / KS38-3 A kodu + elle senaryolar d85, d81/d86/d87, d88–d95; mutantlar 455–458 (454 kalktı)
+- 56b9d8e24 KC-39 muhasebe kâhini bakım 19 / K-D 7 + cari Y39-2 (c) iki okuma dünyası
+- 88dd58e0e KC-39 rapor taslağı: SÜREN KOŞU (öz test iki saat dilimi)
+- 3b68b9c90 Kanıt: KC-39 öz test (cari 18047/18047, muhasebe 380/380) iki saat dilimi, eski modelde kırmızılar, cari G3
+- edcaf9479 KC-39 rapor taslağı: SÜREN KOŞU (tam muhasebe mutasyonu, parçalı)
+- a12577185 KC-39 muhasebe mutasyon: N25 ve B118g parçaları bakım 19 koduna uyarlandı
+- efe650703 Kanıt: … UTC parça 1 (0:58) — 58/58 öldü
+- 6380864c4 KC-39 rapor gövdesi
+- e6058e3c5 Kanıt: … UTC parça 2 (58:174) — 116/116 öldü
+- 37d0b3f4f Kanıt: … UTC parça 3 (174:290) — 116/116 öldü
+- 032e8c5e0 Kanıt: … UTC parça 4 (290:375) — 85/85 öldü
+- f0246529e KC-39 muhasebe mutasyon: B158 kalan canlı SUS'a (KS39-1) taşındı + kanıt UTC parça 5 ilk koşusu
+- 7e81810a5 Kanıt: … UTC parça 5 (375:460) — 85/85 öldü (B158 s193d ile)
+- 3688fa0b2 Kanıt: … Europe/Istanbul parça 1 (0:58) — 58/58 öldü
+- 2aa66c75d Kanıt: … Europe/Istanbul parça 2 (58:174) ve 3 (174:290) — 116/116 + 116/116 öldü
+- 8d6f2b99f Kanıt: … Europe/Istanbul parça 4 (290:375) — 85/85 öldü
+- a06e047a1 Kanıt: … Europe/Istanbul parça 5 (375:460) — 85/85 öldü; Europe/Istanbul tamam 460 / 460
+- (son) KC-39 rapor + README bakım 19 B158 notu + kc39-arac-* — bu raporun commit'i (karması teslim iletisinde)
 
 ## 18. Dal ucu
 
-DAL_UCU
+Bu raporun commit'i; `git ls-remote origin claude/ajan-252-kc39` çıktısı teslim iletisinde (commit kendi karmasını içeremez).
 
 ## 19. Ana oturumun yeniden koşacağı komutlar
 
-YENIDEN_KOSU
+(sınama ağacında, depo kökünden; araçlar `docs/kanit/2026-12-10/kc39-arac-*`)
+- Cari öz test (+ cari mutasyon bölümü), ~6 dk her TZ: `TZ=UTC python3 -I -B test/bagimsiz/cari/oz-test.py` ve `TZ=Europe/Istanbul python3 -I -B test/bagimsiz/cari/oz-test.py` — beklenen 18047/18047.
+- Muhasebe, ~1,5 dk her TZ: `TZ=UTC python3 -I -B test/bagimsiz/muhasebe/test_model.py` (ve Europe/Istanbul) — 380/380; `python3 -I -B test/bagimsiz/muhasebe/uret_beklenen.py --denetle` — "güncel".
+- Muhasebe mutasyonunun yeni / değişen mutantlarını taşıyan parça, ~10 dk: `TZ=UTC MUTASYON_ARALIK=375:460 MUTASYON_HIZLI=1 MUTASYON_PARALEL=3 python3 -I -B test/bagimsiz/muhasebe/mutasyon.py` — 85/85 (B158, B173–B179 dahil).
+- Eski modelde kırmızı, < 1 dk: `python3 -I -B docs/kanit/2026-12-10/kc39-arac-eski-cari.py <eski>/test/bagimsiz/cari test/bagimsiz/cari/senaryolar` (11 ayrışan dosya) ve `python3 -I -B docs/kanit/2026-12-10/kc39-arac-eski-muh.py <eski>/test/bagimsiz/muhasebe test/bagimsiz/muhasebe s191 s192 s193 s194 s195 s196 s197` (6 KIRMIZI, 9 YEŞİL kapsam eki) — `<eski>` = `t252-s7-d`'nin `git archive` kopyası.

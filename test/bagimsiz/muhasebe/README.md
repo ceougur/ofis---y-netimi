@@ -3048,6 +3048,7 @@ taşınan kısım" (B176) ilk iadeyi (300) RET eder. İ19-4 — "bankaya geçmi�
 - **İ19-6:** `Kuyruk.bagla` iade bağında "hedefin bağsız kapanmış kısmı" (`_ayir_iste`) kart küçültmesinden ÖNCE (`ayir_once`); başka bağ türlerinde sıra aynen. Var olan 226 senaryonun beklenen
   dosyalarının HİÇBİRİ değişmedi (bu sıranın sonucunu değiştiren eski senaryo yokmuş — G3 boş; yeni s197 ayırıyor).
 - **İ19-3 / İ19-4 / İ19-7:** kod değişmedi (zaten var); yeni senaryolar s194, s195, s196 kapsam eki.
+- **Mutasyon listesi (tam koşuda görüldü):** N25 ve B118g parçaları koda uyarlandı (anlam aynı — İ19-6 `ayir_once`, İ19-2 `kilit_izi` satırı). B158 (İ17-13 "POS iadesinin susması bütün senaryoyu susturur") ilk UTC koşusunda SAĞ KALDI: İ19-1 bağsız / kartlı kolu SUS'tan çıkarınca eski parçanın `raise`'i yalnız "tahsilat hiçbir dosyada yok" (senaryo hatası) yoluna kaldı — EŞDEĞER mutant. Parça kalan canlı SUS'a (KS39-1) taşındı; s193d öldürür. Tam mutasyon iki saat diliminde 460 / 460.
 
 ### SÜRÜCÜ İÇİN (bakım 19)
 - Yeni senaryolar s191a/b … s197 (elle; `senaryolar/` ve `senaryolar/beklenen/`). Dil adımı ya da alanı EKLENMEDİ (girdi §4) — `tahsilat {taksit_karti, yol: "pos"}` (s192) ve
