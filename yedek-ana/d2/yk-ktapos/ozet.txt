@@ -1,0 +1,2 @@
+11:09:00 BAŞLADI; yük 3.76 6.04 5.95 6/211 28777; disk 38G; grup bellek 6158 / 13674 MB, failcnt 3779669
+11:09:09 KOPYALAR: YENİ 8b792e41c (v2.5.1 görünür), ESKİ 2b5262568 + 6 dosya; ürün kodu farkı taban↔uç:  5 files changed, 113 insertions(+), 19 deletions(-)
