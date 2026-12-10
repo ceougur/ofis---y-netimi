@@ -6,7 +6,8 @@
 // Defter'i için taban (t252-g1-taban) okuması (docs/kanit/2026-12-10/g1/matris-*.txt) — program bu ağaçta yazılmadan önce okundu.
 // DERS 59 — hangi yanlış kod bu testi geçerdi?
 // - seçenek hiç verilmez (= taban): G1'de KIRMIZI (30.06 Cari Mizanı Alacak 600 ↔ 0; satır 15.06 ↔ 20.11).
-// - seçenek Ana Defter çağrısına da verilir: cari sayıları geçer; G1'in Mutabakat [Kural Değişikliği Farkı 2.400] iddiası ve Ana Defter satırları yakalar.
+// - seçenek Ana Defter çağrısına da verilir: cari sayıları, Ana Defter satırları, Mutabakat [Kural Değişikliği Farkı 2.400] ve fişin satırları GEÇER (donmuş dönem donmuş satırlardan;
+//   hesap / yıl toplamları aynı) — yalnız Kural Farkı Düzeltme ön izlemesinin 'hangi kayıttan' listesi (kayıt başına dağılım) yakalar (mutasyon M1 bu iddia eklenmeden YAŞADI).
 // - seçenek her kartta (bölge denetimi olmadan) eski yere koyar (2.5.1 davranışı): (b) ve kilitsizde KIRMIZI (Alacak 0 ↔ 600; satır 15.06 ↔ yükleme günü).
 // - cari tarafı çağrılarından biri seçeneği almaz: ledgerPlansByAccount → Cari Mizanı / Cari Ekstre / Alacak Yaşlandırma okuması; ledgerPlansOf → harita eşdeğerliği; forAccount → cari kartı
 //   açılış günü — her biri ayrı bir iddiada KIRMIZI.
@@ -154,6 +155,15 @@ describe("G1 — 2.4.9 kilidinin içindeki Excel kartı cari tarafta eski yerind
     }
     const yevmiye = (await must("Yevmiye", side.api.get("/api/workspace/report-center/yevmiye?from=2026-01-01&to=2026-12-31"))).rows;
     assert.deepEqual(yevmiye, ANA_DEFTER.yevmiye, JSON.stringify(yevmiye));
+    // Kural Farkı Düzeltme ön izlemesi (güncel türetme ↔ donmuş defter): fişin satırları VE 'hangi kayıttan' listesi. Mutabakat'ın toplamı (2.400) ve fişin hesap / yıl toplamları
+    // Ana Defter çağrısına seçenek verilmesini YAKALAMAZ (aynı kalır) — güncel türetmenin kart yapısı yalnız kayıt başına dağılımda görünür (mutasyon M1: kart maddesi 120 −600 yerine
+    // 519 −2.400, açılış satırı güncel türetmede de var). Beklenen: taban okuması (docs/kanit/2026-12-10/g1/m1-sonda-*.txt).
+    const fark = await must("Kural Farkı Düzeltme", side.api.get("/api/admin/ledger/rule-diff-correction"));
+    assert.deepEqual([fark.date, (fark.lines || []).map(line => [line.account, line.sub, line.debit, line.credit])], ["2026-12-01", [["500", "", 0, 60000], ["519", "", 0, 180000], ["602", "", 240000, 0]]]);
+    assert.deepEqual(
+      (fark.sources || []).map(row => [row.date, row.inFrozen, row.inLive, row.deltas.map(delta => [delta.account, delta.minor])]),
+      [["2026-06-15", true, true, [["120", -60000], ["602", 240000], ["519", -180000]]], ["2026-11-20", true, false, [["500", -60000], ["120", 60000]]]],
+    );
   });
   it("'ikisi de içeride' — kilit kaldırılıp 2.5.x kuralıyla yeniden konunca eski kurallı bölge kalmaz: kart yeni kuralla (S-SUR7-2 = A — sınıf (b) ile aynı)", async () => {
     const side = await open("kta2-g1/v249-g1-251.sqlite.gz", DEC);
