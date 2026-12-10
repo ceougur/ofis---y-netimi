@@ -1,0 +1,53 @@
+{
+  "kod": "v2.5.1",
+  "now": "2027-01-05T10:00:00+03:00",
+  "surum": 54,
+  "kimlikler": {
+    "bank": {
+      "id": "pos-6d45c0fc-013a-4bfb-8a79-7d14bd55137a",
+      "sub": "108.01"
+    },
+    "inst": {
+      "id": "pos-42e7c0bd-4c99-460d-bd84-ad76962261a6",
+      "sub": "108.02"
+    },
+    "t": "account-cee113df-ee79-460a-9d02-09cefb61ad0f",
+    "u": "account-0fce68b3-40d2-4611-a126-5dd2ee454fda",
+    "f": "account-b1cbc7da-8512-42a5-822b-818b6a60537b",
+    "g": "account-2bad1223-773b-4d33-bb8a-9f99dd531d8f",
+    "kismiBanka": "psale-62f4c4af-0184-4aa3-b41c-47dde20b342f",
+    "kismiKurulus": "psale-5ba29d58-5c7c-41aa-b17b-004141abc6e0"
+  },
+  "sayilar": {
+    "accounts": 5,
+    "account_entries": 13,
+    "invoices": 4,
+    "pos_sales": 4,
+    "pos_items": 8,
+    "fin_events": 15
+  },
+  "bekleyen": [
+    {
+      "kind": "sale",
+      "gross": 120000,
+      "gecmis": 2
+    },
+    {
+      "kind": "sale",
+      "gross": 90000,
+      "gecmis": 2
+    },
+    {
+      "kind": "sale",
+      "gross": 60000,
+      "gecmis": 0
+    },
+    {
+      "kind": "sale",
+      "gross": 50000,
+      "gecmis": 0
+    }
+  ],
+  "mutabakat": true,
+  "kirmizi": []
+}

@@ -12,11 +12,17 @@
 // (f) Taksitleri yeniden bölen kod: bekleyen taksit tablosu (brüt 400, komisyon 14, valör 15.01.2027, sıra 3) devirsizden farklı.
 // Ayırt EDEMEDİĞİ: yok sayılan iade — kısmi kayıtta iade varsa durdurma sürer (ayrı describe).
 import assert from "node:assert/strict";
-import { rmSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
 import { after, before, describe, it } from "node:test";
 import { boot, must, pdfText, rawRun, xlsxSheets } from "./banka-210-ortak.mjs";
 import { devirliKur } from "./fixtures/devir-d4a-yeni-yil.mjs";
 import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
+import { onBilgi, startGeriAl, waitUndo } from "./fixtures/devir-d4c1-ortak.mjs";
+import { ROOT, dataDigest, restart, takas } from "./fixtures/devir-d4b2-ortak.mjs";
 
 const K = "2026-12-31";
 const NOW = { time: "2027-01-05T10:00:00+03:00", fixed: true };
@@ -112,7 +118,33 @@ async function okuma(side, ids) {
 /** Bekleyen (K'de bankaya geçmemiş) taksitlerin tablosu: sıra, brüt, komisyon, vergi, net, valör. */
 const pendingItems = (store, saleId) => store.all("SELECT seq, gross_minor AS brut, commission_minor AS komisyon, tax_minor AS vergi, planned_net_minor AS net, value_date AS valor FROM pos_items WHERE sale_id = ? AND NOT (status = 'settled' AND settled_on <> '' AND settled_on <= ?) ORDER BY seq", saleId, K).map(row => ({ ...row }));
 
-describe("KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu)", () => {
+/**
+ * BM-K4A-2 (kullanıcı 03.12 / 04.12.2026: "2.5.1 son sürüm"): AYNI dünya v2.5.1'in GERÇEK koduyla, kendi API'sinden üretildi (test/fixtures/ktapos-v251/uret.mjs.txt — `git worktree add
+ * --detach … v2.5.1`; v251.json: kimlikler, satır sayıları, v2.5.1'in Mutabakat'ı yeşil). Bu sürümün koduyla açılır (göç zinciri koşar), devir ve okumalar API'den aynı veriyle.
+ */
+async function v251() {
+  const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures", "ktapos-v251");
+  const facts = JSON.parse(readFileSync(path.join(dir, "v251.json"), "utf8"));
+  assert.equal(facts.kod, "v2.5.1");
+  assert.equal(facts.mutabakat, true);
+  const root = mkdtempSync(path.join(tmpdir(), "ktapos-v251-"));
+  const dataDir = path.join(root, "data");
+  mkdirSync(dataDir, { recursive: true });
+  writeFileSync(path.join(dataDir, "destekofis.sqlite"), gunzipSync(readFileSync(path.join(dir, "destekofis.sqlite.gz"))));
+  copyFileSync(path.join(dir, "sirketler.json"), path.join(dataDir, "sirketler.json"));
+  const side = await boot({ dataDir, backupDir: path.join(root, "backups"), now: NOW, env: ENV });
+  assert.ok(facts.surum < Number(side.store.get("PRAGMA user_version").user_version), "göç zinciri");
+  return { side, ids: facts.kimlikler, root };
+}
+const KAYNAKLAR = {
+  "veri bu sürümün API'sinden": async () => {
+    const side = await boot({ now: NOW, env: ENV });
+    return { side, ids: await kur(side), root: "" };
+  },
+  "veri v2.5.1'in GERÇEK kodundan": v251,
+};
+
+for (const [kaynak, kurulum] of Object.entries(KAYNAKLAR)) describe(`KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · ${kaynak}`, () => {
   let devirsiz;
   let ids;
   const devirli = {};
@@ -120,8 +152,10 @@ describe("KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl
   const okunan = {};
   let onIzleme;
   before(async () => {
-    devirsiz = await boot({ now: NOW, env: ENV });
-    ids = await kur(devirsiz);
+    const kurulan = await kurulum();
+    devirsiz = kurulan.side;
+    ids = kurulan.ids;
+    if (kurulan.root) roots.push(kurulan.root);
     onIzleme = await previewOf(devirsiz.api, {});
     for (const option of OPTIONS) {
       devirli[option] = await devirliKur({ server: devirsiz.server, api: devirsiz.api }, { K, option, now: NOW });
@@ -449,5 +483,55 @@ describe("KTA-POS — durdurmaya devam eden uç durumlar: ileti DÜRÜST (ne old
     assert.match(item.neOldu, /POS hesabının bakiyesi 537,50 TL, bekleyen tahsilatların neti ise 487,50 TL; aradaki fark bir POS tahsilatına bağlı değil/);
     assert.match(item.neden, /POS hesabındaki bakiyesi bekleyen kayıtlarla tutmadığı/);
     assert.ok(item.neYapmali.some(step => step.startsWith("Mutabakat Testi'ni çalıştırın")));
+  });
+});
+
+// BAŞ MİMAR NETLEŞTİRMESİ (4): bekleyen küme Devri Geri Al'dan sonra yeniden devirde doğru seçilir — fatura peşini ve kısmi kayıt İKİ KEZ taşınmaz, kısmi kaydın ≤K bankaya geçmiş
+// taksitleri yeniden devirde de eski yılda kalır. Takaslı devir (canlı dosya yeni yıl olur) → Geri Al (001, yeniden başlatma) → eski yıl dosyası veri özetiyle AYNEN → yeniden takas.
+// Devri Yenile KTA-2'nin; burada yalnız POS satırlarının yeniden devirde seçimi. DERS 59: izi Geri Al'da silmeyen ya da yeniden devirde bekleyen kümeyi budanmış veriden seçen kod iz sayısı
+// (4 → 8) / kısmi kaydın tutarı (400 → 0 ya da 1.200) / Ocak 108 borcu ile ayrışır.
+describe("KTA-POS — fatura peşini + kısmi aktarımlı devir → Devri Geri Al → eski yıl AYNEN → yeniden devir aynı sayılar", () => {
+  const sides = [];
+  const track = side => (sides.push(side), side);
+  after(async () => {
+    for (const side of sides.reverse()) await side.server.app.close().catch(() => {});
+  });
+  it("takas 'done' → Geri Al → veri özeti devir öncesiyle aynı → yeniden takas 'done': iz 4 satır, kısmi kayıtlar taşınan kısımla (400 / 300), taksit tablosu ve Ocak 108 aynı", async () => {
+    const first = track(await boot({ now: NOW, env: ENV }));
+    const ids = await kur(first);
+    const live = first.server.app.config.dbPath;
+    const before = dataDigest(live);
+    const { job } = await takas(first.api, { company: ROOT });
+    assert.equal(job.state, "done", JSON.stringify(job.nedenler || []).slice(0, 600));
+    const side = track(await restart(first, { now: NOW }));
+    const snapshot = async s => {
+      const jan = await must("Ocak mizanı", s.api.get(`/api/workspace/ledger?${JAN}`));
+      const row = jan.trial.accounts.find(item => item.code === "108");
+      return {
+        iz: Number(s.server.app.store.get("SELECT COUNT(*) AS n FROM account_entries WHERE devir_role = 'pos'").n),
+        kismi: s.server.app.store.all("SELECT id, gross_minor AS brut, commission_minor AS komisyon FROM pos_sales WHERE id IN (?, ?) ORDER BY id", ids.kismiBanka, ids.kismiKurulus).map(r => ({ ...r })),
+        taksit: { banka: pendingItems(s.server.app.store, ids.kismiBanka), kurulus: pendingItems(s.server.app.store, ids.kismiKurulus) },
+        ocak108: [minor(row?.debit), minor(row?.balance)],
+        mutabakat: (await must("Mutabakat", s.api.get("/api/workspace/ledger/integrity"))).checks.filter(check => check.ok === false).map(check => check.code),
+      };
+    };
+    const once = await snapshot(side);
+    assert.equal(once.iz, 4);
+    assert.deepEqual(once.kismi.map(row => row.brut).sort((a, b) => a - b), [30000, 40000]);
+    assert.deepEqual(once.mutabakat, []);
+    const info = await must("ön bilgi", onBilgi(side.api, ROOT));
+    assert.deepEqual(info.nedenler, [], JSON.stringify(info.nedenler).slice(0, 600));
+    const started = await startGeriAl(side.api, { kayitSayisi: info.sonrakiKayit?.toplam ?? 0 });
+    assert.equal(started.status, 200, JSON.stringify(started.data).slice(0, 600));
+    const undo = await waitUndo(side.api, started.data.id);
+    assert.equal(undo.state, "done", JSON.stringify(undo.nedenler || []).slice(0, 600));
+    const next = track(await restart(side, { now: NOW }));
+    assert.equal(dataDigest(live), before, "eski yıl dosyası devir öncesiyle AYNEN (veri özeti)");
+    assert.equal(Number(next.server.app.store.get("SELECT COUNT(*) AS n FROM account_entries WHERE devir_role = 'pos'").n), 0);
+    assert.deepEqual(next.server.app.store.all("SELECT gross_minor AS g FROM pos_sales WHERE id IN (?, ?) ORDER BY gross_minor", ids.kismiBanka, ids.kismiKurulus).map(row => row.g), [90000, 120000], "eski yılda kayıtlar bütün tutarıyla");
+    const { job: again } = await takas(next.api, { company: ROOT });
+    assert.equal(again.state, "done", JSON.stringify(again.nedenler || []).slice(0, 600));
+    const third = track(await restart(next, { now: NOW }));
+    assert.deepEqual(await snapshot(third), once, "yeniden devir ilk devirle aynı");
   });
 });
