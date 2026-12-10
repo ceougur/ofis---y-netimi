@@ -13,3 +13,5 @@
 06:08:32 BİTTİ yk-ktb-e2e-UTC çıkış 0; ; grup bellek 12635 / 13674 MB, failcnt 1678595
 06:08:34 BAŞLA yk-ktb-yeni-Europe_Istanbul (TZ=Europe/Istanbul) yük 11.77 6.52 5.07; grup bellek 12620 / 13674 MB, failcnt 1678595
 06:09:31 BİTTİ yk-ktb-yeni-Europe_Istanbul çıkış 0; # tests 26 # pass 26 # fail 0 # cancelled 0 # skipped 0 ; grup bellek 12212 / 13674 MB, failcnt 1678595
+06:09:33 BAŞLA yk-ktb-eski-Europe_Istanbul (TZ=Europe/Istanbul) yük 13.83 7.93 5.63; grup bellek 12105 / 13674 MB, failcnt 1678595
+06:10:24 BİTTİ yk-ktb-eski-Europe_Istanbul çıkış 1; # tests 26 # pass 13 # fail 13 # cancelled 0 # skipped 0 ; grup bellek 11476 / 13674 MB, failcnt 1678595
