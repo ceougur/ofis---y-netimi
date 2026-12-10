@@ -1,0 +1,672 @@
+TAP version 13
+# (node:13689) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13689) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Ç7b B-7 — kalem istisna kodu kilit izinde; var olan kilitte yanlış alarm yok
+    # Subtest: kilit izi tanımı 2.5.1: ihracat kaleminin hesabı / istisna kodu / neti izde; 2.5.0 tanımının izi bu alanlarla DEĞİŞMEZ (önceki koşular kendi tanımıyla)
+    ok 1 - kilit izi tanımı 2.5.1: ihracat kaleminin hesabı / istisna kodu / neti izde; 2.5.0 tanımının izi bu alanlarla DEĞİŞMEZ (önceki koşular kendi tanımıyla)
+      ---
+      duration_ms: 3084.197707
+      type: 'test'
+      ...
+    1..1
+ok 1 - Ç7b B-7 — kalem istisna kodu kilit izinde; var olan kilitte yanlış alarm yok
+  ---
+  duration_ms: 3084.858729
+  type: 'suite'
+  ...
+# (node:13690) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Ç7b tur 3b — Kartı Kapat 'Borçta Kalsın' (karar (6), S205)
+    # Subtest: T1 (6): kalan carinin borcunda kalır, madde yok; S205 kapanışın ertesi gününden gecikmiş; zil / Vade Takip; vazgeçme Alacak Yaz ile
+    ok 1 - T1 (6): kalan carinin borcunda kalır, madde yok; S205 kapanışın ertesi gününden gecikmiş; zil / Vade Takip; vazgeçme Alacak Yaz ile
+      ---
+      duration_ms: 1738.497637
+      type: 'test'
+      ...
+    # Subtest: T2 S205: vadesi kapanıştan önce geçmiş kalem kendi vadesiyle gecikmiş kalır; gelmemiş kalem kapanışın ertesinden
+    ok 2 - T2 S205: vadesi kapanıştan önce geçmiş kalem kendi vadesiyle gecikmiş kalır; gelmemiş kalem kapanışın ertesinden
+      ---
+      duration_ms: 1194.770013
+      type: 'test'
+      ...
+    # Subtest: T3 eski kurallı kapalı kart + yeni Borçta Kalsın kartı aynı caride; Yeniden Aç → yeniden Kapat yeni kuralla
+    ok 3 - T3 eski kurallı kapalı kart + yeni Borçta Kalsın kartı aynı caride; Yeniden Aç → yeniden Kapat yeni kuralla
+      ---
+      duration_ms: 1409.872832
+      type: 'test'
+      ...
+# (node:13690) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13690) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: T4 kilit: Borçta Kalsın kartı kilitli kapanışta Yeniden Aç / tahsilat serbest; eski kurallı kart 409; işaret kilit izinde
+    ok 4 - T4 kilit: Borçta Kalsın kartı kilitli kapanışta Yeniden Aç / tahsilat serbest; eski kurallı kart 409; işaret kilit izinde
+      ---
+      duration_ms: 1864.062476
+      type: 'test'
+      ...
+    1..4
+ok 2 - Ç7b tur 3b — Kartı Kapat 'Borçta Kalsın' (karar (6), S205)
+  ---
+  duration_ms: 6208.3284
+  type: 'suite'
+  ...
+# Subtest: Ç7b tur 3b — şüpheli alacaklı caride Kartı Kapat (şüpheli ayırıcısı = defter; lib/bank/doubtful.mjs)
+    # Subtest: T6 Yeni Borç kartı 900 → Şüpheliye al 900 (01.10) → 08.10 Kartı Kapat: 128 900 KALIR (eski kuralda 689 ile 0), 120 0; şüpheli kaydının kalanı 900; Mutabakat Testi temiz
+    ok 1 - T6 Yeni Borç kartı 900 → Şüpheliye al 900 (01.10) → 08.10 Kartı Kapat: 128 900 KALIR (eski kuralda 689 ile 0), 120 0; şüpheli kaydının kalanı 900; Mutabakat Testi temiz
+      ---
+      duration_ms: 1000.142131
+      type: 'test'
+      ...
+    1..1
+ok 3 - Ç7b tur 3b — şüpheli alacaklı caride Kartı Kapat (şüpheli ayırıcısı = defter; lib/bank/doubtful.mjs)
+  ---
+  duration_ms: 1000.366002
+  type: 'suite'
+  ...
+# Subtest: Ç7b tur 3b — göç 53 (kart başına kural işareti)
+    # Subtest: T5 göç öncesi (52) dosyada kapalı kart '2.4.9' (kalan düşülmüş — eski kural), açık kart ''; eşgüçlü
+    ok 1 - T5 göç öncesi (52) dosyada kapalı kart '2.4.9' (kalan düşülmüş — eski kural), açık kart ''; eşgüçlü
+      ---
+      duration_ms: 1114.457892
+      type: 'test'
+      ...
+    1..1
+ok 4 - Ç7b tur 3b — göç 53 (kart başına kural işareti)
+  ---
+  duration_ms: 1114.800006
+  type: 'suite'
+  ...
+# (node:13697) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.4.3 MM3 / MM4 — kapının yeni denetimleri bozmayı yakalar
+    # Subtest: stock:opening: açılış maddesi yevmiyeden düşerse kırmızı; düzelince yeşil
+    ok 1 - stock:opening: açılış maddesi yevmiyeden düşerse kırmızı; düzelince yeşil
+      ---
+      duration_ms: 203.422723
+      type: 'test'
+      ...
+    # Subtest: bank:voucher: Diğer Gider fişine 360 (tax_payable) elle yazılırsa kırmızı
+    ok 2 - bank:voucher: Diğer Gider fişine 360 (tax_payable) elle yazılırsa kırmızı
+      ---
+      duration_ms: 270.001776
+      type: 'test'
+      ...
+    # Subtest: balance: Kasa vergi satırının ayrıntısı tutarla uyuşmazsa madde dengesiz (kırmızı)
+    ok 3 - balance: Kasa vergi satırının ayrıntısı tutarla uyuşmazsa madde dengesiz (kırmızı)
+      ---
+      duration_ms: 146.327921
+      type: 'test'
+      ...
+    1..3
+ok 5 - 2.4.3 MM3 / MM4 — kapının yeni denetimleri bozmayı yakalar
+  ---
+  duration_ms: 1694.420042
+  type: 'suite'
+  ...
+# (node:13723) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13723) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13723) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13723) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13723) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 10 — İş 2: devir evrakına dokunan yazım kapıda süzgeçli yoldan geçer
+    # Subtest: devirli dosyada dört evrak yazımı süzgeçli (sayaç 'temiz'); 'evrak bazında eski sapma' sayacı yok
+    ok 1 - devirli dosyada dört evrak yazımı süzgeçli (sayaç 'temiz'); 'evrak bazında eski sapma' sayacı yok
+      ---
+      duration_ms: 0.660756
+      type: 'test'
+      ...
+    # KAPI {"devirli":{"evrak vade":"temiz","evrak tahsil":"temiz","evrak ciro":"temiz","evrak karşılıksız":"temiz","sayac":{"temiz":4}},"devirsiz":{"evrak vade":"temiz","evrak tahsil":"temiz","evrak ciro":"temiz","evrak karşılıksız":"temiz","sayac":{"temiz":10}}}
+    # Subtest: devirsiz dosyada aynı yazımlar AYNEN süzgeçli
+    ok 2 - devirsiz dosyada aynı yazımlar AYNEN süzgeçli
+      ---
+      duration_ms: 0.130588
+      type: 'test'
+      ...
+    # Subtest: Mutabakat yeşil (iki dosya)
+    ok 3 - Mutabakat yeşil (iki dosya)
+      ---
+      duration_ms: 47.296804
+      type: 'test'
+      ...
+    1..3
+ok 6 - D4a TUR 10 — İş 2: devir evrakına dokunan yazım kapıda süzgeçli yoldan geçer
+  ---
+  duration_ms: 6787.471017
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnasının gerekçesi (kaynak taraması)
+    # Subtest: tarama boş değil (ders 4): devir uygulayıcısının yazımları ve evrak olayının eklemesi bulunur
+    ok 1 - tarama boş değil (ders 4): devir uygulayıcısının yazımları ve evrak olayının eklemesi bulunur
+      ---
+      duration_ms: 18.816852
+      type: 'test'
+      ...
+    # Subtest: devir_run / devir_open_minor'ı yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi yok)
+    ok 2 - devir_run / devir_open_minor'ı yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi yok)
+      ---
+      duration_ms: 95.589292
+      type: 'test'
+      ...
+    # Subtest: sıfırlama istisnası dar (diş): app.mjs'in listesi dışında, başka tabloda ya da dinamik INSERT varken istisna yok
+    ok 3 - sıfırlama istisnası dar (diş): app.mjs'in listesi dışında, başka tabloda ya da dinamik INSERT varken istisna yok
+      ---
+      duration_ms: 0.907393
+      type: 'test'
+      ...
+    # Subtest: vat_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+    ok 4 - vat_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+      ---
+      duration_ms: 108.97027
+      type: 'test'
+      ...
+    # Subtest: payment_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+    ok 5 - payment_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+      ---
+      duration_ms: 102.627221
+      type: 'test'
+      ...
+    # Subtest: vat_invoice_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+    ok 6 - vat_invoice_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+      ---
+      duration_ms: 75.406674
+      type: 'test'
+      ...
+    # Subtest: evrak olayının yeni durumu (to_status) yalnız eklemede yazılır: hiçbir UPDATE cheque_events to_status'a ya da devir_run'a dokunmaz
+    ok 7 - evrak olayının yeni durumu (to_status) yalnız eklemede yazılır: hiçbir UPDATE cheque_events to_status'a ya da devir_run'a dokunmaz
+      ---
+      duration_ms: 69.851958
+      type: 'test'
+      ...
+    # Subtest: ders 27 / diş: tarayıcı çok satırlı ve CRLF'li deyimi bulur; eklenen bir yazıcı yakalanır
+    ok 8 - ders 27 / diş: tarayıcı çok satırlı ve CRLF'li deyimi bulur; eklenen bir yazıcı yakalanır
+      ---
+      duration_ms: 0.234346
+      type: 'test'
+      ...
+    1..8
+ok 7 - D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnasının gerekçesi (kaynak taraması)
+  ---
+  duration_ms: 473.548096
+  type: 'suite'
+  ...
+# (node:13744) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4b tur 1 — tablo sınıflaması (şemadaki her tablo)
+    # Subtest: göçlerden sonraki şemanın HER tablosu planın sınıf listesinde ve uygulayıcının kuralında; kural yalnız bilinen değerlerle
+    ok 1 - göçlerden sonraki şemanın HER tablosu planın sınıf listesinde ve uygulayıcının kuralında; kural yalnız bilinen değerlerle
+      ---
+      duration_ms: 292.809127
+      type: 'test'
+      ...
+    # Subtest: ZORLAMA: şemaya kuralsız yeni tablo eklenince kırmızı (neden: tablonun adı kuralsız ve sınıfsız listede)
+    ok 2 - ZORLAMA: şemaya kuralsız yeni tablo eklenince kırmızı (neden: tablonun adı kuralsız ve sınıfsız listede)
+      ---
+      duration_ms: 351.336068
+      type: 'test'
+      ...
+    1..2
+ok 8 - D4b tur 1 — tablo sınıflaması (şemadaki her tablo)
+  ---
+  duration_ms: 644.801594
+  type: 'suite'
+  ...
+# Subtest: D4b tur 1 — arşivin KVKK / ortak katman hazırlığı (B-1, G8)
+    # Subtest: scrubArchive: WhatsApp iş satırında telefon / içerik / PDF adı boşalır, PDF tablosu boşalır, gönderim kaydında telefon ve metin boşalır; oturum ve mobil tabloları boşalır; satır sayıları (iz) kalır
+    ok 1 - scrubArchive: WhatsApp iş satırında telefon / içerik / PDF adı boşalır, PDF tablosu boşalır, gönderim kaydında telefon ve metin boşalır; oturum ve mobil tabloları boşalır; satır sayıları (iz) kalır
+      ---
+      duration_ms: 370.023141
+      type: 'test'
+      ...
+    1..1
+ok 9 - D4b tur 1 — arşivin KVKK / ortak katman hazırlığı (B-1, G8)
+  ---
+  duration_ms: 370.183037
+  type: 'suite'
+  ...
+# Subtest: D4b tur 1 — arşivde K'deki hâlin geri kurulması (100 bin satırlık eğitim verisinde ölçülen üç açık — rapor §7)
+    # Subtest: pruneArchive: K'den sonra kapatılan kart açık (kapanış günü programın tanımıyla: closed_at, eski kartta son güncelleme), K'den sonra kapanan tahsile verme bekleyen, K'den sonra ters kaydedilen ≤K banka işlemi etkin; K ve öncesinde kapanmış olan AYNEN
+    ok 1 - pruneArchive: K'den sonra kapatılan kart açık (kapanış günü programın tanımıyla: closed_at, eski kartta son güncelleme), K'den sonra kapanan tahsile verme bekleyen, K'den sonra ters kaydedilen ≤K banka işlemi etkin; K ve öncesinde kapanmış olan AYNEN
+      ---
+      duration_ms: 543.765091
+      type: 'test'
+      ...
+    # Subtest: writeOpenings (stok): planın yuvarlanmış birim maliyeti miktarla çarpılınca planın değerini vermiyorsa birim fiyat değer ÷ miktar — Ana Defter'in açılış değeri (miktar × birim, kuruşa) = plan
+    ok 2 - writeOpenings (stok): planın yuvarlanmış birim maliyeti miktarla çarpılınca planın değerini vermiyorsa birim fiyat değer ÷ miktar — Ana Defter'in açılış değeri (miktar × birim, kuruşa) = plan
+      ---
+      duration_ms: 487.62248
+      type: 'test'
+      ...
+    1..2
+ok 10 - D4b tur 1 — arşivde K'deki hâlin geri kurulması (100 bin satırlık eğitim verisinde ölçülen üç açık — rapor §7)
+  ---
+  duration_ms: 1031.746277
+  type: 'suite'
+  ...
+# Subtest: D4b tur 1 — DEVİR NEDEN DURDU: uygulayıcının her nedeni dört alanlı, temiz
+    # Subtest: tablodaki HER kod üretilir (kaynak taraması: kod listesi = sınanan liste); dört alan, yasak kalıp yok, tablo adı yok, en az iki adım, güvence
+    ok 1 - tablodaki HER kod üretilir (kaynak taraması: kod listesi = sınanan liste); dört alan, yasak kalıp yok, tablo adı yok, en az iki adım, güvence
+      ---
+      duration_ms: 19.001352
+      type: 'test'
+      ...
+    1..1
+ok 11 - D4b tur 1 — DEVİR NEDEN DURDU: uygulayıcının her nedeni dört alanlı, temiz
+  ---
+  duration_ms: 19.230865
+  type: 'suite'
+  ...
+# Subtest: D4b tur 1 — dar işlevler (fiş defteri ve donmuş defter budaması)
+    # Subtest: pruneVouchersThrough keep 'after': ≤K fişler ve satırları gider, K+1 fişleri yazım sırasıyla kalır, izler BUDANMAZ, tetikleyiciler geri gelir; işlem dışında çağrılamaz
+    ok 1 - pruneVouchersThrough keep 'after': ≤K fişler ve satırları gider, K+1 fişleri yazım sırasıyla kalır, izler BUDANMAZ, tetikleyiciler geri gelir; işlem dışında çağrılamaz
+      ---
+      duration_ms: 325.10986
+      type: 'test'
+      ...
+    # Subtest: pruneVouchersThrough keep 'through' (arşiv): yalnız K ve öncesi kalır (K günü iki fiş dahil)
+    ok 2 - pruneVouchersThrough keep 'through' (arşiv): yalnız K ve öncesi kalır (K günü iki fiş dahil)
+      ---
+      duration_ms: 323.068392
+      type: 'test'
+      ...
+# (node:13744) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13744) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: pruneThrough: kilitli (K) dosyada donmuş satırlar ve koşular gider, kapsamı K olan tek satırsız koşu kalır; kilit izi tutar; açılış onarımı dokunmaz; tetikleyiciler geri gelir
+    ok 3 - pruneThrough: kilitli (K) dosyada donmuş satırlar ve koşular gider, kapsamı K olan tek satırsız koşu kalır; kilit izi tutar; açılış onarımı dokunmaz; tetikleyiciler geri gelir
+      ---
+      duration_ms: 1462.850184
+      type: 'test'
+      ...
+    1..3
+ok 12 - D4b tur 1 — dar işlevler (fiş defteri ve donmuş defter budaması)
+  ---
+  duration_ms: 2112.117099
+  type: 'suite'
+  ...
+# (node:13777) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4b tur 2 — 002 canlı takas (yeniden başlatma yok), iki şirkette yalnız seçilen
+    # Subtest: 002 devredilir: arşiv yerinde ve kayıtlı, canlı = doğrulanan yeni yıl kopyası (bayt bayt), devir.years, Devir Raporu kalıcı (plan ↔ ölçüm), denetim izi; 001 aynen; Mutabakat iki dosyada yeşil
+    ok 1 - 002 devredilir: arşiv yerinde ve kayıtlı, canlı = doğrulanan yeni yıl kopyası (bayt bayt), devir.years, Devir Raporu kalıcı (plan ↔ ölçüm), denetim izi; 001 aynen; Mutabakat iki dosyada yeşil
+      ---
+      duration_ms: 3064.71839
+      type: 'test'
+      ...
+    1..1
+ok 13 - D4b tur 2 — 002 canlı takas (yeniden başlatma yok), iki şirkette yalnız seçilen
+  ---
+  duration_ms: 3067.501707
+  type: 'suite'
+  ...
+# (node:13777) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4b tur 2 — 001: hazırlık + yeniden başlatma (ortak katman canlıdan; kip yeniden başlatmaya kadar açık)
+    # Subtest: 001 devri: hazırlık + arşiv + kayıt yeniden başlatmadan ÖNCE; bekleyişte yazma 503 (dört alan), ortak katman yazımı açık; açılışta yeni yıl, kayıt, Mutabakat, iz; geri yükleme bildirimi yok
+    ok 1 - 001 devri: hazırlık + arşiv + kayıt yeniden başlatmadan ÖNCE; bekleyişte yazma 503 (dört alan), ortak katman yazımı açık; açılışta yeni yıl, kayıt, Mutabakat, iz; geri yükleme bildirimi yok
+      ---
+      duration_ms: 2464.504527
+      type: 'test'
+      ...
+    1..1
+ok 14 - D4b tur 2 — 001: hazırlık + yeniden başlatma (ortak katman canlıdan; kip yeniden başlatmaya kadar açık)
+  ---
+  duration_ms: 2465.279057
+  type: 'suite'
+  ...
+# (node:13777) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen)
+    # Subtest: değişmez kırmızıyken (kopyada kasa açılışı bozuk; K'de bankada tahsilde evrak da var) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok
+    ok 1 - değişmez kırmızıyken (kopyada kasa açılışı bozuk; K'de bankada tahsilde evrak da var) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok
+      ---
+      duration_ms: 3096.803756
+      type: 'test'
+      ...
+# (node:13777) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13777) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: başlatma: hesabı atanmamış 102.00 bakiyesi takası DURDURMAZ (S-D4B2-1 = A); 001'de bekleyen geri yükleme — 409, dört alan, yedek alınmaz, bakım açılmaz
+    ok 2 - başlatma: hesabı atanmamış 102.00 bakiyesi takası DURDURMAZ (S-D4B2-1 = A); 001'de bekleyen geri yükleme — 409, dört alan, yedek alınmaz, bakım açılmaz
+      ---
+      duration_ms: 5250.472277
+      type: 'test'
+      ...
+    1..2
+ok 15 - D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen)
+  ---
+  duration_ms: 8347.634273
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — BM-D4B1 (1): K'den sonra ters kaydedilmiş ≤K fiş (ölçüldü → ön denetimin yeni DURDURUR maddesi)
+    # Subtest: Aralık fişi Ocak'ta ters kaydedildiyse devir (kuru koşu da, takas da) BAŞLAMAZ — 409, dört alanlı neden; Aralık içinde ters kaydedilen fiş devri durdurmaz
+    ok 1 - Aralık fişi Ocak'ta ters kaydedildiyse devir (kuru koşu da, takas da) BAŞLAMAZ — 409, dört alanlı neden; Aralık içinde ters kaydedilen fiş devri durdurmaz
+      ---
+      duration_ms: 1644.004951
+      type: 'test'
+      ...
+    1..1
+ok 16 - D4b tur 2 — BM-D4B1 (1): K'den sonra ters kaydedilmiş ≤K fiş (ölçüldü → ön denetimin yeni DURDURUR maddesi)
+  ---
+  duration_ms: 1644.321044
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — aynı anda ikinci devir, bakımdaki şirket (dört alanlı ileti)
+    # Subtest: 002'nin takası sürerken: 001'e devir isteği 503 (bakım — ortak katman), 002'ye yazma 503 dört alan; bitince ikisi de serbest
+    ok 1 - 002'nin takası sürerken: 001'e devir isteği 503 (bakım — ortak katman), 002'ye yazma 503 dört alan; bitince ikisi de serbest
+      ---
+      duration_ms: 1456.639289
+      type: 'test'
+      ...
+    1..1
+ok 17 - D4b tur 2 — aynı anda ikinci devir, bakımdaki şirket (dört alanlı ileti)
+  ---
+  duration_ms: 1456.861038
+  type: 'suite'
+  ...
+# (node:13784) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13784) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13784) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTB (c) — O2 iki şirket: devirli 002'de Şirket Verisini Sıfırla; 001 değişmez; zorunlu yedekten geri yükleme; sıfırlamadan sonra Devri Geri Al
+    # Subtest: movements: 001 dosyası değişmez; 002 açılış tabloları 0; kilit devir tabanında (F); zorunlu yedekten geri yükleme → 002 sayıları sıfırlamadan önceki AYNI
+    ok 1 - movements: 001 dosyası değişmez; 002 açılış tabloları 0; kilit devir tabanında (F); zorunlu yedekten geri yükleme → 002 sayıları sıfırlamadan önceki AYNI
+      ---
+      duration_ms: 4772.536984
+      type: 'test'
+      ...
+# (node:13784) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13784) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: all: 001 dosyası değişmez; 002 açılış tabloları 0; kilit devir tabanında (F); zorunlu yedekten geri yükleme → 002 sayıları sıfırlamadan önceki AYNI
+    ok 2 - all: 001 dosyası değişmez; 002 açılış tabloları 0; kilit devir tabanında (F); zorunlu yedekten geri yükleme → 002 sayıları sıfırlamadan önceki AYNI
+      ---
+      duration_ms: 6398.730388
+      type: 'test'
+      ...
+# (node:13784) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# KTB-O2 movements ön bilgi: {"nedenler":[],"sonrakiKayit":{"toplam":5,"eklenen":0,"degisen":0,"silinen":5,"tablolar":[{"tablo":"account_entries","ad":"Cari Hareketleri","eklenen":0,"degisen":0,"silinen":2},{"tablo":"cash_entries","ad":"Kasa Hareketleri","eklenen":0,"degisen":0,"silinen":1},{"tablo":"stock_moves","ad":"Stok Hareketleri","eklenen":0,"degisen":0,"silinen":1},{"tablo":"invoices","ad":"Faturalar","eklenen":0,"degisen":0,"silinen":1}]},"yenidenBaslatma":false}
+# \# KTB-O2 movements Geri Al iş: {"state":"done"}
+    # Subtest: movements: sıfırlamadan sonra Devri Geri Al — ön bilgi sıfırlamanın sildiği devir sonrası kayıtları 'silinen' sayar (durdurmaz), Geri Al devir öncesi hâli kurar; 001'e dokunmaz
+    ok 3 - movements: sıfırlamadan sonra Devri Geri Al — ön bilgi sıfırlamanın sildiği devir sonrası kayıtları 'silinen' sayar (durdurmaz), Geri Al devir öncesi hâli kurar; 001'e dokunmaz
+      ---
+      duration_ms: 4727.128651
+      type: 'test'
+      ...
+# (node:13784) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13784) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# KTB-O2 all ön bilgi: {"nedenler":[],"sonrakiKayit":{"toplam":8,"eklenen":0,"degisen":0,"silinen":8,"tablolar":[{"tablo":"accounts","ad":"Cariler","eklenen":0,"degisen":0,"silinen":2},{"tablo":"account_entries","ad":"Cari Hareketleri","eklenen":0,"degisen":0,"silinen":2},{"tablo":"cash_entries","ad":"Kasa Hareketleri","eklenen":0,"degisen":0,"silinen":1},{"tablo":"stock_items","ad":"Ürünler","eklenen":0,"degisen":0,"silinen":1},{"tablo":"stock_moves","ad":"Stok Hareketleri","eklenen":0,"degisen":0,"silinen":1},{"tablo":"invoices","ad":"Faturalar","eklenen":0,"degisen":0,"silinen":1}]},"yenidenBaslatma":false}
+# \# KTB-O2 all Geri Al iş: {"state":"done"}
+    # Subtest: all: sıfırlamadan sonra Devri Geri Al — ön bilgi sıfırlamanın sildiği devir sonrası kayıtları 'silinen' sayar (durdurmaz), Geri Al devir öncesi hâli kurar; 001'e dokunmaz
+    ok 4 - all: sıfırlamadan sonra Devri Geri Al — ön bilgi sıfırlamanın sildiği devir sonrası kayıtları 'silinen' sayar (durdurmaz), Geri Al devir öncesi hâli kurar; 001'e dokunmaz
+      ---
+      duration_ms: 2479.308659
+      type: 'test'
+      ...
+    1..4
+ok 18 - KTB (c) — O2 iki şirket: devirli 002'de Şirket Verisini Sıfırla; 001 değişmez; zorunlu yedekten geri yükleme; sıfırlamadan sonra Devri Geri Al
+  ---
+  duration_ms: 18379.53404
+  type: 'suite'
+  ...
+# (node:13791) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: tarih kuralı (period.mjs)
+    # Subtest: takvim: artık yıl, ay sonu, biçim
+    ok 1 - takvim: artık yıl, ay sonu, biçim
+      ---
+      duration_ms: 0.774719
+      type: 'test'
+      ...
+    # Subtest: bugün yerel takvimle (gece yarısından sonra dün değil)
+    ok 2 - bugün yerel takvimle (gece yarısından sonra dün değil)
+      ---
+      duration_ms: 0.51234
+      type: 'test'
+      ...
+    # Subtest: boş, null, geçersiz ve ileri tarih reddedilir
+    ok 3 - boş, null, geçersiz ve ileri tarih reddedilir
+      ---
+      duration_ms: 0.292945
+      type: 'test'
+      ...
+    # Subtest: vade işlem tarihinden önce olamaz; aynı gün olabilir
+    ok 4 - vade işlem tarihinden önce olamaz; aynı gün olabilir
+      ---
+      duration_ms: 0.224839
+      type: 'test'
+      ...
+    # Subtest: kilit: gelecek kilitlenemez; kilit günü ve öncesi kapalı, ertesi gün açık
+    ok 5 - kilit: gelecek kilitlenemez; kilit günü ve öncesi kapalı, ertesi gün açık
+      ---
+      duration_ms: 0.201684
+      type: 'test'
+      ...
+    1..5
+ok 19 - tarih kuralı (period.mjs)
+  ---
+  duration_ms: 2.78826
+  type: 'suite'
+  ...
+# Subtest: dört çekirdekte tarih, dönem kilidi ve iade sınırı (API)
+    # Subtest: Kasa: tarih yoksa bugün; boş, null, geçersiz ve ileri tarih 400
+    ok 1 - Kasa: tarih yoksa bugün; boş, null, geçersiz ve ileri tarih 400
+      ---
+      duration_ms: 50.379108
+      type: 'test'
+      ...
+    # Subtest: Cari, Stok ve Taksit tahsilatı da ileri tarihi reddeder
+    ok 2 - Cari, Stok ve Taksit tahsilatı da ileri tarihi reddeder
+      ---
+      duration_ms: 32.115723
+      type: 'test'
+      ...
+    # Subtest: vade Kayıt Tarihi'nden önce olamaz; Kayıt Tarihi ileri olamaz; satışta vade satıştan önce olamaz
+    ok 3 - vade Kayıt Tarihi'nden önce olamaz; Kayıt Tarihi ileri olamaz; satışta vade satıştan önce olamaz
+      ---
+      duration_ms: 13.16219
+      type: 'test'
+      ...
+    # Subtest: taksit iadesi yapılan tahsilatı aşamaz
+    ok 4 - taksit iadesi yapılan tahsilatı aşamaz
+      ---
+      duration_ms: 83.532441
+      type: 'test'
+      ...
+# (node:13791) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: dönem kilidi: yalnız yönetici; ekleme, düzeltme, silme ve kilitli döneme taşıma engellenir
+    ok 5 - dönem kilidi: yalnız yönetici; ekleme, düzeltme, silme ve kilitli döneme taşıma engellenir
+      ---
+      duration_ms: 625.00026
+      type: 'test'
+      ...
+    # Subtest: npm run mutabakat: veritabanına dokunmadan denetler; sapmada çıkış kodu 1
+    ok 6 - npm run mutabakat: veritabanına dokunmadan denetler; sapmada çıkış kodu 1
+      ---
+      duration_ms: 1574.868368
+      type: 'test'
+      ...
+    1..6
+ok 20 - dört çekirdekte tarih, dönem kilidi ve iade sınırı (API)
+  ---
+  duration_ms: 3105.396701
+  type: 'suite'
+  ...
+# Subtest: eksi bakiye denetimi (v2.0.17): yalnız Nakit Kasa denetlenir; Kasa'ya yalnız nakit girilir; Kasa ↔ Banka transferi
+    # Subtest: varsayılan: Nakit Kasa Uyar; banka ve kart denetimi kapalı (Banka modülü gelene kadar), ayar gönderilse de okunmaz
+    ok 1 - varsayılan: Nakit Kasa Uyar; banka ve kart denetimi kapalı (Banka modülü gelene kadar), ayar gönderilse de okunmaz
+      ---
+      duration_ms: 15.332139
+      type: 'test'
+      ...
+    # Subtest: Kasa'ya nakit dışı yol girilemez (400 cash-method); havale/POS cari ekranından girilir ve nakit kasayı değiştirmez
+    ok 2 - Kasa'ya nakit dışı yol girilemez (400 cash-method); havale/POS cari ekranından girilir ve nakit kasayı değiştirmez
+      ---
+      duration_ms: 75.669493
+      type: 'test'
+      ...
+    # Subtest: Engelle: onayla da yazılmaz; Kontrol Yok: sormaz; yetkisiz kullanıcı ayarı değiştiremez
+    ok 3 - Engelle: onayla da yazılmaz; Kontrol Yok: sormaz; yetkisiz kullanıcı ayarı değiştiremez
+      ---
+      duration_ms: 200.275333
+      type: 'test'
+      ...
+    # Subtest: Kasa ↔ Banka transferi: tek işlem, iki bağlı hareket; kasadan bankaya yatırmada nakit denetimi; düzeltme/silme iki tarafı birlikte; Ana Defter 100 ↔ 102
+    ok 4 - Kasa ↔ Banka transferi: tek işlem, iki bağlı hareket; kasadan bankaya yatırmada nakit denetimi; düzeltme/silme iki tarafı birlikte; Ana Defter 100 ↔ 102
+      ---
+      duration_ms: 192.050936
+      type: 'test'
+      ...
+    # Subtest: düzeltmede eski nakit dışı kaydın yolu korunur, nakit kasa denetimi sürer
+    ok 5 - düzeltmede eski nakit dışı kaydın yolu korunur, nakit kasa denetimi sürer
+      ---
+      duration_ms: 63.702544
+      type: 'test'
+      ...
+    1..5
+ok 21 - eksi bakiye denetimi (v2.0.17): yalnız Nakit Kasa denetlenir; Kasa'ya yalnız nakit girilir; Kasa ↔ Banka transferi
+  ---
+  duration_ms: 1112.99877
+  type: 'suite'
+  ...
+# (node:13836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.0 Ç3 — donmuş defter: kilit, ilerletme, geri çekme, kural değişikliği
+    # Subtest: F1: kilit konunca kilit gününe kadarki türetilmiş yevmiye satır satır donar; donmuş = canlı (madde madde, mizan yıl yıl); koşu başlığı kural sürümü ve kaynak iziyle
+    ok 1 - F1: kilit konunca kilit gününe kadarki türetilmiş yevmiye satır satır donar; donmuş = canlı (madde madde, mizan yıl yıl); koşu başlığı kural sürümü ve kaynak iziyle
+      ---
+      duration_ms: 712.866442
+      type: 'test'
+      ...
+# (node:13836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: F2 / F3 / F4: kilit geri çekilince açılan dönemin donmuş satırları izle kalkar; değişen kayıtla yeniden kilitlenince yeniden donar; ilerletme ardışık iki koşu
+    ok 2 - F2 / F3 / F4: kilit geri çekilince açılan dönemin donmuş satırları izle kalkar; değişen kayıtla yeniden kilitlenince yeniden donar; ilerletme ardışık iki koşu
+      ---
+      duration_ms: 2010.239864
+      type: 'test'
+      ...
+    # Subtest: F5: kural değişikliği benzetimi — kilitli dönemin Yevmiye Defteri ve Hesap Planı Mizanı DEĞİŞMEZ, açık dönem yeni kuralla; Mutabakat Testi ve Defter Mutabakatı 'Kural Değişikliği Farkı'; ruleDiff tutarları; yeni işlemler engellenmez
+    ok 3 - F5: kural değişikliği benzetimi — kilitli dönemin Yevmiye Defteri ve Hesap Planı Mizanı DEĞİŞMEZ, açık dönem yeni kuralla; Mutabakat Testi ve Defter Mutabakatı 'Kural Değişikliği Farkı'; ruleDiff tutarları; yeni işlemler engellenmez
+      ---
+      duration_ms: 328.629972
+      type: 'test'
+      ...
+    # Subtest: F5b: aralığın tamamı donmuş dönemdeyse Yevmiye Defteri canlı türetme yapmaz (yan kazanç); açık dönemi kapsayan aralıkta yapar
+    ok 4 - F5b: aralığın tamamı donmuş dönemdeyse Yevmiye Defteri canlı türetme yapmaz (yan kazanç); açık dönemi kapsayan aralıkta yapar
+      ---
+      duration_ms: 32.002347
+      type: 'test'
+      ...
+    # Subtest: F6: değişmezlik — donmuş satır değiştirilemez, kapsam içinde silinemez, REPLACE ile ezilemez, kapanmış koşuya satır eklenemez; koşu başlığı değiştirilemez / silinemez
+    ok 5 - F6: değişmezlik — donmuş satır değiştirilemez, kapsam içinde silinemez, REPLACE ile ezilemez, kapanmış koşuya satır eklenemez; koşu başlığı değiştirilemez / silinemez
+      ---
+      duration_ms: 8.136335
+      type: 'test'
+      ...
+# (node:13836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: F8: kilit sırasında yazım (kilitli döneme 409, açık döneme 200) ve aynı anda iki kilit isteği → son kilit; tek bekleyen koşu yok, donmuş = canlı
+    ok 6 - F8: kilit sırasında yazım (kilitli döneme 409, açık döneme 200) ve aynı anda iki kilit isteği → son kilit; tek bekleyen koşu yok, donmuş = canlı
+      ---
+      duration_ms: 924.938263
+      type: 'test'
+      ...
+# (node:13836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: F9: gün / yıl dönümü — 01.01.2027'ye kadar kilit 31.12 ve 01.01 maddelerini dondurur; 01.01 geri çekilince yalnız o gün açılır
+    ok 7 - F9: gün / yıl dönümü — 01.01.2027'ye kadar kilit 31.12 ve 01.01 maddelerini dondurur; 01.01 geri çekilince yalnız o gün açılır
+      ---
+      duration_ms: 901.497088
+      type: 'test'
+      ...
+    # Subtest: F10: kapanış fişi kilitle aynı işlemde (postAll lockThrough) — fiş donmuş defterde, koşu eşzamanlı ve tek işlemde; dondurma düşerse fiş de kilit de yok
+    ok 8 - F10: kapanış fişi kilitle aynı işlemde (postAll lockThrough) — fiş donmuş defterde, koşu eşzamanlı ve tek işlemde; dondurma düşerse fiş de kilit de yok
+      ---
+      duration_ms: 473.33791
+      type: 'test'
+      ...
+# (node:13836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: F14: kaynak izi — kilitli dönemin kaynak satırı kapının görmediği bir yolla değişirse Mutabakat Testi 'Donmuş Defter' bulgusu verir; donmuş defter aynen kalır (düzeltme yok)
+    ok 9 - F14: kaynak izi — kilitli dönemin kaynak satırı kapının görmediği bir yolla değişirse Mutabakat Testi 'Donmuş Defter' bulgusu verir; donmuş defter aynen kalır (düzeltme yok)
+      ---
+      duration_ms: 648.455097
+      type: 'test'
+      ...
+# (node:13836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: F13 / yetki: Şirket Verisini Sıfırla donmuş defteri ve koşuları siler, tetikleyiciler yeniden kurulu; Muhasebe rolü kilit koyamaz (403)
+    ok 10 - F13 / yetki: Şirket Verisini Sıfırla donmuş defteri ve koşuları siler, tetikleyiciler yeniden kurulu; Muhasebe rolü kilit koyamaz (403)
+      ---
+      duration_ms: 1410.159103
+      type: 'test'
+      ...
+    1..10
+ok 22 - 2.5.0 Ç3 — donmuş defter: kilit, ilerletme, geri çekme, kural değişikliği
+  ---
+  duration_ms: 8983.157496
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 Ç3 — 2.4.9 kural kopyası (dondurulmuş) ve kural tuzağı
+    # Subtest: kopya dosyaları sabit (sha256); kopya yalnız kendi klasörünü içe aktarır
+    ok 1 - kopya dosyaları sabit (sha256); kopya yalnız kendi klasörünü içe aktarır
+      ---
+      duration_ms: 1.40468
+      type: 'test'
+      ...
+    # Subtest: LOCK_SQL_VERSION kilit izinin en yeni girdisinin sürümüdür (koşunun kaynak izi = kapının kilit izi tanımı)
+    ok 2 - LOCK_SQL_VERSION kilit izinin en yeni girdisinin sürümüdür (koşunun kaynak izi = kapının kilit izi tanımı)
+      ---
+      duration_ms: 0.950818
+      type: 'test'
+      ...
+    # Subtest: kural tuzağı: güncel kural 2.5.0-defter; güncel türetme ↔ 2.4.9 kopyası farkı yalnız Ç5-A kural kimliklerinde (500 → 519 açılış, açıklamalı Borç Yaz 500 → 602); öbür maddeler aynen
+    ok 3 - kural tuzağı: güncel kural 2.5.0-defter; güncel türetme ↔ 2.4.9 kopyası farkı yalnız Ç5-A kural kimliklerinde (500 → 519 açılış, açıklamalı Borç Yaz 500 → 602); öbür maddeler aynen
+      ---
+      duration_ms: 995.331645
+      type: 'test'
+      ...
+    1..3
+ok 23 - 2.5.0 Ç3 — 2.4.9 kural kopyası (dondurulmuş) ve kural tuzağı
+  ---
+  duration_ms: 997.979433
+  type: 'suite'
+  ...
+1..23
+# tests 69
+# suites 23
+# pass 69
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28417.693475
+
+[kanit] birlesik-k-komsu-utc-11: GEÇTİ · çıkış 0 · 69/69 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 78cebba +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
