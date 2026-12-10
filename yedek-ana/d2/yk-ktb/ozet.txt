@@ -11,3 +11,5 @@
 06:08:12 BİTTİ yk-ktb-o2-calisma-UTC çıkış 0; # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 ; grup bellek 12517 / 13674 MB, failcnt 1678595
 06:08:15 BAŞLA yk-ktb-e2e-UTC (TZ=UTC) yük 11.02 6.02 4.88; grup bellek 12483 / 13674 MB, failcnt 1678595
 06:08:32 BİTTİ yk-ktb-e2e-UTC çıkış 0; ; grup bellek 12635 / 13674 MB, failcnt 1678595
+06:08:34 BAŞLA yk-ktb-yeni-Europe_Istanbul (TZ=Europe/Istanbul) yük 11.77 6.52 5.07; grup bellek 12620 / 13674 MB, failcnt 1678595
+06:09:31 BİTTİ yk-ktb-yeni-Europe_Istanbul çıkış 0; # tests 26 # pass 26 # fail 0 # cancelled 0 # skipped 0 ; grup bellek 12212 / 13674 MB, failcnt 1678595
