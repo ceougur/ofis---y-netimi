@@ -8,3 +8,5 @@
 03:03:22 BİTTİ yk-ktah-yeni-UTC çıkış 0
 03:03:24 BAŞLA yk-ktah-eski-UTC (TZ=UTC) yük 4.53 3.50 3.18
 03:03:35 BİTTİ yk-ktah-eski-UTC çıkış 1
+03:03:37 BAŞLA yk-cik-yeni-UTC (TZ=UTC) yük 5.37 3.74 3.26
+03:04:41 BİTTİ yk-cik-yeni-UTC çıkış 0
