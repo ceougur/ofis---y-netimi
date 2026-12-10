@@ -34,6 +34,7 @@ Kaynak daraltması (koordinatör 09.12 ~15:00): /dev/shm'de en çok BİR eski ko
 - `server/lib/migrations.mjs` — DEĞİŞMEDİ (göç 65 GEREKMEDİ: archive_refs göç 59'dan beri var, alanları yeterli; tablo yoksa okuyucu false döner).
 - Yeni testler: `test/devir-kta-is9-mahsup.test.mjs`, `test/devir-kta-ks362-tur.test.mjs`, `test/devir-kta-yenile-geri-al.test.mjs`, `test/devir-kta-v251.test.mjs`;
   fikstür `test/fixtures/kta-v251/` (destekofis.sqlite.gz + v251.json + üretici uret.mjs.txt — v2.5.1'in GERÇEK koduyla, `git archive v2.5.1`, API'den üretildi; şema sürümü 54).
+- Değişen eski test: `test/devir-d4a12-is5.test.mjs` (5a) — archive_refs sayımı devrin yazdığı tür işaretleriyle birlikte (komşu p2a'da düştü; §9).
 
 ## 3. TARAMA
 ### 3a. İş 9 — Mahsup'un karşı belge araması kimleri etkiler
