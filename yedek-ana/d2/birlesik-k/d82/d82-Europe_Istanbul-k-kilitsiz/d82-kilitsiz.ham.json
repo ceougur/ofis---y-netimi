@@ -1,0 +1,109 @@
+{
+ "k1:cari:P:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:R:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:TFP": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:TFR": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:SIP": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:fatura:SIR": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-9c90d441-3882-4d31-9ebd-b81bf7f80915",
+   "kind": "sale_return",
+   "kindLabel": "Satıştan İade Faturası",
+   "scenario": "sale_return",
+   "scenarioLabel": "Satıştan İade",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "IAD2027000000002",
+   "displayNo": "IAD2027000000002",
+   "internalNumber": true,
+   "ettn": "c5fda559-e80b-4c0a-a2ef-f3d09d5485ec",
+   "issueDate": "2027-01-10",
+   "issueTime": "09:00",
+   "accountId": "account-2c29f9d4-12eb-44b8-870c-8a7e5a01f050",
+   "accountName": "Rıza Fazla Ödeme",
+   "accountRef": "2",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "IADE",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 300,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 300,
+   "tryNet": 300,
+   "tryVat": 0,
+   "tryPayable": 300,
+   "dueDate": "2027-01-10",
+   "planId": "",
+   "originalId": "invoice-00b859b5-5f1d-4ce8-ac48-0a54ad5c8020",
+   "originalNumber": "FIS2026000000002",
+   "originalDate": "2026-12-01",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-15T06:00:00.735Z",
+   "payState": "return",
+   "payStateLabel": "İade",
+   "paid": 300,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-de6ad2c2-c31b-4087-b4ce-19eae1378ed3",
+     "date": "2026-12-01",
+     "label": "Fatura",
+     "note": "Satış Faturası FIS2026000000002",
+     "method": "",
+     "amount": 300,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:takvim": [],
+ "k1:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [],
+ "k1:projeksiyon": []
+}

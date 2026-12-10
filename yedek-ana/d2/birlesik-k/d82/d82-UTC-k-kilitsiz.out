@@ -1,0 +1,31 @@
+(node:25484) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+d82-kilitsiz: 35/41 tuttu
+  2.5.0 kararıyla değişen beklenti: 16 denetim · farkların 4/6'i bu sınıfta — SINIF DIŞI 2
+  ✗ [İNCELE AJAN · SINIF DIŞI] k1:fatura:SIP:acik: program 0 · kâhin 30000 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade))
+  ✗ [İNCELE AJAN] k1:fatura:SIP:gosterilen: program 0 · kâhin 30000 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [İNCELE AJAN] k1:fatura:SIP:liste:gosterilen: program 0 · kâhin 30000 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [İNCELE AJAN · SINIF DIŞI] k1:fatura:SIR:acik: program 0 · kâhin 30000 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade))
+  ✗ [İNCELE AJAN] k1:fatura:SIR:gosterilen: program 0 · kâhin 30000 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [İNCELE AJAN] k1:fatura:SIR:liste:gosterilen: program 0 · kâhin 30000 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  liste mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  liste mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  liste mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  liste mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  liste mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  yapım aşaması listesi mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  yapım aşaması listesi mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  yapım aşaması listesi mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+
+GEÇERSİZ DENETİM (2.4.5 kararıyla; --legacy'de koşar — KARARLAR.md §8 C0): 0 denetim, 0 senaryo
+
+ATLANAN (2.4.5 kararıyla geçersiz — --legacy ile koşar): 0
+
+2.5.0 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §13; 2.4.9 kâhinine göre): 16 denetim, 1 senaryo · programla farkların 4'i bu sınıfta, 2'i SINIF DIŞI
+
+program özelliği yok — Gider Ödemesi (GÖ) (se2-rapor.md §1): 0 adım, 0 senaryo
+
+ÖZET [2.5.0]: 1 senaryo, 41 denetim, 6 fark (BULGU 0), 0 bilinen sınır (BILINEN.json; başarısız sayılmaz), 0 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: yok; 0 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmalı), 0 okuma hatası, 0 yakalanmayan mutasyon, 0 atlanan senaryo. Ham çıktı: /root/destek-ortam/ana-yedek/yedek-ana/d2/birlesik-k/d82/d82-UTC-k-kilitsiz
+35/41 denetim geçti

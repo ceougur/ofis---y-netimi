@@ -12,3 +12,19 @@ HEAD is now at 07f78882f Birleşik tur K: rapor — dal ucu satırı
 21:14:03 BAŞLA k-eski-kta2d81-Europe_Istanbul (TZ=Europe/Istanbul) yük 11.50 9.94 7.38
 21:14:24 BİTTİ k-eski-kta2d81-Europe_Istanbul çıkış 1; # tests 18 # pass 15 # fail 3 # cancelled 0 # skipped 0 
 21:14:24 eski kopya geri alındı, temiz
+21:14:27 BAŞLA d82-UTC-v251-aynen (TZ=UTC, program v251) yük 12.41 10.28 7.56
+21:14:30 BİTTİ d82-UTC-v251-aynen çıkış 0; d82-c5c-fazla-odeme-taksitli-fatura-iadesi: 31/34 tuttu · YAPIM AŞAMASI 3 (Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi) 3); k1:cari:P:bakiye=-35000 k1:cari:R:bakiye=-35000 k1:fatura:SIP:acik=0 k1:fatura:SIP:gosterilen=0 k1:fatura:SIP:liste:gosterilen=0 k1:fatura:SIR:acik=30000 k1:fatura:TFP:acik=0
+21:14:30 BAŞLA d82-UTC-v251-kilitsiz (TZ=UTC, program v251) yük 12.62 10.36 7.60
+21:14:32 BİTTİ d82-UTC-v251-kilitsiz çıkış 1; d82-kilitsiz: 35/41 tuttu; k1:cari:P:bakiye=-35000 k1:cari:R:bakiye=-35000 k1:fatura:SIP:acik=0 k1:fatura:SIP:gosterilen=0 k1:fatura:SIP:liste:gosterilen=0 k1:fatura:SIR:acik=0 k1:fatura:TFP:acik=0
+21:14:32 BAŞLA d82-UTC-k-aynen (TZ=UTC, program k) yük 12.62 10.36 7.60
+21:14:35 BİTTİ d82-UTC-k-aynen çıkış 0; d82-c5c-fazla-odeme-taksitli-fatura-iadesi: 31/34 tuttu · YAPIM AŞAMASI 3 (Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi) 3); k1:cari:P:bakiye=-35000 k1:cari:R:bakiye=-35000 k1:fatura:SIP:acik=0 k1:fatura:SIP:gosterilen=0 k1:fatura:SIP:liste:gosterilen=0 k1:fatura:SIR:acik=30000 k1:fatura:TFP:acik=0
+21:14:35 BAŞLA d82-UTC-k-kilitsiz (TZ=UTC, program k) yük 12.57 10.39 7.62
+21:14:37 BİTTİ d82-UTC-k-kilitsiz çıkış 1; d82-kilitsiz: 35/41 tuttu; k1:cari:P:bakiye=-35000 k1:cari:R:bakiye=-35000 k1:fatura:SIP:acik=0 k1:fatura:SIP:gosterilen=0 k1:fatura:SIP:liste:gosterilen=0 k1:fatura:SIR:acik=0 k1:fatura:TFP:acik=0
+21:14:37 BAŞLA d82-Europe_Istanbul-v251-aynen (TZ=Europe/Istanbul, program v251) yük 12.57 10.39 7.62
+21:14:39 BİTTİ d82-Europe_Istanbul-v251-aynen çıkış 0; d82-c5c-fazla-odeme-taksitli-fatura-iadesi: 31/34 tuttu · YAPIM AŞAMASI 3 (Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi) 3); k1:cari:P:bakiye=-35000 k1:cari:R:bakiye=-35000 k1:fatura:SIP:acik=0 k1:fatura:SIP:gosterilen=0 k1:fatura:SIP:liste:gosterilen=0 k1:fatura:SIR:acik=30000 k1:fatura:TFP:acik=0
+21:14:39 BAŞLA d82-Europe_Istanbul-v251-kilitsiz (TZ=Europe/Istanbul, program v251) yük 12.45 10.40 7.64
+21:14:41 BİTTİ d82-Europe_Istanbul-v251-kilitsiz çıkış 1; d82-kilitsiz: 35/41 tuttu; k1:cari:P:bakiye=-35000 k1:cari:R:bakiye=-35000 k1:fatura:SIP:acik=0 k1:fatura:SIP:gosterilen=0 k1:fatura:SIP:liste:gosterilen=0 k1:fatura:SIR:acik=0 k1:fatura:TFP:acik=0
+21:14:41 BAŞLA d82-Europe_Istanbul-k-aynen (TZ=Europe/Istanbul, program k) yük 12.45 10.40 7.64
+21:14:44 BİTTİ d82-Europe_Istanbul-k-aynen çıkış 0; d82-c5c-fazla-odeme-taksitli-fatura-iadesi: 31/34 tuttu · YAPIM AŞAMASI 3 (Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi) 3); k1:cari:P:bakiye=-35000 k1:cari:R:bakiye=-35000 k1:fatura:SIP:acik=0 k1:fatura:SIP:gosterilen=0 k1:fatura:SIP:liste:gosterilen=0 k1:fatura:SIR:acik=30000 k1:fatura:TFP:acik=0
+21:14:44 BAŞLA d82-Europe_Istanbul-k-kilitsiz (TZ=Europe/Istanbul, program k) yük 12.45 10.40 7.64
+21:14:46 BİTTİ d82-Europe_Istanbul-k-kilitsiz çıkış 1; d82-kilitsiz: 35/41 tuttu; k1:cari:P:bakiye=-35000 k1:cari:R:bakiye=-35000 k1:fatura:SIP:acik=0 k1:fatura:SIP:gosterilen=0 k1:fatura:SIP:liste:gosterilen=0 k1:fatura:SIR:acik=0 k1:fatura:TFP:acik=0
