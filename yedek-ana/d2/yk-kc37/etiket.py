@@ -42,6 +42,26 @@ for e in d81:
         e['paket'] = P_KTA2
         e['not'] = 'BM-KC37-D81 SONUÇ 1: program hatası — kilitsizken yazılmış iadeye borç sırasında S-KLDK-2 dalı; 2.5.1 = kâhin; KTA-2 (a) düzeltir. Otomatik etiket: ' + once
     print('etiket', e['anahtar'], once, '→', e['paket'])
+# ELLE ETİKET GERİ (YAPIM AŞAMASI LİSTESİ KURALI 'elle verilen paket etiketi korunur'): üretici, kural metni bir pakete işaret edince eski
+# listedeki elle etiketi ezebiliyor (SE2 'GERİ KONDU' notlu iki d64 kaydı). Değeri (beklenen / program) AYNI kalan eski kayıtta paket / not
+# eski listeden geri konur; değeri değişen kayıt olursa DUR (yeniden ayrıştırılmalı).
+O = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'yapim-once.json')
+eskiler = {(e['senaryo'], e['anahtar']): e for e in json.load(open(O, encoding='utf-8'))['kayitlar']}
+for e in k:
+    o = eskiler.get((e['senaryo'], e['anahtar']))
+    if not o:
+        continue
+    assert o['beklenen'] == e['beklenen'] and o['program'] == e['program'], ('değeri değişen kayıt — DUR', e['senaryo'], e['anahtar'])
+    if (o['paket'], o.get('not')) != (e['paket'], e.get('not')):
+        print('elle etiket geri', e['senaryo'], e['anahtar'], e['paket'], '→', o['paket'])
+        e['paket'] = o['paket']
+        if 'not' in o:
+            e['not'] = o['not']
+        else:
+            e.pop('not', None)
+yeni_adlar = [(e['senaryo'], e['anahtar']) for e in k if (e['senaryo'], e['anahtar']) not in eskiler]
+assert sorted(yeni_adlar) == sorted((SEN, a) for a in BEK), ('yeni kayıtlar yalnız d81 olmalı', yeni_adlar)
+assert len(k) == len(eskiler) + len(BEK), ('kapanan kayıt var — DUR', len(k), len(eskiler))
 pk = d['paketler']
 assert pk[-1] == 'AYRIŞTIRILMADI' and P_KTA2 not in pk and P_KC38 not in pk, pk
 d['paketler'] = pk[:-1] + [P_KTA2, P_KC38, 'AYRIŞTIRILMADI']
