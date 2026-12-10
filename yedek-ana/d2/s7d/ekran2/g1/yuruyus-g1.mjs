@@ -133,6 +133,12 @@ try {
       await page.screenshot({ path: path.join(OUT, `HATA-kutular-${from}-${to}.png`) });
       throw new Error(`tarih kutuları yazılamadı: ${JSON.stringify(b)} ↔ ${from} – ${to}`);
     }
+    // 17:19 ikinci koşu: kutular doğru yazıldı ama 'Ön İzle'ye basılmadı → tablo ve üstteki aralık yazısı 'Bu Yıl'da kaldı (01.01.2026 – 31.12.2026),
+    // 30.06 sayıları geçersizdi (ders 3, 4: ekranda okunan aralık doğrulanmadan sayı okunmaz). Şimdi: Ön İzle → üstteki aralık yazısı istenen aralığı gösterene kadar bekle → API isteği de aynı aralık.
+    const gun = iso => iso.split("-").reverse().join(".");
+    await page.click(`${RC} [data-rc-run]`);
+    await page.waitForFunction(([sel, a, z]) => { const s = document.querySelector(`${sel} .hof-rc-scope`)?.textContent || ""; return s.includes(a) && s.includes(z); }, [RC, gun(from), gun(to)], { timeout: 30000 })
+      .catch(async e => { await page.screenshot({ path: path.join(OUT, `HATA-aralik-${from}-${to}.png`) }); throw e; });
     await settle();
   };
   let no = 1;
@@ -144,11 +150,13 @@ try {
       const t = await table();
       const row = (t?.rows || []).find(pick) || null;
       const api = lastApi(id);
+      if (!api || !api.url.includes(to)) throw new Error(`${id}: son API isteği istenen aralıkta değil (${api?.url}) ↔ ${to}`);
       const apiRow = (api?.data?.rows || []).find(pick) || null;
       await shotRc(`${id}-${to}`);
       const b = await boxes();
+      b.aralikYazisi = await page.evaluate(sel => document.querySelector(`${sel} .hof-rc-scope`)?.textContent || null, RC);
       result.ekran[`${id}|${to}`] = { kutular: b, basliklar: t?.heads, satir: row, alt: t?.foot, apiSatir: apiRow, api: api?.url };
-      say(`${label} 01.01–${to} · kutular ${b.from} – ${b.to} · başlık ${JSON.stringify(t?.heads)} · satır ${JSON.stringify(row)} · API satır ${JSON.stringify(apiRow)} · alt ${JSON.stringify(t?.foot)} · ${api?.url}`);
+      say(`${label} 01.01–${to} · kutular ${b.from} – ${b.to} · aralık yazısı ${b.aralikYazisi} · başlık ${JSON.stringify(t?.heads)} · satır ${JSON.stringify(row)} · API satır ${JSON.stringify(apiRow)} · alt ${JSON.stringify(t?.foot)} · ${api?.url}`);
     }
   }
   // 3) Cari Ekstre (01.01–30.11) — cari seçici klavyeyle
@@ -158,15 +166,20 @@ try {
   await page.waitForSelector(`${RC} [data-account-slot] li[data-id]`, { timeout: 15000 });
   await page.keyboard.press("Enter");
   await settle();
-  await range("2026-01-01", "2026-11-30");
-  const ekstre = await table();
-  const api = lastApi("cari-ekstre");
-  await shotRc("cari-ekstre-2026-11-30");
-  const acilis = (ekstre?.rows || []).filter(row => row.some(cell => /Açılış/.test(cell)));
-  const apiAcilis = (api?.data?.rows || []).filter(row => /Açılış/.test(String(row[1])));
-  result.ekran.cariEkstre = { basliklar: ekstre?.heads, satirlar: ekstre?.rows, alt: ekstre?.foot, acilis, apiAcilis, api: api?.url };
-  say(`Cari Ekstre 01.01–30.11 · başlık ${JSON.stringify(ekstre?.heads)} · satır sayısı ${ekstre?.rows?.length} · açılış satırları ${JSON.stringify(acilis)} · API açılış ${JSON.stringify(apiAcilis)} · alt ${JSON.stringify(ekstre?.foot)} · ${api?.url}`);
-  for (const row of ekstre?.rows || []) say(`   ekstre: ${JSON.stringify(row)}`);
+  // 30.06 kesiti de (Cari Mizanı 30.06 ile aynı dönem — cari tarafının kendi içinde tutarlılığı: mizanın Alacak'ı = ekstrenin satırları)
+  for (const to of ["2026-11-30", "2026-06-30"]) {
+    await range("2026-01-01", to);
+    const ekstre = await table();
+    const api = lastApi("cari-ekstre");
+    if (!api || !api.url.includes(to)) throw new Error(`cari-ekstre: son API isteği istenen aralıkta değil (${api?.url}) ↔ ${to}`);
+    await shotRc(`cari-ekstre-${to}`);
+    const acilis = (ekstre?.rows || []).filter(row => row.some(cell => /Açılış/.test(cell)));
+    const apiAcilis = (api?.data?.rows || []).filter(row => /Açılış/.test(String(row[1])));
+    const aralikYazisi = await page.evaluate(sel => document.querySelector(`${sel} .hof-rc-scope`)?.textContent || null, RC);
+    result.ekran[`cariEkstre|${to}`] = { aralikYazisi, basliklar: ekstre?.heads, satirlar: ekstre?.rows, alt: ekstre?.foot, acilis, apiAcilis, api: api?.url };
+    say(`Cari Ekstre 01.01–${to} · aralık yazısı ${aralikYazisi} · başlık ${JSON.stringify(ekstre?.heads)} · satır sayısı ${ekstre?.rows?.length} · açılış satırları ${JSON.stringify(acilis)} · API açılış ${JSON.stringify(apiAcilis)} · alt ${JSON.stringify(ekstre?.foot)} · ${api?.url}`);
+    for (const row of ekstre?.rows || []) say(`   ekstre: ${JSON.stringify(row)}`);
+  }
   result.sayfaHatalari = errors;
   say(`sayfa hataları: ${errors.length ? JSON.stringify(errors).slice(0, 600) : "yok"}`);
   await context.close();

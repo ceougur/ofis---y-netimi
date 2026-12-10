@@ -1,0 +1,283 @@
+{
+ "kod": "/root/destek-ortam/ana-yk/v251-s7b1b",
+ "tz": "Europe/Istanbul",
+ "ekran": {
+  "cariKarti": {
+   "satirlar": [
+    "+ Taksit Planı",
+    "15.06.2026",
+    "Ofis yöneticisi · 20.11.2026",
+    "Bakiye · Borçlu",
+    "Taksitten Kalan (bakiyeye dahil)",
+    "Taksit 2",
+    "15.06.2026",
+    "Taksit Planı",
+    "20.11.2026",
+    "Açılış (devir) · 1. taksit"
+   ],
+   "apiPlanIn": [
+    [
+     "2026-11-20",
+     null
+    ]
+   ],
+   "apiBakiye": 1800
+  },
+  "mizan|2026-06-30": {
+   "kutular": {
+    "from": "2026-01-01",
+    "to": "2026-06-30"
+   },
+   "basliklar": [
+    "Cari No",
+    "Cari",
+    "Tür",
+    "Devir",
+    "Borç",
+    "Alacak",
+    "Bakiye",
+    "Durum"
+   ],
+   "satir": [
+    "1",
+    "Haziran Öğrencisi",
+    "Müşteri",
+    "₺0,00",
+    "₺2.400,00",
+    "₺600,00",
+    "₺1.800,00",
+    "Borçlu"
+   ],
+   "alt": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "₺0,00",
+     "₺2.400,00",
+     "₺600,00",
+     "₺1.800,00",
+     "Borçlu"
+    ]
+   ],
+   "apiSatir": [
+    "1",
+    "Haziran Öğrencisi",
+    "Müşteri",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borçlu"
+   ],
+   "api": "/api/workspace/report-center/mizan?from=2026-01-01&to=2026-12-31&hofCompany=sirket-001&hofPage=dataset%3A%2F%2Fofis"
+  },
+  "mizan|2026-11-30": {
+   "kutular": {
+    "from": "2026-01-01",
+    "to": "2026-11-30"
+   },
+   "basliklar": [
+    "Cari No",
+    "Cari",
+    "Tür",
+    "Devir",
+    "Borç",
+    "Alacak",
+    "Bakiye",
+    "Durum"
+   ],
+   "satir": [
+    "1",
+    "Haziran Öğrencisi",
+    "Müşteri",
+    "₺0,00",
+    "₺2.400,00",
+    "₺600,00",
+    "₺1.800,00",
+    "Borçlu"
+   ],
+   "alt": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "₺0,00",
+     "₺2.400,00",
+     "₺600,00",
+     "₺1.800,00",
+     "Borçlu"
+    ]
+   ],
+   "apiSatir": [
+    "1",
+    "Haziran Öğrencisi",
+    "Müşteri",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borçlu"
+   ],
+   "api": "/api/workspace/report-center/mizan?from=2026-01-01&to=2026-12-31&hofCompany=sirket-001&hofPage=dataset%3A%2F%2Fofis"
+  },
+  "hesap-mizani|2026-06-30": {
+   "kutular": {
+    "from": "2026-01-01",
+    "to": "2026-06-30"
+   },
+   "basliklar": [
+    "Hesap",
+    "Hesap Adı",
+    "Devir",
+    "Borç",
+    "Alacak",
+    "Bakiye",
+    "Yön"
+   ],
+   "satir": [
+    "120",
+    "Alıcılar (Müşteri Carileri)",
+    "₺0,00",
+    "₺2.400,00",
+    "₺600,00",
+    "₺1.800,00",
+    "Borç"
+   ],
+   "alt": [
+    [
+     "TOPLAM",
+     "",
+     "₺0,00",
+     "₺3.000,00",
+     "₺3.000,00",
+     "",
+     ""
+    ]
+   ],
+   "apiSatir": [
+    "120",
+    "Alıcılar (Müşteri Carileri)",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borç"
+   ],
+   "api": "/api/workspace/report-center/hesap-mizani?from=2026-01-01&to=2026-12-31&hofCompany=sirket-001&hofPage=dataset%3A%2F%2Fofis"
+  },
+  "hesap-mizani|2026-11-30": {
+   "kutular": {
+    "from": "2026-01-01",
+    "to": "2026-11-30"
+   },
+   "basliklar": [
+    "Hesap",
+    "Hesap Adı",
+    "Devir",
+    "Borç",
+    "Alacak",
+    "Bakiye",
+    "Yön"
+   ],
+   "satir": [
+    "120",
+    "Alıcılar (Müşteri Carileri)",
+    "₺0,00",
+    "₺2.400,00",
+    "₺600,00",
+    "₺1.800,00",
+    "Borç"
+   ],
+   "alt": [
+    [
+     "TOPLAM",
+     "",
+     "₺0,00",
+     "₺3.000,00",
+     "₺3.000,00",
+     "",
+     ""
+    ]
+   ],
+   "apiSatir": [
+    "120",
+    "Alıcılar (Müşteri Carileri)",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borç"
+   ],
+   "api": "/api/workspace/report-center/hesap-mizani?from=2026-01-01&to=2026-12-31&hofCompany=sirket-001&hofPage=dataset%3A%2F%2Fofis"
+  },
+  "cariEkstre": {
+   "basliklar": [
+    "Tarih",
+    "İşlem",
+    "Açıklama",
+    "Borç",
+    "Alacak",
+    "Bakiye"
+   ],
+   "satirlar": [
+    [
+     "01.01.2026",
+     "Devir",
+     "Dönem başı bakiye",
+     "",
+     "",
+     "₺0,00"
+    ],
+    [
+     "15.06.2026",
+     "Taksit Planı",
+     "Haziran Öğrencisi · 4 taksit",
+     "₺2.400,00",
+     "",
+     "₺2.400,00 B"
+    ],
+    [
+     "20.11.2026",
+     "Açılış (devir) · 1. taksit",
+     "Excel'de ödenmiş (açılış)",
+     "",
+     "₺600,00",
+     "₺1.800,00 B"
+    ]
+   ],
+   "alt": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "₺2.400,00",
+     "₺600,00",
+     ""
+    ]
+   ],
+   "acilis": [
+    [
+     "20.11.2026",
+     "Açılış (devir) · 1. taksit",
+     "Excel'de ödenmiş (açılış)",
+     "",
+     "₺600,00",
+     "₺1.800,00 B"
+    ]
+   ],
+   "apiAcilis": [
+    [
+     "20.11.2026",
+     "Açılış (devir) · 1. taksit",
+     "Excel'de ödenmiş (açılış)",
+     "",
+     "600,00 TL",
+     "1.800,00 TL B"
+    ]
+   ],
+   "api": "/api/workspace/report-center/cari-ekstre?from=2026-01-01&to=2026-12-31&account=account-40dd666a-7b32-4566-9fc4-aefc3f1af85e&hofCompany=sirket-001&hofPage=dataset%3A%2F%2Fofis"
+  }
+ },
+ "sayfaHatalari": []
+}
