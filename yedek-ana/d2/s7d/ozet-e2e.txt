@@ -70,3 +70,5 @@
 16:30:15 BİTTİ s7d-e2e-senaryo-ktapos-devir-252-IST çıkış 0; ; [kanit] s7d-e2e-senaryo-ktapos-devir-252-IST: GEÇTİ · çıkış 0 · 18/18 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit c319431 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5; grup bellek 8836 / 13674 MB
 16:30:18 BAŞLA s7d-e2e-senaryo-ktb-sirayla-mahsup-252-IST (TZ=Europe/Istanbul) yük 1.50 1.97 2.03; grup bellek 8831 / 13674 MB
 16:30:25 BİTTİ s7d-e2e-senaryo-ktb-sirayla-mahsup-252-IST çıkış 0; ; [kanit] s7d-e2e-senaryo-ktb-sirayla-mahsup-252-IST: GEÇTİ · çıkış 0 · 19/19 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit c319431 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22; grup bellek 8833 / 13674 MB
+16:30:28 BAŞLA s7d-e2e-senaryo-d5-devir-252-IST (TZ=Europe/Istanbul) yük 1.42 1.93 2.02; grup bellek 8831 / 13674 MB
+16:31:03 BİTTİ s7d-e2e-senaryo-d5-devir-252-IST çıkış 0; ; [kanit] s7d-e2e-senaryo-d5-devir-252-IST: GEÇTİ · çıkış 0 · 76/76 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit c319431 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5; grup bellek 8837 / 13674 MB
