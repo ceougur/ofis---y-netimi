@@ -1,0 +1,69 @@
+TAP version 13
+# (node:1692) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1692) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: S-T4-1-K = A — 'Ocak tahsilatı girildikten sonra Aralık kilidi': devirli = devirsiz
+    # Subtest: ön koşul (veri tabanı — ders 3): bağlar 06.01 tarihli ve kilitten ÖNCE yazıldı; güncel kilit K; ön izleme bitti
+    ok 1 - ön koşul (veri tabanı — ders 3): bağlar 06.01 tarihli ve kilitten ÖNCE yazıldı; güncel kilit K; ön izleme bitti
+      ---
+      duration_ms: 1.274614
+      type: 'test'
+      ...
+    # Subtest: a: her gün devirli = devirsiz (gecikmiş ve açık kalemler); S-T4-1 imzası yok; 2027-01-10 devirsiz = kararın sayısı
+    ok 2 - a: her gün devirli = devirsiz (gecikmiş ve açık kalemler); S-T4-1 imzası yok; 2027-01-10 devirsiz = kararın sayısı
+      ---
+      duration_ms: 11.606993
+      type: 'test'
+      ...
+    # Subtest: b: her gün devirli = devirsiz (gecikmiş ve açık kalemler); S-T4-1 imzası yok; 2027-01-10 devirsiz = kararın sayısı
+    ok 3 - b: her gün devirli = devirsiz (gecikmiş ve açık kalemler); S-T4-1 imzası yok; 2027-01-10 devirsiz = kararın sayısı
+      ---
+      duration_ms: 9.455042
+      type: 'test'
+      ...
+    # Subtest: cb: her gün devirli = devirsiz (gecikmiş ve açık kalemler); S-T4-1 imzası yok; 2027-01-10 devirsiz = kararın sayısı
+    ok 4 - cb: her gün devirli = devirsiz (gecikmiş ve açık kalemler); S-T4-1 imzası yok; 2027-01-10 devirsiz = kararın sayısı
+      ---
+      duration_ms: 2.920133
+      type: 'test'
+      ...
+    # Subtest: ck: her gün devirli = devirsiz (gecikmiş ve açık kalemler); S-T4-1 imzası yok; 2027-01-10 devirsiz = kararın sayısı
+    ok 5 - ck: her gün devirli = devirsiz (gecikmiş ve açık kalemler); S-T4-1 imzası yok; 2027-01-10 devirsiz = kararın sayısı
+      ---
+      duration_ms: 6.861336
+      type: 'test'
+      ...
+    # Subtest: c2: her gün devirli = devirsiz (gecikmiş ve açık kalemler); S-T4-1 imzası yok; 2027-01-10 devirsiz = kararın sayısı
+    ok 6 - c2: her gün devirli = devirsiz (gecikmiş ve açık kalemler); S-T4-1 imzası yok; 2027-01-10 devirsiz = kararın sayısı
+      ---
+      duration_ms: 8.531305
+      type: 'test'
+      ...
+    # Subtest: g: her gün devirli = devirsiz (gecikmiş ve açık kalemler); S-T4-1 imzası yok; 2027-01-10 devirsiz = kararın sayısı
+    ok 7 - g: her gün devirli = devirsiz (gecikmiş ve açık kalemler); S-T4-1 imzası yok; 2027-01-10 devirsiz = kararın sayısı
+      ---
+      duration_ms: 2.893338
+      type: 'test'
+      ...
+    # Subtest: z: her gün devirli = devirsiz (gecikmiş ve açık kalemler); S-T4-1 imzası yok; 2027-01-10 devirsiz = kararın sayısı
+    ok 8 - z: her gün devirli = devirsiz (gecikmiş ve açık kalemler); S-T4-1 imzası yok; 2027-01-10 devirsiz = kararın sayısı
+      ---
+      duration_ms: 5.968863
+      type: 'test'
+      ...
+    1..8
+ok 1 - S-T4-1-K = A — 'Ocak tahsilatı girildikten sonra Aralık kilidi': devirli = devirsiz
+  ---
+  duration_ms: 2163.328606
+  type: 'suite'
+  ...
+1..1
+# tests 8
+# suites 1
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2664.003662

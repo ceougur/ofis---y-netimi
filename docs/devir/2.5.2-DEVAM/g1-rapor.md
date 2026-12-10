@@ -135,7 +135,20 @@ Koşu koşu tablo hiz/hiz-tablo.txt (betik hiz-tablo.py). s1'de yeni koşular ca
 
 ## 12. KÂHİN / SÜRÜCÜ — §15'e bakın
 
-## 13. KOMŞU (ders 10 / 58 / 60) — §15'e bakın
+## 13. KOMŞU (ders 10 / 58 / 60; sen kodu, dosya dosya `node --test`, yük kilidiyle; liste komsu-liste.py → komsu/komsu-*.txt; ham komsu/<parça>/)
+Liste (ders 10 taraması — değişen işlevleri ve okuyucularını kullanan / adı geçen testler): tarama 9, devir 136, kilit-dondurma 41, kural-farkı 17, hız eşdeğerlik 7, cari okuyucular 61,
+mutabakat + güvenilirlik 10 (ders 60), kaynak tarayıcılar 5 (ders 58) = 270 dosya (tekil).
+| koşu | dosya | test | sonuç |
+|---|---|---|---|
+| UTC (8 parça, utc-00…07) | 270 | 2.295 | 2.294 geçti, 1 başarısız: t3hiz-esdegerlik-250 H3 (aşağıda) |
+| Europe/Istanbul (para / kilit / devir / mutabakat alt kümesi 86 dosya, ist-00…02) | 86 | 824 (+8 yeniden) | t3hiz-esdegerlik-250 H3 aynı; c6h-bilanco-uc çıkış 124 = süre sınırı YÜK KİLİDİ BEKLERKEN doldu (çıktı 0 bayt, hız ölçümünün özel kilidi) → yalnız o dosya yeniden: 8/8 GEÇTİ (ist-yeniden/) |
+t3hiz-esdegerlik-250 H3 adım 5 ("store dışı yazım: düzeltmeden önceki kodun hakemiyle farklı"; fazladan 'party:accounts-at-lock' önbellek anahtarı): TABAN kopyasında da AYNI iletiyle kırmızı,
+iki TZ (komsu/t3hiz-taban-UTC.out, t3hiz-taban-Europe-Istanbul.out ↔ t3hiz-sen-UTC-2.out, utc-01/, ist-02/) → bu turun değişikliği değil; ana oturum tabanın / çalışma dalının CI'sinde
+okusun (ders 4: CI'deki durumu OKUNMADI).
+DERS 60 SATIRLARI (mutabakat + güvenilirlik, iki TZ, hepsi GEÇTİ): banka-210-mutabakat-araci 5/5, guvenilirlik-221-ariza 19/19, -bulgular 3/3, -goc 7/7, -rastgele 3/3, -tatbikat 6/6,
+mutabakat-213 8/8, mutabakat-araci-uyari-250 2/2, mutabakat-cekirdek 5/5, mutabakat-yil-donumu 2/2.
+DERS 58 SATIRLARI (kaynak tarayıcılar, iki TZ, GEÇTİ): lisans-servisi-izolasyonu 5/5, platform-tasinabilirlik 8/8, yazim-duzeni 6/6, ci-kapi-listesi 4/4, kanit-araci 50/50 (son kanıt
+commit'lerinden sonra yeniden: §15).
 
 ## 14. KURU BİRLEŞİM (zorunlu; `git merge-tree --write-tree`)
 | hedef | uç | sonuç |
