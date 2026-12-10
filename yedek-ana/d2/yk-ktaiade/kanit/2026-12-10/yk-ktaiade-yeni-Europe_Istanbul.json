@@ -1,0 +1,32 @@
+{
+  "ad": "yk-ktaiade-yeni-Europe_Istanbul",
+  "komut": "node --test --test-concurrency=2 test/devir-ktaiade-a-acik.test.mjs test/devir-ktaiade-b-iade.test.mjs test/devir-ktaiade-b-yenile.test.mjs test/devir-ktaiade-b-alis.test.mjs test/devir-ktaiade-b-v251.test.mjs test/devir-ktaiade-c-iade-kalemi.test.mjs",
+  "commit": "b3f69c1e59e86d61a7929e64ef0c8afcd21a1b72",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T11:43:19.026Z",
+  "sure_sn": 13.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 19,
+    "gecen": 19,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/yk-ktaiade/kanit/2026-12-10/yk-ktaiade-yeni-Europe_Istanbul.log",
+  "klasor": "/root/destek-ortam/ana-yk/ktaiade-yeni",
+  "ham_cikti_sha256": "2ac9009326e80708ce8f33f2d2e980d5eb1fa507e828d300d425acddd3a64c0b",
+  "ham_cikti_bayt": 27983
+}
