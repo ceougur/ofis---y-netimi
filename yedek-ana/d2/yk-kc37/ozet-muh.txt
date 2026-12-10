@@ -3,3 +3,5 @@
 03:23:59 KOPYA kc37-eski = fdc1f9dd8
 03:24:02 BAŞLA yk-kc37-muh-oz-UTC (TZ=UTC) yük 1.03 0.79 1.51
 03:25:25 BİTTİ yk-kc37-muh-oz-UTC çıkış 0
+03:25:27 BAŞLA yk-kc37-muh-eski-UTC (TZ=UTC) yük 1.85 1.14 1.57
+03:25:34 BİTTİ yk-kc37-muh-eski-UTC çıkış 1
