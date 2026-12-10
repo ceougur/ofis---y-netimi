@@ -244,7 +244,7 @@ dört parça (`parca-0N.txt`; 94 / 94 / 91 / 89), `--test-concurrency=2`, TZ UTC
 | 2b | 23 dosya (`parca-02-01.txt`) | 365 / 365 geçti, 0 iptal, 0 atlanan (1 dk 16 sn) | — |
 | 2c | 23 dosya (`parca-02-02.txt`) | 268 / 268 geçti, 0 iptal, 0 atlanan (2 dk 31 sn) | — |
 | 2d | 21 dosya (`parca-02-03.txt`) | 87 / 87 geçti, 0 iptal, 0 atlanan (1 dk 9 sn) | — |
-| 0 | banka-210 mutabakat aracı / geri yükleme, ci-kapi-listesi | (sırada) | |
+| 0 | banka-210 (göç, onarım, post-statik, mutabakat aracı, geri yükleme), ci-kapi-listesi … 94 dosya | 891 sınama: 887 geçti, 4 başarısız, 0 iptal, 0 atlanan (5 dk 51 sn) | (a) `banka-210-goc` "pos_sales kolonları plandakiyle aynı değil" (+ `devir_base`) ve (b) `banka-210-post-statik` "bank.post dışında, izinli listede olmayan para tablosu yazımı: apply.mjs keepPosTrace UPDATE $" — İKİSİ BU TURUN: tabanda geçiyor (25 / 25, 6 / 6; `tek-*-taban-UTC.out`), yeni kodda kırmızı (`tek-*-yeni-eski-iyne-UTC.out`). BEKLENTİ BİLEREK DEĞİŞTİ: (a) göç 67'nin ekleyici sütunu `V67_COLUMNS` olarak beklentiye girdi; (b) `test/bank-post-izinli.json` keepPosTrace girdisine dinamik tablo `$` (yalnız payments / stock_moves; aynı koşulla iz işareti, tutar değişmez) + gerekçe. Düzeltmeden sonra 31 / 31 (`ktapos2-komsu-duzeltme-UTC`). (c) `banka-210-onarim` iki alt sınaması "Donmuş Defter (30.11.2026 ve Öncesi) … Kaynağı Değişti" — TABANDA AYNI (0 / 2) → önceden var; test gerçek saati okuyor (`new Date()`; ders 13 — tarihe bağlı olabilir), kök neden okunmadı → ana oturuma |
 | 1 | — | (sırada) | |
 
 ## 13. CI LİSTESİ

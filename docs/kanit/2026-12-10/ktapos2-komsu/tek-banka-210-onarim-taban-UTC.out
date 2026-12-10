@@ -1,0 +1,79 @@
+TAP version 13
+# Subtest: eski sürüme dönüş: gerçek eski kod v20 dosyasına yazar → açılış onarımı (a–h)
+    # Subtest: v2.0.26 yazar, bu dal açılınca onarır; yalnız ilgili kayıtlar etkilenir; ikinci açılışta değişiklik yok
+    not ok 1 - v2.0.26 yazar, bu dal açılınca onarır; yalnız ilgili kayıtlar etkilenir; ikinci açılışta değişiklik yok
+      ---
+      duration_ms: 2062.997609
+      type: 'test'
+      location: '/root/destek-ortam/ktapos2/eski/test/banka-210-onarim.test.mjs:131:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        onarımdan sonra kapıyı engelleyen sapma kalmamalı: [{"code":"ledger:snapshot","name":"Donmuş Defter (30.11.2026 ve Öncesi)","ok":false,"count":1,"sample":["Donmuş Dönemin Kaynağı Değişti: 30.11.2026 ve öncesinin kaynak kayıtları dondurmadan sonra kapının görmediği bir yolla (eski sürüm, dış yazım) değişti; Kilidi Aç → Yeniden Kilitle ile güncel veri donar"],"severity":"warning","hint":"Kilitli dönemin raporları donmuş defterden okunur. Kaynak kayıtlar kilitliyken değiştiyse (eski sürüm, dış yazım) yönetici kilidi açıp yeniden kilitleyince güncel veri donar."},{"code":"ledger:rule-diff","name":"Kural Değişikliği Farkı (Kilitli Dönem: 30.11.2026 ve Öncesi)","ok":false,"count":1,"difference":5,"sample":["account:aentry-a5996e1d-bcc8-423d-b8ce-991e5dd9f687 (20.11.2026)"],"breakdown":[{"account":"102","frozenMinor":7000,"liveMinor":7500,"differenceMinor":500},{"account":"120","frozenMinor":-7000,"liveMinor":-7500,"differenceMinor":-500}],"severity":"warning","hint":"Kilitli dönemin kaynak kayıtları dondurmadan sonra değişti (Donmuş Defter denetimi); fark bundan ya da defter kuralının değişmesinden olabilir. Kilitli dönemin raporları donmuş defterden okunur, değişmez. Yönetici kilidi açıp yeniden kilitleyince güncel veri donar."},{"code":"party:accounts-at-lock","name":"Kilit Günündeki Cari Bakiyeleri (Ana Defter = Cari Ekstresi)","ok":false,"count":1,"difference":5,"sample":["1 Onarım Müşterisi: defter -70 / cari ekstresi -75"],"lock":"2026-11-30","hint":"Kilitli dönemde carinin defteri ile cari ekstresi ayrıştı: 1 carinin 30.11.2026 günündeki bakiyesi Ana Defter'de ve Cari Ekstresi'nde farklı. Kilitli dönemin kayıtları değişmemeli; destek ekibine başvurun."},{"code":"bank:event:acc-on","name":"İşlem Başlığı (kopya = satır) (ON-TL · ON-TL)","ok":false,"count":1,"gateCount":0,"legacy":1,"severity":"warning","sample":["ev-0mxhn7hru0000-ee7b58fb-0b64-4af6: kopya satırla uyuşmuyor"]},{"code":"pos:terminal:108.01","name":"POS Bekleyen Mutabakatı (108.01 POS-ON · POS-ON)","ok":false,"difference":80,"ledger":80,"subledger":0},{"code":"money:event","name":"İşlem Başlığı Olmayan Para Satırı (v20'den sonra)","ok":false,"count":2,"gateCount":0,"legacy":2,"severity":"warning","hint":"Eski sürümle girilmiş hareketler (Hesabı Belirsiz Yeni Hareketler). Banka modülünde hesaba atanabilir.","sample":["cash_entries:cash-d45166c6-b2df-44ed-9fbc-5a3f70665828","cheque_events:cevent-331d52b8-412a-4c2e-9f74-94d9e05d0c7c"]}]
+        + actual - expected
+        
+        + [
+        +   'party:accounts-at-lock'
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0: 'party:accounts-at-lock'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ktapos2/eski/test/banka-210-onarim.test.mjs:208:18)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: v2.0.25 yazar, bu dal açılınca onarır; yalnız ilgili kayıtlar etkilenir; ikinci açılışta değişiklik yok
+    not ok 2 - v2.0.25 yazar, bu dal açılınca onarır; yalnız ilgili kayıtlar etkilenir; ikinci açılışta değişiklik yok
+      ---
+      duration_ms: 1547.339784
+      type: 'test'
+      location: '/root/destek-ortam/ktapos2/eski/test/banka-210-onarim.test.mjs:131:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        onarımdan sonra kapıyı engelleyen sapma kalmamalı: [{"code":"ledger:snapshot","name":"Donmuş Defter (30.11.2026 ve Öncesi)","ok":false,"count":1,"sample":["Donmuş Dönemin Kaynağı Değişti: 30.11.2026 ve öncesinin kaynak kayıtları dondurmadan sonra kapının görmediği bir yolla (eski sürüm, dış yazım) değişti; Kilidi Aç → Yeniden Kilitle ile güncel veri donar"],"severity":"warning","hint":"Kilitli dönemin raporları donmuş defterden okunur. Kaynak kayıtlar kilitliyken değiştiyse (eski sürüm, dış yazım) yönetici kilidi açıp yeniden kilitleyince güncel veri donar."},{"code":"ledger:rule-diff","name":"Kural Değişikliği Farkı (Kilitli Dönem: 30.11.2026 ve Öncesi)","ok":false,"count":1,"difference":5,"sample":["account:aentry-62351740-9181-4d14-b265-3bb89ac93905 (20.11.2026)"],"breakdown":[{"account":"102","frozenMinor":7000,"liveMinor":7500,"differenceMinor":500},{"account":"120","frozenMinor":-7000,"liveMinor":-7500,"differenceMinor":-500}],"severity":"warning","hint":"Kilitli dönemin kaynak kayıtları dondurmadan sonra değişti (Donmuş Defter denetimi); fark bundan ya da defter kuralının değişmesinden olabilir. Kilitli dönemin raporları donmuş defterden okunur, değişmez. Yönetici kilidi açıp yeniden kilitleyince güncel veri donar."},{"code":"party:accounts-at-lock","name":"Kilit Günündeki Cari Bakiyeleri (Ana Defter = Cari Ekstresi)","ok":false,"count":1,"difference":5,"sample":["1 Onarım Müşterisi: defter -70 / cari ekstresi -75"],"lock":"2026-11-30","hint":"Kilitli dönemde carinin defteri ile cari ekstresi ayrıştı: 1 carinin 30.11.2026 günündeki bakiyesi Ana Defter'de ve Cari Ekstresi'nde farklı. Kilitli dönemin kayıtları değişmemeli; destek ekibine başvurun."},{"code":"bank:event:acc-on","name":"İşlem Başlığı (kopya = satır) (ON-TL · ON-TL)","ok":false,"count":1,"gateCount":0,"legacy":1,"severity":"warning","sample":["ev-0mxhn7j410000-ce4f0423-9855-473f: kopya satırla uyuşmuyor"]},{"code":"pos:terminal:108.01","name":"POS Bekleyen Mutabakatı (108.01 POS-ON · POS-ON)","ok":false,"difference":80,"ledger":80,"subledger":0},{"code":"money:event","name":"İşlem Başlığı Olmayan Para Satırı (v20'den sonra)","ok":false,"count":2,"gateCount":0,"legacy":2,"severity":"warning","hint":"Eski sürümle girilmiş hareketler (Hesabı Belirsiz Yeni Hareketler). Banka modülünde hesaba atanabilir.","sample":["cash_entries:cash-6ebf4fad-2bc7-4357-83aa-40690e8bfa8e","cheque_events:cevent-265004e8-3467-49ef-8f05-610b0438caed"]}]
+        + actual - expected
+        
+        + [
+        +   'party:accounts-at-lock'
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0: 'party:accounts-at-lock'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ktapos2/eski/test/banka-210-onarim.test.mjs:208:18)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 1 - eski sürüme dönüş: gerçek eski kod v20 dosyasına yazar → açılış onarımı (a–h)
+  ---
+  duration_ms: 3611.244071
+  type: 'suite'
+  location: '/root/destek-ortam/ktapos2/eski/test/banka-210-onarim.test.mjs:128:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3973.167544
