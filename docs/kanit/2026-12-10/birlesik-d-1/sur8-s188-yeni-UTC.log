@@ -1,0 +1,18 @@
+s188-b18-mahsuptan-sonra-degisen-ay [TZ=UTC]: 14 olay · yapıldı 12 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s188-b18-mahsuptan-sonra-degisen-ay [UTC] öz denetim TAMAM · AYNI 95 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+
+AYNI 95 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara adım 0) · red farkı 0 · uygulanamayan olay 0 · sınıfsız adım farkı 0 · değişmez 0 · öz denetim bozuk 0 · koşu hatası 0
+Ölçüm (olay döngüsü en çok, ms): s188-b18-mahsuptan-sonra-degisen-ay [UTC] 26 (koşu 2 sn; GET ledger ort 4 / en çok 5 ms)
+DEVİR: karşılaştırılan devir satırı 88 · BEKLEYEN OLAY (devirden sonra, program devri uygulamıyor — U) 0
+ÖN DENETİM DURDURUR maddeleri (programın cümlesi → gidilecek yer):
+  kdv-mahsup-sonrasi-degisti · Mahsuptan Sonra Değişen KDV Ayı Var · Aralık 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: Hesaplanan KDV 100,00 TL iken 120,00 TL oldu (20,00 TL arttı). Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor. Yapılacaklar: (1) Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin. (2) Aralık 2026'yı yeniden mahsup edin. (3) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. Gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur. Verileriniz değişmedi. → Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur  [s188-b18-mahsuptan-sonra-degisen-ay:d1, s188-b18-mahsuptan-sonra-degisen-ay:d1@sadece_bakiye]
+BEKLEYEN KURAL FARKLARI (kimlik: senaryo / denetim [UTC]): 
+U etiketleri: 
+
+# tests 95
+# pass 95
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+Çıktı: /root/destek-ortam/birlesik-d/sur8-yeni-s188/UTC
