@@ -371,6 +371,7 @@ Kod: 0c78edff6 (İş 9 + KS36-2 + testler), 1be6ceb2b (İş 9 testinin ders 59 n
 - Kâhin: `npm run test:kahin-cari`, `npm run test:kahin-defter` (iki TZ; beklenen 29.806 / 29.806, 187 / 0 fark — taban ile birebir).
 - Hız: kanıttaki hiz.sh.txt + olc-kta.mjs.txt (`flock -x -w 3600 /root/destek-ortam/olcum.lock bash hiz.sh UTC "eski yeni" <etiket>`; veri /root/destek-ortam/temiz-100k).
 - Komşu: parça listeleri docs/kanit/2026-12-09/kta-hazir-komsu-liste.txt (+ p1..p4).
+- Temizlik: kendi kopyalarım silindi (/dev/shm/kta-hazir-tmp, /root/destek-ortam/kta-hazir-eski — yeniden kurmak: `git archive fdc1f9dd8` + node_modules bağı); not defteri kta-hazir/ duruyor.
 
 ## 0. NASIL BOZULUR (testten ÖNCE yazıldı; testler bu listeden çıkar)
 İş 9 (devirli dosyada Mahsup Et'in karşı belgesi devir kalemi — `devir-<yıl>-kalem-inv:<fatura>` Borç Yaz / Alacak Yaz satırı):
