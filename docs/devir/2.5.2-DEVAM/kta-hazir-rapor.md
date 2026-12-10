@@ -181,6 +181,26 @@ AB parçası (UTC; eski → yeni). Kanıt docs/kanit/2026-12-09/kta-hazir-hiz/hi
 | tür işareti (archive_refs accounts/type) | 0 | 1 | beklenen fark (100k veride ≤K hareketli + K bakiyesi 0 + satırsız cari 1 tane) |
 Okuma: AB'nin 'eski' yarısı yük > 2 iken başladı → GEÇERSİZ; karşılaştırma BA parçasıyla (aşağıda) yapılır. Bütün yanıt özetleri eski = yeni (işaret satırı ekranlara yansımaz; tasarım gereği).
 
+BA parçası (UTC; yeni → eski; 16:56:48–17:15:07 UTC; İKİ YARI DA GEÇERLİ). Kanıt hiz-ba-{yeni,eski}-UTC.{json,log}, hiz-ba.out.txt.
+| ölçüm | yeni (bu tur) | eski (taban) | fark | yanıt özeti eski = yeni |
+|---|---|---|---|---|
+| başlangıç yükü | 1.28 1.27 1.44 GEÇERLİ | 1.29 1.20 1.32 GEÇERLİ (sonda 1.11) | — | — |
+| devirsiz Cari Listesi | 644 | 973 | −34 % | EVET |
+| devirsiz cari kartı | 146 | 210 | −30 % | EVET |
+| devirsiz Açık Faturalar | 850 | 862 | −1 % | EVET |
+| devirsiz Alacak Yaşlandırma | 2.363 | 2.458 | −4 % | EVET |
+| ön izleme (mahsuptan sonra) | 23.116 | 18.665 | +24 % (aşağıda) | DURDURUR [] / [] |
+| kuru koşu | 59.151 | 58.424 | +1 % | kırmızı değişmez YOK / YOK |
+| ön izleme (kuru koşudan sonra) | 19.761 | 19.392 | +2 % | DURDURUR [] / [] |
+| takaslı devir (uygula) | 62.899 | 60.889 | +3 % | hata yok / yok |
+| yeni yıl Mutabakat | 3.256 · 92 / 92 | 2.841 · 92 / 92 | — | aynı |
+| devirli Cari Listesi | 654 | 549 | +19 % (aşağıda) | EVET |
+| devirli cari kartı | 19 | 20 | — | EVET |
+| devirli Açık Faturalar | 85 | 63 | +22 ms | EVET |
+| devirli Alacak Yaşlandırma | 1.432 | 1.328 | +8 % | EVET |
+| devirli cari türü değiştirme | 409 · 5 | 409 · 5 | — | aynı |
+| tür işareti (archive_refs accounts/type) | 1 | 0 | beklenen | — |
+
 ## 12. SONRAKİ DEVİR TURUNA
 1. **Devirli Açık Faturalar'ın Açık Alacak'ı (YENİ BULGU, tabanda da).** Aynı carinin yeni yıldaki AÇIK alış faturası, Mahsup olmadan, devir satış kaleminin Kalan'ını düşürüyor: ≤K satış 1.200 +
    05.01 alış 600 → devirsiz Açık Alacak 1.200 / Açık Borç 600; devirli 600 / 600 (sonda: tabanda ve bu turun kodunda aynı sayı). Neden: lib/devir/open-items.mjs kalem Kalan'ını
