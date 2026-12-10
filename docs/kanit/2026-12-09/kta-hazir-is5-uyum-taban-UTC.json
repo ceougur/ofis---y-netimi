@@ -1,0 +1,32 @@
+{
+  "ad": "kta-hazir-is5-uyum-taban-UTC",
+  "komut": "node --test --test-reporter=tap test/devir-d4a12-is5.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T01:55:39.437Z",
+  "sure_sn": 4.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5,
+    "gecen": 5,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/s/464153500745/scratchpad/kta-hazir/kanit/2026-12-10/kta-hazir-is5-uyum-taban-UTC.log",
+  "klasor": "/root/destek-ortam/kta-hazir-eski",
+  "ham_cikti_sha256": "bb09c900287112adbd4cc080a585988dd701c1798cd8d5eb999a5b51ab79b6ee",
+  "ham_cikti_bayt": 3082
+}
