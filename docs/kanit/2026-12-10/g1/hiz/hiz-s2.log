@@ -1,0 +1,50 @@
+kilit alındı 13:59:42 · yük 2.31 2.50 3.42 · bellek kullanılabilir 14 GB
+=== yeni · 13:59:42 · yük 2.31 2.50 3.42 · GEÇERSİZ (yük > 2)
+çıkış 0
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a3ca6cf092180ad48 · TZ UTC · yük 2.31 2.50 3.42
+veri: {"cari":"account-7377c48f-b750-41f3-a39e-61a732935357","kart":"plan-c5e883ca-b439-44c4-8203-dcdc1ee40085","yuklenenKart":0,"eskiKuralBolge":0}
+cariListesi: 200 · ms 1305 / 502 / 451 (medyan 502) · döngü en çok 1291 · özet 34f888a6208b3833 · satır 300
+cariKarti: 200 · ms 118 / 104 / 99 (medyan 104) · döngü en çok 115 · özet 824dcc8a4e93a23e · satır null
+cariEkstre: 200 · ms 101 / 100 / 100 (medyan 100) · döngü en çok 0 · özet 8ea013ffa995d337 · satır 111
+cariMizani: 200 · ms 1081 / 1353 / 1076 (medyan 1081) · döngü en çok 1080 · özet 7c33b5b4b0bf3286 · satır 200
+planKarti: 200 · ms 4 / 2 / 2 (medyan 2) · döngü en çok 0 · özet 278bc42648f878a9 · satır null
+alacakYaslandirma: 200 · ms 1522 / 1369 / 1378 (medyan 1378) · döngü en çok 0 · özet 20320c71be81f300 · satır 200
+mutabakatTam: 200 · ms 5090 / 4593 / 4842 (medyan 4842) · döngü en çok 0 · özet b301a0f7c382b913 · satır null
+--- sonda yük 1.78 2.34 3.33
+=== eski · 14:00:23 · yük 1.78 2.34 3.33 · GEÇERLİ
+çıkış 0
+kod /root/destek-ortam/g1/eski · TZ UTC · yük 1.78 2.34 3.33
+veri: {"cari":"account-7377c48f-b750-41f3-a39e-61a732935357","kart":"plan-c5e883ca-b439-44c4-8203-dcdc1ee40085","yuklenenKart":0,"eskiKuralBolge":0}
+cariListesi: 200 · ms 1279 / 508 / 490 (medyan 508) · döngü en çok 1272 · özet 34f888a6208b3833 · satır 300
+cariKarti: 200 · ms 130 / 116 / 118 (medyan 118) · döngü en çok 128 · özet 824dcc8a4e93a23e · satır null
+cariEkstre: 200 · ms 116 / 117 / 117 (medyan 117) · döngü en çok 115 · özet 8ea013ffa995d337 · satır 111
+cariMizani: 200 · ms 1183 / 1161 / 1185 (medyan 1183) · döngü en çok 0 · özet 7c33b5b4b0bf3286 · satır 200
+planKarti: 200 · ms 3 / 2 / 2 (medyan 2) · döngü en çok 0 · özet 278bc42648f878a9 · satır null
+alacakYaslandirma: 200 · ms 1580 / 1608 / 1411 (medyan 1580) · döngü en çok 0 · özet 20320c71be81f300 · satır 200
+mutabakatTam: 200 · ms 5682 / 5919 / 5065 (medyan 5682) · döngü en çok 0 · özet b301a0f7c382b913 · satır null
+--- sonda yük 1.89 2.31 3.28
+=== eski · 14:01:06 · yük 1.89 2.31 3.28 · GEÇERLİ
+çıkış 0
+kod /root/destek-ortam/g1/eski · TZ UTC · yük 1.89 2.31 3.28
+veri: {"cari":"account-7377c48f-b750-41f3-a39e-61a732935357","kart":"plan-c5e883ca-b439-44c4-8203-dcdc1ee40085","yuklenenKart":0,"eskiKuralBolge":0}
+cariListesi: 200 · ms 1190 / 512 / 517 (medyan 517) · döngü en çok 1185 · özet 34f888a6208b3833 · satır 300
+cariKarti: 200 · ms 134 / 120 / 116 (medyan 120) · döngü en çok 131 · özet 824dcc8a4e93a23e · satır null
+cariEkstre: 200 · ms 118 / 116 / 119 (medyan 118) · döngü en çok 0 · özet 8ea013ffa995d337 · satır 111
+cariMizani: 200 · ms 1168 / 1158 / 1150 (medyan 1158) · döngü en çok 1164 · özet 7c33b5b4b0bf3286 · satır 200
+planKarti: 200 · ms 3 / 2 / 2 (medyan 2) · döngü en çok 0 · özet 278bc42648f878a9 · satır null
+alacakYaslandirma: 200 · ms 1624 / 1656 / 1463 (medyan 1624) · döngü en çok 1463 · özet 20320c71be81f300 · satır 200
+mutabakatTam: 200 · ms 5370 / 5483 / 4961 (medyan 5370) · döngü en çok 0 · özet b301a0f7c382b913 · satır null
+--- sonda yük 1.42 2.13 3.17
+=== yeni · 14:01:50 · yük 1.42 2.13 3.17 · GEÇERLİ
+çıkış 0
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a3ca6cf092180ad48 · TZ UTC · yük 1.42 2.13 3.17
+veri: {"cari":"account-7377c48f-b750-41f3-a39e-61a732935357","kart":"plan-c5e883ca-b439-44c4-8203-dcdc1ee40085","yuklenenKart":0,"eskiKuralBolge":0}
+cariListesi: 200 · ms 1236 / 498 / 488 (medyan 498) · döngü en çok 1227 · özet 34f888a6208b3833 · satır 300
+cariKarti: 200 · ms 132 / 116 / 120 (medyan 120) · döngü en çok 130 · özet 824dcc8a4e93a23e · satır null
+cariEkstre: 200 · ms 117 / 117 / 114 (medyan 117) · döngü en çok 0 · özet 8ea013ffa995d337 · satır 111
+cariMizani: 200 · ms 1159 / 1119 / 1148 (medyan 1148) · döngü en çok 0 · özet 7c33b5b4b0bf3286 · satır 200
+planKarti: 200 · ms 3 / 2 / 2 (medyan 2) · döngü en çok 0 · özet 278bc42648f878a9 · satır null
+alacakYaslandirma: 200 · ms 1413 / 1515 / 1325 (medyan 1413) · döngü en çok 0 · özet 20320c71be81f300 · satır 200
+mutabakatTam: 200 · ms 5145 / 5215 / 4954 (medyan 5145) · döngü en çok 0 · özet b301a0f7c382b913 · satır null
+--- sonda yük 1.21 1.98 3.08
+=== bitti 14:02:30 · 1.21 1.98 3.08 1/200 24051

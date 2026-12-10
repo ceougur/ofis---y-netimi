@@ -1,0 +1,49 @@
+TAP version 13
+# (node:24150) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24150) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24150) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 10 — İş 4: S-D4A8-2 = B — yalnız devredilen yılın mahsupsuz ayları durdurur
+    # Subtest: yalnız ÖNCEKİ yılda mahsupsuz ay (Kasım 2025): devir durmaz, uyarı AYNEN; devir 'done'; 191 / 391 / 190 / 360 devirli = devirsiz
+    ok 1 - yalnız ÖNCEKİ yılda mahsupsuz ay (Kasım 2025): devir durmaz, uyarı AYNEN; devir 'done'; 191 / 391 / 190 / 360 devirli = devirsiz
+      ---
+      duration_ms: 3429.996383
+      type: 'test'
+      ...
+    # DURDURUR [] UYARIR [{"kod":"onceki-yil-kdv-mahsubu","seviye":"uyarir","baslik":"Önceki Yıl KDV Mahsubu Yapılmamış","neOldu":"2025 yılında KDV mahsubu yapılmamış 1 ay var — 2025: 1 ay (Hesaplanan KDV 200,00 TL, İndirilecek KDV 0,00 TL). Aylar: Kasım 2025 (Hesaplanan KDV 200,00 TL, İndirilecek KDV 0,00 TL).","neden":"Önceki yılların mahsupsuz ayları devri durdurmaz: 191 / 391 / 190 / 360 bakiyeleri bugünkü gibi dönemleriyle birlikte açılış olarak yeni yıla devreder; yeni yılın KDV Özeti'nde 'Önceki Dönemden Devreden' satırı devir yapılmamış dosyadakinden farklı görünebilir (hesap bakiyeleri aynıdır).","neYapmali":["Bu ayların vergisi program dışında ödendiyse bir şey yapmanız gerekmez; devir sürer.","Mahsup etmek isterseniz devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile en eski aydan başlayarak sırayla mahsup edin."],"nereye":{"ekran":"Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur","hedef":"tax:vat-offset"},"git":{"ekran":"Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur","hedef":"tax:vat-offset"},"metin":"2025 yılında KDV mahsubu yapılmamış 1 ay var — 2025: 1 ay (Hesaplanan KDV 200,00 TL, İndirilecek KDV 0,00 TL). Aylar: Kasım 2025 (Hesaplanan KDV 200,00 TL, İndirilecek KDV 0,00 TL). Önceki yılların mahsupsuz ayları devri durdurmaz: 191 / 391 / 190 / 360 bakiyeleri bugünkü gibi dönemleriyle birlikte açılış olarak yeni yıla devreder; yeni yılın KDV Özeti'nde 'Önceki Dönemden Devreden' satırı devir yapılmamış dosyadakinden farklı görünebilir (hesap bakiyeleri aynıdır). Yapılacaklar: (1) Bu ayların vergisi program dışında ödendiyse bir şey yapmanız gerekmez; devir sürer. (2) Mahsup etmek isterseniz devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile en eski aydan başlayarak sırayla mahsup edin. Gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur.","ayrinti":[{"ay":"2025-11","hesaplananMinor":20000,"indirilecekMinor":0,"kilitli":false,"sonrakiMahsuplar":["2026-12"]}]}]
+    # KDV HESAPLARI devirli {"190":400,"191":0,"360":0,"391":-200} devirsiz {"190":400,"191":0,"360":0,"391":-200}
+    # Subtest: yalnız DEVREDİLEN yılda mahsupsuz ay (Aralık 2026): durur (cümle S-D4A2-1 = A AYNEN), önceki yıl uyarısı yok
+    ok 2 - yalnız DEVREDİLEN yılda mahsupsuz ay (Aralık 2026): durur (cümle S-D4A2-1 = A AYNEN), önceki yıl uyarısı yok
+      ---
+      duration_ms: 711.844393
+      type: 'test'
+      ...
+    # Subtest: İKİSİNDE (Kasım 2025 + Aralık 2026): durur yalnız Aralık 2026 ile; Kasım 2025 uyarıda listelenir
+    ok 3 - İKİSİNDE (Kasım 2025 + Aralık 2026): durur yalnız Aralık 2026 ile; Kasım 2025 uyarıda listelenir
+      ---
+      duration_ms: 760.891124
+      type: 'test'
+      ...
+    # Subtest: 49 ay (Aralık 2022 – Aralık 2026) bölünmesi: 12 ay (2026) durdurur, 37 ay (2022–2025) uyarır; uzun listede kısaltma ve tam liste
+    ok 4 - 49 ay (Aralık 2022 – Aralık 2026) bölünmesi: 12 ay (2026) durdurur, 37 ay (2022–2025) uyarır; uzun listede kısaltma ve tam liste
+      ---
+      duration_ms: 1.164516
+      type: 'test'
+      ...
+    1..4
+ok 1 - D4a TUR 10 — İş 4: S-D4A8-2 = B — yalnız devredilen yılın mahsupsuz ayları durdurur
+  ---
+  duration_ms: 4904.692026
+  type: 'suite'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5568.323751

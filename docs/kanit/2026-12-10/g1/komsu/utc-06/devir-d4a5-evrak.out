@@ -1,0 +1,69 @@
+TAP version 13
+# (node:18904) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18904) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 5 — İş 3 / 4: evrağın fatura bağı ve K'de bankada tahsildeki evrak yeni yılda
+    # Subtest: ön koşul (devirsiz): evrak kilitleri (faturalı evrak silinemez); Mutabakat yeşil
+    ok 1 - ön koşul (devirsiz): evrak kilitleri (faturalı evrak silinemez); Mutabakat yeşil
+      ---
+      duration_ms: 60.698504
+      type: 'test'
+      ...
+    # Subtest: kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil — invoice:cheque, cheque:collections)
+    ok 2 - kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil — invoice:cheque, cheque:collections)
+      ---
+      duration_ms: 2.181269
+      type: 'test'
+      ...
+    # Subtest: takas başlatılır ve ölçüm kancası OLMADAN biter
+    ok 3 - takas başlatılır ve ölçüm kancası OLMADAN biter
+      ---
+      duration_ms: 0.244391
+      type: 'test'
+      ...
+    # Subtest: İş 3: açık faturanın evrağı devir kalemine, kapanmış faturanınki '' + arşiv başvurusu (künye: yıl, fatura no)
+    ok 4 - İş 3: açık faturanın evrağı devir kalemine, kapanmış faturanınki '' + arşiv başvurusu (künye: yıl, fatura no)
+      ---
+      duration_ms: 3.361432
+      type: 'test'
+      ...
+    # Subtest: İş 3: evrak kartı — faturaya bağlı kilit AYNEN (Sil yok, ana alanlar kapalı), 'Arşiv 2026 · Fatura No …', kilidin nedeni açık Türkçe; Sil / tutar değişikliği 409 açık cümle
+    ok 5 - İş 3: evrak kartı — faturaya bağlı kilit AYNEN (Sil yok, ana alanlar kapalı), 'Arşiv 2026 · Fatura No …', kilidin nedeni açık Türkçe; Sil / tutar değişikliği 409 açık cümle
+      ---
+      duration_ms: 25.768337
+      type: 'test'
+      ...
+    # Subtest: İş 4: K'de bankada tahsildeki evrağın verilme kaydı K+1'e, başlığı devir izli 'Bankaya Tahsile Ver'; tutar aynı
+    ok 6 - İş 4: K'de bankada tahsildeki evrağın verilme kaydı K+1'e, başlığı devir izli 'Bankaya Tahsile Ver'; tutar aynı
+      ---
+      duration_ms: 1.905818
+      type: 'test'
+      ...
+    # Subtest: devirli = devirsiz (devirden hemen sonra): 101 / 101.01 / 101.02 / 102 / 120, carinin kartı, evrak durumları; Mutabakat yeşil
+    ok 7 - devirli = devirsiz (devirden hemen sonra): 101 / 101.01 / 101.02 / 102 / 120, carinin kartı, evrak durumları; Mutabakat yeşil
+      ---
+      duration_ms: 86.20777
+      type: 'test'
+      ...
+    # Subtest: Ocak'ta P Tahsil Edildi (bankaya), R Bankadan Geri Al: iki dosyada aynı sayılar; Mutabakat yeşil
+    ok 8 - Ocak'ta P Tahsil Edildi (bankaya), R Bankadan Geri Al: iki dosyada aynı sayılar; Mutabakat yeşil
+      ---
+      duration_ms: 376.616559
+      type: 'test'
+      ...
+    1..8
+ok 1 - D4a TUR 5 — İş 3 / 4: evrağın fatura bağı ve K'de bankada tahsildeki evrak yeni yılda
+  ---
+  duration_ms: 4518.097641
+  type: 'suite'
+  ...
+1..1
+# tests 8
+# suites 1
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4936.021026

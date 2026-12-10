@@ -1,0 +1,730 @@
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+TAP version 13
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: G1 — 2.4.9 kilidinin içindeki Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A; dört sınıf birlikte — ders 59)
+    # Subtest: 'ikisi de içeride' (G1) — Kayıt Tarihi 15.06 VE yükleme 20.11 2.4.9 kilidinin (30.11) içinde: kilitli dönemde Cari Mizanı = Hesap 120, satır 20.11'de (2.5.1'deki gibi)
+    ok 1 - 'ikisi de içeride' (G1) — Kayıt Tarihi 15.06 VE yükleme 20.11 2.4.9 kilidinin (30.11) içinde: kilitli dönemde Cari Mizanı = Hesap 120, satır 20.11'de (2.5.1'deki gibi)
+      ---
+      duration_ms: 562.250454
+      type: 'test'
+      ...
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: sınıf (a) — Kayıt Tarihi kilidin içinde, yükleme (03.12) dışında: TUR 13 O1 AYNEN
+    ok 2 - sınıf (a) — Kayıt Tarihi kilidin içinde, yükleme (03.12) dışında: TUR 13 O1 AYNEN
+      ---
+      duration_ms: 467.002256
+      type: 'test'
+      ...
+    # Subtest: sınıf (b) — 2.5.1'de kilitlenmiş: S-SUR7-2 = A AYNEN (açılış Kayıt Tarihi'nde)
+    ok 3 - sınıf (b) — 2.5.1'de kilitlenmiş: S-SUR7-2 = A AYNEN (açılış Kayıt Tarihi'nde)
+      ---
+      duration_ms: 331.365612
+      type: 'test'
+      ...
+    # Subtest: kilitsiz dosya (v2.4.9'da aynı gün yüklenmiş, kilit yok): S-SUR7-2 = A AYNEN
+    ok 4 - kilitsiz dosya (v2.4.9'da aynı gün yüklenmiş, kilit yok): S-SUR7-2 = A AYNEN
+      ---
+      duration_ms: 272.090864
+      type: 'test'
+      ...
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 'ikisi de içeride' — Ana Defter (Hesap Planı Mizanı, yevmiye) tabanla AYNI: cari tarafı seçeneği Ana Defter'e girmez
+    ok 5 - 'ikisi de içeride' — Ana Defter (Hesap Planı Mizanı, yevmiye) tabanla AYNI: cari tarafı seçeneği Ana Defter'e girmez
+      ---
+      duration_ms: 512.226669
+      type: 'test'
+      ...
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 'ikisi de içeride' — kilit kaldırılıp 2.5.x kuralıyla yeniden konunca eski kurallı bölge kalmaz: kart yeni kuralla (S-SUR7-2 = A — sınıf (b) ile aynı)
+    ok 6 - 'ikisi de içeride' — kilit kaldırılıp 2.5.x kuralıyla yeniden konunca eski kurallı bölge kalmaz: kart yeni kuralla (S-SUR7-2 = A — sınıf (b) ile aynı)
+      ---
+      duration_ms: 855.848451
+      type: 'test'
+      ...
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: devirli dosya — 'ikisi de içeride': cari tarafı devirli = devirsiz
+    ok 7 - devirli dosya — 'ikisi de içeride': cari tarafı devirli = devirsiz
+      ---
+      duration_ms: 3606.604352
+      type: 'test'
+      ...
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: devirli dosya — (b): cari tarafı devirli = devirsiz
+    ok 8 - devirli dosya — (b): cari tarafı devirli = devirsiz
+      ---
+      duration_ms: 2543.276758
+      type: 'test'
+      ...
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: devirli dosya — kilitsiz: cari tarafı devirli = devirsiz
+    ok 9 - devirli dosya — kilitsiz: cari tarafı devirli = devirsiz
+      ---
+      duration_ms: 2546.76839
+      type: 'test'
+      ...
+    1..9
+ok 1 - G1 — 2.4.9 kilidinin içindeki Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A; dört sınıf birlikte — ders 59)
+  ---
+  duration_ms: 11698.7827
+  type: 'suite'
+  ...
+1..1
+# tests 9
+# suites 1
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13176.403879
+
+[kanit] g1-sen-test2-UTC: GEÇTİ · çıkış 0 · 9/9 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 49a13bd +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+sen UTC çıkış 0
+TAP version 13
+# (node:23440) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23440) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: G1 — 2.4.9 kilidinin içindeki Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A; dört sınıf birlikte — ders 59)
+    # Subtest: 'ikisi de içeride' (G1) — Kayıt Tarihi 15.06 VE yükleme 20.11 2.4.9 kilidinin (30.11) içinde: kilitli dönemde Cari Mizanı = Hesap 120, satır 20.11'de (2.5.1'deki gibi)
+    not ok 1 - 'ikisi de içeride' (G1) — Kayıt Tarihi 15.06 VE yükleme 20.11 2.4.9 kilidinin (30.11) içinde: kilitli dönemde Cari Mizanı = Hesap 120, satır 20.11'de (2.5.1'deki gibi)
+      ---
+      duration_ms: 633.656517
+      type: 'test'
+      location: '/root/destek-ortam/g1/eski/test/kta2-g1-252.test.mjs:143:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"2026-06-30":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["2.400,00 TL","0,00 TL","2.400,00 TL"]},"2026-11-30":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["2.400,00 TL","600,00 TL","1.800,00 TL"]},"2026-12-31":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["2.400,00 TL","600,00 TL","1.800,00 TL"]},"ekstreAcilis":[["15.06.2026","Açılış (devir) · 1. taksit","600,00 TL"]],"acilisGunu":["2026-06-15"],"kartBakiye":1800,"bakiye":1800,"planKarti":[["2026-11-20","in",600]],"cariListesi":[["2.400,00 TL","600,00 TL","1.800,00 TL"]],"yaslandirma":[["0,00 TL","0,00 TL","600,00 TL","600,00 TL","600,00 TL","","","1.800,00 TL","1.800,00 TL"]],"mutabakat":[["ledger:rule-diff",2400]]}
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            '2026-06-30': {
+              cari: [
+                '2.400,00 TL',
+        +       '600,00 TL',
+        +       '1.800,00 TL'
+        -       '0,00 TL',
+        -       '2.400,00 TL'
+              ],
+              hesap120: [
+                '2.400,00 TL',
+                '0,00 TL',
+                '2.400,00 TL'
+        ...
+            acilisGunu: [
+        +     '2026-06-15'
+        -     '2026-11-20'
+            ],
+            bakiye: 1800,
+            cariListesi: [
+              [
+                '2.400,00 TL',
+        ...
+              [
+        +       '15.06.2026',
+        -       '20.11.2026',
+                'Açılış (devir) · 1. taksit',
+                '600,00 TL'
+              ]
+            ],
+            kartBakiye: 1800,
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        2026-06-30:
+          cari:
+            0: '2.400,00 TL'
+            1: '0,00 TL'
+            2: '2.400,00 TL'
+          hesap120:
+            0: '2.400,00 TL'
+            1: '0,00 TL'
+            2: '2.400,00 TL'
+        2026-11-30:
+          cari:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+          hesap120:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+        2026-12-31: <Circular>
+        ekstreAcilis:
+          0:
+            0: '20.11.2026'
+            1: 'Açılış (devir) · 1. taksit'
+            2: '600,00 TL'
+        acilisGunu:
+          0: '2026-11-20'
+        planKarti:
+          0:
+            0: '2026-11-20'
+            1: 'in'
+            2: 600
+        kartBakiye: 1800
+        bakiye: 1800
+        cariListesi:
+          0:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+        yaslandirma:
+          0:
+            0: '0,00 TL'
+            1: '0,00 TL'
+            2: '600,00 TL'
+            3: '600,00 TL'
+            4: '600,00 TL'
+            5: ''
+            6: ''
+            7: '1.800,00 TL'
+            8: '1.800,00 TL'
+        mutabakat:
+          0:
+            0: 'ledger:rule-diff'
+            1: 2400
+      actual:
+        2026-06-30:
+          cari:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+          hesap120:
+            0: '2.400,00 TL'
+            1: '0,00 TL'
+            2: '2.400,00 TL'
+        2026-11-30:
+          cari:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+          hesap120:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+        2026-12-31:
+          cari:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+          hesap120:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+        ekstreAcilis:
+          0:
+            0: '15.06.2026'
+            1: 'Açılış (devir) · 1. taksit'
+            2: '600,00 TL'
+        acilisGunu:
+          0: '2026-06-15'
+        kartBakiye: 1800
+        bakiye: 1800
+        planKarti:
+          0:
+            0: '2026-11-20'
+            1: 'in'
+            2: 600
+        cariListesi:
+          0:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+        yaslandirma:
+          0:
+            0: '0,00 TL'
+            1: '0,00 TL'
+            2: '600,00 TL'
+            3: '600,00 TL'
+            4: '600,00 TL'
+            5: ''
+            6: ''
+            7: '1.800,00 TL'
+            8: '1.800,00 TL'
+        mutabakat:
+          0:
+            0: 'ledger:rule-diff'
+            1: 2400
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/g1/eski/test/kta2-g1-252.test.mjs:146:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:23440) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: sınıf (a) — Kayıt Tarihi kilidin içinde, yükleme (03.12) dışında: TUR 13 O1 AYNEN
+    ok 2 - sınıf (a) — Kayıt Tarihi kilidin içinde, yükleme (03.12) dışında: TUR 13 O1 AYNEN
+      ---
+      duration_ms: 557.8512
+      type: 'test'
+      ...
+    # Subtest: sınıf (b) — 2.5.1'de kilitlenmiş: S-SUR7-2 = A AYNEN (açılış Kayıt Tarihi'nde)
+    ok 3 - sınıf (b) — 2.5.1'de kilitlenmiş: S-SUR7-2 = A AYNEN (açılış Kayıt Tarihi'nde)
+      ---
+      duration_ms: 368.928444
+      type: 'test'
+      ...
+    # Subtest: kilitsiz dosya (v2.4.9'da aynı gün yüklenmiş, kilit yok): S-SUR7-2 = A AYNEN
+    ok 4 - kilitsiz dosya (v2.4.9'da aynı gün yüklenmiş, kilit yok): S-SUR7-2 = A AYNEN
+      ---
+      duration_ms: 222.018217
+      type: 'test'
+      ...
+# (node:23440) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 'ikisi de içeride' — Ana Defter (Hesap Planı Mizanı, yevmiye) tabanla AYNI: cari tarafı seçeneği Ana Defter'e girmez
+    ok 5 - 'ikisi de içeride' — Ana Defter (Hesap Planı Mizanı, yevmiye) tabanla AYNI: cari tarafı seçeneği Ana Defter'e girmez
+      ---
+      duration_ms: 471.657441
+      type: 'test'
+      ...
+# (node:23440) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23440) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23440) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 'ikisi de içeride' — kilit kaldırılıp 2.5.x kuralıyla yeniden konunca eski kurallı bölge kalmaz: kart yeni kuralla (S-SUR7-2 = A — sınıf (b) ile aynı)
+    ok 6 - 'ikisi de içeride' — kilit kaldırılıp 2.5.x kuralıyla yeniden konunca eski kurallı bölge kalmaz: kart yeni kuralla (S-SUR7-2 = A — sınıf (b) ile aynı)
+      ---
+      duration_ms: 805.794011
+      type: 'test'
+      ...
+# (node:23440) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23440) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23440) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: devirli dosya — 'ikisi de içeride': cari tarafı devirli = devirsiz
+    ok 7 - devirli dosya — 'ikisi de içeride': cari tarafı devirli = devirsiz
+      ---
+      duration_ms: 3078.794498
+      type: 'test'
+      ...
+# (node:23440) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: devirli dosya — (b): cari tarafı devirli = devirsiz
+    ok 8 - devirli dosya — (b): cari tarafı devirli = devirsiz
+      ---
+      duration_ms: 2373.529541
+      type: 'test'
+      ...
+# (node:23440) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: devirli dosya — kilitsiz: cari tarafı devirli = devirsiz
+    ok 9 - devirli dosya — kilitsiz: cari tarafı devirli = devirsiz
+      ---
+      duration_ms: 2456.84811
+      type: 'test'
+      ...
+    1..9
+not ok 1 - G1 — 2.4.9 kilidinin içindeki Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A; dört sınıf birlikte — ders 59)
+  ---
+  duration_ms: 10974.08193
+  type: 'suite'
+  location: '/root/destek-ortam/g1/eski/test/kta2-g1-252.test.mjs:141:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 9
+# suites 1
+# pass 8
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12109.325682
+
+[kanit] başarısız testler (1):
+  ✖ G1 — 2.4.9 kilidinin içindeki Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A; dört sınıf birlikte — ders 59) › 'ikisi de içeride' (G1) — Kayıt Tarihi 15.06 VE yükleme 20.11 2.4.9 kilidinin (30.11) içinde: kilitli dönemde Cari Mizanı = Hesap 120, satır 20.11'de (2.5.1'deki gibi) [test/kta2-g1-252.test.mjs:143:5] — {"2026-06-30":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["2.400,00 TL","0,00 TL","2.400,00 TL"]},"2026-11-30":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["2.400,00 TL","600,00 TL","1.800,00 TL"]},"2026-12-31":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["2.400,00 TL","600,00 TL","1.800,00 TL"]},"ekstreAcilis":[["15.06.2026","Açılış (devir) · 1. taksit","600,00 TL"]],"acilisGunu":["2026-06-15"],"kartBakiye":1800,"bakiye":1800,"planKarti":[["2026-11-20","in",600]],"cariListesi":[["2.400,00 TL","600,00 TL","1.800,00 TL"]],"yaslandirma":[["0,00 TL","0,00 TL","600,00 TL","600,00 TL","600,00 TL","","","1.800,00 TL","1.800,00 TL"]],"mutabakat":[["ledger:rule-diff",2400]]} · + actual - expected · ... Skipped lines
+
+[kanit] g1-taban-test2-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 8/9 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit a81f6f6 +2 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+taban UTC çıkış 1
+TAP version 13
+# (node:23525) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23525) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: G1 — 2.4.9 kilidinin içindeki Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A; dört sınıf birlikte — ders 59)
+    # Subtest: 'ikisi de içeride' (G1) — Kayıt Tarihi 15.06 VE yükleme 20.11 2.4.9 kilidinin (30.11) içinde: kilitli dönemde Cari Mizanı = Hesap 120, satır 20.11'de (2.5.1'deki gibi)
+    ok 1 - 'ikisi de içeride' (G1) — Kayıt Tarihi 15.06 VE yükleme 20.11 2.4.9 kilidinin (30.11) içinde: kilitli dönemde Cari Mizanı = Hesap 120, satır 20.11'de (2.5.1'deki gibi)
+      ---
+      duration_ms: 736.753981
+      type: 'test'
+      ...
+# (node:23525) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: sınıf (a) — Kayıt Tarihi kilidin içinde, yükleme (03.12) dışında: TUR 13 O1 AYNEN
+    ok 2 - sınıf (a) — Kayıt Tarihi kilidin içinde, yükleme (03.12) dışında: TUR 13 O1 AYNEN
+      ---
+      duration_ms: 490.406443
+      type: 'test'
+      ...
+    # Subtest: sınıf (b) — 2.5.1'de kilitlenmiş: S-SUR7-2 = A AYNEN (açılış Kayıt Tarihi'nde)
+    ok 3 - sınıf (b) — 2.5.1'de kilitlenmiş: S-SUR7-2 = A AYNEN (açılış Kayıt Tarihi'nde)
+      ---
+      duration_ms: 231.294097
+      type: 'test'
+      ...
+    # Subtest: kilitsiz dosya (v2.4.9'da aynı gün yüklenmiş, kilit yok): S-SUR7-2 = A AYNEN
+    ok 4 - kilitsiz dosya (v2.4.9'da aynı gün yüklenmiş, kilit yok): S-SUR7-2 = A AYNEN
+      ---
+      duration_ms: 273.444247
+      type: 'test'
+      ...
+# (node:23525) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 'ikisi de içeride' — Ana Defter (Hesap Planı Mizanı, yevmiye) tabanla AYNI: cari tarafı seçeneği Ana Defter'e girmez
+    ok 5 - 'ikisi de içeride' — Ana Defter (Hesap Planı Mizanı, yevmiye) tabanla AYNI: cari tarafı seçeneği Ana Defter'e girmez
+      ---
+      duration_ms: 441.148197
+      type: 'test'
+      ...
+# (node:23525) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23525) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 'ikisi de içeride' — kilit kaldırılıp 2.5.x kuralıyla yeniden konunca eski kurallı bölge kalmaz: kart yeni kuralla (S-SUR7-2 = A — sınıf (b) ile aynı)
+    ok 6 - 'ikisi de içeride' — kilit kaldırılıp 2.5.x kuralıyla yeniden konunca eski kurallı bölge kalmaz: kart yeni kuralla (S-SUR7-2 = A — sınıf (b) ile aynı)
+      ---
+      duration_ms: 833.342489
+      type: 'test'
+      ...
+# (node:23525) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23525) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: devirli dosya — 'ikisi de içeride': cari tarafı devirli = devirsiz
+    ok 7 - devirli dosya — 'ikisi de içeride': cari tarafı devirli = devirsiz
+      ---
+      duration_ms: 3576.338029
+      type: 'test'
+      ...
+    # Subtest: devirli dosya — (b): cari tarafı devirli = devirsiz
+    ok 8 - devirli dosya — (b): cari tarafı devirli = devirsiz
+      ---
+      duration_ms: 2502.688582
+      type: 'test'
+      ...
+# (node:23525) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: devirli dosya — kilitsiz: cari tarafı devirli = devirsiz
+    ok 9 - devirli dosya — kilitsiz: cari tarafı devirli = devirsiz
+      ---
+      duration_ms: 2515.757088
+      type: 'test'
+      ...
+    1..9
+ok 1 - G1 — 2.4.9 kilidinin içindeki Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A; dört sınıf birlikte — ders 59)
+  ---
+  duration_ms: 11602.540332
+  type: 'suite'
+  ...
+1..1
+# tests 9
+# suites 1
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13245.359734
+
+[kanit] g1-sen-test2-Europe-Istanbul: GEÇTİ · çıkış 0 · 9/9 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 49a13bd +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+sen Europe/Istanbul çıkış 0
+TAP version 13
+# (node:23616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: G1 — 2.4.9 kilidinin içindeki Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A; dört sınıf birlikte — ders 59)
+    # Subtest: 'ikisi de içeride' (G1) — Kayıt Tarihi 15.06 VE yükleme 20.11 2.4.9 kilidinin (30.11) içinde: kilitli dönemde Cari Mizanı = Hesap 120, satır 20.11'de (2.5.1'deki gibi)
+    not ok 1 - 'ikisi de içeride' (G1) — Kayıt Tarihi 15.06 VE yükleme 20.11 2.4.9 kilidinin (30.11) içinde: kilitli dönemde Cari Mizanı = Hesap 120, satır 20.11'de (2.5.1'deki gibi)
+      ---
+      duration_ms: 538.521403
+      type: 'test'
+      location: '/root/destek-ortam/g1/eski/test/kta2-g1-252.test.mjs:143:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"2026-06-30":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["2.400,00 TL","0,00 TL","2.400,00 TL"]},"2026-11-30":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["2.400,00 TL","600,00 TL","1.800,00 TL"]},"2026-12-31":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["2.400,00 TL","600,00 TL","1.800,00 TL"]},"ekstreAcilis":[["15.06.2026","Açılış (devir) · 1. taksit","600,00 TL"]],"acilisGunu":["2026-06-15"],"kartBakiye":1800,"bakiye":1800,"planKarti":[["2026-11-20","in",600]],"cariListesi":[["2.400,00 TL","600,00 TL","1.800,00 TL"]],"yaslandirma":[["0,00 TL","0,00 TL","600,00 TL","600,00 TL","600,00 TL","","","1.800,00 TL","1.800,00 TL"]],"mutabakat":[["ledger:rule-diff",2400]]}
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            '2026-06-30': {
+              cari: [
+                '2.400,00 TL',
+        +       '600,00 TL',
+        +       '1.800,00 TL'
+        -       '0,00 TL',
+        -       '2.400,00 TL'
+              ],
+              hesap120: [
+                '2.400,00 TL',
+                '0,00 TL',
+                '2.400,00 TL'
+        ...
+            acilisGunu: [
+        +     '2026-06-15'
+        -     '2026-11-20'
+            ],
+            bakiye: 1800,
+            cariListesi: [
+              [
+                '2.400,00 TL',
+        ...
+              [
+        +       '15.06.2026',
+        -       '20.11.2026',
+                'Açılış (devir) · 1. taksit',
+                '600,00 TL'
+              ]
+            ],
+            kartBakiye: 1800,
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        2026-06-30:
+          cari:
+            0: '2.400,00 TL'
+            1: '0,00 TL'
+            2: '2.400,00 TL'
+          hesap120:
+            0: '2.400,00 TL'
+            1: '0,00 TL'
+            2: '2.400,00 TL'
+        2026-11-30:
+          cari:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+          hesap120:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+        2026-12-31: <Circular>
+        ekstreAcilis:
+          0:
+            0: '20.11.2026'
+            1: 'Açılış (devir) · 1. taksit'
+            2: '600,00 TL'
+        acilisGunu:
+          0: '2026-11-20'
+        planKarti:
+          0:
+            0: '2026-11-20'
+            1: 'in'
+            2: 600
+        kartBakiye: 1800
+        bakiye: 1800
+        cariListesi:
+          0:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+        yaslandirma:
+          0:
+            0: '0,00 TL'
+            1: '0,00 TL'
+            2: '600,00 TL'
+            3: '600,00 TL'
+            4: '600,00 TL'
+            5: ''
+            6: ''
+            7: '1.800,00 TL'
+            8: '1.800,00 TL'
+        mutabakat:
+          0:
+            0: 'ledger:rule-diff'
+            1: 2400
+      actual:
+        2026-06-30:
+          cari:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+          hesap120:
+            0: '2.400,00 TL'
+            1: '0,00 TL'
+            2: '2.400,00 TL'
+        2026-11-30:
+          cari:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+          hesap120:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+        2026-12-31:
+          cari:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+          hesap120:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+        ekstreAcilis:
+          0:
+            0: '15.06.2026'
+            1: 'Açılış (devir) · 1. taksit'
+            2: '600,00 TL'
+        acilisGunu:
+          0: '2026-06-15'
+        kartBakiye: 1800
+        bakiye: 1800
+        planKarti:
+          0:
+            0: '2026-11-20'
+            1: 'in'
+            2: 600
+        cariListesi:
+          0:
+            0: '2.400,00 TL'
+            1: '600,00 TL'
+            2: '1.800,00 TL'
+        yaslandirma:
+          0:
+            0: '0,00 TL'
+            1: '0,00 TL'
+            2: '600,00 TL'
+            3: '600,00 TL'
+            4: '600,00 TL'
+            5: ''
+            6: ''
+            7: '1.800,00 TL'
+            8: '1.800,00 TL'
+        mutabakat:
+          0:
+            0: 'ledger:rule-diff'
+            1: 2400
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/g1/eski/test/kta2-g1-252.test.mjs:146:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:23616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: sınıf (a) — Kayıt Tarihi kilidin içinde, yükleme (03.12) dışında: TUR 13 O1 AYNEN
+    ok 2 - sınıf (a) — Kayıt Tarihi kilidin içinde, yükleme (03.12) dışında: TUR 13 O1 AYNEN
+      ---
+      duration_ms: 499.742712
+      type: 'test'
+      ...
+    # Subtest: sınıf (b) — 2.5.1'de kilitlenmiş: S-SUR7-2 = A AYNEN (açılış Kayıt Tarihi'nde)
+    ok 3 - sınıf (b) — 2.5.1'de kilitlenmiş: S-SUR7-2 = A AYNEN (açılış Kayıt Tarihi'nde)
+      ---
+      duration_ms: 275.056403
+      type: 'test'
+      ...
+    # Subtest: kilitsiz dosya (v2.4.9'da aynı gün yüklenmiş, kilit yok): S-SUR7-2 = A AYNEN
+    ok 4 - kilitsiz dosya (v2.4.9'da aynı gün yüklenmiş, kilit yok): S-SUR7-2 = A AYNEN
+      ---
+      duration_ms: 294.591468
+      type: 'test'
+      ...
+# (node:23616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 'ikisi de içeride' — Ana Defter (Hesap Planı Mizanı, yevmiye) tabanla AYNI: cari tarafı seçeneği Ana Defter'e girmez
+    ok 5 - 'ikisi de içeride' — Ana Defter (Hesap Planı Mizanı, yevmiye) tabanla AYNI: cari tarafı seçeneği Ana Defter'e girmez
+      ---
+      duration_ms: 495.570735
+      type: 'test'
+      ...
+# (node:23616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 'ikisi de içeride' — kilit kaldırılıp 2.5.x kuralıyla yeniden konunca eski kurallı bölge kalmaz: kart yeni kuralla (S-SUR7-2 = A — sınıf (b) ile aynı)
+    ok 6 - 'ikisi de içeride' — kilit kaldırılıp 2.5.x kuralıyla yeniden konunca eski kurallı bölge kalmaz: kart yeni kuralla (S-SUR7-2 = A — sınıf (b) ile aynı)
+      ---
+      duration_ms: 830.662557
+      type: 'test'
+      ...
+# (node:23616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: devirli dosya — 'ikisi de içeride': cari tarafı devirli = devirsiz
+    ok 7 - devirli dosya — 'ikisi de içeride': cari tarafı devirli = devirsiz
+      ---
+      duration_ms: 3183.037561
+      type: 'test'
+      ...
+# (node:23616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: devirli dosya — (b): cari tarafı devirli = devirsiz
+    ok 8 - devirli dosya — (b): cari tarafı devirli = devirsiz
+      ---
+      duration_ms: 2527.859061
+      type: 'test'
+      ...
+    # Subtest: devirli dosya — kilitsiz: cari tarafı devirli = devirsiz
+    ok 9 - devirli dosya — kilitsiz: cari tarafı devirli = devirsiz
+      ---
+      duration_ms: 2603.113911
+      type: 'test'
+      ...
+    1..9
+not ok 1 - G1 — 2.4.9 kilidinin içindeki Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A; dört sınıf birlikte — ders 59)
+  ---
+  duration_ms: 11249.639975
+  type: 'suite'
+  location: '/root/destek-ortam/g1/eski/test/kta2-g1-252.test.mjs:141:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 9
+# suites 1
+# pass 8
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12791.171554
+
+[kanit] başarısız testler (1):
+  ✖ G1 — 2.4.9 kilidinin içindeki Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A; dört sınıf birlikte — ders 59) › 'ikisi de içeride' (G1) — Kayıt Tarihi 15.06 VE yükleme 20.11 2.4.9 kilidinin (30.11) içinde: kilitli dönemde Cari Mizanı = Hesap 120, satır 20.11'de (2.5.1'deki gibi) [test/kta2-g1-252.test.mjs:143:5] — {"2026-06-30":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["2.400,00 TL","0,00 TL","2.400,00 TL"]},"2026-11-30":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["2.400,00 TL","600,00 TL","1.800,00 TL"]},"2026-12-31":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["2.400,00 TL","600,00 TL","1.800,00 TL"]},"ekstreAcilis":[["15.06.2026","Açılış (devir) · 1. taksit","600,00 TL"]],"acilisGunu":["2026-06-15"],"kartBakiye":1800,"bakiye":1800,"planKarti":[["2026-11-20","in",600]],"cariListesi":[["2.400,00 TL","600,00 TL","1.800,00 TL"]],"yaslandirma":[["0,00 TL","0,00 TL","600,00 TL","600,00 TL","600,00 TL","","","1.800,00 TL","1.800,00 TL"]],"mutabakat":[["ledger:rule-diff",2400]]} · + actual - expected · ... Skipped lines
+
+[kanit] g1-taban-test2-Europe-Istanbul: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 8/9 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit a81f6f6 +2 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+taban Europe/Istanbul çıkış 1

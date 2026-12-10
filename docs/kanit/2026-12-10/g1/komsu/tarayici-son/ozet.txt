@@ -1,0 +1,11 @@
+== lisans-servisi-izolasyonu 14:31:16 yük 4.56
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== platform-tasinabilirlik 14:31:16 yük 4.56
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== yazim-duzeni 14:31:17 yük 4.56
+   çıkış 0 # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== ci-kapi-listesi 14:31:17 yük 4.56
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kanit-araci 14:31:17 yük 4.56
+   çıkış 0 # tests 50 # pass 50 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== bitti 14:31:20

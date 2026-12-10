@@ -1,0 +1,28 @@
+TAP version 13
+# (node:20452) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20452) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# KTAIADE-A {"tz":"UTC","r":{"devirsiz":{"ozet":[["Açık Alacak","1.700,00 TL"],["Açık Borç","600,00 TL"]],"kalan":[["10.12.2026","1.100,00 TL"],["12.12.2026","600,00 TL"]],"alis":["600,00 TL"],"yas":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.100,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","1.100,00 TL"],["Toplam","1.100,00 TL"],["Faturasız Alacak (dilimlere dahil)","0,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]],"bakiye":[500,600],"h120":1100,"mutabakat":true,"ad":"devirsiz"},"devirli":{"ozet":[["Açık Alacak","1.700,00 TL"],["Açık Borç","600,00 TL"]],"kalan":[["10.12.2026","1.100,00 TL"],["12.12.2026","600,00 TL"]],"alis":["600,00 TL"],"yas":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.100,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","1.100,00 TL"],["Toplam","1.100,00 TL"],["Faturasız Alacak (dilimlere dahil)","0,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]],"bakiye":[500,600],"h120":1100,"mutabakat":true,"ad":"devirli"}}}
+# Subtest: KTA-IADE (a) — S-KTAH-1 = A: devirli Açık Faturalar'da devir satış kalemi karşı yönlü açık alışla düşmez (devirli = devirsiz)
+    # Subtest: Açık Faturalar: Açık Alacak 1.100 / Açık Borç 600, satış Kalan 1.100, ikinci cari 600 — devirli = devirsiz; bakiye, Yaşlandırma özeti, 120, Mutabakat aynı
+    ok 1 - Açık Faturalar: Açık Alacak 1.100 / Açık Borç 600, satış Kalan 1.100, ikinci cari 600 — devirli = devirsiz; bakiye, Yaşlandırma özeti, 120, Mutabakat aynı
+      ---
+      duration_ms: 85.208298
+      type: 'test'
+      ...
+    1..1
+ok 1 - KTA-IADE (a) — S-KTAH-1 = A: devirli Açık Faturalar'da devir satış kalemi karşı yönlü açık alışla düşmez (devirli = devirsiz)
+  ---
+  duration_ms: 3580.136207
+  type: 'suite'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4046.875711

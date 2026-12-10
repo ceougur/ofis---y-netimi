@@ -1,0 +1,103 @@
+{
+ "load": "1.15 1.86 3.56",
+ "olcum": {
+  "cariListesi": {
+   "status": 200,
+   "ms": [
+    1237,
+    473,
+    412
+   ],
+   "medyan": 473,
+   "donguEnCok": 1232,
+   "ozet": "34f888a6208b3833",
+   "satir": 300,
+   "url": "/api/workspace/accounts"
+  },
+  "cariKarti": {
+   "status": 200,
+   "ms": [
+    104,
+    88,
+    88
+   ],
+   "medyan": 88,
+   "donguEnCok": 100,
+   "ozet": "824dcc8a4e93a23e",
+   "satir": null,
+   "url": "/api/workspace/accounts/account-7377c48f-b750-41f3-a39e-61a732935357"
+  },
+  "cariEkstre": {
+   "status": 200,
+   "ms": [
+    90,
+    92,
+    86
+   ],
+   "medyan": 90,
+   "donguEnCok": 85,
+   "ozet": "8ea013ffa995d337",
+   "satir": 111,
+   "url": "/api/workspace/report-center/cari-ekstre?from=2026-01-01&to=2026-12-31&account=account-7377c48f-b750-41f3-a39e-61a732935357"
+  },
+  "cariMizani": {
+   "status": 200,
+   "ms": [
+    993,
+    988,
+    1007
+   ],
+   "medyan": 993,
+   "donguEnCok": 1004,
+   "ozet": "7c33b5b4b0bf3286",
+   "satir": 200,
+   "url": "/api/workspace/report-center/mizan?from=2026-01-01&to=2026-12-31"
+  },
+  "planKarti": {
+   "status": 200,
+   "ms": [
+    3,
+    1,
+    1
+   ],
+   "medyan": 1,
+   "donguEnCok": 0,
+   "ozet": "278bc42648f878a9",
+   "satir": null,
+   "url": "/api/workspace/plans/plan-c5e883ca-b439-44c4-8203-dcdc1ee40085"
+  },
+  "alacakYaslandirma": {
+   "status": 200,
+   "ms": [
+    1299,
+    1479,
+    1223
+   ],
+   "medyan": 1299,
+   "donguEnCok": 0,
+   "ozet": "20320c71be81f300",
+   "satir": 200,
+   "url": "/api/workspace/report-center/alacak-yaslandirma"
+  },
+  "mutabakatTam": {
+   "status": 200,
+   "ms": [
+    5062,
+    5447,
+    5583
+   ],
+   "medyan": 5447,
+   "donguEnCok": 5583,
+   "ozet": "b301a0f7c382b913",
+   "satir": null,
+   "url": "/api/workspace/ledger/integrity?full=1"
+  }
+ },
+ "veri": {
+  "cari": "account-7377c48f-b750-41f3-a39e-61a732935357",
+  "kart": "plan-c5e883ca-b439-44c4-8203-dcdc1ee40085",
+  "yuklenenKart": 0,
+  "eskiKuralBolge": 0
+ },
+ "loadSon": "1.38 1.84 3.50"
+}

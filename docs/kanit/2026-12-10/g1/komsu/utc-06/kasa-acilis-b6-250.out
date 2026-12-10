@@ -1,0 +1,25 @@
+TAP version 13
+# (node:22960) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Birleşik tur 6 DÜŞÜK-1 — işlem içinde store dışından eklenip düzeltilen açılış öncesi YENİ satır: RED (önceden KABUL); eski satırın düzeltmesi KABUL
+    # Subtest: store dışı ekleme + store düzeltmesi (açılış öncesi) → 409 cash-before-opening, satır yazılmadı; aynı işlemde eski satırın tutar düzeltmesi + store dışı ilgisiz (açılış sonrası) ekleme → KABUL, iz: yalnız yeni satır doğmuş
+    ok 1 - store dışı ekleme + store düzeltmesi (açılış öncesi) → 409 cash-before-opening, satır yazılmadı; aynı işlemde eski satırın tutar düzeltmesi + store dışı ilgisiz (açılış sonrası) ekleme → KABUL, iz: yalnız yeni satır doğmuş
+      ---
+      duration_ms: 10.162253
+      type: 'test'
+      ...
+    1..1
+ok 1 - Birleşik tur 6 DÜŞÜK-1 — işlem içinde store dışından eklenip düzeltilen açılış öncesi YENİ satır: RED (önceden KABUL); eski satırın düzeltmesi KABUL
+  ---
+  duration_ms: 612.940022
+  type: 'suite'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1009.757906

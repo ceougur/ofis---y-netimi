@@ -1,0 +1,11 @@
+koşu | cariListesi | cariKarti | cariEkstre | cariMizani | planKarti | alacakYaslandirma | mutabakatTam
+hiz-s1.log eski yük 2.20 GEÇERSİZ | 472 (1292) | 102 (112) | 100 (100) | 1037 (1027) | 2 (0) | 1499 (0) | 5395 (0)
+hiz-s1.log yeni yük 1.73 G | 518 (1274) | 119 (129) | 128 (0) | 1242 (1242) | 2 (0) | 1434 (0) | 4897 (5847)
+hiz-s1.log yeni yük 1.37 G | 485 (1224) | 117 (129) | 114 (0) | 981 (1059) | 2 (0) | 1465 (0) | 5200 (5008)
+hiz-s1.log eski yük 1.17 G | 473 (1232) | 88 (100) | 90 (85) | 993 (1004) | 1 (0) | 1299 (0) | 5447 (5583)
+hiz-s2.log yeni yük 2.31 GEÇERSİZ | 502 (1291) | 104 (115) | 100 (0) | 1081 (1080) | 2 (0) | 1378 (0) | 4842 (0)
+hiz-s2.log eski yük 1.78 G | 508 (1272) | 118 (128) | 117 (115) | 1183 (0) | 2 (0) | 1580 (0) | 5682 (0)
+hiz-s2.log eski yük 1.89 G | 517 (1185) | 120 (131) | 118 (0) | 1158 (1164) | 2 (0) | 1624 (1463) | 5370 (0)
+hiz-s2.log yeni yük 1.42 G | 498 (1227) | 120 (130) | 117 (0) | 1148 (0) | 2 (0) | 1413 (0) | 5145 (0)
+eski geçerli 3 koşu medyanı | 508 (döngü en çok 1272) | 118 (döngü en çok 131) | 117 (döngü en çok 115) | 1158 (döngü en çok 1164) | 2 (döngü en çok 0) | 1580 (döngü en çok 1463) | 5447 (döngü en çok 5583)
+yeni geçerli 3 koşu medyanı | 498 (döngü en çok 1274) | 119 (döngü en çok 130) | 117 (döngü en çok 0) | 1148 (döngü en çok 1242) | 2 (döngü en çok 0) | 1434 (döngü en çok 0) | 5145 (döngü en çok 5847)
