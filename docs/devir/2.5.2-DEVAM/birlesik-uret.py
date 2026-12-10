@@ -83,6 +83,7 @@ D['S7D_EKRAN2'] = tek('- 10.12.2026 17:24 UTC — BM-S7D-EKRAN2 (', IS)
 D['EIV_YU'] = tek('- 10.12.2026 17:24 UTC — BM-EIV-YU (', IS)
 D['SORU28'] = tek('- KULLANICI KARARI 10.12.2026 ~18:12 UTC — BM-SORU-28 (', IS)   # S-BITIS-1 = A — bitiş çizgisi
 D['SUZGEC'] = tek('- BAŞ MİMAR KARARI 10.12.2026 18:24 UTC — BM-BITIS-SUZGEC (', IS)   # (2) süzgeci; KALEM-KALAN / ileti / '(kalan)' 2.5.3'e
+D['SUR8_R'] = tek('- 10.12.2026 18:33 UTC — BM-SUR8-R (', IS)   # sur8 raporu + yeniden üretim + sınıflama
 C = {k: tek(f'- {k} (SORULACAK', IS) for k in (
     'S-D4A11-3', 'S-D4A11-2', 'S-DKD2-2', 'S-DKD2-3', 'S-KTAH-1', 'S-KTAX-1', 'S-KC37-1', 'S-KTB-1', 'S-KTA2-1', 'S-K4B3-2',
     'S-K4B2-3', 'S-KLDK-2', 'S-KS35-2', 'S-SUR7-1', 'S-SUR7-2', 'S-DKA611-1', 'KS38-1', 'KS38-2', 'KS38-3', 'S7B1-B', 'S-BITIS-1')}
@@ -196,6 +197,7 @@ OKUMA KURALI (ana oturum): aşağıdaki satırlar AYNEN tarihçedir — ÇELİŞ
 
 ## BAŞ MİMAR KARARLARI VE ANA OTURUM KAYITLARI (iş listesi D, AYNEN)
 {D['SUZGEC']}
+{D['SUR8_R']}
 {D['S7B1B_YU']}
 {D['KTB_R']}
 {D['KTA2_R']}
@@ -273,6 +275,7 @@ OKUMA KURALI (ana oturum): aşağıdaki satırlar AYNEN tarihçedir — ÇELİŞ
 
 ## BAŞ MİMAR KARARLARI VE ANA OTURUM KAYITLARI (iş listesi D, AYNEN)
 {D['SUZGEC']}
+{D['SUR8_R']}
 {D['KTA2_R']}
 {D['EIV_YU']}
 {D['KTAIADE_R']}
