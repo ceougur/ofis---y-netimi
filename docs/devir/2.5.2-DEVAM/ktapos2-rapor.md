@@ -4,7 +4,6 @@ Yazan: KTA-POS2 kod ajanı (taban `t252-ktapos2-taban` a2564b477; yedek dalı `c
 tasarım notu `docs/devir/2.5.2-DEVAM/ktapos2-tasarim.md` (adım 0'da, koddan ÖNCE). Bu rapor adım adım yazılır ve her bölüm hemen commit edilir.
 Bu rapordaki sayılar AJANIN BİLDİRDİĞİDİR — ana oturum yeniden koşmadan kanıt değildir (ders 16).
 
-SÜREN KOŞU: komşu parça 2b UTC (/root/destek-ortam/ktapos2/komsu/ktapos2-komsu-UTC-p2b.log); sonra 2c, 2d, 00, 01. Kesilirse yalnız yarım parça yeniden koşulur.
 
 ## 1. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞ (önce → sonra)
 
@@ -246,6 +245,11 @@ dört parça (`parca-0N.txt`; 94 / 94 / 91 / 89), `--test-concurrency=2`, TZ UTC
 | 2d | 21 dosya (`parca-02-03.txt`) | 87 / 87 geçti, 0 iptal, 0 atlanan (1 dk 9 sn) | — |
 | 0 | banka-210 (göç, onarım, post-statik, mutabakat aracı, geri yükleme), ci-kapi-listesi … 94 dosya | 891 sınama: 887 geçti, 4 başarısız, 0 iptal, 0 atlanan (5 dk 51 sn) | (a) `banka-210-goc` "pos_sales kolonları plandakiyle aynı değil" (+ `devir_base`) ve (b) `banka-210-post-statik` "bank.post dışında, izinli listede olmayan para tablosu yazımı: apply.mjs keepPosTrace UPDATE $" — İKİSİ BU TURUN: tabanda geçiyor (25 / 25, 6 / 6; `tek-*-taban-UTC.out`), yeni kodda kırmızı (`tek-*-yeni-eski-iyne-UTC.out`). BEKLENTİ BİLEREK DEĞİŞTİ: (a) göç 67'nin ekleyici sütunu `V67_COLUMNS` olarak beklentiye girdi; (b) `test/bank-post-izinli.json` keepPosTrace girdisine dinamik tablo `$` (yalnız payments / stock_moves; aynı koşulla iz işareti, tutar değişmez) + gerekçe. Düzeltmeden sonra 31 / 31 (`ktapos2-komsu-duzeltme-UTC`). (c) `banka-210-onarim` iki alt sınaması "Donmuş Defter (30.11.2026 ve Öncesi) … Kaynağı Değişti" — TABANDA AYNI (0 / 2) → önceden var; test gerçek saati okuyor (`new Date()`; ders 13 — tarihe bağlı olabilir), kök neden okunmadı → ana oturuma |
 | 1 | 94 dosya (`parca-01.txt`) | 578 / 578 geçti, 0 iptal, 0 atlanan (3 dk 49 sn) | — |
+| PARA ÇEKİRDEĞİ, Europe/Istanbul (ders 60) | 25 dosya (`ist-liste.txt`: bütün mutabakat + güvenilirlik testleri, devir-ktapos2(-goc), devir-ktapos, devir-kta-x-pos, banka-210-goc / post-statik, d4c3-v251, d4a1 / d4a2 / d4a6 göç, donmuş defter, kural farkı kapı dışı, sema-kapisi-bs7) | 283 / 283 geçti, 0 iptal, 0 atlanan (3 dk 57 sn) | — |
+| KAYNAK TARAYICILAR, son ağaç (ders 58; test ve kanıt düzeltmelerinden SONRA) | ci-kapi-listesi, kanit-araci, lisans-servisi-izolasyonu, platform-tasinabilirlik, yazim-duzeni | 73 / 73 geçti | — |
+| E2E (ders 9 / 28; `PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194`, TZ UTC) | `test/e2e/senaryo-ktapos-devir-252.mjs`, `test/e2e/senaryo-kta-x-pos-devir-252.mjs` (Devir Raporu bekleyen POS bölümü — bu turda değişen ekran) | 18 / 18 ve 23 / 23 denetim geçti; ekran görüntüsü `e2e-ktapos-02-on-izleme-bekleyen-pos.png` (bölüm cari POS'uyla; kayıt / stok POS'lu bölüm satırı e2e'de YOK — ekran yürüyüşü §15) | — |
+
+Toplam (UTC): 1.184 + 161 + 365 + 268 + 87 + 891 + 578 = 3.534 sınama; bu turun neden olduğu 3 kırmızı (iki şema iğnesi / sütun listesi, bir izinli liste) BEKLENTİ BİLEREK DEĞİŞTİ ile kapandı, hepsi tabanda yeşil / yeni kodda kırmızı / düzeltmeden sonra yeşil; önceden var olan 4 kırmızı (s127 ×2, banka-210-onarim ×2) tabanda da aynı — ana oturuma.
 
 ## 13. CI LİSTESİ
 
@@ -324,7 +328,7 @@ tahsilatı) ve `stok` (stok satışı) POS tahsilatlarını programa yazamıyor 
 - DOĞRULANMADI: Banka Fişi (erken valör) bulunan bekleyen POS satırı — durdurma iletisi kabul testinde var, valörü K'den önce bankaya geçmiş kısmi satırın ayrımı yalnız okumayla.
 - DENENMEYEN: devirli 100 bin dosyada hız (§8b); göç 63 → 67'nin düşük yükte süresi (§8a).
 - DENENMEYEN: muhasebe sürücüsünün TAM koşusu Europe/Istanbul'da (UTC'de taban = yeni; hedefli POS senaryoları iki TZ'de koşuldu); kayıt / stok POS tahsilatı sürücüde ölçülemiyor (§21).
-- DENENMEYEN: arayüz senaryosu (`test/e2e/**`) — bu tur ekrana yalnız Devir Raporu'nun bekleyen POS bölümünü ekledi; e2e'si birleşik sınamada (§20). Ekran yürüyüşü ana oturumda (§15).
+- DENENMEYEN: kayıt / stok POS'lu Devir Raporu satırının EKRANDA görünümü (iki POS e2e'si cari POS'uyla koşuldu, §12a; yeni e2e yazılmadı) — ekran yürüyüşü ana oturumda (§15).
 - DENENMEYEN: devirli dosyada kısmi taşınmış satışın İPTALİ (§19).
 - DENENMEYEN: Windows (CI'de; ajan çalışma dalına göndermez).
 - Ders 13: kabul testi sabit sahte saatle (2027-01-05), ayın 1'i / yıl sonu K = 31.12.2026 sınırında; hafta sonu ayrıca denenmedi.
@@ -332,3 +336,17 @@ tahsilatı) ve `stok` (stok satışı) POS tahsilatlarını programa yazamıyor 
 ## 23. SONRAKİ SÜRÜME (20.11 kuralı)
 
 - `iletiler.mjs` kullanılmayan POS_KISMI_NEDEN cümleleri (temizlik), `profile.mjs`'in her çağrıda sütun denetimi (önemsiz maliyet), sürücünün kayıt / stok POS tahsilatı eşlemesi (§21).
+
+## 24. COMMIT'LER, DAL UCU, YENİDEN KOŞMA
+
+Taban `t252-ktapos2-taban` (a2564b477). Kod / test commit'leri: b862d471c göç 67 · 002fff233 kayıt / stok bekleyen POS'u yeni yıla + okuyucular · f1b7d840e göç öncesi yedek adı
+iğnesi · c55a029af S-KTAPOS-1 = B · 186626d7c (2b) · 752a29824 kabul testi + fikstür · d3b1a69cd göç testi · 5a1852075 Devir Raporu bölümü · 0b3892389 kilit · 0d447abd3 Yenile /
+Stok Değerleme · ea618006c Yenile'de silme durdurur · 6af68ef.. d4c3-v251 şema iğnesi · ec74a1558 banka-210-goc sütunu + bank-post-izinli keepPosTrace. Geri kalanlar 'Kanıt:' ve rapor
+commit'leri. Yedek dalı `claude/ajan-252-ktapos2` (son ucu teslim iletisinde).
+
+Yeniden koşma (ana oturum; kendi kopyasında):
+- Kabul: `TZ=UTC node --test test/devir-ktapos2.test.mjs test/devir-ktapos2-goc.test.mjs` (+ `TZ=Europe/Istanbul`); taban kırmızısı: aynı test dosyaları `t252-ktapos2-taban` kopyasında.
+- Mutasyon: `python3 -I docs/kanit/2026-12-10/ktapos2-mutasyon/mutasyon.py.txt` düzeni (betik kanıtta; kopya klasörü ve TZ girdi).
+- Komşu: `parca-0N.txt` / `parca-02-0N.txt` / `ist-liste.txt` (kanıt klasörü) → `node --test --test-concurrency=2 $(cat <liste>)`.
+- Sürücü: `node test/bagimsiz/muhasebe-surucu/kos.mjs --tz UTC --cikti <klasör>` taban ve yeni (kc38 kâhin bakımıyla birlikte); karşılaştırma `surucu-kars.py.txt`.
+- Hız / devirsiz bayt bayt: `hiz.sh.txt` + `olc-ktapos2.mjs.txt` (düşük yükte).
