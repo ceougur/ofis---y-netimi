@@ -33,3 +33,32 @@ Kanıt: docs/kanit/2026-12-10/ktb-taban0-*.
 - 002 sıfırlaması 001'in dosyasında yalnız işlem geçmişine 'company.reset' (entity 002) satırı ekler — tasarım (lib/ledger-vouchers.mjs notu: 001 ortak katman). Dosya özeti bu yüzden
   bayt bayt aynı OLAMAZ; test bütün tabloları satır satır karşılaştırır (tek fark o iz).
 - Sıfırlamadan sonra Devri Geri Al: ön bilgi durmaz, sıfırlamanın sildiği devir sonrası kayıtları 'silinen' sayar (movements 5, all 8), Geri Al devir öncesi hâli kurar (Mutabakat yeşil).
+
+## (b) Mutabakat — kilit günündeki cari bakiyeleri — ölçüm 621588c66, kod + test 45beeecd2
+YANLIŞ ALARM TABLOSU (betik test/fixtures/ktb-kilit-cari-olcum.mjs; denetimle AYNI hesap; ham çıktı docs/kanit/2026-12-10/ktb-b-yanlis-alarm/*.jsonl):
+| veri | TZ | kilit günü | cari | farklı cari | süre (ms) |
+|---|---|---|---|---|---|
+| v2.5.1 gerçek verisi (d4a6-v251) kilitsiz — kilit yok, denetim koşmaz | UTC / İst | — | 7 | — | — |
+| aynı, 'kilit bu gün olsaydı' | UTC / İst | 30.06 · 30.09 · 30.11 · 31.12.2026 | 7 | 0 | 3–4 |
+| v2.5.1 gerçek verisi, 30.11.2026'ya kilitli (programın ucu) | UTC / İst | 30.11.2026 | 7 | 0 | 4–8 |
+| v2.5.1 gerçek verisi, programın KENDİ devrinden sonra (devirli) | UTC / İst | 31.12.2026 (+ varsayım 03.01.2027) | 7 | 0 | 3 |
+| O1 sınıf (a) (v2.4.9'da kilitli → v2.5.1) | UTC / İst | 30.11.2026 | 1 | 0 | 2–5 |
+| O1 sınıf (b) (v2.5.1'de kilitli) | UTC / İst | 30.11.2026 | 1 | 0 | 2 |
+| 100 bin veri (temiz-100k, şirket 001), kilit konarak | UTC / İst | 31.12.2025 | 1.484 | 0 | 3.988 / 3.667 |
+| aynı, varsayım | UTC / İst | 31.12.2023 · 31.12.2024 · 30.06.2026 · 08.10.2026 | 1.484 | 0 | 3.037–3.966 |
+| bekleyen POS'lu devirli (senaryo) | UTC / İst | — | — | ÖLÇÜLEMEDİ: bu tabanda ön denetim 'pos-bekleyen: Bankaya Geçmemiş POS Tahsilatı Var' ile durur (beklenen — KTA-X yok) | — |
+Betik süresi 100 binde canlı türetmeyi (ledger.build) de içerir; denetimin kendisi Mutabakat'ın hazır türetmesini kullanır (hız tablosunda ayrıca).
+Yanlış kırmızı 0 → kodlandı. Tasarım: YALNIZ tam taramada (açılış, Mutabakat Testi, arka plan taraması) ve kilit varken; YALNIZ ayrışınca görünür (ok: false, sapma). Ad
+"Kilit Günündeki Cari Bakiyeleri (Ana Defter = Cari Ekstresi)"; ipucu "Kilitli dönemde carinin defteri ile cari ekstresi ayrıştı: N carinin GG.AA.YYYY günündeki bakiyesi Ana Defter'de
+ve Cari Ekstresi'nde farklı. …". Mutabakat ekranı adı / ipucunu sunucudan alır — istemciye dokunulmadı.
+Test test/devir-ktb-kilit-cari.test.mjs (3): sağlıklı sınıf (a) / (b) → satır yok, başarısız denetimler aynı; O1 sınıf (a)'nın gerilemesi (carinin satır okuyucusu süreç içinde sarılıp
+600'ü 15.06'ya taşır) → satır kırmızı, fark 600, 'party:accounts' yeşil. Tabanda: 2/3, kırmızının nedeni 'satır yok: ["ledger:rule-diff"]' (okundu).
+
+### BİRLEŞİK SINAMADA KOŞULACAK (KTA-X + KTB)
+`TZ=UTC node test/fixtures/ktb-kilit-cari-olcum.mjs --pos-bekleyen --ad pos-bekleyen` ve `TZ=Europe/Istanbul …` — beklenen: '"tur":"kilit","kilit":"2026-12-31" … "farkli":0'
+(bu tabanda 'ön denetim durdurdu' çıkar). Ek: `--veri test/fixtures/d4a6-v251/<dosya> --devir`; 100 bin: `--veri /root/destek-ortam/temiz-100k/data --parola Kapi-Olcum-2026!
+--kilit-koy 2025-12-31` (TMPDIR not defterinde — kopya ~300 MB). Beklenen yanlış kırmızı 0.
+
+### BAŞ MİMAR'A BİLGİ — kırmızıyken yazım yolu
+Satır kırmızıyken açılış tabanına girer; ailesi lib/integrity-scope.mjs familyOf'ta tanımsız → "all" → her yazım tam kapıya düşer (engellemez — tam kapı bu denetimi koşmaz; yalnız yavaşlar).
+Aynı durum öbür tam tarama denetimlerinde de var (opening:review, ledger:snapshot). 'party' ailesine almak integrity-scope.mjs ister (DOSYA SINIRI dışı) → SONRAKİ DEVİR TURUNA.
