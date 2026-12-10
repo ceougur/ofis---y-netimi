@@ -33,3 +33,5 @@ t252-g1-taban a81f6f6e9
 t252-s7-b 62d6f6da1
 # t252-s7-c = t252-s7-b + merge --no-ff KC-38 3b695420d (yerel, 10.12; D BM-KC38-R (4))
 t252-s7-c 3ce43bafa
+# t252-s7-d = t252-s7-c + üç yerel yama (ana yedek dalı yedek-ana/d2/s7d/yamalar: CI / yayın / paket listesine beş yeni e2e b59399ef5, cari kâhin koşucusunun iade adımı 83887143b, yapım aşaması listesi 620 → 622 2877b669a) + merge --no-ff çalışma dalı 476cae1d2 (yerel, 10.12 ~15:55; kopmada yoksa t252-s7-c üstüne git am + aynı birleşimle yeniden kurulur — D BM-S7C-KAHIN)
+t252-s7-d c319431b4
