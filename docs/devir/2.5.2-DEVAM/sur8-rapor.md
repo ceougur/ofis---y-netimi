@@ -2,6 +2,8 @@
 
 TABAN KOŞUSU (UTC) BİTTİ — sur8-taban-UTC: taban sürücü (değişmemiş, ağaç t252-s7-d = c319431b4, kirli 0; '+1 izlenmeyen' = önceki ajanın ağacındaki `node_modules` bağı) × 226 senaryo, komut `node test/bagimsiz/muhasebe-surucu/kos.mjs --tz UTC --cikti /root/destek-ortam/sur8/cikti/taban-UTC --veri …/tmp/veri-taban-UTC --paralel 2` (kanit.mjs kos), 16:42–16:48 UTC (368 sn); `# tests 12273 · pass 11678 · fail 348 · cancelled 0 · skipped 247`, çıkış 1. Sınıflar AYNI 11.167 · U 511 · P 9 · K 47 · R 1 · SINIFLANMADI 248 · ÖLÇÜLEMEDİ 236 · SUSMA 11 · red farkı 13 · uygulanamayan 8 · sınıfsız adım 21 · koşu hatası 1 (s165) — ana oturumun s7-c koşusunun (iki program saat dilimi toplamı) TAM YARISI (22.334 / 1.022 / 18 / 94 / 2 / 496 / 472 / 22 / 26 / 16 / 42 / 2) → TAM ve tutarlı; yeniden koşulmadı (sürdürme eki 3). 10.12 17:1x UTC'de sürdüren ajan doğruladı.
 
+SÜREN KOŞU: sur8-taban-Istanbul — taban sürücü × 226 senaryo, TZ=Europe/Istanbul, ağaç /root/destek-ortam/sur8/taban-kod/agac (git worktree --detach t252-s7-d), başladı 10.12.2026 ~17:20 UTC; çıktı /root/destek-ortam/sur8/cikti/taban-Istanbul, konsol /root/destek-ortam/sur8/taban-Istanbul.konsol.txt.
+
 ## Hazırlık
 - Ağaç `git reset --hard t252-s7-d` → `c319431b4 sınama (yerel): 7. adım s7-d — çalışma dalı (ZIP + O2 testleri, belgeler) birleşti` (doğrulandı 16:3x UTC).
 - Ortam (16:41 UTC): 4 çekirdek, yük 0,57, bellek kullanılabilir 14 GB, disk boş 22 GB.
