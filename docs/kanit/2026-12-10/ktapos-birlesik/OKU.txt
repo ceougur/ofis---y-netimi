@@ -1,0 +1,7 @@
+KTA-POS kuru birleşim sınaması (10.12.2026 05:41–05:44 UTC; yük 7–9 / 4 çekirdek — başka ajanların koşuları).
+Zincir (yerel commit-tree, GÖNDERİLMEZ): KTA-POS e74310c35 + çalışma dalı b9e430aec -> 86bb856a9; + ajan-252-ktb 171c5ccf7 -> 66b4d2362;
++ ajan-252-kta2 0e5606646 -> 3dbef73e1; + ajan-252-ktaiade a4a338931 -> ağaç f7ed8ac92. Dördü de metin düzeyinde ÇAKIŞMASIZ.
+Ağaç arşivle /root/destek-ortam/ktapos-birlesik klasörüne çıkarıldı; kanıt aracı "commit undefined" yazar (arşivde depo yok).
+Dosya örtüşmesi: kta2 iletiler.mjs ('Devir Denetimi Tutmadı' fark satırı — POS iletisine dokunmuyor), ktaiade plan.mjs (iade kalemi açıklaması — POS'a dokunmuyor).
+Liste (liste.txt, 26 dosya): KTA-POS + KTA-X + hız ön izleme + K6 statik + kta2 (KC37 POS iadesi dahil) + ktaiade + ktb + devir ileti / takas / durma.
+Sonuç: iki TZ 202/202 geçti.
