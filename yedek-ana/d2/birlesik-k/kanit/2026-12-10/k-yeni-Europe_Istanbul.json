@@ -1,0 +1,32 @@
+{
+  "ad": "k-yeni-Europe_Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/banka-210-onarim.test.mjs test/kilit4b1-tablo-252.test.mjs test/kilit4b2-iade-mahsup-252.test.mjs test/kilit4b3-devir-mahsup-252.test.mjs test/kilit4b3-iade-kart-252.test.mjs test/kilit4b4-iade-kart-252.test.mjs test/kta2-d81-iade-bag-252.test.mjs test/kta2-devir-denetimi-ileti-252.test.mjs test/kta2-devirli-cari-silme-252.test.mjs test/kta2-g1-252.test.mjs test/kta2-kc37-pos-iade-252.test.mjs test/kta2-kdv-mahsup-sonrasi-252.test.mjs test/kta2-yenile-denetim-252.test.mjs test/s127-tek-kez-250.test.mjs test/t3hiz-esdegerlik-250.test.mjs",
+  "commit": "07f78882f35b4a21468adc138dd60c8ab9ee6d15",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T21:10:16.776Z",
+  "sure_sn": 202.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 208,
+    "gecen": 208,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/birlesik-k/kanit/2026-12-10/k-yeni-Europe_Istanbul.log",
+  "klasor": "/root/destek-ortam/ana-yk/k-uc",
+  "ham_cikti_sha256": "fccd2e38487fbc0fabd41bd3cc7ce1a8bfd5990dad07cac46cd3ca1dbee1157f",
+  "ham_cikti_bayt": 97726
+}
