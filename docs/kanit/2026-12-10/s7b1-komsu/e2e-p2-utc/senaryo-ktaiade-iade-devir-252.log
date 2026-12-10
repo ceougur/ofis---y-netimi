@@ -1,0 +1,21 @@
+  ✓ ön izleme bitti (done)
+  ✓ kuru koşu bitti (done)
+  ✓ program bir kez yeniden başladı (1)
+  ✓ devirden sonra geçen yılın faturası yeni yılda yok (arşivde)
+  ✓ ön koşul: cari bakiyesi 1.200 + 120 = 1.320 (1320)
+  ✓ grup başlığı '2026 (Devredilmiş Yıl)' (2026 (Devredilmiş Yıl)Geçen yılın faturaları arşivdedir: salt okunur; iade yeni yılda kaydedilir.)
+  ✓ geçen yılın faturası: FIS2026000000001 · Ekran İade Carisi · 10.12.2026 ₺1.800,00 · 1 kalem iade edilebilir: Ekran Ürünü (2 Adet)
+  ✓ görünüm (ders 57): canlı {"family":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","weight":"650","height":55,"border":"1px"} ↔ devredilmiş {"family":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","weight":"650","height":55,"border":"1px"}
+  ✓ Tab ile geçen yılın faturasına gelindi (arsiv:2026:invoice-39e548bc-04a9-4cd5-b636-7c2d25e1548a)
+  ✓ kalem miktarı iade edilebilir 2 (2)
+  ✓ seçilen fatura salt okunur, bağlantısız (İade Edilen FaturaFIS2026000000001Ekran İade Carisi · 10.12.2026 · ₺1.800,00 · 2026 (Devredilmiş Yıl) — salt okunurBaşka Fatura Seç)
+  ✓ onay penceresi: × ONAY İadeyi Kaydet Ekran İade Carisi için satıştan iade faturası kaydedilecek: ₺600,00. Stok, cari, Kasa, çek/senet ve taksit kayıtları birlikte yazılır. Yanl
+  ✓ VERİ TABANI: iade 600, asıl faturanın devir kalemine bağlı ({"id":"invoice-22fceff1-e288-4778-b8fc-7fa3a38e1991","o":"devir-2026-kalem-inv:invoice-39e548bc-04a9-4cd5-b636-7c2d25e1548a","t":600})
+  ✓ VERİ TABANI: arşiv başvurusu ({"year":"2026","no":"FIS2026000000001","d":"2026-12-10","a":"invoice-39e548bc-04a9-4cd5-b636-7c2d25e1548a"})
+  ✓ cari bakiyesi 1.320 − 600 = 720 (720)
+  ✓ arşiv dosyası bayt bayt aynı
+  ✓ iade kartında asıl fatura (2026 Arşivi)
+  ✓ Mutabakat Testi yeşil (—)
+  ✓ sayfa hatası yok ()
+
+senaryo-ktaiade-iade-devir-252: 19 denetim geçti, 0 başarısız

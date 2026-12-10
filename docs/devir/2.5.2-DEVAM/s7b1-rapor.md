@@ -10,6 +10,7 @@ Kanıt: docs/kanit/2026-12-10/s7b1-a, -b, -c (yeniden üretim, dört bakiye), -e
 - (14:12 UTC) Hazırlık bitti; sınıf (A) incelemesi başladı.
 - (14:40 UTC) A / B / C yeniden üretim, etki, ters sıra yeniden üretimi, yamalı kopyada beş alt test + KTB testi iki TZ BİTTİ. Süren: yamalı kopyada (B) komşu testleri iki TZ; sonra 7. soru İstanbul koşusu (parçalı).
 - (15:00 UTC) Yamalı kopyada (B) komşuları iki TZ 48 / 48; ters sıra + ölçüm yamayla farkli 0; 7. soru .test.mjs İstanbul beş parça BİTTİ (yalnız bilinen beş kırmızı). SÜREN: 7. soru e2e (42 dosya) parça 0 İstanbul (15:01 UTC başladı).
+- (16:29 UTC) 7. soru e2e 42 dosya × iki TZ BİTTİ (84 / 84 çıkış 0). SÜREN KOŞU YOK — rapor son hâlinde.
 
 ## EN BAŞTA — HÜKÜMLER
 
@@ -91,6 +92,17 @@ EK GREP (açık bulundu): t3hiz bu ad kümesine HİÇ takılmıyor — denetimi 
 | p03 | 40 | 715 | 713 | 2 | 0 | 0 | 1 | s127 vi + v — failures ['party:accounts-at-lock'] (B) |
 | p04 (ek grep) | 6 | 42 | 41 | 1 | 0 | 0 | 1 | t3hiz H3 '5 store dışı yazım' — + 'party:accounts-at-lock ' (C) |
 | TOPLAM | 182 | 2.022 | 2.017 | 5 | 0 | 0 | — | YALNIZ bilinen beş; BAŞKA KIRMIZI YOK |
+
+E2E (42 dosya, s7, iki TZ; her parça ≤ 20 dk; s7b1-komsu/e2e-p{0,1,2}-{istanbul,utc}/ozet.txt + dosya başına günlük; betik s7b1-betik/kos-e2e.sh):
+
+| Parça | Dosya | İstanbul | UTC |
+|---|---|---|---|
+| e2e-p0 (banka-210-saat … senaryo-degersiz-iptal-m2t2-251) | 15 | 15 / 15 çıkış 0 | 15 / 15 çıkış 0 |
+| e2e-p1 (senaryo-degersiz-siniri-m2-251 … senaryo-kilit4b2-252) | 14 | 14 / 14 çıkış 0 | 14 / 14 çıkış 0 |
+| e2e-p2 (senaryo-kta-x-pos-devir-252 … yuruyus-s229-250) | 13 | 13 / 13 çıkış 0 | 13 / 13 çıkış 0 |
+
+Not: yuruyus-s229-250 ROOT / OUT ortam değişkeni ister (dosya başı 'Kullanım'); İstanbul'daki ilk koşu bu değişkenler verilmediği için 'ERR_INVALID_ARG_TYPE' ile çıkış 1 verdi (kullanım hatası — ürün değil), ROOT / OUT verilerek yeniden koşuldu: çıkış 0, 'BEKLENEN DEĞİL: 0'. UTC'de baştan ROOT / OUT ile.
+E2E SONUCU: yeni denetim hiçbir e2e senaryosunda kırmızı üretmedi (senaryolar kapı dışı kilitli dönem değişikliği / ters sıra Excel kartı kurmuyor).
 
 KTB'NİN ÖLÇÜM AÇIĞI — NEDEN (KTB raporu docs/devir/2.5.2-DEVAM/ktb-rapor.md satır 36-58 ve 138-151 okundu):
 1. Yanlış alarm ölçümünün verisi yalnız SAĞLIKLI dosyalardı (v2.5.1 gerçek verisi kilitsiz / kilitli / devirli, O1 (a) / (b), 100 bin). Üç veri türü yoktu: (A) eski sürümün (v2.0.25 / 26) kilitli döneme yazdığı v20 dosyası + kapı dışı düzeltme, (B) v2.4.9'un Excel kartlı kilitli verisi (s127 fikstürü — Ters Kart'ı içeren TEK depo verisi), (C) store dışı yazım. Üçü de depoda fikstür / test olarak hazırdı; ölçüm 'yanlış alarm' sorusuna (sağlıklı veride kırmızı var mı) yanıt verdi, 'hangi dosyalarda gerçek fark var / hangi eski testin beklentisini değiştirir' sorusunu sormadı. Ders 17 (eski sürümlerin gerçek verisi) ve ders 10 (komşu listesi taramayla) burada eksik uygulandı.
