@@ -294,6 +294,24 @@ for (const [kaynak, kurulum] of Object.entries(KAYNAKLAR)) describe(`KTA-POS2 �
       }
     });
   }
+
+  // NASIL BOZULUR (tasarım notu): iz satırı yeni yılda düzenlenir / silinirse açılış (108 B / 519 A) dayanaksız kalır. Dönem kilidi (K) izi korur — istek reddedilir, satır yerinde.
+  it("iz satırları yeni yılda düzenlenemez / silinemez (dönem kilidi): kayıt tahsilatı izi ve stok satışı izi reddedilir, satırlar yerinde", async () => {
+    const side = devirli[OPTIONS[0]];
+    const pay = side.store.get("SELECT id FROM payments WHERE devir_role = 'pos' AND case_key = 'DOSYA-K1'");
+    const move = side.store.get("SELECT id, item_id AS item FROM stock_moves WHERE devir_role = 'pos' ORDER BY amount DESC LIMIT 1");
+    const tries = [
+      await side.api.put(`/api/workspace/payments/${pay.id}`, { amount: "1", date: "2026-09-15", method: "cash", note: "deneme" }),
+      await side.api.del(`/api/workspace/payments/${pay.id}`),
+      await side.api.put(`/api/workspace/stock/${move.item}/moves/${move.id}`, { kind: "out", qty: "1", unitPrice: "150", pay: "cash", method: "cash", date: "2026-12-30", note: "deneme" }),
+      await side.api.del(`/api/workspace/stock/${move.item}/moves/${move.id}`),
+    ];
+    if (DOKUM) console.log("KILIT", JSON.stringify(tries.map(res => [res.status, res.code || "", String(res.error?.message || res.error || "").slice(0, 160)])));
+    assert.deepEqual(tries.map(res => [res.status, res.code]), [[409, "devir-closed"], [409, "devir-closed"], [409, "devir-row"], [409, "devir-row"]]);
+    assert.equal(side.store.get("SELECT COUNT(*) AS n FROM payments WHERE devir_role = 'pos'").n, 2);
+    assert.equal(side.store.get("SELECT COUNT(*) AS n FROM stock_moves WHERE devir_role = 'pos'").n, 3);
+    assert.equal(Number(side.store.get("SELECT amount FROM payments WHERE id = ?", pay.id).amount), 900);
+  });
 });
 
 /** (2b) + S-KTAPOS-1 = B dünyası: 15.10 1.200 TL 3 taksit (Ziraat); 20.11 aktarımı; 05.12 iade 500 (400 son taksitten, 100 ikinciden); 20.12 aktarımı → kısmi kayıt, kendi ≤K iadesiyle. */

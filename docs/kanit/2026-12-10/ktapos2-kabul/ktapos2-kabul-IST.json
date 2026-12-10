@@ -1,7 +1,7 @@
 {
   "ad": "ktapos2-kabul-IST",
   "komut": "node --test test/devir-ktapos2.test.mjs",
-  "commit": "d3b1a69cd75f9f82e332ec4ba029903bf61b9f64",
+  "commit": "4ec3adfb14bb05a88f12ea471c36d6429fd71deb",
   "dal": "worktree-agent-a0503a9749c6e7c2a",
   "kirli": 1,
   "izlenmeyen": 1,
@@ -9,15 +9,15 @@
   "node": "v22.23.5",
   "cpu": 4,
   "bellek_gb": 16,
-  "basladi": "2026-12-10T11:52:56.472Z",
-  "sure_sn": 16.6,
+  "basladi": "2026-12-10T11:55:28.913Z",
+  "sure_sn": 20.8,
   "cikis_kodu": 0,
   "sinyal": null,
   "zaman_asimi": false,
   "ozet": {
     "bicim": "node:test",
-    "toplam": 37,
-    "gecen": 37,
+    "toplam": 39,
+    "gecen": 39,
     "basarisiz": 0,
     "iptal": 0,
     "atlanan": 0
@@ -27,6 +27,6 @@
   "basarisiz_testler": [],
   "ham_cikti": "../../../../../../root/destek-ortam/ktapos2/kanit/2026-12-10/ktapos2-kabul-IST.log",
   "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0503a9749c6e7c2a",
-  "ham_cikti_sha256": "45eb858f74d5e657df8710b1f9ad55abfd8050c740516f5cf01cc7c23c5812ee",
-  "ham_cikti_bayt": 16697
+  "ham_cikti_sha256": "fe6c414f03a2be8e87c7116eb38ba7a26f3dbb44f9888f2e5f38c08bdd50d739",
+  "ham_cikti_bayt": 18157
 }
