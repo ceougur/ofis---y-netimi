@@ -1,0 +1,158 @@
+{
+  "ad": "yk-ktapos-eski-Europe_Istanbul",
+  "komut": "node --test --test-concurrency=2 test/devir-ktapos.test.mjs",
+  "commit": "2b5262568214189073485a7b895c000ed2a70b57",
+  "dal": "HEAD",
+  "kirli": 3,
+  "izlenmeyen": 4,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T11:12:25.949Z",
+  "sure_sn": 11.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 39,
+    "gecen": 1,
+    "basarisiz": 6,
+    "iptal": 32,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 6 başarısız, 32 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › ön koşul (veri tabanı): K'de bekleyen kayıtlar — iki fatura peşini (banka POS'u 600, ödeme kuruluşu 500), iki kısmi kayıt (iki taksiti ≤K bankaya geçmiş)",
+      "konum": "test/devir-ktapos.test.mjs:180:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › Devir Raporu: 'Bekleyen POS' bölümü (yeni yıla taşınan) — POS başına brüt / komisyon / net, valör, alt TOPLAM; ekran = PDF = Excel",
+      "konum": "test/devir-ktapos.test.mjs:189:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)",
+      "konum": "test/devir-ktapos.test.mjs:226:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › borc-alacak: iz satırları — fatura peşini cari tahsilatı izine çevrildi (kaynak ''), kısmi kaydın izi bekleyen kısım (DERS 59 b / d)",
+      "konum": "test/devir-ktapos.test.mjs:234:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › borc-alacak: kısmi aktarım taksit tablosu — bekleyen taksitin sırası / brüt / komisyon / vergi / net / valörü devirsizle AYNI (DERS 59 f)",
+      "konum": "test/devir-ktapos.test.mjs:245:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › borc-alacak: Ocak 108 — borç brüt 1.000 (Ziraat 600 + 400) + 800 (Kuruluş 500 + 300); banka POS'unun ≤K komisyonu ters satırla (15 + 14) (DERS 59 d / e)",
+      "konum": "test/devir-ktapos.test.mjs:252:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › borc-alacak: 102 / 108 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz",
+      "konum": "test/devir-ktapos.test.mjs:261:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, Alacak Yaşlandırma, Ocak tahsilatı, Kasa devirli = devirsiz (DERS 59 c)",
+      "konum": "test/devir-ktapos.test.mjs:273:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)",
+      "konum": "test/devir-ktapos.test.mjs:226:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › sadece-bakiye: iz satırları — fatura peşini cari tahsilatı izine çevrildi (kaynak ''), kısmi kaydın izi bekleyen kısım (DERS 59 b / d)",
+      "konum": "test/devir-ktapos.test.mjs:234:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › sadece-bakiye: kısmi aktarım taksit tablosu — bekleyen taksitin sırası / brüt / komisyon / vergi / net / valörü devirsizle AYNI (DERS 59 f)",
+      "konum": "test/devir-ktapos.test.mjs:245:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › sadece-bakiye: Ocak 108 — borç brüt 1.000 (Ziraat 600 + 400) + 800 (Kuruluş 500 + 300); banka POS'unun ≤K komisyonu ters satırla (15 + 14) (DERS 59 d / e)",
+      "konum": "test/devir-ktapos.test.mjs:252:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › sadece-bakiye: 102 / 108 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz",
+      "konum": "test/devir-ktapos.test.mjs:261:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, Alacak Yaşlandırma, Ocak tahsilatı, Kasa devirli = devirsiz (DERS 59 c)",
+      "konum": "test/devir-ktapos.test.mjs:273:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › POS İadesi (yeni yıl) — fatura peşini (600 / 500) ve kısmi kayıt (taşınan taksit 400 / 300) iadesi: devirli = devirsiz (kabul, iade taksiti, POS Bekleyen, 108 / 519 / 653 / 102, Mutabakat)",
+      "konum": "test/devir-ktapos.test.mjs:311:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › POS İadesi (yeni yıl) — kısmi kaydın iade TAVANI: taşınan kısmı (400) aşan iade (ölçüm; ayrım KULLANICIYA SORULMALI)",
+      "konum": "test/devir-ktapos.test.mjs:331:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden",
+      "konum": "test/devir-ktapos.test.mjs:147:60",
+      "hata": "kuru koşu: 409 {\"ok\":false,\"error\":\"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön İzleme'yi yeniden başlatın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"on-denetim\",\"ileti\":{\"kod\":\"on-denetim\",\"seviye\":\"durdurur\",\"baslik\":\"Ön Denetim Devri Durdurdu\",\"neOldu\":\"Ön denetimde devri durduran 1 neden v · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.5.1'in GERÇEK kodundan › ön koşul (veri tabanı): K'de bekleyen kayıtlar — iki fatura peşini (banka POS'u 600, ödeme kuruluşu 500), iki kısmi kayıt (iki taksiti ≤K bankaya geçmiş)",
+      "konum": "test/devir-ktapos.test.mjs:180:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.5.1'in GERÇEK kodundan › Devir Raporu: 'Bekleyen POS' bölümü (yeni yıla taşınan) — POS başına brüt / komisyon / net, valör, alt TOPLAM; ekran = PDF = Excel",
+      "konum": "test/devir-ktapos.test.mjs:189:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.5.1'in GERÇEK kodundan › borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)",
+      "konum": "test/devir-ktapos.test.mjs:226:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.5.1'in GERÇEK kodundan › borc-alacak: iz satırları — fatura peşini cari tahsilatı izine çevrildi (kaynak ''), kısmi kaydın izi bekleyen kısım (DERS 59 b / d)",
+      "konum": "test/devir-ktapos.test.mjs:234:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.5.1'in GERÇEK kodundan › borc-alacak: kısmi aktarım taksit tablosu — bekleyen taksitin sırası / brüt / komisyon / vergi / net / valörü devirsizle AYNI (DERS 59 f)",
+      "konum": "test/devir-ktapos.test.mjs:245:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.5.1'in GERÇEK kodundan › borc-alacak: Ocak 108 — borç brüt 1.000 (Ziraat 600 + 400) + 800 (Kuruluş 500 + 300); banka POS'unun ≤K komisyonu ters satırla (15 + 14) (DERS 59 d / e)",
+      "konum": "test/devir-ktapos.test.mjs:252:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.5.1'in GERÇEK kodundan › borc-alacak: 102 / 108 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz",
+      "konum": "test/devir-ktapos.test.mjs:261:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.5.1'in GERÇEK kodundan › borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, Alacak Yaşlandırma, Ocak tahsilatı, Kasa devirli = devirsiz (DERS 59 c)",
+      "konum": "test/devir-ktapos.test.mjs:273:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/yk-ktapos/kanit/2026-12-10/yk-ktapos-eski-Europe_Istanbul.log",
+  "klasor": "/root/destek-ortam/ana-yk/ktapos-eski",
+  "ham_cikti_sha256": "9d1a64d796847093d6a4a882d57637fdb1821ac0e52ab2d7da2f9e93208c4d97",
+  "ham_cikti_bayt": 35646
+}
