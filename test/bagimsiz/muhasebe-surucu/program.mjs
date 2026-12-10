@@ -63,7 +63,10 @@ const loop = monitorEventLoopDelay({ resolution: 5 });
 // gerçek koduyla … kilit 05.10.2026 → güncellemeden sonra"): kilit ESKİ sürümde konur, sınanan program o veriyi göçle açar (göç 47: kilitli dönem 2.4.9 kopyasıyla donar).
 // Bu yüzden eski sürümde koşulan olaylar son `yedekten` olayına VE son 2.4.9 kurallı kilide KADAR (hangisi sonraysa). Önceki sürücü kilidi sınanan programda koyuyordu —
 // kilitli dönem güncel kuralla donuyor, Kural Farkı hiç doğmuyordu (s30 / s49 / s93 / s111).
-const SON_YEDEK = s.olaylar.reduce((son, o, i) => (o.yedekten || (o.tur === "donem_kilitle" && o.kural === "2.4.9") ? i + 1 : son), 0);
+// SÜRÜCÜ BAKIMI 8: kâhin dilinde `yedekten: true` yalnız KAYNAK olayının alanı (README satır 85 "(her kaynak olayı)", S20 / Y15). s169'un `donem_kilidi_ac {yedekten}`
+// alanı dilde tanımsız; sınırı oraya çekmek, kilitten sonraki Kural Farkı Düzeltme Fişi'ni (olay 4) v2.4.9'da koşturuyordu (404 "Endpoint bulunamadı"). Kilit olayındaki
+// `yedekten` sınırı ÇEKMEZ; dildeki anlamı kâhin bakımına girdi olarak raporda.
+const SON_YEDEK = s.olaylar.reduce((son, o, i) => ((o.yedekten && o.tur !== "donem_kilidi_ac") || (o.tur === "donem_kilitle" && o.kural === "2.4.9") ? i + 1 : son), 0);
 const ESKI_SURUM = opt("--eski-surum", "v2.4.9");
 const sunucuAc = () => startTestServer({
   dataDir: path.join(VERI, "data"),
@@ -400,6 +403,62 @@ async function supheliKaydi(c) {
   return list.length ? list[list.length - 1] : null;
 }
 
+// SÜRÜCÜ BAKIMI 8: iade belgesinin satırları (asıl faturanın satırlarından; kalemli ya da kalemsiz) TEK yerde — iade kaydı ve iade Düzenle (bakım 17 s175 / s177)
+// aynı hesapla gönderir.
+async function iadeSatirlari(v, asil) {
+  // Programda iade belgesi asıl faturadan seçilir (kalem + miktar). Kâhinin iadesi kalemsizse asıl faturanın tek kalemi M oranında (miktar en çok 3 ondalık).
+  const kart = asil ? await api("GET", `/api/workspace/invoices/${asil}`) : null;
+  const satirlar = kart?.data?.lines || [];
+  let lines;
+  if (v.kalemler?.length && satirlar.length) {
+    lines = v.kalemler.map(x => {
+      const sat = satirlar.find(l => l.itemId === ids.urun[x.urun]) || satirlar[0];
+      return { originLineId: sat.id, qty: x.miktar };
+    });
+  } else if (satirlar.length >= 1) {
+    // Kalemsiz iade: matrah M asıl satırların birim fiyatlarından açgözlü (önce tam adet, kalan son satırdan oranla; miktar en çok 3 ondalık).
+    lines = [];
+    let kalan = v.M;
+    // Birim fiyat kuruş cinsinden KESİRLİ (program 4 ondalıklı TL fiyatı saklar; tamsayıya yuvarlamak kısmi iadede kuruş kaydırıyordu).
+    const birimOf = sat => Number(String(sat.unitPrice).replace(",", ".")) * 100;
+    for (const sat of satirlar) {
+      if (kalan <= 0) break;
+      const birim = birimOf(sat);
+      if (!birim) continue;
+      const q = Math.min(Number(sat.qty), Math.floor(kalan / birim + 1e-9));
+      if (q > 0) {
+        lines.push({ originLineId: sat.id, qty: q });
+        kalan -= Math.round(q * birim);
+      }
+    }
+    if (kalan > 0) {
+      const sat = satirlar.find(x => birimOf(x) && !lines.some(l => l.originLineId === x.id && l.qty >= Number(x.qty))) || satirlar[0];
+      const q = Math.round((kalan / birimOf(sat)) * 1000) / 1000;
+      const var0 = lines.find(l => l.originLineId === sat.id);
+      if (var0) var0.qty = Math.round((var0.qty + q) * 1000) / 1000;
+      else lines.push({ originLineId: sat.id, qty: q });
+    }
+  } else {
+    return { hata: apiYok(`asıl fatura ${v.asil_fatura} programda yok ya da çok kalemli (${satirlar.length}); kalemsiz iade eşlenemedi`) };
+  }
+  return { lines, satirlar };
+}
+
+// T-14 kayıt tahsilatının tablo kaydı (bir kez): Excel → Tablo ile tek satırlı tablo yüklenir, kaydın anahtarı saklanır. Hata varsa sonuç nesnesi döner.
+async function kayitAnahtari(o) {
+  if (ids.kayit) return null;
+  const matrix = [["Ad Soyad", "Telefon", "Toplam"], ["Kayıt Sahibi", "05329999999", "1.000"]];
+  const st = await api("POST", "/api/workspace/dataset/stage", { kind: "excel", fileName: "kayit.xlsx", sheets: [{ name: "Kayıt", matrix }] });
+  if (!st.ok) return sonuc(o, st, { not: "tablo yüklenemedi" });
+  const cm = await api("POST", "/api/workspace/dataset/commit", { stageId: st.data?.stageId, mode: "replace" });
+  if (!cm.ok) return sonuc(o, cm, { not: "tablo onaylanamadı" });
+  const rows = await api("GET", `/api/trpc/sheets.getRows?input=${encodeURIComponent(JSON.stringify({ json: {} }))}`);
+  const list = rows.data?.result?.data?.json?.rows || rows.data?.json?.rows || [];
+  ids.kayit = list.find(x => x["Ad Soyad"] === "Kayıt Sahibi")?.__hofKey;
+  if (!ids.kayit) return apiYok(`tablo kaydının anahtarı okunamadı (${JSON.stringify(rows.data).slice(0, 200)})`);
+  return null;
+}
+
 // ---------------------------------------------------------------- olaylar
 const tuketilen = new Set();
 const evrakDurum = {}; // fatura formuna alınan peşin ödemeler (olay sıra no)
@@ -635,41 +694,9 @@ async function uygula(o, no) {
       await cariAc(v.cari);
       const kind = o.tur === "satis_iade_faturasi" ? "sale_return" : "purchase_return";
       const asil = ids.olay[v.asil_fatura];
-      // Programda iade belgesi asıl faturadan seçilir (kalem + miktar). Kâhinin iadesi kalemsizse asıl faturanın tek kalemi M oranında (miktar en çok 3 ondalık).
-      const kart = asil ? await api("GET", `/api/workspace/invoices/${asil}`) : null;
-      const satirlar = kart?.data?.lines || [];
-      let lines;
-      if (v.kalemler?.length && satirlar.length) {
-        lines = v.kalemler.map(x => {
-          const sat = satirlar.find(l => l.itemId === ids.urun[x.urun]) || satirlar[0];
-          return { originLineId: sat.id, qty: x.miktar };
-        });
-      } else if (satirlar.length >= 1) {
-        // Kalemsiz iade: matrah M asıl satırların birim fiyatlarından açgözlü (önce tam adet, kalan son satırdan oranla; miktar en çok 3 ondalık).
-        lines = [];
-        let kalan = v.M;
-        // Birim fiyat kuruş cinsinden KESİRLİ (program 4 ondalıklı TL fiyatı saklar; tamsayıya yuvarlamak kısmi iadede kuruş kaydırıyordu).
-        const birimOf = sat => Number(String(sat.unitPrice).replace(",", ".")) * 100;
-        for (const sat of satirlar) {
-          if (kalan <= 0) break;
-          const birim = birimOf(sat);
-          if (!birim) continue;
-          const q = Math.min(Number(sat.qty), Math.floor(kalan / birim + 1e-9));
-          if (q > 0) {
-            lines.push({ originLineId: sat.id, qty: q });
-            kalan -= Math.round(q * birim);
-          }
-        }
-        if (kalan > 0) {
-          const sat = satirlar.find(x => birimOf(x) && !lines.some(l => l.originLineId === x.id && l.qty >= Number(x.qty))) || satirlar[0];
-          const q = Math.round((kalan / birimOf(sat)) * 1000) / 1000;
-          const var0 = lines.find(l => l.originLineId === sat.id);
-          if (var0) var0.qty = Math.round((var0.qty + q) * 1000) / 1000;
-          else lines.push({ originLineId: sat.id, qty: q });
-        }
-      } else {
-        return apiYok(`asıl fatura ${v.asil_fatura} programda yok ya da çok kalemli (${satirlar.length}); kalemsiz iade eşlenemedi`);
-      }
+      const is_ = await iadeSatirlari(v, asil);
+      if (is_.hata) return is_.hata;
+      const { lines, satirlar } = is_;
       // Kâhin bakımı 2 (README "Sürücü için"): para_iadesi ("nakit" | "havale" + banka) = iade + müşteriye para iadesi tek olay, iade kendi ödeme
       // satırına bağlı → iade faturası formunun ödeme satırı (payment.cash; tutar = iade belgesinin ödenecek toplamı, program hesaplar).
       let cash = [];
@@ -717,6 +744,21 @@ async function uygula(o, no) {
         const r = await api("PUT", `/api/workspace/accounts/${ids.cari[once.cari]}/entries/${fid}`, { kind: kaynak.tur === "borc_yaz" ? "debt" : "credit", amount: tl(yeni.tutar), date: yeni.tarih, note: yeni.aciklama || (kaynak.tur === "borc_yaz" ? "Borç" : "Alacak"), ...(yeni.vade ? { dueDate: yeni.vade } : {}), ...benzer });
         if (r.ok) guncel[kaynak.id] = yeni;
         return sonuc(o, r, { yol: `${kaynak.tur} Düzenle (${Object.keys(v.degisiklik || {}).join(", ")})` });
+      }
+      if (kaynak.tur === "satis_iade_faturasi" || kaynak.tur === "alis_iade_faturasi") {
+        // SÜRÜCÜ BAKIMI 8 (kâhin bakımı 17: s175 / s177a / s177b; S-K4B4-1 = A): iade belgesinin kartı › Düzenle (POST invoices/:id/edit — sunucu iadeyi düzenler; asıl
+        // fatura ve cari düzenlemede değişmez: return-original-fixed). Satırlar iade kaydıyla AYNI yardımcıdan (iadeSatirlari). Para iadeli iadenin ödeme satırı
+        // düzenlemede yeniden kurulamaz (tutar program hesabı) → eşleme sınırı.
+        if (kaynak.para_iadesi) return apiYok("düzenle: para iadeli iade belgesinin Düzenle'si eşlenmedi (ödeme satırı)", "eşleme");
+        const once = guncel[kaynak.id] || kaynak;
+        const yeniI = { ...once, ...(v.degisiklik || {}) };
+        const asil = ids.olay[kaynak.asil_fatura];
+        const is_ = await iadeSatirlari(yeniI, asil);
+        if (is_.hata) return is_.hata;
+        const kindI = kaynak.tur === "satis_iade_faturasi" ? "sale_return" : "purchase_return";
+        const r = await api("POST", `/api/workspace/invoices/${fid}/edit`, { kind: kindI, originalId: asil, issueDate: yeniI.tarih, lines: is_.lines, payment: { cash: [] }, ...(kindI === "purchase_return" ? { number: `${kaynak.id}-${kaynak.tarih}` } : {}), force: true });
+        if (r.ok) guncel[kaynak.id] = yeniI;
+        return sonuc(o, r, { yol: `iade kartı › Düzenle (${Object.keys(v.degisiklik || {}).join(", ")})` });
       }
       const yeni = { ...kaynak, ...v.degisiklik };
       const kind = { satis_faturasi: "sale", alis_faturasi: "purchase", esmm: "smm", gelen_smm: "purchase" }[kaynak.tur];
@@ -825,6 +867,29 @@ async function uygula(o, no) {
     case "odeme": {
       if (tuketilen.has(o)) return { durum: "faturada", not: `fatura ${v.fatura} formunun peşin satırı` };
       const giris = o.tur === "tahsilat";
+      if (giris && (v.kaynak === "kayit" || v.kaynak === "stok")) {
+        // SÜRÜCÜ BAKIMI 8 (kâhin bakımı 18 İ18-5, dil eki §4 (e)): carisiz, kaynaklı POS tahsilatı. Ekranın yolu: kayıt kartının Tahsilat formu (Ödeme Türü Kart = POS;
+        // routes/workspace.mjs cases/:key/payments posId) ya da Stok › Çıkış (satış) peşin Kart = POS (routes/stock.mjs moves posId). Kâhinin kaynaklı POS iadesi dilde
+        // yok (İ18-5) — bu yüzden iade eşlemesi yazılmadı. Önceki sürücü cariAc(undefined) çağırıp 404 "Cari bulunamadı" alıyordu (taban s187a / s187b).
+        if (v.yol !== "pos") return apiYok(`kaynaklı tahsilatta yalnız POS yolu var (kâhin dili §4 (e)); gelen yol ${v.yol}`);
+        const p = await posOraniAyarla(v);
+        if (p.hata) return sonuc(o, p.hata, { not: "POS oranı yazılamadı" });
+        const posYol = { method: "card", posId: p.posId, installments: 1 };
+        let r;
+        if (v.kaynak === "kayit") {
+          const hata = await kayitAnahtari(o);
+          if (hata) return hata;
+          r = await api("POST", `/api/workspace/cases/${encodeURIComponent(ids.kayit)}/payments`, { amount: tl(v.tutar), date: v.tarih, ...posYol, note: o.id || "Kayıt tahsilatı", caseTitle: "Kayıt Sahibi", ...benzer });
+        } else {
+          const uid = await urunAc(v.urun);
+          for (const q of bol(v.tutar, v.miktar || 1)) {
+            r = await api("POST", `/api/workspace/stock/${uid}/moves`, { kind: "out", qty: String(q.qty), unitPrice: fiyat(q.fiyat), pay: "cash", ...posYol, date: v.tarih, note: o.id || "stok POS satışı", ...benzer });
+            if (!r.ok) break;
+          }
+        }
+        if (r.ok && o.id) ids.olay[o.id] = r.data?.id || r.data?.move?.id;
+        return sonuc(o, r, { yol: v.kaynak === "kayit" ? "kayıt kartı › Tahsilat (Kart = POS)" : "Stok › Çıkış (Satış, Peşin Kart = POS)", ...(p.uyari ? { uyari: p.uyari } : {}) });
+      }
       await cariAc(v.cari);
       const fatura = v.fatura && ids.olay[v.fatura] ? { invoiceId: ids.olay[v.fatura] } : {};
       if (v.yol === "cek" || v.yol === "senet") {
@@ -862,17 +927,8 @@ async function uygula(o, no) {
     }
     case "kayit_tahsilati": {
       // T-14: tablo kaydının (eski kayıt) cariye bağlı olmayan tahsilatı. Sürücü bir kez tek satırlı tablo yükler (Excel → Tablo), kaydın anahtarıyla öder.
-      if (!ids.kayit) {
-        const matrix = [["Ad Soyad", "Telefon", "Toplam"], ["Kayıt Sahibi", "05329999999", "1.000"]];
-        const st = await api("POST", "/api/workspace/dataset/stage", { kind: "excel", fileName: "kayit.xlsx", sheets: [{ name: "Kayıt", matrix }] });
-        if (!st.ok) return sonuc(o, st, { not: "tablo yüklenemedi" });
-        const cm = await api("POST", "/api/workspace/dataset/commit", { stageId: st.data?.stageId, mode: "replace" });
-        if (!cm.ok) return sonuc(o, cm, { not: "tablo onaylanamadı" });
-        const rows = await api("GET", `/api/trpc/sheets.getRows?input=${encodeURIComponent(JSON.stringify({ json: {} }))}`);
-        const list = rows.data?.result?.data?.json?.rows || rows.data?.json?.rows || [];
-        ids.kayit = list.find(x => x["Ad Soyad"] === "Kayıt Sahibi")?.__hofKey;
-        if (!ids.kayit) return apiYok(`tablo kaydının anahtarı okunamadı (${JSON.stringify(rows.data).slice(0, 200)})`);
-      }
+      const hata = await kayitAnahtari(o);
+      if (hata) return hata;
       return sonuc(o, await api("POST", `/api/workspace/cases/${encodeURIComponent(ids.kayit)}/payments`, { amount: tl(v.tutar), date: v.tarih, method: "cash", note: "Kayıt tahsilatı", caseTitle: "Kayıt Sahibi", ...benzer }));
     }
     case "hesapsiz_hareket": {
@@ -1135,6 +1191,22 @@ async function uygula(o, no) {
       if (r.ok) ids.olay[`kdv:${v.ay}`] = r.data?.offset?.id || r.data?.id;
       return sonuc(o, r);
     }
+    case "kdv_sirayla_mahsup": {
+      // SÜRÜCÜ BAKIMI 8 (kâhin bakımı 16 İ16-3; S-D4A8-2 = B + C): KDV Özeti › "Sırayla Mahsup Et" — geçen yılın (bugünün yılı − 1) mahsupsuz ayları en eskiden, her ay kendi
+      // ay sonu fişiyle (routes/tax.mjs POST vat-offset/sequential {year}). Saat önce olayın `bugun`üne ilerler (ana döngü). Yıl devredilmişse program 409 vat-sequence-closed
+      // (kâhin KDV_SIRAYLA_YIL_DEVREDILDI — karsilastir.py RED_KOD_ESLEME). Yapılan ayların fiş kimliği ids.olay["kdv:<ay>"]'a yazılır (mahsubu geri al eşlemesi aynen çalışsın).
+      const yil = String(Number(String(v.bugun || program.saat).slice(0, 4)) - 1);
+      const r = await api("POST", "/api/workspace/tax/vat-offset/sequential", { year: yil });
+      if (!r.ok) return sonuc(o, r, { yol: `KDV Özeti › Sırayla Mahsup Et (${yil})` });
+      const yapilan = (r.data?.yapilan || []).map(x => x.month);
+      for (const m of yapilan) {
+        const f = (r.data?.offsets || []).find(x => x.month === m && (x.status || "active") === "active");
+        if (f) ids.olay[`kdv:${m}`] = f.id;
+      }
+      const durdu = r.data?.durdu;
+      if (durdu && !yapilan.length) return { durum: "red", status: 409, kod: "vat-sequence-stopped", ileti: durdu.ileti, yol: `KDV Özeti › Sırayla Mahsup Et (${yil})` };
+      return { durum: "yapildi", status: r.status, yol: `KDV Özeti › Sırayla Mahsup Et (${yil})`, not: `yapılan ${yapilan.join(", ") || "—"}; atlanan ${(r.data?.atlanan || []).join(", ") || "—"}`, ...(durdu ? { uyari: `yarıda durdu: ${durdu.ileti}` } : {}) };
+    }
     case "kdv_mahsup_geri_al": {
       const mid = ids.olay[`kdv:${v.ay}`];
       if (!mid) return apiYok(`${v.ay} mahsubu programda yok`);
@@ -1374,7 +1446,10 @@ async function devirOnizle(o) {
   const s0 = kayit.sonuclar[ana];
   if (!s0.ok) return { durum: "red", status: s0.status, kod: s0.kod, ileti: s0.ileti, devir: v.ad };
   const dur = s0.sonuc?.onDenetim?.durdurur || [];
-  if (dur.length) return { durum: "red", status: 409, kod: dur.map(x => x.kod).join(","), ileti: dur.map(x => `${x.baslik}: ${x.metin}`).join(" | ").slice(0, 400), devir: v.ad };
+  // SÜRÜCÜ BAKIMI 8 (kâhin bakımı 16 İ16-1 / 18 İ18-6: DEVIR_KDV_MAHSUBU `aylar`): KDV maddelerinin (mahsupsuz ay; mahsuptan sonra değişmiş ay) ayrıntısındaki aylar da yazılır —
+  // karşılaştırıcı kod kümesiyle birlikte AY kümesini de kâhininkiyle karşılaştırır.
+  const kdvAylari = [...new Set(dur.filter(x => /^kdv-mahsup-/.test(x.kod)).flatMap(x => (x.ayrinti || []).map(a => a.ay)).filter(Boolean))].sort();
+  if (dur.length) return { durum: "red", status: 409, kod: dur.map(x => x.kod).join(","), ileti: dur.map(x => `${x.baslik}: ${x.metin}`).join(" | ").slice(0, 400), devir: v.ad, ...(kdvAylari.length ? { aylar: kdvAylari } : {}) };
   program.devirKapanis = { no: program.olayNo, ad: v.ad || "" };
   return { durum: "devir", status: 200, devir: v.ad, not: "ön izleme kabul (DURDURUR yok); program devri UYGULAMIYOR — senaryo burada kapanır (sonraki olaylar bekleyen)" };
 }
@@ -1630,7 +1705,10 @@ try {
     // SÜRÜCÜ BAKIMI 3 (B5 — s91): Excel taksit kartının `yukleme_ani` (içe aktarma anı, UTC damgası) — kullanıcı dosyayı o anda yükler; program KG-5 maddesini o anın
     // İstanbul yerel gününe yazar. Saat önce o günün olağan saatine ilerler, içe aktarma tam o anda yapılır. Önceki sürücü olayın Kayıt Tarihi'nde yüklüyordu.
     const yuklemeGunu = o.tur === "taksit_excel" && o.yukleme_ani ? new Date(Date.parse(o.yukleme_ani) + 3 * 3600000).toISOString().slice(0, 10) : "";
-    await ilerle(o.tur === "kdv_mahsup" ? ertesiAy(o.ay) : o.tur === "kural_farki_duzelt" && program.kilit ? ertesiGun(program.kilit) : o.tur === "devir" ? devirGunu(o) : yuklemeGunu || o.tarih, no);
+    // SÜRÜCÜ BAKIMI 8 (s175): iade belgesinin Düzenle'si yeni tarihi ileri alıyorsa kullanıcı düzenlemeyi o gün ya da sonra yapar (program ileri tarihli belgeyi
+    // date-future ile reddeder). Yalnız iade Düzenle'si (bakım 8'in yeni eşlemesi) — diğer Düzenle'lerin saati değişmez (gerileme sınırı).
+    const duzIade = o.tur === "duzenle" && /_iade_faturasi$/.test(s.olaylar.find(x => x.id === o.kaynak)?.tur || "") ? o.degisiklik?.tarih || "" : "";
+    await ilerle(o.tur === "kdv_mahsup" ? ertesiAy(o.ay) : o.tur === "kural_farki_duzelt" && program.kilit ? ertesiGun(program.kilit) : o.tur === "devir" ? devirGunu(o) : o.tur === "kdv_sirayla_mahsup" ? o.bugun : duzIade || yuklemeGunu || o.tarih, no);
     // SÜRÜCÜ BAKIMI 7 (s140 saat dilimi farkı — rapor §3): kâhinin yükleme anı İSTANBUL DUVAR SAATİDİR (README K-D 2 KD2-4: yükleme günü İstanbul yerel günü). Önceki sürücü sahte
     // saati o ANA (mutlak) kuruyordu: TZ=UTC sürecinde 01.01.2027 00:30 İstanbul = 31.12.2026 21:30 UTC → programın "bugün"ü 31.12.2026, Excel'in Kayıt Tarihi (01.01.2027) kullanıcının
     // GELECEĞİ olur ve program Kayıt Tarihi'ni bugüne çeker (routes/plans.mjs scheduledStart) — kart eski yıla düşer (yalnız UTC'de). Sürücü öbür olaylarda da günü yerel duvar
