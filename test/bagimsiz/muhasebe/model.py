@@ -821,6 +821,8 @@ class Gecis:
         v = k.v
         if self._fatura_odemesi_gecersiz(v):
             return
+        if v.get("kaynak"):
+            return self._pos_kaynakli(k)
         c, yol, t = v["cari"], v["yol"], v["tutar"]
         link = self._link(v)
         if yol in ("nakit", "havale"):
@@ -865,6 +867,28 @@ class Gecis:
             self.m(k, k.tarih, ("pos", v["pos"]), -v["komisyon"])
         if v.get("taksit_karti"):
             self.m(k, k.tarih, ("taksit_odenen", v["taksit_karti"]), t)
+
+    def _pos_kaynakli(self, k):
+        """Bakım 18 (README İ18-5; dil eki §4 (e) — girdi 1.7 / 2.3 S-KTAX-1 = A): carisiz POS tahsilatı `tahsilat {yol: "pos", pos, tutar, komisyon?, valor?, kaynak}` —
+        kaynak "kayit" (kayıt tahsilatı: alacak tarafı `_kayit_tahsilati` ile aynı hesap) ya da "stok" (stok satışı: belgesiz gelir + iç yüzde 391 + stok çıkışı, `urun` / `miktar`).
+        108 / valör / komisyon (KG-6) satış faturasının POS tahsilatıyla AYNI; devirde bekleyen kısım `devir_pos` (İ16-7) — tür fark etmez."""
+        v = k.v
+        if v.get("yol") != "pos" or v.get("cari") or v["kaynak"] not in ("kayit", "stok"):
+            raise AssertionError(f"senaryo hatası: İ18-5 — kaynaklı tahsilat ({k.id}) yalnız carisiz POS ('kayit' / 'stok')")
+        p, t, kom = v["pos"], v["tutar"], v.get("komisyon", 0)
+        valor = pos_etkin_valor(v.get("valor") or k.tarih, tatil=self.kural != "2.4.9")
+        self.pos[k.id] = {"pos": p, "brut": t, "kom": kom, "valor": valor, "iade": 0, "kom_iade": 0, "cari": None, "satis": k.tarih}
+        if v["kaynak"] == "kayit":
+            al = [Al(ESKI_KAYIT_TAHSILATI if self._eski_yon(k.tarih) else self._carisiz_gelir_hesabi(True), t)]
+        else:
+            kdv = self._kdv_ic(k)
+            al = [Al(BELGESIZ_GELIR, t - kdv), Al("391", kdv)]
+            self.stok_har(k, k.tarih, v["urun"], -Fraction(v["miktar"]), None, "satis")
+        self.madde(k, k.tarih, 1, [Bo("108." + p, t)] + al)
+        self.m(k, k.tarih, ("pos", p), t)
+        if self.k.KG6 == "A" and kom:
+            self.madde(k, k.tarih, 1, [Bo(POS_KOMISYON, kom), Al("108." + p, kom)], tur="pos_komisyon", alt=2)
+            self.m(k, k.tarih, ("pos", p), -kom)
 
     def _odeme(self, k):                             # T-05…T-09, H-05
         v = k.v
@@ -1112,7 +1136,14 @@ class Gecis:
 
     def _pos_iade(self, k):                          # D-04 (+ KG-20 A komisyon iadesi yalnız banka iade ederse)
         v = k.v
-        it = self.pos[v["tahsilat"]]
+        it = self.pos.get(v["tahsilat"])
+        if it is None:
+            # bakım 18 (README İ18-1 (b)): devirli dosyada valörü K'de ya da öncesinde geçmiş tahsilat devirle taşınmaz (`devir_pos` yok) — iadenin banka satırı arşivdeki
+            # tahsilattan (POS → banka) kurulur; valör ≤ K < iade → "geçmiş" dalı (devirsizdeki gibi)
+            a = next((x.kaynaklar[v["tahsilat"]] for x, _ in self.d.st21.values() if v["tahsilat"] in x.kaynaklar), None)
+            if a is None or a.v.get("yol") != "pos":
+                raise AssertionError(f"senaryo hatası: POS iadesi {k.id}: tahsilat {v['tahsilat']} ne bu dosyada ne arşivde")
+            it = {"pos": a.v["pos"], "valor": a.tarih, "iade": 0, "kom_iade": 0}
         c, t, p = v["cari"], v["tutar"], it["pos"]
         # K-D 3 — S-SUR-1 = B (README KD3-1): defter aynı; kuyrukta iade ayrı kalem DEĞİL — iade edilen tahsilatın CH kalemini azaltır (Dosya._kuyruk_olaylari)
         pk = v["tahsilat"]
@@ -2663,7 +2694,13 @@ class Dosya:
             L = self.etkin_kilit(m.kaynak)
             tk = self.kaynaklar.get(pk)
             if tk is None or (L is not None and tk.tarih <= L < m.tarih):
-                # bakım 17 (README İ17-13; dil eki §4 (d)): SUS daralır — yalnız bu carinin kalem raporları / TYK değişmezleri susar (PosIadeSus); defter karşılaştırılır
+                ta = tk if tk is not None else next((a.kaynaklar[pk] for a, _ in self.st21.values() if pk in a.kaynaklar), None)
+                if ta is not None and ta.v.get("fatura"):
+                    # bakım 18 — S-KC37-1 = B (KULLANICI 10.12; README İ18-1 (a)): faturaya bağlı tahsilatın kilitli / devredilmiş dönemdeki kapanışı DEĞİŞMEZ — tahsilatın CH
+                    # kalemi azalmaz; iade satırı kuyruğa AYRI borç kalemi ('POS İadesi <iade günü>', `odeme:<iade>`) olarak girer, vadesi iade günü (satırın kendi günü)
+                    continue
+                # bakım 17 (README İ17-13; dil eki §4 (d)): SUS daralır — yalnız bu carinin kalem raporları / TYK değişmezleri susar (PosIadeSus); defter karşılaştırılır.
+                # bakım 18 (README İ18-1): SUS'ta kalan alan — bağsız ya da taksit kartına bağlı tahsilat (kararın alanı "o tahsilatla kapanmış satış faturası"; KS38-1)
                 raise PosIadeSus(f"senaryo hatası: S-SUR-1 — POS iadesi ({m.kaynak}, {m.tarih}) kilitli / devredilmiş dönemdeki tahsilatın ({pk}); kapanışın değişip "
                                      "değişmeyeceği iki okumalı — kâhin susar (README KD3-1 (a), KULLANICIYA SORULMALI 1)")
             if not es:
@@ -3371,8 +3408,14 @@ class Model:
             v["gider_A"] = self._gider_A(d, v["cari"], tarih, v["tutar"])
         if tur == "pos_iade":
             # bakım 15 — S-SUR-1 = B (README İ15-9; girdi §1.2 "aşan iade RET"): POS iadelerinin toplamı iade edilen tahsilatın tutarını aşamaz
-            tk = d.kaynaklar.get(v["tahsilat"])
-            onceki = sum(x.v["tutar"] for x in d.kaynaklar.values() if x.tur == "pos_iade" and x.durum == "aktif" and x.v.get("tahsilat") == v["tahsilat"])
+            # bakım 18 (README İ18-1 (c)): devirli dosyada arşivdeki tahsilat ve iadeleri de sayılır (devirli = devirsiz); kimliğe göre tekil (dosyanınki öncelikli)
+            hav = {}
+            for x in [a for a, _ in d.st21.values()] + [d]:
+                hav.update(x.kaynaklar)
+            tk = hav.get(v["tahsilat"])
+            if tk is not None and tk.v.get("kaynak"):
+                raise AssertionError(f"senaryo hatası: İ18-5 — kayıt / stok kaynaklı POS tahsilatının ({v['tahsilat']}) iadesi dilde yok — kâhin susar (README İ18-5)")
+            onceki = sum(x.v["tutar"] for x in hav.values() if x.tur == "pos_iade" and x.durum == "aktif" and x.v.get("tahsilat") == v["tahsilat"])
             if tk is not None and onceki + v["tutar"] > tk.v["tutar"]:
                 raise Red("POS_IADE_ASIMI", f"POS iadeleri {onceki + v['tutar']} > tahsilat {tk.v['tutar']}")
 
@@ -4145,6 +4188,13 @@ class Model:
         # bakım 16 — S-D4A2-1 = A + S-D4A8-2 = B (KULLANICI; README İ16-1): DEVREDİLEN YILIN (K'nin yılı) K ve öncesi dönem etiketli, 191 ya da 391 net bakiyesi sıfır olmayan
         # (mahsup edilmemiş) her ay devri DURDURUR; önceki yılların ayları durdurmaz (İ16-2 — Devir Raporu bilgi satırı)
         aylar = mahsupsuz_kdv_aylari(canli, K, lambda dn: dn[:4] == K[:4] and dn <= K[:7])
+        for dn in aylar:
+            # bakım 18 — S-DKD2-2 = A (KULLANICI 10.12; README İ18-6): mahsuptan SONRA değişen ay devri durdurur (yukarıdaki kural, zaten var); indirilecek KDV'yi AZALTAN eş
+            # (mahsuplu aya mahsup fişinden SONRA yazılmış alış iadesi) kararın "SUS (DENENMEYEN), beklenti yalnız bilgi" sözüyle → kâhin SUSAR
+            fs = [f.seq for f in canli.fisler if f.tur == "kdv_mahsup" and f.ek.get("ay") == dn and f.ters is None]
+            if fs and any(x.tur == "alis_iade_faturasi" and x.durum == "aktif" and x.v.get("K") and x.tarih[:7] == dn and x.seq > max(fs) for x in canli.kaynaklar.values()):
+                raise AssertionError(f"senaryo hatası: İ18-6 — {dn} KDV mahsubundan SONRA alış iadesi (indirilecek KDV'yi azaltan eş); kararın sözü SUS — kâhin susar "
+                                     "(README İ18-6, DENENMEYEN)")
         if aylar:
             out["DEVIR_KDV_MAHSUBU"] = ",".join(aylar)
         fark = canli.kural_farki_yillik()
