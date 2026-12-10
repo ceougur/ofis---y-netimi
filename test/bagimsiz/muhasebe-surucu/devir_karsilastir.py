@@ -75,6 +75,52 @@ def boz(P, ad):
                 x.pop("is", None)
                 return f"olay {x['no']} {x['tur']} (GÖ) atlandı (api_yok)"
         return None
+    # SÜRÜCÜ BAKIMI 8 (2.5.2 — görev metni 4. adım, her yeni eşlemeye bir bozma): kdvaylar (devir reddinin KDV ayları listesine olmayan ay eklenir — DEVIR_KDV_MAHSUBU
+    # 'aylar' karşılaştırması) · olayatla_sirayla / olayatla_kaynakpos / olayatla_iadeduzen (Sırayla Mahsup Et / kayıt ya da stoktan POS tahsilatı / iade Düzenle olayı
+    # sessizce atlanır — api_yok) · iadekalem (devirde iade belgesinin açık kalemi açıklamasından tanınmaz — tür 'iade' eşlemesi) · altdefter (programın digerAltDefter
+    # kalemleri N13'ten düşer) · atlandi (programın atladığı Excel satırı 'yapıldı' okunur — atlanan kartsız kâhin kopyası kullanılmaz).
+    if ad == "kdvaylar":
+        for x in P["olaylar"]:
+            if x.get("tur") == "devir" and x.get("durum") == "red" and x.get("aylar"):
+                x["aylar"] = list(x["aylar"]) + ["1999-01"]
+                return f"olay {x['no']}: devir reddinin KDV aylarına 1999-01 eklendi"
+        return None
+    if ad in ("olayatla_sirayla", "olayatla_kaynakpos", "olayatla_iadeduzen"):
+        sec = {
+            "olayatla_sirayla": lambda x: x.get("tur") == "kdv_sirayla_mahsup",
+            "olayatla_kaynakpos": lambda x: x.get("tur") == "tahsilat" and str(x.get("yol") or "").startswith(("kayıt kartı › Tahsilat", "Stok › Çıkış")),
+            "olayatla_iadeduzen": lambda x: x.get("tur") == "duzenle" and str(x.get("yol") or "").startswith("iade kartı › Düzenle"),
+        }[ad]
+        for x in P["olaylar"]:
+            if sec(x) and x.get("durum") in ("yapildi", "red"):
+                x["durum"], x["neden"] = "api_yok", f"öz denetim: olay sürücüde atlandı ({x['tur']})"
+                return f"olay {x['no']} {x['tur']} atlandı (api_yok)"
+        return None
+    if ad == "iadekalem":
+        for dad, d in (P.get("devirler") or {}).items():
+            for sec_ in (d.get("sonuclar") or {}).values():
+                ny = ((((sec_ or {}).get("sonuc") or {}).get("plan") or {}).get("newYear") or {})
+                for c in ny.get("cariler") or []:
+                    for s_ in c.get("satirlar") or []:
+                        m = str(s_.get("aciklama") or "")
+                        if s_.get("tur") == "acik-kalem" and s_.get("yon") == "credit" and m.startswith("Devir: "):
+                            s_["aciklama"] = "Devir: BILINMEYEN (1999-01-01)"
+                            return f"{dad}: {c['cari']} alacak yönlü açık kalemin açıklaması '{m}' → tanınmaz"
+        return None
+    if ad == "altdefter":
+        for dad, d in (P.get("devirler") or {}).items():
+            for sec_ in (d.get("sonuclar") or {}).values():
+                ny = ((((sec_ or {}).get("sonuc") or {}).get("plan") or {}).get("newYear") or {})
+                if any(int(x.get("minor") or 0) for x in ny.get("digerAltDefter") or []):
+                    ny["digerAltDefter"] = []
+                    return f"{dad}: digerAltDefter kalemleri çıkarıldı"
+        return None
+    if ad == "atlandi":
+        for x in P["olaylar"]:
+            if x.get("durum") == "atlandi":
+                x["durum"] = "yapildi"
+                return f"olay {x['no']} {x['tur']}: programın atladığı satır 'yapıldı' okundu"
+        return None
     if ad in ("olayatla", "olayatla_kilit", "olayatla_kapanis"):
         # olayatla: ilk yeni olay (senaryodaki sırayla); _kilit / _kapanis: yalnız donem_kilidi_ac / devir_kapanisi (her yeni olay türünün atlanması ayrı yakalanır).
         turler = {"olayatla": ("hesapsiz_pos", "donem_kilidi_ac", "devir_kapanisi"), "olayatla_kilit": ("donem_kilidi_ac",), "olayatla_kapanis": ("devir_kapanisi",)}[ad]
