@@ -1,0 +1,5 @@
+16:08:48 BAŞLADI yük 1.75 1.77 2.16
+16:08:49 s7d UTC çıkış 0
+16:08:50 s7d Europe/Istanbul çıkış 0
+16:08:51 v251 UTC çıkış 0
+16:08:53 v251 Europe/Istanbul çıkış 0
