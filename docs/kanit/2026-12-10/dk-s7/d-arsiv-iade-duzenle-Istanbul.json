@@ -1,0 +1,366 @@
+{
+ "tz": "Europe/Istanbul",
+ "kuru": "done",
+ "takas": "done",
+ "devirsiz": {
+  "adim": [
+   {
+    "yaz": "sale_return",
+    "status": 200,
+    "hata": ""
+   },
+   {
+    "yaz": "purchase_return",
+    "status": 200,
+    "hata": ""
+   },
+   {
+    "etiket": "iade 1 + 1",
+    "bakiye": [
+     700,
+     -240
+    ],
+    "acikOzet": [
+     [
+      "Açık Alacak",
+      "700,00 TL"
+     ],
+     [
+      "Açık Borç",
+      "240,00 TL"
+     ]
+    ],
+    "acikSatir": [
+     "100,00 TL",
+     "240,00 TL",
+     "600,00 TL"
+    ],
+    "stok": [
+     9,
+     1
+    ],
+    "iadeEdilebilir": {
+     "inv1": [
+      1
+     ],
+     "P1": [
+      1
+     ]
+    },
+    "mutabakat": true,
+    "kirmizi": []
+   },
+   {
+    "duzenle": "sale_return → 2",
+    "kartOriginalId": "invoi<id>af9",
+    "status": 200,
+    "hata": ""
+   },
+   {
+    "duzenle": "purchase_return → 2",
+    "kartOriginalId": "invoi<id>513",
+    "status": 200,
+    "hata": ""
+   },
+   {
+    "etiket": "Düzenle 2 + 2",
+    "bakiye": [
+     100,
+     0
+    ],
+    "acikOzet": [
+     [
+      "Açık Alacak",
+      "100,00 TL"
+     ],
+     [
+      "Açık Borç",
+      "0,00 TL"
+     ]
+    ],
+    "acikSatir": [
+     "100,00 TL"
+    ],
+    "stok": [
+     10,
+     0
+    ],
+    "iadeEdilebilir": {
+     "inv1": "yok",
+     "P1": "yok"
+    },
+    "mutabakat": true,
+    "kirmizi": []
+   },
+   {
+    "duzenle": "sale_return → 3",
+    "kartOriginalId": "invoi<id>af9",
+    "status": 400,
+    "hata": "{\"ok\":false,\"error\":\"1. kalem (İade Ürünü): en çok 2 Adet iade edilebilir (faturada 3, önce iade edilen 1).\",\"code\":\"return-exceeds\",\"field\":\"qty\"}"
+   },
+   {
+    "etiket": "Düzenle satış 3 (kalan 2'yi aşar — ret beklenir)",
+    "bakiye": [
+     100,
+     0
+    ],
+    "acikOzet": [
+     [
+      "Açık Alacak",
+      "100,00 TL"
+     ],
+     [
+      "Açık Borç",
+      "0,00 TL"
+     ]
+    ],
+    "acikSatir": [
+     "100,00 TL"
+    ],
+    "stok": [
+     10,
+     0
+    ],
+    "iadeEdilebilir": {
+     "inv1": "yok",
+     "P1": "yok"
+    },
+    "mutabakat": true,
+    "kirmizi": []
+   },
+   {
+    "iptal": "satış iadesi",
+    "status": 200,
+    "hata": ""
+   },
+   {
+    "iptal": "alış iadesi",
+    "status": 200,
+    "hata": ""
+   },
+   {
+    "etiket": "iki iade iptal",
+    "bakiye": [
+     1300,
+     -480
+    ],
+    "acikOzet": [
+     [
+      "Açık Alacak",
+      "1.300,00 TL"
+     ],
+     [
+      "Açık Borç",
+      "480,00 TL"
+     ]
+    ],
+    "acikSatir": [
+     "1.200,00 TL",
+     "100,00 TL",
+     "480,00 TL"
+    ],
+    "stok": [
+     8,
+     2
+    ],
+    "iadeEdilebilir": {
+     "inv1": [
+      2
+     ],
+     "P1": [
+      2
+     ]
+    },
+    "mutabakat": true,
+    "kirmizi": []
+   }
+  ]
+ },
+ "devirli": {
+  "adim": [
+   {
+    "yaz": "sale_return",
+    "status": 200,
+    "hata": ""
+   },
+   {
+    "yaz": "purchase_return",
+    "status": 200,
+    "hata": ""
+   },
+   {
+    "etiket": "iade 1 + 1",
+    "bakiye": [
+     700,
+     -240
+    ],
+    "acikOzet": [
+     [
+      "Açık Alacak",
+      "700,00 TL"
+     ],
+     [
+      "Açık Borç",
+      "240,00 TL"
+     ]
+    ],
+    "acikSatir": [
+     "100,00 TL",
+     "240,00 TL",
+     "600,00 TL"
+    ],
+    "stok": [
+     9,
+     1
+    ],
+    "iadeEdilebilir": {
+     "inv1": [
+      1
+     ],
+     "P1": [
+      1
+     ]
+    },
+    "mutabakat": true,
+    "kirmizi": []
+   },
+   {
+    "duzenle": "sale_return → 2",
+    "kartOriginalId": "arsiv:2026:invoi<id>af9",
+    "status": 200,
+    "hata": ""
+   },
+   {
+    "duzenle": "purchase_return → 2",
+    "kartOriginalId": "arsiv:2026:invoi<id>513",
+    "status": 200,
+    "hata": ""
+   },
+   {
+    "etiket": "Düzenle 2 + 2",
+    "bakiye": [
+     100,
+     0
+    ],
+    "acikOzet": [
+     [
+      "Açık Alacak",
+      "100,00 TL"
+     ],
+     [
+      "Açık Borç",
+      "0,00 TL"
+     ]
+    ],
+    "acikSatir": [
+     "100,00 TL"
+    ],
+    "stok": [
+     10,
+     0
+    ],
+    "iadeEdilebilir": {
+     "inv1": "yok",
+     "P1": "yok"
+    },
+    "mutabakat": true,
+    "kirmizi": []
+   },
+   {
+    "duzenle": "sale_return → 3",
+    "kartOriginalId": "arsiv:2026:invoi<id>af9",
+    "status": 400,
+    "hata": "{\"ok\":false,\"error\":\"1. kalem (İade Ürünü): en çok 2 Adet iade edilebilir (faturada 3, önce iade edilen 1).\",\"code\":\"return-exceeds\",\"field\":\"qty\"}"
+   },
+   {
+    "etiket": "Düzenle satış 3 (kalan 2'yi aşar — ret beklenir)",
+    "bakiye": [
+     100,
+     0
+    ],
+    "acikOzet": [
+     [
+      "Açık Alacak",
+      "100,00 TL"
+     ],
+     [
+      "Açık Borç",
+      "0,00 TL"
+     ]
+    ],
+    "acikSatir": [
+     "100,00 TL"
+    ],
+    "stok": [
+     10,
+     0
+    ],
+    "iadeEdilebilir": {
+     "inv1": "yok",
+     "P1": "yok"
+    },
+    "mutabakat": true,
+    "kirmizi": []
+   },
+   {
+    "iptal": "satış iadesi",
+    "status": 200,
+    "hata": ""
+   },
+   {
+    "iptal": "alış iadesi",
+    "status": 200,
+    "hata": ""
+   },
+   {
+    "etiket": "iki iade iptal",
+    "bakiye": [
+     1300,
+     -480
+    ],
+    "acikOzet": [
+     [
+      "Açık Alacak",
+      "1.300,00 TL"
+     ],
+     [
+      "Açık Borç",
+      "480,00 TL"
+     ]
+    ],
+    "acikSatir": [
+     "1.200,00 TL",
+     "100,00 TL",
+     "480,00 TL"
+    ],
+    "stok": [
+     8,
+     2
+    ],
+    "iadeEdilebilir": {
+     "inv1": [
+      2
+     ],
+     "P1": [
+      2
+     ]
+    },
+    "mutabakat": true,
+    "kirmizi": []
+   }
+  ]
+ },
+ "esit": [
+  true,
+  true,
+  true,
+  false,
+  false,
+  true,
+  false,
+  true,
+  true,
+  true,
+  true
+ ]
+}

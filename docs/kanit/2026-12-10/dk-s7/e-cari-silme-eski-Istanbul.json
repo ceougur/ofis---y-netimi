@@ -1,0 +1,53 @@
+{
+ "tz": "Europe/Istanbul",
+ "devirsizKur": {
+  "Q": "account-56275ae5-54be-4066-aaea-b5366873aa24",
+  "R": "account-15143602-0ba2-4f5a-9933-dcd10ac6a2bb",
+  "iptal": 200,
+  "tahsilat": 200
+ },
+ "devirliKur": {
+  "Q": "account-1e5b45d1-139e-4de1-8a06-deaa809830a8",
+  "R": "account-1ce69429-3169-4206-90b2-f513ba99f689",
+  "iptal": 200,
+  "tahsilat": 200
+ },
+ "kuru": "done",
+ "takas": "done",
+ "devirsiz": {
+  "Q": {
+   "turDegistir": "200 ",
+   "sil": 409,
+   "kod": "account-has-movements",
+   "ileti": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+   "dbSilindi": false,
+   "dbTur": "supplier"
+  },
+  "R": {
+   "turDegistir": "409 Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidini açmalı.",
+   "sil": 409,
+   "kod": "account-has-movements",
+   "ileti": "Bu carinin 1 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+   "dbSilindi": false,
+   "dbTur": "customer"
+  }
+ },
+ "devirli": {
+  "Q": {
+   "turDegistir": "200 ",
+   "sil": 200,
+   "kod": "",
+   "ileti": "",
+   "dbSilindi": true,
+   "dbTur": "supplier"
+  },
+  "R": {
+   "turDegistir": "200 ",
+   "sil": 200,
+   "kod": "",
+   "ileti": "",
+   "dbSilindi": true,
+   "dbTur": "supplier"
+  }
+ }
+}
