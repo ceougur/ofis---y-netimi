@@ -154,7 +154,15 @@ Kanıt: docs/kanit/2026-12-09/kta-hazir-mut-*-{UTC,Europe_Istanbul}.{json,log}, 
 BEKLİYOR — parça sonuçları geldikçe yazılır.
 
 ## 10. KÂHİN / SÜRÜCÜ (kâhin DEĞİŞMEDİ; `npm run test:kahin-cari`, `npm run test:kahin-defter`, taban ↔ ben, iki TZ)
-BEKLİYOR.
+Taban kopyası /root/destek-ortam/kta-hazir-eski (git archive fdc1f9dd8; kapsayıcı yenilenince diske kuruldu). Betik docs/kanit/2026-12-09/kta-hazir-kahin/kahin.sh.txt (komut: `node test/bagimsiz/<cari|defter>/kos.mjs`
+= package.json'daki iki komutun aynısı); karşılaştırma kahinkarsi.py.txt (geçici klasör adı ve süreler maskelenir). Ham çıktılar kta-hazir-kahin-{cari,defter}-{eski,yeni}-{UTC,Europe_Istanbul}.log.
+| koşu | taban (fdc1f9dd8) | ben | çıkış | taban ↔ ben |
+|---|---|---|---|---|
+| kahin-cari UTC | 129 senaryo, 30.417 denetim, 0 fark; 29.806 / 29.806 geçti (7 bilinen sınır dahil); 611 yapım aşaması | AYNI | 0 / 0 | 703 / 703 satır, fark 0 |
+| kahin-cari Europe/Istanbul | AYNI | AYNI | 0 / 0 | 703 / 703 satır, fark 0 |
+| kahin-defter UTC | 187 denetim, 0 fark, 0 atlanan, 0 reddedilen, 0 yakalanmayan mutasyon | AYNI | 0 / 0 | 27 / 27 satır, fark 0 |
+| kahin-defter Europe/Istanbul | AYNI | AYNI | 0 / 0 | 27 / 27 satır, fark 0 |
+UTC ↔ Europe/Istanbul de dört çiftte fark 0. Yapım aşaması listesi değişmedi (kâhin ve liste dosyalarına dokunulmadı). Kâhinin devirli Mahsup Et / tür reddi senaryosu YOK (§14 — kâhin bakımına girdi).
 
 ## 11. HIZ (ders 53)
 Veri: /root/destek-ortam/temiz-100k (her koşuda temiz kopya /dev/shm/kta-hazir-veri); betik docs/kanit/2026-12-09/kta-hazir-hiz/{olc-kta.mjs,hiz.sh,uret.py}.txt; kilit `flock -x -w 3600 /root/destek-ortam/olcum.lock`;
