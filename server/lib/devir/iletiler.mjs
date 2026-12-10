@@ -42,34 +42,74 @@ export const listText = items => {
 };
 
 // 2.5.2 D4a TUR 6 (İş 4 (b)): "Devir Denetimi Tutmadı"nın fark satırı — hesap (alt hesap) adıyla, beklenen ve bulunan tutar yönüyle.
-const diffText = row => `${row.hesapAdi || row.hesap}: beklenen ${sideText(row.beklenenMinor)}, bulunan ${sideText(row.bulunanMinor)}`;
+// KTA-2 (f) (BM-D4A5-1 (3) (b), DEVİR NEDEN DURDU; BAŞ MİMAR NETLEŞTİRMESİ 10.12.2026): satır hangi dosyada olduğunu (arşiv / yeni yıl) ve carinin / ürünün ADINI söyler (devir-worker iç
+// kimliğin yanına cariAd / urunAd koyar; ad yoksa kimlik yazılmaz); tutarı olmayan Mutabakat maddesi kaç kayıtta tutmadığını yazar.
+const diffText = row =>
+  row.beklenenMinor === undefined
+    ? `${row.yer ? `${row.yer} ` : ""}${row.hesapAdi}${row.adet ? ` ${countText(row.adet)} kayıtta tutmadı` : " tutmadı"}`
+    : `${row.yer ? `${row.yer} ` : ""}${row.hesapAdi || row.hesap}: beklenen ${amountSide(row.beklenenMinor)}, bulunan ${amountSide(row.bulunanMinor)}`;
+// Sıfır tutar yönsüz yazılır ("beklenen 0,00 TL"; "borç yönünde 0,00 TL" değil).
+const amountSide = minor => (Number(minor) ? sideText(minor) : tlText(0));
+const YER = { arsiv: "Arşivde", "yeni-yil": "Yeni yılda" };
 /**
- * Tutmayan değişmezlerden fark listesi (iletinin NE OLDU kısmı için; sıra değişmezlerin sırası, içinde kendi sırası): hesap / alt hesap bakiyesi farkları (beklenen ↔ bulunan),
- * dönem sonucu (590 / 591), Mutabakat Testi'nin tutarlı kırmızı maddeleri (Ana Defter ↔ alt defter), ürün açılış değeri. chart: hesap kodu → ad (general-ledger CHART; çağıran verir —
- * bu dosya defter modülünü içe aktarmaz).
+ * Tutmayan değişmezlerden fark listesi (iletinin NE OLDU kısmı için; sıra değişmezlerin sırası, içinde kendi sırası): hesap / alt hesap / cari bakiyesi farkları (beklenen ↔ bulunan),
+ * kapanıştan sonra kalan gelir / gider bakiyeleri, dönem sonucu (590 / 591), Mutabakat Testi'nin kırmızı maddeleri (tutarlıysa alt defter ↔ Ana Defter, değilse kayıt sayısı), ürün açılış
+ * değeri. chart: hesap kodu → ad (general-ledger CHART; çağıran verir — bu dosya defter modülünü içe aktarmaz). Cari / ürün adı satırın cariAd / urunAd alanından (devir-worker ekler).
  */
 export function degismezFarklari(degismezler = [], chart = {}) {
   const out = [];
   const name = (code, sub = "") => `${sub && sub !== code ? sub : code} ${chart[code] || "Hesabı"}`;
+  const accountName = (key, cariAd) => {
+    const [hesap = "", alt = "", cari = ""] = String(key || "").split("|");
+    return { hesap, hesapAdi: `${name(hesap, alt)}${cari ? (cariAd ? ` — “${cariAd}” carisi` : " (cari)") : ""}` };
+  };
   for (const row of degismezler) {
     if (row?.ok !== false) continue;
     const a = row.ayrinti || {};
-    for (const diff of a.farklar || []) {
-      const [hesap = "", alt = "", cari = ""] = String(diff.anahtar || diff.hesap || "").split("|");
-      out.push({ hesap, hesapAdi: `${name(hesap, alt)}${cari ? " (cari)" : ""}`, beklenenMinor: Number(diff.beklenenMinor) || 0, bulunanMinor: Number(diff.bulunanMinor) || 0 });
-    }
-    if (a.beklenenMinor !== undefined && a.bulunanMinor !== undefined) out.push({ hesap: "590", hesapAdi: "590 / 591 Dönem Net Kârı / Zararı", beklenenMinor: Number(a.beklenenMinor) || 0, bulunanMinor: Number(a.bulunanMinor) || 0 });
+    const yer = YER[row.dosya] || "";
+    for (const diff of a.farklar || []) out.push({ ...accountName(diff.anahtar || diff.hesap, diff.cariAd), yer, beklenenMinor: Number(diff.beklenenMinor) || 0, bulunanMinor: Number(diff.bulunanMinor) || 0 });
+    for (const left of a.hesaplar || []) out.push({ ...accountName(left.anahtar, left.cariAd), yer, beklenenMinor: 0, bulunanMinor: Number(left.minor) || 0 });
+    if (a.beklenenMinor !== undefined && a.bulunanMinor !== undefined) out.push({ hesap: "590", hesapAdi: "590 / 591 Dönem Net Kârı / Zararı", yer, beklenenMinor: Number(a.beklenenMinor) || 0, bulunanMinor: Number(a.bulunanMinor) || 0 });
     for (const red of a.kirmizi || []) {
-      if (red.defter === undefined || red.beklenen === undefined) continue;
-      out.push({ hesap: "", hesapAdi: `Mutabakat Testi'nde ${red.ad || "bir denetim"} (alt defter ↔ Ana Defter)`, beklenenMinor: Math.round(Number(red.beklenen) * 100) || 0, bulunanMinor: Math.round(Number(red.defter) * 100) || 0 });
+      const madde = `Mutabakat Testi'nin “${red.ad || "adsız"}” maddesi`;
+      if (red.defter === undefined || red.beklenen === undefined) out.push({ hesap: "", hesapAdi: madde, yer, adet: Number(red.adet) || 0 });
+      else out.push({ hesap: "", hesapAdi: `${madde} (alt defter ↔ Ana Defter)`, yer, beklenenMinor: Math.round(Number(red.beklenen) * 100) || 0, bulunanMinor: Math.round(Number(red.defter) * 100) || 0 });
     }
     for (const item of a.urunler || []) {
       if (item.planDegerMinor === undefined || item.acilisDegerMinor === undefined) continue;
-      out.push({ hesap: "153", hesapAdi: "153 Ticari Mallar (ürün açılış değeri)", beklenenMinor: Number(item.planDegerMinor) || 0, bulunanMinor: Number(item.acilisDegerMinor) || 0 });
+      out.push({ hesap: "153", hesapAdi: item.urunAd ? `153 Ticari Mallar — “${item.urunAd}” ürününün açılış değeri` : "153 Ticari Mallar (ürün açılış değeri)", yer: YER["yeni-yil"], beklenenMinor: Number(item.planDegerMinor) || 0, bulunanMinor: Number(item.acilisDegerMinor) || 0 });
     }
   }
   return out;
 }
+// KTA-2 (f): değişmezlerin teknik adları (apply.mjs measureInvariants 'ad') ekranda GÖRÜNMEZ — kısa kullanıcı cümlesi. Bilinmeyen ad tek genel cümle olur (teknik ad yine yazılmaz).
+const DEGISMEZ_KISA = new Map([
+  ["Arşivde Kesim Gününden Sonra Satır Yok", "arşivde kesim gününden sonra tarihli kayıt kaldı"],
+  ["Arşivde Kesim Gününden Sonra Ana Defter Maddesi Yok", "arşivin Ana Defter'inde kesim gününden sonra tarihli madde kaldı"],
+  ["Yeni Yılda Kesim Günü ve Öncesi Satır Yok (Budanan Tablolar)", "yeni yılda kesim günü ve öncesi tarihli kayıt kaldı"],
+  ["Yeni Yılda Kesim Günü ve Öncesi Tarihli Ana Defter Maddesi Yok", "yeni yılın Ana Defter'inde kesim günü ve öncesi tarihli madde kaldı"],
+  ["Arşiv Kapanıştan Sonra 6 / 7 Sınıfı Sıfır", "arşivde yıl kapanışından sonra gelir / gider hesaplarında bakiye kaldı"],
+  ["Arşiv 590 / 591 = Planın Dönem Sonucu", "arşivin dönem kârı / zararı beklenenden farklı çıktı"],
+  ["Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiyeleri (Hesap, Alt Hesap, Cari)", "arşivin kapanış bakiyeleri devrin hazırladığı bakiyelerle tutmadı"],
+  ["Arşiv Kilidi ve Donmuş Defter Kapsamı = Kesim Günü", "arşivin Dönem Kilidi kesim gününe kurulamadı"],
+  ["Yeni Yıl Kilidi, Kapsamı ve Devir Tabanı", "yeni yılın Dönem Kilidi kesim gününe kurulamadı"],
+  ["Şemadaki Her Tablonun Devir Kuralı Var", "programın bir kayıt türü için devir kuralı yok"],
+  ["Tablo Sayıları (Arşiv ≤K + Yeni Yıl >K = Devir Öncesi; Dokunulmazlar Aynı)", "arşiv ve yeni yılın kayıt sayıları devirden önceki sayılarla tutmadı"],
+  ["Stok Ürün Ürün: Arşiv Kesim Günü Miktarı = Yeni Yıl Açılışı (Miktar ve Değer)", "ürünlerin yeni yıl açılışı kesim günündeki stokla tutmadı"],
+  ["Her Ürün: Arşiv Kesim Günü Miktarı ve Değeri = Yeni Yıl Açılışı", "ürünlerin yeni yıl açılışı kesim günündeki stokla tutmadı"],
+  ["Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar)", "yeni yılın hesap bakiyeleri devir yapılmamış hâliyle tutmadı"],
+  ["Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı)", "yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı"],
+  ["Mutabakat Testi (Arşiv)", "arşivin Mutabakat Testi kırmızı çıktı"],
+  ["Mutabakat Testi (Yeni Yıl)", "yeni yılın Mutabakat Testi kırmızı çıktı"],
+]);
+/** KTA-2 (f): değişmezin kullanıcıya görünen kısa cümlesi (teknik ad yerine). */
+export const degismezKisaAdi = ad => DEGISMEZ_KISA.get(String(ad || "")) || "";
+/** KTA-2 (f): tutmayan değişmezlerin kısa cümleleri (aynısı bir kez); tanınmayan adlar tek cümlede sayılır (teknik ad yazılmaz). */
+const degismezKisaListesi = adlar => {
+  const known = [...new Set(adlar.map(degismezKisaAdi).filter(Boolean))];
+  const unknown = adlar.filter(ad => !degismezKisaAdi(ad)).length;
+  return unknown ? [...known, unknown === 1 ? "devrin bir iç denetimi tutmadı" : `devrin ${countText(unknown)} iç denetimi tutmadı`] : known;
+};
 
 /** Gidilecek yerler (ekran adları yazım düzeninde; hedef D5 yönlendirme anahtarı). preflight.mjs PREFLIGHT_TARGETS bunun takma adıdır. */
 export const DEVIR_TARGETS = Object.freeze({
@@ -246,24 +286,34 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: KOPYA_GUVENCE,
   }),
-  // 2.5.2 D4a TUR 6 (İş 4; BM-D4A5-1 (3) (b)): NE OLDU'da tutmayan hesap, beklenen ve bulunan tutar (en çok ilk 3 fark — degismezFarklari); "Mutabakat Testi'ni çalıştırın" adımı YALNIZ
-  // canlı dosyanın Mutabakat Testi de kırmızıysa (canliKirmizi: canlının kırmızı denetim adları — devir-worker yalnız bir değişmez tutmayınca ölçer). Canlı yeşilse fark devrin hesabındadır:
-  // kullanıcıya Mutabakat Testi'ni çalıştırması söylenmez (yeşil çıkar, yol göstermez), Devir Raporu'na ve destek ekibine yönlendirilir. Ölçülemediyse (null) adım eskisi gibi kalır (ders 4).
+  // 2.5.2 D4a TUR 6 (İş 4; BM-D4A5-1 (3) (b)): NE OLDU'da tutmayan hesap, beklenen ve bulunan tutar (en çok ilk 3 fark — degismezFarklari); canliKirmizi: canlının kırmızı Mutabakat
+  // maddeleri (devir-worker yalnız bir değişmez tutmayınca ölçer; ölçülemediyse null).
+  // KTA-2 (f) (BAŞ MİMAR NETLEŞTİRMESİ 10.12.2026): (1) Ne Oldu kullanıcı dilinde — tutmayan denetimin kısa cümlesi (teknik ad görünmez; aynı cümle bir kez) ve hangi dosyada hangi hesap /
+  // alt hesap / cari, beklenen ve bulunan (en çok ilk 3 fark); (2) Ne Yapmalı — canlı dosyada da Mutabakat kırmızıysa o maddeyi düzeltme + Mutabakat Testi'ni çalıştırma; canlı yeşilse bunun
+  // bir program hatası olduğu açıkça (destek tek çıkış, nedeniyle); ölçülemediyse Mutabakat adımı kalır (ders 4). Değişmezlerin hesabı DEĞİŞMEZ — yalnız ileti.
   degismez: ({ adlar = [], farklar = [], canliKirmizi = null } = {}) => {
     const shown = farklar.slice(0, 3);
     const live = Array.isArray(canliKirmizi);
     const liveRed = live && canliKirmizi.length > 0;
+    const kisa = degismezKisaListesi(adlar);
+    const what = kisa.length ? `: ${listText(kisa.length > 3 ? [...kisa.slice(0, 3), `${countText(kisa.length - 3)} denetim daha`] : kisa)}` : "";
     const diffs = shown.length ? `. ${shown.length === 1 ? "Fark" : `İlk ${countText(shown.length)} fark`}: ${shown.map(diffText).join("; ")}${farklar.length > shown.length ? ` (ve ${countText(farklar.length - shown.length)} fark daha)` : ""}` : "";
-    const liveList = liveRed ? `${listText(canliKirmizi.slice(0, 3))}${canliKirmizi.length > 3 ? ` ve ${countText(canliKirmizi.length - 3)} madde daha` : ""}` : "";
+    const liveNames = live ? canliKirmizi.slice(0, 3).map(ad => `“${ad}”`) : [];
+    const liveList = liveRed ? listText(canliKirmizi.length > 3 ? [...liveNames, `${countText(canliKirmizi.length - 3)} madde daha`] : liveNames) : "";
+    const base = "Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı";
     return {
       baslik: "Devir Denetimi Tutmadı",
-      neOldu: `Hazırlanan kopyalarda devrin denetimi tutmadı${adlar.length ? `: ${listText(adlar.slice(0, 5))}${adlar.length > 5 ? ` ve ${countText(adlar.length - 5)} denetim daha` : ""}` : ""}${diffs}`,
-      neden: `Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı${live && !liveRed ? ". Canlı dosyanızın Mutabakat Testi yeşil; fark devrin hesabında" : ""}`,
-      neYapmali: liveRed
-        ? [`Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın (canlı dosyada kırmızı: ${liveList})`, "Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin", "Sorun sürerse Devir Raporu'nu destek ekibine iletin"]
+      neOldu: `Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi${what}${diffs}`,
+      neden: liveRed
+        ? `${base}. Canlı dosyanızın Mutabakat Testi'nde de kırmızı madde var (${liveList}); fark büyük olasılıkla bu kayıtlardan geliyor`
         : live
-          ? ["Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin", "Devir Raporu'nu (PDF) destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor"]
-          : ["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın", "Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin", "Sorun sürerse Devir Raporu'nu destek ekibine iletin"],
+          ? `${base}. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır`
+          : base,
+      neYapmali: liveRed
+        ? [`Mutabakat Testi'nde kırmızı maddeyi (${liveList}) açın ve gösterdiği kayıtları düzeltin`, "Mutabakat Testi'ni yeniden çalıştırın; kırmızı madde kalmasın", "Ön İzleme'yi yeniden başlatıp devri yeniden deneyin", "Mutabakat Testi yeşilken devir yine durursa Devir Raporu'nu (PDF) destek ekibine iletin"]
+        : live
+          ? ["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur", "Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde"]
+          : ["Mutabakat Testi'ni çalıştırın; kırmızı madde varsa gösterdiği kayıtları düzeltin", "Ön İzleme'yi yeniden başlatıp devri yeniden deneyin", "Mutabakat Testi yeşilken devir yine durursa Devir Raporu'nu (PDF) destek ekibine iletin"],
       nereye: liveRed || !live ? DEVIR_TARGETS.mutabakatTesti : DEVIR_TARGETS.devirRaporu,
       guvence: KOPYA_GUVENCE,
     };

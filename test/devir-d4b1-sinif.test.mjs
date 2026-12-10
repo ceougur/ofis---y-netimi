@@ -153,7 +153,8 @@ describe("D4b tur 1 — DEVİR NEDEN DURDU: uygulayıcının her nedeni dört al
       assert.match(ileti.metin, /Verileriniz değişmedi/, `${kod}: güvence`);
     }
     assert.match(iletiler.devirUygulamaIletisi("disk-dolu", samples["disk-dolu"]).neOldu, /en az 3,00 GB boş yer gerekiyor, 512,00 MB var/);
-    assert.match(iletiler.devirUygulamaIletisi("degismez", samples.degismez).neOldu, /Arşivde Kesim Gününden Sonra Satır Yok, Tablo Sayıları, A, B ve C ve 2 denetim daha/);
+    // KTA-2 (f): teknik denetim adları görünmez — bilinen ad kısa cümlesiyle, tanınmayanlar tek cümlede sayılır.
+    assert.match(iletiler.devirUygulamaIletisi("degismez", samples.degismez).neOldu, /: arşivde kesim gününden sonra tarihli kayıt kaldı ve devrin 6 iç denetimi tutmadı\.$/);
     assert.match(iletiler.devirUygulamaIletisi("devir-suruyor", samples["devir-suruyor"]).neOldu, /“002 · Örnek Ltd\.” şirketinde/);
     assert.equal(iletiler.devirUygulamaIletisi("bilinmeyen-kod").kod, "beklenmeyen", "bilinmeyen kod → beklenmeyen");
   });
