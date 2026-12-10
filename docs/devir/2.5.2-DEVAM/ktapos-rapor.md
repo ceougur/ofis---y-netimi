@@ -1,6 +1,6 @@
 # KTA-POS — rapor (DEVİR KOD TURU A'nın kalanı; S-KTAX-1 = A)
 
-SÜREN KOŞU: cari kâhini YENİ taraf iki TZ (/root/destek-ortam/ktapos/kahin2.sh cari yeni — ilk deneme ölçüm kilidi beklerken 1700 sn sınırına takıldı, BELİRSİZ, yeniden koşuluyor) + hız ABBA (/root/destek-ortam/ktapos/hiz/hiz.sh UTC "eski yeni yeni eski" abba — ölçüm kilidi sırasında); sonra defter kâhini ve muhasebe sürücüsü. Kesilirse yalnız yarım kalan (kâhin × taraf × TZ / hız koşusu) yeniden.
+SÜREN KOŞU: güncel dal uçlarıyla ikinci kuru birleşim sınaması (etkileşen 26 dosya, iki TZ — /root/destek-ortam/ktapos/birlesik-kos.sh). Kesilirse yalnız o yeniden.
 
 Taban: `t252-kta2-taban` (2b5262568). Dal: `claude/ajan-252-ktapos`. Tasarım notu: `docs/devir/2.5.2-DEVAM/ktapos-tasarim.md` (387be0e7b).
 
@@ -182,17 +182,47 @@ E2E komşuları (11): senaryo-d5-devir-252, d5-v251-devir-252, d5t2-devirsiz, d5
 Bekçi: bank/pos.mjs ve bank/repair.mjs DEĞİŞMEDİ. Göç yazılmadığı için şema kapısı / geri yükleme komşu sayılmadı.
 Yük: komşu koşuları sırasında yük çoğunlukla 4–8 / 4 çekirdek (başka ajanların kâhin / mutasyon koşuları); 05:29 UTC'de ortak bellek sınırı doldu (OOM) — benim o an koşum yoktu; sonraki koşuların hiçbiri sinyal 9 / beklenmedik çıkışla düşmedi.
 
-## 15. HIZ
+## 15. HIZ (ders 47 / 53; 100 bin TAZE kopya her koşuda; `flock -x` ölçüm kilidi; TZ=UTC; `docs/kanit/2026-12-10/ktapos-hiz/`)
 
-(Ölçüm kilidi sırasında — sonuç gelince yazılır.)
+ABBA (eski = taban, yeni = KTA-POS; sıra eski · yeni · yeni · eski; 07:37–08:06 UTC; 1 dk yük her koşuda 1,27–1,45 → GEÇERLİ). Ortalama (iki koşu) ms; olay döngüsü en çok; yanıt özeti (zaman alanları hariç) eski = yeni:
+
+| Ölçüm | eski ort | yeni ort | fark | döngü en çok (eski / yeni) | özet eski = yeni |
+| --- | --- | --- | --- | --- | --- |
+| Cari Listesi (devirsiz) | 521 | 556 | +6,8 % | 9269 / 9966 (ilk ısınma çağrısı) | EVET |
+| Cari Kartı (devirsiz) | 110 | 120 | +9,5 % | 123 / 126 | EVET |
+| Alacak Yaşlandırma (devirsiz) | 1392 | 1364 | −2,0 % | 1412 / 0 | EVET |
+| Mutabakat (devirsiz) | 5475 | 6104 | +11,5 % | 5738 / 0 | EVET |
+| Ana Defter / Hesap Mizanı (devirsiz) | 2318 | 2434 | +5,0 % | 0 / 0 | EVET |
+| Alt Hesap Mizanı (devirsiz) | 2 | 4 | +2 ms | 367 / 0 | EVET |
+| Banka › POS (devirsiz) | 1 | 1 | 0 | 0 / 0 | EVET |
+| Kasa tahsilat raporu (cari-tahsilat, devirsiz) | 1136 | 1134 | −0,1 % | 1137 / 1017 | EVET |
+| Kasa hareketleri (devirsiz) | 708 | 713 | +0,8 % | 0 / 0 | EVET |
+| Devir ön izleme (2.) | 14006 | 13656 | −2,5 % | — | — |
+| Kuru koşu | 43521 | 43686 | +0,4 % | — | — |
+| Ön izleme (3.) | 13614 | 13679 | +0,5 % | — | — |
+| Devir Raporu PDF / Excel | 1742 / 476 | 1496 / 323 | −14 % / −32 % | 1832 / 1494 | — |
+| Takaslı devir | 49614 | 43988 | −11,3 % | — | — |
+| Yeni yıl Mutabakat | 2304 | 2199 | −4,5 % | — | — |
+| Devirli Cari Listesi / Kartı | 514 / 16 | 536 / 16 | +4,3 % / 0 | 767 / 614 | EVET |
+| Devirli Alacak Yaşlandırma | 1027 | 1039 | +1,2 % | 0 / 1024 | EVET |
+| Devirli Mutabakat | 1724 | 1777 | +3,1 % | 1817 / 1822 | EVET |
+| Devirli Ana Defter | 919 | 904 | −1,7 % | 979 / 1045 | EVET |
+| Devirli Kasa tahsilat raporu | 430 | 500 | +70 ms | 433 / 539 | EVET |
+| Devirli kalıcı Devir Raporu | 59 | 54 | −9,3 % | 47 / 34 | HAYIR — dört koşunun dördü de birbirinden farklı (eski1 ≠ eski2): raporda oluşturma zamanı / koşu kimliği var |
+
+DEVİRSİZ DOSYA: bütün okumaların yanıt özeti eski = yeni (Banka › POS, Hesap Mizanı, Alt Hesap Mizanı, Kasa tahsilat raporu, Cari Listesi, Mutabakat dahil) → hiçbir sayı değişmedi. Devirsiz Mutabakat'ın +11,5 %'i: eski koşular 5736 / 5214, yeni 5799 / 6410 (aralıklar örtüşüyor); bu yol değişen kodu ÇALIŞTIRMIYOR (Mutabakat devir modüllerini yalnız uygulama açılışında yükler; değişen işlevler yalnız devir planında / kopyasında) → ölçüm gürültüsü sayıldı; POS türevinde de eski 5932 / yeni 6603. BM-HIZ-D2 'bu civarda' kuralıyla KABUL önerilir; ana oturum yeniden ölçerse yalnız bu satır yeter.
+
+POS TÜREVİ (OLC_POS=20; 08:30–08:58 UTC; yük 1,22–1,81 GEÇERLİ): 20 kısmi (15.10, 3 taksit, iki aktarım ≤K), 20 cari, 20 fatura peşini (30.12), 5 taksit kartı (15'i "Taksit kartı bulunamadı" — ölçüm betiğinin kart seçimi; bekleyen sayısını etkilemez) → K'de 65 bekleyen. ESKİ kod ön izlemede DURUR (`pos-bekleyen-kismi`, 15301 ms — beklenen); YENİ: ön izleme 14692 ms DURDURMAZ, kuru koşu 51841 ms (kırmızı değişmez YOK), takas 52018 ms, Devir Raporu PDF 2051 ms / Excel 253 ms, 'Bekleyen POS' 6 satır, yeni yıl Mutabakat 99 / 99, yeni yılda POS izi 60 satır. Eski kod bu veride devir yapamadığı için ABBA yok; karşılaştırma KTA-X'in 50 bekleyenli ölçümü (kuru koşu 57468 / takas 56598 ms) — aynı civar.
 
 ## 16. KÂHİN / SÜRÜCÜ (kâhin DEĞİŞMEDİ)
 
 | Kâhin | Taban UTC | Taban Istanbul | Yeni UTC | Yeni Istanbul |
 | --- | --- | --- | --- | --- |
-| cari (`test:kahin-cari`) | 129 senaryo, 29806/29806 (7 bilinen sınır, 611 yapım aşaması), 0 fark | aynı | (koşuluyor) | (koşuluyor) |
-| defter (`test:kahin-defter`) | (sırada) | | | |
-| muhasebe sürücüsü | (sırada) | | | |
+| cari (`test:kahin-cari`) | 129 senaryo, 30417 denetim, 0 fark; 29806/29806 (7 bilinen sınır, 611 yapım aşaması) | aynı | aynı | aynı |
+| defter (`test:kahin-defter`) | 187 denetim, 0 fark, 0 yakalanmayan mutasyon | aynı | aynı | aynı |
+| muhasebe sürücüsü (tek koşuda iki TZ) | 21484 / 20898 geçti / 154 başarısız / 432 atlanan (çıkış 1) | (aynı koşuda) | AYNI: 387 senaryo satırı, 166 FARK satırı, BEKLEYEN KURAL FARKLARI satırı bayt bayt aynı | (aynı koşuda) |
+
+Sürücünün 154 kırmızısı TABANDA da aynı (bu turla ilgisiz; kâhin bakımı / yapım aşaması). Cari kâhininin yeni tarafı ilk iki denemede ölçüm kilidi kuyruğunda 1700 / 3600 sn bekleme sınırına takıldı (çıkış 124 / 75; biri arka plan iş sınırında durduruldu) — BELİRSİZ sayıldı, uzun beklemeyle yeniden koşuldu (`docs/kanit/2026-12-10/ktapos-kahin/kahin-ozet.txt`).
 
 ## 17. KURU BİRLEŞİM
 
