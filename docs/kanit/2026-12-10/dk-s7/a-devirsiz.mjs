@@ -18,6 +18,7 @@ const log = [];
 const step = async (label, promise) => {
   const r = await promise;
   log.push([label, r.status, r.status === 200 ? "" : JSON.stringify(r.data).slice(0, 300)]);
+  if (r.status !== 200) console.error("ADIM", label, r.status, JSON.stringify(r.data).slice(0, 300));
   return r.data;
 };
 const open = { cash: [], cheques: [], endorse: [], rest: "open" };
@@ -34,24 +35,31 @@ try {
   const C = await cari("Cem Müşteri");
   const D = await cari("Deniz Müşteri");
   const U = (await must("ürün", api.post("/api/workspace/stock", { name: "Ürün Bir", unit: "Adet", minQty: "", unitPrice: "", openingQty: "", openingCash: false, openingDate: "" }))).id;
+  at("2026-01-05");
   await must("U giriş", api.post(`/api/workspace/stock/${U}/moves`, { pay: "none", note: "giriş", kind: "in", qty: "50", unitPrice: "100", date: "2026-01-05" }));
   const inv = async (label, body) => step(label, api.post("/api/workspace/invoices", { payment: open, force: true, cashForce: true, ...body }));
   at("2026-02-10");
   const f1 = await inv("A satış 1", { kind: "sale", accountId: A, issueDate: "2026-02-10", dueDate: "2026-03-10", lines: [{ itemId: U, name: "Ürün Bir", qty: 4, unitPrice: 500, discountRate: 0, vatRate: 20 }] });
+  at("2026-03-01");
   const f2 = await inv("A satış 2", { kind: "sale", accountId: A, issueDate: "2026-03-01", dueDate: "2026-04-01", lines: [{ name: "Hizmet", qty: 1, unitPrice: 1000, discountRate: 0, vatRate: 20 }] });
-  const p1 = await inv("B alış", { kind: "purchase", accountId: B, issueDate: "2026-03-05", dueDate: "2026-04-05", lines: [{ itemId: U, name: "Ürün Bir", qty: 10, unitPrice: 90, discountRate: 0, vatRate: 20 }] });
+  at("2026-03-05");
+  const p1 = await inv("B alış", { kind: "purchase", number: "ALS-1", accountId: B, issueDate: "2026-03-05", dueDate: "2026-04-05", lines: [{ itemId: U, name: "Ürün Bir", qty: 10, unitPrice: 90, discountRate: 0, vatRate: 20 }] });
   at("2026-03-20");
   await step("A tahsilat 1000", api.post(`/api/workspace/accounts/${A}/entries`, { kind: "in", amount: "1000", date: "2026-03-20", method: "cash", similarOk: true }));
   const d1 = await step("f1 detay", api.get(`/api/workspace/invoices/${f1.id}`));
+  at("2026-04-02");
   await inv("A iade kilit öncesi", { kind: "sale_return", originalId: f1.id, issueDate: "2026-04-02", lines: [{ originLineId: d1.lines[0].id, qty: 1 }] });
   const dp = await step("p1 detay", api.get(`/api/workspace/invoices/${p1.id}`));
+  at("2026-04-03");
   await inv("B alış iadesi", { kind: "purchase_return", originalId: p1.id, issueDate: "2026-04-03", lines: [{ originLineId: dp.lines[0].id, qty: 2 }] });
   at("2026-04-15");
   const plan = await step("C kart", api.post("/api/workspace/plans", { accountId: C, name: "Cem Müşteri", total: "3.000", mode: "auto", count: 3, firstDue: "2026-05-01", registeredOn: "2026-04-15" }));
+  at("2026-05-02");
   await step("C kart tahsilat", api.post(`/api/workspace/plans/${plan.id}/entries`, { kind: "in", amount: "1000", date: "2026-05-02", method: "cash", cashForce: true }));
   at("2026-05-10");
   await step("D borç", api.post(`/api/workspace/accounts/${D}/entries`, { kind: "debt", amount: "9000", date: "2026-05-10", note: "Hizmet", similarOk: true }));
   await step("D POS 3 taksit", api.post(`/api/workspace/accounts/${D}/entries`, { kind: "in", amount: "1200", date: "2026-05-10", note: "POS", method: "card", posId: pos.id, posInstallments: 3, similarOk: true }));
+  at("2026-05-12");
   const f3 = await inv("D POS faturası", { kind: "sale", accountId: D, issueDate: "2026-05-12", dueDate: "2026-06-12", lines: [{ name: "Hizmet", qty: 1, unitPrice: 1000, discountRate: 0, vatRate: 20 }], payment: { cash: [{ amount: 600, method: "card", posId: pos.id, lineKey: "p1", posInstallments: 1 }], cheques: [], endorse: [], rest: "open" } });
   for (const day of ["2026-06-20", "2026-07-20"]) {
     clock.set(`${day}T23:00:00+03:00`);
@@ -61,16 +69,20 @@ try {
   for (const month of ["2026-02", "2026-03", "2026-04", "2026-05"]) await step(`KDV ${month}`, api.post("/api/workspace/tax/vat-offset", { month }));
   await step("kilit 2026-05-31", api.put("/api/admin/period-lock", { lockedUntil: "2026-05-31", force: true }));
   // kilitten sonra: kilitli dönem faturasına iade + aynı gün tahsilat (ders 31), A'nın 2. faturasına kısmi iade
-  at("2026-06-15");
-  await inv("A iade kilit sonrası (f1)", { kind: "sale_return", originalId: f1.id, issueDate: "2026-06-15", lines: [{ originLineId: d1.lines[0].id, qty: 1 }] });
-  await step("A aynı gün tahsilat", api.post(`/api/workspace/accounts/${A}/entries`, { kind: "in", amount: "300", date: "2026-06-15", method: "cash", similarOk: true }));
+  at("2026-07-27");
+  await inv("A iade kilit sonrası (f1)", { kind: "sale_return", originalId: f1.id, issueDate: "2026-07-27", lines: [{ originLineId: d1.lines[0].id, qty: 1 }] });
+  await step("A aynı gün tahsilat", api.post(`/api/workspace/accounts/${A}/entries`, { kind: "in", amount: "300", date: "2026-07-27", method: "cash", similarOk: true }));
   const d2 = await step("f2 detay", api.get(`/api/workspace/invoices/${f2.id}`));
-  await inv("A iade f2 kısmi", { kind: "sale_return", originalId: f2.id, issueDate: "2026-06-16", lines: [{ originLineId: d2.lines[0].id, qty: 0.5 }] });
+  at("2026-07-28");
+  await inv("A iade f2 kısmi", { kind: "sale_return", originalId: f2.id, issueDate: "2026-07-28", lines: [{ originLineId: d2.lines[0].id, qty: 0.5 }] });
   const d3 = await step("f3 detay", api.get(`/api/workspace/invoices/${f3.id}`));
-  await inv("D iade (POS'lu fatura)", { kind: "sale_return", originalId: f3.id, issueDate: "2026-07-26", lines: [{ originLineId: d3.lines[0].id, qty: 0.2 }] });
+  at("2026-07-29");
+  await inv("D iade (POS'lu fatura)", { kind: "sale_return", originalId: f3.id, issueDate: "2026-07-29", lines: [{ originLineId: d3.lines[0].id, qty: 0.2 }] });
   at("2026-08-10");
   await inv("A satış 3", { kind: "sale", accountId: A, issueDate: "2026-08-10", dueDate: "2026-09-10", lines: [{ itemId: U, name: "Ürün Bir", qty: 2, unitPrice: 600, discountRate: 0, vatRate: 20 }] });
+  at("2026-08-11");
   await step("U stok çıkış", api.post(`/api/workspace/stock/${U}/moves`, { pay: "none", note: "fire", kind: "out", qty: "1", date: "2026-08-11" }));
+  at("2026-08-12");
   await step("A tahsilat 2", api.post(`/api/workspace/accounts/${A}/entries`, { kind: "in", amount: "500", date: "2026-08-12", method: "cash", similarOk: true }));
   clock.set(NOW);
 

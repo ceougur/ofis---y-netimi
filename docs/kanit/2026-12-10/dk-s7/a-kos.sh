@@ -2,7 +2,7 @@
 # dk-s7 (a) koşucu: yük ≤ 4 olana kadar bekler (en çok 40 dk), sonra iki kod × iki saat dilimi, yük kilidiyle.
 # Kullanım: bash a-kos.sh <betik.mjs> <çıktı-öneki>
 B=$1; O=$2
-YENI=/home/user/ofis---y-netimi/.claude/worktrees/agent-ab8dc18e9383e1a8b
+YENI=${YENI:-/home/user/ofis---y-netimi/.claude/worktrees/agent-a1a9c2810013d71d2}
 ESKI=${ESKI:-/root/destek-ortam/dk-s7/eski}
 export TMPDIR=/root/destek-ortam/dk-s7/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9
 son=$(( $(date +%s) + 2400 ))
