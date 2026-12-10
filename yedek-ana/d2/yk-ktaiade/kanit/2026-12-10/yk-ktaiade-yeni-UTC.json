@@ -1,0 +1,32 @@
+{
+  "ad": "yk-ktaiade-yeni-UTC",
+  "komut": "node --test --test-concurrency=2 test/devir-ktaiade-a-acik.test.mjs test/devir-ktaiade-b-iade.test.mjs test/devir-ktaiade-b-yenile.test.mjs test/devir-ktaiade-b-alis.test.mjs test/devir-ktaiade-b-v251.test.mjs test/devir-ktaiade-c-iade-kalemi.test.mjs",
+  "commit": "b3f69c1e59e86d61a7929e64ef0c8afcd21a1b72",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T11:42:07.898Z",
+  "sure_sn": 10,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 19,
+    "gecen": 19,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/yk-ktaiade/kanit/2026-12-10/yk-ktaiade-yeni-UTC.log",
+  "klasor": "/root/destek-ortam/ana-yk/ktaiade-yeni",
+  "ham_cikti_sha256": "e1c00c55df91af197f69f630c8025b6d20ce878560c543d8b14a219c3af87f69",
+  "ham_cikti_bayt": 27162
+}

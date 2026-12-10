@@ -1,2 +1,4 @@
 11:41:55 BAŞLADI; yük 2.48 3.09 4.32 3/171 20361; disk 31G; grup bellek 10276 / 13674 MB, failcnt 3779669
 11:42:05 KOPYALAR: YENİ b3f69c1e5 (v2.5.1 görünür), ESKİ 2b5262568 + 9 dosya; ürün kodu farkı taban↔uç:  7 files changed, 459 insertions(+), 33 deletions(-)
+11:42:07 BAŞLA yk-ktaiade-yeni-UTC (TZ=UTC) yük 2.23 3.01 4.27; grup bellek 12700 / 13674 MB, failcnt 3779669
+11:42:17 BİTTİ yk-ktaiade-yeni-UTC çıkış 0; # tests 19 # pass 19 # fail 0 # cancelled 0 # skipped 0 ; grup bellek 12431 / 13674 MB, failcnt 3779669
