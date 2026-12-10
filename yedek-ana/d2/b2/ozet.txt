@@ -18,3 +18,4 @@
 22:34:04 BİTTİ b2-eski-muh-Europe_Istanbul çıkış 0;     susmalar(eski): null      kt elle {"KS": {"kapali": false, "taksitler": [{"vade": "2027-02-01", "tutar": 20000, "kalan": 0}, {"vade": "2027-03-01", "tutar": 20000, "kalan": 10000}, {"vade": "2027-04-01", "tutar": 20000, "kalan": 20000         eski {"KS": {"kapali": false, "taksitler": [{"vade": 
 22:35:48 BAŞLA b2-yapim-yaz-UTC (TZ=UTC) yük 3.10 3.64 3.48
 22:48:13 BİTTİ b2-yapim-yaz-UTC çıkış 1;   ✖ [BULGU BAŞ MİMAR] k1:cari:M14:acikToplam: program 30000 · kâhin 20000 (KS8.1: carinin açık kalemlerinin işaretli toplamı)  [kanit] b2-yapim-yaz-UTC: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok · commit 7244baf +113 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5 
+22:48:15 YAPIM: önce 622 kayıt, sonra 622 kayıt
