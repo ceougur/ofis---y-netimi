@@ -1,0 +1,62 @@
+{
+ "toplam": 41,
+ "farklar": [
+  {
+   "anahtar": "k1:fatura:SIP:acik",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)",
+   "sinif": "İNCELE",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:fatura:SIP:gosterilen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "İNCELE",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:fatura:SIP:liste:gosterilen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "İNCELE",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:fatura:SIR:acik",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)",
+   "sinif": "İNCELE",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:fatura:SIR:gosterilen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "İNCELE",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:fatura:SIR:liste:gosterilen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "İNCELE",
+   "sinif246": "2.5.0 kararıyla değişen"
+  }
+ ],
+ "bilinen": [],
+ "hatalar": [],
+ "yapimAsamasi": []
+}
