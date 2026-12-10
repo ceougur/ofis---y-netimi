@@ -1,0 +1,16 @@
+diff --git a/server/lib/integrity.mjs b/server/lib/integrity.mjs
+index 0ce1e5be1..716d41cc2 100644
+--- a/server/lib/integrity.mjs
++++ b/server/lib/integrity.mjs
+@@ -641,7 +641,10 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock =
+       for (const [party, value] of atLock) if (!party.startsWith("plan:") && !seen.has(party) && value) { wrong.push(`${party}: listede yok, defterde ${value / 100}`); difference += value; }
+       if (wrong.length) {
+         const day = lockDay.split("-").reverse().join(".");
+-        checks.push({ code: "party:accounts-at-lock", name: "Kilit Günündeki Cari Bakiyeleri (Ana Defter = Cari Ekstresi)", ok: false, count: wrong.length, difference: roundMoney(difference / 100), sample: wrong.slice(0, 5), lock: lockDay, hint: `Kilitli dönemde carinin defteri ile cari ekstresi ayrıştı: ${wrong.length} carinin ${day} günündeki bakiyesi Ana Defter'de ve Cari Ekstresi'nde farklı. Kilitli dönemin kayıtları değişmemeli; destek ekibine başvurun.` });
++                // S7-B1 önerisi (BAŞ MİMAR KARARI GEREKİYOR): aynı taramada donmuş defter kaynağın kapı dışı değiştiğini bildiriyorsa (ledger:snapshot — uyarı) fark o olayın izidir:
++        // ağırlık ve öğüt onunla aynı (Kilidi Aç → Yeniden Kilitle farkı kapatır); bildirmiyorsa (program içi ayrışma) bugünkü gibi sapma.
++        const frozenChanged = checks.some(item => item.code === "ledger:snapshot" && !item.ok);
++        checks.push({ code: "party:accounts-at-lock", name: "Kilit Günündeki Cari Bakiyeleri (Ana Defter = Cari Ekstresi)", ok: false, count: wrong.length, difference: roundMoney(difference / 100), sample: wrong.slice(0, 5), lock: lockDay, ...(frozenChanged ? { severity: "warning" } : {}), hint: frozenChanged ? `Kilitli dönemde carinin defteri ile cari ekstresi ayrıştı: ${wrong.length} carinin ${day} günündeki bakiyesi Ana Defter'de ve Cari Ekstresi'nde farklı. Kilitli dönemin kaynak kayıtları dondurmadan sonra programın dışından değişti (Donmuş Defter denetimi); yönetici kilidi açıp yeniden kilitleyince güncel veri donar.` : `Kilitli dönemde carinin defteri ile cari ekstresi ayrıştı: ${wrong.length} carinin ${day} günündeki bakiyesi Ana Defter'de ve Cari Ekstresi'nde farklı. Kilitli dönemin kayıtları değişmemeli; destek ekibine başvurun.` });
+       }
+       lap("partyAtLock");
+     }

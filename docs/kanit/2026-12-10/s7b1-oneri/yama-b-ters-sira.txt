@@ -1,0 +1,15 @@
+diff --git a/server/lib/accounts.mjs b/server/lib/accounts.mjs
+index ca4d7ddf4..4f001edfe 100644
+--- a/server/lib/accounts.mjs
++++ b/server/lib/accounts.mjs
+@@ -166,7 +166,9 @@ export function accountLedger(entries = [], plans = []) {
+       const devirOpening = devirCard && entry === devirEntry;
+       // 2.5.2 D4a TUR 13 — O1 (S-DKA611-1 = A, BM-SORU-13): 2.5.0'dan önceki kuralla (2.4.9) kilitlenmiş dönemin iki yanına düşen kart (pinnedOld — Ana Defter'in AYNI kararı,
+       // lib/ledger-opening.mjs oldRulePinnedPlans; kartı kuran yükleyici işaretler) "Excel'de ödenmiş" kısmı cari tarafta da yükleme gününde kalır (2.5.1'deki gibi; Ana Defter'le uyumlu).
+-      const excelPaid = excelOpening(entry) && opened < String(entry.date || "") && Number(plan.pinnedOld) !== 1;
++      // S7-B1 önerisi (S-SUR7-1 = A "modül = defter"; genel defter kartı her sırada Kayıt Tarihi'nde T − P yazar — lib/general-ledger.mjs): Kayıt Tarihi yükleme gününden SONRA
++      // olan kartta da (Excel yüklemesinden sonra Kayıt Tarihi ileri düzeltilmiş — ters sıra) ödenmiş kısım cari defterde Kayıt Tarihi'nde.
++      const excelPaid = excelOpening(entry) && opened !== String(entry.date || "") && Number(plan.pinnedOld) !== 1;
+       const iz = devirCard && excelOpening(entry);
+       const traced = posIz(entry);
+       lines.push({

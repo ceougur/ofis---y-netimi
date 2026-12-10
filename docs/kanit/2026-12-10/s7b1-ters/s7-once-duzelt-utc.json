@@ -1,0 +1,195 @@
+{
+  "kod": "/root/destek-ortam/s7b1/s7",
+  "kip": "once-duzelt",
+  "tz": "UTC",
+  "adimlar": [
+    {
+      "ad": "Gün A Excel yükleme",
+      "status": 200,
+      "created": 1,
+      "hata": ""
+    },
+    {
+      "ad": "Gün M Kayıt Tarihi 15.01.2026",
+      "status": 200,
+      "hata": ""
+    },
+    {
+      "ad": "kart",
+      "registeredOn": "2026-01-15"
+    },
+    {
+      "ad": "Gün B kilit",
+      "status": 200
+    },
+    {
+      "ad": "Gün B Mutabakat + kilit günü",
+      "mutabakat": {
+        "status": 200,
+        "ok": false,
+        "failures": [
+          {
+            "code": "party:accounts-at-lock",
+            "name": "Kilit Günündeki Cari Bakiyeleri (Ana Defter = Cari Ekstresi)",
+            "count": 1,
+            "difference": 600,
+            "sample": [
+              "1 Ters Kart: defter 0 / cari ekstresi -600"
+            ],
+            "hint": "Kilitli dönemde carinin defteri ile cari ekstresi ayrıştı: 1 carinin 31.12.2025 günündeki bakiyesi Ana Defter'de ve Cari Ekstresi'nde farklı. Kilitli dönemin kayıtları değişmemeli; destek ekibine başvurun."
+          }
+        ]
+      },
+      "farkli": "Ters Kart: defter 0 / cari ekstresi -600\"],\"hint\":\"Kilitli dönemde carinin defteri ile cari ekstresi ayrıştı: 1 carinin 31.12.2025 günündeki bakiyesi Ana Defter'de ve Cari Ekstresi'nde farklı. Kilitli dönemin kayıtları değişmemeli; destek ekibine başvurun.\""
+    }
+  ],
+  "incele": {
+    "etiket": "ters-once-duzelt",
+    "tz": "UTC",
+    "lock": "2025-12-31",
+    "at": "2026-12-10T14:23:59.342Z",
+    "mutabakat": {
+      "status": 200,
+      "ok": false,
+      "failures": [
+        {
+          "code": "party:accounts-at-lock",
+          "name": "Kilit Günündeki Cari Bakiyeleri (Ana Defter = Cari Ekstresi)",
+          "count": 1,
+          "difference": 600,
+          "sample": [
+            "1 Ters Kart: defter 0 / cari ekstresi -600"
+          ],
+          "hint": "Kilitli dönemde carinin defteri ile cari ekstresi ayrıştı: 1 carinin 31.12.2025 günündeki bakiyesi Ana Defter'de ve Cari Ekstresi'nde farklı. Kilitli dönemin kayıtları değişmemeli; destek ekibine başvurun."
+        }
+      ]
+    },
+    "coverage": "2025-12-31",
+    "cariMizaniBaslik": [
+      "Cari No",
+      "Cari",
+      "Tür",
+      "Devir",
+      "Borç",
+      "Alacak",
+      "Bakiye",
+      "Durum"
+    ],
+    "hesapMizaniBaslik": [
+      "Hesap",
+      "Hesap Adı",
+      "Devir",
+      "Borç",
+      "Alacak",
+      "Bakiye",
+      "Yön"
+    ],
+    "hesap120": null,
+    "cariMizaniToplam": 1,
+    "cariSayisi": 1,
+    "cariToplamKilit": -600,
+    "anaDefterCariToplamKilit": 0,
+    "farkliSayisi": 1,
+    "farkli": [
+      {
+        "id": "account-03559425-51a7-4c17-a1b0-174077fff378",
+        "ref": "1",
+        "ad": "Ters Kart",
+        "tur": "customer",
+        "anaDefter": 0,
+        "anaDefterSql": 0,
+        "cariEkstresi": -600,
+        "fark": 600,
+        "cariMizani": [
+          "1",
+          "Ters Kart",
+          "Müşteri",
+          "0,00 TL",
+          "0,00 TL",
+          "600,00 TL",
+          "600,00 TL",
+          "Alacaklı"
+        ],
+        "ekstreSatirlari": [
+          [
+            "01.01.2025",
+            "Devir",
+            "Dönem başı bakiye",
+            "",
+            "",
+            "0,00 TL"
+          ],
+          [
+            "10.11.2025",
+            "Açılış (devir) · 1. taksit",
+            "Excel'de ödenmiş (açılış)",
+            "",
+            "500,00 TL",
+            "500,00 TL A"
+          ],
+          [
+            "10.11.2025",
+            "Açılış (devir) · 2. taksit",
+            "Excel'de ödenmiş (açılış)",
+            "",
+            "100,00 TL",
+            "600,00 TL A"
+          ]
+        ],
+        "ekstreBaslik": [
+          "Tarih",
+          "İşlem",
+          "Açıklama",
+          "Borç",
+          "Alacak",
+          "Bakiye"
+        ],
+        "defterSatirlari": [],
+        "canliSatirlar": [
+          {
+            "entry": "plan:plan-6297f562-2014-477a-a0c7-78b9b1468f51",
+            "date": "2026-01-15",
+            "source": "Taksit kartı açılışı (Excel / tablo)",
+            "account": "120",
+            "net": 2400
+          }
+        ],
+        "cariSatirlari": [
+          {
+            "date": "2025-11-10",
+            "kind": "plan-in",
+            "id": "plan-entry:entry-262c8890-2ef7-4970-b774-7a08c3c78587",
+            "desc": "Excel'de ödenmiş (açılış)",
+            "debit": 0,
+            "credit": 500
+          },
+          {
+            "date": "2025-11-10",
+            "kind": "plan-in",
+            "id": "plan-entry:entry-b74f1cd6-81f0-484d-9c36-2ae9b2dffcb7",
+            "desc": "Excel'de ödenmiş (açılış)",
+            "debit": 0,
+            "credit": 100
+          },
+          {
+            "date": "2026-01-15",
+            "kind": "plan",
+            "id": "plan:plan-6297f562-2014-477a-a0c7-78b9b1468f51",
+            "desc": "Ters Kart · 6 taksit",
+            "debit": 3000,
+            "credit": 0
+          }
+        ]
+      }
+    ],
+    "integrityLog": [
+      {
+        "at": "2026-11-10T09:00:00.000Z",
+        "action": "scan",
+        "codes": [
+          "party:accounts-at-lock|600|1"
+        ]
+      }
+    ]
+  }
+}

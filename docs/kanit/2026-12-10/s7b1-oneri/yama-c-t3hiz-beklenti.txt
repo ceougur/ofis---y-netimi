@@ -1,0 +1,22 @@
+diff --git a/test/t3hiz-esdegerlik-250.test.mjs b/test/t3hiz-esdegerlik-250.test.mjs
+index d6123bb46..fcf15d733 100644
+--- a/test/t3hiz-esdegerlik-250.test.mjs
++++ b/test/t3hiz-esdegerlik-250.test.mjs
+@@ -241,11 +241,16 @@ describe("2.5.0 TEK ADAY HIZ (t3hiz): şüpheli ↔ kuyruk ayırıcısının ön
+     return { text: JSON.stringify(out), label: labeller(store) };
+   }
+   // Aşama: belleksiz ↔ bellekli soğuk ↔ bellekli ılık AYNI; hakemle AYNI (normalleştirilmiş).
++  const KTB_BEKLENEN = { "5 store dışı yazım": ["party:accounts-at-lock "] };
+   async function stage(name, co = "") {
+     memoOff(true);
+     // Mutabakat Testi bulguları aşamada BİR kez, dökümlerden önce: tarama durum tutar (bozulmayı ilk taramada bildirir, aynı veri durumunda sonraki taramada bildirmez — belleksiz iki
+     // taramada da öyle; bu düzeltmeden bağımsız), karşılaştırma sırası sonucu değiştirmesin.
+-    const integrity = (app(co).integrity.scan().findings || []).map(f => `${f.code} ${f.key || ""}`).sort();
++    // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.2 KTB — party:accounts-at-lock, hakemden sonra eklenen tam tarama denetimi): hakem bu denetimden önce üretildi; karşılaştırmaya girmez,
++    // varlığı aşama başına ayrıca beklenir (KTB_BEKLENEN) — store dışı yazım kilitli dönemin cari bakiyesini değiştirir, denetim onu bulmalı.
++    const integrityAll = (app(co).integrity.scan().findings || []).map(f => `${f.code} ${f.key || ""}`).sort();
++    const integrity = integrityAll.filter(item => !item.startsWith("party:accounts-at-lock "));
++    if (!WRITE) assert.deepEqual(integrityAll.filter(item => item.startsWith("party:accounts-at-lock ")), KTB_BEKLENEN[name] || [], `${name}: Kilit Günündeki Cari Bakiyeleri denetimi`);
+     const off = await dump(co);
+     memoOff(false);
+     const cold = await dump(co);
