@@ -118,7 +118,8 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
         balances: balancesOf(entries),
         balancesK: balancesOf(entries, { to: job.K }),
         counts: tableCountsOf(pristine, job.K),
-        stockQty: new Map(pristine.all("SELECT item_id AS urun, CAST(ROUND(SUM(CASE kind WHEN 'in' THEN qty ELSE -qty END) * 1000) AS INTEGER) AS q FROM stock_moves WHERE date <= ? GROUP BY item_id", job.K).map(row => [row.urun, Number(row.q) || 0])),
+        // KTA-POS2 (göç 67): önceki devrin bekleyen POS izi (stok satışı, devir_role 'pos') miktar değil — okuyucu tablosu.
+        stockQty: new Map(pristine.all(`SELECT item_id AS urun, CAST(ROUND(SUM(CASE kind WHEN 'in' THEN qty ELSE -qty END) * 1000) AS INTEGER) AS q FROM stock_moves WHERE date <= ?${pristine.all("PRAGMA table_info(stock_moves)").some(c => c.name === "devir_role") ? " AND devir_role = ''" : ""} GROUP BY item_id`, job.K).map(row => [row.urun, Number(row.q) || 0])),
         lock: ps.period.lockedUntil() || "",
         floorRows: floorRowsOf(pristine, job.K),
       };
@@ -168,7 +169,8 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     }
     // 7. Değişmezler (iki kopyada).
     const writtenRows = {};
-    for (const table of ["account_entries", "cash_entries", "stock_moves", "plan_entries", "fin_events", "cheque_events", "vat_openings", "payment_openings", "vat_invoice_openings"]) writtenRows[table] = Number(yeniStore.get(`SELECT COUNT(*) AS n FROM ${table} WHERE devir_run = ?`, runId).n) || 0;
+    // KTA-POS2 (göç 67): payments'ta artık bekleyen POS izi (kayıt tahsilatı) kalır — 'tablo-sayilari' yazılanı sayar.
+    for (const table of ["account_entries", "cash_entries", "stock_moves", "plan_entries", "fin_events", "cheque_events", "vat_openings", "payment_openings", "vat_invoice_openings", "payments"]) writtenRows[table] = Number(yeniStore.get(`SELECT COUNT(*) AS n FROM ${table} WHERE devir_run = ?`, runId).n) || 0;
     writtenRows.bank_lines = Number(yeniStore.get("SELECT COUNT(*) AS n FROM bank_lines WHERE event_id IN (SELECT id FROM fin_events WHERE devir_run = ?)", runId).n) || 0;
     const measure = (store, services) => {
       store.db.exec("BEGIN");

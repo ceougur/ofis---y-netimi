@@ -377,6 +377,13 @@ function keepPosTrace(store, K, runId) {
     n += changes(store.run(`UPDATE account_entries SET devir_run = ?2, devir_role = 'pos' WHERE date <= ?1 AND event_id <> '' AND event_id IN (${events})`, K, runId));
   }
   if (has(store, "plan_entries") && hasColumn(store, "plan_entries", "devir_run")) n += changes(store.run(`UPDATE plan_entries SET devir_run = ?2 WHERE date <= ?1 AND event_id <> '' AND event_id IN (${events})`, K, runId));
+  // KTA-POS2 (S-KTAPOS-2 = A; göç 67): kayıt (dosya) tahsilatı (payments) ve stok satışı (stock_moves) da İZ — devir_run + devir_role 'pos'. Stok okuyucuları izi süzer (miktar / değer 0 —
+  // stok açılışı K miktarını taşır), kayıt okuyucuları da (≤K kayıt tahsilatları budandı; 336.90 açılışı payment_openings'te); para okuyucuları POS kaydının karşılığı olarak okur.
+  for (const table of ["payments", "stock_moves"]) {
+    if (has(store, table) && hasColumn(store, table, "devir_run") && hasColumn(store, table, "devir_role")) {
+      n += changes(store.run(`UPDATE ${table} SET devir_run = ?2, devir_role = 'pos' WHERE date <= ?1 AND event_id <> '' AND event_id IN (${events})`, K, runId));
+    }
+  }
   if (n) n += changes(store.run(`UPDATE fin_events SET devir_run = ?2 WHERE date <= ?1 AND id IN (${events})`, K, runId));
   // KTA-POS (S-KTAX-1 = A) — fatura peşini: ≤K fatura yeni yılda budanır (yerine cari / fatura açılışı); faturaya bağlı kalan iz satırı para satırı okuyucusunda (lib/bank/money-lines.mjs
   // kaynak 4 — faturasıyla birlikte okur) görünmez, Mutabakat'ta yetim fatura bağı olurdu. İz satırı yeni yıl kopyasında cari tahsilatı izine çevrilir (source ''; source_id — eski faturanın
@@ -408,7 +415,8 @@ function carryPartialPos(store, K, runId) {
     const sum = store.get("SELECT COALESCE(SUM(gross_minor), 0) AS gross, COALESCE(SUM(commission_minor), 0) AS commission, COALESCE(SUM(tax_minor), 0) AS tax, COALESCE(SUM(net_minor), 0) AS net FROM pos_items WHERE sale_id = ? AND status <> 'void'", sale.id);
     const gross = Number(sum.gross) || 0;
     store.run("UPDATE pos_sales SET gross_minor = ?2, commission_minor = ?3, tax_minor = ?4, net_minor = ?5 WHERE id = ?1", sale.id, gross, Number(sum.commission) || 0, Number(sum.tax) || 0, Number(sum.net) || 0);
-    for (const table of ["account_entries", "plan_entries"]) {
+    // KTA-POS2: kayıt tahsilatı (payments) ve stok satışı (stock_moves) izinin tutarı da kalan brüte (stok izinin miktarı stok okuyucularında süzülür — göç 67).
+    for (const table of ["account_entries", "plan_entries", "payments", "stock_moves"]) {
       if (has(store, table) && hasColumn(store, table, "devir_run")) store.run(`UPDATE ${table} SET amount = ?3 WHERE event_id = ?1 AND event_id <> '' AND devir_run = ?2 AND date <= ?4`, sale.eventId, runId, gross / 100, K);
     }
     store.run("UPDATE fin_events SET amount_minor = ?2, try_minor = ?2 WHERE id = ?1 AND devir_run = ?3", sale.eventId, gross, runId);
@@ -439,7 +447,8 @@ export function pruneNewYear(store, K, plan, { runId = "", at = "" } = {}) {
   if (posKept) out.posIz = posKept;
   const posPart = posKept ? carryPartialPos(store, K, runId) : 0;
   if (posPart) out.posKismi = posPart;
-  const notTrace = table => (runId && ["account_entries", "plan_entries", "fin_events"].includes(table) && hasColumn(store, table, "devir_run") ? " AND devir_run <> ?" : "");
+  // KTA-POS2: kayıt tahsilatı ve stok satışı izi de budamadan ayrılır (göç 67).
+  const notTrace = table => (runId && ["account_entries", "plan_entries", "fin_events", "payments", "stock_moves"].includes(table) && hasColumn(store, table, "devir_run") ? " AND devir_run <> ?" : "");
   del("bank_lines", `DELETE FROM bank_lines WHERE event_id IN (SELECT id FROM fin_events WHERE date <= ?${notTrace("fin_events")})`, K, ...(notTrace("fin_events") ? [runId] : []));
   for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets", "vat_openings", "payment_openings", "vat_invoice_openings"]) del(table, `DELETE FROM ${table} WHERE date <= ?${notTrace(table)}`, K, ...(notTrace(table) ? [runId] : []));
   del("plan_imports", `DELETE FROM plan_imports WHERE ${PLAN_IMPORT_DAY} <= ?`, K);
@@ -848,6 +857,10 @@ export function measureInvariants({ K, plan, live, arsiv, yeniYil, writtenRows =
       if (side === "yeni" && ["account_entries", "plan_entries", "fin_events"].includes(table) && hasColumn(store, table, "devir_run") && has(store, "pos_sales")) {
         keep += ` AND NOT (t.devir_run <> '' AND ${table === "fin_events" ? "t.id" : "t.event_id"} IN (SELECT s.event_id FROM pos_sales s WHERE s.date <= ?1 AND EXISTS (SELECT 1 FROM pos_items i WHERE i.sale_id = s.id AND (i.status = 'pending' OR i.settled_on > ?1))))`;
       }
+      // KTA-POS2 (göç 67): kayıt tahsilatının / stok satışının izi aynı dar tanımla — ayrıca rolü 'pos' olmalı (devrin stok açılışı ya da başka satır ≤K'de kalırsa yine kırmızı).
+      if (side === "yeni" && ["payments", "stock_moves"].includes(table) && hasColumn(store, table, "devir_role") && has(store, "pos_sales")) {
+        keep += ` AND NOT (t.devir_run <> '' AND t.devir_role = 'pos' AND t.event_id IN (SELECT s.event_id FROM pos_sales s WHERE s.date <= ?1 AND EXISTS (SELECT 1 FROM pos_items i WHERE i.sale_id = s.id AND (i.status = 'pending' OR i.settled_on > ?1))))`;
+      }
       const n = Number(store.get(`SELECT COUNT(*) AS n FROM ${table} t WHERE COALESCE(${spec.date}, '') ${op} ?1${keep}`, K).n) || 0;
       if (n) bad.push({ tablo: table, satir: n });
     }
@@ -907,7 +920,9 @@ export function measureInvariants({ K, plan, live, arsiv, yeniYil, writtenRows =
   }
   push("tablo-sayilari", "Tablo Sayıları (Arşiv ≤K + Yeni Yıl >K = Devir Öncesi; Dokunulmazlar Aynı)", "iki-dosya", true, countProblems.length === 0, countProblems.length ? { tablolar: countProblems } : null);
   // Y3: stok ürün ürün (plan).
-  const opened = new Map(yeniYil.store.all("SELECT item_id AS urun, SUM(CASE kind WHEN 'in' THEN qty ELSE -qty END) AS miktar, SUM(amount) AS deger FROM stock_moves WHERE devir_run <> '' GROUP BY item_id").map(row => [row.urun, row]));
+  // KTA-POS2: stok satışının bekleyen POS izi (devir_role 'pos') açılış değil — süzülür (göç 67).
+  const stockTrace = hasColumn(yeniYil.store, "stock_moves", "devir_role") ? " AND devir_role = ''" : "";
+  const opened = new Map(yeniYil.store.all(`SELECT item_id AS urun, SUM(CASE kind WHEN 'in' THEN qty ELSE -qty END) AS miktar, SUM(amount) AS deger FROM stock_moves WHERE devir_run <> ''${stockTrace} GROUP BY item_id`).map(row => [row.urun, row]));
   const stockWrong = [];
   for (const row of plan.newYear?.stok || []) {
     const got = opened.get(row.urun);

@@ -13,12 +13,13 @@
 // lib/devir/apply.mjs keepPosTrace) tahsilat DEĞİLDİR (K'de tahsil edilmiş, devrin açılışında): sayılmaz. Sütun yoksa (göç 56 / 62 öncesi) süzgeç yok.
 const traceCols = store => {
   const names = table => new Set(store.all(`PRAGMA table_info(${table})`).map(column => column.name));
-  return { entry: names("account_entries").has("devir_role"), plan: names("plan_entries").has("devir_run") };
+  return { entry: names("account_entries").has("devir_role"), plan: names("plan_entries").has("devir_run"), payment: names("payments").has("devir_role") };
 };
 
 /** source: açık veri oturumunun anahtarı (dataset.currentKey()); boşsa yalnız kayıt tahsilatları. */
 export function caseCollections(store, source, { plans = false } = {}) {
-  const rows = store.all("SELECT case_key AS caseKey, amount, date, note FROM payments");
+  // KTA-POS2 (S-KTAPOS-2 = A; göç 67): kayıt tahsilatının bekleyen POS izi (devir_role 'pos') de tahsilat değil (≤K kayıt tahsilatları gibi budanmış sayılır).
+  const rows = store.all(`SELECT case_key AS caseKey, amount, date, note FROM payments${traceCols(store).payment ? " WHERE devir_role = ''" : ""}`);
   if (!source) return rows;
   for (const row of store.all(
     `SELECT a.case_key AS caseKey, e.amount, e.date, e.note FROM accounts a CROSS JOIN account_entries e ON e.account_id = a.id

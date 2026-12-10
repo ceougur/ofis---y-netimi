@@ -481,6 +481,17 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
         for (const row of out.accountEntries) if (row.posTrace) traceVoucher(row, row.kind);
         out.accountEntries = out.accountEntries.filter(row => !row.posTrace);
       }
+      // KTA-POS2 (S-KTAPOS-2 = A; göç 67): kayıt (dosya) tahsilatının (payments) ve stok satışının (stock_moves) bekleyen POS izi de aynı açılış maddesi — kaynak satırı değil
+      // (kayıt tahsilatının ≤K payı 336.90 açılışında — payment_openings; stok satışının geliri / stoku ≤K'de kaldı). Küçük ayrı sorgu (kısmi dizin; ders 47 — satırlara kolon eklenmez).
+      // Stok satışı çıkış (kind 'out') = tahsilat; giriş izi (olmamalı) ters yön.
+      for (const [list, table, kindOf] of [["payments", "payments", () => "in"], ["stockMoves", "stock_moves", row => (row.kind === "out" ? "in" : "out")]]) {
+        if (!(out[list] || []).length || !hasColumn(table, "devir_role")) continue;
+        const loaded = filter ? JSON.stringify(out[list].map(row => row.id)) : null;
+        const traced = new Set(leanAll(store, `SELECT t.id FROM ${table} t WHERE ${X}t.devir_role = 'pos'${loaded ? " AND t.id IN (SELECT value FROM json_each(?))" : ""}`, ...(loaded ? [loaded] : [])).map(row => row.id));
+        if (!traced.size) continue;
+        for (const row of out[list]) if (traced.has(row.id)) traceVoucher(row, kindOf(row));
+        out[list] = out[list].filter(row => !traced.has(row.id));
+      }
       if (out.planEntries.length && hasColumn("plan_entries", "devir_run")) {
         const loaded = filter ? JSON.stringify(out.planEntries.map(row => row.id)) : null;
         const traced = new Set(leanAll(store, `SELECT e.id FROM plan_entries e WHERE ${X}e.devir_run <> '' AND e.date <= ?${loaded ? " AND e.id IN (SELECT value FROM json_each(?))" : ""}`, posBase, ...(loaded ? [loaded] : [])).map(row => row.id));
@@ -552,7 +563,9 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     // 2.5.0 Ç7b (KG-3 = A; B-2): kayıt (dosya) tahsilatları 336.90'ın alacağındadır (cari değil) — 336'nın beklenenine kayıt alt defterinin kendi toplamıyla katılır.
     // Tur 2c (KURAL GEÇİŞ GÜNÜ; lib/ledger-rule-shift.mjs): geçiş gününde / öncesinde tarihli tahsilat eski yönde (602) — 336'ya katılmaz.
     const shift = ruleShiftOf(store);
-    if (has("payments")) out[336] = roundMoney(out[336] - Number(store.get(`SELECT COALESCE(SUM(CAST(ROUND(amount * 100) AS INTEGER)), 0) AS n FROM payments WHERE NOT ${oldCollectionSql(shift, "date")}`).n) / 100);
+    // KTA-POS2 (göç 67): bekleyen POS izi (devir_role 'pos') kayıt alt defterinin satırı değil — ≤K payı 336.90 açılışında (aşağıda).
+    const paymentTrace = has("payments") && hasColumn("payments", "devir_role") ? " AND devir_role = ''" : "";
+    if (has("payments")) out[336] = roundMoney(out[336] - Number(store.get(`SELECT COALESCE(SUM(CAST(ROUND(amount * 100) AS INTEGER)), 0) AS n FROM payments WHERE NOT ${oldCollectionSql(shift, "date")}${paymentTrace}`).n) / 100);
     // 2.5.2 D4a TUR 6 (göç 60): kayıt tahsilatı alt defterinin devir açılışı (336.90) alt defterin parçasıdır (≤K kayıt tahsilatları budandı) — 336'nın beklenenine katılır. Devirsiz dosyada satır yok.
     if (has("payment_openings")) {
       const opened = Number(store.get("SELECT COALESCE(SUM(minor), 0) AS n FROM payment_openings WHERE account = '336'").n) || 0;

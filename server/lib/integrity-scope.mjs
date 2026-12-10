@@ -701,7 +701,8 @@ export function createScopedGate({ store, ledger, accounts, plans, stock, money,
     if ((s.items.size || s.moves.size) && has("stock_moves")) {
       if (s.items.size && stock()?.list) {
         const list = json(s.items);
-        const raw = new Map(all(`SELECT item_id AS id, SUM(CASE WHEN kind = 'in' THEN qty ELSE -qty END) AS qty FROM stock_moves WHERE item_id IN ${IN} GROUP BY item_id`, list).map(row => [row.id, row.qty]));
+        // KTA-POS2 (göç 67): devrin bekleyen POS izi (stok satışı, devir_role 'pos') stok hareketi değil (tam taramayla aynı — integrity.mjs).
+        const raw = new Map(all(`SELECT item_id AS id, SUM(CASE WHEN kind = 'in' THEN qty ELSE -qty END) AS qty FROM stock_moves WHERE item_id IN ${IN}${hasColumn("stock_moves", "devir_role") ? " AND devir_role = ''" : ""} GROUP BY item_id`, list).map(row => [row.id, row.qty]));
         for (const item of stock().list(AUDITOR, { ids: [...s.items] }).items || []) {
           if (item.kind === "service" || item.service) continue;
           if (Math.round((Number(item.qty) || 0) * 1000) !== Math.round((raw.get(item.id) || 0) * 1000)) find("stock:qty", `${item.name}: ekran ${item.qty} / hareketler ${raw.get(item.id) || 0}`);

@@ -140,7 +140,8 @@ export function registerReportRoutes(router, { auth, store, dataset, profile, pl
     // Tahsilat Takvimi'ndeki tahsilat cariye yazılır) + kayda (ya da kayda bağlı cariye) bağlı taksit kartının tahsilatı (31a F1/F5: Tablodan Aktar'ın karta
     // taşıdığı cari tahsilatı ve karta doğrudan girilen tahsilat; önceden rapordan düşüyordu). Bir para hareketi tek satırdadır (K11): iki kez sayılmaz.
     // Cari / kart tahsilatı bağın veri oturumunu (session) taşır; yalnız o sayfanın kaydına sayılır.
-    const payments = [...store.all("SELECT case_key AS caseKey, amount, date, note FROM payments"), ...dataset.sessions().flatMap(item => caseCollections(store, item.key, { plans: true }).filter(row => row.session))];
+    // KTA-POS2 (göç 67): devrin bekleyen POS izi (kayıt tahsilatı, devir_role 'pos') tahsilat değil.
+    const payments = [...store.all(`SELECT case_key AS caseKey, amount, date, note FROM payments${store.all("PRAGMA table_info(payments)").some(column => column.name === "devir_role") ? " WHERE devir_role = ''" : ""}`), ...dataset.sessions().flatMap(item => caseCollections(store, item.key, { plans: true }).filter(row => row.session))];
     // 2.4.5 madde 5: Tablodaki Nakit Akışı Kasa defterini okumaz (2.4.4 31b MM6 / 31e Y1'deki Kasa giriş/çıkış kolonları kalktı; Kasa, Kasa raporlarında).
     return { ...data, payments };
   }

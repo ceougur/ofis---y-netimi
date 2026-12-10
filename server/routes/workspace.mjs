@@ -15,6 +15,9 @@ const CASE_KEY_MAX = 300;
 export function registerWorkspaceRoutes(router, { store, bank, auth, access = null, audit, dataset, clientState, config, events, chat, profile, free, trash, plans = () => null, period = null, cash = () => null, bankModule = () => null, now: clock = systemClock, schemaGate = null }) {
   // İş saati (v2.1.0): context.now (config.now).
   const now = () => clock().toISOString();
+  // KTA-POS2 (S-KTAPOS-2 = A; göç 67): yıl sonu devrinin bekleyen POS izi (kayıt tahsilatı, devir_role 'pos') kayıt tahsilatı DEĞİL — ≤K kayıt tahsilatları gibi (budandı; 336.90
+  // açılışı payment_openings'te) kayıt ekranlarında / sayımlarda yok. Para okuyucuları (lib/bank/money-lines.mjs, POS) izi POS kaydının karşılığı olarak okur. Sütun yoksa koşul yok.
+  const paymentTrace = (alias, glue = "AND") => (store.all("PRAGMA table_info(payments)").some(column => column.name === "devir_role") ? ` ${glue} ${alias}devir_role = ''` : "");
   // Görev kişiye kimliğiyle bağlıysa yalnızca kimlik belirler (ad değiştirerek başkasının görevi görülemez);
   // serbest yazılmış, kişiye bağlanamamış eski görevlerde ad eşleşmesi geçerlidir.
   const assignedTo = (user, task) => {
@@ -95,7 +98,8 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
       tasks: visibleTasks(user, rows(`SELECT t.id, t.title, t.case_key AS caseKey, COALESCE(a.display_name, t.assignee) AS assignee, t.assignee_id AS assigneeId, t.due_date AS dueDate, t.priority, t.status, t.created_by AS actorId, COALESCE(u.display_name, '') AS actorName, t.created_at AS createdAt, t.completed_at AS completedAt, t.completed_by AS completedBy, COALESCE(c.display_name, t.completed_by) AS completedByName FROM tasks t LEFT JOIN users u ON u.id = t.created_by LEFT JOIN users c ON c.id = t.completed_by LEFT JOIN users a ON a.id = t.assignee_id ORDER BY t.created_at DESC`)),
       notes: rows(`SELECT n.id, n.case_key AS caseKey, n.note, n.created_by AS actorId, COALESCE(u.display_name, '') AS actorName, n.created_at AS createdAt FROM notes n LEFT JOIN users u ON u.id = n.created_by ORDER BY n.created_at DESC`),
       phones: rows(`SELECT p.id, p.case_key AS caseKey, p.phone, p.label, p.created_by AS actorId, COALESCE(u.display_name, '') AS actorName, p.created_at AS createdAt FROM phones p LEFT JOIN users u ON u.id = p.created_by ORDER BY p.created_at DESC`),
-      payments: rows(`SELECT p.id, p.case_key AS caseKey, p.amount, p.date, p.note, p.created_by AS actorId, COALESCE(u.display_name, '') AS actorName, p.created_at AS createdAt FROM payments p LEFT JOIN users u ON u.id = p.created_by ORDER BY p.created_at DESC`),
+      // KTA-POS2 (S-KTAPOS-2 = A; göç 67): devrin bekleyen POS izi (devir_role 'pos') kayıt tahsilatı değil — ≤K kayıt tahsilatları gibi görünmez.
+      payments: rows(`SELECT p.id, p.case_key AS caseKey, p.amount, p.date, p.note, p.created_by AS actorId, COALESCE(u.display_name, '') AS actorName, p.created_at AS createdAt FROM payments p LEFT JOIN users u ON u.id = p.created_by${paymentTrace("p.", "WHERE")} ORDER BY p.created_at DESC`),
       liens: rows(`SELECT l.id, l.case_key AS caseKey, l.title, l.placed_at AS placedAt, l.expires_at AS expiresAt, l.status, l.created_by AS actorId, COALESCE(u.display_name, '') AS actorName, l.created_at AS createdAt FROM liens l LEFT JOIN users u ON u.id = l.created_by ORDER BY l.created_at DESC`),
       events: canUser(user, "audit.view")
         ? rows("SELECT id, type, entity_id AS entityId, actor_id AS actorId, actor_name AS actorName, payload_json AS payloadJson, created_at AS createdAt FROM audit_events ORDER BY created_at DESC LIMIT 500").map(({ payloadJson, ...row }) => ({ ...row, payload: parseJson(payloadJson) }))
@@ -367,7 +371,7 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
       // 2.3.0 İz 5.6: not / telefon / haciz satırları düzeltilip silinebilir; düzeltme izi (updatedAt, updatedByName) tahsilattaki gibi.
       ...list(`SELECT n.id, n.note AS text, n.created_at AS createdAt, n.updated_at AS updatedAt, COALESCE(u.display_name, '') AS actorName, COALESCE(e.display_name, '') AS updatedByName FROM notes n LEFT JOIN users u ON u.id = n.created_by LEFT JOIN users e ON e.id = n.updated_by WHERE n.case_key = ?`, "note"),
       ...list(`SELECT p.id, p.phone, p.label, p.created_at AS createdAt, p.updated_at AS updatedAt, COALESCE(u.display_name, '') AS actorName, COALESCE(e.display_name, '') AS updatedByName FROM phones p LEFT JOIN users u ON u.id = p.created_by LEFT JOIN users e ON e.id = p.updated_by WHERE p.case_key = ?`, "phone"),
-      ...list(`SELECT p.id, p.amount, p.date, p.note, p.method, p.fin_ref AS finRef, p.created_by AS actorId, p.created_at AS createdAt, p.updated_at AS updatedAt, COALESCE(u.display_name, '') AS actorName, COALESCE(e.display_name, '') AS updatedByName FROM payments p LEFT JOIN users u ON u.id = p.created_by LEFT JOIN users e ON e.id = p.updated_by WHERE p.case_key = ?`, "payment"),
+      ...list(`SELECT p.id, p.amount, p.date, p.note, p.method, p.fin_ref AS finRef, p.created_by AS actorId, p.created_at AS createdAt, p.updated_at AS updatedAt, COALESCE(u.display_name, '') AS actorName, COALESCE(e.display_name, '') AS updatedByName FROM payments p LEFT JOIN users u ON u.id = p.created_by LEFT JOIN users e ON e.id = p.updated_by WHERE p.case_key = ?${paymentTrace("p.")}`, "payment"),
       ...list(`SELECT l.id, l.title, l.placed_at AS placedAt, l.expires_at AS expiresAt, l.status, l.created_at AS createdAt, l.updated_at AS updatedAt, COALESCE(u.display_name, '') AS actorName, COALESCE(e.display_name, '') AS updatedByName FROM liens l LEFT JOIN users u ON u.id = l.created_by LEFT JOIN users e ON e.id = l.updated_by WHERE l.case_key = ?`, "lien"),
       // Dosya geçmişindeki görevler de görev yetkisine uyar (personel yalnızca kendi görevlerini görür).
       ...visibleTasks(user, list(`SELECT t.id, t.title, COALESCE(a.display_name, t.assignee) AS assignee, t.assignee_id AS assigneeId, t.due_date AS dueDate, t.priority, t.status, t.created_by AS actorId, t.created_at AS createdAt, COALESCE(u.display_name, '') AS actorName FROM tasks t LEFT JOIN users u ON u.id = t.created_by LEFT JOIN users a ON a.id = t.assignee_id WHERE t.case_key = ?`, "task")),
@@ -376,7 +380,7 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
       ...accountEntries,
       // v2.0.1: eskiden yeniye (yeni eklenen en altta), tıpkı bir defter gibi.
     ].sort((a, b) => (a.createdAt < b.createdAt ? -1 : a.createdAt > b.createdAt ? 1 : 0));
-    const totals = store.get("SELECT COALESCE(SUM(amount), 0) AS paid FROM payments WHERE case_key = ?", key);
+    const totals = store.get(`SELECT COALESCE(SUM(amount), 0) AS paid FROM payments WHERE case_key = ?${paymentTrace("")}`, key);
     const planPaid = planEntries.reduce((sum, entry) => sum + (entry.kind === "in" ? entry.amount : -entry.amount), 0);
     const accountPaid = accountEntries.reduce((sum, entry) => sum + (entry.kind === "in" ? entry.amount : -entry.amount), 0);
     ok(res, { caseKey: key, items, paidTotal: Math.round((totals.paid + planPaid + accountPaid) * 100) / 100, planPaid: Math.round(planPaid * 100) / 100, accountPaid: Math.round(accountPaid * 100) / 100, account: linkedAccount ? { id: linkedAccount.id, refNo: linkedAccount.refNo || "", name: linkedAccount.name } : null });
@@ -697,7 +701,7 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     // tahsilatlarla aynı kaynaklar (çekle alınan ve açılış/devir kayıtları hariç). Önceden yalnız kayıt kartı sayılıyordu;
     // tablodan taksit kartına aktarılan tahsilat da girenin adıyla sayılmaya devam eder.
     const COLLECTED = `SELECT COALESCE(SUM(amount), 0) AS total FROM (
-        SELECT amount, created_by FROM payments
+        SELECT amount, created_by FROM payments${paymentTrace("", "WHERE")}
         UNION ALL SELECT e.amount, e.created_by FROM plan_entries e JOIN plans p ON p.id = e.plan_id AND p.deleted_at IS NULL WHERE e.kind = 'in' AND e.opening = 0 AND e.cheque_id = ''
         UNION ALL SELECT e.amount, e.created_by FROM account_entries e JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL WHERE e.kind = 'in' AND e.source = ''
       )`;
