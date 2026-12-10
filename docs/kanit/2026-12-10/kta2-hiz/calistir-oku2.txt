@@ -1,0 +1,40 @@
+başlangıç 09:01:51 · yük 1.10 1.21 1.24 · bellek kullanılabilir 14 GB · disk boş 36G
+kilit bekleme 623 sn
+kilit alındı 09:12:14 · yük 1.03 1.13 1.19 · bellek kullanılabilir 14 GB · disk boş 36G
+yük bekleme 0 sn
+=== yeni · 09:12:14 · yük 1.03 1.13 1.19 · GEÇERLİ
+çıkış 0
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a4c1cd449130e90aa · TZ UTC · yük 1.03 1.13 1.19
+kilitsiz-cariListesi: 200 · ms 1375 / 537 / 657 / 598 / 619 / 640 / 580 / 548 / 589 (medyan 598) · döngü en çok 1369 · özet 426c16298831b6e8 · satır 300
+kilitsiz-cariKarti: 200 · ms 148 / 155 / 132 / 119 / 127 / 127 / 116 / 117 / 125 (medyan 127) · döngü en çok 145 · özet 824dcc8a4e93a23e · satır null
+kilitsiz-acikFaturalar: 200 · ms 872 / 921 / 821 / 1075 / 706 / 725 / 728 / 665 / 725 (medyan 728) · döngü en çok 0 · özet 5674d7eaa0681054 · satır 200
+kilitsiz-alacakYaslandirma: 200 · ms 2033 / 1767 / 1645 / 1418 / 1487 / 1584 / 1872 / 1576 / 1740 (medyan 1645) · döngü en çok 1637 · özet 224930ff15e334b7 · satır 200
+kilitsiz-genelBakis: 200 · ms 2413 / 138 / 137 / 132 / 127 / 145 / 134 / 129 / 129 (medyan 134) · döngü en çok 0 · özet c47ae3bba3dfabe8 · satır null
+kilitsiz-cariSilmeReddi: 409 account-has-movements · ms 31 · döngü en çok 0
+kilitKoy: 200  · ms 5010 · döngü en çok 17
+kilitli-cariListesi: 200 · ms 9145 / 1464 / 1220 / 1151 / 1183 / 1622 / 1496 / 1278 / 1516 (medyan 1464) · döngü en çok 9144 · özet e478a34a0d3d7765 · satır 300
+kilitli-cariKarti: 200 · ms 116 / 119 / 116 / 119 / 113 / 116 / 119 / 117 / 120 (medyan 117) · döngü en çok 117 · özet 824dcc8a4e93a23e · satır null
+kilitli-acikFaturalar: 200 · ms 1547 / 1774 / 1889 / 1403 / 1455 / 1458 / 1406 / 1381 / 1545 (medyan 1458) · döngü en çok 1879 · özet 5674d7eaa0681054 · satır 200
+kilitli-alacakYaslandirma: 200 · ms 3403 / 2882 / 2585 / 2480 / 2666 / 2582 / 3005 / 2694 / 3218 (medyan 2694) · döngü en çok 3395 · özet 224930ff15e334b7 · satır 200
+kilitli-genelBakis: 200 · ms 3741 / 185 / 184 / 183 / 180 / 183 / 179 / 184 / 178 (medyan 183) · döngü en çok 3735 · özet c47ae3bba3dfabe8 · satır null
+yalnız okuma bitti · yük (sonda) 1.13 1.14 1.18
+--- sonda yük 1.13 1.14 1.18
+yük bekleme 0 sn
+=== eski · 09:14:16 · yük 1.13 1.14 1.18 · GEÇERLİ
+çıkış 0
+kod /root/destek-ortam/kta2-eski · TZ UTC · yük 1.13 1.14 1.18
+kilitsiz-cariListesi: 200 · ms 1560 / 561 / 533 / 575 / 599 / 537 / 651 / 526 / 502 (medyan 561) · döngü en çok 1552 · özet 426c16298831b6e8 · satır 300
+kilitsiz-cariKarti: 200 · ms 119 / 105 / 103 / 108 / 157 / 163 / 163 / 167 / 161 (medyan 157) · döngü en çok 160 · özet 824dcc8a4e93a23e · satır null
+kilitsiz-acikFaturalar: 200 · ms 882 / 823 / 707 / 799 / 808 / 1042 / 778 / 695 / 790 (medyan 799) · döngü en çok 880 · özet 5674d7eaa0681054 · satır 200
+kilitsiz-alacakYaslandirma: 200 · ms 1900 / 1625 / 1579 / 2011 / 1972 / 1906 / 2294 / 1841 / 2214 (medyan 1906) · döngü en çok 1578 · özet 224930ff15e334b7 · satır 200
+kilitsiz-genelBakis: 200 · ms 2189 / 130 / 134 / 130 / 127 / 127 / 127 / 132 / 130 (medyan 130) · döngü en çok 2189 · özet c47ae3bba3dfabe8 · satır null
+kilitsiz-cariSilmeReddi: 409 account-has-movements · ms 30 · döngü en çok 0
+kilitKoy: 200  · ms 5005 · döngü en çok 15
+kilitli-cariListesi: 200 · ms 11494 / 1323 / 1302 / 1370 / 1209 / 1193 / 1296 / 1466 / 1619 (medyan 1323) · döngü en çok 11492 · özet e478a34a0d3d7765 · satır 300
+kilitli-cariKarti: 200 · ms 117 / 151 / 126 / 122 / 121 / 112 / 116 / 108 / 103 (medyan 117) · döngü en çok 120 · özet 824dcc8a4e93a23e · satır null
+kilitli-acikFaturalar: 200 · ms 1383 / 1380 / 1368 / 1670 / 1280 / 1424 / 1334 / 1407 / 1588 (medyan 1383) · döngü en çok 1660 · özet 5674d7eaa0681054 · satır 200
+kilitli-alacakYaslandirma: 200 · ms 2776 / 2630 / 2694 / 2661 / 2551 / 2749 / 2541 / 2642 / 2478 (medyan 2642) · döngü en çok 2741 · özet 224930ff15e334b7 · satır 200
+kilitli-genelBakis: 200 · ms 2832 / 135 / 118 / 111 / 107 / 128 / 130 / 139 / 129 (medyan 129) · döngü en çok 2829 · özet c47ae3bba3dfabe8 · satır null
+yalnız okuma bitti · yük (sonda) 1.22 1.18 1.19
+--- sonda yük 1.22 1.18 1.19
+=== bitti 09:16:22 · 1.22 1.18 1.19 1/209 23188

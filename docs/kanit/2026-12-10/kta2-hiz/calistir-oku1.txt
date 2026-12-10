@@ -1,0 +1,40 @@
+başlangıç 08:24:59 · yük 1.33 1.29 1.27 · bellek kullanılabilir 13 GB · disk boş 36G
+kilit bekleme 1979 sn
+kilit alındı 08:57:58 · yük 1.36 1.28 1.27 · bellek kullanılabilir 14 GB · disk boş 36G
+yük bekleme 0 sn
+=== eski · 08:57:58 · yük 1.36 1.28 1.27 · GEÇERLİ
+çıkış 0
+kod /root/destek-ortam/kta2-eski · TZ UTC · yük 1.36 1.28 1.27
+kilitsiz-cariListesi: 200 · ms 1615 / 570 / 617 / 604 / 585 / 533 / 873 / 562 / 547 (medyan 585) · döngü en çok 1609 · özet 426c16298831b6e8 · satır 300
+kilitsiz-cariKarti: 200 · ms 176 / 154 / 130 / 122 / 160 / 173 / 129 / 141 / 129 (medyan 141) · döngü en çok 173 · özet 824dcc8a4e93a23e · satır null
+kilitsiz-acikFaturalar: 200 · ms 759 / 674 / 641 / 612 / 590 / 727 / 577 / 577 / 524 (medyan 612) · döngü en çok 672 · özet 5674d7eaa0681054 · satır 200
+kilitsiz-alacakYaslandirma: 200 · ms 1628 / 1419 / 1405 / 2043 / 1686 / 1516 / 1574 / 1733 / 1769 (medyan 1628) · döngü en çok 1732 · özet 224930ff15e334b7 · satır 200
+kilitsiz-genelBakis: 200 · ms 2189 / 146 / 143 / 114 / 112 / 119 / 138 / 120 / 123 (medyan 123) · döngü en çok 0 · özet c47ae3bba3dfabe8 · satır null
+kilitsiz-cariSilmeReddi: 409 account-has-movements · ms 26 · döngü en çok 0
+kilitKoy: 200  · ms 5006 · döngü en çok 16
+kilitli-cariListesi: 200 · ms 10497 / 1579 / 1315 / 1360 / 1351 / 1483 / 1439 / 1450 / 1244 (medyan 1439) · döngü en çok 10494 · özet e478a34a0d3d7765 · satır 300
+kilitli-cariKarti: 200 · ms 117 / 114 / 106 / 105 / 104 / 115 / 109 / 115 / 119 (medyan 114) · döngü en çok 115 · özet 824dcc8a4e93a23e · satır null
+kilitli-acikFaturalar: 200 · ms 1314 / 1203 / 1367 / 1242 / 1308 / 1360 / 1402 / 1436 / 1409 (medyan 1360) · döngü en çok 1434 · özet 5674d7eaa0681054 · satır 200
+kilitli-alacakYaslandirma: 200 · ms 2645 / 2576 / 2406 / 2535 / 2432 / 2216 / 2443 / 2305 / 2477 (medyan 2443) · döngü en çok 2531 · özet 224930ff15e334b7 · satır 200
+kilitli-genelBakis: 200 · ms 2564 / 113 / 116 / 114 / 115 / 120 / 114 / 123 / 139 (medyan 116) · döngü en çok 2554 · özet c47ae3bba3dfabe8 · satır null
+yalnız okuma bitti · yük (sonda) 1.20 1.25 1.26
+--- sonda yük 1.20 1.25 1.26
+yük bekleme 0 sn
+=== yeni · 08:59:55 · yük 1.20 1.25 1.26 · GEÇERLİ
+çıkış 0
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a4c1cd449130e90aa · TZ UTC · yük 1.20 1.25 1.26
+kilitsiz-cariListesi: 200 · ms 1447 / 554 / 506 / 611 / 445 / 453 / 539 / 430 / 432 (medyan 506) · döngü en çok 1439 · özet 426c16298831b6e8 · satır 300
+kilitsiz-cariKarti: 200 · ms 132 / 105 / 109 / 101 / 112 / 137 / 132 / 97 / 107 (medyan 109) · döngü en çok 135 · özet 824dcc8a4e93a23e · satır null
+kilitsiz-acikFaturalar: 200 · ms 619 / 504 / 533 / 494 / 524 / 862 / 502 / 458 / 477 (medyan 504) · döngü en çok 0 · özet 5674d7eaa0681054 · satır 200
+kilitsiz-alacakYaslandirma: 200 · ms 1472 / 1278 / 1281 / 1597 / 1680 / 1523 / 1787 / 1657 / 1671 (medyan 1597) · döngü en çok 0 · özet 224930ff15e334b7 · satır 200
+kilitsiz-genelBakis: 200 · ms 2198 / 133 / 127 / 126 / 126 / 126 / 125 / 125 / 125 (medyan 126) · döngü en çok 0 · özet c47ae3bba3dfabe8 · satır null
+kilitsiz-cariSilmeReddi: 409 account-has-movements · ms 30 · döngü en çok 0
+kilitKoy: 200  · ms 5009 · döngü en çok 29
+kilitli-cariListesi: 200 · ms 10308 / 1320 / 1253 / 1274 / 1184 / 1597 / 1587 / 1275 / 1413 (medyan 1320) · döngü en çok 1589 · özet e478a34a0d3d7765 · satır 300
+kilitli-cariKarti: 200 · ms 147 / 131 / 138 / 138 / 136 / 139 / 139 / 142 / 104 (medyan 138) · döngü en çok 139 · özet 824dcc8a4e93a23e · satır null
+kilitli-acikFaturalar: 200 · ms 1430 / 1483 / 1361 / 1335 / 1365 / 2126 / 1298 / 1346 / 1478 (medyan 1365) · döngü en çok 2120 · özet 5674d7eaa0681054 · satır 200
+kilitli-alacakYaslandirma: 200 · ms 2726 / 2445 / 2462 / 2496 / 2693 / 3067 / 2445 / 2786 / 2868 (medyan 2693) · döngü en çok 3062 · özet 224930ff15e334b7 · satır 200
+kilitli-genelBakis: 200 · ms 3929 / 124 / 118 / 117 / 121 / 120 / 129 / 141 / 142 (medyan 124) · döngü en çok 3926 · özet c47ae3bba3dfabe8 · satır null
+yalnız okuma bitti · yük (sonda) 1.10 1.21 1.24
+--- sonda yük 1.10 1.21 1.24
+=== bitti 09:01:51 · 1.10 1.21 1.24 1/210 16850
