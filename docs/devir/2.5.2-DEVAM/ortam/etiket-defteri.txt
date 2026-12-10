@@ -28,3 +28,4 @@ t252-kta2-taban 2b5262568
 t252-kc38-taban be4da99a3
 t252-ktapos2-taban a2564b477
 t252-s7-a a81f6f6e9
+t252-g1-taban a81f6f6e9
