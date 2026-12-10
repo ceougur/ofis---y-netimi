@@ -151,7 +151,7 @@ müşteri → tedarikçi (Z) ve tedarikçi → müşteri (T) ayrı.
 Kanıt: docs/kanit/2026-12-09/kta-hazir-mut-*-{UTC,Europe_Istanbul}.{json,log}, kta-hazir-mutant-p1.log / -p2.log. Kopya sonunda tabana döndürüldü (mutant.py taban).
 
 ## 9. KOMŞU (ders 10 + ders 60; komşu listesi test/ taramasıyla — 385 dosya, dört parça; iki TZ; --test-concurrency=3)
-Liste: `grep -rlE` ile test/ taraması (değişen üç modülün ve archive_refs / devir / Mahsup / cari türü / obligation-queue okuyucularının adları) + ders 60 (bütün mutabakat ve güvenilirlik testleri) +
+Liste: test/ taraması (değişen üç modülü ve archive_refs okuyucularını kullanan / adını geçiren testler; tam liste not defteri kta-hazir/komsu-liste.txt ve parça json'ları) + ders 60 (bütün mutabakat ve güvenilirlik testleri) +
 ders 10 (sema-kapisi-bs7, geri yükleme / yedek testleri) + ders 58 (beş kaynak tarayıcı: lisans-servisi-izolasyonu p3, platform-tasinabilirlik p4, yazim-duzeni p4, ci-kapi-listesi p1, kanit-araci p3) +
 dört yeni test. 385 dosya, dört parça (not defteri kta-hazir/komsu-p{1..4}.txt; kanıt json'larında dosya listesi). İlk koşu eşzamanlılık 3; koordinatör bildiriminden (10.12 01:16) sonra
 parçalar ikiye bölündü (p1a / p1b …), eşzamanlılık 1. Ders 60 dosyaları: p3 guvenilirlik-221-{ariza,bulgular,goc,rastgele,tatbikat}; p4 mutabakat-213, mutabakat-araci-uyari-250,
