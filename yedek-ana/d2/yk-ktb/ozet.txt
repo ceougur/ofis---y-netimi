@@ -19,3 +19,4 @@
 06:10:45 BİTTİ yk-ktb-o2-calisma-Europe_Istanbul çıkış 0; # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 ; grup bellek 11767 / 13674 MB, failcnt 1678595
 06:10:47 BAŞLA yk-ktb-e2e-Europe_Istanbul (TZ=Europe/Istanbul) yük 12.89 8.90 6.15; grup bellek 11980 / 13674 MB, failcnt 1678595
 06:11:01 BİTTİ yk-ktb-e2e-Europe_Istanbul çıkış 0; ; grup bellek 12260 / 13674 MB, failcnt 1678595
+06:11:03 HEPSİ BİTTİ; yük 13.99 9.35 6.34 17/325 22397
