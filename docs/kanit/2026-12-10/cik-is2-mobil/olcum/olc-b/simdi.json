@@ -1,0 +1,232 @@
+{
+ "kod": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a3244721946a282a7",
+ "enj": "yok",
+ "yuk": "1.58 3.67 3.71 2/201 21990",
+ "sonuclar": [
+  {
+   "tur": 1,
+   "toplamSorgu": 5668,
+   "enCokTurSorgu": 38,
+   "enCokTurSorguSureMs": 1,
+   "turOrani": 0.007,
+   "ok": true,
+   "kullanici": 3,
+   "toplamMs": 198,
+   "enUzunMs": 3,
+   "oran": 0.014,
+   "dongu": 3907,
+   "enUzunIcindekiCagrilar": {
+    "store.get": 0.2,
+    "store.setting": 0,
+    "store.all": 0.43
+   },
+   "cagrilar": {
+    "store.setting": {
+     "sayi": 587,
+     "toplamMs": 1.41,
+     "enCokMs": 0.05
+    },
+    "store.all": {
+     "sayi": 2789,
+     "toplamMs": 65.4,
+     "enCokMs": 0.31
+    },
+    "store.setSetting": {
+     "sayi": 2,
+     "toplamMs": 0.04,
+     "enCokMs": 0.03
+    },
+    "store.get": {
+     "sayi": 2292,
+     "toplamMs": 37.82,
+     "enCokMs": 0.3
+    },
+    "zlib.gzipSync": {
+     "sayi": 3,
+     "toplamMs": 1.42,
+     "enCokMs": 0.51
+    }
+   }
+  },
+  {
+   "tur": 2,
+   "toplamSorgu": 5668,
+   "enCokTurSorgu": 38,
+   "enCokTurSorguSureMs": 1,
+   "turOrani": 0.007,
+   "ok": true,
+   "kullanici": 3,
+   "toplamMs": 196,
+   "enUzunMs": 3,
+   "oran": 0.013,
+   "dongu": 4196,
+   "enUzunIcindekiCagrilar": {
+    "store.get": 0.03,
+    "store.setting": 0,
+    "store.all": 0.25
+   },
+   "cagrilar": {
+    "store.setting": {
+     "sayi": 587,
+     "toplamMs": 1.31,
+     "enCokMs": 0.03
+    },
+    "store.all": {
+     "sayi": 2789,
+     "toplamMs": 66.77,
+     "enCokMs": 0.28
+    },
+    "store.setSetting": {
+     "sayi": 2,
+     "toplamMs": 0.11,
+     "enCokMs": 0.1
+    },
+    "store.get": {
+     "sayi": 2292,
+     "toplamMs": 36.82,
+     "enCokMs": 0.23
+    },
+    "zlib.gzipSync": {
+     "sayi": 3,
+     "toplamMs": 1.4,
+     "enCokMs": 0.48
+    }
+   }
+  },
+  {
+   "tur": 3,
+   "toplamSorgu": 5668,
+   "enCokTurSorgu": 38,
+   "enCokTurSorguSureMs": 1,
+   "turOrani": 0.007,
+   "ok": true,
+   "kullanici": 3,
+   "toplamMs": 188,
+   "enUzunMs": 4,
+   "oran": 0.02,
+   "dongu": 3360,
+   "enUzunIcindekiCagrilar": {
+    "store.get": 0.21,
+    "store.setting": 0,
+    "store.all": 0.46
+   },
+   "cagrilar": {
+    "store.setting": {
+     "sayi": 587,
+     "toplamMs": 1.31,
+     "enCokMs": 0.05
+    },
+    "store.all": {
+     "sayi": 2789,
+     "toplamMs": 65.27,
+     "enCokMs": 0.3
+    },
+    "store.setSetting": {
+     "sayi": 2,
+     "toplamMs": 0.04,
+     "enCokMs": 0.03
+    },
+    "store.get": {
+     "sayi": 2292,
+     "toplamMs": 36.13,
+     "enCokMs": 0.26
+    },
+    "zlib.gzipSync": {
+     "sayi": 3,
+     "toplamMs": 1.41,
+     "enCokMs": 0.52
+    }
+   }
+  },
+  {
+   "tur": 4,
+   "toplamSorgu": 5668,
+   "enCokTurSorgu": 38,
+   "enCokTurSorguSureMs": 1,
+   "turOrani": 0.007,
+   "ok": true,
+   "kullanici": 3,
+   "toplamMs": 185,
+   "enUzunMs": 2,
+   "oran": 0.012,
+   "dongu": 3631,
+   "enUzunIcindekiCagrilar": {
+    "store.get": 0.19,
+    "store.setting": 0,
+    "store.all": 0.43
+   },
+   "cagrilar": {
+    "store.setting": {
+     "sayi": 587,
+     "toplamMs": 1.22,
+     "enCokMs": 0.03
+    },
+    "store.all": {
+     "sayi": 2789,
+     "toplamMs": 65.19,
+     "enCokMs": 0.28
+    },
+    "store.setSetting": {
+     "sayi": 2,
+     "toplamMs": 0.04,
+     "enCokMs": 0.04
+    },
+    "store.get": {
+     "sayi": 2292,
+     "toplamMs": 35.24,
+     "enCokMs": 0.29
+    },
+    "zlib.gzipSync": {
+     "sayi": 3,
+     "toplamMs": 1.36,
+     "enCokMs": 0.47
+    }
+   }
+  },
+  {
+   "tur": 5,
+   "toplamSorgu": 5668,
+   "enCokTurSorgu": 38,
+   "enCokTurSorguSureMs": 1,
+   "turOrani": 0.007,
+   "ok": true,
+   "kullanici": 3,
+   "toplamMs": 194,
+   "enUzunMs": 2,
+   "oran": 0.011,
+   "dongu": 4043,
+   "enUzunIcindekiCagrilar": {
+    "store.get": 0.2,
+    "store.setting": 0,
+    "store.all": 0.39
+   },
+   "cagrilar": {
+    "store.setting": {
+     "sayi": 587,
+     "toplamMs": 1.46,
+     "enCokMs": 0.05
+    },
+    "store.all": {
+     "sayi": 2789,
+     "toplamMs": 67.74,
+     "enCokMs": 0.89
+    },
+    "store.setSetting": {
+     "sayi": 2,
+     "toplamMs": 0.04,
+     "enCokMs": 0.03
+    },
+    "store.get": {
+     "sayi": 2292,
+     "toplamMs": 37.52,
+     "enCokMs": 0.23
+    },
+    "zlib.gzipSync": {
+     "sayi": 3,
+     "toplamMs": 1.48,
+     "enCokMs": 0.57
+    }
+   }
+  }
+ ]
+}

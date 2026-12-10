@@ -1,0 +1,222 @@
+{
+ "kod": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a3244721946a282a7",
+ "enj": "tek:150",
+ "yuk": "1.91 2.98 3.36 2/195 17854",
+ "sonuclar": [
+  {
+   "tur": 1,
+   "ok": true,
+   "kullanici": 3,
+   "toplamMs": 351,
+   "enUzunMs": 152,
+   "oran": 0.432,
+   "dongu": 7344,
+   "enUzunIcindekiCagrilar": {
+    "store.get": 0.26,
+    "store.setting": 0,
+    "store.all": 0.37
+   },
+   "cagrilar": {
+    "store.setting": {
+     "sayi": 587,
+     "toplamMs": 1.48,
+     "enCokMs": 0.09
+    },
+    "store.all": {
+     "sayi": 2789,
+     "toplamMs": 66.39,
+     "enCokMs": 0.29
+    },
+    "store.setSetting": {
+     "sayi": 2,
+     "toplamMs": 0.05,
+     "enCokMs": 0.04
+    },
+    "store.get": {
+     "sayi": 2292,
+     "toplamMs": 37.32,
+     "enCokMs": 0.29
+    },
+    "zlib.gzipSync": {
+     "sayi": 3,
+     "toplamMs": 1.43,
+     "enCokMs": 0.5
+    }
+   }
+  },
+  {
+   "tur": 2,
+   "ok": true,
+   "kullanici": 3,
+   "toplamMs": 348,
+   "enUzunMs": 151,
+   "oran": 0.435,
+   "dongu": 3457,
+   "enUzunIcindekiCagrilar": {
+    "store.get": 0.19,
+    "store.setting": 0,
+    "store.all": 0.36
+   },
+   "cagrilar": {
+    "store.setting": {
+     "sayi": 587,
+     "toplamMs": 1.3,
+     "enCokMs": 0.03
+    },
+    "store.all": {
+     "sayi": 2789,
+     "toplamMs": 67.53,
+     "enCokMs": 0.33
+    },
+    "store.setSetting": {
+     "sayi": 2,
+     "toplamMs": 0.04,
+     "enCokMs": 0.03
+    },
+    "store.get": {
+     "sayi": 2292,
+     "toplamMs": 37.95,
+     "enCokMs": 0.32
+    },
+    "zlib.gzipSync": {
+     "sayi": 3,
+     "toplamMs": 1.5,
+     "enCokMs": 0.53
+    }
+   }
+  },
+  {
+   "tur": 3,
+   "ok": true,
+   "kullanici": 3,
+   "toplamMs": 355,
+   "enUzunMs": 151,
+   "oran": 0.425,
+   "dongu": 3779,
+   "enUzunIcindekiCagrilar": {
+    "store.get": 0.19,
+    "store.setting": 0,
+    "store.all": 0.44
+   },
+   "cagrilar": {
+    "store.setting": {
+     "sayi": 587,
+     "toplamMs": 1.35,
+     "enCokMs": 0.05
+    },
+    "store.all": {
+     "sayi": 2789,
+     "toplamMs": 70.14,
+     "enCokMs": 0.71
+    },
+    "store.setSetting": {
+     "sayi": 2,
+     "toplamMs": 0.05,
+     "enCokMs": 0.04
+    },
+    "store.get": {
+     "sayi": 2292,
+     "toplamMs": 38.1,
+     "enCokMs": 0.87
+    },
+    "zlib.gzipSync": {
+     "sayi": 3,
+     "toplamMs": 1.63,
+     "enCokMs": 0.61
+    }
+   }
+  },
+  {
+   "tur": 4,
+   "ok": true,
+   "kullanici": 3,
+   "toplamMs": 362,
+   "enUzunMs": 151,
+   "oran": 0.417,
+   "dongu": 4450,
+   "enUzunIcindekiCagrilar": {
+    "store.get": 0.19,
+    "store.setting": 0,
+    "store.all": 0.45
+   },
+   "cagrilar": {
+    "store.setting": {
+     "sayi": 587,
+     "toplamMs": 1.41,
+     "enCokMs": 0.05
+    },
+    "store.all": {
+     "sayi": 2789,
+     "toplamMs": 67.02,
+     "enCokMs": 0.27
+    },
+    "store.setSetting": {
+     "sayi": 2,
+     "toplamMs": 0.05,
+     "enCokMs": 0.04
+    },
+    "store.get": {
+     "sayi": 2295,
+     "toplamMs": 37.1,
+     "enCokMs": 0.29
+    },
+    "fs.mkdirSync": {
+     "sayi": 2,
+     "toplamMs": 0.09,
+     "enCokMs": 0.07
+    },
+    "fs.existsSync": {
+     "sayi": 3,
+     "toplamMs": 0.02,
+     "enCokMs": 0.01
+    },
+    "zlib.gzipSync": {
+     "sayi": 3,
+     "toplamMs": 1.38,
+     "enCokMs": 0.5
+    }
+   }
+  },
+  {
+   "tur": 5,
+   "ok": true,
+   "kullanici": 3,
+   "toplamMs": 363,
+   "enUzunMs": 154,
+   "oran": 0.425,
+   "dongu": 1824,
+   "enUzunIcindekiCagrilar": {
+    "store.get": 0.2,
+    "store.setting": 0,
+    "store.all": 0.43
+   },
+   "cagrilar": {
+    "store.setting": {
+     "sayi": 587,
+     "toplamMs": 1.41,
+     "enCokMs": 0.05
+    },
+    "store.all": {
+     "sayi": 2789,
+     "toplamMs": 66.4,
+     "enCokMs": 0.29
+    },
+    "store.setSetting": {
+     "sayi": 2,
+     "toplamMs": 0.05,
+     "enCokMs": 0.03
+    },
+    "store.get": {
+     "sayi": 2292,
+     "toplamMs": 38.17,
+     "enCokMs": 0.31
+    },
+    "zlib.gzipSync": {
+     "sayi": 3,
+     "toplamMs": 1.86,
+     "enCokMs": 0.88
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+simdi 02:32:35 yük 1.58 3.67 3.71 gecerli
+  çıkış 0
+mut-sirasiz 02:32:38 yük 1.58 3.67 3.71 gecerli
+  çıkış 0
+eski-a3a5f814 02:32:41 yük 1.53 3.63 3.70 gecerli
+  çıkış 0
+tek150 02:32:43 yük 1.53 3.63 3.70 gecerli
+  çıkış 0
+tek300 02:32:47 yük 1.49 3.58 3.68 gecerli
+  çıkış 0
+fsync150 02:32:53 yük 1.53 3.56 3.68 gecerli
+  çıkış 0
+enj-store_setSetting 02:33:42 yük 0.66 3.01 3.48 gecerli
+  çıkış 0
+enj-zlib_gzipSync 02:33:46 yük 0.69 2.97 3.47 gecerli
+  çıkış 0
+BITTI

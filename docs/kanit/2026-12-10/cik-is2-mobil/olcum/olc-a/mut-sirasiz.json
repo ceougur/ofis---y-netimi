@@ -1,0 +1,133 @@
+{
+ "kod": "/dev/shm/cik-olc/mob-mut",
+ "enj": "yok",
+ "yuk": "1.99 3.02 3.37 1/195 17689",
+ "sonuclar": [
+  {
+   "tur": 1,
+   "ok": true,
+   "kullanici": 3,
+   "toplamMs": 188,
+   "enUzunMs": 173,
+   "oran": 0.92,
+   "dongu": 2274,
+   "enUzunIcindekiCagrilar": {
+    "store.setting": 0.18,
+    "store.setSetting": 0.08,
+    "store.all": 63.34,
+    "store.get": 33.33
+   },
+   "cagrilar": {
+    "store.setting": {
+     "sayi": 587,
+     "toplamMs": 1.44,
+     "enCokMs": 0.05
+    },
+    "store.all": {
+     "sayi": 2789,
+     "toplamMs": 65.45,
+     "enCokMs": 1.73
+    },
+    "store.setSetting": {
+     "sayi": 2,
+     "toplamMs": 0.09,
+     "enCokMs": 0.07
+    },
+    "store.get": {
+     "sayi": 2292,
+     "toplamMs": 35.9,
+     "enCokMs": 0.21
+    },
+    "zlib.gzipSync": {
+     "sayi": 3,
+     "toplamMs": 1.49,
+     "enCokMs": 0.57
+    }
+   }
+  },
+  {
+   "tur": 2,
+   "ok": true,
+   "kullanici": 3,
+   "toplamMs": 191,
+   "enUzunMs": 175,
+   "oran": 0.916,
+   "dongu": 4647,
+   "enUzunIcindekiCagrilar": {
+    "store.setting": 0.25,
+    "store.setSetting": 0.04,
+    "store.all": 62.38,
+    "store.get": 33.72
+   },
+   "cagrilar": {
+    "store.setting": {
+     "sayi": 587,
+     "toplamMs": 1.36,
+     "enCokMs": 0.05
+    },
+    "store.all": {
+     "sayi": 2789,
+     "toplamMs": 64.17,
+     "enCokMs": 0.28
+    },
+    "store.setSetting": {
+     "sayi": 2,
+     "toplamMs": 0.04,
+     "enCokMs": 0.03
+    },
+    "store.get": {
+     "sayi": 2292,
+     "toplamMs": 36.21,
+     "enCokMs": 0.26
+    },
+    "zlib.gzipSync": {
+     "sayi": 3,
+     "toplamMs": 1.38,
+     "enCokMs": 0.48
+    }
+   }
+  },
+  {
+   "tur": 3,
+   "ok": true,
+   "kullanici": 3,
+   "toplamMs": 194,
+   "enUzunMs": 175,
+   "oran": 0.903,
+   "dongu": 2559,
+   "enUzunIcindekiCagrilar": {
+    "store.setting": 0.23,
+    "store.setSetting": 0.05,
+    "store.all": 63.1,
+    "store.get": 35.38
+   },
+   "cagrilar": {
+    "store.setting": {
+     "sayi": 587,
+     "toplamMs": 1.33,
+     "enCokMs": 0.03
+    },
+    "store.all": {
+     "sayi": 2789,
+     "toplamMs": 64.87,
+     "enCokMs": 0.29
+    },
+    "store.setSetting": {
+     "sayi": 2,
+     "toplamMs": 0.04,
+     "enCokMs": 0.04
+    },
+    "store.get": {
+     "sayi": 2292,
+     "toplamMs": 37.71,
+     "enCokMs": 1.33
+    },
+    "zlib.gzipSync": {
+     "sayi": 3,
+     "toplamMs": 2.06,
+     "enCokMs": 0.75
+    }
+   }
+  }
+ ]
+}
