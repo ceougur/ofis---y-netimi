@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: --eszamanli: kuru koşu (sahte EDM)
+    # Subtest: testin dişi: sahte EDM'ye enjekte edilen her hata düzeneği KIRMIZI yapar, neden iletide (kayıp, çift kayıt, yanlış durum, askı)
+    not ok 1 - testin dişi: sahte EDM'ye enjekte edilen her hata düzeneği KIRMIZI yapar, neden iletide (kayıp, çift kayıt, yanlış durum, askı)
+      ---
+      duration_ms: 34229.632011
+      type: 'test'
+      location: '/dev/shm/cik-olc/mut1/test/edm-gercek-duzenek.test.mjs:379:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        aski: beklenen neden /ya-eszamanli-kayit: A\d\d \(\w+, (VKN|TCKN)\) ASKIDA: EDM'nin tuttuğu yanıt bırakılana kadar yanıt yok/ iletide yok:
+        ya-eszamanli-kayit: A05 (fatura1, VKN) ASKIDA: 20 sn içinde yanıt yok 20001 ms: Kaydet ve Gönder → TES2026532267398, e-Belge durumu sent (beklenen: EDM'ye iletildi)
+        ya-eszamanli-kayit: A06 (fatura2, TCKN) ASKIDA: 20 sn içinde yanıt yok 20001 ms: Kaydet ve Gönder → TES2026532267399, e-Belge durumu sent (beklenen: EDM'ye iletildi)
+        ya-eszamanli-kayit: A07 (yonetici, VKN) ASKIDA: 20 sn içinde yanıt yok 20001 ms: Kaydet ve Gönder → TES2026532267400, e-Belge durumu sent (beklenen: EDM'ye iletildi)
+        ya-eszamanli-kayit: A08 (fatura1, VKN) ASKIDA: 20 sn içinde yanıt yok 20001 ms: Kaydet ve Gönder → TES2026532267401, e-Belge durumu sent (beklenen: EDM'ye iletildi)
+        ya-eszamanli-kayit: A09 (fatura2, TCKN) ASKIDA: 20 sn içinde yanıt yok 20000 ms: Kaydet ve Gönder → TES2026532267402, e-Belge durumu sent (beklenen: EDM'ye iletildi)
+        ya-eszamanli-kayit: A10 (yonetici, VKN) ASKIDA: 20 sn içinde yanıt yok 20000 ms: Kaydet ve Gönder → TES2026532267403, e-Belge durumu sent (beklenen: EDM'ye iletildi)
+        ya-eszamanli-kayit: A11 (fatura1, VKN) ASKIDA: 20 sn içinde yanıt yok 20000 ms: Kaydet ve Gönder → TES2026532267404, e-Belge durumu sent (beklenen: EDM'ye iletildi)
+        ya-eszamanli-kayit: A12 (fatura2, TCKN) ASKIDA: 20 sn içinde yanıt yok 20000 ms: Kaydet ve Gönder → TES2026532267405, e-Belge durumu sent (beklenen: EDM'ye iletildi)
+        ya-eszamanli-kayit: A13 (yonetici, VKN) ASKIDA: 20 sn içinde yanıt yok 20000 ms: Kaydet ve Gönder → TES2026532267406, e-Belge durumu sent (beklenen: EDM'ye iletildi)
+        ya-eszamanli-kayit: A14 (fatura1, VKN) ASKIDA: 20 sn içinde yanıt yok 20003 ms: Kaydet ve Gönder → TES2026532267407, e-Belge durumu sent (beklenen: EDM'ye iletildi)
+        ya-eszamanli-kayit: A15 (fatura2, TCKN) ASKIDA: 20 sn içinde yanıt yok 20003 ms: Kaydet ve Gönder → TES2026532267408, e-Belge durumu sent (beklenen: EDM'ye iletildi)
+        ya-eszamanli-kayit: A16 (yonetici, VKN) ASKIDA: 20 sn içinde yanıt yok 20003 ms: Kaydet ve Gönder → TES2026532267409, e-Belge durumu sent (beklenen: EDM'ye iletildi)
+        ya-eszamanli-kayit: A17 (fatura1, VKN) ASKIDA: 20 sn içinde yanıt yok 20003 ms: Kaydet ve Gönder → TES2026532267410, e-Belge durumu sent (beklenen: EDM'ye iletildi)
+        ya-eszamanli-kayit: A18 (fatura2, TCKN) ASKIDA: 20 sn içinde yanıt yok 20002 ms: Kaydet ve Gönder → TES2026532267411, e-Belge durumu sent (beklenen: EDM'ye iletildi)
+        ya-eszamanli-kayit: A19 (yonetici, VKN) ASKIDA: 20 sn içinde yanıt yok 20002 ms: Kaydet ve Gönder → TES2026532267412, e-Belge durumu sent (beklenen: EDM'ye iletildi)
+        ya-eszamanli-kayit: A20 (fatura1, VKN) ASKIDA: 20 sn içinde yanıt yok 20002 ms: Kaydet ve Gönder → TES2026532267413, e-Belge durumu sent (beklenen: EDM'ye iletildi)
+        ya-eszamanli-kayit: askı düzeneği: 5. SendSMM (TES2026532267398) EDM'ye ulaştı, yanıtı 417–20417 ms tutuldu (bırakma: üst sınır); tutulan yanıt bırakılmadan yanıt ALMAYAN istekler: A05, A06, A07, A08, A09, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20 (beklenen yalnız tutulanın isteği A05)
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/cik-olc/mut1/test/edm-gercek-duzenek.test.mjs:393:44)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: yavaş makine / yavaş EDM yolu: öbür gönderimler 3 sn'yi aşsa da askıda yalnız tutulan istek kalır (askı tutulan yanıtla ölçülür, mutlak süreyle değil)
+    not ok 2 - yavaş makine / yavaş EDM yolu: öbür gönderimler 3 sn'yi aşsa da askıda yalnız tutulan istek kalır (askı tutulan yanıtla ölçülür, mutlak süreyle değil)
+      ---
+      duration_ms: 84730.907247
+      type: 'test'
+      location: '/dev/shm/cik-olc/mut1/test/edm-gercek-duzenek.test.mjs:409:3'
+      failureType: 'testCodeFailure'
+      error: "ön koşul: 3 sn'yi aşan (askıda olmayan) Kaydet ve Gönder 3 ≥ 10 — A01:259 A02:3437 A03:6638 A04:9838 A05:19999 A06:19999 A07:20001 A08:20001 A09:20001 A10:20001 A11:20000 A12:20000 A13:20001 A14:20001 A15:20001 A16:20001 A17:20000 A18:19999 A19:19999 A20:20000 B01:100 B02:235 B03:291 B04:321 B05:373 B06:417 B07:450 B08:496 B09:528 B10:569"
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/cik-olc/mut1/test/edm-gercek-duzenek.test.mjs:416:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 2)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..2
+not ok 1 - --eszamanli: kuru koşu (sahte EDM)
+  ---
+  duration_ms: 118961.501114
+  type: 'suite'
+  location: '/dev/shm/cik-olc/mut1/test/edm-gercek-duzenek.test.mjs:327:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 119122.546521
