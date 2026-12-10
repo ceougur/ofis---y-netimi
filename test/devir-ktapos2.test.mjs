@@ -24,6 +24,8 @@ import { devirliKur } from "./fixtures/devir-d4a-yeni-yil.mjs";
 import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
 import { onBilgi, startGeriAl, waitUndo } from "./fixtures/devir-d4c1-ortak.mjs";
 import { ROOT, dataDigest, restart, takas } from "./fixtures/devir-d4b2-ortak.mjs";
+import { yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
+import { bitir001 } from "./fixtures/d4c3-ortak.mjs";
 
 const K = "2026-12-31";
 const NOW = { time: "2027-01-05T10:00:00+03:00", fixed: true };
@@ -112,7 +114,17 @@ async function okuma(side, k) {
     return { satir: (data.rows || []).map(row => row.map(String).join(" | ")), ozet: (data.summary || []).map(row => row.map(String).join(" = ")) };
   };
   const posHareket = await must("Banka POS Hareketleri", api.get(`/api/workspace/report-center/banka-pos-hareketleri?${JAN}`));
+  const degerleme = await must("Stok Değerleme", api.get("/api/workspace/financial-statements/stock-valuation?date=2027-01-31"));
   return {
+    // Stok Değerleme: devirli yılda devrin 01.01 açılış stoku "Açılış" sütununda, devirsizde geçen yılın sonu "Dönem Başı Stok"ta görünür (genel devir
+    // gösterimi, POS'tan bağımsız — rapor 'SONRAKİ DEVİR TURUNA'). Karşılaştırılan: DBS + açılış toplamı, alış / iade, dönem sonu stok, SMM payı ve ürün başına
+    // miktar / değer / birim maliyet / dayanak — iz satırı stoka sızarsa ya da iki kez sayılırsa bunların hepsi değişir.
+    stokDegerleme: JSON.stringify({
+      donemBasiArtiAcilis: degerleme.totals.dbsMinor + degerleme.totals.openingMinor,
+      alis: degerleme.totals.purchaseMinor, iade: degerleme.totals.returnMinor, dss: degerleme.totals.dssMinor, smm: degerleme.totals.smmStockMinor,
+      negative: degerleme.negative, clipped: degerleme.clipped, warnings: degerleme.warnings,
+      urunler: (degerleme.products || []).map(p => [p.name, p.qty, p.dbsMinor + p.openingMinor, p.valueMinor, p.unitCost, p.basis]).sort((x, y) => String(x[0]).localeCompare(String(y[0]))),
+    }),
     ocak,
     altHesap: Object.fromEntries(sub.rows.filter(row => /^10[28]\./.test(row.sub)).map(row => [row.sub, minor(row.balance)])),
     posBekleyenNet: pos.stats?.netMinor,
@@ -267,7 +279,8 @@ for (const [kaynak, kurulum] of Object.entries(KAYNAKLAR)) describe(`KTA-POS2 �
       assert.deepEqual(b.stokListe, { Kağıt: [16, 80000], Toner: [5, 50000] });
       assert.deepEqual(a.stokListe, b.stokListe);
       assert.equal(a.stokToplam, b.stokToplam);
-      for (const key of ["stokDurumu", "stokKategori"]) assert.deepEqual(a[key], b[key], key);
+      for (const key of ["stokDurumu", "stokKategori", "stokDegerleme"]) assert.deepEqual(a[key], b[key], key);
+      if (DOKUM) console.log("DEGERLEME", b.stokDegerleme.slice(0, 1500));
       // Stok kartı / Stok Hareketleri / Stok Özeti: devirli dosyada açılış 01.01'de "Devir Açılışı" girişiyle (devrin genel stok gösterimi — D4a6; bu testin konusu değil). İz (≤K, rol
       // 'pos') HİÇBİRİNDE yok: kartta yalnız açılış, Dönem Sonu miktar / değer devirsizle aynı.
       assert.deepEqual({ toner: a.kart.toner.miktar, kagit: a.kart.kagit.miktar }, { toner: b.kart.toner.miktar, kagit: b.kart.kagit.miktar });
@@ -288,6 +301,9 @@ for (const [kaynak, kurulum] of Object.entries(KAYNAKLAR)) describe(`KTA-POS2 �
       assert.equal(Number(reports.totals.payments), 0);
       const state = await must("çalışma alanı", devirli[option].api.get("/api/workspace/state"));
       assert.deepEqual((state.payments || []).filter(row => ["DOSYA-K1", "DOSYA-K2"].includes(row.caseKey)), []);
+      // Kayıt Tahsilatları 2026 aralığı devirli dosyada: eski yıl budandı, iz (≤K) görünmez → 0 satır (izi sayan kod 2 satır, 1.400).
+      const eski = await must("Kayıt Tahsilatları 2026", devirli[option].api.get("/api/workspace/report-center/kayit-tahsilatlari?from=2026-01-01&to=2026-12-31"));
+      assert.deepEqual(eski.rows, []);
       for (const key of ["DOSYA-K1", "DOSYA-K2"]) {
         const activity = await must(`etkinlik ${key}`, devirli[option].api.get(`/api/workspace/cases/${key}/activity`));
         assert.ok(!JSON.stringify(activity).includes("Dosya ücreti"), `${key} etkinliğinde iz görünüyor`);
@@ -456,5 +472,49 @@ describe("KTA-POS2 — kayıt tahsilatı + stok satışı izli devir → Devri G
     assert.equal(again.state, "done", JSON.stringify(again.nedenler || []).slice(0, 600));
     const third = track(await restart(next, { now: NOW }));
     assert.deepEqual(await snapshot(third), once, "yeniden devir ilk devirle aynı");
+  });
+});
+
+// Devri Yenile (001; D4c TUR 3 yolu: oturum → Bitir → yeniden başlatma). renew.mjs 3b adımı izi yeni çalışmaya yeniden işaretler, 4. adım eski çalışmanın satırlarını siler —
+// payments'ın eski izi rolü bilen silmeyle gider (göç 67'den önce payments'ta devir_run yoktu). DERS 59: izi silmeyen kod iz sayısını 2 → 4 (kayıt) yapar, Kullanıcı Raporu /
+// Ocak 108 değişmese de iz tablosu ayrışır; izi rolsüz silen kod iz sayısını 0 yapar ve Ocak 108 borcundan 2.220 düşer.
+describe("KTA-POS2 — kayıt tahsilatı + stok satışı izli devir → Devri Yenile (düzeltmesiz Bitir) → yeniden başlatma: iz bir kez, yeni çalışmada; sayılar aynı", () => {
+  const sides = [];
+  const track = side => (sides.push(side), side);
+  after(async () => {
+    for (const side of sides.reverse()) await side.server.app.close().catch(() => {});
+  });
+  it("iz 2 kayıt + 3 stok satırı (yeni çalışma kimliğiyle), Stok Listesi, Ocak 108, Kullanıcı Raporu, Mutabakat yenilemeden öncekiyle aynı", async () => {
+    const first = track(await boot({ now: NOW, env: ENV }));
+    await kur(first);
+    const { job } = await takas(first.api, { company: ROOT });
+    assert.equal(job.state, "done", JSON.stringify(job.nedenler || []).slice(0, 600));
+    const side = track(await restart(first, { now: NOW }));
+    const snapshot = async s => {
+      const store = s.server.app.store;
+      const jan = await must("Ocak mizanı", s.api.get(`/api/workspace/ledger?${JAN}`));
+      const row = jan.trial.accounts.find(item => item.code === "108");
+      const stok = await must("Stok Listesi", s.api.get("/api/workspace/stock"));
+      const reports = await must("Kullanıcı Raporu", s.api.get("/api/workspace/reports"));
+      return {
+        izKayit: store.all("SELECT case_key AS a, amount AS b, devir_run AS r FROM payments WHERE devir_role = 'pos' ORDER BY a").map(r => `${r.a}:${Number(r.b)}`),
+        izStok: store.all("SELECT qty AS a, amount AS b FROM stock_moves WHERE devir_role = 'pos' ORDER BY amount").map(r => `${Number(r.a)}:${Number(r.b)}`),
+        izCalisma: [...new Set([...store.all("SELECT devir_run AS r FROM payments WHERE devir_role = 'pos'"), ...store.all("SELECT devir_run AS r FROM stock_moves WHERE devir_role = 'pos'")].map(r => r.r))],
+        stokListe: Object.fromEntries(stok.items.map(item => [item.name, [Number(item.qty), minor(item.value)]])),
+        ocak108: [minor(row?.debit), minor(row?.balance)],
+        tahsilat: Number(reports.totals.payments),
+        mutabakat: (await must("Mutabakat", s.api.get("/api/workspace/ledger/integrity"))).checks.filter(check => check.ok === false).map(check => check.code),
+      };
+    };
+    const once = await snapshot(side);
+    assert.deepEqual([once.izKayit, once.izStok, once.izCalisma.length, once.tahsilat, once.mutabakat], [["DOSYA-K1:900", "DOSYA-K2:500"], ["3:200", "2:300", "4:320"], 1, 0, []]);
+    const oturum = await yenileBaslat(side.api, ROOT, { ikinciOnay: true });
+    const done = await bitir001(side.api, oturum);
+    assert.equal(done.state, "done", JSON.stringify(done.nedenler || done).slice(0, 900));
+    const next = track(await restart(side, { now: NOW }));
+    const sonra = await snapshot(next);
+    assert.deepEqual(sonra.izCalisma, [done.yeniCalisma], "iz yeni çalışmada, tek çalışma");
+    assert.notEqual(sonra.izCalisma[0], once.izCalisma[0]);
+    assert.deepEqual({ ...sonra, izCalisma: null }, { ...once, izCalisma: null });
   });
 });
