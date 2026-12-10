@@ -1,0 +1,7 @@
+05:09:11 BAŞLADI; taban b3f75fde8
+Automatic merge went well; stopped before committing as requested
+f5716956dc46f572
+53cf7777226bb1d0
+deneme 2 ile kod / test / araç farkı: YOK
+05:09:11 BİRLEŞİM be4da99a3 — etiket t252-kc38-taban
+ 11 files changed, 1232 insertions(+), 10 deletions(-)
