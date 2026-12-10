@@ -1,0 +1,257 @@
+== c6h-v249__acilis-kilitli Istanbul fark 0
+== c6h-v249__acilis-kilitli UTC fark 0
+== c6h-v249__acilis-kilitsiz Istanbul fark 0
+== c6h-v249__acilis-kilitsiz UTC fark 0
+== c6h-v249__alis-fatura-kilitli Istanbul fark 0
+== c6h-v249__alis-fatura-kilitli UTC fark 0
+== c6h-v249__alis-fatura-kilitsiz Istanbul fark 0
+== c6h-v249__alis-fatura-kilitsiz UTC fark 0
+== c6h-v249__banka-kilitli Istanbul fark 0
+== c6h-v249__banka-kilitli UTC fark 0
+== c6h-v249__banka-kilitsiz Istanbul fark 0
+== c6h-v249__banka-kilitsiz UTC fark 0
+== c6h-v249__bos-kilitli Istanbul fark 0
+== c6h-v249__bos-kilitli UTC fark 0
+== c6h-v249__bos-kilitsiz Istanbul fark 0
+== c6h-v249__bos-kilitsiz UTC fark 0
+== c6h-v249__cek-senet-kilitli Istanbul fark 0
+== c6h-v249__cek-senet-kilitli UTC fark 0
+== c6h-v249__cek-senet-kilitsiz Istanbul fark 0
+== c6h-v249__cek-senet-kilitsiz UTC fark 0
+== c6h-v249__elle-borc-alacak-kilitli Istanbul fark 0
+== c6h-v249__elle-borc-alacak-kilitli UTC fark 0
+== c6h-v249__elle-borc-alacak-kilitsiz Istanbul fark 0
+== c6h-v249__elle-borc-alacak-kilitsiz UTC fark 0
+== c6h-v249__kasa-kilitli Istanbul fark 0
+== c6h-v249__kasa-kilitli UTC fark 0
+== c6h-v249__kasa-kilitsiz Istanbul fark 0
+== c6h-v249__kasa-kilitsiz UTC fark 0
+== c6h-v249__pos-kilitli Istanbul fark 0
+== c6h-v249__pos-kilitli UTC fark 0
+== c6h-v249__pos-kilitsiz Istanbul fark 0
+== c6h-v249__pos-kilitsiz UTC fark 0
+== c6h-v249__satis-fatura-kilitli Istanbul fark 0
+== c6h-v249__satis-fatura-kilitli UTC fark 0
+== c6h-v249__satis-fatura-kilitsiz Istanbul fark 0
+== c6h-v249__satis-fatura-kilitsiz UTC fark 0
+== c6h-v249__stok-kilitli Istanbul fark 0
+== c6h-v249__stok-kilitli UTC fark 0
+== c6h-v249__stok-kilitsiz Istanbul fark 0
+== c6h-v249__stok-kilitsiz UTC fark 0
+== c6h-v249__supheli-kilitli Istanbul fark 0
+== c6h-v249__supheli-kilitli UTC fark 0
+== c6h-v249__supheli-kilitsiz Istanbul fark 0
+== c6h-v249__supheli-kilitsiz UTC fark 0
+== c6h-v249__taksit-kilitli Istanbul fark 0
+== c6h-v249__taksit-kilitli UTC fark 0
+== c6h-v249__taksit-kilitsiz Istanbul fark 0
+== c6h-v249__taksit-kilitsiz UTC fark 0
+== c6h-v249__vergi-kilitli Istanbul fark 0
+== c6h-v249__vergi-kilitli UTC fark 0
+== c6h-v249__vergi-kilitsiz Istanbul fark 0
+== c6h-v249__vergi-kilitsiz UTC fark 0
+== d3t6-v2012__destekofis Istanbul fark 0
+== d3t6-v2012__destekofis UTC fark 0
+== d4a1-v250__destekofis Istanbul fark 0
+== d4a1-v250__destekofis UTC fark 0
+== d4a13-dka611__v249-251 Istanbul fark 0
+== d4a13-dka611__v249-251 UTC fark 0
+== d4a14-v251-iade__destekofis Istanbul fark 0
+== d4a14-v251-iade__destekofis UTC fark 0
+== d4a6-v251__destekofis Istanbul fark 4
+    ('C:/api/workspace/accounts/account-084eb2b1-2566-4c56-aa1c-2cebd86a9745/data/ledger[1]/collectedOn', 'YOK', "'2026-12-20'")
+    ('C:/api/workspace/accounts/account-084eb2b1-2566-4c56-aa1c-2cebd86a9745/data/ledger[1]/date', "'2026-12-20'", "'2026-10-01'")
+    ('C:/api/workspace/overview/ekstre?account=account-084eb2b1-2566-4c56-aa1c-2cebd86a9745&from=2025-01-01&to=2027-12-31/data/lines[1]/collectedOn', 'YOK', "'2026-12-20'")
+    ('C:/api/workspace/overview/ekstre?account=account-084eb2b1-2566-4c56-aa1c-2cebd86a9745&from=2025-01-01&to=2027-12-31/data/lines[1]/date', "'2026-12-20'", "'2026-10-01'")
+== d4a6-v251__destekofis UTC fark 4
+    ('C:/api/workspace/accounts/account-084eb2b1-2566-4c56-aa1c-2cebd86a9745/data/ledger[1]/collectedOn', 'YOK', "'2026-12-20'")
+    ('C:/api/workspace/accounts/account-084eb2b1-2566-4c56-aa1c-2cebd86a9745/data/ledger[1]/date', "'2026-12-20'", "'2026-10-01'")
+    ('C:/api/workspace/overview/ekstre?account=account-084eb2b1-2566-4c56-aa1c-2cebd86a9745&from=2025-01-01&to=2027-12-31/data/lines[1]/collectedOn', 'YOK', "'2026-12-20'")
+    ('C:/api/workspace/overview/ekstre?account=account-084eb2b1-2566-4c56-aa1c-2cebd86a9745&from=2025-01-01&to=2027-12-31/data/lines[1]/date', "'2026-12-20'", "'2026-10-01'")
+== kta-v251__destekofis Istanbul fark 0
+== kta-v251__destekofis UTC fark 0
+== kta-x-v251__destekofis Istanbul fark 52
+    ('/api/workspace/accounts/data/accounts[1]/overdueCount', '2', '1')
+    ('/api/workspace/accounts/data/totals/overdueCount', '4', '3')
+    ('/api/workspace/accounts/group-summary/data/groups[0]/overdueCount', '4', '3')
+    ('/api/workspace/accounts/group-summary/data/totals/overdueCount', '4', '3')
+    ('/api/workspace/dues/data/items', 'len 5', 'len 4')
+    ('/api/workspace/dues/data/items[2]/amount', '18400', '18500')
+    ('/api/workspace/dues/data/items[3]/accountId', "'account-4083a636-0bff-4ab1-b0d5-afb4a509dbcb'", "'account-a74c930c-c879-4721-80f6-36dc5b8b06b0'")
+    ('/api/workspace/dues/data/items[3]/accountRef', "'2'", "'1'")
+    ('/api/workspace/dues/data/items[3]/amount', '100', '12')
+    ('/api/workspace/dues/data/items[3]/days', '-10', '-6')
+    ('/api/workspace/dues/data/items[3]/dueDate', "'2026-12-31'", "'2027-01-04'")
+    ('/api/workspace/dues/data/items[3]/dueText', "'31.12.2026'", "'04.01.2027'")
+    ('/api/workspace/dues/data/items[3]/entryAmount', '100', '12')
+    ('/api/workspace/dues/data/items[3]/entryDate', "'2026-12-31'", "'2027-01-04'")
+    ('/api/workspace/dues/data/items[3]/note', "'POS İade'", "'POS Komisyon Kesintisi · Kuruluş POS · Valör 04.01.2027'")
+    ('/api/workspace/dues/data/items[3]/person', "'POS Müşterisi'", "'Ödeme Kuruluşu A.Ş.'")
+    ('/api/workspace/overview/data/receivable/overdueCount', '4', '3')
+    ('/api/workspace/overview/nakit-akisi/data/overdue', 'len 4', 'len 3')
+    ('/api/workspace/overview/nakit-akisi/data/overdue[0]/amount', '18400', '18500')
+    ('/api/workspace/overview/nakit-akisi/data/overdue[2]/amount', '100', '12')
+    ('/api/workspace/overview/nakit-akisi/data/overdue[2]/calendar/days', '-10', '-6')
+    ('/api/workspace/overview/nakit-akisi/data/overdue[2]/date', "'2026-12-31'", "'2027-01-04'")
+    ('/api/workspace/overview/nakit-akisi/data/overdue[2]/detail', "'POS İade · Kayıt 31.12.2026 · 100,00 TL'", "'POS Komisyon Kesintisi · Kuruluş POS · Valör 04.01.2027 · Kayıt 04.01.2027 · 12,00 TL'")
+    ('/api/workspace/overview/nakit-akisi/data/overdue[2]/party', "'POS Müşterisi'", "'Ödeme Kuruluşu A.Ş.'")
+    ('/api/workspace/overview/vade-takip/data/rowTotal', '5', '4')
+    ('/api/workspace/overview/vade-takip/data/rows', 'len 5', 'len 4')
+    ('/api/workspace/overview/vade-takip/data/rows[0]/amount', '18400', '18500')
+    ('/api/workspace/overview/vade-takip/data/rows[2]/amount', '100', '12')
+    ('/api/workspace/overview/vade-takip/data/rows[2]/date', "'2026-12-31'", "'2027-01-04'")
+    ('/api/workspace/overview/vade-takip/data/rows[2]/days', '-10', '-6')
+    ('/api/workspace/overview/vade-takip/data/rows[2]/detail', "'POS İade · Kayıt 31.12.2026 · 100,00 TL'", "'POS Komisyon Kesintisi · Kuruluş POS · Valör 04.01.2027 · Kayıt 04.01.2027 · 12,00 TL'")
+    ('/api/workspace/overview/vade-takip/data/rows[2]/party', "'POS Müşterisi'", "'Ödeme Kuruluşu A.Ş.'")
+    ('/api/workspace/overview/vade-takip/data/rows[3]/accountId', 'YOK', "'account-64b813b0-60e9-4e9e-8ef5-76b448167e49'")
+    ('/api/workspace/overview/vade-takip/data/rows[3]/accountName', 'YOK', "'Kart Müşterisi'")
+    ('/api/workspace/overview/vade-takip/data/rows[3]/amount', '12', '1000')
+    ('/api/workspace/overview/vade-takip/data/rows[3]/date', "'2027-01-04'", "'2027-01-15'")
+    ('/api/workspace/overview/vade-takip/data/rows[3]/days', '-6', '5')
+    ('/api/workspace/overview/vade-takip/data/rows[3]/detail', "'POS Komisyon Kesintisi · Kuruluş POS · Valör 04.01.2027 · Kayıt 04.01.2027 · 12,00 TL'", "'Cari: Kart Müşterisi · Kart 1'")
+    ('/api/workspace/overview/vade-takip/data/rows[3]/fullAmount', 'YOK', '1000')
+    ('/api/workspace/overview/vade-takip/data/rows[3]/label', "'Tahsil Edilecek Borç'", "'2. taksit'")
+    ('/api/workspace/overview/vade-takip/data/rows[3]/partial', 'YOK', 'False')
+    ('/api/workspace/overview/vade-takip/data/rows[3]/party', "'Ödeme Kuruluşu A.Ş.'", "'Kart N'")
+    ('/api/workspace/overview/vade-takip/data/rows[3]/ref/type', "'account'", "'plan'")
+    ('/api/workspace/overview/vade-takip/data/rows[3]/refNo', 'YOK', "'1'")
+    ('/api/workspace/overview/vade-takip/data/rows[3]/seq', 'YOK', '2')
+    ('/api/workspace/overview/vade-takip/data/rows[3]/source', "'account'", "'plan'")
+    ('/api/workspace/overview/vade-takip/data/rows[3]/state', "'overdue'", "'upcoming'")
+    ('/api/workspace/overview/vade-takip/data/totals/count', '5', '4')
+    ('/api/workspace/overview/vade-takip/data/totals/in/overdue/count', '4', '3')
+    ('/api/workspace/overview/vade-takip/data/totals/in/total/count', '5', '4')
+    ('C:/api/workspace/accounts/account-4083a636-0bff-4ab1-b0d5-afb4a509dbcb/data/entries[0]/remaining', '18400', '18500')
+    ('C:/api/workspace/accounts/account-4083a636-0bff-4ab1-b0d5-afb4a509dbcb/data/totals/overdueDebtCount', '2', '1')
+== kta-x-v251__destekofis UTC fark 52
+    ('/api/workspace/accounts/data/accounts[1]/overdueCount', '2', '1')
+    ('/api/workspace/accounts/data/totals/overdueCount', '4', '3')
+    ('/api/workspace/accounts/group-summary/data/groups[0]/overdueCount', '4', '3')
+    ('/api/workspace/accounts/group-summary/data/totals/overdueCount', '4', '3')
+    ('/api/workspace/dues/data/items', 'len 5', 'len 4')
+    ('/api/workspace/dues/data/items[2]/amount', '18400', '18500')
+    ('/api/workspace/dues/data/items[3]/accountId', "'account-4083a636-0bff-4ab1-b0d5-afb4a509dbcb'", "'account-a74c930c-c879-4721-80f6-36dc5b8b06b0'")
+    ('/api/workspace/dues/data/items[3]/accountRef', "'2'", "'1'")
+    ('/api/workspace/dues/data/items[3]/amount', '100', '12')
+    ('/api/workspace/dues/data/items[3]/days', '-10', '-6')
+    ('/api/workspace/dues/data/items[3]/dueDate', "'2026-12-31'", "'2027-01-04'")
+    ('/api/workspace/dues/data/items[3]/dueText', "'31.12.2026'", "'04.01.2027'")
+    ('/api/workspace/dues/data/items[3]/entryAmount', '100', '12')
+    ('/api/workspace/dues/data/items[3]/entryDate', "'2026-12-31'", "'2027-01-04'")
+    ('/api/workspace/dues/data/items[3]/note', "'POS İade'", "'POS Komisyon Kesintisi · Kuruluş POS · Valör 04.01.2027'")
+    ('/api/workspace/dues/data/items[3]/person', "'POS Müşterisi'", "'Ödeme Kuruluşu A.Ş.'")
+    ('/api/workspace/overview/data/receivable/overdueCount', '4', '3')
+    ('/api/workspace/overview/nakit-akisi/data/overdue', 'len 4', 'len 3')
+    ('/api/workspace/overview/nakit-akisi/data/overdue[0]/amount', '18400', '18500')
+    ('/api/workspace/overview/nakit-akisi/data/overdue[2]/amount', '100', '12')
+    ('/api/workspace/overview/nakit-akisi/data/overdue[2]/calendar/days', '-10', '-6')
+    ('/api/workspace/overview/nakit-akisi/data/overdue[2]/date', "'2026-12-31'", "'2027-01-04'")
+    ('/api/workspace/overview/nakit-akisi/data/overdue[2]/detail', "'POS İade · Kayıt 31.12.2026 · 100,00 TL'", "'POS Komisyon Kesintisi · Kuruluş POS · Valör 04.01.2027 · Kayıt 04.01.2027 · 12,00 TL'")
+    ('/api/workspace/overview/nakit-akisi/data/overdue[2]/party', "'POS Müşterisi'", "'Ödeme Kuruluşu A.Ş.'")
+    ('/api/workspace/overview/vade-takip/data/rowTotal', '5', '4')
+    ('/api/workspace/overview/vade-takip/data/rows', 'len 5', 'len 4')
+    ('/api/workspace/overview/vade-takip/data/rows[0]/amount', '18400', '18500')
+    ('/api/workspace/overview/vade-takip/data/rows[2]/amount', '100', '12')
+    ('/api/workspace/overview/vade-takip/data/rows[2]/date', "'2026-12-31'", "'2027-01-04'")
+    ('/api/workspace/overview/vade-takip/data/rows[2]/days', '-10', '-6')
+    ('/api/workspace/overview/vade-takip/data/rows[2]/detail', "'POS İade · Kayıt 31.12.2026 · 100,00 TL'", "'POS Komisyon Kesintisi · Kuruluş POS · Valör 04.01.2027 · Kayıt 04.01.2027 · 12,00 TL'")
+    ('/api/workspace/overview/vade-takip/data/rows[2]/party', "'POS Müşterisi'", "'Ödeme Kuruluşu A.Ş.'")
+    ('/api/workspace/overview/vade-takip/data/rows[3]/accountId', 'YOK', "'account-64b813b0-60e9-4e9e-8ef5-76b448167e49'")
+    ('/api/workspace/overview/vade-takip/data/rows[3]/accountName', 'YOK', "'Kart Müşterisi'")
+    ('/api/workspace/overview/vade-takip/data/rows[3]/amount', '12', '1000')
+    ('/api/workspace/overview/vade-takip/data/rows[3]/date', "'2027-01-04'", "'2027-01-15'")
+    ('/api/workspace/overview/vade-takip/data/rows[3]/days', '-6', '5')
+    ('/api/workspace/overview/vade-takip/data/rows[3]/detail', "'POS Komisyon Kesintisi · Kuruluş POS · Valör 04.01.2027 · Kayıt 04.01.2027 · 12,00 TL'", "'Cari: Kart Müşterisi · Kart 1'")
+    ('/api/workspace/overview/vade-takip/data/rows[3]/fullAmount', 'YOK', '1000')
+    ('/api/workspace/overview/vade-takip/data/rows[3]/label', "'Tahsil Edilecek Borç'", "'2. taksit'")
+    ('/api/workspace/overview/vade-takip/data/rows[3]/partial', 'YOK', 'False')
+    ('/api/workspace/overview/vade-takip/data/rows[3]/party', "'Ödeme Kuruluşu A.Ş.'", "'Kart N'")
+    ('/api/workspace/overview/vade-takip/data/rows[3]/ref/type', "'account'", "'plan'")
+    ('/api/workspace/overview/vade-takip/data/rows[3]/refNo', 'YOK', "'1'")
+    ('/api/workspace/overview/vade-takip/data/rows[3]/seq', 'YOK', '2')
+    ('/api/workspace/overview/vade-takip/data/rows[3]/source', "'account'", "'plan'")
+    ('/api/workspace/overview/vade-takip/data/rows[3]/state', "'overdue'", "'upcoming'")
+    ('/api/workspace/overview/vade-takip/data/totals/count', '5', '4')
+    ('/api/workspace/overview/vade-takip/data/totals/in/overdue/count', '4', '3')
+    ('/api/workspace/overview/vade-takip/data/totals/in/total/count', '5', '4')
+    ('C:/api/workspace/accounts/account-4083a636-0bff-4ab1-b0d5-afb4a509dbcb/data/entries[0]/remaining', '18400', '18500')
+    ('C:/api/workspace/accounts/account-4083a636-0bff-4ab1-b0d5-afb4a509dbcb/data/totals/overdueDebtCount', '2', '1')
+== kta2-g1__v249-kilitsiz-251 Istanbul fark 4
+    ('C:/api/workspace/accounts/account-40dd666a-7b32-4566-9fc4-aefc3f1af85e/data/ledger[1]/collectedOn', 'YOK', "'2026-11-20'")
+    ('C:/api/workspace/accounts/account-40dd666a-7b32-4566-9fc4-aefc3f1af85e/data/ledger[1]/date', "'2026-11-20'", "'2026-06-15'")
+    ('C:/api/workspace/overview/ekstre?account=account-40dd666a-7b32-4566-9fc4-aefc3f1af85e&from=2025-01-01&to=2027-12-31/data/lines[1]/collectedOn', 'YOK', "'2026-11-20'")
+    ('C:/api/workspace/overview/ekstre?account=account-40dd666a-7b32-4566-9fc4-aefc3f1af85e&from=2025-01-01&to=2027-12-31/data/lines[1]/date', "'2026-11-20'", "'2026-06-15'")
+== kta2-g1__v249-kilitsiz-251 UTC fark 4
+    ('C:/api/workspace/accounts/account-40dd666a-7b32-4566-9fc4-aefc3f1af85e/data/ledger[1]/collectedOn', 'YOK', "'2026-11-20'")
+    ('C:/api/workspace/accounts/account-40dd666a-7b32-4566-9fc4-aefc3f1af85e/data/ledger[1]/date', "'2026-11-20'", "'2026-06-15'")
+    ('C:/api/workspace/overview/ekstre?account=account-40dd666a-7b32-4566-9fc4-aefc3f1af85e&from=2025-01-01&to=2027-12-31/data/lines[1]/collectedOn', 'YOK', "'2026-11-20'")
+    ('C:/api/workspace/overview/ekstre?account=account-40dd666a-7b32-4566-9fc4-aefc3f1af85e&from=2025-01-01&to=2027-12-31/data/lines[1]/date', "'2026-11-20'", "'2026-06-15'")
+== ktaiade-v251__destekofis Istanbul fark 0
+== ktaiade-v251__destekofis UTC fark 0
+== ktapos-v251__destekofis Istanbul fark 0
+== ktapos-v251__destekofis UTC fark 0
+== ktapos2-v251__destekofis Istanbul fark 0
+== ktapos2-v251__destekofis UTC fark 0
+== m2t2-v250-iptal__destekofis Istanbul fark 0
+== m2t2-v250-iptal__destekofis UTC fark 0
+== supheli-kuyruk-v249__destekofis Istanbul fark 0
+== supheli-kuyruk-v249__destekofis UTC fark 0
+== tyk-fark-v249__destekofis Istanbul fark 0
+== tyk-fark-v249__destekofis UTC fark 0
+== whatsapp-kanca-v249-iki__destekofis Istanbul fark 0
+== whatsapp-kanca-v249-iki__destekofis UTC fark 0
+== whatsapp-kanca-v249-tek__destekofis Istanbul fark 0
+== whatsapp-kanca-v249-tek__destekofis UTC fark 0
+== whatsapp-kvkk-329d5d1b__destekofis Istanbul fark 0
+== whatsapp-kvkk-329d5d1b__destekofis UTC fark 0
+== whatsapp-kvkk-hata-329d5d1b__destekofis Istanbul fark 0
+== whatsapp-kvkk-hata-329d5d1b__destekofis UTC fark 0
+--- yol sınıfları
+6 /api/workspace/overview/vade-takip/data/rows[]/amount
+4 C:/api/workspace/accounts/<id>/data/ledger[]/collectedOn
+4 C:/api/workspace/accounts/<id>/data/ledger[]/date
+4 C:/api/workspace/overview/ekstre?account=<id>&from=2025-01-01&to=2027-12-31/data/lines[]/collectedOn
+4 C:/api/workspace/overview/ekstre?account=<id>&from=2025-01-01&to=2027-12-31/data/lines[]/date
+4 /api/workspace/dues/data/items[]/amount
+4 /api/workspace/overview/nakit-akisi/data/overdue[]/amount
+4 /api/workspace/overview/vade-takip/data/rows[]/date
+4 /api/workspace/overview/vade-takip/data/rows[]/days
+4 /api/workspace/overview/vade-takip/data/rows[]/detail
+4 /api/workspace/overview/vade-takip/data/rows[]/party
+2 /api/workspace/accounts/data/accounts[]/overdueCount
+2 /api/workspace/accounts/data/totals/overdueCount
+2 /api/workspace/accounts/group-summary/data/groups[]/overdueCount
+2 /api/workspace/accounts/group-summary/data/totals/overdueCount
+2 /api/workspace/dues/data/items
+2 /api/workspace/dues/data/items[]/accountId
+2 /api/workspace/dues/data/items[]/accountRef
+2 /api/workspace/dues/data/items[]/days
+2 /api/workspace/dues/data/items[]/dueDate
+2 /api/workspace/dues/data/items[]/dueText
+2 /api/workspace/dues/data/items[]/entryAmount
+2 /api/workspace/dues/data/items[]/entryDate
+2 /api/workspace/dues/data/items[]/note
+2 /api/workspace/dues/data/items[]/person
+2 /api/workspace/overview/data/receivable/overdueCount
+2 /api/workspace/overview/nakit-akisi/data/overdue
+2 /api/workspace/overview/nakit-akisi/data/overdue[]/calendar/days
+2 /api/workspace/overview/nakit-akisi/data/overdue[]/date
+2 /api/workspace/overview/nakit-akisi/data/overdue[]/detail
+2 /api/workspace/overview/nakit-akisi/data/overdue[]/party
+2 /api/workspace/overview/vade-takip/data/rowTotal
+2 /api/workspace/overview/vade-takip/data/rows
+2 /api/workspace/overview/vade-takip/data/rows[]/accountId
+2 /api/workspace/overview/vade-takip/data/rows[]/accountName
+2 /api/workspace/overview/vade-takip/data/rows[]/fullAmount
+2 /api/workspace/overview/vade-takip/data/rows[]/label
+2 /api/workspace/overview/vade-takip/data/rows[]/partial
+2 /api/workspace/overview/vade-takip/data/rows[]/ref/type
+2 /api/workspace/overview/vade-takip/data/rows[]/refNo
+2 /api/workspace/overview/vade-takip/data/rows[]/seq
+2 /api/workspace/overview/vade-takip/data/rows[]/source
+2 /api/workspace/overview/vade-takip/data/rows[]/state
+2 /api/workspace/overview/vade-takip/data/totals/count
+2 /api/workspace/overview/vade-takip/data/totals/in/overdue/count
+2 /api/workspace/overview/vade-takip/data/totals/in/total/count
+2 C:/api/workspace/accounts/<id>/data/entries[]/remaining
+2 C:/api/workspace/accounts/<id>/data/totals/overdueDebtCount
