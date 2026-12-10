@@ -34,13 +34,20 @@ Kök neden (KTA-2 birleşiminin satırı): `server/lib/obligation-queue.mjs` `re
 HÜKÜM: görev metnindeki (3) "2.5.1'deki gibi açık görünür (… iade belgesi 300 açık)" ölçümle tutmuyor — 2.5.1'de 0. 'Düzeltme' (SIP 300) 2.5.1'den ve kilitsiz eşinden AYRILAN yeni bir kapama kuralı olur (ders 43) → KODLANMADI; rapor 'BAŞ MİMAR KARARI GEREKİYOR' + 'KULLANICIYA SORULMALI' (öneri: program kalsın; d82'nin 3 yapım kaydı kâhin tarafı bilinen fark, kâhin bakımı 2.5.3).
 
 ### 0 (c) S-KTA2-1
-(dolduruluyor)
+Tabanda `test/kta2-d81-iade-bag-252.test.mjs` (beklentisi S-KTA2-1 = B'ye göre değişmiş hâli, ders 28 / 51) UTC 15 / 18, İstanbul 15 / 18 — 3 kırmızı, beklenen nedenle (birim: işaretsiz satış iadesinde `writeLock '2026-12-31'` geldi, `{lockable:false}` beklendi; v2.5.1 iki testi: tabanda `yeni` = KURAL `{kart:[60000,60000,0], skf:60000, skf2:0, gecikmis:0}`, beklenen 2.5.1'deki gibi `{kart:[60000,30000,30000], skf:30000, skf2:30000, gecikmis:30000}`). Yeni kodda 18 / 18 iki TZ (kanıt `birlesik-k-1/`).
+Düzeltme: `returnBondGate` — işaret 1 → kural; işaret 0 → kural dışı; işaret yok + satış iadesi → kural dışı (S-KTA2-1 = B); işaret yok + alış iadesi → kilit geçmişi (karar dışı, bugünkü gibi; BİLİNEN SINIR).
 
-### 0 (d) GİRDİ (K)
-(dolduruluyor)
+### 0 (d) GİRDİ (K) — dk-s7 (b): devirli = devirsiz
+Araştırma betiği `docs/kanit/2026-12-10/birlesik-k-2/devirli-iade/devirli-iade.mjs` (saat AKAR; ilk sabit saatli koşu kilit ile iadeyi aynı ana yazdığı için geçersiz sayıldı). Üç iade (kilitten önce arşive düşen faturaya — W1_S; kilitsizken yazılmış — W2_T_d81; kilit VARKEN yazılmış — W2_U_d79) × devirli / devirsiz × taban / yeni × UTC / İstanbul: dört koşunun dördünde `farkli = []` — devirli sonuç devirsizle AYNI (kart kalanı, SKF2 açık, cari bakiye, gecikmiş). Devirli dosyada arşivdeki faturaya yazılan iadede işaret `null` (D ajanının yolu); işaretsiz satış iadesi artık kural dışı olduğu için sayı devirsizle aynı çıkıyor.
 
 ## NASIL BOZULUR listesi
-(dolduruluyor)
+1. İşaretsiz satış iadesi yine kilit geçmişinden okunur (S-KTA2-1 geri döner) → birim + v2.5.1 iki testi (m2, m4).
+2. İşaret 1 olan iade kural dışı kalır → kilit4b3 / 4b4 / d81 tablo (m3).
+3. İşaret 0 olan iade kurala girer → d81 tablo (m1).
+4. Girdi SQL'i satış iadesinin işaretini okumaz → işaretli satış iadesi kural dışı (m6).
+5. Alış iadesi de kural dışı yapılır → birim (m7).
+6. Denetim çıkarılırken öbür denetim satırı / önbellek anahtarı bozulur → S7-B1 üç dosya + ders 60 on dosya + Mutabakat okuyan komşular.
+7. Devirli dosyada iade sayısı devirsizden ayrışır → 0 (d) araştırması.
 
 ## DERS 59 planı
-(dolduruluyor)
+Her beklenen sayı yanlış yolların her birinde farklı: ESKI_GIBI (kart [60000,30000,30000], SKF2 30000, gecikmiş 30000) ↔ KURAL (kart [60000,60000,0], SKF2 0, gecikmiş 0) — "işaretsiz satış iadesine kural" yolu (taban kodu) KURAL verir, "işaretli iadeye kural yok" yolu işaretli testte ESKI_GIBI verir; bakiye iki yolda da 60000 olduğu için tek başına ayırt edici sayılmadı. Hangi yanlış kod bu testi geçerdi: işareti hiç okumayıp yalnız `kind`e bakan kod v2.5.1 testlerini geçer ama işaretli satış iadesi testlerinde (kilit4b3 / 4b4) kırmızı (m5 / m6 öldü).
