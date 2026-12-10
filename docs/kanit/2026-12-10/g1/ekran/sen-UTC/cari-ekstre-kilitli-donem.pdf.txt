@@ -1,0 +1,25 @@
+001 · Şirket 1                                                                                                 Oluşturma: 05.12.2026 07:00
+                                                                                                                  Hazırlayan: Ofis yöneticisi
+Cari Ekstre · Haziran Öğrencisi
+Cari No 1 · 01.01.2026 – 30.11.2026 · B: borçlu · A: alacaklı
+
+  Devir                                   Dönem Borç                           Dönem Alacak                 Dönem Sonu
+
+  0,00 TL                                 2.400,00 TL                          600,00 TL                    1.800,00 TL Borçlu
+
+
+ Tarih              İşlem                              Açıklama                                     Borç      Alacak               Bakiye
+
+ 01.01.2026         Devir                              Dönem başı bakiye                                                           0,00 TL
+
+ 15.06.2026         Taksit Planı                       Haziran Öğrencisi · 4 taksit           2.400,00 TL                   2.400,00 TL B
+
+ 20.11.2026         Açılış (devir) · 1. taksit         Excel'de ödenmiş (açılış)                            600,00 TL       1.800,00 TL B
+
+ TOPLAM                                                                                       2.400,00 TL   600,00 TL
+
+
+
+
+DestekOfis · Cari Ekstre · Haziran Öğrencisi                                                                                      Sayfa 1 / 1
+

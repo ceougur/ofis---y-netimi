@@ -1,7 +1,7 @@
 # 2.5.2 DEVİR TURU G1 — rapor (S-DKA611-1 = A'nın 'ikisi de içeride' alt sınıfı; BM-G1-0)
 
 Taban `t252-g1-taban` = a81f6f6e9. Yedek dalı `claude/ajan-252-g1`. Tasarım notu `docs/devir/2.5.2-DEVAM/g1-tasarim.md` (koddan önce). Kanıt `docs/kanit/2026-12-10/g1/`.
-SÜREN KOŞU: (bölümler bittikçe güncellenir — bkz. §15 DOĞRULANMADI / süren koşular)
+SÜREN KOŞU: komşu UTC parça 01–03 (zincir-a, /root/destek-ortam/g1/out/komsu/utc-0{1,2,3}; başladı ~12:40 UTC); sonra 04–07 + İstanbul 00–02, kâhin, birleşik ağaç, hız
 
 ## 0. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞLAR (yalnız bunlar)
 1. 2.5.0'dan ÖNCE (2.4.9 kuralıyla) kilitlenmiş dönemde Kayıt Tarihi VE yükleme günü kilidin İÇİNDE olan Excel taksit kartında ('ikisi de içeride' — G1 sınıfı) "Excel'de ödenmiş"
@@ -111,9 +111,9 @@ Not: Cari Ekstre'nin devirli / devirsiz ilk satır ETİKETİ farklı ("Açılı�
 | M5 seçenek her kartta, bölge denetimi olmadan | ÖLDÜ (6 başarısız) | ÖLDÜ | (b), kilitsiz, D4a TUR 13 O1 testi (b) sınıfı |
 M2 / M3 neden ulaşılamaz (sonda-UTC.txt — mine ve taban): kilitli döneme Kayıt Tarihi düşen kart Excel'den YÜKLENMEZ (200, created 0, neden "Kartın Kayıt Tarihi (10.06.2026; …) kapatılmış
 (kilitli) dönemde … kart açılmadı."); G1 kartı SİLİNEMEZ (409 period-locked); Silinenler'den geri alma kilitli dönemde reddedilir; kilit kaldırılınca (200) eski kurallı bölge silinir, yeniden
-kilit 2.5.x kuralıyla (bölge değil — kalıcı testte). Yani 'bölgede ama donmuş satırlarda maddesi yok' (M2) ve 'Kayıt Tarihi bölgede, yükleme bölgede, eski maddelerden biri bölge dışında'
-(M3: eski maddeler = Kayıt Tarihi + açılış satırları; ikisi de bölgedeyse hepsi bölgede — tek açılış satırlı kartta 'biri' = 'hepsi') program yoluyla kurulamıyor. Çok satırlı açılışlı
-(Excel'de iki ödeme satırı, biri kilitten sonra) kart M3'ü ayırt ederdi — ama kilitli döneme kart yüklenemediği ve kilitli dönemdeki karta satır eklenemediği için o da ulaşılamaz.
+kilit 2.5.x kuralıyla (bölge değil — kalıcı testte). M2 yalnız 'iki yerleşim de bölgede ama eski maddelerin HİÇBİRİ donmuş satırlarda yok' kartta ayrışır. M3 yalnız 'Kayıt Tarihi
+bölgede, eski maddelerden biri bölge DIŞINDA' kartta (sınıf (a)) ayrışır ve orada da yalnız eski maddelerin hiçbiri donmuş satırlarda YOKSA (varsa iki kod da 'bağlı' der — (a) kartı
+donmuş satırlarda var, (a) testi M3'te de geçer). İki durumun ortak ön koşulu 'kilitli dönemde kayıtlı ama donmuş defterde maddesi olmayan kart' — program yoluyla kurulamıyor.
 Eksik test sayılmaz; SONRAKİ SÜRÜME (2.5.1'E BIRAK kuralı — yaşayan mutantın gösterdiği eksik test): veritabanına doğrudan yazılmış birim düzeyinde test (yalnız oldRulePinnedPlans).
 
 ## 11. HIZ (100 bin temiz veri) — §15'e bakın (süren / DOĞRULANMADI)
@@ -132,6 +132,22 @@ Eksik test sayılmaz; SONRAKİ SÜRÜME (2.5.1'E BIRAK kuralı — yaşayan muta
 
 ## 15. DOĞRULANMADI / SÜREN
 (doldurulacak)
+
+## 17. EKRAN GÖRÜNTÜLERİ (G1 fikstürü; taban ↔ sen × UTC / İstanbul; betik ekran/ekran-g1.mjs + ekran.sh; ham ekran/<kod>-<TZ>/; 4 koşu çıkış 0, sayfa hatası 0)
+| ekran (dosya) | taban (iki TZ) | sen (iki TZ) |
+|---|---|---|
+| Cari Mizanı 30.06.2026 (01) — ekran / PDF / Excel | Borç 2.400 · Alacak 600 · Bakiye 1.800 Borçlu | Borç 2.400 · Alacak 0 · Bakiye 2.400 Borçlu |
+| Cari Mizanı 30.11.2026 (02) | 2.400 / 600 / 1.800 | 2.400 / 600 / 1.800 (aynı) |
+| Cari Mizanı 31.12.2026 (03) | 2.400 / 600 / 1.800 | 2.400 / 600 / 1.800 (aynı) |
+| Hesap Mizanı 30.06.2026, 120 (04) | 2.400 / 0 / 2.400 | 2.400 / 0 / 2.400 (aynı) → sen'de Cari Mizanı = Hesap 120 |
+| Cari Ekstre 01.01–30.11 (05) — 'Açılış (devir) · 1. taksit / Excel'de ödenmiş (açılış)' satırı | 15.06.2026 (Excel tarih hücresi 46188) | 20.11.2026 (Excel 46346); TOPLAM 2.400 / 600 her ikisinde |
+| Cari kartı (06) — açılış satırı | 15.06.2026 | 20.11.2026 |
+PDF / Excel indirmeleri 200; PDF metni ve Excel hücreleri ekranla aynı sayıları taşıyor (ekran/*/…pdf.txt, excel-hucreler.txt). Görünüm: yalnız sayı / tarih değişti, yeni denetim yok (ders 57 uygulanmaz).
+
+## 18. EKRAN YÜRÜYÜŞÜ İÇİN (ana oturuma)
+G1 fikstürüyle (test/fixtures/… v2.4.9 → v2.5.1 G1) sunucuyu aç → Raporlar → Cari Mizanı tarih 30.06.2026 → 'Haziran Öğrencisi' satırı Alacak 0, Bakiye 2.400 Borçlu (2.5.1 ile aynı);
+Hesap Mizanı 30.06.2026 → 120 Bakiye 2.400 (aynı); Cari Ekstre 01.01–30.11 → 'Excel'de ödenmiş (açılış)' satırı 20.11.2026; 30.11 ve 31.12 Cari Mizanı 2.400 / 600 / 1.800 (değişmez).
+Devirli hâl: Devir sihirbazı ilk denemede tek neden 'Kural Farkı' ile durur (iletisi §8'de AYNEN) — taban ile aynı; fişten sonra devir tamam, devirli bakiye 1.800.
 
 ## 16. YENİDEN ÜRETİM (görev (5))
 G1 ve kilitsiz fikstürleri v2.4.9 (ccf0b0cab) → v2.5.1 (2525b2f98) GERÇEK koduyla, uretim.json komutları AYNEN (TZ=UTC) bir kez yeniden üretildi; sen kodunda okuma (g1-oku) depodaki
