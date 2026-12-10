@@ -4,7 +4,7 @@ Yazan: KTA-POS2 kod ajanı (taban `t252-ktapos2-taban` a2564b477; yedek dalı `c
 tasarım notu `docs/devir/2.5.2-DEVAM/ktapos2-tasarim.md` (adım 0'da, koddan ÖNCE). Bu rapor adım adım yazılır ve her bölüm hemen commit edilir.
 Bu rapordaki sayılar AJANIN BİLDİRDİĞİDİR — ana oturum yeniden koşmadan kanıt değildir (ders 16).
 
-SÜREN KOŞU: muhasebe sürücüsü TAM, UTC, parça 1 (/root/destek-ortam/ktapos2/kahin/surucu-tam-UTC-{taban,yeni}.log; 30 dk'da kesilir). Sonra komşu parçaları (sıra 03, 02, 00, 01; /root/destek-ortam/ktapos2/komsu/). Kesilirse yalnız yarım parça yeniden koşulur.
+SÜREN KOŞU: komşu parça 3 UTC (/root/destek-ortam/ktapos2/komsu/ktapos2-komsu-UTC-p3.log; mutabakat + kaynak tarayıcılar); sıra 03, 02, 00, 01. Kesilirse yalnız yarım parça yeniden koşulur.
 
 ## 1. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞ (önce → sonra)
 
@@ -219,7 +219,8 @@ satırı yok). Kalıcı sınama iki ucu da tutar.
 | test:kahin-cari | UTC | 136 senaryo, 30.721 denetim, 46 fark (BULGU 30), 7 bilinen sınır, 610 yapım aşaması, 0 yakalanmayan mutasyon, 12 atlanan senaryo, çıkış 1 | AYNI (iki günlük yalnız geçici klasör adında ayrışıyor) | YOK — 46 fark iki tarafta aynı ve önceden var (kc38 bakımının POS iadesi / S-KC37-1 / kilitsiz iade senaryoları d77, d82–d87 ve Gider Ödemesi / Ç5-C yapım aşaması); kâhinde kayıt tahsilatı / stok satışı POS'unun devirli senaryosu YOK → §KÂHİN BAKIMINA GİRDİ |
 | test:kahin-cari | Europe/Istanbul | 136 senaryo, 30.721 denetim, 46 fark (BULGU 30), 30.065 / 30.111 geçti, çıkış 1 | AYNI (günlükler bayt bayt, geçici klasör adı hariç) | YOK (UTC ile aynı 46 fark) |
 | muhasebe sürücüsü, HEDEFLİ (kc38'in s187a / s187b POS türleri devirli / devirsiz, s190a / s190b POS geçmiş iade) | UTC + IST | 444 sınama, 328 geçti, 116 başarısız, çıkış 1 | AYNI (günlükler yalnız süre ve klasör adında ayrışıyor) | YOK — ama ÖLÇÜLEMEDİ: s187a'nın kayıt (P2, kaynak kayit) ve stok (P3, kaynak stok) POS tahsilatlarını sürücü programa YAZAMIYOR (RED #5 / #6 "kâhin kabul · program 404" — sürücünün tahsilat eşlemesi cari ister, kaynak kayit / stok yolu yok); iki tarafta da devir bu türler olmadan koşuyor. Kalan farklar (stok miktarı 10 / 9, N13 336.90 / 590 / 519, pos_iade adımları) iki tarafta aynı = P2 / P3'ün yazılamamasının ve S-KC37-1 iade kaleminin sonucu → §KÂHİN BAKIMINA GİRDİ (sürücü bakımı) |
-| muhasebe sürücüsü, TAM | UTC / IST | (sürüyor — KAHIN_SURUCU_TAM) | | |
+| muhasebe sürücüsü, TAM (226 senaryo; 12:49–13:10, iki taraf yan yana) | UTC | 12.273 sınama, 11.676 geçti, 350 başarısız, 0 iptal, 247 atlanan, çıkış 1; denetim sayımı AYNI 11.165 · U 511 · P 9 · K 47 · R 1 · SINIFLANMADI 250 · ÖLÇÜLEMEDİ 236 · SUSMA 11 | AYNI — `ozet.json`'un 18 alanı (sayım, bekleyen, ölçülemedi, devir satırı, durdurur, red farkı, değişmez, hata …) birebir; günlük satırları sıralanıp süre / klasör adı çıkarılınca tek ayrışan s165'in kâhin modeli hata yolunun kırpılmış klasör adı ve en ağır beş senaryonun süre satırı | YOK. s165-b16-kdv-sirayla-mahsup iki tarafta KÂHİN MODELİ koşu hatası (model.py `_o_kdv_sirayla_mahsup`; kâhin bakımı konusu, KTA-POS2 ile ilgisiz) |
+| muhasebe sürücüsü, TAM | Europe/Istanbul | KOŞULMADI (§DENENMEYEN; yük / süre — komşu parçalarına öncelik verildi, ders 60) | | |
 
 ## 12. KURU BİRLEŞİM (`git merge-tree --write-tree`, HEAD 0d447abd3 iken; sonraki commit'ler yalnız test + kanıt + rapor)
 
