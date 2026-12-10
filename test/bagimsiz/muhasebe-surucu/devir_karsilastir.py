@@ -497,6 +497,11 @@ def calistir(ctx):
                         pn[anahtar(ln["account"], ln.get("sub"), ln.get("party"))] += int(ln.get("debit") or 0) - int(ln.get("credit") or 0)
                 for x in ny.get("vergi") or []:
                     pn[f"{x['hesap']}@{x['donem']}" if x.get("donem") else x["hesap"]] += int(x.get("minor") or 0)
+                # SÜRÜCÜ BAKIMI 8 (s187a — İ18-5 kayıt tahsilatı POS'u): programın planı kayıt tahsilatı / öbür alt defter açılışlarını (336.90 …) açılış fişinin satırında DEĞİL
+                # newYear.digerAltDefter listesinde taşır (karşısı 519 — vergi listesi gibi); kâhinin N13'ü açılış fişi satırı olarak verir → aynı yoldan eklenir.
+                alt_defter = [x for x in ny.get("digerAltDefter") or [] if int(x.get("minor") or 0)]
+                for x in alt_defter:
+                    pn[x.get("alt") or x.get("hesap")] += int(x.get("minor") or 0)
                 kn = yilsiz({k: v for k, v in (kah.get("acilis", {}).get("N13") or {}).items() if k != "519"})
                 pn = {k: v for k, v in pn.items() if v}
                 for k in sorted(set(pn) | set(kn)):
@@ -504,7 +509,7 @@ def calistir(ctx):
                 if "519" in (kah.get("acilis", {}).get("N13") or {}) or fis.get("lines"):
                     # kâhinin N13'ü vergi satırlarını da taşır; programın fişi taşımaz (vergi listesi) → programın karşılığı: fişin 519'u − Σ vergi açılışı (her vergi açılışının karşısı 519)
                     f519 = sum(int(ln.get("debit") or 0) - int(ln.get("credit") or 0) for ln in fis.get("lines") or [] if ln["account"] == "519")
-                    ekle("N13", "519 (fiş − Σ vergi)", f519 - sum(int(x.get("minor") or 0) for x in ny.get("vergi") or []), (kah.get("acilis", {}).get("N13") or {}).get("519", 0))
+                    ekle("N13", "519 (fiş − Σ vergi)", f519 - sum(int(x.get("minor") or 0) for x in (ny.get("vergi") or []) + alt_defter), (kah.get("acilis", {}).get("N13") or {}).get("519", 0))
                 if any(abs(v) > 1e-9 for v in iade.values()) and not any(x["sinif"] == "SINIFLANMADI" and x["alan"].startswith("stok_miktar") for x in sat):
                     # stok miktarının bütün farkı kalemsiz iadeden: değere bağlı satırlar (153 / DSS / N-01 / dönem sonucu / 590–591 / 519 / stok değeri) ÖLÇÜLEMEDİ
                     deger = {("arsiv", "153"), ("arsiv_ana", "153"), ("yeni", "153"), ("yeni_ana", "153"), ("arsiv", "590"), ("arsiv_ana", "590"), ("yeni", "590"), ("yeni_ana", "590"),
