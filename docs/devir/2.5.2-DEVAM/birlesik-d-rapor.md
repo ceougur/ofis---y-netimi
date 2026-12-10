@@ -55,7 +55,7 @@ Sayılar: taban iki TZ 1/4 (3 kırmızı, neden `durdurur []`), sen iki TZ 4/4. 
 - YENİ (durdurur): "Mahsuptan Sonra Değişen KDV Ayı Var" — dört alan §4'te AYNEN. Önce: ileti YOK, devir sürüyordu.
 - YENİ (uyarır): "Önceki Yıl KDV Mahsubundan Sonra Değişiklik Var" — neden "Önceki yılların ayları devri durdurmaz: mahsuptan sonraki fark dönemiyle birlikte açılış olarak yeni yıla devreder ve yeni yılda o ayın mahsubu yapılamaz"; ne yapmalı "Bu ayın vergisi program dışında düzeltildiyse bir şey yapmanız gerekmez; devir sürer" + Geri Al / yeniden mahsup adımları.
 - KALKAN (e-iv dosyasında): "Devir Denetimi Tutmadı — yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı." — artık çıkmaz (devir tamamlanır).
-- İletilerin metni / kodu preflight.mjs'te KTA-2'den beri vardı (tüketici); bu tur olguyu üretti. Ekranda okunması: §14 (ana oturum yürüyüşü).
+- İletilerin metni / kodu preflight.mjs'te KTA-2'den beri vardı (tüketici); bu tur olguyu üretti. Ekranda okunması: §19 (ana oturum yürüyüşü).
 
 ## 7. KTA-IADE TABLOSU (test/birlesik-d-ktaiade-252; `birlesik-d-3/ktaiade-once|sonra.jsonl.txt`; UTC; İST aynı)
 | Madde | Devirsiz referans | Devirli ÖNCE | Devirli SONRA |
