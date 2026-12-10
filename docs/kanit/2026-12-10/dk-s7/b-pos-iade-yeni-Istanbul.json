@@ -1,0 +1,534 @@
+{
+ "tz": "Europe/Istanbul",
+ "adim": {
+  "K5 iade kilitten önce (30.12)": "200",
+  "kilit 31.12": "200",
+  "K1 iade kilit+1 (01.01)": "200",
+  "K2 iade kilit günü (31.12)": "409 period-locked Hareket 31.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı.",
+  "K3 iade 1 (02.01)": "200",
+  "K3 iade 2 (03.01)": "200",
+  "K5 iade 2 kilitten sonra (04.01)": "200",
+  "K4 iade kilitsiz dönem (12.01)": "200",
+  "Kilidi Kaldır": "200",
+  "Yeniden Kilitle 31.12": "200"
+ },
+ "kilitli": {
+  "K1": {
+   "totals": {
+    "debit": 1000,
+    "credit": 800,
+    "balance": 200,
+    "collected": 800,
+    "planTotal": 0,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "overdueInstallments": 0,
+    "overdueDebt": 200,
+    "overdueDebtCount": 1,
+    "overdueSince": "2027-01-01",
+    "doubtfulQueue": 0,
+    "promiseUntil": "",
+    "promiseActive": false
+   },
+   "entries": [
+    "debt | 800 | 2026-12-30 |  | Satış Faturası FIS2026000000001 | ",
+    "in | 800 | 2026-12-30 |  | K1-tah | fatura",
+    "out | 200 | 2027-01-01 |  | K1 iade kilit+1 (01.01) | "
+   ],
+   "fatura": {
+    "status": "issued",
+    "statusLabel": "Kaydedildi",
+    "dueDate": "2026-12-30",
+    "eStatus": "none",
+    "eStatusLabel": "Gönderilmedi",
+    "paid": 800,
+    "open": 0
+   }
+  },
+  "K2": {
+   "totals": {
+    "debit": 800,
+    "credit": 800,
+    "balance": 0,
+    "collected": 800,
+    "planTotal": 0,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "overdueInstallments": 0,
+    "overdueDebt": 0,
+    "overdueDebtCount": 0,
+    "overdueSince": "",
+    "doubtfulQueue": 0,
+    "promiseUntil": "",
+    "promiseActive": false
+   },
+   "entries": [
+    "debt | 800 | 2026-12-30 |  | Satış Faturası FIS2026000000002 | ",
+    "in | 800 | 2026-12-30 |  | K2-tah | fatura"
+   ],
+   "fatura": {
+    "status": "issued",
+    "statusLabel": "Kaydedildi",
+    "dueDate": "2026-12-30",
+    "eStatus": "none",
+    "eStatusLabel": "Gönderilmedi",
+    "paid": 800,
+    "open": 0
+   }
+  },
+  "K3": {
+   "totals": {
+    "debit": 1050,
+    "credit": 800,
+    "balance": 250,
+    "collected": 800,
+    "planTotal": 0,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "overdueInstallments": 0,
+    "overdueDebt": 250,
+    "overdueDebtCount": 2,
+    "overdueSince": "2027-01-02",
+    "doubtfulQueue": 0,
+    "promiseUntil": "",
+    "promiseActive": false
+   },
+   "entries": [
+    "debt | 800 | 2026-12-30 |  | Satış Faturası FIS2026000000003 | ",
+    "in | 800 | 2026-12-30 |  | K3-tah | fatura",
+    "out | 100 | 2027-01-02 |  | K3 iade 1 (02.01) | ",
+    "out | 150 | 2027-01-03 |  | K3 iade 2 (03.01) | "
+   ],
+   "fatura": {
+    "status": "issued",
+    "statusLabel": "Kaydedildi",
+    "dueDate": "2026-12-30",
+    "eStatus": "none",
+    "eStatusLabel": "Gönderilmedi",
+    "paid": 800,
+    "open": 0
+   }
+  },
+  "K5": {
+   "totals": {
+    "debit": 1000,
+    "credit": 800,
+    "balance": 200,
+    "collected": 800,
+    "planTotal": 0,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "overdueInstallments": 0,
+    "overdueDebt": 200,
+    "overdueDebtCount": 2,
+    "overdueSince": "2026-12-30",
+    "doubtfulQueue": 0,
+    "promiseUntil": "",
+    "promiseActive": false
+   },
+   "entries": [
+    "debt | 800 | 2026-12-30 |  | Satış Faturası FIS2026000000004 | ",
+    "in | 800 | 2026-12-30 |  | K5-tah | fatura",
+    "out | 100 | 2026-12-30 |  | K5 iade kilitten önce (30.12) | ",
+    "out | 100 | 2027-01-04 |  | K5 iade 2 kilitten sonra (04.01) | "
+   ],
+   "fatura": {
+    "status": "issued",
+    "statusLabel": "Kaydedildi",
+    "dueDate": "2026-12-30",
+    "eStatus": "none",
+    "eStatusLabel": "Gönderilmedi",
+    "paid": 700,
+    "open": 100
+   }
+  },
+  "K4": {
+   "totals": {
+    "debit": 1000,
+    "credit": 800,
+    "balance": 200,
+    "collected": 800,
+    "planTotal": 0,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "overdueInstallments": 0,
+    "overdueDebt": 200,
+    "overdueDebtCount": 1,
+    "overdueSince": "2027-01-10",
+    "doubtfulQueue": 0,
+    "promiseUntil": "",
+    "promiseActive": false
+   },
+   "entries": [
+    "debt | 800 | 2027-01-10 |  | Satış Faturası FIS2027000000001 | ",
+    "in | 800 | 2027-01-10 |  | K4-tah | fatura",
+    "out | 200 | 2027-01-12 |  | K4 iade kilitsiz dönem (12.01) | "
+   ],
+   "fatura": {
+    "status": "issued",
+    "statusLabel": "Kaydedildi",
+    "dueDate": "2027-01-10",
+    "eStatus": "none",
+    "eStatusLabel": "Gönderilmedi",
+    "paid": 600,
+    "open": 200
+   }
+  },
+  "mutabakat": {
+   "ok": true,
+   "bozuk": []
+  },
+  "acikFaturalarDurum": 400
+ },
+ "kilitsiz": {
+  "K1": {
+   "totals": {
+    "debit": 1000,
+    "credit": 800,
+    "balance": 200,
+    "collected": 800,
+    "planTotal": 0,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "overdueInstallments": 0,
+    "overdueDebt": 200,
+    "overdueDebtCount": 1,
+    "overdueSince": "2026-12-30",
+    "doubtfulQueue": 0,
+    "promiseUntil": "",
+    "promiseActive": false
+   },
+   "entries": [
+    "debt | 800 | 2026-12-30 |  | Satış Faturası FIS2026000000001 | ",
+    "in | 800 | 2026-12-30 |  | K1-tah | fatura",
+    "out | 200 | 2027-01-01 |  | K1 iade kilit+1 (01.01) | "
+   ],
+   "fatura": {
+    "status": "issued",
+    "statusLabel": "Kaydedildi",
+    "dueDate": "2026-12-30",
+    "eStatus": "none",
+    "eStatusLabel": "Gönderilmedi",
+    "paid": 600,
+    "open": 200
+   }
+  },
+  "K2": {
+   "totals": {
+    "debit": 800,
+    "credit": 800,
+    "balance": 0,
+    "collected": 800,
+    "planTotal": 0,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "overdueInstallments": 0,
+    "overdueDebt": 0,
+    "overdueDebtCount": 0,
+    "overdueSince": "",
+    "doubtfulQueue": 0,
+    "promiseUntil": "",
+    "promiseActive": false
+   },
+   "entries": [
+    "debt | 800 | 2026-12-30 |  | Satış Faturası FIS2026000000002 | ",
+    "in | 800 | 2026-12-30 |  | K2-tah | fatura"
+   ],
+   "fatura": {
+    "status": "issued",
+    "statusLabel": "Kaydedildi",
+    "dueDate": "2026-12-30",
+    "eStatus": "none",
+    "eStatusLabel": "Gönderilmedi",
+    "paid": 800,
+    "open": 0
+   }
+  },
+  "K3": {
+   "totals": {
+    "debit": 1050,
+    "credit": 800,
+    "balance": 250,
+    "collected": 800,
+    "planTotal": 0,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "overdueInstallments": 0,
+    "overdueDebt": 250,
+    "overdueDebtCount": 1,
+    "overdueSince": "2026-12-30",
+    "doubtfulQueue": 0,
+    "promiseUntil": "",
+    "promiseActive": false
+   },
+   "entries": [
+    "debt | 800 | 2026-12-30 |  | Satış Faturası FIS2026000000003 | ",
+    "in | 800 | 2026-12-30 |  | K3-tah | fatura",
+    "out | 100 | 2027-01-02 |  | K3 iade 1 (02.01) | ",
+    "out | 150 | 2027-01-03 |  | K3 iade 2 (03.01) | "
+   ],
+   "fatura": {
+    "status": "issued",
+    "statusLabel": "Kaydedildi",
+    "dueDate": "2026-12-30",
+    "eStatus": "none",
+    "eStatusLabel": "Gönderilmedi",
+    "paid": 550,
+    "open": 250
+   }
+  },
+  "K5": {
+   "totals": {
+    "debit": 1000,
+    "credit": 800,
+    "balance": 200,
+    "collected": 800,
+    "planTotal": 0,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "overdueInstallments": 0,
+    "overdueDebt": 200,
+    "overdueDebtCount": 1,
+    "overdueSince": "2026-12-30",
+    "doubtfulQueue": 0,
+    "promiseUntil": "",
+    "promiseActive": false
+   },
+   "entries": [
+    "debt | 800 | 2026-12-30 |  | Satış Faturası FIS2026000000004 | ",
+    "in | 800 | 2026-12-30 |  | K5-tah | fatura",
+    "out | 100 | 2026-12-30 |  | K5 iade kilitten önce (30.12) | ",
+    "out | 100 | 2027-01-04 |  | K5 iade 2 kilitten sonra (04.01) | "
+   ],
+   "fatura": {
+    "status": "issued",
+    "statusLabel": "Kaydedildi",
+    "dueDate": "2026-12-30",
+    "eStatus": "none",
+    "eStatusLabel": "Gönderilmedi",
+    "paid": 600,
+    "open": 200
+   }
+  },
+  "K4": {
+   "totals": {
+    "debit": 1000,
+    "credit": 800,
+    "balance": 200,
+    "collected": 800,
+    "planTotal": 0,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "overdueInstallments": 0,
+    "overdueDebt": 200,
+    "overdueDebtCount": 1,
+    "overdueSince": "2027-01-10",
+    "doubtfulQueue": 0,
+    "promiseUntil": "",
+    "promiseActive": false
+   },
+   "entries": [
+    "debt | 800 | 2027-01-10 |  | Satış Faturası FIS2027000000001 | ",
+    "in | 800 | 2027-01-10 |  | K4-tah | fatura",
+    "out | 200 | 2027-01-12 |  | K4 iade kilitsiz dönem (12.01) | "
+   ],
+   "fatura": {
+    "status": "issued",
+    "statusLabel": "Kaydedildi",
+    "dueDate": "2027-01-10",
+    "eStatus": "none",
+    "eStatusLabel": "Gönderilmedi",
+    "paid": 600,
+    "open": 200
+   }
+  },
+  "mutabakat": {
+   "ok": true,
+   "bozuk": []
+  },
+  "acikFaturalarDurum": 400
+ },
+ "yenidenKilitli": {
+  "K1": {
+   "totals": {
+    "debit": 1000,
+    "credit": 800,
+    "balance": 200,
+    "collected": 800,
+    "planTotal": 0,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "overdueInstallments": 0,
+    "overdueDebt": 200,
+    "overdueDebtCount": 1,
+    "overdueSince": "2027-01-01",
+    "doubtfulQueue": 0,
+    "promiseUntil": "",
+    "promiseActive": false
+   },
+   "entries": [
+    "debt | 800 | 2026-12-30 |  | Satış Faturası FIS2026000000001 | ",
+    "in | 800 | 2026-12-30 |  | K1-tah | fatura",
+    "out | 200 | 2027-01-01 |  | K1 iade kilit+1 (01.01) | "
+   ],
+   "fatura": {
+    "status": "issued",
+    "statusLabel": "Kaydedildi",
+    "dueDate": "2026-12-30",
+    "eStatus": "none",
+    "eStatusLabel": "Gönderilmedi",
+    "paid": 800,
+    "open": 0
+   }
+  },
+  "K2": {
+   "totals": {
+    "debit": 800,
+    "credit": 800,
+    "balance": 0,
+    "collected": 800,
+    "planTotal": 0,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "overdueInstallments": 0,
+    "overdueDebt": 0,
+    "overdueDebtCount": 0,
+    "overdueSince": "",
+    "doubtfulQueue": 0,
+    "promiseUntil": "",
+    "promiseActive": false
+   },
+   "entries": [
+    "debt | 800 | 2026-12-30 |  | Satış Faturası FIS2026000000002 | ",
+    "in | 800 | 2026-12-30 |  | K2-tah | fatura"
+   ],
+   "fatura": {
+    "status": "issued",
+    "statusLabel": "Kaydedildi",
+    "dueDate": "2026-12-30",
+    "eStatus": "none",
+    "eStatusLabel": "Gönderilmedi",
+    "paid": 800,
+    "open": 0
+   }
+  },
+  "K3": {
+   "totals": {
+    "debit": 1050,
+    "credit": 800,
+    "balance": 250,
+    "collected": 800,
+    "planTotal": 0,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "overdueInstallments": 0,
+    "overdueDebt": 250,
+    "overdueDebtCount": 2,
+    "overdueSince": "2027-01-02",
+    "doubtfulQueue": 0,
+    "promiseUntil": "",
+    "promiseActive": false
+   },
+   "entries": [
+    "debt | 800 | 2026-12-30 |  | Satış Faturası FIS2026000000003 | ",
+    "in | 800 | 2026-12-30 |  | K3-tah | fatura",
+    "out | 100 | 2027-01-02 |  | K3 iade 1 (02.01) | ",
+    "out | 150 | 2027-01-03 |  | K3 iade 2 (03.01) | "
+   ],
+   "fatura": {
+    "status": "issued",
+    "statusLabel": "Kaydedildi",
+    "dueDate": "2026-12-30",
+    "eStatus": "none",
+    "eStatusLabel": "Gönderilmedi",
+    "paid": 800,
+    "open": 0
+   }
+  },
+  "K5": {
+   "totals": {
+    "debit": 1000,
+    "credit": 800,
+    "balance": 200,
+    "collected": 800,
+    "planTotal": 0,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "overdueInstallments": 0,
+    "overdueDebt": 200,
+    "overdueDebtCount": 2,
+    "overdueSince": "2026-12-30",
+    "doubtfulQueue": 0,
+    "promiseUntil": "",
+    "promiseActive": false
+   },
+   "entries": [
+    "debt | 800 | 2026-12-30 |  | Satış Faturası FIS2026000000004 | ",
+    "in | 800 | 2026-12-30 |  | K5-tah | fatura",
+    "out | 100 | 2026-12-30 |  | K5 iade kilitten önce (30.12) | ",
+    "out | 100 | 2027-01-04 |  | K5 iade 2 kilitten sonra (04.01) | "
+   ],
+   "fatura": {
+    "status": "issued",
+    "statusLabel": "Kaydedildi",
+    "dueDate": "2026-12-30",
+    "eStatus": "none",
+    "eStatusLabel": "Gönderilmedi",
+    "paid": 700,
+    "open": 100
+   }
+  },
+  "K4": {
+   "totals": {
+    "debit": 1000,
+    "credit": 800,
+    "balance": 200,
+    "collected": 800,
+    "planTotal": 0,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "overdueInstallments": 0,
+    "overdueDebt": 200,
+    "overdueDebtCount": 1,
+    "overdueSince": "2027-01-10",
+    "doubtfulQueue": 0,
+    "promiseUntil": "",
+    "promiseActive": false
+   },
+   "entries": [
+    "debt | 800 | 2027-01-10 |  | Satış Faturası FIS2027000000001 | ",
+    "in | 800 | 2027-01-10 |  | K4-tah | fatura",
+    "out | 200 | 2027-01-12 |  | K4 iade kilitsiz dönem (12.01) | "
+   ],
+   "fatura": {
+    "status": "issued",
+    "statusLabel": "Kaydedildi",
+    "dueDate": "2027-01-10",
+    "eStatus": "none",
+    "eStatusLabel": "Gönderilmedi",
+    "paid": 600,
+    "open": 200
+   }
+  },
+  "mutabakat": {
+   "ok": true,
+   "bozuk": []
+  },
+  "acikFaturalarDurum": 400
+ }
+}
