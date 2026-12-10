@@ -1,7 +1,174 @@
-# Birleşik düzeltme turu — K ajanı RAPORU (2.5.2) — TASLAK
+# Birleşik düzeltme turu — K ajanı RAPORU (2.5.2)
 
-SÜREN KOŞU: kâhin cari yeni UTC (18:47 UTC başladı), mutasyon İstanbul; sonra kâhin cari taban / İstanbul, komşular, kısa duman, hız (100 bin), kuru birleşim.
+SÜREN KOŞU: (taslak) kâhin cari yeni İstanbul + taban UTC / İstanbul; komşular İstanbul; kısa duman iki TZ; hız (100 bin) — sonuçlar geldikçe bu dosyaya.
 
-Taban `t252-s7-d` = c319431b4 · yedek dalı `claude/ajan-252-birlesik-k` · tasarım notu `docs/devir/2.5.2-DEVAM/birlesik-k-tasarim.md`.
+Taban `t252-s7-d` = c319431b4 · yedek dalı `claude/ajan-252-birlesik-k` · tasarım notu `docs/devir/2.5.2-DEVAM/birlesik-k-tasarim.md` · göç YOK · kılavuza dokunulmadı.
 
-(taslak — bölümler koşular bittikçe doldurulur)
+## EN BAŞTA — değişen gözlenebilir davranış (önce → sonra)
+
+1. **Mutabakat Testi'nde "Kilit Günündeki Cari Bakiyeleri (Ana Defter = Cari Ekstresi)" satırı ÇIKTI** (S-BITIS-1 = A (5)). Önce: kilitli şirkette tam taramada bu satır görünüyordu; ayrışınca kırmızı ve kapıyı engelleyen sapma sayılıyordu (örnek — banka-210 onarım dosyası: "1 Onarım Müşterisi: defter -70 / cari ekstresi -75", fark 5; S7B1-B = C'nin ters sıralı Excel kartı dosyasında kilitten sonra kırmızı). Sonra: satır hiçbir dosyada yok; öbür denetim satırları aynı (denetim listesi t252-s7-oncesi ile karşılaştırması HIZ bölümünde). Ekran: Mutabakat Testi penceresi (Genel Bakış → Mutabakat).
+2. **2.5.1'in (ve öncesinin) yazdığı, yazım anı işareti olmayan satış iadesi 2.5.1'deki gibi** (S-KTA2-1 = B). Önce (taban): 2.5.1'de kilit 31.12 varken 10.01'de yazılmış iade, 2.5.2'ye geçince kilit kuralına giriyordu — asıl fatura (SKF2) açık 0, Gecikmiş Borç 0, taksit kartı toplam / ödenen / kalan 600 / 600 / 0. Sonra: 2.5.1'deki gibi SKF2 300 açık, Gecikmiş Borç 300, kart 600 / 300 / 300. Cari bakiyesi iki durumda da 600 (değişmedi). Ekranlar: Açık Faturalar, cari kartı (taksit kartı), Genel Bakış Gecikmiş Borç, Vade Takip. 2.5.2'nin yazdığı (işaretli) iadede DEĞİŞİKLİK YOK (d79: kilit varken yazılmış → kural; d81: kilitsizken yazılmış → kural yok).
+3. **d82 — program DEĞİŞMEDİ.** Görev metninin "2.5.1'deki gibi iade belgesi 300 açık" öncülü ölçümle tutmadı (2.5.1'de 0); kapama kuralı soru olarak aşağıda (KULLANICIYA SORULMALI 1).
+
+Değişen ürün dosyaları: `server/lib/integrity.mjs` (yalnız `party:accounts-at-lock` bloğu silindi, 30 satır), `server/lib/obligation-queue.mjs` (`returnBondGate` tek satır + açıklama). Test: `test/kta2-d81-iade-bag-252.test.mjs` (beklenti bilerek değişti — ders 28 / 51); silinen: `test/devir-ktb-kilit-cari.test.mjs`, `test/fixtures/ktb-kilit-cari-olcum.mjs`.
+
+## DENETİM ÇIKARMA TABLOSU
+
+| dosya / alt test | taban UTC | taban İstanbul | sende UTC | sende İstanbul |
+|---|---|---|---|---|
+| banka-210-onarim v2.0.26 ("onarımdan sonra kapıyı engelleyen sapma kalmamalı") | KIRMIZI — `party:accounts-at-lock` (defter -70 / cari ekstresi -75) | KIRMIZI (aynı) | yeşil | yeşil |
+| banka-210-onarim v2.0.25 | KIRMIZI (aynı neden) | KIRMIZI | yeşil | yeşil |
+| s127-tek-kez-250 vi ("yeni kuralla donan dönemde kural farkı yok") | KIRMIZI — `+ ['party:accounts-at-lock'] - []` | KIRMIZI | yeşil | yeşil |
+| s127-tek-kez-250 v | KIRMIZI — `+ ['party:accounts-at-lock'] - []` | KIRMIZI | yeşil | yeşil |
+| t3hiz-esdegerlik-250 H3 ("5 store dışı yazım: … hakemiyle farklı") | KIRMIZI — sapma listesinde fazladan `'party:accounts-at-lock '` | KIRMIZI | yeşil | yeşil |
+| üç dosyanın toplamı | 10 / 15 | 10 / 15 | **15 / 15** | **15 / 15** |
+
+Üç dosyaya DOKUNULMADI. Kanıt: `docs/kanit/2026-12-10/birlesik-k-0/birlesik-k-taban-s7b1-*`, `docs/kanit/2026-12-10/birlesik-k-1/` (s7b1 yeni × iki TZ).
+İz taraması: `git grep -n -I -e 'accounts-at-lock' -e 'ktb-kilit-cari' -e 'Kilit Günündeki Cari' -- server client test tools .github package.json docs/kilavuz test/bagimsiz` → BOŞ. Aynı tarama dört kuru birleşim ağacında da BOŞ. Silinen adları yalnız tarihçe belgeleri anıyor (`docs/devir/2.5.2-DEVAM/ktb-rapor.md`, `s7b1-istem.txt`, `s7b1-uret.py` — dokunulmadı).
+Mutabakat önbellek anahtarı (`fingerprintNow`) eski kod (11.10.2026), KTB'den gelmiyor — dokunulmadı. t252-s7-oncesi'ye göre `integrity.mjs`'te kalan fark yalnız KTA-X / KTA-POS2'nin satırları.
+
+## D82 TABLOSU (senaryo `d82-c5c-fazla-odeme-taksitli-fatura-iadesi`; kâhin koşucusu, mutasyonsuz, iki TZ AYNI)
+
+| program | örnek | SIP açık | TFP açık | P bakiye | SIR açık (kilit VARKEN yazılmış iade) |
+|---|---|---|---|---|---|
+| taban s7-d | d82 aynen (iade kilitsiz, kilit SONRA) | 0 | 0 | −350 | 300 |
+| taban s7-d | hiç kilit yok | 0 | 0 | −350 | 0 |
+| 6298aec5d (KTA-2'den ÖNCE) | d82 aynen | 300 | 0 | −350 | 300 |
+| 6298aec5d | hiç kilit yok | 0 | 0 | −350 | 0 |
+| **v2.5.1** (gerçek kod) | d82 aynen | **0** | 0 | −350 | 300 |
+| v2.5.1 | hiç kilit yok | 0 | 0 | −350 | 0 |
+| **sende** (tam kâhin koşusu, UTC) | d82 aynen | **0** | 0 | −350 | 300 |
+
+Hüküm: kilitsizken yazılmış iade (P) tabanda 2.5.1 ile ve hiç kilit olmayan eşiyle AYNI. KTA-2'den önceki 300, S-KLDK-2 = A kilit dalının kilitsizken yazılmış iadeye de uygulanmasının yan ürünüydü — S-K4B3-2 = B tam bunu kaldırdı (kök neden satırı: `returnBondGate` / `returnWrittenLocked`, 3b1b39f6b — istenen davranış). Kâhin, hiç kilit olmayan eşte de SIP 300 bekliyor (etiket AJAN, sınıf İNCELE) → ayrışma kilitle ilgili değil, kâhinin iade belgesi / avans dağılımı kuralı ile programın 2.5.1'den beri kapaması arasında. "Düzeltme" 2.5.1'den ve kilitsiz eşinden AYRILAN yeni kapama kuralı olur (ders 43) → **KODLANMADI**. Kanıt: `docs/kanit/2026-12-10/birlesik-k-0/d82-olcum/ozet.txt`.
+
+## S-KTA2-1 TABLOSU (taksitli satış faturası SKF 600 → kart; SKF2 300; iade 300; kilit 31.12; bugün 20.01.2027)
+
+| iade | nasıl yazıldı | açık fatura SKF2 | Gecikmiş | kart toplam / ödenen / kalan | bakiye | taban | sende |
+|---|---|---|---|---|---|---|---|
+| işaretli (2.5.2) | kilitsizken yazıldı, kilit SONRA 31.12 (d81) | 300 | 300 | 600 / 300 / 300 | 600 | aynı | aynı |
+| işaretli (2.5.2) | kilit 31.12 VARKEN yazıldı (d79) | 0 | 0 | 600 / 600 / 0 | 600 | aynı | aynı |
+| işaretli (2.5.2) | kilit VARKEN yazıldı, kilit kaldırıldı / 30.11'e çekildi | 300 | 300 | 600 / 300 / 300 | 600 | aynı | aynı |
+| **işaretsiz — v2.5.1 verisi** | 2.5.1'de kilitsiz yazıldı, kilit 2.5.1'de SONRA | 300 | 300 | 600 / 300 / 300 | 600 | aynı (2.5.1 = 2.5.2) | aynı |
+| **işaretsiz — v2.5.1 verisi** | 2.5.1'de kilitsiz yazıldı, kilit 2.5.2'de SONRA | 300 | 300 | 600 / 300 / 300 | 600 | aynı | aynı |
+| **işaretsiz — v2.5.1 verisi** | **2.5.1'de kilit 31.12 VARKEN yazıldı** | **300** | **300** | **600 / 300 / 300** | 600 | **0 / 0 / 600-600-0 (KIRMIZI)** | **2.5.1 gibi (yeşil)** |
+| **işaretsiz — v2.5.1 verisi** | 2.5.1'de kilitliyken yazıldı, kilit 2.5.2'de İLERİ 07.01 | **300** | **300** | **600 / 300 / 300** | 600 | **KIRMIZI (kural)** | **yeşil** |
+
+v2.5.1 satırları: veri 2.5.1'in GERÇEK koduyla (etiket `v2.5.1`, `git archive` kopyası) üretilir, aynı veri 2.5.2'de açılır; "eski" = 2.5.1'in kendi sayısı, "yeni" = 2.5.2'nin sayısı (test `test/kta2-d81-iade-bag-252.test.mjs`). Tabanda bu test UTC 15 / 18, İstanbul 15 / 18 — 3 kırmızı, beklenen nedenle (birim: işaretsiz satış iadesinde `writeLock '2026-12-31'` geldi, `{lockable:false}` beklendi; v2.5.1 iki testi: `yeni {kart:[60000,60000,0], skf2:0, gecikmis:0}` ≠ `eski {kart:[60000,30000,30000], skf2:30000, gecikmis:30000}`). Sende 18 / 18 iki TZ. Kanıt `docs/kanit/2026-12-10/birlesik-k-1/`.
+Alış iadesi (işaretsiz) karara GİRMEZ — kilit geçmişinden okunmaya devam eder (BM-KTA2-R (8); BİLİNEN SINIR; birim testi tutar).
+
+### GİRDİ (K) — dk-s7 (b): devirli = devirsiz
+Araştırma (`docs/kanit/2026-12-10/birlesik-k-2/devirli-iade/devirli-iade.mjs`; saat akar): üç iade × devirli / devirsiz × taban / sen × UTC / İstanbul.
+
+| iade | işaret (devirsiz / devirli) | devirsiz: kart · SKF2 · bakiye / gecikmiş | devirli | taban = sen |
+|---|---|---|---|---|
+| W1_S — kilitten önce kesilmiş, devirle arşive düşen faturaya 10.01 iadesi | 1 / null | 600-600-0 · 0 · 600 / 0 | aynı | evet |
+| W2_T (d81) — kilitsizken yazıldı, kilit sonra | 0 / 0 | 600-300-300 · 300 · 600 / 300 | aynı | evet |
+| W2_U (d79) — kilit varken yazıldı | 1 / 1 | 600-600-0 · 0 · 600 / 0 | aynı | evet |
+
+Dört koşunun dördünde `farkli = []`. Not: ilk koşu sabit saatle yapılmıştı (kilit ile iade aynı ana düştü, W1_S yanlış ayrıştı) — GEÇERSİZ sayıldı, saat akar hâliyle yinelendi. Arşivdeki faturaya yazılan iadede işaretin `null` olması D ajanının yolu (`routes/invoices.mjs`); sayıya yansımıyor (devirli = devirsiz). sur8'den bana düşen bulgu yok.
+
+## YAPIM (kâhin cari, tam koşu)
+
+| paket | kayıt | taban | sen |
+|---|---|---|---|
+| Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi) | 3 | açık (31 / 34) | **açık (31 / 34)** — kod yazılmadı (D82 hükmü); kapanması kullanıcı yanıtına bağlı |
+| Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN) | 4 (d77, d83, d84, d85 birer) | açık | **açık** (2.5.3'e ertelendi — görev metni) |
+| KC-38 — d81 kart gösterimi | 6 (d81, d86, d87 ikişer) | açık | açık (benim kapsamımda değil) |
+
+## DERS 59 TABLOSU
+
+| beklenen | doğru yol | yanlış yol (hangi kod bu testi geçerdi?) | ayırt eder mi |
+|---|---|---|---|
+| v2.5.1 kilitliyken yazılmış işaretsiz iade → ESKI_GIBI (SKF2 300, gecikmiş 300, kart 600/300/300) | işaretsiz satış iadesi kural dışı | taban kodu (işaretsiz → kilit geçmişi) → KURAL (0 / 0 / 600-600-0) | evet (her alanda farklı) |
+| aynı, kilit İLERİ 07.01 | kural dışı | "kilit geçmişi yerine güncel kilit" → KURAL | evet |
+| işaretli d79 → KURAL | işaret 1 → kural | "her satış iadesi kural dışı" (m7 benzeri / m5) → ESKI_GIBI | evet (kilit4b3 / 4b4 / d81 tablo kırmızı) |
+| işaretli d81 → ESKI_GIBI | işaret 0 → kural dışı | "işarete bakmadan kilit geçmişi" (m1) → KURAL | evet |
+| bakiye 600 | — | iki yolda da 600 | HAYIR — tek başına ayırt edici sayılmadı, kart / SKF2 / gecikmiş ile birlikte |
+
+Yalnız `kind`e bakıp işareti okumayan kod v2.5.1 testlerini geçerdi ama işaretli satış iadesi testlerinde kırmızı (m5, m6 öldü).
+
+## MUTANT TABLOSU (ayrı kopya `/root/destek-ortam/birlesik-k/mut` @4d5d23ee3, diskte; dört dosya: kta2-d81, kilit4b4, kilit4b3, kilit4b2 — 57 test; kontrol koşusu 57 / 57)
+
+| mutant | ne | UTC | İstanbul | yakalayan |
+|---|---|---|---|---|
+| m1 | işaret 0 → `{}` (kilitsiz iade kilitli gibi) | ÖLDÜ 53/57 | ÖLDÜ 53/57 | d81 tablo (3), birim |
+| m2 | işaretsiz satış iadesi satırı silinir (taban kodu = d82'nin "işaretsiz iade kilit geçmişinden") | ÖLDÜ 54/57 | ÖLDÜ 54/57 | v2.5.1 iki testi, birim |
+| m3 | işaret 1 → `{lockable:false}` (işaretli iade eskisi gibi — d79 bozulur) | ÖLDÜ 51/57 | ÖLDÜ 51/57 | d81 tablo, birim, kilit4b2 |
+| m4 | işaret hiç okunmaz + işaretsiz satış satırı yok (hep kilit geçmişi) | ÖLDÜ 53/57 | ÖLDÜ 53/57 | v2.5.1, birim |
+| m5 | işaret hiç okunmaz (satış iadesi hep kural dışı) | ÖLDÜ 51/57 | ÖLDÜ 51/57 | d81 tablo, birim, kilit4b2 |
+| m6 | kuyruk girdisi satış iadesinin işaretini okumaz | ÖLDÜ 51/57 | ÖLDÜ 51/57 | d81 tablo, girdi testi, kilit4b2 |
+| m7 | alış iadesi de kural dışı | ÖLDÜ 56/57 | ÖLDÜ 56/57 | yalnız birim testi |
+
+Yaşayan mutant YOK (7 / 7 × iki TZ). "d82 düzeltmesi geri alınırsa" mutantı yok — d82 kodlanmadı. Denetimin çıkarılması silme olduğu için mutantı yok (görev metni). m7'yi yalnız birim testi yakalıyor — alış iadesinin işaretsiz yolu karar dışı (BİLİNEN SINIR); uçtan uca alış iadesi testi 2.5.3'e (aşağıda). Kanıt `docs/kanit/2026-12-10/birlesik-k-2/mutasyon/`.
+
+## HIZ TABLOSU
+(SÜREN — aşağıda doldurulacak)
+
+## KÂHİN (taban ↔ sen)
+
+| koşu | taban UTC | taban İstanbul | sen UTC | sen İstanbul |
+|---|---|---|---|---|
+| defter (`test:kahin-defter`) | 187 / 187, fark 0, 0 yakalanmayan mutasyon | 187 / 187 | 187 / 187 | 187 / 187 |
+| cari (`test:kahin-cari`) | (SÜREN) | (SÜREN) | 30.099 / 30.099, fark 0 (BULGU 0), 7 bilinen sınır, 622 yapım, 0 yakalanmayan mutasyon, 136 senaryo | (SÜREN) |
+
+## KOMŞU TABLOSU (ders 10 / 58 / 60; liste `git grep` ile — `docs/kanit/2026-12-10/birlesik-k-2/komsu/komsu-liste.py` + `komsu-liste.txt`)
+126 dosya: borç sırası okuyan 26, kilit ailesi (kilit* / kta2-*) 17, DERS 60 on dosya, cari okuyan 28, Mutabakat okuyan 45; 10'arlı 13 parça.
+
+| parça | UTC | İstanbul |
+|---|---|---|
+| 1–13 (126 dosya) | 13 / 13 GEÇTİ — 1.397 / 1.397, 0 başarısız / iptal / atlanan | (SÜREN) |
+| — bunun içinde DERS 60 (parça 5: banka-210-mutabakat-araci, guvenilirlik-221-ariza / -bulgular / -goc / -rastgele / -tatbikat, mutabakat-213, mutabakat-araci-uyari-250, mutabakat-cekirdek, mutabakat-yil-donumu) | GEÇTİ 66 / 66 | (SÜREN) |
+| kaynak tarayıcılar (5 dosya; ders 58 — test dosyası sildiğim için) | GEÇTİ 73 / 73 | GEÇTİ 73 / 73 |
+| kısa duman mutabakat 500 × 2 | (SÜREN) | (SÜREN) |
+| kısa duman güvenilirlik 500 × 2 | (SÜREN) | (SÜREN) |
+
+## KURU BİRLEŞİM (`git merge-tree --write-tree`, HEAD = sen)
+
+| hedef | uç | sonuç |
+|---|---|---|
+| `claude/epic-thompson-w0lc2l` | 48e63c4a5 | çakışmasız (ağaç 6dec58854) |
+| `origin/claude/ajan-252-birlesik-d` | 21569996d | çakışmasız (ağaç b7b33fb42) |
+| `origin/claude/ajan-252-kc39` | edcaf9479 | çakışmasız (ağaç 0d0688586) |
+| `origin/claude/ajan-252-sur8` | 4075481ae | çakışmasız (ağaç f969ea4c4) |
+
+Dört birleşik ağaçta da `accounts-at-lock` / `ktb-kilit-cari` izi YOK (öbür dallar silinen denetimi yeniden anmıyor).
+
+## CI LİSTESİ
+Eklenecek e2e YOK (yeni e2e yazılmadı). Silinen `test/devir-ktb-kilit-cari.test.mjs` ci.yml'de adıyla geçmiyor (`npm test` kalıbıyla koşuyordu) — ci.yml'de değişiklik gerekmez; `test/ci-kapi-listesi` iki TZ yeşil.
+
+## EKRAN YÜRÜYÜŞÜ İÇİN (ana oturum)
+1. Kilitli şirkette (Dönem Kilidi 31.12) Genel Bakış → Mutabakat Testi: listede "Kilit Günündeki Cari Bakiyeleri" satırı YOK; öbür satırlar t252-s7-oncesi ile aynı; sağlıklı dosyada "tamam".
+2. S7B1-B = C dosyası (ters sıralı Excel kartı, kilitten sonra): Mutabakat Testi kırmızı DEĞİL (önce kırmızıydı); cari tarafta ödenmiş kısım yükleme gününde (BİLİNEN SINIR, değişmedi).
+3. 2.5.1 kurulumunda: taksitli satış faturası (600) + ikinci fatura SKF2 300 (vade 01.12); Dönem Kilidi 31.12; 10.01'de SKF2'ye 300 satış iadesi; 2.5.2'ye güncelle → Açık Faturalar'da SKF2 **300 açık**, Genel Bakış Gecikmiş Borç **300**, cari kartında taksit kartı **600 / 300 / 300**, bakiye **600** — 2.5.1'deki ekranla AYNI (taban 0 / 0 / 600-600-0 gösteriyordu).
+4. Aynı örneği 2.5.2'de yaz (iade kilit VARKEN): SKF2 açık 0, Gecikmiş 0, kart 600 / 600 / 0 (d79 — değişmedi).
+5. d82 örneği (fazla ödenmiş taksitli fatura TFP 950 / 900, kilitsizken 300 iade, sonra kilit): iade belgesi açık GÖRÜNMEZ (0), bakiye −350 — 2.5.1 ile aynı (soru 1'in yanıtına göre).
+
+## KILAVUZ önerisi
+Kılavuzda "Kilit Günündeki Cari Bakiyeleri" geçmiyor (tarandı) — değişiklik gerekmez. S-KTA2-1 için kılavuza metin önerilmez (2.5.1 davranışı sürüyor; kullanıcıya görünen yeni bir şey yok).
+
+## KULLANICIYA SORULMALI
+1. **S-D82-1 (para / kapama — ders 43).** Fazla ödenmiş (950 / 900) taksitli faturanın carisine, kilit YOKKEN yazılmış 300 TL satış iadesi; sonra kilit 31.12. Program bugün (ve 2.5.1'de, ve hiç kilit olmayan dosyada): iade belgesi açık **0**, cari bakiye **−350** (biz borçluyuz). Kâhin (yapım listesi, 3 kayıt): iade belgesi **300 açık** bekliyor — hiç kilit olmayan eşte de.
+   - **A (ÖNERİ):** program kalsın — 2.5.1 ile ve kilitsiz eşiyle aynı; kâhin beklentisi bilinen fark, kâhin bakımı 2.5.3'te. Kod yok; d82'nin 3 yapım kaydı "kâhin tarafı" diye kapanır.
+   - **B:** iade belgesi her durumda 300 açık görünsün — kod değişir; 2.5.1'den gelen dosyalarda kapama değişir (güncellemede açık fatura listesi değişir).
+   - **C:** Uç durum böyle kalsın (BİLİNEN SINIR olarak yazılır) — sayılar A ile aynı; yapım kaydı açık kalır.
+   - Yaygın programlarda: açık belge listesinde fazla ödemenin iadesi avans mahsubu sayılıyor mu — doğrulanmadı (belge okunmadı), dayanak yazılmadı.
+
+## BAŞ MİMAR KARARI GEREKİYOR
+1. d82'nin 3 yapım kaydı (paket "Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi)"): yayın adayında liste boş olmalı. Öneri: S-D82-1 = A ise kayıtlar yapım listesinden "kâhin tarafı bilinen fark" (BILINEN) sınıfına taşınır, kâhin bakımı 2.5.3; kâhin dosyalarına (test/bagimsiz/**) bu tur dokunmadı (dosya sınırı).
+2. BM-D82'nin "PARA ÇEKİRDEĞİ GERİLEMESİ" hükmü yeniden yazılmalı: gerileme değil, KTA-2'den önceki 300 kilit dalının yan ürünüydü (ölçüm D82 tablosunda).
+
+## SONRAKİ SÜRÜME (2.5.3)
+- Alış iadesine yazım anı işareti (bugün kilit geçmişinden; m7 yalnız birim testiyle yakalanıyor — uçtan uca alış iadesi kilit testi de 2.5.3'e).
+- Arşivdeki faturaya (devirli dosya) yazılan satış iadesinde işaret `null` — sayıya yansımıyor (devirli = devirsiz ölçüldü); işaretin yazılması D ajanının yolu, bitiş çizgisinin süzgecinden geçmiyor.
+- KALEM-KALAN'ın 4 kaydı (görev metniyle zaten 2.5.3).
+
+## KÂHİN BAKIMINA GİRDİ (2.5.3)
+- d82: kâhinin iade belgesi açık kuralı (kilitsiz eşte de 300) — S-D82-1'in yanıtıyla.
+- S-KTA2-1 = B: işaretsiz (2.5.1'in yazdığı) satış iadesi kural dışı; kâhin senaryoları API'den yazdığı için işaretsiz iade üretemiyor — kâhin tarafında yalnız karar cümlesi.
+- Mutabakat "Kilit Günündeki Cari Bakiyeleri" çıktı (S-BITIS-1 = A (5)); kâhin bu satırı okumuyor (tarandı).
+
+## Commit listesi
+(bitişte)
+
+## Ana oturumun yeniden koşacağı komutlar
+(bitişte)
