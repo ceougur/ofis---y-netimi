@@ -28,3 +28,5 @@ HEAD is now at 07f78882f Birleşik tur K: rapor — dal ucu satırı
 21:14:44 BİTTİ d82-Europe_Istanbul-k-aynen çıkış 0; d82-c5c-fazla-odeme-taksitli-fatura-iadesi: 31/34 tuttu · YAPIM AŞAMASI 3 (Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi) 3); k1:cari:P:bakiye=-35000 k1:cari:R:bakiye=-35000 k1:fatura:SIP:acik=0 k1:fatura:SIP:gosterilen=0 k1:fatura:SIP:liste:gosterilen=0 k1:fatura:SIR:acik=30000 k1:fatura:TFP:acik=0
 21:14:44 BAŞLA d82-Europe_Istanbul-k-kilitsiz (TZ=Europe/Istanbul, program k) yük 12.45 10.40 7.64
 21:14:46 BİTTİ d82-Europe_Istanbul-k-kilitsiz çıkış 1; d82-kilitsiz: 35/41 tuttu; k1:cari:P:bakiye=-35000 k1:cari:R:bakiye=-35000 k1:fatura:SIP:acik=0 k1:fatura:SIP:gosterilen=0 k1:fatura:SIP:liste:gosterilen=0 k1:fatura:SIR:acik=0 k1:fatura:TFP:acik=0
+21:14:49 İZ TARAMASI: boş (git grep çıkış 0)
+21:14:49 kos-k BİTTİ; yük 12.57 10.46 7.68 14/281 25809
