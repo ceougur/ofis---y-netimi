@@ -12,7 +12,7 @@
 // pos_sales(event_id) — ikincisi yalnız carinin POS İptal İadesi fişi varsa; bkz. vouchersSql). Silinenler'in JSON taraması yalnız includeDeleted (nadir kalıcı silme)
 // yolunda; toplu kalıcı silme openTrashAccounts ile bir kez tarar.
 
-const TABLES = ["account_entries", "invoices", "invoice_offsets", "plans", "cheques", "doubtful_receivables", "fin_events", "bank_lines", "pos_sales", "trash"];
+const TABLES = ["account_entries", "invoices", "invoice_offsets", "plans", "cheques", "doubtful_receivables", "fin_events", "bank_lines", "pos_sales", "trash", "archive_refs"];
 const TABLE_SQL = `SELECT name FROM sqlite_master WHERE type = 'table' AND name IN (${TABLES.map(() => "?").join(", ")})`;
 
 // Ekranda gösterilen sıra (yalnız sıfırdan büyükler).
@@ -59,7 +59,10 @@ export function openTrashAccounts(store) {
 }
 
 /**
- * Carinin hareketleri. Dönüş: { total, counts: { entries, stock, invoices, offsets, plans, cheques, doubtful, vouchers }, deleted? }.
+ * Carinin hareketleri. Dönüş: { total, counts: { entries, stock, invoices, offsets, plans, cheques, doubtful, vouchers }, deleted?, devirYillari? }.
+ * 2.5.2 KTA-2 (g) — S-KTAH-2 = A (kullanıcı 10.12.2026 03:46 UTC): devirli dosyada devredilmiş yılda (≤K) hareketi olup yeni yıla satırı yazılmamış (K bakiyesi 0, açık kalemi yok)
+ * carinin tek izi devrin arşiv başvurusudur (archive_refs: src_table 'accounts' — lib/devir/apply.mjs 1b). O iz de hareket sayılır (devirli = devirsiz: devirsiz eşinde ≤K satırları
+ * sayılırdı); devirYillari = başvurunun yılları (artan). Satırı devreden carinin izi zaten devir satırıdır (entries). Kilit / tür ölçüsü (routes/accounts.mjs movedThrough) DEĞİŞMEZ.
  * total > 0 → cari hareketlidir (silinmez). Tablo yoksa (göç öncesi test kurgusu) o sayaç 0.
  * entries: elle cari satırı (tahsilat/ödeme, Borç/Alacak Yaz, açılış) + banka kaynaklı satır + kaynağı bulunamayan (yetim) satır.
  * includeDeleted (yalnız kalıcı silme): silinmiş taksit kartı ve çek/senet, iptal edilmiş şüpheli kaydı ve bu cariyi taşıyan açık Silinenler öğesi
@@ -87,6 +90,7 @@ export function accountMovements(store, accountId, { includeDeleted = false, tra
     `${count("cheques", "SELECT COUNT(*) FROM cheques WHERE deleted_at IS NULL AND (account_id = ?1 OR endorse_account_id = ?1)")} AS cheques`,
     `${count("doubtful_receivables", "SELECT COUNT(*) FROM doubtful_receivables WHERE account_id = ?1 AND status <> 'cancelled'")} AS doubtful`,
     `${vouchersSql(have)} AS vouchers`,
+    `${count("archive_refs", "SELECT GROUP_CONCAT(DISTINCT year) FROM archive_refs WHERE src_table = 'accounts' AND src_id = ?1")} AS devirYillari`,
   ];
   if (includeDeleted) {
     columns.push(
@@ -111,10 +115,12 @@ export function accountMovements(store, accountId, { includeDeleted = false, tra
     vouchers: n("vouchers"),
   };
   // total cari satırlarını bir kez sayar (allEntries): kaynağı sayılan satır fatura / çek / şüpheliyle birlikte gelse de en az bir hareket demektir.
-  const live = allEntries + counts.invoices + counts.offsets + counts.plans + counts.cheques + counts.doubtful + counts.vouchers;
-  if (!includeDeleted) return { total: live, counts };
+  const years = [...new Set(String(row?.devirYillari || "").split(",").filter(year => /^\d{4}$/.test(year)))].sort();
+  const devir = years.length ? { devirYillari: years } : {};
+  const live = allEntries + counts.invoices + counts.offsets + counts.plans + counts.cheques + counts.doubtful + counts.vouchers + years.length;
+  if (!includeDeleted) return { total: live, counts, ...devir };
   const deleted = { plans: n("deletedPlans"), cheques: n("deletedCheques"), doubtful: n("cancelledDoubtful"), trash: trashIndex ? Number(trashIndex.get(id)) || 0 : n("trashItems") };
-  return { total: live + deleted.plans + deleted.cheques + deleted.doubtful + deleted.trash, counts, deleted };
+  return { total: live + deleted.plans + deleted.cheques + deleted.doubtful + deleted.trash, counts, deleted, ...devir };
 }
 
 /** Sayaçların ekrandaki parçası: "3 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil), 1 taksit kartı" (yalnız sıfırdan büyükler). */

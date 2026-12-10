@@ -994,10 +994,31 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
    * (BAŞ MİMAR YORUMU Y1: silmedeki eski account-has-invoices / account-bank-linked / account-doubtful-open / period-locked kalktı). İleti Pasife Al önerir;
    * eski "önce kartları / stok hareketlerini silin" yönlendirmesi yok (gerçek işlem cariyi silmek için silinmez).
    */
+  // KTA-2 (g): devredilmiş yılda hareketi olan (yeni yılda satırı olmayan) carinin silme reddi — dört alan (lib/devir/iletiler.mjs devirIletisi).
+  function devirliCariSilmeIletisi(account, years, passive) {
+    const yearText = years.length > 1 ? `${years.slice(0, -1).join(", ")} ve ${years.at(-1)} yıllarında` : `${years[0]} yılında`;
+    return devirIletisi({
+      kod: "devir-account-delete",
+      seviye: "durdurur",
+      baslik: "Devredilmiş Yılda Kaydı Olan Cari Silinmez",
+      neOldu: `${account.name} carisinin ${yearText} kaydı var; o yılın kayıtları yıl sonu devriyle arşive taşındığı ve bakiyesi sıfır devrettiği için yeni yılda hareketi görünmüyor`,
+      neden: "Hareketi olan cari silinmez; devir yapılmamış olsaydı bu cari o yılın hareketleri yüzünden yine silinmezdi",
+      neYapmali: passive ? ["Bir şey yapmanız gerekmez; cari zaten pasif (geçmişi ve bakiyesi korunur)"] : ["Kullanmayacaksanız Pasife Al ile pasife alın (geçmişi ve bakiyesi korunur, cari listede Pasif altında durur)"],
+      nereye: DEVIR_TARGETS.cari,
+      guvence: "Verileriniz değişmedi",
+    });
+  }
   function deleteBlock(account) {
     const found = accountMovements(store, account.id);
     if (found.total > 0) {
       const passive = account.status === "passive";
+      // 2.5.2 KTA-2 (g) — S-KTAH-2 = A (kullanıcı 10.12.2026 03:46 UTC): devirli dosyada carinin TEK izi devredilmiş yıldaki hareketiyse (arşiv başvurusu — lib/account-movements.mjs
+      // devirYillari) ret devrin cümlesiyle (DEVİR NEDEN DURDU: dört alan); kod devirsizdeki gibi account-has-movements (çıkmaz kilit cümlesi değil), yol devirsiz ret cümlesinin yolu (Pasife Al).
+      const years = found.devirYillari || [];
+      if (years.length && found.total === years.length) {
+        const ileti = devirliCariSilmeIletisi(account, years, passive);
+        return { message: ileti.metin, extra: { code: "account-has-movements", counts: found.counts, passive, devirYillari: years, ileti } };
+      }
       return { message: movementBlockText(found.counts, { passive }), extra: { code: "account-has-movements", counts: found.counts, passive } };
     }
     // Savunma (yeni kuralda erişilmez: kilitli dönem denetiminin baktığı satırlar ve kartlar yukarıda zaten hareket sayılır).
