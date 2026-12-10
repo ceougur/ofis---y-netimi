@@ -174,6 +174,32 @@ ilk aydan başlayarak listeler; sayıları onaylayınca her ayın fişini sıray
 - Mutabakat 'Kilit Günündeki Cari Bakiyeleri': kilit günü (≤) cari ekstresi bakiyesi = karma defter bakiyesi; yalnız ayrışınca.
 - Nakit Akış yetkisiz göz: devir fatura kalemi Satış / Alış faturası olarak (devirsizle aynı).
 
+## GÖÇ
+Yok — şema / göç dosyası değişmedi (yeni denetim var olan ledger_snapshots tablosunu okur; tablo yoksa defterden türetir).
+
+## CI LİSTESİ / CI listesine eklenecek (ci.yml'ye DOKUNULMADI)
+- Birim (npm test'in genel deseniyle zaten koşar): test/devir-ktb-sirayla-mahsup, devir-ktb-tur11-kabul, devir-ktb-o2-iki-sirket, devir-ktb-kilit-cari (+ beklentisi değişen devir-d4a8-kdv-mahsup).
+- CI listesine eklenecek e2e: test/e2e/senaryo-ktb-sirayla-mahsup-252.mjs (iki TZ 19/19 yerelde).
+- Yardımcı (test değil): test/fixtures/ktb-kilit-cari-olcum.mjs — yanlış alarm ölçüm betiği (`node test/fixtures/ktb-kilit-cari-olcum.mjs --veri <klasör> [--kilit-koy G] [--gunler G1,G2] [--devir] [--pos-bekleyen] [--bugun G] [--parola P]`).
+
+## SONRAKİ SÜRÜME
+- Mutabakat cari tarafının (allLedgers) tam taramada toplu SQL'e alınması — yalnız (b) için A kararı verilirse ve +1,4 sn sonradan dert olursa; accounts.mjs ile tek hesap kalacak biçimde.
+- Mutabakat API ilk (soğuk) çağrısında olay döngüsünü 16–19 sn tutan tam tarama — tabanda da var (bu turun işi değil).
+
+## DOĞRULANMADI
+- Windows (CI'de görülecek): yeni testler dosya silmez / taşımaz; O2 testi şirket klasörü siler — ders 48 gereği çalışma dalına itildiğinde CI Windows'ta görülmeli (ben çalışma dalına itmem).
+- (b) kırmızı durum ekranı: ayrışma ekranda üretilemiyor (kilitli dönem yazılamaz); yalnız süreç içi sarıcıyla testte görüldü.
+
+## DENENMEYEN
+- Uzun koşular (mutabakat 5.000 × 10, güvenilirlik 10.000 × 5, ölçek) — kural gereği yalnız son adayda, GitHub'da.
+- Tam `npm test` (görev metni: YOK); ci.yml'nin bütün e2e listesi (son aday kapısı).
+- Ders 9: Sırayla Mahsup Et'in toplu yükleme / Excel / geri yükleme yolu yok (düğme yalnız KDV Mahsup Fişi penceresinde); geri yükleme komşusu O2 testinde ve komşu P5'te.
+- Birleşik sınama (KTA-X + KTB) — 'BİRLEŞİK SINAMADA KOŞULACAK' bölümü ana oturuma.
+
+## BİLİNEN SINIRLAR
+- Mutabakat tam taraması ~+1,4 sn (kararı baş mimarda — yukarıda).
+- 'party:accounts-at-lock' kırmızıyken familyOf 'all' → her yazım tam kapıya düşer (SONRAKİ DEVİR TURUNA).
+
 ## BAŞ MİMAR KARARI GEREKİYOR
 - (b) MUTABAKAT TAM TARAMASI ~+1,4 sn (100 bin veride ~%19; HIZ tablosu). Yalnız tam taramada: açılış, Yönetim › Mutabakat Testi, arka plan taraması; kayıt yazımları ve raporlar
   değişmedi. Bedelin ~%90'ı cari ekstre satırlarının toplanması (allLedgers). Seçenekler: A — kabul (öneri: kilitli dönem bütünlüğünü cari tarafından da tutan tek denetim; kullanıcının
