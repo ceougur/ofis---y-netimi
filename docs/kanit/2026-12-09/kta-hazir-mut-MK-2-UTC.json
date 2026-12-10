@@ -1,0 +1,53 @@
+{
+  "ad": "kta-hazir-mut-MK-2-UTC",
+  "komut": "node --test --test-reporter=tap test/devir-kta-ks362-tur.test.mjs test/devir-kta-v251.test.mjs test/devir-kta-yenile-geri-al.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1422 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-09T14:57:23.961Z",
+  "sure_sn": 4.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 8,
+    "gecen": 4,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "KTA-HAZIR KS36-2 — devirde satırı yazılmamış (K bakiyesi 0) ama ≤K hareketli carinin türü yeni yılda değişmez › işaret (veri tabanı, ders 3): yalnız ≤K hareketli + satırı yazılmamış carilere — {Z, T, A1}; alan 'type', yıl 2026, para satırı yok; bakiyeler değişmez",
+      "konum": "test/devir-kta-ks362-tur.test.mjs:75:3",
+      "hata": "[{\"id\":\"account-30e1717f-93fa-49ef-960b-3b167b707ec7\",\"field\":\"type\",\"year\":\"2026\",\"no\":\"\",\"hedef\":\"\"},{\"id\":\"account-41f51d21-a604-4170-ac9d-2147852e47c7\",\"field\":\"type\",\"year\":\"2026\",\"no\":\"\",\"hedef\":\"\"},{\"id\":\"account-88c83432-8cc3-49af-9c91-def63b52d9c0\",\"field\":\"type\",\"year\":\"2026\",\"no\":\"\",\"hedef\":\"\"},{\"id\":\"account-ae122f49-2edf-42e3-b9a1-2afc466da83e\",\"field\":\"type\",\"year\":\"2026\",\"no\":\"\",\"hedef\":\"\"}] · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-HAZIR — v2.5.1'in gerçek verisinde İş 9 (Mahsup Et devir kalemi) ve KS36-2 (sıfır bakiyeli carinin türü) › KS36-2: devirsiz period-locked (AYNEN); devirli Z / T 409 devir-account-type; B 409 (açılış bakiyesi); H 200 — işaret {Z, T}",
+      "konum": "test/devir-kta-v251.test.mjs:75:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-HAZIR — İş 9 + KS36-2: Devri Yenile ve Devri Geri Al › devirden sonra: alış 0 / 600 (Mahsup devir kalemiyle); Z türü 409 devir-account-type; işaret 1 (bu çalışmanın)",
+      "konum": "test/devir-kta-yenile-geri-al.test.mjs:61:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-HAZIR — İş 9 + KS36-2: Devri Yenile ve Devri Geri Al › Devri Yenile (düzeltmesiz bitir) → kalem kimliği AYNI, Mahsup bağı korunur (alış 0 / 600); işaret yeni çalışmayla TEK; tür yine 409",
+      "konum": "test/devir-kta-yenile-geri-al.test.mjs:69:3",
+      "hata": "işaret tek ve yeni çalışmayla · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/s/464153500745/scratchpad/kta-hazir/kanit-mut/2026-12-09/kta-hazir-mut-MK-2-UTC.log",
+  "klasor": "/dev/shm/kta-hazir-eski",
+  "ham_cikti_sha256": "f1a432febd0ba3e5f570698fdcddb978ff37e29decc2721fd597ff93e9405f14",
+  "ham_cikti_bayt": 18118
+}

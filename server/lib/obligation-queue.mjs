@@ -802,7 +802,10 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     const amount = cents(offset.amount);
     if (!(amount > 0)) continue;
     const a = itemByKey.get(`inv:${offset.invoiceId}`);
-    const b = offset.counterType === "invoice" ? itemByKey.get(`inv:${offset.counterId}`) : itemByKey.get(`line:${offset.counterId}`);
+    // 2.5.2 KTA-HAZIR — İş 9 (BM-D4C4-9 = A; d4c4-rapor §16 / §27): Mahsup Et satırı karşı belgeyi `counter_type = 'entry'` ile saklar (Mahsup penceresi devir kalemini
+    // Borç Yaz / Alacak Yaz satırı olarak sunar); fatura sınıfı devir kalemi ise kuyrukta `inv:<satır kimliği>` anahtarıyla kurulur (withDevir (3), BM-T2-1 = (b)) — `line:` araması
+    // onu bulamıyor, mahsup kuyrukta yok sayılıyordu (alış faturası açık kalıyordu; devirli ≠ devirsiz). Yalnız devir fatura kalemi kimliğinde ikinci arama; olağan satır AYNEN.
+    const b = offset.counterType === "invoice" ? itemByKey.get(`inv:${offset.counterId}`) : itemByKey.get(`line:${offset.counterId}`) || (DEVIR_INVOICE_ITEM.test(String(offset.counterId)) ? itemByKey.get(`inv:${offset.counterId}`) : undefined);
     const lock = bondLock(offset.date);
     const payer = { key: `offset:${offset.id}`, lineId: `offset:${offset.id}`, line: { id: `offset:${offset.id}`, date: offset.date, label: offset.label || "Mahsup", note: offset.note || "", method: "" }, left: Infinity, closures: [], date: offset.date };
     // 2.5.2 KİLİT TUR 4b-3 — BM 1 / S-K4B2-4 = A (kullanıcı 05.12.2026 03:35 UTC, AYNEN: "önerini uygula" — "S-KS35-6 = A devirli dosyada da geçerli: ≤K belgenin K'deki netleşmesi yerinde

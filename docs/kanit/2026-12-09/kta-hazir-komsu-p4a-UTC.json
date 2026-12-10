@@ -1,0 +1,32 @@
+{
+  "ad": "kta-hazir-komsu-p4a-UTC",
+  "komut": "node --test --test-reporter=tap --test-concurrency=1 test/maliyet-cekirdek-246.test.mjs test/mi1-taksit-no-251.test.mjs test/mi2-grup-ozeti-251.test.mjs test/mi2-kuyruk-girdisi-251.test.mjs test/mi2d-grup-raporu-252.test.mjs test/mobil-eslesme-247.test.mjs test/mobil-ozet-247.test.mjs test/mutabakat-213.test.mjs test/mutabakat-araci-uyari-250.test.mjs test/mutabakat-cekirdek.test.mjs test/mutabakat-yil-donumu.test.mjs test/nihai-tuketici-u1-244.test.mjs test/numara-silinen-tarih-244.test.mjs test/obligation-input-250.test.mjs test/personel-ozluk-244.test.mjs test/plan-case-link.test.mjs test/plans.test.mjs test/platform-tasinabilirlik.test.mjs test/pos-komisyon-satis-gunu-250.test.mjs test/projeksiyon-vade-246.test.mjs test/rapor-220.test.mjs test/raporlar-209.test.mjs test/raporlar-210-banka.test.mjs test/raporlar-224.test.mjs test/raporlar-230-banka.test.mjs test/reports.test.mjs test/s160-iptal-yollari-250.test.mjs test/s160-kilitli-tahsilat-bagi-250.test.mjs test/s229-acik-fatura-kart-payi-250.test.mjs test/s229-eski-surum-250.test.mjs test/sema-kapisi-bs7.test.mjs test/sheets-yedek.test.mjs test/silinenler-donem-kilidi-244.test.mjs test/sirket-canli-olay-244.test.mjs test/stok-alis-iadesi-246.test.mjs test/supheli-230-karar.test.mjs test/supheli-230-yargic.test.mjs test/supheli-degersiz-m2t3-251.test.mjs test/supheli-degersiz-m2t4-251.test.mjs test/supheli-degersiz-m2t5-251.test.mjs test/supheli-degersiz-m2t6-251.test.mjs test/supheli-degersiz-siniri-m2-251.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/t3hiz-esdegerlik-250.test.mjs test/tablo-borc-r31e.test.mjs test/tablodan-aktar-244.test.mjs test/takvim-pil-kaynak.test.mjs",
+  "commit": "3d3c379f8c68deab4b4f9d2ec49c6b751427099d",
+  "dal": "worktree-agent-a01d1b56ed0b84622",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T02:33:53.991Z",
+  "sure_sn": 317.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 641,
+    "gecen": 641,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/kta-hazir/kanit/2026-12-10/kta-hazir-komsu-p4a-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a01d1b56ed0b84622",
+  "ham_cikti_sha256": "c107ab94f87c1793f33c3a60396e4d7ff4cff63e2cea92e40a52aa6c19e78ea5",
+  "ham_cikti_bayt": 264063
+}

@@ -1,0 +1,32 @@
+{
+  "ad": "kta-hazir-mut-M9-2-Europe_Istanbul",
+  "komut": "node --test --test-reporter=tap test/devir-kta-is9-mahsup.test.mjs test/devir-kta-v251.test.mjs test/devir-kta-yenile-geri-al.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1422 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-09T14:56:19.040Z",
+  "sure_sn": 6.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 14,
+    "gecen": 14,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/s/464153500745/scratchpad/kta-hazir/kanit-mut/2026-12-09/kta-hazir-mut-M9-2-Europe_Istanbul.log",
+  "klasor": "/dev/shm/kta-hazir-eski",
+  "ham_cikti_sha256": "383c07fd25a263e3f4c9b665333fc466c8eaba67c3c5091220c0d4fde4054c46",
+  "ham_cikti_bayt": 13248
+}

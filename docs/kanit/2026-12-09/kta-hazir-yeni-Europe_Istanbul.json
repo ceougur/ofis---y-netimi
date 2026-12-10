@@ -1,0 +1,32 @@
+{
+  "ad": "kta-hazir-yeni-Europe_Istanbul",
+  "komut": "node --test --test-reporter=tap test/devir-kta-is9-mahsup.test.mjs test/devir-kta-ks362-tur.test.mjs test/devir-kta-yenile-geri-al.test.mjs test/devir-kta-v251.test.mjs",
+  "commit": "e3781f59b92a4bffef87551a82b2555ac368d980",
+  "dal": "worktree-agent-a01d1b56ed0b84622",
+  "kirli": 3,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v1422 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-09T14:53:59.803Z",
+  "sure_sn": 12,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 17,
+    "gecen": 17,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/kta-hazir/kanit/2026-12-09/kta-hazir-yeni-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a01d1b56ed0b84622",
+  "ham_cikti_sha256": "35ae70e23084677b07ec83f13ed38e0f1d805f92a75e5a3cb582a408d186b30d",
+  "ham_cikti_bayt": 20940
+}

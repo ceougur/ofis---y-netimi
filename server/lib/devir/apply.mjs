@@ -469,6 +469,18 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
       written.cari += 1;
     }
   }
+  // 1b. 2.5.2 KTA-HAZIR — KS36-2 = A (kullanıcı 05.12.2026 07:14 UTC, AYNEN: "önerini uygula" — "reddedilir — devirli = devirsiz"): devredilen yılda (≤K) hareketi olup K bakiyesi 0
+  // ve açık kalemi olmadığı için hiç devir satırı almayan carinin türü yeni yılda da değişmez (devirsiz eşinde Dönem Kilidi K → period-locked). Yeni yıl dosyasında ≤K hareketin izi
+  // kalmadığından iz burada arşiv başvurusu olarak yazılır (yalnız işaret: src_table 'accounts', field 'type'; para / defter satırı DEĞİL) — routes/accounts.mjs tür değiştirme reddi
+  // (assertTypeDevirBase) okur. Satırı yazılan cari işaret ALMAZ (devir satırı zaten reddedilir — assertTypeFree); cari planda birden çok hesap satırıyla gelse de tek işaret.
+  const typeMarks = new Map();
+  for (const account of ny.cariler || []) {
+    const mark = typeMarks.get(account.cari) || { moved: false, rows: 0 };
+    mark.moved ||= Boolean(account.borcMinor || account.alacakMinor);
+    mark.rows += (account.satirlar || []).length;
+    typeMarks.set(account.cari, mark);
+  }
+  for (const [cari, mark] of typeMarks) if (mark.moved && !mark.rows) archiveRefs.push({ tablo: "accounts", satir: cari, alan: "type", arsiv: { yil: K.slice(0, 4) }, eskiHedef: "" });
   // 2. Kasa (tek kaynak para satırı: işlem başlığıyla) ve 3. banka açılışları.
   const cash = ny.kasa;
   const bankRows = (ny.banka || []).filter(row => row.bankaHesabi && row.minor);

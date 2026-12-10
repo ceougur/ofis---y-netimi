@@ -1,0 +1,27 @@
+#!/bin/bash
+# KTA-HAZIR hız (ders 53; d4a14 hiz14.sh'tan). Çağrı: flock -x -w 3600 /root/destek-ortam/olcum.lock bash hiz.sh <TZ> "<sıra: eski yeni | yeni eski>" <etiket>
+# Parola: her koşuda bellekte üretilen geçici parola yalnız ölçüm kopyasının admin satırına yazılır; hiçbir dosyaya yazılmaz.
+B=/tmp/claude-0/s/464153500745/scratchpad/kta-hazir/hiz
+ESKI=/root/destek-ortam/kta-hazir-eski
+YENI=/home/user/ofis---y-netimi/.claude/worktrees/agent-a01d1b56ed0b84622
+KAYNAK=/root/destek-ortam/temiz-100k/data
+TZV=$1
+TZE=$(echo $TZV | tr '/' '-')
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+OLCUM_PAROLA=$(openssl rand -hex 16) || exit 1
+export OLCUM_PAROLA
+mkdir -p /dev/shm/kta-hazir-tmp || exit 1
+echo "kilit alındı $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg) · bellek kullanılabilir $(free -g | awk '/Mem/{print $7}') GB · /dev/shm boş $(df -h /dev/shm | awk 'NR==2{print $4}')"
+for et in $2; do
+  if [ $et = eski ]; then KOD=$ESKI; else KOD=$YENI; fi
+  V=/dev/shm/kta-hazir-veri
+  rm -rf "$V" && mkdir -p "$V/backups" && cp -a $KAYNAK "$V/data" || exit 1
+  O=$B/hiz-$3-$et-$TZE
+  L=$(cut -d' ' -f1 /proc/loadavg)
+  echo "=== $et · $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg) · $(awk -v l="$L" 'BEGIN{ print (l > 2 ? "GEÇERSİZ (yük > 2)" : "GEÇERLİ") }')"
+  TZ=$TZV TMPDIR=/dev/shm/kta-hazir-tmp timeout -k 5 1700 node --disable-warning=ExperimentalWarning $B/olc-kta.mjs $KOD "$V" $O.json > $O.log 2>&1; echo "çıkış $?"
+  grep -v "^\s*$" $O.log | cut -c1-400 | head -40
+  echo "--- sonda yük $(cut -d' ' -f1-3 /proc/loadavg)"
+  rm -rf "$V"
+done
+echo "=== bitti $(date -u +%H:%M:%S) · $(cat /proc/loadavg)"

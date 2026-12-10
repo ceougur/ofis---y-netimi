@@ -357,9 +357,16 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     });
     throw new HttpError(409, ileti.metin, { code: "devir-account-type", ileti });
   }
+  // 2.5.2 KTA-HAZIR — KS36-2 = A (kullanıcı 05.12.2026 07:14 UTC, AYNEN: "önerini uygula"): devirde satırı yazılmamış (K bakiyesi 0, açık kalemi yok) ama devredilmiş yılda hareketi
+  // olan cari — izi yeni yıl dosyasında yalnız devrin arşiv başvurusunda (lib/devir/apply.mjs 1b). YALNIZ tür değiştirme reddi okur: movedThrough (silme / geri yükleme / kilit izi —
+  // lockedSince) DEĞİŞMEZ. Tablo yoksa (göç 59'dan önceki dosya — devirli olamaz) işaret yok.
+  function devirTypeMarked(accountId) {
+    if (!store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'archive_refs'")) return false;
+    return Boolean(store.get("SELECT 1 AS found FROM archive_refs WHERE src_table = 'accounts' AND src_id = ? AND field = 'type' LIMIT 1", accountId));
+  }
   function assertTypeDevirBase(previous, type) {
     const base = period?.devirBase?.() || "";
-    if (!base || !movedThrough(previous.id, base)) return;
+    if (!base || !(movedThrough(previous.id, base) || devirTypeMarked(previous.id))) return;
     const labels = { customer: "Müşteri", supplier: "Tedarikçi", other: "Diğer" };
     const year = base.slice(0, 4);
     const ileti = devirIletisi({
