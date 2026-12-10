@@ -28,3 +28,4 @@ Auto-merging server/routes/accounts.mjs
 03:23:21 BİTTİ yk-kta-birlesik-Europe_Istanbul çıkış 0
 03:23:24 BAŞLA yk-kta-birlesik-e2e-UTC (TZ=UTC) yük 1.28 0.79 1.54
 03:23:38 BİTTİ yk-kta-birlesik-e2e-UTC çıkış 0
+03:23:40 HEPSİ BİTTİ; yük 1.23 0.80 1.53 1/158 15066
