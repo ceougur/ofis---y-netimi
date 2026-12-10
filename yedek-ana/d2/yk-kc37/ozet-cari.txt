@@ -1,2 +1,3 @@
 03:23:57 BAŞLADI; yük 1.03 0.78 1.51 3/162 15321; bellek 8 GB
 03:23:57 BAŞLA yk-kc37-cari-oz-UTC (TZ=UTC) yük 1.03 0.78 1.51
+03:28:54 BİTTİ yk-kc37-cari-oz-UTC çıkış 0

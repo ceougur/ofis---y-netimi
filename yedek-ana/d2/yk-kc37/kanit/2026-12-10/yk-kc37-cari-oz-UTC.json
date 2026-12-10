@@ -1,0 +1,32 @@
+{
+  "ad": "yk-kc37-cari-oz-UTC",
+  "komut": "python3 -I -B test/bagimsiz/cari/oz-test.py",
+  "commit": "294b2cc8c7a8473e87cebf3d24515222b314302a",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T03:23:57.637Z",
+  "sure_sn": 297.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 17746,
+    "gecen": 17746,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../root/destek-ortam/ana-yedek/yedek-ana/d2/yk-kc37/kanit/2026-12-10/yk-kc37-cari-oz-UTC.log",
+  "klasor": "/dev/shm/ana-yk/kc37-yeni",
+  "ham_cikti_sha256": "b80995a99221cdea70475bb3e033645ee4d950d7fbd85daa8a8bdb3111bc5760",
+  "ham_cikti_bayt": 59665
+}
