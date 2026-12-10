@@ -51,7 +51,7 @@ const UYGULAMA_ORNEK = {
   "disk-dolu": { gerekBayt: 3 * 1024 ** 3, bosBayt: 512 * 1024 ** 2 },
   degismez: { adlar: ["Arşivde Kesim Gününden Sonra Satır Yok", "Tablo Sayıları"] },
   "atanmamis-banka": { kesim: K, kalemler: [{ hesap: "102", alt: "102.00", ad: "Hesabı Atanmamış Eski Hareketler", minor: 70000 }, { hesap: "108", alt: "108.00", ad: "Hesabı Atanmamış Eski Hareketler", minor: -2500 }] },
-  "pos-bekleyen": { kesim: K, kalemler: [{ alt: "108.01", ad: "Ziraat POS", minor: 25000 }] },
+  "pos-bekleyen-kismi": { kesim: K, kalemler: [{ alt: "108.01", ad: "Ziraat POS", posId: "pos-1", minor: 25000, izMinor: 25000, nedenler: [{ posId: "pos-1", satis: "s1", tarih: "2026-10-15", tutarMinor: 120000, neden: "kismi-aktarim" }, { posId: "pos-1", satis: "s2", tarih: "2026-12-30", tutarMinor: 60000, neden: "fatura-pesini" }] }] },
   "bekleyen-geri-yukleme": { hazirlayan: "Ofis Yöneticisi", an: "2027-01-05T10:15:00.000Z" },
   "yazilamayan-kalem": { kalemler: [{ ad: "KDV ve Vergi Açılışı", adet: 3, minor: 123400 }, { ad: "Mahsup Ayırımı", adet: 1, minor: 0 }] },
   "yeniden-baslatma": { sirket: "001 · Merkez", yil: "2026", istendi: true },

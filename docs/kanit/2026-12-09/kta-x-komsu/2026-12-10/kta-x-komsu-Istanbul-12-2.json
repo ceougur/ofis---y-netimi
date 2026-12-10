@@ -1,0 +1,32 @@
+{
+  "ad": "kta-x-komsu-Istanbul-12-2",
+  "komut": "node --test --test-concurrency=1 test/banka-210-gg3-eski-satir.test.mjs test/banka-210-goc-zinciri.test.mjs test/banka-210-goc.test.mjs test/banka-210-hesap.test.mjs test/banka-210-hiz-esdegerlik.test.mjs test/banka-210-ileri-tarihli-eski.test.mjs test/banka-210-kapi-kapsam.test.mjs test/banka-210-kapi-plan.test.mjs test/banka-210-kapi.test.mjs test/banka-210-kurumsal-kart.test.mjs test/banka-210-mutabakat-araci.test.mjs test/banka-210-onarim.test.mjs test/banka-210-post-statik.test.mjs test/banka-210-post.test.mjs test/banka-210-rapor-bulgu.test.mjs test/banka-210-raporlar.test.mjs test/banka-210-saat.test.mjs test/banka-210-sihirbaz.test.mjs test/banka-210-sira.test.mjs test/banka-210-tek-kaynak.test.mjs test/banka-210-ters-kayit.test.mjs test/banka-210-transfer.test.mjs test/banka-210-yargic.test.mjs test/banka-210-yetki-matrisi.test.mjs test/banka-220-cek-hesabi.test.mjs test/banka-220-hesap-kart.test.mjs test/banka-220-pos-bozma.test.mjs test/banka-220-pos-hesap.test.mjs test/banka-220-pos-iz3.test.mjs test/banka-220-pos-kdv.test.mjs test/banka-220-pos-kuyruk.test.mjs test/banka-220-pos-moduller.test.mjs test/banka-220-pos-valor.test.mjs test/banka-220-senet-121.test.mjs test/banka-220-tahsile-ver-dogrulama.test.mjs test/banka-220-tahsile-ver-tur2.test.mjs test/banka-220-tahsile-ver.test.mjs",
+  "commit": "16408418ac2dc873b40c5c9f0ee5733183f6e771",
+  "dal": "worktree-agent-ad3f98b586fc1f8c2",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T01:46:55.780Z",
+  "sure_sn": 269.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 484,
+    "gecen": 484,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-09/kta-x-komsu/2026-12-10/kta-x-komsu-Istanbul-12-2.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ad3f98b586fc1f8c2",
+  "ham_cikti_sha256": "ed8daf921e22498d7d46814080249e2cd4be8bd08795ae316498d0c764459d7c",
+  "ham_cikti_bayt": 210374
+}

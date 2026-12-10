@@ -111,6 +111,10 @@ export const EXCEPTIONS = new Map([
   // 2.5.2 D4a TUR 6 (İş 2; S-D4A4-1 = A) — BİLEREK DEĞİŞTİ: türetme (general-ledger.mjs stockOpeningValue) devir izli stok açılışının değerini hareketin tutarından okur. devir_run'ı YALNIZ
   // devir uygulayıcısı yazar (kaynak taraması devir-d4a4-kilit-istisna — DEVIR_COLUMNS); tutar (amount) kilit izinde zaten var; devir satırını değiştiren kullanıcı yolu 409.
   ["stock_moves.devir_run", "D4a TUR 6 — devir izli stok açılışı (değer = tutar): devir_run'ı yalnız devir uygulayıcısı yazar (kaynak taraması devir-d4a4-kilit-istisna)"],
+  // 2.5.2 KTA-X (S-D4A11-2 = A) — BİLEREK DEĞİŞTİ: türetme (routes/ledger.mjs rows) K'de bankaya geçmemiş POS kaydının yeni yılda kalan ≤K izini devir_role 'pos' ile ayırır (açılışa
+  // çevirmez, K+1'de B 108.POS brüt / A 519 maddesi yazar). Gerekçe D4a TUR 4 / 6'nınkiyle AYNI: devir_role'ü YALNIZ devir uygulayıcısı yazar (apply.mjs keepPosTrace ve cari açılışı;
+  // kaynak taraması devir-d4a4-kilit-istisna — DEVIR_COLUMNS devir_role'ü kapsar); kullanıcı yolu bu sütuna dokunmaz; devir satırını değiştiren kullanıcı yolları 409.
+  ["account_entries.devir_role", "KTA-X — devir POS izi / açık kalem rolü: yalnız devir uygulayıcısı yazar (kaynak taraması devir-d4a4-kilit-istisna)"],
   // 2.5.2 D4a TUR 5 (İş 2 — 2b) — BİLEREK DEĞİŞTİ: türetme (lib/doubtful-gl.mjs ve lib/bank/doubtful.mjs SQL ikizi) devirle gelen şüpheli kaydın devir alanlarını okur (devrin gününde
   // "Şüpheli Alacak Devir Açılışı" / "Karşılık Devir Açılışı"). Gerekçe D4a TUR 4'ünkiyle AYNI: üç sütunu YALNIZ devir uygulayıcısı yazar (apply.mjs markDoubtful; kaynak taraması
   // devir-d4a4-kilit-istisna — düzenli ifadesi bu turda devir_provision_minor'ı da kapsar); kullanıcı yolu bu sütunlara dokunmaz.

@@ -116,8 +116,9 @@ export function accountLedger(entries = [], plans = []) {
       // 2.4.6 madde 9 (DB1): cari kartından girilen geri ödemenin bağlandığı iade (account_entries.refund_of; iade faturası ya da faturasız stok iadesinin
       // hareketi) — fatura kapamasında iadenin alacağıyla kapanan yükümlülüktür (lib/invoice-settle.mjs). Yalnız elle Tahsilat / Ödeme satırında.
       ...(origin === "account" && meta.cash && entry.refundOf ? { refundOf: entry.refundOf } : {}),
-      debit: meta.side === "debit" ? amount : 0,
-      credit: meta.side === "credit" ? amount : 0,
+      // KTA-X (S-D4A11-2 = A; BM-D4A13-1 (1)): K'de bankaya geçmemiş POS kaydının yeni yılda kalan ≤K izi (devir_role 'pos' — lib/devir/apply.mjs keepPosTrace) carinin defterinde
+      // tutarsız İZ: tahsilat K bakiyesinde, devrin cari açılışında (Cari Listesi toplamıyla AYNI kural — routes/accounts.mjs list). Devirsiz dosyada rol boş → AYNEN.
+      ...(entry.devirRole === "pos" ? { posIz: amount, debit: 0, credit: 0 } : { debit: meta.side === "debit" ? amount : 0, credit: meta.side === "credit" ? amount : 0 }),
     });
   }
   let planTotal = 0;
@@ -142,6 +143,11 @@ export function accountLedger(entries = [], plans = []) {
     // 7a (BM-D4A9-4 (3)): devir kartında kalan Excel açılışı K'den SONRA yüklenmiştir (≤K yüklenenler yeni yılda budanır) ve tutarı K'de ödenmiş sayılıp devrin net satırına girmiştir
     // (devir/plan-reader.mjs cardsAt excelIzMinor) — yeni yılda yalnız Tahsilat okumaları için İZ: cari defterde tutarsız (izCredit), tek borç sırasında devrin ödenmişine eklenir.
     const excelIz = devirCard ? roundMoney((plan.entries || []).filter(excelOpening).reduce((sum, entry) => sum + (Number(entry.amount) || 0), 0)) : 0;
+    // KTA-X (S-D4A11-2 = A; BM-D4A13-1 (1)): devir kartında devrin açılışından ÖNCE tarihli, açılış olmayan satır yalnız K'de bankaya geçmemiş POS kaydının izi olabilir (≤K satırların kalanı
+    // yeni yılda budanır — lib/devir/apply.mjs keepPosTrace); tutarı K'de ödenmiş sayılıp devrin net satırına girdi, kartın açılışı o kadar az yazıldı → carinin defterinde tutarsız İZ,
+    // tek borç sırasında devrin ödenmişine eklenir (7a'daki Excel izi gibi). Devirsiz dosyada devir kartı yok → 0.
+    const posIz = entry => devirCard && !entry.opening && String(entry.date || "") < String(devirEntry.date || "");
+    const posIzPaid = devirCard ? roundMoney((plan.entries || []).filter(posIz).reduce((sum, entry) => sum + (entry.kind === "out" ? -1 : 1) * (Number(entry.amount) || 0), 0)) : 0;
     // coverTotal (v2.0.23): mevcut borcu taksitlendiren kartın kapsadığı tutar (fatura kapaması, lib/invoice-settle.mjs).
     // Birleşik listelerde kart taksitleriyle görünür: taksitlere bölünmemiş kısım ("Şimdilik yok", elle eksik taksit) kapsanmaz,
     // borcun o kısmı faturada görünmeye devam eder (2. gözden geçirme: taksitsiz kartta borç listelerden düşüyordu).
@@ -153,7 +159,7 @@ export function accountLedger(entries = [], plans = []) {
     // coverSale (Ç5-B kapanış düzeltmesi, ORTA-1): satışla açılan kartın satışı — stok hareketinin kimliği (kalıcı; routes/plans.mjs saleSources). Kart o satışı tutar
     // eşitliğine bakmadan tanır; boşsa (elle kart, izi olmayan eski kart) tanıma coverGross ile eskisi gibi (S133 = C).
     const coverGross = covers ? roundMoney(total + Math.max(0, Number(plan.returnCuts) || 0)) : 0;
-    lines.push({ id: `plan:${plan.id}`, origin: "plan", planId: plan.id, kind: "plan", covers, coverTotal, coverGross, coverSource: covers && plan.importId ? "transfer" : "", coverSale: covers ? plan.saleMoveId || "" : "", date: opened, at: plan.createdAt || "", label: covers ? "Taksit Planı (mevcut borç)" : devirCard ? "Taksit Planı (devir)" : "Taksit Planı", note: `${plan.name}${plan.itemCount ? ` · ${plan.itemCount} taksit` : ""}${covers ? ` · ${tlText(total)} borç taksitlendirildi` : ""}`, debit: covers || devirCard ? 0 : total, credit: 0, ...(devirCard ? { devirCard: true, devirTotal: total, devirPaid: roundMoney((Number(devirEntry.amount) || 0) + excelIz), devirDate: devirEntry.date, devirClosed: devirClosedAtK(plan, devirEntry) } : {}) });
+    lines.push({ id: `plan:${plan.id}`, origin: "plan", planId: plan.id, kind: "plan", covers, coverTotal, coverGross, coverSource: covers && plan.importId ? "transfer" : "", coverSale: covers ? plan.saleMoveId || "" : "", date: opened, at: plan.createdAt || "", label: covers ? "Taksit Planı (mevcut borç)" : devirCard ? "Taksit Planı (devir)" : "Taksit Planı", note: `${plan.name}${plan.itemCount ? ` · ${plan.itemCount} taksit` : ""}${covers ? ` · ${tlText(total)} borç taksitlendirildi` : ""}`, debit: covers || devirCard ? 0 : total, credit: 0, ...(devirCard ? { devirCard: true, devirTotal: total, devirPaid: roundMoney((Number(devirEntry.amount) || 0) + excelIz + posIzPaid), devirDate: devirEntry.date, devirClosed: devirClosedAtK(plan, devirEntry) } : {}) });
     for (const entry of plan.entries || []) {
       const amount = roundMoney(Number(entry.amount) || 0);
       const incoming = entry.kind === "in";
@@ -162,6 +168,7 @@ export function accountLedger(entries = [], plans = []) {
       // lib/ledger-opening.mjs oldRulePinnedPlans; kartı kuran yükleyici işaretler) "Excel'de ödenmiş" kısmı cari tarafta da yükleme gününde kalır (2.5.1'deki gibi; Ana Defter'le uyumlu).
       const excelPaid = excelOpening(entry) && opened < String(entry.date || "") && Number(plan.pinnedOld) !== 1;
       const iz = devirCard && excelOpening(entry);
+      const traced = posIz(entry);
       lines.push({
         id: `plan-entry:${entry.id}`,
         origin: "plan",
@@ -183,8 +190,9 @@ export function accountLedger(entries = [], plans = []) {
         label: incoming ? planInLabel(entry.opening, entry.itemSeq) : entry.chequeId ? "Karşılıksız Çek / Senet (taksit)" : "Taksit İadesi",
         note: entry.note || "",
         receiptNo: entry.receiptNo || null,
-        debit: incoming ? 0 : amount,
-        credit: incoming && !devirOpening && !iz ? amount : 0,
+        debit: incoming || traced ? 0 : amount,
+        credit: incoming && !devirOpening && !iz && !traced ? amount : 0,
+        ...(traced ? { posIz: amount } : {}),
         ...(devirOpening ? { devirOpening: true, devirAmount: amount } : {}),
         ...(iz ? { izCredit: amount } : {}),
       });

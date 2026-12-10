@@ -1,0 +1,314 @@
+TAP version 13
+# (node:10555) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10555) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10555) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10555) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10555) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden
+    # Subtest: ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda
+    ok 1 - ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda
+      ---
+      duration_ms: 1.640397
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+    ok 2 - borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+      ---
+      duration_ms: 75.458237
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+    not ok 3 - borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+      ---
+      duration_ms: 54.464835
+      type: 'test'
+      location: '/tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:171:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        147250 !== 150250
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 150250
+      actual: 147250
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:184:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: borc-alacak: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+    ok 4 - borc-alacak: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+      ---
+      duration_ms: 358.567216
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+    ok 5 - borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+      ---
+      duration_ms: 261.666681
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+    ok 6 - borc-alacak: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+      ---
+      duration_ms: 10.784979
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+    ok 7 - sadece-bakiye: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+      ---
+      duration_ms: 50.326037
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+    not ok 8 - sadece-bakiye: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+      ---
+      duration_ms: 53.816754
+      type: 'test'
+      location: '/tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:171:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        147250 !== 150250
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 150250
+      actual: 147250
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:184:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+    ok 9 - sadece-bakiye: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+      ---
+      duration_ms: 259.249349
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+    ok 10 - sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+      ---
+      duration_ms: 205.401222
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+    ok 11 - sadece-bakiye: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+      ---
+      duration_ms: 19.959607
+      type: 'test'
+      ...
+    1..11
+not ok 1 - KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden
+  ---
+  duration_ms: 19313.987791
+  type: 'suite'
+  location: '/tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:128:60'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:10555) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10555) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri v2.5.1'in GERÇEK kodundan (X.4 \#7)
+    # Subtest: ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda
+    ok 1 - ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda
+      ---
+      duration_ms: 0.645942
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+    ok 2 - borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+      ---
+      duration_ms: 68.925213
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+    not ok 3 - borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+      ---
+      duration_ms: 45.198794
+      type: 'test'
+      location: '/tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:171:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        147250 !== 150250
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 150250
+      actual: 147250
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:184:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: borc-alacak: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+    ok 4 - borc-alacak: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+      ---
+      duration_ms: 286.632224
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+    ok 5 - borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+      ---
+      duration_ms: 184.850315
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+    ok 6 - borc-alacak: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+      ---
+      duration_ms: 15.579808
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+    ok 7 - sadece-bakiye: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+      ---
+      duration_ms: 56.915956
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+    not ok 8 - sadece-bakiye: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+      ---
+      duration_ms: 48.308603
+      type: 'test'
+      location: '/tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:171:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        147250 !== 150250
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 150250
+      actual: 147250
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:184:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+    ok 9 - sadece-bakiye: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+      ---
+      duration_ms: 277.282308
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+    ok 10 - sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+      ---
+      duration_ms: 263.784611
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+    ok 11 - sadece-bakiye: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+      ---
+      duration_ms: 16.227683
+      type: 'test'
+      ...
+    1..11
+not ok 2 - KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri v2.5.1'in GERÇEK kodundan (X.4 \#7)
+  ---
+  duration_ms: 16235.827835
+  type: 'suite'
+  location: '/tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:128:60'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: KTA-X — bu sürümde yeni yıla taşınamayan alt durum devri durdurur (açık Türkçe cümle)
+    # Subtest: ön koşul (veri tabanı): kaydın bir taksiti K'den önce bankaya geçti, biri K'den sonra bekliyor
+    ok 1 - ön koşul (veri tabanı): kaydın bir taksiti K'den önce bankaya geçti, biri K'den sonra bekliyor
+      ---
+      duration_ms: 0.436364
+      type: 'test'
+      ...
+    # Subtest: ön izleme DURDURUR: 'pos-bekleyen-kismi' — ne oldu (POS, tarih, tutar, neden), neden, ne yapmalı, nereye; iç kod / İngilizce yok
+    ok 2 - ön izleme DURDURUR: 'pos-bekleyen-kismi' — ne oldu (POS, tarih, tutar, neden), neden, ne yapmalı, nereye; iç kod / İngilizce yok
+      ---
+      duration_ms: 1267.523845
+      type: 'test'
+      ...
+    1..2
+ok 3 - KTA-X — bu sürümde yeni yıla taşınamayan alt durum devri durdurur (açık Türkçe cümle)
+  ---
+  duration_ms: 3365.645504
+  type: 'suite'
+  ...
+# (node:10555) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10555) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-X — bekleyen POS'lu devir → Devri Geri Al → eski yıl AYNEN → yeniden devir aynı sayılar
+    # Subtest: takas 'done' → Geri Al (yeniden başlatma) → veri özeti devir öncesiyle aynı → yeniden takas 'done', Ocak 108 aynı (borç brüt 1.502,50; bakiye 1.375)
+    not ok 1 - takas 'done' → Geri Al (yeniden başlatma) → veri özeti devir öncesiyle aynı → yeniden takas 'done', Ocak 108 aynı (borç brüt 1.502,50; bakiye 1.375)
+      ---
+      duration_ms: 6569.821365
+      type: 'test'
+      location: '/tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:284:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Ocak 108: brüt borç; bakiye K defter bakiyesi
+        + actual - expected
+        
+          [
+        +   147250,
+        -   150250,
+            137500
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 150250
+        1: 137500
+      actual:
+        0: 147250
+        1: 137500
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:302:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 4 - KTA-X — bekleyen POS'lu devir → Devri Geri Al → eski yıl AYNEN → yeniden devir aynı sayılar
+  ---
+  duration_ms: 6598.290897
+  type: 'suite'
+  location: '/tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:278:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..4
+# tests 25
+# suites 4
+# pass 20
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 47004.596046

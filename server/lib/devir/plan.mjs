@@ -390,6 +390,9 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
   const bankBySub = new Map((facts.bankAccounts || []).map(item => [item.sub, item]));
   // D3 tur 2: 108.NN'nin sahibi POS tanımı (pos_terminals.gl_sub); `posTerminali` alanı D4a'nın POS açılışı (N-11) için.
   const posBySub = new Map((facts.posTerminals || []).map(item => [item.sub, item]));
+  // KTA-X (S-D4A11-2 = A): K'de bankaya geçmemiş POS kayıtları — POS başına iz brütü / ≤K komisyonu / neti ve bu sürümde taşınamayan alt durumlar (plan-reader.mjs posCarryOf). Ön denetim
+  // (preflight.mjs posKarsilanmayan), takas şartı (routes/devir.mjs) ve yazıcı (apply.mjs writeOpenings — 108.POS satırının karşılığı) buradan okur. Banka satırları (newYear.banka) AYNEN.
+  const posCarry = { posBazinda: facts.posDevir?.posBazinda || {}, desteklenmeyen: facts.posDevir?.desteklenmeyen || [], satislar: (facts.posDevir?.satislar || []).map(row => ({ satis: row.id, pos: row.posId, tur: row.kind, tarih: row.date, brutMinor: row.signedMinor, komisyonMinor: row.sigmaMinor })) };
   const bank = [];
   for (const row of closingBalances) {
     if (!["102", "108", "300", "309"].includes(row.hesap)) continue;
@@ -678,7 +681,7 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       donemSonucuMinor: closing.result,
       oncekiYillar: closing.priorResults,
     },
-    newYear: { kasa: cash, banka: bank, cariler: accounts, digerAltDefter: other, kartlar: cards, evraklar: cheques, stok: stock, supheli: doubtful, vergi: vat, acilisFisi: openingVoucher, baglar: links, mahsupAyirmalari: offsetPlan, sablonlar: repeats, budama: prune },
+    newYear: { kasa: cash, banka: bank, cariler: accounts, digerAltDefter: other, kartlar: cards, evraklar: cheques, stok: stock, supheli: doubtful, vergi: vat, acilisFisi: openingVoucher, baglar: links, mahsupAyirmalari: offsetPlan, sablonlar: repeats, budama: prune, pos: posCarry },
     degismezler: invariants,
     sorunlar: problems,
     sayilar: counts,

@@ -1,0 +1,9 @@
+anahtar sayısı (üst): 30 · fark: 8
+('/cariF/data/entries[0]/devirRole', 'anahtar', 'None', '')
+('/cariF/data/entries[1]/devirRole', 'anahtar', 'None', '')
+('/cariM/data/entries[0]/devirRole', 'anahtar', 'None', '')
+('/cariM/data/entries[1]/devirRole', 'anahtar', 'None', '')
+('/cariM/data/entries[2]/devirRole', 'anahtar', 'None', '')
+('/cariM/data/entries[3]/devirRole', 'anahtar', 'None', '')
+('/cariM/data/entries[4]/devirRole', 'anahtar', 'None', '')
+('/cariM/data/entries[5]/devirRole', 'anahtar', 'None', '')

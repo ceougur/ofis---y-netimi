@@ -3,12 +3,14 @@
 //   (d) K'den sonra ters kaydedilmiş ≤K fiş (BM-D4B1 (1)): tabanda olgu yalnız devir BAŞLATILIRKEN (routes/devir.mjs) okunuyordu — ön izleme DURDURUR boş, kuru koşu / takas 409.
 //   (b) / (e) bankaya geçmemiş POS tahsilatı (108.NN; açılışı bu sürümde yazılmıyor — BAŞ MİMAR KARARI GEREKİYOR, rapor): tabanda ön izleme DURDURUR boş, kuru koşu "Devir Denetimi
 //       Tutmadı" (108.01 farkı — nedenin gerçeği değil), takas başlatma 409 pos-bekleyen. Bu turda ön izleme aynı nedeni (pos-bekleyen) DURDURUR olarak söyler; kuru koşu ve takas onu verir.
+//   KTA-X (S-D4A11-2 = A — kullanıcı 04.12.2026 17:14 UTC): bankaya geçmemiş POS tahsilatı artık DEVRİ DURDURMAZ (yeni yılda K+1 brüt açılış + ≤K komisyonunun ters satırı) — (b) / (e) senaryosu
+//   bilerek güncellendi: ön izleme DURDURUR boş, plan POS'u newYear.pos'ta (brüt / komisyon / net), kuru koşu başlar (200) ve 'done' (kalıcı kabul: test/devir-kta-x-pos.test.mjs).
 // Veri programın API'sinden (ders 17); saat sahte (ders 13); yanıt kodu + gövde + veri tabanı (ders 3).
 // TABANDA BEKLENEN KIRMIZI: iki senaryoda da ön izlemenin DURDURUR listesi boş.
 import assert from "node:assert/strict";
 import { after, describe, it } from "node:test";
 import { boot, must } from "./banka-210-ortak.mjs";
-import { NOW, previewOf, startApply } from "./fixtures/devir-d4b1-ortak.mjs";
+import { NOW, previewOf, startApply, waitApply } from "./fixtures/devir-d4b1-ortak.mjs";
 import { dataDigest } from "./fixtures/devir-d4b2-ortak.mjs";
 import { iletiDenetimi } from "../server/lib/devir/iletiler.mjs";
 
@@ -57,8 +59,8 @@ describe("D4a TUR 7 — İş 1 (d): K'den sonra ters kaydedilmiş ≤K fiş ön 
   });
 });
 
-describe("D4a TUR 7 — İş 1 (b) / (e): bankaya geçmemiş POS tahsilatı ön izlemede DURDURUR (gerçek neden; 'Devir Denetimi Tutmadı' değil)", () => {
-  it("30.12'de POS satışı (valör 2 iş günü → 04.01.2027): ön izleme 'pos-bekleyen' (tutar 780,00 TL — planın 108.NN satırı); kuru koşu ve takas aynı nedenle 409", async () => {
+describe("D4a TUR 7 — İş 1 (b) / (e) → KTA-X: bankaya geçmemiş POS tahsilatı devri DURDURMAZ (S-D4A11-2 = A)", () => {
+  it("30.12'de POS satışı (valör 2 iş günü → 04.01.2027): ön izleme DURDURUR boş, planın 108.NN satırı 780,00 TL = newYear.pos neti (brüt 800, komisyon 20); kuru koşu 'done'", async () => {
     const side = track(await boot({ now: NOW }));
     const api = side.api;
     await api.post("/api/workspace/bank/setup/dismiss", {});
@@ -76,18 +78,13 @@ describe("D4a TUR 7 — İş 1 (b) / (e): bankaya geçmemiş POS tahsilatı ön 
     assert.equal(preview.state, "done");
     const bankRow = preview.result.plan.newYear.banka.find(row => row.posTerminali === pos.id);
     assert.deepEqual([bankRow?.alt, bankRow?.minor], [pos.sub, 78000], "planın 108.NN satırı (K bakiyesi; komisyon satış gününde)");
-    const items = preview.result.onDenetim.durdurur;
-    assert.deepEqual(items.map(row => row.kod), ["pos-bekleyen"]);
-    cleanFields(items[0], "pos-bekleyen");
-    assert.equal(items[0].neOldu, "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatı var: Mağaza POS 780,00 TL.");
-    assert.doesNotMatch(items[0].neden, /başlatılmadı/, "ön izlemede devir başlatılmadı denmez");
-    for (const url of ["/api/admin/devir/uygula-dene", "/api/admin/devir/uygula"]) {
-      const res = await api.post(url, { company: "sirket-001", cutoff: K, option: "borc-alacak", previewId: preview.id });
-      assert.equal(res.status, 409, url);
-      assert.equal(res.data.ileti?.nedenler?.[0]?.kod, "pos-bekleyen", JSON.stringify(res.data).slice(0, 400));
-    }
-    // Kuru koşu ucunun ortak yardımcısı da aynı kapıdan (409) geçer.
-    assert.equal((await startApply(api, { previewId: preview.id })).status, 409);
+    assert.deepEqual(preview.result.onDenetim.durdurur.map(row => row.kod), []);
+    assert.deepEqual(preview.result.plan.newYear.pos?.posBazinda?.[pos.id], { brutMinor: 80000, komisyonMinor: 2000, netMinor: 78000, adet: 1 });
+    assert.deepEqual(preview.result.plan.newYear.pos?.desteklenmeyen, []);
+    const started = await startApply(api, { previewId: preview.id });
+    assert.equal(started.status, 200, JSON.stringify(started.data).slice(0, 400));
+    const job = await waitApply(api, started.data.id);
+    assert.equal(job.state, "done", JSON.stringify(job.nedenler || []).slice(0, 600));
   });
 });
 

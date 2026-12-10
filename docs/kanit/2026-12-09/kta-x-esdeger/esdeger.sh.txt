@@ -1,0 +1,34 @@
+#!/bin/bash
+# KTA-X devirsiz eşdeğerlik: taban (eski kopya) ve yeni kod, iki TZ; çıktılar + fark kanıt klasörüne.
+R=/home/user/ofis---y-netimi/.claude/worktrees/agent-ad3f98b586fc1f8c2
+E=/tmp/claude-0/s/464153500745/scratchpad/kta-x/eski
+K=$R/docs/kanit/2026-12-09/kta-x-esdeger
+S=/tmp/claude-0/s/464153500745/scratchpad/kta-x
+mkdir -p "$K"
+cd "$S" || exit 1
+for tz in UTC Europe/Istanbul; do
+  t=${tz#Europe/}
+  for side in taban yeni; do
+    root=$R; [ "$side" = taban ] && root=$E
+    TZ=$tz TMPDIR=/tmp/claude-0/s/464153500745/scratchpad/kta-x/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 600 node esdeger.mjs "$root" "$K/esdeger-$side-$t.json" > "$K/esdeger-$side-$t.log" 2>&1
+    echo "$side $t cikis $?" >> "$K/durum.txt"
+  done
+  python3 -I -c "
+import json,sys
+a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2]))
+def walk(x,y,p,out):
+    if type(x)!=type(y): out.append((p,'tür',str(x)[:80],str(y)[:80])); return
+    if isinstance(x,dict):
+        for k in sorted(set(x)|set(y)):
+            if k not in x or k not in y: out.append((p+'/'+k,'anahtar',str(x.get(k))[:80],str(y.get(k))[:80]))
+            else: walk(x[k],y[k],p+'/'+k,out)
+    elif isinstance(x,list):
+        if len(x)!=len(y): out.append((p,'uzunluk',len(x),len(y)))
+        for i,(u,v) in enumerate(zip(x,y)): walk(u,v,p+'['+str(i)+']',out)
+    elif x!=y: out.append((p,'değer',str(x)[:80],str(y)[:80]))
+out=[]; walk(a,b,'',out)
+print('anahtar sayısı (üst):', len(a), '· fark:', len(out))
+for r in out[:200]: print(r)
+" "$K/esdeger-taban-$t.json" "$K/esdeger-yeni-$t.json" > "$K/fark-$t.txt" 2>&1
+  echo "fark $t: $(head -1 "$K/fark-$t.txt")" >> "$K/durum.txt"
+done
