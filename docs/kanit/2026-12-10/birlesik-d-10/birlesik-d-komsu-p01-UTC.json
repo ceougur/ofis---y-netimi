@@ -1,0 +1,32 @@
+{
+  "ad": "birlesik-d-komsu-p01-UTC",
+  "komut": "node --test --test-concurrency=3 test/devir-d3-banka.test.mjs test/devir-d3-damga-kaynak.test.mjs test/devir-d3-damga.test.mjs test/devir-d3-esdeger.test.mjs test/devir-d3-eski-kapali-kart.test.mjs test/devir-d3-evrak-sinif.test.mjs test/devir-d3-evrak.test.mjs test/devir-d3-ikinci.test.mjs test/devir-d3-ileti-tum.test.mjs test/devir-d3-ileti.test.mjs test/devir-d3-kart-tarihi.test.mjs test/devir-d3-kilit-bag.test.mjs test/devir-d3-kural.test.mjs test/devir-d3-mahsup-borc.test.mjs test/devir-d3-mahsup.test.mjs test/devir-d3-olgu.test.mjs test/devir-d3-plan.test.mjs test/devir-d3-sifir-pay.test.mjs",
+  "commit": "d00d3586d26d607c7eaad5f5b2d9cbc09727fd9a",
+  "dal": "worktree-agent-a0c9b8990fb4467ec",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T21:07:23.931Z",
+  "sure_sn": 36.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 122,
+    "gecen": 122,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/birlesik-d/kanit-10/2026-12-10/birlesik-d-komsu-p01-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec",
+  "ham_cikti_sha256": "6c4f3adf0063c95e8a0035e838ce27b5a21b8c6db390a6ac916bb2eaa110cb98",
+  "ham_cikti_bayt": 61848
+}

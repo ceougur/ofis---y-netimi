@@ -1,0 +1,83 @@
+TAP version 13
+# (node:25568) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Birleşik D (1) — mahsuptan sonra değişmiş KDV ayı devri durdurur (S-DKD2-2 = A; olgu plan-reader'da)
+    # Subtest: bayat (Aralık mahsubundan sonra 28.12 satış 100 + 20): iki seçenekte DURDURUR, ileti dört alanlı; Geri Al + yeniden mahsup → durdurma kalkar, devir TAMAM
+    not ok 1 - bayat (Aralık mahsubundan sonra 28.12 satış 100 + 20): iki seçenekte DURDURUR, ileti dört alanlı; Geri Al + yeniden mahsup → durdurma kalkar, devir TAMAM
+      ---
+      duration_ms: 1344.715042
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-kdv-olgu-252.test.mjs:67:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /^Aralık 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: Hesaplanan KDV 100,00 TL iken 120,00 TL oldu \(20,00 TL arttı\)/. Input:
+        
+        "Kasım 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: Hesaplanan KDV 100,00 TL iken 120,00 TL oldu (20,00 TL arttı)."
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: "Kasım 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: Hesaplanan KDV 100,00 TL iken 120,00 TL oldu (20,00 TL arttı)."
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/birlesik-d-kdv-olgu-252.test.mjs:74:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: alisiade (mahsuptan sonra Aralık alışının iadesi; KDV'si 391'e): DURDURUR — Hesaplanan 100 → 160
+    ok 2 - alisiade (mahsuptan sonra Aralık alışının iadesi; KDV'si 391'e): DURDURUR — Hesaplanan 100 → 160
+      ---
+      duration_ms: 1097.43207
+      type: 'test'
+      ...
+    # Subtest: onceki (2025-12 mahsuptan sonra değişti): durdurmaz, UYARIR; devir TAMAM
+    not ok 3 - onceki (2025-12 mahsuptan sonra değişti): durdurmaz, UYARIR; devir TAMAM
+      ---
+      duration_ms: 1029.947672
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-kdv-olgu-252.test.mjs:104:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /^Aralık 2025 KDV mahsubundan sonra/. Input:
+        
+        "Kasım 2025 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: Hesaplanan KDV 20,00 TL iken 30,00 TL oldu (10,00 TL arttı)."
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: "Kasım 2025 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: Hesaplanan KDV 20,00 TL iken 30,00 TL oldu (10,00 TL arttı)."
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/birlesik-d-kdv-olgu-252.test.mjs:110:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: temiz (geç kayıt yok): ne durdurma ne uyarı; devir TAMAM
+    ok 4 - temiz (geç kayıt yok): ne durdurma ne uyarı; devir TAMAM
+      ---
+      duration_ms: 5104.880865
+      type: 'test'
+      ...
+    1..4
+not ok 1 - Birleşik D (1) — mahsuptan sonra değişmiş KDV ayı devri durdurur (S-DKD2-2 = A; olgu plan-reader'da)
+  ---
+  duration_ms: 8578.324769
+  type: 'suite'
+  location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-kdv-olgu-252.test.mjs:66:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 2
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9490.655664

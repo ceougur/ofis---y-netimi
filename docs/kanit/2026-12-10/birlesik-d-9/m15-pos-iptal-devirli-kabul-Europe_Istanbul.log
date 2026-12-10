@@ -1,0 +1,170 @@
+TAP version 13
+# (node:28767) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28767) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28767) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28767) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28767) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-POS2 §19 (a) — devirli dosyada kısmen taşınmış POS satışının iptali reddedilir, sayılar değişmez (devirsiz eşle aynı; banka POS'u + ödeme kuruluşu)
+    # Subtest: ön koşul: K'de iki satış kısmi (ikişer taksit bankada, 400 / 500 bekliyor); devirli dosyaya yalnız bekleyen kısım taşındı
+    ok 1 - ön koşul: K'de iki satış kısmi (ikişer taksit bankada, 400 / 500 bekliyor); devirli dosyaya yalnız bekleyen kısım taşındı
+      ---
+      duration_ms: 90.520972
+      type: 'test'
+      ...
+# BIRLESIK-D-IPTAL devirsiz {"tz":"Europe/Istanbul","tries":{"Kuruluş POS":[409,"pos-settled",409,"period-locked"],"Ziraat POS":[409,"pos-settled",409,"period-locked"]}}
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12): iki yol da 409 (bankaya geçti / kilitli dönem); sayılar değişmez
+    ok 2 - devirsiz eş (Dönem Kilidi 31.12): iki yol da 409 (bankaya geçti / kilitli dönem); sayılar değişmez
+      ---
+      duration_ms: 60.255961
+      type: 'test'
+      ...
+# BIRLESIK-D-IPTAL devirli {"tz":"Europe/Istanbul","option":"borc-alacak","tries":{"Kuruluş POS":[409,"devir-closed",409,"devir-row"],"Ziraat POS":[409,"devir-closed",409,"devir-row"]},"once":{"satis":[["Kuruluş POS","active",50000],["Ziraat POS","active",40000]],"hesap":{"102":173000,"108":88600},"bakiye":630000,"mutabakat":[]}}
+    # Subtest: borc-alacak: iki yol da 409 (provizyon süresi geçti / devir açılış satırı); bekleyen 400 / 500, cari bakiyesi, Ocak 102 / 108 / 653, Mutabakat değişmez
+    not ok 3 - borc-alacak: iki yol da 409 (provizyon süresi geçti / devir açılış satırı); bekleyen 400 / 500, cari bakiyesi, Ocak 102 / 108 / 653, Mutabakat değişmez
+      ---
+      duration_ms: 54.456972
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-pos-iptal-252.test.mjs:133:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            'Kuruluş POS': [
+              409,
+        +     'devir-closed',
+        -     'pos-provision-expired',
+              409,
+              'devir-row'
+            ],
+            'Ziraat POS': [
+              409,
+        +     'devir-closed',
+        -     'pos-provision-expired',
+              409,
+              'devir-row'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        Kuruluş POS:
+          0: 409
+          1: 'pos-provision-expired'
+          2: 409
+          3: 'devir-row'
+        Ziraat POS:
+          0: 409
+          1: 'pos-provision-expired'
+          2: 409
+          3: 'devir-row'
+      actual:
+        Kuruluş POS:
+          0: 409
+          1: 'devir-closed'
+          2: 409
+          3: 'devir-row'
+        Ziraat POS:
+          0: 409
+          1: 'devir-closed'
+          2: 409
+          3: 'devir-row'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/birlesik-d-pos-iptal-252.test.mjs:137:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# BIRLESIK-D-IPTAL devirli {"tz":"Europe/Istanbul","option":"sadece-bakiye","tries":{"Kuruluş POS":[409,"devir-closed",409,"devir-row"],"Ziraat POS":[409,"devir-closed",409,"devir-row"]},"once":{"satis":[["Kuruluş POS","active",50000],["Ziraat POS","active",40000]],"hesap":{"102":173000,"108":88600},"bakiye":630000,"mutabakat":[]}}
+    # Subtest: sadece-bakiye: iki yol da 409 (provizyon süresi geçti / devir açılış satırı); bekleyen 400 / 500, cari bakiyesi, Ocak 102 / 108 / 653, Mutabakat değişmez
+    not ok 4 - sadece-bakiye: iki yol da 409 (provizyon süresi geçti / devir açılış satırı); bekleyen 400 / 500, cari bakiyesi, Ocak 102 / 108 / 653, Mutabakat değişmez
+      ---
+      duration_ms: 35.759872
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-pos-iptal-252.test.mjs:133:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            'Kuruluş POS': [
+              409,
+        +     'devir-closed',
+        -     'pos-provision-expired',
+              409,
+              'devir-row'
+            ],
+            'Ziraat POS': [
+              409,
+        +     'devir-closed',
+        -     'pos-provision-expired',
+              409,
+              'devir-row'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        Kuruluş POS:
+          0: 409
+          1: 'pos-provision-expired'
+          2: 409
+          3: 'devir-row'
+        Ziraat POS:
+          0: 409
+          1: 'pos-provision-expired'
+          2: 409
+          3: 'devir-row'
+      actual:
+        Kuruluş POS:
+          0: 409
+          1: 'devir-closed'
+          2: 409
+          3: 'devir-row'
+        Ziraat POS:
+          0: 409
+          1: 'devir-closed'
+          2: 409
+          3: 'devir-row'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/birlesik-d-pos-iptal-252.test.mjs:137:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: karşı örnek (ret kilidin / devrin sonucudur): kilitsiz dosyada cari hareketini silmek Ziraat satışını iptal eder (yeniden planlama — 200)
+    ok 5 - karşı örnek (ret kilidin / devrin sonucudur): kilitsiz dosyada cari hareketini silmek Ziraat satışını iptal eder (yeniden planlama — 200)
+      ---
+      duration_ms: 54.193772
+      type: 'test'
+      ...
+    1..5
+not ok 1 - KTA-POS2 §19 (a) — devirli dosyada kısmen taşınmış POS satışının iptali reddedilir, sayılar değişmez (devirsiz eşle aynı; banka POS'u + ödeme kuruluşu)
+  ---
+  duration_ms: 8668.404567
+  type: 'suite'
+  location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-pos-iptal-252.test.mjs:95:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 5
+# suites 1
+# pass 3
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9711.336395

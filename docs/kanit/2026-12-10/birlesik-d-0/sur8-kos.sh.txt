@@ -1,0 +1,13 @@
+#!/bin/bash
+# Birleşik D — muhasebe sürücüsüyle (sur8, seyrek kopya) tek senaryo, iki TZ. Kullanım: sur8-kos.sh <senaryo> <program kökü> <çıktı kökü>
+S=$1; P=$2; O=$3
+D=/root/destek-ortam/birlesik-d/sur8
+mkdir -p "$O" /root/destek-ortam/birlesik-d/tmp
+for tz in UTC Europe/Istanbul; do
+  t=${tz//\//_}
+  rm -rf "$O/$t" "$O/veri-$t"
+  TMPDIR=/root/destek-ortam/birlesik-d/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 timeout -k 5 900 bash /root/destek-ortam/yuk-kilit.sh node --disable-warning=ExperimentalWarning "$D/test/bagimsiz/muhasebe-surucu/kos.mjs" --senaryo "$S" --tz "$tz" --program "$P" --cikti "$O/$t" --veri "$O/veri-$t" > "$O/$t.log" 2>&1
+  echo "$tz rc $?"
+  grep -E "^# (tests|pass|fail)|RED #|DEVIR_KDV|kdv-mahsup" "$O/$t.log" | head -12
+  rm -rf "$O/veri-$t"
+done

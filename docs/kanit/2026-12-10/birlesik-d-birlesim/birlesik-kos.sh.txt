@@ -1,0 +1,12 @@
+#!/bin/bash
+# Birleşik D — kuru birleşim (D + K) ağacında etkileşen testler, iki TZ. Ağaç /root/destek-ortam/birlesik-d/birlesik (yerel birleşim commit'i, gönderilmez).
+B=/root/destek-ortam/birlesik-d
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec
+KD=$B/kanit-birlesim
+mkdir -p $KD $B/tmp
+L="test/birlesik-d-eiv-pos-bag-252.test.mjs test/birlesik-d-kdv-olgu-252.test.mjs test/birlesik-d-ktaiade-252.test.mjs test/birlesik-d-ktb-supheli-252.test.mjs test/birlesik-d-pos-iptal-252.test.mjs test/devir-ktaiade-c-iade-kalemi.test.mjs test/devir-ktb-tur11-kabul.test.mjs test/kta2-d81-iade-bag-252.test.mjs test/kta2-kdv-mahsup-sonrasi-252.test.mjs test/kta2-kc37-pos-iade-252.test.mjs test/devir-ktapos2.test.mjs test/devir-kta-x-pos.test.mjs test/devir-ktaiade-b-alis.test.mjs test/devir-ktaiade-b-iade.test.mjs test/mutabakat-cekirdek.test.mjs test/mutabakat-yil-donumu.test.mjs test/banka-210-post-statik.test.mjs test/devir-d4a14-iade-kart.test.mjs test/banka-210-gg2-devir.test.mjs"
+for tz in $1; do
+  s=$(echo $tz | tr / _)
+  ( cd $B/birlesik && TZ=$tz TMPDIR=$B/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$KD YUK_KILIT_BEKLE=7000 bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 1790 node $W/tools/kanit.mjs kos birlesik-d-birlesim-$s -- node --test --test-concurrency=3 $L > /dev/null 2>&1 )
+  echo "$tz rc=$? · $(grep -hE '^# (tests|pass|fail|cancelled|skipped)' $(find $KD -name "birlesik-d-birlesim-$s.log") | tr '\n' ' ')"
+done

@@ -1,0 +1,30 @@
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec · TZ Europe/Istanbul · yük 1.48 1.26 1.68
+açılış (göç dahil) 16951 ms · sürüm 67
+taslak silme: 954 taslak, 0 başarısız (hazırlık)
+devirsiz-acikFaturalar: 200 · ms 8962 / 813 / 808 (medyan 813) · döngü en çok 812 · özet 5674d7eaa0681054 · satır 200
+devirsiz-alacakYaslandirma: 200 · ms 1725 / 1737 / 1546 (medyan 1725) · döngü en çok 1539 · özet 224930ff15e334b7 · satır 200
+devirsiz-nakitAkisi: 200 · ms 3753 / 3451 / 3680 (medyan 3680) · döngü en çok 3664 · özet a56e19d20cede2b5 · satır 189
+devirsiz-genelBakis: 200 · ms 1947 / 153 / 144 (medyan 153) · döngü en çok 1946 · özet 5160af773a183888 · satır null
+devirsiz-cariListesi: 200 · ms 608 / 800 / 733 (medyan 733) · döngü en çok 797 · özet 426c16298831b6e8 · satır null
+devirsiz-mutabakat: 200 · ms 6568 / 5978 / 6500 (medyan 6500) · döngü en çok 6568 · özet 11743c492233e611 · satır null
+mahsup: 51 ay yazıldı
+onIzleme2 done 15763 ms · DURDURUR []
+kuru koşu done 51466 ms · kırmızı değişmez YOK
+onIzleme3 done 15526 ms · DURDURUR []
+devirRaporuPdf: 200 · ms 2001 · döngü en çok 1960
+devirRaporuXlsx: 200 · ms 255 · döngü en çok 249
+Devir Raporu 'Bekleyen POS' satırı: 0
+takas done 53161 ms · ""
+yeni yıl Mutabakat 2899 ms: 92 / 92
+devirli-acikFaturalar: 200 · ms 101 / 62 / 71 (medyan 71) · döngü en çok 95 · özet 879aee346d88472b · satır 200
+devirli-alacakYaslandirma: 200 · ms 1143 / 1015 / 1225 (medyan 1143) · döngü en çok 0 · özet 224930ff15e334b7 · satır 200
+devirli-nakitAkisi: 200 · ms 1906 / 2459 / 2511 (medyan 2459) · döngü en çok 2313 · özet 2bb4d691c1fe4a6d · satır 189
+devirli-genelBakis: 200 · ms 606 / 42 / 43 (medyan 43) · döngü en çok 606 · özet 0b4d3d1c45a57c6e · satır null
+devirli-cariListesi: 200 · ms 448 / 424 / 442 (medyan 442) · döngü en çok 437 · özet 8b93426e29a85749 · satır null
+devirli-mutabakat: 200 · ms 2313 / 2434 / 2207 (medyan 2313) · döngü en çok 2420 · özet 36b705109d9558d7 · satır null
+devirli-kaliciDevirRaporu: 200 · ms 52 / 66 / 65 (medyan 65) · döngü en çok 43 · özet a0065ba0c1f9a38d · satır null
+yeni yılda POS izi: {"payments":0,"stock_moves":0,"account_entries":0}
+Devri Yenile done 84716 ms · ""
+Devri Yenile sonrası açılış 5480 ms · iz {"payments":0,"stock_moves":0} · Mutabakat {"ms":2817,"kirmizi":[]}
+yeni yılda POS izi satırı: [object Object]
+yük (sonda) 1.20 1.20 1.43

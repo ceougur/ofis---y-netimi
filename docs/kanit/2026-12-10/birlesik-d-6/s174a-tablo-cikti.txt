@@ -1,0 +1,40 @@
+s174a-eski-Europe_Istanbul-borc-alacak.json devir done
+    {"gun": "2027-01-10", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-01-20", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-03-15", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-04-15", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 45000, "gecikmisTaksit": 30000, "kartKalan": 30000}
+s174a-eski-Europe_Istanbul-sadece-bakiye.json devir done
+    {"gun": "2027-01-10", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-01-20", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-03-15", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-04-15", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 45000, "gecikmisTaksit": 30000, "kartKalan": 30000}
+s174a-eski-UTC-borc-alacak.json devir done
+    {"gun": "2027-01-10", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-01-20", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-03-15", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-04-15", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 45000, "gecikmisTaksit": 30000, "kartKalan": 30000}
+s174a-eski-UTC-sadece-bakiye.json devir done
+    {"gun": "2027-01-10", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-01-20", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-03-15", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-04-15", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 45000, "gecikmisTaksit": 30000, "kartKalan": 30000}
+s174a-yeni-Europe_Istanbul-borc-alacak.json devir done
+    {"gun": "2027-01-10", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-01-20", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-03-15", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-04-15", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 45000, "gecikmisTaksit": 30000, "kartKalan": 30000}
+s174a-yeni-Europe_Istanbul-sadece-bakiye.json devir done
+    {"gun": "2027-01-10", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-01-20", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-03-15", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-04-15", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 45000, "gecikmisTaksit": 30000, "kartKalan": 30000}
+s174a-yeni-UTC-borc-alacak.json devir done
+    {"gun": "2027-01-10", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-01-20", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-03-15", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-04-15", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 45000, "gecikmisTaksit": 30000, "kartKalan": 30000}
+s174a-yeni-UTC-sadece-bakiye.json devir done
+    {"gun": "2027-01-10", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-01-20", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-03-15", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 15000, "gecikmisTaksit": 0, "kartKalan": 30000}
+    {"gun": "2027-04-15", "farkli": ["ekstre", "defter120"], "120kapanisAyni": true, "ekstreGenelToplamAyni": true, "bakiye": 4500000, "gecikmisBorc": 45000, "gecikmisTaksit": 30000, "kartKalan": 30000}

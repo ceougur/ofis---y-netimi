@@ -396,6 +396,46 @@ function keepPosTrace(store, K, runId) {
   return n;
 }
 /**
+ * 2.5.2 birleşik tur D (2) — (e)-iv (BM-EIV-YU): keepPosTrace'in yeni yılda bıraktığı ≤K iz satırları (cari satırı, işlem başlığı) ≤K belgeye bağlı olabilir — POS'la tahsil edilip
+ * Kapatılacak Fatura ile faturaya bağlanan tahsilat (account_entries.invoice_id, fin_events.invoice_id) ya da iade geri ödemesinin bağı (account_entries.refund_of). ≤K belge yeni yıl
+ * kopyasında budanır; bağ yönlendirmesi (plan-reader linksAfter → 9 / 9b) yalnız K'den SONRAKİ satırları kapsar → iz satırının bağı yetim kalıyor, yeni yılın Mutabakat'ı ('Fatura kapama
+ * bağı ve mahsup fişleri') kırmızı, devir 'Devir Denetimi Tutmadı' ile duruyordu. İz satırı K'nin resminin parçasıdır (cari okuyucuları 0 sayar — tahsilat K bakiyesinde, devrin cari
+ * açılışında): bağın yeni yılda işlevi yok — 9b'nin 'kapanmış ≤K belgeye yönelen bağ' biçimiyle '' + arşiv başvurusu (B1: bağ sessizce kopmaz; arşivdeki satır AYNEN). Sonuç bağsız eşle
+ * (düzen ivB) aynı: devirli = devirsiz. Dönüş (okuma, budamadan ÖNCE): [{ table, rowId, field, invoiceId, no, date }].
+ */
+function posTraceBondsOf(store, K) {
+  if (!has(store, "pos_sales") || !has(store, "pos_items") || !has(store, "invoices")) return [];
+  const events = `SELECT s.event_id FROM pos_sales s WHERE s.date <= ?1 AND EXISTS (SELECT 1 FROM pos_items i WHERE i.sale_id = s.id AND (i.status = 'pending' OR i.settled_on > ?1))`;
+  const out = [];
+  for (const [table, key, fields] of [["account_entries", "event_id", ["invoice_id", "refund_of"]], ["fin_events", "id", ["invoice_id"]]]) {
+    if (!has(store, table) || !hasColumn(store, table, key)) continue;
+    for (const field of fields) {
+      if (!hasColumn(store, table, field)) continue;
+      const rows = store.all(
+        `SELECT t.id, d.id AS inv, COALESCE(d.number, '') AS no, d.issue_date AS day FROM ${table} t JOIN invoices d ON d.id = t.${field} AND d.issue_date <= ?1
+          WHERE t.date <= ?1 AND t.${key} <> '' AND t.${key} IN (${events}) ORDER BY t.id`,
+        K,
+      );
+      for (const row of rows) out.push({ table, rowId: row.id, field, invoiceId: row.inv, no: row.no, date: row.day || "" });
+    }
+  }
+  return out;
+}
+/** posTraceBondsOf'un okuduğu bağlar (yalnız bu devrin iz satırlarında) '' + arşiv başvurusu (archive_refs — apply 9b ile aynı sütunlar). Dönüş: boşaltılan bağ sayısı. */
+function posTraceBondsCut(store, bonds, { runId, at, K }) {
+  if (!bonds.length) return 0;
+  const insertRef = has(store, "archive_refs")
+    ? store.db.prepare("INSERT OR REPLACE INTO archive_refs (id, devir_run, src_table, src_id, field, year, doc_no, doc_date, archive_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    : null;
+  let n = 0;
+  for (const bond of bonds) {
+    if (!changes(store.run(`UPDATE ${bond.table} SET ${bond.field} = '' WHERE id = ? AND ${bond.field} = ? AND devir_run = ?`, bond.rowId, bond.invoiceId, runId))) continue;
+    insertRef?.run(`${runId}:${bond.table}:${bond.rowId}:${bond.field}`, runId, bond.table, bond.rowId, bond.field, K.slice(0, 4), bond.no, bond.date, bond.invoiceId, at || new Date().toISOString());
+    n += 1;
+  }
+  return n;
+}
+/**
  * KTA-POS (S-KTAX-1 = A; BM netleştirmesi (3)) — kısmi aktarım: K'de bankaya geçmemiş POS kaydının K ve öncesinde bankaya geçmiş taksitleri eski yılda kalır (arşivde AYNEN; gün fişleri ≤K
  * budandı). Yeni yıl kopyasında bu taksitler silinir; kaydın başlığı (brüt, komisyon, vergi, net), iz satırının tutarı ve işlem başlığının kopyası kalan (bekleyen) taksitlerin toplamına
  * çekilir — taksit başına brüt / komisyon / valör devirsizle AYNI kalır, K+1 açılışı (routes/ledger.mjs) iz tutarından (bekleyen brüt) ve kalan taksitlerin ≤K komisyonundan.
@@ -460,6 +500,8 @@ export function pruneNewYear(store, K, plan, { runId = "", at = "" } = {}) {
   // 2.5.2 D4a TUR 6 — KDV Özeti detayı (göç 63; BAŞ MİMAR KARARI BM-D4A3-1 (3)): K'den önce tarihli ama KDV günü (alışta KDV İndirim Dönemi'nin ilk günü — report-center KDV Özeti
   // vatDay ile AYNI kural) K'den SONRA olan faturanın KDV satırları, fatura budanmadan ÖNCE yeni yıl dosyasında saklanır (fatura × oran; başlık KDV'si / tevkifatı en düşük oranlı satırda).
   out.vat_invoice_openings = keepVatDetail(store, K, { runId, at });
+  // 2.5.2 birleşik tur D (2) — (e)-iv: iz kalacak satırların ≤K belge bağı fatura budanmadan ÖNCE okunur (künye arşiv başvurusuna — aşağıda posTraceBondsCut).
+  const posBonds = runId ? posTraceBondsOf(store, K) : [];
   del("invoice_lines", "DELETE FROM invoice_lines WHERE invoice_id IN (SELECT id FROM invoices WHERE issue_date <= ?)", K);
   del("invoices", "DELETE FROM invoices WHERE issue_date <= ?", K);
   // KTA-X (S-D4A11-2 = A; BM-D4A13-1 (1)): K'de bankaya geçmemiş POS kaydının ≤K modül satırı (cari tahsilatı / fatura peşini, taksit kartı tahsilatı) ve işlem başlığı yeni yılda İZ olarak
@@ -468,6 +510,8 @@ export function pruneNewYear(store, K, plan, { runId = "", at = "" } = {}) {
   // alt durumlar (kayıt tahsilatı, stok satışı, kısmi aktarım …) ön denetimde DURDURUR (preflight.mjs posKarsilanmayan) — buraya ulaşmaz. Devirsiz dosyada / bekleyen POS yoksa küme boş.
   const posKept = runId ? keepPosTrace(store, K, runId) : 0;
   if (posKept) out.posIz = posKept;
+  const posBondCut = posKept ? posTraceBondsCut(store, posBonds, { runId, at, K }) : 0;
+  if (posBondCut) out.posIzBag = posBondCut;
   const posPart = posKept ? carryPartialPos(store, K, runId) : 0;
   if (posPart) out.posKismi = posPart;
   // KTA-POS2: kayıt tahsilatı ve stok satışı izi de budamadan ayrılır (göç 67).
@@ -712,7 +756,9 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
     if (row.kalanMinor > 0 && row.cari) {
       if (!accountExists.get(row.cari)) throw Object.assign(new Error(`devir: şüpheli kaydın carisi bulunamadı (${row.cari})`), { devirNeden: "yazim-reddedildi" });
       const note = `Devir: Şüpheli Alacak (Kayıt ${String(row.kayitTarihi || "").split("-").reverse().join(".")})`;
-      insertEntry.run(row.kimlik, row.cari, "debt", row.kalanMinor / 100, row.tarih || next, note, "", "", 1, by, dayStart, runId, "");
+      // 2.5.2 birleşik tur D (4) — BM-KTB-R (a): vade = planın asıl günü (borcun devirsiz yaşlandırmadaki günü) — Alacak Yaşlandırma devir satırını vadesiyle okur (devirli = devirsiz);
+      // şüpheli pay gecikmişe girmez (borç sırası şüpheliyi düşer), bakiye / defter değişmez. Eski plan (vade yok) eskisi gibi boş.
+      insertEntry.run(row.kimlik, row.cari, "debt", row.kalanMinor / 100, row.tarih || next, note, row.vade || "", "", 1, by, dayStart, runId, "");
       written.cari += 1;
     }
     written.supheli += 1;

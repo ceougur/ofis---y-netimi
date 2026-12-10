@@ -1,0 +1,15 @@
+cari eski Europe/Istanbul başladı 19:43:23 · yük 4.91 5.69 6.55
+cari yeni Europe/Istanbul başladı 19:43:23 · yük 4.91 5.69 6.55
+cari eski Europe/Istanbul bitti 21:07:08 · BİLİNEN SINIRLAR (7): b3y-taahhut-alacak-bakiye k1:k4:akis; b3y-taahhut-alacak-bakiye k1:k4:kisiler; b3y-taahhut-alacak-bakiye k1:k4:vade; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:borc; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:grup; b3y-taahhut-alacak-bakiye k1:rapor:2026/1013:borc; b3y-ta
+cari yeni Europe/Istanbul bitti 21:07:15 · BİLİNEN SINIRLAR (7): b3y-taahhut-alacak-bakiye k1:k4:akis; b3y-taahhut-alacak-bakiye k1:k4:kisiler; b3y-taahhut-alacak-bakiye k1:k4:vade; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:borc; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:grup; b3y-taahhut-alacak-bakiye k1:rapor:2026/1013:borc; b3y-ta
+defter eski UTC başladı 21:07:15 · yük 4.29 4.98 5.02
+defter yeni UTC başladı 21:07:15 · yük 4.29 4.98 5.02
+defter eski UTC bitti 21:07:21 ·  ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /root/destek-ortam/birlesik-d/tmp/kahin-defter-paIGTW çıkış 0 
+defter yeni UTC bitti 21:07:22 ·  ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /root/destek-ortam/birlesik-d/tmp/kahin-defter-prjiM3 çıkış 0 
+defter eski Europe/Istanbul başladı 21:07:22 · yük 4.51 5.01 5.03
+defter yeni Europe/Istanbul başladı 21:07:22 · yük 4.51 5.01 5.03
+defter yeni Europe/Istanbul bitti 21:07:30 ·  ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /root/destek-ortam/birlesik-d/tmp/kahin-defter-6XzZYC çıkış 0 
+defter eski Europe/Istanbul bitti 21:07:30 ·  ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /root/destek-ortam/birlesik-d/tmp/kahin-defter-ID2Rir çıkış 0 
+zincir bitti 21:07:30
+
+[exited with code 0]

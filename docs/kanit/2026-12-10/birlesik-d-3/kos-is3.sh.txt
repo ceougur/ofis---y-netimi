@@ -1,0 +1,21 @@
+#!/bin/bash
+# Birleşik D İş 3 (KTA-IADE (a)(c)) kanıt koşuları: yeni test yeni kodda ve tabanda (eski kopya), iade komşuları yeni kodda; iki TZ.
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec
+E=/root/destek-ortam/birlesik-d/eski
+KD=/root/destek-ortam/birlesik-d/kanit-3
+mkdir -p "$KD" /root/destek-ortam/birlesik-d/tmp
+cp "$W/test/birlesik-d-ktaiade-252.test.mjs" "$E/test/birlesik-d-ktaiade-252.test.mjs" || exit 1
+KOMSU="test/devir-d3-bag.test.mjs test/devir-d3-kilit-bag.test.mjs test/devir-d4a14-iade-kart.test.mjs test/devir-d4a2-defter.test.mjs test/devir-d4a3-takas.test.mjs test/devir-ktaiade-b-iade.test.mjs test/devir-ktaiade-b-v251.test.mjs test/devir-ktaiade-b-yenile.test.mjs test/devir-ktaiade-c-iade-kalemi.test.mjs test/devir-ktb-sirayla-mahsup.test.mjs test/kta2-d81-iade-bag-252.test.mjs test/devir-d4c3-b5.test.mjs test/devir-kta-is9-mahsup.test.mjs test/devir-ktaiade-a-acik.test.mjs test/devir-ktaiade-b-alis.test.mjs test/kta2-kc37-pos-iade-252.test.mjs test/birlesik-d-ktaiade-252.test.mjs"
+kos() { # <ad> <kök> <komut...>
+  local ad=$1 r=$2; shift 2
+  for tz in UTC Europe/Istanbul; do
+    local s=$(echo $tz | tr / _)
+    ( cd "$r" && TZ=$tz TMPDIR=/root/destek-ortam/birlesik-d/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$KD timeout -k 5 1700 bash /root/destek-ortam/yuk-kilit.sh node "$W/tools/kanit.mjs" kos "$ad-$s" -- "$@" > /dev/null 2>&1 )
+    echo "$ad-$s rc=$?"
+  done
+}
+kos birlesik-d-ktaiade-yeni "$W" node --test test/birlesik-d-ktaiade-252.test.mjs
+kos birlesik-d-ktaiade-eski "$E" node --test test/birlesik-d-ktaiade-252.test.mjs
+kos birlesik-d-iade-komsu "$W" node --test --test-concurrency=2 $KOMSU
+for f in $(find "$KD" -mindepth 2 -type f); do mv "$f" "$KD/"; done
+for f in "$KD"/*.log; do echo "$(basename $f): $(grep -hE '^# (tests|pass|fail|cancelled)' $f | tr '\n' ' ')"; done

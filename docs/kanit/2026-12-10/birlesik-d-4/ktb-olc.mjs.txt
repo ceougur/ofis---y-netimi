@@ -1,0 +1,61 @@
+// Birleşik D (4) KTB (a) ölçümü — v2.5.1 fikstürü (test/fixtures/d4a6-v251): devirsiz (fikstür) ve devirli (iki seçenek) 'Şüpheli Müşteri' + bütün cariler:
+// Alacak Yaşlandırma satırları, cari kartı (bakiye / gecikmiş), borç sırası kalemleri (vade, kalan, şüpheli), Nakit Akış cari satırları, şüpheli devir satırı. Çıktı JSON (tek satır).
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { gunzipSync } from "node:zlib";
+const ROOT = process.env.ROOT;
+const imp = p => import(pathToFileURL(path.join(ROOT, p)).href);
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const { devirliKur } = await imp("test/fixtures/devir-d4a-yeni-yil.mjs");
+const { buildObligations } = await imp("server/lib/obligation-queue.mjs");
+const { createObligationInput } = await imp("server/lib/obligation-input.mjs");
+const K = "2026-12-31";
+const NOW = { time: process.env.ZAMAN || "2027-01-05T10:00:00+03:00", fixed: true };
+const ENV = { HUKUK_LICENSE_URL: "http://127.0.0.1:9" };
+const V251 = path.join(ROOT, "test", "fixtures", "d4a6-v251");
+const out = { TZ: process.env.TZ || "", zaman: NOW.time };
+const root = mkdtempSync(path.join(tmpdir(), "bd-ktb-olc-"));
+const sides = [];
+async function oku(side) {
+  const api = side.api;
+  const store = side.store || side.server.app.store;
+  const aging = await must("ay", api.get("/api/workspace/report-center/alacak-yaslandirma"));
+  const r = { yaslandirma: { basliklar: aging.headers, satir: aging.rows, ozet: aging.summary } };
+  const accounts = store.all("SELECT id, name FROM accounts WHERE deleted_at IS NULL ORDER BY name");
+  const day = NOW.time.slice(0, 10);
+  r.kart = {};
+  for (const acc of accounts) {
+    const card = await must("kart", api.get(`/api/workspace/accounts/${acc.id}`));
+    const q = buildObligations(createObligationInput({ store }).accountInput(acc.id, day));
+    r.kart[acc.name] = { bakiye: Math.round(Number(card.totals?.balance ?? card.balance) * 100), gecikmis: Math.round(Number(card.totals?.overdueDebt) * 100), gecikmisSira: Math.round(q.overdue(day).amount * 100), supheli: Math.round(Number(q.doubtful?.amount || 0) * 100), kalem: q.items.filter(i => i.remaining > 0.005).map(i => [i.kind, i.side, i.vade, Math.round(i.remaining * 100), Math.round(i.doubtful * 100)]) };
+  }
+  const flow = await must("nakit", api.get("/api/workspace/overview/nakit-akisi?preset=next30&overdue=1"));
+  r.nakit = [...flow.rows, ...flow.overdue].filter(row => ["invoice", "account", "unbilled", "plan"].includes(row.source)).map(row => [row.party, row.date, row.amount, row.direction].join("|")).sort();
+  r.supheliSatir = store.all("SELECT e.id, a.name, e.date, e.due_date AS vade, e.amount, e.note FROM account_entries e JOIN accounts a ON a.id = e.account_id WHERE e.id LIKE 'devir-____-supheli-%'").map(x => ({ ...x }));
+  return r;
+}
+try {
+  const dataDir = path.join(root, "data");
+  mkdirSync(dataDir, { recursive: true });
+  writeFileSync(path.join(dataDir, "destekofis.sqlite"), gunzipSync(readFileSync(path.join(V251, "destekofis.sqlite.gz"))));
+  const devirsiz = await boot({ dataDir, backupDir: path.join(root, "backups"), now: NOW, env: ENV });
+  sides.push(devirsiz);
+  out.devirsiz = await oku(devirsiz);
+  for (const option of ["borc-alacak", "sadece-bakiye"]) {
+    const side = await devirliKur(devirsiz, { K, option, now: NOW });
+    sides.push(side);
+    out[option] = await oku(side);
+  }
+} catch (error) {
+  out.hata = String(error?.stack || error).slice(0, 1500);
+} finally {
+  for (const side of sides) {
+    try { await side.server.close(); } catch {}
+    try { if (side.root) rmSync(side.root, { recursive: true, force: true }); } catch {}
+  }
+  rmSync(root, { recursive: true, force: true });
+}
+console.log(JSON.stringify(out));
+process.exit(0);

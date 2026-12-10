@@ -1,0 +1,1646 @@
+TAP version 13
+# (node:27018) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27018) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-KTAIADE devirsiz {"tz":"UTC","esi":{"satir":["16.12.2026 | FIS2026000000002 | Alacak (Alıştan İade) | İade Tedarikçisi Bir | 120,00 TL | 120,00 TL | 1–30 Gün","16.12.2026 | FIS2026000000003 | Alacak (Alıştan İade) | İade Tedarikçisi İki | 120,00 TL | 70,00 TL | 1–30 Gün","16.12.2026 | IAD2026000000001 | Borç (Satıştan İade) | İade Müşterisi | 120,00 TL | 120,00 TL | 1–30 Gün"],"ozet":[["Açık Alacak","190,00 TL"],["Açık Borç","120,00 TL"]],"kart":{"S1":[12000,12000],"S2":[7000,7000],"M":[-12000,0]},"genelBakis":[0,0,0,0],"yaslandirmaToplam":{"İade Tedarikçisi Bir":"120,00 TL","İade Tedarikçisi İki":"70,00 TL"},"yaslandirmaDilim":[["İade Tedarikçisi Bir","120,00 TL","0,00 TL"],["İade Tedarikçisi İki","70,00 TL","0,00 TL"]],"mutabakat":[]}}
+# Subtest: KTA-IADE (a)(c) — devirli Açık Faturalar'da K'de açık iade belgeleri (alıştan + satıştan), devirli = devirsiz
+    # Subtest: devirsiz eş: üç iade satırı, Açık Alacak 190 / Açık Borç 120; M bakiyesi −120, gecikmiş 0; Mutabakat yeşil
+    ok 1 - devirsiz eş: üç iade satırı, Açık Alacak 190 / Açık Borç 120; M bakiyesi −120, gecikmiş 0; Mutabakat yeşil
+      ---
+      duration_ms: 2282.908662
+      type: 'test'
+      ...
+# (node:27018) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-KTAIADE devirli {"tz":"UTC","option":"borc-alacak","kalem":[{"kind":"credit","amount":240,"note":"Devir — Alacak Toplamı","due":"","rol":""},{"kind":"debt","amount":240,"note":"Devir — Borç Toplamı","due":"","rol":""},{"kind":"credit","amount":120,"note":"Devir: IAD2026000000001 Satıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"}],"yeni":{"satir":["16.12.2026 | FIS2026000000002 | Alacak (Alıştan İade) | İade Tedarikçisi Bir | 120,00 TL | 120,00 TL | 1–30 Gün","16.12.2026 | FIS2026000000003 | Alacak (Alıştan İade) | İade Tedarikçisi İki | 120,00 TL | 70,00 TL | 1–30 Gün","16.12.2026 | IAD2026000000001 | Borç (Satıştan İade) | İade Müşterisi | 120,00 TL | 120,00 TL | 1–30 Gün"],"ozet":[["Açık Alacak","190,00 TL"],["Açık Borç","120,00 TL"]],"kart":{"S1":[12000,12000],"S2":[7000,7000],"M":[-12000,0]},"genelBakis":[0,0,0,0],"yaslandirmaToplam":{"İade Tedarikçisi Bir":"120,00 TL","İade Tedarikçisi İki":"70,00 TL"},"yaslandirmaDilim":[["İade Tedarikçisi Bir","0,00 TL","120,00 TL"],["İade Tedarikçisi İki","0,00 TL","70,00 TL"]],"mutabakat":[]}}
+    # Subtest: borc-alacak: M'nin satıştan iadesi ayrı devir kalemi (alacak yönlü 120, ödeme rolü, vade 16.12); Açık Faturalar, kart, Genel Bakış, Mutabakat devirli = devirsiz
+    ok 2 - borc-alacak: M'nin satıştan iadesi ayrı devir kalemi (alacak yönlü 120, ödeme rolü, vade 16.12); Açık Faturalar, kart, Genel Bakış, Mutabakat devirli = devirsiz
+      ---
+      duration_ms: 3077.851886
+      type: 'test'
+      ...
+# BIRLESIK-D-KTAIADE devirli {"tz":"UTC","option":"sadece-bakiye","kalem":[{"kind":"credit","amount":120,"note":"Devir: IAD2026000000001 Satıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"}],"yeni":{"satir":["16.12.2026 | FIS2026000000002 | Alacak (Alıştan İade) | İade Tedarikçisi Bir | 120,00 TL | 120,00 TL | 1–30 Gün","16.12.2026 | FIS2026000000003 | Alacak (Alıştan İade) | İade Tedarikçisi İki | 120,00 TL | 70,00 TL | 1–30 Gün","16.12.2026 | IAD2026000000001 | Borç (Satıştan İade) | İade Müşterisi | 120,00 TL | 120,00 TL | 1–30 Gün"],"ozet":[["Açık Alacak","190,00 TL"],["Açık Borç","120,00 TL"]],"kart":{"S1":[12000,12000],"S2":[7000,7000],"M":[-12000,0]},"genelBakis":[0,0,0,0],"yaslandirmaToplam":{"İade Tedarikçisi Bir":"120,00 TL","İade Tedarikçisi İki":"70,00 TL"},"yaslandirmaDilim":[["İade Tedarikçisi Bir","0,00 TL","120,00 TL"],["İade Tedarikçisi İki","0,00 TL","70,00 TL"]],"mutabakat":[]}}
+    # Subtest: sadece-bakiye: M'nin satıştan iadesi ayrı devir kalemi (alacak yönlü 120, ödeme rolü, vade 16.12); Açık Faturalar, kart, Genel Bakış, Mutabakat devirli = devirsiz
+    ok 3 - sadece-bakiye: M'nin satıştan iadesi ayrı devir kalemi (alacak yönlü 120, ödeme rolü, vade 16.12); Açık Faturalar, kart, Genel Bakış, Mutabakat devirli = devirsiz
+      ---
+      duration_ms: 2882.556344
+      type: 'test'
+      ...
+    1..3
+ok 1 - KTA-IADE (a)(c) — devirli Açık Faturalar'da K'de açık iade belgeleri (alıştan + satıştan), devirli = devirsiz
+  ---
+  duration_ms: 8244.235638
+  type: 'suite'
+  ...
+# (node:27018) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-IADE (c) — iade K'de borç sırasında TÜKENMİŞSE (M'nin K'de açık 600'lük satışı) ayrı kalem YAZILMAZ: devirli = devirsiz (DERS 59 ikinci veri)
+    # Subtest: devirsiz eş: iade satırı yok; M satış Kalan 280 (600 − 120 − 200); Açık Alacak 470 / Açık Borç 0
+    ok 1 - devirsiz eş: iade satırı yok; M satış Kalan 280 (600 − 120 − 200); Açık Alacak 470 / Açık Borç 0
+      ---
+      duration_ms: 1444.88497
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: M'de iade kalemi yok; özet, iade satırları, kart, Genel Bakış, Mutabakat devirli = devirsiz (satışın Fatura Tutarı devredilen tutar — önceden bilinen sınır, Kalan aynı)
+    ok 2 - borc-alacak: M'de iade kalemi yok; özet, iade satırları, kart, Genel Bakış, Mutabakat devirli = devirsiz (satışın Fatura Tutarı devredilen tutar — önceden bilinen sınır, Kalan aynı)
+      ---
+      duration_ms: 3109.159386
+      type: 'test'
+      ...
+    1..2
+ok 2 - KTA-IADE (c) — iade K'de borç sırasında TÜKENMİŞSE (M'nin K'de açık 600'lük satışı) ayrı kalem YAZILMAZ: devirli = devirsiz (DERS 59 ikinci veri)
+  ---
+  duration_ms: 4554.399868
+  type: 'suite'
+  ...
+# (node:27021) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27021) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-KTB devirsiz {"tz":"UTC","esi":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli Faturalı":["Şüpheli Faturalı","46","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","0,00 TL","","600,00 TL","1.000,00 TL","1.000,00 TL"],"Şüpheli Faturasız":["Şüpheli Faturasız","77","0,00 TL","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","1.000,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.000,00 TL"],["61–90 gün","1.000,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","1.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.200,00 TL"]],"kart":{"S1":[100000,40000],"S2":[100000,40000]}}}
+# Subtest: KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır: devirli Alacak Yaşlandırma = devirsiz (faturasız + faturalı şüpheli)
+    # Subtest: devirsiz eş: Şüpheli Faturasız 61–90 Gün 1.000 (hareket 20.10); Şüpheli Faturalı 31–60 Gün 1.000 (vade 20.11); şüpheli sütunu 600 / 600
+    ok 1 - devirsiz eş: Şüpheli Faturasız 61–90 Gün 1.000 (hareket 20.10); Şüpheli Faturalı 31–60 Gün 1.000 (vade 20.11); şüpheli sütunu 600 / 600
+      ---
+      duration_ms: 1482.680642
+      type: 'test'
+      ...
+# (node:27021) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-KTB devirli {"tz":"UTC","option":"borc-alacak","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli Faturalı":["Şüpheli Faturalı","46","0,00 TL","600,00 TL","400,00 TL","0,00 TL","0,00 TL","600,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"],"Şüpheli Faturasız":["Şüpheli Faturasız","4","0,00 TL","1.000,00 TL","0,00 TL","0,00 TL","0,00 TL","1.000,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","1.600,00 TL"],["31–60 gün","400,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","1.600,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.200,00 TL"]],"kart":{"S1":[100000,40000],"S2":[100000,40000]},"supheli":[["S1","2027-01-01","2026-10-20",600],["S2","2027-01-01","2026-11-20",600]]}}
+    # Subtest: borc-alacak: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+    not ok 2 - borc-alacak: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+      ---
+      duration_ms: 2840.555637
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-ktb-supheli-252.test.mjs:80:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            'Şüpheli Faturasız',
+        +   '4',
+        -   '77',
+            '0,00 TL',
+        +   '1.000,00 TL',
+            '0,00 TL',
+            '0,00 TL',
+        -   '1.000,00 TL',
+            '0,00 TL',
+            '600,00 TL',
+            '1.000,00 TL',
+            '1.000,00 TL'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'Şüpheli Faturasız'
+        1: '77'
+        2: '0,00 TL'
+        3: '0,00 TL'
+        4: '0,00 TL'
+        5: '1.000,00 TL'
+        6: '0,00 TL'
+        7: '600,00 TL'
+        8: '1.000,00 TL'
+        9: '1.000,00 TL'
+      actual:
+        0: 'Şüpheli Faturasız'
+        1: '4'
+        2: '0,00 TL'
+        3: '1.000,00 TL'
+        4: '0,00 TL'
+        5: '0,00 TL'
+        6: '0,00 TL'
+        7: '600,00 TL'
+        8: '1.000,00 TL'
+        9: '1.000,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/birlesik-d-ktb-supheli-252.test.mjs:87:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:27021) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-KTB devirli {"tz":"UTC","option":"sadece-bakiye","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli Faturalı":["Şüpheli Faturalı","46","0,00 TL","600,00 TL","400,00 TL","0,00 TL","0,00 TL","600,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"],"Şüpheli Faturasız":["Şüpheli Faturasız","4","0,00 TL","1.000,00 TL","0,00 TL","0,00 TL","0,00 TL","1.000,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","1.600,00 TL"],["31–60 gün","400,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","1.600,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.200,00 TL"]],"kart":{"S1":[100000,40000],"S2":[100000,40000]},"supheli":[["S1","2027-01-01","2026-10-20",600],["S2","2027-01-01","2026-11-20",600]]}}
+    # Subtest: sadece-bakiye: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+    not ok 3 - sadece-bakiye: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+      ---
+      duration_ms: 2114.370741
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-ktb-supheli-252.test.mjs:80:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            'Şüpheli Faturasız',
+        +   '4',
+        -   '77',
+            '0,00 TL',
+        +   '1.000,00 TL',
+            '0,00 TL',
+            '0,00 TL',
+        -   '1.000,00 TL',
+            '0,00 TL',
+            '600,00 TL',
+            '1.000,00 TL',
+            '1.000,00 TL'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'Şüpheli Faturasız'
+        1: '77'
+        2: '0,00 TL'
+        3: '0,00 TL'
+        4: '0,00 TL'
+        5: '1.000,00 TL'
+        6: '0,00 TL'
+        7: '600,00 TL'
+        8: '1.000,00 TL'
+        9: '1.000,00 TL'
+      actual:
+        0: 'Şüpheli Faturasız'
+        1: '4'
+        2: '0,00 TL'
+        3: '1.000,00 TL'
+        4: '0,00 TL'
+        5: '0,00 TL'
+        6: '0,00 TL'
+        7: '600,00 TL'
+        8: '1.000,00 TL'
+        9: '1.000,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/birlesik-d-ktb-supheli-252.test.mjs:87:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 3 - KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır: devirli Alacak Yaşlandırma = devirsiz (faturasız + faturalı şüpheli)
+  ---
+  duration_ms: 6438.569528
+  type: 'suite'
+  location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-ktb-supheli-252.test.mjs:67:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:27126) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27126) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27126) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27126) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27126) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27126) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27126) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27126) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 11 — devirden sonra Alacak Yaşlandırma devirli = devirsiz (sınıf tablosu, iki seçenek)
+    # Subtest: ön koşul (veri tabanı, ders 3): 'Borç ve Alacakları Aktar' vadesiz Borç Toplamı satırı yazdı, açık kalem asıl vadesiyle; bakiyeler devirli = devirsiz
+    ok 1 - ön koşul (veri tabanı, ders 3): 'Borç ve Alacakları Aktar' vadesiz Borç Toplamı satırı yazdı, açık kalem asıl vadesiyle; bakiyeler devirli = devirsiz
+      ---
+      duration_ms: 34.306967
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: S1–S10 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz
+    not ok 2 - borc-alacak: S1–S10 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz
+      ---
+      duration_ms: 77.091834
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/devir-d4a11-yaslandirma.test.mjs:101:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        [
+         {
+          "sinif": "S4 Açılış Borcu",
+          "devirsiz": [
+           "S4 Açılış Borcu",
+           "157",
+           "0,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "2.000,00 TL",
+           "",
+           "2.000,00 TL",
+           "2.000,00 TL"
+          ],
+          "devirli": [
+           "S4 Açılış Borcu",
+           "4",
+           "0,00 TL",
+           "2.000,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "",
+           "2.000,00 TL",
+           "2.000,00 TL"
+          ]
+         },
+         {
+          "sinif": "S5 Borç Dekontu",
+          "devirsiz": [
+           "S5 Borç Dekontu",
+           "96",
+           "0,00 TL",
+           "700,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "1.400,00 TL",
+           "",
+           "2.100,00 TL",
+           "2.100,00 TL"
+          ],
+          "devirli": [
+           "S5 Borç Dekontu",
+           "4",
+           "0,00 TL",
+           "2.100,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "",
+           "2.100,00 TL",
+           "2.100,00 TL"
+          ]
+         }
+        ]
+        + actual - expected
+        
+        + [
+        +   {
+        +     devirli: [
+        +       'S4 Açılış Borcu',
+        +       '4',
+        +       '0,00 TL',
+        +       '2.000,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '',
+        +       '2.000,00 TL',
+        +       '2.000,00 TL'
+        +     ],
+        +     devirsiz: [
+        +       'S4 Açılış Borcu',
+        +       '157',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '2.000,00 TL',
+        +       '',
+        +       '2.000,00 TL',
+        +       '2.000,00 TL'
+        +     ],
+        +     sinif: 'S4 Açılış Borcu'
+        +   },
+        +   {
+        +     devirli: [
+        +       'S5 Borç Dekontu',
+        +       '4',
+        +       '0,00 TL',
+        +       '2.100,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '',
+        +       '2.100,00 TL',
+        +       '2.100,00 TL'
+        +     ],
+        +     devirsiz: [
+        +       'S5 Borç Dekontu',
+        +       '96',
+        +       '0,00 TL',
+        +       '700,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '1.400,00 TL',
+        +       '',
+        +       '2.100,00 TL',
+        +       '2.100,00 TL'
+        +     ],
+        +     sinif: 'S5 Borç Dekontu'
+        +   }
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0:
+          sinif: 'S4 Açılış Borcu'
+          devirsiz:
+            0: 'S4 Açılış Borcu'
+            1: '157'
+            2: '0,00 TL'
+            3: '0,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '2.000,00 TL'
+            7: ''
+            8: '2.000,00 TL'
+            9: '2.000,00 TL'
+          devirli:
+            0: 'S4 Açılış Borcu'
+            1: '4'
+            2: '0,00 TL'
+            3: '2.000,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '0,00 TL'
+            7: ''
+            8: '2.000,00 TL'
+            9: '2.000,00 TL'
+        1:
+          sinif: 'S5 Borç Dekontu'
+          devirsiz:
+            0: 'S5 Borç Dekontu'
+            1: '96'
+            2: '0,00 TL'
+            3: '700,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '1.400,00 TL'
+            7: ''
+            8: '2.100,00 TL'
+            9: '2.100,00 TL'
+          devirli:
+            0: 'S5 Borç Dekontu'
+            1: '4'
+            2: '0,00 TL'
+            3: '2.100,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '0,00 TL'
+            7: ''
+            8: '2.100,00 TL'
+            9: '2.100,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/devir-d4a11-yaslandirma.test.mjs:110:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye: S1–S10 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz
+    not ok 3 - sadece-bakiye: S1–S10 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz
+      ---
+      duration_ms: 32.769066
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/devir-d4a11-yaslandirma.test.mjs:101:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        [
+         {
+          "sinif": "S4 Açılış Borcu",
+          "devirsiz": [
+           "S4 Açılış Borcu",
+           "157",
+           "0,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "2.000,00 TL",
+           "",
+           "2.000,00 TL",
+           "2.000,00 TL"
+          ],
+          "devirli": [
+           "S4 Açılış Borcu",
+           "4",
+           "0,00 TL",
+           "2.000,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "",
+           "2.000,00 TL",
+           "2.000,00 TL"
+          ]
+         },
+         {
+          "sinif": "S5 Borç Dekontu",
+          "devirsiz": [
+           "S5 Borç Dekontu",
+           "96",
+           "0,00 TL",
+           "700,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "1.400,00 TL",
+           "",
+           "2.100,00 TL",
+           "2.100,00 TL"
+          ],
+          "devirli": [
+           "S5 Borç Dekontu",
+           "4",
+           "0,00 TL",
+           "2.100,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "",
+           "2.100,00 TL",
+           "2.100,00 TL"
+          ]
+         }
+        ]
+        + actual - expected
+        
+        + [
+        +   {
+        +     devirli: [
+        +       'S4 Açılış Borcu',
+        +       '4',
+        +       '0,00 TL',
+        +       '2.000,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '',
+        +       '2.000,00 TL',
+        +       '2.000,00 TL'
+        +     ],
+        +     devirsiz: [
+        +       'S4 Açılış Borcu',
+        +       '157',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '2.000,00 TL',
+        +       '',
+        +       '2.000,00 TL',
+        +       '2.000,00 TL'
+        +     ],
+        +     sinif: 'S4 Açılış Borcu'
+        +   },
+        +   {
+        +     devirli: [
+        +       'S5 Borç Dekontu',
+        +       '4',
+        +       '0,00 TL',
+        +       '2.100,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '',
+        +       '2.100,00 TL',
+        +       '2.100,00 TL'
+        +     ],
+        +     devirsiz: [
+        +       'S5 Borç Dekontu',
+        +       '96',
+        +       '0,00 TL',
+        +       '700,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '1.400,00 TL',
+        +       '',
+        +       '2.100,00 TL',
+        +       '2.100,00 TL'
+        +     ],
+        +     sinif: 'S5 Borç Dekontu'
+        +   }
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0:
+          sinif: 'S4 Açılış Borcu'
+          devirsiz:
+            0: 'S4 Açılış Borcu'
+            1: '157'
+            2: '0,00 TL'
+            3: '0,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '2.000,00 TL'
+            7: ''
+            8: '2.000,00 TL'
+            9: '2.000,00 TL'
+          devirli:
+            0: 'S4 Açılış Borcu'
+            1: '4'
+            2: '0,00 TL'
+            3: '2.000,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '0,00 TL'
+            7: ''
+            8: '2.000,00 TL'
+            9: '2.000,00 TL'
+        1:
+          sinif: 'S5 Borç Dekontu'
+          devirsiz:
+            0: 'S5 Borç Dekontu'
+            1: '96'
+            2: '0,00 TL'
+            3: '700,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '1.400,00 TL'
+            7: ''
+            8: '2.100,00 TL'
+            9: '2.100,00 TL'
+          devirli:
+            0: 'S5 Borç Dekontu'
+            1: '4'
+            2: '0,00 TL'
+            3: '2.100,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '0,00 TL'
+            7: ''
+            8: '2.100,00 TL'
+            9: '2.100,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/devir-d4a11-yaslandirma.test.mjs:110:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: özet: Toplam ve Toplam Gecikmiş devirli = devirsiz (D4a TUR 14 İş S'den önce S10 kadar — 700 — ayrışıyordu)
+    ok 4 - özet: Toplam ve Toplam Gecikmiş devirli = devirsiz (D4a TUR 14 İş S'den önce S10 kadar — 700 — ayrışıyordu)
+      ---
+      duration_ms: 29.334314
+      type: 'test'
+      ...
+    1..4
+not ok 4 - D4a TUR 11 — devirden sonra Alacak Yaşlandırma devirli = devirsiz (sınıf tablosu, iki seçenek)
+  ---
+  duration_ms: 11084.098705
+  type: 'suite'
+  location: '/root/destek-ortam/birlesik-d/mut/test/devir-d4a11-yaslandirma.test.mjs:19:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:27192) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27192) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# KTAIADE-C-KALEM {"tz":"UTC","kalem":[{"cari":"account-89f80557-b21a-49c4-b617-8aa8e3b5ca3e","kind":"debt","amount":120,"note":"Devir: FIS2026000000002 Alıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"},{"cari":"account-301b528e-2dc8-46d3-a4bc-e5fffd02c404","kind":"debt","amount":120,"note":"Devir: FIS2026000000003 Alıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"},{"cari":"account-96fe07c1-fd0c-46e1-8f19-f4fa1f302292","kind":"credit","amount":120,"note":"Devir: IAD2026000000001 Satıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"}]}
+# KTAIADE-C {"tz":"UTC","out":{"devirsiz":{"iade":[{"number":"IAD2026000000001","side":"purchase","isReturn":true,"accountId":"M","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000002","side":"sale","isReturn":true,"accountId":"S1","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000003","side":"sale","isReturn":true,"accountId":"S2","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":70,"days":-20}],"varsayilan":0},"devirli":{"iade":[{"number":"IAD2026000000001","side":"purchase","isReturn":true,"accountId":"M","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000002","side":"sale","isReturn":true,"accountId":"S1","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000003","side":"sale","isReturn":true,"accountId":"S2","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":70,"days":-20}],"varsayilan":0}}}
+# Subtest: KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)
+    # Subtest: devir planı açık alıştan ve satıştan iade kalemini belge numarası + türüyle yazar (tutar 120, rol ödeme, vade asıl gün)
+    ok 1 - devir planı açık alıştan ve satıştan iade kalemini belge numarası + türüyle yazar (tutar 120, rol ödeme, vade asıl gün)
+      ---
+      duration_ms: 1.35823
+      type: 'test'
+      ...
+    # Subtest: açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirlide 'sale' satırı VERMEZ
+    ok 2 - açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirlide 'sale' satırı VERMEZ
+      ---
+      duration_ms: 23.584473
+      type: 'test'
+      ...
+# KTAIADE-C-GENEL {"tz":"UTC","out":{"devirsiz":{"ozet":[0,0,0,0],"bakiye":[120,70,-120],"mutabakat":true,"kirmizi":[]},"devirli":{"ozet":[0,0,0,0],"bakiye":[120,70,-120],"mutabakat":true,"kirmizi":[]}}}
+    # Subtest: Genel Bakış (açık fatura özeti) devirli = devirsiz (iade okunmaz); carilerin bakiyesi ve Mutabakat iki dosyada aynı
+    ok 3 - Genel Bakış (açık fatura özeti) devirli = devirsiz (iade okunmaz); carilerin bakiyesi ve Mutabakat iki dosyada aynı
+      ---
+      duration_ms: 131.193248
+      type: 'test'
+      ...
+    1..3
+ok 5 - KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)
+  ---
+  duration_ms: 4880.104072
+  type: 'suite'
+  ...
+# (node:27243) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27243) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27243) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTB (d)(a) — v2.5.1'in GERÇEK verisinde devirli Alacak Yaşlandırma = devirsiz (iki seçenek)
+    # Subtest: ön koşul: devirsiz dosyada yaşlandırmada en az iki borçlu cari ve 90+ dışında dolu dilim var (veri boş değil)
+    ok 1 - ön koşul: devirsiz dosyada yaşlandırmada en az iki borçlu cari ve 90+ dışında dolu dilim var (veri boş değil)
+      ---
+      duration_ms: 16.883683
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz
+    not ok 2 - borc-alacak: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz
+      ---
+      duration_ms: 19.489677
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/devir-ktb-tur11-kabul.test.mjs:87:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        [
+         {
+          "cari": "Yıl Müşterisi",
+          "devirsiz": [
+           "Yıl Müşterisi",
+           "301",
+           "1.000,00 TL",
+           "1.033,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "2.200,00 TL",
+           "2.533,00 TL",
+           "",
+           "3.233,00 TL",
+           "4.233,00 TL"
+          ],
+          "devirli": [
+           "Yıl Müşterisi",
+           "26",
+           "1.000,00 TL",
+           "3.233,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "2.533,00 TL",
+           "",
+           "3.233,00 TL",
+           "4.233,00 TL"
+          ]
+         },
+         {
+          "cari": "POS Müşterisi",
+          "devirsiz": [
+           "POS Müşterisi",
+           "218",
+           "0,00 TL",
+           "111,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "1.756,00 TL",
+           "1.867,00 TL",
+           "",
+           "1.867,00 TL",
+           "1.867,00 TL"
+          ],
+          "devirli": [
+           "POS Müşterisi",
+           "4",
+           "0,00 TL",
+           "1.867,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "1.867,00 TL",
+           "",
+           "1.867,00 TL",
+           "1.867,00 TL"
+          ]
+         },
+         {
+          "cari": "Şüpheli Müşteri",
+          "devirsiz": [
+           "Şüpheli Müşteri",
+           "126",
+           "0,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "1.800,00 TL",
+           "1.800,00 TL",
+           "1.300,00 TL",
+           "1.800,00 TL",
+           "1.800,00 TL"
+          ],
+          "devirli": [
+           "Şüpheli Müşteri",
+           "4",
+           "0,00 TL",
+           "1.800,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "1.800,00 TL",
+           "1.300,00 TL",
+           "1.800,00 TL",
+           "1.800,00 TL"
+          ]
+         },
+         {
+          "cari": "Avans Tedarikçisi",
+          "devirsiz": [
+           "Avans Tedarikçisi",
+           "56",
+           "0,00 TL",
+           "0,00 TL",
+           "1.000,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "1.000,00 TL",
+           "",
+           "1.000,00 TL",
+           "1.000,00 TL"
+          ],
+          "devirli": [
+           "Avans Tedarikçisi",
+           "4",
+           "0,00 TL",
+           "1.000,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "1.000,00 TL",
+           "",
+           "1.000,00 TL",
+           "1.000,00 TL"
+          ]
+         }
+        ]
+        + actual - expected
+        
+        + [
+        +   {
+        +     cari: 'Yıl Müşterisi',
+        +     devirli: [
+        +       'Yıl Müşterisi',
+        +       '26',
+        +       '1.000,00 TL',
+        +       '3.233,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '2.533,00 TL',
+        +       '',
+        +       '3.233,00 TL',
+        +       '4.233,00 TL'
+        +     ],
+        +     devirsiz: [
+        +       'Yıl Müşterisi',
+        +       '301',
+        +       '1.000,00 TL',
+        +       '1.033,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '2.200,00 TL',
+        +       '2.533,00 TL',
+        +       '',
+        +       '3.233,00 TL',
+        +       '4.233,00 TL'
+        +     ]
+        +   },
+        +   {
+        +     cari: 'POS Müşterisi',
+        +     devirli: [
+        +       'POS Müşterisi',
+        +       '4',
+        +       '0,00 TL',
+        +       '1.867,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '1.867,00 TL',
+        +       '',
+        +       '1.867,00 TL',
+        +       '1.867,00 TL'
+        +     ],
+        +     devirsiz: [
+        +       'POS Müşterisi',
+        +       '218',
+        +       '0,00 TL',
+        +       '111,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '1.756,00 TL',
+        +       '1.867,00 TL',
+        +       '',
+        +       '1.867,00 TL',
+        +       '1.867,00 TL'
+        +     ]
+        +   },
+        +   {
+        +     cari: 'Şüpheli Müşteri',
+        +     devirli: [
+        +       'Şüpheli Müşteri',
+        +       '4',
+        +       '0,00 TL',
+        +       '1.800,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '1.800,00 TL',
+        +       '1.300,00 TL',
+        +       '1.800,00 TL',
+        +       '1.800,00 TL'
+        +     ],
+        +     devirsiz: [
+        +       'Şüpheli Müşteri',
+        +       '126',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '1.800,00 TL',
+        +       '1.800,00 TL',
+        +       '1.300,00 TL',
+        +       '1.800,00 TL',
+        +       '1.800,00 TL'
+        +     ]
+        +   },
+        +   {
+        +     cari: 'Avans Tedarikçisi',
+        +     devirli: [
+        +       'Avans Tedarikçisi',
+        +       '4',
+        +       '0,00 TL',
+        +       '1.000,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '1.000,00 TL',
+        +       '',
+        +       '1.000,00 TL',
+        +       '1.000,00 TL'
+        +     ],
+        +     devirsiz: [
+        +       'Avans Tedarikçisi',
+        +       '56',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '1.000,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '1.000,00 TL',
+        +       '',
+        +       '1.000,00 TL',
+        +       '1.000,00 TL'
+        +     ]
+        +   }
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0:
+          cari: 'Yıl Müşterisi'
+          devirsiz:
+            0: 'Yıl Müşterisi'
+            1: '301'
+            2: '1.000,00 TL'
+            3: '1.033,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '2.200,00 TL'
+            7: '2.533,00 TL'
+            8: ''
+            9: '3.233,00 TL'
+            10: '4.233,00 TL'
+          devirli:
+            0: 'Yıl Müşterisi'
+            1: '26'
+            2: '1.000,00 TL'
+            3: '3.233,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '0,00 TL'
+            7: '2.533,00 TL'
+            8: ''
+            9: '3.233,00 TL'
+            10: '4.233,00 TL'
+        1:
+          cari: 'POS Müşterisi'
+          devirsiz:
+            0: 'POS Müşterisi'
+            1: '218'
+            2: '0,00 TL'
+            3: '111,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '1.756,00 TL'
+            7: '1.867,00 TL'
+            8: ''
+            9: '1.867,00 TL'
+            10: '1.867,00 TL'
+          devirli:
+            0: 'POS Müşterisi'
+            1: '4'
+            2: '0,00 TL'
+            3: '1.867,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '0,00 TL'
+            7: '1.867,00 TL'
+            8: ''
+            9: '1.867,00 TL'
+            10: '1.867,00 TL'
+        2:
+          cari: 'Şüpheli Müşteri'
+          devirsiz:
+            0: 'Şüpheli Müşteri'
+            1: '126'
+            2: '0,00 TL'
+            3: '0,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '1.800,00 TL'
+            7: '1.800,00 TL'
+            8: '1.300,00 TL'
+            9: '1.800,00 TL'
+            10: '1.800,00 TL'
+          devirli:
+            0: 'Şüpheli Müşteri'
+            1: '4'
+            2: '0,00 TL'
+            3: '1.800,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '0,00 TL'
+            7: '1.800,00 TL'
+            8: '1.300,00 TL'
+            9: '1.800,00 TL'
+            10: '1.800,00 TL'
+        3:
+          cari: 'Avans Tedarikçisi'
+          devirsiz:
+            0: 'Avans Tedarikçisi'
+            1: '56'
+            2: '0,00 TL'
+            3: '0,00 TL'
+            4: '1.000,00 TL'
+            5: '0,00 TL'
+            6: '0,00 TL'
+            7: '1.000,00 TL'
+            8: ''
+            9: '1.000,00 TL'
+            10: '1.000,00 TL'
+          devirli:
+            0: 'Avans Tedarikçisi'
+            1: '4'
+            2: '0,00 TL'
+            3: '1.000,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '0,00 TL'
+            7: '1.000,00 TL'
+            8: ''
+            9: '1.000,00 TL'
+            10: '1.000,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/devir-ktb-tur11-kabul.test.mjs:98:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: borc-alacak: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı
+    not ok 3 - borc-alacak: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı
+      ---
+      duration_ms: 204.460138
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/devir-ktb-tur11-kabul.test.mjs:103:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   'Avans Tedarikçisi|2027-01-01|1000|in|unbilled',
+        -   'Avans Tedarikçisi|2026-11-10|1000|in|unbilled',
+            'Excel Öğrencisi|2026-11-15|600|in|plan',
+            'Excel Öğrencisi|2026-12-15|600|in|plan',
+            'Excel Öğrencisi|2027-01-15|600|in|plan',
+            'Mal Tedarikçisi|2026-12-28|1200|out|invoice',
+        +   'POS Müşterisi|2027-01-01|111|in|unbilled',
+        +   'POS Müşterisi|2027-01-01|1756|in|unbilled',
+        -   'POS Müşterisi|2026-06-01|1756|in|unbilled',
+        -   'POS Müşterisi|2026-12-31|111|in|unbilled',
+            'Taksitli Müşteri|2027-01-15|550|in|plan',
+        -   'Yıl Müşterisi|2026-03-10|2200|in|unbilled',
+            'Yıl Müşterisi|2026-12-10|700|in|invoice',
+        +   'Yıl Müşterisi|2027-01-01|2200|in|unbilled',
+            'Yıl Müşterisi|2027-01-02|333|in|unbilled',
+        +   'Şüpheli Müşteri|2027-01-01|500|in|unbilled'
+        -   'Şüpheli Müşteri|2026-09-01|500|in|unbilled'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'Avans Tedarikçisi|2026-11-10|1000|in|unbilled'
+        1: 'Excel Öğrencisi|2026-11-15|600|in|plan'
+        2: 'Excel Öğrencisi|2026-12-15|600|in|plan'
+        3: 'Excel Öğrencisi|2027-01-15|600|in|plan'
+        4: 'Mal Tedarikçisi|2026-12-28|1200|out|invoice'
+        5: 'POS Müşterisi|2026-06-01|1756|in|unbilled'
+        6: 'POS Müşterisi|2026-12-31|111|in|unbilled'
+        7: 'Taksitli Müşteri|2027-01-15|550|in|plan'
+        8: 'Yıl Müşterisi|2026-03-10|2200|in|unbilled'
+        9: 'Yıl Müşterisi|2026-12-10|700|in|invoice'
+        10: 'Yıl Müşterisi|2027-01-02|333|in|unbilled'
+        11: 'Şüpheli Müşteri|2026-09-01|500|in|unbilled'
+      actual:
+        0: 'Avans Tedarikçisi|2027-01-01|1000|in|unbilled'
+        1: 'Excel Öğrencisi|2026-11-15|600|in|plan'
+        2: 'Excel Öğrencisi|2026-12-15|600|in|plan'
+        3: 'Excel Öğrencisi|2027-01-15|600|in|plan'
+        4: 'Mal Tedarikçisi|2026-12-28|1200|out|invoice'
+        5: 'POS Müşterisi|2027-01-01|111|in|unbilled'
+        6: 'POS Müşterisi|2027-01-01|1756|in|unbilled'
+        7: 'Taksitli Müşteri|2027-01-15|550|in|plan'
+        8: 'Yıl Müşterisi|2026-12-10|700|in|invoice'
+        9: 'Yıl Müşterisi|2027-01-01|2200|in|unbilled'
+        10: 'Yıl Müşterisi|2027-01-02|333|in|unbilled'
+        11: 'Şüpheli Müşteri|2027-01-01|500|in|unbilled'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/devir-ktb-tur11-kabul.test.mjs:108:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz
+    not ok 4 - sadece-bakiye: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz
+      ---
+      duration_ms: 10.210712
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/devir-ktb-tur11-kabul.test.mjs:87:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        [
+         {
+          "cari": "Yıl Müşterisi",
+          "devirsiz": [
+           "Yıl Müşterisi",
+           "301",
+           "1.000,00 TL",
+           "1.033,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "2.200,00 TL",
+           "2.533,00 TL",
+           "",
+           "3.233,00 TL",
+           "4.233,00 TL"
+          ],
+          "devirli": [
+           "Yıl Müşterisi",
+           "26",
+           "1.000,00 TL",
+           "3.233,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "2.533,00 TL",
+           "",
+           "3.233,00 TL",
+           "4.233,00 TL"
+          ]
+         },
+         {
+          "cari": "POS Müşterisi",
+          "devirsiz": [
+           "POS Müşterisi",
+           "218",
+           "0,00 TL",
+           "111,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "1.756,00 TL",
+           "1.867,00 TL",
+           "",
+           "1.867,00 TL",
+           "1.867,00 TL"
+          ],
+          "devirli": [
+           "POS Müşterisi",
+           "4",
+           "0,00 TL",
+           "1.867,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "1.867,00 TL",
+           "",
+           "1.867,00 TL",
+           "1.867,00 TL"
+          ]
+         },
+         {
+          "cari": "Şüpheli Müşteri",
+          "devirsiz": [
+           "Şüpheli Müşteri",
+           "126",
+           "0,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "1.800,00 TL",
+           "1.800,00 TL",
+           "1.300,00 TL",
+           "1.800,00 TL",
+           "1.800,00 TL"
+          ],
+          "devirli": [
+           "Şüpheli Müşteri",
+           "4",
+           "0,00 TL",
+           "1.800,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "1.800,00 TL",
+           "1.300,00 TL",
+           "1.800,00 TL",
+           "1.800,00 TL"
+          ]
+         },
+         {
+          "cari": "Avans Tedarikçisi",
+          "devirsiz": [
+           "Avans Tedarikçisi",
+           "56",
+           "0,00 TL",
+           "0,00 TL",
+           "1.000,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "1.000,00 TL",
+           "",
+           "1.000,00 TL",
+           "1.000,00 TL"
+          ],
+          "devirli": [
+           "Avans Tedarikçisi",
+           "4",
+           "0,00 TL",
+           "1.000,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "0,00 TL",
+           "1.000,00 TL",
+           "",
+           "1.000,00 TL",
+           "1.000,00 TL"
+          ]
+         }
+        ]
+        + actual - expected
+        
+        + [
+        +   {
+        +     cari: 'Yıl Müşterisi',
+        +     devirli: [
+        +       'Yıl Müşterisi',
+        +       '26',
+        +       '1.000,00 TL',
+        +       '3.233,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '2.533,00 TL',
+        +       '',
+        +       '3.233,00 TL',
+        +       '4.233,00 TL'
+        +     ],
+        +     devirsiz: [
+        +       'Yıl Müşterisi',
+        +       '301',
+        +       '1.000,00 TL',
+        +       '1.033,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '2.200,00 TL',
+        +       '2.533,00 TL',
+        +       '',
+        +       '3.233,00 TL',
+        +       '4.233,00 TL'
+        +     ]
+        +   },
+        +   {
+        +     cari: 'POS Müşterisi',
+        +     devirli: [
+        +       'POS Müşterisi',
+        +       '4',
+        +       '0,00 TL',
+        +       '1.867,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '1.867,00 TL',
+        +       '',
+        +       '1.867,00 TL',
+        +       '1.867,00 TL'
+        +     ],
+        +     devirsiz: [
+        +       'POS Müşterisi',
+        +       '218',
+        +       '0,00 TL',
+        +       '111,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '1.756,00 TL',
+        +       '1.867,00 TL',
+        +       '',
+        +       '1.867,00 TL',
+        +       '1.867,00 TL'
+        +     ]
+        +   },
+        +   {
+        +     cari: 'Şüpheli Müşteri',
+        +     devirli: [
+        +       'Şüpheli Müşteri',
+        +       '4',
+        +       '0,00 TL',
+        +       '1.800,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '1.800,00 TL',
+        +       '1.300,00 TL',
+        +       '1.800,00 TL',
+        +       '1.800,00 TL'
+        +     ],
+        +     devirsiz: [
+        +       'Şüpheli Müşteri',
+        +       '126',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '1.800,00 TL',
+        +       '1.800,00 TL',
+        +       '1.300,00 TL',
+        +       '1.800,00 TL',
+        +       '1.800,00 TL'
+        +     ]
+        +   },
+        +   {
+        +     cari: 'Avans Tedarikçisi',
+        +     devirli: [
+        +       'Avans Tedarikçisi',
+        +       '4',
+        +       '0,00 TL',
+        +       '1.000,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '1.000,00 TL',
+        +       '',
+        +       '1.000,00 TL',
+        +       '1.000,00 TL'
+        +     ],
+        +     devirsiz: [
+        +       'Avans Tedarikçisi',
+        +       '56',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '1.000,00 TL',
+        +       '0,00 TL',
+        +       '0,00 TL',
+        +       '1.000,00 TL',
+        +       '',
+        +       '1.000,00 TL',
+        +       '1.000,00 TL'
+        +     ]
+        +   }
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0:
+          cari: 'Yıl Müşterisi'
+          devirsiz:
+            0: 'Yıl Müşterisi'
+            1: '301'
+            2: '1.000,00 TL'
+            3: '1.033,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '2.200,00 TL'
+            7: '2.533,00 TL'
+            8: ''
+            9: '3.233,00 TL'
+            10: '4.233,00 TL'
+          devirli:
+            0: 'Yıl Müşterisi'
+            1: '26'
+            2: '1.000,00 TL'
+            3: '3.233,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '0,00 TL'
+            7: '2.533,00 TL'
+            8: ''
+            9: '3.233,00 TL'
+            10: '4.233,00 TL'
+        1:
+          cari: 'POS Müşterisi'
+          devirsiz:
+            0: 'POS Müşterisi'
+            1: '218'
+            2: '0,00 TL'
+            3: '111,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '1.756,00 TL'
+            7: '1.867,00 TL'
+            8: ''
+            9: '1.867,00 TL'
+            10: '1.867,00 TL'
+          devirli:
+            0: 'POS Müşterisi'
+            1: '4'
+            2: '0,00 TL'
+            3: '1.867,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '0,00 TL'
+            7: '1.867,00 TL'
+            8: ''
+            9: '1.867,00 TL'
+            10: '1.867,00 TL'
+        2:
+          cari: 'Şüpheli Müşteri'
+          devirsiz:
+            0: 'Şüpheli Müşteri'
+            1: '126'
+            2: '0,00 TL'
+            3: '0,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '1.800,00 TL'
+            7: '1.800,00 TL'
+            8: '1.300,00 TL'
+            9: '1.800,00 TL'
+            10: '1.800,00 TL'
+          devirli:
+            0: 'Şüpheli Müşteri'
+            1: '4'
+            2: '0,00 TL'
+            3: '1.800,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '0,00 TL'
+            7: '1.800,00 TL'
+            8: '1.300,00 TL'
+            9: '1.800,00 TL'
+            10: '1.800,00 TL'
+        3:
+          cari: 'Avans Tedarikçisi'
+          devirsiz:
+            0: 'Avans Tedarikçisi'
+            1: '56'
+            2: '0,00 TL'
+            3: '0,00 TL'
+            4: '1.000,00 TL'
+            5: '0,00 TL'
+            6: '0,00 TL'
+            7: '1.000,00 TL'
+            8: ''
+            9: '1.000,00 TL'
+            10: '1.000,00 TL'
+          devirli:
+            0: 'Avans Tedarikçisi'
+            1: '4'
+            2: '0,00 TL'
+            3: '1.000,00 TL'
+            4: '0,00 TL'
+            5: '0,00 TL'
+            6: '0,00 TL'
+            7: '1.000,00 TL'
+            8: ''
+            9: '1.000,00 TL'
+            10: '1.000,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/devir-ktb-tur11-kabul.test.mjs:98:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı
+    not ok 5 - sadece-bakiye: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı
+      ---
+      duration_ms: 185.881144
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/devir-ktb-tur11-kabul.test.mjs:103:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   'Avans Tedarikçisi|2027-01-01|1000|in|unbilled',
+        -   'Avans Tedarikçisi|2026-11-10|1000|in|unbilled',
+            'Excel Öğrencisi|2026-11-15|600|in|plan',
+            'Excel Öğrencisi|2026-12-15|600|in|plan',
+            'Excel Öğrencisi|2027-01-15|600|in|plan',
+            'Mal Tedarikçisi|2026-12-28|1200|out|invoice',
+        +   'POS Müşterisi|2027-01-01|111|in|unbilled',
+        +   'POS Müşterisi|2027-01-01|1756|in|unbilled',
+        -   'POS Müşterisi|2026-06-01|1756|in|unbilled',
+        -   'POS Müşterisi|2026-12-31|111|in|unbilled',
+            'Taksitli Müşteri|2027-01-15|550|in|plan',
+        -   'Yıl Müşterisi|2026-03-10|2200|in|unbilled',
+            'Yıl Müşterisi|2026-12-10|700|in|invoice',
+        +   'Yıl Müşterisi|2027-01-01|2200|in|unbilled',
+            'Yıl Müşterisi|2027-01-02|333|in|unbilled',
+        +   'Şüpheli Müşteri|2027-01-01|500|in|unbilled'
+        -   'Şüpheli Müşteri|2026-09-01|500|in|unbilled'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'Avans Tedarikçisi|2026-11-10|1000|in|unbilled'
+        1: 'Excel Öğrencisi|2026-11-15|600|in|plan'
+        2: 'Excel Öğrencisi|2026-12-15|600|in|plan'
+        3: 'Excel Öğrencisi|2027-01-15|600|in|plan'
+        4: 'Mal Tedarikçisi|2026-12-28|1200|out|invoice'
+        5: 'POS Müşterisi|2026-06-01|1756|in|unbilled'
+        6: 'POS Müşterisi|2026-12-31|111|in|unbilled'
+        7: 'Taksitli Müşteri|2027-01-15|550|in|plan'
+        8: 'Yıl Müşterisi|2026-03-10|2200|in|unbilled'
+        9: 'Yıl Müşterisi|2026-12-10|700|in|invoice'
+        10: 'Yıl Müşterisi|2027-01-02|333|in|unbilled'
+        11: 'Şüpheli Müşteri|2026-09-01|500|in|unbilled'
+      actual:
+        0: 'Avans Tedarikçisi|2027-01-01|1000|in|unbilled'
+        1: 'Excel Öğrencisi|2026-11-15|600|in|plan'
+        2: 'Excel Öğrencisi|2026-12-15|600|in|plan'
+        3: 'Excel Öğrencisi|2027-01-15|600|in|plan'
+        4: 'Mal Tedarikçisi|2026-12-28|1200|out|invoice'
+        5: 'POS Müşterisi|2027-01-01|111|in|unbilled'
+        6: 'POS Müşterisi|2027-01-01|1756|in|unbilled'
+        7: 'Taksitli Müşteri|2027-01-15|550|in|plan'
+        8: 'Yıl Müşterisi|2026-12-10|700|in|invoice'
+        9: 'Yıl Müşterisi|2027-01-01|2200|in|unbilled'
+        10: 'Yıl Müşterisi|2027-01-02|333|in|unbilled'
+        11: 'Şüpheli Müşteri|2027-01-01|500|in|unbilled'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/devir-ktb-tur11-kabul.test.mjs:108:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 6 - KTB (d)(a) — v2.5.1'in GERÇEK verisinde devirli Alacak Yaşlandırma = devirsiz (iki seçenek)
+  ---
+  duration_ms: 7096.025223
+  type: 'suite'
+  location: '/root/destek-ortam/birlesik-d/mut/test/devir-ktb-tur11-kabul.test.mjs:59:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:27243) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27243) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27243) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27243) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTB (d)(b) — Nakit Akış Projeksiyonu 'Faturasız Cari Alacağı' AYIRT EDİCİ veriyle devirli = devirsiz
+    # Subtest: devirsiz (kâhin: programın devirsiz sayısı + elle hesap): F1 satırları 28.12 / 700 ve 01.10 / 1.400 — satır ÇIKIYOR (ders 59 ön koşulu)
+    ok 1 - devirsiz (kâhin: programın devirsiz sayısı + elle hesap): F1 satırları 28.12 / 700 ve 01.10 / 1.400 — satır ÇIKIYOR (ders 59 ön koşulu)
+      ---
+      duration_ms: 138.165403
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı
+    not ok 2 - borc-alacak: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı
+      ---
+      duration_ms: 248.461185
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/devir-ktb-tur11-kabul.test.mjs:167:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        'Faturasız Cari Alacağı' satırları
+        + actual - expected
+        
+          [
+        +   'F1 Dekontlu Cari|2027-01-01|1400|in|unbilled',
+        +   'F1 Dekontlu Cari|2027-01-01|700|in|unbilled',
+        +   'F2 Vadeli Dekontlu Cari|2027-01-01|1200|in|unbilled',
+        +   'F2 Vadeli Dekontlu Cari|2027-01-01|500|in|unbilled',
+        -   'F1 Dekontlu Cari|2026-10-01|1400|in|unbilled',
+        -   'F1 Dekontlu Cari|2026-12-28|700|in|unbilled',
+        -   'F2 Vadeli Dekontlu Cari|2026-09-15|1200|in|unbilled',
+        -   'F2 Vadeli Dekontlu Cari|2026-12-20|500|in|unbilled',
+            'F2 Vadeli Dekontlu Cari|2027-01-04|250|in|unbilled',
+        +   'F3 Fatura ve Dekont|2027-01-01|900|in|unbilled'
+        -   'F3 Fatura ve Dekont|2026-12-15|900|in|unbilled'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'F1 Dekontlu Cari|2026-10-01|1400|in|unbilled'
+        1: 'F1 Dekontlu Cari|2026-12-28|700|in|unbilled'
+        2: 'F2 Vadeli Dekontlu Cari|2026-09-15|1200|in|unbilled'
+        3: 'F2 Vadeli Dekontlu Cari|2026-12-20|500|in|unbilled'
+        4: 'F2 Vadeli Dekontlu Cari|2027-01-04|250|in|unbilled'
+        5: 'F3 Fatura ve Dekont|2026-12-15|900|in|unbilled'
+      actual:
+        0: 'F1 Dekontlu Cari|2027-01-01|1400|in|unbilled'
+        1: 'F1 Dekontlu Cari|2027-01-01|700|in|unbilled'
+        2: 'F2 Vadeli Dekontlu Cari|2027-01-01|1200|in|unbilled'
+        3: 'F2 Vadeli Dekontlu Cari|2027-01-01|500|in|unbilled'
+        4: 'F2 Vadeli Dekontlu Cari|2027-01-04|250|in|unbilled'
+        5: 'F3 Fatura ve Dekont|2027-01-01|900|in|unbilled'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/devir-ktb-tur11-kabul.test.mjs:172:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı
+    not ok 3 - sadece-bakiye: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı
+      ---
+      duration_ms: 277.416737
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/devir-ktb-tur11-kabul.test.mjs:167:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        'Faturasız Cari Alacağı' satırları
+        + actual - expected
+        
+          [
+        +   'F1 Dekontlu Cari|2027-01-01|1400|in|unbilled',
+        +   'F1 Dekontlu Cari|2027-01-01|700|in|unbilled',
+        +   'F2 Vadeli Dekontlu Cari|2027-01-01|1200|in|unbilled',
+        +   'F2 Vadeli Dekontlu Cari|2027-01-01|500|in|unbilled',
+        -   'F1 Dekontlu Cari|2026-10-01|1400|in|unbilled',
+        -   'F1 Dekontlu Cari|2026-12-28|700|in|unbilled',
+        -   'F2 Vadeli Dekontlu Cari|2026-09-15|1200|in|unbilled',
+        -   'F2 Vadeli Dekontlu Cari|2026-12-20|500|in|unbilled',
+            'F2 Vadeli Dekontlu Cari|2027-01-04|250|in|unbilled',
+        +   'F3 Fatura ve Dekont|2027-01-01|900|in|unbilled'
+        -   'F3 Fatura ve Dekont|2026-12-15|900|in|unbilled'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'F1 Dekontlu Cari|2026-10-01|1400|in|unbilled'
+        1: 'F1 Dekontlu Cari|2026-12-28|700|in|unbilled'
+        2: 'F2 Vadeli Dekontlu Cari|2026-09-15|1200|in|unbilled'
+        3: 'F2 Vadeli Dekontlu Cari|2026-12-20|500|in|unbilled'
+        4: 'F2 Vadeli Dekontlu Cari|2027-01-04|250|in|unbilled'
+        5: 'F3 Fatura ve Dekont|2026-12-15|900|in|unbilled'
+      actual:
+        0: 'F1 Dekontlu Cari|2027-01-01|1400|in|unbilled'
+        1: 'F1 Dekontlu Cari|2027-01-01|700|in|unbilled'
+        2: 'F2 Vadeli Dekontlu Cari|2027-01-01|1200|in|unbilled'
+        3: 'F2 Vadeli Dekontlu Cari|2027-01-01|500|in|unbilled'
+        4: 'F2 Vadeli Dekontlu Cari|2027-01-04|250|in|unbilled'
+        5: 'F3 Fatura ve Dekont|2027-01-01|900|in|unbilled'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/devir-ktb-tur11-kabul.test.mjs:172:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 7 - KTB (d)(b) — Nakit Akış Projeksiyonu 'Faturasız Cari Alacağı' AYIRT EDİCİ veriyle devirli = devirsiz
+  ---
+  duration_ms: 7261.646129
+  type: 'suite'
+  location: '/root/destek-ortam/birlesik-d/mut/test/devir-ktb-tur11-kabul.test.mjs:115:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..7
+# tests 23
+# suites 7
+# pass 13
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 34476.914198

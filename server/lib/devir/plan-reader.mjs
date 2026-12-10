@@ -20,7 +20,7 @@ import { voucherNoText } from "../ledger-vouchers.mjs";
 import { correctedThrough, createLockGuide } from "../lock-guide.mjs";
 import { dayAfter } from "./plan.mjs";
 import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
-import { tersKayitKSonrasiOlgusu } from "./preflight.mjs";
+import { kdvMahsupSonrasiAylar, tersKayitKSonrasiOlgusu } from "./preflight.mjs";
 
 /**
  * Şemadaki HER tablonun devirdeki sınıfı (tasarım §2; BAŞ MİMAR KARARI 27.11 (4): adı planda geçmeyen beş defter tablosu dahil). D dokunulmaz · O ortak katman · B ≤K budanır,
@@ -622,7 +622,10 @@ function preflightFacts({ store, ledger, live, K, today, accountList, names = ne
   facts.tersKayitKSonrasi = tersKayitKSonrasiOlgusu(store, K);
   facts.aralikMahsubu = { ay: month, yapildi: has(store, "vat_offsets") ? Boolean(store.get("SELECT 1 AS found FROM vat_offsets WHERE month = ? AND status = 'active'", month)) : false };
   // 2.5.2 D4a TUR 8 (İş 2 — S-D4A2-1 = A, kullanıcı 03.12.2026 06:35 UTC): K ve öncesinde dönemi kapanmış, KDV mahsubu yapılmamış aylar (ön denetim DURDURUR — preflight.mjs).
-  facts.kdvMahsupsuz = kdvMahsupsuzAylar({ store, live, K });
+  const kdvTablo = {};
+  facts.kdvMahsupsuz = kdvMahsupsuzAylar({ store, live, K, tablo: kdvTablo });
+  // 2.5.2 KTA-2 (b) — S-DKD2-2 = A: mahsuptan sonra değişmiş aylar (preflight.mjs kdvMahsupSonrasiAylar; aynı ay tablosu).
+  facts.kdvMahsupSonrasi = kdvMahsupSonrasiAylar({ months: kdvTablo.months, active: kdvTablo.active, K, lock: kdvTablo.lock });
   // ≤K içe aktarmalar (Geri Al'ı kapanacak) ve aktif tekrarlayan faturanın ≤K şablonu (G4 UYARIR).
   facts.iceAktarma = has(store, "plan_imports") ? { adet: Number(store.get(`SELECT COUNT(*) AS n FROM plan_imports WHERE ${PLAN_IMPORT_DAY} <= ? AND COALESCE(undone_at, '') = ''`, K).n) || 0 } : { adet: 0 };
   facts.gelenKutusu = has(store, "einvoice_inbox") && columns(store, "einvoice_inbox").has("state") ? { adet: Number(store.get("SELECT COUNT(*) AS n FROM einvoice_inbox WHERE state = 'new' AND issue_date <> '' AND issue_date <= ?", K).n) || 0 } : { adet: 0 };
@@ -655,7 +658,7 @@ function preflightFacts({ store, ledger, live, K, today, accountList, names = ne
  * belge (Aralık tarihli Ocak dönemli alış) durdurma nedeni DEĞİL — o ayın mahsubu yeni yılda yapılır. Dönüş: [{ ay, hesaplananMinor, indirilecekMinor, kilitli, sonrakiMahsuplar }] (ay sırası).
  * kilitli: ayın sonu Dönem Kilidi'nin içinde (mahsup fişi yazılamaz); sonrakiMahsuplar: bu aydan SONRAKİ etkin mahsupların ayları (sonraki ay mahsup edilmişken önceki ay mahsup edilemez).
  */
-export function kdvMahsupsuzAylar({ store, live, K }) {
+export function kdvMahsupsuzAylar({ store, live, K, tablo = null }) {
   if (!K || !Array.isArray(live)) return [];
   const base = devirYearsOfSetting(store.get("SELECT value FROM settings WHERE key = ?", DEVIR_YEARS_KEY)?.value || "").reduce((max, row) => (/^\d{4}-\d{2}-\d{2}$/.test(row.cutoff) && row.cutoff > max ? row.cutoff : max), "");
   const periods = has(store, "invoices") && columns(store, "invoices").has("vat_period")
@@ -680,6 +683,7 @@ export function kdvMahsupsuzAylar({ store, live, K }) {
   const active = has(store, "vat_offsets") ? store.all("SELECT month, in_minor AS inMinor FROM vat_offsets WHERE status = 'active' ORDER BY month") : [];
   const offsetMonths = new Set(active.map(row => row.month));
   const lock = store.get("SELECT value FROM settings WHERE key = 'ledger.lockedUntil'")?.value || "";
+  if (tablo) Object.assign(tablo, { months, lock, active: has(store, "vat_offsets") ? store.all("SELECT month, out_minor AS outMinor, in_minor AS inMinor FROM vat_offsets WHERE status = 'active' ORDER BY month") : [] });
   const out = [];
   for (const [ay, own] of [...months].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     if (!/^\d{4}-\d{2}$/.test(ay)) continue;

@@ -1,0 +1,7 @@
+test/kta2-kdv-mahsup-sonrasi-252.test.mjs
+test/kta2-yenile-denetim-252.test.mjs
+test/maliyet-bagsizlik.test.mjs
+test/rapor-220.test.mjs
+test/s229-acik-fatura-kart-payi-250.test.mjs
+test/s229-eski-surum-250.test.mjs
+test/yaslandirma-carisiz-evrak-250.test.mjs

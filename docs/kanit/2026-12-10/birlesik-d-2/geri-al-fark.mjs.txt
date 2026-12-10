@@ -1,0 +1,60 @@
+// Tanı: (e)-iv dosyasında Geri Al sonrası eski yılın devir öncesinden farkı — YENILE=1 ise arada Devri Yenile. Tablo başına satır farkı yazar.
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { DatabaseSync } from "node:sqlite";
+const ROOT = process.env.ROOT;
+const imp = p => import(pathToFileURL(path.join(ROOT, p)).href);
+const P = await imp("test/banka-220-pos-ortak.mjs");
+const { ROOT: R0, restart, takas } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+const { yenileBaslat } = await imp("test/fixtures/d4c2-yenile-ortak.mjs");
+const { bitir001 } = await imp("test/fixtures/d4c3-ortak.mjs");
+const { onBilgi, startGeriAl, waitUndo } = await imp("test/fixtures/devir-d4c1-ortak.mjs");
+const TABLES = ["accounts", "account_entries", "cash_entries", "stock_items", "stock_moves", "plans", "plan_entries", "cheques", "cheque_events", "invoices", "invoice_lines", "fin_events", "bank_lines", "ledger_vouchers", "ledger_voucher_lines", "doubtful_receivables"];
+const snap = file => {
+  const db = new DatabaseSync(file, { readOnly: true });
+  const out = {};
+  for (const t of TABLES) {
+    if (!db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?").get(t)) continue;
+    out[t] = db.prepare(`SELECT * FROM "${t}" ORDER BY rowid`).all().map(r => JSON.stringify(r));
+  }
+  out.settings = db.prepare("SELECT key, value FROM settings WHERE key IN ('devir.years','devir.archive','ledger.lockedUntil') ORDER BY key").all().map(r => JSON.stringify(r));
+  db.close();
+  return out;
+};
+const NOW1 = { time: "2027-01-05T10:00:00+03:00", fixed: true };
+const pay = { cash: [], cheques: [], endorse: [], rest: "open" };
+const L = (name, price) => ({ name, qty: 1, unitPrice: price, discountRate: 0, vatRate: 0 });
+const ctx = await P.bootBank({ now: { time: "2026-12-01T10:00:00+03:00", fixed: true } });
+const api = ctx.api;
+const acc = await P.openAcceptanceAccounts(api);
+const pos = await P.openPos(api, P.ziraatPos(acc.ziraat.id));
+const party = (await P.must("cari", api.post("/api/workspace/accounts", { name: "EIV Carisi", type: "customer" }))).id;
+ctx.server.clock.set("2026-12-30T10:00:00+03:00");
+const f1 = await P.must("F1", api.post("/api/workspace/invoices", { kind: "sale", accountId: party, issueDate: "2026-12-30", lines: [L("Hizmet F1", 800)], payment: { ...pay, dueDate: "2026-12-30" }, force: true }));
+if (!process.env.BOS) await P.must("POS", api.post(`/api/workspace/accounts/${party}/entries`, { kind: "in", method: "card", amount: "500", date: "2026-12-30", posId: pos.id, note: "POS", invoiceId: f1.id }));
+const live = ctx.server.app.config.dbPath;
+const before = snap(live);
+ctx.server.clock.set(NOW1.time);
+const { job } = await takas(api, { company: R0 });
+if (job.state !== "done") throw new Error("devir " + job.state);
+let side = await restart(ctx, { now: NOW1 });
+if (process.env.YENILE) {
+  const o = await yenileBaslat(side.api, R0, { ikinciOnay: true });
+  const d = await bitir001(side.api, o);
+  if (d.state !== "done") throw new Error("yenile " + JSON.stringify(d.nedenler));
+  side = await restart(side, { now: NOW1 });
+}
+const info = await P.must("ön bilgi", onBilgi(side.api, R0));
+const started = await startGeriAl(side.api, { kayitSayisi: info.sonrakiKayit?.toplam ?? 0 });
+const undo = await waitUndo(side.api, started.data.id);
+side = await restart(side, { now: NOW1 });
+const afterS = snap(live);
+const fark = {};
+for (const t of Object.keys(before)) {
+  const a = new Set(before[t]); const b = new Set(afterS[t] || []);
+  const gitti = before[t].filter(x => !b.has(x)); const geldi = (afterS[t] || []).filter(x => !a.has(x));
+  if (gitti.length || geldi.length) fark[t] = { gitti: gitti.map(x => x.slice(0, 600)), geldi: geldi.map(x => x.slice(0, 600)) };
+}
+console.log(JSON.stringify({ undo: undo.state, yenile: Boolean(process.env.YENILE), bos: Boolean(process.env.BOS), fark }, null, 1));
+await side.server.app.close();
+process.exit(0);

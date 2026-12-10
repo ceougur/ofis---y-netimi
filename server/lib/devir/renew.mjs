@@ -279,6 +279,20 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
       out.posIz[table] = Number(store.run(`UPDATE main.${table} SET devir_run = ?2 WHERE devir_run = ?3 AND event_id IN (${events})`, K, runId, oldRunId).changes) || 0;
     }
     if (has(store, "fin_events") && columnsOf(store, "fin_events").includes("devir_run")) out.posIz.fin_events = Number(store.run(`UPDATE main.fin_events SET devir_run = ?2 WHERE devir_run = ?3 AND id IN (${events})`, K, runId, oldRunId).changes) || 0;
+    // 2.5.2 birleşik tur D (2) — (e)-iv: iz satırının ≤K belge bağının arşiv başvurusu (apply.mjs posTraceBondsCut — budamada yazılır, Yenile budamayı yeniden koşmaz) yeni çalışmaya geçen iz
+    // satırıyla birlikte taşınır; yoksa 4. adım onu önceki devrin satırı diye siler ve bağ başvurusuz kalır (B1: bağ sessizce kopmaz).
+    if (has(store, "archive_refs")) {
+      let moved = 0;
+      for (const table of ["account_entries", "fin_events"]) {
+        if (!has(store, table) || !columnsOf(store, table).includes("devir_run")) continue;
+        moved += Number(store.run(
+          `UPDATE main.archive_refs SET devir_run = ?1, id = ?1 || substr(id, length(?2) + 1)
+            WHERE devir_run = ?2 AND src_table = ?3 AND substr(id, 1, length(?2) + 1) = ?2 || ':' AND src_id IN (SELECT id FROM main.${table} WHERE devir_run = ?1)`,
+          runId, oldRunId, table,
+        ).changes) || 0;
+      }
+      if (moved) out.posIz.archive_refs = moved;
+    }
   }
   // 4. Önceki devrin yazdıkları kalkar (yalnız devir izli satırlar; kullanıcı satırı devir_run = '').
   const voucher = removeDevirVouchers(store, oldRunId);

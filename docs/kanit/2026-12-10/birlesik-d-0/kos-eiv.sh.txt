@@ -1,0 +1,22 @@
+#!/bin/bash
+# Birleşik D — (e)-iv yeniden üretim (ana oturumun kos-eiv.sh'inin uyarlaması; kc37-olc.mjs AYNEN ya da 3. argüman).
+# Kullanım: kos-eiv.sh <ROOT> <çıktı.jsonl> [betik.mjs] [düzen listesi]
+R=$1; OUT=$2
+S=${3:-/home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec/docs/kanit/2026-12-10/birlesik-d-eiv/ana-kc37-olc.mjs.txt}
+SPECS=${4:-"iv:borc-alacak iv:sadece-bakiye ivB:borc-alacak ivB:sadece-bakiye"}
+B=/root/destek-ortam/birlesik-d/betik
+T=/root/destek-ortam/birlesik-d/tmp
+mkdir -p "$T"
+cp "$S" "$B/kc37-olc-$$.mjs" || exit 1
+: > "$OUT"
+for tz in UTC Europe/Istanbul; do
+  for spec in $SPECS; do
+    d=${spec%%:*}; o=${spec#*:}; b=""
+    if [ "$d" = ivB ]; then d=iv; b=1; fi
+    BAGSIZ=$b TZ=$tz TMPDIR=$T HUKUK_LICENSE_URL=http://127.0.0.1:9 ROOT=$R DUZEN=$d OPTION=$o timeout -k 5 300 bash /root/destek-ortam/yuk-kilit.sh node "$B/kc37-olc-$$.mjs" 2>"$B/son-stderr-$$.txt" | tail -1 > "$B/son-$$.json"
+    rc=${PIPESTATUS[0]}
+    python3 -I -c "import json,sys; o=json.loads(open(sys.argv[1]).read() or '{}'); o['BAGSIZ']=bool(sys.argv[2]); o['rc']=int(sys.argv[3]); o['tz']=sys.argv[4]; o['spec']=sys.argv[5]; print(json.dumps(o,ensure_ascii=False))" "$B/son-$$.json" "$b" "$rc" "$tz" "$spec" >> "$OUT"
+    echo "$tz $spec rc $rc"
+  done
+done
+rm -f "$B/kc37-olc-$$.mjs" "$B/son-$$.json" "$B/son-stderr-$$.txt"

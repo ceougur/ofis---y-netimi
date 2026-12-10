@@ -1,0 +1,32 @@
+{
+  "ad": "k6-statik-duzeltme-UTC",
+  "komut": "node --test test/banka-210-post-statik.test.mjs",
+  "commit": "d7c992cb062dc3e2414be05c8622500b1899711f",
+  "dal": "worktree-agent-a0c9b8990fb4467ec",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T21:06:45.260Z",
+  "sure_sn": 2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 6,
+    "gecen": 6,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/birlesik-d/kanit-10/2026-12-10/k6-statik-duzeltme-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec",
+  "ham_cikti_sha256": "555821a5c699fedef66c5d00912bbfb9b16799e9ba4ee2c0d0e79aa7310b3b34",
+  "ham_cikti_bayt": 1935
+}

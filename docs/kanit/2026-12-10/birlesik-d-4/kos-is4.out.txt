@@ -1,0 +1,12 @@
+birlesik-d-ktb-yeni-UTC rc=0
+birlesik-d-ktb-yeni-Europe_Istanbul rc=0
+birlesik-d-ktb-eski-UTC rc=1
+birlesik-d-ktb-eski-Europe_Istanbul rc=1
+birlesik-d-ktb-komsu-UTC rc=0
+birlesik-d-ktb-komsu-Europe_Istanbul rc=0
+birlesik-d-ktb-eski-Europe_Istanbul.log: # tests 11 # pass 7 # fail 4 # cancelled 0 
+birlesik-d-ktb-eski-UTC.log: # tests 11 # pass 7 # fail 4 # cancelled 0 
+birlesik-d-ktb-komsu-Europe_Istanbul.log: # tests 489 # pass 489 # fail 0 # cancelled 0 
+birlesik-d-ktb-komsu-UTC.log: # tests 489 # pass 489 # fail 0 # cancelled 0 
+birlesik-d-ktb-yeni-Europe_Istanbul.log: # tests 11 # pass 11 # fail 0 # cancelled 0 
+birlesik-d-ktb-yeni-UTC.log: # tests 11 # pass 11 # fail 0 # cancelled 0 

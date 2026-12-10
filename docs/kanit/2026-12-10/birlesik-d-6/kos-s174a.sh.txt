@@ -1,0 +1,14 @@
+#!/bin/bash
+# Birleşik D (6) s174a ölçümü: taraf (yeni / eski) × TZ × devir seçeneği. Çıktı /root/destek-ortam/birlesik-d/s174a-<taraf>-<tz>-<seçenek>.json
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec
+E=/root/destek-ortam/birlesik-d/eski
+for taraf in ${1:-yeni eski}; do
+  R=$W; [ "$taraf" = eski ] && R=$E
+  for tz in ${2:-UTC Europe/Istanbul}; do
+    for opt in ${3:-borc-alacak sadece-bakiye}; do
+      s=$(echo $tz | tr / _)
+      ( cd "$R" && ROOT=$R OPTION=$opt TZ=$tz TMPDIR=/root/destek-ortam/birlesik-d/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 timeout -k 5 900 bash /root/destek-ortam/yuk-kilit.sh node /root/destek-ortam/birlesik-d/betik/s174a-olc.mjs > /root/destek-ortam/birlesik-d/s174a-$taraf-$s-$opt.json 2>/root/destek-ortam/birlesik-d/s174a-$taraf-$s-$opt.err )
+      echo "$taraf $tz $opt rc=$?"
+    done
+  done
+done

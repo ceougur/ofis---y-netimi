@@ -1,0 +1,11 @@
+#!/bin/bash
+# kanit.mjs kos ile bir test dosyasını iki saat diliminde koşar. Kullanım: kanit-kos.sh <ad> <KANIT_DIR> <test dosyası (göreli)> [ROOT]
+AD=$1; KD=$2; T=$3; R=${4:-/home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec}
+mkdir -p "$KD"
+cd "$R" || exit 1
+for tz in UTC Europe/Istanbul; do
+  s=$(echo $tz | tr / _)
+  TZ=$tz TMPDIR=/root/destek-ortam/birlesik-d/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$KD timeout -k 5 1700 bash /root/destek-ortam/yuk-kilit.sh node /home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec/tools/kanit.mjs kos "$AD-$s" -- node --test "$T" > /dev/null 2>&1
+  echo "$AD-$s rc=$?"
+  grep -hE "^# (tests|pass|fail|cancelled)" "$KD/$AD-$s.log" 2>/dev/null | tr '\n' ' '; echo
+done
