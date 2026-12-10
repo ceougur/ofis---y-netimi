@@ -1,0 +1,71 @@
+{
+ "kip": "2.5.0",
+ "ozet": [
+  {
+   "ad": "d77-c5c-pos-iadesi-sus",
+   "toplam": 55,
+   "fark": 3,
+   "bulgu": 1,
+   "bilinen": 0
+  },
+  {
+   "ad": "d83-c5c-s-kc37-1-pos-iade-ayri-kalem-08-01",
+   "toplam": 34,
+   "fark": 1,
+   "bulgu": 1,
+   "bilinen": 0
+  },
+  {
+   "ad": "d84-c5c-s-kc37-1-pos-iade-ayri-kalem-20-01",
+   "toplam": 35,
+   "fark": 1,
+   "bulgu": 1,
+   "bilinen": 0
+  },
+  {
+   "ad": "d85-c5c-s-kc37-1-sus-kalanlar",
+   "toplam": 40,
+   "fark": 1,
+   "bulgu": 1,
+   "bilinen": 0
+  }
+ ],
+ "oncekiKural": "2.4.9",
+ "degisen": [
+  {
+   "senaryo": "d77-c5c-pos-iadesi-sus",
+   "adet": 25
+  },
+  {
+   "senaryo": "d83-c5c-s-kc37-1-pos-iade-ayri-kalem-08-01",
+   "adet": 11
+  },
+  {
+   "senaryo": "d84-c5c-s-kc37-1-pos-iade-ayri-kalem-20-01",
+   "adet": 11
+  },
+  {
+   "senaryo": "d85-c5c-s-kc37-1-sus-kalanlar",
+   "adet": 17
+  }
+ ],
+ "farkSinifi": {
+  "ic": 0,
+  "ks9": 0,
+  "dis": 6
+ },
+ "genelToplam": 164,
+ "genelFark": 6,
+ "okumaHatasi": 0,
+ "kacan": 0,
+ "bilinen": 0,
+ "bilinenKayitlar": [],
+ "bilinenListesiHatalari": [],
+ "atlanan": [],
+ "gecersizDenetim": [],
+ "goIsareti": [],
+ "yapimAsamasi": 0,
+ "yapimAsamasiDenetim": 0,
+ "yapimAsamasiKayitlar": [],
+ "yapimAsamasiListesiHatalari": []
+}

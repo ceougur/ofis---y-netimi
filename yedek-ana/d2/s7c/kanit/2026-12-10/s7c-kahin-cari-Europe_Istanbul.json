@@ -1,0 +1,158 @@
+{
+  "ad": "s7c-kahin-cari-Europe_Istanbul",
+  "komut": "npm run test:kahin-cari",
+  "commit": "3ce43bafaa8b88d8272cd7b2e90d507d068b4156",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T15:18:23.278Z",
+  "sure_sn": 692.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 30111,
+    "gecen": 30065,
+    "basarisiz": 46,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 46 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "[BULGU BAŞ MİMAR · SINIF DIŞI] k1:hareket:i4:beklenen: program \"okunamadı\" · kâhin \"\" (K6.2 hareketlerde Beklenen Ödeme Tarihi (boş = yok))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR · SINIF DIŞI] k1:hareket:i4:kalan: program \"okunamadı\" · kâhin 10000 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR · SINIF DIŞI] k1:hareket:i4:vade: program \"okunamadı\" · kâhin \"\" (K6.2 hareketlerde Vade Tarihi (boş = yok))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR · SINIF DIŞI] k1:hareket:i4:var: program \"okunamadı\" · kâhin true (K6.4 Silinenler / geri yükleme (kayıt kimliği aynı))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE YAYGIN] k1:projeksiyon:hareket:i4: program \"okunamadı\" · kâhin {\"amount\":10000,\"date\":\"2026-11-05\",\"direction\":\"in\"} (KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:takvim:hareket:i4: program \"okunamadı\" · kâhin {\"amount\":10000,\"cari\":\"C4\",\"days\":-27,\"direction\":\"in\",\"dueDate\":\"2026-11-05\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Cahit Kilitli POS\",\"state\":\"overdue\"} (K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; ta",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:vadeTakip:hareket:i4: program \"okunamadı\" · kâhin {\"amount\":10000,\"date\":\"2026-11-05\",\"direction\":\"in\"} (K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:projeksiyon:cari: program \"tuttu\" · kâhin 0 (YAPIM AŞAMASI KAPANDI — listeden silin (Cari kâhini 36; liste program 1))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:takvim:cariKalemSayisi: program \"tuttu\" · kâhin 0 (YAPIM AŞAMASI KAPANDI — listeden silin (Cari kâhini 36; liste program 1))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · SINIF DIŞI] k1:kart:KS:odenen: program 30000 · kâhin 0 (C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı t",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:cari:S:gecikmis: program \"tuttu\" · kâhin 30000 (YAPIM AŞAMASI KAPANDI — listeden silin (KTA-2 — S-K4B3-2 = B borç sırası (d81); liste program 0))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:fatura:SKF2:acik: program \"tuttu\" · kâhin 30000 (YAPIM AŞAMASI KAPANDI — listeden silin (KTA-2 — S-K4B3-2 = B borç sırası (d81); liste program 0))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:fatura:SKF2:gosterilen: program \"tuttu\" · kâhin 30000 (YAPIM AŞAMASI KAPANDI — listeden silin (KTA-2 — S-K4B3-2 = B borç sırası (d81); liste program 0))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:fatura:SKF2:liste:gosterilen: program \"tuttu\" · kâhin 30000 (YAPIM AŞAMASI KAPANDI — listeden silin (KTA-2 — S-K4B3-2 = B borç sırası (d81); liste program 0))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:fatura:SKF:acik: program \"tuttu\" · kâhin 30000 (YAPIM AŞAMASI KAPANDI — listeden silin (KTA-2 — S-K4B3-2 = B borç sırası (d81); liste program 60000))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:fatura:SKF:kartta: program \"tuttu\" · kâhin 30000 (YAPIM AŞAMASI KAPANDI — listeden silin (KTA-2 — S-K4B3-2 = B borç sırası (d81); liste program 60000))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:kart:KS:kalan: program \"tuttu\" · kâhin 30000 (YAPIM AŞAMASI KAPANDI — listeden silin (KTA-2 — S-K4B3-2 = B borç sırası (d81); liste program 60000))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:takvim:fatura:SKF2: program \"tuttu\" · kâhin {\"amount\":30000,\"direction\":\"in\"} (YAPIM AŞAMASI KAPANDI — listeden silin (KTA-2 — S-K4B3-2 = B borç sırası (d81); liste program \"yok\"))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE AJAN · SINIF DIŞI] k1:fatura:SIP:acik: program 0 · kâhin 30000 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE AJAN] k1:fatura:SIP:gosterilen: program 0 · kâhin 30000 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE AJAN] k1:fatura:SIP:liste:gosterilen: program 0 · kâhin 30000 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR · SINIF DIŞI] k1:hareket:i1:beklenen: program \"okunamadı\" · kâhin \"\" (K6.2 hareketlerde Beklenen Ödeme Tarihi (boş = yok))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR · SINIF DIŞI] k1:hareket:i1:kalan: program \"okunamadı\" · kâhin 20000 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR · SINIF DIŞI] k1:hareket:i1:vade: program \"okunamadı\" · kâhin \"\" (K6.2 hareketlerde Vade Tarihi (boş = yok))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR · SINIF DIŞI] k1:hareket:i1:var: program \"okunamadı\" · kâhin true (K6.4 Silinenler / geri yükleme (kayıt kimliği aynı))",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/s7c/kanit/2026-12-10/s7c-kahin-cari-Europe_Istanbul.log",
+  "klasor": "/root/destek-ortam/ana-yk/s7c",
+  "ham_cikti_sha256": "be8b6ca3d17b848edc94d3c265634284df6bae6a23e560f92cd18a2f4720a538",
+  "ham_cikti_bayt": 118026
+}

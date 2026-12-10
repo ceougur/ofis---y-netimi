@@ -1,0 +1,33 @@
+{
+ "toplam": 55,
+ "farklar": [
+  {
+   "anahtar": "k1:hareket:i4:kalan",
+   "beklenen": 10000,
+   "program": "alan yok",
+   "etiket": "BAŞ MİMAR",
+   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:projeksiyon:cari",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Cari kâhini 36; liste program 1)"
+  },
+  {
+   "anahtar": "k1:takvim:cariKalemSayisi",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Cari kâhini 36; liste program 1)"
+  }
+ ],
+ "bilinen": [],
+ "hatalar": [],
+ "yapimAsamasi": []
+}

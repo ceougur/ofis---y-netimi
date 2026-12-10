@@ -1,0 +1,17 @@
+{
+ "toplam": 35,
+ "farklar": [
+  {
+   "anahtar": "k1:hareket:i1:kalan",
+   "beklenen": 20000,
+   "program": "alan yok",
+   "etiket": "BAŞ MİMAR",
+   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  }
+ ],
+ "bilinen": [],
+ "hatalar": [],
+ "yapimAsamasi": []
+}
