@@ -1,0 +1,218 @@
+[
+ {
+  "mutant": "M01-stok-listesi-suzgeci",
+  "dosya": "server/routes/stock.mjs",
+  "testler": [
+   "test/devir-ktapos2.test.mjs"
+  ],
+  "cikis": 1,
+  "sayilar": {
+   "tests": 40,
+   "pass": 4,
+   "fail": 2,
+   "cancelled": 34
+  },
+  "durum": "ÖLDÜ",
+  "kiranlar": [
+   "1 - ön koşul (veri tabanı): K'de bekleyen kayıt tahsilatı (1.800 kısmi + 500) ve stok satışı (600 kısmi + 300 + 320); ön izleme durmadan biter",
+   "2 - Devir Raporu: 'Bekleyen POS' — Ziraat 1.400 (kayıt 900 + Toner 200 + 300; komisyon 45 + 7 + 7,50), Kuruluş 820 (kayıt 500 + Kağıt 320), alt TOPLAM",
+   "3 - borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)",
+   "4 - borc-alacak: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c",
+   "5 - borc-alacak: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)",
+   "6 - borc-alacak: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka"
+  ],
+  "sn": 13
+ },
+ {
+  "mutant": "M02-stok-degerleme-suzgeci",
+  "dosya": "server/lib/stock-valuation.mjs",
+  "testler": [
+   "test/devir-ktapos2.test.mjs"
+  ],
+  "cikis": 1,
+  "sayilar": {
+   "tests": 40,
+   "pass": 36,
+   "fail": 4,
+   "cancelled": 0
+  },
+  "durum": "ÖLDÜ",
+  "kiranlar": [
+   "8 - borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli ",
+   "15 - sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devir",
+   "1 - KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürü",
+   "8 - borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli ",
+   "15 - sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devir",
+   "2 - KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.4.4 "
+  ],
+  "sn": 25
+ },
+ {
+  "mutant": "M03-stok-ozet-suzgeci",
+  "dosya": "server/routes/report-center.mjs",
+  "testler": [
+   "test/devir-ktapos2.test.mjs"
+  ],
+  "cikis": 1,
+  "sayilar": {
+   "tests": 40,
+   "pass": 36,
+   "fail": 4,
+   "cancelled": 0
+  },
+  "durum": "ÖLDÜ",
+  "kiranlar": [
+   "8 - borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli ",
+   "15 - sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devir",
+   "1 - KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürü",
+   "8 - borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli ",
+   "15 - sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devir",
+   "2 - KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.4.4 "
+  ],
+  "sn": 25
+ },
+ {
+  "mutant": "M04-kullanici-raporu-suzgeci",
+  "dosya": "server/routes/workspace.mjs",
+  "testler": [
+   "test/devir-ktapos2.test.mjs"
+  ],
+  "cikis": 1,
+  "sayilar": {
+   "tests": 40,
+   "pass": 35,
+   "fail": 5,
+   "cancelled": 0
+  },
+  "durum": "ÖLDÜ",
+  "kiranlar": [
+   "9 - borc-alacak: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez",
+   "16 - sadece-bakiye: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez",
+   "1 - KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürü",
+   "9 - borc-alacak: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez",
+   "16 - sadece-bakiye: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez",
+   "2 - KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.4.4 "
+  ],
+  "sn": 24
+ },
+ {
+  "mutant": "M05-kayit-tahsilatlari-suzgeci",
+  "dosya": "server/routes/report-center.mjs",
+  "testler": [
+   "test/devir-ktapos2.test.mjs"
+  ],
+  "cikis": 1,
+  "sayilar": {
+   "tests": 40,
+   "pass": 36,
+   "fail": 4,
+   "cancelled": 0
+  },
+  "durum": "ÖLDÜ",
+  "kiranlar": [
+   "9 - borc-alacak: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez",
+   "16 - sadece-bakiye: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez",
+   "1 - KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürü",
+   "9 - borc-alacak: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez",
+   "16 - sadece-bakiye: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez",
+   "2 - KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.4.4 "
+  ],
+  "sn": 25
+ },
+ {
+  "mutant": "M06-stok-karti-suzgeci",
+  "dosya": "server/routes/stock.mjs",
+  "testler": [
+   "test/devir-ktapos2.test.mjs"
+  ],
+  "cikis": 1,
+  "sayilar": {
+   "tests": 40,
+   "pass": 36,
+   "fail": 4,
+   "cancelled": 0
+  },
+  "durum": "ÖLDÜ",
+  "kiranlar": [
+   "8 - borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli ",
+   "15 - sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devir",
+   "1 - KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürü",
+   "8 - borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli ",
+   "15 - sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devir",
+   "2 - KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.4.4 "
+  ],
+  "sn": 25
+ },
+ {
+  "mutant": "M07-mutabakat-stok-iz-miktara",
+  "dosya": "server/lib/integrity.mjs",
+  "testler": [
+   "test/devir-ktapos2.test.mjs"
+  ],
+  "cikis": 1,
+  "sayilar": {
+   "tests": 40,
+   "pass": 4,
+   "fail": 2,
+   "cancelled": 34
+  },
+  "durum": "ÖLDÜ",
+  "kiranlar": [
+   "1 - ön koşul (veri tabanı): K'de bekleyen kayıt tahsilatı (1.800 kısmi + 500) ve stok satışı (600 kısmi + 300 + 320); ön izleme durmadan biter",
+   "2 - Devir Raporu: 'Bekleyen POS' — Ziraat 1.400 (kayıt 900 + Toner 200 + 300; komisyon 45 + 7 + 7,50), Kuruluş 820 (kayıt 500 + Kağıt 320), alt TOPLAM",
+   "3 - borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)",
+   "4 - borc-alacak: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c",
+   "5 - borc-alacak: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)",
+   "6 - borc-alacak: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka"
+  ],
+  "sn": 15
+ },
+ {
+  "mutant": "M08-iz-iki-kez-519",
+  "dosya": "server/lib/bank/pos-commission.mjs",
+  "testler": [
+   "test/devir-ktapos2.test.mjs"
+  ],
+  "cikis": 1,
+  "sayilar": {
+   "tests": 40,
+   "pass": 4,
+   "fail": 2,
+   "cancelled": 34
+  },
+  "durum": "ÖLDÜ",
+  "kiranlar": [
+   "1 - ön koşul (veri tabanı): K'de bekleyen kayıt tahsilatı (1.800 kısmi + 500) ve stok satışı (600 kısmi + 300 + 320); ön izleme durmadan biter",
+   "2 - Devir Raporu: 'Bekleyen POS' — Ziraat 1.400 (kayıt 900 + Toner 200 + 300; komisyon 45 + 7 + 7,50), Kuruluş 820 (kayıt 500 + Kağıt 320), alt TOPLAM",
+   "3 - borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)",
+   "4 - borc-alacak: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c",
+   "5 - borc-alacak: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)",
+   "6 - borc-alacak: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka"
+  ],
+  "sn": 13
+ },
+ {
+  "mutant": "M09-iz-defterde-iki-kez",
+  "dosya": "server/routes/ledger.mjs",
+  "testler": [
+   "test/devir-ktapos2.test.mjs"
+  ],
+  "cikis": 1,
+  "sayilar": {
+   "tests": 40,
+   "pass": 4,
+   "fail": 2,
+   "cancelled": 34
+  },
+  "durum": "ÖLDÜ",
+  "kiranlar": [
+   "1 - ön koşul (veri tabanı): K'de bekleyen kayıt tahsilatı (1.800 kısmi + 500) ve stok satışı (600 kısmi + 300 + 320); ön izleme durmadan biter",
+   "2 - Devir Raporu: 'Bekleyen POS' — Ziraat 1.400 (kayıt 900 + Toner 200 + 300; komisyon 45 + 7 + 7,50), Kuruluş 820 (kayıt 500 + Kağıt 320), alt TOPLAM",
+   "3 - borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)",
+   "4 - borc-alacak: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c",
+   "5 - borc-alacak: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)",
+   "6 - borc-alacak: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka"
+  ],
+  "sn": 14
+ }
+]

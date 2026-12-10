@@ -1,0 +1,476 @@
+TAP version 13
+# Subtest: KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden
+    # Subtest: ön koşul (veri tabanı): K'de bekleyen kayıt tahsilatı (1.800 kısmi + 500) ve stok satışı (600 kısmi + 300 + 320); ön izleme durmadan biter
+    ok 1 - ön koşul (veri tabanı): K'de bekleyen kayıt tahsilatı (1.800 kısmi + 500) ve stok satışı (600 kısmi + 300 + 320); ön izleme durmadan biter
+      ---
+      duration_ms: 3.125682
+      type: 'test'
+      ...
+    # Subtest: Devir Raporu: 'Bekleyen POS' — Ziraat 1.400 (kayıt 900 + Toner 200 + 300; komisyon 45 + 7 + 7,50), Kuruluş 820 (kayıt 500 + Kağıt 320), alt TOPLAM
+    ok 2 - Devir Raporu: 'Bekleyen POS' — Ziraat 1.400 (kayıt 900 + Toner 200 + 300; komisyon 45 + 7 + 7,50), Kuruluş 820 (kayıt 500 + Kağıt 320), alt TOPLAM
+      ---
+      duration_ms: 0.184636
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+    not ok 3 - borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+      ---
+      duration_ms: 21.235393
+      type: 'test'
+      location: '/root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:232:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + [
+        +   [
+        +     'ledger:rule-diff',
+        +     [
+        +       'payment:payment-8e2a2834-95d3-42a9-8ad8-cd3afcff8d75 (15.09.2026) · donmuş defterde yok',
+        +       'stock:smove-d29caf76-a969-45fe-88fb-1afc490e578e (15.10.2026) · donmuş defterde yok',
+        +       'payment:payment-027597ed-8fd5-4371-91ce-7ad88cc1a371 (30.12.2026) · donmuş defterde yok',
+        +       'stock:smove-421272de-68a3-4f50-b2e0-326a726f219f (30.12.2026) · donmuş defterde yok',
+        +       'stock:smove-e125aea8-5696-45c2-b71a-f0df9d73fbe0 (30.12.2026) · donmuş defterde yok'
+        +     ]
+        +   ]
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0:
+          0: 'ledger:rule-diff'
+          1:
+            0: 'payment:payment-8e2a2834-95d3-42a9-8ad8-cd3afcff8d75 (15.09.2026) · donmuş defterde yok'
+            1: 'stock:smove-d29caf76-a969-45fe-88fb-1afc490e578e (15.10.2026) · donmuş defterde yok'
+            2: 'payment:payment-027597ed-8fd5-4371-91ce-7ad88cc1a371 (30.12.2026) · donmuş defterde yok'
+            3: 'stock:smove-421272de-68a3-4f50-b2e0-326a726f219f (30.12.2026) · donmuş defterde yok'
+            4: 'stock:smove-e125aea8-5696-45c2-b71a-f0df9d73fbe0 (30.12.2026) · donmuş defterde yok'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:236:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: borc-alacak: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+    not ok 4 - borc-alacak: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+      ---
+      duration_ms: 1.23447
+      type: 'test'
+      location: '/root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:239:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+              'DOSYA-K1',
+              900,
+              '2026-09-15',
+        +     ''
+        -     'pos'
+            ],
+            [
+              'DOSYA-K2',
+              500,
+              '2026-12-30',
+        +     ''
+        -     'pos'
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'DOSYA-K1'
+          1: 900
+          2: '2026-09-15'
+          3: 'pos'
+        1:
+          0: 'DOSYA-K2'
+          1: 500
+          2: '2026-12-30'
+          3: 'pos'
+      actual:
+        0:
+          0: 'DOSYA-K1'
+          1: 900
+          2: '2026-09-15'
+          3: ''
+        1:
+          0: 'DOSYA-K2'
+          1: 500
+          2: '2026-12-30'
+          3: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:242:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: borc-alacak: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+    ok 5 - borc-alacak: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+      ---
+      duration_ms: 0.167412
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+    not ok 6 - borc-alacak: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+      ---
+      duration_ms: 0.243747
+      type: 'test'
+      location: '/root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:256:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        0 !== 222000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 222000
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:259:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: borc-alacak: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+    ok 7 - borc-alacak: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+      ---
+      duration_ms: 5.273779
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+    not ok 8 - borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+      ---
+      duration_ms: 0.612896
+      type: 'test'
+      location: '/root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:276:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            'Kağıt': [
+        +     12,
+        +     60000
+        -     16,
+        -     80000
+            ],
+            Toner: [
+        +     0,
+        +     0
+        -     5,
+        -     50000
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        Kağıt:
+          0: 16
+          1: 80000
+        Toner:
+          0: 5
+          1: 50000
+      actual:
+        Kağıt:
+          0: 12
+          1: 60000
+        Toner:
+          0: 0
+          1: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:280:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: borc-alacak: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+    not ok 9 - borc-alacak: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+      ---
+      duration_ms: 2.960951
+      type: 'test'
+      location: '/root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:297:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        1400 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 1400
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:301:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+    not ok 10 - sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+      ---
+      duration_ms: 14.624247
+      type: 'test'
+      location: '/root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:232:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + [
+        +   [
+        +     'ledger:rule-diff',
+        +     [
+        +       'payment:payment-8e2a2834-95d3-42a9-8ad8-cd3afcff8d75 (15.09.2026) · donmuş defterde yok',
+        +       'stock:smove-d29caf76-a969-45fe-88fb-1afc490e578e (15.10.2026) · donmuş defterde yok',
+        +       'payment:payment-027597ed-8fd5-4371-91ce-7ad88cc1a371 (30.12.2026) · donmuş defterde yok',
+        +       'stock:smove-421272de-68a3-4f50-b2e0-326a726f219f (30.12.2026) · donmuş defterde yok',
+        +       'stock:smove-e125aea8-5696-45c2-b71a-f0df9d73fbe0 (30.12.2026) · donmuş defterde yok'
+        +     ]
+        +   ]
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0:
+          0: 'ledger:rule-diff'
+          1:
+            0: 'payment:payment-8e2a2834-95d3-42a9-8ad8-cd3afcff8d75 (15.09.2026) · donmuş defterde yok'
+            1: 'stock:smove-d29caf76-a969-45fe-88fb-1afc490e578e (15.10.2026) · donmuş defterde yok'
+            2: 'payment:payment-027597ed-8fd5-4371-91ce-7ad88cc1a371 (30.12.2026) · donmuş defterde yok'
+            3: 'stock:smove-421272de-68a3-4f50-b2e0-326a726f219f (30.12.2026) · donmuş defterde yok'
+            4: 'stock:smove-e125aea8-5696-45c2-b71a-f0df9d73fbe0 (30.12.2026) · donmuş defterde yok'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:236:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+    not ok 11 - sadece-bakiye: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+      ---
+      duration_ms: 0.487805
+      type: 'test'
+      location: '/root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:239:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+              'DOSYA-K1',
+              900,
+              '2026-09-15',
+        +     ''
+        -     'pos'
+            ],
+            [
+              'DOSYA-K2',
+              500,
+              '2026-12-30',
+        +     ''
+        -     'pos'
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'DOSYA-K1'
+          1: 900
+          2: '2026-09-15'
+          3: 'pos'
+        1:
+          0: 'DOSYA-K2'
+          1: 500
+          2: '2026-12-30'
+          3: 'pos'
+      actual:
+        0:
+          0: 'DOSYA-K1'
+          1: 900
+          2: '2026-09-15'
+          3: ''
+        1:
+          0: 'DOSYA-K2'
+          1: 500
+          2: '2026-12-30'
+          3: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:242:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+    ok 12 - sadece-bakiye: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+      ---
+      duration_ms: 0.145503
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+    not ok 13 - sadece-bakiye: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+      ---
+      duration_ms: 0.085197
+      type: 'test'
+      location: '/root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:256:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        0 !== 222000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 222000
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:259:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+    ok 14 - sadece-bakiye: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+      ---
+      duration_ms: 5.293244
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+    not ok 15 - sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+      ---
+      duration_ms: 0.346005
+      type: 'test'
+      location: '/root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:276:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            'Kağıt': [
+        +     12,
+        +     60000
+        -     16,
+        -     80000
+            ],
+            Toner: [
+        +     0,
+        +     0
+        -     5,
+        -     50000
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        Kağıt:
+          0: 16
+          1: 80000
+        Toner:
+          0: 5
+          1: 50000
+      actual:
+        Kağıt:
+          0: 12
+          1: 60000
+        Toner:
+          0: 0
+          1: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:280:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+    not ok 16 - sadece-bakiye: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+      ---
+      duration_ms: 2.402329
+      type: 'test'
+      location: '/root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:297:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        1400 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 1400
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:301:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: iz satırları yeni yılda düzenlenemez / silinemez (dönem kilidi): kayıt tahsilatı izi ve stok satışı izi reddedilir, satırlar yerinde
+    not ok 17 - iz satırları yeni yılda düzenlenemez / silinemez (dönem kilidi): kayıt tahsilatı izi ve stok satışı izi reddedilir, satırlar yerinde
+      ---
+      duration_ms: 0.503949
+      type: 'test'
+      location: '/root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:315:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'id')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:320:57)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..17
+not ok 1 - KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden
+  ---
+  duration_ms: 5185.414649
+  type: 'suite'
+  location: '/root/destek-ortam/ktapos2/birlesim-kc38/test/devir-ktapos2.test.mjs:171:60'
+  failureType: 'subtestsFailed'
+  error: '11 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 17
+# suites 1
+# pass 6
+# fail 11
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5540.357762

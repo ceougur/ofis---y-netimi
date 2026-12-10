@@ -1,0 +1,27 @@
+import sys
+p = sys.argv[1]
+s = open(p).read()
+a = '''      const rn = await start(process.env.OLC_YENILE_URL || "/api/admin/devir/yenile", { company: "sirket-001" });'''
+b = '''      const rn = await start(process.env.OLC_YENILE_URL || "/api/admin/devir/yenile", { company: "sirket-001", uyari: true, gerekce: "Hız ölçümü için yenileme denemesi", ikinciOnay: true });'''
+assert s.count(a) == 1
+s = s.replace(a, b)
+a2 = '''      console.log(`Devri Yenile ${rj.state} ${out.yenileMs} ms · ${JSON.stringify(rj.nedenler || rj.error || "").slice(0, 600)}`);
+    }'''
+b2 = '''      console.log(`Devri Yenile ${rj.state} ${out.yenileMs} ms · ${JSON.stringify(rj.nedenler || rj.error || "").slice(0, 600)}`);
+      if (rj.state === "done") {
+        await app.close();
+        const s3 = performance.now();
+        ({ app, client } = await open());
+        out.yenileAcilisMs = Math.round(performance.now() - s3);
+        const colOf2 = (t, c) => app.store.all(`PRAGMA table_info(${t})`).some(row => row.name === c);
+        out.yenileIz = { payments: colOf2("payments", "devir_role") ? app.store.get("SELECT COUNT(*) AS n FROM payments WHERE devir_role = 'pos'").n : null, stock_moves: colOf2("stock_moves", "devir_role") ? app.store.get("SELECT COUNT(*) AS n FROM stock_moves WHERE devir_role = 'pos'").n : null };
+        const s4 = performance.now();
+        const mut2 = body(await client.get("/api/workspace/ledger/integrity"));
+        out.yenileMutabakat = { ms: Math.round(performance.now() - s4), kirmizi: (mut2?.checks || []).filter(check => check.ok === false).map(check => check.code) };
+        console.log(`Devri Yenile sonrası açılış ${out.yenileAcilisMs} ms · iz ${JSON.stringify(out.yenileIz)} · Mutabakat ${JSON.stringify(out.yenileMutabakat)}`);
+      }
+    }'''
+assert s.count(a2) == 1
+s = s.replace(a2, b2)
+open(p, "w").write(s)
+print("tamam")

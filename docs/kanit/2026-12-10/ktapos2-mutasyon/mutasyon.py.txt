@@ -1,0 +1,57 @@
+import json, os, subprocess, sys, time
+# KTA-POS2 mutasyon sürücüsü. Kullanım: python3 -I mutasyon.py <kopya kökü> <TZ> <çıktı.json> [mutant adları…]
+# Her mutant: dosyada TEK yerde değiştir → seçili testleri koş (yük sarıcısıyla) → dosyayı geri yaz. Yaşayan mutant = eksik test.
+root, tz, out = sys.argv[1], sys.argv[2], sys.argv[3]
+only = set(sys.argv[4:])
+T_KABUL = "test/devir-ktapos2.test.mjs"
+T_KTAPOS = "test/devir-ktapos.test.mjs"
+T_GOC = "test/devir-ktapos2-goc.test.mjs"
+M = [
+    ("M01-stok-listesi-suzgeci", "server/routes/stock.mjs", 'FROM stock_moves WHERE 1 = 1${stockTrace("")} ORDER BY date, created_at`', 'FROM stock_moves WHERE 1 = 1 ORDER BY date, created_at`', [T_KABUL]),
+    ("M02-stok-degerleme-suzgeci", "server/lib/stock-valuation.mjs", '''const posTrace = hasColumn(store, "stock_moves", "devir_role") ? " WHERE m.devir_role = ''" : "";''', 'const posTrace = "";', [T_KABUL]),
+    ("M03-stok-ozet-suzgeci", "server/routes/report-center.mjs", '''FROM stock_moves${store.all("PRAGMA table_info(stock_moves)").some(column => column.name === "devir_role") ? " WHERE devir_role = ''" : ""} GROUP BY ite''', "FROM stock_moves GROUP BY ite", [T_KABUL]),
+    ("M04-kullanici-raporu-suzgeci", "server/routes/workspace.mjs", 'SELECT amount, created_by FROM payments${paymentTrace("", "WHERE")}', "SELECT amount, created_by FROM payments", [T_KABUL]),
+    ("M05-kayit-tahsilatlari-suzgeci", "server/routes/report-center.mjs", '''(? = '' OR p.date <= ?)${store.all("PRAGMA table_info(payments)").some(column => column.name === "devir_role") ? " AND p.devir_role = ''" : ""}''', "(? = '' OR p.date <= ?)", [T_KABUL]),
+    ("M06-stok-karti-suzgeci", "server/routes/stock.mjs", 'WHERE m.item_id = ?${stockTrace("m.")} ORDER BY', "WHERE m.item_id = ? ORDER BY", [T_KABUL]),
+    ("M07-mutabakat-stok-iz-miktara", "server/lib/integrity.mjs", '''FROM stock_moves${hasColumn("stock_moves", "devir_role") ? " WHERE devir_role = ''" : ""} GROUP BY item_id`).map(row => [row.id, row.qty]));''', "FROM stock_moves GROUP BY item_id`).map(row => [row.id, row.qty]));", [T_KABUL]),
+    ("M08-iz-iki-kez-519", "server/lib/bank/pos-commission.mjs", '''  if (column("payments", "devir_role") && column("payments", "fin_ref")) reads.push(["SELECT fin_ref AS posId, date, 'in' AS kind, amount FROM payments WHERE devir_role <> '' AND devir_role = 'pos'", []]);''', '''  if (column("payments", "devir_role") && column("payments", "fin_ref")) reads.push(["SELECT fin_ref AS posId, date, 'in' AS kind, amount FROM payments WHERE devir_role <> '' AND devir_role = 'pos'", []], ["SELECT fin_ref AS posId, date, 'in' AS kind, amount FROM payments WHERE devir_role <> '' AND devir_role = 'pos'", []]);''', [T_KABUL]),
+    ("M09-iz-defterde-iki-kez", "server/routes/ledger.mjs", "        out[list] = out[list].filter(row => !traced.has(row.id));", "        void 0;", [T_KABUL]),
+    ("M10-yenile-izi-silmez", "server/lib/devir/renew.mjs", '''  if (has(store, "payments") && columnsOf(store, "payments").includes("devir_role")) del("payments", "DELETE FROM main.payments WHERE devir_run = ? AND devir_role = 'pos'", oldRunId);''', "", [T_KABUL]),
+    ("M11-komisyon-ters-satiri-yok", "server/routes/ledger.mjs", "            if (!kept.has(row.saleId)) return row;", "            if (row) return row;", [T_KABUL, T_KTAPOS]),
+    ("M12-tavan-tasinan-kisim", "server/lib/bank/pos.mjs", "      const already = allRefundedOf(origin);\n      const total = grossOf(origin);", "      const already = refundedOf(origin.id);\n      const total = Number(origin.gross_minor);", [T_KABUL, T_KTAPOS]),
+    ("M13-ileti-tasinan-kisim", "server/lib/bank/pos.mjs", "satışı aşıyor: satış ${tl(total)}, önceki iadeler ${tl(already)}", "satışı aşıyor: satış ${tl(Number(origin.gross_minor))}, önceki iadeler ${tl(refundedOf(origin.id))}", [T_KABUL, T_KTAPOS]),
+    ("M14-2b-iade-yanlis-taksit", "server/lib/bank/pos.mjs", "        pending.push({ seq: item.seq, valueDate: item.value_date, blocked: item.blocked, capacity: Number(item.gross_minor) - taken });", "        pending.push({ seq: item.seq, valueDate: item.value_date, blocked: item.blocked, capacity: Number(item.gross_minor) });", [T_KABUL]),
+    ("M15-2b-eski-iade-payi-yanlis", "server/lib/devir/apply.mjs", "    const refunded = { gross: Number(origin.refunds.gross) - Number(kept.gross),", "    const refunded = { gross: Number(origin.refunds.gross),", [T_KABUL]),
+    ("M16-uc-durum-banka-fisi-durdurmaz", "server/lib/devir/plan-reader.mjs", '    if (bankLines && Number(store.get("SELECT COUNT(*) AS n FROM bank_lines WHERE event_id = ?", sale.eventId).n)) why.push("banka-fisi");', "", [T_KTAPOS]),
+    ("M17-calisma-alani-kayit-suzgeci", "server/routes/workspace.mjs", 'LEFT JOIN users u ON u.id = p.created_by${paymentTrace("p.", "WHERE")} ORDER BY p.created_at DESC', "LEFT JOIN users u ON u.id = p.created_by ORDER BY p.created_at DESC", [T_KABUL]),
+    ("M18-stok-izi-rolsuz", "server/lib/devir/apply.mjs", "      n += changes(store.run(`UPDATE ${table} SET devir_run = ?2, devir_role = 'pos' WHERE date <= ?1 AND eve", "      n += changes(store.run(`UPDATE ${table} SET devir_run = ?2, devir_role = '' WHERE date <= ?1 AND eve", [T_KABUL]),
+]
+results = []
+env = dict(os.environ, TZ=tz, HUKUK_LICENSE_URL="http://127.0.0.1:9", TMPDIR="/root/destek-ortam/ktapos2/tmp")
+for name, rel, old, new, tests in M:
+    if only and name not in only:
+        continue
+    path = f"{root}/{rel}"
+    src = open(path, encoding="utf8").read()
+    n = src.count(old)
+    if n != 1:
+        results.append({"mutant": name, "durum": f"UYGULANAMADI (eşleşme {n})"})
+        print(name, "UYGULANAMADI", n, flush=True)
+        continue
+    open(path, "w", encoding="utf8").write(src.replace(old, new))
+    try:
+        t0 = time.time()
+        r = subprocess.run(["timeout", "-k", "5", "900", "bash", "/root/destek-ortam/yuk-kilit.sh", "node", "--test", *tests], cwd=root, env=env, capture_output=True, text=True)
+        txt = r.stdout + r.stderr
+        stats = {}
+        for line in txt.splitlines():
+            parts = line.split()
+            if len(parts) == 3 and parts[0] == "#" and parts[1] in ("tests", "pass", "fail", "cancelled"):
+                stats[parts[1]] = stats.get(parts[1], 0) + int(parts[2])
+        fails = [line.strip()[7:160] for line in txt.splitlines() if line.lstrip().startswith("not ok")][:6]
+        durum = "ÖLDÜ" if r.returncode != 0 and (stats.get("fail", 0) > 0 or stats.get("cancelled", 0) > 0) else ("YAŞADI" if r.returncode == 0 else f"BELİRSİZ (çıkış {r.returncode})")
+        results.append({"mutant": name, "dosya": rel, "testler": tests, "cikis": r.returncode, "sayilar": stats, "durum": durum, "kiranlar": fails, "sn": round(time.time() - t0)})
+        print(name, durum, stats, fails[:3], flush=True)
+    finally:
+        open(path, "w", encoding="utf8").write(src)
+json.dump(results, open(out, "w"), ensure_ascii=False, indent=1)

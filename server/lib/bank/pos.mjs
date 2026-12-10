@@ -541,6 +541,23 @@ export function createPos({ store, bank, money, period, settings, audit, now, lo
   const itemsOf = saleId => store.all("SELECT * FROM pos_items WHERE sale_id = ? ORDER BY seq, created_at", saleId);
   const refundsOf = saleId => store.all("SELECT * FROM pos_sales WHERE origin_id = ? AND kind = 'refund' AND status = 'active'", saleId);
   const refundedOf = saleId => Number(store.get("SELECT COALESCE(SUM(gross_minor), 0) AS n FROM pos_sales WHERE origin_id = ? AND kind = 'refund' AND status = 'active'", saleId).n) || 0;
+  // KTA-POS2 (S-KTAPOS-1 = B — kullanıcı 10.12.2026 11:10 UTC; göç 67 pos_sales.devir_base): yıl sonu devriyle KISMİ taşınmış satışın (K'de bankaya geçmiş taksitleri eski yılda kaldı —
+  // lib/devir/apply.mjs carryPartialPos) asıl değerleri: { gross, commission, tax, refunded: { gross, commission, tax } } — kaydın BÜTÜNÜ ve yeni yıla gelmeyen (K ve öncesinde bankaya
+  // geçmiş) iade parçaları. İade üst sınırı, ret iletisi ve komisyon iadesinin oranı bunlardan: devirli = devirsiz. Devirsiz dosyada alan boş → null (kayıt kendisi; davranış AYNEN).
+  const devirBaseOf = sale => {
+    if (!sale?.devir_base) return null;
+    try {
+      const base = JSON.parse(sale.devir_base);
+      if (!Number.isFinite(Number(base?.gross))) return null;
+      const r = base.refunded || {};
+      return { gross: Number(base.gross), commission: Number(base.commission) || 0, tax: Number(base.tax) || 0, refunded: { gross: Number(r.gross) || 0, commission: Number(r.commission) || 0, tax: Number(r.tax) || 0 } };
+    } catch {
+      return null;
+    }
+  };
+  // Satışın üst sınırı (kaydın bütünü) ve bütün iadeleri (bu dosyadakiler + devirle eski yılda kalan parçalar).
+  const grossOf = sale => devirBaseOf(sale)?.gross ?? Number(sale.gross_minor);
+  const allRefundedOf = sale => refundedOf(sale.id) + (devirBaseOf(sale)?.refunded.gross || 0);
   function saleByRef(ref) {
     const value = text(ref);
     if (!value) return null;
@@ -638,7 +655,7 @@ export function createPos({ store, bank, money, period, settings, audit, now, lo
     else return [];
     if (posId) where.push("s.pos_id = ?") && args.push(posId);
     return store.all(`SELECT s.*, e.no AS eventNo FROM pos_sales s JOIN fin_events e ON e.id = s.event_id WHERE ${where.join(" AND ")} ORDER BY s.date DESC, s.created_at DESC LIMIT 50`, ...args)
-      .map(sale => ({ id: sale.id, eventNo: sale.eventNo || "", posId: sale.pos_id, posName: terminal(sale.pos_id)?.name || "", date: sale.date, installments: sale.installments, grossMinor: Number(sale.gross_minor), remainingMinor: Number(sale.gross_minor) - refundedOf(sale.id), authCode: sale.auth_code, cardLast4: sale.card_last4 }))
+      .map(sale => ({ id: sale.id, eventNo: sale.eventNo || "", posId: sale.pos_id, posName: terminal(sale.pos_id)?.name || "", date: sale.date, installments: sale.installments, grossMinor: Number(sale.gross_minor), remainingMinor: grossOf(sale) - allRefundedOf(sale), authCode: sale.auth_code, cardLast4: sale.card_last4 }))
       .filter(sale => sale.remainingMinor > 0);
   }
 
@@ -678,7 +695,7 @@ export function createPos({ store, bank, money, period, settings, audit, now, lo
     // Satırın kopyası satırın kendisinden (işlem başlığının kopyası bu işlemin sonunda yenilenir; kanca ondan önce çalışır).
     const copy = eventCopy(store, row.table, row.row);
     const event = { partyId: copy.party_id, invoiceId: copy.invoice_id, planId: copy.plan_id };
-    const remaining = sale => Number(sale.gross_minor) - refundedOf(sale.id);
+    const remaining = sale => grossOf(sale) - allRefundedOf(sale);
     const pickFrom = (list, strict) => {
       const fit = list.filter(sale => remaining(sale) >= row.amount && sale.date <= row.date);
       if (fit.length === 1 || (!strict && fit.length)) return fit[0];
@@ -713,9 +730,10 @@ export function createPos({ store, bank, money, period, settings, audit, now, lo
   /** İade kaydı (module | cancel | sourceless): Σ iade ≤ satış; kalemler bekleyen kalemlere sondan başa, artanı iade valörüne. */
   function writeRefund({ eventId, pos, origin, amount, date, src }, touched) {
     if (origin) {
-      const already = refundedOf(origin.id);
-      if (already + amount > Number(origin.gross_minor)) {
-        throw bad(409, `İade toplamı satışı aşıyor: satış ${tl(Number(origin.gross_minor))}, önceki iadeler ${tl(already)}, bu iade ${tl(amount)}.`, "pos-refund-exceeds", { saleId: origin.id, remainingMinor: Number(origin.gross_minor) - already });
+      const already = allRefundedOf(origin);
+      const total = grossOf(origin);
+      if (already + amount > total) {
+        throw bad(409, `İade toplamı satışı aşıyor: satış ${tl(total)}, önceki iadeler ${tl(already)}, bu iade ${tl(amount)}.`, "pos-refund-exceeds", { saleId: origin.id, remainingMinor: total - already });
       }
     }
     const cal = calendar();
@@ -724,6 +742,9 @@ export function createPos({ store, bank, money, period, settings, audit, now, lo
     let before = { gross: 0, commission: 0, tax: 0 };
     if (origin) {
       const prior = refundsOf(origin.id);
+      // KTA-POS2: devirle eski yılda kalan iade parçaları da öncekilerdir (komisyon iadesi birikimli — devirsizle aynı oran).
+      const carried = devirBaseOf(origin)?.refunded;
+      if (carried) before = { gross: carried.gross, commission: carried.commission, tax: carried.tax };
       before = prior.reduce((sum, item) => ({ gross: sum.gross + Number(item.gross_minor), commission: sum.commission + Number(item.commission_refund_minor), tax: sum.tax + Number(item.tax_minor) }), before);
       const items = itemsOf(origin.id).filter(item => item.role === "sale" && item.status === "pending");
       for (const item of items) {
@@ -731,8 +752,9 @@ export function createPos({ store, bank, money, period, settings, audit, now, lo
         pending.push({ seq: item.seq, valueDate: item.value_date, blocked: item.blocked, capacity: Number(item.gross_minor) - taken });
       }
     }
+    const base = origin ? devirBaseOf(origin) : null;
     const sale = origin
-      ? { gross: Number(origin.gross_minor), commission: Number(origin.commission_minor), tax: Number(origin.tax_minor), fixedMinor: Number(origin.fixed_minor), taxMode: origin.tax_mode }
+      ? { gross: base ? base.gross : Number(origin.gross_minor), commission: base ? base.commission : Number(origin.commission_minor), tax: base ? base.tax : Number(origin.tax_minor), fixedMinor: Number(origin.fixed_minor), taxMode: origin.tax_mode }
       : { gross: amount, commission: 0, tax: 0, fixedMinor: 0, taxMode: pos.tax_mode };
     const policy = origin ? origin.refund_commission : "none";
     const plan = refundSchedule({ amount, pending, refundValueDate, policy, sale, before });
@@ -847,7 +869,7 @@ export function createPos({ store, bank, money, period, settings, audit, now, lo
     if (sale.origin_id) {
       const origin = store.get("SELECT * FROM pos_sales WHERE id = ?", sale.origin_id);
       if (!origin || origin.status !== "active") throw bad(409, "Bu POS iadesinin asıl satışı artık etkin değil; iade geri yüklenemez.", "pos-refund-origin");
-      if (refundedOf(origin.id) + Number(sale.gross_minor) > Number(origin.gross_minor)) throw bad(409, "Geri yüklenirse iade toplamı satışı aşar.", "pos-refund-exceeds");
+      if (allRefundedOf(origin) + Number(sale.gross_minor) > grossOf(origin)) throw bad(409, "Geri yüklenirse iade toplamı satışı aşar.", "pos-refund-exceeds");
     }
     setSale("status = 'active'", "id = ?", [], [sale.id]);
     setItems("status = 'pending', event_id = '', settled_on = '', late = 0", "sale_id = ? AND status = 'void'", [], [sale.id]);
@@ -1438,7 +1460,11 @@ export function createPos({ store, bank, money, period, settings, audit, now, lo
     }
     for (const row of rows.values()) if (!activeByEvent.has(row.eventId) && !activeSaleOf(row.eventId) && !repairEvents.has(row.eventId)) out.source.push(`${row.t}:${row.id}: POS satırının satışı/iadesi yok`);
     // pos:refund — kaynaklı iadelerde Σ iade ≤ satış.
-    for (const row of store.all(`SELECT s.id, s.gross_minor AS gross, COALESCE(SUM(r.gross_minor), 0) AS refunded FROM pos_sales s JOIN pos_sales r ON r.origin_id = s.id AND r.kind = 'refund' AND r.status = 'active' ${scope ? "WHERE s.id IN (SELECT value FROM json_each(?))" : ""} GROUP BY s.id HAVING refunded > gross`, ...(scope ? [inList(scope.sales)] : []))) {
+    // KTA-POS2 (S-KTAPOS-1 = B; göç 67): devirle kısmi taşınmış satışta sınır kaydın bütünü, iadeler eski yılda kalan parçalarla birlikte (devir_base).
+    const baseCol = store.all("PRAGMA table_info(pos_sales)").some(column => column.name === "devir_base");
+    const grossSql = baseCol ? "CASE WHEN s.devir_base <> '' THEN CAST(json_extract(s.devir_base, '$.gross') AS INTEGER) ELSE s.gross_minor END" : "s.gross_minor";
+    const priorSql = baseCol ? "CASE WHEN s.devir_base <> '' THEN COALESCE(CAST(json_extract(s.devir_base, '$.refunded.gross') AS INTEGER), 0) ELSE 0 END" : "0";
+    for (const row of store.all(`SELECT s.id, ${grossSql} AS gross, COALESCE(SUM(r.gross_minor), 0) + ${priorSql} AS refunded FROM pos_sales s JOIN pos_sales r ON r.origin_id = s.id AND r.kind = 'refund' AND r.status = 'active' ${scope ? "WHERE s.id IN (SELECT value FROM json_each(?))" : ""} GROUP BY s.id HAVING refunded > gross`, ...(scope ? [inList(scope.sales)] : []))) {
       out.refund.push(`${row.id}: iade ${Number(row.refunded) / 100} > satış ${Number(row.gross) / 100}`);
     }
     // pos:schedule — Σ kalem brütü = kayıt brütü (void hariç); net = planlanandan; bankaya geçmiş kalemin gün fişi etkin; bekleyenin fişi yok.

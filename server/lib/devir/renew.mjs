@@ -298,6 +298,10 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   }
   del("bank_lines", "DELETE FROM main.bank_lines WHERE event_id IN (SELECT id FROM main.fin_events WHERE devir_run = ?)", oldRunId);
   for (const table of ["cash_entries", "account_entries", "stock_moves", "plan_entries", "cheque_events", "vat_openings", "payment_openings", "vat_invoice_openings", "archive_refs"]) del(table, `DELETE FROM main.${table} WHERE devir_run = ?`, oldRunId);
+  // KTA-POS2 (S-KTAPOS-2 = A; göç 67) — rol bilerek: önceki devrin işaretinde KALAN satırlar 3b'de yeni çalışmaya geçmemiş olanlardır. stock_moves'ta bunlar devrin açılışı (devir_role '')
+  // ve yeni kümede artık bekleyen POS'u olmayan kaydın izi (devir_role 'pos'; devrin budaması da onu silerdi — stok okuyucuları izi zaten saymaz, miktar açılıştan: stok bozulmaz);
+  // payments'ta devir açılış yazmaz — yalnız böyle bir iz kalabilir (taze devirde budanırdı). Yeni kümedeki izler 3b'de yeni kimliğe geçti: bir kez taşınır, silinmez.
+  if (has(store, "payments") && columnsOf(store, "payments").includes("devir_role")) del("payments", "DELETE FROM main.payments WHERE devir_run = ? AND devir_role = 'pos'", oldRunId);
   del("fin_events", "DELETE FROM main.fin_events WHERE devir_run = ?", oldRunId);
   if (has(store, "plans")) out.geriDonen.plans = Number(store.run("UPDATE main.plans SET devir_run = '', devir_open_minor = 0 WHERE devir_run = ?", oldRunId).changes) || 0;
   if (has(store, "doubtful_receivables")) out.geriDonen.doubtful_receivables = Number(store.run("UPDATE main.doubtful_receivables SET devir_run = '', devir_open_minor = 0, devir_provision_minor = 0 WHERE devir_run = ?", oldRunId).changes) || 0;

@@ -124,6 +124,9 @@ export function devirPosTraceOf(store, devirBase) {
   const reads = [];
   if (column("account_entries", "devir_role")) reads.push(["SELECT fin_ref AS posId, date, kind, amount FROM account_entries WHERE devir_role <> '' AND devir_role = 'pos'", []]);
   if (column("plan_entries", "devir_run") && column("plan_entries", "event_id")) reads.push([`SELECT fin_ref AS posId, date, kind, amount FROM plan_entries WHERE devir_run <> '' AND date <= ? AND event_id IN (${traceEvents})`, [devirBase, devirBase]]);
+  // KTA-POS2 (S-KTAPOS-2 = A; göç 67): kayıt (dosya) tahsilatının ve stok satışının bekleyen POS izi (devir_role 'pos'); kayıt tahsilatı giriştir, stok satışı çıkışı tahsilattır.
+  if (column("payments", "devir_role") && column("payments", "fin_ref")) reads.push(["SELECT fin_ref AS posId, date, 'in' AS kind, amount FROM payments WHERE devir_role <> '' AND devir_role = 'pos'", []]);
+  if (column("stock_moves", "devir_role") && column("stock_moves", "fin_ref")) reads.push(["SELECT fin_ref AS posId, date, CASE kind WHEN 'out' THEN 'in' ELSE 'out' END AS kind, amount FROM stock_moves WHERE devir_role <> '' AND devir_role = 'pos'", []]);
   for (const [sql, args] of reads) {
     for (const row of store.all(sql, ...args)) {
       const minor = (row.kind === "out" ? -1 : 1) * Math.round(Math.abs(Number(row.amount) || 0) * 100);

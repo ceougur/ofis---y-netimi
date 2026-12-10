@@ -1,0 +1,46 @@
+import sys, re
+# KTA-POS hız özeti: hiz.sh çıktısını (ABBA ya da tek sıra) koşu koşu okur; medyan, olay döngüsü en çok, yanıt özeti.
+runs = []
+cur = None
+for line in open(sys.argv[1], encoding="utf8"):
+    m = re.match(r"=== (eski|yeni) ·", line)
+    if m:
+        cur = {"et": m.group(1), "r": {}}
+        runs.append(cur)
+        continue
+    if cur is None:
+        continue
+    m = re.match(r"(\S+): 200 · ms .*\(medyan (\d+)\) · döngü en çok (\d+) · özet (\w+)", line)
+    if m:
+        cur["r"][m.group(1)] = (int(m.group(2)), int(m.group(3)), m.group(4))
+        continue
+    m = re.match(r"(\S+): 200 · ms (\d+) · döngü en çok (\d+)", line)
+    if m:
+        cur["r"][m.group(1)] = (int(m.group(2)), int(m.group(3)), "-")
+        continue
+    m = re.match(r"(onIzleme2|kuru koşu|onIzleme3|takas) done (\d+) ms", line)
+    if m:
+        cur["r"][m.group(1)] = (int(m.group(2)), 0, "-")
+    m = re.match(r"yeni yıl Mutabakat (\d+) ms", line)
+    if m:
+        cur["r"]["yeniYilMutabakat"] = (int(m.group(1)), 0, "-")
+print("sıra:", " ".join(r["et"] for r in runs))
+keys = []
+for r in runs:
+    for k in r["r"]:
+        if k not in keys:
+            keys.append(k)
+print("| Ölçüm | " + " | ".join(f"{r['et']}{i+1}" for i, r in enumerate(runs)) + " | eski ort | yeni ort | fark | döngü en çok (eski / yeni) | yanıt özeti eski = yeni |")
+print("| --- " * (len(runs) + 6) + "|")
+for k in keys:
+    v = [r["r"].get(k, (None, None, None)) for r in runs]
+    e = [x[0] for x, r in zip(v, runs) if r["et"] == "eski" and x[0] is not None]
+    y = [x[0] for x, r in zip(v, runs) if r["et"] == "yeni" and x[0] is not None]
+    eo = sum(e) / len(e) if e else None
+    yo = sum(y) / len(y) if y else None
+    de = max([x[1] for x, r in zip(v, runs) if r["et"] == "eski" and x[1] is not None] or [0])
+    dy = max([x[1] for x, r in zip(v, runs) if r["et"] == "yeni" and x[1] is not None] or [0])
+    oz = {x[2] for x in v if x[2] not in (None, "-")}
+    ozs = "—" if not oz else ("EVET" if len(oz) == 1 else "HAYIR " + " / ".join(str(x[2]) for x in v))
+    fark = f"{(yo - eo) / eo * 100:+.1f} %" if eo and yo is not None else "—"
+    print(f"| {k} | " + " | ".join(str(x[0]) for x in v) + f" | {eo if eo is None else round(eo)} | {yo if yo is None else round(yo)} | {fark} | {de} / {dy} | {ozs} |")

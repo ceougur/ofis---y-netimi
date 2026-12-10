@@ -671,7 +671,8 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
     }
     // Stok: ekrandaki mevcut = girişler − çıkışlar (hareketlerin kendisinden, bağımsız toplam).
     if (stock()?.list && has("stock_moves")) {
-      const raw = new Map(store.all("SELECT item_id AS id, SUM(CASE WHEN kind = 'in' THEN qty ELSE -qty END) AS qty FROM stock_moves GROUP BY item_id").map(row => [row.id, row.qty]));
+      // KTA-POS2 (S-KTAPOS-2 = A; göç 67): devrin bekleyen POS izi (stok satışı, devir_role 'pos') stok hareketi değil — Stok Listesi de süzer (routes/stock.mjs).
+      const raw = new Map(store.all(`SELECT item_id AS id, SUM(CASE WHEN kind = 'in' THEN qty ELSE -qty END) AS qty FROM stock_moves${hasColumn("stock_moves", "devir_role") ? " WHERE devir_role = ''" : ""} GROUP BY item_id`).map(row => [row.id, row.qty]));
       const wrong = [];
       for (const item of stock().list(AUDITOR).items || []) {
         if (item.kind === "service" || item.service) continue;

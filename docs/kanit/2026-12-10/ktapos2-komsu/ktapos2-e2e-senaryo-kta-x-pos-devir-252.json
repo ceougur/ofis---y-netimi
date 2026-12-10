@@ -1,0 +1,32 @@
+{
+  "ad": "ktapos2-e2e-senaryo-kta-x-pos-devir-252",
+  "komut": "node test/e2e/senaryo-kta-x-pos-devir-252.mjs",
+  "commit": "2bce3b3260630495d5c4853d45f10557d47895a9",
+  "dal": "worktree-agent-a0503a9749c6e7c2a",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T14:28:36.940Z",
+  "sure_sn": 16.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 23,
+    "gecen": 23,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ktapos2/kanit/2026-12-10/ktapos2-e2e-senaryo-kta-x-pos-devir-252.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0503a9749c6e7c2a",
+  "ham_cikti_sha256": "286faa60b5c7b53d2304fa92c80d7a9ca2c068f397e294671baa6d68f38763c4",
+  "ham_cikti_bayt": 3275
+}

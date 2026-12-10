@@ -328,17 +328,25 @@ for (const [kaynak, kurulum] of Object.entries(KAYNAKLAR)) describe(`KTA-POS —
     console.log(`# KTA-POS iade ölçümü: ${JSON.stringify({ devirsiz: { ...iadeOlc.devirsiz, yanit: undefined }, devirli: { ...iadeOlc[OPTIONS[0]], yanit: undefined } })}`);
   });
 
-  it("POS İadesi (yeni yıl) — kısmi kaydın iade TAVANI: taşınan kısmı (400) aşan iade (ölçüm; ayrım KULLANICIYA SORULMALI)", async () => {
-    for (const [name, side] of Object.entries({ devirsiz, ...devirli })) iadeOlc[name].tavan = await iade(side, ids.kismiBanka, "500");
-    // Ölçüm kaydı (rapor tablosu bunu yazar): devirsiz ↔ devirli yanıt.
-    console.log(`# KTA-POS iade tavanı: ${JSON.stringify(Object.fromEntries(Object.entries(iadeOlc).map(([name, row]) => [name, row.tavan])))}`);
-    // ÖLÇÜLEN AYRIM (S-KTAPOS-1 — kullanıcı kararına kadar bugünkü hâl sabitlenir): devirsiz dosya kaydın bütününe (1.200) göre kabul eder; devirli dosyada kaydın tutarı taşınan
-    // taksit (400) olduğu için 300 + 500 > 400 reddedilir. Ret iletisindeki "satış 400,00 TL" lib/bank/pos.mjs'in (bekçi — bu turda yazılmaz) cümlesi.
+  // KTA-POS2 — BEKLENTİ BİLEREK DEĞİŞTİ (S-KTAPOS-1 = B — kullanıcı 10.12.2026 11:10 UTC "ÖNERİLERİNİ YAP"): kısmi taşınmış kaydın iade üst sınırı devirsizdeki gibi KAYDIN BÜTÜNÜ (1.200).
+  // Önce: devirli dosya 300 + 500 > 400 diye 409 'satış 400,00 TL' veriyordu (ölçülen ayrım). Şimdi: 500 devirli = devirsiz kabul; iade taksiti / POS / defter / Mutabakat aynı; bir 500
+  // daha (300 + 500 + 500 > 1.200) iki dosyada da reddedilir, ileti kaydın bütününü yazar.
+  it("POS İadesi (yeni yıl) — kısmi kaydın iade TAVANI kaydın bütünü (S-KTAPOS-1 = B): taşınan kısmı (400) aşan 500 kabul, devirli = devirsiz; 1.200'ü aşan ret iletisi bütünü yazar", async () => {
+    for (const [name, side] of Object.entries({ devirsiz, ...devirli })) {
+      iadeOlc[name].tavan = await iade(side, ids.kismiBanka, "500");
+      iadeOlc[name].tavanSonra = await iadeOkuma(side, ids);
+      side.server.clock.set(IADE_AT);
+      const res = await side.api.post(`${BANK}/pos/sales/${ids.kismiBanka}/refund`, { amount: "500", date: "2027-01-25", requestId: `ktapos-iade-asim-${ids.kismiBanka}` });
+      iadeOlc[name].asim = { status: res.status, kod: res.data?.code || res.data?.error?.code || "", ileti: String(res.data?.message || res.data?.error?.message || res.data?.error || "").slice(0, 300) };
+    }
+    console.log(`# KTA-POS iade tavanı: ${JSON.stringify(Object.fromEntries(Object.entries(iadeOlc).map(([name, row]) => [name, { tavan: row.tavan, asim: row.asim }])))}`);
     assert.equal(iadeOlc.devirsiz.tavan.status, 200);
+    assert.equal(iadeOlc.devirsiz.asim.status, 409);
+    assert.match(iadeOlc.devirsiz.asim.ileti, /satış 1\.200,00 TL, önceki iadeler 800,00 TL, bu iade 500,00 TL/);
     for (const option of OPTIONS) {
-      assert.equal(iadeOlc[option].tavan.status, 409, `${option}: ${JSON.stringify(iadeOlc[option].tavan)}`);
-      assert.equal(iadeOlc[option].tavan.kod, "pos-refund-exceeds");
-      assert.match(iadeOlc[option].tavan.ileti, /satış 400,00 TL, önceki iadeler 300,00 TL, bu iade 500,00 TL/);
+      assert.equal(iadeOlc[option].tavan.status, 200, `${option}: ${JSON.stringify(iadeOlc[option].tavan)}`);
+      for (const key of ["posBekleyenNet", "b108", "b519", "h653", "b102", "iadeler", "mutabakat", "cari"]) assert.deepEqual(iadeOlc[option].tavanSonra[key], iadeOlc.devirsiz.tavanSonra[key], `${option}: ${key}`);
+      assert.deepEqual(iadeOlc[option].asim, iadeOlc.devirsiz.asim, `${option}: aşım yanıtı`);
     }
   });
 });
@@ -381,7 +389,9 @@ describe("KTA-POS — durdurmaya devam eden uç durumlar: ileti DÜRÜST (ne old
     for (const side of sides) await side.server.close().catch(() => {});
   });
 
-  it("kısmi kayda ≤K iade (kismi-iade): durdurur; valör K'den sonra → 'beklemek gidermez' + destek cümlesi", async () => {
+  // KTA-POS2 — BEKLENTİ BİLEREK DEĞİŞTİ ((2b) — S-KTAPOS-1 = B ile aynı turda; görev metni ktapos2-istem.txt (6)): kendi ≤K iadesi olan kısmi kayıt artık DURDURMAZ, yeni yıla taşınır
+  // (sayıları test/devir-ktapos2.test.mjs). Önce: 'kismi-iade' ile durduruyordu (ileti AYNEN tasarım notunda).
+  it("kısmi kayda ≤K iade: artık durdurmaz (KTA-POS2 (2b) — önce 'kismi-iade')", async () => {
     const w = await tekPos();
     sides.push(w.side);
     w.side.server.clock.set("2026-10-15T10:00:00+03:00");
@@ -394,12 +404,7 @@ describe("KTA-POS — durdurmaya devam eden uç durumlar: ileti DÜRÜST (ne old
     w.side.server.clock.set("2026-12-28T10:00:00+03:00");
     await must("iade", w.api.post(`/api/workspace/accounts/${w.m}/entries`, { kind: "out", amount: "100", date: "2026-12-28", note: "POS İade", method: "card", posId: w.pos.id, posRefundOf: sale.id, similarOk: true }));
     w.side.server.clock.set(NOW.time);
-    const item = await stopOf(w.api);
-    assert.ok(item, "durdurur");
-    honest(item);
-    assert.match(item.neOldu, /15\.10\.2026 tarihli 1\.200,00 TL tahsilat taksitli, taksitlerinin bir kısmı son işlem tarihinde ya da öncesinde bankaya geçmiş ve tahsilata POS iadesi yapılmış; bu tür yeni yıla bu sürümde taşınamıyor \(valör 15\.01\.2027\)/);
-    assert.ok(item.neYapmali.includes("Valörü son işlem tarihinden sonra olan tahsilat son işlem tarihinde bekleyen sayılır; bankaya geçmesini ya da devri beklemek bu nedeni gidermez."), JSON.stringify(item.neYapmali));
-    assert.ok(item.neYapmali.some(step => /^İadesi yapılmış taksitli tahsilattan alınmış POS tahsilatını program bu sürümde yeni yıla taşıyamıyor ve bunu ekrandan giderecek bir yol yok; destek ekibine başvurun\.$/.test(step)), JSON.stringify(item.neYapmali));
+    assert.equal(await stopOf(w.api), null, "durdurmaz");
   });
 
   it("Onarım Bekliyor kaydı (onarim): durdurur; onarım adımı Banka › POS'ta", async () => {
@@ -443,10 +448,13 @@ describe("KTA-POS — durdurmaya devam eden uç durumlar: ileti DÜRÜST (ne old
     assert.ok(item.neYapmali.some(step => /beklemek bu nedeni gidermez/.test(step)));
   });
 
-  it("iadesi olan kısmi kayıt, kalan taksitin valörü K'den ÖNCE: 'geçişini işleyin' — işlenince durdurma GERÇEKTEN kalkar (dürüstlük kanıtı)", async () => {
+  // KTA-POS2 — BEKLENTİ BİLEREK DEĞİŞTİ ((2b)): iadesi olan kısmi kayıt, kalan taksitinin valörü K'den önce (işlenmemiş) — önce 'kismi-iade' ile durdurup 'geçişini işleyin' diyordu
+  // (işlenince kalkıyordu — dürüstlük kanıtı); artık durdurmaz, kayıt yeni yıla taşınır. Dürüstlük kanıtı kalan türlerle kurulamadı: Banka Fişi / Onarım / kaynaksız yalnız veri bozularak
+  // kurulabiliyor ve keşifte (Banka Fişi satırı eklenmiş kayıt) bankaya geçiş kapıdan döndü — raporda DOĞRULANMADI.
+  it("iadesi olan kısmi kayıt, kalan taksitin valörü K'den ÖNCE (işlenmemiş): artık durdurmaz (KTA-POS2 (2b))", async () => {
     const w = await tekPos();
     sides.push(w.side);
-    // 15.09 üç taksit (aylık): 15.10, 16.11, 15.12 — ilk ikisi bankaya geçer, Aralık taksiti (valör 15.12 ≤ K) işlenmeden bekler; 20.12 iade.
+    // 15.09 üç taksit (aylık): 15.10, 16.11, 15.12 — ilk ikisi bankaya geçer, Aralık taksiti (valör 15.12 ≤ K) işlenmeden bekler; 10.12 iade.
     w.side.server.clock.set("2026-09-15T10:00:00+03:00");
     await must("taksitli", w.api.post(`/api/workspace/accounts/${w.m}/entries`, { kind: "in", amount: "1200", date: "2026-09-15", note: "POS", method: "card", posId: w.pos.id, posInstallments: 3, similarOk: true }));
     const sale = w.side.store.get("SELECT id FROM pos_sales WHERE kind = 'sale'");
@@ -457,17 +465,7 @@ describe("KTA-POS — durdurmaya devam eden uç durumlar: ileti DÜRÜST (ne old
     w.side.server.clock.set(NOW.time);
     const pending = w.side.store.all("SELECT value_date AS v FROM pos_items WHERE sale_id = ? AND status = 'pending'", sale.id).map(row => row.v);
     assert.deepEqual(pending, ["2026-12-15"], "ön koşul: kalan taksit valörü K'den önce, işlenmemiş");
-    const item = await stopOf(w.api);
-    assert.ok(item, "durdurur");
-    honest(item);
-    assert.match(item.neOldu, /15\.09\.2026 tarihli 1\.200,00 TL tahsilat taksitli, taksitlerinin bir kısmı .* \(valör 15\.12\.2026\)/);
-    assert.ok(item.neYapmali[0].startsWith("Valörü son işlem tarihinde ya da öncesinde olan tahsilat için: Banka › POS'ta bankaya geçişini işleyin"), JSON.stringify(item.neYapmali));
-    assert.ok(!item.neYapmali.some(step => /beklemek bu nedeni gidermez|destek ekibine/.test(step)), JSON.stringify(item.neYapmali));
-    // Söylenen adım: bankaya geçişi işle → geçiş günü valör (15.12 ≤ K) → kayıt bekleyen kümeden çıkar, POS maddesi kalkar.
-    const settled = await must("geçişi işle", w.api.post(`${BANK}/settle`, {}));
-    assert.equal(settled.failed, 0, JSON.stringify(settled));
-    assert.equal(w.side.store.get("SELECT settled_on AS s FROM pos_items WHERE sale_id = ? AND value_date = '2026-12-15'", sale.id).s, "2026-12-15");
-    assert.equal(await stopOf(w.api), null, "geçiş işlenince durdurma kalkar");
+    assert.equal(await stopOf(w.api), null, "durdurmaz");
   });
 
   it("POS bakiyesi bekleyen kayıtlarla tutmuyor (nedensiz fark): durdurur; Mutabakat adımı", async () => {

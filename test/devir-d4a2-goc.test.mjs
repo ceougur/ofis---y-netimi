@@ -30,12 +30,12 @@ describe("D4a tur 2 — göç 58 / 59 (yeni dosya)", () => {
 
   it("son göç 63; 58 / 59 adları ve sırası", () => {
     // 2.5.2 D4a TUR 6 — BEKLENTİ BİLEREK DEĞİŞTİ: göç 60–63 eklendi (kayıt tahsilatı açılışı, ürün kartı fiyat geçmişi, BM-6 devir_role, KDV Özeti detayı); 58 / 59'un sırası ve adları aynı.
-    assert.equal(LATEST_VERSION, 63);
+    assert.equal(LATEST_VERSION, 67); // KTA-POS2: BEKLENTİ BİLEREK DEĞİŞTİ (göç 67 — bekleyen POS izinin rolü)
     const own = MIGRATIONS.filter(item => item.version === 58 || item.version === 59);
     assert.deepEqual(own.map(item => item.version), [58, 59]);
     assert.match(own[0].name, /G-3 KDV açılışının dönem boyutu/);
     assert.match(own[1].name, /G-4 arşiv başvurusu/);
-    assert.equal(server.app.store.get("PRAGMA user_version").user_version, 63);
+    assert.equal(server.app.store.get("PRAGMA user_version").user_version, 67); // KTA-POS2: BEKLENTİ BİLEREK DEĞİŞTİ (göç 67 — bekleyen POS izinin rolü)
   });
 
   it("G-3 vat_openings ve G-4 archive_refs: sütunlar, dizinler; boş", () => {
@@ -88,9 +88,9 @@ describe("D4a tur 2 — v2.5.0'ın GERÇEK verisinde zincirleme göç (54 → 59
   it("şema 63; göç öncesi yedek alındı; iki yeni tablo boş; çek olayları aynen", () => {
     const store = server.app.store;
     // 2.5.2 D4a TUR 6 — BEKLENTİ BİLEREK DEĞİŞTİ: göç 60–63 eklendi (kayıt tahsilatı açılışı, ürün kartı fiyat geçmişi, BM-6 devir_role, KDV Özeti detayı) (yedeğin adı son göçün numarasını taşır).
-    assert.equal(store.get("PRAGMA user_version").user_version, 63);
+    assert.equal(store.get("PRAGMA user_version").user_version, 67); // KTA-POS2: BEKLENTİ BİLEREK DEĞİŞTİ (göç 67 — bekleyen POS izinin rolü)
     const names = readdirSync(path.join(root, "backups"), { recursive: true }).map(String);
-    assert.ok(names.some(name => name.includes("pre-migration-v63")), `göç öncesi yedek: ${names.join(", ")}`);
+    assert.ok(names.some(name => name.includes("pre-migration-v67")), `göç öncesi yedek: ${names.join(", ")}`);
     assert.equal(store.get("SELECT COUNT(*) AS n FROM vat_openings").n, 0);
     assert.equal(store.get("SELECT COUNT(*) AS n FROM archive_refs").n, 0);
     assert.equal(store.get("SELECT COUNT(*) AS n FROM cheque_events").n, OLD.olaylar.length);
