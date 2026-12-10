@@ -37,12 +37,17 @@ const options = { dataDir: path.join(root, "data"), backupDir: path.join(root, "
 let app = null;
 let port = 0;
 let restarts = 0;
+// Yeniden başlatma bitene (yeni sunucu dinleyene) kadar bekleyen söz: sayaç kapanıştan ÖNCE artar; yükte ekran yeni sunucu dinlemeden açılıyordu (ERR_CONNECTION_REFUSED, 10.12 komşu e2e).
+let reopened = Promise.resolve();
 async function open() {
   app = createApp({ ...options });
   app.onRestartRequest(async () => {
     restarts += 1;
-    await app.close();
-    await open();
+    reopened = (async () => {
+      await app.close();
+      await open();
+    })();
+    await reopened;
   });
   ({ port } = await app.listen(port, "127.0.0.1"));
 }
@@ -147,6 +152,7 @@ try {
   }
   for (let i = 0; i < 200 && restarts === 0; i += 1) await sleep(100);
   ok(restarts === 1, `program bir kez yeniden başladı (${restarts})`);
+  await reopened;
   await page.goto(`${BASE}/`);
   if (await page.$("#hof-auth input[name=username]")) {
     await page.fill("#hof-auth input[name=username]", "admin");
