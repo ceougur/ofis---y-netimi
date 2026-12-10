@@ -1,0 +1,4738 @@
+{
+ "cariListesi": {
+  "status": 200,
+  "data": {
+   "accounts": [
+    {
+     "id": "account-<id>",
+     "refNo": "1",
+     "type": "supplier",
+     "name": "Ödeme Kuruluşu A.Ş.",
+     "phone": "",
+     "email": "",
+     "address": "",
+     "note": "",
+     "registeredOn": "2026-11-01",
+     "groupId": null,
+     "subgroupId": null,
+     "groupName": "",
+     "subgroupName": "",
+     "caseKey": "",
+     "caseSource": "",
+     "caseTitle": "",
+     "status": "active",
+     "taxNo": "",
+     "taxOffice": "",
+     "partyKind": "",
+     "city": "",
+     "district": "",
+     "eInvoice": false,
+     "dueDays": 0,
+     "debit": 12,
+     "credit": 0,
+     "balance": 12,
+     "side": "debtor",
+     "planCount": 0,
+     "activePlans": 0,
+     "planRemaining": 0,
+     "planOwnRemaining": 0,
+     "overdue": 12,
+     "overdueCount": 1,
+     "overdueInstallments": 0,
+     "overdueInstallmentCount": 0,
+     "planOverdueCount": 0,
+     "promiseUntil": "",
+     "next": null,
+     "doubtfulOpen": 0,
+     "extra": []
+    },
+    {
+     "id": "account-<id>",
+     "refNo": "2",
+     "type": "customer",
+     "name": "POS Müşterisi",
+     "phone": "",
+     "email": "",
+     "address": "",
+     "note": "",
+     "registeredOn": "2026-11-01",
+     "groupId": null,
+     "subgroupId": null,
+     "groupName": "",
+     "subgroupName": "",
+     "caseKey": "",
+     "caseSource": "",
+     "caseTitle": "",
+     "status": "active",
+     "taxNo": "",
+     "taxOffice": "",
+     "partyKind": "",
+     "city": "",
+     "district": "",
+     "eInvoice": false,
+     "dueDays": 0,
+     "debit": 20100,
+     "credit": 2800,
+     "balance": 17300,
+     "side": "debtor",
+     "planCount": 0,
+     "activePlans": 0,
+     "planRemaining": 0,
+     "planOwnRemaining": 0,
+     "overdue": 17300,
+     "overdueCount": 1,
+     "overdueInstallments": 0,
+     "overdueInstallmentCount": 0,
+     "planOverdueCount": 0,
+     "promiseUntil": "",
+     "next": null,
+     "doubtfulOpen": 0,
+     "extra": []
+    },
+    {
+     "id": "account-<id>",
+     "refNo": "3",
+     "type": "customer",
+     "name": "Kart Müşterisi",
+     "phone": "",
+     "email": "",
+     "address": "",
+     "note": "",
+     "registeredOn": "2026-11-01",
+     "groupId": null,
+     "subgroupId": null,
+     "groupName": "",
+     "subgroupName": "",
+     "caseKey": "",
+     "caseSource": "",
+     "caseTitle": "",
+     "status": "active",
+     "taxNo": "",
+     "taxOffice": "",
+     "partyKind": "",
+     "city": "",
+     "district": "",
+     "eInvoice": false,
+     "dueDays": 0,
+     "debit": 3000,
+     "credit": 300,
+     "balance": 2700,
+     "side": "debtor",
+     "planCount": 1,
+     "activePlans": 1,
+     "planRemaining": 2700,
+     "planOwnRemaining": 2700,
+     "overdue": 700,
+     "overdueCount": 1,
+     "overdueInstallments": 700,
+     "overdueInstallmentCount": 1,
+     "planOverdueCount": 1,
+     "promiseUntil": "",
+     "next": {
+      "id": "item-<id>",
+      "seq": 1,
+      "dueDate": "2026-12-15",
+      "remaining": 700,
+      "days": -21,
+      "state": "overdue",
+      "no": 1,
+      "planId": "plan-<id>"
+     },
+     "doubtfulOpen": 0,
+     "extra": []
+    },
+    {
+     "id": "account-<id>",
+     "refNo": "4",
+     "type": "customer",
+     "name": "Fatura Müşterisi",
+     "phone": "",
+     "email": "",
+     "address": "",
+     "note": "",
+     "registeredOn": "2026-11-01",
+     "groupId": null,
+     "subgroupId": null,
+     "groupName": "",
+     "subgroupName": "",
+     "caseKey": "",
+     "caseSource": "",
+     "caseTitle": "",
+     "status": "active",
+     "taxNo": "",
+     "taxOffice": "",
+     "partyKind": "",
+     "city": "",
+     "district": "",
+     "eInvoice": false,
+     "dueDays": 0,
+     "debit": 720,
+     "credit": 300,
+     "balance": 420,
+     "side": "debtor",
+     "planCount": 0,
+     "activePlans": 0,
+     "planRemaining": 0,
+     "planOwnRemaining": 0,
+     "overdue": 420,
+     "overdueCount": 1,
+     "overdueInstallments": 0,
+     "overdueInstallmentCount": 0,
+     "planOverdueCount": 0,
+     "promiseUntil": "",
+     "next": null,
+     "doubtfulOpen": 0,
+     "extra": []
+    }
+   ],
+   "totals": {
+    "count": 4,
+    "debtor": 20432,
+    "creditor": 0,
+    "debtorCount": 4,
+    "creditorCount": 0,
+    "balance": 20432,
+    "overdue": 18432,
+    "overdueCount": 4,
+    "planRemaining": 2700,
+    "doubtful": 0,
+    "doubtfulCount": 0
+   },
+   "sort": "no",
+   "groups": [],
+   "fieldLabels": [],
+   "canManage": true,
+   "canCollect": true,
+   "canPlan": true,
+   "today": "2027-01-05",
+   "total": 4,
+   "offset": 0,
+   "limit": 300,
+   "hasMore": false
+  }
+ },
+ "cariM": {
+  "status": 200,
+  "data": {
+   "id": "account-<id>",
+   "refNo": "2",
+   "type": "customer",
+   "name": "POS Müşterisi",
+   "phone": "",
+   "email": "",
+   "address": "",
+   "registeredOn": "2026-11-01",
+   "groupId": null,
+   "subgroupId": null,
+   "note": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "status": "active",
+   "taxNo": "",
+   "taxOffice": "",
+   "mersisNo": "",
+   "tradeRegistry": "",
+   "partyKind": "",
+   "firstName": "",
+   "familyName": "",
+   "city": "",
+   "district": "",
+   "postalCode": "",
+   "country": "",
+   "website": "",
+   "iban": "",
+   "dueDays": 0,
+   "eInvoice": 0,
+   "eAlias": "",
+   "eProfile": "",
+   "waOptOut": 0,
+   "createdBy": "user-<id>",
+   "actorName": "Ofis yöneticisi",
+   "groupName": "",
+   "subgroupName": "",
+   "fields": [],
+   "typeLabel": "Müşteri",
+   "entries": [
+    {
+     "id": "aentry-<id>",
+     "kind": "debt",
+     "amount": 20000,
+     "date": "2026-11-01",
+     "note": "Hizmet",
+     "method": "cash",
+     "receiptNo": null,
+     "source": "",
+     "sourceId": "",
+     "invoiceId": "",
+     "finRef": "",
+     "createdBy": "user-<id>",
+     "doubtfulSkip": false,
+     "dueDate": "",
+     "expectedDate": "",
+     "refundOf": "",
+     "actorName": "Ofis yöneticisi",
+     "stockReason": "",
+     "doubtfulNormal": false,
+     "editable": true,
+     "remaining": 17300
+    },
+    {
+     "id": "aentry-<id>",
+     "kind": "in",
+     "amount": 400,
+     "date": "2026-12-01",
+     "note": "POS",
+     "method": "card",
+     "receiptNo": 1,
+     "source": "",
+     "sourceId": "",
+     "invoiceId": "",
+     "finRef": "pos-<id>",
+     "createdBy": "user-<id>",
+     "doubtfulSkip": false,
+     "dueDate": "",
+     "expectedDate": "",
+     "refundOf": "",
+     "actorName": "Ofis yöneticisi",
+     "stockReason": "",
+     "doubtfulNormal": false,
+     "editable": true
+    },
+    {
+     "id": "aentry-<id>",
+     "kind": "in",
+     "amount": 1200,
+     "date": "2026-12-01",
+     "note": "POS",
+     "method": "card",
+     "receiptNo": 2,
+     "source": "",
+     "sourceId": "",
+     "invoiceId": "",
+     "finRef": "pos-<id>",
+     "createdBy": "user-<id>",
+     "doubtfulSkip": false,
+     "dueDate": "",
+     "expectedDate": "",
+     "refundOf": "",
+     "actorName": "Ofis yöneticisi",
+     "stockReason": "",
+     "doubtfulNormal": false,
+     "editable": true
+    },
+    {
+     "id": "aentry-<id>",
+     "kind": "in",
+     "amount": 800,
+     "date": "2026-12-30",
+     "note": "POS",
+     "method": "card",
+     "receiptNo": 3,
+     "source": "",
+     "sourceId": "",
+     "invoiceId": "",
+     "finRef": "pos-<id>",
+     "createdBy": "user-<id>",
+     "doubtfulSkip": false,
+     "dueDate": "",
+     "expectedDate": "",
+     "refundOf": "",
+     "actorName": "Ofis yöneticisi",
+     "stockReason": "",
+     "doubtfulNormal": false,
+     "editable": true
+    },
+    {
+     "id": "aentry-<id>",
+     "kind": "in",
+     "amount": 400,
+     "date": "2026-12-30",
+     "note": "POS",
+     "method": "card",
+     "receiptNo": 4,
+     "source": "",
+     "sourceId": "",
+     "invoiceId": "",
+     "finRef": "pos-<id>",
+     "createdBy": "user-<id>",
+     "doubtfulSkip": false,
+     "dueDate": "",
+     "expectedDate": "",
+     "refundOf": "",
+     "actorName": "Ofis yöneticisi",
+     "stockReason": "",
+     "doubtfulNormal": false,
+     "editable": true
+    },
+    {
+     "id": "aentry-<id>",
+     "kind": "out",
+     "amount": 100,
+     "date": "2026-12-31",
+     "note": "POS İade",
+     "method": "card",
+     "receiptNo": null,
+     "source": "",
+     "sourceId": "",
+     "invoiceId": "",
+     "finRef": "pos-<id>",
+     "createdBy": "user-<id>",
+     "doubtfulSkip": false,
+     "dueDate": "",
+     "expectedDate": "",
+     "refundOf": "",
+     "actorName": "Ofis yöneticisi",
+     "stockReason": "",
+     "doubtfulNormal": false,
+     "editable": true
+    }
+   ],
+   "plans": [],
+   "ledger": [
+    {
+     "id": "aentry-<id>",
+     "origin": "account",
+     "kind": "debt",
+     "date": "2026-11-01",
+     "label": "Borç",
+     "sourceId": "",
+     "invoiceId": "",
+     "doubtfulSkip": false,
+     "doubtfulNormal": false,
+     "method": "",
+     "note": "Hizmet",
+     "receiptNo": null,
+     "debit": 20000,
+     "credit": 0,
+     "balance": 20000
+    },
+    {
+     "id": "aentry-<id>",
+     "origin": "account",
+     "kind": "in",
+     "date": "2026-12-01",
+     "label": "Tahsilat",
+     "sourceId": "",
+     "invoiceId": "",
+     "doubtfulSkip": false,
+     "doubtfulNormal": false,
+     "method": "card",
+     "note": "POS",
+     "receiptNo": 1,
+     "debit": 0,
+     "credit": 400,
+     "balance": 19600
+    },
+    {
+     "id": "aentry-<id>",
+     "origin": "account",
+     "kind": "in",
+     "date": "2026-12-01",
+     "label": "Tahsilat",
+     "sourceId": "",
+     "invoiceId": "",
+     "doubtfulSkip": false,
+     "doubtfulNormal": false,
+     "method": "card",
+     "note": "POS",
+     "receiptNo": 2,
+     "debit": 0,
+     "credit": 1200,
+     "balance": 18400
+    },
+    {
+     "id": "aentry-<id>",
+     "origin": "account",
+     "kind": "in",
+     "date": "2026-12-30",
+     "label": "Tahsilat",
+     "sourceId": "",
+     "invoiceId": "",
+     "doubtfulSkip": false,
+     "doubtfulNormal": false,
+     "method": "card",
+     "note": "POS",
+     "receiptNo": 3,
+     "debit": 0,
+     "credit": 800,
+     "balance": 17600
+    },
+    {
+     "id": "aentry-<id>",
+     "origin": "account",
+     "kind": "in",
+     "date": "2026-12-30",
+     "label": "Tahsilat",
+     "sourceId": "",
+     "invoiceId": "",
+     "doubtfulSkip": false,
+     "doubtfulNormal": false,
+     "method": "card",
+     "note": "POS",
+     "receiptNo": 4,
+     "debit": 0,
+     "credit": 400,
+     "balance": 17200
+    },
+    {
+     "id": "aentry-<id>",
+     "origin": "account",
+     "kind": "out",
+     "date": "2026-12-31",
+     "label": "Ödeme",
+     "sourceId": "",
+     "invoiceId": "",
+     "doubtfulSkip": false,
+     "doubtfulNormal": false,
+     "method": "card",
+     "note": "POS İade",
+     "receiptNo": null,
+     "debit": 100,
+     "credit": 0,
+     "balance": 17300
+    }
+   ],
+   "totals": {
+    "debit": 20100,
+    "credit": 2800,
+    "balance": 17300,
+    "collected": 2800,
+    "planTotal": 0,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "overdueInstallments": 0,
+    "overdueDebt": 17300,
+    "overdueDebtCount": 1,
+    "overdueSince": "2026-11-01",
+    "doubtfulQueue": 0,
+    "promiseUntil": "",
+    "promiseActive": false
+   },
+   "side": "debtor",
+   "canManage": true,
+   "canCollect": true,
+   "hasCardPayment": false,
+   "doubtful": {
+    "count": 0,
+    "openCount": 0,
+    "openMinor": 0,
+    "provisionMinor": 0,
+    "collectedMinor": 0,
+    "writtenOffMinor": 0,
+    "releasedMinor": 0
+   },
+   "canDoubtful": true,
+   "deleteBlock": "Bu carinin 6 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+   "openingEntryId": "",
+   "refundables": []
+  }
+ },
+ "cariN": {
+  "status": 200,
+  "data": {
+   "id": "account-<id>",
+   "refNo": "3",
+   "type": "customer",
+   "name": "Kart Müşterisi",
+   "phone": "",
+   "email": "",
+   "address": "",
+   "registeredOn": "2026-11-01",
+   "groupId": null,
+   "subgroupId": null,
+   "note": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "status": "active",
+   "taxNo": "",
+   "taxOffice": "",
+   "mersisNo": "",
+   "tradeRegistry": "",
+   "partyKind": "",
+   "firstName": "",
+   "familyName": "",
+   "city": "",
+   "district": "",
+   "postalCode": "",
+   "country": "",
+   "website": "",
+   "iban": "",
+   "dueDays": 0,
+   "eInvoice": 0,
+   "eAlias": "",
+   "eProfile": "",
+   "waOptOut": 0,
+   "createdBy": "user-<id>",
+   "actorName": "Ofis yöneticisi",
+   "groupName": "",
+   "subgroupName": "",
+   "fields": [],
+   "typeLabel": "Müşteri",
+   "entries": [],
+   "plans": [
+    {
+     "id": "plan-<id>",
+     "name": "Kart N",
+     "refNo": "1",
+     "status": "active",
+     "state": "overdue",
+     "totals": {
+      "total": 3000,
+      "planned": 3000,
+      "unplanned": 0,
+      "paidIn": 300,
+      "paidOut": 0,
+      "paid": 300,
+      "remaining": 2700,
+      "ownPaid": 300,
+      "ownRemaining": 2700,
+      "extra": 0,
+      "overdue": 700,
+      "overdueCount": 1,
+      "returned": 0
+     },
+     "next": {
+      "id": "item-<id>",
+      "seq": 1,
+      "dueDate": "2026-12-15",
+      "remaining": 700,
+      "days": -21,
+      "state": "overdue",
+      "no": 1
+     },
+     "itemCount": 3,
+     "registeredOn": "2026-11-01",
+     "total": 3000,
+     "coversBalance": false
+    }
+   ],
+   "ledger": [
+    {
+     "id": "plan:plan-<id>",
+     "origin": "plan",
+     "planId": "plan-<id>",
+     "kind": "plan",
+     "covers": false,
+     "coverTotal": 0,
+     "coverGross": 0,
+     "coverSource": "",
+     "coverSale": "",
+     "date": "2026-11-01",
+     "label": "Taksit Planı",
+     "note": "Kart N · 3 taksit",
+     "debit": 3000,
+     "credit": 0,
+     "balance": 3000
+    },
+    {
+     "id": "plan-entry:entry-<id>",
+     "origin": "plan",
+     "planId": "plan-<id>",
+     "kind": "plan-in",
+     "opening": false,
+     "itemId": "",
+     "cheque": false,
+     "date": "2026-12-30",
+     "label": "Taksit Tahsilatı",
+     "note": "POS",
+     "receiptNo": 5,
+     "debit": 0,
+     "credit": 300,
+     "balance": 2700
+    }
+   ],
+   "totals": {
+    "debit": 3000,
+    "credit": 300,
+    "balance": 2700,
+    "collected": 300,
+    "planTotal": 3000,
+    "planRemaining": 2700,
+    "overdue": 700,
+    "overdueCount": 1,
+    "overdueInstallments": 700,
+    "overdueDebt": 700,
+    "overdueDebtCount": 1,
+    "overdueSince": "2026-12-15",
+    "doubtfulQueue": 0,
+    "promiseUntil": "",
+    "promiseActive": false
+   },
+   "side": "debtor",
+   "canManage": true,
+   "canCollect": true,
+   "hasCardPayment": false,
+   "doubtful": {
+    "count": 0,
+    "openCount": 0,
+    "openMinor": 0,
+    "provisionMinor": 0,
+    "collectedMinor": 0,
+    "writtenOffMinor": 0,
+    "releasedMinor": 0
+   },
+   "canDoubtful": true,
+   "deleteBlock": "Bu carinin 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+   "openingEntryId": "",
+   "refundables": []
+  }
+ },
+ "cariF": {
+  "status": 200,
+  "data": {
+   "id": "account-<id>",
+   "refNo": "4",
+   "type": "customer",
+   "name": "Fatura Müşterisi",
+   "phone": "",
+   "email": "",
+   "address": "",
+   "registeredOn": "2026-11-01",
+   "groupId": null,
+   "subgroupId": null,
+   "note": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "status": "active",
+   "taxNo": "",
+   "taxOffice": "",
+   "mersisNo": "",
+   "tradeRegistry": "",
+   "partyKind": "",
+   "firstName": "",
+   "familyName": "",
+   "city": "",
+   "district": "",
+   "postalCode": "",
+   "country": "",
+   "website": "",
+   "iban": "",
+   "dueDays": 0,
+   "eInvoice": 0,
+   "eAlias": "",
+   "eProfile": "",
+   "waOptOut": 0,
+   "createdBy": "user-<id>",
+   "actorName": "Ofis yöneticisi",
+   "groupName": "",
+   "subgroupName": "",
+   "fields": [],
+   "typeLabel": "Müşteri",
+   "entries": [
+    {
+     "id": "aentry-<id>",
+     "kind": "debt",
+     "amount": 720,
+     "date": "2026-12-30",
+     "note": "Satış Faturası FIS2026000000001",
+     "method": "cash",
+     "receiptNo": null,
+     "source": "invoice",
+     "sourceId": "invoice-<id>",
+     "invoiceId": "",
+     "finRef": "",
+     "createdBy": "user-<id>",
+     "doubtfulSkip": false,
+     "dueDate": "",
+     "expectedDate": "",
+     "refundOf": "",
+     "actorName": "Ofis yöneticisi",
+     "stockReason": "",
+     "doubtfulNormal": false,
+     "editable": false
+    },
+    {
+     "id": "aentry-<id>",
+     "kind": "in",
+     "amount": 300,
+     "date": "2026-12-30",
+     "note": "Satış Faturası FIS2026000000001 · peşin tahsilat",
+     "method": "card",
+     "receiptNo": null,
+     "source": "invoice",
+     "sourceId": "invoice-<id>",
+     "invoiceId": "",
+     "finRef": "pos-<id>",
+     "createdBy": "user-<id>",
+     "doubtfulSkip": false,
+     "dueDate": "",
+     "expectedDate": "",
+     "refundOf": "",
+     "actorName": "Ofis yöneticisi",
+     "stockReason": "",
+     "doubtfulNormal": false,
+     "editable": false
+    }
+   ],
+   "plans": [],
+   "ledger": [
+    {
+     "id": "aentry-<id>",
+     "origin": "invoice",
+     "kind": "debt",
+     "date": "2026-12-30",
+     "label": "Fatura",
+     "sourceId": "invoice-<id>",
+     "invoiceId": "",
+     "doubtfulSkip": false,
+     "doubtfulNormal": false,
+     "method": "",
+     "note": "Satış Faturası FIS2026000000001",
+     "receiptNo": null,
+     "debit": 720,
+     "credit": 0,
+     "balance": 720
+    },
+    {
+     "id": "aentry-<id>",
+     "origin": "invoice",
+     "kind": "in",
+     "date": "2026-12-30",
+     "label": "Tahsilat",
+     "sourceId": "invoice-<id>",
+     "invoiceId": "",
+     "doubtfulSkip": false,
+     "doubtfulNormal": false,
+     "method": "card",
+     "note": "Satış Faturası FIS2026000000001 · peşin tahsilat",
+     "receiptNo": null,
+     "debit": 0,
+     "credit": 300,
+     "balance": 420
+    }
+   ],
+   "totals": {
+    "debit": 720,
+    "credit": 300,
+    "balance": 420,
+    "collected": 300,
+    "planTotal": 0,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "overdueInstallments": 0,
+    "overdueDebt": 420,
+    "overdueDebtCount": 1,
+    "overdueSince": "2026-12-30",
+    "doubtfulQueue": 0,
+    "promiseUntil": "",
+    "promiseActive": false
+   },
+   "side": "debtor",
+   "canManage": true,
+   "canCollect": true,
+   "hasCardPayment": false,
+   "doubtful": {
+    "count": 0,
+    "openCount": 0,
+    "openMinor": 0,
+    "provisionMinor": 0,
+    "collectedMinor": 0,
+    "writtenOffMinor": 0,
+    "releasedMinor": 0
+   },
+   "canDoubtful": true,
+   "deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+   "openingEntryId": "",
+   "refundables": []
+  }
+ },
+ "kart": {
+  "status": 200,
+  "data": {
+   "id": "plan-<id>",
+   "accountId": "account-<id>",
+   "refNo": "1",
+   "registeredOn": "2026-11-01",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "groupId": null,
+   "subgroupId": null,
+   "name": "Kart N",
+   "note": "",
+   "phone": "",
+   "total": 3000,
+   "status": "active",
+   "coversBalance": 0,
+   "closeRule": "",
+   "invoiceId": "",
+   "invoiceNumber": "",
+   "createdBy": "user-<id>",
+   "actorName": "Ofis yöneticisi",
+   "groupName": "",
+   "subgroupName": "",
+   "accountName": "Kart Müşterisi",
+   "accountRef": "3",
+   "totals": {
+    "total": 3000,
+    "planned": 3000,
+    "unplanned": 0,
+    "paidIn": 300,
+    "paidOut": 0,
+    "paid": 300,
+    "remaining": 2700,
+    "ownPaid": 300,
+    "ownRemaining": 2700,
+    "extra": 0,
+    "overdue": 700,
+    "overdueCount": 1,
+    "returned": 0,
+    "queueRemaining": 2700,
+    "accountPaid": 0,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 700
+   },
+   "next": {
+    "id": "item-<id>",
+    "seq": 1,
+    "dueDate": "2026-12-15",
+    "remaining": 700,
+    "days": -21,
+    "state": "overdue",
+    "no": 1
+   },
+   "state": "overdue",
+   "deleteBlock": "Bu kartta banka hesabına bağlı 1 tahsilat/iade var; kart silinmez. Önce o hareketleri karttan tek tek silin (banka hesabından düşer, eksi bakiye denetlenir), sonra kartı silin.",
+   "entries": [
+    {
+     "id": "entry-<id>",
+     "itemId": null,
+     "kind": "in",
+     "amount": 300,
+     "date": "2026-12-30",
+     "note": "POS",
+     "method": "card",
+     "receiptNo": 5,
+     "chequeId": "",
+     "opening": false,
+     "finRef": "pos-<id>",
+     "createdBy": "user-<id>",
+     "actorName": "Ofis yöneticisi",
+     "editable": true
+    }
+   ],
+   "canManage": true,
+   "canCollect": true,
+   "ownNext": {
+    "id": "item-<id>",
+    "seq": 1,
+    "dueDate": "2026-12-15",
+    "remaining": 700,
+    "days": -21,
+    "state": "overdue",
+    "no": 1
+   }
+  }
+ },
+ "anaDefter": {
+  "status": 200,
+  "data": {
+   "trial": {
+    "accounts": [
+     {
+      "code": "102",
+      "name": "Bankalar (Havale / EFT)",
+      "opening": 0,
+      "debit": 2431.5,
+      "credit": 0,
+      "balance": 2431.5
+     },
+     {
+      "code": "108",
+      "name": "Kredi Kartı Tahsilatları (POS)",
+      "opening": 0,
+      "debit": 3402.5,
+      "credit": 2630.5,
+      "balance": 772
+     },
+     {
+      "code": "120",
+      "name": "Alıcılar (Müşteri Carileri)",
+      "opening": 0,
+      "debit": 23820,
+      "credit": 3400,
+      "balance": 20420
+     },
+     {
+      "code": "320",
+      "name": "Satıcılar (Tedarikçi Carileri)",
+      "opening": 0,
+      "debit": 12,
+      "credit": 0,
+      "balance": 12
+     },
+     {
+      "code": "391",
+      "name": "Hesaplanan KDV",
+      "opening": 0,
+      "debit": 0,
+      "credit": 120,
+      "balance": -120
+     },
+     {
+      "code": "600",
+      "name": "Yurt İçi Satışlar (Stok)",
+      "opening": 0,
+      "debit": 0,
+      "credit": 3600,
+      "balance": -3600
+     },
+     {
+      "code": "602",
+      "name": "Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları)",
+      "opening": 0,
+      "debit": 0,
+      "credit": 20000,
+      "balance": -20000
+     },
+     {
+      "code": "653",
+      "name": "Komisyon Giderleri",
+      "opening": 0,
+      "debit": 87,
+      "credit": 2.5,
+      "balance": 84.5
+     }
+    ],
+    "totals": {
+     "debit": 29753,
+     "credit": 29753,
+     "difference": 0
+    },
+    "balanced": true,
+    "unbalanced": 0
+   },
+   "reconciliation": {
+    "ok": true,
+    "balanced": true,
+    "checks": [
+     {
+      "code": "100",
+      "name": "Kasa (Nakit)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "101",
+      "name": "Alınan Çekler",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "102",
+      "name": "Bankalar (Havale / EFT)",
+      "ledger": 2431.5,
+      "subledger": 2431.5,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "103",
+      "name": "Verilen Çekler ve Ödeme Emirleri (−)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "108",
+      "name": "Kredi Kartı Tahsilatları (POS)",
+      "ledger": 772,
+      "subledger": 772,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "120",
+      "name": "Alıcılar (Müşteri Carileri)",
+      "ledger": 20420,
+      "subledger": 20420,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "127",
+      "name": "Carisiz Taksit Kartları",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "191",
+      "name": "İndirilecek KDV",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "193",
+      "name": "Peşin Ödenen Vergiler (Stopaj)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "320",
+      "name": "Satıcılar (Tedarikçi Carileri)",
+      "ledger": 12,
+      "subledger": 12,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "336",
+      "name": "Diğer Cariler (Personel vb.)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "360",
+      "name": "Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "391",
+      "name": "Hesaplanan KDV",
+      "ledger": -120,
+      "subledger": -120,
+      "difference": 0,
+      "ok": true
+     }
+    ]
+   },
+   "entryCount": 20
+  }
+ },
+ "anaDefterOcak": {
+  "status": 200,
+  "data": {
+   "trial": {
+    "accounts": [
+     {
+      "code": "102",
+      "name": "Bankalar (Havale / EFT)",
+      "opening": 390,
+      "debit": 2041.5,
+      "credit": 0,
+      "balance": 2431.5
+     },
+     {
+      "code": "108",
+      "name": "Kredi Kartı Tahsilatları (POS)",
+      "opening": 2825.5,
+      "debit": 0,
+      "credit": 2053.5,
+      "balance": 772
+     },
+     {
+      "code": "120",
+      "name": "Alıcılar (Müşteri Carileri)",
+      "opening": 20420,
+      "debit": 0,
+      "credit": 0,
+      "balance": 20420
+     },
+     {
+      "code": "320",
+      "name": "Satıcılar (Tedarikçi Carileri)",
+      "opening": 0,
+      "debit": 12,
+      "credit": 0,
+      "balance": 12
+     },
+     {
+      "code": "391",
+      "name": "Hesaplanan KDV",
+      "opening": -120,
+      "debit": 0,
+      "credit": 0,
+      "balance": -120
+     },
+     {
+      "code": "600",
+      "name": "Yurt İçi Satışlar (Stok)",
+      "opening": -3600,
+      "debit": 0,
+      "credit": 0,
+      "balance": -3600
+     },
+     {
+      "code": "602",
+      "name": "Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları)",
+      "opening": -20000,
+      "debit": 0,
+      "credit": 0,
+      "balance": -20000
+     },
+     {
+      "code": "653",
+      "name": "Komisyon Giderleri",
+      "opening": 84.5,
+      "debit": 0,
+      "credit": 0,
+      "balance": 84.5
+     }
+    ],
+    "totals": {
+     "debit": 2053.5,
+     "credit": 2053.5,
+     "difference": 0
+    },
+    "balanced": true,
+    "unbalanced": 0
+   },
+   "reconciliation": {
+    "ok": true,
+    "balanced": true,
+    "checks": [
+     {
+      "code": "100",
+      "name": "Kasa (Nakit)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "101",
+      "name": "Alınan Çekler",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "102",
+      "name": "Bankalar (Havale / EFT)",
+      "ledger": 2431.5,
+      "subledger": 2431.5,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "103",
+      "name": "Verilen Çekler ve Ödeme Emirleri (−)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "108",
+      "name": "Kredi Kartı Tahsilatları (POS)",
+      "ledger": 772,
+      "subledger": 772,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "120",
+      "name": "Alıcılar (Müşteri Carileri)",
+      "ledger": 20420,
+      "subledger": 20420,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "127",
+      "name": "Carisiz Taksit Kartları",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "191",
+      "name": "İndirilecek KDV",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "193",
+      "name": "Peşin Ödenen Vergiler (Stopaj)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "320",
+      "name": "Satıcılar (Tedarikçi Carileri)",
+      "ledger": 12,
+      "subledger": 12,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "336",
+      "name": "Diğer Cariler (Personel vb.)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "360",
+      "name": "Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "391",
+      "name": "Hesaplanan KDV",
+      "ledger": -120,
+      "subledger": -120,
+      "difference": 0,
+      "ok": true
+     }
+    ]
+   },
+   "entryCount": 20
+  }
+ },
+ "altHesap": {
+  "status": 200,
+  "data": {
+   "rows": [
+    {
+     "sub": "102.01",
+     "account": "102",
+     "name": "Ziraat Bankası · Ziraat Vadesiz",
+     "opening": 0,
+     "debit": 2043.5,
+     "credit": 0,
+     "balance": 2043.5
+    },
+    {
+     "sub": "102.02",
+     "account": "102",
+     "name": "Garanti BBVA · Garanti Vadesiz",
+     "opening": 0,
+     "debit": 388,
+     "credit": 0,
+     "balance": 388
+    },
+    {
+     "sub": "108.01",
+     "account": "108",
+     "name": "Ziraat POS",
+     "opening": 0,
+     "debit": 3002.5,
+     "credit": 2230.5,
+     "balance": 772
+    },
+    {
+     "sub": "108.02",
+     "account": "108",
+     "name": "Kuruluş POS",
+     "opening": 0,
+     "debit": 400,
+     "credit": 400,
+     "balance": 0
+    }
+   ],
+   "mains": [
+    {
+     "account": "102",
+     "name": "Bankalar (Havale / EFT)",
+     "balance": 2431.5,
+     "subTotal": 2431.5,
+     "ok": true
+    },
+    {
+     "account": "108",
+     "name": "Kredi Kartı Tahsilatları (POS)",
+     "balance": 772,
+     "subTotal": 772,
+     "ok": true
+    }
+   ],
+   "from": "",
+   "to": ""
+  }
+ },
+ "altHesapK": {
+  "status": 200,
+  "data": {
+   "rows": [
+    {
+     "sub": "102.01",
+     "account": "102",
+     "name": "Ziraat Bankası · Ziraat Vadesiz",
+     "opening": 0,
+     "debit": 390,
+     "credit": 0,
+     "balance": 390
+    },
+    {
+     "sub": "108.01",
+     "account": "108",
+     "name": "Ziraat POS",
+     "opening": 0,
+     "debit": 3002.5,
+     "credit": 577,
+     "balance": 2425.5
+    },
+    {
+     "sub": "108.02",
+     "account": "108",
+     "name": "Kuruluş POS",
+     "opening": 0,
+     "debit": 400,
+     "credit": 0,
+     "balance": 400
+    }
+   ],
+   "mains": [
+    {
+     "account": "102",
+     "name": "Bankalar (Havale / EFT)",
+     "balance": 390,
+     "subTotal": 390,
+     "ok": true
+    },
+    {
+     "account": "108",
+     "name": "Kredi Kartı Tahsilatları (POS)",
+     "balance": 2825.5,
+     "subTotal": 2825.5,
+     "ok": true
+    }
+   ],
+   "from": "2026-01-01",
+   "to": "2026-12-31"
+  }
+ },
+ "pos": {
+  "status": 200,
+  "data": {
+   "pos": [
+    {
+     "id": "pos-<id>",
+     "code": "POS-01",
+     "glSub": "108.01",
+     "name": "Ziraat POS",
+     "label": "POS-01 · Ziraat POS",
+     "bankName": "Ziraat Bankası",
+     "bankAccountId": "bacc-<id>",
+     "bankAccount": {
+      "id": "bacc-<id>",
+      "code": "ZIR-TL",
+      "label": "Ziraat Bankası · Ziraat Vadesiz",
+      "glSub": "102.01",
+      "status": "active"
+     },
+     "kind": "physical",
+     "kindLabel": "Fiziki POS",
+     "providerKind": "bank",
+     "providerKindLabel": "Banka",
+     "tax": "bsmv_incl",
+     "taxLabel": "BSMV Dahil",
+     "providerAccountId": "",
+     "providerAccount": null,
+     "merchantNo": "",
+     "terminalNo": "",
+     "currency": "TRY",
+     "valorRule": "business",
+     "valorRuleLabel": "İş Günü",
+     "valorDays": 2,
+     "provisionDays": 0,
+     "blockDays": 0,
+     "installmentPayout": "monthly",
+     "installmentPayoutLabel": "Taksit Taksit (Her Ay)",
+     "refundCommission": "proportional",
+     "refundCommissionLabel": "Oransal",
+     "settleMode": "inherit",
+     "settleModeLabel": "Banka Ayarlarındaki Gibi",
+     "effectiveSettleMode": "auto",
+     "fixedFeeMinor": 0,
+     "integration": "manual",
+     "status": "active",
+     "statusLabel": "Etkin",
+     "description": "",
+     "rates": [
+      {
+       "installments": 1,
+       "label": "Tek Çekim",
+       "ratePpm": 25000,
+       "rate": "2,5",
+       "valorDays": null,
+       "validFrom": "2026-01-01"
+      },
+      {
+       "installments": 3,
+       "label": "3 Taksit",
+       "ratePpm": 35000,
+       "rate": "3,5",
+       "valorDays": null,
+       "validFrom": "2026-01-01"
+      }
+     ],
+     "startDate": "2026-01-01",
+     "pending": {
+      "count": 2,
+      "grossMinor": 80000,
+      "netMinor": 77200
+     },
+     "used": true,
+     "pendingElsewhere": {
+      "count": 0,
+      "netMinor": 0
+     }
+    },
+    {
+     "id": "pos-<id>",
+     "code": "POS-02",
+     "glSub": "108.02",
+     "name": "Kuruluş POS",
+     "label": "POS-02 · Kuruluş POS",
+     "bankName": "Garanti BBVA",
+     "bankAccountId": "bacc-<id>",
+     "bankAccount": {
+      "id": "bacc-<id>",
+      "code": "GAR-TL",
+      "label": "Garanti BBVA · Garanti Vadesiz",
+      "glSub": "102.02",
+      "status": "active"
+     },
+     "kind": "physical",
+     "kindLabel": "Fiziki POS",
+     "providerKind": "payment_institution",
+     "providerKindLabel": "Ödeme Kuruluşu",
+     "tax": "vat_excl",
+     "taxLabel": "KDV Hariç (Faturalı)",
+     "providerAccountId": "account-<id>",
+     "providerAccount": {
+      "id": "account-<id>",
+      "name": "Ödeme Kuruluşu A.Ş."
+     },
+     "merchantNo": "",
+     "terminalNo": "",
+     "currency": "TRY",
+     "valorRule": "business",
+     "valorRuleLabel": "İş Günü",
+     "valorDays": 2,
+     "provisionDays": 0,
+     "blockDays": 0,
+     "installmentPayout": "monthly",
+     "installmentPayoutLabel": "Taksit Taksit (Her Ay)",
+     "refundCommission": "proportional",
+     "refundCommissionLabel": "Oransal",
+     "settleMode": "inherit",
+     "settleModeLabel": "Banka Ayarlarındaki Gibi",
+     "effectiveSettleMode": "auto",
+     "fixedFeeMinor": 0,
+     "integration": "manual",
+     "status": "active",
+     "statusLabel": "Etkin",
+     "description": "",
+     "rates": [
+      {
+       "installments": 1,
+       "label": "Tek Çekim",
+       "ratePpm": 25000,
+       "rate": "2,5",
+       "valorDays": null,
+       "validFrom": "2026-01-01"
+      },
+      {
+       "installments": 3,
+       "label": "3 Taksit",
+       "ratePpm": 35000,
+       "rate": "3,5",
+       "valorDays": null,
+       "validFrom": "2026-01-01"
+      }
+     ],
+     "startDate": "2026-01-01",
+     "pending": {
+      "count": 0,
+      "grossMinor": 0,
+      "netMinor": 0
+     },
+     "used": true,
+     "pendingElsewhere": {
+      "count": 0,
+      "netMinor": 0
+     }
+    }
+   ],
+   "stats": {
+    "netMinor": 77200,
+    "blockedMinor": 0,
+    "grossMinor": 80000,
+    "feeMinor": 0,
+    "due": {
+     "count": 0,
+     "netMinor": 0
+    },
+    "awaiting": {
+     "count": 0,
+     "netMinor": 0
+    },
+    "errors": 0
+   }
+  }
+ },
+ "genelBakis": {
+  "status": 200,
+  "data": {
+   "today": "2027-01-05",
+   "cash": {
+    "balance": 0,
+    "allEntries": 0,
+    "today": {
+     "in": 0,
+     "out": 0
+    },
+    "month": {
+     "in": 0,
+     "out": 0
+    },
+    "futureEntries": 0,
+    "byMethod": {
+     "cash": 0,
+     "bank": 2431.5,
+     "card": 800
+    },
+    "bank": {
+     "labels": {
+      "realBank": "Gerçek Banka",
+      "posPending": "POS Bekleyen (Net)",
+      "posBlocked": "Blokeli POS",
+      "debt": "Kart ve Kredi Borcu",
+      "unassigned": "Hesabı Atanmamış Eski Hareketler"
+     },
+     "defined": true,
+     "balance": 2431.5,
+     "today": {
+      "in": 0,
+      "out": 0
+     },
+     "transfer": {
+      "in": 0,
+      "out": 0
+     },
+     "month": {
+      "in": 0,
+      "out": 46.5,
+      "transferIn": 2041.5,
+      "transferOut": -46.5
+     },
+     "debt": {
+      "card": 0,
+      "loan": 0,
+      "total": 0,
+      "shown": false
+     },
+     "unassigned": {
+      "bank": 0,
+      "card": 0,
+      "total": 0,
+      "future": null
+     },
+     "posNet": 772,
+     "posBlocked": 0,
+     "pos": true,
+     "posFee": 0
+    }
+   },
+   "stock": {
+    "critical": 0,
+    "out": 0,
+    "negative": 0,
+    "products": 0,
+    "services": 0,
+    "value": 0
+   },
+   "receivable": {
+    "total": 20432,
+    "accounts": 20432,
+    "cheques": 0,
+    "chequeCount": 0,
+    "overdue": 18432,
+    "overdueCount": 4,
+    "chequesDue": 0,
+    "doubtful": 0,
+    "doubtfulCount": 0
+   },
+   "payable": {
+    "total": 0,
+    "accounts": 0,
+    "cheques": 0,
+    "chequeCount": 0,
+    "chequesDue": 0,
+    "chequesDueCount": 0
+   },
+   "invoices": {
+    "month": {
+     "sale": 0,
+     "purchase": 0,
+     "saleCount": 0,
+     "purchaseCount": 0
+    },
+    "openSale": 420,
+    "overdueSale": 420,
+    "openPurchase": 0,
+    "overduePurchase": 0,
+    "drafts": 0
+   },
+   "chequesVisible": true,
+   "canReport": true
+  }
+ },
+ "vadeTakip": {
+  "status": 200,
+  "data": {
+   "deadlines": [],
+   "sources": [],
+   "dormant": [],
+   "notes": [],
+   "today": "2027-01-05"
+  }
+ },
+ "rapor:alacak-yaslandirma": {
+  "status": 200,
+  "data": {
+   "id": "alacak-yaslandirma",
+   "group": "Cari",
+   "title": "Alacak Yaşlandırma",
+   "subtitle": "05.01.2027 itibarıyla · taksit, vadeli fatura, faturasız cari borcu (hareket tarihiyle) ve portföydeki alınan çek/senet · Vade Gecikme: en eski açık kalemin gecikmesi · Faturasız ve Şüpheli Alacak dilimlere dahildir, Toplam'a ikinci kez girmez",
+   "headers": [
+    "Cari / Kişi",
+    "Vade Gecikme (Gün)",
+    "Vadesi Gelmemiş",
+    "1–30 Gün",
+    "31–60 Gün",
+    "61–90 Gün",
+    "90+ Gün",
+    "Faturasız Alacak (dilimlere dahil)",
+    "Şüpheli Alacak (dilimlere dahil)",
+    "Toplam Gecikmiş",
+    "Toplam"
+   ],
+   "types": [
+    "",
+    "number",
+    "money",
+    "money",
+    "money",
+    "money",
+    "money",
+    "money",
+    "money",
+    "money",
+    "money"
+   ],
+   "rows": [
+    [
+     "POS Müşterisi",
+     "65",
+     "0,00 TL",
+     "100,00 TL",
+     "0,00 TL",
+     "17.200,00 TL",
+     "0,00 TL",
+     "17.300,00 TL",
+     "",
+     "17.300,00 TL",
+     "17.300,00 TL"
+    ],
+    [
+     "Kart Müşterisi",
+     "21",
+     "2.000,00 TL",
+     "700,00 TL",
+     "0,00 TL",
+     "0,00 TL",
+     "0,00 TL",
+     "",
+     "",
+     "700,00 TL",
+     "2.700,00 TL"
+    ],
+    [
+     "Fatura Müşterisi",
+     "6",
+     "0,00 TL",
+     "420,00 TL",
+     "0,00 TL",
+     "0,00 TL",
+     "0,00 TL",
+     "",
+     "",
+     "420,00 TL",
+     "420,00 TL"
+    ],
+    [
+     "Ödeme Kuruluşu A.Ş.",
+     "1",
+     "0,00 TL",
+     "12,00 TL",
+     "0,00 TL",
+     "0,00 TL",
+     "0,00 TL",
+     "12,00 TL",
+     "",
+     "12,00 TL",
+     "12,00 TL"
+    ]
+   ],
+   "total": 4,
+   "footer": [
+    "TOPLAM",
+    "",
+    "2.000,00 TL",
+    "1.232,00 TL",
+    "0,00 TL",
+    "17.200,00 TL",
+    "0,00 TL",
+    "17.312,00 TL",
+    "",
+    "18.432,00 TL",
+    "20.432,00 TL"
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "2.000,00 TL",
+     "1.232,00 TL",
+     "0,00 TL",
+     "17.200,00 TL",
+     "0,00 TL",
+     "17.312,00 TL",
+     "",
+     "18.432,00 TL",
+     "20.432,00 TL"
+    ]
+   ],
+   "summary": [
+    [
+     "Vadesi Gelmemiş",
+     "2.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "1.232,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "0,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "17.200,00 TL"
+    ],
+    [
+     "90+ gün",
+     "0,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "18.432,00 TL"
+    ],
+    [
+     "Toplam",
+     "20.432,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "17.312,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "all"
+   }
+  }
+ },
+ "rapor:acik-faturalar": {
+  "status": 200,
+  "data": {
+   "id": "acik-faturalar",
+   "group": "Fatura",
+   "title": "Açık Faturalar ve Yaşlandırma",
+   "subtitle": "05.01.2027 itibarıyla · taksitli faturalar taksit kartında izlenir",
+   "headers": [
+    "Vade",
+    "Fatura No",
+    "Taraf",
+    "Cari",
+    "Fatura Tarihi",
+    "Fatura Tutarı",
+    "Kalan",
+    "Gecikme",
+    "Dilim"
+   ],
+   "types": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "money",
+    "money",
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "30.12.2026",
+     "FIS2026000000001",
+     "Alacak (Satış)",
+     "Fatura Müşterisi",
+     "30.12.2026",
+     "720,00 TL",
+     "420,00 TL",
+     "6 gün",
+     "1–30 Gün"
+    ]
+   ],
+   "total": 1,
+   "footer": [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "",
+    "720,00 TL",
+    "420,00 TL",
+    "",
+    ""
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "",
+     "",
+     "720,00 TL",
+     "420,00 TL",
+     "",
+     ""
+    ]
+   ],
+   "summary": [
+    [
+     "Açık Alacak",
+     "420,00 TL"
+    ],
+    [
+     "Açık Borç",
+     "0,00 TL"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "all"
+   }
+  }
+ },
+ "rapor:hesap-mizani": {
+  "status": 200,
+  "data": {
+   "id": "hesap-mizani",
+   "group": "Ana Defter",
+   "title": "Hesap Planı Mizanı",
+   "subtitle": "Tüm Zamanlar · 05.01.2027 tarihine kadar · Borç = Alacak · Mutabakat tutarlı",
+   "headers": [
+    "Hesap",
+    "Hesap Adı",
+    "Devir",
+    "Borç",
+    "Alacak",
+    "Bakiye",
+    "Yön"
+   ],
+   "types": [
+    "",
+    "",
+    "money",
+    "money",
+    "money",
+    "money",
+    ""
+   ],
+   "rows": [
+    [
+     "102",
+     "Bankalar (Havale / EFT)",
+     "0,00 TL",
+     "2.431,50 TL",
+     "0,00 TL",
+     "2.431,50 TL",
+     "Borç"
+    ],
+    [
+     "108",
+     "Kredi Kartı Tahsilatları (POS)",
+     "0,00 TL",
+     "3.402,50 TL",
+     "2.630,50 TL",
+     "772,00 TL",
+     "Borç"
+    ],
+    [
+     "120",
+     "Alıcılar (Müşteri Carileri)",
+     "0,00 TL",
+     "23.820,00 TL",
+     "3.400,00 TL",
+     "20.420,00 TL",
+     "Borç"
+    ],
+    [
+     "320",
+     "Satıcılar (Tedarikçi Carileri)",
+     "0,00 TL",
+     "12,00 TL",
+     "0,00 TL",
+     "12,00 TL",
+     "Borç"
+    ],
+    [
+     "391",
+     "Hesaplanan KDV",
+     "0,00 TL",
+     "0,00 TL",
+     "120,00 TL",
+     "120,00 TL",
+     "Alacak"
+    ],
+    [
+     "600",
+     "Yurt İçi Satışlar (Stok)",
+     "0,00 TL",
+     "0,00 TL",
+     "3.600,00 TL",
+     "3.600,00 TL",
+     "Alacak"
+    ],
+    [
+     "602",
+     "Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları)",
+     "0,00 TL",
+     "0,00 TL",
+     "20.000,00 TL",
+     "20.000,00 TL",
+     "Alacak"
+    ],
+    [
+     "653",
+     "Komisyon Giderleri",
+     "0,00 TL",
+     "87,00 TL",
+     "2,50 TL",
+     "84,50 TL",
+     "Borç"
+    ]
+   ],
+   "total": 8,
+   "footer": [
+    "TOPLAM",
+    "",
+    "0,00 TL",
+    "29.753,00 TL",
+    "29.753,00 TL",
+    "",
+    ""
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "0,00 TL",
+     "29.753,00 TL",
+     "29.753,00 TL",
+     "",
+     ""
+    ]
+   ],
+   "summary": [
+    [
+     "Dönem Borç",
+     "29.753,00 TL"
+    ],
+    [
+     "Dönem Alacak",
+     "29.753,00 TL"
+    ],
+    [
+     "Fark",
+     "0,00 TL"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "all"
+   }
+  }
+ },
+ "rapor:mizan": {
+  "status": 200,
+  "data": {
+   "id": "mizan",
+   "group": "Cari",
+   "title": "Cari Mizanı",
+   "subtitle": "Tüm Zamanlar · 05.01.2027 tarihine kadar · Tüm cariler",
+   "headers": [
+    "Cari No",
+    "Cari",
+    "Tür",
+    "Devir",
+    "Borç",
+    "Alacak",
+    "Bakiye",
+    "Durum"
+   ],
+   "types": [
+    "",
+    "",
+    "",
+    "money",
+    "money",
+    "money",
+    "money",
+    ""
+   ],
+   "rows": [
+    [
+     "1",
+     "Ödeme Kuruluşu A.Ş.",
+     "Tedarikçi",
+     "0,00 TL",
+     "12,00 TL",
+     "0,00 TL",
+     "12,00 TL",
+     "Borçlu"
+    ],
+    [
+     "2",
+     "POS Müşterisi",
+     "Müşteri",
+     "0,00 TL",
+     "20.100,00 TL",
+     "2.800,00 TL",
+     "17.300,00 TL",
+     "Borçlu"
+    ],
+    [
+     "3",
+     "Kart Müşterisi",
+     "Müşteri",
+     "0,00 TL",
+     "3.000,00 TL",
+     "300,00 TL",
+     "2.700,00 TL",
+     "Borçlu"
+    ],
+    [
+     "4",
+     "Fatura Müşterisi",
+     "Müşteri",
+     "0,00 TL",
+     "720,00 TL",
+     "300,00 TL",
+     "420,00 TL",
+     "Borçlu"
+    ]
+   ],
+   "total": 4,
+   "footer": [
+    "TOPLAM",
+    "",
+    "",
+    "0,00 TL",
+    "23.832,00 TL",
+    "3.400,00 TL",
+    "20.432,00 TL",
+    "Borçlu"
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "0,00 TL",
+     "23.832,00 TL",
+     "3.400,00 TL",
+     "20.432,00 TL",
+     "Borçlu"
+    ]
+   ],
+   "summary": [
+    [
+     "Cari Sayısı",
+     "4"
+    ],
+    [
+     "Dönem Borç",
+     "23.832,00 TL"
+    ],
+    [
+     "Dönem Alacak",
+     "3.400,00 TL"
+    ],
+    [
+     "Borçlular Toplamı",
+     "20.432,00 TL"
+    ],
+    [
+     "Alacaklılar Toplamı",
+     "0,00 TL"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "all"
+   }
+  }
+ },
+ "rapor:cari-listesi": {
+  "status": 200,
+  "data": {
+   "id": "cari-listesi",
+   "group": "Cari",
+   "title": "Cari Listesi ve Bakiyeler",
+   "subtitle": "Tüm cariler · 4 cari",
+   "headers": [
+    "Cari No",
+    "Cari",
+    "Tür",
+    "Telefon",
+    "Grup",
+    "Borç",
+    "Alacak",
+    "Bakiye",
+    "Durum",
+    "Geciken"
+   ],
+   "types": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "money",
+    "money",
+    "money",
+    "",
+    "money"
+   ],
+   "rows": [
+    [
+     "1",
+     "Ödeme Kuruluşu A.Ş.",
+     "Tedarikçi",
+     "",
+     "",
+     "12,00 TL",
+     "0,00 TL",
+     "12,00 TL",
+     "Borçlu",
+     ""
+    ],
+    [
+     "2",
+     "POS Müşterisi",
+     "Müşteri",
+     "",
+     "",
+     "20.100,00 TL",
+     "2.800,00 TL",
+     "17.300,00 TL",
+     "Borçlu",
+     ""
+    ],
+    [
+     "3",
+     "Kart Müşterisi",
+     "Müşteri",
+     "",
+     "",
+     "3.000,00 TL",
+     "300,00 TL",
+     "2.700,00 TL",
+     "Borçlu",
+     "700,00 TL"
+    ],
+    [
+     "4",
+     "Fatura Müşterisi",
+     "Müşteri",
+     "",
+     "",
+     "720,00 TL",
+     "300,00 TL",
+     "420,00 TL",
+     "Borçlu",
+     ""
+    ]
+   ],
+   "total": 4,
+   "footer": [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "",
+    "23.832,00 TL",
+    "3.400,00 TL",
+    "20.432,00 TL",
+    "Borçlu",
+    "700,00 TL"
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "",
+     "",
+     "23.832,00 TL",
+     "3.400,00 TL",
+     "20.432,00 TL",
+     "Borçlu",
+     "700,00 TL"
+    ]
+   ],
+   "summary": [
+    [
+     "Cari",
+     "4"
+    ],
+    [
+     "Toplam Borç",
+     "23.832,00 TL"
+    ],
+    [
+     "Toplam Alacak",
+     "3.400,00 TL"
+    ],
+    [
+     "Müşteri Alacakları (Borçlu Cariler)",
+     "20.432,00 TL"
+    ],
+    [
+     "Tedarikçi Borçları (Alacaklı Cariler)",
+     "0,00 TL"
+    ],
+    [
+     "Net Bakiye (Müşteri Alacakları − Tedarikçi Borçları)",
+     "20.432,00 TL"
+    ],
+    [
+     "Geciken Taksit",
+     "700,00 TL"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "all"
+   }
+  }
+ },
+ "rapor:kayit-tahsilatlari": {
+  "status": 200,
+  "data": {
+   "id": "kayit-tahsilatlari",
+   "group": "Kayıtlar",
+   "title": "Kayıt Tahsilatları",
+   "subtitle": "Tüm Zamanlar · 05.01.2027 tarihine kadar",
+   "headers": [
+    "Tarih",
+    "Kayıt",
+    "Tutar",
+    "Açıklama",
+    "Giren"
+   ],
+   "types": [
+    "",
+    "",
+    "money",
+    "",
+    ""
+   ],
+   "rows": [],
+   "total": 0,
+   "footer": null,
+   "footers": [],
+   "summary": [
+    [
+     "Tahsilat",
+     "0"
+    ],
+    [
+     "Toplam",
+     "0,00 TL"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "all"
+   }
+  }
+ },
+ "rapor:taksit-tahsilatlari": {
+  "status": 200,
+  "data": {
+   "id": "taksit-tahsilatlari",
+   "group": "Taksit",
+   "title": "Taksit Tahsilatları",
+   "subtitle": "Tüm Zamanlar · 05.01.2027 tarihine kadar",
+   "headers": [
+    "Tarih",
+    "Makbuz",
+    "Kart",
+    "Cari",
+    "Taksit",
+    "Tür",
+    "Yöntem",
+    "Tutar",
+    "Açıklama",
+    "Giren"
+   ],
+   "types": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "money",
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "30.12.2026",
+     "5",
+     "Kart N",
+     "Kart Müşterisi",
+     "",
+     "Tahsilat",
+     "Nakit / havale",
+     "300,00 TL",
+     "POS",
+     "Ofis yöneticisi"
+    ]
+   ],
+   "total": 1,
+   "footer": [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "300,00 TL",
+    "",
+    ""
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "300,00 TL",
+     "",
+     ""
+    ]
+   ],
+   "summary": [
+    [
+     "Tahsilat",
+     "300,00 TL"
+    ],
+    [
+     "İade / Ödeme",
+     "0,00 TL"
+    ],
+    [
+     "Toplam Tahsil Edilen",
+     "300,00 TL"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "all"
+   }
+  }
+ },
+ "rapor:banka-nakit-akis": {
+  "status": 200,
+  "data": {
+   "id": "banka-nakit-akis",
+   "group": "Banka",
+   "title": "Banka Nakit Akış Raporu",
+   "subtitle": "05.01.2027 itibarıyla · Bütün beklenenler · Başlangıç: Gerçek Banka (hesabı atanmamış eski hareketler ve bekleyen POS girmez)",
+   "headers": [
+    "Tarih",
+    "Kaynak",
+    "Açıklama",
+    "Hesap",
+    "Giriş",
+    "Çıkış",
+    "Planlanan Transfer",
+    "Beklenen Gerçek Banka"
+   ],
+   "types": [
+    "",
+    "",
+    "",
+    "",
+    "money",
+    "money",
+    "money",
+    "money"
+   ],
+   "rows": [
+    [
+     "05.01.2027",
+     "Başlangıç",
+     "Bugünkü Gerçek Banka",
+     "",
+     "",
+     "",
+     "",
+     "2.431,50 TL"
+    ],
+    [
+     "01.02.2027",
+     "POS",
+     "POS · Ziraat POS",
+     "Ziraat Bankası · Ziraat Vadesiz",
+     "386,00 TL",
+     "",
+     "",
+     "2.817,50 TL"
+    ],
+    [
+     "01.03.2027",
+     "POS",
+     "POS · Ziraat POS",
+     "Ziraat Bankası · Ziraat Vadesiz",
+     "386,00 TL",
+     "",
+     "",
+     "3.203,50 TL"
+    ]
+   ],
+   "total": 3,
+   "footer": [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "772,00 TL",
+    "",
+    "",
+    ""
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "",
+     "772,00 TL",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "summary": [
+    [
+     "Bugünkü Gerçek Banka",
+     "2.431,50 TL"
+    ],
+    [
+     "POS Bekleyen (Net)",
+     "772,00 TL"
+    ],
+    [
+     "Başlangıç",
+     "2.431,50 TL"
+    ],
+    [
+     "Beklenen Giriş",
+     "772,00 TL"
+    ],
+    [
+     "Beklenen Çıkış",
+     "0,00 TL"
+    ],
+    [
+     "Planlanan Transferler",
+     "0,00 TL"
+    ],
+    [
+     "Dönem Sonu Tahmini Gerçek Banka",
+     "3.203,50 TL"
+    ],
+    [
+     "En Düşük Tahmini Gerçek Banka",
+     "2.431,50 TL (05.01.2027)"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "all"
+   }
+  }
+ },
+ "rapor:pos-satis": {
+  "status": 200,
+  "data": {
+   "id": "pos-satis",
+   "group": "Banka",
+   "title": "POS Satış Raporu",
+   "subtitle": "Tüm POS'lar · Tüm Zamanlar · 05.01.2027 tarihine kadar",
+   "headers": [
+    "Tarih",
+    "İşlem No",
+    "POS",
+    "Tür",
+    "Cari",
+    "Taksit",
+    "Kip",
+    "Brüt",
+    "Komisyon",
+    "BSMV",
+    "KDV",
+    "Net",
+    "Durum"
+   ],
+   "types": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "money",
+    "money",
+    "money",
+    "money",
+    "money",
+    ""
+   ],
+   "rows": [
+    [
+     "01.12.2026",
+     "BNK-2026-000003",
+     "Ziraat POS",
+     "POS Satışı",
+     "POS Müşterisi",
+     "Tek Çekim",
+     "BSMV Dahil",
+     "400,00 TL",
+     "9,52 TL",
+     "0,48 TL",
+     "",
+     "390,00 TL",
+     "Etkin"
+    ],
+    [
+     "01.12.2026",
+     "BNK-2026-000004",
+     "Ziraat POS",
+     "POS Satışı",
+     "POS Müşterisi",
+     "3 Taksit",
+     "BSMV Dahil",
+     "1.200,00 TL",
+     "40,00 TL",
+     "2,00 TL",
+     "",
+     "1.158,00 TL",
+     "Etkin"
+    ],
+    [
+     "30.12.2026",
+     "BNK-2026-000005",
+     "Ziraat POS",
+     "POS Satışı",
+     "POS Müşterisi",
+     "Tek Çekim",
+     "BSMV Dahil",
+     "800,00 TL",
+     "19,05 TL",
+     "0,95 TL",
+     "",
+     "780,00 TL",
+     "Etkin"
+    ],
+    [
+     "30.12.2026",
+     "BNK-2026-000006",
+     "Kuruluş POS",
+     "POS Satışı",
+     "POS Müşterisi",
+     "Tek Çekim",
+     "BSMV Dahil",
+     "400,00 TL",
+     "10,00 TL",
+     "",
+     "2,00 TL",
+     "388,00 TL",
+     "Etkin"
+    ],
+    [
+     "30.12.2026",
+     "BNK-2026-000007",
+     "Ziraat POS",
+     "POS Satışı",
+     "Kart Müşterisi",
+     "Tek Çekim",
+     "BSMV Dahil",
+     "300,00 TL",
+     "7,14 TL",
+     "0,36 TL",
+     "",
+     "292,50 TL",
+     "Etkin"
+    ],
+    [
+     "30.12.2026",
+     "BNK-2026-000008",
+     "Ziraat POS",
+     "POS Satışı",
+     "Fatura Müşterisi",
+     "Tek Çekim",
+     "BSMV Dahil",
+     "300,00 TL",
+     "7,14 TL",
+     "0,36 TL",
+     "",
+     "292,50 TL",
+     "Etkin"
+    ],
+    [
+     "31.12.2026",
+     "BNK-2026-000009",
+     "Ziraat POS",
+     "POS İadesi",
+     "POS Müşterisi",
+     "Tek Çekim",
+     "BSMV Dahil",
+     "-100,00 TL",
+     "-2,38 TL",
+     "-0,12 TL",
+     "",
+     "-97,50 TL",
+     "Etkin"
+    ]
+   ],
+   "total": 7,
+   "footer": [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "3.300,00 TL",
+    "90,47 TL",
+    "4,03 TL",
+    "2,00 TL",
+    "3.203,50 TL",
+    ""
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "3.300,00 TL",
+     "90,47 TL",
+     "4,03 TL",
+     "2,00 TL",
+     "3.203,50 TL",
+     ""
+    ]
+   ],
+   "summary": [
+    [
+     "POS Satışı",
+     "6 · 3.400,00 TL"
+    ],
+    [
+     "POS İadesi",
+     "1 · -100,00 TL"
+    ],
+    [
+     "POS İptal İadesi",
+     "0 · 0,00 TL"
+    ],
+    [
+     "Brüt (Net)",
+     "3.300,00 TL"
+    ],
+    [
+     "Komisyon (Net)",
+     "90,47 TL"
+    ],
+    [
+     "BSMV",
+     "4,03 TL"
+    ],
+    [
+     "KDV",
+     "2,00 TL"
+    ],
+    [
+     "Bankaya Geçecek (Net)",
+     "3.203,50 TL"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "all"
+   }
+  }
+ },
+ "rapor:pos-komisyon": {
+  "status": 200,
+  "data": {
+   "id": "pos-komisyon",
+   "group": "Banka",
+   "title": "POS Komisyon Raporu",
+   "subtitle": "Tüm POS'lar · Aylık · Tüm Zamanlar · 05.01.2027 tarihine kadar",
+   "headers": [
+    "Dönem",
+    "POS",
+    "Tür",
+    "Kip",
+    "İşlem",
+    "Brüt",
+    "Komisyon",
+    "BSMV",
+    "KDV",
+    "Net",
+    "Kesinti %"
+   ],
+   "types": [
+    "",
+    "",
+    "",
+    "",
+    "number",
+    "money",
+    "money",
+    "money",
+    "money",
+    "money",
+    ""
+   ],
+   "rows": [
+    [
+     "Aralık 2026",
+     "Kuruluş POS",
+     "POS Satışı",
+     "BSMV Dahil",
+     "1",
+     "400,00 TL",
+     "10,00 TL",
+     "",
+     "2,00 TL",
+     "388,00 TL",
+     "%3,00"
+    ],
+    [
+     "Aralık 2026",
+     "Ziraat POS",
+     "POS Satışı",
+     "BSMV Dahil",
+     "5",
+     "3.000,00 TL",
+     "82,85 TL",
+     "4,15 TL",
+     "",
+     "2.913,00 TL",
+     "%2,90"
+    ],
+    [
+     "Aralık 2026",
+     "Ziraat POS",
+     "POS İadesi",
+     "BSMV Dahil",
+     "1",
+     "-100,00 TL",
+     "-2,38 TL",
+     "-0,12 TL",
+     "",
+     "-97,50 TL",
+     "%2,50"
+    ]
+   ],
+   "total": 3,
+   "footer": [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "7",
+    "3.300,00 TL",
+    "90,47 TL",
+    "4,03 TL",
+    "2,00 TL",
+    "3.203,50 TL",
+    ""
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "",
+     "7",
+     "3.300,00 TL",
+     "90,47 TL",
+     "4,03 TL",
+     "2,00 TL",
+     "3.203,50 TL",
+     ""
+    ]
+   ],
+   "summary": [
+    [
+     "Brüt (Net)",
+     "3.300,00 TL"
+    ],
+    [
+     "Komisyon (Net)",
+     "90,47 TL"
+    ],
+    [
+     "İadede Geri Alınan Komisyon",
+     "2,38 TL"
+    ],
+    [
+     "BSMV",
+     "4,03 TL"
+    ],
+    [
+     "KDV",
+     "2,00 TL"
+    ],
+    [
+     "Bankaya Geçen (Net)",
+     "3.203,50 TL"
+    ],
+    [
+     "Satır",
+     "3"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "all"
+   }
+  }
+ },
+ "rapor:pos-odeme-takvimi": {
+  "status": 200,
+  "data": {
+   "id": "pos-odeme-takvimi",
+   "group": "Banka",
+   "title": "POS Ödeme Takvimi",
+   "subtitle": "Tüm POS'lar · Bütün bekleyenler",
+   "headers": [
+    "Valör Günü",
+    "POS",
+    "Tür",
+    "Kalem",
+    "Brüt",
+    "Net (Bankaya Geçecek)",
+    "Durum"
+   ],
+   "types": [
+    "",
+    "",
+    "",
+    "",
+    "money",
+    "money",
+    ""
+   ],
+   "rows": [
+    [
+     "01.02.2027",
+     "Ziraat POS",
+     "POS",
+     "1",
+     "400,00 TL",
+     "386,00 TL",
+     "Bekliyor"
+    ],
+    [
+     "01.03.2027",
+     "Ziraat POS",
+     "POS",
+     "1",
+     "400,00 TL",
+     "386,00 TL",
+     "Bekliyor"
+    ]
+   ],
+   "total": 2,
+   "footer": [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "800,00 TL",
+    "772,00 TL",
+    ""
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "",
+     "800,00 TL",
+     "772,00 TL",
+     ""
+    ]
+   ],
+   "summary": [
+    [
+     "POS Bekleyen (Net)",
+     "772,00 TL"
+    ],
+    [
+     "Blokeli POS",
+     "0,00 TL"
+    ],
+    [
+     "Komisyon Tahsili",
+     "0,00 TL"
+    ],
+    [
+     "Toplam (Net)",
+     "772,00 TL"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "all"
+   }
+  }
+ },
+ "rapor:alt-hesap-mizani": {
+  "status": 200,
+  "data": {
+   "id": "alt-hesap-mizani",
+   "group": "Banka",
+   "title": "Alt Hesap Mizanı",
+   "subtitle": "Tüm Zamanlar · 05.01.2027 tarihine kadar · Ana hesaplar alt hesaplarının toplamına eşit",
+   "headers": [
+    "Alt Hesap",
+    "Hesap Adı",
+    "Ana Hesap",
+    "Devir",
+    "Borç",
+    "Alacak",
+    "Bakiye",
+    "Yön"
+   ],
+   "types": [
+    "",
+    "",
+    "",
+    "money",
+    "money",
+    "money",
+    "money",
+    ""
+   ],
+   "rows": [
+    [
+     "102.01",
+     "Ziraat Bankası · Ziraat Vadesiz",
+     "102 Bankalar (Havale / EFT)",
+     "0,00 TL",
+     "2.043,50 TL",
+     "0,00 TL",
+     "2.043,50 TL",
+     "Borç"
+    ],
+    [
+     "102.02",
+     "Garanti BBVA · Garanti Vadesiz",
+     "102 Bankalar (Havale / EFT)",
+     "0,00 TL",
+     "388,00 TL",
+     "0,00 TL",
+     "388,00 TL",
+     "Borç"
+    ],
+    [
+     "108.01",
+     "Ziraat POS",
+     "108 Kredi Kartı Tahsilatları (POS)",
+     "0,00 TL",
+     "3.002,50 TL",
+     "2.230,50 TL",
+     "772,00 TL",
+     "Borç"
+    ],
+    [
+     "108.02",
+     "Kuruluş POS",
+     "108 Kredi Kartı Tahsilatları (POS)",
+     "0,00 TL",
+     "400,00 TL",
+     "400,00 TL",
+     "0,00 TL",
+     ""
+    ]
+   ],
+   "total": 4,
+   "footer": [
+    "TOPLAM",
+    "",
+    "",
+    "0,00 TL",
+    "5.834,00 TL",
+    "2.630,50 TL",
+    "",
+    ""
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "0,00 TL",
+     "5.834,00 TL",
+     "2.630,50 TL",
+     "",
+     ""
+    ]
+   ],
+   "summary": [
+    [
+     "102 Bankalar (Havale / EFT)",
+     "2.431,50 TL"
+    ],
+    [
+     "108 Kredi Kartı Tahsilatları (POS)",
+     "772,00 TL"
+    ],
+    [
+     "Alt Hesap Mutabakatı",
+     "Tutarlı"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "all"
+   }
+  }
+ },
+ "rapor:yevmiye": {
+  "status": 200,
+  "data": {
+   "id": "yevmiye",
+   "group": "Ana Defter",
+   "title": "Yevmiye Defteri",
+   "subtitle": "Tüm Zamanlar · 05.01.2027 tarihine kadar",
+   "headers": [
+    "Tarih",
+    "İşlem",
+    "Açıklama",
+    "Hesap",
+    "Borç",
+    "Alacak"
+   ],
+   "types": [
+    "",
+    "",
+    "",
+    "",
+    "money",
+    "money"
+   ],
+   "rows": [
+    [
+     "01.11.2026",
+     "Taksit kartı",
+     "Taksitli satış / hizmet",
+     "120",
+     "3.000,00 TL",
+     ""
+    ],
+    [
+     "01.11.2026",
+     "Taksit kartı",
+     "Taksitli satış / hizmet",
+     "600.90",
+     "",
+     "3.000,00 TL"
+    ],
+    [
+     "01.11.2026",
+     "Cari (borç yaz)",
+     "Hizmet",
+     "120",
+     "20.000,00 TL",
+     ""
+    ],
+    [
+     "01.11.2026",
+     "Cari (borç yaz)",
+     "Hizmet",
+     "602.90",
+     "",
+     "20.000,00 TL"
+    ],
+    [
+     "01.12.2026",
+     "Cari tahsilat",
+     "POS",
+     "108.01",
+     "400,00 TL",
+     ""
+    ],
+    [
+     "01.12.2026",
+     "Cari tahsilat",
+     "POS",
+     "120",
+     "",
+     "400,00 TL"
+    ],
+    [
+     "01.12.2026",
+     "Cari tahsilat",
+     "POS",
+     "108.01",
+     "1.200,00 TL",
+     ""
+    ],
+    [
+     "01.12.2026",
+     "Cari tahsilat",
+     "POS",
+     "120",
+     "",
+     "1.200,00 TL"
+    ],
+    [
+     "01.12.2026",
+     "POS Komisyonu",
+     "POS Komisyonu (Satış Günü) · BNK-2026-000003",
+     "653",
+     "10,00 TL",
+     ""
+    ],
+    [
+     "01.12.2026",
+     "POS Komisyonu",
+     "POS Komisyonu (Satış Günü) · BNK-2026-000003",
+     "108.01",
+     "",
+     "10,00 TL"
+    ],
+    [
+     "01.12.2026",
+     "POS Komisyonu",
+     "POS Komisyonu (Satış Günü) · BNK-2026-000004",
+     "653",
+     "42,00 TL",
+     ""
+    ],
+    [
+     "01.12.2026",
+     "POS Komisyonu",
+     "POS Komisyonu (Satış Günü) · BNK-2026-000004",
+     "108.01",
+     "",
+     "42,00 TL"
+    ],
+    [
+     "03.12.2026",
+     "Banka fişi",
+     "POS Gün Sonu · Ziraat POS",
+     "108.01",
+     "",
+     "390,00 TL"
+    ],
+    [
+     "03.12.2026",
+     "Banka fişi",
+     "POS Gün Sonu · Ziraat POS",
+     "102.01",
+     "390,00 TL",
+     ""
+    ],
+    [
+     "30.12.2026",
+     "Satış faturası",
+     "FIS2026000000001",
+     "120",
+     "720,00 TL",
+     ""
+    ],
+    [
+     "30.12.2026",
+     "Satış faturası",
+     "FIS2026000000001",
+     "600",
+     "",
+     "600,00 TL"
+    ],
+    [
+     "30.12.2026",
+     "Satış faturası",
+     "FIS2026000000001",
+     "391",
+     "",
+     "120,00 TL"
+    ],
+    [
+     "30.12.2026",
+     "Taksit tahsilatı",
+     "POS",
+     "108.01",
+     "300,00 TL",
+     ""
+    ],
+    [
+     "30.12.2026",
+     "Taksit tahsilatı",
+     "POS",
+     "120",
+     "",
+     "300,00 TL"
+    ],
+    [
+     "30.12.2026",
+     "Cari tahsilat",
+     "POS",
+     "108.01",
+     "800,00 TL",
+     ""
+    ],
+    [
+     "30.12.2026",
+     "Cari tahsilat",
+     "POS",
+     "120",
+     "",
+     "800,00 TL"
+    ],
+    [
+     "30.12.2026",
+     "Cari tahsilat",
+     "POS",
+     "108.02",
+     "400,00 TL",
+     ""
+    ],
+    [
+     "30.12.2026",
+     "Cari tahsilat",
+     "POS",
+     "120",
+     "",
+     "400,00 TL"
+    ],
+    [
+     "30.12.2026",
+     "Cari tahsilat",
+     "Satış Faturası FIS2026000000001 · peşin tahsilat",
+     "108.01",
+     "300,00 TL",
+     ""
+    ],
+    [
+     "30.12.2026",
+     "Cari tahsilat",
+     "Satış Faturası FIS2026000000001 · peşin tahsilat",
+     "120",
+     "",
+     "300,00 TL"
+    ],
+    [
+     "30.12.2026",
+     "POS Komisyonu",
+     "POS Komisyonu (Satış Günü) · BNK-2026-000005",
+     "653",
+     "20,00 TL",
+     ""
+    ],
+    [
+     "30.12.2026",
+     "POS Komisyonu",
+     "POS Komisyonu (Satış Günü) · BNK-2026-000005",
+     "108.01",
+     "",
+     "20,00 TL"
+    ],
+    [
+     "30.12.2026",
+     "POS Komisyonu",
+     "POS Komisyonu (Satış Günü) · BNK-2026-000007",
+     "653",
+     "7,50 TL",
+     ""
+    ],
+    [
+     "30.12.2026",
+     "POS Komisyonu",
+     "POS Komisyonu (Satış Günü) · BNK-2026-000007",
+     "108.01",
+     "",
+     "7,50 TL"
+    ],
+    [
+     "30.12.2026",
+     "POS Komisyonu",
+     "POS Komisyonu (Satış Günü) · BNK-2026-000008",
+     "653",
+     "7,50 TL",
+     ""
+    ],
+    [
+     "30.12.2026",
+     "POS Komisyonu",
+     "POS Komisyonu (Satış Günü) · BNK-2026-000008",
+     "108.01",
+     "",
+     "7,50 TL"
+    ],
+    [
+     "31.12.2026",
+     "Cari ödeme",
+     "POS İade",
+     "120",
+     "100,00 TL",
+     ""
+    ],
+    [
+     "31.12.2026",
+     "Cari ödeme",
+     "POS İade",
+     "108.01",
+     "",
+     "100,00 TL"
+    ],
+    [
+     "31.12.2026",
+     "POS Komisyon İadesi",
+     "POS Komisyon İadesi · BNK-2026-000009",
+     "653",
+     "",
+     "2,50 TL"
+    ],
+    [
+     "31.12.2026",
+     "POS Komisyon İadesi",
+     "POS Komisyon İadesi · BNK-2026-000009",
+     "108.01",
+     "2,50 TL",
+     ""
+    ],
+    [
+     "04.01.2027",
+     "Cari ödeme",
+     "POS Komisyon Kesintisi · Kuruluş POS · Valör 04.01.2027",
+     "320",
+     "12,00 TL",
+     ""
+    ],
+    [
+     "04.01.2027",
+     "Cari ödeme",
+     "POS Komisyon Kesintisi · Kuruluş POS · Valör 04.01.2027",
+     "108.02",
+     "",
+     "12,00 TL"
+    ],
+    [
+     "04.01.2027",
+     "Banka fişi",
+     "POS Gün Sonu · Ziraat POS",
+     "108.01",
+     "",
+     "1.653,50 TL"
+    ],
+    [
+     "04.01.2027",
+     "Banka fişi",
+     "POS Gün Sonu · Ziraat POS",
+     "102.01",
+     "1.653,50 TL",
+     ""
+    ],
+    [
+     "04.01.2027",
+     "Banka fişi",
+     "POS Gün Sonu · Kuruluş POS",
+     "108.02",
+     "",
+     "388,00 TL"
+    ],
+    [
+     "04.01.2027",
+     "Banka fişi",
+     "POS Gün Sonu · Kuruluş POS",
+     "102.02",
+     "388,00 TL",
+     ""
+    ]
+   ],
+   "total": 41,
+   "footer": [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "29.753,00 TL",
+    "29.753,00 TL"
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "",
+     "29.753,00 TL",
+     "29.753,00 TL"
+    ]
+   ],
+   "summary": [
+    [
+     "Madde",
+     "20"
+    ],
+    [
+     "Satır",
+     "41"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "all"
+   }
+  }
+ },
+ "rapor:defter-mutabakati": {
+  "status": 200,
+  "data": {
+   "id": "defter-mutabakati",
+   "group": "Ana Defter",
+   "title": "Defter Mutabakatı",
+   "subtitle": "Tüm hesaplar tutarlı; borç toplamı alacak toplamına eşit. Her kayıt yazılmadan önce bu denetimden geçer.",
+   "headers": [
+    "Hesap",
+    "Hesap Adı",
+    "Ana Defter",
+    "Alt Defter",
+    "Fark",
+    "Durum"
+   ],
+   "types": [
+    "",
+    "",
+    "money",
+    "money",
+    "money",
+    ""
+   ],
+   "rows": [
+    [
+     "100",
+     "Kasa (Nakit)",
+     "0,00 TL",
+     "0,00 TL",
+     "0,00 TL",
+     "Tutarlı"
+    ],
+    [
+     "101",
+     "Alınan Çekler",
+     "0,00 TL",
+     "0,00 TL",
+     "0,00 TL",
+     "Tutarlı"
+    ],
+    [
+     "102",
+     "Bankalar (Havale / EFT)",
+     "2.431,50 TL",
+     "2.431,50 TL",
+     "0,00 TL",
+     "Tutarlı"
+    ],
+    [
+     "103",
+     "Verilen Çekler ve Ödeme Emirleri (−)",
+     "0,00 TL",
+     "0,00 TL",
+     "0,00 TL",
+     "Tutarlı"
+    ],
+    [
+     "108",
+     "Kredi Kartı Tahsilatları (POS)",
+     "772,00 TL",
+     "772,00 TL",
+     "0,00 TL",
+     "Tutarlı"
+    ],
+    [
+     "120",
+     "Alıcılar (Müşteri Carileri)",
+     "20.420,00 TL",
+     "20.420,00 TL",
+     "0,00 TL",
+     "Tutarlı"
+    ],
+    [
+     "127",
+     "Carisiz Taksit Kartları",
+     "0,00 TL",
+     "0,00 TL",
+     "0,00 TL",
+     "Tutarlı"
+    ],
+    [
+     "191",
+     "İndirilecek KDV",
+     "0,00 TL",
+     "0,00 TL",
+     "0,00 TL",
+     "Tutarlı"
+    ],
+    [
+     "193",
+     "Peşin Ödenen Vergiler (Stopaj)",
+     "0,00 TL",
+     "0,00 TL",
+     "0,00 TL",
+     "Tutarlı"
+    ],
+    [
+     "320",
+     "Satıcılar (Tedarikçi Carileri)",
+     "12,00 TL",
+     "12,00 TL",
+     "0,00 TL",
+     "Tutarlı"
+    ],
+    [
+     "336",
+     "Diğer Cariler (Personel vb.)",
+     "0,00 TL",
+     "0,00 TL",
+     "0,00 TL",
+     "Tutarlı"
+    ],
+    [
+     "360",
+     "Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)",
+     "0,00 TL",
+     "0,00 TL",
+     "0,00 TL",
+     "Tutarlı"
+    ],
+    [
+     "391",
+     "Hesaplanan KDV",
+     "-120,00 TL",
+     "-120,00 TL",
+     "0,00 TL",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Cari bazında mutabakat (her cari ayrı)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Carisiz taksit kartları (kart bazında)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Taksit kartları (tutar, tahsilat, kalan)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Stok miktarı (girişler − çıkışlar)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Kuruş ve işaret (Kayıt Tahsilatları)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Kuruş ve işaret (Kasa Hareketleri)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Kuruş ve işaret (Cari Hareketleri)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Kuruş ve işaret (Taksit Kartları)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Kuruş ve işaret (Taksitler)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Kuruş ve işaret (Taksit Tahsilatları)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Kuruş ve işaret (Stok Hareketleri)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Kuruş ve işaret (Çek/Senet)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Kuruş ve işaret (Çek/Senet Hareketleri)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Kuruş ve işaret (Faturalar)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Kuruş ve işaret (Faturalar)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Kuruş ve işaret (Faturalar)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Kuruş ve işaret (Faturalar)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Kuruş ve işaret (Faturalar)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Kuruş ve işaret (Faturalar)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Kuruş ve işaret (Fatura Kalemleri)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Kuruş ve işaret (Fatura Kalemleri)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Stok ↔ cari bağı (açık hesap)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Stok hareketi silinmiş cari satırı",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Stok miktarı (sıfırdan büyük)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Çek/senet ↔ cari bağı",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Fatura toplamı = kalemlerin toplamı",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Fatura TL karşılığı (matrah + KDV − tevkifat − stopaj)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Fatura ↔ cari bağı",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Faturası olmayan cari satırı",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Fatura kapama bağı ve mahsup fişleri",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Fatura ↔ stok bağı",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Fatura ↔ çek/senet bağı",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Fatura ↔ taksit kartı bağı",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "İade miktarı ≤ faturadaki miktar",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Tarihsiz ya da geçersiz tarihli hareket (Kayıt Tahsilatları)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "İleri tarihli hareket (Kayıt Tahsilatları)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Tarihsiz ya da geçersiz tarihli hareket (Kasa Hareketleri)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "İleri tarihli hareket (Kasa Hareketleri)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Tarihsiz ya da geçersiz tarihli hareket (Cari Hareketleri)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "İleri tarihli hareket (Cari Hareketleri)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Tarihsiz ya da geçersiz tarihli hareket (Stok Hareketleri)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "İleri tarihli hareket (Stok Hareketleri)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Tarihsiz ya da geçersiz tarihli hareket (Taksit Tahsilatları)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "İleri tarihli hareket (Taksit Tahsilatları)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Tarihsiz ya da geçersiz tarihli hareket (Çek/Senet Hareketleri)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "İleri tarihli hareket (Çek/Senet Hareketleri)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Tarihsiz ya da geçersiz tarihli hareket (Finansal İşlemler)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "İleri tarihli hareket (Finansal İşlemler)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Tanınmayan ödeme yolu (nakit, havale/EFT, POS/kredi kartı dışında)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Kayıt Tarihi'nden önceki taksit vadesi",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Alt Hesap Mutabakatı (102.01 ZIR-TL · Ziraat Vadesiz)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Alt Hesap Mutabakatı (102.02 GAR-TL · Garanti Vadesiz)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Alt Hesap Mutabakatı (108.01 POS-01 · Ziraat POS)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Alt Hesap Mutabakatı (108.02 POS-02 · Kuruluş POS)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Alt Hesap Toplamı (102, 108, 300, 309 = Σ alt hesaplar)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "İşlem Başlığı (kopya = satır)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Açılış Kuralı",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Banka Fişi Dengesi",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Transfer ve Kasa ile Banka İkizi",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Devir Kapanışı Sırası",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Hesap Bağı ve Yol",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "POS Bekleyen Mutabakatı (108.01 POS-01 · Ziraat POS)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "POS Bekleyen Mutabakatı (108.02 POS-02 · Kuruluş POS)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "POS ile Tahsilat Satırı",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "POS İadesi ≤ Satış",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "POS Valör Takvimi",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "POS Kesintisi ile Sağlayıcı",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Tahsildeki Çek ve Senetler (101.02 + 121.02 = bankaya tahsile verilen evrak)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Rapor = Özet (satır toplamı = özet, yol ve hesap bazında)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "Devir Kapanışı ve Eski Bakiye Aktarımı (fiş = eski hareketler)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ],
+    [
+     "Denetim",
+     "İşlem Başlığı Olmayan Para Satırı (v20'den sonra)",
+     "",
+     "",
+     "",
+     "Tutarlı"
+    ]
+   ],
+   "total": 84,
+   "footer": null,
+   "footers": [],
+   "summary": [
+    [
+     "Çift Yönlü Denge",
+     "Borç = Alacak"
+    ],
+    [
+     "Sonuç",
+     "Tutarlı"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "all"
+   }
+  }
+ },
+ "rapor:cari-hareketleri": {
+  "status": 200,
+  "data": {
+   "id": "cari-hareketleri",
+   "group": "Cari",
+   "title": "Tüm Cari Hareketleri",
+   "subtitle": "Tüm Zamanlar · 05.01.2027 tarihine kadar",
+   "headers": [
+    "Tarih",
+    "Cari",
+    "İşlem",
+    "Açıklama",
+    "Borç",
+    "Alacak"
+   ],
+   "types": [
+    "",
+    "",
+    "",
+    "",
+    "money",
+    "money"
+   ],
+   "rows": [
+    [
+     "01.11.2026",
+     "Kart Müşterisi",
+     "Taksit Planı",
+     "Kart N · 3 taksit",
+     "3.000,00 TL",
+     ""
+    ],
+    [
+     "01.11.2026",
+     "POS Müşterisi",
+     "Borç",
+     "Hizmet",
+     "20.000,00 TL",
+     ""
+    ],
+    [
+     "01.12.2026",
+     "POS Müşterisi",
+     "Tahsilat",
+     "POS · Makbuz 1",
+     "",
+     "400,00 TL"
+    ],
+    [
+     "01.12.2026",
+     "POS Müşterisi",
+     "Tahsilat",
+     "POS · Makbuz 2",
+     "",
+     "1.200,00 TL"
+    ],
+    [
+     "30.12.2026",
+     "Fatura Müşterisi",
+     "Fatura",
+     "Satış Faturası FIS2026000000001",
+     "720,00 TL",
+     ""
+    ],
+    [
+     "30.12.2026",
+     "Fatura Müşterisi",
+     "Tahsilat",
+     "Satış Faturası FIS2026000000001 · peşin tahsilat",
+     "",
+     "300,00 TL"
+    ],
+    [
+     "30.12.2026",
+     "Kart Müşterisi",
+     "Taksit Tahsilatı",
+     "POS · Makbuz 5",
+     "",
+     "300,00 TL"
+    ],
+    [
+     "30.12.2026",
+     "POS Müşterisi",
+     "Tahsilat",
+     "POS · Makbuz 3",
+     "",
+     "800,00 TL"
+    ],
+    [
+     "30.12.2026",
+     "POS Müşterisi",
+     "Tahsilat",
+     "POS · Makbuz 4",
+     "",
+     "400,00 TL"
+    ],
+    [
+     "31.12.2026",
+     "POS Müşterisi",
+     "Ödeme",
+     "POS İade",
+     "100,00 TL",
+     ""
+    ],
+    [
+     "04.01.2027",
+     "Ödeme Kuruluşu A.Ş.",
+     "POS Komisyon Kesintisi",
+     "POS Komisyon Kesintisi · Kuruluş POS · Valör 04.01.2027",
+     "12,00 TL",
+     ""
+    ]
+   ],
+   "total": 11,
+   "footer": [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "23.832,00 TL",
+    "3.400,00 TL"
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "",
+     "23.832,00 TL",
+     "3.400,00 TL"
+    ]
+   ],
+   "summary": [
+    [
+     "Satır",
+     "11"
+    ],
+    [
+     "Toplam Borç",
+     "23.832,00 TL"
+    ],
+    [
+     "Toplam Alacak",
+     "3.400,00 TL"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "all"
+   }
+  }
+ },
+ "rapor:cari-ekstre-M": {
+  "status": 200,
+  "data": {
+   "id": "cari-ekstre",
+   "group": "Cari",
+   "title": "Cari Ekstre · POS Müşterisi",
+   "subtitle": "Cari No 2 · Tüm Zamanlar · 05.01.2027 tarihine kadar · B: borçlu · A: alacaklı",
+   "headers": [
+    "Tarih",
+    "İşlem",
+    "Açıklama",
+    "Borç",
+    "Alacak",
+    "Bakiye"
+   ],
+   "types": [
+    "",
+    "",
+    "",
+    "money",
+    "money",
+    "money"
+   ],
+   "rows": [
+    [
+     "",
+     "Devir",
+     "Dönem başı bakiye",
+     "",
+     "",
+     "0,00 TL"
+    ],
+    [
+     "01.11.2026",
+     "Borç",
+     "Hizmet",
+     "20.000,00 TL",
+     "",
+     "20.000,00 TL B"
+    ],
+    [
+     "01.12.2026",
+     "Tahsilat",
+     "POS · Makbuz 1",
+     "",
+     "400,00 TL",
+     "19.600,00 TL B"
+    ],
+    [
+     "01.12.2026",
+     "Tahsilat",
+     "POS · Makbuz 2",
+     "",
+     "1.200,00 TL",
+     "18.400,00 TL B"
+    ],
+    [
+     "30.12.2026",
+     "Tahsilat",
+     "POS · Makbuz 3",
+     "",
+     "800,00 TL",
+     "17.600,00 TL B"
+    ],
+    [
+     "30.12.2026",
+     "Tahsilat",
+     "POS · Makbuz 4",
+     "",
+     "400,00 TL",
+     "17.200,00 TL B"
+    ],
+    [
+     "31.12.2026",
+     "Ödeme",
+     "POS İade",
+     "100,00 TL",
+     "",
+     "17.300,00 TL B"
+    ]
+   ],
+   "total": 7,
+   "footer": [
+    "TOPLAM",
+    "",
+    "",
+    "20.100,00 TL",
+    "2.800,00 TL",
+    ""
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "20.100,00 TL",
+     "2.800,00 TL",
+     ""
+    ]
+   ],
+   "summary": [
+    [
+     "Devir",
+     "0,00 TL"
+    ],
+    [
+     "Dönem Borç",
+     "20.100,00 TL"
+    ],
+    [
+     "Dönem Alacak",
+     "2.800,00 TL"
+    ],
+    [
+     "Dönem Sonu",
+     "17.300,00 TL Borçlu"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "all",
+    "account": "account-<id>"
+   }
+  }
+ },
+ "rapor:cari-ekstre-N": {
+  "status": 200,
+  "data": {
+   "id": "cari-ekstre",
+   "group": "Cari",
+   "title": "Cari Ekstre · Kart Müşterisi",
+   "subtitle": "Cari No 3 · Tüm Zamanlar · 05.01.2027 tarihine kadar · B: borçlu · A: alacaklı",
+   "headers": [
+    "Tarih",
+    "İşlem",
+    "Açıklama",
+    "Borç",
+    "Alacak",
+    "Bakiye"
+   ],
+   "types": [
+    "",
+    "",
+    "",
+    "money",
+    "money",
+    "money"
+   ],
+   "rows": [
+    [
+     "",
+     "Devir",
+     "Dönem başı bakiye",
+     "",
+     "",
+     "0,00 TL"
+    ],
+    [
+     "01.11.2026",
+     "Taksit Planı",
+     "Kart N · 3 taksit",
+     "3.000,00 TL",
+     "",
+     "3.000,00 TL B"
+    ],
+    [
+     "30.12.2026",
+     "Taksit Tahsilatı",
+     "POS · Makbuz 5",
+     "",
+     "300,00 TL",
+     "2.700,00 TL B"
+    ]
+   ],
+   "total": 3,
+   "footer": [
+    "TOPLAM",
+    "",
+    "",
+    "3.000,00 TL",
+    "300,00 TL",
+    ""
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "3.000,00 TL",
+     "300,00 TL",
+     ""
+    ]
+   ],
+   "summary": [
+    [
+     "Devir",
+     "0,00 TL"
+    ],
+    [
+     "Dönem Borç",
+     "3.000,00 TL"
+    ],
+    [
+     "Dönem Alacak",
+     "300,00 TL"
+    ],
+    [
+     "Dönem Sonu",
+     "2.700,00 TL Borçlu"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "all",
+    "account": "account-<id>"
+   }
+  }
+ },
+ "cariMizani": {
+  "status": 200,
+  "data": {
+   "from": "2027-01-01",
+   "to": "2027-12-31",
+   "type": "",
+   "side": "",
+   "q": "",
+   "includeIdle": false,
+   "rows": [
+    {
+     "id": "account-<id>",
+     "refNo": "1",
+     "name": "Ödeme Kuruluşu A.Ş.",
+     "type": "supplier",
+     "groupName": "",
+     "subgroupName": "",
+     "status": "active",
+     "opening": 0,
+     "debit": 12,
+     "credit": 0,
+     "closing": 12,
+     "side": "debtor",
+     "moves": 1
+    },
+    {
+     "id": "account-<id>",
+     "refNo": "2",
+     "name": "POS Müşterisi",
+     "type": "customer",
+     "groupName": "",
+     "subgroupName": "",
+     "status": "active",
+     "opening": 17300,
+     "debit": 0,
+     "credit": 0,
+     "closing": 17300,
+     "side": "debtor",
+     "moves": 0
+    },
+    {
+     "id": "account-<id>",
+     "refNo": "3",
+     "name": "Kart Müşterisi",
+     "type": "customer",
+     "groupName": "",
+     "subgroupName": "",
+     "status": "active",
+     "opening": 2700,
+     "debit": 0,
+     "credit": 0,
+     "closing": 2700,
+     "side": "debtor",
+     "moves": 0
+    },
+    {
+     "id": "account-<id>",
+     "refNo": "4",
+     "name": "Fatura Müşterisi",
+     "type": "customer",
+     "groupName": "",
+     "subgroupName": "",
+     "status": "active",
+     "opening": 420,
+     "debit": 0,
+     "credit": 0,
+     "closing": 420,
+     "side": "debtor",
+     "moves": 0
+    }
+   ],
+   "totals": {
+    "opening": 20420,
+    "debit": 12,
+    "credit": 0,
+    "closing": 20432,
+    "openingDebtor": 20420,
+    "openingCreditor": 0,
+    "closingDebtor": 20432,
+    "closingCreditor": 0,
+    "count": 4
+   },
+   "today": "2027-01-05",
+   "accountCount": 4,
+   "total": 4,
+   "hasMore": false
+  }
+ }
+}

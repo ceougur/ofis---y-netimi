@@ -1,0 +1,18 @@
+# olc13.mjs.txt (d4a14) → olc-kta.mjs: READS değişir, Sıfırla çıkar, devirden sonra tür işareti sayılır.
+src = open("/home/user/ofis---y-netimi/.claude/worktrees/agent-a01d1b56ed0b84622/docs/kanit/2026-12-05/d4a14-hiz/olc13.mjs.txt", encoding="utf-8").read()
+old_reads = src[src.index("const READS = () => ["):src.index("const typeChange")]
+new_reads = '''const READS = () => [
+  // KTA-HAZIR — değişen yollar: tek borç sırasını kuran istekler (İş 9: '0: Mahsup Et' karşı belge araması) — Cari Listesi, cari kartı (en çok satırlı cari), Açık Faturalar, Alacak Yaşlandırma.
+  ["cariListesi", "/api/workspace/accounts"],
+  ["cariKarti", `/api/workspace/accounts/${bigAccount()}`],
+  ["acikFaturalar", "/api/workspace/report-center/acik-faturalar"],
+  ["alacakYaslandirma", "/api/workspace/report-center/alacak-yaslandirma"],
+];
+'''
+src = src.replace(old_reads, new_reads)
+src = src.replace("// D4a TUR 14 (olc13'ten; yalnız READS listesi değişti)", "// KTA-HAZIR (d4a14 olc13'ten; READS listesi değişti, Şirket Verisini Sıfırla çıkarıldı, devirden sonra tür işareti sayısı eklendi)")
+old = '    await resetRun("devirli-sifirla");\n'
+assert src.count(old) == 1
+src = src.replace(old, '    out.turIsareti = app.store.get("SELECT COUNT(*) AS n FROM archive_refs WHERE src_table = \'accounts\' AND field = \'type\'")?.n ?? null;\n    console.log(`tür işareti (archive_refs accounts/type): ${out.turIsareti}`);\n')
+open("/tmp/claude-0/s/464153500745/scratchpad/kta-hazir/hiz/olc-kta.mjs", "w", encoding="utf-8").write(src)
+print("ok")

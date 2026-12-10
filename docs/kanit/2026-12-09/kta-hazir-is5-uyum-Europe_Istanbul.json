@@ -1,0 +1,32 @@
+{
+  "ad": "kta-hazir-is5-uyum-Europe_Istanbul",
+  "komut": "node --test --test-reporter=tap test/devir-d4a12-is5.test.mjs",
+  "commit": "077692f29ff5681afe800db3deaf6b2136f06ae9",
+  "dal": "worktree-agent-a01d1b56ed0b84622",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T01:55:33.947Z",
+  "sure_sn": 5.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5,
+    "gecen": 5,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/kta-hazir/kanit/2026-12-10/kta-hazir-is5-uyum-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a01d1b56ed0b84622",
+  "ham_cikti_sha256": "386a860f21c91c7b98cc066844ebfe86f05d098f4621d2a3916be5ec8839e172",
+  "ham_cikti_bayt": 3081
+}

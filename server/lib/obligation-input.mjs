@@ -31,7 +31,9 @@ export function createObligationInput({ store }) {
   // andaki kapsamını bununla kurar: lib/obligation-queue.mjs returnCutsOf). Öbür belgelerde NULL.
   // 2.5.0 İzleyen tur 2 (S241 = A; tasarım §20.1): satış faturasının Düzenle ile azaltılışlarının kaydı (payment_json.editCuts — yalnız azaltma bir Mevcut Borç kartını kestiyse ve sonrasında;
   // kuyruk ve kapama defteri her kaydı faturaya gelen bir iade gibi okur: lib/cover-scope.mjs withEditCuts). Öbür belgelerde NULL.
-  const COVER_CUTS = "CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%coverCuts%' THEN json_extract(payment_json, '$.coverCuts') END AS coverCuts, CASE WHEN kind IN ('sale', 'smm') AND status = 'issued' AND payment_json LIKE '%editCuts%' THEN json_extract(payment_json, '$.editCuts') END AS editCuts";
+  // 2.5.2 KTA-2 (d81 — S-K4B3-2 = B; BM-KC37-D81 SONUÇ 1): iadenin YAZIM ANI işareti (payment_json.lockAwareReturn — KİLİT TUR 4b-4'ün yazdığı; 1 / 0, yoksa NULL). Kuyruğun iade bağı
+  // (lib/obligation-queue.mjs returnBondLockable) S-KLDK-2 kuralını yalnız kilit VARKEN yazılmış iadeye uygular — kart tarafıyla (routes/invoices.mjs lockAwareOf) AYNI işaret.
+  const COVER_CUTS = "CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%coverCuts%' THEN json_extract(payment_json, '$.coverCuts') END AS coverCuts, CASE WHEN kind IN ('sale', 'smm') AND status = 'issued' AND payment_json LIKE '%editCuts%' THEN json_extract(payment_json, '$.editCuts') END AS editCuts, CASE WHEN kind IN ('sale_return', 'purchase_return') AND payment_json LIKE '%lockAwareReturn%' THEN json_extract(payment_json, '$.lockAwareReturn') END AS lockMark";
   // v2.0.17: mahsup fişinin karşı belgesinin adı ("Mahsup · ALS2026…" / "Mahsup · Alacak Yaz 15.09.2026").
   function offsetLabel(offset) {
     if (offset.counterType === "invoice") {

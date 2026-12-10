@@ -122,6 +122,23 @@ export function bondLockOf(input = {}) {
   };
 }
 /**
+ * 2.5.2 KTA-2 (d81) — S-K4B3-2 = B (KULLANICI 05.12.2026 07:14 UTC, AYNEN: "önerini uygula" — "kural yalnız iade kilit VARKEN yazıldıysa uygulansın (kilitsizken yazılan iade eskisi gibi kartı
+ * küçültür)"): iadenin asıl faturaya mahsubundaki (sıra 4) S-KLDK-2 = A kilit dalı YALNIZ kilit VARKEN yazılmış iadeye uygulanır. Önceden her iade kilide tabiydi ve dal yalnız GÜNCEL kilide
+ * bakıyordu: kilitsizken yazılmış iade, kilit SONRADAN konunca kilit kuralına giriyordu (d81: SKF2 açık 0 / kart ödenen 0; 2.5.1'de ve kilitsiz eşinde SKF2 300 açık, kart 600 / 300 / 300).
+ * YAZIM ANI ÖLÇÜSÜ TEK (kart tarafıyla — routes/invoices.mjs lockAwareOf / underLock — AYNI): satış iadesinde KİLİT TUR 4b-4'ün yazdığı işaret (payment_json.lockAwareReturn; girdi
+ * `lockMark` 1 / 0 — lib/obligation-input.mjs); işaret yoksa (alış iadesi; 2.5.1'in yazdığı iade) kilit geçmişinden (girdinin `lockAt` okuyucusu — lockAtOf) iadenin yazıldığı andaki kilit:
+ * o gün dolu ve asıl fatura ≤ o gün → kilitli yazılmış. İşaretli / kilitli yazılmış iadede kural bugünkü gibi (bağın tarihi + GÜNCEL kilit zinciri — bondLockOf; kilit kalkınca düşer).
+ * 2.5.1'in kilitliyken yazdığı işaretsiz iade bugünkü gibi kural içinde kalır (iki okuma ayrışıyor — 2.5.1'de dal yoktu; rapor 'KULLANICIYA SORULMALI'); kilitsizken yazdığı iadede iki okuma
+ * aynı (kural yok).
+ */
+export function returnBondGate(note, at, lockAt) {
+  const mark = note?.lockMark;
+  if (mark === 1 || mark === true) return {};
+  if (mark === 0 || mark === false) return { lockable: false };
+  return { writeLock: String((typeof lockAt === "function" ? lockAt(String(note?.issuedAt || at || "")) : "") || "") };
+}
+const returnWrittenLocked = (link, target) => link.writeLock === undefined || Boolean(link.writeLock && target.date <= link.writeLock);
+/**
  * 2.5.1 KİLİT PAKETİ TUR 2 — S-SUR-1 = B (KULLANICI KARARI 27.11 16:16 UTC, AYNEN: "önerilerini uygula açık sorulara" — "POS ile alınmış tahsilatın kısmi iadesi iade edilen tahsilatı azaltır,
  * tahsilatın kapattığı fatura o kadar yeniden açılır, kendi vadesiyle"). Banka › POS İşlemleri › İade'nin cari satırı (Ödeme, Kredi Kartı yolu, asıl POS satışına bağlı — lib/obligation-input.mjs
  * posRefundsOf: iade satırı → asıl tahsilat satırı) kuyrukta AYRI borç kalemi değildir: asıl tahsilatın tutarından düşülür (tahsilatın kapattığı fatura / taksit kendi vadesiyle yeniden açılır), iade
@@ -738,7 +755,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     }
     if (kind === "note") {
       const original = byId.get(line.sourceId)?.originalId || "";
-      if (original) linkList.push({ id: `ret:${line.id}`, from: item, targetKey: `inv:${original}`, order: 4, lockable: true });
+      if (original) linkList.push({ id: `ret:${line.id}`, from: item, targetKey: `inv:${original}`, order: 4, lockable: true, ...returnBondGate(byId.get(line.sourceId), at, lockAt) });
       continue;
     }
     const linked = links.get(line.id) || "";
@@ -802,7 +819,10 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     const amount = cents(offset.amount);
     if (!(amount > 0)) continue;
     const a = itemByKey.get(`inv:${offset.invoiceId}`);
-    const b = offset.counterType === "invoice" ? itemByKey.get(`inv:${offset.counterId}`) : itemByKey.get(`line:${offset.counterId}`);
+    // 2.5.2 KTA-HAZIR — İş 9 (BM-D4C4-9 = A; d4c4-rapor §16 / §27): Mahsup Et satırı karşı belgeyi `counter_type = 'entry'` ile saklar (Mahsup penceresi devir kalemini
+    // Borç Yaz / Alacak Yaz satırı olarak sunar); fatura sınıfı devir kalemi ise kuyrukta `inv:<satır kimliği>` anahtarıyla kurulur (withDevir (3), BM-T2-1 = (b)) — `line:` araması
+    // onu bulamıyor, mahsup kuyrukta yok sayılıyordu (alış faturası açık kalıyordu; devirli ≠ devirsiz). Yalnız devir fatura kalemi kimliğinde ikinci arama; olağan satır AYNEN.
+    const b = offset.counterType === "invoice" ? itemByKey.get(`inv:${offset.counterId}`) : itemByKey.get(`line:${offset.counterId}`) || (DEVIR_INVOICE_ITEM.test(String(offset.counterId)) ? itemByKey.get(`inv:${offset.counterId}`) : undefined);
     const lock = bondLock(offset.date);
     const payer = { key: `offset:${offset.id}`, lineId: `offset:${offset.id}`, line: { id: `offset:${offset.id}`, date: offset.date, label: offset.label || "Mahsup", note: offset.note || "", method: "" }, left: Infinity, closures: [], date: offset.date };
     // 2.5.2 KİLİT TUR 4b-3 — BM 1 / S-K4B2-4 = A (kullanıcı 05.12.2026 03:35 UTC, AYNEN: "önerini uygula" — "S-KS35-6 = A devirli dosyada da geçerli: ≤K belgenin K'deki netleşmesi yerinde
@@ -914,7 +934,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       if (order === 3 && deferred(link) !== late) continue;
       const target = itemByKey.get(link.targetKey);
       if (!target || target === link.from) continue;
-      const lock = link.lockable ? bondLock(link.from.date) : "";
+      const lock = link.lockable && returnWrittenLocked(link, target) ? bondLock(link.from.date) : "";
       // §19.2 (sıra 4) / §22 (sıra 3): kartça tutulan kısım. Sıra 3 bağı tutulan yüzünden kesildiyse aynı faturada sıra 4 de onu korur (iade kartın kısmını kapatmasın — kart para dışı kırpılırdı).
       const held = order === 4 ? Math.max(holds.get(target.key) || 0, capped.has(target.key) ? linkHolds.get(target.key) || 0 : 0) : order === 3 ? linkHolds.get(target.key) || 0 : 0;
       const avail = Math.max(0, Math.min(target.left - held, link.from.left));

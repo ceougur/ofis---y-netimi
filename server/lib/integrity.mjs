@@ -40,6 +40,8 @@ import { runScanWorker } from "./integrity-scan-runner.mjs";
 import { cashBeforeOpening, cashExplained, cashRestoreMark } from "./cash-opening.mjs";
 import { ledgerBalanceOf, openingCounterpart, openingMatchState, openingReviewDrift, unlockedPastYears } from "./ledger-opening.mjs";
 import { systemClock } from "./clock.mjs";
+import { devirPosTraceOf } from "./bank/pos-commission.mjs";
+import { DEVIR_YEARS_KEY, devirBaseOf } from "./devir/kurallar.mjs";
 import { RULE_SHIFT_KEY } from "./ledger-rule-shift.mjs";
 import { roundMoney, toCents } from "./money.mjs";
 import { closeDaySql, waivedOf, waivesSql } from "./accounts.mjs";
@@ -715,6 +717,10 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
     // YALNIZ tam taramada (açılış, Mutabakat Testi, arka plan taraması, Defter Mutabakatı); COMMIT kapısında yok. Kullanılmayan veride (açılışsız, fişsiz) denetim listede yok.
     if (lastEntries && !touched) {
       const want = openingCounterpart(store);
+      // KTA-X (S-D4A11-2 = A): K'de bankaya geçmemiş POS kaydının izinin devir açılışı (A 519 brüt, ≤K komisyonunun ters satırı B 519 — routes/ledger.mjs rows) da açılıştır:
+      // 519'un beklenenine eklenir (ikinci yükleyici modülün kendi tablolarından — lib/bank/pos-commission.mjs devirPosTraceOf; Ana Defter okunmaz). Devirsiz dosyada 0.
+      const posTrace = devirPosTraceOf(store, devirBaseOf(store.setting?.(DEVIR_YEARS_KEY, "") || ""));
+      if (posTrace.sales.size) want[519] -= posTrace.grossMinor - posTrace.sigmaMinor;
       const got = { 519: ledgerBalanceOf(lastEntries, "519"), 500: ledgerBalanceOf(lastEntries, "500") };
       if (want[519] || want[500] || got[519] || got[500]) {
         for (const code of ["519", "500"]) {

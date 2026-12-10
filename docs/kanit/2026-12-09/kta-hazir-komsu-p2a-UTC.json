@@ -1,0 +1,38 @@
+{
+  "ad": "kta-hazir-komsu-p2a-UTC",
+  "komut": "node --test --test-reporter=tap --test-concurrency=1 test/devir-d3-plan.test.mjs test/devir-d3-sifir-pay.test.mjs test/devir-d3-stok.test.mjs test/devir-d3-supheli.test.mjs test/devir-d3-tarih.test.mjs test/devir-d3-uc.test.mjs test/devir-d3-uzman.test.mjs test/devir-d3-wa.test.mjs test/devir-d3-zaman.test.mjs test/devir-d4a1-goc.test.mjs test/devir-d4a1-modul.test.mjs test/devir-d4a1-taban.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4a10-cari-mizani.test.mjs test/devir-d4a10-kapi.test.mjs test/devir-d4a10-kdv-kapsam.test.mjs test/devir-d4a10-sur7.test.mjs test/devir-d4a11-alt-mizan.test.mjs test/devir-d4a11-yaslandirma.test.mjs test/devir-d4a12-is5.test.mjs test/devir-d4a13-o1.test.mjs test/devir-d4a13-o2.test.mjs test/devir-d4a13-sifirla-kapsam.test.mjs test/devir-d4a14-iade-kart.test.mjs test/devir-d4a14-is-s.test.mjs test/devir-d4a2-defter.test.mjs test/devir-d4a2-eksik-yol.test.mjs test/devir-d4a2-goc.test.mjs test/devir-d4a2-ice-aktarma.test.mjs test/devir-d4a3-kuyruk.test.mjs test/devir-d4a3-takas.test.mjs test/devir-d4a4-bekleyen.test.mjs test/devir-d4a4-evrak-tahsil.test.mjs test/devir-d4a4-is-parcacigi.test.mjs test/devir-d4a4-kapi.test.mjs test/devir-d4a4-kilit-istisna.test.mjs test/devir-d4a5-atanmamis.test.mjs test/devir-d4a5-donem-sonucu.test.mjs test/devir-d4a5-evrak.test.mjs test/devir-d4a5-supheli.test.mjs test/devir-d4a6-iletiler.test.mjs test/devir-d4a6-kayit-tahsilati.test.mjs test/devir-d4a6-kdv-ozeti.test.mjs test/devir-d4a6-odeme-rolu.test.mjs test/devir-d4a6-stok-degeri.test.mjs test/devir-d4a6-tablodan-aktar.test.mjs test/devir-d4a6-v251-zincir.test.mjs test/devir-d4a7-bekleyen-sinifi.test.mjs test/devir-d4a7-evrak-kunye.test.mjs",
+  "commit": "38f7bd0afa84af60a039439280ea3fb42da9ddb9",
+  "dal": "worktree-agent-a01d1b56ed0b84622",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T01:52:02.977Z",
+  "sure_sn": 178.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 316,
+    "gecen": 315,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 12 İş 5 — sıfırlama, devir cümleleri, devir satırı ve Bu Ay toplamları (devirli dosya) › (5a) Tüm Hareketleri Sil: KDV açılışı ve arşiv başvurusu silinir, kilit devir tabanında (kilit K'den ilerideyken de), devir yılı kaydı aynen; geri yükleme devirli hâli getirir",
+      "konum": "test/devir-d4a12-is5.test.mjs:123:3",
+      "hata": "arşiv başvurusu geri geldi · 3 !== 1 (beklenen 1, gelen 3)"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/kta-hazir/kanit/2026-12-10/kta-hazir-komsu-p2a-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a01d1b56ed0b84622",
+  "ham_cikti_sha256": "31cc13d8dbfddf6f3345e1f46a7466793c1d4bb18b3b467abb885c1a3ded4def",
+  "ham_cikti_bayt": 143959
+}

@@ -1,0 +1,51 @@
+TAP version 13
+# (node:14176) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A)
+    # Subtest: mahsupsuz Aralık: ön izleme 'kdv-mahsup-yapilmamis' (cümle kararın (2)'si AYNEN, dört alan temiz); Ocak dönemli Aralık belgesi tutara girmez; kuru koşu ve takas 409 aynı nedenle
+    ok 1 - mahsupsuz Aralık: ön izleme 'kdv-mahsup-yapilmamis' (cümle kararın (2)'si AYNEN, dört alan temiz); Ocak dönemli Aralık belgesi tutara girmez; kuru koşu ve takas 409 aynı nedenle
+      ---
+      duration_ms: 691.116048
+      type: 'test'
+      ...
+    # Subtest: birden çok ay birlikte (Ekim ve Kasım mahsupsuz, Aralık mahsupsuz) tek maddede ay sırasıyla; yalnız Ocak dönemli Aralık belgesi olan ay durdurmaz
+    ok 2 - birden çok ay birlikte (Ekim ve Kasım mahsupsuz, Aralık mahsupsuz) tek maddede ay sırasıyla; yalnız Ocak dönemli Aralık belgesi olan ay durdurmaz
+      ---
+      duration_ms: 1044.673339
+      type: 'test'
+      ...
+    # Subtest: ay Dönem Kilidi içinde ya da sonraki ay mahsup edilmişse önce o engelin adımı (KDV Mahsup Fişi o durumda mahsubu reddeder); yılın belirtme eki
+    ok 3 - ay Dönem Kilidi içinde ya da sonraki ay mahsup edilmişse önce o engelin adımı (KDV Mahsup Fişi o durumda mahsubu reddeder); yılın belirtme eki
+      ---
+      duration_ms: 1.903727
+      type: 'test'
+      ...
+    # Subtest: S4: Kasım mahsubundan SONRA Kasım alışı İptal Et (İndirilecek KDV'yi azaltan kayıt) → Aralık'ın İndirilecek KDV'si mahsup ekranındaki gibi 800,00 − 100,00 = 700,00
+    ok 4 - S4: Kasım mahsubundan SONRA Kasım alışı İptal Et (İndirilecek KDV'yi azaltan kayıt) → Aralık'ın İndirilecek KDV'si mahsup ekranındaki gibi 800,00 − 100,00 = 700,00
+      ---
+      duration_ms: 601.655906
+      type: 'test'
+      ...
+# (node:14176) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Aralık mahsubundan sonra devir sürer (kuru koşu + takas 'done'); devirli = devirsiz KDV Özeti Ocak (önceki dönemden devreden 400,00, sonraki döneme devreden 320,00)
+    ok 5 - Aralık mahsubundan sonra devir sürer (kuru koşu + takas 'done'); devirli = devirsiz KDV Özeti Ocak (önceki dönemden devreden 400,00, sonraki döneme devreden 320,00)
+      ---
+      duration_ms: 2439.025551
+      type: 'test'
+      ...
+    1..5
+ok 1 - D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A)
+  ---
+  duration_ms: 4779.337335
+  type: 'suite'
+  ...
+1..1
+# tests 5
+# suites 1
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5121.448557

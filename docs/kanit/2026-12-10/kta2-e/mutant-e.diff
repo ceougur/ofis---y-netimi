@@ -1,0 +1,4 @@
+162c162
+<     if (lock && origin.date <= lock) continue; // S-KD3-1 = a: kilitli dönemdeki tahsilatın kilitten sonraki iadesi ayrı kalem
+---
+>     // MUTANT e: S-KD3-1 = a dalı kaldırıldı // S-KD3-1 = a: kilitli dönemdeki tahsilatın kilitten sonraki iadesi ayrı kalem

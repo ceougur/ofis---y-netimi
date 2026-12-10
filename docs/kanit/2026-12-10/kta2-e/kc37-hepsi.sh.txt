@@ -1,0 +1,12 @@
+#!/bin/bash
+# kullanım: kc37-hepsi.sh <ROOT> <çıktı.jsonl>
+R=$1; OUT=$2; : > "$OUT"
+cd "$R" || exit 1
+for tz in UTC Europe/Istanbul; do
+  for spec in i: ii: iii:borc-alacak iii:sadece-bakiye iv:borc-alacak iv:sadece-bakiye ivB:borc-alacak ivB:sadece-bakiye kilitsiz:; do
+    d=${spec%%:*}; o=${spec#*:}; [ -z "$o" ] && o=borc-alacak; b=""
+    if [ "$d" = ivB ]; then d=iv; b=1; fi
+    BAGSIZ=$b TZ=$tz TMPDIR=/dev/shm/kta2-tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 ROOT=$R DUZEN=$d OPTION=$o timeout -k 5 300 node /root/destek-ortam/kta2/bin/kc37-olc.mjs 2>/dev/null | tail -1 | python3 -I -c "import json,sys; o=json.loads(sys.stdin.read()); o['BAGSIZ']=bool('$b'); o.pop('isAyrinti',None); print(json.dumps(o,ensure_ascii=False))" >> "$OUT"
+  done
+done
+echo bitti

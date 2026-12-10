@@ -47,7 +47,8 @@ export function reconcileReceivables(store, { accounts = [], items = [], day = "
     const devir = hasDevirRows
       ? "CASE WHEN devir_run <> '' AND id LIKE 'devir-____-kalem-line:%' AND note GLOB '*([0-3][0-9].[01][0-9].[12][0-9][0-9][0-9])' THEN substr(note, -5, 4) || '-' || substr(note, -8, 2) || '-' || substr(note, -11, 2) WHEN devir_run <> '' AND due_date <> '' THEN due_date ELSE date END"
       : "date";
-    const summaryLast = hasDevirRows ? "CASE WHEN devir_run <> '' AND due_date = '' THEN 1 ELSE 0 END, " : "";
+    // KTA-X: bekleyen POS kaydının ≤K izi (devir_role 'pos') devrin özet satırı DEĞİL — asıl gününde sıralanır (devirsizdeki gibi; bakiye dağıtımında yalnız gün taşır).
+    const summaryLast = hasDevirRows ? `CASE WHEN devir_run <> '' AND due_date = ''${columnOf(store, "account_entries", "devir_role") ? " AND devir_role <> 'pos'" : ""} THEN 1 ELSE 0 END, ` : "";
     for (const row of store.all(`SELECT id, account_id AS accountId, ${devir} AS date, amount FROM account_entries WHERE kind IN ('debt', 'out') AND source <> 'invoice' AND amount > 0 ORDER BY ${summaryLast}${devir} DESC, created_at DESC, rowid DESC`)) {
       if (skip?.has(row.id)) continue;
       if (!moves.has(row.accountId)) moves.set(row.accountId, []);

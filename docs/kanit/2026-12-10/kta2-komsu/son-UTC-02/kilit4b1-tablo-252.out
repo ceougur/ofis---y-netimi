@@ -1,0 +1,31 @@
+TAP version 13
+# TABLO (TZ=UTC; 0 hücre):
+# (node:19505) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KİLİT TUR 4b-1 — tek tablo: kilit yerleri × fiş kümeleri × hedefler (2.5.1'in gerçek koduyla üretilmiş veri)
+ok 1 - KİLİT TUR 4b-1 — tek tablo: kilit yerleri × fiş kümeleri × hedefler (2.5.1'in gerçek koduyla üretilmiş veri) # SKIP v2.5.1 etiketi yok
+  ---
+  duration_ms: 0.429772
+  type: 'suite'
+  ...
+# Subtest: KİLİT TUR 4b-2 — S-SONDA-K1: fişin TAMAMI fazlayken ikinci fiş önerilmez (2.5.1'de kilidi kaldırılmış veri)
+ok 2 - KİLİT TUR 4b-2 — S-SONDA-K1: fişin TAMAMI fazlayken ikinci fiş önerilmez (2.5.1'de kilidi kaldırılmış veri) # SKIP v2.5.1 etiketi yok
+  ---
+  duration_ms: 0.045949
+  type: 'suite'
+  ...
+# Subtest: KİLİT TUR 4b-2 — aynı günü düzelten iki fiş (2.5.1'de kilit kaldırılıp yeniden konmuş; 2.5.1'in önerdiği ikinci fiş yazılmış)
+ok 3 - KİLİT TUR 4b-2 — aynı günü düzelten iki fiş (2.5.1'de kilit kaldırılıp yeniden konmuş; 2.5.1'in önerdiği ikinci fiş yazılmış) # SKIP v2.5.1 etiketi yok
+  ---
+  duration_ms: 0.038934
+  type: 'suite'
+  ...
+1..3
+# tests 0
+# suites 3
+# pass 0
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 281.693318

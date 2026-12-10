@@ -1,0 +1,42 @@
+import sys
+root = sys.argv[1]
+def patch(rel, pairs):
+    p = f"{root}/{rel}"
+    s = open(p, encoding="utf-8").read()
+    for a, b in pairs:
+        assert s.count(a) == 1, (rel, a[:80], s.count(a))
+        s = s.replace(a, b)
+    open(p, "w", encoding="utf-8").write(s)
+
+patch("test/devir-d4a6-iletiler.test.mjs", [
+    ("102\\.01 Bankalar: beklenen borç yönünde 1\\.200,00 TL, bulunan borç yönünde 0,00 TL;", "102\\.01 Bankalar: beklenen borç yönünde 1\\.200,00 TL, bulunan 0,00 TL;"),
+    ("assert.match(ileti.neOldu, /Fark: 336\\.90 Diğer Çeşitli Borçlar: beklenen alacak yönünde 38\\.675\\.590,36 TL, bulunan borç yönünde 0,00 TL\\.$/);",
+     "assert.match(ileti.neOldu, /Fark: 336\\.90 Diğer Çeşitli Borçlar: beklenen alacak yönünde 38\\.675\\.590,36 TL, bulunan 0,00 TL\\.$/);"),
+    ("""    assert.equal(ileti.neYapmali[0], "Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın (canlı dosyada kırmızı: 100 Kasa (Nakit)).");""",
+     """    // KTA-2 (f): canlıdaki kırmızı maddeyi düzeltme adımı önce, sonra Mutabakat Testi'ni yeniden çalıştırma.
+    assert.equal(ileti.neYapmali[0], "Mutabakat Testi'nde kırmızı maddeyi (“100 Kasa (Nakit)”) açın ve gösterdiği kayıtları düzeltin.");
+    assert.equal(ileti.neYapmali[1], "Mutabakat Testi'ni yeniden çalıştırın; kırmızı madde kalmasın.");
+    assert.match(ileti.neden, /Canlı dosyanızın Mutabakat Testi'nde de kırmızı madde var \\(“100 Kasa \\(Nakit\\)”\\)/);"""),
+    ("""    const ileti = iletiler.devirUygulamaIletisi("degismez", { adlar: ["Tablo Sayıları"] });
+    assert.equal(ileti.neYapmali[0], "Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.");
+    assert.equal(ileti.neOldu, "Hazırlanan kopyalarda devrin denetimi tutmadı: Tablo Sayıları.");""",
+     """    const ileti = iletiler.devirUygulamaIletisi("degismez", { adlar: ["Tablo Sayıları (Arşiv ≤K + Yeni Yıl >K = Devir Öncesi; Dokunulmazlar Aynı)"] });
+    assert.equal(ileti.neYapmali[0], "Mutabakat Testi'ni çalıştırın; kırmızı madde varsa gösterdiği kayıtları düzeltin.");
+    // KTA-2 (f): teknik denetim adı yerine kısa kullanıcı cümlesi.
+    assert.equal(ileti.neOldu, "Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşiv ve yeni yılın kayıt sayıları devirden önceki sayılarla tutmadı.");"""),
+])
+patch("test/devir-d4b1-sinif.test.mjs", [
+    ('assert.match(iletiler.devirUygulamaIletisi("degismez", samples.degismez).neOldu, /Arşivde Kesim Gününden Sonra Satır Yok, Tablo Sayıları, A, B ve C ve 2 denetim daha/);',
+     '// KTA-2 (f): teknik denetim adları görünmez — bilinen ad kısa cümlesiyle, tanınmayanlar tek cümlede sayılır.\n    assert.match(iletiler.devirUygulamaIletisi("degismez", samples.degismez).neOldu, /: arşivde kesim gününden sonra tarihli kayıt kaldı ve devrin 6 iç denetimi tutmadı\\.$/);'),
+])
+patch("test/devir-d4b1-durma.test.mjs", [
+    ('import { K, NOW, dbPathOf, liveSha, previewOf, scenario, startApply, waitApply } from "./fixtures/devir-d4b1-ortak.mjs";',
+     'import { K, NOW, dbPathOf, liveSha, previewOf, scenario, startApply, waitApply } from "./fixtures/devir-d4b1-ortak.mjs";\nimport * as iletilerModulu from "../server/lib/devir/iletiler.mjs";'),
+    ('for (const row of job.sonuc.degismezler.filter(item => item.kabul && !item.ok)) assert.ok(job.nedenler[0].neOldu.includes(row.ad) || job.nedenler[0].neOldu.includes("denetim daha"), `${row.ad} iletide`);',
+     '// KTA-2 (f): ileti teknik adı değil kısa kullanıcı cümlesini taşır (kısa ad yoksa — eski kod — teknik ad aranır).\n          for (const row of job.sonuc.degismezler.filter(item => item.kabul && !item.ok)) assert.ok(job.nedenler[0].neOldu.includes(iletilerModulu.degismezKisaAdi?.(row.ad) || row.ad) || job.nedenler[0].neOldu.includes("denetim daha"), `${row.ad} iletide`);'),
+])
+patch("test/devir-d4b2-takas.test.mjs", [
+    ("assert.match(job.nedenler[0].neOldu, /^Hazırlanan kopyalarda devrin denetimi tutmadı: /);",
+     "assert.match(job.nedenler[0].neOldu, /^Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: /);"),
+])
+print("tamam")

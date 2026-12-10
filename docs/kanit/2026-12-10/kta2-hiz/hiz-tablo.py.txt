@@ -1,0 +1,22 @@
+# KTA-2 hız tablosu: iki json (eski, yeni) → ölçüm başına medyan ms ve döngü en çok; özet karması (aynı veri = aynı yanıt) karşılaştırılır.
+# Kullanım: python3 -I hiz-tablo.py <eski.json> <yeni.json>
+import json, sys
+a, b = (json.load(open(p, encoding="utf-8")) for p in sys.argv[1:3])
+def med(v):
+    ms = v.get("ms") if isinstance(v, dict) else None
+    if not ms:
+        return None
+    s = sorted(ms)
+    return s[len(s) // 2]
+print(f"yük başta eski {a.get('loadStart', a.get('load', '?'))} · yeni {b.get('loadStart', b.get('load', '?'))} · sonda eski {a.get('loadEnd')} · yeni {b.get('loadEnd')}")
+print(f"{'ölçüm':38} {'eski ms':>8} {'yeni ms':>8} {'fark %':>7} {'döngü e/y':>12}  yanıt aynı")
+for k in list(dict.fromkeys(list(a["olcum"]) + list(b["olcum"]))):
+    x, y = a["olcum"].get(k, {}), b["olcum"].get(k, {})
+    mx, my = med(x), med(y)
+    pct = f"{(my - mx) / mx * 100:+.0f}" if mx and my is not None else "—"
+    same = "—"
+    if isinstance(x, dict) and isinstance(y, dict) and ("ozet" in x or "ozet" in y):
+        same = "AYNI" if x.get("ozet") == y.get("ozet") else f"FARKLI {x.get('ozet')} / {y.get('ozet')}"
+    print(f"{k:38} {str(mx):>8} {str(my):>8} {pct:>7} {str(x.get('donguEnCok'))+'/'+str(y.get('donguEnCok')):>12}  {same}")
+for k in ("dry", "takas", "yenileBaslat"):
+    print(f"{k:38} {str((a.get(k) or {}).get('ms')):>8} {str((b.get(k) or {}).get('ms')):>8}   durum {(a.get(k) or {}).get('state')} / {(b.get(k) or {}).get('state')}")

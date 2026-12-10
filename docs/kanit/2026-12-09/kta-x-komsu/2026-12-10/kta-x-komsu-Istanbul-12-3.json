@@ -1,0 +1,32 @@
+{
+  "ad": "kta-x-komsu-Istanbul-12-3",
+  "komut": "node --test --test-concurrency=1 test/banka-230-46-iade-iptal.test.mjs test/banka-230-k8-cek.test.mjs test/banka-230-k8-taksit.test.mjs test/banka-230-supheli-bozma.test.mjs test/banka-230-supheli-ekran.test.mjs test/banka-230-supheli.test.mjs test/banka-alt-hesap-aciklama.test.mjs test/banka-bakiye-ileri-tarihli.test.mjs test/banka-onarim-kayit-250.test.mjs test/banka-rapor-243.test.mjs test/baslarken-244.test.mjs test/birlesik-tur2-yaris-250.test.mjs test/bkt2-grup-tahsilat-acilis-252.test.mjs test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs test/bs2-kart-iade-ekstre-250.test.mjs test/bulgu-223.test.mjs test/c1-tur1-249.test.mjs test/c6h-alt-hesap-farki.test.mjs test/c6h-bilanco-uc.test.mjs test/c6h-bilanco.test.mjs test/c6h-degerleme-dondurma.test.mjs test/c6h-kural-farki-fis.test.mjs test/c7b-degismez-250.test.mjs test/c7b-eski-surum-sinif-250.test.mjs test/c7b-gecis-gunu-250.test.mjs test/c7b-goc52-kilit-izi-250.test.mjs test/c7b-kilit-izi-250.test.mjs test/c7b-kitap-turetme-250.test.mjs test/c7b-sifirla-kdv-mahsup-250.test.mjs test/c7b-tur3-eski-surum-250.test.mjs test/c7b-tur3-kart-250.test.mjs test/c7b-tur3b-borcta-kalsin-250.test.mjs test/c7b-tur3b-eski-surum-250.test.mjs test/c7bfix-kart-kapat-kuyruk-250.test.mjs test/c7bt-ayni-adli-excel-karti-250.test.mjs test/cari-bilgi-222.test.mjs",
+  "commit": "aaf702f383bdaa85a069881ed458ac08cec0a139",
+  "dal": "worktree-agent-ad3f98b586fc1f8c2",
+  "kirli": 1,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T01:56:07.302Z",
+  "sure_sn": 130.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 296,
+    "gecen": 296,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-09/kta-x-komsu/2026-12-10/kta-x-komsu-Istanbul-12-3.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ad3f98b586fc1f8c2",
+  "ham_cikti_sha256": "8e24c4623747b0fb2f2decd6afbe9fa970d28370060e7d8559a8a4a5c9bbd5b1",
+  "ham_cikti_bayt": 144674
+}

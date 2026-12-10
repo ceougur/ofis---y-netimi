@@ -1,0 +1,620 @@
+TAP version 13
+# (node:12553) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12553) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12553) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12553) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden
+    # Subtest: ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda
+    ok 1 - ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda
+      ---
+      duration_ms: 1.426056
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+    ok 2 - borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+      ---
+      duration_ms: 35.364377
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+    ok 3 - borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+      ---
+      duration_ms: 43.262661
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+    ok 4 - borc-alacak: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+      ---
+      duration_ms: 177.954413
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+    not ok 5 - borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+      ---
+      duration_ms: 87.717234
+      type: 'test'
+      location: '/tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:201:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            'Kart Müşterisi': [
+              '21',
+              '2.000,00 TL',
+              '700,00 TL',
+        ...
+              '0,00 TL',
+        -     '100,00 TL',
+              '0,00 TL',
+        -     '18.400,00 TL',
+              '0,00 TL',
+              '18.500,00 TL',
+        +     '0,00 TL',
+        +     '18.500,00 TL',
+              '',
+              '18.500,00 TL',
+              '18.500,00 TL'
+            ],
+            'Ödeme Kuruluşu A.Ş.': [
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        POS Müşterisi:
+          0: '65'
+          1: '0,00 TL'
+          2: '100,00 TL'
+          3: '0,00 TL'
+          4: '18.400,00 TL'
+          5: '0,00 TL'
+          6: '18.500,00 TL'
+          7: ''
+          8: '18.500,00 TL'
+          9: '18.500,00 TL'
+        Kart Müşterisi:
+          0: '21'
+          1: '2.000,00 TL'
+          2: '700,00 TL'
+          3: '0,00 TL'
+          4: '0,00 TL'
+          5: '0,00 TL'
+          6: ''
+          7: ''
+          8: '700,00 TL'
+          9: '2.700,00 TL'
+        Ödeme Kuruluşu A.Ş.:
+          0: '1'
+          1: '0,00 TL'
+          2: '12,00 TL'
+          3: '0,00 TL'
+          4: '0,00 TL'
+          5: '0,00 TL'
+          6: '12,00 TL'
+          7: ''
+          8: '12,00 TL'
+          9: '12,00 TL'
+      actual:
+        POS Müşterisi:
+          0: '65'
+          1: '0,00 TL'
+          2: '0,00 TL'
+          3: '0,00 TL'
+          4: '18.500,00 TL'
+          5: '0,00 TL'
+          6: '18.500,00 TL'
+          7: ''
+          8: '18.500,00 TL'
+          9: '18.500,00 TL'
+        Kart Müşterisi:
+          0: '21'
+          1: '2.000,00 TL'
+          2: '700,00 TL'
+          3: '0,00 TL'
+          4: '0,00 TL'
+          5: '0,00 TL'
+          6: ''
+          7: ''
+          8: '700,00 TL'
+          9: '2.700,00 TL'
+        Ödeme Kuruluşu A.Ş.:
+          0: '1'
+          1: '0,00 TL'
+          2: '12,00 TL'
+          3: '0,00 TL'
+          4: '0,00 TL'
+          5: '0,00 TL'
+          6: '12,00 TL'
+          7: ''
+          8: '12,00 TL'
+          9: '12,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:208:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: borc-alacak: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+    ok 6 - borc-alacak: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+      ---
+      duration_ms: 8.719235
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+    ok 7 - sadece-bakiye: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+      ---
+      duration_ms: 34.196748
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+    ok 8 - sadece-bakiye: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+      ---
+      duration_ms: 17.531057
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+    ok 9 - sadece-bakiye: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+      ---
+      duration_ms: 126.392491
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+    not ok 10 - sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+      ---
+      duration_ms: 94.529247
+      type: 'test'
+      location: '/tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:201:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            'Kart Müşterisi': [
+              '21',
+              '2.000,00 TL',
+              '700,00 TL',
+        ...
+              '0,00 TL',
+        -     '100,00 TL',
+              '0,00 TL',
+        -     '18.400,00 TL',
+              '0,00 TL',
+              '18.500,00 TL',
+        +     '0,00 TL',
+        +     '18.500,00 TL',
+              '',
+              '18.500,00 TL',
+              '18.500,00 TL'
+            ],
+            'Ödeme Kuruluşu A.Ş.': [
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        POS Müşterisi:
+          0: '65'
+          1: '0,00 TL'
+          2: '100,00 TL'
+          3: '0,00 TL'
+          4: '18.400,00 TL'
+          5: '0,00 TL'
+          6: '18.500,00 TL'
+          7: ''
+          8: '18.500,00 TL'
+          9: '18.500,00 TL'
+        Kart Müşterisi:
+          0: '21'
+          1: '2.000,00 TL'
+          2: '700,00 TL'
+          3: '0,00 TL'
+          4: '0,00 TL'
+          5: '0,00 TL'
+          6: ''
+          7: ''
+          8: '700,00 TL'
+          9: '2.700,00 TL'
+        Ödeme Kuruluşu A.Ş.:
+          0: '1'
+          1: '0,00 TL'
+          2: '12,00 TL'
+          3: '0,00 TL'
+          4: '0,00 TL'
+          5: '0,00 TL'
+          6: '12,00 TL'
+          7: ''
+          8: '12,00 TL'
+          9: '12,00 TL'
+      actual:
+        POS Müşterisi:
+          0: '65'
+          1: '0,00 TL'
+          2: '0,00 TL'
+          3: '0,00 TL'
+          4: '18.500,00 TL'
+          5: '0,00 TL'
+          6: '18.500,00 TL'
+          7: ''
+          8: '18.500,00 TL'
+          9: '18.500,00 TL'
+        Kart Müşterisi:
+          0: '21'
+          1: '2.000,00 TL'
+          2: '700,00 TL'
+          3: '0,00 TL'
+          4: '0,00 TL'
+          5: '0,00 TL'
+          6: ''
+          7: ''
+          8: '700,00 TL'
+          9: '2.700,00 TL'
+        Ödeme Kuruluşu A.Ş.:
+          0: '1'
+          1: '0,00 TL'
+          2: '12,00 TL'
+          3: '0,00 TL'
+          4: '0,00 TL'
+          5: '0,00 TL'
+          6: '12,00 TL'
+          7: ''
+          8: '12,00 TL'
+          9: '12,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:208:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+    ok 11 - sadece-bakiye: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+      ---
+      duration_ms: 9.276333
+      type: 'test'
+      ...
+    1..11
+not ok 1 - KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden
+  ---
+  duration_ms: 13065.379076
+  type: 'suite'
+  location: '/tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:128:60'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:12553) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri v2.5.1'in GERÇEK kodundan (X.4 \#7)
+    # Subtest: ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda
+    ok 1 - ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda
+      ---
+      duration_ms: 0.386616
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+    ok 2 - borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+      ---
+      duration_ms: 27.087046
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+    ok 3 - borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+      ---
+      duration_ms: 17.718267
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+    ok 4 - borc-alacak: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+      ---
+      duration_ms: 114.003996
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+    not ok 5 - borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+      ---
+      duration_ms: 77.61179
+      type: 'test'
+      location: '/tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:201:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            'Kart Müşterisi': [
+              '21',
+              '2.000,00 TL',
+              '700,00 TL',
+        ...
+              '0,00 TL',
+        -     '100,00 TL',
+              '0,00 TL',
+        -     '18.400,00 TL',
+              '0,00 TL',
+              '18.500,00 TL',
+        +     '0,00 TL',
+        +     '18.500,00 TL',
+              '',
+              '18.500,00 TL',
+              '18.500,00 TL'
+            ],
+            'Ödeme Kuruluşu A.Ş.': [
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        POS Müşterisi:
+          0: '65'
+          1: '0,00 TL'
+          2: '100,00 TL'
+          3: '0,00 TL'
+          4: '18.400,00 TL'
+          5: '0,00 TL'
+          6: '18.500,00 TL'
+          7: ''
+          8: '18.500,00 TL'
+          9: '18.500,00 TL'
+        Kart Müşterisi:
+          0: '21'
+          1: '2.000,00 TL'
+          2: '700,00 TL'
+          3: '0,00 TL'
+          4: '0,00 TL'
+          5: '0,00 TL'
+          6: ''
+          7: ''
+          8: '700,00 TL'
+          9: '2.700,00 TL'
+        Ödeme Kuruluşu A.Ş.:
+          0: '1'
+          1: '0,00 TL'
+          2: '12,00 TL'
+          3: '0,00 TL'
+          4: '0,00 TL'
+          5: '0,00 TL'
+          6: '12,00 TL'
+          7: ''
+          8: '12,00 TL'
+          9: '12,00 TL'
+      actual:
+        POS Müşterisi:
+          0: '65'
+          1: '0,00 TL'
+          2: '0,00 TL'
+          3: '0,00 TL'
+          4: '18.500,00 TL'
+          5: '0,00 TL'
+          6: '18.500,00 TL'
+          7: ''
+          8: '18.500,00 TL'
+          9: '18.500,00 TL'
+        Kart Müşterisi:
+          0: '21'
+          1: '2.000,00 TL'
+          2: '700,00 TL'
+          3: '0,00 TL'
+          4: '0,00 TL'
+          5: '0,00 TL'
+          6: ''
+          7: ''
+          8: '700,00 TL'
+          9: '2.700,00 TL'
+        Ödeme Kuruluşu A.Ş.:
+          0: '1'
+          1: '0,00 TL'
+          2: '12,00 TL'
+          3: '0,00 TL'
+          4: '0,00 TL'
+          5: '0,00 TL'
+          6: '12,00 TL'
+          7: ''
+          8: '12,00 TL'
+          9: '12,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:208:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: borc-alacak: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+    ok 6 - borc-alacak: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+      ---
+      duration_ms: 5.387299
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+    ok 7 - sadece-bakiye: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+      ---
+      duration_ms: 18.338844
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+    ok 8 - sadece-bakiye: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+      ---
+      duration_ms: 13.65768
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+    ok 9 - sadece-bakiye: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+      ---
+      duration_ms: 88.98766
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+    not ok 10 - sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+      ---
+      duration_ms: 68.621198
+      type: 'test'
+      location: '/tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:201:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            'Kart Müşterisi': [
+              '21',
+              '2.000,00 TL',
+              '700,00 TL',
+        ...
+              '0,00 TL',
+        -     '100,00 TL',
+              '0,00 TL',
+        -     '18.400,00 TL',
+              '0,00 TL',
+              '18.500,00 TL',
+        +     '0,00 TL',
+        +     '18.500,00 TL',
+              '',
+              '18.500,00 TL',
+              '18.500,00 TL'
+            ],
+            'Ödeme Kuruluşu A.Ş.': [
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        POS Müşterisi:
+          0: '65'
+          1: '0,00 TL'
+          2: '100,00 TL'
+          3: '0,00 TL'
+          4: '18.400,00 TL'
+          5: '0,00 TL'
+          6: '18.500,00 TL'
+          7: ''
+          8: '18.500,00 TL'
+          9: '18.500,00 TL'
+        Kart Müşterisi:
+          0: '21'
+          1: '2.000,00 TL'
+          2: '700,00 TL'
+          3: '0,00 TL'
+          4: '0,00 TL'
+          5: '0,00 TL'
+          6: ''
+          7: ''
+          8: '700,00 TL'
+          9: '2.700,00 TL'
+        Ödeme Kuruluşu A.Ş.:
+          0: '1'
+          1: '0,00 TL'
+          2: '12,00 TL'
+          3: '0,00 TL'
+          4: '0,00 TL'
+          5: '0,00 TL'
+          6: '12,00 TL'
+          7: ''
+          8: '12,00 TL'
+          9: '12,00 TL'
+      actual:
+        POS Müşterisi:
+          0: '65'
+          1: '0,00 TL'
+          2: '0,00 TL'
+          3: '0,00 TL'
+          4: '18.500,00 TL'
+          5: '0,00 TL'
+          6: '18.500,00 TL'
+          7: ''
+          8: '18.500,00 TL'
+          9: '18.500,00 TL'
+        Kart Müşterisi:
+          0: '21'
+          1: '2.000,00 TL'
+          2: '700,00 TL'
+          3: '0,00 TL'
+          4: '0,00 TL'
+          5: '0,00 TL'
+          6: ''
+          7: ''
+          8: '700,00 TL'
+          9: '2.700,00 TL'
+        Ödeme Kuruluşu A.Ş.:
+          0: '1'
+          1: '0,00 TL'
+          2: '12,00 TL'
+          3: '0,00 TL'
+          4: '0,00 TL'
+          5: '0,00 TL'
+          6: '12,00 TL'
+          7: ''
+          8: '12,00 TL'
+          9: '12,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:208:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+    ok 11 - sadece-bakiye: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+      ---
+      duration_ms: 6.65841
+      type: 'test'
+      ...
+    1..11
+not ok 2 - KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri v2.5.1'in GERÇEK kodundan (X.4 \#7)
+  ---
+  duration_ms: 7914.945039
+  type: 'suite'
+  location: '/tmp/claude-0/s/464153500745/scratchpad/kta-x/mut-kod/test/devir-kta-x-pos.test.mjs:128:60'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: KTA-X — bu sürümde yeni yıla taşınamayan alt durum devri durdurur (açık Türkçe cümle)
+    # Subtest: ön koşul (veri tabanı): kaydın bir taksiti K'den önce bankaya geçti, biri K'den sonra bekliyor
+    ok 1 - ön koşul (veri tabanı): kaydın bir taksiti K'den önce bankaya geçti, biri K'den sonra bekliyor
+      ---
+      duration_ms: 0.352469
+      type: 'test'
+      ...
+    # Subtest: ön izleme DURDURUR: 'pos-bekleyen-kismi' — ne oldu (POS, tarih, tutar, neden), neden, ne yapmalı, nereye; iç kod / İngilizce yok
+    ok 2 - ön izleme DURDURUR: 'pos-bekleyen-kismi' — ne oldu (POS, tarih, tutar, neden), neden, ne yapmalı, nereye; iç kod / İngilizce yok
+      ---
+      duration_ms: 440.602386
+      type: 'test'
+      ...
+    1..2
+ok 3 - KTA-X — bu sürümde yeni yıla taşınamayan alt durum devri durdurur (açık Türkçe cümle)
+  ---
+  duration_ms: 1027.67883
+  type: 'suite'
+  ...
+# (node:12553) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-X — bekleyen POS'lu devir → Devri Geri Al → eski yıl AYNEN → yeniden devir aynı sayılar
+    # Subtest: takas 'done' → Geri Al (yeniden başlatma) → veri özeti devir öncesiyle aynı → yeniden takas 'done', Ocak 108 aynı (borç brüt 1.502,50; bakiye 1.375)
+    ok 1 - takas 'done' → Geri Al (yeniden başlatma) → veri özeti devir öncesiyle aynı → yeniden takas 'done', Ocak 108 aynı (borç brüt 1.502,50; bakiye 1.375)
+      ---
+      duration_ms: 6430.727752
+      type: 'test'
+      ...
+    1..1
+ok 4 - KTA-X — bekleyen POS'lu devir → Devri Geri Al → eski yıl AYNEN → yeniden devir aynı sayılar
+  ---
+  duration_ms: 6436.620852
+  type: 'suite'
+  ...
+1..4
+# tests 25
+# suites 4
+# pass 21
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 29423.955579

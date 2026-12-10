@@ -1,0 +1,12 @@
+{
+  "companies": [
+    {
+      "id": "sirket-001",
+      "code": "001",
+      "name": "Şirket 1",
+      "dir": "",
+      "createdAt": "2026-12-09T14:55:49.500Z",
+      "createdBy": ""
+    }
+  ]
+}

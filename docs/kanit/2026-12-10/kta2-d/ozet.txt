@@ -1,0 +1,16 @@
+KTA-2 (d) — S-DKD2-1 = A (B1): Devri Yenile, yazdığı devir açılışlarını devrin denetlenmiş yeni yılıyla karşılaştırır + POS izli Yenile (10.12.2026)
+Kod: server/lib/devir/renew.mjs (renewDevirDiff + adım 3b POS izi), server/lib/devir/iletiler.mjs ('yenile-denetim' iletisi). Commit 8646e9be1, e604e7c0f, ddaf2357b (iletinin Ne Oldu'su ekranda okunur biçimde yeniden sıralandı — aşağıdaki k12-*.json o değişiklikten ÖNCEKİ cümleyi taşır; anlam aynı).
+
+YENİLE TABLOSU (k12-yenile.mjs.txt — dar kontrolün yeniden üretim betiği; dar-kontrol-mutasyon.diff: DKD2_MUT=plan yazma adımında bir carinin son açılış satırına +1,00 TL; d-kabul.sh.txt; dmut = bu dal, emut = taban t252-kta2-taban):
+| kod | TZ | mutasyon | Yenile sonucu | açılışlar (Düzeltilecek / Faturalı) | Mutabakat sonra |
+| bu dal | UTC | var | DURDU 'Yenilenen Yeni Yıl Devirle Tutmadı' — “Faturalı Cari” carisinin devir açılışı: beklenen 1.800,00, bulunan 1.801,00 | uygulanmadı (veri yenilemeden önceki hâlinde) | — |
+| bu dal | İstanbul | var | DURDU — “Düzeltilecek Cari” carisinin devir açılışı: beklenen 900,00, bulunan 901,00 | uygulanmadı | — |
+| bu dal | UTC / İstanbul | yok | done | 900 / 600 (+1.200) | kırmızı yok |
+| taban | UTC / İstanbul | var | done (HATA: yanlış açılış yazıldı) | 900 / 601 | kırmızı yok (Mutabakat yakalamıyor) |
+| taban | UTC / İstanbul | yok | done | 900 / 600 | kırmızı yok |
+(Hangi carinin mutasyona uğradığı plan sırasına bağlı — TZ'ye göre farklı cari seçildi; ikisinde de durdu.)
+
+Kalıcı test test/kta2-yenile-denetim-252.test.mjs: bu dal UTC 2/2, İstanbul 2/2 (yeni-*.out; komsu-Europe-Istanbul/kta2-yenile-denetim-252.out ve komsu-UTC-2 son hâliyle). Taban: renewDevirDiff yok → KIRMIZI (beklenen neden); POS izli Yenile taban-pos-UTC.out: 'yenile:mutabakat' ile durdu (1 denetim) — ilk-UTC.out / iki-UTC.out geliştirme sırasındaki ara koşular (ikincisi ilk sezgisel POS iz kuralının mutasyonsuz Yenile'yi durdurduğunu gösterir; kural POS_CARRY_SALES_SQL ile değiştirildi).
+YENİ BULGU X.4 #6 (bu turda kapandı): taban Devri Yenile, KTA-X'in yeni yılda tuttuğu POS izi satırlarını (cari / plan / banka olayı) adım 4'te silip yeniden yazmıyordu → Yenile Mutabakat'ta durdu. Adım 3b iz satırlarını yeni çalışmaya taşır.
+
+KOMŞU (ders 10/60 — devir / Yenile / ileti testleri, komsu.sh.txt): komsu-UTC (22 dosya; iki kırmızı: devir-d3-ileti kaynak taraması ve devir-d5-saf — ikisi de bu dalın değişikliğinden: yeni KDV iletisi taramada tanınmıyordu, yenile-denetim Ne Oldu'su ekran kaçışında kesme işaretiyle başlıyordu — ddaf2357b ile düzeltildi; komsu-UTC-2: üçü yeşil), komsu-Europe-Istanbul (23 dosya, hepsi yeşil, HEAD ddaf2357b kopyası).

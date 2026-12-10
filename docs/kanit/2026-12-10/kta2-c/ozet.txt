@@ -1,0 +1,11 @@
+KTA-2 (c) G1 — 10.12.2026
+DURUM: BAŞ MİMAR KARARI GEREKİYOR. Kök neden server/lib/ledger-opening.mjs oldRulePinnedPlans (satır ~212): 'ikisi de bölgede' kartı bağlı SAYMAZ (Ana Defter için doğru — fark ruleDiff'te);
+cari tarafı (lib/account-lines.mjs x2, routes/plans.mjs) aynı kümeyi kullandığı için G1 kartı cari tarafta Kayıt Tarihi'ne kayar. ledger-opening.mjs görev metninde YAZILMAZ (TEK kaynak);
+cari tarafında bölge mantığını yeniden yazmak tek kaynağı ikiye böler -> kodlanmadı.
+ÖNERİ YAMASI: g1-oneri.diff (frozenInside seçeneği — YALNIZ cari tarafı çağrıları verir; Ana Defter'in çağrısı ve ruleDiff DEĞİŞMEZ). Uygulayıcı: ROOT=<kod> python3 -I g1-oneri-yama.py.
+Kalıcı test önerisi: kta2-g1-252.test.mjs.txt (-> test/kta2-g1-252.test.mjs); fikstürler test/fixtures/kta2-g1/ (gerçek v2.4.9 -> v2.5.1 koduyla).
+OKUMA (g1-dort.sh; taban / v251kod / oneri x UTC / İstanbul): 'ikisi de içeride' 30.06 Cari Mizanı taban 2.400/600/1.800 <-> Hesap 120 2.400/0/2.400; 2.5.1 ve öneri 2.400/0/2.400 = 2.400/0/2.400,
+ekstre satırı 2.5.1 ve öneride 20.11, tabanda 15.06. (a) üç kodda aynı. (b) ve kilitsiz: taban = öneri (Kayıt Tarihi — S-SUR7-2 = A), 2.5.1 farklı (beklenen).
+TEST: öneride 7/7 (UTC, İstanbul); tabanda 6/7 — kırmızı 'ikisi de içeride' satırı, neden 30.06 cari Alacak 600 <-> beklenen 0 (iki TZ). Komşular öneride: devir-d4a13-o1 3/3,
+defter-hiz-esdegerlik-250 4/4, defter-hiz-esdegerlik-tur1d-250 4/4 (UTC).
+DEVİRLİ: 'ikisi de içeride' dosyasının devri Kural Değişikliği Farkı ile durur (409; sınıf (a) ile aynı — D4a TUR 13 'YENİ BULGU'); (b) ve kilitsizde devirli = devirsiz.

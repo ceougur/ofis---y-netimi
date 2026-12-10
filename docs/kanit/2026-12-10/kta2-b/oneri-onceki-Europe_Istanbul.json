@@ -1,0 +1,63 @@
+{
+ "ROOT": "/dev/shm/kta2-oneri",
+ "KIP": "onceki",
+ "TZ": "Europe/Istanbul",
+ "onceAralikMahsup": 200,
+ "kasimMahsup": 200,
+ "aralikMahsup": 200,
+ "mahsuplar": [
+  "2025-12:active:Mahsuptan Sonra Değişti:out 2000→3000:in 0→0",
+  "2026-11:active:Etkin:out 20000:in 0",
+  "2026-12:active:Etkin:out 10000:in 6000"
+ ],
+ "onIzleme": {
+  "state": "done",
+  "durdurur": [],
+  "uyarir": [
+   {
+    "kod": "onceki-yil-kdv-mahsup-sonrasi",
+    "baslik": "Önceki Yıl KDV Mahsubundan Sonra Değişiklik Var",
+    "neOldu": "Aralık 2025 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: Hesaplanan KDV 20,00 TL iken 30,00 TL oldu (10,00 TL arttı)."
+   },
+   {
+    "kod": "yeniden-baslatma",
+    "baslik": "Program Yeniden Başlatılacak",
+    "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+   },
+   {
+    "kod": "erken-devir",
+    "baslik": "Aralık Belgeleri Tamamlandı mı?",
+    "neOldu": "Son işlem tarihinin üzerinden 5 gün geçti."
+   }
+  ]
+ },
+ "devir": "done",
+ "yeniYil": {
+  "oncekiYilMahsupsuz": {
+   "var": true,
+   "aylar": [
+    "2025-12"
+   ]
+  },
+  "preview": {
+   "allowed": false,
+   "out": 0,
+   "in": 0,
+   "carryIn": 0,
+   "payable": 0,
+   "carryOut": 0
+  }
+ },
+ "vatOpenings": [
+  {
+   "account": "360",
+   "period": "",
+   "minor": -26000
+  },
+  {
+   "account": "391",
+   "period": "2025-12",
+   "minor": -1000
+  }
+ ]
+}

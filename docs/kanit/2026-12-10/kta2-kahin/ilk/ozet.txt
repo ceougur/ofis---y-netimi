@@ -1,0 +1,54 @@
+== cari eski UTC çıkış 0 süre 779 sn yük 4.53
+   
+   ÖZET [2.5.0]: 129 senaryo, 30417 denetim, 0 fark (BULGU 0), 7 bilinen sınır (BILINEN.json; başarısız sayılmaz), 611 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: Cari kâhini 36 2, Gider Ödemesi (GÖ) 245, K1–K5 birleşik tur 11, Ç5-C 353; 611 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmalı), 0 okuma hatası, 0 yakalanmayan mutasyon, 12 atlanan senaryo. Ham çıktı: /root/destek-ortam/kta2-tmpk/kahin-cari-VzhTsX
+   BİLİNEN SINIRLAR (7): b3y-taahhut-alacak-bakiye k1:k4:akis; b3y-taahhut-alacak-bakiye k1:k4:kisiler; b3y-taahhut-alacak-bakiye k1:k4:vade; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:borc; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:grup; b3y-taahhut-alacak-bakiye k1:rapor:2026/1013:borc; b3y-taahhut-alacak-bakiye k1:rapor:2026/1013:grup
+   29806/29806 denetim geçti (7 bilinen sınır dahil) (611 yapım aşaması ayrı sayıldı — 611 denetim + 0 okuma hatası; geçti sayılmadı)
+== cari ben Europe-Istanbul çıkış 0 süre 780 sn yük 4.53
+   
+   ÖZET [2.5.0]: 129 senaryo, 30417 denetim, 0 fark (BULGU 0), 7 bilinen sınır (BILINEN.json; başarısız sayılmaz), 611 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: Cari kâhini 36 2, Gider Ödemesi (GÖ) 245, K1–K5 birleşik tur 11, Ç5-C 353; 611 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmalı), 0 okuma hatası, 0 yakalanmayan mutasyon, 12 atlanan senaryo. Ham çıktı: /root/destek-ortam/kta2-tmpk/kahin-cari-KZYPuH
+   BİLİNEN SINIRLAR (7): b3y-taahhut-alacak-bakiye k1:k4:akis; b3y-taahhut-alacak-bakiye k1:k4:kisiler; b3y-taahhut-alacak-bakiye k1:k4:vade; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:borc; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:grup; b3y-taahhut-alacak-bakiye k1:rapor:2026/1013:borc; b3y-taahhut-alacak-bakiye k1:rapor:2026/1013:grup
+   29806/29806 denetim geçti (7 bilinen sınır dahil) (611 yapım aşaması ayrı sayıldı — 611 denetim + 0 okuma hatası; geçti sayılmadı)
+== cari ben UTC çıkış 124 süre 900 sn yük 12.58
+   d60-c5-s255-s254-bagli-odeme-kartli-fatura: 551/551 tuttu
+     2.5.0 kararıyla değişen beklenti: 240 denetim · farkların 0/0'i bu sınıfta
+   d61-c5-s266-s265-yalin-olmayan: 134/134 tuttu
+     2.5.0 kararıyla değişen beklenti: 48 denetim · farkların 0/0'i bu sınıfta
+== cari eski Europe-Istanbul çıkış 124 süre 900 sn yük 12.58
+   d60-c5-s255-s254-bagli-odeme-kartli-fatura: 551/551 tuttu
+     2.5.0 kararıyla değişen beklenti: 240 denetim · farkların 0/0'i bu sınıfta
+   d61-c5-s266-s265-yalin-olmayan: 134/134 tuttu
+     2.5.0 kararıyla değişen beklenti: 48 denetim · farkların 0/0'i bu sınıfta
+== defter eski UTC çıkış 0 süre 5 sn yük 12.29
+     mutasyon 32 (D10 (S12 B): Kasa açılışından önce tarihli Kasa hareketi kabul): tam senaryoda YAKALANDI · bu koşuda yakalandı
+     mutasyon 33 (D10 (B11 B): açılıştan önceye alınan düzeltme kabul): tam senaryoda YAKALANDI · bu koşuda yakalandı
+   
+   ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /root/destek-ortam/kta2-tmpk/kahin-defter-RYFk2M
+== defter ben Europe-Istanbul çıkış 0 süre 5 sn yük 12.29
+     mutasyon 32 (D10 (S12 B): Kasa açılışından önce tarihli Kasa hareketi kabul): tam senaryoda YAKALANDI · bu koşuda yakalandı
+     mutasyon 33 (D10 (B11 B): açılıştan önceye alınan düzeltme kabul): tam senaryoda YAKALANDI · bu koşuda yakalandı
+   
+   ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /root/destek-ortam/kta2-tmpk/kahin-defter-DG9taT
+== defter ben UTC çıkış 0 süre 6 sn yük 12.03
+     mutasyon 32 (D10 (S12 B): Kasa açılışından önce tarihli Kasa hareketi kabul): tam senaryoda YAKALANDI · bu koşuda yakalandı
+     mutasyon 33 (D10 (B11 B): açılıştan önceye alınan düzeltme kabul): tam senaryoda YAKALANDI · bu koşuda yakalandı
+   
+   ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /root/destek-ortam/kta2-tmpk/kahin-defter-4dFi0e
+== defter eski Europe-Istanbul çıkış 0 süre 7 sn yük 12.03
+     mutasyon 32 (D10 (S12 B): Kasa açılışından önce tarihli Kasa hareketi kabul): tam senaryoda YAKALANDI · bu koşuda yakalandı
+     mutasyon 33 (D10 (B11 B): açılıştan önceye alınan düzeltme kabul): tam senaryoda YAKALANDI · bu koşuda yakalandı
+   
+   ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /root/destek-ortam/kta2-tmpk/kahin-defter-dn9iTY
+== surucu ben Europe-Istanbul çıkış 1 süre 766 sn yük 7.76
+   # cancelled 0
+   # skipped 178
+   # todo 0
+   Çıktı: /root/destek-ortam/kta2-tmpk/surucu-muhasebe-21720
+== surucu eski UTC çıkış 1 süre 769 sn yük 7.76
+   # cancelled 0
+   # skipped 178
+   # todo 0
+   Çıktı: /root/destek-ortam/kta2-tmpk/surucu-muhasebe-21634
+== surucu eski Europe-Istanbul çıkış 124 süre 900 sn yük 0.10
+bitti-IST
+== surucu ben UTC çıkış 124 süre 900 sn yük 0.10
+bitti-UTC

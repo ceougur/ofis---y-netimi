@@ -1,0 +1,163 @@
+TAP version 13
+# (node:31511) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31511) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31511) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-2 (e) — S-KC37-1 = B: kilitli / devredilmiş dönemde POS'la tahsil edilmiş faturanın yeni yıldaki iadesi ayrı kalem
+    # Subtest: (i) devirsiz, kilit 31.12, POS K'den önce bankaya geçmiş
+    not ok 1 - (i) devirsiz, kilit 31.12, POS K'den önce bankaya geçmiş
+      ---
+      duration_ms: 980.518243
+      type: 'test'
+      location: '/dev/shm/kta2-ben/test/kta2-kc37-pos-iade-252.test.mjs:96:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        (i): 20.01 kalemleri (ayrı 'POS İadesi 08.01' 200 + F0 100; F1 yeniden açılmaz)
+        + actual - expected
+        
+          [
+            [
+        +     'F1',
+        +     '2026-12-22',
+        -     'iade',
+        -     '2027-01-08',
+              20000
+            ],
+            [
+              'F0',
+              '2027-01-25',
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'iade'
+          1: '2027-01-08'
+          2: 20000
+        1:
+          0: 'F0'
+          1: '2027-01-25'
+          2: 10000
+      actual:
+        0:
+          0: 'F1'
+          1: '2026-12-22'
+          2: 20000
+        1:
+          0: 'F0'
+          1: '2027-01-25'
+          2: 10000
+      operator: 'deepStrictEqual'
+      stack: |-
+        ayriKalem (file:///dev/shm/kta2-ben/test/kta2-kc37-pos-iade-252.test.mjs:86:10)
+        TestContext.<anonymous> (file:///dev/shm/kta2-ben/test/kta2-kc37-pos-iade-252.test.mjs:96:78)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:31511) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (ii) devirsiz, kilit 31.12, POS K'de bekleyen
+    not ok 2 - (ii) devirsiz, kilit 31.12, POS K'de bekleyen
+      ---
+      duration_ms: 795.059377
+      type: 'test'
+      location: '/dev/shm/kta2-ben/test/kta2-kc37-pos-iade-252.test.mjs:97:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        (ii): 20.01 kalemleri (ayrı 'POS İadesi 08.01' 200 + F0 100; F1 yeniden açılmaz)
+        + actual - expected
+        
+          [
+            [
+        +     'F1',
+        +     '2026-12-30',
+        -     'iade',
+        -     '2027-01-08',
+              20000
+            ],
+            [
+              'F0',
+              '2027-01-25',
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'iade'
+          1: '2027-01-08'
+          2: 20000
+        1:
+          0: 'F0'
+          1: '2027-01-25'
+          2: 10000
+      actual:
+        0:
+          0: 'F1'
+          1: '2026-12-30'
+          2: 20000
+        1:
+          0: 'F0'
+          1: '2027-01-25'
+          2: 10000
+      operator: 'deepStrictEqual'
+      stack: |-
+        ayriKalem (file:///dev/shm/kta2-ben/test/kta2-kc37-pos-iade-252.test.mjs:86:10)
+        TestContext.<anonymous> (file:///dev/shm/kta2-ben/test/kta2-kc37-pos-iade-252.test.mjs:97:67)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (iii) devirli (borc-alacak), POS K'den önce bankaya geçmiş — iade yeni yılda cari kartından
+    ok 3 - (iii) devirli (borc-alacak), POS K'den önce bankaya geçmiş — iade yeni yılda cari kartından
+      ---
+      duration_ms: 1227.706985
+      type: 'test'
+      ...
+    # Subtest: (iv) devirli (borc-alacak), POS K'de bekleyen (KTA-X izi), tahsilat faturaya bağsız
+    ok 4 - (iv) devirli (borc-alacak), POS K'de bekleyen (KTA-X izi), tahsilat faturaya bağsız
+      ---
+      duration_ms: 1131.324332
+      type: 'test'
+      ...
+    # Subtest: (iii) devirli (sadece-bakiye), POS K'den önce bankaya geçmiş — iade yeni yılda cari kartından
+    ok 5 - (iii) devirli (sadece-bakiye), POS K'den önce bankaya geçmiş — iade yeni yılda cari kartından
+      ---
+      duration_ms: 1232.136917
+      type: 'test'
+      ...
+    # Subtest: (iv) devirli (sadece-bakiye), POS K'de bekleyen (KTA-X izi), tahsilat faturaya bağsız
+    ok 6 - (iv) devirli (sadece-bakiye), POS K'de bekleyen (KTA-X izi), tahsilat faturaya bağsız
+      ---
+      duration_ms: 1106.869267
+      type: 'test'
+      ...
+    # Subtest: kilitsiz (gerileme — S-SUR-1 = B AYNEN): iade tahsilattan düşer, F1 kendi vadesiyle (30.12) 200 açılır
+    ok 7 - kilitsiz (gerileme — S-SUR-1 = B AYNEN): iade tahsilattan düşer, F1 kendi vadesiyle (30.12) 200 açılır
+      ---
+      duration_ms: 326.814857
+      type: 'test'
+      ...
+    1..7
+not ok 1 - KTA-2 (e) — S-KC37-1 = B: kilitli / devredilmiş dönemde POS'la tahsil edilmiş faturanın yeni yıldaki iadesi ayrı kalem
+  ---
+  duration_ms: 6802.973284
+  type: 'suite'
+  location: '/dev/shm/kta2-ben/test/kta2-kc37-pos-iade-252.test.mjs:95:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 7
+# suites 1
+# pass 5
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7117.964554

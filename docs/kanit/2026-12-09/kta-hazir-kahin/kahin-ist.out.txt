@@ -1,0 +1,25 @@
+== eski Europe/Istanbul kahin-cari 01:11:16 yük 2.79 1.86 1.76 · bellek kullanılabilir 14 GB
+== eski Europe/Istanbul kahin-cari çıkış 0 01:24:25
+ÖZET [2.5.0]: 129 senaryo, 30417 denetim, 0 fark (BULGU 0), 7 bilinen sınır (BILINEN.json; başarısız sayılmaz), 611 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: Cari kâhini 36 2, Gider Ödemesi (GÖ) 245, K1–K5 birleşik tur 11, Ç5-C 353; 611 denetim + 0 okuma hatası; geçti de
+BİLİNEN SINIRLAR (7): b3y-taahhut-alacak-bakiye k1:k4:akis; b3y-taahhut-alacak-bakiye k1:k4:kisiler; b3y-taahhut-alacak-bakiye k1:k4:vade; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:borc; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:grup; b3y-taahhut-alacak-bakiye k1:rapor:2026/1013:borc; b3y-ta
+29806/29806 denetim geçti (7 bilinen sınır dahil) (611 yapım aşaması ayrı sayıldı — 611 denetim + 0 okuma hatası; geçti sayılmadı)
+ÇIKIŞ 0
+== eski Europe/Istanbul kahin-defter 01:24:25 yük 4.11 5.72 5.04 · bellek kullanılabilir 12 GB
+== eski Europe/Istanbul kahin-defter çıkış 0 01:24:28
+  mutasyon 33 (D10 (B11 B): açılıştan önceye alınan düzeltme kabul): tam senaryoda YAKALANDI · bu koşuda yakalandı
+
+ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /dev/shm/kta-hazir-tmp/kahin-defter-J2Y2ir
+ÇIKIŞ 0
+== yeni Europe/Istanbul kahin-cari 01:24:28 yük 4.02 5.67 5.03 · bellek kullanılabilir 11 GB
+== yeni Europe/Istanbul kahin-cari çıkış 0 01:35:38
+ÖZET [2.5.0]: 129 senaryo, 30417 denetim, 0 fark (BULGU 0), 7 bilinen sınır (BILINEN.json; başarısız sayılmaz), 611 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: Cari kâhini 36 2, Gider Ödemesi (GÖ) 245, K1–K5 birleşik tur 11, Ç5-C 353; 611 denetim + 0 okuma hatası; geçti de
+BİLİNEN SINIRLAR (7): b3y-taahhut-alacak-bakiye k1:k4:akis; b3y-taahhut-alacak-bakiye k1:k4:kisiler; b3y-taahhut-alacak-bakiye k1:k4:vade; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:borc; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:grup; b3y-taahhut-alacak-bakiye k1:rapor:2026/1013:borc; b3y-ta
+29806/29806 denetim geçti (7 bilinen sınır dahil) (611 yapım aşaması ayrı sayıldı — 611 denetim + 0 okuma hatası; geçti sayılmadı)
+ÇIKIŞ 0
+== yeni Europe/Istanbul kahin-defter 01:35:38 yük 1.09 1.77 3.22 · bellek kullanılabilir 10 GB
+== yeni Europe/Istanbul kahin-defter çıkış 0 01:35:41
+  mutasyon 33 (D10 (B11 B): açılıştan önceye alınan düzeltme kabul): tam senaryoda YAKALANDI · bu koşuda yakalandı
+
+ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /dev/shm/kta-hazir-tmp/kahin-defter-JYKn33
+ÇIKIŞ 0
+dış çıkış 0

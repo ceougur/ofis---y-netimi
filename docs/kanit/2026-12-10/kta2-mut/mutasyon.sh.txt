@@ -1,0 +1,27 @@
+#!/bin/bash
+# KTA-2 mutasyon koşusu: her mutant ayrı kopyada (git archive HEAD → /root/destek-ortam/kta2-mut; (c) öneri kopyasından), hedef test iki TZ. Çıktı /root/destek-ortam/kta2/mut/.
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a4c1cd449130e90aa
+O=/root/destek-ortam/kta2/mut
+mkdir -p $O
+export HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/kta2-tmp
+kopya() {
+  rm -rf /root/destek-ortam/kta2-mut && mkdir -p /root/destek-ortam/kta2-mut || return 1
+  if [ "$1" = oneri ]; then cp -a /root/destek-ortam/kta2-g1oneri/. /root/destek-ortam/kta2-mut/ || return 1
+  else (cd $W && git archive HEAD) | tar -x --exclude=docs/kanit -C /root/destek-ortam/kta2-mut || return 1
+    ln -sfn /home/user/ofis---y-netimi/node_modules /root/destek-ortam/kta2-mut/node_modules; fi
+}
+for spec in "a-isaret test/kta2-d81-iade-bag-252.test.mjs" "a-guncel-kilit test/kta2-d81-iade-bag-252.test.mjs" "a-satis-alis test/kta2-d81-iade-bag-252.test.mjs" \
+  "b-yalniz-mahsupsuz test/kta2-kdv-mahsup-sonrasi-252.test.mjs" "b-onceki-durdurur test/kta2-kdv-mahsup-sonrasi-252.test.mjs" \
+  "c-ikisi-iceride test/kta2-g1-252.test.mjs" "d-yalniz-toplam test/kta2-yenile-denetim-252.test.mjs" "e-skd3 test/kta2-kc37-pos-iade-252.test.mjs" \
+  "f-teknik-ad test/kta2-devir-denetimi-ileti-252.test.mjs" "g-arsiv-yok test/kta2-devirli-cari-silme-252.test.mjs"; do
+  set -- $spec; ad=$1; t=$2
+  if [ "$ad" = c-ikisi-iceride ]; then kopya oneri || exit 1; else kopya || exit 1; fi
+  python3 -I /root/destek-ortam/kta2/bin/mutasyon.py /root/destek-ortam/kta2-mut $ad > $O/$ad.uygula 2>&1 || { echo "== $ad UYGULANAMADI" >> $O/ozet.txt; continue; }
+  for Z in UTC Europe/Istanbul; do
+    z=$(echo $Z | tr / -)
+    (cd /root/destek-ortam/kta2-mut && TZ=$Z timeout -k 5 1500 bash /root/destek-ortam/yuk-kilit.sh node --test $t > $O/$ad-$z.out 2>&1); rc=$?
+    echo "== $ad $z çıkış $rc $(grep -E '^# (tests|pass|fail)' $O/$ad-$z.out | tr '\n' ' ') $(date -u +%H:%M:%S) yük $(cut -d' ' -f1 /proc/loadavg)" >> $O/ozet.txt
+  done
+done
+rm -rf /root/destek-ortam/kta2-mut
+echo "== bitti $(date -u +%H:%M:%S)" >> $O/ozet.txt
