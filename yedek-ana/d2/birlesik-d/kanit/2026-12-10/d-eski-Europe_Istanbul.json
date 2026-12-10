@@ -1,0 +1,148 @@
+{
+  "ad": "d-eski-Europe_Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/birlesik-d-eiv-pos-bag-252.test.mjs test/birlesik-d-kdv-olgu-252.test.mjs test/birlesik-d-ktaiade-252.test.mjs test/birlesik-d-ktb-supheli-252.test.mjs test/birlesik-d-pos-iptal-252.test.mjs test/devir-ktaiade-c-iade-kalemi.test.mjs test/devir-ktb-tur11-kabul.test.mjs",
+  "commit": "c319431b4adac9a19c5043c855c9ef322fa7a515",
+  "dal": "HEAD",
+  "kirli": 2,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T21:54:51.261Z",
+  "sure_sn": 49.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 44,
+    "gecen": 21,
+    "basarisiz": 23,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 23 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "(e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · tam (800) · borc-alacak › devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle",
+      "konum": "test/birlesik-d-eiv-pos-bag-252.test.mjs:157:3",
+      "hata": "devir durdu: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.\",\"neYapmali\":[\"Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.\",\"Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"De · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    },
+    {
+      "ad": "(e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · tam (800) · borc-alacak › yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil",
+      "konum": "test/birlesik-d-eiv-pos-bag-252.test.mjs:170:3",
+      "hata": "önceki adımlar"
+    },
+    {
+      "ad": "(e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · kısmi (500) · sadece-bakiye › devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle",
+      "konum": "test/birlesik-d-eiv-pos-bag-252.test.mjs:157:3",
+      "hata": "devir durdu: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.\",\"neYapmali\":[\"Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.\",\"Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"De · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    },
+    {
+      "ad": "(e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · kısmi (500) · sadece-bakiye › yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil",
+      "konum": "test/birlesik-d-eiv-pos-bag-252.test.mjs:170:3",
+      "hata": "önceki adımlar"
+    },
+    {
+      "ad": "(e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · kısmi (500) · borc-alacak › devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle",
+      "konum": "test/birlesik-d-eiv-pos-bag-252.test.mjs:157:3",
+      "hata": "devir durdu: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.\",\"neYapmali\":[\"Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.\",\"Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"De · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    },
+    {
+      "ad": "(e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · kısmi (500) · borc-alacak › yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil",
+      "konum": "test/birlesik-d-eiv-pos-bag-252.test.mjs:170:3",
+      "hata": "önceki adımlar"
+    },
+    {
+      "ad": "(e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · tam (800) · sadece-bakiye › devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle",
+      "konum": "test/birlesik-d-eiv-pos-bag-252.test.mjs:157:3",
+      "hata": "devir durdu: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.\",\"neYapmali\":[\"Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.\",\"Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"De · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    },
+    {
+      "ad": "(e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · tam (800) · sadece-bakiye › yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil",
+      "konum": "test/birlesik-d-eiv-pos-bag-252.test.mjs:170:3",
+      "hata": "önceki adımlar"
+    },
+    {
+      "ad": "(e)-iv — Devri Yenile (düzeltmesiz Bitir) → yeniden başlatma: iz bağının arşiv başvurusu yeni çalışmayla TEK; sayılar aynı → Devri Geri Al → eski yıl AYNEN › banka POS'u · kısmi (500) · borc-alacak",
+      "konum": "test/birlesik-d-eiv-pos-bag-252.test.mjs:178:3",
+      "hata": "devir durdu: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.\",\"neYapmali\":[\"Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.\",\"Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"De · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    },
+    {
+      "ad": "Birleşik D (1) — mahsuptan sonra değişmiş KDV ayı devri durdurur (S-DKD2-2 = A; olgu plan-reader'da) › bayat (Aralık mahsubundan sonra 28.12 satış 100 + 20): iki seçenekte DURDURUR, ileti dört alanlı; Geri Al + yeniden mahsup → durdurma kalkar, devir TAMAM",
+      "konum": "test/birlesik-d-kdv-olgu-252.test.mjs:67:3",
+      "hata": "borc-alacak: durdurur [] (beklenen true, gelen false)"
+    },
+    {
+      "ad": "Birleşik D (1) — mahsuptan sonra değişmiş KDV ayı devri durdurur (S-DKD2-2 = A; olgu plan-reader'da) › alisiade (mahsuptan sonra Aralık alışının iadesi; KDV'si 391'e): DURDURUR — Hesaplanan 100 → 160",
+      "konum": "test/birlesik-d-kdv-olgu-252.test.mjs:96:3",
+      "hata": "durdurur []"
+    },
+    {
+      "ad": "Birleşik D (1) — mahsuptan sonra değişmiş KDV ayı devri durdurur (S-DKD2-2 = A; olgu plan-reader'da) › onceki (2025-12 mahsuptan sonra değişti): durdurmaz, UYARIR; devir TAMAM",
+      "konum": "test/birlesik-d-kdv-olgu-252.test.mjs:104:3",
+      "hata": "uyarır [\"erken-devir\",\"yeniden-baslatma\"]"
+    },
+    {
+      "ad": "KTA-IADE (a)(c) — devirli Açık Faturalar'da K'de açık iade belgeleri (alıştan + satıştan), devirli = devirsiz › borc-alacak: M'nin satıştan iadesi ayrı devir kalemi (alacak yönlü 120, ödeme rolü, vade 16.12); Açık Faturalar, kart, Genel Bakış, Mutabakat devirli = devirsiz",
+      "konum": "test/birlesik-d-ktaiade-252.test.mjs:115:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-IADE (a)(c) — devirli Açık Faturalar'da K'de açık iade belgeleri (alıştan + satıştan), devirli = devirsiz › sadece-bakiye: M'nin satıştan iadesi ayrı devir kalemi (alacak yönlü 120, ödeme rolü, vade 16.12); Açık Faturalar, kart, Genel Bakış, Mutabakat devirli = devirsiz",
+      "konum": "test/birlesik-d-ktaiade-252.test.mjs:115:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-IADE (c) — iade K'de borç sırasında TÜKENMİŞSE (M'nin K'de açık 600'lük satışı) ayrı kalem YAZILMAZ: devirli = devirsiz (DERS 59 ikinci veri) › borc-alacak: M'de iade kalemi yok; özet, iade satırları, kart, Genel Bakış, Mutabakat devirli = devirsiz (satışın Fatura Tutarı devredilen tutar — önceden bilinen sınır, Kalan aynı)",
+      "konum": "test/birlesik-d-ktaiade-252.test.mjs:138:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır: devirli Alacak Yaşlandırma = devirsiz (faturasız + faturalı şüpheli) › borc-alacak: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz",
+      "konum": "test/birlesik-d-ktb-supheli-252.test.mjs:89:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır: devirli Alacak Yaşlandırma = devirsiz (faturasız + faturalı şüpheli) › sadece-bakiye: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz",
+      "konum": "test/birlesik-d-ktb-supheli-252.test.mjs:89:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTB (a) — şüpheli pay iki kalemde: şüpheli satırı en eski kalemin günüyle (BİLİNEN SINIR: dilimler arasında 500 kayar; toplamlar devirli = devirsiz) › borc-alacak: şüpheli satırının vadesi 20.08 (en eski kalem); 90+ 1.500, 31–60 500; Toplam / Toplam Gecikmiş / Şüpheli / kart devirli = devirsiz",
+      "konum": "test/birlesik-d-ktb-supheli-252.test.mjs:120:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTB (a) — şüpheli pay iki kalemde: şüpheli satırı en eski kalemin günüyle (BİLİNEN SINIR: dilimler arasında 500 kayar; toplamlar devirli = devirsiz) › sadece-bakiye: şüpheli satırının vadesi 20.08 (en eski kalem); 90+ 1.500, 31–60 500; Toplam / Toplam Gecikmiş / Şüpheli / kart devirli = devirsiz",
+      "konum": "test/birlesik-d-ktb-supheli-252.test.mjs:120:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz) › devir planı açık alıştan ve satıştan iade kalemini belge numarası + türüyle yazar (tutar 120, rol ödeme, vade asıl gün)",
+      "konum": "test/devir-ktaiade-c-iade-kalemi.test.mjs:81:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz) › açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirlide 'sale' satırı VERMEZ",
+      "konum": "test/devir-ktaiade-c-iade-kalemi.test.mjs:92:3",
+      "hata": "satıştan iade (M) devirli = devirsiz: Açık Borç 120 · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "KTB (d)(a) — v2.5.1'in GERÇEK verisinde devirli Alacak Yaşlandırma = devirsiz (iki seçenek) › borc-alacak: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz",
+      "konum": "test/devir-ktb-tur11-kabul.test.mjs:87:5",
+      "hata": "ön koşul: fikstürde şüpheli devir satırı olan tek cari; vadesi borcun asıl günü (kaydın günü değil) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTB (d)(a) — v2.5.1'in GERÇEK verisinde devirli Alacak Yaşlandırma = devirsiz (iki seçenek) › sadece-bakiye: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz",
+      "konum": "test/devir-ktb-tur11-kabul.test.mjs:87:5",
+      "hata": "ön koşul: fikstürde şüpheli devir satırı olan tek cari; vadesi borcun asıl günü (kaydın günü değil) · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/birlesik-d/kanit/2026-12-10/d-eski-Europe_Istanbul.log",
+  "klasor": "/root/destek-ortam/ana-yk/s7c-ci",
+  "ham_cikti_sha256": "8ce06aad4533199ffc2411186672eb81c0ccbc652ce88f66c9f04fde59844b5f",
+  "ham_cikti_bayt": 63323
+}

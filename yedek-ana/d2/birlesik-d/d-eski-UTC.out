@@ -1,0 +1,1098 @@
+TAP version 13
+# Subtest: (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · tam (800) · borc-alacak
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+    ok 1 - devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+      ---
+      duration_ms: 776.447938
+      type: 'test'
+      ...
+    # Subtest: devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+    not ok 2 - devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+      ---
+      duration_ms: 1202.219853
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:157:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devir durdu: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"De
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        devirli (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:96:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:158:15)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+    not ok 3 - yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+      ---
+      duration_ms: 0.212877
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:170:3'
+      failureType: 'testCodeFailure'
+      error: 'önceki adımlar'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:171:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 1 - (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · tam (800) · borc-alacak
+  ---
+  duration_ms: 1980.02886
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:148:27'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · kısmi (500) · sadece-bakiye
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+    ok 1 - devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+      ---
+      duration_ms: 690.733434
+      type: 'test'
+      ...
+    # Subtest: devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+    not ok 2 - devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+      ---
+      duration_ms: 1233.313354
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:157:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devir durdu: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"De
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        devirli (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:96:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:158:15)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+    not ok 3 - yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+      ---
+      duration_ms: 0.199077
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:170:3'
+      failureType: 'testCodeFailure'
+      error: 'önceki adımlar'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:171:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 2 - (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · kısmi (500) · sadece-bakiye
+  ---
+  duration_ms: 1924.771169
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:148:27'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · kısmi (500) · borc-alacak
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+    ok 1 - devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+      ---
+      duration_ms: 651.223814
+      type: 'test'
+      ...
+    # Subtest: devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+    not ok 2 - devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+      ---
+      duration_ms: 1074.490797
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:157:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devir durdu: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"De
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        devirli (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:96:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:158:15)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+    not ok 3 - yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+      ---
+      duration_ms: 0.221708
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:170:3'
+      failureType: 'testCodeFailure'
+      error: 'önceki adımlar'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:171:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 3 - (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · kısmi (500) · borc-alacak
+  ---
+  duration_ms: 1726.606334
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:148:27'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · tam (800) · sadece-bakiye
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+    ok 1 - devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+      ---
+      duration_ms: 692.813975
+      type: 'test'
+      ...
+    # Subtest: devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+    not ok 2 - devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+      ---
+      duration_ms: 1043.76136
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:157:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devir durdu: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"De
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        devirli (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:96:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:158:15)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+    not ok 3 - yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+      ---
+      duration_ms: 0.197291
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:170:3'
+      failureType: 'testCodeFailure'
+      error: 'önceki adımlar'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:171:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 4 - (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · tam (800) · sadece-bakiye
+  ---
+  duration_ms: 1737.376402
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:148:27'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: (e)-iv — Devri Yenile (düzeltmesiz Bitir) → yeniden başlatma: iz bağının arşiv başvurusu yeni çalışmayla TEK; sayılar aynı → Devri Geri Al → eski yıl AYNEN
+    # Subtest: banka POS'u · kısmi (500) · borc-alacak
+    not ok 1 - banka POS'u · kısmi (500) · borc-alacak
+      ---
+      duration_ms: 1094.747582
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:178:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devir durdu: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"De
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:185:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 5 - (e)-iv — Devri Yenile (düzeltmesiz Bitir) → yeniden başlatma: iz bağının arşiv başvurusu yeni çalışmayla TEK; sayılar aynı → Devri Geri Al → eski yıl AYNEN
+  ---
+  duration_ms: 1095.125162
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-eiv-pos-bag-252.test.mjs:177:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: Birleşik D (1) — mahsuptan sonra değişmiş KDV ayı devri durdurur (S-DKD2-2 = A; olgu plan-reader'da)
+    # Subtest: bayat (Aralık mahsubundan sonra 28.12 satış 100 + 20): iki seçenekte DURDURUR, ileti dört alanlı; Geri Al + yeniden mahsup → durdurma kalkar, devir TAMAM
+    not ok 1 - bayat (Aralık mahsubundan sonra 28.12 satış 100 + 20): iki seçenekte DURDURUR, ileti dört alanlı; Geri Al + yeniden mahsup → durdurma kalkar, devir TAMAM
+      ---
+      duration_ms: 816.728483
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-kdv-olgu-252.test.mjs:67:3'
+      failureType: 'testCodeFailure'
+      error: 'borc-alacak: durdurur []'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-kdv-olgu-252.test.mjs:71:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: alisiade (mahsuptan sonra Aralık alışının iadesi; KDV'si 391'e): DURDURUR — Hesaplanan 100 → 160
+    not ok 2 - alisiade (mahsuptan sonra Aralık alışının iadesi; KDV'si 391'e): DURDURUR — Hesaplanan 100 → 160
+      ---
+      duration_ms: 618.428074
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-kdv-olgu-252.test.mjs:96:3'
+      failureType: 'testCodeFailure'
+      error: 'durdurur []'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-kdv-olgu-252.test.mjs:100:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: onceki (2025-12 mahsuptan sonra değişti): durdurmaz, UYARIR; devir TAMAM
+    not ok 3 - onceki (2025-12 mahsuptan sonra değişti): durdurmaz, UYARIR; devir TAMAM
+      ---
+      duration_ms: 669.592197
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-kdv-olgu-252.test.mjs:104:3'
+      failureType: 'testCodeFailure'
+      error: 'uyarır ["erken-devir","yeniden-baslatma"]'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-kdv-olgu-252.test.mjs:109:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: temiz (geç kayıt yok): ne durdurma ne uyarı; devir TAMAM
+    ok 4 - temiz (geç kayıt yok): ne durdurma ne uyarı; devir TAMAM
+      ---
+      duration_ms: 2309.248247
+      type: 'test'
+      ...
+    1..4
+not ok 6 - Birleşik D (1) — mahsuptan sonra değişmiş KDV ayı devri durdurur (S-DKD2-2 = A; olgu plan-reader'da)
+  ---
+  duration_ms: 4415.20335
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-kdv-olgu-252.test.mjs:66:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# BIRLESIK-D-KTAIADE devirsiz {"tz":"UTC","esi":{"satir":["16.12.2026 | FIS2026000000002 | Alacak (Alıştan İade) | İade Tedarikçisi Bir | 120,00 TL | 120,00 TL | 1–30 Gün","16.12.2026 | FIS2026000000003 | Alacak (Alıştan İade) | İade Tedarikçisi İki | 120,00 TL | 70,00 TL | 1–30 Gün","16.12.2026 | IAD2026000000001 | Borç (Satıştan İade) | İade Müşterisi | 120,00 TL | 120,00 TL | 1–30 Gün"],"ozet":[["Açık Alacak","190,00 TL"],["Açık Borç","120,00 TL"]],"kart":{"S1":[12000,12000],"S2":[7000,7000],"M":[-12000,0]},"genelBakis":[0,0,0,0],"yaslandirmaToplam":{"İade Tedarikçisi Bir":"120,00 TL","İade Tedarikçisi İki":"70,00 TL"},"yaslandirmaDilim":[["İade Tedarikçisi Bir","120,00 TL","0,00 TL"],["İade Tedarikçisi İki","70,00 TL","0,00 TL"]],"mutabakat":[]}}
+# Subtest: KTA-IADE (a)(c) — devirli Açık Faturalar'da K'de açık iade belgeleri (alıştan + satıştan), devirli = devirsiz
+    # Subtest: devirsiz eş: üç iade satırı, Açık Alacak 190 / Açık Borç 120; M bakiyesi −120, gecikmiş 0; Mutabakat yeşil
+    ok 1 - devirsiz eş: üç iade satırı, Açık Alacak 190 / Açık Borç 120; M bakiyesi −120, gecikmiş 0; Mutabakat yeşil
+      ---
+      duration_ms: 885.283348
+      type: 'test'
+      ...
+# BIRLESIK-D-KTAIADE devirli {"tz":"UTC","option":"borc-alacak","kalem":[{"kind":"credit","amount":360,"note":"Devir — Alacak Toplamı","due":"","rol":""},{"kind":"debt","amount":240,"note":"Devir — Borç Toplamı","due":"","rol":""}],"yeni":{"satir":[],"ozet":[["Açık Alacak","0,00 TL"],["Açık Borç","0,00 TL"]],"kart":{"S1":[12000,12000],"S2":[7000,7000],"M":[-12000,0]},"genelBakis":[0,0,0,0],"yaslandirmaToplam":{"İade Tedarikçisi Bir":"120,00 TL","İade Tedarikçisi İki":"70,00 TL"},"yaslandirmaDilim":[["İade Tedarikçisi Bir","0,00 TL","120,00 TL"],["İade Tedarikçisi İki","0,00 TL","70,00 TL"]],"mutabakat":[]}}
+    # Subtest: borc-alacak: M'nin satıştan iadesi ayrı devir kalemi (alacak yönlü 120, ödeme rolü, vade 16.12); Açık Faturalar, kart, Genel Bakış, Mutabakat devirli = devirsiz
+    not ok 2 - borc-alacak: M'nin satıştan iadesi ayrı devir kalemi (alacak yönlü 120, ödeme rolü, vade 16.12); Açık Faturalar, kart, Genel Bakış, Mutabakat devirli = devirsiz
+      ---
+      duration_ms: 1334.795526
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-ktaiade-252.test.mjs:115:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + []
+        - [
+        -   {
+        -     amount: 120,
+        -     due: '2026-12-16',
+        -     kind: 'credit',
+        -     note: 'Devir: IAD2026000000001 Satıştan İade (16.12.2026)',
+        -     rol: 'odeme'
+        -   }
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          kind: 'credit'
+          amount: 120
+          note: 'Devir: IAD2026000000001 Satıştan İade (16.12.2026)'
+          due: '2026-12-16'
+          rol: 'odeme'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-ktaiade-252.test.mjs:120:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# BIRLESIK-D-KTAIADE devirli {"tz":"UTC","option":"sadece-bakiye","kalem":[{"kind":"credit","amount":120,"note":"Devir Bakiyesi","due":"","rol":""}],"yeni":{"satir":[],"ozet":[["Açık Alacak","0,00 TL"],["Açık Borç","0,00 TL"]],"kart":{"S1":[12000,12000],"S2":[7000,7000],"M":[-12000,0]},"genelBakis":[0,0,0,0],"yaslandirmaToplam":{"İade Tedarikçisi Bir":"120,00 TL","İade Tedarikçisi İki":"70,00 TL"},"yaslandirmaDilim":[["İade Tedarikçisi Bir","0,00 TL","120,00 TL"],["İade Tedarikçisi İki","0,00 TL","70,00 TL"]],"mutabakat":[]}}
+    # Subtest: sadece-bakiye: M'nin satıştan iadesi ayrı devir kalemi (alacak yönlü 120, ödeme rolü, vade 16.12); Açık Faturalar, kart, Genel Bakış, Mutabakat devirli = devirsiz
+    not ok 3 - sadece-bakiye: M'nin satıştan iadesi ayrı devir kalemi (alacak yönlü 120, ödeme rolü, vade 16.12); Açık Faturalar, kart, Genel Bakış, Mutabakat devirli = devirsiz
+      ---
+      duration_ms: 1237.28646
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-ktaiade-252.test.mjs:115:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + []
+        - [
+        -   {
+        -     amount: 120,
+        -     due: '2026-12-16',
+        -     kind: 'credit',
+        -     note: 'Devir: IAD2026000000001 Satıştan İade (16.12.2026)',
+        -     rol: 'odeme'
+        -   }
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          kind: 'credit'
+          amount: 120
+          note: 'Devir: IAD2026000000001 Satıştan İade (16.12.2026)'
+          due: '2026-12-16'
+          rol: 'odeme'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-ktaiade-252.test.mjs:120:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 7 - KTA-IADE (a)(c) — devirli Açık Faturalar'da K'de açık iade belgeleri (alıştan + satıştan), devirli = devirsiz
+  ---
+  duration_ms: 3458.346366
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-ktaiade-252.test.mjs:104:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: KTA-IADE (c) — iade K'de borç sırasında TÜKENMİŞSE (M'nin K'de açık 600'lük satışı) ayrı kalem YAZILMAZ: devirli = devirsiz (DERS 59 ikinci veri)
+    # Subtest: devirsiz eş: iade satırı yok; M satış Kalan 280 (600 − 120 − 200); Açık Alacak 470 / Açık Borç 0
+    ok 1 - devirsiz eş: iade satırı yok; M satış Kalan 280 (600 − 120 − 200); Açık Alacak 470 / Açık Borç 0
+      ---
+      duration_ms: 717.782586
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: M'de iade kalemi yok; özet, iade satırları, kart, Genel Bakış, Mutabakat devirli = devirsiz (satışın Fatura Tutarı devredilen tutar — önceden bilinen sınır, Kalan aynı)
+    not ok 2 - borc-alacak: M'de iade kalemi yok; özet, iade satırları, kart, Genel Bakış, Mutabakat devirli = devirsiz (satışın Fatura Tutarı devredilen tutar — önceden bilinen sınır, Kalan aynı)
+      ---
+      duration_ms: 1313.30063
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-ktaiade-252.test.mjs:138:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + []
+        - [
+        -   '16.12.2026 | FIS2026000000002 | Alacak (Alıştan İade) | İade Tedarikçisi Bir | 120,00 TL | 120,00 TL | 1–30 Gün',
+        -   '16.12.2026 | FIS2026000000003 | Alacak (Alıştan İade) | İade Tedarikçisi İki | 120,00 TL | 70,00 TL | 1–30 Gün'
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '16.12.2026 | FIS2026000000002 | Alacak (Alıştan İade) | İade Tedarikçisi Bir | 120,00 TL | 120,00 TL | 1–30 Gün'
+        1: '16.12.2026 | FIS2026000000003 | Alacak (Alıştan İade) | İade Tedarikçisi İki | 120,00 TL | 70,00 TL | 1–30 Gün'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-ktaiade-252.test.mjs:143:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 8 - KTA-IADE (c) — iade K'de borç sırasında TÜKENMİŞSE (M'nin K'de açık 600'lük satışı) ayrı kalem YAZILMAZ: devirli = devirsiz (DERS 59 ikinci veri)
+  ---
+  duration_ms: 2032.00697
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-ktaiade-252.test.mjs:130:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# BIRLESIK-D-KTB devirsiz {"tz":"UTC","esi":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli Faturalı":["Şüpheli Faturalı","46","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","0,00 TL","","600,00 TL","1.000,00 TL","1.000,00 TL"],"Şüpheli Faturasız":["Şüpheli Faturasız","77","0,00 TL","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","1.000,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.000,00 TL"],["61–90 gün","1.000,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","1.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.200,00 TL"]],"kart":{"S1":[100000,40000],"S2":[100000,40000]}}}
+# Subtest: KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır: devirli Alacak Yaşlandırma = devirsiz (faturasız + faturalı şüpheli)
+    # Subtest: devirsiz eş: Şüpheli Faturasız 61–90 Gün 1.000 (hareket 20.10); Şüpheli Faturalı 31–60 Gün 1.000 (vade 20.11); şüpheli sütunu 600 / 600
+    ok 1 - devirsiz eş: Şüpheli Faturasız 61–90 Gün 1.000 (hareket 20.10); Şüpheli Faturalı 31–60 Gün 1.000 (vade 20.11); şüpheli sütunu 600 / 600
+      ---
+      duration_ms: 797.103829
+      type: 'test'
+      ...
+# BIRLESIK-D-KTB devirli {"tz":"UTC","option":"borc-alacak","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli Faturalı":["Şüpheli Faturalı","46","0,00 TL","600,00 TL","400,00 TL","0,00 TL","0,00 TL","600,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"],"Şüpheli Faturasız":["Şüpheli Faturasız","77","0,00 TL","600,00 TL","0,00 TL","400,00 TL","0,00 TL","1.000,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","1.200,00 TL"],["31–60 gün","400,00 TL"],["61–90 gün","400,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","1.600,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.200,00 TL"]],"kart":{"S1":[100000,40000],"S2":[100000,40000]},"supheli":[["S1","2027-01-01","",600],["S2","2027-01-01","",600]]}}
+    # Subtest: borc-alacak: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+    not ok 2 - borc-alacak: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+      ---
+      duration_ms: 1478.797217
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-ktb-supheli-252.test.mjs:89:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+              'S1',
+              '2027-01-01',
+        +     '',
+        -     '2026-10-20',
+              600
+            ],
+            [
+              'S2',
+              '2027-01-01',
+        +     '',
+        -     '2026-11-20',
+              600
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'S1'
+          1: '2027-01-01'
+          2: '2026-10-20'
+          3: 600
+        1:
+          0: 'S2'
+          1: '2027-01-01'
+          2: '2026-11-20'
+          3: 600
+      actual:
+        0:
+          0: 'S1'
+          1: '2027-01-01'
+          2: ''
+          3: 600
+        1:
+          0: 'S2'
+          1: '2027-01-01'
+          2: ''
+          3: 600
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-ktb-supheli-252.test.mjs:93:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# BIRLESIK-D-KTB devirli {"tz":"UTC","option":"sadece-bakiye","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli Faturalı":["Şüpheli Faturalı","46","0,00 TL","600,00 TL","400,00 TL","0,00 TL","0,00 TL","600,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"],"Şüpheli Faturasız":["Şüpheli Faturasız","77","0,00 TL","600,00 TL","0,00 TL","400,00 TL","0,00 TL","1.000,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","1.200,00 TL"],["31–60 gün","400,00 TL"],["61–90 gün","400,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","1.600,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.200,00 TL"]],"kart":{"S1":[100000,40000],"S2":[100000,40000]},"supheli":[["S1","2027-01-01","",600],["S2","2027-01-01","",600]]}}
+    # Subtest: sadece-bakiye: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+    not ok 3 - sadece-bakiye: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+      ---
+      duration_ms: 1492.646013
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-ktb-supheli-252.test.mjs:89:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+              'S1',
+              '2027-01-01',
+        +     '',
+        -     '2026-10-20',
+              600
+            ],
+            [
+              'S2',
+              '2027-01-01',
+        +     '',
+        -     '2026-11-20',
+              600
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'S1'
+          1: '2027-01-01'
+          2: '2026-10-20'
+          3: 600
+        1:
+          0: 'S2'
+          1: '2027-01-01'
+          2: '2026-11-20'
+          3: 600
+      actual:
+        0:
+          0: 'S1'
+          1: '2027-01-01'
+          2: ''
+          3: 600
+        1:
+          0: 'S2'
+          1: '2027-01-01'
+          2: ''
+          3: 600
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-ktb-supheli-252.test.mjs:93:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 9 - KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır: devirli Alacak Yaşlandırma = devirsiz (faturasız + faturalı şüpheli)
+  ---
+  duration_ms: 3769.876113
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-ktb-supheli-252.test.mjs:76:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# BIRLESIK-D-KTB-IKI devirsiz {"tz":"UTC","esi":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli İki Kalem":["Şüpheli İki Kalem","138","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","1.000,00 TL","2.000,00 TL","1.500,00 TL","2.000,00 TL","2.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.000,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","1.000,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","2.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.500,00 TL"]],"kart":{"S3":[200000,50000]}}}
+# Subtest: KTB (a) — şüpheli pay iki kalemde: şüpheli satırı en eski kalemin günüyle (BİLİNEN SINIR: dilimler arasında 500 kayar; toplamlar devirli = devirsiz)
+    # Subtest: devirsiz eş: Şüpheli İki Kalem 90+ 1.000, 31–60 1.000; şüpheli 1.500; kart 2.000 / gecikmiş 500
+    ok 1 - devirsiz eş: Şüpheli İki Kalem 90+ 1.000, 31–60 1.000; şüpheli 1.500; kart 2.000 / gecikmiş 500
+      ---
+      duration_ms: 738.839234
+      type: 'test'
+      ...
+# BIRLESIK-D-KTB-IKI devirli {"tz":"UTC","option":"borc-alacak","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli İki Kalem":["Şüpheli İki Kalem","46","0,00 TL","1.500,00 TL","500,00 TL","0,00 TL","0,00 TL","2.000,00 TL","1.500,00 TL","2.000,00 TL","2.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","1.500,00 TL"],["31–60 gün","500,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","2.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.500,00 TL"]],"kart":{"S3":[200000,50000]},"supheli":[["S3","2027-01-01","",1500]]}}
+    # Subtest: borc-alacak: şüpheli satırının vadesi 20.08 (en eski kalem); 90+ 1.500, 31–60 500; Toplam / Toplam Gecikmiş / Şüpheli / kart devirli = devirsiz
+    not ok 2 - borc-alacak: şüpheli satırının vadesi 20.08 (en eski kalem); 90+ 1.500, 31–60 500; Toplam / Toplam Gecikmiş / Şüpheli / kart devirli = devirsiz
+      ---
+      duration_ms: 1629.371023
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-ktb-supheli-252.test.mjs:120:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+              'S3',
+              '2027-01-01',
+        +     '',
+        -     '2026-08-20',
+              1500
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'S3'
+          1: '2027-01-01'
+          2: '2026-08-20'
+          3: 1500
+      actual:
+        0:
+          0: 'S3'
+          1: '2027-01-01'
+          2: ''
+          3: 1500
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-ktb-supheli-252.test.mjs:124:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# BIRLESIK-D-KTB-IKI devirli {"tz":"UTC","option":"sadece-bakiye","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli İki Kalem":["Şüpheli İki Kalem","46","0,00 TL","1.500,00 TL","500,00 TL","0,00 TL","0,00 TL","2.000,00 TL","1.500,00 TL","2.000,00 TL","2.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","1.500,00 TL"],["31–60 gün","500,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","2.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.500,00 TL"]],"kart":{"S3":[200000,50000]},"supheli":[["S3","2027-01-01","",1500]]}}
+    # Subtest: sadece-bakiye: şüpheli satırının vadesi 20.08 (en eski kalem); 90+ 1.500, 31–60 500; Toplam / Toplam Gecikmiş / Şüpheli / kart devirli = devirsiz
+    not ok 3 - sadece-bakiye: şüpheli satırının vadesi 20.08 (en eski kalem); 90+ 1.500, 31–60 500; Toplam / Toplam Gecikmiş / Şüpheli / kart devirli = devirsiz
+      ---
+      duration_ms: 1268.518257
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-ktb-supheli-252.test.mjs:120:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+              'S3',
+              '2027-01-01',
+        +     '',
+        -     '2026-08-20',
+              1500
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'S3'
+          1: '2027-01-01'
+          2: '2026-08-20'
+          3: 1500
+      actual:
+        0:
+          0: 'S3'
+          1: '2027-01-01'
+          2: ''
+          3: 1500
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-ktb-supheli-252.test.mjs:124:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 10 - KTB (a) — şüpheli pay iki kalemde: şüpheli satırı en eski kalemin günüyle (BİLİNEN SINIR: dilimler arasında 500 kayar; toplamlar devirli = devirsiz)
+  ---
+  duration_ms: 3637.254525
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/s7c-ci/test/birlesik-d-ktb-supheli-252.test.mjs:109:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: KTA-POS2 §19 (a) — devirli dosyada kısmen taşınmış POS satışının iptali reddedilir, sayılar değişmez (devirsiz eşle aynı; banka POS'u + ödeme kuruluşu)
+    # Subtest: ön koşul: K'de iki satış kısmi (ikişer taksit bankada, 400 / 500 bekliyor); devirli dosyaya yalnız bekleyen kısım taşındı
+    ok 1 - ön koşul: K'de iki satış kısmi (ikişer taksit bankada, 400 / 500 bekliyor); devirli dosyaya yalnız bekleyen kısım taşındı
+      ---
+      duration_ms: 88.172764
+      type: 'test'
+      ...
+# BIRLESIK-D-IPTAL devirsiz {"tz":"UTC","tries":{"Kuruluş POS":[409,"pos-settled",409,"period-locked"],"Ziraat POS":[409,"pos-settled",409,"period-locked"]}}
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12): iki yol da 409 (bankaya geçti / kilitli dönem); sayılar değişmez
+    ok 2 - devirsiz eş (Dönem Kilidi 31.12): iki yol da 409 (bankaya geçti / kilitli dönem); sayılar değişmez
+      ---
+      duration_ms: 51.789834
+      type: 'test'
+      ...
+# BIRLESIK-D-IPTAL devirli {"tz":"UTC","option":"borc-alacak","tries":{"Kuruluş POS":[409,"pos-provision-expired",409,"devir-row"],"Ziraat POS":[409,"pos-provision-expired",409,"devir-row"]},"once":{"satis":[["Kuruluş POS","active",50000],["Ziraat POS","active",40000]],"hesap":{"102":173000,"108":88600},"bakiye":630000,"mutabakat":[]}}
+    # Subtest: borc-alacak: iki yol da 409 (provizyon süresi geçti / devir açılış satırı); bekleyen 400 / 500, cari bakiyesi, Ocak 102 / 108 / 653, Mutabakat değişmez
+    ok 3 - borc-alacak: iki yol da 409 (provizyon süresi geçti / devir açılış satırı); bekleyen 400 / 500, cari bakiyesi, Ocak 102 / 108 / 653, Mutabakat değişmez
+      ---
+      duration_ms: 53.340536
+      type: 'test'
+      ...
+# BIRLESIK-D-IPTAL devirli {"tz":"UTC","option":"sadece-bakiye","tries":{"Kuruluş POS":[409,"pos-provision-expired",409,"devir-row"],"Ziraat POS":[409,"pos-provision-expired",409,"devir-row"]},"once":{"satis":[["Kuruluş POS","active",50000],["Ziraat POS","active",40000]],"hesap":{"102":173000,"108":88600},"bakiye":630000,"mutabakat":[]}}
+    # Subtest: sadece-bakiye: iki yol da 409 (provizyon süresi geçti / devir açılış satırı); bekleyen 400 / 500, cari bakiyesi, Ocak 102 / 108 / 653, Mutabakat değişmez
+    ok 4 - sadece-bakiye: iki yol da 409 (provizyon süresi geçti / devir açılış satırı); bekleyen 400 / 500, cari bakiyesi, Ocak 102 / 108 / 653, Mutabakat değişmez
+      ---
+      duration_ms: 55.335119
+      type: 'test'
+      ...
+    # Subtest: karşı örnek (ret kilidin / devrin sonucudur): kilitsiz dosyada cari hareketini silmek Ziraat satışını iptal eder (yeniden planlama — 200)
+    ok 5 - karşı örnek (ret kilidin / devrin sonucudur): kilitsiz dosyada cari hareketini silmek Ziraat satışını iptal eder (yeniden planlama — 200)
+      ---
+      duration_ms: 38.249361
+      type: 'test'
+      ...
+    1..5
+ok 11 - KTA-POS2 §19 (a) — devirli dosyada kısmen taşınmış POS satışının iptali reddedilir, sayılar değişmez (devirsiz eşle aynı; banka POS'u + ödeme kuruluşu)
+  ---
+  duration_ms: 5801.885866
+  type: 'suite'
+  ...
+# KTAIADE-C-KALEM {"tz":"UTC","kalem":[{"cari":"account-1bbae62b-63bc-4877-a64d-5bd440c78666","kind":"debt","amount":120,"note":"Devir: FIS2026000000002 Alıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"},{"cari":"account-1fa27b7d-a849-4606-921f-a10530008403","kind":"debt","amount":120,"note":"Devir: FIS2026000000003 Alıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"}]}
+# KTAIADE-C {"tz":"UTC","out":{"devirsiz":{"iade":[{"number":"IAD2026000000001","side":"purchase","isReturn":true,"accountId":"M","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000002","side":"sale","isReturn":true,"accountId":"S1","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000003","side":"sale","isReturn":true,"accountId":"S2","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":70,"days":-20}],"varsayilan":0},"devirli":{"iade":[{"number":"FIS2026000000002","side":"sale","isReturn":true,"accountId":"S1","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000003","side":"sale","isReturn":true,"accountId":"S2","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":70,"days":-20}],"varsayilan":0}}}
+# Subtest: KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)
+    # Subtest: devir planı açık alıştan ve satıştan iade kalemini belge numarası + türüyle yazar (tutar 120, rol ödeme, vade asıl gün)
+    not ok 1 - devir planı açık alıştan ve satıştan iade kalemini belge numarası + türüyle yazar (tutar 120, rol ödeme, vade asıl gün)
+      ---
+      duration_ms: 2.409367
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/devir-ktaiade-c-iade-kalemi.test.mjs:81:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          [
+            {
+              amount: 120,
+              cari: 'account-1bbae62b-63bc-4877-a64d-5bd440c78666',
+              due: '2026-12-16',
+        ...
+            },
+        -   {
+        -     amount: 120,
+        -     cari: 'account-e6651beb-a4ae-4046-9f1e-9d0f2ca218ca',
+        -     due: '2026-12-16',
+        -     kind: 'credit',
+        -     note: 'Devir: IAD2026000000001 Satıştan İade (16.12.2026)',
+        -     rol: 'odeme'
+        -   }
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          cari: 'account-1bbae62b-63bc-4877-a64d-5bd440c78666'
+          kind: 'debt'
+          amount: 120
+          note: 'Devir: FIS2026000000002 Alıştan İade (16.12.2026)'
+          due: '2026-12-16'
+          rol: 'odeme'
+        1:
+          cari: 'account-1fa27b7d-a849-4606-921f-a10530008403'
+          kind: 'debt'
+          amount: 120
+          note: 'Devir: FIS2026000000003 Alıştan İade (16.12.2026)'
+          due: '2026-12-16'
+          rol: 'odeme'
+        2:
+          cari: 'account-e6651beb-a4ae-4046-9f1e-9d0f2ca218ca'
+          kind: 'credit'
+          amount: 120
+          note: 'Devir: IAD2026000000001 Satıştan İade (16.12.2026)'
+          due: '2026-12-16'
+          rol: 'odeme'
+      actual:
+        0:
+          cari: 'account-1bbae62b-63bc-4877-a64d-5bd440c78666'
+          kind: 'debt'
+          amount: 120
+          note: 'Devir: FIS2026000000002 Alıştan İade (16.12.2026)'
+          due: '2026-12-16'
+          rol: 'odeme'
+        1:
+          cari: 'account-1fa27b7d-a849-4606-921f-a10530008403'
+          kind: 'debt'
+          amount: 120
+          note: 'Devir: FIS2026000000003 Alıştan İade (16.12.2026)'
+          due: '2026-12-16'
+          rol: 'odeme'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/devir-ktaiade-c-iade-kalemi.test.mjs:85:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirlide 'sale' satırı VERMEZ
+    not ok 2 - açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirlide 'sale' satırı VERMEZ
+      ---
+      duration_ms: 8.362543
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/devir-ktaiade-c-iade-kalemi.test.mjs:92:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        satıştan iade (M) devirli = devirsiz: Açık Borç 120
+        + actual - expected
+        
+        + []
+        - [
+        -   {
+        -     accountId: 'M',
+        -     days: -20,
+        -     dueDate: '2026-12-16',
+        -     isReturn: true,
+        -     issueDate: '2026-12-16',
+        -     number: '',
+        -     open: 120,
+        -     payable: 120,
+        -     side: 'purchase'
+        -   }
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          number: ''
+          side: 'purchase'
+          isReturn: true
+          accountId: 'M'
+          dueDate: '2026-12-16'
+          issueDate: '2026-12-16'
+          payable: 120
+          open: 120
+          days: -20
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/devir-ktaiade-c-iade-kalemi.test.mjs:113:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# KTAIADE-C-GENEL {"tz":"UTC","out":{"devirsiz":{"ozet":[0,0,0,0],"bakiye":[120,70,-120],"mutabakat":true,"kirmizi":[]},"devirli":{"ozet":[0,0,0,0],"bakiye":[120,70,-120],"mutabakat":true,"kirmizi":[]}}}
+    # Subtest: Genel Bakış (açık fatura özeti) devirli = devirsiz (iade okunmaz); carilerin bakiyesi ve Mutabakat iki dosyada aynı
+    ok 3 - Genel Bakış (açık fatura özeti) devirli = devirsiz (iade okunmaz); carilerin bakiyesi ve Mutabakat iki dosyada aynı
+      ---
+      duration_ms: 49.154989
+      type: 'test'
+      ...
+    1..3
+not ok 12 - KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)
+  ---
+  duration_ms: 2233.000033
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/s7c-ci/test/devir-ktaiade-c-iade-kalemi.test.mjs:59:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: KTB (d)(a) — v2.5.1'in GERÇEK verisinde devirli Alacak Yaşlandırma = devirsiz (iki seçenek)
+    # Subtest: ön koşul: devirsiz dosyada yaşlandırmada en az iki borçlu cari ve 90+ dışında dolu dilim var (veri boş değil)
+    ok 1 - ön koşul: devirsiz dosyada yaşlandırmada en az iki borçlu cari ve 90+ dışında dolu dilim var (veri boş değil)
+      ---
+      duration_ms: 19.021404
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz
+    not ok 2 - borc-alacak: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz
+      ---
+      duration_ms: 14.30892
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/devir-ktb-tur11-kabul.test.mjs:87:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön koşul: fikstürde şüpheli devir satırı olan tek cari; vadesi borcun asıl günü (kaydın günü değil)
+        + actual - expected
+        
+          [
+            [
+              'Şüpheli Müşteri',
+        +     ''
+        -     '2026-09-01'
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'Şüpheli Müşteri'
+          1: '2026-09-01'
+      actual:
+        0:
+          0: 'Şüpheli Müşteri'
+          1: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/devir-ktb-tur11-kabul.test.mjs:94:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: borc-alacak: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı
+    ok 3 - borc-alacak: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı
+      ---
+      duration_ms: 190.809445
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz
+    not ok 4 - sadece-bakiye: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz
+      ---
+      duration_ms: 10.75723
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/s7c-ci/test/devir-ktb-tur11-kabul.test.mjs:87:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön koşul: fikstürde şüpheli devir satırı olan tek cari; vadesi borcun asıl günü (kaydın günü değil)
+        + actual - expected
+        
+          [
+            [
+              'Şüpheli Müşteri',
+        +     ''
+        -     '2026-09-01'
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'Şüpheli Müşteri'
+          1: '2026-09-01'
+      actual:
+        0:
+          0: 'Şüpheli Müşteri'
+          1: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/s7c-ci/test/devir-ktb-tur11-kabul.test.mjs:94:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı
+    ok 5 - sadece-bakiye: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı
+      ---
+      duration_ms: 177.651415
+      type: 'test'
+      ...
+    1..5
+not ok 13 - KTB (d)(a) — v2.5.1'in GERÇEK verisinde devirli Alacak Yaşlandırma = devirsiz (iki seçenek)
+  ---
+  duration_ms: 4776.629062
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/s7c-ci/test/devir-ktb-tur11-kabul.test.mjs:59:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: KTB (d)(b) — Nakit Akış Projeksiyonu 'Faturasız Cari Alacağı' AYIRT EDİCİ veriyle devirli = devirsiz
+    # Subtest: devirsiz (kâhin: programın devirsiz sayısı + elle hesap): F1 satırları 28.12 / 700 ve 01.10 / 1.400 — satır ÇIKIYOR (ders 59 ön koşulu)
+    ok 1 - devirsiz (kâhin: programın devirsiz sayısı + elle hesap): F1 satırları 28.12 / 700 ve 01.10 / 1.400 — satır ÇIKIYOR (ders 59 ön koşulu)
+      ---
+      duration_ms: 82.774002
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı
+    ok 2 - borc-alacak: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı
+      ---
+      duration_ms: 184.047857
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı
+    ok 3 - sadece-bakiye: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı
+      ---
+      duration_ms: 173.783489
+      type: 'test'
+      ...
+    1..3
+ok 14 - KTB (d)(b) — Nakit Akış Projeksiyonu 'Faturasız Cari Alacağı' AYIRT EDİCİ veriyle devirli = devirsiz
+  ---
+  duration_ms: 4926.231085
+  type: 'suite'
+  ...
+1..14
+# tests 44
+# suites 14
+# pass 21
+# fail 23
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 46536.215977
+
+[kanit] başarısız testler (23):
+  ✖ (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · tam (800) · borc-alacak › devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle [test/birlesik-d-eiv-pos-bag-252.test.mjs:157:3] — devir durdu: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"De · 'stopped' !== 'done' (beklenen done, gelen stopped)
+  ✖ (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · tam (800) · borc-alacak › yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil [test/birlesik-d-eiv-pos-bag-252.test.mjs:170:3] — önceki adımlar
+  ✖ (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · kısmi (500) · sadece-bakiye › devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle [test/birlesik-d-eiv-pos-bag-252.test.mjs:157:3] — devir durdu: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"De · 'stopped' !== 'done' (beklenen done, gelen stopped)
+  ✖ (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · kısmi (500) · sadece-bakiye › yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil [test/birlesik-d-eiv-pos-bag-252.test.mjs:170:3] — önceki adımlar
+  ✖ (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · kısmi (500) · borc-alacak › devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle [test/birlesik-d-eiv-pos-bag-252.test.mjs:157:3] — devir durdu: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"De · 'stopped' !== 'done' (beklenen done, gelen stopped)
+  ✖ (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · kısmi (500) · borc-alacak › yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil [test/birlesik-d-eiv-pos-bag-252.test.mjs:170:3] — önceki adımlar
+  ✖ (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · tam (800) · sadece-bakiye › devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle [test/birlesik-d-eiv-pos-bag-252.test.mjs:157:3] — devir durdu: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"De · 'stopped' !== 'done' (beklenen done, gelen stopped)
+  ✖ (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · tam (800) · sadece-bakiye › yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil [test/birlesik-d-eiv-pos-bag-252.test.mjs:170:3] — önceki adımlar
+  ✖ (e)-iv — Devri Yenile (düzeltmesiz Bitir) → yeniden başlatma: iz bağının arşiv başvurusu yeni çalışmayla TEK; sayılar aynı → Devri Geri Al → eski yıl AYNEN › banka POS'u · kısmi (500) · borc-alacak [test/birlesik-d-eiv-pos-bag-252.test.mjs:178:3] — devir durdu: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"De · 'stopped' !== 'done' (beklenen done, gelen stopped)
+  ✖ Birleşik D (1) — mahsuptan sonra değişmiş KDV ayı devri durdurur (S-DKD2-2 = A; olgu plan-reader'da) › bayat (Aralık mahsubundan sonra 28.12 satış 100 + 20): iki seçenekte DURDURUR, ileti dört alanlı; Geri Al + yeniden mahsup → durdurma kalkar, devir TAMAM [test/birlesik-d-kdv-olgu-252.test.mjs:67:3] — borc-alacak: durdurur [] (beklenen true, gelen false)
+  ✖ Birleşik D (1) — mahsuptan sonra değişmiş KDV ayı devri durdurur (S-DKD2-2 = A; olgu plan-reader'da) › alisiade (mahsuptan sonra Aralık alışının iadesi; KDV'si 391'e): DURDURUR — Hesaplanan 100 → 160 [test/birlesik-d-kdv-olgu-252.test.mjs:96:3] — durdurur []
+  ✖ Birleşik D (1) — mahsuptan sonra değişmiş KDV ayı devri durdurur (S-DKD2-2 = A; olgu plan-reader'da) › onceki (2025-12 mahsuptan sonra değişti): durdurmaz, UYARIR; devir TAMAM [test/birlesik-d-kdv-olgu-252.test.mjs:104:3] — uyarır ["erken-devir","yeniden-baslatma"]
+  ✖ KTA-IADE (a)(c) — devirli Açık Faturalar'da K'de açık iade belgeleri (alıştan + satıştan), devirli = devirsiz › borc-alacak: M'nin satıştan iadesi ayrı devir kalemi (alacak yönlü 120, ödeme rolü, vade 16.12); Açık Faturalar, kart, Genel Bakış, Mutabakat devirli = devirsiz [test/birlesik-d-ktaiade-252.test.mjs:115:5] — Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )
+  ✖ KTA-IADE (a)(c) — devirli Açık Faturalar'da K'de açık iade belgeleri (alıştan + satıştan), devirli = devirsiz › sadece-bakiye: M'nin satıştan iadesi ayrı devir kalemi (alacak yönlü 120, ödeme rolü, vade 16.12); Açık Faturalar, kart, Genel Bakış, Mutabakat devirli = devirsiz [test/birlesik-d-ktaiade-252.test.mjs:115:5] — Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )
+  ✖ KTA-IADE (c) — iade K'de borç sırasında TÜKENMİŞSE (M'nin K'de açık 600'lük satışı) ayrı kalem YAZILMAZ: devirli = devirsiz (DERS 59 ikinci veri) › borc-alacak: M'de iade kalemi yok; özet, iade satırları, kart, Genel Bakış, Mutabakat devirli = devirsiz (satışın Fatura Tutarı devredilen tutar — önceden bilinen sınır, Kalan aynı) [test/birlesik-d-ktaiade-252.test.mjs:138:3] — Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )
+  ✖ KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır: devirli Alacak Yaşlandırma = devirsiz (faturasız + faturalı şüpheli) › borc-alacak: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz [test/birlesik-d-ktb-supheli-252.test.mjs:89:5] — Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )
+  ✖ KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır: devirli Alacak Yaşlandırma = devirsiz (faturasız + faturalı şüpheli) › sadece-bakiye: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz [test/birlesik-d-ktb-supheli-252.test.mjs:89:5] — Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )
+  ✖ KTB (a) — şüpheli pay iki kalemde: şüpheli satırı en eski kalemin günüyle (BİLİNEN SINIR: dilimler arasında 500 kayar; toplamlar devirli = devirsiz) › borc-alacak: şüpheli satırının vadesi 20.08 (en eski kalem); 90+ 1.500, 31–60 500; Toplam / Toplam Gecikmiş / Şüpheli / kart devirli = devirsiz [test/birlesik-d-ktb-supheli-252.test.mjs:120:5] — Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )
+  ✖ KTB (a) — şüpheli pay iki kalemde: şüpheli satırı en eski kalemin günüyle (BİLİNEN SINIR: dilimler arasında 500 kayar; toplamlar devirli = devirsiz) › sadece-bakiye: şüpheli satırının vadesi 20.08 (en eski kalem); 90+ 1.500, 31–60 500; Toplam / Toplam Gecikmiş / Şüpheli / kart devirli = devirsiz [test/birlesik-d-ktb-supheli-252.test.mjs:120:5] — Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )
+  ✖ KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz) › devir planı açık alıştan ve satıştan iade kalemini belge numarası + türüyle yazar (tutar 120, rol ödeme, vade asıl gün) [test/devir-ktaiade-c-iade-kalemi.test.mjs:81:3] — Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines
+  ✖ KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz) › açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirlide 'sale' satırı VERMEZ [test/devir-ktaiade-c-iade-kalemi.test.mjs:92:3] — satıştan iade (M) devirli = devirsiz: Açık Borç 120 · + actual - expected · + [] (beklenen , gelen )
+  ✖ KTB (d)(a) — v2.5.1'in GERÇEK verisinde devirli Alacak Yaşlandırma = devirsiz (iki seçenek) › borc-alacak: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz [test/devir-ktb-tur11-kabul.test.mjs:87:5] — ön koşul: fikstürde şüpheli devir satırı olan tek cari; vadesi borcun asıl günü (kaydın günü değil) · + actual - expected · [ (beklenen , gelen )
+  ✖ KTB (d)(a) — v2.5.1'in GERÇEK verisinde devirli Alacak Yaşlandırma = devirsiz (iki seçenek) › sadece-bakiye: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz [test/devir-ktb-tur11-kabul.test.mjs:87:5] — ön koşul: fikstürde şüpheli devir satırı olan tek cari; vadesi borcun asıl günü (kaydın günü değil) · + actual - expected · [ (beklenen , gelen )
+
+[kanit] d-eski-UTC: BAŞARISIZ (çıkış 1; 23 başarısız, 0 iptal) · çıkış 1 · 21/44 geçti, 23 başarısız, 0 iptal, 0 atlanan · commit c319431 +2 değişmiş dosya +6 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5

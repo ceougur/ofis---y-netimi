@@ -7,3 +7,9 @@ HEAD is now at 8ac7a85e6 2.5.2 birleşik tur D: rapor — bölüm başvurusu dü
 21:53:06 BİTTİ d-yeni-UTC çıkış 0; # tests 50 # pass 50 # fail 0 # cancelled 0 # skipped 0 
 21:53:06 BAŞLA d-yeni-Europe_Istanbul (TZ=Europe/Istanbul) yük 3.56 3.45 4.25
 21:54:02 BİTTİ d-yeni-Europe_Istanbul çıkış 0; # tests 50 # pass 50 # fail 0 # cancelled 0 # skipped 0 
+21:54:04 BAŞLA d-eski-UTC (TZ=UTC) yük 2.55 3.17 4.11
+21:54:51 BİTTİ d-eski-UTC çıkış 1; # tests 44 # pass 21 # fail 23 # cancelled 0 # skipped 0 
+21:54:51 BAŞLA d-eski-Europe_Istanbul (TZ=Europe/Istanbul) yük 3.14 3.22 4.08
+21:55:41 BİTTİ d-eski-Europe_Istanbul çıkış 1; # tests 44 # pass 21 # fail 23 # cancelled 0 # skipped 0 
+21:55:41 eski kopya geri alındı, temiz
+21:55:41 kos-d BİTTİ; yük 3.94 3.43 4.11 5/172 4330
