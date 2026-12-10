@@ -22,6 +22,13 @@ const load = () => readFileSync("/proc/loadavg", "utf8").trim().split(" ").slice
   const changed = db.prepare("UPDATE users SET password_hash = ? WHERE username = 'admin'").run(hashPassword(PASS)).changes;
   db.close();
   if (changed !== 1) throw new Error(`admin satırı ${changed}`);
+  // ISARETSIZ=1: satış iadelerinin yazım anı işareti silinir (2.5.1'in yazdığı veri gibi — S-KTA2-1 yolu); yalnız ölçüm kopyasında.
+  if (process.env.ISARETSIZ === "1") {
+    const db2 = new DatabaseSync(path.join(dir, "data", "destekofis.sqlite"));
+    const n = db2.prepare("UPDATE invoices SET payment_json = json_remove(payment_json, '$.lockAwareReturn') WHERE kind = 'sale_return' AND payment_json LIKE '%lockAwareReturn%'").run().changes;
+    db2.close();
+    console.log(`işaretsiz kip: ${n} satış iadesinin işareti silindi`);
+  }
 }
 console.log(`kod ${root} · TZ ${process.env.TZ} · yük ${load()}`);
 const { createApp } = await import(pathToFileURL(path.join(root, "server", "app.mjs")).href);
@@ -75,6 +82,7 @@ const READS = [
   ["genelBakis", "/api/workspace/overview"],
 ];
 const checksOf = data => ({ denetim: (data?.checks || []).map(item => `${item.code}:${item.ok ? 1 : 0}`).sort(), basarisiz: (data?.failures || []).map(item => item.code).sort() });
+out.isaretsiz = process.env.ISARETSIZ === "1";
 for (const [tag, url] of READS) await measure(`kilitsiz-${tag}`, url);
 await measure("kilitsiz-mutabakat", "/api/workspace/ledger/integrity", checksOf);
 // Kilit (30.06.2026): borç sırasının kilit dalı + Mutabakat'ın kilitli yolu.

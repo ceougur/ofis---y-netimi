@@ -101,8 +101,33 @@ Yalnız `kind`e bakıp işareti okumayan kod v2.5.1 testlerini geçerdi ama işa
 
 Yaşayan mutant YOK (7 / 7 × iki TZ). "d82 düzeltmesi geri alınırsa" mutantı yok — d82 kodlanmadı. Denetimin çıkarılması silme olduğu için mutantı yok (görev metni). m7'yi yalnız birim testi yakalıyor — alış iadesinin işaretsiz yolu karar dışı (BİLİNEN SINIR); uçtan uca alış iadesi testi 2.5.3'e (aşağıda). Kanıt `docs/kanit/2026-12-10/birlesik-k-2/mutasyon/`.
 
-## HIZ TABLOSU
-(SÜREN — aşağıda doldurulacak)
+## HIZ TABLOSU (ders 47 / 52 / 53 (a); 100 bin veri `/root/destek-ortam/temiz-100k` — her koşuda TAZE kopya, koşudan sonra silindi; özel ölçüm kilidi `flock -x -w 3600`; her ağaçtan önce 1 dk yükü ≤ 2 beklendi — altı koşunun altısı GEÇERLİ, başta 1,06–1,66)
+Üç ağaç: **öncesi** = t252-s7-oncesi (476cae1d2), **taban** = t252-s7-d, **sen** = bu tur. Sıra: UTC öncesi → taban → sen; İstanbul sen → taban → öncesi. Her okuma 3 kez (medyan), "döngü en çok" = olay döngüsünde en uzun gecikme. Kilit 30.06.2026 (`force`); "açılış sonrası yazım" = uygulama kapatılıp açıldıktan sonraki ilk iki cari kaydı (kapının yolu ve süresi `integrity.stats().gate`).
+
+| ölçüm (medyan ms) | UTC öncesi | UTC taban | UTC sen | İst. öncesi | İst. taban | İst. sen | yanıt özeti |
+|---|---|---|---|---|---|---|---|
+| **kilitli Mutabakat — integrity.run (tam tarama)** | 8.445 | 10.438 | **8.741** | 8.551 | 10.940 | **9.502** | AYNI (90 denetim, kod:ok listesi üçünde AYNI) |
+| **kilitli Mutabakat — API (tam tarama + günlük)** | 8.909 | 9.954 | 9.758 | 8.998 | 11.548 | 10.164 | AYNI; başarısız [] |
+| kilitsiz Mutabakat — API | 6.489 | 7.052 | 6.009 | 6.516 | 6.380 | 6.310 | AYNI |
+| açılış sonrası 1. yazım (kapı yolu · kapı ms) | 115 (scoped · 23) | 116 (scoped · 22) | 123 (scoped · 17) | 91 (scoped · 17) | 112 (scoped · 29) | 103 (scoped · 20) | — |
+| açılış sonrası 2. yazım | 108 | 106 | 106 | 89 | 104 | 94 | — |
+| kilitsiz Cari Listesi | 712 | 629 | 615 | 618 | 600 | 590 | AYNI |
+| kilitsiz cari kartı | 120 | 116 | 144 | 143 | 131 | 289 (örnekler 160 / 289 / 296) | taban = sen; öncesi farklı (aşağıda) |
+| kilitsiz Açık Faturalar | 1.033 | 826 | 826 | 859 | 851 | 845 | AYNI |
+| kilitsiz Genel Bakış | 138 | 146 | 130 | 134 | 150 | 124 | AYNI |
+| kilitli Cari Listesi | 715 | 533 | 590 | 635 | 597 | 648 | AYNI |
+| kilitli cari kartı | 148 | 132 | 144 | 112 | 137 | 116 | taban = sen; öncesi farklı |
+| kilitli Açık Faturalar | 771 | 841 | 653 | 655 | 861 | 710 | AYNI |
+| kilitli Genel Bakış | 127 | 119 | 116 | 121 | 146 | 138 | AYNI |
+| kilit koyma | 7.430 | 7.794 | 7.096 | 6.229 | 8.486 | 7.413 | — |
+
+Okuma:
+- **Mutabakat tam tarama (kilitli):** taban öncesinin +24 % (UTC) / +28 % (İst.) üstündeydi (çıkarılan denetimin hesabı — 100 bin veride denetim ayrışmadığı için satır listede görünmüyordu ama hesap her taramada koşuyordu). Sende −16 % / −13 % (taban'a göre ~1,4–1,7 sn kazanç); öncesine göre +4 % (UTC) / +11 % (İst.) — ~0,3–0,95 sn kalıntı. Kalıntı bu turun kodundan DEĞİL: öncesi ↔ sen farkında `integrity.mjs`'te kalan yalnız KTA-X (`devirPosTraceOf`) ve KTA-POS2 (stok süzgeci) satırları; tarama cari / borç sırası / defter kodunu da okuyor (KTA-2, KTA-X, G1 birleşimleri). Hangi birleşimin getirdiği ölçülmedi (DOĞRULANMADI — bölme benim kapsamımda değil). BM-HIZ-D2 ('bu civarlardaysa düzeltme yapmayalım') ölçüsünde; ana oturum birleşik ağaçta yeniden ölçer.
+- **Açılış sonrası ilk yazım:** üç ağaçta da kapı `scoped` (tam taramaya düşmüyor), 100–125 ms — sağlıklı dosyada denetim kapıya hiç yük bindirmiyordu; değişiklik yok.
+- **Denetim listesi (kilitli sağlıklı şirket):** sen = öncesi (90 kod:ok, sıralı; başarısız boş) — iki TZ.
+- **Kilitsiz dosyada eski ↔ yeni:** bütün okumaların yanıt özeti (zaman alanları hariç SHA-256) taban = sen (iki TZ). Cari kartında öncesi ↔ taban farkı s7 birleşimlerinden (taban = sen — bu turdan değil).
+- **Cari kartı İstanbul sen 289 ms:** üç örnekten ikisi ~290 (ilk 160); UTC'de sen 144 / taban 116, İstanbul kilitlide sen 116 / taban 137. Kod yolu bu veride değişmiyor (100 bin verideki 4.346 satış iadesinin HEPSİ işaretli — değişen satır yalnız işaretsiz satış iadesinde çalışır); tek koşuda tutarsız → gürültü sayıldı; ana oturum birleşik ağaçta yeniden ölçer (ders 53).
+- Olay döngüsü en çok: kilitten sonraki ilk Cari Listesi isteği ~9,6–11,4 sn üç ağaçta da (öncesi dahil — bu turdan değil; medyan 533–715 ms); Mutabakat API ölçümünde değerler ağaçlar arası tutarsız (0 / 8.909 / 9.622 — taramanın işçi iş parçacığına gidip gitmemesi); `integrity.run` eşzamanlı çağrı olduğu için ölçer örnek alamıyor (0 — anlamsız; süre sütunu geçerli).
 
 ## KÂHİN (taban ↔ sen)
 

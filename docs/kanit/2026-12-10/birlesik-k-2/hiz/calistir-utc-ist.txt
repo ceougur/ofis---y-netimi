@@ -62,3 +62,64 @@ yük (sonda) 1.38 1.84 3.89
 --- sonda yük 1.38 1.84 3.89
 === bitti 19:55:23 · 1.38 1.84 3.89 1/185 775
 başlangıç 19:55:23 · yük 1.38 1.84 3.89 · disk boş 15G
+kilit bekleme 1237 sn
+=== yeni · 20:16:00 · yük bekleme 0 sn · yük 1.21 1.39 2.01 · GEÇERLİ
+çıkış 0
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a410c1a592262eeaa · TZ Europe/Istanbul · yük 1.21 1.39 2.01
+kilitsiz-cariListesi: 200 · ms 1306 / 564 / 590 (medyan 590) · döngü en çok 1299 · özet 426c16298831b6e8 · satır 300
+kilitsiz-cariKarti: 200 · ms 160 / 289 / 296 (medyan 289) · döngü en çok 289 · özet 824dcc8a4e93a23e · satır null
+kilitsiz-acikFaturalar: 200 · ms 1075 / 845 / 672 (medyan 845) · döngü en çok 1072 · özet 5674d7eaa0681054 · satır 200
+kilitsiz-genelBakis: 200 · ms 2217 / 117 / 124 (medyan 124) · döngü en çok 116 · özet c47ae3bba3dfabe8 · satır null
+kilitsiz-mutabakat: 200 · ms 7120 / 6310 / 6257 (medyan 6310) · döngü en çok 0 · özet 9c3d3fc10e969e46 · satır null
+kilitKoy 200 7413 ms
+kilitli-cariListesi: 200 · ms 11208 / 648 / 648 (medyan 648) · döngü en çok 11207 · özet e478a34a0d3d7765 · satır 300
+kilitli-cariKarti: 200 · ms 116 / 117 / 116 (medyan 116) · döngü en çok 114 · özet 824dcc8a4e93a23e · satır null
+kilitli-acikFaturalar: 200 · ms 747 / 710 / 685 (medyan 710) · döngü en çok 0 · özet 5674d7eaa0681054 · satır 200
+kilitli-genelBakis: 200 · ms 2538 / 138 / 123 (medyan 138) · döngü en çok 0 · özet c47ae3bba3dfabe8 · satır null
+kilitli-mutabakat: 200 · ms 12392 / 10164 / 9948 (medyan 10164) · döngü en çok 0 · özet 0ca6b8d129d3a30d · satır null
+kilitli-integrityRun: ms 9511 / 9112 / 9502 (medyan 9502) · döngü en çok 0 · denetim 90
+acilisSonrasiYazim1: 200 · ms 103 · döngü en çok 0 · kapı scoped 20 ms 
+acilisSonrasiYazim2: 200 · ms 94 · döngü en çok 0 · kapı scoped 16 ms 
+yük (sonda) 1.19 1.30 1.88
+--- sonda yük 1.19 1.30 1.88
+=== eski · 20:18:38 · yük bekleme 0 sn · yük 1.19 1.30 1.88 · GEÇERLİ
+çıkış 0
+kod /root/destek-ortam/birlesik-k/eski · TZ Europe/Istanbul · yük 1.19 1.30 1.88
+kilitsiz-cariListesi: 200 · ms 1544 / 600 / 578 (medyan 600) · döngü en çok 1534 · özet 426c16298831b6e8 · satır 300
+kilitsiz-cariKarti: 200 · ms 151 / 131 / 129 (medyan 131) · döngü en çok 149 · özet 824dcc8a4e93a23e · satır null
+kilitsiz-acikFaturalar: 200 · ms 828 / 851 / 1044 (medyan 851) · döngü en çok 0 · özet 5674d7eaa0681054 · satır 200
+kilitsiz-genelBakis: 200 · ms 2398 / 150 / 135 (medyan 150) · döngü en çok 2397 · özet c47ae3bba3dfabe8 · satır null
+kilitsiz-mutabakat: 200 · ms 6095 / 6380 / 6751 (medyan 6380) · döngü en çok 0 · özet 9c3d3fc10e969e46 · satır null
+kilitKoy 200 8486 ms
+kilitli-cariListesi: 200 · ms 10981 / 518 / 597 (medyan 597) · döngü en çok 10981 · özet e478a34a0d3d7765 · satır 300
+kilitli-cariKarti: 200 · ms 136 / 138 / 137 (medyan 137) · döngü en çok 136 · özet 824dcc8a4e93a23e · satır null
+kilitli-acikFaturalar: 200 · ms 774 / 1125 / 861 (medyan 861) · döngü en çok 860 · özet 5674d7eaa0681054 · satır 200
+kilitli-genelBakis: 200 · ms 2365 / 142 / 146 (medyan 146) · döngü en çok 0 · özet c47ae3bba3dfabe8 · satır null
+kilitli-mutabakat: 200 · ms 13402 / 11548 / 10940 (medyan 11548) · döngü en çok 0 · özet 0ca6b8d129d3a30d · satır null
+kilitli-integrityRun: ms 11077 / 10940 / 10766 (medyan 10940) · döngü en çok 0 · denetim 90
+acilisSonrasiYazim1: 200 · ms 112 · döngü en çok 0 · kapı scoped 29 ms 
+acilisSonrasiYazim2: 200 · ms 104 · döngü en çok 0 · kapı scoped 18 ms 
+yük (sonda) 1.06 1.21 1.74
+--- sonda yük 1.06 1.21 1.74
+=== oncesi · 20:21:27 · yük bekleme 0 sn · yük 1.06 1.21 1.74 · GEÇERLİ
+çıkış 0
+kod /root/destek-ortam/birlesik-k/oncesi · TZ Europe/Istanbul · yük 1.06 1.21 1.74
+kilitsiz-cariListesi: 200 · ms 1451 / 608 / 618 (medyan 618) · döngü en çok 1443 · özet 426c16298831b6e8 · satır 300
+kilitsiz-cariKarti: 200 · ms 167 / 143 / 137 (medyan 143) · döngü en çok 163 · özet 6fd58dfad5632bbe · satır null
+kilitsiz-acikFaturalar: 200 · ms 859 / 1059 / 852 (medyan 859) · döngü en çok 857 · özet 5674d7eaa0681054 · satır 200
+kilitsiz-genelBakis: 200 · ms 2338 / 134 / 130 (medyan 134) · döngü en çok 129 · özet c47ae3bba3dfabe8 · satır null
+kilitsiz-mutabakat: 200 · ms 6516 / 6147 / 6559 (medyan 6516) · döngü en çok 0 · özet 9c3d3fc10e969e46 · satır null
+kilitKoy 200 6229 ms
+kilitli-cariListesi: 200 · ms 11363 / 635 / 548 (medyan 635) · döngü en çok 11367 · özet e478a34a0d3d7765 · satır 300
+kilitli-cariKarti: 200 · ms 116 / 110 / 112 (medyan 112) · döngü en çok 114 · özet 6fd58dfad5632bbe · satır null
+kilitli-acikFaturalar: 200 · ms 661 / 655 / 625 (medyan 655) · döngü en çok 654 · özet 5674d7eaa0681054 · satır 200
+kilitli-genelBakis: 200 · ms 1920 / 113 / 121 (medyan 121) · döngü en çok 0 · özet c47ae3bba3dfabe8 · satır null
+kilitli-mutabakat: 200 · ms 10818 / 8235 / 8998 (medyan 8998) · döngü en çok 0 · özet 0ca6b8d129d3a30d · satır null
+kilitli-integrityRun: ms 8450 / 8552 / 8551 (medyan 8551) · döngü en çok 0 · denetim 90
+acilisSonrasiYazim1: 200 · ms 91 · döngü en çok 0 · kapı scoped 17 ms 
+acilisSonrasiYazim2: 200 · ms 89 · döngü en çok 0 · kapı scoped 14 ms 
+yük (sonda) 1.48 1.26 1.68
+--- sonda yük 1.48 1.26 1.68
+=== bitti 20:23:55 · 1.48 1.26 1.68 1/184 7104
+
+[exited with code 0]
