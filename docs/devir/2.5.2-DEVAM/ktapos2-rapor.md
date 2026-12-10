@@ -178,7 +178,7 @@ satırı yok). Kalıcı sınama iki ucu da tutar.
 | --- | --- | --- | --- | --- |
 | test:kahin-defter | UTC | 187 denetim, 0 fark, 0 atlanan, 0 reddedilen, 0 yakalanmayan mutasyon, çıkış 0 | aynı | YOK |
 | test:kahin-defter | Europe/Istanbul | aynı | aynı | YOK |
-| test:kahin-cari | UTC | (sürüyor — KAHIN_CARI_UTC) | | |
+| test:kahin-cari | UTC | 136 senaryo, 30.721 denetim, 46 fark (BULGU 30), 7 bilinen sınır, 610 yapım aşaması, 0 yakalanmayan mutasyon, 12 atlanan senaryo, çıkış 1 | AYNI (iki günlük yalnız geçici klasör adında ayrışıyor) | YOK — 46 fark iki tarafta aynı ve önceden var (kc38 bakımının POS iadesi / S-KC37-1 / kilitsiz iade senaryoları d77, d82–d87 ve Gider Ödemesi / Ç5-C yapım aşaması); kâhinde kayıt tahsilatı / stok satışı POS'unun devirli senaryosu YOK → §KÂHİN BAKIMINA GİRDİ |
 | test:kahin-cari | Europe/Istanbul | (sürüyor — KAHIN_CARI_IST) | | |
 | muhasebe sürücüsü | UTC + IST | (sürüyor — KAHIN_SURUCU) | | |
 
