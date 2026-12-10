@@ -285,6 +285,74 @@ hareketi var; cari türü değiştirilemez. …" (AYNEN).
 Kılavuza DOKUNULMADI. Öneri (yalnız 'nasıl yapılır'): Yıl Sonu Devri bölümüne bir satır — "Devirden sonra, devredilen yılda hareketi olan carinin türü (bakiyesi sıfır olsa da) değiştirilemez;
 farklı türde çalışacaksanız yeni cari açın." Mahsup Et için kılavuz değişikliği gerekmez (davranış devirsizle aynı oldu).
 
+## 17. KURU BİRLEŞİM (`git merge-tree --write-tree HEAD <uç>`; 10.12 ~01:40 UTC, uçlar `git ls-remote` ile okundu)
+| uç | sonuç | ağaç | not |
+|---|---|---|---|
+| claude/epic-thompson-w0lc2l cb6d07bb8 | ÇAKIŞMASIZ | 1128f52b9b11d04c68425ffb1066551808ddd06e | tabandan (fdc1f9dd8) bu yana server/ değişmedi (yalnız belge) |
+| claude/ajan-252-kta-x 16408418a | ÇAKIŞMASIZ | 9ac372beb0cfdefa843b39c2f0eda81ebd48bed8 | KTA-X apply.mjs (pruneNewYear POS izi, writeOpenings), routes/accounts.mjs (liste POS izi) değiştiriyor — metin çakışması yok |
+| (09.12) epic-thompson 7c43cb207 / kta-x 5460df66c | ÇAKIŞMASIZ | 0c1a6cb34c… / 90623530ee… | önceki uçlar |
+Anlamsal okuma: KTA-X archive_refs'e dokunmuyor (farkında 0 geçiş); bekleyen POS izi ≤K satır olarak yeni yılda kalırsa movedThrough zaten doğru döner (tür reddi işaretsiz de çalışır), işaret yalnız
+satırsız + hareketli cariye yazılır — iki iz çakışmaz, aynı cariye iki kez ret yolu olur, ileti aynı. Birleşik ağaçta testler KOŞULMADI (ana oturumun işi).
+
+## 18. GÖÇ
+GEREKMEDİ — archive_refs (göç 59) alanları yeterli; migrations.mjs dokunulmadı; şema sürümü değişmedi. Eski sürümden gelen veri: v2.5.1'in gerçek koduyla üretilmiş fikstürde (şema 54) zincirleme
+göç + devir + tür reddi + Mahsup Et (test/devir-kta-v251.test.mjs) — iki TZ yeşil.
+
+## 19. CI LİSTESİ
+`npm test` = `node --test "test/**/*.test.mjs"` — dört yeni dosya (devir-kta-is9-mahsup, devir-kta-ks362-tur, devir-kta-yenile-geri-al, devir-kta-v251) KENDİLİĞİNDEN girer; ci.yml'ye ekleme
+GEREKMEZ (ci-kapi-listesi komşu p1'de geçti; beş kaynak tarayıcı yeşil — §9). Fikstür test/fixtures/kta-v251/ (sıkıştırılmış sqlite; Windows dosya adı kuralına uygun — platform-tasinabilirlik p4).
+
+## 20. KULLANICIYA SORULMALI (para / kapama — ders 43; kod / kâhin yanıta kadar kesinleşmez)
+S-KTAH-1 — Devirli dosyada Açık Faturalar'ın ≤K satış kalemi, aynı carinin YENİ YILDAKİ açık alış faturasıyla (Mahsup olmadan) düşüyor (§12-1; tabanda da).
+  Örnek: ≤K satış 1.200 açık + 05.01 alış 600 açık → devirsiz Açık Alacak 1.200 / Açık Borç 600; devirli 600 / 600. Cari bakiyesi, defter, Alacak Yaşlandırma özeti AYNI.
+  A) (ÖNERİ) Devirli = devirsiz: karşı yönlü iki belge birbirini yalnız Mahsup Et ile kapatır; devir kalemi Kalan'ı fatura durumu görünümünden okunur (Açık Alacak 1.200).
+     Yaygın programlarda fatura kapama (eşleştirme) belge bazında yapılır, cari bakiyesi ayrı izlenir — bu, devirsiz dosyamızın bugünkü davranışı.
+  B) Devirli dosyada net görünüm kalsın (Açık Alacak 600) — devirli ≠ devirsiz, raporlar yıl dönümünde değişir.
+  C) Uç durum böyle kalsın (BİLİNEN SINIR olarak yazılır).
+  Kod yeri dosya sınırı DIŞINDA (lib/devir/open-items.mjs, routes/invoices.mjs) → sonraki devir turu.
+S-KTAH-2 — Devirli dosyada devredilmiş yılda hareketli, bakiyesi 0 cari SİLİNEBİLİYOR (200); devirsiz eşinde 409 "Bu carinin 2 cari hareketi var. Hareketi olan cari silinmez; …" (§12-2; tabanda da).
+  A) (ÖNERİ) Devirli = devirsiz: silme reddedilir, devir cümlesiyle ("… devredilmiş 2026 yılında kaydı var …"; ne yapmalı: pasife alın / yeni cari) — açık Türkçe ileti (DEVİR NEDEN DURDU ilkesi).
+  B) Silinebilsin (bugünkü) — arşivdeki 2026 kapanışında cari var, yeni yılda yok; Silinenler'den geri yüklenebilir.
+  C) Uç durum böyle kalsın (BİLİNEN SINIR olarak yazılır).
+  Kod yeri: routes/accounts.mjs silme yolu (bu turun dosyasında ama görev 'yalnız tür reddi' diyor) → yanıttan sonra küçük tur.
+
+## 21. BAŞ MİMAR KARARI GEREKİYOR
+1. Öneri yamasının `movedThrough`'a işaret eklemesi UYGULANMADI; işaret yalnız tür reddinde (`devirTypeMarked`) okunuyor. Gerekçe: movedThrough silme / Silinenler / kilit izinde de
+   kullanılıyor; MK-4 mutantı (işaret movedThrough'da) silmeyi 409 period-locked "… yönetici dönem kilidini açmalı" yaptı — devirli dosyada dönem kilidi olmadığı için çıkmaz cümle.
+   Kapsam 'yalnız tür reddi' olduğundan dar yol seçildi; silmenin doğru davranışı S-KTAH-2'nin yanıtına bağlı.
+2. §12-1'in düzeltmesi dosya sınırı dışında (open-items.mjs / invoices.mjs) — hangi tura gireceği.
+3. Hız kuşkusu (§11): kuru koşu / takaslı devir AB2'de +9…12 % (BA'da +1…3 %), devirli Cari Listesi üç çiftte +50…105 ms (kod yolu değişen satırlara uğramıyor). Ana oturumun hız kabul
+   ölçümü bu üç yolu yeniden okumalı; kullanıcının 09.12 14:49 "bu civarlardaysa düzeltme yapmayalım" kararı (BM-HIZ-D2) DALGA 2 yolları içindi — bu tura uygulanıp uygulanmayacağı.
+
+## 22. SONRAKİ SÜRÜME
+- Devir Raporu'na 'devirde satırı yazılmayan ama devredilen yılda hareketli cari' sayısı (D5 önerisi, §13) — kullanıcıyı etkiler, karar gerekir; kod yok.
+
+## 23. DOĞRULANMADI
+- Excel / Sheets'ten Yükle'nin VAR OLAN cariye tür yazıp yazmadığı: tür reddi yalnız Cari düzenleme isteğinde (routes/accounts.mjs, `input.type !== previous.type`) bağlı; içe aktarma yolu
+  okunmadı / denenmedi. `grep 'accounts SET'` ile tür yazan TEK doğrudan SQL routes/accounts.mjs:912 (tür reddinden SONRA); genel kayıt katmanı üzerinden yazan bir içe aktarma
+  yolu varsa taranmadı. Yazıyorsa devirli dosyada sıfır bakiyeli carinin türü oradan değişebilir.
+- Hız kuşkusu §21-3 (ölçüldü, sebep bulunamadı).
+- Birleşik ağaç (ben + KTA-X + çalışma dalı) testleri.
+
+## 24. DENENMEYEN
+- İki şirket (BS-9: ikinci şirkette aynı kimlikli cari) — testi yazılmadı.
+- Ekran görüntüsü YOK (client değişmedi; iki akış §15'te ana oturumun ekran yürüyüşüne).
+- Tam `npm test` (görev gereği yok), e2e (client değişmedi), Windows (CI).
+- Hız Europe/Istanbul (yalnız UTC; değişen yol saat diliminden bağımsız).
+
+## 25. COMMIT LİSTESİ VE DAL UCU
+(rapor commit'inden sonra son hâli: `git log --oneline fdc1f9dd8..HEAD`, `git ls-remote origin claude/ajan-252-kta-hazir` — son iletide.)
+Kod: 0c78edff6 (İş 9 + KS36-2 + testler), 1be6ceb2b (İş 9 testinin ders 59 notu). Kalanı kanıt / rapor.
+
+## 26. ANA OTURUMUN YENİDEN KOŞACAĞI KOMUTLAR (çalışma ağacı = yedek dalının ucu; eski kopya = `git archive fdc1f9dd8`)
+- Yeni testler, iki TZ (yeni: 17 / 17 geçer; taban: 17'nin 13'ü düşer — beklenen nedenler §4):
+  `for TZ in UTC Europe/Istanbul; do TZ=$TZ HUKUK_LICENSE_URL=http://127.0.0.1:9 node tools/kanit.mjs kos kta-$TZ -- node --test --test-reporter=tap test/devir-kta-is9-mahsup.test.mjs test/devir-kta-ks362-tur.test.mjs test/devir-kta-yenile-geri-al.test.mjs test/devir-kta-v251.test.mjs; done`
+  (taban kopyasında aynı dört dosya kopyalanıp koşulur — testler değişmedi, düzeltme kodda; ders 51 gerekmez).
+- Mutantlar: kanıttaki kta-hazir-mutant.py.txt (`python3 -I mutant.py <MK-n|M9-n>` hedef kopyaya yazar) + kta-hazir-mutant-kos.sh.txt.
+- Kâhin: `npm run test:kahin-cari`, `npm run test:kahin-defter` (iki TZ; beklenen 29.806 / 29.806, 187 / 0 fark — taban ile birebir).
+- Hız: kanıttaki hiz.sh.txt + olc-kta.mjs.txt (`flock -x -w 3600 /root/destek-ortam/olcum.lock bash hiz.sh UTC "eski yeni" <etiket>`; veri /root/destek-ortam/temiz-100k).
+- Komşu: parça listeleri docs/kanit/2026-12-09/kta-hazir-komsu-liste.txt (+ p1..p4).
+
 ## 0. NASIL BOZULUR (testten ÖNCE yazıldı; testler bu listeden çıkar)
 İş 9 (devirli dosyada Mahsup Et'in karşı belgesi devir kalemi — `devir-<yıl>-kalem-inv:<fatura>` Borç Yaz / Alacak Yaz satırı):
 - B9-1 sıra: alış faturası önce / Mahsup sonra (tek yol — Mahsup yalnız var olan faturadan girilir); ikinci alış faturası sonradan.
