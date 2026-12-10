@@ -21,3 +21,6 @@ Auto-merging server/routes/accounts.mjs
 03:22:10 BİTTİ yk-ktax-e2e-yeni-Europe_Istanbul çıkış 0
 03:22:12 BAŞLA yk-ktax-e2e-eski-UTC (TZ=UTC) yük 1.07 0.67 1.57
 03:22:37 BİTTİ yk-ktax-e2e-eski-UTC çıkış 1
+03:22:39 NEDEN yk-ktax-e2e-eski-UTC: 'Ön Denetim Devri Durdurdu' 0 satır; 'pos-bekleyen' 1 satır; 'Bankaya Geçmemiş POS' 2 satır
+03:22:39 BAŞLA yk-kta-birlesik-UTC (TZ=UTC) yük 0.70 0.61 1.52
+03:22:59 BİTTİ yk-kta-birlesik-UTC çıkış 0
