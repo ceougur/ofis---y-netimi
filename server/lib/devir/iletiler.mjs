@@ -277,7 +277,7 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
     const list = shown.map(row => `${row.ad || "bir devir açılışı"}: beklenen ${value(row, row.beklenen)}, bulunan ${value(row, row.bulunan)}`);
     return {
       baslik: "Yenilenen Yeni Yıl Devirle Tutmadı",
-      neOldu: `Devri Yenile'nin yeni yıla yazdığı devir açılışları, devrin denetlediği tutarlarla tutmadı${list.length ? `. ${list.length === 1 ? "Fark" : `İlk ${countText(list.length)} fark`}: ${list.join("; ")}${total > list.length ? ` (ve ${countText(total - list.length)} fark daha)` : ""}` : ""}`,
+      neOldu: `Yeni yıla yazılan devir açılışları, Devri Yenile'nin denetlediği tutarlarla tutmadı${list.length ? `. ${list.length === 1 ? "Fark" : `İlk ${countText(list.length)} fark`}: ${list.join("; ")}${total > list.length ? ` (ve ${countText(total - list.length)} fark daha)` : ""}` : ""}`,
       neden: "Denetlenen tutarlardan farklı yazılan açılış yeni yılın bakiyelerini bozardı; bu bir program hatasıdır (düzeltmenizden kaynaklanmaz), yenileme uygulanmadı",
       neYapmali: ["Devri Yenile'yi yeniden başlatın", "Fark yine çıkarsa bu iletiyi ve Devir Raporu'nu (PDF) destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor"],
       nereye: DEVIR_TARGETS.yilSonuDevri,

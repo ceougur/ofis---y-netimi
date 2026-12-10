@@ -29,7 +29,8 @@ import {
   beklenmeyenHataIletisi,
   onIzlemeBayatIletisi,
 } from "../server/lib/devir/iletiler.mjs";
-import { kdvMahsupsuzIletisi } from "../server/lib/devir/preflight.mjs";
+import * as preflightModule from "../server/lib/devir/preflight.mjs";
+const { kdvMahsupsuzIletisi } = preflightModule;
 import { PERMISSIONS } from "../server/lib/permissions.mjs";
 
 // Dosya okunamazsa (eski kod) her saf test bu nedenle düşer; apiUrl bölümü kendi nedeniyle ayrıca koşar.
@@ -64,6 +65,11 @@ function butunIletiler() {
   for (const code of ["DEVIR_K_31_ARALIK", "DEVIR_K_GELECEK", "DEVIR_SECENEK", "bilinmeyen"]) list.push(onIzlemeReddiIletisi(code, { cutoff: "2026-11-30", today: "2027-01-05" }));
   list.push(beklenmeyenHataIletisi(), onIzlemeBayatIletisi({ onIzlemeAni: "2027-01-05T09:00:00.000Z" }));
   list.push(kdvMahsupsuzIletisi([{ ay: "2026-12", fark: 18000, kilitli: false }]));
+  // 2.5.2 KTA-2 (b) — S-DKD2-2 = A: mahsuptan sonra değişmiş KDV ayı (durdurur) ve önceki yılın ayı (uyarı) da ekranda dört alanla (yardımcı yoksa — eski kod — atlanmaz, katalog eksik kalır).
+  if (preflightModule.kdvMahsupSonrasiIletisi) {
+    const row = { ay: "2026-11", eskiHesaplananMinor: 180000, hesaplananMinor: 198000, eskiIndirilecekMinor: 0, indirilecekMinor: 0, kilitli: true, sonrakiMahsuplar: ["2026-12"] };
+    list.push(preflightModule.kdvMahsupSonrasiIletisi([row]), preflightModule.kdvMahsupSonrasiIletisi([{ ...row, ay: "2025-11", kilitli: false, sonrakiMahsuplar: [] }], { onceki: true }));
+  }
   return list;
 }
 

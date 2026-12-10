@@ -102,7 +102,7 @@ describe("KTA-2 (d) — Devri Yenile'nin denetimi: yeni yılın devir satırlar�
     assert.match(ileti.neOldu, /İlk 3 fark: .+ \(ve 2 fark daha\)\.$/);
     const c2Text = `“Düzeltilecek Cari” carisinin devir açılışı: beklenen ${(c2Sum / 100).toLocaleString("tr-TR", { minimumFractionDigits: 2 })} TL, bulunan ${((c2Sum + 100) / 100).toLocaleString("tr-TR", { minimumFractionDigits: 2 })} TL`;
     const one = devirUygulamaIletisi("yenile-denetim", { farklar: diff.filter(row => row.ad.startsWith("“Düzeltilecek")), adet: 1 });
-    assert.equal(one.neOldu, `Devri Yenile'nin yeni yıla yazdığı devir açılışları, devrin denetlediği tutarlarla tutmadı. Fark: ${c2Text}.`);
+    assert.equal(one.neOldu, `Yeni yıla yazılan devir açılışları, Devri Yenile'nin denetlediği tutarlarla tutmadı. Fark: ${c2Text}.`);
     assert.match(ileti.metin, /Verileriniz değişmedi/);
     assert.match(ileti.neden, /program hatasıdır/);
     db.close();
