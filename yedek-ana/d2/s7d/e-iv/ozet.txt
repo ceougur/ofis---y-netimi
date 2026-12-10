@@ -1,0 +1,10 @@
+17:23:23 BAŞLA /root/destek-ortam/ana-yk/s7c-ci c319431b4 sınama (yerel): 7. adım s7-d — çalışma dal� yük 2.87 3.27 2.77
+17:23:25 UTC iv:borc-alacak rc 0
+17:23:26 UTC iv:sadece-bakiye rc 0
+17:23:28 UTC ivB:borc-alacak rc 0
+17:23:30 UTC ivB:sadece-bakiye rc 0
+17:23:32 Europe/Istanbul iv:borc-alacak rc 0
+17:23:33 Europe/Istanbul iv:sadece-bakiye rc 0
+17:23:35 Europe/Istanbul ivB:borc-alacak rc 0
+17:23:38 Europe/Istanbul ivB:sadece-bakiye rc 0
+17:23:38 BİTTİ
