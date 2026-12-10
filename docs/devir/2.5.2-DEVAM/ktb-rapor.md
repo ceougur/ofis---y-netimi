@@ -2,7 +2,7 @@
 
 Taban: t252-ktb-taban = a95d08a5f (doğrulandı: `git log --oneline -1`). Yedek dalı: claude/ajan-252-ktb.
 
-SÜREN KOŞU: mutant koşusu (/root/destek-ortam/ktb/mut.sh, 03:40 UTC; çıktı /root/destek-ortam/ktb/mutant/, özet mutant-ozet.txt).
+SÜREN KOŞU: hız ölçümü (/root/destek-ortam/ktb/hiz.sh, ~04:35 UTC; çıktı /root/destek-ortam/ktb/hiz/hiz.jsonl).
 
 ## 0. TABAN YEŞİL Mİ (iki TZ)
 Değişecek alanın testleri (KDV mahsup / ön denetim / KDV Özeti zinciri / O1 / O2 / yaşlandırma / sıfırlama) — 11 dosya, 44 test:
@@ -62,3 +62,34 @@ Test test/devir-ktb-kilit-cari.test.mjs (3): sağlıklı sınıf (a) / (b) → s
 ### BAŞ MİMAR'A BİLGİ — kırmızıyken yazım yolu
 Satır kırmızıyken açılış tabanına girer; ailesi lib/integrity-scope.mjs familyOf'ta tanımsız → "all" → her yazım tam kapıya düşer (engellemez — tam kapı bu denetimi koşmaz; yalnız yavaşlar).
 Aynı durum öbür tam tarama denetimlerinde de var (opening:review, ledger:snapshot). 'party' ailesine almak integrity-scope.mjs ister (DOSYA SINIRI dışı) → SONRAKİ DEVİR TURUNA.
+
+## KANIT — eski kod kırmızısı (ayrı seyrek kopya /dev/shm/ktb-eski = t252-ktb-taban; yalnız YENİ test dosyaları + beklentisi değişen devir-d4a8-kdv-mahsup kopyalandı)
+| Koşu | TZ | Sonuç | Kırmızının nedeni (okundu) |
+|---|---|---|---|
+| ktb-eski-UTC | UTC | 13/26 kırmızı | sirayla: "yanıtta 'sirayla' yok (taban)", "kanca yok (taban)", POST .../sequential 404; d4a8: 'ne yapmalı'da düğme adımı yok; tur11: yetkisiz gözde 'Mal Tedarikçisi · 28.12.2026 · 1.200 çıkış · fatura' yok; (d)(b): Faturasız satırları farklı; kilit-cari: 'satır yok'; O2: 4/4 yeşil (bulgu yok — beklenen) |
+| ktb-eski-Eur | Europe/Istanbul | 13/26 kırmızı | aynı |
+| ktb-yeni-UTC / -Eur | iki TZ | 26/26 GEÇTİ | — |
+| ktb-e2e-sirayla-Eur / -UTC | iki TZ | 19/19 GEÇTİ | — |
+Kanıt: docs/kanit/2026-12-10/ktb-eski/, ktb-yeni-*, ktb-e2e-sirayla-*. Not: görev metni tabanı t252-d2-birlesim diyor; benim tabanım t252-ktb-taban (a95d08a5f — BM-KTB-0 belge commit'i, çalışma dalının ucu).
+
+## MUTANT TABLOSU (ayrı kopya /dev/shm/ktb-mut; uygulayıcı docs/kanit/2026-12-10/ktb-mutant/mut.py; iki TZ)
+| Mutant | Dosya | Test | UTC | İstanbul | Kırmızının nedeni |
+|---|---|---|---|---|---|
+| a1 önceki yıla dokunur (ay süzgeci yıl ≤) | routes/tax.mjs | ktb-sirayla | 4/6 kırmızı | 4/6 kırmızı | önceki yıl fişi / plan sayıları |
+| a2 aynı ayı iki kez (işlem içi etkin fiş denetimi kalkar) | routes/tax.mjs | ktb-sirayla (ilk hâli) | YAŞADI 6/6 | YAŞADI 6/6 | tek ay ön izlemesinin kendi engeli çift fişi zaten önlüyor; fark: öbür isteğin yazdığı ayda istek 'durdu' ile kesiliyor |
+| a2b aynı mutant, güçlendirilmiş test (durdu yok + atlanan ≥ 1) | routes/tax.mjs | ktb-sirayla | 5/6 kırmızı | 5/6 kırmızı | "a durdu: Haziran 2026 zaten mahsup edildi…" |
+| a3 engelde önceki ayları geri alır | routes/tax.mjs | ktb-sirayla | 5/6 kırmızı | 5/6 kırmızı | 'Mart KALIR' testi |
+| b1 kilit günü yerine bugün | lib/integrity.mjs | ktb-kilit-cari | 1/3 kırmızı | 1/3 kırmızı | 'satır yok' |
+| b2 yalnız tutar (tarihsiz toplam) | lib/integrity.mjs | ktb-kilit-cari | 1/3 kırmızı | 1/3 kırmızı | 'satır yok' |
+| c1 002 sıfırlaması 001'in dosyasına dokunur | app.mjs | ktb-o2 | 4/4 kırmızı | 4/4 kırmızı | 001 tablo farkı |
+| d1 devir satırı yine önce (summaryLast kalkar) | lib/receivable-aging.mjs | ktb-tur11-kabul | 4/8 kırmızı | 4/8 kırmızı | dilimler + Nakit Akış farkı |
+| d2 overview düzeltmesi geri (taban dosyası) | routes/overview.mjs | ktb-tur11-kabul | 4/8 kırmızı | 4/8 kırmızı | yetkisiz gözde Satış / Alış faturası yok |
+Yaşayan mutant: yok (a2'nin testi güçlendirildi — 4c945c8c5). Kanıt: docs/kanit/2026-12-10/ktb-mutant/.
+
+## KURU BİRLEŞİM (`git merge-tree --write-tree --name-only HEAD <uç>`, HEAD 53d24293d)
+| Hedef | Uç | Sonuç |
+|---|---|---|
+| claude/epic-thompson-w0lc2l | 32a680465 | çakışmasız |
+| claude/ajan-252-kta-x | f0ddf68a5 | çakışmasız |
+| claude/ajan-252-kta-hazir | 53cbdc316 | çakışmasız |
+| claude/ajan-252-cik | 4af093024 | çakışmasız |
