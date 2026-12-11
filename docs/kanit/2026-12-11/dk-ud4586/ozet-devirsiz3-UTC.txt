@@ -1,0 +1,12 @@
+== MB_KART
+  yeni  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=30000 mutabakat=ok
+  b506  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=30000 mutabakat=ok
+  eski  son    kart=[60000, 30000, 30000] pmk== taksit=2027-02-01:30000/0 2027-04-01:30000/30000 f=30000 d=40000 r=[0] isaret=[1] bakiye=70000 gecikmis=20000 mutabakat=ok
+== MB_KART_K
+  yeni  son    kart=[90000, 60000, 30000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/30000 f=30000 d=100000 r=[0] isaret=[1] bakiye=130000 gecikmis=50000 mutabakat=ok
+  b506  son    kart=[90000, 60000, 30000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/30000 f=30000 d=100000 r=[0] isaret=[1] bakiye=130000 gecikmis=50000 mutabakat=ok
+  eski  son    kart=[90000, 30000, 60000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/30000 2027-04-01:30000/30000 f=60000 d=70000 r=[0] isaret=[1] bakiye=130000 gecikmis=20000 mutabakat=ok
+== VADE
+  yeni  son    kart=[90000, 60000, 30000] pmk== taksit=2027-01-20:30000/0 2027-02-01:30000/0 2027-03-01:30000/30000 f=30000 d=100000 r=[0] isaret=[1] bakiye=130000 gecikmis=100000 mutabakat=ok
+  b506  son    kart=[90000, 60000, 30000] pmk== taksit=2027-01-20:30000/0 2027-02-01:30000/0 2027-03-01:30000/30000 f=30000 d=100000 r=[0] isaret=[1] bakiye=130000 gecikmis=100000 mutabakat=ok
+  eski  son    kart=[90000, 30000, 60000] pmk== taksit=2027-01-20:30000/0 2027-02-01:30000/30000 2027-03-01:30000/30000 f=60000 d=70000 r=[0] isaret=[1] bakiye=130000 gecikmis=70000 mutabakat=ok

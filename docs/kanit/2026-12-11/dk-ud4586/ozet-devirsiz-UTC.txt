@@ -1,0 +1,108 @@
+== B2
+  yeni  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  b506  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  eski  son    kart=[60000, 30000, 30000] pmk== taksit=2027-02-01:30000/0 2027-04-01:30000/30000 f=30000 d=40000 r=[0] isaret=[1] bakiye=70000 gecikmis=40000 mutabakat=ok
+== ZINCIR
+  yeni  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  b506  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  eski  son    kart=[60000, 30000, 30000] pmk== taksit=2027-02-01:30000/0 2027-04-01:30000/30000 f=30000 d=40000 r=[0] isaret=[1] bakiye=70000 gecikmis=40000 mutabakat=ok
+== ILERI
+  yeni  once   kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  yeni  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  b506  once   kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  b506  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  eski  once   kart=[60000, 30000, 30000] pmk== taksit=2027-02-01:30000/0 2027-04-01:30000/30000 f=30000 d=40000 r=[0] isaret=[1] bakiye=70000 gecikmis=40000 mutabakat=ok
+  eski  son    kart=[60000, 30000, 30000] pmk== taksit=2027-02-01:30000/0 2027-04-01:30000/30000 f=30000 d=40000 r=[0] isaret=[1] bakiye=70000 gecikmis=40000 mutabakat=ok
+== KS39
+  yeni  once   kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  yeni  kalkik kart=[90000, 30000, 60000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/30000 2027-04-01:30000/30000 f=60000 d=10000 r=[0] isaret=[1] bakiye=70000 gecikmis=10000 mutabakat=ok
+  yeni  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  b506  once   kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  b506  kalkik kart=[90000, 30000, 60000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/30000 2027-04-01:30000/30000 f=60000 d=10000 r=[0] isaret=[1] bakiye=70000 gecikmis=10000 mutabakat=ok
+  b506  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  eski  once   kart=[60000, 30000, 30000] pmk== taksit=2027-02-01:30000/0 2027-04-01:30000/30000 f=30000 d=40000 r=[0] isaret=[1] bakiye=70000 gecikmis=40000 mutabakat=ok
+  eski  kalkik kart=[60000, 30000, 30000] pmk== taksit=2027-02-01:30000/0 2027-04-01:30000/30000 f=30000 d=40000 r=[0] isaret=[1] bakiye=70000 gecikmis=40000 mutabakat=ok
+  eski  son    kart=[60000, 30000, 30000] pmk== taksit=2027-02-01:30000/0 2027-04-01:30000/30000 f=30000 d=40000 r=[0] isaret=[1] bakiye=70000 gecikmis=40000 mutabakat=ok
+== GERI
+  yeni  son    kart=[90000, 30000, 60000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/30000 2027-04-01:30000/30000 f=60000 d=10000 r=[0] isaret=[1] bakiye=70000 gecikmis=10000 mutabakat=ok
+  b506  son    kart=[90000, 30000, 60000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/30000 2027-04-01:30000/30000 f=60000 d=10000 r=[0] isaret=[1] bakiye=70000 gecikmis=10000 mutabakat=ok
+  eski  son    kart=[60000, 30000, 30000] pmk== taksit=2027-02-01:30000/0 2027-04-01:30000/30000 f=30000 d=40000 r=[0] isaret=[1] bakiye=70000 gecikmis=40000 mutabakat=ok
+== K2
+  yeni  son    kart=[90000, 60000, 30000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/30000 f=30000 d=100000 r=[0] isaret=[1] bakiye=130000 gecikmis=100000 mutabakat=ok
+  b506  son    kart=[90000, 60000, 30000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/30000 f=30000 d=100000 r=[0] isaret=[1] bakiye=130000 gecikmis=100000 mutabakat=ok
+  eski  son    kart=[90000, 30000, 60000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/30000 2027-04-01:30000/30000 f=60000 d=70000 r=[0] isaret=[1] bakiye=130000 gecikmis=70000 mutabakat=ok
+== K2_SONRA_TAHSIL
+  yeni  son    kart=[90000, 70000, 20000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/20000 f=20000 d=100000 r=[0] isaret=[1] bakiye=120000 gecikmis=100000 mutabakat=ok
+  b506  son    kart=[90000, 60000, 30000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/30000 f=30000 d=90000 r=[0] isaret=[1] bakiye=120000 gecikmis=90000 mutabakat=ok
+  eski  son    kart=[90000, 40000, 50000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/20000 2027-04-01:30000/30000 f=50000 d=70000 r=[0] isaret=[1] bakiye=120000 gecikmis=70000 mutabakat=ok
+== B2_SONRA_TAHSIL
+  yeni  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=60000 r=[0] isaret=[1] bakiye=60000 gecikmis=60000 mutabakat=ok
+  b506  son    kart=[90000, 60000, 30000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/30000 f=30000 d=30000 r=[0] isaret=[1] bakiye=60000 gecikmis=30000 mutabakat=ok
+  eski  son    kart=[50000, 40000, 10000] pmk== taksit=2027-02-01:30000/0 2027-04-01:20000/10000 f=50000 d=10000 r=[0] isaret=[1] bakiye=60000 gecikmis=10000 mutabakat=ok
+== IKI_IADE_12
+  yeni  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0, 0] isaret=[1, 1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  b506  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0, 0] isaret=[1, 1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  eski  son    kart=[60000, 30000, 30000] pmk== taksit=2027-02-01:30000/0 2027-04-01:30000/30000 f=30000 d=40000 r=[0, 0] isaret=[1, 1] bakiye=70000 gecikmis=40000 mutabakat=ok
+== IKI_IADE_21
+  yeni  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0, 0] isaret=[1, 1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  b506  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0, 0] isaret=[1, 1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  eski  son    kart=[60000, 30000, 30000] pmk== taksit=2027-02-01:30000/0 2027-04-01:30000/30000 f=30000 d=40000 r=[0, 0] isaret=[1, 1] bakiye=70000 gecikmis=40000 mutabakat=ok
+== KARMA_IADE
+  yeni  son    kart=[60000, 60000, 0] pmk== taksit=2027-02-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0, 0] isaret=[0, 1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  b506  son    kart=[60000, 60000, 0] pmk== taksit=2027-02-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0, 0] isaret=[0, 1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  eski  son    kart=[30000, 30000, 0] pmk== taksit=2027-02-01:30000/0 f=0 d=70000 r=[0, 0] isaret=[0, 1] bakiye=70000 gecikmis=70000 mutabakat=ok
+== T1
+  yeni  son    kart=[90000, 60000, 30000] pmk== taksit=2027-02-01:90000/30000 f=30000 d=100000 r=[0] isaret=[1] bakiye=130000 gecikmis=100000 mutabakat=ok
+  b506  son    kart=[90000, 60000, 30000] pmk== taksit=2027-02-01:90000/30000 f=30000 d=100000 r=[0] isaret=[1] bakiye=130000 gecikmis=100000 mutabakat=ok
+  eski  son    kart=[90000, 0, 90000] pmk== taksit=2027-02-01:90000/90000 f=90000 d=40000 r=[0] isaret=[1] bakiye=130000 gecikmis=40000 mutabakat=ok
+== T12
+  yeni  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:7500/0 2027-03-01:7500/0 2027-04-01:7500/0 2027-05-01:7500/0 2027-06-01:7500/0 2027-07-01:7500/0 2027-08-01:7500/0 2027-09-01:7500/0 2027-10-01:7500/0 2027-11-01:7500/0 2027-12-01:7500/0 2028-01-01:7500/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  b506  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:7500/0 2027-03-01:7500/0 2027-04-01:7500/0 2027-05-01:7500/0 2027-06-01:7500/0 2027-07-01:7500/0 2027-08-01:7500/0 2027-09-01:7500/0 2027-10-01:7500/0 2027-11-01:7500/0 2027-12-01:7500/0 2028-01-01:7500/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  eski  son    kart=[60000, 30000, 30000] pmk== taksit=2027-02-01:7500/0 2027-03-01:7500/0 2027-04-01:7500/0 2027-05-01:7500/0 2027-10-01:7500/7500 2027-11-01:7500/7500 2027-12-01:7500/7500 2028-01-01:7500/7500 f=30000 d=40000 r=[0] isaret=[1] bakiye=70000 gecikmis=40000 mutabakat=ok
+== T12_K
+  yeni  son    kart=[90000, 60000, 30000] pmk== taksit=2027-02-01:7500/0 2027-03-01:7500/0 2027-04-01:7500/0 2027-05-01:7500/0 2027-06-01:7500/0 2027-07-01:7500/0 2027-08-01:7500/0 2027-09-01:7500/0 2027-10-01:7500/7500 2027-11-01:7500/7500 2027-12-01:7500/7500 2028-01-01:7500/7500 f=30000 d=100000 r=[0] isaret=[1] bakiye=130000 gecikmis=100000 mutabakat=ok
+  b506  son    kart=[90000, 60000, 30000] pmk== taksit=2027-02-01:7500/0 2027-03-01:7500/0 2027-04-01:7500/0 2027-05-01:7500/0 2027-06-01:7500/0 2027-07-01:7500/0 2027-08-01:7500/0 2027-09-01:7500/0 2027-10-01:7500/7500 2027-11-01:7500/7500 2027-12-01:7500/7500 2028-01-01:7500/7500 f=30000 d=100000 r=[0] isaret=[1] bakiye=130000 gecikmis=100000 mutabakat=ok
+  eski  son    kart=[90000, 30000, 60000] pmk== taksit=2027-02-01:7500/0 2027-03-01:7500/0 2027-04-01:7500/0 2027-05-01:7500/0 2027-06-01:7500/7500 2027-07-01:7500/7500 2027-08-01:7500/7500 2027-09-01:7500/7500 2027-10-01:7500/7500 2027-11-01:7500/7500 2027-12-01:7500/7500 2028-01-01:7500/7500 f=60000 d=70000 r=[0] isaret=[1] bakiye=130000 gecikmis=70000 mutabakat=ok
+== PESIN
+  yeni  son    kart=[60000, 60000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  b506  son    kart=[60000, 60000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  eski  son    kart=[30000, 0, 30000] pmk== taksit=2027-03-01:30000/30000 f=30000 d=40000 r=[0] isaret=[1] bakiye=70000 gecikmis=40000 mutabakat=ok
+== PESIN_K
+  yeni  son    kart=[60000, 30000, 30000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/30000 f=30000 d=100000 r=[0] isaret=[1] bakiye=130000 gecikmis=100000 mutabakat=ok
+  b506  son    kart=[60000, 30000, 30000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/30000 f=30000 d=100000 r=[0] isaret=[1] bakiye=130000 gecikmis=100000 mutabakat=ok
+  eski  son    kart=[60000, 0, 60000] pmk== taksit=2027-02-01:30000/30000 2027-03-01:30000/30000 f=60000 d=70000 r=[0] isaret=[1] bakiye=130000 gecikmis=70000 mutabakat=ok
+== KISMI
+  yeni  son    kart=[90000, 75000, 15000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/15000 f=15000 d=None r=[0] isaret=[1] bakiye=15000 gecikmis=0 mutabakat=ok
+  b506  son    kart=[90000, 75000, 15000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/15000 f=15000 d=None r=[0] isaret=[1] bakiye=15000 gecikmis=0 mutabakat=ok
+  eski  son    kart=[90000, 75000, 15000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/15000 f=15000 d=None r=[0] isaret=[1] bakiye=15000 gecikmis=0 mutabakat=ok
+== KISMI_B
+  yeni  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=None r=[45000] isaret=[1] bakiye=-45000 gecikmis=0 mutabakat=ok
+  b506  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=None r=[45000] isaret=[1] bakiye=-45000 gecikmis=0 mutabakat=ok
+  eski  son    kart=[60000, 60000, 0] pmk== taksit=2027-02-01:30000/0 2027-04-01:30000/0 f=0 d=None r=[45000] isaret=[1] bakiye=-45000 gecikmis=0 mutabakat=ok
+== SONRA_KART_ONCE
+  yeni  son    kart=[90000, 60000, 30000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/30000 f=30000 d=100000 r=[0] isaret=[1] bakiye=130000 gecikmis=100000 mutabakat=ok
+  b506  son    kart=[90000, 60000, 30000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/30000 2027-04-01:30000/0 f=30000 d=100000 r=[0] isaret=[1] bakiye=130000 gecikmis=100000 mutabakat=ok
+  eski  son    kart=[90000, 30000, 60000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/30000 2027-04-01:30000/30000 f=60000 d=70000 r=[0] isaret=[1] bakiye=130000 gecikmis=70000 mutabakat=ok
+== SONRA_KART_ONCE_B
+  yeni  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  b506  son    kart=[90000, 60000, 30000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/30000 2027-04-01:30000/0 f=30000 d=40000 r=[0] isaret=[1] bakiye=70000 gecikmis=40000 mutabakat=ok
+  eski  son    kart=[60000, 30000, 30000] pmk== taksit=2027-02-01:30000/0 2027-04-01:30000/30000 f=30000 d=40000 r=[0] isaret=[1] bakiye=70000 gecikmis=40000 mutabakat=ok
+== K2_GERIODE
+  yeni  son    kart=[90000, 50000, 40000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/10000 2027-04-01:30000/30000 f=40000 d=100000 r=[0] isaret=[1] bakiye=140000 gecikmis=100000 mutabakat=ok
+  b506  son    kart=[90000, 50000, 40000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/10000 2027-04-01:30000/30000 f=40000 d=100000 r=[0] isaret=[1] bakiye=140000 gecikmis=100000 mutabakat=ok
+  eski  son    kart=[90000, 30000, 60000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/30000 2027-04-01:30000/30000 f=60000 d=80000 r=[0] isaret=[1] bakiye=140000 gecikmis=80000 mutabakat=ok
+== ALIS_B2
+  yeni  HATA fatura 2026-11-01: 400 {"ok":false,"error":"Tedarikçinin fatura numarasını yazın (faturanın üstündeki No).","code":"invoice-invalid","field":"number"}
+  b506  HATA fatura 2026-11-01: 400 {"ok":false,"error":"Tedarikçinin fatura numarasını yazın (faturanın üstündeki No).","code":"invoice-invalid","field":"number"}
+  eski  HATA fatura 2026-11-01: 400 {"ok":false,"error":"Tedarikçinin fatura numarasını yazın (faturanın üstündeki No).","code":"invoice-invalid","field":"number"}
+== ALIS_K2
+  yeni  HATA fatura 2026-11-01: 400 {"ok":false,"error":"Tedarikçinin fatura numarasını yazın (faturanın üstündeki No).","code":"invoice-invalid","field":"number"}
+  b506  HATA fatura 2026-11-01: 400 {"ok":false,"error":"Tedarikçinin fatura numarasını yazın (faturanın üstündeki No).","code":"invoice-invalid","field":"number"}
+  eski  HATA fatura 2026-11-01: 400 {"ok":false,"error":"Tedarikçinin fatura numarasını yazın (faturanın üstündeki No).","code":"invoice-invalid","field":"number"}
+== SIL
+  yeni  silYanit=200 {"id":"invoice-1aef18f3-fd24-4708-9acb-fba66b77a044","number":"IAD2027000000001","status":"cancelled"}
+  yeni  son    kart=[90000, 30000, 60000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/30000 2027-04-01:30000/30000 f=60000 d=100000 r=[] isaret=[] bakiye=160000 gecikmis=100000 mutabakat=ok
+  b506  silYanit=200 {"id":"invoice-eb1b32e4-bd57-4101-bd97-aa3be1d3d2b0","number":"IAD2027000000001","status":"cancelled"}
+  b506  son    kart=[90000, 30000, 60000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/30000 2027-04-01:30000/30000 f=60000 d=100000 r=[] isaret=[] bakiye=160000 gecikmis=100000 mutabakat=ok
+  eski  silYanit=200 {"id":"invoice-8f38b48e-e67f-4462-8614-63fec000cdb5","number":"IAD2027000000001","status":"cancelled"}
+  eski  son    kart=[90000, 30000, 60000] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/30000 2027-04-01:30000/30000 f=60000 d=100000 r=[] isaret=[] bakiye=160000 gecikmis=100000 mutabakat=ok

@@ -1,0 +1,19 @@
+== FAZLA_K2
+  yeni  HATA faturaya bağlı tahsilat: 409 {"ok":false,"error":"Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite yazın: cari kartında + Tahsilat → Taksite Yaz."}
+  b506  HATA faturaya bağlı tahsilat: 409 {"ok":false,"error":"Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite yazın: cari kartında + Tahsilat → Taksite Yaz."}
+  eski  HATA faturaya bağlı tahsilat: 409 {"ok":false,"error":"Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite yazın: cari kartında + Tahsilat → Taksite Yaz."}
+== FAZLA_B2
+  yeni  HATA faturaya bağlı tahsilat: 409 {"ok":false,"error":"Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite yazın: cari kartında + Tahsilat → Taksite Yaz."}
+  b506  HATA faturaya bağlı tahsilat: 409 {"ok":false,"error":"Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite yazın: cari kartında + Tahsilat → Taksite Yaz."}
+  eski  HATA faturaya bağlı tahsilat: 409 {"ok":false,"error":"Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite yazın: cari kartında + Tahsilat → Taksite Yaz."}
+== DUZENLE_FATURA
+  yeni  once   kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=130000 gecikmis=70000 mutabakat=ok
+  yeni  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=130000 gecikmis=70000 mutabakat=ok
+  b506  once   kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=130000 gecikmis=70000 mutabakat=ok
+  b506  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=130000 gecikmis=70000 mutabakat=ok
+  eski  once   kart=[60000, 30000, 30000] pmk== taksit=2027-02-01:30000/0 2027-04-01:30000/30000 f=30000 d=40000 r=[0] isaret=[1] bakiye=130000 gecikmis=40000 mutabakat=ok
+  eski  son    kart=[60000, 30000, 30000] pmk== taksit=2027-02-01:30000/0 2027-04-01:30000/30000 f=30000 d=40000 r=[0] isaret=[1] bakiye=130000 gecikmis=40000 mutabakat=ok
+== DUZENLE_TARIH
+  yeni  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  b506  son    kart=[90000, 90000, 0] pmk== taksit=2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0 f=0 d=70000 r=[0] isaret=[1] bakiye=70000 gecikmis=70000 mutabakat=ok
+  eski  son    kart=[60000, 30000, 30000] pmk== taksit=2027-02-01:30000/0 2027-04-01:30000/30000 f=30000 d=40000 r=[0] isaret=[1] bakiye=70000 gecikmis=40000 mutabakat=ok

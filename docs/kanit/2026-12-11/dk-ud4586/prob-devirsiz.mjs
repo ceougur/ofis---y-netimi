@@ -115,6 +115,71 @@ const iadeDuzenle = async (api, ids, R, qty) => {
 S.K2_KALKIK = async ctx => { const ids = await kur(ctx.api, { diger: 1000 }); await lockTo(ctx.api, "2026-12-31"); const R = await iade(ctx.api, ids, 1); await lockTo(ctx.api, ""); return { kalkik: await oku(ctx, ids, [R]) }; };
 S.KS39_DUZENLE = async ctx => { const ids = await kur(ctx.api, { diger: 1000 }); await lockTo(ctx.api, "2026-12-31"); const R = await iade(ctx.api, ids, 3); await lockTo(ctx.api, ""); await iadeDuzenle(ctx.api, ids, R, 3); const kalkik = await oku(ctx, ids, [R]); await lockTo(ctx.api, "2026-12-31"); const son = await oku(ctx, ids, [R]); ctx = await ctx.restart(); return { kalkik, son, acilis: await oku(ctx, ids, [R]) }; };
 S.KS39_ACILIS = async ctx => { const ids = await kur(ctx.api, { diger: 1000 }); await lockTo(ctx.api, "2026-12-31"); const R = await iade(ctx.api, ids, 3); await lockTo(ctx.api, ""); ctx = await ctx.restart(); const kalkikAcilis = await oku(ctx, ids, [R]); await lockTo(ctx.api, "2026-12-31"); const son = await oku(ctx, ids, [R]); ctx = await ctx.restart(); return { kalkikAcilis, son, acilis: await oku(ctx, ids, [R]) }; };
+// (b) carinin kapsayan Mevcut Borç kartı (D'yi taşır, 2 × 500, ilk vade 05.01.2027) + F'nin kendi kartı; iade 900 → artan bağsız (MB kartının en eski taksiti), uzantı MB kartına uzanmaz
+S.MB_KART = async ctx => {
+  const ids = await kur(ctx.api, { diger: 1000 });
+  const mb = await ok("MB", ctx.api.post("/api/workspace/plans", { name: "Sonda Cari", registeredOn: "2026-11-02", total: "1000", accountId: ids.C, mode: "auto", count: "2", firstDue: "2027-01-05", coversBalance: true }));
+  const MB = mb.id ?? mb.plan?.id;
+  await lockTo(ctx.api, "2026-12-31");
+  const R = await iade(ctx.api, ids, 3);
+  const out = await oku(ctx, ids, [R]);
+  const p = await ok("MB", ctx.api.get(`/api/workspace/plans/${MB}`));
+  const t = p.totals || p.plan?.totals || {};
+  out.mb = [kurus(t.total), kurus(t.paid), kurus(t.remaining)];
+  out.mbTaksit = (p.items || p.plan?.items || []).map(i => `${i.dueDate}:${kurus(i.amount)}/${kurus(i.remaining)}`).join(" ");
+  return { son: out };
+};
+S.MB_KART_K = async ctx => {
+  const ids = await kur(ctx.api, { diger: 1000 });
+  const mb = await ok("MB", ctx.api.post("/api/workspace/plans", { name: "Sonda Cari", registeredOn: "2026-11-02", total: "1000", accountId: ids.C, mode: "auto", count: "2", firstDue: "2027-01-05", coversBalance: true }));
+  const MB = mb.id ?? mb.plan?.id;
+  await lockTo(ctx.api, "2026-12-31");
+  const R = await iade(ctx.api, ids, 1);
+  const out = await oku(ctx, ids, [R]);
+  const p = await ok("MB", ctx.api.get(`/api/workspace/plans/${MB}`));
+  const t = p.totals || p.plan?.totals || {};
+  out.mb = [kurus(t.total), kurus(t.paid), kurus(t.remaining)];
+  out.mbTaksit = (p.items || p.plan?.items || []).map(i => `${i.dueDate}:${kurus(i.amount)}/${kurus(i.remaining)}`).join(" ");
+  return { son: out };
+};
+// (b) taksit vadesi sonradan değişir (kilitten ÖNCE: 3. taksit 01.04 → 20.01.2027 — en eski vade artık 3. taksit); K2 iadesi 300 en eski VADEYİ kapatmalı
+S.VADE = async ctx => {
+  const ids = await kur(ctx.api, { diger: 1000 });
+  const p = await ok("kart", ctx.api.get(`/api/workspace/plans/${ids.P}`));
+  const items = p.items || p.plan?.items || [];
+  const third = items.find(i => i.dueDate === "2027-04-01");
+  await ok("vade değiştir", ctx.api.put(`/api/workspace/plans/${ids.P}/items/${third.id}`, { dueDate: "2027-01-20", amount: third.amount, note: "" }));
+  await lockTo(ctx.api, "2026-12-31");
+  const R = await iade(ctx.api, ids, 1);
+  return { son: await oku(ctx, ids, [R]) };
+};
+
+// (b) iadeden önce fazla ödenmiş fatura: F'ye bağlı tahsilat 200 (kart tutarken faturanın gösterilen açığı 0 → fazla) — iadeden GELMEYEN fazla bugünkü gibi düşülür
+const bagli = (api, ids, date, amount) => ok("faturaya bağlı tahsilat", api.post(`/api/workspace/accounts/${ids.C}/entries`, { kind: "in", amount: String(amount), date, method: "cash", cashForce: true, similarOk: true, invoiceId: ids.F, note: "bağlı" }));
+S.FAZLA_K2 = async ctx => { const ids = await kur(ctx.api, { diger: 1000 }); await bagli(ctx.api, ids, "2026-12-12", 200); const once = await oku(ctx, ids, []); await lockTo(ctx.api, "2026-12-31"); const R = await iade(ctx.api, ids, 1); return { once, son: await oku(ctx, ids, [R]) }; };
+S.FAZLA_B2 = async ctx => { const ids = await kur(ctx.api, { diger: 1000 }); await bagli(ctx.api, ids, "2026-12-12", 200); const once = await oku(ctx, ids, []); await lockTo(ctx.api, "2026-12-31"); const R = await iade(ctx.api, ids, 3); return { once, son: await oku(ctx, ids, [R]) }; };
+// (a) iadenin bağlı faturası Düzenle'yle değişir: F (3 adet) → F2 (aynı carinin ikinci taksitli faturası, 3 × 300, 10.12 tahsilat 300)
+S.DUZENLE_FATURA = async ctx => {
+  const ids = await kur(ctx.api, { diger: 1000 });
+  const f2 = await ok("F2", ctx.api.post("/api/workspace/invoices", { kind: "sale", accountId: ids.C, issueDate: "2026-12-02", lines: [{ name: "İkinci", qty: 3, unitPrice: 300, discountRate: 0, vatRate: 0 }], payment: { ...pay, rest: "installments", installments: { count: 3, firstDue: "2027-02-01" } }, force: true, cashForce: true }));
+  const P2 = f2.planId || f2.plan?.id; const line2 = f2.lines?.[0]?.id || (await ok("F2", ctx.api.get(`/api/workspace/invoices/${f2.id}`))).lines[0].id;
+  await ok("F2 kart tahsilatı", ctx.api.post(`/api/workspace/plans/${P2}/entries`, { kind: "in", amount: "300", method: "cash", date: "2026-12-10", cashForce: true }));
+  await lockTo(ctx.api, "2026-12-31");
+  const R = await iade(ctx.api, ids, 3);
+  const once = await oku(ctx, ids, [R]);
+  const ret = await ok("iade", ctx.api.get(`/api/workspace/invoices/${R}`));
+  const ed = await ctx.api.post(`/api/workspace/invoices/${R}/edit`, { kind: "sale_return", accountId: ids.C, originalId: f2.id, number: ret.number, issueDate: "2027-01-10", lines: [{ originLineId: line2, qty: 3 }], payment: {}, force: true, cashForce: true });
+  const son = await oku(ctx, ids, [ed.data?.id || R]);
+  const p2 = await ok("kart2", ctx.api.get(`/api/workspace/plans/${P2}`)); const t2 = p2.totals || p2.plan?.totals || {};
+  son.kart2 = [kurus(t2.total), kurus(t2.paid), kurus(t2.remaining)];
+  son.taksit2 = (p2.items || p2.plan?.items || []).map(i => `${i.dueDate}:${kurus(i.amount)}/${kurus(i.remaining)}`).join(" ");
+  son.f2 = kurus((await ok("F2", ctx.api.get(`/api/workspace/invoices/${f2.id}`))).open);
+  son.duzenle = `${ed.status} ${JSON.stringify(ed.data).slice(0, 120)}`;
+  return { once, son };
+};
+// (a) iadenin tarihi Düzenle'yle değişir (10.01 → 05.01, kilitten sonra)
+S.DUZENLE_TARIH = async ctx => { const ids = await kur(ctx.api, { diger: 1000 }); await lockTo(ctx.api, "2026-12-31"); const R = await iade(ctx.api, ids, 3); const ret = await ok("iade", ctx.api.get(`/api/workspace/invoices/${R}`)); const ed = await ctx.api.post(`/api/workspace/invoices/${R}/edit`, { kind: "sale_return", accountId: ids.C, originalId: ids.F, number: ret.number, issueDate: "2027-01-05", lines: [{ originLineId: ids.line, qty: 3 }], payment: {}, force: true, cashForce: true }); const son = await oku(ctx, ids, [R]); son.duzenle = ed.status; return { son }; };
+
 for (const name of ["SONRA_KART_ONCE_B", "KARMA_IADE", "IKI_IADE_12", "K2_GERIODE", "KISMI_B", "PESIN", "T12", "K2_SONRA_TAHSIL"]) {
   const base = S[name];
   S[`${name}_ACILIS`] = async ctx => { const out = await base(ctx); const { ids, R } = LAST; ctx = await ctx.restart(); out.acilis = await oku(ctx, ids, R); return out; };
