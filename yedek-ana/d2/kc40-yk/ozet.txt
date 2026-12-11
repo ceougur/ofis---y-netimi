@@ -6,3 +6,7 @@
 15:51:15 BİTTİ kc40yk-eski-kirmizi-UTC çıkış 0; [kanit] kc40yk-eski-kirmizi-UTC: GEÇTİ · çıkış 0 · 27/27 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
     TOPLAM kırmızı 27 · yeşil 0
     [kanit] kc40yk-eski-kirmizi-UTC: GEÇTİ · çıkış 0 · 27/27 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+15:51:17 BAŞLA kc40yk-g3-UTC (TZ=UTC) yük 0.48 0.50 0.90
+15:51:53 BİTTİ kc40yk-g3-UTC çıkış 0; [kanit] kc40yk-g3-UTC: GEÇTİ · çıkış 0 · 338/338 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+    G3 — koşu 338, farklı koşu 7
+    [kanit] kc40yk-g3-UTC: GEÇTİ · çıkış 0 · 338/338 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
