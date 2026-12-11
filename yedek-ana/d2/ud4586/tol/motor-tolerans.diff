@@ -1,0 +1,63 @@
+diff --git a/test/mutabakat/motor.mjs b/test/mutabakat/motor.mjs
+index 389d120dd..8cba2dd14 100644
+--- a/test/mutabakat/motor.mjs
++++ b/test/mutabakat/motor.mjs
+@@ -138,6 +138,30 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
+   // 2.5.0 Ç5-B kapanış düzeltmesi (S129 = A): programın kart yanıtında totals.paid GÖSTERİLEN (tek kuyruk) sayıdır; kartın KENDİ tahsilatı totals.ownPaid — model kart
+   // tahsilatlarını sayar, onunla karşılaştırılır (eski sürüm kodunu süren koşularda alan yoktur: totals.paid zaten kartın kendi hesabıdır).
+   const ownPaidOf = p => p.totals.ownPaid ?? p.totals.paid;
++  // UD4586 TOLERANS — YALNIZ YEREL KEŞİF KOŞUSU (depoya GİRMEZ; kanıt değil): kilitten sonra yazılmış işaretli iadesi olan faturanın kendi kartı (BM-UD4586-YU sınıfı) benimsenir, koşu sürer.
++  const udTol = process.env.UD_TOL === "1";
++  const udKept = invId => !!invId && [...M.invoices.values()].some(x => x.kind === "sale_return" && x.status === "issued" && x.originalId === invId && x.lockKept);
++  const udLog = s => { if (udTol) console.error(`UDTOL ${s}`); };
++  const udTolKart = (p, m) => {
++    if (!udTol || !udKept(m.invoiceId)) return false;
++    const got = centsOf(p.totals.total);
++    if (centsOf(ownPaidOf(p)) !== m.paid || got < Math.max(0, m.paid) || got > m.total) return false;
++    udLog(`kart ${p.id} fatura ${m.invoiceId}: program ${p.totals.total}/${ownPaidOf(p)} model ${tl(m.total)}/${tl(m.paid)} durum ${p.status}/${m.status} -> benimsendi`);
++    m.total = got;
++    if (p.status === "closed" && got === Math.max(0, m.paid)) m.status = "closed";
++    return true;
++  };
++  const udTolDurum = (p, m) => {
++    if (!udTol || !udKept(m.invoiceId)) return false;
++    udLog(`kart ${p.id} durum program ${p.status} model ${m.status} -> benimsendi`);
++    m.status = p.status === "closed" ? "closed" : (m.status === "closed" ? "active" : m.status);
++    return true;
++  };
++  const udTolKalan = (m, want, left, inv) => {
++    if (!udTol || !udKept(m.invoiceId)) return false;
++    udLog(`fatura ${inv.number} acik ${inv.open}: hedef ${tl(want)} != kart kalani ${tl(left)} -> atlandi`);
++    return true;
++  };
+   // v2.0.24: taksitli faturanın kendi kartı faturanın açığını izler (iade, iade iptali, kart tahsilatı/iadesi/silmesi sonrası).
+   // Bağımsız hesap (v2.1.0, Canlı Hata 2): hedef = max(0, taksite kalan − kartın net tahsilatı − iadeler + geri ödenen) —
+   // geri ödeme önce iadenin faturayı aşıp avansa dönen kısmından düşülür (2.0.24–2.0.26 kodu ve bu model açığı 0'da kırpıp
+@@ -446,7 +470,8 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
+           m.total = got;
+         }
+       }
+-      if (centsOf(p.totals.total) !== m.total || centsOf(ownPaidOf(p)) !== m.paid) {
++      if ((centsOf(p.totals.total) !== m.total || centsOf(ownPaidOf(p)) !== m.paid) && udTolKart(p, m)) { /* UD4586 TOLERANS */ }
++      else if (centsOf(p.totals.total) !== m.total || centsOf(ownPaidOf(p)) !== m.paid) {
+         // Teşhis için kartın taksitleri ve tahsilatları da yazılır (hangi satırın saptığı görünsün).
+         const d = (await api("GET", `/api/workspace/plans/${p.id}`)).data || {};
+         const items = (d.items || d.ledger?.items || []).map(i => `${i.dueDate}:${i.amount}/${i.paid ?? i.paidAmount ?? "-"}`).join(" ");
+@@ -456,7 +481,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
+         if (inv) problems.push(`  fatura ${inv.number} ${inv.issueDate}: ödenecek ${inv.payable} açık ${inv.open} ödenen ${inv.paid} · kapatanlar ${(inv.closers || []).map(c => `${c.date}:${c.amount}:${c.mode}:${c.label}`).join(" | ")}`);
+         problems.push(`Taksit kartı ${p.name} (${p.id}, fatura ${d.invoiceId || d.invoice?.number || "-"}, durum ${p.status}): program ${p.totals.total}/${ownPaidOf(p)} · model ${tl(m.total)}/${tl(m.paid)} · taksitler [${items}] · tahsilatlar [${ents}]`);
+       }
+-      if ((p.status === "closed") !== (m.status === "closed")) problems.push(`Taksit kartı ${p.name}: durum ${p.status} · model ${m.status}`);
++      if ((p.status === "closed") !== (m.status === "closed") && !udTolDurum(p, m)) problems.push(`Taksit kartı ${p.name}: durum ${p.status} · model ${m.status}`);
+       // Yukarı yönlü pay (over) yalnız iadenin ardından programın ilk gözlemine kadar geçerli; gözlendikten sonra kalkar.
+       m.over = 0;
+     }
+@@ -491,7 +516,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
+         const closedMinor = (inv.closers || []).reduce((sum, c) => sum + centsOf(c.amount), 0);
+         if (centsOf(inv.open) + closedMinor < centsOf(inv.tryPayable) - 1) problems.push(`Taksitli fatura ${inv.number}: açık ${inv.open} + kapatanlar ${tl(closedMinor)} < ödenecek ${inv.tryPayable} (alt sınır: kapanan her kuruşun kapatanı olmalı) · kapatanlar ${(inv.closers || []).map(c => `${c.date}:${c.amount}:${c.label}`).join(" | ")}`);
+       }
+-      if (Math.abs(want - left) > 1) problems.push(`Taksitli fatura ${inv.number}: açık ${inv.open} (geri ödenen ${tl(refunds)}) ≠ kartın kalanı ${tl(left)} · kapatanlar ${(inv.closers || []).map(c => `${c.date}:${c.amount}:${c.label}`).join(" | ")}`);
++      if (Math.abs(want - left) > 1 && !udTolKalan(m, want, left, inv)) problems.push(`Taksitli fatura ${inv.number}: açık ${inv.open} (geri ödenen ${tl(refunds)}) ≠ kartın kalanı ${tl(left)} · kapatanlar ${(inv.closers || []).map(c => `${c.date}:${c.amount}:${c.label}`).join(" | ")}`);
+     }
+     // Fatura: her belge programda ve modelde aynı durumda, aynı TL ödenecekle; programda olup modelde olmayan (yetim) belge yok.
+     const invs = (await api("GET", "/api/workspace/invoices?tab=all&limit=5000")).data.invoices || [];

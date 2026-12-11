@@ -1,0 +1,2 @@
+07:25:32 BAŞLA 1M veri üretimi kod 1289379b6 yük 3.83 4.79 4.54
+07:35:39 BİTTİ 1M veri üretimi çıkış 0; 3.0G; disk boş 33G

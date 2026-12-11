@@ -1,0 +1,19 @@
+{
+  "target": 1000000,
+  "companies": {
+    "001": {
+      "copies": 1050,
+      "seedMoney": 952,
+      "money": 834652,
+      "rows": 4071941,
+      "seconds": 170
+    },
+    "002": {
+      "copies": 286,
+      "seedMoney": 349,
+      "money": 82431,
+      "rows": 471775,
+      "seconds": 15
+    }
+  }
+}
