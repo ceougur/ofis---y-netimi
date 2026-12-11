@@ -1,0 +1,15 @@
+12:14:05 BAŞLADI commit 4a40408b3; değişen kod (e8f58a955..4a40408b3):  3 files changed, 43 insertions(+), 3 deletions(-)
+12:14:05 BAŞLA UTC yük 2.95 3.92 4.71
+12:14:20 BİTTİ UTC çıkış 0 — [kanit] hayalet3-UTC: GEÇTİ · çıkış 0 · 16/16 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 4a40408 +2 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+    # tests 16
+    # pass 16
+    # fail 0
+    # cancelled 0
+    # skipped 0
+12:14:20 BAŞLA IST yük 2.81 3.84 4.67
+12:14:34 BİTTİ IST çıkış 0 — [kanit] hayalet3-IST: GEÇTİ · çıkış 0 · 16/16 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 4a40408 +2 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+    # tests 16
+    # pass 16
+    # fail 0
+    # cancelled 0
+    # skipped 0

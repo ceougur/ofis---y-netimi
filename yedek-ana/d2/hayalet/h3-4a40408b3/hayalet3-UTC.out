@@ -1,0 +1,193 @@
+TAP version 13
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ana oturum — hayalet3: yeniden kilitte taksit dağılımı ve gecikmiş; kilitli kartta K8 (yeni ↔ onceki ↔ son aday ↔ v2.5.1)
+    # Subtest: yeni · B2 · yok
+    ok 1 - yeni · B2 · yok
+      ---
+      duration_ms: 833.378678
+      type: 'test'
+      ...
+    # {"surum":"yeni","veri":"B2","eylem":"yok","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"kilitSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"acilisSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"onarim":{"ownCardRepair":{"fixed":0,"locked":0},"voucherRepair":null,"snapshotRepair":{"action":"none","pending":false,"damaged":false}},"tahsilatDene":{"status":200,"code":null,"ileti":""},"tahsilatSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":60000,"bakiye":60000,"gecikmis":60000}}
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: yeni · B2 · kaldir-sonra-31.12
+    ok 2 - yeni · B2 · kaldir-sonra-31.12
+      ---
+      duration_ms: 870.161396
+      type: 'test'
+      ...
+    # {"surum":"yeni","veri":"B2","eylem":"kaldir-sonra-31.12","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"kilitSonrasi":{"db":[90000,"2027-02-01:90000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"acilisSonrasi":{"db":[90000,"2027-02-01:90000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"onarim":{"ownCardRepair":{"fixed":0,"locked":0},"voucherRepair":null,"snapshotRepair":{"action":"none","pending":false,"damaged":false}},"tahsilatDene":{"status":200,"code":null,"ileti":""},"tahsilatSonrasi":{"db":[90000,"2027-02-01:90000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":60000,"bakiye":60000,"gecikmis":60000}}
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: onceki · B2 · yok
+    ok 3 - onceki · B2 · yok
+      ---
+      duration_ms: 1176.308784
+      type: 'test'
+      ...
+    # {"surum":"onceki","veri":"B2","eylem":"yok","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"kilitSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"acilisSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"onarim":{"ownCardRepair":{"fixed":0,"locked":0},"voucherRepair":null,"snapshotRepair":{"action":"none","pending":false,"damaged":false}},"tahsilatDene":{"status":200,"code":null,"ileti":""},"tahsilatSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":60000,"bakiye":60000,"gecikmis":60000}}
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: onceki · B2 · kaldir-sonra-31.12
+    ok 4 - onceki · B2 · kaldir-sonra-31.12
+      ---
+      duration_ms: 924.709952
+      type: 'test'
+      ...
+    # {"surum":"onceki","veri":"B2","eylem":"kaldir-sonra-31.12","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"kilitSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"acilisSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"onarim":{"ownCardRepair":{"fixed":0,"locked":0},"voucherRepair":null,"snapshotRepair":{"action":"none","pending":false,"damaged":false}},"tahsilatDene":{"status":200,"code":null,"ileti":""},"tahsilatSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":60000,"bakiye":60000,"gecikmis":60000}}
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: taban · B2 · yok
+    ok 5 - taban · B2 · yok
+      ---
+      duration_ms: 1690.149052
+      type: 'test'
+      ...
+    # {"surum":"taban","veri":"B2","eylem":"yok","tz":"UTC","isaret":1,"kilitli":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":40000,"bakiye":70000,"gecikmis":40000},"kilitSonrasi":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":40000,"bakiye":70000,"gecikmis":40000},"acilisSonrasi":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":40000,"bakiye":70000,"gecikmis":40000},"onarim":{"ownCardRepair":{"fixed":0,"locked":0},"voucherRepair":null,"snapshotRepair":{"action":"none","pending":false,"damaged":false}},"tahsilatDene":{"status":200,"code":null,"ileti":""},"tahsilatSonrasi":{"db":[50000,"2027-02-01:30000 2027-04-01:20000"],"kart":[50000,40000,10000],"acikTaksit":"2027-04-01:10000","f":50000,"d":10000,"bakiye":60000,"gecikmis":10000}}
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: taban · B2 · kaldir-sonra-31.12
+    ok 6 - taban · B2 · kaldir-sonra-31.12
+      ---
+      duration_ms: 1131.882535
+      type: 'test'
+      ...
+    # {"surum":"taban","veri":"B2","eylem":"kaldir-sonra-31.12","tz":"UTC","isaret":1,"kilitli":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":40000,"bakiye":70000,"gecikmis":40000},"kilitSonrasi":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":40000,"bakiye":70000,"gecikmis":40000},"acilisSonrasi":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":40000,"bakiye":70000,"gecikmis":40000},"onarim":{"ownCardRepair":{"fixed":0,"locked":0},"voucherRepair":null,"snapshotRepair":{"action":"none","pending":false,"damaged":false}},"tahsilatDene":{"status":200,"code":null,"ileti":""},"tahsilatSonrasi":{"db":[50000,"2027-02-01:30000 2027-04-01:20000"],"kart":[50000,40000,10000],"acikTaksit":"2027-04-01:10000","f":50000,"d":10000,"bakiye":60000,"gecikmis":10000}}
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: v251 · B2 · yok
+    ok 7 - v251 · B2 · yok
+      ---
+      duration_ms: 1015.543225
+      type: 'test'
+      ...
+    # {"surum":"v251","veri":"B2","eylem":"yok","tz":"UTC","isaret":null,"kilitli":{"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"kilitSonrasi":{"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"acilisSonrasi":{"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"onarim":{"ownCardRepair":{"fixed":0,"locked":0},"voucherRepair":null,"snapshotRepair":{"action":"none","pending":false,"damaged":false}},"tahsilatDene":{"status":409,"code":"plan-paid","ileti":"Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans)"}}
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: v251 · B2 · kaldir-sonra-31.12
+    ok 8 - v251 · B2 · kaldir-sonra-31.12
+      ---
+      duration_ms: 784.407182
+      type: 'test'
+      ...
+    # {"surum":"v251","veri":"B2","eylem":"kaldir-sonra-31.12","tz":"UTC","isaret":null,"kilitli":{"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"kilitSonrasi":{"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"acilisSonrasi":{"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"onarim":{"ownCardRepair":{"fixed":0,"locked":0},"voucherRepair":null,"snapshotRepair":{"action":"none","pending":false,"damaged":false}},"tahsilatDene":{"status":409,"code":"plan-paid","ileti":"Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans)"}}
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: yeni · B3 · yok
+    ok 9 - yeni · B3 · yok
+      ---
+      duration_ms: 668.994536
+      type: 'test'
+      ...
+    # {"surum":"yeni","veri":"B3","eylem":"yok","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"kilitSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"acilisSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"onarim":{"ownCardRepair":{"fixed":0,"locked":0},"voucherRepair":null,"snapshotRepair":{"action":"none","pending":false,"damaged":false}},"tahsilatDene":{"status":200,"code":null,"ileti":""},"tahsilatSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,40000,50000],"acikTaksit":"2027-03-01:20000 2027-04-01:30000","f":50000,"d":100000,"bakiye":150000,"gecikmis":120000}}
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: yeni · B3 · kaldir-sonra-31.12
+    ok 10 - yeni · B3 · kaldir-sonra-31.12
+      ---
+      duration_ms: 867.790683
+      type: 'test'
+      ...
+    # {"surum":"yeni","veri":"B3","eylem":"kaldir-sonra-31.12","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"kilitSonrasi":{"db":[90000,"2027-03-01:30000 2027-04-01:60000"],"kart":[90000,30000,60000],"acikTaksit":"2027-04-01:60000","f":60000,"d":100000,"bakiye":160000,"gecikmis":100000},"acilisSonrasi":{"db":[90000,"2027-03-01:30000 2027-04-01:60000"],"kart":[90000,30000,60000],"acikTaksit":"2027-04-01:60000","f":60000,"d":100000,"bakiye":160000,"gecikmis":100000},"onarim":{"ownCardRepair":{"fixed":0,"locked":0},"voucherRepair":null,"snapshotRepair":{"action":"none","pending":false,"damaged":false}},"tahsilatDene":{"status":200,"code":null,"ileti":""},"tahsilatSonrasi":{"db":[90000,"2027-03-01:30000 2027-04-01:60000"],"kart":[90000,40000,50000],"acikTaksit":"2027-04-01:50000","f":50000,"d":100000,"bakiye":150000,"gecikmis":100000}}
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: onceki · B3 · yok
+    ok 11 - onceki · B3 · yok
+      ---
+      duration_ms: 693.080172
+      type: 'test'
+      ...
+    # {"surum":"onceki","veri":"B3","eylem":"yok","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"kilitSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"acilisSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"onarim":{"ownCardRepair":{"fixed":0,"locked":0},"voucherRepair":null,"snapshotRepair":{"action":"none","pending":false,"damaged":false}},"tahsilatDene":{"status":200,"code":null,"ileti":""},"tahsilatSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,40000,50000],"acikTaksit":"2027-03-01:20000 2027-04-01:30000","f":50000,"d":100000,"bakiye":150000,"gecikmis":120000}}
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: onceki · B3 · kaldir-sonra-31.12
+    ok 12 - onceki · B3 · kaldir-sonra-31.12
+      ---
+      duration_ms: 899.865148
+      type: 'test'
+      ...
+    # {"surum":"onceki","veri":"B3","eylem":"kaldir-sonra-31.12","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"kilitSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"acilisSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"onarim":{"ownCardRepair":{"fixed":0,"locked":0},"voucherRepair":null,"snapshotRepair":{"action":"none","pending":false,"damaged":false}},"tahsilatDene":{"status":200,"code":null,"ileti":""},"tahsilatSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,40000,50000],"acikTaksit":"2027-03-01:20000 2027-04-01:30000","f":50000,"d":100000,"bakiye":150000,"gecikmis":120000}}
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: taban · B3 · yok
+    ok 13 - taban · B3 · yok
+      ---
+      duration_ms: 665.860726
+      type: 'test'
+      ...
+    # {"surum":"taban","veri":"B3","eylem":"yok","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,0,90000],"acikTaksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","f":90000,"d":70000,"bakiye":160000,"gecikmis":130000},"kilitSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,0,90000],"acikTaksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","f":90000,"d":70000,"bakiye":160000,"gecikmis":130000},"acilisSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,0,90000],"acikTaksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","f":90000,"d":70000,"bakiye":160000,"gecikmis":130000},"onarim":{"ownCardRepair":{"fixed":0,"locked":0},"voucherRepair":null,"snapshotRepair":{"action":"none","pending":false,"damaged":false}},"tahsilatDene":{"status":200,"code":null,"ileti":""},"tahsilatSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,10000,80000],"acikTaksit":"2027-02-01:20000 2027-03-01:30000 2027-04-01:30000","f":80000,"d":70000,"bakiye":150000,"gecikmis":120000}}
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: taban · B3 · kaldir-sonra-31.12
+    ok 14 - taban · B3 · kaldir-sonra-31.12
+      ---
+      duration_ms: 914.885276
+      type: 'test'
+      ...
+    # {"surum":"taban","veri":"B3","eylem":"kaldir-sonra-31.12","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,0,90000],"acikTaksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","f":90000,"d":70000,"bakiye":160000,"gecikmis":130000},"kilitSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,0,90000],"acikTaksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","f":90000,"d":70000,"bakiye":160000,"gecikmis":130000},"acilisSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,0,90000],"acikTaksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","f":90000,"d":70000,"bakiye":160000,"gecikmis":130000},"onarim":{"ownCardRepair":{"fixed":0,"locked":0},"voucherRepair":null,"snapshotRepair":{"action":"none","pending":false,"damaged":false}},"tahsilatDene":{"status":200,"code":null,"ileti":""},"tahsilatSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,10000,80000],"acikTaksit":"2027-02-01:20000 2027-03-01:30000 2027-04-01:30000","f":80000,"d":70000,"bakiye":150000,"gecikmis":120000}}
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: v251 · B3 · yok
+    ok 15 - v251 · B3 · yok
+      ---
+      duration_ms: 614.067335
+      type: 'test'
+      ...
+    # {"surum":"v251","veri":"B3","eylem":"yok","tz":"UTC","isaret":null,"kilitli":{"db":[60000,"2027-03-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"kilitSonrasi":{"db":[60000,"2027-03-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"acilisSonrasi":{"db":[60000,"2027-03-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"onarim":{"ownCardRepair":{"fixed":0,"locked":0},"voucherRepair":null,"snapshotRepair":{"action":"none","pending":false,"damaged":false}},"tahsilatDene":{"status":200,"code":null,"ileti":""},"tahsilatSonrasi":{"db":[60000,"2027-03-01:30000 2027-04-01:30000"],"kart":[60000,10000,50000],"acikTaksit":"2027-03-01:20000 2027-04-01:30000","f":50000,"d":100000,"bakiye":150000,"gecikmis":120000}}
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: v251 · B3 · kaldir-sonra-31.12
+    ok 16 - v251 · B3 · kaldir-sonra-31.12
+      ---
+      duration_ms: 778.030059
+      type: 'test'
+      ...
+    # {"surum":"v251","veri":"B3","eylem":"kaldir-sonra-31.12","tz":"UTC","isaret":null,"kilitli":{"db":[60000,"2027-03-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"kilitSonrasi":{"db":[60000,"2027-03-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"acilisSonrasi":{"db":[60000,"2027-03-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"onarim":{"ownCardRepair":{"fixed":0,"locked":0},"voucherRepair":null,"snapshotRepair":{"action":"none","pending":false,"damaged":false}},"tahsilatDene":{"status":200,"code":null,"ileti":""},"tahsilatSonrasi":{"db":[60000,"2027-03-01:30000 2027-04-01:30000"],"kart":[60000,10000,50000],"acikTaksit":"2027-03-01:20000 2027-04-01:30000","f":50000,"d":100000,"bakiye":150000,"gecikmis":120000}}
+    1..16
+ok 1 - ana oturum — hayalet3: yeniden kilitte taksit dağılımı ve gecikmiş; kilitli kartta K8 (yeni ↔ onceki ↔ son aday ↔ v2.5.1)
+  ---
+  duration_ms: 14531.017791
+  type: 'suite'
+  ...
+1..1
+# tests 16
+# suites 1
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14803.955417
+
+[kanit] hayalet3-UTC: GEÇTİ · çıkış 0 · 16/16 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 4a40408 +2 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
