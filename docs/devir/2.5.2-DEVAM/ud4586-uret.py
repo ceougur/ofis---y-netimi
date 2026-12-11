@@ -85,6 +85,16 @@ TOPLAMA = '\n\n'.join(dblok(k, zorunlu=not DENEME) for k in GH_D + TOL_D + M1_D)
 EK_D = ortam_kodlari('EK_D')
 EK_C = ortam_kodlari('EK_C')
 EK = '\n\n'.join([tek(b, IS) for b in EK_C] + [dblok(k) for k in EK_D]).strip()
+B5 = 'BM-CI1172-B5' in EK_D
+IS6 = ("\n6. EK İŞ — BM-CI1172-B5 (TEST DÜZENİ; PROGRAM DEĞİŞMEZ; D kaydı yukarıda EK BULGULAR'da AYNEN): `test/e2e/senaryo-d5t3-b5.mjs`'in (A) bölümünde alış ve alıştan iade girildikten SONRA, devirden (takas) ÖNCE programın kendi yolu izlenir — Aralık 2026 mahsubu Geri Al "
+       "(`POST /api/workspace/tax/vat-offset/<kimlik>/reverse`; kimlik `GET /api/workspace/tax/vat-offset?month=2026-12` yanıtının `offsets` listesindeki etkin Aralık satırı) → yeniden mahsup (`POST /api/workspace/tax/vat-offset` { month: '2026-12' }); ikisinin de yanıtı 200 denetlenir (ders 3). "
+       "Senaryonun ekran beklentileri ve (K1) / (C) bölümleri DEĞİŞMEZ; ortak fikstür `test/fixtures/d4c3-b5-ortak.mjs` (b5Verisi) DEĞİŞMEZ (sunucu testi test/devir-d4c3-b5.test.mjs onu kullanır). "
+       "KOŞU: senaryoyu BİR KEZ (UTC) koş, yeşili gör — SÜRE VE KAPSAM'daki 'uçtan uca koşma' kuralının TEK istisnası budur; eski hâli bu kodda 'kdv-mahsup-sonrasi-degisti' ile kırmızı (CI #1172 ve ana oturum gördü — yeniden koşma). "
+       "(K1) ya da (C) bölümü yeni kodda İLK KEZ koşacak (CI'de (A)'da durmuştu): kırmızı verirse nedenini oku (ders 38); program davranışı bir kullanıcı kararına aykırı görünüyorsa KODLAMA — raporda 'BAŞ MİMAR KARARI GEREKİYOR'. İki TZ koşusu ana oturumda (ders 28). Ayrı commit.") if B5 else ""
+B5_IZIN = ", `test/e2e/senaryo-d5t3-b5.mjs` (YALNIZ İş 6 — (A) bölümünde alış / iadeden sonra Aralık mahsubunun yenilenmesi)" if B5 else ""
+B5_KABUL = "\n- İş 6: senaryo-d5t3-b5 UTC'de YEŞİL (bütün bölümleri; denetim sayısı raporda)." if B5 else ""
+B5_KALAN = ", İş 6 (EK — tek senaryo, UTC, bir kez)" if B5 else ""
+SIRA6 = " → 6" if B5 else ""
 EK_METIN = EK if EK else "YOK — GitHub koşuları, gizli bulgu taraması ve 1 M ölçümü başka (2) sınıfı bulgu vermedi (yukarıdaki TOPLAMA kayıtları). Bu turun TEK konusu UD #4586."
 IZ = f'{SP}/ana-yk/ud4586-iz'
 KANIT = f'{SP}/ana-yedek/yedek-ana/d2/ud4586'
@@ -96,7 +106,7 @@ Sen DestekOfis 2.5.2'nin son aday düzeltme ajanısın. Görevin: kilit VARKEN y
 ## SÜRE VE KAPSAM (önce bunu oku — kullanıcı 11.12.2026 ~07:48 UTC, AYNEN: "DÜN AKŞAM ÖZ ELEŞTİRİNDE BAHSETTİĞİN AJANLARI GEREKSİZ UZUN ÇALIŞTIRMAMA KURALINI UYGULA"; CLAUDE.md Verimlilik ÖZ ELEŞTİRİ (3) + iş listesi D BM-S7B1-R VERİMLİLİK ve BM-SURE-1)
 - Görevin DAR: kod + kendi yeni testlerin + mutasyon. Tam `npm test`, uçtan uca (e2e), komşu taraması, mevcut testlerin iki TZ'de geniş koşusu, mutabakat / güvenilirlik tohumları (UD'nin kırmızı tohumları dahil), kâhin / sürücü karşılaştırması, gerçek veri, hız ölçümü ve ekran yürüyüşü ANA OTURUMDA ve CI'de — sen KOŞMA (aynı işi iki kez yaptırma; ana oturum ve CI dahil).
 - ÖNCE ANA YANIT: İş 0 + İş 1 + İş 2'nin ÇEKİRDEK testleri ((a) B2, (b) B, (c) tür b, (e) önceden ödenmiş kart, (g) değişmeyenler) iki TZ YEŞİL ve tabanda beklenen nedenle KIRMIZI → commit + yedek dalı + rapor taslağına 'ANA YANIT' bölümü (değişen dosyalar, yeni hedef formülü, tohum 4 / 5 / 6 / 7'nin kart Toplam'ı, kırmızı / yeşil sayıları, commit kimliği) → hemen commit + gönder. Ana oturum yeniden koşusuna bu commit'ten BAŞLAR; sen kalan maddelerle sürersin. Hedef: ana yanıt ~60–90 dk.
-- SONRA KALAN: İş 2 (d) (f) (h) (i) (j) (k), İş 3 (yalnız doğrudan etkilenen dosyalar, tek TZ), İş 4 (mutasyon, tek TZ). Toplam hedef ~3 saat; aşılıyorsa süren adımı bitir, kalanları DENENMEYEN'e yaz, raporu ver.
+- SONRA KALAN: İş 2 (d) (f) (h) (i) (j) (k), İş 3 (yalnız doğrudan etkilenen dosyalar, tek TZ), İş 4 (mutasyon, tek TZ){B5_KALAN}. Toplam hedef ~3 saat; aşılıyorsa süren adımı bitir, kalanları DENENMEYEN'e yaz, raporu ver.
 - KAPSAM DARALTMA: ana oturum 'bitir ve raporla' gönderirse süren koşunu bitir (yenisini başlatma), bitmeyenleri DENENMEYEN'e yaz, raporu ver (ders 46 — bu bildirim kapsamı yalnız daraltır).
 
 {hazirlik(kod=True, taban=TABAN, taban_ne=TABAN_NE)} Bağımsız mutabakat modeli `test/mutabakat/**` ve güvenilirlik düzeni `test/guvenilirlik/**` OKUNMAZ, DEĞİŞTİRİLMEZ (UD kırmızısının bağımsız denetimi; ana oturum koşar) — yalnız `test/guvenilirlik/surumler.mjs`'in bootVersion'ını ÇAĞIRABİLİRSİN (2.5.1'in gerçek kodu için; içini değiştirmeden).
@@ -135,7 +145,7 @@ Sen DestekOfis 2.5.2'nin son aday düzeltme ajanısın. Görevin: kilit VARKEN y
 5. HIZ: düzeltme yalnız kuralına giren iadesi olan faturada ek okuma getirebilir; okuma / SQL sayısındaki değişimi raporda yaz (değişiyorsa ana oturum birleşimde ölçer — ders 53 (a)).
 6. KÂHİN / SÜRÜCÜ: dokunma; davranış değişikliğinin hangi kâhin / sürücü senaryosunu etkileyebileceğini raporda yaz (eşlemeyi ana oturum günceller).
 
-## İşler (SIRA: 0 → 1 → 2 → 3 → 4 → 5; her madde ayrı commit; biri soru doğurursa diğerleri sürer)
+## İşler (SIRA: 0 → 1 → 2 → 3 → 4 → 5{SIRA6}; her madde ayrı commit; biri soru doğurursa diğerleri sürer)
 0. İLK İŞ (koddan ÖNCE, KISA — yalnız tasarım için gereken; tasarım notu `{DEVAM}/{AD}-tasarim.md`; commit + yedek dalı) — TABANINDA:
    (a) ana oturumun karşılaştırma betiğiyle (surum-karsilastir.mjs; kendi kopyanda) TEK TZ (UTC) yeniden üretim — B, B2, A, K sayıları BM-UD4586-SK (2) ile aynı mı (ana oturum iki TZ'de ölçtü, aynıydı);
    (b) saklanan veri tabanları (tohum 4 / 5 / 6 / 7; kopyada, YALNIZ OKUMA — koşu YOK): her tohumda kartın hedefinin bileşenleri (açık, kapatan kısım, fazla, iadenin geri ödemesi, kartın kendi tahsilatı) iadeden önce / sonra ve düzeltilmiş hedefin modelin kart Toplam'ını verdiği (netleştirme 1).
@@ -156,15 +166,15 @@ Sen DestekOfis 2.5.2'nin son aday düzeltme ajanısın. Görevin: kilit VARKEN y
    Kapsayan Mevcut Borç kartı için yeni test YAZMA (S-KLDK-2 — kuralına giren iade bugün kesmiyor; mevcut testleri İş 3'te).
 3. ETKİLENEN MEVCUT TESTLER (DAR; tek TZ — UTC; listeler `git grep` ile, kanıta): YALNIZ beklentisini değiştirdiğin ya da değiştirdiğin işlevi doğrudan çağıran dosyalar — kilit iade testleri (`git grep -l -E "lockAwareReturn|lockKept|S-KS35-2|S-K4B3-2" -- test ':!test/bagimsiz' ':!test/mutabakat' ':!test/guvenilirlik' ':!test/e2e'`), iade ↔ taksit kartı testleri (`git grep -l -E "ownCutItems|coverCuts|ownTarget" -- test ':!test/bagimsiz' ':!test/mutabakat' ':!test/guvenilirlik' ':!test/e2e'`), açılış onarımı (`git grep -l -E "repairOwnCards" -- test ':!test/e2e'`) ve yeni test dosyası eklediysen kaynak tarayıcılar (ders 58). Mevcut bir testin beklentisini değiştirirsen nedenini raporda yaz (kullanıcı kararı / eski hata). İkinci TZ, geniş komşu taraması, uçtan uca ve tam `npm test` ANA OTURUMDA — sen KOŞMA.
 4. MUTASYON (TEK TZ — UTC; ayrı kopyada, DİSKTE; yalnız yeni test dosyaların + İş 3'ün kilit iade dosyaları koşulur): (m1) artan yine hedeften düşülürse (eski hata); (m2) kural işaretsiz ya da kilitsizken yazılmış iadeye de uygulanırsa; (m3) artan faturada kalırsa (diğer borçlara gitmezse); (m4) geri ödeme artandan düşülmezse; (m5) açılış onarımı işaretli iadeyi yok sayıp kartı küçültürse; (m6) kilit kalkınca kural sürerse — her biri en az bir testinle ÖLMELİ; ölmeyen = eksik test.
-5. HIZ — netleştirme 5 (ölçüm YOK; yalnız okuma / SQL sayısı değişimi raporda).
+5. HIZ — netleştirme 5 (ölçüm YOK; yalnız okuma / SQL sayısı değişimi raporda).{IS6}
 
 ## Kabul
 - ANA YANIT: 2 (a) (b) (c) (e) (g) iki TZ YEŞİL, tabanda beklenen nedenle KIRMIZI (nedenleri raporda); İş 0 (a) (b) tasarım notunda; tohum 4 / 5 / 6 / 7'nin kart Toplam'ı yenide modelin sayısında (İş 0 (b)).
-- TAMAMI: 2 (d) (f) (h) (i) (j) (k) iki TZ YEŞİL ve tabanda kırmızı; 4'teki mutantların hepsi ÖLDÜ; 3'teki dosyalar UTC'de YEŞİL. Süre hedefini aşan ya da 'bitir ve raporla' ile kesilen madde DENENMEYEN'de adıyla.
+- TAMAMI: 2 (d) (f) (h) (i) (j) (k) iki TZ YEŞİL ve tabanda kırmızı; 4'teki mutantların hepsi ÖLDÜ; 3'teki dosyalar UTC'de YEŞİL. Süre hedefini aşan ya da 'bitir ve raporla' ile kesilen madde DENENMEYEN'de adıyla.{B5_KABUL}
 - `git diff {TABAN} --stat` yalnız DOSYA SINIRI içinde.
 
 ## DOSYA SINIRI
-- İZİNLİ: `server/routes/invoices.mjs` (YALNIZ iade ↔ taksit kartı bölgesi: kartın kendi hedefi, kuralına giren iadelerin ölçüsü ve tutarı, gerekirse açılış onarımının hedef kararı — değişikliği bu bölgeyle sınırla, raporda gerekçesiyle), `server/lib/invoice-settle.mjs` (YALNIZ gerekiyorsa — önce tasarım notuna 'neden yalnız hedef yetmedi' yaz, commit et, sonra), yeni test dosyaları ve kendi fikstürün, `{DEVAM}/{AD}-*`, `docs/kanit/<tarih>/{AD}-*`.
+- İZİNLİ: `server/routes/invoices.mjs` (YALNIZ iade ↔ taksit kartı bölgesi: kartın kendi hedefi, kuralına giren iadelerin ölçüsü ve tutarı, gerekirse açılış onarımının hedef kararı — değişikliği bu bölgeyle sınırla, raporda gerekçesiyle), `server/lib/invoice-settle.mjs` (YALNIZ gerekiyorsa — önce tasarım notuna 'neden yalnız hedef yetmedi' yaz, commit et, sonra), yeni test dosyaları ve kendi fikstürün, `{DEVAM}/{AD}-*`, `docs/kanit/<tarih>/{AD}-*`{B5_IZIN}.
 - YASAK: `server/lib/obligation-queue.mjs` (tek borç sırası), muhasebe çekirdeği ve Ana Defter, devir iş parçacığı ve devir rotaları, `client/**`, kâhin / sürücü (`test/bagimsiz/**`), `test/mutabakat/**`, `test/guvenilirlik/**`, `.github/**`, `package.json`, `tools/**`, göçler, kılavuz. Gerekiyorsa DUR, raporda 'BAŞ MİMAR KARARI GEREKİYOR'.
 
 {KURALLAR_KULLANICI}
