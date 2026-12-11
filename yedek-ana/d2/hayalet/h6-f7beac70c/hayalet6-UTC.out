@@ -1,0 +1,61 @@
+TAP version 13
+# (node:19362) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19362) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19362) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ana oturum — hayalet6: yeniden kilitte taksit dağılımı ve gecikmiş; kilitli kartta K8 (yeni ↔ onceki ↔ son aday ↔ v2.5.1)
+    # Subtest: yeni · B3 · yok
+    ok 1 - yeni · B3 · yok
+      ---
+      duration_ms: 796.015979
+      type: 'test'
+      ...
+    # {"surum":"yeni","veri":"B3","eylem":"yok","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"kilitSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"acilisSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"onarim":{"ownCardRepair":{"fixed":0,"locked":0},"voucherRepair":null,"snapshotRepair":{"action":"none","pending":false,"damaged":false}},"oneri":{"next":{"id":"item-62368441-0416-499d-be94-8a9bfc973e22","seq":2,"dueDate":"2027-03-01","remaining":300,"days":-14,"state":"overdue","no":2},"ownNext":{"id":"item-62368441-0416-499d-be94-8a9bfc973e22","seq":2,"dueDate":"2027-03-01","remaining":300,"days":-14,"state":"overdue","no":2},"ownRemaining":"2027-02-01:0 2027-03-01:30000 2027-04-01:30000"},"avans":{"tutar":"700","status":200,"code":null,"remaining":null,"ileti":"","sonra":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":90000,"bakiye":90000,"gecikmis":90000},"kartTotals":{"total":900,"planned":900,"unplanned":0,"paidIn":700,"paidOut":0,"paid":900,"remaining":0,"ownPaid":700,"ownRemaining":0,"extra":100,"overdue":0,"overdueCount":0,"returned":0,"queueRemaining":0,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":0}}}
+# (node:19362) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: v251 · B3 · yok
+    ok 2 - v251 · B3 · yok
+      ---
+      duration_ms: 925.937255
+      type: 'test'
+      ...
+    # {"surum":"v251","veri":"B3","eylem":"yok","tz":"UTC","isaret":null,"kilitli":{"db":[60000,"2027-03-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"kilitSonrasi":{"db":[60000,"2027-03-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"acilisSonrasi":{"db":[60000,"2027-03-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000},"onarim":{"ownCardRepair":{"fixed":0,"locked":0},"voucherRepair":null,"snapshotRepair":{"action":"none","pending":false,"damaged":false}},"oneri":{"next":{"id":"item-719b81aa-c2a3-4192-a1ac-43ba28be268a","seq":2,"dueDate":"2027-03-01","remaining":300,"days":-14,"state":"overdue","no":1},"ownNext":{"id":"item-719b81aa-c2a3-4192-a1ac-43ba28be268a","seq":2,"dueDate":"2027-03-01","remaining":300,"days":-14,"state":"overdue","no":1},"ownRemaining":"2027-03-01:30000 2027-04-01:30000"},"avans":{"tutar":"700","status":200,"code":null,"remaining":null,"ileti":"","sonra":{"db":[60000,"2027-03-01:30000 2027-04-01:30000"],"kart":[60000,70000,0],"acikTaksit":"","f":0,"d":90000,"bakiye":90000,"gecikmis":90000},"kartTotals":{"total":600,"planned":600,"unplanned":0,"paidIn":700,"paidOut":0,"paid":700,"remaining":0,"ownPaid":700,"ownRemaining":0,"extra":100,"overdue":0,"overdueCount":0,"returned":0,"queueRemaining":0,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":0}}}
+# (node:19362) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19362) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: yeni · B2 · yok
+    ok 3 - yeni · B2 · yok
+      ---
+      duration_ms: 674.073588
+      type: 'test'
+      ...
+    # {"surum":"yeni","veri":"B2","eylem":"yok","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"kilitSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"acilisSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"onarim":{"ownCardRepair":{"fixed":0,"locked":0},"voucherRepair":null,"snapshotRepair":{"action":"none","pending":false,"damaged":false}},"oneri":{"next":null,"ownNext":null,"ownRemaining":"2027-02-01:0 2027-03-01:0 2027-04-01:0"},"avans":{"tutar":"100","status":200,"code":null,"remaining":null,"ileti":"","sonra":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":60000,"bakiye":60000,"gecikmis":60000},"kartTotals":{"total":900,"planned":900,"unplanned":0,"paidIn":400,"paidOut":0,"paid":900,"remaining":0,"ownPaid":400,"ownRemaining":0,"extra":100,"overdue":0,"overdueCount":0,"returned":0,"queueRemaining":0,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":200}}}
+# (node:19362) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: v251 · B2 · yok
+    ok 4 - v251 · B2 · yok
+      ---
+      duration_ms: 618.039605
+      type: 'test'
+      ...
+    # {"surum":"v251","veri":"B2","eylem":"yok","tz":"UTC","isaret":null,"kilitli":{"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"kilitSonrasi":{"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"acilisSonrasi":{"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"onarim":{"ownCardRepair":{"fixed":0,"locked":0},"voucherRepair":null,"snapshotRepair":{"action":"none","pending":false,"damaged":false}},"oneri":{"next":null,"ownNext":null,"ownRemaining":"2027-02-01:0"},"avans":{"tutar":"100","status":200,"code":null,"remaining":null,"ileti":"","sonra":{"db":[30000,"2027-02-01:30000"],"kart":[30000,40000,0],"acikTaksit":"","f":0,"d":60000,"bakiye":60000,"gecikmis":60000},"kartTotals":{"total":300,"planned":300,"unplanned":0,"paidIn":400,"paidOut":0,"paid":400,"remaining":0,"ownPaid":400,"ownRemaining":0,"extra":100,"overdue":0,"overdueCount":0,"returned":0,"queueRemaining":0,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":0}}}
+    1..4
+ok 1 - ana oturum — hayalet6: yeniden kilitte taksit dağılımı ve gecikmiş; kilitli kartta K8 (yeni ↔ onceki ↔ son aday ↔ v2.5.1)
+  ---
+  duration_ms: 3014.977175
+  type: 'suite'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3305.546585
+
+[kanit] hayalet6-UTC: GEÇTİ · çıkış 0 · 4/4 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f7beac7 +2 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
