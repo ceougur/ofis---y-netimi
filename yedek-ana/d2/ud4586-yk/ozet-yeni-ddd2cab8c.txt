@@ -1,0 +1,9 @@
+10:08:37 BAŞLADI yeni commit ddd2cab8c; yeni test dosyaları: test/ud4586b-iade-kart-252.test.mjs; değişen kod:  2 files changed, 70 insertions(+), 14 deletions(-); yük 1.04 1.40 1.42 2/182 21396; grup rss 1994 MB, kullanım 7450 / 13674 MB
+10:08:37 BAŞLA ud4586-yk-yeni-UTC (TZ=UTC) yük 1.04 1.40 1.42; grup rss 1994 MB, kullanım 7450 / 13674 MB
+10:15:43 BİTTİ ud4586-yk-yeni-UTC çıkış 0; [kanit] ud4586-yk-yeni-UTC: GEÇTİ · çıkış 0 · 13/13 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit ddd2cab +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup rss 250 MB, kullanım 6499 / 13674 MB
+    # tests 13
+    # pass 13
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
