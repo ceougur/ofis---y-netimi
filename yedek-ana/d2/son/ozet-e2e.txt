@@ -1,3 +1,5 @@
 05:31:47 BAŞLADI e2e aday 1289379b6; yük 0.33 1.45 1.52 1/155 13400; disk 41G; grup bellek 5965 / 13674 MB
 05:31:55 BAŞLA son-e2e-senaryo-210-UTC (TZ=UTC) yük 0.43 1.44 1.51; grup bellek 8659 / 13674 MB
 05:32:27 BİTTİ son-e2e-senaryo-210-UTC çıkış 0; [kanit] son-e2e-senaryo-210-UTC: GEÇTİ · çıkış 0 · 57/57 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 8673 / 13674 MB
+05:32:29 BAŞLA son-e2e-senaryo-211-UTC (TZ=UTC) yük 0.80 1.42 1.50; grup bellek 8668 / 13674 MB
+05:33:57 BİTTİ son-e2e-senaryo-211-UTC çıkış 0; [kanit] son-e2e-senaryo-211-UTC: GEÇTİ · çıkış 0 · 59/59 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 8781 / 13674 MB
