@@ -5,7 +5,7 @@
 // kesilmez — bütün nedenler birlikte, sıra kararlı (bu dosyadaki denetim sırası); uyarılar ayrı listede. S-KD-1 / S-KD-2 (kullanıcı 27.11, öneri A) kural farkı maddelerinde.
 import { CHART, PLAN_SUBS, UNASSIGNED_SUBS } from "../general-ledger.mjs";
 import { DEVIR_DECISIONS, MODULE_ACCOUNTS } from "./plan.mjs";
-import { DEVIR_TARGETS, countText, dayText, devirIletisi, devirTakasIletisi, listText, localStamp, monthText, sideText, tlText } from "./iletiler.mjs";
+import { DEVIR_TARGETS, YENILE_BITIR_ADIMI, countText, dayText, devirIletisi, devirTakasIletisi, listText, localStamp, monthText, sideText, tlText } from "./iletiler.mjs";
 
 /** Gidilecek yerler (D5 ekran yönlendirmesi bu anahtarlardan; ad yazım düzenine uygun) — iletiler.mjs DEVIR_TARGETS. */
 export const PREFLIGHT_TARGETS = DEVIR_TARGETS;
@@ -17,6 +17,12 @@ const dayBefore = iso => {
   return at.toISOString().slice(0, 10);
 };
 const RESTART = "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın";
+/**
+ * son-mm1 (2.5.2; S-MS-1 = A): Devri Yenile'nin ön denetimi durunca düzeltme oturumu açık kalır — neden satırının RESTART adımı (noktalı hâli dahil, TAM eşitlik) Yenile bağlamında
+ * 'Düzeltme oturumunda Bitir'e yeniden basın' olur; öbür adımlar AYNEN. Ön denetimin koşulları / kodları / sayıları değişmez (iletiler plan-worker.mjs'te üretilir; dönüşüm durma
+ * iletisi kurulurken — routes/devir.mjs runRenew).
+ */
+export const yenileAdimi = step => (String(step ?? "").trim().replace(/\.$/, "") === RESTART ? YENILE_BITIR_ADIMI : step);
 const sampleText = (rows = [], max = 3) => {
   // Belgenin numarası (yoksa "numarasız"), carisi, tarihi ve tutarı — kullanıcı belgeyi listede bulabilsin.
   const shown = rows.slice(0, max).map(row => `${row.number || "numarasız belge"} — ${[row.cari, dayText(row.date), Number.isFinite(row.tutarMinor) ? tlText(row.tutarMinor) : ""].filter(Boolean).join(", ")}`);

@@ -1008,7 +1008,88 @@ export const DEVIR_YENILE_UYARILARI = Object.freeze(["yeniden-baslatma", "yenide
 /** Devri Yenile'nin nedeni → dört alanlı ileti. Bilinmeyen kod → "beklenmeyen". Geri Al ile ortak başlatma redleri (arşiv yok, son devir değil, tutarsız, yedek) devirGeriAlIletisi'nden. */
 export function devirYenileIletisi(kod, ayrinti = {}) {
   const key = Object.hasOwn(DEVIR_YENILE_NEDENLERI, kod) ? kod : "beklenmeyen";
-  return devirIletisi({ kod: `yenile:${key}`, seviye: "durdurur", ...DEVIR_YENILE_NEDENLERI[key](ayrinti || {}) });
+  const base = DEVIR_YENILE_NEDENLERI[key](ayrinti || {});
+  // son-mm1 (S-MS-1 = A): Bitir takas başlamadan durdu → oturum AÇIK (adımlar oturumda yapılır); takas aşamasında durdu → oturum kapandı, düzeltmeler AKTARILAMADI (dürüst).
+  const acik = ayrinti?.oturumAcik === true && Object.hasOwn(YENILE_ACIK_ADIMLAR, key);
+  const takas = !acik && ayrinti?.takas === true && YENILE_TAKAS_KODLARI.includes(key);
+  const extra = acik
+    ? { neYapmali: YENILE_ACIK_ADIMLAR[key], nereye: YENILE_ACIK_HEDEF[key] || base.nereye, guvence: YENILE_ACIK_GUVENCE }
+    : takas
+      ? { neden: `${base.neden}; düzeltme oturumunda girdiğiniz düzeltmeler yeni yıla aktarılamadı ve oturum kapandı`, neYapmali: [...base.neYapmali.map(step => step.replace(/^Devri Yenile'yi yeniden (başlatın|deneyin)$/, "Devri Yenile'yi yeniden başlatıp düzeltmeleri yeniden girin")), ...(base.neYapmali.some(step => /^Devri Yenile'yi yeniden (başlatın|deneyin)$/.test(step)) ? [] : ["Bekleyen işlem bitince Devri Yenile'yi yeniden başlatıp düzeltmeleri yeniden girin"])], guvence: YENILE_TAKAS_GUVENCE }
+      : {};
+  return devirIletisi({ kod: `yenile:${key}`, seviye: "durdurur", ...base, ...extra });
+}
+
+// ---------- son-mm1 (2.5.2; MM-1 + UX-13; S-MS-1 = A — kullanıcı 11.12.2026 01:39 UTC, 5 dk yetkisiyle) ----------
+// Devri Yenile'nin Bitir'i TAKAS BAŞLAMADAN durunca düzeltme oturumu AÇIK kalır, girilen düzeltmeler durur. İleti devrin cümlelerini ('devir başlatılmadı', 'Ön İzleme'yi yeniden
+// başlatın', 'devri yeniden onaylayın', tek başına 'Verileriniz değişmedi') KULLANMAZ: ne yapılacağı oturumda söylenir. Olağan devrin iletileri DEĞİŞMEZ.
+const YENILE_ACIK_GUVENCE = "Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor";
+const YENILE_TAKAS_GUVENCE = "Canlı veriniz ve arşiv değişmedi (yenilemeden önceki hâlinde); düzeltme oturumu kapandı, düzeltmeleriniz uygulanmadı";
+/** Yenile'de ön izlemenin yeniden başlatma adımının (preflight.mjs RESTART) yerine geçen adım. */
+export const YENILE_BITIR_ADIMI = "Düzeltme oturumunda Bitir'e yeniden basın";
+const YENILE_OTURUMA_DON = Object.freeze({ ekran: "Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön", hedef: DEVIR_TARGETS.yilSonuDevri.hedef });
+const OTURUMA_DON = "Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin";
+const VAZGEC_DESTEK = "Sorun sürerse oturumu Vazgeç ile kapatın ve bu iletiyi destek ekibine iletin";
+const YENILE_TAKAS_KODLARI = Object.freeze(["kilitli-dosya", "takas-kesildi", "bekleyen-hazirlik", "beklenmeyen"]);
+const YENILE_ACIK_ADIMLAR = Object.freeze({
+  "k-sonrasi": [`${OTURUMA_DON}; kesim gününden sonra tarihli eklediğiniz ya da değiştirdiğiniz kayıtları silin ya da eski hâline getirin`, "Yeni yılın kayıtlarını oturumu bitirdikten sonra şirketin olağan ekranlarında düzeltin", YENILE_BITIR_ADIMI, "Silinmiş bir kaydı geri getiremiyorsanız oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın"],
+  cakisma: [`${OTURUMA_DON}; Aralık düzeltmesini bağlı tutarı karşılayacak biçimde yapın`, YENILE_BITIR_ADIMI, "Yeni yıldaki bağlı kaydı değiştirmeniz gerekiyorsa oturumu Vazgeç ile kapatın, yeni yılda bu kalemlere bağlı kayıtları düzeltin ve Devri Yenile'yi yeniden başlatın"],
+  "tasinan-kalem": [`${OTURUMA_DON}; yeni yıla taşınan kalemlere (açık çek / senet, şüpheli alacak, bekleyen POS satışı) yaptığınız değişikliği geri alın`, YENILE_BITIR_ADIMI, "Bu düzeltme gerekiyorsa oturumu Vazgeç ile kapatın ve düzeltmeyi yeni yılda ilgili ekrandan yapın ya da Devri Geri Al ile devri geri alıp Aralık'ı düzeltin"],
+  "iki-yerde": [`${OTURUMA_DON}; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin`, YENILE_BITIR_ADIMI, "Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin"],
+  "fis-ters": ["Açılış fişinin ters kaydı yeni yılda duruyor; oturumu Vazgeç ile kapatın ve fişin ters kaydını Ana Defter'den kaldırın", "Sonra Devri Yenile'yi yeniden başlatıp düzeltmeleri yeniden girin"],
+  mutabakat: [`${OTURUMA_DON}; oturumdaki düzeltmeleri gözden geçirin`, YENILE_BITIR_ADIMI, VAZGEC_DESTEK],
+  "sema-farki": [YENILE_BITIR_ADIMI, VAZGEC_DESTEK],
+  beklenmeyen: [YENILE_BITIR_ADIMI, VAZGEC_DESTEK],
+});
+const YENILE_ACIK_HEDEF = Object.freeze({ "k-sonrasi": YENILE_OTURUMA_DON, "tasinan-kalem": YENILE_OTURUMA_DON, "iki-yerde": YENILE_OTURUMA_DON, mutabakat: YENILE_OTURUMA_DON, "sema-farki": YENILE_OTURUMA_DON, beklenmeyen: YENILE_OTURUMA_DON });
+
+/**
+ * Yenile'nin Bitir'i devrin iş parçacığında durdu (takas başlamadan) — oturum AÇIK. kod: devrin durma kodu (on-denetim, degismez, yenile-denetim, disk-dolu, yazim-reddedildi; öbürü
+ * 'beklenmeyen'). Dönüş: ileti DİZİSİ (on-denetim: özet + her neden satırı Yenile bağlamında). Kodlar olağan devirdekiyle aynı (makine alanı); özet satırı `ozet: true` taşır (başlık
+ * sayısına girmez — UX-13). ayrinti: { adet, iletiler (ön denetim maddeleri), adlar, farklar, gerekBayt, bosBayt }; adim: neden satırındaki adımın Yenile karşılığı (preflight.mjs yenileAdimi).
+ */
+export function devirYenileDurmaIletileri(kod, ayrinti = {}, { adim = step => step } = {}) {
+  const a = ayrinti || {};
+  const ileti = (key, fields) => devirIletisi({ kod: key, seviye: "durdurur", guvence: YENILE_ACIK_GUVENCE, ...fields });
+  if (kod === "on-denetim") {
+    const items = (a.iletiler || []).map(item => yenileOturumundaNeden(item, adim));
+    return [
+      ileti("on-denetim", {
+        ozet: true,
+        baslik: "Ön Denetim Devri Yenilemeyi Durdurdu",
+        neOldu: `Devri yenileme ön denetimde durdu: düzeltilmiş yılda devri durduran ${countText(items.length)} neden var (her biri aşağıda ayrıca yazılı)`,
+        neden: "Bu nedenler giderilmeden yeniden üretilen yılın açılış bakiyeleri yanlış kurulur; yenileme uygulanmadı",
+        neYapmali: [OTURUMA_DON, "Aşağıdaki her nedeni oturumda giderin", YENILE_BITIR_ADIMI],
+        nereye: YENILE_OTURUMA_DON,
+      }),
+      ...items,
+    ];
+  }
+  if (kod === "degismez") {
+    const base = DEVIR_UYGULAMA_NEDENLERI.degismez({ adlar: a.adlar || [], farklar: a.farklar || [], canliKirmizi: null });
+    return [ileti("degismez", { baslik: base.baslik, neOldu: base.neOldu.replace(/^Devrin hazırladığı/, "Devri yenilemenin hazırladığı"), neden: "Denetimden geçmeyen yenileme arşivin ve yeni yılın bakiyelerini bozardı; yenileme uygulanmadı", neYapmali: [`${OTURUMA_DON}; oturumdaki düzeltmeleri gözden geçirin, farkı gösterilen hesabı bozan düzeltme varsa düzeltin`, YENILE_BITIR_ADIMI, VAZGEC_DESTEK], nereye: YENILE_OTURUMA_DON })];
+  }
+  if (kod === "yenile-denetim") {
+    const base = DEVIR_UYGULAMA_NEDENLERI["yenile-denetim"](a);
+    return [ileti("yenile-denetim", { baslik: base.baslik, neOldu: base.neOldu, neden: base.neden, neYapmali: [YENILE_BITIR_ADIMI, "Fark yine çıkarsa bu iletiyi destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor", "Oturumu kapatmak isterseniz Vazgeç'i seçin"], nereye: YENILE_OTURUMA_DON })];
+  }
+  if (kod === "disk-dolu") {
+    const base = DEVIR_UYGULAMA_NEDENLERI["disk-dolu"](a);
+    return [ileti("disk-dolu", { baslik: base.baslik, neOldu: base.neOldu.replace(/^Devir için/, "Devri yenilemek için").replace(/^Devir kopyaları/, "Devri yenilemenin kopyaları"), neden: "Devri yenileme önce şirket dosyasının kopyalarını hazırlar; yer yetmezse kopyalar tamamlanamaz, yenileme durdu", neYapmali: ["Programın kurulu olduğu diskte yer açın (gereksiz dosyaları silin ya da başka diske taşıyın)", YENILE_BITIR_ADIMI], nereye: YENILE_OTURUMA_DON })];
+  }
+  if (kod === "yazim-reddedildi") {
+    const base = DEVIR_UYGULAMA_NEDENLERI["yazim-reddedildi"]();
+    return [ileti("yazim-reddedildi", { baslik: base.baslik, neOldu: base.neOldu, neden: "Eksik yazılan açılış yeni yılın bakiyelerini bozar; yenileme uygulanmadı", neYapmali: [`${OTURUMA_DON}; oturumdaki düzeltmeleri gözden geçirin`, YENILE_BITIR_ADIMI, VAZGEC_DESTEK], nereye: YENILE_OTURUMA_DON })];
+  }
+  return [devirYenileIletisi("beklenmeyen", { oturumAcik: true })];
+}
+
+/** Ön denetimin neden satırı Yenile bağlamında (oturum açık): adımlar `adim` ile (yalnız RESTART değişir), 'Verileriniz değişmedi' güvencesi açık oturumun güvencesiyle; gerisi AYNEN. */
+export function yenileOturumundaNeden(ileti, adim = step => step) {
+  if (!ileti || typeof ileti !== "object") return ileti;
+  const { kod, seviye, baslik, neOldu, neden, neYapmali = [], nereye = null, git, metin, guvence = "", ...extra } = ileti;
+  const yeniGuvence = /^Verileriniz değişmedi/.test(String(guvence)) ? YENILE_ACIK_GUVENCE : guvence;
+  return devirIletisi({ kod, seviye, baslik, neOldu, neden, neYapmali: (neYapmali || []).map(adim), nereye, guvence: yeniGuvence, ...extra });
 }
 
 /** Uygulayıcının durma nedenleri (kodlar). */
