@@ -1,0 +1,48 @@
+TAP version 13
+# Subtest: (p) geç Ocak alışı KDV 80 (Aralık azalışı 60)
+    # Subtest: devirli: ön izleme + devir + Ocak yeniden mahsup
+    ok 1 - devirli: ön izleme + devir + Ocak yeniden mahsup
+      ---
+      duration_ms: 2245.521852
+      type: 'test'
+      ...
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12)
+    ok 2 - devirsiz eş (Dönem Kilidi 31.12)
+      ---
+      duration_ms: 551.986741
+      type: 'test'
+      ...
+    1..2
+ok 1 - (p) geç Ocak alışı KDV 80 (Aralık azalışı 60)
+  ---
+  duration_ms: 2798.228424
+  type: 'suite'
+  ...
+# Subtest: (p) geç Ocak alışı KDV 20 (Aralık azalışı 60)
+    # Subtest: devirli: ön izleme + devir + Ocak yeniden mahsup
+    ok 1 - devirli: ön izleme + devir + Ocak yeniden mahsup
+      ---
+      duration_ms: 566.288654
+      type: 'test'
+      ...
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12)
+    ok 2 - devirsiz eş (Dönem Kilidi 31.12)
+      ---
+      duration_ms: 547.348641
+      type: 'test'
+      ...
+    1..2
+ok 2 - (p) geç Ocak alışı KDV 20 (Aralık azalışı 60)
+  ---
+  duration_ms: 1113.86829
+  type: 'suite'
+  ...
+1..2
+# tests 4
+# suites 2
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4278.204899

@@ -1,0 +1,109 @@
+{
+ "X400": {
+  "durdurur": [],
+  "uyarir": [
+   "yeniden-baslatma",
+   "erken-devir"
+  ],
+  "kdv": [],
+  "kdvAcilis": [
+   {
+    "account": "191",
+    "period": "2026-12",
+    "minor": -6000
+   },
+   {
+    "account": "360",
+    "period": "",
+    "minor": -24000
+   }
+  ],
+  "devirli": {
+   "ocakOnce": {
+    "odenecek": 4000,
+    "stale": true,
+    "inMinor": 0
+   },
+   "ocakYeni": {
+    "odenecek": 0,
+    "devreden": null,
+    "ham": {
+     "outMinor": 4000,
+     "inMinor": 8000,
+     "carryInMinor": 0,
+     "carryOutMinor": 4000,
+     "payableMinor": 0,
+     "carriedInMinor": 0
+    }
+   },
+   "m191": -6000,
+   "m190": 4000,
+   "m360": -24000
+  },
+  "devirsiz": {
+   "ocakOnce": {
+    "odenecek": 4000,
+    "stale": true,
+    "inMinor": 0
+   },
+   "ocakYeni": {
+    "odenecek": 2000,
+    "devreden": null,
+    "ham": {
+     "outMinor": 4000,
+     "inMinor": 2000,
+     "carryInMinor": 0,
+     "carryOutMinor": 0,
+     "payableMinor": 2000,
+     "carriedInMinor": -6000
+    }
+   },
+   "m191": 0,
+   "m190": 0,
+   "m360": -26000
+  }
+ },
+ "X100": {
+  "durdurur": [
+   "kdv-mahsup-sonrasi-degisti"
+  ],
+  "uyarir": [
+   "yeniden-baslatma",
+   "erken-devir"
+  ],
+  "kdv": [
+   {
+    "kod": "kdv-mahsup-sonrasi-degisti",
+    "neOldu": "Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 20,00 TL oldu (40,00 TL azaldı).",
+    "neYapmali": [
+     "Sonraki ayın mahsubu yapılmış (Ocak 2027); Geri Al yalnız en son mahsupta açıktır, önce bu mahsubu geri alın.",
+     "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin.",
+     "Aralık 2026'yı yeniden mahsup edin.",
+     "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."
+    ]
+   }
+  ],
+  "devirsiz": {
+   "ocakOnce": {
+    "odenecek": 4000,
+    "stale": false,
+    "inMinor": 0
+   },
+   "ocakYeni": {
+    "odenecek": 8000,
+    "devreden": null,
+    "ham": {
+     "outMinor": 4000,
+     "inMinor": -4000,
+     "carryInMinor": 0,
+     "carryOutMinor": 0,
+     "payableMinor": 8000,
+     "carriedInMinor": -6000
+    }
+   },
+   "m191": 0,
+   "m190": 0,
+   "m360": -32000
+  }
+ }
+}

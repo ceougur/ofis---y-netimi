@@ -1,0 +1,130 @@
+{
+ "X400": {
+  "durdurur": [],
+  "uyarir": [
+   "yeniden-baslatma",
+   "erken-devir"
+  ],
+  "kdv": [],
+  "kdvAcilis": [
+   {
+    "account": "191",
+    "period": "2026-12",
+    "minor": -6000
+   },
+   {
+    "account": "360",
+    "period": "",
+    "minor": -24000
+   }
+  ],
+  "devirli": {
+   "ocakOnce": {
+    "odenecek": 4000,
+    "stale": true,
+    "inMinor": 0
+   },
+   "ocakYeni": {
+    "odenecek": 0,
+    "devreden": null,
+    "ham": {
+     "outMinor": 4000,
+     "inMinor": 8000,
+     "carryInMinor": 0,
+     "carryOutMinor": 4000,
+     "payableMinor": 0,
+     "carriedInMinor": 0
+    }
+   },
+   "m191": -6000,
+   "m190": 4000,
+   "m360": -24000
+  },
+  "devirsiz": {
+   "ocakOnce": {
+    "odenecek": 4000,
+    "stale": true,
+    "inMinor": 0
+   },
+   "ocakYeni": {
+    "odenecek": 2000,
+    "devreden": null,
+    "ham": {
+     "outMinor": 4000,
+     "inMinor": 2000,
+     "carryInMinor": 0,
+     "carryOutMinor": 0,
+     "payableMinor": 2000,
+     "carriedInMinor": -6000
+    }
+   },
+   "m191": 0,
+   "m190": 0,
+   "m360": -26000
+  }
+ },
+ "X100": {
+  "durdurur": [],
+  "uyarir": [
+   "yeniden-baslatma",
+   "erken-devir"
+  ],
+  "kdv": [],
+  "kdvAcilis": [
+   {
+    "account": "191",
+    "period": "2026-12",
+    "minor": -6000
+   },
+   {
+    "account": "360",
+    "period": "",
+    "minor": -24000
+   }
+  ],
+  "devirli": {
+   "ocakOnce": {
+    "odenecek": 4000,
+    "stale": true,
+    "inMinor": 0
+   },
+   "ocakYeni": {
+    "odenecek": 2000,
+    "devreden": null,
+    "ham": {
+     "outMinor": 4000,
+     "inMinor": 2000,
+     "carryInMinor": 0,
+     "carryOutMinor": 0,
+     "payableMinor": 2000,
+     "carriedInMinor": 0
+    }
+   },
+   "m191": -6000,
+   "m190": 0,
+   "m360": -26000
+  },
+  "devirsiz": {
+   "ocakOnce": {
+    "odenecek": 4000,
+    "stale": false,
+    "inMinor": 0
+   },
+   "ocakYeni": {
+    "odenecek": 8000,
+    "devreden": null,
+    "ham": {
+     "outMinor": 4000,
+     "inMinor": -4000,
+     "carryInMinor": 0,
+     "carryOutMinor": 0,
+     "payableMinor": 8000,
+     "carriedInMinor": -6000
+    }
+   },
+   "m191": 0,
+   "m190": 0,
+   "m360": -32000
+  }
+ }
+}
