@@ -1,3 +1,5 @@
 15:51:23 BAŞLADI kahin aday fef57a73a; yük 0.56 0.51 0.90 2/160 11438; disk 12G; grup bellek 7923 / 13674 MB
 15:51:23 BAŞLA d79 UTC aday yük 0.56 0.51 0.90
 15:51:25 BİTTİ d79 UTC aday çıkış 0; d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade: 52/52 tuttu; k1:cari:S:bakiye=60000 k1:cari:S:gecikmis=0 k1:fatura:SKF2:acik=0 k1:kart:KS:kalan=60000 k1:kart:KS:odenen=0 k1:kart:KS:toplam=60000
+15:51:27 BAŞLA d79 UTC v251 yük 0.56 0.51 0.90
+15:51:28 BİTTİ d79 UTC v251 çıkış 1; d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade: 41/52 tuttu; k1:cari:S:bakiye=60000 k1:cari:S:gecikmis=30000 k1:fatura:SKF2:acik=30000 k1:kart:KS:kalan=30000 k1:kart:KS:odenen=30000 k1:kart:KS:toplam=60000
