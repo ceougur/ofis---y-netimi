@@ -1,0 +1,32 @@
+{
+  "ad": "kc38-muh-mut-tam-ist-120-240",
+  "komut": "python3 -I -B test/bagimsiz/muhasebe/mutasyon.py",
+  "commit": "5e52d58816b2344cedb1056a9affa835271855f0",
+  "dal": "worktree-agent-ace518b073527d59b",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T12:22:54.035Z",
+  "sure_sn": 819.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 120,
+    "gecen": 120,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kc38-a/kanit/2026-12-10/kc38-muh-mut-tam-ist-120-240.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ace518b073527d59b",
+  "ham_cikti_sha256": "157973b420dd3437ecf3ff3a5d1933dc13fa82ff922f12cefcd11aacf2810351",
+  "ham_cikti_bayt": 19674
+}

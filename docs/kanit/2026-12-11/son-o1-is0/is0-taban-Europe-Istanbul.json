@@ -1,0 +1,593 @@
+{
+ "tz": "Europe/Istanbul",
+ "kok": "/home/user/ofis---y-netimi/.claude/worktrees/agent-af7afc4102a1ec8ff",
+ "hes-artis": {
+  "onizleme": {
+   "state": "done",
+   "durdurur": [
+    {
+     "kod": "kdv-mahsup-sonrasi-degisti",
+     "neOldu": "Aralık 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: Hesaplanan KDV 100,00 TL iken 120,00 TL oldu (20,00 TL arttı)."
+    }
+   ],
+   "uyarir": [
+    {
+     "kod": "yeniden-baslatma",
+     "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+    },
+    {
+     "kod": "erken-devir",
+     "neOldu": "Son işlem tarihinin üzerinden 5 gün geçti."
+    }
+   ]
+  },
+  "devirsiz": {
+   "ocakOdenecek": 4000,
+   "ocakIn": 0,
+   "mahsuplar": [
+    [
+     "2026-11",
+     20000,
+     0,
+     20000
+    ],
+    [
+     "2026-12",
+     10000,
+     6000,
+     4000
+    ],
+    [
+     "2027-01",
+     4000,
+     0,
+     4000
+    ]
+   ],
+   "mizan": {
+    "191": 0,
+    "360": -280,
+    "391": -20
+   }
+  },
+  "devirli": {
+   "durdu": true,
+   "hata": "kuru koşu: 409 {\"ok\":false,\"error\":\"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uyg"
+  }
+ },
+ "hes-azalis": {
+  "onizleme": {
+   "state": "done",
+   "durdurur": [
+    {
+     "kod": "kdv-mahsup-sonrasi-degisti",
+     "neOldu": "Aralık 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: Hesaplanan KDV 100,00 TL iken 0,00 TL oldu (100,00 TL azaldı)."
+    }
+   ],
+   "uyarir": [
+    {
+     "kod": "yeniden-baslatma",
+     "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+    },
+    {
+     "kod": "erken-devir",
+     "neOldu": "Son işlem tarihinin üzerinden 5 gün geçti."
+    }
+   ]
+  },
+  "devirsiz": {
+   "ocakOdenecek": 4000,
+   "ocakIn": 0,
+   "mahsuplar": [
+    [
+     "2026-11",
+     20000,
+     0,
+     20000
+    ],
+    [
+     "2026-12",
+     10000,
+     6000,
+     4000
+    ],
+    [
+     "2027-01",
+     4000,
+     0,
+     4000
+    ]
+   ],
+   "mizan": {
+    "191": 0,
+    "360": -280,
+    "391": 100
+   }
+  },
+  "devirli": {
+   "durdu": true,
+   "hata": "kuru koşu: 409 {\"ok\":false,\"error\":\"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uyg"
+  }
+ },
+ "ind-artis": {
+  "onizleme": {
+   "state": "done",
+   "durdurur": [
+    {
+     "kod": "kdv-mahsup-sonrasi-degisti",
+     "neOldu": "Aralık 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: İndirilecek KDV 60,00 TL iken 80,00 TL oldu (20,00 TL arttı)."
+    }
+   ],
+   "uyarir": [
+    {
+     "kod": "yeniden-baslatma",
+     "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+    },
+    {
+     "kod": "erken-devir",
+     "neOldu": "Son işlem tarihinin üzerinden 5 gün geçti."
+    }
+   ]
+  },
+  "devirsiz": {
+   "ocakOdenecek": 4000,
+   "ocakIn": 0,
+   "mahsuplar": [
+    [
+     "2026-11",
+     20000,
+     0,
+     20000
+    ],
+    [
+     "2026-12",
+     10000,
+     6000,
+     4000
+    ],
+    [
+     "2027-01",
+     4000,
+     0,
+     4000
+    ]
+   ],
+   "mizan": {
+    "191": 20,
+    "360": -280,
+    "391": 0
+   }
+  },
+  "devirli": {
+   "durdu": true,
+   "hata": "kuru koşu: 409 {\"ok\":false,\"error\":\"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uyg"
+  }
+ },
+ "ind-azalis": {
+  "onizleme": {
+   "state": "done",
+   "durdurur": [],
+   "uyarir": [
+    {
+     "kod": "yeniden-baslatma",
+     "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+    },
+    {
+     "kod": "erken-devir",
+     "neOldu": "Son işlem tarihinin üzerinden 5 gün geçti."
+    }
+   ]
+  },
+  "devirsiz": {
+   "ocakOdenecek": 10000,
+   "ocakIn": -6000,
+   "mahsuplar": [
+    [
+     "2026-11",
+     20000,
+     0,
+     20000
+    ],
+    [
+     "2026-12",
+     10000,
+     6000,
+     4000
+    ],
+    [
+     "2027-01",
+     4000,
+     -6000,
+     10000
+    ]
+   ],
+   "mizan": {
+    "191": 0,
+    "360": -340,
+    "391": 0
+   }
+  },
+  "vat_openings": [
+   [
+    "191",
+    "2026-12",
+    -6000
+   ],
+   [
+    "360",
+    "",
+    -24000
+   ]
+  ],
+  "devirli": {
+   "ocakOdenecek": 4000,
+   "ocakIn": 0,
+   "mahsuplar": [
+    [
+     "2027-01",
+     4000,
+     0,
+     4000
+    ]
+   ],
+   "mizan": {
+    "191": -60,
+    "360": -280,
+    "391": 0
+   }
+  }
+ },
+ "karsilanmis": {
+  "onizleme": {
+   "state": "done",
+   "durdurur": [],
+   "uyarir": [
+    {
+     "kod": "yeniden-baslatma",
+     "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+    },
+    {
+     "kod": "erken-devir",
+     "neOldu": "Son işlem tarihinin üzerinden 5 gün geçti."
+    }
+   ]
+  },
+  "devirsiz": {
+   "ocakOdenecek": 4000,
+   "ocakIn": 0,
+   "mahsuplar": [
+    [
+     "2026-11",
+     20000,
+     4000,
+     16000
+    ],
+    [
+     "2026-12",
+     10000,
+     2000,
+     8000
+    ],
+    [
+     "2027-01",
+     4000,
+     0,
+     4000
+    ]
+   ],
+   "mizan": {
+    "191": 0,
+    "360": -280,
+    "391": 0
+   }
+  },
+  "vat_openings": [
+   [
+    "191",
+    "2026-11",
+    -4000
+   ],
+   [
+    "191",
+    "2026-12",
+    4000
+   ],
+   [
+    "360",
+    "",
+    -24000
+   ]
+  ],
+  "devirli": {
+   "ocakOdenecek": 4000,
+   "ocakIn": 0,
+   "mahsuplar": [
+    [
+     "2027-01",
+     4000,
+     0,
+     4000
+    ]
+   ],
+   "mizan": {
+    "191": 0,
+    "360": -280,
+    "391": 0
+   }
+  }
+ },
+ "c2": {
+  "onizleme": {
+   "state": "done",
+   "durdurur": [
+    {
+     "kod": "kdv-mahsup-yapilmamis",
+     "neOldu": "Aralık 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 100,00 TL, İndirilecek KDV 20,00 TL)."
+    }
+   ],
+   "uyarir": [
+    {
+     "kod": "yeniden-baslatma",
+     "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+    },
+    {
+     "kod": "erken-devir",
+     "neOldu": "Son işlem tarihinin üzerinden 5 gün geçti."
+    }
+   ]
+  },
+  "devirsiz": {
+   "ocakOdenecek": 8000,
+   "ocakIn": -4000,
+   "mahsuplar": [
+    [
+     "2026-11",
+     20000,
+     4000,
+     16000
+    ],
+    [
+     "2027-01",
+     4000,
+     -4000,
+     8000
+    ]
+   ],
+   "mizan": {
+    "191": 60,
+    "360": -240,
+    "391": -100
+   }
+  },
+  "devirli": {
+   "durdu": true,
+   "hata": "kuru koşu: 409 {\"ok\":false,\"error\":\"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uyg"
+  }
+ },
+ "onceki-K": {
+  "onizleme": {
+   "state": "done",
+   "durdurur": [],
+   "uyarir": [
+    {
+     "kod": "yeniden-baslatma",
+     "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+    },
+    {
+     "kod": "erken-devir",
+     "neOldu": "Son işlem tarihinin üzerinden 5 gün geçti."
+    }
+   ]
+  },
+  "devirsiz": {
+   "ocakOdenecek": 5000,
+   "ocakIn": -1000,
+   "mahsuplar": [
+    [
+     "2025-12",
+     2000,
+     1000,
+     1000
+    ],
+    [
+     "2026-11",
+     20000,
+     0,
+     20000
+    ],
+    [
+     "2026-12",
+     10000,
+     6000,
+     4000
+    ],
+    [
+     "2027-01",
+     4000,
+     -1000,
+     5000
+    ]
+   ],
+   "mizan": {
+    "191": 0,
+    "360": -300,
+    "391": 0
+   }
+  },
+  "vat_openings": [
+   [
+    "191",
+    "2025-12",
+    -1000
+   ],
+   [
+    "360",
+    "",
+    -25000
+   ]
+  ],
+  "devirli": {
+   "ocakOdenecek": 4000,
+   "ocakIn": 0,
+   "mahsuplar": [
+    [
+     "2027-01",
+     4000,
+     0,
+     4000
+    ]
+   ],
+   "mizan": {
+    "191": -10,
+    "360": -290,
+    "391": 0
+   }
+  }
+ },
+ "onceki-yalniz": {
+  "onizleme": {
+   "state": "done",
+   "durdurur": [],
+   "uyarir": [
+    {
+     "kod": "aralik-mahsubu",
+     "neOldu": "Aralık 2026 KDV Mahsup Fişi yapılmamış."
+    },
+    {
+     "kod": "yeniden-baslatma",
+     "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+    },
+    {
+     "kod": "erken-devir",
+     "neOldu": "Son işlem tarihinin üzerinden 5 gün geçti."
+    }
+   ]
+  },
+  "devirsiz": {
+   "ocakOdenecek": 5000,
+   "ocakIn": -1000,
+   "mahsuplar": [
+    [
+     "2025-12",
+     2000,
+     1000,
+     1000
+    ],
+    [
+     "2027-01",
+     4000,
+     -1000,
+     5000
+    ]
+   ],
+   "mizan": {
+    "191": 0,
+    "360": -60,
+    "391": 0
+   }
+  },
+  "vat_openings": [
+   [
+    "191",
+    "2025-12",
+    -1000
+   ],
+   [
+    "360",
+    "",
+    -1000
+   ]
+  ],
+  "devirli": {
+   "ocakOdenecek": 4000,
+   "ocakIn": 0,
+   "mahsuplar": [
+    [
+     "2027-01",
+     4000,
+     0,
+     4000
+    ]
+   ],
+   "mizan": {
+    "191": -10,
+    "360": -50,
+    "391": 0
+   }
+  }
+ },
+ "ocak-once": {
+  "onizleme": {
+   "state": "done",
+   "durdurur": [],
+   "uyarir": [
+    {
+     "kod": "yeniden-baslatma",
+     "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+    },
+    {
+     "kod": "erken-devir",
+     "neOldu": "Son işlem tarihinin üzerinden 36 gün geçti."
+    }
+   ]
+  },
+  "devirsiz": {
+   "ocakOdenecek": 10000,
+   "ocakIn": -6000,
+   "mahsuplar": [
+    [
+     "2026-11",
+     20000,
+     0,
+     20000
+    ],
+    [
+     "2026-12",
+     10000,
+     6000,
+     4000
+    ],
+    [
+     "2027-01",
+     4000,
+     -6000,
+     10000
+    ]
+   ],
+   "mizan": {
+    "191": 0,
+    "360": -340,
+    "391": 0
+   }
+  },
+  "vat_openings": [
+   [
+    "191",
+    "2026-12",
+    -6000
+   ],
+   [
+    "360",
+    "",
+    -24000
+   ]
+  ],
+  "devirli": {
+   "ocakOdenecek": 10000,
+   "ocakIn": -6000,
+   "mahsuplar": [
+    [
+     "2027-01",
+     4000,
+     -6000,
+     10000
+    ]
+   ],
+   "mizan": {
+    "191": 0,
+    "360": -340,
+    "391": 0
+   }
+  }
+ }
+}

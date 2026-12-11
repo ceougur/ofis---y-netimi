@@ -1,0 +1,59 @@
+TAP version 13
+# (node:1369) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1369) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: A1 — S127: Kayıt Tarihi tam kilit günü olan, kilitten sonra yüklenmiş kart eski kurala bağlı (bir kez yazılır)
+    # Subtest: v2.4.9'un kendi sayıları (kâhin): 120 = cariler, kilit kilit gününde
+    ok 1 - v2.4.9'un kendi sayıları (kâhin): 120 = cariler, kilit kilit gününde
+      ---
+      duration_ms: 0.487148
+      type: 'test'
+      ...
+    # Subtest: güncel kod: cariler v2.4.9 ile aynı; mizan 120 = cariler (kart iki kez yazılmaz); kartın maddesi Kayıt Tarihi'nde (kilit günü — eski yapı)
+    ok 2 - güncel kod: cariler v2.4.9 ile aynı; mizan 120 = cariler (kart iki kez yazılmaz); kartın maddesi Kayıt Tarihi'nde (kilit günü — eski yapı)
+      ---
+      duration_ms: 131.121792
+      type: 'test'
+      ...
+    1..2
+ok 1 - A1 — S127: Kayıt Tarihi tam kilit günü olan, kilitten sonra yüklenmiş kart eski kurala bağlı (bir kez yazılır)
+  ---
+  duration_ms: 1443.290038
+  type: 'suite'
+  ...
+# Subtest: A8 — taksit kartına sayılmış carisiz evrak Alacak Yaşlandırması'nda KALIR (kartın alacağı evrağa geçer; toplam değişmez)
+    # Subtest: kart 900 → karta sayılan çek 400, evrağın carisi boş (eski veri): yaşlandırmanın toplamı aynı (900) — evrak raporda KALIR
+    ok 1 - kart 900 → karta sayılan çek 400, evrağın carisi boş (eski veri): yaşlandırmanın toplamı aynı (900) — evrak raporda KALIR
+      ---
+      duration_ms: 77.904115
+      type: 'test'
+      ...
+    1..1
+ok 2 - A8 — taksit kartına sayılmış carisiz evrak Alacak Yaşlandırması'nda KALIR (kartın alacağı evrağa geçer; toplam değişmez)
+  ---
+  duration_ms: 462.057653
+  type: 'suite'
+  ...
+# Subtest: A16 — göç 49: evrak açılış işaretini yalnız İLK olayının notundan alır
+    # Subtest: v2.4.9: Excel açılış portföyü evrakı → işaretli; formdan alınıp sonraki olayına aynı not yazılmış evrak → işaretsiz
+    ok 1 - v2.4.9: Excel açılış portföyü evrakı → işaretli; formdan alınıp sonraki olayına aynı not yazılmış evrak → işaretsiz
+      ---
+      duration_ms: 635.671921
+      type: 'test'
+      ...
+    1..1
+ok 3 - A16 — göç 49: evrak açılış işaretini yalnız İLK olayının notundan alır
+  ---
+  duration_ms: 635.857195
+  type: 'suite'
+  ...
+1..3
+# tests 4
+# suites 3
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3030.497475

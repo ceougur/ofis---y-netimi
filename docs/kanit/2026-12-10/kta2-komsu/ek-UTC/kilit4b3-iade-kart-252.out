@@ -1,0 +1,62 @@
+TAP version 13
+# (node:21720) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21720) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21720) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KİLİT TUR 4b-3 — BM 2 (S-KS35-2 = A): kilitten sonraki iade kilitli faturanın KENDİ kartını küçültmez
+    # Subtest: kilitli 31.12 → 10.01 iade: kart 900 (taksitler 300 · 300 · 300), bakiye 300; ekranda taksit 3 (01.04) 300 açık
+    ok 1 - kilitli 31.12 → 10.01 iade: kart 900 (taksitler 300 · 300 · 300), bakiye 300; ekranda taksit 3 (01.04) 300 açık
+      ---
+      duration_ms: 608.463064
+      type: 'test'
+      ...
+# (node:21720) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: ayırt edici adım: kart tahsilatı DÜZENLENİR (syncOwnCard) → kart 900 kalır
+    ok 2 - ayırt edici adım: kart tahsilatı DÜZENLENİR (syncOwnCard) → kart 900 kalır
+      ---
+      duration_ms: 544.004322
+      type: 'test'
+      ...
+# (node:21720) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iade Düzenle (1 → 2 adet): kart 900 kalır; iade 600 taksit 2 ve 3'ü kapatır, bakiye 0
+    ok 3 - iade Düzenle (1 → 2 adet): kart 900 kalır; iade 600 taksit 2 ve 3'ü kapatır, bakiye 0
+      ---
+      duration_ms: 532.454825
+      type: 'test'
+      ...
+# (node:21720) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: fatura KİLİT GÜNÜNDE (31.12; tahsilat 31.12) → 10.01 iade: kart 900, bakiye 300 (fatura ≤ L — kural içinde)
+    ok 4 - fatura KİLİT GÜNÜNDE (31.12; tahsilat 31.12) → 10.01 iade: kart 900, bakiye 300 (fatura ≤ L — kural içinde)
+      ---
+      duration_ms: 1140.45395
+      type: 'test'
+      ...
+# (node:21720) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kapsayan Mevcut Borç kartı: kilitli 31.12 → 10.01 iade kartı KESMEZ (900 kalır), bakiye 900
+# Subtest: test/kilit4b3-iade-kart-252.test.mjs
+not ok 1 - test/kilit4b3-iade-kart-252.test.mjs
+  ---
+  duration_ms: 4281.817861
+  type: 'test'
+  location: '/dev/shm/kta2-ben/test/kilit4b3-iade-kart-252.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4288.093465

@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+# KTA-IADE mutasyon testi: ayrı kopyada (/dev/shm/ktaiade-mut) her mutantı uygula, değişen alanın testlerini iki TZ'de koş, geri al.
+import os, subprocess, sys, json, time
+
+KOK = "/root/destek-ortam/ktaiade-mut"
+OUT = os.environ.get("MUT_OUT", "/root/destek-ortam/ktaiade/mutasyon")
+os.makedirs(OUT, exist_ok=True)
+TESTLER = [
+    "test/devir-ktaiade-a-acik.test.mjs",
+    "test/devir-kta-is9-mahsup.test.mjs",
+    "test/devir-ktaiade-b-iade.test.mjs",
+    "test/devir-ktaiade-b-yenile.test.mjs",
+    "test/devir-ktaiade-b-alis.test.mjs",
+    "test/devir-ktaiade-b-v251.test.mjs",
+    "test/devir-ktaiade-c-iade-kalemi.test.mjs",
+]
+MUT = [
+    ("M1-iade-yonu-ters", "server/lib/devir/open-items.mjs",
+     'side: purchaseReturn ? "sale" : "purchase",', 'side: purchaseReturn ? "purchase" : "sale",'),
+    ("M2-kalan-yerine-kalem-tutari", "server/lib/devir/open-items.mjs",
+     "open: openMinor / 100,\n        state: days < 0", "open: payableMinor / 100,\n        state: days < 0"),
+    ("M3-fatura-durumu-yerine-net-gecis", "server/lib/devir/open-items.mjs",
+     "const sideStates = (states && DEVIR_SIDE.get(states)?.()) || null;", "const sideStates = null;"),
+    ("M4-arsiv-basvurusu-devir-calismasiyla", "server/lib/devir/archive-invoices.mjs",
+     "VALUES (?, '', 'invoices', ?, 'original_id', ?, ?, ?, ?, ?)\",\n    `kullanici:invoices:${returnId}:original_id`, returnId,",
+     "VALUES (?, ?, 'invoices', ?, 'original_id', ?, ?, ?, ?, ?)\",\n    `kullanici:invoices:${returnId}:original_id`, String(original.archived.runId || store.get(\"SELECT devir_run AS run FROM account_entries WHERE devir_run <> '' LIMIT 1\")?.run || \"\"), returnId,"),
+    ("M5-arsivdeki-onceki-iade-sayilmaz", "server/routes/invoices.mjs",
+     "      if (original.archived) for (const [lineId, qty] of original.archived.returned) returned.set(lineId, (returned.get(lineId) || 0) + qty);\n",
+     "      // MUTANT\n"),
+    ("M6-iade-acik-kaleme-baglanmaz", "server/routes/invoices.mjs",
+     "    if (!original.archived) return original.id;\n    const kalem =", "    if (!original.archived) return original.id;\n    if (original.archived) return \"\";\n    const kalem ="),
+    ("M7-iade-etiketi-ters", "server/lib/devir/plan.mjs",
+     'const RETURN_LABELS = Object.freeze({ purchase_return: "Alıştan İade", sale_return: "Satıştan İade" });',
+     'const RETURN_LABELS = Object.freeze({ purchase_return: "Satıştan İade", sale_return: "Alıştan İade" });'),
+    ("M8-kapsayan-kart-payi-sayilmaz", "server/lib/obligation-queue.mjs",
+     "(devirSide ||= new Map()).set(lineId, { side: item.sign > 0 ? \"receivable\" : \"payable\", remaining: tl(left + (cov?.left || 0)), covered:", "(devirSide ||= new Map()).set(lineId, { side: item.sign > 0 ? \"receivable\" : \"payable\", remaining: tl(left), covered:"),
+    ("M10-devir-kalemi-suzgeci-ters", "server/lib/obligation-queue.mjs",
+     'if (typeof lineId !== "string" || !lineId.startsWith("devir-") || !DEVIR_ITEM_LINE.test(lineId)) continue;',
+     'if (typeof lineId !== "string" || lineId.startsWith("devir-")) continue;'),
+    ("M9-iade-kalemi-acik-faturalara-girmez", "server/lib/devir/open-items.mjs",
+     "    if (ret) {\n      // Açık iade belgesi", "    if (ret) continue;\n    if (ret) {\n      // Açık iade belgesi"),
+]
+
+env = dict(os.environ, HUKUK_LICENSE_URL="http://127.0.0.1:9", TMPDIR="/dev/shm/ktaiade-tmp")
+sonuc = []
+secim = sys.argv[1:] or [m[0] for m in MUT]
+for ad, yol, eski, yeni in MUT:
+    if ad not in secim:
+        continue
+    p = os.path.join(KOK, yol)
+    asil = open(p, encoding="utf-8").read()
+    if asil.count(eski) != 1:
+        sonuc.append({"mutant": ad, "hata": f"desen {asil.count(eski)} kez"}); print(ad, "DESEN YOK"); continue
+    open(p, "w", encoding="utf-8").write(asil.replace(eski, yeni))
+    try:
+        satir = {"mutant": ad, "dosya": yol}
+        for tz in ("UTC", "Europe/Istanbul"):
+            n = tz.split("/")[-1]
+            t0 = time.time()
+            r = subprocess.run(["timeout", "-k", "5", "600", "node", "--test", "--test-concurrency=2", *TESTLER], cwd=KOK, env=dict(env, TZ=tz), capture_output=True, text=True)
+            ham = r.stdout + r.stderr
+            open(os.path.join(OUT, f"{ad}-{n}.log"), "w", encoding="utf-8").write(ham)
+            say = {k: next((l.split()[-1] for l in ham.splitlines() if l.startswith(f"# {k} ")), "?") for k in ("tests", "pass", "fail", "cancelled")}
+            dusen = [l.strip()[len("not ok "):][:160] for l in ham.splitlines() if l.lstrip().startswith("not ok ")]
+            satir[n] = {"cikis": r.returncode, **say, "dusen": dusen[:6], "sn": round(time.time() - t0, 1)}
+            print(ad, n, r.returncode, say, flush=True)
+        satir["hukum"] = "YAKALANDI" if all(satir[n]["cikis"] != 0 and satir[n]["fail"] not in ("0", "?") for n in ("UTC", "Istanbul")) else "YAŞADI"
+        sonuc.append(satir)
+    finally:
+        open(p, "w", encoding="utf-8").write(asil)
+json.dump(sonuc, open(os.path.join(OUT, "mutasyon-ozet.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+for s in sonuc:
+    print(s["mutant"], s.get("hukum", s.get("hata")))

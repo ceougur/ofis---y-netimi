@@ -1,0 +1,71 @@
+TAP version 13
+# (node:19333) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: S-SUR-1 = B — POS İşlemleri iadesi iade edilen tahsilatı azaltır, tahsilatın kapattığı borç kendi vadesiyle açılır
+    # Subtest: kararın örneği — POS tahsilatı bağsız, kısmi iade 10,00 → fatura 627,63 açık (kendi vadesi 31.10), 12.11'de gecikmiş 627,63
+    ok 1 - kararın örneği — POS tahsilatı bağsız, kısmi iade 10,00 → fatura 627,63 açık (kendi vadesi 31.10), 12.11'de gecikmiş 627,63
+      ---
+      duration_ms: 425.374636
+      type: 'test'
+      ...
+    # Subtest: POS tahsilatı faturaya BAĞLI, kısmi iade 10,00 → aynı sayılar
+    ok 2 - POS tahsilatı faturaya BAĞLI, kısmi iade 10,00 → aynı sayılar
+      ---
+      duration_ms: 305.80667
+      type: 'test'
+      ...
+    # Subtest: tam iade 189,00 (bağlı) → fatura 806,63 açık, ayrı kalem yok
+    ok 3 - tam iade 189,00 (bağlı) → fatura 806,63 açık, ayrı kalem yok
+      ---
+      duration_ms: 295.036753
+      type: 'test'
+      ...
+    # Subtest: iki kısmi iade 10,00 + 20,00 → fatura 647,63 açık
+    ok 4 - iki kısmi iade 10,00 + 20,00 → fatura 647,63 açık
+      ---
+      duration_ms: 345.987042
+      type: 'test'
+      ...
+    # Subtest: fatura peşinindeki POS tahsilatının iadesi → fatura 627,63 açık (kendi vadesi 10.11)
+    ok 5 - fatura peşinindeki POS tahsilatının iadesi → fatura 627,63 açık (kendi vadesi 10.11)
+      ---
+      duration_ms: 285.906789
+      type: 'test'
+      ...
+    # Subtest: taksit kartının POS tahsilatı POS İşlemleri'nden iade → taksit 627,63 açık (kendi vadesi 31.10)
+    ok 6 - taksit kartının POS tahsilatı POS İşlemleri'nden iade → taksit 627,63 açık (kendi vadesi 31.10)
+      ---
+      duration_ms: 299.617641
+      type: 'test'
+      ...
+# (node:19333) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit SONRADAN konmuş (12.11; tahsilat da iade de kilidin içinde) → B aynen
+    ok 7 - kilit SONRADAN konmuş (12.11; tahsilat da iade de kilidin içinde) → B aynen
+      ---
+      duration_ms: 458.659874
+      type: 'test'
+      ...
+# (node:19333) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: S-KD3-1 sınıfında kilit kaldırılınca → B: F1 10,00 kendi vadesiyle (15.12) açık, 02.01'de gecikmiş 10,00
+    ok 8 - S-KD3-1 sınıfında kilit kaldırılınca → B: F1 10,00 kendi vadesiyle (15.12) açık, 02.01'de gecikmiş 10,00
+      ---
+      duration_ms: 460.716977
+      type: 'test'
+      ...
+    1..8
+ok 1 - S-SUR-1 = B — POS İşlemleri iadesi iade edilen tahsilatı azaltır, tahsilatın kapattığı borç kendi vadesiyle açılır
+  ---
+  duration_ms: 2878.20811
+  type: 'suite'
+  ...
+1..1
+# tests 8
+# suites 1
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3145.413333

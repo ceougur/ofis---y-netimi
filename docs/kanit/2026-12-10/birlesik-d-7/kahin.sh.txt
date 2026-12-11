@@ -1,0 +1,20 @@
+#!/bin/bash
+# Birleşik D (7) kâhin karşılaştırması (kâhin DEĞİŞMEZ): taban (eski kopya, t252-s7-d) ve yeni (birleşik D dal ucu) AYNI TZ'de yan yana.
+# Çağrı: bash kahin.sh <cari|defter> <TZ> ["eski yeni"]. Çıktı /root/destek-ortam/birlesik-d/kahin/kahin-<k>-<taraf>-<tz>.log
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec
+E=/root/destek-ortam/birlesik-d/eski
+K=/root/destek-ortam/birlesik-d/kahin
+mkdir -p "$K" /root/destek-ortam/birlesik-d/tmp
+k=$1; tz=$2; sides=${3:-"eski yeni"}
+case $k in
+  cari) CMD="node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos.mjs" ;;
+  defter) CMD="node --disable-warning=ExperimentalWarning test/bagimsiz/defter/kos.mjs" ;;
+  *) echo "bilinmeyen $k"; exit 2 ;;
+esac
+n=$(echo "$tz" | tr / -)
+for side in $sides; do
+  D=$W; [ "$side" = eski ] && D=$E
+  echo "$k $side $tz başladı $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg)"
+  (cd "$D" && TMPDIR=/root/destek-ortam/birlesik-d/tmp TZ=$tz HUKUK_LICENSE_URL=http://127.0.0.1:9 YUK_KILIT_BEKLE=6000 timeout -k 5 7000 bash /root/destek-ortam/yuk-kilit.sh $CMD > "$K/kahin-$k-$side-$n.log" 2>&1; echo "çıkış $?" >> "$K/kahin-$k-$side-$n.log"; echo "$k $side $tz bitti $(date -u +%H:%M:%S) · $(tail -3 $K/kahin-$k-$side-$n.log | tr '\n' ' ' | cut -c1-300)") &
+done
+wait

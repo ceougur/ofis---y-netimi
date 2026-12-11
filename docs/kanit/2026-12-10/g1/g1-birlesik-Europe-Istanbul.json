@@ -1,0 +1,32 @@
+{
+  "ad": "g1-birlesik-Europe-Istanbul",
+  "komut": "node --test --test-concurrency=1 test/kta2-g1-252.test.mjs test/devir-d4a13-o1.test.mjs test/devir-ktapos2.test.mjs test/devir-ktapos2-goc.test.mjs",
+  "commit": "8789ca9dc64669a27768cc4e6bfa10a8aec28285",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T12:54:10.507Z",
+  "sure_sn": 57.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 56,
+    "gecen": 56,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../kanit/2026-12-10/g1-birlesik-Europe-Istanbul.log",
+  "klasor": "/root/destek-ortam/g1/birlesik",
+  "ham_cikti_sha256": "9328836f0131ab69dc5c95bf82f72a7c15b63bff50aaa8e85606c6bb6e2f72c8",
+  "ham_cikti_bayt": 28055
+}

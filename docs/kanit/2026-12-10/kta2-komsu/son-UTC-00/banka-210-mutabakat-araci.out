@@ -1,0 +1,49 @@
+TAP version 13
+# (node:12411) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: mutabakat aracı --sirket
+    # Subtest: --sirket 002 --json: yalnız 002, kodu ve adıyla; tutarlı (çıkış 0)
+    ok 1 - --sirket 002 --json: yalnız 002, kodu ve adıyla; tutarlı (çıkış 0)
+      ---
+      duration_ms: 599.40297
+      type: 'test'
+      ...
+    # Subtest: --sirket 007: bozuk veri yakalanır (kuruş), çıkış 1; sapma 007'nin adıyla yazılır
+    ok 2 - --sirket 007: bozuk veri yakalanır (kuruş), çıkış 1; sapma 007'nin adıyla yazılır
+      ---
+      duration_ms: 705.714482
+      type: 'test'
+      ...
+    # Subtest: --sirket tümü --json: dört şirket; yalnız bozuk olan (007) ve eski sapması olan (001) tutarsız; dosyalara dokunulmaz
+    ok 3 - --sirket tümü --json: dört şirket; yalnız bozuk olan (007) ve eski sapması olan (001) tutarsız; dosyalara dokunulmaz
+      ---
+      duration_ms: 1309.441722
+      type: 'test'
+      ...
+    # Subtest: bilinmeyen şirket kodu: çıkış 2 ve açık hata
+    ok 4 - bilinmeyen şirket kodu: çıkış 2 ve açık hata
+      ---
+      duration_ms: 60.071762
+      type: 'test'
+      ...
+    # Subtest: bayraksız çağrı eskisi gibi 001'i denetler (JSON biçimi değişmez)
+    ok 5 - bayraksız çağrı eskisi gibi 001'i denetler (JSON biçimi değişmez)
+      ---
+      duration_ms: 725.508672
+      type: 'test'
+      ...
+    1..5
+ok 1 - mutabakat aracı --sirket
+  ---
+  duration_ms: 3546.588907
+  type: 'suite'
+  ...
+1..1
+# tests 5
+# suites 1
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3872.090339

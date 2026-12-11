@@ -1,0 +1,10 @@
+import sys
+# KTA-POS2 mutasyon "doğrudan sınama" çekirdeği: kabul testinin dünya kurucusu (kur / ids / okuma) describe'lar OLMADAN ayrı modüle.
+# Kullanım: python3 -I cekirdek-uret.py <kabul testi> <çıktı .mjs>
+src, out = sys.argv[1], sys.argv[2]
+lines = open(src, encoding="utf8").read().split("\n")
+cut = next(i for i, line in enumerate(lines) if line.startswith("for (const [kaynak, kurulum] of Object.entries(KAYNAKLAR))"))
+body = "\n".join(lines[:cut])
+body += "\nexport { okuma, ids, K, NOW, SETTLE_AT, ENV, BANK };\n"
+open(out, "w", encoding="utf8").write(body)
+print("satır", cut)

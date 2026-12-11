@@ -1,0 +1,174 @@
+{
+ "load": "2.23 3.74 4.95",
+ "olcum": {
+  "kilitsiz-cariListesi": {
+   "status": 200,
+   "ms": [
+    1200,
+    449,
+    485
+   ],
+   "medyan": 485,
+   "donguEnCok": 1193,
+   "ozet": "426c16298831b6e8",
+   "satir": 300,
+   "url": "/api/workspace/accounts"
+  },
+  "kilitsiz-cariKarti": {
+   "status": 200,
+   "ms": [
+    152,
+    124,
+    119
+   ],
+   "medyan": 124,
+   "donguEnCok": 145,
+   "ozet": "824dcc8a4e93a23e",
+   "satir": null,
+   "url": "/api/workspace/accounts/account-7377c48f-b750-41f3-a39e-61a732935357"
+  },
+  "kilitsiz-acikFaturalar": {
+   "status": 200,
+   "ms": [
+    679,
+    934,
+    597
+   ],
+   "medyan": 679,
+   "donguEnCok": 595,
+   "ozet": "5674d7eaa0681054",
+   "satir": 200,
+   "url": "/api/workspace/report-center/acik-faturalar"
+  },
+  "kilitsiz-alacakYaslandirma": {
+   "status": 200,
+   "ms": [
+    1646,
+    1492,
+    1245
+   ],
+   "medyan": 1492,
+   "donguEnCok": 0,
+   "ozet": "224930ff15e334b7",
+   "satir": 200,
+   "url": "/api/workspace/report-center/alacak-yaslandirma"
+  },
+  "kilitsiz-genelBakis": {
+   "status": 200,
+   "ms": [
+    1767,
+    106,
+    100
+   ],
+   "medyan": 106,
+   "donguEnCok": 0,
+   "ozet": "c47ae3bba3dfabe8",
+   "satir": null,
+   "url": "/api/workspace/overview"
+  },
+  "kilitsiz-cariSilmeReddi": {
+   "status": 409,
+   "ms": [
+    21
+   ],
+   "donguEnCok": 0,
+   "kod": "account-has-movements",
+   "devirYillari": null,
+   "toplam": null
+  },
+  "kilitKoy": {
+   "status": 200,
+   "ms": [
+    5006
+   ],
+   "donguEnCok": 16,
+   "kod": ""
+  },
+  "kilitli-cariListesi": {
+   "status": 200,
+   "ms": [
+    10408,
+    1274,
+    1217
+   ],
+   "medyan": 1274,
+   "donguEnCok": 10402,
+   "ozet": "e478a34a0d3d7765",
+   "satir": 300,
+   "url": "/api/workspace/accounts"
+  },
+  "kilitli-cariKarti": {
+   "status": 200,
+   "ms": [
+    141,
+    142,
+    132
+   ],
+   "medyan": 141,
+   "donguEnCok": 135,
+   "ozet": "824dcc8a4e93a23e",
+   "satir": null,
+   "url": "/api/workspace/accounts/account-7377c48f-b750-41f3-a39e-61a732935357"
+  },
+  "kilitli-acikFaturalar": {
+   "status": 200,
+   "ms": [
+    1570,
+    1417,
+    1196
+   ],
+   "medyan": 1417,
+   "donguEnCok": 1564,
+   "ozet": "5674d7eaa0681054",
+   "satir": 200,
+   "url": "/api/workspace/report-center/acik-faturalar"
+  },
+  "kilitli-alacakYaslandirma": {
+   "status": 200,
+   "ms": [
+    2136,
+    2240,
+    2270
+   ],
+   "medyan": 2240,
+   "donguEnCok": 2267,
+   "ozet": "224930ff15e334b7",
+   "satir": 200,
+   "url": "/api/workspace/report-center/alacak-yaslandirma"
+  },
+  "kilitli-genelBakis": {
+   "status": 200,
+   "ms": [
+    2553,
+    134,
+    128
+   ],
+   "medyan": 134,
+   "donguEnCok": 2550,
+   "ozet": "c47ae3bba3dfabe8",
+   "satir": null,
+   "url": "/api/workspace/overview"
+  },
+  "onIzleme1": {
+   "ms": [
+    20468
+   ],
+   "donguEnCok": 363,
+   "state": "done",
+   "durdurur": [
+    "kdv-mahsup-yapilmamis"
+   ],
+   "uyarir": [
+    "onceki-yil-kdv-mahsubu",
+    "yeniden-baslatma",
+    "erken-devir"
+   ]
+  }
+ },
+ "cari": "account-7377c48f-b750-41f3-a39e-61a732935357",
+ "iadeAdet": 6360,
+ "drafts": 954,
+ "draftFailed": 0,
+ "mahsup": 6,
+ "loadEnd": "1.83 2.53 4.17"
+}

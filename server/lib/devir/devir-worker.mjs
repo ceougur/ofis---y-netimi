@@ -25,6 +25,27 @@ import { renewNewYear, sessionDiff } from "./renew.mjs";
 
 const quote = value => `'${String(value).replaceAll("'", "''")}'`;
 
+/** KTA-2 (f): tutmayan değişmezin fark satırlarına cari / ürün adı (cariAd / urunAd) — yalnız ileti verisi; ad okunamazsa boş kalır (ileti kimliği yazmaz). */
+export function degismezAdlariEkle(rows, store) {
+  const nameOf = (sql, id) => {
+    try {
+      return String(store.get(sql, id)?.name || "");
+    } catch {
+      return "";
+    }
+  };
+  const cariOf = key => String(key || "").split("|")[2] || "";
+  for (const row of rows) {
+    const a = row.ayrinti;
+    if (!a) continue;
+    for (const diff of [...(a.farklar || []), ...(a.hesaplar || [])]) {
+      const cari = cariOf(diff.anahtar);
+      if (cari && diff.cariAd === undefined) diff.cariAd = nameOf("SELECT name FROM accounts WHERE id = ?", cari);
+    }
+    for (const item of a.urunler || []) if (item.urun && item.urun !== "*" && item.urunAd === undefined) item.urunAd = nameOf("SELECT name FROM stock_items WHERE id = ?", item.urun);
+  }
+}
+
 export const DEVIR_STEPS = Object.freeze(["kip", "yedek", "alan", "kopya", "plan", "arsiv", "yeni-yil", "degismez"]);
 
 /** Bir kopyanın hizmetleri (lib/integrity-scan-worker.mjs kurulumunun aynısı; yazılabilir bağlantı, arka plan yazıcısı yok). */
@@ -97,7 +118,8 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
         balances: balancesOf(entries),
         balancesK: balancesOf(entries, { to: job.K }),
         counts: tableCountsOf(pristine, job.K),
-        stockQty: new Map(pristine.all("SELECT item_id AS urun, CAST(ROUND(SUM(CASE kind WHEN 'in' THEN qty ELSE -qty END) * 1000) AS INTEGER) AS q FROM stock_moves WHERE date <= ? GROUP BY item_id", job.K).map(row => [row.urun, Number(row.q) || 0])),
+        // KTA-POS2 (göç 67): önceki devrin bekleyen POS izi (stok satışı, devir_role 'pos') miktar değil — okuyucu tablosu.
+        stockQty: new Map(pristine.all(`SELECT item_id AS urun, CAST(ROUND(SUM(CASE kind WHEN 'in' THEN qty ELSE -qty END) * 1000) AS INTEGER) AS q FROM stock_moves WHERE date <= ?${pristine.all("PRAGMA table_info(stock_moves)").some(c => c.name === "devir_role") ? " AND devir_role = ''" : ""} GROUP BY item_id`, job.K).map(row => [row.urun, Number(row.q) || 0])),
         lock: ps.period.lockedUntil() || "",
         floorRows: floorRowsOf(pristine, job.K),
       };
@@ -147,7 +169,8 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     }
     // 7. Değişmezler (iki kopyada).
     const writtenRows = {};
-    for (const table of ["account_entries", "cash_entries", "stock_moves", "plan_entries", "fin_events", "cheque_events", "vat_openings", "payment_openings", "vat_invoice_openings"]) writtenRows[table] = Number(yeniStore.get(`SELECT COUNT(*) AS n FROM ${table} WHERE devir_run = ?`, runId).n) || 0;
+    // KTA-POS2 (göç 67): payments'ta artık bekleyen POS izi (kayıt tahsilatı) kalır — 'tablo-sayilari' yazılanı sayar.
+    for (const table of ["account_entries", "cash_entries", "stock_moves", "plan_entries", "fin_events", "cheque_events", "vat_openings", "payment_openings", "vat_invoice_openings", "payments"]) writtenRows[table] = Number(yeniStore.get(`SELECT COUNT(*) AS n FROM ${table} WHERE devir_run = ?`, runId).n) || 0;
     writtenRows.bank_lines = Number(yeniStore.get("SELECT COUNT(*) AS n FROM bank_lines WHERE event_id IN (SELECT id FROM fin_events WHERE devir_run = ?)", runId).n) || 0;
     const measure = (store, services) => {
       store.db.exec("BEGIN");
@@ -178,6 +201,9 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     yeniDb.exec("PRAGMA wal_checkpoint(TRUNCATE)");
     // 2.5.2 D4a TUR 7 (İş 2): 'bekleyen' sınıfı kalktı — HER değişmez tam denetimdir (kabul alanı rapor biçimi için kalır, hep true).
     const bozuk = degismezler.filter(row => !row.ok);
+    // KTA-2 (f) (DEVİR NEDEN DURDU): 'Devir Denetimi Tutmadı' iletisinin verisi — farkın carisi / ürünü ADIYLA (iletiler.mjs degismezFarklari iç kimliği yazmaz). Yalnız tutmayan
+    // değişmezin ayrıntısına ad eklenir; değişmezlerin HESABI ve sonucu AYNEN.
+    if (bozuk.length) degismezAdlariEkle(bozuk, yeniStore);
     // 2.5.2 D4a TUR 6 (İş 4 (b)): bir değişmez tutmadıysa CANLI dosyanın Mutabakat Testi de ölçülür (salt okunur; yalnız bu durumda — tutan devirde ek süre yok). İleti "Mutabakat Testi'ni
     // çalıştırın" adımını yalnız canlıda da kırmızı varsa yazar. Ölçülemezse null (ileti eski adımı yazar).
     let canliMutabakat = null;

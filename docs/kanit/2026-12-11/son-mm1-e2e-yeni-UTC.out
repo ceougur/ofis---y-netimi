@@ -1,0 +1,40 @@
+(node:3156) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3156) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 002 devri tamam (done)
+  ✓ oturumda tedarikçi (200 )
+  ✓ oturumda 28.12.2026 alış faturası 500,00 + %20 (200 )
+2026-12-11T06:00:07.643Z [WARN] Devri Yenile tamamlanamadı (002 · Yenile Şirketi): Error: on-denetim
+    at Worker.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a17c10861c1ddaad9/server/routes/devir.mjs:1389:57)
+    at Worker.emit (node:events:519:28)
+    at MessagePort.<anonymous> (node:internal/worker:270:53)
+    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:843:20)
+    at MessagePort.<anonymous> (node:internal/per_context/messageport:23:28)
+    at MessagePort.callbackTrampoline (node:internal/async_hooks:130:17)
+  ✓ sunucu: iş oturumda (oturum oturum)
+CUMLE {"yer":"durdu-kart","metin":"Devri Yenileme Durdu 2026 yılının yenilenmesi tamamlanmadı; düzeltme oturumunuz açık ve girdiğiniz düzeltmeler duruyor. Aşağıdaki nedenleri oturumda giderip Bitir'e yeniden basın. Şirketin verisi değişmedi. Oturum 05.01.2027 09:00'a kadar açık kalır; o ana kadar bitirilmezse kendiliğinden kapanır ve düzeltmeler uygulanmaz. Devri Durduran Nedenler 1 Ön Denetim Devri Yenilemeyi Durdurdu Ne OlduDevri yenileme ön denetimde durdu: düzeltilmiş yılda devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Neden DuruyorBu nedenler giderilmeden yeniden üretilen yılın açılış bakiyeleri yanlış kurulur; yenileme uygulanmadı. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor. Ne YapmalıYıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin.Aşağıdaki her nedeni oturumda giderin.Düzeltme oturumunda Bitir'e yeniden basın. NereyeYönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön Mahsuptan Sonra Değişen KDV Ayı Var Ne OlduAralık 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: İndirilecek KDV 0,00 TL iken 100,00 TL oldu (100,00 TL arttı). Neden DuruyorDevredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor. Ne YapmalıRaporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin.Aralık 2026'yı yeniden mahsup edin.Düzeltme oturumunda Bitir'e yeniden basın. NereyeRaporlar › KDV Özeti › KDV Mahsup Fişi Oluştur Uyarılar 0Uyarı yok. Düzeltme Oturumuna DönBitirVazgeçDuruma Dön"}
+  ✓ başlık 'Devri Yenileme Durdu'
+  ✓ açık oturum cümlesi: 2026 yılının yenilenmesi tamamlanmadı; düzeltme oturumunuz açık ve girdiğiniz düzeltmeler duruyor. Aşağıdaki nedenleri oturumda giderip Bitir'e yeniden basın. Şirketin verisi değişmedi.
+  ✓ kartta devrin cümleleri yok
+  ✓ kartta iç kod / İngilizce yok
+  ✓ UX-13: başlık 1 = özet 1 = sıralı neden 1
+  ✓ özet dört alan: Ön Denetim Devri Yenilemeyi Durdurdu Ne OlduDevri yenileme ön denetimde durdu: düzeltilmiş yılda devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Neden DuruyorBu nedenler giderilmeden yeni
+  ✓ Düzeltme Oturumuna Dön düğmesi
+  ✓ ders 57: Dön ile Git aynı görünür ({"font":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","weight":"700","height":40,"radius":"10px","border":"1px solid","bg":"rgb(31, 106, 80)","color":"rgb(255, 255, 255)"} / {"font":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","weight":"700","height":40,"radius":"10px","border":"1px solid","bg":"rgb(31, 106, 80)","color":"rgb(255, 255, 255)"})
+  ✓ Dön Git ile aynı yerde (eylem satırının başı)
+  ✓ Dön aynı oturuma gider
+  ✓ Bitir ve Vazgeç erişilebilir
+  ✓ ders 57: Bitir ve Vazgeç aynı görünür
+  ✓ canlı ve arşiv bayt bayt aynı
+DAR {"sag":234,"gen":390,"kaydir":390}
+  ✓ 390 px: Dön ekranın içinde ({"sag":234,"gen":390,"kaydir":390})
+  ✓ aynı oturum açıldı
+  ✓ oturumda 28.12 faturası duruyor (200; 1)
+  ✓ oturumda Aralık mahsubu geri alındı (200 )
+  ✓ oturumda Aralık mahsubu yeniden (200 )
+  ✓ Devir Yenilendi
+  ✓ yeni arşivde 28.12 faturası 1
+  ✓ sayfa hatası yok ()
+
+senaryo-son-mm1: 25 denetim geçti, 0 başarısız

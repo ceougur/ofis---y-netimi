@@ -1,0 +1,5 @@
+test/lisans-servisi-izolasyonu.test.mjs
+test/platform-tasinabilirlik.test.mjs
+test/yazim-duzeni.test.mjs
+test/ci-kapi-listesi.test.mjs
+test/kanit-araci.test.mjs

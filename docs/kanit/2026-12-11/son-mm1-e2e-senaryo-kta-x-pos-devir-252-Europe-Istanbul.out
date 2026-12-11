@@ -1,0 +1,30 @@
+(node:21172) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ ön koşul: devirsiz K'de 108 bakiyesi 1.180,00 — 1180
+  ✓ ön koşul: K'de bankaya geçmemiş 2 POS tahsilatı, POS Bekleyen (Net) 1.168,00
+  ✓ ön koşul: cari bakiyesi 3.800 (5.000 − 800 − 400) — 3800
+  ✓ Başlangıç: son işlem tarihi 31.12.2026
+  ✓ Ön Denetim: durduran neden yok (ekran 0 / API 0)
+  ✓ Ön Denetim'de 'Bankaya Geçmemiş POS Tahsilatı' cümlesi YOK
+  ✓ İleri açık
+  ✓ ön izleme planı: POS başına brüt / ≤K komisyonu ({"pos-390936e7-09b3-4c4a-a73f-0938d0de0890":{"brutMinor":80000,"komisyonMinor":2000,"netMinor":78000,"adet":1},"pos-32b0fa1a-0235-4929-8fc9-8bf7c1847c9d":{"brutMinor":40000,"komisyonMinor":0,"netMinor":40000,"adet":1}})
+  [ekrandaki neden] Önce Aralık Mahsubunu Yapın | Ne Oldu | Aralık 2026 KDV Mahsup Fişi yapılmamış. | Neden Önemli | Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2026 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez. | Ne Yapmalı | Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık mahsubunu yapın. | Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. | Nereye | Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur
+  [ekrandaki neden] Program Yeniden Başlatılacak | Ne Oldu | İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir. | Neden Önemli | Devir sırasında öbür kullanıcıların bağlantısı kesilir. | Ne Yapmalı | Devirden önce öbür kullanıcılara haber verin. | Nereye | Yönetim › Yıl Sonu Devri
+  [ekrandaki neden] Aralık Belgeleri Tamamlandı mı? | Ne Oldu | Son işlem tarihinin üzerinden 2 gün geçti. | Neden Önemli | Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir. | Ne Yapmalı | Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin. | Nereye | Faturalar
+  ✓ Devir Tamamlandı (Devir Tamamlandı 2026 yılı 31.12.2026 tarihinde devredildi. 2026 yılının kayıtları 2026 arşivinde; yeni kayıtlar 2027 çalışma yılına girilir. Devir öncesi yedek)
+  ✓ program bir kez yeniden başladı (1)
+  ✓ veri tabanı: yeni yılda 2 POS izi satırı (devir_role 'pos') — 2
+  ✓ Ocak 108: borç brüt 1.200,00 (800 + 400), bakiye = devirsiz K'deki 108 bakiyesi 1.180,00 — 1200 / 1180
+  ✓ POS İşlemleri (yeni yıl): Ziraat POS 30.12 brüt ₺800,00 / komisyon ₺20,00 — devir öncesi 800,00 / 20,00
+  ✓ POS İşlemleri (yeni yıl): Kuruluş POS 30.12 brüt ₺400,00 / komisyon ₺10,00 — devir öncesi 400,00 / 10,00
+  ✓ POS Bekleyen (Net) devir öncesiyle aynı: “POS Bekleyen (Net) ₺1.168,00 Blokeli POS ₺0,00 Komisyon Tahsili ₺0,00 Toplam (Net) ₺1.168,00”
+  ✓ valörden önce Şimdi Aktar pasif
+  ✓ valör günü Şimdi Aktar etkin
+  ✓ POS Bekleyen 0 — 0
+  ✓ yeni yıl 108 = 0 — 0
+  ✓ yeni yıl 653 = 0 (≤K komisyonu yeniden gidere yazılmaz) — 0
+  ✓ Mutabakat Testi yeşil (—)
+  ✓ cari bakiyesi yeni yılda da 3.800 (POS izi tutar sayılmaz) — 3800
+  ✓ sayfa hatası yok ()
+
+senaryo-kta-x-pos-devir-252: 23 denetim geçti, 0 başarısız

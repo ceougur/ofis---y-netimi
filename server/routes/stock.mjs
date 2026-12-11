@@ -82,6 +82,9 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     const { fieldsJson, ...rest } = row;
     return { ...rest, fields: parseFields(fieldsJson) };
   };
+  // KTA-POS2 (S-KTAPOS-2 = A; göç 67): yıl sonu devrinin bekleyen POS izi (stok satışı, devir_role 'pos') stok hareketi DEĞİL — miktar / değer K açılışında; ekranlar ve stok hesabı
+  // görmez (para okuyucuları — lib/bank/money-lines.mjs, POS — izi POS kaydının karşılığı olarak okur). Devirsiz dosyada boş koşul (her satır '').
+  const stockTrace = alias => (store.all("PRAGMA table_info(stock_moves)").some(column => column.name === "devir_role") ? ` AND ${alias}devir_role = ''` : "");
   const movesOf = itemId =>
     store.all(
       `SELECT m.id, m.kind, m.qty, m.unit_price AS unitPrice, m.amount, m.date, m.note, m.pay, m.reason, m.method, m.fin_ref AS finRef, m.account_id AS accountId, COALESCE(a.name, '') AS accountName,
@@ -89,7 +92,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
               m.created_by AS createdBy, m.created_at AS createdAt, m.updated_at AS updatedAt, COALESCE(u.display_name, '') AS actorName
        FROM stock_moves m LEFT JOIN users u ON u.id = m.created_by LEFT JOIN accounts a ON a.id = m.account_id
          LEFT JOIN invoices inv ON inv.id = m.invoice_id AND m.invoice_id <> '' LEFT JOIN accounts ia ON ia.id = inv.account_id
-       WHERE m.item_id = ? ORDER BY m.date, m.created_at, m.rowid`,
+       WHERE m.item_id = ?${stockTrace("m.")} ORDER BY m.date, m.created_at, m.rowid`,
       itemId,
     );
   function detail(id, user) {
@@ -117,7 +120,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     // ids: tekli + deleted_at indeksini kapatır (birincil anahtar seçilir; değer aynı).
     const items = only ? store.all(`${ITEM_SQL} WHERE +i.deleted_at IS NULL AND i.id IN (SELECT value FROM json_each(?)) ORDER BY i.name COLLATE NOCASE`, only) : store.all(`${ITEM_SQL} WHERE i.deleted_at IS NULL ORDER BY i.name COLLATE NOCASE`);
     const moves = new Map();
-    for (const move of only ? store.all("SELECT item_id AS itemId, kind, qty, date FROM stock_moves WHERE item_id IN (SELECT value FROM json_each(?)) ORDER BY date, created_at", only) : store.all("SELECT item_id AS itemId, kind, qty, date FROM stock_moves ORDER BY date, created_at")) {
+    for (const move of only ? store.all(`SELECT item_id AS itemId, kind, qty, date FROM stock_moves WHERE item_id IN (SELECT value FROM json_each(?))${stockTrace("")} ORDER BY date, created_at`, only) : store.all(`SELECT item_id AS itemId, kind, qty, date FROM stock_moves WHERE 1 = 1${stockTrace("")} ORDER BY date, created_at`)) {
       if (!moves.has(move.itemId)) moves.set(move.itemId, []);
       moves.get(move.itemId).push(move);
     }

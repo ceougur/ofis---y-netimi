@@ -1,0 +1,17 @@
+d82 ölçümü (program değerleri, kuruş; kâhin koşucusu --mutasyonsuz, s7-d koşucusu + KAHIN_PROGRAM_KOKU):
+  s7d = t252-s7-d c319431b4 (taban), ktb = 6298aec5d (KTA-2 birleşiminden önceki ağaç), v251 = v2.5.1 2525b2f98
+  kilitli = senaryo d82 aynen (P iadesi 10.01.2027 kilitsiz yazılır, sonra kilit 31.12.2026; R iadesi kilit VARKEN),
+  kilitsiz = aynı senaryo, kilit adımı çıkarılmış (senaryo-d82-kilitsiz.json)
+
+UTC  s7d-kilitli    cari:P:bakiye=-35000 fatura:TFP:acik=0 fatura:SIP:acik=0 fatura:SIP:gosterilen=0 fatura:SIP:liste:gosterilen=0 cari:R:bakiye=-35000 fatura:SIR:acik=30000
+UTC  s7d-kilitsiz   cari:P:bakiye=-35000 fatura:TFP:acik=0 fatura:SIP:acik=0 fatura:SIP:gosterilen=0 fatura:SIP:liste:gosterilen=0 cari:R:bakiye=-35000 fatura:SIR:acik=0
+UTC  ktb-kilitli    cari:P:bakiye=-35000 fatura:TFP:acik=0 fatura:SIP:acik=30000 fatura:SIP:gosterilen=30000 fatura:SIP:liste:gosterilen=30000 cari:R:bakiye=-35000 fatura:SIR:acik=30000
+UTC  ktb-kilitsiz   cari:P:bakiye=-35000 fatura:TFP:acik=0 fatura:SIP:acik=0 fatura:SIP:gosterilen=0 fatura:SIP:liste:gosterilen=0 cari:R:bakiye=-35000 fatura:SIR:acik=0
+UTC  v251-kilitli   cari:P:bakiye=-35000 fatura:TFP:acik=0 fatura:SIP:acik=0 fatura:SIP:gosterilen=0 fatura:SIP:liste:gosterilen=0 cari:R:bakiye=-35000 fatura:SIR:acik=30000
+UTC  v251-kilitsiz  cari:P:bakiye=-35000 fatura:TFP:acik=0 fatura:SIP:acik=0 fatura:SIP:gosterilen=0 fatura:SIP:liste:gosterilen=0 cari:R:bakiye=-35000 fatura:SIR:acik=0
+IST  s7d-kilitli    cari:P:bakiye=-35000 fatura:TFP:acik=0 fatura:SIP:acik=0 fatura:SIP:gosterilen=0 fatura:SIP:liste:gosterilen=0 cari:R:bakiye=-35000 fatura:SIR:acik=30000
+IST  s7d-kilitsiz   cari:P:bakiye=-35000 fatura:TFP:acik=0 fatura:SIP:acik=0 fatura:SIP:gosterilen=0 fatura:SIP:liste:gosterilen=0 cari:R:bakiye=-35000 fatura:SIR:acik=0
+IST  ktb-kilitli    cari:P:bakiye=-35000 fatura:TFP:acik=0 fatura:SIP:acik=30000 fatura:SIP:gosterilen=30000 fatura:SIP:liste:gosterilen=30000 cari:R:bakiye=-35000 fatura:SIR:acik=30000
+IST  ktb-kilitsiz   cari:P:bakiye=-35000 fatura:TFP:acik=0 fatura:SIP:acik=0 fatura:SIP:gosterilen=0 fatura:SIP:liste:gosterilen=0 cari:R:bakiye=-35000 fatura:SIR:acik=0
+IST  v251-kilitli   cari:P:bakiye=-35000 fatura:TFP:acik=0 fatura:SIP:acik=0 fatura:SIP:gosterilen=0 fatura:SIP:liste:gosterilen=0 cari:R:bakiye=-35000 fatura:SIR:acik=30000
+IST  v251-kilitsiz  cari:P:bakiye=-35000 fatura:TFP:acik=0 fatura:SIP:acik=0 fatura:SIP:gosterilen=0 fatura:SIP:liste:gosterilen=0 cari:R:bakiye=-35000 fatura:SIR:acik=0

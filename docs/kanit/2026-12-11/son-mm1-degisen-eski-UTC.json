@@ -1,0 +1,68 @@
+{
+  "ad": "son-mm1-degisen-eski-UTC",
+  "komut": "node --test test/devir-d4c2-yenile.test.mjs test/devir-d4c4-cakisma.test.mjs test/devir-d4c4-neden.test.mjs test/devir-ktapos2.test.mjs",
+  "commit": "04fa11d1804a449456066184c977d8d3a5056aca",
+  "dal": "HEAD",
+  "kirli": 4,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T02:25:23.514Z",
+  "sure_sn": 20.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 59,
+    "gecen": 52,
+    "basarisiz": 7,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 7 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı değişmez) › S-YEN-1: kalem bağlı tutarın altına inerse DURUR, liste cümleyle; canlı ve arşiv bayt bayt aynı",
+      "konum": "test/devir-d4c2-yenile.test.mjs:149:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'stopped' (beklenen oturum, gelen stopped)"
+    },
+    {
+      "ad": "D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı değişmez) › K sonrası değişiklik oturumda DURDURUR (yeni yılın kaydı oturumda düzeltilmez)",
+      "konum": "test/devir-d4c2-yenile.test.mjs:173:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'stopped' (beklenen oturum, gelen stopped)"
+    },
+    {
+      "ad": "D4c TUR 4 — İş 7: çakışma iletisinde cari adı ve belge no › aynı adlı iki cari: çakışma yalnız FTR-B'de; satırda cariAd / belgeNo, cümlede 'Aynı Adlı Cari, FTR-B numaralı belge'",
+      "konum": "test/devir-d4c4-cakisma.test.mjs:23:3",
+      "hata": "{\"id\":\"yenile-2026-4c0caf1f\",\"company\":\"sirket-f2f6aab0-e33d-4fae-a07c-75d29be1f520\",\"yil\":\"2026\",\"kesim\":\"2026-12-31\",\"oncekiCalisma\":\"devir-2026-7ef1863e\",\"yeniCalisma\":\"devir-2026-ed2b4fad\",\"state\":\"stopped\",\"asama\":\"yenile-yeni-yil\",\"startedAt\":\"2027-01-05T07:00:00.000Z\",\"finishedAt\":\"2027-01-05T07:00:00.000Z\",\"sonGun\":\"2027-01-05T09:00:00.000Z\",\"yedek\":\"2026-12-11T02-25-25-099Z-devri-yenile-o · + actual - expected · + 'stopped' (beklenen oturum, gelen stopped)"
+    },
+    {
+      "ad": "D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle › 002 — takas kesildi (eski arşiv taşınırken; dosya kullanımı DEĞİL) → yenile:takas-kesildi",
+      "konum": "test/devir-d4c4-neden.test.mjs:83:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle › 002 — dosya gerçekten kullanımda (EPERM; yeniden denemeden sonra) → yenile:kilitli-dosya",
+      "konum": "test/devir-d4c4-neden.test.mjs:83:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle › 001 — bekleyen başka bir 001 hazırlığı varken → yenile:bekleyen-hazirlik",
+      "konum": "test/devir-d4c4-neden.test.mjs:94:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı + stok satışı izli devir → Devri Yenile (düzeltmesiz Bitir) → yeniden başlatma: iz bir kez, yeni çalışmada; sayılar aynı › oturumda bekleyen POS'lu DOSYA-K2 tahsilatı silinir → Bitir DURUR ('Düzeltme Yeni Yıla Dokunuyor', dört alan, Türkçe); yeni yıl aynen: iz, Stok Listesi, Ocak 108, Mutabakat",
+      "konum": "test/devir-ktapos2.test.mjs:525:3",
+      "hata": "{\"id\":\"yenile-2026-30093f91\",\"company\":\"sirket-001\",\"yil\":\"2026\",\"kesim\":\"2026-12-31\",\"oncekiCalisma\":\"devir-2026-16bcafc6\",\"yeniCalisma\":\"devir-2026-49f56d3c\",\"state\":\"stopped\",\"asama\":\"yenile-fark\",\"startedAt\":\"2027-01-05T07:00:00.000Z\",\"finishedAt\":\"2027-01-05T07:00:00.000Z\",\"sonGun\":\"2027-01-05T09:00:00.000Z\",\"yedek\":\"2026-12-11T02-25-44-098Z-devri-yenile-oncesi-2026\",\"kaynak\":\"2026-12-11T02-25-43-561Z-devir-oncesi-2026\",\"uyari\":\"Bu yılın beyannamesi verildiyse ya da e-Defter beratı yüklendiyse burada yapacağınız düzeltme yasal defterinizi ve beyannamenizi değiştirmez; düzeltme beyannamesi · + actual - expected · + 'stopped' (beklenen oturum, gelen stopped)"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-11/son-mm1-degisen-eski-UTC.log",
+  "klasor": "/root/destek-ortam/son-mm1/eski-b2",
+  "ham_cikti_sha256": "a7bd1239deb0fd0ed748b585dfe807dd575ba33a11d92193d32bca9cd748fda4",
+  "ham_cikti_bayt": 41897
+}

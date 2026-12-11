@@ -1,0 +1,301 @@
+TAP version 13
+# (node:26549) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26549) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26549) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-KTAIADE devirsiz {"tz":"UTC","esi":{"satir":["16.12.2026 | FIS2026000000002 | Alacak (Alıştan İade) | İade Tedarikçisi Bir | 120,00 TL | 120,00 TL | 1–30 Gün","16.12.2026 | FIS2026000000003 | Alacak (Alıştan İade) | İade Tedarikçisi İki | 120,00 TL | 70,00 TL | 1–30 Gün","16.12.2026 | IAD2026000000001 | Borç (Satıştan İade) | İade Müşterisi | 120,00 TL | 120,00 TL | 1–30 Gün"],"ozet":[["Açık Alacak","190,00 TL"],["Açık Borç","120,00 TL"]],"kart":{"S1":[12000,12000],"S2":[7000,7000],"M":[-12000,0]},"genelBakis":[0,0,0,0],"yaslandirmaToplam":{"İade Tedarikçisi Bir":"120,00 TL","İade Tedarikçisi İki":"70,00 TL"},"yaslandirmaDilim":[["İade Tedarikçisi Bir","120,00 TL","0,00 TL"],["İade Tedarikçisi İki","70,00 TL","0,00 TL"]],"mutabakat":[]}}
+# Subtest: KTA-IADE (a)(c) — devirli Açık Faturalar'da K'de açık iade belgeleri (alıştan + satıştan), devirli = devirsiz
+    # Subtest: devirsiz eş: üç iade satırı, Açık Alacak 190 / Açık Borç 120; M bakiyesi −120, gecikmiş 0; Mutabakat yeşil
+    ok 1 - devirsiz eş: üç iade satırı, Açık Alacak 190 / Açık Borç 120; M bakiyesi −120, gecikmiş 0; Mutabakat yeşil
+      ---
+      duration_ms: 2400.228265
+      type: 'test'
+      ...
+# BIRLESIK-D-KTAIADE devirli {"tz":"UTC","option":"borc-alacak","kalem":[{"kind":"credit","amount":120,"note":"Devir — Alacak Toplamı","due":"","rol":""},{"kind":"debt","amount":240,"note":"Devir — Borç Toplamı","due":"","rol":""},{"kind":"credit","amount":120,"note":"Devir: IAD2026000000001 Satıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"},{"kind":"credit","amount":120,"note":"Devir: IAD2026000000001 Satıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"}],"yeni":{"satir":["16.12.2026 | FIS2026000000002 | Alacak (Alıştan İade) | İade Tedarikçisi Bir | 120,00 TL | 120,00 TL | 1–30 Gün","16.12.2026 | FIS2026000000003 | Alacak (Alıştan İade) | İade Tedarikçisi İki | 120,00 TL | 70,00 TL | 1–30 Gün","16.12.2026 | IAD2026000000001 | Borç (Satıştan İade) | İade Müşterisi | 120,00 TL | 120,00 TL | 1–30 Gün"],"ozet":[["Açık Alacak","190,00 TL"],["Açık Borç","120,00 TL"]],"kart":{"S1":[12000,12000],"S2":[7000,7000],"M":[-12000,0]},"genelBakis":[0,0,0,0],"yaslandirmaToplam":{"İade Tedarikçisi Bir":"120,00 TL","İade Tedarikçisi İki":"70,00 TL"},"yaslandirmaDilim":[["İade Tedarikçisi Bir","0,00 TL","120,00 TL"],["İade Tedarikçisi İki","0,00 TL","70,00 TL"]],"mutabakat":[]}}
+    # Subtest: borc-alacak: M'nin satıştan iadesi ayrı devir kalemi (alacak yönlü 120, ödeme rolü, vade 16.12); Açık Faturalar, kart, Genel Bakış, Mutabakat devirli = devirsiz
+    not ok 2 - borc-alacak: M'nin satıştan iadesi ayrı devir kalemi (alacak yönlü 120, ödeme rolü, vade 16.12); Açık Faturalar, kart, Genel Bakış, Mutabakat devirli = devirsiz
+      ---
+      duration_ms: 2797.637334
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-ktaiade-252.test.mjs:115:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          [
+            {
+              amount: 120,
+              due: '2026-12-16',
+              kind: 'credit',
+        ...
+            },
+        +   {
+        +     amount: 120,
+        +     due: '2026-12-16',
+        +     kind: 'credit',
+        +     note: 'Devir: IAD2026000000001 Satıştan İade (16.12.2026)',
+        +     rol: 'odeme'
+        +   }
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          kind: 'credit'
+          amount: 120
+          note: 'Devir: IAD2026000000001 Satıştan İade (16.12.2026)'
+          due: '2026-12-16'
+          rol: 'odeme'
+      actual:
+        0:
+          kind: 'credit'
+          amount: 120
+          note: 'Devir: IAD2026000000001 Satıştan İade (16.12.2026)'
+          due: '2026-12-16'
+          rol: 'odeme'
+        1:
+          kind: 'credit'
+          amount: 120
+          note: 'Devir: IAD2026000000001 Satıştan İade (16.12.2026)'
+          due: '2026-12-16'
+          rol: 'odeme'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/birlesik-d-ktaiade-252.test.mjs:120:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:26549) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-KTAIADE devirli {"tz":"UTC","option":"sadece-bakiye","kalem":[{"kind":"debt","amount":120,"note":"Devir Bakiyesi","due":"","rol":""},{"kind":"credit","amount":120,"note":"Devir: IAD2026000000001 Satıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"},{"kind":"credit","amount":120,"note":"Devir: IAD2026000000001 Satıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"}],"yeni":{"satir":["16.12.2026 | FIS2026000000002 | Alacak (Alıştan İade) | İade Tedarikçisi Bir | 120,00 TL | 120,00 TL | 1–30 Gün","16.12.2026 | FIS2026000000003 | Alacak (Alıştan İade) | İade Tedarikçisi İki | 120,00 TL | 70,00 TL | 1–30 Gün","16.12.2026 | IAD2026000000001 | Borç (Satıştan İade) | İade Müşterisi | 120,00 TL | 120,00 TL | 1–30 Gün"],"ozet":[["Açık Alacak","190,00 TL"],["Açık Borç","120,00 TL"]],"kart":{"S1":[12000,12000],"S2":[7000,7000],"M":[-12000,0]},"genelBakis":[0,0,0,0],"yaslandirmaToplam":{"İade Tedarikçisi Bir":"120,00 TL","İade Tedarikçisi İki":"70,00 TL"},"yaslandirmaDilim":[["İade Tedarikçisi Bir","0,00 TL","120,00 TL"],["İade Tedarikçisi İki","0,00 TL","70,00 TL"]],"mutabakat":[]}}
+    # Subtest: sadece-bakiye: M'nin satıştan iadesi ayrı devir kalemi (alacak yönlü 120, ödeme rolü, vade 16.12); Açık Faturalar, kart, Genel Bakış, Mutabakat devirli = devirsiz
+    not ok 3 - sadece-bakiye: M'nin satıştan iadesi ayrı devir kalemi (alacak yönlü 120, ödeme rolü, vade 16.12); Açık Faturalar, kart, Genel Bakış, Mutabakat devirli = devirsiz
+      ---
+      duration_ms: 1896.388616
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-ktaiade-252.test.mjs:115:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          [
+            {
+              amount: 120,
+              due: '2026-12-16',
+              kind: 'credit',
+        ...
+            },
+        +   {
+        +     amount: 120,
+        +     due: '2026-12-16',
+        +     kind: 'credit',
+        +     note: 'Devir: IAD2026000000001 Satıştan İade (16.12.2026)',
+        +     rol: 'odeme'
+        +   }
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          kind: 'credit'
+          amount: 120
+          note: 'Devir: IAD2026000000001 Satıştan İade (16.12.2026)'
+          due: '2026-12-16'
+          rol: 'odeme'
+      actual:
+        0:
+          kind: 'credit'
+          amount: 120
+          note: 'Devir: IAD2026000000001 Satıştan İade (16.12.2026)'
+          due: '2026-12-16'
+          rol: 'odeme'
+        1:
+          kind: 'credit'
+          amount: 120
+          note: 'Devir: IAD2026000000001 Satıştan İade (16.12.2026)'
+          due: '2026-12-16'
+          rol: 'odeme'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/birlesik-d-ktaiade-252.test.mjs:120:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 1 - KTA-IADE (a)(c) — devirli Açık Faturalar'da K'de açık iade belgeleri (alıştan + satıştan), devirli = devirsiz
+  ---
+  duration_ms: 7095.439226
+  type: 'suite'
+  location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-ktaiade-252.test.mjs:104:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:26549) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-IADE (c) — iade K'de borç sırasında TÜKENMİŞSE (M'nin K'de açık 600'lük satışı) ayrı kalem YAZILMAZ: devirli = devirsiz (DERS 59 ikinci veri)
+    # Subtest: devirsiz eş: iade satırı yok; M satış Kalan 280 (600 − 120 − 200); Açık Alacak 470 / Açık Borç 0
+    ok 1 - devirsiz eş: iade satırı yok; M satış Kalan 280 (600 − 120 − 200); Açık Alacak 470 / Açık Borç 0
+      ---
+      duration_ms: 1308.653967
+      type: 'test'
+      ...
+# (node:26549) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: borc-alacak: M'de iade kalemi yok; özet, iade satırları, kart, Genel Bakış, Mutabakat devirli = devirsiz (satışın Fatura Tutarı devredilen tutar — önceden bilinen sınır, Kalan aynı)
+    ok 2 - borc-alacak: M'de iade kalemi yok; özet, iade satırları, kart, Genel Bakış, Mutabakat devirli = devirsiz (satışın Fatura Tutarı devredilen tutar — önceden bilinen sınır, Kalan aynı)
+      ---
+      duration_ms: 2221.291958
+      type: 'test'
+      ...
+    1..2
+ok 2 - KTA-IADE (c) — iade K'de borç sırasında TÜKENMİŞSE (M'nin K'de açık 600'lük satışı) ayrı kalem YAZILMAZ: devirli = devirsiz (DERS 59 ikinci veri)
+  ---
+  duration_ms: 3530.202046
+  type: 'suite'
+  ...
+# (node:26550) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26550) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26550) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26550) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# KTAIADE-C-KALEM {"tz":"UTC","kalem":[{"cari":"account-d4468112-60b8-423f-adac-62f7008198e6","kind":"debt","amount":120,"note":"Devir: FIS2026000000002 Alıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"},{"cari":"account-b068a418-b2ed-4a18-827f-d41f7fd094f0","kind":"debt","amount":120,"note":"Devir: FIS2026000000003 Alıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"},{"cari":"account-5e385e82-9ceb-44e1-9a52-11dac3469e8a","kind":"credit","amount":120,"note":"Devir: IAD2026000000001 Satıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"},{"cari":"account-5e385e82-9ceb-44e1-9a52-11dac3469e8a","kind":"credit","amount":120,"note":"Devir: IAD2026000000001 Satıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"}]}
+# KTAIADE-C {"tz":"UTC","out":{"devirsiz":{"iade":[{"number":"IAD2026000000001","side":"purchase","isReturn":true,"accountId":"M","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000002","side":"sale","isReturn":true,"accountId":"S1","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000003","side":"sale","isReturn":true,"accountId":"S2","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":70,"days":-20}],"varsayilan":0},"devirli":{"iade":[{"number":"IAD2026000000001","side":"purchase","isReturn":true,"accountId":"M","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000002","side":"sale","isReturn":true,"accountId":"S1","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000003","side":"sale","isReturn":true,"accountId":"S2","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":70,"days":-20}],"varsayilan":0}}}
+# Subtest: KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)
+    # Subtest: devir planı açık alıştan ve satıştan iade kalemini belge numarası + türüyle yazar (tutar 120, rol ödeme, vade asıl gün)
+    not ok 1 - devir planı açık alıştan ve satıştan iade kalemini belge numarası + türüyle yazar (tutar 120, rol ödeme, vade asıl gün)
+      ---
+      duration_ms: 2.752064
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/devir-ktaiade-c-iade-kalemi.test.mjs:81:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          [
+            {
+              amount: 120,
+              cari: 'account-d4468112-60b8-423f-adac-62f7008198e6',
+              due: '2026-12-16',
+        ...
+            },
+        +   {
+        +     amount: 120,
+        +     cari: 'account-5e385e82-9ceb-44e1-9a52-11dac3469e8a',
+        +     due: '2026-12-16',
+        +     kind: 'credit',
+        +     note: 'Devir: IAD2026000000001 Satıştan İade (16.12.2026)',
+        +     rol: 'odeme'
+        +   }
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          cari: 'account-d4468112-60b8-423f-adac-62f7008198e6'
+          kind: 'debt'
+          amount: 120
+          note: 'Devir: FIS2026000000002 Alıştan İade (16.12.2026)'
+          due: '2026-12-16'
+          rol: 'odeme'
+        1:
+          cari: 'account-b068a418-b2ed-4a18-827f-d41f7fd094f0'
+          kind: 'debt'
+          amount: 120
+          note: 'Devir: FIS2026000000003 Alıştan İade (16.12.2026)'
+          due: '2026-12-16'
+          rol: 'odeme'
+        2:
+          cari: 'account-5e385e82-9ceb-44e1-9a52-11dac3469e8a'
+          kind: 'credit'
+          amount: 120
+          note: 'Devir: IAD2026000000001 Satıştan İade (16.12.2026)'
+          due: '2026-12-16'
+          rol: 'odeme'
+      actual:
+        0:
+          cari: 'account-d4468112-60b8-423f-adac-62f7008198e6'
+          kind: 'debt'
+          amount: 120
+          note: 'Devir: FIS2026000000002 Alıştan İade (16.12.2026)'
+          due: '2026-12-16'
+          rol: 'odeme'
+        1:
+          cari: 'account-b068a418-b2ed-4a18-827f-d41f7fd094f0'
+          kind: 'debt'
+          amount: 120
+          note: 'Devir: FIS2026000000003 Alıştan İade (16.12.2026)'
+          due: '2026-12-16'
+          rol: 'odeme'
+        2:
+          cari: 'account-5e385e82-9ceb-44e1-9a52-11dac3469e8a'
+          kind: 'credit'
+          amount: 120
+          note: 'Devir: IAD2026000000001 Satıştan İade (16.12.2026)'
+          due: '2026-12-16'
+          rol: 'odeme'
+        3:
+          cari: 'account-5e385e82-9ceb-44e1-9a52-11dac3469e8a'
+          kind: 'credit'
+          amount: 120
+          note: 'Devir: IAD2026000000001 Satıştan İade (16.12.2026)'
+          due: '2026-12-16'
+          rol: 'odeme'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/devir-ktaiade-c-iade-kalemi.test.mjs:85:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirlide 'sale' satırı VERMEZ
+    ok 2 - açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirlide 'sale' satırı VERMEZ
+      ---
+      duration_ms: 20.601253
+      type: 'test'
+      ...
+# KTAIADE-C-GENEL {"tz":"UTC","out":{"devirsiz":{"ozet":[0,0,0,0],"bakiye":[120,70,-120],"mutabakat":true,"kirmizi":[]},"devirli":{"ozet":[0,0,0,0],"bakiye":[120,70,-120],"mutabakat":true,"kirmizi":[]}}}
+    # Subtest: Genel Bakış (açık fatura özeti) devirli = devirsiz (iade okunmaz); carilerin bakiyesi ve Mutabakat iki dosyada aynı
+    ok 3 - Genel Bakış (açık fatura özeti) devirli = devirsiz (iade okunmaz); carilerin bakiyesi ve Mutabakat iki dosyada aynı
+      ---
+      duration_ms: 79.754055
+      type: 'test'
+      ...
+    1..3
+not ok 3 - KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)
+  ---
+  duration_ms: 5144.25179
+  type: 'suite'
+  location: '/root/destek-ortam/birlesik-d/mut/test/devir-ktaiade-c-iade-kalemi.test.mjs:59:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..3
+# tests 8
+# suites 3
+# pass 5
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11884.921542

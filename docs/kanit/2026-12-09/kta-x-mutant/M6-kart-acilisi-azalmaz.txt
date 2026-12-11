@@ -1,0 +1,246 @@
+TAP version 13
+# (node:13129) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13129) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek)
+    # Subtest: ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda
+    ok 1 - ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda
+      ---
+      duration_ms: 1.838797
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+    ok 2 - borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+      ---
+      duration_ms: 26.305059
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+    not ok 3 - borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+      ---
+      duration_ms: 1.963957
+      type: 'test'
+      location: '/dev/shm/kta-x-mut/kod/test/devir-kta-x-pos.test.mjs:136:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+              300,
+              0
+            ],
+            [
+        +     300,
+        -     0,
+              1
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 300
+          1: 0
+        1:
+          0: 0
+          1: 1
+      actual:
+        0:
+          0: 300
+          1: 0
+        1:
+          0: 300
+          1: 1
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-x-mut/kod/test/devir-kta-x-pos.test.mjs:141:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: borc-alacak: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+    ok 4 - borc-alacak: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+      ---
+      duration_ms: 111.429515
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+    not ok 5 - borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+      ---
+      duration_ms: 85.441363
+      type: 'test'
+      location: '/dev/shm/kta-x-mut/kod/test/devir-kta-x-pos.test.mjs:166:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   kalan: 240000,
+        +   odenen: 60000
+        -   kalan: 270000,
+        -   odenen: 30000
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        odenen: 30000
+        kalan: 270000
+      actual:
+        odenen: 60000
+        kalan: 240000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-x-mut/kod/test/devir-kta-x-pos.test.mjs:172:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: borc-alacak: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+    ok 6 - borc-alacak: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+      ---
+      duration_ms: 9.239977
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+    ok 7 - sadece-bakiye: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+      ---
+      duration_ms: 19.364059
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+    not ok 8 - sadece-bakiye: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+      ---
+      duration_ms: 0.693996
+      type: 'test'
+      location: '/dev/shm/kta-x-mut/kod/test/devir-kta-x-pos.test.mjs:136:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+              300,
+              0
+            ],
+            [
+        +     300,
+        -     0,
+              1
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 300
+          1: 0
+        1:
+          0: 0
+          1: 1
+      actual:
+        0:
+          0: 300
+          1: 0
+        1:
+          0: 300
+          1: 1
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-x-mut/kod/test/devir-kta-x-pos.test.mjs:141:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+    ok 9 - sadece-bakiye: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+      ---
+      duration_ms: 99.437606
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+    not ok 10 - sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+      ---
+      duration_ms: 63.247262
+      type: 'test'
+      location: '/dev/shm/kta-x-mut/kod/test/devir-kta-x-pos.test.mjs:166:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   kalan: 240000,
+        +   odenen: 60000
+        -   kalan: 270000,
+        -   odenen: 30000
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        odenen: 30000
+        kalan: 270000
+      actual:
+        odenen: 60000
+        kalan: 240000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-x-mut/kod/test/devir-kta-x-pos.test.mjs:172:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+    ok 11 - sadece-bakiye: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+      ---
+      duration_ms: 6.054934
+      type: 'test'
+      ...
+    1..11
+not ok 1 - KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek)
+  ---
+  duration_ms: 7375.686354
+  type: 'suite'
+  location: '/dev/shm/kta-x-mut/kod/test/devir-kta-x-pos.test.mjs:95:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: KTA-X — bu sürümde yeni yıla taşınamayan alt durum devri durdurur (açık Türkçe cümle)
+    # Subtest: ön koşul (veri tabanı): kaydın bir taksiti K'den önce bankaya geçti, biri K'den sonra bekliyor
+    ok 1 - ön koşul (veri tabanı): kaydın bir taksiti K'den önce bankaya geçti, biri K'den sonra bekliyor
+      ---
+      duration_ms: 0.2871
+      type: 'test'
+      ...
+    # Subtest: ön izleme DURDURUR: 'pos-bekleyen-kismi' — ne oldu (POS, tarih, tutar, neden), neden, ne yapmalı, nereye; iç kod / İngilizce yok
+    ok 2 - ön izleme DURDURUR: 'pos-bekleyen-kismi' — ne oldu (POS, tarih, tutar, neden), neden, ne yapmalı, nereye; iç kod / İngilizce yok
+      ---
+      duration_ms: 303.764154
+      type: 'test'
+      ...
+    1..2
+ok 2 - KTA-X — bu sürümde yeni yıla taşınamayan alt durum devri durdurur (açık Türkçe cümle)
+  ---
+  duration_ms: 863.693114
+  type: 'suite'
+  ...
+1..2
+# tests 13
+# suites 2
+# pass 9
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8835.872843

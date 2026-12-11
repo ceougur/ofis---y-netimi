@@ -1,0 +1,16 @@
+#!/bin/bash
+# KTA-IADE kâhin ikinci tur: (1) sen UTC kahin-cari yeniden (ilk koşu bellek sınırında öldürüldü, çıkış 137 — BELİRSİZ);
+# (2) taban surucu-muhasebe (sürücü iki TZ'yi kendi içinde koşar; ilk turdaki taban adımları kilit beklerken 1500 sn sınırına takıldı, çıkış 124, log boş).
+# Süre sınırı kilit beklemesinden SONRA başlar (yuk-kilit.sh timeout ...).
+export TMPDIR=/dev/shm/ktaiade-tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=/root/destek-ortam/ktaiade/kanit
+mkdir -p /dev/shm/ktaiade-tmp || exit 1
+cd /home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971 || exit 1
+echo "== sen UTC kahin-cari (yeniden) $(date -u +%H:%M:%S) yuk $(cut -d' ' -f1 /proc/loadavg) bellek $(free -g | awk '/Mem/{print $7}') GB"
+TZ=UTC bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 1800 node tools/kanit.mjs kos ktaiade-kahin-sen-kahin-cari-UTC-2 -- npm run -s test:kahin-cari 2>&1 | tail -3
+python3 -I /root/destek-ortam/ktaiade/tmp-temizle.py
+cd /root/destek-ortam/ktaiade-eski || exit 1
+echo "== taban surucu-muhasebe $(date -u +%H:%M:%S) yuk $(cut -d' ' -f1 /proc/loadavg) commit $(git rev-parse --short HEAD)"
+TZ=UTC bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 1800 npm run -s test:surucu-muhasebe > /root/destek-ortam/ktaiade/kanit/ktaiade-kahin-taban-surucu-muhasebe-2.log 2>&1; echo "cikis $?"
+grep -E "^# (tests|pass|fail|cancelled|skipped)" /root/destek-ortam/ktaiade/kanit/ktaiade-kahin-taban-surucu-muhasebe-2.log
+python3 -I /root/destek-ortam/ktaiade/tmp-temizle.py
+echo "== bitti $(date -u +%H:%M:%S)"

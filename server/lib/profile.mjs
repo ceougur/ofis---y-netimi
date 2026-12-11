@@ -177,7 +177,8 @@ export function createProfileService({ store, dataset, audit, events, log, free 
     const labels = readLabels();
     // Modüller veriye bağlıdır: sektör istemese bile ofisin o modülde kaydı varsa gizlenmez.
     const liens = store.get("SELECT COUNT(*) AS count FROM liens").count;
-    const payments = store.get("SELECT COUNT(*) AS count FROM payments").count;
+    // KTA-POS2 (göç 67): devrin bekleyen POS izi (kayıt tahsilatı, devir_role 'pos') kayıt tahsilatı sayılmaz.
+    const payments = store.get(`SELECT COUNT(*) AS count FROM payments${store.all("PRAGMA table_info(payments)").some(column => column.name === "devir_role") ? " WHERE devir_role = ''" : ""}`).count;
     return {
       sector: {
         id: sector.id,
@@ -425,7 +426,8 @@ export function createProfileService({ store, dataset, audit, events, log, free 
   }
 
   async function paymentChecks(key, tab, result) {
-    const payments = store.all("SELECT amount, date, created_at AS createdAt FROM payments WHERE case_key = ? ORDER BY created_at, rowid", key);
+    // KTA-POS2 (göç 67): devrin bekleyen POS izi (devir_role 'pos') kaydın tahsilatı değil.
+    const payments = store.all(`SELECT amount, date, created_at AS createdAt FROM payments WHERE case_key = ?${store.all("PRAGMA table_info(payments)").some(column => column.name === "devir_role") ? " AND devir_role = ''" : ""} ORDER BY created_at, rowid`, key);
     if (!payments.length) return [];
     const rows = (await dataset.view()).rows || [];
     const row = rows.find(item => item.__hofKey === key && (!tab || item.__sheet === tab)) || rows.find(item => item.__hofKey === key);

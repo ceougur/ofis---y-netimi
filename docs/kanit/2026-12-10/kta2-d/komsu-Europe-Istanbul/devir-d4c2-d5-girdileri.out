@@ -1,0 +1,55 @@
+TAP version 13
+# (node:32658) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c TUR 2 — D: D5 TUR 2'nin sunucu girdileri
+    # Subtest: (1) yönetici olmayan kullanıcı arşiv bilgisini okur (yalnız görebildiği şirketler, dosya yolu yok); yönetici ucu ona kapalı
+    ok 1 - (1) yönetici olmayan kullanıcı arşiv bilgisini okur (yalnız görebildiği şirketler, dosya yolu yok); yönetici ucu ona kapalı
+      ---
+      duration_ms: 74.794929
+      type: 'test'
+      ...
+    # Subtest: (2) çek yanıtında arşiv künyesi: devirli dosyada collection.archive (Arşiv 2026 + tahsil fişinin no'su + asıl gün); devirsizde alan YOK
+    ok 2 - (2) çek yanıtında arşiv künyesi: devirli dosyada collection.archive (Arşiv 2026 + tahsil fişinin no'su + asıl gün); devirsizde alan YOK
+      ---
+      duration_ms: 44.456616
+      type: 'test'
+      ...
+    # Subtest: (3) uygulanmış devrin Devir Raporu ucu (ekran / PDF / Excel) — program yeniden açılınca da; son Geri Al bilgisi
+    ok 3 - (3) uygulanmış devrin Devir Raporu ucu (ekran / PDF / Excel) — program yeniden açılınca da; son Geri Al bilgisi
+      ---
+      duration_ms: 311.439325
+      type: 'test'
+      ...
+    # Subtest: (5) arşiv örneğinde yazma bayrakları KAPALI (sunucu); aynı uç canlıda açık bayrak verir; arşive yazma 403
+    ok 4 - (5) arşiv örneğinde yazma bayrakları KAPALI (sunucu); aynı uç canlıda açık bayrak verir; arşive yazma 403
+      ---
+      duration_ms: 21.774807
+      type: 'test'
+      ...
+    # Subtest: (6) Kapatılacak Fatura seçicisi: devirli dosyada devir kalemi (eski no, tarih, kalan); devirsizde alan YOK
+    ok 5 - (6) Kapatılacak Fatura seçicisi: devirli dosyada devir kalemi (eski no, tarih, kalan); devirsizde alan YOK
+      ---
+      duration_ms: 4.877889
+      type: 'test'
+      ...
+    # Subtest: (7) devir yedeğinin satırı: ham klasör adı yerine iş adı · yıl · gün saat · alan
+    ok 6 - (7) devir yedeğinin satırı: ham klasör adı yerine iş adı · yıl · gün saat · alan
+      ---
+      duration_ms: 172.176591
+      type: 'test'
+      ...
+    1..6
+ok 1 - D4c TUR 2 — D: D5 TUR 2'nin sunucu girdileri
+  ---
+  duration_ms: 2012.947568
+  type: 'suite'
+  ...
+1..1
+# tests 6
+# suites 1
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2366.610662

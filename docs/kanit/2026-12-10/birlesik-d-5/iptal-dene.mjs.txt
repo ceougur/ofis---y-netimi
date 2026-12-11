@@ -1,0 +1,182 @@
+// Birleşik D (5) — KTA-POS2 §19 (a) DENE: devirli dosyada KISMEN taşınmış POS satışının İPTALİ, devirsiz eşle (aynı veri + Dönem Kilidi K) ve kilitsiz devirsizle karşılaştırma.
+// Dünyalar: "kayit-stok" (KTA-POS2 kurulumu AYNEN: kayıt tahsilatı 1.800 6 taksit + Toner 600 3 taksit Ziraat'te kısmi; Kuruluş'ta tam bekleyen kayıt 500 + Kağıt 320) ve "cari"
+// (carinin POS tahsilatı: Ziraat 1.200 3 taksit + Kuruluş 1.500 3 taksit, 15.10; 20.11 / 20.12 aktarımları → kısmi). Her etkin satışta iki iptal yolu: POS İşlemleri › İptal Et
+// (POST .../void) ve modül satırını silmek (kayıt tahsilatı / stok hareketi / cari hareketi — 'Kayıt Hatası' iptali). Her denemeden sonra durum: satışın bekleyen kalemleri, Ocak mizanı
+// 102 / 108 / 336 / 519 / 653, cari bakiyeleri, stok miktarı, Mutabakat. Çıktı JSON (tek satır).
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { rmSync } from "node:fs";
+const ROOT = process.env.ROOT;
+const DUNYA = process.env.DUNYA || "kayit-stok";
+const imp = p => import(pathToFileURL(path.join(ROOT, p)).href);
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const { devirliKur } = await imp("test/fixtures/devir-d4a-yeni-yil.mjs");
+const K = "2026-12-31";
+const NOW = { time: "2027-01-05T10:00:00+03:00", fixed: true };
+const ENV = { HUKUK_LICENSE_URL: "http://127.0.0.1:9" };
+const BANK = "/api/workspace/bank";
+const minor = v => Math.round(Number(v || 0) * 100);
+const out = { DUNYA, TZ: process.env.TZ || "" };
+const sides = [];
+
+async function kurBanka(side) {
+  const { api } = side;
+  const clock = side.server.clock;
+  const store = () => side.server.app.store;
+  await api.post(`${BANK}/setup/dismiss`, {});
+  clock.set("2026-09-01T10:00:00+03:00");
+  const z = (await must("Ziraat", api.post(`${BANK}/accounts`, { bankName: "Ziraat Bankası", name: "Ziraat Vadesiz", kind: "demand", currency: "TRY", usePos: true, opening: { date: "2026-01-01", amount: "0", confirmed: true } }))).id;
+  const g = (await must("Garanti", api.post(`${BANK}/accounts`, { bankName: "Garanti BBVA", name: "Garanti Vadesiz", kind: "demand", currency: "TRY", usePos: true, opening: { date: "2026-01-01", amount: "0", confirmed: true } }))).id;
+  const provider = (await must("sağlayıcı", api.post("/api/workspace/accounts", { name: "Ödeme Kuruluşu A.Ş.", type: "supplier" }))).id;
+  const posBody = (name, bankAccountId, extra = {}) => ({ name, bankAccountId, kind: "physical", providerKind: "bank", tax: "bsmv_incl", valorRule: "business", valorDays: 2, installmentPayout: "monthly", provisionDays: 0, refundCommission: "proportional", validFrom: "2026-01-01", rates: [{ installments: 1, rate: "2,5" }, { installments: 3, rate: "3,5" }, { installments: 6, rate: "5" }], ...extra });
+  await must("banka POS", api.post(`${BANK}/pos`, posBody("Ziraat POS", z)));
+  await must("ödeme kuruluşu", api.post(`${BANK}/pos`, posBody("Kuruluş POS", g, { providerKind: "payment_institution", tax: "vat_excl", providerAccountId: provider })));
+  const posOf = name => ({ ...store().get("SELECT id, gl_sub AS sub FROM pos_terminals WHERE name = ?", name) });
+  return { bank: posOf("Ziraat POS"), inst: posOf("Kuruluş POS") };
+}
+/** KTA-POS2 kurulumu AYNEN (test/devir-ktapos2.test.mjs kur()). */
+async function kurKayitStok(side) {
+  const { api } = side;
+  const clock = side.server.clock;
+  const { bank, inst } = await kurBanka(side);
+  clock.set("2026-09-15T10:00:00+03:00");
+  await must("kayıt 6 taksit", api.post("/api/workspace/cases/DOSYA-K1/payments", { amount: "1800", date: "2026-09-15", method: "card", posId: bank.id, posInstallments: 6, note: "Dosya ücreti", caseTitle: "Dosya Bir" }));
+  clock.set("2026-10-01T10:00:00+03:00");
+  const item = async (name, price) => {
+    const res = await must(`ürün ${name}`, api.post("/api/workspace/stock", { name, unit: "Adet", minQty: "", unitPrice: price, openingQty: name === "Toner" ? "10" : "20", openingCash: false, openingDate: "2026-10-01" }));
+    return res.id || res.item?.id;
+  };
+  const toner = await item("Toner", "100");
+  const kagit = await item("Kağıt", "50");
+  const sell = (id, qty, unitPrice, pos, posInstallments, date) => must(`stok satış ${qty} × ${unitPrice}`, api.post(`/api/workspace/stock/${id}/moves`, { kind: "out", qty, unitPrice, pay: "cash", method: "card", posId: pos.id, posInstallments, date, note: "POS satış" }));
+  clock.set("2026-10-15T10:00:00+03:00");
+  await sell(toner, "3", "200", bank, 3, "2026-10-15");
+  for (const day of ["2026-10-20", "2026-11-20", "2026-12-20"]) {
+    clock.set(`${day}T23:00:00+03:00`);
+    await must(`aktarım ${day}`, api.post(`${BANK}/settle`, {}));
+  }
+  clock.set("2026-12-30T10:00:00+03:00");
+  await must("kayıt Kuruluş", api.post("/api/workspace/cases/DOSYA-K2/payments", { amount: "500", date: "2026-12-30", method: "card", posId: inst.id, posInstallments: 1, note: "Dosya ücreti", caseTitle: "Dosya İki" }));
+  await sell(toner, "2", "150", bank, 1, "2026-12-30");
+  await sell(kagit, "4", "80", inst, 1, "2026-12-30");
+  clock.set(NOW.time);
+  await must("açılış aktarımı", api.post(`${BANK}/settle`, {}));
+}
+/** Carinin kısmi POS tahsilatları: Ziraat 1.200 (3 taksit) + Kuruluş 1.500 (3 taksit), 15.10; 20.11 ve 20.12 aktarımları. */
+async function kurCari(side) {
+  const { api } = side;
+  const clock = side.server.clock;
+  const { bank, inst } = await kurBanka(side);
+  const m = (await must("cari", api.post("/api/workspace/accounts", { name: "POS Müşterisi", type: "customer" }))).id;
+  await must("borç", api.post(`/api/workspace/accounts/${m}/entries`, { kind: "debt", amount: "9000", date: "2026-09-01", note: "Hizmet", similarOk: true }));
+  clock.set("2026-10-15T10:00:00+03:00");
+  await must("Ziraat taksitli", api.post(`/api/workspace/accounts/${m}/entries`, { kind: "in", amount: "1200", date: "2026-10-15", note: "POS Ziraat", method: "card", posId: bank.id, posInstallments: 3, similarOk: true }));
+  await must("Kuruluş taksitli", api.post(`/api/workspace/accounts/${m}/entries`, { kind: "in", amount: "1500", date: "2026-10-15", note: "POS Kuruluş", method: "card", posId: inst.id, posInstallments: 3, similarOk: true }));
+  for (const day of ["2026-11-20", "2026-12-20"]) {
+    clock.set(`${day}T23:00:00+03:00`);
+    await must(`aktarım ${day}`, api.post(`${BANK}/settle`, {}));
+  }
+  clock.set(NOW.time);
+  await must("açılış aktarımı", api.post(`${BANK}/settle`, {}));
+  // Kuruluş komisyonunun KDV'si (Kasım / Aralık) — devrin ön denetimi mahsupsuz ayda durur (S-D4A8-2): aylar sırayla mahsup edilir.
+  // KTA-POS testindeki gibi: ödeme kuruluşunun ay sonu komisyon taslakları kesilir (taslak / bekleyen banka işi devri durdurur — bu denemenin konusu değil).
+  for (const month of ["2026-11", "2026-12"]) await must(`komisyon taslağı ${month}`, api.post(`${BANK}/pos/commission-invoices`, { month }));
+  for (const row of side.server.app.store.all("SELECT id FROM invoices WHERE status = 'draft' ORDER BY rowid")) await must(`taslak ${row.id}`, api.post(`/api/workspace/invoices/${row.id}/issue`, { number: `KOM-${row.id.slice(-6)}` }));
+  out.mahsup = [];
+  for (const month of ["2026-11", "2026-12"]) { const r = await api.post("/api/workspace/tax/vat-offset", { month }); out.mahsup.push([month, r.status, String(r.data?.error || "").slice(0, 300)]); }
+}
+
+function salesOf(store) {
+  return store.all("SELECT s.id, s.event_id AS eventId, t.name AS pos, s.gross_minor AS brut, s.status FROM pos_sales s JOIN pos_terminals t ON t.id = s.pos_id WHERE s.kind = 'sale' ORDER BY t.name, s.gross_minor").map(row => ({ ...row }));
+}
+async function durum(side) {
+  const store = side.server.app.store;
+  const api = side.api;
+  const jan = await must("Ocak mizanı", api.get("/api/workspace/ledger?from=2027-01-01&to=2027-01-31"));
+  const hesap = Object.fromEntries(jan.trial.accounts.filter(row => /^(102|108|336|519|653|120|320|153|600)/.test(row.code)).map(row => [row.code, [minor(row.debit), minor(row.credit), minor(row.balance)]]));
+  const satis = salesOf(store).map(s => [s.pos, s.brut, s.status, store.get("SELECT COALESCE(SUM(gross_minor), 0) AS n FROM pos_items WHERE sale_id = ? AND status = 'pending'", s.id).n, store.get("SELECT COUNT(*) AS n FROM pos_items WHERE sale_id = ? AND status = 'settled'", s.id).n]);
+  const cari = store.all("SELECT name FROM accounts WHERE deleted_at IS NULL ORDER BY name").map(r => r.name);
+  const bakiye = {};
+  for (const acc of store.all("SELECT id, name FROM accounts WHERE deleted_at IS NULL ORDER BY name")) {
+    const card = await must("kart", api.get(`/api/workspace/accounts/${acc.id}`));
+    bakiye[acc.name] = minor(card.totals?.balance ?? card.balance);
+  }
+  const stok = has(store, "stock_items") ? store.all("SELECT name, (SELECT COALESCE(SUM(CASE WHEN kind = 'in' THEN qty ELSE -qty END), 0) FROM stock_moves m WHERE m.item_id = i.id) AS qty FROM stock_items i ORDER BY name").map(r => [r.name, r.qty]) : [];
+  const integ = await must("Mutabakat", api.get("/api/workspace/ledger/integrity"));
+  return { hesap, satis, bakiye, stok, mutabakat: (integ.checks || []).filter(c => c.ok === false).map(c => c.code), cari: cari.length };
+}
+function has(store, table) {
+  return Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", table));
+}
+const res3 = res => [res.status, res.code || res.data?.code || "", String(res.error?.message || res.data?.error || res.data?.message || res.error || "").slice(0, 200)];
+async function dene(side) {
+  const store = side.server.app.store;
+  const pos = side.server.app.context.bankAccounts.pos;
+  const once = await durum(side);
+  const tries = [];
+  for (const sale of salesOf(store).filter(s => s.status === "active")) {
+    const r = { satis: [sale.pos, sale.brut] };
+    r.void = res3(await side.api.post(`${BANK}/pos/sales/${sale.id}/void`, {}));
+    const target = pos.voidTarget(sale.eventId);
+    r.hedef = target ? target.table : "";
+    if (target?.table === "payments") r.sil = res3(await side.api.del(`/api/workspace/payments/${target.id}`));
+    else if (target?.table === "stock_moves") r.sil = res3(await side.api.del(`/api/workspace/stock/${store.get("SELECT item_id AS i FROM stock_moves WHERE id = ?", target.id).i}/moves/${target.id}`));
+    else if (target?.table === "account_entries") r.sil = res3(await side.api.del(`/api/workspace/accounts/${store.get("SELECT account_id AS a FROM account_entries WHERE id = ?", target.id).a}/entries/${target.id}`));
+    else r.sil = ["hedef yok"];
+    tries.push(r);
+  }
+  const sonra = await durum(side);
+  return { once, tries, sonra, degisti: JSON.stringify(once) !== JSON.stringify(sonra) };
+}
+
+try {
+  const kur = DUNYA === "cari" ? kurCari : kurKayitStok;
+  // 1) kilitsiz devirsiz
+  const a = await boot({ now: NOW, env: ENV });
+  sides.push(a);
+  await kur(a);
+  // devirli dosyalar kilitsiz kaynaktan (devir kendi kopyasında kilitler)
+  const devirli = {};
+  {
+    // Tanı: kaynağın kopyasında kuru koşunun ret gövdesi TAM (devirliKur iletiyi kısaltıyor).
+    const { previewOf, startApply, waitApply } = await imp("test/fixtures/devir-d4b1-ortak.mjs");
+    const { startTestServer, loginAdmin } = await imp("test/helpers.mjs");
+    const { apiOf } = await imp("test/banka-210-ortak.mjs");
+    const { mkdtempSync, mkdirSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const r0 = mkdtempSync(path.join(tmpdir(), "bd-iptal-tani-"));
+    mkdirSync(path.join(r0, "data"), { recursive: true });
+    const file = path.join(r0, "data", path.basename(a.server.app.config.dbPath));
+    a.server.app.db.exec(`VACUUM INTO '${file.replaceAll("'", "''")}'`);
+    const srv = await startTestServer({ dataDir: path.join(r0, "data"), backupDir: path.join(r0, "backups"), now: NOW, env: ENV });
+    const api0 = apiOf(await loginAdmin(srv));
+    const pv = await previewOf(api0, {});
+    const st = await startApply(api0, { previewId: pv.id });
+    out.tani = st.status === 200 ? (await waitApply(api0, st.data.id)).state : (st.data?.ileti?.nedenler || []).map(n => [n.baslik, String(n.neOldu || "").slice(0, 400)]);
+    if (st.status !== 200 && !out.tani.length) out.tani = JSON.stringify(st.data).slice(0, 4000);
+    await srv.close().catch(() => {});
+    rmSync(r0, { recursive: true, force: true });
+  }
+  for (const option of ["borc-alacak", "sadece-bakiye"]) {
+    devirli[option] = await devirliKur({ server: a.server, api: a.api }, { K, option, now: NOW });
+    sides.push(devirli[option]);
+  }
+  // 2) kilitli devirsiz (aynı veri + Dönem Kilidi K) — ayrı kurulum
+  const b = await boot({ now: NOW, env: ENV });
+  sides.push(b);
+  await kur(b);
+  await must("Dönem Kilidi K", b.api.put("/api/admin/period-lock", { lockedUntil: K, force: true }));
+  out.devirsizKilitli = await dene(b);
+  for (const option of ["borc-alacak", "sadece-bakiye"]) out[option] = await dene(devirli[option]);
+  out.devirsizKilitsiz = await dene(a);
+} catch (error) {
+  out.hata = String(error?.stack || error).slice(0, 6000);
+} finally {
+  for (const side of sides) {
+    try { await side.server.close(); } catch {}
+    try { if (side.root) rmSync(side.root, { recursive: true, force: true }); } catch {}
+    try { if (side.server.root) rmSync(side.server.root, { recursive: true, force: true }); } catch {}
+  }
+}
+console.log(JSON.stringify(out));
+process.exit(0);

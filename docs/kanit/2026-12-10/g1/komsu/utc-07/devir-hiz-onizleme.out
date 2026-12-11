@@ -1,0 +1,51 @@
+TAP version 13
+# (node:25650) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:25650) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: A 20 (H1) — ön izleme iş parçacığının 'bayt' kipi eski düzenle eşdeğer
+    # Subtest: eski düzen metin gönderir (kip verilmezse davranış aynen)
+    ok 1 - eski düzen metin gönderir (kip verilmezse davranış aynen)
+      ---
+      duration_ms: 4.57155
+      type: 'test'
+      ...
+    # Subtest: 'bayt' kipinde sonuç UTF-8 baytlarıyla, kopyasız (kendi ArrayBuffer'ı) gelir; metni eski düzenin json'u ile aynı (zamanlama hariç)
+    ok 2 - 'bayt' kipinde sonuç UTF-8 baytlarıyla, kopyasız (kendi ArrayBuffer'ı) gelir; metni eski düzenin json'u ile aynı (zamanlama hariç)
+      ---
+      duration_ms: 1.003018
+      type: 'test'
+      ...
+    # Subtest: rapor metni iki kipte aynı
+    ok 3 - rapor metni iki kipte aynı
+      ---
+      duration_ms: 0.191239
+      type: 'test'
+      ...
+    # Subtest: özet = sonucun başlatmanın okuduğu alanları (bayt bayt); DURDURUR ve banka satırı boş değil
+    ok 4 - özet = sonucun başlatmanın okuduğu alanları (bayt bayt); DURDURUR ve banka satırı boş değil
+      ---
+      duration_ms: 1.261989
+      type: 'test'
+      ...
+    # Subtest: özet işlevi eksik alanı yazmaz (boş / kısmi sonuç)
+    ok 5 - özet işlevi eksik alanı yazmaz (boş / kısmi sonuç)
+      ---
+      duration_ms: 0.168412
+      type: 'test'
+      ...
+    1..5
+ok 1 - A 20 (H1) — ön izleme iş parçacığının 'bayt' kipi eski düzenle eşdeğer
+  ---
+  duration_ms: 1295.592595
+  type: 'suite'
+  ...
+1..1
+# tests 5
+# suites 1
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1716.506089

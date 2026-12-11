@@ -1,0 +1,1784 @@
+TAP version 13
+# Subtest: K6 statik: para tablosuna yazan her yer bank.post içinde ya da izinli listede
+    # Subtest: tarayıcı kendini sınar
+    ok 1 - tarayıcı kendini sınar
+      ---
+      duration_ms: 8.028728
+      type: 'test'
+      ...
+    # Subtest: izinli liste geçerli: her girdinin dosyası, işlevi, türü ve gerekçesi var
+    ok 2 - izinli liste geçerli: her girdinin dosyası, işlevi, türü ve gerekçesi var
+      ---
+      duration_ms: 0.323821
+      type: 'test'
+      ...
+    # Subtest: gerçek kod: liste dışında ham yazım yeri yok; listede eskimiş girdi yok
+    ok 3 - gerçek kod: liste dışında ham yazım yeri yok; listede eskimiş girdi yok
+      ---
+      duration_ms: 1008.043618
+      type: 'test'
+      ...
+    # Subtest: 'para-disi' yazıcılar yazdıkları satırı assertWrittenNonMoney ile denetletir, 'yardimci' yazıcılar olayı eventFor ile yazar; 'bag' yalnız para alanı olmayan kolona
+    ok 4 - 'para-disi' yazıcılar yazdıkları satırı assertWrittenNonMoney ile denetletir, 'yardimci' yazıcılar olayı eventFor ile yazar; 'bag' yalnız para alanı olmayan kolona
+      ---
+      duration_ms: 1222.035818
+      type: 'test'
+      ...
+    # Subtest: olay türleri sözlükte (CHECK yerine kod sözlüğü, §3.6)
+    ok 5 - olay türleri sözlükte (CHECK yerine kod sözlüğü, §3.6)
+      ---
+      duration_ms: 0.336414
+      type: 'test'
+      ...
+    # Subtest: cheque_events.kind'e yazılan her değer göçteki CHECK listesinde (plan Aşama 8)
+    ok 6 - cheque_events.kind'e yazılan her değer göçteki CHECK listesinde (plan Aşama 8)
+      ---
+      duration_ms: 39.67386
+      type: 'test'
+      ...
+    1..6
+ok 1 - K6 statik: para tablosuna yazan her yer bank.post içinde ya da izinli listede
+  ---
+  duration_ms: 2279.227937
+  type: 'suite'
+  ...
+# (node:2506) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D3 tur 4 — her neden üretilir ve dört alanı temiz (iç kod / İngilizce / alan adı / tablo adı yok)
+    # Subtest: bütün ön denetim maddeleri + bütün plan sorunları + bütün değişmezler + redler: dört alan, yasak kalıp yok, tablo adı yok, adımlar var
+    ok 1 - bütün ön denetim maddeleri + bütün plan sorunları + bütün değişmezler + redler: dört alan, yasak kalıp yok, tablo adı yok, adımlar var
+      ---
+      duration_ms: 18.703213
+      type: 'test'
+      ...
+    # Subtest: kâhin ↔ plan karşılaştırması §9'un EKSİK maddeleri tamam: plan sorunlarında adım adım + Ön İzleme'yi yeniden başlat; tutar yönüyle; modülün adı; şüphelide Şüpheli Alacaklar
+    ok 2 - kâhin ↔ plan karşılaştırması §9'un EKSİK maddeleri tamam: plan sorunlarında adım adım + Ön İzleme'yi yeniden başlat; tutar yönüyle; modülün adı; şüphelide Şüpheli Alacaklar
+      ---
+      duration_ms: 8.351612
+      type: 'test'
+      ...
+    # Subtest: KAYNAK TARAMASI: kaynaktaki her neden kodu üretildi; planın / okuyucunun her sorun türünün kendi iletisi var (varsayılana düşmez)
+    ok 3 - KAYNAK TARAMASI: kaynaktaki her neden kodu üretildi; planın / okuyucunun her sorun türünün kendi iletisi var (varsayılana düşmez)
+      ---
+      duration_ms: 17.194865
+      type: 'test'
+      ...
+    1..3
+ok 2 - D3 tur 4 — her neden üretilir ve dört alanı temiz (iç kod / İngilizce / alan adı / tablo adı yok)
+  ---
+  duration_ms: 44.961653
+  type: 'suite'
+  ...
+# (node:2512) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2512) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2512) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D3 tur 3 — (a)(b)(e) API verisiyle bütün durdurma nedenleri birlikte: dört alan, veriyle aynı değerler, kararlı sıra, Devir Raporu'nda iki başlık
+    # Subtest: (a) her DURDURUR nedeni dört alanlı; sayı / belge no / tarih veri tabanıyla aynı
+    ok 1 - (a) her DURDURUR nedeni dört alanlı; sayı / belge no / tarih veri tabanıyla aynı
+      ---
+      duration_ms: 7.790075
+      type: 'test'
+      ...
+    # Subtest: (a) UYARIR maddeleri de dört alanlı; uyarılar durdururla karışmaz
+    ok 2 - (a) UYARIR maddeleri de dört alanlı; uyarılar durdururla karışmaz
+      ---
+      duration_ms: 0.295986
+      type: 'test'
+      ...
+    # Subtest: (b) iki ön izleme: nedenler ve sıraları bayt bayt aynı
+    ok 3 - (b) iki ön izleme: nedenler ve sıraları bayt bayt aynı
+      ---
+      duration_ms: 2.802045
+      type: 'test'
+      ...
+    # Subtest: (e) Devir Raporu: 'Devri Durduran Nedenler' ve 'Uyarılar' ayrı başlıklar; ekran = Excel = PDF aynı cümleler
+    ok 4 - (e) Devir Raporu: 'Devri Durduran Nedenler' ve 'Uyarılar' ayrı başlıklar; ekran = Excel = PDF aynı cümleler
+      ---
+      duration_ms: 111.110405
+      type: 'test'
+      ...
+    1..4
+ok 3 - D3 tur 3 — (a)(b)(e) API verisiyle bütün durdurma nedenleri birlikte: dört alan, veriyle aynı değerler, kararlı sıra, Devir Raporu'nda iki başlık
+  ---
+  duration_ms: 1756.797375
+  type: 'suite'
+  ...
+# Subtest: D3 tur 3 — (a) Defter Mutabakatı (kural kancası; ön izlemenin aynı işlevi, iş parçacığısız)
+    # Subtest: Defter Mutabakatı DURDURUR (120 farkı 500,00 TL; dört alan)
+    ok 1 - Defter Mutabakatı DURDURUR (120 farkı 500,00 TL; dört alan)
+      ---
+      duration_ms: 0.490195
+      type: 'test'
+      ...
+    1..1
+ok 4 - D3 tur 3 — (a) Defter Mutabakatı (kural kancası; ön izlemenin aynı işlevi, iş parçacığısız)
+  ---
+  duration_ms: 589.656817
+  type: 'suite'
+  ...
+# Subtest: D3 tur 3 — (a) planın kendi sorunları (program tutarlı veride üretmez — OLGU düzeyinde, her sorun türü): cari adı, hesap, iki tutar
+    # Subtest: her plan sorunu ve değişmez dört alanlı; tutarlar sorundaki sayılarla aynı
+    ok 1 - her plan sorunu ve değişmez dört alanlı; tutarlar sorundaki sayılarla aynı
+      ---
+      duration_ms: 10.10463
+      type: 'test'
+      ...
+    1..1
+ok 5 - D3 tur 3 — (a) planın kendi sorunları (program tutarlı veride üretmez — OLGU düzeyinde, her sorun türü): cari adı, hesap, iki tutar
+  ---
+  duration_ms: 10.291688
+  type: 'suite'
+  ...
+# Subtest: D3 tur 3 — (a)(c) ön izleme reddi ve beklenmeyen hata: Türkçe dört alan + 'Verileriniz değişmedi.'; yalnız uyarı varken geçilebilir
+    # Subtest: (c) temiz şirket: DURDURUR yok, yalnız uyarı (Aralık mahsubu, 001) → geçilebilir
+    ok 1 - (c) temiz şirket: DURDURUR yok, yalnız uyarı (Aralık mahsubu, 001) → geçilebilir
+      ---
+      duration_ms: 271.901556
+      type: 'test'
+      ...
+    # Subtest: ret: 31.12 olmayan tarih / bu yıl / geçersiz seçenek → 400, kod makine alanında, ileti dört alanlı
+    ok 2 - ret: 31.12 olmayan tarih / bu yıl / geçersiz seçenek → 400, kod makine alanında, ileti dört alanlı
+      ---
+      duration_ms: 7.116443
+      type: 'test'
+      ...
+# (node:2512) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: beklenmeyen hata (okuyucunun okuduğu sütun yok — ham veri): Türkçe cümle + 'Verileriniz değişmedi.'; ham ileti yanıta girmez; veri aynı
+    ok 3 - beklenmeyen hata (okuyucunun okuduğu sütun yok — ham veri): Türkçe cümle + 'Verileriniz değişmedi.'; ham ileti yanıta girmez; veri aynı
+      ---
+      duration_ms: 284.478357
+      type: 'test'
+      ...
+    1..3
+ok 6 - D3 tur 3 — (a)(c) ön izleme reddi ve beklenmeyen hata: Türkçe dört alan + 'Verileriniz değişmedi.'; yalnız uyarı varken geçilebilir
+  ---
+  duration_ms: 1039.514497
+  type: 'suite'
+  ...
+# Subtest: D3 tur 3 — (d) kaynak tarayan denetim: durdurma / uyarı / ret yolu ileti yardımcısını atlayamaz (satır bölme /\\r?\\n/ — ders 27)
+    # Subtest: preflight.mjs: stop / warn listesine yalnız devirIletisi ya da problemIletisi girer; ham 'metin:' yok
+    ok 1 - preflight.mjs: stop / warn listesine yalnız devirIletisi ya da problemIletisi girer; ham 'metin:' yok
+      ---
+      duration_ms: 1.936842
+      type: 'test'
+      ...
+    # Subtest: routes/devir.mjs ön izleme bölümü: HttpError yalnız refuse() ile; başarısız işin iletisi ham hata iletisi değil
+    ok 2 - routes/devir.mjs ön izleme bölümü: HttpError yalnız refuse() ile; başarısız işin iletisi ham hata iletisi değil
+      ---
+      duration_ms: 1.470497
+      type: 'test'
+      ...
+    # Subtest: devir modüllerinde iletiler.mjs dışında seviye / metin nesnesi kurulmaz
+    ok 3 - devir modüllerinde iletiler.mjs dışında seviye / metin nesnesi kurulmaz
+      ---
+      duration_ms: 3.641921
+      type: 'test'
+      ...
+    # Subtest: iletiDenetimi yasak kalıpları yakalar (dişi)
+    ok 4 - iletiDenetimi yasak kalıpları yakalar (dişi)
+      ---
+      duration_ms: 0.307229
+      type: 'test'
+      ...
+    1..4
+ok 7 - D3 tur 3 — (d) kaynak tarayan denetim: durdurma / uyarı / ret yolu ileti yardımcısını atlayamaz (satır bölme /\\r?\\n/ — ders 27)
+  ---
+  duration_ms: 7.489563
+  type: 'suite'
+  ...
+# (node:2526) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 6 — İş 4 (a): 'Hesabı Atanmamış Banka Bakiyesi Var' yalnız tanımı bulunamayan alt hesabın gerçeğini söyler
+    # Subtest: NE OLDU: kesim günü, alt hesaplar, yönlü tutar; 'POS' / 'Eski Hareketler' yok
+    ok 1 - NE OLDU: kesim günü, alt hesaplar, yönlü tutar; 'POS' / 'Eski Hareketler' yok
+      ---
+      duration_ms: 0.500824
+      type: 'test'
+      ...
+    # Subtest: NEDEN ve NE YAPMALI: tanım bulunamıyor; yeniden tanımlayıp bakiyeyi aktarın ya da kapatın; gidilecek yer Banka › Hesaplar
+    ok 2 - NEDEN ve NE YAPMALI: tanım bulunamıyor; yeniden tanımlayıp bakiyeyi aktarın ya da kapatın; gidilecek yer Banka › Hesaplar
+      ---
+      duration_ms: 1.374058
+      type: 'test'
+      ...
+    # Subtest: tek alt hesapta tekil cümle
+    ok 3 - tek alt hesapta tekil cümle
+      ---
+      duration_ms: 0.213472
+      type: 'test'
+      ...
+    1..3
+ok 8 - D4a TUR 6 — İş 4 (a): 'Hesabı Atanmamış Banka Bakiyesi Var' yalnız tanımı bulunamayan alt hesabın gerçeğini söyler
+  ---
+  duration_ms: 2.760386
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 6 — İş 4 (b): 'Devir Denetimi Tutmadı' — ilk 3 fark (hesap, beklenen, bulunan); Mutabakat adımı yalnız canlıda kırmızı varsa
+    # Subtest: fark listesi: tutmayan değişmezlerin farkları sırayla (tutanınki yok)
+    ok 1 - fark listesi: tutmayan değişmezlerin farkları sırayla (tutanınki yok)
+      ---
+      duration_ms: 0.326102
+      type: 'test'
+      ...
+    # Subtest: canlı YEŞİL: NE OLDU'da ilk 3 fark (+ 've 1 fark daha'); Mutabakat Testi adımı YOK; gidilecek yer Devir Raporu
+    ok 2 - canlı YEŞİL: NE OLDU'da ilk 3 fark (+ 've 1 fark daha'); Mutabakat Testi adımı YOK; gidilecek yer Devir Raporu
+      ---
+      duration_ms: 0.938994
+      type: 'test'
+      ...
+    # Subtest: canlı KIRMIZI: Mutabakat Testi adımı canlının kırmızı maddeleriyle; gidilecek yer Mutabakat Testi
+    ok 3 - canlı KIRMIZI: Mutabakat Testi adımı canlının kırmızı maddeleriyle; gidilecek yer Mutabakat Testi
+      ---
+      duration_ms: 0.340574
+      type: 'test'
+      ...
+    # Subtest: canlı ÖLÇÜLEMEDİ (null): adım eskisi gibi (ders 4 — okunamayan 'yeşil' sayılmaz)
+    ok 4 - canlı ÖLÇÜLEMEDİ (null): adım eskisi gibi (ders 4 — okunamayan 'yeşil' sayılmaz)
+      ---
+      duration_ms: 0.15712
+      type: 'test'
+      ...
+    1..4
+ok 9 - D4a TUR 6 — İş 4 (b): 'Devir Denetimi Tutmadı' — ilk 3 fark (hesap, beklenen, bulunan); Mutabakat adımı yalnız canlıda kırmızı varsa
+  ---
+  duration_ms: 2.033929
+  type: 'suite'
+  ...
+# (node:2526) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# İLETİ {"baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın hesap bakiyeleri devir yapılmamış hâliyle tutmadı, yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı ve yeni yılın Mutabakat Testi kırmızı çıktı. İlk 3 fark: Yeni yılda 100 Kasa (Nakit): beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL; Yeni yılda 519 Eşleştirilecek Açılış Bakiyeleri: beklenen 0,00 TL, bulunan alacak yönünde 1,00 TL; Yeni yılda Mutabakat Testi'nin “İşlem Başlığı (kopya = satır)” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":"Devir Raporu"}
+# Subtest: D4a TUR 6 — İş 4 (b): programın KENDİ takası değişmez tutmayınca (kopyada kasa açılışı bozuk; canlı yeşil) ileti farkı ve canlının yeşilini söyler
+    # Subtest: NE OLDU: 100 Kasa beklenen 50,00 / bulunan 51,00; Mutabakat Testi adımı yok; canlının Mutabakat'ı ölçüldü (kırmızısız)
+    ok 1 - NE OLDU: 100 Kasa beklenen 50,00 / bulunan 51,00; Mutabakat Testi adımı yok; canlının Mutabakat'ı ölçüldü (kırmızısız)
+      ---
+      duration_ms: 1621.008263
+      type: 'test'
+      ...
+    # Subtest: KURU KOŞU da aynı nedenle durur ('stopped', 'degismez'; 'done' DEĞİL)
+    ok 2 - KURU KOŞU da aynı nedenle durur ('stopped', 'degismez'; 'done' DEĞİL)
+      ---
+      duration_ms: 1345.669671
+      type: 'test'
+      ...
+    1..2
+ok 10 - D4a TUR 6 — İş 4 (b): programın KENDİ takası değişmez tutmayınca (kopyada kasa açılışı bozuk; canlı yeşil) ileti farkı ve canlının yeşilini söyler
+  ---
+  duration_ms: 3016.80019
+  type: 'suite'
+  ...
+# (node:2578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A)
+    # Subtest: mahsupsuz Aralık: ön izleme 'kdv-mahsup-yapilmamis' (cümle kararın (2)'si AYNEN, dört alan temiz); Ocak dönemli Aralık belgesi tutara girmez; kuru koşu ve takas 409 aynı nedenle
+    ok 1 - mahsupsuz Aralık: ön izleme 'kdv-mahsup-yapilmamis' (cümle kararın (2)'si AYNEN, dört alan temiz); Ocak dönemli Aralık belgesi tutara girmez; kuru koşu ve takas 409 aynı nedenle
+      ---
+      duration_ms: 1177.136362
+      type: 'test'
+      ...
+    # Subtest: birden çok ay birlikte (Ekim ve Kasım mahsupsuz, Aralık mahsupsuz) tek maddede ay sırasıyla; yalnız Ocak dönemli Aralık belgesi olan ay durdurmaz
+    ok 2 - birden çok ay birlikte (Ekim ve Kasım mahsupsuz, Aralık mahsupsuz) tek maddede ay sırasıyla; yalnız Ocak dönemli Aralık belgesi olan ay durdurmaz
+      ---
+      duration_ms: 1660.837596
+      type: 'test'
+      ...
+    # Subtest: ay Dönem Kilidi içinde ya da sonraki ay mahsup edilmişse önce o engelin adımı (KDV Mahsup Fişi o durumda mahsubu reddeder); yılın belirtme eki
+    ok 3 - ay Dönem Kilidi içinde ya da sonraki ay mahsup edilmişse önce o engelin adımı (KDV Mahsup Fişi o durumda mahsubu reddeder); yılın belirtme eki
+      ---
+      duration_ms: 1.557092
+      type: 'test'
+      ...
+    # Subtest: S4: Kasım mahsubundan SONRA Kasım alışı İptal Et (İndirilecek KDV'yi azaltan kayıt) → Aralık'ın İndirilecek KDV'si mahsup ekranındaki gibi 800,00 − 100,00 = 700,00
+    ok 4 - S4: Kasım mahsubundan SONRA Kasım alışı İptal Et (İndirilecek KDV'yi azaltan kayıt) → Aralık'ın İndirilecek KDV'si mahsup ekranındaki gibi 800,00 − 100,00 = 700,00
+      ---
+      duration_ms: 978.888302
+      type: 'test'
+      ...
+# (node:2578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Aralık mahsubundan sonra devir sürer (kuru koşu + takas 'done'); devirli = devirsiz KDV Özeti Ocak (önceki dönemden devreden 400,00, sonraki döneme devreden 320,00)
+    ok 5 - Aralık mahsubundan sonra devir sürer (kuru koşu + takas 'done'); devirli = devirsiz KDV Özeti Ocak (önceki dönemden devreden 400,00, sonraki döneme devreden 320,00)
+      ---
+      duration_ms: 3528.555894
+      type: 'test'
+      ...
+    1..5
+ok 11 - D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A)
+  ---
+  duration_ms: 7351.145897
+  type: 'suite'
+  ...
+# (node:2614) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe
+    # Subtest: ön izlemesiz ya da başka seçeneğin ön izlemesiyle: 409 Önce Ön İzleme Gerekli — bakım kipi açılmaz, yedek alınmaz
+    ok 1 - ön izlemesiz ya da başka seçeneğin ön izlemesiyle: 409 Önce Ön İzleme Gerekli — bakım kipi açılmaz, yedek alınmaz
+      ---
+      duration_ms: 308.524647
+      type: 'test'
+      ...
+    # Subtest: ön izlemeden SONRA kayıt girildi: 409 Ön İzlemeden Sonra Kayıt Girildi — başlamaz (uzman görüşü (2))
+    ok 2 - ön izlemeden SONRA kayıt girildi: 409 Ön İzlemeden Sonra Kayıt Girildi — başlamaz (uzman görüşü (2))
+      ---
+      duration_ms: 340.080572
+      type: 'test'
+      ...
+    # Subtest: bakımdaki şirket: 409 Şirket Bakımda; ikinci devir isteği (biri sürerken): 409 Başka Bir Devir Sürüyor
+    ok 3 - bakımdaki şirket: 409 Şirket Bakımda; ikinci devir isteği (biri sürerken): 409 Başka Bir Devir Sürüyor
+      ---
+      duration_ms: 1161.747637
+      type: 'test'
+      ...
+    # Subtest: kesme noktası "kip": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 4 - kesme noktası "kip": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 367.565475
+      type: 'test'
+      ...
+# (node:2614) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kesme noktası "yedek": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 5 - kesme noktası "yedek": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 426.809518
+      type: 'test'
+      ...
+# (node:2614) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kesme noktası "alan": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 6 - kesme noktası "alan": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 363.525204
+      type: 'test'
+      ...
+    # Subtest: kesme noktası "kopya": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 7 - kesme noktası "kopya": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 786.020241
+      type: 'test'
+      ...
+    # Subtest: kesme noktası "plan": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 8 - kesme noktası "plan": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 634.333189
+      type: 'test'
+      ...
+    # Subtest: kesme noktası "arsiv": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 9 - kesme noktası "arsiv": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 766.431342
+      type: 'test'
+      ...
+    # Subtest: kesme noktası "yeni-yil": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 10 - kesme noktası "yeni-yil": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 789.968184
+      type: 'test'
+      ...
+    # Subtest: kesme noktası "degismez": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 11 - kesme noktası "degismez": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 863.106296
+      type: 'test'
+      ...
+    # Subtest: boş alan denetimi (0 bayt): iş durur (disk-dolu), kopyalar silindi, canlı aynen
+    ok 12 - boş alan denetimi (0 bayt): iş durur (disk-dolu), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 389.003823
+      type: 'test'
+      ...
+# (node:2614) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2614) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kopya sırasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+    ok 13 - kopya sırasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 761.696983
+      type: 'test'
+      ...
+# (node:2614) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: arşiv kopyasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+    ok 14 - arşiv kopyasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 883.719006
+      type: 'test'
+      ...
+    # Subtest: yeni yıl budamasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+    ok 15 - yeni yıl budamasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 908.325937
+      type: 'test'
+      ...
+# (node:2614) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: değişmez tutmadı (yeni yılın kasa açılışı kopyada bozuldu): iş durur (degismez), kopyalar silindi, canlı aynen
+    ok 16 - değişmez tutmadı (yeni yılın kasa açılışı kopyada bozuldu): iş durur (degismez), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 956.315139
+      type: 'test'
+      ...
+    # Subtest: değişmez tutmadı (arşivin kasa satırı kopyada bozuldu): iş durur (degismez), kopyalar silindi, canlı aynen
+    ok 17 - değişmez tutmadı (arşivin kasa satırı kopyada bozuldu): iş durur (degismez), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 1145.805547
+      type: 'test'
+      ...
+    1..17
+ok 12 - D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe
+  ---
+  duration_ms: 13202.400061
+  type: 'suite'
+  ...
+# Subtest: D4b tur 1 — ön denetim DURDURUR: uygulayıcı BAŞLAMAZ (yedek yok, kip yok); önceki kesintiden kalan çalışma klasörü açılışta silinir
+    # Subtest: Açılış Olabilir onay bekleyen kayıt (S-2 = A): 409 Ön Denetim Devri Durdurdu + ön denetimin kendi iletisi; yedek alınmadı; canlı aynen
+    ok 1 - Açılış Olabilir onay bekleyen kayıt (S-2 = A): 409 Ön Denetim Devri Durdurdu + ön denetimin kendi iletisi; yedek alınmadı; canlı aynen
+      ---
+      duration_ms: 962.814172
+      type: 'test'
+      ...
+    # Subtest: açılışta: devir-calisma/ altındaki yarım klasör (önceki kesinti) silinir — yalnız devir çalışma kimliği biçimindeki klasör; başka klasöre dokunulmaz
+    ok 2 - açılışta: devir-calisma/ altındaki yarım klasör (önceki kesinti) silinir — yalnız devir çalışma kimliği biçimindeki klasör; başka klasöre dokunulmaz
+      ---
+      duration_ms: 759.306075
+      type: 'test'
+      ...
+    1..2
+ok 13 - D4b tur 1 — ön denetim DURDURUR: uygulayıcı BAŞLAMAZ (yedek yok, kip yok); önceki kesintiden kalan çalışma klasörü açılışta silinir
+  ---
+  duration_ms: 1722.396398
+  type: 'suite'
+  ...
+# (node:2621) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4b tur 2 — 002 canlı takas (yeniden başlatma yok), iki şirkette yalnız seçilen
+    # Subtest: 002 devredilir: arşiv yerinde ve kayıtlı, canlı = doğrulanan yeni yıl kopyası (bayt bayt), devir.years, Devir Raporu kalıcı (plan ↔ ölçüm), denetim izi; 001 aynen; Mutabakat iki dosyada yeşil
+    ok 1 - 002 devredilir: arşiv yerinde ve kayıtlı, canlı = doğrulanan yeni yıl kopyası (bayt bayt), devir.years, Devir Raporu kalıcı (plan ↔ ölçüm), denetim izi; 001 aynen; Mutabakat iki dosyada yeşil
+      ---
+      duration_ms: 2433.543118
+      type: 'test'
+      ...
+    1..1
+ok 14 - D4b tur 2 — 002 canlı takas (yeniden başlatma yok), iki şirkette yalnız seçilen
+  ---
+  duration_ms: 2434.166028
+  type: 'suite'
+  ...
+# (node:2621) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4b tur 2 — 001: hazırlık + yeniden başlatma (ortak katman canlıdan; kip yeniden başlatmaya kadar açık)
+    # Subtest: 001 devri: hazırlık + arşiv + kayıt yeniden başlatmadan ÖNCE; bekleyişte yazma 503 (dört alan), ortak katman yazımı açık; açılışta yeni yıl, kayıt, Mutabakat, iz; geri yükleme bildirimi yok
+    ok 1 - 001 devri: hazırlık + arşiv + kayıt yeniden başlatmadan ÖNCE; bekleyişte yazma 503 (dört alan), ortak katman yazımı açık; açılışta yeni yıl, kayıt, Mutabakat, iz; geri yükleme bildirimi yok
+      ---
+      duration_ms: 2333.551184
+      type: 'test'
+      ...
+    1..1
+ok 15 - D4b tur 2 — 001: hazırlık + yeniden başlatma (ortak katman canlıdan; kip yeniden başlatmaya kadar açık)
+  ---
+  duration_ms: 2333.72414
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen)
+    # Subtest: değişmez kırmızıyken (kopyada kasa açılışı bozuk; K'de bankada tahsilde evrak da var) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok
+    ok 1 - değişmez kırmızıyken (kopyada kasa açılışı bozuk; K'de bankada tahsilde evrak da var) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok
+      ---
+      duration_ms: 1417.951522
+      type: 'test'
+      ...
+    # Subtest: başlatma: hesabı atanmamış 102.00 bakiyesi takası DURDURMAZ (S-D4B2-1 = A); 001'de bekleyen geri yükleme — 409, dört alan, yedek alınmaz, bakım açılmaz
+    ok 2 - başlatma: hesabı atanmamış 102.00 bakiyesi takası DURDURMAZ (S-D4B2-1 = A); 001'de bekleyen geri yükleme — 409, dört alan, yedek alınmaz, bakım açılmaz
+      ---
+      duration_ms: 2505.524753
+      type: 'test'
+      ...
+    1..2
+ok 16 - D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen)
+  ---
+  duration_ms: 3923.778156
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — BM-D4B1 (1): K'den sonra ters kaydedilmiş ≤K fiş (ölçüldü → ön denetimin yeni DURDURUR maddesi)
+    # Subtest: Aralık fişi Ocak'ta ters kaydedildiyse devir (kuru koşu da, takas da) BAŞLAMAZ — 409, dört alanlı neden; Aralık içinde ters kaydedilen fiş devri durdurmaz
+    ok 1 - Aralık fişi Ocak'ta ters kaydedildiyse devir (kuru koşu da, takas da) BAŞLAMAZ — 409, dört alanlı neden; Aralık içinde ters kaydedilen fiş devri durdurmaz
+      ---
+      duration_ms: 1283.51328
+      type: 'test'
+      ...
+    1..1
+ok 17 - D4b tur 2 — BM-D4B1 (1): K'den sonra ters kaydedilmiş ≤K fiş (ölçüldü → ön denetimin yeni DURDURUR maddesi)
+  ---
+  duration_ms: 1283.813401
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — aynı anda ikinci devir, bakımdaki şirket (dört alanlı ileti)
+    # Subtest: 002'nin takası sürerken: 001'e devir isteği 503 (bakım — ortak katman), 002'ye yazma 503 dört alan; bitince ikisi de serbest
+    ok 1 - 002'nin takası sürerken: 001'e devir isteği 503 (bakım — ortak katman), 002'ye yazma 503 dört alan; bitince ikisi de serbest
+      ---
+      duration_ms: 2095.703212
+      type: 'test'
+      ...
+    1..1
+ok 18 - D4b tur 2 — aynı anda ikinci devir, bakımdaki şirket (dört alanlı ileti)
+  ---
+  duration_ms: 2095.882572
+  type: 'suite'
+  ...
+# (node:2780) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: A 20 (H1) — ön izleme iş parçacığının 'bayt' kipi eski düzenle eşdeğer
+    # Subtest: eski düzen metin gönderir (kip verilmezse davranış aynen)
+    ok 1 - eski düzen metin gönderir (kip verilmezse davranış aynen)
+      ---
+      duration_ms: 0.628074
+      type: 'test'
+      ...
+    # Subtest: 'bayt' kipinde sonuç UTF-8 baytlarıyla, kopyasız (kendi ArrayBuffer'ı) gelir; metni eski düzenin json'u ile aynı (zamanlama hariç)
+    ok 2 - 'bayt' kipinde sonuç UTF-8 baytlarıyla, kopyasız (kendi ArrayBuffer'ı) gelir; metni eski düzenin json'u ile aynı (zamanlama hariç)
+      ---
+      duration_ms: 0.895188
+      type: 'test'
+      ...
+    # Subtest: rapor metni iki kipte aynı
+    ok 3 - rapor metni iki kipte aynı
+      ---
+      duration_ms: 0.123885
+      type: 'test'
+      ...
+    # Subtest: özet = sonucun başlatmanın okuduğu alanları (bayt bayt); DURDURUR ve banka satırı boş değil
+    ok 4 - özet = sonucun başlatmanın okuduğu alanları (bayt bayt); DURDURUR ve banka satırı boş değil
+      ---
+      duration_ms: 0.982391
+      type: 'test'
+      ...
+    # Subtest: özet işlevi eksik alanı yazmaz (boş / kısmi sonuç)
+    ok 5 - özet işlevi eksik alanı yazmaz (boş / kısmi sonuç)
+      ---
+      duration_ms: 0.132145
+      type: 'test'
+      ...
+    1..5
+ok 19 - A 20 (H1) — ön izleme iş parçacığının 'bayt' kipi eski düzenle eşdeğer
+  ---
+  duration_ms: 1425.377034
+  type: 'suite'
+  ...
+# (node:2816) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2816) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2816) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2816) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2816) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden
+    # Subtest: ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda
+    ok 1 - ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda
+      ---
+      duration_ms: 1.102768
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+    ok 2 - borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+      ---
+      duration_ms: 18.812262
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+    ok 3 - borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+      ---
+      duration_ms: 10.427809
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+    ok 4 - borc-alacak: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+      ---
+      duration_ms: 71.540151
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+    ok 5 - borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+      ---
+      duration_ms: 61.345719
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+    ok 6 - borc-alacak: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+      ---
+      duration_ms: 2.899893
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+    ok 7 - sadece-bakiye: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+      ---
+      duration_ms: 12.02649
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+    ok 8 - sadece-bakiye: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+      ---
+      duration_ms: 12.698525
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+    ok 9 - sadece-bakiye: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+      ---
+      duration_ms: 91.593358
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+    ok 10 - sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+      ---
+      duration_ms: 79.751362
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+    ok 11 - sadece-bakiye: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+      ---
+      duration_ms: 5.518313
+      type: 'test'
+      ...
+    1..11
+ok 20 - KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden
+  ---
+  duration_ms: 6427.598811
+  type: 'suite'
+  ...
+# Subtest: KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri v2.5.1'in GERÇEK kodundan (X.4 \#7)
+    # Subtest: ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda
+    ok 1 - ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda
+      ---
+      duration_ms: 0.385685
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+    ok 2 - borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+      ---
+      duration_ms: 39.87629
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+    ok 3 - borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+      ---
+      duration_ms: 17.716402
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+    ok 4 - borc-alacak: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+      ---
+      duration_ms: 169.405153
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+    ok 5 - borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+      ---
+      duration_ms: 90.905417
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+    ok 6 - borc-alacak: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+      ---
+      duration_ms: 2.607815
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+    ok 7 - sadece-bakiye: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok
+      ---
+      duration_ms: 41.722677
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+    ok 8 - sadece-bakiye: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)
+      ---
+      duration_ms: 28.239914
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+    ok 9 - sadece-bakiye: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)
+      ---
+      duration_ms: 56.123503
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+    ok 10 - sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)
+      ---
+      duration_ms: 55.484583
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+    ok 11 - sadece-bakiye: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var
+      ---
+      duration_ms: 10.742783
+      type: 'test'
+      ...
+    1..11
+ok 21 - KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri v2.5.1'in GERÇEK kodundan (X.4 \#7)
+  ---
+  duration_ms: 6634.765599
+  type: 'suite'
+  ...
+# Subtest: KTA-X — kısmi aktarım ve fatura peşini (KTA-X'te durduruyordu; KTA-POS'tan beri taşınır)
+    # Subtest: ön koşul (veri tabanı): kaydın bir taksiti K'den önce bankaya geçti, biri K'den sonra bekliyor
+    ok 1 - ön koşul (veri tabanı): kaydın bir taksiti K'den önce bankaya geçti, biri K'den sonra bekliyor
+      ---
+      duration_ms: 0.352617
+      type: 'test'
+      ...
+    # Subtest: KTA-POS'tan sonra: kısmi aktarım + fatura peşini ön izlemeyi DURDURMAZ ('pos-bekleyen-kismi' / 'pos-bekleyen' maddesi yok)
+    ok 2 - KTA-POS'tan sonra: kısmi aktarım + fatura peşini ön izlemeyi DURDURMAZ ('pos-bekleyen-kismi' / 'pos-bekleyen' maddesi yok)
+      ---
+      duration_ms: 312.809574
+      type: 'test'
+      ...
+    1..2
+ok 22 - KTA-X — kısmi aktarım ve fatura peşini (KTA-X'te durduruyordu; KTA-POS'tan beri taşınır)
+  ---
+  duration_ms: 1264.835014
+  type: 'suite'
+  ...
+# (node:2816) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-X — bekleyen POS'lu devir → Devri Geri Al → eski yıl AYNEN → yeniden devir aynı sayılar
+    # Subtest: takas 'done' → Geri Al (yeniden başlatma) → veri özeti devir öncesiyle aynı → yeniden takas 'done', Ocak 108 aynı (borç brüt 1.502,50; bakiye 1.375)
+    ok 1 - takas 'done' → Geri Al (yeniden başlatma) → veri özeti devir öncesiyle aynı → yeniden takas 'done', Ocak 108 aynı (borç brüt 1.502,50; bakiye 1.375)
+      ---
+      duration_ms: 4277.602512
+      type: 'test'
+      ...
+    1..1
+ok 23 - KTA-X — bekleyen POS'lu devir → Devri Geri Al → eski yıl AYNEN → yeniden devir aynı sayılar
+  ---
+  duration_ms: 4297.351312
+  type: 'suite'
+  ...
+# (node:2892) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2892) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2892) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# KTAIADE-A {"tz":"UTC","r":{"devirsiz":{"ozet":[["Açık Alacak","1.700,00 TL"],["Açık Borç","600,00 TL"]],"kalan":[["10.12.2026","1.100,00 TL"],["12.12.2026","600,00 TL"]],"alis":["600,00 TL"],"yas":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.100,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","1.100,00 TL"],["Toplam","1.100,00 TL"],["Faturasız Alacak (dilimlere dahil)","0,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]],"bakiye":[500,600],"h120":1100,"mutabakat":true,"ad":"devirsiz"},"devirli":{"ozet":[["Açık Alacak","1.700,00 TL"],["Açık Borç","600,00 TL"]],"kalan":[["10.12.2026","1.100,00 TL"],["12.12.2026","600,00 TL"]],"alis":["600,00 TL"],"yas":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.100,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","1.100,00 TL"],["Toplam","1.100,00 TL"],["Faturasız Alacak (dilimlere dahil)","0,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]],"bakiye":[500,600],"h120":1100,"mutabakat":true,"ad":"devirli"}}}
+# Subtest: KTA-IADE (a) — S-KTAH-1 = A: devirli Açık Faturalar'da devir satış kalemi karşı yönlü açık alışla düşmez (devirli = devirsiz)
+    # Subtest: Açık Faturalar: Açık Alacak 1.100 / Açık Borç 600, satış Kalan 1.100, ikinci cari 600 — devirli = devirsiz; bakiye, Yaşlandırma özeti, 120, Mutabakat aynı
+    ok 1 - Açık Faturalar: Açık Alacak 1.100 / Açık Borç 600, satış Kalan 1.100, ikinci cari 600 — devirli = devirsiz; bakiye, Yaşlandırma özeti, 120, Mutabakat aynı
+      ---
+      duration_ms: 115.858323
+      type: 'test'
+      ...
+    1..1
+ok 24 - KTA-IADE (a) — S-KTAH-1 = A: devirli Açık Faturalar'da devir satış kalemi karşı yönlü açık alışla düşmez (devirli = devirsiz)
+  ---
+  duration_ms: 3801.207918
+  type: 'suite'
+  ...
+# (node:2940) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2940) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2940) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2940) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-IADE (b) — alıştan iade: devirden sonra geçen yılın alış faturasına iade (devirli = devirsiz K kilitli eş)
+    # Subtest: ön koşul: devirli dosyada P1 ve P2'nin devir kalemi var (480 / 100); P1 sayfası 404 (arşivde)
+    ok 1 - ön koşul: devirli dosyada P1 ve P2'nin devir kalemi var (480 / 100); P1 sayfası 404 (arşivde)
+      ---
+      duration_ms: 28.629004
+      type: 'test'
+      ...
+    # Subtest: iade penceresi (Alıştan İade): P1 '<yıl> (Devredilmiş Yıl)' grubunda; iade edilebilir 3 − 1 = 2
+    ok 2 - iade penceresi (Alıştan İade): P1 '<yıl> (Devredilmiş Yıl)' grubunda; iade edilebilir 3 − 1 = 2
+      ---
+      duration_ms: 8.35776
+      type: 'test'
+      ...
+# KTAIADE-B-ALIS {"tz":"UTC","mizanOnce":{"devirsiz":{"100":0,"153":0,"191":0,"320":0,"391":0,"600":0,"610":0},"devirli":{"100":4800,"153":400,"191":0,"320":-580,"391":0,"600":0,"610":0}},"pencere":{"devirsiz":{"no":"AL-KTAIADE-1","kalan":[2],"grup":""},"devirli":{"no":"AL-KTAIADE-1","kalan":[2],"grup":"2026 (Devredilmiş Yıl)"}},"sonuc":{"devirsiz":{"kalanSonra":[1],"ikinci":[400,"return-exceeds"],"asil":["AL-KTAIADE-1","2026-12-10"],"tutar":240,"bakiye":-340,"acikOzet":[["Açık Alacak","0,00 TL"],["Açık Borç","340,00 TL"]],"acikSatir":[["AL-KTAIADE-1","240,00 TL"],["AL-KTAIADE-2","100,00 TL"]],"kdv":[["Hesaplanan KDV (391) (İadeler Düşülmüş)","0,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","-40,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","130,00 TL"],["Ödenecek KDV","0,00 TL"],["Sonraki Döneme Devreden KDV","90,00 TL"]],"stok":1,"hmFark":{"100":0,"153":-200,"191":0,"320":240,"391":-40,"600":0,"610":0},"cm":-340,"mutabakat":true,"kirmizi":[]},"devirli":{"kalanSonra":[1],"ikinci":[400,"return-exceeds"],"asil":["AL-KTAIADE-1","2026-12-10"],"tutar":240,"bakiye":-340,"acikOzet":[["Açık Alacak","0,00 TL"],["Açık Borç","340,00 TL"]],"acikSatir":[["AL-KTAIADE-1","240,00 TL"],["AL-KTAIADE-2","100,00 TL"]],"kdv":[["Hesaplanan KDV (391) (İadeler Düşülmüş)","0,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","-40,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","130,00 TL"],["Ödenecek KDV","0,00 TL"],["Sonraki Döneme Devreden KDV","90,00 TL"]],"stok":1,"hmFark":{"100":0,"153":-200,"191":0,"320":240,"391":-40,"600":0,"610":0},"cm":-340,"mutabakat":true,"kirmizi":[]}},"bag":{"bag":"devir-2026-kalem-inv:invoice-61c37e59-d706-4635-bc54-abb85b0c2742","ref":{"year":"2026","no":"AL-KTAIADE-1","a":"invoice-61c37e59-d706-4635-bc54-abb85b0c2742","run":""}}}
+    # Subtest: iade yazılır (04.01, 1 Adet = 240); ikinci 2 Adet reddedilir; sonuç devirli = devirsiz (bakiye, Açık Faturalar, Hesap Mizanı farkı, KDV Özeti, stok, Cari Mizanı, Mutabakat)
+    ok 3 - iade yazılır (04.01, 1 Adet = 240); ikinci 2 Adet reddedilir; sonuç devirli = devirsiz (bakiye, Açık Faturalar, Hesap Mizanı farkı, KDV Özeti, stok, Cari Mizanı, Mutabakat)
+      ---
+      duration_ms: 197.688069
+      type: 'test'
+      ...
+    1..3
+ok 25 - KTA-IADE (b) — alıştan iade: devirden sonra geçen yılın alış faturasına iade (devirli = devirsiz K kilitli eş)
+  ---
+  duration_ms: 4477.774242
+  type: 'suite'
+  ...
+# (node:2974) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2974) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2974) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2974) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-IADE (b) — S-DKD2-3 = A: devirden sonra geçen yılın faturasına iade (devirli = devirsiz K kilitli eş)
+    # Subtest: ön koşul (ders 3): devirli dosyada ≤K faturalar arşivde (sayfa 404); X'in iki faturasının devir kalemi var (inv1 1.200, inv2 100), Y (taksitli — kartı taşır) ve Z (kapalı) kalemsiz
+    ok 1 - ön koşul (ders 3): devirli dosyada ≤K faturalar arşivde (sayfa 404); X'in iki faturasının devir kalemi var (inv1 1.200, inv2 100), Y (taksitli — kartı taşır) ve Z (kapalı) kalemsiz
+      ---
+      duration_ms: 16.181385
+      type: 'test'
+      ...
+    # Subtest: iade öncesi Hesap Planı Mizanı (fark için)
+    ok 2 - iade öncesi Hesap Planı Mizanı (fark için)
+      ---
+      duration_ms: 36.304182
+      type: 'test'
+      ...
+    # Subtest: iade penceresi: geçen yılın faturası '<yıl> (Devredilmiş Yıl)' grubunda, salt okunur; iade edilebilir = arşiv miktarı − arşivdeki iade (3 − 1 = 2)
+    ok 3 - iade penceresi: geçen yılın faturası '<yıl> (Devredilmiş Yıl)' grubunda, salt okunur; iade edilebilir = arşiv miktarı − arşivdeki iade (3 − 1 = 2)
+      ---
+      duration_ms: 30.13582
+      type: 'test'
+      ...
+# KTAIADE-B-RET {"tz":"UTC","ret":{"devirsiz":{"kilit":[409,"period-locked","Fatura 31.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı."],"fazla":[400,"return-exceeds","1. kalem (İade Ürünü): en çok 2 Adet iade edilebilir (faturada 3, önce iade edilen 1)."],"ad":"devirsiz"},"devirli":{"kilit":[409,"devir-closed","Fatura 31.12.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 31.12.2026 ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer). Yapılacaklar: (1) Kaydı 01.01.2027 ya da sonraki bir tarihle girin. (2) 2026 yılında düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi."],"fazla":[400,"return-exceeds","1. kalem (İade Ürünü): en çok 2 Adet iade edilebilir (faturada 3, önce iade edilen 1)."],"ad":"devirli"},"yok":[404,"return-original-missing","İade edilecek fatura bulunamadı (2026 arşivinde de yok): kimlik invoice-olmayan. Silinmiş ya da başka şirketin faturası olabilir. İade, asıl faturası seçilmeden kaydedilmez. Ne yapmalı: Fatura → Satıştan İade (ya da Alıştan İade) penceresinde üstteki arama kutusundan faturayı yeniden seçin; geçen yılın faturaları listede ayrı grupta ('<yıl> (Devredilmiş Yıl)') durur."],"yokHam":[404,"return-original-missing","İade edilecek fatura bulunamadı (bu yılda da, devredilmiş yılların arşivinde de yok): kimlik invoice-hic-olmayan. Silinmiş ya da başka şirketin faturası olabilir. İade, asıl faturası seçilmeden kaydedilmez. Ne yapmalı: Fatura → Satıştan İade (ya da Alıştan İade) penceresinde üstteki arama kutusundan faturayı yeniden seçin; geçen yılın faturaları listede ayrı grupta ('<yıl> (Devredilmiş Yıl)') durur."]}}
+    # Subtest: ret: K ve öncesi tarih (kilit), kalanı aşan miktar, arşivde olmayan fatura (dört alanlı ileti) — devirli = devirsiz
+    ok 4 - ret: K ve öncesi tarih (kilit), kalanı aşan miktar, arşivde olmayan fatura (dört alanlı ileti) — devirli = devirsiz
+      ---
+      duration_ms: 24.142177
+      type: 'test'
+      ...
+    # Subtest: iade yazılır: X 1 adet (600 — inv1 kapanır, inv2 100 kalır), Y 1 adet (300 — taksitli; kart küçülmez), Z 1 adet (480 — kapanmış fatura); arşiv dosyası DEĞİŞMEZ
+    ok 5 - iade yazılır: X 1 adet (600 — inv1 kapanır, inv2 100 kalır), Y 1 adet (300 — taksitli; kart küçülmez), Z 1 adet (480 — kapanmış fatura); arşiv dosyası DEĞİŞMEZ
+      ---
+      duration_ms: 246.577795
+      type: 'test'
+      ...
+# KTAIADE-B {"tz":"UTC","arsivOnce":{"sha":"0802942ed44056b3375f71efc2b0edc2c8cbed9a54e7424d4d0b1e4a2e0254ea","dir":[["arsiv-kaydi.json",422],["destekofis.sqlite",1593344],["devir-raporu.json",11901]]},"mizanOnce":{"devirsiz":{"100":5980,"120":1900,"153":0,"191":0,"391":0,"600":-3050,"610":500,"621":0},"devirli":{"100":5980,"120":1900,"153":800,"191":0,"391":0,"600":0,"610":0,"621":0}},"pencere":{"devirsiz":{"no":"FIS2026000000004","grup":"","yil":"","kalan":[2],"detay":{"no":"FIS2026000000004","kalan":[2],"canReturn":true,"salt":false,"duzenle":false}},"devirli":{"no":"FIS2026000000004","grup":"2026 (Devredilmiş Yıl)","yil":"2026","kalan":[2],"detay":{"no":"FIS2026000000004","kalan":[2],"canReturn":true,"salt":true,"duzenle":false}}},"ret":{"devirsiz":{"kilit":[409,"period-locked","Fatura 31.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı."],"fazla":[400,"return-exceeds","1. kalem (İade Ürünü): en çok 2 Adet iade edilebilir (faturada 3, önce iade edilen 1)."],"ad":"devirsiz"},"devirli":{"kilit":[409,"devir-closed","Fatura 31.12.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 31.12.2026 ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer). Yapılacaklar: (1) Kaydı 01.01.2027 ya da sonraki bir tarihle girin. (2) 2026 yılında düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi."],"fazla":[400,"return-exceeds","1. kalem (İade Ürünü): en çok 2 Adet iade edilebilir (faturada 3, önce iade edilen 1)."],"ad":"devirli"},"yok":[404,"return-original-missing","İade edilecek fatura bulunamadı (2026 arşivinde de yok): kimlik invoice-olmayan. Silinmiş ya da başka şirketin faturası olabilir. İade, asıl faturası seçilmeden kaydedilmez. Ne yapmalı: Fatura → Satıştan İade (ya da Alıştan İade) penceresinde üstteki arama kutusundan faturayı yeniden seçin; geçen yılın faturaları listede ayrı grupta ('<yıl> (Devredilmiş Yıl)') durur."],"yokHam":[404,"return-original-missing","İade edilecek fatura bulunamadı (bu yılda da, devredilmiş yılların arşivinde de yok): kimlik invoice-hic-olmayan. Silinmiş ya da başka şirketin faturası olabilir. İade, asıl faturası seçilmeden kaydedilmez. Ne yapmalı: Fatura → Satıştan İade (ya da Alıştan İade) penceresinde üstteki arama kutusundan faturayı yeniden seçin; geçen yılın faturaları listede ayrı grupta ('<yıl> (Devredilmiş Yıl)') durur."]},"yaz":{"devirsiz":{"kalanSonra":[1],"ikinci":[400,"return-exceeds"],"asil":["FIS2026000000004","2026-12-10",""],"tutar":600},"devirli":{"kalanSonra":[1],"ikinci":[400,"return-exceeds"],"asil":["FIS2026000000004","2026-12-10","2026"],"tutar":600}},"arsivSonra":{"sha":"0802942ed44056b3375f71efc2b0edc2c8cbed9a54e7424d4d0b1e4a2e0254ea","dir":[["arsiv-kaydi.json",422],["destekofis.sqlite",1593344],["devir-raporu.json",11901]]},"sonuc":{"devirsiz":{"bakiye":[700,300,-480],"acikOzet":[["Açık Alacak","700,00 TL"],["Açık Borç","480,00 TL"]],"acikSatir":[["FIS2026000000002","100,00 TL"],["FIS2026000000004","600,00 TL"],["IAD2027000000003","480,00 TL"]],"yas":[["Vadesi Gelmemiş","300,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","700,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","700,00 TL"],["Toplam","1.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","0,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]],"kdv":[["Hesaplanan KDV (391) (İadeler Düşülmüş)","-180,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","0,00 TL"],["Sonraki Döneme Devreden KDV","180,00 TL"]],"kart":{"total":900,"left":null},"cari":{"account-5e14e853-168b-4312-a5a6-5d9af3bcdb0e":[700,700,0],"account-b991fd1b-6929-4f62-b5a0-401d7f4c19a9":[300,0,300],"account-6fc4470a-5a8a-4ed9-9063-5cdf8136d950":[-480,0,0]},"stok":[9,900],"hmFark":{"100":0,"120":-1380,"153":0,"191":180,"391":0,"600":0,"610":1200,"621":0},"cm":{"İade Carisi Açık":700,"İade Carisi Taksitli":300,"İade Carisi Peşin":-480},"mutabakat":true,"kirmizi":[]},"devirli":{"bakiye":[700,300,-480],"acikOzet":[["Açık Alacak","700,00 TL"],["Açık Borç","480,00 TL"]],"acikSatir":[["FIS2026000000002","100,00 TL"],["FIS2026000000004","600,00 TL"],["IAD2027000000003","480,00 TL"]],"yas":[["Vadesi Gelmemiş","300,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","700,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","700,00 TL"],["Toplam","1.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","0,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]],"kdv":[["Hesaplanan KDV (391) (İadeler Düşülmüş)","-180,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","0,00 TL"],["Sonraki Döneme Devreden KDV","180,00 TL"]],"kart":{"total":900,"left":null},"cari":{"account-5e14e853-168b-4312-a5a6-5d9af3bcdb0e":[700,700,0],"account-b991fd1b-6929-4f62-b5a0-401d7f4c19a9":[300,0,300],"account-6fc4470a-5a8a-4ed9-9063-5cdf8136d950":[-480,0,0]},"stok":[9,900],"hmFark":{"100":0,"120":-1380,"153":0,"191":180,"391":0,"600":0,"610":1200,"621":0},"cm":{"İade Carisi Açık":700,"İade Carisi Taksitli":300,"İade Carisi Peşin":-480},"mutabakat":true,"kirmizi":[]}}}
+    # Subtest: sonuç devirli = devirsiz: bakiye, Açık Faturalar, gecikmiş, kart, Alacak Yaşlandırma, KDV Özeti (Ocak), stok, Hesap Mizanı 610/191/120, Cari Mizanı, Mutabakat
+    ok 6 - sonuç devirli = devirsiz: bakiye, Açık Faturalar, gecikmiş, kart, Alacak Yaşlandırma, KDV Özeti (Ocak), stok, Hesap Mizanı 610/191/120, Cari Mizanı, Mutabakat
+      ---
+      duration_ms: 162.696881
+      type: 'test'
+      ...
+# KTAIADE-B-EBELGE {"tz":"UTC","r":{"devirsiz":{"status":200,"ref":"<cac:BillingReference><cac:InvoiceDocumentReference><cbc:ID>FIS2026000000004</cbc:ID><cbc:IssueDate>2026-12-10</cbc:IssueDate><cbc:DocumentTypeCode>IADE</cbc:DocumentTypeCode></cac:InvoiceDocumentReference></cac:BillingReference>","not":"<cbc:Note>İade edilen fatura: FIS2026000000004</cbc:Note>"},"devirli":{"status":200,"ref":"<cac:BillingReference><cac:InvoiceDocumentReference><cbc:ID>FIS2026000000004</cbc:ID><cbc:IssueDate>2026-12-10</cbc:IssueDate><cbc:DocumentTypeCode>IADE</cbc:DocumentTypeCode></cac:InvoiceDocumentReference></cac:BillingReference>","not":"<cbc:Note>İade edilen fatura: FIS2026000000004</cbc:Note>"}}}
+    # Subtest: e-Belge (yalnız XML üretimi — ağ yok): iade belgesinde asıl belgeye başvuru (BillingReference: belge no + tarih) devirli = devirsiz
+    ok 7 - e-Belge (yalnız XML üretimi — ağ yok): iade belgesinde asıl belgeye başvuru (BillingReference: belge no + tarih) devirli = devirsiz
+      ---
+      duration_ms: 7.254831
+      type: 'test'
+      ...
+    1..7
+ok 26 - KTA-IADE (b) — S-DKD2-3 = A: devirden sonra geçen yılın faturasına iade (devirli = devirsiz K kilitli eş)
+  ---
+  duration_ms: 4464.992727
+  type: 'suite'
+  ...
+# (node:3056) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3056) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3056) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-IADE (b) — v2.5.1'in gerçek verisinde devirden sonra geçen yılın faturasına iade (satıştan + alıştan; devirli = devirsiz)
+    # Subtest: devirli dosyada kalemler (v2.5.1 verisinden): inv1 1.200, inv2 100, P1 480; peşin fatura kalemsiz
+    ok 1 - devirli dosyada kalemler (v2.5.1 verisinden): inv1 1.200, inv2 100, P1 480; peşin fatura kalemsiz
+      ---
+      duration_ms: 0.906123
+      type: 'test'
+      ...
+# KTAIADE-V251 {"tz":"UTC","r":{"devirsiz":{"pencere":{"inv1":[2],"z":[1],"p1":[2]},"kart":[["FIS2026000000003","2026-12-10",600],["FIS2026000000002","2026-12-05",480],["AL-V251-1","2026-12-10",240]],"bakiye":[700,-480,-240],"acikOzet":[["Açık Alacak","700,00 TL"],["Açık Borç","720,00 TL"]],"acikSatir":[["AL-V251-1","240,00 TL"],["FIS2026000000001","100,00 TL"],["FIS2026000000003","600,00 TL"],["IAD2027000000002","480,00 TL"]],"stok":[9,1],"mutabakat":true,"kirmizi":[]},"devirli":{"pencere":{"inv1":[2],"z":[1],"p1":[2]},"kart":[["FIS2026000000003","2026-12-10",600],["FIS2026000000002","2026-12-05",480],["AL-V251-1","2026-12-10",240]],"bakiye":[700,-480,-240],"acikOzet":[["Açık Alacak","700,00 TL"],["Açık Borç","720,00 TL"]],"acikSatir":[["AL-V251-1","240,00 TL"],["FIS2026000000001","100,00 TL"],["FIS2026000000003","600,00 TL"],["IAD2027000000002","480,00 TL"]],"stok":[9,1],"mutabakat":true,"kirmizi":[]},"grup":["2026 (Devredilmiş Yıl)","2026 (Devredilmiş Yıl)"]}}
+    # Subtest: iade penceresi + üç iade (04.01) + sonuç: bakiye, Açık Faturalar, kart künyesi, stok, Mutabakat — devirli = devirsiz
+    ok 2 - iade penceresi + üç iade (04.01) + sonuç: bakiye, Açık Faturalar, kart künyesi, stok, Mutabakat — devirli = devirsiz
+      ---
+      duration_ms: 363.956921
+      type: 'test'
+      ...
+    1..2
+ok 27 - KTA-IADE (b) — v2.5.1'in gerçek verisinde devirden sonra geçen yılın faturasına iade (satıştan + alıştan; devirli = devirsiz)
+  ---
+  duration_ms: 3557.949082
+  type: 'suite'
+  ...
+# (node:3090) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3090) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-IADE (b) — geçen yılın faturasına iade × Devri Yenile (korunur) × Devri Geri Al (gider)
+    # Subtest: devirden sonra iade: X 1 Adet (600 — inv1'in devir kalemine), Z 1 Adet (480 — kapanmış; '' + arşiv başvurusu)
+    ok 1 - devirden sonra iade: X 1 Adet (600 — inv1'in devir kalemine), Z 1 Adet (480 — kapanmış; '' + arşiv başvurusu)
+      ---
+      duration_ms: 180.634661
+      type: 'test'
+      ...
+# (node:3090) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# KTAIADE-YENILE {"tz":"UTC","once":{"bakiye":[700,-480],"acik":[["FIS2026000000001","100,00 TL"],["FIS2026000000003","600,00 TL"],["IAD2027000000002","480,00 TL"]],"mutabakat":true,"kirmizi":[],"bag":["devir-2026-kalem-inv:invoice-0cae3f10-2eb6-429a-91ae-7d98492b8369",""],"ref":[{"year":"2026","no":"FIS2026000000003","a":"invoice-0cae3f10-2eb6-429a-91ae-7d98492b8369"},{"year":"2026","no":"FIS2026000000002","a":"invoice-477e102d-e18a-4f58-82d5-903039e43f90"}],"kart":[["FIS2026000000003","2026"],["FIS2026000000002","2026"]]},"sonra":{"bakiye":[700,-480],"acik":[["FIS2026000000001","100,00 TL"],["FIS2026000000003","600,00 TL"],["IAD2027000000002","480,00 TL"]],"mutabakat":true,"kirmizi":[],"bag":["devir-2026-kalem-inv:invoice-0cae3f10-2eb6-429a-91ae-7d98492b8369",""],"ref":[{"year":"2026","no":"FIS2026000000003","a":"invoice-0cae3f10-2eb6-429a-91ae-7d98492b8369"},{"year":"2026","no":"FIS2026000000002","a":"invoice-477e102d-e18a-4f58-82d5-903039e43f90"}],"kart":[["FIS2026000000003","2026"],["FIS2026000000002","2026"]]},"runOnce":"devir-2026-1dd5f9d7","runSonra":"devir-2026-beb5cdac"}
+    # Subtest: Devri Yenile: iade KORUNUR — bağ, arşiv başvurusu, iade kartı, bakiye, Açık Faturalar ve Mutabakat Yenile öncesiyle aynı
+    ok 2 - Devri Yenile: iade KORUNUR — bağ, arşiv başvurusu, iade kartı, bakiye, Açık Faturalar ve Mutabakat Yenile öncesiyle aynı
+      ---
+      duration_ms: 1132.109757
+      type: 'test'
+      ...
+# (node:3090) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Devri Geri Al: devirden sonraki iade GİDER; asıl fatura yeniden canlı, iade edilebilir 2 (arşivdeki Aralık iadesinden sonraki hâl), X bakiyesi 1.300
+    ok 3 - Devri Geri Al: devirden sonraki iade GİDER; asıl fatura yeniden canlı, iade edilebilir 2 (arşivdeki Aralık iadesinden sonraki hâl), X bakiyesi 1.300
+      ---
+      duration_ms: 1108.499759
+      type: 'test'
+      ...
+    1..3
+ok 28 - KTA-IADE (b) — geçen yılın faturasına iade × Devri Yenile (korunur) × Devri Geri Al (gider)
+  ---
+  duration_ms: 4390.877869
+  type: 'suite'
+  ...
+# (node:3226) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3226) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# KTAIADE-C-KALEM {"tz":"UTC","kalem":[{"cari":"account-fd8b9fe4-734a-4057-80cf-4703e467acd5","kind":"debt","amount":120,"note":"Devir: FIS2026000000002 Alıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"},{"cari":"account-5405b3cf-8f53-4e93-bc2d-77dd11ee9d51","kind":"debt","amount":120,"note":"Devir: FIS2026000000003 Alıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"}]}
+# KTAIADE-C {"tz":"UTC","out":{"devirsiz":{"iade":[{"number":"IAD2026000000001","side":"purchase","isReturn":true,"accountId":"M","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000002","side":"sale","isReturn":true,"accountId":"S1","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000003","side":"sale","isReturn":true,"accountId":"S2","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":70,"days":-20}],"varsayilan":0},"devirli":{"iade":[{"number":"FIS2026000000002","side":"sale","isReturn":true,"accountId":"S1","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000003","side":"sale","isReturn":true,"accountId":"S2","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":70,"days":-20}],"varsayilan":0}}}
+# Subtest: KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)
+    # Subtest: devir planı açık alıştan iade kalemini belge numarası + türüyle yazar (tutar 120, rol ödeme, vade asıl gün)
+    ok 1 - devir planı açık alıştan iade kalemini belge numarası + türüyle yazar (tutar 120, rol ödeme, vade asıl gün)
+      ---
+      duration_ms: 1.240012
+      type: 'test'
+      ...
+    # Subtest: açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirlide 'sale' satırı VERMEZ
+    ok 2 - açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirlide 'sale' satırı VERMEZ
+      ---
+      duration_ms: 18.617048
+      type: 'test'
+      ...
+# KTAIADE-C-GENEL {"tz":"UTC","out":{"devirsiz":{"ozet":[0,0,0,0],"bakiye":[120,70,-120],"mutabakat":true,"kirmizi":[]},"devirli":{"ozet":[0,0,0,0],"bakiye":[120,70,-120],"mutabakat":true,"kirmizi":[]}}}
+    # Subtest: Genel Bakış (açık fatura özeti) devirli = devirsiz (iade okunmaz); carilerin bakiyesi ve Mutabakat iki dosyada aynı
+    ok 3 - Genel Bakış (açık fatura özeti) devirli = devirsiz (iade okunmaz); carilerin bakiyesi ve Mutabakat iki dosyada aynı
+      ---
+      duration_ms: 51.388929
+      type: 'test'
+      ...
+    1..3
+ok 29 - KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)
+  ---
+  duration_ms: 3409.508108
+  type: 'suite'
+  ...
+# (node:3326) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3326) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3326) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden
+    # Subtest: ön koşul (veri tabanı): K'de bekleyen kayıtlar — iki fatura peşini (banka POS'u 600, ödeme kuruluşu 500), iki kısmi kayıt (iki taksiti ≤K bankaya geçmiş)
+    ok 1 - ön koşul (veri tabanı): K'de bekleyen kayıtlar — iki fatura peşini (banka POS'u 600, ödeme kuruluşu 500), iki kısmi kayıt (iki taksiti ≤K bankaya geçmiş)
+      ---
+      duration_ms: 1.385441
+      type: 'test'
+      ...
+    # Subtest: Devir Raporu: 'Bekleyen POS' bölümü (yeni yıla taşınan) — POS başına brüt / komisyon / net, valör, alt TOPLAM; ekran = PDF = Excel
+    ok 2 - Devir Raporu: 'Bekleyen POS' bölümü (yeni yıla taşınan) — POS başına brüt / komisyon / net, valör, alt TOPLAM; ekran = PDF = Excel
+      ---
+      duration_ms: 72.014993
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+    ok 3 - borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+      ---
+      duration_ms: 43.263252
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: iz satırları — fatura peşini cari tahsilatı izine çevrildi (kaynak ''), kısmi kaydın izi bekleyen kısım (DERS 59 b / d)
+    ok 4 - borc-alacak: iz satırları — fatura peşini cari tahsilatı izine çevrildi (kaynak ''), kısmi kaydın izi bekleyen kısım (DERS 59 b / d)
+      ---
+      duration_ms: 0.653169
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: kısmi aktarım taksit tablosu — bekleyen taksitin sırası / brüt / komisyon / vergi / net / valörü devirsizle AYNI (DERS 59 f)
+    ok 5 - borc-alacak: kısmi aktarım taksit tablosu — bekleyen taksitin sırası / brüt / komisyon / vergi / net / valörü devirsizle AYNI (DERS 59 f)
+      ---
+      duration_ms: 0.156922
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: Ocak 108 — borç brüt 1.000 (Ziraat 600 + 400) + 800 (Kuruluş 500 + 300); banka POS'unun ≤K komisyonu ters satırla (15 + 14) (DERS 59 d / e)
+    ok 6 - borc-alacak: Ocak 108 — borç brüt 1.000 (Ziraat 600 + 400) + 800 (Kuruluş 500 + 300); banka POS'unun ≤K komisyonu ters satırla (15 + 14) (DERS 59 d / e)
+      ---
+      duration_ms: 15.736884
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: 102 / 108 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz
+    ok 7 - borc-alacak: 102 / 108 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz
+      ---
+      duration_ms: 167.420426
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, Alacak Yaşlandırma, Ocak tahsilatı, Kasa devirli = devirsiz (DERS 59 c)
+    ok 8 - borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, Alacak Yaşlandırma, Ocak tahsilatı, Kasa devirli = devirsiz (DERS 59 c)
+      ---
+      duration_ms: 104.18299
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+    ok 9 - sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+      ---
+      duration_ms: 15.993771
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: iz satırları — fatura peşini cari tahsilatı izine çevrildi (kaynak ''), kısmi kaydın izi bekleyen kısım (DERS 59 b / d)
+    ok 10 - sadece-bakiye: iz satırları — fatura peşini cari tahsilatı izine çevrildi (kaynak ''), kısmi kaydın izi bekleyen kısım (DERS 59 b / d)
+      ---
+      duration_ms: 0.442986
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: kısmi aktarım taksit tablosu — bekleyen taksitin sırası / brüt / komisyon / vergi / net / valörü devirsizle AYNI (DERS 59 f)
+    ok 11 - sadece-bakiye: kısmi aktarım taksit tablosu — bekleyen taksitin sırası / brüt / komisyon / vergi / net / valörü devirsizle AYNI (DERS 59 f)
+      ---
+      duration_ms: 0.069104
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Ocak 108 — borç brüt 1.000 (Ziraat 600 + 400) + 800 (Kuruluş 500 + 300); banka POS'unun ≤K komisyonu ters satırla (15 + 14) (DERS 59 d / e)
+    ok 12 - sadece-bakiye: Ocak 108 — borç brüt 1.000 (Ziraat 600 + 400) + 800 (Kuruluş 500 + 300); banka POS'unun ≤K komisyonu ters satırla (15 + 14) (DERS 59 d / e)
+      ---
+      duration_ms: 6.806955
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: 102 / 108 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz
+    ok 13 - sadece-bakiye: 102 / 108 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz
+      ---
+      duration_ms: 127.499286
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, Alacak Yaşlandırma, Ocak tahsilatı, Kasa devirli = devirsiz (DERS 59 c)
+    ok 14 - sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, Alacak Yaşlandırma, Ocak tahsilatı, Kasa devirli = devirsiz (DERS 59 c)
+      ---
+      duration_ms: 105.461167
+      type: 'test'
+      ...
+# \# KTA-POS iade ölçümü: {"devirsiz":{"posBekleyenNet":-72520,"b108":-73450,"b519":0,"h653":-1550,"b102":309020,"iadeler":[{"asil":"psale-0b459e89-21ca-49bf-96c8-098c47e8480a","brut":20000,"komisyon":0,"net":19500,"taksit":"20000/500/2027-01-27"},{"asil":"psale-2a7e0eab-2226-4e27-85b4-99f81ce4858f","brut":15000,"komisyon":0,"net":14370,"taksit":"15000/525/2027-01-27"},{"asil":"psale-4199103e-a27e-4bcc-8a9c-5e05bf9e5709","brut":10000,"komisyon":0,"net":9700,"taksit":"10000/250/2027-01-27"},{"asil":"psale-4ba43824-6baf-4a3e-9963-1728ddf6d259","brut":30000,"komisyon":0,"net":28950,"taksit":"30000/1050/2027-01-27"}],"mutabakat":[],"cari":{"t":810000,"u":425000,"f":60000,"g":10000}},"devirli":{"posBekleyenNet":-72520,"b108":-73450,"b519":0,"h653":-1550,"b102":309020,"iadeler":[{"asil":"psale-0b459e89-21ca-49bf-96c8-098c47e8480a","brut":20000,"komisyon":0,"net":19500,"taksit":"20000/500/2027-01-27"},{"asil":"psale-2a7e0eab-2226-4e27-85b4-99f81ce4858f","brut":15000,"komisyon":0,"net":14370,"taksit":"15000/525/2027-01-27"},{"asil":"psale-4199103e-a27e-4bcc-8a9c-5e05bf9e5709","brut":10000,"komisyon":0,"net":9700,"taksit":"10000/250/2027-01-27"},{"asil":"psale-4ba43824-6baf-4a3e-9963-1728ddf6d259","brut":30000,"komisyon":0,"net":28950,"taksit":"30000/1050/2027-01-27"}],"mutabakat":[],"cari":{"t":810000,"u":425000,"f":60000,"g":10000}}}
+    # Subtest: POS İadesi (yeni yıl) — fatura peşini (600 / 500) ve kısmi kayıt (taşınan taksit 400 / 300) iadesi: devirli = devirsiz (kabul, iade taksiti, POS Bekleyen, 108 / 519 / 653 / 102, Mutabakat)
+    ok 15 - POS İadesi (yeni yıl) — fatura peşini (600 / 500) ve kısmi kayıt (taşınan taksit 400 / 300) iadesi: devirli = devirsiz (kabul, iade taksiti, POS Bekleyen, 108 / 519 / 653 / 102, Mutabakat)
+      ---
+      duration_ms: 695.370104
+      type: 'test'
+      ...
+# \# KTA-POS iade tavanı: {"devirsiz":{"status":200,"kod":"","ileti":""},"borc-alacak":{"status":409,"kod":"pos-refund-exceeds","ileti":"İade toplamı satışı aşıyor: satış 400,00 TL, önceki iadeler 300,00 TL, bu iade 500,00 TL."},"sadece-bakiye":{"status":409,"kod":"pos-refund-exceeds","ileti":"İade toplamı satışı aşıyor: satış 400,00 TL, önceki iadeler 300,00 TL, bu iade 500,00 TL."}}
+    # Subtest: POS İadesi (yeni yıl) — kısmi kaydın iade TAVANI: taşınan kısmı (400) aşan iade (ölçüm; ayrım KULLANICIYA SORULMALI)
+    ok 16 - POS İadesi (yeni yıl) — kısmi kaydın iade TAVANI: taşınan kısmı (400) aşan iade (ölçüm; ayrım KULLANICIYA SORULMALI)
+      ---
+      duration_ms: 67.035499
+      type: 'test'
+      ...
+    1..16
+ok 30 - KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden
+  ---
+  duration_ms: 8328.143713
+  type: 'suite'
+  ...
+# (node:3326) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3326) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3326) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.5.1'in GERÇEK kodundan
+    # Subtest: ön koşul (veri tabanı): K'de bekleyen kayıtlar — iki fatura peşini (banka POS'u 600, ödeme kuruluşu 500), iki kısmi kayıt (iki taksiti ≤K bankaya geçmiş)
+    ok 1 - ön koşul (veri tabanı): K'de bekleyen kayıtlar — iki fatura peşini (banka POS'u 600, ödeme kuruluşu 500), iki kısmi kayıt (iki taksiti ≤K bankaya geçmiş)
+      ---
+      duration_ms: 0.425561
+      type: 'test'
+      ...
+    # Subtest: Devir Raporu: 'Bekleyen POS' bölümü (yeni yıla taşınan) — POS başına brüt / komisyon / net, valör, alt TOPLAM; ekran = PDF = Excel
+    ok 2 - Devir Raporu: 'Bekleyen POS' bölümü (yeni yıla taşınan) — POS başına brüt / komisyon / net, valör, alt TOPLAM; ekran = PDF = Excel
+      ---
+      duration_ms: 62.856123
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+    ok 3 - borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+      ---
+      duration_ms: 32.547761
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: iz satırları — fatura peşini cari tahsilatı izine çevrildi (kaynak ''), kısmi kaydın izi bekleyen kısım (DERS 59 b / d)
+    ok 4 - borc-alacak: iz satırları — fatura peşini cari tahsilatı izine çevrildi (kaynak ''), kısmi kaydın izi bekleyen kısım (DERS 59 b / d)
+      ---
+      duration_ms: 0.455717
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: kısmi aktarım taksit tablosu — bekleyen taksitin sırası / brüt / komisyon / vergi / net / valörü devirsizle AYNI (DERS 59 f)
+    ok 5 - borc-alacak: kısmi aktarım taksit tablosu — bekleyen taksitin sırası / brüt / komisyon / vergi / net / valörü devirsizle AYNI (DERS 59 f)
+      ---
+      duration_ms: 0.137977
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: Ocak 108 — borç brüt 1.000 (Ziraat 600 + 400) + 800 (Kuruluş 500 + 300); banka POS'unun ≤K komisyonu ters satırla (15 + 14) (DERS 59 d / e)
+    ok 6 - borc-alacak: Ocak 108 — borç brüt 1.000 (Ziraat 600 + 400) + 800 (Kuruluş 500 + 300); banka POS'unun ≤K komisyonu ters satırla (15 + 14) (DERS 59 d / e)
+      ---
+      duration_ms: 15.630112
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: 102 / 108 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz
+    ok 7 - borc-alacak: 102 / 108 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz
+      ---
+      duration_ms: 277.776929
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, Alacak Yaşlandırma, Ocak tahsilatı, Kasa devirli = devirsiz (DERS 59 c)
+    ok 8 - borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, Alacak Yaşlandırma, Ocak tahsilatı, Kasa devirli = devirsiz (DERS 59 c)
+      ---
+      duration_ms: 173.130157
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+    ok 9 - sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+      ---
+      duration_ms: 34.789702
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: iz satırları — fatura peşini cari tahsilatı izine çevrildi (kaynak ''), kısmi kaydın izi bekleyen kısım (DERS 59 b / d)
+    ok 10 - sadece-bakiye: iz satırları — fatura peşini cari tahsilatı izine çevrildi (kaynak ''), kısmi kaydın izi bekleyen kısım (DERS 59 b / d)
+      ---
+      duration_ms: 0.362578
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: kısmi aktarım taksit tablosu — bekleyen taksitin sırası / brüt / komisyon / vergi / net / valörü devirsizle AYNI (DERS 59 f)
+    ok 11 - sadece-bakiye: kısmi aktarım taksit tablosu — bekleyen taksitin sırası / brüt / komisyon / vergi / net / valörü devirsizle AYNI (DERS 59 f)
+      ---
+      duration_ms: 0.134174
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Ocak 108 — borç brüt 1.000 (Ziraat 600 + 400) + 800 (Kuruluş 500 + 300); banka POS'unun ≤K komisyonu ters satırla (15 + 14) (DERS 59 d / e)
+    ok 12 - sadece-bakiye: Ocak 108 — borç brüt 1.000 (Ziraat 600 + 400) + 800 (Kuruluş 500 + 300); banka POS'unun ≤K komisyonu ters satırla (15 + 14) (DERS 59 d / e)
+      ---
+      duration_ms: 6.166461
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: 102 / 108 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz
+    ok 13 - sadece-bakiye: 102 / 108 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz
+      ---
+      duration_ms: 238.865532
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, Alacak Yaşlandırma, Ocak tahsilatı, Kasa devirli = devirsiz (DERS 59 c)
+    ok 14 - sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, Alacak Yaşlandırma, Ocak tahsilatı, Kasa devirli = devirsiz (DERS 59 c)
+      ---
+      duration_ms: 179.143523
+      type: 'test'
+      ...
+# \# KTA-POS iade ölçümü: {"devirsiz":{"posBekleyenNet":-72520,"b108":-73450,"b519":0,"h653":-1550,"b102":309020,"iadeler":[{"asil":"psale-10b2c84d-02a2-4667-9170-9b6cc78d380a","brut":20000,"komisyon":0,"net":19500,"taksit":"20000/500/2027-01-27"},{"asil":"psale-3de74267-f2ca-4647-9bcd-5e461d13f811","brut":10000,"komisyon":0,"net":9700,"taksit":"10000/250/2027-01-27"},{"asil":"psale-5ba29d58-5c7c-41aa-b17b-004141abc6e0","brut":15000,"komisyon":0,"net":14370,"taksit":"15000/525/2027-01-27"},{"asil":"psale-62f4c4af-0184-4aa3-b41c-47dde20b342f","brut":30000,"komisyon":0,"net":28950,"taksit":"30000/1050/2027-01-27"}],"mutabakat":[],"cari":{"t":810000,"u":425000,"f":60000,"g":10000}},"devirli":{"posBekleyenNet":-72520,"b108":-73450,"b519":0,"h653":-1550,"b102":309020,"iadeler":[{"asil":"psale-10b2c84d-02a2-4667-9170-9b6cc78d380a","brut":20000,"komisyon":0,"net":19500,"taksit":"20000/500/2027-01-27"},{"asil":"psale-3de74267-f2ca-4647-9bcd-5e461d13f811","brut":10000,"komisyon":0,"net":9700,"taksit":"10000/250/2027-01-27"},{"asil":"psale-5ba29d58-5c7c-41aa-b17b-004141abc6e0","brut":15000,"komisyon":0,"net":14370,"taksit":"15000/525/2027-01-27"},{"asil":"psale-62f4c4af-0184-4aa3-b41c-47dde20b342f","brut":30000,"komisyon":0,"net":28950,"taksit":"30000/1050/2027-01-27"}],"mutabakat":[],"cari":{"t":810000,"u":425000,"f":60000,"g":10000}}}
+    # Subtest: POS İadesi (yeni yıl) — fatura peşini (600 / 500) ve kısmi kayıt (taşınan taksit 400 / 300) iadesi: devirli = devirsiz (kabul, iade taksiti, POS Bekleyen, 108 / 519 / 653 / 102, Mutabakat)
+    ok 15 - POS İadesi (yeni yıl) — fatura peşini (600 / 500) ve kısmi kayıt (taşınan taksit 400 / 300) iadesi: devirli = devirsiz (kabul, iade taksiti, POS Bekleyen, 108 / 519 / 653 / 102, Mutabakat)
+      ---
+      duration_ms: 778.8162
+      type: 'test'
+      ...
+# \# KTA-POS iade tavanı: {"devirsiz":{"status":200,"kod":"","ileti":""},"borc-alacak":{"status":409,"kod":"pos-refund-exceeds","ileti":"İade toplamı satışı aşıyor: satış 400,00 TL, önceki iadeler 300,00 TL, bu iade 500,00 TL."},"sadece-bakiye":{"status":409,"kod":"pos-refund-exceeds","ileti":"İade toplamı satışı aşıyor: satış 400,00 TL, önceki iadeler 300,00 TL, bu iade 500,00 TL."}}
+    # Subtest: POS İadesi (yeni yıl) — kısmi kaydın iade TAVANI: taşınan kısmı (400) aşan iade (ölçüm; ayrım KULLANICIYA SORULMALI)
+    ok 16 - POS İadesi (yeni yıl) — kısmi kaydın iade TAVANI: taşınan kısmı (400) aşan iade (ölçüm; ayrım KULLANICIYA SORULMALI)
+      ---
+      duration_ms: 48.344866
+      type: 'test'
+      ...
+    1..16
+ok 31 - KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.5.1'in GERÇEK kodundan
+  ---
+  duration_ms: 8477.597463
+  type: 'suite'
+  ...
+# Subtest: KTA-POS — durdurmaya devam eden uç durumlar: ileti DÜRÜST (ne oldu / neden / ne yapmalı / nereye; 'bekletin' yok)
+    # Subtest: kısmi kayda ≤K iade (kismi-iade): durdurur; valör K'den sonra → 'beklemek gidermez' + destek cümlesi
+    ok 1 - kısmi kayda ≤K iade (kismi-iade): durdurur; valör K'den sonra → 'beklemek gidermez' + destek cümlesi
+      ---
+      duration_ms: 1292.595646
+      type: 'test'
+      ...
+    # Subtest: Onarım Bekliyor kaydı (onarim): durdurur; onarım adımı Banka › POS'ta
+    ok 2 - Onarım Bekliyor kaydı (onarim): durdurur; onarım adımı Banka › POS'ta
+      ---
+      duration_ms: 1342.778892
+      type: 'test'
+      ...
+# (node:3326) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: asıl işlemi bulunamayan kayıt (kaynaksiz): durdurur; destek cümlesi nedenini söyler
+    ok 3 - asıl işlemi bulunamayan kayıt (kaynaksiz): durdurur; destek cümlesi nedenini söyler
+      ---
+      duration_ms: 1265.741297
+      type: 'test'
+      ...
+    # Subtest: Banka Fişi'nden POS satırı (banka-fisi): durdurur; ters kayıt + yeniden giriş adımı, 'beklemek gidermez'
+    ok 4 - Banka Fişi'nden POS satırı (banka-fisi): durdurur; ters kayıt + yeniden giriş adımı, 'beklemek gidermez'
+      ---
+      duration_ms: 741.844522
+      type: 'test'
+      ...
+    # Subtest: iadesi olan kısmi kayıt, kalan taksitin valörü K'den ÖNCE: 'geçişini işleyin' — işlenince durdurma GERÇEKTEN kalkar (dürüstlük kanıtı)
+    ok 5 - iadesi olan kısmi kayıt, kalan taksitin valörü K'den ÖNCE: 'geçişini işleyin' — işlenince durdurma GERÇEKTEN kalkar (dürüstlük kanıtı)
+      ---
+      duration_ms: 1281.550475
+      type: 'test'
+      ...
+    # Subtest: POS bakiyesi bekleyen kayıtlarla tutmuyor (nedensiz fark): durdurur; Mutabakat adımı
+    ok 6 - POS bakiyesi bekleyen kayıtlarla tutmuyor (nedensiz fark): durdurur; Mutabakat adımı
+      ---
+      duration_ms: 856.732397
+      type: 'test'
+      ...
+    1..6
+ok 32 - KTA-POS — durdurmaya devam eden uç durumlar: ileti DÜRÜST (ne oldu / neden / ne yapmalı / nereye; 'bekletin' yok)
+  ---
+  duration_ms: 6989.707404
+  type: 'suite'
+  ...
+# (node:3326) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3326) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-POS — fatura peşini + kısmi aktarımlı devir → Devri Geri Al → eski yıl AYNEN → yeniden devir aynı sayılar
+    # Subtest: takas 'done' → Geri Al → veri özeti devir öncesiyle aynı → yeniden takas 'done': iz 4 satır, kısmi kayıtlar taşınan kısımla (400 / 300), taksit tablosu ve Ocak 108 aynı
+    ok 1 - takas 'done' → Geri Al → veri özeti devir öncesiyle aynı → yeniden takas 'done': iz 4 satır, kısmi kayıtlar taşınan kısımla (400 / 300), taksit tablosu ve Ocak 108 aynı
+      ---
+      duration_ms: 4707.315312
+      type: 'test'
+      ...
+    1..1
+ok 33 - KTA-POS — fatura peşini + kısmi aktarımlı devir → Devri Geri Al → eski yıl AYNEN → yeniden devir aynı sayılar
+  ---
+  duration_ms: 4714.114439
+  type: 'suite'
+  ...
+# (node:3371) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3371) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTB (b) — Mutabakat: kilit günündeki cari bakiyeleri (Ana Defter = Cari Ekstresi)
+    # Subtest: sağlıklı kilitli dosya — sınıf (a): yeni satır görünmez, başarısız denetimler aynı (yanlış alarm yok)
+    ok 1 - sağlıklı kilitli dosya — sınıf (a): yeni satır görünmez, başarısız denetimler aynı (yanlış alarm yok)
+      ---
+      duration_ms: 552.332482
+      type: 'test'
+      ...
+    # Subtest: sağlıklı kilitli dosya — sınıf (b): yeni satır görünmez, başarısız denetimler aynı (yanlış alarm yok)
+    ok 2 - sağlıklı kilitli dosya — sınıf (b): yeni satır görünmez, başarısız denetimler aynı (yanlış alarm yok)
+      ---
+      duration_ms: 337.51687
+      type: 'test'
+      ...
+# (node:3371) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: O1 sınıf (a)'nın gerilemesi (cari tarafı 600'ü Kayıt Tarihi'ne taşır): yeni satır KIRMIZI, eski 'party:accounts' yeşil kalır
+    ok 3 - O1 sınıf (a)'nın gerilemesi (cari tarafı 600'ü Kayıt Tarihi'ne taşır): yeni satır KIRMIZI, eski 'party:accounts' yeşil kalır
+      ---
+      duration_ms: 603.574321
+      type: 'test'
+      ...
+    1..3
+ok 34 - KTB (b) — Mutabakat: kilit günündeki cari bakiyeleri (Ana Defter = Cari Ekstresi)
+  ---
+  duration_ms: 1494.418816
+  type: 'suite'
+  ...
+# (node:3407) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3407) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTB (c) — O2 iki şirket: devirli 002'de Şirket Verisini Sıfırla; 001 değişmez; zorunlu yedekten geri yükleme; sıfırlamadan sonra Devri Geri Al
+    # Subtest: movements: 001 dosyası değişmez; 002 açılış tabloları 0; kilit devir tabanında (F); zorunlu yedekten geri yükleme → 002 sayıları sıfırlamadan önceki AYNI
+    ok 1 - movements: 001 dosyası değişmez; 002 açılış tabloları 0; kilit devir tabanında (F); zorunlu yedekten geri yükleme → 002 sayıları sıfırlamadan önceki AYNI
+      ---
+      duration_ms: 3800.134856
+      type: 'test'
+      ...
+# (node:3407) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: all: 001 dosyası değişmez; 002 açılış tabloları 0; kilit devir tabanında (F); zorunlu yedekten geri yükleme → 002 sayıları sıfırlamadan önceki AYNI
+    ok 2 - all: 001 dosyası değişmez; 002 açılış tabloları 0; kilit devir tabanında (F); zorunlu yedekten geri yükleme → 002 sayıları sıfırlamadan önceki AYNI
+      ---
+      duration_ms: 4156.77107
+      type: 'test'
+      ...
+# \# KTB-O2 movements ön bilgi: {"nedenler":[],"sonrakiKayit":{"toplam":5,"eklenen":0,"degisen":0,"silinen":5,"tablolar":[{"tablo":"account_entries","ad":"Cari Hareketleri","eklenen":0,"degisen":0,"silinen":2},{"tablo":"cash_entries","ad":"Kasa Hareketleri","eklenen":0,"degisen":0,"silinen":1},{"tablo":"stock_moves","ad":"Stok Hareketleri","eklenen":0,"degisen":0,"silinen":1},{"tablo":"invoices","ad":"Faturalar","eklenen":0,"degisen":0,"silinen":1}]},"yenidenBaslatma":false}
+# \# KTB-O2 movements Geri Al iş: {"state":"done"}
+    # Subtest: movements: sıfırlamadan sonra Devri Geri Al — ön bilgi sıfırlamanın sildiği devir sonrası kayıtları 'silinen' sayar (durdurmaz), Geri Al devir öncesi hâli kurar; 001'e dokunmaz
+    ok 3 - movements: sıfırlamadan sonra Devri Geri Al — ön bilgi sıfırlamanın sildiği devir sonrası kayıtları 'silinen' sayar (durdurmaz), Geri Al devir öncesi hâli kurar; 001'e dokunmaz
+      ---
+      duration_ms: 3719.533523
+      type: 'test'
+      ...
+# (node:3407) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# KTB-O2 all ön bilgi: {"nedenler":[],"sonrakiKayit":{"toplam":8,"eklenen":0,"degisen":0,"silinen":8,"tablolar":[{"tablo":"accounts","ad":"Cariler","eklenen":0,"degisen":0,"silinen":2},{"tablo":"account_entries","ad":"Cari Hareketleri","eklenen":0,"degisen":0,"silinen":2},{"tablo":"cash_entries","ad":"Kasa Hareketleri","eklenen":0,"degisen":0,"silinen":1},{"tablo":"stock_items","ad":"Ürünler","eklenen":0,"degisen":0,"silinen":1},{"tablo":"stock_moves","ad":"Stok Hareketleri","eklenen":0,"degisen":0,"silinen":1},{"tablo":"invoices","ad":"Faturalar","eklenen":0,"degisen":0,"silinen":1}]},"yenidenBaslatma":false}
+# (node:3407) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# KTB-O2 all Geri Al iş: {"state":"done"}
+    # Subtest: all: sıfırlamadan sonra Devri Geri Al — ön bilgi sıfırlamanın sildiği devir sonrası kayıtları 'silinen' sayar (durdurmaz), Geri Al devir öncesi hâli kurar; 001'e dokunmaz
+    ok 4 - all: sıfırlamadan sonra Devri Geri Al — ön bilgi sıfırlamanın sildiği devir sonrası kayıtları 'silinen' sayar (durdurmaz), Geri Al devir öncesi hâli kurar; 001'e dokunmaz
+      ---
+      duration_ms: 5312.139523
+      type: 'test'
+      ...
+    1..4
+ok 35 - KTB (c) — O2 iki şirket: devirli 002'de Şirket Verisini Sıfırla; 001 değişmez; zorunlu yedekten geri yükleme; sıfırlamadan sonra Devri Geri Al
+  ---
+  duration_ms: 16990.017757
+  type: 'suite'
+  ...
+# (node:3420) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTB (a) — 'Sırayla Mahsup Et' (S-D4A8-2 = C, S-D4A11-1 = A)
+    # Subtest: üç mahsupsuz ay (devredenli, iadeli) sırayla; onay sayıları = yazılan fişler; KDV Özeti, 191 / 391 / 190 / 360 ve fişler tek tek mahsupla bayt bayt aynı; önceki yıl dokunulmadı; ikinci basış fiş yazmaz
+    ok 1 - üç mahsupsuz ay (devredenli, iadeli) sırayla; onay sayıları = yazılan fişler; KDV Özeti, 191 / 391 / 190 / 360 ve fişler tek tek mahsupla bayt bayt aynı; önceki yıl dokunulmadı; ikinci basış fiş yazmaz
+      ---
+      duration_ms: 2137.968245
+      type: 'test'
+      ...
+    # Subtest: ortada engel (başka kullanıcı Aralık'ı mahsup etti): Mart KALIR, Nisan'da durur, ileti ayı ve bugünkü engel cümlesini söyler; Haziran yazılmaz
+    ok 2 - ortada engel (başka kullanıcı Aralık'ı mahsup etti): Mart KALIR, Nisan'da durur, ileti ayı ve bugünkü engel cümlesini söyler; Haziran yazılmaz
+      ---
+      duration_ms: 806.547672
+      type: 'test'
+      ...
+    # Subtest: eşzamanlı iki istek: her ay TEK fiş (toplam 3); onay sayıları yine tek tek mahsupla aynı
+    ok 3 - eşzamanlı iki istek: her ay TEK fiş (toplam 3); onay sayıları yine tek tek mahsupla aynı
+      ---
+      duration_ms: 683.330846
+      type: 'test'
+      ...
+    # Subtest: yıl seçimi (iki yıldan uzun devir yapılmamış dosya): düğme 2026'yı mahsup eder (B: 2024, C: seçili ayın yılı 2025 olurdu); ekranda başka yıl seçiliyken pasif ve nedeni yazılı; başka yıl istenirse 409
+    ok 4 - yıl seçimi (iki yıldan uzun devir yapılmamış dosya): düğme 2026'yı mahsup eder (B: 2024, C: seçili ayın yılı 2025 olurdu); ekranda başka yıl seçiliyken pasif ve nedeni yazılı; başka yıl istenirse 409
+      ---
+      duration_ms: 590.326504
+      type: 'test'
+      ...
+# (node:3420) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: geçen yıl devredilmişse düğme GÖRÜNMEZ, uç 409; yetkisiz kullanıcı (personel) uçtan 403
+    ok 5 - geçen yıl devredilmişse düğme GÖRÜNMEZ, uç 409; yetkisiz kullanıcı (personel) uçtan 403
+      ---
+      duration_ms: 4599.598024
+      type: 'test'
+      ...
+    # Subtest: ön denetimin mahsupsuz ay iletisi: eski 'ne yapmalı' cümlesi AYNEN + düğme adıyla ve ekran yoluyla (yalnız düğmenin yılı devredilen yılsa)
+    ok 6 - ön denetimin mahsupsuz ay iletisi: eski 'ne yapmalı' cümlesi AYNEN + düğme adıyla ve ekran yoluyla (yalnız düğmenin yılı devredilen yılsa)
+      ---
+      duration_ms: 933.521244
+      type: 'test'
+      ...
+    1..6
+ok 36 - KTB (a) — 'Sırayla Mahsup Et' (S-D4A8-2 = C, S-D4A11-1 = A)
+  ---
+  duration_ms: 9757.226023
+  type: 'suite'
+  ...
+# (node:3668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTB (d)(a) — v2.5.1'in GERÇEK verisinde devirli Alacak Yaşlandırma = devirsiz (iki seçenek)
+    # Subtest: ön koşul: devirsiz dosyada yaşlandırmada en az iki borçlu cari ve 90+ dışında dolu dilim var (veri boş değil)
+    ok 1 - ön koşul: devirsiz dosyada yaşlandırmada en az iki borçlu cari ve 90+ dışında dolu dilim var (veri boş değil)
+      ---
+      duration_ms: 40.669356
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz
+    ok 2 - borc-alacak: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz
+      ---
+      duration_ms: 26.498441
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı
+    ok 3 - borc-alacak: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı
+      ---
+      duration_ms: 210.998385
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz
+    ok 4 - sadece-bakiye: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz
+      ---
+      duration_ms: 10.74931
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı
+    ok 5 - sadece-bakiye: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı
+      ---
+      duration_ms: 220.495143
+      type: 'test'
+      ...
+    1..5
+ok 37 - KTB (d)(a) — v2.5.1'in GERÇEK verisinde devirli Alacak Yaşlandırma = devirsiz (iki seçenek)
+  ---
+  duration_ms: 8924.511485
+  type: 'suite'
+  ...
+# (node:3668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTB (d)(b) — Nakit Akış Projeksiyonu 'Faturasız Cari Alacağı' AYIRT EDİCİ veriyle devirli = devirsiz
+    # Subtest: devirsiz (kâhin: programın devirsiz sayısı + elle hesap): F1 satırları 28.12 / 700 ve 01.10 / 1.400 — satır ÇIKIYOR (ders 59 ön koşulu)
+    ok 1 - devirsiz (kâhin: programın devirsiz sayısı + elle hesap): F1 satırları 28.12 / 700 ve 01.10 / 1.400 — satır ÇIKIYOR (ders 59 ön koşulu)
+      ---
+      duration_ms: 99.209422
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı
+    ok 2 - borc-alacak: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı
+      ---
+      duration_ms: 305.49924
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı
+    ok 3 - sadece-bakiye: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı
+      ---
+      duration_ms: 189.790822
+      type: 'test'
+      ...
+    1..3
+ok 38 - KTB (d)(b) — Nakit Akış Projeksiyonu 'Faturasız Cari Alacağı' AYIRT EDİCİ veriyle devirli = devirsiz
+  ---
+  duration_ms: 7191.330702
+  type: 'suite'
+  ...
+# (node:3843) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3843) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-2 (a) d81 — iade bağının kilit dalı yalnız kilit VARKEN yazılmış iadede (tek tablo)
+    # Subtest: d81 — kilitsiz yazıldı, kilit SONRA 31.12: 2.5.1 gibi (SKF2 300 açık, gecikmiş 300, kart 600 / 300 / 300)
+    ok 1 - d81 — kilitsiz yazıldı, kilit SONRA 31.12: 2.5.1 gibi (SKF2 300 açık, gecikmiş 300, kart 600 / 300 / 300)
+      ---
+      duration_ms: 1610.901682
+      type: 'test'
+      ...
+    # d81 — kilitsiz yazıldı, kilit SONRA 31.12: 2.5.1 gibi (SKF2 300 açık, gecikmiş 300, kart 600 / 300 / 300): {"kart":[60000,30000,30000],"skf":30000,"skf2":30000,"gecikmis":30000,"bakiye":60000}
+    # Subtest: kilitsiz yazıldı, kilit hiç yok (kontrol — d81 kilitsiz eşi)
+    ok 2 - kilitsiz yazıldı, kilit hiç yok (kontrol — d81 kilitsiz eşi)
+      ---
+      duration_ms: 654.118934
+      type: 'test'
+      ...
+    # kilitsiz yazıldı, kilit hiç yok (kontrol — d81 kilitsiz eşi): {"kart":[60000,30000,30000],"skf":30000,"skf2":30000,"gecikmis":30000,"bakiye":60000}
+# (node:3843) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3843) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3843) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilitsiz yazıldı, kilit 31.12 sonra ve İLERİ 07.01'e taşındı: kural yine yok
+    ok 3 - kilitsiz yazıldı, kilit 31.12 sonra ve İLERİ 07.01'e taşındı: kural yine yok
+      ---
+      duration_ms: 1298.484211
+      type: 'test'
+      ...
+    # kilitsiz yazıldı, kilit 31.12 sonra ve İLERİ 07.01'e taşındı: kural yine yok: {"kart":[60000,30000,30000],"skf":30000,"skf2":30000,"gecikmis":30000,"bakiye":60000}
+# (node:3843) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilitsiz yazıldı, kilit 31.12 sonra konup KALDIRILDI: kural yok
+    ok 4 - kilitsiz yazıldı, kilit 31.12 sonra konup KALDIRILDI: kural yok
+      ---
+      duration_ms: 1177.702095
+      type: 'test'
+      ...
+    # kilitsiz yazıldı, kilit 31.12 sonra konup KALDIRILDI: kural yok: {"kart":[60000,30000,30000],"skf":30000,"skf2":30000,"gecikmis":30000,"bakiye":60000}
+# (node:3843) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3843) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit öne çekilir — yazılırken kilit 30.11 (SKF 01.12 kilitli DEĞİL), sonra 31.12: kural yok (yazım anı ölçüsü)
+    ok 5 - kilit öne çekilir — yazılırken kilit 30.11 (SKF 01.12 kilitli DEĞİL), sonra 31.12: kural yok (yazım anı ölçüsü)
+      ---
+      duration_ms: 1278.809313
+      type: 'test'
+      ...
+    # kilit öne çekilir — yazılırken kilit 30.11 (SKF 01.12 kilitli DEĞİL), sonra 31.12: kural yok (yazım anı ölçüsü): {"kart":[60000,30000,30000],"skf":30000,"skf2":30000,"gecikmis":30000,"bakiye":60000}
+# (node:3843) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ d79 — kilit 31.12 VARKEN yazıldı: S-KLDK-2 = A (SKF2 0, gecikmiş 0, kart 600 / 600 / 0)
+    ok 6 - DEĞİŞMEZ d79 — kilit 31.12 VARKEN yazıldı: S-KLDK-2 = A (SKF2 0, gecikmiş 0, kart 600 / 600 / 0)
+      ---
+      duration_ms: 1024.88726
+      type: 'test'
+      ...
+    # DEĞİŞMEZ d79 — kilit 31.12 VARKEN yazıldı: S-KLDK-2 = A (SKF2 0, gecikmiş 0, kart 600 / 600 / 0): {"kart":[60000,60000,0],"skf":60000,"skf2":0,"gecikmis":0,"bakiye":60000}
+# (node:3843) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3843) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3843) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — kilitliyken yazıldı, kilit İLERİ 07.01'e taşındı: kural sürer
+    ok 7 - DEĞİŞMEZ — kilitliyken yazıldı, kilit İLERİ 07.01'e taşındı: kural sürer
+      ---
+      duration_ms: 1552.032533
+      type: 'test'
+      ...
+    # DEĞİŞMEZ — kilitliyken yazıldı, kilit İLERİ 07.01'e taşındı: kural sürer: {"kart":[60000,60000,0],"skf":60000,"skf2":0,"gecikmis":0,"bakiye":60000}
+# (node:3843) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — kilitliyken yazıldı, kilit GERİ 30.11'e çekildi (SKF artık kilitli değil): kural düşer
+    ok 8 - DEĞİŞMEZ — kilitliyken yazıldı, kilit GERİ 30.11'e çekildi (SKF artık kilitli değil): kural düşer
+      ---
+      duration_ms: 1268.373636
+      type: 'test'
+      ...
+    # DEĞİŞMEZ — kilitliyken yazıldı, kilit GERİ 30.11'e çekildi (SKF artık kilitli değil): kural düşer: {"kart":[60000,30000,30000],"skf":30000,"skf2":30000,"gecikmis":30000,"bakiye":60000}
+# (node:3843) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — kilitliyken yazıldı, kilit KALDIRILDI: kural düşer (4b-4 kart tarafı KS35-1 = A ile aynı)
+    ok 9 - DEĞİŞMEZ — kilitliyken yazıldı, kilit KALDIRILDI: kural düşer (4b-4 kart tarafı KS35-1 = A ile aynı)
+      ---
+      duration_ms: 1086.203611
+      type: 'test'
+      ...
+    # DEĞİŞMEZ — kilitliyken yazıldı, kilit KALDIRILDI: kural düşer (4b-4 kart tarafı KS35-1 = A ile aynı): {"kart":[60000,30000,30000],"skf":30000,"skf2":30000,"gecikmis":30000,"bakiye":60000}
+    1..9
+ok 39 - KTA-2 (a) d81 — iade bağının kilit dalı yalnız kilit VARKEN yazılmış iadede (tek tablo)
+  ---
+  duration_ms: 10953.148325
+  type: 'suite'
+  ...
+# Subtest: KTA-2 (a) — yazım anı ölçüsü (returnBondGate): işaret önce, işaretsizde kilit geçmişi; satış ve alış iadesi aynı
+    # Subtest: işaret true → kural (bugünkü dal); işaret false → kural yok
+    ok 1 - işaret true → kural (bugünkü dal); işaret false → kural yok
+      ---
+      duration_ms: 0.354868
+      type: 'test'
+      ...
+    # Subtest: işaretsiz (alıştan iade / 2.5.1 iadesi): yazım anındaki kilit — kilitten ÖNCE yazılmış '' , SONRA yazılmış 31.12
+    ok 2 - işaretsiz (alıştan iade / 2.5.1 iadesi): yazım anındaki kilit — kilitten ÖNCE yazılmış '' , SONRA yazılmış 31.12
+      ---
+      duration_ms: 0.123227
+      type: 'test'
+      ...
+    1..2
+ok 40 - KTA-2 (a) — yazım anı ölçüsü (returnBondGate): işaret önce, işaretsizde kilit geçmişi; satış ve alış iadesi aynı
+  ---
+  duration_ms: 0.582336
+  type: 'suite'
+  ...
+# Subtest: KTA-2 (a) — 2.5.1'in yazdığı iade (işaretsiz): kilitsiz yazılmışta eski ↔ yeni AYNI; kilitliyken yazılmışta bugünkü kural AYNEN
+ok 41 - KTA-2 (a) — 2.5.1'in yazdığı iade (işaretsiz): kilitsiz yazılmışta eski ↔ yeni AYNI; kilitliyken yazılmışta bugünkü kural AYNEN # SKIP v2.5.1 etiketi yok
+  ---
+  duration_ms: 0.030258
+  type: 'suite'
+  ...
+# (node:4057) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-2 (f) — 'Devir Denetimi Tutmadı' Ne Oldu kullanıcı dilinde
+    # Subtest: kaynaktaki HER değişmez adının kısa kullanıcı cümlesi var; ileti teknik adı yazmaz
+    ok 1 - kaynaktaki HER değişmez adının kısa kullanıcı cümlesi var; ileti teknik adı yazmaz
+      ---
+      duration_ms: 3.640643
+      type: 'test'
+      ...
+    # Subtest: fark satırı: dosya (Arşivde / Yeni yılda), hesap, cari ADIYLA; sıfır yönsüz; tutarsız Mutabakat maddesi kayıt sayısıyla; ilk 3 + 've N fark daha'
+    ok 2 - fark satırı: dosya (Arşivde / Yeni yılda), hesap, cari ADIYLA; sıfır yönsüz; tutarsız Mutabakat maddesi kayıt sayısıyla; ilk 3 + 've N fark daha'
+      ---
+      duration_ms: 1.533975
+      type: 'test'
+      ...
+    # Subtest: Ne Yapmalı / Neden: canlı yeşil = program hatası (destek, nedeniyle); canlı kırmızı = maddeyi düzelt + Mutabakat; ölçülemedi = Mutabakat adımı
+    ok 3 - Ne Yapmalı / Neden: canlı yeşil = program hatası (destek, nedeniyle); canlı kırmızı = maddeyi düzelt + Mutabakat; ölçülemedi = Mutabakat adımı
+      ---
+      duration_ms: 1.106181
+      type: 'test'
+      ...
+    # Subtest: devir işçisi fark satırına carinin / ürünün ADINI ekler (yalnız ileti verisi; değişmezin sonucu aynı)
+    ok 4 - devir işçisi fark satırına carinin / ürünün ADINI ekler (yalnız ileti verisi; değişmezin sonucu aynı)
+      ---
+      duration_ms: 1.060373
+      type: 'test'
+      ...
+    1..4
+ok 42 - KTA-2 (f) — 'Devir Denetimi Tutmadı' Ne Oldu kullanıcı dilinde
+  ---
+  duration_ms: 7.955107
+  type: 'suite'
+  ...
+# (node:4057) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# İLETİ {"baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın hesap bakiyeleri devir yapılmamış hâliyle tutmadı, yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı ve yeni yılın Mutabakat Testi kırmızı çıktı. İlk 3 fark: Yeni yılda 100 Kasa (Nakit): beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL; Yeni yılda 519 Eşleştirilecek Açılış Bakiyeleri: beklenen 0,00 TL, bulunan alacak yönünde 1,00 TL; Yeni yılda Mutabakat Testi'nin “İşlem Başlığı (kopya = satır)” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":"Devir Raporu"}
+# Subtest: KTA-2 (f) — programın KENDİ takası değişmez tutmayınca (kopyada yeni yılın kasa açılışı +1; canlı yeşil) ileti kullanıcı dilinde
+    # Subtest: Ne Oldu: yeni yılda 100 Kasa beklenen 50,00 / bulunan 51,00; teknik ad yok; neden program hatası; Devir Raporu
+    ok 1 - Ne Oldu: yeni yılda 100 Kasa beklenen 50,00 / bulunan 51,00; teknik ad yok; neden program hatası; Devir Raporu
+      ---
+      duration_ms: 1510.213396
+      type: 'test'
+      ...
+    1..1
+ok 43 - KTA-2 (f) — programın KENDİ takası değişmez tutmayınca (kopyada yeni yılın kasa açılışı +1; canlı yeşil) ileti kullanıcı dilinde
+  ---
+  duration_ms: 1545.317182
+  type: 'suite'
+  ...
+# (node:4067) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# DEVİRSİZ {"sifirlanan":{"status":409,"code":"account-has-movements","mesaj":"Bu carinin 2 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).","kart":"Bu carinin 2 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).","ileti":null},"bakiyeli":{"status":409,"code":"account-has-movements","mesaj":"Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).","kart":"Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).","ileti":null},"hareketsiz":{"status":200,"code":"","mesaj":"","kart":"","ileti":null},"ocakHareketli":{"status":409,"code":"account-has-movements","mesaj":"Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).","kart":"Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).","ileti":null},"tedarikci":{"status":409,"code":"account-has-movements","mesaj":"Bu carinin 2 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).","kart":"Bu carinin 2 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).","ileti":null},"ocakAcilan":{"status":200,"code":"","mesaj":"","kart":"","ileti":null}}
+# Subtest: KTA-2 (g) — S-KTAH-2 = A: devirli dosyada devredilmiş yılda hareketi olan cari silinmez (devirli = devirsiz)
+    # Subtest: devirsiz eşi (aynı veri, devir yok) — referans
+    ok 1 - devirsiz eşi (aynı veri, devir yok) — referans
+      ---
+      duration_ms: 972.524348
+      type: 'test'
+      ...
+# (node:4067) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4067) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# DEVİRLİ {"sifirlanan":{"status":409,"code":"account-has-movements","mesaj":"Sıfırlanan Cari carisinin 2026 yılında kaydı var; o yılın kayıtları yıl sonu devriyle arşive taşındığı ve bakiyesi sıfır devrettiği için yeni yılda hareketi görünmüyor. Hareketi olan cari silinmez; devir yapılmamış olsaydı bu cari o yılın hareketleri yüzünden yine silinmezdi. Yapılacak: Kullanmayacaksanız Pasife Al ile pasife alın (geçmişi ve bakiyesi korunur, cari listede Pasif altında durur). Gidilecek yer: Cari. Verileriniz değişmedi.","kart":"Sıfırlanan Cari carisinin 2026 yılında kaydı var; o yılın kayıtları yıl sonu devriyle arşive taşındığı ve bakiyesi sıfır devrettiği için yeni yılda hareketi görünmüyor. Hareketi olan cari silinmez; devir yapılmamış olsaydı bu cari o yılın hareketleri yüzünden yine silinmezdi. Yapılacak: Kullanmayacaksanız Pasife Al ile pasife alın (geçmişi ve bakiyesi korunur, cari listede Pasif altında durur). Gidilecek yer: Cari. Verileriniz değişmedi.","ileti":{"kod":"devir-account-delete","seviye":"durdurur","baslik":"Devredilmiş Yılda Kaydı Olan Cari Silinmez","neOldu":"Sıfırlanan Cari carisinin 2026 yılında kaydı var; o yılın kayıtları yıl sonu devriyle arşive taşındığı ve bakiyesi sıfır devrettiği için yeni yılda hareketi görünmüyor.","neden":"Hareketi olan cari silinmez; devir yapılmamış olsaydı bu cari o yılın hareketleri yüzünden yine silinmezdi.","neYapmali":["Kullanmayacaksanız Pasife Al ile pasife alın (geçmişi ve bakiyesi korunur, cari listede Pasif altında durur)."],"nereye":{"ekran":"Cari","hedef":"accounts"},"git":{"ekran":"Cari","hedef":"accounts"},"metin":"Sıfırlanan Cari carisinin 2026 yılında kaydı var; o yılın kayıtları yıl sonu devriyle arşive taşındığı ve bakiyesi sıfır devrettiği için yeni yılda hareketi görünmüyor. Hareketi olan cari silinmez; devir yapılmamış olsaydı bu cari o yılın hareketleri yüzünden yine silinmezdi. Yapılacak: Kullanmayacaksanız Pasife Al ile pasife alın (geçmişi ve bakiyesi korunur, cari listede Pasif altında durur). Gidilecek yer: Cari. Verileriniz değişmedi.","guvence":"Verileriniz değişmedi."}},"bakiyeli":{"status":409,"code":"account-has-movements","mesaj":"Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).","kart":"Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).","ileti":null},"hareketsiz":{"status":200,"code":"","mesaj":"","kart":"","ileti":null},"ocakHareketli":{"status":409,"code":"account-has-movements","mesaj":"Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).","kart":"Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).","ileti":null},"tedarikci":{"status":409,"code":"account-has-movements","mesaj":"Sıfırlanan Tedarikçi carisinin 2026 yılında kaydı var; o yılın kayıtları yıl sonu devriyle arşive taşındığı ve bakiyesi sıfır devrettiği için yeni yılda hareketi görünmüyor. Hareketi olan cari silinmez; devir yapılmamış olsaydı bu cari o yılın hareketleri yüzünden yine silinmezdi. Yapılacak: Kullanmayacaksanız Pasife Al ile pasife alın (geçmişi ve bakiyesi korunur, cari listede Pasif altında durur). Gidilecek yer: Cari. Verileriniz değişmedi.","kart":"Sıfırlanan Tedarikçi carisinin 2026 yılında kaydı var; o yılın kayıtları yıl sonu devriyle arşive taşındığı ve bakiyesi sıfır devrettiği için yeni yılda hareketi görünmüyor. Hareketi olan cari silinmez; devir yapılmamış olsaydı bu cari o yılın hareketleri yüzünden yine silinmezdi. Yapılacak: Kullanmayacaksanız Pasife Al ile pasife alın (geçmişi ve bakiyesi korunur, cari listede Pasif altında durur). Gidilecek yer: Cari. Verileriniz değişmedi.","ileti":{"kod":"devir-account-delete","seviye":"durdurur","baslik":"Devredilmiş Yılda Kaydı Olan Cari Silinmez","neOldu":"Sıfırlanan Tedarikçi carisinin 2026 yılında kaydı var; o yılın kayıtları yıl sonu devriyle arşive taşındığı ve bakiyesi sıfır devrettiği için yeni yılda hareketi görünmüyor.","neden":"Hareketi olan cari silinmez; devir yapılmamış olsaydı bu cari o yılın hareketleri yüzünden yine silinmezdi.","neYapmali":["Kullanmayacaksanız Pasife Al ile pasife alın (geçmişi ve bakiyesi korunur, cari listede Pasif altında durur)."],"nereye":{"ekran":"Cari","hedef":"accounts"},"git":{"ekran":"Cari","hedef":"accounts"},"metin":"Sıfırlanan Tedarikçi carisinin 2026 yılında kaydı var; o yılın kayıtları yıl sonu devriyle arşive taşındığı ve bakiyesi sıfır devrettiği için yeni yılda hareketi görünmüyor. Hareketi olan cari silinmez; devir yapılmamış olsaydı bu cari o yılın hareketleri yüzünden yine silinmezdi. Yapılacak: Kullanmayacaksanız Pasife Al ile pasife alın (geçmişi ve bakiyesi korunur, cari listede Pasif altında durur). Gidilecek yer: Cari. Verileriniz değişmedi.","guvence":"Verileriniz değişmedi."}},"ocakAcilan":{"status":200,"code":"","mesaj":"","kart":"","ileti":null}}
+    # Subtest: devirli: K bakiyesi 0 olan carinin silinmesi devrin cümlesiyle REDDEDİLİR; öbürleri devirsizle aynı
+    ok 2 - devirli: K bakiyesi 0 olan carinin silinmesi devrin cümlesiyle REDDEDİLİR; öbürleri devirsizle aynı
+      ---
+      duration_ms: 2244.542995
+      type: 'test'
+      ...
+    # Subtest: Silinenler'den geri yükleme değişmedi (silinen hareketsiz cari geri gelir)
+    ok 3 - Silinenler'den geri yükleme değişmedi (silinen hareketsiz cari geri gelir)
+      ---
+      duration_ms: 48.583222
+      type: 'test'
+      ...
+    1..3
+ok 44 - KTA-2 (g) — S-KTAH-2 = A: devirli dosyada devredilmiş yılda hareketi olan cari silinmez (devirli = devirsiz)
+  ---
+  duration_ms: 3270.948862
+  type: 'suite'
+  ...
+# (node:4099) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4099) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-2 (e) — S-KC37-1 = B: kilitli / devredilmiş dönemde POS'la tahsil edilmiş faturanın yeni yıldaki iadesi ayrı kalem
+    # Subtest: (i) devirsiz, kilit 31.12, POS K'den önce bankaya geçmiş
+    ok 1 - (i) devirsiz, kilit 31.12, POS K'den önce bankaya geçmiş
+      ---
+      duration_ms: 1422.908487
+      type: 'test'
+      ...
+# (node:4099) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (ii) devirsiz, kilit 31.12, POS K'de bekleyen
+    ok 2 - (ii) devirsiz, kilit 31.12, POS K'de bekleyen
+      ---
+      duration_ms: 1027.586952
+      type: 'test'
+      ...
+    # Subtest: (iii) devirli (borc-alacak), POS K'den önce bankaya geçmiş — iade yeni yılda cari kartından
+    ok 3 - (iii) devirli (borc-alacak), POS K'den önce bankaya geçmiş — iade yeni yılda cari kartından
+      ---
+      duration_ms: 1400.849303
+      type: 'test'
+      ...
+# (node:4099) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (iv) devirli (borc-alacak), POS K'de bekleyen (KTA-X izi), tahsilat faturaya bağsız
+    ok 4 - (iv) devirli (borc-alacak), POS K'de bekleyen (KTA-X izi), tahsilat faturaya bağsız
+      ---
+      duration_ms: 1373.536236
+      type: 'test'
+      ...
+    # Subtest: (iii) devirli (sadece-bakiye), POS K'den önce bankaya geçmiş — iade yeni yılda cari kartından
+    ok 5 - (iii) devirli (sadece-bakiye), POS K'den önce bankaya geçmiş — iade yeni yılda cari kartından
+      ---
+      duration_ms: 1267.15252
+      type: 'test'
+      ...
+    # Subtest: (iv) devirli (sadece-bakiye), POS K'de bekleyen (KTA-X izi), tahsilat faturaya bağsız
+    ok 6 - (iv) devirli (sadece-bakiye), POS K'de bekleyen (KTA-X izi), tahsilat faturaya bağsız
+      ---
+      duration_ms: 1303.799003
+      type: 'test'
+      ...
+    # Subtest: kilitsiz (gerileme — S-SUR-1 = B AYNEN): iade tahsilattan düşer, F1 kendi vadesiyle (30.12) 200 açılır
+    ok 7 - kilitsiz (gerileme — S-SUR-1 = B AYNEN): iade tahsilattan düşer, F1 kendi vadesiyle (30.12) 200 açılır
+      ---
+      duration_ms: 459.581679
+      type: 'test'
+      ...
+    1..7
+ok 45 - KTA-2 (e) — S-KC37-1 = B: kilitli / devredilmiş dönemde POS'la tahsil edilmiş faturanın yeni yıldaki iadesi ayrı kalem
+  ---
+  duration_ms: 8257.483494
+  type: 'suite'
+  ...
+# (node:4110) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-2 (b) — mahsuptan sonra değişmiş KDV ayı (S-DKD2-2 = A)
+    # Subtest: ölçü KDV ekranınınkiyle aynı: Hesaplanan değişti / İ arttı → var; İ azaldı (S4 taşır) → yok; mahsupsuz ay ve K sonrası ay → yok
+    ok 1 - ölçü KDV ekranınınkiyle aynı: Hesaplanan değişti / İ arttı → var; İ azaldı (S4 taşır) → yok; mahsupsuz ay ve K sonrası ay → yok
+      ---
+      duration_ms: 1.700677
+      type: 'test'
+      ...
+    # Subtest: devredilen yılın ayı DURDURUR, önceki yılınki UYARIR; dört alan temiz, sayılar ve adımlar
+    ok 2 - devredilen yılın ayı DURDURUR, önceki yılınki UYARIR; dört alan temiz, sayılar ve adımlar
+      ---
+      duration_ms: 5.271755
+      type: 'test'
+      ...
+    # Subtest: kilitli ay ve sonraki mahsup: önce kilit, sonra en yeniden geri alma
+    ok 3 - kilitli ay ve sonraki mahsup: önce kilit, sonra en yeniden geri alma
+      ---
+      duration_ms: 0.368385
+      type: 'test'
+      ...
+    # Subtest: olgu yoksa madde çıkmaz (eski okuyucu)
+    ok 4 - olgu yoksa madde çıkmaz (eski okuyucu)
+      ---
+      duration_ms: 0.126151
+      type: 'test'
+      ...
+    1..4
+ok 46 - KTA-2 (b) — mahsuptan sonra değişmiş KDV ayı (S-DKD2-2 = A)
+  ---
+  duration_ms: 8.183492
+  type: 'suite'
+  ...
+# (node:4124) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-2 (d) — Devri Yenile'nin denetimi: yeni yılın devir satırları = devrin denetlenmiş yeni yılı (S-DKD2-1 = A, B1)
+    # Subtest: gerçek devrin yeni yılında fark yok; cari başına ±1,00 TL (toplam aynı), kasa +1,00 TL ve açılış fişinin bir hesap çifti → her fark adıyla; ileti dört alanlı ve temiz
+    ok 1 - gerçek devrin yeni yılında fark yok; cari başına ±1,00 TL (toplam aynı), kasa +1,00 TL ve açılış fişinin bir hesap çifti → her fark adıyla; ileti dört alanlı ve temiz
+      ---
+      duration_ms: 2312.841566
+      type: 'test'
+      ...
+    1..1
+ok 47 - KTA-2 (d) — Devri Yenile'nin denetimi: yeni yılın devir satırları = devrin denetlenmiş yeni yılı (S-DKD2-1 = A, B1)
+  ---
+  duration_ms: 2313.495754
+  type: 'suite'
+  ...
+# Subtest: KTA-2 (d) — X.4 \#6: Devri Yenile POS izli dosyada (K'de bankaya geçmemiş POS)
+    # Subtest: devir → Yenile (Aralık'ta yeni cari borcu 50,00) → yeniden başlatma: iz satırları 3 (iki kez taşınmaz), Ocak 108 aynı (brüt 1.502,50 / bakiye 1.375), POS carileri ve 519 aynı, Mutabakat yeşil
+    ok 1 - devir → Yenile (Aralık'ta yeni cari borcu 50,00) → yeniden başlatma: iz satırları 3 (iki kez taşınmaz), Ocak 108 aynı (brüt 1.502,50 / bakiye 1.375), POS carileri ve 519 aynı, Mutabakat yeşil
+      ---
+      duration_ms: 2369.058101
+      type: 'test'
+      ...
+    1..1
+ok 48 - KTA-2 (d) — X.4 \#6: Devri Yenile POS izli dosyada (K'de bankaya geçmemiş POS)
+  ---
+  duration_ms: 2369.240235
+  type: 'suite'
+  ...
+1..48
+# tests 202
+# suites 48
+# pass 202
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 70062.083207

@@ -1,0 +1,32 @@
+{
+  "ad": "birlesik-d-komsu-p09-UTC",
+  "komut": "node --test --test-concurrency=3 test/kta2-kdv-mahsup-sonrasi-252.test.mjs test/kta2-yenile-denetim-252.test.mjs test/maliyet-bagsizlik.test.mjs test/rapor-220.test.mjs test/s229-acik-fatura-kart-payi-250.test.mjs test/s229-eski-surum-250.test.mjs test/yaslandirma-carisiz-evrak-250.test.mjs",
+  "commit": "bf2bf136257032d5d6726ad944f1222965fdbd4d",
+  "dal": "worktree-agent-a0c9b8990fb4467ec",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T21:26:42.485Z",
+  "sure_sn": 7.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 39,
+    "gecen": 39,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/birlesik-d/kanit-10/2026-12-10/birlesik-d-komsu-p09-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec",
+  "ham_cikti_sha256": "3e7e2653250e8d9bf9f7429a6c1b81585ccbe102b65da132b7a1e4673d8ec5a7",
+  "ham_cikti_bayt": 16368
+}

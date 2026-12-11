@@ -1,0 +1,8 @@
+#!/bin/bash
+# Özel ölçüm kilidini GÖRÜNÜR biçimde bekleyerek alır (ders 52), beklenen süreyi yazar, hiz.sh'ı koşar. Kullanım: bash calistir.sh <TZ> "<sıra>" <etiket>
+echo "başlangıç $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg) · bellek kullanılabilir $(free -g | awk '/Mem/{print $7}') GB · disk boş $(df -h / | awk 'NR==2{print $4}')"
+BAS=$(date -u +%s)
+exec 8>>/root/destek-ortam/olcum.lock
+flock -x -w 3600 8 || { echo "ölçüm kilidi 3600 sn içinde alınamadı — DOĞRULANMADI"; exit 75; }
+echo "kilit bekleme $(( $(date -u +%s) - BAS )) sn"
+bash /root/destek-ortam/kta2/hiz/hiz2.sh "$1" "$2" "$3"

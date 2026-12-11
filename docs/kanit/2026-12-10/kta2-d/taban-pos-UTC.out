@@ -1,0 +1,48 @@
+TAP version 13
+# (node:21135) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-2 (d) — X.4 \#6: Devri Yenile POS izli dosyada (K'de bankaya geçmemiş POS)
+    # Subtest: devir → Yenile (Aralık'ta yeni cari borcu 50,00) → yeniden başlatma: iz satırları 3 (iki kez taşınmaz), Ocak 108 aynı (brüt 1.502,50 / bakiye 1.375), POS carileri aynı, 519 yalnız düzeltme kadar, Mutabakat yeşil
+    not ok 1 - devir → Yenile (Aralık'ta yeni cari borcu 50,00) → yeniden başlatma: iz satırları 3 (iki kez taşınmaz), Ocak 108 aynı (brüt 1.502,50 / bakiye 1.375), POS carileri aynı, 519 yalnız düzeltme kadar, Mutabakat yeşil
+      ---
+      duration_ms: 1885.774921
+      type: 'test'
+      location: '/dev/shm/kta2-eski/test/kta2-yenile-denetim-252.test.mjs:147:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        [{"kod":"yenile:mutabakat","seviye":"durdurur","baslik":"Yenilemeden Sonra Mutabakat Tutmadı","neOldu":"Yenilenmiş yeni yıl dosyasında Mutabakat Testi'nde yeni kırmızı çıktı (1 denetim).","neden":"Yenileme ancak bütün denetimler yenilemeden önceki gibi tutarsa uygulanır.","neYapmali":["Yönetim › Sistem › Mutabakat Testi'ni çalıştırın.","Sorun sürerse bu iletiyi destek ekibine iletin."],"nereye":{"ekran":"Yönetim › Sistem › Mutabakat Testi","hedef":"admin:integrity"},"git":{"ekran":"Yönetim › Sistem › Mutabakat Testi","hedef":"admin:integrity"},"metin":"Yenilenmiş yeni yıl dosyasında Mutabakat Testi'nde yeni kırmızı çıktı (1 denetim). Yenileme ancak bütün denetimler yenilemeden önceki gibi tutarsa uygulanır. Yapılacaklar: (1) Yönetim › Sistem › Mutabakat Testi'ni çalıştırın. (2) Sorun sürerse bu iletiyi destek ekibine iletin. Gidilecek yer: Yönetim › Sistem › Mutabakat Testi. Şirketin ver
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta2-eski/test/kta2-yenile-denetim-252.test.mjs:178:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 1 - KTA-2 (d) — X.4 \#6: Devri Yenile POS izli dosyada (K'de bankaya geçmemiş POS)
+  ---
+  duration_ms: 1886.796013
+  type: 'suite'
+  location: '/dev/shm/kta2-eski/test/kta2-yenile-denetim-252.test.mjs:146:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2184.250358

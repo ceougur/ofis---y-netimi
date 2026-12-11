@@ -1,0 +1,240 @@
+{
+ "aciklama": "Bakım 18 İ18-3: devirli dosyada kısmi ve alıştan büyük Mahsup Et — devir kalemiyle yeni yılın alış faturası kapanır, devirsizle aynı.",
+ "ad": "s185a-b18-kismi-buyuk-mahsup-devirli",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "af1": [
+    {
+     "fatura": "F1",
+     "kalan": 75000,
+     "tarih": "2026-11-15",
+     "vade": "2026-11-30"
+    },
+    {
+     "fatura": "A1",
+     "kalan": -15000,
+     "tarih": "2027-01-05",
+     "vade": "2027-01-15"
+    }
+   ],
+   "af3": [
+    {
+     "fatura": "A3",
+     "kalan": -50000,
+     "tarih": "2027-01-05",
+     "vade": "2027-01-15"
+    }
+   ],
+   "ak1": [
+    {
+     "k": "fatura:F1",
+     "kalan": 60000,
+     "tarih": "2026-11-15",
+     "tur": "fatura",
+     "vade": "2026-11-30"
+    }
+   ],
+   "ak3": [
+    {
+     "k": "fatura:A3",
+     "kalan": -50000,
+     "tarih": "2027-01-05",
+     "tur": "fatura",
+     "vade": "2027-01-15"
+    }
+   ],
+   "g1/gecikmis": 60000,
+   "g3/gecikmis": 0,
+   "mz/satirlar/120|C1/bakiye": 60000,
+   "mz/satirlar/120|C3/bakiye": -50000,
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "S-LIMIT-3",
+  "KD2-1",
+  "EK-1 M2"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "K": 0,
+   "M": 100000,
+   "cari": "C1",
+   "id": "F1",
+   "tarih": "2026-11-15",
+   "tur": "satis_faturasi",
+   "vade": "2026-11-30"
+  },
+  {
+   "K": 0,
+   "M": 100000,
+   "cari": "C3",
+   "id": "F3",
+   "tarih": "2026-11-15",
+   "tur": "satis_faturasi",
+   "vade": "2026-11-30"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "devir",
+   "tur": "devir"
+  },
+  {
+   "K": 0,
+   "M": 40000,
+   "cari": "C1",
+   "fatura_turu": "gider",
+   "gider_turu": "genel",
+   "id": "A1",
+   "tarih": "2027-01-05",
+   "tur": "alis_faturasi",
+   "vade": "2027-01-15"
+  },
+  {
+   "K": 0,
+   "M": 150000,
+   "cari": "C3",
+   "fatura_turu": "gider",
+   "gider_turu": "genel",
+   "id": "A3",
+   "tarih": "2027-01-05",
+   "tur": "alis_faturasi",
+   "vade": "2027-01-15"
+  },
+  {
+   "fatura1": "F1",
+   "fatura2": "A1",
+   "tarih": "2027-01-06",
+   "tur": "mahsup",
+   "tutar": 25000
+  },
+  {
+   "fatura1": "F3",
+   "fatura2": "A3",
+   "tarih": "2027-01-06",
+   "tur": "mahsup",
+   "tutar": 100000
+  },
+  {
+   "ad": "af1",
+   "cari": "C1",
+   "rapor": "acik_faturalar",
+   "tarih": "2027-01-20",
+   "tur": "rapor"
+  },
+  {
+   "ad": "ak1",
+   "cari": "C1",
+   "rapor": "acik_kalemler",
+   "tarih": "2027-01-20",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g1",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2027-01-20",
+   "tur": "rapor"
+  },
+  {
+   "ad": "af3",
+   "cari": "C3",
+   "rapor": "acik_faturalar",
+   "tarih": "2027-01-20",
+   "tur": "rapor"
+  },
+  {
+   "ad": "ak3",
+   "cari": "C3",
+   "rapor": "acik_kalemler",
+   "tarih": "2027-01-20",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g3",
+   "cari": "C3",
+   "rapor": "gecikmis",
+   "tarih": "2027-01-20",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mz",
+   "bas": "2027-01-01",
+   "rapor": "mizan",
+   "son": "2027-01-31",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

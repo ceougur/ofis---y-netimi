@@ -1,0 +1,32 @@
+{
+ "toplam": 34,
+ "farklar": [
+  {
+   "anahtar": "k1:fatura:SIP:acik",
+   "beklenen": 30000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi); liste program 0)"
+  },
+  {
+   "anahtar": "k1:fatura:SIP:gosterilen",
+   "beklenen": 30000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi); liste program 0)"
+  },
+  {
+   "anahtar": "k1:fatura:SIP:liste:gosterilen",
+   "beklenen": 30000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi); liste program 0)"
+  }
+ ],
+ "bilinen": [],
+ "hatalar": [],
+ "yapimAsamasi": []
+}

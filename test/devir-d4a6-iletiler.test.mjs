@@ -56,7 +56,7 @@ describe("D4a TUR 6 — İş 4 (b): 'Devir Denetimi Tutmadı' — ilk 3 fark (he
 
   it("canlı YEŞİL: NE OLDU'da ilk 3 fark (+ 've 1 fark daha'); Mutabakat Testi adımı YOK; gidilecek yer Devir Raporu", () => {
     const ileti = iletiler.devirUygulamaIletisi("degismez", { adlar: degismezler.filter(row => !row.ok).map(row => row.ad), farklar, canliKirmizi: [] });
-    assert.match(ileti.neOldu, /İlk 3 fark: 100 Kasa: beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL; 102\.01 Bankalar: beklenen borç yönünde 1\.200,00 TL, bulunan borç yönünde 0,00 TL; 336\.90 Diğer Çeşitli Borçlar: beklenen alacak yönünde 38\.675\.590,36 TL, bulunan borç yönünde 0,00 TL \(ve 1 fark daha\)/);
+    assert.match(ileti.neOldu, /İlk 3 fark: 100 Kasa: beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL; 102\.01 Bankalar: beklenen borç yönünde 1\.200,00 TL, bulunan 0,00 TL; 336\.90 Diğer Çeşitli Borçlar: beklenen alacak yönünde 38\.675\.590,36 TL, bulunan 0,00 TL \(ve 1 fark daha\)/);
     assert.ok(!ileti.neYapmali.some(step => /Mutabakat Testi/.test(step)), JSON.stringify(ileti.neYapmali));
     assert.match(ileti.neden, /Canlı dosyanızın Mutabakat Testi yeşil/);
     assert.equal(ileti.nereye.ekran, "Devir Raporu");
@@ -65,16 +65,20 @@ describe("D4a TUR 6 — İş 4 (b): 'Devir Denetimi Tutmadı' — ilk 3 fark (he
 
   it("canlı KIRMIZI: Mutabakat Testi adımı canlının kırmızı maddeleriyle; gidilecek yer Mutabakat Testi", () => {
     const ileti = iletiler.devirUygulamaIletisi("degismez", { adlar: ["Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı)"], farklar: farklar.slice(2, 3), canliKirmizi: ["100 Kasa (Nakit)"] });
-    assert.match(ileti.neOldu, /Fark: 336\.90 Diğer Çeşitli Borçlar: beklenen alacak yönünde 38\.675\.590,36 TL, bulunan borç yönünde 0,00 TL\.$/);
-    assert.equal(ileti.neYapmali[0], "Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın (canlı dosyada kırmızı: 100 Kasa (Nakit)).");
+    assert.match(ileti.neOldu, /Fark: 336\.90 Diğer Çeşitli Borçlar: beklenen alacak yönünde 38\.675\.590,36 TL, bulunan 0,00 TL\.$/);
+    // KTA-2 (f): canlıdaki kırmızı maddeyi düzeltme adımı önce, sonra Mutabakat Testi'ni yeniden çalıştırma.
+    assert.equal(ileti.neYapmali[0], "Mutabakat Testi'nde kırmızı maddeyi (“100 Kasa (Nakit)”) açın ve gösterdiği kayıtları düzeltin.");
+    assert.equal(ileti.neYapmali[1], "Mutabakat Testi'ni yeniden çalıştırın; kırmızı madde kalmasın.");
+    assert.match(ileti.neden, /Canlı dosyanızın Mutabakat Testi'nde de kırmızı madde var \(“100 Kasa \(Nakit\)”\)/);
     assert.equal(ileti.nereye.ekran, "Yönetim › Sistem › Mutabakat Testi");
     assert.deepEqual(iletiler.iletiDenetimi(ileti), []);
   });
 
   it("canlı ÖLÇÜLEMEDİ (null): adım eskisi gibi (ders 4 — okunamayan 'yeşil' sayılmaz)", () => {
-    const ileti = iletiler.devirUygulamaIletisi("degismez", { adlar: ["Tablo Sayıları"] });
-    assert.equal(ileti.neYapmali[0], "Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.");
-    assert.equal(ileti.neOldu, "Hazırlanan kopyalarda devrin denetimi tutmadı: Tablo Sayıları.");
+    const ileti = iletiler.devirUygulamaIletisi("degismez", { adlar: ["Tablo Sayıları (Arşiv ≤K + Yeni Yıl >K = Devir Öncesi; Dokunulmazlar Aynı)"] });
+    assert.equal(ileti.neYapmali[0], "Mutabakat Testi'ni çalıştırın; kırmızı madde varsa gösterdiği kayıtları düzeltin.");
+    // KTA-2 (f): teknik denetim adı yerine kısa kullanıcı cümlesi.
+    assert.equal(ileti.neOldu, "Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşiv ve yeni yılın kayıt sayıları devirden önceki sayılarla tutmadı.");
   });
 });
 

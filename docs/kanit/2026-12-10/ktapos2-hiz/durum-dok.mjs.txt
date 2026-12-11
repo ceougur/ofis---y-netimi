@@ -1,0 +1,46 @@
+// KTA-POS2 — çalışma alanı (/api/workspace/state) yanıtının eski ↔ yeni farkını ayırmak için: ölçüm betiğiyle AYNI açılış ve hazırlık (taslak silme),
+// sonra yanıt anahtar anahtar özet (zaman alanları hariç) + 'events' ve 'payments' tam döküm.
+// Kullanım: OLCUM_PAROLA=<geçici> node durum-dok.mjs <kod kökü> <veri kopyası> <çıktı.json> [taslaksiz]
+import { readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { DatabaseSync } from "node:sqlite";
+import { createHash } from "node:crypto";
+
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const [root, dir, outFile, kip] = process.argv.slice(2);
+const PASS = process.env.OLCUM_PAROLA;
+if (!PASS) throw new Error("OLCUM_PAROLA yok");
+{
+  const { hashPassword } = await import(pathToFileURL(path.join(root, "server", "lib", "passwords.mjs")).href);
+  const db = new DatabaseSync(path.join(dir, "data", "destekofis.sqlite"));
+  const changed = db.prepare("UPDATE users SET password_hash = ? WHERE username = 'admin'").run(hashPassword(PASS)).changes;
+  db.close();
+  if (changed !== 1) throw new Error(`admin satırı ${changed}`);
+}
+const { createApp } = await import(pathToFileURL(path.join(root, "server", "app.mjs")).href);
+const { createClient } = await import(pathToFileURL(path.join(root, "test", "helpers.mjs")).href);
+const app = createApp({
+  dataDir: path.join(dir, "data"), backupDir: path.join(dir, "backups"), logLevel: "silent", scheduleBackups: false,
+  env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" },
+  startLicenseTimers: false, integrityScan: false, analysisWorker: false, now: "2027-01-10T12:00:00+03:00", moneyStrict: false,
+});
+const { port } = await app.listen(0, "127.0.0.1");
+const client = createClient(`http://127.0.0.1:${port}`);
+if ((await client.login("admin", PASS)).status !== 200) throw new Error("giriş");
+if (kip !== "taslaksiz") {
+  const drafts = app.store.all("SELECT id FROM invoices WHERE status = 'draft' AND issue_date <= ?", "2026-12-31").map(row => row.id);
+  for (const id of drafts) await client.del(`/api/workspace/invoices/${id}`);
+}
+const strip = value => (Array.isArray(value) ? value.map(strip) : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).filter(([key]) => !/(^at$|At$|Ms$|^ms$|duration|elapsed|checkedAt|generatedAt|took)/i.test(key)).map(([key, v]) => [key, strip(v)])) : value);
+const sha = value => createHash("sha256").update(JSON.stringify(strip(value))).digest("hex").slice(0, 16);
+const res = await client.get("/api/workspace/state");
+const data = res.data && res.data.ok === true ? res.data.data : res.data;
+const out = { status: res.status, surum: app.store.get("PRAGMA user_version").user_version, anahtar: {}, sayi: {} };
+for (const [k, v] of Object.entries(data)) { out.anahtar[k] = sha(v); out.sayi[k] = Array.isArray(v) ? v.length : null; }
+out.events = strip(data.events).map(e => ({ type: e.type, entityId: e.entityId, actorName: e.actorName, payload: e.payload }));
+out.paymentsOzet = sha(data.payments);
+writeFileSync(outFile, JSON.stringify(out, null, 1));
+console.log(JSON.stringify({ status: out.status, surum: out.surum, anahtar: out.anahtar, sayi: out.sayi }));
+await app.close();
+process.exit(0);

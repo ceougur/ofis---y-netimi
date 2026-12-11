@@ -1,0 +1,24 @@
+#!/bin/bash
+# Birleşik D İş 4 (KTB (a)) kanıt koşuları: yeni + değişen test yeni kodda ve tabanda (eski kopya), şüpheli / yaşlandırma / devir komşuları yeni kodda; iki TZ.
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec
+E=/root/destek-ortam/birlesik-d/eski
+KD=/root/destek-ortam/birlesik-d/kanit-4
+mkdir -p "$KD" /root/destek-ortam/birlesik-d/tmp
+[ -f /root/destek-ortam/birlesik-d/eski-ktb-tur11-orijinal.mjs ] || cp "$E/test/devir-ktb-tur11-kabul.test.mjs" /root/destek-ortam/birlesik-d/eski-ktb-tur11-orijinal.mjs || exit 1
+cp "$W/test/birlesik-d-ktb-supheli-252.test.mjs" "$E/test/" || exit 1
+cp "$W/test/devir-ktb-tur11-kabul.test.mjs" "$E/test/devir-ktb-tur11-kabul.test.mjs" || exit 1
+KOMSU="test/devir-d3-damga-kaynak.test.mjs test/devir-d3-ileti-tum.test.mjs test/devir-d3-ileti.test.mjs test/devir-d3-plan.test.mjs test/devir-d3-supheli.test.mjs test/devir-d4a1-goc.test.mjs test/devir-d4a4-kilit-istisna.test.mjs test/devir-d4a5-supheli.test.mjs test/devir-d4a9-kdv-ileti.test.mjs test/devir-d4a9-kg17.test.mjs test/devir-d4b1-sinif.test.mjs test/devir-d5-saf.test.mjs test/devir-d5t2-saf.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4a11-yaslandirma.test.mjs test/devir-d4a14-iade-kart.test.mjs test/devir-d4a14-is-s.test.mjs test/devir-d4c3-b5.test.mjs test/devir-kta-is9-mahsup.test.mjs test/devir-kta-x-pos.test.mjs test/devir-ktaiade-a-acik.test.mjs test/devir-ktaiade-b-iade.test.mjs test/devir-ktapos.test.mjs test/kta2-g1-252.test.mjs test/banka-230-supheli-ekran.test.mjs test/supheli-230-karar.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/yaslandirma-carisiz-evrak-250.test.mjs test/birlesik-d-ktaiade-252.test.mjs test/birlesik-d-eiv-pos-bag-252.test.mjs test/devir-ktb-tur11-kabul.test.mjs test/birlesik-d-ktb-supheli-252.test.mjs"
+kos() { # <ad> <kök> <komut...>
+  local ad=$1 r=$2; shift 2
+  for tz in UTC Europe/Istanbul; do
+    local s=$(echo $tz | tr / _)
+    ( cd "$r" && TZ=$tz TMPDIR=/root/destek-ortam/birlesik-d/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$KD timeout -k 5 1750 bash /root/destek-ortam/yuk-kilit.sh node "$W/tools/kanit.mjs" kos "$ad-$s" -- "$@" > /dev/null 2>&1 )
+    echo "$ad-$s rc=$?"
+  done
+}
+kos birlesik-d-ktb-yeni "$W" node --test test/birlesik-d-ktb-supheli-252.test.mjs test/devir-ktb-tur11-kabul.test.mjs
+kos birlesik-d-ktb-eski "$E" node --test test/birlesik-d-ktb-supheli-252.test.mjs test/devir-ktb-tur11-kabul.test.mjs
+cp /root/destek-ortam/birlesik-d/eski-ktb-tur11-orijinal.mjs "$E/test/devir-ktb-tur11-kabul.test.mjs"
+kos birlesik-d-ktb-komsu "$W" node --test --test-concurrency=2 $KOMSU
+for f in $(find "$KD" -mindepth 2 -type f); do mv "$f" "$KD/"; done
+for f in "$KD"/*.log; do echo "$(basename $f): $(grep -hE '^# (tests|pass|fail|cancelled)' $f | tr '\n' ' ')"; done

@@ -1,0 +1,29 @@
+diff --git a/server/lib/receivable-aging.mjs b/server/lib/receivable-aging.mjs
+index 81ca3f3af..885d46217 100644
+--- a/server/lib/receivable-aging.mjs
++++ b/server/lib/receivable-aging.mjs
+@@ -49,7 +49,9 @@ export function reconcileReceivables(store, { accounts = [], items = [], day = "
+       : "date";
+     // KTA-X: bekleyen POS kaydının ≤K izi (devir_role 'pos') devrin özet satırı DEĞİL — asıl gününde sıralanır (devirsizdeki gibi; bakiye dağıtımında yalnız gün taşır).
+     const summaryLast = hasDevirRows ? `CASE WHEN devir_run <> '' AND due_date = ''${columnOf(store, "account_entries", "devir_role") ? " AND devir_role <> 'pos'" : ""} THEN 1 ELSE 0 END, ` : "";
+-    for (const row of store.all(`SELECT id, account_id AS accountId, ${devir} AS date, amount FROM account_entries WHERE kind IN ('debt', 'out') AND source <> 'invoice' AND amount > 0 ORDER BY ${summaryLast}${devir} DESC, created_at DESC, rowid DESC`)) {
++    // 2.5.2 KTA-IADE (c): devrin açık iade belgesi kalemi ("Devir: <no> Alıştan İade (<gün>)") faturasız hareket DEĞİL — devirsizde iade belgesinin cari satırı (source 'invoice') da değildir.
++    const returnItem = hasDevirRows ? " AND NOT (devir_run <> '' AND id LIKE 'devir-____-kalem-line:%' AND note LIKE 'Devir: % İade (%')" : "";
++    for (const row of store.all(`SELECT id, account_id AS accountId, ${devir} AS date, amount FROM account_entries WHERE kind IN ('debt', 'out') AND source <> 'invoice' AND amount > 0${returnItem} ORDER BY ${summaryLast}${devir} DESC, created_at DESC, rowid DESC`)) {
+       if (skip?.has(row.id)) continue;
+       if (!moves.has(row.accountId)) moves.set(row.accountId, []);
+       moves.get(row.accountId).push(row);
+diff --git a/server/routes/report-center.mjs b/server/routes/report-center.mjs
+index cbadc8306..e90904768 100644
+--- a/server/routes/report-center.mjs
++++ b/server/routes/report-center.mjs
+@@ -2638,7 +2638,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax
+         // v2.1.0 (K1): iade belgesinin açığı da (satıştan iade: müşterinin alacağı → Açık Borç; alıştan iade: tedarikçinin borcu → Açık Alacak).
+         // 2.5.2 D4c TUR 3 (B5): devirli dosyada K'de açık kalan faturanın yeni yıldaki kalemi de (lib/devir/open-items.mjs) — devirsiz eşdeğeriyle aynı satır ve özet. Devirsizde AYNEN.
+         const own = invoices()?.openItems ? invoices().openItems(day, { returns: true }) : [];
+-        const devirItems = invoices()?.allEntryStates ? devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates() }) : [];
++        // 2.5.2 KTA-IADE (c): devirli dosyada K'de açık iade belgesinin kalemi de (returns: true — devirsiz openItems(…, { returns: true }) ile aynı satır).
++        const devirItems = invoices()?.allEntryStates ? devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates(), returns: true }) : [];
+         const list = (devirItems.length ? [...own, ...devirItems] : own).filter(item => !query.account || item.accountId === query.account).sort((a, b) => a.days - b.days);
+         const bucket = days => (days >= 0 ? "Vadesi Gelmemiş" : days >= -30 ? "1–30 Gün" : days >= -60 ? "31–60 Gün" : days >= -90 ? "61–90 Gün" : "90+ Gün");
+         const sum = side => roundMoney(list.filter(item => item.side === side).reduce((total, item) => total + item.open, 0));

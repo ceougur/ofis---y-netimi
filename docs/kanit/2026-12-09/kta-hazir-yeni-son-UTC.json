@@ -1,0 +1,32 @@
+{
+  "ad": "kta-hazir-yeni-son-UTC",
+  "komut": "node --test --test-reporter=tap test/devir-kta-is9-mahsup.test.mjs test/devir-kta-ks362-tur.test.mjs test/devir-kta-yenile-geri-al.test.mjs test/devir-kta-v251.test.mjs",
+  "commit": "adc6023caf44c46a2a3ac6966accf5678962f89e",
+  "dal": "worktree-agent-a01d1b56ed0b84622",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1422 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-09T14:58:48.321Z",
+  "sure_sn": 8.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 17,
+    "gecen": 17,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/kta-hazir/kanit/2026-12-09/kta-hazir-yeni-son-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a01d1b56ed0b84622",
+  "ham_cikti_sha256": "0bda5f684c83a5a7d15f365eda607076df01e0420b31cdaf4ab80ab715d6a39f",
+  "ham_cikti_bayt": 20172
+}

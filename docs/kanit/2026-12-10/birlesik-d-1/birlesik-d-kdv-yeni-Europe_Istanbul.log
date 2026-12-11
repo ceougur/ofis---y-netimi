@@ -1,0 +1,45 @@
+TAP version 13
+# (node:27836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Birleşik D (1) — mahsuptan sonra değişmiş KDV ayı devri durdurur (S-DKD2-2 = A; olgu plan-reader'da)
+    # Subtest: bayat (Aralık mahsubundan sonra 28.12 satış 100 + 20): iki seçenekte DURDURUR, ileti dört alanlı; Geri Al + yeniden mahsup → durdurma kalkar, devir TAMAM
+    ok 1 - bayat (Aralık mahsubundan sonra 28.12 satış 100 + 20): iki seçenekte DURDURUR, ileti dört alanlı; Geri Al + yeniden mahsup → durdurma kalkar, devir TAMAM
+      ---
+      duration_ms: 4024.062935
+      type: 'test'
+      ...
+    # Subtest: alisiade (mahsuptan sonra Aralık alışının iadesi; KDV'si 391'e): DURDURUR — Hesaplanan 100 → 160
+    ok 2 - alisiade (mahsuptan sonra Aralık alışının iadesi; KDV'si 391'e): DURDURUR — Hesaplanan 100 → 160
+      ---
+      duration_ms: 597.322641
+      type: 'test'
+      ...
+    # Subtest: onceki (2025-12 mahsuptan sonra değişti): durdurmaz, UYARIR; devir TAMAM
+    ok 3 - onceki (2025-12 mahsuptan sonra değişti): durdurmaz, UYARIR; devir TAMAM
+      ---
+      duration_ms: 2383.037959
+      type: 'test'
+      ...
+# (node:27836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: temiz (geç kayıt yok): ne durdurma ne uyarı; devir TAMAM
+    ok 4 - temiz (geç kayıt yok): ne durdurma ne uyarı; devir TAMAM
+      ---
+      duration_ms: 2446.32737
+      type: 'test'
+      ...
+    1..4
+ok 1 - Birleşik D (1) — mahsuptan sonra değişmiş KDV ayı devri durdurur (S-DKD2-2 = A; olgu plan-reader'da)
+  ---
+  duration_ms: 9451.863572
+  type: 'suite'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9906.945383

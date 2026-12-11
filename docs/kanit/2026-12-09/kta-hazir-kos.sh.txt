@@ -1,0 +1,16 @@
+#!/bin/bash
+# KTA-HAZIR koşu sarıcısı: kos.sh <kök> <ad> <test dosyaları...> — iki TZ, kanit.mjs kos ile; kanıt KANIT_DIR'e.
+KOK=$1; AD=$2; shift 2
+cd "$KOK" || exit 1
+KD=${KANIT_DIR:-/tmp/claude-0/s/464153500745/scratchpad/kta-hazir/kanit}
+mkdir -p "$KD" /dev/shm/kta-hazir-tmp || exit 1
+SON=0
+for TZV in ${TZLER:-UTC Europe/Istanbul}; do
+  T=$(echo "$TZV" | tr / _)
+  echo "== $AD $TZV $(date -u +%H:%M:%S) yük $(cut -d' ' -f1-3 /proc/loadavg)"
+  TZ=$TZV TMPDIR=/dev/shm/kta-hazir-tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$KD timeout -k 5 ${SURE:-1500} node tools/kanit.mjs kos "$AD-$T" -- node --test --test-reporter=tap ${EK:-} "$@"
+  C=$?
+  echo "== $AD $TZV çıkış $C $(date -u +%H:%M:%S)"
+  [ $C -ne 0 ] && SON=$C
+done
+exit $SON

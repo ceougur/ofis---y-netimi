@@ -1,0 +1,90 @@
+TAP version 13
+# Subtest: KTB (a) — 'Sırayla Mahsup Et' (S-D4A8-2 = C, S-D4A11-1 = A)
+    # Subtest: üç mahsupsuz ay (devredenli, iadeli) sırayla; onay sayıları = yazılan fişler; KDV Özeti, 191 / 391 / 190 / 360 ve fişler tek tek mahsupla bayt bayt aynı; önceki yıl dokunulmadı; ikinci basış fiş yazmaz
+    ok 1 - üç mahsupsuz ay (devredenli, iadeli) sırayla; onay sayıları = yazılan fişler; KDV Özeti, 191 / 391 / 190 / 360 ve fişler tek tek mahsupla bayt bayt aynı; önceki yıl dokunulmadı; ikinci basış fiş yazmaz
+      ---
+      duration_ms: 1017.478538
+      type: 'test'
+      ...
+    # Subtest: ortada engel (başka kullanıcı Aralık'ı mahsup etti): Mart KALIR, Nisan'da durur, ileti ayı ve bugünkü engel cümlesini söyler; Haziran yazılmaz
+    ok 2 - ortada engel (başka kullanıcı Aralık'ı mahsup etti): Mart KALIR, Nisan'da durur, ileti ayı ve bugünkü engel cümlesini söyler; Haziran yazılmaz
+      ---
+      duration_ms: 344.834467
+      type: 'test'
+      ...
+    # Subtest: eşzamanlı iki istek: her ay TEK fiş (toplam 3); onay sayıları yine tek tek mahsupla aynı
+    not ok 3 - eşzamanlı iki istek: her ay TEK fiş (toplam 3); onay sayıları yine tek tek mahsupla aynı
+      ---
+      duration_ms: 308.167886
+      type: 'test'
+      location: '/dev/shm/ktb-mut/test/devir-ktb-sirayla-mahsup.test.mjs:148:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        a durdu: {"month":"2026-06","label":"Haziran 2026","neden":"Haziran 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın.","engeller":["Haziran 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın."],"ileti":"Haziran 2026 ayında durdu: Haziran 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın."}
+        + actual - expected
+        
+        + {
+        +   engeller: [
+        +     'Haziran 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın.'
+        +   ],
+        +   ileti: 'Haziran 2026 ayında durdu: Haziran 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın.',
+        +   label: 'Haziran 2026',
+        +   month: '2026-06',
+        +   neden: 'Haziran 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın.'
+        + }
+        - null
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ~
+      actual:
+        month: '2026-06'
+        label: 'Haziran 2026'
+        neden: 'Haziran 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın.'
+        engeller:
+          0: 'Haziran 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın.'
+        ileti: 'Haziran 2026 ayında durdu: Haziran 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın.'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ktb-mut/test/devir-ktb-sirayla-mahsup.test.mjs:157:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yıl seçimi (iki yıldan uzun devir yapılmamış dosya): düğme 2026'yı mahsup eder (B: 2024, C: seçili ayın yılı 2025 olurdu); ekranda başka yıl seçiliyken pasif ve nedeni yazılı; başka yıl istenirse 409
+    ok 4 - yıl seçimi (iki yıldan uzun devir yapılmamış dosya): düğme 2026'yı mahsup eder (B: 2024, C: seçili ayın yılı 2025 olurdu); ekranda başka yıl seçiliyken pasif ve nedeni yazılı; başka yıl istenirse 409
+      ---
+      duration_ms: 247.509136
+      type: 'test'
+      ...
+    # Subtest: geçen yıl devredilmişse düğme GÖRÜNMEZ, uç 409; yetkisiz kullanıcı (personel) uçtan 403
+    ok 5 - geçen yıl devredilmişse düğme GÖRÜNMEZ, uç 409; yetkisiz kullanıcı (personel) uçtan 403
+      ---
+      duration_ms: 2227.716641
+      type: 'test'
+      ...
+    # Subtest: ön denetimin mahsupsuz ay iletisi: eski 'ne yapmalı' cümlesi AYNEN + düğme adıyla ve ekran yoluyla (yalnız düğmenin yılı devredilen yılsa)
+    ok 6 - ön denetimin mahsupsuz ay iletisi: eski 'ne yapmalı' cümlesi AYNEN + düğme adıyla ve ekran yoluyla (yalnız düğmenin yılı devredilen yılsa)
+      ---
+      duration_ms: 485.728182
+      type: 'test'
+      ...
+    1..6
+not ok 1 - KTB (a) — 'Sırayla Mahsup Et' (S-D4A8-2 = C, S-D4A11-1 = A)
+  ---
+  duration_ms: 4632.582594
+  type: 'suite'
+  location: '/dev/shm/ktb-mut/test/devir-ktb-sirayla-mahsup.test.mjs:79:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 6
+# suites 1
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4933.683136

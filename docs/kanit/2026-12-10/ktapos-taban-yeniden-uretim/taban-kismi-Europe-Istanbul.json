@@ -1,0 +1,92 @@
+{
+ "durum": "kismi",
+ "tur": "banka",
+ "TZ": "Europe/Istanbul",
+ "satislar": [
+  {
+   "kind": "sale",
+   "gross": 120000,
+   "taxKind": "bsmv",
+   "items": "settled:2026-11-16:2026-11-16,settled:2026-12-15:2026-12-15,pending:2027-01-15:"
+  }
+ ],
+ "onIzleme": "done",
+ "durdurur": [
+  "pos-bekleyen-kismi"
+ ],
+ "pos": [
+  {
+   "kod": "pos-bekleyen-kismi",
+   "seviye": "durdurur",
+   "baslik": "Bankaya Geçmemiş POS Tahsilatı Yeni Yıla Taşınamıyor",
+   "neOldu": "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatlarından biri yeni yıla taşınamıyor — Ziraat POS: 15.10.2026 tarihli 1.200,00 TL tahsilat taksitli ve taksitlerinin bir kısmı son işlem tarihinde ya da öncesinde bankaya geçmiş.",
+   "neden": "Bankaya geçmemiş POS tahsilatı yeni yıla POS kaydıyla birlikte açılır; bu tahsilatların türü programın bu sürümünde yeni yıla taşınamadığı için devredilirse yeni yıldaki banka aktarımı yanlış bakiye üretir, bu yüzden devir duruyor.",
+   "neYapmali": [
+    "Taksitlerinin bir kısmı bankaya geçmiş tahsilat için: kalan taksitler bankaya geçene kadar devri bekletin ya da destek ekibine başvurun.",
+    "Sonra Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın."
+   ],
+   "nereye": {
+    "ekran": "Banka › POS",
+    "hedef": "bank:pos"
+   },
+   "git": {
+    "ekran": "Banka › POS",
+    "hedef": "bank:pos"
+   },
+   "metin": "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatlarından biri yeni yıla taşınamıyor — Ziraat POS: 15.10.2026 tarihli 1.200,00 TL tahsilat taksitli ve taksitlerinin bir kısmı son işlem tarihinde ya da öncesinde bankaya geçmiş. Bankaya geçmemiş POS tahsilatı yeni yıla POS kaydıyla birlikte açılır; bu tahsilatların türü programın bu sürümünde yeni yıla taşınamadığı için devredilirse yeni yıldaki banka aktarımı yanlış bakiye üretir, bu yüzden devir duruyor. Yapılacaklar: (1) Taksitlerinin bir kısmı bankaya geçmiş tahsilat için: kalan taksitler bankaya geçene kadar devri bekletin ya da destek ekibine başvurun. (2) Sonra Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın. Gidilecek yer: Banka › POS. Verileriniz değişmedi.",
+   "guvence": "Verileriniz değişmedi."
+  }
+ ],
+ "kuruKosu": {
+  "status": 409,
+  "kod": "on-denetim",
+  "hata": "Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; de",
+  "veri": "{\"ok\":false,\"error\":\"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön "
+ }
+}
+{
+ "durum": "kismi",
+ "tur": "kurulus",
+ "TZ": "Europe/Istanbul",
+ "satislar": [
+  {
+   "kind": "sale",
+   "gross": 120000,
+   "taxKind": "vat",
+   "items": "settled:2026-11-16:2026-11-16,settled:2026-12-15:2026-12-15,pending:2027-01-15:"
+  }
+ ],
+ "onIzleme": "done",
+ "durdurur": [
+  "pos-bekleyen-kismi"
+ ],
+ "pos": [
+  {
+   "kod": "pos-bekleyen-kismi",
+   "seviye": "durdurur",
+   "baslik": "Bankaya Geçmemiş POS Tahsilatı Yeni Yıla Taşınamıyor",
+   "neOldu": "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatlarından biri yeni yıla taşınamıyor — Ziraat POS: 15.10.2026 tarihli 1.200,00 TL tahsilat taksitli ve taksitlerinin bir kısmı son işlem tarihinde ya da öncesinde bankaya geçmiş.",
+   "neden": "Bankaya geçmemiş POS tahsilatı yeni yıla POS kaydıyla birlikte açılır; bu tahsilatların türü programın bu sürümünde yeni yıla taşınamadığı için devredilirse yeni yıldaki banka aktarımı yanlış bakiye üretir, bu yüzden devir duruyor.",
+   "neYapmali": [
+    "Taksitlerinin bir kısmı bankaya geçmiş tahsilat için: kalan taksitler bankaya geçene kadar devri bekletin ya da destek ekibine başvurun.",
+    "Sonra Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın."
+   ],
+   "nereye": {
+    "ekran": "Banka › POS",
+    "hedef": "bank:pos"
+   },
+   "git": {
+    "ekran": "Banka › POS",
+    "hedef": "bank:pos"
+   },
+   "metin": "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatlarından biri yeni yıla taşınamıyor — Ziraat POS: 15.10.2026 tarihli 1.200,00 TL tahsilat taksitli ve taksitlerinin bir kısmı son işlem tarihinde ya da öncesinde bankaya geçmiş. Bankaya geçmemiş POS tahsilatı yeni yıla POS kaydıyla birlikte açılır; bu tahsilatların türü programın bu sürümünde yeni yıla taşınamadığı için devredilirse yeni yıldaki banka aktarımı yanlış bakiye üretir, bu yüzden devir duruyor. Yapılacaklar: (1) Taksitlerinin bir kısmı bankaya geçmiş tahsilat için: kalan taksitler bankaya geçene kadar devri bekletin ya da destek ekibine başvurun. (2) Sonra Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın. Gidilecek yer: Banka › POS. Verileriniz değişmedi.",
+   "guvence": "Verileriniz değişmedi."
+  }
+ ],
+ "kuruKosu": {
+  "status": 409,
+  "kod": "on-denetim",
+  "hata": "Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; de",
+  "veri": "{\"ok\":false,\"error\":\"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön "
+ }
+}

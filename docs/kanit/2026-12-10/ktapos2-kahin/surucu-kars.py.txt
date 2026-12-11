@@ -1,0 +1,23 @@
+import re,sys
+def oku(p):
+    d={}; cur=None
+    for l in open(p,encoding="utf-8"):
+        m=re.match(r"^(s\S+) \[TZ=(\S+)\]: (.*)$",l.rstrip("\n"))
+        if m:
+            cur=(m.group(1),m.group(2)); d.setdefault(cur,[]).append(re.sub(r"olay döngüsü en çok \d+ ms","",m.group(3))); continue
+        m=re.match(r"^\s+(s\S+) \[(\S+)\] öz denetim (.*)$",l.rstrip("\n"))
+        if m: d.setdefault((m.group(1),m.group(2)),[]).append(re.sub(r"\(\d+ sn \+ \d+ sn\)","",m.group(3)))
+    return d
+a=oku(sys.argv[1]); b=oku(sys.argv[2])
+ortak=sorted(set(a)&set(b))
+tam=[k for k in ortak if len(a[k])==2 and len(b[k])==2]
+fark=[k for k in tam if a[k]!=b[k]]
+print("taban",len(a),"yeni",len(b),"ikisinde tamam",len(tam),"farklı",len(fark))
+for k in fark: print("FARK",k,"\n  T:",a[k],"\n  Y:",b[k])
+import collections
+for ad,d in (("taban",a),("yeni",b)):
+    t=collections.Counter()
+    for k in tam:
+        for x in re.findall(r"(AYNI|U|P|K|R|SINIFLANMADI|ÖLÇÜLEMEDİ|SUSMA) (\d+)",d[k][1]): t[x[0]]+=int(x[1])
+    print(ad,dict(t))
+print("ortak senaryolar:",",".join(k[0] for k in tam))

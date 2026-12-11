@@ -1,0 +1,18 @@
+d76-c5c-pos-iadesi.json ELLE TAMAM
+d77-c5c-pos-iadesi-sus.json ELLE [('adim:i4:durum', 'ok', 'ANAHTAR YOK'), ('k1:fatura:F4:acik', 0, 'ANAHTAR YOK'), ('k1:cari:C4:bakiye', 10000, 'ANAHTAR YOK'), ('k1:cari:C4:gecikmis', 10000, 'ANAHTAR YOK')]
+   belirsiz: ['adım i4: cari C4 Y35-10 (c) — iki dünyada (adım kabul / adım yok) farklı çıkan denetimler yazılmadı: POS iadesi kilitli dönemdeki tahsilatın (2026-10-05 ≤ 2026-', 'adım i5: cari C5 Y35-10 (c) — iki dünyada (adım kabul / adım yok) farklı çıkan denetimler yazılmadı: bağsız POS tahsilatından sonra iadeye kadar başka bağsız ta']
+d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit.json ELLE TAMAM
+d83-c5c-s-kc37-1-pos-iade-ayri-kalem-08-01.json ELLE [('adim:i1:durum', 'ok', 'ANAHTAR YOK'), ('k1:fatura:F1:acik', 0, 'ANAHTAR YOK'), ('k1:cari:K:bakiye', 30000, 'ANAHTAR YOK'), ('k1:cari:K:gecikmis', 0, 'ANAHTAR YOK')]
+   belirsiz: ['adım i1: cari K Y35-10 (c) — iki dünyada (adım kabul / adım yok) farklı çıkan denetimler yazılmadı: POS iadesi kilitli dönemdeki tahsilatın (2026-12-30 ≤ 2026-1']
+d84-c5c-s-kc37-1-pos-iade-ayri-kalem-20-01.json ELLE [('adim:i1:durum', 'ok', 'ANAHTAR YOK'), ('k1:fatura:F1:acik', 0, 'ANAHTAR YOK'), ('k1:cari:K:bakiye', 30000, 'ANAHTAR YOK'), ('k1:cari:K:gecikmis', 20000, 'ANAHTAR YOK')]
+   belirsiz: ['adım i1: cari K Y35-10 (c) — iki dünyada (adım kabul / adım yok) farklı çıkan denetimler yazılmadı: POS iadesi kilitli dönemdeki tahsilatın (2026-12-30 ≤ 2026-1']
+d85-c5c-s-kc37-1-sus-kalanlar.json ELLE [('adim:i3:durum', 'ok', 'ANAHTAR YOK'), ('k1:fatura:F3:acik', 0, 'ANAHTAR YOK'), ('k1:cari:C3:bakiye', 10000, 'ANAHTAR YOK'), ('k1:cari:C3:gecikmis', 10000, 'ANAHTAR YOK'), ('belirsiz', ['i2', 'Y38-1'], None)]
+   belirsiz: ['adım i1: cari C1 Y35-10 (c) — iki dünyada (adım kabul / adım yok) farklı çıkan denetimler yazılmadı: POS iadesi kilitli dönemdeki tahsilatın (2026-10-05 ≤ 2026-', 'adım i2: cari C2 Y35-10 (c) — iki dünyada (adım kabul / adım yok) farklı çıkan denetimler yazılmadı: POS iadesi kilitli dönemdeki tahsilatın (2026-10-05 ≤ 2026-', 'adım i3: cari C3 Y35-10 (c) — iki dünyada (adım kabul / adım yok) farklı çıkan denetimler yazılmadı: POS iadesi kilitli dönemdeki tahsilatın (2026-10-01 ≤ 2026-']
+d86-c5c-s-k4b3-2-kilitsiz-iade-15-03.json ELLE TAMAM
+d87-c5c-s-k4b3-2-kilitsiz-iade-15-04.json ELLE TAMAM
+# tests 8
+# pass 4
+# fail 4
+# skipped 0
+
+[kanit] kc38-eski-cari: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 4/8 geçti, 4 başarısız, 0 iptal, 0 atlanan · commit 8e75104 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5

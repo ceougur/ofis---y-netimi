@@ -1,0 +1,16 @@
+HEAD c03daada6
+== claude/epic-thompson-w0lc2l uç 6576db1ba (2026-12-10T05:10:20+00:00)
+   çıkış 0 (0 = çakışmasız, 1 = çakışma)
+== claude/ajan-252-ktb uç 171c5ccf7 (2026-12-10T05:18:18+00:00)
+   çıkış 0 (0 = çakışmasız, 1 = çakışma)
+== claude/ajan-252-ktapos uç 5ea6d43b4 (2026-12-10T05:17:45+00:00)
+   çıkış 0 (0 = çakışmasız, 1 = çakışma)
+== claude/ajan-252-ktaiade uç 775370473 (2026-12-10T05:18:06+00:00)
+   çıkış 0 (0 = çakışmasız, 1 = çakışma)
+== claude/epic-thompson-w0lc2l (ortak ata c7c0927f9): 123 dosya; kesişim:
+== claude/ajan-252-ktb (ortak ata a95d08a5f): 146 dosya; kesişim:
+   server/lib/devir/preflight.mjs
+== claude/ajan-252-ktapos (ortak ata 2b5262568): 69 dosya; kesişim:
+   server/lib/devir/iletiler.mjs
+== claude/ajan-252-ktaiade (ortak ata 2b5262568): 23 dosya; kesişim:
+   server/lib/obligation-queue.mjs

@@ -1,0 +1,31 @@
+// G1 sonda (NASIL BOZULUR 8 ve 'hepsi → biri' / 'GERÇEKTEN var' mutantlarının ulaşılabilirliği): G1 dosyası ROOT kodunda açılır;
+// (1) 2.4.9 kilidinin içinde Kayıt Tarihi olan yeni Excel kartı yüklenebiliyor mu (ters yön, donmuş defterde yok); (2) G1 kartı silinebiliyor mu (Silinenler'e — sonra geri alma);
+// (3) kilit kaldırılabiliyor mu (thaw). Her adımın yanıt kodu + gövdesi + Cari Mizanı 30.06 yazılır. Kullanım: ROOT=<kod> FILE=<sqlite.gz> node g1-sonda.mjs
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { gunzipSync } from "node:zlib";
+const ROOT = process.env.ROOT;
+const { boot, must } = await import(`${ROOT}/test/banka-210-ortak.mjs`);
+const root = mkdtempSync(path.join(tmpdir(), "g1-sonda-"));
+const dataDir = path.join(root, "data");
+mkdirSync(dataDir, { recursive: true });
+writeFileSync(path.join(dataDir, "destekofis.sqlite"), gunzipSync(readFileSync(process.env.FILE)));
+const side = await boot({ dataDir, backupDir: path.join(root, "backups"), now: { time: "2026-12-05T10:00:00+03:00", fixed: true }, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+await side.app.context.ledger.snapshots.runPending();
+const api = side.api;
+const brief = r => ({ status: r.status, data: JSON.stringify(r.data).slice(0, 300) });
+const mizan = async () => (await must("Cari Mizanı", api.get("/api/workspace/report-center/mizan?from=2026-01-01&to=2026-06-30"))).rows.map(row => [row[1], row[4], row[5], row[6]]);
+const imp = await api.post("/api/workspace/plans/import", {
+  matrix: [["Ad Soyad", "Toplam", "Taksit Sayısı", "İlk Vade", "Ödenen", "Kayıt Tarihi"], ["Ters Yön Öğrencisi", "1200", "4", "15.07.2026", "300", "10.06.2026"]],
+  headerAt: 0, roles: { 0: "name", 1: "total", 2: "count", 3: "firstDue", 4: "paid", 5: "registered" }, fileName: "kartlar2.xlsx", linkRecords: false,
+});
+console.log(JSON.stringify({ adim: "ters yön yükleme (Kayıt Tarihi 10.06, kilit 30.11)", ...brief(imp), plans: side.app.store.all("SELECT name, registered_on, import_id <> '' AS imported FROM plans WHERE deleted_at IS NULL") }));
+console.log(JSON.stringify({ mizan3006: await mizan() }));
+const plan = side.app.store.get("SELECT id FROM plans WHERE name LIKE 'Haziran%' AND deleted_at IS NULL");
+const del = await api.del(`/api/workspace/plans/${plan.id}`);
+console.log(JSON.stringify({ adim: "G1 kartını sil", ...brief(del) }));
+const unlock = await api.put("/api/admin/period-lock", { lockedUntil: "" });
+console.log(JSON.stringify({ adim: "kilidi kaldır", ...brief(unlock) }));
+await side.server.close();
+process.exit(0);

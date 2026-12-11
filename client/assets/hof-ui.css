@@ -10427,6 +10427,10 @@ input[type="search"]::-webkit-search-cancel-button {
 .hof-inv-return-hits li:hover, .hof-inv-return-hits li:focus-visible { border-color: var(--do-accent); outline: none; }
 .hof-inv-return-hits li small { display: block; margin-top: 2px; color: var(--do-muted); font: 500 12px var(--do-font); }
 .hof-inv-return-hits li.is-empty { cursor: default; color: var(--do-muted); }
+/* 2.5.2 KTA-IADE (b): devredilmiş yılın faturaları ayrı grupta (başlık tıklanmaz; satırlar seçilir, salt okunur). */
+.hof-inv-return-hits li.hof-inv-return-group { padding: 6px 2px 0; border: 0; background: transparent; cursor: default; color: var(--do-warn); font: 800 11px var(--do-font); letter-spacing: 0.08em; text-transform: uppercase; }
+.hof-inv-return-hits li.hof-inv-return-group small { letter-spacing: 0; text-transform: none; }
+.hof-inv-return-hits li.is-archived { border-style: dashed; }
 .hof-inv-return-chosen { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; font: 600 13px var(--do-font); }
 .hof-inv-return-chosen > span { color: var(--do-warn); font: 800 11px var(--do-font); letter-spacing: 0.08em; text-transform: uppercase; }
 .hof-inv-return-chosen small { color: var(--do-muted); }

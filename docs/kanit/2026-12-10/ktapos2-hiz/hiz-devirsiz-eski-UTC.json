@@ -1,0 +1,228 @@
+{
+ "load": "8.74 6.91 6.62",
+ "drafts": 954,
+ "failed": 0,
+ "olcum": {
+  "devirsiz-stokListesi": {
+   "status": 200,
+   "ms": [
+    195,
+    284,
+    238
+   ],
+   "medyan": 238,
+   "donguEnCok": 282,
+   "ozet": "7d0b1279f651774c",
+   "satir": null,
+   "url": "/api/workspace/stock?limit=5000"
+  },
+  "devirsiz-stokKarti": {
+   "status": 200,
+   "ms": [
+    4,
+    7,
+    2
+   ],
+   "medyan": 4,
+   "donguEnCok": 0,
+   "ozet": "2b6e402aeeac7507",
+   "satir": null,
+   "url": "/api/workspace/stock/stock-8e5f421b-6cd4-4d9f-9cd5-515be618594b"
+  },
+  "devirsiz-stokDegerleme": {
+   "status": 200,
+   "ms": [
+    1042,
+    9,
+    13
+   ],
+   "medyan": 13,
+   "donguEnCok": 21,
+   "ozet": "a044e8c6dbd43090",
+   "satir": null,
+   "url": "/api/workspace/financial-statements/stock-valuation?date=2026-12-31"
+  },
+  "devirsiz-stokDurumu": {
+   "status": 200,
+   "ms": [
+    219,
+    243,
+    229
+   ],
+   "medyan": 229,
+   "donguEnCok": 241,
+   "ozet": "af3cd8dd52777e0b",
+   "satir": 200,
+   "url": "/api/workspace/report-center/stok-durumu"
+  },
+  "devirsiz-stokHareketleri": {
+   "status": 200,
+   "ms": [
+    142,
+    143,
+    165
+   ],
+   "medyan": 143,
+   "donguEnCok": 0,
+   "ozet": "1ad6a05dabc3d5ac",
+   "satir": 200,
+   "url": "/api/workspace/report-center/stok-hareketleri?from=2026-01-01&to=2027-12-31"
+  },
+  "devirsiz-stokOzet": {
+   "status": 200,
+   "ms": [
+    284,
+    270,
+    252
+   ],
+   "medyan": 270,
+   "donguEnCok": 0,
+   "ozet": "ad0bffdb1260c1aa",
+   "satir": 200,
+   "url": "/api/workspace/report-center/stok-ozet?from=2026-01-01&to=2027-12-31"
+  },
+  "devirsiz-stokKategori": {
+   "status": 200,
+   "ms": [
+    162,
+    180,
+    167
+   ],
+   "medyan": 167,
+   "donguEnCok": 0,
+   "ozet": "796cc9c842f86dcc",
+   "satir": 1,
+   "url": "/api/workspace/report-center/stok-kategori"
+  },
+  "devirsiz-kayitTahsilatlari": {
+   "status": 200,
+   "ms": [
+    4,
+    3,
+    3
+   ],
+   "medyan": 3,
+   "donguEnCok": 0,
+   "ozet": "2e5c9d41afa5e2fb",
+   "satir": 200,
+   "url": "/api/workspace/report-center/kayit-tahsilatlari?from=2026-01-01&to=2027-12-31"
+  },
+  "devirsiz-kasaHareketleri": {
+   "status": 200,
+   "ms": [
+    876,
+    807,
+    870
+   ],
+   "medyan": 870,
+   "donguEnCok": 0,
+   "ozet": "292395f2de9fa010",
+   "satir": 200,
+   "url": "/api/workspace/report-center/kasa-hareketleri?from=2026-01-01&to=2027-12-31"
+  },
+  "devirsiz-kasaKaynak": {
+   "status": 200,
+   "ms": [
+    749,
+    752,
+    1214
+   ],
+   "medyan": 752,
+   "donguEnCok": 0,
+   "ozet": "f0e284801859d2e8",
+   "satir": 7,
+   "url": "/api/workspace/report-center/kasa-kaynak?from=2026-01-01&to=2027-12-31"
+  },
+  "devirsiz-bankaPos": {
+   "status": 200,
+   "ms": [
+    2,
+    1,
+    1
+   ],
+   "medyan": 1,
+   "donguEnCok": 0,
+   "ozet": "6e6126b32a9fa2fa",
+   "satir": null,
+   "url": "/api/workspace/bank/pos"
+  },
+  "devirsiz-mutabakat": {
+   "status": 200,
+   "ms": [
+    15890,
+    8974,
+    6772
+   ],
+   "medyan": 8974,
+   "donguEnCok": 8976,
+   "ozet": "11743c492233e611",
+   "satir": null,
+   "url": "/api/workspace/ledger/integrity"
+  },
+  "devirsiz-anaDefter": {
+   "status": 200,
+   "ms": [
+    3503,
+    3596,
+    3184
+   ],
+   "medyan": 3503,
+   "donguEnCok": 0,
+   "ozet": "da0f85b5b7b0e056",
+   "satir": 33,
+   "url": "/api/workspace/ledger"
+  },
+  "devirsiz-altHesapMizani": {
+   "status": 200,
+   "ms": [
+    362,
+    2,
+    1
+   ],
+   "medyan": 2,
+   "donguEnCok": 0,
+   "ozet": "598195e6ed0087d8",
+   "satir": 9,
+   "url": "/api/workspace/bank/sub-trial"
+  },
+  "devirsiz-calismaAlani": {
+   "status": 200,
+   "ms": [
+    19,
+    13,
+    18
+   ],
+   "medyan": 18,
+   "donguEnCok": 13,
+   "ozet": "34fb6d1d8c47e38d",
+   "satir": null,
+   "url": "/api/workspace/state"
+  },
+  "devirsiz-kayitEtkinligi": {
+   "status": 200,
+   "ms": [
+    8,
+    7,
+    27
+   ],
+   "medyan": 8,
+   "donguEnCok": 6,
+   "ozet": "c8e5e84e7642001a",
+   "satir": null,
+   "url": "/api/workspace/cases/KAYIT-11-1/activity"
+  },
+  "devirsiz-kullaniciRaporu": {
+   "status": 200,
+   "ms": [
+    64,
+    58,
+    50
+   ],
+   "medyan": 58,
+   "donguEnCok": 0,
+   "ozet": "cc64d08338ec32be",
+   "satir": null,
+   "url": "/api/workspace/reports"
+  }
+ }
+}

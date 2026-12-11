@@ -1,0 +1,78 @@
+{
+  "ad": "son-o1-taban-tum-UTC",
+  "komut": "node --test test/devir-son-o1-kdv-azalis-252.test.mjs",
+  "commit": "04fa11d1804a449456066184c977d8d3a5056aca",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T04:06:37.898Z",
+  "sure_sn": 14.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 12,
+    "gecen": 3,
+    "basarisiz": 9,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 9 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A) › (a) Aralık alışı mahsuptan sonra iptal: DURDURUR ('60,00 TL azaldı'); adımlar izlenince Aralık 100, devir; yeni yılda 191 = 0, Ocak 40, 360 −340 — devirsiz eş aynı adımlarla aynı, adımsız S4 Ocak 100",
+      "konum": "test/devir-son-o1-kdv-azalis-252.test.mjs:167:3",
+      "hata": "durdurur [] · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A) › (b) dört yön: Hesaplanan artışı / azalışı, İndirilecek artışı / azalışı — dördü de DURDURUR (tabanda azalış kolu durdurmuyordu)",
+      "konum": "test/devir-son-o1-kdv-azalis-252.test.mjs:192:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A) › (d) iki ayda azalış (Kasım ve Aralık alışları Aralık mahsubundan SONRA iptal): tutar iki ayın toplamı 100,00; adımlar yürür; Aralık 140, yeni yılda 191 = 0, 360 −340 — devirsiz eş aynı",
+      "konum": "test/devir-son-o1-kdv-azalis-252.test.mjs:232:3",
+      "hata": "durdurmalı"
+    },
+    {
+      "ad": "son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A) › (e) kilitli Aralık (Dönem Kilidi 31.12): ilk adım kilidi 30.11.2026'ya almak; adımlar yürür, devir",
+      "konum": "test/devir-son-o1-kdv-azalis-252.test.mjs:246:3",
+      "hata": "durdurmalı"
+    },
+    {
+      "ad": "son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A) › (f) önceki yılın ayının azalışı (2025 Aralık mahsubundan sonra 2025 alışı iptal; 2026'da KDV yok): UYARIR ('10,00 TL azaldı'), durdurmaz, devir yapılır",
+      "konum": "test/devir-son-o1-kdv-azalis-252.test.mjs:258:3",
+      "hata": "uyarır [\"aralik-mahsubu\",\"yeniden-baslatma\",\"erken-devir\"]"
+    },
+    {
+      "ad": "son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A) › (f2) BAŞ MİMAR KARARI GEREKİYOR noktası — önceki yılın ayı, devredilen yılın mahsuplarından SONRA azalırsa: azalış devredilen yılın son mahsubunda (Aralık 2026) düşülecek tutar sayılır → DURDURUR ('10,00 TL azaldı')",
+      "konum": "test/devir-son-o1-kdv-azalis-252.test.mjs:273:3",
+      "hata": "durdurur []"
+    },
+    {
+      "ad": "son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A) › (i) eşik: 0,01 TL'lik azalış da DURDURUR ('60,01 TL iken 60,00 TL', '0,01 TL azaldı')",
+      "konum": "test/devir-son-o1-kdv-azalis-252.test.mjs:281:3",
+      "hata": "durdurmalı"
+    },
+    {
+      "ad": "son-o1 (h) — Devri Yenile: oturumda mahsuptan sonra azalan İndirilecek KDV Bitir'i durdurur › (h) devir (temiz) → Yenile oturumunda Aralık alışı iptal → Bitir'in nedenlerinde 'kdv-mahsup-sonrasi-degisti' ve '60,00 TL azaldı'",
+      "konum": "test/devir-son-o1-kdv-azalis-252.test.mjs:302:3",
+      "hata": "Bitir bu nedenle durmalı: {\"id\":\"yenile-2026-d79b18b9\",\"company\":\"sirket-001\",\"yil\":\"2026\",\"kesim\":\"2026-12-31\",\"oncekiCalisma\":\"devir-2026-2f9e2b88\",\"yeniCalisma\":\"devir-2026-585e0b44\",\"state\":\"done\",\"asama\":\"yeniden-baslatma-bekliyor\",\"startedAt\":\"2027-01-05T07:00:00.000Z\",\"finishedAt\":\"2027-01-05T07:00:00.000Z\",\"sonGun\":\"2027-01-05T09:00:00.000Z\",\"yedek\":\"2026-12-11T06-00-13-625Z-devri-yenile-oncesi-2026\",\"kaynak\":\"2026-12-11T06-00-13-178Z-devir-oncesi-2026\",\"uyari\":\"Bu yılın beyannamesi verildiyse ya da e-Defter beratı yüklendiyse burada yapacağınız düzeltme yasal defterinizi ve beyannamenizi değiştirmez; düzeltme beyannamesi gerekebilir. Mali müşavirinizle görüşün.\",\"oturum\":null,\"canli\":{\"once\":\"d64bdf99fd568a7c78ac14a13d565fbd9bbe6369e18bc514c261465e9d18678f:19d52fbbc6375482b1dd38e8181e4c611ec2ab8c3fba01e1f97c443c437931c4\",\"sonra\":\"d64bdf99fd568a7c78ac14a13d565fbd9bbe6369e18bc514c261465e9d18678f:1622cc1f80"
+    },
+    {
+      "ad": "son-o1 (g) — 2.5.1'in gerçek koduyla üretilmiş veri: mahsuptan sonra silinmiş Aralık alışı devri durdurur › (g) 2.5.1 verisi → ön izleme DURUR ('60,00 TL azaldı'); adımlar izlenince Aralık 100, devir; yeni yılda 191 = 0, Ocak 40, 360 −340",
+      "konum": "test/devir-son-o1-kdv-azalis-252.test.mjs:324:3",
+      "hata": "[] · + actual - expected · + [] (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-11/son-o1-taban-tum-UTC.log",
+  "klasor": "/root/destek-ortam/son-o1/eski-b2",
+  "ham_cikti_sha256": "8c4809fb4bdff2707fa8f0faf8f259ba3d310d9e5f787bb4e4ee3f9e2627f268",
+  "ham_cikti_bayt": 15885
+}

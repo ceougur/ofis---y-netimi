@@ -1,0 +1,60 @@
+// G1 (S-DKA611-1 = A; 'ikisi de içeride' alt sınıfı) — genişletilmiş okuma (KTA-2'nin g1-oku.mjs.txt'inin üstüne): FILE (sqlite, gzip olabilir) ROOT kodunda NOW anında açılır,
+// 2.4.9 dondurmasının BİTMESİ beklenir (BM-CI1161-1), sonra cari tarafı okuyucuları (Cari Mizanı, Cari Ekstre, cari kartı, plan kartı, Cari Listesi, Alacak Yaşlandırma, Açık Faturalar,
+// Taksit Tahsilatları, cari bakiye) ve Ana Defter tarafı (Hesap Planı Mizanı tüm satırlar, yevmiye, Hesap 120, Mutabakat) okunur. Ana Defter tarafı ayrıca özetle (sha256) verilir — taban = yeni
+// karşılaştırması için. Kullanım: ROOT=<kod> FILE=<sqlite[.gz]> [NOW=2026-12-05T10:00:00+03:00] node g1-oku.mjs
+import { createHash } from "node:crypto";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { gunzipSync } from "node:zlib";
+const ROOT = process.env.ROOT;
+const { boot, must } = await import(`${ROOT}/test/banka-210-ortak.mjs`);
+const NAME = process.env.NAME || "Haziran Öğrencisi";
+const root = mkdtempSync(path.join(tmpdir(), "g1-oku-"));
+const dataDir = path.join(root, "data");
+mkdirSync(dataDir, { recursive: true });
+const raw = readFileSync(process.env.FILE);
+writeFileSync(path.join(dataDir, "destekofis.sqlite"), process.env.FILE.endsWith(".gz") ? gunzipSync(raw) : raw);
+const side = await boot({ dataDir, backupDir: path.join(root, "backups"), now: { time: process.env.NOW || "2026-12-05T10:00:00+03:00", fixed: true }, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+await side.app.context.ledger?.snapshots?.runPending?.();
+const api = side.api;
+const sha = value => createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 16);
+const out = { FILE: path.basename(process.env.FILE), TZ: process.env.TZ || "" };
+for (const to of ["2026-06-30", "2026-11-30", "2026-12-31"]) {
+  const q = `from=2026-01-01&to=${to}`;
+  const cari = (await must("Cari Mizanı", api.get(`/api/workspace/report-center/mizan?${q}`))).rows.find(row => row[1] === NAME);
+  const hesap = await must("Hesap Planı Mizanı", api.get(`/api/workspace/report-center/hesap-mizani?${q}`));
+  const h120 = hesap.rows.find(row => row[0] === "120");
+  out[to] = { cari: [cari?.[4], cari?.[5], cari?.[6]], hesap120: [h120?.[3], h120?.[4], h120?.[5]], hesapMizaniOzet: sha(hesap.rows) };
+}
+const yevmiye = await must("Yevmiye", api.get("/api/workspace/report-center/yevmiye?from=2026-01-01&to=2026-12-31"));
+out.yevmiyeOzet = sha(yevmiye.rows);
+out.yevmiyeSatir = yevmiye.rows.length;
+const account = (await must("cariler", api.get("/api/workspace/accounts?status=all"))).accounts.find(row => row.name === NAME);
+const ekstre = await must("Cari Ekstre", api.get(`/api/workspace/report-center/cari-ekstre?from=2026-01-01&to=2026-11-30&account=${account.id}`));
+out.ekstreAcilis = ekstre.rows.filter(row => /Açılış/.test(String(row[1]))).map(row => [row[0], row[1], row[4]]);
+const ekstreYil = await must("Cari Ekstre (yıl)", api.get(`/api/workspace/report-center/cari-ekstre?from=2026-01-01&to=2026-12-31&account=${account.id}`));
+out.ekstreYilAcilis = ekstreYil.rows.filter(row => /Açılış/.test(String(row[1]))).map(row => [row[0], row[1], row[4]]);
+const card = await must("cari kartı", api.get(`/api/workspace/accounts/${account.id}`));
+out.acilisGunu = (card.ledger || []).filter(line => line.kind === "plan-in").map(line => line.date);
+out.kartBakiye = card.totals?.balance;
+out.bakiye = account.balance;
+const planId = (card.plans || [])[0]?.id;
+if (planId) {
+  const plan = await must("plan kartı", api.get(`/api/workspace/plans/${planId}`));
+  out.planKarti = (plan.entries || []).map(entry => [entry.date, entry.kind, entry.amount, Boolean(entry.opening)]);
+  out.planKartiOdenen = plan.totals?.paid ?? null;
+}
+const liste = await must("Cari Listesi", api.get("/api/workspace/report-center/cari-listesi"));
+out.cariListesi = liste.rows.filter(row => row.includes(NAME)).map(row => row.slice(0, 8));
+const yas = await must("Alacak Yaşlandırma", api.get("/api/workspace/report-center/alacak-yaslandirma"));
+out.alacakYaslandirma = yas.rows.filter(row => row.includes(NAME));
+const acik = await must("Açık Faturalar", api.get("/api/workspace/report-center/acik-faturalar"));
+out.acikFaturalar = acik.rows.length;
+const tt = await must("Taksit Tahsilatları", api.get("/api/workspace/report-center/taksit-tahsilatlari?from=2026-01-01&to=2026-12-31"));
+out.taksitTahsilat = tt.rows.map(row => [row[0], row[row.length - 1]]);
+const integ = await must("Mutabakat", api.get("/api/workspace/ledger/integrity"));
+out.mutabakat = (integ.failures || []).map(item => [item.code, item.difference ?? null]);
+await side.server.close();
+console.log(JSON.stringify(out));
+process.exit(0);

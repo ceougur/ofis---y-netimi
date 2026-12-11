@@ -1,0 +1,11 @@
+#!/bin/bash
+# kanit-kopya.sh <parça> <TZ_> ... — komşu yarı parçasının kanıtını (kanit.mjs json + tam çıktı) depodaki kanıt klasörüne kopyalar.
+S=/tmp/claude-0/s/464153500745/scratchpad/kta-hazir
+D=/home/user/ofis---y-netimi/.claude/worktrees/agent-a01d1b56ed0b84622/docs/kanit/2026-12-09
+while [ $# -ge 2 ]; do
+  J=$(ls -t $S/kanit/*/kta-hazir-komsu-$1-$2.json | head -1) || exit 1
+  cp "$J" $D/kta-hazir-komsu-$1-$2.json || exit 1
+  cp $S/komsu-$1-$2.log $D/kta-hazir-komsu-$1-$2.log || exit 1
+  echo "$1 $2: $(python3 -I -c "import json,sys; d=json.load(open(sys.argv[1])); print({k: d.get(k) for k in ('durum','tests','pass','fail','cancelled','skipped')})" $D/kta-hazir-komsu-$1-$2.json 2>/dev/null)"
+  shift 2
+done

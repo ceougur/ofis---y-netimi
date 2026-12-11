@@ -1,0 +1,301 @@
+{
+ "load": "0.56 0.50 2.58",
+ "olcum": {
+  "kilitsiz-cariListesi": {
+   "status": 200,
+   "ms": [
+    1145,
+    540,
+    592
+   ],
+   "medyan": 592,
+   "donguEnCok": 1139,
+   "ozet": "426c16298831b6e8",
+   "satir": 300,
+   "url": "/api/workspace/accounts"
+  },
+  "kilitsiz-cariKarti": {
+   "status": 200,
+   "ms": [
+    147,
+    128,
+    129
+   ],
+   "medyan": 129,
+   "donguEnCok": 144,
+   "ozet": "824dcc8a4e93a23e",
+   "satir": null,
+   "url": "/api/workspace/accounts/account-7377c48f-b750-41f3-a39e-61a732935357"
+  },
+  "kilitsiz-acikFaturalar": {
+   "status": 200,
+   "ms": [
+    770,
+    624,
+    594
+   ],
+   "medyan": 624,
+   "donguEnCok": 769,
+   "ozet": "5674d7eaa0681054",
+   "satir": 200,
+   "url": "/api/workspace/report-center/acik-faturalar"
+  },
+  "kilitsiz-alacakYaslandirma": {
+   "status": 200,
+   "ms": [
+    1527,
+    1674,
+    1915
+   ],
+   "medyan": 1674,
+   "donguEnCok": 1914,
+   "ozet": "224930ff15e334b7",
+   "satir": 200,
+   "url": "/api/workspace/report-center/alacak-yaslandirma"
+  },
+  "kilitsiz-genelBakis": {
+   "status": 200,
+   "ms": [
+    2030,
+    128,
+    122
+   ],
+   "medyan": 128,
+   "donguEnCok": 0,
+   "ozet": "c47ae3bba3dfabe8",
+   "satir": null,
+   "url": "/api/workspace/overview"
+  },
+  "kilitsiz-cariSilmeReddi": {
+   "status": 409,
+   "ms": [
+    34
+   ],
+   "donguEnCok": 0,
+   "kod": "account-has-movements",
+   "devirYillari": null,
+   "toplam": null
+  },
+  "kilitKoy": {
+   "status": 200,
+   "ms": [
+    5011
+   ],
+   "donguEnCok": 30,
+   "kod": ""
+  },
+  "kilitli-cariListesi": {
+   "status": 200,
+   "ms": [
+    8970,
+    1298,
+    1267
+   ],
+   "medyan": 1298,
+   "donguEnCok": 8967,
+   "ozet": "e478a34a0d3d7765",
+   "satir": 300,
+   "url": "/api/workspace/accounts"
+  },
+  "kilitli-cariKarti": {
+   "status": 200,
+   "ms": [
+    125,
+    108,
+    112
+   ],
+   "medyan": 112,
+   "donguEnCok": 123,
+   "ozet": "824dcc8a4e93a23e",
+   "satir": null,
+   "url": "/api/workspace/accounts/account-7377c48f-b750-41f3-a39e-61a732935357"
+  },
+  "kilitli-acikFaturalar": {
+   "status": 200,
+   "ms": [
+    1323,
+    1241,
+    1391
+   ],
+   "medyan": 1323,
+   "donguEnCok": 0,
+   "ozet": "5674d7eaa0681054",
+   "satir": 200,
+   "url": "/api/workspace/report-center/acik-faturalar"
+  },
+  "kilitli-alacakYaslandirma": {
+   "status": 200,
+   "ms": [
+    2308,
+    2216,
+    1693
+   ],
+   "medyan": 2216,
+   "donguEnCok": 0,
+   "ozet": "224930ff15e334b7",
+   "satir": 200,
+   "url": "/api/workspace/report-center/alacak-yaslandirma"
+  },
+  "kilitli-genelBakis": {
+   "status": 200,
+   "ms": [
+    2880,
+    142,
+    138
+   ],
+   "medyan": 142,
+   "donguEnCok": 141,
+   "ozet": "c47ae3bba3dfabe8",
+   "satir": null,
+   "url": "/api/workspace/overview"
+  },
+  "onIzleme1": {
+   "ms": [
+    14946
+   ],
+   "donguEnCok": 100,
+   "state": "done",
+   "durdurur": [],
+   "durdurNeOldu": [],
+   "uyarir": [
+    "yeniden-baslatma",
+    "erken-devir"
+   ]
+  },
+  "onIzleme2": {
+   "ms": [
+    14917
+   ],
+   "donguEnCok": 118,
+   "state": "done",
+   "durdurur": [],
+   "durdurNeOldu": [],
+   "uyarir": [
+    "yeniden-baslatma",
+    "erken-devir"
+   ]
+  },
+  "devirli-cariListesi": {
+   "status": 200,
+   "ms": [
+    647,
+    428,
+    474
+   ],
+   "medyan": 474,
+   "donguEnCok": 469,
+   "ozet": "8b93426e29a85749",
+   "satir": 300,
+   "url": "/api/workspace/accounts"
+  },
+  "devirli-cariKarti": {
+   "status": 200,
+   "ms": [
+    19,
+    16,
+    15
+   ],
+   "medyan": 16,
+   "donguEnCok": 18,
+   "ozet": "26f5fe32eecb041e",
+   "satir": null,
+   "url": "/api/workspace/accounts/account-7377c48f-b750-41f3-a39e-61a732935357"
+  },
+  "devirli-acikFaturalar": {
+   "status": 200,
+   "ms": [
+    52,
+    48,
+    45
+   ],
+   "medyan": 48,
+   "donguEnCok": 0,
+   "ozet": "879aee346d88472b",
+   "satir": 200,
+   "url": "/api/workspace/report-center/acik-faturalar"
+  },
+  "devirli-alacakYaslandirma": {
+   "status": 200,
+   "ms": [
+    942,
+    822,
+    954
+   ],
+   "medyan": 942,
+   "donguEnCok": 0,
+   "ozet": "7fe74e3deba48915",
+   "satir": 200,
+   "url": "/api/workspace/report-center/alacak-yaslandirma"
+  },
+  "devirli-genelBakis": {
+   "status": 200,
+   "ms": [
+    572,
+    47,
+    45
+   ],
+   "medyan": 47,
+   "donguEnCok": 0,
+   "ozet": "0b4d3d1c45a57c6e",
+   "satir": null,
+   "url": "/api/workspace/overview"
+  },
+  "devirli-cariSilmeReddi": {
+   "status": 409,
+   "ms": [
+    7
+   ],
+   "donguEnCok": 0,
+   "kod": "account-has-movements",
+   "devirYillari": null,
+   "toplam": null
+  }
+ },
+ "cari": "account-7377c48f-b750-41f3-a39e-61a732935357",
+ "iadeAdet": 6360,
+ "drafts": 954,
+ "draftFailed": 0,
+ "mahsup": 51,
+ "kilitKaldir": 200,
+ "mahsupRed": [
+  "2021-01 409 \"Ocak 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"",
+  "2021-02 409 \"Şubat 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"",
+  "2021-03 409 \"Mart 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"",
+  "2021-04 409 \"Nisan 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"",
+  "2021-05 409 \"Mayıs 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"",
+  "2021-06 409 \"Haziran 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"",
+  "2021-07 409 \"Temmuz 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"",
+  "2021-08 409 \"Ağustos 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"",
+  "2021-09 409 \"Eylül 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"",
+  "2021-10 409 \"Ekim 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"",
+  "2021-11 409 \"Kasım 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"",
+  "2021-12 409 \"Aralık 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"",
+  "2022-01 409 \"Ocak 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"",
+  "2022-02 409 \"Şubat 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"",
+  "2022-03 409 \"Mart 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"",
+  "2022-04 409 \"Nisan 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"",
+  "2022-05 409 \"Mayıs 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"",
+  "2022-06 409 \"Haziran 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"",
+  "2022-07 409 \"Temmuz 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"",
+  "2022-08 409 \"Ağustos 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"",
+  "2022-09 409 \"Eylül 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\""
+ ],
+ "dry": {
+  "ms": 43575,
+  "state": "done",
+  "kirmizi": []
+ },
+ "takas": {
+  "ms": 44448,
+  "state": "done",
+  "nedenler": "\"\""
+ },
+ "arsivliCari": "",
+ "yenileBaslat": {
+  "status": 200,
+  "ms": 302821,
+  "state": "zaman-asimi",
+  "nedenler": "\"İstenen devir düzeltme oturumu bulunamadı ya da kapanmış (süresi dolmuş, vazgeçilmiş ya da program yeniden başlatılmış olabilir). Düzeltme oturumu yalnız açıkken kullanılabilir. Yapılacak: Yıl Sonu Devri'nde Devri Yenile ile yeni bir oturum açın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Şirketin verisi ve arşivi değişmedi.\""
+ },
+ "loadEnd": "0.09 0.40 1.51"
+}

@@ -1,0 +1,14 @@
+#!/bin/bash
+# eski ve yeni kodla taze 100 bin kopyasında çalışma alanı dökümü (durum-dok.mjs). Çağrı: bash durum-dok.sh [taslaksiz]
+B=/root/destek-ortam/ktapos2/hiz
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+OLCUM_PAROLA=$(openssl rand -hex 16) || exit 1
+export OLCUM_PAROLA
+for et in eski yeni; do
+  if [ $et = eski ]; then KOD=/root/destek-ortam/ktapos2/eski; else KOD=/home/user/ofis---y-netimi/.claude/worktrees/agent-a0503a9749c6e7c2a; fi
+  V=/root/destek-ortam/ktapos2/veri
+  rm -rf "$V" && mkdir -p "$V/backups" && cp -a /root/destek-ortam/temiz-100k/data "$V/data" || exit 1
+  echo "=== $et"
+  TZ=UTC TMPDIR=/root/destek-ortam/ktapos2/tmp timeout -k 5 900 node --disable-warning=ExperimentalWarning $B/durum-dok.mjs $KOD "$V" $B/durum-$et${1:+-$1}.json $1; echo "çıkış $?"
+  rm -rf "$V"
+done

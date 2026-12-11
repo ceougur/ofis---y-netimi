@@ -1,0 +1,31 @@
+#!/bin/bash
+# KTA-2 hız (ders 53; KTA-IADE hiz.sh'tan). Çağrı: bash calistir.sh <TZ> "<sıra>" <etiket> (özel ölçüm kilidini o alır).
+# Her koşunun veri kopyası ayrı klasörde (/root/destek-ortam/kta2-veri-<kod>-<TZ>); silme ölçümden sonra ayrı ve tam yolla yapılır.
+# Parola: her koşuda bellekte üretilen geçici parola yalnız ölçüm kopyasının admin satırına yazılır; hiçbir dosyaya yazılmaz.
+B=/root/destek-ortam/kta2/hiz
+ESKI=/root/destek-ortam/kta2-eski
+YENI=/home/user/ofis---y-netimi/.claude/worktrees/agent-a4c1cd449130e90aa
+KAYNAK=/root/destek-ortam/temiz-100k/data
+TZV=$1
+TZE=$(echo $TZV | tr '/' '-')
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+OLCUM_PAROLA=$(openssl rand -hex 16) || exit 1
+export OLCUM_PAROLA
+mkdir -p /dev/shm/kta2-tmp || exit 1
+echo "kilit alındı $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg) · bellek kullanılabilir $(free -g | awk '/Mem/{print $7}') GB · disk boş $(df -h / | awk 'NR==2{print $4}')"
+for et in $2; do
+  if [ $et = eski ]; then KOD=$ESKI; else KOD=$YENI; fi
+  V=/root/destek-ortam/kta2-veri-$3-$et-$TZE
+  [ -e $V ] && { echo "$V zaten var — önce silinmeli"; exit 1; }
+  mkdir -p $V/backups && cp -a $KAYNAK $V/data || exit 1
+  O=$B/hiz-$3-$et-$TZE
+  # Kilit alındıktan sonra 1 dk yükünün 2'nin altına inmesi beklenir (en çok 600 sn; önceki koşuda kilit alınır alınmaz başlayınca 2,40 ile GEÇERSİZ oldu).
+  BK=0; while awk -v l="$(cut -d' ' -f1 /proc/loadavg)" 'BEGIN{ exit !(l > 2) }' && [ $BK -lt 600 ]; do sleep 15; BK=$((BK + 15)); done
+  echo "yük bekleme $BK sn"
+  L=$(cut -d' ' -f1 /proc/loadavg)
+  echo "=== $et · $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg) · $(awk -v l="$L" 'BEGIN{ print (l > 2 ? "GEÇERSİZ (yük > 2)" : "GEÇERLİ") }')"
+  TZ=$TZV TMPDIR=/dev/shm/kta2-tmp timeout -k 5 2700 node --disable-warning=ExperimentalWarning $B/olc-kta2.mjs $KOD "$V" $O.json > $O.log 2>&1; echo "çıkış $?"
+  grep -v "^\s*$" $O.log | cut -c1-400 | head -60
+  echo "--- sonda yük $(cut -d' ' -f1-3 /proc/loadavg)"
+done
+echo "=== bitti $(date -u +%H:%M:%S) · $(cat /proc/loadavg)"

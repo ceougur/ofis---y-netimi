@@ -1,0 +1,32 @@
+s179a-b17-pos-iade-devirli: yeni 80, kalkan 0, değişen 0
+    yeni yolların kökleri: dallar/A/raporlar/af20, dallar/A/raporlar/af8, dallar/A/raporlar/ak20, dallar/A/raporlar/g20, dallar/A/raporlar/g26, dallar/A/raporlar/g8, dallar/KG6=B/raporlar/af20, dallar/KG6=B/raporlar/af8, dallar/KG6=B/raporlar/ak20, dallar/KG6=B/raporlar/g20, dallar/KG6=B/raporlar/g26, dallar/KG6=B/raporlar/g8
+s179b-b17-pos-iade-devirsiz: yeni 100, kalkan 0, değişen 0
+    yeni yolların kökleri: dallar/A/raporlar/af20, dallar/A/raporlar/af8, dallar/A/raporlar/ak20, dallar/A/raporlar/g20, dallar/A/raporlar/g26, dallar/A/raporlar/g8, dallar/KG6=B/raporlar/af20, dallar/KG6=B/raporlar/af8, dallar/KG6=B/raporlar/ak20, dallar/KG6=B/raporlar/g20, dallar/KG6=B/raporlar/g26, dallar/KG6=B/raporlar/g8
+dosya M	test/bagimsiz/muhasebe/senaryolar/beklenen/s179a-b17-pos-iade-devirli.json
+dosya M	test/bagimsiz/muhasebe/senaryolar/beklenen/s179b-b17-pos-iade-devirsiz.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/beklenen/s184a-b18-karsi-yonlu-mahsup-devirli.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/beklenen/s184b-b18-karsi-yonlu-mahsup-devirsiz.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/beklenen/s185a-b18-kismi-buyuk-mahsup-devirli.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/beklenen/s185b-b18-kismi-buyuk-mahsup-devirsiz.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/beklenen/s186a-b18-gecen-yil-faturasina-iade-devirli.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/beklenen/s186b-b18-gecen-yil-faturasina-iade-devirsiz.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/beklenen/s187a-b18-pos-turleri-devirli.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/beklenen/s187b-b18-pos-turleri-devirsiz.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/beklenen/s188-b18-mahsuptan-sonra-degisen-ay.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/beklenen/s189-b18-onceki-yil-degisen-ay-bilgi.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/beklenen/s190a-b18-pos-gecmis-iade-devirli.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/beklenen/s190b-b18-pos-gecmis-iade-devirsiz.json
+dosya M	test/bagimsiz/muhasebe/senaryolar/s179a-b17-pos-iade-devirli.json
+dosya M	test/bagimsiz/muhasebe/senaryolar/s179b-b17-pos-iade-devirsiz.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/s184a-b18-karsi-yonlu-mahsup-devirli.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/s184b-b18-karsi-yonlu-mahsup-devirsiz.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/s185a-b18-kismi-buyuk-mahsup-devirli.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/s185b-b18-kismi-buyuk-mahsup-devirsiz.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/s186a-b18-gecen-yil-faturasina-iade-devirli.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/s186b-b18-gecen-yil-faturasina-iade-devirsiz.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/s187a-b18-pos-turleri-devirli.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/s187b-b18-pos-turleri-devirsiz.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/s188-b18-mahsuptan-sonra-degisen-ay.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/s189-b18-onceki-yil-degisen-ay-bilgi.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/s190a-b18-pos-gecmis-iade-devirli.json
+dosya A	test/bagimsiz/muhasebe/senaryolar/s190b-b18-pos-gecmis-iade-devirsiz.json

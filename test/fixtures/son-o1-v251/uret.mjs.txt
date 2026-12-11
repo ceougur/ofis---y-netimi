@@ -1,0 +1,71 @@
+// 2.5.2 son-o1 (g) — O-1 / S-DKSON-1 = A, 2.5.1'den gelen veri (BM-K4A-2 — kullanıcı 03.12.2026: "BİZ ŞUAN 2.5.1 SÜRÜMÜNÜ KULLANIYORUZ", 04.12.2026: "2.5.1 son sürüm"):
+// v2.5.1'in GERÇEK koduyla (git worktree add --detach <klasör> v2.5.1; ders 17, 23, 54 — GIT_DIR / GIT_WORK_TREE verilmez), programın KENDİ API'siyle (elle kayıt yok) bir yıl verisi üretir:
+//   'KDV Müşterisi' (Müşteri): 10.11.2026 satış 1.000 + KDV %20 (açık); 10.12.2026 satış 500 + KDV %20 (açık);
+//   'KDV Tedarikçisi' (Tedarikçi): 11.12.2026 alış 300 + KDV %20 (açık);
+//   Kasım 2026 KDV mahsubu (01.12.2026; ödenecek 200), Aralık 2026 KDV mahsubu (02.01.2027; ödenecek 40);
+//   05.01.2027 Aralık alışı silinir (DELETE; 2.5.1 satırı kaldırır; mahsuptan SONRA; İndirilecek KDV 60 azalır — 2.5.1'de devir bunu görmez).
+// Kullanım (bu dosyayı .mjs adıyla kopyalayıp): ROOT=<v2.5.1 kökü> OUT=<boş klasör> HUKUK_LICENSE_URL=http://127.0.0.1:9 node uret.mjs
+// Çıktı: OUT/fixture/ (destekofis.sqlite.gz, v251.json) — test/fixtures/son-o1-v251/ altına kopyalanır.
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
+import { DatabaseSync } from "node:sqlite";
+
+const { ROOT, OUT } = process.env;
+const helpers = await import(pathToFileURL(path.join(ROOT, "test/helpers.mjs")).href);
+const dataDir = path.join(OUT, "uretim-data");
+mkdirSync(dataDir, { recursive: true });
+const srv = await helpers.startTestServer({ dataDir, now: { time: "2026-10-01T10:00:00+03:00", fixed: true }, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+const clock = srv.clock;
+const c = await helpers.loginAdmin(srv);
+const must = async (label, p) => {
+  const r = await p;
+  if (r.status !== 200) throw new Error(`${label}: ${r.status} ${JSON.stringify(r.data).slice(0, 400)}`);
+  return r.data.data ?? r.data;
+};
+let current = "2026-10-01";
+const at = day => {
+  if (day <= current) return;
+  current = day;
+  clock.set(`${day}T10:00:00+03:00`);
+};
+const ids = {};
+const inv = async (key, kind, accountId, issueDate, price, name, number) => {
+  at(issueDate);
+  ids[key] = (await must(`${key} fatura`, c.post("/api/workspace/invoices", { kind, accountId, number, issueDate, lines: [{ name, qty: 1, unitPrice: price, discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2027-03-31" }, force: true }))).id;
+};
+ids.M = (await must("müşteri", c.post("/api/workspace/accounts", { name: "KDV Müşterisi", type: "customer", registeredOn: "2026-03-01" }))).id;
+ids.T = (await must("tedarikçi", c.post("/api/workspace/accounts", { name: "KDV Tedarikçisi", type: "supplier", registeredOn: "2026-03-01" }))).id;
+await inv("kasimSatis", "sale", ids.M, "2026-11-10", 1000, "Kasım");
+at("2026-12-01");
+const kasim = await must("Kasım KDV mahsubu", c.post("/api/workspace/tax/vat-offset", { month: "2026-11" }));
+await inv("aralikSatis", "sale", ids.M, "2026-12-10", 500, "Aralık");
+await inv("aralikAlis", "purchase", ids.T, "2026-12-11", 300, "Aralık alış", "A-2026-12-11");
+at("2027-01-02");
+const aralik = await must("Aralık KDV mahsubu", c.post("/api/workspace/tax/vat-offset", { month: "2026-12" }));
+at("2027-01-05");
+await must("Aralık alışı iptal", c.del(`/api/workspace/invoices/${ids.aralikAlis}?reason=hata&force=1&cashForce=1`));
+const integrity = await must("Mutabakat", c.get("/api/workspace/ledger/integrity"));
+await srv.close();
+const file = path.join(dataDir, "destekofis.sqlite");
+const db = new DatabaseSync(file);
+db.exec("PRAGMA wal_checkpoint(TRUNCATE)");
+const count = table => db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get().n;
+const facts = {
+  kod: "v2.5.1",
+  surum: db.prepare("PRAGMA user_version").get().user_version,
+  kimlikler: ids,
+  mahsuplar: { "2026-11": kasim.offset?.payableMinor ?? null, "2026-12": aralik.offset?.payableMinor ?? null },
+  alisDurumu: db.prepare("SELECT status FROM invoices WHERE id = ?").get(ids.aralikAlis)?.status ?? "silindi (2.5.1 açık alışı satırıyla kaldırır)",
+  sayilar: Object.fromEntries(["accounts", "invoices", "invoice_lines", "vat_offsets"].map(table => [table, count(table)])),
+  mutabakat: Boolean(integrity.ok),
+  kirmizi: (integrity.checks || []).filter(check => !check.ok).map(check => check.code),
+};
+db.close();
+const out = path.join(OUT, "fixture");
+mkdirSync(out, { recursive: true });
+writeFileSync(path.join(out, "destekofis.sqlite.gz"), gzipSync(readFileSync(file)));
+writeFileSync(path.join(out, "v251.json"), `${JSON.stringify(facts, null, 2)}\n`);
+console.log(JSON.stringify(facts));
+process.exit(0);

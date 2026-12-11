@@ -1,0 +1,32 @@
+{
+  "ad": "kta-x-komsu-Istanbul-12-9",
+  "komut": "node --test --test-concurrency=1 test/hesap-plani-sinif-250.test.mjs test/hesapsiz-acilis-250.test.mjs test/hesapsiz-acilis-v249-250.test.mjs test/hesapsiz-isaret-250.test.mjs test/hesapsiz-tumu-250.test.mjs test/iade-210-fazla-tahsilat.test.mjs test/iade-210-onarim.test.mjs test/iade-210.test.mjs test/iade-224.test.mjs test/iade-kapama-k1.test.mjs test/ice-alma-sayi-hucre-api.test.mjs test/inceleme-226-2.test.mjs test/inceleme-226.test.mjs test/is-akisi.test.mjs test/istek-kimligi-222.test.mjs test/iz1-excel-sirket.test.mjs test/iz1-kasa-acilis.test.mjs test/izt-izleyen-tur-250.test.mjs test/izt2-izleyen-tur-250.test.mjs test/izt3-kapi-rowid-250.test.mjs test/izt3-stok-iade-canli-250.test.mjs test/izt4-s255-bagli-odeme-250.test.mjs test/kalan-borc-ortak-30a.test.mjs test/kalan-borc-satir-31d.test.mjs test/kalan-metin-246.test.mjs test/kanit-araci.test.mjs test/kapali-kart-ekstre-tarihi-250.test.mjs test/kapama-ks7-245.test.mjs test/kapama-rastgele-223.test.mjs test/kapi-para-245.test.mjs test/kapi-uyari-245.test.mjs test/kart-faizi-250.test.mjs test/kart-iade-musteri-249.test.mjs test/kasa-acilis-b6-250.test.mjs test/kasa-acilis-iz-250.test.mjs test/kasa-acilis-kimlik-b7-250.test.mjs test/kasa-acilis-mutant-b6-250.test.mjs",
+  "commit": "f02ac8da8331597af981d38240f89ce1f135f172",
+  "dal": "worktree-agent-ad3f98b586fc1f8c2",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T02:48:27.629Z",
+  "sure_sn": 174.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 418,
+    "gecen": 418,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-09/kta-x-komsu/2026-12-10/kta-x-komsu-Istanbul-12-9.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ad3f98b586fc1f8c2",
+  "ham_cikti_sha256": "7b86dcf33638902979e1c69554d152f2712523051d176a171dc1cc291a747ada",
+  "ham_cikti_bayt": 177347
+}

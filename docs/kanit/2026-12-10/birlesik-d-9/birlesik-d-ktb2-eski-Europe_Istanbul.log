@@ -1,0 +1,276 @@
+TAP version 13
+# (node:29507) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29507) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-KTB devirsiz {"tz":"Europe/Istanbul","esi":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli Faturalı":["Şüpheli Faturalı","46","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","0,00 TL","","600,00 TL","1.000,00 TL","1.000,00 TL"],"Şüpheli Faturasız":["Şüpheli Faturasız","77","0,00 TL","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","1.000,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.000,00 TL"],["61–90 gün","1.000,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","1.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.200,00 TL"]],"kart":{"S1":[100000,40000],"S2":[100000,40000]}}}
+# Subtest: KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır: devirli Alacak Yaşlandırma = devirsiz (faturasız + faturalı şüpheli)
+    # Subtest: devirsiz eş: Şüpheli Faturasız 61–90 Gün 1.000 (hareket 20.10); Şüpheli Faturalı 31–60 Gün 1.000 (vade 20.11); şüpheli sütunu 600 / 600
+    ok 1 - devirsiz eş: Şüpheli Faturasız 61–90 Gün 1.000 (hareket 20.10); Şüpheli Faturalı 31–60 Gün 1.000 (vade 20.11); şüpheli sütunu 600 / 600
+      ---
+      duration_ms: 2057.782026
+      type: 'test'
+      ...
+# (node:29507) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29507) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-KTB devirli {"tz":"Europe/Istanbul","option":"borc-alacak","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli Faturalı":["Şüpheli Faturalı","46","0,00 TL","600,00 TL","400,00 TL","0,00 TL","0,00 TL","600,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"],"Şüpheli Faturasız":["Şüpheli Faturasız","77","0,00 TL","600,00 TL","0,00 TL","400,00 TL","0,00 TL","1.000,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","1.200,00 TL"],["31–60 gün","400,00 TL"],["61–90 gün","400,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","1.600,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.200,00 TL"]],"kart":{"S1":[100000,40000],"S2":[100000,40000]},"supheli":[["S1","2027-01-01","",600],["S2","2027-01-01","",600]]}}
+    # Subtest: borc-alacak: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+    not ok 2 - borc-alacak: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+      ---
+      duration_ms: 3527.911619
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/eski/test/birlesik-d-ktb-supheli-252.test.mjs:89:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+              'S1',
+              '2027-01-01',
+        +     '',
+        -     '2026-10-20',
+              600
+            ],
+            [
+              'S2',
+              '2027-01-01',
+        +     '',
+        -     '2026-11-20',
+              600
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'S1'
+          1: '2027-01-01'
+          2: '2026-10-20'
+          3: 600
+        1:
+          0: 'S2'
+          1: '2027-01-01'
+          2: '2026-11-20'
+          3: 600
+      actual:
+        0:
+          0: 'S1'
+          1: '2027-01-01'
+          2: ''
+          3: 600
+        1:
+          0: 'S2'
+          1: '2027-01-01'
+          2: ''
+          3: 600
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/eski/test/birlesik-d-ktb-supheli-252.test.mjs:93:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# BIRLESIK-D-KTB devirli {"tz":"Europe/Istanbul","option":"sadece-bakiye","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli Faturalı":["Şüpheli Faturalı","46","0,00 TL","600,00 TL","400,00 TL","0,00 TL","0,00 TL","600,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"],"Şüpheli Faturasız":["Şüpheli Faturasız","77","0,00 TL","600,00 TL","0,00 TL","400,00 TL","0,00 TL","1.000,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","1.200,00 TL"],["31–60 gün","400,00 TL"],["61–90 gün","400,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","1.600,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.200,00 TL"]],"kart":{"S1":[100000,40000],"S2":[100000,40000]},"supheli":[["S1","2027-01-01","",600],["S2","2027-01-01","",600]]}}
+    # Subtest: sadece-bakiye: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+    not ok 3 - sadece-bakiye: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+      ---
+      duration_ms: 2950.741866
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/eski/test/birlesik-d-ktb-supheli-252.test.mjs:89:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+              'S1',
+              '2027-01-01',
+        +     '',
+        -     '2026-10-20',
+              600
+            ],
+            [
+              'S2',
+              '2027-01-01',
+        +     '',
+        -     '2026-11-20',
+              600
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'S1'
+          1: '2027-01-01'
+          2: '2026-10-20'
+          3: 600
+        1:
+          0: 'S2'
+          1: '2027-01-01'
+          2: '2026-11-20'
+          3: 600
+      actual:
+        0:
+          0: 'S1'
+          1: '2027-01-01'
+          2: ''
+          3: 600
+        1:
+          0: 'S2'
+          1: '2027-01-01'
+          2: ''
+          3: 600
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/eski/test/birlesik-d-ktb-supheli-252.test.mjs:93:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 1 - KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır: devirli Alacak Yaşlandırma = devirsiz (faturasız + faturalı şüpheli)
+  ---
+  duration_ms: 8537.527619
+  type: 'suite'
+  location: '/root/destek-ortam/birlesik-d/eski/test/birlesik-d-ktb-supheli-252.test.mjs:76:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:29507) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-KTB-IKI devirsiz {"tz":"Europe/Istanbul","esi":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli İki Kalem":["Şüpheli İki Kalem","138","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","1.000,00 TL","2.000,00 TL","1.500,00 TL","2.000,00 TL","2.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.000,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","1.000,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","2.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.500,00 TL"]],"kart":{"S3":[200000,50000]}}}
+# Subtest: KTB (a) — şüpheli pay iki kalemde: şüpheli satırı en eski kalemin günüyle (BİLİNEN SINIR: dilimler arasında 500 kayar; toplamlar devirli = devirsiz)
+    # Subtest: devirsiz eş: Şüpheli İki Kalem 90+ 1.000, 31–60 1.000; şüpheli 1.500; kart 2.000 / gecikmiş 500
+    ok 1 - devirsiz eş: Şüpheli İki Kalem 90+ 1.000, 31–60 1.000; şüpheli 1.500; kart 2.000 / gecikmiş 500
+      ---
+      duration_ms: 1435.551898
+      type: 'test'
+      ...
+# (node:29507) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29507) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-KTB-IKI devirli {"tz":"Europe/Istanbul","option":"borc-alacak","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli İki Kalem":["Şüpheli İki Kalem","46","0,00 TL","1.500,00 TL","500,00 TL","0,00 TL","0,00 TL","2.000,00 TL","1.500,00 TL","2.000,00 TL","2.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","1.500,00 TL"],["31–60 gün","500,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","2.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.500,00 TL"]],"kart":{"S3":[200000,50000]},"supheli":[["S3","2027-01-01","",1500]]}}
+    # Subtest: borc-alacak: şüpheli satırının vadesi 20.08 (en eski kalem); 90+ 1.500, 31–60 500; Toplam / Toplam Gecikmiş / Şüpheli / kart devirli = devirsiz
+    not ok 2 - borc-alacak: şüpheli satırının vadesi 20.08 (en eski kalem); 90+ 1.500, 31–60 500; Toplam / Toplam Gecikmiş / Şüpheli / kart devirli = devirsiz
+      ---
+      duration_ms: 2899.952159
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/eski/test/birlesik-d-ktb-supheli-252.test.mjs:120:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+              'S3',
+              '2027-01-01',
+        +     '',
+        -     '2026-08-20',
+              1500
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'S3'
+          1: '2027-01-01'
+          2: '2026-08-20'
+          3: 1500
+      actual:
+        0:
+          0: 'S3'
+          1: '2027-01-01'
+          2: ''
+          3: 1500
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/eski/test/birlesik-d-ktb-supheli-252.test.mjs:124:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:29507) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-KTB-IKI devirli {"tz":"Europe/Istanbul","option":"sadece-bakiye","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli İki Kalem":["Şüpheli İki Kalem","46","0,00 TL","1.500,00 TL","500,00 TL","0,00 TL","0,00 TL","2.000,00 TL","1.500,00 TL","2.000,00 TL","2.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","1.500,00 TL"],["31–60 gün","500,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","2.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.500,00 TL"]],"kart":{"S3":[200000,50000]},"supheli":[["S3","2027-01-01","",1500]]}}
+    # Subtest: sadece-bakiye: şüpheli satırının vadesi 20.08 (en eski kalem); 90+ 1.500, 31–60 500; Toplam / Toplam Gecikmiş / Şüpheli / kart devirli = devirsiz
+    not ok 3 - sadece-bakiye: şüpheli satırının vadesi 20.08 (en eski kalem); 90+ 1.500, 31–60 500; Toplam / Toplam Gecikmiş / Şüpheli / kart devirli = devirsiz
+      ---
+      duration_ms: 2883.7097
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/eski/test/birlesik-d-ktb-supheli-252.test.mjs:120:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+              'S3',
+              '2027-01-01',
+        +     '',
+        -     '2026-08-20',
+              1500
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'S3'
+          1: '2027-01-01'
+          2: '2026-08-20'
+          3: 1500
+      actual:
+        0:
+          0: 'S3'
+          1: '2027-01-01'
+          2: ''
+          3: 1500
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/eski/test/birlesik-d-ktb-supheli-252.test.mjs:124:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 2 - KTB (a) — şüpheli pay iki kalemde: şüpheli satırı en eski kalemin günüyle (BİLİNEN SINIR: dilimler arasında 500 kayar; toplamlar devirli = devirsiz)
+  ---
+  duration_ms: 7219.746589
+  type: 'suite'
+  location: '/root/destek-ortam/birlesik-d/eski/test/birlesik-d-ktb-supheli-252.test.mjs:109:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 6
+# suites 2
+# pass 2
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17192.923817
+
+[kanit] başarısız testler (4):
+  ✖ KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır: devirli Alacak Yaşlandırma = devirsiz (faturasız + faturalı şüpheli) › borc-alacak: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz [test/birlesik-d-ktb-supheli-252.test.mjs:89:5] — Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )
+  ✖ KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır: devirli Alacak Yaşlandırma = devirsiz (faturasız + faturalı şüpheli) › sadece-bakiye: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz [test/birlesik-d-ktb-supheli-252.test.mjs:89:5] — Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )
+  ✖ KTB (a) — şüpheli pay iki kalemde: şüpheli satırı en eski kalemin günüyle (BİLİNEN SINIR: dilimler arasında 500 kayar; toplamlar devirli = devirsiz) › borc-alacak: şüpheli satırının vadesi 20.08 (en eski kalem); 90+ 1.500, 31–60 500; Toplam / Toplam Gecikmiş / Şüpheli / kart devirli = devirsiz [test/birlesik-d-ktb-supheli-252.test.mjs:120:5] — Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )
+  ✖ KTB (a) — şüpheli pay iki kalemde: şüpheli satırı en eski kalemin günüyle (BİLİNEN SINIR: dilimler arasında 500 kayar; toplamlar devirli = devirsiz) › sadece-bakiye: şüpheli satırının vadesi 20.08 (en eski kalem); 90+ 1.500, 31–60 500; Toplam / Toplam Gecikmiş / Şüpheli / kart devirli = devirsiz [test/birlesik-d-ktb-supheli-252.test.mjs:120:5] — Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )
+
+[kanit] birlesik-d-ktb2-eski-Europe_Istanbul: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 2/6 geçti, 4 başarısız, 0 iptal, 0 atlanan · commit c319431 +6 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5

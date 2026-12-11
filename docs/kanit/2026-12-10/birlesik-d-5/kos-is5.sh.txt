@@ -1,0 +1,19 @@
+#!/bin/bash
+# Birleşik D İş 5 (KTA-POS2 §19 (a) iptal DENE kalıcı testi): yeni ağaçta ve tabanda (eski kopya) iki TZ. Kod değişmedi → iki tarafta da yeşil beklenir.
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec
+E=/root/destek-ortam/birlesik-d/eski
+KD=/root/destek-ortam/birlesik-d/kanit-5
+mkdir -p "$KD" /root/destek-ortam/birlesik-d/tmp
+cp "$W/test/birlesik-d-pos-iptal-252.test.mjs" "$E/test/" || exit 1
+kos() { # <ad> <kök> <komut...>
+  local ad=$1 r=$2; shift 2
+  for tz in UTC Europe/Istanbul; do
+    local s=$(echo $tz | tr / _)
+    ( cd "$r" && TZ=$tz TMPDIR=/root/destek-ortam/birlesik-d/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$KD timeout -k 5 1200 bash /root/destek-ortam/yuk-kilit.sh node "$W/tools/kanit.mjs" kos "$ad-$s" -- "$@" > /dev/null 2>&1 )
+    echo "$ad-$s rc=$?"
+  done
+}
+kos birlesik-d-posiptal-yeni "$W" node --test test/birlesik-d-pos-iptal-252.test.mjs
+kos birlesik-d-posiptal-eski "$E" node --test test/birlesik-d-pos-iptal-252.test.mjs
+for f in $(find "$KD" -mindepth 2 -type f); do mv "$f" "$KD/"; done
+for f in "$KD"/*.log; do echo "$(basename $f): $(grep -hE '^# (tests|pass|fail|cancelled)' $f | tr '\n' ' ')"; done

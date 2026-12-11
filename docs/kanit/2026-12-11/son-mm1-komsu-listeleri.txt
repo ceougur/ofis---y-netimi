@@ -1,0 +1,9 @@
+# son-mm1 İŞ 5 — etkilenen mevcut testlerin listeleri (git grep, commit e14d0e4dc)
+## Yenile: git grep -l -E 'devir/yenile|yenileBaslat|Devri Yenile' test (yalnız *.test.mjs, e2e ve son-mm1 hariç) — iki parça
+parça 1: birlesik-d-eiv-pos-bag-252 defter-kaynak-iz-250 devir-d3-damga-kaynak devir-d3-ikinci devir-d4a7-evrak-kunye devir-d4a7-yenile-okuyucu devir-d4b1-sinif devir-d4c2-yenile-kesinti devir-d4c2-yenile devir-d4c3-001-yenile-kesinti devir-d4c3-001-yenile devir-d4c3-g devir-d4c3-v251 
+parça 2: devir-d4c3-yaris devir-d4c4-cakisma devir-d4c4-kdv devir-d4c4-neden devir-d4on-yol-251 devir-d5t2-saf devir-d5t3-saf devir-kta-yenile-geri-al devir-ktaiade-b-iade devir-ktaiade-b-yenile devir-ktapos devir-ktapos2 kta2-yenile-denetim-252 
+## İleti: git grep -l -E 'iletiDenetimi|devirYenileIletisi|devirUygulamaIletisi' test (yalnız *.test.mjs; Yenile listesinde olanlar ve son-mm1 hariç)
+devir-d3-ileti-tum devir-d3-ileti devir-d3-kural devir-d3-stok devir-d3-uzman devir-d3-wa devir-d4a1-taban devir-d4a1-uzman devir-d4a10-kdv-kapsam devir-d4a2-eksik-yol devir-d4a6-iletiler devir-d4a7-on-izleme-nedenleri devir-d4a8-kdv-mahsup devir-d4a9-kdv-ileti devir-d4b1-durma devir-d4b2-ileti devir-d4c1-ileti devir-d5-saf devir-ktb-o2-iki-sirket devir-ktb-sirayla-mahsup kilit-bm-t5-3-251 kilit-s-kd2-3-251 kilit4a-s-kldk-1-252 kilit4b1-tablo-252 kta2-devir-denetimi-ileti-252 kta2-devirli-cari-silme-252 kta2-kdv-mahsup-sonrasi-252 
+## e2e: git grep -l -E 'Devri Yenile|Devri Yenileme Durdu|Devri Durduran Nedenler|Düzeltme Oturumu' test/e2e
+test/e2e/senaryo-d5t2-devirsiz.mjs test/e2e/senaryo-d5t2-v251.mjs test/e2e/senaryo-d5t2-yenile.mjs test/e2e/senaryo-d5t3-001.mjs test/e2e/senaryo-d5t3-bekleme.mjs test/e2e/senaryo-d5t3-v251.mjs test/e2e/senaryo-son-mm1.mjs 
+## Değişen dört test: devir-d4c2-yenile devir-d4c4-cakisma devir-d4c4-neden devir-ktapos2 

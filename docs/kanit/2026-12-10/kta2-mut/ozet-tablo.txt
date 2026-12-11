@@ -1,0 +1,17 @@
+KTA-2 MUTANT TABLOSU (görev metni madde 10) — 10.12.2026
+Koşu: mutasyon.sh (her mutant ayrı kopya: git archive HEAD -> /root/destek-ortam/kta2-mut; (c) öneri kopyası /root/destek-ortam/kta2-g1oneri), hedef test iki TZ.
+DİKKAT: arşiv kopyasında git etiketi yok -> kta2-d81-iade-bag-252'nin v2.5.1 describe'ı ATLANDI ('# SKIP v2.5.1 etiketi yok'; '# skipped 0' sayısı describe atlamasını SAYMAZ).
+(a) mutantları bu yüzden ETİKETLİ ağaçta (kendi çalışma ağacım; mut-wt.sh: uygula -> iki TZ -> git checkout -- server) yeniden koşuldu: ozet-wt.txt.
+
+mutant               | ne değişti                                                     | hedef test                         | UTC                    | İstanbul               | sonuç
+a-isaret             | işaret okunmaz (hep kilit geçmişi)                             | kta2-d81-iade-bag-252              | 13/14 (1 kırmızı)      | 13/14                  | ÖLDÜ (birim testi returnBondGate; tabloda AYIRT EDİLEMEYEN — test başlığında yazılı)
+a-guncel-kilit       | yazım anı kapısı hep açık (dal güncel kilide bakar = taban)    | kta2-d81-iade-bag-252 (etiketli)   | 12/14                  | 12/14                  | ÖLDÜ (v2.5.1 describe: 2.5.1'in kilitsiz yazdığı iade). Arşiv kopyasında YAŞADI (describe atlandı)
+a-satis-alis         | girdi SQL'i işareti satış iadesinden okumaz                    | kta2-d81-iade-bag-252              | önce 14/14 YAŞADI      | önce 14/14 YAŞADI      | EKSİK TEST -> yeni describe 'kuyruk girdisi iadenin yazım anı işaretini taşır (lockMark)' eklendi; sonra 14/16 (ÖLDÜ), iki TZ
+b-yalniz-mahsupsuz   | 'Mahsuptan Sonra Değişti' durdurmaz                            | kta2-kdv-mahsup-sonrasi-252        | 3/4                    | 3/4                    | ÖLDÜ
+b-onceki-durdurur    | önceki yıl da durdurur                                         | kta2-kdv-mahsup-sonrasi-252        | 3/4                    | 3/4                    | ÖLDÜ
+c-ikisi-iceride      | öneri yamasında 'ikisi de içeride' dalı kapalı                 | kta2-g1-252 (öneri kopyasında)     | 6/7                    | 6/7                    | ÖLDÜ (kod öneride — BAŞ MİMAR KARARI)
+d-yalniz-toplam      | Yenile yalnız toplam eşitse geçer                              | kta2-yenile-denetim-252            | 1/2                    | 1/2                    | ÖLDÜ
+e-skd3               | S-KD3-1 = a dalı kaldırılır                                    | kta2-kc37-pos-iade-252             | 5/7                    | 5/7                    | ÖLDÜ ((i), (ii))
+f-teknik-ad          | ileti teknik adı gösterir                                      | kta2-devir-denetimi-ileti-252      | 2/5                    | 2/5                    | ÖLDÜ
+g-arsiv-yok          | hareket sayımı arşiv başvurusunu okumaz                        | kta2-devirli-cari-silme-252        | 2/3                    | 2/3                    | ÖLDÜ
+Yaşayan mutant: YOK (a-satis-alis eksik testle kapandı). Yeni describe tabanda kırmızı: 'iade lockMark undefined' (d81-taban-UTC.out; 13 testin 7'si kırmızı, beklenen nedenle).

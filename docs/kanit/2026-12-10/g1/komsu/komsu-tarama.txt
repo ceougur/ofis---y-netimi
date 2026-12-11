@@ -1,0 +1,9 @@
+test/defter-hiz-esdegerlik-250.test.mjs
+test/defter-hiz-esdegerlik-tur1d-250.test.mjs
+test/iade-kesinti-tarama-249.test.mjs
+test/kapali-kart-ekstre-tarihi-250.test.mjs
+test/kta2-g1-252.test.mjs
+test/mi2-kuyruk-girdisi-251.test.mjs
+test/obligation-input-250.test.mjs
+test/supheli-kuyruk-defter-250.test.mjs
+test/tyk-kapanis-250.test.mjs

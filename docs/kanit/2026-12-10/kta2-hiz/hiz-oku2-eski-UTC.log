@@ -1,0 +1,14 @@
+kod /root/destek-ortam/kta2-eski · TZ UTC · yük 1.13 1.14 1.18
+kilitsiz-cariListesi: 200 · ms 1560 / 561 / 533 / 575 / 599 / 537 / 651 / 526 / 502 (medyan 561) · döngü en çok 1552 · özet 426c16298831b6e8 · satır 300
+kilitsiz-cariKarti: 200 · ms 119 / 105 / 103 / 108 / 157 / 163 / 163 / 167 / 161 (medyan 157) · döngü en çok 160 · özet 824dcc8a4e93a23e · satır null
+kilitsiz-acikFaturalar: 200 · ms 882 / 823 / 707 / 799 / 808 / 1042 / 778 / 695 / 790 (medyan 799) · döngü en çok 880 · özet 5674d7eaa0681054 · satır 200
+kilitsiz-alacakYaslandirma: 200 · ms 1900 / 1625 / 1579 / 2011 / 1972 / 1906 / 2294 / 1841 / 2214 (medyan 1906) · döngü en çok 1578 · özet 224930ff15e334b7 · satır 200
+kilitsiz-genelBakis: 200 · ms 2189 / 130 / 134 / 130 / 127 / 127 / 127 / 132 / 130 (medyan 130) · döngü en çok 2189 · özet c47ae3bba3dfabe8 · satır null
+kilitsiz-cariSilmeReddi: 409 account-has-movements · ms 30 · döngü en çok 0
+kilitKoy: 200  · ms 5005 · döngü en çok 15
+kilitli-cariListesi: 200 · ms 11494 / 1323 / 1302 / 1370 / 1209 / 1193 / 1296 / 1466 / 1619 (medyan 1323) · döngü en çok 11492 · özet e478a34a0d3d7765 · satır 300
+kilitli-cariKarti: 200 · ms 117 / 151 / 126 / 122 / 121 / 112 / 116 / 108 / 103 (medyan 117) · döngü en çok 120 · özet 824dcc8a4e93a23e · satır null
+kilitli-acikFaturalar: 200 · ms 1383 / 1380 / 1368 / 1670 / 1280 / 1424 / 1334 / 1407 / 1588 (medyan 1383) · döngü en çok 1660 · özet 5674d7eaa0681054 · satır 200
+kilitli-alacakYaslandirma: 200 · ms 2776 / 2630 / 2694 / 2661 / 2551 / 2749 / 2541 / 2642 / 2478 (medyan 2642) · döngü en çok 2741 · özet 224930ff15e334b7 · satır 200
+kilitli-genelBakis: 200 · ms 2832 / 135 / 118 / 111 / 107 / 128 / 130 / 139 / 129 (medyan 129) · döngü en çok 2829 · özet c47ae3bba3dfabe8 · satır null
+yalnız okuma bitti · yük (sonda) 1.22 1.18 1.19

@@ -1,0 +1,15 @@
+#!/bin/bash
+# Kullanım: kos-ktaiade.sh <ROOT> <çıktı.jsonl> [TZ listesi] — devirsiz / devirli (iki seçenek) × EK (yok / 1).
+R=$1; OUT=$2; TZS=${3:-"UTC Europe/Istanbul"}
+B=/root/destek-ortam/birlesik-d/betik
+: > "$OUT"
+for tz in $TZS; do
+  for ek in "" 1; do
+    for spec in devirsiz:borc-alacak devirli:borc-alacak devirli:sadece-bakiye; do
+      d=${spec%%:*}; o=${spec#*:}
+      EK=$ek TZ=$tz TMPDIR=/root/destek-ortam/birlesik-d/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 ROOT=$R DUZEN=$d OPTION=$o timeout -k 5 300 bash /root/destek-ortam/yuk-kilit.sh node "$B/ktaiade-olc.mjs" 2>/dev/null | tail -1 > "$B/son-ki.json"
+      python3 -I -c "import json,sys; o=json.loads(open(sys.argv[1]).read() or '{}'); o['EK']=sys.argv[2]; print(json.dumps(o,ensure_ascii=False))" "$B/son-ki.json" "$ek" >> "$OUT"
+    done
+  done
+done
+echo bitti

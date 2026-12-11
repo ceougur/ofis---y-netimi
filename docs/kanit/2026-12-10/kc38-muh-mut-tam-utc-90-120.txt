@@ -1,0 +1,38 @@
+yük: 3.00 3.68 4.74 1/172 19206
+temel (bozulmamış model): 359 test, 0 kırmızı
+aralık 90:120: 30 / 453 mutant
+N36 K3: Alacak Yaz şüpheliden düşmez                                           ÖLDÜ       (1/297 test kırmızı: test_s52_k3_supheli_caride_alacak_satirlari)
+N37 silinen kaydedilmiş fatura geri yüklenince etkin döner                     ÖLDÜ       (1/298 test kırmızı: test_s53_kasa_acilis_duzelt_fatura_sil_geri_yukle)
+N38 KG-3 A: carisiz Kasa girişi de 336.90'a (onaylanan metne aykırı)           ÖLDÜ       (1/27 test kırmızı: test_N_kapanis_sirasi_ve_siniflari)
+B01 R1 karar (1): aynı gün borç önce değil, giriş sırası                       ÖLDÜ       (1/12 test kırmızı: test_EK2_4_1_ayni_gun_yazim_sirasi_sonucu_degistirmez)
+B02 R2 karar (2): serbest kalan bağsız ödeme KENDİ tarihinde değil bağ gününde dağılır ÖLDÜ       (1/97 test kırmızı: test_ST21_bakiyesi_sifir_carinin_ayrilmis_kalemleri_devir_satirinda)
+B03 R3 karar (3): kilitli dönemdeki bağsız kapanış kilitten sonraki bağla geri alınır ÖLDÜ       (1/98 test kırmızı: test_ST21_devirsiz_es_mahsubu_K_kilidine_cekerse_m2_yakalar)
+B03b R3 karar (3): kilit notu yazılmaz                                         ÖLDÜ       (1/115 test kırmızı: test_B16_rastgele_tohum_ekleri)
+B03c R3 EK-2B §5.3: devir M2 karşılaştırmasında devirsiz eş kilitsiz           ÖLDÜ       (1/98 test kırmızı: test_ST21_devirsiz_es_mahsubu_K_kilidine_cekerse_m2_yakalar)
+B04 R4 2B-S3: kart küçülmesi son taksitten (B dalı)                            ÖLDÜ       (1/229 test kırmızı: test_s174a_b17_kilitsiz_iade_devirli)
+B05 R4 32 (a): borçtan düşülen iade kartı küçültmez (bağsız alacak gibi)       ÖLDÜ       (1/229 test kırmızı: test_s174a_b17_kilitsiz_iade_devirli)
+B05b R4 32 (a): kart alttaki borçtan büyük kalır (eski kart_fark avansı)       ÖLDÜ       (1/78 test kırmızı: test_S210_silme_karar4_aynen)
+B06 R4: paralı iade de kartı küçültür                                          ÖLDÜ       (1/302 test kırmızı: test_s57_r4_kart_kucultme)
+B07 R5 karar (5): fatura durumu net kuyruktan (karşı yönlü fatura kendiliğinden kapatır) ÖLDÜ       (1/100 test kırmızı: test_KD3_AF_kismi_mahsup_acik_faturalar_susar)
+B08 R5 karar (5) B: alış faturası gecikmişten düşülmez (yalnız Mahsup Et)      ÖLDÜ       (1/93 test kırmızı: test_KD2_rastgele_tohum_ekleri)
+B09 R6 karar (6): önceden kapatılmış kart da borçta kalır (eski 689 kaybolur)  ÖLDÜ       (1/305 test kırmızı: test_s60_r6_kart_kapat_borcta_kalir)
+B09b R6 karar (6) B: Kartı Kapat kalanı 689'la borçtan düşer                   ÖLDÜ       (1/18 test kırmızı: test_H02_H05_H07_taksit_maddesiz_ve_iade)
+B10 R7 karar (7): Devri Yenile eski açılış fişini silmez (iki açılış fişi)     ÖLDÜ       (1/93 test kırmızı: test_KD2_rastgele_tohum_ekleri)
+B11 R8 EK-2B 33: Kasa açılışı ilk hareketten sonraya düzeltilebilir            ÖLDÜ       (1/298 test kırmızı: test_s53_kasa_acilis_duzelt_fatura_sil_geri_yukle)
+B12 R9 EK-2B 35: faturanın kendi kartı fatura iptal / silinince kalmaz değil (kalır) ÖLDÜ       (1/166 test kırmızı: test_s127_kd_kapali_odenmis_kart_devir)
+B13 R9 EK-2B 35: tahsilatlı kartın faturası silinebilir                        ÖLDÜ       (1/303 test kırmızı: test_s58_r9_kartli_fatura_sil_iptal)
+B14 R10 EK-2 25: önceki yıl sonucu kapanış sırasında (N-01'den sonra; G-4 eski) ÖLDÜ       (1/269 test kırmızı: test_s25_devir_onceki_yil_kg12)
+B15 R11 EK-2 26: 570 / 580 yıl alt hesabı yok                                  ÖLDÜ       (1/85 test kırmızı: test_KD2_aktarim_M4_kapanmamis_yildan_once_eskiden_yeniye)
+B15b R11 EK-2 26: eşleştirmede yılsız 570 .0000 almaz                          ÖLDÜ       (1/276 test kırmızı: test_s31_eslestirme_sonra_devir)
+B16 R12 EK-2 27: ekstre toplam satırı vadeli (K)                               ÖLDÜ       (1/199 test kırmızı: test_s149a_kd3_st51_bakiye_sifir_sadece_bakiye)
+B17 R13 S7 B (eski N05'in tersi): şüpheli carisine şüphelisiz gecikmiş otomatik gider ÖLDÜ       (1/44 test kırmızı: test_S72_S73_soz_kapsami)
+B18 R14 EK-2 31: kayıtsız şüpheli işleminde varsayılan kayıt (senaryo hatası değil) ÖLDÜ       (1/28 test kırmızı: test_R14_kayitsiz_supheli_islemi_senaryo_hatasi)
+B19 R15 EK-2 34: Kesin Değil eski ad, ay listesi yok                           ÖLDÜ       (1/114 test kırmızı: test_B16_onceki_yil_mahsupsuz_ay_yeni_yil_bilancosunda_kesin_degil)
+B19b R15 EK-2 34: t'nin yılındaki mahsupsuz ay bilgi uyarısı yok               ÖLDÜ       (1/130 test kırmızı: test_s04_gider_yansitma_stopaj_devir)
+B20 R16 EK-2 36: alacaklı 127 340'a brütleşmez                                 ÖLDÜ       (1/29 test kırmızı: test_R18_R16_hesap_adlari)
+B21 R17 EK-2 38 (eski N26'nın tersi): gider türü boş → 770.90                  ÖLDÜ       (1/15 test kırmızı: test_F06_M14_gider_turu_esleme)
+# tests 30
+# pass 30
+# fail 0
+
+[kanit] kc38-muh-mut-tam-utc-90-120: GEÇTİ · çıkış 0 · 30/30 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit a5bac44 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5

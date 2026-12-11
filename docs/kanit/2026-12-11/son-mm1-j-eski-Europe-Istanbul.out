@@ -1,0 +1,55 @@
+TAP version 13
+# (node:15388) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: son-mm1 (j) — çıktı bırakan durma üst üste; çıktılar silinemezse iş asılı kalmaz
+    # Subtest: 002: çakışma → (silinemez) çakışma, beklenmeyen → (engel kalktı) çakışma, çakışma; canlı / arşiv aynı; Vazgeç
+    not ok 1 - 002: çakışma → (silinemez) çakışma, beklenmeyen → (engel kalktı) çakışma, çakışma; canlı / arşiv aynı; Vazgeç
+      ---
+      duration_ms: 1824.288166
+      type: 'test'
+      location: '/root/destek-ortam/son-mm1/eski-b2/test/son-mm1-yenile-durma.test.mjs:287:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        [{"kod":"yenile:cakisma","seviye":"durdurur","baslik":"Yeni Yıldaki Bağlı Kayıt Çakışıyor","neOldu":"Düzeltme, yeni yılda ona bağlı kayıt bulunan 1 devir kalemini bağlı tutarın altına indiriyor ya da kaldırıyor: Faturalı Cari, FIS2026000000001 numaralı belge — 03.01.2027 tarihli tahsilat 1.000,00 TL, düzeltilen kalem 600,00 TL (önceki 1.200,00 TL).","neden":"Yeni yıldaki tahsilat / ödeme / mahsup 
+        + actual - expected
+        
+        + 'stopped'
+        - 'oturum'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'oturum'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/son-mm1/eski-b2/test/son-mm1-yenile-durma.test.mjs:303:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 1 - son-mm1 (j) — çıktı bırakan durma üst üste; çıktılar silinemezse iş asılı kalmaz
+  ---
+  duration_ms: 1825.282628
+  type: 'suite'
+  location: '/root/destek-ortam/son-mm1/eski-b2/test/son-mm1-yenile-durma.test.mjs:286:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2122.581559
+
+[kanit] başarısız testler (1):
+  ✖ son-mm1 (j) — çıktı bırakan durma üst üste; çıktılar silinemezse iş asılı kalmaz › 002: çakışma → (silinemez) çakışma, beklenmeyen → (engel kalktı) çakışma, çakışma; canlı / arşiv aynı; Vazgeç [test/son-mm1-yenile-durma.test.mjs:287:3] — [{"kod":"yenile:cakisma","seviye":"durdurur","baslik":"Yeni Yıldaki Bağlı Kayıt Çakışıyor","neOldu":"Düzeltme, yeni yılda ona bağlı kayıt bulunan 1 devir kalemini bağlı tutarın altına indiriyor ya da kaldırıyor: Faturalı Cari, FIS2026000000001 numaralı belge — 03.01.2027 tarihli tahsilat 1.000,00 TL, düzeltilen kalem 600,00 TL (önceki 1.200,00 TL).","neden":"Yeni yıldaki tahsilat / ödeme / mahsup · + actual - expected · + 'stopped' (beklenen oturum, gelen stopped)
+
+[kanit] son-mm1-j-eski-Europe-Istanbul: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 0/1 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 04fa11d +4 değişmiş dosya +5 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5

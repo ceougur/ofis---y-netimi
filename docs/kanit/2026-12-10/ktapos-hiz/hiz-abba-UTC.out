@@ -1,0 +1,143 @@
+kilit alındı 07:37:36 · yük 1.27 1.33 1.32 · bellek kullanılabilir 14 GB · OLC_POS 0
+=== eski · 07:37:36 · yük 1.27 1.33 1.32 · GEÇERLİ
+çıkış 0
+kod /root/destek-ortam/ktapos-eski · TZ UTC · yük 1.27 1.33 1.32
+taslak silme: 954 taslak, 0 başarısız (hazırlık)
+devirsiz-cariListesi: 200 · ms 8863 / 465 / 525 (medyan 525) · döngü en çok 8858 · özet 426c16298831b6e8 · satır null
+devirsiz-cariKarti: 200 · ms 112 / 104 / 104 (medyan 104) · döngü en çok 111 · özet 824dcc8a4e93a23e · satır null
+devirsiz-alacakYaslandirma: 200 · ms 1470 / 1554 / 1417 (medyan 1470) · döngü en çok 1412 · özet 224930ff15e334b7 · satır 200
+devirsiz-mutabakat: 200 · ms 5736 / 5193 / 5831 (medyan 5736) · döngü en çok 5738 · özet 11743c492233e611 · satır null
+devirsiz-anaDefter: 200 · ms 2527 / 2293 / 2144 (medyan 2293) · döngü en çok 0 · özet da0f85b5b7b0e056 · satır 33
+devirsiz-altHesapMizani: 200 · ms 308 / 2 / 1 (medyan 2) · döngü en çok 0 · özet 598195e6ed0087d8 · satır 9
+devirsiz-bankaPos: 200 · ms 2 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 6e6126b32a9fa2fa · satır null
+devirsiz-cariTahsilat: 200 · ms 1216 / 1030 / 1137 (medyan 1137) · döngü en çok 1137 · özet 518a0cb8584967cd · satır 200
+devirsiz-kasaHareketleri: 200 · ms 768 / 797 / 731 (medyan 768) · döngü en çok 0 · özet 292395f2de9fa010 · satır 200
+mahsup: 51 ay yazıldı
+onIzleme2 done 14185 ms · DURDURUR []
+kuru koşu done 42916 ms · kırmızı değişmez YOK
+onIzleme3 done 12699 ms · DURDURUR []
+devirRaporuPdf: 200 · ms 1617 · döngü en çok 1576
+devirRaporuXlsx: 200 · ms 330 · döngü en çok 324
+Devir Raporu 'Bekleyen POS' satırı: 0
+takas done 42937 ms · ""
+yeni yıl Mutabakat 2162 ms: 92 / 92
+devirli-cariListesi: 200 · ms 506 / 566 / 451 (medyan 506) · döngü en çok 560 · özet 8b93426e29a85749 · satır null
+devirli-cariKarti: 200 · ms 19 / 15 / 14 (medyan 15) · döngü en çok 18 · özet 26f5fe32eecb041e · satır null
+devirli-alacakYaslandirma: 200 · ms 991 / 981 / 905 (medyan 981) · döngü en çok 0 · özet 7fe74e3deba48915 · satır 200
+devirli-mutabakat: 200 · ms 1628 / 1836 / 1626 (medyan 1628) · döngü en çok 1817 · özet 36b705109d9558d7 · satır null
+devirli-anaDefter: 200 · ms 910 / 858 / 841 (medyan 858) · döngü en çok 907 · özet c5ca73113f2d1f10 · satır 20
+devirli-altHesapMizani: 200 · ms 43 / 1 / 1 (medyan 1) · döngü en çok 0 · özet e3a36d4f6b5db28b · satır 6
+devirli-bankaPos: 200 · ms 1 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 6e6126b32a9fa2fa · satır null
+devirli-cariTahsilat: 200 · ms 353 / 436 / 388 (medyan 388) · döngü en çok 0 · özet aab6a83ca4ae480b · satır 0
+devirli-kasaHareketleri: 200 · ms 11 / 8 / 8 (medyan 8) · döngü en çok 0 · özet b16f033fb9e7f34a · satır 2
+devirli-kaliciDevirRaporu: 200 · ms 42 / 52 / 53 (medyan 52) · döngü en çok 33 · özet 4c738a8e8b29272d · satır null
+yeni yılda POS izi satırı: 0
+yük (sonda) 1.45 1.36 1.32
+--- sonda yük 1.45 1.36 1.32
+=== yeni · 07:44:37 · yük 1.45 1.36 1.32 · GEÇERLİ
+çıkış 0
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a382ea635e0d78d34 · TZ UTC · yük 1.45 1.36 1.32
+taslak silme: 954 taslak, 0 başarısız (hazırlık)
+devirsiz-cariListesi: 200 · ms 8117 / 516 / 491 (medyan 516) · döngü en çok 8116 · özet 426c16298831b6e8 · satır null
+devirsiz-cariKarti: 200 · ms 116 / 125 / 105 (medyan 116) · döngü en çok 124 · özet 824dcc8a4e93a23e · satır null
+devirsiz-alacakYaslandirma: 200 · ms 1362 / 1391 / 1412 (medyan 1391) · döngü en çok 0 · özet 224930ff15e334b7 · satır 200
+devirsiz-mutabakat: 200 · ms 5799 / 5589 / 5918 (medyan 5799) · döngü en çok 0 · özet 11743c492233e611 · satır null
+devirsiz-anaDefter: 200 · ms 2488 / 2456 / 2216 (medyan 2456) · döngü en çok 0 · özet da0f85b5b7b0e056 · satır 33
+devirsiz-altHesapMizani: 200 · ms 313 / 2 / 1 (medyan 2) · döngü en çok 0 · özet 598195e6ed0087d8 · satır 9
+devirsiz-bankaPos: 200 · ms 2 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 6e6126b32a9fa2fa · satır null
+devirsiz-cariTahsilat: 200 · ms 1226 / 1051 / 1157 (medyan 1157) · döngü en çok 0 · özet 518a0cb8584967cd · satır 200
+devirsiz-kasaHareketleri: 200 · ms 674 / 783 / 743 (medyan 743) · döngü en çok 0 · özet 292395f2de9fa010 · satır 200
+mahsup: 51 ay yazıldı
+onIzleme2 done 14507 ms · DURDURUR []
+kuru koşu done 44930 ms · kırmızı değişmez YOK
+onIzleme3 done 14945 ms · DURDURUR []
+devirRaporuPdf: 200 · ms 1456 · döngü en çok 1413
+devirRaporuXlsx: 200 · ms 293 · döngü en çok 288
+Devir Raporu 'Bekleyen POS' satırı: 0
+takas done 44524 ms · ""
+yeni yıl Mutabakat 2134 ms: 92 / 92
+devirli-cariListesi: 200 · ms 516 / 619 / 595 (medyan 595) · döngü en çok 614 · özet 8b93426e29a85749 · satır null
+devirli-cariKarti: 200 · ms 21 / 15 / 14 (medyan 15) · döngü en çok 20 · özet 26f5fe32eecb041e · satır null
+devirli-alacakYaslandirma: 200 · ms 1218 / 1264 / 1026 (medyan 1218) · döngü en çok 1024 · özet 7fe74e3deba48915 · satır 200
+devirli-mutabakat: 200 · ms 1886 / 1842 / 1824 (medyan 1842) · döngü en çok 1822 · özet 36b705109d9558d7 · satır null
+devirli-anaDefter: 200 · ms 1047 / 923 / 930 (medyan 930) · döngü en çok 1045 · özet c5ca73113f2d1f10 · satır 20
+devirli-altHesapMizani: 200 · ms 54 / 2 / 2 (medyan 2) · döngü en çok 0 · özet e3a36d4f6b5db28b · satır 6
+devirli-bankaPos: 200 · ms 2 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 6e6126b32a9fa2fa · satır null
+devirli-cariTahsilat: 200 · ms 560 / 540 / 694 (medyan 560) · döngü en çok 539 · özet aab6a83ca4ae480b · satır 0
+devirli-kasaHareketleri: 200 · ms 17 / 12 / 12 (medyan 12) · döngü en çok 0 · özet b16f033fb9e7f34a · satır 2
+devirli-kaliciDevirRaporu: 200 · ms 54 / 53 / 49 (medyan 53) · döngü en çok 34 · özet 41c8843ec3fb4f90 · satır null
+yeni yılda POS izi satırı: 0
+yük (sonda) 1.40 1.44 1.36
+--- sonda yük 1.40 1.44 1.36
+=== yeni · 07:51:46 · yük 1.40 1.44 1.36 · GEÇERLİ
+çıkış 0
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a382ea635e0d78d34 · TZ UTC · yük 1.40 1.44 1.36
+taslak silme: 954 taslak, 0 başarısız (hazırlık)
+devirsiz-cariListesi: 200 · ms 9966 / 597 / 562 (medyan 597) · döngü en çok 9966 · özet 426c16298831b6e8 · satır null
+devirsiz-cariKarti: 200 · ms 128 / 120 / 125 (medyan 125) · döngü en çok 126 · özet 824dcc8a4e93a23e · satır null
+devirsiz-alacakYaslandirma: 200 · ms 1701 / 1338 / 1309 (medyan 1338) · döngü en çok 0 · özet 224930ff15e334b7 · satır 200
+devirsiz-mutabakat: 200 · ms 6410 / 6048 / 6837 (medyan 6410) · döngü en çok 0 · özet 11743c492233e611 · satır null
+devirsiz-anaDefter: 200 · ms 2541 / 2413 / 2165 (medyan 2413) · döngü en çok 0 · özet da0f85b5b7b0e056 · satır 33
+devirsiz-altHesapMizani: 200 · ms 324 / 2 / 5 (medyan 5) · döngü en çok 0 · özet 598195e6ed0087d8 · satır 9
+devirsiz-bankaPos: 200 · ms 2 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 6e6126b32a9fa2fa · satır null
+devirsiz-cariTahsilat: 200 · ms 1112 / 1336 / 1018 (medyan 1112) · döngü en çok 1017 · özet 518a0cb8584967cd · satır 200
+devirsiz-kasaHareketleri: 200 · ms 661 / 683 / 778 (medyan 683) · döngü en çok 0 · özet 292395f2de9fa010 · satır 200
+mahsup: 51 ay yazıldı
+onIzleme2 done 12805 ms · DURDURUR []
+kuru koşu done 42441 ms · kırmızı değişmez YOK
+onIzleme3 done 12413 ms · DURDURUR []
+devirRaporuPdf: 200 · ms 1537 · döngü en çok 1494
+devirRaporuXlsx: 200 · ms 353 · döngü en çok 332
+Devir Raporu 'Bekleyen POS' satırı: 0
+takas done 43453 ms · ""
+yeni yıl Mutabakat 2264 ms: 92 / 92
+devirli-cariListesi: 200 · ms 478 / 471 / 497 (medyan 478) · döngü en çok 494 · özet 8b93426e29a85749 · satır null
+devirli-cariKarti: 200 · ms 19 / 15 / 18 (medyan 18) · döngü en çok 18 · özet 26f5fe32eecb041e · satır null
+devirli-alacakYaslandirma: 200 · ms 946 / 860 / 769 (medyan 860) · döngü en çok 0 · özet 7fe74e3deba48915 · satır 200
+devirli-mutabakat: 200 · ms 1712 / 1718 / 1608 (medyan 1712) · döngü en çok 1700 · özet 36b705109d9558d7 · satır null
+devirli-anaDefter: 200 · ms 972 / 877 / 763 (medyan 877) · döngü en çok 968 · özet c5ca73113f2d1f10 · satır 20
+devirli-altHesapMizani: 200 · ms 44 / 2 / 1 (medyan 2) · döngü en çok 0 · özet e3a36d4f6b5db28b · satır 6
+devirli-bankaPos: 200 · ms 1 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 6e6126b32a9fa2fa · satır null
+devirli-cariTahsilat: 200 · ms 439 / 527 / 437 (medyan 439) · döngü en çok 0 · özet aab6a83ca4ae480b · satır 0
+devirli-kasaHareketleri: 200 · ms 15 / 11 / 11 (medyan 11) · döngü en çok 0 · özet b16f033fb9e7f34a · satır 2
+devirli-kaliciDevirRaporu: 200 · ms 57 / 54 / 54 (medyan 54) · döngü en çok 34 · özet a03b8c8a4a69fbc9 · satır null
+yeni yılda POS izi satırı: 0
+yük (sonda) 1.38 1.28 1.30
+--- sonda yük 1.38 1.28 1.30
+=== eski · 07:58:58 · yük 1.38 1.28 1.30 · GEÇERLİ
+çıkış 0
+kod /root/destek-ortam/ktapos-eski · TZ UTC · yük 1.38 1.28 1.30
+taslak silme: 954 taslak, 0 başarısız (hazırlık)
+devirsiz-cariListesi: 200 · ms 9269 / 517 / 500 (medyan 517) · döngü en çok 9269 · özet 426c16298831b6e8 · satır null
+devirsiz-cariKarti: 200 · ms 125 / 116 / 113 (medyan 116) · döngü en çok 123 · özet 824dcc8a4e93a23e · satır null
+devirsiz-alacakYaslandirma: 200 · ms 1427 / 1315 / 1261 (medyan 1315) · döngü en çok 0 · özet 224930ff15e334b7 · satır 200
+devirsiz-mutabakat: 200 · ms 5214 / 4841 / 5478 (medyan 5214) · döngü en çok 4840 · özet 11743c492233e611 · satır null
+devirsiz-anaDefter: 200 · ms 2203 / 2372 / 2343 (medyan 2343) · döngü en çok 0 · özet da0f85b5b7b0e056 · satır 33
+devirsiz-altHesapMizani: 200 · ms 368 / 2 / 2 (medyan 2) · döngü en çok 367 · özet 598195e6ed0087d8 · satır 9
+devirsiz-bankaPos: 200 · ms 2 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 6e6126b32a9fa2fa · satır null
+devirsiz-cariTahsilat: 200 · ms 1134 / 1239 / 1017 (medyan 1134) · döngü en çok 1017 · özet 518a0cb8584967cd · satır 200
+devirsiz-kasaHareketleri: 200 · ms 631 / 647 / 673 (medyan 647) · döngü en çok 0 · özet 292395f2de9fa010 · satır 200
+mahsup: 51 ay yazıldı
+onIzleme2 done 13826 ms · DURDURUR []
+kuru koşu done 44126 ms · kırmızı değişmez YOK
+onIzleme3 done 14530 ms · DURDURUR []
+devirRaporuPdf: 200 · ms 1867 · döngü en çok 1832
+devirRaporuXlsx: 200 · ms 623 · döngü en çok 613
+Devir Raporu 'Bekleyen POS' satırı: 0
+takas done 56292 ms · ""
+yeni yıl Mutabakat 2445 ms: 92 / 92
+devirli-cariListesi: 200 · ms 769 / 523 / 497 (medyan 523) · döngü en çok 767 · özet 8b93426e29a85749 · satır null
+devirli-cariKarti: 200 · ms 19 / 16 / 15 (medyan 16) · döngü en çok 18 · özet 26f5fe32eecb041e · satır null
+devirli-alacakYaslandirma: 200 · ms 1054 / 1073 / 1185 (medyan 1073) · döngü en çok 0 · özet 7fe74e3deba48915 · satır 200
+devirli-mutabakat: 200 · ms 2259 / 1762 / 1819 (medyan 1819) · döngü en çok 1809 · özet 36b705109d9558d7 · satır null
+devirli-anaDefter: 200 · ms 981 / 935 / 980 (medyan 980) · döngü en çok 979 · özet c5ca73113f2d1f10 · satır 20
+devirli-altHesapMizani: 200 · ms 54 / 3 / 2 (medyan 3) · döngü en çok 0 · özet e3a36d4f6b5db28b · satır 6
+devirli-bankaPos: 200 · ms 2 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 6e6126b32a9fa2fa · satır null
+devirli-cariTahsilat: 200 · ms 473 / 434 / 520 (medyan 473) · döngü en çok 433 · özet aab6a83ca4ae480b · satır 0
+devirli-kasaHareketleri: 200 · ms 14 / 9 / 10 (medyan 10) · döngü en çok 0 · özet b16f033fb9e7f34a · satır 2
+devirli-kaliciDevirRaporu: 200 · ms 50 / 66 / 75 (medyan 66) · döngü en çok 47 · özet c1fa004cf56638dc · satır null
+yeni yılda POS izi satırı: 0
+yük (sonda) 1.15 1.36 1.35
+--- sonda yük 1.15 1.36 1.35
+=== bitti 08:06:24 · 1.15 1.36 1.35 1/204 31006
+flock çıkış 0

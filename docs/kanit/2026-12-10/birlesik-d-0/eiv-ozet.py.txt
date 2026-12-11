@@ -1,0 +1,5 @@
+import json, sys
+for l in open(sys.argv[1], encoding="utf-8"):
+    o = json.loads(l)
+    print(o.get("tz"), o.get("spec"), "devir=", o.get("devir"), "| hata:", (o.get("hata") or "")[:400].replace("\n", " "))
+    print("   acik:", o.get("acikFaturalar"), "sira20:", o.get("sira-2027-01-20"), "sira08:", o.get("sira-2027-01-08"), "bakiye:", o.get("bakiye"), "gecikmisKart:", o.get("gecikmisKart"), "f1:", o.get("f1"), "posK:", o.get("posK"), "iade:", o.get("iade"))

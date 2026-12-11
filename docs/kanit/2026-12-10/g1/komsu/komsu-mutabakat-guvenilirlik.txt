@@ -1,0 +1,10 @@
+test/banka-210-mutabakat-araci.test.mjs
+test/guvenilirlik-221-ariza.test.mjs
+test/guvenilirlik-221-bulgular.test.mjs
+test/guvenilirlik-221-goc.test.mjs
+test/guvenilirlik-221-rastgele.test.mjs
+test/guvenilirlik-221-tatbikat.test.mjs
+test/mutabakat-213.test.mjs
+test/mutabakat-araci-uyari-250.test.mjs
+test/mutabakat-cekirdek.test.mjs
+test/mutabakat-yil-donumu.test.mjs

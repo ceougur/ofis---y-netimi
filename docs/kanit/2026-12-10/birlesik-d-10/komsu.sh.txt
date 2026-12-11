@@ -1,0 +1,28 @@
+#!/bin/bash
+# Birleşik D (10) komşular — parçalı (her parça ≤ ~30 dk; kanıt KANIT_DIR'a). Çağrı: bash komsu.sh "<parça adları>" "<TZ listesi>"
+# Parçalar: ders60 (ZORUNLU on dosya), tarayici (beş kaynak tarayıcı + şema kapısı + geri yükleme / yedek), p00..p09 (git grep komşu listesi — komsu-liste.txt),
+# duman-mutabakat / duman-guvenilirlik (KISA DUMAN 500 × 2 tohum).
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec
+B=/root/destek-ortam/birlesik-d
+KD=$B/kanit-10
+mkdir -p "$KD" $B/tmp
+D60="test/banka-210-mutabakat-araci.test.mjs test/guvenilirlik-221-ariza.test.mjs test/guvenilirlik-221-bulgular.test.mjs test/guvenilirlik-221-goc.test.mjs test/guvenilirlik-221-rastgele.test.mjs test/guvenilirlik-221-tatbikat.test.mjs test/mutabakat-213.test.mjs test/mutabakat-araci-uyari-250.test.mjs test/mutabakat-cekirdek.test.mjs test/mutabakat-yil-donumu.test.mjs"
+TAR="test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs test/sema-kapisi-bs7.test.mjs test/banka-210-gg-geri-yukle.test.mjs test/geri-yukleme-uyari-244.test.mjs test/devir-d2-yedek-250.test.mjs test/devir-d4on-yedek-tasima-251.test.mjs"
+for p in $1; do
+  case $p in
+    ders60) CMD="node --test --test-concurrency=3 $D60" ;;
+    tarayici) CMD="node --test --test-concurrency=3 $TAR" ;;
+    p0[0-9]) CMD="node --test --test-concurrency=3 $(tr '\n' ' ' < $B/komsu-parca-${p#p})" ;;
+    duman-mutabakat) CMD="node test/mutabakat/kos.mjs --islem 500 --tohumlar 2" ;;
+    duman-guvenilirlik) CMD="node test/guvenilirlik/kos.mjs --islem 500 --tohumlar 2" ;;
+    *) echo "bilinmeyen parça $p"; continue ;;
+  esac
+  for tz in $2; do
+    s=$(echo $tz | tr / _)
+    t0=$(date +%s)
+    ( cd "$W" && TZ=$tz TMPDIR=$B/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$KD YUK_KILIT_BEKLE=7000 bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 1790 node "$W/tools/kanit.mjs" kos "birlesik-d-komsu-$p-$s" -- $CMD > /dev/null 2>&1 )
+    rc=$?
+    for f in $(find "$KD" -mindepth 2 -type f); do mv "$f" "$KD/"; done
+    echo "$p $tz rc=$rc sn=$(( $(date +%s) - t0 )) · $(grep -hE '^# (tests|pass|fail|cancelled|skipped)' $KD/birlesik-d-komsu-$p-$s.log 2>/dev/null | tr '\n' ' ') · yük $(cut -d' ' -f1 /proc/loadavg)"
+  done
+done

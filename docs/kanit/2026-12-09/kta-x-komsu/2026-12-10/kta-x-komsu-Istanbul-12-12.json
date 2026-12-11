@@ -1,0 +1,32 @@
+{
+  "ad": "kta-x-komsu-Istanbul-12-12",
+  "komut": "node --test --test-concurrency=1 test/supheli-degersiz-iptal-iade-m2t2-251.test.mjs test/supheli-degersiz-m2t3-251.test.mjs test/supheli-degersiz-m2t4-251.test.mjs test/supheli-degersiz-m2t5-251.test.mjs test/supheli-degersiz-m2t6-251.test.mjs test/supheli-degersiz-siniri-m2-251.test.mjs test/supheli-degersiz-siniri-m2-v249-251.test.mjs test/supheli-ileti-b8-250.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/t3hiz-esdegerlik-250.test.mjs test/tabela-adi-245.test.mjs test/tablo-borc-dosya-u2.test.mjs test/tablo-borc-e1-e2.test.mjs test/tablo-borc-r31e.test.mjs test/tablo-raporlari-u3-244.test.mjs test/tablodan-aktar-244.test.mjs test/takvim-pil-kaynak.test.mjs test/test-temizlik-243.test.mjs test/tunel-yonetici-247.test.mjs test/tyk-250.test.mjs test/tyk-api-250.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs test/tyk-goc-249-250.test.mjs test/tyk-kapanis-250.test.mjs test/tyk-kapanis-dis-250.test.mjs test/tyk-kilit-olcum-250.test.mjs test/tyk-kilit-taksitli-250.test.mjs test/ui-tur-a-249.test.mjs test/ux18-cek-fatura-244.test.mjs test/vade-takip-kaynak-yetki-210.test.mjs test/whatsapp-213.test.mjs test/whatsapp-elle-alici-249.test.mjs test/whatsapp-w1a-belirtec-suresi-250.test.mjs test/whatsapp-w3-ekstre-248.test.mjs test/write-lock-248.test.mjs test/yaslandirma-carisiz-evrak-250.test.mjs test/yazim-duzeni.test.mjs",
+  "commit": "f02ac8da8331597af981d38240f89ce1f135f172",
+  "dal": "worktree-agent-ad3f98b586fc1f8c2",
+  "kirli": 0,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T03:02:25.217Z",
+  "sure_sn": 203.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 479,
+    "gecen": 479,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-09/kta-x-komsu/2026-12-10/kta-x-komsu-Istanbul-12-12.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ad3f98b586fc1f8c2",
+  "ham_cikti_sha256": "bf7b7073ea18c254a545862b2719c9a851daffab25f7ff3caa9686d05159b5f1",
+  "ham_cikti_bayt": 211816
+}

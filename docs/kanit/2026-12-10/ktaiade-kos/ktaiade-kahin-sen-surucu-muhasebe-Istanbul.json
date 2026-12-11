@@ -1,0 +1,32 @@
+{
+  "ad": "ktaiade-kahin-sen-surucu-muhasebe-Istanbul",
+  "komut": "npm run -s test:surucu-muhasebe",
+  "commit": "9a7b2719d8dcff0573feb3be21cc37054e42edd3",
+  "dal": "worktree-agent-aa1d805e344370971",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T06:06:01.055Z",
+  "sure_sn": 1304.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 21484,
+    "gecen": 20898,
+    "basarisiz": 154,
+    "iptal": 0,
+    "atlanan": 432
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 154 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ktaiade/kanit/2026-12-10/ktaiade-kahin-sen-surucu-muhasebe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971",
+  "ham_cikti_sha256": "1c44edecac59a436593853718993599f597346398e13042e10f93a9df3538123",
+  "ham_cikti_bayt": 211128
+}

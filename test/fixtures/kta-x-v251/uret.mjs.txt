@@ -1,0 +1,73 @@
+// 2.5.2 KTA-X — X.4 #7 (BM-K4A-2 — kullanıcı 03.12.2026: "BİZ ŞUAN 2.5.1 SÜRÜMÜNÜ KULLANIYORUZ"; 04.12: "2.5.1 son sürüm"): v2.5.1'in GERÇEK koduyla (git worktree add --detach
+// /dev/shm/kta-x-v251 v2.5.1; ders 17, 23, 54 — GIT_DIR / GIT_WORK_TREE verilmez) K'de (31.12.2026) bankaya geçmemiş POS tahsilatlı dosya üretir — programın KENDİ API'siyle (elle kayıt yok).
+// Dünya test/devir-kta-x-pos.test.mjs kur() ile AYNI: banka POS'u (komisyon satışta, %2,5) + ödeme kuruluşu (KDV hariç, komisyon aktarımda); cari tahsilatı 01.12 (≤K bankaya geçer) ve 30.12
+// (banka 800, kuruluş 400 — valör 04.01), taksit kartı POS tahsilatı 300 (30.12), K günü 100 POS iadesi (30.12'deki 800'lük satıştan), Aralık sonu Şimdi Aktar.
+// Kullanım (bu dosyayı .mjs adıyla kopyalayıp): ROOT=<v2.5.1 kökü> OUT=<boş klasör> HUKUK_LICENSE_URL=http://127.0.0.1:9 node uret.mjs
+// Çıktı: OUT/uretim-data (veri klasörü) + OUT/v251.json (kimlikler, satır sayıları, Mutabakat).
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
+
+const { ROOT, OUT } = process.env;
+const helpers = await import(pathToFileURL(path.join(ROOT, "test/helpers.mjs")).href);
+const dataDir = path.join(OUT, "uretim-data");
+mkdirSync(dataDir, { recursive: true });
+const srv = await helpers.startTestServer({ dataDir, now: { time: "2026-11-01T10:00:00+03:00", fixed: true }, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+const clock = srv.clock;
+const c = await helpers.loginAdmin(srv);
+const must = async (label, p) => {
+  const r = await p;
+  if (r.status !== 200) throw new Error(`${label}: ${r.status} ${JSON.stringify(r.data).slice(0, 400)}`);
+  return r.data.data ?? r.data;
+};
+const BANK = "/api/workspace/bank";
+await c.post(`${BANK}/setup/dismiss`, {});
+const z = (await must("Ziraat", c.post(`${BANK}/accounts`, { bankName: "Ziraat Bankası", name: "Ziraat Vadesiz", kind: "demand", currency: "TRY", usePos: true, opening: { date: "2026-01-01", amount: "0", confirmed: true } }))).id;
+const g = (await must("Garanti", c.post(`${BANK}/accounts`, { bankName: "Garanti BBVA", name: "Garanti Vadesiz", kind: "demand", currency: "TRY", usePos: true, opening: { date: "2026-01-01", amount: "0", confirmed: true } }))).id;
+const provider = (await must("sağlayıcı", c.post("/api/workspace/accounts", { name: "Ödeme Kuruluşu A.Ş.", type: "supplier" }))).id;
+const posBody = (name, bankAccountId, extra = {}) => ({ name, bankAccountId, kind: "physical", providerKind: "bank", tax: "bsmv_incl", valorRule: "business", valorDays: 2, installmentPayout: "monthly", provisionDays: 0, refundCommission: "proportional", validFrom: "2026-01-01", rates: [{ installments: 1, rate: "2,5" }, { installments: 3, rate: "3,5" }], ...extra });
+await must("banka POS", c.post(`${BANK}/pos`, posBody("Ziraat POS", z)));
+await must("ödeme kuruluşu", c.post(`${BANK}/pos`, posBody("Kuruluş POS", g, { providerKind: "payment_institution", tax: "vat_excl", providerAccountId: provider })));
+const db0 = new DatabaseSync(path.join(dataDir, "destekofis.sqlite"), { readOnly: true });
+const posOf = name => db0.prepare("SELECT id, gl_sub AS sub FROM pos_terminals WHERE name = ?").get(name);
+const bank = posOf("Ziraat POS");
+const inst = posOf("Kuruluş POS");
+db0.close();
+const m = (await must("cari M", c.post("/api/workspace/accounts", { name: "POS Müşterisi", type: "customer" }))).id;
+const n = (await must("cari N", c.post("/api/workspace/accounts", { name: "Kart Müşterisi", type: "customer" }))).id;
+await must("borç M", c.post(`/api/workspace/accounts/${m}/entries`, { kind: "debt", amount: "20000", date: "2026-11-01", note: "Hizmet", similarOk: true }));
+const plan = await must("kart N", c.post("/api/workspace/plans", { name: "Kart N", accountId: n, total: "3.000", mode: "auto", count: 3, firstDue: "2026-12-15", registeredOn: "2026-11-01" }));
+const sell = (account, amount, date, pos, extra = {}) => must(`POS ${amount} ${date}`, c.post(`/api/workspace/accounts/${account}/entries`, { kind: "in", amount, date, note: "POS", method: "card", posId: pos.id, posInstallments: 1, similarOk: true, ...extra }));
+clock.set("2026-12-01T10:00:00+03:00");
+await sell(m, "400", "2026-12-01", bank);
+clock.set("2026-12-30T10:00:00+03:00");
+await sell(m, "800", "2026-12-30", bank);
+await sell(m, "400", "2026-12-30", inst);
+await must("kart POS tahsilatı", c.post(`/api/workspace/plans/${plan.id}/entries`, { kind: "in", amount: "300", date: "2026-12-30", method: "card", posId: bank.id, posInstallments: 1, note: "POS" }));
+clock.set("2026-12-31T10:00:00+03:00");
+const db1 = new DatabaseSync(path.join(dataDir, "destekofis.sqlite"), { readOnly: true });
+const sale = db1.prepare("SELECT s.id FROM pos_sales s WHERE s.date = '2026-12-30' AND s.kind = 'sale' AND s.pos_id = ? AND s.gross_minor = 80000").get(bank.id);
+db1.close();
+await must("K günü iadesi", c.post(`/api/workspace/accounts/${m}/entries`, { kind: "out", amount: "100", date: "2026-12-31", note: "POS İade", method: "card", posId: bank.id, posRefundOf: sale.id, similarOk: true }));
+clock.set("2026-12-31T23:00:00+03:00");
+await must("Aralık aktarımı", c.post(`${BANK}/settle`, {}));
+clock.set("2027-01-05T10:00:00+03:00");
+const integrity = await must("Mutabakat", c.get("/api/workspace/ledger/integrity"));
+await srv.close();
+const db = new DatabaseSync(path.join(dataDir, "destekofis.sqlite"));
+db.exec("PRAGMA wal_checkpoint(TRUNCATE)");
+const count = table => db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get().n;
+const facts = {
+  kod: "v2.5.1",
+  now: "2027-01-05T10:00:00+03:00",
+  surum: db.prepare("PRAGMA user_version").get().user_version,
+  kimlikler: { bank, inst, m, n, plan: plan.id, sale: sale.id },
+  sayilar: Object.fromEntries(["accounts", "account_entries", "plans", "plan_entries", "pos_sales", "pos_items", "fin_events"].map(table => [table, count(table)])),
+  bekleyen: db.prepare("SELECT s.kind, s.gross_minor AS gross FROM pos_sales s WHERE s.date <= '2026-12-31' AND EXISTS (SELECT 1 FROM pos_items i WHERE i.sale_id = s.id AND (i.status = 'pending' OR i.settled_on > '2026-12-31')) ORDER BY s.rowid").all(),
+  mutabakat: Boolean(integrity.ok),
+  kirmizi: (integrity.checks || []).filter(check => !check.ok).map(check => check.code),
+};
+db.close();
+writeFileSync(path.join(OUT, "v251.json"), `${JSON.stringify(facts, null, 2)}\n`);
+console.log(JSON.stringify(facts));

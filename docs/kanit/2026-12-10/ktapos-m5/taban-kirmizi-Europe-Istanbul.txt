@@ -1,0 +1,142 @@
+TAP version 13
+# (node:19475) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19475) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-POS — durdurmaya devam eden uç durumlar: ileti DÜRÜST (ne oldu / neden / ne yapmalı / nereye; 'bekletin' yok)
+    # Subtest: kısmi kayda ≤K iade (kismi-iade): durdurur; valör K'den sonra → 'beklemek gidermez' + destek cümlesi
+    not ok 1 - kısmi kayda ≤K iade (kismi-iade): durdurur; valör K'den sonra → 'beklemek gidermez' + destek cümlesi
+      ---
+      duration_ms: 830.687143
+      type: 'test'
+      location: '/dev/shm/ktapos-eski/test/devir-ktapos.test.mjs:250:3'
+      failureType: 'testCodeFailure'
+      error: "'devri bekletin' yazılmaz (beklemek bekleyen kümeyi değiştirmez)"
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: `["Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatlarından biri yeni yıla taşınamıyor — Ziraat POS: 15.10.2026 tarihli 1.200,00 TL tahsilat taksitli ve taksitlerinin bir kısmı son işlem tarihinde ya da öncesinde bankaya geçmiş.","Bankaya geçmemiş POS tahsilatı yeni yıla POS kaydıyla birlikte açılır; bu tahsilatların türü programın bu sürümünde yeni yıla taşınamadığı için devredilirse yeni yıldaki banka aktarımı yanlış bakiye üretir, bu yüzden devir duruyor.",["Taksitlerinin bir kısmı bankaya geçmiş tahsilat için: kalan taksitler bankaya geçene kadar devri bekletin ya da destek ekibine başvurun.","Sonra Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın."]]`
+      operator: 'doesNotMatch'
+      stack: |-
+        honest (file:///dev/shm/ktapos-eski/test/devir-ktapos.test.mjs:237:10)
+        TestContext.<anonymous> (file:///dev/shm/ktapos-eski/test/devir-ktapos.test.mjs:265:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: Onarım Bekliyor kaydı (onarim): durdurur; onarım adımı Banka › POS'ta
+    not ok 2 - Onarım Bekliyor kaydı (onarim): durdurur; onarım adımı Banka › POS'ta
+      ---
+      duration_ms: 558.353029
+      type: 'test'
+      location: '/dev/shm/ktapos-eski/test/devir-ktapos.test.mjs:271:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /30\.12\.2026 tarihli 200,00 TL tahsilat Onarım Bekliyor durumunda \(valör 04\.01\.2027\)/. Input:
+        
+        'Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatlarından biri yeni yıla taşınamıyor — Ziraat POS: 30.12.2026 tarihli 200,00 TL tahsilat Onarım Bekliyor durumunda.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatlarından biri yeni yıla taşınamıyor — Ziraat POS: 30.12.2026 tarihli 200,00 TL tahsilat Onarım Bekliyor durumunda.'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ktapos-eski/test/devir-ktapos.test.mjs:280:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: asıl işlemi bulunamayan kayıt (kaynaksiz): durdurur; destek cümlesi nedenini söyler
+    not ok 3 - asıl işlemi bulunamayan kayıt (kaynaksiz): durdurur; destek cümlesi nedenini söyler
+      ---
+      duration_ms: 680.222997
+      type: 'test'
+      location: '/dev/shm/ktapos-eski/test/devir-ktapos.test.mjs:284:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /30\.12\.2026 tarihli 300,00 TL tahsilat asıl işlemi \(cari tahsilatı, fatura, taksit kartı tahsilatı ya da stok satışı\) bulunamıyor/. Input:
+        
+        'Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatlarından biri yeni yıla taşınamıyor — Ziraat POS: 30.12.2026 tarihli 300,00 TL tahsilat asıl işlemi (cari tahsilatı ya da fatura) bulunamıyor.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatlarından biri yeni yıla taşınamıyor — Ziraat POS: 30.12.2026 tarihli 300,00 TL tahsilat asıl işlemi (cari tahsilatı ya da fatura) bulunamıyor.'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ktapos-eski/test/devir-ktapos.test.mjs:293:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Banka Fişi'nden POS satırı (banka-fisi): durdurur; ters kayıt + yeniden giriş adımı, 'beklemek gidermez'
+    not ok 4 - Banka Fişi'nden POS satırı (banka-fisi): durdurur; ters kayıt + yeniden giriş adımı, 'beklemek gidermez'
+      ---
+      duration_ms: 562.691392
+      type: 'test'
+      location: '/dev/shm/ktapos-eski/test/devir-ktapos.test.mjs:297:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /30\.12\.2026 tarihli 400,00 TL tahsilat Banka Fişi'nden yazılmış; bu tür yeni yıla bu sürümde taşınamıyor \(valör 04\.01\.2027\)/. Input:
+        
+        "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatlarından biri yeni yıla taşınamıyor — Ziraat POS: 30.12.2026 tarihli 400,00 TL tahsilat Banka Fişi'nden yazılmış; bu tür yeni yıla bu sürümde taşınamıyor."
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatlarından biri yeni yıla taşınamıyor — Ziraat POS: 30.12.2026 tarihli 400,00 TL tahsilat Banka Fişi'nden yazılmış; bu tür yeni yıla bu sürümde taşınamıyor."
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ktapos-eski/test/devir-ktapos.test.mjs:307:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: iadesi olan kısmi kayıt, kalan taksitin valörü K'den ÖNCE: 'geçişini işleyin' — işlenince durdurma GERÇEKTEN kalkar (dürüstlük kanıtı)
+    not ok 5 - iadesi olan kısmi kayıt, kalan taksitin valörü K'den ÖNCE: 'geçişini işleyin' — işlenince durdurma GERÇEKTEN kalkar (dürüstlük kanıtı)
+      ---
+      duration_ms: 523.835254
+      type: 'test'
+      location: '/dev/shm/ktapos-eski/test/devir-ktapos.test.mjs:312:3'
+      failureType: 'testCodeFailure'
+      error: "'devri bekletin' yazılmaz (beklemek bekleyen kümeyi değiştirmez)"
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: `["Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatlarından biri yeni yıla taşınamıyor — Ziraat POS: 15.09.2026 tarihli 1.200,00 TL tahsilat taksitli ve taksitlerinin bir kısmı son işlem tarihinde ya da öncesinde bankaya geçmiş.","Bankaya geçmemiş POS tahsilatı yeni yıla POS kaydıyla birlikte açılır; bu tahsilatların türü programın bu sürümünde yeni yıla taşınamadığı için devredilirse yeni yıldaki banka aktarımı yanlış bakiye üretir, bu yüzden devir duruyor.",["Taksitlerinin bir kısmı bankaya geçmiş tahsilat için: kalan taksitler bankaya geçene kadar devri bekletin ya da destek ekibine başvurun.","Sonra Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın."]]`
+      operator: 'doesNotMatch'
+      stack: |-
+        honest (file:///dev/shm/ktapos-eski/test/devir-ktapos.test.mjs:237:10)
+        TestContext.<anonymous> (file:///dev/shm/ktapos-eski/test/devir-ktapos.test.mjs:328:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: POS bakiyesi bekleyen kayıtlarla tutmuyor (nedensiz fark): durdurur; Mutabakat adımı
+    ok 6 - POS bakiyesi bekleyen kayıtlarla tutmuyor (nedensiz fark): durdurur; Mutabakat adımı
+      ---
+      duration_ms: 460.494981
+      type: 'test'
+      ...
+    1..6
+not ok 1 - KTA-POS — durdurmaya devam eden uç durumlar: ileti DÜRÜST (ne oldu / neden / ne yapmalı / nereye; 'bekletin' yok)
+  ---
+  duration_ms: 3646.85371
+  type: 'suite'
+  location: '/dev/shm/ktapos-eski/test/devir-ktapos.test.mjs:244:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 6
+# suites 1
+# pass 1
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3994.819086

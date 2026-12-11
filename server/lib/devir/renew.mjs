@@ -8,7 +8,7 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import { DEVIR_TABLE_CLASSES } from "./plan-reader.mjs";
+import { DEVIR_TABLE_CLASSES, POS_CARRY_SALES_SQL } from "./plan-reader.mjs";
 import { removeDevirVouchers } from "../ledger-vouchers.mjs";
 import { nextDayOf, writeOpenings } from "./apply.mjs";
 import { ARCHIVE_ROOT, archiveDirOf, archiveFileOf, readArchiveFacts, readDevirYears } from "./archives.mjs";
@@ -266,6 +266,34 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
     if (added || updated) out.birlestirilen[table] = { eklenen: added, degisen: updated };
   }
   if (clash.length) throw stop("yenile-iki-yerde", { kayitlar: clash.slice(0, 40), adet: clash.length });
+  // 3b. KTA-2 (d) — KTA-X raporu §5 X.4 #6: K'de bankaya geçmemiş POS kaydının yeni yılda İZ olarak kalan ≤K satırları (apply.mjs keepPosTrace — devrin YAZMADIĞI, kullanıcının kendi satırları;
+  // yalnız devir_run ile işaretli) silinmez, YENİ çalışmaya işaretlenir (devrin budamasıyla aynı sonuç: writeOpenings kartın iz toplamını yeni kimlikle okur; yeni yıldaki banka aktarımı ve
+  // Asıl POS İşlemi onlara bağlı). Önceden 4. adım onları devrin yazdıkları sanıp siliyordu → Yenile POS izli dosyada Mutabakat'a takılıyordu. Küme: devrin KENDİ ölçüsü (plan-reader.mjs
+  // POS_CARRY_SALES_SQL — keepPosTrace'in kümesi; KTA-POS'un yeni taşıdığı türler ek kodsuz) — oturumda değişmez (1. adım). Yalnız önceki devrin işaretli satırları; devrin yazdığı açılışların
+  // işlem bağı bu kümede değildir.
+  out.posIz = {};
+  if (has(store, "pos_sales") && has(store, "pos_items")) {
+    const events = `SELECT c.eventId FROM (${POS_CARRY_SALES_SQL}) c WHERE c.eventId <> ''`;
+    for (const table of ["account_entries", "plan_entries", "payments", "stock_moves"]) {
+      if (!has(store, table) || !columnsOf(store, table).includes("devir_run") || !columnsOf(store, table).includes("event_id")) continue;
+      out.posIz[table] = Number(store.run(`UPDATE main.${table} SET devir_run = ?2 WHERE devir_run = ?3 AND event_id IN (${events})`, K, runId, oldRunId).changes) || 0;
+    }
+    if (has(store, "fin_events") && columnsOf(store, "fin_events").includes("devir_run")) out.posIz.fin_events = Number(store.run(`UPDATE main.fin_events SET devir_run = ?2 WHERE devir_run = ?3 AND id IN (${events})`, K, runId, oldRunId).changes) || 0;
+    // 2.5.2 birleşik tur D (2) — (e)-iv: iz satırının ≤K belge bağının arşiv başvurusu (apply.mjs posTraceBondsCut — budamada yazılır, Yenile budamayı yeniden koşmaz) yeni çalışmaya geçen iz
+    // satırıyla birlikte taşınır; yoksa 4. adım onu önceki devrin satırı diye siler ve bağ başvurusuz kalır (B1: bağ sessizce kopmaz).
+    if (has(store, "archive_refs")) {
+      let moved = 0;
+      for (const table of ["account_entries", "fin_events"]) {
+        if (!has(store, table) || !columnsOf(store, table).includes("devir_run")) continue;
+        moved += Number(store.run(
+          `UPDATE main.archive_refs SET devir_run = ?1, id = ?1 || substr(id, length(?2) + 1)
+            WHERE devir_run = ?2 AND src_table = ?3 AND substr(id, 1, length(?2) + 1) = ?2 || ':' AND src_id IN (SELECT id FROM main.${table} WHERE devir_run = ?1)`,
+          runId, oldRunId, table,
+        ).changes) || 0;
+      }
+      if (moved) out.posIz.archive_refs = moved;
+    }
+  }
   // 4. Önceki devrin yazdıkları kalkar (yalnız devir izli satırlar; kullanıcı satırı devir_run = '').
   const voucher = removeDevirVouchers(store, oldRunId);
   if (voucher.tersKayitli) throw stop("yenile-fis-ters", { adet: voucher.tersKayitli });
@@ -284,6 +312,10 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   }
   del("bank_lines", "DELETE FROM main.bank_lines WHERE event_id IN (SELECT id FROM main.fin_events WHERE devir_run = ?)", oldRunId);
   for (const table of ["cash_entries", "account_entries", "stock_moves", "plan_entries", "cheque_events", "vat_openings", "payment_openings", "vat_invoice_openings", "archive_refs"]) del(table, `DELETE FROM main.${table} WHERE devir_run = ?`, oldRunId);
+  // KTA-POS2 (S-KTAPOS-2 = A; göç 67) — rol bilerek: önceki devrin işaretinde KALAN satırlar 3b'de yeni çalışmaya geçmemiş olanlardır. stock_moves'ta bunlar devrin açılışı (devir_role '')
+  // ve yeni kümede artık bekleyen POS'u olmayan kaydın izi (devir_role 'pos'; devrin budaması da onu silerdi — stok okuyucuları izi zaten saymaz, miktar açılıştan: stok bozulmaz);
+  // payments'ta devir açılış yazmaz — yalnız böyle bir iz kalabilir (taze devirde budanırdı). Yeni kümedeki izler 3b'de yeni kimliğe geçti: bir kez taşınır, silinmez.
+  if (has(store, "payments") && columnsOf(store, "payments").includes("devir_role")) del("payments", "DELETE FROM main.payments WHERE devir_run = ? AND devir_role = 'pos'", oldRunId);
   del("fin_events", "DELETE FROM main.fin_events WHERE devir_run = ?", oldRunId);
   if (has(store, "plans")) out.geriDonen.plans = Number(store.run("UPDATE main.plans SET devir_run = '', devir_open_minor = 0 WHERE devir_run = ?", oldRunId).changes) || 0;
   if (has(store, "doubtful_receivables")) out.geriDonen.doubtful_receivables = Number(store.run("UPDATE main.doubtful_receivables SET devir_run = '', devir_open_minor = 0, devir_provision_minor = 0 WHERE devir_run = ?", oldRunId).changes) || 0;
@@ -320,7 +352,97 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
     const cols = columnsOf(store, "vat_invoice_openings").map(col => `"${col}"`).join(", ");
     out.birlestirilen.vat_invoice_openings = { eklenen: Number(store.run(`INSERT INTO main.vat_invoice_openings (${cols}) SELECT ${cols} FROM n.vat_invoice_openings WHERE devir_run = ?`, runId).changes) || 0 };
   }
+  // 7. KTA-2 (d) — S-DKD2-1 = A (B1): takastan ÖNCE yeni yılın devir satırları devrin DENETLENMİŞ yeni yılıyla (n — runApplyDry'ın değişmezlerden geçmiş çıktısı, aynı çalışma kimliği)
+  // karşılaştırılır; fark varsa Yenile durur (dış işlem geri alınır, takas yok — veri değişmez).
+  const farklar = renewDevirDiff(store, runId);
+  if (farklar.length) throw stop("yenile-denetim", { farklar: farklar.slice(0, 20), adet: farklar.length });
   return { ...out, yazim };
+}
+
+/**
+ * KTA-2 (d) — S-DKD2-1 = A (B1): devrin yazdığı satırların (devir_run = runId) toplamları iki şemada (main: Yenile'nin yeni yılı; n: devrin denetlenmiş yeni yılı) aynı anahtarla:
+ * hesap kodu + alt hesap + cari başına GENEL — cari satırları (cari · tür), kasa (tür · yöntem), stok (ürün: değer ve miktar), taksit kartı (satır ve kartın devirdeki kalanı), şüpheli
+ * alacak, çek / senet olayı, banka / POS (bankaya yazılan defter satırı: hesap · alt hesap · taraf — KTA-POS'un POS satırları da ek kodsuz), KDV ve ödeme açılışları, açılış fişi (hesap ·
+ * alt hesap · cari). Her tablo TEK gruplama sorgusuyla (öğe başına okuma yok — ders 47); iki şemada da bulunmayan tablo atlanır. Dönüş: [{ tur, ad, beklenen, bulunan, miktar? }] —
+ * beklenen n'den, bulunan main'den (kuruş; miktarda adet). Ad, kullanıcının gördüğü ad (cari / ürün / kart adı, hesap kodu).
+ */
+export function renewDevirDiff(store, runId) {
+  const tableIn = (schema, table) => Boolean(store.get(`SELECT 1 AS found FROM ${schema}.sqlite_master WHERE type = 'table' AND name = ?`, table));
+  const colsIn = (schema, table) => store.all(`PRAGMA ${schema}.table_info(${table})`).map(row => row.name);
+  const both = (table, ...need) => ["main", "n"].every(schema => tableIn(schema, table) && need.every(col => colsIn(schema, table).includes(col)));
+  const minor = col => `SUM(CAST(ROUND(${col} * 100) AS INTEGER))`;
+  const groups = [];
+  if (both("account_entries", "devir_run")) groups.push({ tur: "cari", sql: s => `SELECT 'cari|' || account_id || '|' || kind AS k, account_id AS ref, kind AS sub, ${minor("amount")} AS v FROM ${s}.account_entries WHERE devir_run = ?1 GROUP BY account_id, kind` });
+  if (both("cash_entries", "devir_run")) groups.push({ tur: "kasa", sql: s => `SELECT 'kasa|' || kind || '|' || COALESCE(method, '') AS k, '' AS ref, kind AS sub, ${minor("amount")} AS v FROM ${s}.cash_entries WHERE devir_run = ?1 GROUP BY kind, method` });
+  if (both("stock_moves", "devir_run")) {
+    groups.push({ tur: "stok", sql: s => `SELECT 'stok|' || item_id || '|' || kind AS k, item_id AS ref, kind AS sub, ${minor("amount")} AS v FROM ${s}.stock_moves WHERE devir_run = ?1 GROUP BY item_id, kind` });
+    groups.push({ tur: "stok-miktar", miktar: true, sql: s => `SELECT 'stok-miktar|' || item_id || '|' || kind AS k, item_id AS ref, kind AS sub, SUM(CAST(ROUND(qty * 1000) AS INTEGER)) AS v FROM ${s}.stock_moves WHERE devir_run = ?1 GROUP BY item_id, kind` });
+  }
+  if (both("plan_entries", "devir_run")) groups.push({ tur: "taksit", sql: s => `SELECT 'taksit|' || plan_id || '|' || kind AS k, plan_id AS ref, kind AS sub, ${minor("amount")} AS v FROM ${s}.plan_entries WHERE devir_run = ?1 GROUP BY plan_id, kind` });
+  if (both("plans", "devir_run", "devir_open_minor")) groups.push({ tur: "taksit-kalan", sql: s => `SELECT 'taksit-kalan|' || id AS k, id AS ref, '' AS sub, SUM(devir_open_minor) AS v FROM ${s}.plans WHERE devir_run = ?1 GROUP BY id` });
+  if (both("doubtful_receivables", "devir_run", "devir_open_minor", "devir_provision_minor")) {
+    groups.push({ tur: "supheli", sql: s => `SELECT 'supheli|' || id AS k, id AS ref, '' AS sub, SUM(devir_open_minor) AS v FROM ${s}.doubtful_receivables WHERE devir_run = ?1 GROUP BY id` });
+    groups.push({ tur: "supheli-karsilik", sql: s => `SELECT 'supheli-karsilik|' || id AS k, id AS ref, '' AS sub, SUM(devir_provision_minor) AS v FROM ${s}.doubtful_receivables WHERE devir_run = ?1 GROUP BY id` });
+  }
+  if (both("cheque_events", "devir_run")) groups.push({ tur: "evrak", sql: s => `SELECT 'evrak|' || cheque_id AS k, cheque_id AS ref, '' AS sub, ${minor("amount")} AS v FROM ${s}.cheque_events WHERE devir_run = ?1 GROUP BY cheque_id` });
+  if (both("fin_events", "devir_run") && both("bank_lines", "event_id")) {
+    groups.push({ tur: "banka", sql: s => `SELECT 'banka|' || l.gl || '|' || l.sub || '|' || l.side AS k, l.gl AS ref, l.sub AS sub, SUM(l.try_minor) AS v FROM ${s}.bank_lines l JOIN ${s}.fin_events e ON e.id = l.event_id WHERE e.devir_run = ?1 GROUP BY l.gl, l.sub, l.side` });
+    groups.push({ tur: "banka-olay", sql: s => `SELECT 'banka-olay|' || type || '|' || COALESCE(party_id, '') AS k, COALESCE(party_id, '') AS ref, type AS sub, SUM(try_minor) AS v FROM ${s}.fin_events WHERE devir_run = ?1 GROUP BY type, party_id` });
+  }
+  if (both("vat_openings", "devir_run")) groups.push({ tur: "kdv", sql: s => `SELECT 'kdv|' || account || '|' || period AS k, account AS ref, period AS sub, SUM(minor) AS v FROM ${s}.vat_openings WHERE devir_run = ?1 GROUP BY account, period` });
+  if (both("payment_openings", "devir_run")) groups.push({ tur: "odeme", sql: s => `SELECT 'odeme|' || account || '|' || sub AS k, account AS ref, sub AS sub, SUM(minor) AS v FROM ${s}.payment_openings WHERE devir_run = ?1 GROUP BY account, sub` });
+  if (both("ledger_vouchers", "source") && both("ledger_voucher_lines", "party")) {
+    groups.push({ tur: "fis", sql: s => `SELECT 'fis|' || l.account || '|' || l.sub || '|' || l.party AS k, l.party AS ref, l.account || '|' || l.sub AS sub, SUM(l.debit_minor - l.credit_minor) AS v FROM ${s}.ledger_voucher_lines l JOIN ${s}.ledger_vouchers v ON v.id = l.voucher_id WHERE v.source = 'devir:' || ?1 GROUP BY l.account, l.sub, l.party` });
+  }
+  const out = [];
+  for (const group of groups) {
+    const expected = new Map(store.all(group.sql("n"), runId).map(row => [row.k, row]));
+    const found = new Map(store.all(group.sql("main"), runId).map(row => [row.k, row]));
+    for (const key of new Set([...expected.keys(), ...found.keys()])) {
+      const a = Number(expected.get(key)?.v) || 0;
+      const b = Number(found.get(key)?.v) || 0;
+      if (a === b) continue;
+      const row = expected.get(key) || found.get(key);
+      out.push({ tur: group.tur, ref: String(row.ref ?? ""), sub: String(row.sub ?? ""), beklenen: a, bulunan: b, ...(group.miktar ? { miktar: true } : {}) });
+    }
+  }
+  return nameDevirDiff(store, out);
+}
+
+/** Farkın kullanıcı adı (cari / ürün / kart / evrak adı main'den, hesap kodu) — yalnız fark satırları için (çoğunda hiç). */
+function nameDevirDiff(store, rows) {
+  const nameOf = (table, id, col = "name") => {
+    if (!id || !has(store, table)) return "";
+    try {
+      return String(store.get(`SELECT ${col} AS v FROM main.${table} WHERE id = ?`, id)?.v || "");
+    } catch {
+      return "";
+    }
+  };
+  const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  const monthText = period => (/^\d{4}-\d{2}$/.test(period) ? `${MONTHS[Number(period.slice(5)) - 1]} ${period.slice(0, 4)}` : "");
+  const cari = id => {
+    const name = nameOf("accounts", id);
+    return name ? `“${name}” carisinin` : "bir carinin";
+  };
+  return rows.map(row => {
+    let ad;
+    if (row.tur === "cari") ad = `${cari(row.ref)} devir açılışı`;
+    else if (row.tur === "kasa") ad = "Kasanın devir açılışı";
+    else if (row.tur === "stok" || row.tur === "stok-miktar") ad = `${nameOf("stock_items", row.ref) ? `“${nameOf("stock_items", row.ref)}” ürününün` : "bir ürünün"} devir açılış ${row.tur === "stok" ? "değeri" : "miktarı"}`;
+    else if (row.tur === "taksit" || row.tur === "taksit-kalan") ad = `${nameOf("plans", row.ref) ? `“${nameOf("plans", row.ref)}” taksit kartının` : "bir taksit kartının"} ${row.tur === "taksit" ? "devir açılışı" : "devirdeki kalanı"}`;
+    else if (row.tur === "supheli" || row.tur === "supheli-karsilik") ad = `Şüpheli alacağın devir ${row.tur === "supheli" ? "açılışı" : "karşılığı"}`;
+    else if (row.tur === "evrak") ad = `${nameOf("cheques", row.ref, "serial_no") ? `${nameOf("cheques", row.ref, "serial_no")} numaralı çek / senedin` : "bir çek / senedin"} devir kaydı`;
+    else if (row.tur === "banka") ad = `${row.sub && row.sub !== row.ref ? row.sub : row.ref} hesabının banka / POS devir kaydı`;
+    else if (row.tur === "banka-olay") ad = row.ref ? `${cari(row.ref)} banka / POS devir işlemi` : "Banka / POS devir işlemi";
+    else if (row.tur === "kdv") ad = `${row.ref} hesabının KDV açılışı${monthText(row.sub) ? ` (${monthText(row.sub)})` : ""}`;
+    else if (row.tur === "odeme") ad = `${row.sub && row.sub !== row.ref ? row.sub : row.ref} hesabının ödeme açılışı`;
+    else {
+      const [account = "", sub = ""] = row.sub.split("|");
+      ad = `Açılış fişinde ${sub && sub !== account ? sub : account} hesabı${row.ref ? ` (${cari(row.ref).replace(/ carisinin$/, " carisi")})` : ""}`;
+    }
+    return { ...row, ad };
+  });
 }
 
 // ---------- Günlük (kesme noktasında YA önceki çift YA yenilenmiş çift — §B Y-5) ----------

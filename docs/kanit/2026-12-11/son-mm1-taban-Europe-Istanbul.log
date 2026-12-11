@@ -1,0 +1,106 @@
+TAP version 13
+# (node:1030) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# MM1 oturum: {"id":"yenile-2026-50d15bd4","state":"oturum"}
+# \# MM1 fatura: {"id":"invoice-124024be-8eaa-4f6a-b52c-35eb1ecd1c6b","number":"GEC-1"}
+# \# MM1 oturumda 28.12 faturası: 1
+# (node:1030) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# MM1 bitir state: stopped
+# \# MM1 nedenler: [{"baslik":"Ön Denetim Devri Durdurdu","neOldu":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).","guvence":"Verileriniz değişmedi.","neYapmali":["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.","Ön İzleme'yi yeniden başlatın.","Durduran neden kalmayınca devri yeniden onaylayın."]},{"baslik":"Mahsuptan Sonra Değişen KDV Ayı Var","neOldu":"Aralık 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: İndirilecek KDV 0,00 TL iken 100,00 TL oldu (100,00 TL arttı).","guvence":"Verileriniz değişmedi.","neYapmali":["Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin.","Aralık 2026'yı yeniden mahsup edin.","Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."]}]
+# \# MM1 arşiv satırı: {"row":{"year":"2026","cutoff":"2026-12-31","runId":"devir-2026-80eefd16","sha256":"ce0b84a5d1087d70f11e227849cd2ad337af8f724c5047922881175c3b092f59","size":1593344,"schemaVersion":67,"createdAt":"2027-01-05T07:00:00.000Z","createdBy":"Ofis yöneticisi","backup":"2026-12-11T01-45-04-140Z-devir-oncesi-2026","ledgerRule":"2.5.0-defter","dir":"arsiv/2026","companyId":"sirket-001","companyLabel":"001 · Şirket 1","open":false,"status":"unverified","statusLabel":"Denetlenmedi","fileSize":1593344,"yenile":{"mumkun":true,"durum":"hazir","neden":null}},"sonYenile":null}
+# \# MM1 kapanan oturum adresi: {"status":404,"hata":"Devir düzeltme oturumu bulunamadı ya da kapanmış; Yıl Sonu Devri'nde Devri Yenile ile yeni oturum açın.","kod":"devir-renew-missing"}
+# \# MM1 arşivde 28.12 faturası: {"status":200,"adet":0,"hata":""}
+# \# MM1 yeni oturumda 28.12 faturası: 0
+# Subtest: MM-1 yeniden üretimi
+    # Subtest: Bitir ön denetimde durunca oturuma girilen düzeltme
+    not ok 1 - Bitir ön denetimde durunca oturuma girilen düzeltme
+      ---
+      duration_ms: 1785.150004
+      type: 'test'
+      location: '/root/destek-ortam/son-mm1/eski-b2/test/mm1-yeniden.test.mjs:26:3'
+      failureType: 'testCodeFailure'
+      error: "ileti 'Verileriniz değişmedi' der"
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/son-mm1/eski-b2/test/mm1-yeniden.test.mjs:54:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 1 - MM-1 yeniden üretimi
+  ---
+  duration_ms: 1786.425797
+  type: 'suite'
+  location: '/root/destek-ortam/son-mm1/eski-b2/test/mm1-yeniden.test.mjs:25:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:1031) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# OLCUM sirket-001 oturum: {"id":"yenile-2026-84cc5773","state":"oturum","sonGun":"2027-01-05T09:00:00.000Z"}
+# \# OLCUM sirket-001 çalışma klasörleri (oturum): ["devir-2026-3b9303ce"]
+# \# OLCUM sirket-001 bitir state/asama: {"state":"stopped","asama":"kopya","oturum":null,"sonGun":"2027-01-05T09:00:00.000Z"}
+# \# OLCUM sirket-001 nedenler sayısı (başlıktaki sayı): 2
+# \# OLCUM sirket-001 nedenler: [{"kod":"on-denetim","baslik":"Ön Denetim Devri Durdurdu","neOldu":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).","guvence":"Verileriniz değişmedi.","neYapmali":["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.","Ön İzleme'yi yeniden başlatın.","Durduran neden kalmayınca devri yeniden onaylayın."]},{"kod":"kdv-mahsup-sonrasi-degisti","baslik":"Mahsuptan Sonra Değişen KDV Ayı Var","neOldu":"Aralık 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: İndirilecek KDV 0,00 TL iken 100,00 TL oldu (100,00 TL arttı).","guvence":"Verileriniz değişmedi.","neYapmali":["Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin.","Aralık 2026'yı yeniden mahsup edin.","Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."]}]
+# \# OLCUM sirket-001 çalışma klasörleri (durmadan sonra): []
+# \# OLCUM sirket-001 bakım kipi: []
+# \# OLCUM sirket-001 arşiv satırı yenile: {"mumkun":true,"durum":"hazir","neden":null}
+# \# OLCUM sirket-001 eski oturum adresi: {"status":404,"kod":"devir-renew-missing","adet":null}
+# \# OLCUM sirket-001 yeni Yenile açılışı: {"status":200,"state":"oturum","baslik":""}
+# \# OLCUM sirket-001 yeni oturumda 28.12 faturası: 0
+# Subtest: son-mm1 taban ölçümü (t252-b2)
+    # Subtest: 001: MM-1 akışı
+    ok 1 - 001: MM-1 akışı
+      ---
+      duration_ms: 1757.269824
+      type: 'test'
+      ...
+# \# OLCUM sirket-eaf2cba3-01c9-4991-97b9-7b624ff86f8c oturum: {"id":"yenile-2026-01db7e34","state":"oturum","sonGun":"2027-01-05T09:00:00.000Z"}
+# \# OLCUM sirket-eaf2cba3-01c9-4991-97b9-7b624ff86f8c çalışma klasörleri (oturum): []
+# \# OLCUM sirket-eaf2cba3-01c9-4991-97b9-7b624ff86f8c bitir state/asama: {"state":"stopped","asama":"kopya","oturum":null,"sonGun":"2027-01-05T09:00:00.000Z"}
+# \# OLCUM sirket-eaf2cba3-01c9-4991-97b9-7b624ff86f8c nedenler sayısı (başlıktaki sayı): 2
+# \# OLCUM sirket-eaf2cba3-01c9-4991-97b9-7b624ff86f8c nedenler: [{"kod":"on-denetim","baslik":"Ön Denetim Devri Durdurdu","neOldu":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).","guvence":"Verileriniz değişmedi.","neYapmali":["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.","Ön İzleme'yi yeniden başlatın.","Durduran neden kalmayınca devri yeniden onaylayın."]},{"kod":"kdv-mahsup-sonrasi-degisti","baslik":"Mahsuptan Sonra Değişen KDV Ayı Var","neOldu":"Aralık 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: İndirilecek KDV 0,00 TL iken 100,00 TL oldu (100,00 TL arttı).","guvence":"Verileriniz değişmedi.","neYapmali":["Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin.","Aralık 2026'yı yeniden mahsup edin.","Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."]}]
+# \# OLCUM sirket-eaf2cba3-01c9-4991-97b9-7b624ff86f8c çalışma klasörleri (durmadan sonra): []
+# \# OLCUM sirket-eaf2cba3-01c9-4991-97b9-7b624ff86f8c bakım kipi: []
+# \# OLCUM sirket-eaf2cba3-01c9-4991-97b9-7b624ff86f8c arşiv satırı yenile: {"mumkun":true,"durum":"hazir","neden":null}
+# \# OLCUM sirket-eaf2cba3-01c9-4991-97b9-7b624ff86f8c eski oturum adresi: {"status":404,"kod":"devir-renew-missing","adet":null}
+# \# OLCUM sirket-eaf2cba3-01c9-4991-97b9-7b624ff86f8c yeni Yenile açılışı: {"status":200,"state":"oturum","baslik":""}
+# \# OLCUM sirket-eaf2cba3-01c9-4991-97b9-7b624ff86f8c yeni oturumda 28.12 faturası: 0
+    # Subtest: 002: MM-1 akışı
+    ok 2 - 002: MM-1 akışı
+      ---
+      duration_ms: 1611.7478
+      type: 'test'
+      ...
+# \# OLCUM olağan ön izleme durdurur: ["KDV Mahsubu Yapılmamış Ay Var"]
+# \# OLCUM olağan uygula reddi: {"status":409,"ozetBaslik":"Ön Denetim Devri Durdurdu","ozetNeOldu":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).","nedenlerUzunlugu":1}
+    # Subtest: olağan devir: ön denetim reddinin biçimi
+    ok 3 - olağan devir: ön denetim reddinin biçimi
+      ---
+      duration_ms: 468.292715
+      type: 'test'
+      ...
+    1..3
+ok 2 - son-mm1 taban ölçümü (t252-b2)
+  ---
+  duration_ms: 3838.149697
+  type: 'suite'
+  ...
+1..2
+# tests 4
+# suites 2
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4189.02781

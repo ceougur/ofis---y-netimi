@@ -1,0 +1,12 @@
+senaryo-ktapos-devir-252 m5kodu Europe/Istanbul başladı 08:07:35 · yük 1.37 1.39 1.36
+senaryo-ktapos-devir-252 m5kodu Europe/Istanbul çıkış 1 09:16:46 ·   ✓ sayfa hatası yok () senaryo-ktapos-devir-252: 11 denetim geçti, 7 başarısız 
+senaryo-ktapos-devir-252 yeni UTC başladı 09:16:46 · yük 6.77 2.48 1.62
+senaryo-ktapos-devir-252 yeni UTC çıkış 0 09:17:06 ·   ✓ sayfa hatası yok () senaryo-ktapos-devir-252: 18 denetim geçti, 0 başarısız 
+senaryo-kta-x-pos-devir-252 yeni Europe/Istanbul başladı 09:17:06 · yük 9.81 3.46 1.96
+senaryo-kta-x-pos-devir-252 yeni Europe/Istanbul çıkış 0 09:17:45 ·   ✓ sayfa hatası yok () senaryo-kta-x-pos-devir-252: 23 denetim geçti, 0 başarısız 
+senaryo-d5-devir-252 yeni Europe/Istanbul başladı 09:17:45 · yük 12.95 5.11 2.58
+senaryo-d5-devir-252 yeni Europe/Istanbul çıkış 0 09:18:58 ·   ✓ sayfa hatası yok () senaryo-d5-devir-252: 76 denetim geçti, 0 başarısız 
+senaryo-d5-v251-devir-252 yeni Europe/Istanbul başladı 09:18:58 · yük 14.20 7.32 3.55
+senaryo-d5-v251-devir-252 yeni Europe/Istanbul çıkış 2 09:18:58 · 
+senaryo-d5t2-devirsiz yeni Europe/Istanbul başladı 09:18:58 · yük 14.20 7.32 3.55
+senaryo-d5t2-devirsiz yeni Europe/Istanbul çıkış 2 09:18:59 · 

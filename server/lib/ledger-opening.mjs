@@ -154,8 +154,11 @@ export function openingCounterpart(store) {
  * ids (Ç5-A tur 1d, İş F — hız, ders 47; C5-ACILIS-TASARIM §14.7): verilirse yalnız bu kartlar değerlendirilir. Karar KART BAŞINADIR (kartın kendi maddeleri + koşu tablosunun
  * bölgesi; başka kart karara girmez) → sonuç = (süzgeçsiz sonuç ∩ ids). Kapının süzgeçli türetmesi (rows(filter)) her yazımda bütün yüklenen kartları ve açılış satırlarını
  * taramasın diye (100 bin satırda süzgeçli build başına ~2,5 ms).
+ * frozenInside (2.5.2 G1 — S-DKA611-1 = A, BM-G1-0; YALNIZ cari tarafının çağrıları verir: lib/account-lines.mjs ledgerPlansByAccount / ledgerPlansOf, routes/plans.mjs forAccount): 'ikisi de
+ * bölgede' kartı da, eski maddelerinden biri donmuş satırlarda GERÇEKTEN varsa bağlı sayılır — cari defter donmaz (her okumada canlı türetilir), Ana Defter ise o dönemi donmuş satırlardan
+ * (eski yer) okur; seçenek cari tarafını Ana Defter'in GÖSTERDİĞİ yere koyar. Ana Defter'in çağrısı (routes/ledger.mjs) seçeneği vermez: onun kararı ve Kural Değişikliği Farkı aynen.
  */
-export function oldRulePinnedPlans(store, { ids = null } = {}) {
+export function oldRulePinnedPlans(store, { ids = null, frozenInside = false } = {}) {
   const out = new Set();
   if (Array.isArray(ids) && !ids.length) return out;
   if (!has(store, "ledger_snapshot_runs") || !has(store, "ledger_snapshots") || !has(store, "plans") || !has(store, "plan_imports") || !hasColumn(store, "plans", "import_id")) return out;
@@ -209,6 +212,13 @@ export function oldRulePinnedPlans(store, { ids = null } = {}) {
     const fresh = String(card.date);
     const inside = legacy.filter(item => regionOf(item.date));
     const freshInside = Boolean(regionOf(fresh));
+    // 2.5.2 G1 (S-DKA611-1 = A'nın 'ikisi de içeride' alt sınıfı; KTA-2 (c) önerisi): frozenInside (YALNIZ cari tarafı) — iki yerleşim de eski kurallı bölgedeyse (eski maddelerin HEPSİ;
+    // biri dışarıdaysa ters yön zaten bağlı) ve eski maddelerden biri donmuş satırlarda GERÇEKTEN varsa kart cari tarafta da eski yerinde (donmuş Ana Defter'deki yer; 2.5.1 gibi). Donmuş
+    // defterde maddesi olmayan kart (donmadan sonra Silinenler'den dönen) yeni kuralla kalır. Ana Defter bu seçeneği VERMEZ (kararı ve ruleDiff DEĞİŞMEZ).
+    if (frozenInside && freshInside && inside.length === legacy.length) {
+      if (legacy.some(item => present(item.id, item.date))) out.add(card.id);
+      continue;
+    }
     if (freshInside ? inside.length === legacy.length : inside.length === 0) continue;
     if (freshInside || inside.some(item => present(item.id, item.date))) out.add(card.id);
   }

@@ -43,7 +43,8 @@ describe("D4c TUR 4 — İş 7: çakışma iletisinde cari adı ve belge no", ()
     const job = await yenileBaslat(side.api, company);
     await must("Aralık tahsilatı B (oturumda)", side.api.post(oturum(`/api/workspace/accounts/${ids.cB}/entries`, company, job), { kind: "in", amount: "600", date: "2026-12-20", note: "Unutulan Aralık tahsilatı", method: "cash", cashForce: true, invoiceId: ids.invB }));
     const result = await bitir(side.api, job);
-    assert.equal(result.state, "stopped", JSON.stringify(result).slice(0, 400));
+    // son-mm1 (S-MS-1 = A): takas başlamadan duran Bitir oturumu AÇIK bırakır; çakışma listesi ve ileti aynı.
+    assert.equal(result.state, "oturum", JSON.stringify(result).slice(0, 400));
     assert.equal(result.nedenler[0].kod, "yenile:cakisma", JSON.stringify(result.nedenler).slice(0, 600));
     assert.equal(result.cakisma.length, 1, JSON.stringify(result.cakisma).slice(0, 600));
     assert.equal(result.cakisma[0].cariAd, AD);
@@ -52,5 +53,7 @@ describe("D4c TUR 4 — İş 7: çakışma iletisinde cari adı ve belge no", ()
     assert.equal(result.nedenler[0].neOldu, `Düzeltme, yeni yılda ona bağlı kayıt bulunan 1 devir kalemini bağlı tutarın altına indiriyor ya da kaldırıyor: ${AD}, ${ids.noB} numaralı belge — 03.01.2027 tarihli tahsilat 1.000,00 TL, düzeltilen kalem 600,00 TL (önceki 1.200,00 TL).`);
     assert.ok(!result.nedenler[0].metin.includes(ids.noA), "öbür carinin belgesi iletide yok");
     assert.deepEqual(iletiDenetimi(result.nedenler[0]), []);
+    const vazgec = await side.api.post(`/api/admin/devir/yenile/${job.id}/vazgec`, {});
+    assert.equal(vazgec.status, 200, JSON.stringify(vazgec.data).slice(0, 300));
   });
 });

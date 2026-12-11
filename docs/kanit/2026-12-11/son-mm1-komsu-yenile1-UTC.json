@@ -1,0 +1,63 @@
+{
+  "ad": "son-mm1-komsu-yenile1-UTC",
+  "komut": "node --test test/birlesik-d-eiv-pos-bag-252.test.mjs test/defter-kaynak-iz-250.test.mjs test/devir-d3-damga-kaynak.test.mjs test/devir-d3-ikinci.test.mjs test/devir-d4a7-evrak-kunye.test.mjs test/devir-d4a7-yenile-okuyucu.test.mjs test/devir-d4b1-sinif.test.mjs test/devir-d4c2-yenile-kesinti.test.mjs test/devir-d4c2-yenile.test.mjs test/devir-d4c3-001-yenile-kesinti.test.mjs test/devir-d4c3-001-yenile.test.mjs test/devir-d4c3-g.test.mjs test/devir-d4c3-v251.test.mjs",
+  "commit": "2aa2f12b464340e4ab83142b68fd1c0e5002fbe4",
+  "dal": "worktree-agent-a17c10861c1ddaad9",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T02:07:32.381Z",
+  "sure_sn": 628.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 95,
+    "gecen": 89,
+    "basarisiz": 6,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 6 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı değişmez) › S-YEN-1: kalem bağlı tutarın altına inerse DURUR, liste cümleyle; canlı ve arşiv bayt bayt aynı",
+      "konum": "test/devir-d4c2-yenile.test.mjs:149:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'oturum' (beklenen stopped, gelen oturum)"
+    },
+    {
+      "ad": "D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı değişmez) › K sonrası değişiklik oturumda DURDURUR (yeni yılın kaydı oturumda düzeltilmez)",
+      "konum": "test/devir-d4c2-yenile.test.mjs:171:3",
+      "hata": "yenile: 503 {\"ok\":false,\"error\":\"“002 · Durdurma Şirketi” şirketinde devir yenileniyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.\",\"code\":\"maintenance\",\"maintenance\":{\"companyId\":\"sirket-f290a160-bec9-4fad-922e-7c1f37f1bc04\",\"label\":\"002 · Durdurma Şirketi\",\"reason\":\"devri-yenile\",\"reasonText\":\"devir yenileniyor\",\"runId\":\"yenil · 503 !== 200 (beklenen 200, gelen 503)"
+    },
+    {
+      "ad": "D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı değişmez) › Vazgeç: oturum kapanır, canlı ve arşiv bayt bayt aynı, bakım kipi kalkar; ikinci Vazgeç reddedilir",
+      "konum": "test/devir-d4c2-yenile.test.mjs:182:3",
+      "hata": "yenile: 503 {\"ok\":false,\"error\":\"“002 · Durdurma Şirketi” şirketinde devir yenileniyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.\",\"code\":\"maintenance\",\"maintenance\":{\"companyId\":\"sirket-f290a160-bec9-4fad-922e-7c1f37f1bc04\",\"label\":\"002 · Durdurma Şirketi\",\"reason\":\"devri-yenile\",\"reasonText\":\"devir yenileniyor\",\"runId\":\"yenil · 503 !== 200 (beklenen 200, gelen 503)"
+    },
+    {
+      "ad": "D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı değişmez) › süre aşımı: oturum kendiliğinden kapanır (Vazgeç gibi)",
+      "konum": "test/devir-d4c2-yenile.test.mjs:202:3",
+      "hata": "yenile: 503 {\"ok\":false,\"error\":\"“002 · Durdurma Şirketi” şirketinde devir yenileniyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.\",\"code\":\"maintenance\",\"maintenance\":{\"companyId\":\"sirket-f290a160-bec9-4fad-922e-7c1f37f1bc04\",\"label\":\"002 · Durdurma Şirketi\",\"reason\":\"devri-yenile\",\"reasonText\":\"devir yenileniyor\",\"runId\":\"yenil · 503 !== 200 (beklenen 200, gelen 503)"
+    },
+    {
+      "ad": "D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı değişmez) › başlatma redleri: 001, gerekçe, uyarı; tek kilit (oturum açıkken devir / Geri Al / ikinci Yenile 409)",
+      "konum": "test/devir-d4c2-yenile.test.mjs:219:3",
+      "hata": "Expected values to be strictly equal: · 503 !== 409 (beklenen 409, gelen 503)"
+    },
+    {
+      "ad": "test/devir-d4c2-yenile.test.mjs",
+      "konum": "test/devir-d4c2-yenile.test.mjs:1:1",
+      "hata": "test failed"
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/son-mm1/kanit/2026-12-11/son-mm1-komsu-yenile1-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a17c10861c1ddaad9",
+  "ham_cikti_sha256": "6ba145dbc4af91e879e56e7e290228426c17d1ec0410b6582029ca83834a7a96",
+  "ham_cikti_bayt": 55638
+}

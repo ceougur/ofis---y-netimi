@@ -1,0 +1,22 @@
+(node:24524) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ ön koşul: cari bakiyeleri T 7.800 (9.000 − 1.200), F 400 (1.000 − 600) — 7800 / 400
+  ✓ Başlangıç: son işlem tarihi 31.12.2026
+  ✓ Ön Denetim: durduran neden yok — kısmi aktarım ve fatura peşini artık durdurmaz (ekran 0 / API 0)
+  ✓ Ön Denetim'de 'Bankaya Geçmemiş POS Tahsilatı' cümlesi YOK
+  ✓ Ön İzleme: ekran satırları = API satırları (6 / 6)
+  ✓ Ön İzleme (ders 57): bölüm satırı Modüller satırıyla aynı görünüm {"font":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","weight":"400","lineHeight":"19.5px","pad":"9px 9px","border":"1px","numAlign":"right","numFont":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","numSize":"13px","numWeight":"400"} / {"font":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","weight":"400","lineHeight":"19.5px","pad":"9px 9px","border":"1px","numAlign":"right","numFont":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","numSize":"13px","numWeight":"400"}
+  ✓ Ön İzleme (ders 57): TOPLAM satırı Hesaplar'ın TOPLAM satırıyla aynı görünüm {"font":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","weight":"400","lineHeight":"19.5px","pad":"9px 9px","border":"1px","numAlign":"right","numFont":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","numSize":"13px","numWeight":"400"} / {"font":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","weight":"400","lineHeight":"19.5px","pad":"9px 9px","border":"1px","numAlign":"right","numFont":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","numSize":"13px","numWeight":"400"}
+  ✓ Ön İzleme: bölüm sayıları — [["Ziraat POS","Brüt — Bankaya Geçmemiş, Yeni Yıla Taşınan Tahsilat (2 Tahsilat · Valör 04.01.2027–15.01.2027)","1.000,00 TL"],["Ziraat POS","Komisyon — Kesim Gününe Kadar Yazılan (Yeni Yılda Ters Satırla Açılır)","29,00 TL"],["Ziraat POS","Net — Bankaya Geçecek","971,00 TL"],["TOPLAM","Bekleyen POS Brüt","1.000,00 TL"],["TOPLAM","Bekleyen POS Komisyon","29,00 TL"],["TOPLAM","Bekleyen POS Net","971,00 TL"]]
+  ✓ Devir Tamamlandı (Devir Tamamlandı 2026 yılı 31.12.2026 tarihinde devredildi. 2026 yılının kayıtları 2026 arşivinde; yeni kayıtlar 2027 çalışma yılına girilir. Devir öncesi yedek)
+  ✓ program bir kez yeniden başladı (1)
+  ✓ Kalıcı Devir Raporu: ekran satırları = API satırları (6 / 6)
+  ✓ Kalıcı Devir Raporu (ders 57): bölüm satırı Modüller satırıyla aynı görünüm {"font":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","weight":"400","lineHeight":"19.5px","pad":"9px 9px","border":"1px","numAlign":"right","numFont":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","numSize":"13px","numWeight":"400"} / {"font":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","weight":"400","lineHeight":"19.5px","pad":"9px 9px","border":"1px","numAlign":"right","numFont":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","numSize":"13px","numWeight":"400"}
+  ✓ Kalıcı Devir Raporu (ders 57): TOPLAM satırı Hesaplar'ın TOPLAM satırıyla aynı görünüm {"font":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","weight":"400","lineHeight":"19.5px","pad":"9px 9px","border":"1px","numAlign":"right","numFont":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","numSize":"13px","numWeight":"400"} / {"font":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","weight":"400","lineHeight":"19.5px","pad":"9px 9px","border":"1px","numAlign":"right","numFont":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","numSize":"13px","numWeight":"400"}
+  ✓ Kalıcı Devir Raporu: bölümün kod / ad / arşiv / yeni yıl hücreleri ön izlemeyle aynı
+  ✓ yeni yıl 108 = 0, 519 = 0 — 0 / 0
+  ✓ Mutabakat Testi yeşil (—)
+  ✓ cari bakiyeleri devir öncesiyle aynı (POS izi tutar sayılmaz; peşin izi faturayı yeniden açmaz) — T 7800, F 400
+  ✓ sayfa hatası yok ()
+
+senaryo-ktapos-devir-252: 18 denetim geçti, 0 başarısız

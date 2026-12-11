@@ -1,0 +1,38 @@
+yük: 3.68 5.69 5.93 3/285 10837
+temel (bozulmamış model): 359 test, 0 kırmızı
+aralık 0:30: 30 / 453 mutant
+M01 açılış karşı hesabı 500 (30.10 düzeni, M-01…M-09)                          ÖLDÜ       (1/21 test kırmızı: test_K02_K14_K07)
+M03 7/A yansıtma 760 → 632 (N-02)                                              ÖLDÜ       (1/130 test kırmızı: test_s04_gider_yansitma_stopaj_devir)
+M04 780 faaliyet giderine (H yerine E, §7.1)                                   ÖLDÜ       (1/130 test kırmızı: test_s04_gider_yansitma_stopaj_devir)
+M05 alacaklı müşteri netleşir, 340 yok (§7.3)                                  ÖLDÜ       (1/264 test kırmızı: test_s20_ters_bakiye_avans_ayni_ad)
+M06 değerlemede dönem başı stok yok sayılır (§5.1)                             ÖLDÜ       (1/93 test kırmızı: test_KD2_rastgele_tohum_ekleri)
+M07 alış iadesi ortalamaya girmez (§5.1)                                       ÖLDÜ       (1/206 test kırmızı: test_s153_kd3_kalemsiz_iade_miktari)
+M08 eksi stok eksi değerle (KG-9 A)                                            ÖLDÜ       (1/188 test kırmızı: test_s141_kd2_ret_nedenleri_kumesi)
+M09 kapanışta stok değerlemesi yok (N-01)                                      ÖLDÜ       (1/27 test kırmızı: test_N_kapanis_sirasi_ve_siniflari)
+M10 tamamlayıcı açılış fişinde 360 unutulur (N-13, 519 eşleşmesi)              ÖLDÜ       (1/93 test kırmızı: test_KD2_rastgele_tohum_ekleri)
+M11 tevkifatlı satışta 391 = K (F-03)                                          ÖLDÜ       (1/128 test kırmızı: test_s02_ihracat_tevkifat)
+M12 KG-6 A'da komisyon satış günü yazılmaz                                     ÖLDÜ       (1/53 test kırmızı: test_T03_pos_komisyon_KG6)
+M13 KDV mahsubu devreden KDV'yi (D) yok sayar (V-01)                           ÖLDÜ       (1/55 test kırmızı: test_V01_mahsup_net_eksi_190_ve_360)
+M15 gelir tablosu dönem sonu sınıfını (N-01) dışlar (§4)                       ÖLDÜ       (1/93 test kırmızı: test_KD2_rastgele_tohum_ekleri)
+M16 bilançoda tahmini SMM yok, gelir tablosunda var (YÜKSEK-1)                 ÖLDÜ       (1/93 test kırmızı: test_KD2_rastgele_tohum_ekleri)
+M18 G ≠ 0 iken Kesin Değil yok (§7.4)                                          ÖLDÜ       (1/127 test kırmızı: test_s01_satis_tahsilat_nakit)
+M19 iç yüzde KDV aşağı yuvarlanır (G-1, KG-2 B)                                ÖLDÜ       (1/281 test kırmızı: test_s36_yuvarlama_kg2_ic_yuzde)
+M20 yarım yukarı yerine bankacı yuvarlaması (G-1)                              ÖLDÜ       (1/6 test kırmızı: test_yuvarla_yarim_yukari_G1)
+M21 kira stopajı 360'a değil cariye (F-06)                                     ÖLDÜ       (1/16 test kırmızı: test_F06_kira_stopaji)
+M22 bekleyen POS açılışı brüt (N-11, KG-6 A)                                   ÖLDÜ       (1/93 test kırmızı: test_KD2_rastgele_tohum_ekleri)
+M23 Devri Yenile eski devir satırlarını silmez (N-14)                          ÖLDÜ       (1/93 test kırmızı: test_KD2_rastgele_tohum_ekleri)
+M24 aynı gün sırası sınıfsız (G-4, ders 31)                                    ÖLDÜ       (1/19 test kırmızı: test_H03_taksit_yeni_borc_ve_KG5)
+M25 iptal edilen faturanın peşin ödemesi kalır (F-15)                          ÖLDÜ       (1/133 test kırmızı: test_s07_duzenle_iptal_sil_kilit)
+M28 onaylı (ve bekleyen) 'Açılış Olabilir' 602.90'a (KG-16 A; bakım 8'de metni yeni koda taşındı) ÖLDÜ       (1/162 test kırmızı: test_s124a_kd_acilis_olabilir_onay_devir)
+M29 kilitli döneme yazım kabul (Ç3, 409)                                       ÖLDÜ       (1/47 test kırmızı: test_S80_formdaki_pesin_cari)
+M30 POS valöründe iade düşülmez (D-04)                                         ÖLDÜ       (1/93 test kırmızı: test_KD2_rastgele_tohum_ekleri)
+M33 devirde bekleyen POS açılmaz (N-11)                                        ÖLDÜ       (1/93 test kırmızı: test_KD2_rastgele_tohum_ekleri)
+M34 açılış eşleştirme G'yi ters bakiyeye geçirebilir (M-11)                    ÖLDÜ       (1/260 test kırmızı: test_s18_acilislar_eslestirme)
+M36 KG-3 A (onaylanan): kayıt tahsilatı gelire                                 ÖLDÜ       (1/65 test kırmızı: test_A2_kilitsiz_ve_250_kilidinde_gecis_yok)
+M37 borçlu 360 pasifte eksi kalır (KG-14)                                      ÖLDÜ       (1/202 test kırmızı: test_s14_kdv_mahsup_360)
+M40 tahmini SMM'de dönem başı değeri yok (KG-11 A)                             ÖLDÜ       (1/93 test kırmızı: test_KD2_rastgele_tohum_ekleri)
+# tests 30
+# pass 30
+# fail 0
+
+[kanit] kc38-muh-mut-tam-utc-0-30: GEÇTİ · çıkış 0 · 30/30 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 4224108 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5

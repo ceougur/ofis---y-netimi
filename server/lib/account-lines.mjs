@@ -14,7 +14,7 @@ export function createAccountLines({ store }) {
   const entriesOf = accountId =>
     store.all(
       `SELECT e.id, e.kind, e.amount, e.date, e.note, e.method, e.receipt_no AS receiptNo, e.source, e.source_id AS sourceId, e.invoice_id AS invoiceId, e.fin_ref AS finRef, e.created_by AS createdBy, e.created_at AS createdAt, e.updated_at AS updatedAt,
-              e.doubtful_skip AS doubtfulSkip, e.due_date AS dueDate, e.expected_date AS expectedDate, e.refund_of AS refundOf, COALESCE(u.display_name, '') AS actorName,
+              e.doubtful_skip AS doubtfulSkip, e.due_date AS dueDate, e.expected_date AS expectedDate, e.refund_of AS refundOf, COALESCE(u.display_name, '') AS actorName, e.devir_role AS devirRole,
               ${STOCK_REASON_SQL} AS stockReason
        FROM account_entries e LEFT JOIN users u ON u.id = e.created_by WHERE e.account_id = ? ORDER BY e.date, e.created_at, e.rowid`,
       accountId,
@@ -22,7 +22,7 @@ export function createAccountLines({ store }) {
   function entriesByAccount(scope, args) {
     const entries = new Map();
     // v2.0.22: yol ve "Kapatılacak Fatura" bağı da (Cari kartındaki defterle aynı satır; fatura kapamada kullanılır).
-    for (const entry of store.all(`SELECT e.id, e.account_id AS accountId, e.kind, e.amount, e.date, e.note, e.method, e.receipt_no AS receiptNo, e.source, e.source_id AS sourceId, e.invoice_id AS invoiceId, e.refund_of AS refundOf, e.created_at AS createdAt, ${STOCK_REASON_SQL} AS stockReason FROM account_entries e${scope ? ` WHERE e.account_id IN (${scope})` : ""} ORDER BY e.date, e.created_at, e.rowid`, ...args)) {
+    for (const entry of store.all(`SELECT e.id, e.account_id AS accountId, e.kind, e.amount, e.date, e.note, e.method, e.receipt_no AS receiptNo, e.source, e.source_id AS sourceId, e.invoice_id AS invoiceId, e.refund_of AS refundOf, e.created_at AS createdAt, e.devir_role AS devirRole, ${STOCK_REASON_SQL} AS stockReason FROM account_entries e${scope ? ` WHERE e.account_id IN (${scope})` : ""} ORDER BY e.date, e.created_at, e.rowid`, ...args)) {
       if (!entries.has(entry.accountId)) entries.set(entry.accountId, []);
       entries.get(entry.accountId).push(entry);
     }
@@ -138,8 +138,9 @@ export function createAccountLines({ store }) {
     }
     const cutsOf = returnCuts();
     // 2.5.2 D4a TUR 13 — O1 (S-DKA611-1 = A): 2.4.9 kuralıyla donmuş dönemin iki yanına düşen yüklenen kart eski yapısıyla (Ana Defter'in AYNI kararı — tek kaynak; lib/accounts.mjs
-    // excelPaid). Donmuş eski kurallı koşu yoksa sorgu yok, nesne bayt bayt aynı.
-    const pinned = oldRulePinnedPlans(store, { ids: plans.filter(plan => plan.importId && !plan.coversBalance).map(plan => plan.id) });
+    // excelPaid). Donmuş eski kurallı koşu yoksa sorgu yok, nesne bayt bayt aynı. 2.5.2 G1 (S-DKA611-1 = A, BM-G1-0): cari tarafı frozenInside verir — 'ikisi de içeride' kart da
+    // (donmuş defterde maddesi varsa) eski yerinde, Ana Defter'in donmuş dönemde gösterdiği yerde (Ana Defter'in kendi kararı routes/ledger.mjs'te değişmez).
+    const pinned = oldRulePinnedPlans(store, { ids: plans.filter(plan => plan.importId && !plan.coversBalance).map(plan => plan.id), frozenInside: true });
     const sales = saleSources(plans.filter(plan => plan.coversBalance && !plan.importId).map(plan => plan.id));
     for (const plan of plans) {
       const own = entries.get(plan.id) || [];
@@ -173,8 +174,9 @@ export function createAccountLines({ store }) {
     }
     const cutsOf = returnCuts();
     // 2.5.2 D4a TUR 13 — O1 (S-DKA611-1 = A): 2.4.9 kuralıyla donmuş dönemin iki yanına düşen yüklenen kart eski yapısıyla (Ana Defter'in AYNI kararı — tek kaynak; lib/accounts.mjs
-    // excelPaid). Donmuş eski kurallı koşu yoksa sorgu yok, nesne bayt bayt aynı.
-    const pinned = oldRulePinnedPlans(store, { ids: plans.filter(plan => plan.importId && !plan.coversBalance).map(plan => plan.id) });
+    // excelPaid). Donmuş eski kurallı koşu yoksa sorgu yok, nesne bayt bayt aynı. 2.5.2 G1 (S-DKA611-1 = A, BM-G1-0): cari tarafı frozenInside verir — 'ikisi de içeride' kart da
+    // (donmuş defterde maddesi varsa) eski yerinde, Ana Defter'in donmuş dönemde gösterdiği yerde (Ana Defter'in kendi kararı routes/ledger.mjs'te değişmez).
+    const pinned = oldRulePinnedPlans(store, { ids: plans.filter(plan => plan.importId && !plan.coversBalance).map(plan => plan.id), frozenInside: true });
     const sales = saleSources(plans.filter(plan => plan.coversBalance && !plan.importId).map(plan => plan.id));
     for (const plan of plans) {
       const own = entries.get(plan.id) || [];

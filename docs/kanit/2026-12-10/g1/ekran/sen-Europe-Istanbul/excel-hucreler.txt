@@ -1,0 +1,73 @@
+== cari-ekstre-kilitli-donem.xlsx
+001 · Şirket 1
+Cari Ekstre · Haziran Öğrencisi
+Cari No 1 · 01.01.2026 – 30.11.2026 · Bakiye: artı borçlu, eksi alacaklı
+Oluşturma: 05.12.2026 10:00 · Hazırlayan: Ofis yöneticisi
+Tarih | İşlem | Açıklama | Borç | Alacak | Bakiye
+46023 | Devir | Dönem başı bakiye | 0
+46188 | Taksit Planı | Haziran Öğrencisi · 4 taksit | 2400 | 2400
+46346 | Açılış (devir) · 1. taksit | Excel'de ödenmiş (açılış) | 600 | 1800
+TOPLAM |  |  | 2400 | 600 | 
+Kalem | Değer
+Şirket | 001 · Şirket 1
+Rapor | Cari Ekstre · Haziran Öğrencisi
+Kapsam | Cari No 1 · 01.01.2026 – 30.11.2026 · Bakiye: artı borçlu, eksi alacaklı
+Hazırlanma | 46361.416666666664
+Devir | 0
+Dönem Borç | 2400
+Dönem Alacak | 600
+Dönem Sonu | 1.800,00 TL Borçlu
+== cari-mizani-2026-06-30.xlsx
+001 · Şirket 1
+Cari Mizanı
+01.01.2026 – 30.06.2026 · Tüm cariler
+Oluşturma: 05.12.2026 10:00 · Hazırlayan: Ofis yöneticisi
+Cari No | Cari | Tür | Devir | Borç | Alacak | Bakiye | Durum
+1 | Haziran Öğrencisi | Müşteri | 0 | 2400 | 0 | 2400 | Borçlu
+TOPLAM |  |  | 0 | 2400 | 0 | 2400 | Borçlu
+Kalem | Değer
+Şirket | 001 · Şirket 1
+Rapor | Cari Mizanı
+Kapsam | 01.01.2026 – 30.06.2026 · Tüm cariler
+Hazırlanma | 46361.416666666664
+Cari Sayısı | 1
+Dönem Borç | 2400
+Dönem Alacak | 0
+Borçlular Toplamı | 2400
+Alacaklılar Toplamı | 0
+== cari-mizani-2026-11-30.xlsx
+001 · Şirket 1
+Cari Mizanı
+01.01.2026 – 30.11.2026 · Tüm cariler
+Oluşturma: 05.12.2026 10:00 · Hazırlayan: Ofis yöneticisi
+Cari No | Cari | Tür | Devir | Borç | Alacak | Bakiye | Durum
+1 | Haziran Öğrencisi | Müşteri | 0 | 2400 | 600 | 1800 | Borçlu
+TOPLAM |  |  | 0 | 2400 | 600 | 1800 | Borçlu
+Kalem | Değer
+Şirket | 001 · Şirket 1
+Rapor | Cari Mizanı
+Kapsam | 01.01.2026 – 30.11.2026 · Tüm cariler
+Hazırlanma | 46361.416666666664
+Cari Sayısı | 1
+Dönem Borç | 2400
+Dönem Alacak | 600
+Borçlular Toplamı | 1800
+Alacaklılar Toplamı | 0
+== cari-mizani-2026-12-31.xlsx
+001 · Şirket 1
+Cari Mizanı
+01.01.2026 – 31.12.2026 · Tüm cariler
+Oluşturma: 05.12.2026 10:00 · Hazırlayan: Ofis yöneticisi
+Cari No | Cari | Tür | Devir | Borç | Alacak | Bakiye | Durum
+1 | Haziran Öğrencisi | Müşteri | 0 | 2400 | 600 | 1800 | Borçlu
+TOPLAM |  |  | 0 | 2400 | 600 | 1800 | Borçlu
+Kalem | Değer
+Şirket | 001 · Şirket 1
+Rapor | Cari Mizanı
+Kapsam | 01.01.2026 – 31.12.2026 · Tüm cariler
+Hazırlanma | 46361.416666666664
+Cari Sayısı | 1
+Dönem Borç | 2400
+Dönem Alacak | 600
+Borçlular Toplamı | 1800
+Alacaklılar Toplamı | 0

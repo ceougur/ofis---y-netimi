@@ -1,0 +1,6537 @@
+{
+ "status": 200,
+ "surum": 63,
+ "anahtar": {
+  "activeUser": "d0bc04492e66dd42",
+  "users": "c0d99d1d89f19609",
+  "cases": "4f53cda18c2baa0c",
+  "records": "4f53cda18c2baa0c",
+  "overrides": "4f53cda18c2baa0c",
+  "deletedRecords": "4f53cda18c2baa0c",
+  "messages": "4f53cda18c2baa0c",
+  "tasks": "4f53cda18c2baa0c",
+  "notes": "4f53cda18c2baa0c",
+  "phones": "4f53cda18c2baa0c",
+  "payments": "3b7a433536deba99",
+  "liens": "4f53cda18c2baa0c",
+  "events": "eb2150eca19d5bde"
+ },
+ "sayi": {
+  "activeUser": null,
+  "users": 1,
+  "cases": 0,
+  "records": 0,
+  "overrides": 0,
+  "deletedRecords": 0,
+  "messages": 0,
+  "tasks": 0,
+  "notes": 0,
+  "phones": 0,
+  "payments": 3710,
+  "liens": 0,
+  "events": 500
+ },
+ "events": [
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~105",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~105",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~105",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~105",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~105",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~105",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~105",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~105",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~105",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~105",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~105",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~105",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~105",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~105",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~105",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~105",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~105",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~105",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~104",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~104",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~104",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~104",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~104",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~104",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~104",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~104",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~104",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~104",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~104",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~104",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~104",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~104",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~104",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~104",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~104",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~104",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~103",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~103",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~103",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~103",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~103",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~103",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~103",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~103",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~103",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~103",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~103",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~103",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~103",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~103",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~103",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~103",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~103",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~103",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~102",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~102",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~102",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~102",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~102",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~102",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~102",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~102",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~102",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~102",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~102",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~102",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~102",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~102",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~102",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~102",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~102",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~102",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~101",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~101",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~101",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~101",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~101",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~101",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~101",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~101",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~101",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~101",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~101",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~101",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~101",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~101",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~101",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~101",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~101",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~101",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~100",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~100",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~100",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~100",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~100",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~100",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~100",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~100",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~100",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~100",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~100",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~100",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~100",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~100",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~100",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~100",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~100",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~100",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~99",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~99",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~99",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~99",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~99",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~99",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~99",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~99",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~99",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~99",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~99",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~99",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~99",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~99",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~99",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~99",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~99",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~99",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~98",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~98",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~98",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~98",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~98",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~98",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~98",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~98",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~98",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~98",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~98",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~98",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~98",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~98",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~98",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~98",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~98",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~98",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~97",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~97",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~97",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~97",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~97",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~97",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~97",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~97",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~97",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~97",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~97",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~97",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~97",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~97",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~97",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~97",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~97",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~97",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~96",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~96",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~96",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~96",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~96",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~96",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~96",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~96",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~96",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~96",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~96",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~96",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~96",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~96",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~96",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~96",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~96",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~96",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~95",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~95",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~95",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~95",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~95",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~95",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~95",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~95",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~95",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~95",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~95",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~95",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~95",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~95",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~95",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~95",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~95",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~95",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~94",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~94",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~94",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~94",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~94",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~94",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~94",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~94",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~94",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~94",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~94",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~94",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~94",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~94",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~94",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~94",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~94",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~94",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~93",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~93",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~93",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~93",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~93",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~93",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~93",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~93",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~93",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~93",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~93",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~93",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~93",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~93",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~93",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~93",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~93",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~93",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~92",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~92",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~92",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~92",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~92",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~92",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~92",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~92",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~92",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~92",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~92",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~92",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~92",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~92",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~92",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~92",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~92",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~92",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~91",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~91",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~91",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~91",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~91",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~91",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~91",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~91",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~91",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~91",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~91",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~91",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~91",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~91",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~91",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~91",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~91",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~91",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~90",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~90",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~90",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~90",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~90",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~90",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~90",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~90",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~90",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~90",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~90",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~90",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~90",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~90",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~90",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~90",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~90",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~90",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~89",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~89",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~89",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~89",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~89",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~89",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~89",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~89",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~89",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~89",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~89",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~89",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~89",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~89",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~89",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~89",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~89",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~89",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~88",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~88",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~88",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~88",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~88",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~88",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~88",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~88",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~88",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~88",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~88",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~88",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~88",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~88",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~88",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~88",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~88",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~88",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~87",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~87",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~87",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~87",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~87",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~87",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~87",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~87",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~87",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~87",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~87",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~87",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~87",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~87",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~87",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~87",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~87",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~87",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~86",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~86",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~86",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~86",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~86",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~86",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~86",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~86",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~86",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~86",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~86",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~86",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~86",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~86",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~86",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~86",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~86",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~86",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~85",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~85",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~85",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~85",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~85",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~85",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~85",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~85",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~85",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~85",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~85",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~85",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~85",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~85",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~85",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~85",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~85",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~85",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~84",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~84",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~84",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~84",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~84",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~84",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~84",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~84",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~84",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~84",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~84",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~84",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~84",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~84",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~84",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~84",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~84",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~84",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~83",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~83",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~83",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~83",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~83",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~83",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~83",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~83",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~83",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~83",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~83",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~83",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~83",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~83",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~83",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~83",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~83",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~83",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~82",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~82",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~82",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~82",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~82",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~82",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~82",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~82",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~82",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~82",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~82",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~82",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~82",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~82",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~82",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~82",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~82",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~82",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~81",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~81",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~81",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~81",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~81",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~81",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~81",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~81",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~81",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~81",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~81",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~81",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~81",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~81",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~81",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~81",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~81",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~81",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~80",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~80",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~80",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~80",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~80",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~80",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~80",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~80",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~80",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~80",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~80",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~80",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~80",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~80",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~80",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~80",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~80",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~80",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~79",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~79",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~79",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~79",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~79",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~79",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~79",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~79",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~79",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~79",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~79",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~79",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~79",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~79",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~79",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~79",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~79",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~79",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~78",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~78",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~78",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~78",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~78",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~78",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~78",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~78",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~78",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~78",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~78",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~78",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~78",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~78",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~78",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~78",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~78",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~78",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~77",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~77",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~77",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~77",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~77",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~77",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~77",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~77",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~77",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~77",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~77",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~77",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~77",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~77",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~77",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~77",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~77",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~77",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~76",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~76",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~76",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~76",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~76",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~76",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~76",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~76",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~76",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~76",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~76",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~76",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~76",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~76",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~76",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~76",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~76",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~76",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~75",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~75",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~75",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~75",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~75",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~75",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~75",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~75",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~75",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~75",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~75",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~75",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~75",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~75",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~75",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~75",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~75",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~75",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~74",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~74",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~74",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~74",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~74",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~74",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~74",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~74",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~74",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~74",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~74",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~74",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~74",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~74",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~74",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~74",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~74",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~74",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~73",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~73",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~73",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~73",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~73",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~73",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~73",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~73",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~73",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~73",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~73",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~73",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~73",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~73",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~73",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~73",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~73",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~73",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~72",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~72",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~72",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~72",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~72",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~72",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~72",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~72",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~72",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~72",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~72",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~72",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~72",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~72",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~72",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~72",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~72",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~72",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~71",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~71",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~71",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~71",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~71",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~71",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~71",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~71",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~71",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~71",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~71",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~71",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~71",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~71",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~71",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~71",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~71",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~71",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~70",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~70",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~70",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~70",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~70",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~70",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~70",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~70",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~70",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~70",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~70",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~70",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~70",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~70",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~70",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~70",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~70",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~70",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~69",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~69",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~69",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~69",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~69",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~69",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~69",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~69",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~69",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~69",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~69",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~69",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~69",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~69",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~69",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~69",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~69",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~69",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~68",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~68",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~68",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~68",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~68",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~68",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~68",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~68",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~68",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~68",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~68",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~68",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~68",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~68",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~68",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~68",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~68",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~68",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~67",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~67",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~67",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~67",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~67",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~67",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~67",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~67",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~67",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~67",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~67",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~67",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~67",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~67",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~67",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~67",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~67",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~67",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~66",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~66",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~66",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~66",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~66",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~66",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~66",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~66",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~66",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~66",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~66",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~66",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~66",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~66",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~66",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~66",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~66",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~66",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~65",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~65",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~65",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~65",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~65",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~65",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~65",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~65",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~65",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~65",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~65",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~65",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~65",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~65",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~65",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~65",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~65",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~65",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~64",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~64",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~64",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~64",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~64",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~64",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~64",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~64",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~64",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~64",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~64",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~64",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~64",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~64",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~64",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~64",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~64",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~64",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~63",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~63",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~63",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~63",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~63",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~63",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~63",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~63",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~63",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~63",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~63",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~63",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~63",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~63",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~63",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~63",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~63",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~63",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~62",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~62",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~62",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~62",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~62",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~62",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~62",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~62",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~62",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~62",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~62",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~62",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~62",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~62",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~62",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~62",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~62",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~62",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~61",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~61",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~61",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~61",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~61",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~61",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~61",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~61",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~61",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~61",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~61",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~61",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~61",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~61",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~61",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~61",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~61",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~61",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~60",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~60",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~60",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~60",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~60",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~60",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~60",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~60",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~60",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~60",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~60",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~60",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~60",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~60",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~60",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~60",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~60",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~60",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~59",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~59",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~59",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~59",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~59",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~59",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~59",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~59",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~59",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~59",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~59",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~59",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~59",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~59",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~59",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~59",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~59",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~59",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~58",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~58",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~58",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~58",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~58",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~58",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~58",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~58",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~58",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~58",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~58",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~58",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~58",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~58",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~58",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~58",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~58",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~58",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~57",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~57",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~57",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~57",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~57",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~57",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~57",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~57",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~57",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~57",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~57",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~57",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~57",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~57",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~57",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~57",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~57",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~57",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~56",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~56",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~56",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~56",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~56",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~56",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~56",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~56",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~56",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~56",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~56",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~56",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~56",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~56",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~56",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~56",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~56",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~56",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~55",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~55",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~55",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~55",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~55",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~55",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~55",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~55",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~55",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~55",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~55",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~55",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~55",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~55",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~55",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~55",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~55",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~55",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~54",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~54",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~54",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~54",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~54",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~54",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~54",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~54",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~54",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~54",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~54",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~54",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~54",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~54",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~54",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~54",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~54",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~54",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~53",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~53",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~53",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~53",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~53",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~53",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~53",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~53",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~53",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~53",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~53",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~53",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~53",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~53",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~53",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~53",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~53",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~53",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~52",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~52",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~52",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~52",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~52",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~52",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~52",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~52",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~52",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~52",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~52",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~52",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~52",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~52",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~52",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~52",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~52",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~52",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~51",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~51",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~51",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~51",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~51",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~51",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~51",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~51",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~51",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~51",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-1caa225f-c3b9-4255-95fd-33476d2f7bfe~51",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~51",
+    "payable": 2262.14,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4db7702f-0306-4a14-828d-f076bff6018e~51",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~51",
+    "payable": 1011.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-112d1bea-81e9-446f-8ff1-af3803646ddd~51",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~51",
+    "payable": 632.75,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-73c7ae9b-9d7e-4b14-845b-0540ab2478c7~51",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-36be6208-f277-4975-87dc-519097450c8e~51",
+    "payable": 516.99,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-b5c37ea8-dbdb-4086-854b-5e5a500c18f9~50",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-a2919b06-5519-4503-81d0-6765f4b3013b~50",
+    "payable": 2333.72,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-bf26eba2-40b3-4054-a593-1695001e3cb0~50",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-cef9166c-2e6f-4b10-986e-a71b9f577f0d~50",
+    "payable": 3499.68,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-4f76d256-05c4-4112-b936-a8ef8610f37f~50",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-d5316ed7-f9a9-492d-96d0-add006fd7da6~50",
+    "payable": 2232.47,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-139586b3-25c5-4e8a-865c-2190ed270651~50",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-0f99b8e1-d065-4498-819c-fee1b9c4a6d1~50",
+    "payable": 7928.12,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  },
+  {
+   "type": "invoice.draft.deleted",
+   "entityId": "invoice-be799ec4-8c71-42a0-b8ba-5a4ba5a39a44~50",
+   "actorName": "Ofis yöneticisi",
+   "payload": {
+    "number": "",
+    "kind": "sale",
+    "accountId": "account-de1beea4-c4c3-437a-a15d-aef9d22a7d2c~50",
+    "payable": 242.86,
+    "wasStatus": "draft",
+    "reason": ""
+   }
+  }
+ ],
+ "paymentsOzet": "3b7a433536deba99"
+}

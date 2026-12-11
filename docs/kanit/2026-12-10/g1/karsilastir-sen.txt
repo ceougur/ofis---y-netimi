@@ -1,0 +1,200 @@
+### kta2-g1/v249-g1-251.sqlite.gz · UTC
+  2026-06-30 cari: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] sen=['2.400,00 TL', '0,00 TL', '2.400,00 TL']  <-- taban≠sen
+  2026-06-30 hesap120: taban=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] v251=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] sen=['2.400,00 TL', '0,00 TL', '2.400,00 TL']
+  2026-06-30 hesapMizaniOzet: taban=c77148d3a0eca243 v251=c77148d3a0eca243 sen=c77148d3a0eca243
+  2026-11-30 cari: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-11-30 hesap120: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-11-30 hesapMizaniOzet: taban=4e3a6d1b40053db5 v251=4e3a6d1b40053db5 sen=4e3a6d1b40053db5
+  2026-12-31 cari: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-12-31 hesap120: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-12-31 hesapMizaniOzet: taban=4e3a6d1b40053db5 v251=4e3a6d1b40053db5 sen=4e3a6d1b40053db5
+  yevmiyeOzet: taban=ee32ae40dc82d261 v251=ee32ae40dc82d261 sen=ee32ae40dc82d261
+  yevmiyeSatir: taban=4 v251=4 sen=4
+  mutabakat: taban=[['ledger:rule-diff', 2400]] v251=[['ledger:rule-diff', 2400]] sen=[['ledger:rule-diff', 2400]]
+  ekstreAcilis: taban=[['15.06.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] v251=[['20.11.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] sen=[['20.11.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']]  <-- taban≠sen
+  ekstreYilAcilis: taban=[['15.06.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] v251=[['20.11.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] sen=[['20.11.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']]  <-- taban≠sen
+  acilisGunu: taban=['2026-06-15'] v251=['2026-11-20'] sen=['2026-11-20']  <-- taban≠sen
+  kartBakiye: taban=1800 v251=1800 sen=1800
+  bakiye: taban=1800 v251=1800 sen=1800
+  planKarti: taban=[['2026-11-20', 'in', 600, True]] v251=[['2026-11-20', 'in', 600, True]] sen=[['2026-11-20', 'in', 600, True]]
+  planKartiOdenen: taban=600 v251=600 sen=600
+  cariListesi: taban=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']] v251=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']] sen=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']]
+  alacakYaslandirma: taban=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']] v251=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']] sen=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']]
+  acikFaturalar: taban=0 v251=0 sen=0
+  taksitTahsilat: taban=[['20.11.2026', 'Ofis yöneticisi']] v251=[['20.11.2026', 'Ofis yöneticisi']] sen=[['20.11.2026', 'Ofis yöneticisi']]
+  ANA DEFTER taban = sen: True
+### d4a13-dka611/v249-251.sqlite.gz · UTC
+  2026-06-30 cari: taban=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] v251=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] sen=['2.400,00 TL', '0,00 TL', '2.400,00 TL']
+  2026-06-30 hesap120: taban=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] v251=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] sen=['2.400,00 TL', '0,00 TL', '2.400,00 TL']
+  2026-06-30 hesapMizaniOzet: taban=c77148d3a0eca243 v251=c77148d3a0eca243 sen=c77148d3a0eca243
+  2026-11-30 cari: taban=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] v251=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] sen=['2.400,00 TL', '0,00 TL', '2.400,00 TL']
+  2026-11-30 hesap120: taban=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] v251=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] sen=['2.400,00 TL', '0,00 TL', '2.400,00 TL']
+  2026-11-30 hesapMizaniOzet: taban=c77148d3a0eca243 v251=c77148d3a0eca243 sen=c77148d3a0eca243
+  2026-12-31 cari: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-12-31 hesap120: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-12-31 hesapMizaniOzet: taban=5edfdb8f33e8f2f1 v251=5edfdb8f33e8f2f1 sen=5edfdb8f33e8f2f1
+  yevmiyeOzet: taban=4336814a9587d8ff v251=4336814a9587d8ff sen=4336814a9587d8ff
+  yevmiyeSatir: taban=4 v251=4 sen=4
+  mutabakat: taban=[['ledger:rule-diff', 2400]] v251=[['ledger:rule-diff', 2400]] sen=[['ledger:rule-diff', 2400]]
+  ekstreAcilis: taban=[] v251=[] sen=[]
+  ekstreYilAcilis: taban=[['03.12.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] v251=[['03.12.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] sen=[['03.12.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']]
+  acilisGunu: taban=['2026-12-03'] v251=['2026-12-03'] sen=['2026-12-03']
+  kartBakiye: taban=1800 v251=1800 sen=1800
+  bakiye: taban=1800 v251=1800 sen=1800
+  planKarti: taban=[['2026-12-03', 'in', 600, True]] v251=[['2026-12-03', 'in', 600, True]] sen=[['2026-12-03', 'in', 600, True]]
+  planKartiOdenen: taban=600 v251=600 sen=600
+  cariListesi: taban=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']] v251=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']] sen=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']]
+  alacakYaslandirma: taban=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']] v251=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']] sen=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']]
+  acikFaturalar: taban=0 v251=0 sen=0
+  taksitTahsilat: taban=[['03.12.2026', 'Ofis yöneticisi']] v251=[['03.12.2026', 'Ofis yöneticisi']] sen=[['03.12.2026', 'Ofis yöneticisi']]
+  ANA DEFTER taban = sen: True
+### d4a13-dka611/v251.sqlite.gz · UTC
+  2026-06-30 cari: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-06-30 hesap120: taban=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] v251=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] sen=['1.800,00 TL', '0,00 TL', '1.800,00 TL']
+  2026-06-30 hesapMizaniOzet: taban=98b541721db446d5 v251=98b541721db446d5 sen=98b541721db446d5
+  2026-11-30 cari: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-11-30 hesap120: taban=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] v251=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] sen=['1.800,00 TL', '0,00 TL', '1.800,00 TL']
+  2026-11-30 hesapMizaniOzet: taban=98b541721db446d5 v251=98b541721db446d5 sen=98b541721db446d5
+  2026-12-31 cari: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-12-31 hesap120: taban=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] v251=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] sen=['1.800,00 TL', '0,00 TL', '1.800,00 TL']
+  2026-12-31 hesapMizaniOzet: taban=98b541721db446d5 v251=98b541721db446d5 sen=98b541721db446d5
+  yevmiyeOzet: taban=ce792eeb5e6fe0fe v251=ce792eeb5e6fe0fe sen=ce792eeb5e6fe0fe
+  yevmiyeSatir: taban=2 v251=2 sen=2
+  mutabakat: taban=[] v251=[] sen=[]
+  ekstreAcilis: taban=[['15.06.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] v251=[] sen=[['15.06.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']]
+  ekstreYilAcilis: taban=[['15.06.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] v251=[['03.12.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] sen=[['15.06.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']]
+  acilisGunu: taban=['2026-06-15'] v251=['2026-12-03'] sen=['2026-06-15']
+  kartBakiye: taban=1800 v251=1800 sen=1800
+  bakiye: taban=1800 v251=1800 sen=1800
+  planKarti: taban=[['2026-12-03', 'in', 600, True]] v251=[['2026-12-03', 'in', 600, True]] sen=[['2026-12-03', 'in', 600, True]]
+  planKartiOdenen: taban=600 v251=600 sen=600
+  cariListesi: taban=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']] v251=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']] sen=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']]
+  alacakYaslandirma: taban=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']] v251=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']] sen=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']]
+  acikFaturalar: taban=0 v251=0 sen=0
+  taksitTahsilat: taban=[['03.12.2026', 'Ofis yöneticisi']] v251=[['03.12.2026', 'Ofis yöneticisi']] sen=[['03.12.2026', 'Ofis yöneticisi']]
+  ANA DEFTER taban = sen: True
+### kta2-g1/v249-kilitsiz-251.sqlite.gz · UTC
+  2026-06-30 cari: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-06-30 hesap120: taban=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] v251=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] sen=['1.800,00 TL', '0,00 TL', '1.800,00 TL']
+  2026-06-30 hesapMizaniOzet: taban=98b541721db446d5 v251=98b541721db446d5 sen=98b541721db446d5
+  2026-11-30 cari: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-11-30 hesap120: taban=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] v251=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] sen=['1.800,00 TL', '0,00 TL', '1.800,00 TL']
+  2026-11-30 hesapMizaniOzet: taban=98b541721db446d5 v251=98b541721db446d5 sen=98b541721db446d5
+  2026-12-31 cari: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-12-31 hesap120: taban=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] v251=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] sen=['1.800,00 TL', '0,00 TL', '1.800,00 TL']
+  2026-12-31 hesapMizaniOzet: taban=98b541721db446d5 v251=98b541721db446d5 sen=98b541721db446d5
+  yevmiyeOzet: taban=ce792eeb5e6fe0fe v251=ce792eeb5e6fe0fe sen=ce792eeb5e6fe0fe
+  yevmiyeSatir: taban=2 v251=2 sen=2
+  mutabakat: taban=[] v251=[] sen=[]
+  ekstreAcilis: taban=[['15.06.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] v251=[['20.11.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] sen=[['15.06.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']]
+  ekstreYilAcilis: taban=[['15.06.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] v251=[['20.11.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] sen=[['15.06.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']]
+  acilisGunu: taban=['2026-06-15'] v251=['2026-11-20'] sen=['2026-06-15']
+  kartBakiye: taban=1800 v251=1800 sen=1800
+  bakiye: taban=1800 v251=1800 sen=1800
+  planKarti: taban=[['2026-11-20', 'in', 600, True]] v251=[['2026-11-20', 'in', 600, True]] sen=[['2026-11-20', 'in', 600, True]]
+  planKartiOdenen: taban=600 v251=600 sen=600
+  cariListesi: taban=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']] v251=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']] sen=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']]
+  alacakYaslandirma: taban=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']] v251=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']] sen=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']]
+  acikFaturalar: taban=0 v251=0 sen=0
+  taksitTahsilat: taban=[['20.11.2026', 'Ofis yöneticisi']] v251=[['20.11.2026', 'Ofis yöneticisi']] sen=[['20.11.2026', 'Ofis yöneticisi']]
+  ANA DEFTER taban = sen: True
+### kta2-g1/v249-g1-251.sqlite.gz · Europe-Istanbul
+  2026-06-30 cari: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] sen=['2.400,00 TL', '0,00 TL', '2.400,00 TL']  <-- taban≠sen
+  2026-06-30 hesap120: taban=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] v251=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] sen=['2.400,00 TL', '0,00 TL', '2.400,00 TL']
+  2026-06-30 hesapMizaniOzet: taban=c77148d3a0eca243 v251=c77148d3a0eca243 sen=c77148d3a0eca243
+  2026-11-30 cari: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-11-30 hesap120: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-11-30 hesapMizaniOzet: taban=4e3a6d1b40053db5 v251=4e3a6d1b40053db5 sen=4e3a6d1b40053db5
+  2026-12-31 cari: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-12-31 hesap120: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-12-31 hesapMizaniOzet: taban=4e3a6d1b40053db5 v251=4e3a6d1b40053db5 sen=4e3a6d1b40053db5
+  yevmiyeOzet: taban=ee32ae40dc82d261 v251=ee32ae40dc82d261 sen=ee32ae40dc82d261
+  yevmiyeSatir: taban=4 v251=4 sen=4
+  mutabakat: taban=[['ledger:rule-diff', 2400]] v251=[['ledger:rule-diff', 2400]] sen=[['ledger:rule-diff', 2400]]
+  ekstreAcilis: taban=[['15.06.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] v251=[['20.11.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] sen=[['20.11.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']]  <-- taban≠sen
+  ekstreYilAcilis: taban=[['15.06.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] v251=[['20.11.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] sen=[['20.11.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']]  <-- taban≠sen
+  acilisGunu: taban=['2026-06-15'] v251=['2026-11-20'] sen=['2026-11-20']  <-- taban≠sen
+  kartBakiye: taban=1800 v251=1800 sen=1800
+  bakiye: taban=1800 v251=1800 sen=1800
+  planKarti: taban=[['2026-11-20', 'in', 600, True]] v251=[['2026-11-20', 'in', 600, True]] sen=[['2026-11-20', 'in', 600, True]]
+  planKartiOdenen: taban=600 v251=600 sen=600
+  cariListesi: taban=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']] v251=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']] sen=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']]
+  alacakYaslandirma: taban=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']] v251=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']] sen=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']]
+  acikFaturalar: taban=0 v251=0 sen=0
+  taksitTahsilat: taban=[['20.11.2026', 'Ofis yöneticisi']] v251=[['20.11.2026', 'Ofis yöneticisi']] sen=[['20.11.2026', 'Ofis yöneticisi']]
+  ANA DEFTER taban = sen: True
+### d4a13-dka611/v249-251.sqlite.gz · Europe-Istanbul
+  2026-06-30 cari: taban=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] v251=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] sen=['2.400,00 TL', '0,00 TL', '2.400,00 TL']
+  2026-06-30 hesap120: taban=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] v251=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] sen=['2.400,00 TL', '0,00 TL', '2.400,00 TL']
+  2026-06-30 hesapMizaniOzet: taban=c77148d3a0eca243 v251=c77148d3a0eca243 sen=c77148d3a0eca243
+  2026-11-30 cari: taban=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] v251=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] sen=['2.400,00 TL', '0,00 TL', '2.400,00 TL']
+  2026-11-30 hesap120: taban=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] v251=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] sen=['2.400,00 TL', '0,00 TL', '2.400,00 TL']
+  2026-11-30 hesapMizaniOzet: taban=c77148d3a0eca243 v251=c77148d3a0eca243 sen=c77148d3a0eca243
+  2026-12-31 cari: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-12-31 hesap120: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-12-31 hesapMizaniOzet: taban=5edfdb8f33e8f2f1 v251=5edfdb8f33e8f2f1 sen=5edfdb8f33e8f2f1
+  yevmiyeOzet: taban=4336814a9587d8ff v251=4336814a9587d8ff sen=4336814a9587d8ff
+  yevmiyeSatir: taban=4 v251=4 sen=4
+  mutabakat: taban=[['ledger:rule-diff', 2400]] v251=[['ledger:rule-diff', 2400]] sen=[['ledger:rule-diff', 2400]]
+  ekstreAcilis: taban=[] v251=[] sen=[]
+  ekstreYilAcilis: taban=[['03.12.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] v251=[['03.12.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] sen=[['03.12.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']]
+  acilisGunu: taban=['2026-12-03'] v251=['2026-12-03'] sen=['2026-12-03']
+  kartBakiye: taban=1800 v251=1800 sen=1800
+  bakiye: taban=1800 v251=1800 sen=1800
+  planKarti: taban=[['2026-12-03', 'in', 600, True]] v251=[['2026-12-03', 'in', 600, True]] sen=[['2026-12-03', 'in', 600, True]]
+  planKartiOdenen: taban=600 v251=600 sen=600
+  cariListesi: taban=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']] v251=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']] sen=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']]
+  alacakYaslandirma: taban=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']] v251=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']] sen=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']]
+  acikFaturalar: taban=0 v251=0 sen=0
+  taksitTahsilat: taban=[['03.12.2026', 'Ofis yöneticisi']] v251=[['03.12.2026', 'Ofis yöneticisi']] sen=[['03.12.2026', 'Ofis yöneticisi']]
+  ANA DEFTER taban = sen: True
+### d4a13-dka611/v251.sqlite.gz · Europe-Istanbul
+  2026-06-30 cari: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-06-30 hesap120: taban=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] v251=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] sen=['1.800,00 TL', '0,00 TL', '1.800,00 TL']
+  2026-06-30 hesapMizaniOzet: taban=98b541721db446d5 v251=98b541721db446d5 sen=98b541721db446d5
+  2026-11-30 cari: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-11-30 hesap120: taban=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] v251=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] sen=['1.800,00 TL', '0,00 TL', '1.800,00 TL']
+  2026-11-30 hesapMizaniOzet: taban=98b541721db446d5 v251=98b541721db446d5 sen=98b541721db446d5
+  2026-12-31 cari: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-12-31 hesap120: taban=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] v251=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] sen=['1.800,00 TL', '0,00 TL', '1.800,00 TL']
+  2026-12-31 hesapMizaniOzet: taban=98b541721db446d5 v251=98b541721db446d5 sen=98b541721db446d5
+  yevmiyeOzet: taban=ce792eeb5e6fe0fe v251=ce792eeb5e6fe0fe sen=ce792eeb5e6fe0fe
+  yevmiyeSatir: taban=2 v251=2 sen=2
+  mutabakat: taban=[] v251=[] sen=[]
+  ekstreAcilis: taban=[['15.06.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] v251=[] sen=[['15.06.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']]
+  ekstreYilAcilis: taban=[['15.06.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] v251=[['03.12.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] sen=[['15.06.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']]
+  acilisGunu: taban=['2026-06-15'] v251=['2026-12-03'] sen=['2026-06-15']
+  kartBakiye: taban=1800 v251=1800 sen=1800
+  bakiye: taban=1800 v251=1800 sen=1800
+  planKarti: taban=[['2026-12-03', 'in', 600, True]] v251=[['2026-12-03', 'in', 600, True]] sen=[['2026-12-03', 'in', 600, True]]
+  planKartiOdenen: taban=600 v251=600 sen=600
+  cariListesi: taban=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']] v251=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']] sen=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']]
+  alacakYaslandirma: taban=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']] v251=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']] sen=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']]
+  acikFaturalar: taban=0 v251=0 sen=0
+  taksitTahsilat: taban=[['03.12.2026', 'Ofis yöneticisi']] v251=[['03.12.2026', 'Ofis yöneticisi']] sen=[['03.12.2026', 'Ofis yöneticisi']]
+  ANA DEFTER taban = sen: True
+### kta2-g1/v249-kilitsiz-251.sqlite.gz · Europe-Istanbul
+  2026-06-30 cari: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '0,00 TL', '2.400,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-06-30 hesap120: taban=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] v251=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] sen=['1.800,00 TL', '0,00 TL', '1.800,00 TL']
+  2026-06-30 hesapMizaniOzet: taban=98b541721db446d5 v251=98b541721db446d5 sen=98b541721db446d5
+  2026-11-30 cari: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-11-30 hesap120: taban=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] v251=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] sen=['1.800,00 TL', '0,00 TL', '1.800,00 TL']
+  2026-11-30 hesapMizaniOzet: taban=98b541721db446d5 v251=98b541721db446d5 sen=98b541721db446d5
+  2026-12-31 cari: taban=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] v251=['2.400,00 TL', '600,00 TL', '1.800,00 TL'] sen=['2.400,00 TL', '600,00 TL', '1.800,00 TL']
+  2026-12-31 hesap120: taban=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] v251=['1.800,00 TL', '0,00 TL', '1.800,00 TL'] sen=['1.800,00 TL', '0,00 TL', '1.800,00 TL']
+  2026-12-31 hesapMizaniOzet: taban=98b541721db446d5 v251=98b541721db446d5 sen=98b541721db446d5
+  yevmiyeOzet: taban=ce792eeb5e6fe0fe v251=ce792eeb5e6fe0fe sen=ce792eeb5e6fe0fe
+  yevmiyeSatir: taban=2 v251=2 sen=2
+  mutabakat: taban=[] v251=[] sen=[]
+  ekstreAcilis: taban=[['15.06.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] v251=[['20.11.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] sen=[['15.06.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']]
+  ekstreYilAcilis: taban=[['15.06.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] v251=[['20.11.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']] sen=[['15.06.2026', 'Açılış (devir) · 1. taksit', '600,00 TL']]
+  acilisGunu: taban=['2026-06-15'] v251=['2026-11-20'] sen=['2026-06-15']
+  kartBakiye: taban=1800 v251=1800 sen=1800
+  bakiye: taban=1800 v251=1800 sen=1800
+  planKarti: taban=[['2026-11-20', 'in', 600, True]] v251=[['2026-11-20', 'in', 600, True]] sen=[['2026-11-20', 'in', 600, True]]
+  planKartiOdenen: taban=600 v251=600 sen=600
+  cariListesi: taban=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']] v251=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']] sen=[['1', 'Haziran Öğrencisi', 'Müşteri', '', '', '2.400,00 TL', '600,00 TL', '1.800,00 TL']]
+  alacakYaslandirma: taban=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']] v251=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']] sen=[['Haziran Öğrencisi', '112', '0,00 TL', '0,00 TL', '600,00 TL', '600,00 TL', '600,00 TL', '', '', '1.800,00 TL', '1.800,00 TL']]
+  acikFaturalar: taban=0 v251=0 sen=0
+  taksitTahsilat: taban=[['20.11.2026', 'Ofis yöneticisi']] v251=[['20.11.2026', 'Ofis yöneticisi']] sen=[['20.11.2026', 'Ofis yöneticisi']]
+  ANA DEFTER taban = sen: True

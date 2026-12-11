@@ -1,0 +1,20 @@
+#!/bin/bash
+# KTA-IADE ek hız ölçümü: devirsiz okumalar (Cari Listesi, Açık Faturalar, Alacak Yaşlandırma, Genel Bakış, iade arama) 9'ar kez, sıra eski yeni eski yeni.
+# Parola: bellekte üretilir, yalnız ölçüm kopyasının admin satırına yazılır.
+B=/root/destek-ortam/ktaiade/hiz
+export HUKUK_LICENSE_URL=http://127.0.0.1:9 OLC_TEKRAR=9
+OLCUM_PAROLA=$(openssl rand -hex 16) || exit 1
+export OLCUM_PAROLA
+echo "kilit alındı $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg)"
+i=0
+for et in eski yeni eski yeni; do
+  i=$((i+1))
+  if [ $et = eski ]; then KOD=/root/destek-ortam/ktaiade-eski; else KOD=/home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971; fi
+  rm -rf /root/destek-ortam/ktaiade-veri && mkdir -p /root/destek-ortam/ktaiade-veri/backups && cp -a /root/destek-ortam/temiz-100k/data /root/destek-ortam/ktaiade-veri/data || exit 1
+  L=$(cut -d' ' -f1 /proc/loadavg)
+  echo "=== $i $et · $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg) · $(awk -v l="$L" 'BEGIN{ print (l > 2 ? "GEÇERSİZ (yük > 2)" : "GEÇERLİ") }')"
+  TZ=UTC TMPDIR=/dev/shm/ktaiade-tmp timeout -k 5 1200 node --disable-warning=ExperimentalWarning $B/olc-af.mjs $KOD /root/destek-ortam/ktaiade-veri $B/hiz-af-$i-$et-UTC.json > $B/hiz-af-$i-$et-UTC.log 2>&1; echo "çıkış $?"
+  grep "devirsiz-" $B/hiz-af-$i-$et-UTC.log | cut -c1-260
+done
+rm -rf /root/destek-ortam/ktaiade-veri
+echo "=== bitti $(date -u +%H:%M:%S) · $(cat /proc/loadavg)"

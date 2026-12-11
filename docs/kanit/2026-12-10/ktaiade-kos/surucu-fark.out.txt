@@ -1,0 +1,8 @@
+satır sen 1036 taban 1036 fark 6
+-  s165-b16-kdv-sirayla-mahsup [Europe/Istanbul] KOŞU HATASI:  line 3797, in _o_kdv_sirayla_mahsup
+-  s165-b16-kdv-sirayla-mahsup [UTC] KOŞU HATASI:  line 3797, in _o_kdv_sirayla_mahsup
++  s165-b16-kdv-sirayla-mahsup [Europe/Istanbul] KOŞU HATASI: rktrees/agent-aa1d805e344370971/test/bagimsiz/muhasebe/model.py", line 3797, in _o_kdv_sirayla_mahsup
++  s165-b16-kdv-sirayla-mahsup [UTC] KOŞU HATASI: rktrees/agent-aa1d805e344370971/test/bagimsiz/muhasebe/model.py", line 3797, in _o_kdv_sirayla_mahsup
+-Ölçüm (olay döngüsü en çok, ms): s107-s84-formdaki-pesin-bagi [UTC] 305 (koşu 3 sn; GET ledger ort 8 / en çok 22 ms) · s103-s79-olagan-bag-cari [UTC] 274 (koşu 2 sn; GET ledger ort 4 / en çok 9 ms) · s111-s174-s180-kura
++Ölçüm (olay döngüsü en çok, ms): s89-s53-kilitsiz-gecmis-yil [Europe/Istanbul] 247 (koşu 2 sn; GET ledger ort 6 / en çok 17 ms) · s90-s53-kilitli-gecmis-yil [Europe/Istanbul] 233 (koşu 2 sn; GET ledger ort 7 / en çok 13
+✖ sen 0 taban 0 küme eşit True

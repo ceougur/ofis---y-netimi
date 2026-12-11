@@ -1,0 +1,17 @@
+src = open("/root/destek-ortam/ktapos2/hiz/olc-ktapos2.mjs", encoding="utf-8").read()
+start = src.index("const READS = () => [")
+end = src.index("];", start) + 2
+new_reads = '''const READS = () => [
+  // Birleşik D (8) — değişen / dokunulan okuyucular: Rapor Merkezi Açık Faturalar (devir iade kolu returns: true), Alacak Yaşlandırma (şüpheli devir satırının vadesi), Genel Bakış
+  // nakit akışı (açık kalem / yaşlandırma okuyucusu), Genel Bakış, Cari Listesi, Mutabakat (karşılaştırma için).
+  ["acikFaturalar", "/api/workspace/report-center/acik-faturalar"],
+  ["alacakYaslandirma", "/api/workspace/report-center/alacak-yaslandirma"],
+  ["nakitAkisi", "/api/workspace/overview/nakit-akisi?preset=next30&overdue=1"],
+  ["genelBakis", "/api/workspace/overview"],
+  ["cariListesi", "/api/workspace/accounts"],
+  ["mutabakat", "/api/workspace/ledger/integrity"],
+];'''
+src = src[:start] + new_reads + src[end:]
+src = "// Birleşik D (8) hız — KTA-POS2'nin olc-ktapos2.mjs'inden READS listesi değiştirilerek (uyarla-hiz.py); gerisi AYNEN.\n" + src
+open("/root/destek-ortam/birlesik-d/betik/olc-birlesik-d.mjs", "w", encoding="utf-8").write(src)
+print("ok", src.count("READS()"))

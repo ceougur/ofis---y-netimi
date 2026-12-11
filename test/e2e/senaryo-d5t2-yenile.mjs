@@ -412,15 +412,22 @@ try {
   await page.click("#hof-archive-bar [data-renew-finish]");
   await page.waitForSelector(`${TOP} [data-answer="yes"]`);
   await Promise.all([page.waitForURL(/admin\.html/), page.click(`${TOP} [data-answer="yes"]`)]);
-  await page.waitForSelector('#adm-devir [data-devir-yenile-durum="stopped"]', { timeout: 180000 });
+  // son-mm1 (S-MS-1 = A): takas başlamadan duran Bitir oturumu AÇIK bırakır ("Devri Yenileme Durdu" kartı); nedenler ve çakışma listesi aynı kartta.
+  await page.waitForSelector('#adm-devir [data-devir-yenile-durum="durdu"]', { timeout: 180000 });
   const isDurdu = await must("durmuş iş", api.get(`/api/admin/devir/yenile/${isId}`));
   const tl = minor => (minor / 100).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const satirlar = await page.$$eval("#adm-devir [data-devir-cakisma-listesi] tbody tr", rows => rows.map(row => row.textContent.replace(/\s+/g, " ").trim()));
   const c0 = (isDurdu.cakisma || [])[0] || {};
   ok(satirlar.length === (isDurdu.cakisma || []).length && satirlar.length >= 1 && satirlar[0].includes("Tahsilat") && satirlar[0].includes(tl(c0.bagliMinor)) && satirlar[0].includes(c0.yeniMinor == null ? "Kalmadı" : tl(c0.yeniMinor)), `çakışma listesi ekranda = iş (${JSON.stringify(satirlar)}; bağlı ${c0.bagliMinor}, yeni ${c0.yeniMinor})`);
-  ok(/Ne Oldu/.test(await text(page, '#adm-devir [data-devir-yenile-durum="stopped"]')) && !/yenile:|cakisma/.test(await text(page, '#adm-devir [data-devir-yenile-durum="stopped"]')), "çakışma nedeni dört alanla, iç kod yok");
+  ok(/Ne Oldu/.test(await text(page, '#adm-devir [data-devir-yenile-durum="durdu"]')) && !/yenile:|cakisma/.test(await text(page, '#adm-devir [data-devir-yenile-durum="durdu"]')), "çakışma nedeni dört alanla, iç kod yok");
+  ok(isDurdu.state === "oturum", `çakışma: oturum açık kalır (${isDurdu.state})`);
   ok(dataDigest(liveOf(co)) === live3 && fileSha(archiveOf(co)) === arch3, "çakışma: canlı ve arşiv bayt bayt aynı");
   await shot("13b-cakisma");
+  // Açık kalan oturum Vazgeç ile kapatılır (sonraki adımlar tek kilidi bekler).
+  await page.click("#adm-devir [data-devir-yenile-vazgec]");
+  await page.click(`${TOP} [data-answer="yes"]`);
+  await page.waitForSelector('#adm-devir [data-devir-yenile-durum="stopped"]', { timeout: 60000 });
+  ok(dataDigest(liveOf(co)) === live3 && fileSha(archiveOf(co)) === arch3, "çakışmadan sonra Vazgeç: canlı ve arşiv bayt bayt aynı");
 
   // ---------- 001: Devri Yenile açık (D4c TUR 3 + D5 TUR 3: düğme arşiv satırının yenile alanından; 001 'hazir') ----------
   await must("seçim 001", api.post("/api/companies/select", { id: "sirket-001" }));

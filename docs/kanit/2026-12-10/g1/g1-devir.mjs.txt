@@ -1,0 +1,76 @@
+// G1 devirli hâl ((4)): FILE (sqlite.gz) ROOT kodunda NOW (05.01.2027) anında açılır, dondurma beklenir. Seçenek OPT ile: (1) ön izleme + devir denemesi (uygula-dene) — durma iletisi AYNEN;
+// (2) Kural Farkı Düzeltme Fişi (programın API'si: ön izleme → onay) yazılır; (3) yeniden ön izleme + kuru koşu → durum / nedenler AYNEN; (4) tamamlanırsa takas + yeniden açılış, devirli ↔ devirsiz
+// (aynı dosya, fiş yazılmış, devirsiz kopya) cari tarafı karşılaştırması. Kullanım: ROOT=<kod> FILE=<sqlite.gz> OPT=borc-alacak|sadece-bakiye node g1-devir.mjs
+import { randomUUID } from "node:crypto";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { gunzipSync } from "node:zlib";
+const ROOT = process.env.ROOT;
+const OPT = process.env.OPT || "borc-alacak";
+const { boot, must } = await import(`${ROOT}/test/banka-210-ortak.mjs`);
+const { previewOf, startApply, waitApply, NOW } = await import(`${ROOT}/test/fixtures/devir-d4b1-ortak.mjs`);
+const { restart, takas } = await import(`${ROOT}/test/fixtures/devir-d4b2-ortak.mjs`);
+const NAME = "Haziran Öğrencisi";
+const open = async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "g1-devir-"));
+  const dataDir = path.join(root, "data");
+  mkdirSync(dataDir, { recursive: true });
+  writeFileSync(path.join(dataDir, "destekofis.sqlite"), gunzipSync(readFileSync(process.env.FILE)));
+  const side = await boot({ dataDir, backupDir: path.join(root, "backups"), now: NOW, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+  await side.app.context.ledger.snapshots.runPending();
+  return side;
+};
+const say = obj => console.log(JSON.stringify(obj));
+const fis = async api => {
+  const view = await api.get("/api/admin/ledger/rule-diff-correction");
+  say({ adim: "Kural Farkı Düzeltme ön izleme", status: view.status, disabled: view.data?.disabled, reason: view.data?.reason, lines: (view.data?.lines || []).map(l => [l.account, l.sub, l.debit, l.credit]), date: view.data?.date });
+  if (view.status !== 200 || view.data.disabled) return false;
+  const post = await api.post("/api/admin/ledger/rule-diff-correction", { confirm: true, digest: view.data.digest, requestId: randomUUID() });
+  say({ adim: "Kural Farkı Düzeltme Fişi yaz", status: post.status, data: JSON.stringify(post.data).slice(0, 300) });
+  return post.status === 200;
+};
+const view = async api => {
+  const account = (await must("cariler", api.get("/api/workspace/accounts?status=all"))).accounts.find(row => row.name === NAME);
+  const card = await must("cari kartı", api.get(`/api/workspace/accounts/${account.id}`));
+  const mizan = (await must("Cari Mizanı", api.get("/api/workspace/report-center/mizan?from=2027-01-01&to=2027-01-31"))).rows.find(row => row[1] === NAME);
+  const ekstre = await must("Cari Ekstre", api.get(`/api/workspace/report-center/cari-ekstre?from=2027-01-01&to=2027-01-31&account=${account.id}`));
+  const yas = (await must("Alacak Yaşlandırma", api.get("/api/workspace/report-center/alacak-yaslandirma"))).rows.find(row => row.includes(NAME));
+  const integ = await must("Mutabakat", api.get("/api/workspace/ledger/integrity"));
+  return { bakiye: account.balance, kart: card.totals?.balance, mizan: mizan?.slice(2), ekstreSonBakiye: ekstre.rows.at(-1)?.at(-1), yaslandirma: yas, mutabakat: integ.ok, kirmizi: (integ.failures || []).map(f => [f.code, f.difference ?? null]) };
+};
+const kaynak = await open();
+const api = kaynak.api;
+const p1 = await previewOf(api, { option: OPT });
+say({ adim: "ön izleme 1", state: p1.state, error: p1.error ? JSON.stringify(p1.error).slice(0, 600) : "" });
+if (p1.state === "done") {
+  const s1 = await startApply(api, { previewId: p1.id, option: OPT });
+  say({ adim: "devir denemesi 1 (fişsiz)", status: s1.status, data: JSON.stringify(s1.data) });
+}
+const yazildi = await fis(api);
+const p2 = await previewOf(api, { option: OPT });
+say({ adim: "ön izleme 2 (fişten sonra)", state: p2.state, error: p2.error ? JSON.stringify(p2.error).slice(0, 600) : "" });
+let tamam = false;
+if (p2.state === "done") {
+  const s2 = await startApply(api, { previewId: p2.id, option: OPT });
+  say({ adim: "kuru koşu 2 (fişten sonra)", status: s2.status, data: s2.status === 200 ? "" : JSON.stringify(s2.data) });
+  if (s2.status === 200) {
+    const job = await waitApply(api, s2.data.id);
+    say({ adim: "kuru koşu 2 sonucu", state: job.state, nedenler: job.nedenler || null, error: job.error || null });
+    tamam = job.state === "done";
+  }
+}
+if (tamam && yazildi) {
+  const devirsiz = await open();
+  await fis(devirsiz.api);
+  const done = await takas(api, { option: OPT });
+  say({ adim: "takas", state: done.job.state, nedenler: done.job.nedenler || null });
+  if (done.job.state === "done") {
+    const devirli = await restart(kaynak);
+    await devirli.app.context.ledger.snapshots.runPending();
+    const a = await view(devirsiz.api);
+    const b = await view(devirli.api);
+    say({ adim: "devirli ↔ devirsiz", esit: JSON.stringify(a) === JSON.stringify(b), devirsiz: a, devirli: b });
+  }
+}
+process.exit(0);

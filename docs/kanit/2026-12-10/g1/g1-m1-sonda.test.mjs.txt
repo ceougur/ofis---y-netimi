@@ -1,0 +1,58 @@
+// 2.5.2 G1 (BM-DKA1213-1, BM-G1-0; KULLANICI KARARI S-DKA611-1 = A'nın eksik uygulanan 'ikisi de içeride' alt sınıfı; öneri KTA-2 (c)): Kayıt Tarihi VE yükleme günü 2.5.0'dan önce (2.4.9
+// kuralıyla) kilitlenmiş dönemin İÇİNDE olan Excel kartında "Excel'de ödenmiş" kısım cari tarafta da eski yerinde (yükleme gününde) kalır — kilitli dönemin Cari Mizanı = Hesap 120, Cari Ekstre'de
+// satır 2.5.1'deki gibi 20.11'de; Ana Defter (yevmiye, Hesap Planı Mizanı, Kural Değişikliği Farkı) DEĞİŞMEZ. Dört sınıf BİRLİKTE (ders 59): (a) Kayıt Tarihi kilidin içinde, yükleme dışında (TUR 13
+// O1); (b) 2.5.1'de kilitlenmiş (S-SUR7-2 = A — Kayıt Tarihi'nde); 'ikisi de içeride' (G1); kilitsiz dosya (S-SUR7-2 = A). Veri programın GERÇEK eski koduyla üretildi
+// (fixtures/kta2-g1/uretim.json, fixtures/d4a13-dka611/uretim.json). KÂHİN: 'ikisi de içeride' ve (a) için v2.5.1'in GERÇEK kodunun okuması (cari tarafı); (b), kilitsiz ve bütün sınıfların Ana
+// Defter'i için taban (t252-g1-taban) okuması (docs/kanit/2026-12-10/g1/matris-*.txt) — program bu ağaçta yazılmadan önce okundu.
+// DERS 59 — hangi yanlış kod bu testi geçerdi?
+// - seçenek hiç verilmez (= taban): G1'de KIRMIZI (30.06 Cari Mizanı Alacak 600 ↔ 0; satır 15.06 ↔ 20.11).
+// - seçenek Ana Defter çağrısına da verilir: cari sayıları geçer; G1'in Mutabakat [Kural Değişikliği Farkı 2.400] iddiası ve Ana Defter satırları yakalar.
+// - seçenek her kartta (bölge denetimi olmadan) eski yere koyar (2.5.1 davranışı): (b) ve kilitsizde KIRMIZI (Alacak 0 ↔ 600; satır 15.06 ↔ yükleme günü).
+// - cari tarafı çağrılarından biri seçeneği almaz: ledgerPlansByAccount → Cari Mizanı / Cari Ekstre / Alacak Yaşlandırma okuması; ledgerPlansOf → harita eşdeğerliği; forAccount → cari kartı
+//   açılış günü — her biri ayrı bir iddiada KIRMIZI.
+// - kilit kaldırılıp 2.5.x kuralıyla yeniden konmuş G1 dosyası (eski kurallı bölge yok): yeni kural (S-SUR7-2 = A) — 'bölgeye bakmadan kilit var mı' kodu burada KIRMIZI.
+// - 'GERÇEKTEN var' koşulu atlanır / 'hepsi' → 'biri': kilitli dönemde Kayıt Tarihi olan kart yüklenemez, silinemez, Silinenler'den dönemez (program reddeder — docs/kanit/2026-12-10/g1/sonda-UTC.txt);
+//   donmuş defterde maddesi OLMAYAN 'içeride' kart API ile kurulamıyor → bu dosyalarda ayırt EDİLMEZ (raporda MUTANT TABLOSU: ulaşılamaz durum).
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
+import { after, describe, it } from "node:test";
+import { boot, must } from "./banka-210-ortak.mjs";
+import { applyDry, NOW, previewOf, startApply } from "./fixtures/devir-d4b1-ortak.mjs";
+import { restart, takas } from "./fixtures/devir-d4b2-ortak.mjs";
+import { removeTestDir } from "./helpers.mjs";
+import { createAccountLines } from "../server/lib/account-lines.mjs";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ENV = { HUKUK_LICENSE_URL: "http://127.0.0.1:9" };
+const DEC = { time: "2026-12-05T10:00:00+03:00", fixed: true };
+const NAME = "Haziran Öğrencisi";
+const roots = [];
+const sides = [];
+const TL = n => `${n},00 TL`;
+
+/** Dosyayı açar ve açılışın bekleyen 2.4.9 dondurmasının BİTMESİNİ bekler (BM-CI1161-1: Kural Değişikliği Farkı ancak dondurma bitince görünür). */
+async function open(rel, now) {
+  const root = mkdtempSync(path.join(tmpdir(), "kta2-g1-"));
+  roots.push(root);
+  const dataDir = path.join(root, "data");
+  mkdirSync(dataDir, { recursive: true });
+  writeFileSync(path.join(dataDir, "destekofis.sqlite"), gunzipSync(readFileSync(path.join(HERE, "fixtures", rel))));
+  const side = await boot({ dataDir, backupDir: path.join(root, "backups"), now, env: ENV });
+  sides.push(side);
+  await side.app.context.ledger.snapshots.runPending();
+  return side;
+}
+
+
+after(async () => { for (const side of sides) await side?.server?.app?.close?.().catch?.(() => {}); for (const root of roots) removeTestDir(root); });
+it("sonda", async () => {
+  const side = await open("kta2-g1/v249-g1-251.sqlite.gz", DEC);
+  const fark = await must("Kural Farkı Düzeltme", side.api.get("/api/admin/ledger/rule-diff-correction"));
+  const d = side.app.context.ledger.snapshots.ruleDiff({ detail: true });
+  console.log("SONDA " + JSON.stringify({ farkKeys: Object.keys(fark), fark, detail: d.entries, balances: d.balances }));
+});

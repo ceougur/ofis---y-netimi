@@ -68,9 +68,12 @@ export function commissionByPos(store, { events = null } = {}) {
  * Alt Hesap Mizanı'nın 108.POS düzeltmesi (Ana Defter'in maddeleriyle aynı yerleşim): POS → { opening, debit, credit } (kuruş, eklenecek fark). Satış günü maddesi: Σσ > 0 alacak,
  * < 0 borç. Gün fişi: saklı 108 satırı (alacak yönlü işaretli v) türetmede v − S → sütun farkı. from'dan önceki maddeler devire (net), to'dan sonrakiler okunmaz.
  */
-export function commissionTrial(store, { from = "", to = "" } = {}) {
+export function commissionTrial(store, { from = "", to = "", devirBase = "" } = {}) {
   const out = new Map();
   if (!commissionReady(store)) return out;
+  // KTA-X (devir tabanı): K'de bankaya geçmemiş POS kaydının ≤K satış günü maddesi yeni yılda devrin gününe (K+1) taşınır (Ana Defter'deki gibi — routes/ledger.mjs rows; karşılığı 519).
+  const kept = devirBase ? devirPosTraceOf(store, devirBase).sales : null;
+  const keptDay = devirBase ? dayAfterOf(devirBase) : "";
   const cell = posId => {
     if (!out.has(posId)) out.set(posId, { opening: 0, debit: 0, credit: 0 });
     return out.get(posId);
@@ -84,9 +87,9 @@ export function commissionTrial(store, { from = "", to = "" } = {}) {
       row.credit += credit;
     }
   };
-  for (const row of store.all(`SELECT s.pos_id AS posId, s.date, SUM(${SIGMA_SQL}) AS minor FROM pos_sales s CROSS JOIN pos_items i ON i.sale_id = s.id WHERE ${SCOPE} GROUP BY s.id`)) {
+  for (const row of store.all(`SELECT s.id, s.pos_id AS posId, s.date, SUM(${SIGMA_SQL}) AS minor FROM pos_sales s CROSS JOIN pos_items i ON i.sale_id = s.id WHERE ${SCOPE} GROUP BY s.id`)) {
     const minor = Number(row.minor) || 0;
-    if (minor) place(row.posId, row.date, minor < 0 ? -minor : 0, minor > 0 ? minor : 0);
+    if (minor) place(row.posId, kept?.has(row.id) ? keptDay : row.date, minor < 0 ? -minor : 0, minor > 0 ? minor : 0);
   }
   for (const row of store.all(`SELECT k.posId, e.date, k.minor, COALESCE((SELECT SUM(CASE x.side WHEN 'C' THEN x.try_minor ELSE -x.try_minor END) FROM bank_lines x WHERE x.event_id = k.eventId AND x.role = 'pos'), 0) AS v
       FROM (${settledSql()}) k CROSS JOIN fin_events e ON e.id = k.eventId`)) {
@@ -97,5 +100,40 @@ export function commissionTrial(store, { from = "", to = "" } = {}) {
     const debit = Math.max(s - v, 0) - Math.max(-v, 0);
     place(row.posId, row.date, debit, credit);
   }
+  return out;
+}
+
+export const dayAfterOf = day => {
+  const date = new Date(`${day}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + 1);
+  return date.toISOString().slice(0, 10);
+};
+/**
+ * KTA-X (S-D4A11-2 = A; devir tabanı): yeni yılda K'de bankaya geçmemiş POS kaydının ≤K izi — lib/devir/apply.mjs keepPosTrace. rows: izin modül satırları (cari satırı devir_role 'pos';
+ * taksit kartı satırı devir_run dolu ve ≤ taban, olayı bir POS kaydının) — { posId, date, minor (işaretli brüt: tahsilat artı, iade eksi) }; sales: izi kalan kayıtlar (işlem başlığı
+ * devir_run dolu, ≤ taban); sigmaMinor: bu kayıtların satış günü komisyonu (kümedeki kalemler; ödeme kuruluşunda 0). Devirsiz dosyada (taban yok) boş. Tek toplu sorgular (kısmi dizinler).
+ */
+export function devirPosTraceOf(store, devirBase) {
+  const out = { rows: [], sales: new Set(), sigmaMinor: 0, grossMinor: 0 };
+  if (!devirBase || !commissionReady(store) || !hasTable(store, "fin_events")) return out;
+  const column = (table, name) => hasTable(store, table) && store.all(`PRAGMA table_info(${table})`).some(row => row.name === name);
+  if (!column("fin_events", "devir_run")) return out;
+  for (const row of store.all("SELECT s.id FROM fin_events f JOIN pos_sales s ON s.event_id = f.id WHERE f.devir_run <> '' AND f.date <= ?", devirBase)) out.sales.add(row.id);
+  if (!out.sales.size) return out;
+  const traceEvents = "SELECT s.event_id FROM fin_events f JOIN pos_sales s ON s.event_id = f.id WHERE f.devir_run <> '' AND f.date <= ?";
+  const reads = [];
+  if (column("account_entries", "devir_role")) reads.push(["SELECT fin_ref AS posId, date, kind, amount FROM account_entries WHERE devir_role <> '' AND devir_role = 'pos'", []]);
+  if (column("plan_entries", "devir_run") && column("plan_entries", "event_id")) reads.push([`SELECT fin_ref AS posId, date, kind, amount FROM plan_entries WHERE devir_run <> '' AND date <= ? AND event_id IN (${traceEvents})`, [devirBase, devirBase]]);
+  // KTA-POS2 (S-KTAPOS-2 = A; göç 67): kayıt (dosya) tahsilatının ve stok satışının bekleyen POS izi (devir_role 'pos'); kayıt tahsilatı giriştir, stok satışı çıkışı tahsilattır.
+  if (column("payments", "devir_role") && column("payments", "fin_ref")) reads.push(["SELECT fin_ref AS posId, date, 'in' AS kind, amount FROM payments WHERE devir_role <> '' AND devir_role = 'pos'", []]);
+  if (column("stock_moves", "devir_role") && column("stock_moves", "fin_ref")) reads.push(["SELECT fin_ref AS posId, date, CASE kind WHEN 'out' THEN 'in' ELSE 'out' END AS kind, amount FROM stock_moves WHERE devir_role <> '' AND devir_role = 'pos'", []]);
+  for (const [sql, args] of reads) {
+    for (const row of store.all(sql, ...args)) {
+      const minor = (row.kind === "out" ? -1 : 1) * Math.round(Math.abs(Number(row.amount) || 0) * 100);
+      out.rows.push({ posId: row.posId, date: row.date, minor });
+      out.grossMinor += minor;
+    }
+  }
+  out.sigmaMinor = Number(store.get(`SELECT COALESCE(SUM(${SIGMA_SQL}), 0) AS n FROM pos_sales s CROSS JOIN pos_items i ON i.sale_id = s.id WHERE ${SCOPE} AND s.event_id IN (${traceEvents})`, devirBase).n) || 0;
   return out;
 }

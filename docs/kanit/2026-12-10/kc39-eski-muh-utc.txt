@@ -1,0 +1,49 @@
+KIRMIZI s191a-b19-bagsiz-pos-iade-devirli A 
+    susmalar(eski): [{"kural": "KD3-1a", "rapor": "g8", "cari": "C1", "tarih": "2027-01-08", "dosya": "canli"}, {"kural": "KD3-1a", "rapor": "af20", "cari": "C1", "tarih": "2027-01-20", "dosya": "canli"}, {"kural": "KD3-1a", "rapor": "g20", "cari": "C1", "tarih": "2027-01-20", "dosya": "canli"}]
+     g8/gecikmis elle 0 
+       eski "YOL HATASI TypeError(\"argument of type 'NoneType' is not iterable\")"
+     g20/gecikmis elle 20000 
+       eski "YOL HATASI TypeError(\"argument of type 'NoneType' is not iterable\")"
+     af20 elle [] 
+       eski null
+KIRMIZI s191b-b19-bagsiz-pos-iade-devirsiz A 
+    susmalar(eski): [{"kural": "KD3-1a", "rapor": "g8", "cari": "C1", "tarih": "2027-01-08", "dosya": "canli"}, {"kural": "KD3-1a", "rapor": "af20", "cari": "C1", "tarih": "2027-01-20", "dosya": "canli"}, {"kural": "KD3-1a", "rapor": "g20", "cari": "C1", "tarih": "2027-01-20", "dosya": "canli"}]
+     g8/gecikmis elle 0 
+       eski "YOL HATASI TypeError(\"argument of type 'NoneType' is not iterable\")"
+     g20/gecikmis elle 20000 
+       eski "YOL HATASI TypeError(\"argument of type 'NoneType' is not iterable\")"
+     af20 elle [] 
+       eski null
+KIRMIZI s192a-b19-kartli-pos-iade-devirli A 
+    susmalar(eski): [{"kural": "KD3-1a", "rapor": "g8", "cari": "C1", "tarih": "2027-01-08", "dosya": "canli"}, {"kural": "KD3-1a", "rapor": "g20", "cari": "C1", "tarih": "2027-01-20", "dosya": "canli"}]
+     g8/gecikmis elle 20000 
+       eski "YOL HATASI TypeError(\"argument of type 'NoneType' is not iterable\")"
+     g20/gecikmis elle 35000 
+       eski "YOL HATASI TypeError(\"argument of type 'NoneType' is not iterable\")"
+KIRMIZI s192b-b19-kartli-pos-iade-devirsiz A 
+    susmalar(eski): [{"kural": "KD3-1a", "rapor": "g8", "cari": "C1", "tarih": "2027-01-08", "dosya": "canli"}, {"kural": "KD3-1a", "rapor": "kt", "cari": "C1", "tarih": "2027-01-08", "dosya": "canli"}, {"kural": "KD3-1a", "rapor": "g20", "cari": "C1", "tarih": "2027-01-20", "dosya": "canli"}]
+     g8/gecikmis elle 20000 
+       eski "YOL HATASI TypeError(\"argument of type 'NoneType' is not iterable\")"
+     g20/gecikmis elle 35000 
+       eski "YOL HATASI TypeError(\"argument of type 'NoneType' is not iterable\")"
+     kt elle {"TK1": {"kapali": false, "taksitler": [{"vade": "2026-11-01", "tutar": 20000, "kalan": 0}, {"vade": "2026-12-01", "tutar": 20000, "kalan": 0}, {"vade": "2027-01-01", "tutar": 20000, "kalan": 20000}]} 
+       eski null
+YESIL s193a-b19-kilit-tahsilattan-once A 
+YESIL s193b-b19-kilit-kaldirilir A 
+YESIL s193c-b19-kilit-araya-alinir A 
+KIRMIZI s193d-b19-kilit-geri-sonra-ileri-sus A 
+    susmalar(eski): null
+     g elle null 
+       eski {"cari": "C1", "tarih": "2026-12-02", "gecikmis": 10000, "supheli": 0, "detay": [{"kalem": "odeme:PI2", "vade": "2026-11-05", "kalan": 10000}]}
+     af elle null 
+       eski []
+YESIL s194a-b19-pos-iade-siniri-kaydin-butunu-devirli A 
+YESIL s194b-b19-pos-iade-siniri-kaydin-butunu-devirsiz A 
+YESIL s195a-b19-kayit-stok-pos-devirli A 
+YESIL s195b-b19-kayit-stok-pos-devirsiz A 
+YESIL s196a-b19-acik-iade-belgesi-devirli A 
+YESIL s196b-b19-acik-iade-belgesi-devirsiz A 
+KIRMIZI s197-b19-kilitsiz-iade-baglar-once A 
+    susmalar(eski): null
+     kt elle {"KS": {"kapali": false, "taksitler": [{"vade": "2027-02-01", "tutar": 20000, "kalan": 0}, {"vade": "2027-03-01", "tutar": 20000, "kalan": 10000}, {"vade": "2027-04-01", "tutar": 20000, "kalan": 20000 
+       eski {"KS": {"kapali": false, "taksitler": [{"vade": "2027-03-01", "tutar": 10000, "kalan": 10000}, {"vade": "2027-04-01", "tutar": 20000, "kalan": 20000}]}}

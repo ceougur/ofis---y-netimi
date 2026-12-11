@@ -153,7 +153,7 @@ async function kos(senaryo) {
   const P = {};
   const ham = {};
   const hatalar = [];
-  const ids = { cari: {}, fatura: {}, faturaTutar: {}, faturaAdet: {}, faturaCari: {}, faturaTur: {}, kart: {}, evrak: {}, seri: {}, aktar: {}, anahtar: {}, hareket: {}, kayitOdeme: {}, yedek: {}, giris: {}, mizan: {}, anahtarSimdi: senaryo.anahtar };
+  const ids = { cari: {}, fatura: {}, faturaTutar: {}, faturaAdet: {}, faturaCari: {}, faturaTur: {}, kart: {}, evrak: {}, seri: {}, aktar: {}, anahtar: {}, hareket: {}, kartHareket: {}, kayitOdeme: {}, yedek: {}, giris: {}, mizan: {}, anahtarSimdi: senaryo.anahtar };
   let urun = null;
   let seri = 0;
   const durum = (adim, r) => {
@@ -483,17 +483,29 @@ async function kos(senaryo) {
           // 2.5.2 SE2 (§47 Y35-10): POS İşlemleri › İade — satış, tahsilat ADIMININ kendi hareket kimliğinden (`account_entries:<id>`; cari / tutarla değil — aynı caride iki POS
           // tahsilatı karışmasın) → POST /bank/pos/sales/:id/refund {amount, date, note} (istemci hof-bank-pos.js İade penceresi). Ret nedeni yanıtın KODUNDAN (nedenYaz).
           const h = ids.hareket[a.tahsilat];
-          const satislar = h ? await api("GET", `/api/workspace/bank/pos/sales?row=${encodeURIComponent(`account_entries:${h.id}`)}`) : null;
+          // 2.5.2 KC-39 eşlemesi (ana oturum): kart_tahsilat {yol: "pos"} adımının satışı taksit hareketinin kimliğinden (`plan_entries:<id>`); cari tahsilatınınki eskisi gibi
+          const kh = h ? null : ids.kartHareket[a.tahsilat];
+          const satir = h ? `account_entries:${h.id}` : kh?.id ? `plan_entries:${kh.id}` : "";
+          const satislar = satir ? await api("GET", `/api/workspace/bank/pos/sales?row=${encodeURIComponent(satir)}`) : null;
           const sale = (satislar?.data?.sales || []).find(x => x.kind === "sale");
-          ham[`iade:${a.id}`] = { tahsilat: a.tahsilat, hareket: h?.id ?? null, satislar: satislar?.status ?? "yok", sale: sale?.id ?? null };
+          ham[`iade:${a.id}`] = { tahsilat: a.tahsilat, hareket: h?.id ?? kh?.id ?? null, satislar: satislar?.status ?? "yok", sale: sale?.id ?? null };
           if (!sale) {
             P[`adim:${a.id}:durum`] = "hata";
-            hatalar.push(`${a.id}: POS satışı bulunamadı (tahsilat ${a.tahsilat}, hareket ${h?.id ?? "yok"})`);
+            hatalar.push(`${a.id}: POS satışı bulunamadı (tahsilat ${a.tahsilat}, hareket ${h?.id ?? kh?.id ?? "yok"})`);
             break;
           }
           const r = await api("POST", `/api/workspace/bank/pos/sales/${sale.id}/refund`, { amount: tlMetin(kurusOf(a.tutar)), date: t, note: a.id });
           durum(a, r);
           nedenYaz(a, r);
+          // 2.5.2 7. adım (KC-38 birleşimi, ana oturum): iade carinin hareketlerine AYRI kalem yazdıysa (S-KC37-1 = B — kilitli dönem tahsilatının kilitten sonraki iadesi;
+          // notu adımın kimliği) kimliği kaydedilir → kâhinin `hareket:<iade>` / takvim / Vade Takip / projeksiyon okumaları bu kalemi bulur (önceden kaydedilmiyordu → "okunamadı").
+          // Ayrı kalem YOKSA (iade faturayı açtı) hata yazılmaz: kâhin o kalemi beklemiyorsa okuma yapılmaz, bekliyorsa fark "okunamadı" olarak kalır (ders 4).
+          const sahip = h || kh; // KC-39: kartlı POS iadesinin ayrı kalemi kartın carisinde aranır
+          if (r.status === 200 && sahip?.cari) {
+            const g = await api("GET", `/api/workspace/accounts/${ids.cari[sahip.cari]}`);
+            const e = (g.data?.entries || []).find(x => x.note === a.id);
+            if (e) ids.hareket[a.id] = { cari: sahip.cari, id: e.id };
+          }
           break;
         }
         case "borc":
@@ -715,10 +727,20 @@ async function kos(senaryo) {
         case "kart_tahsilat": {
           // bakım 17 eşlemesi (yalnız eşleme): adımın fazlasiniAvansYaz alanı = 'Kalanı Aşan Tutar' sorusuna 'Fazlasını Avans Yaz' yanıtı → isteğin overpay alanı; alan yoksa istek eskisi gibi (program kalanı aşan tutarı reddeder).
           // bakım 6 eşlemesi (yalnız eşleme): Taksitler'den açılan kartın (kart_ac) Taksit Tahsilatı — kart kimliği ids.kart'tan; Tablodan Aktar kartı kayıt anahtarıyla (eskisi gibi)
+          // 2.5.2 KC-39 eşlemesi (ana oturum, B2 birleşimi; yalnız eşleme — §51 Y39-1 (iii) dil eki): `yol: "pos"` → Taksit Tahsilatı formunun POS yolu (method "card" + posId,
+          // tek çekim; Kasa'ya yazılmaz — cari `tahsilat {yol: "pos"}` ile aynı istek alanları). Taksit hareketinin kimliği (yanıtın entryId'si) tahsilat_iade için saklanır
+          // (`plan_entries:<id>`); kart hareketi carinin hareketleri arasında olmadığı için ids.hareket'e YAZILMAZ (hareket okumaları değişmez). `yol` yoksa istek eskisi gibi.
+          let pos = null;
+          if (a.yol === "pos") {
+            pos = await posKur();
+            if (!pos) break;
+          }
           const kartId = ids.kart[a.kayit]?.id;
           const planlar = kartId ? [] : (await api("GET", "/api/workspace/plans")).data?.plans || [];
           const pl = kartId ? { id: kartId } : planlar.find(x => x.caseKey === ids.anahtar[a.kayit]);
-          durum(a, await api("POST", `/api/workspace/plans/${pl?.id}/entries`, { kind: "in", amount: tlMetin(kurusOf(a.tutar)), date: t, method: "cash", cashForce: true, similarOk: true, ...(a.fazlasiniAvansYaz ? { overpay: true } : {}) }));
+          const r = await api("POST", `/api/workspace/plans/${pl?.id}/entries`, { kind: "in", amount: tlMetin(kurusOf(a.tutar)), date: t, method: pos ? "card" : "cash", ...(pos ? { posId: pos, installments: 1 } : {}), cashForce: true, similarOk: true, ...(a.fazlasiniAvansYaz ? { overpay: true } : {}) });
+          durum(a, r);
+          if (pos && r.status === 200) ids.kartHareket[a.id] = { cari: ids.kart[a.kayit]?.cari, id: r.data?.entryId ?? null };
           break;
         }
         case "geri_al": {
@@ -1341,7 +1363,7 @@ const YAPIM_UYGULANIR = !LEGACY && KURAL === "2.5.0";
 const YAPIM_YAZ = argv.includes("--yapim-asamasi-yaz");
 if (YAPIM_YAZ && !(YAPIM_UYGULANIR && VARSAYILAN)) throw new Error("--yapim-asamasi-yaz yalnız varsayılan koşuda (senaryo / tohum / --kural / --legacy verilmeden) çalışır");
 const YAPIM_YOLU = process.env.KAHIN_YAPIM_ASAMASI || path.join(HERE, "YAPIM-ASAMASI.json"); // KAHIN_YAPIM_ASAMASI: yalnız mekanizmanın kendi denemesi için başka liste
-const YAPIM_PAKETLER = ["Ç5-A", "Ç5-B tur 2", "Ç5-C", "eşleme", "Ç7b", "S255 izleyen tur 4", "Değersiz sınırı tur 2", "Kilit paketi", "Cari kâhini 34", "Mahsup Et sınırı (soru)", "Cari kâhini 35", "K1–K5 birleşik tur", "Gider Ödemesi (GÖ)", "KİLİT TUR 4b-2: S-KLDK-2", "KİLİT TUR 4b-2: S-K3-1", "Cari kâhini 36", "KTA-2 — S-K4B3-2 = B borç sırası (d81)", "KC-38 — d81 kart gösterimi", "AYRIŞTIRILMADI"]; // 2.5.2 KC-37 birleşimi (BM-KC37-D81): d81'in iki paketi — program hatası KTA-2'ye, kart toplamı kâhin kalıntısı KC-38'e; 2.5.2 birleşimi (2.5.1 BM-KS-1; "Cari kâhini 35" — BM-252-YA-2: SK-63 = C susması bakım 35'te; "K1–K5 birleşik tur" — 2.5.1 BM-KS-2: d71 taksit kartı Toplam / Ödenen kilit tur 2 kodunda da sürüyor): "Değersiz sınırı tur 2", "Kilit paketi", "Cari kâhini 34", "Mahsup Et sınırı (soru)" — sürücü eşlemesinin ayrım etiketleri (docs/kanit/2026-11-28/kseml-arac/etiketle.py); bakım 24: "Ç7b" — S234 / S237 kart küçülmesinin programda henüz yapılmayan kısmı (girdi §1 (e) / (f)); bakım 28: "S255 izleyen tur 4" — S255 = A'nın kodu (ayrı kod turu; görev metni)
+const YAPIM_PAKETLER = ["Ç5-A", "Ç5-B tur 2", "Ç5-C", "eşleme", "Ç7b", "S255 izleyen tur 4", "Değersiz sınırı tur 2", "Kilit paketi", "Cari kâhini 34", "Mahsup Et sınırı (soru)", "Cari kâhini 35", "K1–K5 birleşik tur", "Gider Ödemesi (GÖ)", "KİLİT TUR 4b-2: S-KLDK-2", "KİLİT TUR 4b-2: S-K3-1", "Cari kâhini 36", "KTA-2 — S-K4B3-2 = B borç sırası (d81)", "KC-38 — d81 kart gösterimi", "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)", "Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi)", "AYRIŞTIRILMADI"]; // 2.5.2 7. adım (BM-S7C-KAHIN): ayrı POS iadesi kaleminin Kalan'ı ve d82 gerilemesi birleşik düzeltme turuna; 2.5.2 KC-37 birleşimi (BM-KC37-D81): d81'in iki paketi — program hatası KTA-2'ye, kart toplamı kâhin kalıntısı KC-38'e; 2.5.2 birleşimi (2.5.1 BM-KS-1; "Cari kâhini 35" — BM-252-YA-2: SK-63 = C susması bakım 35'te; "K1–K5 birleşik tur" — 2.5.1 BM-KS-2: d71 taksit kartı Toplam / Ödenen kilit tur 2 kodunda da sürüyor): "Değersiz sınırı tur 2", "Kilit paketi", "Cari kâhini 34", "Mahsup Et sınırı (soru)" — sürücü eşlemesinin ayrım etiketleri (docs/kanit/2026-11-28/kseml-arac/etiketle.py); bakım 24: "Ç7b" — S234 / S237 kart küçülmesinin programda henüz yapılmayan kısmı (girdi §1 (e) / (f)); bakım 28: "S255 izleyen tur 4" — S255 = A'nın kodu (ayrı kod turu; görev metni)
 const OKUMA_ONEKI = "OKUMA HATASI: ";
 const YAPIM_ALANLAR = ["senaryo", "anahtar", "beklenen", "program", "sinif", "kural", "paket"];
 function yapimYukle() {

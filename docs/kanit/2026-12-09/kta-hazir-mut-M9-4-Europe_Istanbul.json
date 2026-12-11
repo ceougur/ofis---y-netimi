@@ -1,0 +1,83 @@
+{
+  "ad": "kta-hazir-mut-M9-4-Europe_Istanbul",
+  "komut": "node --test --test-reporter=tap test/devir-kta-is9-mahsup.test.mjs test/devir-kta-v251.test.mjs test/devir-kta-yenile-geri-al.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1422 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-09T14:56:58.277Z",
+  "sure_sn": 5.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 14,
+    "gecen": 4,
+    "basarisiz": 10,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 10 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatır (devirli = devirsiz) › A — tam kapama: 05.01 alış 600, Mahsup 600 (kalem S1) → alış 0 / 600 / [Mahsup 600]; S1 kalanı 600; bakiye 900; 120 = 1.500",
+      "konum": "test/devir-kta-is9-mahsup.test.mjs:97:3",
+      "hata": "devirli: alış faturası kapanmalı (açık) — {\"acik\":600,\"odenen\":0,\"durum\":\"overdue\",\"kapatan\":[]} · 600 !== 0 (beklenen 0, gelen 600)"
+    },
+    {
+      "ad": "KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatır (devirli = devirsiz) › B — kısmi + ikinci Mahsup: 06.01 alış 960; Mahsup 400 → 560 / 400 (S1 kalanı 200); Mahsup 200 → 360 / 600, S1 tükenir (aday kaybolur), fazlası 409",
+      "konum": "test/devir-kta-is9-mahsup.test.mjs:120:3",
+      "hata": "devirli kısmi: {\"alis\":{\"acik\":960,\"odenen\":0,\"durum\":\"overdue\",\"kapatan\":[]},\"s1\":200} · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatır (devirli = devirsiz) › C — Mahsup satırı silinince alış faturası yeniden açılır: 400'lük satır silinir → 760 / 200; S1 kalanı 400 (aday geri gelir)",
+      "konum": "test/devir-kta-is9-mahsup.test.mjs:145:3",
+      "hata": "devirli: {\"sil\":200,\"alis\":{\"acik\":960,\"odenen\":0,\"durum\":\"overdue\",\"kapatan\":[]},\"s1\":400,\"bakiye\":-60} · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatır (devirli = devirsiz) › D — ters yön: ≤K açık ALIŞ (Alacak Yaz kalemi 960) ↔ 07.01 satış 360, Mahsup satış sayfasından → satış 0 / 360; alış kalemi kalanı 600",
+      "konum": "test/devir-kta-is9-mahsup.test.mjs:160:3",
+      "hata": "devirli: {\"kayit\":[200,\"\"],\"etiket\":\"Alacak Yaz\",\"satis\":{\"acik\":360,\"odenen\":0,\"durum\":\"overdue\",\"kapatan\":[]},\"p0\":600,\"bakiye\":-600} · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatır (devirli = devirsiz) › E — karşı belgenin sayfası: devirsizde Mahsup ≤K satışın (S2) sayfasından; devirlide S2 arşivde (404) → yeni alışın sayfasından; ikisinde alış 0 / 120, S2 kalanı 180",
+      "konum": "test/devir-kta-is9-mahsup.test.mjs:175:3",
+      "hata": "devirli: {\"kayit\":[200,\"\"],\"alis\":{\"acik\":120,\"odenen\":0,\"durum\":\"overdue\",\"kapatan\":[]},\"s2\":180} · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatır (devirli = devirsiz) › G — K+1'de kilit (10.01.2027; KİLİT 4b-3 devir dalı): faturaların durumu değişmez; kilitli Mahsup silinemez",
+      "konum": "test/devir-kta-is9-mahsup.test.mjs:205:3",
+      "hata": "devirli: {\"kilit\":200,\"sil\":409,\"pa\":{\"acik\":600,\"odenen\":0,\"durum\":\"overdue\",\"kapatan\":[]},\"pb\":{\"acik\":960,\"odenen\":0,\"durum\":\"overdue\",\"kapatan\":[]},\"sy\":{\"acik\":360,\"odenen\":0,\"durum\":\"overdue\",\"kapatan\":[]},\"pc\":{\"acik\":120,\"odenen\":0,\"durum\":\"overdue\",\"kapatan\":[]}} · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatır (devirli = devirsiz) › H — bütünlük (invoice:offset) temiz; Açık Faturalar / Alacak Yaşlandırma özetleri, cari kartı ve 120 devirli = devirsiz (120 = 420)",
+      "konum": "test/devir-kta-is9-mahsup.test.mjs:229:3",
+      "hata": "devirli: Açık Faturalar'da yalnız kısmi alış (PA ve PC kapalı) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-HAZIR — v2.5.1'in gerçek verisinde İş 9 (Mahsup Et devir kalemi) ve KS36-2 (sıfır bakiyeli carinin türü) › İş 9: yeni yılın alışı (600) ≤K satışın devir kalemiyle Mahsup → alış 0 / 600; bakiye 600 — devirli = devirsiz",
+      "konum": "test/devir-kta-v251.test.mjs:87:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-HAZIR — İş 9 + KS36-2: Devri Yenile ve Devri Geri Al › devirden sonra: alış 0 / 600 (Mahsup devir kalemiyle); Z türü 409 devir-account-type; işaret 1 (bu çalışmanın)",
+      "konum": "test/devir-kta-yenile-geri-al.test.mjs:61:3",
+      "hata": "{\"alis\":[600,0],\"offset\":[{\"tur\":\"entry\",\"karsi\":\"devir-2026-kalem-inv:invoice-6bd93d6c-dfd5-41cd-b2b1-98bff549ac51\",\"amount\":600}],\"kalem\":[{\"id\":\"devir-2026-kalem-inv:invoice-6bd93d6c-dfd5-41cd-b2b1-98bff549ac51\",\"amount\":1200,\"run\":\"devir-2026-8e9e9416\"}],\"tur\":[409,\"devir-account-type\"],\"isaret\":[{\"id\":\"account-87a4a8a7-7a90-49fc-b284-0796aa9a31ba\",\"field\":\"type\",\"run\":\"devir-2026-8e9e9416\"}],\"runs\":[\"devir-2026-8e9e9416\"]} · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-HAZIR — İş 9 + KS36-2: Devri Yenile ve Devri Geri Al › Devri Yenile (düzeltmesiz bitir) → kalem kimliği AYNI, Mahsup bağı korunur (alış 0 / 600); işaret yeni çalışmayla TEK; tür yine 409",
+      "konum": "test/devir-kta-yenile-geri-al.test.mjs:69:3",
+      "hata": "{\"alis\":[600,0],\"offset\":[{\"tur\":\"entry\",\"karsi\":\"devir-2026-kalem-inv:invoice-6bd93d6c-dfd5-41cd-b2b1-98bff549ac51\",\"amount\":600}],\"kalem\":[{\"id\":\"devir-2026-kalem-inv:invoice-6bd93d6c-dfd5-41cd-b2b1-98bff549ac51\",\"amount\":1200,\"run\":\"devir-2026-44ca7e8c\"}],\"tur\":[409,\"devir-account-type\"],\"isaret\":[{\"id\":\"account-87a4a8a7-7a90-49fc-b284-0796aa9a31ba\",\"field\":\"type\",\"run\":\"devir-2026-44ca7e8c\"}],\"runs\":[\"devir-2026-44ca7e8c\"]} · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/s/464153500745/scratchpad/kta-hazir/kanit-mut/2026-12-09/kta-hazir-mut-M9-4-Europe_Istanbul.log",
+  "klasor": "/dev/shm/kta-hazir-eski",
+  "ham_cikti_sha256": "580bd70a75d6153a32fc9e81be30d48229ba0ca008afce87982317dd7505ee04",
+  "ham_cikti_bayt": 21320
+}

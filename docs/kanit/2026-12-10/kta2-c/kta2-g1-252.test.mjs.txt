@@ -1,0 +1,160 @@
+// 2.5.2 KTA-2 (c) — G1 (BM-DKA1213-1; KULLANICI KARARI S-DKA611-1 = A'nın eksik uygulanan alt sınıfı): Kayıt Tarihi VE yükleme günü 2.5.0'dan önce (2.4.9 kuralıyla) kilitlenmiş dönemin
+// İÇİNDE olan Excel kartında "Excel'de ödenmiş" kısım cari tarafta da eski yerinde (yükleme gününde) kalır — kilitli dönemin Cari Mizanı = Hesap 120, Cari Ekstre'de satır 2.5.1'deki gibi
+// 20.11'de. Dört sınıf BİRLİKTE (ders 59): (a) Kayıt Tarihi kilidin içinde, yükleme dışında (TUR 13 O1); (b) 2.5.1'de kilitlenmiş (S-SUR7-2 = A — Kayıt Tarihi'nde); 'ikisi de içeride' (G1);
+// kilitsiz dosya (S-SUR7-2 = A). Veri programın GERÇEK eski koduyla üretildi (fixtures/kta2-g1/uretim.json, fixtures/d4a13-dka611/uretim.json). Beklenen sayılar: 'ikisi de içeride' ve (a)
+// için v2.5.1'in GERÇEK kodunun okuması; (b) ve kilitsiz için taban (t252-kta2-taban) okuması — KTA-2 raporu G1 TABLOSU.
+// DERS 59 — hangi yanlış kod bu testi geçerdi? Yalnız 'iki yana düşen' kartı eski yerde tutan kod (taban) 'ikisi de içeride'de kırmızı (30.06 Cari Mizanı Alacak 600 ↔ 120 0); her kartı
+// eski yerde tutan kod (2.5.1) (b)'de ve kilitsizde kırmızı (Alacak 0 ↔ Kayıt Tarihi kuralı 600); kilit yerine yalnız 'kilit var mı' bakan kod (b)'de kırmızı; donmuş satırda varlık yerine
+// yalnız tarih bakan kod — Silinenler'den dönen kart — bu dosyalarda ayırt EDİLMEZ (DENENMEYEN; raporda).
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
+import { after, describe, it } from "node:test";
+import { boot, must } from "./banka-210-ortak.mjs";
+import { applyDry, NOW, previewOf, startApply } from "./fixtures/devir-d4b1-ortak.mjs";
+import { restart, takas } from "./fixtures/devir-d4b2-ortak.mjs";
+import { removeTestDir } from "./helpers.mjs";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ENV = { HUKUK_LICENSE_URL: "http://127.0.0.1:9" };
+const DEC = { time: "2026-12-05T10:00:00+03:00", fixed: true };
+const NAME = "Haziran Öğrencisi";
+const roots = [];
+const sides = [];
+const TL = n => `${n},00 TL`;
+
+async function open(rel, now) {
+  const root = mkdtempSync(path.join(tmpdir(), "kta2-g1-"));
+  roots.push(root);
+  const dataDir = path.join(root, "data");
+  mkdirSync(dataDir, { recursive: true });
+  writeFileSync(path.join(dataDir, "destekofis.sqlite"), gunzipSync(readFileSync(path.join(HERE, "fixtures", rel))));
+  const side = await boot({ dataDir, backupDir: path.join(root, "backups"), now, env: ENV });
+  sides.push(side);
+  await side.app.context.ledger.snapshots.runPending();
+  return side;
+}
+
+/** Cari Mizanı ve Hesap 120 (Borç · Alacak · Bakiye) 30.06 / 30.11 / 31.12; kilitli dönemin Cari Ekstresi'nin açılış satırları; cari kartında Excel açılışının günü; bakiye; Mutabakat. */
+async function read(api) {
+  const out = {};
+  for (const to of ["2026-06-30", "2026-11-30", "2026-12-31"]) {
+    const q = `from=2026-01-01&to=${to}`;
+    const cari = (await must("Cari Mizanı", api.get(`/api/workspace/report-center/mizan?${q}`))).rows.find(row => row[1] === NAME);
+    const hesap = (await must("Hesap Planı Mizanı", api.get(`/api/workspace/report-center/hesap-mizani?${q}`))).rows.find(row => row[0] === "120");
+    out[to] = { cari: [cari[4], cari[5], cari[6]], hesap120: [hesap[3], hesap[4], hesap[5]] };
+  }
+  const account = (await must("cariler", api.get("/api/workspace/accounts?status=all"))).accounts.find(row => row.name === NAME);
+  const ekstre = await must("Cari Ekstre", api.get(`/api/workspace/report-center/cari-ekstre?from=2026-01-01&to=2026-11-30&account=${account.id}`));
+  out.ekstreAcilis = ekstre.rows.filter(row => /Açılış/.test(String(row[1]))).map(row => [row[0], row[1], row[4]]);
+  const card = await must("cari kartı", api.get(`/api/workspace/accounts/${account.id}`));
+  out.acilisGunu = (card.ledger || []).filter(line => line.kind === "plan-in").map(line => line.date);
+  out.bakiye = account.balance;
+  const integ = await must("Mutabakat", api.get("/api/workspace/ledger/integrity"));
+  out.mutabakat = (integ.failures || []).map(item => [item.code, item.difference ?? null]);
+  return out;
+}
+
+const ESKI_YER = { cari: [TL("2.400"), TL(0), TL("2.400")], hesap120: [TL("2.400"), TL(0), TL("2.400")] };
+const SINIFLAR = [
+  {
+    ad: "'ikisi de içeride' (G1) — Kayıt Tarihi 15.06 VE yükleme 20.11 2.4.9 kilidinin (30.11) içinde: kilitli dönemde Cari Mizanı = Hesap 120, satır 20.11'de (2.5.1'deki gibi)",
+    dosya: "kta2-g1/v249-g1-251.sqlite.gz",
+    beklenen: {
+      "2026-06-30": ESKI_YER,
+      "2026-11-30": { cari: [TL("2.400"), TL(600), TL("1.800")], hesap120: [TL("2.400"), TL(600), TL("1.800")] },
+      "2026-12-31": { cari: [TL("2.400"), TL(600), TL("1.800")], hesap120: [TL("2.400"), TL(600), TL("1.800")] },
+      ekstreAcilis: [["20.11.2026", "Açılış (devir) · 1. taksit", TL(600)]],
+      acilisGunu: ["2026-11-20"],
+      bakiye: 1800,
+      mutabakat: [["ledger:rule-diff", 2400]],
+    },
+  },
+  {
+    ad: "sınıf (a) — Kayıt Tarihi kilidin içinde, yükleme (03.12) dışında: TUR 13 O1 AYNEN",
+    dosya: "d4a13-dka611/v249-251.sqlite.gz",
+    beklenen: {
+      "2026-06-30": ESKI_YER,
+      "2026-11-30": ESKI_YER,
+      "2026-12-31": { cari: [TL("2.400"), TL(600), TL("1.800")], hesap120: [TL("2.400"), TL(600), TL("1.800")] },
+      ekstreAcilis: [],
+      acilisGunu: ["2026-12-03"],
+      bakiye: 1800,
+      mutabakat: [["ledger:rule-diff", 2400]],
+    },
+  },
+  {
+    ad: "sınıf (b) — 2.5.1'de kilitlenmiş: S-SUR7-2 = A AYNEN (açılış Kayıt Tarihi'nde)",
+    dosya: "d4a13-dka611/v251.sqlite.gz",
+    beklenen: Object.fromEntries([
+      ...["2026-06-30", "2026-11-30", "2026-12-31"].map(to => [to, { cari: [TL("2.400"), TL(600), TL("1.800")], hesap120: [TL("1.800"), TL(0), TL("1.800")] }]),
+      ["ekstreAcilis", [["15.06.2026", "Açılış (devir) · 1. taksit", TL(600)]]],
+      ["acilisGunu", ["2026-06-15"]],
+      ["bakiye", 1800],
+      ["mutabakat", []],
+    ]),
+  },
+  {
+    ad: "kilitsiz dosya (v2.4.9'da aynı gün yüklenmiş, kilit yok): S-SUR7-2 = A AYNEN",
+    dosya: "kta2-g1/v249-kilitsiz-251.sqlite.gz",
+    beklenen: Object.fromEntries([
+      ...["2026-06-30", "2026-11-30", "2026-12-31"].map(to => [to, { cari: [TL("2.400"), TL(600), TL("1.800")], hesap120: [TL("1.800"), TL(0), TL("1.800")] }]),
+      ["ekstreAcilis", [["15.06.2026", "Açılış (devir) · 1. taksit", TL(600)]]],
+      ["acilisGunu", ["2026-06-15"]],
+      ["bakiye", 1800],
+      ["mutabakat", []],
+    ]),
+  },
+];
+
+after(async () => {
+  for (const side of sides) await side?.server?.app?.close?.().catch?.(() => {});
+  for (const root of roots) removeTestDir(root);
+});
+
+describe("KTA-2 (c) G1 — 2.4.9 kilidinin içindeki Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A; dört sınıf birlikte — ders 59)", () => {
+  for (const sinif of SINIFLAR) {
+    it(sinif.ad, async () => {
+      const side = await open(sinif.dosya, DEC);
+      const got = await read(side.api);
+      assert.deepEqual(got, sinif.beklenen, JSON.stringify(got));
+    });
+  }
+  // Devirli dosya (programın KENDİ devri): cari tarafı devirli = devirsiz. 'ikisi de içeride' ve (a) sınıfının devri Kural Değişikliği Farkı ile durur (S-3 = A; düzeltme fişinden sonra
+  // 'Devir Denetimi Tutmadı' — D4a TUR 13 'YENİ BULGU', bu turun dışında) → devirde durma nedeni okunur; (b) ve kilitsiz dosyada devir tamamlanır, cari tarafı devirli = devirsiz.
+  for (const [dosya, ad] of [["kta2-g1/v249-g1-251.sqlite.gz", "'ikisi de içeride'"], ["d4a13-dka611/v251.sqlite.gz", "(b)"], ["kta2-g1/v249-kilitsiz-251.sqlite.gz", "kilitsiz"]]) {
+    it(`devirli dosya — ${ad}`, async () => {
+      const kaynak = await open(dosya, NOW);
+      if (ad === "'ikisi de içeride'") {
+        const preview = await previewOf(kaynak.api);
+        assert.equal(preview.state, "done", JSON.stringify(preview.error || {}).slice(0, 400));
+        const started = await startApply(kaynak.api, { previewId: preview.id });
+        assert.equal(started.status, 409, "Kural Değişikliği Farkı düzeltilmeden devir durur");
+        assert.match(JSON.stringify(started.data), /Kural Değişikliği Farkı/);
+        return;
+      }
+      const dry = await applyDry(kaynak.api, { option: "borc-alacak" });
+      const devirsiz = await open(dosya, NOW);
+      assert.equal(dry.job?.state, "done", JSON.stringify(dry.job?.nedenler || dry.job?.error || {}).slice(0, 900));
+      const done = await takas(kaynak.api);
+      assert.equal(done.job.state, "done", JSON.stringify(done.job.nedenler || done.job.error || {}).slice(0, 900));
+      const devirli = await restart(kaynak);
+      sides.push(devirli);
+      await devirli.app.context.ledger.snapshots.runPending();
+      const view = async api => {
+        const account = (await must("cariler", api.get("/api/workspace/accounts?status=all"))).accounts.find(row => row.name === NAME);
+        const card = await must("cari kartı", api.get(`/api/workspace/accounts/${account.id}`));
+        const mizan = (await must("Cari Mizanı", api.get("/api/workspace/report-center/mizan?from=2027-01-01&to=2027-01-31"))).rows.find(row => row[1] === NAME);
+        const integ = await must("Mutabakat", api.get("/api/workspace/ledger/integrity"));
+        return { bakiye: account.balance, kart: card.totals?.balance, mizanBakiye: mizan?.[6], mutabakat: integ.ok };
+      };
+      const a = await view(devirsiz.api);
+      const b = await view(devirli.api);
+      assert.deepEqual(b, a, `devirli ${JSON.stringify(b)} ↔ devirsiz ${JSON.stringify(a)}`);
+      assert.equal(a.bakiye, 1800);
+    });
+  }
+});

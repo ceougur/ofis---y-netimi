@@ -1,0 +1,16 @@
+#!/bin/bash
+# son-mm1 İŞ 5 — Yenile / durma ekranına dokunan e2e'ler (git grep listesi), iki TZ, sırayla. Kendi kopyaları: v251 (git archive v2.5.1), eski-b2 (t252-b2).
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a17c10861c1ddaad9
+S=/root/destek-ortam/son-mm1
+cd $W || exit 1
+for sc in ${E2E_LISTE:-senaryo-d5t2-yenile senaryo-d5t3-001 senaryo-d5t3-bekleme senaryo-d5t2-v251 senaryo-d5t3-v251 senaryo-d5t2-devirsiz}; do
+  for tz in ${E2E_TZ:-UTC Europe/Istanbul}; do
+    d=$(echo $tz | tr / -)
+    mkdir -p $S/ekran/$sc-$d
+    TZ=$tz LANG=tr_TR.UTF-8 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 TMPDIR=$S/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 EKRAN_DIR=$S/ekran/$sc-$d \
+      D5_V251=$S/v251 ESKI=$S/eski-b2 CIKTI=$S/kanit/$sc-$d-cikti.json \
+      timeout -k 10 1500 bash /root/destek-ortam/yuk-kilit.sh node test/e2e/$sc.mjs > $S/kanit/son-mm1-e2e-$sc-$d.out 2>&1
+    echo "$sc $tz çıkış $? :: $(grep -c '✗' $S/kanit/son-mm1-e2e-$sc-$d.out) ✗ :: $(tail -1 $S/kanit/son-mm1-e2e-$sc-$d.out | cut -c1-200)"
+    grep '✗' $S/kanit/son-mm1-e2e-$sc-$d.out | head -5 | cut -c1-300
+  done
+done
