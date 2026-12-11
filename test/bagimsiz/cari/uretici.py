@@ -7,6 +7,7 @@
   python3 -I test/bagimsiz/cari/uretici.py --tur m2 --tohum 3 --islem 120 > senaryo.json  # bakım 30 (§42): Değersiz sınırı sınıfı (girdi §3 madde 13)
   python3 -I test/bagimsiz/cari/uretici.py --tur c5c --tohum 3 --islem 120 > senaryo.json # bakım 31 (§43): Ödeme Hatırlatma alıcı işlevi
   python3 -I test/bagimsiz/cari/uretici.py --tur m28 --tohum 3 --islem 120 > senaryo.json # bakım 32 (§44): kilit sınırında bağ
+  python3 -I test/bagimsiz/cari/uretici.py --tur k40 --tohum 3 --islem 60 > senaryo.json  # bakım 40 (§52): kilit ↔ taksitli faturanın kendi kartına iade
 
 --tur s1 (24.10.2026, 2.4.5 kâhini): iki müşteri (D, E) + bir tedarikçi (S); Açılış Bakiyesi (vadeli/vadesiz, tedarikçide alacak yönlü), satış ve alış
 faturaları, elle Borç / Alacak (Vade Tarihi, Beklenen Ödeme Tarihi; ara sıra kaydın tarihinden önce ya da biçimsiz → 400 beklenir), KS7 bağsız kapatıcılar (faturasız stok
@@ -800,11 +801,90 @@ def uret_m28(tohum, islem):
     return sen
 
 
+def uret_k40(tohum, islem):
+    """Bakım 40 (§52 Y40-9; girdi §3): her bölüm YENİ bir müşteri — Aralık 2026'da taksitli satış faturası (kendi kartı; adet = taksit sayısı) ya da ara sıra taksitsiz fatura + onu
+    kapsayan Mevcut Borç kartı; ara sıra eski borç (taksitsiz fatura) ve L'den önce bağsız tahsilat; dönem kilidi L = 31.12.2026; faturaya bağlı iade (adet 1 … taksit sayısı — açığın
+    içinde / aşan) çoğunlukla kilitten SONRA yazılır, ara sıra kilitten ÖNCE (tarihi Ocak — kilitsiz yazılan iade); ara sıra kilitten sonra bağsız tahsilat; kontrol k1 (kilitli); kilit
+    kaldırılır / 30.11'e geri alınır / 15.12'ye (fatura ile iade arası) alınır, kontrol k2; ara sıra kilit kalkıkken iadenin iptali, kontrol k2b; kilit yeniden L, kontrol k3. Aynı faturaya
+    EN ÇOK BİR iade (1.6'nın sınıfı — S-DKUD4586E-1 — bilerek kurulmaz). Değişmezler oz-test.py §15'te."""
+    rnd = random.Random(tohum * 7919 + 40)
+    L = "2026-12-31"
+    bugun = rnd.choice(["2027-01-25", "2027-02-15", "2027-03-15", "2027-04-15"])
+    adimlar = []
+    sen = {"dil": M.DIL, "ad": "rastgele-k40-%d" % tohum, "aciklama": "uretici.py --tur k40 --tohum %d --islem %d" % (tohum, islem),
+           "dayanak": "KARARLAR.md §52 (bakım 40); ders 17", "bugun": bugun, "adimlar": adimlar}
+    sayac = [0]
+
+    def ekle(x):
+        sayac[0] += 1
+        x["id"] = "r%03d" % sayac[0]
+        adimlar.append(x)
+        return x
+
+    def g(a, b):
+        return (date(2026, 11, 1) + timedelta(days=rnd.randint(a, b))).isoformat()
+
+    def o(a, b):
+        return (date(2027, 1, 1) + timedelta(days=rnd.randint(a, b))).isoformat()
+
+    once, kilitsiz, sonra, iptal = [], [], [], []
+    n_c = 0
+    while sayac[0] + len(once) + len(kilitsiz) + len(sonra) + len(iptal) + n_c < islem:
+        n_c += 1
+        c = "K%d" % n_c
+        adimlar.append({"id": "c-%d" % n_c, "islem": "cari_ac", "ad": c, "isim": "Rastgele K40 %d Cari %d" % (tohum, n_c), "tarih": "2026-10-01"})
+        n = rnd.randint(2, 4)
+        birim = rnd.randint(1, 6) * 10000
+        tf = g(30, 49)
+        vade = "2027-%02d-01" % rnd.randint(1, 3)
+        mevcut = rnd.random() < 0.15
+        F = "KF%d" % n_c
+        f = {"islem": "fatura", "ad": F, "cari": c, "tutar": tl(n * birim), "adet": n, "tarih": tf}
+        if not mevcut:
+            f["taksit"] = {"sayi": n, "ilkVade": vade}
+        once.append((tf, f))
+        if mevcut:
+            once.append((tf, {"islem": "kart_ac", "ad": "KK%d" % n_c, "cari": c, "tutar": tl(n * birim), "taksit": n, "ilkVade": vade, "tarih": tf, "mevcut": True}))
+        if rnd.random() < 0.5 and not mevcut:  # Mevcut Borç kartı eski borcu da içine alırsa S120 / S200 BİLİNEN SINIR'ı (bu bölümün konusu değil)
+            td = g(0, 45)
+            once.append((td, {"islem": "fatura", "ad": "KD%d" % n_c, "cari": c, "tutar": tl(rnd.randint(1, 10) * 10000), "tarih": td}))
+        if rnd.random() < 0.5:
+            tt = (date.fromisoformat(tf) + timedelta(days=rnd.randint(1, 10))).isoformat()
+            once.append((tt, {"islem": "tahsilat", "cari": c, "tutar": tl(birim * rnd.randint(1, n)), "tarih": tt}))
+        mod = rnd.choices(["kilitli", "kilitsiz", "yok"], weights=[7, 2, 1])[0]
+        if mod != "yok":
+            ti = o(1, 19)
+            iade = {"islem": "iade", "ad": "KI%d" % n_c, "fatura": F, "adet": rnd.randint(1, n), "tarih": ti}
+            (sonra if mod == "kilitli" else kilitsiz).append((ti, iade))
+            if rnd.random() < 0.25:
+                iptal.append((o(20, 23), {"islem": "fatura_iptal", "fatura": iade["ad"], "tarih": None}))
+        if rnd.random() < 0.3:
+            tb = o(1, 22)
+            sonra.append((tb, {"islem": "tahsilat", "cari": c, "tutar": tl(birim * rnd.randint(1, 2)), "tarih": tb}))
+    for _t, x in sorted(once, key=lambda o_: o_[0]):
+        ekle(x)
+    for _t, x in sorted(kilitsiz, key=lambda o_: o_[0]):
+        ekle(x)
+    ekle({"islem": "donem_kilitle", "tarih": L})
+    for _t, x in sorted(sonra, key=lambda o_: o_[0]):
+        ekle(x)
+    adimlar.append({"id": "k1", "islem": "kontrol", "gecikmis": True})
+    ekle({"islem": "donem_kilitle", "tarih": rnd.choice(["", "2026-11-30", "2026-12-15"])})
+    adimlar.append({"id": "k2", "islem": "kontrol", "gecikmis": True})
+    for t_, x in sorted(iptal, key=lambda o_: o_[0]):
+        x["tarih"] = t_
+        ekle(x)
+    adimlar.append({"id": "k2b", "islem": "kontrol", "gecikmis": True})
+    ekle({"islem": "donem_kilitle", "tarih": L})
+    adimlar.append({"id": "k3", "islem": "kontrol", "gecikmis": True})
+    return sen
+
+
 def main(argv):
     tohum = int(argv[argv.index("--tohum") + 1]) if "--tohum" in argv else 1
     islem = int(argv[argv.index("--islem") + 1]) if "--islem" in argv else 60
     tur = argv[argv.index("--tur") + 1] if "--tur" in argv else "ux18"
-    sen = uret_s1(tohum, islem) if tur == "s1" else uret_m2(tohum, islem) if tur == "m2" else uret_c5c(tohum, islem) if tur == "c5c" else uret_m28(tohum, islem) if tur == "m28" else uret(tohum, islem)
+    sen = uret_s1(tohum, islem) if tur == "s1" else uret_m2(tohum, islem) if tur == "m2" else uret_c5c(tohum, islem) if tur == "c5c" else uret_m28(tohum, islem) if tur == "m28" else uret_k40(tohum, islem) if tur == "k40" else uret(tohum, islem)
     sys.stdout.write(json.dumps(sen, ensure_ascii=False, indent=1) + "\n")
     return 0
 

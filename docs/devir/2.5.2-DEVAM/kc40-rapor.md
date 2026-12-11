@@ -86,4 +86,4 @@ Not (ders 38 — kırmızının nedeni): 461 ve 466 elle tabloyu iki biçimde k�
 - kc40-oz-test-utc-2: GEÇTİ 19135/19135, çıkış 0 (15:07–15:14 UTC). İlk koşu kc40-oz-test-utc: 23 başarısız (hepsi G1 — k40 adım sırası; düzeltildi)
 - kc40-oz-test-ist GEÇTİ 19135/19135; yeni mutant ve eski kâhin koşuları iki TZ bitti (ANA YANIT bölümü)
 - G3 iki TZ bitti (BEKLENMEYEN 0)
-- SIRADAKİ: rastgele bölüm, tam mutasyon (UTC)
+- kc40-oz-test-utc-3 (rastgele §15 + k40-24 + mutant 469 ile; bu koşu aynı zamanda TAM MUTASYON UTC) — başlangıç 15:29 UTC — kanıt /root/destek-ortam/kc40/kanit → docs/kanit/2026-12-11/kc40-*

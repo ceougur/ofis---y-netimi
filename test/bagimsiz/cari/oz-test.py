@@ -904,6 +904,85 @@ def main():
                     dur == beklenen and (beklenen == "ok" or ned == "S-KSEML-1"), "durum %r neden %r" % (dur, ned))
     print("  S-KSEML-1 (bakım 34): %d Mahsup Et adımı saf denetlendi" % ks_say)
     denetle("bakım 34 S-KSEML-1 denetimi boş değil", ks_say >= 8, str(ks_say))
+    # 15. bakım 40 (§52 Y40-9; girdi §3): rastgele k40 (tohum 1–20 × 60) — kilit ↔ taksitli faturanın kendi kartına (ve kapsayan Mevcut Borç kartına) iade. SAF değişmezler (model.py'nin
+    #     kural işlevlerinden ayrı; karşılaştırma iki model koşusunun ÇIKTISIYLA): (a) çökmez; (b) bakiye kilitten bağımsız: her kontrolde kilit adımları çıkarılmış KOPYA ile aynı; (c) k1 (kilitli):
+    #     kilitten SONRA yazılmış iadenin taksitli faturasının kendi kartı küçülmez (Toplam = fatura tutarı — S-KS35-2 = A); (d) k2'de kilit faturayı kapsamıyorsa carinin bütün anahtarları
+    #     kilitsiz KOPYA ile aynı ("iade hiç kilitli olmamış gibi" — Y40-3); (e) k3 (aynı kilit yeniden): iptalsiz caride k1 ile aynı (Y40-4), iadesi kilit kalkıkken iptal edilen caride iade +
+    #     iptal çıkarılmış KOPYA'nın k3'ü ile aynı ("iadesiz carideki gibi"); (f) 1.6'nın sınıfı (S-DKUD4586E-1) kurulmaz → BİLİNEN SINIF satırı 0; "1.6 ADAYI" satırları SAYILIR ve yazılır.
+    k40_say, k40_aday = 0, []
+    def _sahip(sen_):
+        s_ = {}
+        for a in sen_["adimlar"]:
+            if a["islem"] in ("fatura", "kart_ac") and a.get("ad"):
+                s_[a["ad"]] = a.get("cari")
+        for a in sen_["adimlar"]:
+            if a["islem"] == "iade" and a.get("ad"):
+                s_[a["ad"]] = s_.get(a.get("fatura"))
+        return s_
+    def _cari_anahtar(out_, sahip_, kontrol_, c_):
+        r_ = {}
+        for k_, v_ in out_.items():
+            p_ = k_.split(":")
+            if p_[0] != kontrol_ or len(p_) < 4:
+                continue
+            o_ = p_[2] if p_[1] == "cari" else sahip_.get(p_[3]) if (p_[1] == "kart" and p_[2] == "fatura") else sahip_.get(p_[2]) if p_[1] in ("fatura", "kart") else None
+            if o_ == c_:
+                r_[":".join(p_[1:])] = v_["b"]
+        return r_
+    for t in range(1, 21):
+        r = subprocess.run([sys.executable, "-I", os.path.join(BURASI, "uretici.py"), "--tur", "k40", "--tohum", str(t), "--islem", "60"], capture_output=True, check=True)
+        sen = json.loads(r.stdout)
+        A = sen["adimlar"]
+        try:
+            m_, out = calistir(sen)
+        except BaseException as e:  # noqa: BLE001
+            denetle("k40 tohum %d çöktü" % t, False, repr(e)[:200])
+            continue
+        sahip = _sahip(sen)
+        cariler = [a["ad"] for a in A if a["islem"] == "cari_ac"]
+        i_kilit = next(i for i, a in enumerate(A) if a["islem"] == "donem_kilitle")
+        X = next(a for a in A[i_kilit + 1:] if a["islem"] == "donem_kilitle")["tarih"] or ""
+        _mk, out_k = calistir(dict(sen, adimlar=[a for a in A if a["islem"] != "donem_kilitle"]))
+        iptal_c = {sahip.get(a["fatura"]) for a in A if a["islem"] == "fatura_iptal"}
+        iptal_iade = {a["fatura"] for a in A if a["islem"] == "fatura_iptal"}
+        _mi, out_i = calistir(dict(sen, adimlar=[a for a in A if not (a["islem"] == "fatura_iptal" or (a["islem"] == "iade" and a["ad"] in iptal_iade))]))
+        bel = m_.son_belirsiz
+        denetle("k40 tohum %d: S-DKUD4586E-1 BİLİNEN SINIF kurulmadı (üretici aynı faturaya tek iade yazar)" % t, not any("BİLİNEN SINIF" in b and "S-DKUD4586E-1" in b for b in bel), "")
+        k40_aday += ["tohum %d: %s" % (t, b) for b in bel if "1.6 ADAYI" in b]
+        faturalar = {a["ad"]: a for a in A if a["islem"] == "fatura"}
+        for c in cariler:
+            for kn in ("k1", "k2", "k2b", "k3"):
+                k40_say += 1
+                denetle("k40 tohum %d %s cari %s bakiye kilitten bağımsız" % (t, kn, c), out.get("%s:cari:%s:bakiye" % (kn, c), {}).get("b") == out_k.get("%s:cari:%s:bakiye" % (kn, c), {}).get("b"),
+                        "%s ↔ %s" % (out.get("%s:cari:%s:bakiye" % (kn, c), {}).get("b"), out_k.get("%s:cari:%s:bakiye" % (kn, c), {}).get("b")))
+            F = next((f for f in faturalar.values() if f.get("cari") == c and f["ad"].startswith("KF")), None)
+            iadeler = [(i, a) for i, a in enumerate(A) if a["islem"] == "iade" and sahip.get(a["ad"]) == c]
+            if F and F.get("taksit") and iadeler and iadeler[0][0] > i_kilit and ("k1:kart:fatura:%s:toplam" % F["ad"]) in out:
+                k40_say += 1
+                denetle("k40 tohum %d k1 %s: kilitten sonraki iade taksitli faturanın kendi kartını küçültmez (S-KS35-2 = A)" % (t, F["ad"]), out["k1:kart:fatura:%s:toplam" % F["ad"]]["b"] == M.kurus(F["tutar"]),
+                        "%s ↔ %s" % (out["k1:kart:fatura:%s:toplam" % F["ad"]]["b"], M.kurus(F["tutar"])))
+            if F and (not X or X < F["tarih"]):
+                k40_say += 1
+                a_, b_ = _cari_anahtar(out, sahip, "k2", c), _cari_anahtar(out_k, sahip, "k2", c)
+                fark = sorted(k for k in set(a_) | set(b_) if a_.get(k, "YOK") != b_.get(k, "YOK"))
+                denetle("k40 tohum %d k2 cari %s: kilit faturayı kapsamıyor → kilitsiz kopya ile aynı (Y40-3)" % (t, c), not fark, "; ".join("%s %s ↔ %s" % (k, a_.get(k, "YOK"), b_.get(k, "YOK")) for k in fark[:4]))
+            k40_say += 1
+            if c in iptal_c:
+                a_, b_ = _cari_anahtar(out, sahip, "k3", c), _cari_anahtar(out_i, sahip, "k3", c)
+                # yalnız iki koşuda da yazılan anahtarlar (iptal edilen iade belgesinin kendi satırı ve iadenin görünür kıldığı kendi kart satırları kopyada yok — değer karşılaştırması değil)
+                ortak_ = set(a_) & set(b_)
+                a_, b_ = {k: a_[k] for k in ortak_}, {k: b_[k] for k in ortak_}
+                ne_ = "iadesi kilit kalkıkken iptal → iade + iptal çıkarılmış kopyanın k3'ü ile aynı (Y40-4; ortak anahtarlar)"
+            else:
+                a_ = _cari_anahtar(out, sahip, "k3", c)
+                b_ = _cari_anahtar(out, sahip, "k1", c)
+                ne_ = "aynı kilit yeniden → k1 ile aynı (Y40-4)"
+            fark = sorted(k for k in set(a_) | set(b_) if a_.get(k, "YOK") != b_.get(k, "YOK"))
+            denetle("k40 tohum %d k3 cari %s: %s" % (t, c, ne_), not fark, "; ".join("%s %s ↔ %s" % (k, a_.get(k, "YOK"), b_.get(k, "YOK")) for k in fark[:4]))
+    print("  K40 (bakım 40): rastgele k40 tohum 1–20 × 60 — %d değişmez denetimi; 1.6 ADAYI satırı %d" % (k40_say, len(k40_aday)))
+    for b in k40_aday:
+        print("    1.6 ADAYI · " + b[:600])
+    denetle("bakım 40 K40 denetimi boş değil", k40_say >= 200, str(k40_say))
     toplam = gecen + kalan
     if satirlar:
         print("BAŞARISIZ:")

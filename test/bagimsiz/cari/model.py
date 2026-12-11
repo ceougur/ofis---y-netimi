@@ -566,6 +566,7 @@ MUTASYONLAR = {
     466: "2.5.2 C52 (Y40-1, 2B-S3 'fazlası carinin avansı'nın tersi): taksitli faturanın iadesinde küçülmenin fazlası kartta borç kalır (avans olmaz)",
     467: "2.5.2 C52 (Y40-1 (a), 2B-S3 'parası geri verilen iadede kart değişmez'in tersi): geri ödenen iade de kartı küçültür",
     468: "2.5.2 C52 (Y40-6 SUS yok): S-DKUD4586E-1 sınıfında iki okumada farklı çıkan denetimler 'yazıldığı an' değeriyle yazılır — SUS kuralı",
+    469: "2.5.2 C52 (Y40-3 'yazıldığı an'ın tersi): kilit kalkınca küçülme planı kilidin KALKTIĞI andaki kuyruktan kurulur (ara işlem — iadeden sonra yazılmış bağsız tahsilat — sayılır)",
 }
 C5C_NEDENLER = ("Cari Silinmiş", "WhatsApp Mesajı İstemiyor", "Pasif Cari", "Numara", "Tedarikçi", "Şüpheli Alacağı Var", "Ödeme Sözü Var", "Gecikmiş Borç Yok",
                 "Zaten Kuyrukta", "Sonucu Belirsiz", "Daha Önce Gönderildi")  # bakım 31 (§43 Y31-5) [KULLANICI 2.5 — öneri uygulandı]: tek neden, bu sırayla
@@ -4591,7 +4592,7 @@ class Model:
                 if self.mut == 463:
                     i_["kc40acik"], i_["kc40hayalet"] = None, True
                     continue
-                p_ = self._kc40_plan_simdi(iad_) if getattr(self, "_kc40_b", False) else i_.get("kc40plan")
+                p_ = self._kc40_plan_simdi(iad_) if (getattr(self, "_kc40_b", False) or self.mut == 469) else i_.get("kc40plan")
                 i_["kc40acik"] = p_
                 if isinstance(p_, dict):
                     self._s234_uygula(p_, -1)

@@ -7778,6 +7778,18 @@ F 01.12.2026 900 (3 × 300; vade 01.02 / 01.03 / 01.04.2027), iade 10.01.2027. "
 - Y40-10 AYNEN: taksitli faturanın kendi kartına Taksit Tahsilatı dilde yok — 1.5'in ve 1.3'ün karttan tahsilat adımları DENENMEYEN; kapsayan Mevcut Borç kartında (k40-09 … k40-17 cari M) kalanı aşan
   Taksit Tahsilatı kilit kalkınca RET, kilitliyken KABUL (Y40-3 BAŞ MİMAR 11:51).
 
+### Rastgele bölüm ve 469 (bakım 40; ANA YANITTAN SONRA — yorum tablosu DEĞİŞMEDİ)
+- Üretici `--tur k40` (Y40-9): her bölüm yeni müşteri — Aralık'ta taksitli satış faturası (adet = taksit sayısı) ya da %15 taksitsiz fatura + onu kapsayan Mevcut Borç kartı (eski borçsuz —
+  S120 / S200 BİLİNEN SINIR'ına girmesin); %50 eski borç, %50 L'den önce bağsız tahsilat; iade (adet 1 … n) %70 kilitten SONRA, %20 kilitten ÖNCE yazılmış (tarihi Ocak), %10 yok; %30 kilitten
+  sonra bağsız tahsilat; k1 kilitli → kilit kaldır / 30.11 / 15.12 → k2 → %25 iade iptali → k2b → kilit L → k3. Aynı faturaya en çok bir iade (1.6'nın sınıfı kurulmaz).
+- Öz test §15 değişmezleri (SAF — iki model koşusunun çıktısı karşılaştırılır, kural işlevi çağrılmaz): (a) çökmez; (b) bakiye kilit adımları çıkarılmış kopyayla aynı (her kontrolde); (c) k1'de
+  kilitten sonra yazılmış iadenin taksitli faturasının kendi kartı Toplam = fatura tutarı (S-KS35-2 = A); (d) k2'de kilit faturayı kapsamıyorsa carinin bütün anahtarları kilitsiz kopyayla
+  aynı (Y40-3 "iade hiç kilitli olmamış gibi"); (e) k3: iptalsiz caride k1 ile aynı, kilit kalkıkken iadesi iptal edilen caride iade + iptal çıkarılmış kopyanın k3'ü ile (ortak anahtarlar)
+  aynı (Y40-4); (f) S-DKUD4586E-1 BİLİNEN SINIF satırı 0; "1.6 ADAYI" satırları sayılır ve yazılır.
+- Bulgu (1.6 ADAYI — girdi 1.3'ün öngördüğü "ara işlem"): kilitten SONRA ve iadeden SONRA (aynı gün ya da sonra) yazılmış BAĞSIZ tahsilat, kilit kalkınca "yazıldığı an" ↔ "kilidin
+  kalktığı an" okumalarını kart Toplam'ında ayırır (bakiye, gecikmiş, Kalan, fatura açığı iki okumada aynı). Beklenen "yazıldığı an" (değer); alan etiketli. Elle senaryo k40-24 (Z: kart
+  k2 300 — "kalktığı an" okuması 600) ve mutant 469 ("kalktığı an" planı).
+
 ### SÜRÜCÜ İÇİN (bakım 40)
 - Yeni adım / dil eki YOK (dil `destekofis-cari/3` aynen). `iade` adımı kilitten sonra kilitli dönemdeki taksitli faturaya da artık KABUL ve değerle (Y35-13 (c) SUS'u kalktı); `donem_kilitle` adımının
   kaldırma (`tarih: ""`), geri alma ve yeniden koyma biçimleri programda Dönem Kilidi ekranının "Kilidi Aç" / "Kilitle" işlemleri — kilit adımından sonra kartın küçülmesi / geri büyümesi ANINDA (aynı
@@ -7787,4 +7799,4 @@ F 01.12.2026 900 (3 × 300; vade 01.02 / 01.03 / 01.04.2027), iade 10.01.2027. "
 - Neden metninde " · 1.6 ADAYI — …" geçen alan: değer A ("iadenin yazıldığı anki taksit") — sürücü bilinen sınıf saymadan karşılaştırır; uyuşmazlık rapor edilir (ders 6). "S-DKUD4586E-1 = B — BİLİNEN
   SINIF" belirsiz kaydı olan caride ayrışan alanlar YAZILMAZ (programın 2.5.2'deki bilinen sınırı; sürücü o anahtarları karşılaştırmaz).
 - Kapsayan Mevcut Borç kartında (S-KLDK-2 = A, Y35-13 (a) AYNEN) kilit kalkınca kartın kalanını aşan Taksit Tahsilatı RET (sürücü programın reddini bekler; kilitliyken KABUL).
-- Yeni senaryolar k40-01 … k40-23 (elle); d71 / d80 / d82'nin beklentileri değişti (G3).
+- Yeni senaryolar k40-01 … k40-24 (elle); d71 / d80 / d82'nin beklentileri değişti (G3). Rastgele `--tur k40` (öz test §15). Neden metninde "1.6 ADAYI" geçen kart Toplam'ı (k40-24) programın 'kilidin kalktığı an' okumasıyla farklı çıkarsa sürücü uyuşmazlığı ana oturuma raporlar.
