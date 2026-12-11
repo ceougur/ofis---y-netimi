@@ -1,0 +1,13 @@
+13:41:52 BAŞLADI tohum commit f7beac70c; yeni test dosyaları: test/ud4586e-kilit-kaydi-252.test.mjs; değişen kod:  3 files changed, 175 insertions(+), 18 deletions(-); yük 0.31 0.69 0.78 1/155 20386; grup rss 1 MB, kullanım 4948 / 13674 MB
+13:41:52 BAŞLA tohum 4 commit f7beac70c yük 0.31 0.69 0.78
+13:41:52 BAŞLA tohum 8 commit f7beac70c yük 0.31 0.69 0.78
+13:41:52 BAŞLA tohum 6 commit f7beac70c yük 0.31 0.69 0.78
+14:09:20 BİTTİ tohum 8 çıkış 0; Tohum 8: 5000 işlem, 5002 doğrulama, 1254 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 1647.2 sn; son:   ✓ Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı.
+14:09:20 BAŞLA tohum 10 commit f7beac70c yük 3.27 3.81 3.62
+14:09:58 BİTTİ tohum 6 çıkış 0; Tohum 6: 5000 işlem, 5002 doğrulama, 1174 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 1685.4 sn; son:   ✓ Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı.
+14:09:58 BAŞLA tohum 7 commit f7beac70c yük 3.25 3.75 3.60
+14:10:17 BİTTİ tohum 4 çıkış 0; Tohum 4: 5000 işlem, 5002 doğrulama, 1136 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 1704.3 sn; son:   ✓ Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı.
+14:10:17 BAŞLA tohum 5 commit f7beac70c yük 3.24 3.71 3.60
+14:36:47 BİTTİ tohum 7 çıkış 0; Tohum 7: 5000 işlem, 5002 doğrulama, 1198 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 1608.2 sn; son:   ✓ Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı.
+14:37:10 BİTTİ tohum 10 çıkış 0; Tohum 10: 5000 işlem, 5002 doğrulama, 1269 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 1669.6 sn; son:   ✓ Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı.
+14:41:04 BİTTİ tohum 5 çıkış 0; Tohum 5: 5000 işlem, 5002 doğrulama, 1174 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 1846.1 sn; son:   ✓ Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı.
