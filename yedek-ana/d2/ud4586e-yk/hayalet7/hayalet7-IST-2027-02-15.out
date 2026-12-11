@@ -1,0 +1,63 @@
+TAP version 13
+# (node:21680) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21680) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21680) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21680) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ana oturum — hayalet7: iki işaretli iadeden birinin iptali (yeni ↔ v2.5.1)
+    # Subtest: yeni · kaldir-iptal-31.12-kaldir
+    ok 1 - yeni · kaldir-iptal-31.12-kaldir
+      ---
+      duration_ms: 1192.969167
+      type: 'test'
+      ...
+    # {"surum":"yeni","yol":"kaldir-iptal-31.12-kaldir","bugun":"2027-02-15","tz":"Europe/Istanbul","isaret":[1,1],"adimlar":[["iki-iade",{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000}],["kaldır",{"db":[30000,"2027-04-01:30000"],"kart":[30000,0,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000}],["iptal",{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-02-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000}],["31.12",{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":100000}],["kaldır",{"db":[60000,"2027-03-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":100000}],["acilis",{"db":[60000,"2027-03-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":100000}]]}
+# (node:21680) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: yeni · kilitli-iptal-kaldir
+    ok 2 - yeni · kilitli-iptal-kaldir
+      ---
+      duration_ms: 787.897969
+      type: 'test'
+      ...
+    # {"surum":"yeni","yol":"kilitli-iptal-kaldir","bugun":"2027-02-15","tz":"Europe/Istanbul","isaret":[1,1],"adimlar":[["iki-iade",{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000}],["iptal",{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":100000}],["kaldır",{"db":[60000,"2027-03-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":100000}],["acilis",{"db":[60000,"2027-03-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":100000}]]}
+# (node:21680) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21680) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: v251 · kaldir-iptal-31.12-kaldir
+    ok 3 - v251 · kaldir-iptal-31.12-kaldir
+      ---
+      duration_ms: 1365.95887
+      type: 'test'
+      ...
+    # {"surum":"v251","yol":"kaldir-iptal-31.12-kaldir","bugun":"2027-02-15","tz":"Europe/Istanbul","isaret":[null,null],"adimlar":[["iki-iade",{"db":[30000,"2027-04-01:30000"],"kart":[30000,0,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000}],["kaldır",{"db":[30000,"2027-04-01:30000"],"kart":[30000,0,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000}],["iptal",{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-02-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000}],["31.12",{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-02-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000}],["kaldır",{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-02-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000}],["acilis",{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-02-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000}]]}
+# (node:21680) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: v251 · kilitli-iptal-kaldir
+    ok 4 - v251 · kilitli-iptal-kaldir
+      ---
+      duration_ms: 715.558115
+      type: 'test'
+      ...
+    # {"surum":"v251","yol":"kilitli-iptal-kaldir","bugun":"2027-02-15","tz":"Europe/Istanbul","isaret":[null,null],"adimlar":[["iki-iade",{"db":[30000,"2027-04-01:30000"],"kart":[30000,0,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000}],["iptal",{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-02-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000}],["kaldır",{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-02-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000}],["acilis",{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,0,60000],"acikTaksit":"2027-02-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000}]]}
+    1..4
+ok 1 - ana oturum — hayalet7: iki işaretli iadeden birinin iptali (yeni ↔ v2.5.1)
+  ---
+  duration_ms: 4063.415928
+  type: 'suite'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4380.627247
+
+[kanit] hayalet7-IST-2027-02-15: GEÇTİ · çıkış 0 · 4/4 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f7beac7 +2 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
