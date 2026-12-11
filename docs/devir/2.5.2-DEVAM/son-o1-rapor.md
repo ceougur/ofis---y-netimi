@@ -1,6 +1,6 @@
 # son-o1 — rapor (O-1; S-DKSON-1 = A) — 11.12.2026
 
-SÜREN KOŞU: İş 4 p2 yeniden koşusu + İş 5 mutasyon (/root/destek-ortam/son-o1/is4-p2-yeniden.sh) — sonuçlar aşağıda doldurulur.
+SÜREN KOŞU: yok — bütün koşular bitti (11.12.2026).
 
 Taban `t252-b2` = 04fa11d18. Yedek dalı `claude/ajan-252-son-o1`.
 
@@ -42,7 +42,7 @@ Taban `t252-b2` = 04fa11d18. Yedek dalı `claude/ajan-252-son-o1`.
 | (e) devirden önce Ocak mahsubu | durmadı, devirli = devirsiz | aynı |
 
 ## 4. Yeni testler — kırmızı nedeni (taban, ayrı kopya `git worktree add --detach … t252-b2`, diskte) ve yeşil (iki TZ)
-Tam dosya 12 test: YENİ iki TZ 12/12 GEÇTİ (`son-o1-yeni-tum-UTC`, `-Europe-Istanbul`); TABAN iki TZ 9 kırmızı / 3 yeşil (`son-o1-taban-tum-*`).
+Tam dosya 12 test (son hâli, f856523): YENİ iki TZ 12/12 GEÇTİ (`son-o1-yeni-son-UTC`, `-Europe-Istanbul`); TABAN iki TZ 9 kırmızı / 3 yeşil (`son-o1-taban-son-*`; önceki ara koşular `-ana-`, `-tum-`).
 | Test | Taban (iletiden okunan neden) | Hangi yanlış kod bu testi geçerdi? (ders 59) |
 |---|---|---|
 | (a) O-1 akışı + devirsiz eş + adımsız S4 | KIRMIZI 'durdurur []' | 'Ocak 40' tek başına ayırt etmez; ayıranlar durdurma, Aralık 100, 191 0, 360 −340 — azalış kolu olmayan kod geçemez |
@@ -66,8 +66,17 @@ e2e (KOŞULMADI — ana oturumda): test/e2e/senaryo-bkt1-bildirim-252.mjs, senar
 Düzeltme (cd48dc0): o iddia azalış satırı bekler (İ 6.000 → 4.000, elle); 'S4 taşıması' iddiası kalan 500 azalışla 5.500 azalış satırı bekler; karşılanmış azalış iddiası EKLENDİ ([]). Düzeltilmiş test tabanda kırmızı (3/4).
 P2 YENİDEN (cd48dc0): iki TZ 199/199 GEÇTİ (`son-o1-is4-p2b-*`). Böylece 45 dosyanın hepsi iki TZ'de yeşil (p0 107 + p1 182 + p2 199 = 488 test / TZ).
 
-## 6. Mutasyon (İş 5; ayrı kopya /root/destek-ortam/son-o1/mut, diskte; iki TZ; yalnız yeni test dosyası)
-(doldurulacak)
+## 6. Mutasyon (İş 5; ayrı kopya `git worktree add --detach … c9de189`, diskte; iki TZ; yalnız yeni test dosyası — (f2) güçlendirmesinden önceki hâli)
+Kanıt `docs/kanit/2026-12-11/son-o1-mutasyon/` (mutantlar.py, kos.sh, her mutant × TZ ham çıktı, ozet.txt). HEPSİ ÖLDÜ, iki TZ aynı:
+| Mutant | Değişiklik | Düşen testler (iki TZ) |
+|---|---|---|
+| m1 azalış kolu yok | `if (false && pending < 0 …)` | (a)(b)(d)(e)(f)(f2)(i)(h)(g) — 9 |
+| m2 karşılanmış da durdurur | Σ δ yerine Σ min(0, δ) | (c)(c2)(d) — 3 |
+| m3 mahsupsuz ay varken de durdurur | `!unoffsetBetween` kaldırıldı | (c2) — 1 |
+| m4 önceki yıl da durdurur | K-yılı süzgeci `===` → `<=` | (f) — 1 |
+| m5 tutar ters ('arttı') | `inMinor + pending` → `inMinor − pending` | (a)(b)(d)(f)(f2)(i)(h)(g) — 8 |
+| m6 eşik 1 TL | `pending < 0` → `pending < -100` | (i) — 1 |
+| m7 (ek) K sonrası mahsup sayılmaz | K'den sonraki artı δ terimi kaldırıldı | (j) — 1 |
 
 ## 7. Hız (İş 6)
 Yeni SQL / okuma YOK: değişiklik `kdvMahsupSonrasiAylar`'ın bellekteki `months` (KDV Mahsup Fişi ay tablosu — okuyucu zaten okuyor) ve `active` (etkin mahsuplar) listeleri üzerinde; okuyucu (plan-reader) değişmedi.
