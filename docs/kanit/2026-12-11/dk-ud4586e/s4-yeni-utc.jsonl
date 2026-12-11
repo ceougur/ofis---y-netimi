@@ -1,0 +1,6 @@
+{"cell":"B3","step":"ayrinti","ownNext":"2027-03-01:30000","ownTot":60000,"kart":[90000,30000,60000]}
+{"cell":"B3","step":"cari-karti","totals":{"total":90000,"paid":30000,"remaining":60000,"ownRemaining":90000},"next":"2027-03-01:30000","view":null,"durum":"active"}
+{"cell":"B3","step":"liste","totals":{"total":90000,"paid":30000,"remaining":60000,"ownRemaining":90000},"next":"2027-03-01:30000","keys":"id,accountId,accountName,refNo,registeredOn,caseKey,caseSource,caseTitle,name,phone,note,groupId,subgroupId,groupName,subgroupName,status,state,totals,next,itemCount"}
+{"cell":"B2","step":"ayrinti","ownNext":null,"ownTot":0,"kart":[90000,90000,0]}
+{"cell":"B2","step":"cari-karti","totals":{"total":90000,"paid":90000,"remaining":0,"ownRemaining":60000},"next":null,"view":null,"durum":"active"}
+{"cell":"B2","step":"liste","totals":null,"next":null,"keys":""}

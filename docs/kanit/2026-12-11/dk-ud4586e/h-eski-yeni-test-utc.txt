@@ -1,0 +1,334 @@
+(node:20077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ UD #4586 devam 4 (S-UD4586-4 = A) — kilit kalkınca kesilen taksitler kaydedilir, kilit yeniden konunca ve iade iptalinde AYNI taksitlere geri yazılır
+  ✖ (E1) kilitli → kaldır → 31.12 → kaldır → 31.12: kart her yeniden konmada kilitli hâline (taksit dağılımı dahil) döner; her adımdan sonra kapat → aç aynı (1223.096436ms)
+  ℹ kilitli: {"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","toplam":90000,"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000}
+  ℹ kilit kaldır: {"taksit":"2027-03-01:30000 2027-04-01:30000","toplam":60000,"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000}
+  ℹ kilit 2026-12-31: {"taksit":"2027-03-01:30000 2027-04-01:60000","toplam":90000,"acikTaksit":"2027-04-01:60000","f":60000,"d":100000,"bakiye":160000,"gecikmis":100000}
+(node:20077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✖ (E1k) kesim kaydı: kaldırmada yazılır (01.02 / 300), kapat → aç aynı, 31.12'de silinir, yeniden kaldırmada yeniden yazılır (582.516523ms)
+  ℹ kilit kaldır: kayıt null
+(node:20077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✖ (E1b) kilitli → kaldır → iade iptal → 31.12: iptalde kart iadesiz takvimine (01.02 / 01.03 / 01.04 × 300) döner, gecikmiş 1.600; yeniden kilitte aynı (529.898432ms)
+  ℹ iptal: {"taksit":"2027-03-01:30000 2027-04-01:60000","toplam":90000,"acikTaksit":"2027-03-01:30000 2027-04-01:60000","f":90000,"d":100000,"bakiye":190000,"gecikmis":130000}
+(node:20077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✖ (E2) başka borcu olmayan caride iki taksitli fatura: kaldır → 31.12 → 30.11 → kapat → aç — F'nin taksitleri ve gecikmiş 600 kilitli hâlle / 2.5.1 hâliyle aynı (906.051966ms)
+  ℹ kilitli: {"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","gecikmis":60000,"f2":"2027-03-01:30000 2027-04-01:30000"}
+  ℹ kilit kaldır: {"taksit":"2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","gecikmis":60000,"f2":"2027-03-01:30000 2027-04-01:30000"}
+  ℹ kilit 2026-12-31: {"taksit":"2027-03-01:30000 2027-04-01:60000","acikTaksit":"2027-04-01:60000","gecikmis":30000,"f2":"2027-03-01:30000 2027-04-01:30000"}
+(node:20077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✖ (E3) taksitleri kilitli dönemde olan kart: kaldır → 31.12 — büyüme kilitli dönemdeki AYNI taksite (01.11) döner, kilitli hâl (695.719491ms)
+  ℹ kilitli: {"taksit":"2026-11-01:30000 2026-12-01:30000","toplam":60000,"acikTaksit":"2026-12-01:30000","f":30000,"d":null,"bakiye":30000,"gecikmis":30000}
+  ℹ kilit kaldır: {"taksit":"2026-12-01:30000","toplam":30000,"acikTaksit":"2026-12-01:30000","f":30000,"d":null,"bakiye":30000,"gecikmis":30000}
+  ℹ kilit 2026-12-31: {"taksit":"2026-12-01:60000","toplam":60000,"acikTaksit":"2026-12-01:30000","f":30000,"d":null,"bakiye":30000,"gecikmis":30000}
+✖ UD #4586 devam 4 (S-UD4586-4 = A) — kilit kalkınca kesilen taksitler kaydedilir, kilit yeniden konunca ve iade iptalinde AYNI taksitlere geri yazılır (3938.319879ms)
+(node:20077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ UD #4586 devam 4 (BM-UD4586E-K8) — K8 ve kartın kendi hesabı kilitli hâlde 2.5.1'deki gibi (kuralına giren iadenin kartta tutulan payı)
+  ✖ (E4-B3) ayrıntı: sıradaki 01.03 / 300, satırların kendi kalanı 0 / 300 / 300, kendi kalan 600; sırayla 700 → 409 plan-overpay (kalan 600), 600 → kabul, 100 → 409 plan-paid (455.22128ms)
+  ℹ B3 önce: {"ownNext":"2027-02-01:30000","satirKendi":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","kendiKalan":90000,"fazla":0,"gosterilen":{"kart":[90000,30000,60000],"satir":"2027-02-01:30000/0 2027-03-01:0/30000 2027-04-01:0/30000","ownPaid":0}}
+(node:20077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✔ (E4-B3d) DEĞİŞMEZ: 600 doğrudan → kabul; gösterilen Toplam / Tahsil Edilen / Kalan, satırların Ödenen / Kalan'ı ve ownPaid değişmez; Mutabakat Testi 'Taksit kartları' tamam (490.118422ms)
+  ℹ B3 600 doğrudan: {"ownNext":"2027-04-01:30000","satirKendi":"2027-02-01:0 2027-03-01:0 2027-04-01:30000","kendiKalan":30000,"fazla":0,"gosterilen":{"kart":[90000,90000,0],"satir":"2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0","ownPaid":60000}}
+(node:20077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✖ (E4-B3a) 'Fazlasını Avans Yaz' 700 → kabul; F 0 · D 900 · bakiye 900 · gecikmiş 900; fazla 100, kendi kalan 0 (484.3162ms)
+  ℹ B3 avans: {"f":0,"d":90000,"bakiye":90000,"gecikmis":90000} {"ownNext":"2027-04-01:20000","satirKendi":"2027-02-01:0 2027-03-01:0 2027-04-01:20000","kendiKalan":20000,"fazla":0,"gosterilen":{"kart":[90000,90000,0],"satir":"2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0","ownPaid":70000}}
+(node:20077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✖ (E4-B2) ayrıntı: sıradaki taksit YOK, satırların kendi kalanı 0; 100 → 409 plan-paid (497.792748ms)
+  ℹ B2 önce: {"ownNext":"2027-03-01:30000","satirKendi":"2027-02-01:0 2027-03-01:30000 2027-04-01:30000","kendiKalan":60000,"fazla":0,"gosterilen":{"kart":[90000,90000,0],"satir":"2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0","ownPaid":30000}}
+(node:20077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✖ (E4-B2a) 'Fazlasını Avans Yaz' 100 → kabul; D 600 · bakiye 600 · gecikmiş 600; fazla 100 (519.161168ms)
+  ℹ B2 avans: {"f":0,"d":60000,"bakiye":60000,"gecikmis":60000} {"ownNext":"2027-03-01:20000","satirKendi":"2027-02-01:0 2027-03-01:20000 2027-04-01:30000","kendiKalan":50000,"fazla":0,"gosterilen":{"kart":[90000,90000,0],"satir":"2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0","ownPaid":40000}}
+(node:20077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✔ (E5) kilit kalkınca çift sayım yok: kart 01.03 / 01.04 × 300, sıradaki 01.03 / 300; 600 → kabul, F 0 · D 1.000 (2.5.1 gibi) (522.259766ms)
+  ℹ E5 önce: {"taksit":"2027-03-01:30000 2027-04-01:30000","toplam":60000,"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000} {"ownNext":"2027-03-01:30000","satirKendi":"2027-03-01:30000 2027-04-01:30000","kendiKalan":60000,"fazla":0,"gosterilen":{"kart":[60000,0,60000],"satir":"2027-03-01:0/30000 2027-04-01:0/30000","ownPaid":0}}
+  ℹ E5 600'den sonra: {"f":0,"d":100000,"bakiye":100000,"gecikmis":100000}
+✖ UD #4586 devam 4 (BM-UD4586E-K8) — K8 ve kartın kendi hesabı kilitli hâlde 2.5.1'deki gibi (kuralına giren iadenin kartta tutulan payı) (2969.52871ms)
+ℹ tests 11
+ℹ suites 2
+ℹ pass 2
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7182.566577
+
+✖ failing tests:
+
+test at test/ud4586e-kilit-kaydi-252.test.mjs:123:33
+✖ (E1) kilitli → kaldır → 31.12 → kaldır → 31.12: kart her yeniden konmada kilitli hâline (taksit dağılımı dahil) döner; her adımdan sonra kapat → aç aynı (1223.096436ms)
+  AssertionError [ERR_ASSERTION]: kilit 2026-12-31 {"db":[90000,"2027-03-01:30000 2027-04-01:60000"],"kart":[90000,30000,60000],"acikTaksit":"2027-04-01:60000","bagsizPay":[0,0],"f":60000,"d":100000,"g":[],"bakiye":160000,"gecikmis":100000}
+  + actual - expected
+  
+    {
+  +   acikTaksit: '2027-04-01:60000',
+  -   acikTaksit: '2027-03-01:30000 2027-04-01:30000',
+      bakiye: 160000,
+      d: 100000,
+      f: 60000,
+  +   gecikmis: 100000,
+  +   taksit: '2027-03-01:30000 2027-04-01:60000',
+  -   gecikmis: 130000,
+  -   taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000',
+      toplam: 90000
+    }
+  
+      at file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:163:16
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async acik (file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:131:14)
+      at async file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:159:21
+      at async TestContext.<anonymous> (file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:137:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { taksit: '2027-03-01:30000 2027-04-01:60000', toplam: 90000, acikTaksit: '2027-04-01:60000', f: 60000, d: 100000, bakiye: 160000, gecikmis: 100000 },
+    expected: { taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000', toplam: 90000, acikTaksit: '2027-03-01:30000 2027-04-01:30000', f: 60000, d: 100000, bakiye: 160000, gecikmis: 130000 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/ud4586e-kilit-kaydi-252.test.mjs:123:33
+✖ (E1k) kesim kaydı: kaldırmada yazılır (01.02 / 300), kapat → aç aynı, 31.12'de silinir, yeniden kaldırmada yeniden yazılır (582.516523ms)
+  AssertionError [ERR_ASSERTION]: kilit kaldır: iadenin kesim kaydı
+  + actual - expected
+  
+  + null
+  - '2027-02-01:30000'
+  
+      at file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:181:16
+      at async acik (file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:131:14)
+      at async file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:178:7
+      at async TestContext.<anonymous> (file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:137:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: '2027-02-01:30000',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/ud4586e-kilit-kaydi-252.test.mjs:123:33
+✖ (E1b) kilitli → kaldır → iade iptal → 31.12: iptalde kart iadesiz takvimine (01.02 / 01.03 / 01.04 × 300) döner, gecikmiş 1.600; yeniden kilitte aynı (529.898432ms)
+  AssertionError [ERR_ASSERTION]: kaldır → iade iptal {"db":[90000,"2027-03-01:30000 2027-04-01:60000"],"kart":[90000,0,90000],"acikTaksit":"2027-03-01:30000 2027-04-01:60000","bagsizPay":[0,0],"f":90000,"d":100000,"g":[],"bakiye":190000,"gecikmis":130000}
+  + actual - expected
+  
+    {
+  +   acikTaksit: '2027-03-01:30000 2027-04-01:60000',
+  -   acikTaksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000',
+      bakiye: 190000,
+      d: 100000,
+      f: 90000,
+  +   gecikmis: 130000,
+  +   taksit: '2027-03-01:30000 2027-04-01:60000',
+  -   gecikmis: 160000,
+  -   taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000',
+      toplam: 90000
+    }
+  
+      at file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:194:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async acik (file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:131:14)
+      at async file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:187:5
+      at async TestContext.<anonymous> (file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:137:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { taksit: '2027-03-01:30000 2027-04-01:60000', toplam: 90000, acikTaksit: '2027-03-01:30000 2027-04-01:60000', f: 90000, d: 100000, bakiye: 190000, gecikmis: 130000 },
+    expected: { taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000', toplam: 90000, acikTaksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000', f: 90000, d: 100000, bakiye: 190000, gecikmis: 160000 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/ud4586e-kilit-kaydi-252.test.mjs:123:33
+✖ (E2) başka borcu olmayan caride iki taksitli fatura: kaldır → 31.12 → 30.11 → kapat → aç — F'nin taksitleri ve gecikmiş 600 kilitli hâlle / 2.5.1 hâliyle aynı (906.051966ms)
+  AssertionError [ERR_ASSERTION]: kilit 2026-12-31 {"db":[90000,"2027-03-01:30000 2027-04-01:60000"],"kart":[90000,30000,60000],"acikTaksit":"2027-04-01:60000","bagsizPay":[0,0],"f":60000,"d":null,"g":[],"bakiye":120000,"gecikmis":30000}
+  + actual - expected
+  
+    {
+  +   acikTaksit: '2027-04-01:60000',
+  -   acikTaksit: '2027-03-01:30000 2027-04-01:30000',
+      f2: '2027-03-01:30000 2027-04-01:30000',
+  +   gecikmis: 30000,
+  +   taksit: '2027-03-01:30000 2027-04-01:60000'
+  -   gecikmis: 60000,
+  -   taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+    }
+  
+      at file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:232:16
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async acik (file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:131:14)
+      at async file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:227:13
+      at async TestContext.<anonymous> (file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:137:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { taksit: '2027-03-01:30000 2027-04-01:60000', acikTaksit: '2027-04-01:60000', gecikmis: 30000, f2: '2027-03-01:30000 2027-04-01:30000' },
+    expected: { taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000', acikTaksit: '2027-03-01:30000 2027-04-01:30000', gecikmis: 60000, f2: '2027-03-01:30000 2027-04-01:30000' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/ud4586e-kilit-kaydi-252.test.mjs:123:33
+✖ (E3) taksitleri kilitli dönemde olan kart: kaldır → 31.12 — büyüme kilitli dönemdeki AYNI taksite (01.11) döner, kilitli hâl (695.719491ms)
+  AssertionError [ERR_ASSERTION]: kilit 2026-12-31 {"db":[60000,"2026-12-01:60000"],"kart":[60000,30000,30000],"acikTaksit":"2026-12-01:30000","bagsizPay":[0],"f":30000,"d":null,"g":[],"bakiye":30000,"gecikmis":30000}
+  + actual - expected
+  
+    {
+      acikTaksit: '2026-12-01:30000',
+      bakiye: 30000,
+      d: null,
+      f: 30000,
+      gecikmis: 30000,
+  +   taksit: '2026-12-01:60000',
+  -   taksit: '2026-11-01:30000 2026-12-01:30000',
+      toplam: 60000
+    }
+  
+      at file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:255:16
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async acik (file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:131:14)
+      at async file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:245:5
+      at async TestContext.<anonymous> (file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:137:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { taksit: '2026-12-01:60000', toplam: 60000, acikTaksit: '2026-12-01:30000', f: 30000, d: null, bakiye: 30000, gecikmis: 30000 },
+    expected: { taksit: '2026-11-01:30000 2026-12-01:30000', toplam: 60000, acikTaksit: '2026-12-01:30000', f: 30000, d: null, bakiye: 30000, gecikmis: 30000 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/ud4586e-kilit-kaydi-252.test.mjs:123:33
+✖ (E4-B3) ayrıntı: sıradaki 01.03 / 300, satırların kendi kalanı 0 / 300 / 300, kendi kalan 600; sırayla 700 → 409 plan-overpay (kalan 600), 600 → kabul, 100 → 409 plan-paid (455.22128ms)
+  AssertionError [ERR_ASSERTION]: B3 ayrıntı (kartın kendi hesabı)
+  + actual - expected
+  
+    {
+  +   kendiKalan: 90000,
+  +   ownNext: '2027-02-01:30000',
+  +   satirKendi: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+  -   kendiKalan: 60000,
+  -   ownNext: '2027-03-01:30000',
+  -   satirKendi: '2027-02-01:0 2027-03-01:30000 2027-04-01:30000'
+    }
+  
+      at file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:293:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async acik (file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:131:14)
+      at async file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:288:5
+      at async TestContext.<anonymous> (file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:137:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { ownNext: '2027-02-01:30000', satirKendi: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000', kendiKalan: 90000 },
+    expected: { ownNext: '2027-03-01:30000', satirKendi: '2027-02-01:0 2027-03-01:30000 2027-04-01:30000', kendiKalan: 60000 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/ud4586e-kilit-kaydi-252.test.mjs:123:33
+✖ (E4-B3a) 'Fazlasını Avans Yaz' 700 → kabul; F 0 · D 900 · bakiye 900 · gecikmiş 900; fazla 100, kendi kalan 0 (484.3162ms)
+  AssertionError [ERR_ASSERTION]: B3 avans: fazla 100, kendi kalan 0
+  + actual - expected
+  
+    {
+  +   fazla: 0,
+  +   kendiKalan: 20000
+  -   fazla: 10000,
+  -   kendiKalan: 0
+    }
+  
+      at file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:334:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async acik (file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:131:14)
+      at async file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:326:5
+      at async TestContext.<anonymous> (file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:137:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { fazla: 0, kendiKalan: 20000 },
+    expected: { fazla: 10000, kendiKalan: 0 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/ud4586e-kilit-kaydi-252.test.mjs:123:33
+✖ (E4-B2) ayrıntı: sıradaki taksit YOK, satırların kendi kalanı 0; 100 → 409 plan-paid (497.792748ms)
+  AssertionError [ERR_ASSERTION]: B2 ayrıntı (kartın kendi hesabı)
+  + actual - expected
+  
+    {
+  +   kendiKalan: 60000,
+  +   ownNext: '2027-03-01:30000',
+  +   satirKendi: '2027-02-01:0 2027-03-01:30000 2027-04-01:30000'
+  -   kendiKalan: 0,
+  -   ownNext: null,
+  -   satirKendi: '2027-02-01:0 2027-03-01:0 2027-04-01:0'
+    }
+  
+      at file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:344:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async acik (file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:131:14)
+      at async file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:339:5
+      at async TestContext.<anonymous> (file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:137:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { ownNext: '2027-03-01:30000', satirKendi: '2027-02-01:0 2027-03-01:30000 2027-04-01:30000', kendiKalan: 60000 },
+    expected: { ownNext: null, satirKendi: '2027-02-01:0 2027-03-01:0 2027-04-01:0', kendiKalan: 0 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/ud4586e-kilit-kaydi-252.test.mjs:123:33
+✖ (E4-B2a) 'Fazlasını Avans Yaz' 100 → kabul; D 600 · bakiye 600 · gecikmiş 600; fazla 100 (519.161168ms)
+  AssertionError [ERR_ASSERTION]: B2 avans: fazla 100
+  
+  0 !== 10000
+  
+      at file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:362:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async acik (file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:131:14)
+      at async file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:354:5
+      at async TestContext.<anonymous> (file:///root/destek-ortam/dk-ud4586e/eski/test/ud4586e-kilit-kaydi-252.test.mjs:137:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 10000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
