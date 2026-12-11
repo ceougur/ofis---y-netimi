@@ -1,0 +1,14 @@
+11:12:57 BAŞLADI tohum commit e8f58a955; yeni test dosyaları: test/ud4586b-iade-kart-252.test.mjs test/ud4586c-devirli-iade-252.test.mjs; değişen kod:  4 files changed, 147 insertions(+), 19 deletions(-); yük 1.56 1.16 1.04 1/155 15069; grup rss 1 MB, kullanım 6938 / 13674 MB
+11:12:57 BAŞLA tohum 4 commit e8f58a955 yük 1.56 1.16 1.04
+11:12:57 BAŞLA tohum 8 commit e8f58a955 yük 1.56 1.16 1.04
+11:12:57 BAŞLA tohum 6 commit e8f58a955 yük 1.56 1.16 1.04
+11:12:57 BİTTİ tohum 6 çıkış 1; ; son: Node.js v22.23.5
+11:12:57 BİTTİ tohum 4 çıkış 1; ; son: Node.js v22.23.5
+11:12:57 BİTTİ tohum 8 çıkış 1; ; son: Node.js v22.23.5
+11:12:57 BAŞLA tohum 7 commit e8f58a955 yük 1.56 1.16 1.04
+11:12:57 BAŞLA tohum 5 commit e8f58a955 yük 1.56 1.16 1.04
+11:12:57 BAŞLA tohum 10 commit e8f58a955 yük 1.56 1.16 1.04
+11:12:58 BİTTİ tohum 7 çıkış 1; ; son: Node.js v22.23.5
+11:12:58 BİTTİ tohum 5 çıkış 1; ; son: Node.js v22.23.5
+11:12:58 BİTTİ tohum 10 çıkış 1; ; son: Node.js v22.23.5
+11:13:00 tohum BİTTİ; yük 1.56 1.16 1.04 1/155 15334; grup rss 1 MB, kullanım 6938 / 13674 MB

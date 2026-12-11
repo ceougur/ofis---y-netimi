@@ -1,0 +1,9 @@
+12:03:36 BAŞLADI yeni commit 4a40408b3; yeni test dosyaları: test/ud4586b-iade-kart-252.test.mjs test/ud4586c-devirli-iade-252.test.mjs test/ud4586d-kilit-degisimi-252.test.mjs; değişen kod:  6 files changed, 190 insertions(+), 22 deletions(-); yük 3.43 5.20 5.36 8/185 27508; grup rss 1533 MB, kullanım 12070 / 13674 MB
+12:03:36 BAŞLA ud4586-yk-yeni-UTC (TZ=UTC) yük 3.43 5.20 5.36; grup rss 1527 MB, kullanım 12070 / 13674 MB
+12:04:26 BİTTİ ud4586-yk-yeni-UTC çıkış 0; [kanit] ud4586-yk-yeni-UTC: GEÇTİ · çıkış 0 · 52/52 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 4a40408 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup rss 1520 MB, kullanım 11726 / 13674 MB
+    # tests 52
+    # pass 52
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
