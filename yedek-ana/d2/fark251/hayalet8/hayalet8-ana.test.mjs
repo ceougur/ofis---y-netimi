@@ -214,6 +214,9 @@ const SENARYO = [
     adimlar: [I(0, 0, "2027-01-10", 2), K("2027-01-15"), K("2026-12-31")] }],
   ["C4-asan-iade-ileri-kilit", { cariler: [{ eski: 500, adet: 3, birim: 300, taksit: 3, ilkVade: "2027-02-01", onTahsil: 0 }], ilkKilit: "2026-12-31",
     adimlar: [I(0, 0, "2027-01-10", 3), K("2027-01-15"), K("2026-12-31")] }],
+  ["D1-on-tahsil-kilitsiz", { cariler: [{ eski: 0, adet: 2, birim: 300, taksit: 2, ilkVade: "2027-02-01", onTahsil: 450 }], ilkKilit: null, adimlar: [K("2026-12-31"), K("2026-11-30"), K("2026-12-09"), K("2026-12-10"), K("2027-02-01"), K(null)] }],
+  ["D2-on-tahsil-ocak", { cariler: [{ eski: 0, adet: 2, birim: 300, taksit: 2, ilkVade: "2027-01-01", onTahsil: 450 }], ilkKilit: null, adimlar: [K("2026-12-31"), K("2027-01-15"), K(null)] }],
+  ["D3-tahsil-ileri-kilit", { cariler: [{ eski: 0, adet: 3, birim: 300, taksit: 2, ilkVade: "2027-02-01", onTahsil: 100 }], ilkKilit: "2026-11-30", adimlar: [TH(0, 1, "2026-12-22", 600, true), K("2026-12-31"), K(null)] }],
 ];
 const yaz = d => `bakiye ${d.bakiye / 100} gecikmiş ${d.gecikmis / 100} F ${d.f / 100} D ${d.d === null ? "-" : d.d / 100} kart ${d.kart.map(v => v / 100).join("/")} açık [${d.acik}]`;
 describe("ana oturum — hayalet8: fark251 p1 sınıflarının hedefli yeniden üretimi (son aday ↔ v2.5.1)", () => {

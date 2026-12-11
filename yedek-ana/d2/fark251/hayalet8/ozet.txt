@@ -1,3 +1,6 @@
 14:54:40 BAŞLADI commit f7beac70c
 14:55:01 BİTTİ UTC çıkış 0 — [kanit] hayalet8-UTC: GEÇTİ · çıkış 0 · 9/9 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f7beac7 +3 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
 14:55:22 BİTTİ IST çıkış 0 — [kanit] hayalet8-IST: GEÇTİ · çıkış 0 · 9/9 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f7beac7 +3 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+14:58:06 BAŞLADI commit f7beac70c
+14:58:33 BİTTİ UTC çıkış 0 — [kanit] hayalet8-UTC: GEÇTİ · çıkış 0 · 12/12 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f7beac7 +3 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+14:58:59 BİTTİ IST çıkış 0 — [kanit] hayalet8-IST: GEÇTİ · çıkış 0 · 12/12 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f7beac7 +3 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5

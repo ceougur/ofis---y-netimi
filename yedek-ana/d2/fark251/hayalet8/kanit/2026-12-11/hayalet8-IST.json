@@ -9,15 +9,15 @@
   "node": "v22.23.5",
   "cpu": 4,
   "bellek_gb": 16,
-  "basladi": "2026-12-11T14:55:01.551Z",
-  "sure_sn": 20.6,
+  "basladi": "2026-12-11T14:58:33.796Z",
+  "sure_sn": 26.2,
   "cikis_kodu": 0,
   "sinyal": null,
   "zaman_asimi": false,
   "ozet": {
     "bicim": "node:test",
-    "toplam": 9,
-    "gecen": 9,
+    "toplam": 12,
+    "gecen": 12,
     "basarisiz": 0,
     "iptal": 0,
     "atlanan": 0
@@ -27,6 +27,6 @@
   "basarisiz_testler": [],
   "ham_cikti": "../../ana-yedek/yedek-ana/d2/fark251/hayalet8/kanit/2026-12-11/hayalet8-IST.log",
   "klasor": "/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c",
-  "ham_cikti_sha256": "9259ea2ca8d64c129ac69e5ceafbd57799cccd6614aba902a059f491a24c11dd",
-  "ham_cikti_bayt": 22656
+  "ham_cikti_sha256": "3309390c7729c5a3a47e1b19cb1b870964e76137c8ba920f23d3dddba61f8662",
+  "ham_cikti_bayt": 29377
 }

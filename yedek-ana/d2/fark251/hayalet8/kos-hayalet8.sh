@@ -11,7 +11,7 @@ mkdir -p "$D/kanit" "$TMPDIR" || exit 1
 [ "$(git -C "$W" rev-parse --short=9 HEAD)" = "$C" ] || { echo "ağaç yanlış commit" >> "$D/ozet.txt"; exit 1; }
 echo "$(date -u +%H:%M:%S) BAŞLADI commit $C" >> "$D/ozet.txt"
 cp "$D/hayalet8-ana.test.mjs" "$W/test/hayalet8-ana.test.mjs" || exit 1
-for tz in UTC Europe/Istanbul; do
+for tz in ${HTZ:-UTC Europe/Istanbul}; do
   n=${tz/Europe\/Istanbul/IST}
   rm -f "$D/hayalet8-$n.jsonl"
   ( cd "$W" && TZ=$tz HAYALET_OUT="$D/hayalet8-$n.jsonl" KANIT_DIR="$D/kanit" YUK_KILIT_BEKLE=3600 bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 1200 node "$ANA/tools/kanit.mjs" kos hayalet8-$n -- node --test --test-concurrency=1 test/hayalet8-ana.test.mjs ) > "$D/hayalet8-$n.out" 2>&1
