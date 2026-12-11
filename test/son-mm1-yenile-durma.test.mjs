@@ -8,7 +8,9 @@
 //   - İşi 'stopped' bırakan kod (m2): state 'oturum' + oturum adresi beklenir.
 //   - Süreyi yeniden başlatmayan kod (m3): durmadan sonra süre aşımı 'sure-doldu' beklenir (zamanlayıcı yoksa hiç kapanmaz); kalan süreyle kuran kod durmadan 3,5 sn sonra kapanmış olurdu
 //     (oturum 6 sn, Bitir açılıştan 4 sn sonra) — o anda 'oturum' beklenir.
-//   - İkinci Bitir'den önce iş parçacığı çıktılarını silmeyen kod: ikinci koşu VACUUM INTO'da düşer ('beklenmeyen') — üst üste iki durmada ikincisi yine ön denetim nedeni, nedenler 2 (birikmez).
+//   - Nedenleri biriktiren kod: üst üste iki ön denetim durmasında nedenler 2 beklenir (4 olurdu).
+//   - İş parçacığı çıktılarını (yenile-yeni-yil, arşiv …) durmadan sonra silmeyen kod: (j)'de çıktı bırakan durma (çakışma) üst üste üç kez — ikinci / üçüncü koşu VACUUM INTO'da düşerdi
+//     ('beklenmeyen'); silme hatasını yutmayan kod iş 'running'de asılı kalırdı. (Ön denetim ve K sonrası durması çıktı yazmadan önce olur — yalnız onlarla bu ayırt edilemez.)
 //   - Takas aşamasında da oturumu açık bırakan kod (m6): takas kesilince 'stopped' + oturum adresi 404 + bakım kapalı beklenir.
 //   - Düzeltmeyi iki kez uygulayan kod: tedarikçinin açılışı 1.200,00 olurdu (600,00 beklenir; kâhinle birebir).
 import assert from "node:assert/strict";
@@ -276,5 +278,49 @@ describe("son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre a
     assert.ok(now.cari.some(row => row.cari === TEDARIKCI && row.tutar === 600), "tedarikçinin açılışı 600,00 (bir kez)");
     assert.equal(read(archiveFileOf(dataDirOf(side, company), YIL), "SELECT COUNT(*) AS n FROM invoices WHERE issue_date = '2026-12-28'")[0].n, 1);
     assert.equal((await must("bakım", side.api.get("/api/admin/maintenance"))).active.length, 0);
+  });
+});
+
+// (j) Çıktı bırakan durma (S-YEN-1 çakışması: oturumda bağlı tutarın altına inen kalem — d4c2 deseni) üst üste; çıktılar silinemezse (dosya başka programda açık — zorla EPERM)
+// iş 'running'de ASILI KALMAZ: oturum açılır (uyarı günlükte); sonraki Bitir silmeyi en başta yeniden dener — yine olmazsa 'beklenmeyen' ile oturum açık; engel kalkınca Bitir olağan sürer.
+describe("son-mm1 (j) — çıktı bırakan durma üst üste; çıktılar silinemezse iş asılı kalmaz", () => {
+  it("002: çakışma → (silinemez) çakışma, beklenmeyen → (engel kalktı) çakışma, çakışma; canlı / arşiv aynı; Vazgeç", async () => {
+    const jSide = track(await boot({ now: NOW }));
+    const jCompany = (await must("002 (j)", jSide.api.post("/api/companies", { name: "Çıktı Şirketi" }))).company.id;
+    const jIds = await yenileVerisi(jSide.api, jCompany);
+    assert.equal((await takas(jSide.api, { company: jCompany })).job.state, "done");
+    const kalem = `devir-${YIL}-kalem-inv:${jIds.inv}`;
+    await must("Ocak tahsilatı 1.000,00", jSide.api.put(`/api/workspace/accounts/${jIds.c3}/entries/${jIds.pay}?hofCompany=${jCompany}`, { kind: "in", amount: "1000", date: "2027-01-03", note: "Ocak tahsilatı", method: "cash", invoiceId: kalem, cashForce: true }));
+    const live = liveOf(jSide, jCompany);
+    const once = { canli: dataDigest(live), arsiv: fileSha(archiveFileOf(dataDirOf(jSide, jCompany), YIL)) };
+    const job = await yenileBaslat(jSide.api, jCompany);
+    await must("Aralık tahsilatı (oturumda)", jSide.api.post(oturumOf(`/api/workspace/accounts/${jIds.c3}/entries`, jCompany, job), { kind: "in", amount: "600", date: "2026-12-20", note: "Unutulan Aralık tahsilatı", method: "cash", cashForce: true, invoiceId: jIds.inv }));
+    const cikti = () => readdirSync(workOf(jSide, jCompany)).filter(name => !/^yenile-(taban|kaynak)\.sqlite(-wal|-shm|-journal)?$/.test(name));
+    const kodlar = item => item.nedenler.map(neden => neden.kod);
+    hooks.kilitli = { islem: "yenile-cikti", kez: 999 };
+    try {
+      const ilk = await bitirBekle(jSide.api, job);
+      assert.equal(ilk.state, "oturum", JSON.stringify(ilk.nedenler || ilk).slice(0, 400));
+      assert.deepEqual(kodlar(ilk), ["yenile:cakisma"]);
+      assert.ok(cikti().length > 0, `silinemeyen çıktılar yerinde (sınama geçerli): ${JSON.stringify(cikti())}`);
+      const ikinci = await bitirBekle(jSide.api, job);
+      assert.equal(ikinci.state, "oturum", JSON.stringify(ikinci.nedenler || ikinci).slice(0, 400));
+      assert.deepEqual(kodlar(ikinci), ["yenile:beklenmeyen"]);
+      assert.equal(ikinci.nedenler[0].guvence, ACIK);
+      assert.deepEqual(iletiDenetimi(ikinci.nedenler[0]), []);
+    } finally {
+      hooks.kilitli = null;
+    }
+    for (const sira of ["üçüncü", "dördüncü"]) {
+      const sonraki = await bitirBekle(jSide.api, job);
+      assert.equal(sonraki.state, "oturum", `${sira}: ${JSON.stringify(sonraki.nedenler || sonraki).slice(0, 400)}`);
+      assert.deepEqual(kodlar(sonraki), ["yenile:cakisma"], `${sira} Bitir: iş parçacığı yeniden koştu (eski çıktılar silindi)`);
+      assert.equal(sonraki.cakisma.length, 1);
+    }
+    assert.deepEqual(cikti(), [], "olağan durmadan sonra yalnız taban ve oturum dosyası");
+    assert.equal(dataDigest(live), once.canli, "canlı aynı");
+    assert.equal(fileSha(archiveFileOf(dataDirOf(jSide, jCompany), YIL)), once.arsiv, "arşiv aynı");
+    assert.equal((await jSide.api.post(`/api/admin/devir/yenile/${job.id}/vazgec`, {})).status, 200);
+    assert.equal((await must("bakım", jSide.api.get("/api/admin/maintenance"))).active.length, 0);
   });
 });
