@@ -1,38 +1,32 @@
 {
   "ad": "aday-kaynak-tarayicilar",
   "komut": "node --test test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
-  "commit": "d9f2a0797341226915241abfca3b8ff6923d3f10",
+  "commit": "e95bcc03a7c9482a2962369fab53409ebeeecb92",
   "dal": "HEAD",
-  "kirli": 4,
+  "kirli": 0,
   "izlenmeyen": 1,
   "platform": "linux 6.18.44-fc-v1523 x64",
   "node": "v22.23.5",
   "cpu": 4,
   "bellek_gb": 16,
-  "basladi": "2026-12-11T03:19:18.956Z",
-  "sure_sn": 1.6,
-  "cikis_kodu": 1,
+  "basladi": "2026-12-11T03:22:11.350Z",
+  "sure_sn": 1.7,
+  "cikis_kodu": 0,
   "sinyal": null,
   "zaman_asimi": false,
   "ozet": {
     "bicim": "node:test",
     "toplam": 73,
-    "gecen": 72,
-    "basarisiz": 1,
+    "gecen": 73,
+    "basarisiz": 0,
     "iptal": 0,
     "atlanan": 0
   },
-  "hukum": "BAŞARISIZ",
-  "neden": "çıkış 1; 1 başarısız, 0 iptal",
-  "basarisiz_testler": [
-    {
-      "ad": "Doğrulama Kapısı — beklenen liste ↔ CI adımları › yayın iş akışı CI'nin koştuğu her arayüz senaryosunu koşar",
-      "konum": "test/ci-kapi-listesi.test.mjs:51:3",
-      "hata": "release.yml'de koşmayan arayüz senaryosu: test:senaryo-son-mm1-252 · + actual - expected · + [ (beklenen , gelen )"
-    }
-  ],
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
   "ham_cikti": "../../ana-yedek/yedek-ana/d2/aday/kanit/2026-12-11/aday-kaynak-tarayicilar.log",
   "klasor": "/root/destek-ortam/ana-yk/aday",
-  "ham_cikti_sha256": "753b56272adf2e2714559c92d885f91eb4d75ca25473e5c1764125a25db2d1d8",
-  "ham_cikti_bayt": 22841
+  "ham_cikti_sha256": "c9d21f3c5a306f74ae2a7160f8645377e882c4c96b4dce5d841bfec2ddd15e25",
+  "ham_cikti_bayt": 21548
 }

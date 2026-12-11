@@ -1,16 +1,16 @@
 {
   "ad": "aday-kilavuz-metin",
   "komut": "npm run test:kilavuz-metin",
-  "commit": "d9f2a0797341226915241abfca3b8ff6923d3f10",
+  "commit": "e95bcc03a7c9482a2962369fab53409ebeeecb92",
   "dal": "HEAD",
-  "kirli": 4,
+  "kirli": 0,
   "izlenmeyen": 1,
   "platform": "linux 6.18.44-fc-v1523 x64",
   "node": "v22.23.5",
   "cpu": 4,
   "bellek_gb": 16,
-  "basladi": "2026-12-11T03:19:20.655Z",
-  "sure_sn": 148.2,
+  "basladi": "2026-12-11T03:22:13.208Z",
+  "sure_sn": 150.2,
   "cikis_kodu": 0,
   "sinyal": null,
   "zaman_asimi": false,
@@ -27,6 +27,6 @@
   "basarisiz_testler": [],
   "ham_cikti": "../../ana-yedek/yedek-ana/d2/aday/kanit/2026-12-11/aday-kilavuz-metin.log",
   "klasor": "/root/destek-ortam/ana-yk/aday",
-  "ham_cikti_sha256": "662e9e2e7b01649f77a9ce53185dcb059cc44cb5bdaec313d503757c4c2fd7dc",
+  "ham_cikti_sha256": "d8af6e2988e84d9e719845a7b8e429fa0e7d57fcf3c1bbbd5ebc8e50ab51ded3",
   "ham_cikti_bayt": 33379
 }

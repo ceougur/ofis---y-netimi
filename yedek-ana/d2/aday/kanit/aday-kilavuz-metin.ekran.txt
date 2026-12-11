@@ -50,7 +50,7 @@
 ✓ tedarikçi tahsilatında yol POS: Kredi Kartına İade kutusu
 ✓ Stok + Giriş: Kredi Kartı → Kredi Kartı alanı
 ✓ kart borcu 1.500 kaldı: -1500
-✓ Kredi Hesabı açıldı ({"id":"bacc-37427d24-017e-490a-bea5-7ab8e9ed1673","code":"ZIR-KREDI","gl":"300","glSub":"300.01","kind":"loan","kindLabe)
+✓ Kredi Hesabı açıldı ({"id":"bacc-aea7b2c3-9f38-4924-ac3a-a0dfd60d303c","code":"ZIR-KREDI","gl":"300","glSub":"300.01","kind":"loan","kindLabe)
 ✓ Diğer İşlem türleri: Diğer Gelir, Diğer Gider, Kart Borcu Ödemesi, Kredi Kullanımı, Kredi Geri Ödemesi
 ✓ kredi borcu 50.000: -50000
 ✓ Hesap Detayı düğmeleri: + Masraf | + Faiz | + Diğer İşlem | + Vergi Ödemesi | Transfer | Düzenle | Açılışı Düzelt | Pasife Al | Sil
@@ -69,7 +69,7 @@
 ✓ cari POS tahsilatı POS işlemi olarak yazıldı
 ✓ POS Ödeme Takvimi'nde Şimdi Aktar
 ✓ POS İşlemleri → İptal Et: durum void
-✓ asıl satış faturası (API) {"id":"invoice-8f69e74f-176c-48cd-94d2-c8b392525a1d","kind":"sale","kindLabel":"Satış Faturası","sce
+✓ asıl satış faturası (API) {"id":"invoice-d7838354-51e0-4b42-a824-132ef14b9149","kind":"sale","kindLabel":"Satış Faturası","sce
 ✓ Satış faturasında + POS
 ✓ Satıştan iade faturasında + POS İadesi
 ✓ örnek kullanıcı (200)
@@ -1171,4 +1171,4 @@ ekran-banka: 74 denetim geçti, 0 başarısız · metin-denetle (bütün bölüm
 # pass 1021
 # fail 0
 
-[kanit] aday-kilavuz-metin: GEÇTİ · çıkış 0 · 1021/1021 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit d9f2a07 +4 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+[kanit] aday-kilavuz-metin: GEÇTİ · çıkış 0 · 1021/1021 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit e95bcc0 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
