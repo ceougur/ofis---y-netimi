@@ -1,0 +1,73 @@
+{
+  "ad": "ud4586-yk-eski-e8f58a955-IST",
+  "komut": "node --test --test-concurrency=2 test/ud4586d-kilit-degisimi-252.test.mjs test/ud4586b-iade-kart-252.test.mjs",
+  "commit": "e8f58a9550dd2585e95d83edb6bc09ae5ac40c6c",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T12:18:17.300Z",
+  "sure_sn": 17.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 38,
+    "gecen": 30,
+    "basarisiz": 8,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 8 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "UD \\#4586 — (g) DEĞİŞMEYENLER: kural dışı iadede uzantı yok (tabanla aynı) › (g3) kilit kaldırılır: kart hemen 2.5.1 gibi (300 / 300 / 0, F 0, D 700, gecikmiş 700); ödenmiş karta 12.01 tahsilatı reddedilir (409 plan-paid)",
+      "konum": "test/ud4586b-iade-kart-252.test.mjs:124:39",
+      "hata": "ödenmiş karta 12.01 tahsilatı: 200 {\"id\":\"plan-05d19fb0-0744-4372-a604-fda9bc18eb1f\",\"accountId\":\"account-17beabba-d4ad-407a-83c6-6e619e30a15a\",\"refNo\":\"1\",\"registeredOn\":\"2026-12-01\",\"caseKey\":\"\",\"caseSource\":\"\",\"caseTitle\":\"\",\"groupId\":null,\"subgroupId\":null,\"name\":\"Kart İade Kilit Aşan\",\"note\":\"Satış Faturası FIS2026000000002\",\"phone\":\"\",\"total\":400,\"status\":\"active\",\"coversBalance\":1,\"closedAt\":null,\"closeRule\":\"\",\"invoiceId\":\" · 200 !== 409 (beklenen 409, gelen 200)"
+    },
+    {
+      "ad": "UD \\#4586 — (g) DEĞİŞMEYENLER: kural dışı iadede uzantı yok (tabanla aynı) › (g4) kilit geri alınır (30.11 — fatura artık kilitli dönemde değil): kart hemen 2.5.1 gibi; ödenmiş karta 12.01 tahsilatı reddedilir (409 plan-paid)",
+      "konum": "test/ud4586b-iade-kart-252.test.mjs:124:39",
+      "hata": "ödenmiş karta 12.01 tahsilatı: 200 {\"id\":\"plan-4e10110f-433c-4e0b-8b52-e1f67f556851\",\"accountId\":\"account-bcd66fd4-bd08-4c7b-9c90-6b209bd9a854\",\"refNo\":\"1\",\"registeredOn\":\"2026-12-01\",\"caseKey\":\"\",\"caseSource\":\"\",\"caseTitle\":\"\",\"groupId\":null,\"subgroupId\":null,\"name\":\"Kart İade Kilit Aşan\",\"note\":\"Satış Faturası FIS2026000000002\",\"phone\":\"\",\"total\":400,\"status\":\"active\",\"coversBalance\":1,\"closedAt\":null,\"closeRule\":\"\",\"invoiceId\":\" · 200 !== 409 (beklenen 409, gelen 200)"
+    },
+    {
+      "ad": "UD \\#4586 devam 3 (S-UD4586-3 = A) — Dönem Kilidi değişince kilit altında yazılmış iadenin faturasının kartı yeniden kurulur › (a) B2 — kilit kaldırılınca kart 300 / 300 / 0, gecikmiş 700 (2.5.1 sayıları)",
+      "konum": "test/ud4586d-kilit-degisimi-252.test.mjs:130:28",
+      "hata": "kilit kaldırılınca {\"db\":[90000,\"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000\"],\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bagsizPay\":[0,0,0],\"f\":60000,\"d\":10000,\"g\":[],\"bakiye\":70000,\"gecikmis\":10000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 3 (S-UD4586-3 = A) — Dönem Kilidi değişince kilit altında yazılmış iadenin faturasının kartı yeniden kurulur › (b) K2 — kilit kaldırılınca kart 600 / 300 / 300 (01.04 açık), gecikmiş 1.000 (2.5.1 sayıları)",
+      "konum": "test/ud4586d-kilit-degisimi-252.test.mjs:130:28",
+      "hata": "kilit kaldırılınca {\"db\":[90000,\"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000\"],\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bagsizPay\":[0,0,0],\"f\":60000,\"d\":70000,\"g\":[],\"bakiye\":130000,\"gecikmis\":70000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 3 (S-UD4586-3 = A) — Dönem Kilidi değişince kilit altında yazılmış iadenin faturasının kartı yeniden kurulur › (c) B2 — kilit 30.11.2026'ya geri alınınca 2.5.1 sayıları",
+      "konum": "test/ud4586d-kilit-degisimi-252.test.mjs:130:28",
+      "hata": "B2 30.11'e geri alınınca {\"db\":[90000,\"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000\"],\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bagsizPay\":[0,0,0],\"f\":60000,\"d\":10000,\"g\":[],\"bakiye\":70000,\"gecikmis\":10000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 3 (S-UD4586-3 = A) — Dönem Kilidi değişince kilit altında yazılmış iadenin faturasının kartı yeniden kurulur › (d) B2 — kilit kaldırılmış hâlde program kapanıp AYNI veriyle açılınca sayılar aynı",
+      "konum": "test/ud4586d-kilit-degisimi-252.test.mjs:130:28",
+      "hata": "B2 yeniden açılıştan sonra 2.5.1 sayıları {\"db\":[90000,\"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000\"],\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bagsizPay\":[0,0,0],\"f\":60000,\"d\":10000,\"g\":[],\"bakiye\":70000,\"gecikmis\":10000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 3 (S-UD4586-3 = A) — Dönem Kilidi değişince kilit altında yazılmış iadenin faturasının kartı yeniden kurulur › (c) K2 — kilit 30.11.2026'ya geri alınınca 2.5.1 sayıları",
+      "konum": "test/ud4586d-kilit-degisimi-252.test.mjs:130:28",
+      "hata": "K2 30.11'e geri alınınca {\"db\":[90000,\"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000\"],\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bagsizPay\":[0,0,0],\"f\":60000,\"d\":70000,\"g\":[],\"bakiye\":130000,\"gecikmis\":70000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 3 (S-UD4586-3 = A) — Dönem Kilidi değişince kilit altında yazılmış iadenin faturasının kartı yeniden kurulur › (d) K2 — kilit kaldırılmış hâlde program kapanıp AYNI veriyle açılınca sayılar aynı",
+      "konum": "test/ud4586d-kilit-degisimi-252.test.mjs:130:28",
+      "hata": "K2 yeniden açılıştan sonra 2.5.1 sayıları {\"db\":[90000,\"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000\"],\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bagsizPay\":[0,0,0],\"f\":60000,\"d\":70000,\"g\":[],\"bakiye\":130000,\"gecikmis\":70000} · + actual - expected · { (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/ud4586-yk/kanit/4a40408b3/2026-12-11/ud4586-yk-eski-e8f58a955-IST.log",
+  "klasor": "/root/destek-ortam/ana-yk/ud4586-eski-e8f58a955",
+  "ham_cikti_sha256": "dcbe49db536d2caceb71286db8f85074250b1d062953378ac3c21c14b6046753",
+  "ham_cikti_bayt": 50585
+}

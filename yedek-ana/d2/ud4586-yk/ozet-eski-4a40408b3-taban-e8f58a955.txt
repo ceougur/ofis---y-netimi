@@ -10,3 +10,13 @@
     # cancelled 0
     # skipped 0
     # todo 0
+12:18:17 BAŞLA ud4586-yk-eski-e8f58a955-IST (TZ=Europe/Istanbul) yük 3.97 3.15 4.14; grup rss 1 MB, kullanım 11606 / 13674 MB
+12:18:35 BİTTİ ud4586-yk-eski-e8f58a955-IST çıkış 1; [kanit] ud4586-yk-eski-e8f58a955-IST: BAŞARISIZ (çıkış 1; 8 başarısız, 0 iptal) · çıkış 1 · 30/38 geçti, 8 başarısız, 0 iptal, 0 atlanan · commit e8f58a9 +1 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup rss 1 MB, kullanım 11600 / 13674 MB
+    not ok 3 - UD \#4586 — (g) DEĞİŞMEYENLER: kural dışı iadede uzantı yok (tabanla aynı)
+    not ok 12 - UD \#4586 devam 3 (S-UD4586-3 = A) — Dönem Kilidi değişince kilit altında yazılmış iadenin faturasının kartı yeniden kurulur
+    # tests 38
+    # pass 30
+    # fail 8
+    # cancelled 0
+    # skipped 0
+    # todo 0
