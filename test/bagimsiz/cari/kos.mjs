@@ -1064,7 +1064,8 @@ async function kos(senaryo) {
           for (const [fad, fid] of Object.entries(ids.fatura)) {
             if (faturaKartlari[fad] || !fid) continue;
             const fr = await api("GET", `/api/workspace/invoices/${fid}`);
-            if (fr.status === 200 && fr.data?.planId) faturaKartlari[fad] = fr.data.planId;
+            // İptal edilmiş faturanın kartı silinir, ayrıntı eski planId'yi taşır (2.5.1'de de aynı — d50 FI4, 11.12.2026) → okunmaz; kâhin o kartı yazmaz.
+            if (fr.status === 200 && fr.data?.planId && fr.data.status !== "cancelled") faturaKartlari[fad] = fr.data.planId;
           }
           for (const [fad, pid] of Object.entries(faturaKartlari)) {
             // bakım 24 (§36 Y24-1 / Y24-4): taksitli faturanın KENDİ kartı (Kartı Kapat / Yeniden Aç görmüş) — kapalı mı, tutarı, Kalan
