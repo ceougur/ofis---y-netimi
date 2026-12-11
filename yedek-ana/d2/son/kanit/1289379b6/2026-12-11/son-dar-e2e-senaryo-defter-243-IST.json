@@ -1,0 +1,32 @@
+{
+  "ad": "son-dar-e2e-senaryo-defter-243-IST",
+  "komut": "env EKRAN_DIR=/root/destek-ortam/ana-yk/tmp-son-dar/ekran-senaryo-defter-243-IST node test/e2e/senaryo-defter-243.mjs",
+  "commit": "1289379b600d59293507fee9a8bbd553c8e00aaf",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T04:50:21.690Z",
+  "sure_sn": 26.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 33,
+    "gecen": 33,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/son/kanit/1289379b6/2026-12-11/son-dar-e2e-senaryo-defter-243-IST.log",
+  "klasor": "/root/destek-ortam/ana-yk/aday",
+  "ham_cikti_sha256": "cce637f5d5cf47b6fcda74f906455ef6e1c4e50c5d29eba8219960137bf064fd",
+  "ham_cikti_bayt": 4476
+}
