@@ -2474,6 +2474,31 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // (yukarıda lockKept).
     return roundMoney(Math.max(0, (state?.open ?? 0) + lockKeptAmount(state) - ((state?.excess ?? 0) - lockKeptExcess(state)) + (legacyClosing ? refundsFor(originalId) : 0)));
   }
+  // 2.5.2 UD #4586 devam 4 (ud4586e — BM-UD4586E-K8, BAŞ MİMAR KARARI; S118 = B: sınır, soru ve önerilen tutar kartın KENDİ hesabından): kilitli hâlde kartın faturasına bağlı, kuralına giren
+  // (işaretli, GÜNCEL kilitle tutulan) iadelerin kartta TUTULAN payı — ownTarget'ın kilitli hedefe eklediği MEVCUT lockKept (closed + excess; iade başına keptParts), yeni formül yok. Kartın kendi
+  // hesabı (routes/plans.mjs assertRoom ve tek kartın ayrıntısı) bu payı iadenin gününde kartı kesmiş sayar (2.5.1'de iade kartı keserdi). Önce TEK sorgu: kart bir etkin faturanın KENDİ kartı ve
+  // o faturanın etkin İŞARETLİ satış iadesi var mı — değilse null, ağır durum hesabı yok (ders 47). Kilit kuralı yoksa (kilit kalkınca — çift sayım yok) null. Yalnız tek kart için çağrılır.
+  // Dönüş { invoiceId, held, returns: [{ id, date, amount }] } — iadeler yazım sırasıyla (rowid), tutarların toplamı held (excess sınırı sondan düşer).
+  function ownCardHeld(planId) {
+    if (!planId) return null;
+    const row = store.get(`SELECT i.id FROM invoices i WHERE i.plan_id = ? AND i.status = 'issued' AND EXISTS (SELECT 1 FROM invoices r WHERE r.original_id = i.id AND r.kind = 'sale_return'
+      AND r.status = 'issued' AND (CASE WHEN json_valid(r.payment_json) THEN json_type(r.payment_json, '$.${LOCK_AWARE}') END) = 'true') LIMIT 1`, planId);
+    if (!row || !lockKeptReturns(row.id).size) return null;
+    const state = coverState(row.id);
+    if (!state) return null;
+    const kept = lockKept(state);
+    const held = roundMoney(kept.closed + kept.excess);
+    if (!(held > 0.005) || !kept.parts?.length) return null;
+    const order = new Map(store.all("SELECT id, rowid AS rid, issue_date AS date FROM invoices WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify(kept.parts.map(part => part.id))).map(r => [r.id, r]));
+    const parts = [...kept.parts].sort((a, b) => (order.get(a.id)?.rid || 0) - (order.get(b.id)?.rid || 0));
+    let rest = held;
+    const returns = parts.map((part, index) => {
+      const amount = index === parts.length - 1 ? rest : roundMoney(Math.min(rest, Math.max(0, part.closed + part.over)));
+      rest = roundMoney(rest - amount);
+      return { id: part.id, date: String(order.get(part.id)?.date || ""), amount };
+    });
+    return { invoiceId: row.id, held, returns: returns.filter(item => item.amount > 0.005) };
+  }
   // 2.5.0 İzleyen küçük tur (S238 = A; tasarım §19.3): log — kesilen taksitler (iade belgesine ownCutItems olarak yazılır); restore — iade iptalinde o iadenin kestiği taksitler (aynı taksitlere geri).
   function ownCard(user, original, touched, note, { log = null, restore = null } = {}) {
     if (!original?.planId) return;
@@ -5982,5 +6007,5 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     doc.paymentDraft = {};
     return writeDraft(user, doc);
   }
-  return { openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
+  return { openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, ownCardHeld, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
 }
