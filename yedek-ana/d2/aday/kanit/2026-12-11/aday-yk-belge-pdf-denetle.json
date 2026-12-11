@@ -1,0 +1,43 @@
+{
+  "ad": "aday-yk-belge-pdf-denetle",
+  "komut": "node docs/kilavuz/pdf-denetle.mjs",
+  "commit": "2642f07898d5f5f6b28d1bccce384dea5ad1470a",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T03:54:15.217Z",
+  "sure_sn": 9.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 39,
+    "gecen": 37,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "PDF kapağı ve dip notu program sürümü 2.5.2 (bulunan: 2.5.1)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "client/kilavuz kopyası aynı dosya (sha256 1ec4a78532c3c33e91da9e8e1bbbebe0bb40048c0383874e278f809ef285955e)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/aday/kanit/2026-12-11/aday-yk-belge-pdf-denetle.log",
+  "klasor": "/root/destek-ortam/ana-yk/aday",
+  "ham_cikti_sha256": "d45b613d1928c651565d93e37ca55324bb6a4fc86a5b6598d97ee870de89356a",
+  "ham_cikti_bayt": 2210
+}

@@ -1,0 +1,32 @@
+{
+  "ad": "aday-yk-belge-dar",
+  "komut": "node --test test/banka-220-kredi-karti-metin.test.mjs test/banka-bakiye-ileri-tarihli.test.mjs test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs test/disa-aktarim-dugmeleri.test.mjs test/gorunen-adres-247.test.mjs test/kanit-araci.test.mjs test/kilavuz-metin-denetle.test.mjs test/kilavuz-pdf-surum.test.mjs test/kilavuz-surum.test.mjs test/mobil-karekod-248.test.mjs test/updater.test.mjs test/yazim-duzeni.test.mjs test/static.test.mjs test/ci-kapi-listesi.test.mjs test/platform-tasinabilirlik.test.mjs test/lisans-servisi-izolasyonu.test.mjs",
+  "commit": "2642f07898d5f5f6b28d1bccce384dea5ad1470a",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T03:51:35.351Z",
+  "sure_sn": 6.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 151,
+    "gecen": 151,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/aday/kanit/2026-12-11/aday-yk-belge-dar.log",
+  "klasor": "/root/destek-ortam/ana-yk/aday",
+  "ham_cikti_sha256": "fd5efa8c0b07a709778378b9b6a0c9ac246ba5df45d0a16b378031afcfabf13b",
+  "ham_cikti_bayt": 50801
+}

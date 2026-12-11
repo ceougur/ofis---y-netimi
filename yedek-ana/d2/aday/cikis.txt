@@ -3,3 +3,6 @@
 03:21:48 aday-kilavuz-metin TZ=yok cikis 0
 03:22:13 aday-kaynak-tarayicilar TZ=yok cikis 0
 03:24:43 aday-kilavuz-metin TZ=yok cikis 0
+03:51:41 aday-yk-belge-dar TZ=Europe/Istanbul cikis 0
+03:54:15 aday-yk-belge-kilavuz-metin TZ=Europe/Istanbul cikis 0
+03:54:24 aday-yk-belge-pdf-denetle TZ=Europe/Istanbul cikis 0
