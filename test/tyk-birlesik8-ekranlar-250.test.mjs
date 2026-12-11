@@ -251,7 +251,10 @@ describe("Birleşik tur 8 — İş 1: kart göstergelerinin yer tablosu kaynakla
     const allowed = new Map([
       // assertRoom: K8 sınırı / S118 = B (formun sınırı kartın KENDİ kalanından — yer tablosu 7, 19).
       // cutTargets (2.5.0 Ç7b tur 3 — karar (4)): kart küçülmesinin İÇ hesabı (kesilecek taksitlerin açık kısmı kartın KENDİ hesabından); gösterim yeri değil.
-      ["server/routes/plans.mjs", ["assertRoom", "cutTargets", "dueItems", "list", "openItems", "shape", "summariesByAccount"]],
+      // heldLedger (2.5.2 UD #4586 devam 4 — BM-UD4586E-K8, BAŞ MİMAR KARARI BM-UD4586E-TYK): kilitli hâlde kartın KENDİ hesabı (kuralına giren iadenin kartta tutulan payı) —
+      // assertRoom'un sınırı ve tek kartın ayrıntısının kendi alanları (withHeld → detailView: ownNext, satırların ownRemaining'i, totals.ownRemaining, totals.extra); gösterim yeri
+      // değil: gösterilen Toplam / Tahsil Edilen / Kalan kuyruktan (S129 = A), detailView kuyruk görünümüne bağlı (yukarıdaki sınama).
+      ["server/routes/plans.mjs", ["assertRoom", "cutTargets", "dueItems", "heldLedger", "list", "openItems", "shape", "summariesByAccount"]],
     ]);
     // Rapor Merkezi: kartın kendi hesabını kuran HER satır aynı satırda (viewOf) ya da hemen ardından (queueLedger) kuyruk görünümüne geçer.
     const rc = read("server/routes/report-center.mjs").split(/\r?\n/);
