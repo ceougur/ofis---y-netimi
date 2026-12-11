@@ -47,7 +47,7 @@ kos() {  # $1 ad, $2 TZ, $3 sn, $4 ağaç, gerisi komut
 }
 kur "$W" "$C" || exit 1
 temiz "$W" || { echo "$(date -u +%H:%M:%S) yeni ağaç temiz değil — DUR" >> "$OZ"; exit 1; }
-[ -z "$(git -C "$ANA" diff --name-only "$TABAN" "$C" -- server client tools package.json package-lock.json .github | grep -v -E '^server/routes/invoices\.mjs$|^server/lib/invoice-settle\.mjs$')" ] \
+[ -z "$(git -C "$ANA" diff --name-only "$TABAN" "$C" -- server client tools package.json package-lock.json .github | grep -v -E '^server/routes/invoices\.mjs$|^server/lib/invoice-settle\.mjs$|^server/lib/obligation-queue\.mjs$')" ] \
   || { echo "$(date -u +%H:%M:%S) DOSYA SINIRI DIŞINDA değişiklik: $(git -C "$ANA" diff --name-only "$TABAN" "$C" -- server client tools package.json package-lock.json .github | tr '\n' ' ') — DUR" >> "$OZ"; exit 1; }
 mapfile -t YENI < <(git -C "$ANA" diff --name-only --diff-filter=A "$TABAN" "$C" -- 'test/*.test.mjs' 'test/**/*.test.mjs')
 echo "$(date -u +%H:%M:%S) BAŞLADI $IS commit $C; yeni test dosyaları: ${YENI[*]:-YOK}; değişen kod: $(git -C "$ANA" diff --stat "$TABAN" "$C" -- server | tail -1); yük $(cat /proc/loadavg); $(grup)" >> "$OZ"
@@ -83,16 +83,21 @@ case $IS in
   komsu)
     mapfile -t GENIS < <(cd "$W" && git grep -l -E "sale_return" -- 'test/*.test.mjs' | xargs grep -l -E "installment|taksit|card|kart")
     mapfile -t DAR < <(cd "$W" && { git grep -l -E "lockAwareReturn|lockKept|S-KS35-2|S-K4B3-2|ownCutItems|coverCuts|ownTarget|repairOwnCards" -- 'test/*.test.mjs'; ls test/kilit4b*.test.mjs; })
+    # BM-UD4586-AJ-1 = A (11.12): tek borç sırası değişti → doğrudan sıra testleri de komşu (ders 10)
+    mapfile -t SIRA < <(cd "$W" && git grep -l -E "obligation-queue|buildObligations|doubtfulBefore|calendarState|returnBondGate|withPosRefunds|withDevir" -- 'test/*.test.mjs')
     mapfile -t D60 < <(cd "$W" && ls test/mutabakat-*.test.mjs test/banka-210-mutabakat-araci.test.mjs test/guvenilirlik-221-*.test.mjs)
     TARAYICI=(test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs)
-    mapfile -t K1 < <(printf '%s\n' "${DAR[@]}" "${GENIS[@]}" "${TARAYICI[@]}" | awk '!g[$0]++' | grep -v -x -F -f <(printf '%s\n' "${YENI[@]}" "${D60[@]}"))
-    echo "    komşu: geniş ${#GENIS[@]}, dar ${#DAR[@]}, ders 60 ${#D60[@]}, tarayıcı ${#TARAYICI[@]} → birleşik ${#K1[@]} + ders 60 ${#D60[@]} dosya" >> "$OZ"
+    mapfile -t K1 < <(printf '%s\n' "${DAR[@]}" "${SIRA[@]}" "${GENIS[@]}" "${TARAYICI[@]}" | awk '!g[$0]++' | grep -v -x -F -f <(printf '%s\n' "${YENI[@]}" "${D60[@]}"))
+    echo "    komşu: geniş ${#GENIS[@]}, dar ${#DAR[@]}, sıra ${#SIRA[@]}, ders 60 ${#D60[@]}, tarayıcı ${#TARAYICI[@]} → birleşik ${#K1[@]} + ders 60 ${#D60[@]} dosya" >> "$OZ"
     printf '%s\n' "${K1[@]}" > "$KD/komsu-listesi.txt"; printf '%s\n' "${D60[@]}" > "$KD/ders60-listesi.txt"
-    h=$(( (${#K1[@]} + 1) / 2 ))
+    PB=${PARCA_BOYU:-28}
     for tz in UTC Europe/Istanbul; do
       n=${tz/Europe\/Istanbul/IST}
-      kos ud4586-yk-komsu-$n-p1 "$tz" 1800 "$W" node --test --test-concurrency=2 "${K1[@]:0:$h}"
-      kos ud4586-yk-komsu-$n-p2 "$tz" 1800 "$W" node --test --test-concurrency=2 "${K1[@]:$h}"
+      i=0; k=1
+      while [ $i -lt ${#K1[@]} ]; do
+        kos ud4586-yk-komsu-$n-p$k "$tz" 1800 "$W" node --test --test-concurrency=2 "${K1[@]:$i:$PB}"
+        i=$((i + PB)); k=$((k + 1))
+      done
       kos ud4586-yk-ders60-$n "$tz" 1800 "$W" node --test --test-concurrency=2 "${D60[@]}"
     done ;;
   *) echo "bilinmeyen iş $IS" >> "$OZ"; exit 1 ;;

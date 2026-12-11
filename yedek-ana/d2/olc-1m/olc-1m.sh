@@ -62,14 +62,14 @@ case "$1" in
     [ -e $O/a ] && { ozet "A zaten var"; exit 1; }
     cp -a $O/p $O/a || exit 1
     ozet "BAŞLA ölçüm devir 001 (A); $(durum)"
-    cd $W && kos $O/olcum-devir.out env URETIM=1 flock -x -w 60 $L timeout -k 10 3600 node --disable-warning=ExperimentalWarning test/devir-hiz-olcum.mjs $O/a/data $K $G 001 devir
+    cd $W && kos $O/olcum-devir.out env URETIM=1 flock -x -w ${KILIT_BEKLE:-3600} $L timeout -k 10 3600 node --disable-warning=ExperimentalWarning test/devir-hiz-olcum.mjs $O/a/data $K $G 001 devir
     r=$?; ozet "BİTTİ ölçüm devir çıkış $r; koruma $KORUMA; en yüksek grup rss $ENRSS MB, kullanım $ENKUL MB; $(grep -o '"toplamMs":[0-9]*' $O/olcum-devir.out | tail -1); $(durum)"; exit $r;;
   yenile)
     [ -e $O/p/hazirlandi ] || { ozet "P hazırlanmamış"; exit 1; }
     [ -e $O/b ] && { ozet "B zaten var"; exit 1; }
     cp -a $O/p $O/b || exit 1
     ozet "BAŞLA ölçüm Devri Yenile 001 (B); $(durum)"
-    cd $W && kos $O/olcum-yenile.out flock -x -w 60 $L timeout -k 10 5400 node --disable-warning=ExperimentalWarning test/fixtures/d4c3-hiz-olcum.mjs $W $O/b $K $G 001 1
+    cd $W && kos $O/olcum-yenile.out flock -x -w ${KILIT_BEKLE:-3600} $L timeout -k 10 5400 node --disable-warning=ExperimentalWarning test/fixtures/d4c3-hiz-olcum.mjs $W $O/b $K $G 001 1
     r=$?; ozet "BİTTİ ölçüm Devri Yenile çıkış $r; koruma $KORUMA; en yüksek grup rss $ENRSS MB, kullanım $ENKUL MB; $(grep -o '"yenileButce10dk":[^,}]*' $O/olcum-yenile.out | tail -1); $(durum)"; exit $r;;
   *) echo "kullanım: olc-1m.sh <kopya|hazirla|devam|devir|yenile>"; exit 2;;
 esac
