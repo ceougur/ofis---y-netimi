@@ -1,0 +1,61 @@
+k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03: 125/131 tuttu
+  2.5.0 kararıyla değişen beklenti: 79 denetim · farkların 4/6'i bu sınıfta — SINIF DIŞI 2
+  ✗ [BULGU KULLANICI · SINIF DIŞI] k1:kart:KM:taksit3:odenen: program "okunamadı" · kâhin 0 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen))
+  ✗ [BULGU PLAN · SINIF DIŞI] k1:kart:KM:toplam: program 60000 · kâhin 90000 (B1.3 kart tutarı = tablodaki kalan)
+  ✗ [BULGU PLAN] k1:kart:fatura:FUB2:toplam: program 0 · kâhin 90000 (S99 faturanın kendi kartı = fatura tutarı)
+  ✗ [BULGU PLAN] k1:kart:fatura:FUK2:toplam: program 60000 · kâhin 90000 (S99 faturanın kendi kartı = fatura tutarı)
+  ✗ [BULGU PLAN] k1:kart:fatura:FUK3:toplam: program 60000 · kâhin 90000 (S99 faturanın kendi kartı = fatura tutarı)
+  ✗ [BULGU PLAN] k1:kart:fatura:FUK4:toplam: program 60000 · kâhin 90000 (S99 faturanın kendi kartı = fatura tutarı)
+k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03: 108/130 tuttu
+  2.5.0 kararıyla değişen beklenti: 79 denetim · farkların 11/22'i bu sınıfta — SINIF DIŞI 11
+  ✗ [BULGU KULLANICI · SINIF DIŞI] adim:kt-M2:durum: program "ret" · kâhin "ok" (§29 Y18-1 S165 A / S118 B OKUMASI: avansla ödenmiş kısım ve para dışı pay kartın kendi kalanını küçültmez — tutar ≤ kalan, soru yok, kabul) · yanıt: plan-overpay Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 600,00 TL, girilen 700,00 TL, fazlası 100,00 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını sonraki karta ya da cari tahs
+  ✗ [BULGU PLAN · SINIF DIŞI] k1:cari:M:bakiye: program 60000 · kâhin -10000 (B1.1/B2.7 bakiye = borçlar − alacaklar)
+  ✗ [BULGU KULLANICI] k1:cari:M:gecikmis: program 30000 · kâhin 0 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A))
+  ✗ [İNCELE AJAN] k1:fatura:FM:acik: program 60000 · kâhin 0 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade))
+  ✗ [BULGU BAŞ MİMAR] k1:fatura:FM:kartta: program 60000 · kâhin 0 (§35 Y23-2 KAPSAM (b): gösterilen + kartların aldığı = kendi açık)
+  ✗ [İNCELE AJAN] k1:fatura:IM:acik: program 0 · kâhin 10000 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade))
+  ✗ [İNCELE AJAN] k1:fatura:IM:gosterilen: program 0 · kâhin 10000 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [İNCELE AJAN] k1:fatura:IM:liste:gosterilen: program 0 · kâhin 10000 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [BULGU KULLANICI] k1:kart:KM:kalan: program 60000 · kâhin 0 (C13.4 · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen))
+  ✗ [BULGU KULLANICI · SINIF DIŞI] k1:kart:KM:odenen: program 0 · kâhin 70000 (C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen))
+  ✗ [BULGU KULLANICI · SINIF DIŞI] k1:kart:KM:taksit1:odenen: program 0 · kâhin 30000 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen))
+  ✗ [BULGU KULLANICI · SINIF DIŞI] k1:kart:KM:taksit2:odenen: program 0 · kâhin 30000 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen))
+  ✗ [BULGU KULLANICI · SINIF DIŞI] k1:kart:KM:taksit3:odenen: program "okunamadı" · kâhin 10000 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen))
+  ✗ [BULGU PLAN · SINIF DIŞI] k1:kart:KM:toplam: program 60000 · kâhin 90000 (B1.3 kart tutarı = tablodaki kalan)
+  ✗ [BULGU PLAN] k1:kart:fatura:FUB2:toplam: program 0 · kâhin 90000 (S99 faturanın kendi kartı = fatura tutarı)
+  ✗ [BULGU PLAN] k1:kart:fatura:FUK2:toplam: program 60000 · kâhin 90000 (S99 faturanın kendi kartı = fatura tutarı)
+  ✗ [BULGU PLAN] k1:kart:fatura:FUK3:toplam: program 60000 · kâhin 90000 (S99 faturanın kendi kartı = fatura tutarı)
+  ✗ [BULGU PLAN] k1:kart:fatura:FUK4:toplam: program 60000 · kâhin 90000 (S99 faturanın kendi kartı = fatura tutarı)
+  ✗ [BULGU KULLANICI · SINIF DIŞI] k1:kasa: program 60000 · kâhin 130000 (B1.2 Kasa değişmez / tahsilatlar Kasa'da)
+  ✗ [BULGU KULLANICI · SINIF DIŞI] k1:kasaRapor:giris: program 0 · kâhin 70000 (B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar))
+  ✗ [BULGU PLAN · SINIF DIŞI] k1:mizan:100: program 60000 · kâhin 130000 (B2.6 §3.11a yevmiye)
+  ✗ [BULGU PLAN · SINIF DIŞI] k1:mizan:120: program 480000 · kâhin 410000 (B2.6 §3.11a yevmiye)
+k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03: 126/132 tuttu
+  2.5.0 kararıyla değişen beklenti: 79 denetim · farkların 4/6'i bu sınıfta — SINIF DIŞI 2
+  ✗ [BULGU KULLANICI · SINIF DIŞI] k1:kart:KM:taksit3:odenen: program "okunamadı" · kâhin 0 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen))
+  ✗ [BULGU PLAN · SINIF DIŞI] k1:kart:KM:toplam: program 60000 · kâhin 90000 (B1.3 kart tutarı = tablodaki kalan)
+  ✗ [BULGU PLAN] k1:kart:fatura:FUB2:toplam: program 0 · kâhin 90000 (S99 faturanın kendi kartı = fatura tutarı)
+  ✗ [BULGU PLAN] k1:kart:fatura:FUK2:toplam: program 60000 · kâhin 90000 (S99 faturanın kendi kartı = fatura tutarı)
+  ✗ [BULGU PLAN] k1:kart:fatura:FUK3:toplam: program 60000 · kâhin 90000 (S99 faturanın kendi kartı = fatura tutarı)
+  ✗ [BULGU PLAN] k1:kart:fatura:FUK4:toplam: program 60000 · kâhin 90000 (S99 faturanın kendi kartı = fatura tutarı)
+  liste mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  liste mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  liste mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  liste mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  liste mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  yapım aşaması listesi mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  yapım aşaması listesi mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  yapım aşaması listesi mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+
+GEÇERSİZ DENETİM (2.4.5 kararıyla; --legacy'de koşar — KARARLAR.md §8 C0): 0 denetim, 0 senaryo
+
+ATLANAN (2.4.5 kararıyla geçersiz — --legacy ile koşar): 0
+
+2.5.0 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §13; 2.4.9 kâhinine göre): 237 denetim, 3 senaryo · programla farkların 19'i bu sınıfta, 15'i SINIF DIŞI
+
+program özelliği yok — Gider Ödemesi (GÖ) (se2-rapor.md §1): 0 adım, 0 senaryo
+
+ÖZET [2.5.0]: 3 senaryo, 393 denetim, 34 fark (BULGU 30), 0 bilinen sınır (BILINEN.json; başarısız sayılmaz), 0 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: yok; 0 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmalı), 0 okuma hatası, 0 yakalanmayan mutasyon, 0 atlanan senaryo. Ham çıktı: /root/destek-ortam/ana-yedek/yedek-ana/d2/kc40-esle/cikti-UTC/deney-v251
+359/393 denetim geçti

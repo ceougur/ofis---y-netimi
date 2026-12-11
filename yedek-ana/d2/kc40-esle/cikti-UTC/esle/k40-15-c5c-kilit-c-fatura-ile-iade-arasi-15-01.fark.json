@@ -1,0 +1,26 @@
+{
+ "toplam": 132,
+ "farklar": [
+  {
+   "anahtar": "k1:kart:KM:taksit3:odenen",
+   "beklenen": 0,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:kart:KM:toplam",
+   "beklenen": 90000,
+   "program": 60000,
+   "etiket": "PLAN",
+   "kural": "B1.3 kart tutarı = tablodaki kalan",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  }
+ ],
+ "bilinen": [],
+ "hatalar": [],
+ "yapimAsamasi": []
+}

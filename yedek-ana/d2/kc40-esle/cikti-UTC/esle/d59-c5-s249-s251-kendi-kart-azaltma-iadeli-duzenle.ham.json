@@ -1,0 +1,1866 @@
+{
+ "k0:cari:U1:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:U2:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:U3:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:U4:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:U5:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:U6:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:U7:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:fatura:FU1": {
+  "open": 300,
+  "status": "issued",
+  "payState": "installment"
+ },
+ "k0:fatura:FU2": {
+  "open": 300,
+  "status": "issued",
+  "payState": "installment"
+ },
+ "k0:fatura:FU3": {
+  "open": 600,
+  "status": "issued",
+  "payState": "installment"
+ },
+ "k0:fatura:FU4": {
+  "open": 900,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k0:fatura:FU5": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k0:fatura:FU6": {
+  "open": 300,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k0:fatura:FU7": {
+  "open": 600,
+  "status": "issued",
+  "payState": "installment"
+ },
+ "k0:fatura:GU2": {
+  "open": 200,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k0:fatura:IU5": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k0:fatura:IU6": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k0:fatura:IU7": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k0:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-66487ff8-656a-46f0-9609-381ab13ce017",
+   "kind": "sale_return",
+   "kindLabel": "Satıştan İade Faturası",
+   "scenario": "sale_return",
+   "scenarioLabel": "Satıştan İade",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "IAD2026000000003",
+   "displayNo": "IAD2026000000003",
+   "internalNumber": true,
+   "ettn": "4a64b0da-3dc9-4f45-9be9-f95acb4728d0",
+   "issueDate": "2026-09-10",
+   "issueTime": "09:00",
+   "accountId": "account-8300fee1-230a-4b2f-80be-9de7573eaf83",
+   "accountName": "Utku İade İptali Sonra Düzenle",
+   "accountRef": "7",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "IADE",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 300,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 300,
+   "tryNet": 300,
+   "tryVat": 0,
+   "tryPayable": 300,
+   "dueDate": "2026-09-10",
+   "planId": "",
+   "originalId": "invoice-95950694-cb21-4101-a6c0-754ee8bb510d",
+   "originalNumber": "FIS2026000000007",
+   "originalDate": "2026-09-01",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-10-20T09:00:00.573Z",
+   "payState": "return",
+   "payStateLabel": "İade",
+   "paid": 300,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-222608cb-1957-49b6-ae85-440918282e75",
+     "date": "2026-09-01",
+     "label": "Fatura",
+     "note": "Satış Faturası FIS2026000000007",
+     "method": "",
+     "amount": 300,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k0:kart:KU5": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-11-05",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k0:kart:fatura:FU3": {
+  "status": "closed",
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-10-05",
+    "2026-10-05",
+    300,
+    300
+   ],
+   [
+    "2026-10-20",
+    "2026-11-05",
+    300,
+    0
+   ],
+   [
+    "2026-10-20",
+    "2026-12-05",
+    300,
+    0
+   ]
+  ]
+ },
+ "k0:kart:fatura:FU4": {
+  "status": "closed",
+  "total": 900,
+  "remaining": 900,
+  "items": [
+   [
+    "2026-10-05",
+    "2026-10-05",
+    300,
+    0
+   ],
+   [
+    "2026-10-20",
+    "2026-11-05",
+    300,
+    0
+   ],
+   [
+    "2026-10-20",
+    "2026-12-05",
+    300,
+    0
+   ]
+  ]
+ },
+ "k0:kart:fatura:FU1": {
+  "status": "active",
+  "total": 900,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-11-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k0:kart:fatura:FU2": {
+  "status": "active",
+  "total": 900,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-11-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k0:kart:fatura:FU7": {
+  "status": "active",
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-11-05",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k0:takvim": [
+  {
+   "id": "plan|plan-7df6075a-9c13-455f-bb40-496846736248|item-abdf2847-71fa-47b2-9c28-f03538f8fac1",
+   "source": "plan",
+   "planId": "plan-7df6075a-9c13-455f-bb40-496846736248",
+   "itemId": "item-abdf2847-71fa-47b2-9c28-f03538f8fac1",
+   "person": "Uğur Kapalı Ödemeli Azaltma",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "2. taksit",
+   "kind": "date",
+   "dueDate": "2026-10-20",
+   "dueText": "20.10.2026",
+   "amount": 300,
+   "partial": false,
+   "days": 0,
+   "state": "today",
+   "phone": "",
+   "accountId": "account-a05c5931-c66b-4767-866a-ac93e01d2e0a",
+   "accountRef": "3",
+   "refNo": "3"
+  },
+  {
+   "id": "plan|plan-7df6075a-9c13-455f-bb40-496846736248|item-621feac2-8466-426a-bbdb-8179c69b8e70",
+   "source": "plan",
+   "planId": "plan-7df6075a-9c13-455f-bb40-496846736248",
+   "itemId": "item-621feac2-8466-426a-bbdb-8179c69b8e70",
+   "person": "Uğur Kapalı Ödemeli Azaltma",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "3. taksit",
+   "kind": "date",
+   "dueDate": "2026-10-20",
+   "dueText": "20.10.2026",
+   "amount": 300,
+   "partial": false,
+   "days": 0,
+   "state": "today",
+   "phone": "",
+   "accountId": "account-a05c5931-c66b-4767-866a-ac93e01d2e0a",
+   "accountRef": "3",
+   "refNo": "3"
+  },
+  {
+   "id": "plan|plan-7bee2781-6494-4452-8a45-bf6519969aeb|item-66683a01-c7e8-42fe-83f7-874478575742",
+   "source": "plan",
+   "planId": "plan-7bee2781-6494-4452-8a45-bf6519969aeb",
+   "itemId": "item-66683a01-c7e8-42fe-83f7-874478575742",
+   "person": "Ulaş Kapalı Kart Azaltma",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-10-05",
+   "dueText": "05.10.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -15,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-ef348ddf-d3c4-48db-a5e8-691ff3943406",
+   "accountRef": "4",
+   "refNo": "4"
+  },
+  {
+   "id": "plan|plan-7bee2781-6494-4452-8a45-bf6519969aeb|item-8727b607-18ce-44c2-a958-178c7016c471",
+   "source": "plan",
+   "planId": "plan-7bee2781-6494-4452-8a45-bf6519969aeb",
+   "itemId": "item-8727b607-18ce-44c2-a958-178c7016c471",
+   "person": "Ulaş Kapalı Kart Azaltma",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "2. taksit",
+   "kind": "date",
+   "dueDate": "2026-10-20",
+   "dueText": "20.10.2026",
+   "amount": 300,
+   "partial": false,
+   "days": 0,
+   "state": "today",
+   "phone": "",
+   "accountId": "account-ef348ddf-d3c4-48db-a5e8-691ff3943406",
+   "accountRef": "4",
+   "refNo": "4"
+  },
+  {
+   "id": "plan|plan-7bee2781-6494-4452-8a45-bf6519969aeb|item-d47f39c5-d5dd-43f7-8d34-b13adc615e36",
+   "source": "plan",
+   "planId": "plan-7bee2781-6494-4452-8a45-bf6519969aeb",
+   "itemId": "item-d47f39c5-d5dd-43f7-8d34-b13adc615e36",
+   "person": "Ulaş Kapalı Kart Azaltma",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "3. taksit",
+   "kind": "date",
+   "dueDate": "2026-10-20",
+   "dueText": "20.10.2026",
+   "amount": 300,
+   "partial": false,
+   "days": 0,
+   "state": "today",
+   "phone": "",
+   "accountId": "account-ef348ddf-d3c4-48db-a5e8-691ff3943406",
+   "accountRef": "4",
+   "refNo": "4"
+  },
+  {
+   "id": "invoice|invoice-5b6ff4db-3e51-4fb6-a760-a21b17b12972",
+   "source": "invoice",
+   "invoiceId": "invoice-5b6ff4db-3e51-4fb6-a760-a21b17b12972",
+   "direction": "in",
+   "person": "Ülkü İadeli Kartsız",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000006",
+   "kind": "date",
+   "dueDate": "2026-09-01",
+   "dueText": "01.09.2026",
+   "amount": 300,
+   "partial": true,
+   "days": -49,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-561c3ab1-3cef-46a1-a548-fbb398b9857e",
+   "source": "invoice",
+   "invoiceId": "invoice-561c3ab1-3cef-46a1-a548-fbb398b9857e",
+   "direction": "in",
+   "person": "Ufuk Avans Sonraki Faturaya",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000008",
+   "kind": "date",
+   "dueDate": "2026-09-10",
+   "dueText": "10.09.2026",
+   "amount": 200,
+   "partial": false,
+   "days": -40,
+   "state": "overdue"
+  }
+ ],
+ "k0:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-7df6075a-9c13-455f-bb40-496846736248|item-abdf2847-71fa-47b2-9c28-f03538f8fac1",
+    "source": "plan",
+    "planId": "plan-7df6075a-9c13-455f-bb40-496846736248",
+    "itemId": "item-abdf2847-71fa-47b2-9c28-f03538f8fac1",
+    "person": "Uğur Kapalı Ödemeli Azaltma",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "2. taksit",
+    "kind": "date",
+    "dueDate": "2026-10-20",
+    "dueText": "20.10.2026",
+    "amount": 300,
+    "partial": false,
+    "days": 0,
+    "state": "today",
+    "phone": "",
+    "accountId": "account-a05c5931-c66b-4767-866a-ac93e01d2e0a",
+    "accountRef": "3",
+    "refNo": "3"
+   },
+   {
+    "id": "plan|plan-7df6075a-9c13-455f-bb40-496846736248|item-621feac2-8466-426a-bbdb-8179c69b8e70",
+    "source": "plan",
+    "planId": "plan-7df6075a-9c13-455f-bb40-496846736248",
+    "itemId": "item-621feac2-8466-426a-bbdb-8179c69b8e70",
+    "person": "Uğur Kapalı Ödemeli Azaltma",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "3. taksit",
+    "kind": "date",
+    "dueDate": "2026-10-20",
+    "dueText": "20.10.2026",
+    "amount": 300,
+    "partial": false,
+    "days": 0,
+    "state": "today",
+    "phone": "",
+    "accountId": "account-a05c5931-c66b-4767-866a-ac93e01d2e0a",
+    "accountRef": "3",
+    "refNo": "3"
+   },
+   {
+    "id": "plan|plan-7bee2781-6494-4452-8a45-bf6519969aeb|item-66683a01-c7e8-42fe-83f7-874478575742",
+    "source": "plan",
+    "planId": "plan-7bee2781-6494-4452-8a45-bf6519969aeb",
+    "itemId": "item-66683a01-c7e8-42fe-83f7-874478575742",
+    "person": "Ulaş Kapalı Kart Azaltma",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-10-05",
+    "dueText": "05.10.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -15,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-ef348ddf-d3c4-48db-a5e8-691ff3943406",
+    "accountRef": "4",
+    "refNo": "4"
+   },
+   {
+    "id": "plan|plan-7bee2781-6494-4452-8a45-bf6519969aeb|item-8727b607-18ce-44c2-a958-178c7016c471",
+    "source": "plan",
+    "planId": "plan-7bee2781-6494-4452-8a45-bf6519969aeb",
+    "itemId": "item-8727b607-18ce-44c2-a958-178c7016c471",
+    "person": "Ulaş Kapalı Kart Azaltma",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "2. taksit",
+    "kind": "date",
+    "dueDate": "2026-10-20",
+    "dueText": "20.10.2026",
+    "amount": 300,
+    "partial": false,
+    "days": 0,
+    "state": "today",
+    "phone": "",
+    "accountId": "account-ef348ddf-d3c4-48db-a5e8-691ff3943406",
+    "accountRef": "4",
+    "refNo": "4"
+   },
+   {
+    "id": "plan|plan-7bee2781-6494-4452-8a45-bf6519969aeb|item-d47f39c5-d5dd-43f7-8d34-b13adc615e36",
+    "source": "plan",
+    "planId": "plan-7bee2781-6494-4452-8a45-bf6519969aeb",
+    "itemId": "item-d47f39c5-d5dd-43f7-8d34-b13adc615e36",
+    "person": "Ulaş Kapalı Kart Azaltma",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "3. taksit",
+    "kind": "date",
+    "dueDate": "2026-10-20",
+    "dueText": "20.10.2026",
+    "amount": 300,
+    "partial": false,
+    "days": 0,
+    "state": "today",
+    "phone": "",
+    "accountId": "account-ef348ddf-d3c4-48db-a5e8-691ff3943406",
+    "accountRef": "4",
+    "refNo": "4"
+   },
+   {
+    "id": "invoice|invoice-5b6ff4db-3e51-4fb6-a760-a21b17b12972",
+    "source": "invoice",
+    "invoiceId": "invoice-5b6ff4db-3e51-4fb6-a760-a21b17b12972",
+    "direction": "in",
+    "person": "Ülkü İadeli Kartsız",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000006",
+    "kind": "date",
+    "dueDate": "2026-09-01",
+    "dueText": "01.09.2026",
+    "amount": 300,
+    "partial": true,
+    "days": -49,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-561c3ab1-3cef-46a1-a548-fbb398b9857e",
+    "source": "invoice",
+    "invoiceId": "invoice-561c3ab1-3cef-46a1-a548-fbb398b9857e",
+    "direction": "in",
+    "person": "Ufuk Avans Sonraki Faturaya",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000008",
+    "kind": "date",
+    "dueDate": "2026-09-10",
+    "dueText": "10.09.2026",
+    "amount": 200,
+    "partial": false,
+    "days": -40,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k0:vadeTakip": [
+  {
+   "date": "2026-09-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000006 (kalan)",
+   "party": "Ülkü İadeli Kartsız",
+   "phone": "",
+   "detail": "Fatura tarihi 01.09.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5b6ff4db-3e51-4fb6-a760-a21b17b12972"
+   },
+   "days": -49,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-09-10",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000008",
+   "party": "Ufuk Avans Sonraki Faturaya",
+   "phone": "",
+   "detail": "Fatura tarihi 10.09.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-561c3ab1-3cef-46a1-a548-fbb398b9857e"
+   },
+   "days": -40,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Ulaş Kapalı Kart Azaltma",
+   "ref": {
+    "type": "plan",
+    "id": "plan-7bee2781-6494-4452-8a45-bf6519969aeb"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-ef348ddf-d3c4-48db-a5e8-691ff3943406",
+   "accountName": "Ulaş Kapalı Kart Azaltma",
+   "detail": "Kart 4",
+   "days": -15,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-10-20",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Uğur Kapalı Ödemeli Azaltma",
+   "ref": {
+    "type": "plan",
+    "id": "plan-7df6075a-9c13-455f-bb40-496846736248"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "3",
+   "accountId": "account-a05c5931-c66b-4767-866a-ac93e01d2e0a",
+   "accountName": "Uğur Kapalı Ödemeli Azaltma",
+   "detail": "Kart 3",
+   "days": 0,
+   "state": "today"
+  },
+  {
+   "date": "2026-10-20",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Uğur Kapalı Ödemeli Azaltma",
+   "ref": {
+    "type": "plan",
+    "id": "plan-7df6075a-9c13-455f-bb40-496846736248"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "3",
+   "accountId": "account-a05c5931-c66b-4767-866a-ac93e01d2e0a",
+   "accountName": "Uğur Kapalı Ödemeli Azaltma",
+   "detail": "Kart 3",
+   "days": 0,
+   "state": "today"
+  },
+  {
+   "date": "2026-10-20",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ulaş Kapalı Kart Azaltma",
+   "ref": {
+    "type": "plan",
+    "id": "plan-7bee2781-6494-4452-8a45-bf6519969aeb"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-ef348ddf-d3c4-48db-a5e8-691ff3943406",
+   "accountName": "Ulaş Kapalı Kart Azaltma",
+   "detail": "Kart 4",
+   "days": 0,
+   "state": "today"
+  },
+  {
+   "date": "2026-10-20",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Ulaş Kapalı Kart Azaltma",
+   "ref": {
+    "type": "plan",
+    "id": "plan-7bee2781-6494-4452-8a45-bf6519969aeb"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-ef348ddf-d3c4-48db-a5e8-691ff3943406",
+   "accountName": "Ulaş Kapalı Kart Azaltma",
+   "detail": "Kart 4",
+   "days": 0,
+   "state": "today"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Utku İade İptali Sonra Düzenle",
+   "ref": {
+    "type": "plan",
+    "id": "plan-0e77a0ff-14e5-40f3-acd5-4902f45a06a0"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-8300fee1-230a-4b2f-80be-9de7573eaf83",
+   "accountName": "Utku İade İptali Sonra Düzenle",
+   "detail": "Kart 6",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Ümran İadeli Mevcut Borç",
+   "ref": {
+    "type": "plan",
+    "id": "plan-135d5103-fe11-417c-ba96-daa41bc7fbff"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-1b03f19d-7434-4617-bd8e-be6a4201ecb3",
+   "accountName": "Ümran İadeli Mevcut Borç",
+   "detail": "Kart 5",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Ufuk Avans Sonraki Faturaya",
+   "ref": {
+    "type": "plan",
+    "id": "plan-69ebfa97-fe6a-40f2-8093-338414a6fce7"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-82f8e63b-e6a1-4082-9fa1-d8c6ae286449",
+   "accountName": "Ufuk Avans Sonraki Faturaya",
+   "detail": "Kart 2",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Umut Tam Ödemeli Azaltma",
+   "ref": {
+    "type": "plan",
+    "id": "plan-7a6bf6e8-e885-4078-8ff6-5adfd51ba35f"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-60c9f539-7e01-4d98-ac3c-876693163b2e",
+   "accountName": "Umut Tam Ödemeli Azaltma",
+   "detail": "Kart 1",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Utku İade İptali Sonra Düzenle",
+   "ref": {
+    "type": "plan",
+    "id": "plan-0e77a0ff-14e5-40f3-acd5-4902f45a06a0"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-8300fee1-230a-4b2f-80be-9de7573eaf83",
+   "accountName": "Utku İade İptali Sonra Düzenle",
+   "detail": "Kart 6",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ümran İadeli Mevcut Borç",
+   "ref": {
+    "type": "plan",
+    "id": "plan-135d5103-fe11-417c-ba96-daa41bc7fbff"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-1b03f19d-7434-4617-bd8e-be6a4201ecb3",
+   "accountName": "Ümran İadeli Mevcut Borç",
+   "detail": "Kart 5",
+   "days": 46,
+   "state": "upcoming"
+  }
+ ],
+ "k0:projeksiyon": [
+  {
+   "date": "2026-10-20",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Uğur Kapalı Ödemeli Azaltma",
+   "ref": {
+    "type": "plan",
+    "id": "plan-7df6075a-9c13-455f-bb40-496846736248"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "3",
+   "accountId": "account-a05c5931-c66b-4767-866a-ac93e01d2e0a",
+   "accountName": "Uğur Kapalı Ödemeli Azaltma",
+   "balance": 2600
+  },
+  {
+   "date": "2026-10-20",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ulaş Kapalı Kart Azaltma",
+   "ref": {
+    "type": "plan",
+    "id": "plan-7bee2781-6494-4452-8a45-bf6519969aeb"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-ef348ddf-d3c4-48db-a5e8-691ff3943406",
+   "accountName": "Ulaş Kapalı Kart Azaltma",
+   "balance": 2900
+  },
+  {
+   "date": "2026-10-20",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Uğur Kapalı Ödemeli Azaltma",
+   "ref": {
+    "type": "plan",
+    "id": "plan-7df6075a-9c13-455f-bb40-496846736248"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "3",
+   "accountId": "account-a05c5931-c66b-4767-866a-ac93e01d2e0a",
+   "accountName": "Uğur Kapalı Ödemeli Azaltma",
+   "balance": 3200
+  },
+  {
+   "date": "2026-10-20",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Ulaş Kapalı Kart Azaltma",
+   "ref": {
+    "type": "plan",
+    "id": "plan-7bee2781-6494-4452-8a45-bf6519969aeb"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-ef348ddf-d3c4-48db-a5e8-691ff3943406",
+   "accountName": "Ulaş Kapalı Kart Azaltma",
+   "balance": 3500
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Ümran İadeli Mevcut Borç",
+   "ref": {
+    "type": "plan",
+    "id": "plan-135d5103-fe11-417c-ba96-daa41bc7fbff"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-1b03f19d-7434-4617-bd8e-be6a4201ecb3",
+   "accountName": "Ümran İadeli Mevcut Borç",
+   "balance": 3800
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Utku İade İptali Sonra Düzenle",
+   "ref": {
+    "type": "plan",
+    "id": "plan-0e77a0ff-14e5-40f3-acd5-4902f45a06a0"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-8300fee1-230a-4b2f-80be-9de7573eaf83",
+   "accountName": "Utku İade İptali Sonra Düzenle",
+   "balance": 4100
+  },
+  {
+   "date": "2026-09-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000006 (kalan)",
+   "party": "Ülkü İadeli Kartsız",
+   "phone": "",
+   "detail": "Fatura tarihi 01.09.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5b6ff4db-3e51-4fb6-a760-a21b17b12972"
+   }
+  },
+  {
+   "date": "2026-09-10",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000008",
+   "party": "Ufuk Avans Sonraki Faturaya",
+   "phone": "",
+   "detail": "Fatura tarihi 10.09.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-561c3ab1-3cef-46a1-a548-fbb398b9857e"
+   }
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Ulaş Kapalı Kart Azaltma",
+   "ref": {
+    "type": "plan",
+    "id": "plan-7bee2781-6494-4452-8a45-bf6519969aeb"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-ef348ddf-d3c4-48db-a5e8-691ff3943406",
+   "accountName": "Ulaş Kapalı Kart Azaltma"
+  }
+ ],
+ "duzenle:du1": {
+  "http": 200
+ },
+ "duzenle:du2": {
+  "http": 200
+ },
+ "duzenle:du3": {
+  "http": 200
+ },
+ "duzenle:du4": {
+  "http": 200
+ },
+ "duzenle:du5": {
+  "http": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Bu faturanın 1 iade faturası var; düzenlenmez. Önce iadeleri iptal edin.",
+   "code": "invoice-locked"
+  }
+ },
+ "duzenle:du6": {
+  "http": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Bu faturanın 1 iade faturası var; düzenlenmez. Önce iadeleri iptal edin.",
+   "code": "invoice-locked"
+  }
+ },
+ "duzenle:du7": {
+  "http": 200
+ },
+ "k1:cari:U1:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:U2:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:U3:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:U4:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:U5:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:U6:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:U7:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:FU1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:FU2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:FU3": {
+  "open": 300,
+  "status": "issued",
+  "payState": "installment"
+ },
+ "k1:fatura:FU4": {
+  "open": 300,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FU5": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:FU6": {
+  "open": 300,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FU7": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:GU2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:IU5": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:fatura:IU6": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:fatura:IU7": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-66487ff8-656a-46f0-9609-381ab13ce017",
+   "kind": "sale_return",
+   "kindLabel": "Satıştan İade Faturası",
+   "scenario": "sale_return",
+   "scenarioLabel": "Satıştan İade",
+   "status": "cancelled",
+   "statusLabel": "İptal Edildi",
+   "number": "IAD2026000000003",
+   "displayNo": "IAD2026000000003",
+   "internalNumber": true,
+   "ettn": "4a64b0da-3dc9-4f45-9be9-f95acb4728d0",
+   "issueDate": "2026-09-10",
+   "issueTime": "09:00",
+   "accountId": "account-8300fee1-230a-4b2f-80be-9de7573eaf83",
+   "accountName": "Utku İade İptali Sonra Düzenle",
+   "accountRef": "7",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "IADE",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 300,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 300,
+   "tryNet": 300,
+   "tryVat": 0,
+   "tryPayable": 300,
+   "dueDate": "2026-09-10",
+   "planId": "",
+   "originalId": "invoice-95950694-cb21-4101-a6c0-754ee8bb510d",
+   "originalNumber": "FIS2026000000007",
+   "originalDate": "2026-09-01",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-10-20T09:00:00.573Z",
+   "payState": "cancelled",
+   "payStateLabel": "İptal",
+   "paid": 0,
+   "open": 0,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:kart:KU5": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-11-05",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:fatura:FU3": {
+  "status": "active",
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    100
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k1:kart:fatura:FU4": {
+  "status": "active",
+  "total": 300,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    100,
+    0
+   ],
+   [
+    "2026-11-05",
+    null,
+    100,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    100,
+    0
+   ]
+  ]
+ },
+ "k1:kart:fatura:FU1": {
+  "status": "active",
+  "total": 600,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    200
+   ]
+  ]
+ },
+ "k1:kart:fatura:FU2": {
+  "status": "active",
+  "total": 300,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    100,
+    100
+   ],
+   [
+    "2026-11-05",
+    null,
+    100,
+    100
+   ],
+   [
+    "2026-12-05",
+    null,
+    100,
+    100
+   ]
+  ]
+ },
+ "k1:kart:fatura:FU7": {
+  "status": "active",
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k1:takvim": [
+  {
+   "id": "plan|plan-cb3a5a38-c05d-4cfc-863f-c69b67e188d0|item-c28bac9d-a434-4dba-bc0d-887a3a5a84ab",
+   "source": "plan",
+   "planId": "plan-cb3a5a38-c05d-4cfc-863f-c69b67e188d0",
+   "itemId": "item-c28bac9d-a434-4dba-bc0d-887a3a5a84ab",
+   "person": "Ulaş Kapalı Kart Azaltma",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-10-05",
+   "dueText": "05.10.2026",
+   "amount": 100,
+   "partial": false,
+   "days": -15,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-ef348ddf-d3c4-48db-a5e8-691ff3943406",
+   "accountRef": "4",
+   "refNo": "10"
+  },
+  {
+   "id": "plan|plan-ff337290-c134-44b6-8a77-d9054517d236|item-c16d64df-8200-479d-9537-274ddb05ba3c",
+   "source": "plan",
+   "planId": "plan-ff337290-c134-44b6-8a77-d9054517d236",
+   "itemId": "item-c16d64df-8200-479d-9537-274ddb05ba3c",
+   "person": "Utku İade İptali Sonra Düzenle",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-10-05",
+   "dueText": "05.10.2026",
+   "amount": 200,
+   "partial": false,
+   "days": -15,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-8300fee1-230a-4b2f-80be-9de7573eaf83",
+   "accountRef": "7",
+   "refNo": "11"
+  },
+  {
+   "id": "invoice|invoice-5b6ff4db-3e51-4fb6-a760-a21b17b12972",
+   "source": "invoice",
+   "invoiceId": "invoice-5b6ff4db-3e51-4fb6-a760-a21b17b12972",
+   "direction": "in",
+   "person": "Ülkü İadeli Kartsız",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000006",
+   "kind": "date",
+   "dueDate": "2026-09-01",
+   "dueText": "01.09.2026",
+   "amount": 300,
+   "partial": true,
+   "days": -49,
+   "state": "overdue"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-cb3a5a38-c05d-4cfc-863f-c69b67e188d0|item-c28bac9d-a434-4dba-bc0d-887a3a5a84ab",
+    "source": "plan",
+    "planId": "plan-cb3a5a38-c05d-4cfc-863f-c69b67e188d0",
+    "itemId": "item-c28bac9d-a434-4dba-bc0d-887a3a5a84ab",
+    "person": "Ulaş Kapalı Kart Azaltma",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-10-05",
+    "dueText": "05.10.2026",
+    "amount": 100,
+    "partial": false,
+    "days": -15,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-ef348ddf-d3c4-48db-a5e8-691ff3943406",
+    "accountRef": "4",
+    "refNo": "10"
+   },
+   {
+    "id": "plan|plan-ff337290-c134-44b6-8a77-d9054517d236|item-c16d64df-8200-479d-9537-274ddb05ba3c",
+    "source": "plan",
+    "planId": "plan-ff337290-c134-44b6-8a77-d9054517d236",
+    "itemId": "item-c16d64df-8200-479d-9537-274ddb05ba3c",
+    "person": "Utku İade İptali Sonra Düzenle",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-10-05",
+    "dueText": "05.10.2026",
+    "amount": 200,
+    "partial": false,
+    "days": -15,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-8300fee1-230a-4b2f-80be-9de7573eaf83",
+    "accountRef": "7",
+    "refNo": "11"
+   },
+   {
+    "id": "invoice|invoice-5b6ff4db-3e51-4fb6-a760-a21b17b12972",
+    "source": "invoice",
+    "invoiceId": "invoice-5b6ff4db-3e51-4fb6-a760-a21b17b12972",
+    "direction": "in",
+    "person": "Ülkü İadeli Kartsız",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000006",
+    "kind": "date",
+    "dueDate": "2026-09-01",
+    "dueText": "01.09.2026",
+    "amount": 300,
+    "partial": true,
+    "days": -49,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-09-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000006 (kalan)",
+   "party": "Ülkü İadeli Kartsız",
+   "phone": "",
+   "detail": "Fatura tarihi 01.09.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5b6ff4db-3e51-4fb6-a760-a21b17b12972"
+   },
+   "days": -49,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Ulaş Kapalı Kart Azaltma",
+   "ref": {
+    "type": "plan",
+    "id": "plan-cb3a5a38-c05d-4cfc-863f-c69b67e188d0"
+   },
+   "seq": 1,
+   "fullAmount": 100,
+   "partial": false,
+   "phone": "",
+   "refNo": "10",
+   "accountId": "account-ef348ddf-d3c4-48db-a5e8-691ff3943406",
+   "accountName": "Ulaş Kapalı Kart Azaltma",
+   "detail": "Kart 10",
+   "days": -15,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Utku İade İptali Sonra Düzenle",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ff337290-c134-44b6-8a77-d9054517d236"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-8300fee1-230a-4b2f-80be-9de7573eaf83",
+   "accountName": "Utku İade İptali Sonra Düzenle",
+   "detail": "Kart 11",
+   "days": -15,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Uğur Kapalı Ödemeli Azaltma",
+   "ref": {
+    "type": "plan",
+    "id": "plan-35b75ddc-b163-42c6-bae6-692cbe0f5f3b"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "9",
+   "accountId": "account-a05c5931-c66b-4767-866a-ac93e01d2e0a",
+   "accountName": "Uğur Kapalı Ödemeli Azaltma",
+   "detail": "Kart 9",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ulaş Kapalı Kart Azaltma",
+   "ref": {
+    "type": "plan",
+    "id": "plan-cb3a5a38-c05d-4cfc-863f-c69b67e188d0"
+   },
+   "seq": 2,
+   "fullAmount": 100,
+   "partial": false,
+   "phone": "",
+   "refNo": "10",
+   "accountId": "account-ef348ddf-d3c4-48db-a5e8-691ff3943406",
+   "accountName": "Ulaş Kapalı Kart Azaltma",
+   "detail": "Kart 10",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Utku İade İptali Sonra Düzenle",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ff337290-c134-44b6-8a77-d9054517d236"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-8300fee1-230a-4b2f-80be-9de7573eaf83",
+   "accountName": "Utku İade İptali Sonra Düzenle",
+   "detail": "Kart 11",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Ümran İadeli Mevcut Borç",
+   "ref": {
+    "type": "plan",
+    "id": "plan-135d5103-fe11-417c-ba96-daa41bc7fbff"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-1b03f19d-7434-4617-bd8e-be6a4201ecb3",
+   "accountName": "Ümran İadeli Mevcut Borç",
+   "detail": "Kart 5",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Uğur Kapalı Ödemeli Azaltma",
+   "ref": {
+    "type": "plan",
+    "id": "plan-35b75ddc-b163-42c6-bae6-692cbe0f5f3b"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "9",
+   "accountId": "account-a05c5931-c66b-4767-866a-ac93e01d2e0a",
+   "accountName": "Uğur Kapalı Ödemeli Azaltma",
+   "detail": "Kart 9",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Ulaş Kapalı Kart Azaltma",
+   "ref": {
+    "type": "plan",
+    "id": "plan-cb3a5a38-c05d-4cfc-863f-c69b67e188d0"
+   },
+   "seq": 3,
+   "fullAmount": 100,
+   "partial": false,
+   "phone": "",
+   "refNo": "10",
+   "accountId": "account-ef348ddf-d3c4-48db-a5e8-691ff3943406",
+   "accountName": "Ulaş Kapalı Kart Azaltma",
+   "detail": "Kart 10",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Utku İade İptali Sonra Düzenle",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ff337290-c134-44b6-8a77-d9054517d236"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-8300fee1-230a-4b2f-80be-9de7573eaf83",
+   "accountName": "Utku İade İptali Sonra Düzenle",
+   "detail": "Kart 11",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ümran İadeli Mevcut Borç",
+   "ref": {
+    "type": "plan",
+    "id": "plan-135d5103-fe11-417c-ba96-daa41bc7fbff"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-1b03f19d-7434-4617-bd8e-be6a4201ecb3",
+   "accountName": "Ümran İadeli Mevcut Borç",
+   "detail": "Kart 5",
+   "days": 46,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Ümran İadeli Mevcut Borç",
+   "ref": {
+    "type": "plan",
+    "id": "plan-135d5103-fe11-417c-ba96-daa41bc7fbff"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-1b03f19d-7434-4617-bd8e-be6a4201ecb3",
+   "accountName": "Ümran İadeli Mevcut Borç",
+   "balance": 2400
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ulaş Kapalı Kart Azaltma",
+   "ref": {
+    "type": "plan",
+    "id": "plan-cb3a5a38-c05d-4cfc-863f-c69b67e188d0"
+   },
+   "seq": 2,
+   "fullAmount": 100,
+   "partial": false,
+   "phone": "",
+   "refNo": "10",
+   "accountId": "account-ef348ddf-d3c4-48db-a5e8-691ff3943406",
+   "accountName": "Ulaş Kapalı Kart Azaltma",
+   "balance": 2500
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Utku İade İptali Sonra Düzenle",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ff337290-c134-44b6-8a77-d9054517d236"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-8300fee1-230a-4b2f-80be-9de7573eaf83",
+   "accountName": "Utku İade İptali Sonra Düzenle",
+   "balance": 2700
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Uğur Kapalı Ödemeli Azaltma",
+   "ref": {
+    "type": "plan",
+    "id": "plan-35b75ddc-b163-42c6-bae6-692cbe0f5f3b"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "9",
+   "accountId": "account-a05c5931-c66b-4767-866a-ac93e01d2e0a",
+   "accountName": "Uğur Kapalı Ödemeli Azaltma",
+   "balance": 2800
+  },
+  {
+   "date": "2026-09-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000006 (kalan)",
+   "party": "Ülkü İadeli Kartsız",
+   "phone": "",
+   "detail": "Fatura tarihi 01.09.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5b6ff4db-3e51-4fb6-a760-a21b17b12972"
+   }
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Ulaş Kapalı Kart Azaltma",
+   "ref": {
+    "type": "plan",
+    "id": "plan-cb3a5a38-c05d-4cfc-863f-c69b67e188d0"
+   },
+   "seq": 1,
+   "fullAmount": 100,
+   "partial": false,
+   "phone": "",
+   "refNo": "10",
+   "accountId": "account-ef348ddf-d3c4-48db-a5e8-691ff3943406",
+   "accountName": "Ulaş Kapalı Kart Azaltma"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Utku İade İptali Sonra Düzenle",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ff337290-c134-44b6-8a77-d9054517d236"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-8300fee1-230a-4b2f-80be-9de7573eaf83",
+   "accountName": "Utku İade İptali Sonra Düzenle"
+  }
+ ]
+}

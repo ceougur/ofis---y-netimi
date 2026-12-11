@@ -1,0 +1,28 @@
+s186b-b18-gecen-yil-faturasina-iade-devirsiz [TZ=UTC]: 39 olay · yapıldı 29 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 28 ms
+    s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] öz denetim TAMAM · AYNI 19 · U 2 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 11 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 2 (sınıfsız 0)  (1 sn + 0 sn)
+
+AYNI 19 · U 2 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 11 · SUSMA 0 (adım 0, ara adım 0) · red farkı 0 · uygulanamayan olay 0 · sınıfsız adım farkı 0 · değişmez 0 · öz denetim bozuk 0 · koşu hatası 0
+Ölçüm (olay döngüsü en çok, ms): s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] 28 (koşu 1 sn; GET ledger ort 4 / en çok 7 ms)
+DEVİR: karşılaştırılan devir satırı 0 · BEKLEYEN OLAY (devirden sonra, program devri uygulamıyor — U) 0
+BEKLEYEN KURAL FARKLARI (kimlik: senaryo / denetim [UTC]): GÖRÜNÜM-YOK (açık kalemler: programda okunacak uç yok) 1/2
+ÖLÇÜLEMEDİ (11; sürücü sınırı — geçmiş günlü rapor (program as-of okumaz) ya da siniflama.json'daki eşleme sınırı):
+  s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] af1 fatura:F0 program 10000 · kâhin 0 · bugün — (geçmiş günlü rapor: program 2027-02-01 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] af3 fatura:I3 program -40000 · kâhin 0 · bugün — (geçmiş günlü rapor: program 2027-02-01 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] g1 gecikmis:C1 program 10000 · kâhin 0 · bugün — (geçmiş günlü rapor: program 2027-02-01 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] mz ana:120 program 10014 · kâhin 10000 · bugün 10000 (kök neden (adım): OLC-KALEMSIZ-IADE-3-ONDALIK/s186b-iade)
+  s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] mz ana:190 program 16998 · kâhin 17000 · bugün 17000 (kök neden (adım): OLC-KALEMSIZ-IADE-3-ONDALIK/s186b-mahsup)
+  s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] mz ana:610 program 129988 · kâhin 130000 · bugün 130000 (kök neden (adım): OLC-KALEMSIZ-IADE-3-ONDALIK/s186b-iade)
+  s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] mz cari:C1 program 10014 · kâhin 10000 · bugün 10000 (kök neden (adım): OLC-KALEMSIZ-IADE-3-ONDALIK/s186b-iade)
+  s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] son ana:120 program 10014 · kâhin 10000 · bugün 10000 (kök neden (adım): OLC-KALEMSIZ-IADE-3-ONDALIK/s186b-iade)
+  s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] son ana:190 program 16998 · kâhin 17000 · bugün 17000 (kök neden (adım): OLC-KALEMSIZ-IADE-3-ONDALIK/s186b-mahsup)
+  s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] son ana:610 program 129988 · kâhin 130000 · bugün 130000 (kök neden (adım): OLC-KALEMSIZ-IADE-3-ONDALIK/s186b-iade)
+  s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] son cari:C1 program 10014 · kâhin 10000 · bugün 10000 (kök neden (adım): OLC-KALEMSIZ-IADE-3-ONDALIK/s186b-iade)
+U etiketleri: 
+
+# tests 32
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 11
+# todo 0
+Çıktı: /root/destek-ortam/ana-yedek/yedek-ana/d2/kc40-esle/s186b/aday

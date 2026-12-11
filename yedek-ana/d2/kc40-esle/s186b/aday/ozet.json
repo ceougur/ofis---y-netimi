@@ -1,0 +1,123 @@
+{
+ "senaryolar": 1,
+ "tz": [
+  "UTC"
+ ],
+ "dal": "A",
+ "program": "bu-depo",
+ "say": {
+  "AYNI": 19,
+  "U": 2,
+  "P": 0,
+  "K": 0,
+  "R": 0,
+  "SINIFLANMADI": 0,
+  "OLCULEMEDI": 11,
+  "SUSMA": 0
+ },
+ "adimSusma": 0,
+ "araSusma": 0,
+ "susma": [],
+ "etiketSay": {},
+ "bekleyen": {
+  "GÖRÜNÜM-YOK (açık kalemler: programda okunacak uç yok)": {
+   "senaryo": 1,
+   "denetim": 2,
+   "senaryolar": [
+    "s186b-b18-gecen-yil-faturasina-iade-devirsiz"
+   ]
+  }
+ },
+ "olculemedi": [
+  "s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] af1 fatura:F0 program 10000 · kâhin 0 · bugün — (geçmiş günlü rapor: program 2027-02-01 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))",
+  "s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] af3 fatura:I3 program -40000 · kâhin 0 · bugün — (geçmiş günlü rapor: program 2027-02-01 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))",
+  "s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] g1 gecikmis:C1 program 10000 · kâhin 0 · bugün — (geçmiş günlü rapor: program 2027-02-01 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))",
+  "s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] mz ana:120 program 10014 · kâhin 10000 · bugün 10000 (kök neden (adım): OLC-KALEMSIZ-IADE-3-ONDALIK/s186b-iade)",
+  "s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] mz ana:190 program 16998 · kâhin 17000 · bugün 17000 (kök neden (adım): OLC-KALEMSIZ-IADE-3-ONDALIK/s186b-mahsup)",
+  "s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] mz ana:610 program 129988 · kâhin 130000 · bugün 130000 (kök neden (adım): OLC-KALEMSIZ-IADE-3-ONDALIK/s186b-iade)",
+  "s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] mz cari:C1 program 10014 · kâhin 10000 · bugün 10000 (kök neden (adım): OLC-KALEMSIZ-IADE-3-ONDALIK/s186b-iade)",
+  "s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] son ana:120 program 10014 · kâhin 10000 · bugün 10000 (kök neden (adım): OLC-KALEMSIZ-IADE-3-ONDALIK/s186b-iade)",
+  "s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] son ana:190 program 16998 · kâhin 17000 · bugün 17000 (kök neden (adım): OLC-KALEMSIZ-IADE-3-ONDALIK/s186b-mahsup)",
+  "s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] son ana:610 program 129988 · kâhin 130000 · bugün 130000 (kök neden (adım): OLC-KALEMSIZ-IADE-3-ONDALIK/s186b-iade)",
+  "s186b-b18-gecen-yil-faturasina-iade-devirsiz [UTC] son cari:C1 program 10014 · kâhin 10000 · bugün 10000 (kök neden (adım): OLC-KALEMSIZ-IADE-3-ONDALIK/s186b-iade)"
+ ],
+ "bekleyenOlay": 0,
+ "devirSatir": 0,
+ "durdurur": {},
+ "redFark": 0,
+ "uygulanamayan": 0,
+ "adimSinifsiz": 0,
+ "ozBozuk": 0,
+ "degismez": 0,
+ "hata": 0,
+ "sonuclar": [
+  {
+   "ad": "s186b-b18-gecen-yil-faturasina-iade-devirsiz",
+   "tz": "UTC",
+   "ms": 1498,
+   "ozet": {
+    "AYNI": 19,
+    "K": 0,
+    "OLCULEMEDI": 11,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 2,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "faturada": 1,
+    "rapor": 9,
+    "yapildi": 29
+   },
+   "redler": 0,
+   "adim": 2,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 28,
+    "olay_dongusu_p99_ms": 27,
+    "istek_sayisi": 171,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 12,
+      "toplam_ms": 213,
+      "en_cok_ms": 25
+     },
+     {
+      "istek": "PUT /api/admin/period-lock",
+      "sayi": 1,
+      "toplam_ms": 152,
+      "en_cok_ms": 152
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 34,
+      "toplam_ms": 131,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 82,
+      "en_cok_ms": 24
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 34,
+      "toplam_ms": 55,
+      "en_cok_ms": 3
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 34,
+      "toplam_ms": 54,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  }
+ ]
+}

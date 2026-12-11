@@ -1,0 +1,60 @@
+{
+ "kip": "2.5.0",
+ "ozet": [
+  {
+   "ad": "k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03",
+   "toplam": 131,
+   "fark": 2,
+   "bulgu": 2,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03",
+   "toplam": 130,
+   "fark": 18,
+   "bulgu": 14,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03",
+   "toplam": 132,
+   "fark": 2,
+   "bulgu": 2,
+   "bilinen": 0
+  }
+ ],
+ "oncekiKural": "2.4.9",
+ "degisen": [
+  {
+   "senaryo": "k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03",
+   "adet": 79
+  },
+  {
+   "senaryo": "k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03",
+   "adet": 79
+  },
+  {
+   "senaryo": "k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03",
+   "adet": 79
+  }
+ ],
+ "farkSinifi": {
+  "ic": 7,
+  "ks9": 0,
+  "dis": 15
+ },
+ "genelToplam": 393,
+ "genelFark": 22,
+ "okumaHatasi": 0,
+ "kacan": 0,
+ "bilinen": 0,
+ "bilinenKayitlar": [],
+ "bilinenListesiHatalari": [],
+ "atlanan": [],
+ "gecersizDenetim": [],
+ "goIsareti": [],
+ "yapimAsamasi": 0,
+ "yapimAsamasiDenetim": 0,
+ "yapimAsamasiKayitlar": [],
+ "yapimAsamasiListesiHatalari": []
+}

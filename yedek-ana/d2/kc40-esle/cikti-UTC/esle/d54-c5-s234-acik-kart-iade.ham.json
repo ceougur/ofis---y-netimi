@@ -1,0 +1,2257 @@
+{
+ "k0:cari:A1:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:A2:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:A3:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:A5:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:A6:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 2 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:fatura:FA1": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k0:fatura:FA2": {
+  "open": 0,
+  "ownOpen": 900,
+  "inPlan": 900,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k0:fatura:FA3": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k0:fatura:FA5": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k0:fatura:G6A": {
+  "open": 0,
+  "ownOpen": 900,
+  "inPlan": 900,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k0:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-afd03ddd-ff76-4878-89da-8e8eb0911c35",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000005",
+   "displayNo": "FIS2026000000005",
+   "internalNumber": false,
+   "ettn": "fa419cd0-150d-4056-a6a9-82d39c4c9b20",
+   "issueDate": "2026-09-01",
+   "issueTime": "09:00",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "accountRef": "5",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 900,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 900,
+   "tryNet": 900,
+   "tryVat": 0,
+   "tryPayable": 900,
+   "dueDate": "2026-09-01",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-10-08T09:00:00.597Z",
+   "payState": "installment",
+   "payStateLabel": "Taksitte",
+   "paid": 0,
+   "open": 0,
+   "ownOpen": 900,
+   "ownPayState": "overdue",
+   "inPlan": 900,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k0:kart:KA1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-11-05",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k0:kart:KA2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 900,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-11-05",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k0:kart:KA3": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-11-05",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k0:kart:L6A": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 900,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-11-05",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k0:kart:L6B": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-10-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-11-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k0:kart:fatura:FA5": {
+  "status": "active",
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-09-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-10-05",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-11-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k0:takvim": [
+  {
+   "id": "plan|plan-2fea6497-a738-4c9b-857f-b9bc19ce47c1|item-fef225fe-95e4-464b-aa24-e12c374d804a",
+   "source": "plan",
+   "planId": "plan-2fea6497-a738-4c9b-857f-b9bc19ce47c1",
+   "itemId": "item-fef225fe-95e4-464b-aa24-e12c374d804a",
+   "person": "Ayten Gecikmiş Taksit",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-10-05",
+   "dueText": "05.10.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -3,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-e96cebad-a4fd-447d-bf11-5e00b6b1f4fb",
+   "accountRef": "2",
+   "refNo": "2"
+  },
+  {
+   "id": "plan|plan-000ca0ac-f55e-4d21-beee-21bf10b8a1d9|item-15e798d6-b0d8-4e9d-9d3b-1d07831c7654",
+   "source": "plan",
+   "planId": "plan-000ca0ac-f55e-4d21-beee-21bf10b8a1d9",
+   "itemId": "item-15e798d6-b0d8-4e9d-9d3b-1d07831c7654",
+   "person": "Ayşe Kendi Kartı",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "2. taksit",
+   "kind": "date",
+   "dueDate": "2026-10-05",
+   "dueText": "05.10.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -3,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-c28feb4a-d508-44bf-8e65-755191d14b25",
+   "accountRef": "4",
+   "refNo": "4"
+  },
+  {
+   "id": "plan|plan-fda6cc5e-dde6-4dbe-b786-e2856de3f887|item-9e93a611-985a-43d2-82d4-a760531c7d8a",
+   "source": "plan",
+   "planId": "plan-fda6cc5e-dde6-4dbe-b786-e2856de3f887",
+   "itemId": "item-9e93a611-985a-43d2-82d4-a760531c7d8a",
+   "person": "Alp İki Kart",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-10-05",
+   "dueText": "05.10.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -3,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountRef": "5",
+   "refNo": "5"
+  },
+  {
+   "id": "plan|plan-e648291b-ce07-4f8d-8492-cb269b8bb07d|item-7070309a-3197-4075-9e07-d643a7a55e02",
+   "source": "plan",
+   "planId": "plan-e648291b-ce07-4f8d-8492-cb269b8bb07d",
+   "itemId": "item-7070309a-3197-4075-9e07-d643a7a55e02",
+   "person": "Alp İki Kart",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-10-01",
+   "dueText": "01.10.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -7,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountRef": "5",
+   "refNo": "6"
+  }
+ ],
+ "k0:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-2fea6497-a738-4c9b-857f-b9bc19ce47c1|item-fef225fe-95e4-464b-aa24-e12c374d804a",
+    "source": "plan",
+    "planId": "plan-2fea6497-a738-4c9b-857f-b9bc19ce47c1",
+    "itemId": "item-fef225fe-95e4-464b-aa24-e12c374d804a",
+    "person": "Ayten Gecikmiş Taksit",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-10-05",
+    "dueText": "05.10.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -3,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-e96cebad-a4fd-447d-bf11-5e00b6b1f4fb",
+    "accountRef": "2",
+    "refNo": "2"
+   },
+   {
+    "id": "plan|plan-000ca0ac-f55e-4d21-beee-21bf10b8a1d9|item-15e798d6-b0d8-4e9d-9d3b-1d07831c7654",
+    "source": "plan",
+    "planId": "plan-000ca0ac-f55e-4d21-beee-21bf10b8a1d9",
+    "itemId": "item-15e798d6-b0d8-4e9d-9d3b-1d07831c7654",
+    "person": "Ayşe Kendi Kartı",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "2. taksit",
+    "kind": "date",
+    "dueDate": "2026-10-05",
+    "dueText": "05.10.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -3,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-c28feb4a-d508-44bf-8e65-755191d14b25",
+    "accountRef": "4",
+    "refNo": "4"
+   },
+   {
+    "id": "plan|plan-fda6cc5e-dde6-4dbe-b786-e2856de3f887|item-9e93a611-985a-43d2-82d4-a760531c7d8a",
+    "source": "plan",
+    "planId": "plan-fda6cc5e-dde6-4dbe-b786-e2856de3f887",
+    "itemId": "item-9e93a611-985a-43d2-82d4-a760531c7d8a",
+    "person": "Alp İki Kart",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-10-05",
+    "dueText": "05.10.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -3,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+    "accountRef": "5",
+    "refNo": "5"
+   },
+   {
+    "id": "plan|plan-e648291b-ce07-4f8d-8492-cb269b8bb07d|item-7070309a-3197-4075-9e07-d643a7a55e02",
+    "source": "plan",
+    "planId": "plan-e648291b-ce07-4f8d-8492-cb269b8bb07d",
+    "itemId": "item-7070309a-3197-4075-9e07-d643a7a55e02",
+    "person": "Alp İki Kart",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-10-01",
+    "dueText": "01.10.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -7,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+    "accountRef": "5",
+    "refNo": "6"
+   }
+  ],
+  "deadlines": []
+ },
+ "k0:vadeTakip": [
+  {
+   "date": "2026-10-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e648291b-ce07-4f8d-8492-cb269b8bb07d"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "detail": "Kart 6",
+   "days": -7,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-fda6cc5e-dde6-4dbe-b786-e2856de3f887"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "detail": "Kart 5",
+   "days": -3,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ayşe Kendi Kartı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-000ca0ac-f55e-4d21-beee-21bf10b8a1d9"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-c28feb4a-d508-44bf-8e65-755191d14b25",
+   "accountName": "Ayşe Kendi Kartı",
+   "detail": "Kart 4",
+   "days": -3,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Ayten Gecikmiş Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2fea6497-a738-4c9b-857f-b9bc19ce47c1"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-e96cebad-a4fd-447d-bf11-5e00b6b1f4fb",
+   "accountName": "Ayten Gecikmiş Taksit",
+   "detail": "Kart 2",
+   "days": -3,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-11-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e648291b-ce07-4f8d-8492-cb269b8bb07d"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "detail": "Kart 6",
+   "days": 24,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ahu Açık Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c2073f80-dfad-48c2-921e-49fa89fe8ab8"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-ac1380e3-ac0e-49ec-b896-82e730cbb515",
+   "accountName": "Ahu Açık Kart",
+   "detail": "Kart 1",
+   "days": 28,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-fda6cc5e-dde6-4dbe-b786-e2856de3f887"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "detail": "Kart 5",
+   "days": 28,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Arda İade İptali",
+   "ref": {
+    "type": "plan",
+    "id": "plan-9bee8514-66e2-4dd7-9b09-5926c74fb701"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "3",
+   "accountId": "account-4c0242fc-dbde-4de9-a432-90f35bbc7976",
+   "accountName": "Arda İade İptali",
+   "detail": "Kart 3",
+   "days": 28,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Ayşe Kendi Kartı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-000ca0ac-f55e-4d21-beee-21bf10b8a1d9"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-c28feb4a-d508-44bf-8e65-755191d14b25",
+   "accountName": "Ayşe Kendi Kartı",
+   "detail": "Kart 4",
+   "days": 28,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ayten Gecikmiş Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2fea6497-a738-4c9b-857f-b9bc19ce47c1"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-e96cebad-a4fd-447d-bf11-5e00b6b1f4fb",
+   "accountName": "Ayten Gecikmiş Taksit",
+   "detail": "Kart 2",
+   "days": 28,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Ahu Açık Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c2073f80-dfad-48c2-921e-49fa89fe8ab8"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-ac1380e3-ac0e-49ec-b896-82e730cbb515",
+   "accountName": "Ahu Açık Kart",
+   "detail": "Kart 1",
+   "days": 58,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-fda6cc5e-dde6-4dbe-b786-e2856de3f887"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "detail": "Kart 5",
+   "days": 58,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Arda İade İptali",
+   "ref": {
+    "type": "plan",
+    "id": "plan-9bee8514-66e2-4dd7-9b09-5926c74fb701"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "3",
+   "accountId": "account-4c0242fc-dbde-4de9-a432-90f35bbc7976",
+   "accountName": "Arda İade İptali",
+   "detail": "Kart 3",
+   "days": 58,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Ayten Gecikmiş Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2fea6497-a738-4c9b-857f-b9bc19ce47c1"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-e96cebad-a4fd-447d-bf11-5e00b6b1f4fb",
+   "accountName": "Ayten Gecikmiş Taksit",
+   "detail": "Kart 2",
+   "days": 58,
+   "state": "upcoming"
+  }
+ ],
+ "k0:projeksiyon": [
+  {
+   "date": "2026-11-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e648291b-ce07-4f8d-8492-cb269b8bb07d"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "balance": 2400
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ahu Açık Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c2073f80-dfad-48c2-921e-49fa89fe8ab8"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-ac1380e3-ac0e-49ec-b896-82e730cbb515",
+   "accountName": "Ahu Açık Kart",
+   "balance": 2700
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ayten Gecikmiş Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2fea6497-a738-4c9b-857f-b9bc19ce47c1"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-e96cebad-a4fd-447d-bf11-5e00b6b1f4fb",
+   "accountName": "Ayten Gecikmiş Taksit",
+   "balance": 3000
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Arda İade İptali",
+   "ref": {
+    "type": "plan",
+    "id": "plan-9bee8514-66e2-4dd7-9b09-5926c74fb701"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "3",
+   "accountId": "account-4c0242fc-dbde-4de9-a432-90f35bbc7976",
+   "accountName": "Arda İade İptali",
+   "balance": 3300
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-fda6cc5e-dde6-4dbe-b786-e2856de3f887"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "balance": 3600
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Ayşe Kendi Kartı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-000ca0ac-f55e-4d21-beee-21bf10b8a1d9"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-c28feb4a-d508-44bf-8e65-755191d14b25",
+   "accountName": "Ayşe Kendi Kartı",
+   "balance": 3900
+  },
+  {
+   "date": "2026-10-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e648291b-ce07-4f8d-8492-cb269b8bb07d"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Ayten Gecikmiş Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2fea6497-a738-4c9b-857f-b9bc19ce47c1"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-e96cebad-a4fd-447d-bf11-5e00b6b1f4fb",
+   "accountName": "Ayten Gecikmiş Taksit"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-fda6cc5e-dde6-4dbe-b786-e2856de3f887"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ayşe Kendi Kartı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-000ca0ac-f55e-4d21-beee-21bf10b8a1d9"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-c28feb4a-d508-44bf-8e65-755191d14b25",
+   "accountName": "Ayşe Kendi Kartı"
+  }
+ ],
+ "k1:cari:A1:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:A2:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:A3:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:A5:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:A6:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 2 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:FA1": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:FA2": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:FA3": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:FA5": {
+  "open": 300,
+  "status": "issued",
+  "payState": "installment"
+ },
+ "k1:fatura:G6A": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:IA1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:fatura:IA2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:fatura:IA3": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:fatura:IA5": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:fatura:IA6": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-e6f38bcd-8974-41d0-a407-42176e2d309f",
+   "kind": "sale_return",
+   "kindLabel": "Satıştan İade Faturası",
+   "scenario": "sale_return",
+   "scenarioLabel": "Satıştan İade",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "IAD2026000000005",
+   "displayNo": "IAD2026000000005",
+   "internalNumber": true,
+   "ettn": "5446daf0-53ed-442e-b78d-50486dedb74a",
+   "issueDate": "2026-10-08",
+   "issueTime": "09:00",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "accountRef": "5",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "IADE",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 300,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 300,
+   "tryNet": 300,
+   "tryVat": 0,
+   "tryPayable": 300,
+   "dueDate": "2026-10-08",
+   "planId": "",
+   "originalId": "invoice-afd03ddd-ff76-4878-89da-8e8eb0911c35",
+   "originalNumber": "FIS2026000000005",
+   "originalDate": "2026-09-01",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-10-08T09:00:00.889Z",
+   "payState": "return",
+   "payStateLabel": "İade",
+   "paid": 300,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-aec8f05c-8a98-4eda-862f-9f47dc78240d",
+     "date": "2026-09-01",
+     "label": "Fatura",
+     "note": "Satış Faturası FIS2026000000005",
+     "method": "",
+     "amount": 300,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:kart:KA1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KA2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-11-05",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KA3": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:L6A": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-11-05",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:L6B": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-10-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-11-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:fatura:FA5": {
+  "status": "active",
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-11-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:takvim": [
+  {
+   "id": "plan|plan-e648291b-ce07-4f8d-8492-cb269b8bb07d|item-7070309a-3197-4075-9e07-d643a7a55e02",
+   "source": "plan",
+   "planId": "plan-e648291b-ce07-4f8d-8492-cb269b8bb07d",
+   "itemId": "item-7070309a-3197-4075-9e07-d643a7a55e02",
+   "person": "Alp İki Kart",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-10-01",
+   "dueText": "01.10.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -7,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountRef": "5",
+   "refNo": "6"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-e648291b-ce07-4f8d-8492-cb269b8bb07d|item-7070309a-3197-4075-9e07-d643a7a55e02",
+    "source": "plan",
+    "planId": "plan-e648291b-ce07-4f8d-8492-cb269b8bb07d",
+    "itemId": "item-7070309a-3197-4075-9e07-d643a7a55e02",
+    "person": "Alp İki Kart",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-10-01",
+    "dueText": "01.10.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -7,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+    "accountRef": "5",
+    "refNo": "6"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-10-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e648291b-ce07-4f8d-8492-cb269b8bb07d"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "detail": "Kart 6",
+   "days": -7,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-11-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e648291b-ce07-4f8d-8492-cb269b8bb07d"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "detail": "Kart 6",
+   "days": 24,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-fda6cc5e-dde6-4dbe-b786-e2856de3f887"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "detail": "Kart 5",
+   "days": 28,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ayşe Kendi Kartı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-000ca0ac-f55e-4d21-beee-21bf10b8a1d9"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-c28feb4a-d508-44bf-8e65-755191d14b25",
+   "accountName": "Ayşe Kendi Kartı",
+   "detail": "Kart 4",
+   "days": 28,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Ayten Gecikmiş Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2fea6497-a738-4c9b-857f-b9bc19ce47c1"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-e96cebad-a4fd-447d-bf11-5e00b6b1f4fb",
+   "accountName": "Ayten Gecikmiş Taksit",
+   "detail": "Kart 2",
+   "days": 28,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ahu Açık Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c2073f80-dfad-48c2-921e-49fa89fe8ab8"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-ac1380e3-ac0e-49ec-b896-82e730cbb515",
+   "accountName": "Ahu Açık Kart",
+   "detail": "Kart 1",
+   "days": 58,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-fda6cc5e-dde6-4dbe-b786-e2856de3f887"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "detail": "Kart 5",
+   "days": 58,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Arda İade İptali",
+   "ref": {
+    "type": "plan",
+    "id": "plan-9bee8514-66e2-4dd7-9b09-5926c74fb701"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "3",
+   "accountId": "account-4c0242fc-dbde-4de9-a432-90f35bbc7976",
+   "accountName": "Arda İade İptali",
+   "detail": "Kart 3",
+   "days": 58,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ayten Gecikmiş Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2fea6497-a738-4c9b-857f-b9bc19ce47c1"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-e96cebad-a4fd-447d-bf11-5e00b6b1f4fb",
+   "accountName": "Ayten Gecikmiş Taksit",
+   "detail": "Kart 2",
+   "days": 58,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-11-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e648291b-ce07-4f8d-8492-cb269b8bb07d"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "balance": 1500
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Ayten Gecikmiş Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2fea6497-a738-4c9b-857f-b9bc19ce47c1"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-e96cebad-a4fd-447d-bf11-5e00b6b1f4fb",
+   "accountName": "Ayten Gecikmiş Taksit",
+   "balance": 1800
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-fda6cc5e-dde6-4dbe-b786-e2856de3f887"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "balance": 2100
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ayşe Kendi Kartı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-000ca0ac-f55e-4d21-beee-21bf10b8a1d9"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-c28feb4a-d508-44bf-8e65-755191d14b25",
+   "accountName": "Ayşe Kendi Kartı",
+   "balance": 2400
+  },
+  {
+   "date": "2026-10-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e648291b-ce07-4f8d-8492-cb269b8bb07d"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart"
+  }
+ ],
+ "k2:cari:A1:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:A2:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:A3:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:A5:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:A6:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 2 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:fatura:FA1": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k2:fatura:FA2": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k2:fatura:FA3": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k2:fatura:FA5": {
+  "open": 300,
+  "status": "issued",
+  "payState": "installment"
+ },
+ "k2:fatura:G6A": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k2:fatura:IA1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k2:fatura:IA2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k2:fatura:IA3": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k2:fatura:IA5": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k2:fatura:IA6": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-e6f38bcd-8974-41d0-a407-42176e2d309f",
+   "kind": "sale_return",
+   "kindLabel": "Satıştan İade Faturası",
+   "scenario": "sale_return",
+   "scenarioLabel": "Satıştan İade",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "IAD2026000000005",
+   "displayNo": "IAD2026000000005",
+   "internalNumber": true,
+   "ettn": "5446daf0-53ed-442e-b78d-50486dedb74a",
+   "issueDate": "2026-10-08",
+   "issueTime": "09:00",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "accountRef": "5",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "IADE",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 300,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 300,
+   "tryNet": 300,
+   "tryVat": 0,
+   "tryPayable": 300,
+   "dueDate": "2026-10-08",
+   "planId": "",
+   "originalId": "invoice-afd03ddd-ff76-4878-89da-8e8eb0911c35",
+   "originalNumber": "FIS2026000000005",
+   "originalDate": "2026-09-01",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-10-08T09:00:00.889Z",
+   "payState": "return",
+   "payStateLabel": "İade",
+   "paid": 300,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-aec8f05c-8a98-4eda-862f-9f47dc78240d",
+     "date": "2026-09-01",
+     "label": "Fatura",
+     "note": "Satış Faturası FIS2026000000005",
+     "method": "",
+     "amount": 300,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k2:kart:KA1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k2:kart:KA2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-11-05",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k2:kart:KA3": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-11-05",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k2:kart:L6A": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-11-05",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k2:kart:L6B": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-10-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-11-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k2:kart:fatura:FA5": {
+  "status": "active",
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-11-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k2:takvim": [
+  {
+   "id": "plan|plan-e648291b-ce07-4f8d-8492-cb269b8bb07d|item-7070309a-3197-4075-9e07-d643a7a55e02",
+   "source": "plan",
+   "planId": "plan-e648291b-ce07-4f8d-8492-cb269b8bb07d",
+   "itemId": "item-7070309a-3197-4075-9e07-d643a7a55e02",
+   "person": "Alp İki Kart",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-10-01",
+   "dueText": "01.10.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -7,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountRef": "5",
+   "refNo": "6"
+  }
+ ],
+ "k2:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-e648291b-ce07-4f8d-8492-cb269b8bb07d|item-7070309a-3197-4075-9e07-d643a7a55e02",
+    "source": "plan",
+    "planId": "plan-e648291b-ce07-4f8d-8492-cb269b8bb07d",
+    "itemId": "item-7070309a-3197-4075-9e07-d643a7a55e02",
+    "person": "Alp İki Kart",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-10-01",
+    "dueText": "01.10.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -7,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+    "accountRef": "5",
+    "refNo": "6"
+   }
+  ],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [
+  {
+   "date": "2026-10-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e648291b-ce07-4f8d-8492-cb269b8bb07d"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "detail": "Kart 6",
+   "days": -7,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-11-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e648291b-ce07-4f8d-8492-cb269b8bb07d"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "detail": "Kart 6",
+   "days": 24,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-fda6cc5e-dde6-4dbe-b786-e2856de3f887"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "detail": "Kart 5",
+   "days": 28,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Arda İade İptali",
+   "ref": {
+    "type": "plan",
+    "id": "plan-9bee8514-66e2-4dd7-9b09-5926c74fb701"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "3",
+   "accountId": "account-4c0242fc-dbde-4de9-a432-90f35bbc7976",
+   "accountName": "Arda İade İptali",
+   "detail": "Kart 3",
+   "days": 28,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ayşe Kendi Kartı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-000ca0ac-f55e-4d21-beee-21bf10b8a1d9"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-c28feb4a-d508-44bf-8e65-755191d14b25",
+   "accountName": "Ayşe Kendi Kartı",
+   "detail": "Kart 4",
+   "days": 28,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Ayten Gecikmiş Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2fea6497-a738-4c9b-857f-b9bc19ce47c1"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-e96cebad-a4fd-447d-bf11-5e00b6b1f4fb",
+   "accountName": "Ayten Gecikmiş Taksit",
+   "detail": "Kart 2",
+   "days": 28,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ahu Açık Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c2073f80-dfad-48c2-921e-49fa89fe8ab8"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-ac1380e3-ac0e-49ec-b896-82e730cbb515",
+   "accountName": "Ahu Açık Kart",
+   "detail": "Kart 1",
+   "days": 58,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-fda6cc5e-dde6-4dbe-b786-e2856de3f887"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "detail": "Kart 5",
+   "days": 58,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Arda İade İptali",
+   "ref": {
+    "type": "plan",
+    "id": "plan-9bee8514-66e2-4dd7-9b09-5926c74fb701"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "3",
+   "accountId": "account-4c0242fc-dbde-4de9-a432-90f35bbc7976",
+   "accountName": "Arda İade İptali",
+   "detail": "Kart 3",
+   "days": 58,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ayten Gecikmiş Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2fea6497-a738-4c9b-857f-b9bc19ce47c1"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-e96cebad-a4fd-447d-bf11-5e00b6b1f4fb",
+   "accountName": "Ayten Gecikmiş Taksit",
+   "detail": "Kart 2",
+   "days": 58,
+   "state": "upcoming"
+  }
+ ],
+ "k2:projeksiyon": [
+  {
+   "date": "2026-11-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e648291b-ce07-4f8d-8492-cb269b8bb07d"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "balance": 1500
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Ayten Gecikmiş Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2fea6497-a738-4c9b-857f-b9bc19ce47c1"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-e96cebad-a4fd-447d-bf11-5e00b6b1f4fb",
+   "accountName": "Ayten Gecikmiş Taksit",
+   "balance": 1800
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-fda6cc5e-dde6-4dbe-b786-e2856de3f887"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart",
+   "balance": 2100
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Arda İade İptali",
+   "ref": {
+    "type": "plan",
+    "id": "plan-9bee8514-66e2-4dd7-9b09-5926c74fb701"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "3",
+   "accountId": "account-4c0242fc-dbde-4de9-a432-90f35bbc7976",
+   "accountName": "Arda İade İptali",
+   "balance": 2400
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ayşe Kendi Kartı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-000ca0ac-f55e-4d21-beee-21bf10b8a1d9"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-c28feb4a-d508-44bf-8e65-755191d14b25",
+   "accountName": "Ayşe Kendi Kartı",
+   "balance": 2700
+  },
+  {
+   "date": "2026-10-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Alp İki Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e648291b-ce07-4f8d-8492-cb269b8bb07d"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-0009d9b1-ffd8-4752-abae-0ec79ee3d731",
+   "accountName": "Alp İki Kart"
+  }
+ ]
+}

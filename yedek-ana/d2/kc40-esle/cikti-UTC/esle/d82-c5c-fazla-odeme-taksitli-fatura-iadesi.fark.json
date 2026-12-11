@@ -1,0 +1,48 @@
+{
+ "toplam": 54,
+ "farklar": [
+  {
+   "anahtar": "k1:kart:fatura:TFP:toplam",
+   "beklenen": 90000,
+   "program": 60000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "S99 faturanın kendi kartı = fatura tutarı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  }
+ ],
+ "bilinen": [
+  {
+   "anahtar": "k1:fatura:SIP:acik",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)",
+   "sinif": "BİLİNEN",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ (liste başlığındaki 'kâhin doğru kalır' varsayımının istisnası)."
+  },
+  {
+   "anahtar": "k1:fatura:SIP:gosterilen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "BİLİNEN",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ (liste başlığındaki 'kâhin doğru kalır' varsayımının istisnası)."
+  },
+  {
+   "anahtar": "k1:fatura:SIP:liste:gosterilen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "BİLİNEN",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ (liste başlığındaki 'kâhin doğru kalır' varsayımının istisnası)."
+  }
+ ],
+ "hatalar": [],
+ "yapimAsamasi": []
+}
