@@ -45,3 +45,7 @@ t252-son-mm1 cf3d4762c
 t252-aday-belge-taban e95bcc03a
 # t252-aday-belge = son aday ağacı 04bb9be23: t252-aday-belge-taban (e95bcc03a) + aday-belge ajanının 13 commit'i (ff; yedek dalı claude/ajan-252-aday-belge = 2642f0789 — e95 ve atalarını da taşır) + ana oturumun DEĞİŞİKLİKLER eki 04bb9be23 (yerel, 11.12 ~03:56 UTC; D BM-ADAY-BELGE-YK; kopmada yoksa: git fetch origin claude/ajan-252-aday-belge && git checkout --detach 2642f0789 && git am <ana yedek yedek-ana/d2/aday/aday-04bb-degisiklikler.patch> && git tag t252-aday-belge)
 t252-aday-belge 04bb9be23
+# t252-son-o1 = O-1 düzeltme ajanının ucu ab4cbd914 (yedek dalı claude/ajan-252-son-o1 = ab4cbd9143eb12337e083712751b978f9a4a26ab; taban t252-b2; yerel, 11.12 04:40 UTC; D BM-SON-O1-R)
+t252-son-o1 ab4cbd914
+# t252-son-aday = SON ADAY 1289379b6: t252-aday-belge (04bb9be23) + merge --no-ff t252-son-o1 (4ca9538de, çakışmasız) + DEĞİŞİKLİKLER §1 cümlesi (1289379b6) (ağaç /root/destek-ortam/ana-yk/aday; yerel, 11.12 04:40 UTC; D BM-SON-O1-R; kopmada yoksa: ana yedek yedek-ana/d2/son-o1 + bu iki commit yeniden yapılır)
+t252-son-aday 1289379b6
