@@ -53,3 +53,5 @@ t252-son-aday 1289379b6
 t252-ud4586-taban 93335e958
 # t252-ud4586d-son = ud4586d son hali: ajanin son commit'i 42fba22c2 (yedek dali claude/ajan-252-ud4586d) + ana oturumun G34 test degisikligi 4a40408b3 (yama ana yedek dali yedek-ana/d2/hayalet/ud4586d-son-g34.patch; yerel, 11.12 12:05 UTC; D BM-UD4586D-G34)
 t252-ud4586d-son 4a40408b3
+# t252-ud4586e-son = ud4586e son hali: ajanin yedek dali ucu 3b52f4ddc (claude/ajan-252-ud4586e) + ana oturumun kaynak taramasi izin listesi degisikligi f7beac70c (yama ana yedek dali yedek-ana/d2/ud4586e/ud4586e-son-tyk.patch; yerel, 11.12 13:24 UTC; D BM-UD4586E-TYK)
+t252-ud4586e-son f7beac70c
