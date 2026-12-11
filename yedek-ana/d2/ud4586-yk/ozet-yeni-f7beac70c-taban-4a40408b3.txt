@@ -1,0 +1,10 @@
+13:34:52 BAŞLADI yeni commit f7beac70c; yeni test dosyaları: test/ud4586e-kilit-kaydi-252.test.mjs; değişen kod:  3 files changed, 175 insertions(+), 18 deletions(-); yük 0.46 0.40 0.68 1/153 15682; grup rss 2 MB, kullanım 4698 / 13674 MB
+    ek (önceki turlar): test/ud4586b-iade-kart-252.test.mjs test/ud4586c-devirli-iade-252.test.mjs test/ud4586d-kilit-degisimi-252.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs
+13:34:52 BAŞLA ud4586-yk-yeni-UTC (TZ=UTC) yük 0.46 0.40 0.68; grup rss 2 MB, kullanım 4698 / 13674 MB
+13:35:27 BİTTİ ud4586-yk-yeni-UTC çıkış 0; [kanit] ud4586-yk-yeni-UTC: GEÇTİ · çıkış 0 · 75/75 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f7beac7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup rss 2 MB, kullanım 4711 / 13674 MB
+    # tests 75
+    # pass 75
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
