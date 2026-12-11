@@ -19,3 +19,5 @@
 05:05:29 BİTTİ son-okuyan-UTC çıkış 0; [kanit] son-okuyan-UTC: GEÇTİ · çıkış 0 · 126/126 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 5792 / 13674 MB
 05:05:31 BAŞLA son-kahin-defter-IST (TZ=Europe/Istanbul) yük 1.21 1.10 1.12; grup bellek 5791 / 13674 MB
 05:05:34 BİTTİ son-kahin-defter-IST çıkış 0; [kanit] son-kahin-defter-IST: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 5793 / 13674 MB
+05:05:36 BAŞLA son-kahin-cari-IST (TZ=Europe/Istanbul) yük 1.20 1.10 1.12; grup bellek 5791 / 13674 MB
+05:16:43 BİTTİ son-kahin-cari-IST çıkış 0; [kanit] son-kahin-cari-IST: GEÇTİ · çıkış 0 · 30986/30986 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 4273 / 13674 MB
