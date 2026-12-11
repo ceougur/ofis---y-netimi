@@ -1,0 +1,11 @@
+(node:15329) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15329) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"cell":"odeme300","step":"kaldir","taksit":"2027-03-01:30000 2027-04-01:30000","toplam":60000,"kart":[60000,0,60000],"acik":"2027-03-01:30000 2027-04-01:30000","ownRem":"30000/30000","ownTot":60000,"extra":0,"ownPaid":0,"ownNext":"2027-03-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000,"kayit":{"R1":"issued:2027-02-01:30000"},"mutabakat":true}
+{"cell":"odeme300","step":"tahsil","status":200,"code":null,"taksit":"2027-03-01:30000 2027-04-01:30000","toplam":60000,"kart":[60000,30000,30000],"acik":"2027-04-01:30000","ownRem":"0/30000","ownTot":30000,"extra":0,"ownPaid":30000,"ownNext":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000,"kayit":{"R1":"issued:2027-02-01:30000"},"mutabakat":true}
+(node:15329) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"cell":"odeme300","step":"31.12","taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","toplam":90000,"kart":[90000,60000,30000],"acik":"2027-04-01:30000","ownRem":"0/0/30000","ownTot":30000,"extra":0,"ownPaid":30000,"ownNext":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000,"kayit":{"R1":"issued:-"},"mutabakat":true}
+{"cell":"odeme300","step":"kapat-ac","taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","toplam":90000,"kart":[90000,60000,30000],"acik":"2027-04-01:30000","ownRem":"0/0/30000","ownTot":30000,"extra":0,"ownPaid":30000,"ownNext":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000,"kayit":{"R1":"issued:-"},"mutabakat":true}
+{"cell":"odeme300","step":"+100","status":200,"code":null,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","toplam":90000,"kart":[90000,70000,20000],"acik":"2027-04-01:20000","ownRem":"0/0/20000","ownTot":20000,"extra":0,"ownPaid":40000,"ownNext":"2027-04-01:20000","f":20000,"d":100000,"bakiye":120000,"gecikmis":100000,"kayit":{"R1":"issued:-"},"mutabakat":true}
