@@ -1,0 +1,32 @@
+{
+  "ad": "ud4586e-is4-p2",
+  "komut": "node --test --test-reporter=tap test/devir-d3-uzman.test.mjs test/devir-d4a1-taban.test.mjs test/devir-d4a12-is5.test.mjs test/devir-d4a14-iade-kart.test.mjs test/devir-d4a2-defter.test.mjs test/devir-d4a2-eksik-yol.test.mjs test/devir-d4a4-is-parcacigi.test.mjs test/devir-d4a7-kural-farki-etkin-fis.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-d4a9-sur7.test.mjs test/devir-d4b1-sinif.test.mjs test/devir-d4c4-kdv.test.mjs test/devir-d4c4-kilit-tek-yer.test.mjs test/devir-d4c4-sifirla-kilit.test.mjs test/devir-d5-saf.test.mjs test/devir-kta-is9-mahsup.test.mjs test/devir-kta-ks362-tur.test.mjs test/devir-kta-v251.test.mjs test/devir-ktaiade-a-acik.test.mjs test/devir-ktaiade-b-alis.test.mjs test/devir-ktaiade-b-iade.test.mjs test/devir-ktaiade-b-v251.test.mjs test/devir-ktaiade-c-iade-kalemi.test.mjs test/devir-ktb-o2-iki-sirket.test.mjs test/devir-son-o1-kdv-azalis-252.test.mjs test/dkfix-s234-kapali-kart-250.test.mjs test/donem-213.test.mjs test/donmus-defter-250.test.mjs test/donmus-defter-kilit-ucu-250.test.mjs test/donmus-defter-tur1-250.test.mjs test/donmus-defter-tur3-250.test.mjs test/donmus-defter-tur4-250.test.mjs test/ertelenen-224.test.mjs test/fatura-244-numara-tarih-onay.test.mjs test/fis-defteri-250.test.mjs test/fis-defteri-koruma-250.test.mjs test/goc-243-stok-acilis.test.mjs test/hesapsiz-acilis-v249-250.test.mjs test/iade-210-fazla-tahsilat.test.mjs test/iade-210-onarim.test.mjs test/iade-210.test.mjs test/iade-kapama-k1.test.mjs test/inceleme-226-2.test.mjs test/inceleme-226.test.mjs test/iz1-kasa-acilis.test.mjs test/izt2-izleyen-tur-250.test.mjs test/izt3-kapi-rowid-250.test.mjs test/izt4-s255-bagli-odeme-250.test.mjs test/kart-faizi-250.test.mjs test/kg16-geri-alma-250.test.mjs test/kilit-bm-t5-3-251.test.mjs test/kilit-izi-alanlar-250.test.mjs test/kilit-s-kd2-3-251.test.mjs",
+  "commit": "17a81163eed279b420bb674c8dd670de61f1dc81",
+  "dal": "worktree-agent-ab674daf71266b044",
+  "kirli": 0,
+  "izlenmeyen": 4,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T13:11:39.812Z",
+  "sure_sn": 164.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 589,
+    "gecen": 589,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-11/ud4586e-is4-p2.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab674daf71266b044",
+  "ham_cikti_sha256": "9b5310007616f3e83b05b749f25f2998815cdd22b4ac4c10f904b0fa75968143",
+  "ham_cikti_bayt": 334511
+}
