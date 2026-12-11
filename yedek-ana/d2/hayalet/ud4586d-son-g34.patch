@@ -1,0 +1,104 @@
+From 4a40408b32b343533158ec81dbefa43ab637064b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 11 Dec 2026 12:02:45 +0000
+Subject: [PATCH] =?UTF-8?q?ud4586b=20(g3)=20/=20(g4)=20kurgusu=20ud4586d?=
+ =?UTF-8?q?=20davran=C4=B1=C5=9F=C4=B1na=20g=C3=B6re=20(BM-UD4586D-G34=20?=
+ =?UTF-8?q?=E2=80=94=20BA=C5=9E=20M=C4=B0MAR=20KARARI)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Kilit kaldırılınca / geri alınınca kart HEMEN 2.5.1'deki gibi kurulur (S-UD4586-3 = A, KS35-1 = A):
+B2 kart 300 / 300 / 0, F 0, D 700, gecikmiş 700; ödenmiş karta 12.01 kart tahsilatı 2.5.1'deki gibi
+reddedilir (409 plan-paid). Eski beklenti (kart 350 / 350 / 0, D 650) kilit kalktıktan sonra da 900
+kalan karta dayanıyordu. Kullanılmayan editTahsilat yardımcısı kalktı.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og
+---
+ test/ud4586b-iade-kart-252.test.mjs | 34 +++++++++++++++--------------
+ 1 file changed, 18 insertions(+), 16 deletions(-)
+
+diff --git a/test/ud4586b-iade-kart-252.test.mjs b/test/ud4586b-iade-kart-252.test.mjs
+index d379d5918..4671a4fde 100644
+--- a/test/ud4586b-iade-kart-252.test.mjs
++++ b/test/ud4586b-iade-kart-252.test.mjs
+@@ -8,8 +8,9 @@
+ //   BM-UD4586-AJ-1 = A (baş mimar): K2 kart 900 / 600 / 300 (01.04 açık), fatura açığı 300, eski borç 1.000, bakiye 1.300, gecikmiş 1.000 (2.5.1'in gerçek kodunun açık kalemleri);
+ //     B3 900 / 900 / 0, fatura 0, eski borç 0, bakiye −100, gecikmiş 0; S-KLDK-2 = A (kapsayan Mevcut Borç kartı) DEĞİŞMEZ.
+ //   DEĞİŞMEYENLER: S-K4B2-3 = A / S-KTA2-1 = B (2.5.1'in yazdığı işaretsiz iade 2.5.1'deki gibi), S-K4B3-2 = B / KS38-3 = A (kilitsizken yazılmış iade kartı eskisi gibi küçültür), S-K4B4-1 = A
+-//     (kilitsizken yazılıp kilitten sonra düzenlenen iade — ölçü ilk yazılış), kilit kalkınca / geri alınınca kural düşer. Bu satırların beklenen sayısı tabanın (t252-ud4586-taban) GERÇEK
+-//     kodundan (fark testi — kararlar o sınıfı değiştirmez; ana oturumun tablosu); işaretsizde v2.5.1'in gerçek koduyla eski ↔ yeni.
++//     (kilitsizken yazılıp kilitten sonra düzenlenen iade — ölçü ilk yazılış), kilit kalkınca / geri alınınca kural düşer (ud4586d: kart HEMEN 2.5.1'deki gibi kurulur — S-UD4586-3 = A,
++//     KS35-1 = A; g3 / g4 kurgusu BM-UD4586D-G34). Bu satırların beklenen sayısı tabanın (t252-ud4586-taban) GERÇEK kodundan (fark testi — kararlar o sınıfı değiştirmez; ana oturumun
++//     tablosu); g3 / g4'te 2.5.1'in kilitsiz sayıları; işaretsizde v2.5.1'in gerçek koduyla eski ↔ yeni.
+ // Veri (kurgu ana oturumun karşılaştırma betiğinden): F 01.12.2026 900 = kendi kartı 3 × 300 (01.02 / 01.03 / 01.04.2027) · 10.12 kart tahsilatı · kilit 31.12 · 10.01.2027 F'ye bağlı iade ·
+ // D 01.11.2026 açık hesap satış (eski borç). Bugün 15.01.2027 (sahte, sabit — ders 13 / 22).
+ // DERS 59 — hangi yanlış kod bu testi geçerdi? (raporda tablo)
+@@ -23,6 +24,7 @@
+ //     bağsız kapanan payı (accountPaid: doğrusu 300 · 0 · 0, m7'de 0 · 300 · 0). Taban da kırmızı (uzantı yok): iade bağsız dağılıp vadesi önce gelen G'yi kapatıyordu (F 600, G 0,
+ //     gecikmiş 0 — K2 ile aynı sınıf).
+ //   (g) DEĞİŞMEYENLER: "uzantı kural dışı iadeye de uygulanır" (m10) → B2 verisinde F / D tabandan farklı (kırmızı).
++//   (g3) / (g4) "kilit değişince kartı yeniden kurmayan" (e8f58a955) → kart 900 kalır, 12.01 tahsilatı yazılır (409 yerine 201) ve F / D / gecikmiş hayaletle farklı (kırmızı).
+ // Lisans servisi yok (ders 30). Sayılar API yanıtından ve veri tabanından (ders 3, 12).
+ import assert from "node:assert/strict";
+ import { cpSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+@@ -116,12 +118,6 @@ async function yaslandirma(api, ids) {
+   const tl = v => (typeof v === "number" ? kurus(v) : /TL$/.test(String(v)) ? kurus(String(v).replace(/[^\d,-]/g, "").replace(",", ".")) : v);
+   return { columns: rep.columns || rep.headers || null, row: row ? row.map(tl) : null };
+ }
+-// Kart tahsilatı (12.01) girilip düzenlenir (100 → 50) — routes/plans.mjs → syncOwnCard → ownCard (kartın hedefi yeniden hesaplanır).
+-async function editTahsilat(api, ids) {
+-  const id = (await okOf("kart tahsilatı (12.01)", api.post(`/api/workspace/plans/${ids.P}/entries`, { kind: "in", amount: "100", method: "cash", date: "2027-01-12", cashForce: true }))).entryId;
+-  assert.ok(id, "12.01 tahsilatının kimliği");
+-  await okOf("kart tahsilatı düzenle", api.put(`/api/workspace/plans/${ids.P}/entries/${id}`, { kind: "in", amount: "50", method: "cash", date: "2027-01-12", note: "düzenlendi", cashForce: true }));
+-}
+ const isaret = (store, ids) => store.get("SELECT json_extract(payment_json, '$.lockAwareReturn') AS v FROM invoices WHERE id = ?", ids.R)?.v ?? null;
+ const TAKSIT3 = "2027-02-01:30000 2027-03-01:30000 2027-04-01:30000";
+ 
+@@ -224,11 +220,17 @@ describe("UD #4586 — (n) S-KLDK-2 kapsayan kart (d79) DEĞİŞMEZ", () => {
+ 
+ // DEĞİŞMEYENLER (g) — B2 verisi (açık 600, iade 900, eski borç 1.000). Beklenen: tabanın (t252-ud4586-taban) GERÇEK kodunun sayıları (fark testi — aynı test dosyası taban kopyasında koşuldu,
+ // sayılar oradan; kanıt docs/kanit/2026-12-11/ud4586b-*). Kural dışı iadede uzantı YOK ve kart bugünkü gibi küçülür.
+-// g3 / g4: kilit kalkınca / geri alınınca kart yeniden hesaplanınca (kart tahsilatı düzenlemesi) kural düşer; kartın TUTARI ve bütün para sayıları tabanla aynı. Kartın taksit GÜNLERİ
+-// karşılaştırılmaz: tabanda kart iade anında 600'e kesilmişti (01.03 taksiti silinmiş), yenide iade anında 900 kaldı (kural) — kural düşüp kart 350'ye inince kalan taksit tabanda 01.04,
+-// yenide 01.03 günlü (ikisi de ödenmiş; açık taksit yok — kartın kesim sırası AYNEN, en son taksitten). Günlüğe yazılır.
++// g3 / g4 (ud4586d — BM-UD4586D-G34, BAŞ MİMAR KARARI; S-UD4586-3 = A, KS35-1 = A): kilit kaldırılınca / geri alınınca kart HEMEN güncel kilide göre kurulur — 2.5.1 ile aynı sayılar
++// (kart 300 / 300 / 0, F 0, D 700, gecikmiş 700). Kart ödendiği için 12.01 kart tahsilatı 2.5.1'deki gibi REDDEDİLİR (409 plan-paid; reddedilen istek veri yazmaz). Kartın taksit
++// GÜNLERİ karşılaştırılmaz (gunsuz; tutar ve açık taksit karşılaştırılır). Eski beklenti (kart 350 / 350 / 0, D 650) kilit kalktıktan sonra da 900 kalan karta (hayalet) dayanıyordu.
+ const B2_KILITSIZ = { db: [30000, "2027-02-01:30000"], kart: [30000, 30000, 0], acikTaksit: "", f: 0, d: 70000, bakiye: 70000, gecikmis: 70000 };
+-const B2_KURAL_DUSER = { db: [35000], kart: [35000, 35000, 0], acikTaksit: "", f: 0, d: 65000, bakiye: 65000, gecikmis: 65000 };
++const B2_KILITSIZ_GUNSUZ = { ...B2_KILITSIZ, db: [B2_KILITSIZ.db[0]] };
++// Ödenmiş karta tahsilat 2.5.1'deki gibi reddedilir (routes/plans.mjs K8 "plan-paid") — yanıt kodu + gövde okunur (ders 3); sayılar sonra oku()'dan.
++async function kartTahsilatiReddedilir(api, ids) {
++  const res = await api.post(`/api/workspace/plans/${ids.P}/entries`, { kind: "in", amount: "100", method: "cash", date: "2027-01-12", cashForce: true });
++  assert.equal(res.status, 409, `ödenmiş karta 12.01 tahsilatı: ${res.status} ${JSON.stringify(res.data).slice(0, 400)}`);
++  assert.equal(res.data?.code, "plan-paid", `ret nedeni: ${JSON.stringify(res.data).slice(0, 400)}`);
++}
+ const KEYS = ["db", "kart", "acikTaksit", "f", "d", "bakiye", "gecikmis"];
+ const degismez = (name, beklenen, fn, { gunsuz = false } = {}) => cell(name, async (ctx, t) => {
+   const full = await fn(ctx);
+@@ -250,16 +252,16 @@ describe("UD #4586 — (g) DEĞİŞMEYENLER: kural dışı iadede uzantı yok (t
+     assert.equal(isaret(ctx.store, ids), 0, "Düzenle'de ilk yazılışın işareti taşınır (S-K4B4-1 = A)");
+     return oku(ctx.api, ctx.store, ids);
+   });
+-  degismez("(g3) kilit kaldırılır, kart tahsilatı düzenlenir: kural düşer — tabanla aynı para sayıları", B2_KURAL_DUSER, async ctx => {
++  degismez("(g3) kilit kaldırılır: kart hemen 2.5.1 gibi (300 / 300 / 0, F 0, D 700, gecikmiş 700); ödenmiş karta 12.01 tahsilatı reddedilir (409 plan-paid)", B2_KILITSIZ_GUNSUZ, async ctx => {
+     const ids = await kur(ctx.api, { diger: 1000 });
+     await lockTo(ctx.api, "");
+-    await editTahsilat(ctx.api, ids);
++    await kartTahsilatiReddedilir(ctx.api, ids);
+     return oku(ctx.api, ctx.store, ids);
+   }, { gunsuz: true });
+-  degismez("(g4) kilit geri alınır (30.11 — fatura artık kilitli dönemde değil), kart tahsilatı düzenlenir: kural düşer — tabanla aynı para sayıları", B2_KURAL_DUSER, async ctx => {
++  degismez("(g4) kilit geri alınır (30.11 — fatura artık kilitli dönemde değil): kart hemen 2.5.1 gibi; ödenmiş karta 12.01 tahsilatı reddedilir (409 plan-paid)", B2_KILITSIZ_GUNSUZ, async ctx => {
+     const ids = await kur(ctx.api, { diger: 1000 });
+     await lockTo(ctx.api, "2026-11-30");
+-    await editTahsilat(ctx.api, ids);
++    await kartTahsilatiReddedilir(ctx.api, ids);
+     return oku(ctx.api, ctx.store, ids);
+   }, { gunsuz: true });
+ });
+-- 
+2.43.0
+
