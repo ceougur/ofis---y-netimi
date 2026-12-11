@@ -7781,7 +7781,7 @@ F 01.12.2026 900 (3 × 300; vade 01.02 / 01.03 / 01.04.2027), iade 10.01.2027. "
 ### SÜRÜCÜ İÇİN (bakım 40)
 - Yeni adım / dil eki YOK (dil `destekofis-cari/3` aynen). `iade` adımı kilitten sonra kilitli dönemdeki taksitli faturaya da artık KABUL ve değerle (Y35-13 (c) SUS'u kalktı); `donem_kilitle` adımının
   kaldırma (`tarih: ""`), geri alma ve yeniden koyma biçimleri programda Dönem Kilidi ekranının "Kilidi Aç" / "Kilitle" işlemleri — kilit adımından sonra kartın küçülmesi / geri büyümesi ANINDA (aynı
-  denetimde) beklenir; `iade_iptal` kilit kalkıkken S238 = A.
+  denetimde) beklenir; iadenin iptali (`fatura_iptal`, iade belgesi) kilit kalkıkken S238 = A.
 - Yeni / görünür olan anahtarlar: `kart:fatura:<F>:toplam`, `:kapali`, `:kalan` (iadesi olan taksitli faturanın kendi kartı); iadesi olan taksitli faturada `fatura:<F>:gosterilen` / `liste:gosterilen` /
   `kartta` kendi açık 0 iken 0 (neden "BAŞ MİMAR"); `taksitte` bayrağı yazılmaz (Y23-6 (ii) — tanımsız).
 - Neden metninde " · 1.6 ADAYI — …" geçen alan: değer A ("iadenin yazıldığı anki taksit") — sürücü bilinen sınıf saymadan karşılaştırır; uyuşmazlık rapor edilir (ders 6). "S-DKUD4586E-1 = B — BİLİNEN
