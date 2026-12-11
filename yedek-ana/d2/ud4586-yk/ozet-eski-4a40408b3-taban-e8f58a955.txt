@@ -20,3 +20,4 @@
     # cancelled 0
     # skipped 0
     # todo 0
+12:18:37 eski BİTTİ; yük 3.32 3.05 4.09 1/154 32672; grup rss 1 MB, kullanım 11600 / 13674 MB
