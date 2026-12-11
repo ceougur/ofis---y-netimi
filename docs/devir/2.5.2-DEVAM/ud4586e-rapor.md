@@ -2,7 +2,7 @@
 
 Görev metni: docs/devir/2.5.2-DEVAM/ud4586e-istem.txt. Taban 4a40408b3. Yedek dalı claude/ajan-252-ud4586e. Tasarım notu: docs/devir/2.5.2-DEVAM/ud4586e-tasarim.md.
 
-SÜREN KOŞU: yok (ANA YANIT koşuları bitti; İş 4 ve İş 5 sırada).
+SÜREN KOŞU: İş 4 — değişen alanın mevcut sınamaları (158 dosya, UTC, üç parça ud4586e-is4-p1..p3, her biri ≤ 30 dk; 13:10 UTC başladı). İş 5 (mutasyon) sırada.
 
 ## ANA YANIT (İş 0 + 1 + 2 + 3) — commit a3558b273 (sınama), 8d3376d41 (kanıt)
 
