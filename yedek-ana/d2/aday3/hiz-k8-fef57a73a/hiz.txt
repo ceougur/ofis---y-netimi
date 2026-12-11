@@ -1,0 +1,9 @@
+HIZ K8 · yeni fef57a73a · taban 93335e958 · N 200 · 1:taban 2:yeni · 18:13:12 · bellek boş 14 GB
+özel kilit alındı 18:13:12 · bekleme 0 sn · yük 0.17 0.64 0.98
+=== 1 taban · 18:13:13 · başta yük 0.17 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · iade kabul 200/200 · işaretli 2532 · geçerli evet · yük başta 0.17 0.64 0.98 · sonda 1.39 0.91 1.04 · sonda yük 1.39 0.91 1.04
+  dış süreçler (işlemci > %5, ölçüm dışı): 
+=== 2 yeni · 18:15:56 · başta yük 0.84 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · iade kabul 200/200 · işaretli 2532 · geçerli evet · yük başta 0.84 0.82 1.01 · sonda 1.10 1.07 1.02 · sonda yük 1.10 1.07 1.02
+  dış süreçler (işlemci > %5, ölçüm dışı): 
+bitti 18:24:52
