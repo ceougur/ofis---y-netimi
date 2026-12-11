@@ -31,3 +31,4 @@
 13:50:41 BİTTİ sonda2 UTC çıkış 0 satır 9
 13:50:41 BAŞLA sonda2 IST
 13:50:44 BİTTİ sonda2 IST çıkış 0 satır 9
+13:50:46 HEPSİ BİTTİ

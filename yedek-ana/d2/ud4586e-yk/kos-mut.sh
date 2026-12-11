@@ -2,6 +2,7 @@
 # 11.12.2026 ud4586e — ana oturumun BAĞIMSIZ mutant yeniden koşusu (ders 7 / 16; KANIT KURALI 3–4).
 # Ajanın yedi mutantı (tanım: f7beac70c:docs/kanit/2026-12-11/ud4586e-mutantlar.py.txt — okundu) ana oturumun KENDİ
 # kopyalarında (git archive, ders 23), ajanın kümesinden GENİŞ test kümesiyle (ud4586e + d + b + c + kaynak taraması = 75 test), UTC.
+# 11.12 13:5x: ilk deneme durduruldu (kopya kanıt klasörüyle 1,4 GB) — kopyalar docs/kanit OLMADAN (119 MB; beş test dosyası docs/'u okumuyor, yalnız yorumlarında anıyor).
 # Önce değiştirilmemiş denetim kopyası (m0) koşulur: 75/75 değilse mutant sonuçları geçersiz.
 ANA=/home/user/ofis---y-netimi
 B=/root/destek-ortam/ana-yk/mut-ud4586e
@@ -14,7 +15,7 @@ git -C "$ANA" show $C:docs/kanit/2026-12-11/ud4586e-mutantlar.py.txt | sed "s#^B
 grep -q "^B = \"$B/m-\"" "$D/mutantlar.py" || { echo "mutant betiğinde B değişmedi" | tee -a "$OZ"; exit 1; }
 for m in 0 1 2 3 4 5 6 7; do
   k=$B/m-m$m
-  if [ ! -d "$k" ]; then mkdir -p "$k" && git -C "$ANA" archive $C | tar -x -C "$k" || exit 1; fi
+  if [ ! -d "$k" ]; then mkdir -p "$k" && git -C "$ANA" archive $C -- . ':(exclude)docs/kanit' | tar -x -C "$k" || exit 1; fi
   [ -e "$k/node_modules" ] || ln -s "$ANA/node_modules" "$k/node_modules" || exit 1
 done
 python3 -I "$D/mutantlar.py" > "$D/uygula.txt" 2>&1 || { cat "$D/uygula.txt" >> "$OZ"; exit 1; }
