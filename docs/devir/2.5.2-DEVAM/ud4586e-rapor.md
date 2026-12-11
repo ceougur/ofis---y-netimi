@@ -166,3 +166,5 @@ TZ=UTC node --test --test-reporter=tap test/ud4586e-kilit-kaydi-252.test.mjs tes
 ## Commit'ler (claude/ajan-252-ud4586e)
 
 8b9ccb5ad tasarım notu · 47a42ed9c İş 1 (A + C) · 1013c8409 İş 2 (B — K8) · a3558b273 ANA YANIT (sınama) · 8d3376d41 Kanıt (ANA YANIT koşuları) · de61413f1 / 17a81163e rapor taslağı · 253a47829 Kanıt (mutasyon) · 79944b70b Kanıt (İş 4) · (bu rapor) — dal ucu raporun son satırında.
+
+Dal ucu: c5e101344 (rapor) + bu satırın commit'i; güncel uç `git ls-remote origin claude/ajan-252-ud4586e` ile okunur. Son kod commit'i 1013c8409, sınama a3558b273.
