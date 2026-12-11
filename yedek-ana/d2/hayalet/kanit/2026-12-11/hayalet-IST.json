@@ -1,0 +1,32 @@
+{
+  "ad": "hayalet-IST",
+  "komut": "node --test --test-concurrency=1 test/hayalet-ana.test.mjs",
+  "commit": "e8f58a9550dd2585e95d83edb6bc09ae5ac40c6c",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T11:08:12.261Z",
+  "sure_sn": 16.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 18,
+    "gecen": 18,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/hayalet/kanit/2026-12-11/hayalet-IST.log",
+  "klasor": "/root/destek-ortam/ana-yk/hayalet-e8f58a955",
+  "ham_cikti_sha256": "a5633e03ed425e2aac3330610041dd4c541ed901d01f621c0293921d214e6ddd",
+  "ham_cikti_bayt": 20543
+}

@@ -1,0 +1,201 @@
+TAP version 13
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ana oturum — kilit kaldırma / geri alma hayaleti (yeni ↔ taban ↔ v2.5.1, yeniden açılış dahil)
+    # Subtest: yeni · B2 · kaldir
+    ok 1 - yeni · B2 · kaldir
+      ---
+      duration_ms: 765.593396
+      type: 'test'
+      ...
+    # {"surum":"yeni","veri":"B2","eylem":"kaldir","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"kilitSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":10000,"bakiye":70000,"gecikmis":10000},"acilisSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":10000,"bakiye":70000,"gecikmis":10000},"onarim":{"fixed":0,"locked":0}}
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: yeni · B2 · gerial-30.11
+    ok 2 - yeni · B2 · gerial-30.11
+      ---
+      duration_ms: 745.212217
+      type: 'test'
+      ...
+    # {"surum":"yeni","veri":"B2","eylem":"gerial-30.11","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"kilitSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":10000,"bakiye":70000,"gecikmis":10000},"acilisSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":10000,"bakiye":70000,"gecikmis":10000},"onarim":{"fixed":0,"locked":0}}
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: yeni · B2 · kaldir-sonra-31.12
+    ok 3 - yeni · B2 · kaldir-sonra-31.12
+      ---
+      duration_ms: 808.523598
+      type: 'test'
+      ...
+    # {"surum":"yeni","veri":"B2","eylem":"kaldir-sonra-31.12","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"kilitSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"acilisSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"onarim":{"fixed":0,"locked":0}}
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: yeni · K2 · kaldir
+    ok 4 - yeni · K2 · kaldir
+      ---
+      duration_ms: 632.24942
+      type: 'test'
+      ...
+    # {"surum":"yeni","veri":"K2","eylem":"kaldir","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000},"kilitSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":70000,"bakiye":130000,"gecikmis":70000},"acilisSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":70000,"bakiye":130000,"gecikmis":70000},"onarim":{"fixed":0,"locked":0}}
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: yeni · K2 · gerial-30.11
+    ok 5 - yeni · K2 · gerial-30.11
+      ---
+      duration_ms: 772.825253
+      type: 'test'
+      ...
+    # {"surum":"yeni","veri":"K2","eylem":"gerial-30.11","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000},"kilitSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":70000,"bakiye":130000,"gecikmis":70000},"acilisSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":70000,"bakiye":130000,"gecikmis":70000},"onarim":{"fixed":0,"locked":0}}
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: yeni · K2 · kaldir-sonra-31.12
+    ok 6 - yeni · K2 · kaldir-sonra-31.12
+      ---
+      duration_ms: 1922.367542
+      type: 'test'
+      ...
+    # {"surum":"yeni","veri":"K2","eylem":"kaldir-sonra-31.12","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000},"kilitSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000},"acilisSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000},"onarim":{"fixed":0,"locked":0}}
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: taban · B2 · kaldir
+    ok 7 - taban · B2 · kaldir
+      ---
+      duration_ms: 1168.291309
+      type: 'test'
+      ...
+    # {"surum":"taban","veri":"B2","eylem":"kaldir","tz":"UTC","isaret":1,"kilitli":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":40000,"bakiye":70000,"gecikmis":40000},"kilitSonrasi":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":40000,"bakiye":70000,"gecikmis":40000},"acilisSonrasi":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":40000,"bakiye":70000,"gecikmis":40000},"onarim":{"fixed":0,"locked":0}}
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: taban · B2 · gerial-30.11
+    ok 8 - taban · B2 · gerial-30.11
+      ---
+      duration_ms: 810.172776
+      type: 'test'
+      ...
+    # {"surum":"taban","veri":"B2","eylem":"gerial-30.11","tz":"UTC","isaret":1,"kilitli":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":40000,"bakiye":70000,"gecikmis":40000},"kilitSonrasi":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":40000,"bakiye":70000,"gecikmis":40000},"acilisSonrasi":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":40000,"bakiye":70000,"gecikmis":40000},"onarim":{"fixed":0,"locked":0}}
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: taban · B2 · kaldir-sonra-31.12
+    ok 9 - taban · B2 · kaldir-sonra-31.12
+      ---
+      duration_ms: 838.864425
+      type: 'test'
+      ...
+    # {"surum":"taban","veri":"B2","eylem":"kaldir-sonra-31.12","tz":"UTC","isaret":1,"kilitli":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":40000,"bakiye":70000,"gecikmis":40000},"kilitSonrasi":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":40000,"bakiye":70000,"gecikmis":40000},"acilisSonrasi":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":40000,"bakiye":70000,"gecikmis":40000},"onarim":{"fixed":0,"locked":0}}
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: taban · K2 · kaldir
+    ok 10 - taban · K2 · kaldir
+      ---
+      duration_ms: 665.988752
+      type: 'test'
+      ...
+    # {"surum":"taban","veri":"K2","eylem":"kaldir","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":70000,"bakiye":130000,"gecikmis":70000},"kilitSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":70000,"bakiye":130000,"gecikmis":70000},"acilisSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":70000,"bakiye":130000,"gecikmis":70000},"onarim":{"fixed":0,"locked":0}}
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: taban · K2 · gerial-30.11
+    ok 11 - taban · K2 · gerial-30.11
+      ---
+      duration_ms: 785.459061
+      type: 'test'
+      ...
+    # {"surum":"taban","veri":"K2","eylem":"gerial-30.11","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":70000,"bakiye":130000,"gecikmis":70000},"kilitSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":70000,"bakiye":130000,"gecikmis":70000},"acilisSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":70000,"bakiye":130000,"gecikmis":70000},"onarim":{"fixed":0,"locked":0}}
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: taban · K2 · kaldir-sonra-31.12
+    ok 12 - taban · K2 · kaldir-sonra-31.12
+      ---
+      duration_ms: 838.367154
+      type: 'test'
+      ...
+    # {"surum":"taban","veri":"K2","eylem":"kaldir-sonra-31.12","tz":"UTC","isaret":1,"kilitli":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":70000,"bakiye":130000,"gecikmis":70000},"kilitSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":70000,"bakiye":130000,"gecikmis":70000},"acilisSonrasi":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":70000,"bakiye":130000,"gecikmis":70000},"onarim":{"fixed":0,"locked":0}}
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: v251 · B2 · kaldir
+    ok 13 - v251 · B2 · kaldir
+      ---
+      duration_ms: 1123.062405
+      type: 'test'
+      ...
+    # {"surum":"v251","veri":"B2","eylem":"kaldir","tz":"UTC","isaret":null,"kilitli":{"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"kilitSonrasi":{"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"acilisSonrasi":{"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"onarim":{"fixed":0,"locked":0}}
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: v251 · B2 · gerial-30.11
+    ok 14 - v251 · B2 · gerial-30.11
+      ---
+      duration_ms: 882.398287
+      type: 'test'
+      ...
+    # {"surum":"v251","veri":"B2","eylem":"gerial-30.11","tz":"UTC","isaret":null,"kilitli":{"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"kilitSonrasi":{"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"acilisSonrasi":{"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"onarim":{"fixed":0,"locked":0}}
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: v251 · B2 · kaldir-sonra-31.12
+    ok 15 - v251 · B2 · kaldir-sonra-31.12
+      ---
+      duration_ms: 942.121536
+      type: 'test'
+      ...
+    # {"surum":"v251","veri":"B2","eylem":"kaldir-sonra-31.12","tz":"UTC","isaret":null,"kilitli":{"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"kilitSonrasi":{"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"acilisSonrasi":{"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"onarim":{"fixed":0,"locked":0}}
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: v251 · K2 · kaldir
+    ok 16 - v251 · K2 · kaldir
+      ---
+      duration_ms: 760.527084
+      type: 'test'
+      ...
+    # {"surum":"v251","veri":"K2","eylem":"kaldir","tz":"UTC","isaret":null,"kilitli":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000},"kilitSonrasi":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000},"acilisSonrasi":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000},"onarim":{"fixed":0,"locked":0}}
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: v251 · K2 · gerial-30.11
+    ok 17 - v251 · K2 · gerial-30.11
+      ---
+      duration_ms: 896.611693
+      type: 'test'
+      ...
+    # {"surum":"v251","veri":"K2","eylem":"gerial-30.11","tz":"UTC","isaret":null,"kilitli":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000},"kilitSonrasi":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000},"acilisSonrasi":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000},"onarim":{"fixed":0,"locked":0}}
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: v251 · K2 · kaldir-sonra-31.12
+    ok 18 - v251 · K2 · kaldir-sonra-31.12
+      ---
+      duration_ms: 955.433692
+      type: 'test'
+      ...
+    # {"surum":"v251","veri":"K2","eylem":"kaldir-sonra-31.12","tz":"UTC","isaret":null,"kilitli":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000},"kilitSonrasi":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000},"acilisSonrasi":{"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000},"onarim":{"fixed":0,"locked":0}}
+    1..18
+ok 1 - ana oturum — kilit kaldırma / geri alma hayaleti (yeni ↔ taban ↔ v2.5.1, yeniden açılış dahil)
+  ---
+  duration_ms: 16315.961124
+  type: 'suite'
+  ...
+1..1
+# tests 18
+# suites 1
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16614.929245
+
+[kanit] hayalet-UTC: GEÇTİ · çıkış 0 · 18/18 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit e8f58a9 +2 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
