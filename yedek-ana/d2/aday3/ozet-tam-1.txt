@@ -1,0 +1,2 @@
+16:06:50 BAŞLADI tam-1 aday fef57a73a; yük 1.89 2.29 2.00 2/182 17453; disk 12G; grup bellek 8446 / 13674 MB
+16:06:50 LİSTE: tüm birim 867 dosya (5 parça × ≤174)
