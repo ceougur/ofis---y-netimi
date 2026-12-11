@@ -3,3 +3,8 @@
 04:29:42 BİTTİ son-o1-yeni-UTC çıkış 0; # tests 16 # pass 16 # fail 0 # cancelled 0 # skipped 0 # todo 0 
 04:29:42 BAŞLA son-o1-yeni-IST (TZ=Europe/Istanbul, ab4cbd914) yük 0.32 0.23 0.63; grup bellek 669 MB
 04:30:10 BİTTİ son-o1-yeni-IST çıkış 0; # tests 16 # pass 16 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+    komşu listesi: 45 dosya
+04:30:12 BAŞLA son-o1-komsu-UTC (TZ=UTC, ab4cbd914) yük 0.58 0.30 0.64; grup bellek 674 MB
+04:31:27 BİTTİ son-o1-komsu-UTC çıkış 0; # tests 488 # pass 488 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+04:31:27 BAŞLA son-o1-komsu-IST (TZ=Europe/Istanbul, ab4cbd914) yük 1.82 0.84 0.81; grup bellek 828 MB
+04:32:43 BİTTİ son-o1-komsu-IST çıkış 0; # tests 488 # pass 488 # fail 0 # cancelled 0 # skipped 0 # todo 0 
