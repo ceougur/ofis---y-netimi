@@ -1,0 +1,39 @@
+From 04bb9be236b7b8b293ac816ff49b0279f65efbdd Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 11 Dec 2026 03:56:02 +0000
+Subject: [PATCH] 2.5.2 son aday: DEGISIKLIKLER - Cari Mizani devir sutunu
+ (S-D4A2345-1 = A, kodda); Alacak Yaslandirmanin iki uc durumu BILINEN SINIR
+ (S-BRLD-1 / -2 = C)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+
+Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og
+---
+ docs/2.5.2-DEGISIKLIKLER.md | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/docs/2.5.2-DEGISIKLIKLER.md b/docs/2.5.2-DEGISIKLIKLER.md
+index 869e87e8f..9f5e59fc5 100644
+--- a/docs/2.5.2-DEGISIKLIKLER.md
++++ b/docs/2.5.2-DEGISIKLIKLER.md
+@@ -56,7 +56,8 @@ birlikte çalışır (Sırayla Mahsup Et). Ayrıca Rapor Merkezi'nde gruba göre
+ - **Geçen yılı düzeltmek**: devredilen yılın günlerine kayıt girilemez, KDV mahsubu da yapılamaz; düzeltme Devri Yenile ile yapılır.
+ - **Excel / Sheets'ten yüklenmiş taksit kartları**: "Excel'de ödenmiş" kısım cari hesapta kartın Kayıt Tarihi'nde görünür (Ana Defter'le aynı gün); tahsilat raporları
+   ise bu tutarı eskisi gibi yükleme gününde "Önceden Ödenen (Açılış)" olarak gösterir. 2.5.0'dan önce kilitlenmiş dönemdeki kartlarda ödenmiş kısım eski yerinde kalır.
+-- **Alacak Yaşlandırma** devirden sonra açık faturaları asıl vadeleriyle gösterir; devirli dosya devirsiz dosya gibi yaşlandırır.
++- **Alacak Yaşlandırma** devirden sonra açık faturaları asıl vadeleriyle gösterir; devirli dosya devirsiz dosya gibi yaşlandırır (iki uç durum Teslim notunun BİLİNEN SINIRLAR'ında).
++- **Cari Mizanı** devirden sonra devir satırlarını cari başına net tutarla Devir sütununda gösterir; dönemin Borç / Alacak sütunları yalnız yeni yılın hareketleridir (1 Ocak'tan sonra başlayan dönemde Devir sütunu, devirsiz dosyadaki gibi, devir ve aradaki hareketlerdir).
+ 
+ ## 3. KDV mahsubu ve devir
+ 
+@@ -107,6 +108,7 @@ birlikte çalışır (Sırayla Mahsup Et). Ayrıca Rapor Merkezi'nde gruba göre
+   Açık Faturalar ve Yaşlandırma'nın "Fatura Tutarı" sütunu geçen yıl kısmen ödenmiş faturada özgün tutarı değil devredilen açığı gösterir (Kalan ve bakiye aynı);
+   aynı cari, aynı gün ve aynı tutarda iki açık iade belgesi varsa ikisi Açık Faturalar'da görünmez (bakiye, gecikmiş ve defter aynı); geçen yılda yalnız iptal edilmiş
+   faturası olan cari yeni yılda silinebilir (para etkisi yok).
++- Alacak Yaşlandırma'da iki uç durumda devirli dosyanın dilimi devirsizden farklıdır (toplam, gecikmiş ve bakiye aynı): devredilen yılda açık kalan alıştan iade belgesi devirli dosyada "1–30 Gün", devirsizde "Vadesi Gelmemiş" görünür; şüpheli alacak payı birden çok kaleme düşen caride şüpheli tutarın tamamı en eski kalemin dilimindedir (devirsizde kalemlere bölünür). Kural sonraki sürümde yeniden ele alınır.
+ - Excel / Sheets'ten yüklenmiş taksit kartının Kayıt Tarihi yüklemeden sonra ileri alınırsa "Excel'de ödenmiş" kısım cari tarafta yükleme gününde, Ana Defter'de Kayıt
+   Tarihi'nde kalır (2.5.1'deki gibi); o aralıkta Cari Mizanı / Cari Ekstre ile Ana Defter farklı görünür, bugünkü bakiye etkilenmez.
+ - Kilit yokken yazılmış iadenin kapattığı kısım taksit kartında ayrı gösterilmez (para doğru; ayrı gösterim sonraki sürümde). Cari kartında ayrı görünen POS iadesi
+-- 
+2.43.0
+
