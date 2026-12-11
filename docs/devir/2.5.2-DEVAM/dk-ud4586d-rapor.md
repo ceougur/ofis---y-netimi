@@ -32,7 +32,7 @@ Kök neden: routes/invoices.mjs relockOwnCards → ownCard (~2464): kilit kalkı
 taksitler HİÇBİR yere yazılmaz (iade yazımındaki ownCutItems günlüğü yok — `log` verilmiyor); kilit yeniden konunca growForInvoice (routes/plans.mjs ~1942)
 `items` olmadan çağrılır → büyümenin tamamı SON taksite eklenir (01.04: 300 → 600). İade kuralı (kilitliyken iade en eski açık taksiti kapatır) bu kez 01.03'ü
 kapatıyor; açık kalan 300'ün vadesi 01.03 değil 01.04.
-Aynı mekanizma: işaretli iadenin kilit kalkmışken İPTALİ / Düzenle'si de (ownCutItems boş — kilitliyken kesim olmadı) kartı son taksite büyütür (sınaması aşağıda, sürüyor).
+Aynı mekanizmanın ikinci yolu BULGU 2'de (kilit kalkmışken iadenin İPTALİ).
 
 Testin dişi (ders 59): test/ud4586d (e) bu yanlış yolu AYIRT ETMİYOR — verideki 10.12 kart tahsilatı 01.02'yi kapattığı için hem doğru hem yanlış kodda açık
 taksit 01.04'te kalıyor (K2: '2027-04-01:30000' iki yolda aynı; B2 tamamen ödenmiş). Taksit vadelerini (veri tabanı dağılımı) ya da vadesi geçmiş taksitli bir
@@ -42,3 +42,26 @@ En küçük düzeltme önerisi: relockOwnCards'ta küçültme kesilen taksitleri
 (ör. işaretli iadenin ödeme alanında ayrı bir alan); kilit yeniden konunca büyüme `restore` ile AYNI taksitlere geri yazılsın (iade iptalindeki 'aynı
 taksitlere geri' yolu). Ya da (ii) yolu (kilit kalkınca kural o iade için kalıcı kalkar — BM-SORU-38 (4)'te tanımlı). Para / kapama kuralı GEREKMEZ
 (beklenen sayı kilitli hâlin ve v2.5.1'in kendi sayısı); sınıf S-BITIS-1 = A ölçüsüyle (2) — FREN SORUSU ana oturumda.
+
+## BULGU 2 — ORTA (Gecikmiş Borç, Alacak Yaşlandırma) — GERİLEME (e8f58a955'te ve v2.5.1'de yok) — BULGU 1 ile AYNI KÖK
+
+Kilit kaldırıldıktan sonra kilit altında yazılmış (işaretli) iade İPTAL edilince kart iadesiz faturanın takvimine DÖNMÜYOR: kilit kalkarken silinen
+01.02 taksiti geri gelmiyor, 300 TL 01.04'e ekleniyor. Bu durum iade iptal edildiği için KALICI (kart artık relock adayı değil; yeniden kilit ve yeniden
+açılış düzeltmiyor — b3iptalKilit).
+
+Betik: docs/kanit/2026-12-11/dk-ud4586d/sonda2.mjs, kurgular b1iptal / b1taban / b3iptalKilit (aynı veri: D 1.000, F 900 = 3 × 300, tahsilat yok, kilit 31.12,
+10.01 iade 1 adet; bugün 15.03.2027). Ham çıktı: s2-yeni-utc.jsonl, s2-yeni-ist.jsonl (iki TZ aynı), s2-eski-utc.jsonl, s2-v251-utc.jsonl.
+
+| kod | adım | kart taksitleri | açık taksit | F | bakiye | gecikmiş | yaşlandırma (gecikmiş dilimler) |
+|---|---|---|---|---|---|---|---|
+| taban (iade yok, 4a40408b3) | — | 01.02 / 01.03 / 01.04 × 300 | üçü | 900 | 1.900 | **1.600** | 300 + 300 + 1.000 |
+| 4a40408b3 | kaldır → iade iptal | 01.03:300 **01.04:600** | 01.03:300 01.04:600 | 900 | 1.900 | **1.300** | 600(?) + 300 + 1.000 — gecikmiş toplam 1.300 |
+| 4a40408b3 | + yeniden 31.12, yeniden açılış | aynı | aynı | 900 | 1.900 | 1.300 | aynı |
+| e8f58a955 | kaldır → iade iptal | 01.02 / 01.03 / 01.04 × 300 | üçü | 900 | 1.900 | 1.600 | — |
+| v2.5.1 | kaldır → iade iptal | 01.02 / 01.03 / 01.04 × 300 (ownCutItems'tan geri) | üçü | 900 | 1.900 | 1.600 | — |
+
+Kök neden: BULGU 1 ile aynı — relockOwnCards'ın küçültmesi kesilen taksitleri günlüğe yazmıyor; iade iptali (routes/invoices.mjs ~2777–2783) kartı iadenin
+ownCutItems'ına göre geri büyütür, işaretli iadede bu alan BOŞ (kilitliyken kesim olmadı) → growForInvoice büyümeyi son taksite koyar. 2.5.1'de iade kartı
+yazılırken kesip ownCutItems'a yazdığı için iptal aynı taksitlere döner.
+En küçük düzeltme: BULGU 1 ile aynı tek değişiklik (kilit kalkınca kesilen taksitler kalıcı günlüğe — iade iptali ve yeniden kilit o günlükten 'aynı taksitlere
+geri' büyür). Para / kapama kuralı GEREKMEZ (beklenen = iadesiz faturanın kendi takvimi, v2.5.1 ve e8f58a955 aynı).
