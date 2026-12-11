@@ -1,0 +1,30 @@
+fark251 — HEDEFLİ, RASTGELE SIRALI 2.5.1 FARK TESTİ (S-KAHIN-1 = A; iş listesi D BM-SORU-41). Ana oturum, 11.12.2026 — KOŞUDAN ÖNCE yazıldı (dosya zamanı ve yedek dalı commit'i kanıttır).
+
+KARŞILAŞTIRILAN: son aday (f7beac70c, bootVersion "guncel") ↔ v2.5.1'in GERÇEK kodu (etiket v2.5.1, bootVersion); aynı tohumdan üretilen AYNI işlem dizisi, iki ayrı veri klasörü.
+
+YOL (son dört para düzeltmesinin yolları): her tohumda 3 cari. Her caride taksitli satış faturası F (01.12.2026; 2–4 adet × 250 / 300; kendi kartı 2–3 taksit, ilk vade 01.01 ya da 01.02.2027);
+çoğunda eski borç D (01.11.2026 açık hesap satış; 200 / 500 / 1.000); kiminde kilitten önce kart tahsilatı (10.12.2026; 100 / 300 / 450). Tohumların çoğunda Dönem Kilidi 31.12.2026. Sonra
+16 rastgele adım: faturaya bağlı (borçtan düşülen) iade (tarihi kilitten sonra ya da 20.12.2026; 1–3 adet), iade iptali, Dönem Kilidi (kaldır / 31.12.2026 / 30.11.2026 / 15.12.2026 / ileri 15.01.2027),
+karttan tahsilat (100–900; %30'unda "Fazlasını Avans Yaz"; tarihi kilitten sonra ya da 22.12.2026), kart tahsilatı silme. İşlem günü 20.02.2027 (sahte saat, sabit); sonda iki bakış günü
+(15.03.2027 ve 15.04.2027) programın yeniden açılışıyla.
+
+HER ADIMDAN SONRA karşılaştırılan: işlemin sonucu (2xx ya da durum kodu + hata kodu); her cari için bakiye, gecikmiş borç, F'nin ve D'nin açığı, kartın Toplam / Tahsil Edilen / Kalan'ı,
+açık taksitler (vade:kalan). Bakış günlerinde aynı durum alanları.
+
+İSTİSNALAR (karar dayanaklı; bunların DIŞINDAKİ her fark BULGUDUR — ders 6: yeniden üretilir, eski sürümle karşılaştırılır, kök neden yazılır, sınıflanır; para kuralıysa sorulur — ders 43):
+- E1 (S-KS35-2 = A + BM-SORU-38 (4) + BM-UD4586E-K8): caride, Dönem Kilidi F'yi kapsarken (kilit günü ≥ 01.12.2026) ve tarihi o kilitten SONRA yazılmış, iptal edilmemiş bir iade varken —
+  ve O ANKİ kilit de F'yi kapsıyorsa — kartın TOPLAM'ı ve TAHSİL EDİLEN'i 2.5.1'den farklı olabilir (2.5.1'de kart küçülür; son adayda küçülmez, iadenin kapattığı pay Tahsil Edilen'de).
+  KALAN, açık taksitler (vade:kalan), bakiye, gecikmiş borç, F ve D açığı 2.5.1 İLE AYNI beklenir; işlem sonuçları (kabul / ret + hata kodu; karttan tahsilat sınırı dahil — K8) AYNI beklenir.
+- E2 (S-DKUD4586E-1 = B — BİLİNEN SINIR): caride, F'ye kilitten sonra yazılmış en az İKİ iade etkinken bunlardan biri iptal edildikten SONRA o carinin açık taksitleri (vade:kalan), gecikmiş
+  borcu ve kartı (Toplam / Tahsil Edilen / Kalan) 2.5.1'den farklı olabilir; bakiye, F ve D açığı ve işlem sonuçları AYNI beklenir.
+- E3 (B-4): taksit sıra numarası karşılaştırılmaz (okunmuyor).
+- E4: devir, POS, Excel kartı, Carinin Mevcut Borcu kartı bu testte YOK (kapsam dışı — kendi testleri ve kâhinleri var).
+- E5: hata İLETİSİ karşılaştırılmaz (yalnız durum kodu + hata kodu) — son aday iletilere açıklama ekledi.
+Kilit hiç değişmeden de, kilit kaldırılınca / geri alınınca / yeniden konunca da, iade iptalinde de E1 / E2 dışındaki bütün sayılar 2.5.1'e EŞİT beklenir (S-UD4586-3 = A: kilit kalkınca sayılar
+2.5.1 ile aynı; S-UD4586-4 = A + BM-SORU-38 (4): yeniden konmada para sütunları aynı; S-UD4586-1 = A: açık kalemler 2.5.1 ve kuralla aynı; S-K4B3-2 = B: kilitsiz yazılan iade eskisi gibi).
+
+ÖNCEDEN BİLİNMEYEN olası sınıf (yalnız ana oturumun çözümlemesi; yeniden üretilmedi): iadeden önceki bir kapanışın (kart tahsilatı) kilit kalkıkken silinip kilidin yeniden konması E2'ye benzer
+fark verebilir — İSTİSNA DEĞİLDİR; çıkarsa bulgu olarak ayrıca yeniden üretilip sınıflanır.
+
+GEÇTİ ölçütü: her tohumda istisna dışı fark 0 (her tohum ayrı test). Koşu: TZ=UTC ve TZ=Europe/Istanbul; önce tohum 1–2 ile süre ölçülür, sonra tohum dizisi (≤ ~30 dk'lık parçalar — kullanıcı
+02.12.2026 test bölme kuralı). İstisna kapsamındaki farklar da sayılır ve sınıfıyla raporlanır (E1 / E2 sayısı).
