@@ -11,3 +11,4 @@
 14:36:47 BİTTİ tohum 7 çıkış 0; Tohum 7: 5000 işlem, 5002 doğrulama, 1198 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 1608.2 sn; son:   ✓ Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı.
 14:37:10 BİTTİ tohum 10 çıkış 0; Tohum 10: 5000 işlem, 5002 doğrulama, 1269 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 1669.6 sn; son:   ✓ Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı.
 14:41:04 BİTTİ tohum 5 çıkış 0; Tohum 5: 5000 işlem, 5002 doğrulama, 1174 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 1846.1 sn; son:   ✓ Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı.
+14:41:06 tohum BİTTİ; yük 0.99 2.16 2.95 1/150 27671; grup rss 1 MB, kullanım 2752 / 13674 MB
