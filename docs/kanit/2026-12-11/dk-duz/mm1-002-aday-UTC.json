@@ -1,0 +1,204 @@
+{
+ "B": {
+  "tek": {
+   "state": "done",
+   "nedenler": []
+  },
+  "tekArsiv": {
+   "fatura": {
+    "n": 2,
+    "son": "2026-12-20"
+   },
+   "kdvMahsup": [
+    {
+     "month": "2026-12",
+     "status": "active",
+     "payable_minor": 30000
+    },
+    {
+     "month": "2026-12",
+     "status": "reversed",
+     "payable_minor": 20000
+    }
+   ]
+  },
+  "listeOnce": [
+   "yenile-kaynak.sqlite",
+   "yenile-kaynak.sqlite-shm",
+   "yenile-kaynak.sqlite-wal",
+   "yenile-taban.sqlite"
+  ],
+  "durma": {
+   "state": "oturum",
+   "asama": "oturum",
+   "nedenler": [
+    {
+     "kod": "yenile:mutabakat",
+     "ozet": false,
+     "baslik": "Yenilemeden Sonra Mutabakat Tutmadı",
+     "neOldu": "Yenilenmiş yeni yıl dosyasında Mutabakat Testi'nde yeni kırmızı çıktı (1 denetim).",
+     "neYapmali": [
+      "Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; oturumdaki düzeltmeleri gözden geçirin.",
+      "Düzeltme oturumunda Bitir'e yeniden basın.",
+      "Sorun sürerse oturumu Vazgeç ile kapatın ve bu iletiyi destek ekibine iletin."
+     ],
+     "nereye": "Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön",
+     "guvence": "Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."
+    }
+   ],
+   "oturum": true
+  },
+  "listeSonra": [
+   "yenile-kaynak.sqlite",
+   "yenile-kaynak.sqlite-shm",
+   "yenile-kaynak.sqlite-wal",
+   "yenile-taban.sqlite"
+  ],
+  "kaynakAyni": true,
+  "canliAyni": true,
+  "oturumFatura": 200,
+  "bakim": [
+   "sirket-24121bb8-5631-4484-9807-37fa49b537a7"
+  ],
+  "ikinci": {
+   "state": "done",
+   "nedenler": []
+  },
+  "ikiArsiv": {
+   "fatura": {
+    "n": 2,
+    "son": "2026-12-20"
+   },
+   "kdvMahsup": [
+    {
+     "month": "2026-12",
+     "status": "active",
+     "payable_minor": 30000
+    },
+    {
+     "month": "2026-12",
+     "status": "reversed",
+     "payable_minor": 20000
+    }
+   ]
+  },
+  "esit": {
+   "cari": true,
+   "kasa": true,
+   "stok": true,
+   "kdv": true,
+   "fis": true,
+   "kdvDetay": true
+  },
+  "arsivEsit": true,
+  "bakimSon": 0
+ },
+ "E": {
+  "durma": {
+   "state": "oturum",
+   "asama": "oturum",
+   "nedenler": [
+    {
+     "kod": "on-denetim",
+     "ozet": true,
+     "baslik": "Ön Denetim Devri Yenilemeyi Durdurdu",
+     "neOldu": "Devri yenileme ön denetimde durdu: düzeltilmiş yılda devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).",
+     "neYapmali": [
+      "Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin.",
+      "Aşağıdaki her nedeni oturumda giderin.",
+      "Düzeltme oturumunda Bitir'e yeniden basın."
+     ],
+     "nereye": "Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön",
+     "guvence": "Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."
+    },
+    {
+     "kod": "kdv-mahsup-yapilmamis",
+     "ozet": false,
+     "baslik": "KDV Mahsubu Yapılmamış Ay Var",
+     "neOldu": "Aralık 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 200,00 TL, İndirilecek KDV 0,00 TL).",
+     "neYapmali": [
+      "Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık 2026'yı mahsup edin, sonra devri yeniden başlatın.",
+      "Ya da Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresindeki Sırayla Mahsup Et düğmesiyle 2026 yılının mahsubu yapılmamış aylarını ilk aydan başlayarak tek seferde mahsup edin, sonra devri yeniden başlatın."
+     ],
+     "nereye": "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur",
+     "guvence": "Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."
+    }
+   ],
+   "oturum": true
+  },
+  "ikinci": {
+   "state": "done",
+   "nedenler": []
+  }
+ },
+ "O": {
+  "durma": {
+   "state": "oturum",
+   "asama": "oturum",
+   "nedenler": [
+    {
+     "kod": "on-denetim",
+     "ozet": true,
+     "baslik": "Ön Denetim Devri Yenilemeyi Durdurdu",
+     "neOldu": "Devri yenileme ön denetimde durdu: düzeltilmiş yılda devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).",
+     "neYapmali": [
+      "Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin.",
+      "Aşağıdaki her nedeni oturumda giderin.",
+      "Düzeltme oturumunda Bitir'e yeniden basın."
+     ],
+     "nereye": "Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön",
+     "guvence": "Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."
+    },
+    {
+     "kod": "kdv-mahsup-sonrasi-degisti",
+     "ozet": false,
+     "baslik": "Mahsuptan Sonra Değişen KDV Ayı Var",
+     "neOldu": "Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 0,00 TL oldu (60,00 TL azaldı).",
+     "neYapmali": [
+      "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin.",
+      "Aralık 2026'yı yeniden mahsup edin.",
+      "Düzeltme oturumunda Bitir'e yeniden basın."
+     ],
+     "nereye": "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur",
+     "guvence": "Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."
+    }
+   ],
+   "oturum": true
+  },
+  "aralikYeni": 10000,
+  "ikinci": {
+   "state": "done",
+   "nedenler": []
+  },
+  "kdvOnce": [
+   {
+    "hesap": "360",
+    "donem": "",
+    "minor": -24000
+   }
+  ],
+  "kdvKahin": [
+   {
+    "hesap": "360",
+    "donem": "",
+    "minor": -30000
+   }
+  ],
+  "kdvSon": [
+   {
+    "hesap": "360",
+    "donem": "",
+    "minor": -30000
+   }
+  ],
+  "esit": {
+   "cari": true,
+   "kasa": true,
+   "stok": true,
+   "kdv": true,
+   "fis": true,
+   "kdvDetay": true
+  },
+  "esitDegil": {}
+ }
+}

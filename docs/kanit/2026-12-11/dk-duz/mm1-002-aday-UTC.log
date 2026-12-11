@@ -1,0 +1,49 @@
+TAP version 13
+# Subtest: (B) geç aşamada duran Bitir → oturum açık → ikinci Bitir = tek Bitir
+    # Subtest: 002
+    ok 1 - 002
+      ---
+      duration_ms: 4814.855392
+      type: 'test'
+      ...
+    1..1
+ok 1 - (B) geç aşamada duran Bitir → oturum açık → ikinci Bitir = tek Bitir
+  ---
+  duration_ms: 4815.531822
+  type: 'suite'
+  ...
+# Subtest: (E) oturumda Aralık mahsubu Geri Al, yeniden mahsup yok → Bitir
+    # Subtest: 002
+    ok 1 - 002
+      ---
+      duration_ms: 1923.584311
+      type: 'test'
+      ...
+    1..1
+ok 2 - (E) oturumda Aralık mahsubu Geri Al, yeniden mahsup yok → Bitir
+  ---
+  duration_ms: 1923.815726
+  type: 'suite'
+  ...
+# Subtest: (O) MM-1 × O-1 — oturumda Aralık alışı iptal → O-1 durması → oturumda Geri Al + yeniden → Bitir
+    # Subtest: 002
+    ok 1 - 002
+      ---
+      duration_ms: 2870.296039
+      type: 'test'
+      ...
+    1..1
+ok 3 - (O) MM-1 × O-1 — oturumda Aralık alışı iptal → O-1 durması → oturumda Geri Al + yeniden → Bitir
+  ---
+  duration_ms: 2870.47892
+  type: 'suite'
+  ...
+1..3
+# tests 3
+# suites 3
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9982.472134
