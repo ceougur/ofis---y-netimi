@@ -1,0 +1,32 @@
+{
+  "ad": "ana-mm1-e2e-d5t2-yenile-Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-d5t2-yenile.mjs",
+  "commit": "cf3d4762ce8aee07847f66ef8ae8b9fbf7be86c9",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T03:07:45.145Z",
+  "sure_sn": 42.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 75,
+    "gecen": 75,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/son-mm1-yk/kanit/2026-12-11/ana-mm1-e2e-d5t2-yenile-Istanbul.log",
+  "klasor": "/root/destek-ortam/ana-yk/mm1",
+  "ham_cikti_sha256": "2d5992053aee98416c142572b46ccc9151fc6b09af1469cec16b3b4484c8ed5a",
+  "ham_cikti_bayt": 5280
+}

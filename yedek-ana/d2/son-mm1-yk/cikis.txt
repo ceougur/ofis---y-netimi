@@ -22,3 +22,6 @@ m7 uygulandı: server/routes/devir.mjs
 03:07:44 ana-mm1-e2e-son-mm1-Istanbul TZ=Europe/Istanbul cikis 0
 03:08:14 ana-mm1-mutant-m7-UTC TZ=UTC cikis 0
 mut kopyasi temiz
+03:08:27 ana-mm1-e2e-d5t2-yenile-Istanbul TZ=Europe/Istanbul cikis 0
+03:11:34 ana-mm1-eski-e2e-son-mm1-Istanbul TZ=Europe/Istanbul cikis 0
+03:15:00 ana-mm1-eski-e2e-d5t2-yenile-Istanbul TZ=Europe/Istanbul cikis 0

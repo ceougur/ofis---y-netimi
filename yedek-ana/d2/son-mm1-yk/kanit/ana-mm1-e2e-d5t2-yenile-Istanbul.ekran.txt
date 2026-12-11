@@ -50,3 +50,30 @@
   ✓ ikinci onay: sunucunun cümlesi (30.04.2027)
   ✓ ikinci onaysız düğme pasif + neden
   ✓ oturumda unutulan Aralık tahsilatı 900 (faturaya)
+  ✓ çakışma listesi ekranda = iş (["03.01.2027 · Tahsilat400,001.100,00200,00Kalemin tutarı bağlı tutarın altına indi"]; bağlı 40000, yeni 20000)
+  ✓ çakışma nedeni dört alanla, iç kod yok
+  ✓ çakışma: oturum açık kalır (oturum)
+  ✓ çakışma: canlı ve arşiv bayt bayt aynı
+  ✓ çakışmadan sonra Vazgeç: canlı ve arşiv bayt bayt aynı
+  ✓ 001: sunucu yenile.durum hazır ({"mumkun":true,"durum":"hazir","neden":null})
+  ✓ 001: Devri Yenile açık
+  ✓ 001: neden kutusu yok
+  ✓ yetkisiz: POST /api/admin/devir/yenile → 403
+  ✓ yetkisiz: GET /api/admin/devir/rapor → 403
+  ✓ yetkisiz: şeritte kesim (arsiv-bilgi)
+  ✓ yetkisiz: Yıl Sonu Devri sekmesi ve Devri Yenile düğmesi yok
+  ✓ kilit 04.01.2027
+  ✓ F: giriş metni devir tabanını söyler
+  ✓ F: ileti kilidin son hâli (“002 · Yenile Şirketi” verisi sıfırlandı. Yedek: destekofis-002-2026-12-11T03-00-36-743Z-sifirlama-oncesi-002.sqlite. Dönem kilidi 31.12.2026'ya (devir tabanı) indirildi.×)
+  ✓ Geri Al: dönülecek yedek ilk devrin yedeği, başlığıyla (Devir Öncesi Yedek · 2026 · 11.12.2026 06:00 · Ofis yöneticisi; 2026-12-11T03-00-06-407Z-devir-oncesi-2026)
+  ✓ Geri Al: yenilendiği söylenir (Bu devir 05.01.2027 10:00 tarihinde yenilendi. Geri alınca şirket ilk devirden önceki yedeğe döner; yenilemede yapılan düzeltmeler de geri alınır.)
+  ✓ Geri Al: kod kutusu 002 ile dolu
+  ✓ Geri Al: devirden sonra değişen kayıt → ikinci onay kutusu
+  ✓ Geri Al: 002'nin 2026 arşivi listeden kalktı (001'inki durur)
+  ✓ Geri Al: 001'in arşivi yerinde
+  ✓ Geri Al: Aralık borcu ilk devirden önceki hâliyle 700 (yenilemedeki 900 geri alındı) ([700])
+  ✓ sayfa hatası yok ()
+
+senaryo-d5t2-yenile: 75 denetim geçti, 0 başarısız
+
+[kanit] ana-mm1-e2e-d5t2-yenile-Istanbul: GEÇTİ · çıkış 0 · 75/75 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit cf3d476 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
