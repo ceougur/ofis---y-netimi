@@ -1,0 +1,15 @@
+13:37:56 BAŞLADI commit f7beac70c; değişen kod (e8f58a955..f7beac70c):  4 files changed, 213 insertions(+), 16 deletions(-)
+13:37:56 BAŞLA UTC yük 1.44 0.97 0.87
+13:38:02 BİTTİ UTC çıkış 0 — [kanit] hayalet4-UTC: GEÇTİ · çıkış 0 · 6/6 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f7beac7 +2 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+    # tests 6
+    # pass 6
+    # fail 0
+    # cancelled 0
+    # skipped 0
+13:38:02 BAŞLA IST yük 1.37 0.97 0.87
+13:38:08 BİTTİ IST çıkış 0 — [kanit] hayalet4-IST: GEÇTİ · çıkış 0 · 6/6 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f7beac7 +2 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+    # tests 6
+    # pass 6
+    # fail 0
+    # cancelled 0
+    # skipped 0
