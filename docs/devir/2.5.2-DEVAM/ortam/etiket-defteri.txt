@@ -41,3 +41,5 @@ t252-s7-oncesi 476cae1d2
 t252-b2 04fa11d18
 # t252-son-mm1 = son adayin TEK duzeltme turunun MM-1 + UX-13 ucu (ajan son-mm1, yedek dali claude/ajan-252-son-mm1 = cf3d4762c; taban t252-b2; yerel, 11.12 ~03:20 UTC; D BM-SON-MM1-R; kopmada yoksa: git fetch origin claude/ajan-252-son-mm1 && git tag t252-son-mm1 cf3d4762c)
 t252-son-mm1 cf3d4762c
+# t252-aday-belge-taban = son aday ağacı e95bcc03a: çalışma dalı bba818f9d + merge --no-ff t252-son-mm1 (d9f2a0797) + CI / yayın / kapı listesine senaryo-son-mm1 + kılavuza Devri Yenile durma maddesi + PDF (yerel, 11.12 ~03:25 UTC; D BM-ADAY-HAZIR; kopmada yoksa: ana yedek yedek-ana/d2/aday/aday-e95-pdfsiz.patch + kos-dar.sh pdf ile yeniden kurulur; belge ajanının yedek dalı claude/ajan-252-aday-belge bu commit'i içerir)
+t252-aday-belge-taban e95bcc03a
