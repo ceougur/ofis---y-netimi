@@ -191,3 +191,6 @@ geri' büyür). Para / kapama kuralı GEREKMEZ (beklenen = iadesiz faturanın ke
 - Kendi dosyalarım: docs/kanit/2026-12-11/dk-ud4586d/ ve bu rapor.
 - /root/destek-ortam altında yalnız dosya listesi, yuk-kilit.sh ve kendi klasörüm.
 - Okunmayanlar: yasak listesindeki dosyalar (ud4586* görev / tasarım / rapor metinleri, öbür dk-* dosyaları, KAYIT, iş listesi D'nin ilgili satırları, öbür ajan dalları).
+
+## YEDEK DALI
+`git ls-remote origin claude/ajan-252-dk-ud4586d` → f573d431da27df10f23070620d397fa1f4f37728 (son rapor commit'i; bu satırı ekleyen commit bunun üstünde).
