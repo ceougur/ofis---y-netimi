@@ -1,0 +1,53 @@
+{
+  "ad": "fark251-p1-IST",
+  "komut": "node --test --test-concurrency=1 test/fark251-ana.test.mjs",
+  "commit": "f7beac70ced20d51b655be73e56dc664dad65ec7",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T15:13:10.857Z",
+  "sure_sn": 161,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 40,
+    "gecen": 36,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 1",
+      "konum": "test/fark251-ana.test.mjs:229:5",
+      "hata": "istisna dışı fark: [{\"tohum\":1,\"adim\":8,\"op\":\"kilit kaldır\",\"kilit\":null,\"cari\":1,\"alan\":\"kart Toplam / Tahsil Edilen\",\"yeni\":[40000,40000],\"v251\":[10000,40000],\"e1\":false,\"e2\":false},{\"tohum\":1,\"adim\":9,\"op\":\"c2 sil #-1\",\"kilit\":null,\"cari\":1,\"alan\":\"kart Toplam / Tahsil Edilen\",\"yeni\":[40000,40000],\"v251\":[10000,40000],\"e1\":false,\"e2\":false},{\"tohum\":1,\"adim\":10,\"op\":\"c0 iade#2 2027-01-20 2 adet\",\"kilit\":null,\"cari\":1,\"alan\":\"kart Toplam / Tahsil Edilen\",\"yeni\":[40000,40000],\"v251\":[10000,40000],\"e1\":false,\"e2\":false}] · 10 !== 0 (beklenen 0, gelen 10)"
+    },
+    {
+      "ad": "ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 6",
+      "konum": "test/fark251-ana.test.mjs:229:5",
+      "hata": "istisna dışı fark: [{\"tohum\":6,\"adim\":7,\"op\":\"kilit kaldır\",\"kilit\":null,\"cari\":0,\"alan\":\"kart Toplam / Tahsil Edilen\",\"yeni\":[75000,105000],\"v251\":[50000,105000],\"e1\":false,\"e2\":false},{\"tohum\":6,\"adim\":8,\"op\":\"c1 sil #0\",\"kilit\":null,\"cari\":0,\"alan\":\"kart Toplam / Tahsil Edilen\",\"yeni\":[75000,105000],\"v251\":[50000,105000],\"e1\":false,\"e2\":false},{\"tohum\":6,\"adim\":9,\"op\":\"kilit kaldır\",\"kilit\":null,\"cari\":0,\"alan\":\"kart Toplam / Tahsil Edilen\",\"yeni\":[75000,105000],\"v251\":[50000,105000],\"e1\":false,\"e2\":false}] · 11 !== 0 (beklenen 0, gelen 11)"
+    },
+    {
+      "ad": "ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 31",
+      "konum": "test/fark251-ana.test.mjs:229:5",
+      "hata": "istisna dışı fark: [{\"tohum\":31,\"adim\":12,\"op\":\"c0 sil #0\",\"kilit\":\"2027-01-15\",\"cari\":0,\"alan\":\"gecikmiş\",\"yeni\":8332,\"v251\":10000,\"e1\":true,\"e2\":false},{\"tohum\":31,\"adim\":12,\"op\":\"c0 sil #0\",\"kilit\":\"2027-01-15\",\"cari\":0,\"alan\":\"açık taksitler\",\"yeni\":\"2027-02-01:8332 2027-03-01:16668\",\"v251\":\"2027-01-01:10000 2027-03-01:15000\",\"e1\":true,\"e2\":false},{\"tohum\":31,\"adim\":13,\"op\":\"c1 iade#0 2027-01-10 3 adet\",\"kilit\":\"2027-01-15\",\"cari\":0,\"alan\":\"gecikmiş\",\"yeni\":8332,\"v251\":10000,\"e1\":true,\"e2\":false}] · 10 !== 0 (beklenen 0, gelen 10)"
+    },
+    {
+      "ad": "ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 33",
+      "konum": "test/fark251-ana.test.mjs:229:5",
+      "hata": "istisna dışı fark: [{\"tohum\":33,\"adim\":11,\"op\":\"kilit 2027-01-15\",\"kilit\":\"2027-01-15\",\"cari\":2,\"alan\":\"F açığı\",\"yeni\":0,\"v251\":5000,\"e1\":true,\"e2\":false},{\"tohum\":33,\"adim\":11,\"op\":\"kilit 2027-01-15\",\"kilit\":\"2027-01-15\",\"cari\":2,\"alan\":\"D açığı\",\"yeni\":5000,\"v251\":0,\"e1\":true,\"e2\":false},{\"tohum\":33,\"adim\":11,\"op\":\"kilit 2027-01-15\",\"kilit\":\"2027-01-15\",\"cari\":2,\"alan\":\"açık taksitler\",\"yeni\":\"\",\"v251\":\"2027-02-01:5000\",\"e1\":true,\"e2\":false}] · 4 !== 0 (beklenen 0, gelen 4)"
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/fark251/kanit/2026-12-11/fark251-p1-IST.log",
+  "klasor": "/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c",
+  "ham_cikti_sha256": "e6c2b36c7761e22d94bad6e7d701691b305f3edf0493b5336354356e1be8cbe2",
+  "ham_cikti_bayt": 45012
+}
