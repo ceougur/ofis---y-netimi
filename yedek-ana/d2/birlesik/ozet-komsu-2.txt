@@ -3,3 +3,4 @@
 00:41:25 BİTTİ birlesik-komsu-IST-p02 çıkış 1; # tests 1499 # pass 1495 # fail 4 # cancelled 0 # skipped 0 ; [kanit] birlesik-komsu-IST-p02: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 1495/1499 geçti, 4 başarısız, 0 iptal, 0 atlanan · commit 7244baf +1 izlenmeyen · linux 6.18.4; grup bellek 2215 / 13674 MB
 00:41:28 BAŞLA birlesik-komsu-IST-p03 (TZ=Europe/Istanbul) yük 4.98 4.33 3.25; grup bellek 2194 / 13674 MB
 00:52:22 BİTTİ birlesik-komsu-IST-p03 çıkış 1; # tests 1550 # pass 1546 # fail 4 # cancelled 0 # skipped 0 ; [kanit] birlesik-komsu-IST-p03: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 1546/1550 geçti, 4 başarısız, 0 iptal, 0 atlanan · commit 7244baf +2 değişmiş dosya +5 izlen; grup bellek 1856 / 13674 MB
+00:52:24 komsu-2 BİTTİ; yük 4.22 4.37 3.81 3/216 20956
