@@ -1,0 +1,18 @@
+işlem 2789, doğrulama 2789, süre 445 sn, uyuşmazlık 1
+  işlem 2789 (taksit-tahsil, 2026-10-18) :: taksit-tahsil: yanlış ret 409 {"ok":false,"error":"Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.","code":"plan-paid","planId":"plan-be0db31a-570e-47f9-874c-c642ef299f0f","remaining":0,"amount":5969,"excess":5969}
+veri dosyaları: destekofis.sqlite, e-belge-kullanim.sqlite, whatsapp-gonderim.sqlite, whatsapp-silme-talepleri.sqlite
+KART: {"id":"plan-be0db31a-570e-47f9-874c-c642ef299f0f","status":"active","total":0,"account_id":"account-e6908151-4585-4148-a8fd-7189fcb865f9","registered_on":"2026-09-09","created_at":"2026-12-11T06:01:28.436Z","deleted_at":null}
+file:///tmp/claude-0/s/464153500745/scratchpad/mut9/yeniden5000.mjs:38
+      const entries = db.prepare("SELECT id, kind, amount, method, date, deleted_at FROM plan_entries WHERE plan_id = ? ORDER BY rowid").all(planId);
+                         ^
+
+Error: no such column: deleted_at
+    at file:///tmp/claude-0/s/464153500745/scratchpad/mut9/yeniden5000.mjs:38:26
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  code: 'ERR_SQLITE_ERROR',
+  errcode: 1,
+  errstr: 'SQL logic error'
+}
+
+Node.js v24.22.3
+cikis=1
