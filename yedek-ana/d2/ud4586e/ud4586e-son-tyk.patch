@@ -1,0 +1,36 @@
+From f7beac70ced20d51b655be73e56dc664dad65ec7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 11 Dec 2026 13:23:34 +0000
+Subject: [PATCH] 2.5.2 ud4586e: kaynak taramasinin izin listesine heldLedger
+ (BM-UD4586E-TYK, BAS MIMAR KARARI)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+K8'in kilitli halde kartin KENDI hesabini kuran yeni ic yardimcisi (routes/plans.mjs heldLedger — assertRoom ve tek kartin ayrintisi); gosterilen sayilar kuyruktan (S129 = A).
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og
+---
+ test/tyk-birlesik8-ekranlar-250.test.mjs | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/test/tyk-birlesik8-ekranlar-250.test.mjs b/test/tyk-birlesik8-ekranlar-250.test.mjs
+index a4e4357fc..48f55c3a1 100644
+--- a/test/tyk-birlesik8-ekranlar-250.test.mjs
++++ b/test/tyk-birlesik8-ekranlar-250.test.mjs
+@@ -251,7 +251,10 @@ describe("Birleşik tur 8 — İş 1: kart göstergelerinin yer tablosu kaynakla
+     const allowed = new Map([
+       // assertRoom: K8 sınırı / S118 = B (formun sınırı kartın KENDİ kalanından — yer tablosu 7, 19).
+       // cutTargets (2.5.0 Ç7b tur 3 — karar (4)): kart küçülmesinin İÇ hesabı (kesilecek taksitlerin açık kısmı kartın KENDİ hesabından); gösterim yeri değil.
+-      ["server/routes/plans.mjs", ["assertRoom", "cutTargets", "dueItems", "list", "openItems", "shape", "summariesByAccount"]],
++      // heldLedger (2.5.2 UD #4586 devam 4 — BM-UD4586E-K8, BAŞ MİMAR KARARI BM-UD4586E-TYK): kilitli hâlde kartın KENDİ hesabı (kuralına giren iadenin kartta tutulan payı) —
++      // assertRoom'un sınırı ve tek kartın ayrıntısının kendi alanları (withHeld → detailView: ownNext, satırların ownRemaining'i, totals.ownRemaining, totals.extra); gösterim yeri
++      // değil: gösterilen Toplam / Tahsil Edilen / Kalan kuyruktan (S129 = A), detailView kuyruk görünümüne bağlı (yukarıdaki sınama).
++      ["server/routes/plans.mjs", ["assertRoom", "cutTargets", "dueItems", "heldLedger", "list", "openItems", "shape", "summariesByAccount"]],
+     ]);
+     // Rapor Merkezi: kartın kendi hesabını kuran HER satır aynı satırda (viewOf) ya da hemen ardından (queueLedger) kuyruk görünümüne geçer.
+     const rc = read("server/routes/report-center.mjs").split(/\r?\n/);
+-- 
+2.43.0
+
