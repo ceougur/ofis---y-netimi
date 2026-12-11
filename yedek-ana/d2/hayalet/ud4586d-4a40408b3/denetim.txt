@@ -1,0 +1,265 @@
+UTC              yeni    B2            kaldir              isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 409, "code": "plan-paid", "ileti": "Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans)"}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+UTC              yeni    B2            gerial-30.11        isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 409, "code": "plan-paid", "ileti": "Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans)"}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+UTC              yeni    B2            kaldir-sonra-31.12  isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+UTC              v251    B2            kaldir              isaret None onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 409, "code": "plan-paid", "ileti": "Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans)"}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+UTC              v251    B2            gerial-30.11        isaret None onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 409, "code": "plan-paid", "ileti": "Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans)"}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+UTC              v251    B2            kaldir-sonra-31.12  isaret None onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 409, "code": "plan-paid", "ileti": "Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans)"}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+UTC              goc     B2            kaldir              isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 409, "code": "plan-paid", "ileti": "Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans)"}
+     kilitli uyuyor
+     kilitSonrasi=[90000, 30000, 60000]|2027-03-01:30000 2027-04-01:30000|f60000|d10000|b70000|g10000 (kayıt)
+     acilisSonrasi uyuyor
+UTC              goc     B2            gerial-30.11        isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 409, "code": "plan-paid", "ileti": "Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans)"}
+     kilitli uyuyor
+     kilitSonrasi=[90000, 30000, 60000]|2027-03-01:30000 2027-04-01:30000|f60000|d10000|b70000|g10000 (kayıt)
+     acilisSonrasi uyuyor
+UTC              goc     B2            kaldir-sonra-31.12  isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi=[90000, 90000, 0]|-|f0|d70000|b70000|g70000 (kayıt)
+     acilisSonrasi uyuyor
+UTC              yeni    K2            kaldir              isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+UTC              yeni    K2            gerial-30.11        isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+UTC              yeni    K2            kaldir-sonra-31.12  isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+UTC              v251    K2            kaldir              isaret None onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+UTC              v251    K2            gerial-30.11        isaret None onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+UTC              v251    K2            kaldir-sonra-31.12  isaret None onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+UTC              goc     K2            kaldir              isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi=[90000, 30000, 60000]|2027-03-01:30000 2027-04-01:30000|f60000|d70000|b130000|g70000 (kayıt)
+     acilisSonrasi uyuyor
+UTC              goc     K2            gerial-30.11        isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi=[90000, 30000, 60000]|2027-03-01:30000 2027-04-01:30000|f60000|d70000|b130000|g70000 (kayıt)
+     acilisSonrasi uyuyor
+UTC              goc     K2            kaldir-sonra-31.12  isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi=[90000, 60000, 30000]|2027-04-01:30000|f30000|d100000|b130000|g100000 (kayıt)
+     acilisSonrasi uyuyor
+UTC              yeni    x1            kaldir              isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+UTC              yeni    x1            gerial-30.11        isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+UTC              yeni    x1            kaldir-sonra-31.12  isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+UTC              onceki  x1            kaldir              isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli=[90000, 70000, 20000]|2027-04-01:20000|f20000|d100000|b120000|g100000 (kayıt)
+     kilitSonrasi=[90000, 40000, 50000]|2027-03-01:20000 2027-04-01:30000|f50000|d70000|b120000|g70000 (kayıt)
+     acilisSonrasi=[90000, 40000, 50000]|2027-03-01:20000 2027-04-01:30000|f50000|d70000|b120000|g70000 (kayıt)
+UTC              onceki  x1            gerial-30.11        isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli=[90000, 70000, 20000]|2027-04-01:20000|f20000|d100000|b120000|g100000 (kayıt)
+     kilitSonrasi=[90000, 40000, 50000]|2027-03-01:20000 2027-04-01:30000|f50000|d70000|b120000|g70000 (kayıt)
+     acilisSonrasi=[90000, 40000, 50000]|2027-03-01:20000 2027-04-01:30000|f50000|d70000|b120000|g70000 (kayıt)
+UTC              onceki  x1            kaldir-sonra-31.12  isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli=[90000, 70000, 20000]|2027-04-01:20000|f20000|d100000|b120000|g100000 (kayıt)
+     kilitSonrasi=[90000, 70000, 20000]|2027-04-01:20000|f20000|d100000|b120000|g100000 (kayıt)
+     acilisSonrasi=[90000, 70000, 20000]|2027-04-01:20000|f20000|d100000|b120000|g100000 (kayıt)
+UTC              v251    x1            kaldir              isaret None onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+UTC              v251    x1            gerial-30.11        isaret None onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+UTC              v251    x1            kaldir-sonra-31.12  isaret None onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+UTC              goc     x1            kaldir              isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi=[90000, 40000, 50000]|2027-03-01:20000 2027-04-01:30000|f50000|d70000|b120000|g70000 (kayıt)
+     acilisSonrasi uyuyor
+UTC              goc     x1            gerial-30.11        isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi=[90000, 40000, 50000]|2027-03-01:20000 2027-04-01:30000|f50000|d70000|b120000|g70000 (kayıt)
+     acilisSonrasi uyuyor
+UTC              goc     x1            kaldir-sonra-31.12  isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi=[90000, 70000, 20000]|2027-04-01:20000|f20000|d100000|b120000|g100000 (kayıt)
+     acilisSonrasi uyuyor
+UTC              yeni    K2-isaretsiz  kaldir              isaret 0 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+UTC              yeni    K2-isaretsiz  gerial-30.11        isaret 0 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+UTC              yeni    K2-isaretsiz  kaldir-sonra-31.12  isaret 0 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  yeni    B2            kaldir              isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 409, "code": "plan-paid", "ileti": "Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans)"}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  yeni    B2            gerial-30.11        isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 409, "code": "plan-paid", "ileti": "Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans)"}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  yeni    B2            kaldir-sonra-31.12  isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  v251    B2            kaldir              isaret None onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 409, "code": "plan-paid", "ileti": "Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans)"}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  v251    B2            gerial-30.11        isaret None onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 409, "code": "plan-paid", "ileti": "Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans)"}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  v251    B2            kaldir-sonra-31.12  isaret None onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 409, "code": "plan-paid", "ileti": "Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans)"}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  goc     B2            kaldir              isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 409, "code": "plan-paid", "ileti": "Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans)"}
+     kilitli uyuyor
+     kilitSonrasi=[90000, 30000, 60000]|2027-03-01:30000 2027-04-01:30000|f60000|d10000|b70000|g10000 (kayıt)
+     acilisSonrasi uyuyor
+Europe/Istanbul  goc     B2            gerial-30.11        isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 409, "code": "plan-paid", "ileti": "Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans)"}
+     kilitli uyuyor
+     kilitSonrasi=[90000, 30000, 60000]|2027-03-01:30000 2027-04-01:30000|f60000|d10000|b70000|g10000 (kayıt)
+     acilisSonrasi uyuyor
+Europe/Istanbul  goc     B2            kaldir-sonra-31.12  isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi=[90000, 90000, 0]|-|f0|d70000|b70000|g70000 (kayıt)
+     acilisSonrasi uyuyor
+Europe/Istanbul  yeni    K2            kaldir              isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  yeni    K2            gerial-30.11        isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  yeni    K2            kaldir-sonra-31.12  isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  v251    K2            kaldir              isaret None onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  v251    K2            gerial-30.11        isaret None onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  v251    K2            kaldir-sonra-31.12  isaret None onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  goc     K2            kaldir              isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi=[90000, 30000, 60000]|2027-03-01:30000 2027-04-01:30000|f60000|d70000|b130000|g70000 (kayıt)
+     acilisSonrasi uyuyor
+Europe/Istanbul  goc     K2            gerial-30.11        isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi=[90000, 30000, 60000]|2027-03-01:30000 2027-04-01:30000|f60000|d70000|b130000|g70000 (kayıt)
+     acilisSonrasi uyuyor
+Europe/Istanbul  goc     K2            kaldir-sonra-31.12  isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi=[90000, 60000, 30000]|2027-04-01:30000|f30000|d100000|b130000|g100000 (kayıt)
+     acilisSonrasi uyuyor
+Europe/Istanbul  yeni    x1            kaldir              isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  yeni    x1            gerial-30.11        isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  yeni    x1            kaldir-sonra-31.12  isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  onceki  x1            kaldir              isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli=[90000, 70000, 20000]|2027-04-01:20000|f20000|d100000|b120000|g100000 (kayıt)
+     kilitSonrasi=[90000, 40000, 50000]|2027-03-01:20000 2027-04-01:30000|f50000|d70000|b120000|g70000 (kayıt)
+     acilisSonrasi=[90000, 40000, 50000]|2027-03-01:20000 2027-04-01:30000|f50000|d70000|b120000|g70000 (kayıt)
+Europe/Istanbul  onceki  x1            gerial-30.11        isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli=[90000, 70000, 20000]|2027-04-01:20000|f20000|d100000|b120000|g100000 (kayıt)
+     kilitSonrasi=[90000, 40000, 50000]|2027-03-01:20000 2027-04-01:30000|f50000|d70000|b120000|g70000 (kayıt)
+     acilisSonrasi=[90000, 40000, 50000]|2027-03-01:20000 2027-04-01:30000|f50000|d70000|b120000|g70000 (kayıt)
+Europe/Istanbul  onceki  x1            kaldir-sonra-31.12  isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli=[90000, 70000, 20000]|2027-04-01:20000|f20000|d100000|b120000|g100000 (kayıt)
+     kilitSonrasi=[90000, 70000, 20000]|2027-04-01:20000|f20000|d100000|b120000|g100000 (kayıt)
+     acilisSonrasi=[90000, 70000, 20000]|2027-04-01:20000|f20000|d100000|b120000|g100000 (kayıt)
+Europe/Istanbul  v251    x1            kaldir              isaret None onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  v251    x1            gerial-30.11        isaret None onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  v251    x1            kaldir-sonra-31.12  isaret None onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  goc     x1            kaldir              isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi=[90000, 40000, 50000]|2027-03-01:20000 2027-04-01:30000|f50000|d70000|b120000|g70000 (kayıt)
+     acilisSonrasi uyuyor
+Europe/Istanbul  goc     x1            gerial-30.11        isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi=[90000, 40000, 50000]|2027-03-01:20000 2027-04-01:30000|f50000|d70000|b120000|g70000 (kayıt)
+     acilisSonrasi uyuyor
+Europe/Istanbul  goc     x1            kaldir-sonra-31.12  isaret 1 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi=[90000, 70000, 20000]|2027-04-01:20000|f20000|d100000|b120000|g100000 (kayıt)
+     acilisSonrasi uyuyor
+Europe/Istanbul  yeni    K2-isaretsiz  kaldir              isaret 0 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  yeni    K2-isaretsiz  gerial-30.11        isaret 0 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+Europe/Istanbul  yeni    K2-isaretsiz  kaldir-sonra-31.12  isaret 0 onarim {"ownCardRepair": {"fixed": 0, "locked": 0}, "voucherRepair": null, "snapshotRepair": {"action": "none", "pending": false, "damaged": false}} tahsilatDene {"status": 200, "code": null, "ileti": ""}
+     kilitli uyuyor
+     kilitSonrasi uyuyor
+     acilisSonrasi uyuyor
+SONUÇ: 66 satır, 0 fark
