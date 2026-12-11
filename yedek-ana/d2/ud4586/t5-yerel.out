@@ -1,0 +1,12 @@
+✗ işlem 3010 fatura-iade:
+    fatura FIS2026000000082 2026-09-12: ödenecek undefined açık 758.07 ödenen 3380.87 · kapatanlar 2026-09-12:1276.17:linked:Tahsilat | 2026-09-12:974.38:linked:Çek / Senet | 2026-10-24:1130.32:linked:Fatura
+  Taksit kartı Müşteri 1 T5 (plan-7b3a3feb-53a3-48fa-a7b1-149491effffc, fatura invoice-c0960519-7603-4cb8-a014-b38ea037dd06, durum active): program 758.07/0 · model 1888,39/0,00 · taksitler [2026-11-13:2.69/0 2026-12-13:377.67/0 2027-01-13:377.71/0] · tahsilatlar []
+  Taksitli fatura FIS2026000000082: açık 758.07 (geri ödenen 0,00) ≠ kartın kalanı 758,07 · kapatanlar 2026-09-12:1276.17:Tahsilat | 2026-09-12:974.38:Çek / Senet | 2026-10-24:1130.32:Fatura
+
+Tohum 5: 3010 işlem, uyuşmazlık 1
+KİLİTLER ["2026-09-17"]
+ZAMAN ÇİZGİSİ {"from":"2026-08-13","to":"2026-12-11"}
+UYUŞMAZLIK işlem 3010 (fatura-iade, 2026-10-24)
+    fatura FIS2026000000082 2026-09-12: ödenecek undefined açık 758.07 ödenen 3380.87 · kapatanlar 2026-09-12:1276.17:linked:Tahsilat | 2026-09-12:974.38:linked:Çek / Senet | 2026-10-24:1130.32:linked:Fatura
+  Taksit kartı Müşteri 1 T5 (plan-7b3a3feb-53a3-48fa-a7b1-149491effffc, fatura invoice-c0960519-7603-4cb8-a014-b38ea037dd06, durum active): program 758.07/0 · model 1888,39/0,00 · taksitler [2026-11-13:2.69/0 2026-12-13:377.67/0 2027-01-13:377.71/0] · tahsilatlar []
+  Taksitli fatura FIS2026000000082: açık 758.07 (geri ödenen 0,00) ≠ kartın kalanı 758,07 · kapatanlar 2026-09-12:1276.17:Tahsilat | 2026-09-12:974.38:Çek / Senet | 2026-10-24:1130.32:Fatura

@@ -1,0 +1,20 @@
+diff --git a/server/routes/invoices.mjs b/server/routes/invoices.mjs
+index 6751e0b03..6592a98b3 100644
+--- a/server/routes/invoices.mjs
++++ b/server/routes/invoices.mjs
+@@ -2431,6 +2431,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+   // geri ödemeyi geri ekliyordu (fatura 360 ↔ kart 600).
+   function ownTarget(originalId) {
+     const state = coverState(originalId);
++    if (process.env.UD_IZ) { const kept = lockKeptReturns(originalId); if (kept.size) { const ids = new Set(); for (const id of kept) for (const e of store.all("SELECT id FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind <> 'out'", id)) ids.add(e.id); console.error('UDIZ ownTarget', JSON.stringify({ originalId, open: state?.open, excess: state?.excess, kept: [...kept], lineIds: [...ids], closers: (state?.closers || []).map(c => [c.id, c.amount, c.mode, c.label]), keptAmount: lockKeptAmount(state) })); } }
+     // 2.5.2 KİLİT TUR 4b-3 — BM 2 (S-KS35-2 = A, S-K4B2-3 = A): kilitten sonra yazılmış işaretli iadenin mahsubu hedeften DÜŞÜLMEZ (yukarıda lockKeptAmount).
+     return roundMoney(Math.max(0, (state?.open ?? 0) + lockKeptAmount(state) - (state?.excess ?? 0) + (legacyClosing ? refundsFor(originalId) : 0)));
+   }
+@@ -2613,6 +2614,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+     if (!post) return;
+     // S-KLDK-2 = A / S-KS35-2 = A: kuralına giren iade kapsayan Mevcut Borç kartını da KESMEZ (bağsız tahsilat gibi); trimCovers (carinin borcundan büyük kart) AYNEN.
+     const keptReturn = Boolean(returnId && lockAware && lockKeptReturns(pre.row.id, returnId).size);
++    if (process.env.UD_IZ && returnId) console.error('UDIZ retarget', JSON.stringify({ returnId, original: pre.row.id, lockMark, lockAware, keptReturn, preOpen: pre.open, preExcess: pre.excess, preCovered: pre.coveredBy, postOpen: post.open, postExcess: post.excess, postCovered: post.coveredBy, postClosers: (post.closers || []).map(c => [c.id, c.amount, c.mode, c.label]) }));
+     const ownLog = [];
+     ownCard(user, pre.row, touched, note, { log: ownLog });
+     const cuts = {};

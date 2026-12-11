@@ -1,0 +1,17 @@
+KİLİT AYARI 
+KİLİT İZİ 2026-12-11T06:03:49.408Z ledger.period.locked {"previous":"","lockedUntil":"2026-09-17"}
+KİLİT İZİ 2026-12-11T06:11:34.969Z ledger.period.unlocked {"previous":"2026-09-17","lockedUntil":""}
+FATURA invoice-c0960519-7603-4cb8-a014-b38ea037dd06 sale FIS2026000000082 2026-09-12 issued kart plan-7b3a3feb-53a3-48fa-a7b1-149491effffc yazım 2026-12-11T06:02:05.581Z
+  ödeme {"cash":[{"amount":1276.17,"method":"bank","lineKey":"i0"}],"cheques":[{"instrument":"cheque","amount":974.38,"dueDate":"2026-10-13","serialNo":"S5-63","bank":"Garanti"}],"endorse":[],"mode":"installments","installments":{"count":5,"firstDue":"2026-09-13","everyMonths":1},"rest":1888.39}
+İADE invoice-95cbbd28-63fd-4736-988e-700335895529 IAD5-18 2026-10-24 issued yazım 2026-12-11T06:11:34.449Z güncelleme 2026-12-11T06:11:34.449Z
+  ödeme {"cash":[{"amount":79.29,"method":"cash","lineKey":"i0"},{"amount":523.68,"method":"bank","lineKey":"i1","bankAccountId":"bacc-aa182f67-ffc7-474c-aab1-c9f8db018391"}],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":3018.71,"lockAwareReturn":true,"ownCutItems":{"plan-7b3a3feb-53a3-48fa-a7b1-149491effffc":[{"id":"item-650fd315-2137-49f0-954c-4150a14fdfef","seq":1,"dueDate":"2026-09-13","note":"","take":377.67},{"id":"item-d1c3b27c-193f-400e-8445-a825e3e4866c","seq":2,"dueDate":"2026-10-13","note":"","take":377.67},{"id":"item-49aecd61-f6be-47e6-8e04-083fca0a0df0","seq":3,"dueDate":"2026-11-13","note":"","take":374.98}]}}
+  cari satırı {"id":"aentry-7d7fdc89-be00-41f4-b7f3-a558962760fb","kind":"credit","amount":3621.68,"date":"2026-10-24","note":"Satıştan İade Faturası IAD5-18"}
+  cari satırı {"id":"aentry-3a07dd41-58a2-47b4-b6cf-9539f027f450","kind":"out","amount":79.29,"date":"2026-10-24","note":"Satıştan İade Faturası IAD5-18 · iade ödemesi"}
+  cari satırı {"id":"aentry-898e5196-5b3f-4078-b34f-e98b22fb9614","kind":"out","amount":523.68,"date":"2026-10-24","note":"Satıştan İade Faturası IAD5-18 · iade ödemesi"}
+KART {"id":"plan-7b3a3feb-53a3-48fa-a7b1-149491effffc","total":758.07,"status":"active","note":"Satış Faturası FIS2026000000082","created_at":"2026-12-11T06:02:05.582Z","updated_at":"2026-12-11T06:11:34.459Z","deleted_at":null}
+  taksit {"seq":3,"due_date":"2026-11-13","amount":2.69,"note":"","updated_at":"2026-12-11T06:11:34.459Z"}
+  taksit {"seq":4,"due_date":"2026-12-13","amount":377.67,"note":"","updated_at":"2026-12-11T06:02:05.582Z"}
+  taksit {"seq":5,"due_date":"2027-01-13","amount":377.71,"note":"","updated_at":"2026-12-11T06:02:05.582Z"}
+İZ 2026-12-11T06:02:05.582Z invoice.created invoice-c0960519-7 {"kind":"sale","number":"FIS2026000000082","accountId":"account-4444a131-74a6-4a72-ba54-c84ba4a27528","payable":4138.94,"currency":"TRY","date":"2026-09-12","originalId":"","payment":{"cash":1,"cheques":1,"endorse":0,"mode":"installments"}}
+İZ 2026-12-11T06:02:05.582Z plan.created plan-7b3a3feb-53a3 {"name":"Müşteri 1 T5","total":1888.39,"accountId":"account-4444a131-74a6-4a72-ba54-c84ba4a27528","bulk":true,"coversBalance":true,"invoiceId":"invoice-c0960519-7603-4cb8-a014-b38ea037dd06","saleMoveId":""}
+İZ 2026-12-11T06:11:34.459Z plan.trimmed plan-7b3a3feb-53a3 {"accountId":"account-4444a131-74a6-4a72-ba54-c84ba4a27528","from":1888.39,"to":758.07,"reason":"İade IAD5-18"}
