@@ -27,3 +27,4 @@
 16:22:21 BİTTİ a3-okuyan-IST çıkış 0; [kanit] a3-okuyan-IST: GEÇTİ · çıkış 0 · 126/126 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 8973 / 13674 MB
 16:22:24 BAŞLA a3-surucu-UTC (TZ=UTC) yük 2.65 2.37 2.22; grup bellek 8917 / 13674 MB
 16:34:06 BİTTİ a3-surucu-UTC çıkış 1; [kanit] a3-surucu-UTC: BAŞARISIZ (çıkış 1; 328 başarısız, 0 iptal) · çıkış 1 · 24838/25902 geçti, 328 başarısız, 0 iptal, 736 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 9423 / 13674 MB
+16:34:08 kahin BİTTİ; yük 4.53 3.74 3.08 2/175 31687
