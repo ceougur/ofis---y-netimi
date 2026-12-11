@@ -14,3 +14,5 @@
 04:49:21 BİTTİ son-dar-e2e-senaryo-bkt1-bildirim-252-IST çıkış 0; [kanit] son-dar-e2e-senaryo-bkt1-bildirim-252-IST: GEÇTİ · çıkış 0 · 23/23 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 4137 / 13674 MB
 04:49:23 BAŞLA son-dar-e2e-senaryo-ui251-gorunum-IST (TZ=Europe/Istanbul) yük 1.53 1.72 1.27; grup bellek 4134 / 13674 MB
 04:50:04 BİTTİ son-dar-e2e-senaryo-ui251-gorunum-IST çıkış 0; [kanit] son-dar-e2e-senaryo-ui251-gorunum-IST: GEÇTİ · çıkış 0 · 72/72 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 5706 / 13674 MB
+04:50:06 BAŞLA son-dar-e2e-senaryo-kdv-devreden-251-IST (TZ=Europe/Istanbul) yük 2.06 1.83 1.33; grup bellek 5704 / 13674 MB
+04:50:12 BİTTİ son-dar-e2e-senaryo-kdv-devreden-251-IST çıkış 0; [kanit] son-dar-e2e-senaryo-kdv-devreden-251-IST: GEÇTİ · çıkış 0 · 14/14 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 5711 / 13674 MB
