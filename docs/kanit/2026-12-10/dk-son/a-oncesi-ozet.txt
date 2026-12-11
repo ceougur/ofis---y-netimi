@@ -1,0 +1,4 @@
+c-arsiv-iade exit 0
+f-iade-ayirt exit 0
+g-supheli-vade exit 0
+BITTI

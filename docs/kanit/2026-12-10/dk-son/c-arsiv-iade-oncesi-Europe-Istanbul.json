@@ -1,0 +1,65 @@
+{
+ "tz": "Europe/Istanbul",
+ "root": "/root/destek-ortam/dk-son/oncesi",
+ "devirsiz": {
+  "hit": "invoice-7051c38c-5067-45ed-80e7-99cd44736515",
+  "af": [
+   "30.11.2026 | Alacak (Satış) | 1.200,00 TL | 1.200,00 TL | 31–60 Gün",
+   "31.03.2027 | Alacak (Satış) | 1.200,00 TL | 600,00 TL | Vadesi Gelmemiş"
+  ],
+  "ozet": [
+   [
+    "Açık Alacak",
+    "1.800,00 TL"
+   ],
+   [
+    "Açık Borç",
+    "0,00 TL"
+   ]
+  ],
+  "ay": [
+   "Ayırt Müşteri | 36 | 600,00 TL | 0,00 TL | 1.200,00 TL | 0,00 TL | 0,00 TL |  |  | 1.200,00 TL | 1.800,00 TL"
+  ],
+  "kart": [
+   1800,
+   1200
+  ],
+  "genel": [
+   1800,
+   1200
+  ],
+  "mutabakatKirmizi": [],
+  "lockAwareReturn": true
+ },
+ "devirsizTaslak": {
+  "hit": "invoice-a89d286a-31c5-40a3-ada5-751faf94626b",
+  "af": [
+   "30.11.2026 | Alacak (Satış) | 1.200,00 TL | 1.200,00 TL | 31–60 Gün",
+   "31.03.2027 | Alacak (Satış) | 1.200,00 TL | 600,00 TL | Vadesi Gelmemiş"
+  ],
+  "ozet": [
+   [
+    "Açık Alacak",
+    "1.800,00 TL"
+   ],
+   [
+    "Açık Borç",
+    "0,00 TL"
+   ]
+  ],
+  "ay": [
+   "Ayırt Müşteri | 36 | 600,00 TL | 0,00 TL | 1.200,00 TL | 0,00 TL | 0,00 TL |  |  | 1.200,00 TL | 1.800,00 TL"
+  ],
+  "kart": [
+   1800,
+   1200
+  ],
+  "genel": [
+   1800,
+   1200
+  ],
+  "mutabakatKirmizi": [],
+  "lockAwareReturn": true
+ },
+ "hata": "TypeError: Cannot read properties of undefined (reading 'id')\n    at iade (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-aaebf7b4992318192/docs/kanit/2026-12-10/dk-son/c-arsiv-iade.mjs:29:55)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-aaebf7b4992318192/docs/kanit/2026-12-10/dk-son/c-arsiv-iade.mjs:72:15"
+}

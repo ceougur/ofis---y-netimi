@@ -1,0 +1,125 @@
+{
+ "tz": "Europe/Istanbul",
+ "devirsiz": {
+  "af": [
+   "16.12.2026 | Borç (Satıştan İade) | İade Ayırt M1 | 120,00 TL | 120,00 TL",
+   "16.12.2026 | Borç (Satıştan İade) | İade Ayırt M1 | 120,00 TL | 120,00 TL",
+   "16.12.2026 | Borç (Satıştan İade) | İade Ayırt M2 | 120,00 TL | 120,00 TL",
+   "16.12.2026 | Borç (Satıştan İade) | İade Ayırt M3 | 120,00 TL | 70,00 TL"
+  ],
+  "ozet": [
+   [
+    "Açık Alacak",
+    "0,00 TL"
+   ],
+   [
+    "Açık Borç",
+    "430,00 TL"
+   ]
+  ],
+  "kart": {
+   "M1": [
+    -24000,
+    0
+   ],
+   "M2": [
+    -12000,
+    0
+   ],
+   "M3": [
+    -7000,
+    0
+   ]
+  },
+  "genel": [
+   0,
+   0
+  ],
+  "mut": []
+ },
+ "borc-alacak": {
+  "af": [],
+  "ozet": [
+   [
+    "Açık Alacak",
+    "0,00 TL"
+   ],
+   [
+    "Açık Borç",
+    "0,00 TL"
+   ]
+  ],
+  "kart": {
+   "M1": [
+    -24000,
+    0
+   ],
+   "M2": [
+    -12000,
+    0
+   ],
+   "M3": [
+    -7000,
+    0
+   ]
+  },
+  "genel": [
+   0,
+   0
+  ],
+  "mut": []
+ },
+ "borc-alacak:kalem": [
+  "M1 | credit | 720 | Devir — Alacak Toplamı | ",
+  "M1 | debt | 480 | Devir — Borç Toplamı | ",
+  "M2 | credit | 360 | Devir — Alacak Toplamı | ",
+  "M2 | debt | 240 | Devir — Borç Toplamı | ",
+  "M3 | credit | 360 | Devir — Alacak Toplamı | ",
+  "M3 | debt | 290 | Devir — Borç Toplamı | "
+ ],
+ "borc-alacak:FARK": [
+  "af",
+  "ozet"
+ ],
+ "sadece-bakiye": {
+  "af": [],
+  "ozet": [
+   [
+    "Açık Alacak",
+    "0,00 TL"
+   ],
+   [
+    "Açık Borç",
+    "0,00 TL"
+   ]
+  ],
+  "kart": {
+   "M1": [
+    -24000,
+    0
+   ],
+   "M2": [
+    -12000,
+    0
+   ],
+   "M3": [
+    -7000,
+    0
+   ]
+  },
+  "genel": [
+   0,
+   0
+  ],
+  "mut": []
+ },
+ "sadece-bakiye:kalem": [
+  "M1 | credit | 240 | Devir Bakiyesi | ",
+  "M2 | credit | 120 | Devir Bakiyesi | ",
+  "M3 | credit | 70 | Devir Bakiyesi | "
+ ],
+ "sadece-bakiye:FARK": [
+  "af",
+  "ozet"
+ ]
+}

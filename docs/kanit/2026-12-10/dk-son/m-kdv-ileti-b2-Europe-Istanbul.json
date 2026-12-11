@@ -1,0 +1,61 @@
+{
+ "tz": "Europe/Istanbul",
+ "ileti": [
+  {
+   "kod": "kdv-mahsup-sonrasi-degisti",
+   "baslik": "Mahsuptan Sonra Değişen KDV Ayı Var",
+   "neOldu": "Kasım 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: İndirilecek KDV 0,00 TL iken 20,00 TL oldu (20,00 TL arttı).",
+   "neden": "Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.",
+   "neYapmali": [
+    "Kasım 2026 Dönem Kilidi içinde; önce Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.10.2026 yazıp Kilitle'yi seçin (kilit geriye alınır).",
+    "Sonraki ayın mahsubu yapılmış (Aralık 2026); Geri Al yalnız en son mahsupta açıktır, önce bu mahsubu geri alın.",
+    "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Kasım 2026 satırında Geri Al'ı seçin.",
+    "Kasım 2026'yı yeniden mahsup edin.",
+    "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."
+   ],
+   "nereye": {
+    "ekran": "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur",
+    "hedef": "tax:vat-offset"
+   }
+  }
+ ],
+ "yalnizYazilanAdimlarSonrasi": [
+  {
+   "kod": "kdv-mahsup-yapilmamis",
+   "baslik": "KDV Mahsubu Yapılmamış Ay Var",
+   "neOldu": "Aralık 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 100,00 TL, İndirilecek KDV 0,00 TL).",
+   "neden": "Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor.",
+   "neYapmali": [
+    "Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık 2026'yı mahsup edin, sonra devri yeniden başlatın.",
+    "Ya da Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresindeki Sırayla Mahsup Et düğmesiyle 2026 yılının mahsubu yapılmamış aylarını ilk aydan başlayarak tek seferde mahsup edin, sonra devri yeniden başlatın."
+   ],
+   "nereye": {
+    "ekran": "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur",
+    "hedef": "tax:vat-offset"
+   }
+  }
+ ],
+ "adimlar": [
+  [
+   "kilit 31.10",
+   200
+  ],
+  [
+   "2026-12 Geri Al",
+   200
+  ],
+  [
+   "2026-11 Geri Al",
+   200
+  ],
+  [
+   "2026-11 mahsup",
+   200
+  ],
+  [
+   "2026-12 mahsup",
+   200
+  ]
+ ],
+ "sonra": []
+}

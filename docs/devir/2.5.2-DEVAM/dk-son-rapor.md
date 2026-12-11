@@ -1,4 +1,8 @@
-# 2.5.2 SON ADAY — TEK DAR KONTROL (dk-son) — TASLAK
+# 2.5.2 SON ADAY — TEK DAR KONTROL (dk-son)
+
+SONUÇ: YÜKSEK yok; bir ORTA bulgu var — O-1: Aralık mahsubundan sonra Aralık'ın İndirilecek KDV'si AZALINCA devir durmuyor ve yeni yılda 60,00 TL eksik KDV ödenecek görünüyor, 191 alacak bakiyesi kapanmadan kalıyor (gerileme değil; S-DKD2-2 = A'nın eksik kolu, son adayın tek düzeltme turuna ya da kullanıcı sorusuna).
+Devirsiz dosyanın sayıları denenen üç düzende t252-s7-oncesi ile birebir; K iade bağı, arşiv iadesi, POS iz bağı (Yenile × 2, Geri Al), şüpheli vade ve YAPIM → BİLİNEN taşıması bulgusuz.
+Üç DÜŞÜK bulgu (D-1 aynı anahtarlı iadeler, D-2 KDV iletisinde eksik adım, B-1 sürücü sıra gevşemesi) BİLİNEN SINIR + 2.5.3.
 
 Kapsam: `git diff t252-s7-d..t252-b2 -- . ':!docs'` (t252-b2 = 04fa11d18). Ağaç: ajanın kendi worktree'si (reset --hard t252-b2).
 Başlangıç: 10.12.2026 ~23:55 UTC. Ortam: Yük 1,4 / 4 çekirdek, bellek kullanılabilir 14 GB, disk boş 16 GB.
@@ -79,3 +83,68 @@ M1'in iki iadesi NET satırda → Açık Faturalar'da yok, Açık Borç 190,00. 
 D-1 (DÜŞÜK — rapor satırı / özet; bakiye, gecikmiş, defter aynı; uç durum: aynı cari, gün ve tutarda iki açık iade): `server/lib/devir/plan.mjs` returnDocOf (259–264) anahtar (cari, gün, tür, tutar) birden çok belgeye düşünce null → eskisi gibi net satır
 (kodun yorumu bunu söylüyor). Eski kod t252-s7-d: devirlide açık satıştan iade HİÇ görünmüyordu (Açık Borç 0) → gerileme değil, kısmi iyileşme. M3'te 'Fatura Tutarı' devirli 70 / devirsiz 120 (devredilen tutar — bilinen §22 sınırı; Kalan aynı).
 Öneri: BİLİNEN SINIR + 2.5.3 (aynı anahtarlı iadeleri sırayla eşlemek). Devirsiz dosyada rapor değişmedi (devirOpenInvoiceItems devir kalemi yokken [] döner; c ve f betiklerinde devirsiz satırlar beklenen).
+
+### (a) — DEVİRSİZ dosya 2.5.1 / t252-s7-oncesi ile birebir mi — DENENDİ (üç düzende), BULGU YOK
+Betik `docs/kanit/2026-12-10/dk-son/a-devirsiz-fark.sh` (c / f / g betiklerini eski kod kopyasında koşar; ROOT_KOD = `git worktree add --detach /root/destek-ortam/dk-son/oncesi t252-s7-oncesi` = 476cae1d2, TZ İstanbul);
+çıktılar `c-arsiv-iade-oncesi-Europe-Istanbul.json`, `f-iade-ayirt-oncesi-Europe-Istanbul.json`, `g-supheli-vade-oncesi-Europe-Istanbul.json`, özet `a-oncesi-ozet.txt` (üçü çıkış 0).
+Anahtar anahtar karşılaştırma (yalnız belge kimliği hariç):
+- c devirsiz (Kes) ve devirsizTaslak (Taslak → Kes): Açık Faturalar satırları, Açık Alacak 1.800, Yaşlandırma satırı, kart 1.800 / 1.200, Genel Bakış, Mutabakat, iade işareti — oncesi = b2 AYNI.
+- f devirsiz + kilit: dört iade satırı, Açık Borç 430,00, kart / Genel Bakış / Mutabakat — AYNI.
+- g devirsiz 05.01 ve 20.02: dört kart, Takvim, Vade Takip, Nakit Akışı, Ödeme Hatırlatma, Yaşlandırma toplamı — AYNI. (g'nin DEVİRLİ kolu da sayıca AYNI; yalnız şüpheli devir satırının vadesi oncesi'de boş, b2'de asıl gün — beklenen değişiklik.)
+- Devirli kollardaki farklar beklenen değişikliktir: f'de M2 / M3 iadesi artık ayrı kalem (oncesi Açık Borç 0, b2 190); c'nin devirli (arşiv faturasına iade) kolu oncesi'de betik hatasıyla durdu (arşiv faturasına iade yolu o kodda yok — K × D yeni).
+v2.5.1 ile ayrıca KOŞULMADI (iki eski kopya sınırı: t252-s7-d + t252-s7-oncesi açık tutuldu); 2.5.1 gerçek koduyla kurulan veri için ana oturumun kta2-d81 koşusuna dayanılır → DENENMEYEN (l).
+Kaynak okuması: K'nin returnBondGate satırı yalnız işaretli iadede (devirsiz 2.5.1 verisinde işaret yok → eski yol), D'nin değişiklikleri devirsiz dosyada çalışmaz (apply / plan / plan-reader / renew yalnız devir yolunda; preflight olgusu yalnız ön izlemede; report-center `returns: true` devirOpenInvoiceItems'a gider, devir kalemi yokken []). integrity.mjs'den silinen 'party:accounts-at-lock' denetimi devirsiz Mutabakat'tan da kalkar — ana oturum kararı (birleşik tur), denetim kaldırıldığı için hız iyileşir, sayı değişmez (Mutabakat bir denetim eksik çalışır — bilinçli).
+
+### (k) — komşular — DENENDİ (kaynak taraması), BULGU YOK
+`git grep` ile: returnBondGate tek çağıran (obligation-queue.mjs bondLockOf); devirOpenInvoiceItems çağıranları overview.mjs 210 / 388 ve report-center.mjs 2076 `returns`'süz — devirsiz eşleri de iadeyi göstermiyor (tutarlı), yalnız Açık Faturalar raporu `returns: true` alıyor;
+posTraceBondsOf / posTraceBondsCut yalnız apply.mjs; renew.mjs iz bağı başvurusunu yeni çalışmaya taşıyor (e'de Yenile × 2 ile denendi); 'partyAtLock' / 'accounts-at-lock' kaynakta başka yerde yok (silinen test yalnız onu ve SQL eşdeğerliğini sınıyordu).
+Komşu test koşusu (mutabakat / güvenilirlik — ders 60) ana oturum ve CI'de; burada yinelenmedi.
+
+### (m) — DEVİR NEDEN DURDU dört alan (KDV olgusunun iletisi) — DENENDİ, BİR DÜŞÜK BULGU (D-2)
+Betik `docs/kanit/2026-12-10/dk-son/m-kdv-ileti.mjs`; çıktı `m-kdv-ileti-b2-Europe-Istanbul.json`. Veri: Kasım ve Aralık mahsuplu, Dönem Kilidi 31.12; kilitli Kasım'a geç alış (İndirilecek 0 → 20).
+İleti 'kdv-mahsup-sonrasi-degisti' dört alanlı ve Türkçe: neOldu 'Kasım 2026 KDV mahsubundan sonra … İndirilecek KDV 0,00 TL iken 20,00 TL oldu (20,00 TL arttı).'; neden açık; neYapmali beş adım (kilidi 31.10'a al, önce Aralık mahsubunu Geri Al, Kasım Geri Al, Kasım'ı yeniden mahsup et, Ön İzleme'yi yeniden başlat); nereye 'Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur'. İç kod / İngilizce yok.
+Adımlar yazıldığı gibi uygulandı (beşi 200) → ön izleme İKİNCİ bir durdurma veriyor: 'kdv-mahsup-yapilmamis' (Aralık 2026 mahsubu yapılmamış — Hesaplanan 100,00, İndirilecek 0,00; açık iletiyle, iki yol önerir). Aralık da yeniden mahsup edilince durdurma yok (`sonra: []`).
+D-2 (DÜŞÜK — ileti; sayı / defter etkisi yok, ikinci ileti kullanıcıyı doğru yere yönlendiriyor): ilk iletinin adım listesi Geri Al'dığı sonraki ayın (Aralık) yeniden mahsubunu söylemiyor. Öneri: neYapmali'ye 'sonra Aralık 2026'yı yeniden mahsup edin' adımı; BİLİNEN SINIR + 2.5.3.
+Eski kod t252-s7-d'de bu ileti hiç üretilmiyordu (olgu yeni — (d)).
+
+### AÇIK SORULAR (bulgu değil; programın bugünkü davranışı)
+- S-BRLD-1 (açık alıştan iadenin Yaşlandırma dilimi): bu turda AYRICA ölçülmedi; ana oturumun sayıları (devirsiz 'Vadesi Gelmemiş 120', devirli '1–30 Gün 120', kart / bakiye / Açık Faturalar / defter aynı) koddan çelişki görülmedi — DENENMEYEN (kendi ölçümüm yok).
+- S-BRLD-2 (şüpheli payı iki kaleme düşen cari): g betiğinin 'Şüpheli İki Kalem' carisi (1.000 20.08 + 1.000 20.11, şüpheli 1.500) — 05.01.2027'de Yaşlandırma toplamı 2.000 / gecikmiş 2.000 / Şüpheli 1.500 devirli = devirsiz (UTC + İstanbul); şüpheli devir satırının vadesi 2026-08-20 (en eski kalem — sorunun B seçeneği = programın bugünkü davranışı). Dilim dağılımı bu turda okunmadı.
+- KS39-1 (kilit ileri-geri-ileri alındığında POS iadesi kalemi): bu turda ÖLÇÜLMEDİ — DENENMEYEN (ana oturumun B2 deneme 2 / d94 ölçümü kaynak).
+- S-HIZ-BRL-1: (o) gereği hız koşulmadı.
+
+## SONUÇ ÖZETİ (a)–(o)
+(a) DENENDİ — c / f / g devirsiz kolları t252-s7-oncesi = t252-b2 (betik a-devirsiz-fark.sh); v2.5.1 ayrıca koşulmadı.
+(b) DENENDİ — K iade bağı kilit kapısı: dört düzende Açık Faturalar / kart / Yaşlandırma / Mutabakat aynı; işaret devirsizde true, arşiv iadesinde null (c-arsiv-iade.mjs, iki TZ). Bulgu yok.
+(c) DENENDİ — arşivdeki faturaya iade (K × D): devirli ve devirli + kullanıcı kilidi = devirsiz sayılar (c-arsiv-iade.mjs). Bulgu yok.
+(d) DENENDİ — O-1 ORTA (azalan İndirilecek KDV devri durdurmuyor; yeni yılda 60,00 TL eksik ödenecek, 191 alacak bakiyesi kalıyor) (d-kdv-azalan.mjs, iki TZ; t252-s7-d'de aynı).
+(e) DENENDİ — POS iz bağı Yenile × 2, Geri Al → yeniden devir: başvuru tek, yetim 0, sayılar beklenen (e-pos-iz-yenile.mjs, iki TZ). Bulgu yok.
+(f) DENENDİ — D-1 DÜŞÜK (aynı anahtarlı iki iade net satırda; Açık Borç 190 / 430) (f-iade-ayirt.mjs).
+(g) DENENDİ — şüpheli devir satırı vadesi: kart / Vade Takip / Nakit Akış / Yaşlandırma toplamı / Ödeme Hatırlatma devirli = devirsiz, iki gün, iki TZ (g-supheli-vade.mjs). Bulgu yok.
+(h) DENENDİ — B-1 DÜŞÜK (gerileme.py sırası değişen skaler satırlı dizileri 'yalnız sıra' sayıp BİREBİR'e katıyor; test aracı) (h-gerileme-sira.txt).
+(i) DENENDİ — koşucu eşlemesi yolsuz gövdede aynı; YAPIM 622 → BİLİNEN 616 aynı / 6 kapanan / 6 yeni (belge notu DÜŞÜK); YAPIM boş. Bulgu yok (yayın kapısı geçer).
+(j) DENENDİ — yeni / değişen testler t252-s7-d'de kırmızı ve beklenen nedenle (j-eski-ozet.txt, j-eski-sayilar.txt); pos-iptal testi tabanda yeşil (başlığında 'gerileme bekçisi' diye yazılı).
+(k) DENENDİ (kaynak taraması) — bulgu yok; komşu koşuları ana oturum / CI.
+(l) DENENMEYEN (kendi koşum) — 2.5.1 gerçek veri yolu ana oturumun kta2-d81 koşusunda.
+(m) DENENDİ — dört alan tam, Türkçe; D-2 DÜŞÜK (sonraki ayın yeniden mahsubu adımı eksik) (m-kdv-ileti.mjs).
+(n) DENENDİ kısmen — (e) Yenile ve Geri Al; kalanı DENENMEYEN'de.
+(o) KOŞULMADI — kuşku yok (değişiklikler küçük, bir denetim kaldırıldı).
+
+## YÜKSEK YOK. ORTA: 1 (O-1).
+
+## DOĞRULANMADI
+- g: Ödeme Hatırlatma alanlarının gecikmiş tutarı betikte NaN okundu (alan adı yanlış) — Ödeme Hatırlatma'nın gecikmiş anlamı devirli = devirsiz DOĞRULANMADI (kart gecikmişi aynı).
+- (h) P-S174A kalıbının son durum gecikmişi ölçülmedi.
+- (i) 6 yeni BİLİNEN kaydının kaynağındaki 'YAPIM listesinden taşındı' notu s7-d YAPIM'ında karşılığı yok — belge doğruluğu doğrulanmadı.
+
+## DENENMEYEN
+v2.5.1 gerçek koduyla ayrı koşu ((a), (l)); eski yedekten geri yükleme, iki şirket, düzeltmeli Devri Yenile, Devir Raporu POS bölümü, POS Mutabakatı ekranı ((e), (n)); yetkisiz rol; iki kişi aynı anda / yarıda kesilme (prensip §3); S-BRLD-1 ve KS39-1'in kendi ölçümü; ekran (e2e / ekran yürüyüşü) — ana oturumda; hız ((o)).
+
+## SONRAKİ SÜRÜME (2.5.3)
+D-1 (aynı anahtarlı iadeleri sırayla eşlemek), D-2 (iletiye sonraki ayın yeniden mahsubu adımı), B-1 (gerileme.py sıra gevşemesini yalnız sözlük / dizi öğeli dizilere daraltmak), (i) belge notu, Tablodan Aktar kartında kartHareket.cari boş (test aracı).
+
+## OKUNAN DOSYALAR (bağımsızlık denetimi)
+docs/devir/2.5.2-DEVAM/dk-son-istem.txt; docs/2.5.2-IS-LISTESI.md (B / C / D satırları — karar için); docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md; CLAUDE.md;
+`git diff t252-s7-d..t252-b2 -- . ':!docs'` (server/lib/devir/{apply,plan,plan-reader,preflight,renew,integrity}.mjs, server/lib/obligation-queue.mjs, server/lib/report-center.mjs, server/routes/invoices.mjs, bank-post-izinli.json, test/** yeni / değişen dosyalar, test/bagimsiz/cari/kos.mjs, BILINEN.json, YAPIM-ASAMASI.json, test/bagimsiz/muhasebe-surucu/{gerileme.py,karsilastir.py,siniflama.json});
+okuma için server/routes/{overview,tax}.mjs ilgili satırları, test/fixtures/{devir-d4b2-ortak,d4c2-yenile-ortak,d4c3-ortak,devir-d4c1-ortak,devir-d4a-yeni-yil,devir-d4b1-ortak}.mjs, test/banka-210-ortak.mjs, test/banka-220-pos-ortak.mjs;
+kendi klasörlerim docs/kanit/2026-12-10/dk-son/ ve /root/destek-ortam/dk-son/; /root/destek-ortam/yuk-kilit.sh, pw-1194 (yalnız kullanım). Yasaklı dosyalar okunmadı.
