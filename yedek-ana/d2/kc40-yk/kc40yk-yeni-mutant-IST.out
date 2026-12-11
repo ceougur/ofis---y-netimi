@@ -1,0 +1,73 @@
+mutasyon 459 (2.5.2 C52 (Y40-2): kilitten sonra yazılmış iade taksitli faturanın kendi kartına bağlanmaz — tamamı bağsız dağılır): YAKALANDI — 11 senaryo
+     k40-05-c5c-kilitten-sonra-iade-15-01.json: k1:cari:LK2:gecikmis elle 100000 · mutant 70000 (+11)
+     k40-06-c5c-kilitten-sonra-iade-15-02.json: k1:cari:LK2:gecikmis elle 100000 · mutant 70000 (+10)
+     k40-07-c5c-kilitten-sonra-iade-15-03.json: k1:kart:fatura:FLK2:kalan elle 30000 · mutant 60000 (+9)
+     k40-08-c5c-kilitten-sonra-iade-15-04.json: k1:kart:fatura:FLK2:kalan elle 30000 · mutant 60000 (+8)
+     k40-15-c5c-kilit-c-fatura-ile-iade-arasi-15-01.json: k1:cari:UB2:gecikmis elle 70000 · mutant 10000 (+11)
+     k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03.json: k1:cari:UB2:gecikmis elle 70000 · mutant 40000 (+9)
+     k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04.json: k1:kart:fatura:FUB2:kalan elle 0 · mutant 60000 (+8)
+     k40-18-c5c-kilit-kaldir-yeniden-koy-15-02.json: k1:cari:RB2:gecikmis elle 70000 · mutant 10000 (+10)
+mutasyon 460 (2.5.2 C52 (Y40-2): kilitten sonra yazılmış iade taksitli faturanın kendi kartının taksitlerini en YENİDEN kapatır): YAKALANDI — 6 senaryo
+     k40-06-c5c-kilitten-sonra-iade-15-02.json: k1:cari:LK3:gecikmis elle 100000 · mutant 130000 (+1)
+     k40-07-c5c-kilitten-sonra-iade-15-03.json: k1:cari:LK1:gecikmis elle 0 · mutant 30000 (+3)
+     k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03.json: k1:cari:UK2:gecikmis elle 100000 · mutant 130000 (+2)
+     k40-18-c5c-kilit-kaldir-yeniden-koy-15-02.json: k1:cari:RK3:gecikmis elle 100000 · mutant 130000
+     k40-19-c5c-kilit-kaldir-yeniden-koy-15-03.json: k1:cari:RK2:gecikmis elle 100000 · mutant 130000 (+1)
+     k40-23-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-03.json: k1:cari:PK3:gecikmis elle 130000 · mutant ANAHTAR YOK
+mutasyon 461 (2.5.2 C52 (Y40-2, S-UD4586-1 = A'nın tersi): kilitten sonra yazılmış iadenin artanı avans olmaz (düşülür)): YAKALANDI — 10 senaryo
+     d82-c5c-fazla-odeme-taksitli-fatura-iadesi.json: k1:fatura:SIR:acik elle 30000 · mutant 0
+     k40-05-c5c-kilitten-sonra-iade-15-01.json: k1:cari:LB2:gecikmis elle 70000 · mutant ANAHTAR YOK (+4)
+     k40-06-c5c-kilitten-sonra-iade-15-02.json: k1:cari:LB2:gecikmis elle 70000 · mutant ANAHTAR YOK (+4)
+     k40-07-c5c-kilitten-sonra-iade-15-03.json: k1:cari:LB2:gecikmis elle 70000 · mutant ANAHTAR YOK (+4)
+     k40-08-c5c-kilitten-sonra-iade-15-04.json: k1:cari:LB2:gecikmis elle 70000 · mutant ANAHTAR YOK (+4)
+     k40-15-c5c-kilit-c-fatura-ile-iade-arasi-15-01.json: k1:cari:UB2:gecikmis elle 70000 · mutant ANAHTAR YOK (+1)
+     k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03.json: k1:cari:UB2:gecikmis elle 70000 · mutant ANAHTAR YOK (+1)
+     k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04.json: k1:cari:UB2:gecikmis elle 70000 · mutant ANAHTAR YOK (+1)
+mutasyon 462 (2.5.2 C52 (Y40-3, S-UD4586-3 = B): kilit kalkınca kural kalıcı — kart kilitteki hâlinde, iade kartı kapatmayı sürdürür): YAKALANDI — 8 senaryo
+     d71-c5c-mahsup-kilit-komsular.json: k2:kart:KIK:toplam elle 60000 · mutant 90000 (+3)
+     k40-09-c5c-kilit-a-kaldirilir-15-01.json: k1:kart:fatura:FUB2:toplam elle 30000 · mutant 90000 (+6)
+     k40-10-c5c-kilit-a-kaldirilir-15-03.json: k1:kart:fatura:FUB2:toplam elle 30000 · mutant 90000 (+8)
+     k40-11-c5c-kilit-a-kaldirilir-15-04.json: k1:kart:fatura:FUB2:toplam elle 30000 · mutant 90000 (+8)
+     k40-12-c5c-kilit-b-faturadan-once-15-01.json: k1:kart:fatura:FUB2:toplam elle 30000 · mutant 90000 (+6)
+     k40-13-c5c-kilit-b-faturadan-once-15-03.json: k1:kart:fatura:FUB2:toplam elle 30000 · mutant 90000 (+8)
+     k40-14-c5c-kilit-b-faturadan-once-15-04.json: k1:kart:fatura:FUB2:toplam elle 30000 · mutant 90000 (+8)
+     k40-24-c5c-1-6-adayi-iadeden-sonra-bagsiz-tahsilat-kilit-kalkar.json: k2:kart:fatura:FZ:toplam elle 30000 · mutant 90000
+mutasyon 463 (2.5.2 C52 (Y40-3, sorunun ölçümü — hayalet): kilit kalkınca kart kilitteki hâlinde, iade kartı kapatmaz (bağsız)): YAKALANDI — 9 senaryo
+     d71-c5c-mahsup-kilit-komsular.json: k2:kart:KIK:toplam elle 60000 · mutant 90000
+     d80-c5c-s-kldk-2-kilit-kalkinca-sus.json: k1:cari:S:gecikmis elle 30000 · mutant 0 (+3)
+     k40-09-c5c-kilit-a-kaldirilir-15-01.json: k1:cari:UB2:gecikmis elle 70000 · mutant 10000 (+16)
+     k40-10-c5c-kilit-a-kaldirilir-15-03.json: k1:cari:UB2:gecikmis elle 70000 · mutant 40000 (+18)
+     k40-11-c5c-kilit-a-kaldirilir-15-04.json: k1:kart:fatura:FUB2:toplam elle 30000 · mutant 90000 (+17)
+     k40-12-c5c-kilit-b-faturadan-once-15-01.json: k1:cari:UB2:gecikmis elle 70000 · mutant 10000 (+16)
+     k40-13-c5c-kilit-b-faturadan-once-15-03.json: k1:cari:UB2:gecikmis elle 70000 · mutant 40000 (+18)
+     k40-14-c5c-kilit-b-faturadan-once-15-04.json: k1:kart:fatura:FUB2:toplam elle 30000 · mutant 90000 (+17)
+mutasyon 464 (2.5.2 C52 (Y40-4, S-UD4586-4 = B): kilit yeniden konunca kart geri büyümez): YAKALANDI — 4 senaryo
+     d71-c5c-mahsup-kilit-komsular.json: k3:kart:KIK:toplam elle 90000 · mutant 60000 (+3)
+     k40-18-c5c-kilit-kaldir-yeniden-koy-15-02.json: k1:kart:fatura:FRB2:toplam elle 90000 · mutant 30000 (+2)
+     k40-19-c5c-kilit-kaldir-yeniden-koy-15-03.json: k1:kart:fatura:FRB2:toplam elle 90000 · mutant 30000 (+2)
+     k40-24-c5c-1-6-adayi-iadeden-sonra-bagsiz-tahsilat-kilit-kalkar.json: k3:kart:fatura:FZ:toplam elle 90000 · mutant 30000
+mutasyon 465 (2.5.2 C52 (Y40-4): kilit yeniden konunca kesilen tutar son taksite geri yazılır): YAKALANDI — 2 senaryo
+     d71-c5c-mahsup-kilit-komsular.json: k3:kart:KIK:taksit1:odenen elle 30000 · mutant ANAHTAR YOK (+2)
+     k40-19-c5c-kilit-kaldir-yeniden-koy-15-03.json: k1:cari:RK3:gecikmis elle 130000 · mutant 100000
+mutasyon 466 (2.5.2 C52 (Y40-1, 2B-S3 'fazlası carinin avansı'nın tersi): taksitli faturanın iadesinde küçülmenin fazlası kartta borç kalır (avans olmaz)): YAKALANDI — 10 senaryo
+     d82-c5c-fazla-odeme-taksitli-fatura-iadesi.json: k1:fatura:SIP:acik elle 30000 · mutant 0
+     k40-02-c5c-c7b-kilitsiz-iade-15-01.json: k1:cari:AB2:gecikmis elle 70000 · mutant ANAHTAR YOK (+4)
+     k40-03-c5c-c7b-kilitsiz-iade-15-02.json: k1:cari:AB2:gecikmis elle 70000 · mutant ANAHTAR YOK (+4)
+     k40-04-c5c-c7b-kilitsiz-iade-15-03.json: k1:cari:AB2:gecikmis elle 70000 · mutant ANAHTAR YOK (+4)
+     k40-09-c5c-kilit-a-kaldirilir-15-01.json: k1:cari:UB2:gecikmis elle 70000 · mutant ANAHTAR YOK (+1)
+     k40-10-c5c-kilit-a-kaldirilir-15-03.json: k1:cari:UB2:gecikmis elle 70000 · mutant ANAHTAR YOK (+1)
+     k40-11-c5c-kilit-a-kaldirilir-15-04.json: k1:cari:UB2:gecikmis elle 70000 · mutant ANAHTAR YOK (+1)
+     k40-12-c5c-kilit-b-faturadan-once-15-01.json: k1:cari:UB2:gecikmis elle 70000 · mutant ANAHTAR YOK (+1)
+mutasyon 467 (2.5.2 C52 (Y40-1 (a), 2B-S3 'parası geri verilen iadede kart değişmez'in tersi): geri ödenen iade de kartı küçültür): YAKALANDI — 1 senaryo
+     k40-01-c5c-2b-s3-ornek-ve-geri-odenen-iade.json: k1:cari:G:gecikmis elle 60000 · mutant ANAHTAR YOK (+4)
+mutasyon 468 (2.5.2 C52 (Y40-6 SUS yok): S-DKUD4586E-1 sınıfında iki okumada farklı çıkan denetimler 'yazıldığı an' değeriyle yazılır — SUS kuralı): YAKALANDI — 2 senaryo
+     k40-22-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-02.json: k1:cari:PK3:gecikmis YOK olmalı · mutant 130000 (+1)
+     k40-23-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-03.json: k1:cari:PK2:gecikmis YOK olmalı · mutant 130000 (+1)
+mutasyon 469 (2.5.2 C52 (Y40-3 'yazıldığı an'ın tersi): kilit kalkınca küçülme planı kilidin KALKTIĞI andaki kuyruktan kurulur (ara işlem — iadeden sonra yazılmış bağsız tahsilat — sayılır)): YAKALANDI — 1 senaryo
+     k40-24-c5c-1-6-adayi-iadeden-sonra-bagsiz-tahsilat-kilit-kalkar.json: k2:kart:fatura:FZ:toplam elle 30000 · mutant 60000
+YAŞAYAN 0
+# tests 11
+# pass 11
+# fail 0
+
+[kanit] kc40yk-yeni-mutant-IST: GEÇTİ · çıkış 0 · 11/11 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5

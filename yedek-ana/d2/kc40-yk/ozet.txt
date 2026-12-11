@@ -26,3 +26,7 @@
         1.6 ADAYI · tohum 20: 1.6 ADAYI — kilit adımı r045: küçülme planı yazıldığı an ↔ kilidin kalktığı an; kilitli hâlde dağılım: yazıldığı anki taksit ↔ o anki en eski açık taksit: 'yazıldığı an' (yazılan değer) ↔ karşıl
     20923/20923 denetim geçti
     [kanit] kc40yk-oz-test-UTC: GEÇTİ · çıkış 0 · 20923/20923 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+15:58:45 BAŞLA kc40yk-yeni-mutant-IST (TZ=Europe/Istanbul) yük 5.62 3.20 1.92
+15:59:01 BİTTİ kc40yk-yeni-mutant-IST çıkış 0; [kanit] kc40yk-yeni-mutant-IST: GEÇTİ · çıkış 0 · 11/11 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+    mutasyon 468 (2.5.2 C52 (Y40-6 SUS yok): S-DKUD4586E-1 sınıfında iki okumada farklı çıkan denetimler 'yazıldığı an' değeriyle yazılır — SUS kuralı): YAKALANDI — 2 senaryo
+    [kanit] kc40yk-yeni-mutant-IST: GEÇTİ · çıkış 0 · 11/11 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
