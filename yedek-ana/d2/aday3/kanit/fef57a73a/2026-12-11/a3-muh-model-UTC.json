@@ -1,0 +1,32 @@
+{
+  "ad": "a3-muh-model-UTC",
+  "komut": "python3 -I -B test/bagimsiz/muhasebe/test_model.py",
+  "commit": "fef57a73a68ba05d2496b00af25571afa75f3380",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T16:05:01.987Z",
+  "sure_sn": 81.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 380,
+    "gecen": 380,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/aday3/kanit/fef57a73a/2026-12-11/a3-muh-model-UTC.log",
+  "klasor": "/root/destek-ortam/ana-yk/aday3k",
+  "ham_cikti_sha256": "bd4a57b96590171083aaa3421727d34623164594de9c88d2ee64857a5db968ae",
+  "ham_cikti_bayt": 533
+}
