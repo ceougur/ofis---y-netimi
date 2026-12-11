@@ -1,3 +1,5 @@
 16:45:46 BAŞLADI tam-2 aday fef57a73a; yük 0.47 1.18 1.99 2/170 4361; disk 8.8G; grup bellek 10708 / 13674 MB
 16:45:46 BAŞLA a3-tam-UTC-p03 (TZ=UTC) yük 0.47 1.18 1.99; grup bellek 10708 / 13674 MB
 17:03:18 BİTTİ a3-tam-UTC-p03 çıkış 0; [kanit] a3-tam-UTC-p03: GEÇTİ · çıkış 0 · 1715/1715 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 11737 / 13674 MB
+17:03:20 BAŞLA a3-tam-UTC-p04 (TZ=UTC) yük 2.10 2.20 2.16; grup bellek 11735 / 13674 MB
+17:16:17 BİTTİ a3-tam-UTC-p04 çıkış 0; [kanit] a3-tam-UTC-p04: GEÇTİ · çıkış 0 · 1492/1492 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 11675 / 13674 MB
