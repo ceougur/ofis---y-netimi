@@ -5,3 +5,6 @@
 07:53:17 P kopyası hazır (3.0G); yük 2.71 4.18 4.49; grup bellek 7743 / 13674 MB (rss 500); disk boş 30G
 07:53:19 BAŞLA hazırlık 001; yük 2.71 4.18 4.49; grup bellek 7744 / 13674 MB (rss 501); disk boş 30G
 08:53:23 BİTTİ hazırlık çıkış 124; koruma 0; en yüksek grup rss 7535 MB, kullanım 13674 MB; ; yük 1.36 1.49 1.38; grup bellek 5906 / 13674 MB (rss 2); disk boş 30G
+08:56:18 BAŞLA hazırlık DEVAM (izli) 001; sınır 6600 sn; yük 0.09 0.85 1.15; grup bellek 7365 / 13674 MB (rss 1); disk boş 30G
+09:44:02 BİTTİ hazırlık DEVAM çıkış 0; koruma 0; en yüksek grup rss 10747 MB, kullanım 13674 MB; 72 ay denendi; yük 2.03 1.78 1.65; grup bellek 2517 / 13674 MB (rss 2); disk boş 26G
+09:45:57 BAŞLA ölçüm devir 001 (A); yük 0.39 1.24 1.46; grup bellek 6890 / 13674 MB (rss 1); disk boş 23G

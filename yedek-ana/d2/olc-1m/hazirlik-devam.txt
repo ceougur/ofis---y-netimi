@@ -1,0 +1,79 @@
+08:56:18 sunucu başlıyor
+08:59:27 sunucu hazır · 188606 ms
+08:59:27 giriş tamam
+08:59:27 taslak bitti: 0 (başarısız 0) · 0 ms
+08:59:47 mahsup 2021-01: 409 · 19930 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:00:07 mahsup 2021-02: 409 · 19856 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:00:25 mahsup 2021-03: 409 · 18075 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:00:44 mahsup 2021-04: 409 · 19049 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:01:04 mahsup 2021-05: 409 · 19672 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:01:21 mahsup 2021-06: 409 · 17332 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:01:39 mahsup 2021-07: 409 · 18273 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:02:00 mahsup 2021-08: 409 · 20417 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:02:18 mahsup 2021-09: 409 · 18866 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:02:39 mahsup 2021-10: 409 · 20524 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:03:00 mahsup 2021-11: 409 · 20925 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:03:18 mahsup 2021-12: 409 · 17849 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:03:37 mahsup 2022-01: 409 · 19444 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:03:58 mahsup 2022-02: 409 · 20383 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:04:16 mahsup 2022-03: 409 · 18396 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:04:35 mahsup 2022-04: 409 · 19256 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:04:55 mahsup 2022-05: 409 · 19645 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:05:13 mahsup 2022-06: 409 · 18230 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:05:33 mahsup 2022-07: 409 · 19529 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:05:52 mahsup 2022-08: 409 · 19769 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:06:11 mahsup 2022-09: 409 · 18694 ms · {"ok":false,"error":"Sonraki ay(lar) mahsup edilmiş (Ekim 2022); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.","code":"vat-offset-blocked","blocks":["Sonraki ay(lar) mahsup edil
+09:06:31 mahsup 2022-10: 409 · 19499 ms · {"ok":false,"error":"Ekim 2022 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın.","code":"vat-offset-blocked","blocks":["Ekim 2022 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın."]}
+09:07:09 mahsup 2022-11: 200 · 38710 ms
+09:07:49 mahsup 2022-12: 200 · 39348 ms
+09:08:26 mahsup 2023-01: 200 · 37639 ms
+09:09:05 mahsup 2023-02: 200 · 38326 ms
+09:09:44 mahsup 2023-03: 200 · 39588 ms
+09:10:24 mahsup 2023-04: 200 · 39606 ms
+09:11:04 mahsup 2023-05: 200 · 40044 ms
+09:11:44 mahsup 2023-06: 200 · 39819 ms
+09:12:23 mahsup 2023-07: 200 · 39823 ms
+09:13:07 mahsup 2023-08: 200 · 43314 ms
+09:13:46 mahsup 2023-09: 200 · 38996 ms
+09:14:29 mahsup 2023-10: 200 · 43358 ms
+09:15:11 mahsup 2023-11: 200 · 41728 ms
+09:15:58 mahsup 2023-12: 200 · 47135 ms
+09:16:42 mahsup 2024-01: 200 · 43906 ms
+09:17:27 mahsup 2024-02: 200 · 45400 ms
+09:18:08 mahsup 2024-03: 200 · 41072 ms
+09:18:51 mahsup 2024-04: 200 · 42453 ms
+09:19:30 mahsup 2024-05: 200 · 39142 ms
+09:20:12 mahsup 2024-06: 200 · 41682 ms
+09:20:52 mahsup 2024-07: 200 · 40199 ms
+09:21:33 mahsup 2024-08: 200 · 40977 ms
+09:22:11 mahsup 2024-09: 200 · 38185 ms
+09:22:52 mahsup 2024-10: 200 · 40639 ms
+09:23:31 mahsup 2024-11: 200 · 39225 ms
+09:24:12 mahsup 2024-12: 200 · 41276 ms
+09:24:50 mahsup 2025-01: 200 · 37897 ms
+09:25:33 mahsup 2025-02: 200 · 42982 ms
+09:26:13 mahsup 2025-03: 200 · 40399 ms
+09:26:55 mahsup 2025-04: 200 · 41897 ms
+09:27:32 mahsup 2025-05: 200 · 36607 ms
+09:28:14 mahsup 2025-06: 200 · 42118 ms
+09:28:51 mahsup 2025-07: 200 · 37218 ms
+09:29:30 mahsup 2025-08: 200 · 38696 ms
+09:30:11 mahsup 2025-09: 200 · 40677 ms
+09:30:59 mahsup 2025-10: 200 · 48355 ms
+09:31:39 mahsup 2025-11: 200 · 40200 ms
+09:32:21 mahsup 2025-12: 200 · 42157 ms
+09:33:01 mahsup 2026-01: 200 · 40090 ms
+09:33:42 mahsup 2026-02: 200 · 40926 ms
+09:34:22 mahsup 2026-03: 200 · 39710 ms
+09:35:00 mahsup 2026-04: 200 · 37652 ms
+09:35:39 mahsup 2026-05: 200 · 38763 ms
+09:36:19 mahsup 2026-06: 200 · 40938 ms
+09:36:59 mahsup 2026-07: 200 · 39299 ms
+09:37:42 mahsup 2026-08: 200 · 42732 ms
+09:38:20 mahsup 2026-09: 200 · 38709 ms
+09:39:01 mahsup 2026-10: 200 · 41066 ms
+09:39:40 mahsup 2026-11: 200 · 39133 ms
+09:40:21 mahsup 2026-12: 200 · 40875 ms
+09:40:21 ön izleme başlıyor
+09:44:01 ön izleme done · 219375 ms · durdurur []
+{"K":"2026-12-31","today":"2027-01-10","taslak":0,"taslakSilinemedi":0,"mahsupYazildi":50,"onIzleme":"done","durdurur":[],"sure":{"sunucu":188606,"taslak":0,"mahsup":2454299,"onIzleme":219375},"aylar":[["2021-01",409,19930],["2021-02",409,19856],["2021-03",409,18075],["2021-04",409,19049],["2021-05",409,19672],["2021-06",409,17332],["2021-07",409,18273],["2021-08",409,20417],["2021-09",409,18866],["2021-10",409,20524],["2021-11",409,20925],["2021-12",409,17849],["2022-01",409,19444],["2022-02",409,20383],["2022-03",409,18396],["2022-04",409,19256],["2022-05",409,19645],["2022-06",409,18230],["2022-07",409,19529],["2022-08",409,19769],["2022-09",409,18694],["2022-10",409,19499],["2022-11",200,38710],["2022-12",200,39348],["2023-01",200,37639],["2023-02",200,38326],["2023-03",200,39588],["2023-04",200,39606],["2023-05",200,40044],["2023-06",200,39819],["2023-07",200,39823],["2023-08",200,43314],["2023-09",200,38996],["2023-10",200,43358],["2023-11",200,41728],["2023-12",200,47135],["2024-01",200,43906],["2024-02",200,45400],["2024-03",200,41072],["2024-04",200,42453],["2024-05",200,39142],["2024-06",200,41682],["2024-07",200,40199],["2024-08",200,40977],["2024-09",200,38185],["2024-10",200,40639],["2024-11",200,39225],["2024-12",200,41276],["2025-01",200,37897],["2025-02",200,42982],["2025-03",200,40399],["2025-04",200,41897],["2025-05",200,36607],["2025-06",200,42118],["2025-07",200,37218],["2025-08",200,38696],["2025-09",200,40677],["2025-10",200,48355],["2025-11",200,40200],["2025-12",200,42157],["2026-01",200,40090],["2026-02",200,40926],["2026-03",200,39710],["2026-04",200,37652],["2026-05",200,38763],["2026-06",200,40938],["2026-07",200,39299],["2026-08",200,42732],["2026-09",200,38709],["2026-10",200,41066],["2026-11",200,39133],["2026-12",200,40875]]}
