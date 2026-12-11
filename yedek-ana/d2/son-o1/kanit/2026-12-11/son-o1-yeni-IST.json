@@ -1,0 +1,32 @@
+{
+  "ad": "son-o1-yeni-IST",
+  "komut": "node --test test/devir-son-o1-kdv-azalis-252.test.mjs test/kta2-kdv-mahsup-sonrasi-252.test.mjs",
+  "commit": "ab4cbd9143eb12337e083712751b978f9a4a26ab",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T04:29:42.306Z",
+  "sure_sn": 28.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 16,
+    "gecen": 16,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/son-o1/kanit/2026-12-11/son-o1-yeni-IST.log",
+  "klasor": "/root/destek-ortam/ana-yk/o1",
+  "ham_cikti_sha256": "d1e5850b5c280c0219f5297bbb0575c83377bf53fdb475d6d983b235568a0f93",
+  "ham_cikti_bayt": 9299
+}

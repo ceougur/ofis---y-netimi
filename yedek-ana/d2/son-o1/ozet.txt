@@ -1,0 +1,5 @@
+04:29:13 BAŞLADI; yük 0.00 0.17 0.62 1/151 19230; disk 46G; grup bellek 648 MB
+04:29:13 BAŞLA son-o1-yeni-UTC (TZ=UTC, ab4cbd914) yük 0.00 0.17 0.62; grup bellek 648 MB
+04:29:42 BİTTİ son-o1-yeni-UTC çıkış 0; # tests 16 # pass 16 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+04:29:42 BAŞLA son-o1-yeni-IST (TZ=Europe/Istanbul, ab4cbd914) yük 0.32 0.23 0.63; grup bellek 669 MB
+04:30:10 BİTTİ son-o1-yeni-IST çıkış 0; # tests 16 # pass 16 # fail 0 # cancelled 0 # skipped 0 # todo 0 
