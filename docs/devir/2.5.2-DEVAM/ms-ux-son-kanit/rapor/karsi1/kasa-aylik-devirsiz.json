@@ -1,0 +1,86 @@
+{
+ "ok": true,
+ "data": {
+  "id": "kasa-aylik",
+  "group": "Kasa",
+  "title": "Aylık Kasa Özeti",
+  "subtitle": "01.01.2027 – 31.01.2027",
+  "headers": [
+   "Ay",
+   "Hareket",
+   "Ay Başı Kasa",
+   "Giriş",
+   "Çıkış",
+   "Net",
+   "Ay Sonu Kasa"
+  ],
+  "types": [
+   "",
+   "number",
+   "money",
+   "money",
+   "money",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "Ocak 2027",
+    "0",
+    "12.010,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "12.010,00 TL"
+   ]
+  ],
+  "total": 1,
+  "footer": [
+   "TOPLAM",
+   "0",
+   "",
+   "0,00 TL",
+   "0,00 TL",
+   "0,00 TL",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "0",
+    "",
+    "0,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Devir",
+    "12.010,00 TL"
+   ],
+   [
+    "Toplam Giriş",
+    "0,00 TL"
+   ],
+   [
+    "Toplam Çıkış",
+    "0,00 TL"
+   ],
+   [
+    "Net",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Sonu Kasa",
+    "12.010,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31"
+  }
+ }
+}

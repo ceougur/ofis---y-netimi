@@ -1,0 +1,325 @@
+{
+ "ok": true,
+ "data": {
+  "id": "yevmiye",
+  "group": "Ana Defter",
+  "title": "Yevmiye Defteri",
+  "subtitle": "01.12.2026 – 31.12.2026",
+  "headers": [
+   "Tarih",
+   "İşlem",
+   "Açıklama",
+   "Hesap",
+   "Borç",
+   "Alacak"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "10.12.2026",
+    "Satış faturası",
+    "FIS2026000000011",
+    "120",
+    "10.000,00 TL",
+    ""
+   ],
+   [
+    "10.12.2026",
+    "Satış faturası",
+    "FIS2026000000011",
+    "600",
+    "",
+    "8.333,33 TL"
+   ],
+   [
+    "10.12.2026",
+    "Satış faturası",
+    "FIS2026000000011",
+    "391",
+    "",
+    "1.666,67 TL"
+   ],
+   [
+    "10.12.2026",
+    "Cari tahsilat",
+    "Satış Faturası FIS2026000000011 · peşin tahsilat",
+    "102.01",
+    "4.000,00 TL",
+    ""
+   ],
+   [
+    "10.12.2026",
+    "Cari tahsilat",
+    "Satış Faturası FIS2026000000011 · peşin tahsilat",
+    "120",
+    "",
+    "4.000,00 TL"
+   ],
+   [
+    "15.12.2026",
+    "Şüpheli Alacağa Al",
+    "İcra · İcra dosyası 2026/123",
+    "128",
+    "1.100,00 TL",
+    ""
+   ],
+   [
+    "15.12.2026",
+    "Şüpheli Alacağa Al",
+    "İcra · İcra dosyası 2026/123",
+    "120",
+    "",
+    "1.100,00 TL"
+   ],
+   [
+    "31.12.2026",
+    "Satış faturası",
+    "FIS2026000000012",
+    "120",
+    "2.400,00 TL",
+    ""
+   ],
+   [
+    "31.12.2026",
+    "Satış faturası",
+    "FIS2026000000012",
+    "600",
+    "",
+    "2.000,00 TL"
+   ],
+   [
+    "31.12.2026",
+    "Satış faturası",
+    "FIS2026000000012",
+    "391",
+    "",
+    "400,00 TL"
+   ],
+   [
+    "31.12.2026",
+    "Cari tahsilat",
+    "Satış Faturası FIS2026000000012 · peşin tahsilat",
+    "108.01",
+    "2.400,00 TL",
+    ""
+   ],
+   [
+    "31.12.2026",
+    "Cari tahsilat",
+    "Satış Faturası FIS2026000000012 · peşin tahsilat",
+    "120",
+    "",
+    "2.400,00 TL"
+   ],
+   [
+    "31.12.2026",
+    "POS Komisyonu",
+    "POS Komisyonu (Satış Günü) · BNK-2026-000018",
+    "653",
+    "48,00 TL",
+    ""
+   ],
+   [
+    "31.12.2026",
+    "POS Komisyonu",
+    "POS Komisyonu (Satış Günü) · BNK-2026-000018",
+    "108.01",
+    "",
+    "48,00 TL"
+   ],
+   [
+    "31.12.2026",
+    "KDV Mahsup Fişi",
+    "KDV Mahsup Fişi · 2026-12",
+    "391",
+    "2.066,67 TL",
+    ""
+   ],
+   [
+    "31.12.2026",
+    "KDV Mahsup Fişi",
+    "KDV Mahsup Fişi · 2026-12",
+    "190",
+    "623,33 TL",
+    ""
+   ],
+   [
+    "31.12.2026",
+    "KDV Mahsup Fişi",
+    "KDV Mahsup Fişi · 2026-12",
+    "190",
+    "",
+    "2.690,00 TL"
+   ],
+   [
+    "31.12.2026",
+    "Kapanış Fişi",
+    "Fiş 2026-000001 · Dönem Sonu Stok Değerlemesi",
+    "621",
+    "12.000,00 TL",
+    ""
+   ],
+   [
+    "31.12.2026",
+    "Kapanış Fişi",
+    "Fiş 2026-000001 · Dönem Sonu Stok Değerlemesi",
+    "153",
+    "",
+    "12.000,00 TL"
+   ],
+   [
+    "31.12.2026",
+    "Kapanış Fişi",
+    "Fiş 2026-000002 · 7/A Gider Hesaplarının Yansıtılması",
+    "632",
+    "21.000,00 TL",
+    ""
+   ],
+   [
+    "31.12.2026",
+    "Kapanış Fişi",
+    "Fiş 2026-000002 · 7/A Gider Hesaplarının Yansıtılması",
+    "771",
+    "",
+    "21.000,00 TL"
+   ],
+   [
+    "31.12.2026",
+    "Kapanış Fişi",
+    "Fiş 2026-000003 · Yansıtma Hesaplarının Kapanması",
+    "771",
+    "21.000,00 TL",
+    ""
+   ],
+   [
+    "31.12.2026",
+    "Kapanış Fişi",
+    "Fiş 2026-000003 · Yansıtma Hesaplarının Kapanması",
+    "770",
+    "",
+    "21.000,00 TL"
+   ],
+   [
+    "31.12.2026",
+    "Kapanış Fişi",
+    "Fiş 2026-000004 · Sonuç Hesaplarının 690 Dönem Kârı veya Zararı Hesabına Devri",
+    "600",
+    "95.333,33 TL",
+    ""
+   ],
+   [
+    "31.12.2026",
+    "Kapanış Fişi",
+    "Fiş 2026-000004 · Sonuç Hesaplarının 690 Dönem Kârı veya Zararı Hesabına Devri",
+    "610",
+    "",
+    "3.000,00 TL"
+   ],
+   [
+    "31.12.2026",
+    "Kapanış Fişi",
+    "Fiş 2026-000004 · Sonuç Hesaplarının 690 Dönem Kârı veya Zararı Hesabına Devri",
+    "621",
+    "",
+    "12.000,00 TL"
+   ],
+   [
+    "31.12.2026",
+    "Kapanış Fişi",
+    "Fiş 2026-000004 · Sonuç Hesaplarının 690 Dönem Kârı veya Zararı Hesabına Devri",
+    "632",
+    "",
+    "21.000,00 TL"
+   ],
+   [
+    "31.12.2026",
+    "Kapanış Fişi",
+    "Fiş 2026-000004 · Sonuç Hesaplarının 690 Dönem Kârı veya Zararı Hesabına Devri",
+    "653",
+    "",
+    "194,00 TL"
+   ],
+   [
+    "31.12.2026",
+    "Kapanış Fişi",
+    "Fiş 2026-000004 · Sonuç Hesaplarının 690 Dönem Kârı veya Zararı Hesabına Devri",
+    "690",
+    "",
+    "59.139,33 TL"
+   ],
+   [
+    "31.12.2026",
+    "Kapanış Fişi",
+    "Fiş 2026-000005 · 690 ve 691 Hesaplarının 692 Dönem Net Kârı veya Zararı Hesabına Devri",
+    "692",
+    "",
+    "59.139,33 TL"
+   ],
+   [
+    "31.12.2026",
+    "Kapanış Fişi",
+    "Fiş 2026-000005 · 690 ve 691 Hesaplarının 692 Dönem Net Kârı veya Zararı Hesabına Devri",
+    "690",
+    "59.139,33 TL",
+    ""
+   ],
+   [
+    "31.12.2026",
+    "Kapanış Fişi",
+    "Fiş 2026-000006 · Dönem Net Kârının 590 Hesabına Devri",
+    "692",
+    "59.139,33 TL",
+    ""
+   ],
+   [
+    "31.12.2026",
+    "Kapanış Fişi",
+    "Fiş 2026-000006 · Dönem Net Kârının 590 Hesabına Devri",
+    "590",
+    "",
+    "59.139,33 TL"
+   ]
+  ],
+  "total": 33,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "290.249,99 TL",
+   "290.249,99 TL"
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "290.249,99 TL",
+    "290.249,99 TL"
+   ]
+  ],
+  "summary": [
+   [
+    "Madde",
+    "13"
+   ],
+   [
+    "Satır",
+    "33"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-12-01",
+   "to": "2026-12-31"
+  }
+ }
+}

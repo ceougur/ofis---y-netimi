@@ -1,0 +1,79 @@
+{
+ "ok": true,
+ "data": {
+  "id": "banka-nakit-akis",
+  "group": "Banka",
+  "title": "Banka Nakit Akış Raporu",
+  "subtitle": "05.01.2027 itibarıyla · 01.01.2027 – 31.01.2027 · Başlangıç: Gerçek Banka (hesabı atanmamış eski hareketler ve bekleyen POS girmez)",
+  "headers": [
+   "Tarih",
+   "Kaynak",
+   "Açıklama",
+   "Hesap",
+   "Giriş",
+   "Çıkış",
+   "Planlanan Transfer",
+   "Beklenen Gerçek Banka"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "05.01.2027",
+    "Başlangıç",
+    "Bugünkü Gerçek Banka",
+    "",
+    "",
+    "",
+    "",
+    "32.106,00 TL"
+   ]
+  ],
+  "total": 1,
+  "footer": null,
+  "footers": [],
+  "summary": [
+   [
+    "Bugünkü Gerçek Banka",
+    "32.106,00 TL"
+   ],
+   [
+    "Başlangıç",
+    "32.106,00 TL"
+   ],
+   [
+    "Beklenen Giriş",
+    "0,00 TL"
+   ],
+   [
+    "Beklenen Çıkış",
+    "0,00 TL"
+   ],
+   [
+    "Planlanan Transferler",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Sonu Tahmini Gerçek Banka",
+    "32.106,00 TL"
+   ],
+   [
+    "En Düşük Tahmini Gerçek Banka",
+    "32.106,00 TL (05.01.2027)"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31"
+  }
+ }
+}

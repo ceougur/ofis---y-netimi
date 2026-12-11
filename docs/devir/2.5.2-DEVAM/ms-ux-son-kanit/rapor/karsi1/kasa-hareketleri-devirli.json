@@ -1,0 +1,72 @@
+{
+ "ok": true,
+ "data": {
+  "id": "kasa-hareketleri",
+  "group": "Kasa",
+  "title": "Kasa Hareketleri",
+  "subtitle": "01.01.2027 – 31.01.2027",
+  "headers": [
+   "Tarih",
+   "Kaynak",
+   "Açıklama",
+   "Giriş",
+   "Çıkış",
+   "Bakiye",
+   "Giren"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   ""
+  ],
+  "rows": [
+   [
+    "01.01.2027",
+    "Devir",
+    "Dönem başı kasa",
+    "",
+    "",
+    "12.010,00 TL",
+    ""
+   ]
+  ],
+  "total": 1,
+  "footer": null,
+  "footers": [],
+  "summary": [
+   [
+    "Devir",
+    "12.010,00 TL"
+   ],
+   [
+    "Dönem Giriş",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Çıkış",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Net",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Sonu Kasa",
+    "12.010,00 TL"
+   ],
+   [
+    "Güncel Kasa (tüm hareketler)",
+    "12.010,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31"
+  }
+ }
+}
