@@ -1,0 +1,83 @@
+{
+  "ad": "ud4586-yk-eski-4a40408b3-IST",
+  "komut": "node --test --test-concurrency=2 test/ud4586e-kilit-kaydi-252.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs",
+  "commit": "4a40408b32b343533158ec81dbefa43ab637064b",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T13:36:20.067Z",
+  "sure_sn": 7.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 23,
+    "gecen": 13,
+    "basarisiz": 10,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 10 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Birleşik tur 8 — İş 1: kart göstergelerinin yer tablosu kaynakla aynı (yeni bir gösterim yeri eklenince kırmızı) › routes/plans.mjs ve öbür yollar: kartın kendi hesabını (allocate) kuran her yer kuyruk görünümüne bağlı ya da iç çağıran olarak listede",
+      "konum": "test/tyk-birlesik8-ekranlar-250.test.mjs:250:3",
+      "hata": "server/routes/plans.mjs: allocate( çağıranları — yeni bir yer yer tablosuna (tasarım §15.1) ve bu teste eklenmeli · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 4 (S-UD4586-4 = A) — kilit kalkınca kesilen taksitler kaydedilir, kilit yeniden konunca ve iade iptalinde AYNI taksitlere geri yazılır › (E1) kilitli → kaldır → 31.12 → kaldır → 31.12: kart her yeniden konmada kilitli hâline (taksit dağılımı dahil) döner; her adımdan sonra kapat → aç aynı",
+      "konum": "test/ud4586e-kilit-kaydi-252.test.mjs:123:33",
+      "hata": "kilit 2026-12-31 {\"db\":[90000,\"2027-03-01:30000 2027-04-01:60000\"],\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-04-01:60000\",\"bagsizPay\":[0,0],\"f\":60000,\"d\":100000,\"g\":[],\"bakiye\":160000,\"gecikmis\":100000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 4 (S-UD4586-4 = A) — kilit kalkınca kesilen taksitler kaydedilir, kilit yeniden konunca ve iade iptalinde AYNI taksitlere geri yazılır › (E1k) kesim kaydı: kaldırmada yazılır (01.02 / 300), kapat → aç aynı, 31.12'de silinir, yeniden kaldırmada yeniden yazılır",
+      "konum": "test/ud4586e-kilit-kaydi-252.test.mjs:123:33",
+      "hata": "kilit kaldır: iadenin kesim kaydı · + actual - expected · + null (beklenen 2027-02-01:30000, gelen ~)"
+    },
+    {
+      "ad": "UD \\#4586 devam 4 (S-UD4586-4 = A) — kilit kalkınca kesilen taksitler kaydedilir, kilit yeniden konunca ve iade iptalinde AYNI taksitlere geri yazılır › (E1b) kilitli → kaldır → iade iptal → 31.12: iptalde kart iadesiz takvimine (01.02 / 01.03 / 01.04 × 300) döner, gecikmiş 1.600; yeniden kilitte aynı",
+      "konum": "test/ud4586e-kilit-kaydi-252.test.mjs:123:33",
+      "hata": "kaldır → iade iptal {\"db\":[90000,\"2027-03-01:30000 2027-04-01:60000\"],\"kart\":[90000,0,90000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:60000\",\"bagsizPay\":[0,0],\"f\":90000,\"d\":100000,\"g\":[],\"bakiye\":190000,\"gecikmis\":130000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 4 (S-UD4586-4 = A) — kilit kalkınca kesilen taksitler kaydedilir, kilit yeniden konunca ve iade iptalinde AYNI taksitlere geri yazılır › (E2) başka borcu olmayan caride iki taksitli fatura: kaldır → 31.12 → 30.11 → kapat → aç — F'nin taksitleri ve gecikmiş 600 kilitli hâlle / 2.5.1 hâliyle aynı",
+      "konum": "test/ud4586e-kilit-kaydi-252.test.mjs:123:33",
+      "hata": "kilit 2026-12-31 {\"db\":[90000,\"2027-03-01:30000 2027-04-01:60000\"],\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-04-01:60000\",\"bagsizPay\":[0,0],\"f\":60000,\"d\":null,\"g\":[],\"bakiye\":120000,\"gecikmis\":30000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 4 (S-UD4586-4 = A) — kilit kalkınca kesilen taksitler kaydedilir, kilit yeniden konunca ve iade iptalinde AYNI taksitlere geri yazılır › (E3) taksitleri kilitli dönemde olan kart: kaldır → 31.12 — büyüme kilitli dönemdeki AYNI taksite (01.11) döner, kilitli hâl",
+      "konum": "test/ud4586e-kilit-kaydi-252.test.mjs:123:33",
+      "hata": "kilit 2026-12-31 {\"db\":[60000,\"2026-12-01:60000\"],\"kart\":[60000,30000,30000],\"acikTaksit\":\"2026-12-01:30000\",\"bagsizPay\":[0],\"f\":30000,\"d\":null,\"g\":[],\"bakiye\":30000,\"gecikmis\":30000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 4 (BM-UD4586E-K8) — K8 ve kartın kendi hesabı kilitli hâlde 2.5.1'deki gibi (kuralına giren iadenin kartta tutulan payı) › (E4-B3) ayrıntı: sıradaki 01.03 / 300, satırların kendi kalanı 0 / 300 / 300, kendi kalan 600; sırayla 700 → 409 plan-overpay (kalan 600), 600 → kabul, 100 → 409 plan-paid",
+      "konum": "test/ud4586e-kilit-kaydi-252.test.mjs:123:33",
+      "hata": "B3 ayrıntı (kartın kendi hesabı) · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 4 (BM-UD4586E-K8) — K8 ve kartın kendi hesabı kilitli hâlde 2.5.1'deki gibi (kuralına giren iadenin kartta tutulan payı) › (E4-B3a) 'Fazlasını Avans Yaz' 700 → kabul; F 0 · D 900 · bakiye 900 · gecikmiş 900; fazla 100, kendi kalan 0",
+      "konum": "test/ud4586e-kilit-kaydi-252.test.mjs:123:33",
+      "hata": "B3 avans: fazla 100, kendi kalan 0 · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 4 (BM-UD4586E-K8) — K8 ve kartın kendi hesabı kilitli hâlde 2.5.1'deki gibi (kuralına giren iadenin kartta tutulan payı) › (E4-B2) ayrıntı: sıradaki taksit YOK, satırların kendi kalanı 0; 100 → 409 plan-paid",
+      "konum": "test/ud4586e-kilit-kaydi-252.test.mjs:123:33",
+      "hata": "B2 ayrıntı (kartın kendi hesabı) · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 4 (BM-UD4586E-K8) — K8 ve kartın kendi hesabı kilitli hâlde 2.5.1'deki gibi (kuralına giren iadenin kartta tutulan payı) › (E4-B2a) 'Fazlasını Avans Yaz' 100 → kabul; D 600 · bakiye 600 · gecikmiş 600; fazla 100",
+      "konum": "test/ud4586e-kilit-kaydi-252.test.mjs:123:33",
+      "hata": "B2 avans: fazla 100 · 0 !== 10000 (beklenen 10000, gelen 0)"
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/ud4586-yk/kanit/f7beac70c/2026-12-11/ud4586-yk-eski-4a40408b3-IST.log",
+  "klasor": "/root/destek-ortam/ana-yk/ud4586-eski-4a40408b3",
+  "ham_cikti_sha256": "f734f5df8ff7737ffe1f557f31a3d866cbefc06df9771d7ae6e23ebd99090aac",
+  "ham_cikti_bayt": 35548
+}

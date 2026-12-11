@@ -11,3 +11,14 @@
     # cancelled 0
     # skipped 0
     # todo 0
+13:36:19 BAŞLA ud4586-yk-eski-4a40408b3-IST (TZ=Europe/Istanbul) yük 1.42 0.77 0.79; grup rss 2 MB, kullanım 4721 / 13674 MB
+13:36:27 BİTTİ ud4586-yk-eski-4a40408b3-IST çıkış 1; [kanit] ud4586-yk-eski-4a40408b3-IST: BAŞARISIZ (çıkış 1; 10 başarısız, 0 iptal) · çıkış 1 · 13/23 geçti, 10 başarısız, 0 iptal, 0 atlanan · commit 4a40408 +1 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup rss 2 MB, kullanım 4723 / 13674 MB
+    not ok 2 - Birleşik tur 8 — İş 1: kart göstergelerinin yer tablosu kaynakla aynı (yeni bir gösterim yeri eklenince kırmızı)
+    not ok 4 - UD \#4586 devam 4 (S-UD4586-4 = A) — kilit kalkınca kesilen taksitler kaydedilir, kilit yeniden konunca ve iade iptalinde AYNI taksitlere geri yazılır
+    not ok 5 - UD \#4586 devam 4 (BM-UD4586E-K8) — K8 ve kartın kendi hesabı kilitli hâlde 2.5.1'deki gibi (kuralına giren iadenin kartta tutulan payı)
+    # tests 23
+    # pass 13
+    # fail 10
+    # cancelled 0
+    # skipped 0
+    # todo 0
