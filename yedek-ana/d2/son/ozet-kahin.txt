@@ -11,3 +11,5 @@
     d79 OLUMLU DENETİM Europe_Istanbul: GEÇTİ — aday SKF2 açık 0, v2.5.1 SKF2 açık 30000 (iki program ayrışıyor; düzenek v2.5.1 kodunu koşuyor)
 04:52:13 BAŞLA son-kahin-defter-UTC (TZ=UTC) yük 0.56 1.32 1.21; grup bellek 5723 / 13674 MB
 04:52:17 BİTTİ son-kahin-defter-UTC çıkış 0; [kanit] son-kahin-defter-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 5726 / 13674 MB
+04:52:19 BAŞLA son-kahin-cari-UTC (TZ=UTC) yük 0.67 1.33 1.21; grup bellek 5724 / 13674 MB
+05:03:34 BİTTİ son-kahin-cari-UTC çıkış 0; [kanit] son-kahin-cari-UTC: GEÇTİ · çıkış 0 · 30986/30986 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 5788 / 13674 MB
