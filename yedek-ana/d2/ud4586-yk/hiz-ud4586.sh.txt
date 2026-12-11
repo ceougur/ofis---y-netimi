@@ -1,0 +1,72 @@
+#!/bin/bash
+# 11.12.2026 — UD4586 DÜZELTMESİNİN HIZ KABULÜ (ana oturum; ders 15 / 47 / 52 / 53 (a); BM-UD4586-AJ-1 (5); BM-HIZ-D2 / S-KTB-1 'bu civarda' ölçütü).
+#   Kullanım: bash hiz-ud4586.sh <yeni commit (9 hane)>
+#   Değişen yol: tek borç sırası (her cari okumasında koşar) — kuralına giren (işaretli) iadenin bağı faturanın kendi kartının taksitlerine uzanır.
+#   Ölçüm betikleri birleşik ağaç ölçümünün AYNISI (yedek-ana/d2/birlesik/hiz/olc-k.mjs ve olc-birlesik-d.mjs; kod kökü bağımsız):
+#     K = kilitli / kilitsiz Mutabakat tam taraması, açılıştan sonraki ilk yazım, Cari Listesi, cari kartı, Açık Faturalar, Genel Bakış (ISARETSIZ=1: 2.5.1 verisi gibi);
+#     D = devirsiz okumalar (Açık Faturalar, Alacak Yaşlandırma, Nakit Akışı, Genel Bakış, Cari Listesi, Mutabakat), devir ön izleme, kuru koşu, Devir Raporu, takas, Devri Yenile, devirli okumalar.
+#   Ağaçlar: ONCE = son aday 1289379b6 (/root/destek-ortam/ana-yk/aday; kod = t252-ud4586-taban), YENI = <commit> (bu betiğin açtığı ayrı kopya).
+#   Sıra (ABBA): K UTC once → yeni; K İstanbul yeni → once; K ISARETSIZ UTC once → yeni; D UTC once → yeni; D İstanbul yeni → once (10 koşu).
+#   Her koşu TAZE 100 bin kopyası (kaynak /root/destek-ortam/temiz-100k salt okunur) DİSKTE, koşudan sonra TAM yolla silinir. Özel ölçüm kilidi (flock -x -w 3600);
+#   her koşudan önce yük ≤ 1,0 beklenir (en çok 10 dk); başta yük > 2 olan koşu GEÇERSİZ (ders 52); dış süreçlerin işlemci dökümü yazılır.
+#   Geçici parola her koşuda bellekte üretilir, yalnız ölçüm kopyasının admin satırına yazılır (hiçbir dosyaya yazılmaz).
+#   BEKLENEN (koşmadan önce yazıldı): yanıt özetleri — kilitsizde ve işaretsiz kipte ONCE = YENI (uzantı yalnız işaretli iadede); kilitli okumalarda özet farkı olabilir
+#   (açık kalem / kart Ödenen düzeldi — fark açıklanır); süreler: K yolları ve D yolları ONCE civarında (BM-HIZ-D2: ~%10); işaretli iadesi olan cari okumalarında küçük artış olabilir.
+#   Belirgin kötüleşme (iki sırada aynı yönde, gürültünün üstünde) → kullanıcıya sorulur.
+C=$1
+[ -n "$C" ] || { echo "kullanım: hiz-ud4586.sh <commit9>"; exit 2; }
+ANA=/home/user/ofis---y-netimi
+Y2=/root/destek-ortam/ana-yedek
+D=$Y2/yedek-ana/d2/ud4586-yk/hiz-$C
+B=/root/destek-ortam/ana-yk/hiz-ud4586
+ONCE=/root/destek-ortam/ana-yk/aday
+YENI=$B/yeni-$C
+KAYNAK=/root/destek-ortam/temiz-100k/data
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+mkdir -p "$D" "$B/tmp" || exit 1
+OUT=$D/hiz.txt
+yuk() { echo "yük $(cut -d' ' -f1-3 /proc/loadavg)"; }
+yedekle() {
+  ( cd "$Y2" && flock -w 300 /root/destek-ortam/yedek-git.lock bash -c 'git add "yedek-ana/d2/ud4586-yk/hiz-$2" && git commit -q -m "yedek-ana: UD4586 hiz $2 — $1" -m "Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og" && for i in 1 2 3 4; do git push -q origin HEAD:refs/heads/claude/ajan-252-ana && break; sleep $((2**i)); done' _ "$1" "$C" ) >> "$D/yedek.log" 2>&1
+}
+if [ ! -d "$YENI" ]; then
+  git -C "$ANA" worktree add --detach "$YENI" "$C" > "$D/worktree.log" 2>&1 || { echo "yeni kopya açılamadı ($C)" >> "$OUT"; exit 1; }
+  ln -s "$ANA/node_modules" "$YENI/node_modules" || exit 1
+fi
+for p in "$ONCE:1289379b6" "$YENI:$C"; do R=${p%%:*}; H=${p##*:}
+  [ "$(git -C "$R" rev-parse --short=9 HEAD)" = "$H" ] || { echo "ağaç $R $H değil" >> "$OUT"; exit 1; }
+  [ -z "$(git -C "$R" status --porcelain | grep -v node_modules)" ] || { echo "ağaç temiz değil: $R" >> "$OUT"; exit 1; }
+  [ -e "$R/node_modules" ] || { echo "node_modules yok: $R" >> "$OUT"; exit 1; }
+done
+cp "$Y2/yedek-ana/d2/birlesik/hiz/olc-k.mjs" "$D/olc-k.mjs" && cp "$Y2/yedek-ana/d2/birlesik/hiz/olc-birlesik-d.mjs" "$D/olc-birlesik-d.mjs" || exit 1
+echo "HIZ UD4586 $C · $(date -u +%H:%M:%S) · $(yuk) · bellek boş $(free -g | awk 'NR==2{print $7}') GB · disk boş $(df -h / | awk 'NR==2{print $4}') · betik sha $(sha256sum "$D/olc-k.mjs" "$D/olc-birlesik-d.mjs" | cut -c1-12 | tr '\n' ' ') · değişen kod: $(git -C "$ANA" diff --stat 1289379b6 "$C" -- server | tail -1)" >> "$OUT"
+exec 9>>/root/destek-ortam/olcum.lock; t0=$(date +%s)
+flock -x -w 3600 9 || { echo "ÖLÇÜLMEDİ — kilit 3600 sn içinde alınamadı" >> "$OUT"; yedekle "kilit alınamadı"; exit 3; }
+echo "özel kilit alındı $(date -u +%H:%M:%S) · bekleme $(( $(date +%s) - t0 )) sn · $(yuk)" >> "$OUT"
+kos() {  # kos <sıra no> <betik: k | d> <TZ> <ağaç adı: once | yeni> [ISARETSIZ]
+  local i=$1 b=$2 tz=$3 ad=$4 isa=${5:-0} R P SN
+  case $ad in once) R=$ONCE;; yeni) R=$YENI;; esac
+  case $b in k) P=$D/olc-k.mjs; SN=1500;; d) P=$D/olc-birlesik-d.mjs; SN=1700;; esac
+  local tze=$(echo "$tz" | tr '/' '-') V=$B/veri
+  local O=$D/hiz-$i-$b-$ad-$tze$([ "$isa" = 1 ] && echo -isaretsiz)
+  rm -rf "$V" && mkdir -p "$V/backups" && cp -a "$KAYNAK" "$V/data" && sync || exit 1
+  local n; for n in $(seq 1 40); do awk '{exit !($1 > 1.0)}' /proc/loadavg || break; sleep 15; done
+  local onc=$(cut -d' ' -f1 /proc/loadavg)
+  local gec=$(awk -v y="$onc" 'BEGIN{print (y > 2.0) ? "GEÇERSİZ (başta yük > 2)" : "GEÇERLİ (başta yük ≤ 2)"}')
+  echo "=== $i $b $ad TZ=$tz ISARETSIZ=$isa · $(date -u +%H:%M:%S) · başta yük $onc · $gec" >> "$OUT"
+  OLCUM_PAROLA=$(openssl rand -hex 16) || exit 1
+  ( cd "$R" && OLCUM_PAROLA=$OLCUM_PAROLA ISARETSIZ=$isa TZ=$tz TMPDIR=$B/tmp timeout -k 5 $SN node --disable-warning=ExperimentalWarning "$P" "$R" "$V" "$O.json" ) > "$O.log" 2>&1
+  echo "çıkış $? · sonda $(yuk)" >> "$OUT"
+  grep -v '^\s*$' "$O.log" | cut -c1-260 | sed 's/^/    /' >> "$OUT"
+  echo "  dış süreçler (işlemci > %5): $(ps -eo pcpu,args --sort=-pcpu | awk 'NR>1 && $1>5 && $0 !~ /olc-(k|birlesik-d)\.mjs/ {printf "%s %s; ", $1, substr($2,1,40)}' | head -c 300)" >> "$OUT"
+  rm -rf "$V"
+  yedekle "koşu $i $b $ad $tze"
+}
+kos 1 k UTC once; kos 2 k UTC yeni
+kos 3 k Europe/Istanbul yeni; kos 4 k Europe/Istanbul once
+kos 5 k UTC once 1; kos 6 k UTC yeni 1
+kos 7 d UTC once; kos 8 d UTC yeni
+kos 9 d Europe/Istanbul yeni; kos 10 d Europe/Istanbul once
+echo "bitti $(date -u +%H:%M:%S) · $(yuk)" >> "$OUT"
+yedekle "bitti"
