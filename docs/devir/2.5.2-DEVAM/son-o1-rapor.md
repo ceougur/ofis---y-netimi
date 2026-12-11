@@ -1,6 +1,6 @@
 # son-o1 — rapor taslağı (O-1; S-DKSON-1 = A)
 
-SÜREN KOŞU: yok (bölüm bölüm doldurulur).
+SÜREN KOŞU: İş 4 etkilenen testler (45 dosya, 3 parça × 2 TZ; /root/destek-ortam/son-o1/is4-kos.sh) — kesilirse yalnız yarım parça yeniden koşulur.
 
 ## Yapılanlar (sırayla)
 - İş 0: tasarım notu + tabanda yeniden üretim (docs/devir/2.5.2-DEVAM/son-o1-tasarim.md; docs/kanit/2026-12-11/son-o1-is0/).
