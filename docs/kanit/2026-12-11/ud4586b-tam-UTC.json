@@ -1,0 +1,32 @@
+{
+  "ad": "ud4586b-tam-UTC",
+  "komut": "node --test test/ud4586b-iade-kart-252.test.mjs",
+  "commit": "9cc643c07bd21f64d74fdeaea7700d654a0f883b",
+  "dal": "worktree-agent-af63a54ba8c43da9a",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T10:04:07.631Z",
+  "sure_sn": 19.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 29,
+    "gecen": 29,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ud4586b/kanit/2026-12-11/ud4586b-tam-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-af63a54ba8c43da9a",
+  "ham_cikti_sha256": "9bb2ea0779aab669cb451846a1d269490c2a0878c2d42079ba8761f713f3dc98",
+  "ham_cikti_bayt": 25735
+}
