@@ -1,0 +1,32 @@
+{
+  "ad": "esle-okuyan-UTC",
+  "komut": "node --test test/izt-izleyen-tur-250.test.mjs test/supheli-degersiz-s264-250.test.mjs test/supheli-degersiz-siniri-m2-251.test.mjs test/yapim-asamasi-kapisi.test.mjs test/platform-tasinabilirlik.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/kanit-araci.test.mjs test/ci-kapi-listesi.test.mjs test/yazim-duzeni.test.mjs",
+  "commit": "df1309201031e9f5b3f88d154937ea8ea662b834",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T17:39:18.707Z",
+  "sure_sn": 29.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 126,
+    "gecen": 126,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/kc40-esle/kanit/2026-12-11/esle-okuyan-UTC.log",
+  "klasor": "/root/destek-ortam/ana-yk/kc40-esle",
+  "ham_cikti_sha256": "16478ca9f4a6efbf95ed89d24e65cdbedc05c32c0446190629b9fc50c72bf7fb",
+  "ham_cikti_bayt": 45324
+}
