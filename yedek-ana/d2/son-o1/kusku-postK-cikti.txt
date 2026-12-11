@@ -1,0 +1,6 @@
+KONTROL-1 Y=1000, Ocak mahsubu yok                                 [{"ay":"2026-12","eskiI":10000,"I":9000,"azalis":true}]
+KONTROL-2 (j) Y=1000 Ocak mahsubundan ONCE, Ocak fisi I=4000 sogurdu []
+KUSKU-0 Y=1000 iki mahsuptan SONRA, X=0                            [{"ay":"2026-12","eskiI":10000,"I":9000,"azalis":true}]
+KUSKU-1 Y=1000 iki mahsuptan SONRA, X=1000 (gizlenir)              []
+KUSKU-2 Y=1000 iki mahsuptan SONRA, X=1500 (gizlenir)              []
+KUSKU-3 Y=1000 iki mahsuptan SONRA, X=400 (tutar 600, gercek 1000) [{"ay":"2026-12","eskiI":10000,"I":9400,"azalis":true}]
