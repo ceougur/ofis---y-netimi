@@ -1,6 +1,10 @@
-# UD #4586 düzeltme turu — rapor (ajan ud4586; 11.12.2026; taslak)
+# UD #4586 düzeltme turu — rapor (ajan ud4586; 11.12.2026)
 
-SÜREN KOŞU: yok (İş 6 — senaryo-d5t3-b5 düzenlemesi sırada).
+SÜREN KOŞU: yok (bütün koşular bitti).
+
+## EN BAŞTA — değişen gözlenebilir davranış
+- Birleşecek program değişikliği YOK. Program kodu (server/routes/invoices.mjs) yalnız TASLAK commit'te (313dd8902, birleştirilmez); taslağın davranışı aşağıdaki tabloda (B: Taksit Kartı Toplam 600 → 900; B2: Taksit Kartı 600/300/300 → 900/300/600, Açık Faturalar'da F 300 → 600, eski borç 400 → 100, Gecikmiş Borç 400 → 100 — KÖTÜLEŞME, bu yüzden durdum).
+- İş 6 (test düzeni): senaryo-d5t3-b5'in (A) bölümü alış / iadeden sonra Aralık 2026 mahsubunu Geri Al + yeniden mahsup ile yeniler — program değişmez; UTC 27 / 27 GEÇTİ ((A), (K1), (C) bölümlerinin hepsi; (K1) ve (C) yeni kodda ilk kez koştu, kırmızı yok).
 
 ## ANA YANIT — DURDU: BAŞ MİMAR KARARI GEREKİYOR (İş 1 kodlaması ve İş 2 testleri yazılmadı)
 
@@ -59,3 +63,49 @@ K2 bulgusu S-UD4586-1'den ayrı bir para sayısı gerilemesidir (taban = son ada
 ## Değişen dosyalar
 - server/routes/invoices.mjs — TASLAK (313dd8902; birleştirilmez): lockKept / lockKeptAmount / lockKeptExcess, ownTarget, repairOwnCards'ın hedef kararı.
 - docs/devir/2.5.2-DEVAM/ud4586-tasarim.md, ud4586-rapor.md; docs/kanit/2026-12-11/ud4586-*.
+
+## TARAMA (ders 10 — git grep; koşu yalnız taslağın bilgisi için, UTC)
+| Komut | Dosyalar | Taslakta UTC |
+|---|---|---|
+| `git grep -l -E "lockAwareReturn\|lockKept\|S-KS35-2\|S-K4B3-2" -- test ':!test/bagimsiz' ':!test/mutabakat' ':!test/guvenilirlik' ':!test/e2e'` | devir-ktaiade-b-iade, kilit-mutasyon-251 (araç), kilit4b3-iade-kart-252, kilit4b4-iade-kart-252, kta2-d81-iade-bag-252, t3hiz-esdegerlik-250 | 4 test dosyası koşuldu — yeşil (t3hiz KOŞULMADI) |
+| `git grep -l -E "ownCutItems\|coverCuts\|ownTarget" -- test ...` | b2-249/ek-hazirla, fixtures/tyk-kilit-tohum6-250.json, iade-kesinti-tarama-249, r2-249/* (araç), t3hiz-esdegerlik-250 | iade-kesinti-tarama-249 yeşil |
+| `git grep -l -E "repairOwnCards" -- test ':!test/e2e'` | acilis-onarimi-hiz-250, acilis-onarimi-savunma-250, donmus-defter-* (ölçüm), guvenilirlik/onarim-* | acilis-onarimi-hiz / -savunma yeşil |
+Toplam: 7 dosya, 59 / 59 GEÇTİ (docs/kanit/2026-12-11/ud4586-is3-taslak-utc.*). Kaynak tarayıcılar (lisans / platform / yazım / kanıt aracı) 69 / 69 (ud4586-tarayicilar.*).
+Komşular (netleştirme 3; yalnız listelendi, koşulmadı): açılış onarımı (taslakta hedef ownTarget ile aynı), iade Düzenle / İptal / Sil (retarget → ownCard; taslak yalnız hedefi değiştirir), devirli dosyada yeni yılda geçen yılın faturasına iade (S-DKD2-3 yolu — aynı ownTarget), Açık Kalemler / Cari Ekstre / Ödeme Hatırlatma / Alacak Yaşlandırma (tek borç sırası — B2 / K2 sayıları bunlarda yanlış), Mahsup Et (artan alacak).
+Mutasyon aracı: test/kilit-mutasyon-251.mjs W11 mutantının metni ("(state?.open ?? 0) + lockKeptAmount(state) - ") taslakta KORUNDU (mutant geçerli kalır).
+
+## Yeni / değişen testler
+- YENİ TEST YOK (İş 2 yazılmadı — karar bekliyor). Değişen: test/e2e/senaryo-d5t3-b5.mjs (İş 6). Eski hâlinin bu kodda kırmızısı CI #1172 ve ana oturumca görüldü ('kdv-mahsup-sonrasi-degisti'; görev metni gereği yeniden koşulmadı). Yeni hâli UTC 27 / 27 (taslak kodla; senaryonun verisinde kilit ve satıştan iade yok — taslağın değiştirdiği yol bu senaryoya girmez). İkinci TZ ana oturumda (ders 28).
+- Ders 59 tablosu: yeni kabul testi olmadığından yok; B2 / K2 / B3 kurguları ayırt edici veri olarak önerilir (B2: 'artanı hedeften düşen' yanlış yol kart 600, 'iadeyi bağsız dağıtan' yanlış yol eski borç 100 — kural 900 / 700; K2: 'iadeyi bağsız dağıtan' yol eski borç 700 — kural 1.000; B3: eski borç küçük — iki yolun ikisinde de 0, ayırt etmez).
+
+## Kabul
+- ANA YANIT: KARŞILANMADI — İş 0 (a) (b) tasarım notunda (tohum 4 / 5 / 6 / 7'nin kart Toplam'ı taslak formülde modelin sayısı); İş 2 çekirdek testleri yazılmadı (B2 beklentisi YASAK dosyasız sağlanamıyor).
+- İş 6: senaryo-d5t3-b5 UTC 27 / 27 GEÇTİ.
+- `git diff t252-ud4586-taban --stat`: invoices.mjs (taslak), senaryo-d5t3-b5.mjs, docs/devir/2.5.2-DEVAM/ud4586-*, docs/kanit/2026-12-11/ud4586-* — dosya sınırı içinde.
+
+## Mutant tablosu: YOK (İş 4 koşulmadı — test yok). ## Hız: ölçüm yok; taslak ek okuma yalnız kuralına giren iadesi olan faturada (iade başına bir account_entries sorgusu + iadenin carisinin kapaması — işlem içinde bir kez daha kurulur; açılış onarımında aday başına bir lockKeptReturns sorgusu).
+## Ekran görüntüleri: /root/destek-ortam/ud4586/is6/ekran/ (senaryo-d5t3-b5, 13 PNG; a2-devirli-acik-faturalar.png'ye bakıldı — Açık Faturalar devirli, 3 satır, toplamlar 800 / 840; program ekranı değişmedi).
+
+## KULLANICIYA SORULMALI
+- Yok (karar önce baş mimarda: BM-UD4586-AJ-1). C seçilecekse S-KS35-2 = A'dan sapma olduğundan kullanıcıya sorulur (ders 43).
+
+## SONRAKİ SÜRÜME (2.5.3)
+- tohum 4 kopyasında kilit kaldırıldıktan sonra açılış onarımının başka bir kartı (FIS2026000000052) kesmesi — kural kilitle düşer (bugünkü davranış); yalnız kayıt.
+
+## DOĞRULANMADI
+- Taslakla UD tohumlarının (4 / 5 / 6 / 7 / 8 / 10) motor koşusu (kart Toplam'ı bileşenden hesaplandı, motor koşulmadı); tohumların faturalarında müşterinin daha eski açık borcu olup olmadığı (B2 / K2 sınıfının tohumlarda görünüp görünmeyeceği).
+- Kâhin cari / mutabakat modelinin B2 / K2'de beklediği açık kalemler (model okunmadı — yasak).
+
+## DENENMEYEN
+- İş 1'in tamamı (karar bekliyor), İş 2 (a)–(k), İş 3'ün t3hiz-esdegerlik-250'si, İş 4 (mutasyon), Europe/Istanbul koşuları, İş 6'nın ikinci TZ'si (ana oturum).
+
+## CI listesine eklenecek: yok (yeni e2e dosyası yok).
+## Kılavuz metni önerisi: yok (davranış değişmedi).
+
+## Commit listesi (yedek dalı claude/ajan-252-ud4586)
+3ace73a4f İş 0 · 313dd8902 TASLAK (birleştirilmez) · ade8b65d8 kanıt · c25c4a8e9 rapor taslağı · 4a904ee5f İş 6 · f5af1a560 kanıt · fb3bb84b2 kanıt · (bu rapor commit'i).
+
+## Ana oturumun yeniden koşacağı komutlar
+- İş 6 (ders 28, iki TZ): `TZ=<tz> LANG=tr_TR.UTF-8 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 node test/e2e/senaryo-d5t3-b5.mjs` (ağaç 4a904ee5f; senaryo program kodundan bağımsız — tabana tek başına alınabilir: `git cherry-pick 4a904ee5f`).
+- Sayılar: `node docs/kanit/2026-12-11/ud4586-surum-karsilastir-ek.mjs.txt` (uzantı .mjs'e çevrilerek; argüman kod ağacı; SURUMLER=v2.5.1,guncel) — B / B2 / A / K / K2 / B3.
+- Karar A seçilirse yeni ajanın girdisi: bu rapor + tasarım notu + taslak 313dd8902 (routes kısmı hazır; tek borç sırasında sıra 4 iadesi taksitli faturanın kendi kartının taksitlerine).
