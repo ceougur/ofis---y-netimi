@@ -1,0 +1,49 @@
+{
+ "ROOT": "/dev/shm/kta2-oneri",
+ "KIP": "temiz",
+ "TZ": "UTC",
+ "kasimMahsup": 200,
+ "aralikMahsup": 200,
+ "mahsuplar": [
+  "2026-11:active:Etkin:out 20000:in 0",
+  "2026-12:active:Etkin:out 10000:in 6000"
+ ],
+ "onIzleme": {
+  "state": "done",
+  "durdurur": [],
+  "uyarir": [
+   {
+    "kod": "yeniden-baslatma",
+    "baslik": "Program Yeniden Başlatılacak",
+    "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+   },
+   {
+    "kod": "erken-devir",
+    "baslik": "Aralık Belgeleri Tamamlandı mı?",
+    "neOldu": "Son işlem tarihinin üzerinden 5 gün geçti."
+   }
+  ]
+ },
+ "devir": "done",
+ "yeniYil": {
+  "oncekiYilMahsupsuz": {
+   "var": false,
+   "aylar": []
+  },
+  "preview": {
+   "allowed": false,
+   "out": 0,
+   "in": 0,
+   "carryIn": 0,
+   "payable": 0,
+   "carryOut": 0
+  }
+ },
+ "vatOpenings": [
+  {
+   "account": "360",
+   "period": "",
+   "minor": -24000
+  }
+ ]
+}

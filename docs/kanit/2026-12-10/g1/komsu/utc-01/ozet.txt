@@ -1,0 +1,69 @@
+== defter-hiz-esdegerlik-tur1d-250 12:35:36 yük 8.48
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-arsiv-wal-250 12:35:39 yük 8.52
+   çıkış 0 # tests 7 # pass 7 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-damga-kaynak 12:35:46 yük 8.72
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-ileti 12:35:47 yük 8.72
+   çıkış 0 # tests 13 # pass 13 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-sifir-pay 12:35:51 yük 8.82
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a1-goc 12:35:53 yük 8.82
+   çıkış 0 # tests 11 # pass 11 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a11-alt-mizan 12:35:55 yük 8.76
+   çıkış 0 # tests 7 # pass 7 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a2-defter 12:36:02 yük 9.02
+   çıkış 0 # tests 11 # pass 11 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a4-is-parcacigi 12:36:11 yük 8.62
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a6-kayit-tahsilati 12:36:18 yük 8.68
+   çıkış 0 # tests 7 # pass 7 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a7-kural-farki-etkin-fis 12:36:23 yük 8.68
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a9-kg17 12:36:27 yük 8.71
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4b2-takas 12:36:32 yük 8.73
+   çıkış 0 # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4c2-geri-al-sayim 12:36:43 yük 8.46
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4c3-yaris 12:36:48 yük 8.15
+   çıkış 0 # tests 1 # pass 1 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4on-belge-temizligi-251 12:36:53 yük 7.89
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-kta-is9-mahsup 12:37:07 yük 7.22
+   çıkış 0 # tests 9 # pass 9 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-ktaiade-b-v251 12:37:11 yük 6.96
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== c7b-goc52-kilit-izi-250 12:37:14 yük 6.97
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== donmus-defter-tur3-250 12:37:16 yük 6.97
+   çıkış 0 # tests 11 # pass 11 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit2-bag-izi-251 12:38:09 yük 6.44
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit4a-s-kldk-1-252 12:38:13 yük 6.48
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== tyk-kilit-taksitli-250 12:38:17 yük 6.48
+   çıkış 0 # tests 1 # pass 1 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== c6h-degerleme-dondurma 12:38:19 yük 6.36
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== c6h-v249-sinif 12:38:35 yük 6.34
+   çıkış 0 # tests 1 # pass 1 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== t3hiz-esdegerlik-250 12:39:29 yük 5.97
+   çıkış 1 # tests 4 # pass 3 # fail 1 # cancelled 0 # skipped 0 # todo 0 
+== acilis-onarimi-savunma-250 12:39:35 yük 5.89
+   çıkış 0 # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== bkt3-cari-listesi-tahsilat-acilis-252 12:39:37 yük 5.89
+   çıkış 0 # tests 12 # pass 12 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== cari-vade-245 12:39:39 yük 6.14
+   çıkış 0 # tests 22 # pass 22 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== goc-245-cari-vade 12:39:43 yük 6.05
+   çıkış 0 # tests 1 # pass 1 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kasa-acilis-mutant-b6-250 12:39:45 yük 6.05
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== plan-case-link 12:39:48 yük 6.05
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== guvenilirlik-221-bulgular 12:39:50 yük 6.12
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== lisans-servisi-izolasyonu 12:39:53 yük 6.12
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== bitti 12:39:53

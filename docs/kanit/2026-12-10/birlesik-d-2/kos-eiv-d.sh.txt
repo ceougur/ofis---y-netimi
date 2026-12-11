@@ -1,0 +1,22 @@
+#!/bin/bash
+# Birleşik D (2) — (e)-iv matrisi: düzen (ii devirsiz kilitli eş · iv bağlı · ivB bağsız) × devir seçeneği × POS türü (banka / ödeme kuruluşu) × tutar (800 tam · 500 kısmi) × iki TZ.
+# Kullanım: kos-eiv-d.sh <ROOT> <çıktı.jsonl>
+R=$1; OUT=$2
+B=/root/destek-ortam/birlesik-d/betik
+T=/root/destek-ortam/birlesik-d/tmp
+mkdir -p "$T"
+: > "$OUT"
+for tz in UTC Europe/Istanbul; do
+  for kur in "" 1; do
+    for tutar in 800 500; do
+      for spec in ii:borc-alacak iv:borc-alacak iv:sadece-bakiye ivB:borc-alacak ivB:sadece-bakiye; do
+        d=${spec%%:*}; o=${spec#*:}; b=""
+        if [ "$d" = ivB ]; then d=iv; b=1; fi
+        KURULUS=$kur TUTAR=$tutar BAGSIZ=$b TZ=$tz TMPDIR=$T HUKUK_LICENSE_URL=http://127.0.0.1:9 ROOT=$R DUZEN=$d OPTION=$o timeout -k 5 300 bash /root/destek-ortam/yuk-kilit.sh node "$B/kc37-olc-d.mjs" 2>"$B/son-stderr-d.txt" | tail -1 > "$B/son-d.json"
+        rc=${PIPESTATUS[0]}
+        python3 -I -c "import json,sys; o=json.loads(open(sys.argv[1]).read() or '{}'); o['BAGSIZ']=bool(sys.argv[2]); o['rc']=int(sys.argv[3]); o['tz']=sys.argv[4]; o['spec']=sys.argv[5]; print(json.dumps(o,ensure_ascii=False))" "$B/son-d.json" "$b" "$rc" "$tz" "$spec" >> "$OUT"
+      done
+    done
+  done
+done
+echo bitti

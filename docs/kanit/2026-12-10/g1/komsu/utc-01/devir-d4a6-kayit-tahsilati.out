@@ -1,0 +1,61 @@
+TAP version 13
+# (node:29520) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 6 — İş 1: kayıt tahsilatı (336.90) bakiyesi yeni yıla alt defter açılışıyla taşınır (göç 60; karşı 519)
+    # Subtest: ön koşul (devirsiz): 100 = 1.700,00; 336 = 1.700,00 alacak; Mutabakat yeşil
+    ok 1 - ön koşul (devirsiz): 100 = 1.700,00; 336 = 1.700,00 alacak; Mutabakat yeşil
+      ---
+      duration_ms: 28.965338
+      type: 'test'
+      ...
+    # Subtest: kuru koşu durmaz; BÜTÜN değişmezler yeşil (tabanda 'devirli-devirsiz-bekleyen' 336.90 beklenen −170.000 bulunan −20.000 kuruş, 519 beklenen 0 bulunan −150.000)
+    ok 2 - kuru koşu durmaz; BÜTÜN değişmezler yeşil (tabanda 'devirli-devirsiz-bekleyen' 336.90 beklenen −170.000 bulunan −20.000 kuruş, 519 beklenen 0 bulunan −150.000)
+      ---
+      duration_ms: 0.250579
+      type: 'test'
+      ...
+    # Subtest: takaslı devir biter ('done'); yeni yıl dosyası açılır
+    ok 3 - takaslı devir biter ('done'); yeni yıl dosyası açılır
+      ---
+      duration_ms: 0.095762
+      type: 'test'
+      ...
+    # Subtest: yeni yıl: kayıt tahsilatı alt defterinin TEK açılışı (01.01.2027, −1.500,00, devir izli); ≤K kayıt tahsilatları budandı, Ocak tahsilatı AYNEN
+    ok 4 - yeni yıl: kayıt tahsilatı alt defterinin TEK açılışı (01.01.2027, −1.500,00, devir izli); ≤K kayıt tahsilatları budandı, Ocak tahsilatı AYNEN
+      ---
+      duration_ms: 0.37985
+      type: 'test'
+      ...
+    # Subtest: devirli = devirsiz: mizan 100 / 336 / 336.90 (519 = 0); Mutabakat YEŞİL
+    ok 5 - devirli = devirsiz: mizan 100 / 336 / 336.90 (519 = 0); Mutabakat YEŞİL
+      ---
+      duration_ms: 48.74237
+      type: 'test'
+      ...
+    # Subtest: açılış Ocak hareketi SAYILMAZ: Kayıt Tahsilatları (Ocak) 1 tahsilat / 200,00 ve Kasa Hareketleri (Ocak) özeti devirli = devirsiz
+    ok 6 - açılış Ocak hareketi SAYILMAZ: Kayıt Tahsilatları (Ocak) 1 tahsilat / 200,00 ve Kasa Hareketleri (Ocak) özeti devirli = devirsiz
+      ---
+      duration_ms: 28.899968
+      type: 'test'
+      ...
+    # Subtest: Yevmiye (Ocak): açılış maddesi 'Devir · Kayıt Tahsilatı Açılışı' (B 519 / A 336.90 1.500,00, 01.01.2027); kayıt tahsilatı maddesi olarak değil
+    ok 7 - Yevmiye (Ocak): açılış maddesi 'Devir · Kayıt Tahsilatı Açılışı' (B 519 / A 336.90 1.500,00, 01.01.2027); kayıt tahsilatı maddesi olarak değil
+      ---
+      duration_ms: 18.583876
+      type: 'test'
+      ...
+    1..7
+ok 1 - D4a TUR 6 — İş 1: kayıt tahsilatı (336.90) bakiyesi yeni yıla alt defter açılışıyla taşınır (göç 60; karşı 519)
+  ---
+  duration_ms: 3583.460817
+  type: 'suite'
+  ...
+1..1
+# tests 7
+# suites 1
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4188.129872

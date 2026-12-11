@@ -1,0 +1,32 @@
+{
+  "ad": "birlesik-k-taban-d82-utc",
+  "komut": "node test/bagimsiz/cari/kos.mjs test/bagimsiz/cari/senaryolar/d82-c5c-fazla-odeme-taksitli-fatura-iadesi.json --mutasyonsuz --cikti /root/destek-ortam/birlesik-k/d82-taban-utc",
+  "commit": "c319431b4adac9a19c5043c855c9ef322fa7a515",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T18:37:20.226Z",
+  "sure_sn": 1.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 31,
+    "gecen": 31,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../kanit/2026-12-10/birlesik-k-taban-d82-utc.log",
+  "klasor": "/root/destek-ortam/birlesik-k/eski",
+  "ham_cikti_sha256": "a9064ef991ce6711306a132e0158a558161f409181388a8e42819dfaf11366e2",
+  "ham_cikti_bayt": 2495
+}

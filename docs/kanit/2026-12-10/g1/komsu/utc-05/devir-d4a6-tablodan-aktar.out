@@ -1,0 +1,31 @@
+TAP version 13
+# (node:12890) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 6 — İş 5: Tablodan Aktar, Kayıt Tarihi ≤K satırı atlar
+    # Subtest: ön koşul: devir tabanı 31.12.2026; tabloda iki kişi; kart yok
+    ok 1 - ön koşul: devir tabanı 31.12.2026; tabloda iki kişi; kart yok
+      ---
+      duration_ms: 0.735087
+      type: 'test'
+      ...
+    # Subtest: aktarım: ≤K satır nedeniyle atlanır (rapor), K+1 satır kart açar; veri tabanında yalnız bir kart ve onun borcu
+    ok 2 - aktarım: ≤K satır nedeniyle atlanır (rapor), K+1 satır kart açar; veri tabanında yalnız bir kart ve onun borcu
+      ---
+      duration_ms: 75.409495
+      type: 'test'
+      ...
+    1..2
+ok 1 - D4a TUR 6 — İş 5: Tablodan Aktar, Kayıt Tarihi ≤K satırı atlar
+  ---
+  duration_ms: 694.627664
+  type: 'suite'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1230.561208

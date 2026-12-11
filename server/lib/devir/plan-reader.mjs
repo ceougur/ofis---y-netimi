@@ -20,7 +20,7 @@ import { voucherNoText } from "../ledger-vouchers.mjs";
 import { correctedThrough, createLockGuide } from "../lock-guide.mjs";
 import { dayAfter } from "./plan.mjs";
 import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
-import { tersKayitKSonrasiOlgusu } from "./preflight.mjs";
+import { kdvMahsupSonrasiAylar, tersKayitKSonrasiOlgusu } from "./preflight.mjs";
 
 /**
  * Şemadaki HER tablonun devirdeki sınıfı (tasarım §2; BAŞ MİMAR KARARI 27.11 (4): adı planda geçmeyen beş defter tablosu dahil). D dokunulmaz · O ortak katman · B ≤K budanır,
@@ -72,6 +72,77 @@ export const DEVIR_TABLE_CLASSES = Object.freeze({
 
 const has = (store, table) => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", table));
 const columns = (store, table) => new Set(store.all(`PRAGMA table_info(${table})`).map(row => row.name));
+
+// 2.5.2 KTA-X (S-D4A11-2 = A — kullanıcı 04.12.2026 17:14 UTC; BM-D4A13-1 (1)): K'de bankaya geçmemiş POS kaydı devri DURDURMAZ. Kaydın ≤K modül satırı (cari tahsilatı / fatura peşini —
+// account_entries; taksit kartı tahsilatı — plan_entries) ve işlem başlığı yeni yılda İZ olarak kalır (devir_run; cari satırında devir_role = 'pos'): POS kaydı, Asıl POS İşlemi ve yeni yıldaki
+// banka aktarımı ona bağlı. Defterde iz satırı K+1'de B 108.POS brüt / A 519 açılışıdır; ≤K'de yazılmış satış günü komisyonu K+1'de ters satırla (B 519 / A 108.POS; ödeme kuruluşunda 0) —
+// routes/ledger.mjs rows(). Cari okuyucuları izi 0 sayar (bakiye carinin devir açılışında).
+// Desteklenmeyen alt durumlar (yeni yılda bu sürümde doğru açılamaz — ön izleme ve takas DURDURUR, ileti 'pos-bekleyen-kismi'): Onarım Bekliyor kaydı, Banka Fişi'nden POS satırı,
+// asıl işlemi bulunamayan kayıt, iadesi olan kısmi kayıt.
+// KTA-POS2 (S-KTAPOS-2 = A; göç 67): kayıt (dosya) tahsilatı (payments) ve stok satışı (stock_moves) artık DURDURMAZ — iz devir_run + devir_role 'pos' (apply.mjs keepPosTrace);
+// stok ve kayıt okuyucuları izi süzer, para okuyucuları POS kaydının karşılığı olarak okur (okuyucu tablosu: docs/devir/2.5.2-DEVAM/ktapos2-tasarim.md).
+// KTA-POS (S-KTAX-1 = A): fatura peşini (iz yeni yıl kopyasında cari tahsilatı izine çevrilir — apply.mjs keepPosTrace) ve kısmi aktarım (yalnız bekleyen taksitler taşınır —
+// apply.mjs carryPartialPos) artık DURDURMAZ.
+// Kâhin / tasarım: docs/devir/2.5.2-DEVAM/kta-x-istem.txt. Bekleyen kümesi apply.mjs pruneNewYear'ın 'done' tanımının tümleyeni (AYNI koşul).
+const POS_CARRY_SIGMA = "(CASE WHEN i.role = 'refund' THEN -1 ELSE 1 END) * (i.commission_minor + CASE WHEN s.tax_mode = 'excluded' THEN i.tax_minor ELSE 0 END + i.fee_minor)";
+// lib/bank/pos-commission.mjs SCOPE ile AYNI (satış günü komisyonu yazılan kalemler; ödeme kuruluşu — tax_kind 'vat' — dışarıda).
+const POS_CARRY_SCOPE = "s.status NOT IN ('void', 'repair') AND s.tax_kind <> 'vat' AND i.status IN ('pending', 'settled') AND i.role IN ('sale', 'refund')";
+// KTA-POS: kaydın yeni yıla taşınan taksiti — K ve öncesinde bankaya geçmemiş (bekleyen ya da K'den sonra geçmiş). ?2 = K.
+export const POS_CARRY_PART = "NOT (i.status = 'settled' AND i.settled_on <> '' AND i.settled_on <= ?2)";
+export const POS_CARRY_SALES_SQL = "SELECT s.id, s.event_id AS eventId, s.pos_id AS posId, s.kind, s.src, s.status, s.date, s.gross_minor AS gross FROM pos_sales s WHERE s.date <= ?1 AND EXISTS (SELECT 1 FROM pos_items i WHERE i.sale_id = s.id AND (i.status = 'pending' OR i.settled_on > ?1))";
+/**
+ * K'de bankaya geçmemiş POS kayıtlarının yeni yıla taşınması (KTA-X). store: canlı (budamadan önce) ya da yeni yıl kopyası (budamadan sonra — aynı küme kalır). Dönüş:
+ * { satislar: [{ id, eventId, posId, kind, date, grossMinor, sigmaMinor, satirlar: [{ tablo, id }] }], posBazinda: { posId: { brutMinor, komisyonMinor, netMinor, adet } },
+ *   desteklenmeyen: [{ posId, satis, tarih, tutarMinor, neden }] } — neden: 'onarim' | 'banka-fisi' | 'kaynaksiz' (KTA-POS2: 'kayit-tahsilati' / 'stok-satisi' / 'kismi-iade' artık üretilmez).
+ * Kısmi kayıtta (taksitlerinden biri K ve öncesinde bankaya geçmiş) grossMinor / signedMinor / sigmaMinor yalnız taşınan taksitlerden; kismi: true, kayitBrutMinor kaydın bütünü.
+ */
+export function posCarryOf(store, K) {
+  const out = { satislar: [], posBazinda: {}, desteklenmeyen: [] };
+  if (!K || !has(store, "pos_sales") || !has(store, "pos_items")) return out;
+  const sales = store.all(POS_CARRY_SALES_SQL, K);
+  if (!sales.length) return out;
+  const tables = ["account_entries", "plan_entries", "payments", "stock_moves"].filter(table => has(store, table) && columns(store, table).has("event_id"));
+  const bankLines = has(store, "bank_lines");
+  for (const sale of sales) {
+    const why = [];
+    const rows = [];
+    let signed = 0;
+    for (const table of tables) {
+      const source = table === "account_entries" ? "source" : "''";
+      for (const row of store.all(`SELECT id, ${table === "stock_moves" ? "CASE kind WHEN 'in' THEN 'out' ELSE 'in' END" : table === "payments" ? "'in'" : "kind"} AS kind, amount, ${source} AS source FROM ${table} WHERE event_id = ? AND event_id <> ''`, sale.eventId)) {
+        // KTA-POS2 (S-KTAPOS-2 = A): kayıt (dosya) tahsilatı (payments) ve stok satışı (stock_moves) da taşınır — iz göç 67'nin rolüyle (devir_role 'pos'; apply.mjs keepPosTrace),
+        // stok / kayıt okuyucuları izi süzer. 'kayit-tahsilati' / 'stok-satisi' nedenleri kalktı (iletiler sözlükte durur — eski önizleme sonucu okunur cümle verir).
+        rows.push({ tablo: table, id: row.id });
+        signed += (row.kind === "out" ? -1 : 1) * Math.round(Math.abs(Number(row.amount) || 0) * 100);
+      }
+    }
+    if (bankLines && Number(store.get("SELECT COUNT(*) AS n FROM bank_lines WHERE event_id = ?", sale.eventId).n)) why.push("banka-fisi");
+    if (sale.status === "repair") why.push("onarim");
+    // KTA-POS (S-KTAX-1 = A) — kısmi aktarım: K ve öncesinde bankaya geçmiş taksitler eski yılda kalır; yeni yıla yalnız bekleyen taksitler (brüt, komisyon, valör AYNEN) taşınır
+    // (apply.mjs carryPartialPos). Kaydın tutarı ve ≤K komisyonu yalnız bu taksitlerden (POS_CARRY_PART). (KTA-POS2: iadesi olan kısmi kayıt da — aşağıda.)
+    const settledK = Number(store.get(`SELECT COUNT(*) AS n FROM pos_items i WHERE i.sale_id = ? AND NOT ${POS_CARRY_PART}`, sale.id, K).n) || 0;
+    // KTA-POS2 ((2b) — S-KTAPOS-1 = B ile aynı turda): iadesi olan kısmi kayıt ve kısmi iade kaydı da taşınır (apply.mjs carryPartialPos — kalemler yeniden dağıtılmaz; asıl satışın
+    // bütünü ve eski yılda kalan iade parçaları devir_base'e). 'kismi-iade' nedeni artık üretilmez (iletiler sözlükte durur).
+    if (sale.status === "active" && sale.src !== "cancel" && !rows.length) why.push("kaynaksiz");
+    const sigma = Number(store.get(`SELECT COALESCE(SUM(${POS_CARRY_SIGMA}), 0) AS n FROM pos_items i JOIN pos_sales s ON s.id = i.sale_id WHERE s.id = ? AND ${POS_CARRY_SCOPE} AND ${POS_CARRY_PART}`, sale.id, K).n) || 0;
+    const gross = settledK ? Number(store.get(`SELECT COALESCE(SUM(i.gross_minor), 0) AS n FROM pos_items i WHERE i.sale_id = ? AND i.status <> 'void' AND ${POS_CARRY_PART}`, sale.id, K).n) || 0 : Number(sale.gross) || 0;
+    if (settledK) signed = (signed < 0 ? -1 : 1) * gross;
+    // KTA-POS (5, 6): kaydın taşınan taksitlerinin ilk / son valörü — Devir Raporu'nun bekleyen POS bölümü ve dürüst ileti (aşağıda) aynı sorgudan.
+    const valors = store.get(`SELECT MIN(i.value_date) AS ilk, MAX(i.value_date) AS son FROM pos_items i WHERE i.sale_id = ? AND i.status <> 'void' AND ${POS_CARRY_PART}`, sale.id, K) || {};
+    const item = { id: sale.id, eventId: sale.eventId, posId: sale.posId, kind: sale.kind, date: sale.date, grossMinor: gross, sigmaMinor: sigma, signedMinor: signed, valorIlk: String(valors.ilk || ""), valorSon: String(valors.son || ""), satirlar: rows, ...(settledK ? { kismi: true, kayitBrutMinor: Number(sale.gross) || 0 } : {}) };
+    out.satislar.push(item);
+    const pos = (out.posBazinda[sale.posId] ||= { brutMinor: 0, komisyonMinor: 0, netMinor: 0, adet: 0 });
+    pos.brutMinor += signed;
+    pos.komisyonMinor += sigma;
+    pos.netMinor += signed - sigma;
+    pos.adet += 1;
+    // KTA-POS (5): dürüst ileti — kaydın taşınan taksitlerinin en geç valörü. Valörü K ve öncesindeyse bankaya geçişi işlenince geçiş günü valör olur (lib/bank/pos.mjs settleDateOf;
+    // dönem kilidi yoksa) ve kayıt bekleyen kümeden çıkar; valörü K'den sonraysa beklemek kümeyi DEĞİŞTİRMEZ (küme K gününün durumuna göre).
+    const valor = item.valorSon;
+    for (const neden of new Set(why)) out.desteklenmeyen.push({ posId: sale.posId, satis: sale.id, tarih: sale.date, tutarMinor: Number(sale.gross) || 0, neden, valor });
+  }
+  return out;
+}
 
 /**
  * 2.5.2 D4a TUR 6 (S-D4B1-1 = A — faturasız girişli ürünün K değeri K'deki kart fiyatıyla; devir K gününün değerini dondurur): değerleme girdisindeki ürün kartlarının birim fiyatı
@@ -230,7 +301,9 @@ function chequesAt(store, K) {
  */
 function stockQtyAt(store, K) {
   if (!has(store, "stock_moves")) return new Map();
-  return new Map(store.all("SELECT item_id AS id, SUM(CASE WHEN kind = 'out' THEN -qty ELSE qty END) AS q FROM stock_moves WHERE date <= ? GROUP BY item_id", K).map(row => [row.id, Math.round((Number(row.q) || 0) * 1000)]));
+  // KTA-POS2 (göç 67): önceki devrin bekleyen POS izi (stok satışı, devir_role 'pos') miktar değil — K miktarı açılışta zaten var.
+  const trace = columns(store, "stock_moves").has("devir_role") ? " AND devir_role = ''" : "";
+  return new Map(store.all(`SELECT item_id AS id, SUM(CASE WHEN kind = 'out' THEN -qty ELSE qty END) AS q FROM stock_moves WHERE date <= ?${trace} GROUP BY item_id`, K).map(row => [row.id, Math.round((Number(row.q) || 0) * 1000)]));
 }
 
 /**
@@ -549,7 +622,10 @@ function preflightFacts({ store, ledger, live, K, today, accountList, names = ne
   facts.tersKayitKSonrasi = tersKayitKSonrasiOlgusu(store, K);
   facts.aralikMahsubu = { ay: month, yapildi: has(store, "vat_offsets") ? Boolean(store.get("SELECT 1 AS found FROM vat_offsets WHERE month = ? AND status = 'active'", month)) : false };
   // 2.5.2 D4a TUR 8 (İş 2 — S-D4A2-1 = A, kullanıcı 03.12.2026 06:35 UTC): K ve öncesinde dönemi kapanmış, KDV mahsubu yapılmamış aylar (ön denetim DURDURUR — preflight.mjs).
-  facts.kdvMahsupsuz = kdvMahsupsuzAylar({ store, live, K });
+  const kdvTablo = {};
+  facts.kdvMahsupsuz = kdvMahsupsuzAylar({ store, live, K, tablo: kdvTablo });
+  // 2.5.2 KTA-2 (b) — S-DKD2-2 = A: mahsuptan sonra değişmiş aylar (preflight.mjs kdvMahsupSonrasiAylar; aynı ay tablosu).
+  facts.kdvMahsupSonrasi = kdvMahsupSonrasiAylar({ months: kdvTablo.months, active: kdvTablo.active, K, lock: kdvTablo.lock });
   // ≤K içe aktarmalar (Geri Al'ı kapanacak) ve aktif tekrarlayan faturanın ≤K şablonu (G4 UYARIR).
   facts.iceAktarma = has(store, "plan_imports") ? { adet: Number(store.get(`SELECT COUNT(*) AS n FROM plan_imports WHERE ${PLAN_IMPORT_DAY} <= ? AND COALESCE(undone_at, '') = ''`, K).n) || 0 } : { adet: 0 };
   facts.gelenKutusu = has(store, "einvoice_inbox") && columns(store, "einvoice_inbox").has("state") ? { adet: Number(store.get("SELECT COUNT(*) AS n FROM einvoice_inbox WHERE state = 'new' AND issue_date <> '' AND issue_date <= ?", K).n) || 0 } : { adet: 0 };
@@ -582,7 +658,7 @@ function preflightFacts({ store, ledger, live, K, today, accountList, names = ne
  * belge (Aralık tarihli Ocak dönemli alış) durdurma nedeni DEĞİL — o ayın mahsubu yeni yılda yapılır. Dönüş: [{ ay, hesaplananMinor, indirilecekMinor, kilitli, sonrakiMahsuplar }] (ay sırası).
  * kilitli: ayın sonu Dönem Kilidi'nin içinde (mahsup fişi yazılamaz); sonrakiMahsuplar: bu aydan SONRAKİ etkin mahsupların ayları (sonraki ay mahsup edilmişken önceki ay mahsup edilemez).
  */
-export function kdvMahsupsuzAylar({ store, live, K }) {
+export function kdvMahsupsuzAylar({ store, live, K, tablo = null }) {
   if (!K || !Array.isArray(live)) return [];
   const base = devirYearsOfSetting(store.get("SELECT value FROM settings WHERE key = ?", DEVIR_YEARS_KEY)?.value || "").reduce((max, row) => (/^\d{4}-\d{2}-\d{2}$/.test(row.cutoff) && row.cutoff > max ? row.cutoff : max), "");
   const periods = has(store, "invoices") && columns(store, "invoices").has("vat_period")
@@ -607,6 +683,7 @@ export function kdvMahsupsuzAylar({ store, live, K }) {
   const active = has(store, "vat_offsets") ? store.all("SELECT month, in_minor AS inMinor FROM vat_offsets WHERE status = 'active' ORDER BY month") : [];
   const offsetMonths = new Set(active.map(row => row.month));
   const lock = store.get("SELECT value FROM settings WHERE key = 'ledger.lockedUntil'")?.value || "";
+  if (tablo) Object.assign(tablo, { months, lock, active: has(store, "vat_offsets") ? store.all("SELECT month, out_minor AS outMinor, in_minor AS inMinor FROM vat_offsets WHERE status = 'active' ORDER BY month") : [] });
   const out = [];
   for (const [ay, own] of [...months].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     if (!/^\d{4}-\d{2}$/.test(ay)) continue;
@@ -717,6 +794,8 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
     cheques,
     bankAccounts,
     posTerminals,
+    // KTA-X: K'de bankaya geçmemiş POS kayıtları — yeni yıla iz olarak taşınanlar ve desteklenmeyen alt durumlar (plan.mjs newYear.pos → preflight 'pos-bekleyen-kismi', apply.mjs).
+    posDevir: posCarryOf(store, K),
     doubtful: doubtful.list,
     vatPeriods,
     vatOffsetMonths,

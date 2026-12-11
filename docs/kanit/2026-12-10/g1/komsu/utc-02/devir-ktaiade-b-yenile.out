@@ -1,0 +1,40 @@
+TAP version 13
+# (node:32719) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-IADE (b) — geçen yılın faturasına iade × Devri Yenile (korunur) × Devri Geri Al (gider)
+    # Subtest: devirden sonra iade: X 1 Adet (600 — inv1'in devir kalemine), Z 1 Adet (480 — kapanmış; '' + arşiv başvurusu)
+    ok 1 - devirden sonra iade: X 1 Adet (600 — inv1'in devir kalemine), Z 1 Adet (480 — kapanmış; '' + arşiv başvurusu)
+      ---
+      duration_ms: 155.378868
+      type: 'test'
+      ...
+# KTAIADE-YENILE {"tz":"UTC","once":{"bakiye":[700,-480],"acik":[["FIS2026000000001","100,00 TL"],["FIS2026000000003","600,00 TL"],["IAD2027000000002","480,00 TL"]],"mutabakat":true,"kirmizi":[],"bag":["devir-2026-kalem-inv:invoice-45e4324c-f479-41ab-b16f-217d7b8df9f5",""],"ref":[{"year":"2026","no":"FIS2026000000003","a":"invoice-45e4324c-f479-41ab-b16f-217d7b8df9f5"},{"year":"2026","no":"FIS2026000000002","a":"invoice-880eea0f-db9b-4e87-a877-0d7e0f0153a2"}],"kart":[["FIS2026000000003","2026"],["FIS2026000000002","2026"]]},"sonra":{"bakiye":[700,-480],"acik":[["FIS2026000000001","100,00 TL"],["FIS2026000000003","600,00 TL"],["IAD2027000000002","480,00 TL"]],"mutabakat":true,"kirmizi":[],"bag":["devir-2026-kalem-inv:invoice-45e4324c-f479-41ab-b16f-217d7b8df9f5",""],"ref":[{"year":"2026","no":"FIS2026000000003","a":"invoice-45e4324c-f479-41ab-b16f-217d7b8df9f5"},{"year":"2026","no":"FIS2026000000002","a":"invoice-880eea0f-db9b-4e87-a877-0d7e0f0153a2"}],"kart":[["FIS2026000000003","2026"],["FIS2026000000002","2026"]]},"runOnce":"devir-2026-8b337e62","runSonra":"devir-2026-55a1d683"}
+    # Subtest: Devri Yenile: iade KORUNUR — bağ, arşiv başvurusu, iade kartı, bakiye, Açık Faturalar ve Mutabakat Yenile öncesiyle aynı
+    ok 2 - Devri Yenile: iade KORUNUR — bağ, arşiv başvurusu, iade kartı, bakiye, Açık Faturalar ve Mutabakat Yenile öncesiyle aynı
+      ---
+      duration_ms: 1111.683872
+      type: 'test'
+      ...
+# (node:32719) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Devri Geri Al: devirden sonraki iade GİDER; asıl fatura yeniden canlı, iade edilebilir 2 (arşivdeki Aralık iadesinden sonraki hâl), X bakiyesi 1.300
+    ok 3 - Devri Geri Al: devirden sonraki iade GİDER; asıl fatura yeniden canlı, iade edilebilir 2 (arşivdeki Aralık iadesinden sonraki hâl), X bakiyesi 1.300
+      ---
+      duration_ms: 1040.164883
+      type: 'test'
+      ...
+    1..3
+ok 1 - KTA-IADE (b) — geçen yılın faturasına iade × Devri Yenile (korunur) × Devri Geri Al (gider)
+  ---
+  duration_ms: 4335.822604
+  type: 'suite'
+  ...
+1..1
+# tests 3
+# suites 1
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4960.153417

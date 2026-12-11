@@ -1,0 +1,111 @@
+TAP version 13
+# (node:27334) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-POS2 — göç 67 (yeni dosya)
+    # Subtest: son göç 67; adı; sütunlar NOT NULL DEFAULT '' ve dizinler kısmi
+    not ok 1 - son göç 67; adı; sütunlar NOT NULL DEFAULT '' ve dizinler kısmi
+      ---
+      duration_ms: 0.910054
+      type: 'test'
+      location: '/root/destek-ortam/ktapos2/eski/test/devir-ktapos2-goc.test.mjs:42:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        63 !== 67
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 67
+      actual: 63
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ktapos2/eski/test/devir-ktapos2-goc.test.mjs:43:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 1 - KTA-POS2 — göç 67 (yeni dosya)
+  ---
+  duration_ms: 543.921066
+  type: 'suite'
+  location: '/root/destek-ortam/ktapos2/eski/test/devir-ktapos2-goc.test.mjs:34:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: KTA-POS2 — göç 67: v2.4.4 → v2.5.1'in GERÇEK kodundan dosya zincirleme göçle açılır; satırlar, Mutabakat, POS ve stok okumaları değişmez
+    # Subtest: göç zinciri v2.5.1'in sürümünden (54) 67'ye; şema yeni dosyayla aynı
+    not ok 1 - göç zinciri v2.5.1'in sürümünden (54) 67'ye; şema yeni dosyayla aynı
+      ---
+      duration_ms: 1.180822
+      type: 'test'
+      location: '/root/destek-ortam/ktapos2/eski/test/devir-ktapos2-goc.test.mjs:68:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        63 !== 67
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 67
+      actual: 63
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ktapos2/eski/test/devir-ktapos2-goc.test.mjs:71:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: eski satırlar: sayılar aynı, yeni sütunlar '' (iz değil, taban yok); bekleyen POS kayıtları aynı
+    not ok 2 - eski satırlar: sayılar aynı, yeni sütunlar '' (iz değil, taban yok); bekleyen POS kayıtları aynı
+      ---
+      duration_ms: 0.304581
+      type: 'test'
+      location: '/root/destek-ortam/ktapos2/eski/test/devir-ktapos2-goc.test.mjs:75:3'
+      failureType: 'testCodeFailure'
+      error: 'no such column: devir_run'
+      code: 'ERR_SQLITE_ERROR'
+      stack: |-
+        prepare (file:///root/destek-ortam/ktapos2/eski/server/lib/db.mjs:79:22)
+        query (file:///root/destek-ortam/ktapos2/eski/server/lib/db.mjs:378:14)
+        Object.get (file:///root/destek-ortam/ktapos2/eski/server/lib/db.mjs:395:28)
+        TestContext.<anonymous> (file:///root/destek-ortam/ktapos2/eski/test/devir-ktapos2-goc.test.mjs:77:29)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Mutabakat yeşil (v2.5.1'de de yeşildi); Stok Listesi ve kayıt tahsilatları göçten etkilenmez (süzgeç '' satırları dışlamaz)
+    ok 3 - Mutabakat yeşil (v2.5.1'de de yeşildi); Stok Listesi ve kayıt tahsilatları göçten etkilenmez (süzgeç '' satırları dışlamaz)
+      ---
+      duration_ms: 66.009429
+      type: 'test'
+      ...
+    1..3
+not ok 2 - KTA-POS2 — göç 67: v2.4.4 → v2.5.1'in GERÇEK kodundan dosya zincirleme göçle açılır; satırlar, Mutabakat, POS ve stok okumaları değişmez
+  ---
+  duration_ms: 351.824589
+  type: 'suite'
+  location: '/root/destek-ortam/ktapos2/eski/test/devir-ktapos2-goc.test.mjs:51:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 4
+# suites 2
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1280.998622

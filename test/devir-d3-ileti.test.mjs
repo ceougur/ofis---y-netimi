@@ -288,7 +288,7 @@ describe("D3 tur 3 — (d) kaynak tarayan denetim: durdurma / uyarı / ret yolu 
     // 2.5.2 D4a TUR 7: ön izlemede devri başlatan uçla AYNI cümle — devirTakasIletisi (iletiler.mjs) ve tersKayitKSonrasiIletisi (preflight.mjs); ikisi de dört alanı devirIletisi'nden alır (aşağıda denetlenir).
     // 2.5.2 D4a TUR 8: kdvMahsupsuzIletisi (preflight.mjs; KDV mahsubu yapılmamış aylar) — o da devirIletisi'nden geçer (aşağıda denetlenir).
     // 2.5.2 D4a TUR 10 (İş 4 — S-D4A8-2 = B): oncekiYilKdvIletisi (preflight.mjs; önceki yılların mahsupsuz ayları — uyarı) — o da devirIletisi'nden geçer (aşağıda denetlenir).
-    for (const [no, line] of pushes) assert.match(line, /(devirIletisi|problemIletisi|devirTakasIletisi|tersKayitKSonrasiIletisi|kdvMahsupsuzIletisi|oncekiYilKdvIletisi)\(/, `preflight.mjs:${no} yardımcıyı atlıyor: ${line.trim()}`);
+    for (const [no, line] of pushes) assert.match(line, /(devirIletisi|problemIletisi|devirTakasIletisi|tersKayitKSonrasiIletisi|kdvMahsupsuzIletisi|oncekiYilKdvIletisi|kdvMahsupSonrasiIletisi)\(/, `preflight.mjs:${no} yardımcıyı atlıyor: ${line.trim()}`);
     const bodyOf = (fileLines, name) => {
       const from = fileLines.findIndex(line => line.startsWith(`export function ${name}(`));
       assert.ok(from >= 0, `${name} bulunamadı`);
@@ -298,6 +298,8 @@ describe("D3 tur 3 — (d) kaynak tarayan denetim: durdurma / uyarı / ret yolu 
     assert.match(bodyOf(read("server/lib/devir/iletiler.mjs"), "devirTakasIletisi"), /return devirIletisi\(/, "devirTakasIletisi devirIletisi'nden geçmiyor");
     assert.match(bodyOf(lines, "tersKayitKSonrasiIletisi"), /return devirIletisi\(/, "tersKayitKSonrasiIletisi devirIletisi'nden geçmiyor");
     assert.match(bodyOf(lines, "kdvMahsupsuzIletisi"), /return devirIletisi\(/, "kdvMahsupsuzIletisi devirIletisi'nden geçmiyor");
+    // 2.5.2 KTA-2 (b) — S-DKD2-2 = A: kdvMahsupSonrasiIletisi (preflight.mjs; mahsuptan sonra değişmiş ay) — o da devirIletisi'nden geçer.
+    if (lines.some(line => line.startsWith("export function kdvMahsupSonrasiIletisi("))) assert.match(bodyOf(lines, "kdvMahsupSonrasiIletisi"), /return devirIletisi\(/, "kdvMahsupSonrasiIletisi devirIletisi'nden geçmiyor");
     if (lines.some(line => line.startsWith("export function oncekiYilKdvIletisi("))) assert.match(bodyOf(lines, "oncekiYilKdvIletisi"), /return devirIletisi\(/, "oncekiYilKdvIletisi devirIletisi'nden geçmiyor");
     for (const [no, line] of lines.map((line, index) => [index + 1, line.replace(/\/\/.*$/, "")])) assert.doesNotMatch(line, /\bmetin\s*:/, `preflight.mjs:${no} ham metin alanı: ${line.trim()}`);
   });

@@ -1,0 +1,9 @@
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971 · TZ UTC · yük 1.59 4.36 6.22
+taslak silme: 954 taslak, 0 başarısız (hazırlık)
+devirsiz-cariListesi: 200 · ms 8710 / 522 / 602 / 496 / 474 / 497 / 534 / 480 / 554 (medyan 522) · döngü en çok 8707 · özet 426c16298831b6e8 · satır null
+devirsiz-acikFaturalar: 200 · ms 567 / 514 / 443 / 842 / 587 / 686 / 509 / 592 / 551 (medyan 567) · döngü en çok 566 · özet 5674d7eaa0681054 · satır 200
+devirsiz-alacakYaslandirma: 200 · ms 1514 / 1407 / 1923 / 1366 / 1565 / 1588 / 1276 / 1451 / 1394 (medyan 1451) · döngü en çok 1514 · özet 224930ff15e334b7 · satır 200
+devirsiz-genelBakis: 200 · ms 1931 / 158 / 152 / 145 / 128 / 131 / 130 / 131 / 130 (medyan 131) · döngü en çok 0 · özet 5160af773a183888 · satır null
+devirsiz-iadeArama: 200 · ms 6 / 4 / 4 / 3 / 9 / 3 / 4 / 3 / 4 (medyan 4) · döngü en çok 0 · özet 897d15509a031717 · satır null
+devirsiz-iadeAramaTum: 200 · ms 108 / 102 / 108 / 129 / 131 / 111 / 141 / 149 / 141 (medyan 129) · döngü en çok 101 · özet 159d076764b1d5e6 · satır null
+yük (sonda) 1.32 3.61 5.81

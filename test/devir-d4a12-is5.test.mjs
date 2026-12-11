@@ -122,8 +122,12 @@ describe("D4a TUR 12 İş 5 — sıfırlama, devir cümleleri, devir satırı ve
 
   it("(5a) Tüm Hareketleri Sil: KDV açılışı ve arşiv başvurusu silinir, kilit devir tabanında (kilit K'den ilerideyken de), devir yılı kaydı aynen; geri yükleme devirli hâli getirir", async () => {
     const store = devirli.store;
-    // archive_refs: devrin bu veride yazmadığı başvuru tablosu elle bir satırla doldurulur (silinmesinin denetimi — DERS 59).
+    // archive_refs: başvuru tablosuna elle bir satır daha eklenir (silinmesinin denetimi — DERS 59). 2.5.2 KTA-HAZIR (KS36-2 = A): devir bu veride ≤K hareketli, K bakiyesi 0 carilere
+    // tür işareti (src_table 'accounts', field 'type') de yazar — sayım onlarla birlikte tutulur (önce: yalnız elle eklenen 1 satır).
     store.run("INSERT INTO archive_refs (id, devir_run, src_table, src_id, field, year, created_at) VALUES ('ar-deneme', ?, 'account_entries', 'yok', 'source_id', '2026', '2027-01-05T07:00:00.000Z')", devirli.run || "devir");
+    const typeMarks = store.get("SELECT COUNT(*) AS n FROM archive_refs WHERE src_table = 'accounts' AND field = 'type'").n;
+    const refsBefore = store.get("SELECT COUNT(*) AS n FROM archive_refs").n;
+    assert.equal(refsBefore, typeMarks + 1, "başvuru tablosu: tür işaretleri + elle eklenen satır");
     const yearsBefore = store.setting("devir.years", "");
     const vatBefore = store.get("SELECT COUNT(*) AS n FROM vat_openings").n;
     assert.ok(vatBefore > 0, "devirli dosyada KDV açılışı var");
@@ -146,7 +150,7 @@ describe("D4a TUR 12 İş 5 — sıfırlama, devir cümleleri, devir satırı ve
     devirli.store = devirli.server.app.store;
     assert.equal(devirli.server.app.stagedRestore?.ok, true, JSON.stringify(devirli.server.app.stagedRestore));
     assert.equal(devirli.store.get("SELECT COUNT(*) AS n FROM vat_openings").n, vatBefore, "KDV açılışı geri geldi");
-    assert.equal(devirli.store.get("SELECT COUNT(*) AS n FROM archive_refs").n, 1, "arşiv başvurusu geri geldi");
+    assert.equal(devirli.store.get("SELECT COUNT(*) AS n FROM archive_refs").n, refsBefore, "arşiv başvurusu geri geldi");
     assert.equal(devirli.store.setting("ledger.lockedUntil", ""), "2027-01-03", "kilit yedekteki yerinde");
     // Yeniden sıfırlama — iki kez sıfırlamanın ikincisi, bu kez kilit TAM devir tabanındayken (devirden hemen sonraki hâl) 'Tüm Hareketleri Sil': kilit işlem boyunca K'de kalsaydı
     // mutabakat kapısı kapanmış dönemin (≤ K) satırlarının silinmesini 409 period-lock ile geri alıyordu (100 bin devirli veride görüldü). DERS 59: 'Tümünü Sıfırla' bunu AYIRT

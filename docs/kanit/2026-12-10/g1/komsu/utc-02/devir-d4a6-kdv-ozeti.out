@@ -1,0 +1,69 @@
+TAP version 13
+# (node:32290) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:32290) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 6 — İş 3 / KDV Özeti detayı: K'den önce tarihli, KDV dönemi K'den sonraki alış faturası devirli dosyada devirsizle AYNI satırda
+    # Subtest: ön koşul (devirsiz, girdilerden elle): Ocak alış %20 1 belge 300 / 60; Şubat alış %10 100 / 10 ve %20 200 / 40
+    ok 1 - ön koşul (devirsiz, girdilerden elle): Ocak alış %20 1 belge 300 / 60; Şubat alış %10 100 / 10 ve %20 200 / 40
+      ---
+      duration_ms: 41.229964
+      type: 'test'
+      ...
+    # Subtest: kuru koşu ve takaslı devir biter ('done'; ölçüm şartı atlanmadan)
+    ok 2 - kuru koşu ve takaslı devir biter ('done'; ölçüm şartı atlanmadan)
+      ---
+      duration_ms: 0.236252
+      type: 'test'
+      ...
+    # Subtest: yeni yıl dosyası: iki alış faturasının KDV satırları devir izli (A-12 bir oran, A-13 iki oran); devirsiz dosyada tablo boş
+    ok 3 - yeni yıl dosyası: iki alış faturasının KDV satırları devir izli (A-12 bir oran, A-13 iki oran); devirsiz dosyada tablo boş
+      ---
+      duration_ms: 0.297553
+      type: 'test'
+      ...
+    # Subtest: KDV Özeti (Ocak): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+    ok 4 - KDV Özeti (Ocak): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+      ---
+      duration_ms: 73.394839
+      type: 'test'
+      ...
+    # Subtest: KDV Özeti (Şubat): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+    ok 5 - KDV Özeti (Şubat): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+      ---
+      duration_ms: 47.161147
+      type: 'test'
+      ...
+    # Subtest: KDV Özeti (Yıl): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+    ok 6 - KDV Özeti (Yıl): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+      ---
+      duration_ms: 38.831583
+      type: 'test'
+      ...
+    # Subtest: KDV Özeti (ay ortası): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+    ok 7 - KDV Özeti (ay ortası): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+      ---
+      duration_ms: 41.501667
+      type: 'test'
+      ...
+    # Subtest: yeni yıl Mutabakat Testi yeşil
+    ok 8 - yeni yıl Mutabakat Testi yeşil
+      ---
+      duration_ms: 15.535692
+      type: 'test'
+      ...
+    1..8
+ok 1 - D4a TUR 6 — İş 3 / KDV Özeti detayı: K'den önce tarihli, KDV dönemi K'den sonraki alış faturası devirli dosyada devirsizle AYNI satırda
+  ---
+  duration_ms: 3793.446781
+  type: 'suite'
+  ...
+1..1
+# tests 8
+# suites 1
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4169.000988

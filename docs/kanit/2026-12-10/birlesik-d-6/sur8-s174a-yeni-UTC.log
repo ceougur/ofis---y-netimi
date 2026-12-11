@@ -1,0 +1,34 @@
+s174a-b17-kilitsiz-iade-devirli [TZ=UTC]: 16 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 35 ms
+    s174a-b17-kilitsiz-iade-devirli [UTC] öz denetim TAMAM · AYNI 58 · U 0 · P 16 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+
+AYNI 58 · U 0 · P 16 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara adım 0) · red farkı 0 · uygulanamayan olay 0 · sınıfsız adım farkı 0 · değişmez 0 · öz denetim bozuk 0 · koşu hatası 0
+Ölçüm (olay döngüsü en çok, ms): s174a-b17-kilitsiz-iade-devirli [UTC] 35 (koşu 2 sn; GET ledger ort 5 / en çok 9 ms)
+DEVİR: karşılaştırılan devir satırı 68 · BEKLEYEN OLAY (devirden sonra, program devri uygulamıyor — U) 4
+BEKLEYEN KURAL FARKLARI (kimlik: senaryo / denetim [UTC]): D4-YENI-YIL-RAPOR (yeni yıl dosyası) 1/4
+U etiketleri: 
+
+FARKLAR (16; ilk 200):
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir acik_kalem:C1 program 2026-12-01>2027-04-01:30000,2026-12-20>2027-01-05:20000 · kâhin 2026-12-20>2027-01-05:20000 · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir acik_kalem_turu:C1 program [object Object] · kâhin [object Object] · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir cari_net:C1 program 30000 · kâhin 60000 · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir ekstre_toplam:C1 program [object Object] · kâhin [object Object] · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir ekstre_acik_kalem_sayisi:C1 program 2 · kâhin 1 · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir ekstre_satirlar:C1 program 2027-01-01,60000,0,,60000,2027-01-01,0,30000,,30000,2027-01-01,20000,0,2027-01-05,50000,2027-01-01,30000,0,2027-04-01,80000 · kâhin 2027-01-01,90000,0,,90000,2027-01-01,0,30000,,60000,2027-01-01,20000,0,2027-01-05,80000 · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir ekstre_aciklama:C1 program Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: F2 (2026-12-20),Devir: F1 (2026-12-01) · kâhin Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: F2 (2026-12-20) · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir kart_acik_taksitler:KF program 2027-04-01,30000 · kâhin 2027-03-01,30000,2027-04-01,30000 · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir@sadece_bakiye acik_kalem:C1 program 2026-12-01>2027-04-01:30000,2026-12-20>2027-01-05:20000 · kâhin 2026-12-20>2027-01-05:20000 · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir@sadece_bakiye acik_kalem_turu:C1 program [object Object] · kâhin [object Object] · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir@sadece_bakiye cari_net:C1 program 30000 · kâhin 60000 · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir@sadece_bakiye ekstre_toplam:C1 program [object Object] · kâhin [object Object] · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir@sadece_bakiye ekstre_acik_kalem_sayisi:C1 program 2 · kâhin 1 · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir@sadece_bakiye ekstre_satirlar:C1 program 2027-01-01,30000,0,,30000,2027-01-01,20000,0,2027-01-05,50000,2027-01-01,30000,0,2027-04-01,80000 · kâhin 2027-01-01,60000,0,,60000,2027-01-01,20000,0,2027-01-05,80000 · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir@sadece_bakiye ekstre_aciklama:C1 program Devir Bakiyesi,Devir: F2 (2026-12-20),Devir: F1 (2026-12-01) · kâhin Devir Bakiyesi,Devir: F2 (2026-12-20) · bugün — → P
+  s174a-b17-kilitsiz-iade-devirli [UTC] devir@sadece_bakiye kart_acik_taksitler:KF program 2027-04-01,30000 · kâhin 2027-03-01,30000,2027-04-01,30000 · bugün — → P
+
+# tests 74
+# pass 58
+# fail 16
+# cancelled 0
+# skipped 0
+# todo 0
+Çıktı: /root/destek-ortam/birlesik-d/sur8-yeni-s174a/UTC

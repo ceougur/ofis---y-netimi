@@ -1,0 +1,20 @@
+== v249-g1-251.sqlite
+(node:16118) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16118) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"ROOT":"/dev/shm/kta2-g1oneri","FILE":"v249-g1-251.sqlite","TZ":"UTC","2026-06-30":{"cari":["2.400,00 TL","0,00 TL","2.400,00 TL"],"hesap120":["2.400,00 TL","0,00 TL","2.400,00 TL"]},"2026-11-30":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["2.400,00 TL","600,00 TL","1.800,00 TL"]},"2026-12-31":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["2.400,00 TL","600,00 TL","1.800,00 TL"]},"ekstreAcilis":[["20.11.2026","Açılış (devir) · 1. taksit","600,00 TL"]],"acilisGunu":["2026-11-20"],"bakiye":1800,"mutabakat":[["ledger:rule-diff",2400]]}
+== v249-251.sqlite
+(node:16128) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16128) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"ROOT":"/dev/shm/kta2-g1oneri","FILE":"v249-251.sqlite","TZ":"UTC","2026-06-30":{"cari":["2.400,00 TL","0,00 TL","2.400,00 TL"],"hesap120":["2.400,00 TL","0,00 TL","2.400,00 TL"]},"2026-11-30":{"cari":["2.400,00 TL","0,00 TL","2.400,00 TL"],"hesap120":["2.400,00 TL","0,00 TL","2.400,00 TL"]},"2026-12-31":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["2.400,00 TL","600,00 TL","1.800,00 TL"]},"ekstreAcilis":[],"acilisGunu":["2026-12-03"],"bakiye":1800,"mutabakat":[["ledger:rule-diff",2400]]}
+== v251.sqlite
+(node:16137) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"ROOT":"/dev/shm/kta2-g1oneri","FILE":"v251.sqlite","TZ":"UTC","2026-06-30":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["1.800,00 TL","0,00 TL","1.800,00 TL"]},"2026-11-30":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["1.800,00 TL","0,00 TL","1.800,00 TL"]},"2026-12-31":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["1.800,00 TL","0,00 TL","1.800,00 TL"]},"ekstreAcilis":[["15.06.2026","Açılış (devir) · 1. taksit","600,00 TL"]],"acilisGunu":["2026-06-15"],"bakiye":1800,"mutabakat":[]}
+== v249-kilitsiz-251.sqlite
+(node:16145) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"ROOT":"/dev/shm/kta2-g1oneri","FILE":"v249-kilitsiz-251.sqlite","TZ":"UTC","2026-06-30":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["1.800,00 TL","0,00 TL","1.800,00 TL"]},"2026-11-30":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["1.800,00 TL","0,00 TL","1.800,00 TL"]},"2026-12-31":{"cari":["2.400,00 TL","600,00 TL","1.800,00 TL"],"hesap120":["1.800,00 TL","0,00 TL","1.800,00 TL"]},"ekstreAcilis":[["15.06.2026","Açılış (devir) · 1. taksit","600,00 TL"]],"acilisGunu":["2026-06-15"],"bakiye":1800,"mutabakat":[]}

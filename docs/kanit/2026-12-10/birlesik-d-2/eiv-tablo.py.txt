@@ -1,0 +1,37 @@
+import json, sys
+rows = [json.loads(l) for l in open(sys.argv[1], encoding="utf-8")]
+def key(o):
+    return (o.get("tz"), "kuruluş" if o.get("KURULUS") else "banka", o.get("TUTAR"))
+def summ(o):
+    if o.get("hata"):
+        return "HATA/DURDU: " + o["hata"][:160].replace("\n", " ")
+    s20 = o.get("sira-2027-01-20") or {}
+    s08 = o.get("sira-2027-01-08") or {}
+    kal = ";".join(f"{k[0]}@{k[1]}={k[2]}" for k in s20.get("kalemler", []))
+    return f"devir={o.get('devir','-')} acik={[(a[0][-3:], a[1]) for a in (o.get('acikFaturalar') or [])]} kalem20={kal} gec08/20={s08.get('gecikmis')}/{s20.get('gecikmis')} bakiye={o.get('bakiye')} gecKart={o.get('gecikmisKart')} f1={o.get('f1')} mut={o.get('mutabakat-canli')}|{o.get('mutabakat-kilitli', o.get('mutabakat-yeniyil'))}|{o.get('mutabakat-son')}"
+print("| TZ | POS | tutar | düzen | sonuç |")
+print("|---|---|---|---|---|")
+for o in rows:
+    tz, pos, tutar = key(o)
+    print(f"| {tz} | {pos} | {tutar} | {o.get('spec')} | {summ(o)} |")
+# devirli = devirsiz (yeni yıl sayıları; F1 bilgisi hariç: devirsizde F1 kartı açılabilir, devirlide arşivde)
+def cmp(o):
+    s20 = o.get("sira-2027-01-20") or {}
+    s08 = o.get("sira-2027-01-08") or {}
+    return (json.dumps(o.get("acikFaturalar")), json.dumps([["belge" if k[0] in ("entry", "F0", "F1") else k[0], k[1], k[2]] for k in s20.get("kalemler", [])]), s08.get("gecikmis"), s20.get("gecikmis"), o.get("bakiye"), o.get("gecikmisKart"))
+groups = {}
+for o in rows:
+    groups.setdefault(key(o), {})[o.get("spec")] = o
+bad = 0
+for k, g in groups.items():
+    ref = g.get("ii:borc-alacak")
+    for spec, o in g.items():
+        if spec == "ii:borc-alacak" or o.get("hata"):
+            if o.get("hata"):
+                bad += 1
+                print("DURDU / HATA", k, spec)
+            continue
+        if ref and cmp(o) != cmp(ref):
+            bad += 1
+            print("FARK", k, spec, cmp(o), "≠ devirsiz", cmp(ref))
+print("FARK / HATA:", bad)

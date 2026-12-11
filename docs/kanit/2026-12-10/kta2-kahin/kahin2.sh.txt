@@ -1,0 +1,14 @@
+#!/bin/bash
+# KTA-2 kâhin karşılaştırması, ikinci düzen: süre sınırı YALNIZ komutu sayar (kibar kilit beklemesi sayılmaz — ilk düzende 900 sn sınırına bekleme de girdi, iki koşu BELİRSİZ);
+# kodlar ETİKETLİ git ağaçlarında (sürücünün eski sürüm senaryoları etiket ister — arşiv kopyasında 97 senaryo 'etiket yok' KOŞU HATASI verdi).
+# Kullanım: kahin2.sh <eski|ben> <UTC|Europe/Istanbul> <cari|defter|surucu>
+k=$1; Z=$2; ne=$3
+O=/root/destek-ortam/kta2/kahin2; mkdir -p $O /root/destek-ortam/kta2-tmpk
+export HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/root/destek-ortam/kta2-tmpk
+case $k in eski) D=/root/destek-ortam/kta2-eski-wt;; ben) D=/home/user/ofis---y-netimi/.claude/worktrees/agent-a4c1cd449130e90aa;; *) exit 2;; esac
+case $ne in cari) c="test/bagimsiz/cari/kos.mjs";; defter) c="test/bagimsiz/defter/kos.mjs";; surucu) c="test/bagimsiz/muhasebe-surucu/kos.mjs --tz $Z";; *) exit 2;; esac
+z=$(echo $Z | tr / -)
+s=$(date -u +%s)
+(cd $D && TZ=$Z bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 2400 node --disable-warning=ExperimentalWarning $c > $O/$ne-$k-$z.out 2>&1); rc=$?
+echo "== $ne $k $z çıkış $rc süre $(( $(date -u +%s) - s )) sn yük $(cut -d' ' -f1 /proc/loadavg) kod $(git -C $D rev-parse --short HEAD)" >> $O/ozet.txt
+tail -4 $O/$ne-$k-$z.out | sed 's/^/   /' >> $O/ozet.txt

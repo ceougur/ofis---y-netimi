@@ -29,7 +29,7 @@ import { invoicePdf } from "../lib/invoice-pdf.mjs";
 import { jpegInfo } from "../lib/pdf-write.mjs";
 import { CURRENCIES, EXEMPTIONS, EXPENSES, INVOICE_KINDS, InvoiceInputError, SCENARIOS, STOPPAGE_DEFAULT, VAT_RATES, WITHHOLDING, amountInWords, cents, computeInvoice, exclusiveParts, lineAccount, priceForNetFee, toTry, typeCode } from "../lib/invoice-math.mjs";
 import { PAY_STATES, settleInvoices } from "../lib/invoice-settle.mjs";
-import { CLOSER_MODES, bondLockOf, buildObligations } from "../lib/obligation-queue.mjs";
+import { CLOSER_MODES, bondLockOf, buildObligations, devirSideOf } from "../lib/obligation-queue.mjs";
 import { planInLabel, planItemNumbers } from "../lib/plan-item-no.mjs";
 import { createObligationInput, lockPrintOf } from "../lib/obligation-input.mjs";
 import { editCutsOf } from "../lib/cover-scope.mjs";
@@ -51,6 +51,8 @@ import { createZip } from "../lib/zip.mjs";
 import { keptOf, mergeFloor } from "../lib/number-floor.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { RESTORE_NOTICE_KEY } from "../lib/company-backups.mjs";
+import { attachDevirSide } from "../lib/devir/open-items.mjs";
+import { archiveInvoiceToken, archiveReturnCandidates, archiveYearsOf, parseArchiveInvoiceId, parseKalemInvoiceId, readArchiveInvoice, writeReturnArchiveRef } from "../lib/devir/archive-invoices.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -193,7 +195,7 @@ function vatPeriodOf(kind, date, raw) {
   return value === first ? "" : value;
 }
 
-export function registerInvoiceRoutes(router, { store, bank, auth, audit, events, config = {}, period = null, cash = null, trash = null, accounts = () => null, stock = () => null, plans = () => null, cheques = () => null, bankModule = () => null, edocUsage = null, now: clock = systemClock }) {
+export function registerInvoiceRoutes(router, { store, bank, auth, audit, events, config = {}, period = null, cash = null, trash = null, accounts = () => null, stock = () => null, plans = () => null, cheques = () => null, bankModule = () => null, edocUsage = null, now: clock = systemClock, companies = null, companyId = "" }) {
   // e-Belge bağlantısı kapalıyken (varsayılan; program sahibi açana kadar) her belge kâğıt/bilgi fişidir: e-Fatura,
   // e-Arşiv, XML ve entegratör uçları çalışmaz, ekranda görünmez.
   const edocEnabled = config.edocEnabled === true;
@@ -646,6 +648,100 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     return out;
   };
 
+  // ---------- 2.5.2 KTA-IADE (b) — DEVİRDEN SONRA GEÇEN YILIN FATURASINA İADE ----------
+  // S-DKD2-3 = A (KULLANICI 10.12.2026 03:46 UTC, AYNEN: "soruların için önerilerini uygula"; DEVIR-PLANI G13 (1) / G14 'G13 yanıtları (1)' AYNEN: "arşivdeki faturaya salt okunur başvuru
+  // (yıl, belge no, tarih, kalemler); iade yeni yılda 610 / 191 ↔ cari; açık kalem varsa önce onu kapatır; KDV iade ayında; stok yeni yıla girer; e-Belge'de asıl belgeye başvuru").
+  // Devirden sonra ≤K fatura yalnız arşiv dosyasındadır; iade belgesi onu ZORUNLU istediği için 'Fatura bulunamadı.' ile reddediliyordu (DALGA 2 dar kontrolü B3). Şimdi:
+  //   - asıl fatura, kalemleri ve arşivde kesilmiş iadeleri arşivden SALT OKUNUR okunur (lib/devir/archive-invoices.mjs); istemciye kimliği `arsiv:<yıl>:<fatura>`;
+  //   - iade edilebilir miktar = arşivdeki miktar − arşivdeki iadeler − yeni yıldaki iadeler (aynı 'en çok … iade edilebilir' reddi);
+  //   - belge yeni yıla devrin KENDİ bağ biçimiyle yazılır (lib/devir/apply.mjs 9 / 9b — devirden ÖNCE yazılmış iade gibi): asıl fatura K'de açık kaldıysa `original_id` = devir kalemi
+  //     (`devir-<yıl>-kalem-inv:<fatura>` — tek borç sırası bağı kaleme kurar: "açık kalem varsa önce onu kapatır"), kapanmışsa '' ; her ikisinde arşiv başvurusu (archive_refs — yıl, belge
+  //     no, tarih, eski hedef; devrin çalışma kimliğiyle: Devri Yenile / Geri Al aynı satırı tanır);
+  //   - defter, KDV (iade ayı) ve stok (yeni yıl) normal fatura kuralıyla — DEĞİŞMEZ; asıl faturanın kartı / kapsayan kartları devirli dosyada K'de donmuştur (retarget çalışmaz — devirsiz
+  //     K kilitli eşinde de S-KS35-2 = A / S-KLDK-2 = A kartı küçültmez).
+  const archiveEntries = () => archiveYearsOf(companies, companyId);
+  const archiveRefsReady = () => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'archive_refs'"));
+  const ARCHIVE_RETURN_HELP = "İade, asıl faturası seçilmeden kaydedilmez. Ne yapmalı: Fatura → Satıştan İade (ya da Alıştan İade) penceresinde üstteki arama kutusundan faturayı yeniden seçin; geçen yılın faturaları listede ayrı grupta ('<yıl> (Devredilmiş Yıl)') durur.";
+  const returnOriginalMissing = (id, year = "") =>
+    new HttpError(404, `İade edilecek fatura bulunamadı${year ? ` (${year} arşivinde de yok)` : " (bu yılda da, devredilmiş yılların arşivinde de yok)"}: kimlik ${String(id).slice(0, 80)}. Silinmiş ya da başka şirketin faturası olabilir. ${ARCHIVE_RETURN_HELP}`, { code: "return-original-missing", field: "originalId" });
+  const archiveUnreadable = year =>
+    new HttpError(503, `${year} arşivi açılamadı (dosya bulunamadı ya da bozuk); asıl fatura okunamadığı için iade kaydedilmedi, hiçbir kayıt değişmedi. Ne yapmalı: yönetici Yönetim → Yedekler → Devir Yedekleri'nden ${year} arşivini geri yükleyip iadeyi yeniden kaydetsin.`, { code: "return-archive-unreadable", field: "originalId" });
+  // Arşivdeki faturanın `original` nesnesi (canlı faturanın okuma biçimi + archived). Bulunamazsa null (arşiv açılamazsa 503).
+  function archivedOriginal(year, id) {
+    const entry = archiveEntries().find(item => item.year === String(year));
+    if (!entry) return null;
+    const found = readArchiveInvoice(entry, id, { invoiceSql: INVOICE_SQL, lineSql: LINE_SQL });
+    if (found === null) throw archiveUnreadable(entry.year);
+    if (!found) return null;
+    return { ...found.row, archived: { year: entry.year, cutoff: entry.cutoff, runId: entry.runId, lines: found.lines, returned: found.returned, token: archiveInvoiceToken(entry.year, found.row.id) } };
+  }
+  // Ham kimlikle (eski istemci / bayat form): canlı dosyada yoksa arşivlerde (yeniden eskiye).
+  function archivedByRawId(id) {
+    for (const entry of archiveEntries()) {
+      const found = archivedOriginal(entry.year, id);
+      if (found) return found;
+    }
+    return null;
+  }
+  // Kayıtlı iadenin arşivdeki asıl faturasına başvurusu: { year, no, date, id } ya da null. Kaynak: arşiv başvurusu (archive_refs) ya da devir kalemi (kimlik + açıklama "Devir: <no> (<gün>)").
+  const KALEM_NOTE = /^Devir: (.+) \((\d{2})\.(\d{2})\.(\d{4})\)$/;
+  function archiveRefOfReturn(returnId, originalIdValue) {
+    if (archiveRefsReady()) {
+      const ref = store.get("SELECT year, doc_no AS no, doc_date AS date, archive_id AS id FROM archive_refs WHERE src_table = 'invoices' AND src_id = ? AND field = 'original_id' ORDER BY created_at DESC, rowid DESC LIMIT 1", returnId);
+      if (ref?.id) return ref;
+    }
+    const kalem = parseKalemInvoiceId(originalIdValue);
+    if (!kalem) return null;
+    const note = KALEM_NOTE.exec(String(store.get("SELECT note FROM account_entries WHERE id = ?", originalIdValue)?.note || ""));
+    return { year: kalem.year, no: note ? note[1] : "", date: note ? `${note[4]}-${note[3]}-${note[2]}` : "", id: kalem.id };
+  }
+  /**
+   * İadenin asıl faturası: `arsiv:<yıl>:<fatura>` → arşivden; canlı fatura → invoiceRow; kayıtlı iadenin (existing) devir biçimindeki bağı (kalem / '' + başvuru) → arşivden;
+   * canlı dosyada olmayan ham kimlik → arşivlerde. Hiçbirinde yoksa dört alanlı ileti (404 return-original-missing).
+   */
+  function returnOriginalOf(originalId, existing = null) {
+    const token = parseArchiveInvoiceId(originalId);
+    if (token) {
+      const found = archivedOriginal(token.year, token.id);
+      if (!found) throw returnOriginalMissing(token.id, token.year);
+      return found;
+    }
+    if (originalId && store.get("SELECT 1 AS found FROM invoices WHERE id = ?", originalId)) return invoiceRow(originalId);
+    const ref = existing?.id ? archiveRefOfReturn(existing.id, existing.originalId) : null;
+    if (ref && (!originalId || originalId === existing.originalId || parseKalemInvoiceId(originalId)?.id === ref.id)) {
+      const found = archivedOriginal(ref.year, ref.id);
+      if (!found) throw returnOriginalMissing(ref.id, ref.year);
+      return found;
+    }
+    const kalem = parseKalemInvoiceId(originalId);
+    const found = kalem ? archivedOriginal(kalem.year, kalem.id) : originalId ? archivedByRawId(originalId) : null;
+    if (!found) throw returnOriginalMissing(originalId || "—");
+    return found;
+  }
+  // Asıl faturanın kimliği iadeyle aynı mı (Düzenle'de "asıl fatura değişmez"): biçim farkı (`arsiv:` / devir kalemi / '' + başvuru) aynı faturayı gösterir.
+  function sameReturnOriginal(given, existing) {
+    if (!given || given === existing.originalId) return true;
+    const ref = archiveRefOfReturn(existing.id, existing.originalId);
+    if (!ref) return false;
+    const token = parseArchiveInvoiceId(given);
+    return (token ? token.id : parseKalemInvoiceId(given)?.id || given) === ref.id;
+  }
+  // Yeni yıldaki belgenin `original_id` kolonu (devrin bağ biçimi): canlı faturada kimliği; arşivdekinde açık devir kalemi varsa kalem, yoksa ''.
+  function originalColumnOf(original) {
+    if (!original) return "";
+    if (!original.archived) return original.id;
+    const kalem = `devir-${original.archived.year}-kalem-inv:${original.id}`;
+    return store.get("SELECT 1 AS found FROM account_entries WHERE id = ?", kalem) ? kalem : "";
+  }
+  // Arşiv başvurusu (archive_refs; apply.mjs 9b ile aynı sütunlar). Aynı işlemin içinde, belge yazıldıktan sonra. Satır KULLANICININ iadesine aittir, devrin değil: devir_run = ''
+  // (kimlik `kullanici:invoices:<iade>:original_id`). Devri Yenile önceki devrin satırlarını (devir_run = önceki çalışma) siler ve yeni planı yalnız ≤K veriden kurar; devrin biçimiyle
+  // yazılsaydı Yenile'den sonra iadenin asıl fatura künyesi (kart, e-Belge BillingReference) kaybolurdu. Devri Geri Al dosyayı devir öncesine döndürür (iade de gider).
+  // Yazım lib/devir/archive-invoices.mjs writeReturnArchiveRef'te (devir sütunlarını yalnız lib/devir/ ve göç yazar — test/devir-d4a4-kilit-istisna).
+  function writeArchiveRef(returnId, original, stamp) {
+    if (!original?.archived || !archiveRefsReady()) return;
+    writeReturnArchiveRef(store, returnId, original, stamp);
+  }
+
   // Ödeme durumu (kapama): carinin defteri + faturaya bağlı ödemeler (lib/invoice-settle.mjs).
   // 2.5.0 Ç5-A tur 3a: kuyruğun / kapamanın girdi kurucusu lib/obligation-input.mjs'te (yalnız store ile kurulur; tasarım §18.9). Servis BİR örnek kurar; aşağıdaki adlar oradan.
   const { offsetLabel, settleTables, batchSettleInput, settleKey, obligationExtras, withExtras, accountSettleInput, lockResolver } = createObligationInput({ store });
@@ -663,6 +759,22 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // yol: test/kapama-tek-gecis-245.test.mjs). config.legacyClosing (yalnız testler) fatura durumlarını kendi kuralıyla ayrıca hesaplar.
   // ---------- 2.5.0 Ç5-B: Tek Yükümlülük Kuyruğu (lib/obligation-queue.mjs; docs/erp/C5B-TYK-TASARIM.md) ----------
   let settledCache = { key: "", pay: null, entries: null, tyk: null };
+  // 2.5.2 KTA-IADE (a) — S-KTAH-1 = A: devir kalemlerinin FATURA DURUMU geçişindeki Kalan'ı (lib/obligation-queue.mjs devirSideOf) bütün carilerin haritasına, haritanın DIŞINDA
+  // (lib/devir/open-items.mjs attachDevirSide) yalnız okunduğunda kurulan işlev olarak bağlanır. `entries`'in kendisi (NET geçiş) ve öbür okuyucuları (`get` / yineleme) DEĞİŞMEZ —
+  // haritaya alan da eklenmez (gizli sınıf; hız ölçümü). only: tam yolda allEntryStates'in kendi süzgeci (defteri olan cariler).
+  const withDevirSide = (entries, tyk, only = null) => {
+    let map = null;
+    return attachDevirSide(entries, () => {
+      if (map) return map;
+      map = new Map();
+      for (const [accountId, result] of tyk) {
+        if (only && !only.has(accountId)) continue;
+        const part = devirSideOf(result);
+        if (part) for (const [id, state] of part) map.set(id, state);
+      }
+      return map;
+    });
+  };
   // Tek carinin bu veri durumunda (aynı anahtar) kurulmuş kuyruğu — obligationsOf (aşağıda); allSettled'in artımlı yolu da okur.
   let oneCache = { key: "", map: new Map() };
   const ONE_MAX = 16;
@@ -718,7 +830,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
           }
           for (const [invoiceId, state] of result.invoices) pay.set(invoiceId, state);
         }
-        const out = { key, pay, entries, tyk, prints, day };
+        const out = { key, pay, entries: withDevirSide(entries, tyk), tyk, prints, day };
         settledCache = out;
         return out;
       }
@@ -738,7 +850,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     for (const accountId of tables.invoicesOf.keys()) for (const [id, state] of legacyClosing ? settle(inputOf(accountId)) : queue(accountId).invoices) pay.set(id, state);
     const entries = new Map();
     for (const [accountId, result] of tyk) if (ledgers.has(accountId)) for (const [id, state] of result.entries) entries.set(id, state);
-    const out = { key, pay, entries, tyk, prints, day };
+    const out = { key, pay, entries: withDevirSide(entries, tyk, ledgers), tyk, prints, day };
     if (!inTx) settledCache = out;
     return out;
   }
@@ -1096,7 +1208,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         throw new HttpError(409, `${foreign > 0.004 ? `Bu faturaya kendi ödemesi dışında ${tl(foreign)} ödeme sayılmış` : "Bu faturanın borcu bir taksit kartıyla taksitlendirilmiş"}; sonradan taksitlendirilirse fatura ile kart ayrışır. Faturayı taksitlendirmeden kaydedin; kalanı için cari kartında + Taksit Planı → Borcun Kaynağı: Carinin Mevcut Borcu.`, { code: "invoice-paid-elsewhere" });
       }
     }
-    if (INVOICE_KINDS[existing.kind].return && text(body.originalId) && text(body.originalId) !== existing.originalId) fail400("İadenin asıl faturası düzenlemede değişmez; iptal edip yeni iade kaydedin.", "originalId", { code: "return-original-fixed" });
+    if (INVOICE_KINDS[existing.kind].return && text(body.originalId) && !sameReturnOriginal(text(body.originalId), existing)) fail400("İadenin asıl faturası düzenlemede değişmez; iptal edip yeni iade kaydedin.", "originalId", { code: "return-original-fixed" });
     const doc = documentInput({ ...body, kind: existing.kind }, { mode: "issue", existing });
     if (doc.kind !== existing.kind) fail400("Belgenin türü düzenlemede değişmez.", "kind");
     if (doc.account?.id && doc.account.id !== existing.accountId && INVOICE_KINDS[existing.kind].return) fail400("İadenin carisi asıl faturadan gelir; değiştirilmez.", "accountId");
@@ -1272,6 +1384,46 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const names = new Map(store.all("SELECT id, name, ref_no AS refNo FROM plans WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify(shares.map(([id]) => id))).map(plan => [plan.id, plan]));
     return shares.map(([planId, amount]) => ({ planId, name: names.get(planId)?.name || "Taksit Kartı", refNo: names.get(planId)?.refNo || "", amount: roundMoney(Number(amount)) }));
   }
+  // 2.5.2 KTA-IADE (b): devredilmiş yılın faturası — SALT OKUNUR görünüm (iade penceresi bunu okur: kalemler + iade edilebilir miktar). Hiçbir eylem düğmesi açılmaz; belgenin
+  // kendisi arşiv yılındadır.
+  function archivedDetail(id, user, { excludeReturnId = "" } = {}) {
+    const token = parseArchiveInvoiceId(id);
+    const original = archivedOriginal(token.year, token.id);
+    if (!original) throw returnOriginalMissing(token.id, token.year);
+    const lines = original.archived.lines;
+    const returned = returnedQty(lines.map(line => line.id), excludeReturnId);
+    for (const [lineId, qty] of original.archived.returned) returned.set(lineId, (returned.get(lineId) || 0) + qty);
+    const returnable = lines.map(line => ({ id: line.id, left: Math.max(0, Math.round((line.qty - (returned.get(line.id) || 0)) * 1000) / 1000) }));
+    const kind = INVOICE_KINDS[original.kind];
+    const can = canUser(user, "invoices.manage") && original.status === "issued" && !kind?.return && original.kind !== "smm" && returnable.some(item => item.left > 0);
+    return {
+      id: original.archived.token,
+      archiveYear: original.archived.year,
+      readOnly: true,
+      kind: original.kind,
+      kindLabel: label(original),
+      status: original.status,
+      number: original.number,
+      displayNo: displayNo(original),
+      issueDate: original.issueDate,
+      accountId: original.accountId,
+      accountName: parseJson(original.partyJson, {}).name || original.accountName,
+      currency: original.currency,
+      rate: original.rate,
+      pricesIncludeVat: Boolean(original.pricesIncludeVat),
+      discountRate: original.discountRate,
+      stoppageRate: original.stoppageRate,
+      netTotal: original.netTotal,
+      vatTotal: original.vatTotal,
+      payableTotal: original.payableTotal,
+      tryPayable: original.tryPayable,
+      lines: lines.map(line => ({ ...line, goods: Boolean(line.goods), returned: returned.get(line.id) || 0 })),
+      returnable,
+      canReturn: can,
+      returnBlock: returnable.some(item => item.left > 0) ? "" : "İade edilebilecek kalem kalmadı; faturanın tamamı iade edildi.",
+      canManage: false, canEdit: false, canModify: false, canIssue: false, canDelete: false, canCancel: false, canSend: false, canRepeat: false,
+    };
+  }
   function detail(id, user, { excludeReturnId = "" } = {}) {
     const row = invoiceRow(id);
     const lines = linesOf(row.id);
@@ -1289,6 +1441,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const cancelRecheck = cancelRecheckOf(row, cancelLimit);
     const returnable = lines.map(line => ({ id: line.id, left: Math.max(0, Math.round((line.qty - (returned.get(line.id) || 0)) * 1000) / 1000) }));
     const shaped = shape(row, state);
+    // 2.5.2 KTA-IADE (b): asıl faturası devredilmiş yılda (arşivde) olan iade — kartta ve e-Belge'de (BillingReference) asıl belgenin numarası / tarihi arşiv başvurusundan.
+    if (kind?.return && !row.originalNumber) {
+      const ref = archiveRefOfReturn(row.id, row.originalId);
+      if (ref) Object.assign(shaped, { originalId: archiveInvoiceToken(ref.year, ref.id), originalNumber: ref.no || "", originalDate: ref.date || "", originalArchiveYear: String(ref.year) });
+    }
     return {
       ...shaped,
       closers: numberedClosers(shaped.closers),
@@ -1736,11 +1893,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (meta.return) {
       const originalId = text(body.originalId) || existing?.originalId || "";
       if (!originalId) fail400("İade edilecek faturayı seçin (üstteki arama kutusundan).", "originalId");
-      original = invoiceRow(originalId);
+      // 2.5.2 KTA-IADE (b): canlı ya da arşivdeki (devredilmiş yılın) fatura — returnOriginalOf.
+      original = returnOriginalOf(originalId, existing);
       if (original.kind !== meta.of) fail400(`${meta.label} yalnız ${INVOICE_KINDS[meta.of].label.toLocaleLowerCase("tr-TR")} için kaydedilir.`, "originalId");
       if (original.status !== "issued") fail400("İptal edilmiş ya da taslak faturanın iadesi olmaz.", "originalId");
       if (original.eStatus === "waiting") fail400("Bu belge henüz entegratöre gönderilmedi (Gönderilecekler). İadeden önce gönderin ya da Müşteri Fişi olarak bırakın.", "originalId", { code: "invoice-waiting" });
-      const fee = fromBank ? null : bankFeeOf(original.id);
+      const fee = fromBank || original.archived ? null : bankFeeOf(original.id);
       if (fee) throw new HttpError(409, bankFeeText(fee), { code: "invoice-bank-fee", eventNo: fee.no });
     }
     const account = accountOf(original ? original.accountId : text(body.accountId) || existing?.accountId || "");
@@ -1828,8 +1986,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (raw.length > MAX_LINES) fail400(`Bir faturada en çok ${MAX_LINES} kalem olabilir.`, "lines");
     const meta = INVOICE_KINDS[kind];
     if (meta.return) {
-      const originLines = new Map(linesOf(original.id).map(line => [line.id, line]));
+      // 2.5.2 KTA-IADE (b): arşivdeki faturada kalemler arşivden; iade edilen = arşivdeki iadeler + yeni yıldaki iadeler (kalem kimlikleri arşivin).
+      const originLines = new Map((original.archived ? original.archived.lines : linesOf(original.id)).map(line => [line.id, line]));
       const returned = returnedQty([...originLines.keys()], existingId);
+      if (original.archived) for (const [lineId, qty] of original.archived.returned) returned.set(lineId, (returned.get(lineId) || 0) + qty);
       const seen = new Set();
       return raw.map((item, index) => {
         const at = `${index + 1}. kalem`;
@@ -2695,7 +2855,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         payment_json: JSON.stringify({ cash: payment.cash.map(item => ({ amount: item.amount, method: item.method, ...(item.lineKey ? { lineKey: item.lineKey } : {}), ...((item.finRef ?? item.bankAccountId) ? { bankAccountId: item.finRef ?? item.bankAccountId } : {}) })), cheques: payment.cheques.map(item => ({ instrument: item.instrument, amount: item.amount, dueDate: item.dueDate, serialNo: item.serialNo, bank: item.bank, ...(item.bankAccountId ? { bankAccountId: item.bankAccountId } : {}) })), endorse: payment.endorse.map(item => item.id), mode: payment.mode, installments: payment.installments, rest: payment.rest }),
         due_date: payment.dueDate,
         plan_id: "",
-        original_id: doc.original?.id || "",
+        original_id: originalColumnOf(doc.original),
         order_no: doc.orderNo,
         order_date: doc.orderDate,
         despatch_no: doc.despatchNo,
@@ -2724,6 +2884,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         const all = { id: invoiceId, ...columns, created_by: user.id, created_at: stamp };
         store.run(`INSERT INTO invoices (${Object.keys(all).join(", ")}) VALUES (${Object.keys(all).map(() => "?").join(", ")})`, ...Object.values(all));
       }
+      // 2.5.2 KTA-IADE (b): arşivdeki asıl faturanın başvurusu (devrin biçimi; aynı işlemde).
+      writeArchiveRef(invoiceId, doc.original, stamp);
       if (later) store.run("UPDATE invoices SET e_status = 'waiting', e_profile = ? WHERE id = ?", doc.profile, invoiceId);
       // Kalemler ve stok hareketleri.
       const what = `${meta.label} ${number || "(gönderilecek)"}`;
@@ -2865,7 +3027,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         try_payable: c2(money.payable),
         gl_json: JSON.stringify(money.byAccount),
         payment_json: JSON.stringify(doc.paymentDraft || {}),
-        original_id: doc.original?.id || "",
+        original_id: originalColumnOf(doc.original),
         order_no: doc.orderNo,
         order_date: doc.orderDate,
         despatch_no: doc.despatchNo,
@@ -2886,6 +3048,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         const all = { id: invoiceId, ...columns, ettn: doc.importUuid || randomUUID(), created_by: user.id, created_at: stamp };
         store.run(`INSERT INTO invoices (${Object.keys(all).join(", ")}) VALUES (${Object.keys(all).map(() => "?").join(", ")})`, ...Object.values(all));
       }
+      writeArchiveRef(invoiceId, doc.original, stamp);
       doc.computed.lines.forEach((line, index) => {
         const input = doc.lines[index];
         store.run(
@@ -3083,6 +3246,24 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       if (!left.some(line => line.left > 0)) continue;
       out.push({ id: row.id, number: row.number, issueDate: row.issueDate, accountId: row.accountId, accountName: party.name || row.accountName, tryPayable: row.tryPayable, currency: row.currency, payableTotal: row.payableTotal, lines: left });
       if (out.length >= 50) break;
+    }
+    // 2.5.2 KTA-IADE (b): devredilmiş yılların faturaları (arşivden salt okunur) AYRI grupta, canlı listeden sonra — aynı süzgeç, iade edilebilir = arşivdeki miktar − arşivdeki
+    // iadeler − yeni yıldaki iadeler. Kimlik `arsiv:<yıl>:<fatura>`; grup adı "<yıl> (Devredilmiş Yıl)". Arşiv açılamazsa o yıl listelenmez (iade kaydında açık ileti).
+    for (const entry of archiveEntries()) {
+      let count = 0;
+      for (const { row, lines, returned: archived } of archiveReturnCandidates(entry, { kind, accountId, invoiceSql: INVOICE_SQL, lineSql: LINE_SQL })) {
+        const party = parseJson(row.partyJson, {});
+        if (needle) {
+          const hay = `${row.number} ${party.name || row.accountName} ${row.accountTaxNo} ${lines.map(line => `${line.name} ${line.code}`).join(" ")}`.toLocaleLowerCase("tr-TR");
+          if (!hay.includes(needle)) continue;
+        }
+        const returned = returnedQty(lines.map(line => line.id));
+        const left = lines.map(line => ({ id: line.id, name: line.name, unit: line.unit, qty: line.qty, left: Math.max(0, Math.round((line.qty - (returned.get(line.id) || 0) - (archived.get(line.id) || 0)) * 1000) / 1000) }));
+        if (!left.some(line => line.left > 0)) continue;
+        out.push({ id: archiveInvoiceToken(entry.year, row.id), number: row.number, issueDate: row.issueDate, accountId: row.accountId, accountName: party.name || row.accountName, tryPayable: row.tryPayable, currency: row.currency, payableTotal: row.payableTotal, lines: left, archiveYear: entry.year, group: `${entry.year} (Devredilmiş Yıl)` });
+        count += 1;
+        if (count >= 50) break;
+      }
     }
     return out;
   }
@@ -3342,7 +3523,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // 2.4.3 (uzman UX2): tam iade Düzenle'de hiç kaydedilemiyordu — ön hesap düzenlenen iadenin kendi miktarını "önce iade edilen" sayıyordu
     // ("en çok 0 Adet iade edilebilir"). Form düzenlenen belgenin kimliğini gönderir; yalnız aynı asıl faturanın iadesiyse dışarıda bırakılır.
     const editedId = text(body.existingId);
-    const exceptReturnId = editedId && text(body.originalId) ? store.get("SELECT id FROM invoices WHERE id = ? AND original_id = ? AND kind IN ('sale_return', 'purchase_return')", editedId, text(body.originalId))?.id || "" : "";
+    // 2.5.2 KTA-IADE (b): devredilmiş yılın faturasına iadede asıl faturanın kimliği biçim farkıyla gelir (`arsiv:` / devir kalemi / '' + başvuru) — aynı fatura sameReturnOriginal ile tanınır.
+    const editedRow = editedId && text(body.originalId) ? store.get("SELECT id, original_id AS originalId FROM invoices WHERE id = ? AND kind IN ('sale_return', 'purchase_return')", editedId) : null;
+    const exceptReturnId = editedRow && (editedRow.originalId === text(body.originalId) || sameReturnOriginal(text(body.originalId), editedRow)) ? editedRow.id : "";
     const doc = documentInput(body, { mode: "draft", exceptReturnId });
     const t = doc.computed.totals;
     // 2.4.4 (UX15): numara / tarih çakışması (dönem kilidi, seri sırası, elle numara) onaydan ÖNCE — kayıttaki fonksiyonlarla, kaydetmeden, ağa
@@ -5528,7 +5711,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
 
   router.get("/api/workspace/invoices/:id", async ({ req, res, params, url }) => {
     const user = requireView(req);
-    ok(res, detail(params.id, user, { excludeReturnId: text(url.searchParams.get("excludeReturn")).slice(0, 120) }));
+    const excludeReturnId = text(url.searchParams.get("excludeReturn")).slice(0, 120);
+    ok(res, parseArchiveInvoiceId(params.id) ? archivedDetail(params.id, user, { excludeReturnId }) : detail(params.id, user, { excludeReturnId }));
   });
 
   // ---------- Diğer modüller için ----------

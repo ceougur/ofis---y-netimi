@@ -1,0 +1,69 @@
+// KTA-2 (b) ölçüm: devredilen yılın mahsuptan SONRA değişmiş KDV ayı. ROOT=<kod> KIP=bayat | alisiade | onceki | temiz.
+//   bayat    : Kasım satış 1.000 + 200 KDV, Kasım mahsubu; Aralık satış 500 + 100, alış 300 + 60, Aralık mahsubu; SONRA 28.12 satış 100 + 20 (S-DKD2-2'nin örneği).
+//   alisiade : aynı, ama SONRA 28.12 Aralık alışının iadesi (İndirilecek KDV 60 azalır) — S-DKD2-2'nin NOT'u.
+//   onceki   : 2025-12 satış 100 + 20 ve 2025-12 mahsubu; SONRA 2025-12-20 satış 50 + 10 (önceki yılın ayı değişti); 2026 Kasım / Aralık mahsuplu.
+//   temiz    : bayat'ın geç satışı yok (kontrol).
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+const ROOT = process.env.ROOT;
+const KIP = process.env.KIP || "bayat";
+const imp = p => import(pathToFileURL(path.join(ROOT, p)).href);
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const { K } = await imp("test/fixtures/devir-d4b1-ortak.mjs");
+const { devirliKur } = await imp("test/fixtures/devir-d4a-yeni-yil.mjs");
+const out = { ROOT, KIP, TZ: process.env.TZ || "" };
+const sides = [];
+const NOW = { time: "2027-01-05T10:00:00+03:00", fixed: true };
+const inv = (api, kind, accountId, issueDate, price, name) => must(`${kind} ${issueDate}`, api.post("/api/workspace/invoices", { kind, accountId, number: kind === "purchase" ? `A-${issueDate}` : undefined, issueDate, lines: [{ name, qty: 1, unitPrice: price, discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2027-03-31" }, force: true }));
+const previewOf = async api => {
+  const started = await api.post("/api/admin/devir/preview", { company: "sirket-001", cutoff: K, option: "borc-alacak" });
+  if (started.status !== 200) return { status: started.status, data: started.data };
+  for (let i = 0; i < 1200; i += 1) {
+    const job = (await api.get(`/api/admin/devir/preview/${started.data.id}`)).data;
+    if (job.state !== "running") return { state: job.state, durdurur: (job.result?.onDenetim?.durdurur || []).map(x => ({ kod: x.kod, baslik: x.baslik, neOldu: x.neOldu, neden: x.neden, neYapmali: x.neYapmali, nereye: x.nereye?.ekran || x.nereye })), uyarir: (job.result?.onDenetim?.uyarir || []).map(x => ({ kod: x.kod, baslik: x.baslik, neOldu: x.neOldu })) };
+    await new Promise(resolve => setTimeout(resolve, 50));
+  }
+  return { state: "zaman" };
+};
+try {
+  const side = await boot({ now: NOW });
+  sides.push(side);
+  const api = side.api;
+  const m = await must("müşteri", api.post("/api/workspace/accounts", { name: "KDV Müşterisi", type: "customer" }));
+  const t = await must("tedarikçi", api.post("/api/workspace/accounts", { name: "KDV Tedarikçisi", type: "supplier" }));
+  if (KIP === "onceki") {
+    await inv(api, "sale", m.id, "2025-12-10", 100, "2025 Aralık");
+    out.onceAralikMahsup = (await api.post("/api/workspace/tax/vat-offset", { month: "2025-12" })).status;
+    await inv(api, "sale", m.id, "2025-12-20", 50, "2025 Aralık geç");
+  }
+  await inv(api, "sale", m.id, "2026-11-10", 1000, "Kasım");
+  out.kasimMahsup = (await api.post("/api/workspace/tax/vat-offset", { month: "2026-11" })).status;
+  await inv(api, "sale", m.id, "2026-12-10", 500, "Aralık");
+  const alis = await inv(api, "purchase", t.id, "2026-12-11", 300, "Aralık alış");
+  out.aralikMahsup = (await api.post("/api/workspace/tax/vat-offset", { month: "2026-12" })).status;
+  if (KIP === "bayat") out.gec = (await api.post("/api/workspace/invoices", { kind: "sale", accountId: m.id, issueDate: "2026-12-28", lines: [{ name: "Geç", qty: 1, unitPrice: 100, discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2027-03-31" }, force: true })).status;
+  if (KIP === "alisiade") {
+    const line = alis.lines?.[0]?.id || (await must("alış", api.get(`/api/workspace/invoices/${alis.id}`))).lines[0].id;
+    const r = await api.post("/api/workspace/invoices", { kind: "purchase_return", accountId: t.id, originalId: alis.id, issueDate: "2026-12-28", lines: [{ originLineId: line, qty: 1 }], payment: {}, force: true });
+    out.iade = { status: r.status, ileti: r.data?.error || "" };
+  }
+  const list = await must("mahsup listesi", api.get("/api/workspace/tax/vat-offset?month=2026-12"));
+  out.mahsuplar = (list.offsets || []).map(o => `${o.month}:${o.status}:${o.stale ? "Mahsuptan Sonra Değişti" : "Etkin"}:out ${o.outMinor}${o.stale ? `→${o.nowOutMinor}` : ""}:in ${o.inMinor}${o.stale ? `→${o.nowInMinor}` : ""}`);
+  out.onIzleme = await previewOf(api);
+  try {
+    const d = await devirliKur(side, { K, now: NOW });
+    sides.push(d);
+    out.devir = "done";
+    const g = await must("yeni yıl mahsup", d.api.get("/api/workspace/tax/vat-offset?month=2027-01"));
+    out.yeniYil = { oncekiYilMahsupsuz: g.oncekiYilMahsupsuz, preview: { allowed: g.preview?.allowed, out: g.preview?.outMinor, in: g.preview?.inMinor, carryIn: g.preview?.carryInMinor, payable: g.preview?.payableMinor, carryOut: g.preview?.carryOutMinor } };
+    out.vatOpenings = d.store.all("SELECT account, period, minor FROM vat_openings WHERE devir_run <> '' ORDER BY account, period");
+  } catch (error) {
+    out.devir = String(error.message).slice(0, 1200);
+  }
+} catch (error) {
+  out.hata = String(error?.stack || error).slice(0, 1500);
+} finally {
+  for (const s of sides.reverse()) await s.server.close?.().catch?.(() => {});
+}
+console.log(JSON.stringify(out, null, 1));
+process.exit(0);

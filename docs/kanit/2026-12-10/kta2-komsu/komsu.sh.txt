@@ -1,0 +1,15 @@
+#!/bin/bash
+# KTA-2 komşu koşusu: KOD dizininde, verilen TZ'de, verilen test dosyaları tek tek (kanit.mjs kos ile). Kullanım: komsu.sh <KOD> <TZ> <etiket> <test...>
+KOD="$1"; Z="$2"; ETIKET="$3"; shift 3
+OUT=/root/destek-ortam/kta2/komsu/$ETIKET
+mkdir -p "$OUT"
+cd "$KOD" || exit 1
+export HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/kta2-tmp TZ="$Z"
+for T in "$@"; do
+  n=$(basename "$T" .test.mjs)
+  echo "== $n $(date -u +%H:%M:%S) yük $(cut -d' ' -f1 /proc/loadavg)" >> "$OUT/ozet.txt"
+  timeout -k 5 1500 bash /root/destek-ortam/yuk-kilit.sh node --test "$T" > "$OUT/$n.out" 2>&1
+  rc=$?
+  echo "   çıkış $rc $(grep -E '^# (tests|pass|fail|cancelled|skipped|todo)' "$OUT/$n.out" | tr '\n' ' ')" >> "$OUT/ozet.txt"
+done
+echo "== bitti $(date -u +%H:%M:%S)" >> "$OUT/ozet.txt"

@@ -1,0 +1,61 @@
+{
+  "kod": [
+    "v2.4.4",
+    "v2.5.1"
+  ],
+  "asama1": {
+    "kod": "v2.4.4",
+    "surum": 32,
+    "payments": [
+      {
+        "k": "DOSYA-K1",
+        "a": 1800,
+        "m": "card"
+      },
+      {
+        "k": "DOSYA-K2",
+        "a": 500,
+        "m": "card"
+      }
+    ]
+  },
+  "now": "2027-01-05T10:00:00+03:00",
+  "surum": 54,
+  "sayilar": {
+    "payments": 2,
+    "stock_items": 2,
+    "stock_moves": 5,
+    "pos_sales": 5,
+    "pos_items": 12,
+    "fin_events": 15
+  },
+  "bekleyen": [
+    {
+      "kind": "sale",
+      "gross": 180000,
+      "gecmis": 3
+    },
+    {
+      "kind": "sale",
+      "gross": 60000,
+      "gecmis": 2
+    },
+    {
+      "kind": "sale",
+      "gross": 30000,
+      "gecmis": 0
+    },
+    {
+      "kind": "sale",
+      "gross": 32000,
+      "gecmis": 0
+    },
+    {
+      "kind": "sale",
+      "gross": 50000,
+      "gecmis": 0
+    }
+  ],
+  "mutabakat": true,
+  "kirmizi": []
+}

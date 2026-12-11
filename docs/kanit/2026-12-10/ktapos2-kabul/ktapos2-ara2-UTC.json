@@ -1,0 +1,38 @@
+{
+  "ad": "ktapos2-ara2-UTC",
+  "komut": "node --test --test-concurrency=1 test/devir-ktapos.test.mjs test/devir-d4a1-goc.test.mjs test/devir-d4a2-goc.test.mjs",
+  "commit": "f1b7d840e03c2474f9a55c8c2dea7e5ec996b884",
+  "dal": "worktree-agent-a0503a9749c6e7c2a",
+  "kirli": 4,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T11:39:23.015Z",
+  "sure_sn": 17.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 56,
+    "gecen": 55,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "KTA-POS — durdurmaya devam eden uç durumlar: ileti DÜRÜST (ne oldu / neden / ne yapmalı / nereye; 'bekletin' yok) › Banka Fişi'nden POS satırı, valörü K'den ÖNCE: 'geçişini işleyin' — işlenince durdurma GERÇEKTEN kalkar (dürüstlük kanıtı)",
+      "konum": "test/devir-ktapos.test.mjs:453:3",
+      "hata": "{\"settled\":0,\"failed\":1,\"remaining\":1,\"stats\":{\"netMinor\":39000,\"blockedMinor\":0,\"grossMinor\":40000,\"feeMinor\":0,\"due\":{\"count\":1,\"netMinor\":39000},\"awaiting\":{\"count\":0,\"netMinor\":0},\"errors\":0}} · 1 !== 0 (beklenen 0, gelen 1)"
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/ktapos2/kanit/2026-12-10/ktapos2-ara2-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0503a9749c6e7c2a",
+  "ham_cikti_sha256": "55d9af177b0e28d3ecd8f9c4822d0548fa1ba03501a0a5ff9b0fe649b17741b3",
+  "ham_cikti_bayt": 27206
+}

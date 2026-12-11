@@ -1,0 +1,238 @@
+TAP version 13
+# (node:17614) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17614) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17614) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17614) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17614) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-HAZIR KS36-2 — devirde satırı yazılmamış (K bakiyesi 0) ama ≤K hareketli carinin türü yeni yılda değişmez
+    # Subtest: işaret (veri tabanı, ders 3): yalnız ≤K hareketli + satırı yazılmamış carilere — {Z, T, A1}; alan 'type', yıl 2026, para satırı yok; bakiyeler değişmez
+    ok 1 - işaret (veri tabanı, ders 3): yalnız ≤K hareketli + satırı yazılmamış carilere — {Z, T, A1}; alan 'type', yıl 2026, para satırı yok; bakiyeler değişmez
+      ---
+      duration_ms: 10.685631
+      type: 'test'
+      ...
+# KTA-KS362 {"tz":"UTC","out":{"devirsiz":{"Z":{"status":409,"kod":"period-locked","ileti":"Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidini açmalı.","tur":["customer","customer"],"ad":"Sıfır Bakiyeli Cari"},"T":{"status":409,"kod":"period-locked","ileti":"Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidini açmalı.","tur":["supplier","supplier"],"ad":"Sıfır Bakiyeli Tedarikçi"},"A1":{"status":409,"kod":"period-locked","ileti":"Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidini açmalı.","tur":["customer","customer"],"ad":"Aynı Adlı Cari"},"A2":{"status":200,"kod":"","ileti":"","tur":["customer","supplier"],"ad":"Aynı Adlı Cari"},"H":{"status":200,"kod":"","ileti":"","tur":["customer","supplier"],"ad":"Hiç Hareketsiz Cari"},"O":{"status":200,"kod":"","ileti":"","tur":["customer","supplier"],"ad":"Ocakta Hareketlenen Cari"},"B":{"status":409,"kod":"period-locked","ileti":"Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidini açmalı.","tur":["customer","customer"],"ad":"Bakiyeli Cari"}},"devirli":{"Z":{"status":200,"kod":"","ileti":"","tur":["customer","supplier"],"ad":"Sıfır Bakiyeli Cari"},"T":{"status":200,"kod":"","ileti":"","tur":["supplier","customer"],"ad":"Sıfır Bakiyeli Tedarikçi"},"A1":{"status":200,"kod":"","ileti":"","tur":["customer","supplier"],"ad":"Aynı Adlı Cari"},"A2":{"status":200,"kod":"","ileti":"","tur":["customer","supplier"],"ad":"Aynı Adlı Cari"},"H":{"status":200,"kod":"","ileti":"","tur":["customer","supplier"],"ad":"Hiç Hareketsiz Cari"},"O":{"status":200,"kod":"","ileti":"","tur":["customer","supplier"],"ad":"Ocakta Hareketlenen Cari"},"B":{"status":409,"kod":"devir-account-type","ileti":"Bakiyeli Cari carisinin 2026 yılından devreden açılış bakiyesi var (yıl sonu devri); türü Müşteri olarak devredildi. Tür Tedarikçi olursa devreden bakiye ana defterde başka bir cari hesabına geçer ve arşivdeki 2026 kapanışıyla eşleşmez. Yapılacaklar: (1) Bu carinin türünü değiştirmeyin; farklı türde çalışacaksanız yeni bir cari açın. (2) Türün 2026 yılında da farklı olması gerekiyorsa yönetici Yıl Sonu Devri'nden devri geri alıp türü düzelttikten sonra yeniden devretmeli. Gidilecek yer: Cari. Verileriniz değişmedi.","tur":["customer","customer"],"ad":"Bakiyeli Cari"}}}}
+    # Subtest: tür değiştirme: devirsiz (Dönem Kilidi K) period-locked AYNEN; devirli Z / T / A1 409 devir-account-type (mevcut cümle); H / A2 / O 200; B 409 (açılış bakiyesi cümlesi)
+    not ok 2 - tür değiştirme: devirsiz (Dönem Kilidi K) period-locked AYNEN; devirli Z / T / A1 409 devir-account-type (mevcut cümle); H / A2 / O 200; B 409 (açılış bakiyesi cümlesi)
+      ---
+      duration_ms: 202.009038
+      type: 'test'
+      location: '/dev/shm/kta-hazir-eski/test/devir-kta-ks362-tur.test.mjs:88:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli Z: {"status":200,"kod":"","ileti":"","tur":["customer","supplier"],"ad":"Sıfır Bakiyeli Cari"}
+        + actual - expected
+        
+          [
+        +   200,
+        +   '',
+        +   false
+        -   409,
+        -   'devir-account-type',
+        -   true
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 409
+        1: 'devir-account-type'
+        2: true
+      actual:
+        0: 200
+        1: ''
+        2: false
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-hazir-eski/test/devir-kta-ks362-tur.test.mjs:102:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# KTA-KS362-SIL {"tz":"UTC","devirli":[200,"",""],"devirsiz":[409,"account-has-movements","Bu carinin 2 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur)."]}
+    # Subtest: BS-12 (dosya sınırı): işaret yalnız tür değiştirme reddine bağlı — silme yolu kilit cümlesine ('… yönetici dönem kilidini açmalı' — devirli dosyada çıkmaz) düşmez
+    ok 3 - BS-12 (dosya sınırı): işaret yalnız tür değiştirme reddine bağlı — silme yolu kilit cümlesine ('… yönetici dönem kilidini açmalı' — devirli dosyada çıkmaz) düşmez
+      ---
+      duration_ms: 14.068526
+      type: 'test'
+      ...
+    1..3
+not ok 1 - KTA-HAZIR KS36-2 — devirde satırı yazılmamış (K bakiyesi 0) ama ≤K hareketli carinin türü yeni yılda değişmez
+  ---
+  duration_ms: 4011.715364
+  type: 'suite'
+  location: '/dev/shm/kta-hazir-eski/test/devir-kta-ks362-tur.test.mjs:42:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:17615) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17615) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17615) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# KTA-V251-KS362 {"tz":"UTC","out":{"devirsiz":{"Z":[409,"period-locked",true],"T":[409,"period-locked",true],"B":[409,"period-locked",true],"H":[200,"",false]},"devirli":{"Z":[200,"",false],"T":[200,"",false],"B":[409,"devir-account-type",true],"H":[200,"",false]}},"isaret":["T","Z"]}
+# Subtest: KTA-HAZIR — v2.5.1'in gerçek verisinde İş 9 (Mahsup Et devir kalemi) ve KS36-2 (sıfır bakiyeli carinin türü)
+    # Subtest: KS36-2: devirsiz period-locked (AYNEN); devirli Z / T 409 devir-account-type; B 409 (açılış bakiyesi); H 200 — işaret {Z, T}
+    not ok 1 - KS36-2: devirsiz period-locked (AYNEN); devirli Z / T 409 devir-account-type; B 409 (açılış bakiyesi); H 200 — işaret {Z, T}
+      ---
+      duration_ms: 99.871055
+      type: 'test'
+      location: '/dev/shm/kta-hazir-eski/test/devir-kta-v251.test.mjs:75:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli Z
+        + actual - expected
+        
+          [
+        +   200,
+        +   '',
+        +   false
+        -   409,
+        -   'devir-account-type',
+        -   true
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 409
+        1: 'devir-account-type'
+        2: true
+      actual:
+        0: 200
+        1: ''
+        2: false
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-hazir-eski/test/devir-kta-v251.test.mjs:81:47)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# KTA-V251-IS9 {"tz":"UTC","r":{"devirsiz":{"kayit":[200,"invoice"],"alis":[0,600],"bakiye":600},"devirli":{"kayit":[200,"entry"],"alis":[0,600],"bakiye":600}}}
+    # Subtest: İş 9: yeni yılın alışı (600) ≤K satışın devir kalemiyle Mahsup → alış 0 / 600; bakiye 600 — devirli = devirsiz
+    ok 2 - İş 9: yeni yılın alışı (600) ≤K satışın devir kalemiyle Mahsup → alış 0 / 600; bakiye 600 — devirli = devirsiz
+      ---
+      duration_ms: 115.516114
+      type: 'test'
+      ...
+    1..2
+not ok 2 - KTA-HAZIR — v2.5.1'in gerçek verisinde İş 9 (Mahsup Et devir kalemi) ve KS36-2 (sıfır bakiyeli carinin türü)
+  ---
+  duration_ms: 3106.899561
+  type: 'suite'
+  location: '/dev/shm/kta-hazir-eski/test/devir-kta-v251.test.mjs:58:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:17616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-HAZIR — İş 9 + KS36-2: Devri Yenile ve Devri Geri Al
+    # Subtest: devirden sonra: alış 0 / 600 (Mahsup devir kalemiyle); Z türü 409 devir-account-type; işaret 1 (bu çalışmanın)
+    not ok 1 - devirden sonra: alış 0 / 600 (Mahsup devir kalemiyle); Z türü 409 devir-account-type; işaret 1 (bu çalışmanın)
+      ---
+      duration_ms: 46.05248
+      type: 'test'
+      location: '/dev/shm/kta-hazir-eski/test/devir-kta-yenile-geri-al.test.mjs:61:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   200,
+        +   ''
+        -   409,
+        -   'devir-account-type'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 409
+        1: 'devir-account-type'
+      actual:
+        0: 200
+        1: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-hazir-eski/test/devir-kta-yenile-geri-al.test.mjs:65:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: Devri Yenile (düzeltmesiz bitir) → kalem kimliği AYNI, Mahsup bağı korunur (alış 0 / 600); işaret yeni çalışmayla TEK; tür yine 409
+    not ok 2 - Devri Yenile (düzeltmesiz bitir) → kalem kimliği AYNI, Mahsup bağı korunur (alış 0 / 600); işaret yeni çalışmayla TEK; tür yine 409
+      ---
+      duration_ms: 945.051499
+      type: 'test'
+      location: '/dev/shm/kta-hazir-eski/test/devir-kta-yenile-geri-al.test.mjs:69:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   200,
+        +   ''
+        -   409,
+        -   'devir-account-type'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 409
+        1: 'devir-account-type'
+      actual:
+        0: 200
+        1: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-hazir-eski/test/devir-kta-yenile-geri-al.test.mjs:78:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:17616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# KTA-YENILE-GERIAL {"tz":"UTC","adimlar":{"ilk":{"alis":[0,600],"offset":[{"tur":"entry","karsi":"devir-2026-kalem-inv:invoice-dd4959ca-9db9-47c9-8a72-ca07e7fe91fa","amount":600}],"kalem":[{"id":"devir-2026-kalem-inv:invoice-dd4959ca-9db9-47c9-8a72-ca07e7fe91fa","amount":1200,"run":"devir-2026-fded556f"}],"tur":[200,""],"isaret":[{"id":"account-a02d3b38-940e-4766-8839-16e330bdabd7","field":"type","run":"devir-2026-fded556f"}],"runs":["devir-2026-fded556f"]},"yenile":{"alis":[0,600],"offset":[{"tur":"entry","karsi":"devir-2026-kalem-inv:invoice-dd4959ca-9db9-47c9-8a72-ca07e7fe91fa","amount":600}],"kalem":[{"id":"devir-2026-kalem-inv:invoice-dd4959ca-9db9-47c9-8a72-ca07e7fe91fa","amount":1200,"run":"devir-2026-a212c9e8"}],"tur":[200,""],"isaret":[{"id":"account-a02d3b38-940e-4766-8839-16e330bdabd7","field":"type","run":"devir-2026-a212c9e8"}],"runs":["devir-2026-a212c9e8"]},"geriAl":{"s1":[1200,0]}}}
+    # Subtest: Devri Geri Al → eski yıl dosyası AYNEN: devir yılı yok, arşiv başvurusu (işaret) yok, veri devir öncesiyle AYNI (dataDigest); S1 1.200 açık
+    ok 3 - Devri Geri Al → eski yıl dosyası AYNEN: devir yılı yok, arşiv başvurusu (işaret) yok, veri devir öncesiyle AYNI (dataDigest); S1 1.200 açık
+      ---
+      duration_ms: 1092.465214
+      type: 'test'
+      ...
+    1..3
+not ok 3 - KTA-HAZIR — İş 9 + KS36-2: Devri Yenile ve Devri Geri Al
+  ---
+  duration_ms: 4395.208258
+  type: 'suite'
+  location: '/dev/shm/kta-hazir-eski/test/devir-kta-yenile-geri-al.test.mjs:25:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..3
+# tests 8
+# suites 3
+# pass 4
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4871.722308

@@ -1,0 +1,13 @@
+import json, sys
+def row(o):
+    s20 = o.get('sira-2027-01-20') or {}
+    k = ' + '.join(f"{n} {v} {m/100:.0f}" for n, v, m in s20.get('kalemler', []))
+    d = o['DUZEN'] + ('B' if o.get('BAGSIZ') else '') + ('/' + o['OPTION'][:6] if o['DUZEN'] in ('iii', 'iv') else '')
+    if o.get('hata'):
+        return f"| {o['TZ']} | {d} | POS K: {o.get('posK')} | DEVİR {o.get('devir')} — ölçülemedi: {o['hata'][:90].replace('|','/')} |"
+    ac = ', '.join(f"{a} {b}" for a, b in o.get('acikFaturalar', []))
+    return f"| {o['TZ']} | {d} | POS K: {o.get('posK')} | iade: {o['iade']['yol'][:30]} {o['iade']['status']} | 20.01 kalemler: {k} | gecikmiş 08.01 {o['sira-2027-01-08']['gecikmis']/100:.0f} / 20.01 {s20.get('gecikmis',0)/100:.0f} (kart {(o.get('gecikmisKart') or 0)/100:.0f}) | bakiye {(o.get('bakiye') or 0)/100:.0f} | Açık Faturalar: {ac} | F1: {json.dumps(o.get('f1'),ensure_ascii=False)} |"
+for p in sys.argv[1:]:
+    print('###', p)
+    for l in open(p):
+        print(row(json.loads(l)))

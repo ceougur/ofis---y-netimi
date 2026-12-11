@@ -1,0 +1,32 @@
+{
+  "ad": "birlesik-d-eiv-yeni-Europe_Istanbul",
+  "komut": "node --test test/birlesik-d-eiv-pos-bag-252.test.mjs",
+  "commit": "09cfa263a2b4e62805c03513b0adc5f3241e76e3",
+  "dal": "worktree-agent-a0c9b8990fb4467ec",
+  "kirli": 2,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T18:55:02.475Z",
+  "sure_sn": 22.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 13,
+    "gecen": 13,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-10/birlesik-d-2/2026-12-10/birlesik-d-eiv-yeni-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec",
+  "ham_cikti_sha256": "493b44b3d715aa09a5f7d7792d6a619393316adafd93eff0ba45367bb4a8f2f4",
+  "ham_cikti_bayt": 11415
+}

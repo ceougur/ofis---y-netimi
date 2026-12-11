@@ -1,0 +1,17 @@
+#!/bin/bash
+# Komşu test listesi: git grep isabetleri (e2e hariç) ∪ bütün devir testleri ∪ mutabakat / güvenilirlik test dosyaları ∪ beş kaynak tarayıcı.
+cd /home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971 || exit 1
+L=/root/destek-ortam/ktaiade
+{
+  grep -v "^test/e2e/" $L/komsu-liste.txt | grep "\.test\.mjs$"
+  ls test/devir-*.test.mjs
+  ls test/*mutabakat*.test.mjs test/guvenilirlik-*.test.mjs
+  printf '%s\n' test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs
+} | sort -u > $L/komsu-test.txt
+wc -l < $L/komsu-test.txt
+echo "--- test olmayan isabetler:"
+grep -v "\.test\.mjs$" $L/komsu-liste.txt | grep -v "^test/e2e/"
+echo "--- e2e isabetleri:"
+grep "^test/e2e/" $L/komsu-liste.txt
+split -n l/5 -d $L/komsu-test.txt $L/komsu-parca-
+wc -l $L/komsu-parca-*

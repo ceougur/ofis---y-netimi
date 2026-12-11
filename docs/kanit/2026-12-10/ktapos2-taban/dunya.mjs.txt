@@ -1,0 +1,39 @@
+// KTA-POS2 keşif dünyası (taban yeniden üretimi): kayıt (dosya) tahsilatı ve stok satışı POS'u; banka POS'u / ödeme kuruluşu; valör > K / ≤ K. Depo dışı (not defteri).
+const W = process.env.KTAPOS2_KOK;
+const { boot, must } = await import(`${W}/test/banka-210-ortak.mjs`);
+const { previewOf } = await import(`${W}/test/fixtures/devir-d4b1-ortak.mjs`);
+export const K = "2026-12-31";
+export const NOW = { time: "2027-01-05T10:00:00+03:00", fixed: true };
+export const ENV = { HUKUK_LICENSE_URL: "http://127.0.0.1:9" };
+const BANK = "/api/workspace/bank";
+// valor: 'gec' → satış 30.12 (valör 04.01.2027 > K); 'once' → satış 24.12 (valör 28.12 ≤ K, bankaya geçişi işlenmemiş).
+export async function dunya(side, durum, posTur = "banka", valor = "gec") {
+  const { api } = side;
+  const clock = side.server.clock;
+  await api.post(`${BANK}/setup/dismiss`, {});
+  clock.set("2026-09-01T10:00:00+03:00");
+  const z = (await must("hesap", api.post(`${BANK}/accounts`, { bankName: "Ziraat Bankası", name: "Ziraat Vadesiz", kind: "demand", currency: "TRY", usePos: true, opening: { date: "2026-01-01", amount: "0", confirmed: true } }))).id;
+  const extra = posTur === "kurulus" ? { providerKind: "payment_institution", tax: "vat_excl", providerAccountId: (await must("sağlayıcı", api.post("/api/workspace/accounts", { name: "Ödeme Kuruluşu A.Ş.", type: "supplier" }))).id } : {};
+  await must("POS", api.post(`${BANK}/pos`, { name: "Ziraat POS", bankAccountId: z, kind: "physical", providerKind: "bank", tax: "bsmv_incl", valorRule: "business", valorDays: 2, installmentPayout: "monthly", provisionDays: 0, refundCommission: "proportional", validFrom: "2026-01-01", rates: [{ installments: 1, rate: "2,5" }, { installments: 3, rate: "3,5" }], ...extra }));
+  const pos = side.store.get("SELECT id, gl_sub AS sub FROM pos_terminals WHERE name = 'Ziraat POS'");
+  const day = valor === "gec" ? "2026-12-30" : "2026-12-24";
+  const ids = { pos };
+  if (durum === "kayit") {
+    clock.set(`${day}T10:00:00+03:00`);
+    ids.kayit = await must("kayıt POS", api.post("/api/workspace/cases/DOSYA-K1/payments", { amount: "500", date: day, method: "card", posId: pos.id, posInstallments: 1, note: "POS", caseTitle: "Kayıt Bir" }));
+  }
+  if (durum === "stok") {
+    clock.set("2026-12-01T10:00:00+03:00");
+    const item = await must("ürün", api.post("/api/workspace/stock", { name: "Toner", unit: "Adet", minQty: "", unitPrice: "100", openingQty: "10", openingCash: false, openingDate: "2026-12-01" }));
+    ids.urun = item.id || item.item?.id;
+    clock.set(`${day}T10:00:00+03:00`);
+    ids.hareket = await must("stok POS", api.post(`/api/workspace/stock/${ids.urun}/moves`, { kind: "out", qty: "2", unitPrice: "150", pay: "cash", method: "card", posId: pos.id, posInstallments: 1, date: day, note: "POS satış" }));
+  }
+  clock.set(NOW.time);
+  return ids;
+}
+export async function bootDunya(durum, posTur, valor) {
+  const side = await boot({ now: NOW, env: ENV });
+  return { side, ids: await dunya(side, durum, posTur, valor) };
+}
+export { previewOf, must };

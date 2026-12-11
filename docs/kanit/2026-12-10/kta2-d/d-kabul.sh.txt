@@ -1,0 +1,19 @@
+#!/bin/bash
+# KTA-2 (d) kabul: dar kontrolün mutasyonu (mutasyon.diff — DKD2_MUT=plan: yazma adımına 1,00 TL) ve mutasyonsuz Yenile; kod: dmut (KTA-2) / emut (taban), iki TZ.
+D=/root/destek-ortam/kta2/d
+K12=/root/destek-ortam/ana-yedek/yedek-ana/d2/dk2-yeniden/k12-yenile.mjs
+export HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/kta2-tmp
+for KOD in dmut emut; do
+  for Z in UTC Europe/Istanbul; do
+    t=$(echo $Z | tr / -)
+    for MUT in plan yok; do
+      echo "== $KOD $t $MUT $(date -u +%H:%M:%S) yük $(cut -d' ' -f1 /proc/loadavg)"
+      if [ "$MUT" = plan ]; then
+        ( cd /dev/shm/kta2-$KOD && ROOT=/dev/shm/kta2-$KOD TZ=$Z DKD2_MUT=plan timeout -k 5 600 bash /root/destek-ortam/yuk-kilit.sh node $K12 > $D/k12-$KOD-$t-$MUT.json 2> $D/k12-$KOD-$t-$MUT.err ); echo "   çıkış $?"
+      else
+        ( cd /dev/shm/kta2-$KOD && ROOT=/dev/shm/kta2-$KOD TZ=$Z timeout -k 5 600 bash /root/destek-ortam/yuk-kilit.sh node $K12 > $D/k12-$KOD-$t-$MUT.json 2> $D/k12-$KOD-$t-$MUT.err ); echo "   çıkış $?"
+      fi
+    done
+  done
+done
+echo "== bitti $(date -u +%H:%M:%S)"

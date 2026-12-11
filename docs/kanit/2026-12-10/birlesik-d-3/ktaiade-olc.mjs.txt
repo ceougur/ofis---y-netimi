@@ -1,0 +1,83 @@
+// Birleşik D (3) KTA-IADE ölçümü — veri test/devir-ktaiade-c-iade-kalemi.test.mjs'inkiyle AYNI (S1 / S2 alıştan iade 120 açık; M satıştan iade 120 açık; S2 Ocak geri ödemesi 50).
+// DUZEN=devirsiz (Dönem Kilidi K) | devirli (takas, OPTION). 05.01.2027'de okunur: Açık Faturalar (satırlar + özet), Alacak Yaşlandırma (S1 / S2 / M satırı), Genel Bakış fatura özeti,
+// cari kartları (bakiye, gecikmiş), M'nin borç sırası kalemleri, Mutabakat. Çıktı JSON (tek satır).
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+const ROOT = process.env.ROOT;
+const DUZEN = process.env.DUZEN || "devirsiz";
+const OPTION = process.env.OPTION || "borc-alacak";
+const imp = p => import(pathToFileURL(path.join(ROOT, p)).href);
+const { NOW, boot, must, restart, takas } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+const { buildObligations } = await imp("server/lib/obligation-queue.mjs");
+const { createObligationInput } = await imp("server/lib/obligation-input.mjs");
+const out = { DUZEN, OPTION, TZ: process.env.TZ || "" };
+const open = { cash: [], cheques: [], endorse: [], rest: "open" };
+let side;
+try {
+  side = await boot({ now: NOW });
+  let api = side.api;
+  const ids = {};
+  await must("kasa", api.post("/api/workspace/cash/opening", { amount: "5000", date: "2026-01-01" }));
+  const cari = async (name, type) => (await must(name, api.post("/api/workspace/accounts", { name, type }))).id;
+  ids.S1 = await cari("İade Tedarikçisi Bir", "supplier");
+  ids.S2 = await cari("İade Tedarikçisi İki", "supplier");
+  ids.M = await cari("İade Müşterisi", "customer");
+  if (process.env.EK) {
+    // EK=1: M'nin K'de açık bir satış faturası daha (vade 20.12) — satıştan iade kaleminin borç sırasındaki yeri ayırt edilsin (ders 59).
+    ids.M2 = await cari("İade Müşterisi İki", "customer");
+  }
+  const pesin = { cash: [{ amount: 240, method: "cash" }], cheques: [], endorse: [], rest: "none" };
+  const belge = async (kind, accountId, number) => must(kind, api.post("/api/workspace/invoices", { kind, number, accountId, issueDate: "2026-12-06", lines: [{ name: "Parça", qty: 2, unitPrice: 100, discountRate: 0, vatRate: 20 }], payment: pesin, force: true, cashForce: true }));
+  const iade = async (kind, original) => {
+    const det = await must("det", api.get(`/api/workspace/invoices/${original.id}`));
+    return must("iade", api.post("/api/workspace/invoices", { kind, originalId: original.id, issueDate: "2026-12-16", lines: [{ originLineId: det.lines[0].id, qty: 1 }], payment: open, force: true, cashForce: true }));
+  };
+  const a1 = await belge("purchase", ids.S1, "ALS-KTAIADE-C1");
+  const a2 = await belge("purchase", ids.S2, "ALS-KTAIADE-C2");
+  const s1 = await belge("sale", ids.M);
+  await iade("purchase_return", a1);
+  await iade("purchase_return", a2);
+  await iade("sale_return", s1);
+  if (process.env.EK) {
+    // M: K'de açık vadeli satış 600 (18.12, vade 20.12) + Ocak tahsilatı 200 (bağsız) — iade 120'nin borç sırasındaki yeri gecikmişi değiştirir.
+    await must("M açık satış", api.post("/api/workspace/invoices", { kind: "sale", accountId: ids.M, issueDate: "2026-12-18", lines: [{ name: "Ek", qty: 1, unitPrice: 500, discountRate: 0, vatRate: 20 }], payment: { ...open, dueDate: "2026-12-20" }, force: true }));
+  }
+  await must("Aralık KDV mahsubu", api.post("/api/workspace/tax/vat-offset", { month: "2026-12" }));
+  if (DUZEN === "devirsiz") {
+    await must("Dönem Kilidi K", api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
+  } else {
+    const { job } = await takas(api, { option: OPTION });
+    out.devir = job.state;
+    if (job.state !== "done") throw new Error(`devir durdu: ${JSON.stringify(job.nedenler || job).slice(0, 1200)}`);
+    side = await restart(side, { now: NOW });
+    api = side.api;
+  }
+  await must("S2 geri ödeme", api.post(`/api/workspace/accounts/${ids.S2}/entries`, { kind: "in", amount: "50", date: "2027-01-03", method: "cash", cashForce: true }));
+  if (process.env.EK) await must("M Ocak tahsilatı", api.post(`/api/workspace/accounts/${ids.M}/entries`, { kind: "in", amount: "200", date: "2027-01-03", method: "cash", cashForce: true }));
+  const name = new Map([[ids.S1, "S1"], [ids.S2, "S2"], [ids.M, "M"]]);
+  const af = await must("Açık Faturalar", api.get("/api/workspace/report-center/acik-faturalar"));
+  out.acikFaturalar = { satir: af.rows.map(row => [row[0], row[2], row[3], row[5], row[6], row[8]]), ozet: af.summary };
+  const ay = await must("Alacak Yaşlandırma", api.get("/api/workspace/report-center/alacak-yaslandirma"));
+  out.yaslandirma = { basliklar: ay.headers, satir: ay.rows };
+  const ov = await must("Genel Bakış", api.get("/api/workspace/overview"));
+  out.genelBakis = [ov.invoices?.openSale, ov.invoices?.overdueSale, ov.invoices?.openPurchase, ov.invoices?.overduePurchase];
+  out.kart = {};
+  for (const key of ["S1", "S2", "M"]) {
+    const card = await must("kart", api.get(`/api/workspace/accounts/${ids[key]}`));
+    out.kart[key] = { bakiye: Math.round(Number(card.totals?.balance ?? card.balance) * 100), gecikmis: Math.round(Number(card.totals?.overdueDebt) * 100) };
+    const r = buildObligations(createObligationInput({ store: side.server.app.store }).accountInput(ids[key], "2027-01-05"));
+    out.kart[key].kalem = r.items.filter(item => item.remaining > 0.005).map(item => [item.kind, item.side, item.vade, Math.round(item.remaining * 100)]);
+    out.kart[key].gecikmisSira = Math.round(r.overdue("2027-01-05").amount * 100);
+  }
+  const integ = await must("Mutabakat", api.get("/api/workspace/ledger/integrity"));
+  out.mutabakat = (integ.checks || []).filter(check => check.ok === false).map(check => `${check.code}:${check.count}`);
+  out.devirSatirlari = side.server.app.store.all("SELECT account_id AS a, kind, amount, note, due_date AS due, COALESCE(devir_role, '') AS rol FROM account_entries WHERE devir_run <> '' ORDER BY account_id, id").map(row => [name.get(row.a) || row.a.slice(0, 8), row.kind, row.amount, row.note, row.due, row.rol]);
+} catch (error) {
+  out.hata = String(error?.stack || error).slice(0, 1500);
+} finally {
+  try {
+    await side?.server?.app?.close?.();
+  } catch {}
+}
+console.log(JSON.stringify(out));
+process.exit(0);

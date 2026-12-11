@@ -1,0 +1,36 @@
+== gg243-dar2-ekran 11:14:19 yuk 6.46
+[kanit] ktaiade-e2e-gg243-dar2-ekran: GEÇTİ · çıkış 0 · 21/21 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit dcf0c49 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== senaryo-215 11:14:27 yuk 6.31
+[kanit] ktaiade-e2e-senaryo-215: GEÇTİ · çıkış 0 · 73/73 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit dcf0c49 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== senaryo-217 11:15:50 yuk 5.22
+[kanit] ktaiade-e2e-senaryo-217: GEÇTİ · çıkış 0 · 65/65 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit dcf0c49 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== senaryo-224 11:17:01 yuk 5.13
+[kanit] ktaiade-e2e-senaryo-224: GEÇTİ · çıkış 0 · 69/69 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit dcf0c49 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== senaryo-c7b-tur3-250 11:18:13 yuk 4.18
+[kanit] ktaiade-e2e-senaryo-c7b-tur3-250: GEÇTİ · çıkış 0 · 39/39 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit dcf0c49 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== senaryo-d5t3-b5 11:21:53 yuk 6.25
+[kanit] ktaiade-e2e-senaryo-d5t3-b5: GEÇTİ · çıkış 0 · 25/25 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit dcf0c49 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== senaryo-defter-243 11:22:35 yuk 8.53
+[kanit] ktaiade-e2e-senaryo-defter-243: GEÇTİ · çıkış 0 · 33/33 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit dcf0c49 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== senaryo-dkfix-250 11:23:09 yuk 8.47
+[kanit] ktaiade-e2e-senaryo-dkfix-250: GEÇTİ · çıkış 0 · 21/21 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit dcf0c49 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== senaryo-fatura-243 11:24:40 yuk 7.23
+[kanit] ktaiade-e2e-senaryo-fatura-243: GEÇTİ · çıkış 0 · 61/61 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit dcf0c49 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== senaryo-izt-250 11:25:48 yuk 5.88
+[kanit] ktaiade-e2e-senaryo-izt-250: GEÇTİ · çıkış 0 · 20/20 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit dcf0c49 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== senaryo-izt2-250 11:27:54 yuk 3.33
+[kanit] ktaiade-e2e-senaryo-izt2-250: GEÇTİ · çıkış 0 · 24/24 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit dcf0c49 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== senaryo-kilit4b3-252 11:31:05 yuk 4.13
+[kanit] ktaiade-e2e-senaryo-kilit4b3-252: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit dcf0c49 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== senaryo-ktaiade-iade-devir-252 11:31:22 yuk 4.04
+[kanit] ktaiade-e2e-senaryo-ktaiade-iade-devir-252: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 3/4 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit dcf0c49 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== ui-ux-217 11:31:27 yuk 4.60
+[kanit] ktaiade-e2e-ui-ux-217: GEÇTİ · çıkış 0 · 407/407 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit dcf0c49 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== uiux-244-ux9-ux10 11:34:31 yuk 3.01
+[kanit] ktaiade-e2e-uiux-244-ux9-ux10: GEÇTİ · çıkış 0 · 74/74 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit dcf0c49 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== uiux-b-243 11:35:39 yuk 3.87
+[kanit] ktaiade-e2e-uiux-b-243: GEÇTİ · çıkış 0 · 58/58 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit dcf0c49 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== yuruyus-s229-250 11:36:26 yuk 3.48
+[kanit] ktaiade-e2e-yuruyus-s229-250: BAŞARISIZ (özet satırı tanınmadı) · çıkış 1 · özet yok · commit dcf0c49 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+silinen 6 kalan 507
+== e2e bitti 11:36:26

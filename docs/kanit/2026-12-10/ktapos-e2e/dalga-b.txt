@@ -1,0 +1,16 @@
+senaryo-d5-v251-devir-252 yeni Europe/Istanbul başladı 09:19:17 · yük 12.15 7.29 3.62
+senaryo-d5-v251-devir-252 yeni Europe/Istanbul çıkış 0 09:19:40 ·   ✓ sayfa hatası yok () senaryo-d5-v251-devir-252: 17 denetim geçti, 0 başarısız 
+senaryo-d5t2-devirsiz yeni Europe/Istanbul başladı 09:19:40 · yük 12.20 7.70 3.86
+senaryo-d5t2-devirsiz yeni Europe/Istanbul çıkış 0 09:41:26 ·   ✓ sayfa hatası yok () senaryo-d5t2-devirsiz: 23 denetim geçti, 0 başarısız 
+senaryo-d5t2-v251 yeni Europe/Istanbul başladı 09:41:26 · yük 8.41 7.33 5.17
+senaryo-d5t2-v251 yeni Europe/Istanbul çıkış 0 09:59:58 ·   ✓ sayfa hatası yok () senaryo-d5t2-v251: 24 denetim geçti, 0 başarısız 
+senaryo-d5t2-yenile yeni Europe/Istanbul başladı 09:59:58 · yük 10.97 4.69 4.59
+senaryo-d5t2-yenile yeni Europe/Istanbul çıkış 0 10:01:37 ·   ✓ sayfa hatası yok () senaryo-d5t2-yenile: 73 denetim geçti, 0 başarısız 
+senaryo-d5t3-001 yeni Europe/Istanbul başladı 10:01:37 · yük 17.91 8.89 6.12
+senaryo-d5t3-001 yeni Europe/Istanbul çıkış 0 10:02:51 ·   ✓ sayfa hatası yok () senaryo-d5t3-001: 72 denetim geçti, 0 başarısız 
+senaryo-d5t3-b5 yeni Europe/Istanbul başladı 10:02:51 · yük 17.46 10.74 6.97
+senaryo-d5t3-b5 yeni Europe/Istanbul çıkış 0 10:03:48 ·   ✓ C sayfa hatası yok () senaryo-d5t3-b5: 25 denetim geçti, 0 başarısız 
+senaryo-d5t3-bekleme yeni Europe/Istanbul başladı 10:03:48 · yük 16.03 11.48 7.45
+senaryo-d5t3-bekleme yeni Europe/Istanbul çıkış 0 10:28:57 ·   ✓ sayfa hatası yok () senaryo-d5t3-bekleme: 21 denetim geçti, 0 başarısız 
+senaryo-d5t3-v251 yeni Europe/Istanbul başladı 10:28:57 · yük 3.78 2.74 4.82
+senaryo-d5t3-v251 yeni Europe/Istanbul çıkış 0 10:29:27 ·   ✓ sayfa hatası yok () senaryo-d5t3-v251: 20 denetim geçti, 0 başarısız 

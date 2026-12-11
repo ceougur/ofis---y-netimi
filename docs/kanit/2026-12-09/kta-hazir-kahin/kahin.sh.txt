@@ -1,0 +1,22 @@
+#!/bin/bash
+# KTA-HAZIR kâhin koşusu: kahin.sh "<kökler: eski yeni>" "<TZ'ler>" — her kök × TZ × (kahin-cari, kahin-defter); ham çıktı + çıkış kodu kanıt klasörüne.
+KD=/tmp/claude-0/s/464153500745/scratchpad/kta-hazir/kanit-kahin
+mkdir -p "$KD" /dev/shm/kta-hazir-tmp || exit 1
+SON=0
+for k in $1; do
+  if [ "$k" = eski ]; then KOK=/root/destek-ortam/kta-hazir-eski; else KOK=/home/user/ofis---y-netimi/.claude/worktrees/agent-a01d1b56ed0b84622; fi
+  for TZV in $2; do
+    T=$(echo "$TZV" | tr / _)
+    for s in cari defter; do
+      O=$KD/kta-hazir-kahin-$s-$k-$T.log
+      echo "== $k $TZV kahin-$s $(date -u +%H:%M:%S) yük $(cut -d' ' -f1-3 /proc/loadavg) · bellek kullanılabilir $(free -g | awk '/Mem/{print $7}') GB"
+      ( cd "$KOK" && TZ=$TZV TMPDIR=/dev/shm/kta-hazir-tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 timeout -k 5 1700 node --disable-warning=ExperimentalWarning test/bagimsiz/$s/kos.mjs ) > "$O" 2>&1
+      C=$?
+      echo "== $k $TZV kahin-$s çıkış $C $(date -u +%H:%M:%S)"
+      echo "ÇIKIŞ $C" >> "$O"
+      tail -4 "$O" | cut -c1-300
+      [ $C -ne 0 ] && SON=$C
+    done
+  done
+done
+exit $SON

@@ -1,0 +1,27 @@
+M1-iade-yonu-ters UTC 1 {'tests': '28', 'pass': '27', 'fail': '1', 'cancelled': '0'}
+M1-iade-yonu-ters Istanbul 1 {'tests': '28', 'pass': '27', 'fail': '1', 'cancelled': '0'}
+M2-kalan-yerine-kalem-tutari UTC 1 {'tests': '28', 'pass': '27', 'fail': '1', 'cancelled': '0'}
+M2-kalan-yerine-kalem-tutari Istanbul 1 {'tests': '28', 'pass': '27', 'fail': '1', 'cancelled': '0'}
+M3-fatura-durumu-yerine-net-gecis UTC 1 {'tests': '28', 'pass': '25', 'fail': '3', 'cancelled': '0'}
+M3-fatura-durumu-yerine-net-gecis Istanbul 1 {'tests': '28', 'pass': '25', 'fail': '3', 'cancelled': '0'}
+M4-arsiv-basvurusu-devir-calismasiyla UTC 1 {'tests': '28', 'pass': '25', 'fail': '3', 'cancelled': '0'}
+M4-arsiv-basvurusu-devir-calismasiyla Istanbul 1 {'tests': '28', 'pass': '25', 'fail': '3', 'cancelled': '0'}
+M5-arsivdeki-onceki-iade-sayilmaz UTC 1 {'tests': '28', 'pass': '23', 'fail': '5', 'cancelled': '0'}
+M5-arsivdeki-onceki-iade-sayilmaz Istanbul 1 {'tests': '28', 'pass': '23', 'fail': '5', 'cancelled': '0'}
+M6-iade-acik-kaleme-baglanmaz UTC 1 {'tests': '28', 'pass': '23', 'fail': '5', 'cancelled': '0'}
+M6-iade-acik-kaleme-baglanmaz Istanbul 1 {'tests': '28', 'pass': '23', 'fail': '5', 'cancelled': '0'}
+M7-iade-etiketi-ters UTC 1 {'tests': '28', 'pass': '26', 'fail': '2', 'cancelled': '0'}
+M7-iade-etiketi-ters Istanbul 1 {'tests': '28', 'pass': '26', 'fail': '2', 'cancelled': '0'}
+M8-kapsayan-kart-payi-sayilmaz UTC 0 {'tests': '28', 'pass': '28', 'fail': '0', 'cancelled': '0'}
+M8-kapsayan-kart-payi-sayilmaz Istanbul 0 {'tests': '28', 'pass': '28', 'fail': '0', 'cancelled': '0'}
+M9-iade-kalemi-acik-faturalara-girmez UTC 1 {'tests': '28', 'pass': '27', 'fail': '1', 'cancelled': '0'}
+M9-iade-kalemi-acik-faturalara-girmez Istanbul 1 {'tests': '28', 'pass': '27', 'fail': '1', 'cancelled': '0'}
+M1-iade-yonu-ters YAKALANDI
+M2-kalan-yerine-kalem-tutari YAKALANDI
+M3-fatura-durumu-yerine-net-gecis YAKALANDI
+M4-arsiv-basvurusu-devir-calismasiyla YAKALANDI
+M5-arsivdeki-onceki-iade-sayilmaz YAKALANDI
+M6-iade-acik-kaleme-baglanmaz YAKALANDI
+M7-iade-etiketi-ters YAKALANDI
+M8-kapsayan-kart-payi-sayilmaz YAŞADI
+M9-iade-kalemi-acik-faturalara-girmez YAKALANDI

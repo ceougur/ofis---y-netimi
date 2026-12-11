@@ -1,0 +1,222 @@
+[
+ {
+  "mutant": "M1-B-net",
+  "dosya": "server/routes/ledger.mjs",
+  "cikis": 1,
+  "tests": 25,
+  "pass": 20,
+  "fail": 5,
+  "cancelled": 0,
+  "sure_sn": 47,
+  "ilk_kirmizi": [
+   "not ok 3 - borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)",
+   "not ok 8 - sadece-bakiye: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)",
+   "not ok 1 - KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden"
+  ],
+  "olduruldu": true,
+  "tz": "UTC"
+ },
+ {
+  "mutant": "M2-ters-satir-yok",
+  "dosya": "server/routes/ledger.mjs",
+  "cikis": 1,
+  "tests": 25,
+  "pass": 2,
+  "fail": 1,
+  "cancelled": 22,
+  "sure_sn": 16,
+  "ilk_kirmizi": [
+   "not ok 1 - ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda",
+   "not ok 2 - borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok",
+   "not ok 3 - borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)"
+  ],
+  "olduruldu": true,
+  "tz": "UTC"
+ },
+ {
+  "mutant": "M3-komisyon-iki-kez",
+  "dosya": "server/routes/ledger.mjs",
+  "cikis": 1,
+  "tests": 25,
+  "pass": 2,
+  "fail": 1,
+  "cancelled": 22,
+  "sure_sn": 12,
+  "ilk_kirmizi": [
+   "not ok 1 - ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda",
+   "not ok 2 - borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok",
+   "not ok 3 - borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)"
+  ],
+  "olduruldu": true,
+  "tz": "UTC"
+ },
+ {
+  "mutant": "M4-liste-izi-sayar",
+  "dosya": "server/routes/accounts.mjs",
+  "cikis": 1,
+  "tests": 25,
+  "pass": 2,
+  "fail": 1,
+  "cancelled": 22,
+  "sure_sn": 13,
+  "ilk_kirmizi": [
+   "not ok 1 - ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda",
+   "not ok 2 - borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok",
+   "not ok 3 - borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)"
+  ],
+  "olduruldu": true,
+  "tz": "UTC"
+ },
+ {
+  "mutant": "M5-kart-izi-sayar",
+  "dosya": "server/lib/accounts.mjs",
+  "cikis": 1,
+  "tests": 25,
+  "pass": 21,
+  "fail": 4,
+  "cancelled": 0,
+  "sure_sn": 33,
+  "ilk_kirmizi": [
+   "not ok 5 - borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)",
+   "not ok 10 - sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)",
+   "not ok 1 - KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden"
+  ],
+  "olduruldu": true,
+  "tz": "UTC"
+ },
+ {
+  "mutant": "M6-kart-acilisi-azalmaz",
+  "dosya": "server/lib/devir/apply.mjs",
+  "cikis": 1,
+  "tests": 25,
+  "pass": 17,
+  "fail": 8,
+  "cancelled": 0,
+  "sure_sn": 32,
+  "ilk_kirmizi": [
+   "not ok 3 - borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)",
+   "not ok 5 - borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)",
+   "not ok 8 - sadece-bakiye: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)"
+  ],
+  "olduruldu": true,
+  "tz": "UTC"
+ },
+ {
+  "mutant": "M7-yaslandirma-ozet",
+  "dosya": "server/lib/receivable-aging.mjs",
+  "cikis": 1,
+  "tests": 25,
+  "pass": 21,
+  "fail": 4,
+  "cancelled": 0,
+  "sure_sn": 30,
+  "ilk_kirmizi": [
+   "not ok 5 - borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)",
+   "not ok 10 - sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)",
+   "not ok 1 - KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden"
+  ],
+  "olduruldu": true,
+  "tz": "UTC"
+ },
+ {
+  "mutant": "M8-mutabakat-519",
+  "dosya": "server/lib/integrity.mjs",
+  "cikis": 1,
+  "tests": 25,
+  "pass": 2,
+  "fail": 1,
+  "cancelled": 22,
+  "sure_sn": 15,
+  "ilk_kirmizi": [
+   "not ok 1 - ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda",
+   "not ok 2 - borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok",
+   "not ok 3 - borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)"
+  ],
+  "olduruldu": true,
+  "tz": "UTC"
+ },
+ {
+  "mutant": "M9-desteklenmeyen-durdurmaz",
+  "dosya": "server/lib/devir/preflight.mjs",
+  "cikis": 1,
+  "tests": 25,
+  "pass": 24,
+  "fail": 1,
+  "cancelled": 0,
+  "sure_sn": 36,
+  "ilk_kirmizi": [
+   "not ok 2 - ön izleme DURDURUR: 'pos-bekleyen-kismi' — ne oldu (POS, tarih, tutar, neden), neden, ne yapmalı, nereye; iç kod / İngilizce yok",
+   "not ok 3 - KTA-X — bu sürümde yeni yıla taşınamayan alt durum devri durdurur (açık Türkçe cümle)"
+  ],
+  "olduruldu": true,
+  "tz": "UTC"
+ },
+ {
+  "mutant": "M10-tahsilat-izi-sayar",
+  "dosya": "server/lib/accounts.mjs",
+  "cikis": 1,
+  "tests": 25,
+  "pass": 21,
+  "fail": 4,
+  "cancelled": 0,
+  "sure_sn": 31,
+  "ilk_kirmizi": [
+   "not ok 5 - borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)",
+   "not ok 10 - sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)",
+   "not ok 1 - KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden"
+  ],
+  "olduruldu": true,
+  "tz": "UTC"
+ },
+ {
+  "mutant": "M11-K-gunu-acilis",
+  "dosya": "server/routes/ledger.mjs",
+  "cikis": 1,
+  "tests": 25,
+  "pass": 2,
+  "fail": 1,
+  "cancelled": 22,
+  "sure_sn": 13,
+  "ilk_kirmizi": [
+   "not ok 1 - ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda",
+   "not ok 2 - borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok",
+   "not ok 3 - borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)"
+  ],
+  "olduruldu": true,
+  "tz": "UTC"
+ },
+ {
+  "mutant": "M12-iz-budanir",
+  "dosya": "server/lib/devir/apply.mjs",
+  "cikis": 1,
+  "tests": 25,
+  "pass": 2,
+  "fail": 1,
+  "cancelled": 22,
+  "sure_sn": 12,
+  "ilk_kirmizi": [
+   "not ok 1 - ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda",
+   "not ok 2 - borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok",
+   "not ok 3 - borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)"
+  ],
+  "olduruldu": true,
+  "tz": "UTC"
+ },
+ {
+  "mutant": "M13-iz-devir-net-grubuna",
+  "dosya": "server/routes/ledger.mjs",
+  "cikis": 1,
+  "tests": 25,
+  "pass": 2,
+  "fail": 1,
+  "cancelled": 22,
+  "sure_sn": 12,
+  "ilk_kirmizi": [
+   "not ok 1 - ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda",
+   "not ok 2 - borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok",
+   "not ok 3 - borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)"
+  ],
+  "olduruldu": true,
+  "tz": "UTC"
+ }
+]

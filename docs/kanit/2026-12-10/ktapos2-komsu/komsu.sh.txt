@@ -1,0 +1,10 @@
+#!/bin/bash
+# KTA-POS2 komşu koşusu (ders 10 / 58 / 60). Çağrı: bash komsu.sh <kök> <liste dosyası> <ad> <TZ>
+# Her parça ayrı kanıt (kanit.mjs kos); yük sarıcısının paylaşılan tarafında. Liste satırları test/... yolları.
+K=$1; LISTE=$2; AD=$3; TZV=$4
+cd "$K" || exit 1
+mapfile -t F < "$LISTE"
+echo "$AD başladı $(date -u +%H:%M:%S) · ${#F[@]} dosya · yük $(cut -d' ' -f1-3 /proc/loadavg)"
+TZ=$TZV TMPDIR=/root/destek-ortam/ktapos2/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=/root/destek-ortam/ktapos2/kanit YUK_KILIT_BEKLE=6000 \
+  bash /root/destek-ortam/yuk-kilit.sh node tools/kanit.mjs kos "$AD" -- node --disable-warning=ExperimentalWarning --test --test-concurrency=2 "${F[@]}" > "/root/destek-ortam/ktapos2/komsu/$AD.log" 2>&1
+echo "$AD bitti $(date -u +%H:%M:%S) çıkış $? · $(tail -1 /root/destek-ortam/ktapos2/komsu/$AD.log | cut -c1-300)"

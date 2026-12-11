@@ -1,0 +1,32 @@
+{
+  "ad": "kta-hazir-komsu-p3b-Europe_Istanbul",
+  "komut": "node --test --test-reporter=tap --test-concurrency=1 test/inceleme-222.test.mjs test/inceleme-226-2.test.mjs test/inceleme-226.test.mjs test/is-akisi.test.mjs test/iz1-kasa-acilis.test.mjs test/izt-izleyen-tur-250.test.mjs test/izt2-izleyen-tur-250.test.mjs test/izt3-kapi-rowid-250.test.mjs test/izt3-stok-iade-canli-250.test.mjs test/izt4-s255-bagli-odeme-250.test.mjs test/kanit-araci.test.mjs test/kapama-ks7-245.test.mjs test/kapama-rastgele-223.test.mjs test/kapanis-zamanlayici-248.test.mjs test/kapi-uyari-245.test.mjs test/kart-faizi-250.test.mjs test/kasa-acilis-b6-250.test.mjs test/kasa-acilis-iz-250.test.mjs test/kasa-acilis-kimlik-b7-250.test.mjs test/kasa-acilis-once-250.test.mjs test/kasa-acilis-uyari-artis-250.test.mjs test/kayit-tahsilat-244.test.mjs test/kdv-ozeti-devreden-251.test.mjs test/kdv-ozeti-kayitsiz-atlama-252.test.mjs test/kilit-bm-t5-3-251.test.mjs test/kilit-izi-alanlar-250.test.mjs test/kilit-s-kd2-3-251.test.mjs test/kilit-s-kd3-1-251.test.mjs test/kilit-s-t4-1-251.test.mjs test/kilit2-bag-izi-251.test.mjs test/kilit2-devir-sonradan-kilit-251.test.mjs test/kilit2-ileti-adimlari-251.test.mjs test/kilit2-s-sur-1-251.test.mjs test/kilit2-s-t4-1-k-251.test.mjs test/kilit3-s255-kilit-252.test.mjs test/kilit3-sk65-252.test.mjs test/kilit3-zincir-252.test.mjs test/kilit4a-s-kldk-1-252.test.mjs test/kilit4b1-tablo-252.test.mjs test/kilit4b2-iade-mahsup-252.test.mjs test/kilit4b3-devir-mahsup-252.test.mjs test/kilit4b3-iade-kart-252.test.mjs test/kilit4b4-iade-kart-252.test.mjs test/kullanici-yetki-210.test.mjs test/kural-farki-kapi-disi-250.test.mjs test/kural-farki-yil-250.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/maliyet-bagsizlik.test.mjs",
+  "commit": "a09f4f00ebfef3d5247570893804ac85fcc3e914",
+  "dal": "worktree-agent-a01d1b56ed0b84622",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T02:24:50.746Z",
+  "sure_sn": 349.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 668,
+    "gecen": 668,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/kta-hazir/kanit/2026-12-10/kta-hazir-komsu-p3b-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a01d1b56ed0b84622",
+  "ham_cikti_sha256": "5bd46fe0c045d2cd6fe7ce538600c44387e4a2c10470dead27055657e5fb3459",
+  "ham_cikti_bayt": 349486
+}

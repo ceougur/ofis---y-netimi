@@ -1,0 +1,32 @@
+{
+  "ad": "ktapos-birlesik2-UTC",
+  "komut": "node --test test/banka-210-post-statik.test.mjs test/devir-d3-ileti-tum.test.mjs test/devir-d3-ileti.test.mjs test/devir-d4a6-iletiler.test.mjs test/devir-d4a8-kdv-mahsup.test.mjs test/devir-d4b1-durma.test.mjs test/devir-d4b2-takas.test.mjs test/devir-hiz-onizleme.test.mjs test/devir-kta-x-pos.test.mjs test/devir-ktaiade-a-acik.test.mjs test/devir-ktaiade-b-alis.test.mjs test/devir-ktaiade-b-iade.test.mjs test/devir-ktaiade-b-v251.test.mjs test/devir-ktaiade-b-yenile.test.mjs test/devir-ktaiade-c-iade-kalemi.test.mjs test/devir-ktapos.test.mjs test/devir-ktb-kilit-cari.test.mjs test/devir-ktb-o2-iki-sirket.test.mjs test/devir-ktb-sirayla-mahsup.test.mjs test/devir-ktb-tur11-kabul.test.mjs test/kta2-d81-iade-bag-252.test.mjs test/kta2-devir-denetimi-ileti-252.test.mjs test/kta2-devirli-cari-silme-252.test.mjs test/kta2-kc37-pos-iade-252.test.mjs test/kta2-kdv-mahsup-sonrasi-252.test.mjs test/kta2-yenile-denetim-252.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T10:53:55.455Z",
+  "sure_sn": 160.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 204,
+    "gecen": 204,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../ktapos/kanit/2026-12-10/ktapos-birlesik2-UTC.log",
+  "klasor": "/root/destek-ortam/ktapos-birlesik",
+  "ham_cikti_sha256": "32158990228ce3127dc3f926584172a0c5d20a1ba5a3b95cd39788c6cd216963",
+  "ham_cikti_bayt": 143794
+}

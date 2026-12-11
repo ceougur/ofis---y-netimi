@@ -1,0 +1,14 @@
+diff --git a/server/lib/devir/renew.mjs b/server/lib/devir/renew.mjs
+index d26fed814..c6a9b6ac3 100644
+--- a/server/lib/devir/renew.mjs
++++ b/server/lib/devir/renew.mjs
+@@ -314,7 +314,9 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
+   const plan = { ...newPlan, newYear: { ...newPlan.newYear, baglar: links } };
+   // 6. Yeni açılışlar devrin KENDİ yazımıyla (yeni çalışma kimliği). Kilit: yeni yılın bugünkü kilidi.
+   const liveLock = services.period.lockedUntil() || "";
++  if (process.env.DKD2_MUT === "plan") { const c = (plan.newYear?.cariler || []).find(x => (x.satirlar || []).length); if (c) { const i = c.satirlar.length - 1; c.satirlar[i] = { ...c.satirlar[i], tutarMinor: c.satirlar[i].tutarMinor + 100 }; } }
+   const yazim = writeOpenings(store, services, { K, plan, runId, user, at, liveLock });
++  if (process.env.DKD2_MUT === "kurus") store.run("UPDATE main.account_entries SET amount = amount + 0.004 WHERE rowid = (SELECT MIN(rowid) FROM main.account_entries WHERE devir_run = ?)", runId);
+   // KDV Özeti detayı (budamada yazılır; yeni yıl dosyasında ≤K fatura yok) yeni planın yeni yıl çıktısından.
+   if (has(store, "vat_invoice_openings")) {
+     const cols = columnsOf(store, "vat_invoice_openings").map(col => `"${col}"`).join(", ");

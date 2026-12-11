@@ -1,0 +1,28 @@
+import json, sys
+B = "/root/destek-ortam/birlesik-d"
+tz = sys.argv[1] if len(sys.argv) > 1 else "UTC"
+KEYS = ("bakiye", "gecikmis", "gecikmisSira", "supheli")
+for t in ["eski", "yeni"]:
+    try:
+        d = json.load(open(f"{B}/ktb-{t}-{tz}.json"))
+    except Exception as e:
+        print(t, "okunamadı", e); continue
+    if "hata" in d:
+        print(t, "HATA", d["hata"][:800]); continue
+    print("==", t, tz)
+    print(d["devirsiz"]["yaslandirma"]["basliklar"])
+    for k in ["devirsiz", "borc-alacak", "sadece-bakiye"]:
+        r = d[k]
+        rows = {row[0]: row for row in r["yaslandirma"]["satir"]}
+        print(k, "Şüpheli:", rows.get("Şüpheli Müşteri"))
+        print("  supheliSatir", r["supheliSatir"])
+        print("  kart", r["kart"].get("Şüpheli Müşteri"))
+    for k in ["borc-alacak", "sadece-bakiye"]:
+        a = d["devirsiz"]; b = d[k]
+        ra = {row[0]: row[:7] + row[8:] for row in a["yaslandirma"]["satir"]}
+        rb = {row[0]: row[:7] + row[8:] for row in b["yaslandirma"]["satir"]}
+        dif = sorted(n for n in set(ra) | set(rb) if ra.get(n) != rb.get(n))
+        kd = sorted(n for n in a["kart"] if {x: a["kart"][n][x] for x in KEYS} != {x: b["kart"].get(n, {}).get(x) for x in KEYS})
+        nk = sorted(set(a["nakit"]) ^ set(b["nakit"]))
+        print(k, "yaşl. fark:", dif, "| özet devirsiz", a["yaslandirma"]["ozet"], "devirli", b["yaslandirma"]["ozet"])
+        print("   kart fark:", kd, "| nakit fark:", nk[:8])

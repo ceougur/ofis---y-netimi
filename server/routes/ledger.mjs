@@ -149,10 +149,17 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       // 2.5.2 D4a TUR 4 (BM-D4A2-AK-2 (a) + (d)): süzgeçli kurulumda (kapı) sorgu AYNI süzgeçle (okunan satırların kimlik kümesi — birincil anahtar) sınırlı; durum kolonunun
       // dizini kapatılır (X: tekli + → kısmi dizin seçilmez). Süzgeçsizde kısmi dizin (yalnız devir satırları; devirsiz dosyada boş). Satırlar sıkı okumayla (all → leanAll, Ç3 kuralı).
       if (hasColumn("account_entries", "devir_run") && out.accountEntries.length) {
-        const devirRows = new Set(all(`SELECT e.id FROM account_entries e WHERE ${X}e.devir_run <> ''${where("e", entryKeys, "AND")}`, wanted(set?.parties, set?.entries, set?.cheques)).map(row => row.id));
+        // KTA-X: devir_role 'pos' = K'de bankaya geçmemiş POS kaydının ≤K izi (lib/devir/apply.mjs keepPosTrace) — açılış satırı değil; aşağıdaki POS izi bloğu K+1 açılışına çevirir.
+        const roleOf = hasColumn("account_entries", "devir_role") ? "e.devir_role" : "''";
+        const devirRoles = new Map(all(`SELECT e.id, ${roleOf} AS role FROM account_entries e WHERE ${X}e.devir_run <> ''${where("e", entryKeys, "AND")}`, wanted(set?.parties, set?.entries, set?.cheques)).map(row => [row.id, row.role]));
+        const devirRows = new Set([...devirRoles.keys()]);
         if (devirRows.size) {
           for (const row of out.accountEntries) {
             if (!devirRows.has(row.id)) continue;
+            if (devirRoles.get(row.id) === "pos") {
+              row.posTrace = 1;
+              continue;
+            }
             row.isOpening = 1;
             row.devir = 1;
             if (row.kind === "in") row.kind = "credit";
@@ -234,7 +241,7 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
         const devirPlans = new Map(
           leanAll(
             store,
-            `SELECT p.id, p.devir_open_minor AS openMinor, COALESCE((SELECT MIN(e.date) FROM plan_entries e WHERE e.plan_id = p.id AND e.devir_run <> ''), '') AS devirDate
+            `SELECT p.id, p.devir_open_minor AS openMinor, COALESCE((SELECT MIN(e.date) FROM plan_entries e WHERE e.plan_id = p.id AND e.devir_run <> '' AND e.opening = 1), '') AS devirDate
              FROM plans p WHERE ${X}p.devir_run <> ''${scope ? " AND p.id IN (SELECT value FROM json_each(?))" : ""}`,
             ...(scope ? [JSON.stringify(scope)] : []),
           ).map(row => [row.id, row]),
@@ -262,7 +269,8 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
           // Devir açılış satırı yalnız devir kartında (apply.mjs: kart başına tek satır) → kart kümesi boşsa sorgu yok; süzgeçte okunan kartlarla sınırlı.
           const cards = filter ? [...new Set(out.planEntries.map(entry => entry.planId))] : null;
           const devirEntries = devirPlans.size
-            ? new Set(leanAll(store, `SELECT e.id FROM plan_entries e WHERE ${X}e.devir_run <> ''${cards ? " AND e.plan_id IN (SELECT value FROM json_each(?))" : ""}`, ...(cards ? [JSON.stringify(cards)] : [])).map(row => row.id))
+            // KTA-X: ≤ devir tabanı tarihli devir_run'lı taksit satırı açılış değil, bekleyen POS kaydının izidir (aşağıdaki POS izi bloğu K+1 açılışına çevirir) — burada süzülmez.
+            ? new Set(leanAll(store, `SELECT e.id FROM plan_entries e WHERE ${X}e.devir_run <> '' AND e.date > ?${cards ? " AND e.plan_id IN (SELECT value FROM json_each(?))" : ""}`, base, ...(cards ? [JSON.stringify(cards)] : [])).map(row => row.id))
             : new Set();
           if (devirEntries.size) out.planEntries = out.planEntries.filter(entry => !devirEntries.has(entry.id));
         }
@@ -447,6 +455,68 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       }
       if (opened.length) out.vouchers = [...(out.vouchers || []), ...opened];
     }
+    // KTA-X (S-D4A11-2 = A — kullanıcı 04.12.2026 17:14 UTC; BM-D4A13-1 (1)): K'de bankaya geçmemiş POS kaydının yeni yılda kalan ≤K izi (cari satırı devir_role 'pos'; taksit kartı satırı
+    // devir_run dolu ve ≤ devir tabanı) defterde KAYNAK SATIRI DEĞİLDİR — carinin payı devrin cari açılışında. İz satırı devrin gününde (K+1) TEK açılış maddesidir: B 108.POS brüt / A 519
+    // (iade izi ters yön; açılış sınıfı). Kaydın ≤K'de yazılmış satış günü komisyonu (lib/bank/pos-commission.mjs — yalnız BSMV / vergisiz kip; ödeme kuruluşunda yok) K+1'e taşınır ve
+    // karşılığı 519 olur: B 519 / A 108.POS (ters satır). Böylece 108.POS'un K+1 bakiyesi = K defter bakiyesi (net), yeni yılın banka aktarımı devirsizdeki gibi 108'i kapatır, komisyon
+    // ikinci kez gidere yazılmaz. Süzgeçli kurulumda (kapı) yalnız okunan satırlar / olaylar (beklenenler — money-lines groups — AYNI süzgeçle). Devirsiz dosyada taban yok → dal girilmez.
+    const posBase = period?.devirBase?.() || "";
+    if (posBase) {
+      const opened = [];
+      const day = nextDayOf(posBase);
+      const traceVoucher = (row, kind) => {
+        const minor = Math.round(Math.abs(Number(row.amount) || 0) * 100);
+        if (!minor) return;
+        const { account, sub } = moneyAccount(row.method, row.ref, out.refs);
+        const inflow = kind !== "out";
+        opened.push({
+          id: `devir-pos:${row.id}`, seq: FREE_SEQ + Number(row.seq), date: day, cls: "opening", label: "Devir Açılışı", text: `Devir · Bankaya Geçmemiş POS ${inflow ? "Tahsilatı" : "İadesi"}`,
+          lines: [
+            { account, sub, party: "", debit: inflow ? minor : 0, credit: inflow ? 0 : minor },
+            { account: "519", sub: "", party: "", debit: inflow ? 0 : minor, credit: inflow ? minor : 0 },
+          ],
+        });
+      };
+      if (out.accountEntries.some(row => row.posTrace)) {
+        for (const row of out.accountEntries) if (row.posTrace) traceVoucher(row, row.kind);
+        out.accountEntries = out.accountEntries.filter(row => !row.posTrace);
+      }
+      // KTA-POS2 (S-KTAPOS-2 = A; göç 67): kayıt (dosya) tahsilatının (payments) ve stok satışının (stock_moves) bekleyen POS izi de aynı açılış maddesi — kaynak satırı değil
+      // (kayıt tahsilatının ≤K payı 336.90 açılışında — payment_openings; stok satışının geliri / stoku ≤K'de kaldı). Küçük ayrı sorgu (kısmi dizin; ders 47 — satırlara kolon eklenmez).
+      // Stok satışı çıkış (kind 'out') = tahsilat; giriş izi (olmamalı) ters yön.
+      for (const [list, table, kindOf] of [["payments", "payments", () => "in"], ["stockMoves", "stock_moves", row => (row.kind === "out" ? "in" : "out")]]) {
+        if (!(out[list] || []).length || !hasColumn(table, "devir_role")) continue;
+        const loaded = filter ? JSON.stringify(out[list].map(row => row.id)) : null;
+        const traced = new Set(leanAll(store, `SELECT t.id FROM ${table} t WHERE ${X}t.devir_role = 'pos'${loaded ? " AND t.id IN (SELECT value FROM json_each(?))" : ""}`, ...(loaded ? [loaded] : [])).map(row => row.id));
+        if (!traced.size) continue;
+        for (const row of out[list]) if (traced.has(row.id)) traceVoucher(row, kindOf(row));
+        out[list] = out[list].filter(row => !traced.has(row.id));
+      }
+      if (out.planEntries.length && hasColumn("plan_entries", "devir_run")) {
+        const loaded = filter ? JSON.stringify(out.planEntries.map(row => row.id)) : null;
+        const traced = new Set(leanAll(store, `SELECT e.id FROM plan_entries e WHERE ${X}e.devir_run <> '' AND e.date <= ?${loaded ? " AND e.id IN (SELECT value FROM json_each(?))" : ""}`, posBase, ...(loaded ? [loaded] : [])).map(row => row.id));
+        if (traced.size) {
+          for (const row of out.planEntries) if (traced.has(row.id)) traceVoucher(row, row.kind);
+          out.planEntries = out.planEntries.filter(row => !traced.has(row.id));
+        }
+      }
+      if ((out.posCommission || []).length && hasColumn("fin_events", "devir_run")) {
+        const kept = new Set(leanAll(store, "SELECT s.id FROM fin_events f JOIN pos_sales s ON s.event_id = f.id WHERE f.devir_run <> '' AND f.date <= ?", posBase).map(row => row.id));
+        if (kept.size) {
+          out.posCommission = out.posCommission.map(row => {
+            if (!kept.has(row.saleId)) return row;
+            let parts;
+            try {
+              parts = JSON.parse(row.parts || "[]");
+            } catch {
+              parts = [];
+            }
+            return { ...row, date: day, parts: JSON.stringify(parts.map(([event, minor]) => [event, minor, "519"])), devirPos: 1 };
+          });
+        }
+      }
+      if (opened.length) out.vouchers = [...(out.vouchers || []), ...opened];
+    }
     // 2.5.0 Ç7b tur 2c (KURAL GEÇİŞ GÜNÜ; lib/ledger-rule-shift.mjs): KG-3 / KG-8 / F-08'in eski ↔ yeni yönü — süzgeçli kurulumda da aynı (tek tanım; iki küçük sorgu).
     out.ruleShift = ruleShiftOf(store);
     return out;
@@ -493,7 +563,9 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     // 2.5.0 Ç7b (KG-3 = A; B-2): kayıt (dosya) tahsilatları 336.90'ın alacağındadır (cari değil) — 336'nın beklenenine kayıt alt defterinin kendi toplamıyla katılır.
     // Tur 2c (KURAL GEÇİŞ GÜNÜ; lib/ledger-rule-shift.mjs): geçiş gününde / öncesinde tarihli tahsilat eski yönde (602) — 336'ya katılmaz.
     const shift = ruleShiftOf(store);
-    if (has("payments")) out[336] = roundMoney(out[336] - Number(store.get(`SELECT COALESCE(SUM(CAST(ROUND(amount * 100) AS INTEGER)), 0) AS n FROM payments WHERE NOT ${oldCollectionSql(shift, "date")}`).n) / 100);
+    // KTA-POS2 (göç 67): bekleyen POS izi (devir_role 'pos') kayıt alt defterinin satırı değil — ≤K payı 336.90 açılışında (aşağıda).
+    const paymentTrace = has("payments") && hasColumn("payments", "devir_role") ? " AND devir_role = ''" : "";
+    if (has("payments")) out[336] = roundMoney(out[336] - Number(store.get(`SELECT COALESCE(SUM(CAST(ROUND(amount * 100) AS INTEGER)), 0) AS n FROM payments WHERE NOT ${oldCollectionSql(shift, "date")}${paymentTrace}`).n) / 100);
     // 2.5.2 D4a TUR 6 (göç 60): kayıt tahsilatı alt defterinin devir açılışı (336.90) alt defterin parçasıdır (≤K kayıt tahsilatları budandı) — 336'nın beklenenine katılır. Devirsiz dosyada satır yok.
     if (has("payment_openings")) {
       const opened = Number(store.get("SELECT COALESCE(SUM(minor), 0) AS n FROM payment_openings WHERE account = '336'").n) || 0;

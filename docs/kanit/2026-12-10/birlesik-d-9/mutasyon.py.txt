@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+# Birleşik D (9) mutasyon koşucusu: ayrı kopyada (/root/destek-ortam/birlesik-d/mut, DİSKTE) her mutantı uygular, hedef testleri iki TZ'de koşar, dosyayı geri yazar.
+# Kullanım: python3 -I mutasyon.py [mutant adı ...]. Çıktı: /root/destek-ortam/birlesik-d/mutasyon/<ad>-<tz>.log + ozet.jsonl
+import json, os, re, subprocess, sys, time
+M = "/root/destek-ortam/birlesik-d/mut"
+OUT = "/root/destek-ortam/birlesik-d/mutasyon"
+os.makedirs(OUT, exist_ok=True)
+T_KDV = ["test/birlesik-d-kdv-olgu-252.test.mjs"]
+T_EIV = ["test/birlesik-d-eiv-pos-bag-252.test.mjs"]
+T_IADE = ["test/birlesik-d-ktaiade-252.test.mjs", "test/devir-ktaiade-c-iade-kalemi.test.mjs"]
+T_YAS = ["test/devir-d4a11-yaslandirma.test.mjs", "test/birlesik-d-ktb-supheli-252.test.mjs", "test/devir-ktb-tur11-kabul.test.mjs"]
+T_KTB = ["test/birlesik-d-ktb-supheli-252.test.mjs", "test/devir-ktb-tur11-kabul.test.mjs"]
+T_POS = ["test/birlesik-d-pos-iptal-252.test.mjs"]
+MUTANTS = [
+    ("m01-kdv-olgu-yok", "server/lib/devir/plan-reader.mjs",
+     "facts.kdvMahsupSonrasi = kdvMahsupSonrasiAylar({ months: kdvTablo.months, active: kdvTablo.active, K, lock: kdvTablo.lock });",
+     "facts.kdvMahsupSonrasi = [];", T_KDV),
+    ("m02-kdv-olgu-yanlis-ay", "server/lib/devir/plan-reader.mjs",
+     "facts.kdvMahsupSonrasi = kdvMahsupSonrasiAylar({ months: kdvTablo.months, active: kdvTablo.active, K, lock: kdvTablo.lock });",
+     "facts.kdvMahsupSonrasi = kdvMahsupSonrasiAylar({ months: kdvTablo.months, active: kdvTablo.active, K, lock: kdvTablo.lock }).map(r => ({ ...r, ay: String(r.ay).replace(/-(\\d{2})$/, (m, x) => \"-\" + String(Math.max(1, Number(x) - 1)).padStart(2, \"0\")) }));", T_KDV),
+    ("m03-pos-bagi-korunur", "server/lib/devir/apply.mjs",
+     "const posBondCut = posKept ? posTraceBondsCut(store, posBonds, { runId, at, K }) : 0;",
+     "const posBondCut = 0;", T_EIV),
+    ("m04-arsiv-basvurusu-yok", "server/lib/devir/apply.mjs",
+     "    insertRef?.run(`${runId}:${bond.table}",
+     "    void 0 && insertRef?.run(`${runId}:${bond.table}", T_EIV),
+    ("m05-yenile-tasimaz", "server/lib/devir/renew.mjs",
+     "    if (has(store, \"archive_refs\")) {\n      let moved = 0;",
+     "    if (false) {\n      let moved = 0;", T_EIV),
+    ("m06-iade-satiri-raporda-yok", "server/routes/report-center.mjs",
+     "entryStates: () => invoices().allEntryStates(), returns: true })",
+     "entryStates: () => invoices().allEntryStates(), returns: false })", T_IADE),
+    ("m07-iade-kalemi-yazilmaz", "server/lib/devir/plan.mjs",
+     "if (!receivable && !item.due && !returnDocOf(item, party, returns)) continue;",
+     "if (!receivable && !item.due) continue;", T_IADE),
+    ("m08-iade-kalemi-iki-kez", "server/lib/devir/plan.mjs",
+     "    open.push({ item, cls, amount, receivable });\n  }",
+     "    open.push({ item, cls, amount, receivable });\n    if (!receivable && !item.due && returnDocOf(item, party, returns)) open.push({ item: { ...item, key: `${item.key}-2` }, cls, amount, receivable });\n  }", T_IADE),
+    ("m09-yaslandirma-devir-gunu", "server/lib/receivable-aging.mjs",
+     "THEN substr(note, -5, 4) || '-' || substr(note, -8, 2) || '-' || substr(note, -11, 2) WHEN devir_run <> '' AND due_date <> '' THEN due_date ELSE date END",
+     "THEN date WHEN devir_run <> '' AND due_date <> '' THEN date ELSE date END", T_YAS + T_IADE),
+    ("m10-supheli-devir-gunu", "server/lib/devir/plan.mjs",
+     "vade: row.asilGun || \"\", kayitTarihi: record.date",
+     "vade: nextDay, kayitTarihi: record.date", T_KTB),
+    ("m11-supheli-kayit-gunu", "server/lib/devir/plan.mjs",
+     "vade: row.asilGun || \"\", kayitTarihi: record.date",
+     "vade: record.date, kayitTarihi: record.date", T_KTB),
+    ("m12-supheli-en-gec-gun", "server/lib/devir/plan.mjs",
+     "if (days.length) doubtful.asilGun = days[0];",
+     "if (days.length) doubtful.asilGun = days[days.length - 1];", T_KTB),
+    ("m13-supheli-fatura-tarihi", "server/lib/devir/plan.mjs",
+     "(item.invoiceId ? item.vade || item.date : item.date)",
+     "(item.date)", T_KTB),
+    ("m14-supheli-vade-yazilmaz", "server/lib/devir/apply.mjs",
+     "note, row.vade || \"\", \"\", 1, by, dayStart, runId, \"\");",
+     "note, \"\", \"\", 1, by, dayStart, runId, \"\");", T_KTB),
+    ("m15-pos-iptal-devirli-kabul", "server/routes/bank-pos.mjs",
+     "if (!sale.voidable) throw",
+     "if (false && !sale.voidable) throw", T_POS),
+]
+sel = set(sys.argv[1:])
+summary = open(f"{OUT}/ozet.jsonl", "a")
+for name, rel, old, new, tests in MUTANTS:
+    if sel and name not in sel:
+        continue
+    path = f"{M}/{rel}"
+    src = open(path, encoding="utf-8").read()
+    n = src.count(old)
+    if n != 1:
+        rec = {"mutant": name, "hata": f"eski metin {n} kez bulundu"}
+        print(json.dumps(rec, ensure_ascii=False)); summary.write(json.dumps(rec, ensure_ascii=False) + "\n"); summary.flush()
+        continue
+    try:
+        open(path, "w", encoding="utf-8").write(src.replace(old, new))
+        for tz in ["UTC", "Europe/Istanbul"]:
+            s = tz.replace("/", "_")
+            log = f"{OUT}/{name}-{s}.log"
+            env = dict(os.environ, TZ=tz, TMPDIR="/root/destek-ortam/birlesik-d/tmp", HUKUK_LICENSE_URL="http://127.0.0.1:9")
+            t0 = time.time()
+            with open(log, "w") as fh:
+                rc = subprocess.run(["timeout", "-k", "5", "1500", "bash", "/root/destek-ortam/yuk-kilit.sh", "node", "--test", "--test-reporter=tap", "--test-concurrency=2", *tests], cwd=M, env=env, stdout=fh, stderr=subprocess.STDOUT).returncode
+            text = open(log, encoding="utf-8", errors="replace").read()
+            nums = {k: int(v) for k, v in re.findall(r"^# (tests|pass|fail|cancelled|skipped|todo) (\d+)$", text, re.M)}
+            fails = re.findall(r"^\s*not ok \d+ - (.*)$", text, re.M)
+            rec = {"mutant": name, "tz": tz, "rc": rc, "sn": round(time.time() - t0), **nums, "yakalandi": rc != 0 and nums.get("fail", 0) > 0, "kirmizilar": fails[:6]}
+            print(json.dumps(rec, ensure_ascii=False)); summary.write(json.dumps(rec, ensure_ascii=False) + "\n"); summary.flush()
+    finally:
+        open(path, "w", encoding="utf-8").write(src)

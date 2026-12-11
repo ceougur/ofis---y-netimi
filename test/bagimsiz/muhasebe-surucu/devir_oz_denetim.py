@@ -40,6 +40,14 @@ BOZMALAR = [
     # SÜRÜCÜ BAKIMI 8 (2.5.2 SE2 — görev metni İş 7): POS_IADE_ASIMI kod eşlemesi bozulur · Gider Ödemesi olayı sessizce atlanır.
     ("poskod", ["s161-b15-pos-iade-asimi", "gp05-b15-gider-odemesi-komsular"]),
     ("olayatla_go", ["gp01-b15-gider-odemesi-temel", "gp02-b15-gider-odemesi-duzelt-sil-kilit"]),
+    # SÜRÜCÜ BAKIMI 8 (2.5.2 — görev metni 4. adım): her yeni eşlemeye bir bozma (devir_karsilastir.boz).
+    ("kdvaylar", ["s04-gider-yansitma-stopaj-devir", "s163-b16-kdv-mahsupsuz-aralik-devir"]),
+    ("olayatla_sirayla", ["s165-b16-kdv-sirayla-mahsup"]),
+    ("olayatla_kaynakpos", ["s187a-b18-pos-turleri-devirli", "s187b-b18-pos-turleri-devirsiz"]),
+    ("olayatla_iadeduzen", ["s177a-b17-odenmis-kart-iade-kilitten-sonra", "s175-b17-kilitsiz-iade-kilit-duzenle"]),
+    ("iadekalem", ["s176a-b17-acik-iade-devirli", "s176b-b17-acik-iade-devirsiz"]),
+    ("altdefter", ["s187a-b18-pos-turleri-devirli"]),
+    ("atlandi", ["s181a-b17-excel-kartlari-tek-dosya-devirli", "s181b-b17-excel-kartlari-tek-dosya-devirsiz"]),
 ]
 
 

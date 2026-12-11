@@ -1,0 +1,69 @@
+== kapali-kart-ekstre-tarihi-250 12:46:27 yük 5.33
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d2-arsiv-goc-kesinti-250 12:46:30 yük 5.31
+   çıkış 0 # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-esdeger 12:46:38 yük 5.28
+   çıkış 0 # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-kilit-bag 12:46:42 yük 5.26
+   çıkış 0 # tests 7 # pass 7 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-supheli 12:46:46 yük 5.32
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a1-taban 12:46:48 yük 5.32
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a12-is5 12:46:50 yük 5.29
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a2-goc 12:46:56 yük 5.27
+   çıkış 0 # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a4-kilit-istisna 12:46:57 yük 5.27
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a6-odeme-rolu 12:46:57 yük 5.27
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a7-on-izleme-nedenleri 12:47:01 yük 5.33
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4b1-durma 12:47:05 yük 5.30
+   çıkış 0 # tests 19 # pass 19 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4c1-geri-al 12:47:20 yük 5.61
+   çıkış 0 # tests 1 # pass 1 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4c2-yenile 12:47:25 yük 5.96
+   çıkış 0 # tests 13 # pass 13 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4c4-cakisma 12:47:36 yük 6.05
+   çıkış 0 # tests 1 # pass 1 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4on-yol-251 12:47:39 yük 6.37
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-kta-v251 12:47:41 yük 6.37
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-ktaiade-c-iade-kalemi 12:47:45 yük 6.34
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== db-acilis-kilit-250 12:47:49 yük 6.23
+   çıkış 0 # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== donmus-defter-yasam-250 12:48:18 yük 6.10
+   çıkış 0 # tests 7 # pass 7 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit2-ileti-adimlari-251 12:48:30 yük 6.53
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit4b2-iade-mahsup-252 12:48:31 yük 6.53
+   çıkış 0 # tests 18 # pass 18 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== whatsapp-dk12-kilit-bakim-sayac-248 12:48:48 yük 6.63
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== c6h-esdegerlik 12:51:02 yük 11.44
+   çıkış 0 # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kural-farki-duzeltme-250 12:51:08 yük 12.77
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== acilis-duzeni-v249-250 12:51:19 yük 13.81
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== banka-210-acilis 12:51:21 yük 13.81
+   çıkış 0 # tests 10 # pass 10 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== c7bt-ayni-adli-excel-karti-250 12:51:25 yük 13.90
+   çıkış 0 # tests 11 # pass 11 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== defter-243-stok-acilis 12:51:27 yük 13.90
+   çıkış 0 # tests 7 # pass 7 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== hesapsiz-acilis-v249-250 12:51:29 yük 14.63
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kasa-acilis-silinenler-ozet-b8-250 12:51:32 yük 14.63
+   çıkış 0 # tests 25 # pass 25 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== s229-acik-fatura-kart-payi-250 12:51:56 yük 15.95
+   çıkış 0 # tests 13 # pass 13 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== guvenilirlik-221-rastgele 12:51:59 yük 15.56
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== yazim-duzeni 12:52:54 yük 13.55
+   çıkış 0 # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== bitti 12:52:54

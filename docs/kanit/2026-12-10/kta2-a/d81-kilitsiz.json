@@ -1,0 +1,73 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit-KILITSIZ",
+ "bugun": "2027-01-15",
+ "aciklama": "2.5.2 bakım 37 (KARARLAR.md §49 Y37-2) [KULLANICI S-K4B3-2 = B]: d79'un iadesi kilit YOKKEN yazılır, dönem SONRA kilitlenir — kilit kuralının ölçüsü iadenin yazıldığı an (Y35-13 (a)) → iade S234 ile Mevcut Borç kartını küçültür. Elle tablo (kâhin koşulmadan): SKF 900, KS 600 (3 × 200) SKF'yi içine alır; 10.12 bağsız 300 SKF'nin kart dışı 300'ünü kapatır; 05.01 SKF2 300; 10.01 iade 300 (SKF'nin açık kısmı yok) → kart 300 küçülür (toplam 300, kalan 300, tahsil 0); SKF2 300 açık ve vadesi geçmiş (15.01) → gecikmiş 300; bakiye 900 + 300 − 300 − 300 = 600. Ders 59: kilitsiz iadeye de kural uygulayan kod (mutant 451) → kart 600 / SKF2 0 / gecikmiş 0 → kırmızı; küçültmeyi tahsilatlı taksitten yapan kod → tahsil ≠ 0 → kırmızı.",
+ "dayanak": "KARARLAR.md §49 Y37-2; §47 Y35-13 (a)",
+ "adimlar": [
+  {
+   "id": "c-s",
+   "islem": "cari_ac",
+   "ad": "S",
+   "isim": "Sevgi Kilitsiz İade",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "skf",
+   "islem": "fatura",
+   "ad": "SKF",
+   "cari": "S",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01"
+  },
+  {
+   "id": "ks",
+   "islem": "kart_ac",
+   "ad": "KS",
+   "cari": "S",
+   "tutar": "600",
+   "taksit": 3,
+   "ilkVade": "2027-02-01",
+   "tarih": "2026-12-02",
+   "mevcut": true
+  },
+  {
+   "id": "st",
+   "islem": "tahsilat",
+   "cari": "S",
+   "tutar": "300",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "skf2",
+   "islem": "fatura",
+   "ad": "SKF2",
+   "cari": "S",
+   "tutar": "300",
+   "tarih": "2027-01-05"
+  },
+  {
+   "id": "si",
+   "islem": "iade",
+   "ad": "SI",
+   "fatura": "SKF",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:si:durum": "ok",
+  "k1:fatura:SKF2:acik": 30000,
+  "k1:cari:S:gecikmis": 30000,
+  "k1:kart:KS:toplam": 30000,
+  "k1:kart:KS:kalan": 30000,
+  "k1:kart:KS:odenen": 0,
+  "k1:cari:S:bakiye": 60000
+ }
+}

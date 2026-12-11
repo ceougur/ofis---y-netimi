@@ -1,0 +1,196 @@
+// KTA-2 hız (ders 47, 52, 53 (a); KTA-IADE olc-ktaiade.mjs'ten uyarlandı). Değişen yollar:
+//   (a) borç sırası — Cari Listesi, cari kartı, Açık Faturalar, Alacak Yaşlandırma, Genel Bakış (kilitsiz ve kilitli; iadeli veri);
+//   (b) devir ön izleme / ön denetim (yeni KDV durdurmasının tüketicisi);
+//   (d) Devri Yenile (yeni karşılaştırma — bitir adımı);
+//   (g) cari silme reddi (hareket sayımına arşiv başvurusu) — devirsiz ve devirli.
+// Her okuma 3 kez (medyan + en çok olay döngüsü); yanıt özeti (zaman alanları hariç) eski = yeni olmalı (devirsiz).
+// Kullanım: OLCUM_PAROLA=<geçici> node olc-kta2.mjs <kod kökü> <veri kopyası> <çıktı.json>
+import { readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { monitorEventLoopDelay } from "node:perf_hooks";
+import { DatabaseSync } from "node:sqlite";
+import { createHash } from "node:crypto";
+
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const [root, dir, outFile] = process.argv.slice(2);
+const PASS = process.env.OLCUM_PAROLA;
+if (!PASS) throw new Error("OLCUM_PAROLA yok");
+const load = () => readFileSync("/proc/loadavg", "utf8").trim().split(" ").slice(0, 3).join(" ");
+{
+  const { hashPassword } = await import(pathToFileURL(path.join(root, "server", "lib", "passwords.mjs")).href);
+  const db = new DatabaseSync(path.join(dir, "data", "destekofis.sqlite"));
+  const changed = db.prepare("UPDATE users SET password_hash = ? WHERE username = 'admin'").run(hashPassword(PASS)).changes;
+  db.close();
+  if (changed !== 1) throw new Error(`admin satırı ${changed}`);
+}
+console.log(`kod ${root} · TZ ${process.env.TZ} · yük ${load()}`);
+const { createApp } = await import(pathToFileURL(path.join(root, "server", "app.mjs")).href);
+const { createClient } = await import(pathToFileURL(path.join(root, "test", "helpers.mjs")).href);
+const open = async () => {
+  const app = createApp({
+    dataDir: path.join(dir, "data"), backupDir: path.join(dir, "backups"), logLevel: "silent", scheduleBackups: false,
+    env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" },
+    startLicenseTimers: false, integrityScan: false, analysisWorker: false, now: "2027-01-10T12:00:00+03:00", moneyStrict: false,
+  });
+  const { port } = await app.listen(0, "127.0.0.1");
+  const client = createClient(`http://127.0.0.1:${port}`);
+  if ((await client.login("admin", PASS)).status !== 200) throw new Error("giriş");
+  return { app, client };
+};
+let { app, client } = await open();
+const body = res => (res.data && typeof res.data === "object" && res.data.ok === true ? res.data.data : res.data);
+const K = "2026-12-31";
+const out = { load: load(), olcum: {} };
+const strip = value => (Array.isArray(value) ? value.map(strip) : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).filter(([key]) => !/(^at$|At$|Ms$|^ms$|duration|elapsed|checkedAt|generatedAt|took)/i.test(key)).map(([key, v]) => [key, strip(v)])) : value);
+const sha = value => createHash("sha256").update(JSON.stringify(strip(value))).digest("hex").slice(0, 16);
+const loop = monitorEventLoopDelay({ resolution: 5 });
+loop.enable();
+const median = list => list.slice().sort((a, b) => a - b)[Math.floor(list.length / 2)];
+const rowsOf = data => (Array.isArray(data?.rows) ? data.rows.length : Array.isArray(data?.accounts) ? data.accounts.length : null);
+const timed = async (tag, fn, extra = data => ({})) => {
+  loop.reset();
+  const s0 = performance.now();
+  const res = await fn();
+  out.olcum[tag] = { status: res.status, ms: [Math.round(performance.now() - s0)], donguEnCok: Math.round(loop.max / 1e6), kod: res.data?.code || res.data?.error?.code || "", ...extra(res) };
+  console.log(`${tag}: ${res.status} ${out.olcum[tag].kod} · ms ${out.olcum[tag].ms[0]} · döngü en çok ${out.olcum[tag].donguEnCok}`);
+  return res;
+};
+const measure = async (tag, url) => {
+  const ms = [], loops = [], shas = new Set();
+  let status = 0, satir = null;
+  for (let i = 0; i < Number(process.env.OLC_TEKRAR || 3); i += 1) {
+    loop.reset();
+    const s0 = performance.now();
+    const res = await client.get(url);
+    ms.push(Math.round(performance.now() - s0));
+    loops.push(Math.round(loop.max / 1e6));
+    const data = body(res);
+    status = res.status;
+    satir = rowsOf(data);
+    shas.add(sha(data));
+  }
+  out.olcum[tag] = { status, ms, medyan: median(ms), donguEnCok: Math.max(...loops), ozet: [...shas].join("|"), satir, url };
+  console.log(`${tag}: ${status} · ms ${ms.join(" / ")} (medyan ${median(ms)}) · döngü en çok ${Math.max(...loops)} · özet ${[...shas].join("|")} · satır ${satir}`);
+};
+// Cari kartı ve silme reddi: en çok hareketli cari (iadeli veri: satış iadesi olan carilerden en çok hareketlisi tercih edilir).
+const pickAccount = () => app.store.get("SELECT a.id FROM accounts a WHERE a.deleted_at IS NULL AND EXISTS (SELECT 1 FROM invoices i WHERE i.account_id = a.id AND i.kind IN ('sale_return', 'purchase_return')) ORDER BY (SELECT COUNT(*) FROM account_entries e WHERE e.account_id = a.id) DESC LIMIT 1")?.id
+  || app.store.get("SELECT account_id AS id FROM account_entries GROUP BY account_id ORDER BY COUNT(*) DESC LIMIT 1")?.id || "";
+let acc = pickAccount();
+out.cari = acc;
+out.iadeAdet = app.store.get("SELECT COUNT(*) AS n FROM invoices WHERE kind IN ('sale_return', 'purchase_return') AND status = 'issued'")?.n ?? null;
+const READS = () => [
+  ["cariListesi", "/api/workspace/accounts"],
+  ["cariKarti", `/api/workspace/accounts/${acc}`],
+  ["acikFaturalar", "/api/workspace/report-center/acik-faturalar"],
+  ["alacakYaslandirma", "/api/workspace/report-center/alacak-yaslandirma"],
+  ["genelBakis", "/api/workspace/overview"],
+];
+const deleteRefusal = tag => timed(tag, () => client.del(`/api/workspace/accounts/${acc}`), res => ({ devirYillari: res.data?.devirYillari || res.data?.error?.devirYillari || null, toplam: res.data?.counts?.total ?? res.data?.error?.counts?.total ?? null }));
+for (const [tag, url] of READS()) await measure(`kilitsiz-${tag}`, url);
+await deleteRefusal("kilitsiz-cariSilmeReddi");
+// Kilitli veri (borç sırasının kilit dalı): kilit 30.06.2026.
+await timed("kilitKoy", () => client.put("/api/admin/period-lock", { lockedUntil: "2026-06-30", force: true }));
+for (const [tag, url] of READS()) await measure(`kilitli-${tag}`, url);
+// Yalnız okuma kipi (üçüncü / dördüncü örnek: kilitsiz okumalardaki küçük farkın gürültü mü olduğunu ayırmak için daha çok tekrar, iki sıra).
+if (process.env.OLC_YALNIZ_OKUMA === "1") {
+  out.loadEnd = load();
+  writeFileSync(outFile, JSON.stringify(out, null, 1));
+  console.log(`yalnız okuma bitti · yük (sonda) ${load()}`);
+  process.exit(0);
+}
+// Devirli dosya (programın kendi yolu): ≤K taslaklar silinir, KDV mahsubu 72 ay, ön izleme, (gerekirse kuru koşu + ön izleme), takas, yeniden aç.
+const drafts = app.store.all("SELECT id FROM invoices WHERE status = 'draft' AND issue_date <= ?", K).map(row => row.id);
+let failed = 0;
+for (const id of drafts) if ((await client.del(`/api/workspace/invoices/${id}`)).status !== 200) failed += 1;
+out.drafts = drafts.length;
+out.draftFailed = failed;
+out.mahsup = 0;
+// Kilit kaldırılır: kilitli aylar mahsup edilemez (ilk koşuda 6 / 72 ay — devir 'kdv-mahsup-yapilmamis' ile durdu). Devirli okumalar kilitsiz ölçülür (devrin kendisi 2026'yı kapatır).
+out.kilitKaldir = (await client.put("/api/admin/period-lock", { lockedUntil: "", force: true })).status;
+const mahsupRed = [];
+for (let i = 0; i < 72; i += 1) {
+  const month = `${2021 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, "0")}`;
+  const r = await client.post("/api/workspace/tax/vat-offset", { month });
+  if (r.status === 200) out.mahsup += 1; else mahsupRed.push(`${month} ${r.status} ${JSON.stringify(r.data?.error || r.data || "").slice(0, 120)}`);
+}
+out.mahsupRed = mahsupRed;
+console.log(`kilit kaldır ${out.kilitKaldir}; mahsup reddi ${mahsupRed.length}: ${mahsupRed.slice(0, 3).join(" | ")} … ${mahsupRed.slice(-2).join(" | ")}`);
+console.log(`hazırlık: ${drafts.length} taslak (${failed} başarısız), mahsup ${out.mahsup} ay`);
+const poll = async (url, limitMs) => {
+  const deadline = Date.now() + limitMs;
+  let last;
+  while (Date.now() < deadline) {
+    last = body(await client.get(url));
+    if (last?.state && last.state !== "running") return last;
+    await new Promise(res => setTimeout(res, 300));
+  }
+  return { ...last, state: "zaman-asimi" };
+};
+const start = async (url, payload) => body(await client.post(url, payload));
+const base = { company: "sirket-001", cutoff: K, option: "borc-alacak" };
+const previewRun = async tag => {
+  loop.reset();
+  const s = performance.now();
+  const st = await start("/api/admin/devir/preview", base);
+  const p = st?.id ? { ...(await poll(`/api/admin/devir/preview/${st.id}`, 900_000)), id: st.id } : { state: `başlamadı ${JSON.stringify(st).slice(0, 300)}` };
+  out.olcum[tag] = { ms: [Math.round(performance.now() - s)], donguEnCok: Math.round(loop.max / 1e6), state: p.state, durdurur: (p?.result?.onDenetim?.durdurur || []).map(item => item.kod), durdurNeOldu: (p?.result?.onDenetim?.durdurur || []).map(item => String(item.neOldu || "").slice(0, 300)), uyarir: (p?.result?.onDenetim?.uyarir || []).map(item => item.kod) };
+  console.log(`${tag} ${p.state} ${out.olcum[tag].ms[0]} ms · döngü en çok ${out.olcum[tag].donguEnCok} · DURDURUR ${JSON.stringify(out.olcum[tag].durdurur)} ${JSON.stringify(out.olcum[tag].durdurNeOldu)}`);
+  return p;
+};
+let p = await previewRun("onIzleme1");
+if (p.state === "done" && !out.olcum.onIzleme1.durdurur.length) {
+  let s = performance.now();
+  const dst = await start("/api/admin/devir/uygula-dene", { ...base, previewId: p.id });
+  const dry = dst?.id ? await poll(`/api/admin/devir/uygula-dene/${dst.id}`, 1_800_000) : { state: `başlamadı ${JSON.stringify(dst).slice(0, 300)}` };
+  out.dry = { ms: Math.round(performance.now() - s), state: dry.state, kirmizi: (dry?.sonuc?.degismezler || []).filter(row => !row.ok).map(row => row.kod) };
+  console.log(`kuru koşu ${dry.state} ${out.dry.ms} ms · kırmızı ${out.dry.kirmizi.join(", ") || "YOK"}`);
+  p = await previewRun("onIzleme2");
+  s = performance.now();
+  const tst = await start("/api/admin/devir/uygula", { ...base, previewId: p.id });
+  const job = tst?.id ? await poll(`/api/admin/devir/uygula/${tst.id}`, 1_800_000) : { state: `başlamadı ${JSON.stringify(tst).slice(0, 300)}` };
+  out.takas = { ms: Math.round(performance.now() - s), state: job.state, nedenler: JSON.stringify(job.nedenler || job.error || "").slice(0, 800) };
+  console.log(`takas ${job.state} ${out.takas.ms} ms · ${out.takas.nedenler}`);
+  if (job.state === "done") {
+    await app.close();
+    ({ app, client } = await open());
+    acc = pickAccount() || acc;
+    // Devirli: cari silme reddi — devredilmiş yılda hareketi olan, yeni yılda hareketi olmayan cari (arşiv başvurusu) + en çok hareketli cari.
+    for (const [tag, url] of READS()) await measure(`devirli-${tag}`, url);
+    await deleteRefusal("devirli-cariSilmeReddi");
+    const onlyArchived = app.store.get("SELECT r.src_id AS id FROM archive_refs r JOIN accounts a ON a.id = r.src_id AND a.deleted_at IS NULL WHERE r.src_table = 'accounts' AND NOT EXISTS (SELECT 1 FROM account_entries e WHERE e.account_id = r.src_id) LIMIT 1")?.id || "";
+    out.arsivliCari = onlyArchived;
+    if (onlyArchived) {
+      const keep = acc;
+      acc = onlyArchived;
+      await deleteRefusal("devirli-arsivliCariSilmeReddi");
+      acc = keep;
+    }
+    // Devri Yenile: başlat (oturum) → bitir (yeni karşılaştırma) → sonuç.
+    let rs = performance.now();
+    console.log(`arşivli cari ${onlyArchived || "YOK"}; yenile başlatılıyor ${new Date().toISOString().slice(11, 19)}`);
+    // İlk koşuda (eski, UTC) yenile başlatma 15 dk'dan uzun sürdü, süreç boşta bekledi — sınırlı bekleme + neden yazılır.
+    const started = await Promise.race([
+      client.post("/api/admin/devir/yenile", { company: "sirket-001", gerekce: "Hız ölçümü", uyari: true, ikinciOnay: true }),
+      new Promise(res => setTimeout(() => res({ status: 0, data: { state: "zaman-asimi-baslat-300sn" } }), 300_000)),
+    ]);
+    console.log(`yenile POST ${started.status} ${JSON.stringify(started.data).slice(0, 400)}`);
+    // Yanıt { ok, data } sarmalında (ilk iki koşuda sarmal açılmadı → kimliksiz yoklama → Bitir ölçülmedi).
+    const sd = body(started);
+    let rj = sd?.state === "oturum" || started.status !== 200 ? sd : await poll(`/api/admin/devir/yenile/${sd?.id}`, 300_000);
+    out.yenileBaslat = { status: started.status, ms: Math.round(performance.now() - rs), state: rj?.state, nedenler: JSON.stringify(rj?.nedenler || rj?.error || "").slice(0, 600) };
+    console.log(`yenile başlat ${started.status} ${rj?.state} ${out.yenileBaslat.ms} ms ${out.yenileBaslat.nedenler}`);
+    if (rj?.state === "oturum") {
+      loop.reset();
+      rs = performance.now();
+      const done = await client.post(`/api/admin/devir/yenile/${rj.id}/bitir`, {});
+      const fin = done.status === 200 ? await poll(`/api/admin/devir/yenile/${rj.id}`, 1_800_000) : done.data;
+      out.olcum.yenileBitir = { status: done.status, ms: [Math.round(performance.now() - rs)], donguEnCok: Math.round(loop.max / 1e6), state: fin?.state, nedenler: JSON.stringify(fin?.nedenler || fin?.error || "").slice(0, 600) };
+      console.log(`yenile bitir ${done.status} ${fin?.state} ${out.olcum.yenileBitir.ms[0]} ms · döngü en çok ${out.olcum.yenileBitir.donguEnCok} · ${out.olcum.yenileBitir.nedenler}`);
+    }
+  }
+}
+out.loadEnd = load();
+writeFileSync(outFile, JSON.stringify(out, null, 1));
+console.log(`yük (sonda) ${load()}`);
+process.exit(0);

@@ -1,0 +1,68 @@
+kilit alındı 19:55:23 (bekleme 615 sn) · yük 1.38 1.84 3.89 · bellek kullanılabilir 14 GB
+=== eski · 19:55:23 · yük 1.38 1.84 3.89 · GEÇERLİ
+çıkış 0
+kod /root/destek-ortam/birlesik-d/eski · TZ UTC · yük 1.38 1.84 3.89
+açılış (göç dahil) 17714 ms · sürüm 67
+taslak silme: 954 taslak, 0 başarısız (hazırlık)
+devirsiz-acikFaturalar: 200 · ms 10214 / 913 / 878 (medyan 913) · döngü en çok 912 · özet 5674d7eaa0681054 · satır 200
+devirsiz-alacakYaslandirma: 200 · ms 2019 / 2400 / 1702 (medyan 2019) · döngü en çok 2399 · özet 224930ff15e334b7 · satır 200
+devirsiz-nakitAkisi: 200 · ms 3876 / 3846 / 3299 (medyan 3846) · döngü en çok 3752 · özet a56e19d20cede2b5 · satır 189
+devirsiz-genelBakis: 200 · ms 1781 / 117 / 116 (medyan 117) · döngü en çok 1780 · özet 5160af773a183888 · satır null
+devirsiz-cariListesi: 200 · ms 542 / 559 / 499 (medyan 542) · döngü en çok 557 · özet 426c16298831b6e8 · satır null
+devirsiz-mutabakat: 200 · ms 6199 / 6371 / 5822 (medyan 6199) · döngü en çok 6199 · özet 11743c492233e611 · satır null
+mahsup: 51 ay yazıldı
+onIzleme2 done 15436 ms · DURDURUR []
+kuru koşu done 49052 ms · kırmızı değişmez YOK
+onIzleme3 done 14612 ms · DURDURUR []
+devirRaporuPdf: 200 · ms 1628 · döngü en çok 1588
+devirRaporuXlsx: 200 · ms 348 · döngü en çok 337
+Devir Raporu 'Bekleyen POS' satırı: 0
+takas done 50863 ms · ""
+yeni yıl Mutabakat 2858 ms: 92 / 92
+devirli-acikFaturalar: 200 · ms 85 / 65 / 52 (medyan 65) · döngü en çok 84 · özet 879aee346d88472b · satır 200
+devirli-alacakYaslandirma: 200 · ms 1098 / 1035 / 1215 (medyan 1098) · döngü en çok 0 · özet 7fe74e3deba48915 · satır 200
+devirli-nakitAkisi: 200 · ms 2085 / 1849 / 2255 (medyan 2085) · döngü en çok 1969 · özet 2bb4d691c1fe4a6d · satır 189
+devirli-genelBakis: 200 · ms 593 / 53 / 49 (medyan 53) · döngü en çok 591 · özet 0b4d3d1c45a57c6e · satır null
+devirli-cariListesi: 200 · ms 511 / 484 / 397 (medyan 484) · döngü en çok 482 · özet 8b93426e29a85749 · satır null
+devirli-mutabakat: 200 · ms 1976 / 2173 / 2506 (medyan 2173) · döngü en çok 2496 · özet 36b705109d9558d7 · satır null
+devirli-kaliciDevirRaporu: 200 · ms 52 / 54 / 52 (medyan 52) · döngü en çok 36 · özet a326c4b677c4263d · satır null
+yeni yılda POS izi: {"payments":0,"stock_moves":0,"account_entries":0}
+Devri Yenile done 88733 ms · ""
+Devri Yenile sonrası açılış 6632 ms · iz {"payments":0,"stock_moves":0} · Mutabakat {"ms":2949,"kirmizi":[]}
+yeni yılda POS izi satırı: [object Object]
+yük (sonda) 1.50 1.51 2.69
+--- sonda yük 1.50 1.51 2.69
+=== yeni · 20:05:30 · yük 1.50 1.51 2.69 · GEÇERLİ
+çıkış 0
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec · TZ UTC · yük 1.50 1.51 2.69
+açılış (göç dahil) 21944 ms · sürüm 67
+taslak silme: 954 taslak, 0 başarısız (hazırlık)
+devirsiz-acikFaturalar: 200 · ms 13301 / 858 / 828 (medyan 858) · döngü en çok 827 · özet 5674d7eaa0681054 · satır 200
+devirsiz-alacakYaslandirma: 200 · ms 2220 / 2060 / 2150 (medyan 2150) · döngü en çok 2150 · özet 224930ff15e334b7 · satır 200
+devirsiz-nakitAkisi: 200 · ms 5154 / 3893 / 3737 (medyan 3893) · döngü en çok 3787 · özet a56e19d20cede2b5 · satır 189
+devirsiz-genelBakis: 200 · ms 2035 / 115 / 114 (medyan 115) · döngü en çok 2035 · özet 5160af773a183888 · satır null
+devirsiz-cariListesi: 200 · ms 538 / 696 / 768 (medyan 696) · döngü en çok 765 · özet 426c16298831b6e8 · satır null
+devirsiz-mutabakat: 200 · ms 7435 / 7000 / 6781 (medyan 7000) · döngü en çok 7437 · özet 11743c492233e611 · satır null
+mahsup: 51 ay yazıldı
+onIzleme2 done 14616 ms · DURDURUR []
+kuru koşu done 54143 ms · kırmızı değişmez YOK
+onIzleme3 done 15877 ms · DURDURUR []
+devirRaporuPdf: 200 · ms 1842 · döngü en çok 1805
+devirRaporuXlsx: 200 · ms 358 · döngü en çok 338
+Devir Raporu 'Bekleyen POS' satırı: 0
+takas done 53554 ms · ""
+yeni yıl Mutabakat 2879 ms: 92 / 92
+devirli-acikFaturalar: 200 · ms 73 / 59 / 87 (medyan 73) · döngü en çok 86 · özet 879aee346d88472b · satır 200
+devirli-alacakYaslandirma: 200 · ms 1272 / 1364 / 1410 (medyan 1364) · döngü en çok 0 · özet 224930ff15e334b7 · satır 200
+devirli-nakitAkisi: 200 · ms 2180 / 2117 / 2033 (medyan 2117) · döngü en çok 1938 · özet 2bb4d691c1fe4a6d · satır 189
+devirli-genelBakis: 200 · ms 646 / 46 / 45 (medyan 46) · döngü en çok 645 · özet 0b4d3d1c45a57c6e · satır null
+devirli-cariListesi: 200 · ms 583 / 456 / 536 (medyan 536) · döngü en çok 534 · özet 8b93426e29a85749 · satır null
+devirli-mutabakat: 200 · ms 2908 / 2837 / 2773 (medyan 2837) · döngü en çok 2894 · özet 36b705109d9558d7 · satır null
+devirli-kaliciDevirRaporu: 200 · ms 67 / 100 / 81 (medyan 81) · döngü en çok 70 · özet 4124b58aad550aa9 · satır null
+yeni yılda POS izi: {"payments":0,"stock_moves":0,"account_entries":0}
+Devri Yenile done 82749 ms · ""
+Devri Yenile sonrası açılış 6047 ms · iz {"payments":0,"stock_moves":0} · Mutabakat {"ms":2837,"kirmizi":[]}
+yeni yılda POS izi satırı: [object Object]
+yük (sonda) 1.21 1.39 2.01
+--- sonda yük 1.21 1.39 2.01
+=== bitti 20:16:00 · 1.21 1.39 2.01 1/185 5151

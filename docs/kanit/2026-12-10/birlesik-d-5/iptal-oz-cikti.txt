@@ -1,0 +1,112 @@
+===== kayit-stok-UTC
+-- devirsizKilitli durum değişti: False | Mutabakat önce [] sonra []
+   satış önce: [['Kuruluş POS', 32000, 'active', 0, 1], ['Kuruluş POS', 50000, 'active', 0, 1], ['Ziraat POS', 30000, 'active', 0, 1], ['Ziraat POS', 60000, 'active', 20000, 2], ['Ziraat POS', 180000, 'active', 90000, 3]]
+    ['Kuruluş POS', 32000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [409, 'period-locked'] Bu stok hareketi 30.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönet
+    ['Kuruluş POS', 50000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( payments ): [409, 'period-locked'] Bu tahsilat 30.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici d
+    ['Ziraat POS', 30000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [409, 'period-locked'] Bu stok hareketi 30.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönet
+    ['Ziraat POS', 60000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [409, 'period-locked'] Bu stok hareketi 15.10.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönet
+    ['Ziraat POS', 180000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( payments ): [409, 'period-locked'] Bu tahsilat 15.09.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici d
+-- borc-alacak durum değişti: False | Mutabakat önce [] sonra []
+   satış önce: [['Kuruluş POS', 32000, 'active', 0, 1], ['Kuruluş POS', 50000, 'active', 0, 1], ['Ziraat POS', 20000, 'active', 20000, 0], ['Ziraat POS', 30000, 'active', 0, 1], ['Ziraat POS', 90000, 'active', 90000, 0]]
+    ['Kuruluş POS', 32000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [409, 'devir-row'] Bu stok hareketi 30.12.2026 tarihli devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu de
+    ['Kuruluş POS', 50000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( payments ): [409, 'devir-closed'] Bu tahsilat 30.12.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 3
+    ['Ziraat POS', 20000] void: [409, 'pos-provision-expired'] Provizyon süresi geçti; iptal (void) yapılamaz. Müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [409, 'devir-row'] Bu stok hareketi 15.10.2026 tarihli devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu de
+    ['Ziraat POS', 30000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [409, 'devir-row'] Bu stok hareketi 30.12.2026 tarihli devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu de
+    ['Ziraat POS', 90000] void: [409, 'pos-provision-expired'] Provizyon süresi geçti; iptal (void) yapılamaz. Müşteriye iade ise POS İadesi yapın. | sil( payments ): [409, 'devir-closed'] Bu tahsilat 15.09.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 3
+-- sadece-bakiye durum değişti: False | Mutabakat önce [] sonra []
+   satış önce: [['Kuruluş POS', 32000, 'active', 0, 1], ['Kuruluş POS', 50000, 'active', 0, 1], ['Ziraat POS', 20000, 'active', 20000, 0], ['Ziraat POS', 30000, 'active', 0, 1], ['Ziraat POS', 90000, 'active', 90000, 0]]
+    ['Kuruluş POS', 32000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [409, 'devir-row'] Bu stok hareketi 30.12.2026 tarihli devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu de
+    ['Kuruluş POS', 50000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( payments ): [409, 'devir-closed'] Bu tahsilat 30.12.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 3
+    ['Ziraat POS', 20000] void: [409, 'pos-provision-expired'] Provizyon süresi geçti; iptal (void) yapılamaz. Müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [409, 'devir-row'] Bu stok hareketi 15.10.2026 tarihli devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu de
+    ['Ziraat POS', 30000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [409, 'devir-row'] Bu stok hareketi 30.12.2026 tarihli devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu de
+    ['Ziraat POS', 90000] void: [409, 'pos-provision-expired'] Provizyon süresi geçti; iptal (void) yapılamaz. Müşteriye iade ise POS İadesi yapın. | sil( payments ): [409, 'devir-closed'] Bu tahsilat 15.09.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 3
+-- devirsizKilitsiz durum değişti: True | Mutabakat önce [] sonra []
+   satış önce: [['Kuruluş POS', 32000, 'active', 0, 1], ['Kuruluş POS', 50000, 'active', 0, 1], ['Ziraat POS', 30000, 'active', 0, 1], ['Ziraat POS', 60000, 'active', 20000, 2], ['Ziraat POS', 180000, 'active', 90000, 3]]
+   satış sonra: [['Kuruluş POS', 32000, 'void', 0, 0], ['Kuruluş POS', 50000, 'void', 0, 0], ['Ziraat POS', 30000, 'void', 0, 0], ['Ziraat POS', 60000, 'void', 0, 0], ['Ziraat POS', 180000, 'void', 0, 0]]
+   hesap önce/sonra: {'102': [108790, 0, 232890], '108': [0, 111250, 104800], '153': [0, 0, 200000], '320': [2460, 0, 2460], '336': [0, 0, -230000], '519': [0, 0, -200000], '600': [0, 0, -122000], '653': [0, 0, 11850]} {'102': [157290, 157290, 0], '108': [158040, 158040, 0], '153': [0, 0, 200000], '519': [0, 0, -200000], '653': [750, 750, 0]}
+   bakiye: {'Ödeme Kuruluşu A.Ş.': 2460} {'Ödeme Kuruluşu A.Ş.': 0}
+   stok: [['Kağıt', 16], ['Toner', 5]] [['Kağıt', 20], ['Toner', 10]]
+    ['Kuruluş POS', 32000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [200, ''] 
+    ['Kuruluş POS', 50000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( payments ): [200, ''] 
+    ['Ziraat POS', 30000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [200, ''] 
+    ['Ziraat POS', 60000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [200, ''] 
+    ['Ziraat POS', 180000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( payments ): [200, ''] 
+ÖNCE durum devirli(b-a) = devirsiz kilitli: {'hesap': False, 'satis': False, 'bakiye': True, 'stok': False, 'mutabakat': True}
+===== cari-UTC
+-- devirsizKilitli durum değişti: False | Mutabakat önce [] sonra []
+   satış önce: [['Kuruluş POS', 150000, 'active', 50000, 2], ['Ziraat POS', 120000, 'active', 40000, 2]]
+    ['Kuruluş POS', 150000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( account_entries ): [409, 'period-locked'] Bu cari hareketi 15.10.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönet
+    ['Ziraat POS', 120000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( account_entries ): [409, 'period-locked'] Bu cari hareketi 15.10.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönet
+-- borc-alacak durum değişti: False | Mutabakat önce [] sonra []
+   satış önce: [['Kuruluş POS', 50000, 'active', 50000, 0], ['Ziraat POS', 40000, 'active', 40000, 0]]
+    ['Kuruluş POS', 50000] void: [409, 'pos-provision-expired'] Provizyon süresi geçti; iptal (void) yapılamaz. Müşteriye iade ise POS İadesi yapın. | sil( account_entries ): [409, 'devir-row'] Bu cari hareketi 15.10.2026 tarihli devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu de
+    ['Ziraat POS', 40000] void: [409, 'pos-provision-expired'] Provizyon süresi geçti; iptal (void) yapılamaz. Müşteriye iade ise POS İadesi yapın. | sil( account_entries ): [409, 'devir-row'] Bu cari hareketi 15.10.2026 tarihli devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu de
+-- sadece-bakiye durum değişti: False | Mutabakat önce [] sonra []
+   satış önce: [['Kuruluş POS', 50000, 'active', 50000, 0], ['Ziraat POS', 40000, 'active', 40000, 0]]
+    ['Kuruluş POS', 50000] void: [409, 'pos-provision-expired'] Provizyon süresi geçti; iptal (void) yapılamaz. Müşteriye iade ise POS İadesi yapın. | sil( account_entries ): [409, 'devir-row'] Bu cari hareketi 15.10.2026 tarihli devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu de
+    ['Ziraat POS', 40000] void: [409, 'pos-provision-expired'] Provizyon süresi geçti; iptal (void) yapılamaz. Müşteriye iade ise POS İadesi yapın. | sil( account_entries ): [409, 'devir-row'] Bu cari hareketi 15.10.2026 tarihli devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu de
+-- devirsizKilitsiz durum değişti: True | Mutabakat önce [] sonra []
+   satış önce: [['Kuruluş POS', 150000, 'active', 50000, 2], ['Ziraat POS', 120000, 'active', 40000, 2]]
+   satış sonra: [['Kuruluş POS', 150000, 'active', 50000, 2], ['Ziraat POS', 120000, 'void', 0, 0]]
+   hesap önce/sonra: {'102': [0, 0, 173000], '108': [0, 0, 88600], '120': [0, 0, 630000], '320': [0, 0, 0], '653': [0, 0, 7700]} {'102': [0, 0, 95800], '108': [0, 0, 50000], '120': [0, 0, 750000], '320': [0, 0, 0], '653': [0, 0, 3500]}
+   bakiye: {'POS Müşterisi': 630000, 'Ödeme Kuruluşu A.Ş.': 0} {'POS Müşterisi': 750000, 'Ödeme Kuruluşu A.Ş.': 0}
+   stok: [] []
+    ['Kuruluş POS', 150000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( account_entries ): [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti (BNK-2026-000006, 16.11.2026); gün fişinin komisyon kesintisi kaydedilmiş komis
+    ['Ziraat POS', 120000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( account_entries ): [200, ''] 
+ÖNCE durum devirli(b-a) = devirsiz kilitli: {'hesap': False, 'satis': False, 'bakiye': True, 'stok': True, 'mutabakat': True}
+===== kayit-stok-Europe_Istanbul
+-- devirsizKilitli durum değişti: False | Mutabakat önce [] sonra []
+   satış önce: [['Kuruluş POS', 32000, 'active', 0, 1], ['Kuruluş POS', 50000, 'active', 0, 1], ['Ziraat POS', 30000, 'active', 0, 1], ['Ziraat POS', 60000, 'active', 20000, 2], ['Ziraat POS', 180000, 'active', 90000, 3]]
+    ['Kuruluş POS', 32000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [409, 'period-locked'] Bu stok hareketi 30.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönet
+    ['Kuruluş POS', 50000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( payments ): [409, 'period-locked'] Bu tahsilat 30.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici d
+    ['Ziraat POS', 30000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [409, 'period-locked'] Bu stok hareketi 30.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönet
+    ['Ziraat POS', 60000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [409, 'period-locked'] Bu stok hareketi 15.10.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönet
+    ['Ziraat POS', 180000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( payments ): [409, 'period-locked'] Bu tahsilat 15.09.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici d
+-- borc-alacak durum değişti: False | Mutabakat önce [] sonra []
+   satış önce: [['Kuruluş POS', 32000, 'active', 0, 1], ['Kuruluş POS', 50000, 'active', 0, 1], ['Ziraat POS', 20000, 'active', 20000, 0], ['Ziraat POS', 30000, 'active', 0, 1], ['Ziraat POS', 90000, 'active', 90000, 0]]
+    ['Kuruluş POS', 32000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [409, 'devir-row'] Bu stok hareketi 30.12.2026 tarihli devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu de
+    ['Kuruluş POS', 50000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( payments ): [409, 'devir-closed'] Bu tahsilat 30.12.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 3
+    ['Ziraat POS', 20000] void: [409, 'pos-provision-expired'] Provizyon süresi geçti; iptal (void) yapılamaz. Müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [409, 'devir-row'] Bu stok hareketi 15.10.2026 tarihli devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu de
+    ['Ziraat POS', 30000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [409, 'devir-row'] Bu stok hareketi 30.12.2026 tarihli devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu de
+    ['Ziraat POS', 90000] void: [409, 'pos-provision-expired'] Provizyon süresi geçti; iptal (void) yapılamaz. Müşteriye iade ise POS İadesi yapın. | sil( payments ): [409, 'devir-closed'] Bu tahsilat 15.09.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 3
+-- sadece-bakiye durum değişti: False | Mutabakat önce [] sonra []
+   satış önce: [['Kuruluş POS', 32000, 'active', 0, 1], ['Kuruluş POS', 50000, 'active', 0, 1], ['Ziraat POS', 20000, 'active', 20000, 0], ['Ziraat POS', 30000, 'active', 0, 1], ['Ziraat POS', 90000, 'active', 90000, 0]]
+    ['Kuruluş POS', 32000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [409, 'devir-row'] Bu stok hareketi 30.12.2026 tarihli devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu de
+    ['Kuruluş POS', 50000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( payments ): [409, 'devir-closed'] Bu tahsilat 30.12.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 3
+    ['Ziraat POS', 20000] void: [409, 'pos-provision-expired'] Provizyon süresi geçti; iptal (void) yapılamaz. Müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [409, 'devir-row'] Bu stok hareketi 15.10.2026 tarihli devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu de
+    ['Ziraat POS', 30000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [409, 'devir-row'] Bu stok hareketi 30.12.2026 tarihli devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu de
+    ['Ziraat POS', 90000] void: [409, 'pos-provision-expired'] Provizyon süresi geçti; iptal (void) yapılamaz. Müşteriye iade ise POS İadesi yapın. | sil( payments ): [409, 'devir-closed'] Bu tahsilat 15.09.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 3
+-- devirsizKilitsiz durum değişti: True | Mutabakat önce [] sonra []
+   satış önce: [['Kuruluş POS', 32000, 'active', 0, 1], ['Kuruluş POS', 50000, 'active', 0, 1], ['Ziraat POS', 30000, 'active', 0, 1], ['Ziraat POS', 60000, 'active', 20000, 2], ['Ziraat POS', 180000, 'active', 90000, 3]]
+   satış sonra: [['Kuruluş POS', 32000, 'void', 0, 0], ['Kuruluş POS', 50000, 'void', 0, 0], ['Ziraat POS', 30000, 'void', 0, 0], ['Ziraat POS', 60000, 'void', 0, 0], ['Ziraat POS', 180000, 'void', 0, 0]]
+   hesap önce/sonra: {'102': [108790, 0, 232890], '108': [0, 111250, 104800], '153': [0, 0, 200000], '320': [2460, 0, 2460], '336': [0, 0, -230000], '519': [0, 0, -200000], '600': [0, 0, -122000], '653': [0, 0, 11850]} {'102': [157290, 157290, 0], '108': [158040, 158040, 0], '153': [0, 0, 200000], '519': [0, 0, -200000], '653': [750, 750, 0]}
+   bakiye: {'Ödeme Kuruluşu A.Ş.': 2460} {'Ödeme Kuruluşu A.Ş.': 0}
+   stok: [['Kağıt', 16], ['Toner', 5]] [['Kağıt', 20], ['Toner', 10]]
+    ['Kuruluş POS', 32000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [200, ''] 
+    ['Kuruluş POS', 50000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( payments ): [200, ''] 
+    ['Ziraat POS', 30000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [200, ''] 
+    ['Ziraat POS', 60000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( stock_moves ): [200, ''] 
+    ['Ziraat POS', 180000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( payments ): [200, ''] 
+ÖNCE durum devirli(b-a) = devirsiz kilitli: {'hesap': False, 'satis': False, 'bakiye': True, 'stok': False, 'mutabakat': True}
+===== cari-Europe_Istanbul
+-- devirsizKilitli durum değişti: False | Mutabakat önce [] sonra []
+   satış önce: [['Kuruluş POS', 150000, 'active', 50000, 2], ['Ziraat POS', 120000, 'active', 40000, 2]]
+    ['Kuruluş POS', 150000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( account_entries ): [409, 'period-locked'] Bu cari hareketi 15.10.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönet
+    ['Ziraat POS', 120000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( account_entries ): [409, 'period-locked'] Bu cari hareketi 15.10.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönet
+-- borc-alacak durum değişti: False | Mutabakat önce [] sonra []
+   satış önce: [['Kuruluş POS', 50000, 'active', 50000, 0], ['Ziraat POS', 40000, 'active', 40000, 0]]
+    ['Kuruluş POS', 50000] void: [409, 'pos-provision-expired'] Provizyon süresi geçti; iptal (void) yapılamaz. Müşteriye iade ise POS İadesi yapın. | sil( account_entries ): [409, 'devir-row'] Bu cari hareketi 15.10.2026 tarihli devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu de
+    ['Ziraat POS', 40000] void: [409, 'pos-provision-expired'] Provizyon süresi geçti; iptal (void) yapılamaz. Müşteriye iade ise POS İadesi yapın. | sil( account_entries ): [409, 'devir-row'] Bu cari hareketi 15.10.2026 tarihli devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu de
+-- sadece-bakiye durum değişti: False | Mutabakat önce [] sonra []
+   satış önce: [['Kuruluş POS', 50000, 'active', 50000, 0], ['Ziraat POS', 40000, 'active', 40000, 0]]
+    ['Kuruluş POS', 50000] void: [409, 'pos-provision-expired'] Provizyon süresi geçti; iptal (void) yapılamaz. Müşteriye iade ise POS İadesi yapın. | sil( account_entries ): [409, 'devir-row'] Bu cari hareketi 15.10.2026 tarihli devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu de
+    ['Ziraat POS', 40000] void: [409, 'pos-provision-expired'] Provizyon süresi geçti; iptal (void) yapılamaz. Müşteriye iade ise POS İadesi yapın. | sil( account_entries ): [409, 'devir-row'] Bu cari hareketi 15.10.2026 tarihli devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu de
+-- devirsizKilitsiz durum değişti: True | Mutabakat önce [] sonra []
+   satış önce: [['Kuruluş POS', 150000, 'active', 50000, 2], ['Ziraat POS', 120000, 'active', 40000, 2]]
+   satış sonra: [['Kuruluş POS', 150000, 'active', 50000, 2], ['Ziraat POS', 120000, 'void', 0, 0]]
+   hesap önce/sonra: {'102': [0, 0, 173000], '108': [0, 0, 88600], '120': [0, 0, 630000], '320': [0, 0, 0], '653': [0, 0, 7700]} {'102': [0, 0, 95800], '108': [0, 0, 50000], '120': [0, 0, 750000], '320': [0, 0, 0], '653': [0, 0, 3500]}
+   bakiye: {'POS Müşterisi': 630000, 'Ödeme Kuruluşu A.Ş.': 0} {'POS Müşterisi': 750000, 'Ödeme Kuruluşu A.Ş.': 0}
+   stok: [] []
+    ['Kuruluş POS', 150000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( account_entries ): [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti (BNK-2026-000005, 16.11.2026); gün fişinin komisyon kesintisi kaydedilmiş komis
+    ['Ziraat POS', 120000] void: [409, 'pos-settled'] Bu POS tahsilatı bankaya geçti; müşteriye iade ise POS İadesi yapın. | sil( account_entries ): [200, ''] 
+ÖNCE durum devirli(b-a) = devirsiz kilitli: {'hesap': False, 'satis': False, 'bakiye': True, 'stok': True, 'mutabakat': True}

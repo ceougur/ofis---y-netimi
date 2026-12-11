@@ -1,0 +1,32 @@
+{
+  "ad": "birlesik-k-s7b1-utc",
+  "komut": "node --test test/s127-tek-kez-250.test.mjs test/banka-210-onarim.test.mjs test/t3hiz-esdegerlik-250.test.mjs",
+  "commit": "3c03fec5b6d0bda4065b2bce8bfb17ac4df99fc7",
+  "dal": "worktree-agent-a410c1a592262eeaa",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T18:45:40.902Z",
+  "sure_sn": 5.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 15,
+    "gecen": 15,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/birlesik-k/kanit/2026-12-10/birlesik-k-s7b1-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a410c1a592262eeaa",
+  "ham_cikti_sha256": "eb9cf7b965b3accb4edc8aebaab665b962b2a1bc435911bf5bb41fe720f300f3",
+  "ham_cikti_bayt": 8687
+}

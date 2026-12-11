@@ -1,0 +1,18 @@
+[
+ {
+  "mutant": "M1-B-net",
+  "dosya": "server/routes/ledger.mjs",
+  "cikis": 1,
+  "tests": 13,
+  "pass": 11,
+  "fail": 2,
+  "cancelled": 0,
+  "sure_sn": 8,
+  "ilk_kirmizi": [
+   "not ok 3 - borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)",
+   "not ok 8 - sadece-bakiye: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)",
+   "not ok 1 - KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek)"
+  ],
+  "olduruldu": true
+ }
+]

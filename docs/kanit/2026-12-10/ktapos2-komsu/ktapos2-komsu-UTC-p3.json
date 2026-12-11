@@ -1,0 +1,43 @@
+{
+  "ad": "ktapos2-komsu-UTC-p3",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=2 test/hiz-243-hesap-defter.test.mjs test/iade-210-fazla-tahsilat.test.mjs test/iade-210-onarim.test.mjs test/iade-210.test.mjs test/iade-geri-odeme-246.test.mjs test/ice-aktarma-istek-kimligi-248.test.mjs test/inceleme-226-2.test.mjs test/inceleme-226.test.mjs test/isgecmisi-230-geri-yukleme-yetki.test.mjs test/istek-kimligi-222.test.mjs test/iz1-kasa-acilis.test.mjs test/izt-izleyen-tur-250.test.mjs test/izt2-izleyen-tur-250.test.mjs test/izt3-kapi-rowid-250.test.mjs test/izt3-stok-iade-canli-250.test.mjs test/izt4-s255-bagli-odeme-250.test.mjs test/kanit-araci.test.mjs test/kapama-ks7-245.test.mjs test/kapi-para-245.test.mjs test/kart-iade-musteri-249.test.mjs test/kasa-acilis-iz-250.test.mjs test/kasa-acilis-kimlik-b7-250.test.mjs test/kasa-acilis-mutant-b6-250.test.mjs test/kasa-acilis-once-250.test.mjs test/kasa-acilis-silinenler-ozet-b8-250.test.mjs test/kasa-acilis-uyari-250.test.mjs test/kasa-acilis-uyari-artis-250.test.mjs test/kasa-acilis-vergi-s94-250.test.mjs test/kayit-bag-31e-birim.test.mjs test/kayit-bag-31e.test.mjs test/kayit-tahsilat-244.test.mjs test/kdv-ozeti-kayitsiz-atlama-252.test.mjs test/kdv-ozeti-kayitsiz-ay-251.test.mjs test/kdv-ozeti-zincir-251.test.mjs test/kilit-izi-alanlar-250.test.mjs test/kilit2-devir-sonradan-kilit-251.test.mjs test/kilit3-zincir-252.test.mjs test/kilit4b1-tablo-252.test.mjs test/kilit4b3-devir-mahsup-252.test.mjs test/koruma-taban-ailesi-250.test.mjs test/kta2-devir-denetimi-ileti-252.test.mjs test/kta2-devirli-cari-silme-252.test.mjs test/kta2-kc37-pos-iade-252.test.mjs test/kta2-yenile-denetim-252.test.mjs test/kural-farki-alarm-250.test.mjs test/kural-farki-duzeltme-250.test.mjs test/kural-farki-kapi-disi-250.test.mjs test/kural-farki-yil-250.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/migrations.test.mjs test/mobil-247.test.mjs test/mobil-yazma-247.test.mjs test/mutabakat-213.test.mjs test/mutabakat-araci-uyari-250.test.mjs test/mutabakat-cekirdek.test.mjs test/mutabakat-yil-donumu.test.mjs test/obligation-input-250.test.mjs test/plan-case-link.test.mjs test/plan-transfer.test.mjs test/platform-tasinabilirlik.test.mjs test/pos-komisyon-satis-gunu-250.test.mjs test/pos-komisyon-v249-250.test.mjs test/rapor-220.test.mjs test/raporlar-209.test.mjs test/raporlar-210-banka.test.mjs test/s127-tek-kez-250.test.mjs test/s160-kilitli-tahsilat-bagi-250.test.mjs test/s223-eski-surum-sinif-250.test.mjs test/s223-turkce-ad-eslesme-250.test.mjs test/s231-eski-surum-sinif-250.test.mjs test/s231-grup-adi-turkce-250.test.mjs test/sema-kapisi-bs7.test.mjs test/silinenler-donem-kilidi-244.test.mjs test/stok-alis-iadesi-246.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/tablo-borc-e1-e2.test.mjs test/tablodan-aktar-244.test.mjs test/trash.test.mjs test/tyk-api-250.test.mjs test/tyk-birlesik8-iade-250.test.mjs test/tyk-goc-249-250.test.mjs test/tyk-kapanis-250.test.mjs test/tyk-kapanis-dis-250.test.mjs test/ux18-cek-fatura-244.test.mjs test/whatsapp-b3-goc-249.test.mjs test/whatsapp-dk8-bekletti-geri-yukleme-248.test.mjs test/whatsapp-u5-teslim-denemesi-gocu-248.test.mjs test/workspace.test.mjs test/yazim-duzeni.test.mjs",
+  "commit": "facec925512d8c056a3ffbfe0e5ee3f773485867",
+  "dal": "worktree-agent-a0503a9749c6e7c2a",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T13:10:10.957Z",
+  "sure_sn": 320.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1184,
+    "gecen": 1182,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "S127 = A — eski kuralla donmuş yılın iki yanına düşen Excel kartı bir kez yazılır (v2.4.9 gerçek koduyla üretilmiş kilitli veri) › vi: Kilidi Aç → Yeniden Kilitle — yıl GÜNCEL kuralla yeniden donar, kart yeni kuralla (yükleme günü), çift / eksik yok; kural farkı kalmaz",
+      "konum": "test/s127-tek-kez-250.test.mjs:156:3",
+      "hata": "yeni kuralla donan dönemde kural farkı yok · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S127 — kilitsiz v2.4.9 verisi: viii (kilitsiz, hiçbir şey eski yapıya bağlanmaz) ve v (kilit güncellemeden SONRA konur) › v: kilit güncellemeden SONRA konur → yıl yeni kuralla donar; bağlı kart yok; 120 = cariler; kural farkı yok",
+      "konum": "test/s127-tek-kez-250.test.mjs:197:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/ktapos2/kanit/2026-12-10/ktapos2-komsu-UTC-p3.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0503a9749c6e7c2a",
+  "ham_cikti_sha256": "f9a534ca15856e7e651b6baccd10810d6900c80c82aa4d1bafb90c90985b8e9c",
+  "ham_cikti_bayt": 495974
+}

@@ -1,0 +1,100 @@
+== UTC s181a-b17-excel-kartlari-tek-dosya-devirli: 8 fark
+   .ozet.AYNI
+      taban: 73
+      sen:   74
+   .ozet.SINIFLANMADI
+      taban: 74
+      sen:   73
+   .raporlar.mz31.ozet.AYNI
+      taban: 1
+      sen:   2
+   .raporlar.mz31.ozet.SINIFLANMADI
+      taban: 3
+      sen:   2
+   .raporlar.mz31.satirlar[3].bugun
+      taban: 240000
+      sen:   "<yok>"
+   .raporlar.mz31.satirlar[3].kahin
+      taban: 240000
+      sen:   "<yok>"
+   .raporlar.mz31.satirlar[3].program
+      taban: 180000
+      sen:   "<yok>"
+   .raporlar.mz31.satirlar[3].sinif
+      taban: "SINIFLANMADI"
+      sen:   "AYNI"
+== UTC s181b-b17-excel-kartlari-tek-dosya-devirsiz: 8 fark
+   .ozet.AYNI
+      taban: 15
+      sen:   16
+   .ozet.SINIFLANMADI
+      taban: 18
+      sen:   17
+   .raporlar.mz31.ozet.AYNI
+      taban: 1
+      sen:   2
+   .raporlar.mz31.ozet.SINIFLANMADI
+      taban: 3
+      sen:   2
+   .raporlar.mz31.satirlar[3].bugun
+      taban: 240000
+      sen:   "<yok>"
+   .raporlar.mz31.satirlar[3].kahin
+      taban: 240000
+      sen:   "<yok>"
+   .raporlar.mz31.satirlar[3].program
+      taban: 180000
+      sen:   "<yok>"
+   .raporlar.mz31.satirlar[3].sinif
+      taban: "SINIFLANMADI"
+      sen:   "AYNI"
+== Europe-Istanbul s181a-b17-excel-kartlari-tek-dosya-devirli: 8 fark
+   .ozet.AYNI
+      taban: 73
+      sen:   74
+   .ozet.SINIFLANMADI
+      taban: 74
+      sen:   73
+   .raporlar.mz31.ozet.AYNI
+      taban: 1
+      sen:   2
+   .raporlar.mz31.ozet.SINIFLANMADI
+      taban: 3
+      sen:   2
+   .raporlar.mz31.satirlar[3].bugun
+      taban: 240000
+      sen:   "<yok>"
+   .raporlar.mz31.satirlar[3].kahin
+      taban: 240000
+      sen:   "<yok>"
+   .raporlar.mz31.satirlar[3].program
+      taban: 180000
+      sen:   "<yok>"
+   .raporlar.mz31.satirlar[3].sinif
+      taban: "SINIFLANMADI"
+      sen:   "AYNI"
+== Europe-Istanbul s181b-b17-excel-kartlari-tek-dosya-devirsiz: 8 fark
+   .ozet.AYNI
+      taban: 15
+      sen:   16
+   .ozet.SINIFLANMADI
+      taban: 18
+      sen:   17
+   .raporlar.mz31.ozet.AYNI
+      taban: 1
+      sen:   2
+   .raporlar.mz31.ozet.SINIFLANMADI
+      taban: 3
+      sen:   2
+   .raporlar.mz31.satirlar[3].bugun
+      taban: 240000
+      sen:   "<yok>"
+   .raporlar.mz31.satirlar[3].kahin
+      taban: 240000
+      sen:   "<yok>"
+   .raporlar.mz31.satirlar[3].program
+      taban: 180000
+      sen:   "<yok>"
+   .raporlar.mz31.satirlar[3].sinif
+      taban: "SINIFLANMADI"
+      sen:   "AYNI"

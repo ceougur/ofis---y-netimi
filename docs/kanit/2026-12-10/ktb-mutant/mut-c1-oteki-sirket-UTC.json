@@ -1,0 +1,53 @@
+{
+  "ad": "mut-c1-oteki-sirket-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=2 test/devir-ktb-o2-iki-sirket.test.mjs",
+  "commit": "30fe1c871838829440b7411b83af3a1b32311a76",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T03:40:32.140Z",
+  "sure_sn": 6.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 0,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "KTB (c) — O2 iki şirket: devirli 002'de Şirket Verisini Sıfırla; 001 değişmez; zorunlu yedekten geri yükleme; sıfırlamadan sonra Devri Geri Al › movements: 001 dosyası değişmez; 002 açılış tabloları 0; kilit devir tabanında (F); zorunlu yedekten geri yükleme → 002 sayıları sıfırlamadan önceki AYNI",
+      "konum": "test/devir-ktb-o2-iki-sirket.test.mjs:82:5",
+      "hata": "002 sıfırla: 500 {\"ok\":false,\"error\":\"Para kaydı merkezi denetimden geçmedi: bank.post dışında para tablosunda düzeltme/silme (account_entries). Hiçbir değişiklik yazılmadı.\",\"code\":\"money-guard\",\"violations\":[{\"code\":\"money-raw\",\"table\":\"account_entries\",\"sql\":\"DELETE FROM account_entries WHERE rowid = (SELECT MAX(rowid) FROM account_entries)\"}]} · 500 !== 200 (beklenen 200, gelen 500)"
+    },
+    {
+      "ad": "KTB (c) — O2 iki şirket: devirli 002'de Şirket Verisini Sıfırla; 001 değişmez; zorunlu yedekten geri yükleme; sıfırlamadan sonra Devri Geri Al › all: 001 dosyası değişmez; 002 açılış tabloları 0; kilit devir tabanında (F); zorunlu yedekten geri yükleme → 002 sayıları sıfırlamadan önceki AYNI",
+      "konum": "test/devir-ktb-o2-iki-sirket.test.mjs:82:5",
+      "hata": "002 sıfırla: 500 {\"ok\":false,\"error\":\"Para kaydı merkezi denetimden geçmedi: bank.post dışında para tablosunda düzeltme/silme (account_entries). Hiçbir değişiklik yazılmadı.\",\"code\":\"money-guard\",\"violations\":[{\"code\":\"money-raw\",\"table\":\"account_entries\",\"sql\":\"DELETE FROM account_entries WHERE rowid = (SELECT MAX(rowid) FROM account_entries)\"}]} · 500 !== 200 (beklenen 200, gelen 500)"
+    },
+    {
+      "ad": "KTB (c) — O2 iki şirket: devirli 002'de Şirket Verisini Sıfırla; 001 değişmez; zorunlu yedekten geri yükleme; sıfırlamadan sonra Devri Geri Al › movements: sıfırlamadan sonra Devri Geri Al — ön bilgi sıfırlamanın sildiği devir sonrası kayıtları 'silinen' sayar (durdurmaz), Geri Al devir öncesi hâli kurar; 001'e dokunmaz",
+      "konum": "test/devir-ktb-o2-iki-sirket.test.mjs:126:5",
+      "hata": "002 sıfırla: 500 {\"ok\":false,\"error\":\"Para kaydı merkezi denetimden geçmedi: bank.post dışında para tablosunda düzeltme/silme (account_entries). Hiçbir değişiklik yazılmadı.\",\"code\":\"money-guard\",\"violations\":[{\"code\":\"money-raw\",\"table\":\"account_entries\",\"sql\":\"DELETE FROM account_entries WHERE rowid = (SELECT MAX(rowid) FROM account_entries)\"}]} · 500 !== 200 (beklenen 200, gelen 500)"
+    },
+    {
+      "ad": "KTB (c) — O2 iki şirket: devirli 002'de Şirket Verisini Sıfırla; 001 değişmez; zorunlu yedekten geri yükleme; sıfırlamadan sonra Devri Geri Al › all: sıfırlamadan sonra Devri Geri Al — ön bilgi sıfırlamanın sildiği devir sonrası kayıtları 'silinen' sayar (durdurmaz), Geri Al devir öncesi hâli kurar; 001'e dokunmaz",
+      "konum": "test/devir-ktb-o2-iki-sirket.test.mjs:126:5",
+      "hata": "002 sıfırla: 500 {\"ok\":false,\"error\":\"Para kaydı merkezi denetimden geçmedi: bank.post dışında para tablosunda düzeltme/silme (account_entries). Hiçbir değişiklik yazılmadı.\",\"code\":\"money-guard\",\"violations\":[{\"code\":\"money-raw\",\"table\":\"account_entries\",\"sql\":\"DELETE FROM account_entries WHERE rowid = (SELECT MAX(rowid) FROM account_entries)\"}]} · 500 !== 200 (beklenen 200, gelen 500)"
+    }
+  ],
+  "ham_cikti": "../../../root/destek-ortam/ktb/mutant/kanit/2026-12-10/mut-c1-oteki-sirket-UTC.log",
+  "klasor": "/dev/shm/ktb-mut",
+  "ham_cikti_sha256": "213843fc765fac196ca6d55881fc1b512ef652537512a680993dec23c60de525",
+  "ham_cikti_bayt": 6954
+}

@@ -1,0 +1,154 @@
+TAP version 13
+# (node:21339) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21339) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-IADE (b) — geçen yılın faturasına iade × Devri Yenile (korunur) × Devri Geri Al (gider)
+    # Subtest: devirden sonra iade: X 1 Adet (600 — inv1'in devir kalemine), Z 1 Adet (480 — kapanmış; '' + arşiv başvurusu)
+    ok 1 - devirden sonra iade: X 1 Adet (600 — inv1'in devir kalemine), Z 1 Adet (480 — kapanmış; '' + arşiv başvurusu)
+      ---
+      duration_ms: 90.792061
+      type: 'test'
+      ...
+# KTAIADE-YENILE {"tz":"UTC","once":{"bakiye":[700,-480],"acik":[["FIS2026000000001","100,00 TL"],["FIS2026000000003","600,00 TL"],["IAD2027000000002","480,00 TL"]],"mutabakat":true,"kirmizi":[],"bag":["devir-2026-kalem-inv:invoice-c22c98b7-807a-41f8-81ab-067e16ecd78b",""],"ref":[{"year":"2026","no":"FIS2026000000003","a":"invoice-c22c98b7-807a-41f8-81ab-067e16ecd78b"},{"year":"2026","no":"FIS2026000000002","a":"invoice-ffafc232-66e9-4c2e-9cc8-a996793e81e7"}],"kart":[["FIS2026000000003","2026"],["FIS2026000000002","2026"]]},"sonra":{"bakiye":[700,-480],"acik":[["FIS2026000000001","100,00 TL"],["FIS2026000000003","600,00 TL"],["IAD2027000000002","480,00 TL"]],"mutabakat":true,"kirmizi":[],"bag":["devir-2026-kalem-inv:invoice-c22c98b7-807a-41f8-81ab-067e16ecd78b",""],"ref":[null,null],"kart":[["FIS2026000000003","2026"],["",""]]},"runOnce":"devir-2026-94eb1c5d","runSonra":"devir-2026-a43c2063"}
+    # Subtest: Devri Yenile: iade KORUNUR — bağ, arşiv başvurusu, iade kartı, bakiye, Açık Faturalar ve Mutabakat Yenile öncesiyle aynı
+    not ok 2 - Devri Yenile: iade KORUNUR — bağ, arşiv başvurusu, iade kartı, bakiye, Açık Faturalar ve Mutabakat Yenile öncesiyle aynı
+      ---
+      duration_ms: 659.503869
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971/test/devir-ktaiade-b-yenile.test.mjs:89:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Yenile sonrası = Yenile öncesi
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            acik: [
+              [
+                'FIS2026000000001',
+                '100,00 TL'
+        ...
+              [
+        +       '',
+        +       ''
+        -       'FIS2026000000002',
+        -       '2026'
+              ]
+            ],
+            kirmizi: [],
+            mutabakat: true,
+            ref: [
+        +     null,
+        +     null
+        -     [Object: null prototype] {
+        -       a: 'invoice-c22c98b7-807a-41f8-81ab-067e16ecd78b',
+        -       no: 'FIS2026000000003',
+        -       year: '2026'
+        -     },
+        -     [Object: null prototype] {
+        -       a: 'invoice-ffafc232-66e9-4c2e-9cc8-a996793e81e7',
+        -       no: 'FIS2026000000002',
+        -       year: '2026'
+        -     }
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        bakiye:
+          0: 700
+          1: -480
+        acik:
+          0:
+            0: 'FIS2026000000001'
+            1: '100,00 TL'
+          1:
+            0: 'FIS2026000000003'
+            1: '600,00 TL'
+          2:
+            0: 'IAD2027000000002'
+            1: '480,00 TL'
+        mutabakat: true
+        kirmizi:
+        bag:
+          0: 'devir-2026-kalem-inv:invoice-c22c98b7-807a-41f8-81ab-067e16ecd78b'
+          1: ''
+        ref:
+          0:
+            year: '2026'
+            no: 'FIS2026000000003'
+            a: 'invoice-c22c98b7-807a-41f8-81ab-067e16ecd78b'
+          1:
+            year: '2026'
+            no: 'FIS2026000000002'
+            a: 'invoice-ffafc232-66e9-4c2e-9cc8-a996793e81e7'
+        kart:
+          0:
+            0: 'FIS2026000000003'
+            1: '2026'
+          1:
+            0: 'FIS2026000000002'
+            1: '2026'
+      actual:
+        bakiye:
+          0: 700
+          1: -480
+        acik:
+          0:
+            0: 'FIS2026000000001'
+            1: '100,00 TL'
+          1:
+            0: 'FIS2026000000003'
+            1: '600,00 TL'
+          2:
+            0: 'IAD2027000000002'
+            1: '480,00 TL'
+        mutabakat: true
+        kirmizi:
+        bag:
+          0: 'devir-2026-kalem-inv:invoice-c22c98b7-807a-41f8-81ab-067e16ecd78b'
+          1: ''
+        ref:
+          0: ~
+          1: ~
+        kart:
+          0:
+            0: 'FIS2026000000003'
+            1: '2026'
+          1:
+            0: ''
+            1: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971/test/devir-ktaiade-b-yenile.test.mjs:99:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Devri Geri Al: devirden sonraki iade GİDER; asıl fatura yeniden canlı, iade edilebilir 2 (arşivdeki Aralık iadesinden sonraki hâl), X bakiyesi 1.300
+    ok 3 - Devri Geri Al: devirden sonraki iade GİDER; asıl fatura yeniden canlı, iade edilebilir 2 (arşivdeki Aralık iadesinden sonraki hâl), X bakiyesi 1.300
+      ---
+      duration_ms: 789.792837
+      type: 'test'
+      ...
+    1..3
+not ok 1 - KTA-IADE (b) — geçen yılın faturasına iade × Devri Yenile (korunur) × Devri Geri Al (gider)
+  ---
+  duration_ms: 2820.769513
+  type: 'suite'
+  location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971/test/devir-ktaiade-b-yenile.test.mjs:23:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 3
+# suites 1
+# pass 2
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3128.109882

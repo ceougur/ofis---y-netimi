@@ -1,0 +1,98 @@
+{
+  "ad": "ktb-eski-Eur",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=2 test/devir-ktb-sirayla-mahsup.test.mjs test/devir-d4a8-kdv-mahsup.test.mjs test/devir-ktb-tur11-kabul.test.mjs test/devir-ktb-o2-iki-sirket.test.mjs test/devir-ktb-kilit-cari.test.mjs",
+  "commit": "a95d08a5f2392cac6d344af534201ccfcbff0a5a",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T03:37:13.069Z",
+  "sure_sn": 16.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 26,
+    "gecen": 13,
+    "basarisiz": 13,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 13 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A) › mahsupsuz Aralık: ön izleme 'kdv-mahsup-yapilmamis' (cümle kararın (2)'si AYNEN, dört alan temiz); Ocak dönemli Aralık belgesi tutara girmez; kuru koşu ve takas 409 aynı nedenle",
+      "konum": "test/devir-d4a8-kdv-mahsup.test.mjs:46:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A) › birden çok ay birlikte (Ekim ve Kasım mahsupsuz, Aralık mahsupsuz) tek maddede ay sırasıyla; yalnız Ocak dönemli Aralık belgesi olan ay durdurmaz",
+      "konum": "test/devir-d4a8-kdv-mahsup.test.mjs:71:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTB (b) — Mutabakat: kilit günündeki cari bakiyeleri (Ana Defter = Cari Ekstresi) › O1 sınıf (a)'nın gerilemesi (cari tarafı 600'ü Kayıt Tarihi'ne taşır): yeni satır KIRMIZI, eski 'party:accounts' yeşil kalır",
+      "konum": "test/devir-ktb-kilit-cari.test.mjs:60:3",
+      "hata": "satır yok: [\"ledger:rule-diff\"]"
+    },
+    {
+      "ad": "KTB (a) — 'Sırayla Mahsup Et' (S-D4A8-2 = C, S-D4A11-1 = A) › üç mahsupsuz ay (devredenli, iadeli) sırayla; onay sayıları = yazılan fişler; KDV Özeti, 191 / 391 / 190 / 360 ve fişler tek tek mahsupla bayt bayt aynı; önceki yıl dokunulmadı; ikinci basış fiş yazmaz",
+      "konum": "test/devir-ktb-sirayla-mahsup.test.mjs:80:3",
+      "hata": "yanıtta 'sirayla' yok (taban)"
+    },
+    {
+      "ad": "KTB (a) — 'Sırayla Mahsup Et' (S-D4A8-2 = C, S-D4A11-1 = A) › ortada engel (başka kullanıcı Aralık'ı mahsup etti): Mart KALIR, Nisan'da durur, ileti ayı ve bugünkü engel cümlesini söyler; Haziran yazılmaz",
+      "konum": "test/devir-ktb-sirayla-mahsup.test.mjs:129:3",
+      "hata": "kanca yok (taban)"
+    },
+    {
+      "ad": "KTB (a) — 'Sırayla Mahsup Et' (S-D4A8-2 = C, S-D4A11-1 = A) › eşzamanlı iki istek: her ay TEK fiş (toplam 3); onay sayıları yine tek tek mahsupla aynı",
+      "konum": "test/devir-ktb-sirayla-mahsup.test.mjs:148:3",
+      "hata": "{\"ok\":false,\"error\":\"Endpoint bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "KTB (a) — 'Sırayla Mahsup Et' (S-D4A8-2 = C, S-D4A11-1 = A) › yıl seçimi (iki yıldan uzun devir yapılmamış dosya): düğme 2026'yı mahsup eder (B: 2024, C: seçili ayın yılı 2025 olurdu); ekranda başka yıl seçiliyken pasif ve nedeni yazılı; başka yıl istenirse 409",
+      "konum": "test/devir-ktb-sirayla-mahsup.test.mjs:158:3",
+      "hata": "yanıtta 'sirayla' yok (taban)"
+    },
+    {
+      "ad": "KTB (a) — 'Sırayla Mahsup Et' (S-D4A8-2 = C, S-D4A11-1 = A) › geçen yıl devredilmişse düğme GÖRÜNMEZ, uç 409; yetkisiz kullanıcı (personel) uçtan 403",
+      "konum": "test/devir-ktb-sirayla-mahsup.test.mjs:178:3",
+      "hata": "yanıtta 'sirayla' yok (taban)"
+    },
+    {
+      "ad": "KTB (a) — 'Sırayla Mahsup Et' (S-D4A8-2 = C, S-D4A11-1 = A) › ön denetimin mahsupsuz ay iletisi: eski 'ne yapmalı' cümlesi AYNEN + düğme adıyla ve ekran yoluyla (yalnız düğmenin yılı devredilen yılsa)",
+      "konum": "test/devir-ktb-sirayla-mahsup.test.mjs:199:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTB (d)(a) — v2.5.1'in GERÇEK verisinde devirli Alacak Yaşlandırma = devirsiz (iki seçenek) › borc-alacak: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı",
+      "konum": "test/devir-ktb-tur11-kabul.test.mjs:103:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTB (d)(a) — v2.5.1'in GERÇEK verisinde devirli Alacak Yaşlandırma = devirsiz (iki seçenek) › sadece-bakiye: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı",
+      "konum": "test/devir-ktb-tur11-kabul.test.mjs:103:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTB (d)(b) — Nakit Akış Projeksiyonu 'Faturasız Cari Alacağı' AYIRT EDİCİ veriyle devirli = devirsiz › borc-alacak: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı",
+      "konum": "test/devir-ktb-tur11-kabul.test.mjs:167:5",
+      "hata": "'Faturasız Cari Alacağı' satırları · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTB (d)(b) — Nakit Akış Projeksiyonu 'Faturasız Cari Alacağı' AYIRT EDİCİ veriyle devirli = devirsiz › sadece-bakiye: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı",
+      "konum": "test/devir-ktb-tur11-kabul.test.mjs:167:5",
+      "hata": "'Faturasız Cari Alacağı' satırları · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../root/destek-ortam/ktb/kanit-eski/2026-12-10/ktb-eski-Eur.log",
+  "klasor": "/dev/shm/ktb-eski",
+  "ham_cikti_sha256": "29cbf41a0a2027ce628ff25bbef811547e95581f2874444f925f82423c9d93d8",
+  "ham_cikti_bayt": 33288
+}

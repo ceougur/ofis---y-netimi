@@ -1,0 +1,57 @@
+== iade-kesinti-tarama-249 14:13:58 yük 6.57
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== mi2-kuyruk-girdisi-251 14:14:00 yük 6.57
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== tyk-kapanis-250 14:14:01 yük 6.57
+   çıkış 0 # tests 35 # pass 35 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== guvenilirlik-221-bulgular 14:14:06 yük 6.37
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== guvenilirlik-221-tatbikat 14:14:08 yük 6.18
+   çıkış 0 # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== mutabakat-cekirdek 14:14:15 yük 6.08
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== c6h-ba 14:15:15 yük 6.42
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== c6h-degerleme-dondurma 14:15:15 yük 6.42
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== c6h-gelir-tablosu 14:15:31 yük 6.38
+   çıkış 0 # tests 15 # pass 15 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== c6h-tek-okuma 14:15:31 yük 6.38
+   çıkış 0 # tests 17 # pass 17 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kural-farki-alarm-250 14:15:46 yük 6.44
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kural-farki-yil-250 14:15:52 yük 6.57
+   çıkış 0 # tests 10 # pass 10 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== db-acilis-kilit-250 14:15:59 yük 6.71
+   çıkış 0 # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4c4-kilit-tek-yer 14:16:28 yük 6.93
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== donem-213 14:16:32 yük 6.93
+   çıkış 0 # tests 16 # pass 16 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== donmus-defter-kilit-ucu-250 14:16:36 yük 6.85
+   çıkış 0 # tests 9 # pass 9 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== donmus-defter-tur4-250 14:17:18 yük 7.20
+   çıkış 0 # tests 13 # pass 13 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit-izi-alanlar-250 14:18:26 yük 6.68
+   çıkış 0 # tests 47 # pass 47 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit-s-t4-1-251 14:19:22 yük 6.55
+   çıkış 0 # tests 16 # pass 16 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit2-ileti-adimlari-251 14:19:26 yük 6.34
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit3-s255-kilit-252 14:19:26 yük 6.34
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit4a-s-kldk-1-252 14:19:30 yük 6.15
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit4b3-devir-mahsup-252 14:19:34 yük 6.06
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== s160-kilitli-tahsilat-bagi-250 14:19:36 yük 6.06
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== whatsapp-dk11-kilit-248 14:19:40 yük 6.06
+   çıkış 0 # tests 1 # pass 1 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== banka-210-hiz-esdegerlik 14:20:01 yük 5.40
+   çıkış 0 # tests 11 # pass 11 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== t3hiz-esdegerlik-250 14:20:51 yük 6.41
+   çıkış 1 # tests 4 # pass 3 # fail 1 # cancelled 0 # skipped 0 # todo 0 
+== yazim-duzeni 14:20:58 yük 6.38
+   çıkış 0 # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== bitti 14:20:58

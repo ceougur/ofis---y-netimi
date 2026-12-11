@@ -1,0 +1,119 @@
+TAP version 13
+# Subtest: KTB (c) — O2 iki şirket: devirli 002'de Şirket Verisini Sıfırla; 001 değişmez; zorunlu yedekten geri yükleme; sıfırlamadan sonra Devri Geri Al
+    # Subtest: movements: 001 dosyası değişmez; 002 açılış tabloları 0; kilit devir tabanında (F); zorunlu yedekten geri yükleme → 002 sayıları sıfırlamadan önceki AYNI
+    not ok 1 - movements: 001 dosyası değişmez; 002 açılış tabloları 0; kilit devir tabanında (F); zorunlu yedekten geri yükleme → 002 sayıları sıfırlamadan önceki AYNI
+      ---
+      duration_ms: 1853.317383
+      type: 'test'
+      location: '/dev/shm/ktb-mut/test/devir-ktb-o2-iki-sirket.test.mjs:82:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        002 sıfırla: 500 {"ok":false,"error":"Para kaydı merkezi denetimden geçmedi: bank.post dışında para tablosunda düzeltme/silme (account_entries). Hiçbir değişiklik yazılmadı.","code":"money-guard","violations":[{"code":"money-raw","table":"account_entries","sql":"DELETE FROM account_entries WHERE rowid = (SELECT MAX(rowid) FROM account_entries)"}]}
+        
+        500 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 500
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///dev/shm/ktb-mut/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/ktb-mut/test/devir-ktb-o2-iki-sirket.test.mjs:99:21)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: all: 001 dosyası değişmez; 002 açılış tabloları 0; kilit devir tabanında (F); zorunlu yedekten geri yükleme → 002 sayıları sıfırlamadan önceki AYNI
+    not ok 2 - all: 001 dosyası değişmez; 002 açılış tabloları 0; kilit devir tabanında (F); zorunlu yedekten geri yükleme → 002 sayıları sıfırlamadan önceki AYNI
+      ---
+      duration_ms: 1725.5717
+      type: 'test'
+      location: '/dev/shm/ktb-mut/test/devir-ktb-o2-iki-sirket.test.mjs:82:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        002 sıfırla: 500 {"ok":false,"error":"Para kaydı merkezi denetimden geçmedi: bank.post dışında para tablosunda düzeltme/silme (account_entries). Hiçbir değişiklik yazılmadı.","code":"money-guard","violations":[{"code":"money-raw","table":"account_entries","sql":"DELETE FROM account_entries WHERE rowid = (SELECT MAX(rowid) FROM account_entries)"}]}
+        
+        500 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 500
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///dev/shm/ktb-mut/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/ktb-mut/test/devir-ktb-o2-iki-sirket.test.mjs:99:21)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: movements: sıfırlamadan sonra Devri Geri Al — ön bilgi sıfırlamanın sildiği devir sonrası kayıtları 'silinen' sayar (durdurmaz), Geri Al devir öncesi hâli kurar; 001'e dokunmaz
+    not ok 3 - movements: sıfırlamadan sonra Devri Geri Al — ön bilgi sıfırlamanın sildiği devir sonrası kayıtları 'silinen' sayar (durdurmaz), Geri Al devir öncesi hâli kurar; 001'e dokunmaz
+      ---
+      duration_ms: 1321.803289
+      type: 'test'
+      location: '/dev/shm/ktb-mut/test/devir-ktb-o2-iki-sirket.test.mjs:126:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        002 sıfırla: 500 {"ok":false,"error":"Para kaydı merkezi denetimden geçmedi: bank.post dışında para tablosunda düzeltme/silme (account_entries). Hiçbir değişiklik yazılmadı.","code":"money-guard","violations":[{"code":"money-raw","table":"account_entries","sql":"DELETE FROM account_entries WHERE rowid = (SELECT MAX(rowid) FROM account_entries)"}]}
+        
+        500 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 500
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///dev/shm/ktb-mut/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/ktb-mut/test/devir-ktb-o2-iki-sirket.test.mjs:131:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: all: sıfırlamadan sonra Devri Geri Al — ön bilgi sıfırlamanın sildiği devir sonrası kayıtları 'silinen' sayar (durdurmaz), Geri Al devir öncesi hâli kurar; 001'e dokunmaz
+    not ok 4 - all: sıfırlamadan sonra Devri Geri Al — ön bilgi sıfırlamanın sildiği devir sonrası kayıtları 'silinen' sayar (durdurmaz), Geri Al devir öncesi hâli kurar; 001'e dokunmaz
+      ---
+      duration_ms: 1335.236176
+      type: 'test'
+      location: '/dev/shm/ktb-mut/test/devir-ktb-o2-iki-sirket.test.mjs:126:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        002 sıfırla: 500 {"ok":false,"error":"Para kaydı merkezi denetimden geçmedi: bank.post dışında para tablosunda düzeltme/silme (account_entries). Hiçbir değişiklik yazılmadı.","code":"money-guard","violations":[{"code":"money-raw","table":"account_entries","sql":"DELETE FROM account_entries WHERE rowid = (SELECT MAX(rowid) FROM account_entries)"}]}
+        
+        500 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 500
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///dev/shm/ktb-mut/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/ktb-mut/test/devir-ktb-o2-iki-sirket.test.mjs:131:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 1 - KTB (c) — O2 iki şirket: devirli 002'de Şirket Verisini Sıfırla; 001 değişmez; zorunlu yedekten geri yükleme; sıfırlamadan sonra Devri Geri Al
+  ---
+  duration_ms: 6237.057723
+  type: 'suite'
+  location: '/dev/shm/ktb-mut/test/devir-ktb-o2-iki-sirket.test.mjs:80:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6562.206583

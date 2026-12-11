@@ -1,0 +1,53 @@
+== devir-d4a1-taban 05:21:58 yük 6.89
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a1-uzman 05:22:00 yük 6.89
+   çıkış 0 # tests 10 # pass 10 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a10-kdv-kapsam 05:22:06 yük 6.74
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a2-eksik-yol 05:22:10 yük 6.76
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a3-kuyruk 05:22:11 yük 6.76
+   çıkış 0 # tests 7 # pass 7 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a6-iletiler 05:22:19 yük 6.50
+   çıkış 0 # tests 9 # pass 9 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a7-on-izleme-nedenleri 05:22:21 yük 6.50
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a8-kdv-mahsup 05:22:23 yük 6.22
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a9-ileti 05:22:29 yük 6.28
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a9-kdv-ileti 05:22:32 yük 6.28
+   çıkış 0 # tests 7 # pass 7 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4b1-durma 05:22:32 yük 6.28
+   çıkış 0 # tests 19 # pass 19 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4b1-sinif 05:22:43 yük 5.85
+   çıkış 0 # tests 9 # pass 9 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4b2-ileti 05:22:45 yük 5.85
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4c1-ileti 05:22:45 yük 5.85
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4c2-yenile 05:22:46 yük 5.85
+   çıkış 0 # tests 13 # pass 13 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4c3-g 05:22:55 yük 5.87
+   çıkış 0 # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4c4-b1 05:23:02 yük 6.13
+   çıkış 0 # tests 1 # pass 1 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4c4-cakisma 05:23:05 yük 6.13
+   çıkış 0 # tests 1 # pass 1 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4c4-kilit-tek-yer 05:23:07 yük 6.28
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4c4-neden 05:23:11 yük 6.28
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d5-saf 05:23:22 yük 6.00
+   çıkış 0 # tests 83 # pass 83 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d5t2-saf 05:23:23 yük 6.00
+   çıkış 0 # tests 96 # pass 96 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d5t3-saf 05:23:23 yük 6.00
+   çıkış 0 # tests 12 # pass 12 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-kta-is9-mahsup 05:23:24 yük 6.00
+   çıkış 0 # tests 9 # pass 9 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-kta-ks362-tur 05:23:28 yük 5.84
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== ebelge-240-kontrol3 05:23:31 yük 5.84
+   çıkış 0 # tests 14 # pass 14 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== bitti 05:23:33

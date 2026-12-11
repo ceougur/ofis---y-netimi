@@ -2638,7 +2638,9 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         // v2.1.0 (K1): iade belgesinin açığı da (satıştan iade: müşterinin alacağı → Açık Borç; alıştan iade: tedarikçinin borcu → Açık Alacak).
         // 2.5.2 D4c TUR 3 (B5): devirli dosyada K'de açık kalan faturanın yeni yıldaki kalemi de (lib/devir/open-items.mjs) — devirsiz eşdeğeriyle aynı satır ve özet. Devirsizde AYNEN.
         const own = invoices()?.openItems ? invoices().openItems(day, { returns: true }) : [];
-        const devirItems = invoices()?.allEntryStates ? devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates() }) : [];
+        // 2.5.2 birleşik tur D (3)(a) — BM-KTAIADE-R (a) / KTA-IADE §23 BAŞ MİMAR 1: devirli dosyada K'de açık iade belgesinin kalemi de (returns: true — devirsiz openItems(…, { returns: true })
+        // ile aynı satır). Devirsiz dosyada devir kalemi yok → liste AYNEN.
+        const devirItems = invoices()?.allEntryStates ? devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates(), returns: true }) : [];
         const list = (devirItems.length ? [...own, ...devirItems] : own).filter(item => !query.account || item.accountId === query.account).sort((a, b) => a.days - b.days);
         const bucket = days => (days >= 0 ? "Vadesi Gelmemiş" : days >= -30 ? "1–30 Gün" : days >= -60 ? "31–60 Gün" : days >= -90 ? "61–90 Gün" : "90+ Gün");
         const sum = side => roundMoney(list.filter(item => item.side === side).reduce((total, item) => total + item.open, 0));
@@ -2938,10 +2940,12 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const opening = store.all("PRAGMA table_info(stock_moves)").some(column => column.name === "is_opening") ? "m.is_opening" : "0";
         // 2.5.2 D4a TUR 6 (S-D4A4-1 = A): devir izli açılışın değeri hareketin tutarı (stockOpeningValue — defterle aynı); eski dosyada sütun yok: ''.
         const devirRun = store.all("PRAGMA table_info(stock_moves)").some(column => column.name === "devir_run") ? "m.devir_run" : "''";
+        // KTA-POS2 (S-KTAPOS-2 = A; göç 67): devrin bekleyen POS izi (stok satışı, devir_role 'pos') stok hareketi değil (Stok Listesi ve kartla aynı).
+        const posTrace = store.all("PRAGMA table_info(stock_moves)").some(column => column.name === "devir_role") ? " AND m.devir_role = ''" : "";
         const list = store.all(
           `SELECT m.date, m.kind, m.reason, m.qty, m.unit_price AS unitPrice, m.amount, m.pay, m.note, ${opening} AS isOpening, ${devirRun} AS devirRun, i.name, i.code, i.unit, COALESCE(a.name, '') AS accountName, COALESCE(u.display_name, '') AS actorName
            FROM stock_moves m JOIN stock_items i ON i.id = m.item_id LEFT JOIN accounts a ON a.id = m.account_id LEFT JOIN users u ON u.id = m.created_by
-           WHERE (? = '' OR m.date >= ?) AND (? = '' OR m.date <= ?) ORDER BY m.date, m.created_at`,
+           WHERE (? = '' OR m.date >= ?) AND (? = '' OR m.date <= ?)${posTrace} ORDER BY m.date, m.created_at`,
           range.from, range.from, range.to, range.to,
         ).map(row => (Number(row.isOpening) === 1 && row.kind === "in" && row.pay === "none" ? { ...row, opening: true, amount: stockOpeningValue(row) } : row));
         const pay = { none: "Yalnız miktar", cash: "Kasa", account: "Cari" };
@@ -2977,7 +2981,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
                   COALESCE(SUM(CASE WHEN ? <> '' AND date < ? THEN (CASE WHEN kind = 'in' THEN qty ELSE -qty END) END), 0) AS opening,
                   COALESCE(SUM(CASE WHEN (? = '' OR date >= ?) AND (? = '' OR date <= ?) AND kind = 'in' THEN qty END), 0) AS qtyIn,
                   COALESCE(SUM(CASE WHEN (? = '' OR date >= ?) AND (? = '' OR date <= ?) AND kind = 'out' THEN qty END), 0) AS qtyOut
-           FROM stock_moves GROUP BY item_id`,
+           FROM stock_moves${store.all("PRAGMA table_info(stock_moves)").some(column => column.name === "devir_role") ? " WHERE devir_role = ''" : ""} GROUP BY item_id`,
           range.from, range.from, range.from, range.from, range.to, range.to, range.from, range.from, range.to, range.to,
         ))
           moves.set(row.itemId, row);
@@ -3047,9 +3051,10 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       preset: "thisYear",
       build(query) {
         const range = rangeOf(query, "thisYear");
+        // KTA-POS2 (S-KTAPOS-2 = A; göç 67): devrin bekleyen POS izi (kayıt tahsilatı, devir_role 'pos') yeni yılın tahsilatı değil — ≤K kayıt tahsilatları gibi raporda yok.
         const list = store.all(
           `SELECT p.date, p.amount, p.note, p.case_key AS caseKey, p.case_title AS caseTitle, COALESCE(u.display_name, '') AS actorName, p.created_at AS createdAt, '' AS refNo FROM payments p LEFT JOIN users u ON u.id = p.created_by
-           WHERE (? = '' OR p.date >= ?) AND (? = '' OR p.date <= ?)
+           WHERE (? = '' OR p.date >= ?) AND (? = '' OR p.date <= ?)${store.all("PRAGMA table_info(payments)").some(column => column.name === "devir_role") ? " AND p.devir_role = ''" : ""}
            UNION ALL
            SELECT e.date, e.amount, e.note, a.case_key AS caseKey, a.case_title AS caseTitle, COALESCE(u.display_name, '') AS actorName, e.created_at AS createdAt, CASE WHEN a.ref_no <> '' THEN a.ref_no ELSE '—' END AS refNo
            FROM account_entries e JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL AND a.case_key <> '' LEFT JOIN users u ON u.id = e.created_by

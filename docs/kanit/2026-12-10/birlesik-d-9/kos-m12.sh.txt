@@ -1,0 +1,23 @@
+#!/bin/bash
+# Birleşik D (9) — m12 eksik testi: yeni kod (iki TZ), taban (eski kopya, iki TZ), mutant m12 (mut kopyası, iki TZ). Kanıt /root/destek-ortam/birlesik-d/kanit-9.
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec
+E=/root/destek-ortam/birlesik-d/eski
+M=/root/destek-ortam/birlesik-d/mut
+KD=/root/destek-ortam/birlesik-d/kanit-9
+T=test/birlesik-d-ktb-supheli-252.test.mjs
+mkdir -p $KD /root/destek-ortam/birlesik-d/tmp
+cp $W/$T $E/$T || exit 1
+cp $W/$T $M/$T || exit 1
+kos() { # dizin ad tz
+  (cd "$1" && TMPDIR=/root/destek-ortam/birlesik-d/tmp TZ=$3 HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$KD timeout -k 5 900 bash /root/destek-ortam/yuk-kilit.sh node $W/tools/kanit.mjs kos "$2" -- node --test $T > $KD/$2.log 2>&1)
+  echo "$2: $(grep -E '^# (tests|pass|fail)' $KD/$2.log | tr '\n' ' ')"
+}
+for tz in UTC Europe/Istanbul; do
+  n=$(echo $tz | tr / _)
+  kos $W birlesik-d-ktb2-yeni-$n $tz &
+  kos $E birlesik-d-ktb2-eski-$n $tz &
+  wait
+done
+# m12 mutantı: mutasyon.py'nin m12 değişikliğini uygula, koş, geri yaz
+python3 -I /root/destek-ortam/birlesik-d/betik/mutasyon.py m12-supheli-en-gec-gun > $KD/m12-tek.out 2>&1
+echo "m12: $(tail -3 $KD/m12-tek.out | tr '\n' ' ' | cut -c1-600)"

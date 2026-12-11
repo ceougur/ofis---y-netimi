@@ -1,0 +1,21 @@
+== a-isaret UTC çıkış 1 # tests 11 # pass 10 # fail 1  05:32:06 yük 7.07
+== a-isaret Europe-Istanbul çıkış 1 # tests 11 # pass 10 # fail 1  05:32:19 yük 7.75
+== a-guncel-kilit UTC çıkış 0 # tests 11 # pass 11 # fail 0  05:32:49 yük 9.74
+== a-guncel-kilit Europe-Istanbul çıkış 0 # tests 11 # pass 11 # fail 0  05:32:59 yük 9.91
+== a-satis-alis UTC çıkış 0 # tests 11 # pass 11 # fail 0  05:33:14 yük 10.57
+== a-satis-alis Europe-Istanbul çıkış 0 # tests 11 # pass 11 # fail 0  05:33:23 yük 10.18
+== b-yalniz-mahsupsuz UTC çıkış 1 # tests 4 # pass 3 # fail 1  05:33:29 yük 9.92
+== b-yalniz-mahsupsuz Europe-Istanbul çıkış 1 # tests 4 # pass 3 # fail 1  05:33:29 yük 9.92
+== b-onceki-durdurur UTC çıkış 1 # tests 4 # pass 3 # fail 1  05:33:34 yük 9.69
+== b-onceki-durdurur Europe-Istanbul çıkış 1 # tests 4 # pass 3 # fail 1  05:33:35 yük 9.69
+== c-ikisi-iceride UTC çıkış 1 # tests 7 # pass 6 # fail 1  05:33:43 yük 9.39
+== c-ikisi-iceride Europe-Istanbul çıkış 1 # tests 7 # pass 6 # fail 1  05:33:49 yük 8.95
+== d-yalniz-toplam UTC çıkış 1 # tests 2 # pass 1 # fail 1  05:34:00 yük 8.49
+== d-yalniz-toplam Europe-Istanbul çıkış 1 # tests 2 # pass 1 # fail 1  05:34:04 yük 8.45
+== e-skd3 UTC çıkış 1 # tests 7 # pass 5 # fail 2  05:34:16 yük 7.99
+== e-skd3 Europe-Istanbul çıkış 1 # tests 7 # pass 5 # fail 2  05:34:23 yük 7.53
+== f-teknik-ad UTC çıkış 1 # tests 5 # pass 2 # fail 3  05:34:29 yük 7.25
+== f-teknik-ad Europe-Istanbul çıkış 1 # tests 5 # pass 2 # fail 3  05:34:31 yük 7.25
+== g-arsiv-yok UTC çıkış 1 # tests 3 # pass 2 # fail 1  05:34:37 yük 7.07
+== g-arsiv-yok Europe-Istanbul çıkış 1 # tests 3 # pass 2 # fail 1  05:34:40 yük 6.90
+== bitti 05:34:40

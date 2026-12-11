@@ -1,0 +1,10 @@
+#!/bin/bash
+# Birleşik D (5) iptal DENE: iki dünya × iki TZ, yeni ağaçta. Çıktı /root/destek-ortam/birlesik-d/iptal-<dünya>-<tz>.json
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec
+for d in ${1:-kayit-stok cari}; do
+  for tz in ${2:-UTC Europe/Istanbul}; do
+    s=$(echo $tz | tr / _)
+    ( cd "$W" && ROOT=$W DUNYA=$d TZ=$tz TMPDIR=/root/destek-ortam/birlesik-d/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 timeout -k 5 1200 bash /root/destek-ortam/yuk-kilit.sh node /root/destek-ortam/birlesik-d/betik/iptal-dene.mjs > /root/destek-ortam/birlesik-d/iptal-$d-$s.json 2>/root/destek-ortam/birlesik-d/iptal-$d-$s.err )
+    echo "$d $tz rc=$?"
+  done
+done

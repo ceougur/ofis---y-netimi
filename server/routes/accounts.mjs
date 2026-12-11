@@ -357,9 +357,16 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     });
     throw new HttpError(409, ileti.metin, { code: "devir-account-type", ileti });
   }
+  // 2.5.2 KTA-HAZIR — KS36-2 = A (kullanıcı 05.12.2026 07:14 UTC, AYNEN: "önerini uygula"): devirde satırı yazılmamış (K bakiyesi 0, açık kalemi yok) ama devredilmiş yılda hareketi
+  // olan cari — izi yeni yıl dosyasında yalnız devrin arşiv başvurusunda (lib/devir/apply.mjs 1b). YALNIZ tür değiştirme reddi okur: movedThrough (silme / geri yükleme / kilit izi —
+  // lockedSince) DEĞİŞMEZ. Tablo yoksa (göç 59'dan önceki dosya — devirli olamaz) işaret yok.
+  function devirTypeMarked(accountId) {
+    if (!store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'archive_refs'")) return false;
+    return Boolean(store.get("SELECT 1 AS found FROM archive_refs WHERE src_table = 'accounts' AND src_id = ? AND field = 'type' LIMIT 1", accountId));
+  }
   function assertTypeDevirBase(previous, type) {
     const base = period?.devirBase?.() || "";
-    if (!base || !movedThrough(previous.id, base)) return;
+    if (!base || !(movedThrough(previous.id, base) || devirTypeMarked(previous.id))) return;
     const labels = { customer: "Müşteri", supplier: "Tedarikçi", other: "Diğer" };
     const year = base.slice(0, 4);
     const ileti = devirIletisi({
@@ -374,6 +381,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     });
     throw new HttpError(409, ileti.metin, { code: "devir-account-type", ileti });
   }
+  // KTA-X: devir POS izi sütunu (göç 62 devir_role) var mı — bir kez okunur.
+  let posTraceColumn = null;
+  const posTraceReady = () => (posTraceColumn ??= store.all("PRAGMA table_info(account_entries)").some(column => column.name === "devir_role"));
   function list(user, { q = "", group = "", subgroup = "", type = "", status = "active", balance = "all", sort = "no", plan = "", ids = null, withOverdue = null, period = "", from = "", to = "", paid = false } = {}) {
     const only = ids ? JSON.stringify([...ids]) : null;
     // 2.5.1 Mİ-2: dönem verilmişse carilerin o dönemdeki tahsilatı (lib/account-collections.mjs — 'Cari Bazında Tahsilat' raporunun tanımı, toplu SQL). Dönem yoksa
@@ -395,6 +405,14 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       if (!sums.has(row.accountId)) sums.set(row.accountId, { debt: 0, credit: 0, in: 0, out: 0 });
       sums.get(row.accountId)[row.kind] = Number(row.amount) || 0;
     }
+    // KTA-X (S-D4A11-2 = A; BM-D4A13-1 (1)): K'de bankaya geçmemiş POS kaydının yeni yılda kalan ≤K izi (devir_role 'pos' — lib/devir/apply.mjs keepPosTrace) carinin bakiyesine GİRMEZ
+    // (tahsilat K bakiyesinde, carinin devir açılışında). Kısmi dizinle ayrı okunup düşülür (idx_account_entries_devir_role; devirsiz dosyada boş — ana sorgu AYNEN).
+    if (sums.size && posTraceReady()) {
+      for (const row of only ? store.all("SELECT account_id AS accountId, kind, SUM(amount) AS amount FROM account_entries WHERE devir_role <> '' AND devir_role = 'pos' AND account_id IN (SELECT value FROM json_each(?)) GROUP BY account_id, kind", only) : store.all("SELECT account_id AS accountId, kind, SUM(amount) AS amount FROM account_entries WHERE devir_role <> '' AND devir_role = 'pos' GROUP BY account_id, kind")) {
+        const sum = sums.get(row.accountId);
+        if (sum) sum[row.kind] = roundMoney((Number(sum[row.kind]) || 0) - (Number(row.amount) || 0));
+      }
+    }
     const planMap = plans()?.summariesByAccount ? plans().summariesByAccount(ids, { queue: tykAll }) : new Map();
     // 2.5.2 D4a TUR 3 (BM-D4A2-1 (1); tasarım d4a3 §2): devir kartı (açılış izi `devir-<yıl>-kart-`, lib/accounts.mjs isDevirCardEntry) carinin bakiyesine accountLedger'daki gibi girer —
     // kartın K'deki kalanı devrin net satırında: kart toplamı borç değil, devir açılışı alacak değil (yalnız K sonrası tahsilatlar); K'de kapanmış kartın kalanı da devrin satırlarında (vazgeçme yok).
@@ -406,6 +424,13 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     // kartı olan dosyada okunur (devirsiz dosyada sorgu yok).
     const devirIz = new Map();
     if (devirOpenings.size) for (const row of store.all("SELECT e.plan_id AS planId, SUM(e.amount) AS amount FROM plan_entries e JOIN plans p ON p.id = e.plan_id WHERE e.plan_id IN (SELECT value FROM json_each(?)) AND e.opening = 1 AND e.kind = 'in' AND NOT (e.id >= 'devir-' AND e.id < 'devir.') AND COALESCE(p.import_id, '') <> '' AND COALESCE(p.covers_balance, 0) = 0 GROUP BY e.plan_id", JSON.stringify([...devirOpenings.keys()]))) devirIz.set(row.planId, roundMoney(Number(row.amount) || 0));
+    // KTA-X: devir kartının bekleyen POS izi (açılıştan önce tarihli, açılış olmayan satır — lib/accounts.mjs posIz ile AYNI tanım) da carinin bakiyesine ikinci kez girmez.
+    if (devirOpenings.size) {
+      for (const row of store.all("SELECT e.plan_id AS planId, e.kind, e.amount, e.date FROM plan_entries e WHERE e.plan_id IN (SELECT value FROM json_each(?)) AND e.opening = 0 AND e.date < ?", JSON.stringify([...devirOpenings.keys()]), [...devirOpenings.values()].reduce((max, entry) => (String(entry.date) > max ? String(entry.date) : max), ""))) {
+        if (String(row.date) >= String(devirOpenings.get(row.planId)?.date || "")) continue;
+        devirIz.set(row.planId, roundMoney((devirIz.get(row.planId) || 0) + (row.kind === "out" ? -1 : 1) * (Number(row.amount) || 0)));
+      }
+    }
     // 2.3.0 İz 1.6 (plan §3.11b/5): cari başına açık şüpheli alacak (TL) — listede "Şüpheli" rozeti, ANLIK DURUM alacak toplamında ayrı satır.
     // Şüpheli hiç kullanılmamışsa tek sorgu, boş (lib/bank/doubtful.mjs doubtfulOpenByAccount).
     // TEK ADAY HIZ (t3hiz): ids'li çağrıda (kartın bakiye / sınır okuması, yazım yanıtı) yalnız o carilerin şüphelisi — önceden her çağrıda bütün şirketin ayırıcısı koşuyordu.
@@ -969,10 +994,31 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
    * (BAŞ MİMAR YORUMU Y1: silmedeki eski account-has-invoices / account-bank-linked / account-doubtful-open / period-locked kalktı). İleti Pasife Al önerir;
    * eski "önce kartları / stok hareketlerini silin" yönlendirmesi yok (gerçek işlem cariyi silmek için silinmez).
    */
+  // KTA-2 (g): devredilmiş yılda hareketi olan (yeni yılda satırı olmayan) carinin silme reddi — dört alan (lib/devir/iletiler.mjs devirIletisi).
+  function devirliCariSilmeIletisi(account, years, passive) {
+    const yearText = years.length > 1 ? `${years.slice(0, -1).join(", ")} ve ${years.at(-1)} yıllarında` : `${years[0]} yılında`;
+    return devirIletisi({
+      kod: "devir-account-delete",
+      seviye: "durdurur",
+      baslik: "Devredilmiş Yılda Kaydı Olan Cari Silinmez",
+      neOldu: `${account.name} carisinin ${yearText} kaydı var; o yılın kayıtları yıl sonu devriyle arşive taşındığı ve bakiyesi sıfır devrettiği için yeni yılda hareketi görünmüyor`,
+      neden: "Hareketi olan cari silinmez; devir yapılmamış olsaydı bu cari o yılın hareketleri yüzünden yine silinmezdi",
+      neYapmali: passive ? ["Bir şey yapmanız gerekmez; cari zaten pasif (geçmişi ve bakiyesi korunur)"] : ["Kullanmayacaksanız Pasife Al ile pasife alın (geçmişi ve bakiyesi korunur, cari listede Pasif altında durur)"],
+      nereye: DEVIR_TARGETS.cari,
+      guvence: "Verileriniz değişmedi",
+    });
+  }
   function deleteBlock(account) {
     const found = accountMovements(store, account.id);
     if (found.total > 0) {
       const passive = account.status === "passive";
+      // 2.5.2 KTA-2 (g) — S-KTAH-2 = A (kullanıcı 10.12.2026 03:46 UTC): devirli dosyada carinin TEK izi devredilmiş yıldaki hareketiyse (arşiv başvurusu — lib/account-movements.mjs
+      // devirYillari) ret devrin cümlesiyle (DEVİR NEDEN DURDU: dört alan); kod devirsizdeki gibi account-has-movements (çıkmaz kilit cümlesi değil), yol devirsiz ret cümlesinin yolu (Pasife Al).
+      const years = found.devirYillari || [];
+      if (years.length && found.total === years.length) {
+        const ileti = devirliCariSilmeIletisi(account, years, passive);
+        return { message: ileti.metin, extra: { code: "account-has-movements", counts: found.counts, passive, devirYillari: years, ileti } };
+      }
       return { message: movementBlockText(found.counts, { passive }), extra: { code: "account-has-movements", counts: found.counts, passive } };
     }
     // Savunma (yeni kuralda erişilmez: kilitli dönem denetiminin baktığı satırlar ve kartlar yukarıda zaten hareket sayılır).

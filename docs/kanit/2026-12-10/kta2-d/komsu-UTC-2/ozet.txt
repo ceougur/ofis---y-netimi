@@ -1,0 +1,7 @@
+== devir-d3-ileti 05:10:48 yük 3.09
+   çıkış 0 # tests 13 # pass 13 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d5-saf 05:10:50 yük 3.09
+   çıkış 0 # tests 83 # pass 83 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kta2-yenile-denetim-252 05:10:51 yük 3.09
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== bitti 05:10:54

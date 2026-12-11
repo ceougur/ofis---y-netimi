@@ -1,0 +1,42 @@
+başlangıç 05:47:33 · yük 6.01 7.05 6.29 · bellek kullanılabilir 12 GB · disk boş 38G
+kilit bekleme 621 sn
+kilit alındı 05:57:54 · yük 2.22 3.82 4.99 · bellek kullanılabilir 14 GB · disk boş 38G
+=== eski · 05:57:55 · yük 2.22 3.82 4.99 · GEÇERSİZ (yük > 2)
+çıkış 0
+kod /root/destek-ortam/kta2-eski · TZ UTC · yük 2.22 3.82 4.99
+kilitsiz-cariListesi: 200 · ms 1200 / 449 / 485 (medyan 485) · döngü en çok 1193 · özet 426c16298831b6e8 · satır 300
+kilitsiz-cariKarti: 200 · ms 152 / 124 / 119 (medyan 124) · döngü en çok 145 · özet 824dcc8a4e93a23e · satır null
+kilitsiz-acikFaturalar: 200 · ms 679 / 934 / 597 (medyan 679) · döngü en çok 595 · özet 5674d7eaa0681054 · satır 200
+kilitsiz-alacakYaslandirma: 200 · ms 1646 / 1492 / 1245 (medyan 1492) · döngü en çok 0 · özet 224930ff15e334b7 · satır 200
+kilitsiz-genelBakis: 200 · ms 1767 / 106 / 100 (medyan 106) · döngü en çok 0 · özet c47ae3bba3dfabe8 · satır null
+kilitsiz-cariSilmeReddi: 409 account-has-movements · ms 21 · döngü en çok 0
+kilitKoy: 200  · ms 5006 · döngü en çok 16
+kilitli-cariListesi: 200 · ms 10408 / 1274 / 1217 (medyan 1274) · döngü en çok 10402 · özet e478a34a0d3d7765 · satır 300
+kilitli-cariKarti: 200 · ms 141 / 142 / 132 (medyan 141) · döngü en çok 135 · özet 824dcc8a4e93a23e · satır null
+kilitli-acikFaturalar: 200 · ms 1570 / 1417 / 1196 (medyan 1417) · döngü en çok 1564 · özet 5674d7eaa0681054 · satır 200
+kilitli-alacakYaslandirma: 200 · ms 2136 / 2240 / 2270 (medyan 2240) · döngü en çok 2267 · özet 224930ff15e334b7 · satır 200
+kilitli-genelBakis: 200 · ms 2553 / 134 / 128 (medyan 134) · döngü en çok 2550 · özet c47ae3bba3dfabe8 · satır null
+hazırlık: 954 taslak (0 başarısız), mahsup 6 ay
+onIzleme1 done 20468 ms · döngü en çok 363 · DURDURUR ["kdv-mahsup-yapilmamis"]
+yük (sonda) 1.83 2.53 4.17
+--- sonda yük 1.83 2.53 4.17
+=== yeni · 06:02:02 · yük 1.83 2.53 4.17 · GEÇERLİ
+çıkış 0
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a4c1cd449130e90aa · TZ UTC · yük 1.83 2.53 4.17
+kilitsiz-cariListesi: 200 · ms 1227 / 476 / 473 (medyan 476) · döngü en çok 1221 · özet 426c16298831b6e8 · satır 300
+kilitsiz-cariKarti: 200 · ms 118 / 103 / 108 (medyan 108) · döngü en çok 116 · özet 824dcc8a4e93a23e · satır null
+kilitsiz-acikFaturalar: 200 · ms 758 / 836 / 583 (medyan 758) · döngü en çok 581 · özet 5674d7eaa0681054 · satır 200
+kilitsiz-alacakYaslandirma: 200 · ms 1479 / 1393 / 1275 (medyan 1393) · döngü en çok 0 · özet 224930ff15e334b7 · satır 200
+kilitsiz-genelBakis: 200 · ms 1863 / 104 / 99 (medyan 104) · döngü en çok 0 · özet c47ae3bba3dfabe8 · satır null
+kilitsiz-cariSilmeReddi: 409 account-has-movements · ms 21 · döngü en çok 0
+kilitKoy: 200  · ms 5005 · döngü en çok 23
+kilitli-cariListesi: 200 · ms 9452 / 1344 / 1199 (medyan 1344) · döngü en çok 9446 · özet e478a34a0d3d7765 · satır 300
+kilitli-cariKarti: 200 · ms 111 / 100 / 100 (medyan 100) · döngü en çok 110 · özet 824dcc8a4e93a23e · satır null
+kilitli-acikFaturalar: 200 · ms 1210 / 1235 / 1229 (medyan 1229) · döngü en çok 1231 · özet 5674d7eaa0681054 · satır 200
+kilitli-alacakYaslandirma: 200 · ms 2247 / 2809 / 2165 (medyan 2247) · döngü en çok 2246 · özet 224930ff15e334b7 · satır 200
+kilitli-genelBakis: 200 · ms 2912 / 136 / 133 (medyan 136) · döngü en çok 2909 · özet c47ae3bba3dfabe8 · satır null
+hazırlık: 954 taslak (0 başarısız), mahsup 6 ay
+onIzleme1 done 17077 ms · döngü en çok 117 · DURDURUR ["kdv-mahsup-yapilmamis"]
+yük (sonda) 1.47 1.96 3.57
+--- sonda yük 1.47 1.96 3.57
+=== bitti 06:05:54 · 1.47 1.96 3.57 1/213 17089

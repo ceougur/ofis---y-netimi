@@ -1,0 +1,370 @@
+TAP version 13
+# (node:26021) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26021) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26021) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · tam (800) · borc-alacak
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+    ok 1 - devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+      ---
+      duration_ms: 1404.889613
+      type: 'test'
+      ...
+# (node:26021) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+    not ok 2 - devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+      ---
+      duration_ms: 2368.55911
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:157:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        []
+        + actual - expected
+        
+        + []
+        - [
+        -   [
+        -     'invoice_id',
+        -     'FIS2026000000002',
+        -     '2026-12-30',
+        -     'devir-2026-75840f7d'
+        -   ]
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'invoice_id'
+          1: 'FIS2026000000002'
+          2: '2026-12-30'
+          3: 'devir-2026-75840f7d'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:166:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+    not ok 3 - yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+      ---
+      duration_ms: 0.154117
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:170:3'
+      failureType: 'testCodeFailure'
+      error: 'önceki adımlar'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:171:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 1 - (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · tam (800) · borc-alacak
+  ---
+  duration_ms: 3774.689949
+  type: 'suite'
+  location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:148:27'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:26021) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · kısmi (500) · sadece-bakiye
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+    ok 1 - devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+      ---
+      duration_ms: 1255.48205
+      type: 'test'
+      ...
+# (node:26021) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+    not ok 2 - devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+      ---
+      duration_ms: 2013.132409
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:157:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        []
+        + actual - expected
+        
+        + []
+        - [
+        -   [
+        -     'invoice_id',
+        -     'FIS2026000000002',
+        -     '2026-12-30',
+        -     'devir-2026-92b6f555'
+        -   ]
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'invoice_id'
+          1: 'FIS2026000000002'
+          2: '2026-12-30'
+          3: 'devir-2026-92b6f555'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:166:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+    not ok 3 - yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+      ---
+      duration_ms: 0.134503
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:170:3'
+      failureType: 'testCodeFailure'
+      error: 'önceki adımlar'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:171:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 2 - (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · kısmi (500) · sadece-bakiye
+  ---
+  duration_ms: 3269.255207
+  type: 'suite'
+  location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:148:27'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:26021) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · kısmi (500) · borc-alacak
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+    ok 1 - devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+      ---
+      duration_ms: 1235.470182
+      type: 'test'
+      ...
+    # Subtest: devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+    not ok 2 - devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+      ---
+      duration_ms: 1988.092297
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:157:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        []
+        + actual - expected
+        
+        + []
+        - [
+        -   [
+        -     'invoice_id',
+        -     'FIS2026000000002',
+        -     '2026-12-30',
+        -     'devir-2026-2a92020d'
+        -   ]
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'invoice_id'
+          1: 'FIS2026000000002'
+          2: '2026-12-30'
+          3: 'devir-2026-2a92020d'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:166:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+    not ok 3 - yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+      ---
+      duration_ms: 0.159477
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:170:3'
+      failureType: 'testCodeFailure'
+      error: 'önceki adımlar'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:171:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 3 - (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · kısmi (500) · borc-alacak
+  ---
+  duration_ms: 3224.188045
+  type: 'suite'
+  location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:148:27'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:26021) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · tam (800) · sadece-bakiye
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+    ok 1 - devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+      ---
+      duration_ms: 1130.591882
+      type: 'test'
+      ...
+# (node:26021) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+    not ok 2 - devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+      ---
+      duration_ms: 2156.756067
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:157:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        []
+        + actual - expected
+        
+        + []
+        - [
+        -   [
+        -     'invoice_id',
+        -     'FIS2026000000002',
+        -     '2026-12-30',
+        -     'devir-2026-948719b3'
+        -   ]
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'invoice_id'
+          1: 'FIS2026000000002'
+          2: '2026-12-30'
+          3: 'devir-2026-948719b3'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:166:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+    not ok 3 - yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+      ---
+      duration_ms: 0.120654
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:170:3'
+      failureType: 'testCodeFailure'
+      error: 'önceki adımlar'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:171:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 4 - (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · tam (800) · sadece-bakiye
+  ---
+  duration_ms: 3287.795814
+  type: 'suite'
+  location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:148:27'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:26021) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: (e)-iv — Devri Yenile (düzeltmesiz Bitir) → yeniden başlatma: iz bağının arşiv başvurusu yeni çalışmayla TEK; sayılar aynı → Devri Geri Al → eski yıl AYNEN
+    # Subtest: banka POS'u · kısmi (500) · borc-alacak
+    not ok 1 - banka POS'u · kısmi (500) · borc-alacak
+      ---
+      duration_ms: 2340.238773
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:178:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"iz":[{"id":"aentry-daa64da8-7584-4c38-883e-d6f814ed871a","bag":"","run":"devir-2026-9325ec4d"}],"ref":[]}
+        
+        0 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:189:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 5 - (e)-iv — Devri Yenile (düzeltmesiz Bitir) → yeniden başlatma: iz bağının arşiv başvurusu yeni çalışmayla TEK; sayılar aynı → Devri Geri Al → eski yıl AYNEN
+  ---
+  duration_ms: 2340.559532
+  type: 'suite'
+  location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:177:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..5
+# tests 13
+# suites 5
+# pass 4
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17252.762956

@@ -1,0 +1,99 @@
+[
+ {
+  "mutant": "M3-fatura-durumu-yerine-net-gecis",
+  "dosya": "server/lib/devir/open-items.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": "28",
+   "pass": "25",
+   "fail": "3",
+   "cancelled": "0",
+   "dusen": [
+    "9 - H — bütünlük (invoice:offset) temiz; Açık Faturalar / Alacak Yaşlandırma özetleri, cari kartı ve 120 devirli = devirsiz (120 = 420)",
+    "1 - KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatır (devirli = devirsiz)",
+    "1 - Açık Faturalar: Açık Alacak 1.100 / Açık Borç 600, satış Kalan 1.100, ikinci cari 600 — devirli = devirsiz; bakiye, Yaşlandırma özeti, 120, Mutabakat aynı",
+    "2 - KTA-IADE (a) — S-KTAH-1 = A: devirli Açık Faturalar'da devir satış kalemi karşı yönlü açık alışla düşmez (devirli = devirsiz)",
+    "2 - açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirl",
+    "7 - KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)"
+   ],
+   "sn": 30.3
+  },
+  "Istanbul": {
+   "cikis": 1,
+   "tests": "28",
+   "pass": "25",
+   "fail": "3",
+   "cancelled": "0",
+   "dusen": [
+    "9 - H — bütünlük (invoice:offset) temiz; Açık Faturalar / Alacak Yaşlandırma özetleri, cari kartı ve 120 devirli = devirsiz (120 = 420)",
+    "1 - KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatır (devirli = devirsiz)",
+    "1 - Açık Faturalar: Açık Alacak 1.100 / Açık Borç 600, satış Kalan 1.100, ikinci cari 600 — devirli = devirsiz; bakiye, Yaşlandırma özeti, 120, Mutabakat aynı",
+    "2 - KTA-IADE (a) — S-KTAH-1 = A: devirli Açık Faturalar'da devir satış kalemi karşı yönlü açık alışla düşmez (devirli = devirsiz)",
+    "2 - açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirl",
+    "7 - KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)"
+   ],
+   "sn": 21.5
+  },
+  "hukum": "YAKALANDI"
+ },
+ {
+  "mutant": "M8-kapsayan-kart-payi-sayilmaz",
+  "dosya": "server/lib/obligation-queue.mjs",
+  "UTC": {
+   "cikis": 0,
+   "tests": "28",
+   "pass": "28",
+   "fail": "0",
+   "cancelled": "0",
+   "dusen": [],
+   "sn": 21.3
+  },
+  "Istanbul": {
+   "cikis": 0,
+   "tests": "28",
+   "pass": "28",
+   "fail": "0",
+   "cancelled": "0",
+   "dusen": [],
+   "sn": 15.8
+  },
+  "hukum": "YAŞADI"
+ },
+ {
+  "mutant": "M10-devir-kalemi-suzgeci-ters",
+  "dosya": "server/lib/obligation-queue.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": "28",
+   "pass": "21",
+   "fail": "7",
+   "cancelled": "0",
+   "dusen": [
+    "9 - H — bütünlük (invoice:offset) temiz; Açık Faturalar / Alacak Yaşlandırma özetleri, cari kartı ve 120 devirli = devirsiz (120 = 420)",
+    "1 - KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatır (devirli = devirsiz)",
+    "1 - Açık Faturalar: Açık Alacak 1.100 / Açık Borç 600, satış Kalan 1.100, ikinci cari 600 — devirli = devirsiz; bakiye, Yaşlandırma özeti, 120, Mutabakat aynı",
+    "2 - KTA-IADE (a) — S-KTAH-1 = A: devirli Açık Faturalar'da devir satış kalemi karşı yönlü açık alışla düşmez (devirli = devirsiz)",
+    "3 - iade yazılır (04.01, 1 Adet = 240); ikinci 2 Adet reddedilir; sonuç devirli = devirsiz (bakiye, Açık Faturalar, Hesap Mizanı farkı, KDV Özeti, stok, Cari Mi",
+    "3 - KTA-IADE (b) — alıştan iade: devirden sonra geçen yılın alış faturasına iade (devirli = devirsiz K kilitli eş)"
+   ],
+   "sn": 16.7
+  },
+  "Istanbul": {
+   "cikis": 1,
+   "tests": "28",
+   "pass": "21",
+   "fail": "7",
+   "cancelled": "0",
+   "dusen": [
+    "9 - H — bütünlük (invoice:offset) temiz; Açık Faturalar / Alacak Yaşlandırma özetleri, cari kartı ve 120 devirli = devirsiz (120 = 420)",
+    "1 - KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatır (devirli = devirsiz)",
+    "1 - Açık Faturalar: Açık Alacak 1.100 / Açık Borç 600, satış Kalan 1.100, ikinci cari 600 — devirli = devirsiz; bakiye, Yaşlandırma özeti, 120, Mutabakat aynı",
+    "2 - KTA-IADE (a) — S-KTAH-1 = A: devirli Açık Faturalar'da devir satış kalemi karşı yönlü açık alışla düşmez (devirli = devirsiz)",
+    "3 - iade yazılır (04.01, 1 Adet = 240); ikinci 2 Adet reddedilir; sonuç devirli = devirsiz (bakiye, Açık Faturalar, Hesap Mizanı farkı, KDV Özeti, stok, Cari Mi",
+    "3 - KTA-IADE (b) — alıştan iade: devirden sonra geçen yılın alış faturasına iade (devirli = devirsiz K kilitli eş)"
+   ],
+   "sn": 14.8
+  },
+  "hukum": "YAKALANDI"
+ }
+]

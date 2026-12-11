@@ -1,0 +1,69 @@
+== defter-hiz-esdegerlik-250 12:29:15 yük 7.08
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== tyk-kapanis-250 12:29:18 yük 7.08
+   çıkış 0 # tests 35 # pass 35 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-banka 12:29:24 yük 7.07
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-ileti-tum 12:29:27 yük 7.07
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-plan 12:29:27 yük 7.07
+   çıkış 0 # tests 21 # pass 21 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-zaman 12:29:27 yük 7.07
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a10-sur7 12:29:32 yük 7.06
+   çıkış 0 # tests 13 # pass 13 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a14-is-s 12:29:40 yük 7.21
+   çıkış 0 # tests 1 # pass 1 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a4-evrak-tahsil 12:29:43 yük 7.27
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a6-iletiler 12:29:47 yük 7.27
+   çıkış 0 # tests 9 # pass 9 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a7-evrak-kunye 12:29:51 yük 7.41
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4a9-kdv-ileti 12:29:55 yük 7.38
+   çıkış 0 # tests 7 # pass 7 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4b2-kesinti 12:29:55 yük 7.38
+   çıkış 0 # tests 26 # pass 26 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4c2-d5-girdileri 12:30:49 yük 7.59
+   çıkış 0 # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4c3-v251 12:30:53 yük 7.54
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4c4-sifirla-kilit 12:31:06 yük 7.62
+   çıkış 0 # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-hiz-yedek 12:31:22 yük 7.48
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-ktaiade-b-iade 12:31:24 yük 7.44
+   çıkış 0 # tests 7 # pass 7 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-ktb-tur11-kabul 12:31:30 yük 7.41
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== donmus-defter-tur1-250 12:31:44 yük 7.61
+   çıkış 0 # tests 12 # pass 12 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit-s-t4-1-251 12:32:02 yük 7.71
+   çıkış 0 # tests 16 # pass 16 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit3-zincir-252 12:32:07 yük 7.73
+   çıkış 0 # tests 1 # pass 1 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== tyk-kilit-olcum-250 12:32:11 yük 7.67
+   çıkış 0 # tests 14 # pass 14 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== c6h-bilanco 12:32:25 yük 7.59
+   çıkış 0 # tests 21 # pass 21 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== c6h-uc 12:32:26 yük 7.59
+   çıkış 0 # tests 7 # pass 7 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== s231-cek-hiz-esdegerlik-250 12:32:32 yük 7.54
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== acilis-onarimi-hiz-250 12:32:38 yük 7.46
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== bkt2-grup-tahsilat-acilis-252 12:32:41 yük 7.46
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== cari-tur-222 12:32:43 yük 7.42
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== goc-243-stok-acilis 12:32:44 yük 7.42
+   çıkış 0 # tests 1 # pass 1 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kasa-acilis-kimlik-b7-250 12:32:47 yük 7.42
+   çıkış 0 # tests 16 # pass 16 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== mi1-taksit-no-251 12:33:07 yük 7.44
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== guvenilirlik-221-ariza 12:33:09 yük 7.48
+   çıkış 0 # tests 19 # pass 19 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== mutabakat-yil-donumu 12:33:26 yük 7.73
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== bitti 12:34:27

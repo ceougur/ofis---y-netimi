@@ -1,0 +1,32 @@
+{
+  "ad": "ktaiade-kahin-sen-surucu-muhasebe-UTC",
+  "komut": "npm run -s test:surucu-muhasebe",
+  "commit": "a4a3389319ec2e6093038cbf1dedafb3c56492e9",
+  "dal": "worktree-agent-aa1d805e344370971",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T05:29:50.188Z",
+  "sure_sn": 934.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 21484,
+    "gecen": 20898,
+    "basarisiz": 154,
+    "iptal": 0,
+    "atlanan": 432
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 154 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ktaiade/kanit/2026-12-10/ktaiade-kahin-sen-surucu-muhasebe-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971",
+  "ham_cikti_sha256": "f621823b0989fe5bd84cfc977cc30c13039b0a4f46e6f3c8eb10bf52646305cc",
+  "ham_cikti_bayt": 211188
+}

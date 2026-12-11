@@ -1,0 +1,13 @@
+KTA-POS kâhin / sürücü karşılaştırması (kâhin DEĞİŞMEDİ; taban = t252-kta2-taban 2b5262568 /root/destek-ortam/ktapos-eski, yeni = claude/ajan-252-ktapos çalışma ağacı).
+
+cari (test/bagimsiz/cari/kos.mjs):
+  taban UTC 05:45–05:57, taban Istanbul 05:57–06:21 (kahin.sh)
+  yeni UTC 08:58–09:30, yeni Istanbul 09:30–09:50 (kahin3.sh; ilk iki deneme ölçüm kilidi kuyruğunda 1700 sn / 3600 sn bekleme sınırına takıldı — çıkış 124 / 75, BELİRSİZ sayıldı, yeniden koşuldu; Istanbul'un 2. denemesi arka plan iş sınırında durduruldu)
+  dördü: 129 senaryo, 30417 denetim, 0 fark (BULGU 0), 7 bilinen sınır, 611 yapım aşaması; 29806/29806 geçti; çıkış 0 — dört günlük bayt bayt AYNI boyut (104927).
+defter (test/bagimsiz/defter/kos.mjs): dört koşu (taban / yeni × UTC / Istanbul, yan yana): 187 denetim, 0 fark, 0 atlanan, 0 reddedilen, 0 yakalanmayan mutasyon; çıkış 0.
+muhasebe sürücüsü (test/bagimsiz/muhasebe-surucu/kos.mjs; varsayılan --tz UTC,Europe/Istanbul — İKİ TZ tek koşuda): taban ve yeni yan yana:
+  ikisi de # tests 21484 / pass 20898 / fail 154 / skipped 432; çıkış 1 (TABANDA DA AYNI).
+  387 senaryo satırı (öz denetim, AYNI / U / P / K / R / ÖLÇÜLEMEDİ sayıları) taban = yeni AYNI;
+  FARKLAR listesi (166) taban = yeni AYNI (tek ayrım: s165-b16-kdv-sirayla-mahsup KOŞU HATASI satırındaki kâhin dosyasının yolu — iki tarafta aynı satır, aynı hata);
+  BEKLEYEN KURAL FARKLARI satırı taban = yeni AYNI (md5 7477b694…).
+Sonuç: KTA-POS kâhinlerin hiçbir sayısını değiştirmedi; sürücünün kırmızısı tabandan gelen, bu turla ilgisiz (kâhin bakımı / yapım aşaması).

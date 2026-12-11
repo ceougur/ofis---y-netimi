@@ -1,0 +1,32 @@
+{
+  "ad": "ktaiade-tarayicilar",
+  "komut": "node --test --test-concurrency=2 test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs test/devir-d4a4-kilit-istisna.test.mjs",
+  "commit": "4c781454155bd21d68d33df41357ef9acc180d4d",
+  "dal": "worktree-agent-aa1d805e344370971",
+  "kirli": 0,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T11:37:58.461Z",
+  "sure_sn": 3.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 81,
+    "gecen": 81,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ktaiade/kanit/2026-12-10/ktaiade-tarayicilar.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971",
+  "ham_cikti_sha256": "b0416dfe77fc003b49204211df0cc9ab27a1f888a18e684929ce6356cb887c25",
+  "ham_cikti_bayt": 24560
+}

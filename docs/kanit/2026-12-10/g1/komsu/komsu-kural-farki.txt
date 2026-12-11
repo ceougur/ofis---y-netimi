@@ -1,0 +1,17 @@
+test/c6h-alt-hesap-farki.test.mjs
+test/c6h-ba.test.mjs
+test/c6h-bilanco-uc.test.mjs
+test/c6h-bilanco.test.mjs
+test/c6h-degerleme-dondurma.test.mjs
+test/c6h-degerleme.test.mjs
+test/c6h-esdegerlik.test.mjs
+test/c6h-gelir-tablosu.test.mjs
+test/c6h-kural-farki-fis.test.mjs
+test/c6h-s209.test.mjs
+test/c6h-tek-okuma.test.mjs
+test/c6h-uc.test.mjs
+test/c6h-v249-sinif.test.mjs
+test/kural-farki-alarm-250.test.mjs
+test/kural-farki-duzeltme-250.test.mjs
+test/kural-farki-kapi-disi-250.test.mjs
+test/kural-farki-yil-250.test.mjs

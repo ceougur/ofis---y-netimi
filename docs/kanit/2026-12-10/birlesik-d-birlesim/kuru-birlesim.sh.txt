@@ -1,0 +1,19 @@
+#!/bin/bash
+# Birleşik D — bitişte KURU BİRLEŞİM (git merge-tree --write-tree HEAD <hedef>). Çıktı /root/destek-ortam/birlesik-d/kuru-birlesim.txt
+cd /home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec || exit 1
+O=/root/destek-ortam/birlesik-d/kuru-birlesim.txt
+: > $O
+echo "HEAD $(git rev-parse HEAD) · taban t252-s7-d $(git rev-parse t252-s7-d^{commit})" >> $O
+for d in claude/epic-thompson-w0lc2l claude/ajan-252-birlesik-k claude/ajan-252-kc39 claude/ajan-252-sur8; do
+  git fetch -q origin "refs/heads/$d:refs/remotes/origin/$d" || { echo "$d: fetch başarısız" >> $O; continue; }
+  h=$(git rev-parse "origin/$d")
+  mb=$(git merge-base HEAD "origin/$d")
+  n=$(git rev-list --count "$mb..origin/$d")
+  echo "== $d uç $h · ortak ata $mb · hedefte HEAD'de olmayan commit $n" >> $O
+  git diff --stat "$mb" "origin/$d" -- server client | tail -1 >> $O
+  git merge-tree --write-tree --name-only HEAD "origin/$d" >> $O 2>&1
+  echo "merge-tree çıkış $?" >> $O
+  echo "ortak dosyalar (bu dal ↔ hedef, ortak atadan):" >> $O
+  comm -12 <(git diff --name-only "$mb" HEAD | sort) <(git diff --name-only "$mb" "origin/$d" | sort) >> $O
+done
+cat $O

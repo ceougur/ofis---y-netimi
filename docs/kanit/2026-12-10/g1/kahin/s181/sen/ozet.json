@@ -1,0 +1,315 @@
+{
+ "senaryolar": 2,
+ "tz": [
+  "UTC",
+  "Europe/Istanbul"
+ ],
+ "dal": "A",
+ "program": "bu-depo",
+ "say": {
+  "AYNI": 180,
+  "U": 0,
+  "P": 0,
+  "K": 0,
+  "R": 0,
+  "SINIFLANMADI": 180,
+  "OLCULEMEDI": 0,
+  "SUSMA": 0
+ },
+ "adimSusma": 0,
+ "araSusma": 0,
+ "susma": [],
+ "etiketSay": {},
+ "bekleyen": {},
+ "olculemedi": [],
+ "bekleyenOlay": 0,
+ "devirSatir": 228,
+ "durdurur": {
+  "kural-farki · Kural Farkı Düzeltme Fişi'ni Yazın · Kilitli dönemde (30.11.2026 ve öncesi) 2 kayıtta düzeltilmemiş Kural Değişikliği Farkı var; Kural Farkı Düzeltme Fişi'nin yazacağı tutar 2.400,00 TL (500 Sermaye alacak 600,00 TL, 519 Eşleştirilecek Açılış Bakiyeleri alacak 1.800,00 TL ve 602 Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları) borç 2.400,00 TL). Kilitli dönemin defteri eski kuralla donmuş; fark düzeltilmeden devredilirse arşivin kapanışı güncel kuralla tutmaz. Yapılacaklar: (1) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'ni açın. (2) Ön izlemedeki fişi kaydedin (tarihi 01.12.2026). (3) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi. → Yönetim › Sistem › Kural Farkı Düzeltme Fişi": [
+   "s181a-b17-excel-kartlari-tek-dosya-devirli:devir",
+   "s181a-b17-excel-kartlari-tek-dosya-devirli:devir@sadece_bakiye"
+  ]
+ },
+ "redFark": 2,
+ "uygulanamayan": 4,
+ "adimSinifsiz": 4,
+ "ozBozuk": 0,
+ "degismez": 0,
+ "hata": 0,
+ "sonuclar": [
+  {
+   "ad": "s181a-b17-excel-kartlari-tek-dosya-devirli",
+   "tz": "Europe/Istanbul",
+   "ms": 6259,
+   "ozet": {
+    "AYNI": 74,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 73,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 1,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "atlandi": 1,
+    "rapor": 10,
+    "red": 1,
+    "yapildi": 8
+   },
+   "redler": 1,
+   "adim": 1,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 583,
+    "olay_dongusu_p99_ms": 112,
+    "istek_sayisi": 116,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/plans/import",
+      "sayi": 3,
+      "toplam_ms": 244,
+      "en_cok_ms": 118
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 17,
+      "toplam_ms": 225,
+      "en_cok_ms": 28
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 180,
+      "en_cok_ms": 60
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 17,
+      "toplam_ms": 152,
+      "en_cok_ms": 27
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 17,
+      "toplam_ms": 137,
+      "en_cok_ms": 29
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 25,
+      "toplam_ms": 66,
+      "en_cok_ms": 18
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s181a-b17-excel-kartlari-tek-dosya-devirli",
+   "tz": "UTC",
+   "ms": 5945,
+   "ozet": {
+    "AYNI": 74,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 73,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 1,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "atlandi": 1,
+    "rapor": 10,
+    "red": 1,
+    "yapildi": 8
+   },
+   "redler": 1,
+   "adim": 1,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 381,
+    "olay_dongusu_p99_ms": 93,
+    "istek_sayisi": 115,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/plans/import",
+      "sayi": 3,
+      "toplam_ms": 253,
+      "en_cok_ms": 120
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 250,
+      "en_cok_ms": 82
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 17,
+      "toplam_ms": 232,
+      "en_cok_ms": 38
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 17,
+      "toplam_ms": 157,
+      "en_cok_ms": 19
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 17,
+      "toplam_ms": 139,
+      "en_cok_ms": 20
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 87,
+      "en_cok_ms": 48
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s181b-b17-excel-kartlari-tek-dosya-devirsiz",
+   "tz": "Europe/Istanbul",
+   "ms": 5009,
+   "ozet": {
+    "AYNI": 16,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 17,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 1,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "atlandi": 1,
+    "rapor": 10,
+    "yapildi": 7
+   },
+   "redler": 0,
+   "adim": 1,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 699,
+    "olay_dongusu_p99_ms": 208,
+    "istek_sayisi": 80,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/plans/import",
+      "sayi": 3,
+      "toplam_ms": 259,
+      "en_cok_ms": 144
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 231,
+      "en_cok_ms": 82
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 15,
+      "toplam_ms": 169,
+      "en_cok_ms": 23
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 15,
+      "toplam_ms": 124,
+      "en_cok_ms": 22
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 15,
+      "toplam_ms": 100,
+      "en_cok_ms": 20
+     },
+     {
+      "istek": "GET /api/workspace/ledger/lock",
+      "sayi": 4,
+      "toplam_ms": 79,
+      "en_cok_ms": 43
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s181b-b17-excel-kartlari-tek-dosya-devirsiz",
+   "tz": "UTC",
+   "ms": 5274,
+   "ozet": {
+    "AYNI": 16,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 17,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 1,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "atlandi": 1,
+    "rapor": 10,
+    "yapildi": 7
+   },
+   "redler": 0,
+   "adim": 1,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 737,
+    "olay_dongusu_p99_ms": 204,
+    "istek_sayisi": 80,
+    "en_agir": [
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 15,
+      "toplam_ms": 317,
+      "en_cok_ms": 56
+     },
+     {
+      "istek": "POST /api/workspace/plans/import",
+      "sayi": 3,
+      "toplam_ms": 244,
+      "en_cok_ms": 117
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 15,
+      "toplam_ms": 201,
+      "en_cok_ms": 57
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 179,
+      "en_cok_ms": 83
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 15,
+      "toplam_ms": 150,
+      "en_cok_ms": 22
+     },
+     {
+      "istek": "PUT /api/admin/period-lock",
+      "sayi": 1,
+      "toplam_ms": 82,
+      "en_cok_ms": 82
+     }
+    ]
+   }
+  }
+ ]
+}

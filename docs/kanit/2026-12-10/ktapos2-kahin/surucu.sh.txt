@@ -1,0 +1,11 @@
+#!/bin/bash
+# KTA-POS2 muhasebe sürücüsü: taban ↔ yeni YAN YANA, aynı TZ ve senaryo seçimiyle (TEST BÖLME: TZ başına ayrı parça).
+# Çağrı: bash surucu.sh <ad> <TZ listesi> [senaryo listesi]
+ad=$1; tz=$2; sen=$3
+EK=""; [ -n "$sen" ] && EK="--senaryo $sen"
+for side in taban yeni; do
+  if [ "$side" = taban ]; then D=/root/destek-ortam/ktapos2/taban-kc38; else D=/root/destek-ortam/ktapos2/birlesim-kc38; fi
+  echo "sürücü $ad $side başladı $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg)"
+  (cd "$D" && TMPDIR=/root/destek-ortam/ktapos2/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 YUK_KILIT_BEKLE=6000 timeout -k 5 3500 bash /root/destek-ortam/yuk-kilit.sh node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs --tz "$tz" $EK --cikti /root/destek-ortam/ktapos2/kahin/surucu-$ad-$side > "/root/destek-ortam/ktapos2/kahin/surucu-$ad-$side.log" 2>&1; echo "çıkış $?" >> "/root/destek-ortam/ktapos2/kahin/surucu-$ad-$side.log"; echo "sürücü $ad $side bitti $(date -u +%H:%M:%S) · $(tail -4 /root/destek-ortam/ktapos2/kahin/surucu-$ad-$side.log | tr '\n' ' ' | cut -c1-300)") &
+done
+wait

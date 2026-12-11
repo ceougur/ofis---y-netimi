@@ -199,7 +199,7 @@ describe("D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen)", () =
     }
     assert.equal(job.state, "stopped");
     assert.equal(job.nedenler[0].kod, "degismez");
-    assert.match(job.nedenler[0].neOldu, /^Hazırlanan kopyalarda devrin denetimi tutmadı: /);
+    assert.match(job.nedenler[0].neOldu, /^Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: /);
     assert.equal(job.calismaSilindi, true);
     assert.equal(dataDigest(live), before);
     assert.equal(existsSync(archiveFile(side.server.dataDir)), false);

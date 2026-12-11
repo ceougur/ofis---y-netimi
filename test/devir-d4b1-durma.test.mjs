@@ -8,6 +8,7 @@ import path from "node:path";
 import { after, before, describe, it } from "node:test";
 import { boot, must } from "./banka-210-ortak.mjs";
 import { K, NOW, dbPathOf, liveSha, previewOf, scenario, startApply, waitApply } from "./fixtures/devir-d4b1-ortak.mjs";
+import * as iletilerModulu from "../server/lib/devir/iletiler.mjs";
 
 const routes = await import("../server/routes/devir.mjs");
 const iletiler = await import("../server/lib/devir/iletiler.mjs");
@@ -145,7 +146,8 @@ describe("D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, ki
         if (kod === "degismez") {
           const failed = job.sonuc.degismezler.filter(row => row.kabul && !row.ok).map(row => row.kod);
           assert.ok(failed.length >= 1, "bozuk değişmez listede");
-          for (const row of job.sonuc.degismezler.filter(item => item.kabul && !item.ok)) assert.ok(job.nedenler[0].neOldu.includes(row.ad) || job.nedenler[0].neOldu.includes("denetim daha"), `${row.ad} iletide`);
+          // KTA-2 (f): ileti teknik adı değil kısa kullanıcı cümlesini taşır (kısa ad yoksa — eski kod — teknik ad aranır).
+          for (const row of job.sonuc.degismezler.filter(item => item.kabul && !item.ok)) assert.ok(job.nedenler[0].neOldu.includes(iletilerModulu.degismezKisaAdi?.(row.ad) || row.ad) || job.nedenler[0].neOldu.includes("denetim daha"), `${row.ad} iletide`);
         }
         assert.equal(job.calismaSilindi, true);
         assert.equal(existsSync(path.join(workRoot(), job.runId)), false);

@@ -1,0 +1,72 @@
+başlangıç 06:55:17 · yük 0.03 0.46 1.60 · bellek kullanılabilir 14 GB · disk boş 34G
+kilit bekleme 822 sn
+kilit alındı 07:08:59 · yük 1.46 1.24 1.38 · bellek kullanılabilir 14 GB · disk boş 34G
+yük bekleme 0 sn
+=== eski · 07:08:59 · yük 1.46 1.24 1.38 · GEÇERLİ
+çıkış 0
+kod /root/destek-ortam/kta2-eski · TZ UTC · yük 1.46 1.24 1.38
+kilitsiz-cariListesi: 200 · ms 1189 / 431 / 467 (medyan 467) · döngü en çok 1183 · özet 426c16298831b6e8 · satır 300
+kilitsiz-cariKarti: 200 · ms 107 / 95 / 92 (medyan 95) · döngü en çok 105 · özet 824dcc8a4e93a23e · satır null
+kilitsiz-acikFaturalar: 200 · ms 546 / 679 / 506 (medyan 546) · döngü en çok 505 · özet 5674d7eaa0681054 · satır 200
+kilitsiz-alacakYaslandirma: 200 · ms 1485 / 1432 / 1374 (medyan 1432) · döngü en çok 0 · özet 224930ff15e334b7 · satır 200
+kilitsiz-genelBakis: 200 · ms 1880 / 107 / 102 (medyan 107) · döngü en çok 0 · özet c47ae3bba3dfabe8 · satır null
+kilitsiz-cariSilmeReddi: 409 account-has-movements · ms 22 · döngü en çok 0
+kilitKoy: 200  · ms 5004 · döngü en çok 11
+kilitli-cariListesi: 200 · ms 10317 / 1204 / 1314 (medyan 1314) · döngü en çok 10318 · özet e478a34a0d3d7765 · satır 300
+kilitli-cariKarti: 200 · ms 168 / 141 / 146 (medyan 146) · döngü en çok 156 · özet 824dcc8a4e93a23e · satır null
+kilitli-acikFaturalar: 200 · ms 1395 / 1196 / 1251 (medyan 1251) · döngü en çok 1385 · özet 5674d7eaa0681054 · satır 200
+kilitli-alacakYaslandirma: 200 · ms 2096 / 2227 / 2484 (medyan 2227) · döngü en çok 2223 · özet 224930ff15e334b7 · satır 200
+kilitli-genelBakis: 200 · ms 2706 / 110 / 103 (medyan 110) · döngü en çok 2703 · özet c47ae3bba3dfabe8 · satır null
+kilit kaldır 200; mahsup reddi 21: 2021-01 409 "Ocak 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok." | 2021-02 409 "Şubat 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok." | 2021-03 409 "Mart 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok." … 2022-08 409 "Ağustos 2022 ayında KDV 
+hazırlık: 954 taslak (0 başarısız), mahsup 51 ay
+onIzleme1 done 14181 ms · döngü en çok 134 · DURDURUR [] []
+kuru koşu done 43215 ms · kırmızı YOK
+onIzleme2 done 12766 ms · döngü en çok 123 · DURDURUR [] []
+takas done 45397 ms · ""
+devirli-cariListesi: 200 · ms 809 / 509 / 445 (medyan 509) · döngü en çok 497 · özet 8b93426e29a85749 · satır 300
+devirli-cariKarti: 200 · ms 19 / 17 / 18 (medyan 18) · döngü en çok 18 · özet 26f5fe32eecb041e · satır null
+devirli-acikFaturalar: 200 · ms 53 / 46 / 52 (medyan 52) · döngü en çok 50 · özet 879aee346d88472b · satır 200
+devirli-alacakYaslandirma: 200 · ms 1126 / 1107 / 1000 (medyan 1107) · döngü en çok 0 · özet 7fe74e3deba48915 · satır 200
+devirli-genelBakis: 200 · ms 587 / 42 / 40 (medyan 42) · döngü en çok 0 · özet 0b4d3d1c45a57c6e · satır null
+devirli-cariSilmeReddi: 409 account-has-movements · ms 6 · döngü en çok 0
+arşivli cari YOK; yenile başlatılıyor 07:15:50
+yenile POST 200 {"ok":true,"data":{"id":"yenile-2026-47535ad9","company":"sirket-001","yil":"2026","kesim":"2026-12-31","oncekiCalisma":"devir-2026-d303b328","yeniCalisma":"devir-2026-aae3a5be","state":"oturum","asama":"oturum","startedAt":"2027-01-10T09:00:12.505Z","finishedAt":"","sonGun":"2027-01-10T11:00:14.511Z","yedek":"2026-12-10T07-15-51-719Z-devri-yenile-oncesi-2026","kaynak":"2026-12-10T
+yenile başlat 200 oturum 2375 ms ""
+yenile bitir 200 done 61252 ms · döngü en çok 50 · ""
+yük (sonda) 1.25 1.35 1.37
+--- sonda yük 1.25 1.35 1.37
+yük bekleme 0 sn
+=== yeni · 07:16:54 · yük 1.25 1.35 1.37 · GEÇERLİ
+çıkış 0
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a4c1cd449130e90aa · TZ UTC · yük 1.25 1.35 1.37
+kilitsiz-cariListesi: 200 · ms 1303 / 511 / 466 (medyan 511) · döngü en çok 1294 · özet 426c16298831b6e8 · satır 300
+kilitsiz-cariKarti: 200 · ms 117 / 103 / 105 (medyan 105) · döngü en çok 114 · özet 824dcc8a4e93a23e · satır null
+kilitsiz-acikFaturalar: 200 · ms 661 / 600 / 607 (medyan 607) · döngü en çok 0 · özet 5674d7eaa0681054 · satır 200
+kilitsiz-alacakYaslandirma: 200 · ms 1607 / 1331 / 1349 (medyan 1349) · döngü en çok 1606 · özet 224930ff15e334b7 · satır 200
+kilitsiz-genelBakis: 200 · ms 1925 / 127 / 120 (medyan 127) · döngü en çok 0 · özet c47ae3bba3dfabe8 · satır null
+kilitsiz-cariSilmeReddi: 409 account-has-movements · ms 29 · döngü en çok 0
+kilitKoy: 200  · ms 5007 · döngü en çok 19
+kilitli-cariListesi: 200 · ms 8586 / 1175 / 1160 (medyan 1175) · döngü en çok 1165 · özet e478a34a0d3d7765 · satır 300
+kilitli-cariKarti: 200 · ms 114 / 115 / 111 (medyan 114) · döngü en çok 113 · özet 824dcc8a4e93a23e · satır null
+kilitli-acikFaturalar: 200 · ms 1271 / 1340 / 569 (medyan 1271) · döngü en çok 1271 · özet 5674d7eaa0681054 · satır 200
+kilitli-alacakYaslandirma: 200 · ms 2094 / 2042 / 2213 (medyan 2094) · döngü en çok 2208 · özet 224930ff15e334b7 · satır 200
+kilitli-genelBakis: 200 · ms 2412 / 116 / 112 (medyan 116) · döngü en çok 2410 · özet c47ae3bba3dfabe8 · satır null
+kilit kaldır 200; mahsup reddi 21: 2021-01 409 "Ocak 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok." | 2021-02 409 "Şubat 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok." | 2021-03 409 "Mart 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok." … 2022-08 409 "Ağustos 2022 ayında KDV 
+hazırlık: 954 taslak (0 başarısız), mahsup 51 ay
+onIzleme1 done 13994 ms · döngü en çok 103 · DURDURUR [] []
+kuru koşu done 43552 ms · kırmızı YOK
+onIzleme2 done 14635 ms · döngü en çok 167 · DURDURUR [] []
+takas done 45423 ms · ""
+devirli-cariListesi: 200 · ms 615 / 419 / 380 (medyan 419) · döngü en çok 413 · özet 8b93426e29a85749 · satır 300
+devirli-cariKarti: 200 · ms 16 / 13 / 15 (medyan 15) · döngü en çok 15 · özet 26f5fe32eecb041e · satır null
+devirli-acikFaturalar: 200 · ms 47 / 40 / 42 (medyan 42) · döngü en çok 0 · özet 879aee346d88472b · satır 200
+devirli-alacakYaslandirma: 200 · ms 833 / 1009 / 1028 (medyan 1009) · döngü en çok 1027 · özet 7fe74e3deba48915 · satır 200
+devirli-genelBakis: 200 · ms 598 / 53 / 46 (medyan 53) · döngü en çok 0 · özet 0b4d3d1c45a57c6e · satır null
+devirli-cariSilmeReddi: 409 account-has-movements · ms 8 · döngü en çok 0
+arşivli cari YOK; yenile başlatılıyor 07:23:36
+yenile POST 200 {"ok":true,"data":{"id":"yenile-2026-9731644c","company":"sirket-001","yil":"2026","kesim":"2026-12-31","oncekiCalisma":"devir-2026-93b1b188","yeniCalisma":"devir-2026-fa79ffc9","state":"oturum","asama":"oturum","startedAt":"2027-01-10T09:00:11.019Z","finishedAt":"","sonGun":"2027-01-10T11:00:13.454Z","yedek":"2026-12-10T07-23-37-845Z-devri-yenile-oncesi-2026","kaynak":"2026-12-10T
+yenile başlat 200 oturum 2843 ms ""
+yenile bitir 200 done 66805 ms · döngü en çok 193 · ""
+yük (sonda) 1.27 1.32 1.34
+--- sonda yük 1.27 1.32 1.34
+=== bitti 07:24:46 · 1.27 1.32 1.34 1/212 18511

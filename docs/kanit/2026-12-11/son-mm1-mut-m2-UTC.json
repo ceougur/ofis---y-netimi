@@ -1,0 +1,68 @@
+{
+  "ad": "son-mm1-mut-m2-UTC",
+  "komut": "node --test --test-reporter=tap test/son-mm1-yenile-durma.test.mjs test/son-mm1-ileti.test.mjs",
+  "commit": "c7181dd8c95fd9f783441783661efc97c4a7f0e7",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T02:32:48.793Z",
+  "sure_sn": 15.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 17,
+    "gecen": 10,
+    "basarisiz": 7,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 7 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "son-mm1 (a) — 001: Bitir ön denetimde durur, oturum AÇIK; oturumda giderilir → yenilenir; açılışlar kâhinle birebir › 001 akışı",
+      "konum": "test/son-mm1-yenile-durma.test.mjs:94:3",
+      "hata": "001 ilk Bitir: oturum açık kalmalı (stopped kopya) [{\"kod\":\"on-denetim\",\"seviye\":\"durdurur\",\"baslik\":\"Ön Denetim Devri Yenilemeyi Durdurdu\",\"neOldu\":\"Devri yenileme ön denetimde durdu: düzeltilmiş yılda devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).\",\"neden\":\"Bu nedenler giderilmeden yeniden üretilen yılın açılış bakiyeleri yanlış kurulur; yenileme uygulanmadı.\",\"neYapmali\":[\"Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin.\",\"Aşağıdaki her nedeni oturumda giderin.\",\"Düzeltme oturumunda Bitir'e yeniden basın.\"],\"nereye\": · + actual - expected · + 'stopped' (beklenen oturum, gelen stopped)"
+    },
+    {
+      "ad": "son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma › (e) + (c): üst üste iki durma → oturum açık, düzeltme duruyor, nedenler birikmez; sonra Vazgeç → canlı ve arşiv aynı, klasör silinir, bakım kapanır",
+      "konum": "test/son-mm1-yenile-durma.test.mjs:166:3",
+      "hata": "002 ilk durma: oturum açık kalmalı (stopped kopya) [{\"kod\":\"on-denetim\",\"seviye\":\"durdurur\",\"baslik\":\"Ön Denetim Devri Yenilemeyi Durdurdu\",\"neOldu\":\"Devri yenileme ön denetimde durdu: düzeltilmiş yılda devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).\",\"neden\":\"Bu nedenler giderilmeden yeniden üretilen yılın açılış bakiyeleri yanlış kurulur; yenileme uygulanmadı.\",\"neYapmali\":[\"Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin.\",\"Aşağıdaki her nedeni oturumda giderin.\",\"Düzeltme oturumunda Bitir'e yeniden basın.\"],\"nereye\": · + actual - expected · + 'stopped' (beklenen oturum, gelen stopped)"
+    },
+    {
+      "ad": "son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma › (d): durmadan sonra süre TAM süreyle yeniden başlar ve dolunca oturum 'sure-doldu' ile kapanır",
+      "konum": "test/son-mm1-yenile-durma.test.mjs:189:3",
+      "hata": "[{\"kod\":\"on-denetim\",\"seviye\":\"durdurur\",\"baslik\":\"Ön Denetim Devri Yenilemeyi Durdurdu\",\"neOldu\":\"Devri yenileme ön denetimde durdu: düzeltilmiş yılda devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).\",\"neden\":\"Bu nedenler giderilmeden yeniden üretilen yılın açılış bakiyeleri yanlış kuru · + actual - expected · + 'stopped' (beklenen oturum, gelen stopped)"
+    },
+    {
+      "ad": "son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma › K sonrası değişiklikte de oturum açık; ileti oturumda yapılacakları söyler",
+      "konum": "test/son-mm1-yenile-durma.test.mjs:211:3",
+      "hata": "[{\"kod\":\"yenile:k-sonrasi\",\"seviye\":\"durdurur\",\"baslik\":\"Düzeltme Yeni Yıla Dokunuyor\",\"neOldu\":\"Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 2 kayıt eklendi, değiştirildi ya da silindi.\",\"neden\":\"Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir.\",\"neYapmali\":[\"Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile otu · + actual - expected · + 'stopped' (beklenen oturum, gelen stopped)"
+    },
+    {
+      "ad": "son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma › (i): durmadan sonra oturum açıkken program yeniden başlarsa bugünkü gibi — oturum bulunamaz, bakım kalkar, canlı ve arşiv aynı, Yenile yeniden açılır",
+      "konum": "test/son-mm1-yenile-durma.test.mjs:249:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'stopped' (beklenen oturum, gelen stopped)"
+    },
+    {
+      "ad": "son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma › (b): 002 kısa eşi — durma → oturumda giderilir → Bitir → yenilenir; açılışlar kâhinle birebir",
+      "konum": "test/son-mm1-yenile-durma.test.mjs:260:3",
+      "hata": "002 (b): oturum açık kalmalı (stopped kopya) [{\"kod\":\"on-denetim\",\"seviye\":\"durdurur\",\"baslik\":\"Ön Denetim Devri Yenilemeyi Durdurdu\",\"neOldu\":\"Devri yenileme ön denetimde durdu: düzeltilmiş yılda devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).\",\"neden\":\"Bu nedenler giderilmeden yeniden üretilen yılın açılış bakiyeleri yanlış kurulur; yenileme uygulanmadı.\",\"neYapmali\":[\"Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin.\",\"Aşağıdaki her nedeni oturumda giderin.\",\"Düzeltme oturumunda Bitir'e yeniden basın.\"],\"nereye\": · + actual - expected · + 'stopped' (beklenen oturum, gelen stopped)"
+    },
+    {
+      "ad": "son-mm1 (j) — çıktı bırakan durma üst üste; çıktılar silinemezse iş asılı kalmaz › 002: çakışma → (silinemez) çakışma, beklenmeyen → (engel kalktı) çakışma, çakışma; canlı / arşiv aynı; Vazgeç",
+      "konum": "test/son-mm1-yenile-durma.test.mjs:287:3",
+      "hata": "[{\"kod\":\"yenile:cakisma\",\"seviye\":\"durdurur\",\"baslik\":\"Yeni Yıldaki Bağlı Kayıt Çakışıyor\",\"neOldu\":\"Düzeltme, yeni yılda ona bağlı kayıt bulunan 1 devir kalemini bağlı tutarın altına indiriyor ya da kaldırıyor: Faturalı Cari, FIS2026000000001 numaralı belge — 03.01.2027 tarihli tahsilat 1.000,00 TL, düzeltilen kalem 600,00 TL (önceki 1.200,00 TL).\",\"neden\":\"Yeni yıldaki tahsilat / ödeme / mahsup · + actual - expected · + 'stopped' (beklenen oturum, gelen stopped)"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-11/son-mm1-mut-m2-UTC.log",
+  "klasor": "/root/destek-ortam/son-mm1/mut",
+  "ham_cikti_sha256": "fa6b58fd7a9f064da1886e11beb94718fd86b83af5c6d65404d880accde47d2e",
+  "ham_cikti_bayt": 16086
+}

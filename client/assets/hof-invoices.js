@@ -735,7 +735,8 @@
       // excludeReturn (v2.0.17): iade düzenlenirken asıl faturanın kalanı bu iadenin kendi miktarı hariç gelir.
       const original = doc || (await HOF.api(`/api/workspace/invoices/${encodeURIComponent(originalId)}${excludeReturn ? `?excludeReturn=${encodeURIComponent(excludeReturn)}` : ""}`));
       const left = new Map((original.returnable || []).map(item => [item.id, item.left]));
-      form.original = { id: original.id, number: original.displayNo || original.number, rawNumber: original.number || "", issueDate: original.issueDate, accountName: original.accountName, payableTotal: original.payableTotal, currency: original.currency };
+      // 2.5.2 KTA-IADE (b): devredilmiş yılın faturası (archiveYear) salt okunur — seçilen fatura bağlantısız yazı olarak görünür.
+      form.original = { id: original.id, number: original.displayNo || original.number, rawNumber: original.number || "", issueDate: original.issueDate, accountName: original.accountName, payableTotal: original.payableTotal, currency: original.currency, archiveYear: original.archiveYear || "" };
       if (!form.returnRefTouched) form.returnRef = returnRefNeeded(form) ? returnRefSuggestion(form.original.rawNumber) : "";
       form.account = { id: original.accountId, name: original.accountName };
       form.currency = original.currency;
@@ -1068,6 +1069,8 @@
       note.hidden = !block;
     }
   }
+  // 2.5.2 KTA-IADE (b): devredilmiş yılın grubu — "<yıl> (Devredilmiş Yıl)" (sunucunun returnable 'group' adıyla aynı).
+  const archiveGroupLabel = year => `${year} (Devredilmiş Yıl)`;
   // İade edilecek faturayı bulan arama (en üstte).
   function renderReturn() {
     const form = view.form;
@@ -1076,13 +1079,13 @@
     const side = form.kind === "purchase_return" ? "purchase" : "sale";
     const hits = form.returnHits;
     slot.innerHTML = form.original
-      ? `<div class="hof-inv-return-chosen"><span>İade Edilen Fatura</span><b><a href="#" data-open-invoice="${esc(form.original.id)}">${esc(form.original.number)}</a></b><small>${esc(form.original.accountName)} · ${esc(HOF.formatDate(form.original.issueDate))} · ${esc(curMoney(form.original.payableTotal, form.original.currency))}</small>${form.id ? "" : '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="change-original">Başka Fatura Seç</button>'}</div><div data-return-ref>${returnRefField(form)}</div>`
+      ? `<div class="hof-inv-return-chosen"><span>İade Edilen Fatura</span><b>${form.original.archiveYear ? esc(form.original.number) : `<a href="#" data-open-invoice="${esc(form.original.id)}">${esc(form.original.number)}</a>`}</b><small>${esc(form.original.accountName)} · ${esc(HOF.formatDate(form.original.issueDate))} · ${esc(curMoney(form.original.payableTotal, form.original.currency))}${form.original.archiveYear ? ` · ${esc(archiveGroupLabel(form.original.archiveYear))} — salt okunur` : ""}</small>${form.id ? "" : '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="change-original">Başka Fatura Seç</button>'}</div><div data-return-ref>${returnRefField(form)}</div>`
       : `<label class="hof-field hof-inv-return-search"><span>İade Edilecek ${side === "purchase" ? "Alış" : "Satış"} Faturasını Bulun</span><input type="search" data-return-q value="${esc(form.returnQuery)}" placeholder="Fatura no, cari adı, ürün ya da VKN yazın…" autocomplete="off"><small>Yalnız iade edilebilir miktarı kalan kaydedilmiş faturalar listelenir.</small></label>
         <ul class="hof-inv-return-hits">${
           hits === null
             ? ""
             : hits.length
-              ? hits.map(hit => `<li data-original="${esc(hit.id)}" tabindex="0"><b>${esc(hit.number)}</b> · ${esc(hit.accountName)} · ${esc(HOF.formatDate(hit.issueDate))}<small>${esc(curMoney(hit.payableTotal, hit.currency))} · ${hit.lines.filter(line => line.left > 0).length} kalem iade edilebilir: ${esc(hit.lines.filter(line => line.left > 0).slice(0, 3).map(line => `${line.name} (${String(line.left).replace(".", ",")} ${line.unit})`).join(", "))}</small></li>`).join("")
+              ? hits.map((hit, index) => `${hit.archiveYear && hits[index - 1]?.archiveYear !== hit.archiveYear ? `<li class="hof-inv-return-group" role="presentation">${esc(archiveGroupLabel(hit.archiveYear))}<small>Geçen yılın faturaları arşivdedir: salt okunur; iade yeni yılda kaydedilir.</small></li>` : ""}<li data-original="${esc(hit.id)}" tabindex="0"${hit.archiveYear ? ' class="is-archived"' : ""}><b>${esc(hit.number)}</b> · ${esc(hit.accountName)} · ${esc(HOF.formatDate(hit.issueDate))}<small>${esc(curMoney(hit.payableTotal, hit.currency))} · ${hit.lines.filter(line => line.left > 0).length} kalem iade edilebilir: ${esc(hit.lines.filter(line => line.left > 0).slice(0, 3).map(line => `${line.name} (${String(line.left).replace(".", ",")} ${line.unit})`).join(", "))}</small></li>`).join("")
               : '<li class="is-empty">Eşleşen fatura yok.</li>'
         }</ul>`;
     if (!form.original && hits === null) searchReturnable("");
@@ -2777,9 +2780,11 @@
         <button type="button" class="hof-inv-big-pill" data-open-account="${esc(doc.accountId)}"><b>Cari Kartı</b><small>${esc(doc.accountName)}</small></button>
         ${
           ret
-            ? doc.originalId
-              ? `<button type="button" class="hof-inv-big-pill" data-open-invoice="${esc(doc.originalId)}"><b>Asıl Fatura</b><small>${esc(doc.originalNumber || "")}</small></button>`
-              : ""
+            ? doc.originalArchiveYear
+              ? `<button type="button" class="hof-inv-big-pill" disabled title="Asıl fatura ${esc(archiveGroupLabel(doc.originalArchiveYear))} arşivinde; salt okunur."><b>Asıl Fatura</b><small>${esc(doc.originalNumber || "")} · ${esc(doc.originalArchiveYear)} Arşivi</small></button>`
+              : doc.originalId
+                ? `<button type="button" class="hof-inv-big-pill" data-open-invoice="${esc(doc.originalId)}"><b>Asıl Fatura</b><small>${esc(doc.originalNumber || "")}</small></button>`
+                : ""
             : `<button type="button" class="hof-inv-big-pill" data-act="return" ${doc.canReturn ? "" : "disabled"} title="${doc.canReturn ? "Bu faturadan iade oluştur" : doc.kind === "smm" && doc.returnBlock ? esc(doc.returnBlock) : doc.status === "issued" ? "İade edilebilecek kalem kalmadı" : "Yalnız kaydedilmiş faturadan iade oluşturulur"}"><b>İade</b><small>${doc.returns?.length ? `${doc.returns.length} iade` : doc.canReturn ? "Bu Faturadan İade Oluştur" : "İade Yok"}</small></button>`
         }
       </div>
@@ -2805,7 +2810,7 @@
         ${fact("e-Belge", doc.sendBlock ? `<span class="hof-inv-warn">${esc(doc.sendBlock)}</span>` : doc.eStatus === "waiting" ? "Gönderilecekler'de: numara entegratöre gönderilirken verilir." : edoc() && doc.eUnsent ? `<span class="hof-inv-warn">${doc.eStatusLabel === "Sonucu Belirsiz" ? "Son gönderimin sonucu belirsiz: önce Durum Sorgula'ya basın." : "Numara aldı ama entegratöre ulaşmadı; Gönderilecekler'de bekliyor. e-Belge Gönder ile ya da Gönderilecekler'den (Tümünü Gönder) gönderin."}</span>` : "")}
         ${fact("Son İptal Günü", doc.status === "issued" && doc.cancelWindow ? (doc.cancelWindow.late ? `<span class="hof-inv-warn">Süre Doldu (en geç ${esc(HOF.formatDate(doc.cancelWindow.lastDay))})</span>` : esc(doc.cancelDeadline || "")) : "")}
         ${fact("Para Birimi", cur !== "TRY" ? `${esc(cur)} · kur ${esc(String(doc.rate).replace(".", ","))}` : "")}
-        ${fact("Asıl Fatura", doc.originalId ? `<a href="#" data-open-invoice="${esc(doc.originalId)}">${esc(doc.originalNumber || "")}</a> · ${esc(HOF.formatDate(doc.originalDate))}` : "")}
+        ${fact("Asıl Fatura", doc.originalArchiveYear ? `${esc(doc.originalNumber || "")} · ${esc(HOF.formatDate(doc.originalDate))} · ${esc(archiveGroupLabel(doc.originalArchiveYear))} (salt okunur)` : doc.originalId ? `<a href="#" data-open-invoice="${esc(doc.originalId)}">${esc(doc.originalNumber || "")}</a> · ${esc(HOF.formatDate(doc.originalDate))}` : "")}
         ${fact("Sipariş", doc.orderNo ? `${esc(doc.orderNo)}${doc.orderDate ? ` · ${esc(HOF.formatDate(doc.orderDate))}` : ""}` : "")}
         ${fact("KDV İndirim Dönemi", doc.kind === "purchase" && doc.vatPeriod ? esc(periodLabel(doc.vatPeriod)) : "")}
         ${fact("İrsaliye", doc.despatchNo ? `${esc(doc.despatchNo)}${doc.despatchDate ? ` · ${esc(HOF.formatDate(doc.despatchDate))}` : ""}` : "")}

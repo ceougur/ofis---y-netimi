@@ -1,0 +1,36 @@
+== cari eski UTC çıkış 75 süre 3601 sn yük 1.39 kod 2b5262568
+== cari ben Europe-Istanbul çıkış 75 süre 3601 sn yük 1.39 kod 2898e2593
+   yuk-kilit: 3600 sn içinde paylaşılan kilit alınamadı
+   yuk-kilit: 3600 sn içinde paylaşılan kilit alınamadı
+== cari ben UTC çıkış 0 süre 2126 sn yük 3.02 kod 7bd6b3ce7
+   
+   ÖZET [2.5.0]: 129 senaryo, 30417 denetim, 0 fark (BULGU 0), 7 bilinen sınır (BILINEN.json; başarısız sayılmaz), 611 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: Cari kâhini 36 2, Gider Ödemesi (GÖ) 245, K1–K5 birleşik tur 11, Ç5-C 353; 611 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmalı), 0 okuma hatası, 0 yakalanmayan mutasyon, 12 atlanan senaryo. Ham çıktı: /root/destek-ortam/kta2-tmpk/kahin-cari-duGE0J
+   BİLİNEN SINIRLAR (7): b3y-taahhut-alacak-bakiye k1:k4:akis; b3y-taahhut-alacak-bakiye k1:k4:kisiler; b3y-taahhut-alacak-bakiye k1:k4:vade; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:borc; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:grup; b3y-taahhut-alacak-bakiye k1:rapor:2026/1013:borc; b3y-taahhut-alacak-bakiye k1:rapor:2026/1013:grup
+   29806/29806 denetim geçti (7 bilinen sınır dahil) (611 yapım aşaması ayrı sayıldı — 611 denetim + 0 okuma hatası; geçti sayılmadı)
+== cari eski Europe-Istanbul çıkış 0 süre 2136 sn yük 2.86 kod 2b5262568
+   
+   ÖZET [2.5.0]: 129 senaryo, 30417 denetim, 0 fark (BULGU 0), 7 bilinen sınır (BILINEN.json; başarısız sayılmaz), 611 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: Cari kâhini 36 2, Gider Ödemesi (GÖ) 245, K1–K5 birleşik tur 11, Ç5-C 353; 611 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmalı), 0 okuma hatası, 0 yakalanmayan mutasyon, 12 atlanan senaryo. Ham çıktı: /root/destek-ortam/kta2-tmpk/kahin-cari-takKgo
+   BİLİNEN SINIRLAR (7): b3y-taahhut-alacak-bakiye k1:k4:akis; b3y-taahhut-alacak-bakiye k1:k4:kisiler; b3y-taahhut-alacak-bakiye k1:k4:vade; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:borc; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:grup; b3y-taahhut-alacak-bakiye k1:rapor:2026/1013:borc; b3y-taahhut-alacak-bakiye k1:rapor:2026/1013:grup
+   29806/29806 denetim geçti (7 bilinen sınır dahil) (611 yapım aşaması ayrı sayıldı — 611 denetim + 0 okuma hatası; geçti sayılmadı)
+== surucu eski UTC çıkış 1 süre 1142 sn yük 6.91 kod 2b5262568
+   # cancelled 0
+   # skipped 216
+   # todo 0
+   Çıktı: /root/destek-ortam/kta2-tmpk/surucu-muhasebe-2558
+== surucu ben Europe-Istanbul çıkış 1 süre 1135 sn yük 6.60 kod 7bd6b3ce7
+   # cancelled 0
+   # skipped 216
+   # todo 0
+   Çıktı: /root/destek-ortam/kta2-tmpk/surucu-muhasebe-2626
+== surucu eski Europe-Istanbul çıkış 1 süre 1297 sn yük 9.78 kod 2b5262568
+   # cancelled 0
+   # skipped 216
+   # todo 0
+   Çıktı: /root/destek-ortam/kta2-tmpk/surucu-muhasebe-16154
+bitti-IST-2
+== surucu ben UTC çıkış 1 süre 1300 sn yük 9.78 kod 7bd6b3ce7
+   # cancelled 0
+   # skipped 216
+   # todo 0
+   Çıktı: /root/destek-ortam/kta2-tmpk/surucu-muhasebe-16295
+bitti-UTC-2

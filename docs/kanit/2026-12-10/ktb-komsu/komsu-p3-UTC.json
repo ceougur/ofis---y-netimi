@@ -1,0 +1,32 @@
+{
+  "ad": "komsu-p3-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=2 test/projeksiyon-vade-246.test.mjs test/defter-243-raporlar.test.mjs test/raporlar-210-banka.test.mjs test/banka-210-nakit-akis-k10.test.mjs test/nakit-akis-ileri-tarihli-yol.test.mjs test/nakit-akis-kasa-mm6.test.mjs test/nakit-akis-sekme-30e.test.mjs test/tyk-250.test.mjs test/tyk-api-250.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs test/tyk-son-250.test.mjs test/tyk-kilit-taksitli-250.test.mjs test/tyk-onbellek-250.test.mjs",
+  "commit": "3e847e740b0f753a212a3a950f3df3fb4b45fb2a",
+  "dal": "worktree-agent-a0d63a48de412f5ec",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T04:37:52.826Z",
+  "sure_sn": 22.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 197,
+    "gecen": 197,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ktb/kanit/2026-12-10/komsu-p3-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0d63a48de412f5ec",
+  "ham_cikti_sha256": "b9640cc5eef791bcb31df37acb64381bb4151e09058f47584a0a59e6f04bdd93",
+  "ham_cikti_bayt": 83241
+}

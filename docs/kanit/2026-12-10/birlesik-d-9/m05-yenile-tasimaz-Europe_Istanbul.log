@@ -1,0 +1,184 @@
+TAP version 13
+# (node:26188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · tam (800) · borc-alacak
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+    ok 1 - devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+      ---
+      duration_ms: 1393.140535
+      type: 'test'
+      ...
+# (node:26188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-EIV {"tz":"Europe/Istanbul","duzen":"banka POS'u · tam (800) · borc-alacak","devir":"done","bag":{"iz":[{"id":"aentry-2989abf5-e53b-42d4-bbea-bf90cc89df40","bag":"","run":"devir-2026-1382e192"}],"ref":[{"t":"account_entries","id":"aentry-2989abf5-e53b-42d4-bbea-bf90cc89df40","field":"invoice_id","no":"FIS2026000000002","gun":"2026-12-30","hedef":"invoice-8a707d8a-c52b-4df3-b135-1bc54dba5077","run":"devir-2026-1382e192"}]},"sonuc":{"acikFaturalar":[["FIS2026000000001","100,00 TL"]],"sira08":{"kalem":[["tahsilat","2027-01-08",20000],["belge","2027-01-25",10000]],"gecikmis":0},"sira20":{"kalem":[["tahsilat","2027-01-08",20000],["belge","2027-01-25",10000]],"gecikmis":20000},"bakiye":30000,"gecikmisKart":20000,"mutabakat":[]}}
+    # Subtest: devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+    ok 2 - devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+      ---
+      duration_ms: 2030.67289
+      type: 'test'
+      ...
+    # Subtest: yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+    ok 3 - yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+      ---
+      duration_ms: 0.818589
+      type: 'test'
+      ...
+    1..3
+ok 1 - (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · tam (800) · borc-alacak
+  ---
+  duration_ms: 3425.42594
+  type: 'suite'
+  ...
+# (node:26188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · kısmi (500) · sadece-bakiye
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+    ok 1 - devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+      ---
+      duration_ms: 1310.390925
+      type: 'test'
+      ...
+# (node:26188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-EIV {"tz":"Europe/Istanbul","duzen":"banka POS'u · kısmi (500) · sadece-bakiye","devir":"done","bag":{"iz":[{"id":"aentry-eba273d6-8bfb-4114-9e1c-e8914541f295","bag":"","run":"devir-2026-5db414f3"}],"ref":[{"t":"account_entries","id":"aentry-eba273d6-8bfb-4114-9e1c-e8914541f295","field":"invoice_id","no":"FIS2026000000002","gun":"2026-12-30","hedef":"invoice-97cb474a-5f86-48d5-8b6e-e252a18c7942","run":"devir-2026-5db414f3"}]},"sonuc":{"acikFaturalar":[["FIS2026000000002","300,00 TL"],["FIS2026000000001","100,00 TL"]],"sira08":{"kalem":[["belge","2026-12-30",30000],["tahsilat","2027-01-08",20000],["belge","2027-01-25",10000]],"gecikmis":30000},"sira20":{"kalem":[["belge","2026-12-30",30000],["tahsilat","2027-01-08",20000],["belge","2027-01-25",10000]],"gecikmis":50000},"bakiye":60000,"gecikmisKart":50000,"mutabakat":[]}}
+    # Subtest: devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+    ok 2 - devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+      ---
+      duration_ms: 2039.71812
+      type: 'test'
+      ...
+    # Subtest: yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+    ok 3 - yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+      ---
+      duration_ms: 0.219794
+      type: 'test'
+      ...
+    1..3
+ok 2 - (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · kısmi (500) · sadece-bakiye
+  ---
+  duration_ms: 3350.543294
+  type: 'suite'
+  ...
+# (node:26188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · kısmi (500) · borc-alacak
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+    ok 1 - devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+      ---
+      duration_ms: 1258.149773
+      type: 'test'
+      ...
+# BIRLESIK-D-EIV {"tz":"Europe/Istanbul","duzen":"ödeme kuruluşu · kısmi (500) · borc-alacak","devir":"done","bag":{"iz":[{"id":"aentry-ab49d3b9-be20-4d9d-bf75-de9d93ffa3c3","bag":"","run":"devir-2026-81635800"}],"ref":[{"t":"account_entries","id":"aentry-ab49d3b9-be20-4d9d-bf75-de9d93ffa3c3","field":"invoice_id","no":"FIS2026000000002","gun":"2026-12-30","hedef":"invoice-0f522ae3-801f-48fd-acec-278275dca47b","run":"devir-2026-81635800"}]},"sonuc":{"acikFaturalar":[["FIS2026000000002","300,00 TL"],["FIS2026000000001","100,00 TL"]],"sira08":{"kalem":[["belge","2026-12-30",30000],["tahsilat","2027-01-08",20000],["belge","2027-01-25",10000]],"gecikmis":30000},"sira20":{"kalem":[["belge","2026-12-30",30000],["tahsilat","2027-01-08",20000],["belge","2027-01-25",10000]],"gecikmis":50000},"bakiye":60000,"gecikmisKart":50000,"mutabakat":[]}}
+    # Subtest: devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+    ok 2 - devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+      ---
+      duration_ms: 2014.461406
+      type: 'test'
+      ...
+    # Subtest: yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+    ok 3 - yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+      ---
+      duration_ms: 4.468158
+      type: 'test'
+      ...
+    1..3
+ok 3 - (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · kısmi (500) · borc-alacak
+  ---
+  duration_ms: 3277.401323
+  type: 'suite'
+  ...
+# (node:26188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · tam (800) · sadece-bakiye
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+    ok 1 - devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+      ---
+      duration_ms: 977.984589
+      type: 'test'
+      ...
+# BIRLESIK-D-EIV {"tz":"Europe/Istanbul","duzen":"ödeme kuruluşu · tam (800) · sadece-bakiye","devir":"done","bag":{"iz":[{"id":"aentry-969ad36e-065a-4d72-ae68-932f1c9ac250","bag":"","run":"devir-2026-cc35d160"}],"ref":[{"t":"account_entries","id":"aentry-969ad36e-065a-4d72-ae68-932f1c9ac250","field":"invoice_id","no":"FIS2026000000002","gun":"2026-12-30","hedef":"invoice-793028a8-93e5-41e4-b177-137af471693b","run":"devir-2026-cc35d160"}]},"sonuc":{"acikFaturalar":[["FIS2026000000001","100,00 TL"]],"sira08":{"kalem":[["tahsilat","2027-01-08",20000],["belge","2027-01-25",10000]],"gecikmis":0},"sira20":{"kalem":[["tahsilat","2027-01-08",20000],["belge","2027-01-25",10000]],"gecikmis":20000},"bakiye":30000,"gecikmisKart":20000,"mutabakat":[]}}
+    # Subtest: devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+    ok 2 - devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+      ---
+      duration_ms: 2036.301414
+      type: 'test'
+      ...
+    # Subtest: yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+    ok 3 - yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+      ---
+      duration_ms: 5.27648
+      type: 'test'
+      ...
+    1..3
+ok 4 - (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · tam (800) · sadece-bakiye
+  ---
+  duration_ms: 3019.737343
+  type: 'suite'
+  ...
+# (node:26188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: (e)-iv — Devri Yenile (düzeltmesiz Bitir) → yeniden başlatma: iz bağının arşiv başvurusu yeni çalışmayla TEK; sayılar aynı → Devri Geri Al → eski yıl AYNEN
+    # Subtest: banka POS'u · kısmi (500) · borc-alacak
+    not ok 1 - banka POS'u · kısmi (500) · borc-alacak
+      ---
+      duration_ms: 3504.093552
+      type: 'test'
+      location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:178:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        başvuru yeni çalışmayla, TEK
+        + actual - expected
+        
+        + []
+        - [
+        -   [
+        -     'aentry-0445366e-a03a-452d-a772-00b657ab2b56',
+        -     'invoice_id',
+        -     'FIS2026000000002',
+        -     '2026-12-30',
+        -     'devir-2026-1db6cd8d'
+        -   ]
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'aentry-0445366e-a03a-452d-a772-00b657ab2b56'
+          1: 'invoice_id'
+          2: 'FIS2026000000002'
+          3: '2026-12-30'
+          4: 'devir-2026-1db6cd8d'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:198:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 5 - (e)-iv — Devri Yenile (düzeltmesiz Bitir) → yeniden başlatma: iz bağının arşiv başvurusu yeni çalışmayla TEK; sayılar aynı → Devri Geri Al → eski yıl AYNEN
+  ---
+  duration_ms: 3505.071924
+  type: 'suite'
+  location: '/root/destek-ortam/birlesik-d/mut/test/birlesik-d-eiv-pos-bag-252.test.mjs:177:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..5
+# tests 13
+# suites 5
+# pass 12
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18135.127558

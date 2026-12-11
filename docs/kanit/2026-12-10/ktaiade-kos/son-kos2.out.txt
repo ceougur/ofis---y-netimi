@@ -1,0 +1,30 @@
+commit f7b719a70 · kirli 0
+== sen kahin-cari UTC 10:03:45 yuk 16.38 bellek 12 GB
+
+[kanit] ktaiade-son-kahin-cari-UTC: GEÇTİ · çıkış 0 · 29806/29806 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 648bd63 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+silinen 108 kalan 115
+== sen kahin-cari Istanbul 10:40:32 yuk 1.00 bellek 14 GB
+
+[kanit] ktaiade-son-kahin-cari-Istanbul: GEÇTİ · çıkış 0 · 29806/29806 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 648bd63 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+silinen 45 kalan 198
+== sen kahin-defter UTC 11:07:16 yuk 4.31 bellek 13 GB
+
+[kanit] ktaiade-son-kahin-defter-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 648bd63 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+silinen 1 kalan 198
+== sen kahin-defter Istanbul 11:07:20 yuk 4.20 bellek 13 GB
+
+[kanit] ktaiade-son-kahin-defter-Istanbul: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 648bd63 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+silinen 4 kalan 195
+== sen surucu-muhasebe UTC 11:07:24 yuk 4.10 bellek 13 GB
+
+[kanit] ktaiade-son-surucu-muhasebe-UTC: BAŞARISIZ (çıkış 1; 154 başarısız, 0 iptal) · çıkış 1 · 20898/21484 geçti, 154 başarısız, 0 iptal, 432 atlanan · commit 648bd63 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+silinen 39 kalan 616
+== taban surucu-muhasebe 11:20:54 yuk 6.14 commit 2b5262568
+cikis 1
+# tests 21484
+# pass 20898
+# fail 154
+# cancelled 0
+# skipped 432
+silinen 489 kalan 516
+== son-kos bitti 11:33:28

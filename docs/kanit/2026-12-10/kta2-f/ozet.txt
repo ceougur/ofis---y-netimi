@@ -1,0 +1,19 @@
+KTA-2 (f) — 'Devir Denetimi Tutmadı' kullanıcı dilinde (DEVİR NEDEN DURDU; BM-D4A5-1 (3) (b); BAŞ MİMAR NETLEŞTİRMESİ 10.12.2026) — commit b4802475d
+Kod: server/lib/devir/iletiler.mjs ('degismez' girişi, degismezFarklari, degismezKisaAdi), server/lib/devir/devir-worker.mjs (degismezAdlariEkle — YALNIZ ileti verisine cariAd / urunAd; değişmezlerin hesabı AYNEN).
+routes/devir.mjs (KTA-POS) DEĞİŞMEDİ: ileti iki yerde (takas ve kuru koşu) aynı yardımcılardan kurulur.
+
+DEVİR NEDEN DURDU — ÖNCE / SONRA (programın KENDİ takası, YALNIZ TEST kancası boz = "kasa"; canlı yeşil — AYNEN):
+ÖNCE (taban, taban-devir-d4a6-iletiler-UTC.out İLETİ satırı):
+  Ne Oldu: Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar), Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yeni Yıl). İlk 2 fark: 100 Kasa (Nakit): beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL; 519 Eşleştirilecek Açılış Bakiyeleri: beklenen borç yönünde 0,00 TL, bulunan alacak yönünde 1,00 TL.
+  Neden: Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil; fark devrin hesabında.
+  Ne Yapmalı: (1) Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin. (2) Devir Raporu'nu (PDF) destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor.  Nereye: Devir Raporu
+SONRA (bu dal, kta2-devir-denetimi-ileti-252-UTC.out İLETİ satırı):
+  Ne Oldu: Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın hesap bakiyeleri devir yapılmamış hâliyle tutmadı, yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı ve yeni yılın Mutabakat Testi kırmızı çıktı. İlk 3 fark: Yeni yılda 100 Kasa (Nakit): beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL; Yeni yılda 519 Eşleştirilecek Açılış Bakiyeleri: beklenen 0,00 TL, bulunan alacak yönünde 1,00 TL; Yeni yılda Mutabakat Testi'nin “İşlem Başlığı (kopya = satır)” maddesi 1 kayıtta tutmadı.
+  Neden: Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.
+  Ne Yapmalı: (1) Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur. (2) Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.  Nereye: Devir Raporu
+Canlı KIRMIZI ve ÖLÇÜLEMEDİ dalları: onizle-sonra.txt (önce: onizle-once.txt) — cari farkı “Deneme Ltd” carisi adıyla (önce '120 Alıcılar (cari)'), arşiv / yeni yıl ayrı.
+
+Testler (iki TZ, hepsi yeşil): kta2-devir-denetimi-ileti-252 5/5; komşular devir-d4a6-iletiler 9/9, devir-d4b1-durma 19/19, devir-d4b2-takas 6/6, devir-d4b1-sinif 9/9 (*-UTC.out, *-Europe-Istanbul.out);
+ayrıca UTC: devir-d3-ileti 13/13, devir-d3-ileti-tum 3/3, devir-d5-saf 83/83.
+Taban kırmızısı: taban-kta2-devir-denetimi-ileti-252-{UTC,Europe-Istanbul}.out 0/5 — nedenler: kısa ad / ad ekleyici yok (eski kod), takasta 'teknik ad iletide: Hesap Bazında Devirli = Devirsiz (…)'.
+Değişen eski test beklentileri (yalnız ileti cümlesi; değişmez / durma noktası aynı): devir-d4a6-iletiler (sıfır yönsüz 'bulunan 0,00 TL'; canlı kırmızı adımı; ölçülemedi cümlesi), devir-d4b1-sinif (teknik adlar yerine kısa cümle), devir-d4b1-durma (kısa cümle aranır), devir-d4b2-takas (yeni başlangıç).

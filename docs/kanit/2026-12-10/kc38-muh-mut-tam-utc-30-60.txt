@@ -1,0 +1,38 @@
+yük: 3.59 4.67 5.37 2/259 16099
+temel (bozulmamış model): 359 test, 0 kırmızı
+aralık 30:60: 30 / 453 mutant
+M41 devirde açık şüpheli karşılığı açılmaz (N-12)                              ÖLDÜ       (1/272 test kırmızı: test_s27_devir_yoldaki_supheli_evrak_taksit)
+M43 POS komisyonu 760'a (2.5.1 kararı erken)                                   ÖLDÜ       (1/11 test kırmızı: test_D02_komisyon_faturasi_kdv)
+M44 103 düzenleyici değil, pasif (§7.2)                                        ÖLDÜ       (1/146 test kırmızı: test_s10_cek_senet_verilen)
+M45 Diğer cari 120'ye (KG-25 B)                                                ÖLDÜ       (1/123 test kırmızı: test_gp02_b15_gider_odemesi_duzelt_sil_kilit)
+M47 Devri Yenile çakışma denetimi yok (G7)                                     ÖLDÜ       (1/226 test kırmızı: test_s171_b16_yenile_tahsilat_cakismasi)
+M48 Devri Geri Al devir öncesi yedeğe dönmez (N-15)                            ÖLDÜ       (1/84 test kırmızı: test_KD23_geri_al_yeniden_devir_raporu_ayni)
+M49 şüpheliye alma borç bakiyesiyle sınırlanmaz (J-01)                         ÖLDÜ       (1/12 test kırmızı: test_EK2_4_1_ayni_gun_yazim_sirasi_sonucu_degistirmez)
+M51 kural farkı fişi kilit gününe (ilk açık gün değil, KG-15 A)                ÖLDÜ       (1/87 test kırmızı: test_KD4_S3_alt_defter_farki_ve_yeni_yila_dusen_fis_durdurur)
+M54 Excel kartında önceden ödenen taksitten düşülmez (KG-5 A, B1; TYK'de kart_ac) ÖLDÜ       (1/165 test kırmızı: test_s126_kd_excel_karti_devir)
+M55 kapanmış dosyada hesaplanmış Dönem Net Kârı satırı da yazılır (çift sayım) ÖLDÜ       (1/93 test kırmızı: test_KD2_rastgele_tohum_ekleri)
+M02 açık kalemin defter karşılığı gelir / gider (G14, N-10, M3 satırı)         ÖLDÜ       (1/25 test kırmızı: test_N06_691_692ye_kapanir)
+M14 cari kalemleri açık kalemler düşülmeden (G2, M2 net kalan)                 ÖLDÜ       (1/25 test kırmızı: test_N06_691_692ye_kapanir)
+M17 KG-12 A'da önceki yıllar ayrılmaz (M4 fişi yok)                            ÖLDÜ       (1/85 test kırmızı: test_KD2_aktarim_M4_kapanmamis_yildan_once_eskiden_yeniye)
+M26 karşılık çözülmesi yok (J-04 / K6)                                         ÖLDÜ       (1/20 test kırmızı: test_J04_karsilik_cozulmesi)
+M27 KG-5 A'da önceden ödenen de maddelenir                                     ÖLDÜ       (1/19 test kırmızı: test_H03_taksit_yeni_borc_ve_KG5)
+M31 bağ (Kapatılacak Fatura / iade / kart) hedefini kapatmaz (EK-1 §1 adım 3)  ÖLDÜ       (1/39 test kırmızı: test_S40_S44_S45_kapsam_ve_susma)
+M32 vadesi bugün olan gecikmiş sayılır (M1f)                                   ÖLDÜ       (1/81 test kırmızı: test_S220_kismen_odenmis_ve_ayni_gun_vadeli)
+M32b vadesi dün olan gecikmiş sayılmaz — gecikme ertesi gün değil iki gün sonra (M1f; bakım 3 E3) ÖLDÜ       (1/33 test kırmızı: test_S18_avans_evrak_tamami_ayri_borc)
+M35 KG-7 A'da KDV indirim dönemi alanı yok sayılır                             ÖLDÜ       (1/23 test kırmızı: test_KG7_indirim_donemi)
+M38 kural farkı düzeltme fişi ters yönde (KG-15 A, N-16)                       ÖLDÜ       (1/148 test kırmızı: test_s111_s174_s180_kural_farki_kendi_yilinda)
+M39 ekstrede açık alış kalemi Alacak Toplamı'ndan düşülmez (M12)               ÖLDÜ       (1/266 test kırmızı: test_s22_devir_temel)
+M46 devir açılışında 191 dönem etiketi kaybolur (M8-3, M8-4)                   ÖLDÜ       (1/114 test kırmızı: test_B16_onceki_yil_mahsupsuz_ay_yeni_yil_bilancosunda_kesin_degil)
+M50 hesapsız hareket banka hesabına (K-14)                                     ÖLDÜ       (1/21 test kırmızı: test_K02_K14_K07)
+M52 N-07 kâr / zarar hesabı ters (590 ↔ 591)                                   ÖLDÜ       (1/25 test kırmızı: test_N06_691_692ye_kapanir)
+M53 gecikmişe fatura girmez (B1 A'ya aykırı)                                   ÖLDÜ       (1/36 test kırmızı: test_S25_a_kismi_once_supheli)
+M56 devirde 191 / 391 dönemlere bölünmez (M8-3)                                ÖLDÜ       (1/114 test kırmızı: test_B16_onceki_yil_mahsupsuz_ay_yeni_yil_bilancosunda_kesin_degil)
+M57 açık kalem dağıtımında mahsup (F-16) yok sayılır                           ÖLDÜ       (1/97 test kırmızı: test_ST21_bakiyesi_sifir_carinin_ayrilmis_kalemleri_devir_satirinda)
+N01 S1: vadesiz kalem hiç gecikmez                                             ÖLDÜ       (1/30 test kırmızı: test_R1_sonradan_dogan_borc_dagitimi_degistirmez)
+N02 S2: bağsız ödeme belge tarihi sırasıyla                                    ÖLDÜ       (1/12 test kırmızı: test_EK2_4_1_ayni_gun_yazim_sirasi_sonucu_degistirmez)
+N03 S2: eşit vadede giriş sırası (belge tarihi yok sayılır)                    ÖLDÜ       (1/286 test kırmızı: test_s41_s2_vade_sirasi)
+# tests 30
+# pass 30
+# fail 0
+
+[kanit] kc38-muh-mut-tam-utc-30-60: GEÇTİ · çıkış 0 · 30/30 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit caf9ebd +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5

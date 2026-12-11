@@ -1,0 +1,48 @@
+{
+  "kod": "v2.5.1",
+  "now": "2027-01-05T10:00:00+03:00",
+  "surum": 54,
+  "kimlikler": {
+    "bank": {
+      "id": "pos-53edaa8a-b001-4f0e-962b-fcd9b5e5107a",
+      "sub": "108.01"
+    },
+    "inst": {
+      "id": "pos-c76b8f9f-7516-40c9-b170-05656a8a5892",
+      "sub": "108.02"
+    },
+    "m": "account-4083a636-0bff-4ab1-b0d5-afb4a509dbcb",
+    "n": "account-64b813b0-60e9-4e9e-8ef5-76b448167e49",
+    "plan": "plan-d55f2bc3-c34e-4f0d-af17-3445553bcb90",
+    "sale": "psale-5a4ba5f5-fc15-4c3e-b15e-b0d0a021503c"
+  },
+  "sayilar": {
+    "accounts": 3,
+    "account_entries": 5,
+    "plans": 1,
+    "plan_entries": 1,
+    "pos_sales": 5,
+    "pos_items": 5,
+    "fin_events": 8
+  },
+  "bekleyen": [
+    {
+      "kind": "sale",
+      "gross": 80000
+    },
+    {
+      "kind": "sale",
+      "gross": 40000
+    },
+    {
+      "kind": "sale",
+      "gross": 30000
+    },
+    {
+      "kind": "refund",
+      "gross": 10000
+    }
+  ],
+  "mutabakat": true,
+  "kirmizi": []
+}

@@ -1,0 +1,3 @@
+senaryo (program): 136 / 136 · yalnız tabanda: [] · yalnız yenide: []
+program değeri değişen senaryo: 0
+fark listesi değişen senaryo: 0

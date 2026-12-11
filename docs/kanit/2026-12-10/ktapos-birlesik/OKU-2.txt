@@ -1,0 +1,5 @@
+KTA-POS kuru birleşim sınaması 2 (güncel dal uçları; 10.12.2026 10:30–10:59 UTC; yük 1,5–13,8 / 4 çekirdek — başka ajanların koşuları; doğruluk sınaması, süre ölçülmedi).
+Zincir (yerel commit-tree, GÖNDERİLMEZ): KTA-POS 03f06b6bd + çalışma dalı 2e6e07906 -> bc373b496; + ajan-252-ktb 171c5ccf7 -> faf06919f;
++ ajan-252-kta2 bfa7d0816 -> 5a65ae3cb; + ajan-252-ktaiade 648bd6343 -> ağaç f8655ace4. Dördü de metin düzeyinde ÇAKIŞMASIZ.
+Güncel uçlarda yeni ortak dosya yok (ktaiade'nin yeni değişikliği invoices.mjs / open-items.mjs / obligation-queue.mjs; kta2'ninki sunucu / istemci dışı).
+Liste (liste.txt ile aynı desen, 26 dosya). Sonuç: iki TZ 204/204 geçti (ktapos-birlesik2-*).
