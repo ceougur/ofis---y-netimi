@@ -6,3 +6,4 @@
 16:32:17 BİTTİ a3-tam-UTC-p01 çıkış 0; [kanit] a3-tam-UTC-p01: GEÇTİ · çıkış 0 · 1396/1396 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 9151 / 13674 MB
 16:32:20 BAŞLA a3-tam-UTC-p02 (TZ=UTC) yük 3.26 3.32 2.87; grup bellek 9192 / 13674 MB
 16:45:17 BİTTİ a3-tam-UTC-p02 çıkış 0; [kanit] a3-tam-UTC-p02: GEÇTİ · çıkış 0 · 1591/1591 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 10684 / 13674 MB
+16:45:20 tam-1 BİTTİ; yük 0.78 1.30 2.05 1/158 4042
