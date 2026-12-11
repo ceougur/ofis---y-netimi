@@ -2,7 +2,7 @@
 
 Fark: e8f58a955..4a40408b3 (program: server/app.mjs, server/routes/invoices.mjs, server/routes/ledger.mjs; testler: test/ud4586d-kilit-degisimi-252.test.mjs, test/ud4586b-iade-kart-252.test.mjs).
 
-SÜREN KOŞU: yok (taslak 1 — ilk bulgu yazıldı; öbür NE ARA maddeleri sürüyor).
+SÜREN KOŞU: yok (taslak 3 — sonda3 / sonda4 koşuları bitti; son rapor yazılıyor).
 
 ## BULGU 1 — ORTA (para sayısı: Gecikmiş Borç, Alacak Yaşlandırma) — GERİLEME (e8f58a955'te yok, v2.5.1'de yok)
 
@@ -54,8 +54,8 @@ Betik: docs/kanit/2026-12-11/dk-ud4586d/sonda2.mjs, kurgular b1iptal / b1taban /
 
 | kod | adım | kart taksitleri | açık taksit | F | bakiye | gecikmiş | yaşlandırma (gecikmiş dilimler) |
 |---|---|---|---|---|---|---|---|
-| taban (iade yok, 4a40408b3) | — | 01.02 / 01.03 / 01.04 × 300 | üçü | 900 | 1.900 | **1.600** | 300 + 300 + 1.000 |
-| 4a40408b3 | kaldır → iade iptal | 01.03:300 **01.04:600** | 01.03:300 01.04:600 | 900 | 1.900 | **1.300** | 600(?) + 300 + 1.000 — gecikmiş toplam 1.300 |
+| taban (iade yok, 4a40408b3) | — | 01.02 / 01.03 / 01.04 × 300 | üçü | 900 | 1.900 | **1.600** | vadesi gelmemiş 300 / 0–30: 300 / 31–60: 300 / 90+: 1.000 — gecikmiş 1.600 |
+| 4a40408b3 | kaldır → iade iptal | 01.03:300 **01.04:600** | 01.03:300 01.04:600 | 900 | 1.900 | **1.300** | vadesi gelmemiş 600 / 0–30: 300 / 31–60: 0 / 90+: 1.000 — gecikmiş 1.300 |
 | 4a40408b3 | + yeniden 31.12, yeniden açılış | aynı | aynı | 900 | 1.900 | 1.300 | aynı |
 | e8f58a955 | kaldır → iade iptal | 01.02 / 01.03 / 01.04 × 300 | üçü | 900 | 1.900 | 1.600 | — |
 | v2.5.1 | kaldır → iade iptal | 01.02 / 01.03 / 01.04 × 300 (ownCutItems'tan geri) | üçü | 900 | 1.900 | 1.600 | — |
