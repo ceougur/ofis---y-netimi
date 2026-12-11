@@ -10,3 +10,11 @@
     # skipped 0
     # todo 0
 10:15:47 BAŞLA ud4586-yk-eski-IST (TZ=Europe/Istanbul) yük 1.82 1.38 1.37; grup rss 467 MB, kullanım 6725 / 13674 MB
+10:15:55 BİTTİ ud4586-yk-eski-IST çıkış 1; [kanit] ud4586-yk-eski-IST: BAŞARISIZ (çıkış 1; 7 başarısız, 0 iptal) · çıkış 1 · 6/13 geçti, 7 başarısız, 0 iptal, 0 atlanan · commit 93335e9 +2 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup rss 176 MB, kullanım 6425 / 13674 MB
+    not ok 1 - UD \#4586 (S-UD4586-1 = A) — ÇEKİRDEK: açığı aşan / açığın içindeki kilitli iade, kart küçülmez, iade kendi kartının taksitlerini kapatır
+    # tests 13
+    # pass 6
+    # fail 7
+    # cancelled 0
+    # skipped 0
+    # todo 0
