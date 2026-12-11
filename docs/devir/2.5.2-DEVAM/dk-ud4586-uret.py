@@ -54,7 +54,7 @@ for satir in _ad.split('\n'):
     DEGISEN.append((durum[0], yol))
 PROGRAM = sorted(y for d, y in DEGISEN if not y.startswith('test/'))
 assert set(PROGRAM) <= {'server/routes/invoices.mjs', 'server/lib/obligation-queue.mjs', 'server/lib/invoice-settle.mjs',
-                        'server/lib/devir/archive-invoices.mjs'}, 'dosya sınırı dışı: ' + ', '.join(PROGRAM)
+                        'server/lib/devir/archive-invoices.mjs', 'server/lib/obligation-input.mjs'}, 'dosya sınırı dışı: ' + ', '.join(PROGRAM)
 assert 'server/lib/obligation-queue.mjs' in PROGRAM and 'server/routes/invoices.mjs' in PROGRAM, PROGRAM
 YENI_TEST = sorted(y for d, y in DEGISEN if y.startswith('test/') and d == 'A')
 DEGISEN_TEST = sorted(y for d, y in DEGISEN if y.startswith('test/') and d != 'A')
@@ -90,6 +90,13 @@ assert 'devirli = devirsiz' in BEK2 and 'K2' in BEK2
 for b in (KARARLAR, BULGU, EK, NET, AJ1, TAS, BEK, DVR, TAS2, BEK2):
     for yasak_iz in ('BM-UD4586-AJ-R', 'BM-UD4586B-', 'BM-UD4586C-', 'ud4586-rapor', 'ud4586b-rapor', 'ud4586c-rapor', 'ÖNCEKİ AJANIN SON RAPORU'):
         assert yasak_iz not in b, yasak_iz
+
+# BAŞ MİMAR KARARI BM-UD4586-SINIR-1 — iş listesi D'den AYNEN (dosya sınırı genişletmesi + uzantı sınırı değerlendirmesi; ajan raporu satırı değil)
+_d = open(ANA + '/docs/2.5.2-IS-LISTESI.md', encoding='utf-8').read()
+_i = _d.index('\n- BM-UD4586-SINIR-1 (BAŞ MİMAR KARARI = A')
+_j = _d.find('\n\n', _i + 1)
+SINIR = _d[_i + 1:_j if _j >= 0 else len(_d)].strip('\n')
+assert len(SINIR) > 300 and 'BM-UD4586C-' not in SINIR and 'rapor' not in SINIR, 'SINIR-1 bölümü'
 
 # Genel kullanıcı kuralları — son dar kontrol görev metninden AYNEN (ders 56: yeniden yazılmaz)
 _dk = open(DEVAM + '/dk-duz-istem.txt', encoding='utf-8').read().split('\n')
@@ -151,6 +158,9 @@ UYGULANACAK TASARIM — DEVİRLİ YOL (üçüncü görev metninden AYNEN):
 BEKLENEN SAYILAR — DEVİRLİ YOL (AYNEN):
 {BEK2}
 
+BAŞ MİMAR KARARI BM-UD4586-SINIR-1 = A (iş listesi D, AYNEN):
+{SINIR}
+
 """ + '\n'.join(GENEL) + f"""
 
 NE ARA (her biri için raporda bir satır: denendi / denenmedi + betik):
@@ -161,6 +171,7 @@ NE ARA (her biri için raporda bir satır: denendi / denenmedi + betik):
 (e) DEVİR (BM-UD4586-DVR-1 = A): devirden sonra yeni yılda geçen yılın (arşivdeki) taksitli faturasına açığı aşan ve açığın içinde kalan iade (S-DKD2-3 = A) — kart taksitleri, bakiye, Gecikmiş Borç ve Alacak Yaşlandırma devirli = devirsiz mi (BEKLENEN SAYILAR — DEVİRLİ YOL); uzantı devir kalemine, kapsayan Mevcut Borç kartına ve carinin BAŞKA kartlarına uzanmamalı; faturanın kartı yeni yıla taşınmamışsa ya da taksitleri kilitli dönemde ödenmişse ne oluyor; aynı arşiv faturasına iki iade, iki arşiv faturası, arşiv iadesinin Düzenle / Sil'i, kilit kaldırılıp yeniden konunca; Devri Yenile'den sonra sayılar aynı mı, Devri Geri Al'dan sonra devirsiz sayılara dönüyor mu; Açık Faturalar ve Mahsup Et kalem listesindeki gösterim; yeni yılda devir ön izlemesi ve Mutabakat.
 (f) TESTLER: yeni testler tabanda BEKLENEN NEDENLE kırmızı mı (ders 7, 38; eski kopyaya yalnız yeni test girer — ders 51; devirli yolun testleri ilk ajanın son commit'inde {B_SON[:9]} de kırmızı olmalı); ders 59 — testlerin verisi yanlış yolları AYIRT EDİYOR mu (taksitleri en yeniden kapatan, bağ sınırını yok sayan, uzantıyı kapsayan karta ya da başka karta uygulayan, kural dışı iadeye uygulayan, arşiv başvurusunu yok sayan, uzantıyı devir kalemine uygulayan, uzantısız kod — kendin yanıtla, geçeni sayılarla yaz); değişen uçtan uca senaryonun beklentisi GEVŞEDİ mi; dosya adları (ders 33).
 (g) PARA / DEFTER: Ana Defter, KDV, Cari Mizanı ve carinin bakiyesi tabanla AYNI olmalı (fark yalnız açık kalemlerin dağılımında) — tabanla yan yana, sayılarla; devirli dosyada da.
+(i) UZANTI SINIRI (BM-UD4586-SINIR-1 — DEVİRSİZ yola da dokunur): uzantı bağının üst sınırı artık ölçüm geçişindeki kilit duyarsız kapanışları düşmüyor (farktaki `ownReturnCap`). Dene: devirsiz ve devirli dosyada kilitten SONRA (K+1 ve sonrası) kartla tahsilat + kuralına giren iade (açığın içinde / açığı aşan), kilitten ÖNCE kart tahsilatı + aynı iade, kilit anında bağsız tahsilatın kapattığı taksit (S-T4-1 = A, S-KLDK-2 = A); her durumda iade en eski açık taksitten mi kapatıyor, bir taksit kilit anındaki açığından fazla kapanıyor mu, kartta Ödenen + Kalan = Toplam mı, Gecikmiş Borç — tabanla (t252-ud4586-taban), ilk ajanın son commit'iyle ({B_SON[:9]}) ve 2.5.1 ile yan yana; devirsiz bir sayı ilk ajanın commit'ine göre değişiyorsa beklenen sayının kullanıcı kararından (S-KS35-2 = A 'en eski taksitten', S-UD4586-1 = A) türeyip türemediğini yaz — türemiyorsa 'KULLANICIYA SORULMALI'.
 (h) KOMŞULAR / MUTABAKAT (ders 10, 60): ana oturum komşu taramasını, bütün mutabakat / güvenilirlik testlerini iki TZ'de, kâhin koşucularını ve Uzun Doğrulama'nın altı kırmızı tohumunu yamasız koşuyor — sen YENİDEN KOŞMA; yalnız bir kuşkunu sınayan tek dosyayı / tek tohumu koş.
 
 NE ARA (genel): prensip §3 listesi — iki kişi aynı anda, yarıda kesilme, eski sürümden gelen veri, sıra değiştir (iade önce / tahsilat önce; kilit önce / iade önce; devir önce / iade önce), sil + aynı adla yeniden aç, gün / ay / yıl dönümü, iki TZ (UTC ve Europe/Istanbul).
@@ -171,7 +182,7 @@ KESİNTİYE KARŞI (kullanıcı 02.12.2026, AYNEN: "ortam kopmasına karşı ça
   Co-Authored-By: Claude <noreply@anthropic.com>
   Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og
 
-RAPOR (son iletin; aynı zamanda `docs/devir/2.5.2-DEVAM/{AD}-rapor.md`): EN BAŞTA üç cümlelik sonuç; her bulgu için sınıf (YÜKSEK / ORTA / DÜŞÜK — yukarıdaki BİTİŞ ÇİZGİSİ ölçüsüyle), dosya:satır, betik yolu + çıktı (sayılarla), kök neden, eski kodda durum (GERİLEME mi, önceden var mı — t252-ud4586-taban; gerekiyorsa v2.5.1), en küçük düzeltme önerisi; para / kapama / defter kuralı gerekiyorsa 'KULLANICIYA SORULMALI' (iki seçenek + öneri + sayılar; uç durumsa 'Uç durum böyle kalsın (BİLİNEN SINIR)'); NE ARA maddelerinin her biri için bir satır (denendi / denenmedi + betik); BAŞ MİMAR NETLEŞTİRMESİ, BM-UD4586-AJ-1, BM-UD4586-DVR-1, iki UYGULANACAK TASARIM ve iki BEKLENEN SAYILAR için değerlendirme (uyuyor / uymuyor + neden); sonra DOĞRULANMADI ve DENENMEYEN; 'SONRAKİ SÜRÜME' (programı / kullanıcıyı etkilemeyenler — 20.11 kuralı). Bulgu yoksa açıkça 'YÜKSEK / ORTA YOK'. Okuduğun dosyaların listesi (bağımsızlık denetimi için). Yedek dalının son commit'i (`git ls-remote origin claude/ajan-252-{AD}`).
+RAPOR (son iletin; aynı zamanda `docs/devir/2.5.2-DEVAM/{AD}-rapor.md`): EN BAŞTA üç cümlelik sonuç; her bulgu için sınıf (YÜKSEK / ORTA / DÜŞÜK — yukarıdaki BİTİŞ ÇİZGİSİ ölçüsüyle), dosya:satır, betik yolu + çıktı (sayılarla), kök neden, eski kodda durum (GERİLEME mi, önceden var mı — t252-ud4586-taban; gerekiyorsa v2.5.1), en küçük düzeltme önerisi; para / kapama / defter kuralı gerekiyorsa 'KULLANICIYA SORULMALI' (iki seçenek + öneri + sayılar; uç durumsa 'Uç durum böyle kalsın (BİLİNEN SINIR)'); NE ARA maddelerinin her biri için bir satır (denendi / denenmedi + betik); BAŞ MİMAR NETLEŞTİRMESİ, BM-UD4586-AJ-1, BM-UD4586-DVR-1, BM-UD4586-SINIR-1, iki UYGULANACAK TASARIM ve iki BEKLENEN SAYILAR için değerlendirme (uyuyor / uymuyor + neden); sonra DOĞRULANMADI ve DENENMEYEN; 'SONRAKİ SÜRÜME' (programı / kullanıcıyı etkilemeyenler — 20.11 kuralı). Bulgu yoksa açıkça 'YÜKSEK / ORTA YOK'. Okuduğun dosyaların listesi (bağımsızlık denetimi için). Yedek dalının son commit'i (`git ls-remote origin claude/ajan-252-{AD}`).
 """
 
 for yasak in ('$(', '`$'):
