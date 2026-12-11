@@ -3,7 +3,7 @@
 Taban: t252-b2 = 04fa11d18 (son aday). Ajan kodu görmez. Program ekrandan (Playwright) ve kullanıcıya açık API'den kara kutu olarak kullanıldı.
 Ben lisanslı bir SMMM değilim. Aşağıdaki görüşler bir SMMM'nin imzalı görüşünün yerine geçmez; emin olmadığım yerler ayrıca belirtildi.
 
-SÜREN KOŞU: yok (11.12.2026 ~01:20 UTC). Açtığım bütün program sunucuları kapatıldı; 2.5.1 kopya ağacı kaldırıldı.
+SÜREN KOŞU: yok (11.12.2026 ~01:35 UTC). Açtığım bütün program sunucuları kapatıldı; 2.5.1 kopya ağacı kaldırıldı.
 
 ## SONUÇ
 
@@ -13,7 +13,7 @@ Bir yıllık veride devir doğru çalıştı:
 - Devri Geri Al dosyayı devirsiz hâline birebir döndürdü. Yeniden devir ilk devirle aynı.
 - 2.5.1'in gerçek koduyla üretilmiş veri, adayla açılınca sayılarını korudu; devir de doğru açılış kurdu.
 
-**YÜKSEK YOK. Bir ORTA bulgu var (MM-1):** Devri Yenile'nin düzeltme oturumunda Bitir ön denetimde durunca oturum kapanıyor. Oturumda girilen düzeltme (geç gelen Aralık faturası, KDV'li) uyarısız atılıyor. İleti "Verileriniz değişmedi" diyor ve kapalı arşivde yapılamayacak adımlar öneriyor. Bu bir veri kaybı ve devredilen yılın KDV / defter sayısında eksik kayıt riski. Doğru yol (yeni oturum → faturayı yeniden gir → Aralık mahsubunu Geri Al → yeniden mahsup → Bitir) denenip çalıştığı görüldü.
+**YÜKSEK YOK. Bir ORTA bulgu var (MM-1):** Devri Yenile'nin düzeltme oturumunda Bitir ön denetimde durunca oturum kapanıyor. Oturumda girilen düzeltme (geç gelen Aralık faturası, KDV'li) uyarısız atılıyor. İleti "Verileriniz değişmedi" diyor ve kapalı arşivde yapılamayacak adımlar öneriyor. Bu bir veri kaybı ve devredilen yılın KDV / defter sayısında eksik kayıt riski. Doğru yol (yeni oturum → faturayı yeniden gir → Aralık mahsubunu Geri Al → yeniden mahsup → Bitir) denenip çalıştığı görüldü. Vazgeç de doğru çalıştı.
 
 Geri kalan her şey DÜŞÜK (ileti, görünüm, yazım) → BİLİNEN SINIR + 2.5.3.
 
@@ -170,6 +170,15 @@ Roller:
 
 İki sekme (kısmen): Devri Yenile oturumu sürerken başka sayfadan yazma denendi. 503 "devir yenileniyor; kayıt girilemez" döndü; veri bozulmadı.
 
+Devri Yenile → Vazgeç (veri B, üçüncü oturum yenile-2026-effb3f47):
+- Oturumda ikinci geç fatura girildi: DLT2026000000003, 29.12.2026, 300 + %20.
+- Vazgeç'e basıldı. Onay penceresi: "Oturumda yapılan düzeltmeler silinir; şirketin verisi ve arşivi oturumdan önceki hâlinde kalır. Vazgeçilsin mi?" Düğmeler: Oturuma Dön / Vazgeç.
+- Vazgeç onaylandı. Ekran: "Düzeltmeden Vazgeçildi", dört alan dolu, "düzeltme oturumunda yaptıklarınız uygulanmadı".
+- Arşivde DLT2026000000003 yok. 2027 ve 2026 mizanları önceki yenilemeyle aynı (100 11.410; 190 723,33; 590 58.639,33; 519 0; 770 21.500).
+- Doğru davrandı; ileti açık.
+- Kılavuzun 'Yıl Sonu Devri' bölümündeki "Oturuma Dön" bu onay penceresinde var. Kılavuzun anlattığı öbür adımlar (Yeniden Denetle, Cari Bakiye Tipi, 'Arşiv 2026 · …' kalemleri, Devri Geri Al, Devri Yenile) ekranla uyumlu. Eksik: Bitir durunca ne olacağı (MM-1).
+- Kanıt: goruntu/vaz1-01-vazgec-onay.png, vaz2-01-vazgec-sonra.png, dokum/vaz-oturum.txt, rapor/vazgec.
+
 ## MALİ MÜŞAVİR BULGULARI
 
 ### MM-1 — ORTA — Devri Yenile durunca oturumda girilen düzeltme uyarısız atılıyor; ileti yanıltıcı
@@ -192,6 +201,7 @@ Görülen:
 - Neden kısmı şunları öneriyor: "Aralık 2026 satırında Geri Al'ı seçin. Aralık 2026'yı yeniden mahsup edin. Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."
 - Oturum kapandığı için arşiv salt okunur. Bu adımlar yapılamıyor; Yenile'de Ön İzleme de yok.
 - Kılavuz bu durumu anlatmıyor.
+- Karşılaştırma: Vazgeç'te program aynı sonucu (oturum kopyası atılır) onay penceresiyle ve "düzeltme oturumunda yaptıklarınız uygulanmadı" cümlesiyle açıkça söylüyor. Bitir'in durmasında bu cümle yok; tersine "Verileriniz değişmedi" yazıyor.
 - Ek: başlıkta "Devri Durduran Nedenler 2", metinde "1 neden var".
 
 Doğru yol: yeni oturum (yenile-2026-02e9a171) → faturayı yeniden gir → oturumda KDV Mahsup Fişi penceresinde Aralık "Mahsuptan Sonra Değişti" → Geri Al → yeniden mahsup → Bitir. Bu yol çalıştı:
@@ -264,7 +274,6 @@ Kanıt: istek-kil*.txt günlükleri (klasörde değil); goruntu/kil4-01-kilitona
 - UX-11 — Kontrol boyutları komşusundan farklı: KDV Mahsup penceresindeki dönem seçicisi 12,5 px / 32 px; aynı penceredeki düğmeler 13 px / 40 px, öbür form seçicileri 14 px / 44 px. Dönem Kilidi tarih kutusu 46 px; yanındaki düğmeler 40 px. Bkz. DERS 57 tablosu.
 - UX-12 — Arşivde hatırlatma bandı: arşiv görünümünde "ÖDEME YAPILMADI · 355 GÜN GECİKTİ Gama" hatırlatması çıkıyor. Salt okunur arşivde hatırlatma anlamsız. Kanıt: goruntu/m390-04-m390-arsiv.png.
 - UX-13 — Yenile durma ekranının sayısı ve yönlendirmesi tutmuyor: başlıkta "Devri Durduran Nedenler 2", metinde "1 neden"; yönlendirme Ön İzleme'ye. Bkz. MM-1.
-- UX-14 — Kılavuz ile ekran arasında düğme adı: kılavuz "Oturuma Dön" diyor; ekranda "Düzeltme Oturumuna Git" ve "Duruma Dön" gördüm. Başka bir durumda çıkıyor olabilir — DOĞRULANMADI.
 
 §8'de zaten yazılı olduğu için bulgu SAYILMAYANLAR (görüldü):
 - Devir Raporu 'Hareketler' bölümünde iç tablo adları (account_entries …).
@@ -334,7 +343,6 @@ Kanıt: goruntu/olc3-01-rm-tahsilat.png, olc5-01-cari-tahsilat-donemi.png, olc6-
 
 - UX-4: 00:31 / 03:31 saat farkının gerçek kurulumda (Türkiye saat dilimi) görünüp görünmediği. Test ortamı UTC, ders 14.
 - Lisans deneme bandının "salt okunur" demesine rağmen yazmanın çalışması: test ortamı yapısı (lisans servisi kapalı). Bulgu sayılmadı.
-- Kılavuzdaki "Oturuma Dön" düğmesi (UX-14).
 - Muhasebe Sistemi Uygulama Genel Tebliği (Sıra No 1, TDHP, 590 / 690 / 692 işleyişi): resmî metni bu oturumda okuyamadım. Kapanış maddelerinin TDHP sırasına uygunluğu bilgime dayanır.
 - e-Defter'de yenilenen açılış maddesinin düzeltilmesi (B-5).
 - 2.5.1 verisinde devir öncesi Aralık mahsupsuz durmasının ileti metni: API yapısı yüzünden okunamadı. Mahsuptan sonra durduran neden 0 görüldü.
@@ -343,7 +351,7 @@ Kanıt: goruntu/olc3-01-rm-tahsilat.png, olc5-01-cari-tahsilat-donemi.png, olc6-
 ## DENENMEYEN (nedeniyle)
 
 - Kesinti: 11.12.2026 ~00:24 UTC'de kapsayıcı yeniden başladı. Açtığım sunucular ve tarayıcı kapandı. O ana kadarki karşılaştırma (27 rapor, 55 dosya) dosyadaydı; yarım çıktı yoktu. Sunucular aynı veriyle yeniden açıldı, kesilen yürüyüş olmadığı için yeniden koşulan adım yok.
-- Devri Yenile'de 'Vazgeç' ve 2 saatlik süre aşımı: süre kısıtı.
+- Devri Yenile'nin 2 saatlik süre aşımı: sahte saatle beklemek süre kısıtına sığmadı. Vazgeç DENENDİ, doğru.
 - İki sekmede aynı anda devir / Geri Al (tam iki sekme testi): yalnız Yenile sırasında başka sayfadan yazma denendi.
 - Formlarda klavye (Tab) ve insan hızında giriş: zaman; formlar araçla dolduruldu.
 - Devir Raporu PDF çıktısı: yalnız Excel ön izlemesi indirildi (dv5-devir-raporu-onizleme.xlsx).

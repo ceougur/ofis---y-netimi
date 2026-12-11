@@ -1,0 +1,49 @@
+200 {
+ "ok": true,
+ "data": {
+  "id": "yenile-2026-effb3f47",
+  "company": "sirket-001",
+  "yil": "2026",
+  "kesim": "2026-12-31",
+  "oncekiCalisma": "devir-2026-bd38c007",
+  "yeniCalisma": "devir-2026-67f94689",
+  "state": "stopped",
+  "asama": "vazgecildi",
+  "startedAt": "2027-01-06T07:00:02.795Z",
+  "finishedAt": "2027-01-06T07:00:54.896Z",
+  "sonGun": "2027-01-06T09:00:02.878Z",
+  "yedek": "2026-12-11T01-07-12-423Z-devri-yenile-oncesi-2026",
+  "kaynak": "önceki yenilemenin kaynağı",
+  "uyari": "Bu yılın beyannamesi verildiyse ya da e-Defter beratı yüklendiyse burada yapacağınız düzeltme yasal defterinizi ve beyannamenizi değiştirmez; düzeltme beyannamesi gerekebilir. Mali müşavirinizle görüşün.",
+  "oturum": null,
+  "canli": {
+   "once": "77d5201c3382ec94c738302a1359a64ac459de3f5b9c771f6b8f50c235285eeb:25290ad7ee4b626af3100350af88ef16c5d753ab546abaf2c5c3b23eb234ed20",
+   "sonra": "77d5201c3382ec94c738302a1359a64ac459de3f5b9c771f6b8f50c235285eeb:730ad9a8e4ebe58ab480fe47e3a65d3ab1910e406b7e37f608411ea1547bac94",
+   "ayni": false
+  },
+  "cakisma": [],
+  "rapor": null,
+  "nedenler": [
+   {
+    "kod": "yenile:vazgecildi",
+    "seviye": "durdurur",
+    "baslik": "Düzeltmeden Vazgeçildi",
+    "neOldu": "Düzeltme oturumu Vazgeç ile kapatıldı.",
+    "neden": "Oturumda yapılanlar yalnız oturumun kopyasındaydı.",
+    "neYapmali": [
+     "Gerekirse Devri Yenile'yi yeniden başlatın."
+    ],
+    "nereye": {
+     "ekran": "Yönetim › Yıl Sonu Devri",
+     "hedef": "devir:wizard"
+    },
+    "git": {
+     "ekran": "Yönetim › Yıl Sonu Devri",
+     "hedef": "devir:wizard"
+    },
+    "metin": "Düzeltme oturumu Vazgeç ile kapatıldı. Oturumda yapılanlar yalnız oturumun kopyasındaydı. Yapılacak: Gerekirse Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yaptıklarınız uygulanmadı.",
+    "guvence": "Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yaptıklarınız uygulanmadı."
+   }
+  ]
+ }
+}
