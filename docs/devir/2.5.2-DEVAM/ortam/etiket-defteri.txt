@@ -51,3 +51,5 @@ t252-son-o1 ab4cbd914
 t252-son-aday 1289379b6
 # t252-ud4586-taban = UD #4586 tek duzeltme turunun tabani 93335e958 (calisma dalinin belge ucu; program kodu 1289379b6 ile ayni; yerel, 11.12 09:07 UTC; D BM-UD4586-BASLA)
 t252-ud4586-taban 93335e958
+# t252-ud4586d-son = ud4586d son hali: ajanin son commit'i 42fba22c2 (yedek dali claude/ajan-252-ud4586d) + ana oturumun G34 test degisikligi 4a40408b3 (yama ana yedek dali yedek-ana/d2/hayalet/ud4586d-son-g34.patch; yerel, 11.12 12:05 UTC; D BM-UD4586D-G34)
+t252-ud4586d-son 4a40408b3
