@@ -1,0 +1,32 @@
+{
+  "ad": "kc40-eski-kirmizi-ist",
+  "komut": "python3 -I -B /root/destek-ortam/kc40/arac/kirmizi.py /root/destek-ortam/kc40/eski/test/bagimsiz/cari test/bagimsiz/cari/senaryolar/k40-01-c5c-2b-s3-ornek-ve-geri-odenen-iade.json test/bagimsiz/cari/senaryolar/k40-02-c5c-c7b-kilitsiz-iade-15-01.json test/bagimsiz/cari/senaryolar/k40-03-c5c-c7b-kilitsiz-iade-15-02.json test/bagimsiz/cari/senaryolar/k40-04-c5c-c7b-kilitsiz-iade-15-03.json test/bagimsiz/cari/senaryolar/k40-05-c5c-kilitten-sonra-iade-15-01.json test/bagimsiz/cari/senaryolar/k40-06-c5c-kilitten-sonra-iade-15-02.json test/bagimsiz/cari/senaryolar/k40-07-c5c-kilitten-sonra-iade-15-03.json test/bagimsiz/cari/senaryolar/k40-08-c5c-kilitten-sonra-iade-15-04.json test/bagimsiz/cari/senaryolar/k40-09-c5c-kilit-a-kaldirilir-15-01.json test/bagimsiz/cari/senaryolar/k40-10-c5c-kilit-a-kaldirilir-15-03.json test/bagimsiz/cari/senaryolar/k40-11-c5c-kilit-a-kaldirilir-15-04.json test/bagimsiz/cari/senaryolar/k40-12-c5c-kilit-b-faturadan-once-15-01.json test/bagimsiz/cari/senaryolar/k40-13-c5c-kilit-b-faturadan-once-15-03.json test/bagimsiz/cari/senaryolar/k40-14-c5c-kilit-b-faturadan-once-15-04.json test/bagimsiz/cari/senaryolar/k40-15-c5c-kilit-c-fatura-ile-iade-arasi-15-01.json test/bagimsiz/cari/senaryolar/k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03.json test/bagimsiz/cari/senaryolar/k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04.json test/bagimsiz/cari/senaryolar/k40-18-c5c-kilit-kaldir-yeniden-koy-15-02.json test/bagimsiz/cari/senaryolar/k40-19-c5c-kilit-kaldir-yeniden-koy-15-03.json test/bagimsiz/cari/senaryolar/k40-20-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-02.json test/bagimsiz/cari/senaryolar/k40-21-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-03.json test/bagimsiz/cari/senaryolar/k40-22-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-02.json test/bagimsiz/cari/senaryolar/k40-23-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-03.json test/bagimsiz/cari/senaryolar/d71-c5c-mahsup-kilit-komsular.json test/bagimsiz/cari/senaryolar/d80-c5c-s-kldk-2-kilit-kalkinca-sus.json test/bagimsiz/cari/senaryolar/d82-c5c-fazla-odeme-taksitli-fatura-iadesi.json",
+  "commit": "1486c1639d92c8a6cf6835833576c123c6f87f40",
+  "dal": "worktree-agent-a16a05e291f7dcd0e",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T15:22:25.906Z",
+  "sure_sn": 0.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 26,
+    "gecen": 26,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kc40/kanit/2026-12-11/kc40-eski-kirmizi-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a16a05e291f7dcd0e",
+  "ham_cikti_sha256": "9a178a7e9f043b274d276b6d02d2f1a426b706e288141e8250028882748ac628",
+  "ham_cikti_bayt": 19955
+}
