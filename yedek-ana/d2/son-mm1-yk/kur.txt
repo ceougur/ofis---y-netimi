@@ -1,0 +1,12 @@
+yeni cf3d4762ce8aee07847f66ef8ae8b9fbf7be86c9
+eski 04fa11d1804a449456066184c977d8d3a5056aca
+ M test/devir-d4c2-yenile.test.mjs
+ M test/devir-d4c4-cakisma.test.mjs
+ M test/devir-d4c4-neden.test.mjs
+ M test/devir-ktapos2.test.mjs
+ M test/e2e/senaryo-d5t2-yenile.mjs
+?? node_modules
+?? test/e2e/senaryo-son-mm1.mjs
+?? test/son-mm1-ileti.test.mjs
+?? test/son-mm1-yenile-durma.test.mjs
+mut cf3d4762ce8aee07847f66ef8ae8b9fbf7be86c9

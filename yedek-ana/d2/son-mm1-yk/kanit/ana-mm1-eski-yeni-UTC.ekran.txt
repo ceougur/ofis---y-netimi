@@ -1,0 +1,474 @@
+TAP version 13
+# (node:22725) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: son-mm1 (g) — Devri Yenile durma iletileri
+    # Subtest: ön denetim: özet Yenile cümleleriyle (n neden = neden satırı sayısı), neden satırında yalnız RESTART → Bitir, güvence açık oturumun
+    not ok 1 - ön denetim: özet Yenile cümleleriyle (n neden = neden satırı sayısı), neden satırında yalnız RESTART → Bitir, güvence açık oturumun
+      ---
+      duration_ms: 1.773088
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-ileti.test.mjs:31:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirYenileDurmaIletileri yok (Yenile durma iletisi devrin iletisini kullanıyor)
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        durma (file:///root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-ileti.test.mjs:26:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-ileti.test.mjs:34:37)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+      ...
+    # Subtest: RESTART seçimi tam eşitlikle: öbür 'Ön İzleme' adımları AYNEN
+    not ok 2 - RESTART seçimi tam eşitlikle: öbür 'Ön İzleme' adımları AYNEN
+      ---
+      duration_ms: 0.112205
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-ileti.test.mjs:57:3'
+      failureType: 'testCodeFailure'
+      error: 'preflight.yenileAdimi is not a function'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-ileti.test.mjs:58:28)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: iş parçacığının öbür durma kodları: Yenile cümleleri, açık oturumun güvencesi, temiz
+    not ok 3 - iş parçacığının öbür durma kodları: Yenile cümleleri, açık oturumun güvencesi, temiz
+      ---
+      duration_ms: 1.646313
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-ileti.test.mjs:63:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirYenileDurmaIletileri yok (Yenile durma iletisi devrin iletisini kullanıyor)
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        durma (file:///root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-ileti.test.mjs:26:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-ileti.test.mjs:73:20)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Yenile kataloğu: oturum açık bağlamında (RENEW_STOP + beklenmeyen) açık oturumun güvencesi; takas bağlamında 'aktarılamadı'; her bağlamda temiz; bağlamsız AYNEN
+    not ok 4 - Yenile kataloğu: oturum açık bağlamında (RENEW_STOP + beklenmeyen) açık oturumun güvencesi; takas bağlamında 'aktarılamadı'; her bağlamda temiz; bağlamsız AYNEN
+      ---
+      duration_ms: 1.884134
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-ileti.test.mjs:83:3'
+      failureType: 'testCodeFailure'
+      error: 'bekleyen-hazirlik'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'İlk şirketin dosyası yalnız program yeniden başlarken değiştirilebilir; aynı anda iki değişiklik hazırlanırsa biri öbürünü bozar.'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-ileti.test.mjs:99:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: olağan devrin iletileri DEĞİŞMEDİ (taban metinleri)
+    ok 5 - olağan devrin iletileri DEĞİŞMEDİ (taban metinleri)
+      ---
+      duration_ms: 0.405464
+      type: 'test'
+      ...
+    1..5
+not ok 1 - son-mm1 (g) — Devri Yenile durma iletileri
+  ---
+  duration_ms: 6.541814
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-ileti.test.mjs:30:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: son-mm1 (h) — UX-13: başlıktaki sayı özet satırını saymaz
+    # Subtest: Yenile: özet + 1 neden → başlık 1 = özetin sayısı; özet sırasız ve en üstte
+    not ok 1 - Yenile: özet + 1 neden → başlık 1 = özetin sayısı; özet sırasız ve en üstte
+      ---
+      duration_ms: 0.251608
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-ileti.test.mjs:129:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirYenileDurmaIletileri yok (Yenile durma iletisi devrin iletisini kullanıyor)
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        durma (file:///root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-ileti.test.mjs:26:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-ileti.test.mjs:130:18)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+      ...
+    # Subtest: olağan devir (kopyada ön denetim; özet kodu 'on-denetim', işaretsiz): aynı sayım
+    not ok 2 - olağan devir (kopyada ön denetim; özet kodu 'on-denetim', işaretsiz): aynı sayım
+      ---
+      duration_ms: 0.871032
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-ileti.test.mjs:140:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        3 !== 2
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 2
+      actual: 3
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-ileti.test.mjs:142:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: özetsiz liste: her ileti sayılır; boş liste 0
+    ok 3 - özetsiz liste: her ileti sayılır; boş liste 0
+      ---
+      duration_ms: 0.519139
+      type: 'test'
+      ...
+    1..3
+not ok 2 - son-mm1 (h) — UX-13: başlıktaki sayı özet satırını saymaz
+  ---
+  duration_ms: 1.827855
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-ileti.test.mjs:119:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:22726) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: son-mm1 (a) — 001: Bitir ön denetimde durur, oturum AÇIK; oturumda giderilir → yenilenir; açılışlar kâhinle birebir
+    # Subtest: 001 akışı
+    not ok 1 - 001 akışı
+      ---
+      duration_ms: 2761.846051
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:95:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        001 ilk Bitir: oturum açık kalmalı (stopped kopya) [{"kod":"on-denetim","seviye":"durdurur","baslik":"Ön Denetim Devri Durdurdu","neOldu":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).","neden":"Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı.","neYapmali":["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.","Ön İzleme'yi yeniden başlatın.","Durduran neden kalmayınca devri yeniden onaylayın."],"nereye":{"ekran":"Yönetim › Yıl Sonu Devri",
+        + actual - expected
+        
+        + 'stopped'
+        - 'oturum'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'oturum'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        durmaDenetle (file:///root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:76:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:120:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 3 - son-mm1 (a) — 001: Bitir ön denetimde durur, oturum AÇIK; oturumda giderilir → yenilenir; açılışlar kâhinle birebir
+  ---
+  duration_ms: 2762.745128
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:94:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma
+    # Subtest: hazırlık: 002 devri
+    ok 1 - hazırlık: 002 devri
+      ---
+      duration_ms: 1163.183569
+      type: 'test'
+      ...
+    # Subtest: (e) + (c): üst üste iki durma → oturum açık, düzeltme duruyor, nedenler birikmez; sonra Vazgeç → canlı ve arşiv aynı, klasör silinir, bakım kapanır
+    not ok 2 - (e) + (c): üst üste iki durma → oturum açık, düzeltme duruyor, nedenler birikmez; sonra Vazgeç → canlı ve arşiv aynı, klasör silinir, bakım kapanır
+      ---
+      duration_ms: 364.095879
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:167:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        002 ilk durma: oturum açık kalmalı (stopped kopya) [{"kod":"on-denetim","seviye":"durdurur","baslik":"Ön Denetim Devri Durdurdu","neOldu":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).","neden":"Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı.","neYapmali":["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.","Ön İzleme'yi yeniden başlatın.","Durduran neden kalmayınca devri yeniden onaylayın."],"nereye":{"ekran":"Yönetim › Yıl Sonu Devri",
+        + actual - expected
+        
+        + 'stopped'
+        - 'oturum'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'oturum'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        durmaDenetle (file:///root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:76:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:171:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (d): durmadan sonra süre TAM süreyle yeniden başlar ve dolunca oturum 'sure-doldu' ile kapanır
+    not ok 3 - (d): durmadan sonra süre TAM süreyle yeniden başlar ve dolunca oturum 'sure-doldu' ile kapanır
+      ---
+      duration_ms: 4524.283711
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:190:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        [{"kod":"on-denetim","seviye":"durdurur","baslik":"Ön Denetim Devri Durdurdu","neOldu":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).","neden":"Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı.","neY
+        + actual - expected
+        
+        + 'stopped'
+        - 'oturum'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'oturum'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:197:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:22726) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: K sonrası değişiklikte de oturum açık; ileti oturumda yapılacakları söyler
+    not ok 4 - K sonrası değişiklikte de oturum açık; ileti oturumda yapılacakları söyler
+      ---
+      duration_ms: 254.011631
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:212:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        [{"kod":"yenile:k-sonrasi","seviye":"durdurur","baslik":"Düzeltme Yeni Yıla Dokunuyor","neOldu":"Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 2 kayıt eklendi, değiştirildi ya da silindi.","neden":"Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir.","neYapmali":["Oturumu Vazgeç ile kapatın.","Yeni yılın kayıtlar
+        + actual - expected
+        
+        + 'stopped'
+        - 'oturum'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'oturum'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:216:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (f): takas aşamasında kesilen Bitir → oturum kapanır; ileti düzeltmelerin aktarılamadığını söyler; canlı ve arşiv aynı
+    not ok 5 - (f): takas aşamasında kesilen Bitir → oturum kapanır; ileti düzeltmelerin aktarılamadığını söyler; canlı ve arşiv aynı
+      ---
+      duration_ms: 512.349849
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:225:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /düzeltme oturumunda girdiğiniz düzeltmeler yeni yıla aktarılamadı ve oturum kapandı/. Input:
+        
+        'Yarım kalan takas uygulanmaz; şirket ve arşivi yenilemeden önceki hâlinde bırakıldı.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'Yarım kalan takas uygulanmaz; şirket ve arşivi yenilemeden önceki hâlinde bırakıldı.'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:239:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (i): durmadan sonra oturum açıkken program yeniden başlarsa bugünkü gibi — oturum bulunamaz, bakım kalkar, canlı ve arşiv aynı, Yenile yeniden açılır
+    not ok 6 - (i): durmadan sonra oturum açıkken program yeniden başlarsa bugünkü gibi — oturum bulunamaz, bakım kalkar, canlı ve arşiv aynı, Yenile yeniden açılır
+      ---
+      duration_ms: 367.085882
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:250:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'stopped'
+        - 'oturum'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'oturum'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:253:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (b): 002 kısa eşi — durma → oturumda giderilir → Bitir → yenilenir; açılışlar kâhinle birebir
+    not ok 7 - (b): 002 kısa eşi — durma → oturumda giderilir → Bitir → yenilenir; açılışlar kâhinle birebir
+      ---
+      duration_ms: 1504.914677
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:261:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        002 (b): oturum açık kalmalı (stopped kopya) [{"kod":"on-denetim","seviye":"durdurur","baslik":"Ön Denetim Devri Durdurdu","neOldu":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).","neden":"Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı.","neYapmali":["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.","Ön İzleme'yi yeniden başlatın.","Durduran neden kalmayınca devri yeniden onaylayın."],"nereye":{"ekran":"Yönetim › Yıl Sonu Devri",
+        + actual - expected
+        
+        + 'stopped'
+        - 'oturum'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'oturum'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        durmaDenetle (file:///root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:76:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:273:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..7
+not ok 4 - son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma
+  ---
+  duration_ms: 8690.707771
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:147:1'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: son-mm1 (j) — çıktı bırakan durma üst üste; çıktılar silinemezse iş asılı kalmaz
+    # Subtest: 002: çakışma → (silinemez) çakışma, beklenmeyen → (engel kalktı) çakışma, çakışma; canlı / arşiv aynı; Vazgeç
+    not ok 1 - 002: çakışma → (silinemez) çakışma, beklenmeyen → (engel kalktı) çakışma, çakışma; canlı / arşiv aynı; Vazgeç
+      ---
+      duration_ms: 1639.322777
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:288:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        [{"kod":"yenile:cakisma","seviye":"durdurur","baslik":"Yeni Yıldaki Bağlı Kayıt Çakışıyor","neOldu":"Düzeltme, yeni yılda ona bağlı kayıt bulunan 1 devir kalemini bağlı tutarın altına indiriyor ya da kaldırıyor: Faturalı Cari, FIS2026000000001 numaralı belge — 03.01.2027 tarihli tahsilat 1.000,00 TL, düzeltilen kalem 600,00 TL (önceki 1.200,00 TL).","neden":"Yeni yıldaki tahsilat / ödeme / mahsup 
+        + actual - expected
+        
+        + 'stopped'
+        - 'oturum'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'oturum'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:304:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 5 - son-mm1 (j) — çıktı bırakan durma üst üste; çıktılar silinemezse iş asılı kalmaz
+  ---
+  duration_ms: 1639.695195
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/mm1-eski/test/son-mm1-yenile-durma.test.mjs:287:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..5
+# tests 17
+# suites 5
+# pass 3
+# fail 14
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13464.098244
+
+[kanit] başarısız testler (14):
+  ✖ son-mm1 (g) — Devri Yenile durma iletileri › ön denetim: özet Yenile cümleleriyle (n neden = neden satırı sayısı), neden satırında yalnız RESTART → Bitir, güvence açık oturumun [test/son-mm1-ileti.test.mjs:31:3] — devirYenileDurmaIletileri yok (Yenile durma iletisi devrin iletisini kullanıyor) · + actual - expected · + 'undefined' (beklenen function, gelen undefined)
+  ✖ son-mm1 (g) — Devri Yenile durma iletileri › RESTART seçimi tam eşitlikle: öbür 'Ön İzleme' adımları AYNEN [test/son-mm1-ileti.test.mjs:57:3] — preflight.yenileAdimi is not a function
+  ✖ son-mm1 (g) — Devri Yenile durma iletileri › iş parçacığının öbür durma kodları: Yenile cümleleri, açık oturumun güvencesi, temiz [test/son-mm1-ileti.test.mjs:63:3] — devirYenileDurmaIletileri yok (Yenile durma iletisi devrin iletisini kullanıyor) · + actual - expected · + 'undefined' (beklenen function, gelen undefined)
+  ✖ son-mm1 (g) — Devri Yenile durma iletileri › Yenile kataloğu: oturum açık bağlamında (RENEW_STOP + beklenmeyen) açık oturumun güvencesi; takas bağlamında 'aktarılamadı'; her bağlamda temiz; bağlamsız AYNEN [test/son-mm1-ileti.test.mjs:83:3] — bekleyen-hazirlik (beklenen , gelen İlk şirketin dosyası yalnız program yeniden başlarken değiştirilebilir; aynı anda iki değişiklik hazırlanırsa biri öbürünü bozar.)
+  ✖ son-mm1 (h) — UX-13: başlıktaki sayı özet satırını saymaz › Yenile: özet + 1 neden → başlık 1 = özetin sayısı; özet sırasız ve en üstte [test/son-mm1-ileti.test.mjs:129:3] — devirYenileDurmaIletileri yok (Yenile durma iletisi devrin iletisini kullanıyor) · + actual - expected · + 'undefined' (beklenen function, gelen undefined)
+  ✖ son-mm1 (h) — UX-13: başlıktaki sayı özet satırını saymaz › olağan devir (kopyada ön denetim; özet kodu 'on-denetim', işaretsiz): aynı sayım [test/son-mm1-ileti.test.mjs:140:3] — Expected values to be strictly equal: · 3 !== 2 (beklenen 2, gelen 3)
+  ✖ son-mm1 (a) — 001: Bitir ön denetimde durur, oturum AÇIK; oturumda giderilir → yenilenir; açılışlar kâhinle birebir › 001 akışı [test/son-mm1-yenile-durma.test.mjs:95:3] — 001 ilk Bitir: oturum açık kalmalı (stopped kopya) [{"kod":"on-denetim","seviye":"durdurur","baslik":"Ön Denetim Devri Durdurdu","neOldu":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).","neden":"Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı.","neYapmali":["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.","Ön İzleme'yi yeniden başlatın.","Durduran neden kalmayınca devri yeniden onaylayın."],"nereye":{"ekran":"Yönetim › Yıl Sonu Devri", · + actual - expected · + 'stopped' (beklenen oturum, gelen stopped)
+  ✖ son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma › (e) + (c): üst üste iki durma → oturum açık, düzeltme duruyor, nedenler birikmez; sonra Vazgeç → canlı ve arşiv aynı, klasör silinir, bakım kapanır [test/son-mm1-yenile-durma.test.mjs:167:3] — 002 ilk durma: oturum açık kalmalı (stopped kopya) [{"kod":"on-denetim","seviye":"durdurur","baslik":"Ön Denetim Devri Durdurdu","neOldu":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).","neden":"Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı.","neYapmali":["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.","Ön İzleme'yi yeniden başlatın.","Durduran neden kalmayınca devri yeniden onaylayın."],"nereye":{"ekran":"Yönetim › Yıl Sonu Devri", · + actual - expected · + 'stopped' (beklenen oturum, gelen stopped)
+  ✖ son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma › (d): durmadan sonra süre TAM süreyle yeniden başlar ve dolunca oturum 'sure-doldu' ile kapanır [test/son-mm1-yenile-durma.test.mjs:190:3] — [{"kod":"on-denetim","seviye":"durdurur","baslik":"Ön Denetim Devri Durdurdu","neOldu":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).","neden":"Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı.","neY · + actual - expected · + 'stopped' (beklenen oturum, gelen stopped)
+  ✖ son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma › K sonrası değişiklikte de oturum açık; ileti oturumda yapılacakları söyler [test/son-mm1-yenile-durma.test.mjs:212:3] — [{"kod":"yenile:k-sonrasi","seviye":"durdurur","baslik":"Düzeltme Yeni Yıla Dokunuyor","neOldu":"Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 2 kayıt eklendi, değiştirildi ya da silindi.","neden":"Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir.","neYapmali":["Oturumu Vazgeç ile kapatın.","Yeni yılın kayıtlar · + actual - expected · + 'stopped' (beklenen oturum, gelen stopped)
+  ✖ son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma › (f): takas aşamasında kesilen Bitir → oturum kapanır; ileti düzeltmelerin aktarılamadığını söyler; canlı ve arşiv aynı [test/son-mm1-yenile-durma.test.mjs:225:3] — The input did not match the regular expression /düzeltme oturumunda girdiğiniz düzeltmeler yeni yıla aktarılamadı ve oturum kapandı/. Input: · 'Yarım kalan takas uygulanmaz; şirket ve arşivi yenilemeden önceki hâlinde bırakıldı.' (beklenen , gelen Yarım kalan takas uygulanmaz; şirket ve arşivi yenilemeden önceki hâlinde bırakıldı.)
+  ✖ son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma › (i): durmadan sonra oturum açıkken program yeniden başlarsa bugünkü gibi — oturum bulunamaz, bakım kalkar, canlı ve arşiv aynı, Yenile yeniden açılır [test/son-mm1-yenile-durma.test.mjs:250:3] — Expected values to be strictly equal: · + actual - expected · + 'stopped' (beklenen oturum, gelen stopped)
+  ✖ son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma › (b): 002 kısa eşi — durma → oturumda giderilir → Bitir → yenilenir; açılışlar kâhinle birebir [test/son-mm1-yenile-durma.test.mjs:261:3] — 002 (b): oturum açık kalmalı (stopped kopya) [{"kod":"on-denetim","seviye":"durdurur","baslik":"Ön Denetim Devri Durdurdu","neOldu":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).","neden":"Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı.","neYapmali":["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.","Ön İzleme'yi yeniden başlatın.","Durduran neden kalmayınca devri yeniden onaylayın."],"nereye":{"ekran":"Yönetim › Yıl Sonu Devri", · + actual - expected · + 'stopped' (beklenen oturum, gelen stopped)
+  ✖ son-mm1 (j) — çıktı bırakan durma üst üste; çıktılar silinemezse iş asılı kalmaz › 002: çakışma → (silinemez) çakışma, beklenmeyen → (engel kalktı) çakışma, çakışma; canlı / arşiv aynı; Vazgeç [test/son-mm1-yenile-durma.test.mjs:288:3] — [{"kod":"yenile:cakisma","seviye":"durdurur","baslik":"Yeni Yıldaki Bağlı Kayıt Çakışıyor","neOldu":"Düzeltme, yeni yılda ona bağlı kayıt bulunan 1 devir kalemini bağlı tutarın altına indiriyor ya da kaldırıyor: Faturalı Cari, FIS2026000000001 numaralı belge — 03.01.2027 tarihli tahsilat 1.000,00 TL, düzeltilen kalem 600,00 TL (önceki 1.200,00 TL).","neden":"Yeni yıldaki tahsilat / ödeme / mahsup · + actual - expected · + 'stopped' (beklenen oturum, gelen stopped)
+
+[kanit] ana-mm1-eski-yeni-UTC: BAŞARISIZ (çıkış 1; 14 başarısız, 0 iptal) · çıkış 1 · 3/17 geçti, 14 başarısız, 0 iptal, 0 atlanan · commit 04fa11d +5 değişmiş dosya +4 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
