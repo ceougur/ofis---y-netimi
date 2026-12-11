@@ -1,0 +1,2 @@
+pdf: DestekOfis-Kullanim-Kilavuzu
+acc00ec2261abaa0520c99840279e42b882163de614ac8ebafe53048501ba98e  /root/destek-ortam/ana-yk/aday/client/kilavuz/DestekOfis-Kullanim-Kilavuzu.pdf
