@@ -1,0 +1,32 @@
+{
+  "ad": "aday-belge-pdf-denetle",
+  "komut": "node docs/kilavuz/pdf-denetle.mjs",
+  "commit": "65b4f2024647f220d1b727d03fc98fc54c73a2c7",
+  "dal": "worktree-agent-a50b986ae8d1746fc",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T03:37:01.547Z",
+  "sure_sn": 9.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 39,
+    "gecen": 39,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/aday-belge/kanit/2026-12-11/aday-belge-pdf-denetle.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a50b986ae8d1746fc",
+  "ham_cikti_sha256": "ef61d0744d4f65cd5e5a158d7d35b9a4cdeba1dc9084206329de554e42cba8ef",
+  "ham_cikti_bayt": 2209
+}
