@@ -1,0 +1,11 @@
+11.12.2026 ~15:55 UTC — ana oturum: olc-k8.mjs duman ölçümü (N=3), temiz-100k'nın TAZE kopyası, TZ=UTC, özel ölçüm kilidi (flock -x), yük başta 1,06–1,18 (geçerli).
+TABAN = t252-ud4586-taban (93335e958; son aday 1289379b6'nın kodu), YENİ = aday3 f7beac70c (ud4586b–e). Komut: duman-taban.sh / duman-yeni.sh.
+Veri: 2.332 işaretli iade (lockAwareReturn true) → 742 taksit kartlı fatura; veri kilidi ''. v2.5.1 kaynağında 'lockAwareReturn' yok (grep 0) — 2.5.1'den gelen dosyada işaretli iade 0.
+Sonuç (medyan ms; olay döngüsü en çok ms):
+  açılış (ilk / işaretli N ile)  TABAN 14.142 / 16.182   YENİ 58.996 / 43.861
+  kilit ileri                    TABAN 5.010 (döngü 13)   YENİ 26.880 (döngü 27.313)
+  kilit kaldır                   TABAN 327 (döngü 9)      YENİ 29.733 (döngü 31.055)
+  kilit yeniden koy              TABAN 5.007 (döngü 12)   YENİ 33.807
+  kilitli taksit tahsilatı (K8)  TABAN 770                YENİ 875
+  kart görünümü / liste / cari   aynı civarda
+Not: TABAN'ın kilit ileri / yeniden koy 5 sn'si olay döngüsünü KİLİTLEMİYOR (bekleme); YENİ'de ~30 sn döngü kilitli (bütün istekler bekler).

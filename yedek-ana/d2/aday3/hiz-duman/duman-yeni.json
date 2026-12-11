@@ -1,0 +1,147 @@
+{
+ "kod": "/root/destek-ortam/ana-yk/aday3",
+ "yukBasta": "1.06 1.30 1.35",
+ "N": 3,
+ "olcum": {
+  "acilisBos": {
+   "ms": [
+    58995.5
+   ],
+   "medyan": 58995.5,
+   "olayDongusuEnCokMs": 41.3
+  },
+  "iadeYaz": {
+   "durum": [
+    200
+   ],
+   "ms": [
+    155.6,
+    153.2,
+    149.8
+   ],
+   "medyan": 153.2,
+   "olayDongusuEnCokMs": 153.2
+  },
+  "kilitIleri": {
+   "durum": [
+    200
+   ],
+   "ms": [
+    26879.8,
+    26144.4,
+    27315.4
+   ],
+   "medyan": 26879.8,
+   "olayDongusuEnCokMs": 27313.3
+  },
+  "kilitKaldir": {
+   "durum": [
+    200
+   ],
+   "ms": [
+    29732.6,
+    29563.9,
+    31060.1
+   ],
+   "medyan": 29732.6,
+   "olayDongusuEnCokMs": 31054.6
+  },
+  "kilitYenidenKoy": {
+   "durum": [
+    200
+   ],
+   "ms": [
+    33767.6,
+    34481,
+    33807.3
+   ],
+   "medyan": 33807.3,
+   "olayDongusuEnCokMs": 0
+  },
+  "kartGorunumu": {
+   "durum": [
+    200
+   ],
+   "ms": [
+    87.6,
+    44.3,
+    41.4,
+    40.8,
+    42.3
+   ],
+   "medyan": 42.3,
+   "olayDongusuEnCokMs": 0
+  },
+  "kartListesi": {
+   "durum": [
+    200
+   ],
+   "ms": [
+    7872.7,
+    1096.8,
+    1084.3,
+    1100,
+    1102.6
+   ],
+   "medyan": 1100,
+   "olayDongusuEnCokMs": 1074.8
+  },
+  "cariKarti": {
+   "durum": [
+    200
+   ],
+   "ms": [
+    77,
+    58.3,
+    57.8,
+    57.4,
+    63
+   ],
+   "medyan": 58.3,
+   "olayDongusuEnCokMs": 66.7
+  },
+  "kilitliTaksitTahsilati": {
+   "durum": [
+    200
+   ],
+   "ms": [
+    899.3,
+    877.1,
+    875.4,
+    845.8,
+    870.9
+   ],
+   "medyan": 875.4,
+   "olayDongusuEnCokMs": 864
+  },
+  "acilisIsaretli": {
+   "ms": [
+    43861.4
+   ],
+   "medyan": 43861.4,
+   "olayDongusuEnCokMs": 37.8
+  },
+  "kartGorunumuAcilisSonrasi": {
+   "durum": [
+    200
+   ],
+   "ms": [
+    85.5,
+    77.8,
+    77.4
+   ],
+   "medyan": 77.8,
+   "olayDongusuEnCokMs": 0
+  }
+ },
+ "sonBelgeGunu": "2026-10-08",
+ "kurulumSn": 28.3,
+ "iadeKabul": 3,
+ "isaretli": 2335,
+ "ornekKart": {
+  "toplam": 900,
+  "kalan": null
+ },
+ "yukSonda": "1.04 1.12 1.25",
+ "gecerli": "evet"
+}
