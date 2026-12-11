@@ -90,6 +90,12 @@ async function yaslandirma(api) {
   const cols = (rep.columns || rep.headers || []).map(c => String(c?.label ?? c?.title ?? c));
   return { cols, row: row ? row.map(tl) : null };
 }
+// Açık Faturalar ve Yaşlandırma — carinin satırları (görev metni: devirli gösterim YALNIZ raporlanır, iddia edilmez; t.diagnostic'e yazılır).
+async function acikFaturalar(api) {
+  const rep = await okOf("Açık Faturalar", api.get("/api/workspace/report-center/acik-faturalar"));
+  const cols = (rep.columns || rep.headers || []).map(c => String(c?.label ?? c?.title ?? c));
+  return { cols, rows: (rep.rows || []).filter(r => r.some(v => String(v).includes(CARI))) };
+}
 // Okuma: taksit kartı (API) + cari kartı + veri tabanı (iadenin bağı ve işareti).
 async function oku(side, ids, R) {
   const plan = await okOf("kart", side.api.get(`/api/workspace/plans/${ids.P}`));
@@ -151,6 +157,7 @@ const cell = (name, opts, check) => it(name, { timeout: 300_000 }, async t => {
     }
     const out = { devirsiz: await oku(side, ids, Rs), devirli: await oku(dv, ids, Rd) };
     if (opts.yas) out.yas = { devirsiz: await yaslandirma(side.api), devirli: await yaslandirma(dv.api) };
+    if (opts.acik) t.diagnostic(`Açık Faturalar: ${JSON.stringify({ devirsiz: await acikFaturalar(side.api), devirli: await acikFaturalar(dv.api) })}`);
     t.diagnostic(JSON.stringify(out));
     await check(out, t);
   } finally {
@@ -163,7 +170,7 @@ const cell = (name, opts, check) => it(name, { timeout: 300_000 }, async t => {
 });
 
 describe("UD #4586 (BM-UD4586-DVR-1 = A) — ÇEKİRDEK: devirli dosyada arşivdeki taksitli faturaya iade, devirli = devirsiz", () => {
-  cell("(a) B2 — iade 900, eski borç 1.000: kart 900 / 900 / 0, açık taksit yok, bakiye 700, gecikmiş 700 (devirli = devirsiz)", { diger: 1000, adet: 3 }, out => {
+  cell("(a) B2 — iade 900, eski borç 1.000: kart 900 / 900 / 0, açık taksit yok, bakiye 700, gecikmiş 700 (devirli = devirsiz)", { diger: 1000, adet: 3, acik: true }, out => {
     const beklenen = { kart: [90000, 90000, 0], acikTaksit: "", bakiye: 70000, gecikmis: 70000 };
     assert.deepEqual(pick(out.devirsiz), beklenen, `devirsiz: ${JSON.stringify(out)}`);
     assert.deepEqual(pick(out.devirli), beklenen, `devirli: ${JSON.stringify(out)}`);
@@ -172,7 +179,7 @@ describe("UD #4586 (BM-UD4586-DVR-1 = A) — ÇEKİRDEK: devirli dosyada arşivd
     assert.equal(out.devirli.isaret, 1, `devirli iade işaretli: ${JSON.stringify(out)}`);
     assert.equal(out.devirsiz.isaret, 1, `devirsiz iade işaretli: ${JSON.stringify(out)}`);
   });
-  cell("(b) K2 — iade 300, eski borç 1.000: kart 900 / 600 / 300 (01.04 açık), bakiye 1.300, gecikmiş 1.000; Alacak Yaşlandırma VG 300 · 61–90 Gün 1.000 · Toplam 1.300 (devirli = devirsiz)", { diger: 1000, adet: 1, yas: true }, out => {
+  cell("(b) K2 — iade 300, eski borç 1.000: kart 900 / 600 / 300 (01.04 açık), bakiye 1.300, gecikmiş 1.000; Alacak Yaşlandırma VG 300 · 61–90 Gün 1.000 · Toplam 1.300 (devirli = devirsiz)", { diger: 1000, adet: 1, yas: true, acik: true }, out => {
     const beklenen = { kart: [90000, 60000, 30000], acikTaksit: "2027-04-01:30000", bakiye: 130000, gecikmis: 100000 };
     assert.deepEqual(pick(out.devirsiz), beklenen, `devirsiz: ${JSON.stringify(out)}`);
     assert.deepEqual(pick(out.devirli), beklenen, `devirli: ${JSON.stringify(out)}`);
