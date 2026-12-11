@@ -45,3 +45,5 @@
 06:00:11 BİTTİ son-e2e-senaryo-d5t3-v251-UTC çıkış 0; [kanit] son-e2e-senaryo-d5t3-v251-UTC: GEÇTİ · çıkış 0 · 20/20 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 7749 / 13674 MB
 06:00:13 BAŞLA son-e2e-senaryo-d5-devir-252-IST (TZ=Europe/Istanbul) yük 2.84 1.40 1.27; grup bellek 7746 / 13674 MB
 06:00:48 BİTTİ son-e2e-senaryo-d5-devir-252-IST çıkış 0; [kanit] son-e2e-senaryo-d5-devir-252-IST: GEÇTİ · çıkış 0 · 76/76 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 7761 / 13674 MB
+06:00:50 BAŞLA son-e2e-senaryo-d5t3-v251-IST (TZ=Europe/Istanbul) yük 2.83 1.60 1.34; grup bellek 7760 / 13674 MB
+06:01:04 BİTTİ son-e2e-senaryo-d5t3-v251-IST çıkış 0; [kanit] son-e2e-senaryo-d5t3-v251-IST: GEÇTİ · çıkış 0 · 20/20 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 7734 / 13674 MB
