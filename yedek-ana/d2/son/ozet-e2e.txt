@@ -29,3 +29,5 @@
 05:45:09 BİTTİ son-e2e-senaryo-taslak-UTC çıkış 0; [kanit] son-e2e-senaryo-taslak-UTC: GEÇTİ · çıkış 0 · 31/31 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 7277 / 13674 MB
 05:45:11 BAŞLA son-e2e-senaryo-whatsapp-UTC (TZ=UTC) yük 1.21 1.16 1.30; grup bellek 7274 / 13674 MB
 05:47:16 BİTTİ son-e2e-senaryo-whatsapp-UTC çıkış 0; [kanit] son-e2e-senaryo-whatsapp-UTC: GEÇTİ · çıkış 0 · 45/45 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 7282 / 13674 MB
+05:47:19 BAŞLA son-e2e-ui-ux-217-UTC (TZ=UTC) yük 1.51 1.29 1.32; grup bellek 7277 / 13674 MB
+05:50:17 BİTTİ son-e2e-ui-ux-217-UTC çıkış 0; [kanit] son-e2e-ui-ux-217-UTC: GEÇTİ · çıkış 0 · 407/407 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 7312 / 13674 MB
