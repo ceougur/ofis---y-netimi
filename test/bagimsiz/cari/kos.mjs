@@ -1057,7 +1057,16 @@ async function kos(senaryo) {
             if (ids.kapatilan?.has(ad)) P[`${k}:kart:${ad}:kapali`] = d.status === "closed" ? true : d.status === "active" ? false : `durum:${d.status}`;
             ham[`${k}:kart:${ad}`] = { status: d.status, closedAt: d.closedAt, total: d.totals?.total, remaining: d.totals?.remaining, items: (d.items || []).map(it => [it.dueDate, it.planDueDate, it.amount, it.paid]) }; // ders 38
           }
-          for (const [fad, pid] of Object.entries(ids.faturaKart || {})) {
+          // KC-40 birleşimi (yalnız okuma eşlemesi, kural DEĞİL): kâhin bakım 40'tan beri taksitli faturanın KENDİ kartını (`kart:fatura:<F>:*`) Kartı Kapat /
+          // Düzenle görmemiş faturalarda da yazar → o faturaların kartı her kontrolde ayrıntının GÜNCEL `planId`'sinden okunur (yoklama 4 ile aynı yol). Kimlik
+          // saklanmaz: iade, iade iptali ve kilit değişimi kartı yeniden kurabilir. Kâhinin yazmadığı anahtar karşılaştırılmaz (karsilastir yalnız kâhin anahtarlarını gezer).
+          const faturaKartlari = { ...(ids.faturaKart || {}) };
+          for (const [fad, fid] of Object.entries(ids.fatura)) {
+            if (faturaKartlari[fad] || !fid) continue;
+            const fr = await api("GET", `/api/workspace/invoices/${fid}`);
+            if (fr.status === 200 && fr.data?.planId) faturaKartlari[fad] = fr.data.planId;
+          }
+          for (const [fad, pid] of Object.entries(faturaKartlari)) {
             // bakım 24 (§36 Y24-1 / Y24-4): taksitli faturanın KENDİ kartı (Kartı Kapat / Yeniden Aç görmüş) — kapalı mı, tutarı, Kalan
             const pr = await api("GET", `/api/workspace/plans/${pid}`);
             if (pr.status !== 200) { hatalar.push(`${k} fatura ${fad} kartı okunamadı (${pr.status})`); continue; }
