@@ -11,3 +11,5 @@
 05:36:09 BİTTİ son-e2e-senaryo-214-UTC çıkış 0; [kanit] son-e2e-senaryo-214-UTC: GEÇTİ · çıkış 0 · 48/48 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 7239 / 13674 MB
 05:36:12 BAŞLA son-e2e-senaryo-215-UTC (TZ=UTC) yük 1.32 1.38 1.46; grup bellek 7237 / 13674 MB
 05:37:33 BİTTİ son-e2e-senaryo-215-UTC çıkış 0; [kanit] son-e2e-senaryo-215-UTC: GEÇTİ · çıkış 0 · 73/73 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 7250 / 13674 MB
+05:37:35 BAŞLA son-e2e-senaryo-216-UTC (TZ=UTC) yük 1.47 1.42 1.46; grup bellek 7245 / 13674 MB
+05:38:53 BİTTİ son-e2e-senaryo-216-UTC çıkış 0; [kanit] son-e2e-senaryo-216-UTC: GEÇTİ · çıkış 0 · 54/54 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 7253 / 13674 MB
