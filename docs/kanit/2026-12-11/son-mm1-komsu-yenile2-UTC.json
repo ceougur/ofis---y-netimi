@@ -1,0 +1,58 @@
+{
+  "ad": "son-mm1-komsu-yenile2-UTC",
+  "komut": "node --test test/devir-d4c3-yaris.test.mjs test/devir-d4c4-cakisma.test.mjs test/devir-d4c4-kdv.test.mjs test/devir-d4c4-neden.test.mjs test/devir-d4on-yol-251.test.mjs test/devir-d5t2-saf.test.mjs test/devir-d5t3-saf.test.mjs test/devir-kta-yenile-geri-al.test.mjs test/devir-ktaiade-b-iade.test.mjs test/devir-ktaiade-b-yenile.test.mjs test/devir-ktapos.test.mjs test/devir-ktapos2.test.mjs test/kta2-yenile-denetim-252.test.mjs",
+  "commit": "2aa2f12b464340e4ab83142b68fd1c0e5002fbe4",
+  "dal": "worktree-agent-a17c10861c1ddaad9",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T02:18:01.286Z",
+  "sure_sn": 29.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 217,
+    "gecen": 212,
+    "basarisiz": 5,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 5 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 4 — İş 7: çakışma iletisinde cari adı ve belge no › aynı adlı iki cari: çakışma yalnız FTR-B'de; satırda cariAd / belgeNo, cümlede 'Aynı Adlı Cari, FTR-B numaralı belge'",
+      "konum": "test/devir-d4c4-cakisma.test.mjs:23:3",
+      "hata": "{\"id\":\"yenile-2026-f064d714\",\"company\":\"sirket-868c66ae-73f9-4c88-9a3b-76fb823b3b07\",\"yil\":\"2026\",\"kesim\":\"2026-12-31\",\"oncekiCalisma\":\"devir-2026-8ffedc76\",\"yeniCalisma\":\"devir-2026-04df9d6b\",\"state\":\"oturum\",\"asama\":\"oturum\",\"startedAt\":\"2027-01-05T07:00:00.000Z\",\"finishedAt\":\"\",\"sonGun\":\"2027-01-05T09:00:00.000Z\",\"yedek\":\"2026-12-11T02-18-02-973Z-devri-yenile-oncesi-2026\",\"kaynak\":\"2026-12-11T0 · + actual - expected · + 'oturum' (beklenen stopped, gelen oturum)"
+    },
+    {
+      "ad": "D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle › 002 — takas kesildi (eski arşiv taşınırken; dosya kullanımı DEĞİL) → yenile:takas-kesildi",
+      "konum": "test/devir-d4c4-neden.test.mjs:80:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle › 002 — dosya gerçekten kullanımda (EPERM; yeniden denemeden sonra) → yenile:kilitli-dosya",
+      "konum": "test/devir-d4c4-neden.test.mjs:80:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle › 001 — bekleyen başka bir 001 hazırlığı varken → yenile:bekleyen-hazirlik",
+      "konum": "test/devir-d4c4-neden.test.mjs:91:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı + stok satışı izli devir → Devri Yenile (düzeltmesiz Bitir) → yeniden başlatma: iz bir kez, yeni çalışmada; sayılar aynı › oturumda bekleyen POS'lu DOSYA-K2 tahsilatı silinir → Bitir DURUR ('Düzeltme Yeni Yıla Dokunuyor', dört alan, Türkçe); yeni yıl aynen: iz, Stok Listesi, Ocak 108, Mutabakat",
+      "konum": "test/devir-ktapos2.test.mjs:525:3",
+      "hata": "{\"id\":\"yenile-2026-b136bf54\",\"company\":\"sirket-001\",\"yil\":\"2026\",\"kesim\":\"2026-12-31\",\"oncekiCalisma\":\"devir-2026-5de83423\",\"yeniCalisma\":\"devir-2026-e8e2458d\",\"state\":\"oturum\",\"asama\":\"oturum\",\"startedAt\":\"2027-01-05T07:00:00.000Z\",\"finishedAt\":\"\",\"sonGun\":\"2027-01-05T09:00:00.000Z\",\"yedek\":\"2026-12-11T02-18-30-538Z-devri-yenile-oncesi-2026\",\"kaynak\":\"2026-12-11T02-18-30-003Z-devir-oncesi-2026\",\"uyari\":\"Bu yılın beyannamesi verildiyse ya da e-Defter beratı yüklendiyse burada yapacağınız düzeltme yasal defterinizi ve beyannamenizi değiştirmez; düzeltme beyannamesi gerekebilir. Mali müşaviriniz · + actual - expected · + 'oturum' (beklenen stopped, gelen oturum)"
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/son-mm1/kanit/2026-12-11/son-mm1-komsu-yenile2-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a17c10861c1ddaad9",
+  "ham_cikti_sha256": "bb09d093f8762131a220c54bfb952b16203ae7934ceadf59bd62f703ad413947",
+  "ham_cikti_bayt": 104157
+}
