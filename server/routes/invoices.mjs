@@ -2625,6 +2625,29 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (fixed.length || locked.length) log?.info?.("Açılış onarımı: iade geri ödemesiyle büyümüş taksit kartları", { fixed: fixed.length, locked: locked.length });
     return { fixed, locked };
   }
+  // 2.5.2 UD #4586 devam 3 (S-UD4586-3 = A — KULLANICI 11.12.2026, AYNEN: "hemen şimdi bir ajana düzelttir, tam teste girsin düzeltilmiş hali"; KS35-1 = A: "kilit kalkınca kural kalkar, küçülme
+  // kurulur"; BM-SORU-38 (4): kart her an GÜNCEL kilide göre — yeniden konunca kilitteki hâline döner): kuralına giren iadenin kartta tuttuğu pay (lockKept) GÜNCEL kilide bakar, ama kartın
+  // taksitleri yalnız iade yazılırken / düzenlenirken / iptalde ve karttaki tahsilat değişince yeniden kurulur — kilit değişince kart eski hâlinde kalıyordu (kilit kalkınca hayalet açık
+  // taksit, eksik gecikmiş borç). Bu işlev kilit DEĞİŞİNCE (Dönem Kilidi'ni yazan işlemin İÇİNDE — routes/ledger.mjs) ve açılışta (app.mjs) işaretli iadesi olan her kartlı faturanın kartını
+  // MEVCUT hesapla (ownCard → ownTarget; küçültme shrinkPlan, büyütme growForInvoice) yeniden kurar. Yeni hedef formülü yok. Aday seçimi tek sorgu: yalnız işaretli (lockAwareReturn: true)
+  // etkin iadesi olan, etkin kartlı faturalar (ders 47 — başka fatura okunmaz); işaretsiz iade (kilitsizken ya da 2.5.1'in yazdığı) ve kartı aday OLMAZ. İdempotent: kart hedefteyse yazım yok.
+  function relockOwnCards(user = null, { log = null } = {}) {
+    const p = plans();
+    if (!p?.shrinkPlan || !p.leftOf) return { touched: [] };
+    const actor = user || { id: "system", role: "admin", display_name: "Dönem Kilidi" };
+    const rows = store.all(`SELECT DISTINCT i.id, i.plan_id AS planId, i.payment_json AS paymentJson FROM invoices i
+      JOIN invoices r ON r.original_id = i.id AND r.kind = 'sale_return' AND r.status = 'issued'
+        AND (CASE WHEN json_valid(r.payment_json) THEN json_type(r.payment_json, '$.${LOCK_AWARE}') END) = 'true'
+      JOIN plans pl ON pl.id = i.plan_id AND pl.deleted_at IS NULL
+      WHERE i.status = 'issued' AND i.plan_id <> '' ORDER BY i.rowid`);
+    if (!rows.length) return { touched: [] };
+    const touched = { plans: new Set() };
+    store.tx(() => {
+      for (const row of rows) ownCard(actor, row, touched, "Dönem Kilidi değişti");
+    });
+    if (touched.plans.size) log?.info?.("Dönem Kilidi değişti: kilit altında yazılmış iadenin taksit kartları yeniden kuruldu", { plans: touched.plans.size });
+    return { touched: [...touched.plans] };
+  }
   function retarget(user, pre, touched, note, returnId, { lockMark = null } = {}) {
     if (!pre) return;
     // 2.5.2 KİLİT TUR 4b-3 — BM 2: işaret kart hesabından ÖNCE yazılır (ownTarget işaretli iadeyi okur). lockMark (writeIssued verir): "yeni" — yeni iade, işaret YAZIM ANINDAKİ kilitle
@@ -5886,5 +5909,5 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     doc.paymentDraft = {};
     return writeDraft(user, doc);
   }
-  return { openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
+  return { openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
 }

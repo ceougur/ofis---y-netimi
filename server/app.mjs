@@ -644,6 +644,12 @@ function buildApp(overrides, opening) {
     } catch (error) {
       log.error?.("Taksit kartı açılış onarımı çalışmadı", error);
     }
+    // 2.5.2 UD #4586 devam 3 (S-UD4586-3 = A; KS35-1 = A): kilit altında yazılmış iadenin faturasının kartı güncel kilide göre (önceki sürümün kilit değişiminde kurulmamış kart dahil).
+    try {
+      context.ownCardRelock = context.invoices.relockOwnCards(null, { log });
+    } catch (error) {
+      log.error?.("Taksit kartı kilit onarımı çalışmadı", error);
+    }
   }
   // 2.5.0 Ç2 (BS-7 tasarım girdisi; lib/ledger-vouchers.mjs repairLegacyReset): fiş defterini bilmeyen eski sürümde yapılan Şirket Verisini Sıfırla'dan artakalan fişler
   // kapı kurulmadan kaldırılır (iz: Mutabakat Günlüğü "repair" + işlem geçmişi). Başarısız olsa da program açılır.

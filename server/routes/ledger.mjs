@@ -38,7 +38,7 @@ export function logRow(row) {
   }
 }
 
-export function registerLedgerRoutes(router, { store, auth, audit = () => {}, events = null, period = null, now = systemClock, cash = () => null, accounts = () => null, integrity = () => null, money = null, pos = () => null, config = {}, log = null, canWriteInBackground = () => true, schemaGate = null, __testLedgerRule = null, __testFreezeHook = null, freezeBatchLines = 0 }) {
+export function registerLedgerRoutes(router, { store, auth, audit = () => {}, events = null, period = null, now = systemClock, cash = () => null, accounts = () => null, integrity = () => null, money = null, pos = () => null, invoices = null, config = {}, log = null, canWriteInBackground = () => true, schemaGate = null, __testLedgerRule = null, __testFreezeHook = null, freezeBatchLines = 0 }) {
   const has = table => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", table));
   // v2.1.0 (§3.11): para satırının hesap bağı (fin_ref; '' = Hesabı Atanmamış). v19 dosyasında (araçlar) kolon yoktur: ''.
   const refOf = (table, alias) => (store.all(`PRAGMA table_info(${table})`).some(column => column.name === "fin_ref") ? `${alias}.fin_ref` : "''");
@@ -701,6 +701,13 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
   const subledgerAccounts = () => (owned ??= new Set(Object.keys(expected([], [], { every: true }))));
   // Kilitten önceki adım (2.2.0, plan §4.4/6) — PUT period-lock ve vouchers.postAll lockThrough AYNI işlev (Ç2 tur 1, madde 6): kilitlenecek döneme düşen vadesi gelmiş
   // POS kalemleri önce bankaya aktarılır; hâlâ bekleyen varsa 409 bank-pending-before-lock + liste (uyarı; "Yine de Kilitle" = force).
+  // 2.5.2 UD #4586 devam 3 (S-UD4586-3 = A; KS35-1 = A; BM-SORU-38 (4)): kilit DEĞİŞİNCE — kilidi yazan iki yolun (PUT period-lock, vouchers.postAll lockThrough) ikisinde de, kilit yazıldıktan
+  // SONRA, AYNI işlemde — kilit altında yazılmış (işaretli) iadesi olan faturaların kendi taksit kartı güncel kilide göre yeniden kurulur (routes/invoices.mjs relockOwnCards). Kilit
+  // değişmediyse (aynı güne yeniden kaydetme) iş yok. Hata işlemi geri alır (kilit de yazılmaz — kart ile kilit ayrışmaz).
+  const relockCards = (user, previous, next) => {
+    if (String(previous || "") === String(next || "")) return;
+    invoices?.relockOwnCards?.(user, { log });
+  };
   const beforeLock = (target, force = false) => {
     if (target) pos()?.beforeLock?.(String(target), force === true);
   };
@@ -858,6 +865,7 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
         assertUnlockAllowed(target, previous);
         const value = period.setLock(target);
         snapshots.lockChanged({ previous, next: value, user, reason: "lock" });
+        relockCards(user, previous, value);
         return value;
       });
     } catch (error) {
@@ -879,7 +887,10 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
   // fiş girişi YOK (2.5.1). Fişler Yevmiye Defteri ve Hesap Planı Mizanı'nda görünür (ayrı ekran 2.5.1). Uçlar dönem kilidini koyabilen yetkiyle (system.manage):
   //   GET  /api/admin/ledger/vouchers?from=&to=&type=   → fişler (satırlarıyla)
   //   POST /api/admin/ledger/vouchers/:id/reverse        → ters kayıt fişi (R-03); gövde { date?, description?, requestId } ya da başlık x-hof-request
-  const vouchers = createLedgerVouchers({ store, period, now, onLockChanged: change => snapshots.lockChanged({ ...change, sync: true }), ownedAccounts: subledgerAccounts, beforeLock });
+  const vouchers = createLedgerVouchers({ store, period, now, onLockChanged: change => {
+    snapshots.lockChanged({ ...change, sync: true });
+    relockCards(change.user, change.previous, change.next);
+  }, ownedAccounts: subledgerAccounts, beforeLock });
   router.get("/api/admin/ledger/vouchers", async ({ req, res, url }) => {
     auth.requirePermission(req, "system.manage");
     const from = text(url.searchParams.get("from"));
