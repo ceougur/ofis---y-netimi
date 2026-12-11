@@ -19,3 +19,4 @@
 16:06:57 BİTTİ a3-okuyan-UTC çıkış 0; [kanit] a3-okuyan-UTC: GEÇTİ · çıkış 0 · 126/126 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 8482 / 13674 MB
 16:06:59 BAŞLA a3-kahin-defter-IST (TZ=Europe/Istanbul) yük 1.83 2.26 2.00; grup bellek 8483 / 13674 MB
 16:07:03 BİTTİ a3-kahin-defter-IST çıkış 0; [kanit] a3-kahin-defter-IST: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 8750 / 13674 MB
+16:07:05 BAŞLA a3-kahin-cari-IST (TZ=Europe/Istanbul) yük 1.76 2.24 1.99; grup bellek 8303 / 13674 MB

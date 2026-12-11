@@ -1,3 +1,4 @@
 16:06:50 BAŞLADI tam-1 aday fef57a73a; yük 1.89 2.29 2.00 2/182 17453; disk 12G; grup bellek 8446 / 13674 MB
 16:06:50 LİSTE: tüm birim 867 dosya (5 parça × ≤174)
 16:06:52 BAŞLA a3-tam-UTC-p00 (TZ=UTC) yük 1.89 2.29 2.00; grup bellek 8480 / 13674 MB
+16:17:17 BİTTİ a3-tam-UTC-p00 çıkış 0; [kanit] a3-tam-UTC-p00: GEÇTİ · çıkış 0 · 1672/1672 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 8889 / 13674 MB
