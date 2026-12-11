@@ -1,0 +1,28 @@
+2026-12-11T07:07:49.3251350Z ##[group]Run node tools/kanit.mjs kos e2e-senaryo-d5t3-b5-252 npm run test:senaryo-d5t3-b5-252
+2026-12-11T07:07:49.3251725Z [36;1mnode tools/kanit.mjs kos e2e-senaryo-d5t3-b5-252 npm run test:senaryo-d5t3-b5-252[0m
+2026-12-11T07:07:49.3286786Z shell: /usr/bin/bash -e {0}
+2026-12-11T07:07:49.3286925Z env:
+2026-12-11T07:07:49.3287042Z   KANIT_DIR: kanit-cikti
+2026-12-11T07:07:49.3287175Z ##[endgroup]
+2026-12-11T07:07:49.5131382Z 
+2026-12-11T07:07:49.5131824Z > destekofis@2.5.2 test:senaryo-d5t3-b5-252
+2026-12-11T07:07:49.5132644Z > node --disable-warning=ExperimentalWarning test/e2e/senaryo-d5t3-b5.mjs
+2026-12-11T07:07:49.5132949Z 
+2026-12-11T07:07:55.8390212Z   ✗ beklenmeyen: AssertionError [ERR_ASSERTION]: takas: 409 {"ok":false,"error":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön İzleme'yi yeniden başlatın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"on-denetim","ileti":{"kod":"on-denetim","seviye":"durdurur","baslik":"Ön Denetim Devri Durdurdu","neOldu":"Ön denetimde devri durduran 1 neden v
+2026-12-11T07:07:55.8392056Z 
+2026-12-11T07:07:55.8392166Z 409 !== 200
+2026-12-11T07:07:55.8392283Z 
+2026-12-11T07:07:55.8392647Z     at takas (file:///home/runner/work/ofis---y-netimi/ofis---y-netimi/test/fixtures/devir-d4b2-ortak.mjs:101:10)
+2026-12-11T07:07:55.8393347Z     at async file:///home/runner/work/ofis---y-netimi/ofis---y-netimi/test/e2e/senaryo-d5t3-b5.mjs:197:16
+2026-12-11T07:07:55.8816440Z 
+2026-12-11T07:07:55.8818696Z senaryo-d5t3-b5: 0 denetim geçti, 1 başarısız
+2026-12-11T07:07:55.9159840Z 
+2026-12-11T07:07:55.9160483Z [kanit] başarısız testler (1):
+2026-12-11T07:07:55.9162021Z   ✖ beklenmeyen: AssertionError [ERR_ASSERTION]: takas: 409 {"ok":false,"error":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdak
+2026-12-11T07:07:55.9162936Z 
+2026-12-11T07:07:55.9163479Z [kanit] e2e-senaryo-d5t3-b5-252: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 0/1 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 93bd20b · linux 7.0.0-1020-azure x64 · Node v24.22.3
+2026-12-11T07:07:55.9211570Z ##[error]Process completed with exit code 1.
+2026-12-11T07:07:55.9342498Z ##[group]Run actions/upload-artifact@v4
+2026-12-11T07:07:55.9342662Z with:
+2026-12-11T07:07:55.9342781Z   name: e2e-ekran-goruntuleri
+2026-12-11T07:07:55.9342948Z   path: test/e2e/artifacts/

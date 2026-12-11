@@ -1,0 +1,43 @@
+// CI #1172 e2e d5t3-b5 kırmızısının TANISI (yalnız okuma; depoya girmez): senaryonun (A) verisi sunucu tarafında aynen kurulur,
+// takaslı devrin ön izlemesindeki DURDURUR nedenleri TAM metinle yazılır. Kullanım: DEPO=<kod ağacı> node b5-tani.mjs [mahsup-yenile]
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+const ROOT = path.resolve(process.env.DEPO || "/root/destek-ortam/ana-yk/aday");
+const imp = rel => import(pathToFileURL(path.join(ROOT, rel)).href);
+const { at, boot, must, startTakas, waitJob } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+const { b5Verisi } = await imp("test/fixtures/d4c3-b5-ortak.mjs");
+const { removeTestDir } = await imp("test/helpers.mjs");
+const yenile = process.argv[2] === "mahsup-yenile";
+
+const side = await boot({ now: "2027-01-05T10:00:00+03:00" });
+try {
+  const api = side.api;
+  const co = (await must("002", api.post("/api/companies", { name: "B5 Şirketi" }))).company.id;
+  const post = (label, url, body) => must(label, api.post(at(url, co), body));
+  await b5Verisi(api, co);
+  const iadeTed = (await post("iade tedarikçisi", "/api/workspace/accounts", { name: "İade Tedarikçisi", type: "supplier" })).id;
+  const alis = await post("iade edilecek alış", "/api/workspace/invoices", { kind: "purchase", number: "IAD2026000000007", accountId: iadeTed, issueDate: "2026-12-05", lines: [{ name: "Parça", qty: 2, unitPrice: 100, discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2027-02-05" }, force: true });
+  const alisId = alis.invoice?.id || alis.id;
+  const detay = await must("alış ayrıntısı", api.get(at(`/api/workspace/invoices/${alisId}`, co)));
+  const satirId = (detay.invoice || detay).lines?.[0]?.id;
+  await post("alıştan iade", "/api/workspace/invoices", { kind: "purchase_return", originalId: alisId, issueDate: "2026-12-15", lines: [{ originLineId: satirId, qty: 1 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true });
+  const kdv = await api.get(at("/api/workspace/tax/vat-offset?month=2026-12", co));
+  console.log("KDV Mahsup Fişi (Aralık) GET:", kdv.status, JSON.stringify(kdv.data).slice(0, 1200));
+  if (yenile) {
+    // Kullanıcının ileti cümlesindeki yol: Aralık mahsubunu Geri Al → yeniden mahsup.
+    const aralik = (kdv.data?.offsets || []).find(o => o.month === "2026-12" && o.status === "active");
+    const geri = await api.post(at(`/api/workspace/tax/vat-offset/${aralik.id}/reverse`, co), {});
+    console.log("Geri Al:", geri.status, JSON.stringify(geri.data).slice(0, 300));
+    const yeni = await api.post(at("/api/workspace/tax/vat-offset", co), { month: "2026-12" });
+    console.log("Yeniden mahsup:", yeni.status, JSON.stringify(yeni.data).slice(0, 300));
+  }
+  const { preview, started } = await startTakas(api, { company: co });
+  console.log("ÖN İZLEME DURDURUR:", JSON.stringify(preview.result?.onDenetim?.durdurur || [], null, 1));
+  console.log("ÖN İZLEME UYARIR (ilk 3):", JSON.stringify((preview.result?.onDenetim?.uyarir || preview.result?.onDenetim?.uyarilar || []).slice(0, 3)).slice(0, 1500));
+  console.log("DEVİR BAŞLAT:", started.status, JSON.stringify(started.data).slice(0, 300));
+  if (started.status === 200) console.log("DEVİR İŞİ:", JSON.stringify(await waitJob(api, started.data.id)).slice(0, 300));
+} finally {
+  await side.server.app.close().catch(() => {});
+  removeTestDir(side.server.root);
+}

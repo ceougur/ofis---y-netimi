@@ -1,0 +1,8 @@
+  ✗ beklenmeyen: AssertionError [ERR_ASSERTION]: takas: 409 {"ok":false,"error":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön İzleme'yi yeniden başlatın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"on-denetim","ileti":{"kod":"on-denetim","seviye":"durdurur","baslik":"Ön Denetim Devri Durdurdu","neOldu":"Ön denetimde devri durduran 1 neden v
+
+409 !== 200
+
+    at takas (file:///root/destek-ortam/ana-yk/aday/test/fixtures/devir-d4b2-ortak.mjs:101:10)
+    at async file:///root/destek-ortam/ana-yk/aday/test/e2e/senaryo-d5t3-b5.mjs:197:16
+
+senaryo-d5t3-b5: 0 denetim geçti, 1 başarısız

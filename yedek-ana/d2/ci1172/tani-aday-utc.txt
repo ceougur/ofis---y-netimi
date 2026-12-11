@@ -1,0 +1,38 @@
+KDV Mahsup Fişi (Aralık) GET: 200 {"preview":{"month":"2026-12","date":"2026-12-31","outMinor":22000,"inMinor":16000,"carryInMinor":0,"carryOutMinor":0,"payableMinor":6000,"carriedInMinor":0,"label":"Aralık 2026","lines":[{"account":"391","name":"Hesaplanan KDV","debitMinor":22000,"creditMinor":0},{"account":"191","name":"İndirilecek KDV","debitMinor":0,"creditMinor":16000},{"account":"360","name":"Ödenecek Vergi ve Fonlar","debitMinor":0,"creditMinor":6000}],"result":"payable","blocks":["Aralık 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın."],"warnings":[],"allowed":false},"offsets":[{"id":"vat-bd6cd8fc-76c5-41c4-8b24-43683b9490b0","month":"2026-12","date":"2026-12-31","outMinor":20000,"inMinor":12000,"carryInMinor":0,"carryOutMinor":0,"payableMinor":8000,"status":"active","createdAt":"2027-01-05T07:00:00.577Z","reversedAt":null,"label":"Aralık 2026","lines":[{"account":"391","name":"Hesaplanan KDV","debitMinor":20000,"creditMinor":0},{"account":"191","name":"İndirilecek KDV","debitMinor":0,"creditMinor":12000},{"account":"360","name":"Ödenecek Vergi ve Fonlar","debitMinor":0,"creditMinor":8000}],"stale":true,"nowOutMinor":22000,"nowInMinor":16000}],"oncekiYilMahsupsuz":{"var":false,"aylar
+ÖN İZLEME DURDURUR: [
+ {
+  "kod": "kdv-mahsup-sonrasi-degisti",
+  "seviye": "durdurur",
+  "baslik": "Mahsuptan Sonra Değişen KDV Ayı Var",
+  "neOldu": "Aralık 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: Hesaplanan KDV 200,00 TL iken 220,00 TL oldu (20,00 TL arttı), İndirilecek KDV 120,00 TL iken 160,00 TL oldu (40,00 TL arttı).",
+  "neden": "Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.",
+  "neYapmali": [
+   "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin.",
+   "Aralık 2026'yı yeniden mahsup edin.",
+   "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."
+  ],
+  "nereye": {
+   "ekran": "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur",
+   "hedef": "tax:vat-offset"
+  },
+  "git": {
+   "ekran": "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur",
+   "hedef": "tax:vat-offset"
+  },
+  "metin": "Aralık 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: Hesaplanan KDV 200,00 TL iken 220,00 TL oldu (20,00 TL arttı), İndirilecek KDV 120,00 TL iken 160,00 TL oldu (40,00 TL arttı). Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor. Yapılacaklar: (1) Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin. (2) Aralık 2026'yı yeniden mahsup edin. (3) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. Gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur. Verileriniz değişmedi.",
+  "guvence": "Verileriniz değişmedi.",
+  "ayrinti": [
+   {
+    "ay": "2026-12",
+    "eskiHesaplananMinor": 20000,
+    "hesaplananMinor": 22000,
+    "eskiIndirilecekMinor": 12000,
+    "indirilecekMinor": 16000,
+    "kilitli": false,
+    "sonrakiMahsuplar": []
+   }
+  ]
+ }
+]
+ÖN İZLEME UYARIR (ilk 3): [{"kod":"erken-devir","seviye":"uyarir","baslik":"Aralık Belgeleri Tamamlandı mı?","neOldu":"Son işlem tarihinin üzerinden 5 gün geçti.","neden":"Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir.","neYapmali":["Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin."],"nereye":{"ekran":"Faturalar","hedef":"invoices"},"git":{"ekran":"Faturalar","hedef":"invoices"},"metin":"Son işlem tarihinin üzerinden 5 gün geçti. Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir. Yapılacak: Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin. Gidilecek yer: Faturalar."}]
+DEVİR BAŞLAT: 409 {"ok":false,"error":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön 
