@@ -1,4 +1,4 @@
-# kc40: yalnız bakım 40 mutantları (459–468) — her biri hangi elle senaryoda, hangi alanda, hangi değerle kırmızı (ders 38: neden okunur).
+# kc40: yalnız bakım 40 mutantları (459–469) — her biri hangi elle senaryoda, hangi alanda, hangi değerle kırmızı (ders 38: neden okunur).
 # Kullanım: python3 -I -B yeni-mutant.py <cari klasörü>
 import json, sys, os
 sys.path.insert(0, sys.argv[1])
@@ -8,7 +8,7 @@ d = os.path.join(sys.argv[1], "senaryolar")
 ss = [(f, json.load(open(os.path.join(d, f), encoding="utf-8"))) for f in sorted(os.listdir(d)) if f.endswith(".json")]
 ss = [(f, s) for f, s in ss if s.get("dil") == M.DIL and s.get("elleBeklenen")]
 yasayan = 0
-for n in range(459, 469):
+for n in range(459, 470):
     ad = M.MUTASYONLAR[n]
     kir = []
     for f, s in ss:
@@ -27,5 +27,5 @@ for n in range(459, 469):
     for k in kir[:8]: print("    ", k)
     yasayan += 0 if kir else 1
 print("YAŞAYAN %d" % yasayan)
-print("# tests 10\n# pass %d\n# fail %d" % (10 - yasayan, yasayan))
+print("# tests 11\n# pass %d\n# fail %d" % (11 - yasayan, yasayan))
 sys.exit(1 if yasayan else 0)
