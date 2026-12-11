@@ -91,6 +91,20 @@ for b in (KARAR, UYG, KURAL, BULGU, TAS, BEK, ONCEKI_KARARLAR, KS39):
     if b is not UYG:
         assert 'BM-DKUD4586-R' not in b
 assert UYG.count('BM-DKUD4586-R') == 1 and "bu arada bitti: D BM-DKUD4586-R; onun B1'i bu bulgu" in UYG
+# 11.12 12:1x: farka giren ana oturum değişikliği (ud4586b g3 / g4 — BM-UD4586D-G34, BAŞ MİMAR KARARI) ve devir yollarının BAŞ MİMAR DEĞERLENDİRMESİ (BM-UD4586D-DEVIR) iş listesi D'den.
+# G34 AYNEN. DEVIR'den yalnız düzeltme ajanının raporuna işaret eden ibare çıkar (prensip §3 — ajan raporunun özeti verilmez); geri kalanı AYNEN (baş mimar yorumu — DEĞERLENDİR / ÇÜRÜT).
+def d_satiri(kod):
+    i = _is.index('\n- ' + kod + ' (') + 1
+    return _is[i:_is.index('\n', i)]
+G34 = d_satiri('BM-UD4586D-G34')
+DEVIR = d_satiri('BM-UD4586D-DEVIR')
+_iz = "; ajanın 'baş mimar kararı gereken ikinci nokta'sı"
+assert DEVIR.count(_iz) == 1, 'DEVIR ibaresi'
+DEVIR = DEVIR.replace(_iz, '')
+assert 'BAŞ MİMAR KARARI = A' in G34 and '409 plan-paid' in G34 and 'setLock' in DEVIR and 'ajan' not in DEVIR.replace('ajanı', ''), DEVIR[:200]
+for b in (G34, DEVIR):
+    for yasak_iz in ('BM-UD4586D-R', 'BM-UD4586D-YK', 'ud4586d-rapor', 'ud4586c-rapor', 'dk-ud4586-rapor', 'ÖNCEKİ AJANIN SON RAPORU', 'BM-DKUD4586-R'):
+        assert yasak_iz not in b, yasak_iz
 
 # Genel kullanıcı kuralları ve bitiş çizgisi — önceki dar kontrol görev metinlerinden AYNEN (ders 56: yeniden yazılmaz)
 _dk = open(DEVAM + '/dk-duz-istem.txt', encoding='utf-8').read().split('\n')
@@ -129,6 +143,12 @@ KULLANICI KARARI S-UD4586-3 = A (iş listesi C, AYNEN):
 
 UYGULAMASI VE BAŞ MİMAR KARARI (iş listesi D, AYNEN — BAŞ MİMAR KARARI kullanıcıya gösterilir, değiştirebilir; DEĞERLENDİR: kullanıcı kararlarının metnine uyuyor mu; para / kapama sırasında kullanıcı kararının ötesine geçen bir yorum var mı — varsa 'KULLANICIYA SORULMALI'):
 {UYG}
+
+FARKA GİREN TEST DEĞİŞİKLİĞİ — BAŞ MİMAR KARARI (iş listesi D, AYNEN — kullanıcıya gösterildi, değiştirebilir; DEĞERLENDİR: kullanıcı kararlarının metnine uyuyor mu, eski beklentinin gerçekten hayalete dayandığı ve ödenmiş karta tahsilatın 2.5.1'de de reddedildiği DOĞRU mu — 2.5.1'in gerçek koduyla dene):
+{G34}
+
+DEVİR YOLLARI — BAŞ MİMAR DEĞERLENDİRMESİ (iş listesi D; düzeltme ajanının raporuna işaret eden bir ibare çıkarıldı, gerisi AYNEN — ÇÜRÜTMEYE ÇALIŞ: kodda doğrulanmamış her iddiayı gerçek programda dene; para / devir yapılabilirliği etkisi çıkarsa YÜKSEK / ORTA):
+{DEVIR}
 
 KURAL KAYNAKLARI (AYNEN):
 {KURAL}
