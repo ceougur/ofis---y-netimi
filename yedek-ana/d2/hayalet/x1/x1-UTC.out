@@ -1,0 +1,48 @@
+TAP version 13
+# (node:13953) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13953) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ana oturum — x1 (kilitten sonra kart tahsilatı iadeden önce) yeni ↔ taban ↔ v2.5.1
+    # Subtest: yeni · x1
+    ok 1 - yeni · x1
+      ---
+      duration_ms: 684.665209
+      type: 'test'
+      ...
+    # {"surum":"yeni","veri":"x1","tz":"UTC","isaret":1,"sonuc":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,70000,20000],"acikTaksit":"2027-04-01:20000","f":20000,"d":100000,"bakiye":120000,"gecikmis":100000}}
+# (node:13953) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: taban · x1
+    ok 2 - taban · x1
+      ---
+      duration_ms: 1577.777624
+      type: 'test'
+      ...
+    # {"surum":"taban","veri":"x1","tz":"UTC","isaret":1,"sonuc":{"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,40000,50000],"acikTaksit":"2027-03-01:20000 2027-04-01:30000","f":50000,"d":70000,"bakiye":120000,"gecikmis":70000}}
+# (node:13953) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: v251 · x1
+    ok 3 - v251 · x1
+      ---
+      duration_ms: 935.554663
+      type: 'test'
+      ...
+    # {"surum":"v251","veri":"x1","tz":"UTC","isaret":null,"sonuc":{"db":[60000,"2027-02-01:30000 2027-03-01:10000 2027-04-01:20000"],"kart":[60000,40000,20000],"acikTaksit":"2027-04-01:20000","f":20000,"d":100000,"bakiye":120000,"gecikmis":100000}}
+    1..3
+ok 1 - ana oturum — x1 (kilitten sonra kart tahsilatı iadeden önce) yeni ↔ taban ↔ v2.5.1
+  ---
+  duration_ms: 3198.802682
+  type: 'suite'
+  ...
+1..1
+# tests 3
+# suites 1
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3483.781445
+
+[kanit] x1-UTC: GEÇTİ · çıkış 0 · 3/3 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit e8f58a9 +2 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5

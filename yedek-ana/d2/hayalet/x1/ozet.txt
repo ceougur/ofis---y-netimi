@@ -1,0 +1,14 @@
+11:08:45 BAŞLA UTC yük 1.40 1.04 1.01
+11:08:49 BİTTİ UTC çıkış 0 — [kanit] x1-UTC: GEÇTİ · çıkış 0 · 3/3 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit e8f58a9 +2 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+    # tests 3
+    # pass 3
+    # fail 0
+    # cancelled 0
+    # skipped 0
+11:08:49 BAŞLA IST yük 1.40 1.04 1.01
+11:08:52 BİTTİ IST çıkış 0 — [kanit] x1-IST: GEÇTİ · çıkış 0 · 3/3 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit e8f58a9 +2 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+    # tests 3
+    # pass 3
+    # fail 0
+    # cancelled 0
+    # skipped 0
