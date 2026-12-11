@@ -1,0 +1,12 @@
+// 1 M hazırlık kopyasının durumu (yalnız okuma): K'ye kadar kalan taslak fatura sayısı ve yazılmış KDV mahsup fişleri.
+import { DatabaseSync } from "node:sqlite";
+const [dbPath, K = "2026-12-31"] = process.argv.slice(2);
+const db = new DatabaseSync(dbPath, { readOnly: true });
+const one = (sql, ...a) => db.prepare(sql).get(...a);
+console.log("taslak (<= K):", one("SELECT COUNT(*) AS n FROM invoices WHERE status = 'draft' AND issue_date <= ?", K).n);
+console.log("taslak (tümü):", one("SELECT COUNT(*) AS n FROM invoices WHERE status = 'draft'").n);
+console.log("fatura (tümü):", one("SELECT COUNT(*) AS n FROM invoices").n);
+const tabs = db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name LIKE '%vat%'").all().map(r => r.name);
+console.log("vat tabloları:", tabs.join(", "));
+for (const t of tabs) console.log(" ", t, one(`SELECT COUNT(*) AS n FROM "${t}"`).n);
+db.close();

@@ -49,6 +49,14 @@ case "$1" in
     cd $W && kos $O/hazirlik.out env YUK_KILIT_BEKLE=60 bash /root/destek-ortam/yuk-kilit.sh timeout -k 10 3600 node --disable-warning=ExperimentalWarning test/devir-hiz-hazirlik.mjs $O/p/data $K $G
     r=$?; [ $r = 0 ] && [ $KORUMA = 0 ] && date -u +%FT%TZ > $O/p/hazirlandi
     ozet "BİTTİ hazırlık çıkış $r; koruma $KORUMA; en yüksek grup rss $ENRSS MB, kullanım $ENKUL MB; $(tail -3 $O/hazirlik.out | tr '\n' ' ' | cut -c1-400); $(durum)"; exit $r;;
+  devam)
+    # 11.12 08:53: 'hazirla' 60 dk sınırına takıldı (9.459 taslağın hepsi silinmiş, 72 aydan yalnız 1 KDV mahsubu yazılmış). P'de KALDIĞI YERDEN, adım süreleri yazılarak
+    # (scratchpad/olc-1m/hazirlik-izli.mjs — aynı adımlar; zaten silinen taslak / yazılan ay programın kendi yanıtıyla geçilir). SURE: dış sınır (sn).
+    [ -e $O/p/hazirlandi ] && { ozet "P zaten hazırlanmış"; exit 1; }
+    ozet "BAŞLA hazırlık DEVAM (izli) 001; sınır ${SURE:-6600} sn; $(durum)"
+    cd $W && kos $O/hazirlik-devam.out env YUK_KILIT_BEKLE=60 ADAY=$W bash /root/destek-ortam/yuk-kilit.sh timeout -k 10 ${SURE:-6600} node --disable-warning=ExperimentalWarning /tmp/claude-0/s/464153500745/scratchpad/olc-1m/hazirlik-izli.mjs $O/p/data $K $G
+    r=$?; [ $r = 0 ] && [ $KORUMA = 0 ] && date -u +%FT%TZ > $O/p/hazirlandi
+    ozet "BİTTİ hazırlık DEVAM çıkış $r; koruma $KORUMA; en yüksek grup rss $ENRSS MB, kullanım $ENKUL MB; $(grep -c ' mahsup ' $O/hazirlik-devam.out) ay denendi; $(durum)"; exit $r;;
   devir)
     [ -e $O/p/hazirlandi ] || { ozet "P hazırlanmamış"; exit 1; }
     [ -e $O/a ] && { ozet "A zaten var"; exit 1; }
@@ -63,5 +71,5 @@ case "$1" in
     ozet "BAŞLA ölçüm Devri Yenile 001 (B); $(durum)"
     cd $W && kos $O/olcum-yenile.out flock -x -w 60 $L timeout -k 10 5400 node --disable-warning=ExperimentalWarning test/fixtures/d4c3-hiz-olcum.mjs $W $O/b $K $G 001 1
     r=$?; ozet "BİTTİ ölçüm Devri Yenile çıkış $r; koruma $KORUMA; en yüksek grup rss $ENRSS MB, kullanım $ENKUL MB; $(grep -o '"yenileButce10dk":[^,}]*' $O/olcum-yenile.out | tail -1); $(durum)"; exit $r;;
-  *) echo "kullanım: olc-1m.sh <kopya|hazirla|devir|yenile>"; exit 2;;
+  *) echo "kullanım: olc-1m.sh <kopya|hazirla|devam|devir|yenile>"; exit 2;;
 esac
