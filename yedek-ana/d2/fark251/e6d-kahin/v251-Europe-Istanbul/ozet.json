@@ -1,0 +1,38 @@
+{
+ "kip": "2.5.0",
+ "ozet": [
+  {
+   "ad": "e6d-kilit-kart-tahsilati",
+   "toplam": 47,
+   "fark": 0,
+   "bulgu": 0,
+   "bilinen": 0
+  }
+ ],
+ "oncekiKural": "2.4.9",
+ "degisen": [
+  {
+   "senaryo": "e6d-kilit-kart-tahsilati",
+   "adet": 3
+  }
+ ],
+ "farkSinifi": {
+  "ic": 0,
+  "ks9": 0,
+  "dis": 0
+ },
+ "genelToplam": 47,
+ "genelFark": 0,
+ "okumaHatasi": 0,
+ "kacan": 0,
+ "bilinen": 0,
+ "bilinenKayitlar": [],
+ "bilinenListesiHatalari": [],
+ "atlanan": [],
+ "gecersizDenetim": [],
+ "goIsareti": [],
+ "yapimAsamasi": 0,
+ "yapimAsamasiDenetim": 0,
+ "yapimAsamasiKayitlar": [],
+ "yapimAsamasiListesiHatalari": []
+}

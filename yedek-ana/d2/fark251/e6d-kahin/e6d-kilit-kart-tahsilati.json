@@ -1,0 +1,17 @@
+{
+  "dil": "destekofis-cari/3",
+  "ad": "e6d-kilit-kart-tahsilati",
+  "aciklama": "Ana oturum yoklaması (2.5.2 fark251 E6-D sınıfı; depoya girmez): iadesiz taksitli satış kartı 2 × 300 (ilk vade 01.02.2027), 10.12.2026 kart tahsilatı 450; önce kilitsiz kontrol, sonra 31.12.2026 Dönem Kilidi ve yeniden kontrol (bugün 20.02.2027).",
+  "dayanak": "ana oturum yoklaması — kâhin kararlarından beklenen: kilit konması önceki kapamaları değiştirmez",
+  "bugun": "2027-02-20",
+  "adimlar": [
+    {"id": "c-e", "islem": "cari_ac", "ad": "E", "isim": "Ebru Kart Kilit", "tarih": "2026-10-01"},
+    {"id": "es", "islem": "stok_satis_taksit", "ad": "ES", "cari": "E", "tutar": "600", "taksit": 2, "ilkVade": "2027-02-01", "tarih": "2026-12-01"},
+    {"id": "et", "islem": "kart_tahsilat", "kayit": "ES", "tutar": "450", "tarih": "2026-12-10"},
+    {"id": "k0", "islem": "kontrol", "gecikmis": true},
+    {"id": "kilit", "islem": "donem_kilitle", "tarih": "2026-12-31"},
+    {"id": "k1", "islem": "kontrol", "gecikmis": true},
+    {"id": "kilit2", "islem": "donem_kilitle", "tarih": "2027-02-01"},
+    {"id": "k2", "islem": "kontrol", "gecikmis": true}
+  ]
+}

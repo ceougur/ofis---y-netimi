@@ -1,0 +1,9 @@
+Ana oturum yoklaması (11.12.2026 ~15:05 UTC): fark251 E6-D sınıfının kodu görmeyen modelle denetimi.
+Senaryo e6d-kilit-kart-tahsilati.json (depoya girmez; kâhin dili destekofis-cari/3): iadesiz taksitli SATIŞ kartı 2 × 300 (ilk vade 01.02.2027),
+10.12.2026 kart tahsilatı 450, kilitsiz kontrol, 31.12.2026 Dönem Kilidi + kontrol, 01.02.2027'ye ileri + kontrol (bugün 20.02.2027).
+Komut (f7beac70c kopyasında): TZ=<tz> HUKUK_LICENSE_URL=http://127.0.0.1:9 node test/bagimsiz/cari/kos.mjs <senaryo> --mutasyonsuz --cikti <klasör>
+  2.5.1 için ayrıca KAHIN_PROGRAM_KOKU=/root/destek-ortam/ana-yk/eski-v2.5.1 (v2.5.1 = 2525b2f98).
+Sonuç: f7beac70c UTC 47/47, İstanbul 47/47; v2.5.1 UTC 47/47, İstanbul 47/47 (çıkış 0). Model: üç kontrolde de taksit1 ödenen 300, taksit2 150, gecikmiş 0
+(C13.4 'vadesi ilk gelen açık taksitten' — kilitten bağımsız). 2.5.1'in kilitle taksit kayması bu SATIŞ kartı yolunda YOK; fark251'de görülen kayma
+faturanın KENDİ kartında — kâhin dilinin kart_tahsilat adımı fatura kartını hedefleyemiyor (ids.kart yalnız kart_ac / stok_satis_taksit), o yol bu
+yoklamayla doğrudan denenemedi (kâhin bakımı konusu; ana oturum dil eki yazmadı).

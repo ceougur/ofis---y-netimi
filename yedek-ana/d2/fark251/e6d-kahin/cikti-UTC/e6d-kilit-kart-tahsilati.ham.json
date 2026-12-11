@@ -1,0 +1,263 @@
+{
+ "k0:cari:E:deleteBlock": "Bu carinin 1 stok hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k0:kart:ES": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 150,
+  "items": [
+   [
+    "2027-02-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2027-03-01",
+    null,
+    300,
+    150
+   ]
+  ]
+ },
+ "k0:takvim": [],
+ "k0:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k0:vadeTakip": [
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 150,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Ebru Kart Kilit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-477fe228-7de5-460b-8f23-6a8052383d17"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-417fa5f8-5a67-4925-8fcf-2e8874ab91b1",
+   "accountName": "Ebru Kart Kilit",
+   "detail": "Kart 1",
+   "days": 9,
+   "state": "upcoming"
+  }
+ ],
+ "k0:projeksiyon": [
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 150,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Ebru Kart Kilit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-477fe228-7de5-460b-8f23-6a8052383d17"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-417fa5f8-5a67-4925-8fcf-2e8874ab91b1",
+   "accountName": "Ebru Kart Kilit",
+   "balance": 600
+  }
+ ],
+ "k1:cari:E:deleteBlock": "Bu carinin 1 stok hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:kart:ES": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 150,
+  "items": [
+   [
+    "2027-02-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2027-03-01",
+    null,
+    300,
+    150
+   ]
+  ]
+ },
+ "k1:takvim": [],
+ "k1:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 150,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Ebru Kart Kilit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-477fe228-7de5-460b-8f23-6a8052383d17"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-417fa5f8-5a67-4925-8fcf-2e8874ab91b1",
+   "accountName": "Ebru Kart Kilit",
+   "detail": "Kart 1",
+   "days": 9,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 150,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Ebru Kart Kilit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-477fe228-7de5-460b-8f23-6a8052383d17"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-417fa5f8-5a67-4925-8fcf-2e8874ab91b1",
+   "accountName": "Ebru Kart Kilit",
+   "balance": 600
+  }
+ ],
+ "k2:cari:E:deleteBlock": "Bu carinin 1 stok hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k2:kart:ES": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 150,
+  "items": [
+   [
+    "2027-02-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2027-03-01",
+    null,
+    300,
+    150
+   ]
+  ]
+ },
+ "k2:takvim": [],
+ "k2:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 150,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Ebru Kart Kilit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-477fe228-7de5-460b-8f23-6a8052383d17"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-417fa5f8-5a67-4925-8fcf-2e8874ab91b1",
+   "accountName": "Ebru Kart Kilit",
+   "detail": "Kart 1",
+   "days": 9,
+   "state": "upcoming"
+  }
+ ],
+ "k2:projeksiyon": [
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 150,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Ebru Kart Kilit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-477fe228-7de5-460b-8f23-6a8052383d17"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-417fa5f8-5a67-4925-8fcf-2e8874ab91b1",
+   "accountName": "Ebru Kart Kilit",
+   "balance": 600
+  }
+ ]
+}
