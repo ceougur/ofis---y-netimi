@@ -27,29 +27,30 @@ try {
   else {
     const dbs = findDbs(server.dataDir || "");
     console.log("veri dosyaları:", dbs.map(f => path.relative(server.dataDir, f)).join(", "));
+    const detail = await admin.get(`/api/workspace/plans/${planId}`);
+    const d = detail.data?.data ?? detail.data;
+    const brief = o => JSON.stringify(o, (k, v) => (typeof v === "string" && v.length > 300 ? v.slice(0, 300) + "…" : v)).slice(0, 6000);
+    console.log("PROGRAM KART AYRINTISI (API):", detail.status, brief(d));
     for (const file of dbs) {
       const db = new DatabaseSync(file, { readOnly: true });
       const has = name => db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?").get(name);
+      const cols = t => db.prepare(`PRAGMA table_info("${t}")`).all().map(c => c.name);
       if (!has("plans") || !has("invoices")) { db.close(); continue; }
       const plan = db.prepare("SELECT * FROM plans WHERE id = ?").get(planId);
       if (!plan) { db.close(); continue; }
-      const pick = (o, keys) => Object.fromEntries(keys.filter(k => k in o).map(k => [k, o[k]]));
-      console.log("KART:", JSON.stringify(pick(plan, ["id", "status", "total", "account_id", "registered_on", "start_date", "covers", "created_at", "deleted_at"])));
-      const entries = db.prepare("SELECT id, kind, amount, method, date, deleted_at FROM plan_entries WHERE plan_id = ? ORDER BY rowid").all(planId);
-      console.log("KART HAREKETLERİ:", JSON.stringify(entries));
-      const items = has("plan_items") ? db.prepare("SELECT * FROM plan_items WHERE plan_id = ? ORDER BY rowid").all(planId) : [];
-      console.log("TAKSİTLER:", JSON.stringify(items.map(i => pick(i, ["due_date", "amount", "paid", "status"]))));
-      const inv = db.prepare("SELECT rowid AS rid, id, kind, status, issue_date, total, payment_json FROM invoices WHERE plan_id = ?").get(planId);
-      if (inv) {
-        console.log("FATURA:", JSON.stringify({ ...inv, payment_json: String(inv.payment_json || "").slice(0, 300) }));
-        const rets = db.prepare("SELECT rowid AS rid, id, kind, status, issue_date, total, payment_json, created_at FROM invoices WHERE original_id = ? ORDER BY rowid").all(inv.id);
-        for (const r of rets) console.log("  İADE:", JSON.stringify({ ...r, payment_json: String(r.payment_json || "").slice(0, 400) }));
+      console.log("KART (plans):", brief(plan));
+      console.log("KART HAREKETLERİ (plan_entries):", brief(db.prepare("SELECT * FROM plan_entries WHERE plan_id = ? ORDER BY rowid").all(planId)));
+      if (has("plan_items")) console.log("TAKSİTLER (plan_items):", brief(db.prepare("SELECT * FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq").all(planId)));
+      const invCols = cols("invoices");
+      const link = invCols.includes("plan_id") ? db.prepare("SELECT * FROM invoices WHERE plan_id = ?").all(planId) : [];
+      console.log("invoices sütunları:", invCols.join(","));
+      for (const inv of link) {
+        console.log("FATURA:", brief(inv));
+        for (const r of db.prepare("SELECT * FROM invoices WHERE original_id = ? ORDER BY rowid").all(inv.id)) console.log("  İADE:", brief(r));
       }
-      const lockTables = db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND (name LIKE '%lock%' OR name LIKE '%setting%' OR name LIKE '%kilit%')").all().map(r => r.name);
-      for (const t of lockTables) {
-        const rows = db.prepare(`SELECT * FROM "${t}"`).all().filter(r => /lock|kilit/i.test(JSON.stringify(r)));
-        console.log(`TABLO ${t}:`, JSON.stringify(rows).slice(0, 1200));
-      }
+      if (!link.length) console.log("plan_id ile bağlı fatura yok; kartın sütunları:", Object.keys(plan).join(","));
+      if (has("settings")) console.log("AYAR (kilit):", brief(db.prepare("SELECT * FROM settings WHERE key LIKE '%lock%'").all()));
+      if (has("audit_events")) console.log("KİLİT İZİ:", brief(db.prepare("SELECT rowid AS rid, type, payload_json, created_at FROM audit_events WHERE entity_id = 'period' ORDER BY rowid").all()));
       db.close();
     }
   }

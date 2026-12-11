@@ -1494,6 +1494,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         const b = bindBank(method);
         const r = await api("POST", `/api/workspace/plans/${id}/entries`, { kind: "in", amount: tl(amount), method, date: day, ...(over && force ? { overpay: true } : {}), ...(b ? { bankAccountId: b.id, similarOk: true } : {}) });
         if (over && !force) return expectReject(r, left <= 0 ? "plan-paid" : "plan-overpay", kind);
+        if (r.status !== 200 && process.env.MOTOR_DUR) console.log("MODEL KART (yeniden üretim kopyası):", id, JSON.stringify({ left, amount, over, force, p }).slice(0, 3000)); // YENİDEN ÜRETİM KOPYASI
         mustOk(r, kind);
         p.paid += amount;
         syncOwn(p);
