@@ -1,0 +1,32 @@
+{
+  "ad": "son-e2e-senaryo-is-akisi-248-UTC",
+  "komut": "env EKRAN_DIR=/root/destek-ortam/ana-yk/tmp-son-e2e/ekran-senaryo-is-akisi-248-UTC D5_DOM_OUT=/root/destek-ortam/ana-yk/tmp-son-e2e/dom-senaryo-is-akisi-248-UTC node test/e2e/senaryo-is-akisi-248.mjs",
+  "commit": "1289379b600d59293507fee9a8bbd553c8e00aaf",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T05:41:42.885Z",
+  "sure_sn": 132.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 184,
+    "gecen": 184,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/son/kanit/1289379b6/2026-12-11/son-e2e-senaryo-is-akisi-248-UTC.log",
+  "klasor": "/root/destek-ortam/ana-yk/aday",
+  "ham_cikti_sha256": "5dd57f2588ccc298c27d341f79c817638b3c778da3ec05484ea2f6363c76f3d1",
+  "ham_cikti_bayt": 14906
+}
