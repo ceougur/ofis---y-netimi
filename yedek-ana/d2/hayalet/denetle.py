@@ -32,7 +32,7 @@ for yol in sys.argv[1:]:
             ayri = [k for k in b if g is None or g.get(k) != b[k]]
             if ayri: fark += 1; notlar.append(f"{faz} FARK {','.join(ayri)}: {ozet} beklenen {b['kart']}|{b['acikTaksit'] or '-'}|f{b['f']}|d{b['d']}|b{b['bakiye']}|g{b['gecikmis']}")
             else: notlar.append(f"{faz} uyuyor")
-        print(bas, "isaret", r.get("isaret"), "onarim", json.dumps(r.get("onarim"), ensure_ascii=False))
+        print(bas, "isaret", r.get("isaret"), "onarim", json.dumps(r.get("onarim"), ensure_ascii=False), "tahsilatDene", json.dumps(r.get("tahsilatDene"), ensure_ascii=False))
         for n in notlar: print("    ", n)
 print(f"SONUÇ: {satir_say} satır, {fark} fark")
 sys.exit(1 if fark or satir_say == 0 else 0)

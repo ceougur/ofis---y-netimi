@@ -117,8 +117,8 @@ const EYLEM = [["kaldir", [""]], ["gerial-30.11", ["2026-11-30"]], ["kaldir-sonr
 const HUCRE = [];
 for (const [vAd, opts] of VERI) {
   HUCRE.push([vAd, opts, "yeni", CURRENT, CURRENT]);
-  if (vAd === "x1") HUCRE.push([vAd, opts, "onceki", ONCEKI, ONCEKI], [vAd, opts, "v251", "v2.5.1", "v2.5.1"]);
-  if (vAd !== "K2-isaretsiz") HUCRE.push([vAd, opts, "goc", ONCEKI, CURRENT]);
+  if (vAd === "x1") HUCRE.push([vAd, opts, "onceki", ONCEKI, ONCEKI]);
+  if (vAd !== "K2-isaretsiz") HUCRE.push([vAd, opts, "v251", "v2.5.1", "v2.5.1"], [vAd, opts, "goc", ONCEKI, CURRENT]);
 }
 describe("ana oturum — ud4586d: kilit değişince kart (yeni ↔ onceki ↔ v2.5.1; eski adayın verisi yeni kodla)", () => {
   for (const [vAd, opts, ad, yazan, okuyan] of HUCRE) for (const [eAd, gunler] of EYLEM) {
@@ -146,6 +146,9 @@ describe("ana oturum — ud4586d: kilit değişince kart (yeni ↔ onceki ↔ v2
           const api = await b.login();
           satir.acilisSonrasi = KISA(await oku(api, b.app.store, ids));
           satir.onarim = onarimOzet(b.app.context);
+          // Son adım (okumalardan SONRA): karta 12.01 tahsilatı 100 yazılabiliyor mu — ödenmiş kart (2.5.1) reddeder (ud4586b g3 / g4 kurgusu; BM-UD4586D-G34 için 2.5.1 karşılaştırması).
+          const dene = await api.post(`/api/workspace/plans/${ids.P}/entries`, { kind: "in", amount: "100", method: "cash", date: "2027-01-12", cashForce: true });
+          satir.tahsilatDene = { status: dene.status, code: dene.data?.code ?? dene.data?.error?.code ?? null, ileti: String(dene.data?.error?.message ?? dene.data?.error ?? dene.data?.message ?? "").slice(0, 120) };
         } finally {
           await b.close();
         }
