@@ -1,7 +1,7 @@
 {
   "ad": "esle-kahin-cari-UTC",
   "komut": "npm run test:kahin-cari",
-  "commit": "fa56393e4f2cb2adaf55a7f368fda3eb0a54a7d8",
+  "commit": "df1309201031e9f5b3f88d154937ea8ea662b834",
   "dal": "HEAD",
   "kirli": 0,
   "izlenmeyen": 1,
@@ -9,24 +9,24 @@
   "node": "v22.23.5",
   "cpu": 4,
   "bellek_gb": 16,
-  "basladi": "2026-12-11T16:45:46.783Z",
-  "sure_sn": 785.3,
-  "cikis_kodu": 1,
+  "basladi": "2026-12-11T17:13:16.042Z",
+  "sure_sn": 772.1,
+  "cikis_kodu": 0,
   "sinyal": null,
   "zaman_asimi": false,
   "ozet": {
     "bicim": "senaryo",
     "toplam": 33895,
-    "gecen": 33894,
-    "basarisiz": 1,
+    "gecen": 33895,
+    "basarisiz": 0,
     "iptal": 0,
     "atlanan": 0
   },
-  "hukum": "BAŞARISIZ",
-  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "hukum": "GEÇTİ",
+  "neden": "",
   "basarisiz_testler": [],
   "ham_cikti": "../../ana-yedek/yedek-ana/d2/kc40-esle/kanit/2026-12-11/esle-kahin-cari-UTC.log",
   "klasor": "/root/destek-ortam/ana-yk/kc40-esle",
-  "ham_cikti_sha256": "b9c590565c3eccabdd406216ac9303f0ff1f415e6ea683f1f63056b8226bc498",
-  "ham_cikti_bayt": 670158
+  "ham_cikti_sha256": "94d95ab50041a9bbc1f541db398441e8d2a446e0c4583099d5c225c83c334eae",
+  "ham_cikti_bayt": 670101
 }

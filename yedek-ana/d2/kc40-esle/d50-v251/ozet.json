@@ -1,0 +1,38 @@
+{
+ "kip": "2.5.0",
+ "ozet": [
+  {
+   "ad": "d50-c5-s206-s25c-b1-iptal-havale",
+   "toplam": 160,
+   "fark": 0,
+   "bulgu": 0,
+   "bilinen": 0
+  }
+ ],
+ "oncekiKural": "2.4.9",
+ "degisen": [
+  {
+   "senaryo": "d50-c5-s206-s25c-b1-iptal-havale",
+   "adet": 87
+  }
+ ],
+ "farkSinifi": {
+  "ic": 0,
+  "ks9": 0,
+  "dis": 0
+ },
+ "genelToplam": 160,
+ "genelFark": 0,
+ "okumaHatasi": 1,
+ "kacan": 0,
+ "bilinen": 0,
+ "bilinenKayitlar": [],
+ "bilinenListesiHatalari": [],
+ "atlanan": [],
+ "gecersizDenetim": [],
+ "goIsareti": [],
+ "yapimAsamasi": 0,
+ "yapimAsamasiDenetim": 0,
+ "yapimAsamasiKayitlar": [],
+ "yapimAsamasiListesiHatalari": []
+}

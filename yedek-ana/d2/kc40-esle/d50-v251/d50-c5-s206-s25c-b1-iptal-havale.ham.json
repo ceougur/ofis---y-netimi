@@ -1,0 +1,856 @@
+{
+ "k1:cari:I1:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:I2:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:I3:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:I4:deleteBlock": "Bu carinin 1 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:G1:deleteBlock": "Bu carinin 1 cari hareketi, 3 fatura / makbuz (taslak ve iptal dahil), 1 taksit kartı ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:H1:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 şüpheli alacak kaydı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:H2:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 şüpheli alacak kaydı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:H3:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 şüpheli alacak kaydı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:FI1": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k1:fatura:FI2": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k1:fatura:FI3": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k1:fatura:FI4": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k1:fatura:FG1a": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:FH1a": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:FH2a": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:FH3a": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:FI1b": {
+  "open": 200,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FH1b": {
+  "open": 100,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FH2b": {
+  "open": 200,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FH3b": {
+  "open": 200,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FG1b": {
+  "open": 300,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FG1c": {
+  "open": 900,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-71a330c6-7575-4774-8f6f-f33e9f745a87",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000014",
+   "displayNo": "FIS2026000000014",
+   "internalNumber": false,
+   "ettn": "fb371488-db6e-42e2-b714-6da478df66eb",
+   "issueDate": "2026-05-12",
+   "issueTime": "09:00",
+   "accountId": "account-af69ff96-0f60-498d-bbcb-7993e5c542bd",
+   "accountName": "Gül Gecikmiş Kolları",
+   "accountRef": "5",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 900,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 900,
+   "tryNet": 900,
+   "tryVat": 0,
+   "tryPayable": 900,
+   "dueDate": "2026-08-01",
+   "planId": "plan-a2ce431c-702e-4792-a73a-80b924f35556",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-15T09:00:00.684Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 0,
+   "open": 900,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:kart:KI1": {
+  "status": "closed",
+  "closedAt": "2026-06-15",
+  "total": 300,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-04-01",
+    "2026-04-01",
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KI2": {
+  "status": "closed",
+  "closedAt": "2026-06-15",
+  "total": 300,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-04-01",
+    "2026-04-01",
+    300,
+    300
+   ]
+  ]
+ },
+ "k1:kart:KI3": {
+  "status": "closed",
+  "closedAt": "2026-06-15",
+  "total": 0,
+  "remaining": 0,
+  "items": []
+ },
+ "k1:kart:fatura:FG1c": {
+  "status": "active",
+  "total": 900,
+  "remaining": 900,
+  "items": [
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-07-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-08-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:takvim": [
+  {
+   "id": "plan|plan-a2ce431c-702e-4792-a73a-80b924f35556|item-97805cc8-3506-4ef8-8800-9c4aa781dadf",
+   "source": "plan",
+   "planId": "plan-a2ce431c-702e-4792-a73a-80b924f35556",
+   "itemId": "item-97805cc8-3506-4ef8-8800-9c4aa781dadf",
+   "person": "Gül Gecikmiş Kolları",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-06-01",
+   "dueText": "01.06.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -14,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-af69ff96-0f60-498d-bbcb-7993e5c542bd",
+   "accountRef": "5",
+   "refNo": "5"
+  },
+  {
+   "id": "cheque|cheque-9cf14902-509b-49e4-b3af-1644d0da13ec",
+   "source": "cheque",
+   "chequeId": "cheque-9cf14902-509b-49e4-b3af-1644d0da13ec",
+   "direction": "in",
+   "person": "Gül Gecikmiş Kolları",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-1",
+   "kind": "date",
+   "dueDate": "2026-04-20",
+   "dueText": "20.04.2026",
+   "amount": 600,
+   "partial": false,
+   "days": -56,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-0985ab24-0061-4b9e-95c1-67f3d71e9275",
+   "source": "invoice",
+   "invoiceId": "invoice-0985ab24-0061-4b9e-95c1-67f3d71e9275",
+   "direction": "in",
+   "person": "İlker Kart Kapanır",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000009",
+   "kind": "date",
+   "dueDate": "2026-04-20",
+   "dueText": "20.04.2026",
+   "amount": 200,
+   "partial": true,
+   "days": -56,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-7d1327e3-cc4a-4159-9c6a-2fe6638f9d59",
+   "source": "invoice",
+   "invoiceId": "invoice-7d1327e3-cc4a-4159-9c6a-2fe6638f9d59",
+   "direction": "in",
+   "person": "Hakan Havale Tam Pay",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000010",
+   "kind": "date",
+   "dueDate": "2026-04-20",
+   "dueText": "20.04.2026",
+   "amount": 100,
+   "partial": true,
+   "days": -56,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-e0931855-1961-42d2-835d-c8a2bccc9c35",
+   "source": "invoice",
+   "invoiceId": "invoice-e0931855-1961-42d2-835d-c8a2bccc9c35",
+   "direction": "in",
+   "person": "Hülya Nakit Kısmi Pay",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000011",
+   "kind": "date",
+   "dueDate": "2026-04-20",
+   "dueText": "20.04.2026",
+   "amount": 200,
+   "partial": true,
+   "days": -56,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-1206bd03-5440-47bf-b2bd-08fd67f00780",
+   "source": "invoice",
+   "invoiceId": "invoice-1206bd03-5440-47bf-b2bd-08fd67f00780",
+   "direction": "in",
+   "person": "Hande Havale Kısmi Pay",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000012",
+   "kind": "date",
+   "dueDate": "2026-04-20",
+   "dueText": "20.04.2026",
+   "amount": 200,
+   "partial": true,
+   "days": -56,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-4cd054ed-774d-4233-9e2c-9dfe0cf0560f",
+   "source": "invoice",
+   "invoiceId": "invoice-4cd054ed-774d-4233-9e2c-9dfe0cf0560f",
+   "direction": "in",
+   "person": "Gül Gecikmiş Kolları",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000013",
+   "kind": "date",
+   "dueDate": "2026-05-10",
+   "dueText": "10.05.2026",
+   "amount": 300,
+   "partial": true,
+   "days": -36,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-991dda26-7e12-4597-b9c2-60759ccbe464",
+   "source": "account",
+   "accountId": "account-e42d6924-8e86-4ec1-b263-df963b613b06",
+   "entryId": "aentry-991dda26-7e12-4597-b9c2-60759ccbe464",
+   "direction": "in",
+   "person": "İpek Çok Kalemli",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-03-01",
+   "dueText": "01.03.2026",
+   "amount": 100,
+   "days": -106,
+   "state": "overdue",
+   "note": "i2b",
+   "entryDate": "2026-03-01",
+   "entryAmount": 400,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-a2ce431c-702e-4792-a73a-80b924f35556|item-97805cc8-3506-4ef8-8800-9c4aa781dadf",
+    "source": "plan",
+    "planId": "plan-a2ce431c-702e-4792-a73a-80b924f35556",
+    "itemId": "item-97805cc8-3506-4ef8-8800-9c4aa781dadf",
+    "person": "Gül Gecikmiş Kolları",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-06-01",
+    "dueText": "01.06.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -14,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-af69ff96-0f60-498d-bbcb-7993e5c542bd",
+    "accountRef": "5",
+    "refNo": "5"
+   },
+   {
+    "id": "cheque|cheque-9cf14902-509b-49e4-b3af-1644d0da13ec",
+    "source": "cheque",
+    "chequeId": "cheque-9cf14902-509b-49e4-b3af-1644d0da13ec",
+    "direction": "in",
+    "person": "Gül Gecikmiş Kolları",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-1",
+    "kind": "date",
+    "dueDate": "2026-04-20",
+    "dueText": "20.04.2026",
+    "amount": 600,
+    "partial": false,
+    "days": -56,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-0985ab24-0061-4b9e-95c1-67f3d71e9275",
+    "source": "invoice",
+    "invoiceId": "invoice-0985ab24-0061-4b9e-95c1-67f3d71e9275",
+    "direction": "in",
+    "person": "İlker Kart Kapanır",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000009",
+    "kind": "date",
+    "dueDate": "2026-04-20",
+    "dueText": "20.04.2026",
+    "amount": 200,
+    "partial": true,
+    "days": -56,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-7d1327e3-cc4a-4159-9c6a-2fe6638f9d59",
+    "source": "invoice",
+    "invoiceId": "invoice-7d1327e3-cc4a-4159-9c6a-2fe6638f9d59",
+    "direction": "in",
+    "person": "Hakan Havale Tam Pay",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000010",
+    "kind": "date",
+    "dueDate": "2026-04-20",
+    "dueText": "20.04.2026",
+    "amount": 100,
+    "partial": true,
+    "days": -56,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-e0931855-1961-42d2-835d-c8a2bccc9c35",
+    "source": "invoice",
+    "invoiceId": "invoice-e0931855-1961-42d2-835d-c8a2bccc9c35",
+    "direction": "in",
+    "person": "Hülya Nakit Kısmi Pay",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000011",
+    "kind": "date",
+    "dueDate": "2026-04-20",
+    "dueText": "20.04.2026",
+    "amount": 200,
+    "partial": true,
+    "days": -56,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-1206bd03-5440-47bf-b2bd-08fd67f00780",
+    "source": "invoice",
+    "invoiceId": "invoice-1206bd03-5440-47bf-b2bd-08fd67f00780",
+    "direction": "in",
+    "person": "Hande Havale Kısmi Pay",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000012",
+    "kind": "date",
+    "dueDate": "2026-04-20",
+    "dueText": "20.04.2026",
+    "amount": 200,
+    "partial": true,
+    "days": -56,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-4cd054ed-774d-4233-9e2c-9dfe0cf0560f",
+    "source": "invoice",
+    "invoiceId": "invoice-4cd054ed-774d-4233-9e2c-9dfe0cf0560f",
+    "direction": "in",
+    "person": "Gül Gecikmiş Kolları",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000013",
+    "kind": "date",
+    "dueDate": "2026-05-10",
+    "dueText": "10.05.2026",
+    "amount": 300,
+    "partial": true,
+    "days": -36,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-991dda26-7e12-4597-b9c2-60759ccbe464",
+    "source": "account",
+    "accountId": "account-e42d6924-8e86-4ec1-b263-df963b613b06",
+    "entryId": "aentry-991dda26-7e12-4597-b9c2-60759ccbe464",
+    "direction": "in",
+    "person": "İpek Çok Kalemli",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-03-01",
+    "dueText": "01.03.2026",
+    "amount": 100,
+    "days": -106,
+    "state": "overdue",
+    "note": "i2b",
+    "entryDate": "2026-03-01",
+    "entryAmount": 400,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "İpek Çok Kalemli",
+   "phone": "",
+   "detail": "i2b · Kayıt 01.03.2026 · 400,00 TL · kalan",
+   "id": "account|aentry-991dda26-7e12-4597-b9c2-60759ccbe464",
+   "entryId": "aentry-991dda26-7e12-4597-b9c2-60759ccbe464",
+   "ref": {
+    "type": "account",
+    "id": "account-e42d6924-8e86-4ec1-b263-df963b613b06",
+    "entryId": "aentry-991dda26-7e12-4597-b9c2-60759ccbe464"
+   },
+   "days": -106,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-20",
+   "direction": "in",
+   "amount": 600,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Gül Gecikmiş Kolları",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-9cf14902-509b-49e4-b3af-1644d0da13ec"
+   },
+   "days": -56,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-20",
+   "direction": "in",
+   "amount": 100,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000010 (kalan)",
+   "party": "Hakan Havale Tam Pay",
+   "phone": "",
+   "detail": "Fatura tarihi 20.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-7d1327e3-cc4a-4159-9c6a-2fe6638f9d59"
+   },
+   "days": -56,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-20",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000012 (kalan)",
+   "party": "Hande Havale Kısmi Pay",
+   "phone": "",
+   "detail": "Fatura tarihi 20.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-1206bd03-5440-47bf-b2bd-08fd67f00780"
+   },
+   "days": -56,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-20",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000011 (kalan)",
+   "party": "Hülya Nakit Kısmi Pay",
+   "phone": "",
+   "detail": "Fatura tarihi 20.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-e0931855-1961-42d2-835d-c8a2bccc9c35"
+   },
+   "days": -56,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-20",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000009 (kalan)",
+   "party": "İlker Kart Kapanır",
+   "phone": "",
+   "detail": "Fatura tarihi 20.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-0985ab24-0061-4b9e-95c1-67f3d71e9275"
+   },
+   "days": -56,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-05-10",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013 (kalan)",
+   "party": "Gül Gecikmiş Kolları",
+   "phone": "",
+   "detail": "Fatura tarihi 10.05.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-4cd054ed-774d-4233-9e2c-9dfe0cf0560f"
+   },
+   "days": -36,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Gül Gecikmiş Kolları",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a2ce431c-702e-4792-a73a-80b924f35556"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-af69ff96-0f60-498d-bbcb-7993e5c542bd",
+   "accountName": "Gül Gecikmiş Kolları",
+   "detail": "Kart 5",
+   "days": -14,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Gül Gecikmiş Kolları",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a2ce431c-702e-4792-a73a-80b924f35556"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-af69ff96-0f60-498d-bbcb-7993e5c542bd",
+   "accountName": "Gül Gecikmiş Kolları",
+   "detail": "Kart 5",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Gül Gecikmiş Kolları",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a2ce431c-702e-4792-a73a-80b924f35556"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-af69ff96-0f60-498d-bbcb-7993e5c542bd",
+   "accountName": "Gül Gecikmiş Kolları",
+   "detail": "Kart 5",
+   "days": 47,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Gül Gecikmiş Kolları",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a2ce431c-702e-4792-a73a-80b924f35556"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-af69ff96-0f60-498d-bbcb-7993e5c542bd",
+   "accountName": "Gül Gecikmiş Kolları",
+   "balance": 3600
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "İpek Çok Kalemli",
+   "phone": "",
+   "detail": "i2b · Kayıt 01.03.2026 · 400,00 TL · kalan",
+   "id": "account|aentry-991dda26-7e12-4597-b9c2-60759ccbe464",
+   "entryId": "aentry-991dda26-7e12-4597-b9c2-60759ccbe464",
+   "ref": {
+    "type": "account",
+    "id": "account-e42d6924-8e86-4ec1-b263-df963b613b06",
+    "entryId": "aentry-991dda26-7e12-4597-b9c2-60759ccbe464"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -106
+   }
+  },
+  {
+   "date": "2026-04-20",
+   "direction": "in",
+   "amount": 600,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Gül Gecikmiş Kolları",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-9cf14902-509b-49e4-b3af-1644d0da13ec"
+   }
+  },
+  {
+   "date": "2026-04-20",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000009 (kalan)",
+   "party": "İlker Kart Kapanır",
+   "phone": "",
+   "detail": "Fatura tarihi 20.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-0985ab24-0061-4b9e-95c1-67f3d71e9275"
+   }
+  },
+  {
+   "date": "2026-04-20",
+   "direction": "in",
+   "amount": 100,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000010 (kalan)",
+   "party": "Hakan Havale Tam Pay",
+   "phone": "",
+   "detail": "Fatura tarihi 20.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-7d1327e3-cc4a-4159-9c6a-2fe6638f9d59"
+   }
+  },
+  {
+   "date": "2026-04-20",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000011 (kalan)",
+   "party": "Hülya Nakit Kısmi Pay",
+   "phone": "",
+   "detail": "Fatura tarihi 20.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-e0931855-1961-42d2-835d-c8a2bccc9c35"
+   }
+  },
+  {
+   "date": "2026-04-20",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000012 (kalan)",
+   "party": "Hande Havale Kısmi Pay",
+   "phone": "",
+   "detail": "Fatura tarihi 20.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-1206bd03-5440-47bf-b2bd-08fd67f00780"
+   }
+  },
+  {
+   "date": "2026-05-10",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013 (kalan)",
+   "party": "Gül Gecikmiş Kolları",
+   "phone": "",
+   "detail": "Fatura tarihi 10.05.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-4cd054ed-774d-4233-9e2c-9dfe0cf0560f"
+   }
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Gül Gecikmiş Kolları",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a2ce431c-702e-4792-a73a-80b924f35556"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-af69ff96-0f60-498d-bbcb-7993e5c542bd",
+   "accountName": "Gül Gecikmiş Kolları"
+  }
+ ]
+}
