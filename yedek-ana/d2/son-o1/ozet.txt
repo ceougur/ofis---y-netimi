@@ -46,3 +46,33 @@
         not ok 1 - ölçü KDV ekranınınkiyle aynı: Hesaplanan değişti / İ arttı → var; İ azaldı ve K'ye kadar karşılanmadı → azalış satırı (O-1, S-DKSON-1 = A); karşılanmış azalış, mahsupsuz ay ve 
     not ok 1 - KTA-2 (b) — mahsuptan sonra değişmiş KDV ayı (S-DKD2-2 = A)
     taban ağacı yeniden temiz
+m1-azalis-kolu-yok: uygulandı
+    m1-azalis-kolu-yok fark:  1 file changed, 1 insertion(+), 1 deletion(-)
+    m1-azalis-kolu-yok UTC çıkış 1 # pass 3 # fail 9 # cancelled 0  düşen: son-o1 — m|son-o1 (h) �|son-o1 (g) �|
+    m1-azalis-kolu-yok IST çıkış 1 # pass 3 # fail 9 # cancelled 0  düşen: son-o1 — m|son-o1 (h) �|son-o1 (g) �|
+m2-karsilanmis-da-durdurur: uygulandı
+    m2-karsilanmis-da-durdurur fark:  1 file changed, 1 insertion(+), 1 deletion(-)
+    m2-karsilanmis-da-durdurur UTC çıkış 1 # pass 8 # fail 4 # cancelled 0  düşen: son-o1 — m|
+    m2-karsilanmis-da-durdurur IST çıkış 1 # pass 8 # fail 4 # cancelled 0  düşen: son-o1 — m|
+m3-mahsupsuz-ay-yok-sayilir: uygulandı
+    m3-mahsupsuz-ay-yok-sayilir fark:  1 file changed, 1 insertion(+), 1 deletion(-)
+    m3-mahsupsuz-ay-yok-sayilir UTC çıkış 1 # pass 11 # fail 1 # cancelled 0  düşen: son-o1 — m|
+    m3-mahsupsuz-ay-yok-sayilir IST çıkış 1 # pass 11 # fail 1 # cancelled 0  düşen: son-o1 — m|
+m4-onceki-yil-da-durdurur: uygulandı
+    m4-onceki-yil-da-durdurur fark:  1 file changed, 1 insertion(+), 1 deletion(-)
+    m4-onceki-yil-da-durdurur UTC çıkış 1 # pass 11 # fail 1 # cancelled 0  düşen: son-o1 — m|
+    m4-onceki-yil-da-durdurur IST çıkış 1 # pass 11 # fail 1 # cancelled 0  düşen: son-o1 — m|
+m5-tutar-ters-artti: uygulandı
+    m5-tutar-ters-artti fark:  1 file changed, 1 insertion(+), 1 deletion(-)
+    m5-tutar-ters-artti UTC çıkış 1 # pass 4 # fail 8 # cancelled 0  düşen: son-o1 — m|son-o1 (h) �|son-o1 (g) �|
+    m5-tutar-ters-artti IST çıkış 1 # pass 4 # fail 8 # cancelled 0  düşen: son-o1 — m|son-o1 (h) �|son-o1 (g) �|
+m6-esik-1-tl: uygulandı
+    m6-esik-1-tl fark:  1 file changed, 1 insertion(+), 1 deletion(-)
+    m6-esik-1-tl UTC çıkış 1 # pass 11 # fail 1 # cancelled 0  düşen: son-o1 — m|
+    m6-esik-1-tl IST çıkış 1 # pass 11 # fail 1 # cancelled 0  düşen: son-o1 — m|
+m7-K-sonrasi-mahsup-sayilmaz: uygulandı
+    m7-K-sonrasi-mahsup-sayilmaz fark:  1 file changed, 1 insertion(+), 1 deletion(-)
+    m7-K-sonrasi-mahsup-sayilmaz UTC çıkış 1 # pass 11 # fail 1 # cancelled 0  düşen: son-o1 — m|
+    m7-K-sonrasi-mahsup-sayilmaz IST çıkış 1 # pass 11 # fail 1 # cancelled 0  düşen: son-o1 — m|
+    mutasyon kopyası yeniden temiz
+04:38:53 BİTTİ; yük 1.38 1.24 1.04 1/149 25336; grup bellek 2974 MB

@@ -1,0 +1,277 @@
+TAP version 13
+# (node:23405) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A)
+    # Subtest: (a) Aralık alışı mahsuptan sonra iptal: DURDURUR ('60,00 TL azaldı'); adımlar izlenince Aralık 100, devir; yeni yılda 191 = 0, Ocak 40, 360 −340 — devirsiz eş aynı adımlarla aynı, adımsız S4 Ocak 100
+    not ok 1 - (a) Aralık alışı mahsuptan sonra iptal: DURDURUR ('60,00 TL azaldı'); adımlar izlenince Aralık 100, devir; yeni yılda 191 = 0, Ocak 40, 360 −340 — devirsiz eş aynı adımlarla aynı, adımsız S4 Ocak 100
+      ---
+      duration_ms: 689.321171
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:167:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        durdurur []
+        + actual - expected
+        
+        + []
+        - [
+        -   'kdv-mahsup-sonrasi-degisti'
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'kdv-mahsup-sonrasi-degisti'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:170:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: (b) dört yön: Hesaplanan artışı / azalışı, İndirilecek artışı / azalışı — dördü de DURDURUR (tabanda azalış kolu durdurmuyordu)
+    not ok 2 - (b) dört yön: Hesaplanan artışı / azalışı, İndirilecek artışı / azalışı — dördü de DURDURUR (tabanda azalış kolu durdurmuyordu)
+      ---
+      duration_ms: 2268.631991
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:192:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            'hes-artis': 'Hesaplanan KDV 100,00 TL iken 120,00 TL oldu (20,00 TL arttı)',
+            'hes-azalis': 'Hesaplanan KDV 100,00 TL iken 0,00 TL oldu (100,00 TL azaldı)',
+            'ind-artis': 'İndirilecek KDV 60,00 TL iken 80,00 TL oldu (20,00 TL arttı)',
+        +   'ind-azalis': null
+        -   'ind-azalis': 'İndirilecek KDV 60,00 TL iken 0,00 TL oldu (60,00 TL azaldı)'
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        hes-artis: 'Hesaplanan KDV 100,00 TL iken 120,00 TL oldu (20,00 TL arttı)'
+        hes-azalis: 'Hesaplanan KDV 100,00 TL iken 0,00 TL oldu (100,00 TL azaldı)'
+        ind-artis: 'İndirilecek KDV 60,00 TL iken 80,00 TL oldu (20,00 TL arttı)'
+        ind-azalis: 'İndirilecek KDV 60,00 TL iken 0,00 TL oldu (60,00 TL azaldı)'
+      actual:
+        hes-artis: 'Hesaplanan KDV 100,00 TL iken 120,00 TL oldu (20,00 TL arttı)'
+        hes-azalis: 'Hesaplanan KDV 100,00 TL iken 0,00 TL oldu (100,00 TL azaldı)'
+        ind-artis: 'İndirilecek KDV 60,00 TL iken 80,00 TL oldu (20,00 TL arttı)'
+        ind-azalis: ~
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:206:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:23405) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (c) karşılanmış azalış (Kasım alışı Kasım mahsubundan sonra, Aralık mahsubundan ÖNCE iptal): DURMAZ; devirli = devirsiz (Ocak 40, 191 0, 360 −280)
+    ok 3 - (c) karşılanmış azalış (Kasım alışı Kasım mahsubundan sonra, Aralık mahsubundan ÖNCE iptal): DURMAZ; devirli = devirsiz (Ocak 40, 191 0, 360 −280)
+      ---
+      duration_ms: 2646.709176
+      type: 'test'
+      ...
+    # Subtest: (c2) azalıştan sonra mahsupsuz ay (Aralık) varken YALNIZ 'mahsup yapılmamış' durdurur; Aralık mahsup edilince devir geçer, devirli = devirsiz
+    ok 4 - (c2) azalıştan sonra mahsupsuz ay (Aralık) varken YALNIZ 'mahsup yapılmamış' durdurur; Aralık mahsup edilince devir geçer, devirli = devirsiz
+      ---
+      duration_ms: 2310.834132
+      type: 'test'
+      ...
+    # Subtest: (d) iki ayda azalış (Kasım ve Aralık alışları Aralık mahsubundan SONRA iptal): tutar iki ayın toplamı 100,00; adımlar yürür; Aralık 140, yeni yılda 191 = 0, 360 −340 — devirsiz eş aynı
+    not ok 5 - (d) iki ayda azalış (Kasım ve Aralık alışları Aralık mahsubundan SONRA iptal): tutar iki ayın toplamı 100,00; adımlar yürür; Aralık 140, yeni yılda 191 = 0, 360 −340 — devirsiz eş aynı
+      ---
+      duration_ms: 553.322862
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:232:3'
+      failureType: 'testCodeFailure'
+      error: 'durdurmalı'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:235:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:23405) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (e) kilitli Aralık (Dönem Kilidi 31.12): ilk adım kilidi 30.11.2026'ya almak; adımlar yürür, devir
+    not ok 6 - (e) kilitli Aralık (Dönem Kilidi 31.12): ilk adım kilidi 30.11.2026'ya almak; adımlar yürür, devir
+      ---
+      duration_ms: 670.423342
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:246:3'
+      failureType: 'testCodeFailure'
+      error: 'durdurmalı'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:249:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (f) önceki yılın ayının azalışı (2025 Aralık mahsubundan sonra 2025 alışı iptal; 2026'da KDV yok): UYARIR ('10,00 TL azaldı'), durdurmaz, devir yapılır
+    not ok 7 - (f) önceki yılın ayının azalışı (2025 Aralık mahsubundan sonra 2025 alışı iptal; 2026'da KDV yok): UYARIR ('10,00 TL azaldı'), durdurmaz, devir yapılır
+      ---
+      duration_ms: 518.210566
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:258:3'
+      failureType: 'testCodeFailure'
+      error: 'uyarır ["aralik-mahsubu","yeniden-baslatma","erken-devir"]'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:263:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (f2) BAŞ MİMAR KARARI GEREKİYOR noktası — önceki yılın ayı, devredilen yılın mahsuplarından SONRA azalırsa: azalış devredilen yılın son mahsubunda (Aralık 2026) düşülecek tutar sayılır → DURDURUR ('10,00 TL azaldı')
+    not ok 8 - (f2) BAŞ MİMAR KARARI GEREKİYOR noktası — önceki yılın ayı, devredilen yılın mahsuplarından SONRA azalırsa: azalış devredilen yılın son mahsubunda (Aralık 2026) düşülecek tutar sayılır → DURDURUR ('10,00 TL azaldı')
+      ---
+      duration_ms: 683.846115
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:273:3'
+      failureType: 'testCodeFailure'
+      error: 'durdurur []'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:277:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (i) eşik: 0,01 TL'lik azalış da DURDURUR ('60,01 TL iken 60,00 TL', '0,01 TL azaldı')
+    not ok 9 - (i) eşik: 0,01 TL'lik azalış da DURDURUR ('60,01 TL iken 60,00 TL', '0,01 TL azaldı')
+      ---
+      duration_ms: 540.982096
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:290:3'
+      failureType: 'testCodeFailure'
+      error: 'durdurmalı'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:293:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:23405) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (j) devirden ÖNCE Ocak mahsubu yapılmış (azalış Ocak mahsubunda düşüldü): DURMAZ; devirli = devirsiz (Ocak 100, 191 0, 360 −340)
+    ok 10 - (j) devirden ÖNCE Ocak mahsubu yapılmış (azalış Ocak mahsubunda düşüldü): DURMAZ; devirli = devirsiz (Ocak 100, 191 0, 360 −340)
+      ---
+      duration_ms: 2701.355302
+      type: 'test'
+      ...
+    1..10
+not ok 1 - son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A)
+  ---
+  duration_ms: 13585.156647
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:166:1'
+  failureType: 'subtestsFailed'
+  error: '7 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: son-o1 (h) — Devri Yenile: oturumda mahsuptan sonra azalan İndirilecek KDV Bitir'i durdurur
+    # Subtest: (h) devir (temiz) → Yenile oturumunda Aralık alışı iptal → Bitir'in nedenlerinde 'kdv-mahsup-sonrasi-degisti' ve '60,00 TL azaldı'
+    not ok 1 - (h) devir (temiz) → Yenile oturumunda Aralık alışı iptal → Bitir'in nedenlerinde 'kdv-mahsup-sonrasi-degisti' ve '60,00 TL azaldı'
+      ---
+      duration_ms: 1823.840594
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:311:3'
+      failureType: 'testCodeFailure'
+      error: 'Bitir bu nedenle durmalı: {"id":"yenile-2026-68f23bc9","company":"sirket-001","yil":"2026","kesim":"2026-12-31","oncekiCalisma":"devir-2026-d5d4ad2b","yeniCalisma":"devir-2026-800c1516","state":"done","asama":"yeniden-baslatma-bekliyor","startedAt":"2027-01-05T07:00:00.000Z","finishedAt":"2027-01-05T07:00:00.000Z","sonGun":"2027-01-05T09:00:00.000Z","yedek":"2026-12-11T03-00-14-632Z-devri-yenile-oncesi-2026","kaynak":"2026-12-11T03-00-14-143Z-devir-oncesi-2026","uyari":"Bu yılın beyannamesi verildiyse ya da e-Defter beratı yüklendiyse burada yapacağınız düzeltme yasal defterinizi ve beyannamenizi değiştirmez; düzeltme beyannamesi gerekebilir. Mali müşavirinizle görüşün.","oturum":null,"canli":{"once":"af00a7a0228374a981373df378837cb6fef33a3c52fe828b2d751112a6ce8532:f731071b53902e9d7f9e1d1af71031f1055871032856bd3803a9b527f68e837b","sonra":"af00a7a0228374a981373df378837cb6fef33a3c52fe828b2d751112a6ce8532:c32204510e'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:322:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 2 - son-o1 (h) — Devri Yenile: oturumda mahsuptan sonra azalan İndirilecek KDV Bitir'i durdurur
+  ---
+  duration_ms: 1824.067768
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:310:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: son-o1 (g) — 2.5.1'in gerçek koduyla üretilmiş veri: mahsuptan sonra silinmiş Aralık alışı devri durdurur
+    # Subtest: (g) 2.5.1 verisi → ön izleme DURUR ('60,00 TL azaldı'); adımlar izlenince Aralık 100, devir; yeni yılda 191 = 0, Ocak 40, 360 −340
+    not ok 1 - (g) 2.5.1 verisi → ön izleme DURUR ('60,00 TL azaldı'); adımlar izlenince Aralık 100, devir; yeni yılda 191 = 0, Ocak 40, 360 −340
+      ---
+      duration_ms: 335.687725
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:333:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        []
+        + actual - expected
+        
+        + []
+        - [
+        -   'kdv-mahsup-sonrasi-degisti'
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'kdv-mahsup-sonrasi-degisti'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:345:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 3 - son-o1 (g) — 2.5.1'in gerçek koduyla üretilmiş veri: mahsuptan sonra silinmiş Aralık alışı devri durdurur
+  ---
+  duration_ms: 335.897381
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/o1-mut/test/devir-son-o1-kdv-azalis-252.test.mjs:332:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..3
+# tests 12
+# suites 3
+# pass 3
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16339.784526
