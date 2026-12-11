@@ -1,6 +1,12 @@
-# CARİ KÂHİNİ BAKIMI 40 — rapor (TASLAK)
+# CARİ KÂHİNİ BAKIMI 40 — rapor
 
-Durum: taslak; bölümler yazıldıkça commit edilir.
+## Sonuç
+Kâhin, karar girdisinin 1.1–1.7 ve §2 maddeleriyle bakımdan geçti. Önce kural yorumu yazıldı (KARARLAR §52 Y40-1 … Y40-10, c8922117a), kod ondan sonra geldi. Ç7b açıldı: parası geri verilen iadede kart değişmiyor; tam iadede gösterilen ve kartta tutar 0. Kilitten sonra kilitli döneme düşen taksitli faturaya yazılan iade faturanın KENDİ kartının açık taksitlerini kapatıyor; artanı en eski borca gidiyor. Kilit kalkınca ya da geri alınınca kart küçülüyor; yeniden konunca aynı taksitlere geri büyüyor. Kilitli hâlde kartın kendi hesabı 2.5.1'deki gibi. S-DKUD4586E-1 = B sınıfı BİLİNEN SINIF diye SUS.
+Elle beklenenlerle 24 yeni senaryo yazıldı (k40-01 … k40-24); d71, d80 ve d82'nin elle tabloları değişti.
+Öz test bütün mutantları kapsıyor. Son hâli TZ=UTC'de geçti: 20923/20923, çıkış 0, tek parça 6,6 dk. Bu, tam mutasyonun UTC koşusu. TZ=Europe/Istanbul'da §15'ten önceki hâli 19135/19135 geçti; son hâlin İstanbul tam koşusu ana oturumda. Son hâlde yeni giren parçalar (yeni mutantlar, k40-24, rastgele §15) İstanbul'da ayrıca koşuldu.
+Yeni mutantlar 459–469 iki TZ'de 11/11 yakalandı; yaşayan mutant yok. Eski kâhin yeni ve değişen 27 senaryonun hepsinde iki TZ'de kırmızı. G3'te 338 koşuda beklenmeyen fark çıkmadı.
+Rastgele k40 bölümü (20 tohum × 60 işlem) iki TZ'de 1764/1764 geçti. 9 tohumda "1.6 ADAYI" görüldü: iadeden SONRA yazılmış bağsız tahsilat varken kilit kalkınca kartın Toplam'ı (ve Mevcut Borç'ta 'Taksitte') "yazıldığı an" okumasıyla "kalktığı an" okuması arasında farklı. Bakiye, gecikmiş, Kalan ve fatura açığı iki okumada aynı; k40-24 ve mutant 469 bu farkı sabitliyor, sınıflama ana oturumda.
+KULLANICIYA SORULMALI madde yok. İki BAŞ MİMAR KARARI GEREKİYOR maddesi var.
 
 ## Madde madde yorum (girdi 1.1–1.7, §2) — kural metni `test/bagimsiz/cari/KARARLAR.md` §52 Y40-1 … Y40-10 (koddan ÖNCE yazıldı, commit c8922117a)
 - **1.1 Ç7b açılır** (BAŞ MİMAR + karar (4) 2B-S3 = A + S238 = A): büyük kısmı ZATEN VARDI (§36 Y24-4 / Y24-5 — S234 "fatura" planı vadesi en önce gelen açık taksitten küçültür, fazlası carinin avansı; iptal aynı taksitlere geri büyütür). Yeni: (a) parası geri verilen iade (`geri: nakit`) — 2B-S3'ün kendi cümlesi "kart değişmez": kart aynen, iade taksit kapatmaz, C13.4 (11) Ç7b susması KALKTI; (b) Y23-6 (ii) gösterim: iadesi olan taksitli faturada iki okumanın AYNI çıktığı yer (kendi açık 0 → gösterilen 0, kartta 0) DEĞERLE; kendi açık > 0 ve 'Taksitte' bayrağı SUS (BAŞ MİMAR KARARI GEREKİYOR — görünüm, para değil); (c) fazlası avans (2B-S3) — Y24-4'te zaten var, mutant 466 ile korunur.
@@ -58,6 +64,7 @@ SUS'a DÖNEN (yalnız yeni senaryolarda): k40-22 `k1:cari:PK3:gecikmis` (15.02),
 | d71-c5c-mahsup-kilit-komsular | 2027-01-15 | EK, IK, M, M0, SK, SS | M 0; M0 600; SK 0; IK 0; EK 0 | M 10.000; M0 600; SK 600; IK 300; EK 0; SS 500 | 462, 463, 464, 465 | G3 — değişen beklenti (aşağıda) |
 | d80-c5c-s-kldk-2-kilit-kalkinca-sus | 2027-01-15 | S | S 300 | S 600 | 463 | G3 — değişen beklenti (aşağıda) |
 | d82-c5c-fazla-odeme-taksitli-fatura-iadesi | 2027-01-15 | P, R | P 0; R 0 | P -350; R -350 | 461, 466 | G3 — değişen beklenti (aşağıda) |
+| k40-24-c5c-1-6-adayi-iadeden-sonra-bagsiz-tahsilat-kilit-kalkar (kurgu ayrı: F 900 = 3 × 300, 19.12 bağsız 300, kilit 31.12, 04.01 iade 2 adet + aynı gün iadeden SONRA bağsız 300; k1 kilitli / k2 kilit kalkar / k3 yeniden kilit) | 2027-02-15 | Z | Z 0 (k1 / k2 / k3) | Z −300 (k1 / k2 / k3); FZ açık 0, kart Kalan 0; kart Toplam k1 900, k2 300, k3 900 | 469 | 'kilidin kalktığı an' okuması (04.01 tahsilatı taksit 2'yi kapatmış sayılır, yalnız taksit 3 kesilir) k2 Toplam'ı 600 yapar → 469 kırmızı; bakiye ve gecikmiş iki okumada aynı, değeri yalnız Toplam ayırır; `elleBelirsiz` ['1.6 ADAYI','FZ:toplam'] |
 
 Not (ders 38 — kırmızının nedeni): 461 ve 466 elle tabloyu iki biçimde kırmızıya çevirir — d82'de değerle (SIR / SIP açık 300 → 0: artanın gittiği iade belgesi açığı kaybolur), k40'ta carinin gecikmişi tanımsız olur (artan düşünce açık kalemler bakiyeyi tutmaz → C16.4 susması). 467 k40-01 G'de kart Toplam 900 → 600 (beklenen neden) + C13.4 (11) susması. 468 SUS kümesinde: `elleYok` anahtarı yazılır (k40-22 PK3, k40-23 PK2 gecikmiş 1.300).
 
@@ -82,8 +89,108 @@ Not (ders 38 — kırmızının nedeni): 461 ve 466 elle tabloyu iki biçimde k�
 - Ç7b'nin değer verdiği ESKİ senaryolar: d8 (Y40-1 (b) gösterim) ve d82 (R cari, TFP / TFR gösterim). Eski elle senaryolarda geri ödenen iadeli taksitli fatura yok (Y40-1 (a) yalnız k40-01 G'de).
 - Sınıflayıcı nasıl karar verir (ders 6 — sınıf adına güvenilmez): anahtar ancak (i) senaryo d71 / d80 / d82 ise, (ii) `kart:fatura:<F>` ve F iadesi olan taksitli fatura ve anahtar tabanda YOKSA, (iii) `fatura:<F>:gosterilen / kartta` = 0 ve tabanda YOKSA, (iv) sahibi cari kilit adımında bakım 40 kuralına girmişse (iz kc40) ya da (v) tabanda o cari Y35-13 / S-KLDK-2 / C13.4 (11) / Ç7b SUS'undaysa sınıflı; gerisi BEKLENMEYEN. Bu koşuda (iv) ve (v) hiç kullanılmadı (eski elle senaryolarda değişen cariler hep d71 / d80 / d82'de).
 
-## SÜREN KOŞU
-- kc40-oz-test-utc-2: GEÇTİ 19135/19135, çıkış 0 (15:07–15:14 UTC). İlk koşu kc40-oz-test-utc: 23 başarısız (hepsi G1 — k40 adım sırası; düzeltildi)
-- kc40-oz-test-ist GEÇTİ 19135/19135; yeni mutant ve eski kâhin koşuları iki TZ bitti (ANA YANIT bölümü)
-- G3 iki TZ bitti (BEKLENMEYEN 0)
-- kc40-oz-test-utc-3 (rastgele §15 + k40-24 + mutant 469 ile; bu koşu aynı zamanda TAM MUTASYON UTC) — başlangıç 15:29 UTC — kanıt /root/destek-ortam/kc40/kanit → docs/kanit/2026-12-11/kc40-*
+## Son hâl — öz test, yeni mutantlar, eski kâhin (rastgele §15 + k40-24 + mutant 469 eklendikten sonra; commit 5f2a549f9; kanıt f477935fd)
+| Koşu | TZ=UTC | TZ=Europe/Istanbul |
+|---|---|---|
+| Öz test = TAM MUTASYON (elle tablolar + ≥ 200 BÜTÜN mutantlar + değişmez bölümleri + §15) | `kc40-oz-test-utc-3` GEÇTİ 20923/20923, çıkış 0, 394,9 sn | ana oturumda (görev metni gereği); §15'ten önceki hâli `kc40-oz-test-ist` 19135/19135, çıkış 0, 386,5 sn |
+| Yeni mutantlar 459–469 | `kc40-yeni-mutant-utc-2` 11/11, YAŞAYAN 0, çıkış 0, 15,2 sn | `kc40-yeni-mutant-ist-2` 11/11, YAŞAYAN 0, çıkış 0, 15,5 sn (çıktı UTC ile aynı) |
+| Eski kâhin k40-24'te | `kc40-eski-kirmizi-utc-2` 1/1 KIRMIZI | `kc40-eski-kirmizi-ist-2` 1/1 KIRMIZI (aynı) |
+| Rastgele k40 (§15 tek başına, `kc40-arac/bolum15.py`) | `kc40-rastgele-k40-utc` 1764/1764, çıkış 0, 4 sn | `kc40-rastgele-k40-ist` 1764/1764, çıkış 0, 3,9 sn (çıktı UTC ile aynı) |
+
+Tam mutasyon parça tablosu (TEST BÖLME): tek parça, çünkü ölçülen süre 6,6 dk ve 30 dk sınırının altında.
+| Parça | TZ | Koşu adı | Sonuç | Çıkış | Süre |
+|---|---|---|---|---|---|
+| 1 / 1 (bütün mutantlar) | UTC | kc40-oz-test-utc-3 | 20923/20923, "YAKALANMADI" 0 | 0 | 394,9 sn |
+
+- 469: k40-24 k2 kart Toplam 300 → 600; kırmızının nedeni beklenen (ders 38).
+- Eski kâhinin k40-24 kırmızısı: Y35-13 (c) gereği cari SUS — "C13.4 (11) … kilitten sonra kilitli dönemdeki faturaya bağlı iade".
+- Yaşayan mutant: YOK.
+
+## Rastgele bölüm (üretici `--tur k40`, öz test §15)
+- Kurgu: tohum 1–20 × 60 işlem; tohum başına yaklaşık 0,2 sn (20 tohum 4 sn).
+  - Bugün 25.01 / 15.02 / 15.03 / 15.04.2027 arasından seçilir.
+  - Her cari için:
+    - Aralık'ta taksitli fatura (2–4 taksit); %15 olasılıkla düz fatura + Mevcut Borç kartı.
+    - %50 eski borç ya da kilitten önce bağsız tahsilat.
+    - İade: %70 kilitten sonra, %20 kilitten önce yazılmış, %10 yok; bunun %25'i kilit kalkınca iptal.
+    - %30 olasılıkla kilitten sonra bağsız tahsilat.
+  - Adım sırası:
+    - Kilit 31.12, sonra k1.
+    - Kilit kaldırılır ya da 30.11 / 15.12'ye geri alınır, sonra k2.
+    - İptaller yapılır, sonra k2b.
+    - Kilit yeniden konur, sonra k3.
+- Değişmezler (1764 denetim):
+  - (a) Çökmez.
+  - (b) k1 / k2 / k2b / k3'te bakiye, kilit adımları çıkarılmış kopyayla aynı.
+  - (c) k1'de kilitten sonraki iadeli taksitli faturanın kart Toplam'ı = fatura tutarı.
+  - (d) k2'de kilit faturayı kapsamıyorsa carinin bütün anahtarları kilitsiz kopyayla aynı.
+  - (e) k3, iptalsiz carilerde k1 ile aynı; iptalli carilerde iade + iptal çıkarılmış kopyayla aynı (ortak anahtarlar).
+  - (f) "S-DKUD4586E-1" BİLİNEN SINIF satırı çıkmaz.
+- 1.6 ADAYI: 9 tohumda (1, 2, 4, 6, 7, 9, 13, 19, 20).
+  - Hepsinde tetikleyici aynı: kilitten sonra, iadeden SONRA (aynı gün ya da sonra), kilit kalkmadan önce yazılmış bağsız tahsilat.
+  - Farklı anahtarlar yalnız k2 / k2b'de: `kart:fatura:<F>:toplam`, Mevcut Borç'ta `kart:<K>:toplam` ve `fatura:<F>:taksitte`.
+  - Bakiye, gecikmiş, Kalan ve fatura açığı iki okumada aynı.
+  - Kâhin girdi 1.3'e göre "yazıldığı an" değerini yazıyor, satırı '1.6 ADAYI' etiketiyle listeliyor.
+  - Elle karşılığı k40-24'te; ters okuma mutant 469.
+
+## KULLANICIYA SORULMALI
+YOK. Para / kapama sorusu çıkmadı: iki okumada bakiye, gecikmiş ve açık aynı, yalnız kart Toplam ayrışıyor; o da girdi 1.3'te "yazıldığı an" diye yazılı.
+
+## BAŞ MİMAR KARARI GEREKİYOR
+1. Y23-6 (ii) 'Taksitte' bayrağı: iadesi olan taksitli faturada kendi açığı > 0 iken liste 'Taksitte' mi göstermeli? Kâhin bu anahtarı belirsiz bırakıyor (d82 TFR ve k40 iadeli faturalar). Gösterim konusu, para değil.
+2. 1.6 ADAYI tetikleyicisinin sınıflaması (Y40-6): kilit kalkınca küçülme planı hangi andan kurulmalı? Kâhin "yazıldığı an"ı yazıyor. Program "kalktığı an"ı kullanıyorsa fark yalnız kart Toplam / 'Taksitte' gösteriminde çıkar (k40-24 k2: 300 ↔ 600). Ana oturum sınıflar.
+
+## SONRAKİ SÜRÜME (programı değiştirmeyen; 20.11 kuralı)
+- d82 SIP beklentisi 2.5.3'te düzeltilecek (S-D82-1 = A); bu bakımda AYNEN kaldı.
+- '1.6 ADAYI' / BİLİNEN SINIF etiketini düşüren bir mutant elle DEĞERLERLE yakalanamaz; yalnız `elleYok` / `elleBelirsiz` ile yakalanır (468 böyle yakalanıyor).
+- Rastgele üreticide eksik yollar: kart tahsilatının RET yolu, kilidin ileri alınması, iki iade + ilkinin iptali (bu sonuncusu yalnız elle k40-22 / k40-23'te).
+- Alt dünyadaki `_kc40_plan_simdi` "kalktığı an"a yaklaşık bir okuma; yalnız karşılaştırma etiketi için kullanılıyor.
+- Y24-9 (iv): küçülmeyle 0'a inen taksit satırları `elleYok` olarak kaldı.
+- Eski kâhin kopyası `git archive` ile alındı. Kâhin Python ve sürüm etiketi okumuyor, bu yüzden fark etmez; yine de bir sonraki bakımda `git worktree add --detach` ile alınmalı (BELLEK GRUBU kuralı).
+
+## DENENMEYEN
+- Madde 1.5'in kendisi ve ters mutantı: kilitli hâlde kartın kendi tahsilat sınırı ve önerilen taksit dilde yok. Kâhin kartın kendi kalanını yazıyor, sınır / RET yolunu denetlemiyor.
+- 1.3'ün taksitli faturanın KENDİ kartına kart tahsilatı yolu: Y40-10 gereği bağsız tahsilatla uyarlandı.
+- S-KTA2-1, yani 2.5.1'in yazdığı iade verisi: kâhin sürüm verisi taşımıyor.
+- Devirli dosya: kâhin dilinde devir adımı yok.
+- TZ farkı: tarihler gün düzeyinde, iki TZ çıktısı bayt bayt aynı. Ayın / yılın sınır saatleri ayrıca denenmedi.
+- Son hâlin İstanbul tam mutasyonu (öz testin tamamı): görev gereği ana oturumda.
+- Program ile kâhin karşılaştırması (`npm run test:kahin-cari`): ana oturumda.
+
+## OKUNAN DOSYALAR (bağımsızlık denetimi için; hepsi görev metninin izin verdiği yerler)
+- `docs/devir/2.5.2-DEVAM/kc40-istem.txt` (tamamı) ve `docs/devir/2.5.2-DEVAM/kc40-kararlar.md` (tamamı; 67–84 ve 98–140 yeniden).
+- `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` (1–120). CLAUDE.md oturumla yüklendi.
+- `test/bagimsiz/cari/KARARLAR.md`:
+  - başlık listesi (grep) ve 'KS35-1', 'Y23-6', 'Y40-3', 'Y37-7', 'G3' aramaları (python, satır satır);
+  - satırlar 366–382, 920–968, 4612–4650, 5115–5140, 5236–5262, 5274–5333, 5765–5778, 7295–7323, 7330–7337, 7364–7382, 7405–7430, 7489–7707, 7698–7760 (kendi §52 eklerim dahil).
+- Kendi kâhin dosyalarım:
+  - `test/bagimsiz/cari/model.py` (7148–7240 ve kendi değiştirdiğim bölümler);
+  - `oz-test.py` (1–125, 427–540, 626–640, 721–760, 900–916; argv / environ grep);
+  - `uretici.py` (1–45, 672–830);
+  - `README.md` ('oz-test' geçen satırlar);
+  - `senaryolar/` (d79, d80, d82, d71 ve kendi k40 dosyalarım);
+  - `kos.mjs` (yalnız 'oz-test / uretici / TZ / python' grep'i; koşulmadı, değişmedi).
+- `docs/erp/MUHASEBELESTIRME-KURAL-KITABI-EK-2B.md`: madde 32 / 35 / 2B-S3 yerini bulma aramaları, 110–150, 228–236.
+- `test/bagimsiz/muhasebe/README.md`: yalnız İ16-12 geçen satırlar (2686, 2763, 2791, 2834); OKUNDU, YAZILMADI.
+- `/root/destek-ortam/yuk-kilit.sh` (head -30).
+- Kendi araçlarım: `/root/destek-ortam/kc40/arac/*`.
+- OKUNMAYANLAR: `server/`, `client/`, `bulut/`, `packaging/`, `tools/` (kanit.mjs yalnız çalıştırıldı), programın testleri, öbür kâhinler, YAPIM-ASAMASI.json, BILINEN.json, iş listeleri, öbür `docs/devir/**`, başka ajanların kanıtı.
+
+## DEĞİŞEN YOLLAR (taban f7beac70c'ye göre)
+- `test/bagimsiz/cari/model.py`, `oz-test.py`, `uretici.py`, `KARARLAR.md` (§52).
+- `test/bagimsiz/cari/senaryolar/k40-01 … k40-24` (yeni) ve `d71-…`, `d80-…`, `d82-…` (elle tablo).
+- `docs/kanit/2026-12-11/kc40-*` (ham çıktılar) ve `docs/kanit/2026-12-11/kc40-arac/` (kirmizi.py, yeni-mutant.py, g3.py, bolum15.py, sirala.py, uret.py, denetle.py).
+- `docs/devir/2.5.2-DEVAM/kc40-rapor.md`.
+- Başka yol yok. YAPIM-ASAMASI.json, BILINEN.json ve kos.mjs değişmedi.
+
+## COMMIT LİSTESİ (eskiden yeniye)
+c8922117a KARARLAR §52 (koddan önce) · d5399f4a8 kurallar + 23 senaryo + d71/d80/d82 + mutantlar 459–468 · d3d6cabfd rapor taslağı · 4dc29ed33 KARARLAR kod sırasında netleşen + SÜRÜCÜ İÇİN · 274a6def7 adım adı düzeltmesi · 7e0b62bd8 k40 adım sırası (G1) · 1e83c05f2 / 07d5413e6 SÜREN KOŞU · 762419518 / 1486c1639 rapor bölümleri · 00b185baa Kanıt (ANA YANIT) · a073b64bf rapor ANA YANIT · aec576139 Kanıt G3 · 5f2a549f9 rastgele bölüm + k40-24 + 469 · f477935fd Kanıt (tam mutasyon UTC, rastgele / mutant / eski iki TZ) · (bu rapor commit'i)
+
+## ANA OTURUMUN YENİDEN KOŞACAĞI KOMUTLAR (çalışma kökünden; `KANIT_DIR` ve `TMPDIR` kendi klasörüne; eski kopya: `git worktree add --detach <klasör> f7beac70c`)
+- Öz test / tam mutasyon, UTC (394,9 sn): `TZ=UTC node tools/kanit.mjs kos kc40-oz-test-utc -- python3 -I -B test/bagimsiz/cari/oz-test.py`
+- Öz test / tam mutasyon, İstanbul (yaklaşık 6,5–7 dk): `TZ=Europe/Istanbul node tools/kanit.mjs kos kc40-oz-test-ist -- python3 -I -B test/bagimsiz/cari/oz-test.py`
+- Yeni mutantlar 459–469 (yaklaşık 15 sn / TZ): `TZ=<tz> node tools/kanit.mjs kos kc40-yeni-mutant -- python3 -I -B docs/kanit/2026-12-11/kc40-arac/yeni-mutant.py test/bagimsiz/cari`
+- Eski kâhin kırmızısı, 27 senaryo (1 sn altı): `TZ=<tz> node tools/kanit.mjs kos kc40-eski-kirmizi -- python3 -I -B docs/kanit/2026-12-11/kc40-arac/kirmizi.py <eski>/test/bagimsiz/cari test/bagimsiz/cari/senaryolar/k40-*.json test/bagimsiz/cari/senaryolar/d71-*.json test/bagimsiz/cari/senaryolar/d80-*.json test/bagimsiz/cari/senaryolar/d82-*.json`
+- G3, 338 koşu (36 sn): `TZ=<tz> node tools/kanit.mjs kos kc40-g3 -- python3 -I -B docs/kanit/2026-12-11/kc40-arac/g3.py <eski>/test/bagimsiz/cari test/bagimsiz/cari`
+- Rastgele k40 §15 (4 sn): `TZ=<tz> node tools/kanit.mjs kos kc40-rastgele -- python3 -I -B docs/kanit/2026-12-11/kc40-arac/bolum15.py test/bagimsiz/cari`
+- Program ↔ kâhin: `npm run test:kahin-cari` (ana oturum; süresi burada ölçülmedi).
