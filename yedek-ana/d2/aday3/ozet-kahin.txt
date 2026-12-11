@@ -16,3 +16,4 @@
 16:05:01 BAŞLA a3-muh-model-UTC (TZ=UTC) yük 2.39 2.47 2.03; grup bellek 8148 / 13674 MB
 16:06:23 BİTTİ a3-muh-model-UTC çıkış 0; [kanit] a3-muh-model-UTC: GEÇTİ · çıkış 0 · 380/380 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 8159 / 13674 MB
 16:06:25 BAŞLA a3-okuyan-UTC (TZ=UTC) yük 2.01 2.33 2.01; grup bellek 8158 / 13674 MB
+16:06:57 BİTTİ a3-okuyan-UTC çıkış 0; [kanit] a3-okuyan-UTC: GEÇTİ · çıkış 0 · 126/126 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 8482 / 13674 MB
