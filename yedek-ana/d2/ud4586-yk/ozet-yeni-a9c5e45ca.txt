@@ -8,3 +8,10 @@
     # skipped 0
     # todo 0
 10:47:15 BAŞLA ud4586-yk-yeni-IST (TZ=Europe/Istanbul) yük 1.83 0.65 0.68; grup rss 549 MB, kullanım 12600 / 13674 MB
+10:47:36 BİTTİ ud4586-yk-yeni-IST çıkış 0; [kanit] ud4586-yk-yeni-IST: GEÇTİ · çıkış 0 · 33/33 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit a9c5e45 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup rss 1 MB, kullanım 12022 / 13674 MB
+    # tests 33
+    # pass 33
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
