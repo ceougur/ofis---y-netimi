@@ -1,0 +1,53 @@
+TAP version 13
+# (node:25733) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# MM1 oturum: {"id":"yenile-2026-89eec470","state":"oturum"}
+# \# MM1 fatura: {"id":"invoice-e3186131-4a3d-456b-8d66-5610088c3524","number":"GEC-1"}
+# \# MM1 oturumda 28.12 faturası: 1
+# \# MM1 bitir state: stopped
+# \# MM1 nedenler: [{"baslik":"Ön Denetim Devri Durdurdu","neOldu":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).","guvence":"Verileriniz değişmedi.","neYapmali":["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.","Ön İzleme'yi yeniden başlatın.","Durduran neden kalmayınca devri yeniden onaylayın."]},{"baslik":"Mahsuptan Sonra Değişen KDV Ayı Var","neOldu":"Aralık 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: İndirilecek KDV 0,00 TL iken 100,00 TL oldu (100,00 TL arttı).","guvence":"Verileriniz değişmedi.","neYapmali":["Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin.","Aralık 2026'yı yeniden mahsup edin.","Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."]}]
+# \# MM1 arşiv satırı: {"row":{"year":"2026","cutoff":"2026-12-31","runId":"devir-2026-41b72c29","sha256":"931df43793fc3c448261eef67d5f674a8f0bff9929be7547f174a89022869019","size":1593344,"schemaVersion":67,"createdAt":"2027-01-05T07:00:00.000Z","createdBy":"Ofis yöneticisi","backup":"2026-12-11T01-17-29-744Z-devir-oncesi-2026","ledgerRule":"2.5.0-defter","dir":"arsiv/2026","companyId":"sirket-001","companyLabel":"001 · Şirket 1","open":false,"status":"unverified","statusLabel":"Denetlenmedi","fileSize":1593344,"yenile":{"mumkun":true,"durum":"hazir","neden":null}},"sonYenile":null}
+# \# MM1 kapanan oturum adresi: {"status":404,"hata":"Devir düzeltme oturumu bulunamadı ya da kapanmış; Yıl Sonu Devri'nde Devri Yenile ile yeni oturum açın.","kod":"devir-renew-missing"}
+# \# MM1 arşivde 28.12 faturası: {"status":200,"adet":0,"hata":""}
+# \# MM1 yeni oturumda 28.12 faturası: 0
+# Subtest: MM-1 yeniden üretimi
+    # Subtest: Bitir ön denetimde durunca oturuma girilen düzeltme
+    not ok 1 - Bitir ön denetimde durunca oturuma girilen düzeltme
+      ---
+      duration_ms: 1616.158057
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/mm1-kok/test/mm1-yeniden.test.mjs:26:3'
+      failureType: 'testCodeFailure'
+      error: "ileti 'Verileriniz değişmedi' der"
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/mm1-kok/test/mm1-yeniden.test.mjs:54:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 1 - MM-1 yeniden üretimi
+  ---
+  duration_ms: 1617.160903
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/mm1-kok/test/mm1-yeniden.test.mjs:25:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1907.99931

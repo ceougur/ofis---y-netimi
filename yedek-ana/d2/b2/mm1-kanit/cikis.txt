@@ -1,0 +1,2 @@
+Europe/Istanbul cikis=1
+UTC cikis=1
