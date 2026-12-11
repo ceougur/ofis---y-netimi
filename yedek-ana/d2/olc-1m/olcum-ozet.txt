@@ -1,0 +1,4 @@
+07:39:09 P kopyası hazır (3.0G); yük 3.71 4.43 4.62; grup bellek 8736 / 13674 MB; disk boş 30G
+07:39:35 BAŞLA hazırlık 001; yük 3.68 4.37 4.59; grup bellek 8718 / 13674 MB; disk boş 30G
+07:43:19 BİTTİ hazırlık çıkış 1;     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)  Node.js v22.23.5 ; yük 5.29 4.87 4.75; grup bellek 7535 / 13674 MB; disk boş 30G
+07:47:14 BAŞLA hazırlık 001; yük 3.32 4.13 4.48; grup bellek 7513 / 13674 MB; disk boş 30G

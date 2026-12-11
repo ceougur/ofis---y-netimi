@@ -7,3 +7,4 @@
 07:24:08 BAŞLA tohum 7 yük 5.31 5.26 4.66
 07:28:01 BİTTİ tohum 5 çıkış 0; tolerans 5128; Tohum 5: 5000 işlem, 5002 doğrulama, 1174 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 2041.1 sn
 07:28:01 BAŞLA tohum 8 yük 4.81 4.87 4.61
+07:52:32 BİTTİ tohum 7 çıkış 0; tolerans 1860; Tohum 7: 5000 işlem, 5002 doğrulama, 1198 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 1703.5 sn
