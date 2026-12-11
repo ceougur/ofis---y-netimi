@@ -31,6 +31,9 @@ import { tmpdir } from "node:os";
 import { describe, it } from "node:test";
 import { boot } from "./banka-210-ortak.mjs";
 import { CURRENT, bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
+import { K as KESIM } from "./fixtures/devir-d4b1-ortak.mjs";
+import { devirliKur } from "./fixtures/devir-d4a-yeni-yil.mjs";
+import { removeTestDir } from "./helpers.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const NOW = { time: "2027-01-15T10:00:00+03:00", fixed: true };
@@ -59,7 +62,7 @@ const cariTahsilat = (api, C, date, amount) =>
 // Veriyi kurar. tahsil: kart tahsilatları (10.12); bagsiz: [[gün, tutar]] carinin bağsız tahsilatları (kilitli dönemde); diger: eski borç D (01.11) tutarı; sonra: [[gün, tutar]] kilitten SONRA
 // açılan açık hesap faturaları; adet: iadenin adedi; taksit: kartın taksit sayısı (adet × 300); lockFirst: kilit iadeden ÖNCE (false → iade kilitsiz yazılır, kilit sonra); iadeAdet0: Düzenle
 // adımı için ilk adet (verilirse iade önce bu adetle yazılır).
-async function kur(api, { tahsil = [300], bagsiz = [], diger = 0, sonra = [], adet = 3, taksit = 3, lockFirst = true } = {}) {
+async function kur(api, { tahsil = [300], bagsiz = [], diger = 0, sonra = [], adet = 3, taksit = 3, lockFirst = true, iade = true, odeme = {}, onceIade = null } = {}) {
   const ids = {};
   ids.C = (await okOf("cari", api.post("/api/workspace/accounts", { name: "Kart İade Kilit Aşan", type: "customer", registeredOn: "2026-10-01" }))).id;
   if (diger) ids.D = (await sale(api, ids.C, "2026-11-01", diger)).id;
@@ -76,10 +79,14 @@ async function kur(api, { tahsil = [300], bagsiz = [], diger = 0, sonra = [], ad
   if (lockFirst) await lockTo(api, "2026-12-31");
   ids.G = [];
   for (const [date, amount] of sonra) ids.G.push((await sale(api, ids.C, date, amount, 1, "Sonraki Hizmet")).id);
-  ids.R = (await okOf("iade", api.post("/api/workspace/invoices", { kind: "sale_return", accountId: ids.C, originalId: ids.F, issueDate: "2027-01-10", lines: [{ originLineId: ids.line, qty: adet }], payment: {}, force: true }))).id;
+  if (onceIade) await onceIade(ids);
+  if (!iade) return ids;
+  ids.R = await iadeYaz(api, ids, adet, odeme);
   if (!lockFirst) await lockTo(api, "2026-12-31");
   return ids;
 }
+const iadeYaz = async (api, ids, adet, odeme = {}) =>
+  (await okOf("iade", api.post("/api/workspace/invoices", { kind: "sale_return", accountId: ids.C, originalId: ids.F, issueDate: "2027-01-10", lines: [{ originLineId: ids.line, qty: adet }], payment: odeme, force: true, cashForce: true }))).id;
 // Okuma: veri tabanı (kartın toplamı, taksitleri) + taksit kartı (API) + fatura kartları + cari kartı + Alacak Yaşlandırma (carinin satırı).
 async function oku(api, store, ids) {
   const plan = await okOf("kart", api.get(`/api/workspace/plans/${ids.P}`));
@@ -291,6 +298,218 @@ describe("UD #4586 — (g5) 2.5.1'in yazdığı işaretsiz iade (B2): eski ↔ y
       assert.deepEqual([eski.f, eski.d, eski.gecikmis], [0, 70000, 70000], `2.5.1'in açık kalemleri (ana oturumun ölçümü): ${JSON.stringify(eski)}`);
     } finally {
       rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
+// ---------- İŞ 2'NİN KALANI: (d) geri ödemeli iade, (f) A ve K, (h) Düzenle / İptal / Sil, (i) açılış onarımı (yeniden açılış), (j) devirli = devirsiz, (k) 2.5.1 verisi, (p) kartın kendi
+// tahsilatı (kilitten sonra; iadeden önce / sonra). Beklenenler elle (aşağıdaki yorumlarda hesap); kural dışı adımlarda tabanın (t252-ud4586-taban) gerçek kodunun sayıları.
+const B2_SON = { db: [90000, TAKSIT3], kart: [90000, 90000, 0], acikTaksit: "", f: 0, d: 70000, bakiye: 70000, gecikmis: 70000 };
+const nakit = amount => ({ cash: [{ amount, method: "cash" }], cheques: [], endorse: [], rest: "none" });
+const iadeDuzenle = async (api, ids, qty) => {
+  const ret = await okOf("iade", api.get(`/api/workspace/invoices/${ids.R}`));
+  await okOf(`iade düzenle (${qty} adet)`, api.post(`/api/workspace/invoices/${ids.R}/edit`, { kind: "sale_return", accountId: ids.C, originalId: ids.F, number: ret.number, issueDate: "2027-01-10", lines: [{ originLineId: ids.line, qty }], payment: {}, force: true, cashForce: true }));
+};
+const kontrol = (name, beklenen, fn, now = NOW) => cell(name, async (ctx, t) => {
+  const full = await fn(ctx, t);
+  t.diagnostic(`${name}: ${JSON.stringify(full)}`);
+  assert.deepEqual(pick(full, Object.keys(beklenen)), beklenen, JSON.stringify(full));
+}, now);
+
+describe("UD #4586 — İŞ 2 KALAN: (d) geri ödemeli iade — geri ödenen kısım faturaya / karta düşmez", () => {
+  // B2 + iade 900'ün 200'ü nakit geri ödenir: faturaya düşen 700 → açık 600 kapanır (kart 900 / 900 / 0), artan 100 → D (1.000 → 900); bakiye 1.900 − 300 − 900 + 200 = 900; gecikmiş = D 900.
+  kontrol("(d1) B2 + geri ödeme 200: kart 900 / 900 / 0, F 0, D 900, bakiye 900, gecikmiş 900", { ...B2_SON, d: 90000, bakiye: 90000, gecikmis: 90000 }, async ctx => {
+    const ids = await kur(ctx.api, { diger: 1000, odeme: nakit(200) });
+    assert.equal(isaret(ctx.store, ids), 1, "işaretli");
+    return oku(ctx.api, ctx.store, ids);
+  });
+  // B2 + geri ödeme 500: faturaya düşen 400 → açık 600'ün 400'ü (01.03 taksiti 300 + 01.04'ün 100'ü); kart 900 / 700 / 200 (01.04 açık 200); F 200; D 1.000 (artan yok);
+  // bakiye 1.900 − 300 − 900 + 500 = 1.200; gecikmiş = D 1.000.
+  kontrol("(d2) B2 + geri ödeme 500: kart 900 / 700 / 200 (01.04 açık 200), F 200, D 1.000, bakiye 1.200, gecikmiş 1.000", { db: [90000, TAKSIT3], kart: [90000, 70000, 20000], acikTaksit: "2027-04-01:20000", f: 20000, d: 100000, bakiye: 120000, gecikmis: 100000 }, async ctx => {
+    const ids = await kur(ctx.api, { diger: 1000, odeme: nakit(500) });
+    return oku(ctx.api, ctx.store, ids);
+  });
+});
+
+describe("UD #4586 — İŞ 2 KALAN: (f) A ve K değişmez", () => {
+  // A: kart tamamen ödenmiş (3 × 300 tahsilat 10.12) → kilit anında açık 0, iade 300 karta düşmez (bağ sınırı 0), bağsız; bakiye 900 − 900 − 300 = −300.
+  kontrol("(f1) A — kart ödenmiş, iade 300: kart 900 / 900 / 0, F 0, bakiye −300, gecikmiş 0", { db: [90000, TAKSIT3], kart: [90000, 90000, 0], acikTaksit: "", f: 0, bakiye: -30000, gecikmis: 0 }, async ctx => {
+    const ids = await kur(ctx.api, { tahsil: [300, 300, 300], adet: 1 });
+    return oku(ctx.api, ctx.store, ids);
+  });
+  // K: açık 600, iade 300 (açığın içinde), başka borç yok: iade 01.03 taksitini kapatır; kart 900 / 600 / 300 (01.04), F 300, bakiye 300, gecikmiş 0 (01.04 vadesi gelmedi).
+  kontrol("(f2) K — açık 600, iade 300: kart 900 / 600 / 300 (01.04 açık), F 300, bakiye 300, gecikmiş 0", { db: [90000, TAKSIT3], kart: [90000, 60000, 30000], acikTaksit: "2027-04-01:30000", f: 30000, bakiye: 30000, gecikmis: 0 }, async ctx => {
+    const ids = await kur(ctx.api, { adet: 1 });
+    return oku(ctx.api, ctx.store, ids);
+  });
+});
+
+describe("UD #4586 — İŞ 2 KALAN: (h) Düzenle / İptal / Sil", () => {
+  // B2 iadesi 3 → 2 adet (600 = açığın tamamı): 01.03 + 01.04 kapanır; artan yok → D 1.000; bakiye 1.900 − 300 − 600 = 1.000; gecikmiş 1.000.
+  kontrol("(h1) B2 iadesi Düzenle 3 → 2: kart 900 / 900 / 0, F 0, D 1.000, bakiye 1.000, gecikmiş 1.000; işaret yerinde", { ...B2_SON, d: 100000, bakiye: 100000, gecikmis: 100000 }, async ctx => {
+    const ids = await kur(ctx.api, { diger: 1000 });
+    await iadeDuzenle(ctx.api, ids, 2);
+    assert.equal(isaret(ctx.store, ids), 1, "Düzenle'den sonra işaret yerinde");
+    return oku(ctx.api, ctx.store, ids);
+  });
+  // K2 iadesi 1 → 3 adet (900, açığı aşar): B2'nin sayıları.
+  kontrol("(h2) K2 iadesi Düzenle 1 → 3: B2'nin sayıları (kart 900 / 900 / 0, F 0, D 700, gecikmiş 700)", B2_SON, async ctx => {
+    const ids = await kur(ctx.api, { diger: 1000, adet: 1 });
+    await iadeDuzenle(ctx.api, ids, 3);
+    return oku(ctx.api, ctx.store, ids);
+  });
+  // B2 iadesi İptal: iade yok sayılır — kart 900 / 300 / 600, F 600, D 1.000, bakiye 1.600, gecikmiş 1.000 (taksitlerin vadesi gelmedi).
+  kontrol("(h3) B2 iadesi İptal: kart 900 / 300 / 600, F 600, D 1.000, bakiye 1.600, gecikmiş 1.000", { db: [90000, TAKSIT3], kart: [90000, 30000, 60000], acikTaksit: "2027-03-01:30000 2027-04-01:30000", f: 60000, d: 100000, bakiye: 160000, gecikmis: 100000 }, async ctx => {
+    const ids = await kur(ctx.api, { diger: 1000 });
+    await okOf("iade iptal", ctx.api.post(`/api/workspace/invoices/${ids.R}/cancel`, { reason: "deneme" }));
+    return oku(ctx.api, ctx.store, ids);
+  });
+  // Sil (iptal + aynı iadeyi yeniden yaz, kilit hâlâ 31.12): yeni iade de işaretli → B2'nin sayıları.
+  kontrol("(h4) B2 iadesi iptal edilip yeniden yazılır: B2'nin sayıları", B2_SON, async ctx => {
+    const ids = await kur(ctx.api, { diger: 1000 });
+    await okOf("iade iptal", ctx.api.post(`/api/workspace/invoices/${ids.R}/cancel`, { reason: "deneme" }));
+    await bekle();
+    ids.R = await iadeYaz(ctx.api, ids, 3);
+    assert.equal(isaret(ctx.store, ids), 1, "yeniden yazılan iade işaretli");
+    return oku(ctx.api, ctx.store, ids);
+  });
+});
+
+// (i) Açılış onarımı (repairOwnCards): veri dosyası kapatılıp aynı klasörle yeniden açılır; açılışta kartların hedefi yeniden hesaplanır. Kurala giren işaretli iade (B2 ve geri ödemeli d2) onarımda
+// da korunur — onarım kartı 600'e / 300'e kesmez, sayılar açılıştan önceyle AYNI.
+describe("UD #4586 — İŞ 2 KALAN: (i) açılış onarımı — yeniden açılışta kart ve sayılar değişmez", () => {
+  for (const [ad, opts, beklenen] of [
+    ["B2", { diger: 1000 }, B2_SON],
+    ["d2 (geri ödeme 500)", { diger: 1000, odeme: nakit(500) }, { db: [90000, TAKSIT3], kart: [90000, 70000, 20000], acikTaksit: "2027-04-01:20000", f: 20000, d: 100000, bakiye: 120000, gecikmis: 100000 }],
+  ]) {
+    it(`(i) ${ad}: yeniden açılıştan sonra aynı sayılar`, { timeout: 180_000 }, async t => {
+      const root = mkdtempSync(path.join(tmpdir(), "ud4586b-acilis-"));
+      const dirs = { dataDir: path.join(root, "data"), backupDir: path.join(root, "backups") };
+      try {
+        let ids;
+        let once;
+        const a = await boot({ now: NOW, ...dirs });
+        try {
+          ids = await kur(a.api, opts);
+          once = pick(await oku(a.api, a.store, ids), Object.keys(beklenen));
+        } finally {
+          await a.server.close();
+        }
+        const b = await boot({ now: NOW, ...dirs });
+        try {
+          const sonra = pick(await oku(b.api, b.store, ids), Object.keys(beklenen));
+          t.diagnostic(`önce ${JSON.stringify(once)} · sonra ${JSON.stringify(sonra)}`);
+          assert.deepEqual(once, beklenen, `açılıştan önce: ${JSON.stringify(once)}`);
+          assert.deepEqual(sonra, beklenen, `açılıştan sonra: ${JSON.stringify(sonra)}`);
+        } finally {
+          await b.server.close();
+        }
+      } finally {
+        rmSync(root, { recursive: true, force: true });
+      }
+    });
+  }
+});
+
+// (p) Kartın kendi tahsilatı kilitten SONRA (12.01): iadeden önce ya da sonra yazılması sonucu değiştirmez; Ödenen + Kalan = Toplam.
+//   K verisi (açık 600, iade 300) + 12.01 kart tahsilatı 300 → iki taksit (01.03, 01.04) kapanır: kart 900 / 900 / 0, F 0, bakiye 900 − 300 − 300 − 300 = 0.
+//   B verisi (açık 600, iade 900) + iadeden ÖNCE 12.01 kart tahsilatı 300 (01.03'ü kapatır): iade 01.04'ü kapatır (300), kalan 600 bağsız avans; kart 900 / 900 / 0, F 0,
+//   bakiye 900 − 300 − 300 − 900 = −600. (İadeden SONRA 300 kart tahsilatı kart kapalı olduğundan reddedilir — tahsilat karta yazılamaz; ayrıca denenir.)
+describe("UD #4586 — İŞ 2 KALAN: (p) kartın kendi tahsilatı kilitten sonra — iadeden önce / sonra", () => {
+  const tahsilat12 = (api, ids, amount = 300) => api.post(`/api/workspace/plans/${ids.P}/entries`, { kind: "in", amount: String(amount), method: "cash", date: "2027-01-12", cashForce: true });
+  const K_SON = { db: [90000, TAKSIT3], kart: [90000, 90000, 0], acikTaksit: "", f: 0, bakiye: 0, gecikmis: 0 };
+  kontrol("(p1) K + 12.01 kart tahsilatı 300 iadeden ÖNCE: kart 900 / 900 / 0, F 0, bakiye 0", K_SON, async ctx => {
+    const ids = await kur(ctx.api, { adet: 1, onceIade: async ids => okOf("12.01 kart tahsilatı", tahsilat12(ctx.api, ids)) });
+    return oku(ctx.api, ctx.store, ids);
+  });
+  kontrol("(p2) K + 12.01 kart tahsilatı 300 iadeden SONRA: kart 900 / 900 / 0, F 0, bakiye 0", K_SON, async ctx => {
+    const ids = await kur(ctx.api, { adet: 1 });
+    await okOf("12.01 kart tahsilatı", tahsilat12(ctx.api, ids));
+    return oku(ctx.api, ctx.store, ids);
+  });
+  kontrol("(p3) B + 12.01 kart tahsilatı 300 iadeden ÖNCE: kart 900 / 900 / 0, F 0, bakiye −600", { ...K_SON, bakiye: -60000 }, async ctx => {
+    const ids = await kur(ctx.api, { onceIade: async ids => okOf("12.01 kart tahsilatı", tahsilat12(ctx.api, ids)) });
+    return oku(ctx.api, ctx.store, ids);
+  });
+  kontrol("(p4) B + iadeden SONRA 12.01 kart tahsilatı 300: kart kapalı — tahsilat reddedilir, sayılar B ile aynı", { db: [90000, TAKSIT3], kart: [90000, 90000, 0], acikTaksit: "", f: 0, bakiye: -30000, gecikmis: 0 }, async ctx => {
+    const ids = await kur(ctx.api);
+    const res = await tahsilat12(ctx.api, ids);
+    assert.ok(res.status >= 400, `kapalı karta tahsilat reddedilir: ${res.status} ${JSON.stringify(res.data).slice(0, 300)}`);
+    return oku(ctx.api, ctx.store, ids);
+  });
+});
+
+// (k) 2.5.1'in GERÇEK koduyla kurulmuş veri (B2, iadesiz: kilit 31.12) → 2.5.2'ye geçilir, iade (900) 2.5.2'de yazılır: işaretli, kural uygulanır → B2'nin sayıları.
+describe("UD #4586 — İŞ 2 KALAN: (k) 2.5.1 verisi + 2.5.2'de yazılan açığı aşan iade", { skip: ESKI_VAR ? false : `${ESKI} etiketi yok` }, () => {
+  it("(k) 2.5.1 kurdu (B2 iadesiz) → 2.5.2'de iade 900: kart 900 / 900 / 0, F 0, D 700, gecikmiş 700", { timeout: 300_000 }, async t => {
+    const root = mkdtempSync(path.join(tmpdir(), "ud4586b-251k-"));
+    const dirs = { dataDir: path.join(root, "data"), backupDir: path.join(root, "backups") };
+    try {
+      let ids;
+      const old = await bootVersion(ESKI, { ...dirs, now: NOW, integrityScan: false });
+      try {
+        ids = await kur(await old.login(), { diger: 1000, iade: false });
+      } finally {
+        await old.close();
+      }
+      const server = await bootVersion(CURRENT, { ...dirs, now: NOW, integrityScan: false });
+      try {
+        const api = await server.login();
+        await bekle();
+        ids.R = await iadeYaz(api, ids, 3);
+        assert.equal(isaret(server.app.store, ids), 1, "2.5.2'de yazılan iade işaretli");
+        const out = pick(await oku(api, server.app.store, ids), KEYS);
+        t.diagnostic(JSON.stringify(out));
+        assert.deepEqual(out, B2_SON, JSON.stringify(out));
+      } finally {
+        await server.close();
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
+// (j) Devirli = devirsiz (S-DKD2-3 = A; kalıp test/devir-ktaiade-b-iade.test.mjs): B2 verisi 2026'da (iadesiz) kurulur; programın KENDİ takaslı devriyle (devirliKur, kesim 31.12) devirli kopya;
+// devirsiz dosyada Dönem Kilidi 31.12. İki dosyada da iade 10.01 (900) — devirlide asıl fatura arşivde (iade penceresinin seçtiği kimlik `arsiv:<yıl>:<fatura>`). Kartın tutarı / taksitleri,
+// carinin bakiyesi ve gecikmiş borcu iki dosyada AYNI ve B2'nin sayıları (kart 900 / 900 / 0, bakiye 700, gecikmiş 700).
+describe("UD #4586 — İŞ 2 KALAN: (j) devirli = devirsiz (B2)", () => {
+  it("(j) B2: devirli ve devirsiz dosyada kart 900 / 900 / 0, açık taksit yok, bakiye 700, gecikmiş 700", { timeout: 300_000 }, async t => {
+    const side = await boot({ now: NOW });
+    let devirli;
+    try {
+      const ids = await kur(side.api, { diger: 1000, lockFirst: false, iade: false });
+      await side.api.post("/api/workspace/tax/vat-offset", { month: "2026-12" });
+      devirli = await devirliKur(side, { K: KESIM, now: NOW });
+      await lockTo(side.api, KESIM);
+      const sonuc = {};
+      for (const [ad, s] of [["devirsiz", side], ["devirli", devirli]]) {
+        const list = await okOf("iade arama", s.api.get(`/api/workspace/invoices/returnable?side=sale&account=${ids.C}`));
+        const hit = list.invoices.find(row => row.id === ids.F || row.id === `arsiv:${KESIM.slice(0, 4)}:${ids.F}`);
+        assert.ok(hit, `${ad}: fatura iade arama listesinde: ${JSON.stringify(list.invoices).slice(0, 300)}`);
+        await bekle();
+        await okOf(`${ad} iade`, s.api.post("/api/workspace/invoices", { kind: "sale_return", originalId: hit.id, issueDate: "2027-01-10", lines: [{ originLineId: ids.line, qty: 3 }], payment: {}, force: true, cashForce: true }));
+        const plan = await okOf("kart", s.api.get(`/api/workspace/plans/${ids.P}`));
+        const tt = plan.totals || plan.plan?.totals || {};
+        const items = plan.items || plan.plan?.items || [];
+        const acc = (await okOf("cari", s.api.get(`/api/workspace/accounts/${ids.C}`))).totals;
+        sonuc[ad] = {
+          kart: [kurus(tt.total), kurus(tt.paid), kurus(tt.remaining)],
+          taksit: items.map(item => `${item.dueDate}:${kurus(item.amount)}`).join(" "),
+          acikTaksit: items.filter(item => kurus(item.remaining) > 0).map(item => `${item.dueDate}:${kurus(item.remaining)}`).join(" "),
+          bakiye: kurus(acc.balance),
+          gecikmis: kurus(acc.overdueDebt),
+        };
+      }
+      t.diagnostic(JSON.stringify(sonuc));
+      assert.deepEqual(sonuc.devirli, sonuc.devirsiz, `devirli = devirsiz: ${JSON.stringify(sonuc)}`);
+      assert.deepEqual(sonuc.devirsiz, { kart: [90000, 90000, 0], taksit: TAKSIT3, acikTaksit: "", bakiye: 70000, gecikmis: 70000 }, JSON.stringify(sonuc));
+    } finally {
+      await side.server.close().catch(() => {});
+      if (devirli) {
+        await devirli.server.close().catch(() => {});
+        removeTestDir(devirli.root);
+      }
     }
   });
 });
