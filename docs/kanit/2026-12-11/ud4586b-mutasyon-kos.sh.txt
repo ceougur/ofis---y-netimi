@@ -1,0 +1,24 @@
+#!/bin/bash
+# UD4586b İş 4: her mutant ayrı kopyada (mut); önce yeni test dosyası, yaşarsa İş 3 kilit iade dosyaları. Sonuç satırları: <mN> OLDU|YASADI <ayrıntı>
+M=/root/destek-ortam/ud4586b/mut
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-af63a54ba8c43da9a
+OUT=/root/destek-ortam/ud4586b/mutasyon
+mkdir -p "$OUT" || exit 1
+cp "$W/test/ud4586b-iade-kart-252.test.mjs" "$M/test/" || exit 1
+cd "$M" || exit 1
+export TMPDIR=/root/destek-ortam/ud4586b/tmp TZ=UTC HUKUK_LICENSE_URL=http://127.0.0.1:9
+for m in ${MUTANTS:-m1 m2 m3 m4 m5 m6 m7 m8 m9 m10 m11}; do
+  git checkout -q -- server/lib/obligation-queue.mjs server/routes/invoices.mjs || exit 1
+  python3 -I /root/destek-ortam/ud4586b/betik/mutant.py "$M" "$m" || { echo "$m UYGULANAMADI" >> "$OUT/sonuc.txt"; continue; }
+  bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 900 node --test test/ud4586b-iade-kart-252.test.mjs > "$OUT/$m-yeni.txt" 2>&1
+  f=$(grep -E "^# fail" "$OUT/$m-yeni.txt" | awk '{print $3}')
+  if [ "${f:-0}" -gt 0 ]; then
+    echo "$m OLDU yeni-dosya fail=$f: $(grep -E '^not ok|^    not ok' "$OUT/$m-yeni.txt" | sed -E 's/^ *not ok [0-9]+ - //' | cut -c1-40 | tr '\n' '|')" >> "$OUT/sonuc.txt"
+    continue
+  fi
+  bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 1200 node --test test/kilit4b3-iade-kart-252.test.mjs test/kilit4b4-iade-kart-252.test.mjs test/kta2-d81-iade-bag-252.test.mjs test/devir-ktaiade-b-iade.test.mjs test/t3hiz-esdegerlik-250.test.mjs > "$OUT/$m-komsu.txt" 2>&1
+  f2=$(grep -E "^# fail" "$OUT/$m-komsu.txt" | awk '{print $3}')
+  if [ "${f2:-0}" -gt 0 ]; then echo "$m OLDU komsu fail=$f2 (yeni dosya geçti)" >> "$OUT/sonuc.txt"; else echo "$m YASADI (yeni $(grep -E '^# (pass|fail)' "$OUT/$m-yeni.txt" | tr '\n' ' ') · komşu $(grep -E '^# (pass|fail)' "$OUT/$m-komsu.txt" | tr '\n' ' '))" >> "$OUT/sonuc.txt"; fi
+done
+git checkout -q -- server/lib/obligation-queue.mjs server/routes/invoices.mjs
+echo BITTI >> "$OUT/sonuc.txt"
