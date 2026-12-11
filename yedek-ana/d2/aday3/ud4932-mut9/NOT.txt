@@ -1,0 +1,5 @@
+UD #4932 tohum 9 yeniden üretimi (ana oturum, 11.12.2026).
+kos-*.log: yeniden.mjs ile operations=2789 — GEÇERSİZ deneme: motorun takvimi, kilit (%35/%70) ve eksi bakiye ayarı (%50/%80) anları
+toplam işlem sayısına bağlı; 2789 toplamlı koşu CI'nin 5000 toplamlı senaryosunun aynısı değil (6 koşu, uyuşmazlık 0 — kanıt değil).
+Geçerli deneme: yeniden5000.mjs + kopya/motor.mjs (yalnız MOTOR_DUR ile işlem 2789'dan sonra duran kopya; fark tek satır) — sonuç dur2789.log.
+Ayrıca test/mutabakat/kos.mjs ile tam 5000 işlem (Node 24 + Node 22) — tam-n24.log / tam-n22.log.
