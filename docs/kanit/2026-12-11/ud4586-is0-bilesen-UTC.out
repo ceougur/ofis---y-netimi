@@ -1,0 +1,32 @@
+=== tohum t4
+AÇILIŞ ONARIMI {"fixed":[{"invoiceId":"invoice-3a162190-929a-4ebc-95d2-9b39e3137e44","number":"FIS2026000000052","planId":"plan-23c3c336-4166-44e5-927e-b203821d5f4a","from":2052.94,"to":1469.59}],"locked":[]}
+FATURA FIS2026000000028 2026-08-23 ödenecek 1144.17 kart toplamı 52.64 closed kartın kendi tahsilatı 0 kart kalanı (leftOf) 52.64
+  durum (sonra): açık 0 fazla (excess) 519.87 kapsanan {}
+  İADE IAD2026000000038 2026-11-16 işaret true alacak 1144.17 geri ödeme (out) 51.79 asıl faturayı kapatan 572.51 iadenin kendi kapatanları (auto dışı) 624.3 en eski borca (auto) 519.87 iade açığı 0 ARTAN (1. adım sonu) 519.87
+  iadeden ÖNCE (türetilmiş): açık 572.51 fazla 0
+  HEDEF taban formülü = max(0, açık + kapatan − fazla) = 52.64 · DÜZELTİLMİŞ = max(0, açık + kapatan − (fazla − min(fazla, artan))) = 572.51
+  kart kalanı = hedef ise kart toplamı = kartın kendi tahsilatı + hedef: taban 52.64 · düzeltilmiş 572.51
+=== tohum t5
+AÇILIŞ ONARIMI {"fixed":[],"locked":[]}
+FATURA FIS2026000000082 2026-09-12 ödenecek 4138.94 kart toplamı 758.07 active kartın kendi tahsilatı 0 kart kalanı (leftOf) 758.07
+  durum (sonra): açık 0 fazla (excess) 1130.32 kapsanan {}
+  İADE IAD5-18 2026-10-24 işaret true alacak 3621.68 geri ödeme (out) 602.97 asıl faturayı kapatan 1888.39 iadenin kendi kapatanları (auto dışı) 2491.36 en eski borca (auto) 0 iade açığı 1130.32 ARTAN (1. adım sonu) 1130.32
+  iadeden ÖNCE (türetilmiş): açık 1888.39 fazla 0
+  HEDEF taban formülü = max(0, açık + kapatan − fazla) = 758.07 · DÜZELTİLMİŞ = max(0, açık + kapatan − (fazla − min(fazla, artan))) = 1888.39
+  kart kalanı = hedef ise kart toplamı = kartın kendi tahsilatı + hedef: taban 758.07 · düzeltilmiş 1888.39
+=== tohum t6
+AÇILIŞ ONARIMI {"fixed":[],"locked":[]}
+FATURA FIS2026000000197 2026-10-20 ödenecek 8297 kart toplamı 7032 active kartın kendi tahsilatı 7032 kart kalanı (leftOf) 0
+  durum (sonra): açık 0 fazla (excess) 3052.84 kapsanan {}
+  İADE IAD6-32 2026-11-23 işaret true alacak 8220.78 geri ödeme (out) 3902.94 asıl faturayı kapatan 1265 iadenin kendi kapatanları (auto dışı) 5167.94 en eski borca (auto) 3052.84 iade açığı 0 ARTAN (1. adım sonu) 3052.84
+  iadeden ÖNCE (türetilmiş): açık 1265 fazla 0
+  HEDEF taban formülü = max(0, açık + kapatan − fazla) = 0 · DÜZELTİLMİŞ = max(0, açık + kapatan − (fazla − min(fazla, artan))) = 1265
+  kart kalanı = hedef ise kart toplamı = kartın kendi tahsilatı + hedef: taban 7032 · düzeltilmiş 8297
+=== tohum t7iz
+AÇILIŞ ONARIMI {"fixed":[],"locked":[]}
+FATURA FIS2026000000026 2026-08-22 ödenecek 6979.49 kart toplamı 4986.79 active kartın kendi tahsilatı 4986.79 kart kalanı (leftOf) 0
+  durum (sonra): açık 0 fazla (excess) 4986.79 kapsanan {}
+  İADE IAD7-25 2026-11-03 işaret true alacak 6979.49 geri ödeme (out) 0 asıl faturayı kapatan 1992.7 iadenin kendi kapatanları (auto dışı) 1992.7 en eski borca (auto) 0 iade açığı 4986.79 ARTAN (1. adım sonu) 4986.79
+  iadeden ÖNCE (türetilmiş): açık 1992.7 fazla 0
+  HEDEF taban formülü = max(0, açık + kapatan − fazla) = 0 · DÜZELTİLMİŞ = max(0, açık + kapatan − (fazla − min(fazla, artan))) = 1992.7
+  kart kalanı = hedef ise kart toplamı = kartın kendi tahsilatı + hedef: taban 4986.79 · düzeltilmiş 6979.49
