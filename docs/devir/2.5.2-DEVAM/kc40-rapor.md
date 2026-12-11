@@ -61,7 +61,7 @@ SUS'a DÖNEN (yalnız yeni senaryolarda): k40-22 `k1:cari:PK3:gecikmis` (15.02),
 
 Not (ders 38 — kırmızının nedeni): 461 ve 466 elle tabloyu iki biçimde kırmızıya çevirir — d82'de değerle (SIR / SIP açık 300 → 0: artanın gittiği iade belgesi açığı kaybolur), k40'ta carinin gecikmişi tanımsız olur (artan düşünce açık kalemler bakiyeyi tutmaz → C16.4 susması). 467 k40-01 G'de kart Toplam 900 → 600 (beklenen neden) + C13.4 (11) susması. 468 SUS kümesinde: `elleYok` anahtarı yazılır (k40-22 PK3, k40-23 PK2 gecikmiş 1.300).
 
-## ANA YANIT (15:3x UTC) — öz test, yeni mutantlar, eski kâhin kırmızısı (ham çıktılar `docs/kanit/2026-12-11/kc40-*`, commit 00b185baa)
+## ANA YANIT (15:23 UTC) — öz test, yeni mutantlar, eski kâhin kırmızısı (ham çıktılar `docs/kanit/2026-12-11/kc40-*`, commit 00b185baa)
 | Koşu | TZ=UTC | TZ=Europe/Istanbul |
 |---|---|---|
 | Öz test (`oz-test.py` — elle tablolar + BÜTÜN mutantlar ≥ 200 + değişmez bölümleri) | `kc40-oz-test-utc-2` GEÇTİ 19135/19135, çıkış 0, ~6,5 dk | `kc40-oz-test-ist` GEÇTİ 19135/19135, çıkış 0, ~6,5 dk |
@@ -73,7 +73,17 @@ Not (ders 38 — kırmızının nedeni): 461 ve 466 elle tabloyu iki biçimde k�
 - Yeni mutantların kırmızısının nedeni (ders 38; ilk kırmızı alan): 459 LK2 15.01 gecikmiş 1.000 → 700 (iade bağsız: eski borcu kapatır); 460 LK3 15.02 1.000 → 1.300 (en yeni taksit kapanır); 461 d82 SIR açık 300 → 0 ve k40 LB2 gecikmiş tanımsız (artan düşünce kalemler bakiyeyi tutmaz); 462 UB2 kart Toplam 300 → 900 (kilit kalkınca küçülmez), d71 k2 KIK 600 → 900; 463 UB2 15.01 gecikmiş 700 → 100 (hayalet — sorunun ölçümü); 464 RB2 kart 900 → 300 (yeniden kilitte büyümez); 465 RK3 15.03 1.300 → 1.000, d71 k3 taksit satırları; 466 d82 SIP açık 300 → 0, AB2 gecikmiş tanımsız; 467 G kart 900 → 600 (+ C13.4 (11) susması); 468 k40-22 / k40-23 `elleYok` anahtarı yazıldı (1.300).
 - Eski kâhinde kırmızının nedeni (iki TZ aynı): kilitli / kilit değişen senaryolarda (k40-05 … k40-19, k40-22 / 23, d82 R) cari SUS — "C13.4 (11) … kilitten sonra kilitli dönemdeki faturaya bağlı iade … S-KLDK-2 (§47 Y35-13 (c))"; d71 k2 / d80 — "… kilit sonradan kaldırıldı / geri alındı — S-KLDK-2 (§47 Y35-13 (b))"; k40-01 G — geri ödenen iade C13.4 (11) Ç7b susması. KİLİTSİZ senaryolarda (k40-02 … k40-04, k40-20 / 21, k40-01 E) eski kâhinin gecikmiş / bakiye / fatura açığı değerleri YENİ İLE AYNI — kırmızı yalnız yeni görünen `kart:fatura:<F>:toplam / kalan` anahtarlarından (1.1'in kuralı tabanda zaten vardı — §36 Y24-4 / Y24-5; yorum tablosu Y40-1 "büyük kısmı zaten var"). Bu senaryolarda testin dişi 335 / 337 / 466 mutantlarıdır.
 
+## G3 — taban `t252-ud4586e-son` (f7beac70c) kâhini ↔ bakım 40 kâhini (`kc40-arac/g3.py`; tabanın BÜTÜN elle senaryoları (119) + üretici s1 / ux18 / m2 / c5c / m28 tohum 1–10 × 120 = 169 senaryo × kural 2.5.0 ve 2.4.9 = 338 koşu)
+| | TZ=UTC (`kc40-g3-utc`) | TZ=Europe/Istanbul (`kc40-g3-ist`) |
+|---|---|---|
+| Sonuç | 338 koşu, 7 farklı, **BEKLENMEYEN 0**, çıkış 0, ~36 sn | aynı (çıktı UTC ile bayt bayt aynı) |
+- Kural 2.4.9: 0 fark (eski kurallar bayt bayt aynı). Rastgele üretici senaryolarında 0 fark (bu sınıfı — kilitten sonra taksitli faturaya iade — üreticiler kurmuyor; aşağıda rastgele bölüm).
+- Farklı 7 koşunun hepsi 2.5.0, sınıflar: (1) elle tablosu bu bakımda değişen d71 / d80 / d82 — 60 anahtar + belirsiz (yukarıdaki SUS listesi); (2) iadesi olan taksitli faturanın kendi kartı anahtarları GÖRÜNÜR oldu (tabanda yazılmıyordu; değer yeni kural değil) — d54 `kart:fatura:FA5:{toplam 600, kalan 300, kapali false}` (k1, k2), d58 `kart:fatura:FR4:{toplam 600, kalan 600, kapali false}` (k0), d59 `kart:fatura:FU7:{toplam 600, kalan 600, kapali false}` (k0) — 15 anahtar; (3) Y40-1 (b) — d8 `fatura:F1:{gosterilen, liste:gosterilen, kartta}` = 0 (tam iade, kendi açık 0; tabanda Y23-6 (ii) SUS'u) — 3 anahtar; (4) belirsiz metni — d8 / d82 'Taksitte' satırı "gösterilen açığı / 'Taksitte'" → "'Taksitte' (… §52 Y40-1 (b)) … BAŞ MİMAR KARARI GEREKİYOR".
+- Ç7b'nin değer verdiği ESKİ senaryolar: d8 (Y40-1 (b) gösterim) ve d82 (R cari, TFP / TFR gösterim). Eski elle senaryolarda geri ödenen iadeli taksitli fatura yok (Y40-1 (a) yalnız k40-01 G'de).
+- Sınıflayıcı nasıl karar verir (ders 6 — sınıf adına güvenilmez): anahtar ancak (i) senaryo d71 / d80 / d82 ise, (ii) `kart:fatura:<F>` ve F iadesi olan taksitli fatura ve anahtar tabanda YOKSA, (iii) `fatura:<F>:gosterilen / kartta` = 0 ve tabanda YOKSA, (iv) sahibi cari kilit adımında bakım 40 kuralına girmişse (iz kc40) ya da (v) tabanda o cari Y35-13 / S-KLDK-2 / C13.4 (11) / Ç7b SUS'undaysa sınıflı; gerisi BEKLENMEYEN. Bu koşuda (iv) ve (v) hiç kullanılmadı (eski elle senaryolarda değişen cariler hep d71 / d80 / d82'de).
+
 ## SÜREN KOŞU
 - kc40-oz-test-utc-2: GEÇTİ 19135/19135, çıkış 0 (15:07–15:14 UTC). İlk koşu kc40-oz-test-utc: 23 başarısız (hepsi G1 — k40 adım sırası; düzeltildi)
 - kc40-oz-test-ist GEÇTİ 19135/19135; yeni mutant ve eski kâhin koşuları iki TZ bitti (ANA YANIT bölümü)
-- SIRADAKİ: G3 (taban t252-ud4586e-son), rastgele bölüm, tam mutasyon (UTC)
+- G3 iki TZ bitti (BEKLENMEYEN 0)
+- SIRADAKİ: rastgele bölüm, tam mutasyon (UTC)
