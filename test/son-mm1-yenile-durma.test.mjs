@@ -9,8 +9,9 @@
 //   - Süreyi yeniden başlatmayan kod (m3): durmadan sonra süre aşımı 'sure-doldu' beklenir (zamanlayıcı yoksa hiç kapanmaz); kalan süreyle kuran kod durmadan 3,5 sn sonra kapanmış olurdu
 //     (oturum 6 sn, Bitir açılıştan 4 sn sonra) — o anda 'oturum' beklenir.
 //   - Nedenleri biriktiren kod: üst üste iki ön denetim durmasında nedenler 2 beklenir (4 olurdu).
-//   - İş parçacığı çıktılarını (yenile-yeni-yil, arşiv …) durmadan sonra silmeyen kod: (j)'de çıktı bırakan durma (çakışma) üst üste üç kez — ikinci / üçüncü koşu VACUUM INTO'da düşerdi
-//     ('beklenmeyen'); silme hatasını yutmayan kod iş 'running'de asılı kalırdı. (Ön denetim ve K sonrası durması çıktı yazmadan önce olur — yalnız onlarla bu ayırt edilemez.)
+//   - İş parçacığı çıktılarını (arsiv.sqlite, yeni-yil.sqlite, yenile-yeni-yil.sqlite) durmadan sonra silmeyen kod: ön denetim durması çıktı bırakır — (e)'nin ikinci Bitir'i VACUUM INTO'da
+//     düşerdi ('beklenmeyen'; mutant m8 ile görüldü), (a) çıktıların silindiğini ayrıca bekler; (j)'de çakışma durması üst üste dört kez. Silme hatasını yutmayan kod (j)'de iş 'running'de
+//     kalır / yakalanmamış hata verir (m7). (K sonrası durması çıktı yazmadan önce olur — onunla bu ayırt edilemez.)
 //   - Takas aşamasında da oturumu açık bırakan kod (m6): takas kesilince 'stopped' + oturum adresi 404 + bakım kapalı beklenir.
 //   - Düzeltmeyi iki kez uygulayan kod: tedarikçinin açılışı 1.200,00 olurdu (600,00 beklenir; kâhinle birebir).
 import assert from "node:assert/strict";
