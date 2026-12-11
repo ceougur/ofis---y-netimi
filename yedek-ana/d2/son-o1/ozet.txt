@@ -8,3 +8,41 @@
 04:31:27 BİTTİ son-o1-komsu-UTC çıkış 0; # tests 488 # pass 488 # fail 0 # cancelled 0 # skipped 0 # todo 0 
 04:31:27 BAŞLA son-o1-komsu-IST (TZ=Europe/Istanbul, ab4cbd914) yük 1.82 0.84 0.81; grup bellek 828 MB
 04:32:43 BİTTİ son-o1-komsu-IST çıkış 0; # tests 488 # pass 488 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+    taban ağacı:  M test/kta2-kdv-mahsup-sonrasi-252.test.mjs ?? test/devir-son-o1-kdv-azalis-252.test.mjs ?? test/fixtures/son-o1-v251/ 
+04:32:46 BAŞLA son-o1-taban-yeni-UTC (TZ=UTC, 04fa11d18) yük 2.52 1.36 1.01; grup bellek 922 MB
+04:33:02 BİTTİ son-o1-taban-yeni-UTC çıkış 1; # tests 12 # pass 3 # fail 9 # cancelled 0 # skipped 0 # todo 0 
+        not ok 1 - (a) Aralık alışı mahsuptan sonra iptal: DURDURUR ('60,00 TL azaldı'); adımlar izlenince Aralık 100, devir; yeni yılda 191 = 0, Ocak 40, 360 −340 — devirsiz eş aynı adımlarla aynı, adımsız
+        not ok 2 - (b) dört yön: Hesaplanan artışı / azalışı, İndirilecek artışı / azalışı — dördü de DURDURUR (tabanda azalış kolu durdurmuyordu)
+        not ok 5 - (d) iki ayda azalış (Kasım ve Aralık alışları Aralık mahsubundan SONRA iptal): tutar iki ayın toplamı 100,00; adımlar yürür; Aralık 140, yeni yılda 191 = 0, 360 −340 — devirsiz eş aynı
+        not ok 6 - (e) kilitli Aralık (Dönem Kilidi 31.12): ilk adım kilidi 30.11.2026'ya almak; adımlar yürür, devir
+        not ok 7 - (f) önceki yılın ayının azalışı (2025 Aralık mahsubundan sonra 2025 alışı iptal; 2026'da KDV yok): UYARIR ('10,00 TL azaldı'), durdurmaz, devir yapılır
+        not ok 8 - (f2) BAŞ MİMAR KARARI GEREKİYOR noktası — önceki yılın ayı, devredilen yılın mahsuplarından SONRA azalırsa: azalış devredilen yılın son mahsubunda (Aralık 2026) düşülecek tutar sayıl
+        not ok 9 - (i) eşik: 0,01 TL'lik azalış da DURDURUR ('60,01 TL iken 60,00 TL', '0,01 TL azaldı')
+    not ok 1 - son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A)
+        not ok 1 - (h) devir (temiz) → Yenile oturumunda Aralık alışı iptal → Bitir'in nedenlerinde 'kdv-mahsup-sonrasi-degisti' ve '60,00 TL azaldı'
+    not ok 2 - son-o1 (h) — Devri Yenile: oturumda mahsuptan sonra azalan İndirilecek KDV Bitir'i durdurur
+        not ok 1 - (g) 2.5.1 verisi → ön izleme DURUR ('60,00 TL azaldı'); adımlar izlenince Aralık 100, devir; yeni yılda 191 = 0, Ocak 40, 360 −340
+    not ok 3 - son-o1 (g) — 2.5.1'in gerçek koduyla üretilmiş veri: mahsuptan sonra silinmiş Aralık alışı devri durdurur
+04:33:02 BAŞLA son-o1-taban-kta2-UTC (TZ=UTC, 04fa11d18) yük 2.03 1.32 1.00; grup bellek 937 MB
+04:33:02 BİTTİ son-o1-taban-kta2-UTC çıkış 1; # tests 4 # pass 3 # fail 1 # cancelled 0 # skipped 0 # todo 0 
+        not ok 1 - ölçü KDV ekranınınkiyle aynı: Hesaplanan değişti / İ arttı → var; İ azaldı ve K'ye kadar karşılanmadı → azalış satırı (O-1, S-DKSON-1 = A); karşılanmış azalış, mahsupsuz ay ve 
+    not ok 1 - KTA-2 (b) — mahsuptan sonra değişmiş KDV ayı (S-DKD2-2 = A)
+04:33:02 BAŞLA son-o1-taban-yeni-IST (TZ=Europe/Istanbul, 04fa11d18) yük 2.03 1.32 1.00; grup bellek 938 MB
+04:33:18 BİTTİ son-o1-taban-yeni-IST çıkış 1; # tests 12 # pass 3 # fail 9 # cancelled 0 # skipped 0 # todo 0 
+        not ok 1 - (a) Aralık alışı mahsuptan sonra iptal: DURDURUR ('60,00 TL azaldı'); adımlar izlenince Aralık 100, devir; yeni yılda 191 = 0, Ocak 40, 360 −340 — devirsiz eş aynı adımlarla aynı, adımsız
+        not ok 2 - (b) dört yön: Hesaplanan artışı / azalışı, İndirilecek artışı / azalışı — dördü de DURDURUR (tabanda azalış kolu durdurmuyordu)
+        not ok 5 - (d) iki ayda azalış (Kasım ve Aralık alışları Aralık mahsubundan SONRA iptal): tutar iki ayın toplamı 100,00; adımlar yürür; Aralık 140, yeni yılda 191 = 0, 360 −340 — devirsiz eş aynı
+        not ok 6 - (e) kilitli Aralık (Dönem Kilidi 31.12): ilk adım kilidi 30.11.2026'ya almak; adımlar yürür, devir
+        not ok 7 - (f) önceki yılın ayının azalışı (2025 Aralık mahsubundan sonra 2025 alışı iptal; 2026'da KDV yok): UYARIR ('10,00 TL azaldı'), durdurmaz, devir yapılır
+        not ok 8 - (f2) BAŞ MİMAR KARARI GEREKİYOR noktası — önceki yılın ayı, devredilen yılın mahsuplarından SONRA azalırsa: azalış devredilen yılın son mahsubunda (Aralık 2026) düşülecek tutar sayıl
+        not ok 9 - (i) eşik: 0,01 TL'lik azalış da DURDURUR ('60,01 TL iken 60,00 TL', '0,01 TL azaldı')
+    not ok 1 - son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A)
+        not ok 1 - (h) devir (temiz) → Yenile oturumunda Aralık alışı iptal → Bitir'in nedenlerinde 'kdv-mahsup-sonrasi-degisti' ve '60,00 TL azaldı'
+    not ok 2 - son-o1 (h) — Devri Yenile: oturumda mahsuptan sonra azalan İndirilecek KDV Bitir'i durdurur
+        not ok 1 - (g) 2.5.1 verisi → ön izleme DURUR ('60,00 TL azaldı'); adımlar izlenince Aralık 100, devir; yeni yılda 191 = 0, Ocak 40, 360 −340
+    not ok 3 - son-o1 (g) — 2.5.1'in gerçek koduyla üretilmiş veri: mahsuptan sonra silinmiş Aralık alışı devri durdurur
+04:33:18 BAŞLA son-o1-taban-kta2-IST (TZ=Europe/Istanbul, 04fa11d18) yük 1.88 1.32 1.01; grup bellek 949 MB
+04:33:18 BİTTİ son-o1-taban-kta2-IST çıkış 1; # tests 4 # pass 3 # fail 1 # cancelled 0 # skipped 0 # todo 0 
+        not ok 1 - ölçü KDV ekranınınkiyle aynı: Hesaplanan değişti / İ arttı → var; İ azaldı ve K'ye kadar karşılanmadı → azalış satırı (O-1, S-DKSON-1 = A); karşılanmış azalış, mahsupsuz ay ve 
+    not ok 1 - KTA-2 (b) — mahsuptan sonra değişmiş KDV ayı (S-DKD2-2 = A)
+    taban ağacı yeniden temiz

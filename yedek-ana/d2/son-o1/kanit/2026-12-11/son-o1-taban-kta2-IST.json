@@ -1,0 +1,38 @@
+{
+  "ad": "son-o1-taban-kta2-IST",
+  "komut": "node --test test/kta2-kdv-mahsup-sonrasi-252.test.mjs",
+  "commit": "04fa11d1804a449456066184c977d8d3a5056aca",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T04:33:18.681Z",
+  "sure_sn": 0.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 3,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "KTA-2 (b) — mahsuptan sonra değişmiş KDV ayı (S-DKD2-2 = A) › ölçü KDV ekranınınkiyle aynı: Hesaplanan değişti / İ arttı → var; İ azaldı ve K'ye kadar karşılanmadı → azalış satırı (O-1, S-DKSON-1 = A); karşılanmış azalış, mahsupsuz ay ve K sonrası ay → yok",
+      "konum": "test/kta2-kdv-mahsup-sonrasi-252.test.mjs:25:3",
+      "hata": "İ AZALDI ve K'ye kadar karşılanmadı: azalış satırı · + actual - expected · + [] (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/son-o1/kanit/2026-12-11/son-o1-taban-kta2-IST.log",
+  "klasor": "/root/destek-ortam/ana-yk/b2",
+  "ham_cikti_sha256": "99c408e82e4d210f960a1fff82cee8a4dce30809bf4b2e827439300742ecb478",
+  "ham_cikti_bayt": 3506
+}
