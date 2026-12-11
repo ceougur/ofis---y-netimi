@@ -1,0 +1,159 @@
+{
+ "ok": true,
+ "data": {
+  "id": "stok-hareketleri",
+  "group": "Stok",
+  "title": "Stok Hareketleri",
+  "subtitle": "01.01.2026 – 31.12.2026",
+  "headers": [
+   "Tarih",
+   "Stok Kodu",
+   "Kalem",
+   "Hareket",
+   "Miktar",
+   "Birim",
+   "Birim Fiyat",
+   "Tutar",
+   "Para",
+   "Cari",
+   "Açıklama",
+   "Giren"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "number",
+   "",
+   "money",
+   "money",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "rows": [
+   [
+    "15.01.2026",
+    "LPT-01",
+    "Dizüstü Bilgisayar",
+    "Giriş",
+    "10",
+    "Adet",
+    "2.000,00 TL",
+    "20.000,00 TL",
+    "Yalnız miktar",
+    "",
+    "Alış Faturası GMA2026000000001 · Gama Toptan Elektronik",
+    "Ofis yöneticisi"
+   ],
+   [
+    "20.02.2026",
+    "LPT-01",
+    "Dizüstü Bilgisayar",
+    "Çıkış",
+    "3",
+    "Adet",
+    "3.000,00 TL",
+    "9.000,00 TL",
+    "Yalnız miktar",
+    "",
+    "Satış Faturası FIS2026000000004 · Mehmet Yılmaz",
+    "Ofis yöneticisi"
+   ],
+   [
+    "25.02.2026",
+    "LPT-01",
+    "Dizüstü Bilgisayar",
+    "Satış İadesi",
+    "1",
+    "Adet",
+    "3.000,00 TL",
+    "3.000,00 TL",
+    "Yalnız miktar",
+    "",
+    "Satıştan İade Faturası IAD2026000000001 · Mehmet Yılmaz",
+    "Ofis yöneticisi"
+   ],
+   [
+    "10.03.2026",
+    "LPT-01",
+    "Dizüstü Bilgisayar",
+    "Çıkış",
+    "2",
+    "Adet",
+    "3.000,00 TL",
+    "6.000,00 TL",
+    "Yalnız miktar",
+    "",
+    "Satış Faturası FIS2026000000005 · Mehmet Yılmaz",
+    "Ofis yöneticisi"
+   ],
+   [
+    "20.03.2026",
+    "LPT-01",
+    "Dizüstü Bilgisayar",
+    "Alıştan İade",
+    "1",
+    "Adet",
+    "2.000,00 TL",
+    "2.000,00 TL",
+    "Yalnız miktar",
+    "",
+    "Alıştan İade Faturası FIS2026000000006 · Gama Toptan Elektronik",
+    "Ofis yöneticisi"
+   ],
+   [
+    "10.10.2026",
+    "LPT-01",
+    "Dizüstü Bilgisayar",
+    "Çıkış",
+    "2",
+    "Adet",
+    "3.000,00 TL",
+    "6.000,00 TL",
+    "Yalnız miktar",
+    "",
+    "Satış Faturası FIS2026000000010 · Alfa Ticaret Ltd",
+    "Ofis yöneticisi"
+   ],
+   [
+    "15.11.2026",
+    "LPT-01",
+    "Dizüstü Bilgisayar",
+    "Giriş",
+    "5",
+    "Adet",
+    "2.000,00 TL",
+    "10.000,00 TL",
+    "Yalnız miktar",
+    "",
+    "Alış Faturası GMA2026000000002 · Gama Toptan Elektronik",
+    "Ofis yöneticisi"
+   ]
+  ],
+  "total": 7,
+  "footer": null,
+  "footers": [],
+  "summary": [
+   [
+    "Hareket",
+    "7"
+   ],
+   [
+    "Giriş Tutarı",
+    "33.000,00 TL"
+   ],
+   [
+    "Çıkış Tutarı",
+    "23.000,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-01-01",
+   "to": "2026-12-31"
+  }
+ }
+}

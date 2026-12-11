@@ -1,0 +1,94 @@
+{
+ "ok": true,
+ "data": {
+  "id": "banka-bakiye",
+  "group": "Banka",
+  "title": "Banka Bakiye Raporu",
+  "subtitle": "Gerçek Banka · 01.01.2027 – 31.01.2027 · Dönem sonu bakiyeleri 31.01.2027 itibarıyla",
+  "headers": [
+   "Grup",
+   "Banka",
+   "Hesap",
+   "Alt Hesap",
+   "Dönem Başı",
+   "Giriş",
+   "Çıkış",
+   "Transfer Giriş",
+   "Transfer Çıkış",
+   "Açılış ve Devir Düzeltmesi",
+   "Dönem Sonu"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   "money",
+   "money",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "Gerçek Banka",
+    "Ziraat",
+    "Ana TL Hesabı",
+    "102.01",
+    "28.754,00 TL",
+    "1.000,00 TL",
+    "0,00 TL",
+    "2.352,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "32.106,00 TL"
+   ]
+  ],
+  "total": 1,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "28.754,00 TL",
+   "1.000,00 TL",
+   "0,00 TL",
+   "2.352,00 TL",
+   "0,00 TL",
+   "0,00 TL",
+   "32.106,00 TL"
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "28.754,00 TL",
+    "1.000,00 TL",
+    "0,00 TL",
+    "2.352,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "32.106,00 TL"
+   ]
+  ],
+  "summary": [
+   [
+    "Gerçek Banka",
+    "32.106,00 TL"
+   ],
+   [
+    "Hesap",
+    "1"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31"
+  }
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "ok": true,
+ "data": {
+  "id": "cari-ekstre",
+  "group": "Cari",
+  "title": "Cari Ekstre · Alfa Ticaret Ltd",
+  "subtitle": "Cari No 1 · 01.01.2027 – 31.01.2027 · B: borçlu · A: alacaklı",
+  "headers": [
+   "Tarih",
+   "İşlem",
+   "Açıklama",
+   "Borç",
+   "Alacak",
+   "Bakiye"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "01.01.2027",
+    "Devir",
+    "Dönem başı bakiye",
+    "",
+    "",
+    "0,00 TL"
+   ],
+   [
+    "01.01.2027",
+    "Borç",
+    "Devir: FIS2026000000003 (10.02.2026)",
+    "200,00 TL",
+    "",
+    "200,00 TL B"
+   ],
+   [
+    "01.01.2027",
+    "Borç",
+    "Devir: FIS2026000000010 (10.10.2026)",
+    "7.200,00 TL",
+    "",
+    "7.400,00 TL B"
+   ]
+  ],
+  "total": 3,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "7.400,00 TL",
+   "",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "7.400,00 TL",
+    "",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Devir",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Borç",
+    "7.400,00 TL"
+   ],
+   [
+    "Dönem Alacak",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Sonu",
+    "7.400,00 TL Borçlu"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31",
+   "account": "account-ed09a1fa-45ce-47f2-9c27-0f76f4e6827b"
+  }
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "ok": true,
+ "data": {
+  "id": "ba-bs",
+  "group": "Fatura",
+  "title": "Ba-Bs Formu",
+  "subtitle": "01.01.2026 – 31.12.2026 · sınır 5.000,00 TL (KDV hariç)",
+  "headers": [
+   "Ay",
+   "Form",
+   "Cari",
+   "VKN / TCKN",
+   "Belge Sayısı",
+   "Tutar (KDV Hariç)"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "number",
+   "money"
+  ],
+  "rows": [
+   [
+    "Ocak 2026",
+    "Ba",
+    "Gama Toptan Elektronik",
+    "",
+    "1",
+    "20.000,00 TL"
+   ],
+   [
+    "Ocak 2026",
+    "Ba",
+    "Ofis Kira Yönetimi",
+    "",
+    "1",
+    "5.000,00 TL"
+   ],
+   [
+    "Ocak 2026",
+    "Bs",
+    "Epsilon İnşaat Ltd",
+    "",
+    "1",
+    "50.000,00 TL"
+   ],
+   [
+    "Şubat 2026",
+    "Bs",
+    "Mehmet Yılmaz",
+    "",
+    "1",
+    "9.000,00 TL"
+   ],
+   [
+    "Mart 2026",
+    "Bs",
+    "Mehmet Yılmaz",
+    "",
+    "1",
+    "6.000,00 TL"
+   ],
+   [
+    "Nisan 2026",
+    "Ba",
+    "Ofis Kira Yönetimi",
+    "",
+    "1",
+    "5.000,00 TL"
+   ],
+   [
+    "Haziran 2026",
+    "Bs",
+    "Epsilon İnşaat Ltd",
+    "",
+    "1",
+    "10.000,00 TL"
+   ],
+   [
+    "Temmuz 2026",
+    "Ba",
+    "Ofis Kira Yönetimi",
+    "",
+    "1",
+    "5.000,00 TL"
+   ],
+   [
+    "Ekim 2026",
+    "Ba",
+    "Ofis Kira Yönetimi",
+    "",
+    "1",
+    "5.000,00 TL"
+   ],
+   [
+    "Ekim 2026",
+    "Bs",
+    "Alfa Ticaret Ltd",
+    "",
+    "1",
+    "6.000,00 TL"
+   ],
+   [
+    "Kasım 2026",
+    "Ba",
+    "Gama Toptan Elektronik",
+    "",
+    "1",
+    "10.000,00 TL"
+   ],
+   [
+    "Aralık 2026",
+    "Bs",
+    "Beta Gıda A.Ş.",
+    "",
+    "1",
+    "8.333,33 TL"
+   ]
+  ],
+  "total": 12,
+  "footer": null,
+  "footers": [],
+  "summary": [
+   [
+    "Form Ba Satırı",
+    "6"
+   ],
+   [
+    "Form Bs Satırı",
+    "6"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-01-01",
+   "to": "2026-12-31"
+  }
+ }
+}

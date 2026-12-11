@@ -1,0 +1,222 @@
+{
+ "ok": true,
+ "data": {
+  "id": "hesap-mizani",
+  "group": "Ana Defter",
+  "title": "Hesap Planı Mizanı",
+  "subtitle": "01.01.2027 – 31.01.2027 · Borç = Alacak · Mutabakat tutarlı",
+  "headers": [
+   "Hesap",
+   "Hesap Adı",
+   "Devir",
+   "Borç",
+   "Alacak",
+   "Bakiye",
+   "Yön"
+  ],
+  "types": [
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   "money",
+   ""
+  ],
+  "rows": [
+   [
+    "100",
+    "Kasa (Nakit)",
+    "12.010,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "12.010,00 TL",
+    "Borç"
+   ],
+   [
+    "101",
+    "Alınan Çekler",
+    "5.000,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "5.000,00 TL",
+    "Borç"
+   ],
+   [
+    "102",
+    "Bankalar (Havale / EFT)",
+    "28.754,00 TL",
+    "3.352,00 TL",
+    "0,00 TL",
+    "32.106,00 TL",
+    "Borç"
+   ],
+   [
+    "103",
+    "Verilen Çekler ve Ödeme Emirleri (−)",
+    "-12.000,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "12.000,00 TL",
+    "Alacak"
+   ],
+   [
+    "108",
+    "Kredi Kartı Tahsilatları (POS)",
+    "2.352,00 TL",
+    "0,00 TL",
+    "2.352,00 TL",
+    "0,00 TL",
+    ""
+   ],
+   [
+    "120",
+    "Alıcılar (Müşteri Carileri)",
+    "17.000,00 TL",
+    "0,00 TL",
+    "1.000,00 TL",
+    "16.000,00 TL",
+    "Borç"
+   ],
+   [
+    "128",
+    "Şüpheli Ticari Alacaklar",
+    "1.100,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "1.100,00 TL",
+    "Borç"
+   ],
+   [
+    "153",
+    "Ticari Mallar (Stok Alımları)",
+    "28.000,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "28.000,00 TL",
+    "Borç"
+   ],
+   [
+    "190",
+    "Devreden KDV",
+    "623,33 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "623,33 TL",
+    "Borç"
+   ],
+   [
+    "191",
+    "İndirilecek KDV",
+    "0,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    ""
+   ],
+   [
+    "320",
+    "Satıcılar (Tedarikçi Carileri)",
+    "-2.600,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "2.600,00 TL",
+    "Alacak"
+   ],
+   [
+    "360",
+    "Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)",
+    "-9.100,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "9.100,00 TL",
+    "Alacak"
+   ],
+   [
+    "391",
+    "Hesaplanan KDV",
+    "0,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    ""
+   ],
+   [
+    "600",
+    "Yurt İçi Satışlar (Stok)",
+    "-95.333,33 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "95.333,33 TL",
+    "Alacak"
+   ],
+   [
+    "610",
+    "Satıştan İadeler",
+    "3.000,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "3.000,00 TL",
+    "Borç"
+   ],
+   [
+    "653",
+    "Komisyon Giderleri",
+    "194,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "194,00 TL",
+    "Borç"
+   ],
+   [
+    "770",
+    "Genel Yönetim Giderleri",
+    "21.000,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "21.000,00 TL",
+    "Borç"
+   ]
+  ],
+  "total": 17,
+  "footer": [
+   "TOPLAM",
+   "",
+   "0,00 TL",
+   "3.352,00 TL",
+   "3.352,00 TL",
+   "",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "0,00 TL",
+    "3.352,00 TL",
+    "3.352,00 TL",
+    "",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Dönem Borç",
+    "3.352,00 TL"
+   ],
+   [
+    "Dönem Alacak",
+    "3.352,00 TL"
+   ],
+   [
+    "Fark",
+    "0,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31"
+  }
+ }
+}

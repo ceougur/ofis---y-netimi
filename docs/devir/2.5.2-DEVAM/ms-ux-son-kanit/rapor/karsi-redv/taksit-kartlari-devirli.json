@@ -1,0 +1,106 @@
+{
+ "ok": true,
+ "data": {
+  "id": "taksit-kartlari",
+  "group": "Taksit",
+  "title": "Taksit Kartları",
+  "subtitle": "Açık kartlar",
+  "headers": [
+   "No",
+   "Ad",
+   "Cari",
+   "Grup",
+   "Kayıt",
+   "Toplam",
+   "Ödenen",
+   "Kalan",
+   "Geciken",
+   "Sıradaki Vade",
+   "Durum"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   "money",
+   "",
+   ""
+  ],
+  "rows": [
+   [
+    "1",
+    "Mehmet Yılmaz",
+    "Mehmet Yılmaz",
+    "",
+    "10.03.2026",
+    "7.200,00 TL",
+    "0,00 TL",
+    "7.200,00 TL",
+    "7.200,00 TL",
+    "10.04.2026 · 2.400,00 TL",
+    "Gecikmiş"
+   ]
+  ],
+  "total": 1,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "",
+   "7.200,00 TL",
+   "0,00 TL",
+   "7.200,00 TL",
+   "7.200,00 TL",
+   "",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "",
+    "7.200,00 TL",
+    "0,00 TL",
+    "7.200,00 TL",
+    "7.200,00 TL",
+    "",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Kart",
+    "1"
+   ],
+   [
+    "Toplam",
+    "7.200,00 TL"
+   ],
+   [
+    "Ödenen",
+    "0,00 TL"
+   ],
+   [
+    "Kalan",
+    "7.200,00 TL"
+   ],
+   [
+    "Geciken",
+    "7.200,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31"
+  }
+ }
+}

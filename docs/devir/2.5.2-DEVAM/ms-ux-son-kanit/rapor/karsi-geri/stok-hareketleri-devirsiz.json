@@ -1,0 +1,60 @@
+{
+ "ok": true,
+ "data": {
+  "id": "stok-hareketleri",
+  "group": "Stok",
+  "title": "Stok Hareketleri",
+  "subtitle": "01.01.2027 – 31.01.2027",
+  "headers": [
+   "Tarih",
+   "Stok Kodu",
+   "Kalem",
+   "Hareket",
+   "Miktar",
+   "Birim",
+   "Birim Fiyat",
+   "Tutar",
+   "Para",
+   "Cari",
+   "Açıklama",
+   "Giren"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "number",
+   "",
+   "money",
+   "money",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "rows": [],
+  "total": 0,
+  "footer": null,
+  "footers": [],
+  "summary": [
+   [
+    "Hareket",
+    "0"
+   ],
+   [
+    "Giriş Tutarı",
+    "0,00 TL"
+   ],
+   [
+    "Çıkış Tutarı",
+    "0,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31"
+  }
+ }
+}

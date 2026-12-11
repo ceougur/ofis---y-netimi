@@ -1,0 +1,253 @@
+{
+ "ok": true,
+ "data": {
+  "id": "banka-hareket",
+  "group": "Banka",
+  "title": "Banka Hareket Raporu",
+  "subtitle": "Gerçek Banka (Tüm Hesaplar) · 01.01.2026 – 31.12.2026",
+  "headers": [
+   "Tarih",
+   "İşlem No",
+   "Hesap",
+   "İşlem Türü",
+   "Açıklama",
+   "Giriş",
+   "Çıkış",
+   "Transfer Giriş",
+   "Transfer Çıkış",
+   "Bakiye"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "01.01.2026",
+    "",
+    "Ziraat · Ana TL Hesabı",
+    "Devir",
+    "Dönem başı bakiye",
+    "",
+    "",
+    "",
+    "",
+    "0,00 TL"
+   ],
+   [
+    "05.01.2026",
+    "BNK-2026-000002",
+    "Ziraat · Ana TL Hesabı",
+    "Fatura Tahsilatı",
+    "Satış FIS2026000000001 · tahsilat · Epsilon İnşaat Ltd",
+    "60.000,00 TL",
+    "",
+    "",
+    "",
+    "60.000,00 TL"
+   ],
+   [
+    "05.01.2026",
+    "BNK-2026-000003",
+    "Ziraat · Ana TL Hesabı",
+    "Fatura Ödemesi",
+    "Alış KRA2026000000001 · ödeme · Ofis Kira Yönetimi",
+    "",
+    "6.000,00 TL",
+    "",
+    "",
+    "54.000,00 TL"
+   ],
+   [
+    "15.01.2026",
+    "BNK-2026-000004",
+    "Ziraat · Ana TL Hesabı",
+    "Fatura Ödemesi",
+    "Alış GMA2026000000001 · ödeme · Gama Toptan Elektronik",
+    "",
+    "14.000,00 TL",
+    "",
+    "",
+    "40.000,00 TL"
+   ],
+   [
+    "10.02.2026",
+    "BNK-2026-000006",
+    "Ziraat · Ana TL Hesabı",
+    "Fatura Tahsilatı",
+    "Satış FIS2026000000003 · tahsilat · Alfa Ticaret Ltd",
+    "200,00 TL",
+    "",
+    "",
+    "",
+    "40.200,00 TL"
+   ],
+   [
+    "11.02.2026",
+    "BNK-2026-000008",
+    "Ziraat · Ana TL Hesabı",
+    "POS Valör Geçişi",
+    "POS Gün Sonu · Ziraat Fiziki POS",
+    "",
+    "",
+    "294,00 TL",
+    "",
+    "40.494,00 TL"
+   ],
+   [
+    "05.04.2026",
+    "BNK-2026-000010",
+    "Ziraat · Ana TL Hesabı",
+    "Fatura Ödemesi",
+    "Alış KRA2026000000002 · ödeme · Ofis Kira Yönetimi",
+    "",
+    "6.000,00 TL",
+    "",
+    "",
+    "34.494,00 TL"
+   ],
+   [
+    "11.05.2026",
+    "BNK-2026-000021",
+    "Ziraat · Ana TL Hesabı",
+    "Çek ve Senet Tahsili",
+    "Çek tahsili · No C-0001 · Alfa Ticaret Ltd",
+    "400,00 TL",
+    "",
+    "",
+    "",
+    "34.894,00 TL"
+   ],
+   [
+    "11.06.2026",
+    "BNK-2026-000013",
+    "Ziraat · Ana TL Hesabı",
+    "POS Valör Geçişi",
+    "POS Gün Sonu · Ziraat Fiziki POS",
+    "",
+    "",
+    "6.860,00 TL",
+    "",
+    "41.754,00 TL"
+   ],
+   [
+    "30.06.2026",
+    "BNK-2026-000022",
+    "Ziraat · Ana TL Hesabı",
+    "Cari Ödemesi",
+    "Gama Toptan Elektronik · Haziran ödemesi",
+    "",
+    "5.000,00 TL",
+    "",
+    "",
+    "36.754,00 TL"
+   ],
+   [
+    "05.07.2026",
+    "BNK-2026-000014",
+    "Ziraat · Ana TL Hesabı",
+    "Fatura Ödemesi",
+    "Alış KRA2026000000003 · ödeme · Ofis Kira Yönetimi",
+    "",
+    "6.000,00 TL",
+    "",
+    "",
+    "30.754,00 TL"
+   ],
+   [
+    "05.10.2026",
+    "BNK-2026-000016",
+    "Ziraat · Ana TL Hesabı",
+    "Fatura Ödemesi",
+    "Alış KRA2026000000004 · ödeme · Ofis Kira Yönetimi",
+    "",
+    "6.000,00 TL",
+    "",
+    "",
+    "24.754,00 TL"
+   ],
+   [
+    "10.12.2026",
+    "BNK-2026-000017",
+    "Ziraat · Ana TL Hesabı",
+    "Fatura Tahsilatı",
+    "Satış FIS2026000000011 · tahsilat · Beta Gıda A.Ş.",
+    "4.000,00 TL",
+    "",
+    "",
+    "",
+    "28.754,00 TL"
+   ]
+  ],
+  "total": 13,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "",
+   "64.600,00 TL",
+   "43.000,00 TL",
+   "7.154,00 TL",
+   "",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "",
+    "64.600,00 TL",
+    "43.000,00 TL",
+    "7.154,00 TL",
+    "",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Hesap",
+    "Gerçek Banka (Tüm Hesaplar)"
+   ],
+   [
+    "Devir",
+    "0,00 TL"
+   ],
+   [
+    "Giriş",
+    "64.600,00 TL"
+   ],
+   [
+    "Çıkış",
+    "43.000,00 TL"
+   ],
+   [
+    "Transfer Giriş",
+    "7.154,00 TL"
+   ],
+   [
+    "Transfer Çıkış",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Sonu",
+    "28.754,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-01-01",
+   "to": "2026-12-31"
+  }
+ }
+}

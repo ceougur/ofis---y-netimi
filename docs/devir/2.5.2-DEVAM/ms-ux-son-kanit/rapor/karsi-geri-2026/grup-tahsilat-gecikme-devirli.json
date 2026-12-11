@@ -1,0 +1,120 @@
+{
+ "ok": true,
+ "data": {
+  "id": "grup-tahsilat-gecikme",
+  "group": "Cari",
+  "title": "Grup Bazında Tahsilat ve Gecikme",
+  "subtitle": "01.01.2026 – 31.12.2026 · Tüm cariler · aktif ve pasif · Net Bakiye: artı borçlu, eksi alacaklı · carinin bugünkü grubuna göre",
+  "headers": [
+   "Grup",
+   "Cari",
+   "Net Bakiye",
+   "Taksitlerden Kalan",
+   "Gecikmiş Borç",
+   "Geciken Taksit",
+   "Geciken Taksit Tutarı",
+   "Tahsilat",
+   "Nakit",
+   "POS",
+   "Havale / EFT",
+   "Çek",
+   "Senet"
+  ],
+  "types": [
+   "",
+   "number",
+   "money",
+   "money",
+   "money",
+   "number",
+   "money",
+   "money",
+   "money",
+   "money",
+   "money",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "Grupsuz",
+    "8",
+    "14.500,00 TL",
+    "7.200,00 TL",
+    "14.600,00 TL",
+    "3",
+    "7.200,00 TL",
+    "92.410,00 TL",
+    "13.110,00 TL",
+    "9.700,00 TL",
+    "64.200,00 TL",
+    "5.400,00 TL",
+    "0,00 TL"
+   ]
+  ],
+  "total": 1,
+  "footer": [
+   "TOPLAM",
+   "8",
+   "14.500,00 TL",
+   "7.200,00 TL",
+   "14.600,00 TL",
+   "3",
+   "7.200,00 TL",
+   "92.410,00 TL",
+   "13.110,00 TL",
+   "9.700,00 TL",
+   "64.200,00 TL",
+   "5.400,00 TL",
+   "0,00 TL"
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "8",
+    "14.500,00 TL",
+    "7.200,00 TL",
+    "14.600,00 TL",
+    "3",
+    "7.200,00 TL",
+    "92.410,00 TL",
+    "13.110,00 TL",
+    "9.700,00 TL",
+    "64.200,00 TL",
+    "5.400,00 TL",
+    "0,00 TL"
+   ]
+  ],
+  "summary": [
+   [
+    "Grup",
+    "0"
+   ],
+   [
+    "Cari",
+    "8"
+   ],
+   [
+    "Tahsilat",
+    "92.410,00 TL"
+   ],
+   [
+    "Gecikmiş Borç",
+    "14.600,00 TL"
+   ],
+   [
+    "Geciken Taksit",
+    "3"
+   ],
+   [
+    "Geciken Taksit Tutarı",
+    "7.200,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-01-01",
+   "to": "2026-12-31"
+  }
+ }
+}

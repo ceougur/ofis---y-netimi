@@ -1,0 +1,114 @@
+{
+ "ok": true,
+ "data": {
+  "id": "taksit-vadeleri",
+  "group": "Taksit",
+  "title": "Taksit Vade Listesi",
+  "subtitle": "01.01.2026 – 31.12.2026",
+  "headers": [
+   "Vade",
+   "Ad",
+   "Cari",
+   "Telefon",
+   "Taksit",
+   "Tutar",
+   "Ödenen",
+   "Kalan",
+   "Durum"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   ""
+  ],
+  "rows": [
+   [
+    "10.04.2026",
+    "Mehmet Yılmaz",
+    "Mehmet Yılmaz",
+    "05320000004",
+    "1. taksit",
+    "2.400,00 TL",
+    "0,00 TL",
+    "2.400,00 TL",
+    "270 gün gecikti"
+   ],
+   [
+    "10.05.2026",
+    "Mehmet Yılmaz",
+    "Mehmet Yılmaz",
+    "05320000004",
+    "2. taksit",
+    "2.400,00 TL",
+    "0,00 TL",
+    "2.400,00 TL",
+    "240 gün gecikti"
+   ],
+   [
+    "10.06.2026",
+    "Mehmet Yılmaz",
+    "Mehmet Yılmaz",
+    "05320000004",
+    "3. taksit",
+    "2.400,00 TL",
+    "0,00 TL",
+    "2.400,00 TL",
+    "209 gün gecikti"
+   ]
+  ],
+  "total": 3,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "",
+   "7.200,00 TL",
+   "0,00 TL",
+   "7.200,00 TL",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "",
+    "7.200,00 TL",
+    "0,00 TL",
+    "7.200,00 TL",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Taksit",
+    "3"
+   ],
+   [
+    "Tutar",
+    "7.200,00 TL"
+   ],
+   [
+    "Ödenen",
+    "0,00 TL"
+   ],
+   [
+    "Kalan",
+    "7.200,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-01-01",
+   "to": "2026-12-31"
+  }
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "ok": true,
+ "data": {
+  "id": "cari-ekstre",
+  "group": "Cari",
+  "title": "Cari Ekstre · Alfa Ticaret Ltd",
+  "subtitle": "Cari No 1 · 01.01.2026 – 31.12.2026 · B: borçlu · A: alacaklı",
+  "headers": [
+   "Tarih",
+   "İşlem",
+   "Açıklama",
+   "Borç",
+   "Alacak",
+   "Bakiye"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "01.01.2026",
+    "Devir",
+    "Dönem başı bakiye",
+    "",
+    "",
+    "0,00 TL"
+   ],
+   [
+    "10.01.2026",
+    "Fatura",
+    "Satış Faturası FIS2026000000002",
+    "1.200,00 TL",
+    "",
+    "1.200,00 TL B"
+   ],
+   [
+    "10.02.2026",
+    "Fatura",
+    "Satış Faturası FIS2026000000003",
+    "1.200,00 TL",
+    "",
+    "2.400,00 TL B"
+   ],
+   [
+    "10.02.2026",
+    "Tahsilat",
+    "Satış Faturası FIS2026000000003 · peşin tahsilat",
+    "",
+    "100,00 TL",
+    "2.300,00 TL B"
+   ],
+   [
+    "10.02.2026",
+    "Tahsilat",
+    "Satış Faturası FIS2026000000003 · peşin tahsilat",
+    "",
+    "200,00 TL",
+    "2.100,00 TL B"
+   ],
+   [
+    "10.02.2026",
+    "Tahsilat",
+    "Satış Faturası FIS2026000000003 · peşin tahsilat",
+    "",
+    "300,00 TL",
+    "1.800,00 TL B"
+   ],
+   [
+    "10.02.2026",
+    "Çek / Senet",
+    "Çek alındı · No C-0001 · Ziraat · vade 10.05.2026 · FIS2026000000003",
+    "",
+    "400,00 TL",
+    "1.400,00 TL B"
+   ],
+   [
+    "15.03.2026",
+    "Tahsilat",
+    "Ocak faturası · Makbuz 1",
+    "",
+    "1.200,00 TL",
+    "200,00 TL B"
+   ],
+   [
+    "10.10.2026",
+    "Fatura",
+    "Satış Faturası FIS2026000000010",
+    "7.200,00 TL",
+    "",
+    "7.400,00 TL B"
+   ],
+   [
+    "31.12.2026",
+    "Fatura",
+    "Satış Faturası FIS2026000000012",
+    "2.400,00 TL",
+    "",
+    "9.800,00 TL B"
+   ],
+   [
+    "31.12.2026",
+    "Tahsilat",
+    "Satış Faturası FIS2026000000012 · peşin tahsilat",
+    "",
+    "2.400,00 TL",
+    "7.400,00 TL B"
+   ]
+  ],
+  "total": 11,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "12.000,00 TL",
+   "4.600,00 TL",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "12.000,00 TL",
+    "4.600,00 TL",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Devir",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Borç",
+    "12.000,00 TL"
+   ],
+   [
+    "Dönem Alacak",
+    "4.600,00 TL"
+   ],
+   [
+    "Dönem Sonu",
+    "7.400,00 TL Borçlu"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-01-01",
+   "to": "2026-12-31",
+   "account": "account-ed09a1fa-45ce-47f2-9c27-0f76f4e6827b"
+  }
+ }
+}

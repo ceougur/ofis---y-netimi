@@ -1,0 +1,135 @@
+{
+ "ok": true,
+ "data": {
+  "id": "kasa-hareketleri",
+  "group": "Kasa",
+  "title": "Kasa Hareketleri",
+  "subtitle": "01.01.2026 – 31.12.2026",
+  "headers": [
+   "Tarih",
+   "Kaynak",
+   "Açıklama",
+   "Giriş",
+   "Çıkış",
+   "Bakiye",
+   "Giren"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   ""
+  ],
+  "rows": [
+   [
+    "01.01.2026",
+    "Devir",
+    "Dönem başı kasa",
+    "",
+    "",
+    "0,00 TL",
+    ""
+   ],
+   [
+    "10.02.2026",
+    "Fatura",
+    "Satış FIS2026000000003 · tahsilat · Alfa Ticaret Ltd",
+    "100,00 TL",
+    "",
+    "100,00 TL",
+    "Ofis yöneticisi"
+   ],
+   [
+    "20.02.2026",
+    "Fatura",
+    "Satış FIS2026000000004 · tahsilat · Mehmet Yılmaz",
+    "10.800,00 TL",
+    "",
+    "10.900,00 TL",
+    "Ofis yöneticisi"
+   ],
+   [
+    "15.03.2026",
+    "Cari",
+    "Alfa Ticaret Ltd · Ocak faturası",
+    "1.200,00 TL",
+    "",
+    "12.100,00 TL",
+    "Ofis yöneticisi"
+   ],
+   [
+    "12.04.2026",
+    "Fatura",
+    "Alış DLT2026000000001 · ödeme · Delta Kırtasiye",
+    "",
+    "1.100,00 TL",
+    "11.000,00 TL",
+    "Ofis yöneticisi"
+   ],
+   [
+    "15.09.2026",
+    "Fatura",
+    "Satış FIS2026000000009 · tahsilat · Mehmet Yılmaz",
+    "1.010,00 TL",
+    "",
+    "12.010,00 TL",
+    "Ofis yöneticisi"
+   ]
+  ],
+  "total": 6,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "13.110,00 TL",
+   "1.100,00 TL",
+   "",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "13.110,00 TL",
+    "1.100,00 TL",
+    "",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Devir",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Giriş",
+    "13.110,00 TL"
+   ],
+   [
+    "Dönem Çıkış",
+    "1.100,00 TL"
+   ],
+   [
+    "Dönem Net",
+    "12.010,00 TL"
+   ],
+   [
+    "Dönem Sonu Kasa",
+    "12.010,00 TL"
+   ],
+   [
+    "Güncel Kasa (tüm hareketler)",
+    "12.010,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-01-01",
+   "to": "2026-12-31"
+  }
+ }
+}

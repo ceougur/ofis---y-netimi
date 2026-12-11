@@ -1,0 +1,151 @@
+{
+ "ok": true,
+ "data": {
+  "id": "acik-faturalar",
+  "group": "Fatura",
+  "title": "Açık Faturalar ve Yaşlandırma",
+  "subtitle": "05.01.2027 itibarıyla · taksitli faturalar taksit kartında izlenir",
+  "headers": [
+   "Vade",
+   "Fatura No",
+   "Taraf",
+   "Cari",
+   "Fatura Tarihi",
+   "Fatura Tutarı",
+   "Kalan",
+   "Gecikme",
+   "Dilim"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "",
+   ""
+  ],
+  "rows": [
+   [
+    "15.01.2026",
+    "GMA2026000000001",
+    "Borç (Alış)",
+    "Gama Toptan Elektronik",
+    "15.01.2026",
+    "24.000,00 TL",
+    "2.600,00 TL",
+    "355 gün",
+    "90+ Gün"
+   ],
+   [
+    "25.02.2026",
+    "IAD2026000000001",
+    "Borç (Satıştan İade)",
+    "Mehmet Yılmaz",
+    "25.02.2026",
+    "3.600,00 TL",
+    "3.600,00 TL",
+    "",
+    "90+ Gün"
+   ],
+   [
+    "10.03.2026",
+    "FIS2026000000003",
+    "Alacak (Satış)",
+    "Alfa Ticaret Ltd",
+    "10.02.2026",
+    "1.200,00 TL",
+    "200,00 TL",
+    "301 gün",
+    "90+ Gün"
+   ],
+   [
+    "15.08.2026",
+    "FIS2026000000008",
+    "Alacak (Satış)",
+    "Epsilon İnşaat Ltd",
+    "15.07.2026",
+    "1.100,00 TL",
+    "1.100,00 TL",
+    "143 gün",
+    "90+ Gün"
+   ],
+   [
+    "10.11.2026",
+    "FIS2026000000010",
+    "Alacak (Satış)",
+    "Alfa Ticaret Ltd",
+    "10.10.2026",
+    "7.200,00 TL",
+    "7.200,00 TL",
+    "56 gün",
+    "31–60 Gün"
+   ],
+   [
+    "20.01.2027",
+    "FIS2026000000011",
+    "Alacak (Satış)",
+    "Beta Gıda A.Ş.",
+    "10.12.2026",
+    "10.000,00 TL",
+    "5.000,00 TL",
+    "",
+    "Vadesi Gelmemiş"
+   ]
+  ],
+  "total": 6,
+  "footer": null,
+  "footers": [
+   [
+    "",
+    "",
+    "TOPLAM Alacak",
+    "",
+    "",
+    "19.500,00 TL",
+    "13.500,00 TL",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "TOPLAM Borç",
+    "",
+    "",
+    "27.600,00 TL",
+    "6.200,00 TL",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "Net (Alacak Fazlası)",
+    "",
+    "",
+    "",
+    "7.300,00 TL",
+    "",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Açık Alacak",
+    "13.500,00 TL"
+   ],
+   [
+    "Açık Borç",
+    "6.200,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31"
+  }
+ }
+}

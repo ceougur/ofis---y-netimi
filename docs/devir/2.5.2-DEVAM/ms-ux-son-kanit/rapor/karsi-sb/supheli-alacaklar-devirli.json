@@ -1,0 +1,109 @@
+{
+ "ok": true,
+ "data": {
+  "id": "supheli-alacaklar",
+  "group": "Cari",
+  "title": "Şüpheli Alacaklar",
+  "subtitle": "01.01.2027 – 31.01.2027 · Durum: Açık · Tüm nedenler",
+  "headers": [
+   "Cari No",
+   "Cari",
+   "Neden",
+   "Tarih",
+   "Tutar",
+   "Karşılık",
+   "Tahsil Edilen",
+   "Değersiz",
+   "Kalan",
+   "Durum"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   "money",
+   "money",
+   ""
+  ],
+  "rows": [
+   [
+    "5",
+    "Epsilon İnşaat Ltd",
+    "İcra",
+    "15.12.2026",
+    "1.100,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "1.100,00 TL",
+    "Şüpheli Alacakta"
+   ]
+  ],
+  "total": 1,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "1.100,00 TL",
+   "0,00 TL",
+   "0,00 TL",
+   "0,00 TL",
+   "1.100,00 TL",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "1.100,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "1.100,00 TL",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Kayıt",
+    "1"
+   ],
+   [
+    "Tutar",
+    "1.100,00 TL"
+   ],
+   [
+    "Karşılık",
+    "0,00 TL"
+   ],
+   [
+    "Tahsil Edilen",
+    "0,00 TL"
+   ],
+   [
+    "Değersiz",
+    "0,00 TL"
+   ],
+   [
+    "Şüpheliden Çıkarılan",
+    "0,00 TL"
+   ],
+   [
+    "Kalan",
+    "1.100,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31"
+  }
+ }
+}

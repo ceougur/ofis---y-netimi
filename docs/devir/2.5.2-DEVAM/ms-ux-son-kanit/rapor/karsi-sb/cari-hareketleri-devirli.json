@@ -1,0 +1,137 @@
+{
+ "ok": true,
+ "data": {
+  "id": "cari-hareketleri",
+  "group": "Cari",
+  "title": "Tüm Cari Hareketleri",
+  "subtitle": "01.01.2027 – 31.01.2027",
+  "headers": [
+   "Tarih",
+   "Cari",
+   "İşlem",
+   "Açıklama",
+   "Borç",
+   "Alacak"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "01.01.2027",
+    "Alfa Ticaret Ltd",
+    "Borç",
+    "Devir: FIS2026000000003 (10.02.2026)",
+    "200,00 TL",
+    ""
+   ],
+   [
+    "01.01.2027",
+    "Alfa Ticaret Ltd",
+    "Borç",
+    "Devir: FIS2026000000010 (10.10.2026)",
+    "7.200,00 TL",
+    ""
+   ],
+   [
+    "01.01.2027",
+    "Beta Gıda A.Ş.",
+    "Borç",
+    "Devir: FIS2026000000011 (10.12.2026)",
+    "6.000,00 TL",
+    ""
+   ],
+   [
+    "01.01.2027",
+    "Epsilon İnşaat Ltd",
+    "Borç",
+    "Devir: Şüpheli Alacak (Kayıt 15.12.2026)",
+    "1.100,00 TL",
+    ""
+   ],
+   [
+    "01.01.2027",
+    "Gama Toptan Elektronik",
+    "Alacak",
+    "Devir: GMA2026000000001 (15.01.2026)",
+    "",
+    "2.600,00 TL"
+   ],
+   [
+    "01.01.2027",
+    "Mehmet Yılmaz",
+    "Alacak",
+    "Devir: IAD2026000000001 Satıştan İade (25.02.2026)",
+    "",
+    "3.600,00 TL"
+   ],
+   [
+    "01.01.2027",
+    "Mehmet Yılmaz",
+    "Borç",
+    "Devir Bakiyesi",
+    "7.200,00 TL",
+    ""
+   ],
+   [
+    "01.01.2027",
+    "Mehmet Yılmaz",
+    "Açılış (devir)",
+    "Devir Açılışı",
+    "",
+    ""
+   ],
+   [
+    "02.01.2027",
+    "Beta Gıda A.Ş.",
+    "Tahsilat",
+    "Ocak tahsilatı · Makbuz 2",
+    "",
+    "1.000,00 TL"
+   ]
+  ],
+  "total": 9,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "21.700,00 TL",
+   "7.200,00 TL"
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "21.700,00 TL",
+    "7.200,00 TL"
+   ]
+  ],
+  "summary": [
+   [
+    "Satır",
+    "9"
+   ],
+   [
+    "Toplam Borç",
+    "21.700,00 TL"
+   ],
+   [
+    "Toplam Alacak",
+    "7.200,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31"
+  }
+ }
+}

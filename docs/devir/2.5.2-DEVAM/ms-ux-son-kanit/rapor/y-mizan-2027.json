@@ -1,0 +1,186 @@
+{
+ "ok": true,
+ "data": {
+  "id": "hesap-mizani",
+  "group": "Ana Defter",
+  "title": "Hesap Planı Mizanı",
+  "subtitle": "01.01.2027 – 31.01.2027 · Borç = Alacak · Mutabakat tutarlı",
+  "headers": [
+   "Hesap",
+   "Hesap Adı",
+   "Devir",
+   "Borç",
+   "Alacak",
+   "Bakiye",
+   "Yön"
+  ],
+  "types": [
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   "money",
+   ""
+  ],
+  "rows": [
+   [
+    "100",
+    "Kasa (Nakit)",
+    "0,00 TL",
+    "11.410,00 TL",
+    "0,00 TL",
+    "11.410,00 TL",
+    "Borç"
+   ],
+   [
+    "101",
+    "Alınan Çekler",
+    "0,00 TL",
+    "5.000,00 TL",
+    "0,00 TL",
+    "5.000,00 TL",
+    "Borç"
+   ],
+   [
+    "102",
+    "Bankalar (Havale / EFT)",
+    "0,00 TL",
+    "32.106,00 TL",
+    "0,00 TL",
+    "32.106,00 TL",
+    "Borç"
+   ],
+   [
+    "103",
+    "Verilen Çekler ve Ödeme Emirleri (−)",
+    "0,00 TL",
+    "0,00 TL",
+    "12.000,00 TL",
+    "12.000,00 TL",
+    "Alacak"
+   ],
+   [
+    "108",
+    "Kredi Kartı Tahsilatları (POS)",
+    "0,00 TL",
+    "2.400,00 TL",
+    "2.400,00 TL",
+    "0,00 TL",
+    ""
+   ],
+   [
+    "120",
+    "Alıcılar (Müşteri Carileri)",
+    "0,00 TL",
+    "20.600,00 TL",
+    "4.600,00 TL",
+    "16.000,00 TL",
+    "Borç"
+   ],
+   [
+    "128",
+    "Şüpheli Ticari Alacaklar",
+    "0,00 TL",
+    "1.100,00 TL",
+    "0,00 TL",
+    "1.100,00 TL",
+    "Borç"
+   ],
+   [
+    "153",
+    "Ticari Mallar (Stok Alımları)",
+    "0,00 TL",
+    "16.000,00 TL",
+    "0,00 TL",
+    "16.000,00 TL",
+    "Borç"
+   ],
+   [
+    "190",
+    "Devreden KDV",
+    "0,00 TL",
+    "723,33 TL",
+    "0,00 TL",
+    "723,33 TL",
+    "Borç"
+   ],
+   [
+    "320",
+    "Satıcılar (Tedarikçi Carileri)",
+    "0,00 TL",
+    "0,00 TL",
+    "2.600,00 TL",
+    "2.600,00 TL",
+    "Alacak"
+   ],
+   [
+    "360",
+    "Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)",
+    "0,00 TL",
+    "0,00 TL",
+    "9.100,00 TL",
+    "9.100,00 TL",
+    "Alacak"
+   ],
+   [
+    "519",
+    "Eşleştirilecek Açılış Bakiyeleri",
+    "0,00 TL",
+    "85.987,33 TL",
+    "85.987,33 TL",
+    "0,00 TL",
+    ""
+   ],
+   [
+    "590",
+    "Dönem Net Kârı",
+    "0,00 TL",
+    "0,00 TL",
+    "58.639,33 TL",
+    "58.639,33 TL",
+    "Alacak"
+   ]
+  ],
+  "total": 13,
+  "footer": [
+   "TOPLAM",
+   "",
+   "0,00 TL",
+   "175.326,66 TL",
+   "175.326,66 TL",
+   "",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "0,00 TL",
+    "175.326,66 TL",
+    "175.326,66 TL",
+    "",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Dönem Borç",
+    "175.326,66 TL"
+   ],
+   [
+    "Dönem Alacak",
+    "175.326,66 TL"
+   ],
+   [
+    "Fark",
+    "0,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31"
+  }
+ }
+}

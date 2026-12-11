@@ -1,0 +1,118 @@
+{
+ "ok": true,
+ "data": {
+  "id": "cari-ekstre",
+  "group": "Cari",
+  "title": "Cari Ekstre · Mehmet Yılmaz",
+  "subtitle": "Cari No 3 · 01.01.2026 – 31.12.2026 · B: borçlu · A: alacaklı",
+  "headers": [
+   "Tarih",
+   "İşlem",
+   "Açıklama",
+   "Borç",
+   "Alacak",
+   "Bakiye"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "01.01.2026",
+    "Devir",
+    "Dönem başı bakiye",
+    "",
+    "",
+    "0,00 TL"
+   ],
+   [
+    "20.02.2026",
+    "Fatura",
+    "Satış Faturası FIS2026000000004",
+    "10.800,00 TL",
+    "",
+    "10.800,00 TL B"
+   ],
+   [
+    "20.02.2026",
+    "Tahsilat",
+    "Satış Faturası FIS2026000000004 · peşin tahsilat",
+    "",
+    "10.800,00 TL",
+    "0,00 TL"
+   ],
+   [
+    "25.02.2026",
+    "Fatura",
+    "Satıştan İade Faturası IAD2026000000001",
+    "",
+    "3.600,00 TL",
+    "3.600,00 TL A"
+   ],
+   [
+    "15.09.2026",
+    "Fatura",
+    "Satış Faturası FIS2026000000009",
+    "1.010,00 TL",
+    "",
+    "2.590,00 TL A"
+   ],
+   [
+    "15.09.2026",
+    "Tahsilat",
+    "Satış Faturası FIS2026000000009 · peşin tahsilat",
+    "",
+    "1.010,00 TL",
+    "3.600,00 TL A"
+   ]
+  ],
+  "total": 6,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "11.810,00 TL",
+   "15.410,00 TL",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "11.810,00 TL",
+    "15.410,00 TL",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Devir",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Borç",
+    "11.810,00 TL"
+   ],
+   [
+    "Dönem Alacak",
+    "15.410,00 TL"
+   ],
+   [
+    "Dönem Sonu",
+    "3.600,00 TL Alacaklı"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-01-01",
+   "to": "2026-12-31",
+   "account": "account-e1a2bf36-a9b6-4d8e-9363-20f97f47da55"
+  }
+ }
+}

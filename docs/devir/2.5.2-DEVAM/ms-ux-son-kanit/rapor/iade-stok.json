@@ -1,0 +1,101 @@
+{
+ "ok": true,
+ "data": {
+  "id": "stok-durumu",
+  "group": "Stok",
+  "title": "Stok Durumu",
+  "subtitle": "Tüm kalemler",
+  "headers": [
+   "Stok Kodu",
+   "Kalem",
+   "Tür",
+   "Kategori",
+   "Mevcut",
+   "Birim",
+   "Kritik Seviye",
+   "Birim Fiyat",
+   "Değer",
+   "Durum"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "number",
+   "",
+   "number",
+   "money",
+   "money",
+   ""
+  ],
+  "rows": [
+   [
+    "LPT-01",
+    "Dizüstü Bilgisayar",
+    "Ürün",
+    "",
+    "9",
+    "Adet",
+    "",
+    "2.000,00 TL",
+    "18.000,00 TL",
+    ""
+   ]
+  ],
+  "total": 1,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "9",
+   "",
+   "",
+   "",
+   "18.000,00 TL",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "9",
+    "",
+    "",
+    "",
+    "18.000,00 TL",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Kalem",
+    "1"
+   ],
+   [
+    "Kritik",
+    "0"
+   ],
+   [
+    "Tükenen",
+    "0"
+   ],
+   [
+    "Eksi Stok",
+    "0"
+   ],
+   [
+    "Stok Değeri",
+    "18.000,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31"
+  }
+ }
+}

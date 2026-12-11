@@ -1,0 +1,91 @@
+{
+ "ok": true,
+ "data": {
+  "id": "cek-portfoy",
+  "group": "Çek / Senet",
+  "title": "Çek / Senet Portföyü",
+  "subtitle": "Alınan ve verilen · vade 01.01.2026 – 31.12.2026",
+  "headers": [
+   "Vade",
+   "Yön",
+   "Tür",
+   "No",
+   "Banka",
+   "Kimden / Kime",
+   "Durum",
+   "Tutar"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "money"
+  ],
+  "rows": [
+   [
+    "10.05.2026",
+    "Alınan",
+    "Çek",
+    "C-0001",
+    "Ziraat",
+    "Alfa Ticaret Ltd",
+    "Tahsil Edildi",
+    "400,00 TL"
+   ]
+  ],
+  "total": 1,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "400,00 TL"
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "400,00 TL"
+   ]
+  ],
+  "summary": [
+   [
+    "Listelenen",
+    "1 · 400,00 TL"
+   ],
+   [
+    "Portföyde (alınan)",
+    "5.000,00 TL"
+   ],
+   [
+    "Bankada Tahsilde",
+    "0,00 TL"
+   ],
+   [
+    "Ödenecek (verilen)",
+    "12.000,00 TL"
+   ],
+   [
+    "Vadesi Geçmiş Alınan",
+    "0,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-01-01",
+   "to": "2026-12-31"
+  }
+ }
+}

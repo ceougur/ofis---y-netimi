@@ -1,0 +1,62 @@
+{
+ "ok": true,
+ "data": {
+  "id": "cari-ekstre",
+  "group": "Cari",
+  "title": "Cari Ekstre · Mehmet Yılmaz",
+  "subtitle": "Cari No 3 · 01.01.2027 – 31.01.2027 · B: borçlu · A: alacaklı",
+  "headers": [
+   "Tarih",
+   "İşlem",
+   "Açıklama",
+   "Borç",
+   "Alacak",
+   "Bakiye"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "01.01.2027",
+    "Devir",
+    "Dönem başı bakiye",
+    "",
+    "",
+    "3.600,00 TL A"
+   ]
+  ],
+  "total": 1,
+  "footer": null,
+  "footers": [],
+  "summary": [
+   [
+    "Devir",
+    "-3.600,00 TL"
+   ],
+   [
+    "Dönem Borç",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Alacak",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Sonu",
+    "3.600,00 TL Alacaklı"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31",
+   "account": "account-e1a2bf36-a9b6-4d8e-9363-20f97f47da55"
+  }
+ }
+}

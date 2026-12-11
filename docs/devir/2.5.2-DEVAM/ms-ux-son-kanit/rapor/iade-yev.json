@@ -1,0 +1,101 @@
+{
+ "ok": true,
+ "data": {
+  "id": "yevmiye",
+  "group": "Ana Defter",
+  "title": "Yevmiye Defteri",
+  "subtitle": "05.01.2027 – 05.01.2027",
+  "headers": [
+   "Tarih",
+   "İşlem",
+   "Açıklama",
+   "Hesap",
+   "Borç",
+   "Alacak"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "05.01.2027",
+    "Satıştan iade faturası",
+    "IAD2027000000001",
+    "610",
+    "3.000,00 TL",
+    ""
+   ],
+   [
+    "05.01.2027",
+    "Satıştan iade faturası",
+    "IAD2027000000001",
+    "191",
+    "600,00 TL",
+    ""
+   ],
+   [
+    "05.01.2027",
+    "Satıştan iade faturası",
+    "IAD2027000000001",
+    "120",
+    "",
+    "3.600,00 TL"
+   ],
+   [
+    "05.01.2027",
+    "Cari tahsilat",
+    "Ekim faturası kısmi",
+    "100",
+    "1.000,00 TL",
+    ""
+   ],
+   [
+    "05.01.2027",
+    "Cari tahsilat",
+    "Ekim faturası kısmi",
+    "120",
+    "",
+    "1.000,00 TL"
+   ]
+  ],
+  "total": 5,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "4.600,00 TL",
+   "4.600,00 TL"
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "4.600,00 TL",
+    "4.600,00 TL"
+   ]
+  ],
+  "summary": [
+   [
+    "Madde",
+    "2"
+   ],
+   [
+    "Satır",
+    "5"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-05",
+   "to": "2027-01-05"
+  }
+ }
+}

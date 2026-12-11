@@ -1,0 +1,149 @@
+{
+ "ok": true,
+ "data": {
+  "id": "banka-hareket",
+  "group": "Banka",
+  "title": "Banka Hareket Raporu",
+  "subtitle": "Gerçek Banka (Tüm Hesaplar) · 01.01.2027 – 31.01.2027",
+  "headers": [
+   "Tarih",
+   "İşlem No",
+   "Hesap",
+   "İşlem Türü",
+   "Açıklama",
+   "Giriş",
+   "Çıkış",
+   "Transfer Giriş",
+   "Transfer Çıkış",
+   "Bakiye"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "01.01.2027",
+    "",
+    "Ziraat · Ana TL Hesabı",
+    "Devir",
+    "Dönem başı bakiye",
+    "",
+    "",
+    "",
+    "",
+    "0,00 TL"
+   ],
+   [
+    "01.01.2027",
+    "BNK-2027-000006",
+    "Ziraat · Ana TL Hesabı",
+    "Açılış Bakiyesi",
+    "Açılış Bakiyesi · Ana TL Hesabı (Açılış ve Devir Düzeltmesi: +28.754,00 TL)",
+    "",
+    "",
+    "",
+    "",
+    "28.754,00 TL"
+   ],
+   [
+    "02.01.2027",
+    "BNK-2027-000001",
+    "Ziraat · Ana TL Hesabı",
+    "Cari Tahsilatı",
+    "Beta Gıda A.Ş. · Ocak tahsilatı",
+    "1.000,00 TL",
+    "",
+    "",
+    "",
+    "29.754,00 TL"
+   ],
+   [
+    "04.01.2027",
+    "BNK-2027-000002",
+    "Ziraat · Ana TL Hesabı",
+    "POS Valör Geçişi",
+    "POS Gün Sonu · Ziraat Fiziki POS",
+    "",
+    "",
+    "2.352,00 TL",
+    "",
+    "32.106,00 TL"
+   ]
+  ],
+  "total": 4,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "",
+   "1.000,00 TL",
+   "",
+   "2.352,00 TL",
+   "",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "",
+    "1.000,00 TL",
+    "",
+    "2.352,00 TL",
+    "",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Hesap",
+    "Gerçek Banka (Tüm Hesaplar)"
+   ],
+   [
+    "Devir",
+    "0,00 TL"
+   ],
+   [
+    "Giriş",
+    "1.000,00 TL"
+   ],
+   [
+    "Çıkış",
+    "0,00 TL"
+   ],
+   [
+    "Transfer Giriş",
+    "2.352,00 TL"
+   ],
+   [
+    "Transfer Çıkış",
+    "0,00 TL"
+   ],
+   [
+    "Açılış ve Devir Düzeltmeleri",
+    "28.754,00 TL"
+   ],
+   [
+    "Dönem Sonu",
+    "32.106,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31"
+  }
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "ok": true,
+ "data": {
+  "id": "alacak-yaslandirma",
+  "group": "Cari",
+  "title": "Alacak Yaşlandırma",
+  "subtitle": "05.01.2027 itibarıyla · taksit, vadeli fatura, faturasız cari borcu (hareket tarihiyle) ve portföydeki alınan çek/senet · Vade Gecikme: en eski açık kalemin gecikmesi · Faturasız ve Şüpheli Alacak dilimlere dahildir, Toplam'a ikinci kez girmez",
+  "headers": [
+   "Cari / Kişi",
+   "Vade Gecikme (Gün)",
+   "Vadesi Gelmemiş",
+   "1–30 Gün",
+   "31–60 Gün",
+   "61–90 Gün",
+   "90+ Gün",
+   "Faturasız Alacak (dilimlere dahil)",
+   "Şüpheli Alacak (dilimlere dahil)",
+   "Toplam Gecikmiş",
+   "Toplam"
+  ],
+  "types": [
+   "",
+   "number",
+   "money",
+   "money",
+   "money",
+   "money",
+   "money",
+   "money",
+   "money",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "Alfa Ticaret Ltd",
+    "301",
+    "0,00 TL",
+    "0,00 TL",
+    "7.200,00 TL",
+    "0,00 TL",
+    "200,00 TL",
+    "",
+    "",
+    "7.400,00 TL",
+    "7.400,00 TL"
+   ],
+   [
+    "Mehmet Yılmaz",
+    "270",
+    "0,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "7.200,00 TL",
+    "",
+    "",
+    "7.200,00 TL",
+    "7.200,00 TL"
+   ],
+   [
+    "Epsilon İnşaat Ltd",
+    "143",
+    "5.000,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "1.100,00 TL",
+    "",
+    "1.100,00 TL",
+    "1.100,00 TL",
+    "6.100,00 TL"
+   ],
+   [
+    "Beta Gıda A.Ş.",
+    "",
+    "5.000,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "",
+    "",
+    "0,00 TL",
+    "5.000,00 TL"
+   ]
+  ],
+  "total": 4,
+  "footer": [
+   "TOPLAM",
+   "",
+   "10.000,00 TL",
+   "0,00 TL",
+   "7.200,00 TL",
+   "0,00 TL",
+   "8.500,00 TL",
+   "",
+   "1.100,00 TL",
+   "15.700,00 TL",
+   "25.700,00 TL"
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "10.000,00 TL",
+    "0,00 TL",
+    "7.200,00 TL",
+    "0,00 TL",
+    "8.500,00 TL",
+    "",
+    "1.100,00 TL",
+    "15.700,00 TL",
+    "25.700,00 TL"
+   ]
+  ],
+  "summary": [
+   [
+    "Vadesi Gelmemiş",
+    "10.000,00 TL"
+   ],
+   [
+    "1–30 gün",
+    "0,00 TL"
+   ],
+   [
+    "31–60 gün",
+    "7.200,00 TL"
+   ],
+   [
+    "61–90 gün",
+    "0,00 TL"
+   ],
+   [
+    "90+ gün",
+    "8.500,00 TL"
+   ],
+   [
+    "Toplam Gecikmiş",
+    "15.700,00 TL"
+   ],
+   [
+    "Toplam",
+    "25.700,00 TL"
+   ],
+   [
+    "Faturasız Alacak (dilimlere dahil)",
+    "0,00 TL"
+   ],
+   [
+    "Şüpheli Alacak (dilimlere dahil)",
+    "1.100,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-01-01",
+   "to": "2026-12-31"
+  }
+ }
+}

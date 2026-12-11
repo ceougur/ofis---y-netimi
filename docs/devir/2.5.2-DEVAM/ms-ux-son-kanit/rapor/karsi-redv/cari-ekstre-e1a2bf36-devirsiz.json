@@ -1,0 +1,102 @@
+{
+ "ok": true,
+ "data": {
+  "id": "cari-ekstre",
+  "group": "Cari",
+  "title": "Cari Ekstre · Mehmet Yılmaz",
+  "subtitle": "Cari No 3 · 01.01.2027 – 31.01.2027 · B: borçlu · A: alacaklı",
+  "headers": [
+   "Tarih",
+   "İşlem",
+   "Açıklama",
+   "Borç",
+   "Alacak",
+   "Bakiye"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "01.01.2027",
+    "Devir",
+    "Dönem başı bakiye",
+    "",
+    "",
+    "0,00 TL"
+   ],
+   [
+    "01.01.2027",
+    "Borç",
+    "Devir — Borç Toplamı",
+    "11.810,00 TL",
+    "",
+    "11.810,00 TL B"
+   ],
+   [
+    "01.01.2027",
+    "Alacak",
+    "Devir — Alacak Toplamı",
+    "",
+    "11.810,00 TL",
+    "0,00 TL"
+   ],
+   [
+    "01.01.2027",
+    "Alacak",
+    "Devir: IAD2026000000001 Satıştan İade (25.02.2026)",
+    "",
+    "3.600,00 TL",
+    "3.600,00 TL A"
+   ]
+  ],
+  "total": 4,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "11.810,00 TL",
+   "15.410,00 TL",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "11.810,00 TL",
+    "15.410,00 TL",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Devir",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Borç",
+    "11.810,00 TL"
+   ],
+   [
+    "Dönem Alacak",
+    "15.410,00 TL"
+   ],
+   [
+    "Dönem Sonu",
+    "3.600,00 TL Alacaklı"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31",
+   "account": "account-e1a2bf36-a9b6-4d8e-9363-20f97f47da55"
+  }
+ }
+}

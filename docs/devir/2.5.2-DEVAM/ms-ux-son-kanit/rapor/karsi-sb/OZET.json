@@ -1,0 +1,421 @@
+[
+ {
+  "rapor": "cari-listesi",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 8,
+  "satirD": 8,
+  "toplamAyni": false,
+  "toplamA": "[[\"TOPLAM\",\"\",\"\",\"\",\"\",\"21.700,00 TL\",\"7.200,00 TL\",\"14.500,00 TL\",\"Borçlu\",\"7.200,00 TL\"]]",
+  "toplamD": "[[\"TOPLAM\",\"\",\"\",\"\",\"\",\"172.610,00 TL\",\"158.110,00 TL\",\"14.500,00 TL\",\"Borçlu\",\"7.200,00 TL\"]]",
+  "yalnizDevirli": [
+   "1 | Alfa Ticaret Ltd | Müşteri | 05320000001 |  | 7.400,00 TL | 0,00 TL | 7.400,00 TL | Borçlu | ",
+   "2 | Beta Gıda A.Ş. | Müşteri | 05320000002 |  | 6.000,00 TL | 1.000,00 TL | 5.000,00 TL | Borçlu | ",
+   "3 | Mehmet Yılmaz | Müşteri | 05320000003 |  | 0,00 TL | 3.600,00 TL | 3.600,00 TL | Alacaklı | ",
+   "5 | Epsilon İnşaat Ltd | Müşteri | 05320000005 |  | 1.100,00 TL | 0,00 TL | 1.100,00 TL | Borçlu | ",
+   "6 | Gama Toptan Elektronik | Tedarikçi | 05320000006 |  | 0,00 TL | 2.600,00 TL | 2.600,00 TL | Alacaklı | ",
+   "7 | Delta Kırtasiye | Tedarikçi | 05320000007 |  | 0,00 TL | 0,00 TL | 0,00 TL | Kapalı | ",
+   "8 | Ofis Kira Yönetimi | Tedarikçi | 05320000008 |  | 0,00 TL | 0,00 TL | 0,00 TL | Kapalı | "
+  ],
+  "yalnizDevirsiz": [
+   "1 | Alfa Ticaret Ltd | Müşteri | 05320000001 |  | 12.000,00 TL | 4.600,00 TL | 7.400,00 TL | Borçlu | ",
+   "2 | Beta Gıda A.Ş. | Müşteri | 05320000002 |  | 10.000,00 TL | 5.000,00 TL | 5.000,00 TL | Borçlu | ",
+   "3 | Mehmet Yılmaz | Müşteri | 05320000003 |  | 11.810,00 TL | 15.410,00 TL | 3.600,00 TL | Alacaklı | ",
+   "5 | Epsilon İnşaat Ltd | Müşteri | 05320000005 |  | 73.100,00 TL | 72.000,00 TL | 1.100,00 TL | Borçlu | ",
+   "6 | Gama Toptan Elektronik | Tedarikçi | 05320000006 |  | 33.400,00 TL | 36.000,00 TL | 2.600,00 TL | Alacaklı | ",
+   "7 | Delta Kırtasiye | Tedarikçi | 05320000007 |  | 1.100,00 TL | 1.100,00 TL | 0,00 TL | Kapalı | ",
+   "8 | Ofis Kira Yönetimi | Tedarikçi | 05320000008 |  | 24.000,00 TL | 24.000,00 TL | 0,00 TL | Kapalı | "
+  ]
+ },
+ {
+  "rapor": "mizan",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 6,
+  "satirD": 6,
+  "toplamAyni": true,
+  "toplamA": "[[\"TOPLAM\",\"\",\"\",\"15.500,00 TL\",\"0,00 TL\",\"1.000,00 TL\",\"14.500,00 TL\",\"Borçlu\"]]",
+  "toplamD": "[[\"TOPLAM\",\"\",\"\",\"15.500,00 TL\",\"0,00 TL\",\"1.000,00 TL\",\"14.500,00 TL\",\"Borçlu\"]]",
+  "yalnizDevirli": [],
+  "yalnizDevirsiz": []
+ },
+ {
+  "rapor": "cari-ekstre-44dff70a",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 3,
+  "satirD": 2,
+  "toplamAyni": false,
+  "toplamA": "[[\"TOPLAM\",\"\",\"\",\"6.000,00 TL\",\"1.000,00 TL\",\"\"]]",
+  "toplamD": "[[\"TOPLAM\",\"\",\"\",\"\",\"1.000,00 TL\",\"\"]]",
+  "yalnizDevirli": [
+   "01.01.2027 | Devir | Dönem başı bakiye |  |  | 0,00 TL",
+   "01.01.2027 | Borç | Devir: FIS2026000000011 (10.12.2026) | 6.000,00 TL |  | 6.000,00 TL B"
+  ],
+  "yalnizDevirsiz": [
+   "01.01.2027 | Devir | Dönem başı bakiye |  |  | 6.000,00 TL B"
+  ]
+ },
+ {
+  "rapor": "cari-ekstre-ed09a1fa",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 3,
+  "satirD": 1,
+  "toplamAyni": false,
+  "toplamA": "[[\"TOPLAM\",\"\",\"\",\"7.400,00 TL\",\"\",\"\"]]",
+  "toplamD": "[]",
+  "yalnizDevirli": [
+   "01.01.2027 | Devir | Dönem başı bakiye |  |  | 0,00 TL",
+   "01.01.2027 | Borç | Devir: FIS2026000000003 (10.02.2026) | 200,00 TL |  | 200,00 TL B",
+   "01.01.2027 | Borç | Devir: FIS2026000000010 (10.10.2026) | 7.200,00 TL |  | 7.400,00 TL B"
+  ],
+  "yalnizDevirsiz": [
+   "01.01.2027 | Devir | Dönem başı bakiye |  |  | 7.400,00 TL B"
+  ]
+ },
+ {
+  "rapor": "cari-ekstre-e1a2bf36",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 2,
+  "satirD": 1,
+  "toplamAyni": false,
+  "toplamA": "[[\"TOPLAM\",\"\",\"\",\"\",\"3.600,00 TL\",\"\"]]",
+  "toplamD": "[]",
+  "yalnizDevirli": [
+   "01.01.2027 | Devir | Dönem başı bakiye |  |  | 0,00 TL",
+   "01.01.2027 | Alacak | Devir: IAD2026000000001 Satıştan İade (25.02.2026) |  | 3.600,00 TL | 3.600,00 TL A"
+  ],
+  "yalnizDevirsiz": [
+   "01.01.2027 | Devir | Dönem başı bakiye |  |  | 3.600,00 TL A"
+  ]
+ },
+ {
+  "rapor": "acik-faturalar",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 5,
+  "satirD": 6,
+  "toplamAyni": false,
+  "toplamA": "[[\"\",\"\",\"TOPLAM Alacak\",\"\",\"\",\"13.400,00 TL\",\"12.400,00 TL\",\"\",\"\"],[\"\",\"\",\"TOPLAM Borç\",\"\",\"\",\"6.200,00 TL\",\"6.200,00 TL\",\"\",\"\"],[\"\",\"\",\"Net (Alacak Fazlası)\",\"\",\"\",\"\",\"6.200,00 TL\",\"\",\"\"]]",
+  "toplamD": "[[\"\",\"\",\"TOPLAM Alacak\",\"\",\"\",\"19.500,00 TL\",\"13.500,00 TL\",\"\",\"\"],[\"\",\"\",\"TOPLAM Borç\",\"\",\"\",\"27.600,00 TL\",\"6.200,00 TL\",\"\",\"\"],[\"\",\"\",\"Net (Alacak Fazlası)\",\"\",\"\",\"\",\"7.300,00 TL\",\"\",\"\"]]",
+  "yalnizDevirli": [
+   "15.01.2026 | GMA2026000000001 | Borç (Alış) | Gama Toptan Elektronik | 15.01.2026 | 2.600,00 TL | 2.600,00 TL | 355 gün | 90+ Gün",
+   "10.03.2026 | FIS2026000000003 | Alacak (Satış) | Alfa Ticaret Ltd | 10.02.2026 | 200,00 TL | 200,00 TL | 301 gün | 90+ Gün",
+   "20.01.2027 | FIS2026000000011 | Alacak (Satış) | Beta Gıda A.Ş. | 10.12.2026 | 6.000,00 TL | 5.000,00 TL |  | Vadesi Gelmemiş"
+  ],
+  "yalnizDevirsiz": [
+   "15.01.2026 | GMA2026000000001 | Borç (Alış) | Gama Toptan Elektronik | 15.01.2026 | 24.000,00 TL | 2.600,00 TL | 355 gün | 90+ Gün",
+   "10.03.2026 | FIS2026000000003 | Alacak (Satış) | Alfa Ticaret Ltd | 10.02.2026 | 1.200,00 TL | 200,00 TL | 301 gün | 90+ Gün",
+   "15.08.2026 | FIS2026000000008 | Alacak (Satış) | Epsilon İnşaat Ltd | 15.07.2026 | 1.100,00 TL | 1.100,00 TL | 143 gün | 90+ Gün",
+   "20.01.2027 | FIS2026000000011 | Alacak (Satış) | Beta Gıda A.Ş. | 10.12.2026 | 10.000,00 TL | 5.000,00 TL |  | Vadesi Gelmemiş"
+  ]
+ },
+ {
+  "rapor": "alacak-yaslandirma",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 4,
+  "satirD": 4,
+  "toplamAyni": false,
+  "toplamA": "[[\"TOPLAM\",\"\",\"10.000,00 TL\",\"0,00 TL\",\"7.200,00 TL\",\"0,00 TL\",\"8.500,00 TL\",\"1.100,00 TL\",\"1.100,00 TL\",\"15.700,00 TL\",\"25.700,00 TL\"]]",
+  "toplamD": "[[\"TOPLAM\",\"\",\"10.000,00 TL\",\"0,00 TL\",\"7.200,00 TL\",\"0,00 TL\",\"8.500,00 TL\",\"\",\"1.100,00 TL\",\"15.700,00 TL\",\"25.700,00 TL\"]]",
+  "yalnizDevirli": [
+   "Epsilon İnşaat Ltd | 143 | 5.000,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 1.100,00 TL | 1.100,00 TL | 1.100,00 TL | 1.100,00 TL | 6.100,00 TL"
+  ],
+  "yalnizDevirsiz": [
+   "Epsilon İnşaat Ltd | 143 | 5.000,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 1.100,00 TL |  | 1.100,00 TL | 1.100,00 TL | 6.100,00 TL"
+  ]
+ },
+ {
+  "rapor": "supheli-alacaklar",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 1,
+  "satirD": 1,
+  "toplamAyni": true,
+  "toplamA": "[[\"TOPLAM\",\"\",\"\",\"\",\"1.100,00 TL\",\"0,00 TL\",\"0,00 TL\",\"0,00 TL\",\"1.100,00 TL\",\"\"]]",
+  "toplamD": "[[\"TOPLAM\",\"\",\"\",\"\",\"1.100,00 TL\",\"0,00 TL\",\"0,00 TL\",\"0,00 TL\",\"1.100,00 TL\",\"\"]]",
+  "yalnizDevirli": [],
+  "yalnizDevirsiz": []
+ },
+ {
+  "rapor": "kasa-hareketleri",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 1,
+  "satirD": 1,
+  "toplamAyni": true,
+  "toplamA": "[]",
+  "toplamD": "[]",
+  "yalnizDevirli": [],
+  "yalnizDevirsiz": []
+ },
+ {
+  "rapor": "banka-bakiye",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 1,
+  "satirD": 1,
+  "toplamAyni": false,
+  "toplamA": "[[\"TOPLAM\",\"\",\"\",\"\",\"0,00 TL\",\"1.000,00 TL\",\"0,00 TL\",\"2.352,00 TL\",\"0,00 TL\",\"28.754,00 TL\",\"32.106,00 TL\"]]",
+  "toplamD": "[[\"TOPLAM\",\"\",\"\",\"\",\"28.754,00 TL\",\"1.000,00 TL\",\"0,00 TL\",\"2.352,00 TL\",\"0,00 TL\",\"0,00 TL\",\"32.106,00 TL\"]]",
+  "yalnizDevirli": [
+   "Gerçek Banka | Ziraat | Ana TL Hesabı | 102.01 | 0,00 TL | 1.000,00 TL | 0,00 TL | 2.352,00 TL | 0,00 TL | 28.754,00 TL | 32.106,00 TL"
+  ],
+  "yalnizDevirsiz": [
+   "Gerçek Banka | Ziraat | Ana TL Hesabı | 102.01 | 28.754,00 TL | 1.000,00 TL | 0,00 TL | 2.352,00 TL | 0,00 TL | 0,00 TL | 32.106,00 TL"
+  ]
+ },
+ {
+  "rapor": "banka-hareket",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 4,
+  "satirD": 3,
+  "toplamAyni": true,
+  "toplamA": "[[\"TOPLAM\",\"\",\"\",\"\",\"\",\"1.000,00 TL\",\"\",\"2.352,00 TL\",\"\",\"\"]]",
+  "toplamD": "[[\"TOPLAM\",\"\",\"\",\"\",\"\",\"1.000,00 TL\",\"\",\"2.352,00 TL\",\"\",\"\"]]",
+  "yalnizDevirli": [
+   "01.01.2027 |  | Ziraat · Ana TL Hesabı | Devir | Dönem başı bakiye |  |  |  |  | 0,00 TL",
+   "01.01.2027 | BNK-2027-000004 | Ziraat · Ana TL Hesabı | Açılış Bakiyesi | Açılış Bakiyesi · Ana TL Hesabı (Açılış ve Devir Düzeltmesi: +28.754,00 TL) |  |  |  |  | 28.754,00 TL"
+  ],
+  "yalnizDevirsiz": [
+   "01.01.2027 |  | Ziraat · Ana TL Hesabı | Devir | Dönem başı bakiye |  |  |  |  | 28.754,00 TL"
+  ]
+ },
+ {
+  "rapor": "cek-portfoy",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 0,
+  "satirD": 0,
+  "toplamAyni": true,
+  "toplamA": "[]",
+  "toplamD": "[]",
+  "yalnizDevirli": [],
+  "yalnizDevirsiz": []
+ },
+ {
+  "rapor": "stok-durumu",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 1,
+  "satirD": 1,
+  "toplamAyni": true,
+  "toplamA": "[[\"TOPLAM\",\"\",\"\",\"\",\"8\",\"\",\"\",\"\",\"16.000,00 TL\",\"\"]]",
+  "toplamD": "[[\"TOPLAM\",\"\",\"\",\"\",\"8\",\"\",\"\",\"\",\"16.000,00 TL\",\"\"]]",
+  "yalnizDevirli": [],
+  "yalnizDevirsiz": []
+ },
+ {
+  "rapor": "stok-hareketleri",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 1,
+  "satirD": 0,
+  "toplamAyni": false,
+  "toplamA": "[[\"TOPLAM\",\"\",\"\",\"\",\"8\",\"\",\"\",\"16.000,00 TL\",\"\",\"\",\"\",\"\"]]",
+  "toplamD": "[]",
+  "yalnizDevirli": [
+   "01.01.2027 | LPT-01 | Dizüstü Bilgisayar | Açılış Stoku | 8 | Adet | 2.000,00 TL | 16.000,00 TL | Açılış Bakiyesi |  | Devir Açılışı | Ofis yöneticisi"
+  ],
+  "yalnizDevirsiz": []
+ },
+ {
+  "rapor": "stok-ozet",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 1,
+  "satirD": 1,
+  "toplamAyni": false,
+  "toplamA": "[[\"TOPLAM\",\"\",\"\",\"\",\"0\",\"8\",\"0\",\"8\",\"\",\"16.000,00 TL\"]]",
+  "toplamD": "[[\"TOPLAM\",\"\",\"\",\"\",\"8\",\"0\",\"0\",\"8\",\"\",\"16.000,00 TL\"]]",
+  "yalnizDevirli": [
+   "LPT-01 | Dizüstü Bilgisayar |  | Adet | 0 | 8 | 0 | 8 | 2.000,00 TL | 16.000,00 TL"
+  ],
+  "yalnizDevirsiz": [
+   "LPT-01 | Dizüstü Bilgisayar |  | Adet | 8 | 0 | 0 | 8 | 2.000,00 TL | 16.000,00 TL"
+  ]
+ },
+ {
+  "rapor": "kdv-ozeti",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 0,
+  "satirD": 0,
+  "toplamAyni": true,
+  "toplamA": "[]",
+  "toplamD": "[]",
+  "yalnizDevirli": [],
+  "yalnizDevirsiz": []
+ },
+ {
+  "rapor": "cari-tahsilat",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 1,
+  "satirD": 1,
+  "toplamAyni": true,
+  "toplamA": "[[\"TOPLAM\",\"\",\"1.000,00 TL\",\"\",\"\",\"\",\"1.000,00 TL\",\"1\",\"\"]]",
+  "toplamD": "[[\"TOPLAM\",\"\",\"1.000,00 TL\",\"\",\"\",\"\",\"1.000,00 TL\",\"1\",\"\"]]",
+  "yalnizDevirli": [],
+  "yalnizDevirsiz": []
+ },
+ {
+  "rapor": "fatura-satis",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 0,
+  "satirD": 0,
+  "toplamAyni": true,
+  "toplamA": "[]",
+  "toplamD": "[]",
+  "yalnizDevirli": [],
+  "yalnizDevirsiz": []
+ },
+ {
+  "rapor": "taksit-kartlari",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 1,
+  "satirD": 1,
+  "toplamAyni": true,
+  "toplamA": "[[\"TOPLAM\",\"\",\"\",\"\",\"\",\"7.200,00 TL\",\"0,00 TL\",\"7.200,00 TL\",\"7.200,00 TL\",\"\",\"\"]]",
+  "toplamD": "[[\"TOPLAM\",\"\",\"\",\"\",\"\",\"7.200,00 TL\",\"0,00 TL\",\"7.200,00 TL\",\"7.200,00 TL\",\"\",\"\"]]",
+  "yalnizDevirli": [],
+  "yalnizDevirsiz": []
+ },
+ {
+  "rapor": "taksit-vadeleri",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 0,
+  "satirD": 0,
+  "toplamAyni": true,
+  "toplamA": "[]",
+  "toplamD": "[]",
+  "yalnizDevirli": [],
+  "yalnizDevirsiz": []
+ },
+ {
+  "rapor": "grup-tahsilat-gecikme",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 1,
+  "satirD": 1,
+  "toplamAyni": true,
+  "toplamA": "[[\"TOPLAM\",\"8\",\"14.500,00 TL\",\"7.200,00 TL\",\"14.600,00 TL\",\"3\",\"7.200,00 TL\",\"1.000,00 TL\",\"0,00 TL\",\"0,00 TL\",\"1.000,00 TL\",\"0,00 TL\",\"0,00 TL\"]]",
+  "toplamD": "[[\"TOPLAM\",\"8\",\"14.500,00 TL\",\"7.200,00 TL\",\"14.600,00 TL\",\"3\",\"7.200,00 TL\",\"1.000,00 TL\",\"0,00 TL\",\"0,00 TL\",\"1.000,00 TL\",\"0,00 TL\",\"0,00 TL\"]]",
+  "yalnizDevirli": [],
+  "yalnizDevirsiz": []
+ },
+ {
+  "rapor": "pos-odeme-takvimi",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 0,
+  "satirD": 0,
+  "toplamAyni": true,
+  "toplamA": "[]",
+  "toplamD": "[]",
+  "yalnizDevirli": [],
+  "yalnizDevirsiz": []
+ },
+ {
+  "rapor": "cari-hareketleri",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 9,
+  "satirD": 1,
+  "toplamAyni": false,
+  "toplamA": "[[\"TOPLAM\",\"\",\"\",\"\",\"21.700,00 TL\",\"7.200,00 TL\"]]",
+  "toplamD": "[[\"TOPLAM\",\"\",\"\",\"\",\"\",\"1.000,00 TL\"]]",
+  "yalnizDevirli": [
+   "01.01.2027 | Alfa Ticaret Ltd | Borç | Devir: FIS2026000000003 (10.02.2026) | 200,00 TL | ",
+   "01.01.2027 | Alfa Ticaret Ltd | Borç | Devir: FIS2026000000010 (10.10.2026) | 7.200,00 TL | ",
+   "01.01.2027 | Beta Gıda A.Ş. | Borç | Devir: FIS2026000000011 (10.12.2026) | 6.000,00 TL | ",
+   "01.01.2027 | Epsilon İnşaat Ltd | Borç | Devir: Şüpheli Alacak (Kayıt 15.12.2026) | 1.100,00 TL | ",
+   "01.01.2027 | Gama Toptan Elektronik | Alacak | Devir: GMA2026000000001 (15.01.2026) |  | 2.600,00 TL",
+   "01.01.2027 | Mehmet Yılmaz | Alacak | Devir: IAD2026000000001 Satıştan İade (25.02.2026) |  | 3.600,00 TL",
+   "01.01.2027 | Mehmet Yılmaz | Borç | Devir Bakiyesi | 7.200,00 TL | ",
+   "01.01.2027 | Mehmet Yılmaz | Açılış (devir) | Devir Açılışı |  | "
+  ],
+  "yalnizDevirsiz": []
+ },
+ {
+  "rapor": "hesap-mizani",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 13,
+  "satirD": 17,
+  "toplamAyni": false,
+  "toplamA": "[[\"TOPLAM\",\"\",\"0,00 TL\",\"176.326,66 TL\",\"176.326,66 TL\",\"\",\"\"]]",
+  "toplamD": "[[\"TOPLAM\",\"\",\"0,00 TL\",\"3.352,00 TL\",\"3.352,00 TL\",\"\",\"\"]]",
+  "yalnizDevirli": [
+   "100 | Kasa (Nakit) | 0,00 TL | 12.010,00 TL | 0,00 TL | 12.010,00 TL | Borç",
+   "101 | Alınan Çekler | 0,00 TL | 5.000,00 TL | 0,00 TL | 5.000,00 TL | Borç",
+   "102 | Bankalar (Havale / EFT) | 0,00 TL | 32.106,00 TL | 0,00 TL | 32.106,00 TL | Borç",
+   "103 | Verilen Çekler ve Ödeme Emirleri (−) | 0,00 TL | 0,00 TL | 12.000,00 TL | 12.000,00 TL | Alacak",
+   "108 | Kredi Kartı Tahsilatları (POS) | 0,00 TL | 2.400,00 TL | 2.400,00 TL | 0,00 TL | ",
+   "120 | Alıcılar (Müşteri Carileri) | 0,00 TL | 20.600,00 TL | 4.600,00 TL | 16.000,00 TL | Borç",
+   "128 | Şüpheli Ticari Alacaklar | 0,00 TL | 1.100,00 TL | 0,00 TL | 1.100,00 TL | Borç",
+   "153 | Ticari Mallar (Stok Alımları) | 0,00 TL | 16.000,00 TL | 0,00 TL | 16.000,00 TL | Borç",
+   "190 | Devreden KDV | 0,00 TL | 623,33 TL | 0,00 TL | 623,33 TL | Borç",
+   "320 | Satıcılar (Tedarikçi Carileri) | 0,00 TL | 0,00 TL | 2.600,00 TL | 2.600,00 TL | Alacak",
+   "360 | Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj) | 0,00 TL | 0,00 TL | 9.100,00 TL | 9.100,00 TL | Alacak",
+   "519 | Eşleştirilecek Açılış Bakiyeleri | 0,00 TL | 86.487,33 TL | 86.487,33 TL | 0,00 TL | "
+  ],
+  "yalnizDevirsiz": [
+   "100 | Kasa (Nakit) | 12.010,00 TL | 0,00 TL | 0,00 TL | 12.010,00 TL | Borç",
+   "101 | Alınan Çekler | 5.000,00 TL | 0,00 TL | 0,00 TL | 5.000,00 TL | Borç",
+   "102 | Bankalar (Havale / EFT) | 28.754,00 TL | 3.352,00 TL | 0,00 TL | 32.106,00 TL | Borç",
+   "103 | Verilen Çekler ve Ödeme Emirleri (−) | -12.000,00 TL | 0,00 TL | 0,00 TL | 12.000,00 TL | Alacak",
+   "108 | Kredi Kartı Tahsilatları (POS) | 2.352,00 TL | 0,00 TL | 2.352,00 TL | 0,00 TL | ",
+   "120 | Alıcılar (Müşteri Carileri) | 17.000,00 TL | 0,00 TL | 1.000,00 TL | 16.000,00 TL | Borç",
+   "128 | Şüpheli Ticari Alacaklar | 1.100,00 TL | 0,00 TL | 0,00 TL | 1.100,00 TL | Borç",
+   "153 | Ticari Mallar (Stok Alımları) | 28.000,00 TL | 0,00 TL | 0,00 TL | 28.000,00 TL | Borç",
+   "190 | Devreden KDV | 623,33 TL | 0,00 TL | 0,00 TL | 623,33 TL | Borç",
+   "191 | İndirilecek KDV | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | ",
+   "320 | Satıcılar (Tedarikçi Carileri) | -2.600,00 TL | 0,00 TL | 0,00 TL | 2.600,00 TL | Alacak",
+   "360 | Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj) | -9.100,00 TL | 0,00 TL | 0,00 TL | 9.100,00 TL | Alacak"
+  ]
+ },
+ {
+  "rapor": "kasa-aylik",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 1,
+  "satirD": 1,
+  "toplamAyni": true,
+  "toplamA": "[[\"TOPLAM\",\"0\",\"\",\"0,00 TL\",\"0,00 TL\",\"0,00 TL\",\"\"]]",
+  "toplamD": "[[\"TOPLAM\",\"0\",\"\",\"0,00 TL\",\"0,00 TL\",\"0,00 TL\",\"\"]]",
+  "yalnizDevirli": [],
+  "yalnizDevirsiz": []
+ },
+ {
+  "rapor": "banka-nakit-akis",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 1,
+  "satirD": 1,
+  "toplamAyni": true,
+  "toplamA": "[]",
+  "toplamD": "[]",
+  "yalnizDevirli": [],
+  "yalnizDevirsiz": []
+ },
+ {
+  "rapor": "ba-bs",
+  "durumA": 200,
+  "durumD": 200,
+  "satirA": 0,
+  "satirD": 0,
+  "toplamAyni": true,
+  "toplamA": "[]",
+  "toplamD": "[]",
+  "yalnizDevirli": [],
+  "yalnizDevirsiz": []
+ }
+]

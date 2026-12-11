@@ -1,0 +1,107 @@
+{
+ "ok": true,
+ "data": {
+  "id": "stok-hareketleri",
+  "group": "Stok",
+  "title": "Stok Hareketleri",
+  "subtitle": "01.01.2027 – 31.01.2027",
+  "headers": [
+   "Tarih",
+   "Stok Kodu",
+   "Kalem",
+   "Hareket",
+   "Miktar",
+   "Birim",
+   "Birim Fiyat",
+   "Tutar",
+   "Para",
+   "Cari",
+   "Açıklama",
+   "Giren"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "number",
+   "",
+   "money",
+   "money",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "rows": [
+   [
+    "01.01.2027",
+    "LPT-01",
+    "Dizüstü Bilgisayar",
+    "Açılış Stoku",
+    "8",
+    "Adet",
+    "2.000,00 TL",
+    "16.000,00 TL",
+    "Açılış Bakiyesi",
+    "",
+    "Devir Açılışı",
+    "Ofis yöneticisi"
+   ]
+  ],
+  "total": 1,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "8",
+   "",
+   "",
+   "16.000,00 TL",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "8",
+    "",
+    "",
+    "16.000,00 TL",
+    "",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Hareket",
+    "1"
+   ],
+   [
+    "Giriş Tutarı",
+    "16.000,00 TL"
+   ],
+   [
+    "Çıkış Tutarı",
+    "0,00 TL"
+   ],
+   [
+    "Açılış Stoku Değeri",
+    "16.000,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31"
+  }
+ }
+}

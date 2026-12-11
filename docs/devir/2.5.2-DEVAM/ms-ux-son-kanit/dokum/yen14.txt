@@ -1,0 +1,10 @@
+--- JS "Geri Al || Aralık 2026\t₺2.066,67\t₺0,00\t₺2.690,00\t₺0,00\t₺623,33\tMahsuptan Sonra Değişti\tGeri Al"
+--- JS "ok"
+--- JS "Sırayla Mahsup Et ; Mahsup Fişini Oluştur ; Geri Al ; × ; Vazgeç ; Geri Al"
+--- JS "tıklandı Geri Al"
+--- JS "Aralık 2026\t₺2.066,67\t₺0,00\t₺2.690,00\t₺0,00\t₺623,33\tGeri Alındı\t"
+--- JS "ok"
+--- JS "ok"
+--- JS "ok"
+--- JS "Aralık 2026\t₺2.066,67\t₺0,00\t₺2.690,00\t₺0,00\t₺623,33\tGeri Alındı\t ## Aralık 2026\t₺2.066,67\t₺100,00\t₺2.690,00\t₺0,00\t₺723,33\tEtkin\tGeri Al"
+--- ISTEK SAYISI 75

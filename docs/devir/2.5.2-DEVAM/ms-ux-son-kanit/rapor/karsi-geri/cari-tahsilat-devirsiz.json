@@ -1,0 +1,100 @@
+{
+ "ok": true,
+ "data": {
+  "id": "cari-tahsilat",
+  "group": "Cari",
+  "title": "Cari Bazında Tahsilat",
+  "subtitle": "01.01.2027 – 31.01.2027 · Tüm cariler",
+  "headers": [
+   "Cari No",
+   "Cari",
+   "Nakit / Havale",
+   "Taksit Tahsilatı",
+   "Çek / Senet (alınan)",
+   "Önceden Ödenen (Açılış)",
+   "Toplam",
+   "İşlem",
+   "Son Tahsilat"
+  ],
+  "types": [
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   "money",
+   "money",
+   "number",
+   ""
+  ],
+  "rows": [
+   [
+    "2",
+    "Beta Gıda A.Ş.",
+    "1.000,00 TL",
+    "",
+    "",
+    "",
+    "1.000,00 TL",
+    "1",
+    "02.01.2027"
+   ]
+  ],
+  "total": 1,
+  "footer": [
+   "TOPLAM",
+   "",
+   "1.000,00 TL",
+   "",
+   "",
+   "",
+   "1.000,00 TL",
+   "1",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "1.000,00 TL",
+    "",
+    "",
+    "",
+    "1.000,00 TL",
+    "1",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Cari",
+    "1"
+   ],
+   [
+    "Nakit / Havale",
+    "1.000,00 TL"
+   ],
+   [
+    "Taksit Tahsilatı",
+    "0,00 TL"
+   ],
+   [
+    "Çek / Senet (alınan)",
+    "0,00 TL"
+   ],
+   [
+    "Önceden Ödenen (Açılış)",
+    "0,00 TL"
+   ],
+   [
+    "Toplam",
+    "1.000,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31"
+  }
+ }
+}

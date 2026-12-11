@@ -1,0 +1,89 @@
+{
+ "ok": true,
+ "data": {
+  "id": "stok-ozet",
+  "group": "Stok",
+  "title": "Stok Hareket Özeti (envanter)",
+  "subtitle": "01.01.2027 – 31.01.2027 · Tüm kategoriler",
+  "headers": [
+   "Stok Kodu",
+   "Ürün",
+   "Kategori",
+   "Birim",
+   "Dönem Başı",
+   "Giriş",
+   "Çıkış",
+   "Dönem Sonu",
+   "Birim Fiyat",
+   "Dönem Sonu Değer"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "number",
+   "number",
+   "number",
+   "number",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "LPT-01",
+    "Dizüstü Bilgisayar",
+    "",
+    "Adet",
+    "0",
+    "8",
+    "0",
+    "8",
+    "2.000,00 TL",
+    "16.000,00 TL"
+   ]
+  ],
+  "total": 1,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "0",
+   "8",
+   "0",
+   "8",
+   "",
+   "16.000,00 TL"
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "0",
+    "8",
+    "0",
+    "8",
+    "",
+    "16.000,00 TL"
+   ]
+  ],
+  "summary": [
+   [
+    "Ürün",
+    "1"
+   ],
+   [
+    "Dönem Sonu Değer",
+    "16.000,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31"
+  }
+ }
+}
