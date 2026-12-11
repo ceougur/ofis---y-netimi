@@ -34,3 +34,5 @@
 00:13:05 BAŞLA b2-surucu-UTC (TZ=UTC) yük 2.12 2.83 2.49
 00:28:34 BAŞLA b2-surucu-UTC (TZ=UTC) yük 15.30 5.84 2.26
 00:40:47 BİTTİ b2-surucu-UTC çıkış 1; Çıktı: /root/destek-ortam/ana-yk/tmp-b2/surucu-muhasebe-758  [kanit] b2-surucu-UTC: BAŞARISIZ (çıkış 1; 328 başarısız, 0 iptal) · çıkış 1 · 24840/25900 geçti, 328 başarısız, 0 iptal, 732 atlanan · commit 04fa11d +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5 
+00:40:50 BAŞLA b2-surucu-Europe_Istanbul (TZ=Europe/Istanbul) yük 4.98 4.26 3.18
+00:52:57 BİTTİ b2-surucu-Europe_Istanbul çıkış 1; Çıktı: /root/destek-ortam/ana-yk/tmp-b2/surucu-muhasebe-10863  [kanit] b2-surucu-Europe_Istanbul: BAŞARISIZ (çıkış 1; 328 başarısız, 0 iptal) · çıkış 1 · 24840/25900 geçti, 328 başarısız, 0 iptal, 732 atlanan · commit 04fa11d +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5 
