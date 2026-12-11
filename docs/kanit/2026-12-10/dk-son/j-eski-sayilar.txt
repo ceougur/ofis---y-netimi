@@ -1,0 +1,8 @@
+# tests 13 # pass 4 # fail 9  birlesik-d-eiv-pos-bag-252.tap
+# tests 4 # pass 1 # fail 3  birlesik-d-kdv-olgu-252.tap
+# tests 5 # pass 2 # fail 3  birlesik-d-ktaiade-252.tap
+# tests 6 # pass 2 # fail 4  birlesik-d-ktb-supheli-252.tap
+# tests 5 # pass 5 # fail 0  birlesik-d-pos-iptal-252.tap
+# tests 3 # pass 1 # fail 2  devir-ktaiade-c-iade-kalemi.tap
+# tests 8 # pass 6 # fail 2  devir-ktb-tur11-kabul.tap
+# tests 18 # pass 15 # fail 3  kta2-d81-iade-bag-252.tap

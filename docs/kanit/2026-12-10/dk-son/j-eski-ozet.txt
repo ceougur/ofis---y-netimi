@@ -1,0 +1,9 @@
+birlesik-d-eiv-pos-bag-252 exit 1
+birlesik-d-kdv-olgu-252 exit 1
+birlesik-d-ktaiade-252 exit 1
+birlesik-d-ktb-supheli-252 exit 1
+birlesik-d-pos-iptal-252 exit 0
+devir-ktaiade-c-iade-kalemi exit 1
+devir-ktb-tur11-kabul exit 1
+kta2-d81-iade-bag-252 exit 1
+BITTI

@@ -1,0 +1,211 @@
+{
+ "tz": "UTC",
+ "devirsiz@2027-01-05": {
+  "kart:S1": [
+   100000,
+   40000
+  ],
+  "kart:S2": [
+   100000,
+   40000
+  ],
+  "kart:S3": [
+   200000,
+   50000
+  ],
+  "kart:S4": [
+   100000,
+   0
+  ],
+  "takvim": [
+   "S1 account 2026-10-20 40000 overdue",
+   "S3 account 2026-11-20 50000 overdue",
+   "Tahsil Edilecek Fatura FIS2026000000001 invoice 2026-11-20 40000 overdue"
+  ],
+  "vadeTakip": [
+   "Şüpheli Faturalı 2026-11-20 40000 in",
+   "Şüpheli Faturasız 2026-10-20 40000 in",
+   "Şüpheli Vadeli 2027-02-15 60000 in",
+   "Şüpheli İki Kalem 2026-11-20 50000 in"
+  ],
+  "nakitAkisi": [
+   "Şüpheli Faturalı 2026-11-20 40000 in",
+   "Şüpheli Faturasız 2026-10-20 40000 in",
+   "Şüpheli Vadeli 2027-02-15 60000 in",
+   "Şüpheli İki Kalem 2026-11-20 50000 in"
+  ],
+  "odemeHatirlatma": [
+   "S1   NaN",
+   "S2   NaN",
+   "S3   NaN",
+   "S4   NaN"
+  ],
+  "yaslandirmaToplam": [
+   "Şüpheli Faturalı | 1.000,00 TL | 1.000,00 TL | 600,00 TL",
+   "Şüpheli Faturasız | 1.000,00 TL | 1.000,00 TL | 600,00 TL",
+   "Şüpheli Vadeli | 1.000,00 TL | 1.000,00 TL | 400,00 TL",
+   "Şüpheli İki Kalem | 2.000,00 TL | 2.000,00 TL | 1.500,00 TL"
+  ]
+ },
+ "devirli@2027-01-05": {
+  "kart:S1": [
+   100000,
+   40000
+  ],
+  "kart:S2": [
+   100000,
+   40000
+  ],
+  "kart:S3": [
+   200000,
+   50000
+  ],
+  "kart:S4": [
+   100000,
+   0
+  ],
+  "takvim": [
+   "S1 account 2026-10-20 40000 overdue",
+   "S2 account 2026-11-20 40000 overdue",
+   "S3 account 2026-11-20 50000 overdue"
+  ],
+  "vadeTakip": [
+   "Şüpheli Faturalı 2026-11-20 40000 in",
+   "Şüpheli Faturasız 2026-10-20 40000 in",
+   "Şüpheli Vadeli 2027-02-15 60000 in",
+   "Şüpheli İki Kalem 2026-11-20 50000 in"
+  ],
+  "nakitAkisi": [
+   "Şüpheli Faturalı 2026-11-20 40000 in",
+   "Şüpheli Faturasız 2026-10-20 40000 in",
+   "Şüpheli Vadeli 2027-02-15 60000 in",
+   "Şüpheli İki Kalem 2026-11-20 50000 in"
+  ],
+  "odemeHatirlatma": [
+   "S1   NaN",
+   "S2   NaN",
+   "S3   NaN",
+   "S4   NaN"
+  ],
+  "yaslandirmaToplam": [
+   "Şüpheli Faturalı | 1.000,00 TL | 1.000,00 TL | 600,00 TL",
+   "Şüpheli Faturasız | 1.000,00 TL | 1.000,00 TL | 600,00 TL",
+   "Şüpheli Vadeli | 1.000,00 TL | 1.000,00 TL | 400,00 TL",
+   "Şüpheli İki Kalem | 2.000,00 TL | 2.000,00 TL | 1.500,00 TL"
+  ]
+ },
+ "devirliSupheliSatir@2027-01-05": [
+  "S4 2027-01-01 2026-12-20 400",
+  "S1 2027-01-01 2026-10-20 600",
+  "S2 2027-01-01 2026-11-20 600",
+  "S3 2027-01-01 2026-08-20 1500"
+ ],
+ "FARK@2027-01-05": [
+  "takvim"
+ ],
+ "devirsiz@2027-02-20": {
+  "kart:S1": [
+   100000,
+   40000
+  ],
+  "kart:S2": [
+   100000,
+   40000
+  ],
+  "kart:S3": [
+   200000,
+   50000
+  ],
+  "kart:S4": [
+   100000,
+   60000
+  ],
+  "takvim": [
+   "S1 account 2026-10-20 40000 overdue",
+   "S3 account 2026-11-20 50000 overdue",
+   "S4 account 2027-02-15 60000 overdue",
+   "Tahsil Edilecek Fatura FIS2026000000001 invoice 2026-11-20 40000 overdue"
+  ],
+  "vadeTakip": [
+   "Şüpheli Faturalı 2026-11-20 40000 in",
+   "Şüpheli Faturasız 2026-10-20 40000 in",
+   "Şüpheli Vadeli 2027-02-15 60000 in",
+   "Şüpheli İki Kalem 2026-11-20 50000 in"
+  ],
+  "nakitAkisi": [
+   "Şüpheli Faturalı 2026-11-20 40000 in",
+   "Şüpheli Faturasız 2026-10-20 40000 in",
+   "Şüpheli Vadeli 2027-02-15 60000 in",
+   "Şüpheli İki Kalem 2026-11-20 50000 in"
+  ],
+  "odemeHatirlatma": [
+   "S1   NaN",
+   "S2   NaN",
+   "S3   NaN",
+   "S4   NaN"
+  ],
+  "yaslandirmaToplam": [
+   "Şüpheli Faturalı | 1.000,00 TL | 1.000,00 TL | 600,00 TL",
+   "Şüpheli Faturasız | 1.000,00 TL | 1.000,00 TL | 600,00 TL",
+   "Şüpheli Vadeli | 1.000,00 TL | 1.000,00 TL | 400,00 TL",
+   "Şüpheli İki Kalem | 2.000,00 TL | 2.000,00 TL | 1.500,00 TL"
+  ]
+ },
+ "devirli@2027-02-20": {
+  "kart:S1": [
+   100000,
+   40000
+  ],
+  "kart:S2": [
+   100000,
+   40000
+  ],
+  "kart:S3": [
+   200000,
+   50000
+  ],
+  "kart:S4": [
+   100000,
+   60000
+  ],
+  "takvim": [
+   "S1 account 2026-10-20 40000 overdue",
+   "S2 account 2026-11-20 40000 overdue",
+   "S3 account 2026-11-20 50000 overdue",
+   "S4 account 2027-02-15 60000 overdue"
+  ],
+  "vadeTakip": [
+   "Şüpheli Faturalı 2026-11-20 40000 in",
+   "Şüpheli Faturasız 2026-10-20 40000 in",
+   "Şüpheli Vadeli 2027-02-15 60000 in",
+   "Şüpheli İki Kalem 2026-11-20 50000 in"
+  ],
+  "nakitAkisi": [
+   "Şüpheli Faturalı 2026-11-20 40000 in",
+   "Şüpheli Faturasız 2026-10-20 40000 in",
+   "Şüpheli Vadeli 2027-02-15 60000 in",
+   "Şüpheli İki Kalem 2026-11-20 50000 in"
+  ],
+  "odemeHatirlatma": [
+   "S1   NaN",
+   "S2   NaN",
+   "S3   NaN",
+   "S4   NaN"
+  ],
+  "yaslandirmaToplam": [
+   "Şüpheli Faturalı | 1.000,00 TL | 1.000,00 TL | 600,00 TL",
+   "Şüpheli Faturasız | 1.000,00 TL | 1.000,00 TL | 600,00 TL",
+   "Şüpheli Vadeli | 1.000,00 TL | 1.000,00 TL | 400,00 TL",
+   "Şüpheli İki Kalem | 2.000,00 TL | 2.000,00 TL | 1.500,00 TL"
+  ]
+ },
+ "devirliSupheliSatir@2027-02-20": [
+  "S4 2027-01-01 2026-12-20 400",
+  "S2 2027-01-01 2026-11-20 600",
+  "S1 2027-01-01 2026-10-20 600",
+  "S3 2027-01-01 2026-08-20 1500"
+ ],
+ "FARK@2027-02-20": [
+  "takvim"
+ ]
+}

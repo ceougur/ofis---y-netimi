@@ -1,0 +1,11 @@
+GERİLEME DENETİMİ: 1 koşu (senaryo × saat dilimi); program çıktısı BİREBİR 1, FARKLI 0
+  s1 [UTC] yalnız sıra (2 dizi; FARK sayılmadı): /raporlar/kart/gecikmis · /raporlar/yaslandirma[0]
+
+KİLİTLİ DÖNEM (Ç3 donmuş okuma ↔ eski kodun canlı türetmesi): 0 koşu
+
+# tests 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
