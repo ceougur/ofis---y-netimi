@@ -1,0 +1,204 @@
+{
+ "Y20": {
+  "ocakIlk": {
+   "odenecek": 10000,
+   "ham": {
+    "outMinor": 4000,
+    "inMinor": -6000,
+    "carryInMinor": 0,
+    "carryOutMinor": 0,
+    "payableMinor": 10000,
+    "carriedInMinor": -6000
+   }
+  },
+  "durdurur": [],
+  "uyarir": [
+   "yeniden-baslatma",
+   "erken-devir"
+  ],
+  "kdvAcilis": [
+   {
+    "account": "191",
+    "period": "2026-12",
+    "minor": -6000
+   },
+   {
+    "account": "360",
+    "period": "",
+    "minor": -24000
+   }
+  ],
+  "devirli": {
+   "ocakTasinan": {
+    "odenecek": 10000,
+    "stale": true,
+    "ham": {
+     "outMinor": 4000,
+     "inMinor": -6000,
+     "carryInMinor": 0,
+     "carryOutMinor": 0,
+     "payableMinor": 10000,
+     "nowOutMinor": 4000,
+     "nowInMinor": 0
+    }
+   },
+   "tedarikciYeniAcildi": false,
+   "gecAlistanSonra": {
+    "stale": true
+   },
+   "ocakYeni": {
+    "odenecek": 2000,
+    "ham": {
+     "outMinor": 4000,
+     "inMinor": 2000,
+     "carryInMinor": 0,
+     "carryOutMinor": 0,
+     "payableMinor": 2000,
+     "carriedInMinor": 0
+    }
+   },
+   "m191": -6000,
+   "m190": 0,
+   "m360": -26000
+  },
+  "devirsizOcakIlk": {
+   "odenecek": 10000,
+   "ham": {
+    "outMinor": 4000,
+    "inMinor": -6000,
+    "carryInMinor": 0,
+    "carryOutMinor": 0,
+    "payableMinor": 10000,
+    "carriedInMinor": -6000
+   }
+  },
+  "devirsiz": {
+   "ocakTasinan": {
+    "odenecek": 10000,
+    "stale": false,
+    "ham": {
+     "outMinor": 4000,
+     "inMinor": -6000,
+     "carryInMinor": 0,
+     "carryOutMinor": 0,
+     "payableMinor": 10000
+    }
+   },
+   "tedarikciYeniAcildi": false,
+   "gecAlistanSonra": {
+    "stale": true
+   },
+   "ocakYeni": {
+    "odenecek": 8000,
+    "ham": {
+     "outMinor": 4000,
+     "inMinor": -4000,
+     "carryInMinor": 0,
+     "carryOutMinor": 0,
+     "payableMinor": 8000,
+     "carriedInMinor": -6000
+    }
+   },
+   "m191": 0,
+   "m190": 0,
+   "m360": -32000
+  }
+ },
+ "Y0": {
+  "ocakIlk": {
+   "odenecek": 10000,
+   "ham": {
+    "outMinor": 4000,
+    "inMinor": -6000,
+    "carryInMinor": 0,
+    "carryOutMinor": 0,
+    "payableMinor": 10000,
+    "carriedInMinor": -6000
+   }
+  },
+  "durdurur": [],
+  "uyarir": [
+   "yeniden-baslatma",
+   "erken-devir"
+  ],
+  "kdvAcilis": [
+   {
+    "account": "191",
+    "period": "2026-12",
+    "minor": -6000
+   },
+   {
+    "account": "360",
+    "period": "",
+    "minor": -24000
+   }
+  ],
+  "devirli": {
+   "ocakTasinan": {
+    "odenecek": 10000,
+    "stale": true,
+    "ham": {
+     "outMinor": 4000,
+     "inMinor": -6000,
+     "carryInMinor": 0,
+     "carryOutMinor": 0,
+     "payableMinor": 10000,
+     "nowOutMinor": 4000,
+     "nowInMinor": 0
+    }
+   },
+   "ocakYeni": {
+    "odenecek": 4000,
+    "ham": {
+     "outMinor": 4000,
+     "inMinor": 0,
+     "carryInMinor": 0,
+     "carryOutMinor": 0,
+     "payableMinor": 4000,
+     "carriedInMinor": 0
+    }
+   },
+   "m191": -6000,
+   "m190": 0,
+   "m360": -28000
+  },
+  "devirsizOcakIlk": {
+   "odenecek": 10000,
+   "ham": {
+    "outMinor": 4000,
+    "inMinor": -6000,
+    "carryInMinor": 0,
+    "carryOutMinor": 0,
+    "payableMinor": 10000,
+    "carriedInMinor": -6000
+   }
+  },
+  "devirsiz": {
+   "ocakTasinan": {
+    "odenecek": 10000,
+    "stale": false,
+    "ham": {
+     "outMinor": 4000,
+     "inMinor": -6000,
+     "carryInMinor": 0,
+     "carryOutMinor": 0,
+     "payableMinor": 10000
+    }
+   },
+   "ocakYeni": {
+    "odenecek": 10000,
+    "ham": {
+     "outMinor": 4000,
+     "inMinor": -6000,
+     "carryInMinor": 0,
+     "carryOutMinor": 0,
+     "payableMinor": 10000,
+     "carriedInMinor": -6000
+    }
+   },
+   "m191": 0,
+   "m190": 0,
+   "m360": -34000
+  }
+ }
+}
