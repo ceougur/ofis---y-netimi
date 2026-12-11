@@ -1,0 +1,12 @@
+#!/bin/bash
+# hiz20: ESKİ ölçüm düzeneği (test/devir-d4b2-hiz-olcum.mjs — istemci AYNI iş parçacığında) bu tabanda, hazır veride, ana iş parçacığının CPU profiliyle (--cpu-prof).
+# Amaç: BM-F-HIZ'deki 'kopya 650 ms / yeni yıl 243 ms' durmasının nedenini ölçümle bulmak. Kullanım: bash eski-duzenek.sh <kod kökü> <etiket>
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+R=$1; ET=$2; O=$SP/hiz20/olcum; V=/dev/shm/hiz20-veri; SRC=/dev/shm/hiz20-hazir/data
+OLCUM_PAROLA=$(python3 -I -c "import re,sys;print(re.search(r'const PASS = \"([^\"]+)\"', open(sys.argv[1]).read()).group(1))" $SP/ana-kabul/betik/olc-kart.mjs) || exit 1
+export OLCUM_PAROLA HUKUK_LICENSE_URL=http://127.0.0.1:9 TZ=UTC TMPDIR=/dev/shm/hiz20-tmp
+rm -rf "$V" $O/$ET-prof && mkdir -p "$V" $O/$ET-prof && cp -a "$SRC" "$V/v" && sync || exit 1
+echo "=== $ET (eski düzenek) · $(git -C $R rev-parse --short HEAD) · $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg)" >> $O/OZET.txt
+( cd $R && timeout -k 5 1500 node --disable-warning=ExperimentalWarning --cpu-prof --cpu-prof-dir=$O/$ET-prof --cpu-prof-interval 1000 test/devir-d4b2-hiz-olcum.mjs $V/v 2026-12-31 2027-01-10 001 > $O/$ET.json 2> $O/$ET.log ); c=$?
+echo "çıkış $c · son yük $(cut -d' ' -f1-3 /proc/loadavg) · $(python3 -I -c "import json,sys;d=json.load(open(sys.argv[1]));print([(a['asama'],a['ms'],a['olayDongusuEnCokMs']) for a in d['asamalar']])" $O/$ET.json 2>&1 | head -c 2000)" >> $O/OZET.txt
+rm -rf "$V"

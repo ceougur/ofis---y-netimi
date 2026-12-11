@@ -1,0 +1,49 @@
+TAP version 13
+# (node:2339) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2339) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2339) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2339) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 11 — devirden sonra Alacak Yaşlandırma devirli = devirsiz (sınıf tablosu, iki seçenek)
+    # Subtest: ön koşul (veri tabanı, ders 3): 'Borç ve Alacakları Aktar' vadesiz Borç Toplamı satırı yazdı, açık kalem asıl vadesiyle; bakiyeler devirli = devirsiz
+    ok 1 - ön koşul (veri tabanı, ders 3): 'Borç ve Alacakları Aktar' vadesiz Borç Toplamı satırı yazdı, açık kalem asıl vadesiyle; bakiyeler devirli = devirsiz
+      ---
+      duration_ms: 17.93314
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: S1–S10 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz
+    ok 2 - borc-alacak: S1–S10 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz
+      ---
+      duration_ms: 21.916223
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: S1–S10 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz
+    ok 3 - sadece-bakiye: S1–S10 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz
+      ---
+      duration_ms: 18.669421
+      type: 'test'
+      ...
+    # Subtest: özet: Toplam ve Toplam Gecikmiş devirli = devirsiz (D4a TUR 14 İş S'den önce S10 kadar — 700 — ayrışıyordu)
+    ok 4 - özet: Toplam ve Toplam Gecikmiş devirli = devirsiz (D4a TUR 14 İş S'den önce S10 kadar — 700 — ayrışıyordu)
+      ---
+      duration_ms: 18.530735
+      type: 'test'
+      ...
+    1..4
+ok 1 - D4a TUR 11 — devirden sonra Alacak Yaşlandırma devirli = devirsiz (sınıf tablosu, iki seçenek)
+  ---
+  duration_ms: 5406.421438
+  type: 'suite'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5930.773885

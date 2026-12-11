@@ -1,0 +1,57 @@
+# 2.5.2 sınama etiketleri (yerel; GitHub'a gönderilmez). Biçim: <etiket> <commit>. Her yeni etiket kurulurken buraya da yazılır ve gönderilir.
+# Kopmadan sonra: bash docs/devir/2.5.2-DEVAM/ortam/ortam-kur.sh (etiketleri bu dosyadan kurar).
+t252-d1-oncesi 516516163
+t252-d1-birlesim 1bbe6a450
+t252-snm7 5ac280c87
+t252-snm8 5f07e01df
+t252-d4a14-taban 5f07e01df
+t252-d5t3-uc 15e4ba0ae
+t252-d5t3-taban feae49fcc
+t252-k4b2-uc 799841471817
+t252-k4b3-uc fa2172cd2
+t252-k4b4-uc bcafbc1b9
+t252-d4c2-taban 361f50fd5
+t252-d4c3-uc b27d4a917
+t252-d5t2-uc af59f2d39
+t252-kc36-uc 8a8592ef6
+t252-hiz20-uc a00fc426a
+t252-d4a13-uc 2d58526c3
+t252-d4a14-yarim 79f5daff4a1d
+t252-d4c4-yarim 86653d243370
+t252-d4c4-uc acb58993c
+t252-d4a14-uc 61a928644
+t252-d2b fdc1f9dd8
+t252-d2-oncesi e42e98360
+t252-d2-birlesim c5579a16e
+t252-ktb-taban a95d08a5f
+t252-kta2-taban 2b5262568
+t252-kc38-taban be4da99a3
+t252-ktapos2-taban a2564b477
+t252-s7-a a81f6f6e9
+t252-g1-taban a81f6f6e9
+# t252-s7-b = t252-s7-a + merge KTA-POS2 54553459a + merge G1 068f98305 (yerel, 10.12 14:4x; kopmada yoksa aynı iki birleşimle yeniden kurulur — D BM-G1-R)
+t252-s7-b 62d6f6da1
+# t252-s7-c = t252-s7-b + merge --no-ff KC-38 3b695420d (yerel, 10.12; D BM-KC38-R (4))
+t252-s7-c 3ce43bafa
+# t252-s7-d = t252-s7-c + üç yerel yama (ana yedek dalı yedek-ana/d2/s7d/yamalar: CI / yayın / paket listesine beş yeni e2e b59399ef5, cari kâhin koşucusunun iade adımı 83887143b, yapım aşaması listesi 620 → 622 2877b669a) + merge --no-ff çalışma dalı 476cae1d2 (yerel, 10.12 ~15:55; kopmada yoksa t252-s7-c üstüne git am + aynı birleşimle yeniden kurulur — D BM-S7C-KAHIN)
+t252-s7-d c319431b4
+# t252-s7-oncesi = 7. adımın s7-d'ye giren çalışma dalı ucu (476cae1d2 = t252-s7-d'nin ikinci ebeveyni; yerel, 10.12 ~15:55; 7. adımın TEK dar kontrol farkının alt ucu — D BM-S7D; kopmada yoksa: git tag t252-s7-oncesi 476cae1d2)
+t252-s7-oncesi 476cae1d2
+# t252-b2 = 7244baf60 (birleşik ağaç) + merge --no-ff KC-39 a06d68e4d + cari koşucusu eşlemesi (ana yedek yedek-ana/d2/b2/kos-esleme.patch) + yapım listesi → BILINEN (yedek-ana/d2/b2/yapim-tasi.py <ağaç> yapim-sonra.json; yapim-sonra.json = ağaçta kos.mjs --yapim-asamasi-yaz çıktısı) — TEK commit (yerel, 10.12 ~22:58 UTC; D BM-B2); son aday tabanı
+t252-b2 04fa11d18
+# t252-son-mm1 = son adayin TEK duzeltme turunun MM-1 + UX-13 ucu (ajan son-mm1, yedek dali claude/ajan-252-son-mm1 = cf3d4762c; taban t252-b2; yerel, 11.12 ~03:20 UTC; D BM-SON-MM1-R; kopmada yoksa: git fetch origin claude/ajan-252-son-mm1 && git tag t252-son-mm1 cf3d4762c)
+t252-son-mm1 cf3d4762c
+# t252-aday-belge-taban = son aday ağacı e95bcc03a: çalışma dalı bba818f9d + merge --no-ff t252-son-mm1 (d9f2a0797) + CI / yayın / kapı listesine senaryo-son-mm1 + kılavuza Devri Yenile durma maddesi + PDF (yerel, 11.12 ~03:25 UTC; D BM-ADAY-HAZIR; kopmada yoksa: ana yedek yedek-ana/d2/aday/aday-e95-pdfsiz.patch + kos-dar.sh pdf ile yeniden kurulur; belge ajanının yedek dalı claude/ajan-252-aday-belge bu commit'i içerir)
+t252-aday-belge-taban e95bcc03a
+# t252-aday-belge = son aday ağacı 04bb9be23: t252-aday-belge-taban (e95bcc03a) + aday-belge ajanının 13 commit'i (ff; yedek dalı claude/ajan-252-aday-belge = 2642f0789 — e95 ve atalarını da taşır) + ana oturumun DEĞİŞİKLİKLER eki 04bb9be23 (yerel, 11.12 ~03:56 UTC; D BM-ADAY-BELGE-YK; kopmada yoksa: git fetch origin claude/ajan-252-aday-belge && git checkout --detach 2642f0789 && git am <ana yedek yedek-ana/d2/aday/aday-04bb-degisiklikler.patch> && git tag t252-aday-belge)
+t252-aday-belge 04bb9be23
+# t252-son-o1 = O-1 düzeltme ajanının ucu ab4cbd914 (yedek dalı claude/ajan-252-son-o1 = ab4cbd9143eb12337e083712751b978f9a4a26ab; taban t252-b2; yerel, 11.12 04:40 UTC; D BM-SON-O1-R)
+t252-son-o1 ab4cbd914
+# t252-son-aday = SON ADAY 1289379b6: t252-aday-belge (04bb9be23) + merge --no-ff t252-son-o1 (4ca9538de, çakışmasız) + DEĞİŞİKLİKLER §1 cümlesi (1289379b6) (ağaç /root/destek-ortam/ana-yk/aday; yerel, 11.12 04:40 UTC; D BM-SON-O1-R; kopmada yoksa: ana yedek yedek-ana/d2/son-o1 + bu iki commit yeniden yapılır)
+t252-son-aday 1289379b6
+# t252-ud4586-taban = UD #4586 tek duzeltme turunun tabani 93335e958 (calisma dalinin belge ucu; program kodu 1289379b6 ile ayni; yerel, 11.12 09:07 UTC; D BM-UD4586-BASLA)
+t252-ud4586-taban 93335e958
+# t252-ud4586d-son = ud4586d son hali: ajanin son commit'i 42fba22c2 (yedek dali claude/ajan-252-ud4586d) + ana oturumun G34 test degisikligi 4a40408b3 (yama ana yedek dali yedek-ana/d2/hayalet/ud4586d-son-g34.patch; yerel, 11.12 12:05 UTC; D BM-UD4586D-G34)
+t252-ud4586d-son 4a40408b3
+# t252-ud4586e-son = ud4586e son hali: ajanin yedek dali ucu 3b52f4ddc (claude/ajan-252-ud4586e) + ana oturumun kaynak taramasi izin listesi degisikligi f7beac70c (yama ana yedek dali yedek-ana/d2/ud4586e/ud4586e-son-tyk.patch; yerel, 11.12 13:24 UTC; D BM-UD4586E-TYK)
+t252-ud4586e-son f7beac70c

@@ -1,0 +1,8 @@
+eski 498 → yeni 577 kayıt · yeni 99 · kapanan 20 · değeri değişen 0
+  yeni — senaryo başına: d69-c5c-dkm2-2-degersiz-iptal-iade 8, d71-c5c-mahsup-kilit-komsular 1, d73-c5c-m2t2-degersiz-eksi-degisiklik 41, d74-c5c-kseml-mahsup-acik-siniri 5, d75-c5c-kilit-ileri-zincir 44
+  yeni — paket etiketi: AYRIŞTIRILMADI 85, Ç5-B tur 2 14
+  kapanan — senaryo başına: d71-c5c-mahsup-kilit-komsular 20
+  kapanan — paket etiketi: AYRIŞTIRILMADI 20
+# tests 1
+# pass 1
+# fail 0

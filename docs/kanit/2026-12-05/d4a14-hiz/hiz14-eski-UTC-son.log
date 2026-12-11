@@ -1,0 +1,17 @@
+kod /dev/shm/d4a14-taban · TZ UTC · yük 1.33 1.41 1.32
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+devirsiz-alacakYaslandirma: 200 · ms 13820 / 1724 / 1816 (medyan 1816) · döngü en çok 1815 · özet ae71810e75ff5eb5 · satır 200
+devirsiz-nakitAkisi: 200 · ms 4273 / 3677 / 3432 (medyan 3677) · döngü en çok 3571 · özet a8472709f5a6bfac · satır 270
+devirsiz-genelBakis: 200 · ms 1765 / 114 / 107 (medyan 114) · döngü en çok 1765 · özet 8ab25614a7a78741 · satır null
+mahsup: 51 ay yazıldı
+onIzleme2 done 19133 ms · DURDURUR []
+kuru koşu done 52789 ms · kırmızı değişmez YOK
+onIzleme3 done 15897 ms · DURDURUR []
+takas done 49176 ms · ""
+yeni yıl Mutabakat 2722 ms: 92 / 92
+devirli-alacakYaslandirma: 200 · ms 1147 / 1217 / 1089 (medyan 1147) · döngü en çok 1144 · özet fd9ee2aff70307df · satır 200
+devirli-nakitAkisi: 200 · ms 2171 / 2301 / 2317 (medyan 2301) · döngü en çok 2200 · özet 2292c077765d3c17 · satır 270
+devirli-genelBakis: 200 · ms 720 / 52 / 56 (medyan 56) · döngü en çok 719 · özet c58afdd1d4b3106a · satır null
+devirli-cariTuru: 409 devir-account-type · ms 5 · döngü en çok 0
+devirli-sifirla: 200 · ms 636 · döngü en çok 635 · kilit 2026-12-31 · vat 0 · göç60 0 · göç63 0 · 
+yük (sonda) 1.17 1.23 1.26

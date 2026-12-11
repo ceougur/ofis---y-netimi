@@ -1,0 +1,9 @@
+başla 2026-12-05T11:49:46.410Z
+devir tamam 2026-12-05T11:49:47.787Z
+TUR 1 oturum 2026-12-05T11:49:47.844Z
+TUR 1: state=done asama=yeniden-baslatma-bekliyor nedenler=[] hata=null
+TUR 1 sonrası stagedRestore={"ok":true,"name":"destekofis-001-2026-12-05T11-49-48-283Z-devir-2026.sqlite","safety":"destekofis-001-2026-12-05T11-49-48-308Z-devir-takasi-oncesi-001.sqlite","by":"user-f5ca7f06-003a-43de-80fb-144ffd7a7d87","byName":"Ofis yöneticisi","at":"2026-12-05T11:49:48.326Z","devir":{"runId":"devir-2026-229 açılış=[900]
+TUR 2 oturum 2026-12-05T11:49:48.457Z
+TUR 2: state=stopped asama=yenile-takas-hazirlik nedenler=["Devir Dosyası Kullanımda"] hata=null
+TUR 2 sonrası stagedRestore=null açılış=[900]
+KIP kapat

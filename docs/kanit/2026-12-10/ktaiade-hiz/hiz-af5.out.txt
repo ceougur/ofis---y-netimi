@@ -1,0 +1,50 @@
+kilit alındı 10:20:25 · yük 6.05 6.42 7.12
+=== 1 yeni · 10:20:25 · yük 6.05 6.42 7.12 · GEÇERSİZ (yük > 2)
+çıkış 0
+devirsiz-cariListesi: 200 · ms 8253 / 515 / 523 / 527 / 555 / 512 / 499 / 518 / 574 (medyan 523) · döngü en çok 8250 · özet 426c16298831b6e8 · satır null
+devirsiz-acikFaturalar: 200 · ms 567 / 564 / 564 / 657 / 1015 / 476 / 475 / 521 / 635 (medyan 564) · döngü en çok 566 · özet 5674d7eaa0681054 · satır 200
+devirsiz-alacakYaslandirma: 200 · ms 1829 / 1740 / 1807 / 1646 / 1464 / 1239 / 1257 / 1676 / 1498 (medyan 1646) · döngü en çok 1804 · özet 224930ff15e334b7 · satır 200
+devirsiz-genelBakis: 200 · ms 1954 / 108 / 99 / 98 / 97 / 97 / 119 / 103 / 102 (medyan 102) · döngü en çok 0 · özet 5160af773a183888 · satır null
+devirsiz-iadeArama: 200 · ms 5 / 3 / 3 / 6 / 3 / 3 / 3 / 3 / 3 (medyan 3) · döngü en çok 0 · özet 897d15509a031717 · satır null
+devirsiz-iadeAramaTum: 200 · ms 89 / 123 / 114 / 106 / 93 / 95 / 92 / 92 / 93 (medyan 93) · döngü en çok 0 · özet 159d076764b1d5e6 · satır null
+=== 2 eski · 10:21:46 · yük 2.96 5.36 6.69 · GEÇERSİZ (yük > 2)
+çıkış 0
+devirsiz-cariListesi: 200 · ms 7351 / 444 / 602 / 454 / 504 / 472 / 458 / 479 / 511 (medyan 479) · döngü en çok 7348 · özet 426c16298831b6e8 · satır null
+devirsiz-acikFaturalar: 200 · ms 507 / 502 / 457 / 735 / 552 / 529 / 553 / 529 / 475 (medyan 529) · döngü en çok 506 · özet 5674d7eaa0681054 · satır 200
+devirsiz-alacakYaslandirma: 200 · ms 1429 / 1322 / 1572 / 1347 / 1475 / 1455 / 1263 / 1395 / 1275 (medyan 1395) · döngü en çok 1572 · özet 224930ff15e334b7 · satır 200
+devirsiz-genelBakis: 200 · ms 1857 / 147 / 136 / 135 / 123 / 123 / 124 / 123 / 124 (medyan 124) · döngü en çok 0 · özet 5160af773a183888 · satır null
+devirsiz-iadeArama: 200 · ms 5 / 3 / 3 / 3 / 3 / 9 / 3 / 3 / 4 (medyan 3) · döngü en çok 8 · özet 897d15509a031717 · satır null
+devirsiz-iadeAramaTum: 200 · ms 105 / 101 / 110 / 109 / 107 / 104 / 104 / 104 / 104 (medyan 104) · döngü en çok 100 · özet 159d076764b1d5e6 · satır null
+=== 3 yeni · 10:23:03 · yük 1.59 4.36 6.22 · GEÇERLİ
+çıkış 0
+devirsiz-cariListesi: 200 · ms 8710 / 522 / 602 / 496 / 474 / 497 / 534 / 480 / 554 (medyan 522) · döngü en çok 8707 · özet 426c16298831b6e8 · satır null
+devirsiz-acikFaturalar: 200 · ms 567 / 514 / 443 / 842 / 587 / 686 / 509 / 592 / 551 (medyan 567) · döngü en çok 566 · özet 5674d7eaa0681054 · satır 200
+devirsiz-alacakYaslandirma: 200 · ms 1514 / 1407 / 1923 / 1366 / 1565 / 1588 / 1276 / 1451 / 1394 (medyan 1451) · döngü en çok 1514 · özet 224930ff15e334b7 · satır 200
+devirsiz-genelBakis: 200 · ms 1931 / 158 / 152 / 145 / 128 / 131 / 130 / 131 / 130 (medyan 131) · döngü en çok 0 · özet 5160af773a183888 · satır null
+devirsiz-iadeArama: 200 · ms 6 / 4 / 4 / 3 / 9 / 3 / 4 / 3 / 4 (medyan 4) · döngü en çok 0 · özet 897d15509a031717 · satır null
+devirsiz-iadeAramaTum: 200 · ms 108 / 102 / 108 / 129 / 131 / 111 / 141 / 149 / 141 (medyan 129) · döngü en çok 101 · özet 159d076764b1d5e6 · satır null
+=== 4 eski · 10:24:24 · yük 1.32 3.61 5.81 · GEÇERLİ
+çıkış 0
+devirsiz-cariListesi: 200 · ms 11177 / 598 / 716 / 758 / 635 / 634 / 699 / 638 / 686 (medyan 686) · döngü en çok 11174 · özet 426c16298831b6e8 · satır null
+devirsiz-acikFaturalar: 200 · ms 736 / 684 / 904 / 745 / 683 / 680 / 711 / 832 / 934 (medyan 736) · döngü en çok 890 · özet 5674d7eaa0681054 · satır 200
+devirsiz-alacakYaslandirma: 200 · ms 2027 / 2058 / 1610 / 1589 / 1795 / 1575 / 1968 / 1706 / 1430 (medyan 1706) · döngü en çok 1610 · özet 224930ff15e334b7 · satır 200
+devirsiz-genelBakis: 200 · ms 1784 / 118 / 112 / 141 / 135 / 113 / 112 / 115 / 112 (medyan 115) · döngü en çok 0 · özet 5160af773a183888 · satır null
+devirsiz-iadeArama: 200 · ms 5 / 10 / 3 / 3 / 3 / 3 / 3 / 3 / 3 (medyan 3) · döngü en çok 0 · özet 897d15509a031717 · satır null
+devirsiz-iadeAramaTum: 200 · ms 103 / 97 / 96 / 95 / 94 / 95 / 94 / 94 / 95 (medyan 95) · döngü en çok 102 · özet 159d076764b1d5e6 · satır null
+=== 5 yeni · 10:25:54 · yük 1.12 2.94 5.36 · GEÇERLİ
+çıkış 0
+devirsiz-cariListesi: 200 · ms 7762 / 480 / 471 / 562 / 495 / 449 / 472 / 625 / 491 (medyan 491) · döngü en çok 7759 · özet 426c16298831b6e8 · satır null
+devirsiz-acikFaturalar: 200 · ms 537 / 553 / 519 / 494 / 618 / 639 / 838 / 541 / 632 (medyan 553) · döngü en çok 631 · özet 5674d7eaa0681054 · satır 200
+devirsiz-alacakYaslandirma: 200 · ms 1659 / 1733 / 1672 / 2098 / 1644 / 1667 / 1833 / 1671 / 1998 (medyan 1672) · döngü en çok 1671 · özet 224930ff15e334b7 · satır 200
+devirsiz-genelBakis: 200 · ms 2073 / 130 / 125 / 123 / 129 / 128 / 127 / 127 / 120 (medyan 127) · döngü en çok 0 · özet 5160af773a183888 · satır null
+devirsiz-iadeArama: 200 · ms 6 / 3 / 3 / 3 / 7 / 3 / 3 / 3 / 3 (medyan 3) · döngü en çok 0 · özet 897d15509a031717 · satır null
+devirsiz-iadeAramaTum: 200 · ms 101 / 92 / 95 / 95 / 95 / 95 / 93 / 95 / 93 (medyan 95) · döngü en çok 91 · özet 159d076764b1d5e6 · satır null
+=== 6 eski · 10:27:20 · yük 1.48 2.57 5.01 · GEÇERLİ
+çıkış 0
+devirsiz-cariListesi: 200 · ms 7810 / 485 / 588 / 469 / 467 / 472 / 456 / 462 / 496 (medyan 472) · döngü en çok 7810 · özet 426c16298831b6e8 · satır null
+devirsiz-acikFaturalar: 200 · ms 685 / 607 / 688 / 500 / 543 / 577 / 540 / 652 / 610 (medyan 607) · döngü en çok 684 · özet 5674d7eaa0681054 · satır 200
+devirsiz-alacakYaslandirma: 200 · ms 1637 / 1712 / 1488 / 1756 / 1575 / 1447 / 1998 / 1570 / 1474 (medyan 1575) · döngü en çok 1998 · özet 224930ff15e334b7 · satır 200
+devirsiz-genelBakis: 200 · ms 1877 / 171 / 165 / 169 / 151 / 141 / 133 / 98 / 101 (medyan 151) · döngü en çok 132 · özet 5160af773a183888 · satır null
+devirsiz-iadeArama: 200 · ms 4 / 3 / 3 / 3 / 7 / 3 / 3 / 3 / 3 (medyan 3) · döngü en çok 0 · özet 897d15509a031717 · satır null
+devirsiz-iadeAramaTum: 200 · ms 87 / 81 / 85 / 85 / 85 / 87 / 96 / 95 / 93 (medyan 87) · döngü en çok 0 · özet 159d076764b1d5e6 · satır null
+=== bitti 10:28:39 · 1.21 2.22 4.69 1/192 8472

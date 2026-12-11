@@ -1,0 +1,30 @@
+A) S-DKA-1: Temmuz (kayıtsız) atlanır, Ağustos mahsup; arada Şubat alışı İptal Et; Dönem Kilidi 31.07 (bugün 03.09.2026)
+  ✓ Ağustos fişi 0 / 700 / 0 (veri tabanı) ([0,70000,0])
+  ✓ Temmuz–Ağustos özet 0 / 700 / 0 ({"Hesaplanan KDV (391) (İadeler Düşülmüş)":"₺200,00","İndirilecek KDV (191) (İadeler Düşülmüş)":"₺0,00","Alıcı Olarak Kesilen Tevkifat (2 No.lu)":"₺0,00","Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)":"₺500,00","Önceki Dönemden Devreden KDV":"₺0,00","Ödenecek KDV":"₺700,00","Sonraki Döneme Devreden KDV":"₺0,00","KDV Mahsup Fişi":"Ağustos 2026","İndirilecek KDV Azalışı Düşülen Ay":"Ağustos 2026: ₺500,00 (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"})
+  ✓ ay satırları: azalış ve 700 Ağustos'ta, Temmuz satırı yok (taban: Temmuz 500, Ağustos 200) ([["Ağustos 2026","Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)","500,00"],["Ağustos 2026","Ödenecek KDV","700,00"]])
+  ✓ 'Zincirle Uyuşmayan' / 'Mahsup Edilmemiş Ay' notu yok (["Hesaplanan KDV (391) (İadeler Düşülmüş)","İndirilecek KDV (191) (İadeler Düşülmüş)","Alıcı Olarak Kesilen Tevkifat (2 No.lu)","Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)","Önceki Dönemden Devreden KDV","Ödenecek KDV","Sonraki Döneme Devreden KDV","KDV Mahsup Fişi","İndirilecek KDV Azalışı Düşülen Ay"])
+  ✓ azalış notu Ağustos (Ağustos 2026: ₺500,00 (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı))
+  ✓ Temmuz tek ay 0 / 0 / 0 (taban 0 / 500 / 0) ({"Hesaplanan KDV (391) (İadeler Düşülmüş)":"₺0,00","İndirilecek KDV (191) (İadeler Düşülmüş)":"₺0,00","Alıcı Olarak Kesilen Tevkifat (2 No.lu)":"₺0,00","Önceki Dönemden Devreden KDV":"₺0,00","Ödenecek KDV":"₺0,00","Sonraki Döneme Devreden KDV":"₺0,00"})
+B) DÜŞÜK (1): bugün 31.08.2026, Ocak–Ağustos mahsuplu, sonra Şubat alışı İptal Et
+  ✓ Bu Yıl (31.08) Ödenecek 3.800 = 391 5.100 − 191 1.300 (taban 3.300) (["0,00","3800,00","0,00"])
+  ✓ Eylül satırları ([["Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)","500,00"],["Ödenecek KDV","500,00"]])
+  ✓ Tüm Zamanlar (bugüne kadar) 3.300 — sayı AYNEN (["0,00","3300,00","0,00"])
+  ✓ 'İndirilecek KDV Azalışı Düşülecek Ay' notu (Eylül 2026: ₺500,00 (Şubat 2026) (mahsubu kesilmiş aylardan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar sonraki ayın mahsubunda düşülür; bu aralığın ödenecek ve devreden KDV'sine girmedi))
+  ✓ ders 57: yeni not kartı komşu not kartıyla aynı yazı, tam genişlik ([{"small":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif | 10.5px | 700 | normal","b":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif | 13px | 400 | 18.85px","note":true,"full":true},{"small":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif | 10.5px | 700 | normal","b":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif | 13px | 400 | 18.85px","note":true,"full":true}])
+C) DÜŞÜK (2): Haziran fişinden sonra Şubat alışı İptal Et (−500) ve Haziran'a alış KDV +300
+  ✓ Haziran–Temmuz 0 / 300 / 0 (sayı AYNEN) (["0,00","300,00","0,00"])
+  ✓ satır adları: Haziran 'Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı' (taban 'Önceki Dönem …'), Temmuz AYNEN ([["Haziran 2026","Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026)","300,00"],["Temmuz 2026","Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)","200,00"]])
+  ✓ ders 57: yeni adlı satır komşu azalış satırıyla aynı yazı / yükseklik ([["\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif | 13px | 400 | 39","\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif | 13px | 400 | 39"],["\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif | 13px | 400 | 39","\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif | 13px | 400 | 39"]])
+  ✓ Haziran tek ay özet kartı adı (["Hesaplanan KDV (391) (İadeler Düşülmüş)","İndirilecek KDV (191) (İadeler Düşülmüş)","Alıcı Olarak Kesilen Tevkifat (2 No.lu)","Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026)","Önceki Dönemden Devreden KDV","Ödenecek KDV","Sonraki Döneme Devreden KDV","KDV Mahsup Fişi","İndirilecek KDV Azalışı Düşülen Ay"])
+D) S-KDV7-1 = B (V3): Ağustos fişinden SONRA Şubat alışı İptal Et (bugün 03.09.2026)
+  ✓ V3 Ağustos fişi 0 / 200 / 0 (veri tabanı) ([0,20000,0])
+  ✓ V3 Temmuz–Eylül özet 0 / 700 / 0 (["0,00","700,00","0,00"])
+  ✓ V3 ay satırları: Temmuz satırı yok, Ağustos 200 = fiş, azalış ve 500 Eylül'de (taban: Temmuz 500, Ağustos 200, Eylül yok) ([["Ağustos 2026","Ödenecek KDV","200,00"],["Eylül 2026","Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)","500,00"],["Eylül 2026","Ödenecek KDV","500,00"]])
+  ✓ V3 'Zincirle Uyuşmayan' / 'Mahsup Edilmemiş Ay' notu yok (["Hesaplanan KDV (391) (İadeler Düşülmüş)","İndirilecek KDV (191) (İadeler Düşülmüş)","Alıcı Olarak Kesilen Tevkifat (2 No.lu)","Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)","Önceki Dönemden Devreden KDV","Ödenecek KDV","Sonraki Döneme Devreden KDV","KDV Mahsup Fişi","İndirilecek KDV Azalışı Düşülen Ay"])
+  ✓ ders 57: Eylül azalış satırı komşu Ödenecek KDV satırıyla aynı yazı / yükseklik ([["\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif | 13px | 400 | 39","\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif | 13px | 400 | 39"],["\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif | 13px | 400 | 39","\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif | 13px | 400 | 39"]])
+  ✓ V3 Temmuz tek ay 0 / 0 / 0 (taban 0 / 500 / 0) (["0,00","0,00","0,00"])
+  ✓ sayfa hatası yok
+
+✓ senaryo-kdv-kayitsiz-atlama-252: 22 geçti, 0 kaldı
+
+[kanit] f-k-senaryo-kdv-kayitsiz-atlama-252-UTC: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 18b0a94 +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

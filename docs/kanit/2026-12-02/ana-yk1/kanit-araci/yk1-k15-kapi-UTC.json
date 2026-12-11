@@ -1,0 +1,32 @@
+{
+  "ad": "yk1-k15-kapi-UTC",
+  "komut": "node --test test/yapim-asamasi-kapisi.test.mjs",
+  "commit": "781cad528bbb249a899e45c2c9f27d0ca0a93715",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T15:30:41.945Z",
+  "sure_sn": 1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 13,
+    "gecen": 13,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-yk1/kanit/2026-12-02/yk1-k15-kapi-UTC.log",
+  "klasor": "/dev/shm/sa252",
+  "ham_cikti_sha256": "0a06cbb96fa13e1a55f195bce499ee287a5df9b0dc02014f0755824149fc9a84",
+  "ham_cikti_bayt": 4933
+}

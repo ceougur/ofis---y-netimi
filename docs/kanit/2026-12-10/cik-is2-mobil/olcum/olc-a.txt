@@ -1,0 +1,11 @@
+simdi 02:24:29 yük 1.98 3.03 3.38 gecerli
+  çıkış 0
+mut-sirasiz 02:24:33 yük 1.98 3.03 3.38 gecerli
+  çıkış 0
+eski-a3a5f814 02:24:35 yük 1.99 3.02 3.37 gecerli
+  çıkış 0
+tek150 02:24:38 yük 1.99 3.02 3.37 gecerli
+  çıkış 0
+tek300 02:24:42 yük 1.91 2.98 3.36 gecerli
+  çıkış 0
+BITTI

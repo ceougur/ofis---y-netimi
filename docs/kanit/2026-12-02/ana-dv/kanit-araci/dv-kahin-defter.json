@@ -1,0 +1,32 @@
+{
+  "ad": "dv-kahin-defter",
+  "komut": "npm run test:kahin-defter",
+  "commit": "37893ab8535d8fcd3d14d66facd51e11a3fb0e29",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T18:48:22.863Z",
+  "sure_sn": 4.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "kahin-defter",
+    "toplam": 187,
+    "gecen": 187,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-dv/kanit/2026-12-02/dv-kahin-defter.log",
+  "klasor": "/dev/shm/sa-dv",
+  "ham_cikti_sha256": "b5259c48a5031e1749d0bdcbb1b78e87451634a05f98f4b41c3b22b2d4f96fea",
+  "ham_cikti_bayt": 2836
+}

@@ -1,0 +1,91 @@
+TAP version 13
+# (node:19699) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19699) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# kaynak tarama: 50 sorgu, 249 sütun okunuyor; izde 145; istisna 68; istisna tablosu 19; rowid 19
+# Subtest: Ç5-A tur 1f — Ana Defter türetmesinin okuduğu her sütun kilit izinde ya da gerekçeli açık istisnada (kalıcı kaynak tarama; §16)
+    # Subtest: türetmenin okuduğu her sütun: kilitli satırda değişince iz değişir ya da açık istisnada; istisnalar güncel (hepsi türetmede okunuyor)
+    ok 1 - türetmenin okuduğu her sütun: kilitli satırda değişince iz değişir ya da açık istisnada; istisnalar güncel (hepsi türetmede okunuyor)
+      ---
+      duration_ms: 3244.400528
+      type: 'test'
+      ...
+    # Subtest: kilit izinin önbelleği: aynı durumda aynı iz; bu bağlantının yazımı, başka bağlantının yazımı ve geri alınan işlem sonrası baştan hesaplanan izle aynı
+    ok 2 - kilit izinin önbelleği: aynı durumda aynı iz; bu bağlantının yazımı, başka bağlantının yazımı ve geri alınan işlem sonrası baştan hesaplanan izle aynı
+      ---
+      duration_ms: 41.579159
+      type: 'test'
+      ...
+    1..2
+ok 1 - Ç5-A tur 1f — Ana Defter türetmesinin okuduğu her sütun kilit izinde ya da gerekçeli açık istisnada (kalıcı kaynak tarama; §16)
+  ---
+  duration_ms: 5347.032806
+  type: 'suite'
+  ...
+# (node:19701) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 6 — İş 2: stok açılışı değeri kuruşu kuruşuna (S-D4A4-1 = A) ve faturasız girişin K değeri K'deki kart fiyatıyla (S-D4B1-1 = A)
+    # Subtest: ön koşul (devirsiz, bugün): R 1.000 Adet / 1.000,07; Q kart fiyatı 120,00; fiyat geçmişinde Q'nun 05.01.2027 değişikliği (100 → 120)
+    ok 1 - ön koşul (devirsiz, bugün): R 1.000 Adet / 1.000,07; Q kart fiyatı 120,00; fiyat geçmişinde Q'nun 05.01.2027 değişikliği (100 → 120)
+      ---
+      duration_ms: 2.30935
+      type: 'test'
+      ...
+    # Subtest: kuru koşu biter ('done')
+    ok 2 - kuru koşu biter ('done')
+      ---
+      duration_ms: 0.133119
+      type: 'test'
+      ...
+    # Subtest: kuru koşu: BÜTÜN değişmezler yeşil (tabanda mutabakat-yeni-yil stock:opening / opening:519 kırmızı)
+    ok 3 - kuru koşu: BÜTÜN değişmezler yeşil (tabanda mutabakat-yeni-yil stock:opening / opening:519 kırmızı)
+      ---
+      duration_ms: 0.105376
+      type: 'test'
+      ...
+    # Subtest: takaslı devir biter ('done')
+    ok 4 - takaslı devir biter ('done')
+      ---
+      duration_ms: 0.092574
+      type: 'test'
+      ...
+    # Subtest: yeni yıl: ürün başına TEK açılış satırı; tutar R 1.000,07, Q 700,00 (devir izli); Q'nun kartı bugünkü fiyat 120,00
+    ok 5 - yeni yıl: ürün başına TEK açılış satırı; tutar R 1.000,07, Q 700,00 (devir izli); Q'nun kartı bugünkü fiyat 120,00
+      ---
+      duration_ms: 0.26162
+      type: 'test'
+      ...
+    # Subtest: yeni yıl: Mutabakat YEŞİL (stock:opening ve opening:519 dahil); Ana Defter 153 = 1.700,07 (B), 519 = 0
+    ok 6 - yeni yıl: Mutabakat YEŞİL (stock:opening ve opening:519 dahil); Ana Defter 153 = 1.700,07 (B), 519 = 0
+      ---
+      duration_ms: 20.084229
+      type: 'test'
+      ...
+    # Subtest: Stok Hareketleri (Ocak): Açılış Stoku Değeri 1.700,07; satır tutarları 1.000,07 ve 700,00
+    ok 7 - Stok Hareketleri (Ocak): Açılış Stoku Değeri 1.700,07; satır tutarları 1.000,07 ve 700,00
+      ---
+      duration_ms: 5.563154
+      type: 'test'
+      ...
+    # Subtest: arşiv: Q'nun kartı K fiyatıyla (100,00) — kapanışta dondurulan kart da 100,00; R'nin kartı değişmez
+    ok 8 - arşiv: Q'nun kartı K fiyatıyla (100,00) — kapanışta dondurulan kart da 100,00; R'nin kartı değişmez
+      ---
+      duration_ms: 4.970053
+      type: 'test'
+      ...
+    1..8
+ok 2 - D4a TUR 6 — İş 2: stok açılışı değeri kuruşu kuruşuna (S-D4A4-1 = A) ve faturasız girişin K değeri K'deki kart fiyatıyla (S-D4B1-1 = A)
+  ---
+  duration_ms: 2989.591436
+  type: 'suite'
+  ...
+1..2
+# tests 10
+# suites 2
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5793.520479

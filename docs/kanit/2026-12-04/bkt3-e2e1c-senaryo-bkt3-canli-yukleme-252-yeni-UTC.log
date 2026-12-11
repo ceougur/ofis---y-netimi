@@ -1,0 +1,46 @@
+(node:22043) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ Kurulum: yönetici girer; Ali Veli (bugün 100 nakit); ikinci kullanıcı ayrı tarayıcıda
+  ✓ başlangıç kartı: Nakit Kasa ₺100,00 Bugün +₺100 · −₺0 (veri tabanı 100)
+
+■ K) Anlık Durum: B 500 TL nakit tahsilat girer; A'nın kart isteği kısa kopuklukta düşer; ağ gelir → planlı (kaldığı yerden süren) yenileme
+  ✓ kopuklukta A'nın kart isteği düştü: 1 (zorla üretim ön koşulu — ders 20)
+    yeniden bağlanma (resumed): [true] · eşitleme 1 · istekler /api/workspace/tasks ×2, /api/workspace/liens ×2, /api/workspace/cases/satir%3A47ac4883d9462692/checks ×3, /api/workspace/plans ×2, /api/workspace/cheques ×2, /api/workspace/invoices ×2, /api/workspace/bank/badge ×2, /api/workspace/dues ×3, /api/workspace/stock/alerts ×2, /api/workspace/cases/satir%3A47ac4883d9462692/activity ×4, /api/chat ×1, /api/workspace/dataset ×1, /api/companies ×1, /api/workspace/sessions ×1, /api/workspace/profile ×1, /api/workspace/cases/satir%3A47ac4883d9462692/documents ×1, /api/license ×1, /api/maliyet/durum ×3, /api/workspace/overview ×1, /api/workspace/insight ×2, /api/workspace/client-state ×1, /api/workspace/case-notes ×1, /api/trpc/sheets.getRows ×1
+  ✓ yeniden bağlanma kaldığı yerden sürdü (resumed): [true]
+  ✓ ağ gelince kart yeniden istendi: 1 (taban 0)
+  ✓ kart TAZE: Nakit Kasa ₺600,00 Bugün +₺600 · −₺0 = veri tabanı 600 (taban: ₺100,00 "Bugün +₺100")
+
+■ S) Başarısız yükleme ardından BAŞARILI yükleme (işaret silinir) → planlı yenilemelerde eşitleme 0, kart isteği 0
+  ✓ başarılı yükleme işareti sildi (işaretler []): eşitleme 0, kart isteği 0 (beklenen 0 / 0)
+
+■ Y) Kart yüklemesi 403 (yetkisizlik) → işaret yok → planlı yenilemelerde eşitleme 0, kart isteği 0
+  ✓ 403 işaretlenmedi: eşitleme 0, kart isteği 0 (beklenen 0 / 0)
+
+■ Q) Sessiz ofis: bağlantı ömrü 4 sn, 14 sn kimse kayıt girmez
+  ✓ planlı yenileme 3 (≥ 3), hepsi kaldığı yerden: [true,true,true]
+  ✓ sessiz ofiste eşitleme 0, yenileme kaynaklı istek 0 (beklenen 0 / 0)
+
+■ T) Kayıtlar tablosu: tablo yenilemesi kopuklukta düşer → ağ gelince tazelenir
+  ✓ kopuklukta tablo yenilemesi düştü: 1 (ön koşul)
+  ✓ ağ gelince tablo yeniden istendi: 1 (taban 0; kopuklukta düşen 2)
+
+■ L) Cari Listesi (Tahsilat Dönemi Bugün) açık: liste yenilemesi kopuklukta düşer → ağ gelince tazelenir
+  ✓ başlangıç: Ali Tahsilat ₺600,00 (600)
+  ✓ kopuklukta liste yenilemesi düştü (ön koşul)
+  ✓ ağ gelince liste tazelendi: istek 1, Ali ₺650,00 (beklenen 650; tabanda da yeşil — Cari Listesi bu yolda eski kalmıyordu, kapsam satırı)
+
+■ R) Rapor Merkezi → Cari Bazında Tahsilat (Bugün): ön izleme yenilemesi kopuklukta düşer → ağ gelince tazelenir
+  ✓ başlangıç Toplam ₺650,00 (650)
+  ✓ kopuklukta ön izleme yenilemesi düştü (ön koşul)
+  ✓ ağ gelince ön izleme tazelendi: istek 1, Toplam ₺675,00 (beklenen 675; taban: istek 0)
+
+ORTA-1 EKRAN TABLOSU (başarısız yükleme + resumed yeniden bağlanma → istek sayısı · ekrandaki sayı):
+    Anlık Durum kartı: istek 1 · ₺600,00 Bugün +₺600 · −₺0
+    Sessiz ofis (≥ 3 planlı yenileme): istek 0 · eşitleme 0
+    Kayıtlar tablosu: istek 1 · —
+    Cari Listesi (Tahsilat Dönemi Bugün): istek 1 · ₺650,00
+    Rapor Merkezi (Cari Bazında Tahsilat): istek 1 · ₺675,00
+  ✓ sayfada JavaScript hatası yok
+
+SONUÇ: 18 geçti, 0 kaldı

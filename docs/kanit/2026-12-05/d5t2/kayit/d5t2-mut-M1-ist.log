@@ -1,0 +1,27 @@
+(node:3429) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 001 devri: program yeniden başladı (1)
+  ✓ 001 devri yapıldı (arşiv kayıtlı)
+  ✓ 002 çalışma yılında '+ Sayfa' var (karşılaştırmanın dişi)
+(node:3429) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 002 devri tamam (done)
+  ✓ 002: Devri Yenile açık
+  ✓ ders 57: Devri Yenile komşusu Doğrula ile aynı görünür
+  ✓ ders 57: Devir Raporu komşusu Doğrula ile aynı görünür
+  ✓ kalıcı Devir Raporu: ekran 82 satır = API 82
+  ✓ Excel: 87 satır (ekran 82)
+  ✓ PDF 200
+  ✓ uyarı sunucunun metniyle: Bu yılın beyannamesi verildiyse ya da e-Defter beratı yüklendiyse burada yapacağ…
+  ✓ gerekçesiz düğme pasif
+  ✓ pasif düğmenin nedeni görünür
+  ✓ uyarı onaysız: neden değişti
+  ✓ gerekçe + onay: düğme açık
+  ✓ oturumun son anı: Oturum 05.01.2027 12:00'ye kadar açık kalır; o ana kadar bitirilmezse kendiliğinden kapanır ve düzeltmeler uygulanmaz.
+  ✗ beklenmeyen: page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#hof-archive-bar[data-renew-bar]') to be visible[22m
+
+    at /home/user/ofis---y-netimi/.claude/worktrees/agent-a7d92c4a2743f87d9/test/e2e/senaryo-d5t2-yenile.mjs:230:14
+
+senaryo-d5t2-yenile: 16 denetim geçti, 1 başarısız

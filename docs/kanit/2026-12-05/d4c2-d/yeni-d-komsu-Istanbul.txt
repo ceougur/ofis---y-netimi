@@ -1,0 +1,1599 @@
+TAP version 13
+# (node:2854) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: T1/D6 — tahsil kaydı yazımları kapının dokunulan varlıklar yolundan geçer (üretim ayarı)
+    # Subtest: Tahsile Ver, Bankadan Geri Al, tahsildeki evrakın tahsili, karşılıksızı ve karşılıksızın Geri Al'ı: süzgeç yolu; Mutabakat tamam
+    ok 1 - Tahsile Ver, Bankadan Geri Al, tahsildeki evrakın tahsili, karşılıksızı ve karşılıksızın Geri Al'ı: süzgeç yolu; Mutabakat tamam
+      ---
+      duration_ms: 107.128448
+      type: 'test'
+      ...
+    1..1
+ok 1 - T1/D6 — tahsil kaydı yazımları kapının dokunulan varlıklar yolundan geçer (üretim ayarı)
+  ---
+  duration_ms: 480.745228
+  type: 'suite'
+  ...
+# Subtest: Kapı — tahsil kaydını kapı dışından bozma: dokunulan varlıklar yolu yakalar (eşdeğerlik ihlali değil)
+    # Subtest: geri alınmış kayıt yeniden bekleyen; verilme tarihi alıştan önce; verilme başlığı iptal; tahsildeki evrakın tutarı ve alış tarihi
+    ok 1 - geri alınmış kayıt yeniden bekleyen; verilme tarihi alıştan önce; verilme başlığı iptal; tahsildeki evrakın tutarı ve alış tarihi
+      ---
+      duration_ms: 57.798206
+      type: 'test'
+      ...
+    1..1
+ok 2 - Kapı — tahsil kaydını kapı dışından bozma: dokunulan varlıklar yolu yakalar (eşdeğerlik ihlali değil)
+  ---
+  duration_ms: 388.386637
+  type: 'suite'
+  ...
+# Subtest: T2 — tahsildeki evrak karşılıksız: tek madde, alacak 101.02
+    # Subtest: carili senet: 08.10'da B 120 / A 121.02 tek madde; Alt Hesap Mizanı 121.01 hareketsiz, 121.02 alacak 3.000
+    ok 1 - carili senet: 08.10'da B 120 / A 121.02 tek madde; Alt Hesap Mizanı 121.01 hareketsiz, 121.02 alacak 3.000
+      ---
+      duration_ms: 91.647237
+      type: 'test'
+      ...
+    # Subtest: carisiz çek ve taksite sayılmış çek: karşılıksız maddesi A 101.02; 101.01 / 101.02 sıfır; Mutabakat tamam
+    ok 2 - carisiz çek ve taksite sayılmış çek: karşılıksız maddesi A 101.02; 101.01 / 101.02 sıfır; Mutabakat tamam
+      ---
+      duration_ms: 105.107967
+      type: 'test'
+      ...
+    1..2
+ok 3 - T2 — tahsildeki evrak karşılıksız: tek madde, alacak 101.02
+  ---
+  duration_ms: 445.548537
+  type: 'suite'
+  ...
+# Subtest: T3, T4, G1 — Yevmiye ve İşlem Kartı alt hesapları; Alt Hesap Mizanı'nda 101
+    # Subtest: T4: hiç tahsile verilmemiş şirkette 101.01 = 2.000 ve 101 ana hesabı
+    ok 1 - T4: hiç tahsile verilmemiş şirkette 101.01 = 2.000 ve 101 ana hesabı
+      ---
+      duration_ms: 6.266975
+      type: 'test'
+      ...
+    # Subtest: T3: Tahsile Ver maddesi Yevmiye'de 101.02 borç / 101.01 alacak; tahsil maddesi 102.01 borç / 101.02 alacak
+    ok 2 - T3: Tahsile Ver maddesi Yevmiye'de 101.02 borç / 101.01 alacak; tahsil maddesi 102.01 borç / 101.02 alacak
+      ---
+      duration_ms: 53.001142
+      type: 'test'
+      ...
+    # Subtest: G1: İşlem Kartı — Tahsile Ver başlığında 101.02 / 101.01 satırları; tahsil olayında A 101.02 (adlarıyla)
+    ok 3 - G1: İşlem Kartı — Tahsile Ver başlığında 101.02 / 101.01 satırları; tahsil olayında A 101.02 (adlarıyla)
+      ---
+      duration_ms: 12.17383
+      type: 'test'
+      ...
+    1..3
+ok 4 - T3, T4, G1 — Yevmiye ve İşlem Kartı alt hesapları; Alt Hesap Mizanı'nda 101
+  ---
+  duration_ms: 371.743203
+  type: 'suite'
+  ...
+# Subtest: T5, T6 — tahsildeki çekin beklenen günü: zil/takvim, Vade Takip, Nakit Akış (kaynak)
+    # Subtest: zil/takvim (dues): D-1 12.10 'Bankada Tahsilde', D-2 10.10 'Tahsil Edilecek' — Vade Takip ile aynı günler
+    ok 1 - zil/takvim (dues): D-1 12.10 'Bankada Tahsilde', D-2 10.10 'Tahsil Edilecek' — Vade Takip ile aynı günler
+      ---
+      duration_ms: 12.069358
+      type: 'test'
+      ...
+    # Subtest: Nakit Akış: kaynak özetinde tahsildeki 1.000 ve portföydeki 300 ayrı; Excel'de Kaynak 'Tahsildeki Çek ve Senet'
+    ok 2 - Nakit Akış: kaynak özetinde tahsildeki 1.000 ve portföydeki 300 ayrı; Excel'de Kaynak 'Tahsildeki Çek ve Senet'
+      ---
+      duration_ms: 19.369204
+      type: 'test'
+      ...
+    1..2
+ok 5 - T5, T6 — tahsildeki çekin beklenen günü: zil/takvim, Vade Takip, Nakit Akış (kaynak)
+  ---
+  duration_ms: 351.34218
+  type: 'suite'
+  ...
+# Subtest: T7, T9 — Çek / Senet raporları ve Tahsildeki Çek ve Senetler
+    # Subtest: T7: status=deposited yalnız tahsildeki; status=portfolio satır toplamı = özet 'Portföyde (alınan)'; 'Bankada Tahsilde' ayrı
+    ok 1 - T7: status=deposited yalnız tahsildeki; status=portfolio satır toplamı = özet 'Portföyde (alınan)'; 'Bankada Tahsilde' ayrı
+      ---
+      duration_ms: 4.703288
+      type: 'test'
+      ...
+    # Subtest: T9: Çek / Senet Hareketleri'nde Bankaya Tahsile Verildi ve Bankadan Geri Alındı; Tahsildeki Çek ve Senetler raporu = 101.02
+    ok 2 - T9: Çek / Senet Hareketleri'nde Bankaya Tahsile Verildi ve Bankadan Geri Alındı; Tahsildeki Çek ve Senetler raporu = 101.02
+      ---
+      duration_ms: 8.592214
+      type: 'test'
+      ...
+    1..2
+ok 6 - T7, T9 — Çek / Senet raporları ve Tahsildeki Çek ve Senetler
+  ---
+  duration_ms: 345.162972
+  type: 'suite'
+  ...
+# Subtest: T8/D5, D3, D4 — geçiş kuralları
+    # Subtest: T8/D5: hesabın açılışından önce tahsile verme 409; açılış günü 200; açılışı ilk tahsile vermeden sonraya alma 409
+    ok 1 - T8/D5: hesabın açılışından önce tahsile verme 409; açılış günü 200; açılışı ilk tahsile vermeden sonraya alma 409
+      ---
+      duration_ms: 75.441908
+      type: 'test'
+      ...
+    # Subtest: D3: karşılıksızdan sonra hesap pasif ya da Vadeli → karşılıksızı Geri Al reddedilir; hesap etkinleşince yeniden tahsilde
+    ok 2 - D3: karşılıksızdan sonra hesap pasif ya da Vadeli → karşılıksızı Geri Al reddedilir; hesap etkinleşince yeniden tahsilde
+      ---
+      duration_ms: 160.42632
+      type: 'test'
+      ...
+    # Subtest: D4: tahsil kaydı geri alınmış evrakın alış tarihi veriliş gününden sonraya alınamaz (409); veriliş günü olur
+    ok 3 - D4: tahsil kaydı geri alınmış evrakın alış tarihi veriliş gününden sonraya alınamaz (409); veriliş günü olur
+      ---
+      duration_ms: 77.78476
+      type: 'test'
+      ...
+    1..3
+ok 7 - T8/D5, D3, D4 — geçiş kuralları
+  ---
+  duration_ms: 570.924794
+  type: 'suite'
+  ...
+# Subtest: D1/D2 — v2.1.0'a dönüp tahsildeki evraka dokunma; bu dalda açılış onarımı (h)
+    # Subtest: D1 silme (statusDate alış günü 03.10 < veriliş 06.10): kapanış veriliş gününe; Mutabakat tamam
+    ok 1 - D1 silme (statusDate alış günü 03.10 < veriliş 06.10): kapanış veriliş gününe; Mutabakat tamam
+      ---
+      duration_ms: 745.329368
+      type: 'test'
+      ...
+    # Subtest: D1 veriliş gününden önceki tarihle ciro ve tahsil: kapanış veriliş gününe; Mutabakat tamam
+    ok 2 - D1 veriliş gününden önceki tarihle ciro ve tahsil: kapanış veriliş gününe; Mutabakat tamam
+      ---
+      duration_ms: 1008.991758
+      type: 'test'
+      ...
+    # Subtest: D2 tahsildeki evrakın tutarı 800 → 950 ve alış tarihi 08.10'a: verilme başlığı onarılır; Mutabakat tamam
+    ok 3 - D2 tahsildeki evrakın tutarı 800 → 950 ve alış tarihi 08.10'a: verilme başlığı onarılır; Mutabakat tamam
+      ---
+      duration_ms: 973.362161
+      type: 'test'
+      ...
+    1..3
+ok 8 - D1/D2 — v2.1.0'a dönüp tahsildeki evraka dokunma; bu dalda açılış onarımı (h)
+  ---
+  duration_ms: 2727.987059
+  type: 'suite'
+  ...
+# (node:2855) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Bankaya Tahsile Ver — hesap işaretleri (Çek Kullan / Senet Kullan)
+    # Subtest: çek yalnız Çek Kullan işaretli hesaba: işaretsiz ve Senet Kullan hesabına 400 bank-account-flag, hiçbir şey yazılmaz; metin işareti ve hesabı söyler
+    ok 1 - çek yalnız Çek Kullan işaretli hesaba: işaretsiz ve Senet Kullan hesabına 400 bank-account-flag, hiçbir şey yazılmaz; metin işareti ve hesabı söyler
+      ---
+      duration_ms: 78.291253
+      type: 'test'
+      ...
+    # Subtest: senet yalnız Senet Kullan işaretli hesaba: işaretsiz ve Çek Kullan hesabına 400 bank-account-flag (“Senet Kullan” metni)
+    ok 2 - senet yalnız Senet Kullan işaretli hesaba: işaretsiz ve Çek Kullan hesabına 400 bank-account-flag (“Senet Kullan” metni)
+      ---
+      duration_ms: 48.021362
+      type: 'test'
+      ...
+    # Subtest: seçici (kartın depositAccounts) ve kendiliğinden seçim aynı kuraldan: çekte yalnız Çek Kullan, senette yalnız Senet Kullan; tek uygunda hesapsız istek o hesaba
+    ok 3 - seçici (kartın depositAccounts) ve kendiliğinden seçim aynı kuraldan: çekte yalnız Çek Kullan, senette yalnız Senet Kullan; tek uygunda hesapsız istek o hesaba
+      ---
+      duration_ms: 70.724621
+      type: 'test'
+      ...
+    # Subtest: çok uygun hesapta seçim zorunlu (400 bank-account-required); hiç uygun hesap yoksa 400 bank-account-required ve metin işareti söyler
+    ok 4 - çok uygun hesapta seçim zorunlu (400 bank-account-required); hiç uygun hesap yoksa 400 bank-account-required ve metin işareti söyler
+      ---
+      duration_ms: 71.281337
+      type: 'test'
+      ...
+    # Subtest: işaret sonradan kalksa da tahsildeki evrak: Tahsil Edildi (banka +tutar), Bankadan Geri Al, Karşılıksız ve karşılıksızın Geri Al'ı çalışır; yeni tahsile verme 400
+    ok 5 - işaret sonradan kalksa da tahsildeki evrak: Tahsil Edildi (banka +tutar), Bankadan Geri Al, Karşılıksız ve karşılıksızın Geri Al'ı çalışır; yeni tahsile verme 400
+      ---
+      duration_ms: 193.223331
+      type: 'test'
+      ...
+    1..5
+ok 9 - Bankaya Tahsile Ver — hesap işaretleri (Çek Kullan / Senet Kullan)
+  ---
+  duration_ms: 900.125739
+  type: 'suite'
+  ...
+# (node:2869) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: T11 — taksite sayılmış çek karşılıksız: alış günü maddesi değişmez, karşılıksız günü B 120 / A 101.0x (sahte saat 27.10.2026)
+    # Subtest: alış günü maddeleri karşılıksızdan önce plan §3.14 gibi (B 101.01 / A 120; senet E: B 121.01 / A 120)
+    ok 1 - alış günü maddeleri karşılıksızdan önce plan §3.14 gibi (B 101.01 / A 120; senet E: B 121.01 / A 120)
+      ---
+      duration_ms: 2.468601
+      type: 'test'
+      ...
+    # Subtest: karşılıksız (A tahsilde 23.10, B portföyde 24.10, E cirolu 26.10): 200; karşılıksız günü maddeleri; alış günü ve 20.10 kesiti değişmez
+    ok 2 - karşılıksız (A tahsilde 23.10, B portföyde 24.10, E cirolu 26.10): 200; karşılıksız günü maddeleri; alış günü ve 20.10 kesiti değişmez
+      ---
+      duration_ms: 66.180143
+      type: 'test'
+      ...
+    # Subtest: son mizan: 600 (600.90 Belgesiz) yalnız taksitli satışlar (−4.700), 602 ve 770 hareketsiz, 120 +4.700, 101 ve 101.01/101.02 sıfır; Mutabakat tamam
+    ok 3 - son mizan: 600 (600.90 Belgesiz) yalnız taksitli satışlar (−4.700), 602 ve 770 hareketsiz, 120 +4.700, 101 ve 101.01/101.02 sıfır; Mutabakat tamam
+      ---
+      duration_ms: 22.624029
+      type: 'test'
+      ...
+    # Subtest: taksit kartı yeniden açık: alış günündeki tahsilat kartta kalır, karşılıksız günü evraktan ters kayıt (düzenlenemez); kalan tutar
+    ok 4 - taksit kartı yeniden açık: alış günündeki tahsilat kartta kalır, karşılıksız günü evraktan ters kayıt (düzenlenemez); kalan tutar
+      ---
+      duration_ms: 2.17334
+      type: 'test'
+      ...
+    # Subtest: karşılıksızı Geri Al: ters kayıt kalkar, kart ödenmiş, evrak yeniden Bankada Tahsilde; Mutabakat tamam
+    ok 5 - karşılıksızı Geri Al: ters kayıt kalkar, kart ödenmiş, evrak yeniden Bankada Tahsilde; Mutabakat tamam
+      ---
+      duration_ms: 46.686266
+      type: 'test'
+      ...
+    1..5
+ok 10 - T11 — taksite sayılmış çek karşılıksız: alış günü maddesi değişmez, karşılıksız günü B 120 / A 101.0x (sahte saat 27.10.2026)
+  ---
+  duration_ms: 684.896445
+  type: 'suite'
+  ...
+# (node:2869) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: T11 — dönem kilidinden (20.10) sonra taksite sayılmış, tahsildeki çek karşılıksız: 200; kilitli kesit değişmez
+    # Subtest: karşılıksız 27.10 → 200; 20.10 kesiti ve 10.10 maddesi aynı; Geri Al da
+    ok 1 - karşılıksız 27.10 → 200; 20.10 kesiti ve 10.10 maddesi aynı; Geri Al da
+      ---
+      duration_ms: 539.348301
+      type: 'test'
+      ...
+    1..1
+ok 11 - T11 — dönem kilidinden (20.10) sonra taksite sayılmış, tahsildeki çek karşılıksız: 200; kilitli kesit değişmez
+  ---
+  duration_ms: 545.971031
+  type: 'suite'
+  ...
+# Subtest: T12 / T13 / B1 — rapor tutarı, zil önbelleği (Banka Ayarları, hesap adı) (sahte saat 27.10.2026)
+    # Subtest: T12: geri alınmış evrakın tutarı 1.000 → 1.250 düzelince Çek / Senet Hareketleri tahsile verme ve geri alma satırları 1.000 (yevmiye ile aynı)
+    ok 1 - T12: geri alınmış evrakın tutarı 1.000 → 1.250 düzelince Çek / Senet Hareketleri tahsile verme ve geri alma satırları 1.000 (yevmiye ile aynı)
+      ---
+      duration_ms: 56.509899
+      type: 'test'
+      ...
+    # Subtest: T13: Yarım Gün 'İş Günü Sayılmaz' seçilince zil beklenen günü 28.10 → 30.10 (Vade Takip ile aynı); geri alınınca 28.10
+    ok 2 - T13: Yarım Gün 'İş Günü Sayılmaz' seçilince zil beklenen günü 28.10 → 30.10 (Vade Takip ile aynı); geri alınınca 28.10
+      ---
+      duration_ms: 47.329822
+      type: 'test'
+      ...
+    # Subtest: B1: banka hesabının adı değişince zil tahsildeki evrakı yeni adla (çek kartı ile aynı)
+    ok 3 - B1: banka hesabının adı değişince zil tahsildeki evrakı yeni adla (çek kartı ile aynı)
+      ---
+      duration_ms: 46.463448
+      type: 'test'
+      ...
+    1..3
+ok 12 - T12 / T13 / B1 — rapor tutarı, zil önbelleği (Banka Ayarları, hesap adı) (sahte saat 27.10.2026)
+  ---
+  duration_ms: 390.006175
+  type: 'suite'
+  ...
+# Subtest: ozet / proto / A22 — pencere özeti, tanınmayan eylem, karşılıksızlı hesabın silinmesi (sahte saat 08.10.2026)
+    # Subtest: ozet: iki 1.000'lik alınan çek, biri tahsilde → pencere ve PDF 'Portföyde (alınan)' 1.000, 'Bankada Tahsilde' 1.000 (rapor ile aynı)
+    ok 1 - ozet: iki 1.000'lik alınan çek, biri tahsilde → pencere ve PDF 'Portföyde (alınan)' 1.000, 'Bankada Tahsilde' 1.000 (rapor ile aynı)
+      ---
+      duration_ms: 53.345327
+      type: 'test'
+      ...
+    # Subtest: proto: eylem adı hasOwnProperty / __proto__ / toString / constructor / valueOf → 409 tanınmayan işlem; evrak bankada ve portföyde kalır
+    ok 2 - proto: eylem adı hasOwnProperty / __proto__ / toString / constructor / valueOf → 409 tanınmayan işlem; evrak bankada ve portföyde kalır
+      ---
+      duration_ms: 55.240707
+      type: 'test'
+      ...
+    # Subtest: A22: karşılıksız dönmüş evrakın hesabı silinmez (409); Geri Al çalışır; Bankadan Geri Al'ınca hesap silinir
+    ok 3 - A22: karşılıksız dönmüş evrakın hesabı silinmez (409); Geri Al çalışır; Bankadan Geri Al'ınca hesap silinir
+      ---
+      duration_ms: 94.124159
+      type: 'test'
+      ...
+    1..3
+ok 13 - ozet / proto / A22 — pencere özeti, tanınmayan eylem, karşılıksızlı hesabın silinmesi (sahte saat 08.10.2026)
+  ---
+  duration_ms: 477.936338
+  type: 'suite'
+  ...
+# Subtest: G1 — Alt Hesap Mizanı 101.01 / 101.02: Ana Defter kurulmadan, Ana Defter'le aynı (bütün evrak akışları, beş dönem)
+    # Subtest: dönem … – …: 101.01 / 101.02 Ana Defter ile aynı
+    ok 1 - dönem … – …: 101.01 / 101.02 Ana Defter ile aynı
+      ---
+      duration_ms: 9.46721
+      type: 'test'
+      ...
+    # Subtest: dönem 2026-10-01 – 2026-10-15: 101.01 / 101.02 Ana Defter ile aynı
+    ok 2 - dönem 2026-10-01 – 2026-10-15: 101.01 / 101.02 Ana Defter ile aynı
+      ---
+      duration_ms: 5.992743
+      type: 'test'
+      ...
+    # Subtest: dönem 2026-10-16 – 2026-10-31: 101.01 / 101.02 Ana Defter ile aynı
+    ok 3 - dönem 2026-10-16 – 2026-10-31: 101.01 / 101.02 Ana Defter ile aynı
+      ---
+      duration_ms: 5.075869
+      type: 'test'
+      ...
+    # Subtest: dönem 2026-10-20 – …: 101.01 / 101.02 Ana Defter ile aynı
+    ok 4 - dönem 2026-10-20 – …: 101.01 / 101.02 Ana Defter ile aynı
+      ---
+      duration_ms: 5.434981
+      type: 'test'
+      ...
+    # Subtest: dönem … – 2026-10-12: 101.01 / 101.02 Ana Defter ile aynı
+    ok 5 - dönem … – 2026-10-12: 101.01 / 101.02 Ana Defter ile aynı
+      ---
+      duration_ms: 5.128493
+      type: 'test'
+      ...
+    # Subtest: saklanan toplam yazımdan sonra yenilenir: tahsile verme ve tahsil sonrası 101.01 / 101.02 Ana Defter ile aynı (eski değer dönmez)
+    ok 6 - saklanan toplam yazımdan sonra yenilenir: tahsile verme ve tahsil sonrası 101.01 / 101.02 Ana Defter ile aynı (eski değer dönmez)
+      ---
+      duration_ms: 78.022948
+      type: 'test'
+      ...
+    # Subtest: Alt Hesap Mizanı (ekran ve rapor) Ana Defter'i kurmaz (her açılışta bütün evrak için yevmiye kurulmaz)
+    ok 7 - Alt Hesap Mizanı (ekran ve rapor) Ana Defter'i kurmaz (her açılışta bütün evrak için yevmiye kurulmaz)
+      ---
+      duration_ms: 7.327154
+      type: 'test'
+      ...
+    1..7
+ok 14 - G1 — Alt Hesap Mizanı 101.01 / 101.02: Ana Defter kurulmadan, Ana Defter'le aynı (bütün evrak akışları, beş dönem)
+  ---
+  duration_ms: 1235.155541
+  type: 'suite'
+  ...
+# Subtest: E1–E6 — v2.1.0'a dönüp tahsil kaydına dokunma; bu dalda açılış onarımı (h)
+    # Subtest: E5 bu dalda tahsil (07.10) → v2.1.0'da tahsili Geri Al: kayıt yeniden Bankada Tahsilde; Mutabakat tamam; Tahsil Edildi çalışır
+    ok 1 - E5 bu dalda tahsil (07.10) → v2.1.0'da tahsili Geri Al: kayıt yeniden Bankada Tahsilde; Mutabakat tamam; Tahsil Edildi çalışır
+      ---
+      duration_ms: 650.992661
+      type: 'test'
+      ...
+    # Subtest: E6 bu dalda karşılıksız (07.10) → v2.1.0'da karşılıksızı Geri Al: kayıt yeniden Bankada Tahsilde, kapanış başlığı iptal; Mutabakat tamam
+    ok 2 - E6 bu dalda karşılıksız (07.10) → v2.1.0'da karşılıksızı Geri Al: kayıt yeniden Bankada Tahsilde, kapanış başlığı iptal; Mutabakat tamam
+      ---
+      duration_ms: 432.940244
+      type: 'test'
+      ...
+    # Subtest: E1 v2.1.0'da Açılışı Düzelt 07.10 (veriliş 06.10'dan sonra): veriliş günü açılış gününe; Mutabakat tamam; Tahsil Edildi çalışır
+    ok 3 - E1 v2.1.0'da Açılışı Düzelt 07.10 (veriliş 06.10'dan sonra): veriliş günü açılış gününe; Mutabakat tamam; Tahsil Edildi çalışır
+      ---
+      duration_ms: 413.755187
+      type: 'test'
+      ...
+    # Subtest: E7 (T11 komşusu) v2.1.0'da taksite sayılmış çek karşılıksız (tahsilat SİLİNDİ, eski biçim) → bu dalda Geri Al tahsilatı geri getirir, yeniden karşılıksız ters kayıt yazar; Mutabakat tamam
+    ok 4 - E7 (T11 komşusu) v2.1.0'da taksite sayılmış çek karşılıksız (tahsilat SİLİNDİ, eski biçim) → bu dalda Geri Al tahsilatı geri getirir, yeniden karşılıksız ters kayıt yazar; Mutabakat tamam
+      ---
+      duration_ms: 397.637313
+      type: 'test'
+      ...
+    # Subtest: E2 hesabı sil (v2.1.0): Onarım Bekliyor uyarısı; Tahsil Edildi nedenli ret ve Bankadan Geri Al yolu; Geri Al sonra tamam
+    ok 5 - E2 hesabı sil (v2.1.0): Onarım Bekliyor uyarısı; Tahsil Edildi nedenli ret ve Bankadan Geri Al yolu; Geri Al sonra tamam
+      ---
+      duration_ms: 441.358981
+      type: 'test'
+      ...
+    # Subtest: E3 hesabı pasife al (v2.1.0): Onarım Bekliyor uyarısı; Tahsil Edildi nedenli ret ve Bankadan Geri Al yolu; Geri Al sonra tamam
+    ok 6 - E3 hesabı pasife al (v2.1.0): Onarım Bekliyor uyarısı; Tahsil Edildi nedenli ret ve Bankadan Geri Al yolu; Geri Al sonra tamam
+      ---
+      duration_ms: 464.927371
+      type: 'test'
+      ...
+    # Subtest: E4 hesap türü Vadeli (v2.1.0): Onarım Bekliyor uyarısı; Tahsil Edildi nedenli ret ve Bankadan Geri Al yolu; Geri Al sonra tamam
+    ok 7 - E4 hesap türü Vadeli (v2.1.0): Onarım Bekliyor uyarısı; Tahsil Edildi nedenli ret ve Bankadan Geri Al yolu; Geri Al sonra tamam
+      ---
+      duration_ms: 458.851091
+      type: 'test'
+      ...
+    1..7
+ok 15 - E1–E6 — v2.1.0'a dönüp tahsil kaydına dokunma; bu dalda açılış onarımı (h)
+  ---
+  duration_ms: 3261.1714
+  type: 'suite'
+  ...
+# (node:2888) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Bankaya Tahsile Ver — çalışıyor mu (sayılarla)
+    # Subtest: Tahsile Ver: 101 değişmez, 101.02 = 1.000, 101.01 = 0; banka bakiyesi aynı; cheque_events'e satır yazılmaz; durum portföyde kalır
+    ok 1 - Tahsile Ver: 101 değişmez, 101.02 = 1.000, 101.01 = 0; banka bakiyesi aynı; cheque_events'e satır yazılmaz; durum portföyde kalır
+      ---
+      duration_ms: 55.545011
+      type: 'test'
+      ...
+    # Subtest: liste: Bankada Tahsilde süzgeci ayrı; Portföyde süzgecinde yok; özet; Alt Hesap Mizanı 101.01 / 101.02
+    ok 2 - liste: Bankada Tahsilde süzgeci ayrı; Portföyde süzgecinde yok; özet; Alt Hesap Mizanı 101.01 / 101.02
+      ---
+      duration_ms: 39.171058
+      type: 'test'
+      ...
+    # Subtest: Nakit Akış ve Vade Takip: tahsildeki evrak vade + iş günü (31.10 Cumartesi → 02.11), portföydeki vadesinde (31.10)
+    ok 3 - Nakit Akış ve Vade Takip: tahsildeki evrak vade + iş günü (31.10 Cumartesi → 02.11), portföydeki vadesinde (31.10)
+      ---
+      duration_ms: 37.947067
+      type: 'test'
+      ...
+    # Subtest: Tahsil Edildi: başka hesap ve nakit 400 (hiçbir şey yazılmaz); kayıtlı hesaba 102.01 +1.000, 101.02 = 0; Geri Al → yeniden tahsilde
+    ok 4 - Tahsil Edildi: başka hesap ve nakit 400 (hiçbir şey yazılmaz); kayıtlı hesaba 102.01 +1.000, 101.02 = 0; Geri Al → yeniden tahsilde
+      ---
+      duration_ms: 77.71996
+      type: 'test'
+      ...
+    # Subtest: Bankadan Geri Al → 101.01; yeniden Garanti'ye; Karşılıksız (bankadan dönen) → kayıt returned, cari borçlu; Geri Al → yeniden tahsilde
+    ok 5 - Bankadan Geri Al → 101.01; yeniden Garanti'ye; Karşılıksız (bankadan dönen) → kayıt returned, cari borçlu; Geri Al → yeniden tahsilde
+      ---
+      duration_ms: 101.466795
+      type: 'test'
+      ...
+    # Subtest: Senet de bankaya tahsile verilir; taksite sayılmış çek karşılıksız olunca 101.01 / 101.02 sıfır
+    ok 6 - Senet de bankaya tahsile verilir; taksite sayılmış çek karşılıksız olunca 101.01 / 101.02 sıfır
+      ---
+      duration_ms: 116.604281
+      type: 'test'
+      ...
+    # Subtest: istek kimliği: aynı kimlik ve gövde → yeniden yazılmaz (replayed); farklı gövde → 409 request-id-reused
+    ok 7 - istek kimliği: aynı kimlik ve gövde → yeniden yazılmaz (replayed); farklı gövde → 409 request-id-reused
+      ---
+      duration_ms: 41.663052
+      type: 'test'
+      ...
+    1..7
+ok 16 - Bankaya Tahsile Ver — çalışıyor mu (sayılarla)
+  ---
+  duration_ms: 859.825554
+  type: 'suite'
+  ...
+# Subtest: Bankaya Tahsile Ver — nasıl bozarım
+    # Subtest: portföyde olmayan (tahsil edilmiş, ciro edilmiş, karşılıksız) ve verilen çek 409; hiçbir şey yazılmaz
+    ok 1 - portföyde olmayan (tahsil edilmiş, ciro edilmiş, karşılıksız) ve verilen çek 409; hiçbir şey yazılmaz
+      ---
+      duration_ms: 88.749244
+      type: 'test'
+      ...
+    # Subtest: tahsildeyken ciro / sil / tutar / tarih / vade / cari 409 cheque-deposited; açıklama ve seri no düzelir; iki kez tahsile ver 409
+    ok 2 - tahsildeyken ciro / sil / tutar / tarih / vade / cari 409 cheque-deposited; açıklama ve seri no düzelir; iki kez tahsile ver 409
+      ---
+      duration_ms: 65.396176
+      type: 'test'
+      ...
+    # Subtest: faturayla alınan çek tahsildeyken fatura iptal edilemez (409 cheque-deposited); Bankadan Geri Al sonrası iptal olur
+    ok 3 - faturayla alınan çek tahsildeyken fatura iptal edilemez (409 cheque-deposited); Bankadan Geri Al sonrası iptal olur
+      ---
+      duration_ms: 76.496044
+      type: 'test'
+      ...
+# (node:2888) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tarih: alıştan önce 400, ileri 400, geçersiz 400, kilitli dönem 409; kilitli ayda verilen çek açık ayda tahsil edilir, geri alınır
+    ok 4 - tarih: alıştan önce 400, ileri 400, geçersiz 400, kilitli dönem 409; kilitli ayda verilen çek açık ayda tahsil edilir, geri alınır
+      ---
+      duration_ms: 318.680709
+      type: 'test'
+      ...
+    # Subtest: hesap: başka hesaba tahsil 400; pasif, vadeli, kart, kredi hesabı 400; hesap yok 404; çok hesapta seçimsiz 400; tek hesapta kendiliğinden
+    ok 5 - hesap: başka hesaba tahsil 400; pasif, vadeli, kart, kredi hesabı 400; hesap yok 404; çok hesapta seçimsiz 400; tek hesapta kendiliğinden
+      ---
+      duration_ms: 192.918993
+      type: 'test'
+      ...
+    # Subtest: aynı anda iki istek: biri 200, öbürü 409; tek bekleyen kayıt
+    ok 6 - aynı anda iki istek: biri 200, öbürü 409; tek bekleyen kayıt
+      ---
+      duration_ms: 63.604191
+      type: 'test'
+      ...
+    # Subtest: sil → geri yükle: geri alınmış (kapanmış) kaydı olan çek silinir, geri yüklenir, yeniden tahsile verilir
+    ok 7 - sil → geri yükle: geri alınmış (kapanmış) kaydı olan çek silinir, geri yüklenir, yeniden tahsile verilir
+      ---
+      duration_ms: 99.588011
+      type: 'test'
+      ...
+    # Subtest: ham SQL ile bozulan kayıt: Mutabakat Testi cheque:collections ile yakalar (kayıt kapatılır / başlık silinir / tutar değişir)
+    ok 8 - ham SQL ile bozulan kayıt: Mutabakat Testi cheque:collections ile yakalar (kayıt kapatılır / başlık silinir / tutar değişir)
+      ---
+      duration_ms: 90.485038
+      type: 'test'
+      ...
+    1..8
+ok 17 - Bankaya Tahsile Ver — nasıl bozarım
+  ---
+  duration_ms: 1259.032025
+  type: 'suite'
+  ...
+# Subtest: Bankaya Tahsile Ver — yetki, şirket ayrımı, Şirket Verisini Sıfırla
+    # Subtest: yetkisiz personel 403 (yazılmaz); muhasebe yapar; ?hofCompany= başka şirket: yetkisiz 403, başka şirketin hesabı 404
+    ok 1 - yetkisiz personel 403 (yazılmaz); muhasebe yapar; ?hofCompany= başka şirket: yetkisiz 403, başka şirketin hesabı 404
+      ---
+      duration_ms: 316.042748
+      type: 'test'
+      ...
+    # Subtest: Şirket Verisini Sıfırla: tahsil kayıtları ve başlıkları silinir, mutabakat temiz, İşlem No geri gitmez
+    ok 2 - Şirket Verisini Sıfırla: tahsil kayıtları ve başlıkları silinir, mutabakat temiz, İşlem No geri gitmez
+      ---
+      duration_ms: 171.584556
+      type: 'test'
+      ...
+    1..2
+ok 18 - Bankaya Tahsile Ver — yetki, şirket ayrımı, Şirket Verisini Sıfırla
+  ---
+  duration_ms: 740.687101
+  type: 'suite'
+  ...
+# (node:2888) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Bankaya Tahsile Ver — eski sürüm verisi (gerçek 2.0.26 kodunun fikstürü) ve eski sürüme dönüş
+    # Subtest: surum-2.0.26-turler: göç sonrası portföydeki eski çek tahsile verilir ve tahsil edilir; eski tahsil edilmiş çek 409; mutabakat temiz
+    ok 1 - surum-2.0.26-turler: göç sonrası portföydeki eski çek tahsile verilir ve tahsil edilir; eski tahsil edilmiş çek 409; mutabakat temiz
+      ---
+      duration_ms: 639.500846
+      type: 'test'
+      ...
+    # Subtest: v2.1.0'a dönülüp tahsildeki çek ciro edilir → bu dal açılınca kayıt kapanır (onarım h), 101.02 = 0, mutabakat temiz
+    ok 2 - v2.1.0'a dönülüp tahsildeki çek ciro edilir → bu dal açılınca kayıt kapanır (onarım h), 101.02 = 0, mutabakat temiz
+      ---
+      duration_ms: 582.257647
+      type: 'test'
+      ...
+    1..2
+ok 19 - Bankaya Tahsile Ver — eski sürüm verisi (gerçek 2.0.26 kodunun fikstürü) ve eski sürüme dönüş
+  ---
+  duration_ms: 1221.982408
+  type: 'suite'
+  ...
+# (node:2903) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: sohbet geçmişi: gün gün ve arşiv
+    # Subtest: açılışta son 24 saat; her tıklamada mesajı olan bir önceki gün
+    ok 1 - açılışta son 24 saat; her tıklamada mesajı olan bir önceki gün
+      ---
+      duration_ms: 13.273716
+      type: 'test'
+      ...
+    # Subtest: 30 günden eskiler dosyaya yazılıp silinir; ikinci çalıştırma tekrar yazmaz
+    ok 2 - 30 günden eskiler dosyaya yazılıp silinir; ikinci çalıştırma tekrar yazmaz
+      ---
+      duration_ms: 1.605926
+      type: 'test'
+      ...
+    # Subtest: yarıda kalan tur (dosya yazıldı, mesaj silinmedi) tekrarlanınca mesaj ikinci kez yazılmaz
+    ok 3 - yarıda kalan tur (dosya yazıldı, mesaj silinmedi) tekrarlanınca mesaj ikinci kez yazılmaz
+      ---
+      duration_ms: 3.616924
+      type: 'test'
+      ...
+    # Subtest: kişi kendi yazışmasının arşivini indirir; başkası indiremez; arşiv ay sayısı görünür
+    ok 4 - kişi kendi yazışmasının arşivini indirir; başkası indiremez; arşiv ay sayısı görünür
+      ---
+      duration_ms: 9.11771
+      type: 'test'
+      ...
+    1..4
+ok 20 - sohbet geçmişi: gün gün ve arşiv
+  ---
+  duration_ms: 489.972974
+  type: 'suite'
+  ...
+# (node:2910) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D2 tur 3 — arşivin yanında işlenmemiş günlük: arşiv 'değişmiş' (K2), göç etmez, yan dosya silinmez (ORTA-2)
+    # Subtest: eski şemalı arşiv + işlenmemiş -wal (kesinleşmiş kayıt yalnız WAL'da) → 409 archive-changed; ana dosya, -wal, klasör ve kayıt DEĞİŞMEDİ; WAL'daki satır duruyor; göç öncesi kopya / çalışma kopyası oluşmadı; Doğrula ve liste 'Değişmiş'
+    ok 1 - eski şemalı arşiv + işlenmemiş -wal (kesinleşmiş kayıt yalnız WAL'da) → 409 archive-changed; ana dosya, -wal, klasör ve kayıt DEĞİŞMEDİ; WAL'daki satır duruyor; göç öncesi kopya / çalışma kopyası oluşmadı; Doğrula ve liste 'Değişmiş'
+      ---
+      duration_ms: 333.525211
+      type: 'test'
+      ...
+    # Subtest: son şemalı arşiv + işlenmemiş -wal → salt okunur açılır, UYARI ile (değişmiş); WAL'daki satır arşivde GÖRÜNÜR (bugünkü davranış: salt okunur bağlantı WAL'ı uygular, işlemez); dosyalar değişmedi
+    ok 2 - son şemalı arşiv + işlenmemiş -wal → salt okunur açılır, UYARI ile (değişmiş); WAL'daki satır arşivde GÖRÜNÜR (bugünkü davranış: salt okunur bağlantı WAL'ı uygular, işlemez); dosyalar değişmedi
+      ---
+      duration_ms: 279.461973
+      type: 'test'
+      ...
+    # Subtest: sıcak -journal (yarıda kalmış yazım; salt okunur bağlantı geri alamaz) → 409 archive-changed (önceden 503 'dosya bozuk olabilir'); ana dosya ve -journal değişmedi, göç denenmedi
+    ok 3 - sıcak -journal (yarıda kalmış yazım; salt okunur bağlantı geri alamaz) → 409 archive-changed (önceden 503 'dosya bozuk olabilir'); ana dosya ve -journal değişmedi, göç denenmedi
+      ---
+      duration_ms: 270.784144
+      type: 'test'
+      ...
+    # Subtest: özetsiz kayıtlı (bütünlük özeti yok) eski şemalı arşiv + işlenmemiş -wal → 409 archive-changed; kayda özet YAZILMAZ; Doğrula 'changed'; ana dosya, -wal ve klasör değişmedi
+    ok 4 - özetsiz kayıtlı (bütünlük özeti yok) eski şemalı arşiv + işlenmemiş -wal → 409 archive-changed; kayda özet YAZILMAZ; Doğrula 'changed'; ana dosya, -wal ve klasör değişmedi
+      ---
+      duration_ms: 259.637497
+      type: 'test'
+      ...
+    # Subtest: BOŞ (0 bayt) -wal ve -shm kalıntısı zararsız: arşiv değişmiş SAYILMAZ, göç eder, uyarısız açılır; göçün sonucu yerine geçerken boş yan dosyalar silinir (D10)
+    ok 5 - BOŞ (0 bayt) -wal ve -shm kalıntısı zararsız: arşiv değişmiş SAYILMAZ, göç eder, uyarısız açılır; göçün sonucu yerine geçerken boş yan dosyalar silinir (D10)
+      ---
+      duration_ms: 323.465022
+      type: 'test'
+      ...
+    # Subtest: göç sürerken (bekleyen özet yazıldıktan sonra, taşımadan önce) arşivin yanında işlenmemiş -wal belirirse: taşınmaz, silinmez → 409 archive-changed; ana dosya ve -wal değişmedi; kayıtta bekleyen özet kalmadı; çalışma kopyası silindi
+    ok 6 - göç sürerken (bekleyen özet yazıldıktan sonra, taşımadan önce) arşivin yanında işlenmemiş -wal belirirse: taşınmaz, silinmez → 409 archive-changed; ana dosya ve -wal değişmedi; kayıtta bekleyen özet kalmadı; çalışma kopyası silindi
+      ---
+      duration_ms: 365.197843
+      type: 'test'
+      ...
+    1..6
+ok 21 - D2 tur 3 — arşivin yanında işlenmemiş günlük: arşiv 'değişmiş' (K2), göç etmez, yan dosya silinmez (ORTA-2)
+  ---
+  duration_ms: 1833.04284
+  type: 'suite'
+  ...
+# Subtest: D2 tur 3 — devir yedeği yarıda kesilen göçün geçici dosyalarını almaz (dar kontrol DÜŞÜK-4: D13, ürün yolundan)
+    # Subtest: göç 'bekleyen-yazildi' adımında SIGKILL → arşiv klasöründe çalışma kopyası + göç öncesi kopya; createDevirBackupFor yedeğinde ikisi de YOK, arşiv dosyası ve kaydı VAR; yedek doğrulaması tutar
+    ok 1 - göç 'bekleyen-yazildi' adımında SIGKILL → arşiv klasöründe çalışma kopyası + göç öncesi kopya; createDevirBackupFor yedeğinde ikisi de YOK, arşiv dosyası ve kaydı VAR; yedek doğrulaması tutar
+      ---
+      duration_ms: 775.555086
+      type: 'test'
+      ...
+    1..1
+ok 22 - D2 tur 3 — devir yedeği yarıda kesilen göçün geçici dosyalarını almaz (dar kontrol DÜŞÜK-4: D13, ürün yolundan)
+  ---
+  duration_ms: 775.868133
+  type: 'suite'
+  ...
+# (node:2953) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D2 arşiv kayıt defteri ve salt okunur açma
+    # Subtest: kayıt defteri: arşiv sirketler.json + ikinci kopya + ortak katman kopyasında ve arşiv klasöründe; ad / kod değişince korunur; şirket sınırına sayılmaz; aynı yıl ve geçersiz yıl reddedilir
+    ok 1 - kayıt defteri: arşiv sirketler.json + ikinci kopya + ortak katman kopyasında ve arşiv klasöründe; ad / kod değişince korunur; şirket sınırına sayılmaz; aynı yıl ve geçersiz yıl reddedilir
+      ---
+      duration_ms: 515.883809
+      type: 'test'
+      ...
+    # Subtest: diskten yeniden kurma: kayıt defteri tamamen kaybolunca ve eski sürüm alanı düşürünce arşivler tanınır (özet arşiv klasöründen); yarım devirde (çalışma dosyasında devir yok) TANINMAZ, sahipsiz listesine girer
+    ok 2 - diskten yeniden kurma: kayıt defteri tamamen kaybolunca ve eski sürüm alanı düşürünce arşivler tanınır (özet arşiv klasöründen); yarım devirde (çalışma dosyasında devir yok) TANINMAZ, sahipsiz listesine girer
+      ---
+      duration_ms: 757.677801
+      type: 'test'
+      ...
+    # Subtest: diskten tanıma: aynı yıl ama FARKLI devir çalışması (arşivin işareti ↔ çalışma dosyasının devir kaydı) tanınmaz, sahipsiz listesine girer; aynı çalışmanınki tanınır
+    ok 3 - diskten tanıma: aynı yıl ama FARKLI devir çalışması (arşivin işareti ↔ çalışma dosyasının devir kaydı) tanınmaz, sahipsiz listesine girer; aynı çalışmanınki tanınır
+      ---
+      duration_ms: 259.468721
+      type: 'test'
+      ...
+# (node:2953) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: salt okunur açma (002 ve 001): arşivde HER yazma ucu 403 archive-read-only, GET'ler 5xx vermez, arşiv dosyası bayt bayt aynı; canlı şirket yazmaya devam eder; arşiv kapanınca canlı şirketin WhatsApp kuyruğu işçiden çıkmaz
+    ok 4 - salt okunur açma (002 ve 001): arşivde HER yazma ucu 403 archive-read-only, GET'ler 5xx vermez, arşiv dosyası bayt bayt aynı; canlı şirket yazmaya devam eder; arşiv kapanınca canlı şirketin WhatsApp kuyruğu işçiden çıkmaz
+      ---
+      duration_ms: 3119.155719
+      type: 'test'
+      ...
+    # Subtest: bütünlük: değişmiş arşiv (son şema) uyarıyla salt okunur açılır, değişmiş + eski şema 409 archive-changed (göç edilmez), dosyası silinmiş arşiv 503 archive-missing; liste durumları
+    ok 5 - bütünlük: değişmiş arşiv (son şema) uyarıyla salt okunur açılır, değişmiş + eski şema 409 archive-changed (göç edilmez), dosyası silinmiş arşiv 503 archive-missing; liste durumları
+      ---
+      duration_ms: 444.595594
+      type: 'test'
+      ...
+    # Subtest: arşivin göçü: GERÇEK v2.0.26 koduyla üretilmiş eski şemalı arşiv ilk açılışta son şemaya taşınır (göç öncesi kopya kalır, kayıt özeti güncellenir, veri aynı); iki eşzamanlı istek tek göç; daha yeni şemalı arşiv göç edilmez, salt okunur açılır
+    ok 6 - arşivin göçü: GERÇEK v2.0.26 koduyla üretilmiş eski şemalı arşiv ilk açılışta son şemaya taşınır (göç öncesi kopya kalır, kayıt özeti güncellenir, veri aynı); iki eşzamanlı istek tek göç; daha yeni şemalı arşiv göç edilmez, salt okunur açılır
+      ---
+      duration_ms: 598.801105
+      type: 'test'
+      ...
+    # Subtest: ortak katmanın arka plan işleri arşivi görmez: otomatik yedek hedefleri yalnız şirketler, zamanlayıcı turu arşivi açmaz / değiştirmez (güncellemenin deneme açılışında arşiv göç etmez — BS-7 Y5)
+    ok 7 - ortak katmanın arka plan işleri arşivi görmez: otomatik yedek hedefleri yalnız şirketler, zamanlayıcı turu arşivi açmaz / değiştirmez (güncellemenin deneme açılışında arşiv göç etmez — BS-7 Y5)
+      ---
+      duration_ms: 440.34239
+      type: 'test'
+      ...
+    # Subtest: şirket kapanınca (geri yükleme / silme / Ayır yolu) o şirketin arşiv örnekleri de kapanır; öbür şirketinki açık kalır
+    ok 8 - şirket kapanınca (geri yükleme / silme / Ayır yolu) o şirketin arşiv örnekleri de kapanır; öbür şirketinki açık kalır
+      ---
+      duration_ms: 441.241639
+      type: 'test'
+      ...
+    1..8
+ok 23 - D2 arşiv kayıt defteri ve salt okunur açma
+  ---
+  duration_ms: 6579.384624
+  type: 'suite'
+  ...
+# (node:2995) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D2 tur 2 — arşiv göçü yarıda kesilince arşiv kalıcı 'Değişmiş' olmaz (ORTA-1)
+    # Subtest: kesme "kopya-goc-etti" (SIGKILL): yeniden açılışta arşiv uyarısız açılır, Doğrula ok, liste Doğrulandı; kayıt kesinleşir, geçici dosya kalmaz
+    ok 1 - kesme "kopya-goc-etti" (SIGKILL): yeniden açılışta arşiv uyarısız açılır, Doğrula ok, liste Doğrulandı; kayıt kesinleşir, geçici dosya kalmaz
+      ---
+      duration_ms: 947.722792
+      type: 'test'
+      ...
+    # Subtest: kesme "bekleyen-yazildi" (SIGKILL): yeniden açılışta arşiv uyarısız açılır, Doğrula ok, liste Doğrulandı; kayıt kesinleşir, geçici dosya kalmaz
+    ok 2 - kesme "bekleyen-yazildi" (SIGKILL): yeniden açılışta arşiv uyarısız açılır, Doğrula ok, liste Doğrulandı; kayıt kesinleşir, geçici dosya kalmaz
+      ---
+      duration_ms: 874.246968
+      type: 'test'
+      ...
+    # Subtest: kesme "tasindi" (SIGKILL): yeniden açılışta arşiv uyarısız açılır, Doğrula ok, liste Doğrulandı; kayıt kesinleşir, geçici dosya kalmaz
+    ok 3 - kesme "tasindi" (SIGKILL): yeniden açılışta arşiv uyarısız açılır, Doğrula ok, liste Doğrulandı; kayıt kesinleşir, geçici dosya kalmaz
+      ---
+      duration_ms: 799.914598
+      type: 'test'
+      ...
+    # Subtest: kesme "tasindi" + kayıt defteri kaybı: arşiv diskten tanınır, bekleyen özet arşiv klasöründeki kayıt kopyasından gelir, yeniden açılışta uyarısız açılır
+    ok 4 - kesme "tasindi" + kayıt defteri kaybı: arşiv diskten tanınır, bekleyen özet arşiv klasöründeki kayıt kopyasından gelir, yeniden açılışta uyarısız açılır
+      ---
+      duration_ms: 821.653714
+      type: 'test'
+      ...
+    # Subtest: bekleyen özet ve K2: önceki sürümün ARA ŞEMADA kalmış göçü (dosya bekleyen özeti tutuyor, şema hâlâ eski) açılışta kabul edilip göç sürer — 409 değil; Doğrula da kabul eder; bekleyen özeti de tutmayan değişmiş dosya yine 409 archive-changed
+    ok 5 - bekleyen özet ve K2: önceki sürümün ARA ŞEMADA kalmış göçü (dosya bekleyen özeti tutuyor, şema hâlâ eski) açılışta kabul edilip göç sürer — 409 değil; Doğrula da kabul eder; bekleyen özeti de tutmayan değişmiş dosya yine 409 archive-changed
+      ---
+      duration_ms: 479.58921
+      type: 'test'
+      ...
+    # Subtest: sözleşme: çalışma kopyasının adı programınkiyle aynı; devir yedeği çalışma kopyasını almaz
+    ok 6 - sözleşme: çalışma kopyasının adı programınkiyle aynı; devir yedeği çalışma kopyasını almaz
+      ---
+      duration_ms: 0.501834
+      type: 'test'
+      ...
+    1..6
+ok 24 - D2 tur 2 — arşiv göçü yarıda kesilince arşiv kalıcı 'Değişmiş' olmaz (ORTA-1)
+  ---
+  duration_ms: 3924.602455
+  type: 'suite'
+  ...
+# (node:3075) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D2 kalıcı devir yedeği ve geri yüklemenin arşiv denetimi
+    # Subtest: devir yedeği: veri tabanı + arşiv + belgeler + mesaj arşivi + gizli anahtar, her dosyanın özeti bildirgede; doğrulama değişen / eksik / fazla dosyayı bulur; liste ucu
+    ok 1 - devir yedeği: veri tabanı + arşiv + belgeler + mesaj arşivi + gizli anahtar, her dosyanın özeti bildirgede; doğrulama değişen / eksik / fazla dosyayı bulur; liste ucu
+      ---
+      duration_ms: 575.080115
+      type: 'test'
+      ...
+    # Subtest: budanmaz: devir yedeği alındıktan sonra 35 rutin + 40 güvenlik yedeği (gerçek createBackup + pruneBackups; zaman damgaları sahte, 35 gün) ve zamanlayıcı turu — rutin 30, güvenlik 30 kalır, devir yedeği eksiksiz; ad değişince yedek klasörüyle taşınır
+    ok 2 - budanmaz: devir yedeği alındıktan sonra 35 rutin + 40 güvenlik yedeği (gerçek createBackup + pruneBackups; zaman damgaları sahte, 35 gün) ve zamanlayıcı turu — rutin 30, güvenlik 30 kalır, devir yedeği eksiksiz; ad değişince yedek klasörüyle taşınır
+      ---
+      duration_ms: 1392.449077
+      type: 'test'
+      ...
+    # Subtest: Yedekten Geri Yükle (002, hemen): devir ÖNCESİ yedek 409 devir-oncesi-yedek; devir sonrası yedek geri yüklenir; devir geri alınınca devir SONRASI yedek 409 devir-sonrasi-yedek; aynı yıl başka devir çalışması 409; bakımdaki şirkete 503
+    ok 3 - Yedekten Geri Yükle (002, hemen): devir ÖNCESİ yedek 409 devir-oncesi-yedek; devir sonrası yedek geri yüklenir; devir geri alınınca devir SONRASI yedek 409 devir-sonrasi-yedek; aynı yıl başka devir çalışması 409; bakımdaki şirkete 503
+      ---
+      duration_ms: 655.280031
+      type: 'test'
+      ...
+    # Subtest: Şirket Verisini Sıfırla (Tümünü Sıfırla) devir işaretini (devir.years) korur: arşiv kayıtlı kalır, sıfırlamadan sonra alınan yedek geri yüklenebilir, sıfırlama öncesi yedeği yine denetlenir
+    ok 4 - Şirket Verisini Sıfırla (Tümünü Sıfırla) devir işaretini (devir.years) korur: arşiv kayıtlı kalır, sıfırlamadan sonra alınan yedek geri yüklenebilir, sıfırlama öncesi yedeği yine denetlenir
+      ---
+      duration_ms: 501.089036
+      type: 'test'
+      ...
+    # Subtest: Yedekten Geri Yükle (001, yeniden açılışta): devir öncesi yedek hazırlanmaz (409); devirden ÖNCE hazırlanıp devirden SONRA uygulanacak geri yükleme açılışta uygulanmaz, veri aynı kalır, neden Yedekler'de görünür
+    ok 5 - Yedekten Geri Yükle (001, yeniden açılışta): devir öncesi yedek hazırlanmaz (409); devirden ÖNCE hazırlanıp devirden SONRA uygulanacak geri yükleme açılışta uygulanmaz, veri aynı kalır, neden Yedekler'de görünür
+      ---
+      duration_ms: 589.372744
+      type: 'test'
+      ...
+    1..5
+ok 25 - D2 kalıcı devir yedeği ve geri yüklemenin arşiv denetimi
+  ---
+  duration_ms: 3714.840033
+  type: 'suite'
+  ...
+# (node:3088) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 4 — 2d: K'de açık evrağın K ve öncesinde kapanmış tahsil kaydı yeni yıla taşınmaz
+    # Subtest: ön koşul: devirsiz dosyada Mutabakat'ın tahsil kaydı denetimi yeşil (veri tutarlı)
+    ok 1 - ön koşul: devirsiz dosyada Mutabakat'ın tahsil kaydı denetimi yeşil (veri tutarlı)
+      ---
+      duration_ms: 11.99438
+      type: 'test'
+      ...
+    # Subtest: kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil › cheque:collections — withdrawn kayıtlar)
+    ok 2 - kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil › cheque:collections — withdrawn kayıtlar)
+      ---
+      duration_ms: 0.990095
+      type: 'test'
+      ...
+    # Subtest: takas ölçüm kancası OLMADAN geçer
+    ok 3 - takas ölçüm kancası OLMADAN geçer
+      ---
+      duration_ms: 0.087463
+      type: 'test'
+      ...
+    # Subtest: yeni yılda: ≤K kapanmış tahsil kaydı YOK, K sonrası kayıt AYNEN; Mutabakat'ın tahsil kaydı denetimi yeşil; evrak durumları devirli = devirsiz
+    ok 4 - yeni yılda: ≤K kapanmış tahsil kaydı YOK, K sonrası kayıt AYNEN; Mutabakat'ın tahsil kaydı denetimi yeşil; evrak durumları devirli = devirsiz
+      ---
+      duration_ms: 22.358563
+      type: 'test'
+      ...
+    # Subtest: yeni yılda G1 yeniden bankaya tahsile verilip tahsil edilir; denetim yeşil kalır
+    ok 5 - yeni yılda G1 yeniden bankaya tahsile verilip tahsil edilir; denetim yeşil kalır
+      ---
+      duration_ms: 44.219169
+      type: 'test'
+      ...
+    1..5
+ok 26 - D4a TUR 4 — 2d: K'de açık evrağın K ve öncesinde kapanmış tahsil kaydı yeni yıla taşınmaz
+  ---
+  duration_ms: 2230.004594
+  type: 'suite'
+  ...
+# (node:3126) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 7 — İş 3: K'de bankada tahsildeki evrağın arşiv başvurusu devirsiz tahsil fişinin numarasını taşır
+    # Subtest: ön koşul (devirsiz, ders 3): üç tahsil fişi programın numarasıyla (BNK-2026-…), verilme günleri 20.12 / 22.12 / 28.12
+    ok 1 - ön koşul (devirsiz, ders 3): üç tahsil fişi programın numarasıyla (BNK-2026-…), verilme günleri 20.12 / 22.12 / 28.12
+      ---
+      duration_ms: 1.453601
+      type: 'test'
+      ...
+    # Subtest: plan: bankada tahsildeki evrağın satırı tahsil fişini (kayıt, numara, verilme günü) taşır; portföydeki / tahsil fişsiz evrakta alan yok
+    ok 2 - plan: bankada tahsildeki evrağın satırı tahsil fişini (kayıt, numara, verilme günü) taşır; portföydeki / tahsil fişsiz evrakta alan yok
+      ---
+      duration_ms: 0.300681
+      type: 'test'
+      ...
+    # Subtest: takaslı devir 'done'; yeni yılda arşiv başvurusunun numara alanı = devirsiz tahsil fişinin numarası (tarih asıl verilme günü)
+    ok 3 - takaslı devir 'done'; yeni yılda arşiv başvurusunun numara alanı = devirsiz tahsil fişinin numarası (tarih asıl verilme günü)
+      ---
+      duration_ms: 1.399559
+      type: 'test'
+      ...
+    # Subtest: sayılar ve kartın bugünkü görünümü DEĞİŞMEZ: evrak durumu, tutar, verilme günü (kayıt K+1'de, arşiv başvurusu asıl gün); yeni yılın Mutabakat'ı yeşil
+    ok 4 - sayılar ve kartın bugünkü görünümü DEĞİŞMEZ: evrak durumu, tutar, verilme günü (kayıt K+1'de, arşiv başvurusu asıl gün); yeni yılın Mutabakat'ı yeşil
+      ---
+      duration_ms: 14.80968
+      type: 'test'
+      ...
+    1..4
+ok 27 - D4a TUR 7 — İş 3: K'de bankada tahsildeki evrağın arşiv başvurusu devirsiz tahsil fişinin numarasını taşır
+  ---
+  duration_ms: 1672.952128
+  type: 'suite'
+  ...
+# (node:3133) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c tur 1 — 002 Devri Geri Al (canlı; iki şirkette yalnız seçilen)
+    # Subtest: 002: ön bilgi (yedek tamam, devirden sonra 3 kayıt), ikinci onay, Geri Al → canlı devir öncesi hâliyle BİREBİR, arşiv kaydı yok, klasör arsiv/silinen'de, iz; 001 aynen
+    ok 1 - 002: ön bilgi (yedek tamam, devirden sonra 3 kayıt), ikinci onay, Geri Al → canlı devir öncesi hâliyle BİREBİR, arşiv kaydı yok, klasör arsiv/silinen'de, iz; 001 aynen
+      ---
+      duration_ms: 2523.300881
+      type: 'test'
+      ...
+    1..1
+ok 28 - D4c tur 1 — 002 Devri Geri Al (canlı; iki şirkette yalnız seçilen)
+  ---
+  duration_ms: 2524.200564
+  type: 'suite'
+  ...
+# (node:3159) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c TUR 2 — D: D5 TUR 2'nin sunucu girdileri
+    # Subtest: (1) yönetici olmayan kullanıcı arşiv bilgisini okur (yalnız görebildiği şirketler, dosya yolu yok); yönetici ucu ona kapalı
+    ok 1 - (1) yönetici olmayan kullanıcı arşiv bilgisini okur (yalnız görebildiği şirketler, dosya yolu yok); yönetici ucu ona kapalı
+      ---
+      duration_ms: 73.297547
+      type: 'test'
+      ...
+    # Subtest: (2) çek yanıtında arşiv künyesi: devirli dosyada collection.archive (Arşiv 2026 + tahsil fişinin no'su + asıl gün); devirsizde alan YOK
+    ok 2 - (2) çek yanıtında arşiv künyesi: devirli dosyada collection.archive (Arşiv 2026 + tahsil fişinin no'su + asıl gün); devirsizde alan YOK
+      ---
+      duration_ms: 31.190769
+      type: 'test'
+      ...
+    # Subtest: (3) uygulanmış devrin Devir Raporu ucu (ekran / PDF / Excel) — program yeniden açılınca da; son Geri Al bilgisi
+    ok 3 - (3) uygulanmış devrin Devir Raporu ucu (ekran / PDF / Excel) — program yeniden açılınca da; son Geri Al bilgisi
+      ---
+      duration_ms: 314.158524
+      type: 'test'
+      ...
+    # Subtest: (5) arşiv örneğinde yazma bayrakları KAPALI (sunucu); aynı uç canlıda açık bayrak verir; arşive yazma 403
+    ok 4 - (5) arşiv örneğinde yazma bayrakları KAPALI (sunucu); aynı uç canlıda açık bayrak verir; arşive yazma 403
+      ---
+      duration_ms: 20.713558
+      type: 'test'
+      ...
+    # Subtest: (6) Kapatılacak Fatura seçicisi: devirli dosyada devir kalemi (eski no, tarih, kalan); devirsizde alan YOK
+    ok 5 - (6) Kapatılacak Fatura seçicisi: devirli dosyada devir kalemi (eski no, tarih, kalan); devirsizde alan YOK
+      ---
+      duration_ms: 3.661138
+      type: 'test'
+      ...
+    # Subtest: (7) devir yedeğinin satırı: ham klasör adı yerine iş adı · yıl · gün saat · alan
+    ok 6 - (7) devir yedeğinin satırı: ham klasör adı yerine iş adı · yıl · gün saat · alan
+      ---
+      duration_ms: 173.793954
+      type: 'test'
+      ...
+    1..6
+ok 29 - D4c TUR 2 — D: D5 TUR 2'nin sunucu girdileri
+  ---
+  duration_ms: 1824.684565
+  type: 'suite'
+  ...
+# (node:3177) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D5 saf — sunucunun ileti kataloğu ekranda dört alanla
+    # Subtest: katalog boş değil (gerçek kurucular)
+    ok 1 - katalog boş değil (gerçek kurucular)
+      ---
+      duration_ms: 0.700515
+      type: 'test'
+      ...
+    # Subtest: Hesabı Atanmamış Banka Bakiyesi Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 2 - Hesabı Atanmamış Banka Bakiyesi Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.5482
+      type: 'test'
+      ...
+    # Subtest: Bankaya Geçmemiş POS Tahsilatı Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 3 - Bankaya Geçmemiş POS Tahsilatı Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.141442
+      type: 'test'
+      ...
+    # Subtest: Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 4 - Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.132076
+      type: 'test'
+      ...
+    # Subtest: Açılışı Henüz Yazılamayan Kalem Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 5 - Açılışı Henüz Yazılamayan Kalem Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.104203
+      type: 'test'
+      ...
+    # Subtest: Devir Dosyası Kullanımda: dört alan, iç kod yok, Nereye bağlantı
+    ok 6 - Devir Dosyası Kullanımda: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.097845
+      type: 'test'
+      ...
+    # Subtest: Devir Yerine Konurken Kesildi: dört alan, iç kod yok, Nereye bağlantı
+    ok 7 - Devir Yerine Konurken Kesildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.15447
+      type: 'test'
+      ...
+    # Subtest: Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı
+    ok 8 - Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.150778
+      type: 'test'
+      ...
+    # Subtest: Arşiv Kaydı Diskten Tanındı: dört alan, iç kod yok, Nereye bağlantı
+    ok 9 - Arşiv Kaydı Diskten Tanındı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.199931
+      type: 'test'
+      ...
+    # Subtest: Devir Raporu Kaydedilemedi: dört alan, iç kod yok, Nereye bağlantı
+    ok 10 - Devir Raporu Kaydedilemedi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.288738
+      type: 'test'
+      ...
+    # Subtest: Devir Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 11 - Devir Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.103811
+      type: 'test'
+      ...
+    # Subtest: Geri Alınacak Devir Yok: dört alan, iç kod yok, Nereye bağlantı
+    ok 12 - Geri Alınacak Devir Yok: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.06967
+      type: 'test'
+      ...
+    # Subtest: Yalnız Son Devir Geri Alınır: dört alan, iç kod yok, Nereye bağlantı
+    ok 13 - Yalnız Son Devir Geri Alınır: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.066973
+      type: 'test'
+      ...
+    # Subtest: Devir Kaydı Tutarsız: dört alan, iç kod yok, Nereye bağlantı
+    ok 14 - Devir Kaydı Tutarsız: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.06162
+      type: 'test'
+      ...
+    # Subtest: Devir Öncesi Yedek Bulunamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 15 - Devir Öncesi Yedek Bulunamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.057379
+      type: 'test'
+      ...
+    # Subtest: Devir Öncesi Yedek Bozuk: dört alan, iç kod yok, Nereye bağlantı
+    ok 16 - Devir Öncesi Yedek Bozuk: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.057548
+      type: 'test'
+      ...
+    # Subtest: Yedek Bu Devrin Değil: dört alan, iç kod yok, Nereye bağlantı
+    ok 17 - Yedek Bu Devrin Değil: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.142614
+      type: 'test'
+      ...
+    # Subtest: Onay Eksik: dört alan, iç kod yok, Nereye bağlantı
+    ok 18 - Onay Eksik: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.071531
+      type: 'test'
+      ...
+    # Subtest: Gerekçe Yazılmadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 19 - Gerekçe Yazılmadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.055044
+      type: 'test'
+      ...
+    # Subtest: Parola Doğrulanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 20 - Parola Doğrulanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.055863
+      type: 'test'
+      ...
+    # Subtest: Devirden Sonra Kayıt Girilmiş: dört alan, iç kod yok, Nereye bağlantı
+    ok 21 - Devirden Sonra Kayıt Girilmiş: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.057391
+      type: 'test'
+      ...
+    # Subtest: Başka Bir Devir İşlemi Sürüyor: dört alan, iç kod yok, Nereye bağlantı
+    ok 22 - Başka Bir Devir İşlemi Sürüyor: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.056604
+      type: 'test'
+      ...
+    # Subtest: Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 23 - Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.057295
+      type: 'test'
+      ...
+    # Subtest: Geri Al Öncesi Yedek Alınamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 24 - Geri Al Öncesi Yedek Alınamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.05493
+      type: 'test'
+      ...
+    # Subtest: Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı
+    ok 25 - Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.05207
+      type: 'test'
+      ...
+    # Subtest: Onaydan Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı
+    ok 26 - Onaydan Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.053459
+      type: 'test'
+      ...
+    # Subtest: Dosya Kullanımda: dört alan, iç kod yok, Nereye bağlantı
+    ok 27 - Dosya Kullanımda: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.052705
+      type: 'test'
+      ...
+    # Subtest: Devri Geri Alma Yarıda Kesildi: dört alan, iç kod yok, Nereye bağlantı
+    ok 28 - Devri Geri Alma Yarıda Kesildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.050995
+      type: 'test'
+      ...
+    # Subtest: Devri Geri Alma Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 29 - Devri Geri Alma Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.054171
+      type: 'test'
+      ...
+    # Subtest: Devri Geri Alma Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 30 - Devri Geri Alma Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.051742
+      type: 'test'
+      ...
+    # Subtest: Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı
+    ok 31 - Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.058531
+      type: 'test'
+      ...
+    # Subtest: Arşiv Klasörü Taşınamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 32 - Arşiv Klasörü Taşınamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 1.923207
+      type: 'test'
+      ...
+    # Subtest: Bazı Belgeler Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 33 - Bazı Belgeler Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.119054
+      type: 'test'
+      ...
+    # Subtest: Geri Alma Program Açılırken Tamamlanacak: dört alan, iç kod yok, Nereye bağlantı
+    ok 34 - Geri Alma Program Açılırken Tamamlanacak: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.063008
+      type: 'test'
+      ...
+    # Subtest: Önce Ön İzleme Gerekli: dört alan, iç kod yok, Nereye bağlantı
+    ok 35 - Önce Ön İzleme Gerekli: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.108223
+      type: 'test'
+      ...
+    # Subtest: Ön Denetim Devri Durdurdu: dört alan, iç kod yok, Nereye bağlantı
+    ok 36 - Ön Denetim Devri Durdurdu: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.061414
+      type: 'test'
+      ...
+    # Subtest: Başka Bir Devir Sürüyor: dört alan, iç kod yok, Nereye bağlantı
+    ok 37 - Başka Bir Devir Sürüyor: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.050117
+      type: 'test'
+      ...
+    # Subtest: Şirket Bakımda: dört alan, iç kod yok, Nereye bağlantı
+    ok 38 - Şirket Bakımda: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.047133
+      type: 'test'
+      ...
+    # Subtest: Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı
+    ok 39 - Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.047001
+      type: 'test'
+      ...
+    # Subtest: Devir Denetimi Tutmadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 40 - Devir Denetimi Tutmadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.052495
+      type: 'test'
+      ...
+    # Subtest: Devir Yarıda Kesildi: dört alan, iç kod yok, Nereye bağlantı
+    ok 41 - Devir Yarıda Kesildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.045683
+      type: 'test'
+      ...
+    # Subtest: Açılış Kayıtları Yazılamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 42 - Açılış Kayıtları Yazılamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.046547
+      type: 'test'
+      ...
+    # Subtest: Devir Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 43 - Devir Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.090133
+      type: 'test'
+      ...
+    # Subtest: Şirket Bakımda: dört alan, iç kod yok, Nereye bağlantı
+    ok 44 - Şirket Bakımda: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.060661
+      type: 'test'
+      ...
+    # Subtest: Program Yeniden Başlatılmayı Bekliyor: dört alan, iç kod yok, Nereye bağlantı
+    ok 45 - Program Yeniden Başlatılmayı Bekliyor: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.051181
+      type: 'test'
+      ...
+    # Subtest: Son İşlem Tarihi Yıl Sonu Değil: dört alan, iç kod yok, Nereye bağlantı
+    ok 46 - Son İşlem Tarihi Yıl Sonu Değil: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.048365
+      type: 'test'
+      ...
+    # Subtest: Yıl Henüz Bitmedi: dört alan, iç kod yok, Nereye bağlantı
+    ok 47 - Yıl Henüz Bitmedi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.117534
+      type: 'test'
+      ...
+    # Subtest: Cari Bakiye Tipi Seçilmedi: dört alan, iç kod yok, Nereye bağlantı
+    ok 48 - Cari Bakiye Tipi Seçilmedi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.049875
+      type: 'test'
+      ...
+    # Subtest: Hesap Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 49 - Hesap Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.044536
+      type: 'test'
+      ...
+    # Subtest: Hesap Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 50 - Hesap Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.041588
+      type: 'test'
+      ...
+    # Subtest: Ön İzlemeden Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı
+    ok 51 - Ön İzlemeden Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.047225
+      type: 'test'
+      ...
+    # Subtest: KDV Mahsubu Yapılmamış Ay Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 52 - KDV Mahsubu Yapılmamış Ay Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.058642
+      type: 'test'
+      ...
+    # Subtest: DEVIR_TARGETS'in her hedefi istemcide eşlenmiş (bağlantısız Nereye kalmaz)
+    ok 53 - DEVIR_TARGETS'in her hedefi istemcide eşlenmiş (bağlantısız Nereye kalmaz)
+      ---
+      duration_ms: 0.897543
+      type: 'test'
+      ...
+    # Subtest: ana ekran hedefinin adresi /?devirGit, yönetim hedefi /admin.html\#sekme, sihirbaz adressiz
+    ok 54 - ana ekran hedefinin adresi /?devirGit, yönetim hedefi /admin.html\#sekme, sihirbaz adressiz
+      ---
+      duration_ms: 0.16437
+      type: 'test'
+      ...
+    # Subtest: bilinmeyen hedef bağlantısız ekran adı; dört alansız ileti sunucunun cümlesi; boşsa Türkçe genel cümle
+    ok 55 - bilinmeyen hedef bağlantısız ekran adı; dört alansız ileti sunucunun cümlesi; boşsa Türkçe genel cümle
+      ---
+      duration_ms: 0.14812
+      type: 'test'
+      ...
+    # Subtest: nedenler ve uyarılar iki ayrı başlık, sayılarıyla; hepsi birlikte
+    ok 56 - nedenler ve uyarılar iki ayrı başlık, sayılarıyla; hepsi birlikte
+      ---
+      duration_ms: 0.603539
+      type: 'test'
+      ...
+    # Subtest: hata yanıtından nedenler: ileti.nedenler > nedenler > tek ileti > ileti metni
+    ok 57 - hata yanıtından nedenler: ileti.nedenler > nedenler > tek ileti > ileti metni
+      ---
+      duration_ms: 0.182656
+      type: 'test'
+      ...
+    1..57
+ok 30 - D5 saf — sunucunun ileti kataloğu ekranda dört alanla
+  ---
+  duration_ms: 10.572413
+  type: 'suite'
+  ...
+# Subtest: D5 saf — adımlar ve İleri düğmesi
+    # Subtest: Başlangıç: yıl seçilmeden kapalı
+    ok 1 - Başlangıç: yıl seçilmeden kapalı
+      ---
+      duration_ms: 0.208772
+      type: 'test'
+      ...
+    # Subtest: Ön Denetim: sürerken / hatalıyken / 1 neden varken kapalı, nedeni ayrı cümle; neden yoksa açık
+    ok 2 - Ön Denetim: sürerken / hatalıyken / 1 neden varken kapalı, nedeni ayrı cümle; neden yoksa açık
+      ---
+      duration_ms: 0.167165
+      type: 'test'
+      ...
+    # Subtest: Seçenekler: Cari Bakiye Tipi seçilmeden kapalı; Ön İzleme: Denetle sürerken kapalı
+    ok 3 - Seçenekler: Cari Bakiye Tipi seçilmeden kapalı; Ön İzleme: Denetle sürerken kapalı
+      ---
+      duration_ms: 0.119208
+      type: 'test'
+      ...
+    # Subtest: Onay: kutudaki kod şirket koduyla aynı değilse kapalı; aynıysa ön denetim koşulu yine geçerli
+    ok 4 - Onay: kutudaki kod şirket koduyla aynı değilse kapalı; aynıysa ön denetim koşulu yine geçerli
+      ---
+      duration_ms: 0.131317
+      type: 'test'
+      ...
+    # Subtest: devredilecek yıllar: son arşivden sonraki geçmiş yıl sonları, en çok üç, en yenisi önce
+    ok 5 - devredilecek yıllar: son arşivden sonraki geçmiş yıl sonları, en çok üç, en yenisi önce
+      ---
+      duration_ms: 0.110022
+      type: 'test'
+      ...
+    # Subtest: adım adları yazım düzeninde ve beş adım
+    ok 6 - adım adları yazım düzeninde ve beş adım
+      ---
+      duration_ms: 0.043226
+      type: 'test'
+      ...
+    # Subtest: aşama adları: bilinen aşama Türkçe, bilinmeyen genel cümle (iç ad ekrana çıkmaz); oran artan
+    ok 7 - aşama adları: bilinen aşama Türkçe, bilinmeyen genel cümle (iç ad ekrana çıkmaz); oran artan
+      ---
+      duration_ms: 0.201462
+      type: 'test'
+      ...
+    # Subtest: yoklama: görünür sekmede 1 sn, gizli sekmede 5 sn
+    ok 8 - yoklama: görünür sekmede 1 sn, gizli sekmede 5 sn
+      ---
+      duration_ms: 0.043024
+      type: 'test'
+      ...
+    1..8
+ok 31 - D5 saf — adımlar ve İleri düğmesi
+  ---
+  duration_ms: 1.15417
+  type: 'suite'
+  ...
+# Subtest: D5 saf — 'bu dönem arşivde' notu (K = 31.12.2026)
+    # Subtest: devirsiz dosyada ve arşiv kipinde hiç not yok
+    ok 1 - devirsiz dosyada ve arşiv kipinde hiç not yok
+      ---
+      duration_ms: 0.146535
+      type: 'test'
+      ...
+    # Subtest: dönemin başı K'den sonra → not yok; K'nin kendisi → not var (K dahil)
+    ok 2 - dönemin başı K'den sonra → not yok; K'nin kendisi → not var (K dahil)
+      ---
+      duration_ms: 0.088308
+      type: 'test'
+      ...
+    # Subtest: dönemin tamamı K ve öncesi → 'hareketleri arşivde' cümlesi
+    ok 3 - dönemin tamamı K ve öncesi → 'hareketleri arşivde' cümlesi
+      ---
+      duration_ms: 0.152978
+      type: 'test'
+      ...
+    # Subtest: K'yi aşan dönem → kısmi cümle (yalnız devir açılışı görünür)
+    ok 4 - K'yi aşan dönem → kısmi cümle (yalnız devir açılışı görünür)
+      ---
+      duration_ms: 0.065344
+      type: 'test'
+      ...
+    # Subtest: iki arşiv varken dönemin yılının arşivi (2025 dönemi → 2025 arşivi), Tümü → son arşiv
+    ok 5 - iki arşiv varken dönemin yılının arşivi (2025 dönemi → 2025 arşivi), Tümü → son arşiv
+      ---
+      duration_ms: 0.064342
+      type: 'test'
+      ...
+    1..5
+ok 32 - D5 saf — 'bu dönem arşivde' notu (K = 31.12.2026)
+  ---
+  duration_ms: 0.689221
+  type: 'suite'
+  ...
+# Subtest: D5 saf — Devri Geri Al düğmesi
+    # Subtest: nedenler varken kapalı
+    ok 1 - nedenler varken kapalı
+      ---
+      duration_ms: 0.145863
+      type: 'test'
+      ...
+    # Subtest: kod, GERİ AL (Türkçe büyük harf), parola, gerekçe sırayla istenir
+    ok 2 - kod, GERİ AL (Türkçe büyük harf), parola, gerekçe sırayla istenir
+      ---
+      duration_ms: 0.105176
+      type: 'test'
+      ...
+    # Subtest: devirden sonra kayıt varsa ikinci onay (sayısıyla); yoksa istenmez
+    ok 3 - devirden sonra kayıt varsa ikinci onay (sayısıyla); yoksa istenmez
+      ---
+      duration_ms: 0.115548
+      type: 'test'
+      ...
+    1..3
+ok 33 - D5 saf — Devri Geri Al düğmesi
+  ---
+  duration_ms: 0.422354
+  type: 'suite'
+  ...
+# Subtest: D5 saf — Devir Raporu tablosu (ekran = PDF = Excel satırları)
+    # Subtest: her satır ve hücre ekranda, sıra aynı; uzun hücre kendi kaydırılabilir kutusunda; TOPLAM satırı işaretli
+    ok 1 - her satır ve hücre ekranda, sıra aynı; uzun hücre kendi kaydırılabilir kutusunda; TOPLAM satırı işaretli
+      ---
+      duration_ms: 0.451792
+      type: 'test'
+      ...
+    # Subtest: rapor yoksa Türkçe cümle
+    ok 2 - rapor yoksa Türkçe cümle
+      ---
+      duration_ms: 0.068304
+      type: 'test'
+      ...
+    1..2
+ok 34 - D5 saf — Devir Raporu tablosu (ekran = PDF = Excel satırları)
+  ---
+  duration_ms: 0.581691
+  type: 'suite'
+  ...
+# Subtest: D5 — arşiv kipinin istek adresi (hof-core.js HOF.apiUrl)
+    # Subtest: arşivsiz pencerede adres eskisi gibi (şirket parametresi yoksa dokunulmaz)
+    ok 1 - arşivsiz pencerede adres eskisi gibi (şirket parametresi yoksa dokunulmaz)
+      ---
+      duration_ms: 1.15126
+      type: 'test'
+      ...
+    # Subtest: /?arsiv=2026 → her şirket isteğine hofArchive=2026; ortak yollara değil; yetki okuma listesine iner
+    ok 2 - /?arsiv=2026 → her şirket isteğine hofArchive=2026; ortak yollara değil; yetki okuma listesine iner
+      ---
+      duration_ms: 0.732099
+      type: 'test'
+      ...
+    # Subtest: geçersiz yıl ya da Yönetim sayfası → arşiv kipi yok
+    ok 3 - geçersiz yıl ya da Yönetim sayfası → arşiv kipi yok
+      ---
+      duration_ms: 1.167588
+      type: 'test'
+      ...
+    # Subtest: arşivde arşive giden yanıtların yazma bayrakları false (okuma bayrağı ve ortak yol yanıtı aynen); arşivsiz pencerede yanıt hiç değişmez
+    ok 4 - arşivde arşive giden yanıtların yazma bayrakları false (okuma bayrağı ve ortak yol yanıtı aynen); arşivsiz pencerede yanıt hiç değişmez
+      ---
+      duration_ms: 1.050772
+      type: 'test'
+      ...
+    # Subtest: arşivin okuma yetkileri sunucunun yetki listesinde var ve hiçbiri yazma yetkisi değil
+    ok 5 - arşivin okuma yetkileri sunucunun yetki listesinde var ve hiçbiri yazma yetkisi değil
+      ---
+      duration_ms: 0.703037
+      type: 'test'
+      ...
+    1..5
+ok 35 - D5 — arşiv kipinin istek adresi (hof-core.js HOF.apiUrl)
+  ---
+  duration_ms: 4.928589
+  type: 'suite'
+  ...
+# (node:3184) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.4.4 UX18: faturadan / Kapatılacak Fatura ile alınan çek-senet bu faturayı kapatır
+    # Subtest: T1 bağlı çek seçilen faturayı kapatır, en eski açık faturayı değil; bağ yalnız olayda; yevmiye B 101.01 / A 120
+    ok 1 - T1 bağlı çek seçilen faturayı kapatır, en eski açık faturayı değil; bağ yalnız olayda; yevmiye B 101.01 / A 120
+      ---
+      duration_ms: 132.564821
+      type: 'test'
+      ...
+    # Subtest: T2 kısmi çek + nakit aynı faturada (iki sıra); çek açığı aşınca fazlası en eski açık faturaya
+    ok 2 - T2 kısmi çek + nakit aynı faturada (iki sıra); çek açığı aşınca fazlası en eski açık faturaya
+      ---
+      duration_ms: 181.149437
+      type: 'test'
+      ...
+    # Subtest: T3 karşılıksız dönünce bağlı fatura yeniden açılır (fazlası da geri döner); geri alınca kapanır; Σ kapatan = ödenen
+    ok 3 - T3 karşılıksız dönünce bağlı fatura yeniden açılır (fazlası da geri döner); geri alınca kapanır; Σ kapatan = ödenen
+      ---
+      duration_ms: 111.163552
+      type: 'test'
+      ...
+    # Subtest: T3b faturayla alınan çek (faturanın kendi evrakı) karşılıksız dönünce de fatura açılır; taksitli faturada açık = kartın kalanı (değişmedi)
+    ok 4 - T3b faturayla alınan çek (faturanın kendi evrakı) karşılıksız dönünce de fatura açılır; taksitli faturada açık = kartın kalanı (değişmedi)
+      ---
+      duration_ms: 136.773482
+      type: 'test'
+      ...
+    # Subtest: T4 tahsil / geri al / Bankaya Tahsile Ver / ciro: fatura kapalı kalır; ciro edilmişken karşılıksız müşterinin faturasını açar; faturayla ciroda alış faturası da açılır
+    ok 5 - T4 tahsil / geri al / Bankaya Tahsile Ver / ciro: fatura kapalı kalır; ciro edilmişken karşılıksız müşterinin faturasını açar; faturayla ciroda alış faturası da açılır
+      ---
+      duration_ms: 204.180219
+      type: 'test'
+      ...
+    # Subtest: T5 fatura iptali: evrak portföyde kalır, bağ düşer, kapama en eski faturaya döner; iptal edilmiş faturaya bağ kurulmaz
+    ok 6 - T5 fatura iptali: evrak portföyde kalır, bağ düşer, kapama en eski faturaya döner; iptal edilmiş faturaya bağ kurulmaz
+      ---
+      duration_ms: 76.973624
+      type: 'test'
+      ...
+    # Subtest: T6 bağ kurulamayanlar: taksitli, başka cari, ters yön, iade, taslak, taksite sayılan, carisiz — hiçbir şey yazılmaz
+    ok 7 - T6 bağ kurulamayanlar: taksitli, başka cari, ters yön, iade, taslak, taksite sayılan, carisiz — hiçbir şey yazılmaz
+      ---
+      duration_ms: 125.562377
+      type: 'test'
+      ...
+    # Subtest: T7 verilen çek bağlı alış faturasını kapatır (en eskiyi değil); ödenince kapalı kalır; yevmiye B 320 / A 103
+    ok 8 - T7 verilen çek bağlı alış faturasını kapatır (en eskiyi değil); ödenince kapalı kalır; yevmiye B 320 / A 103
+      ---
+      duration_ms: 80.89067
+      type: 'test'
+      ...
+    # Subtest: T8 senet de bağlanır: B 121.01 / A 120
+    ok 9 - T8 senet de bağlanır: B 121.01 / A 120
+      ---
+      duration_ms: 62.384692
+      type: 'test'
+      ...
+    # Subtest: T9 bağ değiştirme / kaldırma; cari değişince bağ sessizce düşmez; işlem görmüş evrakta bağ değişmez
+    ok 10 - T9 bağ değiştirme / kaldırma; cari değişince bağ sessizce düşmez; işlem görmüş evrakta bağ değişmez
+      ---
+      duration_ms: 127.927913
+      type: 'test'
+      ...
+    # Subtest: T10 evrak silinince fatura açılır; Silinenler'den dönünce bağ korunur; fatura bu arada taksitlendirildiyse ya da iptal edildiyse bağsız döner
+    ok 11 - T10 evrak silinince fatura açılır; Silinenler'den dönünce bağ korunur; fatura bu arada taksitlendirildiyse ya da iptal edildiyse bağsız döner
+      ---
+      duration_ms: 175.909255
+      type: 'test'
+      ...
+    # Subtest: T11 bağlı evraklı fatura sonradan taksitlendirilemez ve carisi değiştirilemez (nedenli)
+    ok 12 - T11 bağlı evraklı fatura sonradan taksitlendirilemez ve carisi değiştirilemez (nedenli)
+      ---
+      duration_ms: 59.536142
+      type: 'test'
+      ...
+    # Subtest: T11b yalnız faturanın kendi formundan alınan çek varken Düzenle → taksitli izinli: kalan 200 TL karta, çek tek ve faturanın; Mutabakat Testi temiz
+    ok 13 - T11b yalnız faturanın kendi formundan alınan çek varken Düzenle → taksitli izinli: kalan 200 TL karta, çek tek ve faturanın; Mutabakat Testi temiz
+      ---
+      duration_ms: 52.419399
+      type: 'test'
+      ...
+    # Subtest: T14 Mutabakat Testi bozuk evrak bağını yakalar (başka carinin / taksitli / iptal faturası, taksite sayılan evrak)
+    ok 14 - T14 Mutabakat Testi bozuk evrak bağını yakalar (başka carinin / taksitli / iptal faturası, taksite sayılan evrak)
+      ---
+      duration_ms: 121.782645
+      type: 'test'
+      ...
+    # Subtest: T15 karşılıksızdan sonra bağsız tahsilat en eski açık faturayı kapatır (fatura kendi tarihiyle açılır); Mevcut Borç kartı arada açıldıysa kapsamı değişmez
+    ok 15 - T15 karşılıksızdan sonra bağsız tahsilat en eski açık faturayı kapatır (fatura kendi tarihiyle açılır); Mevcut Borç kartı arada açıldıysa kapsamı değişmez
+      ---
+      duration_ms: 277.183688
+      type: 'test'
+      ...
+    # Subtest: T16 faturayla kaydedilen evrakın bağı kaldırılamaz / değiştirilemez (409, hiçbir şey yazılmaz); aynı değer serbest
+    ok 16 - T16 faturayla kaydedilen evrakın bağı kaldırılamaz / değiştirilemez (409, hiçbir şey yazılmaz); aynı değer serbest
+      ---
+      duration_ms: 69.991639
+      type: 'test'
+      ...
+    # Subtest: T17 bağsız evrak karşılıksız dönünce kapattığı faturalar açılır (kısmi, geri al, sonraki ödeme en eskiye, ciro, iki karşılıksız, iade, taksitli, şüpheli, tahsildeki, Mevcut Borç kartı)
+    ok 17 - T17 bağsız evrak karşılıksız dönünce kapattığı faturalar açılır (kısmi, geri al, sonraki ödeme en eskiye, ciro, iki karşılıksız, iade, taksitli, şüpheli, tahsildeki, Mevcut Borç kartı)
+      ---
+      duration_ms: 867.799806
+      type: 'test'
+      ...
+    1..17
+ok 36 - 2.4.4 UX18: faturadan / Kapatılacak Fatura ile alınan çek-senet bu faturayı kapatır
+  ---
+  duration_ms: 3165.399086
+  type: 'suite'
+  ...
+# Subtest: 2.4.4 UX18: 002 şirketinde aynı kural; yedek → çalış → geri yükle
+    # Subtest: T12 002'de bağlı çek; yedekten sonraki bağlı evrak geri yüklemeyle gider; sayılar yedekteki gibi
+    ok 1 - T12 002'de bağlı çek; yedekten sonraki bağlı evrak geri yüklemeyle gider; sayılar yedekteki gibi
+      ---
+      duration_ms: 534.504856
+      type: 'test'
+      ...
+    1..1
+ok 37 - 2.4.4 UX18: 002 şirketinde aynı kural; yedek → çalış → geri yükle
+  ---
+  duration_ms: 541.384301
+  type: 'suite'
+  ...
+# Subtest: 2.4.4 UX18: karşılıksız çiftinin korumaları (kapama çekirdeği, birim)
+    # Subtest: T18 tutarı farklı ya da tarafı aynı çift çıkarılmaz; doğru çift çıkarılır
+    ok 1 - T18 tutarı farklı ya da tarafı aynı çift çıkarılmaz; doğru çift çıkarılır
+      ---
+      duration_ms: 0.447076
+      type: 'test'
+      ...
+    1..1
+ok 38 - 2.4.4 UX18: karşılıksız çiftinin korumaları (kapama çekirdeği, birim)
+  ---
+  duration_ms: 0.510913
+  type: 'suite'
+  ...
+# Subtest: 2.4.4 UX18: v2.4.3 gerçek koduyla üretilmiş veri
+    # Subtest: T13 yeni kod eski veriyi aynı okur; eski veride yeni bağ çalışır; Mutabakat Testi temiz
+    ok 1 - T13 yeni kod eski veriyi aynı okur; eski veride yeni bağ çalışır; Mutabakat Testi temiz
+      ---
+      duration_ms: 186.59221
+      type: 'test'
+      ...
+    1..1
+ok 39 - 2.4.4 UX18: v2.4.3 gerçek koduyla üretilmiş veri
+  ---
+  duration_ms: 737.387322
+  type: 'suite'
+  ...
+1..39
+# tests 213
+# suites 39
+# pass 213
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28420.340446

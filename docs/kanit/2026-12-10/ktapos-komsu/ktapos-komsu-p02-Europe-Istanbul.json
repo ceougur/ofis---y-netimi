@@ -1,0 +1,32 @@
+{
+  "ad": "ktapos-komsu-p02-Europe-Istanbul",
+  "komut": "node --test test/devir-d4a6-odeme-rolu.test.mjs test/devir-d4a6-v251-zincir.test.mjs test/devir-d4a7-evrak-kunye.test.mjs test/devir-d4a7-odeme-sozu.test.mjs test/devir-d4a7-on-izleme-nedenleri.test.mjs test/devir-d4a7-yenile-okuyucu.test.mjs test/devir-d4a8-kdv-mahsup.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-d4a9-kdv-devreden.test.mjs test/devir-d4a9-kdv-ileti.test.mjs test/devir-d4a9-kg17.test.mjs test/devir-d4b1-durma.test.mjs test/devir-d4b1-sinif.test.mjs test/devir-d4b1-uygula.test.mjs test/devir-d4b2-dosya.test.mjs test/devir-d4b2-ileti.test.mjs test/devir-d4b2-kesinti.test.mjs test/devir-d4b2-takas.test.mjs test/devir-d4c1-geri-al-yollar.test.mjs test/devir-d4c1-geri-al.test.mjs test/devir-d4c1-ileti.test.mjs test/devir-d4c1-kesinti.test.mjs test/devir-d4c1-whatsapp.test.mjs test/devir-d4c2-b1-bag.test.mjs test/devir-d4c2-d5-girdileri.test.mjs test/devir-d4c2-geri-al-sayim.test.mjs test/devir-d4c2-yenile-kesinti.test.mjs test/devir-d4c2-yenile.test.mjs test/devir-d4c3-001-yenile-kesinti.test.mjs",
+  "commit": "5ea6d43b4d19df8d2d0b5afaf30de9a6c1eda3fb",
+  "dal": "worktree-agent-a382ea635e0d78d34",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T05:22:38.188Z",
+  "sure_sn": 139.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 212,
+    "gecen": 212,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ktapos/kanit/2026-12-10/ktapos-komsu-p02-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a382ea635e0d78d34",
+  "ham_cikti_sha256": "a179e87a2bd013691bae47716d3b8421291aa696f62022d52674de020c46a1ba",
+  "ham_cikti_bayt": 105291
+}

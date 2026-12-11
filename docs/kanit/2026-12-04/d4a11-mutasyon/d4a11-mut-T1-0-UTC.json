@@ -1,0 +1,38 @@
+{
+  "ad": "d4a11-mut-T1-0-UTC",
+  "komut": "node --test --test-concurrency=1 test/platform-tasinabilirlik.test.mjs",
+  "commit": "b24c894097a748b988c6125cffc30df14790ae40",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T12:13:30.882Z",
+  "sure_sn": 1.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 8,
+    "gecen": 7,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33) › sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz",
+      "konum": "test/platform-tasinabilirlik.test.mjs:136:3",
+      "hata": "klasör düzeyindeki çakışma (tam yollar ayrı) · + actual - expected · + [] (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a11/kanit/2026-12-04/d4a11-mut-T1-0-UTC.log",
+  "klasor": "/dev/shm/d4a11-mut",
+  "ham_cikti_sha256": "9c0af1d2d85a22b0bd4a8a87cc7c8dbf1e47175f14ca520fc9599c8ce9563ec1",
+  "ham_cikti_bayt": 3983
+}

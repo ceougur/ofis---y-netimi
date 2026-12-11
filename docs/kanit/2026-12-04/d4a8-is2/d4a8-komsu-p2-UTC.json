@@ -1,0 +1,43 @@
+{
+  "ad": "d4a8-komsu-p2-UTC",
+  "komut": "node --test test/devir-d3-mahsup-borc.test.mjs test/devir-d3-mahsup.test.mjs test/devir-d3-olgu.test.mjs test/devir-d3-plan.test.mjs test/devir-d3-sifir-pay.test.mjs test/devir-d3-stok.test.mjs test/devir-d3-supheli.test.mjs test/devir-d3-tarih.test.mjs test/devir-d3-uc.test.mjs test/devir-d3-uzman.test.mjs test/devir-d3-wa.test.mjs test/devir-d3-zaman.test.mjs test/devir-d4a1-goc.test.mjs test/devir-d4a1-modul.test.mjs test/devir-d4a1-taban.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4a2-defter.test.mjs test/devir-d4a2-eksik-yol.test.mjs test/devir-d4a2-goc.test.mjs test/devir-d4a2-ice-aktarma.test.mjs",
+  "commit": "ebeeda2be0125cce4a4cd5f6b1a5a7cf6e296315",
+  "dal": "worktree-agent-ab2eb449ad649730b",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T02:27:27.820Z",
+  "sure_sn": 20.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 147,
+    "gecen": 145,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D3 tur 2 — e-Belge, taslak ve tekrarlayan fatura olguları gerçek veri tabanından › ön denetim (10.02.2027; elle): DURDURUR bekleyen 2 (W1 + W6), listeden silinen 1, sonucu belirsiz 1, taslak 1; UYARIR şablon 1; K sonrası W5 / T2 / R3 sayılmaz",
+      "konum": "test/devir-d3-olgu.test.mjs:106:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "D3 tur 2 — Dönem Kilidi: kilit yok / K'den önce / K / K'yi aşan → aynı plan; ön izleme kilide dokunmaz › dört kilit durumunda plan (veri damgası hariç) bayt bayt AYNI, değişmezler tutar; her ön izlemeden önce ve sonra kilit + kilit izi AYNI",
+      "konum": "test/devir-d3-olgu.test.mjs:156:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a8/kanit/2026-12-04/d4a8-komsu-p2-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab2eb449ad649730b",
+  "ham_cikti_sha256": "987528d32f2cd250563f4c1486221649df2e6f701a4f0603c6e71f08d18bcb2d",
+  "ham_cikti_bayt": 65892
+}

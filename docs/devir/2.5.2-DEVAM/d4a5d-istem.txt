@@ -1,0 +1,33 @@
+Sen DestekOfis projesinde 2.5.2'nin D4a TUR 5 kod ajanısın — KESİNTİNİN DEVAMI (devir yeri; eforun high). Görev metnin İLK ajanınkiyle AYNI: /home/user/ofis---y-netimi/docs/devir/2.5.2-DEVAM/d4a5-istem.txt — dosyanın TAMAMINI oku ve harfiyen uygula. Aşağıdaki FARKLAR dışında her kural aynen geçerli.
+
+FARK 1 — NEDEN DEVAM: ilk ajan (03.12.2026 13:12 UTC'de başladı) 03.12.2026 15:03:43 UTC'de kapsayıcı yenilenince kesildi. İşini yedek dalına göndermişti: `claude/ajan-252-d4a5` = c7315aec9 (yerel etiket `t252-d4a5-kesik`). `t252-d4a5-taban` (7da725066) → c7315aec9 arasında 13 commit var (sırayla):
+- 5b4386119 Kanıt: taban 100 bin sınıf tablosu + küçük senaryo yeniden üretimi (2a, 2b); ee38b73e8 İş 0 (yeniden üretim, nasıl bozulur, kısa tasarım).
+- 55bdb02ba İş 1 (2a; S-D4B2-1 = A); 816dc4f77 İş 2 (2b şüpheli ≤K); f6ec2f15a İş 3 + İş 4 (invoice:cheque, cheque:collections bekleyen); 4b5fad258 'Devir Denetimi Tutmadı' cümlesinden iç iş adı çıktı.
+- 5622f3de1 Kanıt: 100 bin sınıf tablosu bu turun koduyla (f6ec2f15a; UTC ve İstanbul); a64c802df devir-d4a4-kapi ön koşulu (BİLEREK); 376d34761 rapor taslağı (§1, §2); b4e874495 kilit izi kaynak taraması istisnası (BİLEREK).
+- cf7f439c6 Kanıt: komşu taraması (5 parça, UTC) + yeni testlerin tabandaki kırmızısı (iki TZ).
+- 32dac8fe4 (14:59 UTC) 519 beklenenin şüpheli karşılık parçası yalnız devirli dosyada yanıta girer (ÜRÜN KODU); c7315aec9 Kanıt: hız ve devirsiz eşdeğerlik (100 bin; iki sıra; ölçüm kilidi -x).
+Kesildiği an rapor taslağında COMMIT EDİLMEMİŞ 41 satır vardı (§3 Değişen dosyalar tablosu, TARAMA tablosu, 'Takas ZORLA' tanısı). Ana oturum bu farkı kaybolmasın diye sakladı: /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a5/kesinti-rapor-farki.patch (`git diff` biçimi, 49 satır).
+YARIM KALAN KOŞULAR (sonuçları YOK ya da GEÇERSİZ; kanıt sayılmaz):
+- Devir sürücüsünün TABAN kopyasında koşusu (UTC) — taban kopyası `/dev/shm/d4a5-eski` kapsayıcı yenilenince SİLİNDİ (/dev/shm geçicidir; not defterindeki `surucu-eski-UTC/` yarım).
+- Tam `npm test` parça 1 / 4 (dosya listesi not defterinde `d4a5/tam-parca-1.txt`) yarıda — sonucu yok.
+- Not defterindeki `d4a5/surucu-yeni-UTC/` ve `d4a5/kanit/2026-12-03/d4a5-kahin-{cari,defter,surucu}-yeni-UTC.*` 14:30 UTC'de, yani ürün kodunu değiştiren 32dac8fe4'ten (14:59) ÖNCE koşuldu → son kodla YENİDEN koşulur (bu tur kâhin karşılaştırmasına eski hâli girmez).
+
+FARK 2 — HAZIRLIK (görev metnindeki Hazırlık 1'in yerine):
+- Kendi ağacında (kendi commit'in YOKKEN) `git reset --hard t252-d4a5-kesik`; `git log --oneline -1` ile c7315aec9'u doğrula; değilse DUR ve bildir. `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK).
+- `git apply <yukarıdaki patch>` uygula, farkı OKU (önceki ajanın yarım işi — kendi işin gibi sına), rapor taslağını commit et ve yedek dalına gönder.
+- ESKİ KOD (kırmızı kanıtı, kâhin / sürücü tabanı) yine `t252-d4a5-taban`; AYRI kopya YENİ benzersiz adla: `git worktree add --detach /dev/shm/d4a5d-eski t252-d4a5-taban` (ders 23, 25). Eski `/dev/shm/d4a5-eski` adını KULLANMA.
+- Not defteri klasörün (KANIT_DIR ve ara dosyalar) yine `/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a5/`; yarım klasörleri silmeden önce tam yolunu yaz, joker desen yok (ders 36).
+
+FARK 3 — KALAN İŞ (İşler SIRASI aynen; biten adımlar YENİDEN KOŞULMAZ):
+0. Önce rapor taslağına bir 'KESİNTİDEN SONRA' tablosu yaz ve commit et: görev metninin İşler 0–9'u ve Kabul maddelerinin her biri için durum (BİTTİ + commit / YARIM / YAPILMADI / D4a TUR 6'YA + neden). Commit listesinde İş 5'in commit'i GÖRÜNMÜYOR — yapılıp başka commit'e mi girdi, yapılmadı mı, D4a TUR 6'ya mı yazılacak: koddan ve rapordan DOĞRULA, tahmin etme.
+1. İş 5 (yapılmadıysa ve göç gerektirmiyorsa) görev metnindeki gibi; göç gerektiren DUR + 'BAŞ MİMAR KARARI GEREKİYOR'.
+2. İş 6 KÂHİN KARŞILAŞTIRMASI tabanda (/dev/shm/d4a5d-eski) ve SON kodda: `npm run test:kahin-cari`, `npm run test:kahin-defter`, devir sürücüsü iki TZ — TEST BÖLME (her parça ≤ ~30 dk, ayrı `kanit.mjs kos` kaydı, biter bitmez commit + yedek dalı).
+3. İş 7 HIZ: c7315aec9'daki ölçüm 32dac8fe4'ten SONRA mı alındı — kanıttaki commit / zaman damgasından doğrula; değişen her yol son kodla ölçülmüş değilse yalnız eksik yolları ölç (kural aynen: `flock -x`, yük > 2 ise GEÇERSİZ).
+4. İş 8 MUTASYON (her düzeltilen kural için en az bir mutant, iki TZ, ayrı kopyada).
+5. İş 9 TAM `npm test` DÖRT PARÇA (UTC, `--test-concurrency=1`, her parça ≤ ~30 dk); her kırmızının tabanda da olup olmadığı ve nedeni tabloda. Ürün kodunu bu devamda değiştirirsen tam testi değişiklikten SONRA koş.
+6. Rapor (görev metnindeki 'Rapor' bölümünün bütün başlıkları) + son kanıt commit'i + yedek dalına gönderim; son iletin raporun kendisidir.
+Ürün kodunu değiştirirsen yalnız o değişikliğin etkilediği biten koşular (sınıf tablosu, komşu parçası, yeni testlerin kırmızısı) yeniden koşulur ve raporda hangileri yinelendiği yazılır.
+
+FARK 4 — ÇALIŞAN ÖBÜR İŞLER (görev metnindeki 'ÇALIŞAN ÖBÜR İŞLER' satırının yerine; dokunma): KİLİT TUR 4b-1 ajanı (yazar: `server/routes/ledger.mjs`'in YALNIZ Dönem Kilidi kısmı — `unlockBlock`, iki kilit ucunun ret iletisi / kart yanıtı — ve Kural Farkı Düzeltme ön izlemesinin ipucu; `client/assets/hof-kural-farki.js`; Dönem Kilidi kartının istemcisi; kendi testleri). `server/routes/ledger.mjs` ortak dosya: o bloklara DOKUNMA, başka yerini yeniden düzenleme. Ana oturum KC-35 kâhin koşularını `/dev/shm/kc35-*` ve `/dev/shm/sa-kc35`'te paylaşımlı kilitle koşuyor; bunlara ve öbür `/dev/shm/*` klasörlerine dokunma. Ölçüm kilidi ortak: `/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/olcum.lock`.
+
+FARK 5 — KESİNTİYE KARŞI: kapsayıcı yine yenilenebilir. Her parça / adım biter bitmez commit + yedek dalına gönder (görev metnindeki YEDEK DALI kuralı aynen; dal yine `claude/ajan-252-d4a5`, zorlama YOK — dal ucu c7315aec9'un üstüne ileri gider). /dev/shm'deki kopyaya dayanan sonucu rapora yazmadan önce kanıtını not defterine ve commit'e al.

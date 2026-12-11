@@ -1,0 +1,32 @@
+{
+  "ad": "f-k-senaryo-serit-sira-245-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-serit-sira-245.mjs",
+  "commit": "18b0a94721f278051743a337f8a6a744cd8f4c1e",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T04:45:59.649Z",
+  "sure_sn": 4.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 7,
+    "gecen": 7,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-f/kanit/2026-12-03/f-k-senaryo-serit-sira-245-UTC.log",
+  "klasor": "/dev/shm/sa-f",
+  "ham_cikti_sha256": "c5e59c6a7e355926dea10f4a4f3c1de6d196423c45f16d48239d598e0da525b6",
+  "ham_cikti_bayt": 698
+}

@@ -1,0 +1,243 @@
+{
+ "load": "1.18 1.68 3.20",
+ "drafts": 424,
+ "failed": 0,
+ "previewMs": 20259,
+ "previewState": "done",
+ "onDenetim": {
+  "durdurur": [],
+  "uyarir": [
+   {
+    "kod": "aralik-mahsubu",
+    "seviye": "uyarir",
+    "baslik": "Önce Aralık Mahsubunu Yapın",
+    "neOldu": "Aralık 2026 KDV Mahsup Fişi yapılmamış.",
+    "neden": "Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2026 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez.",
+    "neYapmali": [
+     "Vergi › KDV Mahsup Fişi'nde Aralık mahsubunu yapın.",
+     "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."
+    ],
+    "nereye": {
+     "ekran": "Vergi › KDV Mahsup Fişi",
+     "hedef": "tax:vat-offset"
+    },
+    "git": {
+     "ekran": "Vergi › KDV Mahsup Fişi",
+     "hedef": "tax:vat-offset"
+    },
+    "metin": "Aralık 2026 KDV Mahsup Fişi yapılmamış. Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2026 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez. Yapılacaklar: (1) Vergi › KDV Mahsup Fişi'nde Aralık mahsubunu yapın. (2) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. Gidilecek yer: Vergi › KDV Mahsup Fişi.",
+    "belirgin": true
+   },
+   {
+    "kod": "yeniden-baslatma",
+    "seviye": "uyarir",
+    "baslik": "Program Yeniden Başlatılacak",
+    "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir.",
+    "neden": "Devir sırasında öbür kullanıcıların bağlantısı kesilir.",
+    "neYapmali": [
+     "Devirden önce öbür kullanıcılara haber verin."
+    ],
+    "nereye": {
+     "ekran": "Ayarlar › Yıl Sonu Devri",
+     "hedef": "devir:wizard"
+    },
+    "git": {
+     "ekran": "Ayarlar › Yıl Sonu Devri",
+     "hedef": "devir:wizard"
+    },
+    "metin": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir. Devir sırasında öbür kullanıcıların bağlantısı kesilir. Yapılacak: Devirden önce öbür kullanıcılara haber verin. Gidilecek yer: Ayarlar › Yıl Sonu Devri."
+   },
+   {
+    "kod": "erken-devir",
+    "seviye": "uyarir",
+    "baslik": "Aralık Belgeleri Tamamlandı mı?",
+    "neOldu": "Son işlem tarihinin üzerinden 10 gün geçti.",
+    "neden": "Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir.",
+    "neYapmali": [
+     "Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin."
+    ],
+    "nereye": {
+     "ekran": "Faturalar",
+     "hedef": "invoices"
+    },
+    "git": {
+     "ekran": "Faturalar",
+     "hedef": "invoices"
+    },
+    "metin": "Son işlem tarihinin üzerinden 10 gün geçti. Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir. Yapılacak: Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin. Gidilecek yer: Faturalar."
+   }
+  ],
+  "gecebilir": true
+ },
+ "dryMs": 56532,
+ "dryState": "done",
+ "dryDegismezler": [
+  {
+   "kod": "arsiv-k-sonrasi-satir",
+   "ad": "Arşivde Kesim Gününden Sonra Satır Yok",
+   "dosya": "arsiv",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "arsiv-k-sonrasi-madde",
+   "ad": "Arşivde Kesim Gününden Sonra Ana Defter Maddesi Yok",
+   "dosya": "arsiv",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "yeni-k-oncesi-satir",
+   "ad": "Yeni Yılda Kesim Günü ve Öncesi Satır Yok (Budanan Tablolar)",
+   "dosya": "yeni-yil",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "yeni-k-oncesi-madde",
+   "ad": "Yeni Yılda Kesim Günü ve Öncesi Tarihli Ana Defter Maddesi Yok",
+   "dosya": "yeni-yil",
+   "kabul": false,
+   "ok": true
+  },
+  {
+   "kod": "arsiv-sonuc-sifir",
+   "ad": "Arşiv Kapanıştan Sonra 6 / 7 Sınıfı Sıfır",
+   "dosya": "arsiv",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "arsiv-donem-sonucu",
+   "ad": "Arşiv 590 / 591 = Planın Dönem Sonucu",
+   "dosya": "arsiv",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "arsiv-kapanis-bakiyeleri",
+   "ad": "Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiyeleri (Hesap, Alt Hesap, Cari)",
+   "dosya": "arsiv",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "arsiv-kilit",
+   "ad": "Arşiv Kilidi ve Donmuş Defter Kapsamı = Kesim Günü",
+   "dosya": "arsiv",
+   "kabul": true,
+   "ok": true,
+   "ayrinti": {
+    "kilit": "2026-12-31",
+    "kapsam": "2026-12-31"
+   }
+  },
+  {
+   "kod": "yeni-kilit",
+   "ad": "Yeni Yıl Kilidi, Kapsamı ve Devir Tabanı",
+   "dosya": "yeni-yil",
+   "kabul": true,
+   "ok": true,
+   "ayrinti": {
+    "kilit": "2026-12-31",
+    "kapsam": "2026-12-31",
+    "taban": "2026-12-31",
+    "beklenenKilit": "2026-12-31"
+   }
+  },
+  {
+   "kod": "tablo-kurali",
+   "ad": "Şemadaki Her Tablonun Devir Kuralı Var",
+   "dosya": "iki-dosya",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "tablo-sayilari",
+   "ad": "Tablo Sayıları (Arşiv ≤K + Yeni Yıl >K = Devir Öncesi; Dokunulmazlar Aynı)",
+   "dosya": "iki-dosya",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "stok-urun",
+   "ad": "Stok Ürün Ürün: Arşiv Kesim Günü Miktarı = Yeni Yıl Açılışı (Miktar ve Değer)",
+   "dosya": "iki-dosya",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "devirli-devirsiz",
+   "ad": "Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar)",
+   "dosya": "yeni-yil",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "devirli-devirsiz-bekleyen",
+   "ad": "Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı)",
+   "dosya": "yeni-yil",
+   "kabul": false,
+   "ok": false,
+   "ayrinti": {
+    "farklar": [
+     {
+      "anahtar": "336|336.90|",
+      "hesap": "336",
+      "beklenenMinor": -3867559036,
+      "bulunanMinor": 0,
+      "farkMinor": 3867559036
+     },
+     {
+      "anahtar": "519||",
+      "hesap": "519",
+      "beklenenMinor": -3831547116,
+      "bulunanMinor": -7699106152,
+      "farkMinor": -3867559036
+     }
+    ],
+    "adet": 2
+   }
+  },
+  {
+   "kod": "mutabakat-arsiv",
+   "ad": "Mutabakat Testi (Arşiv)",
+   "dosya": "arsiv",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "mutabakat-yeni-yil",
+   "ad": "Mutabakat Testi (Yeni Yıl)",
+   "dosya": "yeni-yil",
+   "kabul": false,
+   "ok": false,
+   "ayrinti": {
+    "kirmizi": [
+     {
+      "kod": "stock:opening",
+      "ad": "Açılış Stoku ↔ Ana Defter (B 153 / A 519)",
+      "adet": 903,
+      "ornek": [
+       "stock-open:devir-2026-stok-stock-26ff6061-a748-499a-abec-0c19f9cb724e: defter 153 679934.81 / 519 679934.81 · hareket 679934.83",
+       "stock-open:devir-2026-stok-stock-26ff6061-a748-499a-abec-0c19f9cb724e~1: defter 153 679955.64 / 519 679955.64 · hareket 679955.62",
+       "stock-open:devir-2026-stok-stock-26ff6061-a748-499a-abec-0c19f9cb724e~10: defter 153 679955.64 / 519 679955.64 · hareket 679955.62",
+       "stock-open:devir-2026-stok-stock-26ff6061-a748-499a-abec-0c19f9cb724e~100: defter 153 679934.81 / 519 679934.81 · hareket 679934.83",
+       "stock-open:devir-2026-stok-stock-26ff6061-a748-499a-abec-0c19f9cb724e~101: defter 153 679955.64 / 519 679955.64 · hareket 679955.62"
+      ]
+     },
+     {
+      "kod": "opening:519",
+      "ad": "Açılış Karşılığı (519 Eşleştirilecek Açılış Bakiyeleri = Kasa, cari, banka, stok, taksit ve evrak açılışları + fişler)",
+      "adet": 1,
+      "fark": -7.97,
+      "defter": -76991061.52,
+      "beklenen": -76991053.55
+     }
+    ]
+   }
+  }
+ ],
+ "dryError": null,
+ "loadEnd": "1.32 1.63 3.06"
+}

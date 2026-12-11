@@ -1,0 +1,23 @@
+d71-c5c-mahsup-kilit-komsular: 328/357 tuttu · YAPIM AŞAMASI 29 (AYRIŞTIRILMADI 21, Ç5-B tur 2 2, Ç7b 6)
+  2.5.0 kararıyla değişen beklenti: 199 denetim · farkların 0/0'i bu sınıfta
+  liste mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  liste mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  liste mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  liste mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  liste mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  yapım aşaması listesi mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  yapım aşaması listesi mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  yapım aşaması listesi mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+
+GEÇERSİZ DENETİM (2.4.5 kararıyla; --legacy'de koşar — KARARLAR.md §8 C0): 0 denetim, 0 senaryo
+
+ATLANAN (2.4.5 kararıyla geçersiz — --legacy ile koşar): 0
+
+2.5.0 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §13; 2.4.9 kâhinine göre): 199 denetim, 1 senaryo · programla farkların 0'i bu sınıfta, 0'i SINIF DIŞI
+
+ÖZET [2.5.0]: 1 senaryo, 357 denetim, 0 fark (BULGU 0), 0 bilinen sınır (BILINEN.json; başarısız sayılmaz), 29 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: AYRIŞTIRILMADI 21, Ç5-B tur 2 2, Ç7b 6; 29 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmalı), 0 okuma hatası, 0 yakalanmayan mutasyon, 0 atlanan senaryo. Ham çıktı: /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-yk1/d71-kilit2/Istanbul
+328/328 denetim geçti (29 yapım aşaması ayrı sayıldı — 29 denetim + 0 okuma hatası; geçti sayılmadı)
+
+[kanit] yk1-d71-kilit2-Istanbul: GEÇTİ · çıkış 0 · 328/328 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit d3c574a +1 izlenmeyen · linux 6.18.44-fc-v1098 x64 · Node v22.23.4

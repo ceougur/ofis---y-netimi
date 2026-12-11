@@ -1,0 +1,19 @@
+ok 1 - M7 Kilidi Aç reddi kalksın — YAKALANDI (kırmızı test 2)
+ok 2 - M8 geriye alma (kısmi açma) reddedilmesin — YAKALANDI (kırmızı test 1)
+ok 3 - M9 ret iletisinde 'Ters Kaydet' adımı düşsün — YAKALANDI (kırmızı test 1)
+ok 4 - N7 kilit ucunun geriye alma iletisi eski adımı söylesin ('kilidi yeni güne alın') — YAKALANDI (kırmızı test 1)
+ok 5 - M11 etkin fiş ekran yanıtında görünmesin (Kilidi Kaldır etkin görünür) — YAKALANDI (kırmızı test 1)
+ok 6 - R1 sınır: düzelttiği güne geri alma da reddedilsin (< yerine ≤) — YAKALANDI (kırmızı test 2)
+ok 7 - R2 düzelttiği gün yerine fişin tarihi — YAKALANDI (kırmızı test 3)
+ok 8 - R3 düzelttiği gün yerine şimdiki kilit (BULGU 1) — YAKALANDI (kırmızı test 2)
+ok 9 - R4 ters kaydedilmiş fiş de etkin sayılsın — YAKALANDI (kırmızı test 2)
+ok 10 - R5 iki fişte yalnız ilki (en erken tarihli) denetlensin — YAKALANDI (kırmızı test 1)
+ok 11 - R6 iki fişte yalnız sonuncusu (en geç tarihli) denetlensin — YAKALANDI (kırmızı test 1)
+ok 12 - R7 kaldırma (boş hedef) serbest kalsın — YAKALANDI (kırmızı test 2)
+ok 13 - R8 iletide dönem yine şimdiki kilitten yazılsın — YAKALANDI (kırmızı test 2)
+ok 14 - R9 adımlarda 'kilidi düzelttiği güne al' düşsün (çıkışsız) — YAKALANDI (kırmızı test 3)
+# tests 14
+# pass 14
+# fail 0
+
+[kanit] k4a-mut-Istanbul: GEÇTİ · çıkış 0 · 14/14 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 7295b58 +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

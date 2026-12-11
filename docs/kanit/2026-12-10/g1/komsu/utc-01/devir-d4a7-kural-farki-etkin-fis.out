@@ -1,0 +1,47 @@
+TAP version 13
+# (node:29606) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29606) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29606) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29606) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29606) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 7 — İş 1 (c) BM-K2-1: saf S-KD-2'de etkin düzeltme fişi varken iletinin adımları sunucunun kilit kuralıyla yürür
+    # Subtest: 1) etkin fiş eski yılda (31.12.2026; düzelttiği gün 30.12): kilit 30.12'ye fiş yerinde kalarak alınabilir — ileti Ters Kaydet İSTEMEZ, adımlar sırayla yürür
+    ok 1 - 1) etkin fiş eski yılda (31.12.2026; düzelttiği gün 30.12): kilit 30.12'ye fiş yerinde kalarak alınabilir — ileti Ters Kaydet İSTEMEZ, adımlar sırayla yürür
+      ---
+      duration_ms: 2438.905389
+      type: 'test'
+      ...
+# (node:29606) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29606) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29606) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29606) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 2) etkin fiş YENİ YILDA (01.01.2027; düzelttiği gün 31.12): ilk adım o fişin Ters Kaydet'i; adımsız kilit 30.12 sunucuda 409; adımlar sırayla uygulanınca devir geçer
+    ok 2 - 2) etkin fiş YENİ YILDA (01.01.2027; düzelttiği gün 31.12): ilk adım o fişin Ters Kaydet'i; adımsız kilit 30.12 sunucuda 409; adımlar sırayla uygulanınca devir geçer
+      ---
+      duration_ms: 1635.455021
+      type: 'test'
+      ...
+    1..2
+ok 1 - D4a TUR 7 — İş 1 (c) BM-K2-1: saf S-KD-2'de etkin düzeltme fişi varken iletinin adımları sunucunun kilit kuralıyla yürür
+  ---
+  duration_ms: 4075.177451
+  type: 'suite'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4571.575128

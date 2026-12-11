@@ -1,0 +1,45 @@
+(node:4940) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4940) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ D4a TUR 9 — İş 3: Excel'de ödenmiş kısmın yedi okumadaki tarihi (S-SUR7-2 = A — Tahsilat raporları YÜKLEME GÜNÜNDE)
+  ✔ ölçüm dökümü (S-SUR7-2 TABLOSU; her zaman geçer) (0.812897ms)
+  ℹ TABLO {"ekstreAcilisGunu":"15.06.2026","bakiye3011":8000,"mizan3011":{"debit":12000,"credit":4000,"closing":8000},"mizanAralik":{"opening":8000,"debit":0,"credit":0},"vadeTakip":[["2026-08-15",4000],["2026-09-15",4000]],"cariTahsilatHaziran":{"acilis":4000,"toplam":4000},"cariTahsilatAralik":null,"taksitTahsilatHaziran":0,"taksitTahsilatAralik":4000,"cariEkraniHaziran":{"acilis":0,"toplam":0},"cariEkraniAralik":{"acilis":4000,"toplam":0}}
+  ℹ KILITLI {"durum":200,"created":0,"skipped":[{"row":2,"reason":"Kartın Kayıt Tarihi (15.06.2026; ilk vade ya da kayıt günü) kapatılmış (kilitli) dönemde (30.06.2026 ve öncesi); kart açılmadı. Yönetici dönem kilidini açarsa yeniden aktarın."}],"metin":"","kart":0}
+  ✔ veri tabanı: ödenmiş satırı açılış (opening = 1), tarihi YÜKLEME GÜNÜ; kartın Kayıt Tarihi 15.06.2026 (9.558455ms)
+  ✖ Tahsilat raporları YÜKLEME GÜNÜNDE (A — değişmez): Cari Bazında Tahsilat, Taksit Tahsilatları, Cari ekranının Tahsilat'ı Aralık 4.000,00, Haziran yok (1.152852ms)
+✖ D4a TUR 9 — İş 3: Excel'de ödenmiş kısmın yedi okumadaki tarihi (S-SUR7-2 = A — Tahsilat raporları YÜKLEME GÜNÜNDE) (2730.754971ms)
+ℹ tests 3
+ℹ suites 1
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3494.406763
+
+✖ failing tests:
+
+test at test/devir-d4a9-sur7.test.mjs:44:3
+✖ Tahsilat raporları YÜKLEME GÜNÜNDE (A — değişmez): Cari Bazında Tahsilat, Taksit Tahsilatları, Cari ekranının Tahsilat'ı Aralık 4.000,00, Haziran yok (1.152852ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + null
+  - {
+  -   acilis: 4000,
+  -   toplam: 4000
+  - }
+  
+      at TestContext.<anonymous> (file:///dev/shm/d4a9-mut/kod/test/devir-d4a9-sur7.test.mjs:45:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: { acilis: 4000, toplam: 4000 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

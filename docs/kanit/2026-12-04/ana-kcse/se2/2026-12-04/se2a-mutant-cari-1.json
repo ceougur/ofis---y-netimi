@@ -1,0 +1,118 @@
+{
+  "ad": "se2a-mutant-cari-1",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos.mjs --mutasyonsuz --cikti /dev/shm/se2-ana-tmp/mut1",
+  "commit": "986f079402010ebe6dc35e1defeb0bde4e896ee8",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T09:02:24.619Z",
+  "sure_sn": 164.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 29779,
+    "gecen": 29762,
+    "basarisiz": 17,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 17 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "[BULGU KULLANICI · SINIF DIŞI] adim:i3:durum: program \"ok\" · kâhin \"ret\" (§47 Y35-10 (b) S-SUR-1 = B: POS iadelerinin toplamı (19000) tahsilatın tutarını (18900) aşıyor — ret)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · SINIF DIŞI] adim:i3:neden: program \"yok\" · kâhin \"S-SUR-1\" (§47 Y35-10 (b) S-SUR-1 = B: POS iadelerinin toplamı (19000) tahsilatın tutarını (18900) aşıyor — ret)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] k1:cari:C1:bakiye: program 61763 · kâhin 62763 (B1.1/B2.7 bakiye = borçlar − alacaklar)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:cari:C1:gecikmis: program 61763 · kâhin 62763 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), v",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] k1:cari:C3:bakiye: program -5000 · kâhin -2000 (B1.1/B2.7 bakiye = borçlar − alacaklar)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · SINIF DIŞI] k1:fatura:F1:acik: program 61763 · kâhin 62763 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:fatura:F1:gosterilen: program 61763 · kâhin 62763 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:fatura:F1:liste:gosterilen: program 61763 · kâhin 62763 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE YAYGIN · SINIF DIŞI] k1:takvim:fatura:F1: program {\"amount\":61763,\"direction\":\"in\"} · kâhin {\"amount\":62763,\"direction\":\"in\"} (madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] k1:cari:C6:bakiye: program 0 · kâhin 10000 (B1.1/B2.7 bakiye = borçlar − alacaklar)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:cari:C6:gecikmis: program 0 · kâhin 10000 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vades",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · SINIF DIŞI] k1:fatura:F6:acik: program 0 · kâhin 10000 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:fatura:F6:gosterilen: program 0 · kâhin 10000 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:fatura:F6:liste:gosterilen: program 0 · kâhin 10000 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE YAYGIN · SINIF DIŞI] k1:takvim:fatura:F6: program \"yok\" · kâhin {\"amount\":10000,\"direction\":\"in\"} (madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:projeksiyon:cari: program \"tuttu\" · kâhin 0 (YAPIM AŞAMASI KAPANDI — listeden silin (Cari kâhini 36; liste program 1))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:takvim:cariKalemSayisi: program \"tuttu\" · kâhin 0 (YAPIM AŞAMASI KAPANDI — listeden silin (Cari kâhini 36; liste program 1))",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-se2/kanit/2026-12-04/se2a-mutant-cari-1.log",
+  "klasor": "/dev/shm/se2-ana-mut",
+  "ham_cikti_sha256": "a04a3ff197cdda903ff3c321fff3c0370a79bbb9725f9d240b0a39c0105d6b35",
+  "ham_cikti_bayt": 26515
+}

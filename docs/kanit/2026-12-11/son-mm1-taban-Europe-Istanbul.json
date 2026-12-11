@@ -1,0 +1,38 @@
+{
+  "ad": "son-mm1-taban-Europe-Istanbul",
+  "komut": "node --test --test-reporter=tap test/mm1-yeniden.test.mjs test/son-mm1-taban-olcum.test.mjs",
+  "commit": "04fa11d1804a449456066184c977d8d3a5056aca",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T01:45:03.009Z",
+  "sure_sn": 4.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 3,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "MM-1 yeniden üretimi › Bitir ön denetimde durunca oturuma girilen düzeltme",
+      "konum": "test/mm1-yeniden.test.mjs:26:3",
+      "hata": "ileti 'Verileriniz değişmedi' der (beklenen true, gelen false)"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-11/son-mm1-taban-Europe-Istanbul.log",
+  "klasor": "/root/destek-ortam/son-mm1/eski-b2",
+  "ham_cikti_sha256": "180648ea1c816ffd2cb2723555183847852e6be47853a3dbc2f50057321a8d0c",
+  "ham_cikti_bayt": 8585
+}

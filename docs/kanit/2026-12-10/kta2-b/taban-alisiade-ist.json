@@ -1,0 +1,60 @@
+{
+ "ROOT": "/dev/shm/kta2-eski",
+ "KIP": "alisiade",
+ "TZ": "Europe/Istanbul",
+ "kasimMahsup": 200,
+ "aralikMahsup": 200,
+ "iade": {
+  "status": 200,
+  "ileti": ""
+ },
+ "mahsuplar": [
+  "2026-11:active:Etkin:out 20000:in 0",
+  "2026-12:active:Mahsuptan Sonra Değişti:out 10000→16000:in 6000→6000"
+ ],
+ "onIzleme": {
+  "state": "done",
+  "durdurur": [],
+  "uyarir": [
+   {
+    "kod": "yeniden-baslatma",
+    "baslik": "Program Yeniden Başlatılacak",
+    "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+   },
+   {
+    "kod": "erken-devir",
+    "baslik": "Aralık Belgeleri Tamamlandı mı?",
+    "neOldu": "Son işlem tarihinin üzerinden 5 gün geçti."
+   }
+  ]
+ },
+ "devir": "done",
+ "yeniYil": {
+  "oncekiYilMahsupsuz": {
+   "var": true,
+   "aylar": [
+    "2026-12"
+   ]
+  },
+  "preview": {
+   "allowed": false,
+   "out": 0,
+   "in": 0,
+   "carryIn": 0,
+   "payable": 0,
+   "carryOut": 0
+  }
+ },
+ "vatOpenings": [
+  {
+   "account": "360",
+   "period": "",
+   "minor": -24000
+  },
+  {
+   "account": "391",
+   "period": "2026-12",
+   "minor": -6000
+  }
+ ]
+}

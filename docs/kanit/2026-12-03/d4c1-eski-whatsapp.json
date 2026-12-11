@@ -1,0 +1,38 @@
+{
+  "ad": "d4c1-eski-whatsapp",
+  "komut": "node --test test/devir-d4c1-whatsapp.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T00:15:05.739Z",
+  "sure_sn": 0.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1,
+    "gecen": 0,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c tur 1 — WhatsApp devirde: bugünkü kurallar AYNEN; Devri Geri Al = bugünkü Yedekten Geri Yükle (ilke 1–5) › (a) (b) (c1) (c2) (iii) (e): Geri Al ile bugünkü geri yüklemenin sonuçları BİREBİR aynı; beklenenler ilkeden",
+      "konum": "test/devir-d4c1-whatsapp.test.mjs:125:3",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c1d/kanit/2026-12-03/d4c1-eski-whatsapp.log",
+  "klasor": "/dev/shm/d4c1d-eski",
+  "ham_cikti_sha256": "fa6f64d06374ae91e002c2b8203e01c9aebe7fd633c75127596443b4c03d3ce0",
+  "ham_cikti_bayt": 1954
+}

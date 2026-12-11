@@ -1,0 +1,20 @@
+(node:25861) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+state done []
+OK   kabul   arsiv-k-sonrasi-satir 
+OK   kabul   arsiv-k-sonrasi-madde 
+OK   kabul   yeni-k-oncesi-satir 
+BOZ  bekleyen yeni-k-oncesi-madde {"madde":7,"ornek":[{"id":"account:free-in:cheque-5cba4cb2-52b8-4008-b6f4-4304ae8162e4","tarih":"2026-10-01"},{"id":"account:free-in:cheque-d646db2c-1e3d-46cc-b251-9a6a5a11ffd0","tarih":"2026-10-01"},{"id":"account:free-in:cheque-750a6528-2903-412c-aa05-2b0415c54138","tarih":"2026-10-01"},{"id":"account:free-out:cheque-2ed8c898-1575-488e-907e-e5530b1c87ad","tarih":"2026-10-01"},{"id":"account:free-in:cheque-6fb6e518-fc5f-4682-8e40-af1b3dca24d5","tarih":"2026-10-01"}]}
+OK   kabul   arsiv-sonuc-sifir 
+OK   kabul   arsiv-donem-sonucu 
+OK   kabul   arsiv-kapanis-bakiyeleri 
+OK   kabul   arsiv-kilit 
+OK   kabul   yeni-kilit 
+OK   kabul   tablo-kurali 
+OK   kabul   tablo-sayilari 
+OK   kabul   stok-urun 
+OK   kabul   devirli-devirsiz 
+BOZ  bekleyen devirli-devirsiz-bekleyen {"farklar":[{"anahtar":"101|101.01|","hesap":"101","beklenenMinor":100000,"bulunanMinor":600000,"farkMinor":500000},{"anahtar":"120||account-34e26a37-3c4b-48c0-8e0b-7f6e80e31ae7","hesap":"120","beklenenMinor":-347800,"bulunanMinor":-267800,"farkMinor":80000},{"anahtar":"519||","hesap":"519","beklenenMinor":-5000000,"bulunanMinor":-3850000,"farkMinor":1150000},{"anahtar":"600|600.90|","hesap":"600","beklenenMinor":0,"bulunanMinor":-120000,"farkMinor":-120000},{"anahtar":"602|602.90|","hesap":"602","beklenenMinor":-33300,"bulunanMinor":-943300,"farkMinor":-910000},{"anahtar":"649|649.90|","hesap":"649","beklenenMinor":0,"bulunanMinor":-750000,"farkMinor":-750000},{"anahtar":"770|770.90|","hesap":"770","beklenenMinor":7500,"bulunanMinor":57500,"farkMinor":50000}],"adet":7}
+OK   kabul   mutabakat-arsiv 
+BOZ  bekleyen mutabakat-yeni-yil {"kirmizi":[{"kod":"gl:101","ad":"101 Alınan Çekler","adet":null},{"kod":"ledger:rule-diff","ad":"Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2026 ve Öncesi)","adet":7},{"kod":"cheque:collections","ad":"Tahsildeki Çek ve Senetler (101.02 + 121.02 = bankaya tahsile verilen evrak)","adet":0}]}
+yazim {}

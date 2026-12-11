@@ -1,0 +1,171 @@
+diff --git a/server/lib/bank/pos-commission.mjs b/server/lib/bank/pos-commission.mjs
+index f28c75ee8..ecccc91ab 100644
+--- a/server/lib/bank/pos-commission.mjs
++++ b/server/lib/bank/pos-commission.mjs
+@@ -19,6 +19,17 @@ export const commissionReady = store => hasTable(store, "pos_items") && hasTable
+ 
+ /** Kümenin koşulu (alias i = pos_items, s = pos_sales). */
+ const SCOPE = "s.status NOT IN ('void', 'repair') AND s.tax_kind <> 'vat' AND i.status IN ('pending', 'settled') AND i.role IN ('sale', 'refund')";
++// 2.5.2 D4a TUR 8 (İş 1 — BM-D4A7-1 = A; d4a8-tasarim.md): DEVİRLİ dosyada (yeni yıl) devir tabanı = devir.years ayarının en büyük geçerli kesim tarihi (lib/devir/kurallar.mjs devirBaseOf ile
++// AYNI süzgeç: yıl 2000–2999, kesim YYYY-AA-GG). Bankaya geçmemiş ≤K satış yeni yıl dosyasında KALIR (apply.mjs pruneNewYear "acik-kalir"); komisyon maddesi arşivde (Aralık) —
++// yeni yılda YENİDEN türetilmez, K bakiyesi 108.NN açılışıyla gelir (apply.mjs writeOpenings). ≤K'de bankaya geçmiş kalemin gün fişi arşivdedir: beklenenden ikinci kez düşülmez.
++// Devirsiz dosyada ayar yok → alt sorgu NULL → koşul her satırda DOĞRU → sonuç AYNEN (eşdeğerlik testi). İlişkisiz skaler alt sorgu (sorgu başına bir kez).
++export const DEVIR_BASE_SQL = `(SELECT MAX(json_extract(j.value, '$.cutoff')) FROM settings t, json_each(CASE WHEN json_valid(t.value) AND json_type(t.value) = 'array' THEN t.value ELSE '[]' END) j
++  WHERE t.key = 'devir.years' AND json_type(j.value) = 'object' AND CAST(json_extract(j.value, '$.year') AS TEXT) GLOB '2[0-9][0-9][0-9]'
++    AND json_extract(j.value, '$.cutoff') GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]')`;
++/** Satış (iade) günü kümesi: devirli dosyada tabandan (K) sonraki kayıtlar. */
++const SALE_SCOPE = `${SCOPE} AND NOT COALESCE(s.date <= ${DEVIR_BASE_SQL}, 0)`;
++/** Beklenenin gün fişi kısmı: devirli dosyada ≤K'de bankaya geçmiş kalem (gün fişi arşivde) sayılmaz. */
++const SETTLED_EXPECTED_SCOPE = `${SCOPE} AND NOT COALESCE(i.settled_on <= ${DEVIR_BASE_SQL}, 0)`;
+ /** Kalemin işaretli kesintisi (kuruş). */
+ export const SIGMA_SQL = "(CASE WHEN i.role = 'refund' THEN -1 ELSE 1 END) * (i.commission_minor + CASE WHEN s.tax_mode = 'excluded' THEN i.tax_minor ELSE 0 END + i.fee_minor)";
+ 
+@@ -29,7 +40,7 @@ export const SIGMA_SQL = "(CASE WHEN i.role = 'refund' THEN -1 ELSE 1 END) * (i.
+ export const salesSql = (events = null) => `SELECT s.id AS saleId, s.rowid AS seq, s.date, s.pos_id AS posId, s.kind, COALESCE(e.no, '') AS no,
+     json_group_array(json_array(i.event_id, ${SIGMA_SQL}, CASE WHEN i.event_id <> '' THEN COALESCE((SELECT x.gl FROM bank_lines x WHERE x.event_id = i.event_id AND x.role = 'expense' LIMIT 1), '') ELSE '' END)) AS parts
+   FROM pos_sales s CROSS JOIN pos_items i ON i.sale_id = s.id LEFT JOIN fin_events e ON e.id = s.event_id
+-  WHERE ${SCOPE}${events ? ` AND s.event_id IN ${events}` : ""} GROUP BY s.id`;
++  WHERE ${SALE_SCOPE}${events ? ` AND s.event_id IN ${events}` : ""} GROUP BY s.id`;
+ 
+ /** Gün fişi başına bağlı kalemlerin Σσ'sı: { eventId, posId, minor }. */
+ export const settledSql = (events = null) => `SELECT i.event_id AS eventId, MAX(i.pos_id) AS posId, SUM(${SIGMA_SQL}) AS minor
+@@ -56,9 +67,9 @@ export function commissionByPos(store, { events = null } = {}) {
+   if (!commissionReady(store)) return out;
+   const filter = events ? "(SELECT value FROM json_each(:events))" : null;
+   const sql = `SELECT posId, SUM(minor) AS minor FROM (
+-      SELECT s.pos_id AS posId, ${SIGMA_SQL} AS minor FROM pos_sales s CROSS JOIN pos_items i ON i.sale_id = s.id WHERE ${SCOPE}${filter ? ` AND s.event_id IN ${filter}` : ""}
++      SELECT s.pos_id AS posId, ${SIGMA_SQL} AS minor FROM pos_sales s CROSS JOIN pos_items i ON i.sale_id = s.id WHERE ${SALE_SCOPE}${filter ? ` AND s.event_id IN ${filter}` : ""}
+       UNION ALL
+-      SELECT i.pos_id AS posId, -(${SIGMA_SQL}) AS minor FROM pos_items i CROSS JOIN pos_sales s ON s.id = i.sale_id WHERE ${SCOPE} AND i.status = 'settled' AND i.event_id <> ''${filter ? ` AND i.event_id IN ${filter}` : ""}
++      SELECT i.pos_id AS posId, -(${SIGMA_SQL}) AS minor FROM pos_items i CROSS JOIN pos_sales s ON s.id = i.sale_id WHERE ${SETTLED_EXPECTED_SCOPE} AND i.status = 'settled' AND i.event_id <> ''${filter ? ` AND i.event_id IN ${filter}` : ""}
+     ) GROUP BY posId`;
+   for (const row of store.all(sql, ...(filter ? [{ events: JSON.stringify([...events]) }] : []))) if (Number(row.minor)) out.set(row.posId, Number(row.minor));
+   return out;
+@@ -84,7 +95,7 @@ export function commissionTrial(store, { from = "", to = "" } = {}) {
+       row.credit += credit;
+     }
+   };
+-  for (const row of store.all(`SELECT s.pos_id AS posId, s.date, SUM(${SIGMA_SQL}) AS minor FROM pos_sales s CROSS JOIN pos_items i ON i.sale_id = s.id WHERE ${SCOPE} GROUP BY s.id`)) {
++  for (const row of store.all(`SELECT s.pos_id AS posId, s.date, SUM(${SIGMA_SQL}) AS minor FROM pos_sales s CROSS JOIN pos_items i ON i.sale_id = s.id WHERE ${SALE_SCOPE} GROUP BY s.id`)) {
+     const minor = Number(row.minor) || 0;
+     if (minor) place(row.posId, row.date, minor < 0 ? -minor : 0, minor > 0 ? minor : 0);
+   }
+diff --git a/server/lib/devir/apply.mjs b/server/lib/devir/apply.mjs
+index ad6faafa1..9c3e07f2f 100644
+--- a/server/lib/devir/apply.mjs
++++ b/server/lib/devir/apply.mjs
+@@ -441,7 +441,10 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
+   const bankRows = (ny.banka || []).filter(row => row.bankaHesabi && row.minor);
+   const bankAccounts = has(store, "bank_accounts") ? store.all("SELECT id, kind, gl, gl_sub, currency, name, opening_date AS openingDate FROM bank_accounts WHERE COALESCE(opening_date, '') <= ? ORDER BY id", K) : [];
+   const hasLoose = (ny.banka || []).some(row => row.atanmamis && !row.bankaHesabi && !row.posTerminali && row.minor && UNASSIGNED_ROLE[row.alt] === row.hesap);
+-  if ((cash && cash.minor) || bankRows.length || bankAccounts.length || hasLoose) {
++  // 2.5.2 D4a TUR 8 (İş 1 — BM-D4A7-1 = A; d4a8-tasarim.md): bankaya geçmemiş POS tahsilatı (planın POS tanımına bağlı 108.NN satırı) — K+1 açılışı.
++  const posRows = (ny.banka || []).filter(row => row.posTerminali && !row.bankaHesabi && row.hesap === "108" && row.minor);
++  const posWritten = new Set();
++  if ((cash && cash.minor) || bankRows.length || bankAccounts.length || hasLoose || posRows.length) {
+     bank.post({
+       user,
+       module: "devir",
+@@ -479,7 +482,7 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
+         }
+         // 2.5.2 D4a TUR 5 (İş 1 — 2a; S-D4B2-1 = A; d4a5-tasarim.md): hesabı atanmamış 102.00 / 108.00 bakiyesi AYNI atanmamış alt hesaba K+1 açılışı — TEK Banka Fişi (açılış türü,
+         // hesapsız: bankRef ''), satırları Devir Kapanışı'nın (lib/bank/voucher.mjs carryLines) TERSİ: borç bakiyesi B 102.00 / 108.00 — A 500 rolü (defterde 519, effectiveGl), alacak
+-        // bakiyesi ters yön. Başlık devir izli (Devri Geri Al / Yenile bulur). POS tanımına bağlı 108.NN (pos-bekleyen) KAPSAM DIŞI — yazılmadı listesinde kalır.
++        // bakiyesi ters yön. Başlık devir izli (Devri Geri Al / Yenile bulur). POS tanımına bağlı 108.NN ayrı açılışla (aşağıda — D4a TUR 8).
+         const loose = (ny.banka || []).filter(row => row.atanmamis && !row.bankaHesabi && !row.posTerminali && row.minor && UNASSIGNED_ROLE[row.alt] === row.hesap);
+         if (loose.length) {
+           const lines = [];
+@@ -495,10 +498,33 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
+           store.run("UPDATE fin_events SET devir_run = ? WHERE id = ?", runId, event.id);
+           written.bankaAtanmamis = loose.length;
+         }
++        // 2.5.2 D4a TUR 8 (İş 1 — BM-D4A7-1 = A, BAŞ MİMAR KARARI 04.12.2026): bankaya geçmemiş POS tahsilatının K bakiyesi (108.NN — kesintisi Aralık'ta düşülmüş net alacak) POS başına
++        // K+1 açılışı: TEK Banka Fişi (açılış türü), satırları 108.00 açılışının eşi — borç bakiyesi B 108.NN (rol 'pos', bağ = POS, alt hesap = POS'un) / A 500 rolü (defterde 519), alacak
++        // bakiyesi ters yön. Başlığın karşı hesabı POS (gün fişiyle aynı düzen: lib/bank/pos.mjs settleGroup counterRef). Bekleyen kalemler yeni yılda aynen durur (pruneNewYear "acik-kalir");
++        // ≤K satışın komisyon maddesi yeni yılda YENİDEN türetilmez (lib/bank/pos-commission.mjs devir tabanı) — banka geçişi (gün fişi) açılışı sıfırlar: devirli = devirsiz.
++        // POS tanımı yazım anında bulunamazsa satır 'yazılmadı' listesinde kalır (takas şartı — routes/devir.mjs UNWRITTEN_MONEY — devri durdurur).
++        if (posRows.length && has(store, "pos_terminals")) {
++          const terminalOf = store.db.prepare("SELECT id, name, gl_sub AS sub FROM pos_terminals WHERE id = ?");
++          for (const row of posRows) {
++            const pos = terminalOf.get(row.posTerminali);
++            if (!pos || pos.sub !== row.alt) continue;
++            const minor = Math.abs(row.minor);
++            const debit = row.minor > 0;
++            const lines = [
++              { role: "pos", gl: "108", sub: pos.sub, ref: pos.id, side: debit ? "D" : "C", tryMinor: minor, currency: "TRY", fxMinor: minor },
++              { role: "opening", gl: "500", side: debit ? "C" : "D", tryMinor: minor, currency: "TRY", fxMinor: minor },
++            ];
++            assertLines(lines);
++            const event = bank.voucher({ type: "opening", date: next, bankRef: "", counterRef: pos.id, posId: pos.id, currency: "TRY", description: `Açılış Bakiyesi · ${pos.name || ""}`.trim(), origin: "devir", originKey: row.kimlik }, lines);
++            store.run("UPDATE fin_events SET devir_run = ? WHERE id = ?", runId, event.id);
++            posWritten.add(row.kimlik);
++            written.pos = (written.pos || 0) + 1;
++          }
++        }
+       },
+     });
+   }
+-  for (const row of (ny.banka || []).filter(row => !row.bankaHesabi && row.minor && !(row.atanmamis && !row.posTerminali && UNASSIGNED_ROLE[row.alt] === row.hesap))) skipped.push({ tur: row.posTerminali ? "pos" : "banka-atanmamis", kimlik: row.kimlik, hesap: row.alt || row.hesap, minor: row.minor, neden: "tur-2" });
++  for (const row of (ny.banka || []).filter(row => !row.bankaHesabi && row.minor && !posWritten.has(row.kimlik) && !(row.atanmamis && !row.posTerminali && UNASSIGNED_ROLE[row.alt] === row.hesap))) skipped.push({ tur: row.posTerminali ? "pos" : "banka-atanmamis", kimlik: row.kimlik, hesap: row.alt || row.hesap, minor: row.minor, neden: "tur-2" });
+   // 4. Stok (ürün ürün; miktar eksi dahil, değer planın — yearEnd).
+   const insertMove = store.db.prepare(
+     "INSERT INTO stock_moves (id, item_id, kind, qty, unit_price, amount, date, note, pay, is_opening, created_by, created_at, devir_run) VALUES (?, ?, ?, ?, ?, ?, ?, 'Devir Açılışı', 'none', 1, ?, ?, ?)",
+diff --git a/server/lib/devir/iletiler.mjs b/server/lib/devir/iletiler.mjs
+index 4eb134727..bba1dac88 100644
+--- a/server/lib/devir/iletiler.mjs
++++ b/server/lib/devir/iletiler.mjs
+@@ -310,20 +310,7 @@ const DEVIR_TAKAS_NEDENLERI = Object.freeze({
+     nereye: DEVIR_TARGETS.bankaHesaplari,
+     guvence: "Verileriniz değişmedi",
+   }),
+-  "pos-bekleyen": ({ kalemler = [], kesim = "", onIzleme = false } = {}) => ({
+-    baslik: "Bankaya Geçmemiş POS Tahsilatı Var",
+-    neOldu: `${dayText(kesim) ? `Devir için son işlem tarihinde (${dayText(kesim)}) ` : "Kesim gününde "}bankaya geçmemiş POS tahsilatı var${kalemler.length ? `: ${listText(kalemler.slice(0, 4).map(row => `${row.ad || row.alt} ${tlText(Math.abs(row.minor))}`))}` : ""}${kalemler.length > 4 ? ` ve ${countText(kalemler.length - 4)} POS daha` : ""}`,
+-    neden: `Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir ${onIzleme ? "duruyor" : "başlatılmadı"}`,
+-    // D4a TUR 7: valörü son işlem tarihinden SONRA olan tahsilat (ör. 30.12 satışı, 04.01 valör) son işlem tarihine kadar bankaya geçirilemez — eski tek adım ("bütün geçişleri işleyin") o durumda
+-    // yapılamazdı; ikinci adım bunu açıkça söyler (asıl açılış BAŞ MİMAR KARARI'nı bekliyor — d4a7 raporu).
+-    neYapmali: [
+-      `Banka › POS'ta ${dayText(kesim) ? `valörü ${dayText(kesim)} ya da öncesi olan` : "valörü son işlem tarihinde ya da öncesinde olan"} bütün POS tahsilatlarının bankaya geçişini işleyin`,
+-      `Valörü ${dayText(kesim) ? `${dayText(kesim)} tarihinden` : "son işlem tarihinden"} sonra olan (bankaya yeni yılda geçecek) tahsilat varsa bu sürümde devir yapılamaz; destek ekibine başvurun`,
+-      "Bekleyen tahsilat kalmayınca Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın",
+-    ],
+-    nereye: DEVIR_TARGETS.pos,
+-    guvence: "Verileriniz değişmedi",
+-  }),
++  // 2.5.2 D4a TUR 8 (İş 1 — BM-D4A7-1 = A): "pos-bekleyen" (Bankaya Geçmemiş POS Tahsilatı Var) KALDIRILDI — bekleyen POS tahsilatı K+1 açılışıyla yazılır (apply.mjs).
+   // Yedeğin dosya adı iletiye yazılmaz (adındaki zaman damgası ISO biçimli — iletiDenetimi); hazırlayan ve an gün.ay.yıl saatle.
+   "bekleyen-geri-yukleme": ({ hazirlayan = "", an = "" } = {}) => {
+     const stamp = localStamp(an);
+diff --git a/server/routes/devir.mjs b/server/routes/devir.mjs
+index 664545d7e..c4f871be7 100644
+--- a/server/routes/devir.mjs
++++ b/server/routes/devir.mjs
+@@ -661,14 +661,13 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
+     // Ön denetimin DURDURUR maddesi varsa uygulayıcı BAŞLAMAZ (bakım kipi açılmaz, yedek alınmaz).
+     if (durdurur.length) throw refuse(409, { ...devirUygulamaIletisi("on-denetim", { adet: durdurur.length }), nedenler: durdurur });
+     if (mode === "takas") {
+-      // TUR 2 başlatma redleri (tasarım notu §1): açılışı bu sürümde yazılamayan banka / POS bakiyesi; 001'de bekleyen geri yükleme.
++      // TUR 2 başlatma redleri (tasarım notu §1): açılışı bu sürümde yazılamayan banka bakiyesi; 001'de bekleyen geri yükleme.
+       const banka = previewData.plan?.newYear?.banka || [];
+       // 2.5.2 D4a TUR 5 (2a; S-D4B2-1 = A): hesabı atanmamış 102.00 / 108.00 bakiyesi yeni yılda AYNI alt hesaba K+1 açılışıyla yazılır (lib/devir/apply.mjs writeOpenings) — artık
+       // başlatma reddi değil. Sahibi bulunamayan başka alt hesap (ör. silinmiş kart / kredi hesabının 309 / 300 bakiyesi) açılışı yazılamadığından ret AYNEN.
+       const atanmamis = banka.filter(row => row.atanmamis && row.minor && !((row.hesap === "102" && row.alt === "102.00") || (row.hesap === "108" && row.alt === "108.00"))).map(row => ({ hesap: row.hesap, alt: row.alt, ad: row.ad, minor: row.minor }));
+       if (atanmamis.length) throw refuse(409, devirTakasIletisi("atanmamis-banka", { kalemler: atanmamis, kesim: cutoff }));
+-      const pos = banka.filter(row => row.posTerminali && !row.bankaHesabi && row.minor).map(row => ({ alt: row.alt, ad: row.ad, minor: row.minor }));
+-      if (pos.length) throw refuse(409, devirTakasIletisi("pos-bekleyen", { kalemler: pos, kesim: cutoff }));
++      // 2.5.2 D4a TUR 8 (İş 1 — BM-D4A7-1 = A): bankaya geçmemiş POS tahsilatı (POS tanımına bağlı 108.NN) K+1 açılışıyla yazılır (lib/devir/apply.mjs) — başlatma reddi KALKTI.
+       if (company.id === ROOT_COMPANY_ID) {
+         const pending = backups.pendingRestore?.();
+         if (pending) throw refuse(409, devirTakasIletisi("bekleyen-geri-yukleme", { ad: pending.name, hazirlayan: pending.byName, an: pending.at }));
+diff --git a/test/devir-d4b2-ileti.test.mjs b/test/devir-d4b2-ileti.test.mjs
+index d5c3d84cc..fdd57fd73 100644
+--- a/test/devir-d4b2-ileti.test.mjs
++++ b/test/devir-d4b2-ileti.test.mjs
+@@ -10,7 +10,6 @@ const tables = new RegExp(`\\b(${Object.keys(reader.DEVIR_TABLE_CLASSES).join("|
+ const K = "2026-12-31";
+ const SAMPLES = {
+   "atanmamis-banka": { kesim: K, kalemler: [{ hesap: "102", alt: "102.00", ad: "Hesabı Atanmamış Eski Hareketler", minor: 108640965 }] },
+-  "pos-bekleyen": { kesim: K, kalemler: [{ alt: "108.01", ad: "Ziraat POS", minor: 25000 }] },
+   "bekleyen-geri-yukleme": { hazirlayan: "Ofis Yöneticisi", an: "2027-01-05T10:15:00.000Z" },
+   "yazilamayan-kalem": { kalemler: [{ ad: "KDV ve Vergi Açılışı", adet: 3, minor: 123400 }] },
+   "kilitli-dosya": {},

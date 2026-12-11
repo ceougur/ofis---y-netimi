@@ -1,0 +1,32 @@
+{
+  "ad": "ud4586c-is3-komsu2-UTC",
+  "komut": "node --test test/devir-ktaiade-b-v251.test.mjs test/devir-ktaiade-b-yenile.test.mjs test/devir-ktb-o2-iki-sirket.test.mjs test/fatura-217.test.mjs test/iade-kesinti-tarama-249.test.mjs test/kilit-s-kd3-1-251.test.mjs test/kilit-s-t4-1-251.test.mjs test/kilit2-bag-izi-251.test.mjs test/kilit2-devir-sonradan-kilit-251.test.mjs test/kilit2-s-sur-1-251.test.mjs test/kilit2-s-t4-1-k-251.test.mjs test/kilit4b3-devir-mahsup-252.test.mjs test/kilit4b3-iade-kart-252.test.mjs test/kilit4b4-iade-kart-252.test.mjs test/kta2-d81-iade-bag-252.test.mjs test/kta2-kc37-pos-iade-252.test.mjs test/maliyet-bagsizlik.test.mjs test/mi2-kuyruk-girdisi-251.test.mjs test/obligation-input-250.test.mjs test/son-mm1-yenile-durma.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/t3hiz-esdegerlik-250.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
+  "commit": "2b9b431aabfb7fa663c2e62801c9d481b9bb3651",
+  "dal": "worktree-agent-a31557a85ca3ff6e5",
+  "kirli": 1,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T10:50:32.527Z",
+  "sure_sn": 55.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 261,
+    "gecen": 261,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-11/ud4586c-is3-komsu2-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a31557a85ca3ff6e5",
+  "ham_cikti_sha256": "ace3603220a41f36cc33231da0aa6e342e0ae98d0841f9b3c4aa6a8e5f7be8e3",
+  "ham_cikti_bayt": 119568
+}

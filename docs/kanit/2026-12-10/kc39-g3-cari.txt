@@ -1,0 +1,118 @@
+== d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit.json
+  değişen         k1:kart:KS:odenen: 0 -> 30000
+  yeni beklenen   k1:kart:KS:taksit1:odenen = 20000
+  yeni beklenen   k1:kart:KS:taksit2:odenen = 10000
+  yeni beklenen   k1:kart:KS:taksit3:odenen = 0
+  değişen         k1:kart:KS:toplam: 30000 -> 60000
+  kalkan beklenen k1:takvim:fatura:SKF (eski yok)
+  kalkan beklenen k1:takvim:fatura:SKF2 (eski {'amount': 30000, 'direction': 'in'})
+  SUS'tan çıkan: k1: kart KS taksit satırları yazılmadı — küçülmeyle tutarı 0'a inen taksitin satırı karard
+== d85-c5c-s-kc37-1-sus-kalanlar.json
+  yeni beklenen   adim:i1:durum = ok
+  yeni beklenen   adim:i2:durum = ok
+  yeni beklenen   k1:cari:C1:bakiye = 10000
+  yeni beklenen   k1:cari:C1:gecikmis = 10000
+  yeni beklenen   k1:cari:C2:bakiye = 10000
+  yeni beklenen   k1:cari:C2:gecikmis = 10000
+  yeni beklenen   k1:fatura:F1:acik = 10000
+  yeni beklenen   k1:fatura:F1:gosterilen = 10000
+  yeni beklenen   k1:fatura:F1:liste:gosterilen = 10000
+  yeni beklenen   k1:fatura:F2:acik = 10000
+  yeni beklenen   k1:fatura:F2:gosterilen = 10000
+  yeni beklenen   k1:fatura:F2:liste:gosterilen = 10000
+  yeni beklenen   k1:hareket:i1:var = False
+  yeni beklenen   k1:hareket:i2:var = False
+  yeni beklenen   k1:projeksiyon:hareket:i1 = yok
+  yeni beklenen   k1:projeksiyon:hareket:i2 = yok
+  yeni beklenen   k1:takvim:fatura:F1 = {'amount': 10000, 'direction': 'in'}
+  yeni beklenen   k1:takvim:fatura:F2 = {'amount': 10000, 'direction': 'in'}
+  yeni beklenen   k1:takvim:hareket:i1 = yok
+  yeni beklenen   k1:takvim:hareket:i2 = yok
+  SUS'tan çıkan: adım i1: cari C1 Y35-10 (c) — iki dünyada (adım kabul / adım yok) farklı çıkan denetimler 
+  SUS'tan çıkan: adım i2: cari C2 Y38-1 (b) — iki dünyada (adım kabul / adım yok) farklı çıkan denetimler y
+== d86-c5c-s-k4b3-2-kilitsiz-iade-15-03.json
+  değişen         k1:kart:KS:odenen: 0 -> 30000
+  yeni beklenen   k1:kart:KS:taksit1:odenen = 20000
+  yeni beklenen   k1:kart:KS:taksit2:odenen = 10000
+  yeni beklenen   k1:kart:KS:taksit3:odenen = 0
+  değişen         k1:kart:KS:toplam: 30000 -> 60000
+  kalkan beklenen k1:takvim:fatura:SKF (eski yok)
+  kalkan beklenen k1:takvim:fatura:SKF2 (eski {'amount': 30000, 'direction': 'in'})
+  SUS'tan çıkan: k1: kart KS taksit satırları yazılmadı — küçülmeyle tutarı 0'a inen taksitin satırı karard
+== d87-c5c-s-k4b3-2-kilitsiz-iade-15-04.json
+  değişen         k1:kart:KS:odenen: 0 -> 30000
+  yeni beklenen   k1:kart:KS:taksit1:odenen = 20000
+  yeni beklenen   k1:kart:KS:taksit2:odenen = 10000
+  yeni beklenen   k1:kart:KS:taksit3:odenen = 0
+  değişen         k1:kart:KS:toplam: 30000 -> 60000
+  kalkan beklenen k1:takvim:fatura:SKF (eski yok)
+  kalkan beklenen k1:takvim:fatura:SKF2 (eski {'amount': 30000, 'direction': 'in'})
+  SUS'tan çıkan: k1: kart KS taksit satırları yazılmadı — küçülmeyle tutarı 0'a inen taksitin satırı karard
+== d88-c5c-ks38-1-bagsiz-pos-iade-08-01.json
+  yeni beklenen   adim:i1:durum = ok
+  yeni beklenen   k1:cari:B:bakiye = 20000
+  yeni beklenen   k1:cari:B:gecikmis = 0
+  yeni beklenen   k1:fatura:F2:acik = 0
+  yeni beklenen   k1:fatura:F2:gosterilen = 0
+  yeni beklenen   k1:fatura:F2:liste:gosterilen = 0
+  yeni beklenen   k1:hareket:i1:beklenen = 
+  yeni beklenen   k1:hareket:i1:kalan = 20000
+  yeni beklenen   k1:hareket:i1:vade = 
+  yeni beklenen   k1:hareket:i1:var = True
+  değişen         k1:projeksiyon:cari: 0 -> 1
+  yeni beklenen   k1:projeksiyon:hareket:i1 = {'amount': 20000, 'date': '2027-01-08', 'direction': 'in'}
+  değişen         k1:takvim:cariKalemSayisi: 0 -> 1
+  yeni beklenen   k1:takvim:fatura:F2 = yok
+  yeni beklenen   k1:takvim:hareket:i1 = {'amount': 20000, 'dueDate': '2027-01-08', 'direction': 'in', 'label': 'Tahsil Edilecek Borç', 'state': 'today', 'days': 0, 'cari': 'B', 'person': 'Bora Bağsız POS'}
+  yeni beklenen   k1:vadeTakip:hareket:i1 = {'amount': 20000, 'date': '2027-01-08', 'direction': 'in'}
+  SUS'tan çıkan: adım i1: cari B Y35-10 (c) — iki dünyada (adım kabul / adım yok) farklı çıkan denetimler y
+== d89-c5c-ks38-1-bagsiz-pos-iade-20-01.json
+  yeni beklenen   adim:i1:durum = ok
+  yeni beklenen   k1:cari:B:bakiye = 20000
+  yeni beklenen   k1:cari:B:gecikmis = 20000
+  yeni beklenen   k1:fatura:F2:acik = 0
+  yeni beklenen   k1:fatura:F2:gosterilen = 0
+  yeni beklenen   k1:fatura:F2:liste:gosterilen = 0
+  yeni beklenen   k1:hareket:i1:beklenen = 
+  yeni beklenen   k1:hareket:i1:kalan = 20000
+  yeni beklenen   k1:hareket:i1:vade = 
+  yeni beklenen   k1:hareket:i1:var = True
+  değişen         k1:projeksiyon:cari: 0 -> 1
+  yeni beklenen   k1:projeksiyon:hareket:i1 = {'amount': 20000, 'date': '2027-01-08', 'direction': 'in'}
+  değişen         k1:takvim:cariKalemSayisi: 0 -> 1
+  yeni beklenen   k1:takvim:fatura:F2 = yok
+  yeni beklenen   k1:takvim:hareket:i1 = {'amount': 20000, 'dueDate': '2027-01-08', 'direction': 'in', 'label': 'Tahsil Edilecek Borç', 'state': 'overdue', 'days': -12, 'cari': 'B', 'person': 'Bora Bağsız POS'}
+  yeni beklenen   k1:vadeTakip:hareket:i1 = {'amount': 20000, 'date': '2027-01-08', 'direction': 'in'}
+  SUS'tan çıkan: adım i1: cari B Y35-10 (c) — iki dünyada (adım kabul / adım yok) farklı çıkan denetimler y
+HATA d90-c5c-ks38-1-kartli-pos-iade-08-01.json eski: SystemExit('tahsilat_iade i1: tahsilat pk etkin bir POS tahsilatı değil (§47 Y35-10 (b) — senaryo hatası)') | yeni: -
+HATA d91-c5c-ks38-1-kartli-pos-iade-20-01.json eski: SystemExit('tahsilat_iade i1: tahsilat pk etkin bir POS tahsilatı değil (§47 Y35-10 (b) — senaryo hatası)') | yeni: -
+== d92-c5c-ks38-2-kilit-kaldirilir.json
+  yeni beklenen   adim:i2:durum = ok
+  yeni beklenen   k1:cari:E:bakiye = 10000
+  yeni beklenen   k1:cari:E:gecikmis = 10000
+  yeni beklenen   k1:fatura:F2:acik = 10000
+  yeni beklenen   k1:fatura:F2:gosterilen = 10000
+  yeni beklenen   k1:fatura:F2:liste:gosterilen = 10000
+  yeni beklenen   k1:hareket:i2:var = False
+  yeni beklenen   k1:projeksiyon:hareket:i2 = yok
+  yeni beklenen   k1:takvim:fatura:F2 = {'amount': 10000, 'direction': 'in'}
+  yeni beklenen   k1:takvim:hareket:i2 = yok
+  SUS'tan çıkan: adım i2: cari E Y38-1 (b) — iki dünyada (adım kabul / adım yok) farklı çıkan denetimler ya
+== d94-c5c-ks38-2-kilit-geri-sonra-ileri.json
+  yeni beklenen   adim:i2:durum = ok
+  yeni beklenen   k1:cari:E:bakiye = 10000
+  yeni beklenen   k1:cari:E:gecikmis = 10000
+  kalkan beklenen k1:projeksiyon:cari (eski 0)
+  kalkan beklenen k1:takvim:cariKalemSayisi (eski 0)
+  SUS'a dönen: adım i2: cari E Y39-2 (c) — ayrı kaleme dönmüş POS iadesinin tahsilatı (2026-10-05) kilit 
+  SUS'tan çıkan: adım i2: cari E Y38-1 (b) — iki dünyada (adım kabul / adım yok) farklı çıkan denetimler ya
+== d95-c5c-ks38-3-kilitsiz-iade-02-03.json
+  değişen         k1:kart:KS:odenen: 0 -> 30000
+  yeni beklenen   k1:kart:KS:taksit1:odenen = 20000
+  yeni beklenen   k1:kart:KS:taksit2:odenen = 10000
+  yeni beklenen   k1:kart:KS:taksit3:odenen = 0
+  değişen         k1:kart:KS:toplam: 30000 -> 60000
+  kalkan beklenen k1:takvim:fatura:SKF (eski yok)
+  kalkan beklenen k1:takvim:fatura:SKF2 (eski {'amount': 30000, 'direction': 'in'})
+  SUS'tan çıkan: k1: kart KS taksit satırları yazılmadı — küçülmeyle tutarı 0'a inen taksitin satırı karard
+TOPLAM {'degisen': 12, 'yeni': 73, 'kalkan': 10}

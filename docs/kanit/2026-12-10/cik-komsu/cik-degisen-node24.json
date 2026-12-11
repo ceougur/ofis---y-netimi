@@ -1,0 +1,32 @@
+{
+  "ad": "cik-degisen-node24",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/edm-gercek-duzenek.test.mjs test/mobil-ozet-olcek-247.test.mjs",
+  "commit": "ee23dc1058e0ff990284ac85cd5e940a10ab0a11",
+  "dal": "worktree-agent-a3244721946a282a7",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v24.22.3",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T02:55:22.261Z",
+  "sure_sn": 59.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 22,
+    "gecen": 22,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/kanit/2026-12-10/cik-degisen-node24.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a3244721946a282a7",
+  "ham_cikti_sha256": "9b8d8fb824e5282e4c9c42eda5ea262fb3c8e2c351aa1592c1dc6d20de7c87ce",
+  "ham_cikti_bayt": 4611
+}

@@ -1,0 +1,92 @@
+kilit isteniyor 02:36:33
+kilit alındı 02:47:32 · yük 1.12 1.32 1.32 · bellek boş 7 GB · disk 6.4G
+=== eski · 02:47:32 · yük 1.12 1.32 1.32 · GEÇERLİ
+çıkış 0
+kod /dev/shm/d4c2-eski/kod (eski) · TZ UTC · yük 1.12 1.32 1.32
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+mahsup: 51 ay yazıldı
+ön izleme done 13597 ms · DURDURUR []
+takas done 43917 ms 
+seçilen: {"bigCustomer":"account-3a242abd-c8f7-43a7-842c-efa084fc8841","depositCheque":"cheque-8a418bed-9e57-4c29-85fa-9656b7f1c968","bigAccount":"account-caf2ff1d-4d85-4508-a41f-248ddfae844d","kalem":7}
+cekKarti: 200 · ms 4280 (medyan 4280) · döngü en çok 4261 · özet 40dd3625f630c55e
+cekListesi: 200 · ms 104 (medyan 104) · döngü en çok 98 · özet 35c7caa3233c789e
+secici: 200 · ms 4 (medyan 4) · döngü en çok 0 · özet 572dfbe7e2885ee3
+faturaListesi: 200 · ms 2 (medyan 2) · döngü en çok 0 · özet 572dfbe7e2885ee3
+arsivCariDetay: 200 · ms 496 (medyan 496) · döngü en çok 138 · özet c67472d48aeeaea0
+arsivFaturaListesi: 200 · ms 8704 (medyan 8704) · döngü en çok 0 · özet ae238725ad9d8372
+arsivGenelBakis: 200 · ms 2188 (medyan 2188) · döngü en çok 2187 · özet 8ab25614a7a78741
+geriAlOnBilgi: 200 · ms 532 (medyan 532) · döngü en çok 11 · özet 2134c9b421683310
+devirYedekleri: 200 · ms 2 (medyan 2) · döngü en çok 0 · özet 1ea6a537d1600fd3
+Geri Al: ön bilgi 568 ms · 3419 ms (döngü 787) · done · yedek 2026-12-05T02-52-07-894Z-devir-oncesi-2026 · devir satırı [] · Mutabakat 91 / 91 
+yük (sonda) 1.25 1.30 1.30
+--- sonda yük 1.25 1.30 1.30
+=== yeni · 02:53:36 · yük 1.25 1.30 1.30 · GEÇERLİ
+çıkış 0
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-ae0fbd09519f579f8 (yeni) · TZ UTC · yük 1.25 1.30 1.30
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+mahsup: 51 ay yazıldı
+ön izleme done 12999 ms · DURDURUR []
+takas done 42877 ms 
+seçilen: {"bigCustomer":"account-3a242abd-c8f7-43a7-842c-efa084fc8841","depositCheque":"cheque-8a418bed-9e57-4c29-85fa-9656b7f1c968","bigAccount":"account-caf2ff1d-4d85-4508-a41f-248ddfae844d","kalem":7}
+cekKarti: 200 · ms 4335 (medyan 4335) · döngü en çok 4316 · özet 4fe435289e04638d
+cekListesi: 200 · ms 108 (medyan 108) · döngü en çok 105 · özet 35c7caa3233c789e
+secici: 200 · ms 5 (medyan 5) · döngü en çok 0 · özet ecbac7db25f29d46
+faturaListesi: 200 · ms 2 (medyan 2) · döngü en çok 0 · özet 572dfbe7e2885ee3
+arsivCariDetay: 200 · ms 576 (medyan 576) · döngü en çok 154 · özet 7996df66a89141ee
+arsivFaturaListesi: 200 · ms 8981 (medyan 8981) · döngü en çok 0 · özet 1d967651fc41ba93
+arsivGenelBakis: 200 · ms 2498 (medyan 2498) · döngü en çok 2489 · özet 8ab25614a7a78741
+geriAlOnBilgi: 200 · ms 628 (medyan 628) · döngü en çok 11 · özet 8a0e8030e4c7b06a
+devirYedekleri: 200 · ms 2 (medyan 2) · döngü en çok 0 · özet 61a99bfd31f3c87c
+arsivBilgi: 200 · ms 2 (medyan 2) · döngü en çok 0 · özet 36ec75f303cde17c
+devirRaporu: 200 · ms 61 (medyan 61) · döngü en çok 0 · özet 7f6ccdafbc1034de
+Geri Al: ön bilgi 641 ms · 3563 ms (döngü 841) · done · yedek 2026-12-05T02-57-53-557Z-devir-oncesi-2026 · devir satırı [] · Mutabakat 91 / 91 
+yük (sonda) 1.07 1.16 1.23
+--- sonda yük 1.07 1.16 1.23
+=== bitti 02:59:19 · 1.07 1.16 1.23 1/157 22932
+kilit isteniyor 02:59:19
+kilit alındı 03:10:49 · yük 1.41 1.25 1.22 · bellek boş 7 GB · disk 6.4G
+=== yeni · 03:10:49 · yük 1.41 1.25 1.22 · GEÇERLİ
+çıkış 0
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-ae0fbd09519f579f8 (yeni) · TZ Europe/Istanbul · yük 1.41 1.25 1.22
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+mahsup: 51 ay yazıldı
+ön izleme done 12689 ms · DURDURUR []
+takas done 41696 ms 
+seçilen: {"bigCustomer":"account-3a242abd-c8f7-43a7-842c-efa084fc8841","depositCheque":"cheque-8a418bed-9e57-4c29-85fa-9656b7f1c968","bigAccount":"account-caf2ff1d-4d85-4508-a41f-248ddfae844d","kalem":7}
+cekKarti: 200 · 3 KB · ms 4432 (medyan 4432) · döngü en çok 4425 · özet 4fe435289e04638d
+cekListesi: 200 · 195 KB · ms 133 (medyan 133) · döngü en çok 126 · özet 35c7caa3233c789e
+secici: 200 · 2 KB · ms 5 (medyan 5) · döngü en çok 0 · özet ecbac7db25f29d46
+faturaListesi: 200 · 0 KB · ms 2 (medyan 2) · döngü en çok 0 · özet 572dfbe7e2885ee3
+arsivCariDetay: 200 · 105 KB · ms 605 (medyan 605) · döngü en çok 160 · özet 7996df66a89141ee
+arsivFaturaListesi: 200 · 275 KB · ms 9428 (medyan 9428) · döngü en çok 9429 · özet 1d967651fc41ba93
+arsivGenelBakis: 200 · 2 KB · ms 2232 (medyan 2232) · döngü en çok 2231 · özet 8ab25614a7a78741
+geriAlOnBilgi: 200 · 1 KB · ms 685 (medyan 685) · döngü en çok 10 · özet d87ba6f96f3b63b6
+devirYedekleri: 200 · 1 KB · ms 2 (medyan 2) · döngü en çok 0 · özet c17638f0e36d5ae8
+arsivBilgi: 200 · 0 KB · ms 1 (medyan 1) · döngü en çok 0 · özet 36ec75f303cde17c
+devirRaporu: 200 · 3301 KB · ms 57 (medyan 57) · döngü en çok 0 · özet ed5d25705395d03a
+Geri Al: ön bilgi 639 ms · 3650 ms (döngü 824) · done · yedek 2026-12-05T03-15-02-398Z-devir-oncesi-2026 · devir satırı [] · Mutabakat 91 / 91 
+yük (sonda) 1.08 1.13 1.17
+--- sonda yük 1.08 1.13 1.17
+=== eski · 03:16:30 · yük 1.08 1.13 1.17 · GEÇERLİ
+çıkış 0
+kod /dev/shm/d4c2-eski/kod (eski) · TZ Europe/Istanbul · yük 1.08 1.13 1.17
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+mahsup: 51 ay yazıldı
+ön izleme done 13068 ms · DURDURUR []
+takas done 40880 ms 
+seçilen: {"bigCustomer":"account-3a242abd-c8f7-43a7-842c-efa084fc8841","depositCheque":"cheque-8a418bed-9e57-4c29-85fa-9656b7f1c968","bigAccount":"account-caf2ff1d-4d85-4508-a41f-248ddfae844d","kalem":7}
+cekKarti: 200 · 3 KB · ms 3906 (medyan 3906) · döngü en çok 3892 · özet 40dd3625f630c55e
+cekListesi: 200 · 195 KB · ms 97 (medyan 97) · döngü en çok 94 · özet 35c7caa3233c789e
+secici: 200 · 0 KB · ms 3 (medyan 3) · döngü en çok 0 · özet 572dfbe7e2885ee3
+faturaListesi: 200 · 0 KB · ms 1 (medyan 1) · döngü en çok 0 · özet 572dfbe7e2885ee3
+arsivCariDetay: 200 · 105 KB · ms 409 (medyan 409) · döngü en çok 113 · özet c67472d48aeeaea0
+arsivFaturaListesi: 200 · 275 KB · ms 9380 (medyan 9380) · döngü en çok 0 · özet ae238725ad9d8372
+arsivGenelBakis: 200 · 2 KB · ms 1950 (medyan 1950) · döngü en çok 1949 · özet 8ab25614a7a78741
+geriAlOnBilgi: 200 · 1 KB · ms 518 (medyan 518) · döngü en çok 10 · özet 86a91c4a768b3f0a
+devirYedekleri: 200 · 1 KB · ms 2 (medyan 2) · döngü en çok 0 · özet 919136f77e90bfc7
+Geri Al: ön bilgi 523 ms · 3068 ms (döngü 720) · done · yedek 2026-12-05T03-20-56-523Z-devir-oncesi-2026 · devir satırı [] · Mutabakat 91 / 91 
+yük (sonda) 1.11 1.18 1.18
+--- sonda yük 1.11 1.18 1.18
+=== bitti 03:22:22 · 1.11 1.18 1.18 1/161 25952
+
+[exited with code 0]

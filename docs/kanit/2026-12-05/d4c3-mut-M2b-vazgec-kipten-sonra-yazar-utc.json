@@ -1,0 +1,38 @@
+{
+  "ad": "d4c3-mut-M2b-vazgec-kipten-sonra-yazar-utc",
+  "komut": "node --test test/devir-d4c3-001-yenile.test.mjs",
+  "commit": "c868bda75f7d9188d91d027ebd29f6f31d3d8335",
+  "dal": "HEAD",
+  "kirli": 2,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T08:27:42.024Z",
+  "sure_sn": 6.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 7,
+    "gecen": 6,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 3 — 001 Yenile: Vazgeç / başlatma redleri › Vazgeç: canlı ve arşiv BAYT BAYT aynı, hazırlık yok, kip kalktı",
+      "konum": "test/devir-d4c3-001-yenile.test.mjs:153:3",
+      "hata": "canlı (WAL dahil değil; ana dosya) aynı · + actual - expected · + '71a59e31cc81ad72c4383cfbd60d76269a421968c9429fa1563a5dd57c9d222a:251712d481adcddfb82c82d189be5795980cfde466ccd3e7cefd30cc099c6c62' (beklenen 71a59e31cc81ad72c4383cfbd60d76269a421968c9429fa1563a5dd57c9d222a:4d718c95325d8f5fbb4e96714ae7cb64f0f54710285ff5177c6f2083e82ac408, gelen 71a59e31cc81ad72c4383cfbd60d76269a421968c9429fa1563a5dd57c9d222a:251712d481adcddfb82c82d189be5795980cfde466ccd3e7cefd30cc099c6c62)"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c3/kanit/2026-12-05/d4c3-mut-M2b-vazgec-kipten-sonra-yazar-utc.log",
+  "klasor": "/dev/shm/d4c3-mut/kod",
+  "ham_cikti_sha256": "ff9a7f847ee27d72a1979374f293fcc3a6c2c64482237d24b49c03f480c4da90",
+  "ham_cikti_bayt": 4641
+}

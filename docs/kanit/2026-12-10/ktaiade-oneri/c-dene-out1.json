@@ -1,0 +1,388 @@
+{
+ "c": {
+  "devirsiz": {
+   "retId": "invoice-1b3fc6ff-260e-4c56-9de0-7a8daf705281",
+   "rows": [
+    {
+     "id": "aentry-5bbcdd8b-f7bb-470d-9a6d-c864e2ef3614",
+     "kind": "credit",
+     "amount": 240,
+     "note": "Alış Faturası ALS-C-1",
+     "date": "2026-12-06",
+     "due": "",
+     "source": "invoice",
+     "role": "",
+     "state": null,
+     "side": null
+    },
+    {
+     "id": "aentry-c88dfaac-d7ee-42c6-a00b-4479f5a19641",
+     "kind": "out",
+     "amount": 240,
+     "note": "Alış Faturası ALS-C-1 · peşin ödeme",
+     "date": "2026-12-06",
+     "due": "",
+     "source": "invoice",
+     "role": "",
+     "state": null,
+     "side": null
+    },
+    {
+     "id": "aentry-79b8143a-a5e6-4e4f-8329-2f2c060880a5",
+     "kind": "debt",
+     "amount": 120,
+     "note": "Alıştan İade Faturası FIS2026000000001",
+     "date": "2026-12-16",
+     "due": "",
+     "source": "invoice",
+     "role": "",
+     "state": null,
+     "side": null
+    },
+    {
+     "id": "aentry-b882bc7c-c8f1-40b5-a673-6b4fb7548a9b",
+     "kind": "in",
+     "amount": 50,
+     "note": "",
+     "date": "2027-01-03",
+     "due": "",
+     "source": "",
+     "role": "",
+     "state": null,
+     "side": null
+    }
+   ],
+   "af": [
+    "16.12.2026 | FIS2026000000001 | Alacak (Alıştan İade) | Peşin İade Carisi | 16.12.2026 | 120,00 TL | 70,00 TL |  | 1–30 Gün"
+   ],
+   "ozet": [
+    [
+     "Açık Alacak",
+     "70,00 TL"
+    ],
+    [
+     "Açık Borç",
+     "0,00 TL"
+    ]
+   ],
+   "own": [
+    {
+     "id": "invoice-1b3fc6ff-260e-4c56-9de0-7a8daf705281",
+     "number": "FIS2026000000001",
+     "kind": "purchase_return",
+     "side": "sale",
+     "isReturn": true,
+     "accountId": "account-7c34075f-ae69-4ca0-996c-07b26aff9725",
+     "accountName": "Peşin İade Carisi",
+     "phone": "",
+     "dueDate": "2026-12-16",
+     "issueDate": "2026-12-16",
+     "payable": 120,
+     "open": 70,
+     "state": "return",
+     "days": -20
+    }
+   ],
+   "dv": [],
+   "dv0": [],
+   "yas": [
+    "Peşin İade Carisi |  | 70,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 70,00 TL |  | 0,00 TL | 70,00 TL"
+   ],
+   "ov": {
+    "month": {
+     "sale": 0,
+     "purchase": 0,
+     "vat": 0,
+     "saleCount": 0,
+     "purchaseCount": 0
+    },
+    "openSale": 0,
+    "overdueSale": 0,
+    "openPurchase": 0,
+    "overduePurchase": 0,
+    "drafts": 0
+   }
+  },
+  "devir": "done",
+  "devirli": {
+   "retId": "invoice-f202d8c3-b455-4377-aa56-c4c3378188e5",
+   "rows": [
+    {
+     "id": "devir-2026-cari-account-de049e71-fb66-4a26-88d2-a828f2aeb44c-alacak-toplami",
+     "kind": "credit",
+     "amount": 240,
+     "note": "Devir — Alacak Toplamı",
+     "date": "2027-01-01",
+     "due": "",
+     "source": "",
+     "role": "",
+     "state": null,
+     "side": null
+    },
+    {
+     "id": "devir-2026-cari-account-de049e71-fb66-4a26-88d2-a828f2aeb44c-borc-toplami",
+     "kind": "debt",
+     "amount": 240,
+     "note": "Devir — Borç Toplamı",
+     "date": "2027-01-01",
+     "due": "",
+     "source": "",
+     "role": "",
+     "state": null,
+     "side": null
+    },
+    {
+     "id": "devir-2026-kalem-line:aentry-b59bca3d-d150-4572-94d0-58a1c7dfdb7b",
+     "kind": "debt",
+     "amount": 120,
+     "note": "Devir: FIS2026000000001 Alıştan İade (16.12.2026)",
+     "date": "2027-01-01",
+     "due": "2026-12-16",
+     "source": "",
+     "role": "odeme",
+     "state": null,
+     "side": {
+      "side": "receivable",
+      "remaining": 70,
+      "covered": 0
+     }
+    },
+    {
+     "id": "aentry-42f392ee-1b30-4e38-bb28-81e1f0507996",
+     "kind": "in",
+     "amount": 50,
+     "note": "",
+     "date": "2027-01-03",
+     "due": "",
+     "source": "",
+     "role": "",
+     "state": null,
+     "side": null
+    }
+   ],
+   "af": [],
+   "ozet": [
+    [
+     "Açık Alacak",
+     "0,00 TL"
+    ],
+    [
+     "Açık Borç",
+     "0,00 TL"
+    ]
+   ],
+   "own": [],
+   "dv": [
+    {
+     "id": "devir-2026-kalem-line:aentry-b59bca3d-d150-4572-94d0-58a1c7dfdb7b",
+     "number": "FIS2026000000001",
+     "kind": "purchase_return",
+     "side": "sale",
+     "isReturn": true,
+     "accountId": "account-de049e71-fb66-4a26-88d2-a828f2aeb44c",
+     "accountName": "Peşin İade Carisi",
+     "phone": "",
+     "dueDate": "2026-12-16",
+     "issueDate": "2026-12-16",
+     "payable": 120,
+     "open": 70,
+     "state": "overdue",
+     "days": -20,
+     "devirKalemi": true
+    }
+   ],
+   "dv0": [],
+   "yas": [
+    "Peşin İade Carisi | 20 | 0,00 TL | 70,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 70,00 TL |  | 70,00 TL | 70,00 TL"
+   ],
+   "ov": {
+    "month": {
+     "sale": 0,
+     "purchase": 0,
+     "vat": 0,
+     "saleCount": 0,
+     "purchaseCount": 0
+    },
+    "openSale": 0,
+    "overdueSale": 0,
+    "openPurchase": 0,
+    "overduePurchase": 0,
+    "drafts": 0
+   }
+  }
+ },
+ "cs": {
+  "devirsiz": {
+   "retId": "invoice-0364cdee-e1f6-4f9c-9651-1ab8ad464534",
+   "rows": [
+    {
+     "id": "aentry-66958bbc-92fa-4ca4-8c5e-01878b64826f",
+     "kind": "debt",
+     "amount": 240,
+     "note": "Satış Faturası FIS2026000000001",
+     "date": "2026-12-06",
+     "due": "",
+     "source": "invoice",
+     "role": "",
+     "state": null,
+     "side": null
+    },
+    {
+     "id": "aentry-ce6f1148-b73c-4c7d-8536-ef24dc7cdeb2",
+     "kind": "in",
+     "amount": 240,
+     "note": "Satış Faturası FIS2026000000001 · peşin tahsilat",
+     "date": "2026-12-06",
+     "due": "",
+     "source": "invoice",
+     "role": "",
+     "state": null,
+     "side": null
+    },
+    {
+     "id": "aentry-f07c49cf-6c73-4d4b-8bd4-fb87d89807fd",
+     "kind": "credit",
+     "amount": 120,
+     "note": "Satıştan İade Faturası IAD2026000000001",
+     "date": "2026-12-16",
+     "due": "",
+     "source": "invoice",
+     "role": "",
+     "state": null,
+     "side": null
+    },
+    {
+     "id": "aentry-9246f956-bebe-476d-9f40-b36ca07ca3e3",
+     "kind": "out",
+     "amount": 50,
+     "note": "",
+     "date": "2027-01-03",
+     "due": "",
+     "source": "",
+     "role": "",
+     "state": null,
+     "side": null
+    }
+   ],
+   "af": [
+    "16.12.2026 | IAD2026000000001 | Borç (Satıştan İade) | Peşin İade Carisi | 16.12.2026 | 120,00 TL | 70,00 TL |  | 1–30 Gün"
+   ],
+   "ozet": [
+    [
+     "Açık Alacak",
+     "0,00 TL"
+    ],
+    [
+     "Açık Borç",
+     "70,00 TL"
+    ]
+   ],
+   "own": [
+    {
+     "id": "invoice-0364cdee-e1f6-4f9c-9651-1ab8ad464534",
+     "number": "IAD2026000000001",
+     "kind": "sale_return",
+     "side": "purchase",
+     "isReturn": true,
+     "accountId": "account-329e7afa-f4e7-4686-9a95-a22ef4748822",
+     "accountName": "Peşin İade Carisi",
+     "phone": "",
+     "dueDate": "2026-12-16",
+     "issueDate": "2026-12-16",
+     "payable": 120,
+     "open": 70,
+     "state": "return",
+     "days": -20
+    }
+   ],
+   "dv": [],
+   "dv0": [],
+   "yas": [],
+   "ov": {
+    "month": {
+     "sale": 0,
+     "purchase": 0,
+     "vat": 0,
+     "saleCount": 0,
+     "purchaseCount": 0
+    },
+    "openSale": 0,
+    "overdueSale": 0,
+    "openPurchase": 0,
+    "overduePurchase": 0,
+    "drafts": 0
+   }
+  },
+  "devir": "done",
+  "devirli": {
+   "retId": "invoice-0efbbcf7-ef9f-4683-b49c-1bbb8c7b47df",
+   "rows": [
+    {
+     "id": "devir-2026-cari-account-a9351b05-ebf7-4091-abb2-cdc2f1838e70-alacak-toplami",
+     "kind": "credit",
+     "amount": 360,
+     "note": "Devir — Alacak Toplamı",
+     "date": "2027-01-01",
+     "due": "",
+     "source": "",
+     "role": "",
+     "state": null,
+     "side": null
+    },
+    {
+     "id": "devir-2026-cari-account-a9351b05-ebf7-4091-abb2-cdc2f1838e70-borc-toplami",
+     "kind": "debt",
+     "amount": 240,
+     "note": "Devir — Borç Toplamı",
+     "date": "2027-01-01",
+     "due": "",
+     "source": "",
+     "role": "",
+     "state": null,
+     "side": null
+    },
+    {
+     "id": "aentry-78618926-e690-46aa-991b-f6819a3d6067",
+     "kind": "out",
+     "amount": 50,
+     "note": "",
+     "date": "2027-01-03",
+     "due": "",
+     "source": "",
+     "role": "",
+     "state": null,
+     "side": null
+    }
+   ],
+   "af": [],
+   "ozet": [
+    [
+     "Açık Alacak",
+     "0,00 TL"
+    ],
+    [
+     "Açık Borç",
+     "0,00 TL"
+    ]
+   ],
+   "own": [],
+   "dv": [],
+   "dv0": [],
+   "yas": [],
+   "ov": {
+    "month": {
+     "sale": 0,
+     "purchase": 0,
+     "vat": 0,
+     "saleCount": 0,
+     "purchaseCount": 0
+    },
+    "openSale": 0,
+    "overdueSale": 0,
+    "openPurchase": 0,
+    "overduePurchase": 0,
+    "drafts": 0
+   }
+  }
+ }
+}

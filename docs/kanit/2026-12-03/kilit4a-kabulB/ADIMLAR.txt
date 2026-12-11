@@ -1,0 +1,12 @@
+05:38:01 ma-taban başladı · yük 1.40
+05:41:33 ma-taban çıkış 0
+05:41:54 mb-eski başladı · yük 1.23
+05:41:56 mb-eski çıkış 0
+06:23:16 kabulB-eski-UTC başladı · yük 0.61
+06:23:18 kabulB-eski-UTC çıkış 0
+06:23:18 kabulB-yeni-UTC başladı · yük 0.61
+06:23:20 kabulB-yeni-UTC çıkış 0
+06:23:20 kabulB-eski-Istanbul başladı · yük 0.56
+06:23:23 kabulB-eski-Istanbul çıkış 0
+06:23:23 kabulB-yeni-Istanbul başladı · yük 0.56
+06:23:25 kabulB-yeni-Istanbul çıkış 0

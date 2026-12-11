@@ -1,0 +1,104 @@
+18:24 PARÇA K1 başladı · yük 3.54 2.70 2.89
+18:26 kl-yeni-degisen-UTC çıkış 0 · [kanit] kl-yeni-degisen-UTC: GEÇTİ · çıkış 0 · 206/206 geçti, 0 başarısız, 0 iptal, 0 atlanan
+18:26 PARÇA K1 bitti
+18:26 YÜK YÜKSEK (4.89 3.41 3.13) — ERTELENDİ: K2 K5 K3 K4 K6
+18:30 PARÇA K2 başladı · yük 1.99 2.79 2.95
+18:33 kl-yeni-degisen-Istanbul çıkış 0 · [kanit] kl-yeni-degisen-Istanbul: GEÇTİ · çıkış 0 · 206/206 geçti, 0 başarısız, 0 iptal, 0 atlanan
+18:33 PARÇA K2 bitti
+18:33 PARÇA K5 başladı · yük 2.65 2.66 2.86
+18:33 kl-eski3-UTC çıkış 1 · [kanit] kl-eski3-UTC: BAŞARISIZ (çıkış 1; 8 başarısız, 0 iptal) · çıkış 1 · 9/17 geçti, 8 başarısız, 0 iptal, 0 atlanan
+18:34 kl-eski3-Istanbul çıkış 1 · [kanit] kl-eski3-Istanbul: BAŞARISIZ (çıkış 1; 8 başarısız, 0 iptal) · çıkış 1 · 9/17 geçti, 8 başarısız, 0 iptal, 0 atlanan
+18:34 PARÇA K5 bitti
+18:34 PARÇA K3 başladı · yük 3.07 2.75 2.89
+18:34 kl-eski12-UTC çıkış 1 · [kanit] kl-eski12-UTC: BAŞARISIZ (çıkış 1; 51 başarısız, 0 iptal) · çıkış 1 · 23/74 geçti, 51 başarısız, 0 iptal, 0 atlanan
+18:34 PARÇA K3 bitti
+18:34 PARÇA K4 başladı · yük 3.20 2.83 2.91
+18:35 kl-eski12-Istanbul çıkış 1 · [kanit] kl-eski12-Istanbul: BAŞARISIZ (çıkış 1; 51 başarısız, 0 iptal) · çıkış 1 · 23/74 geçti, 51 başarısız, 0 iptal, 0 atlanan
+18:35 PARÇA K4 bitti
+18:35 PARÇA K6 başladı · yük 3.27 2.89 2.93
+18:35 kl-e2e-senaryo-kilit-kural-farki-251-UTC çıkış 0 · [kanit] kl-e2e-senaryo-kilit-kural-farki-251-UTC: GEÇTİ · çıkış 0 · 12/12 geçti, 0 başarısız, 0 iptal, 0 atlanan
+18:35 kl-e2e-senaryo-kilit2-bag-izi-251-UTC çıkış 0 · [kanit] kl-e2e-senaryo-kilit2-bag-izi-251-UTC: GEÇTİ · çıkış 0 · 7/7 geçti, 0 başarısız, 0 iptal, 0 atlanan
+18:35 kl-e2e-senaryo-kilit3-takvim-252-UTC çıkış 0 · [kanit] kl-e2e-senaryo-kilit3-takvim-252-UTC: GEÇTİ · çıkış 0 · 9/9 geçti, 0 başarısız, 0 iptal, 0 atlanan
+18:35 kl-e2e-senaryo-kilit-kural-farki-251-Istanbul çıkış 0 · [kanit] kl-e2e-senaryo-kilit-kural-farki-251-Istanbul: GEÇTİ · çıkış 0 · 12/12 geçti, 0 başarısız, 0 iptal, 0 atlanan
+18:36 kl-e2e-senaryo-kilit2-bag-izi-251-Istanbul çıkış 0 · [kanit] kl-e2e-senaryo-kilit2-bag-izi-251-Istanbul: GEÇTİ · çıkış 0 · 7/7 geçti, 0 başarısız, 0 iptal, 0 atlanan
+18:36 kl-e2e-senaryo-kilit3-takvim-252-Istanbul çıkış 0 · [kanit] kl-e2e-senaryo-kilit3-takvim-252-Istanbul: GEÇTİ · çıkış 0 · 9/9 geçti, 0 başarısız, 0 iptal, 0 atlanan
+18:36 kl-e2e-takvim-ESKI3-UTC çıkış 1 · [kanit] kl-e2e-takvim-ESKI3-UTC: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 5/9 geçti, 4 başarısız, 0 iptal, 0 atlanan
+18:36 PARÇA K6 bitti
+18:36 BITTI K2 K5 K3 K4 K6
+00:00 PARÇA K7 başladı · yük 1.42 3.13 1.79
+00:02 kl-mutasyon-UTC çıkış 0 · [kanit] kl-mutasyon-UTC: GEÇTİ · çıkış 0 · 24/24 geçti, 0 başarısız, 0 iptal, 0 atlanan
+00:02 PARÇA K7 bitti
+00:02 PARÇA K8 başladı · yük 1.40 2.72 1.77
+00:03 kl-mutasyon-Istanbul çıkış 0 · [kanit] kl-mutasyon-Istanbul: GEÇTİ · çıkış 0 · 24/24 geçti, 0 başarısız, 0 iptal, 0 atlanan
+00:03 PARÇA K8 bitti
+00:03 PARÇA K9 başladı · yük 1.40 2.38 1.73
+00:03 kl-v250-sinif-UTC çıkış 0 · [kanit] kl-v250-sinif-UTC: GEÇTİ · çıkış 0 · 132/132 geçti, 0 başarısız, 0 iptal, 0 atlanan
+00:03 kl-v250-sinif-Istanbul çıkış 0 · [kanit] kl-v250-sinif-Istanbul: GEÇTİ · çıkış 0 · 132/132 geçti, 0 başarısız, 0 iptal, 0 atlanan
+00:03 PARÇA K9 bitti
+00:03 PARÇA K13 başladı · yük 2.45 2.53 1.80
+00:04 kl-kahin-defter-UTC çıkış 0 · [kanit] kl-kahin-defter-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan
+00:04 kl-kahin-defter-Istanbul çıkış 0 · [kanit] kl-kahin-defter-Istanbul: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan
+00:04 PARÇA K13 bitti
+00:04 PARÇA K11 başladı · yük 2.54 2.55 1.82
+00:14 kl-kahin-cari-UTC çıkış 1 · [kanit] kl-kahin-cari-UTC: BAŞARISIZ (çıkış 1; 134 başarısız, 0 iptal) · çıkış 1 · 29205/29339 geçti, 134 başarısız, 0 iptal, 0 atlanan
+00:14 PARÇA K11 bitti
+00:14 PARÇA K12 başladı · yük 2.21 3.02 2.65
+00:25 kl-kahin-cari-Istanbul çıkış 1 · [kanit] kl-kahin-cari-Istanbul: BAŞARISIZ (çıkış 1; 134 başarısız, 0 iptal) · çıkış 1 · 29205/29339 geçti, 134 başarısız, 0 iptal, 0 atlanan
+00:25 PARÇA K12 bitti
+00:25 PARÇA K10 başladı · yük 4.00 4.51 3.78
+00:37 kl-gercek-veri-t11-UTC çıkış 0 · [kanit] kl-gercek-veri-t11-UTC: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan
+00:37 PARÇA K10 bitti
+00:37 BITTI K7 K8 K9 K13 K11 K12 K10
+00:44 YÜK YÜKSEK (4.20 3.54 3.44) — ERTELENDİ: K14 K15 S1 S2 S3 S4 P7a P7b P7c P7d
+00:45 PARÇA K14 başladı · yük 3.62 3.46 3.42
+00:55 kl4-kahin-cari-UTC çıkış 0 · [kanit] kl4-kahin-cari-UTC: GEÇTİ · çıkış 0 · 29333/29333 geçti, 0 başarısız, 0 iptal, 0 atlanan
+00:55 PARÇA K14 bitti
+00:55 PARÇA K15 başladı · yük 1.23 2.44 3.07
+00:55 kl4-ci-kapi-UTC çıkış 0 · [kanit] kl4-ci-kapi-UTC: GEÇTİ · çıkış 0 · 4/4 geçti, 0 başarısız, 0 iptal, 0 atlanan
+00:55 kl4-ci-kapi-Istanbul çıkış 0 · [kanit] kl4-ci-kapi-Istanbul: GEÇTİ · çıkış 0 · 4/4 geçti, 0 başarısız, 0 iptal, 0 atlanan
+00:55 PARÇA K15 bitti
+00:55 PARÇA S1 başladı · yük 1.43 2.41 3.04
+00:58 kl4-sur7-devirli-UTC çıkış 1 · [kanit] kl4-sur7-devirli-UTC: BAŞARISIZ (çıkış 1; 60 başarısız, 0 iptal) · çıkış 1 · 6856/7076 geçti, 60 başarısız, 0 iptal, 160 atlanan
+00:58 PARÇA S1 bitti
+00:58 PARÇA S2 başladı · yük 2.45 2.39 2.91
+01:09 KAPSAYICI YENİLENDİ 01:01 UTC — S2 yarıda kesildi (çıktı: sur7-devirli-Istanbul-kesik0100, kesik0100-*.konsol); sa-kl t252-kl-sinama1'den yeniden kuruldu; yeniden: S2 S3 S4 · yük 0.74 2.66 1.71
+01:09 PARÇA S2 başladı · yük 0.74 2.66 1.71
+01:13 kl4-sur7-devirli-Istanbul çıkış 1 · [kanit] kl4-sur7-devirli-Istanbul: BAŞARISIZ (çıkış 1; 60 başarısız, 0 iptal) · çıkış 1 · 6856/7076 geçti, 60 başarısız, 0 iptal, 160 atlanan
+01:13 PARÇA S2 bitti
+01:13 PARÇA S3 başladı · yük 2.55 2.77 1.97
+01:13 kl4-sur7-oz-denetim çıkış 0 · [kanit] kl4-sur7-oz-denetim: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan
+01:13 PARÇA S3 bitti
+01:13 PARÇA S4 başladı · yük 2.43 2.74 1.97
+01:14 kl4-sur7-disi-yeni-UTC çıkış 1 · [kanit] kl4-sur7-disi-yeni-UTC: BAŞARISIZ (çıkış 1; 17 başarısız, 0 iptal) · çıkış 1 · 2583/2657 geçti, 17 başarısız, 0 iptal, 57 atlanan
+01:17 kl4-sur7-disi-taban-UTC çıkış 1 · [kanit] kl4-sur7-disi-taban-UTC: BAŞARISIZ (çıkış 1; 35 başarısız, 0 iptal) · çıkış 1 · 1676/1730 geçti, 35 başarısız, 0 iptal, 19 atlanan
+01:17 kl4-sur7-disi-gerileme çıkış 1 · [kanit] kl4-sur7-disi-gerileme: BAŞARISIZ (çıkış 1; 27 başarısız, 0 iptal) · çıkış 1 · 75/102 geçti, 27 başarısız, 0 iptal, 0 atlanan
+01:17 PARÇA S4 bitti
+01:17 BITTI S2 S3 S4
+01:18 S4 GEÇERSİZ (taban kopyası eksik: test/guvenilirlik yok → 26 senaryo ÇIKTISIZ; ana oturum kurulum hatası) → S4b (tam test/ kopyası) + ardından hız ölçümü (olc-kl.sh)
+01:18 PARÇA S4b başladı · yük 1.34 1.83 1.79
+01:19 kl4-sur7-disi-taban2-UTC çıkış 1 · [kanit] kl4-sur7-disi-taban2-UTC: BAŞARISIZ (çıkış 1; 35 başarısız, 0 iptal) · çıkış 1 · 1676/1730 geçti, 35 başarısız, 0 iptal, 19 atlanan
+01:20 kl4-sur7-disi-gerileme2 çıkış 1 · [kanit] kl4-sur7-disi-gerileme2: BAŞARISIZ (çıkış 1; 27 başarısız, 0 iptal) · çıkış 1 · 75/102 geçti, 27 başarısız, 0 iptal, 0 atlanan
+01:20 PARÇA S4b bitti
+01:20 BITTI S4b
+01:32 PARÇA S4c başladı · yük 1.16 1.01 1.32
+01:35 kl4-sur7-disi-taban3-UTC çıkış 1 · [kanit] kl4-sur7-disi-taban3-UTC: BAŞARISIZ (çıkış 1; 35 başarısız, 0 iptal) · çıkış 1 · 1676/1730 geçti, 35 başarısız, 0 iptal, 19 atlanan
+01:35 kl4-sur7-disi-gerileme3 çıkış 1 · [kanit] kl4-sur7-disi-gerileme3: BAŞARISIZ (çıkış 1; 27 başarısız, 0 iptal) · çıkış 1 · 75/102 geçti, 27 başarısız, 0 iptal, 0 atlanan
+01:35 PARÇA S4c bitti
+01:40 PARÇA S4d başladı · yük 0.05 0.79 1.18
+01:40 kl4-sur7-disi-taban4-UTC çıkış 1 · [kanit] kl4-sur7-disi-taban4-UTC: BAŞARISIZ (çıkış 1; 17 başarısız, 0 iptal) · çıkış 1 · 2584/2657 geçti, 17 başarısız, 0 iptal, 56 atlanan
+01:40 kl4-sur7-disi-gerileme4 çıkış 1 · [kanit] kl4-sur7-disi-gerileme4: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 101/102 geçti, 1 başarısız, 0 iptal, 0 atlanan
+01:40 PARÇA S4d bitti
+01:44 PARÇA P7b başladı · yük 0.47 0.82 1.11
+01:44 PARÇA P7a başladı · yük 0.47 0.82 1.11
+01:56 kl4-tam-P7a çıkış 0 · [kanit] kl4-tam-P7a: GEÇTİ · çıkış 0 · 1792/1792 geçti, 0 başarısız, 0 iptal, 0 atlanan
+01:56 PARÇA P7a bitti
+01:56 PARÇA P7c başladı · yük 2.33 2.36 1.89
+02:00 kl4-tam-P7b çıkış 0 · [kanit] kl4-tam-P7b: GEÇTİ · çıkış 0 · 1528/1528 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:00 PARÇA P7b bitti
+02:00 PARÇA P7d başladı · yük 2.68 2.22 1.93
+02:14 kl4-tam-P7d çıkış 0 · [kanit] kl4-tam-P7d: GEÇTİ · çıkış 0 · 1577/1577 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:14 PARÇA P7d bitti
+02:14 BITTI P7b P7d
+02:14 kl4-tam-P7c çıkış 0 · [kanit] kl4-tam-P7c: GEÇTİ · çıkış 0 · 1815/1815 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:14 PARÇA P7c bitti
+02:14 BITTI P7a P7c

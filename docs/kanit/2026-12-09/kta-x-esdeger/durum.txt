@@ -1,0 +1,6 @@
+taban UTC cikis 0
+yeni UTC cikis 0
+fark UTC: anahtar sayısı (üst): 30 · fark: 8
+taban Istanbul cikis 0
+yeni Istanbul cikis 0
+fark Istanbul: anahtar sayısı (üst): 30 · fark: 8

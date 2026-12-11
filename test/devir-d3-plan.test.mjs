@@ -404,7 +404,7 @@ describe("D3 ön denetim (DEVIR-PLANI §5 + G4 + S-2 / S-3)", () => {
     assert.deepEqual(codes(out.durdurur), []);
     assert.deepEqual(codes(out.uyarir), ["aralik-mahsubu", "ice-aktarma", "tekrarlayan-sablon", "gelen-kutusu", "iptal-suresi", "eksi-stok", "eksi-kasa", "yeniden-baslatma", "erken-devir"]);
     const offset = out.uyarir[0];
-    assert.deepEqual([offset.baslik, offset.belirgin, offset.git.ekran], ["Önce Aralık Mahsubunu Yapın", true, "Vergi › KDV Mahsup Fişi"]);
+    assert.deepEqual([offset.baslik, offset.belirgin, offset.git.ekran], ["Önce Aralık Mahsubunu Yapın", true, "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur"]);
     assert.match(out.uyarir.at(-1).metin, /üzerinden 10 gün geçti/);
     for (const row of out.uyarir) {
       assert.ok(row.neOldu && row.neden && row.neYapmali?.length && row.nereye?.ekran, `${row.kod}: dört alan`);

@@ -1,0 +1,33 @@
+// KTA-2 (c) G1 okuma: FILE (sqlite) ROOT kodunda açılır (test/devir-d4a13-o1.test.mjs read() AYNEN): Cari Mizanı / Hesap 120 (30.06, 30.11, 31.12), kilitli dönemin Cari Ekstresi'nin açılış
+// satırları, cari kartında Excel açılışının günü, bakiye, Mutabakat. Kullanım: ROOT=<kod> FILE=<sqlite> node g1-oku.mjs
+import { copyFileSync, mkdirSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+const ROOT = process.env.ROOT;
+const { boot, must } = await import(`${ROOT}/test/banka-210-ortak.mjs`);
+const NAME = "Haziran Öğrencisi";
+const root = mkdtempSync(path.join(tmpdir(), "kta2-g1o-"));
+const dataDir = path.join(root, "data");
+mkdirSync(dataDir, { recursive: true });
+copyFileSync(process.env.FILE, path.join(dataDir, "destekofis.sqlite"));
+const side = await boot({ dataDir, backupDir: path.join(root, "backups"), now: { time: "2026-12-05T10:00:00+03:00", fixed: true }, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+await side.app.context.ledger?.snapshots?.runPending?.();
+const api = side.api;
+const out = { ROOT, FILE: path.basename(process.env.FILE), TZ: process.env.TZ || "" };
+for (const to of ["2026-06-30", "2026-11-30", "2026-12-31"]) {
+  const q = `from=2026-01-01&to=${to}`;
+  const cari = (await must("Cari Mizanı", api.get(`/api/workspace/report-center/mizan?${q}`))).rows.find(row => row[1] === NAME);
+  const hesap = (await must("Hesap Planı Mizanı", api.get(`/api/workspace/report-center/hesap-mizani?${q}`))).rows.find(row => row[0] === "120");
+  out[to] = { cari: [cari?.[4], cari?.[5], cari?.[6]], hesap120: [hesap?.[3], hesap?.[4], hesap?.[5]] };
+}
+const account = (await must("cariler", api.get("/api/workspace/accounts?status=all"))).accounts.find(row => row.name === NAME);
+const ekstre = await must("Cari Ekstre", api.get(`/api/workspace/report-center/cari-ekstre?from=2026-01-01&to=2026-11-30&account=${account.id}`));
+out.ekstreAcilis = ekstre.rows.filter(row => /Açılış/.test(String(row[1]))).map(row => [row[0], row[1], row[4]]);
+const card = await must("cari kartı", api.get(`/api/workspace/accounts/${account.id}`));
+out.acilisGunu = (card.ledger || []).filter(line => line.kind === "plan-in").map(line => line.date);
+out.bakiye = account.balance;
+const integ = await must("Mutabakat", api.get("/api/workspace/ledger/integrity"));
+out.mutabakat = (integ.failures || []).map(item => [item.code, item.difference ?? null]);
+await side.server.close();
+console.log(JSON.stringify(out));
+process.exit(0);

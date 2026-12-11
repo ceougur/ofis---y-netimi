@@ -1,0 +1,208 @@
+{
+ "aciklama": "K-D 3 uzman (4): arşiv K miktarı ve değeri = yeni yıl açılış miktarı ve değeri, ÜRÜN ÜRÜN (yalnız toplam değil).",
+ "ad": "s150-kd3-stok-urun-urun-devir",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "devir/acilis/eksi_stok": [
+    "U3"
+   ],
+   "devir/acilis/stok": {
+    "U1": {
+     "deger": 7500,
+     "miktar": "5"
+    },
+    "U2": {
+     "deger": 10000,
+     "miktar": "3"
+    },
+    "U3": {
+     "deger": 0,
+     "miktar": "-2"
+    }
+   },
+   "devir/arsiv_kapanis/153": 17500,
+   "devir/yeni_acilis/153": 17500,
+   "dg/toplam": 17500,
+   "dg/urunler/U1/deger": 7500,
+   "dg/urunler/U1/miktar": "5",
+   "dg/urunler/U2/deger": 10000,
+   "dg/urunler/U2/miktar": "3",
+   "dg/urunler/U3/deger": 0,
+   "dg/urunler/U3/miktar": "-2",
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "uzman (4)",
+  "M5",
+  "M-07",
+  "N-01",
+  "N-09",
+  "KG-9",
+  "KG-10",
+  "§11.4"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "kalemler": [
+    {
+     "birim_maliyet": 1000,
+     "miktar": 10,
+     "urun": "U1"
+    },
+    {
+     "birim_maliyet": "10000/3",
+     "miktar": 6,
+     "urun": "U2"
+    },
+    {
+     "birim_maliyet": 500,
+     "miktar": 4,
+     "urun": "U3"
+    }
+   ],
+   "tarih": "2026-01-01",
+   "tur": "stok_acilis"
+  },
+  {
+   "K": 0,
+   "M": 20000,
+   "cari": "T1",
+   "fatura_turu": "stok",
+   "id": "A1",
+   "kalemler": [
+    {
+     "miktar": 10,
+     "urun": "U1"
+    }
+   ],
+   "tarih": "2026-03-01",
+   "tur": "alis_faturasi"
+  },
+  {
+   "K": 0,
+   "M": 50000,
+   "cari": "C1",
+   "id": "F1",
+   "kalemler": [
+    {
+     "miktar": 15,
+     "urun": "U1"
+    }
+   ],
+   "tarih": "2026-04-01",
+   "tur": "satis_faturasi"
+  },
+  {
+   "K": 0,
+   "M": 30000,
+   "cari": "C1",
+   "id": "F2",
+   "kalemler": [
+    {
+     "miktar": 3,
+     "urun": "U2"
+    }
+   ],
+   "tarih": "2026-05-01",
+   "tur": "satis_faturasi"
+  },
+  {
+   "K": 0,
+   "M": 10000,
+   "cari": "C1",
+   "id": "F3",
+   "kalemler": [
+    {
+     "miktar": 6,
+     "urun": "U3"
+    }
+   ],
+   "tarih": "2026-06-01",
+   "tur": "satis_faturasi"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "devir",
+   "tur": "devir"
+  },
+  {
+   "ad": "dg",
+   "rapor": "degerleme",
+   "tarih": "2027-01-01",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

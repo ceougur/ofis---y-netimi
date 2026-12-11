@@ -5,6 +5,7 @@
 // v2.0.17 (müşteri): Kasa penceresi YALNIZ NAKİT akışını gösterir; elle girişte yol seçilmez (nakit). Havale/EFT, POS ve
 // kredi kartı hareketleri cari, fatura, taksit, stok ve çek ekranlarından gelir ve Raporlar → Banka ve POS Hareketleri'nde
 // görünür. Kasa ile banka arasındaki para geçişi "transfer"dir: tek işlemde iki bağlı hareket (nakit tarafı + banka tarafı).
+import { assertNotDevirRow, devirRunOf } from "../lib/devir/kurallar.mjs";
 import { cashPdf, cashPdfName, rangeLabel } from "../lib/cash-report.mjs";
 import { createReportHeader } from "../lib/report-header.mjs";
 import { HttpError, limited, ok, readJson, sendBuffer, text } from "../lib/http.mjs";
@@ -159,11 +160,14 @@ export function registerCashRoutes(router, context) {
       const at = rowsInOrder.findIndex(entry => entry.date === opening.date);
       if (at < firstOfDay) rowsInOrder.splice(at, 0, ...rowsInOrder.splice(firstOfDay, 1));
     }
+    // 2.5.2 D4a tur 1 — DEVİRLİ = DEVİRSİZ: yıl sonu devrinin Kasa açılışı (cash_entries.devir_run dolu; K+1 gün başı) devirsiz dosyada K+1'den önceki hareketlerin toplamıdır →
+    // dönem K+1'de (ya da açılış gününde) başlıyorsa "Devir" satırına girer, dönem giriş / çıkışına GİRMEZ. Kullanıcının kendi Kasa açılışı (devir_run boş) bugünkü gibi (03.10.2026).
+    const devirOpenings = new Set(store.all("SELECT id FROM cash_entries WHERE devir_run <> ''").map(row => row.id));
     for (const entry of rowsInOrder) {
       const signed = entry.kind === "in" ? entry.amount : -entry.amount;
       balance = roundMoney(balance + signed);
       totals[entry.kind] = roundMoney(totals[entry.kind] + entry.amount);
-      if (from && entry.date < from) {
+      if (from && (entry.date < from || (entry.date === from && entry.source === "manual" && devirOpenings.has(entry.id)))) {
         opening = balance;
         continue;
       }
@@ -333,6 +337,8 @@ export function registerCashRoutes(router, context) {
     }
     context.period?.assertOpen(existing.date, "Kasa açılışı");
     if (existing.date === entry.date && Math.abs(roundMoney(existing.amount) - entry.amount) < 0.005) return ok(res, { id: existing.id, created: false, unchanged: true, opening: { ...entry, id: existing.id } });
+    // 2.5.2 D4a tur 2 (BM-DKDV (1); eksik yol): Kasa → Açılış Bakiyesi formu (değişiklik varsa) devrin yazdığı kasa açılışını (is_opening + devir_run) değiştiremez — DEVİR NEDEN DURDU düzeni.
+    assertNotDevirRow({ devirRun: devirRunOf(store, "cash_entries", existing.id) }, { what: "Kasa açılış bakiyesi", date: existing.date, amountMinor: Math.round(roundMoney(existing.amount) * 100) });
     // BİRLEŞİK TUR 3 (YAN-A): form açıldıktan sonra açılış değiştiyse (ya da form açılışsızken açıldıysa) 409 — Kasa "Uyar" sorusundan ÖNCE (eskimiş formla önce
     // yanıltıcı Kasa sorusu, sonra kilit iletisi çıkmasın). "Değişiklik yok" kısa yolu önce: gövde güncel açılışla aynıysa hiçbir şey yazılmaz (yinelenen istek de
     // buraya düşer).
@@ -496,6 +502,8 @@ export function registerCashRoutes(router, context) {
     const user = auth.requirePermission(req, "cash.manage");
     // Gövde okunmadan önceki denetimler yalnız erken yanıt içindir (yok / Vergi Ödemesi / kilitli dönem); karar aşağıda işlemin İÇİNDE güncel satırla yinelenir.
     const opened = existing(params.id);
+    // 2.5.2 D4a tur 1 — devir satırı koruması (lib/devir/kurallar.mjs; tasarım §4.4 madde 3): devrin yazdığı açılış satırı normal ekrandan değişmez.
+    assertNotDevirRow({ devirRun: devirRunOf(store, "cash_entries", opened.id) }, { what: "Bu kasa hareketi", date: opened.date });
     assertNotTaxPayment(opened.id);
     context.period?.assertOpen(opened.date, "Bu kasa hareketi");
     const pairedAtOpen = Boolean(twinOf(opened));
@@ -569,6 +577,8 @@ export function registerCashRoutes(router, context) {
   router.delete("/api/workspace/cash/:id", async ({ req, res, params, url }) => {
     const user = auth.requirePermission(req, "cash.manage");
     const previous = existing(params.id);
+    // 2.5.2 D4a tur 1 — devir satırı koruması (lib/devir/kurallar.mjs; tasarım §4.4 madde 3): devrin yazdığı açılış satırı normal ekrandan değişmez.
+    assertNotDevirRow({ devirRun: devirRunOf(store, "cash_entries", previous.id) }, { what: "Bu kasa hareketi", date: previous.date });
     context.period?.assertOpen(previous.date, "Bu kasa hareketi");
     // 2.2.0 İz 1.3: Kasa açılışını yalnız yönetici siler.
     if (!previous.transferId && isCashOpeningId(store, previous.id)) requireOpeningAdmin(user);

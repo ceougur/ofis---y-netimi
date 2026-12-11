@@ -1,0 +1,82 @@
+[
+ {
+  "mutant": "M01-stok-listesi-suzgeci",
+  "dosya": "server/routes/stock.mjs",
+  "cikis": 1,
+  "durum": "ÖLDÜ (doğrudan)",
+  "cikti": "FARK 5\nokuma.stokListe: beklenen {\"Kağıt\":[16,80000],\"Toner\":[5,50000]} · gelen {\"Kağıt\":[12,60000],\"Toner\":[0,0]}\nokuma.stokToplam: beklenen 130000 · gelen 60000\nokuma.stokDurumu: beklenen {\"satir\":[\" | Kağıt | Ürün |  | 16 | Adet |  | 50,00 TL | 800,00 TL | \",\" | Toner | Ürün |  | 5 | Adet |  | 100,00 TL | 500,00 TL | \"],\"ozet\":[\"Kalem = 2\",\"Kritik = 0\",\"Tükenen = 0\",\"Eksi Stok = 0\",\"Stok Değeri = 1.300,00 TL\"]} · gelen {\"satir\":[\" | Kağıt | Ürün |  | 12 | Adet |  | 50,00 TL | 600,00 TL | \",\" | Toner | Ürün |  | 0 | Adet |  | 100,00 TL | 0,00 TL | Tükendi\"],\"ozet\":[\"Kalem = 2\",\"Kritik = 0\",\"Tükenen = 1\",\"Eksi Stok = 0\",\"Stok Değeri = 600,00 TL\"]}\nokuma.stokKategori: beklenen {\"satir\":[\"Kategorisiz | 2 | 0 | 0 | 0 | 1.300,00 TL\"],\"ozet\":[\"Kalem = 2\",\"Stok Değeri = 1.300,00 TL\"]} · gelen {\"satir\":[\"Kategorisiz | 2 | 0 | 1 | 0 | 600,00 TL\"],\"ozet\":[\"Kalem = 2\",\"Stok Değeri = 600,00 TL\"]}\nmutabakatKirmizi: beklenen [] · gelen [\"stock:qty\"]",
+  "sn": 1
+ },
+ {
+  "mutant": "M02-stok-degerleme-suzgeci",
+  "dosya": "server/lib/stock-valuation.mjs",
+  "cikis": 1,
+  "durum": "ÖLDÜ (doğrudan)",
+  "cikti": "FARK 1\nokuma.stokDegerleme: beklenen \"{\\\"donemBasiArtiAcilis\\\":130000,\\\"alis\\\":0,\\\"iade\\\":0,\\\"dss\\\":130000,\\\"smm\\\":0,\\\"negative\\\":[],\\\"clipped\\\":[],\\\"warnings\\\":[],\\\"urunler\\\":[[\\\"Kağıt\\\",16,80000,80000,50,\\\"ortalama\\\"],[\\\"Toner\\\",5,50000,50000,100,\\\"ortalama\\\"]]}\" · gelen \"{\\\"donemBasiArtiAcilis\\\":130000,\\\"alis\\\":0,\\\"iade\\\":0,\\\"dss\\\":60000,\\\"smm\\\":70000,\\\"negative\\\":[],\\\"clipped\\\":[],\\\"warnings\\\":[],\\\"urunler\\\":[[\\\"Kağıt\\\",12,80000,60000,50,\\\"ortalama\\\"],[\\\"Toner\\\",0,50000,0,100,\\\"ortalama\\\"]]}\"",
+  "sn": 1
+ },
+ {
+  "mutant": "M03-stok-ozet-suzgeci",
+  "dosya": "server/routes/report-center.mjs",
+  "cikis": 1,
+  "durum": "ÖLDÜ (doğrudan)",
+  "cikti": "FARK 1\nokuma.stokOzet: beklenen {\"satir\":[\" | Kağıt |  | Adet | 0 | 16 | 0 | 16 | 50,00 TL | 800,00 TL\",\" | Toner |  | Adet | 0 | 5 | 0 | 5 | 100,00 TL | 500,00 TL\"],\"ozet\":[\"Ürün = 2\",\"Dönem Sonu Değer = 1.300,00 TL\"]} · gelen {\"satir\":[\" | Kağıt |  | Adet | -4 | 16 | 0 | 12 | 50,00 TL | 600,00 TL\",\" | Toner |  | Adet | -5 | 5 | 0 | 0 | 100,00 TL | 0,00 TL\"],\"ozet\":[\"Ürün = 2\",\"Dönem Sonu Değer = 600,00 TL\"]}",
+  "sn": 1
+ },
+ {
+  "mutant": "M04-kullanici-raporu-suzgeci",
+  "dosya": "server/routes/workspace.mjs",
+  "cikis": 1,
+  "durum": "ÖLDÜ (doğrudan)",
+  "cikti": "FARK 1\nkullaniciRaporuTahsilat: beklenen 0 · gelen 1400",
+  "sn": 1
+ },
+ {
+  "mutant": "M05-kayit-tahsilatlari-suzgeci",
+  "dosya": "server/routes/report-center.mjs",
+  "cikis": 0,
+  "durum": "YAŞADI (doğrudan)",
+  "cikti": "FARK YOK",
+  "sn": 1
+ },
+ {
+  "mutant": "M06-stok-karti-suzgeci",
+  "dosya": "server/routes/stock.mjs",
+  "cikis": 1,
+  "durum": "ÖLDÜ (doğrudan)",
+  "cikti": "FARK 1\nokuma.kart: beklenen {\"toner\":{\"miktar\":5,\"hareket\":[\"2027-01-01 | in | 5 | 500\"]},\"kagit\":{\"miktar\":16,\"hareket\":[\"2027-01-01 | in | 16 | 800\"]}} · gelen {\"toner\":{\"miktar\":0,\"hareket\":[\"2027-01-01 | in | 5 | 500\"]},\"kagit\":{\"miktar\":12,\"hareket\":[\"2027-01-01 | in | 16 | 800\"]}}",
+  "sn": 1
+ },
+ {
+  "mutant": "M07-mutabakat-stok-iz-miktara",
+  "dosya": "server/lib/integrity.mjs",
+  "cikis": 1,
+  "durum": "ÖLDÜ (doğrudan)",
+  "cikti": "FARK 1\nmutabakatKirmizi: beklenen [] · gelen [\"stock:qty\"]",
+  "sn": 1
+ },
+ {
+  "mutant": "M08-iz-iki-kez-519",
+  "dosya": "server/lib/bank/pos-commission.mjs",
+  "cikis": 1,
+  "durum": "ÖLDÜ (doğrudan)",
+  "cikti": "FARK 1\nmutabakatKirmizi: beklenen [] · gelen [\"opening:519\"]",
+  "sn": 1
+ },
+ {
+  "mutant": "M09-iz-defterde-iki-kez",
+  "dosya": "server/routes/ledger.mjs",
+  "cikis": 1,
+  "durum": "ÖLDÜ (doğrudan)",
+  "cikti": "FARK 1\nmutabakatKirmizi: beklenen [] · gelen [\"gl:108\",\"gl:336\",\"ledger:rule-diff\",\"bank:sub:108.01\",\"bank:sub:108.02\"]",
+  "sn": 1
+ },
+ {
+  "mutant": "M17-calisma-alani-kayit-suzgeci",
+  "dosya": "server/routes/workspace.mjs",
+  "cikis": 1,
+  "durum": "ÖLDÜ (doğrudan)",
+  "cikti": "FARK 1\nstateKayit: beklenen 0 · gelen 2",
+  "sn": 1
+ }
+]

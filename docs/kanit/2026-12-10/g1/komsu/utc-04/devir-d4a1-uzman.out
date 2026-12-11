@@ -1,0 +1,90 @@
+TAP version 13
+# (node:10326) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10326) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a tur 1 — uzmanın ilk kabul testi (ekran / rapor) + S-UZ-1 + devir satırı koruması
+    # Subtest: ön koşul (veri tabanı, ders 3): devirli dosyada ≤K satır yok; açılış satırları devir_run ile; 02.01 tahsilat aynen; taban 31.12.2026
+    ok 1 - ön koşul (veri tabanı, ders 3): devirli dosyada ≤K satır yok; açılış satırları devir_run ile; 02.01 tahsilat aynen; taban 31.12.2026
+      ---
+      duration_ms: 1.387828
+      type: 'test'
+      ...
+    # Subtest: uzman: güncel açık bakiye 5.000 (cari kartı) — devirli = devirsiz
+    ok 2 - uzman: güncel açık bakiye 5.000 (cari kartı) — devirli = devirsiz
+      ---
+      duration_ms: 16.142362
+      type: 'test'
+      ...
+    # Subtest: uzman: Ocak tahsilatı 1.000 — Cari Bazında Tahsilat (ekran = PDF = Excel), açılış dahil DEĞİL; devirli = devirsiz
+    ok 3 - uzman: Ocak tahsilatı 1.000 — Cari Bazında Tahsilat (ekran = PDF = Excel), açılış dahil DEĞİL; devirli = devirsiz
+      ---
+      duration_ms: 66.605547
+      type: 'test'
+      ...
+    # Subtest: uzman: Cari Listesi'nin Tahsilat Dönemi (Bu Ay) 1.000 — açılış dahil DEĞİL; devirli = devirsiz
+    ok 4 - uzman: Cari Listesi'nin Tahsilat Dönemi (Bu Ay) 1.000 — açılış dahil DEĞİL; devirli = devirsiz
+      ---
+      duration_ms: 5.833686
+      type: 'test'
+      ...
+    # Subtest: uzman: yaşlandırma raporunda faturanın ASIL vadesi — Vade Gecikme 16 gün (20.12.2026 → 05.01.2027), 1–30 gün 5.000; devirli = devirsiz (ekran = PDF = Excel)
+    ok 5 - uzman: yaşlandırma raporunda faturanın ASIL vadesi — Vade Gecikme 16 gün (20.12.2026 → 05.01.2027), 1–30 gün 5.000; devirli = devirsiz (ekran = PDF = Excel)
+      ---
+      duration_ms: 66.540839
+      type: 'test'
+      ...
+    # Subtest: DEVİRLİ = DEVİRSİZ (Ocak): satış / tahsilat / ödeme ve Kasa / banka raporlarının özeti
+    ok 6 - DEVİRLİ = DEVİRSİZ (Ocak): satış / tahsilat / ödeme ve Kasa / banka raporlarının özeti
+      ---
+      duration_ms: 76.325412
+      type: 'test'
+      ...
+    # Subtest: devir satırı korunur (409 devir-row, DEVİR NEDEN DURDU iletisi): cari açılış satırı düzeltilemez / silinemez; veri tabanı aynen
+    ok 7 - devir satırı korunur (409 devir-row, DEVİR NEDEN DURDU iletisi): cari açılış satırı düzeltilemez / silinemez; veri tabanı aynen
+      ---
+      duration_ms: 14.518379
+      type: 'test'
+      ...
+    # Subtest: banka: açılış günü K+1 (01.01.2027), devir açılışı Açılışı Düzelt ile değişmez; devirden SONRA açılan hesabın kendi açılışı düzeltilir
+    ok 8 - banka: açılış günü K+1 (01.01.2027), devir açılışı Açılışı Düzelt ile değişmez; devirden SONRA açılan hesabın kendi açılışı düzeltilir
+      ---
+      duration_ms: 77.086836
+      type: 'test'
+      ...
+    1..8
+ok 1 - D4a tur 1 — uzmanın ilk kabul testi (ekran / rapor) + S-UZ-1 + devir satırı koruması
+  ---
+  duration_ms: 4131.839398
+  type: 'suite'
+  ...
+# (node:10326) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 11 — uzman verisi vade 30.11.2026: yaşlandırma asıl vadeyle 31–60 gün, iki devir seçeneğinde devirli = devirsiz
+    # Subtest: borc-alacak: Vade Gecikme 36, 1–30 gün 0, 31–60 gün 5.000; satır ('Faturasız' dışında) devirli = devirsiz
+    ok 1 - borc-alacak: Vade Gecikme 36, 1–30 gün 0, 31–60 gün 5.000; satır ('Faturasız' dışında) devirli = devirsiz
+      ---
+      duration_ms: 7.735273
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Vade Gecikme 36, 1–30 gün 0, 31–60 gün 5.000; satır ('Faturasız' dışında) devirli = devirsiz
+    ok 2 - sadece-bakiye: Vade Gecikme 36, 1–30 gün 0, 31–60 gün 5.000; satır ('Faturasız' dışında) devirli = devirsiz
+      ---
+      duration_ms: 11.371818
+      type: 'test'
+      ...
+    1..2
+ok 2 - D4a TUR 11 — uzman verisi vade 30.11.2026: yaşlandırma asıl vadeyle 31–60 gün, iki devir seçeneğinde devirli = devirsiz
+  ---
+  duration_ms: 6414.746994
+  type: 'suite'
+  ...
+1..2
+# tests 10
+# suites 2
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11054.859611

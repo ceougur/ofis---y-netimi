@@ -1,0 +1,68 @@
+{
+  "ad": "d4a7-taban-bekleyen-sinifi-UTC",
+  "komut": "node --test --test-concurrency=1 test/devir-d4a7-bekleyen-sinifi.test.mjs",
+  "commit": "d30be786e87ef015c22db519ec3a28976afaf037",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T22:39:14.977Z",
+  "sure_sn": 4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 8,
+    "gecen": 1,
+    "basarisiz": 7,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 7 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 7 — İş 2: 'bekleyen' sınıfı kalktı; Ocak'ta eski yıl faturasına çek / nakit / havale ile Kapatılacak Fatura ve Mahsup Et olan şirkette takas DURMAZ › kuru koşu 'done' ve BÜTÜN değişmezler yeşil (tabanda: mutabakat-yeni-yil › invoice:offset 'evrak bağı …')",
+      "konum": "test/devir-d4a7-bekleyen-sinifi.test.mjs:98:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 7 — İş 2: 'bekleyen' sınıfı kalktı; Ocak'ta eski yıl faturasına çek / nakit / havale ile Kapatılacak Fatura ve Mahsup Et olan şirkette takas DURMAZ › 'bekleyen' sınıfı YOK: kuru koşunun her değişmezi kabul koşulu (tabanda üçü kabul false: yeni-k-oncesi-madde, devirli-devirsiz-bekleyen, mutabakat-yeni-yil)",
+      "konum": "test/devir-d4a7-bekleyen-sinifi.test.mjs:104:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 7 — İş 2: 'bekleyen' sınıfı kalktı; Ocak'ta eski yıl faturasına çek / nakit / havale ile Kapatılacak Fatura ve Mahsup Et olan şirkette takas DURMAZ › takas ölçüm kancası OLMADAN 'done' (tabanda: Devir Denetimi Tutmadı — Mutabakat Testi (Yeni Yıl))",
+      "konum": "test/devir-d4a7-bekleyen-sinifi.test.mjs:110:3",
+      "hata": "[{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Hazırlanan kopyalarda devrin denetimi tutmadı: Mutabakat Testi (Yeni Yıl).\",\"neden\":\"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil; fark devrin hesabında.\",\"neYapmali\":[\"Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.\",\"Devir Raporu'nu (PDF) destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"Hazırlanan kopyalarda devrin denetimi tutmadı: Mutabakat Testi (Yeni Yıl). Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil; fark devrin hesabında. Yapılacaklar: (1) Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin. (2) Devir Raporu'nu (PDF) destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor. Gidilecek yer: Devir Raporu. Verileriniz değişmedi; hazırlanan kopyalar silindi.\",\"guvence\":\"Verileriniz değişmedi; hazırlanan kopyalar silindi.\"}] · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    },
+    {
+      "ad": "D4a TUR 7 — İş 2: 'bekleyen' sınıfı kalktı; Ocak'ta eski yıl faturasına çek / nakit / havale ile Kapatılacak Fatura ve Mahsup Et olan şirkette takas DURMAZ › yeni yılın Mutabakat'ı yeşil; çekin bağı aynı carinin devir kalemine, K'de kapanmış faturaya bağlanan çek '' + arşiv başvurusu",
+      "konum": "test/devir-d4a7-bekleyen-sinifi.test.mjs:114:3",
+      "hata": "devir yapıldı"
+    },
+    {
+      "ad": "D4a TUR 7 — İş 2: 'bekleyen' sınıfı kalktı; Ocak'ta eski yıl faturasına çek / nakit / havale ile Kapatılacak Fatura ve Mahsup Et olan şirkette takas DURMAZ › devirli = devirsiz: Cari Listesi (bakiye, gecikmiş), K sonrası faturaların Ödenen / Açık / durumu, evrak listesi",
+      "konum": "test/devir-d4a7-bekleyen-sinifi.test.mjs:130:3",
+      "hata": "devir yapıldı"
+    },
+    {
+      "ad": "D4a TUR 7 — İş 2: 'bekleyen' sınıfı kalktı; Ocak'ta eski yıl faturasına çek / nakit / havale ile Kapatılacak Fatura ve Mahsup Et olan şirkette takas DURMAZ › yeni yılda devir kalemine bağlı çekle iş yapılır (Bankaya Tahsile Ver — kapıdan geçer) ve Mutabakat yeşil kalır",
+      "konum": "test/devir-d4a7-bekleyen-sinifi.test.mjs:139:3",
+      "hata": "devir yapıldı"
+    },
+    {
+      "ad": "D4a TUR 7 — İş 2: 'bekleyen' sınıfı kalktı; Ocak'ta eski yıl faturasına çek / nakit / havale ile Kapatılacak Fatura ve Mahsup Et olan şirkette takas DURMAZ › DİŞ (devirli): çekin bağı BAŞKA carinin devir kalemine ya da var olmayan devir kalemine yönelirse 'evrak bağı' KIRMIZI; geri yazılınca yeşil",
+      "konum": "test/devir-d4a7-bekleyen-sinifi.test.mjs:147:3",
+      "hata": "devir yapıldı"
+    }
+  ],
+  "ham_cikti": "../../../../home/user/ofis---y-netimi/.claude/worktrees/agent-a0a24a091783a92aa/docs/kanit/2026-12-03/d4a7-taban/2026-12-03/d4a7-taban-bekleyen-sinifi-UTC.log",
+  "klasor": "/dev/shm/d4a7-eski/kod",
+  "ham_cikti_sha256": "cc7edb359826788f7862353a47b9c19bd2e01251a66660ded66963f5fec53057",
+  "ham_cikti_bayt": 11029
+}

@@ -1,0 +1,16 @@
+#!/bin/bash
+# Ana oturum — KİLİT 4b-1 hız kabul ölçümü (ders 52/53): (1) fişli küçük veri 2.5.1'in gerçek koduyla (yük → flock -s), (2) ölçüm ABBA (flock -x).
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+H=$SP/k252-k4b1/hiz; Y=/dev/shm/k4b1-yeni; E=/dev/shm/k4b1-eski; KAY=/dev/shm/k4b1-olc/kaynak
+export HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/k4b1-tmp
+if [ ! -e $KAY/fis2/data ]; then
+  mkdir -p $KAY && cp $H/olc-veri.mjs $Y/test/fixtures/olc-veri.mjs || exit 1
+  ( cd $Y && flock -s -w 3600 $SP/olcum.lock timeout 1200 node test/fixtures/olc-veri.mjs $KAY ) > $H/veri.konsol 2>&1; rc=$?
+  rm -f $Y/test/fixtures/olc-veri.mjs
+  [ $rc = 0 ] || { echo "VERİ ÜRETİLEMEDİ ($rc)"; tail -5 $H/veri.konsol; exit 1; }
+fi
+cat $H/veri.konsol
+[ -z "$(git -C $Y status --porcelain | grep -vx '?? node_modules')" ] || { echo "YENİ KOPYA KİRLİ"; exit 4; }
+sleep 30
+cd /tmp && flock -x -w 3600 $SP/olcum.lock timeout 2400 bash $H/olc.sh $E $Y $H/hiz-$1.txt
+echo "ölçüm çıkış $?"; grep -a '^===\|MEDYAN' $H/hiz-$1.txt | cut -c1-120

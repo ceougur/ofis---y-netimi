@@ -163,6 +163,10 @@
   // carilere gitmesin.
   const explicitOnly = () => Boolean(view.paid) || applied.paid;
   const filterBody = () => ({ q: view.q, type: view.type, group: view.group, subgroup: view.subgroup, status: view.status, balance: view.balance });
+  // 2.5.2 BKT-1 (WhatsApp DÜŞÜK-1, BAŞ MİMAR KARARI 28.11 03:35): ekrandaki liste hangi sorguyla yüklendi (view.listQuery). Süzgeç / görünüm değişip yeni yanıt
+  // gelene kadar ekranda ESKİ liste durur (ör. Grup Özeti'nde "Bu Dönemde Ödeme Yapanlar" kaldırılıp Liste'ye geçilince ödeyenler); o arada "Tümüne WhatsApp" ve
+  // "süzgeçteki hepsini seç" görünmez / pasiftir — gönderim bugünkü süzgeçle ekranda olmayan carilere giderdi.
+  const listFresh = () => Boolean(view.list) && view.listQuery === String(query());
   const listPdfUrl = () => `/api/workspace/accounts/liste.pdf?${query()}&title=${encodeURIComponent(moduleName())}`;
   const listXlsxUrl = () => `/api/workspace/accounts/export.xlsx?${query()}&title=${encodeURIComponent(moduleName())}`;
   const groupPdfUrl = () => `/api/workspace/accounts/group-summary.pdf?${groupsQuery()}&title=${encodeURIComponent(moduleName())}`;
@@ -190,8 +194,9 @@
     }
     const offset = more && view.list ? view.list.accounts.length : 0;
     const limit = keep && view.list ? Math.min(5000, Math.max(PAGE, view.list.accounts.length)) : PAGE;
+    const sent = String(query());
     try {
-      const data = await HOF.api(`/api/workspace/accounts?${query()}&limit=${limit}&offset=${offset}`, keep ? { background: true } : {});
+      const data = await HOF.api(`/api/workspace/accounts?${sent}&limit=${limit}&offset=${offset}`, keep ? { background: true } : {});
       if (!load.current()) return load.retry();
       load.applied();
       view.listError = "";
@@ -199,6 +204,7 @@
       if (keep && sign === view.listSign && view.mode === "list") return;
       view.listSign = sign;
       view.list = more && view.list ? { ...data, accounts: [...view.list.accounts, ...data.accounts] } : data;
+      if (!more) view.listQuery = sent;
       // Süzgeç değişince seçim sıfırlanır (görünmeyen cari seçili kalmasın; yanlış kişiye plan açılmasın).
       if (!more) {
         const visible = new Set(view.list.accounts.map(item => item.id));
@@ -245,6 +251,40 @@
     }
     if (view.mode === "list" && view.display === "groups") renderGroups();
   }
+  // 2.5.2 BKT-1: Tarih Aralığı kutusunda yazım sürerken (odak dönem satırının tarih kutusunda) pencere yeniden çizilse de dönem satırı KURULMAZ — kutu yeni düğüm
+  // olunca yarım yazılan bölümler ve imleç kayboluyordu (kullanıcı 30.11.2026, "YILI YAZARKEN BAŞA ATLIYOR"). Satırın değişen parçaları (bekleyen seçim ipucu,
+  // kutuların min / max'ı) yerinde güncellenir. Dönem seçicisi / kutucuk değişince (odak orada) satır olağan biçimde yeniden kurulur (Tarih Aralığı kutuları çıkar).
+  const PERIOD_DATES = "input[data-period-from], input[data-period-to]";
+  let periodDates = null;
+  const swapPeriod = (root, html) => {
+    const active = document.activeElement;
+    const bar = root.querySelector(".hof-acc-period");
+    // Satır yalnız yapısı aynı kalıyorsa korunur: seçici hâlâ Tarih Aralığı'nda ve kutucuk durumu çizilecekle aynı (seçici / kutucuk odak dışından — ör. klavyesiz
+    // değiştirildiyse satır yeniden kurulur, Tarih Aralığı kutuları kalkar ya da gelir).
+    const same = view.period === "range" && bar?.querySelector("select[data-period]")?.value === "range" && Boolean(bar.querySelector("input[data-paid]")?.checked) === Boolean(view.paid);
+    if (!(same && active && root.contains(active) && active.matches?.(`.hof-acc-period :is(${PERIOD_DATES})`))) return HOF.swap(root, html);
+    HOF.swapKeeping(root, html, ".hof-acc-period", { pending: false });
+    const live = root.querySelector(".hof-acc-period");
+    const template = document.createElement("template");
+    template.innerHTML = periodBar();
+    const fresh = template.content.querySelector(".hof-acc-period");
+    if (!live || !fresh || live === fresh) return;
+    for (const sel of ["input[data-period-from]", "input[data-period-to]"]) {
+      const was = live.querySelector(sel);
+      const now = fresh.querySelector(sel);
+      if (!was || !now) continue;
+      for (const attr of ["min", "max"]) {
+        const value = now.getAttribute(attr);
+        if (value === null) was.removeAttribute(attr);
+        else if (was.getAttribute(attr) !== value) was.setAttribute(attr, value);
+      }
+    }
+    const hint = live.querySelector("[data-period-pending]");
+    const next = fresh.querySelector("[data-period-pending]");
+    if (hint && next) hint.textContent = next.textContent;
+    else if (hint) hint.remove();
+    else if (next) live.appendChild(next);
+  };
   const render = () => (view.display === "groups" ? renderGroups() : renderList());
   const reload = () => (view.display === "groups" ? loadGroups() : loadList());
 
@@ -305,12 +345,15 @@
     modal.dialog.addEventListener("click", onClick);
     modal.dialog.addEventListener("change", onChange);
     modal.dialog.addEventListener("input", onInput);
+    // 2.5.2 BKT-1: Tarih Aralığı kutuları elle yazılırken ara değerlerde (0002 …) uygulanmaz; tam tarihte (son tuştan 700 ms sonra), Enter'da ya da kutudan çıkınca.
+    periodDates = HOF.dateEntry(modal.dialog, PERIOD_DATES, applyPeriodDate);
     modal.dialog.addEventListener("keydown", event => {
       const row = event.target.closest?.("tr[data-account]");
       if (row && event.key === "Enter" && view.mode === "list") loadAccount(row.dataset.account);
-      // 2.5.1 Mİ-2: Grup Özeti satırında Enter → Liste o gruba süzülür.
+      // 2.5.1 Mİ-2: Grup Özeti satırında Enter → Liste o gruba süzülür. 2.5.2 BKT-1 (UI/UX 2.5.1 DÜŞÜK): satırdaki ▸ düğmesinin Enter'ı satıra uygulanmaz —
+      // düğmenin kendi tıklaması alt grupları açar (önce Liste'ye geçiyordu).
       const groupRowEl = event.target.closest?.("tr[data-group-row]");
-      if (groupRowEl && event.key === "Enter" && view.mode === "list" && view.display === "groups") openGroupInList(groupRowEl.dataset.groupRow, groupRowEl.dataset.subgroupRow || "");
+      if (groupRowEl && event.key === "Enter" && !event.target.closest("button") && view.mode === "list" && view.display === "groups") openGroupInList(groupRowEl.dataset.groupRow, groupRowEl.dataset.subgroupRow || "");
     });
     if (accountId) loadAccount(accountId);
     else {
@@ -343,7 +386,7 @@
     const wa = HOF.whatsapp
       ? count
         ? '<button type="button" class="hof-button hof-button-small hof-whatsapp" data-act="waStatement" title="Seçilen carilere kişiye özel ekstreyi WhatsApp ile gönder">WhatsApp Ekstre</button><button type="button" class="hof-button hof-button-small hof-button-ghost hof-whatsapp" data-act="waMessage" title="Seçilen carilere toplu WhatsApp mesajı yaz">WhatsApp Mesaj</button>'
-        : total && !explicitOnly()
+        : total && !explicitOnly() && listFresh()
           ? `<button type="button" class="hof-button hof-button-small hof-button-ghost hof-whatsapp" data-act="waStatement" title="Süzgeçteki ${total} cariye ekstre">Tümüne WhatsApp Ekstre</button><button type="button" class="hof-button hof-button-small hof-button-ghost hof-whatsapp" data-act="waMessage" title="Süzgeçteki ${total} cariye mesaj">Tümüne WhatsApp Mesaj</button>`
           : ""
       : "";
@@ -357,6 +400,8 @@
   // WhatsApp toplu gönderim: seçim varsa seçilenler, yoksa süzgeçteki carilerin hepsi.
   function bulkWhatsapp(kind) {
     const count = selectedCount();
+    // 2.5.2 BKT-1 (WhatsApp DÜŞÜK-1): "süzgeçteki hepsi" ancak ekrandaki liste bugünkü süzgeçle yüklendiyse — yoksa istek ekranda görünmeyen carilere giderdi.
+    if ((!count || view.selectAll) && !listFresh()) return HOF.toast("Liste yeni süzgeçle yükleniyor; bitince yeniden deneyin.", { type: "info" });
     const selection = count && !view.selectAll ? { ids: [...view.selected] } : view.selectAll ? allSelection() : { all: true, ...filterBody() };
     const total = count || view.list?.total || 0;
     HOF.whatsapp?.open({
@@ -386,7 +431,7 @@
     };
     const allChecked = (view.selectAll && !view.excluded.size) || (!view.selectAll && data && data.accounts.length && data.accounts.every(item => view.selected.has(item.id)));
     const total = data?.total ?? data?.accounts.length ?? 0;
-    HOF.swap(root, `<div class="hof-cash-bar">${statusTabs()}${displayTabs()}
+    swapPeriod(root, `<div class="hof-cash-bar">${statusTabs()}${displayTabs()}
       <div class="hof-cash-add">${manage ? `<button type="button" class="hof-button hof-button-small" data-act="new">+ Yeni Cari</button><button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="import" title="Excel dosyasından ya da Google Sheets’ten carileri tek seferde aç (taksit sorulmaz)">Excel / Sheets’ten Yükle</button>` : ""}</div></div>
       <div class="hof-plans-filters hof-acc-filters"><input type="search" data-filter="q" value="${esc(view.q)}" placeholder="Ad, telefon, cari no, adres, ek alan ara…" aria-label="Ara"><select data-filter="type" aria-label="Tür"><option value="">Tüm Türler</option>${Object.entries(TYPES).map(([id, label]) => `<option value="${id}" ${id === view.type ? "selected" : ""}>${label}</option>`).join("")}</select>${groupOptions()}<select data-filter="balance" aria-label="Bakiye">${BALANCES.map(([id, label]) => `<option value="${id}" ${id === view.balance ? "selected" : ""}>${label}</option>`).join("")}</select><select data-filter="sort" aria-label="Sıralama">${SORTS.map(([id, label]) => `<option value="${id}" ${id === view.sort ? "selected" : ""}>${label}</option>`).join("")}</select>${outputs(listPdfUrl(), HOF.outputButton({ kind: "xlsx", href: listXlsxUrl(), what: "Cari Listesi", tip: "Ekrandaki listeyi (ek alanlarıyla) Excel olarak indir", attrs: "data-xlsx" }))}</div>
       ${periodBar()}
@@ -396,7 +441,7 @@
         !data
           ? HOF.listPending(view.listError)
           : data.accounts.length
-            ? `<table class="hof-table hof-cash-table hof-plans-table hof-acc-table"><thead><tr>${planning ? `<th class="hof-acc-check"><input type="checkbox" data-select-all aria-label="${explicitOnly() ? "Ekrandaki carileri seç" : `Süzgeçteki ${total} carinin hepsini seç`}" title="${explicitOnly() ? "Ekrandaki carileri seç" : `Süzgeçteki ${total} carinin hepsini seç`}" ${allChecked ? "checked" : ""}></th>` : ""}<th class="hof-plan-no">No</th><th>Cari</th><th class="num">Borç</th><th class="num">Alacak</th><th class="num">Bakiye</th>${data.period ? '<th class="num">Tahsilat</th>' : ""}<th>Taksit</th></tr></thead><tbody>${data.accounts.map(row).join("")}</tbody></table>${data.hasMore ? `<div class="hof-more"><button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="more">Daha Fazla Göster · ${total - data.accounts.length} cari daha</button></div>` : ""}`
+            ? `<table class="hof-table hof-cash-table hof-plans-table hof-acc-table"><thead><tr>${planning ? `<th class="hof-acc-check"><input type="checkbox" data-select-all aria-label="${explicitOnly() ? "Ekrandaki carileri seç" : `Süzgeçteki ${total} carinin hepsini seç`}" title="${explicitOnly() ? "Ekrandaki carileri seç" : `Süzgeçteki ${total} carinin hepsini seç`}" ${allChecked ? "checked" : ""}${explicitOnly() || listFresh() ? "" : " disabled"}></th>` : ""}<th class="hof-plan-no">No</th><th>Cari</th><th class="num">Borç</th><th class="num">Alacak</th><th class="num">Bakiye</th>${data.period ? '<th class="num">Tahsilat</th>' : ""}<th>Taksit</th></tr></thead><tbody>${data.accounts.map(row).join("")}</tbody></table>${data.hasMore ? `<div class="hof-more"><button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="more">Daha Fazla Göster · ${total - data.accounts.length} cari daha</button></div>` : ""}`
             : `<p class="hof-empty">${filtered || view.status !== "all" ? "Bu süzgeçte cari yok." : "Henüz cari yok."}${manage && !filtered ? " <b>+ Yeni Cari</b> ile tek kart açın ya da <b>Excel / Sheets’ten Yükle</b> ile listenizi bir kerede aktarın." : ""}</p>`
       }</div>
       <p class="hof-edit-meta">Bakiye = borç − alacak. <b class="hof-acc-balance is-debtor">Borçlu</b> (yeşil): bakiye borç tarafında; <b class="hof-acc-balance is-creditor">Alacaklı</b> (kırmızı): bakiye alacak tarafında. Taksit planları carinin borcuna, taksit tahsilatları alacağına yazılır. Tahsilat ve ödemeler Kasa’ya düşer.</p>
@@ -418,16 +463,19 @@
     return `<div class="hof-acc-period" role="group" aria-label="Tahsilat dönemi"><span class="hof-acc-period-label" data-period-label>Tahsilat Dönemi:</span><select data-period aria-label="Tahsilat dönemi">${PERIODS.filter(([id]) => id || view.display === "list").map(([id, label]) => `<option value="${id}" ${id === view.period ? "selected" : ""}>${label}</option>`).join("")}</select>${range}${paid}${hint}</div>`;
   };
   const periodText = period => (period ? `${period.label}${period.from === period.to ? ` · ${HOF.formatDate(period.from)}` : ` · ${HOF.formatDate(period.from)} – ${HOF.formatDate(period.to)}`}` : "");
-  // Tahsilat hücresi: toplam + sıfır olmayan yollar (ekran = PDF / Excel'deki sütunlar); önceden ödenen ayrı satırda, toplama karışmaz.
+  // Tahsilat hücresi: toplam + sıfır olmayan yollar (ekran = PDF / Excel'deki sütunlar); önceden ödenen (Excel'den gelen açılış) ayrı satırda, kırılım olarak — toplama
+  // DAHİL (2.5.2 S-BKT2-1 = A; sunucu list() withOpening).
   const collectedHtml = collected => {
     if (!collected) return "";
     const parts = WAYS.filter(([way]) => collected[way] > 0.005).map(([way, label]) => `${label} ${money(collected[way])}`);
     const opening = collected.opening > 0.005 ? `<small class="hof-muted" data-collected-opening>${esc(OPENING_LABEL)} ${esc(money(collected.opening))}</small>` : "";
     return `${collected.total > 0.005 ? `<b class="hof-cash-in">${esc(money(collected.total))}</b>` : `<span class="hof-muted">${esc(money(0))}</span>`}${parts.length ? `<small>${esc(parts.join(" · "))}</small>` : ""}${opening}`;
   };
+  // 2.5.2 S-GRT-1 = A (kullanıcı 03.12.2026 05:55 UTC) ve S-BKT2-1 = A (kullanıcı 03.12.2026 11:15 UTC): Liste'nin ve Grup Özeti'nin Tahsilat'ı Excel'den gelen açılışı
+  // İÇERİR (sunucu list() — tek kural); açılış ipucunda kırılım olarak ayrıca yazılır.
   const collectedKpi = data => {
     const c = data.totals.collected;
-    const tip = [...WAYS.filter(([way]) => way !== "other" || c.other > 0.005).map(([way, label]) => `${label} ${money(c[way])}`), ...(c.opening > 0.005 ? [`${OPENING_LABEL} ${money(c.opening)} (tahsilata dahil değil)`] : [])].join(" · ");
+    const tip = [...WAYS.filter(([way]) => way !== "other" || c.other > 0.005).map(([way, label]) => `${label} ${money(c[way])}`), ...(c.opening > 0.005 ? [`${OPENING_LABEL} ${money(c.opening)} (tahsilata dahil)`] : [])].join(" · ");
     return `<div class="hof-acc-collected" data-collected-kpi title="${esc(tip)}"><strong>${esc(money(c.total))}</strong><span>Tahsilat · ${esc(periodText(data.period))} · ${(data.totals.collectedCount ?? 0).toLocaleString("tr-TR")} cari</span></div>`;
   };
   // Grup Özeti'nin sütunları (sunucunun PDF / Excel'iyle aynı kural: Diğer ve Önceden Ödenen yalnız değer varsa).
@@ -462,14 +510,14 @@
         : `<p class="hof-empty">Bu süzgeçte cari yok.</p>`
       : HOF.listPending(view.groupsError);
     const empty = data && data.totals.collected.total <= 0.005 && data.groups.length ? `<p class="hof-inline-note" data-groups-empty-period>${esc(periodText(data.period))} döneminde tahsilat yok; başka bir dönem seçin.</p>` : "";
-    HOF.swap(root, `<div class="hof-cash-bar">${statusTabs()}${displayTabs()}
+    swapPeriod(root, `<div class="hof-cash-bar">${statusTabs()}${displayTabs()}
       <div class="hof-cash-add">${manage ? `<button type="button" class="hof-button hof-button-small" data-act="new">+ Yeni Cari</button>` : ""}</div></div>
       <div class="hof-plans-filters hof-acc-filters"><input type="search" data-filter="q" value="${esc(view.q)}" placeholder="Ad, telefon, cari no, adres, ek alan ara…" aria-label="Ara"><select data-filter="type" aria-label="Tür"><option value="">Tüm Türler</option>${Object.entries(TYPES).map(([id, label]) => `<option value="${id}" ${id === view.type ? "selected" : ""}>${label}</option>`).join("")}</select><select data-filter="balance" aria-label="Bakiye">${BALANCES.map(([id, label]) => `<option value="${id}" ${id === view.balance ? "selected" : ""}>${label}</option>`).join("")}</select>${office().outputButtons ? office().outputButtons(groupPdfUrl(), "groups", "", "Cari Grup Özeti").replace(/<\/span>$/, `${HOF.outputButton({ kind: "xlsx", href: groupXlsxUrl(), what: "Cari Grup Özeti", tip: "Grup Özeti'ni Excel olarak indir", attrs: "data-xlsx" })}</span>`) : ""}</div>
       ${periodBar()}
       ${data ? `<div class="hof-kpis hof-plans-kpis">${collectedKpi(data)}<div><strong>${esc((data.totals.count ?? 0).toLocaleString("tr-TR"))}</strong><span>Cari · ${data.groups.filter(row => row.kind === "group").length} grup</span></div></div>` : ""}
       ${empty}
       <div class="hof-cash-list">${table}</div>
-      <p class="hof-edit-meta">Satıra tıklayın (ya da Enter): Liste o gruba süzülmüş açılır. ▸ alt grupları gösterir. Tahsilat seçilen dönemde carilerden alınan paradır (nakit, POS, havale / EFT, çek, senet); Excel'den gelen önceden ödenen ayrı sütunda, tahsilata dahil değil. Carinin eski tahsilatı bugünkü grubunda sayılır.</p>
+      <p class="hof-edit-meta">Satıra tıklayın (ya da Enter): Liste o gruba süzülmüş açılır. ▸ alt grupları gösterir. Tahsilat seçilen dönemde carilerden alınan paradır (nakit, POS, havale / EFT, çek, senet ve Excel'den gelen önceden ödenen); önceden ödenen kendi sütununda da görünür, tahsilata dahildir. Carinin eski tahsilatı bugünkü grubunda sayılır.</p>
       <div class="hof-actions"><button type="button" class="hof-button" data-close>Kapat</button></div>`);
   }
   // Grup Özeti satırından Liste'ye: o grup (ve alt grup) süzgeciyle; durum, tür, arama, bakiye, dönem ve "ödeme yapanlar" korunur.
@@ -516,7 +564,13 @@
       const parts = [entry.dueDate ? `Vade ${HOF.formatDate(entry.dueDate)}` : "", entry.expectedDate ? `Beklenen Ödeme ${HOF.formatDate(entry.expectedDate)}` : "", Number.isFinite(left) ? (left > 0.004 ? `Kalan ${money(left)}` : "Kapandı") : ""].filter(Boolean);
       return `<small class="hof-acc-due" data-entry-due="${esc(entry.id)}">${esc(parts.join(" · "))}</small>`;
     };
-    const ledgerRow = line => `<tr class="is-${esc(line.kind)}"><td>${esc(HOF.formatDate(line.date))}</td><td><b>${esc(line.label)}${line.method ? ` <span class="hof-method-tag is-${esc(line.method)}"${entryById.get(line.id)?.cardRefund === true ? " data-card-refund" : ""}>${esc(HOF.methodLabel(line.method, line.kind === "in" || line.kind === "out" ? line.kind : "", { cardRefund: entryById.get(line.id)?.cardRefund === true }))}</span>` : ""}${line.receiptNo ? ` <span class="hof-plan-receipt">Makbuz ${esc(line.receiptNo)}</span>` : ""}${line.invoiceId && line.origin === "account" ? ` <a href="#" class="hof-plan-receipt" data-open-invoice="${esc(line.invoiceId)}" title="Bu kayıt seçilen faturayı kapatır">Faturaya Bağlı</a>` : ""}${line.refundOf && line.origin === "account" ? ` <span class="hof-plan-receipt" data-refund-of="${esc(line.refundOf)}" title="${esc(`Geri ödenen iade: ${entryById.get(line.id)?.refundLabel || "iade"}`)}">İadeye Bağlı</span>` : ""}${line.doubtfulNormal ? ` <span class="hof-plan-receipt" data-doubtful-normal title="Şüpheli alacaktan düşmedi; normal cari hesaba (120) işlendi">Normal Cariye İşlendi</span>` : entryById.get(line.id)?.doubtfulNormalPart > 0 ? ` <span class="hof-plan-receipt" data-doubtful-normal-part title="${esc(`Tahsilatın ${money(entryById.get(line.id).doubtfulNormalPart)} tutarı normal cari hesaba (120) işlendi; kalanı faturanın şüpheli alacaktaki payından (128) düştü`)}">Kısmen Normal Cariye İşlendi (${esc(money(entryById.get(line.id).doubtfulNormalPart))})</span>` : ""}</b>${line.note ? `<small>${esc(line.note)}</small>` : ""}${dueNote(line)}</td><td class="num">${line.debit ? esc(money(line.debit)) : ""}</td><td class="num">${line.credit ? esc(money(line.credit)) : ""}</td><td class="num">${balanceHtml(line.balance)}</td><td class="hof-cash-actions">${lineActions(line)}</td></tr>`;
+    // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d) (karar 28 = A "program bunu kayıtta yazar"): faturaya bağlı ödemenin, fatura kilitli dönemde kapandığı için faturaya yazılamayan kısmı (sunucu lockCut).
+    const lockCutNote = line => {
+      const cut = Number(entryById.get(line.id)?.lockCut) || 0;
+      if (!(cut > 0.004)) return "";
+      return `<small class="hof-muted" data-lock-cut="${esc(line.id)}">Bu ${line.kind === "out" ? "ödemenin" : "tahsilatın"} ${esc(money(cut))} tutarındaki kısmı, bağlı olduğu fatura kilitli dönemde kapandığı için vadesi en önce gelen açık borca gitti.</small>`;
+    };
+    const ledgerRow = line => `<tr class="is-${esc(line.kind)}"><td>${esc(HOF.formatDate(line.date))}</td><td><b>${esc(line.label)}${line.method ? ` <span class="hof-method-tag is-${esc(line.method)}"${entryById.get(line.id)?.cardRefund === true ? " data-card-refund" : ""}>${esc(HOF.methodLabel(line.method, line.kind === "in" || line.kind === "out" ? line.kind : "", { cardRefund: entryById.get(line.id)?.cardRefund === true }))}</span>` : ""}${line.receiptNo ? ` <span class="hof-plan-receipt">Makbuz ${esc(line.receiptNo)}</span>` : ""}${line.invoiceId && line.origin === "account" ? ` <a href="#" class="hof-plan-receipt" data-open-invoice="${esc(line.invoiceId)}" title="Bu kayıt seçilen faturayı kapatır">Faturaya Bağlı</a>` : ""}${line.refundOf && line.origin === "account" ? ` <span class="hof-plan-receipt" data-refund-of="${esc(line.refundOf)}" title="${esc(`Geri ödenen iade: ${entryById.get(line.id)?.refundLabel || "iade"}`)}">İadeye Bağlı</span>` : ""}${line.doubtfulNormal ? ` <span class="hof-plan-receipt" data-doubtful-normal title="Şüpheli alacaktan düşmedi; normal cari hesaba (120) işlendi">Normal Cariye İşlendi</span>` : entryById.get(line.id)?.doubtfulNormalPart > 0 ? ` <span class="hof-plan-receipt" data-doubtful-normal-part title="${esc(`Tahsilatın ${money(entryById.get(line.id).doubtfulNormalPart)} tutarı normal cari hesaba (120) işlendi; kalanı faturanın şüpheli alacaktaki payından (128) düştü`)}">Kısmen Normal Cariye İşlendi (${esc(money(entryById.get(line.id).doubtfulNormalPart))})</span>` : ""}</b>${line.note ? `<small>${esc(line.note)}</small>` : ""}${dueNote(line)}${lockCutNote(line)}</td><td class="num">${line.debit ? esc(money(line.debit)) : ""}</td><td class="num">${line.credit ? esc(money(line.credit)) : ""}</td><td class="num">${balanceHtml(line.balance)}</td><td class="hof-cash-actions">${lineActions(line)}</td></tr>`;
     const planRow = plan => `<tr data-open-plan="${esc(plan.id)}" tabindex="0" class="is-${esc(plan.state)}"><td class="hof-plan-no">${esc(plan.refNo || "")}</td><td><b>${esc(plan.name)}</b><small>${plan.itemCount ? `${plan.itemCount} taksit` : "Taksit kurulmadı"}${plan.next ? ` · sıradaki ${esc(HOF.formatDate(plan.next.dueDate))}` : ""}</small></td><td class="num">${esc(money(plan.totals.total))}</td><td class="num hof-cash-in">${esc(money(plan.totals.paid))}</td><td class="num${plan.totals.remaining > 0 ? " hof-cash-out" : ""}">${esc(money(plan.totals.remaining))}</td><td>${plan.status === "closed" ? '<span class="hof-plan-badge is-muted">Kapalı</span>' : plan.state === "overdue" ? `<span class="hof-plan-badge is-late">${plan.totals.overdueCount} taksit gecikti</span>` : plan.state === "done" ? '<span class="hof-plan-badge is-done">Tamamlandı</span>' : '<span class="hof-plan-badge is-info">Devam Ediyor</span>'}</td></tr>`;
     const caseCell = account.caseKey
       ? account.caseSource && HOF.datasetKey && account.caseSource !== HOF.datasetKey
@@ -563,6 +617,8 @@
       <div class="hof-plan-section"><h4>Hareketler <span>${account.ledger.length}</span></h4>${account.ledger.length ? `<span class="hof-plan-chips" role="group">${LEDGER_FILTERS.map(([id, label, check]) => `<button type="button" data-ledger-filter="${id}" aria-pressed="${String(id === view.ledgerFilter)}">${label} <b>${account.ledger.filter(check).length}</b></button>`).join("")}</span>` : ""}</div>
       <div class="hof-cash-list hof-plans-entries">${lines.length ? `<table class="hof-table hof-cash-table"><thead><tr><th>Tarih</th><th>İşlem</th><th class="num">Borç</th><th class="num">Alacak</th><th class="num">Bakiye</th><th></th></tr></thead><tbody>${lines.map(ledgerRow).join("")}</tbody><tfoot><tr><td></td><td>Toplam</td><td class="num hof-cash-out">${esc(money(sums.debit))}</td><td class="num hof-cash-in">${esc(money(sums.credit))}</td><td></td><td></td></tr></tfoot></table>` : account.ledger.length ? '<p class="hof-empty">Bu süzgeçte hareket yok.</p>' : '<p class="hof-empty">Henüz hareket yok. Tahsilat, borç, alacak ve ödeme burada, yürüyen bakiyeyle görünür.</p>'}</div>
       <div class="hof-actions"><button type="button" class="hof-button hof-button-ghost" data-act="back">Listeye Dön</button><button type="button" class="hof-button" data-close>Kapat</button></div>`);
+    // 2.5.2 D5 TUR 1 (BM-D4A9-5): devirli dosyada kartın hareketleri devir açılışından başlar; devredilmiş yılın hareketleri için 'bu dönem arşivde' notu (ortak yardımcı hof-devir.js).
+    HOF.devirArsiv?.not(root.querySelector(".hof-plans-entries"), { rapor: { tur: "cari", id: account.id } });
     loadAccountInvoices(account);
     loadDoubtful(account);
   }
@@ -1170,7 +1226,9 @@
         invoices = (data.invoices || [])
           // v2.0.23: taksitli fatura kendi taksit kartıyla kapanır; burada seçilemez (tahsilat kartın taksitine girilir).
           .filter(item => !item.kind.endsWith("_return") && !item.planId && item.open > 0.004)
-          .map(item => ({ value: item.id, label: `${item.kindLabel} ${item.displayNo} · ${HOF.formatDate(item.issueDate)} · açık ${money(item.open)}` }));
+          .map(item => ({ value: item.id, label: `${item.kindLabel} ${item.displayNo} · ${HOF.formatDate(item.issueDate)} · açık ${money(item.open)}` }))
+          // 2.5.2 D5 TUR 2: devirli dosyada devredilmiş yılın açık faturaları (devir kalemleri; satırları hof-invoices.js kurar — devirsiz dosyada boş).
+          .concat(HOF.invoices.devirKalemSecenekleri?.(data) || []);
       } catch {
         invoices = [];
       }
@@ -1983,16 +2041,25 @@
     if (button.dataset.editEntry) return editEntry(account, { entry: entryOf(button.dataset.editEntry) });
     if (button.dataset.deleteEntry) return deleteEntry(account, entryOf(button.dataset.deleteEntry));
   }
+  // 2.5.2 BKT-1 (kullanıcı 30.11.2026): Tarih Aralığı kutusu — HOF.dateEntry yalnız makul tam tarihi (ya da boşaltılmış kutuyu) bildirir. Pencere yeniden çizilir ama
+  // odak tarih kutusundayken dönem satırı korunur (swapPeriod); liste ancak iki uç tam ve başlangıç ≤ bitiş olunca yüklenir (bugünkü kural).
+  function applyPeriodDate(input) {
+    const key = input.matches("[data-period-from]") ? "from" : "to";
+    if (view[key] === input.value) return;
+    view[key] = input.value;
+    clearSelection();
+    render();
+    if (periodReady()) reload();
+  }
   function onChange(event) {
-    // 2.5.1 Mİ-2: dönem seçici, tarih aralığı ve "Bu Dönemde Ödeme Yapanlar".
-    const period = event.target.closest("select[data-period], input[data-period-from], input[data-period-to], input[data-paid]");
+    if (periodDates?.owns(event.target)) return;
+    // 2.5.1 Mİ-2: dönem seçici ve "Bu Dönemde Ödeme Yapanlar" (tarih kutuları yukarıda — applyPeriodDate).
+    const period = event.target.closest("select[data-period], input[data-paid]");
     if (period) {
       if (period.matches("select[data-period]")) {
         view.period = period.value;
         if (!view.period) view.paid = false;
-      } else if (period.matches("input[data-period-from]")) view.from = period.value;
-      else if (period.matches("input[data-period-to]")) view.to = period.value;
-      else view.paid = period.checked;
+      } else view.paid = period.checked;
       clearSelection();
       render();
       if (view.period !== "range" || periodReady() || !view.period) reload();

@@ -1,0 +1,194 @@
+{
+ "root": "/dev/shm/f-eski-soru",
+ "tz": "UTC",
+ "red": [
+  "grup-tahsilat-gecikme: 404 {\"ok\":false,\"error\":\"Rapor bulunamadı.\"}"
+ ],
+ "excelCari": {
+  "id": "account-718897eb-e18d-4d3b-b8c3-2a0414fab75f",
+  "phone": "0533 777 30 01"
+ },
+ "kart": {
+  "id": "plan-2fed901e-4ba1-4bc6-a3a3-d38ad6f00c25"
+ },
+ "grup": {
+  "keys": [
+   "ok",
+   "error"
+  ]
+ },
+ "cariTahsilat": {
+  "keys": [
+   "id",
+   "group",
+   "title",
+   "subtitle",
+   "headers",
+   "types",
+   "rows",
+   "total",
+   "footer",
+   "footers",
+   "summary",
+   "tabs",
+   "query"
+  ],
+  "columns": [
+   "Cari No",
+   "Cari",
+   "Nakit / Havale",
+   "Taksit Tahsilatı",
+   "Çek / Senet (alınan)",
+   "Önceden Ödenen (Açılış)",
+   "Toplam",
+   "İşlem",
+   "Son Tahsilat"
+  ],
+  "rows": [
+   [
+    "1",
+    "Excel Veli",
+    "",
+    "200,00 TL",
+    "",
+    "300,00 TL",
+    "500,00 TL",
+    "2",
+    "20.10.2026"
+   ],
+   [
+    "2",
+    "Nakit Naci",
+    "100,00 TL",
+    "",
+    "",
+    "",
+    "100,00 TL",
+    "1",
+    "20.10.2026"
+   ]
+  ],
+  "totals": [
+   "TOPLAM",
+   "",
+   "100,00 TL",
+   "200,00 TL",
+   "",
+   "300,00 TL",
+   "600,00 TL",
+   "3",
+   ""
+  ]
+ },
+ "taksitTahsilat": {
+  "keys": [
+   "id",
+   "group",
+   "title",
+   "subtitle",
+   "headers",
+   "types",
+   "rows",
+   "total",
+   "footer",
+   "footers",
+   "summary",
+   "tabs",
+   "query"
+  ],
+  "columns": [
+   "Tarih",
+   "Makbuz",
+   "Kart",
+   "Cari",
+   "Taksit",
+   "Tür",
+   "Yöntem",
+   "Tutar",
+   "Açıklama",
+   "Giren"
+  ],
+  "rows": [
+   [
+    "20.10.2026",
+    "",
+    "Excel Veli",
+    "Excel Veli",
+    "1. taksit",
+    "Önceden Ödenen (Açılış)",
+    "Excel'den",
+    "300,00 TL",
+    "Excel'de ödenmiş (açılış)",
+    "Ofis yöneticisi"
+   ],
+   [
+    "20.10.2026",
+    "1",
+    "Excel Veli",
+    "Excel Veli",
+    "",
+    "Tahsilat",
+    "Nakit / havale",
+    "200,00 TL",
+    "",
+    "Ofis yöneticisi"
+   ]
+  ],
+  "totals": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "500,00 TL",
+   "",
+   ""
+  ]
+ },
+ "grupOzeti": {
+  "groups": [
+   {
+    "id": "group-a6dbb7a0-21a0-47ba-9a7f-008f98dd71f6",
+    "name": "A Grubu",
+    "kind": "group",
+    "count": 2,
+    "balance": 600,
+    "planRemaining": 700,
+    "overdue": 100,
+    "overdueCount": 1,
+    "lateInstallments": 1,
+    "collected": {
+     "total": 300,
+     "cash": 300,
+     "card": 0,
+     "bank": 0,
+     "cheque": 0,
+     "note": 0,
+     "other": 0,
+     "opening": 300
+    }
+   }
+  ],
+  "totals": {
+   "count": 2,
+   "balance": 600,
+   "planRemaining": 700,
+   "overdue": 100,
+   "overdueCount": 1,
+   "lateInstallments": 1,
+   "collected": {
+    "total": 300,
+    "cash": 300,
+    "card": 0,
+    "bank": 0,
+    "cheque": 0,
+    "note": 0,
+    "other": 0,
+    "opening": 300
+   },
+   "collectedCount": 2
+  }
+ }
+}

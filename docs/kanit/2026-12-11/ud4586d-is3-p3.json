@@ -1,0 +1,32 @@
+{
+  "ad": "ud4586d-is3-p3",
+  "komut": "node --test --test-concurrency=3 --test-reporter=tap test/devir-d4b1-sinif.test.mjs test/devir-d4c4-kdv.test.mjs test/devir-d4c4-sifirla-kilit.test.mjs test/devir-d5-saf.test.mjs test/devir-kta-is9-mahsup.test.mjs test/devir-kta-ks362-tur.test.mjs test/devir-kta-v251.test.mjs test/devir-ktaiade-a-acik.test.mjs test/devir-ktaiade-b-alis.test.mjs test/devir-ktaiade-b-v251.test.mjs test/devir-ktaiade-c-iade-kalemi.test.mjs test/devir-ktb-o2-iki-sirket.test.mjs test/devir-son-o1-kdv-azalis-252.test.mjs test/donmus-defter-250.test.mjs test/donmus-defter-tur1-250.test.mjs test/donmus-defter-tur3-250.test.mjs test/donmus-defter-tur4-250.test.mjs test/ertelenen-224.test.mjs test/fatura-244-numara-tarih-onay.test.mjs test/goc-243-stok-acilis.test.mjs test/hesapsiz-acilis-v249-250.test.mjs test/inceleme-226-2.test.mjs test/inceleme-226.test.mjs test/iz1-kasa-acilis.test.mjs test/izt2-izleyen-tur-250.test.mjs test/izt3-kapi-rowid-250.test.mjs test/kart-faizi-250.test.mjs test/kg16-geri-alma-250.test.mjs test/kilit-izi-alanlar-250.test.mjs test/kilit2-devir-sonradan-kilit-251.test.mjs test/kilit2-s-sur-1-251.test.mjs test/kta2-devirli-cari-silme-252.test.mjs test/kural-farki-alarm-250.test.mjs test/kural-farki-duzeltme-250.test.mjs test/kural-farki-kapi-disi-250.test.mjs test/kural-farki-yil-250.test.mjs test/mutabakat-cekirdek.test.mjs test/numara-silinen-tarih-244.test.mjs test/obligation-input-250.test.mjs test/pos-komisyon-v249-250.test.mjs test/s127-tek-kez-250.test.mjs test/s160-iptal-yollari-250.test.mjs test/s223-turkce-ad-eslesme-250.test.mjs test/s231-grup-adi-turkce-250.test.mjs test/silinenler-donem-kilidi-244.test.mjs test/supheli-degersiz-hiz-m2t2-251.test.mjs test/supheli-degersiz-m2t3-251.test.mjs test/supheli-degersiz-m2t5-251.test.mjs test/supheli-degersiz-m2t6-251.test.mjs test/supheli-degersiz-siniri-m2-251.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/t3hiz-esdegerlik-250.test.mjs test/tablodan-aktar-244.test.mjs test/takvim-govde-250.test.mjs test/tyk-api-250.test.mjs test/tyk-onbellek-250.test.mjs test/tyk-tur2a-250.test.mjs test/tyk-tur2b1-250.test.mjs",
+  "commit": "9830fdab4805c1f60446b2efd106020de969279b",
+  "dal": "worktree-agent-a144add3fe691ca90",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T11:51:21.843Z",
+  "sure_sn": 315.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 682,
+    "gecen": 682,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/kanit/2026-12-11/ud4586d-is3-p3.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a144add3fe691ca90",
+  "ham_cikti_sha256": "71891b0e063bad6e9e90567601d8d3fcfb81bd003bfbc4e0f0699a49d2a5b971",
+  "ham_cikti_bayt": 398350
+}

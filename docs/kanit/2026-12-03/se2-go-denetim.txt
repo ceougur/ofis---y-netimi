@@ -1,0 +1,36 @@
+== kahin-cari-DV6dAx (/dev/shm/se2-tmp/kahin-cari-DV6dAx/ozet.json)
+GÖ işaretli adım 34; GÖ OLMAYAN 0
+
+# tests 34
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+çıkış 0
+== kahin-cari-LyUT3H (/dev/shm/se2-tmp/kahin-cari-LyUT3H/ozet.json)
+GÖ işaretli adım 34; GÖ OLMAYAN 0
+
+# tests 34
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+çıkış 0
+== mut4 (/dev/shm/se2-tmp/mut4/ozet.json)
+GÖ işaretli adım 40; GÖ OLMAYAN 6
+   ('d76-c5c-pos-iadesi', {'id': 'i1', 'islem': 'tahsilat_iade'}, 'GÖ olmayan adım: {"id": "i1", "islem": "tahsilat_iade", "tahsilat": "p1", "tutar": "10", "tarih": "2026-11-12"}')
+   ('d76-c5c-pos-iadesi', {'id': 'i2', 'islem': 'tahsilat_iade'}, 'GÖ olmayan adım: {"id": "i2", "islem": "tahsilat_iade", "tahsilat": "p2", "tutar": "30", "tarih": "2026-11-11"}')
+   ('d76-c5c-pos-iadesi', {'id': 'i3', 'islem': 'tahsilat_iade'}, 'GÖ olmayan adım: {"id": "i3", "islem": "tahsilat_iade", "tahsilat": "p1", "tutar": "180", "tarih": "2026-11-12"}')
+   ('d77-c5c-pos-iadesi-sus', {'id': 'i4', 'islem': 'tahsilat_iade'}, 'GÖ olmayan adım: {"id": "i4", "islem": "tahsilat_iade", "tahsilat": "p4", "tutar": "100", "tarih": "2026-11-05"}')
+   ('d77-c5c-pos-iadesi-sus', {'id': 'i5', 'islem': 'tahsilat_iade'}, 'GÖ olmayan adım: {"id": "i5", "islem": "tahsilat_iade", "tahsilat": "p5", "tutar": "100", "tarih": "2026-11-10"}')
+   ('d77-c5c-pos-iadesi-sus', {'id': 'i6', 'islem': 'tahsilat_iade'}, 'GÖ olmayan adım: {"id": "i6", "islem": "tahsilat_iade", "tahsilat": "p6", "tutar": "100", "tarih": "2026-11-10"}')
+
+# tests 40
+# pass 34
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+çıkış 1

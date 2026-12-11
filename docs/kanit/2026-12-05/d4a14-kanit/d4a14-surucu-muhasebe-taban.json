@@ -1,0 +1,32 @@
+{
+  "ad": "d4a14-surucu-muhasebe-taban",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs",
+  "commit": "5f07e01dfbd40f64886f6044b21cb535f98f3e36",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T16:58:00.773Z",
+  "sure_sn": 753.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 21874,
+    "gecen": 21270,
+    "basarisiz": 162,
+    "iptal": 0,
+    "atlanan": 442
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 162 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../tmp/claude-0/s/464153500745/scratchpad/d4a14/kanit-taban/2026-12-05/d4a14-surucu-muhasebe-taban.log",
+  "klasor": "/dev/shm/d4a14-eski/kod",
+  "ham_cikti_sha256": "ae0d8c33f52a4b8e3389a3a499b7cdf1b1cb62405f0faeeca49c030c458c2b0f",
+  "ham_cikti_bayt": 215443
+}

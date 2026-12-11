@@ -1,0 +1,79 @@
+19:42 kopya /dev/shm/se2-ana-uc = 986f07940
+19:42 YÜK YÜKSEK (5.03 4.08 3.22) — ERTELENDİ: CK-U CK-I KB-U KB-I MU-a MU-b SY
+19:46 YÜK YÜKSEK (5.78 4.17 3.42) — ERTELENDİ: CK-U CK-I KB-U KB-I
+19:52 YÜK YÜKSEK (4.03 4.06 3.62) — ERTELENDİ: CK-U CK-I KB-U KB-I
+19:54 YÜK YÜKSEK (7.14 4.86 3.94) — ERTELENDİ: CK-U CK-I KB-U KB-I
+20:31 YÜK YÜKSEK (4.73 5.20 5.89) — ERTELENDİ: CK-U CK-I KB-U KB-I
+20:35 PARÇA CK-U başladı · yük 3.02 3.75 5.14
+20:48 se2a-kahin-cari-U çıkış 0 · [kanit] se2a-kahin-cari-U: GEÇTİ · çıkış 0 · 29777/29777 geçti, 0 başarısız, 0 iptal, 0 atlanan
+20:48 se2a-kahin-cari-U-go çıkış 0 · # skipped 0 # todo 0 
+20:48 PARÇA CK-U bitti
+20:48 YÜK YÜKSEK (4.60 4.72 4.96) — ERTELENDİ: CK-I KB-U KB-I
+21:04 YÜK YÜKSEK (4.17 3.96 4.20) — ERTELENDİ: CK-I KB-U KB-I
+21:27 YÜK YÜKSEK (4.64 4.32 4.48) — ERTELENDİ: CK-I KB-U KB-I
+22:20 PARÇA CK-I başladı · yük 0.88 1.31 1.74
+22:33 se2a-kahin-cari-I çıkış 0 · [kanit] se2a-kahin-cari-I: GEÇTİ · çıkış 0 · 29777/29777 geçti, 0 başarısız, 0 iptal, 0 atlanan
+22:33 se2a-kahin-cari-I-go çıkış 0 · # skipped 0 # todo 0 
+22:33 PARÇA CK-I bitti
+22:33 PARÇA KB-U başladı · yük 1.16 1.07 1.35
+22:51 se2a-birlesik-kahin-cari-U çıkış 0 · [kanit] se2a-birlesik-kahin-cari-U: GEÇTİ · çıkış 0 · 29777/29777 geçti, 0 başarısız, 0 iptal, 0 atlanan
+22:51 se2a-birlesik-kahin-defter-U çıkış 0 · [kanit] se2a-birlesik-kahin-defter-U: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan
+22:51 PARÇA KB-U bitti
+22:51 PARÇA KB-I başladı · yük 3.80 3.19 2.30
+23:03 se2a-birlesik-kahin-cari-I çıkış 0 · [kanit] se2a-birlesik-kahin-cari-I: GEÇTİ · çıkış 0 · 29777/29777 geçti, 0 başarısız, 0 iptal, 0 atlanan
+23:03 se2a-birlesik-kahin-defter-I çıkış 0 · [kanit] se2a-birlesik-kahin-defter-I: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan
+23:03 PARÇA KB-I bitti
+23:03 BITTI CK-I KB-U KB-I
+07:28 ZİNCİR 1 (ana oturum, 04.12): SY MU-1 MU-2 — KC-35 + SE2 AKIŞ'ının kalanı (BM-SE2-1 (1)); DY kuyruğundan çıkarıldı
+07:28 kopya /dev/shm/se2-ana-uc = 986f07940
+07:28 PARÇA SY başladı · yük 1.37 1.57 2.69
+07:38 KM ZİNCİRİ (ana oturum): t252-kcse-sinama1 = fe09d95d2 (ağaç e94d7bbae5) üzerinde KM-U KM-I TR — kâhin cari + defter iki TZ + kaynak tarayıcılar (ders 58)
+07:38 KM PARÇA KM-U başladı · yük 1.26 1.27 2.01
+08:08 kcse-kahin-cari-U çıkış 0 · [kanit] kcse-kahin-cari-U: GEÇTİ · çıkış 0 · 29777/29777 geçti, 0 başarısız, 0 iptal, 0 atlanan
+08:08 kcse-kahin-defter-U çıkış 0 · [kanit] kcse-kahin-defter-U: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan
+08:08 KM PARÇA KM-U bitti
+08:08 YÜK YÜKSEK (9.97 9.97 7.73) — KM ERTELENDİ: KM-I ve sonrası
+08:15 se2a-surucu-yeni çıkış 1 · [kanit] se2a-surucu-yeni: BAŞARISIZ (çıkış 1; 120 başarısız, 0 iptal) · çıkış 1 · 14696/15140 geçti, 120 başarısız, 0 iptal, 324 atlanan
+08:15 se2a-devir-oz-denetim çıkış 0 · [kanit] se2a-devir-oz-denetim: GEÇTİ · çıkış 0 · 26/26 geçti, 0 başarısız, 0 iptal, 0 atlanan
+08:15 PARÇA SY bitti
+08:15 YÜK YÜKSEK (7.32 8.31 7.73) — ERTELENDİ: MU-1 MU-2
+08:16 ANA OTURUM: se2a-surucu-yeni ham çıktısı ajanın kanıtıyla (986f07940 docs/kanit/2026-12-03/se2-surucu-muhasebe-son.log) KARŞILAŞTIRILDI — özet aynı (15140 / 14696 / 120 / 324), 120 kırmızı kalemin çoklu kümesi BİREBİR (yalnız ana 0, yalnız ajan 0): rastgele-7 P 6, s137d R 22, s138a K 22, s141 R 2, s149a K 34, s149b K 34
+08:32 KM PARÇA KM-I başladı · yük 3.45 4.19 5.41
+08:45 kcse-kahin-cari-I çıkış 0 · [kanit] kcse-kahin-cari-I: GEÇTİ · çıkış 0 · 29777/29777 geçti, 0 başarısız, 0 iptal, 0 atlanan
+09:01 PARÇA MU-1 başladı · yük 1.35 1.27 1.95
+09:01 kopya /dev/shm/se2-ana-mut = 986f07940
+09:05 se2a-mutant-cari-1 çıkış 1 · [kanit] se2a-mutant-cari-1: BAŞARISIZ (çıkış 1; 17 başarısız, 0 iptal) · çıkış 1 · 29762/29779 geçti, 17 başarısız, 0 iptal, 0 atlanan
+09:05 mutant kopyası geri kondu, temiz
+09:05 PARÇA MU-1 bitti
+09:05 PARÇA MU-2 başladı · yük 1.14 1.28 1.80
+09:22 kcse-kahin-defter-I çıkış 0 · [kanit] kcse-kahin-defter-I: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan
+09:22 KM PARÇA KM-I bitti
+09:22 KM PARÇA TR başladı · yük 2.21 1.38 1.41
+09:22 kcse-tarayicilar çıkış 1 · [kanit] kcse-tarayicilar: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 70/71 geçti, 1 başarısız, 0 iptal, 0 atlanan
+09:22 KM PARÇA TR bitti
+09:22 KM BITTI KM-I TR
+09:23 KM AĞACINA .claude eklendi (ders 58 — seyrek ağaçta eksikti; tarayıcı kırmızısı ENOENT .claude/settings.json) — TR yeniden
+09:24 YÜK YÜKSEK (7.84 3.83 2.31) — KM ERTELENDİ: TR ve sonrası
+09:27 se2a-mutant-cari-2 çıkış 1 · [kanit] se2a-mutant-cari-2: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 29775/29777 geçti, 2 başarısız, 0 iptal, 0 atlanan
+09:27 mutant kopyası geri kondu, temiz
+09:27 PARÇA MU-2 bitti
+09:27 YÜK YÜKSEK (8.68 6.14 3.50) — ERTELENDİ: MU-3 MU-4 MU-5
+09:40 KM PARÇA TR başladı · yük 3.29 4.83 4.51
+09:55 kcse-tarayicilar çıkış 0 · [kanit] kcse-tarayicilar: GEÇTİ · çıkış 0 · 71/71 geçti, 0 başarısız, 0 iptal, 0 atlanan
+09:55 KM PARÇA TR bitti
+09:55 KM BITTI TR
+09:55 PARÇA MU-3 başladı · yük 1.78 1.44 2.47
+09:59 se2a-mutant-cari-3 çıkış 1 · [kanit] se2a-mutant-cari-3: BAŞARISIZ (çıkış 1; 26 başarısız, 0 iptal) · çıkış 1 · 29753/29779 geçti, 26 başarısız, 0 iptal, 0 atlanan
+09:59 mutant kopyası geri kondu, temiz
+09:59 PARÇA MU-3 bitti
+09:59 YÜK YÜKSEK (7.73 5.86 4.14) — ERTELENDİ: MU-4 MU-5
+10:26 PARÇA MU-4 başladı · yük 1.62 2.68 3.82
+10:29 se2a-mutant-cari-4 çıkış 1 · [kanit] se2a-mutant-cari-4: BAŞARISIZ (çıkış 1; 20 başarısız, 0 iptal) · çıkış 1 · 29759/29779 geçti, 20 başarısız, 0 iptal, 0 atlanan
+10:29 mutant kopyası geri kondu, temiz
+10:29 PARÇA MU-4 bitti
+10:29 YÜK YÜKSEK (5.78 4.08 4.15) — ERTELENDİ: MU-5
+10:45 PARÇA MU-5 başladı · yük 2.23 3.12 3.95
+10:48 se2a-mutant-cari-5 çıkış 1 · [kanit] se2a-mutant-cari-5: BAŞARISIZ (çıkış 1; 23 başarısız, 0 iptal) · çıkış 1 · 29760/29783 geçti, 23 başarısız, 0 iptal, 0 atlanan
+10:48 mutant kopyası geri kondu, temiz
+10:48 PARÇA MU-5 bitti
+10:48 BITTI MU-5

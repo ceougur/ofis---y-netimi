@@ -1,0 +1,53 @@
+{
+  "ad": "d4c4-eski-b1-neden-UTC",
+  "komut": "node --test --test-reporter=tap test/devir-d4c4-b1.test.mjs test/devir-d4c4-neden.test.mjs",
+  "commit": "5f07e01dfbd40f64886f6044b21cb535f98f3e36",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T11:56:08.788Z",
+  "sure_sn": 9.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5,
+    "gecen": 1,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 4 — B1: Kural Farkı Düzeltme Fişi'nden sonra devir durmaz (2.4.9 kilidi + kilitten sonra Excel kartı) › kuru koşu ve takaslı devir done; yeni yılın Mutabakat'ı yeşil; devirli = devirsiz (519 / 120 / Cari Mizanı / bakiye)",
+      "konum": "test/devir-d4c4-b1.test.mjs:72:3",
+      "hata": "kuru koşu: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Hazırlanan kopyalarda devrin denetimi tutmadı: Arşiv Kapanıştan Sonra 6 / 7 Sınıfı Sıfır, Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiyeleri (Hesap, Alt Hesap, Cari) ve Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı). İlk 2 fark: 519 Eşleştirilecek Açılış Bakiyeleri: beklenen alacak yönünde 1.800,00 TL, bulunan alacak yönünde 4.200,00 TL; 519 Eşleştirilecek Açılış Bakiyeleri: beklenen alacak yönünde 4.200,00 TL, bulunan alacak yönünde 1.800,00 TL.\",\"neden\":\"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil; fark devrin hesabında.\",\"neYapmali\":[\"Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.\",\"Devir Raporu'nu (PDF) destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"Hazırlanan kopyalarda devrin denetimi tutmadı: Arşiv Kapanıştan Sonra 6 / 7 Sınıfı Sıfır, Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiyeleri (Hesap, Alt Hesap, Cari) ve Hesap Bazında Devirli = Devirsiz (Ca · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    },
+    {
+      "ad": "D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle › 002 — takas kesildi (eski arşiv taşınırken; dosya kullanımı DEĞİL) → yenile:takas-kesildi",
+      "konum": "test/devir-d4c4-neden.test.mjs:80:5",
+      "hata": "[{\"kod\":\"yenile:kilitli-dosya\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Dosyası Kullanımda\",\"neOldu\":\"Yenilemenin son adımında şirketin dosyası ya da arşiv klasörü başka bir program tarafından kullanıldığı için taşınamadı.\",\"neden\":\"Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez.\",\"neYapmali\":[\"Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın.\",\"Devri Yenile'yi yeniden başlatın.\"],\"nereye\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"git\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"metin\":\"Yenilemenin son adımın · + actual - expected · + 'yenile:kilitli-dosya' (beklenen yenile:takas-kesildi, gelen yenile:kilitli-dosya)"
+    },
+    {
+      "ad": "D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle › 001 — bekleyen başka bir 001 hazırlığı varken → yenile:bekleyen-hazirlik",
+      "konum": "test/devir-d4c4-neden.test.mjs:91:3",
+      "hata": "[{\"kod\":\"yenile:kilitli-dosya\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Dosyası Kullanımda\",\"neOldu\":\"Yenilemenin son adımında şirketin dosyası ya da arşiv klasörü başka bir program tarafından kullanıldığı için taşınamadı.\",\"neden\":\"Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez.\",\"neYapmali\":[\"Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın.\",\"Devri Yenile'yi yeniden başlatın.\"],\"nereye\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"git\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"metin\":\"Yenilemenin son adımın · + actual - expected · + 'yenile:kilitli-dosya' (beklenen yenile:bekleyen-hazirlik, gelen yenile:kilitli-dosya)"
+    },
+    {
+      "ad": "D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle › 001 — DONMUŞ saatte iki ardışık Devri Yenile: ikisi de biter (çöp klasörü benzersiz)",
+      "konum": "test/devir-d4c4-neden.test.mjs:109:3",
+      "hata": "1100: [{\"kod\":\"yenile:kilitli-dosya\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Dosyası Kullanımda\",\"neOldu\":\"Yenilemenin son adımında şirketin dosyası ya da arşiv klasörü başka bir program tarafından kullanıldığı için taşınamadı.\",\"neden\":\"Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez.\",\"neYapmali\":[\"Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın.\",\"Devri Yenile'yi yeniden başlatın.\"],\"nereye\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"git\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"metin\":\"Yenilemenin son adımın · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c4/kanit/2026-12-05/d4c4-eski-b1-neden-UTC.log",
+  "klasor": "/dev/shm/d4c4-eski",
+  "ham_cikti_sha256": "f27d2fcaff26a223649dd508c47bd5441290ae83780786fec693dd93ebe234b7",
+  "ham_cikti_bayt": 9789
+}

@@ -1,0 +1,110 @@
+FARK s04-gider-yansitma-stopaj-devir: 24 anahtar — İ16-1 (senaryo değişti: RET denemesi + Mayıs mahsubu + yeniden devir; beklentiler elle)
+   /dallar/A/raporlar/bil_yeni/detay/I.H/190: None -> 80000
+   /dallar/A/raporlar/bil_yeni/detay/I.H/191: 80000 -> None
+   /dallar/A/raporlar/bil_yeni/kesin_degil: ["ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS:2026-05", "TAMAMLANMAMIS_ACILIS"] -> ["TAMAMLANMAMIS_ACILIS"]
+   /dallar/A/raporlar/devir/acilis/N13/190: None -> 80000
+   /dallar/A/raporlar/devir/acilis/N13/191@2026-05: 80000 -> None
+   /dallar/A/raporlar/devir/arsiv_kapanis/190: None -> 80000
+   /dallar/A/raporlar/devir/arsiv_kapanis/191: 80000 -> None
+   /dallar/A/raporlar/devir/yeni_acilis/190: None -> 80000
+   /dallar/A/raporlar/devir/yeni_acilis/191: 80000 -> None
+   /dallar/A/raporlar/mz_arsiv/ana/190/alacak: None -> 0
+   /dallar/A/raporlar/mz_arsiv/ana/190/bakiye: None -> 80000
+   /dallar/A/raporlar/mz_arsiv/ana/190/borc: None -> 80000
+   /dallar/A/raporlar/mz_arsiv/ana/190/devir: None -> 0
+   /dallar/A/raporlar/mz_arsiv/ana/191/alacak: 0 -> 80000
+   /dallar/A/raporlar/mz_arsiv/ana/191/bakiye: 80000 -> 0
+   /dallar/A/raporlar/mz_arsiv/satirlar/190/alacak: None -> 0
+   /dallar/A/raporlar/mz_arsiv/satirlar/190/bakiye: None -> 80000
+   /dallar/A/raporlar/mz_arsiv/satirlar/190/borc: None -> 80000
+   /dallar/A/raporlar/mz_arsiv/satirlar/190/devir: None -> 0
+   /dallar/A/raporlar/mz_arsiv/satirlar/191/alacak: 0 -> 80000
+   /dallar/A/raporlar/mz_arsiv/satirlar/191/bakiye: 80000 -> 0
+   /dallar/A/raporlar/mz_arsiv/toplam/alacak: 12460000 -> 12540000
+   /dallar/A/raporlar/mz_arsiv/toplam/borc: 12460000 -> 12540000
+   /dallar/A/redler: [{"kod": "KDV_MAHSUP_BOS", "neden": "2027-01", "olay": 14, "tur": "kdv_mahsup"}] -> [{"aylar": ["2026-05"], "kod": "DEVIR_KDV_MAHSUBU", "neden": "DEVIR_KDV_MAHSUBU: 2026-05", "nedenler": ["DEVIR_KDV_MAHSUBU"], "olay": 10, "t
+FARK s28-devri-yenile-kg7: 1 anahtar — İ16-11 (red kaydına cakismalar ek alanı)
+   /dallar/A/redler: [{"kod": "DEVIR_YENILE_CAKISMA", "neden": "fatura:F1", "olay": 11, "tur": "devri_yenile"}] -> [{"cakismalar": [{"kalem": "fatura:F1", "tahsilat": "k10", "tarih": "2027-01-15", "tutar": 60000, "yeni_tutar": 0}], "kod": "DEVIR_YENILE_CA
+FARK s45-m2-devirde-gecikmis-ayni: 23 anahtar — İ16-11 (kısmi düşüşte çakışma RET; senaryoya düzeltilmiş ikinci Yenile eklendi)
+   /dallar/A/raporlar/acik: [] -> [{"fatura": "F2", "kalan": 5000, "tarih": "2027-01-05", "vade": "2027-01-05"}, {"fatura": "F1", "kalan": 1000, "tarih": "2026-12-10", "vade"
+   /dallar/A/raporlar/gec_sonra/detay: [{"kalan": 20000, "kalem": "borc:BY1", "vade": "2027-02-15"}] -> [{"kalan": 5000, "kalem": "fatura:F2", "vade": "2027-01-05"}, {"kalan": 1000, "kalem": "fatura:F1", "vade": "2027-01-20"}, {"kalan": 20000, 
+   /dallar/A/raporlar/gec_sonra/gecikmis: 20000 -> 26000
+   /dallar/A/raporlar/yenile/acilis/N13/519: 40000 -> 46000
+   /dallar/A/raporlar/yenile/acilis/N13/590: -40000 -> -46000
+   /dallar/A/raporlar/yenile/acilis/acik_kalemler: [{"belge_tarihi": "2026-01-01", "cari": "C1", "k": "acilis:AC1", "kalan": 5000, "tur": "acilis", "vade": "2026-01-01"}, {"belge_tarihi": "20 -> [{"belge_tarihi": "2026-01-01", "cari": "C1", "k": "acilis:AC1", "kalan": 5000, "tur": "acilis", "vade": "2026-01-01"}, {"belge_tarihi": "20
+   /dallar/A/raporlar/yenile/acilis/cariler/C1/bakiye: 45000 -> 51000
+   /dallar/A/raporlar/yenile/acilis/ekstre/C1/Alacak Toplamı: 15000 -> 9000
+   /dallar/A/raporlar/yenile/acilis/ekstre/C1/Borç Toplamı: 15000 -> 9000
+   /dallar/A/raporlar/yenile/acilis/ekstre/C1/satirlar: [{"aciklama": "Devir — Borç Toplamı", "alacak": 0, "bakiye": 15000, "borc": 15000, "tarih": "2027-01-01", "vade": null}, {"aciklama": "Devir -> [{"aciklama": "Devir — Borç Toplamı", "alacak": 0, "bakiye": 9000, "borc": 9000, "tarih": "2027-01-01", "vade": null}, {"aciklama": "Devir —
+   /dallar/A/raporlar/yenile/arsiv_kapanis/120|C1: 45000 -> 51000
+   /dallar/A/raporlar/yenile/arsiv_kapanis/590: -40000 -> -46000
+   /dallar/A/raporlar/yenile/bag_degisen/P9/once: 25000 -> None
+   /dallar/A/raporlar/yenile/bag_degisen/P9/sonra: 20000 -> None
+   /dallar/A/raporlar/yenile/fark/120|C1: -10000 -> -4000
+   /dallar/A/raporlar/yenile/fark/590: 10000 -> 4000
+   /dallar/A/raporlar/yenile/gecikmis_degisen/C1/sonra: 20000 -> 26000
+   /dallar/A/raporlar/yenile/kapanis/R/2026: 40000 -> 46000
+   /dallar/A/raporlar/yenile/kapanis/sonuc: 40000 -> 46000
+   /dallar/A/raporlar/yenile/yeni_acilis/120|C1: 45000 -> 51000
+   /dallar/A/raporlar/yenile/yeni_acilis/590: -40000 -> -46000
+   /dallar/A/redler: [] -> [{"cakismalar": [{"kalem": "fatura:F1", "tahsilat": "P9", "tarih": "2027-01-25", "tutar": 25000, "yeni_tutar": 20000}], "kod": "DEVIR_YENILE
+   /dallar/A/susmalar: None -> [{"cari": "C1", "dosya": "canli", "kural": "KD3-AF", "rapor": "acik", "tarih": "2027-02-16"}]
+FARK s130-kd-esmm-defter-turu-devir: 28 anahtar — İ16-1 (senaryo değişti: RET denemesi + Kasım mahsubu + yeniden devir; beklentiler elle)
+   /dallar/A/raporlar/bil/aktif/I.H: 260000 -> 200000
+   /dallar/A/raporlar/bil/aktif_toplam: 1260000 -> 1200000
+   /dallar/A/raporlar/bil/detay/I.H/191: 60000 -> None
+   /dallar/A/raporlar/bil/detay/III.F/360: 60000 -> 200000
+   /dallar/A/raporlar/bil/detay/III.I/391: 200000 -> None
+   /dallar/A/raporlar/bil/kesin_degil: ["ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS:2026-11"] -> []
+   /dallar/A/raporlar/bil/pasif/III.F: 60000 -> 200000
+   /dallar/A/raporlar/bil/pasif/III.I: 200000 -> None
+   /dallar/A/raporlar/bil/pasif_toplam: 1260000 -> 1200000
+   /dallar/A/raporlar/bil_arsiv/aktif/I.H: 260000 -> 200000
+   /dallar/A/raporlar/bil_arsiv/aktif_toplam: 1260000 -> 1200000
+   /dallar/A/raporlar/bil_arsiv/bilgi: ["KDV_MAHSUBU_YAPILMAMIS:2026-11"] -> []
+   /dallar/A/raporlar/bil_arsiv/detay/I.H/191: 60000 -> None
+   /dallar/A/raporlar/bil_arsiv/detay/III.F/360: 60000 -> 200000
+   /dallar/A/raporlar/bil_arsiv/detay/III.I/391: 200000 -> None
+   /dallar/A/raporlar/bil_arsiv/pasif/III.F: 60000 -> 200000
+   /dallar/A/raporlar/bil_arsiv/pasif/III.I: 200000 -> None
+   /dallar/A/raporlar/bil_arsiv/pasif_toplam: 1260000 -> 1200000
+   /dallar/A/raporlar/devir/acilis/N13/191@2026-11: 60000 -> None
+   /dallar/A/raporlar/devir/acilis/N13/360: -60000 -> -200000
+   /dallar/A/raporlar/devir/acilis/N13/391@2026-11: -200000 -> None
+   /dallar/A/raporlar/devir/arsiv_kapanis/191: 60000 -> None
+   /dallar/A/raporlar/devir/arsiv_kapanis/360: -60000 -> -200000
+   /dallar/A/raporlar/devir/arsiv_kapanis/391: -200000 -> None
+   /dallar/A/raporlar/devir/yeni_acilis/191: 60000 -> None
+   /dallar/A/raporlar/devir/yeni_acilis/360: -60000 -> -200000
+   /dallar/A/raporlar/devir/yeni_acilis/391: -200000 -> None
+   /dallar/A/redler: [] -> [{"aylar": ["2026-11"], "kod": "DEVIR_KDV_MAHSUBU", "neden": "DEVIR_KDV_MAHSUBU: 2026-11", "nedenler": ["DEVIR_KDV_MAHSUBU"], "olay": 3, "tu
+FARK s137d-kd2-mahsup-kilit-K-iken-yazildi: 5 anahtar — İ16-13 (alış yönü kesilen; g2 / g3 gecikmiş İ16-13-gecikmis susmasında; ak eklendi)
+   /dallar/A/raporlar/ak: None -> [{"k": "fatura:S1", "kalan": 25000, "tarih": "2026-12-05", "tur": "fatura", "vade": "2026-12-20"}, {"k": "mahsup:M1", "kalan": 15000, "tarih
+   /dallar/A/raporlar/g2/detay: [{"kalan": 25000, "kalem": "fatura:S1", "vade": "2026-12-20"}] -> [{"kalan": 25000, "kalem": "fatura:S1", "vade": "2026-12-20"}, {"kalan": 15000, "kalem": "mahsup:M1", "vade": "2027-01-17"}]
+   /dallar/A/raporlar/g2/gecikmis: 25000 -> 40000
+   /dallar/A/raporlar/g3/detay: [{"kalan": 25000, "kalem": "fatura:S1", "vade": "2026-12-20"}, {"kalan": 30000, "kalem": "fatura:S2", "vade": "2027-01-30"}] -> [{"kalan": 25000, "kalem": "fatura:S1", "vade": "2026-12-20"}, {"kalan": 15000, "kalem": "mahsup:M1", "vade": "2027-01-17"}, {"kalan": 15000
+   /dallar/A/susmalar: None -> [{"cari": "C1", "dosya": "canli", "kural": "İ16-13-gecikmis", "rapor": "g2", "tarih": "2027-01-20"}, {"cari": "C1", "dosya": "canli", "kural
+YENİ s163-b16-kdv-mahsupsuz-aralik-devir
+YENİ s164-b16-kdv-onceki-yil-bilgi
+YENİ s165-b16-kdv-sirayla-mahsup
+YENİ s166-b16-stok-deger-devir
+YENİ s167-b16-pos-devir-iki-satir
+YENİ s168-b16-eslestirme-590-devir
+YENİ s169-b16-kural-farki-fazla-fis
+YENİ s170a-b16-excel-eski-kural-kilit
+YENİ s170b-b16-excel-yeni-kural-kilit
+YENİ s171-b16-yenile-tahsilat-cakismasi
+YENİ s172-b16-mahsup-alis-yonu-kilit
+YENİ s173-b16-taksitli-fatura-iadesi-kilit
+FARK rastgele-7: 6 anahtar — İ16-7 (KG-6 A bekleyen POS iki satır: 108.POS1 borç ve alacak eşit artar, bakiye aynı)
+   /dallar/A/raporlar/mz_yeni/ana/108/alacak: 599504 -> 604100
+   /dallar/A/raporlar/mz_yeni/ana/108/borc: 599504 -> 604100
+   /dallar/A/raporlar/mz_yeni/satirlar/108.POS1/alacak: 599504 -> 604100
+   /dallar/A/raporlar/mz_yeni/satirlar/108.POS1/borc: 599504 -> 604100
+   /dallar/A/raporlar/mz_yeni/toplam/alacak: 61903762 -> 61908358
+   /dallar/A/raporlar/mz_yeni/toplam/borc: 61903762 -> 61908358
+senaryo 194, farklı / yeni 18, süre 24 sn
+# tests 194
+# pass 194
+# fail 0
+# skipped 0

@@ -1,0 +1,29 @@
+ok 1 - M1 kilit anı ölçümü kalksın (kilit duyarlı olmayan kapatıcılar sınırdan düşer) — YAKALANDI (kırmızı test 7)
+ok 2 - M2 fazla bağ faturada kalsın (sınır yok) — YAKALANDI (kırmızı test 9)
+ok 3 - M3 iade bağı ölçümden düşsün (Bağlı kapatıcılar sınırda sayılmaz) — YAKALANDI (kırmızı test 7)
+ok 4 - M4 kilit yokken de kural uygulansın (kilitsiz eşdeğerlik) — YAKALANDI (kırmızı test 3)
+ok 5 - M5 ödenecek yönü unutulsun (NET görünümde ters kapanış sayılmaz) — YAKALANDI (kırmızı test 2)
+ok 6 - M12 NET görünümdeki netleşme (karar (5)) bağsız kapanış sayılsın — YAKALANDI (kırmızı test 1)
+ok 7 - M6 aynı hedefe ikinci bağ ilk bağın aldığını görmesin — YAKALANDI (kırmızı test 1)
+ok 8 - M7 Kilidi Aç reddi kalksın — YAKALANDI (kırmızı test 2)
+ok 9 - M8 geriye alma (kısmi açma) reddedilmesin — YAKALANDI (kırmızı test 1)
+ok 10 - M9 ret iletisinde 'Ters Kaydet' adımı düşsün — YAKALANDI (kırmızı test 1)
+ok 11 - M10 devirin alt defter iletisinde 'önce Ters Kaydet' adımı düşsün — YAKALANDI (kırmızı test 1)
+ok 12 - N1 bağın kilidi yazım anına dönsün (S-T4-1-K = A) — YAKALANDI (kırmızı test 3)
+ok 13 - N2 POS iadesi yine ayrı kalem olsun (S-SUR-1 = B) — YAKALANDI (kırmızı test 8)
+ok 14 - N3 ileti eski düğme adını söylesin ('Kilidi Aç') — YAKALANDI (kırmızı test 3)
+ok 15 - N4 kilitli dönemdeki tahsilatın kilitten sonraki POS iadesi de tahsilattan düşsün (S-KD3-1 = a bozulur) — YAKALANDI (kırmızı test 3)
+ok 16 - N5 kilit ileri alınınca güncel kilit esas alınsın (literal okuma) — YAKALANDI (kırmızı test 1)
+ok 17 - N6 kesilen bağın izi faturada / harekette yazılmasın (BM (d)) — YAKALANDI (kırmızı test 5)
+ok 18 - N7 kilit ucunun geriye alma iletisi eski adımı söylesin ('kilidi yeni güne alın') — YAKALANDI (kırmızı test 1)
+ok 19 - N8 S-KD-2 iletisinde etkin fişte 'önce Ters Kaydet' adımı düşsün (BM (c)) — YAKALANDI (kırmızı test 1)
+ok 20 - M11 etkin fiş ekran yanıtında görünmesin (Kilidi Kaldır etkin görünür) — YAKALANDI (kırmızı test 1)
+ok 21 - P1 kilit zinciri yerine izdeki BÜTÜN günler (SK-65 = A bozulur — tur 2'nin okuması) — YAKALANDI (kırmızı test 9)
+ok 22 - P2 kaldırma zinciri boşaltmasın (SK-65 = A'nın kaldırma kolu) — YAKALANDI (kırmızı test 3)
+ok 23 - P3 bağın kilit sınırı kartın tuttuğu kısmı düşmesin (G3 — 28 = A + S255 = A) — YAKALANDI (kırmızı test 3)
+ok 24 - P4 önbellek anahtarlarında Dönem Kilidi olmasın (G1 — takvim / Anlık Durum / bütün cariler) — YAKALANDI (kırmızı test 1)
+# tests 24
+# pass 24
+# fail 0
+
+[kanit] kl-mutasyon-UTC: GEÇTİ · çıkış 0 · 24/24 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 67b4de4 +1 izlenmeyen · linux 6.18.44-fc-v1098 x64 · Node v22.23.4

@@ -1,0 +1,158 @@
+{
+  "ad": "dv-d4a1-eski-UTC",
+  "komut": "env TMPDIR=/dev/shm/dv-tmp node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/devir-d4a1-goc.test.mjs test/devir-d4a1-taban.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4a1-modul.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T16:33:32.670Z",
+  "sure_sn": 6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 36,
+    "gecen": 5,
+    "basarisiz": 14,
+    "iptal": 17,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 14 başarısız, 17 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a tur 1 — göç 55–57 (yeni dosya) › son göç 57; 55 / 56 / 57 adları ve sırası",
+      "konum": "test/devir-d4a1-goc.test.mjs:29:3",
+      "hata": "Expected values to be strictly equal: · 54 !== 57 (beklenen 57, gelen 54)"
+    },
+    {
+      "ad": "D4a tur 1 — göç 55–57 (yeni dosya) › G-1: cheque_events 'devir' türünü kabul eder, bilinmeyen türü reddeder",
+      "konum": "test/devir-d4a1-goc.test.mjs:35:3",
+      "hata": "CHECK constraint failed: kind IN ('receive', 'issue', 'collect', 'endorse', 'pay', 'bounce')"
+    },
+    {
+      "ad": "D4a tur 1 — göç 55–57 (yeni dosya) › G-2: altı tabloda devir_run (boş varsayılan) + kısmi dizin",
+      "konum": "test/devir-d4a1-goc.test.mjs:44:3",
+      "hata": "account_entries.devir_run (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4a tur 1 — göç 55–57 (yeni dosya) › G-5: doubtful_receivables (devir_run, devir_open_minor, devir_provision_minor) ve plans (devir_run, devir_open_minor)",
+      "konum": "test/devir-d4a1-goc.test.mjs:53:3",
+      "hata": "devir_run (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4a tur 1 — v2.5.0'ın GERÇEK verisinde zincirleme göç (54 → 57) › şema 57; göç öncesi yedek alındı",
+      "konum": "test/devir-d4a1-goc.test.mjs:89:3",
+      "hata": "Expected values to be strictly equal: · 54 !== 57 (beklenen 57, gelen 54)"
+    },
+    {
+      "ad": "D4a tur 1 — v2.5.0'ın GERÇEK verisinde zincirleme göç (54 → 57) › olaylar rowid'leriyle (boşluk dahil) ve değerleriyle AYNEN; devir_run boş",
+      "konum": "test/devir-d4a1-goc.test.mjs:95:3",
+      "hata": "no such column: devir_run"
+    },
+    {
+      "ad": "D4a tur 1 — v2.5.0'ın GERÇEK verisinde zincirleme göç (54 → 57) › aynı dosya yeniden açılınca göç koşmaz (applied boş), olaylar aynı",
+      "konum": "test/devir-d4a1-goc.test.mjs:129:3",
+      "hata": "Expected values to be strictly equal: · 54 !== 57 (beklenen 57, gelen 54)"
+    },
+    {
+      "ad": "D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ › ön koşul (veri tabanı): devirli dosyada açık evrakın tek olayı 'devir' (K+1, devir_run), kapalı ≤K evrak budandı",
+      "konum": "test/devir-d4a1-modul.test.mjs:61:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ › uzman (5): alınan (portföy, ciro, karşılıksız, senet portföy) ve verilen (ödenecek) — durum devirli = devirsiz; olay listesinde 'Devir'; geri alınacak işlem yok",
+      "konum": "test/devir-d4a1-modul.test.mjs:72:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ › devir olayından sonra yeni yılda işlem: portföydeki çek 03.01.2027 tahsil — devirli = devirsiz (Kasa Ocak özeti, cari bakiye); geri alınınca devir olayı kalır, ikinci geri alma reddedilir",
+      "konum": "test/devir-d4a1-modul.test.mjs:84:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ › devir evrakı silinemez ve tutarı / carisi / tarihi düzeltilemez (≤K alış tarihi — devir tabanı)",
+      "konum": "test/devir-d4a1-modul.test.mjs:105:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ › Çek / Senet Portföyü raporu (bugün) devirli = devirsiz",
+      "konum": "test/devir-d4a1-modul.test.mjs:115:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ › uzman (4): stok ÜRÜN ÜRÜN — miktar ve değer devirli = devirsiz (U1 9 Adet; U2 0 — açılışsız); stok açılış satırı düzeltilemez / silinemez",
+      "konum": "test/devir-d4a1-modul.test.mjs:124:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ › taksit kartı: kalan devirli = devirsiz; tek açılış Taksit Tahsilatları (Ocak) raporuna girmez; açılış düzeltilemez / silinemez",
+      "konum": "test/devir-d4a1-modul.test.mjs:141:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ › 03.10.2026 kuralı AYNEN: Excel'den gelen (devir_run boş) açılış Taksit Tahsilatları toplamına DAHİL; devir açılışı DAHİL DEĞİL",
+      "konum": "test/devir-d4a1-modul.test.mjs:163:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ › ÖLÇÜM — kâhin okuması (3) cari türü: arşivde hareketi olan carinin türü yeni yılda (kilit K) değişebiliyor mu?",
+      "konum": "test/devir-d4a1-modul.test.mjs:173:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ",
+      "konum": "test/devir-d4a1-modul.test.mjs:13:1",
+      "hata": "table cheque_events has no column named devir_run"
+    },
+    {
+      "ad": "D4a tur 1 — devir tabanı: ≤K yazım yok (kilitten bağımsız), Silinenler'den ≤K geri alma yok, sıfırlama tabanı korur › ön koşul (veri tabanı): ≤K iki satır yazıldı (biri silindi), taban 31.12.2026",
+      "konum": "test/devir-d4a1-taban.test.mjs:49:3",
+      "hata": "server.app.period.devirBase is not a function"
+    },
+    {
+      "ad": "D4a tur 1 — devir tabanı: ≤K yazım yok (kilitten bağımsız), Silinenler'den ≤K geri alma yok, sıfırlama tabanı korur › kilit KALDIRILSA da K ve öncesine cari / kasa / stok / fatura yazımı 409 devir-closed; K+1 serbest",
+      "konum": "test/devir-d4a1-taban.test.mjs:54:3",
+      "hata": "cari tahsilat K: 200 {\"ok\":true,\"data\":{\"id\":\"account-16973aa5-0e8d-4126-889b-8760f4aed44e\",\"refNo\":\"1\",\"type\":\"customer\",\"name\":\"Taban Müşterisi\",\"phone\":\"\",\"email\":\"\",\"address\":\"\",\"registeredOn\":\"2027-01-05\",\"groupId\":null,\"subgroupId\":null,\"note\":\"\",\"caseKey\":\"\",\"caseSource\":\"\",\"caseTitle\":\"\",\"status\":\"active\",\"taxNo\":\"\",\"taxOffice\":\"\",\"mersisNo\":\"\",\"tradeRegistry\":\"\",\"partyKind\":\"\",\"firstName\":\"\",\"familyName\":\"\",\" · 200 !== 409 (beklenen 409, gelen 200)"
+    },
+    {
+      "ad": "D4a tur 1 — devir tabanı: ≤K yazım yok (kilitten bağımsız), Silinenler'den ≤K geri alma yok, sıfırlama tabanı korur › ≤K var olan satır düzeltilemez, silinemez, K+1'e taşınamaz (kilitsizken de)",
+      "konum": "test/devir-d4a1-taban.test.mjs:68:3",
+      "hata": "düzelt: 200 {\"ok\":true,\"data\":{\"id\":\"account-16973aa5-0e8d-4126-889b-8760f4aed44e\",\"refNo\":\"1\",\"type\":\"customer\",\"name\":\"Taban Müşterisi\",\"phone\":\"\",\"email\":\"\",\"address\":\"\",\"registeredOn\":\"2027-01-05\",\"groupId\":null,\"subgroupId\":null,\"note\":\"\",\"caseKey\":\"\",\"caseSource\":\"\",\"caseTitle\":\"\",\"status\":\"active\",\"taxNo\":\"\",\"taxOffice\":\"\",\"mersisNo\":\"\",\"tradeRegistry\":\"\",\"partyKind\":\"\",\"firstName\":\"\",\"familyName\":\"\",\" · 200 !== 409 (beklenen 409, gelen 200)"
+    },
+    {
+      "ad": "D4a tur 1 — devir tabanı: ≤K yazım yok (kilitten bağımsız), Silinenler'den ≤K geri alma yok, sıfırlama tabanı korur › kilit tabandan İLERİDEYSE: ≤K → devir-closed (taban önce), K < tarih ≤ kilit → period-locked",
+      "konum": "test/devir-d4a1-taban.test.mjs:79:3",
+      "hata": "≤K kilitliyken: kod · + actual - expected · + 'period-locked' (beklenen devir-closed, gelen period-locked)"
+    },
+    {
+      "ad": "D4a tur 1 — devir tabanı: ≤K yazım yok (kilitten bağımsız), Silinenler'den ≤K geri alma yok, sıfırlama tabanı korur › Silinenler'den ≤K kayıt geri alma 409 devir-closed (kilitsizken de); satır geri gelmez",
+      "konum": "test/devir-d4a1-taban.test.mjs:88:3",
+      "hata": "geri al: 200 {\"ok\":true,\"data\":{\"restored\":\"account-entry\",\"message\":\"Cari hareketi geri eklendi; bakiye ve Kasa yeniden hesaplandı.\"}} · 200 !== 409 (beklenen 409, gelen 200)"
+    },
+    {
+      "ad": "D4a tur 1 — devir tabanı: ≤K yazım yok (kilitten bağımsız), Silinenler'den ≤K geri alma yok, sıfırlama tabanı korur › fiş defteri: K tarihli fiş 409 devir-closed (kilitsizken de); K+1 fiş yazılır",
+      "konum": "test/devir-d4a1-taban.test.mjs:99:3",
+      "hata": "undefined · + actual - expected · + undefined"
+    },
+    {
+      "ad": "D4a tur 1 — devir tabanı: ≤K yazım yok (kilitten bağımsız), Silinenler'den ≤K geri alma yok, sıfırlama tabanı korur › Şirket Verisini Sıfırla (Tüm Hareketleri Sil) tabanı KORUR: sıfırlamadan sonra da K yazımı 409",
+      "konum": "test/devir-d4a1-taban.test.mjs:129:3",
+      "hata": "sıfırlamadan sonra K: 200 {\"ok\":true,\"data\":{\"id\":\"account-dd878183-db1c-4940-ab43-86b4c2a34ae3\",\"refNo\":\"2\",\"type\":\"customer\",\"name\":\"Sıfırlama Sonrası\",\"phone\":\"\",\"email\":\"\",\"address\":\"\",\"registeredOn\":\"2027-01-05\",\"groupId\":null,\"subgroupId\":null,\"note\":\"\",\"caseKey\":\"\",\"caseSource\":\"\",\"caseTitle\":\"\",\"status\":\"active\",\"taxNo\":\"\",\"taxOffice\":\"\",\"mersisNo\":\"\",\"tradeRegistry\":\"\",\"partyKind\":\"\",\"firstName\":\"\",\"familyName\":\"\" · 200 !== 409 (beklenen 409, gelen 200)"
+    },
+    {
+      "ad": "D4a tur 1 — uzmanın ilk kabul testi (ekran / rapor) + S-UZ-1 + devir satırı koruması › ön koşul (veri tabanı, ders 3): devirli dosyada ≤K satır yok; açılış satırları devir_run ile; 02.01 tahsilat aynen; taban 31.12.2026",
+      "konum": "test/devir-d4a1-uzman.test.mjs:38:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-dv/kanit/2026-12-02/dv-d4a1-eski-UTC.log",
+  "klasor": "/dev/shm/sa-dv-d4a-eski",
+  "ham_cikti_sha256": "8a9b43438fa9334b41c3a7aaa8e5cdcca811fd6cead5b3f39071b3e3500b4fa6",
+  "ham_cikti_bayt": 30016
+}

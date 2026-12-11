@@ -23,6 +23,10 @@
 // yeni sınıf SUSMA (kâhinin susması: `susmalar` S168, ara adımda açılıştan türetme, S11 — # skipped) ve elle ÖLÇÜLEMEDİ (sürücünün eşleme sınırı — # skipped).
 // SÜRÜCÜ BAKIMI 5 (20.11.2026; Ç7b tur 3b + taksit küçük turu + kâhin bakımı 14): BUGÜN görünümünden Kartı Kapat dönüşümü (C7b6-KAPAT) kalktı, kâhinin `eski` kartı göç 53
 // işaretiyle kurulur; `susmalar` S213 S192 gibi; Excel kartı programın eşlediği cariyle; programın atladığı Excel satırı ("atlandi") uygulanamayan listesinde (sessiz geçmez).
+// SÜRÜCÜ BAKIMI 6 (27.11.2026; 2.5.1 devir sürücüsü — kâhin bakımı K-D): `devir` olayında programın ÖN İZLEMESİ (DEVİR PLANI + ön denetim; program devri henüz UYGULAMIYOR)
+// iki cari seçeneğiyle koşulur ve kâhinin devir raporuyla karşılaştırılır (devir_karsilastir.py; eşleme docs/devir/2.5.1-DEVAM/sur-rapor.md §0). Kâhinin devir reddi ↔ ön izlemenin POST
+// reddi / DURDURUR maddeleri. Program ön izlemeyi kabul edince senaryo KAPANIR: sonraki olaylar "bekleyen" (U, kural kimliği + paket — BEKLEYEN OLAY satırı). DURDURUR
+// maddelerinin cümleleri ozet.json `durdurur` (DEVİR NEDEN DURDU — kullanıcı 27.11). Öz denetim: devir_oz_denetim.py (karşılaştırma girdisi bozulur, kod değil).
 // Çıkış: 0 yalnız SINIFLANMADI / P / K / R / red farkı / sürücü hatası / öz denetim bozukluğu yoksa. Sonda node:test biçiminde özet (# tests / # pass / # fail).
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -110,6 +114,9 @@ let redFark = 0;
 let ozBozuk = 0;
 let hata = 0;
 let uygulanamayan = 0;
+let bekleyenOlay = 0;
+const durdurur = {};
+let devirSatir = 0;
 let degismez = 0;
 let adimSinifsiz = 0;
 for (const r of sonuclar.sort((a, b) => (a.ad + a.tz).localeCompare(b.ad + b.tz))) {
@@ -145,15 +152,22 @@ for (const r of sonuclar.sort((a, b) => (a.ad + a.tz).localeCompare(b.ad + b.tz)
     fark.push(`${r.ad} [${r.tz}] ADIM ${x.no} ${x.olay_turu} ${x.id || ""} ${JSON.stringify(x.degisim)} → SINIFLANMADI`);
   }
   for (const [k, v] of Object.entries(f.degismezler)) if (v === false && !String(k).startsWith("kahin")) degismez += 1;
+  bekleyenOlay += f.bekleyen_olay || 0;
+  for (const [ad, rr] of Object.entries(f.raporlar)) if (rr.tur === "devir") {
+    devirSatir += rr.satirlar.length;
+    for (const x of rr.on_denetim?.durdurur || []) (durdurur[`${x.kod} · ${x.baslik} · ${x.metin} → ${x.git?.ekran || "(gidilecek yer yok)"}`] ||= new Set()).add(`${r.ad}:${ad}`);
+  }
   for (const y of [...Object.entries(f.raporlar).flatMap(([ad, rr]) => rr.satirlar.map(x => ({ ...x, rapor: ad }))), ...f.son.map(x => ({ ...x, rapor: "son" }))]) if (y.sinif === "SUSMA") susmaListe.push(`${r.ad} [${r.tz}] ${y.rapor} ${y.alan}:${y.anahtar} program ${y.program ?? "-"} · kâhin ${y.kahin ?? "-"} (${String(y.aciklama || "").slice(0, 140)})`);
     else if (y.sinif === "OLCULEMEDI") olculemedi.push(`${r.ad} [${r.tz}] ${y.rapor} ${y.alan}:${y.anahtar} program ${y.program} · kâhin ${y.kahin} · bugün ${y.bugun} (${y.aciklama || ""})`);
     else if (["P", "K", "R", "SINIFLANMADI"].some(c => String(y.sinif).split("/").includes(c))) fark.push(`${r.ad} [${r.tz}] ${y.rapor} ${y.alan}:${y.anahtar} program ${y.program} · kâhin ${y.kahin} · bugün ${y.bugun} → ${y.sinif}`);
 }
-writeFileSync(path.join(CIKTI, "ozet.json"), JSON.stringify({ senaryolar: senaryolar.length, tz: TZS, dal: DAL, program: PROGRAM || "bu-depo", say, adimSusma, araSusma, susma: susmaListe, etiketSay, bekleyen: Object.fromEntries(Object.entries(bekleyen).sort().map(([k, v]) => [k, { senaryo: v.senaryolar.size, denetim: v.denetim, senaryolar: [...v.senaryolar].sort() }])), olculemedi, redFark, uygulanamayan, adimSinifsiz, ozBozuk, degismez, hata, sonuclar: sonuclar.map(r => ({ ad: r.ad, tz: r.tz, ms: r.ms, ozet: r.fark?.ozet, olay: r.fark?.olay_durumlari, redler: r.fark?.redler?.filter(x => x.sonuc !== "AYNI").length, adim: r.fark?.adim_farklari?.length, olcum: r.olcum ? { olay_dongusu_en_cok_ms: r.olcum.olay_dongusu_en_cok_ms, olay_dongusu_p99_ms: r.olcum.olay_dongusu_p99_ms, istek_sayisi: r.olcum.istek_sayisi, en_agir: r.olcum.istekler.slice(0, 6) } : null })) }, null, 1));
+writeFileSync(path.join(CIKTI, "ozet.json"), JSON.stringify({ senaryolar: senaryolar.length, tz: TZS, dal: DAL, program: PROGRAM || "bu-depo", say, adimSusma, araSusma, susma: susmaListe, etiketSay, bekleyen: Object.fromEntries(Object.entries(bekleyen).sort().map(([k, v]) => [k, { senaryo: v.senaryolar.size, denetim: v.denetim, senaryolar: [...v.senaryolar].sort() }])), olculemedi, bekleyenOlay, devirSatir, durdurur: Object.fromEntries(Object.entries(durdurur).sort().map(([k, v]) => [k, [...v].sort()])), redFark, uygulanamayan, adimSinifsiz, ozBozuk, degismez, hata, sonuclar: sonuclar.map(r => ({ ad: r.ad, tz: r.tz, ms: r.ms, ozet: r.fark?.ozet, olay: r.fark?.olay_durumlari, redler: r.fark?.redler?.filter(x => x.sonuc !== "AYNI").length, adim: r.fark?.adim_farklari?.length, olcum: r.olcum ? { olay_dongusu_en_cok_ms: r.olcum.olay_dongusu_en_cok_ms, olay_dongusu_p99_ms: r.olcum.olay_dongusu_p99_ms, istek_sayisi: r.olcum.istek_sayisi, en_agir: r.olcum.istekler.slice(0, 6) } : null })) }, null, 1));
 console.log(`\nAYNI ${say.AYNI} · U ${say.U} · P ${say.P} · K ${say.K} · R ${say.R} · SINIFLANMADI ${say.SINIFLANMADI} · ÖLÇÜLEMEDİ ${say.OLCULEMEDI} · SUSMA ${say.SUSMA} (adım ${adimSusma}, ara adım ${araSusma}) · red farkı ${redFark} · uygulanamayan olay ${uygulanamayan} · sınıfsız adım farkı ${adimSinifsiz} · değişmez ${degismez} · öz denetim bozuk ${ozBozuk} · koşu hatası ${hata}`);
 const olc = sonuclar.filter(r => r.olcum).map(r => ({ ad: `${r.ad} [${r.tz}]`, sn: Math.round(r.ms / 1000), dongu: r.olcum.olay_dongusu_en_cok_ms, defter: r.olcum.istekler.find(x => x.istek === "GET /api/workspace/ledger") }));
 const enAgir = olc.sort((a, b) => b.dongu - a.dongu).slice(0, 5);
 console.log(`Ölçüm (olay döngüsü en çok, ms): ${enAgir.map(x => `${x.ad} ${x.dongu} (koşu ${x.sn} sn; GET ledger ort ${x.defter ? Math.round(x.defter.toplam_ms / x.defter.sayi) : "-"} / en çok ${x.defter?.en_cok_ms ?? "-"} ms)`).join(" · ")}`);
+console.log(`DEVİR: karşılaştırılan devir satırı ${devirSatir} · BEKLEYEN OLAY (devirden sonra, program devri uygulamıyor — U) ${bekleyenOlay}`);
+if (Object.keys(durdurur).length) console.log(`ÖN DENETİM DURDURUR maddeleri (programın cümlesi → gidilecek yer):\n${Object.entries(durdurur).sort().map(([k, v]) => `  ${k}  [${[...v].slice(0, 6).join(", ")}${v.size > 6 ? " …" : ""}]`).join("\n")}`);
 console.log(`BEKLEYEN KURAL FARKLARI (kimlik: senaryo / denetim [${TZS[0]}]): ${Object.entries(bekleyen).sort().map(([k, v]) => `${k} ${v.senaryolar.size}/${v.denetim}`).join(" · ")}`);
 if (susmaListe.length) console.log(`SUSMA (${susmaListe.length} satır; kâhin susar — karşılaştırılmadı):\n${susmaListe.slice(0, 40).map(x => `  ${x}`).join("\n")}`);
 if (olculemedi.length) console.log(`ÖLÇÜLEMEDİ (${olculemedi.length}; sürücü sınırı — geçmiş günlü rapor (program as-of okumaz) ya da siniflama.json'daki eşleme sınırı):\n${olculemedi.slice(0, 40).map(x => `  ${x}`).join("\n")}`);

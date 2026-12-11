@@ -1,0 +1,21 @@
+#!/bin/bash
+# D4c TUR 4 e2e (sürdürme): hof-tax.js'e, değişen iletilere (Dönem Kilidi, Devri Yenile, sıfırlama), Kasa / Genel Bakış'a dokunan senaryolar.
+# Kullanım: e2e.sh <TZ> <parça a|b>   (a: KDV + devir; b: kilit + sıfırlama + tarama)
+S=/tmp/claude-0/s/464153500745/scratchpad/d4c4
+R=/home/user/ofis---y-netimi/.claude/worktrees/agent-a71ee77d96b35c092
+Z=$1
+cd $R || exit 1
+export PLAYWRIGHT_BROWSERS_PATH=/tmp/claude-0/s/464153500745/scratchpad/pw-1194 D5_V251=/dev/shm/d4c4-v251 ESKI=/dev/shm/d4c4-eski LANG=tr_TR.UTF-8
+if [ "$2" = a ]; then
+  L="kdv-devreden-251 kdv-donemi-250 kdv-kayitsiz-atlama-252 kdv-mahsup-sonrasi-251 kdv-zincir-251 defter-243 ui251-gorunum bkt1-bildirim-252 d5-devir-252 d5-v251-devir-252 d5t2-devirsiz d5t2-v251 d5t2-yenile"
+else
+  L="d5t3-001 d5t3-b5 d5t3-bekleme d5t3-v251 kilit-kural-farki-251 donem-kilidi-ilerleme-250 kilit3-takvim-252 kilit4a-252 kilit4b1-252 kilit4b2-252 kilit4b3-252 225 tarih-form-tarama-252"
+fi
+for f in $L; do
+  dosya=test/e2e/senaryo-$f.mjs; [ -f $dosya ] || dosya=test/e2e/$f.mjs
+  E=$S/ekran/$f-${Z//\//_}; mkdir -p $E
+  TZ=$Z TMPDIR=/dev/shm/d4c4-tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$S/kanit EKRAN_DIR=$E CIKTI=$E/cikti.json \
+    bash /tmp/claude-0/s/464153500745/scratchpad/yuk-kilit.sh timeout -k 5 900 \
+    node tools/kanit.mjs kos "d4c4-e2e-$f-${Z//\//_}" -- node $dosya > /dev/null 2>&1
+  echo "$f $Z çıkış $? $(date -u +%H:%M:%S)"
+done

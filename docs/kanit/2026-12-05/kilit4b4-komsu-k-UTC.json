@@ -1,0 +1,32 @@
+{
+  "ad": "kilit4b4-komsu-k-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=2 test/acilis-onarimi-savunma-250.test.mjs test/banka-210-gg-geri-yukle.test.mjs test/banka-210-kapi-plan.test.mjs test/banka-210-kurumsal-kart.test.mjs test/banka-220-pos-kabul.test.mjs test/c7b-eski-surum-sinif-250.test.mjs test/c7b-kitap-turetme-250.test.mjs test/c7b-tur3-eski-surum-250.test.mjs test/c7b-tur3-kart-250.test.mjs test/ci-kapi-listesi.test.mjs test/dkfix-s234-kapali-kart-250.test.mjs test/ekstre-ayrinti-245.test.mjs test/ertelenen-224.test.mjs test/fatura-216.test.mjs test/fatura-217.test.mjs test/fatura-durum-222.test.mjs test/fatura-liste-243-fark.test.mjs test/iade-210-fazla-tahsilat.test.mjs test/iade-210-onarim.test.mjs test/iade-210.test.mjs test/iade-224.test.mjs test/iade-geri-odeme-246.test.mjs test/iade-kapama-k1.test.mjs test/iade-kesinti-tarama-249.test.mjs test/izt-izleyen-tur-250.test.mjs test/izt2-izleyen-tur-250.test.mjs test/izt4-s255-bagli-odeme-250.test.mjs test/kanit-araci.test.mjs test/kapama-rastgele-223.test.mjs test/kasa-acilis-iz-250.test.mjs test/kasa-acilis-once-250.test.mjs test/kilit-bm-t5-3-251.test.mjs test/kilit-izi-alanlar-250.test.mjs test/kilit-s-kd2-3-251.test.mjs test/kilit-s-kd3-1-251.test.mjs test/kilit-s-t4-1-251.test.mjs test/kilit2-bag-izi-251.test.mjs test/kilit2-devir-sonradan-kilit-251.test.mjs test/kilit2-ileti-adimlari-251.test.mjs test/kilit2-s-sur-1-251.test.mjs test/kilit2-s-t4-1-k-251.test.mjs test/kilit3-s255-kilit-252.test.mjs test/kilit3-sk65-252.test.mjs test/kilit3-zincir-252.test.mjs test/kilit4a-s-kldk-1-252.test.mjs test/kilit4b1-tablo-252.test.mjs test/kilit4b2-iade-mahsup-252.test.mjs test/kilit4b3-devir-mahsup-252.test.mjs test/kilit4b3-iade-kart-252.test.mjs test/kilit4b4-iade-kart-252.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/mi2-kuyruk-girdisi-251.test.mjs test/obligation-input-250.test.mjs test/platform-tasinabilirlik.test.mjs test/rapor-230-iz5.test.mjs test/raporlar-210-banka.test.mjs test/raporlar-224.test.mjs test/s229-acik-fatura-kart-payi-250.test.mjs test/sema-kapisi-bs7.test.mjs test/silinenler-donem-kilidi-244.test.mjs test/sirketler-217.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs test/ux18-cek-fatura-244.test.mjs test/yazim-duzeni.test.mjs test/yedek-220.test.mjs",
+  "commit": "b78904ea09af7ada61e7069fdf42db911a63c04b",
+  "dal": "kilit4b4",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T08:38:41.545Z",
+  "sure_sn": 206,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 942,
+    "gecen": 942,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit4b4/kanit2/2026-12-05/kilit4b4-komsu-k-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a49a30f2f1202544a",
+  "ham_cikti_sha256": "58e040bbc39f51a7c4e663929a106c56394fa7e6df9a21aee197e4d6be9b7940",
+  "ham_cikti_bayt": 370465
+}

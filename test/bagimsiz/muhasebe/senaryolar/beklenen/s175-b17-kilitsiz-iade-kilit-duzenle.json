@@ -1,0 +1,109 @@
+{
+ "ad": "s175-b17-kilitsiz-iade-kilit-duzenle",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "g": {
+     "cari": "C1",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 0,
+     "tarih": "2027-05-01"
+    },
+    "kt": {
+     "KF": {
+      "kapali": false,
+      "taksitler": [
+       {
+        "kalan": 0,
+        "tutar": 30000,
+        "vade": "2027-02-01"
+       }
+      ]
+     }
+    },
+    "mz": {
+     "ana": {
+      "102": {
+       "alacak": 0,
+       "bakiye": 30000,
+       "borc": 30000,
+       "devir": 0
+      },
+      "120": {
+       "alacak": 90000,
+       "bakiye": 0,
+       "borc": 90000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 90000,
+       "bakiye": -90000,
+       "borc": 0,
+       "devir": 0
+      },
+      "610": {
+       "alacak": 0,
+       "bakiye": 60000,
+       "borc": 60000,
+       "devir": 0
+      }
+     },
+     "bas": "2026-01-01",
+     "satirlar": {
+      "102.B1": {
+       "alacak": 0,
+       "bakiye": 30000,
+       "borc": 30000,
+       "devir": 0
+      },
+      "120|C1": {
+       "alacak": 90000,
+       "bakiye": 0,
+       "borc": 90000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 90000,
+       "bakiye": -90000,
+       "borc": 0,
+       "devir": 0
+      },
+      "610": {
+       "alacak": 0,
+       "bakiye": 60000,
+       "borc": 60000,
+       "devir": 0
+      }
+     },
+     "son": "2027-12-31",
+     "toplam": {
+      "alacak": 180000,
+      "bakiye": 0,
+      "borc": 180000,
+      "devir": 0
+     }
+    }
+   },
+   "redler": []
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

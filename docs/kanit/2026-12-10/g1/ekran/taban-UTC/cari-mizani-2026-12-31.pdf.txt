@@ -1,0 +1,21 @@
+001 · Şirket 1                                                                                                                                Oluşturma: 05.12.2026 07:00
+                                                                                                                                                 Hazırlayan: Ofis yöneticisi
+Cari Mizanı
+01.01.2026 – 31.12.2026 · Tüm cariler
+
+  Cari Sayısı                                  Dönem Borç              Dönem Alacak                Borçlular Toplamı               Alacaklılar Toplamı
+
+  1                                            2.400,00 TL             600,00 TL                   1.800,00 TL                     0,00 TL
+
+
+ Cari No                   Cari                              Tür                      Devir         Borç                 Alacak            Bakiye    Durum
+
+ 1                         Haziran Öğrencisi                 Müşteri               0,00 TL    2.400,00 TL              600,00 TL      1.800,00 TL    Borçlu
+
+ TOPLAM                                                                            0,00 TL    2.400,00 TL              600,00 TL      1.800,00 TL    Borçlu
+
+
+
+
+DestekOfis · Cari Mizanı                                                                                                                                         Sayfa 1 / 1
+

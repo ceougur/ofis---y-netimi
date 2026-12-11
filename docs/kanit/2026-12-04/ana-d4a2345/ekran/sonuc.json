@@ -1,0 +1,333 @@
+{
+ "adimlar": [
+  {
+   "ad": "anlik-durum",
+   "ok": true,
+   "ms": 179,
+   "goruntu": "01-anlik-durum.png",
+   "metin": "Tabloya Atla\nMenüye Atla\n\nDestekOfis\n\nOfis Yönetimi\n\nŞİRKET\n001 · Şirket 1\nCtrl+K\n\nOPERASYON MERKEZİ\n\n✓\nGörevler\n✉\nMesajlar\n+\nGörev Ata\n☰\nCari\n₺\nKasa\n▦\nStok\n≡\nFatura\n✎\nÇek / Senet\n2438\n▤\nTaksitler\n6042\n▣\nBanka\n▤\nRaporlar\n↗\nPersonel Raporu\n?\nKullanım Kılavuzu\nOY\nOfis yöneticisi\nYönetici\nProfil\nParola\nYönetim\nBaşlarken\nÇıkış\nAyarlar\n\n001 · Şirket 1\n\nSenkron bekliyor\n\nÇalışma Tablosu\n0 kayıt · 0 kolon\n\n10 OCAK 2027 PAZAR\n\nÇalışma Tablosu\n99+\nBaşlarken\nProgramı kullanmaya başlamadan önce şirketinizin temel bilgilerini girin.\n\n5 adımdan 2 tanesi tamamlandı.\n\nŞirket Adını Yazın\nEkranlarda, yedeklerde ve raporlarda görünen ad. Kurulumda “Şirket 1” gelir.\nEksik\nŞirket Adını Yaz\nFirma Bilgilerini Girin\nUnvan, VKN / TCKN, vergi dairesi ve il. Faturanın üstüne basılır.\nEksik\nFatura Ayarlarını Aç\nFatura Ayarlarını Kaydedin\nBelge türü, numara serileri ve varsayılan KDV. Bir kez gözden geçirip kaydedin.\nEksik\nFatura Ayarlarını Aç\nİlk Banka Hesabını Açın\nHavale, EFT ve POS tahsilatları banka hesabına yazılır. Kurulum Sihirbazı yol gösterir.\nTamamlandı\nİlk Cariyi Açın\nMüşteri ve tedarikçilerinizi tek tek ya da Excel / Sheets'ten yükleyin.\nTamamlandı\n\nGizlerseniz kullanıcı menüsündeki “Başlarken”de"
+  },
+  {
+   "ad": "cari-listesi",
+   "ok": true,
+   "ms": 2763,
+   "goruntu": "02-cari-listesi.png",
+   "metin": "×\nOPERASYON\nCari\nAktif\nPasif\nTümü\nListe\nGrup Özeti\n+ Yeni Cari\nExcel / Sheets’ten Yükle\nTüm Türler\nMüşteri\nTedarikçi\nDiğer\nTüm Gruplar\nGrupsuz\nAlt Grup\nTüm Bakiyeler\nBorçlular\nAlacaklılar\nSadece Bakiyesi Olanlar\nBakiyesi Sıfır (kapalı)\nGecikmiş Borcu Olanlar\nSırala: Cari No\nSırala: Ada Göre\nSırala: Bakiye (çoktan aza)\nSırala: Gecikmiş Borç\nSırala: Kayıt Tarihi (yeni önce)\nPDF\nYazdır\nExcel\nTahsilat Dönemi:\nYok\nBugün\nDün\nBu Hafta\nBu Ay\nTarih Aralığı\n₺165.539.711,57\nBorçlular · 1.060 cari\n₺280.104.337,50\nAlacaklılar · 424 cari\n₺65.514.234,92\nTaksitlerden Kalan (bakiyeye dahil)\n₺164.604.652,74\nGecikmiş Borç · 28208 kalem\nToplu taksit ya da WhatsApp için soldaki kutulardan carileri seçin; başlıktaki kutu süzgeçteki carilerin hepsini seçer (ör. önce grup ya da okul seçin).\nTümüne WhatsApp Ekstre\nTümüne WhatsApp Mesaj\n\tNO\tCARİ\tBORÇ\tALACAK\tBAKİYE\tTAKSİT\n\t1\t\nMüşteri 1 T11\nGrupsuz · 0532 011 00 10\n\t₺626.053,44\t₺463.737,62\t₺162.315,82\nBorçlu\nGecikmiş ₺152.099,94\n\t\n₺56.517,36\n12 kart · 25 geciken\n23.03.2026 · 293 gün gecikti (1. taksit)\n\t1-1\t\nMüşteri 1 T11\nGrupsuz · 0532 011 00 10\n\t₺626.053,44\t₺463.737,62\t₺162.315,82\nBorçlu\nGecikmiş ₺162.315,82\n\t\n₺56.517,36\n12 kart · 31 geciken\n24.03.2025 · 657 gün gecikti (1. taksit)\n\t1-2\t\nMüşteri 1 T11\nGrupsuz · 0532 011 00 10\n\t₺626.053,44\t₺463.737,62\t₺162.315,82\nBorçlu\nGecikmiş ₺162.315,82\n\t\n₺56.517,36\n12 kart · 31 geciken\n25.03.2024 · 1021 gün gecikti (1. taksit)\n\t1-3\t\nMüşteri 1 T11\nGrupsuz · 0532 011 00 10\n\t₺626.053,44\t₺463.737,62\t₺162.315,82\nBorçlu"
+  },
+  {
+   "ad": "devirli-cari-karti",
+   "ok": true,
+   "ms": 1523,
+   "goruntu": "03-devirli-cari-karti.png",
+   "metin": "×\nOPERASYON\nCari\n← Liste\nNo 1\nMüşteri 1 T11\nMüşteri\nGrupsuz · 0532 011 00 10\n+ Tahsilat\nBorç Yaz\nAlacak Yaz\n− Ödeme\n+ Taksit Planı\nCari Ekstre - PDF\nYazdır\nAyrıntılı Ekstre\nWhatsApp\nDüzenle\nPasife Al\nSil\nSilinemez: Bu carinin 16 cari hareketi, 14 taksit kartı ve 5 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).\nSatış Faturası\nBu cariye satış, hizmet ya da makbuz\nAlış Faturası\nBu cariden mal, hizmet ya da gider alışı\nCARİ NO\n1\nTÜR\nMüşteri\nGRUP\n—\nTELEFON\n0532 011 00 10\nE-POSTA\n—\nKAYIT TARİHİ\n08.10.2025\nADRES\n—\nTABLODAKİ KAYIT\nBağlı değil · Düzenle ile bağlayın\nKARTI AÇAN\nOfis yöneticisi · 08.10.2026\nBİLGİ NOTU\nNot yok. Düzenle ile ekleyin.\n₺626.053,44\nBorç Toplamı\n₺463.737,62\nAlacak Toplamı · Tahsil ₺0,00\n₺162.315,82\nBakiye · Borçlu\n₺56.517,36\nTaksitten Kalan (bakiyeye dahil)\n₺152.099,94\nGecikmiş Borç · 39 kalem\nFATURALAR\n0\nTümünü Gör\nBu carinin faturası yok. Üstteki Satış Faturası ya da Alış Faturası ile kesin.\nTAKSİT KARTLARI\n14\nNO\tKART\tTOPLAM\tÖDENEN\tKALAN\tDURUM\n29\t\nMüşteri 1 T11\n2 taksit\n\t₺941,70\t₺941,70\t₺0,00\tTamamlandı\n37\t\nMüşteri 1 T11\n5 taksit\n\t₺385,56\t₺805,86\t₺0,00\tTamamlandı\n43\t\nMüşteri 1 T11\n6 taksit\n\t₺6.396,59\t₺13.369,09\t₺0,00\tTamamlandı\n47\t\nMüşteri 1 T11\n1 taksit · sıradaki 23.03.2026\n\t₺6.614,00\t₺3.028,58\t₺3.585,42\t1 taksit gecikti\n82\t\nMüşteri 1 T11\n8 taksit · sıradaki 16.06.2026\n\t₺18.850,00\t₺0,00\t₺18.850,00\t7 taksit gecikti\n91\t\nMüşteri 1 T11\n6 taksit · sıradaki 24.06.2026\n\t₺552,52\t₺0,00\t₺552,52\t6 taksit gecikti\n99\t\nMüşteri 1 T11\n6 taksit\n\t₺640,12\t₺1.278,68\t₺0,00\tTamamlandı\n101\t\nMüşteri 1 T11\n2 taksit · sıradaki 28.07.2026\n\t₺3.739,34\t₺627,43\t₺3.111,91\t2 taksit gecikti\n102\t\nMüşteri 1 T11\n2 taksit · sıradaki 03.08.2026\n\t₺4.257,41\t₺0,00\t₺4.257,41\t2 taksit gecikti\n109\t\nMüşteri 1 T11\n1 taksit · sıradaki 31.08.2026\n\t₺17.539,34\t₺8.911,66\t₺8.627,68\t1 taksit gecikti\n122\t\nMüşteri 1 T11\n3 taksit · sıradaki 20.09.2026\n\t₺4.957,03\t₺0,00\t₺4.957,03\t3 taksit gecikti\n127\t\nMüşteri 1 T11\n8 taksit · sıradaki 19.10.2026\n\t₺12.575,39\t₺0,00\t₺12.575,39\t3 taksit gecikti\n16\t\nMüşteri 1 T11\n1 taksit\n\t₺6.355,48\t₺2.258,74\t₺4.096,74\tKapalı\n49\t\nMüşteri 1 T11\n5 taksit\n\t₺1.214,22\t₺0,00\t₺1.214,22\tKapalı\nŞÜPHELİ ALACAK\n0\nŞüpheli Alacağa Al\nŞüpheli alacak yok. Tahsili şüpheli hâle gelen borç (karşılıksız çek, protestolu senet, dava, icra) Şüpheli Alacağa Al ile 128 hesabına alınır; bakiye değişmez, tahsilat önce şüpheliden düşer.\nHAREKETLER\n44\nTümü 44\nBorç 15\nAlacak 1\nTahsil",
+   "apiBakiye": {
+    "debit": 626053.44,
+    "credit": 463737.62,
+    "balance": 162315.82,
+    "collected": 0,
+    "planTotal": 77449,
+    "planRemaining": 56517.36,
+    "overdue": 50271.76,
+    "overdueCount": 27,
+    "overdueInstallments": 50271.76,
+    "overdueDebt": 152099.94,
+    "overdueDebtCount": 39,
+    "overdueSince": "2026-03-23",
+    "doubtfulQueue": 0,
+    "promiseUntil": "",
+    "promiseActive": false
+   }
+  },
+  {
+   "ad": "tur-degistir-iletisi",
+   "ok": true,
+   "ms": 4621,
+   "goruntu": "04-tur-degistir-iletisi.png",
+   "ekranIleti": [
+    "Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidini açmalı."
+   ],
+   "turSonra": "customer"
+  },
+  {
+   "ad": "kilit-ac-api",
+   "ok": true,
+   "ms": 105,
+   "onceKilit": "2026-12-31",
+   "devirBase": "2026-12-31",
+   "unlock": {
+    "allowed": false,
+    "reason": "2026 yılı 31.12.2026 kesim günüyle devredildi; o yılın hareketleri arşiv dosyasında, bu dosyada 31.12.2026 ve öncesi kapalı. Kilit kaldırılırsa devredilmiş yılın günleri bu dosyada açık görünür; oysa o günlere kayıt yazılamaz ve arşivle yeni yıl ayrı tutulmalıdır. Yapılacaklar: (1) Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2026 ya da sonrasını yazın. (2) Devredilmiş yılda düzeltme gerekiyorsa Ayarlar › Yıl Sonu Devri'nden Devri Geri Al'ı kullanın. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Dönem Kilidi değişmedi.",
+    "code": "devir-base-lock"
+   },
+   "yanit": {
+    "hata": "2026 yılı 31.12.2026 kesim günüyle devredildi; o yılın hareketleri arşiv dosyasında, bu dosyada 31.12.2026 ve öncesi kapalı. Kilit kaldırılırsa devredilmiş yılın günleri bu dosyada açık görünür; oysa o günlere kayıt yazılamaz ve arşivle yeni yıl ayrı tutulmalıdır. Yapılacaklar: (1) Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2026 ya da sonrasını yazın. (2) Devredilmiş yılda düzeltme gerekiyorsa Ayarlar › Yıl Sonu Devri'nden Devri Geri Al'ı kullanın. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Dönem Kilidi değişmedi.",
+    "status": 409,
+    "kod": "devir-base-lock",
+    "ileti": {
+     "kod": "devir-base-lock",
+     "seviye": "durdurur",
+     "baslik": "Kilit Devredilmiş Yılın Altına İnemez",
+     "neOldu": "2026 yılı 31.12.2026 kesim günüyle devredildi; o yılın hareketleri arşiv dosyasında, bu dosyada 31.12.2026 ve öncesi kapalı.",
+     "neden": "Kilit kaldırılırsa devredilmiş yılın günleri bu dosyada açık görünür; oysa o günlere kayıt yazılamaz ve arşivle yeni yıl ayrı tutulmalıdır.",
+     "neYapmali": [
+      "Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2026 ya da sonrasını yazın.",
+      "Devredilmiş yılda düzeltme gerekiyorsa Ayarlar › Yıl Sonu Devri'nden Devri Geri Al'ı kullanın."
+     ],
+     "nereye": {
+      "ekran": "Ayarlar › Yıl Sonu Devri",
+      "hedef": "devir:wizard"
+     },
+     "git": {
+      "ekran": "Ayarlar › Yıl Sonu Devri",
+      "hedef": "devir:wizard"
+     },
+     "metin": "2026 yılı 31.12.2026 kesim günüyle devredildi; o yılın hareketleri arşiv dosyasında, bu dosyada 31.12.2026 ve öncesi kapalı. Kilit kaldırılırsa devredilmiş yılın günleri bu dosyada açık görünür; oysa o günlere kayıt yazılamaz ve arşivle yeni yıl ayrı tutulmalıdır. Yapılacaklar: (1) Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2026 ya da sonrasını yazın. (2) Devredilmiş yılda düzeltme gerekiyorsa Ayarlar › Yıl Sonu Devri'nden Devri Geri Al'ı kullanın. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Dönem Kilidi değişmedi.",
+     "guvence": "Dönem Kilidi değişmedi."
+    }
+   },
+   "sonraKilit": "2026-12-31"
+  },
+  {
+   "ad": "kilitli-tarihli-hareket-api",
+   "ok": true,
+   "ms": 9,
+   "yanit": {
+    "hata": "Hareket 15.12.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 31.12.2026 ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer). Yapılacaklar: (1) Kaydı 01.01.2027 ya da sonraki bir tarihle girin. (2) 2026 yılında düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Verileriniz değişmedi.",
+    "status": 409,
+    "kod": "devir-closed",
+    "ileti": {
+     "kod": "devir-closed",
+     "seviye": "durdurur",
+     "baslik": "Devredilmiş Yıl Değiştirilemez",
+     "neOldu": "Hareket 15.12.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı.",
+     "neden": "31.12.2026 ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer).",
+     "neYapmali": [
+      "Kaydı 01.01.2027 ya da sonraki bir tarihle girin.",
+      "2026 yılında düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı."
+     ],
+     "nereye": {
+      "ekran": "Ayarlar › Yıl Sonu Devri",
+      "hedef": "devir:wizard"
+     },
+     "git": {
+      "ekran": "Ayarlar › Yıl Sonu Devri",
+      "hedef": "devir:wizard"
+     },
+     "metin": "Hareket 15.12.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 31.12.2026 ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer). Yapılacaklar: (1) Kaydı 01.01.2027 ya da sonraki bir tarihle girin. (2) 2026 yılında düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Verileriniz değişmedi.",
+     "guvence": "Verileriniz değişmedi."
+    }
+   },
+   "yazilanSatir": 0
+  },
+  {
+   "ad": "banka-genel-bakis",
+   "ok": true,
+   "ms": 5541,
+   "goruntu": "05-banka-genel-bakis.png",
+   "metin": "×\nBANKA\nKurulum Sihirbazı\n1\nHesap ve Açılış\n2\nEski Hareketleri Aktar\n3\nBitti\nBankadaki her hesabı, açılış tarihindeki (gün başı) bakiyesiyle girin. Birden çok hesabınız varsa “Kaydet ve Yeni Hesap Ekle” ile sırayla ekleyin. Her adım atlanabilir.\nBanka Adı *\nHesap Adı *\nHesap Türü\nVadesiz\nTicari\nVadeli\nKredi Hesabı\nDiğer\nIBAN\nAçılış Tarihi *\nBu günün başındaki banka bakiyesi; o günden önceki hareketler bakiyenin içindedir.\nAçılış Bakiyesi\nBu tutar bankadaki gerçek bakiyedir (Bakiye Doğrulandı)\nBu Adımı Atla\nKaydet ve Yeni Hesap Ekle\nKaydet ve İlerle"
+  },
+  {
+   "ad": "supheli-alacaklar-raporu",
+   "ok": true,
+   "ms": 1265,
+   "goruntu": "06-supheli-alacaklar-raporu.png",
+   "satir": 2,
+   "basliklar": [
+    "Cari No",
+    "Cari",
+    "Neden",
+    "Tarih",
+    "Tutar",
+    "Karşılık",
+    "Tahsil Edilen",
+    "Değersiz",
+    "Kalan",
+    "Durum"
+   ],
+   "ilkSatirlar": [
+    [
+     "14",
+     "Şüpheli Müşteri B T11",
+     "Dava",
+     "15.09.2026",
+     "₺1.153,00",
+     "₺0,00",
+     "₺0,00",
+     "₺0,00",
+     "₺1.153,00",
+     "Şüpheli Alacakta"
+    ],
+    [
+     "14",
+     "Şüpheli Müşteri B T11",
+     "İcra",
+     "03.10.2026",
+     "₺537,70",
+     "₺0,00",
+     "₺0,00",
+     "₺0,00",
+     "₺537,70",
+     "Şüpheli Alacakta"
+    ]
+   ],
+   "toplam": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "",
+     "₺1.690,70",
+     "₺0,00",
+     "₺0,00",
+     "₺0,00",
+     "₺1.690,70",
+     ""
+    ]
+   ]
+  },
+  {
+   "ad": "supheli-cari-karti",
+   "ok": true,
+   "ms": 1620,
+   "goruntu": "07-supheli-cari-karti.png",
+   "metin": "×\nOPERASYON\nCari\n← Liste\nNo 14\nŞüpheli Müşteri B T11\nMüşteri\nŞüpheli\nGrupsuz\n+ Tahsilat\nBorç Yaz\nAlacak Yaz\n− Ödeme\n+ Taksit Planı\nCari Ekstre - PDF\nYazdır\nAyrıntılı Ekstre\nDüzenle\nPasife Al\nSil\nSilinemez: Bu carinin 2 cari hareketi ve 2 şüpheli alacak kaydı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).\nSatış Faturası\nBu cariye satış, hizmet ya da makbuz\nAlış Faturası\nBu cariden mal, hizmet ya da gider alışı\nCARİ NO\n14\nTÜR\nMüşteri\nGRUP\n—\nTELEFON\n—\nE-POSTA\n—\nKAYIT TARİHİ\n08.10.2025\nADRES\n—\nTABLODAKİ KAYIT\nBağlı değil · Düzenle ile bağlayın\nKARTI AÇAN\nOfis yöneticisi · 08.10.2026\nBİLGİ NOTU\nNot yok. Düzenle ile ekleyin.\n₺1.690,70\nBorç Toplamı\n₺0,00\nAlacak Toplamı · Tahsil ₺0,00\n₺1.690,70\nBakiye · Borçlu\n₺0,00\nTaksitten Kalan (bakiyeye dahil)\n₺0,00\nGecikmiş Borç\nFATURALAR\n0\nTümünü Gör\nBu carinin faturası yok. Üstteki Satış Faturası ya da Alış Faturası ile kesin.\nTAKSİT KARTLARI\n0\nBu carinin taksit kartı yok. + Taksit Planı ile açın; tahsilatlar taksitten düşer ve burada görünür.\nŞÜPHELİ ALACAK\n2\nŞÜPHELİ\nŞüpheli Alacağa Al\nŞÜPHELİYE ALINAN\n₺1.690,70\nKARŞILIK\n₺0,00\nTAHSİL EDİLEN\n₺0,00\nDEĞERSİZ YAZILAN\n₺0,00\nŞÜPHELİDEN ÇIKARILAN\n₺0,00\nKALAN (ŞÜPHELİDE)\n₺1.690,70\nTARİH\tNEDEN\tTUTAR\tKARŞILIK\tTAHSİL EDİLEN\tDEĞERSİZ\tKALAN\tDURUM\t\n15.09.2026\t\nDava\nŞüpheli lawsuit\n\t₺1.153,00\t₺0,00\t₺0,00\t₺0,00\t\n₺1.153,00\n\tŞüpheli Alacakta\tKarşılık AyırDeğersiz Alacak YazŞüpheliden Çıkar×\n03.10.2026\t\nİcra\nŞüpheli enforcement\n\t₺537,70\t₺0,00\t₺0,00\t₺0,00\t\n₺537,70\n\tŞüpheli Alacakta\tKarşılık AyırDeğersiz Alacak YazŞüpheliden Çıkar×\nHAREKETLER\n2\nTümü 2\nBorç 2\nAlacak 0\nTahsilat / Ödeme 0\nTaksit 0\nTARİH\tİŞLEM\tBORÇ\tALACAK\tBAKİYE\t\n01.01.2027\t\nBorç\nDevir: Şüpheli Alacak (Kayıt 15.09.2026)\n\t₺1.153,00\t\t₺1.153,00\nBo"
+  },
+  {
+   "ad": "mizan-yeni-yil",
+   "ok": true,
+   "ms": 1904,
+   "goruntu": "08-mizan-yeni-yil.png",
+   "donem": "01.01.2027 – 31.12.2027",
+   "satir": 200,
+   "basliklar": [
+    "Cari No",
+    "Cari",
+    "Tür",
+    "Devir",
+    "Borç",
+    "Alacak",
+    "Bakiye",
+    "Durum"
+   ],
+   "ilkSatirlar": [
+    [
+     "1",
+     "Müşteri 1 T11",
+     "Müşteri",
+     "₺0,00",
+     "₺626.053,44",
+     "₺463.737,62",
+     "₺162.315,82",
+     "Borçlu"
+    ],
+    [
+     "1-1",
+     "Müşteri 1 T11",
+     "Müşteri",
+     "₺0,00",
+     "₺626.053,44",
+     "₺463.737,62",
+     "₺162.315,82",
+     "Borçlu"
+    ],
+    [
+     "1-2",
+     "Müşteri 1 T11",
+     "Müşteri",
+     "₺0,00",
+     "₺626.053,44",
+     "₺463.737,62",
+     "₺162.315,82",
+     "Borçlu"
+    ]
+   ],
+   "toplam": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "₺0,00",
+     "₺637.499.115,99",
+     "₺752.063.741,92",
+     "₺114.564.625,93",
+     "Alacaklı"
+    ]
+   ],
+   "ozet": "64 | hazır rapor | 10 bölüm · her biri PDF ve Excel |  | ☰ | CARİ |  | Cari Mizanı | Cari Listesi ve Bakiyeler | Cari Ekstre | Tüm Cari Hareketleri | Cari Bazında Tahsilat | Grup Bazında Tahsilat ve Gecikme | Alacak Yaşlandırma | Şüpheli Alacaklar |  | ₺ | KASA |  | Kasa Hareketleri | Günlük Kasa Özeti | Gelir / Gider Kaynağa Göre | Aylık Kasa Özeti |  | ▦ | STOK |  | Stok Durumu | Stok Hareketleri | Stok Hareket Özeti (envanter) | Kategoriye Göre Stok Değeri |  | • | FATURA |  | Satış Faturaları | Alış Faturaları | İade Faturaları | KDV Özeti (Beyanname Hazırlığı) | Ba-Bs Formu"
+  },
+  {
+   "ad": "hesap-mizani-yeni-yil",
+   "ok": true,
+   "ms": 2599,
+   "goruntu": "09-hesap-mizani-yeni-yil.png",
+   "donem": "01.01.2027 – 31.12.2027",
+   "satir": 19,
+   "basliklar": [
+    "Hesap",
+    "Hesap Adı",
+    "Devir",
+    "Borç",
+    "Alacak",
+    "Bakiye",
+    "Yön"
+   ],
+   "satir5xx": [
+    [
+     "519",
+     "Eşleştirilecek Açılış Bakiyeleri",
+     "₺0,00",
+     "₺1.017.296.923,69",
+     "₺1.094.287.985,21",
+     "₺76.991.061,52",
+     "Alacak"
+    ],
+    [
+     "570",
+     "Geçmiş Yıllar Kârları",
+     "₺0,00",
+     "₺0,00",
+     "₺194.192.650,04",
+     "₺194.192.650,04",
+     "Alacak"
+    ],
+    [
+     "590",
+     "Dönem Net Kârı",
+     "₺0,00",
+     "₺0,00",
+     "₺43.145.809,05",
+     "₺43.145.809,05",
+     "Alacak"
+    ]
+   ],
+   "toplam": [
+    [
+     "TOPLAM",
+     "",
+     "₺0,00",
+     "₺2.113.670.974,73",
+     "₺2.113.670.974,73",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "ad": "evrak-listesi-ve-devir-karti",
+   "ok": true,
+   "ms": 2651,
+   "goruntu": [
+    "10-evrak-listesi.png",
+    "11-devir-evrak-karti.png"
+   ],
+   "evrak": "cheque-8911842d-a5aa-47c7-ac65-a06b7b2b347d~3",
+   "metin": "×\nOPERASYON\nÇek / Senet\n← Liste\nVerilen\nÇek No S11-26-3\nÖdenecek\nTedarikçi 10 T11 · Ziraat\nTutar\n₺5.334,68\nVADE\n09.12.2022 1493 gün geçti\nVERİLİŞ TARİHİ\n05.12.2022\nLEHTAR\nTedarikçi 10 T11\nCARİ\nTedarikçi 10 T11\nFATURA\nArşiv 2026 · Fatura No A11-10-3\nAÇIKLAMA\nAlış Faturası A11-10\nÖdeme Yap\nDüzenle\nBu evrak Arşiv 2026 · Fatura No A11-10-3 ile kaydedildi; fatura devredilmiş yılda (arşivde) olduğu için evrak silinemez; tutarı, carisi ve tarihi değişmez. Vade, no, banka ve açıklama Düzenle ile düzeltilir. Düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden devri geri almalı.\nVerilince tedarikçiye olan borç düşer; para ödenince bankadan ya da Kasa'dan çıkar.\nİŞLEM GEÇMİŞİ\n01.01.2027Devir\nDevir · S11-26-3\nOfis yöneticisi · 01.01.2027 03:00"
+  }
+ ],
+ "errors": [],
+ "devirCari": {
+  "id": "account-c76d48dd-a0bb-4137-9a77-3805e2d9ac66",
+  "name": "Müşteri 1 T11",
+  "type": "customer"
+ }
+}

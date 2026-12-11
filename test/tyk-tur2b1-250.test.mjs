@@ -214,7 +214,11 @@ describe("2.5.0 Ç5-B tur 2b-1 — ORTA-1: çek / senedin Kapatılacak Fatura ba
       }
       const late = async acc => (await h.card(acc)).totals.overdueDebt;
       assert.equal(await late(fresh.acc), 0, "kilitten sonra YENİ evrakla kurulan bağ: 0");
-      const want = { kur: 0, "değiş": 0, tutar: 300, vade: 300, "kaldır": 0 };
+      // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.1 KİLİT PAKETİ TUR 2 — S-T4-1-K = A, kullanıcı kararıyla öneri 28.11 00:40 UTC: bağın kilit sınırı bağın TARİHİ + GÜNCEL kilit, yazım / düzeltme anı
+      // DEĞİL): "tutar" ve "vade"de bağ kilitten ÖNCE kurulmuş ama evrakın / tahsilatın tarihi (−30) kilitten (−40) SONRA → kural uygulanır (önceki beklenti 300 / 300 — B12 yazım anı).
+      // ELLE: F2 kilit anında P (−45, bağsız 500) ile tam kapanmış → bağ F2'de 0 alır, bağsız gibi −30'da dağılır: vadesi en önce gelen açık borç D 300 (vade −25; F1 vadesi +10) →
+      // "tutar" (bağ 250): D 50 açık → Gecikmiş Borç 50; "vade" (bağ 300): D kapanır → 0. Çek = cari tahsilatı (aynı kural) AYNEN; kilit kaldır / yeniden koy sonrası aynı (AYNEN).
+      const want = { kur: 0, "değiş": 0, tutar: 50, vade: 0, "kaldır": 0 };
       for (const k of cases) {
         const cek = await late(sets[`${k} çek`].acc);
         const tah = await late(sets[`${k} tahsilat`].acc);

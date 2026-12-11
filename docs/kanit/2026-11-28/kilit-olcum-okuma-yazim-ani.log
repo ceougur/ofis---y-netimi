@@ -1,0 +1,6 @@
+{"mode":"sonradan-kilit","key":"a","A":false,"items":[["a_f3","receivable","2026-12-22",40800],["a_f2","receivable","2027-01-19",111740]],"overdue":40800,"balance":152540}
+{"mode":"sonradan-kilit","key":"e2","A":false,"items":[["e2_p3","payable","2026-12-22",30000],["e2_p2","payable","2027-01-19",67200]],"overdue":0,"balance":-97200}
+{"mode":"kilit-kaldir","key":"a","A":true,"items":[["a_f3","receivable","2026-12-22",28000],["a_f2","receivable","2027-01-19",124540]],"overdue":28000,"balance":152540}
+{"mode":"kilit-kaldir","key":"e2","A":true,"items":[["e2_p3","payable","2026-12-22",17200],["e2_p2","payable","2027-01-19",80000]],"overdue":0,"balance":-97200}
+{"mode":"kilit-geri","key":"a","A":true,"items":[["a_f3","receivable","2026-12-22",28000],["a_f2","receivable","2027-01-19",124540]],"overdue":28000,"balance":152540}
+{"mode":"kilit-geri","key":"e2","A":true,"items":[["e2_p3","payable","2026-12-22",17200],["e2_p2","payable","2027-01-19",80000]],"overdue":0,"balance":-97200}

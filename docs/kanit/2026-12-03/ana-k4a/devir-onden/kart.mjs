@@ -1,0 +1,17 @@
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const { ROOT, VERI } = process.env;
+const imp = rel => import(pathToFileURL(path.join(ROOT, rel)).href);
+const { CURRENT, bootVersion } = await imp("test/guvenilirlik/surumler.mjs");
+const { readFixture } = await imp("test/guvenilirlik/fikstur.mjs");
+const meta = readFixture("surum-2.4.9-s127");
+const server = await bootVersion(CURRENT, { dataDir: path.join(VERI, "data"), backupDir: path.join(VERI, "backups"), maxCompanies: 10, now: { time: meta.now, fixed: true }, integrityScan: false });
+await server.app.ledger.snapshots.runPending();
+const api = await server.login();
+const card = (await api.get("/api/workspace/ledger/lock")).data;
+console.log(`kilit ${card.lockedUntil} · enErken ${card.unlock?.enErken}`);
+console.log(card.unlock?.reason);
+const back = await api.put("/api/admin/period-lock", { lockedUntil: "2025-10-31", force: true });
+console.log(`PUT 31.10.2025: ${back.status} ${back.data?.code ?? back.data?.error?.code ?? ""}`);
+await server.close().catch(() => {});

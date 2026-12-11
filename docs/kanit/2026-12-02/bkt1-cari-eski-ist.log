@@ -1,0 +1,60 @@
+C) Stil — süzgeç satırı ile Tahsilat Dönemi satırı aynı yazı ailesi / punto / yükseklik / çerçeve (DERS 57)
+  ✗ 1440 px Liste: 9 denetim (dönem satırında 3), farklı 3 — [{"who":"select[data-period] «Tahsilat dönemi»","differs":{"fontSize":"16px (ilk denetim 13px)","height":"23px (ilk denetim 36px)","borderTopWidth":"0px (ilk denetim 1px)"}},{"who":"input[type=date][data-period-from] «Başlangıç tarihi»","differs":{"fontSize":"16px (ilk denetim 13px)","height":"24px (ilk denetim 36px)","borderTopWidth":"0px (ilk denetim 1px)"}},{"who":"input[type=date][data-period-to] «Bitiş tarihi»","differs":{"fontSize":"16px (ilk denetim 13px)","height":"24px (ilk denetim 36px)","borderTopWidth":"0px (ilk denetim 1px)"}}]
+      input[type=search][data-filter=q] «Ara»: fontFamily="DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif fontSize=13px height=36px borderTopWidth=1px fontWeight=600
+      select[data-filter=type] «Tür»: fontFamily="DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif fontSize=13px height=36px borderTopWidth=1px fontWeight=500
+      select[data-filter=group] «Grup»: fontFamily="DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif fontSize=13px height=36px borderTopWidth=1px fontWeight=500
+      select[data-filter=subgroup] «Alt grup»: fontFamily="DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif fontSize=13px height=36px borderTopWidth=1px fontWeight=500
+      select[data-filter=balance] «Bakiye»: fontFamily="DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif fontSize=13px height=36px borderTopWidth=1px fontWeight=500
+      select[data-filter=sort] «Sıralama»: fontFamily="DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif fontSize=13px height=36px borderTopWidth=1px fontWeight=500
+      select[data-period] «Tahsilat dönemi»: fontFamily="DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif fontSize=16px height=23px borderTopWidth=0px fontWeight=400
+      input[type=date][data-period-from] «Başlangıç tarihi»: fontFamily="DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif fontSize=16px height=24px borderTopWidth=0px fontWeight=400
+      input[type=date][data-period-to] «Bitiş tarihi»: fontFamily="DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif fontSize=16px height=24px borderTopWidth=0px fontWeight=400
+  ✗ 390 px Liste: 9 denetim (dönem satırında 3), farklı 3 — [{"who":"select[data-period] «Tahsilat dönemi»","differs":{"fontSize":"16px (ilk denetim 13px)","height":"23px (ilk denetim 36px)","borderTopWidth":"0px (ilk denetim 1px)"}},{"who":"input[type=date][data-period-from] «Başlangıç tarihi»","differs":{"fontSize":"16px (ilk denetim 13px)","height":"24px (ilk denetim 36px)","borderTopWidth":"0px (ilk denetim 1px)"}},{"who":"input[type=date][data-period-to] «Bitiş tarihi»","differs":{"fontSize":"16px (ilk denetim 13px)","height":"24px (ilk denetim 36px)","borderTopWidth":"0px (ilk denetim 1px)"}}]
+      input[type=search][data-filter=q] «Ara»: fontFamily="DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif fontSize=13px height=36px borderTopWidth=1px fontWeight=600
+      select[data-filter=type] «Tür»: fontFamily="DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif fontSize=13px height=36px borderTopWidth=1px fontWeight=500
+      select[data-filter=group] «Grup»: fontFamily="DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif fontSize=13px height=36px borderTopWidth=1px fontWeight=500
+      select[data-filter=subgroup] «Alt grup»: fontFamily="DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif fontSize=13px height=36px borderTopWidth=1px fontWeight=500
+      select[data-filter=balance] «Bakiye»: fontFamily="DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif fontSize=13px height=36px borderTopWidth=1px fontWeight=500
+      select[data-filter=sort] «Sıralama»: fontFamily="DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif fontSize=13px height=36px borderTopWidth=1px fontWeight=500
+      select[data-period] «Tahsilat dönemi»: fontFamily="DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif fontSize=16px height=23px borderTopWidth=0px fontWeight=400
+      input[type=date][data-period-from] «Başlangıç tarihi»: fontFamily="DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif fontSize=16px height=24px borderTopWidth=0px fontWeight=400
+      input[type=date][data-period-to] «Bitiş tarihi»: fontFamily="DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif fontSize=16px height=24px borderTopWidth=0px fontWeight=400
+A) Tarih Aralığı'na gerçek klavyeyle yazım (tuş başı 120 ms + Tab)
+  ✗ başlangıç 15.06.2026 yazıldı, Tab ile bitişe geçildi: değer , odak bitiş
+  ✓ bitiş boşken neden yazılı: "Başlangıç ve bitiş günlerini seçin. Seçim tamamlanana kadar ekran, PDF ve Excel "
+  ✗ bitiş 15.06.2026: değerler 0002-06-01 – , odak bitiş
+  ✗ 15.06.2026 Ahmet Tahsilat ekranda ₺0,00 = veri tabanı 250 (beklenen 250)
+  ✗ ara yıllı (0002 …) liste isteği 0 (görülen 3: ?q=&type=&group=&subgroup=&status=active&balance=all&sort=no&period=range&from=0002-06-01&to=0002-06-15&limit=300&offset)
+  ✗ iki tarih için liste isteği 3 (≤ 1; aralıkla yükleme 0)
+  ✗ 01.01.2025 → 31.12.2025 (dolu kutunun üstüne): 0002-12-05 – 0002-06-01, odak BUTTON
+  ✗ 2025 Tahsilat ekranda Ahmet ₺0,00 / Ayla ₺0,00 / Deniz ₺0,00 = veri tabanı 400 / 600 / 0 (beklenen 400 / 600 / 0)
+  ✗ Tahsilat kartı toplamı 1.000,00 (₺4.100,00Borçlular · 4 cari₺0,00Alacaklılar · 0 cari₺0,00Taksitlerden Kalan (bakiyeye dahil)₺4.100,00Gecikmiş Borç · 4 kalem₺0,00Tahsilat · Tarih Aralığı · 01.0)
+  ✗ dört bölüm yazımında ara yıllı istek 2, liste isteği 2 (≤ 2 — iki tarih)
+B) Nasıl bozulur: ara yılda Enter, Backspace, bitiş < başlangıç, canlı yenileme, takvim eşdeğeri, seçici değişimi
+  ✓ ara yılda (0002-12-31 …) Enter: istek 0 (beklenen 0), kutu 0002-06-12
+  ✗ yazım sürdü → 0002-06-12, odak BODY, istek 0, ara yıllı 0
+  ✗ Backspace (yarım tarih): istek 0, odak BODY, kutu "0002-06-12"
+  ✗ yıl yeniden yazıldı: 0002-06-12
+  ✗ bitiş < başlangıç: neden "Başlangıç tarihi bitiş tarihinden sonra olamaz. Seçim tamamlanana kada", istek 0
+  ✗ yazarken canlı yenileme: başlangıç , odak başlangıç, ara yıllı istek 2
+  ✗ canlı kayıt listede: Bora ₺0,00 = veri tabanı 75
+  ✗ takvim eşdeğeri bekletilmeden yüklendi: 300 ms içinde istek 0 (beklenen 1)
+  ✗ takvim eşdeğeri (fill 2025-03-01): istek 0, Ahmet ₺0,00 = 400
+  ✓ Bugün seçilince Tarih Aralığı kutuları kalktı
+  ✗ Tarih Aralığı'na dönünce kutular 2025-03-01 – 0002-06-12
+D) WhatsApp DÜŞÜK-1 — Grup Özeti'nde 'Bu Dönemde Ödeme Yapanlar' kaldırılıp Liste'ye geçilince, yanıt gelene kadar 'Tümüne WhatsApp' yok
+  ✓ Bugün + ödeyenler: listede 1 cari (Deniz)
+  ✗ yanıt gelene kadar 'Tümüne WhatsApp' düğmesi 2 (beklenen 0; ekranda eski 1 satır)
+  ✗ yanıt gelene kadar "süzgeçteki hepsini seç" kutusu pasif (disabled=false)
+  ✗ o anda gönderim (targets) isteği all:true 1 (beklenen 0)
+  ✓ yanıt gelince 4 cari, 'Tümüne WhatsApp' 2 düğme, hepsini seç etkin (disabled=false)
+E) Grup Özeti ▸ — Enter alt grupları açar, Space kapatır, odak düğmede
+  ✗ Space: görünüm groups, açık true, görünen alt grup 2, odak INPUT
+  ✗ ikinci Space: görünüm groups, açık false, görünen alt grup 0, odak INPUT
+  ✗ Enter: görünüm list (Liste'ye geçmedi), açık null, görünen alt grup 0, odak BODY
+  ✓ alt grup satırında Enter → Liste (1. Sınıf): 1 cari
+  ✗ 1440 px Grup Özeti: 6 denetim, farklı 3 — [{"who":"select[data-period] «Tahsilat dönemi»","differs":{"fontSize":"16px (ilk denetim 13px)","height":"23px (ilk denetim 36px)","borderTopWidth":"0px (ilk denetim 1px)"}},{"who":"input[type=date][data-period-from] «Başlangıç tarihi»","differs":{"fontSize":"16px (ilk denetim 13px)","height":"24px (ilk denetim 36px)","borderTopWidth":"0px (ilk denetim 1px)"}},{"who":"input[type=date][data-period-
+  ✗ 390 px Grup Özeti: 6 denetim, farklı 3 — [{"who":"select[data-period] «Tahsilat dönemi»","differs":{"fontSize":"16px (ilk denetim 13px)","height":"23px (ilk denetim 36px)","borderTopWidth":"0px (ilk denetim 1px)"}},{"who":"input[type=date][data-period-from] «Başlangıç tarihi»","differs":{"fontSize":"16px (ilk denetim 13px)","height":"24px (ilk denetim 36px)","borderTopWidth":"0px (ilk denetim 1px)"}},{"who":"input[type=date][data-period-
+  ✓ sayfa hatası yok (0)
+
+7 geçti, 28 kaldı

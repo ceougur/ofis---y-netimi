@@ -1,0 +1,63 @@
+{
+  "ad": "ktaiade-e2e-iade-eski",
+  "komut": "node test/e2e/senaryo-ktaiade-iade-devir-252.mjs",
+  "commit": "2b5262568214189073485a7b895c000ed2a70b57",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T04:55:47.179Z",
+  "sure_sn": 18.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 11,
+    "gecen": 5,
+    "basarisiz": 6,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 6 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "grup başlığı '2026 (Devredilmiş Yıl)' ()",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "geçen yılın faturası:",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "görünüm (ders 57): canlı {\"family\":\"\\\"DM Sans\\\", ui-sans-serif, system-ui, -apple-system, \\\"Segoe UI\\\", sans-serif\",\"size\":\"13px\",\"weight\":\"650\",\"height\":55,\"border\":\"1px\"} ↔ devredilmiş null",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Tab ile geçen yılın faturasına gelindi (INPUT)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kalem miktarı iade edilebilir 2 (1)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen: page.$eval: Failed to find element matching selector \".hof-invoices-modal .hof-inv-return-chosen\"",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../root/destek-ortam/ktaiade/kanit/2026-12-10/ktaiade-e2e-iade-eski.log",
+  "klasor": "/dev/shm/ktaiade-eski",
+  "ham_cikti_sha256": "96c6ad3607fbefcabeb695681dfd6b2858efe84295729d44f1f19072d302a3ed",
+  "ham_cikti_bayt": 1059
+}

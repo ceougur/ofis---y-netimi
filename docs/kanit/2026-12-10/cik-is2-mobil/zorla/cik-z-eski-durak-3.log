@@ -1,0 +1,25 @@
+TAP version 13
+# Subtest: mobil özet hazırlanırken olay döngüsüne sıra verilir (M-H2)
+    # Subtest: en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra)
+    ok 1 - en uzun kesintisiz çalışma yüklemenin toplam süresinin küçük bir parçası (iç istekler arasında masaüstüne sıra)
+      ---
+      duration_ms: 1002.576715
+      type: 'test'
+      ...
+    # en uzun kesintisiz 218 ms / yükleme 996 ms (oran 0.22; sınır 0,35)
+    1..1
+ok 1 - mobil özet hazırlanırken olay döngüsüne sıra verilir (M-H2)
+  ---
+  duration_ms: 16558.763481
+  type: 'suite'
+  ...
+# [durak] 27228 63 duraklama, 206,177,183,262,297,249,300,264,174,256,209,199,183,213,154,153,270,188,183,204,203,216,290,225,166,195,256,267,179,204,175,285,232,222,294,170,191,156,227,211,256,176,220,191,286,266,268,247,273,255,237,261,188,212,196,216,181,173,150,299,232,244,159 ms
+1..1
+# tests 1
+# suites 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16832.382118

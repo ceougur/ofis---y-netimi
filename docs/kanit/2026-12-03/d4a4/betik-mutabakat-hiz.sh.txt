@@ -1,0 +1,17 @@
+#!/bin/bash
+# D4a TUR 4 hız: Mutabakat Testi + Ana Defter, eski ↔ yeni, devirsiz ve devirli 100 bin; flock -x altında koşulur (ders 52).
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+ESKI=/dev/shm/d4a4-eski/eski
+YENI=/home/user/ofis---y-netimi/.claude/worktrees/agent-a5fbefeee124cef9b
+K=$S/d4a4/veri/olcum-kopya
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+for veri in devirsiz devirli; do
+  if [ $veri = devirsiz ]; then SRC=$S/ana-kabul/temiz-100k; NOWT=2026-10-08T12:00:00+03:00; else SRC=$S/d4a4/veri/devirli-100k; NOWT=2027-01-10T12:00:00+03:00; fi
+  for kod in eski yeni; do
+    if [ $kod = eski ]; then R=$ESKI; else R=$YENI; fi
+    rm -rf /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a4/veri/olcum-kopya && mkdir -p $K/backups && cp -a $SRC/data $K/data || exit 1
+    echo "=== $veri · $kod · $(cat /proc/loadavg)"
+    TZ=UTC timeout 1200 node --disable-warning=ExperimentalWarning $S/d4a4/betik/olc-mutabakat-hiz.mjs $R $K $NOWT $S/d4a4/mhiz-$veri-$kod.json; echo "çıkış $?"
+  done
+done
+rm -rf /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a4/veri/olcum-kopya

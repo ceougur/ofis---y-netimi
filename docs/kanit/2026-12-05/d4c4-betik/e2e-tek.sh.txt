@@ -1,0 +1,13 @@
+#!/bin/bash
+# tek senaryo: e2e-tek.sh <TZ> <ad>
+S=/tmp/claude-0/s/464153500745/scratchpad/d4c4
+R=/home/user/ofis---y-netimi/.claude/worktrees/agent-a71ee77d96b35c092
+Z=$1; f=$2
+cd $R || exit 1
+export PLAYWRIGHT_BROWSERS_PATH=/tmp/claude-0/s/464153500745/scratchpad/pw-1194 D5_V251=/dev/shm/d4c4-v251 ESKI=/dev/shm/d4c4-eski LANG=tr_TR.UTF-8
+dosya=test/e2e/senaryo-$f.mjs; [ -f $dosya ] || dosya=test/e2e/$f.mjs
+E=$S/ekran/$f-${Z//\//_}; mkdir -p $E
+TZ=$Z TMPDIR=/dev/shm/d4c4-tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$S/kanit EKRAN_DIR=$E CIKTI=$E/cikti.json \
+  bash /tmp/claude-0/s/464153500745/scratchpad/yuk-kilit.sh timeout -k 5 900 \
+  node tools/kanit.mjs kos "d4c4-e2e-$f-${Z//\//_}" -- node $dosya > /dev/null 2>&1
+echo "$f $Z çıkış $? $(date -u +%H:%M:%S)"

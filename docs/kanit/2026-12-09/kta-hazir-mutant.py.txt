@@ -1,0 +1,32 @@
+# KTA-HAZIR mutant kurucu: python3 -I mutant.py <mutant | yeni | taban>
+# Hedef kopya /dev/shm/kta-hazir-eski (taban kodu + yeni testler). Üç dosya önce YENİ koddan (HEAD) ya da tabandan yazılır, sonra mutasyon uygulanır.
+import sys, shutil
+WT = "/home/user/ofis---y-netimi/.claude/worktrees/agent-a01d1b56ed0b84622"
+DST = "/dev/shm/kta-hazir-eski"
+TABAN = {"server/lib/obligation-queue.mjs": "/dev/shm/kta-hazir-tmp/oq-taban.mjs", "server/routes/accounts.mjs": "/dev/shm/kta-hazir-tmp/acc-taban.mjs", "server/lib/devir/apply.mjs": "/dev/shm/kta-hazir-tmp/apply-taban.mjs"}
+OQ_NEW = "itemByKey.get(`line:${offset.counterId}`) || (DEVIR_INVOICE_ITEM.test(String(offset.counterId)) ? itemByKey.get(`inv:${offset.counterId}`) : undefined);"
+MUT = {
+    # İş 9
+    "M9-2": ("server/lib/obligation-queue.mjs", OQ_NEW, "(DEVIR_INVOICE_ITEM.test(String(offset.counterId)) ? itemByKey.get(`inv:${offset.counterId}`) : undefined) || itemByKey.get(`line:${offset.counterId}`);"),
+    "M9-3": ("server/lib/obligation-queue.mjs", OQ_NEW, "itemByKey.get(`line:${offset.counterId}`) || (/devir-/.test(String(offset.counterId)) ? itemByKey.get(`inv:${offset.counterId}`) : undefined);"),
+    "M9-3b": ("server/lib/obligation-queue.mjs", OQ_NEW, "itemByKey.get(`line:${offset.counterId}`) || itemByKey.get(`inv:${offset.counterId}`);"),
+    "M9-4": ("server/lib/obligation-queue.mjs", OQ_NEW, "itemByKey.get(`line:${offset.counterId}`) || (DEVIR_INVOICE_ITEM.test(String(offset.counterId)) ? itemByKey.get(`inv:${String(offset.counterId).replace(DEVIR_INVOICE_ITEM, '')}`) : undefined);"),
+    # KS36-2
+    "MK-1": ("server/lib/devir/apply.mjs", "if (mark.moved && !mark.rows) archiveRefs.push(", "if (false) archiveRefs.push("),
+    "MK-2": ("server/lib/devir/apply.mjs", "if (mark.moved && !mark.rows) archiveRefs.push(", "if (mark.moved) archiveRefs.push("),
+    "MK-3": ("server/routes/accounts.mjs", "if (!base || !(movedThrough(previous.id, base) || devirTypeMarked(previous.id))) return;", "if (!base || !movedThrough(previous.id, base)) return;"),
+    "MK-4": ("server/routes/accounts.mjs", "    return Boolean(hit);\n  }", "    return Boolean(hit) || devirTypeMarked(accountId);\n  }"),
+    "MK-5": ("server/lib/devir/apply.mjs", "if (mark.moved && !mark.rows) archiveRefs.push(", "if (true) archiveRefs.push("),
+    "MK-6": ("server/lib/devir/apply.mjs", "if (mark.moved && !mark.rows) archiveRefs.push(", "if (mark.moved && mark.rows) archiveRefs.push("),
+}
+arg = sys.argv[1]
+for rel, taban in TABAN.items():
+    shutil.copyfile(taban if arg == "taban" else f"{WT}/{rel}", f"{DST}/{rel}")
+if arg in ("yeni", "taban"):
+    print(arg, "yazıldı"); sys.exit(0)
+rel, old, new = MUT[arg]
+path = f"{DST}/{rel}"
+s = open(path, encoding="utf-8").read()
+assert s.count(old) == 1, (arg, s.count(old))
+open(path, "w", encoding="utf-8").write(s.replace(old, new))
+print(arg, "uygulandı:", rel)

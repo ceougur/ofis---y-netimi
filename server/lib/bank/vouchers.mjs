@@ -22,6 +22,7 @@
 //     + accountId ("Yine de Kaydet" = cashForce; eşanlamlı negativeOk — module-ref.mjs negativeConfirmed), Engelle → 409 cash-blocked +
 //     accountId (onayla da geçmez). Bakiyeyi artıran hesap denetlenmez. (Hakem K5, 10.10.2026: önceden bank-negative / bank-blocked ve yalnız
 //     negativeOk; plan §7 "Mevcut cash-negative ve cash-blocked kodlarına accountId alanı eklenir", §3.9 cashForce, §12.5 adım 37.)
+import { assertNotDevirRow, devirRunOf } from "../devir/kurallar.mjs";
 import { randomUUID } from "node:crypto";
 import { HttpError, limited, text } from "../http.mjs";
 import { systemClock } from "../clock.mjs";
@@ -536,6 +537,8 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
     return list;
   }
   function assertReversible(event) {
+    // 2.5.2 D4a tur 1 — devir satırı koruması (lib/devir/kurallar.mjs): devrin yazdığı banka açılışı (fin_events.devir_run) Ters Kaydet / Düzelt ile değişmez.
+    assertNotDevirRow({ devirRun: devirRunOf(store, "fin_events", event?.id) }, { what: "Bu banka işlemi", date: event?.date || "", action: "ters kaydedilemez ve düzeltilemez" });
     const block = movements.blockOf(event);
     if (block) throw bad(block.status, block.reason, block.code, { eventId: event?.id || "", eventNo: event?.no || "" });
   }

@@ -1,0 +1,11 @@
+#!/bin/bash
+# Ders 58 — kaynak tarayan komşular bu ağaçta, iki TZ. Kullanım: ders58.sh <etiket>
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb
+L=$1
+for tz in UTC Europe/Istanbul; do t=${tz//\//_}
+  for f in lisans-servisi-izolasyonu platform-tasinabilirlik yazim-duzeni ci-kapi-listesi kanit-araci; do
+    timeout -k 5 900 bash $SP/d4a11/betik/kos.sh d4a11-58$L-$f-$t $W $tz node --test --test-concurrency=1 test/$f.test.mjs 2>&1 | grep -E "^\[kanit\] d4a11" | cut -c1-200
+  done
+done
+echo DERS58 BITTI

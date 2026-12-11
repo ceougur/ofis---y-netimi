@@ -1,0 +1,32 @@
+{
+  "ad": "f-d4c1-yeni-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/devir-d4c1-geri-al.test.mjs test/devir-d4c1-geri-al-yollar.test.mjs test/devir-d4c1-kesinti.test.mjs test/devir-d4c1-ileti.test.mjs test/devir-d4c1-whatsapp.test.mjs",
+  "commit": "18b0a94721f278051743a337f8a6a744cd8f4c1e",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T02:34:53.462Z",
+  "sure_sn": 101.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 45,
+    "gecen": 45,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-f/kanit/2026-12-03/f-d4c1-yeni-UTC.log",
+  "klasor": "/dev/shm/sa-f",
+  "ham_cikti_sha256": "533008f2e46836cf159df5984e314f272cccecd7653bcf24c7780fbee0becdea",
+  "ham_cikti_bayt": 14222
+}

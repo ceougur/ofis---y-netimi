@@ -1,0 +1,127 @@
+ROOT=/dev/shm/sa-kdv TZ=UTC bugün=2026-09-03T12:00:00+03:00
+(node:22234) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+V1 2026-01: fiş 0 / 1.000 / 0
+V1 2026-02: fiş 0 / 500 / 0
+V1 2026-03: fiş 0 / 200 / 0
+V1 2026-04: fiş 0 / 500 / 0
+V1 2026-05: fiş 0 / 300 / 0
+V1 2026-06: fiş 0 / 100 / 0
+V1 Şubat alışı İptal Et (İndirilecek KDV −500)
+V1 2026-08 (Temmuz atlandı): fiş 0 / 700 / 0
+V1 mizan 31.07: 190 0, 191 -500, 391 0, 360 -2.600; 31.08: 190 0, 191 0, 391 0, 360 -3.300
+  -- V1 kilitsiz
+    Rapor 2026-07: Önceki / Ödenecek / Sonraki = 0 / 0 / 0; 391 − 191 = 0; Ödenecek − Sonraki + Önceki = 0
+    Rapor 2026-08: Önceki / Ödenecek / Sonraki = 0 / 700 / 0; 391 − 191 = 200; Ödenecek − Sonraki + Önceki = 700; özet Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 500; notlar «İndirilecek KDV Azalışı Düşülen Ay: Ağustos 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)»
+    Rapor 2026-09: Önceki / Ödenecek / Sonraki = 0 / 0 / 0; 391 − 191 = 0; Ödenecek − Sonraki + Önceki = 0
+    Rapor Temmuz–Ağustos: Önceki / Ödenecek / Sonraki = 0 / 700 / 0; 391 − 191 = 200; Ödenecek − Sonraki + Önceki = 700; özet Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 500; satır Ağustos 2026: Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 500; notlar «İndirilecek KDV Azalışı Düşülen Ay: Ağustos 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)»
+    Rapor Bu Yıl: Önceki / Ödenecek / Sonraki = 0 / 3.300 / 0; 391 − 191 = 3.300; Ödenecek − Sonraki + Önceki = 3.300; satır Ağustos 2026: Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 500; notlar «İndirilecek KDV Azalışı Düşülen Ay: Ağustos 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)» «Mahsuptan Sonra Değişen Ay: Şubat 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)»
+    Rapor Tüm Zamanlar: Önceki / Ödenecek / Sonraki = 0 / 3.300 / 0; 391 − 191 = 3.300; Ödenecek − Sonraki + Önceki = 3.300; satır Ağustos 2026: Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 500; notlar «İndirilecek KDV Azalışı Düşülen Ay: Ağustos 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)» «Mahsuptan Sonra Değişen Ay: Şubat 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)»
+    Ön izleme 2026-07: 0 / 500 / 0 [ENGEL: Sonraki ay(lar) mahsup edilmiş (Ağustos 2026); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayar]
+    Ön izleme 2026-08: 0 / 700 / 0 [ENGEL: Ağustos 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın.]
+    Ön izleme 2026-09: 0 / 0 / 0 [ENGEL: Eylül 2026 henüz bitmedi; mahsup ay sonundan (30.09.2026) sonra yapılır. | Eylül 2026 ayında KDV hareketi (391 / 191) ve]
+    Etkin fişler: 2026-01 0/1.000/0; 2026-02 0/500/0; 2026-03 0/200/0; 2026-04 0/500/0; 2026-05 0/300/0; 2026-06 0/100/0; 2026-08 0/700/0
+(node:22234) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+V2 Dönem Kilidi 31.07.2026
+  -- V2 kilitli (onarımdan önce)
+    Rapor 2026-07: Önceki / Ödenecek / Sonraki = 0 / 0 / 0; 391 − 191 = 0; Ödenecek − Sonraki + Önceki = 0
+    Rapor 2026-08: Önceki / Ödenecek / Sonraki = 0 / 700 / 0; 391 − 191 = 200; Ödenecek − Sonraki + Önceki = 700; özet Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 500; notlar «İndirilecek KDV Azalışı Düşülen Ay: Ağustos 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)»
+    Rapor Temmuz–Ağustos: Önceki / Ödenecek / Sonraki = 0 / 700 / 0; 391 − 191 = 200; Ödenecek − Sonraki + Önceki = 700; özet Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 500; satır Ağustos 2026: Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 500; notlar «İndirilecek KDV Azalışı Düşülen Ay: Ağustos 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)»
+    Rapor Bu Yıl: Önceki / Ödenecek / Sonraki = 0 / 3.300 / 0; 391 − 191 = 3.300; Ödenecek − Sonraki + Önceki = 3.300; satır Ağustos 2026: Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 500; notlar «İndirilecek KDV Azalışı Düşülen Ay: Ağustos 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)» «Mahsuptan Sonra Değişen Ay: Şubat 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)»
+    Ön izleme 2026-07: 0 / 500 / 0 [ENGEL: Sonraki ay(lar) mahsup edilmiş (Ağustos 2026); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayar]
+    Ön izleme 2026-08: 0 / 700 / 0 [ENGEL: Ağustos 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın.]
+    Etkin fişler: 2026-01 0/1.000/0; 2026-02 0/500/0; 2026-03 0/200/0; 2026-04 0/500/0; 2026-05 0/300/0; 2026-06 0/100/0; 2026-08 0/700/0
+V2 onarım: Ağustos geri al → geri alındı
+V2 onarım: Temmuz mahsup → RED 409 Temmuz 2026 kapanmış dönemde (31.07.2026 ve öncesi); mahsup fişi yazılamaz.
+V2 onarım: Ağustos yeniden mahsup → fiş 0 / 700 / 0
+  -- V2 kilitli (onarım denemesinden sonra)
+    Rapor 2026-07: Önceki / Ödenecek / Sonraki = 0 / 0 / 0; 391 − 191 = 0; Ödenecek − Sonraki + Önceki = 0
+    Rapor 2026-08: Önceki / Ödenecek / Sonraki = 0 / 700 / 0; 391 − 191 = 200; Ödenecek − Sonraki + Önceki = 700; özet Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 500; notlar «İndirilecek KDV Azalışı Düşülen Ay: Ağustos 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)»
+    Rapor Temmuz–Ağustos: Önceki / Ödenecek / Sonraki = 0 / 700 / 0; 391 − 191 = 200; Ödenecek − Sonraki + Önceki = 700; özet Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 500; satır Ağustos 2026: Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 500; notlar «İndirilecek KDV Azalışı Düşülen Ay: Ağustos 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)»
+    Rapor Bu Yıl: Önceki / Ödenecek / Sonraki = 0 / 3.300 / 0; 391 − 191 = 3.300; Ödenecek − Sonraki + Önceki = 3.300; satır Ağustos 2026: Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 500; notlar «İndirilecek KDV Azalışı Düşülen Ay: Ağustos 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)» «Mahsuptan Sonra Değişen Ay: Şubat 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)»
+    Ön izleme 2026-07: 0 / 500 / 0 [ENGEL: Sonraki ay(lar) mahsup edilmiş (Ağustos 2026); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayar]
+    Ön izleme 2026-08: 0 / 700 / 0 [ENGEL: Ağustos 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın.]
+    Etkin fişler: 2026-01 0/1.000/0; 2026-02 0/500/0; 2026-03 0/200/0; 2026-04 0/500/0; 2026-05 0/300/0; 2026-06 0/100/0; 2026-08 0/700/0
+V2 mizan 31.08: 190 0, 191 0, 391 0, 360 -3.300
+V3 2026-01: fiş 0 / 1.000 / 0
+V3 2026-02: fiş 0 / 500 / 0
+V3 2026-03: fiş 0 / 200 / 0
+V3 2026-04: fiş 0 / 500 / 0
+V3 2026-05: fiş 0 / 300 / 0
+V3 2026-06: fiş 0 / 100 / 0
+V3 2026-08: fiş 0 / 200 / 0
+V3 Şubat alışı İptal Et (Ağustos fişinden SONRA)
+  -- V3
+    Rapor 2026-07: Önceki / Ödenecek / Sonraki = 0 / 0 / 0; 391 − 191 = 0; Ödenecek − Sonraki + Önceki = 0
+    Rapor 2026-08: Önceki / Ödenecek / Sonraki = 0 / 200 / 0; 391 − 191 = 200; Ödenecek − Sonraki + Önceki = 200
+    Rapor 2026-09: Önceki / Ödenecek / Sonraki = 0 / 500 / 0; 391 − 191 = 0; Ödenecek − Sonraki + Önceki = 500; özet Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 500; notlar «İndirilecek KDV Azalışı Düşülen Ay: Eylül 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)»
+    Rapor Temmuz–Ağustos: Önceki / Ödenecek / Sonraki = 0 / 200 / 0; 391 − 191 = 200; Ödenecek − Sonraki + Önceki = 200
+    Rapor Bu Yıl: Önceki / Ödenecek / Sonraki = 0 / 3.300 / 0; 391 − 191 = 3.300; Ödenecek − Sonraki + Önceki = 3.300; satır Eylül 2026: Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 500; notlar «İndirilecek KDV Azalışı Düşülen Ay: Eylül 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)» «Mahsuptan Sonra Değişen Ay: Şubat 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)»
+    Rapor Tüm Zamanlar: Önceki / Ödenecek / Sonraki = 0 / 3.300 / 0; 391 − 191 = 3.300; Ödenecek − Sonraki + Önceki = 3.300; notlar «İndirilecek KDV Azalışı Düşülen Ay: Eylül 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)» «Mahsuptan Sonra Değişen Ay: Şubat 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)»
+    Ön izleme 2026-07: 0 / 500 / 0 [ENGEL: Sonraki ay(lar) mahsup edilmiş (Ağustos 2026); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayar]
+    Ön izleme 2026-08: 0 / 700 / 0 [ENGEL: Ağustos 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın.]
+    Ön izleme 2026-09: 0 / 500 / 0 [ENGEL: Eylül 2026 henüz bitmedi; mahsup ay sonundan (30.09.2026) sonra yapılır.]
+    Etkin fişler: 2026-01 0/1.000/0; 2026-02 0/500/0; 2026-03 0/200/0; 2026-04 0/500/0; 2026-05 0/300/0; 2026-06 0/100/0; 2026-08 0/200/0
+V4 2026-01: fiş 0 / 1.000 / 0
+V4 2026-02: fiş 0 / 500 / 0
+V4 2026-03: fiş 0 / 200 / 0
+V4 2026-04: fiş 0 / 500 / 0
+V4 2026-05: fiş 0 / 300 / 0
+V4 2026-06: fiş 0 / 100 / 0
+V4 2026-07: fiş 0 / 500 / 0
+V4 2026-08: fiş 0 / 200 / 0
+V4 Şubat alışı İptal Et (31.08, bütün aylar mahsuplu)
+  -- V4 bugün 31.08
+    Rapor 2026-08: Önceki / Ödenecek / Sonraki = 0 / 200 / 0; 391 − 191 = 200; Ödenecek − Sonraki + Önceki = 200; notlar «İndirilecek KDV Azalışı Düşülecek Ay: Eylül 2026: 500,00 TL (Şubat 2026) (mahsubu kesilmiş aylardan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar sonraki ayın mahsubunda düşülür; bu ayın ödenecek ve devreden KDV'sine girmedi)»
+    Rapor 2026-09: Önceki / Ödenecek / Sonraki = 0 / 500 / 0; 391 − 191 = 0; Ödenecek − Sonraki + Önceki = 500; özet Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 500; notlar «İndirilecek KDV Azalışı Düşülen Ay: Eylül 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)»
+    Rapor Bu Yıl: Önceki / Ödenecek / Sonraki = 0 / 3.800 / 0; 391 − 191 = 3.800; Ödenecek − Sonraki + Önceki = 3.800; satır Eylül 2026: Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 500; notlar «İndirilecek KDV Azalışı Düşülen Ay: Eylül 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)» «Mahsuptan Sonra Değişen Ay: Şubat 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)»
+    Rapor Tüm Zamanlar: Önceki / Ödenecek / Sonraki = 0 / 3.300 / 0; 391 − 191 = 3.800; Ödenecek − Sonraki + Önceki = 3.300; notlar «İndirilecek KDV Azalışı Düşülecek Ay: Eylül 2026: 500,00 TL (Şubat 2026) (mahsubu kesilmiş aylardan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar sonraki ayın mahsubunda düşülür; bu aralığın ödenecek ve devreden KDV'sine girmedi)» «Mahsuptan Sonra Değişen Ay: Şubat 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)»
+    Ön izleme 2026-08: 0 / 700 / 0 [ENGEL: Ağustos 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın.]
+    Ön izleme 2026-09: 0 / 500 / 0 [ENGEL: Eylül 2026 henüz bitmedi; mahsup ay sonundan (30.09.2026) sonra yapılır.]
+    Etkin fişler: 2026-01 0/1.000/0; 2026-02 0/500/0; 2026-03 0/200/0; 2026-04 0/500/0; 2026-05 0/300/0; 2026-06 0/100/0; 2026-07 0/500/0; 2026-08 0/200/0
+  -- V4 ertesi gün 01.09
+    Rapor 2026-08: Önceki / Ödenecek / Sonraki = 0 / 200 / 0; 391 − 191 = 200; Ödenecek − Sonraki + Önceki = 200
+    Rapor 2026-09: Önceki / Ödenecek / Sonraki = 0 / 500 / 0; 391 − 191 = 0; Ödenecek − Sonraki + Önceki = 500; özet Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 500; notlar «İndirilecek KDV Azalışı Düşülen Ay: Eylül 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)»
+    Rapor Bu Yıl: Önceki / Ödenecek / Sonraki = 0 / 3.800 / 0; 391 − 191 = 3.800; Ödenecek − Sonraki + Önceki = 3.800; satır Eylül 2026: Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 500; notlar «İndirilecek KDV Azalışı Düşülen Ay: Eylül 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)» «Mahsuptan Sonra Değişen Ay: Şubat 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)»
+    Rapor Tüm Zamanlar: Önceki / Ödenecek / Sonraki = 0 / 3.800 / 0; 391 − 191 = 3.800; Ödenecek − Sonraki + Önceki = 3.800; notlar «İndirilecek KDV Azalışı Düşülen Ay: Eylül 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)» «Mahsuptan Sonra Değişen Ay: Şubat 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)»
+    Ön izleme 2026-08: 0 / 700 / 0 [ENGEL: Ağustos 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın.]
+    Ön izleme 2026-09: 0 / 500 / 0 [ENGEL: Eylül 2026 henüz bitmedi; mahsup ay sonundan (30.09.2026) sonra yapılır.]
+    Etkin fişler: 2026-01 0/1.000/0; 2026-02 0/500/0; 2026-03 0/200/0; 2026-04 0/500/0; 2026-05 0/300/0; 2026-06 0/100/0; 2026-07 0/500/0; 2026-08 0/200/0
+V5 2026-01: fiş 0 / 1.000 / 0
+V5 2026-02: fiş 0 / 500 / 0
+V5 2026-03: fiş 0 / 200 / 0
+V5 2026-04: fiş 0 / 500 / 0
+V5 2026-05: fiş 0 / 300 / 0
+V5 2026-06: fiş 0 / 100 / 0
+V5 Şubat alışı İptal Et (−500), sonra Haziran alış KDV +300
+  -- V5
+    Rapor 2026-06: Önceki / Ödenecek / Sonraki = 0 / 100 / 0; 391 − 191 = -200; Ödenecek − Sonraki + Önceki = 100; özet Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026) 300; notlar «İndirilecek KDV Azalışı Düşülen Ay: Haziran 2026: 300,00 TL (Şubat 2026; mahsup fişi ile bugünkü İndirilecek KDV farkı) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)»
+    Rapor 2026-07: Önceki / Ödenecek / Sonraki = 0 / 200 / 0; 391 − 191 = 0; Ödenecek − Sonraki + Önceki = 200; özet Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 200; notlar «İndirilecek KDV Azalışı Düşülen Ay: Temmuz 2026: 200,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)»
+    Rapor Haziran–Temmuz: Önceki / Ödenecek / Sonraki = 0 / 300 / 0; 391 − 191 = -200; Ödenecek − Sonraki + Önceki = 300; özet Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 500; satır Haziran 2026: Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026) 300 | Temmuz 2026: Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 200; notlar «İndirilecek KDV Azalışı Düşülen Ay: Haziran 2026: 300,00 TL (Şubat 2026; mahsup fişi ile bugünkü İndirilecek KDV farkı); Temmuz 2026: 200,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayların İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)»
+    Rapor Bu Yıl: Önceki / Ödenecek / Sonraki = 0 / 3.000 / 0; 391 − 191 = 3.000; Ödenecek − Sonraki + Önceki = 3.000; satır Haziran 2026: Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026) 300 | Temmuz 2026: Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 200; notlar «Mahsup Edilmemiş Ay: Temmuz 2026 (devreden ve ödenecek KDV bu aylar sırayla mahsup edilmiş gibi hesaplandı; KDV Mahsup Fişi ön izlemesi defterdeki devredeni gösterir, ayları sırayla mahsup edin)» «İndirilecek KDV Azalışı Düşülen Ay: Haziran 2026: 300,00 TL (Şubat 2026; mahsup fişi ile bugünkü İndirilecek KDV farkı); Temmuz 2026: 200,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayların İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)» «Mahsuptan Sonra Değişen Ay: Şubat 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)»
+    Ön izleme 2026-06: 0 / 300 / 0 [ENGEL: Haziran 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın.]
+    Ön izleme 2026-07: 0 / 200 / 0
+    Etkin fişler: 2026-01 0/1.000/0; 2026-02 0/500/0; 2026-03 0/200/0; 2026-04 0/500/0; 2026-05 0/300/0; 2026-06 0/100/0
+V6 2026-01: fiş 0 / 1.000 / 0
+V6 2026-02: fiş 0 / 300 / 0
+V6 2026-03: fiş 0 / 200 / 0
+V6 2026-04: fiş 0 / 500 / 0
+V6 2026-05: fiş 0 / 300 / 0
+V6 2026-06: fiş 0 / 100 / 0
+V6 Şubat alışı (KDV 500) İptal Et
+V6 2026-08 (Temmuz atlandı): fiş 0 / 700 / 0
+V6 ikinci Şubat alışı (KDV 200) İptal Et (Ağustos fişinden SONRA)
+  -- V6
+    Rapor 2026-07: Önceki / Ödenecek / Sonraki = 0 / 0 / 0; 391 − 191 = 0; Ödenecek − Sonraki + Önceki = 0
+    Rapor 2026-08: Önceki / Ödenecek / Sonraki = 0 / 700 / 0; 391 − 191 = 200; Ödenecek − Sonraki + Önceki = 700; özet Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026) 500; notlar «İndirilecek KDV Azalışı Düşülen Ay: Ağustos 2026: 500,00 TL (Şubat 2026; mahsup fişi ile bugünkü İndirilecek KDV farkı) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)»
+    Rapor 2026-09: Önceki / Ödenecek / Sonraki = 0 / 200 / 0; 391 − 191 = 0; Ödenecek − Sonraki + Önceki = 200; özet Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 200; notlar «İndirilecek KDV Azalışı Düşülen Ay: Eylül 2026: 200,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)»
+    Rapor Temmuz–Ağustos: Önceki / Ödenecek / Sonraki = 0 / 700 / 0; 391 − 191 = 200; Ödenecek − Sonraki + Önceki = 700; özet Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026) 500; satır Ağustos 2026: Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026) 500; notlar «İndirilecek KDV Azalışı Düşülen Ay: Ağustos 2026: 500,00 TL (Şubat 2026; mahsup fişi ile bugünkü İndirilecek KDV farkı) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)»
+    Rapor Bu Yıl: Önceki / Ödenecek / Sonraki = 0 / 3.300 / 0; 391 − 191 = 3.300; Ödenecek − Sonraki + Önceki = 3.300; satır Ağustos 2026: Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026) 500 | Eylül 2026: Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026) 200; notlar «İndirilecek KDV Azalışı Düşülen Ay: Ağustos 2026: 500,00 TL (Şubat 2026; mahsup fişi ile bugünkü İndirilecek KDV farkı); Eylül 2026: 200,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayların İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)» «Mahsuptan Sonra Değişen Ay: Şubat 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)»
+    Rapor Tüm Zamanlar: Önceki / Ödenecek / Sonraki = 0 / 3.300 / 0; 391 − 191 = 3.300; Ödenecek − Sonraki + Önceki = 3.300; satır Ağustos 2026: Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026) 500; notlar «İndirilecek KDV Azalışı Düşülen Ay: Ağustos 2026: 500,00 TL (Şubat 2026; mahsup fişi ile bugünkü İndirilecek KDV farkı); Eylül 2026: 200,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayların İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)» «Mahsuptan Sonra Değişen Ay: Şubat 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)»
+    Ön izleme 2026-07: 0 / 700 / 0 [ENGEL: Sonraki ay(lar) mahsup edilmiş (Ağustos 2026); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayar]
+    Ön izleme 2026-08: 0 / 900 / 0 [ENGEL: Ağustos 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın.]
+    Ön izleme 2026-09: 0 / 200 / 0 [ENGEL: Eylül 2026 henüz bitmedi; mahsup ay sonundan (30.09.2026) sonra yapılır.]
+    Etkin fişler: 2026-01 0/1.000/0; 2026-02 0/300/0; 2026-03 0/200/0; 2026-04 0/500/0; 2026-05 0/300/0; 2026-06 0/100/0; 2026-08 0/700/0
+
+[kanit] kdv-uretim-UTC: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok · commit ab9689b +1 izlenmeyen · linux 6.18.44-fc-v1098 x64 · Node v22.23.4

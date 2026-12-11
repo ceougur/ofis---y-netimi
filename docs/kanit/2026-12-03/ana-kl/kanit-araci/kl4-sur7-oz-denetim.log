@@ -1,0 +1,73 @@
+UTC                vade       s22-devir-temel                          KIRMIZI      kırmızı 0 → 2 · devir: account-0816f10c-5ed0-4041-a2df-25ad9ac0dc24 açık kalem inv:invoice-0778ebc6-8c57-4b03-bce8-c934bd64e292 vadesi +1 gün
+                              devir acik_kalem:T1
+                              devir ekstre_satirlar:T1
+UTC                isaret     s22-devir-temel                          KIRMIZI      kırmızı 0 → 6 · devir: account-0816f10c-5ed0-4041-a2df-25ad9ac0dc24 'Devir — Borç Toplamı' satırının yönü ters
+                              devir yeni:320|T1
+                              devir yeni:519
+                              devir yeni_ana:320
+                              devir yeni_ana:519
+                              devir ekstre_toplam:T1
+                              devir ekstre_satirlar:T1
+UTC                sira       s22-devir-temel                          KIRMIZI      kırmızı 0 → 1 · devir: kapanış fişleri N-01 ↔ N-07 yer değişti
+                              devir kapanis:fiş sırası
+UTC                aktarim    s47-m4-onceki-yil-kilitli                KIRMIZI      kırmızı 0 → 1 · devir: önceki yıl sonucu fişi onceki-yil-2024 çıkarıldı
+                              devir kapanis:onceki_yil 2024 fiş (570 / 580.2024)
+UTC                kart       s127-kd-kapali-odenmis-kart-devir        KIRMIZI      kırmızı 0 → 1 · devir: kapalı / ödenmiş kart plan-1268beef-d64e-4199-ad41-228b55e53dc1 listeden düştü
+                              devir kart_var:TK1
+UTC                ondenetim  s124a-kd-acilis-olabilir-onay-devir      KIRMIZI      kırmızı 0 → 1 · devir_red: DURDURUR maddeleri kaldırıldı (devir geçer)
+                              RED #3 KAHIN_REDDETTI
+UTC                redkod     s139a-kd2-kilit-K-fis-yeni-yila          KIRMIZI      kırmızı 0 → 1 · olay 4: programın 'kural-farki-kilit' maddesi 'kural-farki' diye okundu
+                              RED #4 KOD_FARKLI
+UTC                olayatla   s143a-kd2-hesapsiz-pos-devir-kapanissiz  KIRMIZI      kırmızı 0 → 1 · olay 3 hesapsiz_pos atlandı (api_yok)
+                              OLAY #3 hesapsiz_pos api_yok
+UTC                olayatla_kilit s139b-kd2-kilit-tamamen-acilir           KIRMIZI      kırmızı 0 → 1 · olay 5 donem_kilidi_ac atlandı (api_yok)
+                              OLAY #5 donem_kilidi_ac api_yok
+UTC                olayatla_kapanis s143b-kd2-hesapsiz-pos-devir-kapanisli   KIRMIZI      kırmızı 0 → 1 · olay 4 devir_kapanisi atlandı (api_yok)
+                              OLAY #4 devir_kapanisi api_yok
+UTC                kayitgunu  s140-kd2-excel-kayit-tarihi-devir        KIRMIZI      kırmızı 0 → 8 · devir: EX3 (Kayıt Tarihi 2027-01-01) bir gün kaydı — maddesi K kapanışına eklendi
+                              devir arsiv:120|C2
+                              devir arsiv:519
+                              devir arsiv_ana:120
+                              devir arsiv_ana:519
+                              devir@sadece_bakiye arsiv:120|C2
+                              devir@sadece_bakiye arsiv:519
+Europe-Istanbul    vade       s22-devir-temel                          KIRMIZI      kırmızı 0 → 2 · devir: account-12656c49-3abb-489e-a617-be2483202612 açık kalem inv:invoice-e84fdd23-9ba9-4a7c-9394-29a6c94b322a vadesi +1 gün
+                              devir acik_kalem:T1
+                              devir ekstre_satirlar:T1
+Europe-Istanbul    isaret     s22-devir-temel                          KIRMIZI      kırmızı 0 → 6 · devir: account-12656c49-3abb-489e-a617-be2483202612 'Devir — Borç Toplamı' satırının yönü ters
+                              devir yeni:320|T1
+                              devir yeni:519
+                              devir yeni_ana:320
+                              devir yeni_ana:519
+                              devir ekstre_toplam:T1
+                              devir ekstre_satirlar:T1
+Europe-Istanbul    sira       s22-devir-temel                          KIRMIZI      kırmızı 0 → 1 · devir: kapanış fişleri N-01 ↔ N-07 yer değişti
+                              devir kapanis:fiş sırası
+Europe-Istanbul    aktarim    s47-m4-onceki-yil-kilitli                KIRMIZI      kırmızı 0 → 1 · devir: önceki yıl sonucu fişi onceki-yil-2024 çıkarıldı
+                              devir kapanis:onceki_yil 2024 fiş (570 / 580.2024)
+Europe-Istanbul    kart       s127-kd-kapali-odenmis-kart-devir        KIRMIZI      kırmızı 0 → 1 · devir: kapalı / ödenmiş kart plan-a89d2b8f-435f-45da-86ca-832314a5baca listeden düştü
+                              devir kart_var:TK2
+Europe-Istanbul    ondenetim  s124a-kd-acilis-olabilir-onay-devir      KIRMIZI      kırmızı 0 → 1 · devir_red: DURDURUR maddeleri kaldırıldı (devir geçer)
+                              RED #3 KAHIN_REDDETTI
+Europe-Istanbul    redkod     s139a-kd2-kilit-K-fis-yeni-yila          KIRMIZI      kırmızı 0 → 1 · olay 4: programın 'kural-farki-kilit' maddesi 'kural-farki' diye okundu
+                              RED #4 KOD_FARKLI
+Europe-Istanbul    olayatla   s143a-kd2-hesapsiz-pos-devir-kapanissiz  KIRMIZI      kırmızı 0 → 1 · olay 3 hesapsiz_pos atlandı (api_yok)
+                              OLAY #3 hesapsiz_pos api_yok
+Europe-Istanbul    olayatla_kilit s139b-kd2-kilit-tamamen-acilir           KIRMIZI      kırmızı 0 → 1 · olay 5 donem_kilidi_ac atlandı (api_yok)
+                              OLAY #5 donem_kilidi_ac api_yok
+Europe-Istanbul    olayatla_kapanis s143b-kd2-hesapsiz-pos-devir-kapanisli   KIRMIZI      kırmızı 0 → 1 · olay 4 devir_kapanisi atlandı (api_yok)
+                              OLAY #4 devir_kapanisi api_yok
+Europe-Istanbul    kayitgunu  s140-kd2-excel-kayit-tarihi-devir        KIRMIZI      kırmızı 0 → 8 · devir: EX3 (Kayıt Tarihi 2027-01-01) bir gün kaydı — maddesi K kapanışına eklendi
+                              devir arsiv:120|C2
+                              devir arsiv:519
+                              devir arsiv_ana:120
+                              devir arsiv_ana:519
+                              devir@sadece_bakiye arsiv:120|C2
+                              devir@sadece_bakiye arsiv:519
+
+# tests 22
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

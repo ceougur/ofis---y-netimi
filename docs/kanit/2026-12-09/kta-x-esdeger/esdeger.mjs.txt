@@ -1,0 +1,87 @@
+// KTA-X DEVİRSİZ EŞDEĞERLİK (BM netleştirmesi (c)): devir YAPILMAMIŞ dosyada hiçbir gözlenebilir sayı değişmez. Aynı dünya (POS'lu cari tahsilatı, ödeme kuruluşu, taksit kartı POS'u,
+// fatura peşini POS'u, K günü iadesi, Ocak aktarımı) taban kodunda ve yeni kodda programın API'siyle kurulur; ekranların / raporların yanıtları zaman alanları ve kimlikler
+// ayıklanarak karşılaştırılır. Kullanım: TZ=<tz> HUKUK_LICENSE_URL=http://127.0.0.1:9 node esdeger.mjs <kök> <çıktı.json>
+import path from "node:path";
+import { writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+
+const [root, outFile] = process.argv.slice(2);
+const imp = rel => import(pathToFileURL(path.join(root, rel)).href);
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const NOW = { time: "2027-01-05T10:00:00+03:00", fixed: true };
+const BANK = "/api/workspace/bank";
+const side = await boot({ now: NOW, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+const { api } = side;
+const clock = side.server.clock;
+const out = {};
+try {
+  await api.post(`${BANK}/setup/dismiss`, {});
+  clock.set("2026-11-01T10:00:00+03:00");
+  const z = (await must("Z", api.post(`${BANK}/accounts`, { bankName: "Ziraat Bankası", name: "Ziraat Vadesiz", kind: "demand", currency: "TRY", usePos: true, opening: { date: "2026-01-01", amount: "0", confirmed: true } }))).id;
+  const g = (await must("G", api.post(`${BANK}/accounts`, { bankName: "Garanti BBVA", name: "Garanti Vadesiz", kind: "demand", currency: "TRY", usePos: true, opening: { date: "2026-01-01", amount: "0", confirmed: true } }))).id;
+  const provider = (await must("sağlayıcı", api.post("/api/workspace/accounts", { name: "Ödeme Kuruluşu A.Ş.", type: "supplier" }))).id;
+  const posBody = (name, bankAccountId, extra = {}) => ({ name, bankAccountId, kind: "physical", providerKind: "bank", tax: "bsmv_incl", valorRule: "business", valorDays: 2, installmentPayout: "monthly", provisionDays: 0, refundCommission: "proportional", validFrom: "2026-01-01", rates: [{ installments: 1, rate: "2,5" }, { installments: 3, rate: "3,5" }], ...extra });
+  await must("P1", api.post(`${BANK}/pos`, posBody("Ziraat POS", z)));
+  await must("P2", api.post(`${BANK}/pos`, posBody("Kuruluş POS", g, { providerKind: "payment_institution", tax: "vat_excl", providerAccountId: provider })));
+  const posOf = name => side.server.app.store.get("SELECT id FROM pos_terminals WHERE name = ?", name);
+  const bank = posOf("Ziraat POS");
+  const inst = posOf("Kuruluş POS");
+  const m = (await must("M", api.post("/api/workspace/accounts", { name: "POS Müşterisi", type: "customer" }))).id;
+  const n = (await must("N", api.post("/api/workspace/accounts", { name: "Kart Müşterisi", type: "customer" }))).id;
+  const f = (await must("F", api.post("/api/workspace/accounts", { name: "Fatura Müşterisi", type: "customer" }))).id;
+  await must("borç", api.post(`/api/workspace/accounts/${m}/entries`, { kind: "debt", amount: "20000", date: "2026-11-01", note: "Hizmet", similarOk: true }));
+  const plan = await must("kart", api.post("/api/workspace/plans", { name: "Kart N", accountId: n, total: "3.000", mode: "auto", count: 3, firstDue: "2026-12-15", registeredOn: "2026-11-01" }));
+  const sell = (account, amount, date, pos, extra = {}) => must(`POS ${amount}`, api.post(`/api/workspace/accounts/${account}/entries`, { kind: "in", amount, date, note: "POS", method: "card", posId: pos.id, posInstallments: 1, similarOk: true, ...extra }));
+  clock.set("2026-12-01T10:00:00+03:00");
+  await sell(m, "400", "2026-12-01", bank);
+  await sell(m, "1200", "2026-12-01", bank, { posInstallments: 3 });
+  clock.set("2026-12-30T10:00:00+03:00");
+  await sell(m, "800", "2026-12-30", bank);
+  await sell(m, "400", "2026-12-30", inst);
+  await must("kart POS", api.post(`/api/workspace/plans/${plan.id}/entries`, { kind: "in", amount: "300", date: "2026-12-30", method: "card", posId: bank.id, posInstallments: 1, note: "POS" }));
+  await must("fatura", api.post("/api/workspace/invoices", { kind: "sale", accountId: f, issueDate: "2026-12-30", lines: [{ name: "Hizmet", qty: 1, unitPrice: 600, discountRate: 0, vatRate: 20 }], payment: { cash: [{ amount: 300, method: "card", posId: bank.id, lineKey: "p1", posInstallments: 1 }], cheques: [], endorse: [], rest: "open" }, force: true }));
+  clock.set("2026-12-31T10:00:00+03:00");
+  const sale = side.server.app.store.get("SELECT id FROM pos_sales WHERE date = '2026-12-30' AND kind = 'sale' AND pos_id = ? AND gross_minor = 80000", bank.id);
+  await must("iade", api.post(`/api/workspace/accounts/${m}/entries`, { kind: "out", amount: "100", date: "2026-12-31", note: "POS İade", method: "card", posId: bank.id, posRefundOf: sale.id, similarOk: true }));
+  clock.set("2026-12-31T23:00:00+03:00");
+  await must("Aralık aktar", api.post(`${BANK}/settle`, {}));
+  clock.set(NOW.time);
+  await must("Ocak aktar", api.post(`${BANK}/settle`, {}));
+  const get = async (label, url) => {
+    const res = await api.get(url);
+    out[label] = { status: res.status, data: res.data };
+  };
+  for (const [label, url] of Object.entries({
+    cariListesi: "/api/workspace/accounts?status=all",
+    cariM: `/api/workspace/accounts/${m}`,
+    cariN: `/api/workspace/accounts/${n}`,
+    cariF: `/api/workspace/accounts/${f}`,
+    kart: `/api/workspace/plans/${plan.id}`,
+    mutabakat: "/api/workspace/ledger/integrity",
+    anaDefter: "/api/workspace/ledger",
+    anaDefterOcak: "/api/workspace/ledger?from=2027-01-01&to=2027-01-31",
+    altHesap: `${BANK}/sub-trial`,
+    altHesapK: `${BANK}/sub-trial?from=2026-01-01&to=2026-12-31`,
+    pos: `${BANK}/pos`,
+    genelBakis: "/api/workspace/overview",
+    vadeTakip: "/api/workspace/dues",
+    ...Object.fromEntries(["alacak-yaslandirma", "acik-faturalar", "hesap-mizani", "mizan", "cari-listesi", "cari-tahsilat", "kayit-tahsilatlari", "taksit-tahsilatlari", "banka-nakit-akis", "pos-satis", "pos-komisyon", "pos-odeme-takvimi", "alt-hesap-mizani", "yevmiye", "defter-mutabakati", "cari-hareketleri"].map(id => [`rapor:${id}`, `/api/workspace/report-center/${id}?preset=all`])),
+    "rapor:cari-ekstre-M": `/api/workspace/report-center/cari-ekstre?account=${m}&preset=all`,
+    "rapor:cari-ekstre-N": `/api/workspace/report-center/cari-ekstre?account=${n}&preset=all`,
+    cariMizani: "/api/workspace/overview/mizan",
+  })) await get(label, url);
+} finally {
+  await side.server.close().catch(() => {});
+}
+// Zaman alanları ve kimlikler ayıklanır (iki koşuda farklı üretilir).
+const TIME = /(At|_at|Time|time|stamp|Stamp|generated|elapsed|ms|duration|version|build)$/i;
+const idLike = v => typeof v === "string" && /^(aentry|account|plan|pentry|psale|pitem|pos|bank|fev|evt|inv|fin|ledger|acc|cash|move|item|cheque|ce|vo|po|run|u|user)-[0-9a-f-]{8,}/i.test(v);
+const uuid = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
+const clean = v => {
+  if (Array.isArray(v)) return v.map(clean);
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).filter(([k]) => !TIME.test(k)).map(([k, x]) => [k, clean(x)]));
+  if (typeof v === "string") return v.replace(uuid, "<id>").replace(/\b20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z?\b/g, "<an>").replace(/\b(\d{2}\.\d{2}\.\d{4}) \d{2}:\d{2}(:\d{2})?\b/g, "$1 <saat>");
+  return v;
+};
+writeFileSync(outFile, JSON.stringify(clean(out), null, 1));
+console.log(Object.entries(out).map(([k, v]) => `${k}:${v.status}`).join(" "));

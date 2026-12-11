@@ -1,0 +1,5 @@
+DEVIRSIZ sıfır bakiyeli: 409 period-locked Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidi
+DEVIRSIZ hareketsiz: 200  
+devir done
+DEVIRLI sıfır bakiyeli: 200  
+DEVIRLI hareketsiz: 200  

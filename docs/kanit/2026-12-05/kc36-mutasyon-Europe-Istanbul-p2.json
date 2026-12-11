@@ -1,0 +1,32 @@
+{
+  "ad": "kc36-mutasyon-Europe-Istanbul-p2",
+  "komut": "python3 -I -B test/bagimsiz/muhasebe/mutasyon.py",
+  "commit": "362e4f37a6a1cac47f510faf6186fdc9f52445bb",
+  "dal": "worktree-agent-add863717ed459c5b",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T06:23:41.517Z",
+  "sure_sn": 451.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 109,
+    "gecen": 109,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-mut/kanit/2026-12-05/kc36-mutasyon-Europe-Istanbul-p2.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-add863717ed459c5b",
+  "ham_cikti_sha256": "1fb38401b59517ee98998015a8daf703806a63a84ccfd9020e4e89e0e39f3716",
+  "ham_cikti_bayt": 17848
+}

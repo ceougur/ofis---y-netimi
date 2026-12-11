@@ -1,0 +1,158 @@
+{
+  "ad": "kl-kahin-cari-Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos.mjs",
+  "commit": "67b4de43aff828b04f4097009653af2c900417c8",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T00:14:58.894Z",
+  "sure_sn": 658.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 29339,
+    "gecen": 29205,
+    "basarisiz": 134,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 134 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:cari:H:gecikmis: program \"tuttu\" · kâhin 0 (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 50000))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:cari:T:gecikmis: program \"tuttu\" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40800))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:fatura:HF2:acik: program \"tuttu\" · kâhin 0 (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 50000))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:fatura:HF2:gosterilen: program \"tuttu\" · kâhin 0 (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 50000))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:fatura:HF2:liste:gosterilen: program \"tuttu\" · kâhin 0 (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 50000))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:fatura:TF2:acik: program \"tuttu\" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40800))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:fatura:TF2:gosterilen: program \"tuttu\" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40800))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:fatura:TF2:liste:gosterilen: program \"tuttu\" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40800))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:hareket:ab:kalan: program \"tuttu\" · kâhin 60000 (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40000))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:hareket:hb:kalan: program \"tuttu\" · kâhin 50000 (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:hareket:tb:kalan: program \"tuttu\" · kâhin 124540 (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 111740))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:projeksiyon:hareket:tb: program \"tuttu\" · kâhin {\"amount\":124540,\"date\":\"2027-01-19\",\"direction\":\"in\"} (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":111740,\"date\":\"2027-01-19\",\"direction\":\"in\"}))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:takvim:fatura:AF2: program \"tuttu\" · kâhin \"yok\" (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":20000,\"direction\":\"out\"}))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:takvim:fatura:HF2: program \"tuttu\" · kâhin \"yok\" (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":50000,\"direction\":\"in\"}))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:takvim:fatura:TF2: program \"tuttu\" · kâhin {\"amount\":28000,\"direction\":\"in\"} (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":40800,\"direction\":\"in\"}))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:takvim:hareket:tb: program \"tuttu\" · kâhin {\"amount\":124540,\"cari\":\"T\",\"days\":4,\"direction\":\"in\",\"dueDate\":\"2027-01-19\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Tülin S-T4-1\",\"state\":\"upcoming\"} (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste pro",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:vadeTakip:hareket:tb: program \"tuttu\" · kâhin {\"amount\":124540,\"date\":\"2027-01-19\",\"direction\":\"in\"} (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":111740,\"date\":\"2027-01-19\",\"direction\":\"in\"}))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k2:cari:E:gecikmis: program \"tuttu\" · kâhin 50000 (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k2:cari:F:gecikmis: program \"tuttu\" · kâhin 1000000 (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k2:cari:I:gecikmis: program \"tuttu\" · kâhin 50000 (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k2:cari:K:gecikmis: program \"tuttu\" · kâhin 50000 (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k2:fatura:AF2:acik: program \"tuttu\" · kâhin 20000 (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k2:fatura:AF2:gosterilen: program \"tuttu\" · kâhin 20000 (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k2:fatura:AF2:liste:gosterilen: program \"tuttu\" · kâhin 20000 (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k2:fatura:CF:acik: program \"tuttu\" · kâhin 60000 (YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000))",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-kl3/kanit/2026-12-03/kl-kahin-cari-Istanbul.log",
+  "klasor": "/dev/shm/sa-kl",
+  "ham_cikti_sha256": "9ebd12df6966b9d1ce6a694dfc3c1be38fba5c05a7768a431df3331459f660c2",
+  "ham_cikti_bayt": 125569
+}

@@ -15,6 +15,7 @@ import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { loginAdmin, removeTestDir, startTestServer } from "./helpers.mjs";
 import { waitForFreeze } from "./fixtures/donma-bekle.mjs";
+import { eskiSurumKilidi } from "./fixtures/eski-kilit-yolu.mjs";
 // Ad alanıyla (eski kodda — 5ee4d99e — yeni işlevler yok: dosya yine yüklenir, API sınamaları beklenen nedenle kırmızı olur; eşdeğerlik "işlev yok" der).
 import * as financial from "../server/lib/financial-statements.mjs";
 import { postedRuleDiffCorrections, ruleDiffCorrectionPlan, ruleDiffCorrectionYear } from "../server/lib/ledger-opening.mjs";
@@ -138,8 +139,12 @@ describe("2.5.0 Ç6-HESAP tur 4 — ORTA-2: Kural Farkı Düzeltme Fişi'nden so
   it("kasa: fişten sonra kilit 31.12.2025'e geri çekilir → fişin 770 / 770.90 satırı fazla → neden KALAN ile (Yönetim ön izlemesinin satırları)", { timeout: 300_000 }, async () => {
     await withFixture("kasa", async ({ get, client, server }) => {
       await postCorrection(client, get, "kasa");
+      // 2.5.1 S-KD2-3 = A (kullanıcı 27.11 18:16 UTC; BAŞ MİMAR KD3-4: kısmi açma da): etkin fiş varken kilit geriye alınamaz — BEKLENTİ BİLEREK DEĞİŞTİ (önceden 200). Fişin fazla
+      // kaldığı durum eski sürüm verisinde sürer; eski sürümün kilit yoluyla kurulur (test/fixtures/eski-kilit-yolu.mjs).
       const put = await client.put("/api/admin/period-lock", { lockedUntil: "2025-12-31" });
-      assert.equal(put.status, 200, JSON.stringify(put.data).slice(0, 300));
+      assert.equal(put.status, 409, JSON.stringify(put.data).slice(0, 300));
+      assert.equal(put.data?.code ?? put.data?.error?.code, "rule-diff-correction-active");
+      await eskiSurumKilidi(server.app, "2025-12-31");
       await waitForFreeze(client);
       assert.equal(server.app.ledger.snapshots.state().coverage, "2025-12-31", "kapsam indi");
       const admin = await get("/api/admin/ledger/rule-diff-correction");

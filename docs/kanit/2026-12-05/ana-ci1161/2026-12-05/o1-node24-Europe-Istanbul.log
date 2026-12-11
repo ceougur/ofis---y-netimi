@@ -1,0 +1,13 @@
+▶ D4a TUR 13 — O1: 2.4.9'da kilitlenmiş dönemin Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A)
+  ✔ sınıf (a) — v2.4.9'da yüklenip kilitlenmiş, v2.5.1'den geçmiş dosya: kilitli dönemde Cari Mizanı = Hesap 120 (2.5.1'deki gibi) (385.894922ms)
+  ✔ sınıf (b) — doğrudan v2.5.1'de yüklenip kilitlenmiş dosya: her tarihte Cari Mizanı = Hesap 120 1.800 (S-SUR7-2 = A AYNEN) (136.650766ms)
+  ✔ sınıf (b) — programın KENDİ devrinden sonra cari tarafı devirli = devirsiz (1444.818133ms)
+✔ D4a TUR 13 — O1: 2.4.9'da kilitlenmiş dönemin Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A) (1968.384895ms)
+ℹ tests 3
+ℹ suites 1
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2278.010052

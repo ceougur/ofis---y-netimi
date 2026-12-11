@@ -1,0 +1,100 @@
+{
+ "K": "2026-12-31",
+ "today": "2027-01-10",
+ "sirket": "002",
+ "kod": "/home/user/ofis---y-netimi/.claude/worktrees/agent-afb3b8e275a90612e",
+ "nproc": 4,
+ "yukBasta": "1.94 1.66 2.01",
+ "devirsiz": {
+  "durum": {
+   "status": 200,
+   "ms": [
+    2,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "medyan": 1,
+   "olayDongusuEnCokMs": 0
+  },
+  "acikFaturalar": {
+   "status": 200,
+   "ms": [
+    58,
+    65,
+    58,
+    56,
+    62,
+    56,
+    55,
+    62,
+    59,
+    56,
+    64,
+    76,
+    83,
+    64,
+    60
+   ],
+   "medyan": 60,
+   "olayDongusuEnCokMs": 0
+  },
+  "genelBakis": {
+   "status": 200,
+   "ms": [
+    15,
+    14,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+   ],
+   "medyan": 13,
+   "olayDongusuEnCokMs": 0
+  },
+  "sirketlerOzeti": {
+   "status": 200,
+   "ms": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+   ],
+   "medyan": 12,
+   "olayDongusuEnCokMs": 0
+  }
+ },
+ "yukSonda": "1.88 1.66 2.00",
+ "gecerli": "evet"
+}

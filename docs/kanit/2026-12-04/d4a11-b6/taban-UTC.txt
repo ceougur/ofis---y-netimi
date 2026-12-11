@@ -1,0 +1,18 @@
+(node:23546) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+carisiz evrak: 200 
+(node:23546) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+borc-alacak 2026 devirsiz: ALT = ANA · alt {"101.01":[0,3050,800,2250],"101.02":[0,800,0,800],"121.01":[0,450,0,450]} · alt toplam {"101":[0,3850,800,3050],"121":[0,450,0,450]} · Hesap Mizanı {"101":[0,3850,800,3050],"121":[0,450,0,450]}
+borc-alacak 2026 devirli: ALT ≠ ANA · alt {"101.01":[0,3050,0,3050],"121.01":[0,450,0,450]} · alt toplam {"101":[0,3050,0,3050],"121":[0,450,0,450]} · Hesap Mizanı {}
+borc-alacak 2027 devirsiz: ALT = ANA · alt {"101.01":[2250,0,1200,1050],"101.02":[800,0,0,800],"121.01":[450,0,0,450]} · alt toplam {"101":[3050,0,1200,1850],"121":[450,0,0,450]} · Hesap Mizanı {"101":[3050,0,1200,1850],"121":[450,0,0,450]}
+borc-alacak 2027 devirli: ALT ≠ ANA · alt {"101.01":[3050,0,2000,1050],"101.02":[0,800,0,800],"121.01":[450,0,0,450]} · alt toplam {"101":[3050,800,2000,1850],"121":[450,0,0,450]} · Hesap Mizanı {"101":[0,3850,2000,1850],"121":[0,450,0,450]}
+borc-alacak devirli Mutabakat true []
+(node:23546) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+sadece-bakiye 2026 devirsiz: ALT = ANA · alt {"101.01":[0,3050,800,2250],"101.02":[0,800,0,800],"121.01":[0,450,0,450]} · alt toplam {"101":[0,3850,800,3050],"121":[0,450,0,450]} · Hesap Mizanı {"101":[0,3850,800,3050],"121":[0,450,0,450]}
+sadece-bakiye 2026 devirli: ALT ≠ ANA · alt {"101.01":[0,3050,0,3050],"121.01":[0,450,0,450]} · alt toplam {"101":[0,3050,0,3050],"121":[0,450,0,450]} · Hesap Mizanı {}
+sadece-bakiye 2027 devirsiz: ALT = ANA · alt {"101.01":[2250,0,1200,1050],"101.02":[800,0,0,800],"121.01":[450,0,0,450]} · alt toplam {"101":[3050,0,1200,1850],"121":[450,0,0,450]} · Hesap Mizanı {"101":[3050,0,1200,1850],"121":[450,0,0,450]}
+sadece-bakiye 2027 devirli: ALT ≠ ANA · alt {"101.01":[3050,0,2000,1050],"101.02":[0,800,0,800],"121.01":[450,0,0,450]} · alt toplam {"101":[3050,800,2000,1850],"121":[450,0,0,450]} · Hesap Mizanı {"101":[0,3850,2000,1850],"121":[0,450,0,450]}
+sadece-bakiye devirli Mutabakat true []
+# ALT ≠ ANA 4

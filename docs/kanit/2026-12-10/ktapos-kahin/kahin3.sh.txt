@@ -1,0 +1,18 @@
+#!/bin/bash
+# KTA-POS kâhin / sürücü karşılaştırması — taban ve yeni AYNI TZ'de YAN YANA (aynı koşullar), yük kilidinin paylaşılan tarafında uzun bekleme ile
+# (ölçüm kuyruğu sürekli dolu olduğu için kahin.sh'in 1700 sn ve kahin2.sh'in 3600 sn beklemesi yetmedi — BELİRSİZ sayıldı).
+# Çağrı: bash kahin3.sh <cari|defter|surucu> <TZ> ["taban yeni"]
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a382ea635e0d78d34
+k=$1; tz=$2; sides=${3:-"taban yeni"}
+case $k in
+  cari) CMD="node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos.mjs" ;;
+  defter) CMD="node --disable-warning=ExperimentalWarning test/bagimsiz/defter/kos.mjs" ;;
+  surucu) CMD="node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs" ;;
+esac
+n=$(echo "$tz" | tr / -)
+for side in $sides; do
+  if [ "$side" = taban ]; then D=/root/destek-ortam/ktapos-eski; else D=$W; fi
+  echo "$k $side $tz başladı $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg)"
+  (cd "$D" && TMPDIR=/root/destek-ortam/ktapos-tmp TZ=$tz HUKUK_LICENSE_URL=http://127.0.0.1:9 YUK_KILIT_BEKLE=6000 timeout -k 5 7000 bash /root/destek-ortam/yuk-kilit.sh $CMD > "/root/destek-ortam/ktapos/kahin-$k-$side-$n.log" 2>&1; echo "çıkış $?" >> "/root/destek-ortam/ktapos/kahin-$k-$side-$n.log"; echo "$k $side $tz bitti $(date -u +%H:%M:%S) · $(tail -3 /root/destek-ortam/ktapos/kahin-$k-$side-$n.log | tr '\n' ' ' | cut -c1-250)") &
+done
+wait

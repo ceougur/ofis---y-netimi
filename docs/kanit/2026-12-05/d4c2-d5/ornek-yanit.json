@@ -1,0 +1,232 @@
+{
+  "takas": "done",
+  "arsivBilgi_yonetici": {
+    "archives": [
+      {
+        "companyId": "sirket-ba23d77b-29be-4825-8438-dc8d44c14579",
+        "companyLabel": "002 · Örnek Şirketi",
+        "year": "2026",
+        "cutoff": "2026-12-31",
+        "createdAt": "2027-01-05T07:00:00.000Z",
+        "renewedAt": "",
+        "readOnly": true
+      }
+    ]
+  },
+  "arsivBilgi_muhasebe": {
+    "ok": true,
+    "data": {
+      "archives": []
+    }
+  },
+  "cek_collection": {
+    "id": "chqcol-0mx9vn1ed0000-9c41936f-37b3-4c28",
+    "bankAccountId": "bacc-9910d882-20eb-4be9-984b-a375f12520fa",
+    "bankName": "Ziraat Bankası",
+    "accountName": "Tahsil Hesabı",
+    "bankLabel": "Ziraat Bankası · Tahsil Hesabı",
+    "givenDate": "2026-12-10",
+    "eventNo": "BNK-2027-000005",
+    "label": "Bankada Tahsilde · Ziraat Bankası · 10.12.2026",
+    "archive": {
+      "yil": "2026",
+      "label": "Arşiv 2026",
+      "fisNo": "BNK-2026-000005",
+      "tarih": "2026-12-10"
+    }
+  },
+  "devirRaporu": {
+    "company": "sirket-ba23d77b-29be-4825-8438-dc8d44c14579",
+    "yil": "2026",
+    "kesim": "2026-12-31",
+    "runId": "devir-2026-0f154e85",
+    "secenek": "borc-alacak",
+    "an": "2027-01-05T07:00:00.000Z",
+    "yapan": {
+      "id": "user-ebea8926-43c7-49df-b13c-51f61f2c1e05",
+      "ad": "Ofis yöneticisi"
+    },
+    "yedek": "2026-12-05T03-52-46-047Z-devir-oncesi-2026",
+    "yenilenen": [],
+    "oncekiRaporlar": [],
+    "rapor": {
+      "title": "Devir Raporu",
+      "bolumler": [
+        "title",
+        "subtitle",
+        "headers",
+        "types",
+        "rows",
+        "footers",
+        "summary",
+        "sections",
+        "pdfCellLines"
+      ]
+    },
+    "sonGeriAl": null
+  },
+  "secici_devirKalemleri": [
+    {
+      "id": "devir-2026-kalem-inv:invoice-efa3c3ca-2372-41be-acca-5722b2622200",
+      "devirKalemi": true,
+      "number": "FIS2026000000001",
+      "issueDate": "2026-12-12",
+      "dueDate": "2027-01-31",
+      "openingDate": "2027-01-01",
+      "year": "2026",
+      "total": 900,
+      "remaining": 500,
+      "label": "Arşiv 2026 · FIS2026000000001"
+    }
+  ],
+  "devirYedekleri": [
+    {
+      "name": "2026-12-05T03-52-46-047Z-devir-oncesi-2026",
+      "state": "tamam",
+      "label": "devir-oncesi-2026",
+      "title": "Devir Öncesi Yedek · 2026 · 05.12.2026 03:52 · Ofis yöneticisi",
+      "year": "2026",
+      "runId": "devir-2026-0f154e85",
+      "company": {
+        "id": "sirket-ba23d77b-29be-4825-8438-dc8d44c14579",
+        "code": "002",
+        "name": "Örnek Şirketi"
+      },
+      "createdAt": "2026-12-05T03:52:46.064Z",
+      "createdBy": {
+        "id": "user-ebea8926-43c7-49df-b13c-51f61f2c1e05",
+        "name": "Ofis yöneticisi"
+      },
+      "size": 1589248,
+      "files": 1,
+      "included": [],
+      "database": "destekofis-002-2026-12-05T03-52-46-047Z-devir-oncesi-2026.sqlite",
+      "companyId": "sirket-ba23d77b-29be-4825-8438-dc8d44c14579",
+      "companyLabel": "002 · Örnek Şirketi"
+    }
+  ],
+  "geriAlOnBilgi": {
+    "company": "sirket-ba23d77b-29be-4825-8438-dc8d44c14579",
+    "sirket": "002 · Örnek Şirketi",
+    "yil": "2026",
+    "kesim": "2026-12-31",
+    "devirAni": "2027-01-05T07:00:00.000Z",
+    "devirCalisma": "devir-2026-0f154e85",
+    "yedek": {
+      "ad": "2026-12-05T03-52-46-047Z-devir-oncesi-2026",
+      "baslik": "Devir Öncesi Yedek · 2026 · 05.12.2026 03:52 · Ofis yöneticisi",
+      "alindi": "2026-12-05T03:52:46.064Z",
+      "boy": 1589248
+    },
+    "sonGeriAl": null,
+    "sonrakiKayit": {
+      "toplam": 0,
+      "eklenen": 0,
+      "degisen": 0,
+      "silinen": 0,
+      "tablolar": []
+    },
+    "ikinciOnayGerekli": false,
+    "yenidenBaslatma": false,
+    "onay": {
+      "kod": "002",
+      "sozcuk": "GERİ AL"
+    },
+    "nedenler": []
+  },
+  "arsivFatura_bayraklar": {
+    "canManage": false,
+    "canEdit": false,
+    "canModify": false,
+    "canIssue": false,
+    "canDelete": false,
+    "canCancel": false,
+    "canLocalCancel": false,
+    "canReturn": false,
+    "canRepeat": false,
+    "canSend": false,
+    "canWithdraw": false,
+    "canRefresh": false,
+    "canDraft": false,
+    "canOfficial": false
+  },
+  "yenileOturum": {
+    "id": "yenile-2026-a411c124",
+    "company": "sirket-ba23d77b-29be-4825-8438-dc8d44c14579",
+    "yil": "2026",
+    "kesim": "2026-12-31",
+    "oncekiCalisma": "devir-2026-0f154e85",
+    "yeniCalisma": "devir-2026-00caad20",
+    "state": "oturum",
+    "asama": "oturum",
+    "startedAt": "2027-01-05T07:00:00.000Z",
+    "finishedAt": "",
+    "sonGun": "2027-01-05T09:00:00.000Z",
+    "yedek": "2026-12-05T03-52-46-731Z-devri-yenile-oncesi-2026",
+    "kaynak": "2026-12-05T03-52-46-047Z-devir-oncesi-2026",
+    "uyari": "Bu yılın beyannamesi verildiyse ya da e-Defter beratı yüklendiyse burada yapacağınız düzeltme yasal defterinizi ve beyannamenizi değiştirmez; düzeltme beyannamesi gerekebilir. Mali müşavirinizle görüşün.",
+    "oturum": {
+      "adres": "/?hofCompany=sirket-ba23d77b-29be-4825-8438-dc8d44c14579&hofArchive=2026&yenile=yenile-2026-a411c124"
+    },
+    "canli": {
+      "once": "414455be91e6d38c7a33fc912290a579fe383123ad155663bc1ac679e5d05f40:ec6c7715038056a7ea97d84a1ebef174f27c5aec906eedb6ae805752a6e1e72c",
+      "sonra": "",
+      "ayni": null
+    },
+    "cakisma": [],
+    "rapor": null
+  },
+  "yenileOturumdaIkinci": {
+    "status": 503,
+    "data": "{\"ok\":false,\"error\":\"“002 · Örnek Şirketi” şirketinde devir yenileniyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.\",\"code\":\"maintenance\",\"maintenance\":{\"companyId\":\"sirket-ba23d77b-29be-4825-8438-dc8d44c14579\",\"label\":\"002 · Örnek Şirketi\",\"reason\":\"devri-yenile\",\"reasonText\":\"devir yenileniyor\",\"runId\":\"yenile-2026-a411c124\",\"since\":\"2026-12-05T03:52:46.725Z\",\"by\":{\"id\":\"user-ebea8926-43c7-49df-b13c-51f61f2c1e05\",\"name\":\"Ofis yöneticisi\"},\"updateHold\":false},\"ileti\":{\"kod\":\"bakim-kapisi\",\"seviye\":\"durdurur\",\"baslik\":\"Şirket Bakımda\",\"neOldu\":\"“002 · Örnek Şirketi” şirketinde devir yenileniyor; bu sırada kayıt girilemez.\",\"neden\":\"Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu.\",\"neYapmali\":[\"Birkaç dakika sonra yeniden deneyin.\",\"Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz.\"],\"nereye\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir …(1727 karakter)"
+  },
+  "vazgec": {
+    "status": 200
+  },
+  "vazgecSonrasi": {
+    "id": "yenile-2026-a411c124",
+    "company": "sirket-ba23d77b-29be-4825-8438-dc8d44c14579",
+    "yil": "2026",
+    "kesim": "2026-12-31",
+    "oncekiCalisma": "devir-2026-0f154e85",
+    "yeniCalisma": "devir-2026-00caad20",
+    "state": "stopped",
+    "asama": "vazgecildi",
+    "startedAt": "2027-01-05T07:00:00.000Z",
+    "finishedAt": "2027-01-05T07:00:00.000Z",
+    "sonGun": "2027-01-05T09:00:00.000Z",
+    "yedek": "2026-12-05T03-52-46-731Z-devri-yenile-oncesi-2026",
+    "kaynak": "2026-12-05T03-52-46-047Z-devir-oncesi-2026",
+    "uyari": "Bu yılın beyannamesi verildiyse ya da e-Defter beratı yüklendiyse burada yapacağınız düzeltme yasal defterinizi ve beyannamenizi değiştirmez; düzeltme beyannamesi gerekebilir. Mali müşavirinizle görüşün.",
+    "oturum": null,
+    "canli": {
+      "once": "414455be91e6d38c7a33fc912290a579fe383123ad155663bc1ac679e5d05f40:ec6c7715038056a7ea97d84a1ebef174f27c5aec906eedb6ae805752a6e1e72c",
+      "sonra": "414455be91e6d38c7a33fc912290a579fe383123ad155663bc1ac679e5d05f40:ec6c7715038056a7ea97d84a1ebef174f27c5aec906eedb6ae805752a6e1e72c",
+      "ayni": true
+    },
+    "cakisma": [],
+    "rapor": null,
+    "nedenler": [
+      {
+        "kod": "yenile:vazgecildi",
+        "seviye": "durdurur",
+        "baslik": "Düzeltmeden Vazgeçildi",
+        "neOldu": "Düzeltme oturumu Vazgeç ile kapatıldı.",
+        "neden": "Oturumda yapılanlar yalnız oturumun kopyasındaydı.",
+        "neYapmali": [
+          "Gerekirse Devri Yenile'yi yeniden başlatın."
+        ],
+        "nereye": {
+          "ekran": "Yönetim › Yıl Sonu Devri",
+          "hedef": "devir:wizard"
+        },
+        "git": {
+          "ekran": "Yönetim › Yıl Sonu Devri",
+          "hedef": "devir:wizard"
+        },
+        "metin": "Düzeltme oturumu Vazgeç ile kapatıldı. Oturumda yapılanlar yalnız oturumun kopyasındaydı. Yapılacak: Gerekirse Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yaptıklarınız uygulanmadı.",
+        "guvence": "Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yaptıklarınız uygulanmadı."
+      }
+    ]
+  }
+}

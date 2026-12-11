@@ -1,0 +1,72 @@
+##### /root/destek-ortam/sur8/cikti/son-UTC/UTC
+TOPLAM {'AYNI': 11324, 'U': 511, 'P': 16, 'K': 83, 'R': 2, 'SINIFLANMADI': 0, 'OLCULEMEDI': 344, 'SUSMA': 11, 'red': 18, 'red_sinifsiz': 0, 'uyg': 704, 'uyg_sinifsiz': 0, 'adim': 29, 'adim_sinifsiz': 0}
+  rastgele-1                                     AYNI=352 U=50 OLCU=34 | red 0/0 uyg 66/0 adım 0/0
+  rastgele-2                                     AYNI=329 U=65 OLCU=34 | red 0/0 uyg 72/0 adım 0/0
+  rastgele-3                                     AYNI=371 U=41 OLCU=34 | red 0/0 uyg 70/0 adım 0/0
+  rastgele-7                                     AYNI=313 U=56 OLCU=50 | red 0/0 uyg 71/0 adım 2/0
+  s110-s179-hesapsiz-sinir-en-gec-acilis         AYNI=34 OLCU=4 | red 0/0 uyg 0/0 adım 2/0
+  s126-kd-excel-karti-devir                      AYNI=62 OLCU=2 | red 0/0 uyg 6/0 adım 0/0
+  s136b-kd2-mahsup-k-oncesi-alis-devirsiz        AYNI=10 OLCU=1 | red 0/0 uyg 0/0 adım 0/0
+  s138a-kd2-mahsup-k-oncesi-satis-devirli        AYNI=57 K=10 | red 1/0 uyg 4/0 adım 0/0
+  s138b-kd2-mahsup-k-oncesi-satis-devirsiz       AYNI=8 U=1 OLCU=1 | red 1/0 uyg 0/0 adım 0/0
+  s144-kd3-pos-iadesi-tahsilati-azaltir          AYNI=18 U=3 OLCU=1 | red 0/0 uyg 0/0 adım 4/0
+  s147-kd3-uzman-ilk-kabul-raporlar              AYNI=97 OLCU=2 | red 0/0 uyg 5/0 adım 0/0
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye      AYNI=44 K=16 | red 1/0 uyg 4/0 adım 0/0
+  s149b-kd3-st51-bakiye-sifir-borc-alacak        AYNI=44 K=16 | red 1/0 uyg 4/0 adım 0/0
+  s159-b15-sk31-mahsup-kilitten-sonra            AYNI=16 K=1 | red 1/0 uyg 0/0 adım 0/0
+  s170a-b16-excel-eski-kural-kilit               AYNI=6 OLCU=6 | red 0/0 uyg 0/0 adım 1/0
+  s174a-b17-kilitsiz-iade-devirli                AYNI=58 P=16 | red 0/0 uyg 4/0 adım 0/0
+  s176a-b17-acik-iade-devirli                    AYNI=43 K=40 | red 1/0 uyg 8/0 adım 0/0
+  s181a-b17-excel-kartlari-tek-dosya-devirli     AYNI=78 OLCU=51 | red 1/0 uyg 1/0 adım 1/0
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz    AYNI=16 OLCU=17 | red 0/0 uyg 1/0 adım 1/0
+  s186a-b18-gecen-yil-faturasina-iade-devirli    AYNI=103 OLCU=62 | red 0/0 uyg 14/0 adım 2/0
+  s186b-b18-gecen-yil-faturasina-iade-devirsiz   AYNI=20 U=2 OLCU=9 | red 0/0 uyg 0/0 adım 2/0
+  s27-devir-yoldaki-supheli-evrak-taksit         AYNI=150 OLCU=2 | red 0/0 uyg 7/0 adım 0/0
+  s50-m13-supheli-devir                          AYNI=68 OLCU=2 | red 0/0 uyg 6/0 adım 0/0
+  s61-r20-karsiliksiz-fatura-vadesi              AYNI=21 U=1 OLCU=1 | red 0/0 uyg 0/0 adım 0/0
+  s67-s19-kilit-ilerletme                        AYNI=21 U=6 R=2 | red 0/0 uyg 0/0 adım 0/0
+  s86-s50-tek-kuyruk-kart-taksiti                AYNI=28 U=4 OLCU=3 | red 0/0 uyg 0/0 adım 0/0
+  s87-s51-geri-alinan-acilis                     AYNI=21 OLCU=9 | red 2/0 uyg 0/0 adım 1/0
+  s92-b11-kasa-acilis-oncesi-duzeltme            AYNI=19 OLCU=19 | red 3/0 uyg 0/0 adım 1/0
+BEKLEYEN (U) KİMLİKLER:
+  Gider Ödemesi (GÖ)                                                                         senaryo   7 · satır 266
+  D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt)                                               senaryo  39 · satır 255
+  D4-YENI-YIL-RAPOR (yeni yıl dosyası)                                                       senaryo  72 · satır 223
+  Ç5-C                                                                                       senaryo  28 · satır 127
+  GÖRÜNÜM-YOK (açık kalemler: programda okunacak uç yok)                                     senaryo  49 · satır 96
+  D4-ARSIV (arşiv dosyası raporu)                                                            senaryo  27 · satır 48
+  D4-YENI-YIL-BILANCO (KD1 / S-1 gösterimi)                                                  senaryo  34 · satır 37
+  2.5.1-Ç7b-B1 (F-06 finansman 780)                                                          senaryo   5 · satır 20
+  D4-DEVRI-YENILE (N-14 / M9)                                                                senaryo   8 · satır 11
+  D4-IKINCI-DEVIR (KD2 / KD24; S-1 aktarım)                                                  senaryo   6 · satır 11
+  D4-YENI-YIL-HATIRLATMA (KD7 Ödeme Sözü; Ç5-C)                                              senaryo   3 · satır 5
+  D4-DEVIR-TABANI (KD10 / KD19: arşivdeki kayda dokunma)                                     senaryo   1 · satır 4
+  D4-CARI-TURU (KD21)                                                                        senaryo   2 · satır 4
+  D4-DEVRI-GERI-AL (N-15 / KD23)                                                             senaryo   3 · satır 3
+  D4-KILITLI-DONEM (KD10: K öncesi yeni kayıt)                                               senaryo   1 · satır 1
+  D4-DEFTER-TURU (KD20)                                                                      senaryo   1 · satır 1
+  GÖRÜNÜM-YOK (kilit bağ notu: programda okunacak uç yok)                                    senaryo   1 · satır 1
+  D4-M2                                                                                      senaryo   1 · satır 1
+  Ç5-(2)                                                                                     senaryo   1 · satır 1
+  Ç5-(3)                                                                                     senaryo   1 · satır 1
+  Ç5-B1                                                                                      senaryo   1 · satır 1
+  Ç5-S8                                                                                      senaryo   1 · satır 1
+ELLE SINIF (kod öneki):
+  K          KÂHİN BAKIMI (S-KSEML-1 = A)                                           senaryo   6 · satır 49
+  K          KÂHİN BAKIMI (senaryo hijyeni — alış iadesi giden seride)              senaryo   2 · satır 42
+  OLCULEMEDI EŞLEME SINIRI (kalemsiz iade)                                          senaryo   1 · satır 48
+  OLCULEMEDI KÂHİN DİLİ (yedekten kilit açma)                                       senaryo   1 · satır 1
+  OLCULEMEDI KÂHİN SINIRI Ş12                                                       senaryo   1 · satır 35
+  OLCULEMEDI OLC-KALEMSIZ-IADE-3-ONDALIK                                            senaryo   2 · satır 4
+  OLCULEMEDI OLC-POS-IADE-ADIM                                                      senaryo   4 · satır 10
+  OLCULEMEDI OLC-R7-SAAT-K-SONRASI                                                  senaryo   1 · satır 2
+  OLCULEMEDI OLC-S110-KART-ACILISSIZ                                                senaryo   1 · satır 2
+  OLCULEMEDI OLC-S12-V249-EXCEL                                                     senaryo   5 · satır 7
+  OLCULEMEDI OLC-S87-ESKI-SURUMDE-GERI-ALMA                                         senaryo   1 · satır 1
+  OLCULEMEDI OLC-S92-ESKI-SURUMDE-DUZELTME                                          senaryo   1 · satır 1
+  OLCULEMEDI SÜRÜCÜ-YOLU (açık cariye açılış)                                       senaryo   1 · satır 9
+  P          EKSİK YOL (atanmamış)                                                  senaryo   1 · satır 1
+  P          P-ADAY (devir planı K sonrası kilitsiz iade)                           senaryo   1 · satır 16
+  P          P-YENİ (S-DKD2-2 = A — okuyucu bağı yok)                               senaryo   1 · satır 1
+  R          KÂHİN BAKIMI (S-T4-1-K = A; BM-KC35-1 (2))                             senaryo   1 · satır 2
+  R          SORU R-7-1 (K'den sonra tarihli Açılış Olabilir adayı devri durdurur m senaryo   1 · satır 1

@@ -1,0 +1,86 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k40-01-c5c-2b-s3-ornek-ve-geri-odenen-iade",
+ "bugun": "2027-03-15",
+ "aciklama": "2.5.2 bakım 40 (KARARLAR §52 Y40-1): E — karar (4) 2B-S3'ün kendi örneği (3 × 3.000, ödemesiz, 15.03 iadesi 3.000 → vadesi en önce gelen açık taksit t1 küçülür; 15.03 gecikmiş 3.000; ders 59: son taksitten küçülen (B, mutant 335) 6.000). G — parası geri verilen iade (`geri: nakit`): kart değişmez (900), t1 + t2 gecikmiş 600 (ders 59: geri ödenen iadeyi kartı küçülten okuma — mutant 467 — kartı 600 yapar / susar). Elle, kâhin koşulmadan.",
+ "dayanak": "KARARLAR §52 Y40-1; karar (4) 2B-S3 = A",
+ "adimlar": [
+  {
+   "id": "c-E",
+   "islem": "cari_ac",
+   "ad": "E",
+   "isim": "Kc40 E",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-G",
+   "islem": "cari_ac",
+   "ad": "G",
+   "isim": "Kc40 G",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f-E",
+   "islem": "fatura",
+   "ad": "FE",
+   "cari": "E",
+   "tutar": "9000",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-G",
+   "islem": "fatura",
+   "ad": "FG",
+   "cari": "G",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "i-G",
+   "islem": "iade",
+   "ad": "IG",
+   "fatura": "FG",
+   "adet": 1,
+   "tarih": "2027-01-10",
+   "geri": "nakit"
+  },
+  {
+   "id": "i-E",
+   "islem": "iade",
+   "ad": "IE",
+   "fatura": "FE",
+   "adet": 1,
+   "tarih": "2027-03-15"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "k1:cari:E:bakiye": 600000,
+  "k1:cari:E:gecikmis": 300000,
+  "k1:kart:fatura:FE:toplam": 600000,
+  "k1:kart:fatura:FE:kalan": 600000,
+  "k1:fatura:FE:acik": 600000,
+  "k1:cari:G:bakiye": 90000,
+  "k1:cari:G:gecikmis": 60000,
+  "k1:kart:fatura:FG:toplam": 90000,
+  "k1:kart:fatura:FG:kalan": 90000,
+  "k1:fatura:FG:acik": 90000,
+  "adim:i-E:durum": "ok",
+  "adim:i-G:durum": "ok",
+  "k1:fatura:IG:acik": 0
+ }
+}

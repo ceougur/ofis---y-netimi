@@ -259,8 +259,16 @@ describe("2.5.0 Ç5-A tur 3a — kuyruğun girdi kurucusu (lib/obligation-input.
     // (2) hakem: taşımadan önceki kodun aynı senaryodaki çıktısı
     const hakem = JSON.parse(readFileSync(HAKEM, "utf8"));
     assert.deepEqual(Object.keys(digests).sort(), Object.keys(hakem.cariler).sort(), "aynı sınıf carileri ve durumlar");
-    const differ = Object.keys(digests).filter(key => digests[key] !== hakem.cariler[key]);
+    // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.1 KİLİT PAKETİ TUR 2): (a) BM (d) — fatura satırına YENİ alan lockCuts (kilit sınırıyla kesilen bağ; davranış farkı DEĞİL, alanın kendisi
+    // test/kilit2-bag-izi-251'de) karşılaştırmadan çıkarılır; (b) S-T4-1-K = A (bağın kilit sınırı bağın TARİHİ + GÜNCEL kilit — yazım / düzeltme anı değil): kilidi KALDIRILAN 001'de
+    // "Kilit Düzeltme" / "Kilit Çek" bağ önceliğine döner, bağı kilitten ÖNCE düzeltilip kilidi SONRA konan 002 "Kilit Düzeltme"de kural uygulanır → bu üçü hakemden FARKLI olmak ZORUNDA.
+    const dropCuts = value => (Array.isArray(value) ? value.map(dropCuts) : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).filter(([k]) => k !== "lockCuts").map(([k, v]) => [k, dropCuts(v)])) : value);
+    const same = (a, b) => JSON.stringify(dropCuts(JSON.parse(a))) === JSON.stringify(dropCuts(JSON.parse(b)));
+    const byRule = new Set(["kilit-degisti|001|OI 001 Kilit Düzeltme", "kilit-degisti|001|OI 001 Kilit Çek", "kilit-degisti|002|OI 002 Kilit Düzeltme"]);
+    const differ = Object.keys(digests).filter(key => !byRule.has(key) && !same(digests[key], hakem.cariler[key]));
     assert.deepEqual(differ, [], `hakemden farklı çıktı (taşıma davranışı değiştirdi): ${differ.slice(0, 5).join(" · ")}`);
+    const ruled = [...byRule].filter(key => key in digests);
+    assert.ok(ruled.length === 3 && ruled.every(key => !same(digests[key], hakem.cariler[key])), `S-T4-1-K = A: üç cari hakemden farklı olmalı (${ruled.length})`);
   });
 });
 

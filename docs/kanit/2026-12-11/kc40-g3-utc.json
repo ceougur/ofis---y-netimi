@@ -1,0 +1,32 @@
+{
+  "ad": "kc40-g3-utc",
+  "komut": "python3 -I -B /root/destek-ortam/kc40/arac/g3.py /root/destek-ortam/kc40/eski/test/bagimsiz/cari test/bagimsiz/cari",
+  "commit": "a073b64bf676b94e2f72008086e5002422eeac64",
+  "dal": "worktree-agent-a16a05e291f7dcd0e",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T15:23:14.255Z",
+  "sure_sn": 36,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 338,
+    "gecen": 338,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kc40/kanit/2026-12-11/kc40-g3-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a16a05e291f7dcd0e",
+  "ham_cikti_sha256": "001218af7a6feca4bc873fbd63ddf5b9d7a8dc29eed17170180457f1ff202073",
+  "ham_cikti_bayt": 15507
+}

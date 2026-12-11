@@ -1,0 +1,33 @@
+import re, sys, collections, statistics
+# KİLİT 4b-4 hız özeti: her koşuda ölçü başına turların medyanı; koşular ABBA düzeninde (taban / yeni sırası dosyadan okunur).
+# Ayrıca bütün turların havuzlanmış medyanı (taban ↔ yeni) — tek istekli ölçülerde gürültüyü azaltır.
+runs = []
+cur = None
+for l in open(sys.argv[1], encoding="utf-8"):
+    m = re.match(r"=== devirsiz (\d+) (\w+)", l)
+    if m:
+        cur = {"ad": m.group(2), "v": collections.defaultdict(list)}
+        runs.append(cur)
+        continue
+    if cur is None:
+        continue
+    m = re.match(r"\s+(.+?): (?:done|\d+) · ([\d.]+) ms", l)
+    if m:
+        cur["v"][m.group(1)].append(float(m.group(2)))
+    m = re.match(r"kilit 31.12.2026: \d+ · dondurma (\d+) ms", l)
+    if m:
+        cur["v"]["dondurma (kilit koyma)"].append(float(m.group(1)))
+    m = re.match(r"açılış (\d+) ms", l)
+    if m:
+        cur["v"]["açılış"].append(float(m.group(1)))
+keys = list(runs[0]["v"].keys())
+head = " | ".join(f"{r['ad']} {i + 1}" for i, r in enumerate(runs))
+print(f"| Ölçü (ms; koşu içi tur medyanı) | {head} | taban medyan | yeni medyan | yeni / taban | havuz taban | havuz yeni | havuz oranı |")
+print("|---|" + "---|" * (len(runs) + 6))
+for k in keys:
+    vals = [statistics.median(r["v"][k]) if r["v"][k] else float("nan") for r in runs]
+    t = statistics.median([v for v, r in zip(vals, runs) if r["ad"] == "taban"])
+    y = statistics.median([v for v, r in zip(vals, runs) if r["ad"] == "yeni"])
+    pt = statistics.median([x for r in runs if r["ad"] == "taban" for x in r["v"][k]])
+    py = statistics.median([x for r in runs if r["ad"] == "yeni" for x in r["v"][k]])
+    print(f"| {k} | " + " | ".join(f"{v:.1f}" for v in vals) + f" | {t:.1f} | {y:.1f} | {y / t:.2f} | {pt:.1f} | {py:.1f} | {py / pt:.2f} |")

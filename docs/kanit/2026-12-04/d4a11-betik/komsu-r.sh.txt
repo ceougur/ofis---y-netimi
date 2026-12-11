@@ -1,0 +1,12 @@
+#!/bin/bash
+# İş R komşuları (ders 10): BKT-3 Anlık Durum + ortak katman, BKT-2 tarih kutusu, Rapor Merkezi uçtan uca, canlı yenileme — iki TZ, yeni kod.
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb
+K=$SP/d4a11/betik/kos.sh
+for tz in UTC Europe/Istanbul; do t=${tz//\//_}
+  bash $K d4a11-r-komsu-birim-$t $W $tz node --test --test-concurrency=1 test/bkt2-canli-imlec-252.test.mjs test/sirket-canli-olay-244.test.mjs 2>&1 | tail -2
+  for s in senaryo-bkt3-canli-yukleme-252 senaryo-bkt2-canli-252 senaryo-bkt2-rapor-merkezi-252 senaryo-grup-raporu-252 suzgec-cubugu-yaris senaryo-raporlar; do
+    EKRAN_DIR=$SP/d4a11/ekran/komsu-$s-$t timeout -k 5 900 bash $K d4a11-r-komsu-$s-$t $W $tz node test/e2e/$s.mjs 2>&1 | grep -E "\[kanit\] d4a11" | cut -c1-260
+  done
+done
+echo KOMSU-R BITTI

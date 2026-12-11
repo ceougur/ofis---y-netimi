@@ -1,0 +1,265 @@
+üretici: 20/20 aynı dizi
+  YENİ d69-c5c-dkm2-2-degersiz-iptal-iade adim:b12e:durum
+  YENİ d69-c5c-dkm2-2-degersiz-iptal-iade adim:b12e:neden
+  YENİ d69-c5c-dkm2-2-degersiz-iptal-iade adim:b8i:durum
+  YENİ d69-c5c-dkm2-2-degersiz-iptal-iade adim:b8i:neden
+  YENİ d69-c5c-dkm2-2-degersiz-iptal-iade k1:cari:B12:bakiye
+  YENİ d69-c5c-dkm2-2-degersiz-iptal-iade k1:cari:B8:bakiye
+  YENİ d69-c5c-dkm2-2-degersiz-iptal-iade k1:fatura:FB8:acik
+  YENİ d69-c5c-dkm2-2-degersiz-iptal-iade k1:fatura:FB8:gosterilen
+  YENİ d69-c5c-dkm2-2-degersiz-iptal-iade k1:fatura:FB8:kartta
+  YENİ d69-c5c-dkm2-2-degersiz-iptal-iade k1:fatura:FB8:liste:gosterilen
+  YENİ d69-c5c-dkm2-2-degersiz-iptal-iade k1:fatura:FB8:liste:taksitte
+  YENİ d69-c5c-dkm2-2-degersiz-iptal-iade k1:fatura:FB8:taksitte
+  YENİ d69-c5c-dkm2-2-degersiz-iptal-iade k1:hareket:b-b12:kalan
+  YENİ d69-c5c-dkm2-2-degersiz-iptal-iade k1:projeksiyon:hareket:b-b12
+  YENİ d69-c5c-dkm2-2-degersiz-iptal-iade k1:takvim:hareket:b-b12
+  YENİ d69-c5c-dkm2-2-degersiz-iptal-iade k1:vadeTakip:hareket:b-b12
+  BELİRSİZ farkı d69-c5c-dkm2-2-degersiz-iptal-iade
+  DEĞİŞEN d71-c5c-mahsup-kilit-komsular adim:mm:durum: "ok" → "ret"
+  YENİ d71-c5c-mahsup-kilit-komsular adim:mm:neden
+  DEĞİŞEN d71-c5c-mahsup-kilit-komsular k1:fatura:MA:acik: 0 → 1000000
+  DEĞİŞEN d71-c5c-mahsup-kilit-komsular k1:fatura:MA:gosterilen: 0 → 1000000
+  DEĞİŞEN d71-c5c-mahsup-kilit-komsular k1:fatura:MA:liste:gosterilen: 0 → 1000000
+  DEĞİŞEN d71-c5c-mahsup-kilit-komsular k1:fatura:MF3:acik: 0 → 1000000
+  DEĞİŞEN d71-c5c-mahsup-kilit-komsular k1:fatura:MF3:gosterilen: 0 → 1000000
+  DEĞİŞEN d71-c5c-mahsup-kilit-komsular k1:fatura:MF3:liste:gosterilen: 0 → 1000000
+  ETİKET d71-c5c-mahsup-kilit-komsular k1:takvim:fatura:MA: YAYGIN → KULLANICI
+  ETİKET d71-c5c-mahsup-kilit-komsular k1:takvim:fatura:MF3: YAYGIN → KULLANICI
+  DEĞİŞEN d71-c5c-mahsup-kilit-komsular k2:cari:M:gecikmis: 1000000 → 0
+  DEĞİŞEN d71-c5c-mahsup-kilit-komsular k2:fatura:MA:acik: 0 → 1000000
+  DEĞİŞEN d71-c5c-mahsup-kilit-komsular k2:fatura:MA:gosterilen: 0 → 1000000
+  DEĞİŞEN d71-c5c-mahsup-kilit-komsular k2:fatura:MA:liste:gosterilen: 0 → 1000000
+  DEĞİŞEN d71-c5c-mahsup-kilit-komsular k2:hareket:mb:kalan: 0 → 1000000
+  ETİKET d71-c5c-mahsup-kilit-komsular k2:takvim:fatura:MA: YAYGIN → KULLANICI
+  DEĞİŞEN d71-c5c-mahsup-kilit-komsular k2:takvim:fatura:MF3: {"amount": 1000000, "direction": "in"} → "yok"
+  KALKAN d71-c5c-mahsup-kilit-komsular k2:vadeTakip:hareket:mb
+  DEĞİŞEN d71-c5c-mahsup-kilit-komsular k3:fatura:MA:acik: 0 → 1000000
+  DEĞİŞEN d71-c5c-mahsup-kilit-komsular k3:fatura:MA:gosterilen: 0 → 1000000
+  DEĞİŞEN d71-c5c-mahsup-kilit-komsular k3:fatura:MA:liste:gosterilen: 0 → 1000000
+  DEĞİŞEN d71-c5c-mahsup-kilit-komsular k3:fatura:MF3:acik: 0 → 1000000
+  DEĞİŞEN d71-c5c-mahsup-kilit-komsular k3:fatura:MF3:gosterilen: 0 → 1000000
+  DEĞİŞEN d71-c5c-mahsup-kilit-komsular k3:fatura:MF3:liste:gosterilen: 0 → 1000000
+  ETİKET d71-c5c-mahsup-kilit-komsular k3:takvim:fatura:MA: YAYGIN → KULLANICI
+  ETİKET d71-c5c-mahsup-kilit-komsular k3:takvim:fatura:MF3: YAYGIN → KULLANICI
+  BELİRSİZ farkı d72-c5c-sk63-tablodan-aktar-karti
+  DEĞİŞEN rastgele-s1-2 adim:s098:durum: "ok" → "ret"
+  YENİ rastgele-s1-2 adim:s098:neden
+  DEĞİŞEN rastgele-s1-2 k10:cari:D:bakiye: -200921 → -170921
+  YENİ rastgele-s1-2 k10:hareket:s070:beklenen
+  YENİ rastgele-s1-2 k10:hareket:s070:kalan
+  YENİ rastgele-s1-2 k10:hareket:s070:vade
+  DEĞİŞEN rastgele-s1-2 k10:hareket:s070:var: false → true
+  ETİKET rastgele-s1-2 k10:projeksiyon:hareket:s070: BAŞ MİMAR → YAYGIN
+  ETİKET rastgele-s1-2 k10:takvim:hareket:s070: BAŞ MİMAR → YAYGIN
+  YENİ rastgele-s1-2 k10:vadeTakip:hareket:s070
+  DEĞİŞEN rastgele-s1-2 k11:cari:D:bakiye: -98006 → -68006
+  YENİ rastgele-s1-2 k11:hareket:s070:beklenen
+  YENİ rastgele-s1-2 k11:hareket:s070:kalan
+  YENİ rastgele-s1-2 k11:hareket:s070:vade
+  DEĞİŞEN rastgele-s1-2 k11:hareket:s070:var: false → true
+  ETİKET rastgele-s1-2 k11:projeksiyon:hareket:s070: BAŞ MİMAR → AJAN
+  ETİKET rastgele-s1-2 k11:takvim:hareket:s070: BAŞ MİMAR → AJAN
+  YENİ rastgele-s1-2 k11:vadeTakip:hareket:s070
+  DEĞİŞEN rastgele-s1-2 k12:cari:D:bakiye: -482324 → -452324
+  YENİ rastgele-s1-2 k12:hareket:s070:beklenen
+  YENİ rastgele-s1-2 k12:hareket:s070:kalan
+  YENİ rastgele-s1-2 k12:hareket:s070:vade
+  DEĞİŞEN rastgele-s1-2 k12:hareket:s070:var: false → true
+  ETİKET rastgele-s1-2 k12:projeksiyon:hareket:s070: BAŞ MİMAR → AJAN
+  ETİKET rastgele-s1-2 k12:takvim:hareket:s070: BAŞ MİMAR → AJAN
+  YENİ rastgele-s1-2 k12:vadeTakip:hareket:s070
+  DEĞİŞEN rastgele-s1-2 kson:cari:D:bakiye: -482324 → -452324
+  YENİ rastgele-s1-2 kson:hareket:s070:beklenen
+  YENİ rastgele-s1-2 kson:hareket:s070:kalan
+  YENİ rastgele-s1-2 kson:hareket:s070:vade
+  DEĞİŞEN rastgele-s1-2 kson:hareket:s070:var: false → true
+  ETİKET rastgele-s1-2 kson:projeksiyon:hareket:s070: BAŞ MİMAR → AJAN
+  ETİKET rastgele-s1-2 kson:takvim:hareket:s070: BAŞ MİMAR → AJAN
+  YENİ rastgele-s1-2 kson:vadeTakip:hareket:s070
+  DEĞİŞEN rastgele-s1-3 adim:s024:durum: "ok" → "ret"
+  YENİ rastgele-s1-3 adim:s024:neden
+  DEĞİŞEN rastgele-s1-3 adim:s094:durum: "ok" → "ret"
+  DEĞİŞEN rastgele-s1-3 k3:cari:E:bakiye: -201890 → 188110
+  DEĞİŞEN rastgele-s1-3 k3:fatura:G1:acik: 0 → 25026
+  DEĞİŞEN rastgele-s1-3 k3:fatura:G1:gosterilen: 0 → 25026
+  DEĞİŞEN rastgele-s1-3 k3:fatura:G1:liste:gosterilen: 0 → 25026
+  DEĞİŞEN rastgele-s1-3 k3:hareket:acilis:E:kalan: 0 → 84234
+  DEĞİŞEN rastgele-s1-3 k3:hareket:s001:kalan: 0 → 78850
+  YENİ rastgele-s1-3 k3:hareket:s002:beklenen
+  YENİ rastgele-s1-3 k3:hareket:s002:kalan
+  YENİ rastgele-s1-3 k3:hareket:s002:vade
+  DEĞİŞEN rastgele-s1-3 k3:hareket:s002:var: false → true
+  DEĞİŞEN rastgele-s1-3 k3:projeksiyon:cari: 4 → 6
+  DEĞİŞEN rastgele-s1-3 k3:projeksiyon:hareket:acilis:E: "yok" → {"amount": 84234, "date": "2026-03-24", "direction": "in"}
+  DEĞİŞEN rastgele-s1-3 k3:projeksiyon:hareket:s001: "yok" → {"amount": 78850, "date": "2026-07-08", "direction": "in"}
+  DEĞİŞEN rastgele-s1-3 k3:takvim:cariKalemSayisi: 4 → 5
+  DEĞİŞEN rastgele-s1-3 k3:takvim:fatura:G1: "yok" → {"amount": 25026, "direction": "in"}
+  DEĞİŞEN rastgele-s1-3 k3:takvim:hareket:acilis:E: "yok" → {"amount": 84234, "dueDate": "2026-03-24", "direction": "in", "label": "Tahsil Edilecek Borç (Ödeme Sözü)", "state": "overdue", "days": -98, "cari": "E", "person": "Rastgele Epsilon 3"}
+  DEĞİŞEN rastgele-s1-3 k3:vadeTakip:hareket:acilis:E: "yok" → {"amount": 84234, "date": "2026-03-24", "direction": "in"}
+  KALKAN rastgele-s1-3 k3:vadeTakip:hareket:s001
+  YENİ rastgele-s1-3 k3:vadeTakip:hareket:s002
+  DEĞİŞEN rastgele-s1-3 k4:cari:E:bakiye: -399120 → -9120
+  YENİ rastgele-s1-3 k4:hareket:s002:beklenen
+  YENİ rastgele-s1-3 k4:hareket:s002:kalan
+  YENİ rastgele-s1-3 k4:hareket:s002:vade
+  DEĞİŞEN rastgele-s1-3 k4:hareket:s002:var: false → true
+  YENİ rastgele-s1-3 k4:vadeTakip:hareket:s002
+  DEĞİŞEN rastgele-s1-3 k5:cari:E:bakiye: 137700 → 527700
+  DEĞİŞEN rastgele-s1-3 k5:hareket:s001:kalan: 0 → 78850
+  YENİ rastgele-s1-3 k5:hareket:s002:beklenen
+  YENİ rastgele-s1-3 k5:hareket:s002:kalan
+  YENİ rastgele-s1-3 k5:hareket:s002:vade
+  DEĞİŞEN rastgele-s1-3 k5:hareket:s002:var: false → true
+  DEĞİŞEN rastgele-s1-3 k5:hareket:s036:kalan: 0 → 58850
+  DEĞİŞEN rastgele-s1-3 k5:hareket:s047:kalan: 137700 → 390000
+  DEĞİŞEN rastgele-s1-3 k5:projeksiyon:cari: 7 → 9
+  DEĞİŞEN rastgele-s1-3 k5:projeksiyon:hareket:s001: "yok" → {"amount": 78850, "date": "2026-07-08", "direction": "in"}
+  DEĞİŞEN rastgele-s1-3 k5:projeksiyon:hareket:s036: "yok" → {"amount": 58850, "date": "2026-07-07", "direction": "in"}
+  DEĞİŞEN rastgele-s1-3 k5:projeksiyon:hareket:s047: {"amount": 137700, "date": "2026-06-06", "direction": "in"} → {"amount": 390000, "date": "2026-06-06", "direction": "in"}
+  DEĞİŞEN rastgele-s1-3 k5:takvim:cariKalemSayisi: 6 → 7
+  DEĞİŞEN rastgele-s1-3 k5:takvim:hareket:s036: "yok" → {"amount": 58850, "dueDate": "2026-07-07", "direction": "in", "label": "Tahsil Edilecek Borç (Ödeme Sözü)", "state": "upcoming", "days": 7, "cari": "E", "person": "Rastgele Epsilon 3"}
+  KALKAN rastgele-s1-3 k5:vadeTakip:hareket:s001
+  YENİ rastgele-s1-3 k5:vadeTakip:hareket:s002
+  KALKAN rastgele-s1-3 k5:vadeTakip:hareket:s036
+  DEĞİŞEN rastgele-s1-3 k5:vadeTakip:hareket:s047: {"amount": 137700, "date": "2026-06-06", "direction": "in"} → {"amount": 390000, "date": "2026-06-06", "direction": "in"}
+  DEĞİŞEN rastgele-s1-3 k6:cari:E:bakiye: 653176 → 1043176
+  DEĞİŞEN rastgele-s1-3 k6:hareket:s001:kalan: 0 → 78850
+  YENİ rastgele-s1-3 k6:hareket:s002:beklenen
+  YENİ rastgele-s1-3 k6:hareket:s002:kalan
+  YENİ rastgele-s1-3 k6:hareket:s002:vade
+  DEĞİŞEN rastgele-s1-3 k6:hareket:s002:var: false → true
+  DEĞİŞEN rastgele-s1-3 k6:hareket:s047:kalan: 137700 → 390000
+  DEĞİŞEN rastgele-s1-3 k6:hareket:s058:kalan: 55476 → 114326
+  DEĞİŞEN rastgele-s1-3 k6:projeksiyon:cari: 9 → 10
+  DEĞİŞEN rastgele-s1-3 k6:projeksiyon:hareket:s001: "yok" → {"amount": 78850, "date": "2026-07-08", "direction": "in"}
+  DEĞİŞEN rastgele-s1-3 k6:projeksiyon:hareket:s047: {"amount": 137700, "date": "2026-06-06", "direction": "in"} → {"amount": 390000, "date": "2026-06-06", "direction": "in"}
+  DEĞİŞEN rastgele-s1-3 k6:projeksiyon:hareket:s058: {"amount": 55476, "date": "2026-07-07", "direction": "in"} → {"amount": 114326, "date": "2026-07-07", "direction": "in"}
+  DEĞİŞEN rastgele-s1-3 k6:takvim:hareket:s058: {"amount": 55476, "dueDate": "2026-07-07", "direction": "in", "label": "Tahsil Edilecek Borç", "state": "upcoming", "days": 7, "cari": "E", "person": "Rastgele Epsilon 3"} → {"amount": 114326, "dueDate": "2026-07-07", "direction": "in", "label": "Tahsil Edilecek Borç", "state": "upcoming", "days": 7, "cari": "E", "person": "Rastgele Epsilon 3"}
+  KALKAN rastgele-s1-3 k6:vadeTakip:hareket:s001
+  YENİ rastgele-s1-3 k6:vadeTakip:hareket:s002
+  DEĞİŞEN rastgele-s1-3 k6:vadeTakip:hareket:s047: {"amount": 137700, "date": "2026-06-06", "direction": "in"} → {"amount": 390000, "date": "2026-06-06", "direction": "in"}
+  DEĞİŞEN rastgele-s1-3 k7:cari:E:bakiye: 928013 → 1318013
+  DEĞİŞEN rastgele-s1-3 k7:hareket:s001:kalan: 0 → 78850
+  YENİ rastgele-s1-3 k7:hareket:s002:beklenen
+  YENİ rastgele-s1-3 k7:hareket:s002:kalan
+  YENİ rastgele-s1-3 k7:hareket:s002:vade
+  DEĞİŞEN rastgele-s1-3 k7:hareket:s002:var: false → true
+  DEĞİŞEN rastgele-s1-3 k7:hareket:s047:kalan: 137700 → 390000
+  DEĞİŞEN rastgele-s1-3 k7:hareket:s058:kalan: 55476 → 114326
+  DEĞİŞEN rastgele-s1-3 k7:projeksiyon:cari: 12 → 13
+  DEĞİŞEN rastgele-s1-3 k7:projeksiyon:hareket:s001: "yok" → {"amount": 78850, "date": "2026-07-08", "direction": "in"}
+  DEĞİŞEN rastgele-s1-3 k7:projeksiyon:hareket:s047: {"amount": 137700, "date": "2026-06-06", "direction": "in"} → {"amount": 390000, "date": "2026-06-06", "direction": "in"}
+  DEĞİŞEN rastgele-s1-3 k7:projeksiyon:hareket:s058: {"amount": 55476, "date": "2026-07-07", "direction": "in"} → {"amount": 114326, "date": "2026-07-07", "direction": "in"}
+  DEĞİŞEN rastgele-s1-3 k7:takvim:hareket:s058: {"amount": 55476, "dueDate": "2026-07-07", "direction": "in", "label": "Tahsil Edilecek Borç", "state": "upcoming", "days": 7, "cari": "E", "person": "Rastgele Epsilon 3"} → {"amount": 114326, "dueDate": "2026-07-07", "direction": "in", "label": "Tahsil Edilecek Borç", "state": "upcoming", "days": 7, "cari": "E", "person": "Rastgele Epsilon 3"}
+  KALKAN rastgele-s1-3 k7:vadeTakip:hareket:s001
+  YENİ rastgele-s1-3 k7:vadeTakip:hareket:s002
+  DEĞİŞEN rastgele-s1-3 k7:vadeTakip:hareket:s047: {"amount": 137700, "date": "2026-06-06", "direction": "in"} → {"amount": 390000, "date": "2026-06-06", "direction": "in"}
+  DEĞİŞEN rastgele-s1-3 k8:cari:E:bakiye: 688258 → 1078258
+  DEĞİŞEN rastgele-s1-3 k8:hareket:s001:kalan: 0 → 78850
+  YENİ rastgele-s1-3 k8:hareket:s002:beklenen
+  YENİ rastgele-s1-3 k8:hareket:s002:kalan
+  YENİ rastgele-s1-3 k8:hareket:s002:vade
+  DEĞİŞEN rastgele-s1-3 k8:hareket:s002:var: false → true
+  DEĞİŞEN rastgele-s1-3 k8:hareket:s047:kalan: 137700 → 390000
+  DEĞİŞEN rastgele-s1-3 k8:hareket:s058:kalan: 55476 → 114326
+  DEĞİŞEN rastgele-s1-3 k8:projeksiyon:hareket:s001: "yok" → {"amount": 78850, "date": "2026-07-08", "direction": "in"}
+  DEĞİŞEN rastgele-s1-3 k8:projeksiyon:hareket:s047: {"amount": 137700, "date": "2026-06-06", "direction": "in"} → {"amount": 390000, "date": "2026-06-06", "direction": "in"}
+  DEĞİŞEN rastgele-s1-3 k8:projeksiyon:hareket:s058: {"amount": 55476, "date": "2026-07-07", "direction": "in"} → {"amount": 114326, "date": "2026-07-07", "direction": "in"}
+  DEĞİŞEN rastgele-s1-3 k8:takvim:hareket:s058: {"amount": 55476, "dueDate": "2026-07-07", "direction": "in", "label": "Tahsil Edilecek Borç", "state": "upcoming", "days": 7, "cari": "E", "person": "Rastgele Epsilon 3"} → {"amount": 114326, "dueDate": "2026-07-07", "direction": "in", "label": "Tahsil Edilecek Borç", "state": "upcoming", "days": 7, "cari": "E", "person": "Rastgele Epsilon 3"}
+  KALKAN rastgele-s1-3 k8:vadeTakip:hareket:s001
+  YENİ rastgele-s1-3 k8:vadeTakip:hareket:s002
+  DEĞİŞEN rastgele-s1-3 k8:vadeTakip:hareket:s047: {"amount": 137700, "date": "2026-06-06", "direction": "in"} → {"amount": 390000, "date": "2026-06-06", "direction": "in"}
+  DEĞİŞEN rastgele-s1-3 k9:cari:E:bakiye: 765240 → 1155240
+  YENİ rastgele-s1-3 k9:hareket:s002:beklenen
+  YENİ rastgele-s1-3 k9:hareket:s002:kalan
+  YENİ rastgele-s1-3 k9:hareket:s002:vade
+  DEĞİŞEN rastgele-s1-3 k9:hareket:s002:var: false → true
+  DEĞİŞEN rastgele-s1-3 k9:hareket:s047:kalan: 137700 → 390000
+  DEĞİŞEN rastgele-s1-3 k9:hareket:s050:kalan: 207540 → 345240
+  DEĞİŞEN rastgele-s1-3 k9:projeksiyon:hareket:s047: {"amount": 137700, "date": "2026-06-06", "direction": "in"} → {"amount": 390000, "date": "2026-06-06", "direction": "in"}
+  YENİ rastgele-s1-3 k9:vadeTakip:hareket:s002
+  DEĞİŞEN rastgele-s1-3 k9:vadeTakip:hareket:s047: {"amount": 137700, "date": "2026-06-06", "direction": "in"} → {"amount": 390000, "date": "2026-06-06", "direction": "in"}
+  DEĞİŞEN rastgele-s1-5 adim:s057:durum: "ok" → "ret"
+  YENİ rastgele-s1-5 adim:s057:neden
+  DEĞİŞEN rastgele-s1-5 adim:s073:durum: "ok" → "ret"
+  DEĞİŞEN rastgele-s1-5 k6:cari:D:bakiye: -67032 → -9033
+  YENİ rastgele-s1-5 k6:hareket:s022:beklenen
+  YENİ rastgele-s1-5 k6:hareket:s022:kalan
+  YENİ rastgele-s1-5 k6:hareket:s022:vade
+  DEĞİŞEN rastgele-s1-5 k6:hareket:s022:var: false → true
+  ETİKET rastgele-s1-5 k6:projeksiyon:hareket:s022: BAŞ MİMAR → AJAN
+  ETİKET rastgele-s1-5 k6:takvim:hareket:s022: BAŞ MİMAR → AJAN
+  YENİ rastgele-s1-5 k6:vadeTakip:hareket:s022
+  DEĞİŞEN rastgele-s1-5 k7:cari:D:bakiye: 103530 → 161529
+  DEĞİŞEN rastgele-s1-5 k7:fatura:G9:acik: 103530 → 161529
+  DEĞİŞEN rastgele-s1-5 k7:fatura:G9:gosterilen: 103530 → 161529
+  DEĞİŞEN rastgele-s1-5 k7:fatura:G9:liste:gosterilen: 103530 → 161529
+  YENİ rastgele-s1-5 k7:hareket:s022:beklenen
+  YENİ rastgele-s1-5 k7:hareket:s022:kalan
+  YENİ rastgele-s1-5 k7:hareket:s022:vade
+  DEĞİŞEN rastgele-s1-5 k7:hareket:s022:var: false → true
+  ETİKET rastgele-s1-5 k7:projeksiyon:hareket:s022: BAŞ MİMAR → AJAN
+  DEĞİŞEN rastgele-s1-5 k7:takvim:fatura:G9: {"amount": 103530, "direction": "in"} → {"amount": 161529, "direction": "in"}
+  ETİKET rastgele-s1-5 k7:takvim:hareket:s022: BAŞ MİMAR → AJAN
+  YENİ rastgele-s1-5 k7:vadeTakip:hareket:s022
+  DEĞİŞEN rastgele-s1-7 adim:s108:durum: "ok" → "ret"
+  YENİ rastgele-s1-7 adim:s108:neden
+  DEĞİŞEN rastgele-s1-7 k11:cari:D:bakiye: -97344 → -85069
+  YENİ rastgele-s1-7 k11:hareket:s008:beklenen
+  YENİ rastgele-s1-7 k11:hareket:s008:kalan
+  YENİ rastgele-s1-7 k11:hareket:s008:vade
+  DEĞİŞEN rastgele-s1-7 k11:hareket:s008:var: false → true
+  ETİKET rastgele-s1-7 k11:projeksiyon:hareket:s008: BAŞ MİMAR → AJAN
+  ETİKET rastgele-s1-7 k11:takvim:hareket:s008: BAŞ MİMAR → AJAN
+  YENİ rastgele-s1-7 k11:vadeTakip:hareket:s008
+  DEĞİŞEN rastgele-s1-7 k12:cari:D:bakiye: 9577 → 21852
+  DEĞİŞEN rastgele-s1-7 k12:fatura:G15:acik: 9577 → 21852
+  DEĞİŞEN rastgele-s1-7 k12:fatura:G15:gosterilen: 9577 → 21852
+  DEĞİŞEN rastgele-s1-7 k12:fatura:G15:liste:gosterilen: 9577 → 21852
+  YENİ rastgele-s1-7 k12:hareket:s008:beklenen
+  YENİ rastgele-s1-7 k12:hareket:s008:kalan
+  YENİ rastgele-s1-7 k12:hareket:s008:vade
+  DEĞİŞEN rastgele-s1-7 k12:hareket:s008:var: false → true
+  ETİKET rastgele-s1-7 k12:projeksiyon:hareket:s008: BAŞ MİMAR → AJAN
+  DEĞİŞEN rastgele-s1-7 k12:takvim:fatura:G15: {"amount": 9577, "direction": "in"} → {"amount": 21852, "direction": "in"}
+  ETİKET rastgele-s1-7 k12:takvim:hareket:s008: BAŞ MİMAR → AJAN
+  YENİ rastgele-s1-7 k12:vadeTakip:hareket:s008
+  DEĞİŞEN rastgele-s1-7 kson:cari:D:bakiye: 9577 → 21852
+  DEĞİŞEN rastgele-s1-7 kson:fatura:G15:acik: 9577 → 21852
+  DEĞİŞEN rastgele-s1-7 kson:fatura:G15:gosterilen: 9577 → 21852
+  DEĞİŞEN rastgele-s1-7 kson:fatura:G15:liste:gosterilen: 9577 → 21852
+  YENİ rastgele-s1-7 kson:hareket:s008:beklenen
+  YENİ rastgele-s1-7 kson:hareket:s008:kalan
+  YENİ rastgele-s1-7 kson:hareket:s008:vade
+  DEĞİŞEN rastgele-s1-7 kson:hareket:s008:var: false → true
+  ETİKET rastgele-s1-7 kson:projeksiyon:hareket:s008: BAŞ MİMAR → AJAN
+  DEĞİŞEN rastgele-s1-7 kson:takvim:fatura:G15: {"amount": 9577, "direction": "in"} → {"amount": 21852, "direction": "in"}
+  ETİKET rastgele-s1-7 kson:takvim:hareket:s008: BAŞ MİMAR → AJAN
+  YENİ rastgele-s1-7 kson:vadeTakip:hareket:s008
+  DEĞİŞEN rastgele-s1-10 adim:s075:durum: "ok" → "ret"
+  YENİ rastgele-s1-10 adim:s075:neden
+  DEĞİŞEN rastgele-s1-10 adim:s090:durum: "ok" → "ret"
+  DEĞİŞEN rastgele-s1-10 k8:cari:E:bakiye: -315271 → -285271
+  YENİ rastgele-s1-10 k8:hareket:s005:beklenen
+  YENİ rastgele-s1-10 k8:hareket:s005:kalan
+  YENİ rastgele-s1-10 k8:hareket:s005:vade
+  DEĞİŞEN rastgele-s1-10 k8:hareket:s005:var: false → true
+  YENİ rastgele-s1-10 k8:vadeTakip:hareket:s005
+  DEĞİŞEN rastgele-s1-10 k9:cari:E:bakiye: -270670 → -240670
+  YENİ rastgele-s1-10 k9:hareket:s005:beklenen
+  YENİ rastgele-s1-10 k9:hareket:s005:kalan
+  YENİ rastgele-s1-10 k9:hareket:s005:vade
+  DEĞİŞEN rastgele-s1-10 k9:hareket:s005:var: false → true
+  ETİKET rastgele-s1-10 k9:projeksiyon:hareket:s005: BAŞ MİMAR → YAYGIN
+  ETİKET rastgele-s1-10 k9:takvim:hareket:s005: BAŞ MİMAR → YAYGIN
+  YENİ rastgele-s1-10 k9:vadeTakip:hareket:s005
+eski kurallar: 481/481 bayt bayt aynı
+2.5.0: 146 senaryo · eski 84071 denetim · yeni 84158 · değişen 127 · kalkan 7 · yeni 94 · yalnız etiketi değişen 25 · belirsiz farkı 2
+BEKLENMEYEN 255
+# tests 147
+# pass 146
+# fail 1
+146/147 denetim geçti
+
+[kanit] yk1-kc-g3-Istanbul: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 146/147 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 956e030 +1 izlenmeyen · linux 6.18.44-fc-v1098 x64 · Node v22.23.4

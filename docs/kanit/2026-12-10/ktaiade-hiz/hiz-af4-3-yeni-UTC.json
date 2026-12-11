@@ -1,0 +1,122 @@
+{
+ "load": "1.16 3.54 4.75",
+ "drafts": 954,
+ "failed": 0,
+ "olcum": {
+  "devirsiz-cariListesi": {
+   "status": 200,
+   "ms": [
+    9948,
+    447,
+    479,
+    472,
+    463,
+    483,
+    797,
+    508,
+    548
+   ],
+   "medyan": 483,
+   "donguEnCok": 9949,
+   "ozet": "426c16298831b6e8",
+   "satir": null,
+   "url": "/api/workspace/accounts"
+  },
+  "devirsiz-acikFaturalar": {
+   "status": 200,
+   "ms": [
+    691,
+    580,
+    618,
+    618,
+    609,
+    653,
+    626,
+    677,
+    761
+   ],
+   "medyan": 626,
+   "donguEnCok": 690,
+   "ozet": "5674d7eaa0681054",
+   "satir": 200,
+   "url": "/api/workspace/report-center/acik-faturalar"
+  },
+  "devirsiz-alacakYaslandirma": {
+   "status": 200,
+   "ms": [
+    2277,
+    1685,
+    1541,
+    1580,
+    1517,
+    1520,
+    1514,
+    2017,
+    1598
+   ],
+   "medyan": 1580,
+   "donguEnCok": 2016,
+   "ozet": "224930ff15e334b7",
+   "satir": 200,
+   "url": "/api/workspace/report-center/alacak-yaslandirma"
+  },
+  "devirsiz-genelBakis": {
+   "status": 200,
+   "ms": [
+    2033,
+    131,
+    124,
+    124,
+    132,
+    125,
+    147,
+    128,
+    129
+   ],
+   "medyan": 129,
+   "donguEnCok": 2033,
+   "ozet": "5160af773a183888",
+   "satir": null,
+   "url": "/api/workspace/overview"
+  },
+  "devirsiz-iadeArama": {
+   "status": 200,
+   "ms": [
+    7,
+    4,
+    3,
+    3,
+    3,
+    4,
+    10,
+    4,
+    4
+   ],
+   "medyan": 4,
+   "donguEnCok": 0,
+   "ozet": "897d15509a031717",
+   "satir": null,
+   "url": "/api/workspace/invoices/returnable?side=sale&account=account-d5316ed7-f9a9-492d-96d0-add006fd7da6~99"
+  },
+  "devirsiz-iadeAramaTum": {
+   "status": 200,
+   "ms": [
+    108,
+    104,
+    112,
+    109,
+    109,
+    111,
+    112,
+    112,
+    111
+   ],
+   "medyan": 111,
+   "donguEnCok": 103,
+   "ozet": "159d076764b1d5e6",
+   "satir": null,
+   "url": "/api/workspace/invoices/returnable?side=sale"
+  }
+ },
+ "loadEnd": "1.57 3.35 4.64"
+}

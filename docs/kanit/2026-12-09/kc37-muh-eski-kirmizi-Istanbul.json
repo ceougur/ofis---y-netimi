@@ -1,0 +1,32 @@
+{
+  "ad": "kc37-muh-eski-kirmizi-Istanbul",
+  "komut": "python3 -I -B /root/destek-ortam/kc37-a/eski-k/test_model.py -k b17 -k s172 -k s137d -k BakimB16",
+  "commit": "3fbf862aa9bafa41f8c497c1cda0caffe6aad1f3",
+  "dal": "worktree-agent-a6ec3902b27214c82",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1422 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-09T15:34:58.253Z",
+  "sure_sn": 29.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 30,
+    "gecen": 23,
+    "basarisiz": 7,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 7 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kc37-a/kanit/2026-12-09/kc37-muh-eski-kirmizi-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a6ec3902b27214c82",
+  "ham_cikti_sha256": "0b4f6695c19c34070db8cf53b8464dd49d7681ac7baa5c0af453b7b909ccb07a",
+  "ham_cikti_bayt": 5767
+}

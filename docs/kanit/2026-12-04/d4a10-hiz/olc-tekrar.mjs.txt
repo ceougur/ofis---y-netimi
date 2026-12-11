@@ -1,0 +1,56 @@
+// D4a TUR 10 — İş 10 ek ölçüm: tek ölçümde iki TZ'de ters yönde oynayan devirsiz okumalar (Cari Bazında Tahsilat, Cari Mizanı, Taksit Tahsilatları, Vade Takip, Cari Listesi, Cari
+// Ekstre) için TEKRARLI ölçüm — 1 ısınma + 9 tekrar, medyan / en az / en çok. Giriş olc10.mjs ile aynı (geçici parola yalnız /dev/shm kopyasında).
+// Kullanım: OLCUM_PAROLA=<geçici> node olc-tekrar.mjs <kod kökü> <veri kopyası> <çıktı.json>
+import { readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { DatabaseSync } from "node:sqlite";
+
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const [root, dir, outFile] = process.argv.slice(2);
+const PASS = process.env.OLCUM_PAROLA;
+if (!PASS) throw new Error("OLCUM_PAROLA yok");
+const load = () => readFileSync("/proc/loadavg", "utf8").trim().split(" ").slice(0, 3).join(" ");
+{
+  const { hashPassword } = await import(pathToFileURL(path.join(root, "server", "lib", "passwords.mjs")).href);
+  const db = new DatabaseSync(path.join(dir, "data", "destekofis.sqlite"));
+  const changed = db.prepare("UPDATE users SET password_hash = ? WHERE username = 'admin'").run(hashPassword(PASS)).changes;
+  db.close();
+  if (changed !== 1) throw new Error(`admin satırı ${changed}`);
+}
+const { createApp } = await import(pathToFileURL(path.join(root, "server", "app.mjs")).href);
+const { createClient } = await import(pathToFileURL(path.join(root, "test", "helpers.mjs")).href);
+const app = createApp({
+  dataDir: path.join(dir, "data"), backupDir: path.join(dir, "backups"), logLevel: "silent", scheduleBackups: false,
+  env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" },
+  startLicenseTimers: false, integrityScan: false, analysisWorker: false, now: "2027-01-10T12:00:00+03:00", moneyStrict: false,
+});
+const { port } = await app.listen(0, "127.0.0.1");
+const client = createClient(`http://127.0.0.1:${port}`);
+if ((await client.login("admin", PASS)).status !== 200) throw new Error("giriş");
+const big = app.store.get("SELECT account_id AS id, COUNT(*) AS n FROM account_entries GROUP BY account_id ORDER BY n DESC, account_id LIMIT 1");
+const out = { kod: root, tz: process.env.TZ, yukBas: load(), yollar: {} };
+for (const [tag, url] of [
+  ["cariTahsilat", "/api/workspace/report-center/cari-tahsilat?from=2026-01-01&to=2026-12-31"],
+  ["cariMizani", "/api/workspace/overview/mizan?from=2026-01-01&to=2026-12-31&idle=1&limit=5000"],
+  ["taksitTahsilat", "/api/workspace/report-center/taksit-tahsilatlari?from=2026-01-01&to=2026-12-31"],
+  ["vadeTakip", "/api/workspace/overview/vade-takip?preset=open&sources=plan"],
+  ["cariListesi", "/api/workspace/accounts?status=all&limit=5000"],
+  ["cariEkstre", `/api/workspace/report-center/cari-ekstre?account=${big.id}&from=2026-01-01&to=2026-12-31`],
+]) {
+  const ms = [];
+  for (let i = 0; i < 10; i += 1) {
+    const s = performance.now();
+    const res = await client.get(url);
+    if (res.status !== 200) throw new Error(`${tag} ${res.status}`);
+    if (i > 0) ms.push(Math.round(performance.now() - s));
+  }
+  const sorted = [...ms].sort((a, b) => a - b);
+  out.yollar[tag] = { medyan: sorted[Math.floor(sorted.length / 2)], enAz: sorted[0], enCok: sorted.at(-1), hepsi: ms };
+  console.log(`${tag} medyan ${out.yollar[tag].medyan} ms · en az ${sorted[0]} · en çok ${sorted.at(-1)}`);
+}
+out.yukSon = load();
+await app.close();
+writeFileSync(outFile, `${JSON.stringify(out, null, 2)}\n`);
+console.log(`yük ${out.yukBas} → ${out.yukSon}`);
+process.exit(0);

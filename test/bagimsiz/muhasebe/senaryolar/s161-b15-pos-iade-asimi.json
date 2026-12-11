@@ -1,0 +1,139 @@
+{
+ "aciklama": "Bakım 15 İ15-9: S-SUR-1 = B — POS iadelerinin toplamı tahsilatı aşamaz (RED); öncekiler aynen.",
+ "ad": "s161-b15-pos-iade-asimi",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "g/gecikmis": 32100,
+   "mz/satirlar/120|C1/bakiye": 32100,
+   "redler": [
+    "POS_IADE_ASIMI"
+   ]
+  }
+ },
+ "kapsam": [
+  "S-SUR-1",
+  "D-04",
+  "İ15-9"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "K": 0,
+   "M": 50000,
+   "cari": "C1",
+   "id": "F1",
+   "tarih": "2026-10-01",
+   "tur": "satis_faturasi"
+  },
+  {
+   "cari": "C1",
+   "fatura": "F1",
+   "id": "P1",
+   "pos": "POS1",
+   "tarih": "2026-11-05",
+   "tur": "tahsilat",
+   "tutar": 18900,
+   "valor": "2026-11-16",
+   "yol": "pos"
+  },
+  {
+   "cari": "C1",
+   "tahsilat": "P1",
+   "tarih": "2026-11-12",
+   "tur": "pos_iade",
+   "tutar": 1000
+  },
+  {
+   "cari": "C1",
+   "tahsilat": "P1",
+   "tarih": "2026-11-13",
+   "tur": "pos_iade",
+   "tutar": 18000
+  },
+  {
+   "ad": "g",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2026-11-20",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mz",
+   "bas": "2026-01-01",
+   "rapor": "mizan",
+   "son": "2026-12-31",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

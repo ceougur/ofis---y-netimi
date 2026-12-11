@@ -1,0 +1,32 @@
+{
+  "ad": "ktaiade-e2e-uiux-244-ux9-ux10",
+  "komut": "node test/e2e/uiux-244-ux9-ux10.mjs",
+  "commit": "dcf0c49c705d83aca31003c9b426cf9fecc1aa09",
+  "dal": "worktree-agent-aa1d805e344370971",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T11:34:31.666Z",
+  "sure_sn": 68.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 74,
+    "gecen": 74,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ktaiade/kanit/2026-12-10/ktaiade-e2e-uiux-244-ux9-ux10.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971",
+  "ham_cikti_sha256": "a142c6db6fe891a64c77e97be1ee1b7bd94c9357df7cc87c61b54f7adb73439b",
+  "ham_cikti_bayt": 6282
+}

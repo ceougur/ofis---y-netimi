@@ -1,0 +1,1145 @@
+TAP version 13
+# Subtest: D4a tur 2 — göç 58 / 59 (yeni dosya)
+    # Subtest: son göç 63; 58 / 59 adları ve sırası
+    ok 1 - son göç 63; 58 / 59 adları ve sırası
+      ---
+      duration_ms: 1.693495
+      type: 'test'
+      ...
+    # Subtest: G-3 vat_openings ve G-4 archive_refs: sütunlar, dizinler; boş
+    ok 2 - G-3 vat_openings ve G-4 archive_refs: sütunlar, dizinler; boş
+      ---
+      duration_ms: 0.600088
+      type: 'test'
+      ...
+    # Subtest: devir sınıflaması: plan B / D, uygulayıcı budanır / aynen; şemanın HER tablosu iki listede (sınıfsız / kuralsız yok)
+    ok 3 - devir sınıflaması: plan B / D, uygulayıcı budanır / aynen; şemanın HER tablosu iki listede (sınıfsız / kuralsız yok)
+      ---
+      duration_ms: 0.458404
+      type: 'test'
+      ...
+    # Subtest: eşgüçlü: 58 / 59 yeniden koşunca şema değişmez
+    ok 4 - eşgüçlü: 58 / 59 yeniden koşunca şema değişmez
+      ---
+      duration_ms: 0.604357
+      type: 'test'
+      ...
+    1..4
+ok 1 - D4a tur 2 — göç 58 / 59 (yeni dosya)
+  ---
+  duration_ms: 359.243515
+  type: 'suite'
+  ...
+# Subtest: D4a tur 2 — v2.5.0'ın GERÇEK verisinde zincirleme göç (54 → 59)
+    # Subtest: şema 63; göç öncesi yedek alındı; iki yeni tablo boş; çek olayları aynen
+    ok 1 - şema 63; göç öncesi yedek alındı; iki yeni tablo boş; çek olayları aynen
+      ---
+      duration_ms: 1.41147
+      type: 'test'
+      ...
+    # Subtest: Mutabakat Testi YEŞİL (göç para okumasını değiştirmedi)
+    ok 2 - Mutabakat Testi YEŞİL (göç para okumasını değiştirmedi)
+      ---
+      duration_ms: 29.71121
+      type: 'test'
+      ...
+    1..2
+ok 2 - D4a tur 2 — v2.5.0'ın GERÇEK verisinde zincirleme göç (54 → 59)
+  ---
+  duration_ms: 233.65343
+  type: 'suite'
+  ...
+# Subtest: D4a tur 2 — içe aktarma kaydının devir günü yerel gün (01.01 00:30 İstanbul)
+    # Subtest: sınıflama ifadesi tek yerde: plan okuyucu ve uygulayıcı PLAN_IMPORT_DAY
+    ok 1 - sınıflama ifadesi tek yerde: plan okuyucu ve uygulayıcı PLAN_IMPORT_DAY
+      ---
+      duration_ms: 1.410288
+      type: 'test'
+      ...
+    # Subtest: kaydın devir günü = programın günü = kartın Kayıt Tarihi (her saat diliminde); arşiv yılına sayılması bu güne göre
+    ok 2 - kaydın devir günü = programın günü = kartın Kayıt Tarihi (her saat diliminde); arşiv yılına sayılması bu güne göre
+      ---
+      duration_ms: 0.395194
+      type: 'test'
+      ...
+    1..2
+ok 3 - D4a tur 2 — içe aktarma kaydının devir günü yerel gün (01.01 00:30 İstanbul)
+  ---
+  duration_ms: 540.691246
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 3 — ön geçiş saf işlevi: devir izi olmayan girdi AYNEN döner (devirsiz dosyada kuyruk değişmez)
+    # Subtest: devir izi yok → aynı nesne; netleşme + kart → net pay toplamı korur
+    ok 1 - devir izi yok → aynı nesne; netleşme + kart → net pay toplamı korur
+      ---
+      duration_ms: 1.896774
+      type: 'test'
+      ...
+    1..1
+ok 4 - D4a TUR 3 — ön geçiş saf işlevi: devir izi olmayan girdi AYNEN döner (devirsiz dosyada kuyruk değişmez)
+  ---
+  duration_ms: 2.540903
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 3 — İş 0 / §15.1 / §15.2: kartlı cariler, gruplar (Cari Listesi, Grup Özeti, Geciken Taksit, taksitler, takvim) devirli = devirsiz
+    # Subtest: kuru koşunun BÜTÜN değişmezleri yeşil ('bekleyen' sınıfı dahil) ve takas geçti
+    ok 1 - kuru koşunun BÜTÜN değişmezleri yeşil ('bekleyen' sınıfı dahil) ve takas geçti
+      ---
+      duration_ms: 0.415313
+      type: 'test'
+      ...
+    # Subtest: sayılar (İş 0 tablosu, d4a3-tasarim §0): devirsiz 2.990 / 2.490 / 1.390 / 4 — devirli AYNI
+    ok 2 - sayılar (İş 0 tablosu, d4a3-tasarim §0): devirsiz 2.990 / 2.490 / 1.390 / 4 — devirli AYNI
+      ---
+      duration_ms: 89.737077
+      type: 'test'
+      ...
+    1..2
+ok 5 - D4a TUR 3 — İş 0 / §15.1 / §15.2: kartlı cariler, gruplar (Cari Listesi, Grup Özeti, Geciken Taksit, taksitler, takvim) devirli = devirsiz
+  ---
+  duration_ms: 3527.527854
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 3 — §7 B2–B6 + B9: sıra, bağsız tahsilat kartı kapatmış, alacaklı cari, K'de kapanmış kart, aynı vadeli iki kalem, aynı caride iki kart
+    # Subtest: kuru koşunun BÜTÜN değişmezleri yeşil ve takas geçti
+    ok 1 - kuru koşunun BÜTÜN değişmezleri yeşil ve takas geçti
+      ---
+      duration_ms: 0.549539
+      type: 'test'
+      ...
+    # Subtest: devirli = devirsiz (her cari, her kart, takvim)
+    ok 2 - devirli = devirsiz (her cari, her kart, takvim)
+      ---
+      duration_ms: 93.0683
+      type: 'test'
+      ...
+    1..2
+ok 6 - D4a TUR 3 — §7 B2–B6 + B9: sıra, bağsız tahsilat kartı kapatmış, alacaklı cari, K'de kapanmış kart, aynı vadeli iki kalem, aynı caride iki kart
+  ---
+  duration_ms: 4148.089338
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 3 — §7 B7 / B8: Ocak'ta eski faturaya Kapatılacak Fatura, kapanmış faturaya bağ, iki tarafı ≤K mahsup, yeni yıl faturasıyla mahsup (BM-T2-1 = (b), BM-T4-1)
+    # Subtest: kuru koşunun bütün değişmezleri yeşil (D4a TUR 4: fatura kapama bağı ve mahsup fişleri devir kalemini tanır); takas kancasız geçti
+    ok 1 - kuru koşunun bütün değişmezleri yeşil (D4a TUR 4: fatura kapama bağı ve mahsup fişleri devir kalemini tanır); takas kancasız geçti
+      ---
+      duration_ms: 1.229631
+      type: 'test'
+      ...
+    # Subtest: devirli = devirsiz (cariler, takvim) ve yeni yıl faturası FB3'ün durumu / kalanı aynı
+    ok 2 - devirli = devirsiz (cariler, takvim) ve yeni yıl faturası FB3'ün durumu / kalanı aynı
+      ---
+      duration_ms: 40.902457
+      type: 'test'
+      ...
+    1..2
+ok 7 - D4a TUR 3 — §7 B7 / B8: Ocak'ta eski faturaya Kapatılacak Fatura, kapanmış faturaya bağ, iki tarafı ≤K mahsup, yeni yıl faturasıyla mahsup (BM-T2-1 = (b), BM-T4-1)
+  ---
+  duration_ms: 2778.693495
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 3 — İş 8: ölçüm kancası OLMADAN takaslı devir geçer (açık kalemli / evraklı / kartlı ve KDV'li şirket)
+    # Subtest: ortak senaryo (açık kalem + evrak + kart + stok): BÜTÜN değişmezler yeşil, takas 'done', devir yılı 2026 kayıtlı
+    ok 1 - ortak senaryo (açık kalem + evrak + kart + stok): BÜTÜN değişmezler yeşil, takas 'done', devir yılı 2026 kayıtlı
+      ---
+      duration_ms: 2670.358925
+      type: 'test'
+      ...
+    # Subtest: KDV'li şirket (Kasım / Aralık mahsuplu, Ocak'ta ≤K faturanın iadesi): BÜTÜN değişmezler yeşil, takas 'done'
+    ok 2 - KDV'li şirket (Kasım / Aralık mahsuplu, Ocak'ta ≤K faturanın iadesi): BÜTÜN değişmezler yeşil, takas 'done'
+      ---
+      duration_ms: 1926.165245
+      type: 'test'
+      ...
+    1..2
+ok 8 - D4a TUR 3 — İş 8: ölçüm kancası OLMADAN takaslı devir geçer (açık kalemli / evraklı / kartlı ve KDV'li şirket)
+  ---
+  duration_ms: 4608.076041
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer
+    # Subtest: kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil › invoice:offset bağ 1 + mahsup 2)
+    ok 1 - kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil › invoice:offset bağ 1 + mahsup 2)
+      ---
+      duration_ms: 2.853636
+      type: 'test'
+      ...
+    # Subtest: takas ölçüm kancası OLMADAN geçer (tabanda: Devir Denetimi Tutmadı)
+    ok 2 - takas ölçüm kancası OLMADAN geçer (tabanda: Devir Denetimi Tutmadı)
+      ---
+      duration_ms: 0.193021
+      type: 'test'
+      ...
+    # Subtest: yeni yılın Mutabakat'ı: Fatura kapama bağı ve mahsup fişleri YEŞİL; cari bakiyeleri devirli = devirsiz
+    ok 3 - yeni yılın Mutabakat'ı: Fatura kapama bağı ve mahsup fişleri YEŞİL; cari bakiyeleri devirli = devirsiz
+      ---
+      duration_ms: 44.196118
+      type: 'test'
+      ...
+    # Subtest: yeni yılda o carilere yazım kapıdan geçer (Borç Yaz 200; bağlı devir kalemi olan cari dahil)
+    ok 4 - yeni yılda o carilere yazım kapıdan geçer (Borç Yaz 200; bağlı devir kalemi olan cari dahil)
+      ---
+      duration_ms: 73.109423
+      type: 'test'
+      ...
+    # Subtest: DİŞ (devirli): var olmayan devir kalemine ve başka carinin devir kalemine bağ KIRMIZI
+    ok 5 - DİŞ (devirli): var olmayan devir kalemine ve başka carinin devir kalemine bağ KIRMIZI
+      ---
+      duration_ms: 378.902182
+      type: 'test'
+      ...
+    # Subtest: DİŞ (devirli): arşiv başvurusu OLMAYAN iki tarafı boş mahsup ve tutarı sıfır olan devir mahsubu KIRMIZI (devrin yazdığı biçim yalnız başvuruyla tanınır)
+    ok 6 - DİŞ (devirli): arşiv başvurusu OLMAYAN iki tarafı boş mahsup ve tutarı sıfır olan devir mahsubu KIRMIZI (devrin yazdığı biçim yalnız başvuruyla tanınır)
+      ---
+      duration_ms: 295.992073
+      type: 'test'
+      ...
+    # Subtest: DİŞ (devirsiz): iki tarafı boş mahsup ve devir kalemi kalıbındaki bağ devirsiz dosyada KIRMIZI (denetim öncekiyle aynı)
+    ok 7 - DİŞ (devirsiz): iki tarafı boş mahsup ve devir kalemi kalıbındaki bağ devirsiz dosyada KIRMIZI (denetim öncekiyle aynı)
+      ---
+      duration_ms: 96.496552
+      type: 'test'
+      ...
+    # Subtest: BİLİNEN (sınır dışı — routes/accounts.mjs hareket düzeltmesi; rapor BAŞ MİMAR KARARI GEREKİYOR): yeni yılda devir kalemine bağlı tahsilat düzeltilince bağ SESSİZCE boşalır (200, bağ '')
+    ok 8 - BİLİNEN (sınır dışı — routes/accounts.mjs hareket düzeltmesi; rapor BAŞ MİMAR KARARI GEREKİYOR): yeni yılda devir kalemine bağlı tahsilat düzeltilince bağ SESSİZCE boşalır (200, bağ '')
+      ---
+      duration_ms: 48.507011
+      type: 'test'
+      ...
+    1..8
+ok 9 - D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer
+  ---
+  duration_ms: 4763.462743
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 4 — 2d: K'de açık evrağın K ve öncesinde kapanmış tahsil kaydı yeni yıla taşınmaz
+    # Subtest: ön koşul: devirsiz dosyada Mutabakat'ın tahsil kaydı denetimi yeşil (veri tutarlı)
+    ok 1 - ön koşul: devirsiz dosyada Mutabakat'ın tahsil kaydı denetimi yeşil (veri tutarlı)
+      ---
+      duration_ms: 22.575612
+      type: 'test'
+      ...
+    # Subtest: kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil › cheque:collections — withdrawn kayıtlar)
+    ok 2 - kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil › cheque:collections — withdrawn kayıtlar)
+      ---
+      duration_ms: 1.082645
+      type: 'test'
+      ...
+    # Subtest: takas ölçüm kancası OLMADAN geçer
+    ok 3 - takas ölçüm kancası OLMADAN geçer
+      ---
+      duration_ms: 0.100576
+      type: 'test'
+      ...
+    # Subtest: yeni yılda: ≤K kapanmış tahsil kaydı YOK, K sonrası kayıt AYNEN; Mutabakat'ın tahsil kaydı denetimi yeşil; evrak durumları devirli = devirsiz
+    ok 4 - yeni yılda: ≤K kapanmış tahsil kaydı YOK, K sonrası kayıt AYNEN; Mutabakat'ın tahsil kaydı denetimi yeşil; evrak durumları devirli = devirsiz
+      ---
+      duration_ms: 18.716563
+      type: 'test'
+      ...
+    # Subtest: yeni yılda G1 yeniden bankaya tahsile verilip tahsil edilir; denetim yeşil kalır
+    ok 5 - yeni yılda G1 yeniden bankaya tahsile verilip tahsil edilir; denetim yeşil kalır
+      ---
+      duration_ms: 51.075927
+      type: 'test'
+      ...
+    1..5
+ok 10 - D4a TUR 4 — 2d: K'de açık evrağın K ve öncesinde kapanmış tahsil kaydı yeni yıla taşınmaz
+  ---
+  duration_ms: 2967.362004
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 4 (c) — 2.4.9 verisi (surum-2.4.9-s127): iş parçacığı (göç koşusu 2.4.9 kuralı + ileri kilit güncel kural) = ana iş parçacığı
+    # Subtest: bekleyen koşular işçide tamamlanır; 2.4.9 kurallı kısım = 2.4.9 kopyası, güncel kurallı kısım = canlı (kilit ileri alınınca)
+    ok 1 - bekleyen koşular işçide tamamlanır; 2.4.9 kurallı kısım = 2.4.9 kopyası, güncel kurallı kısım = canlı (kilit ileri alınınca)
+      ---
+      duration_ms: 391.143219
+      type: 'test'
+      ...
+    1..1
+ok 11 - D4a TUR 4 (c) — 2.4.9 verisi (surum-2.4.9-s127): iş parçacığı (göç koşusu 2.4.9 kuralı + ileri kilit güncel kural) = ana iş parçacığı
+  ---
+  duration_ms: 449.212334
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 4 (c) — 2.4.9 verisi (surum-2.4.9-s127-kilitsiz): iş parçacığı (göç koşusu 2.4.9 kuralı + ileri kilit güncel kural) = ana iş parçacığı
+    # Subtest: bekleyen koşular işçide tamamlanır; 2.4.9 kurallı kısım = 2.4.9 kopyası, güncel kurallı kısım = canlı (kilit ileri alınınca)
+    ok 1 - bekleyen koşular işçide tamamlanır; 2.4.9 kurallı kısım = 2.4.9 kopyası, güncel kurallı kısım = canlı (kilit ileri alınınca)
+      ---
+      duration_ms: 202.495038
+      type: 'test'
+      ...
+    1..1
+ok 12 - D4a TUR 4 (c) — 2.4.9 verisi (surum-2.4.9-s127-kilitsiz): iş parçacığı (göç koşusu 2.4.9 kuralı + ileri kilit güncel kural) = ana iş parçacığı
+  ---
+  duration_ms: 246.902025
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 4 (c) — devirsiz dosya: programın Dönem Kilidi ucu → işçi = canlı; Kural Değişikliği Farkı yeşil
+    # Subtest: kilit 03.01.2027 (K sonrası hareketler dahil): koşu 'done', donmuş = canlı, ledger:rule-diff YEŞİL
+    ok 1 - kilit 03.01.2027 (K sonrası hareketler dahil): koşu 'done', donmuş = canlı, ledger:rule-diff YEŞİL
+      ---
+      duration_ms: 342.41613
+      type: 'test'
+      ...
+    1..1
+ok 13 - D4a TUR 4 (c) — devirsiz dosya: programın Dönem Kilidi ucu → işçi = canlı; Kural Değişikliği Farkı yeşil
+  ---
+  duration_ms: 1162.615753
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 4 (c) — devirli dosya (gerçek devir, takas): K sonrası kilit → işçi = canlı (devir satırlarıyla)
+    # Subtest: ön koşul (veri tabanı): yeni yıl dosyasında devir satırları var (devir kartı, devir evrak olayı)
+    ok 1 - ön koşul (veri tabanı): yeni yıl dosyasında devir satırları var (devir kartı, devir evrak olayı)
+      ---
+      duration_ms: 1.906028
+      type: 'test'
+      ...
+    # Subtest: kilit 03.01.2027: koşu 'done'; K sonrası donmuş = canlı; ledger:rule-diff YEŞİL
+    ok 2 - kilit 03.01.2027: koşu 'done'; K sonrası donmuş = canlı; ledger:rule-diff YEŞİL
+      ---
+      duration_ms: 373.587784
+      type: 'test'
+      ...
+    1..2
+ok 14 - D4a TUR 4 (c) — devirli dosya (gerçek devir, takas): K sonrası kilit → işçi = canlı (devir satırlarıyla)
+  ---
+  duration_ms: 2709.891637
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizle aynı
+    # Subtest: ön koşul (veri tabanı): devir satırları var — devir kartı, devir evrak olayı, devir cari satırı
+    ok 1 - ön koşul (veri tabanı): devir satırları var — devir kartı, devir evrak olayı, devir cari satırı
+      ---
+      duration_ms: 1.015331
+      type: 'test'
+      ...
+    # Subtest: her süzgeçte: süzgeçli maddelerin her biri süzgeçsiz türetmedeki aynı kimlikli maddeyle birebir; devir maddeleri süzgeçte görünür
+    ok 2 - her süzgeçte: süzgeçli maddelerin her biri süzgeçsiz türetmedeki aynı kimlikli maddeyle birebir; devir maddeleri süzgeçte görünür
+      ---
+      duration_ms: 17.018401
+      type: 'test'
+      ...
+    1..2
+ok 15 - D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizle aynı
+  ---
+  duration_ms: 2715.163845
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnasının gerekçesi (kaynak taraması)
+    # Subtest: tarama boş değil (ders 4): devir uygulayıcısının yazımları ve evrak olayının eklemesi bulunur
+    ok 1 - tarama boş değil (ders 4): devir uygulayıcısının yazımları ve evrak olayının eklemesi bulunur
+      ---
+      duration_ms: 3.548866
+      type: 'test'
+      ...
+    # Subtest: devir_run / devir_open_minor'ı yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi yok)
+    ok 2 - devir_run / devir_open_minor'ı yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi yok)
+      ---
+      duration_ms: 36.034677
+      type: 'test'
+      ...
+    # Subtest: sıfırlama istisnası dar (diş): app.mjs'in listesi dışında, başka tabloda ya da dinamik INSERT varken istisna yok
+    ok 3 - sıfırlama istisnası dar (diş): app.mjs'in listesi dışında, başka tabloda ya da dinamik INSERT varken istisna yok
+      ---
+      duration_ms: 0.595638
+      type: 'test'
+      ...
+    # Subtest: vat_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+    ok 4 - vat_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+      ---
+      duration_ms: 28.882709
+      type: 'test'
+      ...
+    # Subtest: payment_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+    ok 5 - payment_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+      ---
+      duration_ms: 26.359896
+      type: 'test'
+      ...
+    # Subtest: vat_invoice_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+    ok 6 - vat_invoice_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+      ---
+      duration_ms: 37.03631
+      type: 'test'
+      ...
+    # Subtest: evrak olayının yeni durumu (to_status) yalnız eklemede yazılır: hiçbir UPDATE cheque_events to_status'a ya da devir_run'a dokunmaz
+    ok 7 - evrak olayının yeni durumu (to_status) yalnız eklemede yazılır: hiçbir UPDATE cheque_events to_status'a ya da devir_run'a dokunmaz
+      ---
+      duration_ms: 25.32611
+      type: 'test'
+      ...
+    # Subtest: ders 27 / diş: tarayıcı çok satırlı ve CRLF'li deyimi bulur; eklenen bir yazıcı yakalanır
+    ok 8 - ders 27 / diş: tarayıcı çok satırlı ve CRLF'li deyimi bulur; eklenen bir yazıcı yakalanır
+      ---
+      duration_ms: 0.265145
+      type: 'test'
+      ...
+    1..8
+ok 16 - D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnasının gerekçesi (kaynak taraması)
+  ---
+  duration_ms: 159.167098
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 5 — 2a: hesabı atanmamış 102.00 / 108.00 bakiyesi yeni yıla K+1 açılışıyla taşınır (karşı 519)
+    # Subtest: ön koşul (devirsiz): 102.00 = −200, 108.00 = 300; Mutabakat yeşil
+    ok 1 - ön koşul (devirsiz): 102.00 = −200, 108.00 = 300; Mutabakat yeşil
+      ---
+      duration_ms: 18.324606
+      type: 'test'
+      ...
+    # Subtest: kuru koşunun bütün değişmezleri yeşil (tabanda: devirli-devirsiz 102.00 / 108.00 farkı)
+    ok 2 - kuru koşunun bütün değişmezleri yeşil (tabanda: devirli-devirsiz 102.00 / 108.00 farkı)
+      ---
+      duration_ms: 0.262611
+      type: 'test'
+      ...
+    # Subtest: takas başlatma reddedilmez (tabanda 409 'atanmamis-banka') ve ölçüm kancası OLMADAN biter
+    ok 3 - takas başlatma reddedilmez (tabanda 409 'atanmamis-banka') ve ölçüm kancası OLMADAN biter
+      ---
+      duration_ms: 0.17001
+      type: 'test'
+      ...
+    # Subtest: yeni yılda: açılış Banka Fişi K+1, hesabı atanmamış alt hesaplara, karşı 500 rolü (defterde 519), devir izli
+    ok 4 - yeni yılda: açılış Banka Fişi K+1, hesabı atanmamış alt hesaplara, karşı 500 rolü (defterde 519), devir izli
+      ---
+      duration_ms: 2.951137
+      type: 'test'
+      ...
+    # Subtest: devirli = devirsiz: Alt Hesap Mizanı 102.00 / 108.00, mizan, Hesabı Atanmamış toplamları, Banka Genel Bakış; Mutabakat yeşil
+    ok 5 - devirli = devirsiz: Alt Hesap Mizanı 102.00 / 108.00, mizan, Hesabı Atanmamış toplamları, Banka Genel Bakış; Mutabakat yeşil
+      ---
+      duration_ms: 45.63513
+      type: 'test'
+      ...
+    # Subtest: Ocak'ta hesapsız havale: iki dosyada aynı artış; Mutabakat yeşil
+    ok 6 - Ocak'ta hesapsız havale: iki dosyada aynı artış; Mutabakat yeşil
+      ---
+      duration_ms: 60.95853
+      type: 'test'
+      ...
+    # Subtest: Ocak'ta yeni banka hesabı (açılış 05.01.2027) + Kurulum Sihirbazı (Devir Kapanışı): iki dosyada aynı kapanış tutarı ve aynı sonuç
+    ok 7 - Ocak'ta yeni banka hesabı (açılış 05.01.2027) + Kurulum Sihirbazı (Devir Kapanışı): iki dosyada aynı kapanış tutarı ve aynı sonuç
+      ---
+      duration_ms: 138.908463
+      type: 'test'
+      ...
+    1..7
+ok 17 - D4a TUR 5 — 2a: hesabı atanmamış 102.00 / 108.00 bakiyesi yeni yıla K+1 açılışıyla taşınır (karşı 519)
+  ---
+  duration_ms: 2920.880383
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 5 — S-DKDV-1 = B: Açılış Eşleştirme ile 590'a yazılan tutar yılın kârının parçası; devir denetimi dönem sonucunu bu açılışla birlikte karşılaştırır
+    # Subtest: ön koşul (devirsiz): 590 = 10.000,00 alacak, 602 = 12.373,00 alacak, 500 = 40.000,00 alacak, 519 = 0; Mutabakat yeşil
+    ok 1 - ön koşul (devirsiz): 590 = 10.000,00 alacak, 602 = 12.373,00 alacak, 500 = 40.000,00 alacak, 519 = 0; Mutabakat yeşil
+      ---
+      duration_ms: 20.687184
+      type: 'test'
+      ...
+    # Subtest: kuru koşu durmaz ve bütün değişmezleri yeşil (tabanda: 'arsiv-donem-sonucu' beklenen −1.237.300 bulunan −2.237.300 kuruş)
+    ok 2 - kuru koşu durmaz ve bütün değişmezleri yeşil (tabanda: 'arsiv-donem-sonucu' beklenen −1.237.300 bulunan −2.237.300 kuruş)
+      ---
+      duration_ms: 0.275527
+      type: 'test'
+      ...
+    # Subtest: takaslı devir biter; yeni yılda 590 açılışı 22.373,00 alacak (eşleştirme 10.000 + dönem sonucu 12.373), 602 yok; öbür bilanço hesapları devirsizle aynı; Mutabakat yeşil
+    ok 3 - takaslı devir biter; yeni yılda 590 açılışı 22.373,00 alacak (eşleştirme 10.000 + dönem sonucu 12.373), 602 yok; öbür bilanço hesapları devirsizle aynı; Mutabakat yeşil
+      ---
+      duration_ms: 32.096027
+      type: 'test'
+      ...
+    1..3
+ok 18 - D4a TUR 5 — S-DKDV-1 = B: Açılış Eşleştirme ile 590'a yazılan tutar yılın kârının parçası; devir denetimi dönem sonucunu bu açılışla birlikte karşılaştırır
+  ---
+  duration_ms: 2504.295391
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 5 — S-DKDV-1 = B: ters kaydedilmiş Açılış Eşleştirme sayılmaz (ters kaydıyla birlikte 0); 590 yalnız dönem sonucu
+    # Subtest: ön koşul (devirsiz): 590 = 0 (ters kayıtla), 500 = 50.000,00 alacak; Mutabakat yeşil
+    ok 1 - ön koşul (devirsiz): 590 = 0 (ters kayıtla), 500 = 50.000,00 alacak; Mutabakat yeşil
+      ---
+      duration_ms: 33.987685
+      type: 'test'
+      ...
+    # Subtest: kuru koşu bütün değişmezleri yeşil; takaslı devir biter; yeni yılda 590 = 12.373,00 alacak (yalnız dönem sonucu)
+    ok 2 - kuru koşu bütün değişmezleri yeşil; takaslı devir biter; yeni yılda 590 = 12.373,00 alacak (yalnız dönem sonucu)
+      ---
+      duration_ms: 41.736122
+      type: 'test'
+      ...
+    1..2
+ok 19 - D4a TUR 5 — S-DKDV-1 = B: ters kaydedilmiş Açılış Eşleştirme sayılmaz (ters kaydıyla birlikte 0); 590 yalnız dönem sonucu
+  ---
+  duration_ms: 2226.032982
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 5 — İş 3 / 4: evrağın fatura bağı ve K'de bankada tahsildeki evrak yeni yılda
+    # Subtest: ön koşul (devirsiz): evrak kilitleri (faturalı evrak silinemez); Mutabakat yeşil
+    ok 1 - ön koşul (devirsiz): evrak kilitleri (faturalı evrak silinemez); Mutabakat yeşil
+      ---
+      duration_ms: 49.546962
+      type: 'test'
+      ...
+    # Subtest: kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil — invoice:cheque, cheque:collections)
+    ok 2 - kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil — invoice:cheque, cheque:collections)
+      ---
+      duration_ms: 0.163601
+      type: 'test'
+      ...
+    # Subtest: takas başlatılır ve ölçüm kancası OLMADAN biter
+    ok 3 - takas başlatılır ve ölçüm kancası OLMADAN biter
+      ---
+      duration_ms: 0.086116
+      type: 'test'
+      ...
+    # Subtest: İş 3: açık faturanın evrağı devir kalemine, kapanmış faturanınki '' + arşiv başvurusu (künye: yıl, fatura no)
+    ok 4 - İş 3: açık faturanın evrağı devir kalemine, kapanmış faturanınki '' + arşiv başvurusu (künye: yıl, fatura no)
+      ---
+      duration_ms: 3.481931
+      type: 'test'
+      ...
+    # Subtest: İş 3: evrak kartı — faturaya bağlı kilit AYNEN (Sil yok, ana alanlar kapalı), 'Arşiv 2026 · Fatura No …', kilidin nedeni açık Türkçe; Sil / tutar değişikliği 409 açık cümle
+    ok 5 - İş 3: evrak kartı — faturaya bağlı kilit AYNEN (Sil yok, ana alanlar kapalı), 'Arşiv 2026 · Fatura No …', kilidin nedeni açık Türkçe; Sil / tutar değişikliği 409 açık cümle
+      ---
+      duration_ms: 21.501966
+      type: 'test'
+      ...
+    # Subtest: İş 4: K'de bankada tahsildeki evrağın verilme kaydı K+1'e, başlığı devir izli 'Bankaya Tahsile Ver'; tutar aynı
+    ok 6 - İş 4: K'de bankada tahsildeki evrağın verilme kaydı K+1'e, başlığı devir izli 'Bankaya Tahsile Ver'; tutar aynı
+      ---
+      duration_ms: 2.166603
+      type: 'test'
+      ...
+    # Subtest: devirli = devirsiz (devirden hemen sonra): 101 / 101.01 / 101.02 / 102 / 120, carinin kartı, evrak durumları; Mutabakat yeşil
+    ok 7 - devirli = devirsiz (devirden hemen sonra): 101 / 101.01 / 101.02 / 102 / 120, carinin kartı, evrak durumları; Mutabakat yeşil
+      ---
+      duration_ms: 82.489985
+      type: 'test'
+      ...
+    # Subtest: Ocak'ta P Tahsil Edildi (bankaya), R Bankadan Geri Al: iki dosyada aynı sayılar; Mutabakat yeşil
+    ok 8 - Ocak'ta P Tahsil Edildi (bankaya), R Bankadan Geri Al: iki dosyada aynı sayılar; Mutabakat yeşil
+      ---
+      duration_ms: 209.816139
+      type: 'test'
+      ...
+    1..8
+ok 20 - D4a TUR 5 — İş 3 / 4: evrağın fatura bağı ve K'de bankada tahsildeki evrak yeni yılda
+  ---
+  duration_ms: 3157.358798
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 5 — 2b: devirle gelen şüpheli alacak yeni yılda K+1 açılışıyla (borc-alacak)
+    # Subtest: açılış hesabı ve sınıfı Ana Defter'inkiyle aynı (doubtful-gl ↔ general-ledger)
+    ok 1 - açılış hesabı ve sınıfı Ana Defter'inkiyle aynı (doubtful-gl ↔ general-ledger)
+      ---
+      duration_ms: 1.169532
+      type: 'test'
+      ...
+    # Subtest: ön koşul (devirsiz, K+5): 120 = 2.300, 128 = 1.100, 129 = −400 (U'nun karşılığı kalana iner); Mutabakat yeşil
+    ok 2 - ön koşul (devirsiz, K+5): 120 = 2.300, 128 = 1.100, 129 = −400 (U'nun karşılığı kalana iner); Mutabakat yeşil
+      ---
+      duration_ms: 50.3657
+      type: 'test'
+      ...
+    # Subtest: kuru koşunun bütün değişmezleri yeşil (tabanda: yeni-k-oncesi-madde, 128 / 129 bekleyen farkı)
+    ok 3 - kuru koşunun bütün değişmezleri yeşil (tabanda: yeni-k-oncesi-madde, 128 / 129 bekleyen farkı)
+      ---
+      duration_ms: 0.283404
+      type: 'test'
+      ...
+    # Subtest: takas başlatılır ve ölçüm kancası OLMADAN biter
+    ok 4 - takas başlatılır ve ölçüm kancası OLMADAN biter
+      ---
+      duration_ms: 0.136392
+      type: 'test'
+      ...
+    # Subtest: yeni yılda: ≤K kapanmış kayıt budandı; açık kayıtlar devir izli, açık tutar / karşılık K'deki; carinin şüpheli satırı K+1 açılış
+    ok 5 - yeni yılda: ≤K kapanmış kayıt budandı; açık kayıtlar devir izli, açık tutar / karşılık K'deki; carinin şüpheli satırı K+1 açılış
+      ---
+      duration_ms: 3.689155
+      type: 'test'
+      ...
+    # Subtest: devirli = devirsiz (devirden hemen sonra): mizan 100 / 120 / 128 / 129, carinin kartı, kuyruk, şüpheli listesi; Mutabakat yeşil
+    ok 6 - devirli = devirsiz (devirden hemen sonra): mizan 100 / 120 / 128 / 129, carinin kartı, kuyruk, şüpheli listesi; Mutabakat yeşil
+      ---
+      duration_ms: 72.88643
+      type: 'test'
+      ...
+    # Subtest: Ocak'ta tahsilat: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil
+    ok 7 - Ocak'ta tahsilat: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil
+      ---
+      duration_ms: 143.528769
+      type: 'test'
+      ...
+    # Subtest: Ocak'ta ek-karsilik: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil
+    ok 8 - Ocak'ta ek-karsilik: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil
+      ---
+      duration_ms: 111.241308
+      type: 'test'
+      ...
+    # Subtest: Ocak'ta degersiz: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil
+    ok 9 - Ocak'ta degersiz: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil
+      ---
+      duration_ms: 123.678973
+      type: 'test'
+      ...
+    # Subtest: Ocak'ta yeni-kayit: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil
+    ok 10 - Ocak'ta yeni-kayit: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil
+      ---
+      duration_ms: 116.870199
+      type: 'test'
+      ...
+    # Subtest: Ocak'ta cikar: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil
+    ok 11 - Ocak'ta cikar: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil
+      ---
+      duration_ms: 119.658428
+      type: 'test'
+      ...
+    1..11
+ok 21 - D4a TUR 5 — 2b: devirle gelen şüpheli alacak yeni yılda K+1 açılışıyla (borc-alacak)
+  ---
+  duration_ms: 3416.178943
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 5 — 2b: devirle gelen şüpheli alacak yeni yılda K+1 açılışıyla (sadece-bakiye)
+    # Subtest: açılış hesabı ve sınıfı Ana Defter'inkiyle aynı (doubtful-gl ↔ general-ledger)
+    ok 1 - açılış hesabı ve sınıfı Ana Defter'inkiyle aynı (doubtful-gl ↔ general-ledger)
+      ---
+      duration_ms: 0.348177
+      type: 'test'
+      ...
+    # Subtest: ön koşul (devirsiz, K+5): 120 = 2.300, 128 = 1.100, 129 = −400 (U'nun karşılığı kalana iner); Mutabakat yeşil
+    ok 2 - ön koşul (devirsiz, K+5): 120 = 2.300, 128 = 1.100, 129 = −400 (U'nun karşılığı kalana iner); Mutabakat yeşil
+      ---
+      duration_ms: 41.8297
+      type: 'test'
+      ...
+    # Subtest: kuru koşunun bütün değişmezleri yeşil (tabanda: yeni-k-oncesi-madde, 128 / 129 bekleyen farkı)
+    ok 3 - kuru koşunun bütün değişmezleri yeşil (tabanda: yeni-k-oncesi-madde, 128 / 129 bekleyen farkı)
+      ---
+      duration_ms: 0.124708
+      type: 'test'
+      ...
+    # Subtest: takas başlatılır ve ölçüm kancası OLMADAN biter
+    ok 4 - takas başlatılır ve ölçüm kancası OLMADAN biter
+      ---
+      duration_ms: 0.050243
+      type: 'test'
+      ...
+    # Subtest: yeni yılda: ≤K kapanmış kayıt budandı; açık kayıtlar devir izli, açık tutar / karşılık K'deki; carinin şüpheli satırı K+1 açılış
+    ok 5 - yeni yılda: ≤K kapanmış kayıt budandı; açık kayıtlar devir izli, açık tutar / karşılık K'deki; carinin şüpheli satırı K+1 açılış
+      ---
+      duration_ms: 3.723788
+      type: 'test'
+      ...
+    # Subtest: devirli = devirsiz (devirden hemen sonra): mizan 100 / 120 / 128 / 129, carinin kartı, kuyruk, şüpheli listesi; Mutabakat yeşil
+    ok 6 - devirli = devirsiz (devirden hemen sonra): mizan 100 / 120 / 128 / 129, carinin kartı, kuyruk, şüpheli listesi; Mutabakat yeşil
+      ---
+      duration_ms: 62.058513
+      type: 'test'
+      ...
+    # Subtest: Ocak'ta tahsilat: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil
+    ok 7 - Ocak'ta tahsilat: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil
+      ---
+      duration_ms: 159.003037
+      type: 'test'
+      ...
+    # Subtest: Ocak'ta ek-karsilik: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil
+    ok 8 - Ocak'ta ek-karsilik: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil
+      ---
+      duration_ms: 104.414959
+      type: 'test'
+      ...
+    # Subtest: Ocak'ta degersiz: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil
+    ok 9 - Ocak'ta degersiz: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil
+      ---
+      duration_ms: 104.772142
+      type: 'test'
+      ...
+    # Subtest: Ocak'ta yeni-kayit: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil
+    ok 10 - Ocak'ta yeni-kayit: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil
+      ---
+      duration_ms: 113.194088
+      type: 'test'
+      ...
+    # Subtest: Ocak'ta cikar: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil
+    ok 11 - Ocak'ta cikar: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil
+      ---
+      duration_ms: 109.718607
+      type: 'test'
+      ...
+    1..11
+ok 22 - D4a TUR 5 — 2b: devirle gelen şüpheli alacak yeni yılda K+1 açılışıyla (sadece-bakiye)
+  ---
+  duration_ms: 3142.480397
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 6 — İş 4 (a): 'Hesabı Atanmamış Banka Bakiyesi Var' yalnız tanımı bulunamayan alt hesabın gerçeğini söyler
+    # Subtest: NE OLDU: kesim günü, alt hesaplar, yönlü tutar; 'POS' / 'Eski Hareketler' yok
+    ok 1 - NE OLDU: kesim günü, alt hesaplar, yönlü tutar; 'POS' / 'Eski Hareketler' yok
+      ---
+      duration_ms: 0.499381
+      type: 'test'
+      ...
+    # Subtest: NEDEN ve NE YAPMALI: tanım bulunamıyor; yeniden tanımlayıp bakiyeyi aktarın ya da kapatın; gidilecek yer Banka › Hesaplar
+    ok 2 - NEDEN ve NE YAPMALI: tanım bulunamıyor; yeniden tanımlayıp bakiyeyi aktarın ya da kapatın; gidilecek yer Banka › Hesaplar
+      ---
+      duration_ms: 1.785341
+      type: 'test'
+      ...
+    # Subtest: tek alt hesapta tekil cümle
+    ok 3 - tek alt hesapta tekil cümle
+      ---
+      duration_ms: 0.235002
+      type: 'test'
+      ...
+    1..3
+ok 23 - D4a TUR 6 — İş 4 (a): 'Hesabı Atanmamış Banka Bakiyesi Var' yalnız tanımı bulunamayan alt hesabın gerçeğini söyler
+  ---
+  duration_ms: 3.242742
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 6 — İş 4 (b): 'Devir Denetimi Tutmadı' — ilk 3 fark (hesap, beklenen, bulunan); Mutabakat adımı yalnız canlıda kırmızı varsa
+    # Subtest: fark listesi: tutmayan değişmezlerin farkları sırayla (tutanınki yok)
+    ok 1 - fark listesi: tutmayan değişmezlerin farkları sırayla (tutanınki yok)
+      ---
+      duration_ms: 0.288638
+      type: 'test'
+      ...
+    # Subtest: canlı YEŞİL: NE OLDU'da ilk 3 fark (+ 've 1 fark daha'); Mutabakat Testi adımı YOK; gidilecek yer Devir Raporu
+    ok 2 - canlı YEŞİL: NE OLDU'da ilk 3 fark (+ 've 1 fark daha'); Mutabakat Testi adımı YOK; gidilecek yer Devir Raporu
+      ---
+      duration_ms: 0.757134
+      type: 'test'
+      ...
+    # Subtest: canlı KIRMIZI: Mutabakat Testi adımı canlının kırmızı maddeleriyle; gidilecek yer Mutabakat Testi
+    ok 3 - canlı KIRMIZI: Mutabakat Testi adımı canlının kırmızı maddeleriyle; gidilecek yer Mutabakat Testi
+      ---
+      duration_ms: 0.233734
+      type: 'test'
+      ...
+    # Subtest: canlı ÖLÇÜLEMEDİ (null): adım eskisi gibi (ders 4 — okunamayan 'yeşil' sayılmaz)
+    ok 4 - canlı ÖLÇÜLEMEDİ (null): adım eskisi gibi (ders 4 — okunamayan 'yeşil' sayılmaz)
+      ---
+      duration_ms: 0.157392
+      type: 'test'
+      ...
+    1..4
+ok 24 - D4a TUR 6 — İş 4 (b): 'Devir Denetimi Tutmadı' — ilk 3 fark (hesap, beklenen, bulunan); Mutabakat adımı yalnız canlıda kırmızı varsa
+  ---
+  duration_ms: 1.795265
+  type: 'suite'
+  ...
+# İLETİ {"baslik":"Devir Denetimi Tutmadı","neOldu":"Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar), Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yeni Yıl). İlk 2 fark: 100 Kasa (Nakit): beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL; 519 Eşleştirilecek Açılış Bakiyeleri: beklenen borç yönünde 0,00 TL, bulunan alacak yönünde 1,00 TL.","neden":"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil; fark devrin hesabında.","neYapmali":["Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.","Devir Raporu'nu (PDF) destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor."],"nereye":"Devir Raporu"}
+# Subtest: D4a TUR 6 — İş 4 (b): programın KENDİ takası değişmez tutmayınca (kopyada kasa açılışı bozuk; canlı yeşil) ileti farkı ve canlının yeşilini söyler
+    # Subtest: NE OLDU: 100 Kasa beklenen 50,00 / bulunan 51,00; Mutabakat Testi adımı yok; canlının Mutabakat'ı ölçüldü (kırmızısız)
+    ok 1 - NE OLDU: 100 Kasa beklenen 50,00 / bulunan 51,00; Mutabakat Testi adımı yok; canlının Mutabakat'ı ölçüldü (kırmızısız)
+      ---
+      duration_ms: 1022.558039
+      type: 'test'
+      ...
+    # Subtest: KURU KOŞU da aynı nedenle durur ('stopped', 'degismez'; 'done' DEĞİL)
+    ok 2 - KURU KOŞU da aynı nedenle durur ('stopped', 'degismez'; 'done' DEĞİL)
+      ---
+      duration_ms: 1049.369543
+      type: 'test'
+      ...
+    1..2
+ok 25 - D4a TUR 6 — İş 4 (b): programın KENDİ takası değişmez tutmayınca (kopyada kasa açılışı bozuk; canlı yeşil) ileti farkı ve canlının yeşilini söyler
+  ---
+  duration_ms: 2093.893797
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 6 — İş 1: kayıt tahsilatı (336.90) bakiyesi yeni yıla alt defter açılışıyla taşınır (göç 60; karşı 519)
+    # Subtest: ön koşul (devirsiz): 100 = 1.700,00; 336 = 1.700,00 alacak; Mutabakat yeşil
+    ok 1 - ön koşul (devirsiz): 100 = 1.700,00; 336 = 1.700,00 alacak; Mutabakat yeşil
+      ---
+      duration_ms: 21.514577
+      type: 'test'
+      ...
+    # Subtest: kuru koşu durmaz; BÜTÜN değişmezler yeşil (tabanda 'devirli-devirsiz-bekleyen' 336.90 beklenen −170.000 bulunan −20.000 kuruş, 519 beklenen 0 bulunan −150.000)
+    ok 2 - kuru koşu durmaz; BÜTÜN değişmezler yeşil (tabanda 'devirli-devirsiz-bekleyen' 336.90 beklenen −170.000 bulunan −20.000 kuruş, 519 beklenen 0 bulunan −150.000)
+      ---
+      duration_ms: 0.202916
+      type: 'test'
+      ...
+    # Subtest: takaslı devir biter ('done'); yeni yıl dosyası açılır
+    ok 3 - takaslı devir biter ('done'); yeni yıl dosyası açılır
+      ---
+      duration_ms: 0.092915
+      type: 'test'
+      ...
+    # Subtest: yeni yıl: kayıt tahsilatı alt defterinin TEK açılışı (01.01.2027, −1.500,00, devir izli); ≤K kayıt tahsilatları budandı, Ocak tahsilatı AYNEN
+    ok 4 - yeni yıl: kayıt tahsilatı alt defterinin TEK açılışı (01.01.2027, −1.500,00, devir izli); ≤K kayıt tahsilatları budandı, Ocak tahsilatı AYNEN
+      ---
+      duration_ms: 0.311207
+      type: 'test'
+      ...
+    # Subtest: devirli = devirsiz: mizan 100 / 336 / 336.90 (519 = 0); Mutabakat YEŞİL
+    ok 5 - devirli = devirsiz: mizan 100 / 336 / 336.90 (519 = 0); Mutabakat YEŞİL
+      ---
+      duration_ms: 23.992047
+      type: 'test'
+      ...
+    # Subtest: açılış Ocak hareketi SAYILMAZ: Kayıt Tahsilatları (Ocak) 1 tahsilat / 200,00 ve Kasa Hareketleri (Ocak) özeti devirli = devirsiz
+    ok 6 - açılış Ocak hareketi SAYILMAZ: Kayıt Tahsilatları (Ocak) 1 tahsilat / 200,00 ve Kasa Hareketleri (Ocak) özeti devirli = devirsiz
+      ---
+      duration_ms: 13.13031
+      type: 'test'
+      ...
+    # Subtest: Yevmiye (Ocak): açılış maddesi 'Devir · Kayıt Tahsilatı Açılışı' (B 519 / A 336.90 1.500,00, 01.01.2027); kayıt tahsilatı maddesi olarak değil
+    ok 7 - Yevmiye (Ocak): açılış maddesi 'Devir · Kayıt Tahsilatı Açılışı' (B 519 / A 336.90 1.500,00, 01.01.2027); kayıt tahsilatı maddesi olarak değil
+      ---
+      duration_ms: 7.659974
+      type: 'test'
+      ...
+    1..7
+ok 26 - D4a TUR 6 — İş 1: kayıt tahsilatı (336.90) bakiyesi yeni yıla alt defter açılışıyla taşınır (göç 60; karşı 519)
+  ---
+  duration_ms: 2423.29952
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 6 — İş 3 / KDV Özeti detayı: K'den önce tarihli, KDV dönemi K'den sonraki alış faturası devirli dosyada devirsizle AYNI satırda
+    # Subtest: ön koşul (devirsiz, girdilerden elle): Ocak alış %20 1 belge 300 / 60; Şubat alış %10 100 / 10 ve %20 200 / 40
+    ok 1 - ön koşul (devirsiz, girdilerden elle): Ocak alış %20 1 belge 300 / 60; Şubat alış %10 100 / 10 ve %20 200 / 40
+      ---
+      duration_ms: 20.521595
+      type: 'test'
+      ...
+    # Subtest: kuru koşu ve takaslı devir biter ('done'; ölçüm şartı atlanmadan)
+    ok 2 - kuru koşu ve takaslı devir biter ('done'; ölçüm şartı atlanmadan)
+      ---
+      duration_ms: 0.202175
+      type: 'test'
+      ...
+    # Subtest: yeni yıl dosyası: iki alış faturasının KDV satırları devir izli (A-12 bir oran, A-13 iki oran); devirsiz dosyada tablo boş
+    ok 3 - yeni yıl dosyası: iki alış faturasının KDV satırları devir izli (A-12 bir oran, A-13 iki oran); devirsiz dosyada tablo boş
+      ---
+      duration_ms: 0.419136
+      type: 'test'
+      ...
+    # Subtest: KDV Özeti (Ocak): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+    ok 4 - KDV Özeti (Ocak): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+      ---
+      duration_ms: 36.17505
+      type: 'test'
+      ...
+    # Subtest: KDV Özeti (Şubat): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+    ok 5 - KDV Özeti (Şubat): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+      ---
+      duration_ms: 24.002267
+      type: 'test'
+      ...
+    # Subtest: KDV Özeti (Yıl): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+    ok 6 - KDV Özeti (Yıl): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+      ---
+      duration_ms: 32.004677
+      type: 'test'
+      ...
+    # Subtest: KDV Özeti (ay ortası): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+    ok 7 - KDV Özeti (ay ortası): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+      ---
+      duration_ms: 34.79824
+      type: 'test'
+      ...
+    # Subtest: yeni yıl Mutabakat Testi yeşil
+    ok 8 - yeni yıl Mutabakat Testi yeşil
+      ---
+      duration_ms: 12.505944
+      type: 'test'
+      ...
+    1..8
+ok 27 - D4a TUR 6 — İş 3 / KDV Özeti detayı: K'den önce tarihli, KDV dönemi K'den sonraki alış faturası devirli dosyada devirsizle AYNI satırda
+  ---
+  duration_ms: 2591.685239
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 6 — İş 3 / BM-6: ödeme rolündeki açık kalem işaretle (devir_role) tek borç sırasına ÖDEME olarak girer; devirli = devirsiz
+    # Subtest: kuru koşu biter ('done')
+    ok 1 - kuru koşu biter ('done')
+      ---
+      duration_ms: 0.585306
+      type: 'test'
+      ...
+    # Subtest: takaslı devir biter ('done'; ölçüm şartı atlanmadan)
+    ok 2 - takaslı devir biter ('done'; ölçüm şartı atlanmadan)
+      ---
+      duration_ms: 1.043972
+      type: 'test'
+      ...
+    # Subtest: yeni yıl dosyası: T1 / T2'nin açık kalemi borç satırı + devir_role 'odeme'; M'ninki ve öbür bütün satırlar işaretsiz ('')
+    ok 3 - yeni yıl dosyası: T1 / T2'nin açık kalemi borç satırı + devir_role 'odeme'; M'ninki ve öbür bütün satırlar işaretsiz ('')
+      ---
+      duration_ms: 1.449138
+      type: 'test'
+      ...
+    # Subtest: faturalar (Ödenen / Açık / durum), Cari Listesi, cari kartı, Vade Takip, Ocak Tahsilat raporu ve Kasa Hareketleri: devirli = devirsiz
+    ok 4 - faturalar (Ödenen / Açık / durum), Cari Listesi, cari kartı, Vade Takip, Ocak Tahsilat raporu ve Kasa Hareketleri: devirli = devirsiz
+      ---
+      duration_ms: 78.249547
+      type: 'test'
+      ...
+    # Subtest: yeni yıl Mutabakat Testi yeşil
+    ok 5 - yeni yıl Mutabakat Testi yeşil
+      ---
+      duration_ms: 22.157155
+      type: 'test'
+      ...
+    1..5
+ok 28 - D4a TUR 6 — İş 3 / BM-6: ödeme rolündeki açık kalem işaretle (devir_role) tek borç sırasına ÖDEME olarak girer; devirli = devirsiz
+  ---
+  duration_ms: 2502.988359
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 6 — İş 2: stok açılışı değeri kuruşu kuruşuna (S-D4A4-1 = A) ve faturasız girişin K değeri K'deki kart fiyatıyla (S-D4B1-1 = A)
+    # Subtest: ön koşul (devirsiz, bugün): R 1.000 Adet / 1.000,07; Q kart fiyatı 120,00; fiyat geçmişinde Q'nun 05.01.2027 değişikliği (100 → 120)
+    ok 1 - ön koşul (devirsiz, bugün): R 1.000 Adet / 1.000,07; Q kart fiyatı 120,00; fiyat geçmişinde Q'nun 05.01.2027 değişikliği (100 → 120)
+      ---
+      duration_ms: 1.884224
+      type: 'test'
+      ...
+    # Subtest: kuru koşu biter ('done')
+    ok 2 - kuru koşu biter ('done')
+      ---
+      duration_ms: 0.571623
+      type: 'test'
+      ...
+    # Subtest: kuru koşu: BÜTÜN değişmezler yeşil (tabanda mutabakat-yeni-yil stock:opening / opening:519 kırmızı)
+    ok 3 - kuru koşu: BÜTÜN değişmezler yeşil (tabanda mutabakat-yeni-yil stock:opening / opening:519 kırmızı)
+      ---
+      duration_ms: 0.12424
+      type: 'test'
+      ...
+    # Subtest: takaslı devir biter ('done')
+    ok 4 - takaslı devir biter ('done')
+      ---
+      duration_ms: 0.090473
+      type: 'test'
+      ...
+    # Subtest: yeni yıl: ürün başına TEK açılış satırı; tutar R 1.000,07, Q 700,00 (devir izli); Q'nun kartı bugünkü fiyat 120,00
+    ok 5 - yeni yıl: ürün başına TEK açılış satırı; tutar R 1.000,07, Q 700,00 (devir izli); Q'nun kartı bugünkü fiyat 120,00
+      ---
+      duration_ms: 0.225319
+      type: 'test'
+      ...
+    # Subtest: yeni yıl: Mutabakat YEŞİL (stock:opening ve opening:519 dahil); Ana Defter 153 = 1.700,07 (B), 519 = 0
+    ok 6 - yeni yıl: Mutabakat YEŞİL (stock:opening ve opening:519 dahil); Ana Defter 153 = 1.700,07 (B), 519 = 0
+      ---
+      duration_ms: 19.853813
+      type: 'test'
+      ...
+    # Subtest: Stok Hareketleri (Ocak): Açılış Stoku Değeri 1.700,07; satır tutarları 1.000,07 ve 700,00
+    ok 7 - Stok Hareketleri (Ocak): Açılış Stoku Değeri 1.700,07; satır tutarları 1.000,07 ve 700,00
+      ---
+      duration_ms: 4.96548
+      type: 'test'
+      ...
+    # Subtest: arşiv: Q'nun kartı K fiyatıyla (100,00) — kapanışta dondurulan kart da 100,00; R'nin kartı değişmez
+    ok 8 - arşiv: Q'nun kartı K fiyatıyla (100,00) — kapanışta dondurulan kart da 100,00; R'nin kartı değişmez
+      ---
+      duration_ms: 4.241242
+      type: 'test'
+      ...
+    1..8
+ok 29 - D4a TUR 6 — İş 2: stok açılışı değeri kuruşu kuruşuna (S-D4A4-1 = A) ve faturasız girişin K değeri K'deki kart fiyatıyla (S-D4B1-1 = A)
+  ---
+  duration_ms: 2358.418987
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 6 — İş 5: Tablodan Aktar, Kayıt Tarihi ≤K satırı atlar
+    # Subtest: ön koşul: devir tabanı 31.12.2026; tabloda iki kişi; kart yok
+    ok 1 - ön koşul: devir tabanı 31.12.2026; tabloda iki kişi; kart yok
+      ---
+      duration_ms: 1.049781
+      type: 'test'
+      ...
+    # Subtest: aktarım: ≤K satır nedeniyle atlanır (rapor), K+1 satır kart açar; veri tabanında yalnız bir kart ve onun borcu
+    ok 2 - aktarım: ≤K satır nedeniyle atlanır (rapor), K+1 satır kart açar; veri tabanında yalnız bir kart ve onun borcu
+      ---
+      duration_ms: 71.876936
+      type: 'test'
+      ...
+    1..2
+ok 30 - D4a TUR 6 — İş 5: Tablodan Aktar, Kayıt Tarihi ≤K satırı atlar
+  ---
+  duration_ms: 433.482121
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 6 — İş 5: v2.5.1'in GERÇEK verisinde zincirleme göç (54 → 63) ve devir: devirli = devirsiz
+    # Subtest: göç: şema 63; göç öncesi yedek alındı; satır sayıları aynen; yeni tablolar boş; Mutabakat yeşil (devirsiz dosya)
+    ok 1 - göç: şema 63; göç öncesi yedek alındı; satır sayıları aynen; yeni tablolar boş; Mutabakat yeşil (devirsiz dosya)
+      ---
+      duration_ms: 23.74344
+      type: 'test'
+      ...
+    # Subtest: devir: kuru koşu ve takaslı devir 'done' (ölçüm şartı atlanmadan); bütün değişmezler tutar
+    ok 2 - devir: kuru koşu ve takaslı devir 'done' (ölçüm şartı atlanmadan); bütün değişmezler tutar
+      ---
+      duration_ms: 0.224779
+      type: 'test'
+      ...
+    # Subtest: devirli dosya: yeni yılın Mutabakat'ı yeşil; okumalar devirsiz dosyayla AYNI
+    ok 3 - devirli dosya: yeni yılın Mutabakat'ı yeşil; okumalar devirsiz dosyayla AYNI
+      ---
+      duration_ms: 183.357595
+      type: 'test'
+      ...
+    1..3
+ok 31 - D4a TUR 6 — İş 5: v2.5.1'in GERÇEK verisinde zincirleme göç (54 → 63) ve devir: devirli = devirsiz
+  ---
+  duration_ms: 2319.253854
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 7 — İş 2: 'bekleyen' sınıfı kalktı; Ocak'ta eski yıl faturasına çek / nakit / havale ile Kapatılacak Fatura ve Mahsup Et olan şirkette takas DURMAZ
+    # Subtest: kuru koşu 'done' ve BÜTÜN değişmezler yeşil (tabanda: mutabakat-yeni-yil › invoice:offset 'evrak bağı …')
+    ok 1 - kuru koşu 'done' ve BÜTÜN değişmezler yeşil (tabanda: mutabakat-yeni-yil › invoice:offset 'evrak bağı …')
+      ---
+      duration_ms: 1.536007
+      type: 'test'
+      ...
+    # Subtest: 'bekleyen' sınıfı YOK: kuru koşunun her değişmezi kabul koşulu (tabanda üçü kabul false: yeni-k-oncesi-madde, devirli-devirsiz-bekleyen, mutabakat-yeni-yil)
+    ok 2 - 'bekleyen' sınıfı YOK: kuru koşunun her değişmezi kabul koşulu (tabanda üçü kabul false: yeni-k-oncesi-madde, devirli-devirsiz-bekleyen, mutabakat-yeni-yil)
+      ---
+      duration_ms: 0.229444
+      type: 'test'
+      ...
+    # Subtest: takas ölçüm kancası OLMADAN 'done' (tabanda: Devir Denetimi Tutmadı — Mutabakat Testi (Yeni Yıl))
+    ok 3 - takas ölçüm kancası OLMADAN 'done' (tabanda: Devir Denetimi Tutmadı — Mutabakat Testi (Yeni Yıl))
+      ---
+      duration_ms: 0.075149
+      type: 'test'
+      ...
+    # Subtest: yeni yılın Mutabakat'ı yeşil; çekin bağı aynı carinin devir kalemine, K'de kapanmış faturaya bağlanan çek '' + arşiv başvurusu
+    ok 4 - yeni yılın Mutabakat'ı yeşil; çekin bağı aynı carinin devir kalemine, K'de kapanmış faturaya bağlanan çek '' + arşiv başvurusu
+      ---
+      duration_ms: 20.140716
+      type: 'test'
+      ...
+    # Subtest: devirli = devirsiz: Cari Listesi (bakiye, gecikmiş), K sonrası faturaların Ödenen / Açık / durumu, evrak listesi
+    ok 5 - devirli = devirsiz: Cari Listesi (bakiye, gecikmiş), K sonrası faturaların Ödenen / Açık / durumu, evrak listesi
+      ---
+      duration_ms: 26.923403
+      type: 'test'
+      ...
+    # Subtest: yeni yılda devir kalemine bağlı çekle iş yapılır (Bankaya Tahsile Ver — kapıdan geçer) ve Mutabakat yeşil kalır
+    ok 6 - yeni yılda devir kalemine bağlı çekle iş yapılır (Bankaya Tahsile Ver — kapıdan geçer) ve Mutabakat yeşil kalır
+      ---
+      duration_ms: 34.14211
+      type: 'test'
+      ...
+    # Subtest: DİŞ (devirli): çekin bağı BAŞKA carinin devir kalemine ya da var olmayan devir kalemine yönelirse 'evrak bağı' KIRMIZI; geri yazılınca yeşil
+    ok 7 - DİŞ (devirli): çekin bağı BAŞKA carinin devir kalemine ya da var olmayan devir kalemine yönelirse 'evrak bağı' KIRMIZI; geri yazılınca yeşil
+      ---
+      duration_ms: 368.668948
+      type: 'test'
+      ...
+    # Subtest: DİŞ (devirsiz): devir kalemi kalıbındaki evrak bağı devirsiz dosyada KIRMIZI (denetim öncekiyle aynı)
+    ok 8 - DİŞ (devirsiz): devir kalemi kalıbındaki evrak bağı devirsiz dosyada KIRMIZI (denetim öncekiyle aynı)
+      ---
+      duration_ms: 98.748341
+      type: 'test'
+      ...
+    1..8
+ok 32 - D4a TUR 7 — İş 2: 'bekleyen' sınıfı kalktı; Ocak'ta eski yıl faturasına çek / nakit / havale ile Kapatılacak Fatura ve Mahsup Et olan şirkette takas DURMAZ
+  ---
+  duration_ms: 3936.956009
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 7 — İş 2: yalnız yeni yılın Mutabakat'ı tutmayınca kuru koşu da DURUR ('done' değil)
+    # Subtest: kuru koşu 'stopped'; tek kırmızı değişmez mutabakat-yeni-yil (invoice:offset 'evrak bağı …'); ileti 'Devir Denetimi Tutmuyor' dört alanla
+    ok 1 - kuru koşu 'stopped'; tek kırmızı değişmez mutabakat-yeni-yil (invoice:offset 'evrak bağı …'); ileti 'Devir Denetimi Tutmuyor' dört alanla
+      ---
+      duration_ms: 1699.231871
+      type: 'test'
+      ...
+    1..1
+ok 33 - D4a TUR 7 — İş 2: yalnız yeni yılın Mutabakat'ı tutmayınca kuru koşu da DURUR ('done' değil)
+  ---
+  duration_ms: 1706.148021
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 7 — İş 3: K'de bankada tahsildeki evrağın arşiv başvurusu devirsiz tahsil fişinin numarasını taşır
+    # Subtest: ön koşul (devirsiz, ders 3): üç tahsil fişi programın numarasıyla (BNK-2026-…), verilme günleri 20.12 / 22.12 / 28.12
+    ok 1 - ön koşul (devirsiz, ders 3): üç tahsil fişi programın numarasıyla (BNK-2026-…), verilme günleri 20.12 / 22.12 / 28.12
+      ---
+      duration_ms: 1.797236
+      type: 'test'
+      ...
+    # Subtest: plan: bankada tahsildeki evrağın satırı tahsil fişini (kayıt, numara, verilme günü) taşır; portföydeki / tahsil fişsiz evrakta alan yok
+    ok 2 - plan: bankada tahsildeki evrağın satırı tahsil fişini (kayıt, numara, verilme günü) taşır; portföydeki / tahsil fişsiz evrakta alan yok
+      ---
+      duration_ms: 0.335098
+      type: 'test'
+      ...
+    # Subtest: takaslı devir 'done'; yeni yılda arşiv başvurusunun numara alanı = devirsiz tahsil fişinin numarası (tarih asıl verilme günü)
+    ok 3 - takaslı devir 'done'; yeni yılda arşiv başvurusunun numara alanı = devirsiz tahsil fişinin numarası (tarih asıl verilme günü)
+      ---
+      duration_ms: 1.814434
+      type: 'test'
+      ...
+    # Subtest: sayılar ve kartın bugünkü görünümü DEĞİŞMEZ: evrak durumu, tutar, verilme günü (kayıt K+1'de, arşiv başvurusu asıl gün); yeni yılın Mutabakat'ı yeşil
+    ok 4 - sayılar ve kartın bugünkü görünümü DEĞİŞMEZ: evrak durumu, tutar, verilme günü (kayıt K+1'de, arşiv başvurusu asıl gün); yeni yılın Mutabakat'ı yeşil
+      ---
+      duration_ms: 18.652997
+      type: 'test'
+      ...
+    1..4
+ok 34 - D4a TUR 7 — İş 3: K'de bankada tahsildeki evrağın arşiv başvurusu devirsiz tahsil fişinin numarasını taşır
+  ---
+  duration_ms: 1982.179624
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 7 — İş 1 (c) BM-K2-1: saf S-KD-2'de etkin düzeltme fişi varken iletinin adımları sunucunun kilit kuralıyla yürür
+    # Subtest: 1) etkin fiş eski yılda (31.12.2026; düzelttiği gün 30.12): kilit 30.12'ye fiş yerinde kalarak alınabilir — ileti Ters Kaydet İSTEMEZ, adımlar sırayla yürür
+    ok 1 - 1) etkin fiş eski yılda (31.12.2026; düzelttiği gün 30.12): kilit 30.12'ye fiş yerinde kalarak alınabilir — ileti Ters Kaydet İSTEMEZ, adımlar sırayla yürür
+      ---
+      duration_ms: 1694.782736
+      type: 'test'
+      ...
+    # Subtest: 2) etkin fiş YENİ YILDA (01.01.2027; düzelttiği gün 31.12): ilk adım o fişin Ters Kaydet'i; adımsız kilit 30.12 sunucuda 409; adımlar sırayla uygulanınca devir geçer
+    ok 2 - 2) etkin fiş YENİ YILDA (01.01.2027; düzelttiği gün 31.12): ilk adım o fişin Ters Kaydet'i; adımsız kilit 30.12 sunucuda 409; adımlar sırayla uygulanınca devir geçer
+      ---
+      duration_ms: 1212.126091
+      type: 'test'
+      ...
+    1..2
+ok 35 - D4a TUR 7 — İş 1 (c) BM-K2-1: saf S-KD-2'de etkin düzeltme fişi varken iletinin adımları sunucunun kilit kuralıyla yürür
+  ---
+  duration_ms: 2907.8262
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 7 — İş 1 (a): Ödeme Sözü (Beklenen Ödeme Tarihi) devirde planın açık kalem satırıyla taşınır; devirli = devirsiz
+    # Subtest: plan: M'nin açık kalemi 600, vade 20.12.2026, beklenen tarih 15.01.2027; N'nin açık kalemi 400, beklenen tarih boş
+    ok 1 - plan: M'nin açık kalemi 600, vade 20.12.2026, beklenen tarih 15.01.2027; N'nin açık kalemi 400, beklenen tarih boş
+      ---
+      duration_ms: 2.255983
+      type: 'test'
+      ...
+    # Subtest: takaslı devir 'done'; yeni yıl kalemi expected_date = 2027-01-15 (sözsüz kalemde boş)
+    ok 2 - takaslı devir 'done'; yeni yıl kalemi expected_date = 2027-01-15 (sözsüz kalemde boş)
+      ---
+      duration_ms: 2.789196
+      type: 'test'
+      ...
+    # Subtest: Vade Takip, Cari Listesi ve cari kartı devirli = devirsiz (sözlü kalem söz tarihiyle)
+    ok 3 - Vade Takip, Cari Listesi ve cari kartı devirli = devirsiz (sözlü kalem söz tarihiyle)
+      ---
+      duration_ms: 42.048804
+      type: 'test'
+      ...
+    1..3
+ok 36 - D4a TUR 7 — İş 1 (a): Ödeme Sözü (Beklenen Ödeme Tarihi) devirde planın açık kalem satırıyla taşınır; devirli = devirsiz
+  ---
+  duration_ms: 2416.74042
+  type: 'suite'
+  ...
+1..36
+# tests 147
+# suites 36
+# pass 147
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 44135.523578

@@ -1,0 +1,13 @@
+== t3hiz-esdegerlik-250 05:29:20 yük 1.61
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== iade-kesinti-tarama-249 05:29:24 yük 1.88
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== izt2-izleyen-tur-250 05:29:26 yük 1.88
+   çıkış 0 # tests 17 # pass 17 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit4b2-iade-mahsup-252 05:29:32 yük 2.22
+   çıkış 0 # tests 18 # pass 18 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit4b3-iade-kart-252 05:29:42 yük 2.36
+   çıkış 1 # tests 5 # pass 4 # fail 1 # cancelled 0 # skipped 0 # todo 0 
+== kilit4b4-iade-kart-252 05:29:46 yük 2.41
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== bitti 05:29:52

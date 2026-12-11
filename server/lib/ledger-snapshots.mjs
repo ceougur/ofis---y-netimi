@@ -114,6 +114,18 @@ export function ruleDiffHint({ rowsBroken = false, sourceChanged = false } = {})
   return `Kilitli dönemin donmuş defteri güncel türetmeden farklı: neden defter kuralının program sürümüyle değişmesi ya da kilitli dönemin kaynak verisinin kapının görmediği bir yolla değişmesi olabilir. ${read} Kural farkı Kural Farkı Düzeltme Fişi ile ilk açık güne alınır.`;
 }
 
+/**
+ * 2.5.2 KİLİT TUR 4b-2 (S-SONDA-K1 = A; BM-K4B2-0 (2)): Kural Farkı Düzeltme Fişinin "artık fazla" ölçüsü TEK yerden — Mutabakat Testi'nin ipucu ve Kural Farkı Düzeltme ön izlemesi
+ * (routes/ledger.mjs correctionView) bunu okur; iki ekran ayrışmaz. TAMAMI fazla (`over`): kilitli dönemde düzeltilecek kural farkı yok (diff.count = 0) ama yazılmış etkin fişler
+ * satır bırakıyor (kalan > 0) ya da fiş, yılı eşleme yılından sonra olduğu hâlde farkı aşıyor (S185 = A, ownYearOver). Bu durumda yeni fiş ÖNERİLMEZ; fazla fiş ters kaydedilir.
+ * KISMI fazla (fark var, fiş farktan büyük ya da ters yönlü) `over` DEĞİLDİR: bugünkü fark fişi önerisi sürer.
+ */
+export function ruleDiffOverState({ diff, plan }) {
+  const remainderMinor = plan.lines.reduce((sum, line) => sum + line.debit, 0);
+  const ownYearMinor = (plan.ownYearOver || []).reduce((sum, row) => sum + row.minor, 0);
+  return { remainderMinor, ownYearMinor, over: (diff.count === 0 && remainderMinor > 0) || ownYearMinor > 0 };
+}
+
 /** İki değer birebir mi (düz nesne / dizi / ilkel; anahtar kümesi ve değerler aynı, anahtar sırası önemsiz). Ara dilim önbelleğinin "iki kural aynı" sınaması (ders 47). */
 function deepSame(a, b) {
   if (a === b) return true;
@@ -185,6 +197,40 @@ export function clearSnapshots(store) {
   store.exec(LEDGER_SNAPSHOT_TRIGGERS_V47);
   if (items) store.exec(LEDGER_VALUATION_CARDS_TRIGGERS_V54);
   return counts;
+}
+
+/**
+ * 2.5.2 D4b tur 1 — devrin YENİ YIL dosyasındaki dar işlevi (docs/erp/C3-DONDURMA-TASARIM.md §11 kısıt (2); docs/devir/2.5.2-DEVAM/d4b1-tasarim.md §2). YALNIZ bakım kipindeki devir
+ * KOPYASINDA, dış işlemin İÇİNDE ve devrin yazımlarından SONRA çağrılır (kilit izi açılış satırlarıyla hesaplanır). ≤ cutoff dönemin donmuş satırları yeni yılda YOK (arşivde kalır):
+ * bütün donmuş satırlar, koşular ve değerleme kartları kaldırılır, yerine kapsamı cutoff olan TEK koşu yazılır (satırsız; durum toplamları 0 — "≤K kapsam dışı" seçeneği değil, "toplamları
+ * yazan özet koşu" seçeneği: açılış onarımı (damagedFrom) görünen satırları kayıtlı toplamla tutarlı bulur, kapsamı indirmez, dönemi GAP_RULE ile yeniden dondurmaz). Koşu tetikleyicilerin
+ * izin verdiği yoldan yazılır (bekleyen → tamamlandı) ve dondurma izini taşır; kilit izi (source_digest) budamadan ve açılışlardan SONRAKİ veriden — "Donmuş Dönemin Kaynağı Değişti"
+ * yanlış alarmı olmaz (tasarım §4.4 madde 5). Canlı kilit cutoff'tan sonraysa (cutoff, kilit] dönemini çağıran yeni yılın verisiyle yeniden dondurur (lockChanged / freezeSync — devir açılış
+ * satırları o dönemin içinde). Dönüş: { runs, lines, cards (silinen), run (yeni koşunun no'su) }.
+ */
+export function pruneThrough(store, cutoff, { now = systemClock, rule = LEDGER_RULE_VERSION, user = null } = {}) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(cutoff || ""))) throw new TypeError("pruneThrough: kesim günü YYYY-AA-GG olmalı");
+  if (!has(store, "ledger_snapshot_runs")) return { runs: 0, lines: 0, cards: 0, run: 0 };
+  if (!store.inTransaction) throw new Error("Donmuş defter yalnız veri tabanı işleminin içinde budanır (store.tx).");
+  const before = store.get("SELECT COALESCE(MAX(no), 0) AS no, COUNT(*) AS n FROM ledger_snapshot_runs");
+  const cleared = clearSnapshots(store);
+  const no = Number(before.no) + 1;
+  const at = now().toISOString();
+  const actor = { id: String(user?.id || "system"), name: String(user?.display_name || user?.name || "Sistem") };
+  store.run(
+    `INSERT INTO ledger_snapshot_runs (no, id, kind, state, from_date, through, rule_version, reason, created_by, created_at) VALUES (?, ?, 'freeze', 'pending', '', ?, ?, 'devir', ?, ?)`,
+    no, `lsr-${randomUUID()}`, cutoff, rule, actor.id, at,
+  );
+  freezeValuationCards(store, no);
+  store.run(
+    `UPDATE ledger_snapshot_runs SET state = 'done', source_digest = ?, digest_version = ?, finished_at = ? WHERE no = ? AND state = 'pending'`,
+    lockDigestOf(store, cutoff, { version: LOCK_SQL_VERSION }), LOCK_SQL_VERSION, at, no,
+  );
+  store.run(
+    "INSERT INTO audit_events (id, type, entity_id, actor_id, actor_name, payload_json, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    `event-${randomUUID()}`, FROZEN_TRACE, ENTITY(no), actor.id, actor.name, JSON.stringify({ from: "", through: cutoff, rule, reason: "devir", lines: 0, entries: 0 }), at,
+  );
+  return { runs: Number(cleared.ledger_snapshot_runs) || 0, lines: Number(cleared.ledger_snapshots) || 0, cards: Number(cleared.ledger_valuation_cards) || 0, run: no };
 }
 
 const WORKER_ENTRY = new URL("./ledger-freeze-worker.mjs", import.meta.url);
@@ -1137,14 +1183,13 @@ export function createLedgerSnapshots({ store, period = null, now = systemClock,
         // Eşleme yılı (671 / 681) TEK tanımdan — ön izlemeyle aynı (S174 = A, tur 2e); yazılmış fişler kendi yıllarıyla düşülür.
         const year = ruleDiffCorrectionYear({ lock, cover, today: period?.today?.() || "" });
         const plan = ruleDiffCorrectionPlan({ diff, subledger: subledger?.() || new Set(), year, postedByYear: corrections.byYear });
-        const remainderMinor = plan.lines.reduce((sum, line) => sum + line.debit, 0);
+        // 2.5.2 KİLİT TUR 4b-2 (S-SONDA-K1 = A): "artık fazla" ölçüsü Kural Farkı Düzeltme ön izlemesiyle TEK yerden (ruleDiffOverState).
+        const { remainderMinor, ownYearMinor, over } = ruleDiffOverState({ diff, plan });
         const excludedMinor = plan.excluded.reduce((sum, row) => sum + Math.abs(row.minor), 0) / 2;
         const numbers = corrections.active.map(voucher => voucherNoText(voucher.year, voucher.no));
         // S185 = A: yılı eşleme yılından sonra olan fiş farkı aşıyorsa fazlası KENDİ yılındadır — eşleme yılına fiş önerilmez, ipucu fişi kendi yılında ters kaydettirir.
         const ownYears = new Set((plan.ownYearOver || []).map(row => row.year));
-        const ownYearMinor = (plan.ownYearOver || []).reduce((sum, row) => sum + row.minor, 0);
         const ownNumbers = corrections.active.filter(voucher => ownYears.has(Number(String(voucher.date).slice(0, 4)))).map(voucher => voucherNoText(voucher.year, voucher.no));
-        const over = (diff.count === 0 && remainderMinor > 0) || ownYearMinor > 0;
         if (numbers.length || over) item.correction = { vouchers: numbers, remainderMinor, excludedMinor, over, ...(ownYearMinor ? { ownYear: ownNumbers, ownYearMinor } : {}) };
         if (ownYearMinor) {
           item.ok = false;
@@ -1162,10 +1207,11 @@ export function createLedgerSnapshots({ store, period = null, now = systemClock,
           item.ok = false;
           item.count = numbers.length || 1;
           item.severity = "warning";
-          // Tur 2f DÜŞÜK-1: fişin tarihi kilitli dönemdeyse ters kaydı yazılamaz (409) — ipucu ekranda yapılabilen yolu (ön izlemedeki fiş, ilk açık güne) söyler.
+          // 2.5.2 KİLİT TUR 4b-2 (S-SONDA-K1 = A — kilit hangi günde olursa olsun yeni fiş önerilmez; BEKLENTİ BİLEREK DEĞİŞTİ, önceden tur 2f DÜŞÜK-1: "ön izlemedeki fişi kaydedin"):
+          // fişin tarihi kilitli dönemdeyse ters kayıt fişin kendi tarihiyle yazıldığı için önce kilit geri alınır — adımlar Kural Farkı Düzeltme'de fişin yanında (lockGuide.reverse).
           const locked = Boolean(lock) && corrections.active.some(voucher => String(voucher.date) <= lock);
           item.hint = locked
-            ? `Kilitli dönemde düzeltilecek kural farkı kalmadı (kilit kaldırıldı ya da dönem güncel kuralla yeniden dondu); Kural Farkı Düzeltme Fişi (${numbers.join(", ") || "ters kaydı eksik"}) artık fazla. Fişin tarihi kilitli dönemde olduğu için ters kaydı yazılamaz — Yönetim › Sistem › Kural Farkı Düzeltme'de ön izlemedeki fişi kaydedin; fazla ilk açık güne alınır.`
+            ? `Kilitli dönemde düzeltilecek kural farkı kalmadı (kilit kaldırıldı ya da dönem güncel kuralla yeniden dondu); Kural Farkı Düzeltme Fişi (${numbers.join(", ") || "ters kaydı eksik"}) artık fazla; yeni düzeltme fişi önerilmez. Fişin tarihi kilitli dönemde olduğu için ters kayıt fişin kendi tarihiyle yazılır — Yönetim › Sistem › Kural Farkı Düzeltme'de fişin yanındaki adımları izleyip ters kaydedin.`
             : `Kilitli dönemde düzeltilecek kural farkı kalmadı (kilit kaldırıldı ya da dönem güncel kuralla yeniden dondu); Kural Farkı Düzeltme Fişi (${numbers.join(", ") || "ters kaydı eksik"}) artık fazla — Yönetim › Sistem › Kural Farkı Düzeltme'den ters kaydedin.`;
         } else if (numbers.length && diff.count) {
           item.hint = remainderMinor

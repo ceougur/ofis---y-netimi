@@ -1,0 +1,21 @@
+#!/bin/bash
+# hiz20 devirsiz açılış önce / sonra (kabul (d)): bash acilis.sh <parça> <tekrar> — ÖZEL ölçüm kilidi ÇAĞIRANDA. Her koşu taze veri kopyası; sunucu açılır, 001 ve 002
+# şirketi açılır, kapanır (devir YOK). Ölçen: test/devir-hiz-olcum.mjs'in açılış alanları değil — ayrı küçük betik acilis-olc.mjs (iki kopyada aynı).
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+P=$1; N=${2:-3}
+O=$SP/hiz20/olcum; V=/dev/shm/hiz20-veri; SRC=/dev/shm/hiz20-hazir/data
+export HUKUK_LICENSE_URL=http://127.0.0.1:9 TZ=UTC TMPDIR=/dev/shm/hiz20-tmp
+yuk() { echo "yük $(cut -d' ' -f1-3 /proc/loadavg)$(awk '{if ($1 > 2.0) print " · GEÇERSİZ (yük > 2)"}' /proc/loadavg)"; }
+echo "$(date -u +%H:%M:%S) $P başladı · $(yuk)" >> $O/OZET.txt
+for i in $(seq 1 $N); do
+  for yan in once sonra; do
+    if [ $yan = once ]; then R=/dev/shm/hiz20-eski/kod; else R=/dev/shm/hiz20-oneri/kod; fi
+    rm -rf "$V" && mkdir -p "$V" && cp -a "$SRC" "$V/v" && sync || exit 1
+    cp $SP/hiz20/acilis-olc.mjs $R/test/devir-hiz-acilis-olc.mjs || exit 1
+    ad=$P-$yan-t$i-acilis
+    ( cd $R && timeout -k 5 600 node --disable-warning=ExperimentalWarning test/devir-hiz-acilis-olc.mjs $V/v > $O/$ad.json 2> $O/$ad.log ); c=$?
+    echo "=== $ad · $R · çıkış $c · $(yuk) · $(cat $O/$ad.json | tr '\n' ' ' | head -c 400)" >> $O/OZET.txt
+  done
+done
+rm -rf "$V"
+echo "$(date -u +%H:%M:%S) $P bitti · $(yuk)" >> $O/OZET.txt

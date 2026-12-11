@@ -1,0 +1,58 @@
+0 2026-01-12 satir k22 alacak_yaz a 8600 {'k': 'alacak:k22', 'tur': 'alacak_yaz', 'vade': None}
+1 2026-01-19 satir F13 satis_faturasi b 255429 {'k': 'fatura:F13', 'tur': 'fatura', 'vade': '2026-02-03'}
+2 2026-02-03 satir F30 satis_faturasi b 301800 {'k': 'fatura:F30', 'tur': 'fatura', 'vade': '2026-03-05'}
+3 2026-02-20 satir F38 satis_faturasi b 226560 {'k': 'fatura:F38', 'tur': 'fatura', 'vade': '2026-02-20'}
+4 2026-03-04 satir P45 tahsilat a 301800 {'k': 'tahsilat:P45', 'tur': 'tahsilat', 'link': 'fatura:F30'}
+5 2026-03-05 satir F46 satis_faturasi b 240800 {'k': 'fatura:F46', 'tur': 'fatura', 'vade': '2026-03-05'}
+6 2026-05-21 satir P88 tahsilat a 255429 {'k': 'tahsilat:P88', 'tur': 'tahsilat', 'link': 'fatura:F13'}
+7 2026-06-02 satir P94 tahsilat a 226560 {'k': 'tahsilat:P94', 'tur': 'tahsilat', 'link': 'fatura:F38'}
+8 2026-06-17 satir F102 satis_faturasi b 430100 {'k': 'fatura:F102', 'tur': 'fatura', 'vade': '2026-06-17'}
+9 2026-06-18 satir F103 satis_faturasi b 169320 {'k': 'fatura:F103', 'tur': 'fatura', 'vade': '2026-08-17'}
+10 2026-06-21 satir F104 satis_faturasi b 357720 {'k': 'fatura:F104', 'tur': 'fatura', 'vade': '2026-06-21'}
+11 2026-07-06 satir F114 satis_faturasi b 231420 {'k': 'fatura:F114', 'tur': 'fatura', 'vade': '2026-08-05'}
+12 2026-07-22 satir P127 tahsilat a 240800 {'k': 'tahsilat:P127', 'tur': 'tahsilat', 'link': 'fatura:F46'}
+13 2026-08-07 satir k245 borc_yaz b 25800 {'k': 'borc:k245', 'tur': 'borc_yaz', 'vade': '2026-08-07'}
+14 2026-08-17 satir F134 satis_faturasi b 79487 {'k': 'fatura:F134', 'tur': 'fatura', 'vade': '2026-08-17'}
+15 2026-08-19 satir P135 tahsilat a 233500 {'k': 'tahsilat:P135', 'tur': 'tahsilat', 'link': None}
+16 2026-09-22 satir P155 tahsilat a 273700 {'k': 'tahsilat:P155', 'tur': 'tahsilat', 'link': None}
+17 2026-09-24 satir F156 satis_faturasi b 298440 {'k': 'fatura:F156', 'tur': 'fatura', 'vade': '2026-10-09'}
+18 2026-09-29 satir F157 satis_faturasi b 393597 {'k': 'fatura:F157', 'tur': 'fatura', 'vade': '2026-11-28'}
+19 2026-10-15 satir F163 satis_faturasi b 188760 {'k': 'fatura:F163', 'tur': 'fatura', 'vade': '2026-10-15'}
+20 2026-10-26 satir P175 tahsilat a 231420 {'k': 'tahsilat:P175', 'tur': 'tahsilat', 'link': 'fatura:F114'}
+21 2026-10-30 satir F176 satis_faturasi b 193400 {'k': 'fatura:F176', 'tur': 'fatura', 'vade': '2026-12-29'}
+22 2026-11-07 satir P179 tahsilat a 141400 {'k': 'tahsilat:P179', 'tur': 'tahsilat', 'link': None}
+23 2026-11-09 satir P181 tahsilat a 79487 {'k': 'tahsilat:P181', 'tur': 'tahsilat', 'link': 'fatura:F134'}
+24 2026-11-16 satir F186 satis_faturasi b 297220 {'k': 'fatura:F186', 'tur': 'fatura', 'vade': '2026-12-16'}
+25 2026-11-19 satir F189 satis_faturasi b 363499 {'k': 'fatura:F189', 'tur': 'fatura', 'vade': '2026-11-19'}
+26 2026-11-21 satir P191 tahsilat a 357720 {'k': 'tahsilat:P191', 'tur': 'tahsilat', 'link': 'fatura:F104'}
+27 2026-11-22 satir F192 satis_faturasi b 208560 {'k': 'fatura:F192', 'tur': 'fatura', 'vade': '2026-12-07'}
+28 2026-12-23 satir F210 satis_faturasi b 114180 {'k': 'fatura:F210', 'tur': 'fatura', 'vade': '2026-12-23'}
+29 2026-12-30 satir F216 satis_faturasi b 61913 {'k': 'fatura:F216', 'tur': 'fatura', 'vade': '2026-12-30'}
+tur 0 cakisma {(6, '1:0'): 8600, (7, '3:0'): 8600, (12, '5:0'): 8600, (26, '10:0'): 227100}
+tur 1 cakisma {(6, '1:0'): 8600, (7, '3:0'): 8600, (12, '5:0'): 8600, (26, '10:0'): 130620}
+tur 2 cakisma {(6, '1:0'): 8600, (7, '3:0'): 8600, (12, '5:0'): 8600, (20, '11:0'): 85700, (23, '14:0'): 31980}
+tur 3 cakisma {(6, '1:0'): 8600, (7, '3:0'): 8600, (12, '5:0'): 8600, (20, '11:0'): 85700, (23, '14:0'): 31980}
+tur 4 cakisma {(6, '1:0'): 8600, (7, '3:0'): 8600, (12, '5:0'): 8600, (20, '11:0'): 60020, (23, '14:0'): 15527}
+tur 5 cakisma {(6, '1:0'): 8600, (7, '3:0'): 8600, (12, '5:0'): 8600}
+tur 6 cakisma {(6, '1:0'): 8600, (7, '3:0'): 8600, (12, '5:0'): 8600}
+tur 7 cakisma {(6, '1:0'): 8600, (7, '3:0'): 8600, (12, '5:0'): 8600}
+rezerv {(6, '1:0'): 68800, (7, '3:0'): 68800, (12, '5:0'): 68800, (26, '10:0'): 357720, (20, '11:0'): 231420, (23, '14:0'): 79487}
+ bağ olayı 6 satir ('2026-05-21', 1) öğe 1:0 satir ('2026-01-19', 1)
+   bağ satırı P88 tahsilat {'k': 'tahsilat:P88', 'tur': 'tahsilat', 'link': 'fatura:F13'} 255429
+   öğe satırı F13 satis_faturasi {'k': 'fatura:F13', 'tur': 'fatura', 'vade': '2026-02-03'} 255429
+ bağ olayı 7 satir ('2026-06-02', 1) öğe 3:0 satir ('2026-02-20', 1)
+   bağ satırı P94 tahsilat {'k': 'tahsilat:P94', 'tur': 'tahsilat', 'link': 'fatura:F38'} 226560
+   öğe satırı F38 satis_faturasi {'k': 'fatura:F38', 'tur': 'fatura', 'vade': '2026-02-20'} 226560
+ bağ olayı 12 satir ('2026-07-22', 1) öğe 5:0 satir ('2026-03-05', 1)
+   bağ satırı P127 tahsilat {'k': 'tahsilat:P127', 'tur': 'tahsilat', 'link': 'fatura:F46'} 240800
+   öğe satırı F46 satis_faturasi {'k': 'fatura:F46', 'tur': 'fatura', 'vade': '2026-03-05'} 240800
+ bağ olayı 20 satir ('2026-10-26', 1) öğe 11:0 satir ('2026-07-06', 1)
+   bağ satırı P175 tahsilat {'k': 'tahsilat:P175', 'tur': 'tahsilat', 'link': 'fatura:F114'} 231420
+   öğe satırı F114 satis_faturasi {'k': 'fatura:F114', 'tur': 'fatura', 'vade': '2026-08-05'} 231420
+ bağ olayı 23 satir ('2026-11-09', 1) öğe 14:0 satir ('2026-08-17', 1)
+   bağ satırı P181 tahsilat {'k': 'tahsilat:P181', 'tur': 'tahsilat', 'link': 'fatura:F134'} 79487
+   öğe satırı F134 satis_faturasi {'k': 'fatura:F134', 'tur': 'fatura', 'vade': '2026-08-17'} 79487
+ bağ olayı 26 satir ('2026-11-21', 1) öğe 10:0 satir ('2026-06-21', 1)
+   bağ satırı P191 tahsilat {'k': 'tahsilat:P191', 'tur': 'tahsilat', 'link': 'fatura:F104'} 357720
+   öğe satırı F104 satis_faturasi {'k': 'fatura:F104', 'tur': 'fatura', 'vade': '2026-06-21'} 357720
+HATA kuyruk yakınsamadı: C2 2026-12-31

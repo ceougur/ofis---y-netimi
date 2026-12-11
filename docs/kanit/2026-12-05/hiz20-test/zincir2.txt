@@ -1,0 +1,18 @@
+03:32 B başlıyor · yük 2.93 2.81 1.91
+B çıkış 0 03:33 · [kanit] hiz20-komsu-oneri-B: GEÇTİ · çıkış 0 · 256/256 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit undefined · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+03:34 C başlıyor · yük 2.94 3.00 2.08
+C çıkış 0 03:34 · [kanit] hiz20-komsu-dal-C: GEÇTİ · çıkış 0 · 52/52 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 7056b68 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+03:35 mutant başlıyor · yük 2.94 3.03 2.20
+mutant çıkış 0 03:36
+M1 özet durdurur'u boş yazar [server/lib/devir/hiz-ozet.mjs] → test/devir-hiz-onizleme.test.mjs: YAKALANDI (çıkış 1; pass 4 fail 1; 1 sn) name: 'AssertionError'
+M2 özet banka satırlarını yazmaz [server/lib/devir/hiz-ozet.mjs] → test/devir-hiz-onizleme.test.mjs: YAKALANDI (çıkış 1; pass 4 fail 1; 1 sn) name: 'AssertionError'
+M3 özet veri sürümünü boş yazar [server/lib/devir/hiz-ozet.mjs] → test/devir-hiz-onizleme.test.mjs: YAKALANDI (çıkış 1; pass 3 fail 2; 1 sn) name: 'AssertionError'
+M4 bayt kipinde latin1 kodlama [server/lib/devir/plan-worker.mjs] → test/devir-hiz-onizleme.test.mjs: YAKALANDI (çıkış 1; pass 4 fail 1; 1 sn) name: 'AssertionError'
+M5 bayt kipinde sonucun sonu kesik [server/lib/devir/plan-worker.mjs] → test/devir-hiz-onizleme.test.mjs: YAKALANDI (çıkış 1; pass 4 fail 1; 1 sn) 
+M6 bayt kipinde metin de gönderilir [server/lib/devir/plan-worker.mjs] → test/devir-hiz-onizleme.test.mjs: YAKALANDI (çıkış 1; pass 4 fail 1; 1 sn) name: 'AssertionError'
+M7 bayt kipi yok sayılır (hep metin) [server/lib/devir/plan-worker.mjs] → test/devir-hiz-onizleme.test.mjs: YAKALANDI (çıkış 1; pass 3 fail 2; 1 sn) name: 'AssertionError'
+M8 kopyalayarak gönderir (aktarım yok) [server/lib/devir/plan-worker.mjs] → test/devir-hiz-onizleme.test.mjs: YAŞIYOR (çıkış 0; pass 5 fail 0; 1 sn) 
+M9 yedekte kullanım defteri yazılmaz [server/lib/devir/hiz-yedek.mjs] → test/devir-hiz-yedek.test.mjs: YAKALANDI (çıkış 1; pass 2 fail 1; 1 sn) name: 'AssertionError'
+M10 yedek boş bir veri tabanından [server/lib/devir/hiz-yedek.mjs] → test/devir-hiz-yedek.test.mjs: YAKALANDI (çıkış 1; pass 1 fail 2; 1 sn) name: 'AssertionError'
+M11 iş parçacığı hatası başarı sayılır [server/lib/devir/hiz-yedek.mjs] → test/devir-hiz-yedek.test.mjs: YAKALANDI (çıkış 1; pass 2 fail 1; 1 sn) name: 'AssertionError'
+ZİNCİR2 BİTTİ 03:36

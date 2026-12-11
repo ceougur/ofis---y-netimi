@@ -1,0 +1,12 @@
+== kahin-cari-UTC: sen {'bicim': 'senaryo', 'toplam': 29888, 'gecen': 29876, 'basarisiz': 12, 'iptal': 0, 'atlanan': 0} | taban {'bicim': 'senaryo', 'toplam': 29888, 'gecen': 29876, 'basarisiz': 12, 'iptal': 0, 'atlanan': 0}
+   başarısız liste aynı: True (sen 12, taban 12)
+   ham çıktı (süre / geçici yol hariç) aynı: True (719 / 719 satır)
+== kahin-defter-UTC: sen {'bicim': 'kahin-defter', 'toplam': 187, 'gecen': 187, 'basarisiz': 0, 'iptal': 0, 'atlanan': 0} | taban {'bicim': 'kahin-defter', 'toplam': 187, 'gecen': 187, 'basarisiz': 0, 'iptal': 0, 'atlanan': 0}
+   başarısız liste aynı: True (sen 0, taban 0)
+   ham çıktı (süre / geçici yol hariç) aynı: True (26 / 26 satır)
+== kahin-cari-Europe-Istanbul: sen {'bicim': 'senaryo', 'toplam': 29888, 'gecen': 29876, 'basarisiz': 12, 'iptal': 0, 'atlanan': 0} | taban {'bicim': 'senaryo', 'toplam': 29888, 'gecen': 29876, 'basarisiz': 12, 'iptal': 0, 'atlanan': 0}
+   başarısız liste aynı: True (sen 12, taban 12)
+   ham çıktı (süre / geçici yol hariç) aynı: True (719 / 719 satır)
+== kahin-defter-Europe-Istanbul: sen {'bicim': 'kahin-defter', 'toplam': 187, 'gecen': 187, 'basarisiz': 0, 'iptal': 0, 'atlanan': 0} | taban {'bicim': 'kahin-defter', 'toplam': 187, 'gecen': 187, 'basarisiz': 0, 'iptal': 0, 'atlanan': 0}
+   başarısız liste aynı: True (sen 0, taban 0)
+   ham çıktı (süre / geçici yol hariç) aynı: True (26 / 26 satır)

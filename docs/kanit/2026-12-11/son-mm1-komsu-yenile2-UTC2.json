@@ -1,0 +1,32 @@
+{
+  "ad": "son-mm1-komsu-yenile2-UTC2",
+  "komut": "node --test test/devir-d4c3-yaris.test.mjs test/devir-d4c4-cakisma.test.mjs test/devir-d4c4-kdv.test.mjs test/devir-d4c4-neden.test.mjs test/devir-d4on-yol-251.test.mjs test/devir-d5t2-saf.test.mjs test/devir-d5t3-saf.test.mjs test/devir-kta-yenile-geri-al.test.mjs test/devir-ktaiade-b-iade.test.mjs test/devir-ktaiade-b-yenile.test.mjs test/devir-ktapos.test.mjs test/devir-ktapos2.test.mjs test/kta2-yenile-denetim-252.test.mjs",
+  "commit": "e14d0e4dc3993e65ca523e30b51d0aec42ae2f9f",
+  "dal": "worktree-agent-a17c10861c1ddaad9",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T02:23:40.851Z",
+  "sure_sn": 30.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 217,
+    "gecen": 217,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/son-mm1/kanit/2026-12-11/son-mm1-komsu-yenile2-UTC2.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a17c10861c1ddaad9",
+  "ham_cikti_sha256": "3e0bf5152aece35b4efbbe221cb93725d7af0fb364551b8464997f27ea70ea7a",
+  "ham_cikti_bayt": 91238
+}

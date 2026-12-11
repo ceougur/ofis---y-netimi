@@ -1,0 +1,14 @@
+(node:16877) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"kdv-mahsuplu:devirsiz:kdv":{"aralik":{"out":40000,"in":80000,"carry":0,"payable":0,"carryOut":40000,"blocks":["Aralık 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın."]},"ocak":{"out":14000,"in":6000,"carry":40000,"payable":0,"carryOut":32000,"blocks":["Ocak 2027 henüz bitmedi; mahsup ay sonundan (31.01.2027) sonra yapılır."]},"ozetOcak":[["Ocak 2027","Alış","%20","1","300,00 TL","60,00 TL","0,00 TL"],["Ocak 2027","Satış","%20","1","700,00 TL","140,00 TL","0,00 TL"],["Ocak 2027","Önceki Dönemden Devreden KDV","","","","400,00 TL",""],["Ocak 2027","Sonraki Döneme Devreden KDV","","","","320,00 TL",""]]}}
+{"kdv-mahsuplu:tablolar":{"vat_offsets":[{"month":"2026-11","date":"2026-11-30","status":"active","out_minor":20000,"in_minor":10000,"carry_in_minor":0,"carry_out_minor":0,"payable_minor":10000},{"month":"2026-12","date":"2026-12-31","status":"active","out_minor":40000,"in_minor":80000,"carry_in_minor":0,"carry_out_minor":40000,"payable_minor":0}]}}
+(node:16877) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"kdv-mahsuplu:onIzleme":{"state":"done","durdurur":[],"uyarir":[{"kod":"yeniden-baslatma","baslik":"Program Yeniden Başlatılacak","neOldu":"İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."},{"kod":"erken-devir","baslik":"Aralık Belgeleri Tamamlandı mı?","neOldu":"Son işlem tarihinin üzerinden 5 gün geçti."}]}}
+{"kdv-mahsuplu:planBanka":[]}
+{"kdv-mahsuplu:planVergi":[["190","",40000,false],["191","2027-01",6000,false],["360","",-10000,false]]}
+(node:16877) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"kdv-mahsuplu:kuruKosu":{"state":"done","nedenler":[],"kirmizi":[]}}
+{"kdv-mahsuplu:takas":{"state":"done","nedenler":[]}}
+{"kdv-mahsuplu:devirli:kdv":{"aralik":{"out":0,"in":0,"carry":0,"payable":0,"carryOut":0,"blocks":["Aralık 2026 kapanmış dönemde (31.12.2026 ve öncesi); mahsup fişi yazılamaz.","Aralık 2026 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok."]},"ocak":{"out":14000,"in":6000,"carry":40000,"payable":0,"carryOut":32000,"blocks":["Ocak 2027 henüz bitmedi; mahsup ay sonundan (31.01.2027) sonra yapılır."]},"ozetOcak":[["Ocak 2027","Alış","%20","1","300,00 TL","60,00 TL","0,00 TL"],["Ocak 2027","Satış","%20","1","700,00 TL","140,00 TL","0,00 TL"],["Ocak 2027","Önceki Dönemden Devreden KDV","","","","400,00 TL",""],["Ocak 2027","Sonraki Döneme Devreden KDV","","","","320,00 TL",""]]}}

@@ -15,6 +15,7 @@ import { readDevirFacts } from "./plan-reader.mjs";
 import { buildDevirPlan, checkCutoff } from "./plan.mjs";
 import { devirPreflight } from "./preflight.mjs";
 import { devirReport } from "./report.mjs";
+import { previewOzeti } from "./hiz-ozet.mjs";
 
 /** İş parçacığında (ya da iş parçacığısız yolda) Ana Defter servisinin salt okuma kurulumu. */
 export function readOnlyServices({ store, time }) {
@@ -57,6 +58,7 @@ if (!isMainThread && workerData?.devirPreview) {
   const { dbPath, time, job } = workerData;
   let db = null;
   let reply;
+  let transfer = [];
   try {
     db = openDatabase(dbPath, { readOnly: true });
     const store = createStore(db);
@@ -65,7 +67,16 @@ if (!isMainThread && workerData?.devirPreview) {
     try {
       // Sonuç iş parçacığında JSON'a çevrilir (ana iş parçacığı büyük nesneyi ne kopyalar ne yeniden çevirir — olay döngüsü ≤ 50 ms; ders 47). Rapor satırları PDF / Excel için ayrıca.
       const data = runPreview({ store, ledger, job, progress: asama => parentPort.postMessage({ type: "progress", asama }) });
-      reply = { type: "result", ok: true, json: JSON.stringify(data), raporJson: JSON.stringify(data.rapor) };
+      const json = JSON.stringify(data);
+      if (workerData.bayt) {
+        // 2.5.2 A 20 (H1; ÖLÇÜLDÜ — docs/devir/2.5.2-DEVAM/hiz20-rapor.md): 100 bin satırda sonuç ~28 MB; METİN olarak iletilince ana iş parçacığı iletiyi çözerken ve
+        // yanıtı UTF-8'e çevirirken 100–140 ms durur, Devri Başlat ön izlemeyi yeniden ayrıştırırken ~60–100 ms. 'bayt' kipinde sonuç iş parçacığında UTF-8 BAYTLARINA
+        // çevrilir ve kopyasız AKTARILIR (transfer); başlatmanın okuduğu küçük özet ayrıca (sonucun aynı alanları — hiz-ozet.mjs). Baytlar = JSON.stringify(data)'nın
+        // UTF-8'i (eşdeğerlik: test/devir-hiz-onizleme.test.mjs). Kip verilmezse eski düzen (metin) aynen.
+        const bytes = new TextEncoder().encode(json);
+        reply = { type: "result", ok: true, bytes, ozetJson: JSON.stringify(previewOzeti(data)), raporJson: JSON.stringify(data.rapor) };
+        transfer = [bytes.buffer];
+      } else reply = { type: "result", ok: true, json, raporJson: JSON.stringify(data.rapor) };
     } finally {
       db.exec("COMMIT");
     }
@@ -78,5 +89,5 @@ if (!isMainThread && workerData?.devirPreview) {
       // zaten kapalı
     }
   }
-  parentPort.postMessage(reply);
+  parentPort.postMessage(reply, transfer);
 }

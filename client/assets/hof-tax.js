@@ -86,7 +86,11 @@
   function vatOffset({ month = "", onDone = null } = {}) {
     const months = previousMonths(18);
     let chosen = month || months[0];
-    let state = { preview: null, offsets: [], busy: false, error: "" };
+    let state = { preview: null, offsets: [], old: null, seq: null, busy: false, error: "" };
+    // 2.5.2 D4c TUR 4 — İş 6 (a): yalnız sunucu 'önceki yıllarda mahsupsuz ay' dediğinde (devirli dosya; S-D4A8-2 = B'nin BİLİNEN FARKI) cümle görünür — koşulsuz gösterilmez.
+    const oldNote = old => (old?.var && old.aylar?.length
+      ? `<p class="hof-tax-warn" data-vat-old>Devirden önce mahsubu yapılmamış önceki yıl ay${old.aylar.length > 1 ? "ları" : "ı"} (${esc(old.aylar.slice(0, 6).map(monthLabel).join(", "))}${old.aylar.length > 6 ? ` ve ${old.aylar.length - 6} ay daha` : ""}) dönemleriyle birlikte açılış olarak bu yıla devretti; KDV Özeti'ndeki Önceki Dönemden Devreden satırı devir yapılmamış dosyadakinden farklı görünebilir (hesap bakiyeleri aynıdır).</p>`
+      : "");
     const modal = HOF.modal({
       title: "KDV Mahsup Fişi",
       size: "wide",
@@ -95,6 +99,79 @@
     });
     const root = modal.dialog.querySelector("[data-vat-root]");
     const linesTable = lines => `<div class="hof-rep-table"><table class="hof-table"><thead><tr><th>Hesap</th><th>Hesap Adı</th><th class="num">Borç</th><th class="num">Alacak</th></tr></thead><tbody>${lines.map(line => `<tr><td>${esc(line.account)}</td><td>${esc(line.name)}</td><td class="num">${line.debitMinor ? esc(money(line.debitMinor)) : ""}</td><td class="num">${line.creditMinor ? esc(money(line.creditMinor)) : ""}</td></tr>`).join("")}</tbody></table></div>`;
+    // 2.5.2 KTB (a) — 'Sırayla Mahsup Et' (S-D4A8-2 = C, S-D4A11-1 = A): geçen yılın (bugünün yılı − 1) mahsubu yapılmamış aylarını ilk aydan başlayarak sırayla mahsup eder (her ay
+    // tek ay mahsubunun aynı işleviyle — sunucu). Yıl devredildiyse düğme görünmez (sunucu gorunur = false); ekranda başka yılın ayı seçiliyse ya da mahsupsuz ay yoksa pasif ve nedeni
+    // düğmenin altında yazılı. Basınca önce ONAY penceresi (aylar ve her ayın Hesaplanan / İndirilecek / sonuç tutarı — Vazgeç hiçbir şey yazmaz), bitince SONUÇ penceresi.
+    const seqButton = () => {
+      const seq = state.seq;
+      if (!seq?.gorunur) return "";
+      const off = Boolean(seq.pasifNeden) || state.busy;
+      return `<button type="button" class="hof-button hof-button-ghost" data-vat-sequence ${off ? `disabled aria-disabled="true" title="${esc(seq.pasifNeden || "")}"` : ""}>Sırayla Mahsup Et</button>`;
+    };
+    const SEQ_RESULT = { payable: "Ödenecek (360)", carry: "Devreden (190)", zero: "Ödenecek ve Devreden Yok" };
+    const seqResult = row => (row.result === "payable" ? `${SEQ_RESULT.payable} ${money(row.payableMinor)}` : row.result === "carry" ? `${SEQ_RESULT.carry} ${money(row.carryOutMinor)}` : SEQ_RESULT.zero);
+    const seqTable = rows => `<div class="hof-rep-table" data-vat-sequence-table><table class="hof-table"><thead><tr><th>Ay</th><th class="num">Hesaplanan (391)</th><th class="num">İndirilecek (191)</th><th class="num">Kullanılan Devreden</th><th>Sonuç</th></tr></thead><tbody>${rows.map(row => `<tr data-month="${esc(row.month)}"><td>${esc(row.label)}</td><td class="num" data-label="Hesaplanan (391)">${esc(money(row.outMinor))}</td><td class="num" data-label="İndirilecek (191)">${esc(money(row.inMinor))}</td><td class="num" data-label="Kullanılan Devreden">${esc(money(row.carryInMinor))}</td><td data-label="Sonuç">${esc(seqResult(row))}</td></tr>`).join("")}</tbody><tfoot><tr><td>Toplam</td><td class="num">${esc(money(rows.reduce((sum, row) => sum + (Number(row.outMinor) || 0), 0)))}</td><td class="num">${esc(money(rows.reduce((sum, row) => sum + (Number(row.inMinor) || 0), 0)))}</td><td></td><td>${esc(`${SEQ_RESULT.payable} ${money(rows.reduce((sum, row) => sum + (Number(row.payableMinor) || 0), 0))}`)}</td></tr></tfoot></table></div>`;
+    /** Onay penceresi: true = Sırayla Mahsup Et, false = Vazgeç (hiçbir şey yazılmaz). */
+    const seqConfirm = plan => new Promise(resolve => {
+      let answered = false;
+      const stop = plan.durdu ? `<p class="hof-form-error" data-vat-sequence-stop>${esc(plan.durdu.ileti)} Bu ay ve sonrası mahsup edilmez.</p>` : "";
+      const box = HOF.modal({
+        title: "Sırayla Mahsup Et",
+        eyebrow: "ONAY",
+        size: "wide",
+        body: `<p class="hof-modal-text">${esc(plan.yil)} yılının mahsubu yapılmamış ${esc(String(plan.aylar.length))} ayı ilk aydan başlayarak sırayla mahsup edilecek; her ayın fişi tek ay mahsubundaki gibi yazılır (devreden KDV sonraki aya geçer). Sayılar şu anki kayıtlarla hesaplandı.</p>${seqTable(plan.aylar)}${stop}<div class="hof-actions"><button type="button" class="hof-button hof-button-ghost" data-answer="no" autofocus>Vazgeç</button><button type="button" class="hof-button" data-answer="yes">Sırayla Mahsup Et</button></div>`,
+        onClose: () => {
+          if (!answered) resolve(false);
+        },
+      });
+      box.dialog.addEventListener("click", event => {
+        const answer = event.target.closest("[data-answer]")?.dataset.answer;
+        if (!answer) return;
+        answered = true;
+        resolve(answer === "yes");
+        box.close();
+      });
+    });
+    /** Sonuç penceresi: yapılan aylar; durduysa durduğu ay ve nedeni (bugünkü engel cümlesi); başka işlemin yaptığı aylar. */
+    const seqReport = (done, title = "Sırayla Mahsup Sonucu") => {
+      const made = done.yapilan || [];
+      const intro = made.length ? `${made.length} ayın mahsup fişi yazıldı.` : "Yeni mahsup fişi yazılmadı.";
+      const skipped = (done.atlanan || []).length ? `<p class="hof-edit-meta" data-vat-sequence-skipped>Başka bir işlemle zaten mahsup edilmiş: ${esc(done.atlanan.map(monthLabel).join(", "))}.</p>` : "";
+      const stop = done.durdu ? `<p class="hof-form-error" role="alert" data-vat-sequence-stop>${esc(done.durdu.ileti)}${made.length ? " Önceki aylar yazıldı, kalır." : ""}</p>` : "";
+      const box = HOF.modal({
+        title,
+        size: "wide",
+        body: `<p class="hof-modal-text" data-vat-sequence-intro>${esc(intro)}</p>${made.length ? seqTable(made) : ""}${stop}${skipped}<div class="hof-actions"><button type="button" class="hof-button" data-answer="ok" autofocus>Tamam</button></div>`,
+      });
+      box.dialog.addEventListener("click", event => {
+        if (event.target.closest("[data-answer]")) box.close();
+      });
+    };
+    const runSequence = async () => {
+      const seq = state.seq;
+      let plan;
+      try {
+        plan = await HOF.api(`${TAX}/vat-offset/sequential?year=${encodeURIComponent(seq.yil)}`);
+      } catch (error) {
+        HOF.toastError(error);
+        return load();
+      }
+      if (!plan.aylar.length) {
+        seqReport({ yapilan: [], atlanan: [], durdu: plan.durdu }, "Sırayla Mahsup Et");
+        return load();
+      }
+      if (!(await seqConfirm(plan))) return;
+      state.busy = true;
+      render();
+      try {
+        const done = await HOF.api(`${TAX}/vat-offset/sequential`, { method: "POST", body: { year: plan.yil, months: plan.aylar.map(row => row.month) } });
+        seqReport(done);
+      } catch (error) {
+        HOF.toastError(error);
+      }
+      state.busy = false;
+      load();
+    };
     const render = () => {
       const view = state.preview;
       const latest = [...state.offsets].filter(item => item.status === "active").sort((a, b) => (a.month < b.month ? 1 : -1))[0];
@@ -107,14 +184,16 @@
           ${view.warnings.map(text => `<p class="hof-tax-warn">${esc(text)}</p>`).join("")}
           ${view.blocks.map(text => `<p class="hof-form-error">${esc(text)}</p>`).join("")}` : ""}
         ${state.error ? `<p class="hof-form-error" role="alert">${esc(state.error)}</p>` : ""}
-        <div class="hof-actions"><button type="button" class="hof-button hof-button-ghost" data-vat-close>Kapat</button><button type="button" class="hof-button" data-vat-create ${!view?.allowed || state.busy ? `disabled aria-disabled="true" title="${esc(view?.blocks?.[0] || "")}"` : ""}>Mahsup Fişini Oluştur</button></div>
+        <div class="hof-actions"><button type="button" class="hof-button hof-button-ghost" data-vat-close>Kapat</button>${seqButton()}<button type="button" class="hof-button" data-vat-create ${!view?.allowed || state.busy ? `disabled aria-disabled="true" title="${esc(view?.blocks?.[0] || "")}"` : ""}>Mahsup Fişini Oluştur</button></div>
+        ${state.seq?.gorunur && state.seq.pasifNeden ? `<p class="hof-edit-meta" data-vat-sequence-why>${esc(state.seq.pasifNeden)}</p>` : ""}
+        ${oldNote(state.old)}
         <h3 class="hof-tax-h3">Mahsup Edilen Aylar</h3>
-        ${state.offsets.length ? `<div class="hof-rep-table"><table class="hof-table"><thead><tr><th>Ay</th><th class="num">Hesaplanan (391)</th><th class="num">İndirilecek (191)</th><th class="num">Kullanılan Devreden</th><th class="num">Ödenecek (360)</th><th class="num">Devreden (190)</th><th>Durum</th><th></th></tr></thead><tbody>${state.offsets.map(item => `<tr><td>${esc(item.label)}</td><td class="num">${esc(money(item.outMinor))}</td><td class="num">${esc(money(item.inMinor))}</td><td class="num">${esc(money(item.carryInMinor))}</td><td class="num">${esc(money(item.payableMinor))}</td><td class="num">${esc(money(item.carryOutMinor))}</td><td>${item.status === "active" ? (item.stale ? '<span class="hof-plan-badge is-muted" title="Mahsuptan sonra bu aya KDV\'li kayıt girildi ya da değişti; mahsubu geri alıp yeniden yapın.">Mahsuptan Sonra Değişti</span>' : "Etkin") : "Geri Alındı"}</td><td>${latest && item.id === latest.id ? `<button type="button" class="hof-button hof-button-small hof-button-danger-ghost" data-vat-reverse="${esc(item.id)}">Geri Al</button>` : ""}</td></tr>`).join("")}</tbody></table></div>` : '<p class="hof-empty">Henüz mahsup fişi yok.</p>'}`);
+        ${state.offsets.length ? `<div class="hof-rep-table hof-tax-offsets"><table class="hof-table"><thead><tr><th>Ay</th><th class="num">Hesaplanan (391)</th><th class="num">İndirilecek (191)</th><th class="num">Kullanılan Devreden</th><th class="num">Ödenecek (360)</th><th class="num">Devreden (190)</th><th>Durum</th><th></th></tr></thead><tbody>${state.offsets.map(item => `<tr><td>${esc(item.label)}</td><td class="num" data-label="Hesaplanan (391)">${esc(money(item.outMinor))}</td><td class="num" data-label="İndirilecek (191)">${esc(money(item.inMinor))}</td><td class="num" data-label="Kullanılan Devreden">${esc(money(item.carryInMinor))}</td><td class="num" data-label="Ödenecek (360)">${esc(money(item.payableMinor))}</td><td class="num" data-label="Devreden (190)">${esc(money(item.carryOutMinor))}</td><td data-label="Durum">${item.status === "active" ? (item.stale ? '<span class="hof-plan-badge is-muted" title="Mahsuptan sonra bu aya KDV\'li kayıt girildi ya da değişti; mahsubu geri alıp yeniden yapın.">Mahsuptan Sonra Değişti</span>' : "Etkin") : "Geri Alındı"}</td><td>${latest && item.id === latest.id ? `<button type="button" class="hof-button hof-button-small hof-button-danger-ghost" data-vat-reverse="${esc(item.id)}">Geri Al</button>` : ""}</td></tr>`).join("")}</tbody></table></div>` : '<p class="hof-empty">Henüz mahsup fişi yok.</p>'}`);
     };
     const load = async () => {
       try {
         const data = await HOF.api(`${TAX}/vat-offset?month=${encodeURIComponent(chosen)}`);
-        state = { ...state, preview: data.preview, offsets: data.offsets, error: "" };
+        state = { ...state, preview: data.preview, offsets: data.offsets, old: data.oncekiYilMahsupsuz || null, seq: data.sirayla || null, error: "" };
       } catch (error) {
         state = { ...state, error: error.message };
       }
@@ -130,6 +209,7 @@
       const button = event.target.closest("button");
       if (!button) return;
       if ("vatClose" in button.dataset) return modal.close();
+      if ("vatSequence" in button.dataset) return runSequence();
       if ("vatCreate" in button.dataset) {
         const view = state.preview;
         const yes = await HOF.confirm({ title: "KDV Mahsup Fişi", message: `${view.label} için mahsup fişi yazılsın mı? ${view.result === "payable" ? `Ödenecek KDV ${money(view.payableMinor)}.` : view.result === "carry" ? `Devreden KDV ${money(view.carryOutMinor)}.` : ""}`, confirmLabel: "Mahsup Fişini Oluştur" });

@@ -1,0 +1,24 @@
+yalnız taban:
+       s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] öz denetim TAMAM · AYNI 73 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 74 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 1 · adım farkı 1 (sınıfsız 1)  (<süre> + <süre>) 1
+       s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] öz denetim TAMAM · AYNI 73 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 74 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 1 · adım farkı 1 (sınıfsız 1)  (<süre> + <süre>) 1
+       s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] öz denetim TAMAM · AYNI 15 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 18 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 1 (sınıfsız 1)  (<süre> + <süre>) 1
+       s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] öz denetim TAMAM · AYNI 15 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 18 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 1 (sınıfsız 1)  (<süre> + <süre>) 1
+   AYNI 21134 · U 1008 · P 18 · K 94 · R 2 · SINIFLANMADI 320 · ÖLÇÜLEMEDİ 410 · SUSMA 22 (adım 4, ara adım 12) · red farkı 16 · uygulanamayan olay 16 · sınıfsız adım farkı 26 · değişmez 0 · öz denetim bozuk 0 · koşu hatası 2 1
+   Ölçüm (olay döngüsü en çok, ms): s170a-b16-excel-eski-kural-kilit [Europe/Istanbul] 325 (koşu <süre>; GET ledger ort 5 / en çok <süre>) · s107-s84-formdaki-pesin-bagi [UTC] 320 (koşu <süre>; GET ledger ort 5 / en çok <süre>) · s17-cari-duzeltme-kg16 [UTC] 304  1
+   FARKLAR (506; ilk 200): 1
+     s165-b16-kdv-sirayla-mahsup [Europe/Istanbul] KOŞU HATASI: ile "/root/destek-ortam/g1/eski/test/bagimsiz/muhasebe/model.py", line 3870, in _o_kdv_sirayla_mahsup 1
+     s165-b16-kdv-sirayla-mahsup [UTC] KOŞU HATASI: ile "/root/destek-ortam/g1/eski/test/bagimsiz/muhasebe/model.py", line 3870, in _o_kdv_sirayla_mahsup 1
+   # pass 22142 1
+   # fail 494 1
+yalnız sen:
+       s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] öz denetim TAMAM · AYNI 74 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 73 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 1 · adım farkı 1 (sınıfsız 1)  (<süre> + <süre>) 1
+       s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] öz denetim TAMAM · AYNI 74 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 73 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 1 · adım farkı 1 (sınıfsız 1)  (<süre> + <süre>) 1
+       s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] öz denetim TAMAM · AYNI 16 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 17 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 1 (sınıfsız 1)  (<süre> + <süre>) 1
+       s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] öz denetim TAMAM · AYNI 16 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 17 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 1 (sınıfsız 1)  (<süre> + <süre>) 1
+   AYNI 21138 · U 1008 · P 18 · K 94 · R 2 · SINIFLANMADI 316 · ÖLÇÜLEMEDİ 410 · SUSMA 22 (adım 4, ara adım 12) · red farkı 16 · uygulanamayan olay 16 · sınıfsız adım farkı 26 · değişmez 0 · öz denetim bozuk 0 · koşu hatası 2 1
+   Ölçüm (olay döngüsü en çok, ms): s125-kd-kural-farki-devir [Europe/Istanbul] 190 (koşu <süre>; GET ledger ort 4 / en çok <süre>) · s170a-b16-excel-eski-kural-kilit [UTC] 188 (koşu <süre>; GET ledger ort 3 / en çok <süre>) · s30-kilit-kural-farki-kg15 [UTC] 187 1
+   FARKLAR (502; ilk 200): 1
+     s165-b16-kdv-sirayla-mahsup [Europe/Istanbul] KOŞU HATASI: rktrees/agent-a3ca6cf092180ad48/test/bagimsiz/muhasebe/model.py", line 3870, in _o_kdv_sirayla_mahsup 1
+     s165-b16-kdv-sirayla-mahsup [UTC] KOŞU HATASI: rktrees/agent-a3ca6cf092180ad48/test/bagimsiz/muhasebe/model.py", line 3870, in _o_kdv_sirayla_mahsup 1
+   # pass 22146 1
+   # fail 490 1

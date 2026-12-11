@@ -1,0 +1,80 @@
+# D4a TUR 11 — İş 8 mutasyon sürücüsü. Kullanım: python3 -I mut11.py <tam kopya kökü> [mutant kimlikleri...]
+# Her mutant: kaynak metni kopyadaki dosyada TAM bir kez → değiştir → testleri iki TZ'de kos.sh ile koş → dosyayı bu ağaçtaki asıl hâliyle geri yaz.
+# YAKALANDI = en az bir test koşusu BAŞARISIZ (çıkış ≠ 0); YAŞADI = hepsi geçti. Sonuç satırları stdout'a (kanıt).
+import subprocess, sys, shutil, os, json, re
+SP = "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad"
+W = "/home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb"
+KOS = SP + "/d4a11/betik/kos.sh"
+root = sys.argv[1]
+secim = set(sys.argv[2:])
+YAS = "test/devir-d4a11-yaslandirma.test.mjs"
+UZM = "test/devir-d4a1-uzman.test.mjs"
+ALT = "test/devir-d4a11-alt-mizan.test.mjs"
+PLT = "test/platform-tasinabilirlik.test.mjs"
+RM = "test/e2e/senaryo-d4a11-rapor-merkezi-252.mjs"
+AG = "server/lib/receivable-aging.mjs"
+CO = "server/lib/bank/collections.mjs"
+RC = "client/assets/hof-report-center.js"
+MUT = [
+  ("B4A", "B4: devrin toplam satırları yine kalanı önce/aynı sırada alır (summaryLast boş)", AG,
+   """const summaryLast = hasDevirRows ? "CASE WHEN devir_run <> '' AND due_date = '' THEN 1 ELSE 0 END, " : "";""",
+   """const summaryLast = "";""", [["node", "--test", "--test-concurrency=1", YAS, UZM]]),
+  ("B4B", "B4: açık kalem vade yerine devir gününü (date) alır", AG,
+   """const devir = hasDevir ? "CASE WHEN devir_run <> '' AND due_date <> '' THEN due_date ELSE date END" : "date";""",
+   """const devir = "date";""", [["node", "--test", "--test-concurrency=1", YAS, UZM]]),
+  ("B6A", "B6: alt mizan devir olayını yine tanımaz (devirOn yanlış)", CO,
+   """const devirOn = Boolean(""", """const devirOn = false && Boolean(""", [["node", "--test", "--test-concurrency=1", ALT]]),
+  ("B6B", "B6: bankaya verme günü devrin gününe taşınmaz", CO,
+   """CASE WHEN k.dv IS NOT NULL AND k.given_date < k.dv THEN k.dv ELSE k.given_date END AS given_date""",
+   """k.given_date AS given_date""", [["node", "--test", "--test-concurrency=1", ALT]]),
+  ("B6C", "B6: bankada tahsilde olan devir evrakının açılışı yazılmaz", CO,
+   """d.toStatus IN ('portfolio', 'bank')""", """d.toStatus IN ('portfolio')""", [["node", "--test", "--test-concurrency=1", ALT]]),
+  ("B6D", "B6: evrakın devir günü araması boş döner (≤K carisiz giriş yine yazılır)", CO,
+   """const devirDate = col => (devirOn ? """, """const devirDate = col => (false ? """, [["node", "--test", "--test-concurrency=1", ALT]]),
+  ("R1","İş R: yenileyici ön izleme yokken (düşen ön izlemede) de çalışır", RC,
+   """center?.host?.isConnected && center.preview ? run""", """center?.host?.isConnected ? run""", [["node", RM]]),
+  ("R2", "İş R: ön izleme varken para olayında artık yenilemez", RC,
+   """center?.host?.isConnected && center.preview ? run""", """center?.host?.isConnected && false ? run""", [["node", RM]]),
+  ("T1", "İş T: yalnız tam yol (son düzey) karşılaştırılır — klasör çifti kaçar", PLT,
+   """for (let level = 0; level < parts.length; level += 1) {""", """for (let level = parts.length - 1; level < parts.length; level += 1) {""",
+   [["node", "--test", "--test-concurrency=1", PLT]]),
+  ("T2", "İş T: farklı klasördeki aynı ad çakışma sayılır (üst klasör anahtarda yok)", PLT,
+   """const key = `${parent}\\0${parts[level].toUpperCase()}`;""", """const key = `${parts[level].toUpperCase()}`;""",
+   [["node", "--test", "--test-concurrency=1", PLT]]),
+]
+for mid, ne, rel, old, new, cmds in MUT:
+    if secim and mid not in secim:
+        continue
+    p = os.path.join(root, rel)
+    src = open(p, encoding="utf-8").read()
+    n = src.count(old)
+    if n != 1:
+        print(f"SONUC {mid} GEÇERSİZ kaynak metni {n} kez · {rel}", flush=True)
+        continue
+    open(p, "w", encoding="utf-8").write(src.replace(old, new, 1))
+    sonuc = []
+    try:
+        for tz in ["UTC", "Europe/Istanbul"]:
+            t = tz.replace("/", "_")
+            for i, cmd in enumerate(cmds):
+                ad = f"d4a11-mut-{mid}-{i}-{t}"
+                r = subprocess.run(["timeout", "-k", "5", "1500", "bash", KOS, ad, root, tz] + cmd, capture_output=True, text=True)
+                line = [l for l in r.stdout.splitlines() if l.startswith("[kanit] ")]
+                ozet = line[-1][:230] if line else f"çıkış {r.returncode} (kanit satırı yok)"
+                fail = [l.strip()[:200] for l in r.stdout.splitlines() if l.startswith("not ok") or "✗" in l or "HATA" in l][:3]
+                sonuc.append((tz, r.returncode, ozet, fail))
+                print(f"  {mid} {tz} çıkış {r.returncode} · {ozet}", flush=True)
+                for f in fail:
+                    print(f"    ilk kırmızı: {f}", flush=True)
+    finally:
+        shutil.copyfile(os.path.join(W, rel), p)
+    # Hüküm kanıt satırından: en az bir test BAŞARISIZ → YAKALANDI; kanıt satırı yok / süre / kilit (çıkış 75, 124) → BELİRSİZ (ders 2); hepsi geçti → YAŞADI.
+    def hukum(tz):
+        rows = [(rc, oz) for (z, rc, oz, _) in sonuc if z == tz]
+        if any(re.search(r"[1-9]\d* başarısız", oz) for rc, oz in rows):
+            return "YAKALANDI"
+        if any(rc != 0 or not oz.startswith("[kanit]") for rc, oz in rows):
+            return "BELİRSİZ"
+        return "YAŞADI"
+    print(f"SONUC {mid} · {ne} · UTC {hukum('UTC')} · İstanbul {hukum('Europe/Istanbul')}", flush=True)
+print("MUT11 BITTI", flush=True)

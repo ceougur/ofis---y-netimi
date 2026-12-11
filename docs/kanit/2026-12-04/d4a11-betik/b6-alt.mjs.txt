@@ -1,0 +1,71 @@
+// D4a TUR 11 İş 0 (c) / İş 4 — B6: Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada (2026 ve 2027), devirsiz eşle. Evrak sınıfları: cariden alınan çek portföyde (K'den sonra vadeli),
+// cariden alınan çek Ocak'ta tahsil, iki bankaya tahsile verilmiş çek (K'den önce verildi, biri Ocak'ta tahsil), senet portföyde, carisiz (açılış portföyü) çek.
+// Kullanım: node b6-alt.mjs <kod kökü>
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+process.env.HUKUK_LICENSE_URL = "http://127.0.0.1:9";
+const [root] = process.argv.slice(2);
+const imp = rel => import(pathToFileURL(path.join(root, rel)).href);
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const { devirliKur } = await imp("test/fixtures/devir-d4a-yeni-yil.mjs");
+const K = "2026-12-31";
+const NOW = { time: "2027-01-05T10:00:00+03:00", fixed: true };
+const log = (...a) => console.log(...a);
+
+const devirsiz = await boot({ now: NOW });
+const api = devirsiz.api;
+const clock = devirsiz.server.clock;
+await api.post("/api/workspace/bank/setup/dismiss", {});
+clock.set("2026-11-01T10:00:00+03:00");
+const z = (await must("Z", api.post("/api/workspace/bank/accounts", { bankName: "Ziraat Bankası", name: "Ziraat Vadesiz", kind: "demand", currency: "TRY", useCheque: true, opening: { date: "2026-01-01", amount: "0", confirmed: true } }))).id;
+const g = (await must("G", api.post("/api/workspace/bank/accounts", { bankName: "Garanti BBVA", name: "Garanti Vadesiz", kind: "demand", currency: "TRY", useCheque: true, opening: { date: "2026-01-01", amount: "0", confirmed: true } }))).id;
+const e = (await must("cari", api.post("/api/workspace/accounts", { name: "Evrak Müşteri", type: "customer" }))).id;
+await must("borç", api.post(`/api/workspace/accounts/${e}/entries`, { kind: "debt", amount: "20000", date: "2026-11-01", note: "Hizmet", similarOk: true }));
+const cheque = (serialNo, amount, issueDate, dueDate, extra = {}) => must(`evrak ${serialNo}`, api.post("/api/workspace/cheques", { direction: "in", instrument: "cheque", serialNo, bank: "Akbank", accountId: e, amount, issueDate, dueDate, ...extra }));
+clock.set("2026-12-10T10:00:00+03:00");
+const c1 = (await cheque("B6-1", "1200", "2026-12-05", "2027-01-04")).id;
+const c2 = (await cheque("B6-2", "800", "2026-12-06", "2027-03-04")).id;
+const c3 = (await cheque("B6-3", "500", "2026-12-07", "2027-01-03")).id;
+const c4 = (await cheque("B6-4", "300", "2026-12-08", "2027-02-20")).id;
+const s1 = (await must("senet", api.post("/api/workspace/cheques", { direction: "in", instrument: "note", serialNo: "S-1", accountId: e, amount: "450", issueDate: "2026-12-09", dueDate: "2027-04-01" }))).id;
+clock.set("2026-12-11T10:00:00+03:00");
+const free = await api.post("/api/workspace/cheques", { direction: "in", instrument: "cheque", serialNo: "B6-F", bank: "İş Bankası", amount: "250", issueDate: "2026-12-11", dueDate: "2027-02-01", drawer: "Carisiz Keşideci" });
+log(`carisiz evrak: ${free.status} ${free.status === 200 ? "" : JSON.stringify(free.data).slice(0, 200)}`);
+clock.set("2026-12-22T10:00:00+03:00");
+await must("tahsile ver c3 (Z)", api.post(`/api/workspace/cheques/${c3}/actions`, { action: "bank-deposit", date: "2026-12-20", bankAccountId: z }));
+await must("tahsile ver c4 (G)", api.post(`/api/workspace/cheques/${c4}/actions`, { action: "bank-deposit", date: "2026-12-21", bankAccountId: g }));
+clock.set(NOW.time);
+await must("c1 tahsil (Ocak, kasa)", api.post(`/api/workspace/cheques/${c1}/actions`, { action: "collect", date: "2027-01-04", method: "cash", cashForce: true }));
+void c2; void s1;
+
+const sub = async (side, q) => Object.fromEntries((await must("alt", side.api.get(`/api/workspace/bank/sub-trial?${q}`))).rows.filter(row => /^(101|121)\./.test(row.sub)).map(row => [row.sub, [row.opening, row.debit, row.credit, row.balance]]));
+const main = async (side, q) => Object.fromEntries((await must("mizan", side.api.get(`/api/workspace/ledger?${q}`))).trial.accounts.filter(row => ["101", "121"].includes(row.code)).map(row => [row.code, [row.opening ?? null, row.debit, row.credit, row.balance]]));
+const rollup = subs => {
+  const out = {};
+  for (const [k, v] of Object.entries(subs)) {
+    const code = k.slice(0, 3);
+    out[code] = (out[code] || [0, 0, 0, 0]).map((x, i) => Math.round((x + (Number(v[i]) || 0)) * 100) / 100);
+  }
+  return out;
+};
+let diff = 0;
+for (const option of ["borc-alacak", "sadece-bakiye"]) {
+  const devirli = await devirliKur(devirsiz, { K, option, now: NOW });
+  for (const [label, q] of [["2026", "from=2026-01-01&to=2026-12-31"], ["2027", "from=2027-01-01&to=2027-12-31"]]) {
+    for (const [name, side] of [["devirsiz", devirsiz], ["devirli", devirli]]) {
+      const s = await sub(side, q);
+      const m = await main(side, q);
+      const r = rollup(s);
+      const same = ["101", "121"].every(code => JSON.stringify((r[code] || [0, 0, 0, 0]).map(Number)) === JSON.stringify((m[code] || [0, 0, 0, 0]).map(x => Number(x) || 0)));
+      if (!same) diff += 1;
+      log(`${option} ${label} ${name}: ${same ? "ALT = ANA" : "ALT ≠ ANA"} · alt ${JSON.stringify(s)} · alt toplam ${JSON.stringify(r)} · Hesap Mizanı ${JSON.stringify(m)}`);
+    }
+  }
+  const integ = await must("Mutabakat", devirli.api.get("/api/workspace/ledger/integrity"));
+  log(`${option} devirli Mutabakat ${integ.ok} ${JSON.stringify((integ.checks || []).filter(c => c.ok === false).map(c => [c.code, c.difference]))}`);
+  await devirli.server.close();
+}
+await devirsiz.server.close();
+log(`# ALT ≠ ANA ${diff}`);
+process.exit(0);

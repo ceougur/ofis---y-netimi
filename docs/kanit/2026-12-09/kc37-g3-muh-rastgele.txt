@@ -1,0 +1,20 @@
+== 19/1 1 fark
+   19/1/susmalar | [{'cari': 'C8', 'dosya': 'canli', 'kural': 'İ16-13-gecikmis', 'rapor': 'gec_son', 'tarih': '2027-02-28'}] -> []
+== 19/1/devirsiz 1 fark
+   19/1/devirsiz/susmalar | [{'cari': 'C8', 'dosya': 'canli', 'kural': 'İ16-13-gecikmis', 'rapor': 'gec_son', 'tarih': '2027-02-28'}] -> []
+== 19/3 1 fark
+   19/3/susmalar | [{'cari': 'C8', 'dosya': 'canli', 'kural': 'İ16-13-gecikmis', 'rapor': 'gec_son', 'tarih': '2027-02-28'}] -> []
+== 19/3/devirsiz 1 fark
+   19/3/devirsiz/susmalar | [{'cari': 'C5', 'dosya': 'canli', 'kural': 'S192', 'rapor': 'gec_ocak', 'tarih': '2027-01-25'}, {'cari': 'C8', 'dosya': 'canli', 'kural': 'İ16-13-gecikmis', 'rapor': 'gec_son', 'tarih': '2027-02-28'}] -> [{'cari': 'C5', 'dosya': 'canli', 'kural': 'S192', 'rapor': 'gec_ocak', 'tarih': '2027-01-25'}]
+== 26/1 10 fark
+   26/1/raporlar/devir/acilis/acik_kalemler | [{'belge_tarihi': '2026-08-03', 'cari': 'C1', 'k': 'fatura:F144', 'kalan': 2820, 'tur': 'fatura', 'vade': '2026-08-18'}, {'belge_tarihi': '2026-07-08', 'cari': 'C1', 'k': 'fatura:F121', 'kalan': 24705 -> [{'belge_tarihi': '2026-08-03', 'cari': 'C1', 'k': 'fatura:F144', 'kalan': 2820, 'tur': 'fatura', 'vade': '2026-08-18'}, {'belge_tarihi': '2026-07-08', 'cari': 'C1', 'k': 'fatura:F121', 'kalan': 24705
+   26/1/raporlar/devir/acilis/cariler/C3/acilis | -55830 -> 0
+   26/1/raporlar/devir/acilis/ekstre/C3/Devir Bakiyesi | -55830 -> 0
+   26/1/raporlar/devir/acilis/ekstre/C3/acik_kalemler | 0 -> 1
+   26/1/raporlar/devir/acilis/ekstre/C3/satirlar | [{'aciklama': 'Devir Bakiyesi', 'alacak': 55830, 'bakiye': -55830, 'borc': 0, 'tarih': '2027-01-01', 'vade': None}] -> [{'aciklama': 'Devir: I215 (2026-12-08)', 'alacak': 55830, 'bakiye': -55830, 'borc': 0, 'tarih': '2027-01-01', 'vade': '2026-12-08'}]
+   26/1/raporlar/yenile/acilis/acik_kalemler | [{'belge_tarihi': '2026-08-03', 'cari': 'C1', 'k': 'fatura:F144', 'kalan': 2820, 'tur': 'fatura', 'vade': '2026-08-18'}, {'belge_tarihi': '2026-07-08', 'cari': 'C1', 'k': 'fatura:F121', 'kalan': 24705 -> [{'belge_tarihi': '2026-08-03', 'cari': 'C1', 'k': 'fatura:F144', 'kalan': 2820, 'tur': 'fatura', 'vade': '2026-08-18'}, {'belge_tarihi': '2026-07-08', 'cari': 'C1', 'k': 'fatura:F121', 'kalan': 24705
+   26/1/raporlar/yenile/acilis/cariler/C3/acilis | -55830 -> 0
+   26/1/raporlar/yenile/acilis/ekstre/C3/Devir Bakiyesi | -55830 -> 0
+   26/1/raporlar/yenile/acilis/ekstre/C3/acik_kalemler | 0 -> 1
+   26/1/raporlar/yenile/acilis/ekstre/C3/satirlar | [{'aciklama': 'Devir Bakiyesi', 'alacak': 55830, 'bakiye': -55830, 'borc': 0, 'tarih': '2027-01-01', 'vade': None}] -> [{'aciklama': 'Devir: I215 (2026-12-08)', 'alacak': 55830, 'bakiye': -55830, 'borc': 0, 'tarih': '2027-01-01', 'vade': '2026-12-08'}]
+koşu 160 farklı koşu 5

@@ -1,0 +1,87 @@
+2.98 4.76 6.53 3/232 2720
+d66-c5c-m28-kilit-siniri-bag: 750/893 tuttu · YAPIM AŞAMASI 110 (AYRIŞTIRILMADI 104, Ç5-B tur 2 6)
+  2.5.0 kararıyla değişen beklenti: 519 denetim · farkların 5/33'i bu sınıfta — SINIF DIŞI 28
+  ✗ [BULGU KULLANICI] k2:cari:T:gecikmis: program 28000 · kâhin 40800 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A))
+  ✗ [İNCELE AJAN · SINIF DIŞI] k2:fatura:TF2:acik: program 28000 · kâhin 40800 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk (ajan ayrıntısı: iade))
+  ✗ [İNCELE AJAN] k2:fatura:TF2:gosterilen: program 28000 · kâhin 40800 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [İNCELE AJAN] k2:fatura:TF2:liste:gosterilen: program 28000 · kâhin 40800 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [BULGU BAŞ MİMAR] k2:hareket:ab:kalan: program 60000 · kâhin 40000 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))
+  ✗ [İNCELE AJAN · SINIF DIŞI] k2:hareket:tb:kalan: program 124540 · kâhin 111740 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))
+  ✗ [İNCELE AJAN · SINIF DIŞI] k2:projeksiyon:hareket:tb: program {"amount":124540,"date":"2027-01-19","direction":"in"} · kâhin {"amount":111740,"date":"2027-01-19","direction":"in"} (KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil))
+  ✗ [İNCELE YAYGIN] k2:takvim:fatura:AF2: program "yok" · kâhin {"amount":20000,"direction":"out"} (madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık))
+  ✗ [İNCELE YAYGIN · SINIF DIŞI] k2:takvim:fatura:TF2: program {"amount":28000,"direction":"in"} · kâhin {"amount":40800,"direction":"in"} (madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık))
+  ✗ [İNCELE AJAN · SINIF DIŞI] k2:takvim:hareket:tb: program {"amount":124540,"cari":"T","days":4,"direction":"in","dueDate":"2027-01-19","label":"Tahsil Edilecek Borç","person":"Tülin S-T4-1","state":"upcoming"} · kâhin {"amount":111740,"cari":"T","days":4,"direction":"in","dueDate":"2027-01-19","label":"Tahsil Edilecek Borç","person":"Tülin S-T4-1","state":"upcoming"} (K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün)
+  ✗ [İNCELE AJAN · SINIF DIŞI] k2:vadeTakip:hareket:tb: program {"amount":124540,"date":"2027-01-19","direction":"in"} · kâhin {"amount":111740,"date":"2027-01-19","direction":"in"} (K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir)
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:cari:T:gecikmis: program "tuttu" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (Ç5-B tur 2; liste program 40800))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:fatura:TF2:acik: program "tuttu" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 40800))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:fatura:TF2:gosterilen: program "tuttu" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 40800))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:fatura:TF2:liste:gosterilen: program "tuttu" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 40800))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:hareket:ab:kalan: program "tuttu" · kâhin 60000 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 40000))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:hareket:tb:kalan: program "tuttu" · kâhin 124540 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 111740))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:projeksiyon:hareket:tb: program "tuttu" · kâhin {"amount":124540,"date":"2027-01-19","direction":"in"} (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program {"amount":111740,"date":"2027-01-19","direction":"in"}))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:takvim:fatura:AF2: program "tuttu" · kâhin "yok" (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program {"amount":20000,"direction":"out"}))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:takvim:fatura:TF2: program "tuttu" · kâhin {"amount":28000,"direction":"in"} (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program {"amount":40800,"direction":"in"}))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:takvim:hareket:tb: program "tuttu" · kâhin {"amount":124540,"cari":"T","days":4,"direction":"in","dueDate":"2027-01-19","label":"Tahsil Edilecek Borç","person":"Tülin S-T4-1","state":"upcoming"} (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program {"amount":111740,"cari":"T","days":4,"direction":"in","dueDate":"2027-01-19","label":"Tahsil Edilecek Borç","person":"Tülin S-T4-1","state":"upcoming"}))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:vadeTakip:hareket:tb: program "tuttu" · kâhin {"amount":124540,"date":"2027-01-19","direction":"in"} (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program {"amount":111740,"date":"2027-01-19","direction":"in"}))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k3:cari:T:gecikmis: program "tuttu" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (Ç5-B tur 2; liste program 40800))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k3:fatura:TF2:acik: program "tuttu" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 40800))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k3:fatura:TF2:gosterilen: program "tuttu" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 40800))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k3:fatura:TF2:liste:gosterilen: program "tuttu" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 40800))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k3:hareket:ab:kalan: program "tuttu" · kâhin 60000 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 40000))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k3:hareket:tb:kalan: program "tuttu" · kâhin 124540 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 111740))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k3:projeksiyon:hareket:tb: program "tuttu" · kâhin {"amount":124540,"date":"2027-01-19","direction":"in"} (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program {"amount":111740,"date":"2027-01-19","direction":"in"}))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k3:takvim:fatura:AF2: program "tuttu" · kâhin "yok" (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program {"amount":20000,"direction":"out"}))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k3:takvim:fatura:TF2: program "tuttu" · kâhin {"amount":28000,"direction":"in"} (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program {"amount":40800,"direction":"in"}))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k3:takvim:hareket:tb: program "tuttu" · kâhin {"amount":124540,"cari":"T","days":4,"direction":"in","dueDate":"2027-01-19","label":"Tahsil Edilecek Borç","person":"Tülin S-T4-1","state":"upcoming"} (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program {"amount":111740,"cari":"T","days":4,"direction":"in","dueDate":"2027-01-19","label":"Tahsil Edilecek Borç","person":"Tülin S-T4-1","state":"upcoming"}))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k3:vadeTakip:hareket:tb: program "tuttu" · kâhin {"amount":124540,"date":"2027-01-19","direction":"in"} (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program {"amount":111740,"date":"2027-01-19","direction":"in"}))
+d67-c5c-m28-sk60-netlesmis-hedef: 32/32 tuttu
+  2.5.0 kararıyla değişen beklenti: 11 denetim · farkların 0/0'i bu sınıfta
+  liste mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  liste mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  liste mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  liste mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  liste mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  yapım aşaması listesi mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  yapım aşaması listesi mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  yapım aşaması listesi mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+
+GEÇERSİZ DENETİM (2.4.5 kararıyla; --legacy'de koşar — KARARLAR.md §8 C0): 0 denetim, 0 senaryo
+
+ATLANAN (2.4.5 kararıyla geçersiz — --legacy ile koşar): 0
+
+2.5.0 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §13; 2.4.9 kâhinine göre): 530 denetim, 2 senaryo · programla farkların 5'i bu sınıfta, 28'i SINIF DIŞI
+
+ÖZET [2.5.0]: 2 senaryo, 925 denetim, 33 fark (BULGU 2), 0 bilinen sınır (BILINEN.json; başarısız sayılmaz), 110 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: AYRIŞTIRILMADI 104, Ç5-B tur 2 6; 110 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmalı), 0 okuma hatası, 0 yakalanmayan mutasyon, 0 atlanan senaryo. Ham çıktı: /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kseml/cikti-kilit1-d66
+782/815 denetim geçti (110 yapım aşaması ayrı sayıldı — 110 denetim + 0 okuma hatası; geçti sayılmadı)
+
+[kanit] başarısız testler (25+):
+  ✖ [BULGU KULLANICI] k2:cari:T:gecikmis: program 28000 · kâhin 40800 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), va
+  ✖ [İNCELE AJAN · SINIF DIŞI] k2:fatura:TF2:acik: program 28000 · kâhin 40800 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk (ajan ayrıntısı: iade))
+  ✖ [İNCELE AJAN] k2:fatura:TF2:gosterilen: program 28000 · kâhin 40800 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✖ [İNCELE AJAN] k2:fatura:TF2:liste:gosterilen: program 28000 · kâhin 40800 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✖ [BULGU BAŞ MİMAR] k2:hareket:ab:kalan: program 60000 · kâhin 40000 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))
+  ✖ [İNCELE AJAN · SINIF DIŞI] k2:hareket:tb:kalan: program 124540 · kâhin 111740 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))
+  ✖ [İNCELE AJAN · SINIF DIŞI] k2:projeksiyon:hareket:tb: program {"amount":124540,"date":"2027-01-19","direction":"in"} · kâhin {"amount":111740,"date":"2027-01-19","direction":"in"} (KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün
+  ✖ [İNCELE YAYGIN] k2:takvim:fatura:AF2: program "yok" · kâhin {"amount":20000,"direction":"out"} (madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık))
+  ✖ [İNCELE YAYGIN · SINIF DIŞI] k2:takvim:fatura:TF2: program {"amount":28000,"direction":"in"} · kâhin {"amount":40800,"direction":"in"} (madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık))
+  ✖ [İNCELE AJAN · SINIF DIŞI] k2:takvim:hareket:tb: program {"amount":124540,"cari":"T","days":4,"direction":"in","dueDate":"2027-01-19","label":"Tahsil Edilecek Borç","person":"Tülin S-T4-1","state":"upcoming"} · kâhin {"amount":111740,"cari":"T","days":4,"direction":"in","dueDate":"2027-01-19","label
+  ✖ [İNCELE AJAN · SINIF DIŞI] k2:vadeTakip:hareket:tb: program {"amount":124540,"date":"2027-01-19","direction":"in"} · kâhin {"amount":111740,"date":"2027-01-19","direction":"in"} (K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir)
+  ✖ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:cari:T:gecikmis: program "tuttu" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (Ç5-B tur 2; liste program 40800))
+  ✖ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:fatura:TF2:acik: program "tuttu" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 40800))
+  ✖ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:fatura:TF2:gosterilen: program "tuttu" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 40800))
+  ✖ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:fatura:TF2:liste:gosterilen: program "tuttu" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 40800))
+  ✖ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:hareket:ab:kalan: program "tuttu" · kâhin 60000 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 40000))
+  ✖ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:hareket:tb:kalan: program "tuttu" · kâhin 124540 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 111740))
+  ✖ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:projeksiyon:hareket:tb: program "tuttu" · kâhin {"amount":124540,"date":"2027-01-19","direction":"in"} (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program {"amount":111740,"date":"2027-01-19","direction":"in"}))
+  ✖ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:takvim:fatura:AF2: program "tuttu" · kâhin "yok" (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program {"amount":20000,"direction":"out"}))
+  ✖ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:takvim:fatura:TF2: program "tuttu" · kâhin {"amount":28000,"direction":"in"} (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program {"amount":40800,"direction":"in"}))
+  ✖ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:takvim:hareket:tb: program "tuttu" · kâhin {"amount":124540,"cari":"T","days":4,"direction":"in","dueDate":"2027-01-19","label":"Tahsil Edilecek Borç","person":"Tülin S-T4-1","state":"upcoming"} (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste p
+  ✖ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:vadeTakip:hareket:tb: program "tuttu" · kâhin {"amount":124540,"date":"2027-01-19","direction":"in"} (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program {"amount":111740,"date":"2027-01-19","direction":"in"}))
+  ✖ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k3:cari:T:gecikmis: program "tuttu" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (Ç5-B tur 2; liste program 40800))
+  ✖ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k3:fatura:TF2:acik: program "tuttu" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 40800))
+  ✖ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k3:fatura:TF2:gosterilen: program "tuttu" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 40800))
+
+[kanit] kseml-kilit1-d66: BAŞARISIZ (çıkış 1; 33 başarısız, 0 iptal) · çıkış 1 · 782/815 geçti, 33 başarısız, 0 iptal, 0 atlanan · commit 2943201 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v880 x64 · Node v22.23.4
+ÇIKIŞ kilit1-d66: 1

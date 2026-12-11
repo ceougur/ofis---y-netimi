@@ -1,0 +1,20 @@
+(node:30888) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+state done []
+OK   kabul   arsiv-k-sonrasi-satir 
+OK   kabul   arsiv-k-sonrasi-madde 
+OK   kabul   yeni-k-oncesi-satir 
+OK   bekleyen yeni-k-oncesi-madde 
+OK   kabul   arsiv-sonuc-sifir 
+OK   kabul   arsiv-donem-sonucu 
+OK   kabul   arsiv-kapanis-bakiyeleri 
+OK   kabul   arsiv-kilit 
+OK   kabul   yeni-kilit 
+OK   kabul   tablo-kurali 
+OK   kabul   tablo-sayilari 
+OK   kabul   stok-urun 
+OK   kabul   devirli-devirsiz 
+OK   bekleyen devirli-devirsiz-bekleyen 
+OK   kabul   mutabakat-arsiv 
+BOZ  bekleyen mutabakat-yeni-yil {"kirmizi":[{"kod":"gl:120","ad":"120 Alıcılar (Müşteri Carileri)","adet":null,"fark":-800,"defter":1522,"beklenen":2322},{"kod":"party:accounts","ad":"Cari bazında mutabakat (her cari ayrı)","adet":1,"fark":-800,"ornek":["1 Evrak Müşterisi: defter -3478 / kart -2678"]},{"kod":"opening:519","ad":"Açılış Karşılığı (519 Eşleştirilecek Açılış Bakiyeleri = Kasa, cari, banka, stok, taksit ve evrak açılışları + fişler)","adet":1,"fark":-11500,"defter":-50000,"beklenen":-38500}]}
+yazim {}

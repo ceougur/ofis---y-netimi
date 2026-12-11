@@ -1,0 +1,386 @@
+{
+ "root": "/dev/shm/d4a13-eski",
+ "tz": "UTC",
+ "yanit": {
+  "/api/workspace/overview": {
+   "status": 200,
+   "ozet": "fdccb393e4f3a65a",
+   "ms": 2960
+  },
+  "/api/workspace/overview/mizan?from=2026-01-01&to=2026-12-31&idle=1&limit=5000": {
+   "status": 200,
+   "ozet": "8603f47860636415",
+   "ms": 1347
+  },
+  "/api/workspace/overview/vade-takip?preset=open": {
+   "status": 200,
+   "ozet": "5e7446f2ef2292bf",
+   "ms": 1491
+  },
+  "/api/workspace/overview/nakit-akisi": {
+   "status": 200,
+   "ozet": "9306f0c4c8d713fd",
+   "ms": 3866
+  },
+  "/api/workspace/ledger/integrity": {
+   "status": 200,
+   "ozet": "8b13a6cdee9aef33",
+   "ms": 6164
+  },
+  "/api/workspace/ledger?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "90f4eef994bbba8e",
+   "ms": 2477
+  },
+  "/api/workspace/bank/summary": {
+   "status": 200,
+   "ozet": "b2ce2b9d2b1a4cf7",
+   "ms": 49
+  },
+  "/api/workspace/bank/sub-trial?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "3873722c006b2b19",
+   "ms": 380
+  },
+  "/api/workspace/tax/vat-offset?month=2026-11": {
+   "status": 200,
+   "ozet": "007cce7b097002c9",
+   "ms": 3539
+  },
+  "/api/workspace/accounts?status=all": {
+   "status": 200,
+   "ozet": "8d81f65baf808e0c",
+   "ms": 704
+  },
+  "/api/workspace/accounts/account-d002cfb7-3833-49e3-bf65-2efc30940e4f": {
+   "status": 200,
+   "ozet": "45e6c163a4b37ca5",
+   "ms": 201
+  },
+  "/api/workspace/doubtful?status=all": {
+   "status": 200,
+   "ozet": "5165dc3408d7ddb6",
+   "ms": 5
+  },
+  "/api/workspace/dues": {
+   "status": 200,
+   "ozet": "db20821d63e7c606",
+   "ms": 1981
+  },
+  "/api/workspace/cheques": {
+   "status": 200,
+   "ozet": "dff289f4508c2552",
+   "ms": 255
+  },
+  "/api/workspace/report-center/acik-faturalar?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "d0c19f41f299bdb5",
+   "ms": 663
+  },
+  "/api/workspace/report-center/alacak-yaslandirma?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "209786f7aed86b58",
+   "ms": 1825
+  },
+  "/api/workspace/report-center/alt-hesap-mizani?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "de539bbede52327a",
+   "ms": 246
+  },
+  "/api/workspace/report-center/ba-bs?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "3f26f83fdcf657e4",
+   "ms": 63
+  },
+  "/api/workspace/report-center/banka-aylik?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "1359fc00065ae9c9",
+   "ms": 119
+  },
+  "/api/workspace/report-center/banka-bakiye?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "f66b877c9c6c8af7",
+   "ms": 312
+  },
+  "/api/workspace/report-center/banka-bazinda-bakiye?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "0d8b59fbb702bc59",
+   "ms": 298
+  },
+  "/api/workspace/report-center/banka-gunluk?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "b1b2ea4b62a75339",
+   "ms": 99
+  },
+  "/api/workspace/report-center/banka-hareket?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "7988f65e4df70566",
+   "ms": 97
+  },
+  "/api/workspace/report-center/banka-masraf?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "3b8768bba6c68cad",
+   "ms": 88
+  },
+  "/api/workspace/report-center/banka-nakit-akis?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "eb66b1d2cfdc3b5b",
+   "ms": 38
+  },
+  "/api/workspace/report-center/banka-pos-hareketleri?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "714364a8cc743113",
+   "ms": 1315
+  },
+  "/api/workspace/report-center/bankalar-arasi-transfer?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "b9e3ff079cf5683d",
+   "ms": 85
+  },
+  "/api/workspace/report-center/belgeler?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "4605d798568ea844",
+   "ms": 4
+  },
+  "/api/workspace/report-center/cari-banka-hareketleri?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "a390217f1e9ab4bf",
+   "ms": 315
+  },
+  "/api/workspace/report-center/cari-ekstre?from=2026-01-01&to=2026-12-31&account=account-d002cfb7-3833-49e3-bf65-2efc30940e4f": {
+   "status": 200,
+   "ozet": "b7d4f5a906b556da",
+   "ms": 194
+  },
+  "/api/workspace/report-center/cari-hareketleri?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "19248c5497b5746b",
+   "ms": 1770
+  },
+  "/api/workspace/report-center/cari-listesi?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "750a38fdaa711dfb",
+   "ms": 584
+  },
+  "/api/workspace/report-center/cari-satis-alis?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "148e70da7b887c8e",
+   "ms": 57
+  },
+  "/api/workspace/report-center/cari-tahsilat?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "4fa3e6656ee7a351",
+   "ms": 1188
+  },
+  "/api/workspace/report-center/cek-hareketleri?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "af58dea57d13afc9",
+   "ms": 68
+  },
+  "/api/workspace/report-center/cek-portfoy?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "03674bb6ccbe4148",
+   "ms": 161
+  },
+  "/api/workspace/report-center/cek-vade-dagilimi?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "99cad814577051da",
+   "ms": 30
+  },
+  "/api/workspace/report-center/defter-mutabakati?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "a61bc1d360f87548",
+   "ms": 8601
+  },
+  "/api/workspace/report-center/fatura-alis?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "aa62fcfe0415771b",
+   "ms": 286
+  },
+  "/api/workspace/report-center/fatura-banka-hareketleri?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "f389eea6d68b11ea",
+   "ms": 467
+  },
+  "/api/workspace/report-center/fatura-iade?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "dc6f7a18f9e3a5ac",
+   "ms": 269
+  },
+  "/api/workspace/report-center/fatura-satis?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "4d16126ab9acaa55",
+   "ms": 331
+  },
+  "/api/workspace/report-center/faturasi-beklenen-komisyonlar?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "b27e43c2ef04092a",
+   "ms": 2
+  },
+  "/api/workspace/report-center/geciken-taksitler?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "fba1d4756426a1d3",
+   "ms": 475
+  },
+  "/api/workspace/report-center/gider-raporu?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "4b2ca7205875838f",
+   "ms": 19
+  },
+  "/api/workspace/report-center/gorevler?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "9df5d1d714bc8c55",
+   "ms": 1
+  },
+  "/api/workspace/report-center/grup-tahsilat-gecikme?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "f4fd63d6b9cf8176",
+   "ms": 989
+  },
+  "/api/workspace/report-center/hesap-mizani?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "8e33786d8455c245",
+   "ms": 2217
+  },
+  "/api/workspace/report-center/kasa-aylik?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "093627fe90563553",
+   "ms": 534
+  },
+  "/api/workspace/report-center/kasa-banka-transfer?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "02ed741364043a53",
+   "ms": 74
+  },
+  "/api/workspace/report-center/kasa-gunluk?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "1c9acc3c319e5690",
+   "ms": 531
+  },
+  "/api/workspace/report-center/kasa-hareketleri?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "b07aeaf82342297f",
+   "ms": 504
+  },
+  "/api/workspace/report-center/kasa-kaynak?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "6fd84360ac5332a8",
+   "ms": 479
+  },
+  "/api/workspace/report-center/kayit-tahsilatlari?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "4c5bb16277166232",
+   "ms": 5
+  },
+  "/api/workspace/report-center/kdv-ozeti?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "5b6193bf63739dcf",
+   "ms": 1701
+  },
+  "/api/workspace/report-center/mizan?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "744e33fe649ac4d8",
+   "ms": 1239
+  },
+  "/api/workspace/report-center/notlar?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "ec00148b1975467d",
+   "ms": 2
+  },
+  "/api/workspace/report-center/para-birimi-bazinda-bakiye?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "dc1e7fbabcb057d7",
+   "ms": 249
+  },
+  "/api/workspace/report-center/pos-komisyon?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "5d2b16c19b234c6c",
+   "ms": 72
+  },
+  "/api/workspace/report-center/pos-odeme-takvimi?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "8b62d1810d45dcd2",
+   "ms": 3
+  },
+  "/api/workspace/report-center/pos-satis?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "be8b08dc392b7058",
+   "ms": 101
+  },
+  "/api/workspace/report-center/stok-durumu?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "14c54c2326c12c26",
+   "ms": 176
+  },
+  "/api/workspace/report-center/stok-hareketleri?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "55bab422b019f1c1",
+   "ms": 119
+  },
+  "/api/workspace/report-center/stok-kategori?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "db24de041b391a1b",
+   "ms": 169
+  },
+  "/api/workspace/report-center/stok-ozet?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "5f8c146172762ca7",
+   "ms": 247
+  },
+  "/api/workspace/report-center/stopaj-tevkifat?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "6d74f996a8bd8e02",
+   "ms": 50
+  },
+  "/api/workspace/report-center/supheli-alacaklar?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "e3f6c41de6f6a275",
+   "ms": 3
+  },
+  "/api/workspace/report-center/tablo-verisi?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "b1ad6ab8aef2c575",
+   "ms": 2
+  },
+  "/api/workspace/report-center/tahsildeki-cekler?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "c5fc2c6811f86e36",
+   "ms": 28
+  },
+  "/api/workspace/report-center/taksit-banka-hareketleri?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "ef1916211c2d781f",
+   "ms": 232
+  },
+  "/api/workspace/report-center/taksit-kartlari?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "1953e96932071512",
+   "ms": 563
+  },
+  "/api/workspace/report-center/taksit-performans?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "345f74c9f2aa2797",
+   "ms": 327
+  },
+  "/api/workspace/report-center/taksit-tahsilatlari?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "0d1c492cd2d5b0fb",
+   "ms": 113
+  },
+  "/api/workspace/report-center/taksit-vadeleri?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "1f22b44365917ef2",
+   "ms": 364
+  },
+  "/api/workspace/report-center/urun-satis-karlilik?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "584ebf8062511d37",
+   "ms": 46
+  },
+  "/api/workspace/report-center/yevmiye?from=2026-01-01&to=2026-12-31": {
+   "status": 200,
+   "ozet": "ed2808ad8029908f",
+   "ms": 1817
+  }
+ }
+}

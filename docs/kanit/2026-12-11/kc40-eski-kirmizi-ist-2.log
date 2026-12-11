@@ -1,0 +1,13 @@
+k40-24-c5c-1-6-adayi-iadeden-sonra-bagsiz-tahsilat-kilit-kalkar.json KIRMIZI (13 alan)
+     k1:cari:Z:gecikmis elle 0 · model ANAHTAR YOK
+     k1:fatura:FZ:acik elle 0 · model ANAHTAR YOK
+     k1:kart:fatura:FZ:kalan elle 0 · model ANAHTAR YOK
+     k2:cari:Z:gecikmis elle 0 · model ANAHTAR YOK
+     k2:fatura:FZ:acik elle 0 · model ANAHTAR YOK
+     k2:kart:fatura:FZ:kalan elle 0 · model ANAHTAR YOK
+     belirsiz: k1: cari Z tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FZ) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhinin sı
+     belirsiz: k2: cari Z tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FZ) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhinin sı
+TOPLAM kırmızı 1 · yeşil 0
+# tests 1
+# pass 1
+# fail 0

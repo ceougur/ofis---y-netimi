@@ -68,6 +68,8 @@ const MINOR = "CAST(ROUND(SUM(CAST(ROUND(e.amount * 100) AS INTEGER))) AS INTEGE
  * @param {{ from: string, to: string }} period
  */
 export function collectionsByAccount(store, { from, to }) {
+  // 2.5.2 D4a tur 1 — S-UZ-1 = A (kullanıcı 27.11 15:23 UTC): devirle yeni yıla gelen açılış satırları (devir_run dolu — cari, taksit kartı, evrak) dönem tahsilatına GİRMEZ;
+  // yalnız bakiyede görünür. Excel'den elle girilen açılış (devir_run boş) 'Önceden Ödenen (Açılış)' sütununda AYNEN (03.10.2026 kuralı).
   const minor = new Map();
   const add = (accountId, way, amount) => {
     if (!accountId || !amount) return;
@@ -86,7 +88,7 @@ export function collectionsByAccount(store, { from, to }) {
   const live = "JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL";
   for (const row of store.all(
     `SELECT e.account_id AS accountId, e.method, CASE WHEN e.source = 'bank' OR ${cardRefund} THEN 1 ELSE 0 END AS odd, ${MINOR} AS minor
-       FROM account_entries e ${live} WHERE e.kind = 'in' AND e.date >= ? AND e.date <= ? GROUP BY e.account_id, e.method, odd`,
+       FROM account_entries e ${live} WHERE e.kind = 'in' AND e.devir_run = '' AND e.date >= ? AND e.date <= ? GROUP BY e.account_id, e.method, odd`,
     from,
     to,
   ))
@@ -94,7 +96,7 @@ export function collectionsByAccount(store, { from, to }) {
   for (const row of store.all(
     `SELECT e.account_id AS accountId, COALESCE(c.instrument, '') AS instrument, ${MINOR} AS minor
        FROM account_entries e ${live} LEFT JOIN cheques c ON c.id = e.source_id
-      WHERE e.source = 'cheque' AND e.kind = 'credit' AND e.date >= ? AND e.date <= ? GROUP BY e.account_id, instrument`,
+      WHERE e.source = 'cheque' AND e.kind = 'credit' AND e.devir_run = '' AND e.date >= ? AND e.date <= ? GROUP BY e.account_id, instrument`,
     from,
     to,
   ))
@@ -104,7 +106,7 @@ export function collectionsByAccount(store, { from, to }) {
             COALESCE(c.instrument, '') AS instrument, ${MINOR} AS minor
        FROM plan_entries e JOIN plans p ON p.id = e.plan_id AND p.deleted_at IS NULL AND p.account_id <> '' JOIN accounts a ON a.id = p.account_id AND a.deleted_at IS NULL
        LEFT JOIN cheques c ON c.id = e.cheque_id AND COALESCE(e.cheque_id, '') <> ''
-      WHERE e.kind = 'in' AND e.date >= ? AND e.date <= ? GROUP BY p.account_id, e.method, opening, evrak, instrument`,
+      WHERE e.kind = 'in' AND e.devir_run = '' AND e.date >= ? AND e.date <= ? GROUP BY p.account_id, e.method, opening, evrak, instrument`,
     from,
     to,
   ))
@@ -112,6 +114,15 @@ export function collectionsByAccount(store, { from, to }) {
   const out = new Map();
   for (const [accountId, row] of minor) out.set(accountId, toMoney(row));
   return out;
+}
+
+// 2.5.2 S-GRT-1 = A (kullanıcı 03.12.2026 05:55 UTC) ve S-BKT2-1 = A (kullanıcı 03.12.2026 11:15 UTC): Cari ekranının Tahsilat'ı (Liste'nin cari başına Tahsilat sütunu,
+// Tahsilat kartı, TOPLAM, "Tahsilat · N cari", "Bu Dönemde Ödeme Yapanlar"; Grup Özeti ve onu okuyan grup raporu) Excel'den gelen açılışı (Önceden Ödenen) İÇERİR —
+// 03.10.2026 kuralı ("Tahsilat raporlarında toplam Excel'den gelen açılışı (önceden ödenen) DAHİL eder"). Kural TEK yerde: bu yardımcı. collectionsByAccount'un `total`'ı
+// açılış HARİÇ kalır (anlamı değişmez); 'Önceden Ödenen (Açılış)' kırılım olarak durur (kırılımların toplamı = Tahsilat). Devir açılışı zaten dışarıda (S-UZ-1 = A).
+export function withOpening(collected) {
+  if (!collected) return collected;
+  return { ...collected, total: roundMoney((Math.round((collected.total || 0) * 100) + Math.round((collected.opening || 0) * 100)) / 100) };
 }
 
 // Toplama (satırlar → grup / TOPLAM): kuruşla, yuvarlama farkı birikmesin.

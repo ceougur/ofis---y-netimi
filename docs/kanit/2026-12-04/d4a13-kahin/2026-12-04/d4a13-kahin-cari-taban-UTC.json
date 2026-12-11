@@ -1,0 +1,32 @@
+{
+  "ad": "d4a13-kahin-cari-taban-UTC",
+  "komut": "npm run test:kahin-cari",
+  "commit": "7a2b6adc825ae3165b8f7c1ead05e8b1bb12b90c",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T22:09:01.589Z",
+  "sure_sn": 640.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 29777,
+    "gecen": 29777,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../home/user/ofis---y-netimi/.claude/worktrees/agent-a507ce995fd66ff2e/docs/kanit/2026-12-04/d4a13-kahin/2026-12-04/d4a13-kahin-cari-taban-UTC.log",
+  "klasor": "/dev/shm/d4a13-eski",
+  "ham_cikti_sha256": "8a28eff673a92cebe8cd3ef8050b738d43fa319505566bd29397f5e5ac934329",
+  "ham_cikti_bayt": 105259
+}

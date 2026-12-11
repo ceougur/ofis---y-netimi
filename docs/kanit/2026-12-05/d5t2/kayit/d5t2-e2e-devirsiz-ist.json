@@ -1,0 +1,32 @@
+{
+  "ad": "d5t2-e2e-devirsiz-ist",
+  "komut": "node test/e2e/senaryo-d5t2-devirsiz.mjs",
+  "commit": "98321249cff065a5d1da391961b2ffb97e3ce261",
+  "dal": "worktree-agent-a7d92c4a2743f87d9",
+  "kirli": 2,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T07:09:33.532Z",
+  "sure_sn": 283.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 23,
+    "gecen": 23,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d5t2/kanit/2026-12-05/d5t2-e2e-devirsiz-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7d92c4a2743f87d9",
+  "ham_cikti_sha256": "7653decea58c59788261a4f2bffe6b05c2b6d3515cbf3f8185f1ec3a579b1212",
+  "ham_cikti_bayt": 1771
+}

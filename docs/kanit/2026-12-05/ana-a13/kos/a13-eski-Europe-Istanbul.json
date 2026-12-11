@@ -1,0 +1,58 @@
+{
+  "ad": "a13-eski-Europe-Istanbul",
+  "komut": "node --test --test-concurrency=1 test/devir-d4a13-o1.test.mjs test/devir-d4a13-o2.test.mjs test/devir-d4a13-sifirla-kapsam.test.mjs",
+  "commit": "f2024c0d7e67e863420b0db1697fc2fa079f81e4",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T00:46:56.696Z",
+  "sure_sn": 9.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 8,
+    "gecen": 3,
+    "basarisiz": 5,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 5 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 13 — O1: 2.4.9'da kilitlenmiş dönemin Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A) › sınıf (a) — v2.4.9'da yüklenip kilitlenmiş, v2.5.1'den geçmiş dosya: kilitli dönemde Cari Mizanı = Hesap 120 (2.5.1'deki gibi)",
+      "konum": "test/devir-d4a13-o1.test.mjs:65:3",
+      "hata": "{\"2026-06-30\":{\"cari\":[\"600,00 TL\",\"1.800,00 TL\"],\"hesap120\":[\"0,00 TL\",\"2.400,00 TL\"]},\"2026-11-30\":{\"cari\":[\"600,00 TL\",\"1.800,00 TL\"],\"hesap120\":[\"0,00 TL\",\"2.400,00 TL\"]},\"2026-12-31\":{\"cari\":[\"600,00 TL\",\"1.800,00 TL\"],\"hesap120\":[\"600,00 TL\",\"1.800,00 TL\"]},\"ekstreAcilis\":[[\"15.06.2026\",\"600,00 TL\"]],\"acilisGunu\":[\"2026-06-15\"],\"bakiye\":1800,\"mutabakat\":true} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 13 — O2: Şirket Verisini Sıfırla devrin iki açılış tablosunu da siler (göç 60 / 63) › Tüm Hareketleri Sil: iki tablo 0, 336 / 519 yok, Ocak yevmiyesi ve KDV Özeti boş, Mutabakat yeşil, kilit devir tabanında; geri yükleme iki tabloyu getirir",
+      "konum": "test/devir-d4a13-o2.test.mjs:75:5",
+      "hata": "{\"tablolar\":{\"payment_openings\":1,\"vat_invoice_openings\":1,\"vat_openings\":0},\"hesaplar\":[\"336\",\"519\"],\"kdvSatir\":1,\"yevmiyeSatir\":2,\"mutabakat\":true,\"kirmizi\":[]} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 13 — O2: Şirket Verisini Sıfırla devrin iki açılış tablosunu da siler (göç 60 / 63) › Tümünü Sıfırla: iki tablo 0, 336 / 519 yok, Ocak yevmiyesi ve KDV Özeti boş, Mutabakat yeşil, kilit devir tabanında; geri yükleme iki tabloyu getirir",
+      "konum": "test/devir-d4a13-o2.test.mjs:75:5",
+      "hata": "{\"tablolar\":{\"payment_openings\":1,\"vat_invoice_openings\":1,\"vat_openings\":0},\"hesaplar\":[\"336\",\"519\"],\"kdvSatir\":1,\"yevmiyeSatir\":2,\"mutabakat\":true,\"kirmizi\":[]} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 13 — O2: Şirket Verisini Sıfırla devrin iki açılış tablosunu da siler (göç 60 / 63) › kesinti: sıfırlama işlemi bitip kilit işlemi başlamadan süreç düşerse kilit '' kalır, ≤ K yazımı yine reddedilir, yeniden açılışta Mutabakat yeşil (BM-D4A12-1 (3)(c))",
+      "konum": "test/devir-d4a13-o2.test.mjs:116:3",
+      "hata": "sıfırlama işlemi kesinleşmişti · 2 !== 0 (beklenen 0, gelen 2)"
+    },
+    {
+      "ad": "D4a TUR 13 — Şirket Verisini Sıfırla devrin bütün B sınıfı tablolarını kapsar › plan sınıfı B olan her tablo sıfırlama listesinde ya da kendi silme işlevinde",
+      "konum": "test/devir-d4a13-sifirla-kapsam.test.mjs:28:3",
+      "hata": "sıfırlamada silinmeyen B tabloları: payment_openings, vat_invoice_openings · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-a13/kanit/2026-12-05/a13-eski-Europe-Istanbul.log",
+  "klasor": "/dev/shm/ana-a13-eski",
+  "ham_cikti_sha256": "b35c8dbd034a421fb9fbccbbf0674f34329f2dac77eae6b1826b18ece6c07955",
+  "ham_cikti_bayt": 10919
+}

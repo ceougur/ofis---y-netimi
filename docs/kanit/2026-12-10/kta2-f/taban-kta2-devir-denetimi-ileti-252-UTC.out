@@ -1,0 +1,217 @@
+TAP version 13
+# (node:6906) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-2 (f) — 'Devir Denetimi Tutmadı' Ne Oldu kullanıcı dilinde
+    # Subtest: kaynaktaki HER değişmez adının kısa kullanıcı cümlesi var; ileti teknik adı yazmaz
+    not ok 1 - kaynaktaki HER değişmez adının kısa kullanıcı cümlesi var; ileti teknik adı yazmaz
+      ---
+      duration_ms: 1.608132
+      type: 'test'
+      location: '/dev/shm/kta2-eski/test/kta2-devir-denetimi-ileti-252.test.mjs:32:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kısa ad yardımcısı yok (eski kod)
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta2-eski/test/kta2-devir-denetimi-ileti-252.test.mjs:35:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: fark satırı: dosya (Arşivde / Yeni yılda), hesap, cari ADIYLA; sıfır yönsüz; tutarsız Mutabakat maddesi kayıt sayısıyla; ilk 3 + 've N fark daha'
+    not ok 2 - fark satırı: dosya (Arşivde / Yeni yılda), hesap, cari ADIYLA; sıfır yönsüz; tutarsız Mutabakat maddesi kayıt sayısıyla; ilk 3 + 've N fark daha'
+      ---
+      duration_ms: 1.223675
+      type: 'test'
+      location: '/dev/shm/kta2-eski/test/kta2-devir-denetimi-ileti-252.test.mjs:47:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+        +     undefined,
+        -     'Arşivde',
+        -     '600 Yurt İçi Satışlar'
+        -   ],
+        -   [
+        -     'Arşivde',
+              '519 Eşleştirilecek Açılış Bakiyeleri'
+            ],
+            [
+        +     undefined,
+        -     'Yeni yılda',
+              '519 Eşleştirilecek Açılış Bakiyeleri'
+            ],
+            [
+        +     undefined,
+        +     '120 Alıcılar (cari)'
+        -     'Yeni yılda',
+        -     '120 Alıcılar — “Deneme Ltd” carisi'
+            ],
+        -   [
+        -     'Yeni yılda',
+        -     "Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi"
+        -   ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'Arşivde'
+          1: '600 Yurt İçi Satışlar'
+        1:
+          0: 'Arşivde'
+          1: '519 Eşleştirilecek Açılış Bakiyeleri'
+        2:
+          0: 'Yeni yılda'
+          1: '519 Eşleştirilecek Açılış Bakiyeleri'
+        3:
+          0: 'Yeni yılda'
+          1: '120 Alıcılar — “Deneme Ltd” carisi'
+        4:
+          0: 'Yeni yılda'
+          1: "Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi"
+      actual:
+        0:
+          1: '519 Eşleştirilecek Açılış Bakiyeleri'
+        1:
+          1: '519 Eşleştirilecek Açılış Bakiyeleri'
+        2:
+          1: '120 Alıcılar (cari)'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta2-eski/test/kta2-devir-denetimi-ileti-252.test.mjs:56:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: Ne Yapmalı / Neden: canlı yeşil = program hatası (destek, nedeniyle); canlı kırmızı = maddeyi düzelt + Mutabakat; ölçülemedi = Mutabakat adımı
+    not ok 3 - Ne Yapmalı / Neden: canlı yeşil = program hatası (destek, nedeniyle); canlı kırmızı = maddeyi düzelt + Mutabakat; ölçülemedi = Mutabakat adımı
+      ---
+      duration_ms: 0.58496
+      type: 'test'
+      location: '/dev/shm/kta2-eski/test/kta2-devir-denetimi-ileti-252.test.mjs:76:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır\.$/. Input:
+        
+        'Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil; fark devrin hesabında.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil; fark devrin hesabında.'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta2-eski/test/kta2-devir-denetimi-ileti-252.test.mjs:79:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: devir işçisi fark satırına carinin / ürünün ADINI ekler (yalnız ileti verisi; değişmezin sonucu aynı)
+    not ok 4 - devir işçisi fark satırına carinin / ürünün ADINI ekler (yalnız ileti verisi; değişmezin sonucu aynı)
+      ---
+      duration_ms: 0.155744
+      type: 'test'
+      location: '/dev/shm/kta2-eski/test/kta2-devir-denetimi-ileti-252.test.mjs:95:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        ad ekleyici yok (eski kod)
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta2-eski/test/kta2-devir-denetimi-ileti-252.test.mjs:96:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 1 - KTA-2 (f) — 'Devir Denetimi Tutmadı' Ne Oldu kullanıcı dilinde
+  ---
+  duration_ms: 4.18337
+  type: 'suite'
+  location: '/dev/shm/kta2-eski/test/kta2-devir-denetimi-ileti-252.test.mjs:31:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:6906) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-2 (f) — programın KENDİ takası değişmez tutmayınca (kopyada yeni yılın kasa açılışı +1; canlı yeşil) ileti kullanıcı dilinde
+    # Subtest: Ne Oldu: yeni yılda 100 Kasa beklenen 50,00 / bulunan 51,00; teknik ad yok; neden program hatası; Devir Raporu
+    not ok 1 - Ne Oldu: yeni yılda 100 Kasa beklenen 50,00 / bulunan 51,00; teknik ad yok; neden program hatası; Devir Raporu
+      ---
+      duration_ms: 875.262235
+      type: 'test'
+      location: '/dev/shm/kta2-eski/test/kta2-devir-denetimi-ileti-252.test.mjs:125:3'
+      failureType: 'testCodeFailure'
+      error: 'teknik ad iletide: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta2-eski/test/kta2-devir-denetimi-ileti-252.test.mjs:143:38)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 2 - KTA-2 (f) — programın KENDİ takası değişmez tutmayınca (kopyada yeni yılın kasa açılışı +1; canlı yeşil) ileti kullanıcı dilinde
+  ---
+  duration_ms: 881.507959
+  type: 'suite'
+  location: '/dev/shm/kta2-eski/test/kta2-devir-denetimi-ileti-252.test.mjs:119:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 5
+# suites 2
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1142.960491

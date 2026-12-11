@@ -1,0 +1,43 @@
+{
+ "Ana Defter (tam)": {
+  "status": 200,
+  "sha": "a0ddc02862ecdc9f",
+  "bytes": 6277
+ },
+ "Ana Defter (2026)": {
+  "status": 200,
+  "sha": "2ecc0979962f4762",
+  "bytes": 6477
+ },
+ "Ana Defter (Ocak 2027)": {
+  "status": 200,
+  "sha": "193e364c6a268871",
+  "bytes": 6056
+ },
+ "Mutabakat": {
+  "status": 200,
+  "sha": "ce0461118c451b29",
+  "bytes": 11141
+ },
+ "Dönem Kilidi kartı": {
+  "status": 200,
+  "sha": "3bcc93bb1d509403",
+  "bytes": 278
+ },
+ "türetme (süzgeçsiz)": {
+  "sha": "7de26a4794289bc3",
+  "bytes": 48983008
+ },
+ "türetme (süzgeç: 40 cari)": {
+  "sha": "a4418fde3783130b",
+  "bytes": 1090893
+ },
+ "türetme (süzgeç: 40 kart)": {
+  "sha": "c028e178861ddba8",
+  "bytes": 19970
+ },
+ "türetme (süzgeç: 40 evrak)": {
+  "sha": "4fd4a5bfc10da493",
+  "bytes": 25327
+ }
+}

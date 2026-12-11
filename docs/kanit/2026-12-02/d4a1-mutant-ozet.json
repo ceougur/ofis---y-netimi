@@ -1,0 +1,421 @@
+[
+ {
+  "mutasyon": "M1 taban reddi kalksın",
+  "dosya": "server/lib/period.mjs",
+  "testler": [
+   "test/devir-d4a1-taban.test.mjs"
+  ],
+  "UTC": {
+   "cikis": 1,
+   "tests": 8,
+   "pass": 3,
+   "fail": 5,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 2 - kilit KALDIRILSA da K ve öncesine cari / kasa / stok / fatura yazımı 409 devir-closed; K+1 serbest",
+    "not ok 3 - ≤K var olan satır düzeltilemez, silinemez, K+1'e taşınamaz (kilitsizken de)",
+    "not ok 4 - kilit tabandan İLERİDEYSE: ≤K → devir-closed (taban önce), K < tarih ≤ kilit → period-locked",
+    "not ok 5 - Silinenler'den ≤K kayıt geri alma 409 devir-closed (kilitsizken de); satır geri gelmez"
+   ],
+   "yakalandi": true
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 8,
+   "pass": 3,
+   "fail": 5,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 2 - kilit KALDIRILSA da K ve öncesine cari / kasa / stok / fatura yazımı 409 devir-closed; K+1 serbest",
+    "not ok 3 - ≤K var olan satır düzeltilemez, silinemez, K+1'e taşınamaz (kilitsizken de)",
+    "not ok 4 - kilit tabandan İLERİDEYSE: ≤K → devir-closed (taban önce), K < tarih ≤ kilit → period-locked",
+    "not ok 5 - Silinenler'den ≤K kayıt geri alma 409 devir-closed (kilitsizken de); satır geri gelmez"
+   ],
+   "yakalandi": true
+  }
+ },
+ {
+  "mutasyon": "M2 devir satırı düzenlenebilsin (koruma etkisiz)",
+  "dosya": "server/lib/devir/kurallar.mjs",
+  "testler": [
+   "test/devir-d4a1-uzman.test.mjs",
+   "test/devir-d4a1-modul.test.mjs"
+  ],
+  "UTC": {
+   "cikis": 1,
+   "tests": 17,
+   "pass": 13,
+   "fail": 4,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 6 - uzman (4): stok ÜRÜN ÜRÜN — miktar ve değer devirli = devirsiz (U1 9 Adet; U2 0 — açılışsız); stok açılış satırı düzeltilemez / silinemez",
+    "not ok 7 - taksit kartı: kalan devirli = devirsiz; tek açılış Taksit Tahsilatları (Ocak) raporuna girmez; açılış düzeltilemez / silinemez",
+    "not ok 1 - D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ",
+    "not ok 7 - devir satırı korunur (409 devir-row, DEVİR NEDEN DURDU iletisi): cari açılış satırı düzeltilemez / silinemez; veri tabanı aynen"
+   ],
+   "yakalandi": true
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 17,
+   "pass": 13,
+   "fail": 4,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 6 - uzman (4): stok ÜRÜN ÜRÜN — miktar ve değer devirli = devirsiz (U1 9 Adet; U2 0 — açılışsız); stok açılış satırı düzeltilemez / silinemez",
+    "not ok 7 - taksit kartı: kalan devirli = devirsiz; tek açılış Taksit Tahsilatları (Ocak) raporuna girmez; açılış düzeltilemez / silinemez",
+    "not ok 1 - D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ",
+    "not ok 7 - devir satırı korunur (409 devir-row, DEVİR NEDEN DURDU iletisi): cari açılış satırı düzeltilemez / silinemez; veri tabanı aynen"
+   ],
+   "yakalandi": true
+  }
+ },
+ {
+  "mutasyon": "M3 çek devir olayının adı kaybolsun",
+  "dosya": "server/lib/cheques.mjs",
+  "testler": [
+   "test/devir-d4a1-modul.test.mjs"
+  ],
+  "UTC": {
+   "cikis": 1,
+   "tests": 9,
+   "pass": 8,
+   "fail": 1,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 2 - uzman (5): alınan (portföy, ciro, karşılıksız, senet portföy) ve verilen (ödenecek) — durum devirli = devirsiz; olay listesinde 'Devir'; geri alınacak işlem yok",
+    "not ok 1 - D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ"
+   ],
+   "yakalandi": true
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 9,
+   "pass": 8,
+   "fail": 1,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 2 - uzman (5): alınan (portföy, ciro, karşılıksız, senet portföy) ve verilen (ödenecek) — durum devirli = devirsiz; olay listesinde 'Devir'; geri alınacak işlem yok",
+    "not ok 1 - D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ"
+   ],
+   "yakalandi": true
+  }
+ },
+ {
+  "mutasyon": "M4 banka devir açılışı düzeltilebilsin",
+  "dosya": "server/lib/bank/accounts.mjs",
+  "testler": [
+   "test/devir-d4a1-uzman.test.mjs"
+  ],
+  "UTC": {
+   "cikis": 1,
+   "tests": 8,
+   "pass": 7,
+   "fail": 1,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 8 - banka: açılış günü K+1 (01.01.2027), devir açılışı Açılışı Düzelt ile değişmez; devirden SONRA açılan hesabın kendi açılışı düzeltilir",
+    "not ok 1 - D4a tur 1 — uzmanın ilk kabul testi (ekran / rapor) + S-UZ-1 + devir satırı koruması"
+   ],
+   "yakalandi": true
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 8,
+   "pass": 7,
+   "fail": 1,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 8 - banka: açılış günü K+1 (01.01.2027), devir açılışı Açılışı Düzelt ile değişmez; devirden SONRA açılan hesabın kendi açılışı düzeltilir",
+    "not ok 1 - D4a tur 1 — uzmanın ilk kabul testi (ekran / rapor) + S-UZ-1 + devir satırı koruması"
+   ],
+   "yakalandi": true
+  }
+ },
+ {
+  "mutasyon": "M5 Cari Bazında Tahsilat devir açılışını içersin",
+  "dosya": "server/routes/report-center.mjs",
+  "testler": [
+   "test/devir-d4a1-modul.test.mjs"
+  ],
+  "UTC": {
+   "cikis": 1,
+   "tests": 9,
+   "pass": 8,
+   "fail": 1,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 7 - taksit kartı: kalan devirli = devirsiz; tek açılış Taksit Tahsilatları (Ocak) raporuna girmez; açılış düzeltilemez / silinemez",
+    "not ok 1 - D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ"
+   ],
+   "yakalandi": true
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 9,
+   "pass": 8,
+   "fail": 1,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 7 - taksit kartı: kalan devirli = devirsiz; tek açılış Taksit Tahsilatları (Ocak) raporuna girmez; açılış düzeltilemez / silinemez",
+    "not ok 1 - D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ"
+   ],
+   "yakalandi": true
+  }
+ },
+ {
+  "mutasyon": "M6 Cari Listesi dönem tahsilatı devir açılışını içersin",
+  "dosya": "server/lib/account-collections.mjs",
+  "testler": [
+   "test/devir-d4a1-modul.test.mjs"
+  ],
+  "UTC": {
+   "cikis": 1,
+   "tests": 9,
+   "pass": 8,
+   "fail": 1,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 7 - taksit kartı: kalan devirli = devirsiz; tek açılış Taksit Tahsilatları (Ocak) raporuna girmez; açılış düzeltilemez / silinemez",
+    "not ok 1 - D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ"
+   ],
+   "yakalandi": true
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 9,
+   "pass": 8,
+   "fail": 1,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 7 - taksit kartı: kalan devirli = devirsiz; tek açılış Taksit Tahsilatları (Ocak) raporuna girmez; açılış düzeltilemez / silinemez",
+    "not ok 1 - D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ"
+   ],
+   "yakalandi": true
+  }
+ },
+ {
+  "mutasyon": "M7 Taksit Tahsilatları devir açılışını içersin",
+  "dosya": "server/routes/report-center.mjs",
+  "testler": [
+   "test/devir-d4a1-modul.test.mjs"
+  ],
+  "UTC": {
+   "cikis": 1,
+   "tests": 9,
+   "pass": 7,
+   "fail": 2,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 7 - taksit kartı: kalan devirli = devirsiz; tek açılış Taksit Tahsilatları (Ocak) raporuna girmez; açılış düzeltilemez / silinemez",
+    "not ok 8 - 03.10.2026 kuralı AYNEN: Excel'den gelen (devir_run boş) açılış Taksit Tahsilatları toplamına DAHİL; devir açılışı DAHİL DEĞİL",
+    "not ok 1 - D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ"
+   ],
+   "yakalandi": true
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 9,
+   "pass": 7,
+   "fail": 2,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 7 - taksit kartı: kalan devirli = devirsiz; tek açılış Taksit Tahsilatları (Ocak) raporuna girmez; açılış düzeltilemez / silinemez",
+    "not ok 8 - 03.10.2026 kuralı AYNEN: Excel'den gelen (devir_run boş) açılış Taksit Tahsilatları toplamına DAHİL; devir açılışı DAHİL DEĞİL",
+    "not ok 1 - D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ"
+   ],
+   "yakalandi": true
+  }
+ },
+ {
+  "mutasyon": "M8 Kasa raporu devir açılışını dönem girişi saysın",
+  "dosya": "server/routes/cash.mjs",
+  "testler": [
+   "test/devir-d4a1-uzman.test.mjs",
+   "test/devir-d4a1-modul.test.mjs"
+  ],
+  "UTC": {
+   "cikis": 1,
+   "tests": 17,
+   "pass": 15,
+   "fail": 2,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 3 - devir olayından sonra yeni yılda işlem: portföydeki çek 03.01.2027 tahsil — devirli = devirsiz (Kasa Ocak özeti, cari bakiye); geri alınınca devir olayı kalır, ikinci geri alma reddedilir",
+    "not ok 1 - D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ",
+    "not ok 6 - DEVİRLİ = DEVİRSİZ (Ocak): satış / tahsilat / ödeme ve Kasa / banka raporlarının özeti",
+    "not ok 2 - D4a tur 1 — uzmanın ilk kabul testi (ekran / rapor) + S-UZ-1 + devir satırı koruması"
+   ],
+   "yakalandi": true
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 17,
+   "pass": 15,
+   "fail": 2,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 3 - devir olayından sonra yeni yılda işlem: portföydeki çek 03.01.2027 tahsil — devirli = devirsiz (Kasa Ocak özeti, cari bakiye); geri alınınca devir olayı kalır, ikinci geri alma reddedilir",
+    "not ok 1 - D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ",
+    "not ok 6 - DEVİRLİ = DEVİRSİZ (Ocak): satış / tahsilat / ödeme ve Kasa / banka raporlarının özeti",
+    "not ok 2 - D4a tur 1 — uzmanın ilk kabul testi (ekran / rapor) + S-UZ-1 + devir satırı koruması"
+   ],
+   "yakalandi": true
+  }
+ },
+ {
+  "mutasyon": "M9 yaşlandırma devir kalemini K+1 günüyle yaşlandırsın",
+  "dosya": "server/lib/receivable-aging.mjs",
+  "testler": [
+   "test/devir-d4a1-uzman.test.mjs"
+  ],
+  "UTC": {
+   "cikis": 1,
+   "tests": 8,
+   "pass": 7,
+   "fail": 1,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 5 - uzman: yaşlandırma raporunda faturanın ASIL vadesi — Vade Gecikme 16 gün (20.12.2026 → 05.01.2027), 1–30 gün 5.000; devirli = devirsiz (ekran = PDF = Excel)",
+    "not ok 1 - D4a tur 1 — uzmanın ilk kabul testi (ekran / rapor) + S-UZ-1 + devir satırı koruması"
+   ],
+   "yakalandi": true
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 8,
+   "pass": 7,
+   "fail": 1,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 5 - uzman: yaşlandırma raporunda faturanın ASIL vadesi — Vade Gecikme 16 gün (20.12.2026 → 05.01.2027), 1–30 gün 5.000; devirli = devirsiz (ekran = PDF = Excel)",
+    "not ok 1 - D4a tur 1 — uzmanın ilk kabul testi (ekran / rapor) + S-UZ-1 + devir satırı koruması"
+   ],
+   "yakalandi": true
+  }
+ },
+ {
+  "mutasyon": "M10 göç 55 rowid'leri korumasın",
+  "dosya": "server/lib/migrations.mjs",
+  "testler": [
+   "test/devir-d4a1-goc.test.mjs"
+  ],
+  "UTC": {
+   "cikis": 1,
+   "tests": 11,
+   "pass": 10,
+   "fail": 1,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 2 - olaylar rowid'leriyle (boşluk dahil) ve değerleriyle AYNEN; devir_run boş",
+    "not ok 2 - D4a tur 1 — v2.5.0'ın GERÇEK verisinde zincirleme göç (54 → 57)"
+   ],
+   "yakalandi": true
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 11,
+   "pass": 10,
+   "fail": 1,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 2 - olaylar rowid'leriyle (boşluk dahil) ve değerleriyle AYNEN; devir_run boş",
+    "not ok 2 - D4a tur 1 — v2.5.0'ın GERÇEK verisinde zincirleme göç (54 → 57)"
+   ],
+   "yakalandi": true
+  }
+ },
+ {
+  "mutasyon": "M11 fiş defteri tabanı denetlemesin",
+  "dosya": "server/lib/ledger-vouchers.mjs",
+  "testler": [
+   "test/devir-d4a1-taban.test.mjs"
+  ],
+  "UTC": {
+   "cikis": 1,
+   "tests": 8,
+   "pass": 7,
+   "fail": 1,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 6 - fiş defteri: K tarihli fiş 409 devir-closed (kilitsizken de); K+1 fiş yazılır",
+    "not ok 1 - D4a tur 1 — devir tabanı: ≤K yazım yok (kilitten bağımsız), Silinenler'den ≤K geri alma yok, sıfırlama tabanı korur"
+   ],
+   "yakalandi": true
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 8,
+   "pass": 7,
+   "fail": 1,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 6 - fiş defteri: K tarihli fiş 409 devir-closed (kilitsizken de); K+1 fiş yazılır",
+    "not ok 1 - D4a tur 1 — devir tabanı: ≤K yazım yok (kilitten bağımsız), Silinenler'den ≤K geri alma yok, sıfırlama tabanı korur"
+   ],
+   "yakalandi": true
+  }
+ },
+ {
+  "mutasyon": "M12 stok hareketi düzeltmesinde koruma kalksın",
+  "dosya": "server/routes/stock.mjs",
+  "testler": [
+   "test/devir-d4a1-modul.test.mjs"
+  ],
+  "UTC": {
+   "cikis": 1,
+   "tests": 9,
+   "pass": 8,
+   "fail": 1,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 6 - uzman (4): stok ÜRÜN ÜRÜN — miktar ve değer devirli = devirsiz (U1 9 Adet; U2 0 — açılışsız); stok açılış satırı düzeltilemez / silinemez",
+    "not ok 1 - D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ"
+   ],
+   "yakalandi": true
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 9,
+   "pass": 8,
+   "fail": 1,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 6 - uzman (4): stok ÜRÜN ÜRÜN — miktar ve değer devirli = devirsiz (U1 9 Adet; U2 0 — açılışsız); stok açılış satırı düzeltilemez / silinemez",
+    "not ok 1 - D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ"
+   ],
+   "yakalandi": true
+  }
+ },
+ {
+  "mutasyon": "M13 Silinenler'den geri almada taban (restoreDate) etkisiz",
+  "dosya": "server/lib/period.mjs",
+  "testler": [
+   "test/devir-d4a1-taban.test.mjs"
+  ],
+  "UTC": {
+   "cikis": 1,
+   "tests": 8,
+   "pass": 7,
+   "fail": 1,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 5 - Silinenler'den ≤K kayıt geri alma 409 devir-closed (kilitsizken de); satır geri gelmez",
+    "not ok 1 - D4a tur 1 — devir tabanı: ≤K yazım yok (kilitten bağımsız), Silinenler'den ≤K geri alma yok, sıfırlama tabanı korur"
+   ],
+   "yakalandi": true
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 8,
+   "pass": 7,
+   "fail": 1,
+   "cancelled": 0,
+   "kirmizi": [
+    "not ok 5 - Silinenler'den ≤K kayıt geri alma 409 devir-closed (kilitsizken de); satır geri gelmez",
+    "not ok 1 - D4a tur 1 — devir tabanı: ≤K yazım yok (kilitten bağımsız), Silinenler'den ≤K geri alma yok, sıfırlama tabanı korur"
+   ],
+   "yakalandi": true
+  }
+ }
+]

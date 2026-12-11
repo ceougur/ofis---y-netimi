@@ -1,0 +1,25 @@
+#!/bin/bash
+# D4a TUR 4 hız: dört kapı yazımı, 100 bin (devirsiz temiz-100k + devirli yeni yıl), eski ↔ yeni, iki sıra (UTC eski önce, İstanbul yeni önce). Her ölçüm taze kopyada.
+# Kullanım: OLCUM_PAROLA=… flock -x <scratchpad>/olcum.lock bash hiz-kapi.sh <çıktı>
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+OUT=$1
+ESKI=/dev/shm/d4a4-eski/eski
+YENI=/home/user/ofis---y-netimi/.claude/worktrees/agent-a5fbefeee124cef9b
+K=$S/d4a4/veri/olcum-kopya
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+echo "HIZ KAPI · eski $(git -C $YENI rev-parse --short t252-d4a4-taban) · yeni $(git -C $YENI rev-parse --short HEAD) · nproc $(nproc) · $(date -u +%H:%M:%S)" > $OUT
+olc() { # $1 tz $2 kod adı $3 kök $4 veri adı $5 kaynak $6 şimdi $7 gün
+  rm -rf /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a4/veri/olcum-kopya && mkdir -p $K/backups && cp -a $5/data $K/data || exit 1
+  sync; l0=$(cut -d' ' -f1 /proc/loadavg)
+  echo "=== $4 · $2 · TZ $1 · başta $(cat /proc/loadavg) $(awk -v l=$l0 'BEGIN{print (l>2)?"· GEÇERSİZ (yük > 2)":""}')" >> $OUT
+  TZ=$1 timeout 900 node --disable-warning=ExperimentalWarning $S/d4a4/betik/olc-kapi4.mjs $3 $K $6 $7 7 >> $OUT 2>&1; echo "çıkış $? · sonda $(cat /proc/loadavg)" >> $OUT
+}
+for veri in devirsiz devirli; do
+  if [ $veri = devirsiz ]; then SRC=$S/ana-kabul/temiz-100k; NOWT=2026-10-08T12:00:00+03:00; GUN=2026-10-08; else SRC=$S/d4a4/veri/devirli-100k; NOWT=2027-01-10T12:00:00+03:00; GUN=2027-01-09; fi
+  olc UTC eski $ESKI $veri $SRC $NOWT $GUN
+  olc UTC yeni $YENI $veri $SRC $NOWT $GUN
+  olc Europe/Istanbul yeni $YENI $veri $SRC $NOWT $GUN
+  olc Europe/Istanbul eski $ESKI $veri $SRC $NOWT $GUN
+done
+rm -rf /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a4/veri/olcum-kopya
+echo "bitti $(date -u +%H:%M:%S)" >> $OUT

@@ -1,0 +1,101 @@
+import sys
+# KTA-POS'un ölçüm betiklerini KTA-POS2'ye uyarlar. Kullanım: python3 -I uyarla.py <ktapos-hiz klasörü> <çıktı klasörü>
+src_dir, out_dir = sys.argv[1], sys.argv[2]
+src = open(f"{src_dir}/olc-ktapos.mjs.txt").read()
+head_end = src.index("const READS = () => [")
+reads_end = src.index("const typeChange = async tag =>")
+new_reads = '''const bigItem = () => app.store.get("SELECT item_id AS id FROM stock_moves GROUP BY item_id ORDER BY COUNT(*) DESC LIMIT 1")?.id || "";
+const bigCase = () => app.store.get("SELECT case_key AS k FROM payments GROUP BY case_key ORDER BY COUNT(*) DESC LIMIT 1")?.k || "";
+const R = "from=2026-01-01&to=2027-12-31";
+const READS = () => [
+  // KTA-POS2 — rolü süzen okuyucular (görev metni HIZ): Stok Listesi, stok kartı, Stok Değerleme, Rapor Merkezi stok raporları, kayıt tahsilatı raporu, Kasa raporları,
+  // Banka › POS, Mutabakat tam tarama; ayrıca değişen Ana Defter (devir POS bloğu) ve Alt Hesap Mizanı, çalışma alanı (kayıt tahsilatları), kayıt etkinliği, Kullanıcı Raporu.
+  ["stokListesi", "/api/workspace/stock?limit=5000"],
+  ["stokKarti", `/api/workspace/stock/${bigItem()}`],
+  ["stokDegerleme", "/api/workspace/financial-statements/stock-valuation?date=2026-12-31"],
+  ["stokDurumu", "/api/workspace/report-center/stok-durumu"],
+  ["stokHareketleri", `/api/workspace/report-center/stok-hareketleri?${R}`],
+  ["stokOzet", `/api/workspace/report-center/stok-ozet?${R}`],
+  ["stokKategori", "/api/workspace/report-center/stok-kategori"],
+  ["kayitTahsilatlari", `/api/workspace/report-center/kayit-tahsilatlari?${R}`],
+  ["kasaHareketleri", `/api/workspace/report-center/kasa-hareketleri?${R}`],
+  ["kasaKaynak", `/api/workspace/report-center/kasa-kaynak?${R}`],
+  ["bankaPos", "/api/workspace/bank/pos"],
+  ["mutabakat", "/api/workspace/ledger/integrity"],
+  ["anaDefter", "/api/workspace/ledger"],
+  ["altHesapMizani", "/api/workspace/bank/sub-trial"],
+  ["calismaAlani", "/api/workspace/state"],
+  ["kayitEtkinligi", `/api/workspace/cases/${encodeURIComponent(bigCase())}/activity`],
+  ["kullaniciRaporu", "/api/workspace/reports"],
+];
+'''
+s = src[:head_end] + new_reads + src[reads_end:]
+a = s.index("if (Number(process.env.OLC_POS || 0) > 0) {")
+b = s.index("// Devirli dosya (programın kendi yolu).")
+pos = '''if (Number(process.env.OLC_POS || 0) > 0) {
+  // KTA-POS2: OLC_POS=<n> — K'de bankaya geçmemiş KAYIT TAHSİLATI ve STOK SATIŞI POS'u (programın API'si): 15.10 üç taksitli (20.11 / 20.12 aktarımıyla KISMİ) ve 30.12 tek çekim.
+  const n = Number(process.env.OLC_POS);
+  const at = iso => app.config.now.set(iso);
+  const acc = body(await client.post("/api/workspace/bank/accounts", { bankName: "Ziraat Bankası", name: "Ölçüm POS Hesabı", kind: "demand", currency: "TRY", usePos: true, opening: { date: "2026-01-01", amount: "0", confirmed: true } }));
+  const posRes = await client.post("/api/workspace/bank/pos", { name: "Ölçüm POS", bankAccountId: acc?.id, kind: "physical", providerKind: "bank", tax: "bsmv_incl", valorRule: "business", valorDays: 2, installmentPayout: "monthly", provisionDays: 0, refundCommission: "proportional", validFrom: "2026-01-01", rates: [{ installments: 1, rate: "2,5" }, { installments: 3, rate: "3,5" }] });
+  const posId = app.store.get("SELECT id FROM pos_terminals WHERE name = 'Ölçüm POS'")?.id;
+  const cases = app.store.all("SELECT case_key AS k, MAX(case_title) AS t FROM payments GROUP BY case_key ORDER BY case_key LIMIT ?", n).map(row => ({ ...row }));
+  const stockList = body(await client.get("/api/workspace/stock?limit=5000"));
+  const items = (stockList?.items || []).filter(item => item.kind !== "service" && Number(item.qty) >= 10).slice(0, n).map(item => item.id);
+  const tally = {};
+  const note = (kind, res) => {
+    const t = (tally[kind] ||= { ok: 0, red: 0, ilk: "" });
+    if (res.status === 200) t.ok += 1;
+    else {
+      t.red += 1;
+      t.ilk ||= `${res.status} ${JSON.stringify(res.data).slice(0, 200)}`;
+    }
+  };
+  const kayit = (i, date, inst) => client.post(`/api/workspace/cases/${encodeURIComponent(cases[i % cases.length].k)}/payments`, { amount: String(300 + i), date, method: "card", posId, posInstallments: inst, note: "POS", caseTitle: cases[i % cases.length].t || "Kayıt" });
+  const stok = (i, date, inst) => client.post(`/api/workspace/stock/${items[i % items.length]}/moves`, { kind: "out", qty: "1", unitPrice: String(200 + i), pay: "cash", method: "card", posId, posInstallments: inst, date, note: "POS satış" });
+  at("2026-10-15T10:00:00+03:00");
+  for (let i = 0; i < n; i += 1) note("kayitKismi", await kayit(i, "2026-10-15", 3));
+  for (let i = 0; i < n; i += 1) note("stokKismi", await stok(i, "2026-10-15", 3));
+  for (const day of ["2026-11-20", "2026-12-20"]) {
+    at(`${day}T23:00:00+03:00`);
+    note("aktarim", await client.post("/api/workspace/bank/settle", { posId }));
+  }
+  at("2026-12-30T10:00:00+03:00");
+  for (let i = 0; i < n; i += 1) note("kayit", await kayit(i, "2026-12-30", 1));
+  for (let i = 0; i < n; i += 1) note("stok", await stok(i, "2026-12-30", 1));
+  at("2027-01-10T12:00:00+03:00");
+  out.pos = { hesap: Boolean(acc?.id), posStatus: posRes.status, kayitSayisi: cases.length, urunSayisi: items.length, tally, bekleyen: app.store.get("SELECT COUNT(*) AS n FROM pos_sales s WHERE s.date <= ? AND EXISTS (SELECT 1 FROM pos_items i WHERE i.sale_id = s.id AND (i.status = 'pending' OR i.settled_on > ?))", K, K).n, kismi: app.store.get("SELECT COUNT(*) AS n FROM pos_sales s WHERE s.date <= ? AND EXISTS (SELECT 1 FROM pos_items i WHERE i.sale_id = s.id AND i.status = 'settled' AND i.settled_on <= ?) AND EXISTS (SELECT 1 FROM pos_items i WHERE i.sale_id = s.id AND i.status = 'pending')", K, K).n };
+  console.log(`POS ekleme: ${JSON.stringify(out.pos)}`);
+}
+'''
+s = s[:a] + pos + s[b:]
+old_iz = '''    out.posIz = app.store.get("SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'table' AND name = 'account_entries' AND sql LIKE '%devir_role%'")?.n ? app.store.get("SELECT COUNT(*) AS n FROM account_entries WHERE devir_role = 'pos'").n : null;'''
+assert s.count(old_iz) == 1
+new_iz = '''    const colOf = (t, c) => app.store.all(`PRAGMA table_info(${t})`).some(row => row.name === c);
+    out.posIz = { payments: colOf("payments", "devir_role") ? app.store.get("SELECT COUNT(*) AS n FROM payments WHERE devir_role = 'pos'").n : null, stock_moves: colOf("stock_moves", "devir_role") ? app.store.get("SELECT COUNT(*) AS n FROM stock_moves WHERE devir_role = 'pos'").n : null, account_entries: app.store.get("SELECT COUNT(*) AS n FROM account_entries WHERE devir_role = 'pos'").n };
+    console.log(`yeni yılda POS izi: ${JSON.stringify(out.posIz)}`);
+    // Devri Yenile (rolü bilen silme yolu) — takastan sonra aynı K ile.
+    {
+      const s2 = performance.now();
+      const rn = await start(process.env.OLC_YENILE_URL || "/api/admin/devir/yenile", { company: "sirket-001" });
+      const rj = rn?.id ? await poll(`${process.env.OLC_YENILE_URL || "/api/admin/devir/yenile"}/${rn.id}`, 1_800_000) : { state: `başlamadı ${JSON.stringify(rn).slice(0, 300)}` };
+      out.yenileMs = Math.round(performance.now() - s2);
+      out.yenileState = rj.state;
+      console.log(`Devri Yenile ${rj.state} ${out.yenileMs} ms · ${JSON.stringify(rj.nedenler || rj.error || "").slice(0, 600)}`);
+    }'''
+s = s.replace(old_iz, new_iz)
+old_open = "let { app, client } = await open();"
+assert s.count(old_open) == 1
+s = s.replace(old_open, "const openStart = performance.now();\nlet { app, client } = await open();\nconsole.log(`açılış (göç dahil) ${Math.round(performance.now() - openStart)} ms · sürüm ${app.store.get(\"PRAGMA user_version\").user_version}`);")
+s = "// KTA-POS2 hız — KTA-POS'un olc-ktapos.mjs'inden (docs/kanit/2026-12-10/ktapos-hiz/) uyarlandı (uyarla.py): okumalar rolü süzen stok / kayıt okuyucuları; OLC_POS kayıt tahsilatı + stok satışı; Devri Yenile; açılış (göç) süresi.\n" + s
+open(f"{out_dir}/olc-ktapos2.mjs", "w").write(s)
+h = open(f"{src_dir}/hiz.sh.txt").read()
+for a2, b2 in [("B=/root/destek-ortam/ktapos/hiz", "B=/root/destek-ortam/ktapos2/hiz"), ("ESKI=/root/destek-ortam/ktapos-eski", "ESKI=/root/destek-ortam/ktapos2/eski"),
+               ("YENI=/home/user/ofis---y-netimi/.claude/worktrees/agent-a382ea635e0d78d34", "YENI=/home/user/ofis---y-netimi/.claude/worktrees/agent-a0503a9749c6e7c2a"),
+               ("/root/destek-ortam/ktapos-tmp", "/root/destek-ortam/ktapos2/tmp"), ("V=/root/destek-ortam/ktapos-veri", "V=/root/destek-ortam/ktapos2/veri"),
+               ("olc-ktapos.mjs", "olc-ktapos2.mjs"), ("# KTA-POS hız", "# KTA-POS2 hız (KTA-POS hiz.sh'tan)")]:
+    assert h.count(a2) >= 1, a2
+    h = h.replace(a2, b2)
+open(f"{out_dir}/hiz.sh", "w").write(h)
+open(f"{out_dir}/ozet.py", "w").write(open(f"{src_dir}/ozet.py.txt").read())
+print("tamam")

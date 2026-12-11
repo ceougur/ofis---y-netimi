@@ -1,0 +1,100 @@
+{
+ "K": "2025-12-31",
+ "today": "2026-10-10",
+ "sirket": "002",
+ "yukBasta": "0.42 1.94 1.81 1/138 3275",
+ "yukSonda": "0.70 1.88 1.79 1/142 3305",
+ "toplamGeriAlMs": 3797,
+ "durum": "done",
+ "nedenler": [],
+ "uyarilar": [],
+ "onBilgiNedenleri": [],
+ "sonrakiKayit": {
+  "toplam": 0,
+  "eklenen": 0,
+  "degisen": 0,
+  "silinen": 0
+ },
+ "asamalar": [
+  {
+   "asama": "on-bilgi",
+   "ms": 1199,
+   "olayDongusuEnCokMs": 14,
+   "p99Ms": 14
+  },
+  {
+   "asama": "baslat",
+   "ms": 342,
+   "olayDongusuEnCokMs": 11,
+   "p99Ms": 11
+  },
+  {
+   "asama": "geri-al-kip",
+   "ms": 123,
+   "olayDongusuEnCokMs": 11,
+   "p99Ms": 11
+  },
+  {
+   "asama": "geri-al-yedek",
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "geri-al-alan",
+   "ms": 193,
+   "olayDongusuEnCokMs": 10,
+   "p99Ms": 10
+  },
+  {
+   "asama": "geri-al-sayim",
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "geri-al-gunluk",
+   "ms": 217,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "geri-al-geri-yukle",
+   "ms": 2,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "geri-al-kayit",
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "geri-al-arsiv",
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "geri-al-belgeler",
+   "ms": 5,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "geri-al-iz",
+   "ms": 179,
+   "olayDongusuEnCokMs": 12,
+   "p99Ms": 12
+  },
+  {
+   "asama": "ilk-okuma",
+   "ms": 1536,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  }
+ ],
+ "acilisMs": null,
+ "acilisSonrasi": null
+}

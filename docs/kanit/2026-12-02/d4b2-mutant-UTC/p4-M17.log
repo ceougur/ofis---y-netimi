@@ -1,0 +1,105 @@
+TAP version 13
+# Subtest: D4b tur 2 — yeniden denemeli taşıma / silme (moveIntoPlace deseni)
+    # Subtest: geçici EPERM üç kez: dördüncü denemede taşınır; beklemeler artan (100, 200, 300 ms), koruyucu her denemeden ÖNCE
+    ok 1 - geçici EPERM üç kez: dördüncü denemede taşınır; beklemeler artan (100, 200, 300 ms), koruyucu her denemeden ÖNCE
+      ---
+      duration_ms: 4.695139
+      type: 'test'
+      ...
+    # Subtest: altı deneme de EPERM: hata (deneme sayısı ve işlem adıyla), dosya yerinde; kalıcı hata (ENOENT) ilk denemede; koruyucu fırlatırsa taşınmaz
+    ok 2 - altı deneme de EPERM: hata (deneme sayısı ve işlem adıyla), dosya yerinde; kalıcı hata (ENOENT) ilk denemede; koruyucu fırlatırsa taşınmaz
+      ---
+      duration_ms: 2.26958
+      type: 'test'
+      ...
+    # Subtest: silme: EBUSY / ENOTEMPTY yeniden denenir; klasör tamamen gider
+    ok 3 - silme: EBUSY / ENOTEMPTY yeniden denenir; klasör tamamen gider
+      ---
+      duration_ms: 2.950457
+      type: 'test'
+      ...
+    # Subtest: GERÇEK tutamak: dosya açıkken taşıma denenir, tutamak 150 ms sonra kapanır — taşıma tamamlanır (Windows'ta yeniden denemeyle, Linux'ta ilk denemede)
+    ok 4 - GERÇEK tutamak: dosya açıkken taşıma denenir, tutamak 150 ms sonra kapanır — taşıma tamamlanır (Windows'ta yeniden denemeyle, Linux'ta ilk denemede)
+      ---
+      duration_ms: 1.616214
+      type: 'test'
+      ...
+    # Subtest: canlının yerine geçme (swapInRestoredFileAsync): -wal / -shm silme ve ad değişimi yeniden denemeli; eşzamanlı sürüm (açılış) de yeniden dener
+    ok 5 - canlının yerine geçme (swapInRestoredFileAsync): -wal / -shm silme ve ad değişimi yeniden denemeli; eşzamanlı sürüm (açılış) de yeniden dener
+      ---
+      duration_ms: 3.29967
+      type: 'test'
+      ...
+    1..5
+ok 1 - D4b tur 2 — yeniden denemeli taşıma / silme (moveIntoPlace deseni)
+  ---
+  duration_ms: 16.757628
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — takasta zorla EPERM (uçtan uca)
+    # Subtest: geçici kilit (arşivin taşınması 3 kez EPERM): devir tamam, arşiv adımı 4. denemede
+    ok 1 - geçici kilit (arşivin taşınması 3 kez EPERM): devir tamam, arşiv adımı 4. denemede
+      ---
+      duration_ms: 3290.347602
+      type: 'test'
+      ...
+    # Subtest: geçici kilit (canlının ad değişimi 2 kez EPERM): devir tamam, canlı adımı 3. denemede, canlı = doğrulanan kopya
+    ok 2 - geçici kilit (canlının ad değişimi 2 kez EPERM): devir tamam, canlı adımı 3. denemede, canlı = doğrulanan kopya
+      ---
+      duration_ms: 1947.475053
+      type: 'test'
+      ...
+    # Subtest: kalıcı kilit (canlının ad değişimi 6 kez EPERM): 'Devir Dosyası Kullanımda', canlı ESKİ hâlinde, yerleşen arşiv kaldırılmış arşivlere taşındı, kayıt yok, kip kapandı
+    ok 3 - kalıcı kilit (canlının ad değişimi 6 kez EPERM): 'Devir Dosyası Kullanımda', canlı ESKİ hâlinde, yerleşen arşiv kaldırılmış arşivlere taşındı, kayıt yok, kip kapandı
+      ---
+      duration_ms: 3188.740236
+      type: 'test'
+      ...
+    # Subtest: boş alan: 001'in takası 5 × dosya ister (açılışta güvenlik yedeği + hazırlık kopyası), 002'ninki 3 ×; 4 × yer varken 001 DURUR (Diskte Yer Yok), 002 devredilir
+    not ok 4 - boş alan: 001'in takası 5 × dosya ister (açılışta güvenlik yedeği + hazırlık kopyası), 002'ninki 3 ×; 4 × yer varken 001 DURUR (Diskte Yer Yok), 002 devredilir
+      ---
+      duration_ms: 2050.450301
+      type: 'test'
+      location: '/dev/shm/d4b2-mut/kod/test/devir-d4b2-dosya.test.mjs:198:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        'done' !== 'stopped'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'stopped'
+      actual: 'done'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4b2-mut/kod/test/devir-d4b2-dosya.test.mjs:209:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 001 hazırlığının taşınması kalıcı kilitli: hazırlık yazılmaz, arşiv yerleşmez, kayıt eklenmez
+    ok 5 - 001 hazırlığının taşınması kalıcı kilitli: hazırlık yazılmaz, arşiv yerleşmez, kayıt eklenmez
+      ---
+      duration_ms: 2803.839727
+      type: 'test'
+      ...
+    1..5
+not ok 2 - D4b tur 2 — takasta zorla EPERM (uçtan uca)
+  ---
+  duration_ms: 13281.533358
+  type: 'suite'
+  location: '/dev/shm/d4b2-mut/kod/test/devir-d4b2-dosya.test.mjs:149:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 10
+# suites 2
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14026.187606

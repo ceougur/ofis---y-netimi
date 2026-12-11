@@ -1,0 +1,254 @@
+{
+ "kok": "/root/destek-ortam/g1/eski",
+ "fikstur": "v249-g1-251.sqlite.gz",
+ "tz": "UTC",
+ "adimlar": [
+  {
+   "ad": "cari-mizani-2026-06-30",
+   "ok": true,
+   "goruntu": "01-cari-mizani-2026-06-30.png",
+   "donem": "01.01.2026 – 30.06.2026",
+   "basliklar": [
+    "Cari No",
+    "Cari",
+    "Tür",
+    "Devir",
+    "Borç",
+    "Alacak",
+    "Bakiye",
+    "Durum"
+   ],
+   "satir": [
+    [
+     "1",
+     "Haziran Öğrencisi",
+     "Müşteri",
+     "₺0,00",
+     "₺2.400,00",
+     "₺600,00",
+     "₺1.800,00",
+     "Borçlu"
+    ]
+   ],
+   "toplam": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "₺0,00",
+     "₺2.400,00",
+     "₺600,00",
+     "₺1.800,00",
+     "Borçlu"
+    ]
+   ],
+   "pdf": {
+    "dosya": "cari-mizani-2026-06-30.pdf",
+    "durum": 200,
+    "tur": "application/pdf"
+   },
+   "excel": {
+    "dosya": "cari-mizani-2026-06-30.xlsx",
+    "durum": 200,
+    "tur": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+   }
+  },
+  {
+   "ad": "cari-mizani-2026-11-30",
+   "ok": true,
+   "goruntu": "02-cari-mizani-2026-11-30.png",
+   "donem": "01.01.2026 – 30.11.2026",
+   "basliklar": [
+    "Cari No",
+    "Cari",
+    "Tür",
+    "Devir",
+    "Borç",
+    "Alacak",
+    "Bakiye",
+    "Durum"
+   ],
+   "satir": [
+    [
+     "1",
+     "Haziran Öğrencisi",
+     "Müşteri",
+     "₺0,00",
+     "₺2.400,00",
+     "₺600,00",
+     "₺1.800,00",
+     "Borçlu"
+    ]
+   ],
+   "toplam": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "₺0,00",
+     "₺2.400,00",
+     "₺600,00",
+     "₺1.800,00",
+     "Borçlu"
+    ]
+   ],
+   "pdf": {
+    "dosya": "cari-mizani-2026-11-30.pdf",
+    "durum": 200,
+    "tur": "application/pdf"
+   },
+   "excel": {
+    "dosya": "cari-mizani-2026-11-30.xlsx",
+    "durum": 200,
+    "tur": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+   }
+  },
+  {
+   "ad": "cari-mizani-2026-12-31",
+   "ok": true,
+   "goruntu": "03-cari-mizani-2026-12-31.png",
+   "donem": "01.01.2026 – 31.12.2026",
+   "basliklar": [
+    "Cari No",
+    "Cari",
+    "Tür",
+    "Devir",
+    "Borç",
+    "Alacak",
+    "Bakiye",
+    "Durum"
+   ],
+   "satir": [
+    [
+     "1",
+     "Haziran Öğrencisi",
+     "Müşteri",
+     "₺0,00",
+     "₺2.400,00",
+     "₺600,00",
+     "₺1.800,00",
+     "Borçlu"
+    ]
+   ],
+   "toplam": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "₺0,00",
+     "₺2.400,00",
+     "₺600,00",
+     "₺1.800,00",
+     "Borçlu"
+    ]
+   ],
+   "pdf": {
+    "dosya": "cari-mizani-2026-12-31.pdf",
+    "durum": 200,
+    "tur": "application/pdf"
+   },
+   "excel": {
+    "dosya": "cari-mizani-2026-12-31.xlsx",
+    "durum": 200,
+    "tur": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+   }
+  },
+  {
+   "ad": "hesap-mizani-2026-06-30",
+   "ok": true,
+   "goruntu": "04-hesap-mizani-2026-06-30.png",
+   "donem": "01.01.2026 – 30.06.2026",
+   "basliklar": [
+    "Hesap",
+    "Hesap Adı",
+    "Devir",
+    "Borç",
+    "Alacak",
+    "Bakiye",
+    "Yön"
+   ],
+   "satir120": [
+    [
+     "120",
+     "Alıcılar (Müşteri Carileri)",
+     "₺0,00",
+     "₺2.400,00",
+     "₺0,00",
+     "₺2.400,00",
+     "Borç"
+    ]
+   ]
+  },
+  {
+   "ad": "cari-ekstre-kilitli-donem",
+   "ok": true,
+   "goruntu": "05-cari-ekstre-kilitli-donem.png",
+   "donem": "01.01.2026 – 30.11.2026",
+   "basliklar": [
+    "Tarih",
+    "İşlem",
+    "Açıklama",
+    "Borç",
+    "Alacak",
+    "Bakiye"
+   ],
+   "satirlar": [
+    [
+     "01.01.2026",
+     "Devir",
+     "Dönem başı bakiye",
+     "",
+     "",
+     "₺0,00"
+    ],
+    [
+     "15.06.2026",
+     "Taksit Planı",
+     "Haziran Öğrencisi · 4 taksit",
+     "₺2.400,00",
+     "",
+     "₺2.400,00 B"
+    ],
+    [
+     "15.06.2026",
+     "Açılış (devir) · 1. taksit",
+     "Excel'de ödenmiş (açılış)",
+     "",
+     "₺600,00",
+     "₺1.800,00 B"
+    ]
+   ],
+   "toplam": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "₺2.400,00",
+     "₺600,00",
+     ""
+    ]
+   ],
+   "pdf": {
+    "dosya": "cari-ekstre-kilitli-donem.pdf",
+    "durum": 200,
+    "tur": "application/pdf"
+   },
+   "excel": {
+    "dosya": "cari-ekstre-kilitli-donem.xlsx",
+    "durum": 200,
+    "tur": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+   }
+  },
+  {
+   "ad": "cari-karti",
+   "ok": true,
+   "goruntu": "06-cari-karti.png",
+   "metin": "×\nOPERASYON\nCari\n← Liste\nNo 1\nHaziran Öğrencisi\nMüşteri\nGrupsuz\n+ Tahsilat\nBorç Yaz\nAlacak Yaz\n− Ödeme\n+ Taksit Planı\nCari Ekstre - PDF\nYazdır\nAyrıntılı Ekstre\nDüzenle\nPasife Al\nSil\nSilinemez: Bu carinin 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).\nSatış Faturası\nBu cariye satış, hizmet ya da makbuz\nAlış Faturası\nBu cariden mal, hizmet ya da gider alışı\nCARİ NO\n1\nTÜR\nMüşteri\nGRUP\n—\nTELEFON\n—\nE-POSTA\n—\nKAYIT TARİHİ\n15.06.2026\nADRES\n—\nTABLODAKİ KAYIT\nBağlı değil · Düzenle ile bağlayın\nKARTI AÇAN\nOfis yöneticisi · 20.11.2026\nBİLGİ NOTU\nNot yok. Düzenle ile ekleyin.\n₺2.400,00\nBorç Toplamı\n₺600,00\nAlacak Toplamı · Tahsil ₺0,00\n₺1.800,00\nBakiye · Borçlu\n₺1.800,00\nTaksitten Kalan (bakiyeye dahil)\n₺1.800,00\nGecikmiş Borç · 3 kalem\nFATURALAR\n0\nTümünü Gör\nBu carinin faturası yok. Üstteki Satış Faturası ya da Alış Faturası ile kesin.\nTAKSİT KARTLARI\n1\nNO\tKART\tTOPLAM\tÖDENEN\tKALAN\tDURUM\n1\t\nHaziran Öğrencisi\n4 taksit · sıradaki 15.08.2026\n\t₺2.400,00\t₺600,00\t₺1.800,00\t3 taksit gecikti\nŞÜPHELİ ALACAK\n0\nŞüpheli Alacağa Al\nŞüpheli alacak yok. Tahsili şüpheli hâle gelen borç (karşılıksız çek, protestolu senet, dava, icra) Şüpheli Alacağa Al ile 128 hesabına alınır; bakiye değişmez, tahsilat önce şüpheliden düşer.\nHAREKETLER\n2\nTümü 2\nBorç 1\nAlacak 1\nTahsilat / Ödeme 0\nTaksit 2\nTARİH\tİŞLEM\tBORÇ\tALACAK\tBAKİYE\t\n15.06.2026\t\nTaksit Planı\nHaziran Öğrencisi · 4 taksit\n\t₺2.400,00\t\t₺2.400,00\nBorçlu\n\t↗\n15.06.2026\t\nAçılış (devir) · 1. taksit\nExcel'de ödenmiş (açılış)\n\t\t₺600,00\t₺1.800,00\nBorçlu\n\t↗\n\tToplam\t₺2.400,00\t₺600,00\t\t\nListeye Dön\nKapat"
+  }
+ ],
+ "errors": [],
+ "cari": {
+  "id": "account-40dd666a-7b32-4566-9fc4-aefc3f1af85e",
+  "name": "Haziran Öğrencisi"
+ }
+}

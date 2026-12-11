@@ -1,0 +1,38 @@
+{
+  "ad": "d5t2-e2e-yenile-eski-ist",
+  "komut": "node test/e2e/senaryo-d5t2-yenile.mjs",
+  "commit": "e90d0207da9a59cca93ce8b8b1f7caab5873dc07",
+  "dal": "worktree-agent-a7d92c4a2743f87d9",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T07:14:42.478Z",
+  "sure_sn": 35.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 5,
+    "gecen": 4,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "beklenmeyen: page.waitForSelector: Timeout 30000ms exceeded.",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d5t2/kanit/2026-12-05/d5t2-e2e-yenile-eski-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7d92c4a2743f87d9",
+  "ham_cikti_sha256": "fb65bcc9c2ab143f394cf8fd5cc787fd2a82425a34c6a423bc4632a7bbcd4a83",
+  "ham_cikti_bayt": 702
+}

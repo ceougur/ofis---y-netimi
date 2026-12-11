@@ -1,0 +1,30 @@
+kod /dev/shm/sa-k4a · TZ UTC · bugün 2026-11-10T12:00:00+03:00 · kilit (başta) 2025-12-31
+1) Kural Farkı ön izleme: disabled false · tarih 2026-01-01 · tutar 2230000
+   fiş yazıldı: 200 · no 2026-1 · tarih 2026-01-01 · kimlik lv-f1f25e76-d7a8-458d-bc40-4caa732cecdd
+2) kilit ileri
+  PUT kilit 2026-03-31: 200  → kilit 2026-03-31
+3) devir ön izlemesi (kilit 31.03.2026, fiş 01.01.2026 etkin)
+  ÖN İZLEME (kilit 31.03.2026) durum done · durdurur: kural-farki-fis-yeni-yilda
+    [kural-farki-fis-yeni-yilda] Kural Farkı Fişi Yeni Yılda
+      neOldu: Kural Farkı Düzeltme Fişi Fiş 2026-000001 (01.01.2026, 22.300,00 TL) yeni yılın içinde yazılmış; düzelttiği fark 2025 ve öncesindeki kayıtlara ait.
+      adım 1: Yönetim › Sistem › Kural Farkı Düzeltme'de bu fişi Ters Kaydet ile geri alın.
+      adım 2: Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2025 yazıp Kilitle'yi seçin (kilit geriye alınır).
+      adım 3: Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2025, tutarı 22.300,00 TL).
+      adım 4: Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 31.03.2026 yazıp Kilitle'yi seçin.
+      adım 5: Dondurma bitince Ön İzleme'yi yeniden başlatın.
+4) Ters Kaydet (kilit 2026-03-31): 409 period-locked · {"ok":false,"error":"Ters Kayıt Fişi 01.01.2026 tarihli; 31.03.2026 ve öncesi kapatılmış (kilitli) dönemdir.","code":"period-locked","lockedUntil":"2026-03-31"}
+5) kilit fişin düzelttiği güne geri (fiş etkin)
+  PUT kilit 2025-12-31: 200  → kilit 2025-12-31
+  ÖN İZLEME (kilit 31.12.2025) durum done · durdurur: kural-farki-fis-yeni-yilda
+    [kural-farki-fis-yeni-yilda] Kural Farkı Fişi Yeni Yılda
+      neOldu: Kural Farkı Düzeltme Fişi Fiş 2026-000001 (01.01.2026, 22.300,00 TL) yeni yılın içinde yazılmış; düzelttiği fark 2025 ve öncesindeki kayıtlara ait.
+      adım 1: Yönetim › Sistem › Kural Farkı Düzeltme'de bu fişi Ters Kaydet ile geri alın.
+      adım 2: Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2025 yazıp Kilitle'yi seçin (kilit geriye alınır).
+      adım 3: Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2025, tutarı 22.300,00 TL).
+      adım 4: Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 31.12.2025 yazıp Kilitle'yi seçin.
+      adım 5: Dondurma bitince Ön İzleme'yi yeniden başlatın.
+6) Ters Kaydet (kilit 2025-12-31): 200 
+7) iletideki adımlarla devam: kilit 30.12.2025
+  PUT kilit 2025-12-30: 200  → kilit 2025-12-30
+   Kural Farkı ön izleme: disabled false · tarih 2025-12-31 · tutar 2230000
+bitti

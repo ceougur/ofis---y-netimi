@@ -1,0 +1,32 @@
+{
+  "ad": "sur7-disi-taban-Istanbul",
+  "komut": "node /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/sur7d/taban/test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo s01-satis-tahsilat-nakit,s02-ihracat-tevkifat,s03-alis-stok-tevkifat-havale,s05-iadeler,s06-esmm-gelen-smm,s07-duzenle-iptal-sil-kilit,s08-pos-kg6,s09-cek-senet-alinan,s10-cek-senet-verilen,s100-s68-bagsiz-odeme-vade-sirasi,s101-s72-soz-gunu,s102-s73-soz-butun-borc,s103-s79-olagan-bag-cari,s104-s80-formdaki-pesin-cari,s105-s81-olagan-normal-cari-siniri,s106-s83-alis-formundaki-pesin-odeme-cari,s107-s84-formdaki-pesin-bagi,s108-s85-normal-cari-tutar-tarih,s109-s85-geri-yuklenmis-cari-tutar,s11-kasa-carisiz-kg3,s110-s179-hesapsiz-sinir-en-gec-acilis,s111-s174-s180-kural-farki-kendi-yilinda,s112-s181-bagli-tahsilat-120-siniri,s113-s87-r8-geri-alma,s114-a2-kural-gecis-gunu,s115-a3-kg7-kdv-indirim-donemi,s116-a4-s189-s190-sinir,s117-a5-s192-tek-kuyruk-payi,s118-a1-s200-elle-once-sonra-fatura,s119-a2-s210-s211-kart-kapanir,s12-banka-islemleri,s120-a3-s213-acik-faturalar-supheli,s121-a5-s220-kart-kapat-onceden-gecikmis,s13-kart-kredi-ters-bakiye,s136b-kd2-mahsup-k-oncesi-alis-devirsiz,s138b-kd2-mahsup-k-oncesi-satis-devirsiz,s14-kdv-mahsup-360,s144-kd3-pos-iadesi-tahsilati-azaltir,s146b-kd3-bm5-k-sonrasi-kart-kapat-devirsiz,s149c-kd3-st51-bakiye-sifir-devirsiz,s15-supheli-alacak,s153-kd3-kalemsiz-iade-miktari,s16-stok-modulu-kg2-kg11,s17-cari-duzeltme-kg16,s18-acilislar-eslestirme,s19-taksit-kg5,s20-ters-bakiye-avans-ayni-ad,s30-kilit-kural-farki-kg15,s33-gecikmis-b1,s35-banka-ters-kayit,s36-yuvarlama-kg2-ic-yuzde,s37-kart-borcuna-aktar,s38-cari-tur-degistir,s40-s1-vadesiz-gecikmis,s41-s2-vade-sirasi,s42-s3-supheli-hatirlatma,s43-s4-mahsuptan-sonra-ters,s44-s5-iptalde-avans,s49-m7-kural-farki-671-681,s51-m1e-mevcut-borc-karti,s52-k3-supheli-caride-alacak-satirlari,s53-kasa-acilis-duzelt-fatura-sil-geri-yukle,s54-r1-ayni-gun-borc-once,s55-r2-bag-kendi-tarihinde,s57-r4-kart-kucultme,s58-r9-kartli-fatura-sil-iptal,s59-r5-ayni-kisi-alis-satis,s60-r6-kart-kapat-borcta-kalir,s61-r20-karsiliksiz-fatura-vadesi,s62-r16-127-ters-bakiye,s64-s12-kasa-acilistan-once,s65-m1f-vade-gunu,s67-s19-kilit-ilerletme,s68-s14-supheli-caride-bagli-cek,s69-s15-kartli-fatura-iptal,s70-s20-silinenlerden-geri-yukle-kasa,s71-s20-yedekten-eski-veri-kasa,s74-s25-ab-kismi-ve-fazla,s75-s25-c-nakit-havale-pos,s76-s26-geri-yuklenen-kasa-tutar-duzelt,s77-s27-pos-valor-yarim-gun,s78-s39-kart-iade-supheli,s79-s40-geri-yuklenen-kasa-tutar-disi-alan,s80-s44-geri-yuklenen-kasa-fatura-bagi,s81-s44-geri-yuklenen-kasa-taksit-normal-cari,s82-s45-bagli-geri-yuklenen-kayit-cari,s83-s47-b6-acilis-olabilir-bekleyis,s84-s48-carisiz-acilis-evraki-karsiliksiz,s85-s49-formdan-carisiz-evrak,s86-s50-tek-kuyruk-kart-taksiti,s87-s51-geri-alinan-acilis,s88-s52-odeme-sozu,s89-s53-kilitsiz-gecmis-yil,s90-s53-kilitli-gecmis-yil,s91-b5-kg5-yukleme-yerel-gunu,s92-b11-kasa-acilis-oncesi-duzeltme,s94-s54-ayni-duzeltmede-bag-cari,s95-s55-bag-hedefi-sonra,s96-s56-s44-normal-cari-siniri,s97-s57-olagan-bagli-kayit-cari,s98-s65-acilis-ortada,s99-s66-formdan-carisiz-evrak-karsiliksiz --tz Europe/Istanbul --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/sur7d/cikti-disi-taban-Istanbul --paralel 2 --program /home/user/ofis---y-netimi/.claude/worktrees/agent-a043f1e9b45a552f7",
+  "commit": "93ece6ed0f218d3fc98f9fca5ea76f329496c362",
+  "dal": "worktree-agent-a043f1e9b45a552f7",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T00:19:36.331Z",
+  "sure_sn": 90.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2657,
+    "gecen": 2583,
+    "basarisiz": 17,
+    "iptal": 0,
+    "atlanan": 57
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 17 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/sur7d/kanit/2026-12-03/sur7-disi-taban-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a043f1e9b45a552f7",
+  "ham_cikti_sha256": "7620ed24c4810a6aa7ea33457c53cbb76ca42d5d531a317bdd72b54a65ee4808",
+  "ham_cikti_bayt": 57934
+}

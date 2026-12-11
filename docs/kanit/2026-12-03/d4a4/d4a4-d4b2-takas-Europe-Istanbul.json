@@ -1,0 +1,32 @@
+{
+  "ad": "d4a4-d4b2-takas-Europe-Istanbul",
+  "komut": "node --test --test-concurrency=1 test/devir-d4b2-takas.test.mjs",
+  "commit": "3662510ceac5d977834173df5028a2207c38061f",
+  "dal": "worktree-agent-a5fbefeee124cef9b",
+  "kirli": 1,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T09:57:31.748Z",
+  "sure_sn": 14.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 6,
+    "gecen": 6,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a4/kanit/2026-12-03/d4a4-d4b2-takas-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5fbefeee124cef9b",
+  "ham_cikti_sha256": "49f0f54409022d175e216cee11d0c9e0ffa25663fe0883d6fa83a1b3ac3e3d4f",
+  "ham_cikti_bayt": 4777
+}

@@ -1,0 +1,24 @@
+#!/bin/bash
+# İş 4 (B6) yeni test bu tur + taban (iki TZ); İş R: BKT-3 e2e'nin yeni beklentisi bu turda UTC ve tabanda (kırmızı beklenir); İş 1 komşu denemesi (nakit akışı) taban + yeni.
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb
+E=/dev/shm/d4a11-eski
+K=$SP/d4a11/betik/kos.sh
+cp $W/test/devir-d4a11-alt-mizan.test.mjs $E/test/devir-d4a11-alt-mizan.test.mjs
+for tz in UTC Europe/Istanbul; do t=${tz//\//_}
+  timeout -k 5 900 bash $K d4a11-4-yeni-$t $W $tz node --test --test-concurrency=1 test/devir-d4a11-alt-mizan.test.mjs 2>&1 | grep -E "\[kanit\] d4a11" | cut -c1-200
+  timeout -k 5 900 bash $K d4a11-4-eski-$t $E $tz node --test --test-concurrency=1 test/devir-d4a11-alt-mizan.test.mjs 2>&1 | grep -E "\[kanit\] d4a11" | cut -c1-200
+done
+rm $E/test/devir-d4a11-alt-mizan.test.mjs
+EKRAN_DIR=$SP/d4a11/ekran/bkt3-yeni-UTC timeout -k 5 900 bash $K d4a11-r-bkt3-yeni-UTC $W UTC node test/e2e/senaryo-bkt3-canli-yukleme-252.mjs 2>&1 | grep -E "\[kanit\] d4a11" | cut -c1-200
+cp $W/test/e2e/senaryo-bkt3-canli-yukleme-252.mjs $E/test/e2e/senaryo-bkt3-canli-yukleme-252.mjs
+EKRAN_DIR=$SP/d4a11/ekran/bkt3-eski-UTC timeout -k 5 900 bash $K d4a11-r-bkt3-eski-UTC $E UTC node test/e2e/senaryo-bkt3-canli-yukleme-252.mjs 2>&1 | grep -E "\[kanit\] d4a11" | cut -c1-200
+cd $E && git checkout -- test/e2e/senaryo-bkt3-canli-yukleme-252.mjs
+for tz in UTC Europe/Istanbul; do t=${tz//\//_}
+  (cd $E && TMPDIR=/dev/shm/d4a11-tmp TZ=$tz timeout -k 5 600 bash $SP/yuk-kilit.sh node $SP/d4a11/betik/b4-sinif.mjs $E > $SP/d4a11/b4/komsu-taban-$t.txt 2>&1); echo "b4 komşu taban $t $?"
+  (cd $W && TMPDIR=/dev/shm/d4a11-tmp TZ=$tz timeout -k 5 600 bash $SP/yuk-kilit.sh node $SP/d4a11/betik/b4-sinif.mjs $W > $SP/d4a11/b4/komsu-yeni-$t.txt 2>&1); echo "b4 komşu yeni $t $?"
+  (cd $W && TMPDIR=/dev/shm/d4a11-tmp TZ=$tz timeout -k 5 600 bash $SP/yuk-kilit.sh node $SP/d4a11/betik/b6-alt.mjs $W > $SP/d4a11/b6/yeni-$t.txt 2>&1); echo "b6 yeni $t $?"
+  (cd $E && TMPDIR=/dev/shm/d4a11-tmp TZ=$tz timeout -k 5 600 bash $SP/yuk-kilit.sh node $SP/d4a11/betik/b6-alt.mjs $E > $SP/d4a11/b6/taban-$t.txt 2>&1); echo "b6 taban $t $?"
+done
+cd $E && git status -s | head -3
+echo IS-4 BITTI

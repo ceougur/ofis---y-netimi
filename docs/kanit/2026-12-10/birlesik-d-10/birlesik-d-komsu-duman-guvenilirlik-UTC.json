@@ -1,0 +1,32 @@
+{
+  "ad": "birlesik-d-komsu-duman-guvenilirlik-UTC",
+  "komut": "node test/guvenilirlik/kos.mjs --islem 500 --tohumlar 2",
+  "commit": "bf2bf136257032d5d6726ad944f1222965fdbd4d",
+  "dal": "worktree-agent-a0c9b8990fb4467ec",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T21:30:11.143Z",
+  "sure_sn": 386.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "guvenilirlik",
+    "toplam": 4,
+    "gecen": 4,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/birlesik-d/kanit-10/2026-12-10/birlesik-d-komsu-duman-guvenilirlik-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec",
+  "ham_cikti_sha256": "eaebacf17819776772b99444f22918988536211c45e8e6cc1b021282b2331586",
+  "ham_cikti_bayt": 5203
+}

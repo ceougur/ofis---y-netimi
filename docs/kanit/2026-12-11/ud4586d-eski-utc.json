@@ -1,0 +1,63 @@
+{
+  "ad": "ud4586d-eski-utc",
+  "komut": "node --test --test-reporter=tap test/ud4586d-kilit-degisimi-252.test.mjs",
+  "commit": "e8f58a9550dd2585e95d83edb6bc09ae5ac40c6c",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T11:43:17.726Z",
+  "sure_sn": 8.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 9,
+    "gecen": 3,
+    "basarisiz": 6,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 6 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "UD \\#4586 devam 3 (S-UD4586-3 = A) — Dönem Kilidi değişince kilit altında yazılmış iadenin faturasının kartı yeniden kurulur › (a) B2 — kilit kaldırılınca kart 300 / 300 / 0, gecikmiş 700 (2.5.1 sayıları)",
+      "konum": "test/ud4586d-kilit-degisimi-252.test.mjs:130:28",
+      "hata": "kilit kaldırılınca {\"db\":[90000,\"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000\"],\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bagsizPay\":[0,0,0],\"f\":60000,\"d\":10000,\"g\":[],\"bakiye\":70000,\"gecikmis\":10000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 3 (S-UD4586-3 = A) — Dönem Kilidi değişince kilit altında yazılmış iadenin faturasının kartı yeniden kurulur › (b) K2 — kilit kaldırılınca kart 600 / 300 / 300 (01.04 açık), gecikmiş 1.000 (2.5.1 sayıları)",
+      "konum": "test/ud4586d-kilit-degisimi-252.test.mjs:130:28",
+      "hata": "kilit kaldırılınca {\"db\":[90000,\"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000\"],\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bagsizPay\":[0,0,0],\"f\":60000,\"d\":70000,\"g\":[],\"bakiye\":130000,\"gecikmis\":70000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 3 (S-UD4586-3 = A) — Dönem Kilidi değişince kilit altında yazılmış iadenin faturasının kartı yeniden kurulur › (c) B2 — kilit 30.11.2026'ya geri alınınca 2.5.1 sayıları",
+      "konum": "test/ud4586d-kilit-degisimi-252.test.mjs:130:28",
+      "hata": "B2 30.11'e geri alınınca {\"db\":[90000,\"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000\"],\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bagsizPay\":[0,0,0],\"f\":60000,\"d\":10000,\"g\":[],\"bakiye\":70000,\"gecikmis\":10000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 3 (S-UD4586-3 = A) — Dönem Kilidi değişince kilit altında yazılmış iadenin faturasının kartı yeniden kurulur › (d) B2 — kilit kaldırılmış hâlde program kapanıp AYNI veriyle açılınca sayılar aynı",
+      "konum": "test/ud4586d-kilit-degisimi-252.test.mjs:130:28",
+      "hata": "B2 yeniden açılıştan sonra 2.5.1 sayıları {\"db\":[90000,\"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000\"],\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bagsizPay\":[0,0,0],\"f\":60000,\"d\":10000,\"g\":[],\"bakiye\":70000,\"gecikmis\":10000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 3 (S-UD4586-3 = A) — Dönem Kilidi değişince kilit altında yazılmış iadenin faturasının kartı yeniden kurulur › (c) K2 — kilit 30.11.2026'ya geri alınınca 2.5.1 sayıları",
+      "konum": "test/ud4586d-kilit-degisimi-252.test.mjs:130:28",
+      "hata": "K2 30.11'e geri alınınca {\"db\":[90000,\"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000\"],\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bagsizPay\":[0,0,0],\"f\":60000,\"d\":70000,\"g\":[],\"bakiye\":130000,\"gecikmis\":70000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 3 (S-UD4586-3 = A) — Dönem Kilidi değişince kilit altında yazılmış iadenin faturasının kartı yeniden kurulur › (d) K2 — kilit kaldırılmış hâlde program kapanıp AYNI veriyle açılınca sayılar aynı",
+      "konum": "test/ud4586d-kilit-degisimi-252.test.mjs:130:28",
+      "hata": "K2 yeniden açılıştan sonra 2.5.1 sayıları {\"db\":[90000,\"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000\"],\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bagsizPay\":[0,0,0],\"f\":60000,\"d\":70000,\"g\":[],\"bakiye\":130000,\"gecikmis\":70000} · + actual - expected · { (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/s/464153500745/scratchpad/kanit/2026-12-11/ud4586d-eski-utc.log",
+  "klasor": "/root/destek-ortam/ud4586d/eski-c",
+  "ham_cikti_sha256": "bab1022ef524821fb9877f6e71a705893f77565728af4cb95487a4e1dc5a2c9c",
+  "ham_cikti_bayt": 22570
+}

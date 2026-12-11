@@ -55,14 +55,14 @@
    "bil_yeni/detay/V.E/Önceki Yıl Zararı (2026)": -1180000,
    "bil_yeni/donem_net_kari": 0,
    "bil_yeni/kesin_degil": [
-    "ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS:2026-05",
     "TAMAMLANMAMIS_ACILIS"
    ],
    "bil_yeni/pasif/V.E": -1180000,
    "bil_yeni/pasif/V.F": 0,
    "devir/kapanis/sonuc": -1180000,
    "devir/yeni_acilis/100": 4970000,
-   "devir/yeni_acilis/191": 80000,
+   "devir/yeni_acilis/190": 80000,
+   "devir/yeni_acilis/191": 0,
    "devir/yeni_acilis/255": 300000,
    "devir/yeni_acilis/320|T1": -530000,
    "devir/yeni_acilis/320|T2": -800000,
@@ -82,7 +82,11 @@
    "mz_arsiv/satirlar/761/borc": 100000,
    "mz_arsiv/satirlar/770/bakiye": 0,
    "redler": [
+    "DEVIR_KDV_MAHSUBU",
     "KDV_MAHSUP_BOS"
+   ],
+   "redler/0/aylar": [
+    "2026-05"
    ]
   }
  },
@@ -177,6 +181,15 @@
    "rapor": "bilanco",
    "tarih": "2026-06-30",
    "tur": "rapor"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "devir0",
+   "tur": "devir"
+  },
+  {
+   "ay": "2026-05",
+   "tur": "kdv_mahsup"
   },
   {
    "K": "2026-12-31",

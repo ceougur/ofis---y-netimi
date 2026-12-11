@@ -1,0 +1,90 @@
+// 2.5.2 D4a TUR 9 — İş 3 ÖNERİ TESTİ (S-SUR7-2 = A'nın defter yarısı; BAŞ MİMAR KARARI GEREKİYOR — yama docs/kanit/2026-12-04/d4a9-is3/sur7-oneri.patch: lib/accounts.mjs (izinli) +
+// routes/report-center.mjs Cari Bazında Tahsilat'ın 2 satırı (YAZILMAZ listesinde)). Kabul edilirse bu dosya test/ altına (adı .txt'siz) taşınır.
+// KARAR A (BM-SORU-3 (1) AYNEN): Excel'de ödenmiş kısım Cari Ekstre / Cari Mizanı / tarihli bakiye / Vade Takip'te kartın KAYIT TARİHİ'nde; Tahsilat raporlarında YÜKLEME GÜNÜNDE.
+// Beklenen sayılar ELLE (ders 5): kart 12.000,00 Kayıt Tarihi 15.06.2026, ödenmiş 4.000,00, yükleme 03.12.2026 → 30.11.2026 bakiyesi 8.000,00 (taban 12.000,00); Cari Mizanı 01.01–30.11
+// Alacak 4.000,00 (taban 0); Aralık Devir 8.000,00 / Alacak 0 (taban 12.000,00 / 4.000,00); Tahsilat raporları Aralık 4.000,00, Haziran yok (taban AYNI).
+import assert from "node:assert/strict";
+import { after, before, describe, it } from "node:test";
+import { boot, integrityOk, must } from "./banka-210-ortak.mjs";
+import { K } from "./fixtures/devir-d4b1-ortak.mjs";
+import { devirliKur } from "./fixtures/devir-d4a-yeni-yil.mjs";
+import { yediOkuma } from "./fixtures/devir-d4a9-ortak.mjs";
+
+const HEAD = ["Ad Soyad", "Toplam", "Taksit Sayısı", "İlk Vade", "Ödenen", "Kayıt Tarihi"];
+const ROLES = { 0: "name", 1: "total", 2: "count", 3: "firstDue", 4: "paid", 5: "registered" };
+const yukle = (api, name, file) => must("Excel kartı", api.post("/api/workspace/plans/import", { matrix: [HEAD, [name, "12000", "3", "15.07.2026", "4000", "15.06.2026"]], headerAt: 0, roles: ROLES, fileName: file, linkRecords: false }));
+const idOf = (side, name) => side.store.get("SELECT p.account_id AS id FROM plans p JOIN accounts a ON a.id = p.account_id WHERE a.name = ?", name).id;
+
+describe("D4a TUR 9 — İş 3 ÖNERİ: S-SUR7-2 = A — defter Kayıt Tarihi'nde, Tahsilat raporları yükleme gününde", () => {
+  let side;
+  let tablo;
+  before(async () => {
+    side = await boot({ now: { time: "2026-12-03T10:00:00+03:00", fixed: true } });
+    await side.api.post("/api/workspace/bank/setup/dismiss", {});
+    await yukle(side.api, "Excel Müşterisi", "kart.xlsx");
+    tablo = await yediOkuma(side.api, idOf(side, "Excel Müşterisi"), "Excel Müşterisi");
+  });
+  after(async () => side?.server.close());
+
+  it("Cari Ekstre: ödenmiş satırı 15.06.2026'da; tarihli bakiye (30.11.2026) 8.000,00", t => {
+    t.diagnostic(`TABLO ${JSON.stringify(tablo)}`);
+    assert.equal(tablo.ekstreAcilisGunu, "15.06.2026");
+    assert.equal(tablo.bakiye3011, 8000);
+  });
+  it("Cari Mizanı: 01.01–30.11 Borç 12.000 / Alacak 4.000 / Bakiye 8.000; Aralık Devir 8.000, Alacak 0", () => {
+    assert.deepEqual(tablo.mizan3011, { debit: 12000, credit: 4000, closing: 8000 });
+    assert.deepEqual(tablo.mizanAralik, { opening: 8000, debit: 0, credit: 0 });
+  });
+  it("Vade Takip: açık kalemler bugünkü gibi (15.08 ve 15.09, 4.000'er)", () => {
+    assert.deepEqual(tablo.vadeTakip, [["2026-08-15", 4000], ["2026-09-15", 4000]]);
+  });
+  it("Tahsilat raporları YÜKLEME GÜNÜNDE (değişmez)", () => {
+    assert.deepEqual(tablo.cariTahsilatAralik, { acilis: 4000, toplam: 4000 });
+    assert.equal(tablo.cariTahsilatHaziran, null);
+    assert.equal(tablo.taksitTahsilatAralik, 4000);
+    assert.equal(tablo.taksitTahsilatHaziran, 0);
+    assert.equal(tablo.cariEkraniAralik?.acilis, 4000);
+  });
+  it("Mutabakat yeşil", async () => {
+    await integrityOk(side.api, "öneri");
+  });
+});
+
+describe("D4a TUR 9 — İş 3 ÖNERİ: devirli dosyada (Kayıt Tarihi K öncesi, yükleme K sonrası) devirli = devirsiz", () => {
+  let devirsiz;
+  let devirli;
+  let olcum;
+  before(async () => {
+    devirsiz = await boot({ now: { time: "2027-01-03T10:00:00+03:00", fixed: true } });
+    await devirsiz.api.post("/api/workspace/bank/setup/dismiss", {});
+    await yukle(devirsiz.api, "Ocak Yüklemesi", "ocak.xlsx");
+    const id = idOf(devirsiz, "Ocak Yüklemesi");
+    devirsiz.server.clock.set("2027-01-05T10:00:00+03:00");
+    devirli = await devirliKur(devirsiz, { K, now: { time: "2027-01-05T10:00:00+03:00", fixed: true } });
+    const oku = async s => {
+      const card = await must("cari", s.api.get(`/api/workspace/accounts/${id}`));
+      const mizan = (await must("Cari Mizanı", s.api.get("/api/workspace/overview/mizan?from=2027-01-01&to=2027-12-31&idle=1"))).rows.find(row => row.name === "Ocak Yüklemesi");
+      const tahsilat = (await must("Cari Bazında Tahsilat", s.api.get("/api/workspace/report-center/cari-tahsilat?from=2027-01-01&to=2027-01-31"))).rows.find(row => row[1] === "Ocak Yüklemesi");
+      const ekstre = await must("ekstre", s.api.get(`/api/workspace/report-center/cari-ekstre?account=${id}&from=2027-01-01&to=2027-12-31`));
+      return { bakiye: card.balance ?? card.totals?.balance, mizan: mizan ? { opening: mizan.opening, debit: mizan.debit, credit: mizan.credit, closing: mizan.closing } : null, tahsilatOcak: tahsilat ? tahsilat[5] : "", ekstreSon: ekstre.summary };
+    };
+    olcum = { devirsiz: await oku(devirsiz), devirli: await oku(devirli) };
+  });
+  after(async () => {
+    await devirli?.server.close().catch(() => {});
+    await devirsiz?.server.close().catch(() => {});
+  });
+  it("ölçüm dökümü + devirli = devirsiz (bakiye, 2027 Cari Mizanı kapanışı, ekstre dönem sonu)", t => {
+    t.diagnostic(`DEVIRLI ${JSON.stringify(olcum)}`);
+    assert.equal(olcum.devirli.bakiye, olcum.devirsiz.bakiye);
+    assert.equal(olcum.devirli.mizan?.closing, olcum.devirsiz.mizan?.closing);
+    assert.equal(olcum.devirli.mizan?.closing, 8000);
+  });
+  it("yeni yılda: Tahsilat raporu Ocak'ta 4.000 (yükleme günü) devirsiz dosyada", () => {
+    assert.equal(olcum.devirsiz.tahsilatOcak, "4.000,00 TL");
+  });
+  it("yeni yıl Mutabakat yeşil (iki dosya)", async () => {
+    await integrityOk(devirsiz.api, "devirsiz");
+    await integrityOk(devirli.api, "devirli");
+  });
+});

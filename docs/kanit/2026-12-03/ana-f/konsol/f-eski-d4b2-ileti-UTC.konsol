@@ -1,0 +1,74 @@
+TAP version 13
+# Subtest: D4b tur 2 — takasın iletileri ve bakım kapısı (DEVİR NEDEN DURDU)
+    # Subtest: takas kataloğunun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'
+    not ok 1 - takas kataloğunun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'
+      ---
+      duration_ms: 1.005507
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-ileti.test.mjs:26:3'
+      failureType: 'testCodeFailure'
+      error: 'takasın iletileri yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-ileti.test.mjs:27:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: bakım kapısının iletisi dört alanlı: şirket ve neden (devir / yenileme / geri alma), 001'in yeniden başlatma beklemesi ayrı cümle; eski cümlenin başı korunur
+    not ok 2 - bakım kapısının iletisi dört alanlı: şirket ve neden (devir / yenileme / geri alma), 001'in yeniden başlatma beklemesi ayrı cümle; eski cümlenin başı korunur
+      ---
+      duration_ms: 0.213961
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-ileti.test.mjs:51:3'
+      failureType: 'testCodeFailure'
+      error: 'bakım kapısının dört alanlı iletisi yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-ileti.test.mjs:52:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..2
+not ok 1 - D4b tur 2 — takasın iletileri ve bakım kapısı (DEVİR NEDEN DURDU)
+  ---
+  duration_ms: 3.321191
+  type: 'suite'
+  location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-ileti.test.mjs:25:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 213.954691
+
+[kanit] başarısız testler (2):
+  ✖ D4b tur 2 — takasın iletileri ve bakım kapısı (DEVİR NEDEN DURDU) › takas kataloğunun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir' [test/devir-d4b2-ileti.test.mjs:26:3] — takasın iletileri yok (eski kod)
+  ✖ D4b tur 2 — takasın iletileri ve bakım kapısı (DEVİR NEDEN DURDU) › bakım kapısının iletisi dört alanlı: şirket ve neden (devir / yenileme / geri alma), 001'in yeniden başlatma beklemesi ayrı cümle; eski cümlenin başı korunur [test/devir-d4b2-ileti.test.mjs:51:3] — bakım kapısının dört alanlı iletisi yok (eski kod)
+
+[kanit] f-eski-d4b2-ileti-UTC: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 0/2 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit 0dbe74a +6 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

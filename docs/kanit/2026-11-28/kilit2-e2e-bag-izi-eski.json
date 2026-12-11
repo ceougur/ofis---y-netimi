@@ -1,0 +1,43 @@
+{
+  "ad": "kilit2-e2e-bag-izi-eski",
+  "komut": "node test/e2e/senaryo-kilit2-bag-izi-251.mjs",
+  "commit": "5f6327086b3e5824b209ad63b6563d874fa416e4",
+  "dal": "worktree-agent-afef9a8ddbf1cf3c0",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-28T01:15:58.319Z",
+  "sure_sn": 68.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 2,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "beklenmeyen hata: page.waitForSelector: Timeout 30000ms exceeded.",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.waitForSelector: Timeout 30000ms exceeded.",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit2/kanit/2026-11-28/kilit2-e2e-bag-izi-eski.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-afef9a8ddbf1cf3c0",
+  "ham_cikti_sha256": "1d116209e67dccc68e5f466758069f0608521a4308f7892807590b856f8bb55e",
+  "ham_cikti_bayt": 1886
+}

@@ -1,0 +1,32 @@
+{
+  "ad": "bkt3-b-rapor-tablodaki-kisiler-f1-yeni-UTC",
+  "komut": "node --test test/rapor-tablodaki-kisiler-f1.test.mjs",
+  "commit": "4b17f1a5b9f46a99d2d4a3902320c3e5ae4eefc6",
+  "dal": "worktree-agent-a4ad9071ed93bd098",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T02:31:08.310Z",
+  "sure_sn": 1.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 8,
+    "gecen": 8,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt3/kanit/2026-12-04/bkt3-b-rapor-tablodaki-kisiler-f1-yeni-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a4ad9071ed93bd098",
+  "ham_cikti_sha256": "fe8f57a5e31478a9c3b8337fe1ece76f06341e325b948e654c4f0de6781b4c1c",
+  "ham_cikti_bayt": 3327
+}

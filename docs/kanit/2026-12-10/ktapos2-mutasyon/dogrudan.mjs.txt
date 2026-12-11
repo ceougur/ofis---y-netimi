@@ -1,0 +1,61 @@
+// KTA-POS2 mutasyon — DOĞRUDAN SINAMA (görev metni: "programın kendi kuru koşu denetimince yakalanan mutant doğrudan bir assert'le de yakalanmalı").
+// Doğru kodla kaydet: kabul dünyası (bu sürümün API'si) → devir (Borç ve Alacakları Aktar) → Ocak aktarımı → devirli dosya + beklenen okumalar diske.
+// Mutant kodla sına: kaydedilmiş devirli dosya MUTANT kodla açılır (devir / ön izleme / kuru koşu YOK) → aynı okumalar → beklenenle karşılaştırılır.
+// Çağrı (kopyanın kökünden): node test/ktapos2-dogrudan.tmp.mjs <kaydet|sina> <klasör>
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { apiOf, boot, must } from "./banka-210-ortak.mjs";
+import { loginAdmin, startTestServer } from "./helpers.mjs";
+import { devirliKur } from "./fixtures/devir-d4a-yeni-yil.mjs";
+import { kur } from "./ktapos2-cekirdek.tmp.mjs";
+import { okuma, K, NOW, SETTLE_AT, ENV, BANK } from "./ktapos2-cekirdek.tmp.mjs";
+
+const [mode, saved] = process.argv.slice(2);
+const oku = async (side, k) => {
+  const mut = await must("Mutabakat", side.api.get("/api/workspace/ledger/integrity"));
+  const rapor = await must("Kullanıcı Raporu", side.api.get("/api/workspace/reports"));
+  return {
+    okuma: await okuma(side, k),
+    mutabakatKirmizi: mut.checks.filter(check => check.ok === false).map(check => check.code),
+    kullaniciRaporuTahsilat: rapor?.totals?.payments ?? null,
+    stateKayit: ((await must("çalışma alanı", side.api.get("/api/workspace/state"))).payments || []).filter(row => ["DOSYA-K1", "DOSYA-K2"].includes(row.caseKey)).length,
+  };
+};
+if (mode === "kaydet") {
+  mkdirSync(saved, { recursive: true });
+  const side = await boot({ now: NOW, env: ENV });
+  const k = await kur(side);
+  const d = await devirliKur({ server: side.server, api: side.api }, { K, option: "borc-alacak", now: NOW });
+  d.server.clock.set(SETTLE_AT);
+  await must("devirli Ocak aktarımı", d.api.post(`${BANK}/settle`, {}));
+  const result = { k, ...(await oku(d, k)) };
+  await d.server.close();
+  await side.server.close();
+  cpSync(d.root, path.join(saved, "devirli"), { recursive: true });
+  writeFileSync(path.join(saved, "beklenen.json"), JSON.stringify(result, null, 1));
+  console.log("kaydedildi", Object.keys(result.okuma).length, "okuma; Mutabakat kırmızı", JSON.stringify(result.mutabakatKirmizi), "Kullanıcı Raporu", result.kullaniciRaporuTahsilat);
+  process.exit(0);
+} else {
+  const exp = JSON.parse(readFileSync(path.join(saved, "beklenen.json"), "utf8"));
+  const root = mkdtempSync(path.join(tmpdir(), "ktapos2-dogrudan-"));
+  cpSync(path.join(saved, "devirli"), root, { recursive: true });
+  let code = 0;
+  try {
+    const server = await startTestServer({ dataDir: path.join(root, "data"), backupDir: path.join(root, "backups"), now: { time: SETTLE_AT, fixed: true }, env: ENV });
+    const side = { server, api: apiOf(await loginAdmin(server)) };
+    const got = { k: exp.k, ...(await oku(side, exp.k)) };
+    await server.close();
+    const diff = [];
+    for (const key of Object.keys(exp.okuma)) if (JSON.stringify(exp.okuma[key]) !== JSON.stringify(got.okuma[key])) diff.push(`okuma.${key}: beklenen ${JSON.stringify(exp.okuma[key]).slice(0, 300)} · gelen ${JSON.stringify(got.okuma[key]).slice(0, 300)}`);
+    for (const key of ["mutabakatKirmizi", "kullaniciRaporuTahsilat", "stateKayit"]) if (JSON.stringify(exp[key]) !== JSON.stringify(got[key])) diff.push(`${key}: beklenen ${JSON.stringify(exp[key])} · gelen ${JSON.stringify(got[key])}`);
+    console.log(diff.length ? `FARK ${diff.length}\n${diff.join("\n")}` : "FARK YOK");
+    code = diff.length ? 1 : 0;
+  } catch (error) {
+    console.log("HATA", String(error?.stack || error).slice(0, 600));
+    code = 2;
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+  process.exit(code);
+}

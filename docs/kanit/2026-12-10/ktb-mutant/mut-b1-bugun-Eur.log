@@ -1,0 +1,51 @@
+TAP version 13
+# Subtest: KTB (b) — Mutabakat: kilit günündeki cari bakiyeleri (Ana Defter = Cari Ekstresi)
+    # Subtest: sağlıklı kilitli dosya — sınıf (a): yeni satır görünmez, başarısız denetimler aynı (yanlış alarm yok)
+    ok 1 - sağlıklı kilitli dosya — sınıf (a): yeni satır görünmez, başarısız denetimler aynı (yanlış alarm yok)
+      ---
+      duration_ms: 310.182844
+      type: 'test'
+      ...
+    # Subtest: sağlıklı kilitli dosya — sınıf (b): yeni satır görünmez, başarısız denetimler aynı (yanlış alarm yok)
+    ok 2 - sağlıklı kilitli dosya — sınıf (b): yeni satır görünmez, başarısız denetimler aynı (yanlış alarm yok)
+      ---
+      duration_ms: 120.01569
+      type: 'test'
+      ...
+    # Subtest: O1 sınıf (a)'nın gerilemesi (cari tarafı 600'ü Kayıt Tarihi'ne taşır): yeni satır KIRMIZI, eski 'party:accounts' yeşil kalır
+    not ok 3 - O1 sınıf (a)'nın gerilemesi (cari tarafı 600'ü Kayıt Tarihi'ne taşır): yeni satır KIRMIZI, eski 'party:accounts' yeşil kalır
+      ---
+      duration_ms: 240.454344
+      type: 'test'
+      location: '/dev/shm/ktb-mut/test/devir-ktb-kilit-cari.test.mjs:60:3'
+      failureType: 'testCodeFailure'
+      error: 'satır yok: ["ledger:rule-diff"]'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ktb-mut/test/devir-ktb-kilit-cari.test.mjs:85:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 1 - KTB (b) — Mutabakat: kilit günündeki cari bakiyeleri (Ana Defter = Cari Ekstresi)
+  ---
+  duration_ms: 671.920889
+  type: 'suite'
+  location: '/dev/shm/ktb-mut/test/devir-ktb-kilit-cari.test.mjs:50:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 3
+# suites 1
+# pass 2
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 958.637957

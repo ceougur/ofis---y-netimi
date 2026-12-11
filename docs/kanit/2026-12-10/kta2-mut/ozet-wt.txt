@@ -1,0 +1,10 @@
+== wt a-guncel-kilit UTC çıkış 1 # tests 14 # pass 12 # fail 2 # skipped 0  SKIP 0 05:35:12
+== wt a-guncel-kilit Europe-Istanbul çıkış 1 # tests 14 # pass 12 # fail 2 # skipped 0  SKIP 0 05:35:25
+== wt a-satis-alis UTC çıkış 0 # tests 14 # pass 14 # fail 0 # skipped 0  SKIP 0 05:35:36
+== wt a-satis-alis Europe-Istanbul çıkış 0 # tests 14 # pass 14 # fail 0 # skipped 0  SKIP 0 05:35:47
+== wt a-isaret UTC çıkış 1 # tests 14 # pass 13 # fail 1 # skipped 0  SKIP 0 05:35:58
+== wt a-isaret Europe-Istanbul çıkış 1 # tests 14 # pass 13 # fail 1 # skipped 0  SKIP 0 05:36:12
+== wt bitti 05:36:12
+== wt a-satis-alis UTC çıkış 1 # tests 16 # pass 14 # fail 2 # skipped 0  SKIP 0 05:37:20
+== wt a-satis-alis Europe-Istanbul çıkış 1 # tests 16 # pass 14 # fail 2 # skipped 0  SKIP 0 05:37:33
+== wt bitti 05:37:33

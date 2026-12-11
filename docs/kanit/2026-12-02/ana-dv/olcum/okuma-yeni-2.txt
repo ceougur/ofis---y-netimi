@@ -1,0 +1,14 @@
+kod /dev/shm/sa-dv · veri /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-dv/olcum/veri · yük (başta) 1.58 1.74 2.35
+veri: 34026 fatura, 61162 kalem, 102295 cari satırı
+  Cari Tahsilat (Bu Yıl): 200 · ilk 1502.9 ms · ılık ortanca 1243.7 ms (en az 1150.7, en çok 1547.4) · olay döngüsü en çok 1545.6 ms · satır 378
+    özet: Cari=378 | Nakit / Havale=34.104.374,46 TL | Taksit Tahsilatı=7.399.952,64 TL | Çek / Senet (alınan)=2.867.894,10 TL | Önceden Ödenen (Açılış)=0,00 TL | Toplam=44.372.221,20 TL
+  Taksit Tahsilatları (Bu Yıl): 200 · ilk 174.8 ms · ılık ortanca 152.1 ms (en az 140.8, en çok 173.8) · olay döngüsü en çok 0 ms · satır 1539
+    özet: Tahsilat=7.399.952,64 TL | İade / Ödeme=286.681,41 TL | Toplam Tahsil Edilen=7.113.271,23 TL
+  Alacak Yaşlandırma: 200 · ilk 2629.5 ms · ılık ortanca 1735.2 ms (en az 1665.6, en çok 1860) · olay döngüsü en çok 0 ms · satır 1060
+    özet: Vadesi Gelmemiş=5.364.374,85 TL | 1–30 gün=7.609.378,95 TL | 31–60 gün=4.013.642,73 TL | 61–90 gün=4.607.600,94 TL | 90+ gün=145.236.970,70 TL | Toplam Gecikmiş=161.467.593,32 TL | Toplam=166.831.968,17 TL | Faturasız Alacak (dilimlere dahil)=61.745.962,71 TL | Şüpheli Alacak (dilimlere dahil)=1.690,70 TL
+  Kasa Hareketleri (Bu Yıl): 200 · ilk 767.8 ms · ılık ortanca 843 ms (en az 779.1, en çok 967.3) · olay döngüsü en çok 841.5 ms · satır 7507
+    özet: Devir=16.272.596,89 TL | Dönem Giriş=40.648.215,96 TL | Dönem Çıkış=36.213.418,17 TL | Dönem Net=4.434.797,79 TL | Dönem Sonu Kasa=20.707.394,68 TL | Güncel Kasa (tüm hareketler)=20.707.394,68 TL
+  Kasa (liste, Bu Ay): 200 · ilk 809.7 ms · ılık ortanca 842.7 ms (en az 640.2, en çok 1067.9) · olay döngüsü en çok 839.4 ms · satır -
+  Cari Listesi (ilk 50): 200 · ilk 788.3 ms · ılık ortanca 826.4 ms (en az 703.8, en çok 905) · olay döngüsü en çok 824.7 ms · satır 1484
+  Anlık Durum: 200 · ilk 2493.5 ms · ılık ortanca 124.7 ms (en az 124.2, en çok 125.2) · olay döngüsü en çok 123.3 ms · satır -
+yük (sonda) 1.38 1.65 2.28

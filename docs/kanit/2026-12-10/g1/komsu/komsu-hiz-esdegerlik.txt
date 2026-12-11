@@ -1,0 +1,7 @@
+test/banka-210-hiz-esdegerlik.test.mjs
+test/c6h-esdegerlik.test.mjs
+test/defter-hiz-esdegerlik-250.test.mjs
+test/defter-hiz-esdegerlik-tur1d-250.test.mjs
+test/g1-hiz-esdegerlik-250.test.mjs
+test/s231-cek-hiz-esdegerlik-250.test.mjs
+test/t3hiz-esdegerlik-250.test.mjs

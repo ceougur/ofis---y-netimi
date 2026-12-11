@@ -1,0 +1,78 @@
+{
+  "ad": "birlesik-d-eiv-eski-Europe_Istanbul",
+  "komut": "node --test test/birlesik-d-eiv-pos-bag-252.test.mjs",
+  "commit": "c319431b4adac9a19c5043c855c9ef322fa7a515",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T18:55:39.844Z",
+  "sure_sn": 11.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 13,
+    "gecen": 4,
+    "basarisiz": 9,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 9 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "(e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · tam (800) · borc-alacak › devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle",
+      "konum": "test/birlesik-d-eiv-pos-bag-252.test.mjs:157:3",
+      "hata": "devir durdu: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.\",\"neYapmali\":[\"Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.\",\"Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"De · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    },
+    {
+      "ad": "(e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · tam (800) · borc-alacak › yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil",
+      "konum": "test/birlesik-d-eiv-pos-bag-252.test.mjs:170:3",
+      "hata": "önceki adımlar"
+    },
+    {
+      "ad": "(e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · kısmi (500) · sadece-bakiye › devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle",
+      "konum": "test/birlesik-d-eiv-pos-bag-252.test.mjs:157:3",
+      "hata": "devir durdu: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.\",\"neYapmali\":[\"Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.\",\"Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"De · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    },
+    {
+      "ad": "(e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · kısmi (500) · sadece-bakiye › yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil",
+      "konum": "test/birlesik-d-eiv-pos-bag-252.test.mjs:170:3",
+      "hata": "önceki adımlar"
+    },
+    {
+      "ad": "(e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · kısmi (500) · borc-alacak › devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle",
+      "konum": "test/birlesik-d-eiv-pos-bag-252.test.mjs:157:3",
+      "hata": "devir durdu: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.\",\"neYapmali\":[\"Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.\",\"Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"De · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    },
+    {
+      "ad": "(e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · kısmi (500) · borc-alacak › yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil",
+      "konum": "test/birlesik-d-eiv-pos-bag-252.test.mjs:170:3",
+      "hata": "önceki adımlar"
+    },
+    {
+      "ad": "(e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · tam (800) · sadece-bakiye › devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle",
+      "konum": "test/birlesik-d-eiv-pos-bag-252.test.mjs:157:3",
+      "hata": "devir durdu: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.\",\"neYapmali\":[\"Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.\",\"Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"De · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    },
+    {
+      "ad": "(e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · tam (800) · sadece-bakiye › yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil",
+      "konum": "test/birlesik-d-eiv-pos-bag-252.test.mjs:170:3",
+      "hata": "önceki adımlar"
+    },
+    {
+      "ad": "(e)-iv — Devri Yenile (düzeltmesiz Bitir) → yeniden başlatma: iz bağının arşiv başvurusu yeni çalışmayla TEK; sayılar aynı → Devri Geri Al → eski yıl AYNEN › banka POS'u · kısmi (500) · borc-alacak",
+      "konum": "test/birlesik-d-eiv-pos-bag-252.test.mjs:178:3",
+      "hata": "devir durdu: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.\",\"neYapmali\":[\"Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.\",\"Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"De · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    }
+  ],
+  "ham_cikti": "../../../../home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec/docs/kanit/2026-12-10/birlesik-d-2/2026-12-10/birlesik-d-eiv-eski-Europe_Istanbul.log",
+  "klasor": "/root/destek-ortam/birlesik-d/eski",
+  "ham_cikti_sha256": "a90dc61abadfe5ce6cdd4c2b493940839e82770b2f23f3434020d13fbc357d0b",
+  "ham_cikti_bayt": 22346
+}

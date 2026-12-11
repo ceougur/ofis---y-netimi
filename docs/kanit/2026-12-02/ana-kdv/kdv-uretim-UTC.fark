@@ -1,0 +1,6 @@
+1,2d0
+< (node:22234) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+< (Use `node --trace-warnings ...` to show where the warning was created)
+23,24d20
+< (node:22234) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+< (Use `node --trace-warnings ...` to show where the warning was created)

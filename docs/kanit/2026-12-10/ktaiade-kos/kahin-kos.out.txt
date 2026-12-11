@@ -1,0 +1,29 @@
+== sen UTC kahin-cari 05:18:16 yuk 2.62
+Killed
+
+[kanit] ktaiade-kahin-sen-kahin-cari-UTC: BAŞARISIZ (özet satırı tanınmadı) · çıkış 137 · özet yok · commit 7753704 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== sen UTC kahin-defter 05:29:45 yuk 2.41
+ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /dev/shm/ktaiade-tmp/kahin-defter-SoGUpZ
+
+[kanit] ktaiade-kahin-sen-kahin-defter-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit a4a3389 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== sen UTC surucu-muhasebe 05:29:49 yuk 2.54
+Çıktı: /dev/shm/ktaiade-tmp/surucu-muhasebe-21962
+
+[kanit] ktaiade-kahin-sen-surucu-muhasebe-UTC: BAŞARISIZ (çıkış 1; 154 başarısız, 0 iptal) · çıkış 1 · 20898/21484 geçti, 154 başarısız, 0 iptal, 432 atlanan · commit a4a3389 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== sen Istanbul kahin-cari 05:45:24 yuk 7.52
+29806/29806 denetim geçti (7 bilinen sınır dahil) (611 yapım aşaması ayrı sayıldı — 611 denetim + 0 okuma hatası; geçti sayılmadı)
+
+[kanit] ktaiade-kahin-sen-kahin-cari-Istanbul: GEÇTİ · çıkış 0 · 29806/29806 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit a4a3389 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== sen Istanbul kahin-defter 05:57:42 yuk 2.57
+ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /dev/shm/ktaiade-tmp/kahin-defter-ezUk6J
+
+[kanit] ktaiade-kahin-sen-kahin-defter-Istanbul: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 9a7b271 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== sen Istanbul surucu-muhasebe 06:06:00 yuk 2.05
+Çıktı: /dev/shm/ktaiade-tmp/surucu-muhasebe-17463
+
+[kanit] ktaiade-kahin-sen-surucu-muhasebe-Istanbul: BAŞARISIZ (çıkış 1; 154 başarısız, 0 iptal) · çıkış 1 · 20898/21484 geçti, 154 başarısız, 0 iptal, 432 atlanan · commit 9a7b271 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+== taban UTC kahin-cari 06:27:45 yuk 2.52
+cikis 124
+== taban UTC kahin-defter 06:52:45 yuk 0.27
+cikis 124
+== taban UTC surucu-muhasebe 07:17:45 yuk 1.49

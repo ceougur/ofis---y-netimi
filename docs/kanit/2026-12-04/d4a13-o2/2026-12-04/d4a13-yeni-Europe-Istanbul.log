@@ -1,0 +1,147 @@
+TAP version 13
+# (node:32375) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 12 İş 5 — sıfırlama, devir cümleleri, devir satırı ve Bu Ay toplamları (devirli dosya)
+    # Subtest: (5d) Genel Bakış 'Bu Ay' giriş / çıkış devir açılışını saymaz; yeni yılda açılan hesabın açılışı sayılır; bakiye devirsiz ile aynı
+    ok 1 - (5d) Genel Bakış 'Bu Ay' giriş / çıkış devir açılışını saymaz; yeni yılda açılan hesabın açılışı sayılır; bakiye devirsiz ile aynı
+      ---
+      duration_ms: 71.337042
+      type: 'test'
+      ...
+    # Subtest: (5c) devrin açılış satırı cari detayında düzenlenemez; Ocak tahsilatı düzenlenebilir; doğrudan istek 409 devir-row
+    ok 2 - (5c) devrin açılış satırı cari detayında düzenlenemez; Ocak tahsilatı düzenlenebilir; doğrudan istek 409 devir-row
+      ---
+      duration_ms: 11.19858
+      type: 'test'
+      ...
+    # Subtest: (5b) kapalı kartlı carinin türü ve Ocak'ta işlem görmüş devir evrakının notu devir cümlesini verir (kilit cümlesi değil)
+    ok 3 - (5b) kapalı kartlı carinin türü ve Ocak'ta işlem görmüş devir evrakının notu devir cümlesini verir (kilit cümlesi değil)
+      ---
+      duration_ms: 5.172898
+      type: 'test'
+      ...
+# (node:32375) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (5a) Tüm Hareketleri Sil: KDV açılışı ve arşiv başvurusu silinir, kilit devir tabanında (kilit K'den ilerideyken de), devir yılı kaydı aynen; geri yükleme devirli hâli getirir
+    ok 4 - (5a) Tüm Hareketleri Sil: KDV açılışı ve arşiv başvurusu silinir, kilit devir tabanında (kilit K'den ilerideyken de), devir yılı kaydı aynen; geri yükleme devirli hâli getirir
+      ---
+      duration_ms: 893.9968
+      type: 'test'
+      ...
+# (node:32375) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (5a) devirsiz dosyada sıfırlama bugünkü gibi: kilit kalkar
+    ok 5 - (5a) devirsiz dosyada sıfırlama bugünkü gibi: kilit kalkar
+      ---
+      duration_ms: 349.731185
+      type: 'test'
+      ...
+    1..5
+ok 1 - D4a TUR 12 İş 5 — sıfırlama, devir cümleleri, devir satırı ve Bu Ay toplamları (devirli dosya)
+  ---
+  duration_ms: 4180.593684
+  type: 'suite'
+  ...
+# (node:32443) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:32443) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 13 — O2: Şirket Verisini Sıfırla devrin iki açılış tablosunu da siler (göç 60 / 63)
+    # Subtest: Tüm Hareketleri Sil: iki tablo 0, 336 / 519 yok, Ocak yevmiyesi ve KDV Özeti boş, Mutabakat yeşil, kilit devir tabanında; geri yükleme iki tabloyu getirir
+    ok 1 - Tüm Hareketleri Sil: iki tablo 0, 336 / 519 yok, Ocak yevmiyesi ve KDV Özeti boş, Mutabakat yeşil, kilit devir tabanında; geri yükleme iki tabloyu getirir
+      ---
+      duration_ms: 2950.32575
+      type: 'test'
+      ...
+    # Subtest: Tümünü Sıfırla: iki tablo 0, 336 / 519 yok, Ocak yevmiyesi ve KDV Özeti boş, Mutabakat yeşil, kilit devir tabanında; geri yükleme iki tabloyu getirir
+    ok 2 - Tümünü Sıfırla: iki tablo 0, 336 / 519 yok, Ocak yevmiyesi ve KDV Özeti boş, Mutabakat yeşil, kilit devir tabanında; geri yükleme iki tabloyu getirir
+      ---
+      duration_ms: 2664.543554
+      type: 'test'
+      ...
+    # Subtest: devirsiz dosyada sıfırlama bugünkü gibi (iki tablo zaten boş; yanıtın sayıları yalnız silinen tablolar)
+    ok 3 - devirsiz dosyada sıfırlama bugünkü gibi (iki tablo zaten boş; yanıtın sayıları yalnız silinen tablolar)
+      ---
+      duration_ms: 390.113903
+      type: 'test'
+      ...
+# (node:32443) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# kesinti: ≤ K yazım yanıtı 409 {"code":"devir-closed","error":"Hareket 20.12.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 31.12.2026 ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer). Yapılacaklar: (1) Kaydı 01.01.2027 ya da sonraki bir tarihle girin. (2) 2026 yılında düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Verileriniz değişmedi."}
+# \# kesinti: sıfırlama yanıtı 500 {"ok":false,"error":"Sunucu işlemi tamamlayamadı."}
+    # Subtest: kesinti: sıfırlama işlemi bitip kilit işlemi başlamadan süreç düşerse kilit '' kalır, ≤ K yazımı yine reddedilir, yeniden açılışta Mutabakat yeşil (BM-D4A12-1 (3)(c))
+    ok 4 - kesinti: sıfırlama işlemi bitip kilit işlemi başlamadan süreç düşerse kilit '' kalır, ≤ K yazımı yine reddedilir, yeniden açılışta Mutabakat yeşil (BM-D4A12-1 (3)(c))
+      ---
+      duration_ms: 2297.477383
+      type: 'test'
+      ...
+    1..4
+ok 2 - D4a TUR 13 — O2: Şirket Verisini Sıfırla devrin iki açılış tablosunu da siler (göç 60 / 63)
+  ---
+  duration_ms: 8303.445077
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnasının gerekçesi (kaynak taraması)
+    # Subtest: tarama boş değil (ders 4): devir uygulayıcısının yazımları ve evrak olayının eklemesi bulunur
+    ok 1 - tarama boş değil (ders 4): devir uygulayıcısının yazımları ve evrak olayının eklemesi bulunur
+      ---
+      duration_ms: 3.274885
+      type: 'test'
+      ...
+    # Subtest: devir_run / devir_open_minor'ı yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi yok)
+    ok 2 - devir_run / devir_open_minor'ı yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi yok)
+      ---
+      duration_ms: 26.445943
+      type: 'test'
+      ...
+    # Subtest: sıfırlama istisnası dar (diş): app.mjs'in listesi dışında, başka tabloda ya da dinamik INSERT varken istisna yok
+    ok 3 - sıfırlama istisnası dar (diş): app.mjs'in listesi dışında, başka tabloda ya da dinamik INSERT varken istisna yok
+      ---
+      duration_ms: 0.534834
+      type: 'test'
+      ...
+    # Subtest: vat_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+    ok 4 - vat_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+      ---
+      duration_ms: 27.377434
+      type: 'test'
+      ...
+    # Subtest: payment_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+    ok 5 - payment_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+      ---
+      duration_ms: 25.193866
+      type: 'test'
+      ...
+    # Subtest: vat_invoice_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+    ok 6 - vat_invoice_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)
+      ---
+      duration_ms: 26.508947
+      type: 'test'
+      ...
+    # Subtest: evrak olayının yeni durumu (to_status) yalnız eklemede yazılır: hiçbir UPDATE cheque_events to_status'a ya da devir_run'a dokunmaz
+    ok 7 - evrak olayının yeni durumu (to_status) yalnız eklemede yazılır: hiçbir UPDATE cheque_events to_status'a ya da devir_run'a dokunmaz
+      ---
+      duration_ms: 21.16286
+      type: 'test'
+      ...
+    # Subtest: ders 27 / diş: tarayıcı çok satırlı ve CRLF'li deyimi bulur; eklenen bir yazıcı yakalanır
+    ok 8 - ders 27 / diş: tarayıcı çok satırlı ve CRLF'li deyimi bulur; eklenen bir yazıcı yakalanır
+      ---
+      duration_ms: 0.282019
+      type: 'test'
+      ...
+    1..8
+ok 3 - D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnasının gerekçesi (kaynak taraması)
+  ---
+  duration_ms: 131.858555
+  type: 'suite'
+  ...
+1..3
+# tests 17
+# suites 3
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13630.72602

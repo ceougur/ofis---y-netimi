@@ -1,0 +1,12 @@
+kod /dev/shm/d4a13-eski · TZ UTC · yük 0.62 1.38 2.23
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+devirsiz-genelBakis: 200 · ms 9540 / 131 / 114 (medyan 131) · döngü en çok 9538 · özet 8ab25614a7a78741 · satır null
+devirsiz-cariListesi: 200 · ms 590 / 568 / 518 (medyan 568) · döngü en çok 565 · özet ae7426c2411a9e9d · satır null
+devirsiz-cariDetay: 200 · ms 128 / 116 / 116 (medyan 116) · döngü en çok 125 · özet 45e6c163a4b37ca5 · satır null
+devirsiz-cariMizani2026: 200 · ms 1104 / 1117 / 1087 (medyan 1104) · döngü en çok 0 · özet 744e33fe649ac4d8 · satır 200
+devirsiz-cariMizani2027: 200 · ms 1175 / 1245 / 1235 (medyan 1235) · döngü en çok 0 · özet 1d6fa9947dcaceb8 · satır 200
+devirsiz-cariEkstre: 200 · ms 138 / 127 / 126 (medyan 127) · döngü en çok 0 · özet d2fbf4b4ed54b680 · satır 97
+devirsiz-hesapMizani: 200 · ms 2388 / 2479 / 2428 (medyan 2428) · döngü en çok 0 · özet ce789f2f77ee4019 · satır 34
+devirsiz-evrakKarti: 200 · ms 4 / 2 / 2 (medyan 2) · döngü en çok 0 · özet 4df2685c06984dbf · satır null
+devirsiz-cariTuru: 200  · ms 114 · döngü en çok 112
+devirsiz-sifirla: 200 · ms 4084 · döngü en çok 0 · kilit  · vat 0 · göç60 0 · göç63 0 · 

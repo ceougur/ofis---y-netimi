@@ -1,0 +1,82 @@
+{
+ "ad": "s157-b15-kldk1-kilidi-ac-duzelttigi-gun",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "kural_farki_yeni_kural": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "kf0": {},
+    "kf1": {},
+    "kf2": {
+     "519": -300000,
+     "602": 300000
+    },
+    "kf3": {
+     "519": -300000,
+     "602": 300000
+    },
+    "kf4": {}
+   },
+   "redler": [
+    {
+     "adimlar": [
+      {
+       "adim": "kilidi_geri_al",
+       "tarih": "2026-03-31"
+      },
+      {
+       "adim": "ters_kaydet",
+       "fis": "KF1",
+       "tarih": "2026-04-01"
+      },
+      {
+       "adim": "kilidi_geri_al",
+       "tarih": "2026-02-28"
+      }
+     ],
+     "kod": "KILIDI_AC_DUZELTME_FISI",
+     "neden": "ne oldu: 2026-04-01 tarihli Kural Farkı Düzeltme Fişi (KF1) etkin, düzelttiği gün 2026-03-31 · neden: kilit o günün öncesine alınınca fark ikinci kez düzeltilebilir · ne yapmalı: kilidi önce o güne alın, fişi Ters Kaydedin, sonra kilidi istediğiniz güne alın · nereye: Dönem Kilidi → Kural Farkı Düzeltme Fişi",
+     "olay": 8,
+     "tur": "donem_kilidi_ac"
+    },
+    {
+     "adimlar": [
+      {
+       "adim": "kilidi_geri_al",
+       "tarih": "2026-03-31"
+      },
+      {
+       "adim": "ters_kaydet",
+       "fis": "KF1",
+       "tarih": "2026-04-01"
+      },
+      {
+       "adim": "kilidi_kaldir"
+      }
+     ],
+     "kod": "KILIDI_AC_DUZELTME_FISI",
+     "neden": "ne oldu: 2026-04-01 tarihli Kural Farkı Düzeltme Fişi (KF1) etkin, düzelttiği gün 2026-03-31 · neden: kilit o günün öncesine alınınca fark ikinci kez düzeltilebilir · ne yapmalı: kilidi önce o güne alın, fişi Ters Kaydedin, sonra kilidi istediğiniz güne alın · nereye: Dönem Kilidi → Kural Farkı Düzeltme Fişi",
+     "olay": 9,
+     "tur": "donem_kilidi_ac"
+    }
+   ]
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

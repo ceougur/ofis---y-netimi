@@ -1,0 +1,30 @@
+{
+ "yuk_once": "0.10 1.08 1.45 6/140 1512",
+ "Mutabakat": {
+  "status": 200,
+  "sha": "4cc083b1bafaa7f0",
+  "bytes": 15805,
+  "ortanca_ms": 1754.4,
+  "olcumler_ms": [
+   1754.4,
+   1729.2,
+   1699.5,
+   1922.9,
+   1779.8
+  ]
+ },
+ "Ana Defter (tam)": {
+  "status": 200,
+  "sha": "981c5520ebb49a5d",
+  "bytes": 4364,
+  "ortanca_ms": 955.8,
+  "olcumler_ms": [
+   974.9,
+   955.8,
+   899.3,
+   957.8,
+   886.3
+  ]
+ },
+ "yuk_sonra": "0.37 1.09 1.45 1/141 1606"
+}

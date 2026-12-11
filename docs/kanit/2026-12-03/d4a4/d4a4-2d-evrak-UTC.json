@@ -1,0 +1,32 @@
+{
+  "ad": "d4a4-2d-evrak-UTC",
+  "komut": "node --test --test-concurrency=1 test/devir-d4a4-evrak-tahsil.test.mjs",
+  "commit": "0c579311b81dce123c22e024b485ed754f272b8f",
+  "dal": "worktree-agent-a5fbefeee124cef9b",
+  "kirli": 1,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T09:48:44.875Z",
+  "sure_sn": 4.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5,
+    "gecen": 5,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a4/kanit/2026-12-03/d4a4-2d-evrak-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5fbefeee124cef9b",
+  "ham_cikti_sha256": "a91c0e9ddacabec024fd0cf25137d0cb83cb277ded01e34f20dacc6335bd0494",
+  "ham_cikti_bayt": 2022
+}

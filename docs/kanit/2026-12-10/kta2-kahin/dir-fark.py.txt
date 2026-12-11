@@ -1,0 +1,30 @@
+# İki kâhin ham çıktı klasörünü karşılaştırır (yalnız *.program.json ve *.fark.json; zaman / kimlik alanları dışarıda).
+# Kullanım: python3 -I dir-fark.py <taban klasörü> <ben klasörü>
+import json, os, re, sys
+SKIP = re.compile(r"(^at$|At$|Ms$|^ms$|^id$|Id$|_id$|duration|elapsed|checkedAt|generatedAt|took|runId|token|tarihSaat|zaman)", re.I)
+def strip(v):
+    if isinstance(v, list):
+        return [strip(x) for x in v]
+    if isinstance(v, dict):
+        return {k: strip(x) for k, x in v.items() if not SKIP.search(k)}
+    return v
+def load(d):
+    r = {}
+    for f in sorted(os.listdir(d)):
+        if f.endswith(".program.json") or f.endswith(".fark.json"):
+            try:
+                r[f] = strip(json.load(open(os.path.join(d, f), encoding="utf-8")))
+            except Exception as e:
+                r[f] = f"OKUNAMADI {e}"
+    return r
+a, b = load(sys.argv[1]), load(sys.argv[2])
+keys = sorted(set(a) | set(b))
+diff = [k for k in keys if a.get(k) != b.get(k)]
+print(f"dosya taban {len(a)} · ben {len(b)} · farklı {len(diff)}")
+for k in diff[:40]:
+    sx = json.dumps(a.get(k), ensure_ascii=False, sort_keys=True)
+    sy = json.dumps(b.get(k), ensure_ascii=False, sort_keys=True)
+    i = 0
+    while i < min(len(sx), len(sy)) and sx[i] == sy[i]:
+        i += 1
+    print(f"FARK {k}\n  taban …{sx[max(0, i - 200):i + 200]}…\n  ben   …{sy[max(0, i - 200):i + 200]}…")

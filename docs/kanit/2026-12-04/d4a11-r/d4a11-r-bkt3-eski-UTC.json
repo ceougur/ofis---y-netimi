@@ -1,0 +1,38 @@
+{
+  "ad": "d4a11-r-bkt3-eski-UTC",
+  "komut": "node test/e2e/senaryo-bkt3-canli-yukleme-252.mjs",
+  "commit": "7bb56d471db214fe2e228470c93ae7c8428a30c9",
+  "dal": "HEAD",
+  "kirli": 2,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T12:03:25.474Z",
+  "sure_sn": 125,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 19,
+    "gecen": 18,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "ağ gelince ön izleme kendiliğinden yenilenmez (S-DKBKT3-1 = B): istek 1 (beklenen 0), 'Sunucuya ulaşılamadı' yazısı YOK",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a11/kanit/2026-12-04/d4a11-r-bkt3-eski-UTC.log",
+  "klasor": "/dev/shm/d4a11-eski",
+  "ham_cikti_sha256": "c57c03e9025e811621257fce9a1fc25aa6aa69e3402e0d4e592a17902d4a0e17",
+  "ham_cikti_bayt": 3828
+}

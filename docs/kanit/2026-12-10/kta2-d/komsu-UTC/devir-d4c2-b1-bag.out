@@ -1,0 +1,43 @@
+TAP version 13
+# (node:24361) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c TUR 2 — B1: devir kalemine bağlı tahsilatın düzeltmesi bağı korur
+    # Subtest: ön koşul: devirli dosyada tahsilat devir kalemine bağlı (devir-2026-kalem-inv:<fatura>)
+    ok 1 - ön koşul: devirli dosyada tahsilat devir kalemine bağlı (devir-2026-kalem-inv:<fatura>)
+      ---
+      duration_ms: 2.784835
+      type: 'test'
+      ...
+    # Subtest: devirsiz: 800,00 → 700,00 düzeltmesinde fatura bağlı kalır, faturanın kalanı 300,00 (ölçülen beklenti)
+    ok 2 - devirsiz: 800,00 → 700,00 düzeltmesinde fatura bağlı kalır, faturanın kalanı 300,00 (ölçülen beklenti)
+      ---
+      duration_ms: 42.151397
+      type: 'test'
+      ...
+    # Subtest: devirli: aynı düzeltme (gövdede bağ yok / bağ devir kalemi) → bağ KALIR, tutar 700, kalem kalanı 300,00
+    ok 3 - devirli: aynı düzeltme (gövdede bağ yok / bağ devir kalemi) → bağ KALIR, tutar 700, kalem kalanı 300,00
+      ---
+      duration_ms: 44.355406
+      type: 'test'
+      ...
+    # Subtest: devirli: bağlı tahsilatın carisi değişirse devirsizdeki ret (bağ önce kaldırılır) — bağ ve cari aynen
+    ok 4 - devirli: bağlı tahsilatın carisi değişirse devirsizdeki ret (bağ önce kaldırılır) — bağ ve cari aynen
+      ---
+      duration_ms: 7.057585
+      type: 'test'
+      ...
+    1..4
+ok 1 - D4c TUR 2 — B1: devir kalemine bağlı tahsilatın düzeltmesi bağı korur
+  ---
+  duration_ms: 2179.266122
+  type: 'suite'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2476.77738

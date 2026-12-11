@@ -1,0 +1,9 @@
+kod /root/destek-ortam/g1/eski · TZ UTC · yük 1.17 1.89 3.59
+veri: {"cari":"account-7377c48f-b750-41f3-a39e-61a732935357","kart":"plan-c5e883ca-b439-44c4-8203-dcdc1ee40085","yuklenenKart":0,"eskiKuralBolge":0}
+cariListesi: 200 · ms 1237 / 473 / 412 (medyan 473) · döngü en çok 1232 · özet 34f888a6208b3833 · satır 300
+cariKarti: 200 · ms 104 / 88 / 88 (medyan 88) · döngü en çok 100 · özet 824dcc8a4e93a23e · satır null
+cariEkstre: 200 · ms 90 / 92 / 86 (medyan 90) · döngü en çok 85 · özet 8ea013ffa995d337 · satır 111
+cariMizani: 200 · ms 993 / 988 / 1007 (medyan 993) · döngü en çok 1004 · özet 7c33b5b4b0bf3286 · satır 200
+planKarti: 200 · ms 3 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 278bc42648f878a9 · satır null
+alacakYaslandirma: 200 · ms 1299 / 1479 / 1223 (medyan 1299) · döngü en çok 0 · özet 20320c71be81f300 · satır 200
+mutabakatTam: 200 · ms 5062 / 5447 / 5583 (medyan 5447) · döngü en çok 5583 · özet b301a0f7c382b913 · satır null

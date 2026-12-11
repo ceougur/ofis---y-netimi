@@ -1,0 +1,2 @@
+temel (bozulmamış model): 374 test, 0 kırmızı
+mutant parçası kaynakta 0 kez geçiyor (1 olmalı): 'if x["tur"] != "kart_vazgec":                # 3. hedefin'

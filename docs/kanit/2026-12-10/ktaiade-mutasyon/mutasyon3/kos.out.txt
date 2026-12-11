@@ -1,0 +1,9 @@
+M3-fatura-durumu-yerine-net-gecis UTC 1 {'tests': '28', 'pass': '25', 'fail': '3', 'cancelled': '0'}
+M3-fatura-durumu-yerine-net-gecis Istanbul 1 {'tests': '28', 'pass': '25', 'fail': '3', 'cancelled': '0'}
+M8-kapsayan-kart-payi-sayilmaz UTC 0 {'tests': '28', 'pass': '28', 'fail': '0', 'cancelled': '0'}
+M8-kapsayan-kart-payi-sayilmaz Istanbul 0 {'tests': '28', 'pass': '28', 'fail': '0', 'cancelled': '0'}
+M10-devir-kalemi-suzgeci-ters UTC 1 {'tests': '28', 'pass': '21', 'fail': '7', 'cancelled': '0'}
+M10-devir-kalemi-suzgeci-ters Istanbul 1 {'tests': '28', 'pass': '21', 'fail': '7', 'cancelled': '0'}
+M3-fatura-durumu-yerine-net-gecis YAKALANDI
+M8-kapsayan-kart-payi-sayilmaz YAŞADI
+M10-devir-kalemi-suzgeci-ters YAKALANDI

@@ -1,0 +1,113 @@
+{
+  "ad": "mi2d-eski-api-ist",
+  "komut": "node --test /dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs",
+  "commit": "13cea040e743ce802d81c5a23e6d4e5145ce136a",
+  "dal": "worktree-agent-af7f20083a8b91ac8",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T14:34:19.552Z",
+  "sure_sn": 2.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 18,
+    "gecen": 2,
+    "basarisiz": 16,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 16 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › katalog: yeni rapor Cari bölümünde; üç rapora Grup / Alt Grup süzgeci; grup ağacı ve Bugün / Dün / Bu Hafta düğmeleri",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:141:3",
+      "hata": "Grup Bazında Tahsilat ve Gecikme listede"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (a) ELLE Bugün: her grup / alt grup / Grupsuz / carisiz kart satırı ve TOPLAM; Diğer sütunu yok",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:167:3",
+      "hata": "grup-tahsilat-gecikme from=2026-10-20&to=2026-10-20: 404 {\"ok\":false,\"error\":\"Rapor bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (a) ELLE dönemler: Dün (yalnız Arda 50), Bu Hafta (+ Arda), Bu Ay (+ Deniz 40 → A › 1. Sınıf), boş dönem 0; Geciken sütunları dönemden bağımsız",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:188:3",
+      "hata": "grup-tahsilat-gecikme from=2026-10-19&to=2026-10-19: 404 {\"ok\":false,\"error\":\"Rapor bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (a) sunucunun dönem adları (adreste yalnız preset): Bugün, Dün, Bu Hafta (pazartesi–pazar) — ekranın düğmeleriyle aynı aralık",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:202:3",
+      "hata": "grup-tahsilat-gecikme preset=today: 404 {\"ok\":false,\"error\":\"Rapor bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (a) Cari Türü süzgeci: Tedarikçiler → yalnız B'deki tedarikçi; carisiz kart satırı yok",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:210:3",
+      "hata": "grup-tahsilat-gecikme from=2026-10-20&to=2026-10-20&type=supplier: 404 {\"ok\":false,\"error\":\"Rapor bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (d) toplam = satırlar: her dönem × her Cari Türü; alt grup satırlarının toplamı = grup satırı (her sayı sütunu)",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:216:3",
+      "hata": "grup-tahsilat-gecikme from=2026-10-20&to=2026-10-20: 404 {\"ok\":false,\"error\":\"Rapor bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (c) ÇAPRAZ Grup Özeti (Cari ekranı, Durum: Tümü, aynı dönem): Cari, Bakiye, Taksitlerden Kalan, Gecikmiş Borç, Tahsilat ve kırılımı, Geciken Taksit — her satır, her dönem",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:245:3",
+      "hata": "grup-tahsilat-gecikme from=2026-10-20&to=2026-10-20: 404 {\"ok\":false,\"error\":\"Rapor bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (c) ÇAPRAZ Cari Bazında Tahsilat (her grup seçeneği × her dönem): Toplam = grubun Tahsilat + Önceden Ödenen; satırlar = toplam; alt başlıkta grup",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:267:3",
+      "hata": "grup-tahsilat-gecikme from=2026-10-20&to=2026-10-20: 404 {\"ok\":false,\"error\":\"Rapor bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (b) BAĞIMSIZ SQL: grup başına dönem tahsilatı (cari girişleri + alınan evrak + taksit tahsilatı; açılış ayrı) = rapor satırı",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:284:3",
+      "hata": "grup-tahsilat-gecikme from=2026-10-20&to=2026-10-20: 404 {\"ok\":false,\"error\":\"Rapor bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (c) ÇAPRAZ Geciken Taksitler (her grup seçeneği): satır sayısı ve Kalan toplamı = grup raporunun Geciken Taksit / Tutarı; parçalar + carisiz kart = Tüm Gruplar",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:305:3",
+      "hata": "grup-tahsilat-gecikme from=2026-10-20&to=2026-10-20: 404 {\"ok\":false,\"error\":\"Rapor bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › Mİ-1 tek numara: grup süzgecinde de Geciken Taksitler'in numarası kart penceresiyle aynı (Ece: 1. taksiti silinmiş kart → '1. taksit', '2. taksit')",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:326:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (c) ÇAPRAZ Taksit Tahsilatları (her grup seçeneği × dönem): satırlar = süzgeçteki carilerin kart tahsilatları (veri tabanından); Tümü = parçaların toplamı",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:335:3",
+      "hata": "today/A Grubu: veri tabanıyla aynı · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (e) süzgeç doğrulaması: bilinmeyen grup 404, başka grubun alt grubu 400, alt grup tek başına grubunu bulur; Grupsuz + alt grup yok sayılır",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:362:3",
+      "hata": "{\"id\":\"cari-tahsilat\",\"group\":\"Cari\",\"title\":\"Cari Bazında Tahsilat\",\"subtitle\":\"01.01.2026 – 31.12.2026 · Tüm cariler\",\"headers\":[\"Cari No\",\"Cari\",\"Nakit / Havale\",\"Taksit Tahsilatı\",\"Çek / Senet (alınan)\",\"Önceden Ödenen (Açılış)\",\"Toplam\",\"İşlem\",\"Son Tahsilat\"],\"types\":[\"\",\"\",\"money\",\"money\",\"money\",\"money\",\"money\",\"number\",\"\"],\"rows\":[[\"3\",\"Ayla Kaya\",\"\",\"\",\"900,00 TL\",\"\",\"900,00 TL\",\"2\",\"20.10.2026\"],[\"2\",\"Ali Kaya\",\"\",\"300,00 TL\",\"\",\"\",\"300,00 TL\",\"1\",\"20.10.2026\"],[\"1\",\"Aslı Kaya\",\"300,00 TL\",\"\",\"\",\"\",\"300,00 TL\",\"2\",\"20.10.2026\"],[\"12\",\"Excel Velisi\",\"\",\"\",\"\",\"300,00 TL\",\"300,00 TL\",\"1\",\"20.10.2026\"],[\"7\",\"Bora Er\",\"\",\"70,00 TL\",\"\",\"\",\"70,00 TL\",\"1\",\"20.10.2026\"],[\"10\",\"Nur Su\",\"60,00 TL\",\"\",\"\",\"\",\"60,00 TL\",\"1\",\"20.10.2026\"],[\"5\",\"Arda Kaya\",\"50,00 TL\",\"\",\"\",\"\",\"50,00 TL\",\"1\",\"19.10.2026\"],[\"6\",\"Deniz Kaya\",\"40,00 TL\",\"\",\"\",\"\",\"40,00 TL\",\"1\",\"15.10.2026\"],[\"14\",\"Kemal Er\",\"20,00 TL\",\"\",\"\",\"\",\"20,00 TL\",\"1\",\"20.10.2026\"],[\"9\",\"Pasif Kaya\",\"10,00 TL\",\"\",\"\",\"\",\"10,00 TL\",\"1\",\"20.10.2026\"]],\"total\":10,\"footer\":[\"TOPLAM\",\"\",\"480,00 TL\",\"370,00 TL\",\"900,00 TL\",\"300,00 TL\",\"2.050,00 TL\",\"12\",\"\"],\"footers\":[[\"TOPLAM\",\"\",\"480,00 TL\",\"370,00 TL\",\"900,00 TL\",\"300,00 TL\",\"2.050,00 TL\",\"12\",\"\"]],\"summary\":[[\"Cari\",\"10\"],[\"Nakit / Havale\",\"480,00 TL\"],[\"Taksit Tahsilatı\",\"370,00 TL\"],[\"Çek / Senet (alınan)\",\"900,00 TL\"],[\"Önceden Ödenen (Açılış)\",\"300,00 TL\"],[\"Toplam\",\"2.050,00 TL\"]],\"tabs\":null,\"query\":{}} · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (d) PDF ve Excel ekranla aynı: yeni rapor ve süzgeçli üç rapor — satır sayısı, TOPLAM, alt başlıkta grup",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:375:3",
+      "hata": "grup-tahsilat-gecikme from=2026-10-20&to=2026-10-20: 404 {\"ok\":false,\"error\":\"Rapor bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (e) silinen cari sayılmaz; Silinenler'den geri alınınca bugünkü grubunda (B) geri gelir",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:400:3",
+      "hata": "grup-tahsilat-gecikme from=2026-10-20&to=2026-10-20: 404 {\"ok\":false,\"error\":\"Rapor bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (e) iki şirket: 002'nin grubu ve tahsilatı 001'e karışmaz; 001'in grup kimliği 002'de 404",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:409:3",
+      "hata": "grup-tahsilat-gecikme from=2026-10-20&to=2026-10-20: 404 {\"ok\":false,\"error\":\"Rapor bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/mi2d/kanit/2026-12-02/mi2d-eski-api-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-af7f20083a8b91ac8",
+  "ham_cikti_sha256": "9815d3c4e2b6acfe626f539ce655160120b1c00a5a1d37ddeea83507fa61773a",
+  "ham_cikti_bayt": 23673
+}

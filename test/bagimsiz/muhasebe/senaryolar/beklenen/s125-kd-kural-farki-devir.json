@@ -223,7 +223,10 @@
    "redler": [
     {
      "kod": "DEVIR_KURAL_FARKI",
-     "neden": "Önce Kural Farkı Düzeltme Fişi'ni yazın",
+     "neden": "DEVIR_KURAL_FARKI: Önce Kural Farkı Düzeltme Fişi'ni yazın",
+     "nedenler": [
+      "DEVIR_KURAL_FARKI"
+     ],
      "olay": 4,
      "tur": "devir"
     }

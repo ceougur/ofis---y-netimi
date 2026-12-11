@@ -1,0 +1,114 @@
+// D4a TUR 3 İş 11 + İş 1 büyük veri fark testi: aynı veri kopyasında (temiz-100k'nin kopyası) değişen yolların süresi ve "olay döngüsü en çok"u; ayrıca her yanıt gövdesi
+// dosyaya yazılır (eski ↔ yeni kod gövdeleri karşılaştırılır: devirsiz dosyada sonuç DEĞİŞMEZ). Son adım devir ön izleme + takaslı uygulama (veri değişir — en sonda).
+// Kullanım: OLCUM_PAROLA=... flock -x <olcum.lock> node olc-hiz.mjs <kod kökü> <veri kopyası> <gövde klasörü> [tekrar=2]
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { monitorEventLoopDelay } from "node:perf_hooks";
+import { pathToFileURL } from "node:url";
+
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const [root, dir, bodyDir, repeatText = "2"] = process.argv.slice(2);
+const repeat = Number(repeatText) || 2;
+const PASS = process.env.OLCUM_PAROLA;
+if (!PASS) throw new Error("OLCUM_PAROLA yok");
+mkdirSync(bodyDir, { recursive: true });
+const load = () => readFileSync("/proc/loadavg", "utf8").trim().split(" ").slice(0, 3).join(" ");
+console.log(`kod ${root} · veri ${dir} · TZ ${process.env.TZ || "(yok)"} · yük (başta) ${load()}`);
+const { createApp } = await import(pathToFileURL(path.join(root, "server", "app.mjs")).href);
+const { createClient } = await import(pathToFileURL(path.join(root, "test", "helpers.mjs")).href);
+const t0 = performance.now();
+const app = createApp({
+  dataDir: path.join(dir, "data"), backupDir: path.join(dir, "backups"), logLevel: "silent", scheduleBackups: false,
+  env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" },
+  startLicenseTimers: false, integrityScan: false, analysisWorker: false, now: "2027-01-10T12:00:00+03:00", moneyStrict: false,
+});
+const { port } = await app.listen(0, "127.0.0.1");
+console.log(`açılış ${Math.round(performance.now() - t0)} ms`);
+const client = createClient(`http://127.0.0.1:${port}`);
+if ((await client.login("admin", PASS)).status !== 200) throw new Error("giriş");
+const store = app.store;
+const big = store.get("SELECT account_id AS id, COUNT(*) AS n FROM account_entries GROUP BY account_id ORDER BY n DESC LIMIT 1");
+const planned = store.get("SELECT p.account_id AS id FROM plans p WHERE p.deleted_at IS NULL AND p.account_id <> '' GROUP BY p.account_id ORDER BY COUNT(*) DESC LIMIT 1");
+const counts = store.get("SELECT (SELECT COUNT(*) FROM accounts WHERE deleted_at IS NULL) AS a, (SELECT COUNT(*) FROM account_entries) AS e, (SELECT COUNT(*) FROM invoices) AS i, (SELECT COUNT(*) FROM plans) AS p");
+console.log(`veri: ${counts.a} cari, ${counts.e} cari satırı, ${counts.i} fatura, ${counts.p} kart; en büyük cari ${big.id} (${big.n} satır); en çok kartlı cari ${planned?.id}`);
+const h = monitorEventLoopDelay({ resolution: 5 });
+h.enable();
+const r = v => Math.round(v * 10) / 10;
+const body = res => (res.data && typeof res.data === "object" && res.data.ok === true ? res.data.data : res.data);
+const RANGE = "from=2026-01-01&to=2026-12-31";
+const paths = [
+  ["Cari Listesi", "/api/workspace/accounts?status=all&limit=50"],
+  ["Cari Listesi (tümü)", "/api/workspace/accounts?status=all&limit=5000"],
+  ["Grup Özeti", `/api/workspace/accounts/group-summary?status=all&period=range&${RANGE}`],
+  ["cari kartı (en büyük)", `/api/workspace/accounts/${big.id}`],
+  ["cari kartı (kartlı)", `/api/workspace/accounts/${planned?.id || big.id}`],
+  ["ekstre (en büyük)", `/api/workspace/overview/ekstre?account=${big.id}&preset=all`],
+  ["Takvim (dues)", "/api/workspace/dues"],
+  ["Anlık Durum / Vade Takip", `/api/workspace/overview/vade-takip?${RANGE}`],
+  ["Geciken Taksit", "/api/workspace/report-center/geciken-taksitler"],
+  ["mizan", "/api/workspace/overview/mizan"],
+  ["büyük defter", `/api/workspace/ledger?${RANGE}`],
+  ["defter bütünlüğü (opening:519)", "/api/workspace/ledger/integrity"],
+  ["KDV Özeti", `/api/workspace/report-center/kdv-ozeti?${RANGE}`],
+  ["Alacak Yaşlandırma", "/api/workspace/report-center/alacak-yaslandirma"],
+  ["Açık Faturalar", `/api/workspace/report-center/acik-faturalar?account=${big.id}`],
+];
+const timed = async (label, call) => {
+  h.reset();
+  const s = performance.now();
+  const res = await call();
+  const ms = performance.now() - s;
+  const loop = h.max / 1e6;
+  console.log(`  ${label}: ${res.status} · ${r(ms)} ms · olay döngüsü en çok ${r(loop)} ms`);
+  return { res, ms, loop };
+};
+const results = {};
+for (const [label, url] of paths) await client.get(url); // ısınma
+for (let i = 0; i < repeat; i += 1) {
+  console.log(`tur ${i + 1} · yük ${load()}`);
+  for (const [label, url] of paths) {
+    const { res, ms, loop } = await timed(label, () => client.get(url));
+    (results[label] ||= []).push({ ms: r(ms), loop: r(loop), status: res.status });
+    if (i === 0) writeFileSync(path.join(bodyDir, `${label.replace(/[^A-Za-z0-9ğüşıöçĞÜŞİÖÇ]+/g, "_")}.json`), JSON.stringify(body(res) ?? null, null, 1));
+  }
+}
+// Devir ön izleme (kopyada üret + kuru koşu) ve takaslı uygulama — EN SONDA (takas veriyi değiştirir).
+const K = "2026-12-31";
+const pollUntil = async (url, limitMs) => {
+  const deadline = Date.now() + limitMs;
+  let last;
+  while (Date.now() < deadline) {
+    last = body(await client.get(url));
+    if (last?.state && last.state !== "running" && last.state !== "queued") return last;
+    await new Promise(res => setTimeout(res, 200));
+  }
+  return { ...last, zamanAsimi: true };
+};
+h.reset();
+let s = performance.now();
+const started = await client.post("/api/admin/devir/preview", { company: "sirket-001", cutoff: K, option: "borc-alacak" });
+const startedBody = body(started);
+const preview = started.status === 200 ? await pollUntil(`/api/admin/devir/preview/${startedBody.id}`, 600_000) : { state: `başlamadı ${started.status}`, error: startedBody };
+const pMs = performance.now() - s;
+const pLoop = h.max / 1e6;
+const durdurur = (preview?.result?.onDenetim?.maddeler || preview?.result?.onDenetim?.durdurur || []).length;
+const reds = [];
+console.log(`  devir ön izleme: ${preview.state} · ${r(pMs)} ms · olay döngüsü en çok ${r(pLoop)} ms · ön denetim maddesi ${durdurur}`);
+results["devir ön izleme"] = [{ ms: r(pMs), loop: r(pLoop), status: preview.state }];
+writeFileSync(path.join(bodyDir, "devir_on_izleme.json"), JSON.stringify({ state: preview.state, error: preview.error || null, durdurur, keys: Object.keys(preview?.result || {}), onDenetim: preview?.result?.onDenetim || null }, null, 1).slice(0, 40000));
+if (preview.state === "done") {
+  h.reset();
+  s = performance.now();
+  const applied = await client.post("/api/admin/devir/uygula", { company: "sirket-001", cutoff: K, option: "borc-alacak", previewId: preview.id || startedBody.id });
+  const appliedBody = body(applied);
+  const job = applied.status === 200 ? await pollUntil(`/api/admin/devir/uygula/${appliedBody.id}`, 900_000) : { state: `başlamadı ${applied.status}`, error: appliedBody };
+  const jobReds = (job?.sonuc?.degismezler || []).filter(row => !row.ok).map(row => ({ kod: row.kod, kirmizi: (row.ayrinti?.kirmizi || []).map(k => `${k.kod}:${k.fark ?? ""}`).slice(0, 12) }));
+  const aMs = performance.now() - s;
+  const aLoop = h.max / 1e6;
+  console.log(`  takaslı devir: ${job.state} · ${r(aMs)} ms · olay döngüsü en çok ${r(aLoop)} ms · ${JSON.stringify(job.error || "").slice(0, 300)} · kırmızı ${JSON.stringify(jobReds).slice(0, 900)}`);
+  results["takaslı devir"] = [{ ms: r(aMs), loop: r(aLoop), status: job.state }];
+  writeFileSync(path.join(bodyDir, "takasli_devir.json"), JSON.stringify({ state: job.state, error: job.error || null, reds: jobReds, keys: Object.keys(job || {}) }, null, 1).slice(0, 20000));
+}
+writeFileSync(path.join(bodyDir, "_sure.json"), JSON.stringify({ load: load(), results }, null, 1));
+console.log(`yük (sonda) ${load()}`);
+await app.close();

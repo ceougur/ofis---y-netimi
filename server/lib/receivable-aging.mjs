@@ -10,6 +10,7 @@
 //   Sonuç: her carinin dilimlerinin toplamı = borç bakiyesi; raporun cari toplamı = borçlu carilerin bakiyeleri toplamı. Portföydeki alınan evrak cari
 //   bakiyesinde değildir (alınınca cari alacaklanır); ayrı kalem olarak yaşlanır. Carisiz taksit kartları da bakiyeye bağlı değildir.
 const cents = value => Math.round((Number(value) || 0) * 100);
+const columnOf = (store, table, column) => store.all(`PRAGMA table_info(${table})`).some(row => row.name === column);
 
 /**
  * accounts: [{ id, name, balance }] (silinmemiş cariler; balance cari kartı bakiyesi, borç artı). items: [{ accountId, date, amount, … }] carinin
@@ -29,7 +30,26 @@ export function reconcileReceivables(store, { accounts = [], items = [], day = "
   const moves = new Map();
   const hasEntries = Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'account_entries'"));
   if (hasEntries) {
-    for (const row of store.all("SELECT id, account_id AS accountId, date, amount FROM account_entries WHERE kind IN ('debt', 'out') AND source <> 'invoice' AND amount > 0 ORDER BY date DESC, created_at DESC, rowid DESC")) {
+    // 2.5.2 D4a tur 1 — uzmanın ilk kabul testi ("Yaşlandırma raporu da faturanın orijinal vadesini göstermeli"; DEVİRLİ = DEVİRSİZ): yıl sonu devrinin açık kalemi (devir_run dolu,
+    // K+1 tarihli) kendi ASIL vadesiyle (due_date; vadesizde belge günü — plan) yaşlanır, devrin K+1 günüyle değil. Devirsiz satırlar bugünkü gibi (hareket tarihi).
+    // 2.5.2 D4a TUR 11 (DK B4 — BM-D4A9-5 (2)): devrin VADESİZ satırları (Borç Toplamı / Alacak Toplamı / Devir Bakiyesi; devir_run dolu, due_date boş) yıl içinde KAPANMIŞ
+    // hareketlerin özetidir — kalan önce gerçek hareketlere ve açık kalemlere (asıl vadeleriyle), EN SON bunlara dağıtılır (önceden K+1 tarihleriyle en yeni sayılıp kalanı
+    // açık kalemden önce üstleniyor, 1–30 güne düşüyordu). Devirsiz dosyada ilk sıra anahtarı her satırda 0 → sıra ve çıktı aynı.
+    const hasDevir = columnOf(store, "account_entries", "devir_run");
+    // 2.5.2 D4a TUR 14 — İş S (S-D4A11-3 = A, kullanıcı 04.12.2026: "devirli dosya devirsiz gibi gösterir"): devrin cari satırı kalemi (`devir-<yıl>-kalem-line:<satır>` — Borç Yaz /
+    // Alacak Yaz / Cari Kalemi; faturasız) ASIL HAREKET GÜNÜYLE yaşlanır (devirsiz dosya faturasız hareketi vadesinden değil hareket gününden yaşlandırır — örnek 28.12.2026 Borç Yaz,
+    // vade 10.02.2027: devirsizde '1–30 Gün'; önceden devirlide vadeden 'Vadesi Gelmemiş'). Asıl gün kalemin açıklamasının sonundaki "(gg.aa.yyyy)" (lib/devir/plan.mjs itemText —
+    // devir satırı düzenlenemez: assertNotDevirRow); göç gerekmez. Fatura kalemi (`kalem-inv:`) faturanın kalemi gibi asıl vadesiyle (D4a tur 1 / D4c TUR 3 kuralı AYNEN).
+    // Dosyada devir satırı yoksa (devirsiz) ek sıra anahtarı hiç eklenmez — sorgu bugünkünün aynısı (İş 7 ölçümü: devirsiz 100 bin dosyada Alacak Yaşlandırma ~%4 yavaşlıyordu;
+    // yoklama kısmi dizinle (idx_account_entries_devir_run) tek satır). D4a TUR 14 (hız, ders 47 / 53): devir satırı yoksa tarih ifadesi düz `date` — CASE her satırda zaten
+    // `date`'e düşüyordu (devir_run boş); sonuç ve sıra AYNEN, devirsiz dosya satır başına ifade hesaplamaz.
+    const hasDevirRows = hasDevir && Boolean(store.get("SELECT 1 AS found FROM account_entries WHERE devir_run <> '' LIMIT 1"));
+    const devir = hasDevirRows
+      ? "CASE WHEN devir_run <> '' AND id LIKE 'devir-____-kalem-line:%' AND note GLOB '*([0-3][0-9].[01][0-9].[12][0-9][0-9][0-9])' THEN substr(note, -5, 4) || '-' || substr(note, -8, 2) || '-' || substr(note, -11, 2) WHEN devir_run <> '' AND due_date <> '' THEN due_date ELSE date END"
+      : "date";
+    // KTA-X: bekleyen POS kaydının ≤K izi (devir_role 'pos') devrin özet satırı DEĞİL — asıl gününde sıralanır (devirsizdeki gibi; bakiye dağıtımında yalnız gün taşır).
+    const summaryLast = hasDevirRows ? `CASE WHEN devir_run <> '' AND due_date = ''${columnOf(store, "account_entries", "devir_role") ? " AND devir_role <> 'pos'" : ""} THEN 1 ELSE 0 END, ` : "";
+    for (const row of store.all(`SELECT id, account_id AS accountId, ${devir} AS date, amount FROM account_entries WHERE kind IN ('debt', 'out') AND source <> 'invoice' AND amount > 0 ORDER BY ${summaryLast}${devir} DESC, created_at DESC, rowid DESC`)) {
       if (skip?.has(row.id)) continue;
       if (!moves.has(row.accountId)) moves.set(row.accountId, []);
       moves.get(row.accountId).push(row);

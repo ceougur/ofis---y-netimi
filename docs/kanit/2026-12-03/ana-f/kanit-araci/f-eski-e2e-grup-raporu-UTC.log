@@ -1,0 +1,14 @@
+
+■ Kurulum: yönetici girer, başlangıç tablosu yüklenir
+
+■ 1. Gruplar, cariler, taksit, her yoldan tahsilat (programın kendi uçları)
+  ✓ veri tabanı bugün: A 1500, B 70, Grupsuz 0 (beklenen 1.500 / 70 / 0)
+
+■ 2. Raporlar → Tüm Raporlar → 'Grup Bazında Tahsilat ve Gecikme' (Enter ile) → Bugün
+  ✗ beklenmeyen hata: page.waitForSelector: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [data-rc] [data-report="grup-tahsilat-gecikme"]') to be visible[22m
+
+    at /dev/shm/f-eski-mi2d/test/e2e/senaryo-grup-raporu-252.mjs:191:14
+
+Senaryo Mİ-2 (d) (Rapor Merkezi gruba göre rapor): 1 geçti, 1 kaldı. Ekranlar: test/e2e/artifacts/senaryo-grup-raporu-252

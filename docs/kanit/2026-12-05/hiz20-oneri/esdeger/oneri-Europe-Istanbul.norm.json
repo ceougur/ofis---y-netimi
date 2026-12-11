@@ -1,0 +1,7249 @@
+{
+ "durdururOnIzleme": {
+  "company": "sirket-001",
+  "cutoff": "2026-12-31",
+  "option": "borc-alacak",
+  "state": "done",
+  "asama": "rapor",
+  "stale": false,
+  "result": {
+   "plan": {
+    "surum": 1,
+    "meta": {
+     "sirket": {
+      "code": "001",
+      "name": "Şirket 1",
+      "label": "001 · Şirket 1"
+     },
+     "K": "2026-12-31",
+     "acilisGunu": "2027-01-01",
+     "yil": 2026,
+     "secenek": "borc-alacak",
+     "secenekAd": "Borç ve Alacakları Aktar",
+     "calismaKimligi": "devir-2026",
+     "veriSurumu": "8c33fb7220a5bdcc252db0c8",
+     "defterTuru": "unset",
+     "kuralSurumu": "2.5.0-defter",
+     "kararlar": {
+      "S1": "A",
+      "S2": "A",
+      "S3": "A"
+     }
+    },
+    "archive": {
+     "lockThrough": "2026-12-31",
+     "kapanisFisleri": [
+      {
+       "kod": "N-02",
+       "type": "closing",
+       "journalClass": "closing",
+       "date": "2026-12-31",
+       "description": "7/A Gider Hesaplarının Yansıtılması",
+       "lines": [
+        {
+         "account": "632",
+         "sub": "",
+         "party": "",
+         "debit": 300000,
+         "credit": 0,
+         "note": ""
+        },
+        {
+         "account": "771",
+         "sub": "",
+         "party": "",
+         "debit": 0,
+         "credit": 300000,
+         "note": ""
+        }
+       ]
+      },
+      {
+       "kod": "N-03",
+       "type": "closing",
+       "journalClass": "closing",
+       "date": "2026-12-31",
+       "description": "Yansıtma Hesaplarının Kapanması",
+       "lines": [
+        {
+         "account": "770",
+         "sub": "",
+         "party": "",
+         "debit": 0,
+         "credit": 300000,
+         "note": ""
+        },
+        {
+         "account": "771",
+         "sub": "",
+         "party": "",
+         "debit": 300000,
+         "credit": 0,
+         "note": ""
+        }
+       ]
+      },
+      {
+       "kod": "N-04",
+       "type": "closing",
+       "journalClass": "closing",
+       "date": "2026-12-31",
+       "description": "Sonuç Hesaplarının 690 Dönem Kârı veya Zararı Hesabına Devri",
+       "lines": [
+        {
+         "account": "600",
+         "sub": "",
+         "party": "",
+         "debit": 600000,
+         "credit": 0,
+         "note": ""
+        },
+        {
+         "account": "632",
+         "sub": "",
+         "party": "",
+         "debit": 0,
+         "credit": 300000,
+         "note": ""
+        },
+        {
+         "account": "653",
+         "sub": "",
+         "party": "",
+         "debit": 0,
+         "credit": 2000,
+         "note": ""
+        },
+        {
+         "account": "690",
+         "sub": "",
+         "party": "",
+         "debit": 0,
+         "credit": 298000,
+         "note": ""
+        }
+       ]
+      },
+      {
+       "kod": "N-06",
+       "type": "closing",
+       "journalClass": "closing",
+       "date": "2026-12-31",
+       "description": "690 ve 691 Hesaplarının 692 Dönem Net Kârı veya Zararı Hesabına Devri",
+       "lines": [
+        {
+         "account": "690",
+         "sub": "",
+         "party": "",
+         "debit": 298000,
+         "credit": 0,
+         "note": ""
+        },
+        {
+         "account": "692",
+         "sub": "",
+         "party": "",
+         "debit": 0,
+         "credit": 298000,
+         "note": ""
+        }
+       ]
+      },
+      {
+       "kod": "N-07",
+       "type": "closing",
+       "journalClass": "closing",
+       "date": "2026-12-31",
+       "description": "Dönem Net Kârının 590 Hesabına Devri",
+       "lines": [
+        {
+         "account": "590",
+         "sub": "",
+         "party": "",
+         "debit": 0,
+         "credit": 298000,
+         "note": ""
+        },
+        {
+         "account": "692",
+         "sub": "",
+         "party": "",
+         "debit": 298000,
+         "credit": 0,
+         "note": ""
+        }
+       ]
+      }
+     ],
+     "kapanisBakiyeleri": [
+      {
+       "hesap": "100",
+       "alt": "",
+       "cari": "",
+       "minor": 25000
+      },
+      {
+       "hesap": "102",
+       "alt": "102.01",
+       "cari": "",
+       "minor": 150000
+      },
+      {
+       "hesap": "108",
+       "alt": "108.01",
+       "cari": "",
+       "minor": 78000
+      },
+      {
+       "hesap": "120",
+       "alt": "",
+       "cari": "account-<uuid>",
+       "minor": 195000
+      },
+      {
+       "hesap": "320",
+       "alt": "",
+       "cari": "account-<uuid>",
+       "minor": -150000
+      },
+      {
+       "hesap": "590",
+       "alt": "",
+       "cari": "",
+       "minor": -298000
+      }
+     ],
+     "kapanisEtkisi": [
+      {
+       "hesap": "590",
+       "alt": "",
+       "onceMinor": 0,
+       "sonraMinor": -298000
+      },
+      {
+       "hesap": "600",
+       "alt": "",
+       "onceMinor": -600000,
+       "sonraMinor": 0
+      },
+      {
+       "hesap": "632",
+       "alt": "",
+       "onceMinor": 0,
+       "sonraMinor": 0
+      },
+      {
+       "hesap": "653",
+       "alt": "",
+       "onceMinor": 2000,
+       "sonraMinor": 0
+      },
+      {
+       "hesap": "690",
+       "alt": "",
+       "onceMinor": 0,
+       "sonraMinor": 0
+      },
+      {
+       "hesap": "692",
+       "alt": "",
+       "onceMinor": 0,
+       "sonraMinor": 0
+      },
+      {
+       "hesap": "770",
+       "alt": "",
+       "onceMinor": 300000,
+       "sonraMinor": 0
+      },
+      {
+       "hesap": "771",
+       "alt": "",
+       "onceMinor": 0,
+       "sonraMinor": 0
+      }
+     ],
+     "donemSonucuMinor": 298000,
+     "oncekiYillar": []
+    },
+    "newYear": {
+     "kasa": {
+      "kimlik": "devir-2026-kasa",
+      "tarih": "2027-01-01",
+      "minor": 25000
+     },
+     "banka": [
+      {
+       "kimlik": "devir-2026-banka-102.01",
+       "hesap": "102",
+       "alt": "102.01",
+       "ad": "Ziraat Vadesiz Şubesi",
+       "bankaHesabi": "bacc-<uuid>",
+       "posTerminali": "",
+       "tur": "demand",
+       "tarih": "2027-01-01",
+       "minor": 150000,
+       "atanmamis": false
+      },
+      {
+       "kimlik": "devir-2026-banka-108.01",
+       "hesap": "108",
+       "alt": "108.01",
+       "ad": "Mağaza POS",
+       "bankaHesabi": "",
+       "posTerminali": "pos-<uuid>",
+       "tur": "pos",
+       "tarih": "2027-01-01",
+       "minor": 78000,
+       "atanmamis": false
+      }
+     ],
+     "cariler": [
+      {
+       "cari": "account-<uuid>",
+       "ad": "Işıklı Ağaç İşleri",
+       "tur": "customer",
+       "silinmis": false,
+       "hesap": "120",
+       "kBakiyeMinor": 195000,
+       "borcMinor": 600000,
+       "alacakMinor": 405000,
+       "acikBorcMinor": 195000,
+       "acikAlacakMinor": 0,
+       "netMinor": 0,
+       "acikKalemSayisi": 1,
+       "supheliMinor": 0,
+       "karsilikMinor": 0,
+       "satirlar": [
+        {
+         "kimlik": "devir-2026-cari-account-<uuid>-alacak-toplami",
+         "tur": "alacak-toplami",
+         "tarih": "2027-01-01",
+         "yon": "credit",
+         "tutarMinor": 405000,
+         "aciklama": "Devir — Alacak Toplamı",
+         "kaynak": "devir",
+         "acilis": true,
+         "vade": "",
+         "kuyrugaGirenMinor": 0
+        },
+        {
+         "kimlik": "devir-2026-cari-account-<uuid>-borc-toplami",
+         "tur": "borc-toplami",
+         "tarih": "2027-01-01",
+         "yon": "debt",
+         "tutarMinor": 405000,
+         "aciklama": "Devir — Borç Toplamı",
+         "kaynak": "devir",
+         "acilis": true,
+         "vade": "",
+         "kuyrugaGirenMinor": 0
+        },
+        {
+         "kimlik": "devir-2026-kalem-inv:invoice-<uuid>",
+         "tur": "acik-kalem",
+         "tarih": "2027-01-01",
+         "yon": "debt",
+         "tutarMinor": 195000,
+         "aciklama": "Devir: FIS2026000000001 (01.11.2026)",
+         "kaynak": "devir",
+         "kaynakKimlik": "inv:invoice-<uuid>",
+         "acilis": false,
+         "vade": "2026-11-01",
+         "beklenenTarih": "",
+         "kalemSinifi": "fatura",
+         "rol": "yukumluluk",
+         "belge": {
+          "tarih": "2026-11-01",
+          "faturaId": "invoice-<uuid>",
+          "no": "FIS2026000000001",
+          "satirId": "aentry-<uuid>"
+         }
+        }
+       ]
+      },
+      {
+       "cari": "account-<uuid>",
+       "ad": "Şükrü Öğün Tedarik",
+       "tur": "supplier",
+       "silinmis": false,
+       "hesap": "320",
+       "kBakiyeMinor": -150000,
+       "borcMinor": 150000,
+       "alacakMinor": 300000,
+       "acikBorcMinor": 0,
+       "acikAlacakMinor": 150000,
+       "netMinor": 0,
+       "acikKalemSayisi": 1,
+       "supheliMinor": 0,
+       "karsilikMinor": 0,
+       "satirlar": [
+        {
+         "kimlik": "devir-2026-cari-account-<uuid>-alacak-toplami",
+         "tur": "alacak-toplami",
+         "tarih": "2027-01-01",
+         "yon": "credit",
+         "tutarMinor": 150000,
+         "aciklama": "Devir — Alacak Toplamı",
+         "kaynak": "devir",
+         "acilis": true,
+         "vade": "",
+         "kuyrugaGirenMinor": 0
+        },
+        {
+         "kimlik": "devir-2026-cari-account-<uuid>-borc-toplami",
+         "tur": "borc-toplami",
+         "tarih": "2027-01-01",
+         "yon": "debt",
+         "tutarMinor": 150000,
+         "aciklama": "Devir — Borç Toplamı",
+         "kaynak": "devir",
+         "acilis": true,
+         "vade": "",
+         "kuyrugaGirenMinor": 0
+        },
+        {
+         "kimlik": "devir-2026-kalem-inv:invoice-<uuid>",
+         "tur": "acik-kalem",
+         "tarih": "2027-01-01",
+         "yon": "credit",
+         "tutarMinor": 150000,
+         "aciklama": "Devir: AL-T1 (05.11.2026)",
+         "kaynak": "devir",
+         "kaynakKimlik": "inv:invoice-<uuid>",
+         "acilis": false,
+         "vade": "2026-11-05",
+         "beklenenTarih": "",
+         "kalemSinifi": "fatura",
+         "rol": "yukumluluk",
+         "belge": {
+          "tarih": "2026-11-05",
+          "faturaId": "invoice-<uuid>",
+          "no": "AL-T1",
+          "satirId": "aentry-<uuid>"
+         }
+        }
+       ]
+      }
+     ],
+     "digerAltDefter": [],
+     "kartlar": [],
+     "evraklar": [],
+     "stok": [],
+     "supheli": [],
+     "vergi": [],
+     "acilisFisi": {
+      "kod": "N-13",
+      "type": "opening",
+      "journalClass": "opening",
+      "date": "2027-01-01",
+      "description": "Devir Açılış Fişi",
+      "lines": [
+       {
+        "account": "519",
+        "sub": "",
+        "party": "",
+        "debit": 298000,
+        "credit": 0,
+        "note": ""
+       },
+       {
+        "account": "590",
+        "sub": "",
+        "party": "",
+        "debit": 0,
+        "credit": 298000,
+        "note": ""
+       }
+      ]
+     },
+     "baglar": [],
+     "mahsupAyirmalari": [],
+     "sablonlar": [],
+     "budama": [
+      {
+       "table": "account_entries",
+       "sinif": "B",
+       "toplam": 7,
+       "kOncesi": 6,
+       "kSonrasi": 1
+      },
+      {
+       "table": "accounts",
+       "sinif": "D",
+       "toplam": 2,
+       "kOncesi": 0,
+       "kSonrasi": 2
+      },
+      {
+       "table": "archive_refs",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "audit_events",
+       "sinif": "D",
+       "toplam": 12,
+       "kOncesi": 0,
+       "kSonrasi": 12
+      },
+      {
+       "table": "bank_accounts",
+       "sinif": "D",
+       "toplam": 1,
+       "kOncesi": 0,
+       "kSonrasi": 1
+      },
+      {
+       "table": "bank_holidays",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "bank_jobs",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "bank_lines",
+       "sinif": "B",
+       "toplam": 3,
+       "kOncesi": 0,
+       "kSonrasi": 3
+      },
+      {
+       "table": "bank_matches",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "bank_plans",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "bank_statement_lines",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "bank_statements",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "case_documents",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "case_notes",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "cash_entries",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "chat_conversations",
+       "sinif": "D",
+       "toplam": 1,
+       "kOncesi": 0,
+       "kSonrasi": 1
+      },
+      {
+       "table": "chat_members",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "chat_messages",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "cheque_collections",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "cheque_events",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "cheques",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "dataset_imports",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "dataset_rows",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "deleted_records",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "doubtful_provisions",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "doubtful_receivables",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "edoc_usage",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "edoc_usage_meta",
+       "sinif": "D",
+       "toplam": 1,
+       "kOncesi": 0,
+       "kSonrasi": 1
+      },
+      {
+       "table": "einvoice_inbox",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "fin_events",
+       "sinif": "B",
+       "toplam": 7,
+       "kOncesi": 5,
+       "kSonrasi": 2
+      },
+      {
+       "table": "free_cells",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "free_history",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "free_rows",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "free_sheets",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "fx_rates",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "integrity_log",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "invoice_lines",
+       "sinif": "B",
+       "toplam": 2,
+       "kOncesi": 2,
+       "kSonrasi": 0
+      },
+      {
+       "table": "invoice_offsets",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "invoice_repeats",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "invoices",
+       "sinif": "B",
+       "toplam": 2,
+       "kOncesi": 2,
+       "kSonrasi": 0
+      },
+      {
+       "table": "ledger_snapshot_runs",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "ledger_snapshots",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "ledger_valuation_cards",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "ledger_voucher_lines",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "ledger_vouchers",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "liens",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "maliyet_adimlar",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "maliyet_basliklar",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "maliyet_hucreler",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "maliyet_kartlar",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "maliyet_satirlar",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "maliyet_sekmeler",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "message_sends",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "messages",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "notes",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "overrides",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "payment_openings",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "payments",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "phones",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "plan_entries",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "plan_groups",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "plan_imports",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "plan_items",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "plans",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "pos_items",
+       "sinif": "A",
+       "toplam": 1,
+       "kOncesi": 0,
+       "kSonrasi": 1
+      },
+      {
+       "table": "pos_rates",
+       "sinif": "D",
+       "toplam": 1,
+       "kOncesi": 0,
+       "kSonrasi": 1
+      },
+      {
+       "table": "pos_sales",
+       "sinif": "A",
+       "toplam": 1,
+       "kOncesi": 1,
+       "kSonrasi": 0
+      },
+      {
+       "table": "pos_terminals",
+       "sinif": "D",
+       "toplam": 1,
+       "kOncesi": 0,
+       "kSonrasi": 1
+      },
+      {
+       "table": "records",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "request_keys",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "settings",
+       "sinif": "D",
+       "toplam": 15,
+       "kOncesi": 0,
+       "kSonrasi": 15
+      },
+      {
+       "table": "source_snapshots",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "staff_members",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "stock_items",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "stock_moves",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "stock_price_history",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "tasks",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "trash",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "vat_invoice_openings",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "vat_offsets",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "vat_openings",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "wa_batches",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "wa_job_pdfs",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "wa_jobs",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      }
+     ]
+    },
+    "degismezler": [
+     {
+      "kod": "denge",
+      "ad": "Arşiv Kapanış Bilançosu Dengede (Σ Borç − Σ Alacak)",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     },
+     {
+      "kod": "donem-sonucu",
+      "ad": "590 / 591 = Ç6 Dönem Net Kârı (Zararı)",
+      "ok": true,
+      "beklenenMinor": 298000,
+      "bulunanMinor": 298000
+     },
+     {
+      "kod": "gecici-hesap",
+      "ad": "Yeni Yıl 519 = Arşiv 519",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     },
+     {
+      "kod": "onceki-yillar",
+      "ad": "Σ Önceki Yıl Sonucu = Ç6 Geçmiş Yıllar — Kapanmamış",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     },
+     {
+      "kod": "sonuc-sifir",
+      "ad": "Kapanıştan sonra 6 / 7 sınıfı bakiyesi",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     },
+     {
+      "kod": "stok-acilis",
+      "ad": "Σ Stok Açılış Değeri = Arşiv 153",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     },
+     {
+      "kod": "stok-dss",
+      "ad": "Kapanıştan sonra 153 = Dönem Sonu Stok (DSS)",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     },
+     {
+      "kod": "stok-urun",
+      "ad": "Her Ürün: Arşiv Kesim Günü Miktarı ve Değeri = Yeni Yıl Açılışı",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0,
+      "urunler": []
+     },
+     {
+      "kod": "vergi-190",
+      "ad": "Vergi Açılışı 190 = Arşiv 190",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     },
+     {
+      "kod": "vergi-191",
+      "ad": "Vergi Açılışı 191 = Arşiv 191",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     },
+     {
+      "kod": "vergi-193",
+      "ad": "Vergi Açılışı 193 = Arşiv 193",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     },
+     {
+      "kod": "vergi-360",
+      "ad": "Vergi Açılışı 360 = Arşiv 360",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     },
+     {
+      "kod": "vergi-391",
+      "ad": "Vergi Açılışı 391 = Arşiv 391",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     }
+    ],
+    "sorunlar": [],
+    "sayilar": {
+     "cariKarti": 2,
+     "cariAcilis": 2,
+     "cariBorcluMinor": 195000,
+     "cariAlacakliMinor": 150000,
+     "acikFatura": {
+      "satis": 1,
+      "satisMinor": 195000,
+      "alis": 1,
+      "alisMinor": 150000
+     },
+     "acikKalem": {
+      "borc": 0,
+      "borcMinor": 0,
+      "alacak": 0,
+      "alacakMinor": 0
+     },
+     "taksitKarti": {
+      "acik": 0,
+      "kalanMinor": 0,
+      "kapali": 0
+     },
+     "evrak": {
+      "portfolio": {
+       "adet": 0,
+       "minor": 0
+      },
+      "bank": {
+       "adet": 0,
+       "minor": 0
+      },
+      "endorsed": {
+       "adet": 0,
+       "minor": 0
+      },
+      "bounced": {
+       "adet": 0,
+       "minor": 0
+      },
+      "pending": {
+       "adet": 0,
+       "minor": 0
+      }
+     },
+     "banka": {
+      "hesap": 1,
+      "minor": 150000,
+      "kart": 0,
+      "kredi": 0,
+      "posBekleyenMinor": 78000
+     },
+     "stok": {
+      "urun": 0,
+      "degerMinor": 0,
+      "eksi": 0
+     },
+     "kasaMinor": 25000,
+     "supheli": {
+      "kayit": 0,
+      "kalanMinor": 0,
+      "karsilikMinor": 0
+     },
+     "hareket": {
+      "budanacak": 16,
+      "tasinacak": 7
+     }
+    }
+   },
+   "onDenetim": {
+    "durdurur": [
+     {
+      "kod": "pos-bekleyen",
+      "seviye": "durdurur",
+      "baslik": "Bankaya Geçmemiş POS Tahsilatı Var",
+      "neOldu": "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatı var: Mağaza POS 780,00 TL.",
+      "neden": "Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir duruyor.",
+      "neYapmali": [
+       "Banka › POS'ta valörü 31.12.2026 ya da öncesi olan bütün POS tahsilatlarının bankaya geçişini işleyin.",
+       "Bekleyen tahsilat kalmayınca Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın.",
+       "Valörü 31.12.2026 tarihinden sonra olan (bankaya yeni yılda geçecek) tahsilat varsa bu sürümde devir yapılamaz; destek ekibine başvurun."
+      ],
+      "nereye": {
+       "ekran": "Banka › POS",
+       "hedef": "bank:pos"
+      },
+      "git": {
+       "ekran": "Banka › POS",
+       "hedef": "bank:pos"
+      },
+      "metin": "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatı var: Mağaza POS 780,00 TL. Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir duruyor. Yapılacaklar: (1) Banka › POS'ta valörü 31.12.2026 ya da öncesi olan bütün POS tahsilatlarının bankaya geçişini işleyin. (2) Valörü 31.12.2026 tarihinden sonra olan (bankaya yeni yılda geçecek) tahsilat varsa bu sürümde devir yapılamaz; destek ekibine başvurun. (3) Bekleyen tahsilat kalmayınca Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın. Gidilecek yer: Banka › POS. Verileriniz değişmedi.",
+      "guvence": "Verileriniz değişmedi."
+     }
+    ],
+    "uyarir": [
+     {
+      "kod": "aralik-mahsubu",
+      "seviye": "uyarir",
+      "baslik": "Önce Aralık Mahsubunu Yapın",
+      "neOldu": "Aralık 2026 KDV Mahsup Fişi yapılmamış.",
+      "neden": "Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2026 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez.",
+      "neYapmali": [
+       "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık mahsubunu yapın.",
+       "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."
+      ],
+      "nereye": {
+       "ekran": "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur",
+       "hedef": "tax:vat-offset"
+      },
+      "git": {
+       "ekran": "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur",
+       "hedef": "tax:vat-offset"
+      },
+      "metin": "Aralık 2026 KDV Mahsup Fişi yapılmamış. Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2026 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez. Yapılacaklar: (1) Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık mahsubunu yapın. (2) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. Gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur.",
+      "belirgin": true
+     },
+     {
+      "kod": "erken-devir",
+      "seviye": "uyarir",
+      "baslik": "Aralık Belgeleri Tamamlandı mı?",
+      "neOldu": "Son işlem tarihinin üzerinden 41 gün geçti.",
+      "neden": "Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir.",
+      "neYapmali": [
+       "Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin."
+      ],
+      "nereye": {
+       "ekran": "Faturalar",
+       "hedef": "invoices"
+      },
+      "git": {
+       "ekran": "Faturalar",
+       "hedef": "invoices"
+      },
+      "metin": "Son işlem tarihinin üzerinden 41 gün geçti. Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir. Yapılacak: Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin. Gidilecek yer: Faturalar."
+     },
+     {
+      "kod": "yeniden-baslatma",
+      "seviye": "uyarir",
+      "baslik": "Program Yeniden Başlatılacak",
+      "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir.",
+      "neden": "Devir sırasında öbür kullanıcıların bağlantısı kesilir.",
+      "neYapmali": [
+       "Devirden önce öbür kullanıcılara haber verin."
+      ],
+      "nereye": {
+       "ekran": "Ayarlar › Yıl Sonu Devri",
+       "hedef": "devir:wizard"
+      },
+      "git": {
+       "ekran": "Ayarlar › Yıl Sonu Devri",
+       "hedef": "devir:wizard"
+      },
+      "metin": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir. Devir sırasında öbür kullanıcıların bağlantısı kesilir. Yapılacak: Devirden önce öbür kullanıcılara haber verin. Gidilecek yer: Ayarlar › Yıl Sonu Devri."
+     }
+    ],
+    "gecebilir": false
+   },
+   "rapor": {
+    "title": "Devir Raporu",
+    "subtitle": "31.12.2026 Kesim · 01.01.2027 Açılış · Borç ve Alacakları Aktar · Ön İzleme",
+    "headers": [
+     "Ad",
+     "Arşiv (Kesim Günü)",
+     "Bölüm",
+     "Fark",
+     "Kod",
+     "Yeni Yıl (Açılış Günü)"
+    ],
+    "types": [
+     "",
+     "",
+     "",
+     "money",
+     "money",
+     "money"
+    ],
+    "rows": [
+     [
+      "",
+      "",
+      "",
+      "0 açık (0,00 TL) · 0 kapalı",
+      "Taksit Kartı",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "0 evrak",
+      "Çek / Senet",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "0 kalem",
+      "Fatura Dışı Açık Kalem",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "0 kayıt",
+      "Özet",
+      "Şüpheli Alacak"
+     ],
+     [
+      "",
+      "",
+      "",
+      "0 ürün (0,00 TL)",
+      "Stok Kalemi",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "1 hesap",
+      "Banka Hesabı",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "1 neden (Devri Durduran Nedenler bölümünde)",
+      "Devri Durduran Neden",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "1 satış (1.950,00 TL) · 1 alış (1.500,00 TL)",
+      "Açık Fatura",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "10.02.2027 saat 12:00",
+      "Ön İzlemenin Hazırlandığı An",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "2 cari (2 cari kartı yeni yıla geçer)",
+      "Aktarılan Cari",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "3 uyarı (Uyarılar bölümünde)",
+      "Uyarı",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "590 Dönem Net Kârı / 591 Dönem Net Zararı vergi öncesi dönem sonucudur; vergi karşılığı ve kâr dağıtımı mali müşavirin işidir.",
+      "Bilgi",
+      "Listeler"
+     ],
+     [
+      "",
+      "",
+      "",
+      "7 hareket yeni yılda kalır · 16 hareket arşivde kalır",
+      "Taşınan Hareket",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Aralık Belgeleri Tamamlandı mı?",
+      "Ne Oldu: Son işlem tarihinin üzerinden 41 gün geçti.",
+      "Uyarılar"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Aralık Belgeleri Tamamlandı mı?",
+      "Ne Yapmalı: (1) Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin.",
+      "Uyarılar"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Aralık Belgeleri Tamamlandı mı?",
+      "Neden Önemli: Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir.",
+      "Uyarılar"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Aralık Belgeleri Tamamlandı mı?",
+      "Nereye: Faturalar",
+      "Uyarılar"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Bankaya Geçmemiş POS Tahsilatı Var",
+      "Devri Durduran Nedenler",
+      "Ne Oldu: Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatı var: Mağaza POS 780,00 TL."
+     ],
+     [
+      "",
+      "",
+      "",
+      "Bankaya Geçmemiş POS Tahsilatı Var",
+      "Devri Durduran Nedenler",
+      "Ne Yapmalı: (1) Banka › POS'ta valörü 31.12.2026 ya da öncesi olan bütün POS tahsilatlarının bankaya geçişini işleyin. (2) Valörü 31.12.2026 tarihinden sonra olan (bankaya yeni yılda geçecek) tahsilat varsa bu sürümde devir yapılamaz; destek ekibine başvurun. (3) Bekleyen tahsilat kalmayınca Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın."
+     ],
+     [
+      "",
+      "",
+      "",
+      "Bankaya Geçmemiş POS Tahsilatı Var",
+      "Devri Durduran Nedenler",
+      "Neden Duruyor: Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir duruyor. Verileriniz değişmedi."
+     ],
+     [
+      "",
+      "",
+      "",
+      "Bankaya Geçmemiş POS Tahsilatı Var",
+      "Devri Durduran Nedenler",
+      "Nereye: Banka › POS"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Ne Oldu: Aralık 2026 KDV Mahsup Fişi yapılmamış.",
+      "Uyarılar",
+      "Önce Aralık Mahsubunu Yapın"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Ne Oldu: İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir.",
+      "Program Yeniden Başlatılacak",
+      "Uyarılar"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Ne Yapmalı: (1) Devirden önce öbür kullanıcılara haber verin.",
+      "Program Yeniden Başlatılacak",
+      "Uyarılar"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Ne Yapmalı: (1) Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık mahsubunu yapın. (2) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın.",
+      "Uyarılar",
+      "Önce Aralık Mahsubunu Yapın"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Neden Önemli: Devir sırasında öbür kullanıcıların bağlantısı kesilir.",
+      "Program Yeniden Başlatılacak",
+      "Uyarılar"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Neden Önemli: Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2026 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez.",
+      "Uyarılar",
+      "Önce Aralık Mahsubunu Yapın"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Nereye: Ayarlar › Yıl Sonu Devri",
+      "Program Yeniden Başlatılacak",
+      "Uyarılar"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Nereye: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur",
+      "Uyarılar",
+      "Önce Aralık Mahsubunu Yapın"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Ofis yöneticisi",
+      "Ön İzlemeyi Hazırlayan",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Yok",
+      "Özet",
+      "İstisnalar"
+     ],
+     [
+      "-1.500,00 TL",
+      "-1.500,00 TL",
+      "0,00 TL",
+      "320",
+      "Hesaplar",
+      "Satıcılar (Tedarikçi Carileri) · Şükrü Öğün Tedarik"
+     ],
+     [
+      "-1.500,00 TL",
+      "-1.500,00 TL",
+      "0,00 TL",
+      "Cari · 320",
+      "Modüller",
+      "Şükrü Öğün Tedarik — 1 Açık Kalem (-1.500,00 TL)"
+     ],
+     [
+      "-2.980,00 TL",
+      "-2.980,00 TL",
+      "0,00 TL",
+      "590",
+      "Dönem Net Kârı",
+      "Hesaplar"
+     ],
+     [
+      "-2.980,00 TL",
+      "0,00 TL",
+      "2.980,00 TL",
+      "590",
+      "Dönem Net Kârı — Kapanış Öncesi / Sonrası",
+      "Kapanış"
+     ],
+     [
+      "-6.000,00 TL",
+      "-6.000,00 TL",
+      "0,00 TL",
+      "600",
+      "Kapanış",
+      "Yurt İçi Satışlar (Stok) — Kapanış Öncesi / Sonrası"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "bank_jobs"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "bank_plans"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "cheque_collections"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "cheque_events"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "cheques"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "doubtful_provisions"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "doubtful_receivables"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "plan_items"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "plans"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "trash"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "cash_entries"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "invoice_offsets"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "ledger_snapshot_runs"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "ledger_snapshots"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "ledger_valuation_cards"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "ledger_voucher_lines"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "ledger_vouchers"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "payment_openings"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "payments"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "plan_entries"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "plan_imports"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "stock_moves"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "vat_invoice_openings"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "vat_offsets"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "vat_openings"
+     ],
+     [
+      "0",
+      "0",
+      "1",
+      "Açık Olan Kalır — Devir Öncesi 1",
+      "Hareketler",
+      "pos_items"
+     ],
+     [
+      "0",
+      "0",
+      "1",
+      "Açık Olan Kalır — Devir Öncesi 1",
+      "Hareketler",
+      "pos_sales"
+     ],
+     [
+      "0",
+      "0",
+      "2",
+      "Budanır — Devir Öncesi 2",
+      "Hareketler",
+      "invoice_lines"
+     ],
+     [
+      "0",
+      "0",
+      "2",
+      "Budanır — Devir Öncesi 2",
+      "Hareketler",
+      "invoices"
+     ],
+     [
+      "0",
+      "0",
+      "3",
+      "Budanır — Devir Öncesi 3",
+      "Hareketler",
+      "bank_lines"
+     ],
+     [
+      "0",
+      "1",
+      "6",
+      "Budanır — Devir Öncesi 7",
+      "Hareketler",
+      "account_entries"
+     ],
+     [
+      "0",
+      "16",
+      "7",
+      "Hareketler",
+      "Kesim Günü ve Öncesi / Sonrası",
+      "TOPLAM"
+     ],
+     [
+      "0",
+      "2",
+      "5",
+      "Budanır — Devir Öncesi 7",
+      "Hareketler",
+      "fin_events"
+     ],
+     [
+      "0,00 TL",
+      "0,00 TL",
+      "0,00 TL",
+      "519 Eşleştirilecek Açılış Bakiyeleri",
+      "Hesaplar",
+      "TOPLAM"
+     ],
+     [
+      "0,00 TL",
+      "0,00 TL",
+      "0,00 TL",
+      "632",
+      "Genel Yönetim Giderleri — Kapanış Öncesi / Sonrası",
+      "Kapanış"
+     ],
+     [
+      "0,00 TL",
+      "0,00 TL",
+      "0,00 TL",
+      "690",
+      "Dönem Kârı veya Zararı — Kapanış Öncesi / Sonrası",
+      "Kapanış"
+     ],
+     [
+      "0,00 TL",
+      "0,00 TL",
+      "0,00 TL",
+      "692",
+      "Dönem Net Kârı veya Zararı — Kapanış Öncesi / Sonrası",
+      "Kapanış"
+     ],
+     [
+      "0,00 TL",
+      "0,00 TL",
+      "0,00 TL",
+      "771",
+      "Genel Yönetim Giderleri Yansıtma Hesabı — Kapanış Öncesi / Sonrası",
+      "Kapanış"
+     ],
+     [
+      "0,00 TL",
+      "1.500,00 TL",
+      "1.500,00 TL",
+      "102 · 102.01",
+      "Bankalar (Havale / EFT)",
+      "Hesaplar"
+     ],
+     [
+      "0,00 TL",
+      "1.500,00 TL",
+      "1.500,00 TL",
+      "102 · 102.01",
+      "Modüller",
+      "Ziraat Vadesiz Şubesi"
+     ],
+     [
+      "0,00 TL",
+      "1.950,00 TL",
+      "1.950,00 TL",
+      "120",
+      "Alıcılar (Müşteri Carileri) · Işıklı Ağaç İşleri",
+      "Hesaplar"
+     ],
+     [
+      "0,00 TL",
+      "1.950,00 TL",
+      "1.950,00 TL",
+      "Cari · 120",
+      "Işıklı Ağaç İşleri — 1 Açık Kalem (1.950,00 TL)",
+      "Modüller"
+     ],
+     [
+      "0,00 TL",
+      "100",
+      "250,00 TL",
+      "250,00 TL",
+      "Hesaplar",
+      "Kasa (Nakit)"
+     ],
+     [
+      "0,00 TL",
+      "108 · 108.01",
+      "780,00 TL",
+      "780,00 TL",
+      "Hesaplar",
+      "Kredi Kartı Tahsilatları (POS)"
+     ],
+     [
+      "0,00 TL",
+      "108 · 108.01",
+      "780,00 TL",
+      "780,00 TL",
+      "Mağaza POS",
+      "Modüller"
+     ],
+     [
+      "0,00 TL",
+      "2.980,00 TL",
+      "2.980,00 TL",
+      "Dönem Net Kârı (Zararı) 2026 — Vergi Öncesi",
+      "Kapanış",
+      "TOPLAM"
+     ],
+     [
+      "0,00 TL",
+      "20,00 TL",
+      "20,00 TL",
+      "653",
+      "Kapanış",
+      "Komisyon Giderleri — Kapanış Öncesi / Sonrası"
+     ],
+     [
+      "0,00 TL",
+      "250,00 TL",
+      "250,00 TL",
+      "Kasa (Nakit)",
+      "Kasa",
+      "Modüller"
+     ],
+     [
+      "0,00 TL",
+      "3.000,00 TL",
+      "3.000,00 TL",
+      "770",
+      "Genel Yönetim Giderleri — Kapanış Öncesi / Sonrası",
+      "Kapanış"
+     ],
+     [
+      "0,00 TL",
+      "4.480,00 TL",
+      "4.480,00 TL",
+      "Alacak Bakiyeli Hesaplar",
+      "Hesaplar",
+      "TOPLAM"
+     ],
+     [
+      "0,00 TL",
+      "4.480,00 TL",
+      "4.480,00 TL",
+      "Borç Bakiyeli Hesaplar",
+      "Hesaplar",
+      "TOPLAM"
+     ]
+    ],
+    "footers": null,
+    "summary": [
+     [
+      "001 · Şirket 1",
+      "Şirket"
+     ],
+     [
+      "01.01.2027",
+      "Yeni Yılın Açılış Günü"
+     ],
+     [
+      "1",
+      "Devri Durduran Neden"
+     ],
+     [
+      "2.980,00 TL",
+      "Dönem Net Kârı (Zararı)"
+     ],
+     [
+      "3",
+      "Uyarı"
+     ],
+     [
+      "31.12.2026",
+      "Devir İçin Son İşlem Tarihi"
+     ],
+     [
+      "590 / 591 vergi öncesi dönem sonucudur.",
+      "Not"
+     ],
+     [
+      "8c33fb7220a5bdcc252db0c8",
+      "Veri Sürümü"
+     ],
+     [
+      "Borç ve Alacakları Aktar",
+      "Cari Bakiye Tipi"
+     ],
+     [
+      "Defter Türü (Arşivin)",
+      "Seçilmedi"
+     ],
+     [
+      "Devir Çalışma Kimliği",
+      "devir-2026"
+     ],
+     [
+      "Ofis yöneticisi",
+      "Ön İzlemeyi Hazırlayan"
+     ]
+    ],
+    "sections": [
+     {
+      "kod": "durduranlar",
+      "ad": "Devri Durduran Nedenler",
+      "satirSayisi": 4
+     },
+     {
+      "kod": "hareketler",
+      "ad": "Hareketler",
+      "satirSayisi": 33
+     },
+     {
+      "kod": "hesaplar",
+      "ad": "Hesaplar",
+      "satirSayisi": 9
+     },
+     {
+      "kod": "kapanis",
+      "ad": "Kapanış",
+      "satirSayisi": 9
+     },
+     {
+      "kod": "listeler",
+      "ad": "Listeler",
+      "satirSayisi": 1
+     },
+     {
+      "kod": "moduller",
+      "ad": "Modüller",
+      "satirSayisi": 5
+     },
+     {
+      "kod": "ozet",
+      "ad": "Özet",
+      "satirSayisi": 14
+     },
+     {
+      "kod": "uyarilar",
+      "ad": "Uyarılar",
+      "satirSayisi": 12
+     }
+    ],
+    "pdfCellLines": 40
+   }
+  }
+ },
+ "durdururHam": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "cache": "no-store",
+  "nosniff": "nosniff",
+  "frame": "DENY",
+  "uzunlukTutarli": true,
+  "govde": {
+   "ok": true,
+   "data": {
+    "company": "sirket-001",
+    "cutoff": "2026-12-31",
+    "option": "borc-alacak",
+    "state": "done",
+    "asama": "rapor",
+    "stale": false,
+    "result": {
+     "plan": {
+      "surum": 1,
+      "meta": {
+       "sirket": {
+        "code": "001",
+        "name": "Şirket 1",
+        "label": "001 · Şirket 1"
+       },
+       "K": "2026-12-31",
+       "acilisGunu": "2027-01-01",
+       "yil": 2026,
+       "secenek": "borc-alacak",
+       "secenekAd": "Borç ve Alacakları Aktar",
+       "calismaKimligi": "devir-2026",
+       "veriSurumu": "8c33fb7220a5bdcc252db0c8",
+       "defterTuru": "unset",
+       "kuralSurumu": "2.5.0-defter",
+       "kararlar": {
+        "S1": "A",
+        "S2": "A",
+        "S3": "A"
+       }
+      },
+      "archive": {
+       "lockThrough": "2026-12-31",
+       "kapanisFisleri": [
+        {
+         "kod": "N-02",
+         "type": "closing",
+         "journalClass": "closing",
+         "date": "2026-12-31",
+         "description": "7/A Gider Hesaplarının Yansıtılması",
+         "lines": [
+          {
+           "account": "632",
+           "sub": "",
+           "party": "",
+           "debit": 300000,
+           "credit": 0,
+           "note": ""
+          },
+          {
+           "account": "771",
+           "sub": "",
+           "party": "",
+           "debit": 0,
+           "credit": 300000,
+           "note": ""
+          }
+         ]
+        },
+        {
+         "kod": "N-03",
+         "type": "closing",
+         "journalClass": "closing",
+         "date": "2026-12-31",
+         "description": "Yansıtma Hesaplarının Kapanması",
+         "lines": [
+          {
+           "account": "770",
+           "sub": "",
+           "party": "",
+           "debit": 0,
+           "credit": 300000,
+           "note": ""
+          },
+          {
+           "account": "771",
+           "sub": "",
+           "party": "",
+           "debit": 300000,
+           "credit": 0,
+           "note": ""
+          }
+         ]
+        },
+        {
+         "kod": "N-04",
+         "type": "closing",
+         "journalClass": "closing",
+         "date": "2026-12-31",
+         "description": "Sonuç Hesaplarının 690 Dönem Kârı veya Zararı Hesabına Devri",
+         "lines": [
+          {
+           "account": "600",
+           "sub": "",
+           "party": "",
+           "debit": 600000,
+           "credit": 0,
+           "note": ""
+          },
+          {
+           "account": "632",
+           "sub": "",
+           "party": "",
+           "debit": 0,
+           "credit": 300000,
+           "note": ""
+          },
+          {
+           "account": "653",
+           "sub": "",
+           "party": "",
+           "debit": 0,
+           "credit": 2000,
+           "note": ""
+          },
+          {
+           "account": "690",
+           "sub": "",
+           "party": "",
+           "debit": 0,
+           "credit": 298000,
+           "note": ""
+          }
+         ]
+        },
+        {
+         "kod": "N-06",
+         "type": "closing",
+         "journalClass": "closing",
+         "date": "2026-12-31",
+         "description": "690 ve 691 Hesaplarının 692 Dönem Net Kârı veya Zararı Hesabına Devri",
+         "lines": [
+          {
+           "account": "690",
+           "sub": "",
+           "party": "",
+           "debit": 298000,
+           "credit": 0,
+           "note": ""
+          },
+          {
+           "account": "692",
+           "sub": "",
+           "party": "",
+           "debit": 0,
+           "credit": 298000,
+           "note": ""
+          }
+         ]
+        },
+        {
+         "kod": "N-07",
+         "type": "closing",
+         "journalClass": "closing",
+         "date": "2026-12-31",
+         "description": "Dönem Net Kârının 590 Hesabına Devri",
+         "lines": [
+          {
+           "account": "590",
+           "sub": "",
+           "party": "",
+           "debit": 0,
+           "credit": 298000,
+           "note": ""
+          },
+          {
+           "account": "692",
+           "sub": "",
+           "party": "",
+           "debit": 298000,
+           "credit": 0,
+           "note": ""
+          }
+         ]
+        }
+       ],
+       "kapanisBakiyeleri": [
+        {
+         "hesap": "100",
+         "alt": "",
+         "cari": "",
+         "minor": 25000
+        },
+        {
+         "hesap": "102",
+         "alt": "102.01",
+         "cari": "",
+         "minor": 150000
+        },
+        {
+         "hesap": "108",
+         "alt": "108.01",
+         "cari": "",
+         "minor": 78000
+        },
+        {
+         "hesap": "120",
+         "alt": "",
+         "cari": "account-<uuid>",
+         "minor": 195000
+        },
+        {
+         "hesap": "320",
+         "alt": "",
+         "cari": "account-<uuid>",
+         "minor": -150000
+        },
+        {
+         "hesap": "590",
+         "alt": "",
+         "cari": "",
+         "minor": -298000
+        }
+       ],
+       "kapanisEtkisi": [
+        {
+         "hesap": "590",
+         "alt": "",
+         "onceMinor": 0,
+         "sonraMinor": -298000
+        },
+        {
+         "hesap": "600",
+         "alt": "",
+         "onceMinor": -600000,
+         "sonraMinor": 0
+        },
+        {
+         "hesap": "632",
+         "alt": "",
+         "onceMinor": 0,
+         "sonraMinor": 0
+        },
+        {
+         "hesap": "653",
+         "alt": "",
+         "onceMinor": 2000,
+         "sonraMinor": 0
+        },
+        {
+         "hesap": "690",
+         "alt": "",
+         "onceMinor": 0,
+         "sonraMinor": 0
+        },
+        {
+         "hesap": "692",
+         "alt": "",
+         "onceMinor": 0,
+         "sonraMinor": 0
+        },
+        {
+         "hesap": "770",
+         "alt": "",
+         "onceMinor": 300000,
+         "sonraMinor": 0
+        },
+        {
+         "hesap": "771",
+         "alt": "",
+         "onceMinor": 0,
+         "sonraMinor": 0
+        }
+       ],
+       "donemSonucuMinor": 298000,
+       "oncekiYillar": []
+      },
+      "newYear": {
+       "kasa": {
+        "kimlik": "devir-2026-kasa",
+        "tarih": "2027-01-01",
+        "minor": 25000
+       },
+       "banka": [
+        {
+         "kimlik": "devir-2026-banka-102.01",
+         "hesap": "102",
+         "alt": "102.01",
+         "ad": "Ziraat Vadesiz Şubesi",
+         "bankaHesabi": "bacc-<uuid>",
+         "posTerminali": "",
+         "tur": "demand",
+         "tarih": "2027-01-01",
+         "minor": 150000,
+         "atanmamis": false
+        },
+        {
+         "kimlik": "devir-2026-banka-108.01",
+         "hesap": "108",
+         "alt": "108.01",
+         "ad": "Mağaza POS",
+         "bankaHesabi": "",
+         "posTerminali": "pos-<uuid>",
+         "tur": "pos",
+         "tarih": "2027-01-01",
+         "minor": 78000,
+         "atanmamis": false
+        }
+       ],
+       "cariler": [
+        {
+         "cari": "account-<uuid>",
+         "ad": "Işıklı Ağaç İşleri",
+         "tur": "customer",
+         "silinmis": false,
+         "hesap": "120",
+         "kBakiyeMinor": 195000,
+         "borcMinor": 600000,
+         "alacakMinor": 405000,
+         "acikBorcMinor": 195000,
+         "acikAlacakMinor": 0,
+         "netMinor": 0,
+         "acikKalemSayisi": 1,
+         "supheliMinor": 0,
+         "karsilikMinor": 0,
+         "satirlar": [
+          {
+           "kimlik": "devir-2026-cari-account-<uuid>-alacak-toplami",
+           "tur": "alacak-toplami",
+           "tarih": "2027-01-01",
+           "yon": "credit",
+           "tutarMinor": 405000,
+           "aciklama": "Devir — Alacak Toplamı",
+           "kaynak": "devir",
+           "acilis": true,
+           "vade": "",
+           "kuyrugaGirenMinor": 0
+          },
+          {
+           "kimlik": "devir-2026-cari-account-<uuid>-borc-toplami",
+           "tur": "borc-toplami",
+           "tarih": "2027-01-01",
+           "yon": "debt",
+           "tutarMinor": 405000,
+           "aciklama": "Devir — Borç Toplamı",
+           "kaynak": "devir",
+           "acilis": true,
+           "vade": "",
+           "kuyrugaGirenMinor": 0
+          },
+          {
+           "kimlik": "devir-2026-kalem-inv:invoice-<uuid>",
+           "tur": "acik-kalem",
+           "tarih": "2027-01-01",
+           "yon": "debt",
+           "tutarMinor": 195000,
+           "aciklama": "Devir: FIS2026000000001 (01.11.2026)",
+           "kaynak": "devir",
+           "kaynakKimlik": "inv:invoice-<uuid>",
+           "acilis": false,
+           "vade": "2026-11-01",
+           "beklenenTarih": "",
+           "kalemSinifi": "fatura",
+           "rol": "yukumluluk",
+           "belge": {
+            "tarih": "2026-11-01",
+            "faturaId": "invoice-<uuid>",
+            "no": "FIS2026000000001",
+            "satirId": "aentry-<uuid>"
+           }
+          }
+         ]
+        },
+        {
+         "cari": "account-<uuid>",
+         "ad": "Şükrü Öğün Tedarik",
+         "tur": "supplier",
+         "silinmis": false,
+         "hesap": "320",
+         "kBakiyeMinor": -150000,
+         "borcMinor": 150000,
+         "alacakMinor": 300000,
+         "acikBorcMinor": 0,
+         "acikAlacakMinor": 150000,
+         "netMinor": 0,
+         "acikKalemSayisi": 1,
+         "supheliMinor": 0,
+         "karsilikMinor": 0,
+         "satirlar": [
+          {
+           "kimlik": "devir-2026-cari-account-<uuid>-alacak-toplami",
+           "tur": "alacak-toplami",
+           "tarih": "2027-01-01",
+           "yon": "credit",
+           "tutarMinor": 150000,
+           "aciklama": "Devir — Alacak Toplamı",
+           "kaynak": "devir",
+           "acilis": true,
+           "vade": "",
+           "kuyrugaGirenMinor": 0
+          },
+          {
+           "kimlik": "devir-2026-cari-account-<uuid>-borc-toplami",
+           "tur": "borc-toplami",
+           "tarih": "2027-01-01",
+           "yon": "debt",
+           "tutarMinor": 150000,
+           "aciklama": "Devir — Borç Toplamı",
+           "kaynak": "devir",
+           "acilis": true,
+           "vade": "",
+           "kuyrugaGirenMinor": 0
+          },
+          {
+           "kimlik": "devir-2026-kalem-inv:invoice-<uuid>",
+           "tur": "acik-kalem",
+           "tarih": "2027-01-01",
+           "yon": "credit",
+           "tutarMinor": 150000,
+           "aciklama": "Devir: AL-T1 (05.11.2026)",
+           "kaynak": "devir",
+           "kaynakKimlik": "inv:invoice-<uuid>",
+           "acilis": false,
+           "vade": "2026-11-05",
+           "beklenenTarih": "",
+           "kalemSinifi": "fatura",
+           "rol": "yukumluluk",
+           "belge": {
+            "tarih": "2026-11-05",
+            "faturaId": "invoice-<uuid>",
+            "no": "AL-T1",
+            "satirId": "aentry-<uuid>"
+           }
+          }
+         ]
+        }
+       ],
+       "digerAltDefter": [],
+       "kartlar": [],
+       "evraklar": [],
+       "stok": [],
+       "supheli": [],
+       "vergi": [],
+       "acilisFisi": {
+        "kod": "N-13",
+        "type": "opening",
+        "journalClass": "opening",
+        "date": "2027-01-01",
+        "description": "Devir Açılış Fişi",
+        "lines": [
+         {
+          "account": "519",
+          "sub": "",
+          "party": "",
+          "debit": 298000,
+          "credit": 0,
+          "note": ""
+         },
+         {
+          "account": "590",
+          "sub": "",
+          "party": "",
+          "debit": 0,
+          "credit": 298000,
+          "note": ""
+         }
+        ]
+       },
+       "baglar": [],
+       "mahsupAyirmalari": [],
+       "sablonlar": [],
+       "budama": [
+        {
+         "table": "account_entries",
+         "sinif": "B",
+         "toplam": 7,
+         "kOncesi": 6,
+         "kSonrasi": 1
+        },
+        {
+         "table": "accounts",
+         "sinif": "D",
+         "toplam": 2,
+         "kOncesi": 0,
+         "kSonrasi": 2
+        },
+        {
+         "table": "archive_refs",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "audit_events",
+         "sinif": "D",
+         "toplam": 12,
+         "kOncesi": 0,
+         "kSonrasi": 12
+        },
+        {
+         "table": "bank_accounts",
+         "sinif": "D",
+         "toplam": 1,
+         "kOncesi": 0,
+         "kSonrasi": 1
+        },
+        {
+         "table": "bank_holidays",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "bank_jobs",
+         "sinif": "A",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "bank_lines",
+         "sinif": "B",
+         "toplam": 3,
+         "kOncesi": 0,
+         "kSonrasi": 3
+        },
+        {
+         "table": "bank_matches",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "bank_plans",
+         "sinif": "A",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "bank_statement_lines",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "bank_statements",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "case_documents",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "case_notes",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "cash_entries",
+         "sinif": "B",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "chat_conversations",
+         "sinif": "D",
+         "toplam": 1,
+         "kOncesi": 0,
+         "kSonrasi": 1
+        },
+        {
+         "table": "chat_members",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "chat_messages",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "cheque_collections",
+         "sinif": "A",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "cheque_events",
+         "sinif": "A",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "cheques",
+         "sinif": "A",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "dataset_imports",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "dataset_rows",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "deleted_records",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "doubtful_provisions",
+         "sinif": "A",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "doubtful_receivables",
+         "sinif": "A",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "edoc_usage",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "edoc_usage_meta",
+         "sinif": "D",
+         "toplam": 1,
+         "kOncesi": 0,
+         "kSonrasi": 1
+        },
+        {
+         "table": "einvoice_inbox",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "fin_events",
+         "sinif": "B",
+         "toplam": 7,
+         "kOncesi": 5,
+         "kSonrasi": 2
+        },
+        {
+         "table": "free_cells",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "free_history",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "free_rows",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "free_sheets",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "fx_rates",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "integrity_log",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "invoice_lines",
+         "sinif": "B",
+         "toplam": 2,
+         "kOncesi": 2,
+         "kSonrasi": 0
+        },
+        {
+         "table": "invoice_offsets",
+         "sinif": "B",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "invoice_repeats",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "invoices",
+         "sinif": "B",
+         "toplam": 2,
+         "kOncesi": 2,
+         "kSonrasi": 0
+        },
+        {
+         "table": "ledger_snapshot_runs",
+         "sinif": "B",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "ledger_snapshots",
+         "sinif": "B",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "ledger_valuation_cards",
+         "sinif": "B",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "ledger_voucher_lines",
+         "sinif": "B",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "ledger_vouchers",
+         "sinif": "B",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "liens",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "maliyet_adimlar",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "maliyet_basliklar",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "maliyet_hucreler",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "maliyet_kartlar",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "maliyet_satirlar",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "maliyet_sekmeler",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "message_sends",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "messages",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "notes",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "overrides",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "payment_openings",
+         "sinif": "B",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "payments",
+         "sinif": "B",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "phones",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "plan_entries",
+         "sinif": "B",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "plan_groups",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "plan_imports",
+         "sinif": "B",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "plan_items",
+         "sinif": "A",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "plans",
+         "sinif": "A",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "pos_items",
+         "sinif": "A",
+         "toplam": 1,
+         "kOncesi": 0,
+         "kSonrasi": 1
+        },
+        {
+         "table": "pos_rates",
+         "sinif": "D",
+         "toplam": 1,
+         "kOncesi": 0,
+         "kSonrasi": 1
+        },
+        {
+         "table": "pos_sales",
+         "sinif": "A",
+         "toplam": 1,
+         "kOncesi": 1,
+         "kSonrasi": 0
+        },
+        {
+         "table": "pos_terminals",
+         "sinif": "D",
+         "toplam": 1,
+         "kOncesi": 0,
+         "kSonrasi": 1
+        },
+        {
+         "table": "records",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "request_keys",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "settings",
+         "sinif": "D",
+         "toplam": 15,
+         "kOncesi": 0,
+         "kSonrasi": 15
+        },
+        {
+         "table": "source_snapshots",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "staff_members",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "stock_items",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "stock_moves",
+         "sinif": "B",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "stock_price_history",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "tasks",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "trash",
+         "sinif": "A",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "vat_invoice_openings",
+         "sinif": "B",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "vat_offsets",
+         "sinif": "B",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "vat_openings",
+         "sinif": "B",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "wa_batches",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "wa_job_pdfs",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        },
+        {
+         "table": "wa_jobs",
+         "sinif": "D",
+         "toplam": 0,
+         "kOncesi": 0,
+         "kSonrasi": 0
+        }
+       ]
+      },
+      "degismezler": [
+       {
+        "kod": "denge",
+        "ad": "Arşiv Kapanış Bilançosu Dengede (Σ Borç − Σ Alacak)",
+        "ok": true,
+        "beklenenMinor": 0,
+        "bulunanMinor": 0
+       },
+       {
+        "kod": "donem-sonucu",
+        "ad": "590 / 591 = Ç6 Dönem Net Kârı (Zararı)",
+        "ok": true,
+        "beklenenMinor": 298000,
+        "bulunanMinor": 298000
+       },
+       {
+        "kod": "gecici-hesap",
+        "ad": "Yeni Yıl 519 = Arşiv 519",
+        "ok": true,
+        "beklenenMinor": 0,
+        "bulunanMinor": 0
+       },
+       {
+        "kod": "onceki-yillar",
+        "ad": "Σ Önceki Yıl Sonucu = Ç6 Geçmiş Yıllar — Kapanmamış",
+        "ok": true,
+        "beklenenMinor": 0,
+        "bulunanMinor": 0
+       },
+       {
+        "kod": "sonuc-sifir",
+        "ad": "Kapanıştan sonra 6 / 7 sınıfı bakiyesi",
+        "ok": true,
+        "beklenenMinor": 0,
+        "bulunanMinor": 0
+       },
+       {
+        "kod": "stok-acilis",
+        "ad": "Σ Stok Açılış Değeri = Arşiv 153",
+        "ok": true,
+        "beklenenMinor": 0,
+        "bulunanMinor": 0
+       },
+       {
+        "kod": "stok-dss",
+        "ad": "Kapanıştan sonra 153 = Dönem Sonu Stok (DSS)",
+        "ok": true,
+        "beklenenMinor": 0,
+        "bulunanMinor": 0
+       },
+       {
+        "kod": "stok-urun",
+        "ad": "Her Ürün: Arşiv Kesim Günü Miktarı ve Değeri = Yeni Yıl Açılışı",
+        "ok": true,
+        "beklenenMinor": 0,
+        "bulunanMinor": 0,
+        "urunler": []
+       },
+       {
+        "kod": "vergi-190",
+        "ad": "Vergi Açılışı 190 = Arşiv 190",
+        "ok": true,
+        "beklenenMinor": 0,
+        "bulunanMinor": 0
+       },
+       {
+        "kod": "vergi-191",
+        "ad": "Vergi Açılışı 191 = Arşiv 191",
+        "ok": true,
+        "beklenenMinor": 0,
+        "bulunanMinor": 0
+       },
+       {
+        "kod": "vergi-193",
+        "ad": "Vergi Açılışı 193 = Arşiv 193",
+        "ok": true,
+        "beklenenMinor": 0,
+        "bulunanMinor": 0
+       },
+       {
+        "kod": "vergi-360",
+        "ad": "Vergi Açılışı 360 = Arşiv 360",
+        "ok": true,
+        "beklenenMinor": 0,
+        "bulunanMinor": 0
+       },
+       {
+        "kod": "vergi-391",
+        "ad": "Vergi Açılışı 391 = Arşiv 391",
+        "ok": true,
+        "beklenenMinor": 0,
+        "bulunanMinor": 0
+       }
+      ],
+      "sorunlar": [],
+      "sayilar": {
+       "cariKarti": 2,
+       "cariAcilis": 2,
+       "cariBorcluMinor": 195000,
+       "cariAlacakliMinor": 150000,
+       "acikFatura": {
+        "satis": 1,
+        "satisMinor": 195000,
+        "alis": 1,
+        "alisMinor": 150000
+       },
+       "acikKalem": {
+        "borc": 0,
+        "borcMinor": 0,
+        "alacak": 0,
+        "alacakMinor": 0
+       },
+       "taksitKarti": {
+        "acik": 0,
+        "kalanMinor": 0,
+        "kapali": 0
+       },
+       "evrak": {
+        "portfolio": {
+         "adet": 0,
+         "minor": 0
+        },
+        "bank": {
+         "adet": 0,
+         "minor": 0
+        },
+        "endorsed": {
+         "adet": 0,
+         "minor": 0
+        },
+        "bounced": {
+         "adet": 0,
+         "minor": 0
+        },
+        "pending": {
+         "adet": 0,
+         "minor": 0
+        }
+       },
+       "banka": {
+        "hesap": 1,
+        "minor": 150000,
+        "kart": 0,
+        "kredi": 0,
+        "posBekleyenMinor": 78000
+       },
+       "stok": {
+        "urun": 0,
+        "degerMinor": 0,
+        "eksi": 0
+       },
+       "kasaMinor": 25000,
+       "supheli": {
+        "kayit": 0,
+        "kalanMinor": 0,
+        "karsilikMinor": 0
+       },
+       "hareket": {
+        "budanacak": 16,
+        "tasinacak": 7
+       }
+      }
+     },
+     "onDenetim": {
+      "durdurur": [
+       {
+        "kod": "pos-bekleyen",
+        "seviye": "durdurur",
+        "baslik": "Bankaya Geçmemiş POS Tahsilatı Var",
+        "neOldu": "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatı var: Mağaza POS 780,00 TL.",
+        "neden": "Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir duruyor.",
+        "neYapmali": [
+         "Banka › POS'ta valörü 31.12.2026 ya da öncesi olan bütün POS tahsilatlarının bankaya geçişini işleyin.",
+         "Bekleyen tahsilat kalmayınca Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın.",
+         "Valörü 31.12.2026 tarihinden sonra olan (bankaya yeni yılda geçecek) tahsilat varsa bu sürümde devir yapılamaz; destek ekibine başvurun."
+        ],
+        "nereye": {
+         "ekran": "Banka › POS",
+         "hedef": "bank:pos"
+        },
+        "git": {
+         "ekran": "Banka › POS",
+         "hedef": "bank:pos"
+        },
+        "metin": "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatı var: Mağaza POS 780,00 TL. Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir duruyor. Yapılacaklar: (1) Banka › POS'ta valörü 31.12.2026 ya da öncesi olan bütün POS tahsilatlarının bankaya geçişini işleyin. (2) Valörü 31.12.2026 tarihinden sonra olan (bankaya yeni yılda geçecek) tahsilat varsa bu sürümde devir yapılamaz; destek ekibine başvurun. (3) Bekleyen tahsilat kalmayınca Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın. Gidilecek yer: Banka › POS. Verileriniz değişmedi.",
+        "guvence": "Verileriniz değişmedi."
+       }
+      ],
+      "uyarir": [
+       {
+        "kod": "aralik-mahsubu",
+        "seviye": "uyarir",
+        "baslik": "Önce Aralık Mahsubunu Yapın",
+        "neOldu": "Aralık 2026 KDV Mahsup Fişi yapılmamış.",
+        "neden": "Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2026 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez.",
+        "neYapmali": [
+         "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık mahsubunu yapın.",
+         "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."
+        ],
+        "nereye": {
+         "ekran": "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur",
+         "hedef": "tax:vat-offset"
+        },
+        "git": {
+         "ekran": "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur",
+         "hedef": "tax:vat-offset"
+        },
+        "metin": "Aralık 2026 KDV Mahsup Fişi yapılmamış. Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2026 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez. Yapılacaklar: (1) Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık mahsubunu yapın. (2) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. Gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur.",
+        "belirgin": true
+       },
+       {
+        "kod": "erken-devir",
+        "seviye": "uyarir",
+        "baslik": "Aralık Belgeleri Tamamlandı mı?",
+        "neOldu": "Son işlem tarihinin üzerinden 41 gün geçti.",
+        "neden": "Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir.",
+        "neYapmali": [
+         "Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin."
+        ],
+        "nereye": {
+         "ekran": "Faturalar",
+         "hedef": "invoices"
+        },
+        "git": {
+         "ekran": "Faturalar",
+         "hedef": "invoices"
+        },
+        "metin": "Son işlem tarihinin üzerinden 41 gün geçti. Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir. Yapılacak: Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin. Gidilecek yer: Faturalar."
+       },
+       {
+        "kod": "yeniden-baslatma",
+        "seviye": "uyarir",
+        "baslik": "Program Yeniden Başlatılacak",
+        "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir.",
+        "neden": "Devir sırasında öbür kullanıcıların bağlantısı kesilir.",
+        "neYapmali": [
+         "Devirden önce öbür kullanıcılara haber verin."
+        ],
+        "nereye": {
+         "ekran": "Ayarlar › Yıl Sonu Devri",
+         "hedef": "devir:wizard"
+        },
+        "git": {
+         "ekran": "Ayarlar › Yıl Sonu Devri",
+         "hedef": "devir:wizard"
+        },
+        "metin": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir. Devir sırasında öbür kullanıcıların bağlantısı kesilir. Yapılacak: Devirden önce öbür kullanıcılara haber verin. Gidilecek yer: Ayarlar › Yıl Sonu Devri."
+       }
+      ],
+      "gecebilir": false
+     },
+     "rapor": {
+      "title": "Devir Raporu",
+      "subtitle": "31.12.2026 Kesim · 01.01.2027 Açılış · Borç ve Alacakları Aktar · Ön İzleme",
+      "headers": [
+       "Ad",
+       "Arşiv (Kesim Günü)",
+       "Bölüm",
+       "Fark",
+       "Kod",
+       "Yeni Yıl (Açılış Günü)"
+      ],
+      "types": [
+       "",
+       "",
+       "",
+       "money",
+       "money",
+       "money"
+      ],
+      "rows": [
+       [
+        "",
+        "",
+        "",
+        "0 açık (0,00 TL) · 0 kapalı",
+        "Taksit Kartı",
+        "Özet"
+       ],
+       [
+        "",
+        "",
+        "",
+        "0 evrak",
+        "Çek / Senet",
+        "Özet"
+       ],
+       [
+        "",
+        "",
+        "",
+        "0 kalem",
+        "Fatura Dışı Açık Kalem",
+        "Özet"
+       ],
+       [
+        "",
+        "",
+        "",
+        "0 kayıt",
+        "Özet",
+        "Şüpheli Alacak"
+       ],
+       [
+        "",
+        "",
+        "",
+        "0 ürün (0,00 TL)",
+        "Stok Kalemi",
+        "Özet"
+       ],
+       [
+        "",
+        "",
+        "",
+        "1 hesap",
+        "Banka Hesabı",
+        "Özet"
+       ],
+       [
+        "",
+        "",
+        "",
+        "1 neden (Devri Durduran Nedenler bölümünde)",
+        "Devri Durduran Neden",
+        "Özet"
+       ],
+       [
+        "",
+        "",
+        "",
+        "1 satış (1.950,00 TL) · 1 alış (1.500,00 TL)",
+        "Açık Fatura",
+        "Özet"
+       ],
+       [
+        "",
+        "",
+        "",
+        "10.02.2027 saat 12:00",
+        "Ön İzlemenin Hazırlandığı An",
+        "Özet"
+       ],
+       [
+        "",
+        "",
+        "",
+        "2 cari (2 cari kartı yeni yıla geçer)",
+        "Aktarılan Cari",
+        "Özet"
+       ],
+       [
+        "",
+        "",
+        "",
+        "3 uyarı (Uyarılar bölümünde)",
+        "Uyarı",
+        "Özet"
+       ],
+       [
+        "",
+        "",
+        "",
+        "590 Dönem Net Kârı / 591 Dönem Net Zararı vergi öncesi dönem sonucudur; vergi karşılığı ve kâr dağıtımı mali müşavirin işidir.",
+        "Bilgi",
+        "Listeler"
+       ],
+       [
+        "",
+        "",
+        "",
+        "7 hareket yeni yılda kalır · 16 hareket arşivde kalır",
+        "Taşınan Hareket",
+        "Özet"
+       ],
+       [
+        "",
+        "",
+        "",
+        "Aralık Belgeleri Tamamlandı mı?",
+        "Ne Oldu: Son işlem tarihinin üzerinden 41 gün geçti.",
+        "Uyarılar"
+       ],
+       [
+        "",
+        "",
+        "",
+        "Aralık Belgeleri Tamamlandı mı?",
+        "Ne Yapmalı: (1) Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin.",
+        "Uyarılar"
+       ],
+       [
+        "",
+        "",
+        "",
+        "Aralık Belgeleri Tamamlandı mı?",
+        "Neden Önemli: Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir.",
+        "Uyarılar"
+       ],
+       [
+        "",
+        "",
+        "",
+        "Aralık Belgeleri Tamamlandı mı?",
+        "Nereye: Faturalar",
+        "Uyarılar"
+       ],
+       [
+        "",
+        "",
+        "",
+        "Bankaya Geçmemiş POS Tahsilatı Var",
+        "Devri Durduran Nedenler",
+        "Ne Oldu: Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatı var: Mağaza POS 780,00 TL."
+       ],
+       [
+        "",
+        "",
+        "",
+        "Bankaya Geçmemiş POS Tahsilatı Var",
+        "Devri Durduran Nedenler",
+        "Ne Yapmalı: (1) Banka › POS'ta valörü 31.12.2026 ya da öncesi olan bütün POS tahsilatlarının bankaya geçişini işleyin. (2) Valörü 31.12.2026 tarihinden sonra olan (bankaya yeni yılda geçecek) tahsilat varsa bu sürümde devir yapılamaz; destek ekibine başvurun. (3) Bekleyen tahsilat kalmayınca Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın."
+       ],
+       [
+        "",
+        "",
+        "",
+        "Bankaya Geçmemiş POS Tahsilatı Var",
+        "Devri Durduran Nedenler",
+        "Neden Duruyor: Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir duruyor. Verileriniz değişmedi."
+       ],
+       [
+        "",
+        "",
+        "",
+        "Bankaya Geçmemiş POS Tahsilatı Var",
+        "Devri Durduran Nedenler",
+        "Nereye: Banka › POS"
+       ],
+       [
+        "",
+        "",
+        "",
+        "Ne Oldu: Aralık 2026 KDV Mahsup Fişi yapılmamış.",
+        "Uyarılar",
+        "Önce Aralık Mahsubunu Yapın"
+       ],
+       [
+        "",
+        "",
+        "",
+        "Ne Oldu: İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir.",
+        "Program Yeniden Başlatılacak",
+        "Uyarılar"
+       ],
+       [
+        "",
+        "",
+        "",
+        "Ne Yapmalı: (1) Devirden önce öbür kullanıcılara haber verin.",
+        "Program Yeniden Başlatılacak",
+        "Uyarılar"
+       ],
+       [
+        "",
+        "",
+        "",
+        "Ne Yapmalı: (1) Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık mahsubunu yapın. (2) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın.",
+        "Uyarılar",
+        "Önce Aralık Mahsubunu Yapın"
+       ],
+       [
+        "",
+        "",
+        "",
+        "Neden Önemli: Devir sırasında öbür kullanıcıların bağlantısı kesilir.",
+        "Program Yeniden Başlatılacak",
+        "Uyarılar"
+       ],
+       [
+        "",
+        "",
+        "",
+        "Neden Önemli: Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2026 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez.",
+        "Uyarılar",
+        "Önce Aralık Mahsubunu Yapın"
+       ],
+       [
+        "",
+        "",
+        "",
+        "Nereye: Ayarlar › Yıl Sonu Devri",
+        "Program Yeniden Başlatılacak",
+        "Uyarılar"
+       ],
+       [
+        "",
+        "",
+        "",
+        "Nereye: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur",
+        "Uyarılar",
+        "Önce Aralık Mahsubunu Yapın"
+       ],
+       [
+        "",
+        "",
+        "",
+        "Ofis yöneticisi",
+        "Ön İzlemeyi Hazırlayan",
+        "Özet"
+       ],
+       [
+        "",
+        "",
+        "",
+        "Yok",
+        "Özet",
+        "İstisnalar"
+       ],
+       [
+        "-1.500,00 TL",
+        "-1.500,00 TL",
+        "0,00 TL",
+        "320",
+        "Hesaplar",
+        "Satıcılar (Tedarikçi Carileri) · Şükrü Öğün Tedarik"
+       ],
+       [
+        "-1.500,00 TL",
+        "-1.500,00 TL",
+        "0,00 TL",
+        "Cari · 320",
+        "Modüller",
+        "Şükrü Öğün Tedarik — 1 Açık Kalem (-1.500,00 TL)"
+       ],
+       [
+        "-2.980,00 TL",
+        "-2.980,00 TL",
+        "0,00 TL",
+        "590",
+        "Dönem Net Kârı",
+        "Hesaplar"
+       ],
+       [
+        "-2.980,00 TL",
+        "0,00 TL",
+        "2.980,00 TL",
+        "590",
+        "Dönem Net Kârı — Kapanış Öncesi / Sonrası",
+        "Kapanış"
+       ],
+       [
+        "-6.000,00 TL",
+        "-6.000,00 TL",
+        "0,00 TL",
+        "600",
+        "Kapanış",
+        "Yurt İçi Satışlar (Stok) — Kapanış Öncesi / Sonrası"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Açık Olan Kalır — Devir Öncesi 0",
+        "Hareketler",
+        "bank_jobs"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Açık Olan Kalır — Devir Öncesi 0",
+        "Hareketler",
+        "bank_plans"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Açık Olan Kalır — Devir Öncesi 0",
+        "Hareketler",
+        "cheque_collections"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Açık Olan Kalır — Devir Öncesi 0",
+        "Hareketler",
+        "cheque_events"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Açık Olan Kalır — Devir Öncesi 0",
+        "Hareketler",
+        "cheques"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Açık Olan Kalır — Devir Öncesi 0",
+        "Hareketler",
+        "doubtful_provisions"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Açık Olan Kalır — Devir Öncesi 0",
+        "Hareketler",
+        "doubtful_receivables"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Açık Olan Kalır — Devir Öncesi 0",
+        "Hareketler",
+        "plan_items"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Açık Olan Kalır — Devir Öncesi 0",
+        "Hareketler",
+        "plans"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Açık Olan Kalır — Devir Öncesi 0",
+        "Hareketler",
+        "trash"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Budanır — Devir Öncesi 0",
+        "Hareketler",
+        "cash_entries"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Budanır — Devir Öncesi 0",
+        "Hareketler",
+        "invoice_offsets"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Budanır — Devir Öncesi 0",
+        "Hareketler",
+        "ledger_snapshot_runs"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Budanır — Devir Öncesi 0",
+        "Hareketler",
+        "ledger_snapshots"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Budanır — Devir Öncesi 0",
+        "Hareketler",
+        "ledger_valuation_cards"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Budanır — Devir Öncesi 0",
+        "Hareketler",
+        "ledger_voucher_lines"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Budanır — Devir Öncesi 0",
+        "Hareketler",
+        "ledger_vouchers"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Budanır — Devir Öncesi 0",
+        "Hareketler",
+        "payment_openings"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Budanır — Devir Öncesi 0",
+        "Hareketler",
+        "payments"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Budanır — Devir Öncesi 0",
+        "Hareketler",
+        "plan_entries"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Budanır — Devir Öncesi 0",
+        "Hareketler",
+        "plan_imports"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Budanır — Devir Öncesi 0",
+        "Hareketler",
+        "stock_moves"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Budanır — Devir Öncesi 0",
+        "Hareketler",
+        "vat_invoice_openings"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Budanır — Devir Öncesi 0",
+        "Hareketler",
+        "vat_offsets"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "Budanır — Devir Öncesi 0",
+        "Hareketler",
+        "vat_openings"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "Açık Olan Kalır — Devir Öncesi 1",
+        "Hareketler",
+        "pos_items"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "Açık Olan Kalır — Devir Öncesi 1",
+        "Hareketler",
+        "pos_sales"
+       ],
+       [
+        "0",
+        "0",
+        "2",
+        "Budanır — Devir Öncesi 2",
+        "Hareketler",
+        "invoice_lines"
+       ],
+       [
+        "0",
+        "0",
+        "2",
+        "Budanır — Devir Öncesi 2",
+        "Hareketler",
+        "invoices"
+       ],
+       [
+        "0",
+        "0",
+        "3",
+        "Budanır — Devir Öncesi 3",
+        "Hareketler",
+        "bank_lines"
+       ],
+       [
+        "0",
+        "1",
+        "6",
+        "Budanır — Devir Öncesi 7",
+        "Hareketler",
+        "account_entries"
+       ],
+       [
+        "0",
+        "16",
+        "7",
+        "Hareketler",
+        "Kesim Günü ve Öncesi / Sonrası",
+        "TOPLAM"
+       ],
+       [
+        "0",
+        "2",
+        "5",
+        "Budanır — Devir Öncesi 7",
+        "Hareketler",
+        "fin_events"
+       ],
+       [
+        "0,00 TL",
+        "0,00 TL",
+        "0,00 TL",
+        "519 Eşleştirilecek Açılış Bakiyeleri",
+        "Hesaplar",
+        "TOPLAM"
+       ],
+       [
+        "0,00 TL",
+        "0,00 TL",
+        "0,00 TL",
+        "632",
+        "Genel Yönetim Giderleri — Kapanış Öncesi / Sonrası",
+        "Kapanış"
+       ],
+       [
+        "0,00 TL",
+        "0,00 TL",
+        "0,00 TL",
+        "690",
+        "Dönem Kârı veya Zararı — Kapanış Öncesi / Sonrası",
+        "Kapanış"
+       ],
+       [
+        "0,00 TL",
+        "0,00 TL",
+        "0,00 TL",
+        "692",
+        "Dönem Net Kârı veya Zararı — Kapanış Öncesi / Sonrası",
+        "Kapanış"
+       ],
+       [
+        "0,00 TL",
+        "0,00 TL",
+        "0,00 TL",
+        "771",
+        "Genel Yönetim Giderleri Yansıtma Hesabı — Kapanış Öncesi / Sonrası",
+        "Kapanış"
+       ],
+       [
+        "0,00 TL",
+        "1.500,00 TL",
+        "1.500,00 TL",
+        "102 · 102.01",
+        "Bankalar (Havale / EFT)",
+        "Hesaplar"
+       ],
+       [
+        "0,00 TL",
+        "1.500,00 TL",
+        "1.500,00 TL",
+        "102 · 102.01",
+        "Modüller",
+        "Ziraat Vadesiz Şubesi"
+       ],
+       [
+        "0,00 TL",
+        "1.950,00 TL",
+        "1.950,00 TL",
+        "120",
+        "Alıcılar (Müşteri Carileri) · Işıklı Ağaç İşleri",
+        "Hesaplar"
+       ],
+       [
+        "0,00 TL",
+        "1.950,00 TL",
+        "1.950,00 TL",
+        "Cari · 120",
+        "Işıklı Ağaç İşleri — 1 Açık Kalem (1.950,00 TL)",
+        "Modüller"
+       ],
+       [
+        "0,00 TL",
+        "100",
+        "250,00 TL",
+        "250,00 TL",
+        "Hesaplar",
+        "Kasa (Nakit)"
+       ],
+       [
+        "0,00 TL",
+        "108 · 108.01",
+        "780,00 TL",
+        "780,00 TL",
+        "Hesaplar",
+        "Kredi Kartı Tahsilatları (POS)"
+       ],
+       [
+        "0,00 TL",
+        "108 · 108.01",
+        "780,00 TL",
+        "780,00 TL",
+        "Mağaza POS",
+        "Modüller"
+       ],
+       [
+        "0,00 TL",
+        "2.980,00 TL",
+        "2.980,00 TL",
+        "Dönem Net Kârı (Zararı) 2026 — Vergi Öncesi",
+        "Kapanış",
+        "TOPLAM"
+       ],
+       [
+        "0,00 TL",
+        "20,00 TL",
+        "20,00 TL",
+        "653",
+        "Kapanış",
+        "Komisyon Giderleri — Kapanış Öncesi / Sonrası"
+       ],
+       [
+        "0,00 TL",
+        "250,00 TL",
+        "250,00 TL",
+        "Kasa (Nakit)",
+        "Kasa",
+        "Modüller"
+       ],
+       [
+        "0,00 TL",
+        "3.000,00 TL",
+        "3.000,00 TL",
+        "770",
+        "Genel Yönetim Giderleri — Kapanış Öncesi / Sonrası",
+        "Kapanış"
+       ],
+       [
+        "0,00 TL",
+        "4.480,00 TL",
+        "4.480,00 TL",
+        "Alacak Bakiyeli Hesaplar",
+        "Hesaplar",
+        "TOPLAM"
+       ],
+       [
+        "0,00 TL",
+        "4.480,00 TL",
+        "4.480,00 TL",
+        "Borç Bakiyeli Hesaplar",
+        "Hesaplar",
+        "TOPLAM"
+       ]
+      ],
+      "footers": null,
+      "summary": [
+       [
+        "001 · Şirket 1",
+        "Şirket"
+       ],
+       [
+        "01.01.2027",
+        "Yeni Yılın Açılış Günü"
+       ],
+       [
+        "1",
+        "Devri Durduran Neden"
+       ],
+       [
+        "2.980,00 TL",
+        "Dönem Net Kârı (Zararı)"
+       ],
+       [
+        "3",
+        "Uyarı"
+       ],
+       [
+        "31.12.2026",
+        "Devir İçin Son İşlem Tarihi"
+       ],
+       [
+        "590 / 591 vergi öncesi dönem sonucudur.",
+        "Not"
+       ],
+       [
+        "8c33fb7220a5bdcc252db0c8",
+        "Veri Sürümü"
+       ],
+       [
+        "Borç ve Alacakları Aktar",
+        "Cari Bakiye Tipi"
+       ],
+       [
+        "Defter Türü (Arşivin)",
+        "Seçilmedi"
+       ],
+       [
+        "Devir Çalışma Kimliği",
+        "devir-2026"
+       ],
+       [
+        "Ofis yöneticisi",
+        "Ön İzlemeyi Hazırlayan"
+       ]
+      ],
+      "sections": [
+       {
+        "kod": "durduranlar",
+        "ad": "Devri Durduran Nedenler",
+        "satirSayisi": 4
+       },
+       {
+        "kod": "hareketler",
+        "ad": "Hareketler",
+        "satirSayisi": 33
+       },
+       {
+        "kod": "hesaplar",
+        "ad": "Hesaplar",
+        "satirSayisi": 9
+       },
+       {
+        "kod": "kapanis",
+        "ad": "Kapanış",
+        "satirSayisi": 9
+       },
+       {
+        "kod": "listeler",
+        "ad": "Listeler",
+        "satirSayisi": 1
+       },
+       {
+        "kod": "moduller",
+        "ad": "Modüller",
+        "satirSayisi": 5
+       },
+       {
+        "kod": "ozet",
+        "ad": "Özet",
+        "satirSayisi": 14
+       },
+       {
+        "kod": "uyarilar",
+        "ad": "Uyarılar",
+        "satirSayisi": 12
+       }
+      ],
+      "pdfCellLines": 40
+     }
+    }
+   }
+  }
+ },
+ "durdururBaslat": {
+  "status": 409,
+  "body": {
+   "ok": false,
+   "error": "Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön İzleme'yi yeniden başlatın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Verileriniz değişmedi.",
+   "code": "on-denetim",
+   "ileti": {
+    "kod": "on-denetim",
+    "seviye": "durdurur",
+    "baslik": "Ön Denetim Devri Durdurdu",
+    "neOldu": "Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).",
+    "neden": "Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı.",
+    "neYapmali": [
+     "Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.",
+     "Durduran neden kalmayınca devri yeniden onaylayın.",
+     "Ön İzleme'yi yeniden başlatın."
+    ],
+    "nereye": {
+     "ekran": "Ayarlar › Yıl Sonu Devri",
+     "hedef": "devir:wizard"
+    },
+    "git": {
+     "ekran": "Ayarlar › Yıl Sonu Devri",
+     "hedef": "devir:wizard"
+    },
+    "metin": "Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön İzleme'yi yeniden başlatın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Verileriniz değişmedi.",
+    "guvence": "Verileriniz değişmedi.",
+    "nedenler": [
+     {
+      "kod": "pos-bekleyen",
+      "seviye": "durdurur",
+      "baslik": "Bankaya Geçmemiş POS Tahsilatı Var",
+      "neOldu": "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatı var: Mağaza POS 780,00 TL.",
+      "neden": "Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir duruyor.",
+      "neYapmali": [
+       "Banka › POS'ta valörü 31.12.2026 ya da öncesi olan bütün POS tahsilatlarının bankaya geçişini işleyin.",
+       "Bekleyen tahsilat kalmayınca Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın.",
+       "Valörü 31.12.2026 tarihinden sonra olan (bankaya yeni yılda geçecek) tahsilat varsa bu sürümde devir yapılamaz; destek ekibine başvurun."
+      ],
+      "nereye": {
+       "ekran": "Banka › POS",
+       "hedef": "bank:pos"
+      },
+      "git": {
+       "ekran": "Banka › POS",
+       "hedef": "bank:pos"
+      },
+      "metin": "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatı var: Mağaza POS 780,00 TL. Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir duruyor. Yapılacaklar: (1) Banka › POS'ta valörü 31.12.2026 ya da öncesi olan bütün POS tahsilatlarının bankaya geçişini işleyin. (2) Valörü 31.12.2026 tarihinden sonra olan (bankaya yeni yılda geçecek) tahsilat varsa bu sürümde devir yapılamaz; destek ekibine başvurun. (3) Bekleyen tahsilat kalmayınca Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın. Gidilecek yer: Banka › POS. Verileriniz değişmedi.",
+      "guvence": "Verileriniz değişmedi."
+     }
+    ]
+   }
+  }
+ },
+ "bayatBaslat": {
+  "status": 409,
+  "body": {
+   "ok": false,
+   "error": "Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön İzleme'yi yeniden başlatın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Verileriniz değişmedi.",
+   "code": "on-denetim",
+   "ileti": {
+    "kod": "on-denetim",
+    "seviye": "durdurur",
+    "baslik": "Ön Denetim Devri Durdurdu",
+    "neOldu": "Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).",
+    "neden": "Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı.",
+    "neYapmali": [
+     "Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.",
+     "Durduran neden kalmayınca devri yeniden onaylayın.",
+     "Ön İzleme'yi yeniden başlatın."
+    ],
+    "nereye": {
+     "ekran": "Ayarlar › Yıl Sonu Devri",
+     "hedef": "devir:wizard"
+    },
+    "git": {
+     "ekran": "Ayarlar › Yıl Sonu Devri",
+     "hedef": "devir:wizard"
+    },
+    "metin": "Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön İzleme'yi yeniden başlatın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Verileriniz değişmedi.",
+    "guvence": "Verileriniz değişmedi.",
+    "nedenler": [
+     {
+      "kod": "pos-bekleyen",
+      "seviye": "durdurur",
+      "baslik": "Bankaya Geçmemiş POS Tahsilatı Var",
+      "neOldu": "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatı var: Mağaza POS 780,00 TL.",
+      "neden": "Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir duruyor.",
+      "neYapmali": [
+       "Banka › POS'ta valörü 31.12.2026 ya da öncesi olan bütün POS tahsilatlarının bankaya geçişini işleyin.",
+       "Bekleyen tahsilat kalmayınca Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın.",
+       "Valörü 31.12.2026 tarihinden sonra olan (bankaya yeni yılda geçecek) tahsilat varsa bu sürümde devir yapılamaz; destek ekibine başvurun."
+      ],
+      "nereye": {
+       "ekran": "Banka › POS",
+       "hedef": "bank:pos"
+      },
+      "git": {
+       "ekran": "Banka › POS",
+       "hedef": "bank:pos"
+      },
+      "metin": "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatı var: Mağaza POS 780,00 TL. Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir duruyor. Yapılacaklar: (1) Banka › POS'ta valörü 31.12.2026 ya da öncesi olan bütün POS tahsilatlarının bankaya geçişini işleyin. (2) Valörü 31.12.2026 tarihinden sonra olan (bankaya yeni yılda geçecek) tahsilat varsa bu sürümde devir yapılamaz; destek ekibine başvurun. (3) Bekleyen tahsilat kalmayınca Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın. Gidilecek yer: Banka › POS. Verileriniz değişmedi.",
+      "guvence": "Verileriniz değişmedi."
+     }
+    ]
+   }
+  }
+ },
+ "onIzleme": {
+  "company": "sirket-001",
+  "cutoff": "2026-12-31",
+  "option": "borc-alacak",
+  "state": "done",
+  "asama": "rapor",
+  "stale": false,
+  "result": {
+   "plan": {
+    "surum": 1,
+    "meta": {
+     "sirket": {
+      "code": "001",
+      "name": "Şirket 1",
+      "label": "001 · Şirket 1"
+     },
+     "K": "2026-12-31",
+     "acilisGunu": "2027-01-01",
+     "yil": 2026,
+     "secenek": "borc-alacak",
+     "secenekAd": "Borç ve Alacakları Aktar",
+     "calismaKimligi": "devir-2026",
+     "veriSurumu": "ef9a007154f8fc5d8451935b",
+     "defterTuru": "unset",
+     "kuralSurumu": "2.5.0-defter",
+     "kararlar": {
+      "S1": "A",
+      "S2": "A",
+      "S3": "A"
+     }
+    },
+    "archive": {
+     "lockThrough": "2026-12-31",
+     "kapanisFisleri": [
+      {
+       "kod": "N-02",
+       "type": "closing",
+       "journalClass": "closing",
+       "date": "2026-12-31",
+       "description": "7/A Gider Hesaplarının Yansıtılması",
+       "lines": [
+        {
+         "account": "632",
+         "sub": "",
+         "party": "",
+         "debit": 300000,
+         "credit": 0,
+         "note": ""
+        },
+        {
+         "account": "771",
+         "sub": "",
+         "party": "",
+         "debit": 0,
+         "credit": 300000,
+         "note": ""
+        }
+       ]
+      },
+      {
+       "kod": "N-03",
+       "type": "closing",
+       "journalClass": "closing",
+       "date": "2026-12-31",
+       "description": "Yansıtma Hesaplarının Kapanması",
+       "lines": [
+        {
+         "account": "770",
+         "sub": "",
+         "party": "",
+         "debit": 0,
+         "credit": 300000,
+         "note": ""
+        },
+        {
+         "account": "771",
+         "sub": "",
+         "party": "",
+         "debit": 300000,
+         "credit": 0,
+         "note": ""
+        }
+       ]
+      },
+      {
+       "kod": "N-04",
+       "type": "closing",
+       "journalClass": "closing",
+       "date": "2026-12-31",
+       "description": "Sonuç Hesaplarının 690 Dönem Kârı veya Zararı Hesabına Devri",
+       "lines": [
+        {
+         "account": "600",
+         "sub": "",
+         "party": "",
+         "debit": 600000,
+         "credit": 0,
+         "note": ""
+        },
+        {
+         "account": "632",
+         "sub": "",
+         "party": "",
+         "debit": 0,
+         "credit": 300000,
+         "note": ""
+        },
+        {
+         "account": "690",
+         "sub": "",
+         "party": "",
+         "debit": 0,
+         "credit": 300000,
+         "note": ""
+        }
+       ]
+      },
+      {
+       "kod": "N-06",
+       "type": "closing",
+       "journalClass": "closing",
+       "date": "2026-12-31",
+       "description": "690 ve 691 Hesaplarının 692 Dönem Net Kârı veya Zararı Hesabına Devri",
+       "lines": [
+        {
+         "account": "690",
+         "sub": "",
+         "party": "",
+         "debit": 300000,
+         "credit": 0,
+         "note": ""
+        },
+        {
+         "account": "692",
+         "sub": "",
+         "party": "",
+         "debit": 0,
+         "credit": 300000,
+         "note": ""
+        }
+       ]
+      },
+      {
+       "kod": "N-07",
+       "type": "closing",
+       "journalClass": "closing",
+       "date": "2026-12-31",
+       "description": "Dönem Net Kârının 590 Hesabına Devri",
+       "lines": [
+        {
+         "account": "590",
+         "sub": "",
+         "party": "",
+         "debit": 0,
+         "credit": 300000,
+         "note": ""
+        },
+        {
+         "account": "692",
+         "sub": "",
+         "party": "",
+         "debit": 300000,
+         "credit": 0,
+         "note": ""
+        }
+       ]
+      }
+     ],
+     "kapanisBakiyeleri": [
+      {
+       "hesap": "100",
+       "alt": "",
+       "cari": "",
+       "minor": 25000
+      },
+      {
+       "hesap": "102",
+       "alt": "102.01",
+       "cari": "",
+       "minor": 150000
+      },
+      {
+       "hesap": "120",
+       "alt": "",
+       "cari": "account-<uuid>",
+       "minor": 275000
+      },
+      {
+       "hesap": "320",
+       "alt": "",
+       "cari": "account-<uuid>",
+       "minor": -150000
+      },
+      {
+       "hesap": "590",
+       "alt": "",
+       "cari": "",
+       "minor": -300000
+      }
+     ],
+     "kapanisEtkisi": [
+      {
+       "hesap": "590",
+       "alt": "",
+       "onceMinor": 0,
+       "sonraMinor": -300000
+      },
+      {
+       "hesap": "600",
+       "alt": "",
+       "onceMinor": -600000,
+       "sonraMinor": 0
+      },
+      {
+       "hesap": "632",
+       "alt": "",
+       "onceMinor": 0,
+       "sonraMinor": 0
+      },
+      {
+       "hesap": "690",
+       "alt": "",
+       "onceMinor": 0,
+       "sonraMinor": 0
+      },
+      {
+       "hesap": "692",
+       "alt": "",
+       "onceMinor": 0,
+       "sonraMinor": 0
+      },
+      {
+       "hesap": "770",
+       "alt": "",
+       "onceMinor": 300000,
+       "sonraMinor": 0
+      },
+      {
+       "hesap": "771",
+       "alt": "",
+       "onceMinor": 0,
+       "sonraMinor": 0
+      }
+     ],
+     "donemSonucuMinor": 300000,
+     "oncekiYillar": []
+    },
+    "newYear": {
+     "kasa": {
+      "kimlik": "devir-2026-kasa",
+      "tarih": "2027-01-01",
+      "minor": 25000
+     },
+     "banka": [
+      {
+       "kimlik": "devir-2026-banka-102.01",
+       "hesap": "102",
+       "alt": "102.01",
+       "ad": "Ziraat Vadesiz Şubesi",
+       "bankaHesabi": "bacc-<uuid>",
+       "posTerminali": "",
+       "tur": "demand",
+       "tarih": "2027-01-01",
+       "minor": 150000,
+       "atanmamis": false
+      }
+     ],
+     "cariler": [
+      {
+       "cari": "account-<uuid>",
+       "ad": "Işıklı Ağaç İşleri",
+       "tur": "customer",
+       "silinmis": false,
+       "hesap": "120",
+       "kBakiyeMinor": 275000,
+       "borcMinor": 600000,
+       "alacakMinor": 325000,
+       "acikBorcMinor": 275000,
+       "acikAlacakMinor": 0,
+       "netMinor": 0,
+       "acikKalemSayisi": 1,
+       "supheliMinor": 0,
+       "karsilikMinor": 0,
+       "satirlar": [
+        {
+         "kimlik": "devir-2026-cari-account-<uuid>-alacak-toplami",
+         "tur": "alacak-toplami",
+         "tarih": "2027-01-01",
+         "yon": "credit",
+         "tutarMinor": 325000,
+         "aciklama": "Devir — Alacak Toplamı",
+         "kaynak": "devir",
+         "acilis": true,
+         "vade": "",
+         "kuyrugaGirenMinor": 0
+        },
+        {
+         "kimlik": "devir-2026-cari-account-<uuid>-borc-toplami",
+         "tur": "borc-toplami",
+         "tarih": "2027-01-01",
+         "yon": "debt",
+         "tutarMinor": 325000,
+         "aciklama": "Devir — Borç Toplamı",
+         "kaynak": "devir",
+         "acilis": true,
+         "vade": "",
+         "kuyrugaGirenMinor": 0
+        },
+        {
+         "kimlik": "devir-2026-kalem-inv:invoice-<uuid>",
+         "tur": "acik-kalem",
+         "tarih": "2027-01-01",
+         "yon": "debt",
+         "tutarMinor": 275000,
+         "aciklama": "Devir: FIS2026000000001 (01.11.2026)",
+         "kaynak": "devir",
+         "kaynakKimlik": "inv:invoice-<uuid>",
+         "acilis": false,
+         "vade": "2026-11-01",
+         "beklenenTarih": "",
+         "kalemSinifi": "fatura",
+         "rol": "yukumluluk",
+         "belge": {
+          "tarih": "2026-11-01",
+          "faturaId": "invoice-<uuid>",
+          "no": "FIS2026000000001",
+          "satirId": "aentry-<uuid>"
+         }
+        }
+       ]
+      },
+      {
+       "cari": "account-<uuid>",
+       "ad": "Şükrü Öğün Tedarik",
+       "tur": "supplier",
+       "silinmis": false,
+       "hesap": "320",
+       "kBakiyeMinor": -150000,
+       "borcMinor": 150000,
+       "alacakMinor": 300000,
+       "acikBorcMinor": 0,
+       "acikAlacakMinor": 150000,
+       "netMinor": 0,
+       "acikKalemSayisi": 1,
+       "supheliMinor": 0,
+       "karsilikMinor": 0,
+       "satirlar": [
+        {
+         "kimlik": "devir-2026-cari-account-<uuid>-alacak-toplami",
+         "tur": "alacak-toplami",
+         "tarih": "2027-01-01",
+         "yon": "credit",
+         "tutarMinor": 150000,
+         "aciklama": "Devir — Alacak Toplamı",
+         "kaynak": "devir",
+         "acilis": true,
+         "vade": "",
+         "kuyrugaGirenMinor": 0
+        },
+        {
+         "kimlik": "devir-2026-cari-account-<uuid>-borc-toplami",
+         "tur": "borc-toplami",
+         "tarih": "2027-01-01",
+         "yon": "debt",
+         "tutarMinor": 150000,
+         "aciklama": "Devir — Borç Toplamı",
+         "kaynak": "devir",
+         "acilis": true,
+         "vade": "",
+         "kuyrugaGirenMinor": 0
+        },
+        {
+         "kimlik": "devir-2026-kalem-inv:invoice-<uuid>",
+         "tur": "acik-kalem",
+         "tarih": "2027-01-01",
+         "yon": "credit",
+         "tutarMinor": 150000,
+         "aciklama": "Devir: AL-T1 (05.11.2026)",
+         "kaynak": "devir",
+         "kaynakKimlik": "inv:invoice-<uuid>",
+         "acilis": false,
+         "vade": "2026-11-05",
+         "beklenenTarih": "",
+         "kalemSinifi": "fatura",
+         "rol": "yukumluluk",
+         "belge": {
+          "tarih": "2026-11-05",
+          "faturaId": "invoice-<uuid>",
+          "no": "AL-T1",
+          "satirId": "aentry-<uuid>"
+         }
+        }
+       ]
+      }
+     ],
+     "digerAltDefter": [],
+     "kartlar": [],
+     "evraklar": [],
+     "stok": [],
+     "supheli": [],
+     "vergi": [],
+     "acilisFisi": {
+      "kod": "N-13",
+      "type": "opening",
+      "journalClass": "opening",
+      "date": "2027-01-01",
+      "description": "Devir Açılış Fişi",
+      "lines": [
+       {
+        "account": "519",
+        "sub": "",
+        "party": "",
+        "debit": 300000,
+        "credit": 0,
+        "note": ""
+       },
+       {
+        "account": "590",
+        "sub": "",
+        "party": "",
+        "debit": 0,
+        "credit": 300000,
+        "note": ""
+       }
+      ]
+     },
+     "baglar": [],
+     "mahsupAyirmalari": [],
+     "sablonlar": [],
+     "budama": [
+      {
+       "table": "account_entries",
+       "sinif": "B",
+       "toplam": 6,
+       "kOncesi": 5,
+       "kSonrasi": 1
+      },
+      {
+       "table": "accounts",
+       "sinif": "D",
+       "toplam": 2,
+       "kOncesi": 0,
+       "kSonrasi": 2
+      },
+      {
+       "table": "archive_refs",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "audit_events",
+       "sinif": "D",
+       "toplam": 10,
+       "kOncesi": 0,
+       "kSonrasi": 10
+      },
+      {
+       "table": "bank_accounts",
+       "sinif": "D",
+       "toplam": 1,
+       "kOncesi": 0,
+       "kSonrasi": 1
+      },
+      {
+       "table": "bank_holidays",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "bank_jobs",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "bank_lines",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "bank_matches",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "bank_plans",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "bank_statement_lines",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "bank_statements",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "case_documents",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "case_notes",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "cash_entries",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "chat_conversations",
+       "sinif": "D",
+       "toplam": 1,
+       "kOncesi": 0,
+       "kSonrasi": 1
+      },
+      {
+       "table": "chat_members",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "chat_messages",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "cheque_collections",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "cheque_events",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "cheques",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "dataset_imports",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "dataset_rows",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "deleted_records",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "doubtful_provisions",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "doubtful_receivables",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "edoc_usage",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "edoc_usage_meta",
+       "sinif": "D",
+       "toplam": 1,
+       "kOncesi": 0,
+       "kSonrasi": 1
+      },
+      {
+       "table": "einvoice_inbox",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "fin_events",
+       "sinif": "B",
+       "toplam": 5,
+       "kOncesi": 4,
+       "kSonrasi": 1
+      },
+      {
+       "table": "free_cells",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "free_history",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "free_rows",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "free_sheets",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "fx_rates",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "integrity_log",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "invoice_lines",
+       "sinif": "B",
+       "toplam": 2,
+       "kOncesi": 2,
+       "kSonrasi": 0
+      },
+      {
+       "table": "invoice_offsets",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "invoice_repeats",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "invoices",
+       "sinif": "B",
+       "toplam": 2,
+       "kOncesi": 2,
+       "kSonrasi": 0
+      },
+      {
+       "table": "ledger_snapshot_runs",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "ledger_snapshots",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "ledger_valuation_cards",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "ledger_voucher_lines",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "ledger_vouchers",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "liens",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "maliyet_adimlar",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "maliyet_basliklar",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "maliyet_hucreler",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "maliyet_kartlar",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "maliyet_satirlar",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "maliyet_sekmeler",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "message_sends",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "messages",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "notes",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "overrides",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "payment_openings",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "payments",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "phones",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "plan_entries",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "plan_groups",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "plan_imports",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "plan_items",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "plans",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "pos_items",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "pos_rates",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "pos_sales",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "pos_terminals",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "records",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "request_keys",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "settings",
+       "sinif": "D",
+       "toplam": 15,
+       "kOncesi": 0,
+       "kSonrasi": 15
+      },
+      {
+       "table": "source_snapshots",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "staff_members",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "stock_items",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "stock_moves",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "stock_price_history",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "tasks",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "trash",
+       "sinif": "A",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "vat_invoice_openings",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "vat_offsets",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "vat_openings",
+       "sinif": "B",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "wa_batches",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "wa_job_pdfs",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      },
+      {
+       "table": "wa_jobs",
+       "sinif": "D",
+       "toplam": 0,
+       "kOncesi": 0,
+       "kSonrasi": 0
+      }
+     ]
+    },
+    "degismezler": [
+     {
+      "kod": "denge",
+      "ad": "Arşiv Kapanış Bilançosu Dengede (Σ Borç − Σ Alacak)",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     },
+     {
+      "kod": "donem-sonucu",
+      "ad": "590 / 591 = Ç6 Dönem Net Kârı (Zararı)",
+      "ok": true,
+      "beklenenMinor": 300000,
+      "bulunanMinor": 300000
+     },
+     {
+      "kod": "gecici-hesap",
+      "ad": "Yeni Yıl 519 = Arşiv 519",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     },
+     {
+      "kod": "onceki-yillar",
+      "ad": "Σ Önceki Yıl Sonucu = Ç6 Geçmiş Yıllar — Kapanmamış",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     },
+     {
+      "kod": "sonuc-sifir",
+      "ad": "Kapanıştan sonra 6 / 7 sınıfı bakiyesi",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     },
+     {
+      "kod": "stok-acilis",
+      "ad": "Σ Stok Açılış Değeri = Arşiv 153",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     },
+     {
+      "kod": "stok-dss",
+      "ad": "Kapanıştan sonra 153 = Dönem Sonu Stok (DSS)",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     },
+     {
+      "kod": "stok-urun",
+      "ad": "Her Ürün: Arşiv Kesim Günü Miktarı ve Değeri = Yeni Yıl Açılışı",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0,
+      "urunler": []
+     },
+     {
+      "kod": "vergi-190",
+      "ad": "Vergi Açılışı 190 = Arşiv 190",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     },
+     {
+      "kod": "vergi-191",
+      "ad": "Vergi Açılışı 191 = Arşiv 191",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     },
+     {
+      "kod": "vergi-193",
+      "ad": "Vergi Açılışı 193 = Arşiv 193",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     },
+     {
+      "kod": "vergi-360",
+      "ad": "Vergi Açılışı 360 = Arşiv 360",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     },
+     {
+      "kod": "vergi-391",
+      "ad": "Vergi Açılışı 391 = Arşiv 391",
+      "ok": true,
+      "beklenenMinor": 0,
+      "bulunanMinor": 0
+     }
+    ],
+    "sorunlar": [],
+    "sayilar": {
+     "cariKarti": 2,
+     "cariAcilis": 2,
+     "cariBorcluMinor": 275000,
+     "cariAlacakliMinor": 150000,
+     "acikFatura": {
+      "satis": 1,
+      "satisMinor": 275000,
+      "alis": 1,
+      "alisMinor": 150000
+     },
+     "acikKalem": {
+      "borc": 0,
+      "borcMinor": 0,
+      "alacak": 0,
+      "alacakMinor": 0
+     },
+     "taksitKarti": {
+      "acik": 0,
+      "kalanMinor": 0,
+      "kapali": 0
+     },
+     "evrak": {
+      "portfolio": {
+       "adet": 0,
+       "minor": 0
+      },
+      "bank": {
+       "adet": 0,
+       "minor": 0
+      },
+      "endorsed": {
+       "adet": 0,
+       "minor": 0
+      },
+      "bounced": {
+       "adet": 0,
+       "minor": 0
+      },
+      "pending": {
+       "adet": 0,
+       "minor": 0
+      }
+     },
+     "banka": {
+      "hesap": 1,
+      "minor": 150000,
+      "kart": 0,
+      "kredi": 0,
+      "posBekleyenMinor": 0
+     },
+     "stok": {
+      "urun": 0,
+      "degerMinor": 0,
+      "eksi": 0
+     },
+     "kasaMinor": 25000,
+     "supheli": {
+      "kayit": 0,
+      "kalanMinor": 0,
+      "karsilikMinor": 0
+     },
+     "hareket": {
+      "budanacak": 13,
+      "tasinacak": 2
+     }
+    }
+   },
+   "onDenetim": {
+    "durdurur": [],
+    "uyarir": [
+     {
+      "kod": "aralik-mahsubu",
+      "seviye": "uyarir",
+      "baslik": "Önce Aralık Mahsubunu Yapın",
+      "neOldu": "Aralık 2026 KDV Mahsup Fişi yapılmamış.",
+      "neden": "Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2026 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez.",
+      "neYapmali": [
+       "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık mahsubunu yapın.",
+       "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."
+      ],
+      "nereye": {
+       "ekran": "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur",
+       "hedef": "tax:vat-offset"
+      },
+      "git": {
+       "ekran": "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur",
+       "hedef": "tax:vat-offset"
+      },
+      "metin": "Aralık 2026 KDV Mahsup Fişi yapılmamış. Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2026 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez. Yapılacaklar: (1) Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık mahsubunu yapın. (2) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. Gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur.",
+      "belirgin": true
+     },
+     {
+      "kod": "erken-devir",
+      "seviye": "uyarir",
+      "baslik": "Aralık Belgeleri Tamamlandı mı?",
+      "neOldu": "Son işlem tarihinin üzerinden 41 gün geçti.",
+      "neden": "Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir.",
+      "neYapmali": [
+       "Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin."
+      ],
+      "nereye": {
+       "ekran": "Faturalar",
+       "hedef": "invoices"
+      },
+      "git": {
+       "ekran": "Faturalar",
+       "hedef": "invoices"
+      },
+      "metin": "Son işlem tarihinin üzerinden 41 gün geçti. Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir. Yapılacak: Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin. Gidilecek yer: Faturalar."
+     },
+     {
+      "kod": "yeniden-baslatma",
+      "seviye": "uyarir",
+      "baslik": "Program Yeniden Başlatılacak",
+      "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir.",
+      "neden": "Devir sırasında öbür kullanıcıların bağlantısı kesilir.",
+      "neYapmali": [
+       "Devirden önce öbür kullanıcılara haber verin."
+      ],
+      "nereye": {
+       "ekran": "Ayarlar › Yıl Sonu Devri",
+       "hedef": "devir:wizard"
+      },
+      "git": {
+       "ekran": "Ayarlar › Yıl Sonu Devri",
+       "hedef": "devir:wizard"
+      },
+      "metin": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir. Devir sırasında öbür kullanıcıların bağlantısı kesilir. Yapılacak: Devirden önce öbür kullanıcılara haber verin. Gidilecek yer: Ayarlar › Yıl Sonu Devri."
+     }
+    ],
+    "gecebilir": true
+   },
+   "rapor": {
+    "title": "Devir Raporu",
+    "subtitle": "31.12.2026 Kesim · 01.01.2027 Açılış · Borç ve Alacakları Aktar · Ön İzleme",
+    "headers": [
+     "Ad",
+     "Arşiv (Kesim Günü)",
+     "Bölüm",
+     "Fark",
+     "Kod",
+     "Yeni Yıl (Açılış Günü)"
+    ],
+    "types": [
+     "",
+     "",
+     "",
+     "money",
+     "money",
+     "money"
+    ],
+    "rows": [
+     [
+      "",
+      "",
+      "",
+      "0 açık (0,00 TL) · 0 kapalı",
+      "Taksit Kartı",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "0 evrak",
+      "Çek / Senet",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "0 kalem",
+      "Fatura Dışı Açık Kalem",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "0 kayıt",
+      "Özet",
+      "Şüpheli Alacak"
+     ],
+     [
+      "",
+      "",
+      "",
+      "0 ürün (0,00 TL)",
+      "Stok Kalemi",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "1 hesap",
+      "Banka Hesabı",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "1 satış (2.750,00 TL) · 1 alış (1.500,00 TL)",
+      "Açık Fatura",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "10.02.2027 saat 12:00",
+      "Ön İzlemenin Hazırlandığı An",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "2 cari (2 cari kartı yeni yıla geçer)",
+      "Aktarılan Cari",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "2 hareket yeni yılda kalır · 13 hareket arşivde kalır",
+      "Taşınan Hareket",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "3 uyarı (Uyarılar bölümünde)",
+      "Uyarı",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "590 Dönem Net Kârı / 591 Dönem Net Zararı vergi öncesi dönem sonucudur; vergi karşılığı ve kâr dağıtımı mali müşavirin işidir.",
+      "Bilgi",
+      "Listeler"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Aralık Belgeleri Tamamlandı mı?",
+      "Ne Oldu: Son işlem tarihinin üzerinden 41 gün geçti.",
+      "Uyarılar"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Aralık Belgeleri Tamamlandı mı?",
+      "Ne Yapmalı: (1) Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin.",
+      "Uyarılar"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Aralık Belgeleri Tamamlandı mı?",
+      "Neden Önemli: Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir.",
+      "Uyarılar"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Aralık Belgeleri Tamamlandı mı?",
+      "Nereye: Faturalar",
+      "Uyarılar"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Devri Durduran Neden",
+      "Yok",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Devri Durduran Nedenler",
+      "Devri durduran neden yok.",
+      "Yok"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Ne Oldu: Aralık 2026 KDV Mahsup Fişi yapılmamış.",
+      "Uyarılar",
+      "Önce Aralık Mahsubunu Yapın"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Ne Oldu: İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir.",
+      "Program Yeniden Başlatılacak",
+      "Uyarılar"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Ne Yapmalı: (1) Devirden önce öbür kullanıcılara haber verin.",
+      "Program Yeniden Başlatılacak",
+      "Uyarılar"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Ne Yapmalı: (1) Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık mahsubunu yapın. (2) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın.",
+      "Uyarılar",
+      "Önce Aralık Mahsubunu Yapın"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Neden Önemli: Devir sırasında öbür kullanıcıların bağlantısı kesilir.",
+      "Program Yeniden Başlatılacak",
+      "Uyarılar"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Neden Önemli: Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2026 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez.",
+      "Uyarılar",
+      "Önce Aralık Mahsubunu Yapın"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Nereye: Ayarlar › Yıl Sonu Devri",
+      "Program Yeniden Başlatılacak",
+      "Uyarılar"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Nereye: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur",
+      "Uyarılar",
+      "Önce Aralık Mahsubunu Yapın"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Ofis yöneticisi",
+      "Ön İzlemeyi Hazırlayan",
+      "Özet"
+     ],
+     [
+      "",
+      "",
+      "",
+      "Yok",
+      "Özet",
+      "İstisnalar"
+     ],
+     [
+      "-1.500,00 TL",
+      "-1.500,00 TL",
+      "0,00 TL",
+      "320",
+      "Hesaplar",
+      "Satıcılar (Tedarikçi Carileri) · Şükrü Öğün Tedarik"
+     ],
+     [
+      "-1.500,00 TL",
+      "-1.500,00 TL",
+      "0,00 TL",
+      "Cari · 320",
+      "Modüller",
+      "Şükrü Öğün Tedarik — 1 Açık Kalem (-1.500,00 TL)"
+     ],
+     [
+      "-3.000,00 TL",
+      "-3.000,00 TL",
+      "0,00 TL",
+      "590",
+      "Dönem Net Kârı",
+      "Hesaplar"
+     ],
+     [
+      "-3.000,00 TL",
+      "0,00 TL",
+      "3.000,00 TL",
+      "590",
+      "Dönem Net Kârı — Kapanış Öncesi / Sonrası",
+      "Kapanış"
+     ],
+     [
+      "-6.000,00 TL",
+      "-6.000,00 TL",
+      "0,00 TL",
+      "600",
+      "Kapanış",
+      "Yurt İçi Satışlar (Stok) — Kapanış Öncesi / Sonrası"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "bank_jobs"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "bank_plans"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "cheque_collections"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "cheque_events"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "cheques"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "doubtful_provisions"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "doubtful_receivables"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "plan_items"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "plans"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "pos_items"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "pos_sales"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Açık Olan Kalır — Devir Öncesi 0",
+      "Hareketler",
+      "trash"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "bank_lines"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "cash_entries"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "invoice_offsets"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "ledger_snapshot_runs"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "ledger_snapshots"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "ledger_valuation_cards"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "ledger_voucher_lines"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "ledger_vouchers"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "payment_openings"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "payments"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "plan_entries"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "plan_imports"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "stock_moves"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "vat_invoice_openings"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "vat_offsets"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "Budanır — Devir Öncesi 0",
+      "Hareketler",
+      "vat_openings"
+     ],
+     [
+      "0",
+      "0",
+      "2",
+      "Budanır — Devir Öncesi 2",
+      "Hareketler",
+      "invoice_lines"
+     ],
+     [
+      "0",
+      "0",
+      "2",
+      "Budanır — Devir Öncesi 2",
+      "Hareketler",
+      "invoices"
+     ],
+     [
+      "0",
+      "1",
+      "4",
+      "Budanır — Devir Öncesi 5",
+      "Hareketler",
+      "fin_events"
+     ],
+     [
+      "0",
+      "1",
+      "5",
+      "Budanır — Devir Öncesi 6",
+      "Hareketler",
+      "account_entries"
+     ],
+     [
+      "0",
+      "13",
+      "2",
+      "Hareketler",
+      "Kesim Günü ve Öncesi / Sonrası",
+      "TOPLAM"
+     ],
+     [
+      "0,00 TL",
+      "0,00 TL",
+      "0,00 TL",
+      "519 Eşleştirilecek Açılış Bakiyeleri",
+      "Hesaplar",
+      "TOPLAM"
+     ],
+     [
+      "0,00 TL",
+      "0,00 TL",
+      "0,00 TL",
+      "632",
+      "Genel Yönetim Giderleri — Kapanış Öncesi / Sonrası",
+      "Kapanış"
+     ],
+     [
+      "0,00 TL",
+      "0,00 TL",
+      "0,00 TL",
+      "690",
+      "Dönem Kârı veya Zararı — Kapanış Öncesi / Sonrası",
+      "Kapanış"
+     ],
+     [
+      "0,00 TL",
+      "0,00 TL",
+      "0,00 TL",
+      "692",
+      "Dönem Net Kârı veya Zararı — Kapanış Öncesi / Sonrası",
+      "Kapanış"
+     ],
+     [
+      "0,00 TL",
+      "0,00 TL",
+      "0,00 TL",
+      "771",
+      "Genel Yönetim Giderleri Yansıtma Hesabı — Kapanış Öncesi / Sonrası",
+      "Kapanış"
+     ],
+     [
+      "0,00 TL",
+      "1.500,00 TL",
+      "1.500,00 TL",
+      "102 · 102.01",
+      "Bankalar (Havale / EFT)",
+      "Hesaplar"
+     ],
+     [
+      "0,00 TL",
+      "1.500,00 TL",
+      "1.500,00 TL",
+      "102 · 102.01",
+      "Modüller",
+      "Ziraat Vadesiz Şubesi"
+     ],
+     [
+      "0,00 TL",
+      "100",
+      "250,00 TL",
+      "250,00 TL",
+      "Hesaplar",
+      "Kasa (Nakit)"
+     ],
+     [
+      "0,00 TL",
+      "120",
+      "2.750,00 TL",
+      "2.750,00 TL",
+      "Alıcılar (Müşteri Carileri) · Işıklı Ağaç İşleri",
+      "Hesaplar"
+     ],
+     [
+      "0,00 TL",
+      "2.750,00 TL",
+      "2.750,00 TL",
+      "Cari · 120",
+      "Işıklı Ağaç İşleri — 1 Açık Kalem (2.750,00 TL)",
+      "Modüller"
+     ],
+     [
+      "0,00 TL",
+      "250,00 TL",
+      "250,00 TL",
+      "Kasa (Nakit)",
+      "Kasa",
+      "Modüller"
+     ],
+     [
+      "0,00 TL",
+      "3.000,00 TL",
+      "3.000,00 TL",
+      "770",
+      "Genel Yönetim Giderleri — Kapanış Öncesi / Sonrası",
+      "Kapanış"
+     ],
+     [
+      "0,00 TL",
+      "3.000,00 TL",
+      "3.000,00 TL",
+      "Dönem Net Kârı (Zararı) 2026 — Vergi Öncesi",
+      "Kapanış",
+      "TOPLAM"
+     ],
+     [
+      "0,00 TL",
+      "4.500,00 TL",
+      "4.500,00 TL",
+      "Alacak Bakiyeli Hesaplar",
+      "Hesaplar",
+      "TOPLAM"
+     ],
+     [
+      "0,00 TL",
+      "4.500,00 TL",
+      "4.500,00 TL",
+      "Borç Bakiyeli Hesaplar",
+      "Hesaplar",
+      "TOPLAM"
+     ]
+    ],
+    "footers": null,
+    "summary": [
+     [
+      "001 · Şirket 1",
+      "Şirket"
+     ],
+     [
+      "01.01.2027",
+      "Yeni Yılın Açılış Günü"
+     ],
+     [
+      "3",
+      "Uyarı"
+     ],
+     [
+      "3.000,00 TL",
+      "Dönem Net Kârı (Zararı)"
+     ],
+     [
+      "31.12.2026",
+      "Devir İçin Son İşlem Tarihi"
+     ],
+     [
+      "590 / 591 vergi öncesi dönem sonucudur.",
+      "Not"
+     ],
+     [
+      "Borç ve Alacakları Aktar",
+      "Cari Bakiye Tipi"
+     ],
+     [
+      "Defter Türü (Arşivin)",
+      "Seçilmedi"
+     ],
+     [
+      "Devir Çalışma Kimliği",
+      "devir-2026"
+     ],
+     [
+      "Devri Durduran Neden",
+      "Yok"
+     ],
+     [
+      "Ofis yöneticisi",
+      "Ön İzlemeyi Hazırlayan"
+     ],
+     [
+      "Veri Sürümü",
+      "ef9a007154f8fc5d8451935b"
+     ]
+    ],
+    "sections": [
+     {
+      "kod": "durduranlar",
+      "ad": "Devri Durduran Nedenler",
+      "satirSayisi": 1
+     },
+     {
+      "kod": "hareketler",
+      "ad": "Hareketler",
+      "satirSayisi": 33
+     },
+     {
+      "kod": "hesaplar",
+      "ad": "Hesaplar",
+      "satirSayisi": 8
+     },
+     {
+      "kod": "kapanis",
+      "ad": "Kapanış",
+      "satirSayisi": 8
+     },
+     {
+      "kod": "listeler",
+      "ad": "Listeler",
+      "satirSayisi": 1
+     },
+     {
+      "kod": "moduller",
+      "ad": "Modüller",
+      "satirSayisi": 4
+     },
+     {
+      "kod": "ozet",
+      "ad": "Özet",
+      "satirSayisi": 14
+     },
+     {
+      "kod": "uyarilar",
+      "ad": "Uyarılar",
+      "satirSayisi": 12
+     }
+    ],
+    "pdfCellLines": 40
+   }
+  }
+ },
+ "kuruKosu": {
+  "company": "sirket-001",
+  "cutoff": "2026-12-31",
+  "option": "borc-alacak",
+  "mode": "dene",
+  "state": "done",
+  "asama": "degismez",
+  "yedek": "<an>-devir-oncesi-2026",
+  "sonuc": {
+   "plan": {
+    "veriSurumu": "ef9a007154f8fc5d8451935b",
+    "K": "2026-12-31",
+    "acilisGunu": "2027-01-01",
+    "secenek": "borc-alacak"
+   },
+   "arsiv": {
+    "budama": {
+     "invoice_lines": 0,
+     "invoices": 0,
+     "bank_lines": 0,
+     "fin_events.durum": 0,
+     "payments": 0,
+     "cash_entries": 0,
+     "account_entries": 1,
+     "stock_moves": 0,
+     "fin_events": 1,
+     "vat_offsets": 0,
+     "invoice_offsets": 0,
+     "vat_openings": 0,
+     "payment_openings": 0,
+     "vat_invoice_openings": 0,
+     "plan_entries": 0,
+     "plan_imports": 0,
+     "ledger_vouchers": 0,
+     "ledger_voucher_lines": 0,
+     "cheque_collections": 0,
+     "cheque_events": 0,
+     "cheques": 0,
+     "cheque_collections.durum": 0,
+     "cheques.durum": 0,
+     "doubtful_provisions": 0,
+     "doubtful_receivables": 0,
+     "doubtful_receivables.kapanis": 0,
+     "plan_items": 0,
+     "plans": 0,
+     "plans.kapanis": 0,
+     "pos_items": 0,
+     "pos_sales": 0,
+     "pos_items.durum": 0
+    },
+    "fisler": [
+     {
+      "no": "Fiş 2026-000001",
+      "tarih": "2026-12-31",
+      "tutarMinor": 300000
+     },
+     {
+      "no": "Fiş 2026-000002",
+      "tarih": "2026-12-31",
+      "tutarMinor": 300000
+     },
+     {
+      "no": "Fiş 2026-000003",
+      "tarih": "2026-12-31",
+      "tutarMinor": 600000
+     },
+     {
+      "no": "Fiş 2026-000004",
+      "tarih": "2026-12-31",
+      "tutarMinor": 300000
+     },
+     {
+      "no": "Fiş 2026-000005",
+      "tarih": "2026-12-31",
+      "tutarMinor": 300000
+     }
+    ],
+    "hazirlik": {
+     "sessions": 1,
+     "mobile_access": 0,
+     "mobile_codes": 0,
+     "mobile_devices": 0,
+     "mobile_sessions": 0,
+     "wa_job_pdfs": 0,
+     "wa_jobs": 0,
+     "message_sends": 0
+    },
+    "kilit": "2026-12-31"
+   },
+   "yeniYil": {
+    "budama": {
+     "vat_invoice_openings": 0,
+     "invoice_lines": 2,
+     "invoices": 2,
+     "bank_lines": 0,
+     "payments": 0,
+     "cash_entries": 0,
+     "account_entries": 5,
+     "stock_moves": 0,
+     "plan_entries": 0,
+     "fin_events": 4,
+     "vat_offsets": 0,
+     "invoice_offsets": 0,
+     "vat_openings": 0,
+     "payment_openings": 0,
+     "plan_imports": 0,
+     "ledger_vouchers": 0,
+     "ledger_voucher_lines": 0,
+     "cheque_collections": 0,
+     "cheque_events": 0,
+     "cheques": 0,
+     "doubtful_provisions": 0,
+     "doubtful_receivables": 0,
+     "pos_items": 0,
+     "pos_sales": 0,
+     "bank_plans": 0,
+     "bank_jobs": 0
+    },
+    "yazilan": {
+     "cari": 6,
+     "kasa": 1,
+     "banka": 1,
+     "bankaHesabi": 1,
+     "stok": 0,
+     "kart": 0,
+     "evrak": 0,
+     "supheli": 0,
+     "fis": 1,
+     "bag": 0,
+     "ayar": 2
+    },
+    "yazilmadi": [],
+    "arsivBasvurulari": [],
+    "donmus": {
+     "runs": 0,
+     "lines": 0,
+     "cards": 0,
+     "run": 1,
+     "yenidenDondurma": null
+    }
+   },
+   "tablolar": {},
+   "degismezler": [
+    {
+     "kod": "arsiv-donem-sonucu",
+     "ad": "Arşiv 590 / 591 = Planın Dönem Sonucu",
+     "dosya": "arsiv",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "arsiv-k-sonrasi-madde",
+     "ad": "Arşivde Kesim Gününden Sonra Ana Defter Maddesi Yok",
+     "dosya": "arsiv",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "arsiv-k-sonrasi-satir",
+     "ad": "Arşivde Kesim Gününden Sonra Satır Yok",
+     "dosya": "arsiv",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "arsiv-kapanis-bakiyeleri",
+     "ad": "Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiyeleri (Hesap, Alt Hesap, Cari)",
+     "dosya": "arsiv",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "arsiv-kilit",
+     "ad": "Arşiv Kilidi ve Donmuş Defter Kapsamı = Kesim Günü",
+     "dosya": "arsiv",
+     "kabul": true,
+     "ok": true,
+     "ayrinti": {
+      "kilit": "2026-12-31",
+      "kapsam": "2026-12-31"
+     }
+    },
+    {
+     "kod": "arsiv-sonuc-sifir",
+     "ad": "Arşiv Kapanıştan Sonra 6 / 7 Sınıfı Sıfır",
+     "dosya": "arsiv",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "devirli-devirsiz",
+     "ad": "Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar)",
+     "dosya": "yeni-yil",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "devirli-devirsiz-bekleyen",
+     "ad": "Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı)",
+     "dosya": "yeni-yil",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "mutabakat-arsiv",
+     "ad": "Mutabakat Testi (Arşiv)",
+     "dosya": "arsiv",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "mutabakat-yeni-yil",
+     "ad": "Mutabakat Testi (Yeni Yıl)",
+     "dosya": "yeni-yil",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "stok-urun",
+     "ad": "Stok Ürün Ürün: Arşiv Kesim Günü Miktarı = Yeni Yıl Açılışı (Miktar ve Değer)",
+     "dosya": "iki-dosya",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "tablo-kurali",
+     "ad": "Şemadaki Her Tablonun Devir Kuralı Var",
+     "dosya": "iki-dosya",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "tablo-sayilari",
+     "ad": "Tablo Sayıları (Arşiv ≤K + Yeni Yıl >K = Devir Öncesi; Dokunulmazlar Aynı)",
+     "dosya": "iki-dosya",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "yeni-k-oncesi-madde",
+     "ad": "Yeni Yılda Kesim Günü ve Öncesi Tarihli Ana Defter Maddesi Yok",
+     "dosya": "yeni-yil",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "yeni-k-oncesi-satir",
+     "ad": "Yeni Yılda Kesim Günü ve Öncesi Satır Yok (Budanan Tablolar)",
+     "dosya": "yeni-yil",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "yeni-kilit",
+     "ad": "Yeni Yıl Kilidi, Kapsamı ve Devir Tabanı",
+     "dosya": "yeni-yil",
+     "kabul": true,
+     "ok": true,
+     "ayrinti": {
+      "kilit": "2026-12-31",
+      "kapsam": "2026-12-31",
+      "taban": "2026-12-31",
+      "beklenenKilit": "2026-12-31"
+     }
+    }
+   ],
+   "dosyalar": {
+    "arsiv": {
+     "yol": "/dev/shm/hiz20-tmp/<gecici>/data/devir-calisma/<calisma>/arsiv.sqlite",
+     "sha256": "<sha>",
+     "boy": 1576960
+    },
+    "yeniYil": {
+     "yol": "/dev/shm/hiz20-tmp/<gecici>/data/devir-calisma/<calisma>/yeni-yil.sqlite",
+     "sha256": "<sha>",
+     "boy": 1576960
+    }
+   }
+  }
+ },
+ "yedekler": [
+  {
+   "name": "<an>-devir-oncesi-2026",
+   "state": "tamam",
+   "label": "devir-oncesi-2026",
+   "year": "2026",
+   "company": {
+    "code": "001",
+    "name": "Şirket 1"
+   },
+   "createdBy": {
+    "name": "Ofis yöneticisi"
+   },
+   "size": 1576960,
+   "files": 1,
+   "included": [],
+   "database": "destekofis-001-<an>-devir-oncesi-2026.sqlite",
+   "companyId": "sirket-001",
+   "companyLabel": "001 · Şirket 1"
+  }
+ ],
+ "yedekDogrula:devir-oncesi-2026": {
+  "company": "sirket-001",
+  "name": "<ad>",
+  "ok": true,
+  "missing": [],
+  "changed": [],
+  "extra": [],
+  "files": 1
+ },
+ "yedekVt:devir-oncesi-2026": {
+  "account_entries": [
+   "{\"id\":\"aentry-<uuid>\",\"account_id\":\"account-<uuid>\",\"kind\":\"credit\",\"amount\":3000,\"date\":\"2026-11-05\",\"note\":\"Alış Faturası AL-T1\",\"receipt_no\":null,\"source\":\"invoice\",\"source_id\":\"invoice-<uuid>\",\"created_by\":\"user-<uuid>\",\"created_at\":\"<an>\",\"updated_by\":null,\"updated_at\":null,\"method\":\"cash\",\"invoice_id\":\"\",\"fin_ref\":\"\",\"event_id\":\"\",\"fx_currency\":\"\",\"fx_minor\":0,\"fx_rate_e6\":0,\"fx_source\":\"\",\"doubtful_skip\":0,\"due_date\":\"\",\"expected_date\":\"\",\"is_opening\":0,\"refund_of\":\"\",\"opening_review\":\"\",\"opening_review_gate\":\"\",\"devir_run\":\"\",\"devir_role\":\"\"}",
+   "{\"id\":\"aentry-<uuid>\",\"account_id\":\"account-<uuid>\",\"kind\":\"debt\",\"amount\":6000,\"date\":\"2026-11-01\",\"note\":\"Satış Faturası FIS2026000000001\",\"receipt_no\":null,\"source\":\"invoice\",\"source_id\":\"invoice-<uuid>\",\"created_by\":\"user-<uuid>\",\"created_at\":\"<an>\",\"updated_by\":null,\"updated_at\":null,\"method\":\"cash\",\"invoice_id\":\"\",\"fin_ref\":\"\",\"event_id\":\"\",\"fx_currency\":\"\",\"fx_minor\":0,\"fx_rate_e6\":0,\"fx_source\":\"\",\"doubtful_skip\":0,\"due_date\":\"\",\"expected_date\":\"\",\"is_opening\":0,\"refund_of\":\"\",\"opening_review\":\"\",\"opening_review_gate\":\"\",\"devir_run\":\"\",\"devir_role\":\"\"}",
+   "{\"id\":\"aentry-<uuid>\",\"account_id\":\"account-<uuid>\",\"kind\":\"in\",\"amount\":250,\"date\":\"2026-12-15\",\"note\":\"Nakit\",\"receipt_no\":2,\"source\":\"\",\"source_id\":\"\",\"created_by\":\"user-<uuid>\",\"created_at\":\"<an>\",\"updated_by\":null,\"updated_at\":null,\"method\":\"cash\",\"invoice_id\":\"\",\"fin_ref\":\"\",\"event_id\":\"<olay>\",\"fx_currency\":\"\",\"fx_minor\":0,\"fx_rate_e6\":0,\"fx_source\":\"\",\"doubtful_skip\":0,\"due_date\":\"\",\"expected_date\":\"\",\"is_opening\":0,\"refund_of\":\"\",\"opening_review\":\"\",\"opening_review_gate\":\"\",\"devir_run\":\"\",\"devir_role\":\"\"}",
+   "{\"id\":\"aentry-<uuid>\",\"account_id\":\"account-<uuid>\",\"kind\":\"in\",\"amount\":3000,\"date\":\"2026-11-10\",\"note\":\"Havale\",\"receipt_no\":1,\"source\":\"\",\"source_id\":\"\",\"created_by\":\"user-<uuid>\",\"created_at\":\"<an>\",\"updated_by\":null,\"updated_at\":null,\"method\":\"bank\",\"invoice_id\":\"\",\"fin_ref\":\"bacc-<uuid>\",\"event_id\":\"<olay>\",\"fx_currency\":\"\",\"fx_minor\":0,\"fx_rate_e6\":0,\"fx_source\":\"\",\"doubtful_skip\":0,\"due_date\":\"\",\"expected_date\":\"\",\"is_opening\":0,\"refund_of\":\"\",\"opening_review\":\"\",\"opening_review_gate\":\"\",\"devir_run\":\"\",\"devir_role\":\"\"}",
+   "{\"id\":\"aentry-<uuid>\",\"account_id\":\"account-<uuid>\",\"kind\":\"in\",\"amount\":600,\"date\":\"2027-01-05\",\"note\":\"Havale\",\"receipt_no\":3,\"source\":\"\",\"source_id\":\"\",\"created_by\":\"user-<uuid>\",\"created_at\":\"<an>\",\"updated_by\":null,\"updated_at\":null,\"method\":\"bank\",\"invoice_id\":\"\",\"fin_ref\":\"bacc-<uuid>\",\"event_id\":\"<olay>\",\"fx_currency\":\"\",\"fx_minor\":0,\"fx_rate_e6\":0,\"fx_source\":\"\",\"doubtful_skip\":0,\"due_date\":\"\",\"expected_date\":\"\",\"is_opening\":0,\"refund_of\":\"\",\"opening_review\":\"\",\"opening_review_gate\":\"\",\"devir_run\":\"\",\"devir_role\":\"\"}",
+   "{\"id\":\"aentry-<uuid>\",\"account_id\":\"account-<uuid>\",\"kind\":\"out\",\"amount\":1500,\"date\":\"2026-11-20\",\"note\":\"EFT\",\"receipt_no\":null,\"source\":\"\",\"source_id\":\"\",\"created_by\":\"user-<uuid>\",\"created_at\":\"<an>\",\"updated_by\":null,\"updated_at\":null,\"method\":\"bank\",\"invoice_id\":\"\",\"fin_ref\":\"bacc-<uuid>\",\"event_id\":\"<olay>\",\"fx_currency\":\"\",\"fx_minor\":0,\"fx_rate_e6\":0,\"fx_source\":\"\",\"doubtful_skip\":0,\"due_date\":\"\",\"expected_date\":\"\",\"is_opening\":0,\"refund_of\":\"\",\"opening_review\":\"\",\"opening_review_gate\":\"\",\"devir_run\":\"\",\"devir_role\":\"\"}"
+  ],
+  "accounts": [
+   "{\"id\":\"account-<uuid>\",\"ref_no\":\"1\",\"type\":\"customer\",\"name\":\"Işıklı Ağaç İşleri\",\"phone\":\"\",\"email\":\"\",\"address\":\"\",\"registered_on\":\"2027-02-10\",\"group_id\":null,\"subgroup_id\":null,\"note\":\"\",\"fields_json\":\"[]\",\"case_key\":\"\",\"case_source\":\"\",\"case_title\":\"\",\"status\":\"active\",\"created_by\":\"user-<uuid>\",\"created_at\":\"<an>\",\"updated_by\":null,\"updated_at\":\"<an>\",\"deleted_by\":null,\"deleted_at\":null,\"tax_no\":\"\",\"tax_office\":\"\",\"mersis_no\":\"\",\"trade_registry\":\"\",\"party_kind\":\"\",\"first_name\":\"\",\"family_name\":\"\",\"city\":\"\",\"district\":\"\",\"postal_code\":\"\",\"country\":\"\",\"website\":\"\",\"iban\":\"\",\"due_days\":0,\"e_invoice\":0,\"e_alias\":\"\",\"e_profile\":\"\",\"wa_opt_out\":0}",
+   "{\"id\":\"account-<uuid>\",\"ref_no\":\"2\",\"type\":\"supplier\",\"name\":\"Şükrü Öğün Tedarik\",\"phone\":\"\",\"email\":\"\",\"address\":\"\",\"registered_on\":\"2027-02-10\",\"group_id\":null,\"subgroup_id\":null,\"note\":\"\",\"fields_json\":\"[]\",\"case_key\":\"\",\"case_source\":\"\",\"case_title\":\"\",\"status\":\"active\",\"created_by\":\"user-<uuid>\",\"created_at\":\"<an>\",\"updated_by\":null,\"updated_at\":\"<an>\",\"deleted_by\":null,\"deleted_at\":null,\"tax_no\":\"\",\"tax_office\":\"\",\"mersis_no\":\"\",\"trade_registry\":\"\",\"party_kind\":\"\",\"first_name\":\"\",\"family_name\":\"\",\"city\":\"\",\"district\":\"\",\"postal_code\":\"\",\"country\":\"\",\"website\":\"\",\"iban\":\"\",\"due_days\":0,\"e_invoice\":0,\"e_alias\":\"\",\"e_profile\":\"\",\"wa_opt_out\":0}"
+  ],
+  "archive_refs": [],
+  "audit_events": [
+   "{\"id\":\"event-<uuid>\",\"type\":\"account.created\",\"entity_id\":\"account-<uuid>\",\"actor_id\":\"user-<uuid>\",\"actor_name\":\"Ofis yöneticisi\",\"payload_json\":\"{\\\"name\\\":\\\"Işıklı Ağaç İşleri\\\",\\\"type\\\":\\\"customer\\\"}\",\"created_at\":\"<an>\"}",
+   "{\"id\":\"event-<uuid>\",\"type\":\"account.created\",\"entity_id\":\"account-<uuid>\",\"actor_id\":\"user-<uuid>\",\"actor_name\":\"Ofis yöneticisi\",\"payload_json\":\"{\\\"name\\\":\\\"Şükrü Öğün Tedarik\\\",\\\"type\\\":\\\"supplier\\\"}\",\"created_at\":\"<an>\"}",
+   "{\"id\":\"event-<uuid>\",\"type\":\"account.entry.in\",\"entity_id\":\"aentry-<uuid>\",\"actor_id\":\"user-<uuid>\",\"actor_name\":\"Ofis yöneticisi\",\"payload_json\":\"{\\\"accountId\\\":\\\"account-<uuid>\\\",\\\"accountName\\\":\\\"Işıklı Ağaç İşleri\\\",\\\"kind\\\":\\\"in\\\",\\\"amount\\\":250,\\\"date\\\":\\\"2026-12-15\\\",\\\"note\\\":\\\"Nakit\\\",\\\"method\\\":\\\"cash\\\",\\\"invoiceId\\\":\\\"\\\",\\\"doubtfulSkip\\\":false,\\\"dueDate\\\":\\\"\\\",\\\"expectedDate\\\":\\\"\\\",\\\"refundOf\\\":\\\"\\\",\\\"finRef\\\":\\\"\\\",\\\"receiptNo\\\":2}\",\"created_at\":\"<an>\"}",
+   "{\"id\":\"event-<uuid>\",\"type\":\"account.entry.in\",\"entity_id\":\"aentry-<uuid>\",\"actor_id\":\"user-<uuid>\",\"actor_name\":\"Ofis yöneticisi\",\"payload_json\":\"{\\\"accountId\\\":\\\"account-<uuid>\\\",\\\"accountName\\\":\\\"Işıklı Ağaç İşleri\\\",\\\"kind\\\":\\\"in\\\",\\\"amount\\\":3000,\\\"date\\\":\\\"2026-11-10\\\",\\\"note\\\":\\\"Havale\\\",\\\"method\\\":\\\"bank\\\",\\\"invoiceId\\\":\\\"\\\",\\\"doubtfulSkip\\\":false,\\\"dueDate\\\":\\\"\\\",\\\"expectedDate\\\":\\\"\\\",\\\"refundOf\\\":\\\"\\\",\\\"finRef\\\":\\\"bacc-<uuid>\\\",\\\"receiptNo\\\":1}\",\"created_at\":\"<an>\"}",
+   "{\"id\":\"event-<uuid>\",\"type\":\"account.entry.in\",\"entity_id\":\"aentry-<uuid>\",\"actor_id\":\"user-<uuid>\",\"actor_name\":\"Ofis yöneticisi\",\"payload_json\":\"{\\\"accountId\\\":\\\"account-<uuid>\\\",\\\"accountName\\\":\\\"Işıklı Ağaç İşleri\\\",\\\"kind\\\":\\\"in\\\",\\\"amount\\\":600,\\\"date\\\":\\\"2027-01-05\\\",\\\"note\\\":\\\"Havale\\\",\\\"method\\\":\\\"bank\\\",\\\"invoiceId\\\":\\\"\\\",\\\"doubtfulSkip\\\":false,\\\"dueDate\\\":\\\"\\\",\\\"expectedDate\\\":\\\"\\\",\\\"refundOf\\\":\\\"\\\",\\\"finRef\\\":\\\"bacc-<uuid>\\\",\\\"receiptNo\\\":3}\",\"created_at\":\"<an>\"}",
+   "{\"id\":\"event-<uuid>\",\"type\":\"account.entry.out\",\"entity_id\":\"aentry-<uuid>\",\"actor_id\":\"user-<uuid>\",\"actor_name\":\"Ofis yöneticisi\",\"payload_json\":\"{\\\"accountId\\\":\\\"account-<uuid>\\\",\\\"accountName\\\":\\\"Şükrü Öğün Tedarik\\\",\\\"kind\\\":\\\"out\\\",\\\"amount\\\":1500,\\\"date\\\":\\\"2026-11-20\\\",\\\"note\\\":\\\"EFT\\\",\\\"method\\\":\\\"bank\\\",\\\"invoiceId\\\":\\\"\\\",\\\"doubtfulSkip\\\":false,\\\"dueDate\\\":\\\"\\\",\\\"expectedDate\\\":\\\"\\\",\\\"refundOf\\\":\\\"\\\",\\\"finRef\\\":\\\"bacc-<uuid>\\\",\\\"receiptNo\\\":null}\",\"created_at\":\"<an>\"}",
+   "{\"id\":\"event-<uuid>\",\"type\":\"auth.login\",\"entity_id\":\"user-<uuid>\",\"actor_id\":\"user-<uuid>\",\"actor_name\":\"Ofis yöneticisi\",\"payload_json\":\"{\\\"ip\\\":\\\"127.0.0.1\\\"}\",\"created_at\":\"<an>\"}",
+   "{\"id\":\"event-<uuid>\",\"type\":\"bank.account.created\",\"entity_id\":\"bacc-<uuid>\",\"actor_id\":\"user-<uuid>\",\"actor_name\":\"Ofis yöneticisi\",\"payload_json\":\"{\\\"code\\\":\\\"(önerilen)\\\",\\\"bankName\\\":\\\"Ziraat Bankası\\\",\\\"name\\\":\\\"Ziraat Vadesiz Şubesi\\\",\\\"kind\\\":\\\"demand\\\",\\\"currency\\\":\\\"TRY\\\",\\\"iban\\\":\\\"\\\",\\\"flags\\\":{\\\"useCard\\\":false,\\\"useCheque\\\":false,\\\"useNote\\\":false,\\\"usePos\\\":true},\\\"opening\\\":{\\\"date\\\":\\\"2026-01-01\\\",\\\"amountMinor\\\":0,\\\"tryMinor\\\":0,\\\"confirmed\\\":true}}\",\"created_at\":\"<an>\"}",
+   "{\"id\":\"event-<uuid>\",\"type\":\"invoice.created\",\"entity_id\":\"invoice-<uuid>\",\"actor_id\":\"user-<uuid>\",\"actor_name\":\"Ofis yöneticisi\",\"payload_json\":\"{\\\"kind\\\":\\\"purchase\\\",\\\"number\\\":\\\"AL-T1\\\",\\\"accountId\\\":\\\"account-<uuid>\\\",\\\"payable\\\":3000,\\\"currency\\\":\\\"TRY\\\",\\\"date\\\":\\\"2026-11-05\\\",\\\"originalId\\\":\\\"\\\",\\\"payment\\\":{\\\"cash\\\":0,\\\"cheques\\\":0,\\\"endorse\\\":0,\\\"mode\\\":\\\"open\\\"}}\",\"created_at\":\"<an>\"}",
+   "{\"id\":\"event-<uuid>\",\"type\":\"invoice.created\",\"entity_id\":\"invoice-<uuid>\",\"actor_id\":\"user-<uuid>\",\"actor_name\":\"Ofis yöneticisi\",\"payload_json\":\"{\\\"kind\\\":\\\"sale\\\",\\\"number\\\":\\\"FIS2026000000001\\\",\\\"accountId\\\":\\\"account-<uuid>\\\",\\\"payable\\\":6000,\\\"currency\\\":\\\"TRY\\\",\\\"date\\\":\\\"2026-11-01\\\",\\\"originalId\\\":\\\"\\\",\\\"payment\\\":{\\\"cash\\\":0,\\\"cheques\\\":0,\\\"endorse\\\":0,\\\"mode\\\":\\\"open\\\"}}\",\"created_at\":\"<an>\"}"
+  ],
+  "backup_meta": [
+   "{\"key\":\"company\",\"value\":\"{\\\"id\\\":\\\"sirket-001\\\",\\\"code\\\":\\\"001\\\",\\\"name\\\":\\\"Şirket 1\\\",\\\"label\\\":\\\"devir-oncesi-2026\\\",\\\"createdAt\\\"}\"}"
+  ],
+  "bank_accounts": [
+   "{\"id\":\"bacc-<uuid>\",\"code\":\"ZIR-TL\",\"gl\":\"102\",\"gl_sub\":\"102.01\",\"kind\":\"demand\",\"bank_name\":\"Ziraat Bankası\",\"name\":\"Ziraat Vadesiz Şubesi\",\"currency\":\"TRY\",\"iban\":\"\",\"account_no\":\"\",\"branch_name\":\"\",\"branch_code\":\"\",\"swift\":\"\",\"holder\":\"\",\"description\":\"\",\"opening_date\":\"2026-01-01\",\"balance_confirmed\":1,\"credit_limit_minor\":0,\"negative_policy\":\"\",\"statement_day\":0,\"due_day\":0,\"show_on_invoice\":0,\"statement_template_json\":\"{}\",\"integration\":\"manual\",\"status\":\"active\",\"position\":1,\"created_by\":\"user-<uuid>\",\"created_at\":\"<an>\",\"updated_by\":null,\"updated_at\":null,\"deleted_by\":null,\"deleted_at\":null,\"parent_id\":\"\",\"card_last4\":\"\",\"use_card\":0,\"use_cheque\":0,\"use_note\":0,\"use_pos\":1}"
+  ],
+  "bank_holidays": [],
+  "bank_jobs": [],
+  "bank_lines": [],
+  "bank_matches": [],
+  "bank_plans": [],
+  "bank_statement_lines": [],
+  "bank_statements": [],
+  "case_documents": [],
+  "case_notes": [],
+  "cash_entries": [],
+  "chat_conversations": [
+   "{\"id\":\"conversation-office\",\"kind\":\"office\",\"direct_key\":null,\"title\":\"Ofis geneli\",\"created_at\":\"<an>\",\"last_message_at\":null}"
+  ],
+  "chat_members": [],
+  "chat_messages": [],
+  "cheque_collections": [],
+  "cheque_events": [],
+  "cheques": [],
+  "dataset_imports": [],
+  "dataset_rows": [],
+  "deleted_records": [],
+  "doubtful_provisions": [],
+  "doubtful_receivables": [],
+  "edoc_usage": [],
+  "edoc_usage_meta": [
+   "{\"key\":\"since\",\"value\":\"<an>\"}"
+  ],
+  "einvoice_inbox": [],
+  "fin_events": [
+   "{\"id\":\"<olay>\",\"year\":2026,\"seq\":1,\"no\":\"BNK-2026-000001\",\"type\":\"opening\",\"date\":\"2026-01-01\",\"value_date\":\"\",\"status\":\"active\",\"reversal_of\":\"\",\"reversed_by\":\"\",\"origin\":\"manual\",\"origin_key\":\"\",\"channel\":\"\",\"src_table\":\"\",\"src_id\":\"\",\"bank_ref\":\"bacc-<uuid>\",\"counter_ref\":\"\",\"pos_id\":\"\",\"direction\":\"\",\"amount_minor\":0,\"try_minor\":0,\"currency\":\"TRY\",\"method\":\"\",\"party_id\":\"\",\"invoice_id\":\"\",\"plan_id\":\"\",\"cheque_id\":\"\",\"description\":\"Açılış Bakiyesi · Ziraat Bankası · Ziraat Vadesiz Şubesi\",\"reference\":\"\",\"external_id\":\"\",\"counter_name\":\"\",\"counter_iban\":\"\",\"request_key\":\"\",\"created_by\":\"user-<uuid>\",\"created_at\":\"<an>\",\"updated_by\":null,\"updated_at\":null,\"devir_run\":\"\"}",
+   "{\"id\":\"<olay>\",\"year\":2026,\"seq\":2,\"no\":\"BNK-2026-000002\",\"type\":\"party_in\",\"date\":\"2026-11-10\",\"value_date\":\"\",\"status\":\"active\",\"reversal_of\":\"\",\"reversed_by\":\"\",\"origin\":\"manual\",\"origin_key\":\"\",\"channel\":\"\",\"src_table\":\"account_entries\",\"src_id\":\"aentry-<uuid>\",\"bank_ref\":\"bacc-<uuid>\",\"counter_ref\":\"\",\"pos_id\":\"\",\"direction\":\"in\",\"amount_minor\":300000,\"try_minor\":300000,\"currency\":\"TRY\",\"method\":\"bank\",\"party_id\":\"account-<uuid>\",\"invoice_id\":\"\",\"plan_id\":\"\",\"cheque_id\":\"\",\"description\":\"\",\"reference\":\"\",\"external_id\":\"\",\"counter_name\":\"\",\"counter_iban\":\"\",\"request_key\":\"\",\"created_by\":\"user-<uuid>\",\"created_at\":\"<an>\",\"updated_by\":null,\"updated_at\":null,\"devir_run\":\"\"}",
+   "{\"id\":\"<olay>\",\"year\":2026,\"seq\":3,\"no\":\"BNK-2026-000003\",\"type\":\"party_out\",\"date\":\"2026-11-20\",\"value_date\":\"\",\"status\":\"active\",\"reversal_of\":\"\",\"reversed_by\":\"\",\"origin\":\"manual\",\"origin_key\":\"\",\"channel\":\"\",\"src_table\":\"account_entries\",\"src_id\":\"aentry-<uuid>\",\"bank_ref\":\"bacc-<uuid>\",\"counter_ref\":\"\",\"pos_id\":\"\",\"direction\":\"out\",\"amount_minor\":150000,\"try_minor\":150000,\"currency\":\"TRY\",\"method\":\"bank\",\"party_id\":\"account-<uuid>\",\"invoice_id\":\"\",\"plan_id\":\"\",\"cheque_id\":\"\",\"description\":\"\",\"reference\":\"\",\"external_id\":\"\",\"counter_name\":\"\",\"counter_iban\":\"\",\"request_key\":\"\",\"created_by\":\"user-<uuid>\",\"created_at\":\"<an>\",\"updated_by\":null,\"updated_at\":null,\"devir_run\":\"\"}",
+   "{\"id\":\"<olay>\",\"year\":2026,\"seq\":4,\"no\":\"BNK-2026-000004\",\"type\":\"party_in\",\"date\":\"2026-12-15\",\"value_date\":\"\",\"status\":\"active\",\"reversal_of\":\"\",\"reversed_by\":\"\",\"origin\":\"manual\",\"origin_key\":\"\",\"channel\":\"\",\"src_table\":\"account_entries\",\"src_id\":\"aentry-<uuid>\",\"bank_ref\":\"\",\"counter_ref\":\"\",\"pos_id\":\"\",\"direction\":\"in\",\"amount_minor\":25000,\"try_minor\":25000,\"currency\":\"TRY\",\"method\":\"cash\",\"party_id\":\"account-<uuid>\",\"invoice_id\":\"\",\"plan_id\":\"\",\"cheque_id\":\"\",\"description\":\"\",\"reference\":\"\",\"external_id\":\"\",\"counter_name\":\"\",\"counter_iban\":\"\",\"request_key\":\"\",\"created_by\":\"user-<uuid>\",\"created_at\":\"<an>\",\"updated_by\":null,\"updated_at\":null,\"devir_run\":\"\"}",
+   "{\"id\":\"<olay>\",\"year\":2027,\"seq\":1,\"no\":\"BNK-2027-000001\",\"type\":\"party_in\",\"date\":\"2027-01-05\",\"value_date\":\"\",\"status\":\"active\",\"reversal_of\":\"\",\"reversed_by\":\"\",\"origin\":\"manual\",\"origin_key\":\"\",\"channel\":\"\",\"src_table\":\"account_entries\",\"src_id\":\"aentry-<uuid>\",\"bank_ref\":\"bacc-<uuid>\",\"counter_ref\":\"\",\"pos_id\":\"\",\"direction\":\"in\",\"amount_minor\":60000,\"try_minor\":60000,\"currency\":\"TRY\",\"method\":\"bank\",\"party_id\":\"account-<uuid>\",\"invoice_id\":\"\",\"plan_id\":\"\",\"cheque_id\":\"\",\"description\":\"\",\"reference\":\"\",\"external_id\":\"\",\"counter_name\":\"\",\"counter_iban\":\"\",\"request_key\":\"\",\"created_by\":\"user-<uuid>\",\"created_at\":\"<an>\",\"updated_by\":null,\"updated_at\":null,\"devir_run\":\"\"}"
+  ],
+  "free_cells": [],
+  "free_history": [],
+  "free_rows": [],
+  "free_sheets": [],
+  "fx_rates": [],
+  "integrity_log": [],
+  "invoice_lines": [
+   "{\"id\":\"iline-<uuid>\",\"invoice_id\":\"invoice-<uuid>\",\"seq\":1,\"item_id\":\"\",\"goods\":0,\"code\":\"\",\"name\":\"Hizmet\",\"description\":\"\",\"unit\":\"Adet\",\"qty\":1,\"unit_price\":3000,\"discount_rate\":0,\"base\":3000,\"discount\":0,\"net\":3000,\"vat_rate\":0,\"vat\":0,\"withholding_code\":\"\",\"withholding_num\":0,\"withholding_den\":0,\"withheld\":0,\"exemption_code\":\"351\",\"gross\":3000,\"payable\":3000,\"gl_account\":\"770\",\"expense_code\":\"other\",\"unit_cost\":0,\"origin_line_id\":\"\",\"move_id\":\"\",\"serial_no\":\"\",\"lot_no\":\"\"}",
+   "{\"id\":\"iline-<uuid>\",\"invoice_id\":\"invoice-<uuid>\",\"seq\":1,\"item_id\":\"\",\"goods\":0,\"code\":\"\",\"name\":\"Hizmet\",\"description\":\"\",\"unit\":\"Adet\",\"qty\":1,\"unit_price\":6000,\"discount_rate\":0,\"base\":6000,\"discount\":0,\"net\":6000,\"vat_rate\":0,\"vat\":0,\"withholding_code\":\"\",\"withholding_num\":0,\"withholding_den\":0,\"withheld\":0,\"exemption_code\":\"351\",\"gross\":6000,\"payable\":6000,\"gl_account\":\"600\",\"expense_code\":\"\",\"unit_cost\":0,\"origin_line_id\":\"\",\"move_id\":\"\",\"serial_no\":\"\",\"lot_no\":\"\"}"
+  ],
+  "invoice_offsets": [],
+  "invoice_repeats": [],
+  "invoices": [
+   "{\"id\":\"invoice-<uuid>\",\"kind\":\"purchase\",\"scenario\":\"expense_purchase\",\"status\":\"issued\",\"series\":\"\",\"year\":0,\"seq\":0,\"number\":\"AL-T1\",\"ettn\":\"<uuid>\",\"issue_date\":\"2026-11-05\",\"issue_time\":\"12:00\",\"account_id\":\"account-<uuid>\",\"party_json\":\"{\\\"id\\\":\\\"account-<uuid>\\\",\\\"name\\\":\\\"Şükrü Öğün Tedarik\\\",\\\"partyKind\\\":\\\"person\\\",\\\"firstName\\\":\\\"Şükrü Öğün\\\",\\\"familyName\\\":\\\"Tedarik\\\",\\\"taxNo\\\":\\\"\\\",\\\"taxOffice\\\":\\\"\\\",\\\"mersisNo\\\":\\\"\\\",\\\"tradeRegistry\\\":\\\"\\\",\\\"address\\\":\\\"\\\",\\\"district\\\":\\\"\\\",\\\"city\\\":\\\"\\\",\\\"postalCode\\\":\\\"\\\",\\\"country\\\":\\\"Türkiye\\\",\\\"phone\\\":\\\"\\\",\\\"email\\\":\\\"\\\",\\\"website\\\":\\\"\\\",\\\"iban\\\":\\\"\\\",\\\"eInvoice\\\":false,\\\"eAlias\\\":\\\"\\\"}\",\"seller_json\":\"{\\\"name\\\":\\\"\\\",\\\"partyKind\\\":\\\"company\\\",\\\"firstName\\\":\\\"\\\",\\\"familyName\\\":\\\"\\\",\\\"taxNo\\\":\\\"\\\",\\\"taxOffice\\\":\\\"\\\",\\\"mersisNo\\\":\\\"\\\",\\\"tradeRegistry\\\":\\\"\\\",\\\"address\\\":\\\"\\\",\\\"district\\\":\\\"\\\",\\\"city\\\":\\\"\\\",\\\"postalCode\\\":\\\"\\\",\\\"country\\\":\\\"Türkiye\\\",\\\"phone\\\":\\\"\\\",\\\"email\\\":\\\"\\\",\\\"website\\\":\\\"\\\",\\\"banks\\\":[]}\",\"profile\":\"KAGIT\",\"type_code\":\"SATIS\",\"currency\":\"TRY\",\"rate\":1,\"prices_include_vat\":0,\"discount_rate\":0,\"stoppage_rate\":0,\"base_total\":3000,\"discount_total\":0,\"net_total\":3000,\"goods_net\":0,\"service_net\":3000,\"vat_total\":0,\"withheld_total\":0,\"stoppage_total\":0,\"gross_total\":3000,\"payable_total\":3000,\"try_net\":3000,\"try_vat\":0,\"try_withheld\":0,\"try_stoppage\":0,\"try_payable\":3000,\"gl_json\":\"[{\\\"account\\\":\\\"770\\\",\\\"net\\\":300000}]\",\"payment_json\":\"{\\\"cash\\\":[],\\\"cheques\\\":[],\\\"endorse\\\":[],\\\"mode\\\":\\\"open\\\",\\\"installments\\\":null,\\\"rest\\\":3000}\",\"due_date\":\"2026-11-05\",\"plan_id\":\"\",\"original_id\":\"\",\"order_no\":\"\",\"order_date\":\"\",\"despatch_no\":\"\",\"despatch_date\":\"\",\"paper_no\":\"\",\"note\":\"\",\"e_status\":\"none\",\"e_profile\":\"\",\"e_adapter\":\"\",\"e_message\":\"\",\"e_at\":\"\",\"created_by\":\"user-<uuid>\",\"created_at\":\"<an>\",\"updated_by\":\"user-<uuid>\",\"updated_at\":\"<an>\",\"issued_by\":\"user-<uuid>\",\"issued_at\":\"<an>\",\"cancelled_by\":null,\"cancelled_at\":null,\"cancel_reason\":\"\",\"rate_source\":\"\",\"return_ref\":\"\",\"vat_period\":\"\"}",
+   "{\"id\":\"invoice-<uuid>\",\"kind\":\"sale\",\"scenario\":\"service_sale\",\"status\":\"issued\",\"series\":\"FIS\",\"year\":2026,\"seq\":1,\"number\":\"FIS2026000000001\",\"ettn\":\"<uuid>\",\"issue_date\":\"2026-11-01\",\"issue_time\":\"12:00\",\"account_id\":\"account-<uuid>\",\"party_json\":\"{\\\"id\\\":\\\"account-<uuid>\\\",\\\"name\\\":\\\"Işıklı Ağaç İşleri\\\",\\\"partyKind\\\":\\\"person\\\",\\\"firstName\\\":\\\"Işıklı Ağaç\\\",\\\"familyName\\\":\\\"İşleri\\\",\\\"taxNo\\\":\\\"\\\",\\\"taxOffice\\\":\\\"\\\",\\\"mersisNo\\\":\\\"\\\",\\\"tradeRegistry\\\":\\\"\\\",\\\"address\\\":\\\"\\\",\\\"district\\\":\\\"\\\",\\\"city\\\":\\\"\\\",\\\"postalCode\\\":\\\"\\\",\\\"country\\\":\\\"Türkiye\\\",\\\"phone\\\":\\\"\\\",\\\"email\\\":\\\"\\\",\\\"website\\\":\\\"\\\",\\\"iban\\\":\\\"\\\",\\\"eInvoice\\\":false,\\\"eAlias\\\":\\\"\\\"}\",\"seller_json\":\"{\\\"name\\\":\\\"\\\",\\\"partyKind\\\":\\\"company\\\",\\\"firstName\\\":\\\"\\\",\\\"familyName\\\":\\\"\\\",\\\"taxNo\\\":\\\"\\\",\\\"taxOffice\\\":\\\"\\\",\\\"mersisNo\\\":\\\"\\\",\\\"tradeRegistry\\\":\\\"\\\",\\\"address\\\":\\\"\\\",\\\"district\\\":\\\"\\\",\\\"city\\\":\\\"\\\",\\\"postalCode\\\":\\\"\\\",\\\"country\\\":\\\"Türkiye\\\",\\\"phone\\\":\\\"\\\",\\\"email\\\":\\\"\\\",\\\"website\\\":\\\"\\\",\\\"banks\\\":[]}\",\"profile\":\"KAGIT\",\"type_code\":\"SATIS\",\"currency\":\"TRY\",\"rate\":1,\"prices_include_vat\":0,\"discount_rate\":0,\"stoppage_rate\":0,\"base_total\":6000,\"discount_total\":0,\"net_total\":6000,\"goods_net\":0,\"service_net\":6000,\"vat_total\":0,\"withheld_total\":0,\"stoppage_total\":0,\"gross_total\":6000,\"payable_total\":6000,\"try_net\":6000,\"try_vat\":0,\"try_withheld\":0,\"try_stoppage\":0,\"try_payable\":6000,\"gl_json\":\"[{\\\"account\\\":\\\"600\\\",\\\"net\\\":600000}]\",\"payment_json\":\"{\\\"cash\\\":[],\\\"cheques\\\":[],\\\"endorse\\\":[],\\\"mode\\\":\\\"open\\\",\\\"installments\\\":null,\\\"rest\\\":6000}\",\"due_date\":\"2026-11-01\",\"plan_id\":\"\",\"original_id\":\"\",\"order_no\":\"\",\"order_date\":\"\",\"despatch_no\":\"\",\"despatch_date\":\"\",\"paper_no\":\"\",\"note\":\"\",\"e_status\":\"none\",\"e_profile\":\"\",\"e_adapter\":\"\",\"e_message\":\"\",\"e_at\":\"\",\"created_by\":\"user-<uuid>\",\"created_at\":\"<an>\",\"updated_by\":\"user-<uuid>\",\"updated_at\":\"<an>\",\"issued_by\":\"user-<uuid>\",\"issued_at\":\"<an>\",\"cancelled_by\":null,\"cancelled_at\":null,\"cancel_reason\":\"\",\"rate_source\":\"\",\"return_ref\":\"\",\"vat_period\":\"\"}"
+  ],
+  "ledger_snapshot_runs": [],
+  "ledger_snapshots": [],
+  "ledger_valuation_cards": [],
+  "ledger_voucher_lines": [],
+  "ledger_vouchers": [],
+  "liens": [],
+  "maliyet_adimlar": [],
+  "maliyet_basliklar": [],
+  "maliyet_hucreler": [],
+  "maliyet_kartlar": [],
+  "maliyet_satirlar": [],
+  "maliyet_sekmeler": [],
+  "message_sends": [],
+  "messages": [],
+  "mobile_access": [],
+  "mobile_codes": [],
+  "mobile_devices": [],
+  "mobile_sessions": [],
+  "notes": [],
+  "overrides": [],
+  "payment_openings": [],
+  "payments": [],
+  "phones": [],
+  "plan_entries": [],
+  "plan_groups": [],
+  "plan_imports": [],
+  "plan_items": [],
+  "plans": [],
+  "pos_items": [],
+  "pos_rates": [],
+  "pos_sales": [],
+  "pos_terminals": [],
+  "records": [],
+  "request_keys": [],
+  "roles": [],
+  "sessions": [
+   "{\"token_hash\":\"<sha>\",\"user_id\":\"user-<uuid>\",\"expires_at\":\"<an>\",\"created_at\":\"<an>\"}"
+  ],
+  "settings": [
+   "{\"key\":\"client.gettingStarted.baseline\",\"value\":\"new\",\"updated_at\":\"<an>\",\"updated_by\":null}",
+   "{\"key\":\"insight.initialized\",\"value\":\"1\",\"updated_at\":\"<an>\",\"updated_by\":null}",
+   "{\"key\":\"ledger.ruleShiftThrough\",\"value\":\"\",\"updated_at\":\"<an>\",\"updated_by\":null}",
+   "{\"key\":\"license.initialized\",\"value\":\"2.5.1\",\"updated_at\":\"<an>\",\"updated_by\":null}",
+   "{\"key\":\"license.local\",\"value\":\"{\\\"highWater<saat>,\\\"lastOnlineAt\\\":null,\\\"transitionStart\\\":null,\\\"trustedAt\\\":null,\\\"lastCheck\\\":null,\\\"mac\\\":\\\"<sha>\\\"}\",\"updated_at\":\"<an>\",\"updated_by\":null}",
+   "{\"key\":\"license.machine\",\"value\":\"0123456789abcdef0123456789abcdef\",\"updated_at\":\"<an>\",\"updated_by\":null}",
+   "{\"key\":\"meta.bank.legacyMarksAt\",\"value\":\"<an>\",\"updated_at\":\"<an>\",\"updated_by\":null}",
+   "{\"key\":\"meta.bank.legacyMarks\",\"value\":\"{\\\"payments\\\":0,\\\"cash_entries\\\":0,\\\"account_entries\\\":0,\\\"plan_entries\\\":0,\\\"stock_moves\\\":0,\\\"cheque_events\\\":0}\",\"updated_at\":\"<an>\",\"updated_by\":null}",
+   "{\"key\":\"meta.bank.repairStamp\",\"value\":\"<an>\",\"updated_at\":\"<an>\",\"updated_by\":null}",
+   "{\"key\":\"meta.bank.repair\",\"value\":\"{\\\"at\\\":\\\"<an>\\\",\\\"unassigned\\\":0,\\\"unassignedSample\\\":[],\\\"unassignedIds\\\":[],\\\"undoneMatches\\\":[],\\\"voidedSales\\\":[],\\\"cancelledEvents\\\":[],\\\"clearedRefs\\\":[],\\\"refreshedEvents\\\":[],\\\"closedCollections\\\":[],\\\"reopenedCollections\\\":[],\\\"pending\\\":[]}\",\"updated_at\":\"<an>\",\"updated_by\":null}",
+   "{\"key\":\"meta.bank.seq.2026\",\"value\":\"4\",\"updated_at\":\"<an>\",\"updated_by\":null}",
+   "{\"key\":\"meta.bank.seq.2027\",\"value\":\"1\",\"updated_at\":\"<an>\",\"updated_by\":null}",
+   "{\"key\":\"meta.instanceId\",\"value\":\"<uuid>\",\"updated_at\":\"<an>\",\"updated_by\":null}",
+   "{\"key\":\"meta.schema.v20At\",\"value\":\"<an>\",\"updated_at\":\"<an>\",\"updated_by\":null}",
+   "{\"key\":\"plans.receiptSeq\",\"value\":\"3\",\"updated_at\":\"<an>\",\"updated_by\":null}"
+  ],
+  "source_snapshots": [],
+  "staff_members": [],
+  "stock_items": [],
+  "stock_moves": [],
+  "stock_price_history": [],
+  "tasks": [],
+  "trash": [],
+  "users": [
+   "{\"id\":\"user-<uuid>\",\"username\":\"admin\",\"display_name\":\"Ofis yöneticisi\",\"role\":\"admin\",\"password_hash<ozet>\",\"active\":1,\"created_at\":\"<an>\",\"updated_at\":\"<an>\",\"must_change_password\":0,\"last_login_at\":\"<an>\",\"password_changed_at\":null,\"grants_json\":\"[]\",\"role_key\":null,\"deleted_at\":null,\"deleted_by\":null,\"deleted_username\":null,\"deleted_name\":null}"
+  ],
+  "vat_invoice_openings": [],
+  "vat_offsets": [],
+  "vat_openings": [],
+  "wa_batches": [],
+  "wa_job_pdfs": [],
+  "wa_jobs": []
+ },
+ "takas": {
+  "company": "sirket-001",
+  "cutoff": "2026-12-31",
+  "option": "borc-alacak",
+  "mode": "takas",
+  "state": "done",
+  "asama": "takas-rapor",
+  "yedek": "<an>-devir-oncesi-2026",
+  "sonuc": {
+   "plan": {
+    "veriSurumu": "ef9a007154f8fc5d8451935b",
+    "K": "2026-12-31",
+    "acilisGunu": "2027-01-01",
+    "secenek": "borc-alacak"
+   },
+   "arsiv": {
+    "budama": {
+     "invoice_lines": 0,
+     "invoices": 0,
+     "bank_lines": 0,
+     "fin_events.durum": 0,
+     "payments": 0,
+     "cash_entries": 0,
+     "account_entries": 1,
+     "stock_moves": 0,
+     "fin_events": 1,
+     "vat_offsets": 0,
+     "invoice_offsets": 0,
+     "vat_openings": 0,
+     "payment_openings": 0,
+     "vat_invoice_openings": 0,
+     "plan_entries": 0,
+     "plan_imports": 0,
+     "ledger_vouchers": 0,
+     "ledger_voucher_lines": 0,
+     "cheque_collections": 0,
+     "cheque_events": 0,
+     "cheques": 0,
+     "cheque_collections.durum": 0,
+     "cheques.durum": 0,
+     "doubtful_provisions": 0,
+     "doubtful_receivables": 0,
+     "doubtful_receivables.kapanis": 0,
+     "plan_items": 0,
+     "plans": 0,
+     "plans.kapanis": 0,
+     "pos_items": 0,
+     "pos_sales": 0,
+     "pos_items.durum": 0
+    },
+    "fisler": [
+     {
+      "no": "Fiş 2026-000001",
+      "tarih": "2026-12-31",
+      "tutarMinor": 300000
+     },
+     {
+      "no": "Fiş 2026-000002",
+      "tarih": "2026-12-31",
+      "tutarMinor": 300000
+     },
+     {
+      "no": "Fiş 2026-000003",
+      "tarih": "2026-12-31",
+      "tutarMinor": 600000
+     },
+     {
+      "no": "Fiş 2026-000004",
+      "tarih": "2026-12-31",
+      "tutarMinor": 300000
+     },
+     {
+      "no": "Fiş 2026-000005",
+      "tarih": "2026-12-31",
+      "tutarMinor": 300000
+     }
+    ],
+    "hazirlik": {
+     "sessions": 1,
+     "mobile_access": 0,
+     "mobile_codes": 0,
+     "mobile_devices": 0,
+     "mobile_sessions": 0,
+     "wa_job_pdfs": 0,
+     "wa_jobs": 0,
+     "message_sends": 0
+    },
+    "kilit": "2026-12-31"
+   },
+   "yeniYil": {
+    "budama": {
+     "vat_invoice_openings": 0,
+     "invoice_lines": 2,
+     "invoices": 2,
+     "bank_lines": 0,
+     "payments": 0,
+     "cash_entries": 0,
+     "account_entries": 5,
+     "stock_moves": 0,
+     "plan_entries": 0,
+     "fin_events": 4,
+     "vat_offsets": 0,
+     "invoice_offsets": 0,
+     "vat_openings": 0,
+     "payment_openings": 0,
+     "plan_imports": 0,
+     "ledger_vouchers": 0,
+     "ledger_voucher_lines": 0,
+     "cheque_collections": 0,
+     "cheque_events": 0,
+     "cheques": 0,
+     "doubtful_provisions": 0,
+     "doubtful_receivables": 0,
+     "pos_items": 0,
+     "pos_sales": 0,
+     "bank_plans": 0,
+     "bank_jobs": 0
+    },
+    "yazilan": {
+     "cari": 6,
+     "kasa": 1,
+     "banka": 1,
+     "bankaHesabi": 1,
+     "stok": 0,
+     "kart": 0,
+     "evrak": 0,
+     "supheli": 0,
+     "fis": 1,
+     "bag": 0,
+     "ayar": 2
+    },
+    "yazilmadi": [],
+    "arsivBasvurulari": [],
+    "donmus": {
+     "runs": 0,
+     "lines": 0,
+     "cards": 0,
+     "run": 1,
+     "yenidenDondurma": null
+    }
+   },
+   "tablolar": {},
+   "degismezler": [
+    {
+     "kod": "arsiv-donem-sonucu",
+     "ad": "Arşiv 590 / 591 = Planın Dönem Sonucu",
+     "dosya": "arsiv",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "arsiv-k-sonrasi-madde",
+     "ad": "Arşivde Kesim Gününden Sonra Ana Defter Maddesi Yok",
+     "dosya": "arsiv",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "arsiv-k-sonrasi-satir",
+     "ad": "Arşivde Kesim Gününden Sonra Satır Yok",
+     "dosya": "arsiv",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "arsiv-kapanis-bakiyeleri",
+     "ad": "Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiyeleri (Hesap, Alt Hesap, Cari)",
+     "dosya": "arsiv",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "arsiv-kilit",
+     "ad": "Arşiv Kilidi ve Donmuş Defter Kapsamı = Kesim Günü",
+     "dosya": "arsiv",
+     "kabul": true,
+     "ok": true,
+     "ayrinti": {
+      "kilit": "2026-12-31",
+      "kapsam": "2026-12-31"
+     }
+    },
+    {
+     "kod": "arsiv-sonuc-sifir",
+     "ad": "Arşiv Kapanıştan Sonra 6 / 7 Sınıfı Sıfır",
+     "dosya": "arsiv",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "devirli-devirsiz",
+     "ad": "Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar)",
+     "dosya": "yeni-yil",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "devirli-devirsiz-bekleyen",
+     "ad": "Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı)",
+     "dosya": "yeni-yil",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "mutabakat-arsiv",
+     "ad": "Mutabakat Testi (Arşiv)",
+     "dosya": "arsiv",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "mutabakat-yeni-yil",
+     "ad": "Mutabakat Testi (Yeni Yıl)",
+     "dosya": "yeni-yil",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "stok-urun",
+     "ad": "Stok Ürün Ürün: Arşiv Kesim Günü Miktarı = Yeni Yıl Açılışı (Miktar ve Değer)",
+     "dosya": "iki-dosya",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "tablo-kurali",
+     "ad": "Şemadaki Her Tablonun Devir Kuralı Var",
+     "dosya": "iki-dosya",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "tablo-sayilari",
+     "ad": "Tablo Sayıları (Arşiv ≤K + Yeni Yıl >K = Devir Öncesi; Dokunulmazlar Aynı)",
+     "dosya": "iki-dosya",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "yeni-k-oncesi-madde",
+     "ad": "Yeni Yılda Kesim Günü ve Öncesi Tarihli Ana Defter Maddesi Yok",
+     "dosya": "yeni-yil",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "yeni-k-oncesi-satir",
+     "ad": "Yeni Yılda Kesim Günü ve Öncesi Satır Yok (Budanan Tablolar)",
+     "dosya": "yeni-yil",
+     "kabul": true,
+     "ok": true
+    },
+    {
+     "kod": "yeni-kilit",
+     "ad": "Yeni Yıl Kilidi, Kapsamı ve Devir Tabanı",
+     "dosya": "yeni-yil",
+     "kabul": true,
+     "ok": true,
+     "ayrinti": {
+      "kilit": "2026-12-31",
+      "kapsam": "2026-12-31",
+      "taban": "2026-12-31",
+      "beklenenKilit": "2026-12-31"
+     }
+    }
+   ],
+   "dosyalar": {
+    "arsiv": {
+     "yol": "/dev/shm/hiz20-tmp/<gecici>/data/devir-calisma/<calisma>/arsiv.sqlite",
+     "sha256": "<sha>",
+     "boy": 1576960
+    },
+    "yeniYil": {
+     "yol": "/dev/shm/hiz20-tmp/<gecici>/data/devir-calisma/<calisma>/yeni-yil.sqlite",
+     "sha256": "<sha>",
+     "boy": 1576960
+    }
+   }
+  },
+  "takas": {
+   "yontem": "yeniden-baslatma",
+   "adimlar": [
+    {
+     "ad": "arsiv",
+     "deneme": 1
+    }
+   ],
+   "arsiv": "/dev/shm/hiz20-tmp/<gecici>/data/arsiv/2026/destekofis.sqlite",
+   "sahipsiz": null,
+   "kayit": {
+    "year": "2026",
+    "cutoff": "2026-12-31",
+    "sha256": "<sha>",
+    "size": 1576960,
+    "schemaVersion": 63,
+    "createdBy": "Ofis yöneticisi",
+    "backup": "<an>-devir-oncesi-2026",
+    "dir": "arsiv/2026"
+   },
+   "hazirlik": {
+    "ad": "destekofis-001-<an>-devir-2026.sqlite"
+   },
+   "rapor": "/dev/shm/hiz20-tmp/<gecici>/data/arsiv/2026/devir-raporu.json",
+   "yenidenBaslatma": {
+    "gerekli": true,
+    "istendi": false
+   }
+  },
+  "uyarilar": [
+   {
+    "kod": "yeniden-baslatma",
+    "seviye": "uyarir",
+    "baslik": "Program Yeniden Başlatılacak",
+    "neOldu": "“001 · Şirket 1” şirketinin 2026 yılı devri hazırlandı ve arşivi yerine kondu; yeni yıl dosyası program yeniden başlarken devreye girer.",
+    "neden": "İlk şirketin (001) dosyası kullanıcı ve oturum bilgileriyle birlikte tutulduğu için çalışırken değiştirilemez; yeniden başlatmaya kadar bu şirkette kayıt girilemez.",
+    "neYapmali": [
+     "Açılışta Devir Raporu'nu inceleyin ve Mutabakat Testi'ni çalıştırın.",
+     "Programı kapatıp yeniden açın (bu kurulumda program kendiliğinden yeniden başlayamıyor)."
+    ],
+    "nereye": {
+     "ekran": "Ayarlar › Yıl Sonu Devri",
+     "hedef": "devir:wizard"
+    },
+    "git": {
+     "ekran": "Ayarlar › Yıl Sonu Devri",
+     "hedef": "devir:wizard"
+    },
+    "metin": "“001 · Şirket 1” şirketinin 2026 yılı devri hazırlandı ve arşivi yerine kondu; yeni yıl dosyası program yeniden başlarken devreye girer. İlk şirketin (001) dosyası kullanıcı ve oturum bilgileriyle birlikte tutulduğu için çalışırken değiştirilemez; yeniden başlatmaya kadar bu şirkette kayıt girilemez. Yapılacaklar: (1) Programı kapatıp yeniden açın (bu kurulumda program kendiliğinden yeniden başlayamıyor). (2) Açılışta Devir Raporu'nu inceleyin ve Mutabakat Testi'ni çalıştırın. Gidilecek yer: Ayarlar › Yıl Sonu Devri."
+   }
+  ],
+  "calismaSilindi": true
+ },
+ "geriAlOnBilgi": {
+  "status": 200,
+  "body": {
+   "company": "sirket-001",
+   "sirket": "001 · Şirket 1",
+   "yil": "",
+   "kesim": "",
+   "devirAni": "",
+   "yedek": null,
+   "sonrakiKayit": null,
+   "ikinciOnayGerekli": false,
+   "yenidenBaslatma": true,
+   "onay": {
+    "kod": "001",
+    "sozcuk": "GERİ AL"
+   },
+   "nedenler": [
+    {
+     "kod": "bakimda",
+     "seviye": "durdurur",
+     "baslik": "Şirket Bakımda",
+     "neOldu": "“001 · Şirket 1” şirketi şu anda bakımda (devir, devri yenileme ya da devri geri alma sürüyor).",
+     "neden": "Bakımdaki şirkette yeni devir başlatılmaz.",
+     "neYapmali": [
+      "Süren işlemin bitmesini bekleyin.",
+      "Yönetim › Sistem'de bakımın bittiğini görünce devri yeniden başlatın."
+     ],
+     "nereye": {
+      "ekran": "Ayarlar › Yıl Sonu Devri",
+      "hedef": "devir:wizard"
+     },
+     "git": {
+      "ekran": "Ayarlar › Yıl Sonu Devri",
+      "hedef": "devir:wizard"
+     },
+     "metin": "“001 · Şirket 1” şirketi şu anda bakımda (devir, devri yenileme ya da devri geri alma sürüyor). Bakımdaki şirkette yeni devir başlatılmaz. Yapılacaklar: (1) Süren işlemin bitmesini bekleyin. (2) Yönetim › Sistem'de bakımın bittiğini görünce devri yeniden başlatın. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Verileriniz değişmedi.",
+     "guvence": "Verileriniz değişmedi."
+    },
+    {
+     "kod": "geri-al:bekleyen-geri-yukleme",
+     "seviye": "durdurur",
+     "baslik": "Bekleyen Geri Yükleme Var",
+     "neOldu": "İlk şirkette (001) program yeniden başlayınca uygulanacak bir yedekten geri yükleme ya da devir bekliyor (hazırlayan Ofis yöneticisi, 05.12.2026 saat 06:28).",
+     "neden": "Devri Geri Al da ilk şirketin dosyasını program yeniden başlarken değiştirir; ikisi birlikte hazırlanırsa biri öbürünü ezer, bu yüzden geri alma başlatılmadı.",
+     "neYapmali": [
+      "Bekleyen işi istiyorsanız programı yeniden başlatın; istemiyorsanız Yönetim › Yedekler'de bekleyen geri yüklemeyi iptal edin.",
+      "Sonra devri geri almayı yeniden başlatın."
+     ],
+     "nereye": {
+      "ekran": "Yönetim › Yedekler",
+      "hedef": "admin:backups"
+     },
+     "git": {
+      "ekran": "Yönetim › Yedekler",
+      "hedef": "admin:backups"
+     },
+     "metin": "İlk şirkette (001) program yeniden başlayınca uygulanacak bir yedekten geri yükleme ya da devir bekliyor (hazırlayan Ofis yöneticisi, 05.12.2026 saat 06:28). Devri Geri Al da ilk şirketin dosyasını program yeniden başlarken değiştirir; ikisi birlikte hazırlanırsa biri öbürünü ezer, bu yüzden geri alma başlatılmadı. Yapılacaklar: (1) Bekleyen işi istiyorsanız programı yeniden başlatın; istemiyorsanız Yönetim › Yedekler'de bekleyen geri yüklemeyi iptal edin. (2) Sonra devri geri almayı yeniden başlatın. Gidilecek yer: Yönetim › Yedekler. Verileriniz değişmedi.",
+     "guvence": "Verileriniz değişmedi."
+    },
+    {
+     "kod": "geri-al:devir-tutarsiz",
+     "seviye": "durdurur",
+     "baslik": "Devir Kaydı Tutarsız",
+     "neOldu": "2026 arşivinin kaydı ile şirketin çalışma dosyasındaki devir bilgisi birbirini tutmuyor.",
+     "neden": "Hangi devrin geri alınacağı kesin bilinmeden geri alma yapılırsa yılın kayıtları iki dosyada birden ya da hiçbirinde görünebilir.",
+     "neYapmali": [
+      "Sorun sürerse bu iletiyi destek ekibine iletin.",
+      "Yönetim › Yedekler › Devir Yedekleri'nde arşivi “Doğrula” ile denetleyin."
+     ],
+     "nereye": {
+      "ekran": "Yönetim › Yedekler › Devir Yedekleri",
+      "hedef": "admin:backups:devir"
+     },
+     "git": {
+      "ekran": "Yönetim › Yedekler › Devir Yedekleri",
+      "hedef": "admin:backups:devir"
+     },
+     "metin": "2026 arşivinin kaydı ile şirketin çalışma dosyasındaki devir bilgisi birbirini tutmuyor. Hangi devrin geri alınacağı kesin bilinmeden geri alma yapılırsa yılın kayıtları iki dosyada birden ya da hiçbirinde görünebilir. Yapılacaklar: (1) Yönetim › Yedekler › Devir Yedekleri'nde arşivi “Doğrula” ile denetleyin. (2) Sorun sürerse bu iletiyi destek ekibine iletin. Gidilecek yer: Yönetim › Yedekler › Devir Yedekleri. Verileriniz değişmedi.",
+     "guvence": "Verileriniz değişmedi."
+    }
+   ]
+  }
+ }
+}

@@ -62,6 +62,10 @@ const GECIKMIS_ALAN = r => r.totals?.overdueDebt; // 2.5.0 Ç5-B: cari kartını
 // 2.5.0 bakım 2 C14.3 (KARARLAR.md §14): carisiz evrakın karşılıksızında programın "cari seç" sorusuna verilen yanıtın gövde alanı — Ç5-A kod ajanı verir
 // (ör. (a, ids) => ({ accountId: ids.cari[a.cari] })); null → `karsiliksiz {cari}` adımı GÖNDERİLMEZ, okuma hatası yazılır (sonuç yeşil sayılmaz)
 const KARSILIKSIZ_CARI = (a, ids) => ({ accountId: ids.cari[a.cari] }); // 2.5.0 Ç5-A (S48 / S66): karşılıksız ucunun isteğe bağlı cari alanı
+// 2.5.2 SE2 (KC-35 köprüsü; se2-rapor.md §1): programda olmayan Gider Ödemesi adımlarının işareti ve paketi; Y35-7 etiketi (G8 — GÖ'nün parçası)
+const GO_PAKET = "Gider Ödemesi (GÖ)";
+const GO_ISARET = `program özelliği yok — ${GO_PAKET}`;
+const GO_ETIKET = { kahin: "Verilen Avans (Karşılığı Girilmedi)", program: "Tahsil Edilecek Borç" };
 const VARSAYILAN = !dosyalar.length && !opt("--tohum");
 if (VARSAYILAN) dosyalar = readdirSync(path.join(HERE, "senaryolar")).filter(f => f.endsWith(".json")).sort().map(f => path.join(HERE, "senaryolar", f));
 const TOHUM = opt("--tohum") || (VARSAYILAN ? "1-2" : null);
@@ -149,7 +153,7 @@ async function kos(senaryo) {
   const P = {};
   const ham = {};
   const hatalar = [];
-  const ids = { cari: {}, fatura: {}, faturaTutar: {}, faturaAdet: {}, faturaCari: {}, faturaTur: {}, kart: {}, evrak: {}, seri: {}, aktar: {}, anahtar: {}, hareket: {}, kayitOdeme: {}, yedek: {}, giris: {}, mizan: {}, anahtarSimdi: senaryo.anahtar };
+  const ids = { cari: {}, fatura: {}, faturaTutar: {}, faturaAdet: {}, faturaCari: {}, faturaTur: {}, kart: {}, evrak: {}, seri: {}, aktar: {}, anahtar: {}, hareket: {}, kartHareket: {}, kayitOdeme: {}, yedek: {}, giris: {}, mizan: {}, anahtarSimdi: senaryo.anahtar };
   let urun = null;
   let seri = 0;
   const durum = (adim, r) => {
@@ -163,6 +167,43 @@ async function kos(senaryo) {
       P[`adim:${adim.id}:alan`] = r.data?.field ?? "yok";
     }
   };
+  // 2.5.1 cari sürücü eşlemesi (KARARLAR.md §45 Y33-2 (a) — "ret kümesi: tür + neden kodu"; yalnız `fatura_iptal` ve `iade`): `adim:<id>:neden` programın ret yanıtının KOD alanından
+  // (ileti metninden DEĞİL): "doubtful-writeoff-balance" (Değersiz Alacak yüzünden eksiye düşüren iptal / iade — Değersiz sınırı tur 2'nin kodu, lib/bank/doubtful.mjs writeOffBalanceGuard)
+  // → "S-DKM2-2"; başka kodlu ret → "kod:<kod>"; kabul → "yok". Kâhin anahtarı yalnız S-DKM2-2 reddinde yazar (öbür adımlarda denetim yok).
+  // 2.5.2 SE2 (KC-35 köprüsü; KARARLAR.md §47 Y35-10 (b), BM-252-YA-1 / -2): aynı yardımcı (YALNIZ `code` alanı — ileti metnine BAĞLANMAZ, KİLİT TUR 4b-1 metni değiştiriyor)
+  // hareket silme / düzeltme, fatura düzenleme, taksit kartı silme, Mahsup Et ve POS iadesinde de yazılır; "pos-refund-exceeds" (POS İşlemleri › İade, iade toplamı satışı aşar —
+  // lib/bank/pos.mjs writeRefund) → "S-SUR-1". (SE2'de Mahsup Et retleri kodsuzdu → "kod:yok"; KİLİT TUR 4b-2 kodu ekledi — aşağıda.)
+  // 2.5.2 KİLİT TUR 4b-2 (BM-SE2-1 (2), BM-DKKCSE-1 (3)): Mahsup Et'in retleri artık kodlu (routes/invoices.mjs addOffset): açığı aşan mahsup — mahsubun faturasının
+  // ("offset-exceeds-open") ya da karşı belgenin ("offset-exceeds-counter") adım anındaki açığı — S-KSEML-1 = A'nın reddidir (kâhin §46 Y34-4: iki fatura da adım anındaki açığına
+  // kadar). Öbür Mahsup Et kodları (offset-counter-not-open, offset-date-before, offset-planned …) "kod:<kod>" kalır (kâhin o retlerde neden yazmıyor).
+  const NEDEN_KODU = { "doubtful-writeoff-balance": "S-DKM2-2", "pos-refund-exceeds": "S-SUR-1", "offset-exceeds-open": "S-KSEML-1", "offset-exceeds-counter": "S-KSEML-1" };
+  const nedenYaz = (adim, r) => {
+    P[`adim:${adim.id}:neden`] = r.status === 200 ? "yok" : NEDEN_KODU[r.data?.code] ?? `kod:${r.data?.code ?? "yok"}`;
+  };
+  // 2.5.2 SE2 (§47 Y35-10 (a)): POS ile tahsilat programda tanımlı POS terminali ister (POS yoksa tahsilat 108.00 "Hesabı Atanmamış"a düşer ve POS İşlemleri › İade
+  // yolu olmaz). Senaryonun İLK POS tahsilatında bir kez: banka hesabı (açılış 0, senaryonun ilk günü) + POS (muhasebe sürücüsünün `posAc` gövdesi; tek etkin POS → tahsilat formu
+  // kendiliğinden seçer, yine de posId gönderilir). Kurulum isteklerinin yanıtı ham'a yazılır; kurulamazsa adım gönderilmez, okuma hatası (başarı sayılmaz — ders 3).
+  const ilkGun = senaryo.adimlar.map(x => x.tarih).filter(Boolean).sort()[0] || senaryo.bugun;
+  const posKur = async () => {
+    if (ids.posId) return ids.posId;
+    const b = await api("POST", "/api/workspace/bank/accounts", { bankName: "Ziraat Bankası", name: "Kâhin POS Bankası", kind: "demand", currency: "TRY", opening: { date: ilkGun, amount: "0,00", confirmed: true } });
+    const bid = b.data?.id || b.data?.account?.id;
+    const ayar = bid ? await api("PUT", `/api/workspace/bank/accounts/${bid}`, { usePos: true }) : null;
+    const gecerli = new Date(Date.parse(`${ilkGun}T00:00:00Z`) - 86400000).toISOString().slice(0, 10);
+    const p = bid ? await api("POST", "/api/workspace/bank/pos", { name: "Kâhin POS", bankAccountId: bid, providerKind: "bank", tax: "bsmv_incl", valorRule: "calendar", valorDays: 1, installmentPayout: "monthly", refundCommission: "none", provisionDays: 0, validFrom: gecerli, rates: [{ installments: 1, rate: "2", valorDays: 1 }] }) : null;
+    ham["pos:kurulum"] = { banka: b.status, ayar: ayar?.status ?? "yok", pos: p?.status ?? "yok", ...(p && p.status !== 200 ? { yanit: p.data } : {}) };
+    ids.posId = p?.data?.id || p?.data?.pos?.id || null;
+    if (!ids.posId) hatalar.push(`POS kurulamadı (banka ${b.status}, ayar ${ayar?.status ?? "yok"}, POS ${p?.status ?? "yok"})`);
+    return ids.posId;
+  };
+  // 2.5.2 SE2 (§47 Y35-1 … Y35-7): Gider Ödemesi programda YOK (paket "Gider Ödemesi (GÖ)") — `odeme {gider: true}`, `odeme_duzenle`, `karsiligini_yaz` ve hedefi karşılık satırı
+  // (`<ödeme>:k`) ya da gönderilmemiş bir GÖ ödemesi olan silme / düzeltme / geri yükleme programa GÖNDERİLMEZ (tahminle düz ödemeye çevrilmez); `adim:<id>:durum` bu işareti
+  // yazar (kâhinin "ok" / "ret"iyle fark → GÖ paketi). Senaryonun ilk GÖ adımından SONRAKİ her fark GÖ paketine gider (yapimPaketi); işaretli adımlar çıktıda ve ozet.json'da listelenir.
+  const goAdimlar = new Map(); // id → işlem
+  const goMu = a => (a.islem === "odeme" && a.gider === true) || a.islem === "odeme_duzenle" || a.islem === "karsiligini_yaz"
+    || (["hareket_sil", "hareket_duzenle", "hareket_geri_yukle"].includes(a.islem) && (String(a.hareket ?? "").endsWith(":k") || goAdimlar.has(String(a.hareket))));
+  const sira = {};
+  let goIlk = -1;
   // /3: hareketin cari kimliği — POST yanıtından sonra cari kartından `note` (= adım id) ile bulunur
   const hareketKaydet = async (ad, cariAd, bul) => {
     const r = await api("GET", `/api/workspace/accounts/${ids.cari[cariAd]}`);
@@ -284,8 +325,15 @@ async function kos(senaryo) {
     if ((await c.login("admin", ADMIN_PASSWORD)).status !== 200) throw new Error("giriş olmadı");
     await api("POST", "/api/workspace/bank/setup/dismiss", {});
     urun = (await api("POST", "/api/workspace/stock", { kind: "service", code: "KAHIN-HZM", name: "Kâhin Hizmeti", unit: "Adet", salePrice: "100" })).data?.id;
-    for (const a of senaryo.adimlar) {
+    for (const [no, a] of senaryo.adimlar.entries()) {
       const t = a.tarih || senaryo.bugun;
+      if (a.id != null) sira[a.id] = no;
+      if (goMu(a)) {
+        goAdimlar.set(String(a.id), a.islem);
+        if (goIlk < 0) goIlk = no;
+        P[`adim:${a.id}:durum`] = GO_ISARET;
+        continue;
+      }
       switch (a.islem) {
         case "tablo_yukle": {
           // Bağ sürekliliği (baş mimar kararı 23.10.2026): "mod": "devam" → Devamı olarak ekle (commit mode "merge"; kara kutu yoklaması), yoksa Yerine koy ("replace").
@@ -420,9 +468,44 @@ async function kos(senaryo) {
         }
         case "tahsilat": {
           // /3 K6.1: tahsilata gönderilen Vade / Beklenen Ödeme Tarihi kaydedilmez (`vade`, `beklenen` yalnız denemek için)
-          const r = await api("POST", `/api/workspace/accounts/${ids.cari[a.cari]}/entries`, { kind: "in", amount: tlMetin(kurusOf(a.tutar)), date: t, method: a.yol === "havale" ? "bank" : "cash", cashForce: true, similarOk: true, note: a.id, ...(a.fatura ? { invoiceId: ids.fatura[a.fatura] } : {}), ...("vade" in a ? { dueDate: a.vade } : {}), ...("beklenen" in a ? { expectedDate: a.beklenen } : {}) });
+          // 2.5.2 SE2 (§47 Y35-10 (a)): `yol: "pos"` → cari kartındaki Tahsilat formunun POS yolu (method "card" + posId, tek çekim)
+          let pos = null;
+          if (a.yol === "pos") {
+            pos = await posKur();
+            if (!pos) break;
+          }
+          const r = await api("POST", `/api/workspace/accounts/${ids.cari[a.cari]}/entries`, { kind: "in", amount: tlMetin(kurusOf(a.tutar)), date: t, method: a.yol === "havale" ? "bank" : a.yol === "pos" ? "card" : "cash", ...(pos ? { posId: pos, installments: 1 } : {}), cashForce: true, similarOk: true, note: a.id, ...(a.fatura ? { invoiceId: ids.fatura[a.fatura] } : {}), ...("vade" in a ? { dueDate: a.vade } : {}), ...("beklenen" in a ? { expectedDate: a.beklenen } : {}) });
           durum(a, r);
           if (r.status === 200) await hareketKaydet(a.id, a.cari, e => e.note === a.id);
+          break;
+        }
+        case "tahsilat_iade": {
+          // 2.5.2 SE2 (§47 Y35-10): POS İşlemleri › İade — satış, tahsilat ADIMININ kendi hareket kimliğinden (`account_entries:<id>`; cari / tutarla değil — aynı caride iki POS
+          // tahsilatı karışmasın) → POST /bank/pos/sales/:id/refund {amount, date, note} (istemci hof-bank-pos.js İade penceresi). Ret nedeni yanıtın KODUNDAN (nedenYaz).
+          const h = ids.hareket[a.tahsilat];
+          // 2.5.2 KC-39 eşlemesi (ana oturum): kart_tahsilat {yol: "pos"} adımının satışı taksit hareketinin kimliğinden (`plan_entries:<id>`); cari tahsilatınınki eskisi gibi
+          const kh = h ? null : ids.kartHareket[a.tahsilat];
+          const satir = h ? `account_entries:${h.id}` : kh?.id ? `plan_entries:${kh.id}` : "";
+          const satislar = satir ? await api("GET", `/api/workspace/bank/pos/sales?row=${encodeURIComponent(satir)}`) : null;
+          const sale = (satislar?.data?.sales || []).find(x => x.kind === "sale");
+          ham[`iade:${a.id}`] = { tahsilat: a.tahsilat, hareket: h?.id ?? kh?.id ?? null, satislar: satislar?.status ?? "yok", sale: sale?.id ?? null };
+          if (!sale) {
+            P[`adim:${a.id}:durum`] = "hata";
+            hatalar.push(`${a.id}: POS satışı bulunamadı (tahsilat ${a.tahsilat}, hareket ${h?.id ?? kh?.id ?? "yok"})`);
+            break;
+          }
+          const r = await api("POST", `/api/workspace/bank/pos/sales/${sale.id}/refund`, { amount: tlMetin(kurusOf(a.tutar)), date: t, note: a.id });
+          durum(a, r);
+          nedenYaz(a, r);
+          // 2.5.2 7. adım (KC-38 birleşimi, ana oturum): iade carinin hareketlerine AYRI kalem yazdıysa (S-KC37-1 = B — kilitli dönem tahsilatının kilitten sonraki iadesi;
+          // notu adımın kimliği) kimliği kaydedilir → kâhinin `hareket:<iade>` / takvim / Vade Takip / projeksiyon okumaları bu kalemi bulur (önceden kaydedilmiyordu → "okunamadı").
+          // Ayrı kalem YOKSA (iade faturayı açtı) hata yazılmaz: kâhin o kalemi beklemiyorsa okuma yapılmaz, bekliyorsa fark "okunamadı" olarak kalır (ders 4).
+          const sahip = h || kh; // KC-39: kartlı POS iadesinin ayrı kalemi kartın carisinde aranır
+          if (r.status === 200 && sahip?.cari) {
+            const g = await api("GET", `/api/workspace/accounts/${ids.cari[sahip.cari]}`);
+            const e = (g.data?.entries || []).find(x => x.note === a.id);
+            if (e) ids.hareket[a.id] = { cari: sahip.cari, id: e.id };
+          }
           break;
         }
         case "borc":
@@ -441,7 +524,9 @@ async function kos(senaryo) {
         }
         case "hareket_sil": {
           const h = ids.hareket[a.hareket];
-          durum(a, await api("DELETE", `/api/workspace/accounts/${ids.cari[h?.cari]}/entries/${h?.id}?cashForce=1`));
+          const r = await api("DELETE", `/api/workspace/accounts/${ids.cari[h?.cari]}/entries/${h?.id}?cashForce=1`);
+          durum(a, r);
+          nedenYaz(a, r); // SE2: BM-252-YA-1 / -2 (d73 e3s)
           break;
         }
         case "hareket_geri_yukle": {
@@ -454,7 +539,9 @@ async function kos(senaryo) {
           // Düzenle: yalnız adımda verilen alanlar gönderilir (kısmi PUT — test çağrı satırları); verilmeyen alanların korunması K6.4
           const h = ids.hareket[a.hareket];
           const govde = { ...("tutar" in a ? { amount: tlMetin(kurusOf(a.tutar)) } : {}), ...("tarih" in a ? { date: a.tarih } : {}), ...("vade" in a ? { dueDate: a.vade } : {}), ...("beklenen" in a ? { expectedDate: a.beklenen } : {}) };
-          durum(a, await api("PUT", `/api/workspace/accounts/${ids.cari[h?.cari]}/entries/${h?.id}`, govde));
+          const r = await api("PUT", `/api/workspace/accounts/${ids.cari[h?.cari]}/entries/${h?.id}`, govde);
+          durum(a, r);
+          nedenYaz(a, r); // SE2: BM-252-YA-1 / -2 (d73 e4e)
           break;
         }
         case "donem_kilitle": {
@@ -497,7 +584,46 @@ async function kos(senaryo) {
         case "degersiz": {
           // KS7 / PLAN §3.11b/3: Değersiz Alacak Yaz — POST …/doubtful/:id/write-off {amount, date}
           const sp = ids.supheli?.[a.supheli] || {};
-          durum(a, await api("POST", `/api/workspace/accounts/${ids.cari[sp.cari]}/doubtful/${sp.id}/write-off`, { amount: tlMetin(kurusOf(a.tutar)), date: t }));
+          const r = await api("POST", `/api/workspace/accounts/${ids.cari[sp.cari]}/doubtful/${sp.id}/write-off`, { amount: tlMetin(kurusOf(a.tutar)), date: t });
+          durum(a, r);
+          // 2.5.1 cari sürücü eşlemesi (KARARLAR.md §45 Y33-2 (b) `degersiz_sil` için; yalnız kimlik okuma — istek aynı): bu yazımla doğan Değersiz Alacak satırının cari hareketi
+          // kimliği (`entryId`) yanıtın kaydındaki `writeOffs` listesinden — daha önce bu sürücünün gördüğü satırlar dışındaki TEK satır (aynı kayıtta iki Değersiz / silinip yeniden
+          // yazılan Değersiz). Okunamazsa kimlik boş kalır; okuma hatası yalnız `degersiz_sil` bu satırı isterse yazılır (bu adımın sonucu değişmez).
+          if (r.status === 200) {
+            const gorulen = new Set(Object.values(ids.degersizSatir || {}).map(x => x.entryId).filter(Boolean));
+            const yeni = (Array.isArray(r.data?.record?.writeOffs) ? r.data.record.writeOffs : []).filter(w => w?.entryId && !gorulen.has(w.entryId));
+            (ids.degersizSatir ||= {})[a.id] = { entryId: yeni.length === 1 ? yeni[0].entryId : null, supheli: a.supheli, okunan: yeni.length };
+          }
+          break;
+        }
+        case "degersiz_sil": {
+          // 2.5.1 cari sürücü eşlemesi (KARARLAR.md §45 Y33-2 (b)): Değersiz Alacak satırını sil — cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi
+          // (istemci hof-accounts.js doubtfulDelete) = DELETE /api/workspace/accounts/:id/doubtful/:did/write-offs/:entryId. Satır `degersiz` adımının yanıtından (ids.degersizSatir);
+          // Değersiz adımı programda reddedildiyse satır yoktur → istek boş kimlikle gider, programın reddi okunur ('ret'); kabul edildiği hâlde kimlik okunamadıysa OKUMA HATASI (ders 4).
+          const d = ids.degersizSatir?.[a.degersiz];
+          const sp = ids.supheli?.[d?.supheli ?? senaryo.adimlar.find(x => x.id === a.degersiz)?.supheli] || {};
+          if (P[`adim:${a.degersiz}:durum`] === "ok" && !d?.entryId) hatalar.push(`${a.id}: silinecek Değersiz Alacak satırının kimliği okunamadı (${a.degersiz} yanıtında ${d?.okunan ?? "?"} yeni satır)`);
+          durum(a, await api("DELETE", `/api/workspace/accounts/${ids.cari[sp.cari]}/doubtful/${sp.id}/write-offs/${encodeURIComponent(d?.entryId || "yok")}`));
+          break;
+        }
+        case "supheli_sil": {
+          // 2.5.1 cari sürücü eşlemesi (KARARLAR.md §45 Y33-3): Şüpheli Alacak kaydını sil — cari kartı → Şüpheli Alacak → kaydın Sil düğmesi (hof-accounts.js doubtfulDelete, kayıt
+          // hatası; Silinenler'e) = DELETE /api/workspace/accounts/:id/doubtful/:did. Kayıt `supheli_al` adımının yanıtından (ids.supheli, kayıt ADIYLA — tutarla / sırayla değil).
+          const sp = ids.supheli?.[a.supheli] || {};
+          const alAdimi = senaryo.adimlar.find(x => x.islem === "supheli_al" && x.ad === a.supheli);
+          if (alAdimi && P[`adim:${alAdimi.id}:durum`] === "ok" && !sp.id) hatalar.push(`${a.id}: silinecek şüpheli kaydın kimliği okunamadı (${a.supheli})`);
+          durum(a, await api("DELETE", `/api/workspace/accounts/${ids.cari[sp.cari]}/doubtful/${encodeURIComponent(sp.id || "yok")}`));
+          break;
+        }
+        case "mahsup": {
+          // 2.5.1 cari sürücü eşlemesi (KARARLAR.md §45 Y33-5): Mahsup Et — satış faturasının kartı → "Mahsup Et" → Karşı Belge = aynı carinin alış faturası, Mahsup Tutarı, Tarih
+          // (istemci hof-invoices.js offsetForm) = POST /api/workspace/invoices/:satış/offsets {counterType: "invoice", counterId: <alış>, amount, date, note}. Program TEK mahsup fişi
+          // yazar (kâhinin iki para dışı bağı); fişin yönü formun açıldığı fatura (`fatura`) → karşı belge (`karsi`). Yanıt kodu + gövde durum()'da (ders 3).
+          const r = await api("POST", `/api/workspace/invoices/${ids.fatura[a.fatura]}/offsets`, { counterType: "invoice", counterId: ids.fatura[a.karsi], amount: tlMetin(kurusOf(a.tutar)), date: t, note: a.id });
+          durum(a, r);
+          nedenYaz(a, r); // SE2: d71 mm, d74 n* — 2.5.2 KİLİT TUR 4b-2'den beri program ret KODU veriyor (yukarıda NEDEN_KODU)
+          if (r.status === 200) (ids.mahsup ||= {})[a.id] = r.data?.offsetId;
+          ham[`mahsup:${a.id}`] = { http: r.status, offsetId: r.data?.offsetId, ...(r.status === 200 ? { satisAcik: r.data?.open } : { yanit: r.data }) };
           break;
         }
         case "cari_kalem_odendi": {
@@ -601,10 +727,20 @@ async function kos(senaryo) {
         case "kart_tahsilat": {
           // bakım 17 eşlemesi (yalnız eşleme): adımın fazlasiniAvansYaz alanı = 'Kalanı Aşan Tutar' sorusuna 'Fazlasını Avans Yaz' yanıtı → isteğin overpay alanı; alan yoksa istek eskisi gibi (program kalanı aşan tutarı reddeder).
           // bakım 6 eşlemesi (yalnız eşleme): Taksitler'den açılan kartın (kart_ac) Taksit Tahsilatı — kart kimliği ids.kart'tan; Tablodan Aktar kartı kayıt anahtarıyla (eskisi gibi)
+          // 2.5.2 KC-39 eşlemesi (ana oturum, B2 birleşimi; yalnız eşleme — §51 Y39-1 (iii) dil eki): `yol: "pos"` → Taksit Tahsilatı formunun POS yolu (method "card" + posId,
+          // tek çekim; Kasa'ya yazılmaz — cari `tahsilat {yol: "pos"}` ile aynı istek alanları). Taksit hareketinin kimliği (yanıtın entryId'si) tahsilat_iade için saklanır
+          // (`plan_entries:<id>`); kart hareketi carinin hareketleri arasında olmadığı için ids.hareket'e YAZILMAZ (hareket okumaları değişmez). `yol` yoksa istek eskisi gibi.
+          let pos = null;
+          if (a.yol === "pos") {
+            pos = await posKur();
+            if (!pos) break;
+          }
           const kartId = ids.kart[a.kayit]?.id;
           const planlar = kartId ? [] : (await api("GET", "/api/workspace/plans")).data?.plans || [];
           const pl = kartId ? { id: kartId } : planlar.find(x => x.caseKey === ids.anahtar[a.kayit]);
-          durum(a, await api("POST", `/api/workspace/plans/${pl?.id}/entries`, { kind: "in", amount: tlMetin(kurusOf(a.tutar)), date: t, method: "cash", cashForce: true, similarOk: true, ...(a.fazlasiniAvansYaz ? { overpay: true } : {}) }));
+          const r = await api("POST", `/api/workspace/plans/${pl?.id}/entries`, { kind: "in", amount: tlMetin(kurusOf(a.tutar)), date: t, method: pos ? "card" : "cash", ...(pos ? { posId: pos, installments: 1 } : {}), cashForce: true, similarOk: true, ...(a.fazlasiniAvansYaz ? { overpay: true } : {}) });
+          durum(a, r);
+          if (pos && r.status === 200) ids.kartHareket[a.id] = { cari: ids.kart[a.kayit]?.cari, id: r.data?.entryId ?? null };
           break;
         }
         case "geri_al": {
@@ -642,6 +778,7 @@ async function kos(senaryo) {
           const payment = a.geri === "nakit" ? { cash: [{ amount: tlMetin(iadeTutar), method: "cash", lineKey: "g1" }] } : {};
           const r = await api("POST", "/api/workspace/invoices", { kind: "sale_return", originalId: asil?.id, issueDate: t, lines: [{ originLineId: asil?.lines?.[0]?.id, qty: adet }], payment, ...(a.geri ? { cashForce: true, similarOk: true } : {}) });
           durum(a, r);
+          nedenYaz(a, r);
           ids.fatura[a.ad] = r.data?.id;
           ids.faturaCari[a.ad] = ids.faturaCari[a.fatura];
           ids.faturaTur[a.ad] = "iade";
@@ -739,7 +876,9 @@ async function kos(senaryo) {
           break;
         }
         case "kart_sil": {
-          durum(a, await api("DELETE", `/api/workspace/plans/${ids.kart[a.kart]?.id}`));
+          const r = await api("DELETE", `/api/workspace/plans/${ids.kart[a.kart]?.id}`);
+          durum(a, r);
+          nedenYaz(a, r); // SE2: BM-252-YA-1 / -2 (d73 e7s)
           break;
         }
         case "kart_geri_yukle": {
@@ -773,7 +912,9 @@ async function kos(senaryo) {
           break;
         }
         case "fatura_iptal": {
-          durum(a, await api("POST", `/api/workspace/invoices/${ids.fatura[a.fatura]}/cancel`, { reason: "Kâhin denemesi" }));
+          const r = await api("POST", `/api/workspace/invoices/${ids.fatura[a.fatura]}/cancel`, { reason: "Kâhin denemesi" });
+          durum(a, r);
+          nedenYaz(a, r);
           break;
         }
         case "kart_kapat":
@@ -808,6 +949,7 @@ async function kos(senaryo) {
             rd = await api("POST", `/api/workspace/invoices/${fid}/edit`, { scenario: g.scenario, accountId: g.accountId, issueDate: g.issueDate, lines, payment, force: false });
           }
           durum(a, rd);
+          nedenYaz(a, rd); // SE2: BM-252-YA-1 / -2 (d69 b12e, d73 e2e)
           ham[`duzenle:${a.id}`] = { http: rd.status, yanit: rd.status === 200 ? undefined : rd.data };
           // bakım 27 (§39 Y27-3 — yalnız okuma eşlemesi, kural DEĞİL): reddedilen Düzenle'den sonra da taksitli faturanın kendi kartı okunur ('kart DEĞİŞMEZ'in denetimi; kimlik Düzenle'den önceki ayrıntının planId'si)
           if (rd.status !== 200 && g.planId) (ids.faturaKart ||= {})[a.fatura] = g.planId;
@@ -915,7 +1057,17 @@ async function kos(senaryo) {
             if (ids.kapatilan?.has(ad)) P[`${k}:kart:${ad}:kapali`] = d.status === "closed" ? true : d.status === "active" ? false : `durum:${d.status}`;
             ham[`${k}:kart:${ad}`] = { status: d.status, closedAt: d.closedAt, total: d.totals?.total, remaining: d.totals?.remaining, items: (d.items || []).map(it => [it.dueDate, it.planDueDate, it.amount, it.paid]) }; // ders 38
           }
-          for (const [fad, pid] of Object.entries(ids.faturaKart || {})) {
+          // KC-40 birleşimi (yalnız okuma eşlemesi, kural DEĞİL): kâhin bakım 40'tan beri taksitli faturanın KENDİ kartını (`kart:fatura:<F>:*`) Kartı Kapat /
+          // Düzenle görmemiş faturalarda da yazar → o faturaların kartı her kontrolde ayrıntının GÜNCEL `planId`'sinden okunur (yoklama 4 ile aynı yol). Kimlik
+          // saklanmaz: iade, iade iptali ve kilit değişimi kartı yeniden kurabilir. Kâhinin yazmadığı anahtar karşılaştırılmaz (karsilastir yalnız kâhin anahtarlarını gezer).
+          const faturaKartlari = { ...(ids.faturaKart || {}) };
+          for (const [fad, fid] of Object.entries(ids.fatura)) {
+            if (faturaKartlari[fad] || !fid) continue;
+            const fr = await api("GET", `/api/workspace/invoices/${fid}`);
+            // İptal edilmiş faturanın kartı silinir, ayrıntı eski planId'yi taşır (2.5.1'de de aynı — d50 FI4, 11.12.2026) → okunmaz; kâhin o kartı yazmaz.
+            if (fr.status === 200 && fr.data?.planId && fr.data.status !== "cancelled") faturaKartlari[fad] = fr.data.planId;
+          }
+          for (const [fad, pid] of Object.entries(faturaKartlari)) {
             // bakım 24 (§36 Y24-1 / Y24-4): taksitli faturanın KENDİ kartı (Kartı Kapat / Yeniden Aç görmüş) — kapalı mı, tutarı, Kalan
             const pr = await api("GET", `/api/workspace/plans/${pid}`);
             if (pr.status !== 200) { hatalar.push(`${k} fatura ${fad} kartı okunamadı (${pr.status})`); continue; }
@@ -946,7 +1098,9 @@ async function kos(senaryo) {
             // KS4: Tablodaki Nakit Akışı'nda Kasa sütunu var mı (yönetici gözüyle)
             P[`${k}:nakit:kasaSutunu`] = tot ? (kasaAlani(tot.cashIn) === "yok" && kasaAlani(tot.cashOut) === "yok" ? "yok" : "var") : "okunamadı";
             const kr = await api("GET", `/api/workspace/cash?${aralik}&method=cash`);
-            if (kr.data?.totals) Object.assign(P, { [`${k}:kasaRapor:giris`]: kurus(kr.data.totals.in), [`${k}:kasaRapor:cikis`]: kurus(kr.data.totals.out) });
+            // 2.5.1 cari sürücü eşlemesi (d71 — yıl dönümünü geçen ilk elle senaryo): süzgeçli Kasa raporunun dönem giriş / çıkışı yanıtın `period` alanında (Kasa ekranı
+            // "Tahsilat · <dönem>" göstergesi data.period.in); `totals` BÜTÜN hareketlerin toplamıdır (süzgeçsiz) — önceki okuma tek yıllık senaryolarda aynı sayıyı veriyordu.
+            if (kr.data?.period) Object.assign(P, { [`${k}:kasaRapor:giris`]: kurus(kr.data.period.in), [`${k}:kasaRapor:cikis`]: kurus(kr.data.period.out) });
             else hatalar.push(`${k} Kasa raporu okunamadı (${kr.status})`);
             // /2 B4b (K4): dört rapor aynı satır borcu (geniş dönem); Tahsilat Takvimi /dues (pencere), Vade Takip toplamı, Nakit Akışı Beklenen
             const genis = "from=2000-01-01&to=2099-12-31";
@@ -1098,7 +1252,7 @@ async function kos(senaryo) {
     await server.app.close();
     rmSync(veri, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
-  return { program: P, hatalar, gunluk, ham };
+  return { program: P, hatalar, gunluk, ham, go: { adimlar: [...goAdimlar].map(([id, islem]) => ({ id, islem })), ilk: goIlk, sira } };
 }
 
 const model = (dosya, mut = 0, kural = KURAL) => JSON.parse(execFileSync(PYTHON, ["-I", path.join(HERE, "model.py"), dosya, "--mutasyon", String(mut), ...(kural === "2.4.4" ? ["--legacy"] : ["--kural", kural])], { encoding: "utf8" }));
@@ -1219,7 +1373,7 @@ const YAPIM_UYGULANIR = !LEGACY && KURAL === "2.5.0";
 const YAPIM_YAZ = argv.includes("--yapim-asamasi-yaz");
 if (YAPIM_YAZ && !(YAPIM_UYGULANIR && VARSAYILAN)) throw new Error("--yapim-asamasi-yaz yalnız varsayılan koşuda (senaryo / tohum / --kural / --legacy verilmeden) çalışır");
 const YAPIM_YOLU = process.env.KAHIN_YAPIM_ASAMASI || path.join(HERE, "YAPIM-ASAMASI.json"); // KAHIN_YAPIM_ASAMASI: yalnız mekanizmanın kendi denemesi için başka liste
-const YAPIM_PAKETLER = ["Ç5-A", "Ç5-B tur 2", "Ç5-C", "eşleme", "Ç7b", "S255 izleyen tur 4", "AYRIŞTIRILMADI"]; // bakım 24: "Ç7b" — S234 / S237 kart küçülmesinin programda henüz yapılmayan kısmı (girdi §1 (e) / (f)); bakım 28: "S255 izleyen tur 4" — S255 = A'nın kodu (ayrı kod turu; görev metni)
+const YAPIM_PAKETLER = ["Ç5-A", "Ç5-B tur 2", "Ç5-C", "eşleme", "Ç7b", "S255 izleyen tur 4", "Değersiz sınırı tur 2", "Kilit paketi", "Cari kâhini 34", "Mahsup Et sınırı (soru)", "Cari kâhini 35", "K1–K5 birleşik tur", "Gider Ödemesi (GÖ)", "KİLİT TUR 4b-2: S-KLDK-2", "KİLİT TUR 4b-2: S-K3-1", "Cari kâhini 36", "KTA-2 — S-K4B3-2 = B borç sırası (d81)", "KC-38 — d81 kart gösterimi", "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)", "Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi)", "AYRIŞTIRILMADI"]; // 2.5.2 7. adım (BM-S7C-KAHIN): ayrı POS iadesi kaleminin Kalan'ı ve d82 gerilemesi birleşik düzeltme turuna; 2.5.2 KC-37 birleşimi (BM-KC37-D81): d81'in iki paketi — program hatası KTA-2'ye, kart toplamı kâhin kalıntısı KC-38'e; 2.5.2 birleşimi (2.5.1 BM-KS-1; "Cari kâhini 35" — BM-252-YA-2: SK-63 = C susması bakım 35'te; "K1–K5 birleşik tur" — 2.5.1 BM-KS-2: d71 taksit kartı Toplam / Ödenen kilit tur 2 kodunda da sürüyor): "Değersiz sınırı tur 2", "Kilit paketi", "Cari kâhini 34", "Mahsup Et sınırı (soru)" — sürücü eşlemesinin ayrım etiketleri (docs/kanit/2026-11-28/kseml-arac/etiketle.py); bakım 24: "Ç7b" — S234 / S237 kart küçülmesinin programda henüz yapılmayan kısmı (girdi §1 (e) / (f)); bakım 28: "S255 izleyen tur 4" — S255 = A'nın kodu (ayrı kod turu; görev metni)
 const OKUMA_ONEKI = "OKUMA HATASI: ";
 const YAPIM_ALANLAR = ["senaryo", "anahtar", "beklenen", "program", "sinif", "kural", "paket"];
 function yapimYukle() {
@@ -1303,6 +1457,7 @@ function yapimMutantlari() {
 // (tahminle doldurulmaz — ana oturum ayrıştırır). Ölçütler görev metninden (ya-listesi-istem.txt §2): açılış karşılığı 519 / carisiz evrak S49 → Ç5-A;
 // S91–S99 → Ç5-B tur 2; koşucudaki boş eşleme (KARSILIKSIZ_CARI; GECIKMIS_ALAN boşsa okunamayan değer) → eşleme.
 function yapimPaketi(f) {
+  if (f.go) return { paket: GO_PAKET, not: f.go }; // 2.5.2 SE2: GÖ işareti (goIsaretle) kural metninden önce gelir — o adımdan sonraki her fark GÖ paketi
   const metin = `${f.kural ?? ""} ${f.okuma ? f.anahtar : ""}`;
   const isaret = new Set();
   if (/KARSILIKSIZ_CARI|GECIKMIS_ALAN/.test(metin)) isaret.add("eşleme");
@@ -1313,6 +1468,27 @@ function yapimPaketi(f) {
   return isaret.size === 1 ? { paket: [...isaret][0] } : { paket: "AYRIŞTIRILMADI", not: isaret.size ? `kural metni birden çok pakete işaret ediyor: ${[...isaret].join(", ")}` : "kural metni paketi göstermiyor" };
 }
 const YAPIM = yapimYukle();
+// 2.5.2 SE2 — GÖ işareti farka (yalnız etiket; kâhinin beklentisi ve karşılaştırma DEĞİŞMEZ): (1) işaretli GÖ adımının kendi `adim:<id>:*` farkı; (2) senaryonun İLK GÖ adımından
+// SONRA gelen adım / kontrolün farkı (anahtarın ilk parçası kontrol id'si, `adim:<id>:…`'de id); (3) Y35-7 etiketi — kâhin "Verilen Avans (Karşılığı Girilmedi)", program
+// "Tahsil Edilecek Borç" ve öbür alanlar (tutar / gün / durum / cari) AYNI. Başka hiçbir fark GÖ sayılmaz (NB-5).
+const anahtarSirali = o => (o && typeof o === "object" && !Array.isArray(o) ? Object.fromEntries(Object.keys(o).sort().map(k => [k, anahtarSirali(o[k])])) : o);
+function goEtiketFarki(f) {
+  const b = f.beklenen, p = f.program;
+  if (!b || !p || typeof b !== "object" || typeof p !== "object" || b.label !== GO_ETIKET.kahin || p.label !== GO_ETIKET.program) return false;
+  return esit(anahtarSirali({ ...b, label: "" }), anahtarSirali({ ...p, label: "" }));
+}
+function goIsaretle(farklar, go) {
+  const isaretli = new Set(go.adimlar.map(x => x.id));
+  for (const f of farklar) {
+    const p = String(f.anahtar).split(":");
+    const id = p[0] === "adim" ? p[1] : p[0];
+    const n = go.sira[id];
+    if (isaretli.has(id)) f.go = `GÖ adımı ${id} programa gönderilmedi`;
+    else if (go.ilk >= 0 && n !== undefined && n > go.ilk) f.go = `senaryonun ilk GÖ adımından (${go.adimlar[0].id}) sonra`;
+    else if (goEtiketFarki(f)) f.go = "Y35-7 etiketi (G8)";
+  }
+}
+const goHepsi = [];
 
 const GECERSIZ_DENETIM = [];
 const DEGISEN = [];          // <KURAL> kararıyla değişen beklenti (senaryo başına; 2.4.6 ↔ 2.4.5, 2.4.9 ↔ 2.4.6)
@@ -1330,7 +1506,7 @@ const bilinenHepsi = [];
 const ozet = [];
 for (const dosya of dosyalar) {
   const senaryo = JSON.parse(readFileSync(dosya, "utf8"));
-  const { program, hatalar: okumaHatalari, gunluk, ham } = await kos(senaryo);
+  const { program, hatalar: okumaHatalari, gunluk, ham, go } = await kos(senaryo);
   writeFileSync(path.join(OUT, `${senaryo.ad}.ham.json`), JSON.stringify(ham, null, 1));
   const beklenen = model(dosya);
   // 2.4.5 kararıyla geçersiz DENETİMLER (K4.1, C0): varsayılan kipte /1 /2 senaryosunda 2.4.4 kural setinin yazıp 2.4.5'in yazmadığı denetimler (yalnız --legacy'de koşar)
@@ -1340,6 +1516,8 @@ for (const dosya of dosyalar) {
     if (atlananDenetim.length) GECERSIZ_DENETIM.push({ senaryo: senaryo.ad, adet: atlananDenetim.length, ornek: atlananDenetim.slice(0, 3) });
   }
   const { toplam, farklar: tumFarklar } = karsilastir(beklenen, program);
+  goIsaretle(tumFarklar, go);
+  if (go.adimlar.length) goHepsi.push({ senaryo: senaryo.ad, adimlar: go.adimlar });
   // 2.4.6 kararıyla DEĞİŞEN beklenti (KARARLAR.md §9 C0b): 2.4.5 kâhininin bu anahtardaki beklentisi farklıysa (ya da anahtar yoksa) programla fark "beklenen sınıf"tadır —
   // 2.4.5 kodunda (değişmemiş program) yalnız bu sınıfta fark beklenir; sınıf dışı fark eski kuralın farkıdır (BULGU / İNCELE, ayrıca incelenir)
   let degisen = null;
@@ -1403,7 +1581,8 @@ for (const dosya of dosyalar) {
     SINIF.dis += dis;
     if (degisen.size || farklar.length) console.log(`  ${SINIF_ADI} beklenti: ${degisen.size} denetim · farkların ${ic}/${farklar.length}'i bu sınıfta${k9 ? `, ${k9}'i KS9 (madde 10 yolu)` : ""}${dis ? ` — SINIF DIŞI ${dis}` : ""}`);
   }
-  for (const f of farklar) console.log(`  ✗ [${f.sinif} ${f.etiket}${f.sinif246 === "SINIF DIŞI" ? " · SINIF DIŞI" : f.sinif246 === "KS9 madde 10 yolu" ? " · KS9" : ""}] ${f.anahtar}: program ${JSON.stringify(f.program)} · kâhin ${JSON.stringify(f.beklenen)} (${f.kural})${f.anahtar.endsWith(":durum") && program[f.anahtar.replace(/:durum$/, ":yanit")] ? ` · yanıt: ${program[f.anahtar.replace(/:durum$/, ":yanit")]}` : ""}`);
+  if (go.adimlar.length) console.log(`  ⊘ ${GO_ISARET}: ${go.adimlar.length} adım programa gönderilmedi (${go.adimlar.map(x => `${x.id} ${x.islem}`).join(", ")}) — sonraki farklar "${GO_PAKET}" paketinde`);
+  for (const f of farklar) console.log(`  ✗ [${f.sinif} ${f.etiket}${f.sinif246 === "SINIF DIŞI" ? " · SINIF DIŞI" : f.sinif246 === "KS9 madde 10 yolu" ? " · KS9" : ""}${f.go ? ` · GÖ: ${f.go}` : ""}] ${f.anahtar}: program ${JSON.stringify(f.program)} · kâhin ${JSON.stringify(f.beklenen)} (${f.kural})${f.anahtar.endsWith(":durum") && program[f.anahtar.replace(/:durum$/, ":yanit")] ? ` · yanıt: ${program[f.anahtar.replace(/:durum$/, ":yanit")]}` : ""}`);
   ozet.push({ ad: senaryo.ad, toplam, fark: farklar.length, bulgu: farklar.filter(f => f.sinif === "BULGU").length, bilinen: bilinen.length });
 }
 
@@ -1450,7 +1629,7 @@ if (YAPIM_UYGULANIR) {
     console.log(`  yapım aşaması listesi mutasyonu ${m.n} (${m.ad}): ${m.yakalandi ? "YAKALANDI" : "YAKALANMADI"}`);
   }
 }
-writeFileSync(path.join(OUT, "ozet.json"), JSON.stringify({ kip: LEGACY ? "legacy (2.4.4 kuralları, anahtarlar açık)" : KURAL, ozet, oncekiKural: ONCEKI, degisen: DEGISEN, farkSinifi: ONCEKI ? SINIF : null, genelToplam, genelFark, okumaHatasi, kacan, bilinen: genelBilinen, bilinenKayitlar: bilinenHepsi, bilinenListesiHatalari: BILINEN.hatalar, atlanan: ATLANAN, gecersizDenetim: GECERSIZ_DENETIM, ...(YAPIM_UYGULANIR ? { yapimAsamasi: genelYapim, yapimAsamasiDenetim: genelYapimDenetim, yapimAsamasiKayitlar: yapimHepsi, yapimAsamasiListesiHatalari: YAPIM.hatalar } : {}) }, null, 1));
+writeFileSync(path.join(OUT, "ozet.json"), JSON.stringify({ kip: LEGACY ? "legacy (2.4.4 kuralları, anahtarlar açık)" : KURAL, ozet, oncekiKural: ONCEKI, degisen: DEGISEN, farkSinifi: ONCEKI ? SINIF : null, genelToplam, genelFark, okumaHatasi, kacan, bilinen: genelBilinen, bilinenKayitlar: bilinenHepsi, bilinenListesiHatalari: BILINEN.hatalar, atlanan: ATLANAN, gecersizDenetim: GECERSIZ_DENETIM, goIsareti: goHepsi, ...(YAPIM_UYGULANIR ? { yapimAsamasi: genelYapim, yapimAsamasiDenetim: genelYapimDenetim, yapimAsamasiKayitlar: yapimHepsi, yapimAsamasiListesiHatalari: YAPIM.hatalar } : {}) }, null, 1));
 // --yapim-asamasi-yaz: listeyi bugünkü farklardan yazar (sıralı, zaman damgasız — iki ardışık koşu aynı dosyayı üretmeli). BİLİNEN listesi sorunluysa YAZMAZ.
 if (YAPIM_YAZ) {
   const bilinenSorun = yapimYazilacak.filter(({ f }) => String(f.sinif).startsWith("BİLİNEN"));
@@ -1518,6 +1697,7 @@ console.log(`\nATLANAN (${LEGACY ? "/3 — yalnız varsayılan kipte koşar" : "
 if (KURAL === "2.4.6") console.log(`\n2.4.6 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §9 C0b): ${DEGISEN.reduce((t, x) => t + x.adet, 0)} denetim, ${DEGISEN.filter(x => x.adet).length} senaryo · programla farkların ${SINIF.ic}'i bu sınıfta, ${SINIF.ks9}'i KS9 (madde 10: faturasız Alış İadesi yolu 2.4.5'te yok), ${SINIF.dis}'i SINIF DIŞI`);
 if (KURAL === "2.4.9") console.log(`\n2.4.9 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §12; 2.4.6 kâhinine göre): ${DEGISEN.reduce((t, x) => t + x.adet, 0)} denetim, ${DEGISEN.filter(x => x.adet).length} senaryo · programla farkların ${SINIF.ic}'i bu sınıfta, ${SINIF.dis}'i SINIF DIŞI`);
 if (KURAL === "2.5.0") console.log(`\n2.5.0 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §13; 2.4.9 kâhinine göre): ${DEGISEN.reduce((t, x) => t + x.adet, 0)} denetim, ${DEGISEN.filter(x => x.adet).length} senaryo · programla farkların ${SINIF.ic}'i bu sınıfta, ${SINIF.dis}'i SINIF DIŞI`);
+console.log(`\n${GO_ISARET} (se2-rapor.md §1): ${goHepsi.reduce((t, x) => t + x.adimlar.length, 0)} adım, ${goHepsi.length} senaryo${goHepsi.length ? ` — ${goHepsi.map(x => `${x.senaryo} (${x.adimlar.map(y => y.id).join(", ")})`).join("; ")}` : ""}`);
 const yapimDagilimi = Object.entries(yapimHepsi.reduce((s, y) => ({ ...s, [y.paket]: (s[y.paket] || 0) + 1 }), {})).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([p, n]) => `${p} ${n}`).join(", ");
 console.log(`\nÖZET [${LEGACY ? "legacy" : KURAL}]: ${dosyalar.length} senaryo, ${genelToplam} denetim, ${genelFark} fark (BULGU ${ozet.reduce((s, o) => s + o.bulgu, 0)}), ${genelBilinen} bilinen sınır (BILINEN.json; başarısız sayılmaz), ${YAPIM_UYGULANIR ? `${genelYapim} yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: ${yapimDagilimi || "yok"}; ${genelYapimDenetim} denetim + ${genelYapim - genelYapimDenetim} okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmalı), ` : ""}${okumaHatasi} okuma hatası, ${kacan} yakalanmayan mutasyon, ${ATLANAN.length} atlanan senaryo. Ham çıktı: ${OUT}`);
 if (genelBilinen) console.log(`BİLİNEN SINIRLAR (${genelBilinen}): ${bilinenHepsi.map(b => `${b.senaryo} ${b.anahtar}`).join("; ")}`);

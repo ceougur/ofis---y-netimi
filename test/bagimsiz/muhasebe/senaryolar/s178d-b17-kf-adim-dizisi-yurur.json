@@ -1,0 +1,146 @@
+{
+ "aciklama": "Bakım 17 İ17-10 / İ17-12: adım dizisi yürününce devir geçer; fiş bir kez sayılır.",
+ "ad": "s178d-b17-kf-adim-dizisi-yurur",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "devir/yeni_acilis/100": 2230000,
+   "devir/yeni_acilis/519": -2230000,
+   "kfo/oneri": "yok",
+   "mz/satirlar/100/bakiye": 2230000,
+   "mz/satirlar/500/bakiye": 0,
+   "mz/satirlar/519/bakiye": -2230000,
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "S-DKK4A-1",
+  "S-KS35-4",
+  "İ16-9"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "tarih": "2026-06-01",
+   "tur": "kasa_acilis",
+   "tutar": 2230000
+  },
+  {
+   "kural": "2.4.9",
+   "tarih": "2026-12-31",
+   "tur": "donem_kilitle"
+  },
+  {
+   "id": "FIS1",
+   "tur": "kural_farki_duzelt"
+  },
+  {
+   "tarih": "2027-01-02",
+   "tur": "donem_kilitle"
+  },
+  {
+   "tarih": "2026-12-31",
+   "tur": "donem_kilidi_ac"
+  },
+  {
+   "fis": "FIS1",
+   "tur": "fis_ters"
+  },
+  {
+   "tarih": "2026-12-30",
+   "tur": "donem_kilidi_ac"
+  },
+  {
+   "id": "FIS2",
+   "tur": "kural_farki_duzelt"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "devir",
+   "bugun": "2027-01-10",
+   "tur": "devir"
+  },
+  {
+   "ad": "kfo",
+   "rapor": "kural_farki_onerisi",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mz",
+   "bas": "2027-01-01",
+   "rapor": "mizan",
+   "son": "2027-01-31",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

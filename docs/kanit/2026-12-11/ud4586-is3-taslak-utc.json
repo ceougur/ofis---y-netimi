@@ -1,0 +1,32 @@
+{
+  "ad": "ud4586-is3-taslak-utc",
+  "komut": "node --test test/kilit4b3-iade-kart-252.test.mjs test/kilit4b4-iade-kart-252.test.mjs test/kta2-d81-iade-bag-252.test.mjs test/devir-ktaiade-b-iade.test.mjs test/iade-kesinti-tarama-249.test.mjs test/acilis-onarimi-savunma-250.test.mjs test/acilis-onarimi-hiz-250.test.mjs",
+  "commit": "f5af1a560131a972a727677ce27ecf3a4cedb3fa",
+  "dal": "worktree-agent-a7ebd38498311f67b",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T09:17:13.997Z",
+  "sure_sn": 17.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 59,
+    "gecen": 59,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ud4586/is6/kanit/2026-12-11/ud4586-is3-taslak-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7ebd38498311f67b",
+  "ham_cikti_sha256": "13aa0fd3107d2c6606f4e7d3083a8f3dca37bda699c5273fdf360536b1a14de6",
+  "ham_cikti_bayt": 47954
+}

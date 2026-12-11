@@ -1,0 +1,9 @@
+toplam yaprak 80622
+      35  KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)
+       1  KD2-4 S-KD-3 = B: tohum 7 EXD1'e K sonrası yükleme anı (yok sayılır; beklenen değişmez)
+       5  KD2-5 ret nedenleri kümesi: devir red kaydına `nedenler` (tek neden = kod)
+       5  KD2-5 ret nedenleri kümesi: devir red metni 'KOD: neden' (nedenler birleşik metinde)
+    3661  YENI (K-D 2 senaryosu)
+# tests 5
+# pass 5
+# fail 0

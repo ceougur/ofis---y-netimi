@@ -1,0 +1,59 @@
+== defter-hiz-esdegerlik-250 13:12:10 yük 5.78
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kapali-kart-ekstre-tarihi-250 13:12:12 yük 5.78
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== obligation-input-250 13:12:14 yük 5.78
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== banka-210-mutabakat-araci 13:12:20 yük 5.81
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== guvenilirlik-221-goc 13:12:25 yük 6.07
+   çıkış 0 # tests 7 # pass 7 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== mutabakat-213 13:12:49 yük 6.69
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== mutabakat-yil-donumu 13:36:17 yük 1.75
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== c6h-bilanco-uc 13:37:23 yük 5.62
+   çıkış 124 
+== c6h-degerleme 14:02:23 yük 1.23
+   çıkış 0 # tests 12 # pass 12 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== c6h-kural-farki-fis 14:02:34 yük 1.12
+   çıkış 0 # tests 10 # pass 10 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== c6h-uc 14:03:02 yük 6.56
+   çıkış 0 # tests 7 # pass 7 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kural-farki-duzeltme-250 14:03:08 yük 6.60
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== c7b-goc52-kilit-izi-250 14:03:18 yük 6.81
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-kilit-bag 14:03:21 yük 6.81
+   çıkış 0 # tests 7 # pass 7 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d4c4-sifirla-kilit 14:03:25 yük 6.82
+   çıkış 0 # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== donmus-defter-250 14:03:41 yük 7.06
+   çıkış 0 # tests 13 # pass 13 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== donmus-defter-tur1-250 14:03:49 yük 7.58
+   çıkış 0 # tests 12 # pass 12 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== donmus-defter-yasam-250 14:04:13 yük 8.04
+   çıkış 0 # tests 7 # pass 7 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit-s-kd2-3-251 14:04:28 yük 8.86
+   çıkış 0 # tests 1 # pass 1 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit2-bag-izi-251 14:04:30 yük 8.86
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit2-s-sur-1-251 14:04:36 yük 8.95
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit3-sk65-252 14:04:44 yük 9.11
+   çıkış 0 # tests 12 # pass 12 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit4b1-tablo-252 14:04:57 yük 9.10
+   çıkış 0 # tests 101 # pass 101 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== kilit4b3-iade-kart-252 14:06:03 yük 9.13
+   çıkış 0 # tests 11 # pass 11 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== tyk-kilit-olcum-250 14:06:14 yük 8.42
+   çıkış 0 # tests 14 # pass 14 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== whatsapp-dk12-kilit-bakim-sayac-248 14:06:26 yük 8.20
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== g1-hiz-esdegerlik-250 14:08:39 yük 6.12
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== lisans-servisi-izolasyonu 14:08:40 yük 6.12
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== ci-kapi-listesi 14:08:41 yük 6.12
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== bitti 14:08:41

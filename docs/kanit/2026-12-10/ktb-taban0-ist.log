@@ -1,0 +1,357 @@
+TAP version 13
+# Subtest: Ç7b tur 2e — Şirket Verisini Sıfırla KDV Mahsup Fişlerini de siler
+    # Subtest: Tüm Hareketleri Sil: mahsuplar silinir, KDV hesapları 0, Mutabakat yeşil, yeni mahsup sıfırdan; cari kartları kalır
+    ok 1 - Tüm Hareketleri Sil: mahsuplar silinir, KDV hesapları 0, Mutabakat yeşil, yeni mahsup sıfırdan; cari kartları kalır
+      ---
+      duration_ms: 846.224344
+      type: 'test'
+      ...
+    # Subtest: Tümünü Sıfırla: mahsuplar silinir, KDV hesapları 0, Mutabakat yeşil, yeni mahsup sıfırdan
+    ok 2 - Tümünü Sıfırla: mahsuplar silinir, KDV hesapları 0, Mutabakat yeşil, yeni mahsup sıfırdan
+      ---
+      duration_ms: 667.818211
+      type: 'test'
+      ...
+    1..2
+ok 1 - Ç7b tur 2e — Şirket Verisini Sıfırla KDV Mahsup Fişlerini de siler
+  ---
+  duration_ms: 1515.436698
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 10 — İş 4: S-D4A8-2 = B — yalnız devredilen yılın mahsupsuz ayları durdurur
+    # Subtest: yalnız ÖNCEKİ yılda mahsupsuz ay (Kasım 2025): devir durmaz, uyarı AYNEN; devir 'done'; 191 / 391 / 190 / 360 devirli = devirsiz
+    ok 1 - yalnız ÖNCEKİ yılda mahsupsuz ay (Kasım 2025): devir durmaz, uyarı AYNEN; devir 'done'; 191 / 391 / 190 / 360 devirli = devirsiz
+      ---
+      duration_ms: 6046.605797
+      type: 'test'
+      ...
+    # DURDURUR [] UYARIR [{"kod":"onceki-yil-kdv-mahsubu","seviye":"uyarir","baslik":"Önceki Yıl KDV Mahsubu Yapılmamış","neOldu":"2025 yılında KDV mahsubu yapılmamış 1 ay var — 2025: 1 ay (Hesaplanan KDV 200,00 TL, İndirilecek KDV 0,00 TL). Aylar: Kasım 2025 (Hesaplanan KDV 200,00 TL, İndirilecek KDV 0,00 TL).","neden":"Önceki yılların mahsupsuz ayları devri durdurmaz: 191 / 391 / 190 / 360 bakiyeleri bugünkü gibi dönemleriyle birlikte açılış olarak yeni yıla devreder; yeni yılın KDV Özeti'nde 'Önceki Dönemden Devreden' satırı devir yapılmamış dosyadakinden farklı görünebilir (hesap bakiyeleri aynıdır).","neYapmali":["Bu ayların vergisi program dışında ödendiyse bir şey yapmanız gerekmez; devir sürer.","Mahsup etmek isterseniz devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile en eski aydan başlayarak sırayla mahsup edin."],"nereye":{"ekran":"Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur","hedef":"tax:vat-offset"},"git":{"ekran":"Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur","hedef":"tax:vat-offset"},"metin":"2025 yılında KDV mahsubu yapılmamış 1 ay var — 2025: 1 ay (Hesaplanan KDV 200,00 TL, İndirilecek KDV 0,00 TL). Aylar: Kasım 2025 (Hesaplanan KDV 200,00 TL, İndirilecek KDV 0,00 TL). Önceki yılların mahsupsuz ayları devri durdurmaz: 191 / 391 / 190 / 360 bakiyeleri bugünkü gibi dönemleriyle birlikte açılış olarak yeni yıla devreder; yeni yılın KDV Özeti'nde 'Önceki Dönemden Devreden' satırı devir yapılmamış dosyadakinden farklı görünebilir (hesap bakiyeleri aynıdır). Yapılacaklar: (1) Bu ayların vergisi program dışında ödendiyse bir şey yapmanız gerekmez; devir sürer. (2) Mahsup etmek isterseniz devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile en eski aydan başlayarak sırayla mahsup edin. Gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur.","ayrinti":[{"ay":"2025-11","hesaplananMinor":20000,"indirilecekMinor":0,"kilitli":false,"sonrakiMahsuplar":["2026-12"]}]}]
+    # KDV HESAPLARI devirli {"190":400,"191":0,"360":0,"391":-200} devirsiz {"190":400,"191":0,"360":0,"391":-200}
+    # Subtest: yalnız DEVREDİLEN yılda mahsupsuz ay (Aralık 2026): durur (cümle S-D4A2-1 = A AYNEN), önceki yıl uyarısı yok
+    ok 2 - yalnız DEVREDİLEN yılda mahsupsuz ay (Aralık 2026): durur (cümle S-D4A2-1 = A AYNEN), önceki yıl uyarısı yok
+      ---
+      duration_ms: 1184.875031
+      type: 'test'
+      ...
+    # Subtest: İKİSİNDE (Kasım 2025 + Aralık 2026): durur yalnız Aralık 2026 ile; Kasım 2025 uyarıda listelenir
+    ok 3 - İKİSİNDE (Kasım 2025 + Aralık 2026): durur yalnız Aralık 2026 ile; Kasım 2025 uyarıda listelenir
+      ---
+      duration_ms: 1705.749426
+      type: 'test'
+      ...
+    # Subtest: 49 ay (Aralık 2022 – Aralık 2026) bölünmesi: 12 ay (2026) durdurur, 37 ay (2022–2025) uyarır; uzun listede kısaltma ve tam liste
+    ok 4 - 49 ay (Aralık 2022 – Aralık 2026) bölünmesi: 12 ay (2026) durdurur, 37 ay (2022–2025) uyarır; uzun listede kısaltma ve tam liste
+      ---
+      duration_ms: 1.425808
+      type: 'test'
+      ...
+    1..4
+ok 2 - D4a TUR 10 — İş 4: S-D4A8-2 = B — yalnız devredilen yılın mahsupsuz ayları durdurur
+  ---
+  duration_ms: 8939.609304
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 11 — devirden sonra Alacak Yaşlandırma devirli = devirsiz (sınıf tablosu, iki seçenek)
+    # Subtest: ön koşul (veri tabanı, ders 3): 'Borç ve Alacakları Aktar' vadesiz Borç Toplamı satırı yazdı, açık kalem asıl vadesiyle; bakiyeler devirli = devirsiz
+    ok 1 - ön koşul (veri tabanı, ders 3): 'Borç ve Alacakları Aktar' vadesiz Borç Toplamı satırı yazdı, açık kalem asıl vadesiyle; bakiyeler devirli = devirsiz
+      ---
+      duration_ms: 16.322361
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: S1–S10 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz
+    ok 2 - borc-alacak: S1–S10 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz
+      ---
+      duration_ms: 52.328653
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: S1–S10 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz
+    ok 3 - sadece-bakiye: S1–S10 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz
+      ---
+      duration_ms: 28.12013
+      type: 'test'
+      ...
+    # Subtest: özet: Toplam ve Toplam Gecikmiş devirli = devirsiz (D4a TUR 14 İş S'den önce S10 kadar — 700 — ayrışıyordu)
+    ok 4 - özet: Toplam ve Toplam Gecikmiş devirli = devirsiz (D4a TUR 14 İş S'den önce S10 kadar — 700 — ayrışıyordu)
+      ---
+      duration_ms: 43.472705
+      type: 'test'
+      ...
+    1..4
+ok 3 - D4a TUR 11 — devirden sonra Alacak Yaşlandırma devirli = devirsiz (sınıf tablosu, iki seçenek)
+  ---
+  duration_ms: 10535.35088
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 13 — O1: 2.4.9'da kilitlenmiş dönemin Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A)
+    # Subtest: sınıf (a) — v2.4.9'da yüklenip kilitlenmiş, v2.5.1'den geçmiş dosya: kilitli dönemde Cari Mizanı = Hesap 120 (2.5.1'deki gibi)
+    ok 1 - sınıf (a) — v2.4.9'da yüklenip kilitlenmiş, v2.5.1'den geçmiş dosya: kilitli dönemde Cari Mizanı = Hesap 120 (2.5.1'deki gibi)
+      ---
+      duration_ms: 965.480217
+      type: 'test'
+      ...
+    # Subtest: sınıf (b) — doğrudan v2.5.1'de yüklenip kilitlenmiş dosya: her tarihte Cari Mizanı = Hesap 120 1.800 (S-SUR7-2 = A AYNEN)
+    ok 2 - sınıf (b) — doğrudan v2.5.1'de yüklenip kilitlenmiş dosya: her tarihte Cari Mizanı = Hesap 120 1.800 (S-SUR7-2 = A AYNEN)
+      ---
+      duration_ms: 339.959481
+      type: 'test'
+      ...
+    # Subtest: sınıf (b) — programın KENDİ devrinden sonra cari tarafı devirli = devirsiz
+    ok 3 - sınıf (b) — programın KENDİ devrinden sonra cari tarafı devirli = devirsiz
+      ---
+      duration_ms: 4439.282315
+      type: 'test'
+      ...
+    1..3
+ok 4 - D4a TUR 13 — O1: 2.4.9'da kilitlenmiş dönemin Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A)
+  ---
+  duration_ms: 5745.731775
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 13 — O2: Şirket Verisini Sıfırla devrin iki açılış tablosunu da siler (göç 60 / 63)
+    # Subtest: Tüm Hareketleri Sil: iki tablo 0, 336 / 519 yok, Ocak yevmiyesi ve KDV Özeti boş, Mutabakat yeşil, kilit devir tabanında; geri yükleme iki tabloyu getirir
+    ok 1 - Tüm Hareketleri Sil: iki tablo 0, 336 / 519 yok, Ocak yevmiyesi ve KDV Özeti boş, Mutabakat yeşil, kilit devir tabanında; geri yükleme iki tabloyu getirir
+      ---
+      duration_ms: 6407.627144
+      type: 'test'
+      ...
+    # Subtest: Tümünü Sıfırla: iki tablo 0, 336 / 519 yok, Ocak yevmiyesi ve KDV Özeti boş, Mutabakat yeşil, kilit devir tabanında; geri yükleme iki tabloyu getirir
+    ok 2 - Tümünü Sıfırla: iki tablo 0, 336 / 519 yok, Ocak yevmiyesi ve KDV Özeti boş, Mutabakat yeşil, kilit devir tabanında; geri yükleme iki tabloyu getirir
+      ---
+      duration_ms: 4871.819691
+      type: 'test'
+      ...
+    # Subtest: devirsiz dosyada sıfırlama bugünkü gibi (iki tablo zaten boş; yanıtın sayıları yalnız silinen tablolar)
+    ok 3 - devirsiz dosyada sıfırlama bugünkü gibi (iki tablo zaten boş; yanıtın sayıları yalnız silinen tablolar)
+      ---
+      duration_ms: 864.949546
+      type: 'test'
+      ...
+# \# kesinti: ≤ K yazım yanıtı 409 {"code":"devir-closed","error":"Hareket 20.12.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 31.12.2026 ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer). Yapılacaklar: (1) Kaydı 01.01.2027 ya da sonraki bir tarihle girin. (2) 2026 yılında düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi."}
+# \# kesinti: sıfırlama yanıtı 500 {"ok":false,"error":"Sunucu işlemi tamamlayamadı."}
+    # Subtest: kesinti: sıfırlama işlemi bitip kilit işlemi başlamadan süreç düşerse kilit '' kalır, ≤ K yazımı yine reddedilir, yeniden açılışta Mutabakat yeşil (BM-D4A12-1 (3)(c))
+    ok 4 - kesinti: sıfırlama işlemi bitip kilit işlemi başlamadan süreç düşerse kilit '' kalır, ≤ K yazımı yine reddedilir, yeniden açılışta Mutabakat yeşil (BM-D4A12-1 (3)(c))
+      ---
+      duration_ms: 5480.673498
+      type: 'test'
+      ...
+    1..4
+ok 5 - D4a TUR 13 — O2: Şirket Verisini Sıfırla devrin iki açılış tablosunu da siler (göç 60 / 63)
+  ---
+  duration_ms: 17625.919177
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 13 — Şirket Verisini Sıfırla devrin bütün B sınıfı tablolarını kapsar
+    # Subtest: plan sınıfı B olan her tablo sıfırlama listesinde ya da kendi silme işlevinde
+    ok 1 - plan sınıfı B olan her tablo sıfırlama listesinde ya da kendi silme işlevinde
+      ---
+      duration_ms: 1.66323
+      type: 'test'
+      ...
+    1..1
+ok 6 - D4a TUR 13 — Şirket Verisini Sıfırla devrin bütün B sınıfı tablolarını kapsar
+  ---
+  duration_ms: 2.208879
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A)
+    # Subtest: mahsupsuz Aralık: ön izleme 'kdv-mahsup-yapilmamis' (cümle kararın (2)'si AYNEN, dört alan temiz); Ocak dönemli Aralık belgesi tutara girmez; kuru koşu ve takas 409 aynı nedenle
+    ok 1 - mahsupsuz Aralık: ön izleme 'kdv-mahsup-yapilmamis' (cümle kararın (2)'si AYNEN, dört alan temiz); Ocak dönemli Aralık belgesi tutara girmez; kuru koşu ve takas 409 aynı nedenle
+      ---
+      duration_ms: 1601.202306
+      type: 'test'
+      ...
+    # Subtest: birden çok ay birlikte (Ekim ve Kasım mahsupsuz, Aralık mahsupsuz) tek maddede ay sırasıyla; yalnız Ocak dönemli Aralık belgesi olan ay durdurmaz
+    ok 2 - birden çok ay birlikte (Ekim ve Kasım mahsupsuz, Aralık mahsupsuz) tek maddede ay sırasıyla; yalnız Ocak dönemli Aralık belgesi olan ay durdurmaz
+      ---
+      duration_ms: 2558.003316
+      type: 'test'
+      ...
+    # Subtest: ay Dönem Kilidi içinde ya da sonraki ay mahsup edilmişse önce o engelin adımı (KDV Mahsup Fişi o durumda mahsubu reddeder); yılın belirtme eki
+    ok 3 - ay Dönem Kilidi içinde ya da sonraki ay mahsup edilmişse önce o engelin adımı (KDV Mahsup Fişi o durumda mahsubu reddeder); yılın belirtme eki
+      ---
+      duration_ms: 1.309372
+      type: 'test'
+      ...
+    # Subtest: S4: Kasım mahsubundan SONRA Kasım alışı İptal Et (İndirilecek KDV'yi azaltan kayıt) → Aralık'ın İndirilecek KDV'si mahsup ekranındaki gibi 800,00 − 100,00 = 700,00
+    ok 4 - S4: Kasım mahsubundan SONRA Kasım alışı İptal Et (İndirilecek KDV'yi azaltan kayıt) → Aralık'ın İndirilecek KDV'si mahsup ekranındaki gibi 800,00 − 100,00 = 700,00
+      ---
+      duration_ms: 1363.434792
+      type: 'test'
+      ...
+    # Subtest: Aralık mahsubundan sonra devir sürer (kuru koşu + takas 'done'); devirli = devirsiz KDV Özeti Ocak (önceki dönemden devreden 400,00, sonraki döneme devreden 320,00)
+    ok 5 - Aralık mahsubundan sonra devir sürer (kuru koşu + takas 'done'); devirli = devirsiz KDV Özeti Ocak (önceki dönemden devreden 400,00, sonraki döneme devreden 320,00)
+      ---
+      duration_ms: 4547.0096
+      type: 'test'
+      ...
+    1..5
+ok 7 - D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A)
+  ---
+  duration_ms: 10071.801685
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 9 — İş 4: KDV mahsubu yapılmamış ay iletisi (yer + uzun liste)
+    # Subtest: gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur (DEVIR_TARGETS ve ileti)
+    ok 1 - gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur (DEVIR_TARGETS ve ileti)
+      ---
+      duration_ms: 13.60815
+      type: 'test'
+      ...
+    # Subtest: 1 ay
+    ok 2 - 1 ay
+      ---
+      duration_ms: 1.542327
+      type: 'test'
+      ...
+    # Subtest: 2 ve 3 ay: bütün aylar (kısaltma yok)
+    ok 3 - 2 ve 3 ay: bütün aylar (kısaltma yok)
+      ---
+      duration_ms: 0.399225
+      type: 'test'
+      ...
+    # Subtest: 4 ay: ilk üç ay + 've 1 ay daha'; ne yapmalı ilk ve son ay; tam liste ayrıntıda
+    ok 4 - 4 ay: ilk üç ay + 've 1 ay daha'; ne yapmalı ilk ve son ay; tam liste ayrıntıda
+      ---
+      duration_ms: 0.246845
+      type: 'test'
+      ...
+    # Subtest: 49 ay (Aralık 2022 – Aralık 2026): kısa cümle; kilit ve sonraki mahsup adımları da ilk – son ay + sayı
+    ok 5 - 49 ay (Aralık 2022 – Aralık 2026): kısa cümle; kilit ve sonraki mahsup adımları da ilk – son ay + sayı
+      ---
+      duration_ms: 0.630087
+      type: 'test'
+      ...
+    # UZUNLUK neOldu 317 · metin 990 · tamListe 4275
+    # Subtest: sonraki aylar mahsuplu (5 ay): 'Sonraki ayların mahsubu yapılmış (… ile … arasındaki 5 ay)'
+    ok 6 - sonraki aylar mahsuplu (5 ay): 'Sonraki ayların mahsubu yapılmış (… ile … arasındaki 5 ay)'
+      ---
+      duration_ms: 0.130539
+      type: 'test'
+      ...
+    # Subtest: Devir Raporu: uzun listede 'Ayrıntı' satırı tam listeyle; kısa listede satır yok
+    ok 7 - Devir Raporu: uzun listede 'Ayrıntı' satırı tam listeyle; kısa listede satır yok
+      ---
+      duration_ms: 10.526061
+      type: 'test'
+      ...
+    1..7
+ok 8 - D4a TUR 9 — İş 4: KDV mahsubu yapılmamış ay iletisi (yer + uzun liste)
+  ---
+  duration_ms: 27.888463
+  type: 'suite'
+  ...
+# ARSIV-GORUNUMU {"onIzleme":200,"izin":false,"neden":["Aralık 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın.","Aralık 2026 kapanmış dönemde (31.12.2026 ve öncesi); mahsup fişi yazılamaz."],"yazma":403,"ileti":"2026 arşivi yalnız görüntülenir; kayıt eklenemez, değiştirilemez, silinemez."}
+# Subtest: D4c TUR 4 — İş 6: KDV — önceki yıl mahsupsuz ay koşulu ve arşiv döneminde mahsup reddi
+    # Subtest: (a) devirli + Kasım 2025 mahsupsuz → var / ['2025-11']; aynı veri devirsiz → var yok; (b) devirli Aralık 2026 → 409 devrin cümlesi, fiş yazılmaz
+    ok 1 - (a) devirli + Kasım 2025 mahsupsuz → var / ['2025-11']; aynı veri devirsiz → var yok; (b) devirli Aralık 2026 → 409 devrin cümlesi, fiş yazılmaz
+      ---
+      duration_ms: 4811.32926
+      type: 'test'
+      ...
+    # Subtest: (a) devirli, önceki yılda mahsupsuz ay YOK → var yok (koşulsuz gösterilmez)
+    ok 2 - (a) devirli, önceki yılda mahsupsuz ay YOK → var yok (koşulsuz gösterilmez)
+      ---
+      duration_ms: 3547.963669
+      type: 'test'
+      ...
+    # Subtest: devirsiz dosyada kilitli ay: kilit cümlesi AYNEN (devrin cümlesi değil)
+    ok 3 - devirsiz dosyada kilitli ay: kilit cümlesi AYNEN (devrin cümlesi değil)
+      ---
+      duration_ms: 853.992423
+      type: 'test'
+      ...
+    1..3
+ok 9 - D4c TUR 4 — İş 6: KDV — önceki yıl mahsupsuz ay koşulu ve arşiv döneminde mahsup reddi
+  ---
+  duration_ms: 9214.175435
+  type: 'suite'
+  ...
+# Subtest: D4c TUR 4 — F: Şirket Verisini Sıfırla'nın kilit yanıtı ve denetim kaydı
+    # Subtest: movements: devirli, kilit 03.01.2027 → yanıt önceki 03.01.2027 / sonraki 31.12.2026, olay 'locked' (indirildi), 'unlocked' yok
+    ok 1 - movements: devirli, kilit 03.01.2027 → yanıt önceki 03.01.2027 / sonraki 31.12.2026, olay 'locked' (indirildi), 'unlocked' yok
+      ---
+      duration_ms: 5300.694721
+      type: 'test'
+      ...
+    # Subtest: movements: devirli, kilit = devir tabanı (31.12.2026) → yanıt önceki = sonraki, kilit olayı YOK
+    ok 2 - movements: devirli, kilit = devir tabanı (31.12.2026) → yanıt önceki = sonraki, kilit olayı YOK
+      ---
+      duration_ms: 2577.917388
+      type: 'test'
+      ...
+    # Subtest: movements: devirsiz, kilit 30.06.2026 → bugünkü yanıt ('unlocked' 30.06.2026) + yeni alan, olay 'unlocked' AYNEN, kilit kalktı
+    ok 3 - movements: devirsiz, kilit 30.06.2026 → bugünkü yanıt ('unlocked' 30.06.2026) + yeni alan, olay 'unlocked' AYNEN, kilit kalktı
+      ---
+      duration_ms: 639.270661
+      type: 'test'
+      ...
+    # Subtest: all: devirli, kilit 03.01.2027 → yanıt önceki 03.01.2027 / sonraki 31.12.2026, olay 'locked' (indirildi), 'unlocked' yok
+    ok 4 - all: devirli, kilit 03.01.2027 → yanıt önceki 03.01.2027 / sonraki 31.12.2026, olay 'locked' (indirildi), 'unlocked' yok
+      ---
+      duration_ms: 2939.973443
+      type: 'test'
+      ...
+    # Subtest: all: devirli, kilit = devir tabanı (31.12.2026) → yanıt önceki = sonraki, kilit olayı YOK
+    ok 5 - all: devirli, kilit = devir tabanı (31.12.2026) → yanıt önceki = sonraki, kilit olayı YOK
+      ---
+      duration_ms: 2296.027921
+      type: 'test'
+      ...
+    # Subtest: all: devirsiz, kilit 30.06.2026 → bugünkü yanıt ('unlocked' 30.06.2026) + yeni alan, olay 'unlocked' AYNEN, kilit kalktı
+    ok 6 - all: devirsiz, kilit 30.06.2026 → bugünkü yanıt ('unlocked' 30.06.2026) + yeni alan, olay 'unlocked' AYNEN, kilit kalktı
+      ---
+      duration_ms: 527.134423
+      type: 'test'
+      ...
+    1..6
+ok 10 - D4c TUR 4 — F: Şirket Verisini Sıfırla'nın kilit yanıtı ve denetim kaydı
+  ---
+  duration_ms: 14282.122287
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 tur 2 — KDV Özeti: zincirli devreden KDV (S-M1-1 = B)
+    # Subtest: 001 hiç mahsup fişi yok: ay ay zincir (elle), yıl 0 / 500 / 200, Mart–Mayıs 1.000 / 500 / 400; ön izleme defterden (değişmedi); not bütün mahsupsuz ayları söyler
+    ok 1 - 001 hiç mahsup fişi yok: ay ay zincir (elle), yıl 0 / 500 / 200, Mart–Mayıs 1.000 / 500 / 400; ön izleme defterden (değişmedi); not bütün mahsupsuz ayları söyler
+      ---
+      duration_ms: 391.093301
+      type: 'test'
+      ...
+    # Subtest: 001 aylar SIRAYLA mahsup edilir: her adımda rapor aynı (zincir mahsuptan bağımsız); sonunda rapor = ön izleme = fiş = 190 (A = B)
+    ok 2 - 001 aylar SIRAYLA mahsup edilir: her adımda rapor aynı (zincir mahsuptan bağımsız); sonunda rapor = ön izleme = fiş = 190 (A = B)
+      ---
+      duration_ms: 391.082661
+      type: 'test'
+      ...
+    # Subtest: 002 kopuk zincir: Şubat atlanıp Mart mahsup edilmiş → rapor zinciri gösterir (Mart 1.600 / 0 / 600) + 'Zincirle Uyuşmayan Mahsup Fişi' notu; ön izleme ve defter değişmez
+    ok 3 - 002 kopuk zincir: Şubat atlanıp Mart mahsup edilmiş → rapor zinciri gösterir (Mart 1.600 / 0 / 600) + 'Zincirle Uyuşmayan Mahsup Fişi' notu; ön izleme ve defter değişmez
+      ---
+      duration_ms: 285.216126
+      type: 'test'
+      ...
+    # Subtest: iki şirket karışmaz: 001'in mahsupları 002'nin zincirine, 002'ninki 001'e girmez
+    ok 4 - iki şirket karışmaz: 001'in mahsupları 002'nin zincirine, 002'ninki 001'e girmez
+      ---
+      duration_ms: 26.846016
+      type: 'test'
+      ...
+    # Subtest: 001 mahsuptan sonra artıran kayıt (Haziran 'Güncel Değil'): ay ay rapor = ön izleme (A = B, karar (3)); aralığın sonraki devredeni son KDV'li ayın sonucu
+    ok 5 - 001 mahsuptan sonra artıran kayıt (Haziran 'Güncel Değil'): ay ay rapor = ön izleme (A = B, karar (3)); aralığın sonraki devredeni son KDV'li ayın sonucu
+      ---
+      duration_ms: 104.36095
+      type: 'test'
+      ...
+    1..5
+ok 11 - 2.5.1 M1 tur 2 — KDV Özeti: zincirli devreden KDV (S-M1-1 = B)
+  ---
+  duration_ms: 2953.673691
+  type: 'suite'
+  ...
+1..11
+# tests 44
+# suites 11
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 36468.648997

@@ -1,0 +1,223 @@
+TAP version 13
+# (node:25181) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:25181) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 5 — 2a: hesabı atanmamış 102.00 / 108.00 bakiyesi yeni yıla K+1 açılışıyla taşınır (karşı 519)
+    # Subtest: ön koşul (devirsiz): 102.00 = −200, 108.00 = 300; Mutabakat yeşil
+    ok 1 - ön koşul (devirsiz): 102.00 = −200, 108.00 = 300; Mutabakat yeşil
+      ---
+      duration_ms: 32.538001
+      type: 'test'
+      ...
+    # Subtest: kuru koşunun bütün değişmezleri yeşil (tabanda: devirli-devirsiz 102.00 / 108.00 farkı)
+    not ok 2 - kuru koşunun bütün değişmezleri yeşil (tabanda: devirli-devirsiz 102.00 / 108.00 farkı)
+      ---
+      duration_ms: 3.907167
+      type: 'test'
+      location: '/dev/shm/d4a5-eski/eski/test/devir-d4a5-atanmamis.test.mjs:80:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + [
+        +   {
+        +     ayrinti: {
+        +       adet: 2,
+        +       farklar: [
+        +         {
+        +           anahtar: '102|102.00|',
+        +           beklenenMinor: -20000,
+        +           bulunanMinor: 0,
+        +           farkMinor: 20000,
+        +           hesap: '102'
+        +         },
+        +         {
+        +           anahtar: '108|108.00|',
+        +           beklenenMinor: 30000,
+        +           bulunanMinor: 0,
+        +           farkMinor: -30000,
+        +           hesap: '108'
+        +         }
+        +       ]
+        +     },
+        +     kod: 'devirli-devirsiz'
+        +   },
+        +   {
+        +     ayrinti: {
+        +       adet: 1,
+        +       farklar: [
+        +         {
+        +           anahtar: '519||',
+        +           beklenenMinor: 0,
+        +           bulunanMinor: 10000,
+        +           farkMinor: 10000,
+        +           hesap: '519'
+        +         }
+        +       ]
+        +     },
+        +     kod: 'devirli-devirsiz-bekleyen'
+        +   }
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0:
+          kod: 'devirli-devirsiz'
+          ayrinti:
+            farklar:
+              0:
+                anahtar: '102|102.00|'
+                hesap: '102'
+                beklenenMinor: -20000
+                bulunanMinor: 0
+                farkMinor: 20000
+              1:
+                anahtar: '108|108.00|'
+                hesap: '108'
+                beklenenMinor: 30000
+                bulunanMinor: 0
+                farkMinor: -30000
+            adet: 2
+        1:
+          kod: 'devirli-devirsiz-bekleyen'
+          ayrinti:
+            farklar:
+              0:
+                anahtar: '519||'
+                hesap: '519'
+                beklenenMinor: 0
+                bulunanMinor: 10000
+                farkMinor: 10000
+            adet: 1
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a5-eski/eski/test/devir-d4a5-atanmamis.test.mjs:82:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: takas başlatma reddedilmez (tabanda 409 'atanmamis-banka') ve ölçüm kancası OLMADAN biter
+    not ok 3 - takas başlatma reddedilmez (tabanda 409 'atanmamis-banka') ve ölçüm kancası OLMADAN biter
+      ---
+      duration_ms: 0.331403
+      type: 'test'
+      location: '/dev/shm/d4a5-eski/eski/test/devir-d4a5-atanmamis.test.mjs:85:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        takas başlatma: 409 {"ok":false,"error":"Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 102.00 Hesabı Atanmamış Eski Hareketler alacak yönünde 200,00 TL ve 108.00 Hesabı Atanmamış Eski Hareketler borç yönünde 300,00 TL. Hesabı atanmamış eski banka ve POS hareketlerinin bakiyesi programın bu sürümünde yeni yıla açılış olarak taşınamıyor; devredilirse yeni yılda kaybolur, bu yüzden devir başlatılmadı. Yapılacaklar: (1) Hesabı Atanmamış Eski Hareketler'de her banka hareketini “Bu Hesaba Ata” ile bir banka hesabına atayın; POS / kart hareketleri için “Bankaya Geçmiş Say” ya da “Kart Borcuna Aktar”ı kullanın. (2) Hareketler kilitli dönemdeyse önce Dönem Kilidi'ni bu hareketlerin tarihinden önceye çekin. (3) Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın. Gidilecek 
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a5-eski/eski/test/devir-d4a5-atanmamis.test.mjs:86:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yeni yılda: açılış Banka Fişi K+1, hesabı atanmamış alt hesaplara, karşı 500 rolü (defterde 519), devir izli
+    not ok 4 - yeni yılda: açılış Banka Fişi K+1, hesabı atanmamış alt hesaplara, karşı 500 rolü (defterde 519), devir izli
+      ---
+      duration_ms: 0.206962
+      type: 'test'
+      location: '/dev/shm/d4a5-eski/eski/test/devir-d4a5-atanmamis.test.mjs:90:3'
+      failureType: 'testCodeFailure'
+      error: 'devir yapıldı'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a5-eski/eski/test/devir-d4a5-atanmamis.test.mjs:91:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: devirli = devirsiz: Alt Hesap Mizanı 102.00 / 108.00, mizan, Hesabı Atanmamış toplamları, Banka Genel Bakış; Mutabakat yeşil
+    not ok 5 - devirli = devirsiz: Alt Hesap Mizanı 102.00 / 108.00, mizan, Hesabı Atanmamış toplamları, Banka Genel Bakış; Mutabakat yeşil
+      ---
+      duration_ms: 0.246989
+      type: 'test'
+      location: '/dev/shm/d4a5-eski/eski/test/devir-d4a5-atanmamis.test.mjs:107:3'
+      failureType: 'testCodeFailure'
+      error: 'devir yapıldı'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a5-eski/eski/test/devir-d4a5-atanmamis.test.mjs:108:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Ocak'ta hesapsız havale: iki dosyada aynı artış; Mutabakat yeşil
+    not ok 6 - Ocak'ta hesapsız havale: iki dosyada aynı artış; Mutabakat yeşil
+      ---
+      duration_ms: 0.161607
+      type: 'test'
+      location: '/dev/shm/d4a5-eski/eski/test/devir-d4a5-atanmamis.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: 'devir yapıldı'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a5-eski/eski/test/devir-d4a5-atanmamis.test.mjs:117:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Ocak'ta yeni banka hesabı (açılış 05.01.2027) + Kurulum Sihirbazı (Devir Kapanışı): iki dosyada aynı kapanış tutarı ve aynı sonuç
+    not ok 7 - Ocak'ta yeni banka hesabı (açılış 05.01.2027) + Kurulum Sihirbazı (Devir Kapanışı): iki dosyada aynı kapanış tutarı ve aynı sonuç
+      ---
+      duration_ms: 0.243562
+      type: 'test'
+      location: '/dev/shm/d4a5-eski/eski/test/devir-d4a5-atanmamis.test.mjs:128:3'
+      failureType: 'testCodeFailure'
+      error: 'devir yapıldı'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a5-eski/eski/test/devir-d4a5-atanmamis.test.mjs:129:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..7
+not ok 1 - D4a TUR 5 — 2a: hesabı atanmamış 102.00 / 108.00 bakiyesi yeni yıla K+1 açılışıyla taşınır (karşı 519)
+  ---
+  duration_ms: 3829.408022
+  type: 'suite'
+  location: '/dev/shm/d4a5-eski/eski/test/devir-d4a5-atanmamis.test.mjs:50:1'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 7
+# suites 1
+# pass 1
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4518.3123

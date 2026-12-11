@@ -1,0 +1,32 @@
+{
+  "ad": "kcse-birlesim-platform",
+  "komut": "node --test test/platform-tasinabilirlik.test.mjs",
+  "commit": "70c7fa99037c9fb2c03da9cb6aebbc1268d3e6e3",
+  "dal": "claude/epic-thompson-w0lc2l",
+  "kirli": 381,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T10:52:41.682Z",
+  "sure_sn": 3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 6,
+    "gecen": 6,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-04/kcse-birlesim-platform.log",
+  "klasor": "/home/user/ofis---y-netimi",
+  "ham_cikti_sha256": "bb4a00d478d35750124384c6072eec83728f6002f97ee0373956f1ecdc0173a7",
+  "ham_cikti_bayt": 1940
+}

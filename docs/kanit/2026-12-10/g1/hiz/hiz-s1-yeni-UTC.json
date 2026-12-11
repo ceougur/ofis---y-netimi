@@ -1,0 +1,103 @@
+{
+ "load": "1.29 1.98 3.67",
+ "olcum": {
+  "cariListesi": {
+   "status": 200,
+   "ms": [
+    1233,
+    485,
+    466
+   ],
+   "medyan": 485,
+   "donguEnCok": 1224,
+   "ozet": "34f888a6208b3833",
+   "satir": 300,
+   "url": "/api/workspace/accounts"
+  },
+  "cariKarti": {
+   "status": 200,
+   "ms": [
+    131,
+    117,
+    112
+   ],
+   "medyan": 117,
+   "donguEnCok": 129,
+   "ozet": "824dcc8a4e93a23e",
+   "satir": null,
+   "url": "/api/workspace/accounts/account-7377c48f-b750-41f3-a39e-61a732935357"
+  },
+  "cariEkstre": {
+   "status": 200,
+   "ms": [
+    114,
+    112,
+    115
+   ],
+   "medyan": 114,
+   "donguEnCok": 0,
+   "ozet": "8ea013ffa995d337",
+   "satir": 111,
+   "url": "/api/workspace/report-center/cari-ekstre?from=2026-01-01&to=2026-12-31&account=account-7377c48f-b750-41f3-a39e-61a732935357"
+  },
+  "cariMizani": {
+   "status": 200,
+   "ms": [
+    1062,
+    964,
+    981
+   ],
+   "medyan": 981,
+   "donguEnCok": 1059,
+   "ozet": "7c33b5b4b0bf3286",
+   "satir": 200,
+   "url": "/api/workspace/report-center/mizan?from=2026-01-01&to=2026-12-31"
+  },
+  "planKarti": {
+   "status": 200,
+   "ms": [
+    3,
+    2,
+    1
+   ],
+   "medyan": 2,
+   "donguEnCok": 0,
+   "ozet": "278bc42648f878a9",
+   "satir": null,
+   "url": "/api/workspace/plans/plan-c5e883ca-b439-44c4-8203-dcdc1ee40085"
+  },
+  "alacakYaslandirma": {
+   "status": 200,
+   "ms": [
+    1536,
+    1465,
+    1376
+   ],
+   "medyan": 1465,
+   "donguEnCok": 0,
+   "ozet": "20320c71be81f300",
+   "satir": 200,
+   "url": "/api/workspace/report-center/alacak-yaslandirma"
+  },
+  "mutabakatTam": {
+   "status": 200,
+   "ms": [
+    5316,
+    5200,
+    5006
+   ],
+   "medyan": 5200,
+   "donguEnCok": 5008,
+   "ozet": "b301a0f7c382b913",
+   "satir": null,
+   "url": "/api/workspace/ledger/integrity?full=1"
+  }
+ },
+ "veri": {
+  "cari": "account-7377c48f-b750-41f3-a39e-61a732935357",
+  "kart": "plan-c5e883ca-b439-44c4-8203-dcdc1ee40085",
+  "yuklenenKart": 0,
+  "eskiKuralBolge": 0
+ },
+ "loadSon": "1.17 1.89 3.59"
+}

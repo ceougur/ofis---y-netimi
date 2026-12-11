@@ -1,0 +1,9 @@
+#!/bin/bash
+# D4a TUR 11 — tek koşu: kos.sh <ad> <kök> <TZ> <komut...>  (kanıt KANIT_DIR'e; yük kilidi; lisans yok; TMPDIR bellekte)
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+AD=$1; KOK=$2; TZV=$3; shift 3
+mkdir -p /dev/shm/d4a11-tmp $SP/d4a11/kanit
+cd "$KOK" || exit 1
+export HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/d4a11-tmp PLAYWRIGHT_BROWSERS_PATH=$SP/pw-1194 LANG=tr_TR.UTF-8 TZ=$TZV KANIT_DIR=${KANIT_DIR:-$SP/d4a11/kanit}
+echo "yük $(cut -d' ' -f1-3 /proc/loadavg) · $(date -u +%H:%M:%S) · $AD · $KOK · TZ=$TZV"
+bash $SP/yuk-kilit.sh node /home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb/tools/kanit.mjs kos "$AD" -- "$@"

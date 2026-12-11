@@ -1,0 +1,116 @@
+{
+ "ad": "s184b-b18-karsi-yonlu-mahsup-devirsiz",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "af1": [
+     {
+      "fatura": "F1",
+      "kalan": 120000,
+      "tarih": "2026-11-10",
+      "vade": "2026-12-10"
+     },
+     {
+      "fatura": "A1",
+      "kalan": -60000,
+      "tarih": "2027-01-05",
+      "vade": "2027-01-20"
+     }
+    ],
+    "af1b": [
+     {
+      "fatura": "F1",
+      "kalan": 60000,
+      "tarih": "2026-11-10",
+      "vade": "2026-12-10"
+     }
+    ],
+    "af3": [
+     {
+      "fatura": "F3",
+      "kalan": 100000,
+      "tarih": "2026-11-15",
+      "vade": "2026-11-30"
+     },
+     {
+      "fatura": "A3",
+      "kalan": -40000,
+      "tarih": "2027-01-05",
+      "vade": "2027-01-15"
+     }
+    ],
+    "af3b": [
+     {
+      "fatura": "F3",
+      "kalan": 60000,
+      "tarih": "2026-11-15",
+      "vade": "2026-11-30"
+     }
+    ],
+    "ak1b": [
+     {
+      "k": "fatura:F1",
+      "kalan": 60000,
+      "tarih": "2026-11-10",
+      "tur": "fatura",
+      "vade": "2026-12-10"
+     }
+    ],
+    "ak3b": [
+     {
+      "k": "fatura:F3",
+      "kalan": 60000,
+      "tarih": "2026-11-15",
+      "tur": "fatura",
+      "vade": "2026-11-30"
+     }
+    ],
+    "g1": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 60000,
+       "kalem": "fatura:F1",
+       "vade": "2026-12-10"
+      }
+     ],
+     "gecikmis": 60000,
+     "supheli": 0,
+     "tarih": "2027-01-25"
+    },
+    "g3": {
+     "cari": "C3",
+     "detay": [
+      {
+       "kalan": 60000,
+       "kalem": "fatura:F3",
+       "vade": "2026-11-30"
+      }
+     ],
+     "gecikmis": 60000,
+     "supheli": 0,
+     "tarih": "2027-01-25"
+    }
+   },
+   "redler": []
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

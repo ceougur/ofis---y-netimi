@@ -1,0 +1,17 @@
+kod /dev/shm/ana-a12-hizeski · TZ UTC · yük 1.38 2.83 3.12
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+devirsiz-genelBakis: 200 · ms 10570 / 135 / 133 (medyan 135) · döngü en çok 10570 · özet 8ab25614a7a78741 · satır null
+devirsiz-cariDetay: 200 · ms 182 / 176 / 171 (medyan 176) · döngü en çok 174 · özet 45e6c163a4b37ca5 · satır null
+devirsiz-evrakKarti: 200 · ms 4 / 2 / 1 (medyan 2) · döngü en çok 0 · özet 4df2685c06984dbf · satır null
+mahsup: 51 ay yazıldı
+onIzleme2 done 16126 ms · DURDURUR []
+kuru koşu done 46672 ms · kırmızı değişmez YOK
+onIzleme3 done 13400 ms · DURDURUR []
+takas done 43823 ms · ""
+yeni yıl Mutabakat 2232 ms: 92 / 92
+devirli-genelBakis: 200 · ms 625 / 37 / 35 (medyan 37) · döngü en çok 624 · özet 7078d74b5ed53d73 · satır null
+devirli-cariDetay: 200 · ms 13 / 12 / 9 (medyan 12) · döngü en çok 0 · özet f47c7b3277e0f8cb · satır null
+devirli-evrakKarti: 200 · ms 2 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 427e83302763fe24 · satır null
+devirli-cariTuru: 409 devir-account-type · ms 3 · döngü en çok 0
+devirli-sifirla: 200 · ms 650 · döngü en çok 0 · kilit  · vat 3 · 
+yük (sonda) 1.55 1.89 2.55

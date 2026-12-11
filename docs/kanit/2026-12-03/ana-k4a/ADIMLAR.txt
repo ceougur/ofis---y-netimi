@@ -1,0 +1,66 @@
+06:49 PARÇA Y başladı · yük 1.22 2.48 2.30
+06:49 k4a-yeni-UTC çıkış 0 · [kanit] k4a-yeni-UTC: GEÇTİ · çıkış 0 · 3/3 geçti, 0 başarısız, 0 iptal, 0 atlanan
+06:49 k4a-yeni-Istanbul çıkış 0 · [kanit] k4a-yeni-Istanbul: GEÇTİ · çıkış 0 · 3/3 geçti, 0 başarısız, 0 iptal, 0 atlanan
+06:49 PARÇA Y bitti
+06:49 PARÇA YE başladı · yük 1.34 2.46 2.29
+06:49 kopya /dev/shm/k4a-eski = 814ee339f
+06:49 eski kopyaya yalnız iki YENİ dosya kondu (fikstür eski-kilit-yolu.mjs ESKİ hâliyle — ders 51)
+06:49 k4a-eski-UTC çıkış 1 · [kanit] k4a-eski-UTC: BAŞARISIZ (çıkış 1; 3 başarısız, 0 iptal) · çıkış 1 · 0/3 geçti, 3 başarısız, 0 iptal, 0 atlanan
+06:49 k4a-eski-Istanbul çıkış 1 · [kanit] k4a-eski-Istanbul: BAŞARISIZ (çıkış 1; 3 başarısız, 0 iptal) · çıkış 1 · 0/3 geçti, 3 başarısız, 0 iptal, 0 atlanan
+06:49 PARÇA YE bitti
+06:49 PARÇA D başladı · yük 2.22 2.61 2.34
+06:51 k4a-D-UTC çıkış 0 · [kanit] k4a-D-UTC: GEÇTİ · çıkış 0 · 124/124 geçti, 0 başarısız, 0 iptal, 0 atlanan
+06:53 k4a-D-Istanbul çıkış 0 · [kanit] k4a-D-Istanbul: GEÇTİ · çıkış 0 · 124/124 geçti, 0 başarısız, 0 iptal, 0 atlanan
+06:53 PARÇA D bitti
+06:53 YÜK YÜKSEK (6.52 5.34 3.60) — ERTELENDİ: MUT ve sonrası
+07:53 PARÇA MUT başladı · yük 1.56 1.38 1.38
+07:53 kopya /dev/shm/k4a-mut = 7295b589c
+07:54 k4a-mut-UTC çıkış 0 · [kanit] k4a-mut-UTC: GEÇTİ · çıkış 0 · 14/14 geçti, 0 başarısız, 0 iptal, 0 atlanan
+07:55 k4a-mut-Istanbul çıkış 0 · [kanit] k4a-mut-Istanbul: GEÇTİ · çıkış 0 · 14/14 geçti, 0 başarısız, 0 iptal, 0 atlanan
+07:55 PARÇA MUT bitti
+07:55 YÜK YÜKSEK (6.62 3.04 1.97) — ERTELENDİ: W ve sonrası
+08:34 PARÇA W başladı · yük 2.47 2.29 2.97
+08:35 k4a-e2e-UTC çıkış 0 · [kanit] k4a-e2e-UTC: GEÇTİ · çıkış 0 · 35/35 geçti, 0 başarısız, 0 iptal, 0 atlanan
+08:35 k4a-e2e-kf251-UTC çıkış 0 · [kanit] k4a-e2e-kf251-UTC: GEÇTİ · çıkış 0 · 12/12 geçti, 0 başarısız, 0 iptal, 0 atlanan
+08:35 k4a-e2e-bag251-UTC çıkış 0 · [kanit] k4a-e2e-bag251-UTC: GEÇTİ · çıkış 0 · 7/7 geçti, 0 başarısız, 0 iptal, 0 atlanan
+08:35 k4a-e2e-Istanbul çıkış 0 · [kanit] k4a-e2e-Istanbul: GEÇTİ · çıkış 0 · 35/35 geçti, 0 başarısız, 0 iptal, 0 atlanan
+08:35 k4a-e2e-kf251-Istanbul çıkış 0 · [kanit] k4a-e2e-kf251-Istanbul: GEÇTİ · çıkış 0 · 12/12 geçti, 0 başarısız, 0 iptal, 0 atlanan
+08:35 k4a-e2e-bag251-Istanbul çıkış 0 · [kanit] k4a-e2e-bag251-Istanbul: GEÇTİ · çıkış 0 · 7/7 geçti, 0 başarısız, 0 iptal, 0 atlanan
+08:35 PARÇA W bitti
+08:35 PARÇA WE başladı · yük 2.93 2.50 3.00
+08:39 k4a-e2e-eski-UTC çıkış 1 · [kanit] k4a-e2e-eski-UTC: BAŞARISIZ (çıkış 1; 10 başarısız, 0 iptal) · çıkış 1 · 6/16 geçti, 10 başarısız, 0 iptal, 0 atlanan
+08:39 PARÇA WE bitti
+08:39 PARÇA B başladı · yük 0.69 1.72 2.61
+08:39 kopya /dev/shm/k4a-dv = f6f9f6193
+08:44 k4a-B-eski-UTC çıkış 0
+08:48 k4a-B-yeni-UTC çıkış 0
+08:48 k4a-B fark UTC: 27 satır
+08:53 k4a-B-eski-Istanbul çıkış 0
+08:57 k4a-B-yeni-Istanbul çıkış 0
+08:57 k4a-B fark Istanbul: 27 satır
+08:57 PARÇA B bitti
+08:57 BITTI W WE B
+08:57 NOT: 08:39–08:57 B koşusu GEÇERSİZ — eski taraf ölçüm kilidini beklerken 300 sn sınırına takıldı (çıktı boş), betik çıkış kodunu yanlış yazdı; dosyalar gecersiz-B-0839/; betik düzeltildi (kilit dışta, sınır yalnız node'da, boş çıktı işaretlenir)
+08:57 PARÇA B başladı · yük 1.17 1.28 1.66
+09:00 k4a-B-eski-UTC çıkış 0 (32 satır)
+09:00 k4a-B-yeni-UTC çıkış 0 (36 satır)
+09:00 k4a-B fark UTC: 0 satır
+09:00 k4a-B-eski-Istanbul çıkış 0 (32 satır)
+09:00 k4a-B-yeni-Istanbul çıkış 0 (32 satır)
+09:00 k4a-B fark Istanbul: 0 satır
+09:00 PARÇA B bitti
+09:00 BITTI B
+09:36 PARÇA P8a başladı · yük 2.90 1.82 1.66
+09:53 k4a-tam-P8a çıkış 0 · [kanit] k4a-tam-P8a: GEÇTİ · çıkış 0 · 1810/1810 geçti, 0 başarısız, 0 iptal, 0 atlanan
+09:53 PARÇA P8a bitti
+09:53 YÜK YÜKSEK (5.39 4.46 3.57) — ERTELENDİ: P8b ve sonrası
+11:01 PARÇA P8b başladı · yük 2.26 3.14 3.71
+11:26 k4a-tam-P8b çıkış 0 · [kanit] k4a-tam-P8b: GEÇTİ · çıkış 0 · 1586/1586 geçti, 0 başarısız, 0 iptal, 0 atlanan
+11:26 PARÇA P8b bitti
+11:26 PARÇA P8c başladı · yük 3.55 4.43 4.31
+11:49 k4a-tam-P8c çıkış 0 · [kanit] k4a-tam-P8c: GEÇTİ · çıkış 0 · 1837/1837 geçti, 0 başarısız, 0 iptal, 0 atlanan
+11:49 PARÇA P8c bitti
+11:49 PARÇA P8d başladı · yük 3.55 3.60 3.76
+12:05 k4a-tam-P8d çıkış 0 · [kanit] k4a-tam-P8d: GEÇTİ · çıkış 0 · 1591/1591 geçti, 0 başarısız, 0 iptal, 0 atlanan
+12:05 PARÇA P8d bitti
+12:05 BITTI P8b P8c P8d

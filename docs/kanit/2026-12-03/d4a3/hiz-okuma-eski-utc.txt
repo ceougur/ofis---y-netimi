@@ -1,0 +1,43 @@
+kod /dev/shm/d4a3-eski · veri /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a3/hiz-veri-eski-utc · TZ UTC · yük (başta) 0.89 0.54 1.30
+(node:3841) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+açılış 24074 ms
+veri: 1484 cari, 102295 cari satırı, 34026 fatura, 13992 kart; en büyük cari account-d002cfb7-3833-49e3-bf65-2efc30940e4f (129 satır); en çok kartlı cari account-2754fed8-e0cc-4b52-b679-973952fecc98~99
+tur 1 · yük 1.35 0.73 1.33
+  Cari Listesi: 200 · 891 ms · olay döngüsü en çok 0 ms
+  Cari Listesi (tümü): 200 · 907.7 ms · olay döngüsü en çok 0 ms
+  Grup Özeti: 200 · 909 ms · olay döngüsü en çok 907.5 ms
+  cari kartı (en büyük): 200 · 185.5 ms · olay döngüsü en çok 0 ms
+  cari kartı (kartlı): 200 · 176 ms · olay döngüsü en çok 0 ms
+  ekstre (en büyük): 200 · 185.4 ms · olay döngüsü en çok 0 ms
+  Takvim (dues): 200 · 452.3 ms · olay döngüsü en çok 11.3 ms
+  Anlık Durum / Vade Takip: 200 · 1544.1 ms · olay döngüsü en çok 1528.8 ms
+  Geciken Taksit: 200 · 654.9 ms · olay döngüsü en çok 653.3 ms
+  mizan: 200 · 1614.5 ms · olay döngüsü en çok 0 ms
+  büyük defter: 200 · 3452.5 ms · olay döngüsü en çok 3449.8 ms
+  defter bütünlüğü (opening:519): 200 · 7834.6 ms · olay döngüsü en çok 7835 ms
+  KDV Özeti: 200 · 2377.6 ms · olay döngüsü en çok 0 ms
+  Alacak Yaşlandırma: 200 · 1985.2 ms · olay döngüsü en çok 0 ms
+  Açık Faturalar: 200 · 929.5 ms · olay döngüsü en çok 0 ms
+tur 2 · yük 1.66 0.85 1.35
+  Cari Listesi: 200 · 862.3 ms · olay döngüsü en çok 860.9 ms
+  Cari Listesi (tümü): 200 · 844.2 ms · olay döngüsü en çok 0 ms
+  Grup Özeti: 200 · 842.8 ms · olay döngüsü en çok 838.9 ms
+  cari kartı (en büyük): 200 · 160 ms · olay döngüsü en çok 0 ms
+  cari kartı (kartlı): 200 · 167.9 ms · olay döngüsü en çok 0 ms
+  ekstre (en büyük): 200 · 161.9 ms · olay döngüsü en çok 0 ms
+  Takvim (dues): 200 · 326.9 ms · olay döngüsü en çok 12 ms
+  Anlık Durum / Vade Takip: 200 · 1685.9 ms · olay döngüsü en çok 1672.5 ms
+  Geciken Taksit: 200 · 691.5 ms · olay döngüsü en çok 690 ms
+  mizan: 200 · 1834 ms · olay döngüsü en çok 0 ms
+  büyük defter: 200 · 3210.2 ms · olay döngüsü en çok 0 ms
+  defter bütünlüğü (opening:519): 200 · 7651.4 ms · olay döngüsü en çok 0 ms
+  KDV Özeti: 200 · 2127.2 ms · olay döngüsü en çok 0 ms
+  Alacak Yaşlandırma: 200 · 2013.5 ms · olay döngüsü en çok 0 ms
+  Açık Faturalar: 200 · 648.7 ms · olay döngüsü en çok 0 ms
+(node:3841) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  devir ön izleme: done · 19097.3 ms · olay döngüsü en çok 133.5 ms · ön denetim maddesi 1
+  takaslı devir: başlamadı 409 · 92.7 ms · olay döngüsü en çok 90.5 ms · {"ok":false,"error":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön  · kırmızı []
+yük (sonda) 1.31 0.87 1.34
+çıkış 0

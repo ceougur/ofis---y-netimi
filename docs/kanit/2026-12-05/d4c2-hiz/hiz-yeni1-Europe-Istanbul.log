@@ -1,0 +1,25 @@
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-ae0fbd09519f579f8 (yeni) · TZ Europe/Istanbul · yük 1.27 1.41 1.35
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+mahsup: 51 ay yazıldı
+ön izleme done 15619 ms · DURDURUR []
+takas done 44197 ms 
+seçilen: {"bigCustomer":"account-3a242abd-c8f7-43a7-842c-efa084fc8841","depositCheque":"cheque-8a418bed-9e57-4c29-85fa-9656b7f1c968","bigAccount":"account-caf2ff1d-4d85-4508-a41f-248ddfae844d","kalem":7}
+cekKarti: 200 · ms 4482 / 4 / 1 (medyan 4) · döngü en çok 4467 · özet 4fe435289e04638d
+cekListesi: 200 · ms 99 / 97 / 95 (medyan 97) · döngü en çok 95 · özet 35c7caa3233c789e
+secici: 200 · ms 4 / 2 / 1 (medyan 2) · döngü en çok 0 · özet ecbac7db25f29d46
+faturaListesi: 200 · ms 1 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 572dfbe7e2885ee3
+arsivCariDetay: 200 · ms 526 / 135 / 160 (medyan 160) · döngü en çok 152 · özet 7996df66a89141ee
+arsivFaturaListesi: 200 · ms 9916 / 570 / 550 (medyan 570) · döngü en çok 567 · özet 1d967651fc41ba93
+arsivGenelBakis: 200 · ms 2344 / 144 / 135 (medyan 144) · döngü en çok 2345 · özet 8ab25614a7a78741
+geriAlOnBilgi: 200 · ms 670 / 641 / 591 (medyan 641) · döngü en çok 9 · özet e1d47f6e0f827747
+devirYedekleri: 200 · ms 2 / 1 / 1 (medyan 1) · döngü en çok 0 · özet df62b43b57148b40
+arsivBilgi: 200 · ms 1 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 36ec75f303cde17c
+devirRaporu: 200 · ms 85 / 68 / 75 (medyan 75) · döngü en çok 42 · özet f9bb86648ae2544f
+devir Mutabakat 92 / 92 
+yenile-duzeltmesiz: başlat 2422 ms (döngü 409) · oturum ilk okuma 8552 ms · Bitir 61879 ms (döngü 140) · done 
+Yenile 1 açılış farkı: [] · Mutabakat 92 / 92 
+yenile-kasa-10: başlat 2294 ms (döngü 321) · oturum ilk okuma 8077 ms · Bitir 64038 ms (döngü 89) · done 
+Yenile 2 açılış farkı: ["kasa","fis"] · kasa farkı 10 · Mutabakat 92 / 92 
+yeniden açılış Mutabakat 92 / 92
+Geri Al: ön bilgi 643 ms · 5295 ms (döngü 827) · done · yedek 2026-12-05T01-53-32-693Z-devir-oncesi-2026 · devir satırı [] · Mutabakat 91 / 91 
+yük (sonda) 1.23 1.29 1.32

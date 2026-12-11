@@ -4,16 +4,19 @@
 // Excel'den toplu alım: bilinen kolonlar (ad, telefon, adres, kayıt tarihi, grup…) alanlara, kalan her kolon kartta
 // aynı adla "ek alan" olur; taksit sorulmaz. Toplu taksitlendirme: seçilen carilere tek seferde taksit kartı.
 // Hesap kuralı server/lib/accounts.mjs içinde (saf, testli); burada doğrulama, kayıt ve yetki vardır.
+import { assertNotDevirRow, devirRunOf } from "../lib/devir/kurallar.mjs";
+import { DEVIR_TARGETS, devirIletisi } from "../lib/devir/iletiler.mjs";
 import { createHash, randomUUID } from "node:crypto";
 import { methodInput } from "../lib/pay-method.mjs";
 import { doubtfulKeepOf, doubtfulSkipOf } from "../lib/doubtful-gl.mjs";
 import { negativeConfirmed } from "../lib/bank/module-ref.mjs";
 import { posMetaOf } from "../lib/bank/pos.mjs";
 import { doubtfulState, writeOffBalanceGuard } from "../lib/bank/doubtful.mjs";
-import { ACCOUNT_TYPES, TYPE_DEFAULT, accountLedger, accountTypeKey, balanceSide, classifyAccountType, closeDaySql, isAccountType, mapAccountHeaders, waivedOf, waivesSql } from "../lib/accounts.mjs";
+import { ACCOUNT_TYPES, TYPE_DEFAULT, accountLedger, accountTypeKey, balanceSide, classifyAccountType, closeDaySql, devirClosedAtK, isAccountType, isDevirCardEntry, mapAccountHeaders, waivedOf, waivesSql } from "../lib/accounts.mjs";
 import { createAccountLines } from "../lib/account-lines.mjs";
 import { itemNumbers, numberedLines, numbersOfPlans, planItemNumbers, withNo } from "../lib/plan-item-no.mjs";
-import { COLLECTION_LABELS, COLLECTION_WAYS, PERIOD_LABELS, addCollected, collectionsByAccount, emptyCollected, periodOf } from "../lib/account-collections.mjs";
+import { COLLECTION_LABELS, COLLECTION_WAYS, PERIOD_LABELS, addCollected, collectionsByAccount, emptyCollected, periodOf, withOpening } from "../lib/account-collections.mjs";
+import { NO_GROUP, matchesGroup } from "../lib/account-groups.mjs";
 import { HttpError, limited, ok, readJson, sendBuffer, text } from "../lib/http.mjs";
 import { matrixText, parseAmount, roundMoney } from "../lib/money.mjs";
 import { canUser } from "../lib/permissions.mjs";
@@ -25,6 +28,7 @@ import { statementData, statementFileName, statementPdf } from "../lib/statement
 import { readSheetMatrices } from "../lib/sheets.mjs";
 import { DUE_WINDOW } from "../lib/insight/dues.mjs";
 import { calendarState } from "../lib/obligation-queue.mjs";
+import { lockPrintOf } from "../lib/obligation-input.mjs";
 import { inferRolesByValues, findHeaderRow, sanitizeCell, validateRows } from "../lib/import-gate.mjs";
 import { buildXlsx } from "../lib/xlsx-write.mjs";
 import { ANONYMOUS_TCKN, RETAIL_NAME, classifyTaxId, isRetailName, isValidIban, isValidMersis, normalizeIban } from "../lib/tax-id.mjs";
@@ -200,7 +204,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       if (!target) return "İade bulunamadı (silinmiş)";
       return target.valid ? refundLabelOf(target) : `${refundLabelOf(target)} · ${target.type === "invoice" ? "iptal edildi" : "cariye yazılmıyor"}`;
     };
-    const entries = entriesOf(account.id).map(entry => ({ ...entry, doubtfulSkip: Number(entry.doubtfulSkip) === 1, ...normalOf(entry), editable: entry.source === "" && (manage || (entry.createdBy === user.id && entry.kind === "in")), ...(entry.kind === "in" && entry.method === "card" && cardIds.has(entry.finRef) ? { cardRefund: true } : {}), ...(entry.refundOf ? { refundLabel: refundText(entry.refundOf) } : {}) }));
+    // 2.5.2 D4a TUR 12 (D1 — BM-D4A10-1 (4)(5c)): devrin yazdığı açılış satırı (devir_run) düzenlenemez işaretli — ekranda Düzelt / Sil çıkmaz (başka yoldan gelen istek yine
+    // açık iletili 409 devir-row). Devirsiz dosyada (devir tabanı '') sorgu yok, yanıt AYNEN.
+    const devirRows = period?.devirBase?.() ? new Set(store.all("SELECT id FROM account_entries WHERE account_id = ? AND devir_run <> ''", account.id).map(row => row.id)) : null;
+    const entries = entriesOf(account.id).map(entry => ({ ...entry, doubtfulSkip: Number(entry.doubtfulSkip) === 1, ...normalOf(entry), editable: entry.source === "" && !devirRows?.has(entry.id) && (manage || (entry.createdBy === user.id && entry.kind === "in")), ...(entry.kind === "in" && entry.method === "card" && cardIds.has(entry.finRef) ? { cardRefund: true } : {}), ...(entry.refundOf ? { refundLabel: refundText(entry.refundOf) } : {}) }));
     const planList = plans()?.forAccount ? plans().forAccount(account.id, user) : [];
     const ledger = accountLedger(entries, planList);
     // 2.4.5 madde 6 (BAŞ MİMAR KARARI K6.2): elle Borç / Alacak ve Açılış Bakiyesi satırının Kalan'ı (TL, kuruşa yuvarlı) — fatura kapamasıyla aynı
@@ -210,6 +217,13 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     // Kalan haritası kartın "ekran eki"dir (entryStates; kuyruk bir kez kurulur, sonuç verilir): eki hata verirse cari kartı da hata verir (2.4.9 whatsapp-elle-alici §13 b).
     const remaining = tyk ? (invoiceModule().entryStates ? invoiceModule().entryStates(account.id, ledger.lines, tyk) : tyk.entries) : null;
     if (remaining) for (const entry of entries) if (isManualDue(entry)) entry.remaining = remaining.get(entry.id)?.remaining ?? roundMoney(Number(entry.amount) || 0);
+    // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d) (karar 28 = A "program bunu kayıtta yazar"): faturaya bağlı ödemenin kilit sınırıyla faturaya YAZILAMAYAN kısmı (tek borç sırası — lockCuts);
+    // hareket satırında kısa not. Yalnız varsa.
+    if (tyk?.invoices) {
+      const cuts = new Map();
+      for (const row of tyk.invoices.values()) for (const cut of row.lockCuts || []) if (cut.id) cuts.set(cut.id, roundMoney((cuts.get(cut.id) || 0) + (Number(cut.amount) || 0)));
+      if (cuts.size) for (const entry of entries) if (cuts.has(entry.id)) entry.lockCut = cuts.get(entry.id);
+    }
     // Birleşik tur 8 (S142 = A): özetin durum etiketi, geciken taksit sayısı ve sıradaki taksiti de kart penceresinin görünümünden (routes/plans.mjs queueSummaryOf); kartın kendi
     // hesabı totals.ownPaid / ownRemaining'de durur.
     const shownOf = shown && tyk && plans()?.queueSummaryOf ? plan => plans().queueSummaryOf(plan, tyk) : () => null;
@@ -300,7 +314,6 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   };
   // Arama ve kart süzgeci (listede ve seçici aramasında AYNI kural): durum, tür, grup, alt grup ve arama metni (ad, not, adres, grup, ek
   // alanlar; telefon ve VKN/TCKN rakamla; Cari No tam). Bakiyeye bakmaz.
-  const NO_GROUP = "__none";
   const searchOf = q => {
     const needle = String(q || "").toLocaleLowerCase("tr-TR").trim();
     return { needle, numbers: needle.replace(/\D/g, "") };
@@ -309,8 +322,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     if (status !== "all" && row.status !== status) return false;
     if (type && row.type !== type) return false;
     // 2.5.1 Mİ-2: "Grupsuz" / "Alt Grupsuz" (Grup Özeti satırından): görünen grubu olmayan cari (grubu silinmişse de — listede "Grupsuz" yazar).
-    if (group === NO_GROUP ? Boolean(row.groupName) : group && row.groupId !== group) return false;
-    if (subgroup === NO_GROUP ? Boolean(row.subgroupName) : subgroup && row.subgroupId !== subgroup) return false;
+    // 2.5.2 Mİ-2 (d): kural TEK yerde (lib/account-groups.mjs) — Rapor Merkezi'nin Grup / Alt Grup süzgeci de onu kullanır.
+    if (!matchesGroup(row, { group, subgroup })) return false;
     if (needle) {
       // Ek alanlar ham JSON metninde aranır (200 bin caride her satırı ayrıştırmadan); ad, not, adres, grup ayrıca.
       const hay = `${row.name} ${row.note} ${row.address} ${row.city} ${row.district} ${row.taxOffice} ${row.email} ${row.groupName} ${row.subgroupName} ${row.caseTitle} ${row.fieldsJson}`.toLocaleLowerCase("tr-TR");
@@ -326,6 +339,51 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   // 2.5.0 Ç5-B: mutabakat kapısının ve Mutabakat Testi'nin list() çağrıları (ids ile ya da iç kimlikle — routes/ledger.mjs expected "ledger", lib/integrity.mjs
   // "integrity") TYK HESAPLAMAZ (tasarım §3 madde 12; her para yazımının kapısı yavaşlamasın). Gecikmiş alanları orada eski (taksit) değeriyle kalır, kullanılmaz.
   const GATE_USERS = new Set(["ledger", "integrity"]);
+  function assertTypeFree(previous, type) {
+    if (!store.all("PRAGMA table_info(account_entries)").some(column => column.name === "devir_run")) return;
+    const row = store.get("SELECT devir_run AS run, date FROM account_entries WHERE account_id = ? AND devir_run <> '' ORDER BY date LIMIT 1", previous.id);
+    if (!row) return;
+    const labels = { customer: "Müşteri", supplier: "Tedarikçi", other: "Diğer" };
+    const year = String(Number(String(row.date).slice(0, 4)) - 1);
+    const ileti = devirIletisi({
+      kod: "devir-account-type",
+      seviye: "durdurur",
+      baslik: "Devirli Carinin Türü Değiştirilemez",
+      neOldu: `${previous.name} carisinin ${year} yılından devreden açılış bakiyesi var (yıl sonu devri); türü ${labels[previous.type] || previous.type} olarak devredildi`,
+      neden: `Tür ${labels[type] || type} olursa devreden bakiye ana defterde başka bir cari hesabına geçer ve arşivdeki ${year} kapanışıyla eşleşmez`,
+      neYapmali: ["Bu carinin türünü değiştirmeyin; farklı türde çalışacaksanız yeni bir cari açın", `Türün ${year} yılında da farklı olması gerekiyorsa yönetici Yıl Sonu Devri'nden devri geri alıp türü düzelttikten sonra yeniden devretmeli`],
+      nereye: DEVIR_TARGETS.cari,
+      guvence: "Verileriniz değişmedi",
+    });
+    throw new HttpError(409, ileti.metin, { code: "devir-account-type", ileti });
+  }
+  // 2.5.2 KTA-HAZIR — KS36-2 = A (kullanıcı 05.12.2026 07:14 UTC, AYNEN: "önerini uygula"): devirde satırı yazılmamış (K bakiyesi 0, açık kalemi yok) ama devredilmiş yılda hareketi
+  // olan cari — izi yeni yıl dosyasında yalnız devrin arşiv başvurusunda (lib/devir/apply.mjs 1b). YALNIZ tür değiştirme reddi okur: movedThrough (silme / geri yükleme / kilit izi —
+  // lockedSince) DEĞİŞMEZ. Tablo yoksa (göç 59'dan önceki dosya — devirli olamaz) işaret yok.
+  function devirTypeMarked(accountId) {
+    if (!store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'archive_refs'")) return false;
+    return Boolean(store.get("SELECT 1 AS found FROM archive_refs WHERE src_table = 'accounts' AND src_id = ? AND field = 'type' LIMIT 1", accountId));
+  }
+  function assertTypeDevirBase(previous, type) {
+    const base = period?.devirBase?.() || "";
+    if (!base || !(movedThrough(previous.id, base) || devirTypeMarked(previous.id))) return;
+    const labels = { customer: "Müşteri", supplier: "Tedarikçi", other: "Diğer" };
+    const year = base.slice(0, 4);
+    const ileti = devirIletisi({
+      kod: "devir-account-type",
+      seviye: "durdurur",
+      baslik: "Devirli Carinin Türü Değiştirilemez",
+      neOldu: `${previous.name} carisinin devredilmiş ${year} yılında (${dayText(base)} ve öncesi) kaydı var; ${year} yılı ${dayText(base)} tarihinde yıl sonu devriyle arşive ayrıldı ve cari ${labels[previous.type] || previous.type} türüyle devredildi`,
+      neden: `Tür ${labels[type] || type} olursa bu carinin ${year} kayıtları ana defterde başka bir cari hesabına geçer ve arşivdeki ${year} kapanışıyla eşleşmez`,
+      neYapmali: ["Bu carinin türünü değiştirmeyin; farklı türde çalışacaksanız yeni bir cari açın", `Türün ${year} yılında da farklı olması gerekiyorsa yönetici Yıl Sonu Devri'nden devri geri alıp türü düzelttikten sonra yeniden devretmeli`],
+      nereye: DEVIR_TARGETS.cari,
+      guvence: "Verileriniz değişmedi",
+    });
+    throw new HttpError(409, ileti.metin, { code: "devir-account-type", ileti });
+  }
+  // KTA-X: devir POS izi sütunu (göç 62 devir_role) var mı — bir kez okunur.
+  let posTraceColumn = null;
+  const posTraceReady = () => (posTraceColumn ??= store.all("PRAGMA table_info(account_entries)").some(column => column.name === "devir_role"));
   function list(user, { q = "", group = "", subgroup = "", type = "", status = "active", balance = "all", sort = "no", plan = "", ids = null, withOverdue = null, period = "", from = "", to = "", paid = false } = {}) {
     const only = ids ? JSON.stringify([...ids]) : null;
     // 2.5.1 Mİ-2: dönem verilmişse carilerin o dönemdeki tahsilatı (lib/account-collections.mjs — 'Cari Bazında Tahsilat' raporunun tanımı, toplu SQL). Dönem yoksa
@@ -347,7 +405,32 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       if (!sums.has(row.accountId)) sums.set(row.accountId, { debt: 0, credit: 0, in: 0, out: 0 });
       sums.get(row.accountId)[row.kind] = Number(row.amount) || 0;
     }
+    // KTA-X (S-D4A11-2 = A; BM-D4A13-1 (1)): K'de bankaya geçmemiş POS kaydının yeni yılda kalan ≤K izi (devir_role 'pos' — lib/devir/apply.mjs keepPosTrace) carinin bakiyesine GİRMEZ
+    // (tahsilat K bakiyesinde, carinin devir açılışında). Kısmi dizinle ayrı okunup düşülür (idx_account_entries_devir_role; devirsiz dosyada boş — ana sorgu AYNEN).
+    if (sums.size && posTraceReady()) {
+      for (const row of only ? store.all("SELECT account_id AS accountId, kind, SUM(amount) AS amount FROM account_entries WHERE devir_role <> '' AND devir_role = 'pos' AND account_id IN (SELECT value FROM json_each(?)) GROUP BY account_id, kind", only) : store.all("SELECT account_id AS accountId, kind, SUM(amount) AS amount FROM account_entries WHERE devir_role <> '' AND devir_role = 'pos' GROUP BY account_id, kind")) {
+        const sum = sums.get(row.accountId);
+        if (sum) sum[row.kind] = roundMoney((Number(sum[row.kind]) || 0) - (Number(row.amount) || 0));
+      }
+    }
     const planMap = plans()?.summariesByAccount ? plans().summariesByAccount(ids, { queue: tykAll }) : new Map();
+    // 2.5.2 D4a TUR 3 (BM-D4A2-1 (1); tasarım d4a3 §2): devir kartı (açılış izi `devir-<yıl>-kart-`, lib/accounts.mjs isDevirCardEntry) carinin bakiyesine accountLedger'daki gibi girer —
+    // kartın K'deki kalanı devrin net satırında: kart toplamı borç değil, devir açılışı alacak değil (yalnız K sonrası tahsilatlar); K'de kapanmış kartın kalanı da devrin satırlarında (vazgeçme yok).
+    // Birincil anahtar aralığıyla okunur (devirsiz dosyada boş; tarama yok).
+    const devirOpenings = new Map();
+    for (const entry of store.all("SELECT id, plan_id AS planId, amount, date, opening FROM plan_entries WHERE id >= 'devir-' AND id < 'devir.' AND opening = 1 AND kind = 'in'")) if (isDevirCardEntry(entry)) devirOpenings.set(entry.planId, entry);
+    // 2.5.2 D4a TUR 10 — İş 1 (7a; BM-D4A9-4 (3)): devir kartında kalan Excel açılışı (K'den SONRA yüklenmiş, Kayıt Tarihi ≤ K — yeni yılda yalnız Tahsilat okumaları için İZ) K'de ödenmiş
+    // sayılıp devrin net satırına girdi (devir/plan-reader.mjs cardsAt excelIzMinor) — accountLedger'daki gibi carinin bakiyesine ikinci kez alacak yazılmaz (lib/accounts.mjs izCredit). Yalnız devir
+    // kartı olan dosyada okunur (devirsiz dosyada sorgu yok).
+    const devirIz = new Map();
+    if (devirOpenings.size) for (const row of store.all("SELECT e.plan_id AS planId, SUM(e.amount) AS amount FROM plan_entries e JOIN plans p ON p.id = e.plan_id WHERE e.plan_id IN (SELECT value FROM json_each(?)) AND e.opening = 1 AND e.kind = 'in' AND NOT (e.id >= 'devir-' AND e.id < 'devir.') AND COALESCE(p.import_id, '') <> '' AND COALESCE(p.covers_balance, 0) = 0 GROUP BY e.plan_id", JSON.stringify([...devirOpenings.keys()]))) devirIz.set(row.planId, roundMoney(Number(row.amount) || 0));
+    // KTA-X: devir kartının bekleyen POS izi (açılıştan önce tarihli, açılış olmayan satır — lib/accounts.mjs posIz ile AYNI tanım) da carinin bakiyesine ikinci kez girmez.
+    if (devirOpenings.size) {
+      for (const row of store.all("SELECT e.plan_id AS planId, e.kind, e.amount, e.date FROM plan_entries e WHERE e.plan_id IN (SELECT value FROM json_each(?)) AND e.opening = 0 AND e.date < ?", JSON.stringify([...devirOpenings.keys()]), [...devirOpenings.values()].reduce((max, entry) => (String(entry.date) > max ? String(entry.date) : max), ""))) {
+        if (String(row.date) >= String(devirOpenings.get(row.planId)?.date || "")) continue;
+        devirIz.set(row.planId, roundMoney((devirIz.get(row.planId) || 0) + (row.kind === "out" ? -1 : 1) * (Number(row.amount) || 0)));
+      }
+    }
     // 2.3.0 İz 1.6 (plan §3.11b/5): cari başına açık şüpheli alacak (TL) — listede "Şüpheli" rozeti, ANLIK DURUM alacak toplamında ayrı satır.
     // Şüpheli hiç kullanılmamışsa tek sorgu, boş (lib/bank/doubtful.mjs doubtfulOpenByAccount).
     // TEK ADAY HIZ (t3hiz): ids'li çağrıda (kartın bakiye / sınır okuması, yazım yanıtı) yalnız o carilerin şüphelisi — önceden her çağrıda bütün şirketin ayırıcısı koşuyordu.
@@ -373,9 +456,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       for (const plan of accountPlans) {
         const total = roundMoney(Number(plan.total) || 0);
         const paid = roundMoney(Number(plan.totals.paid) || 0);
-        planDebit += plan.coversBalance ? 0 : total;
+        const devirOpening = devirOpenings.get(plan.id);
+        planDebit += plan.coversBalance || devirOpening ? 0 : total;
         // 2.5.0 Ç7b tur 3b: kapalı kartın düşülen kalanı TEK yardımcıdan (eski kuralda paid + max(0, tutar − paid) = bugünkü max(tutar, paid); Borçta Kalsın'da 0).
-        planCredit += paid + waivedOf(plan, paid);
+        planCredit += devirOpening ? paid - roundMoney(Number(devirOpening.amount) || 0) - (devirIz.get(plan.id) || 0) + (devirClosedAtK(plan, devirOpening) ? 0 : waivedOf(plan, paid)) : paid + waivedOf(plan, paid);
         if (plan.status !== "closed") {
           // S129 = A: "Taksitten Kalan" (liste, PDF, Excel) kart penceresinin Kalan'ıyla aynı — kullanıcı isteğinde kuyruktan; iç çağıranlarda (kuyruk okunmaz) kartın kendi hesabı.
           const view = tykAll && plans()?.shownTotalsOf ? plans().shownTotalsOf(plan, tykAll.get(row.id)) : null;
@@ -413,8 +497,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       const activePlans = accountPlans.filter(item => item.status !== "closed").length;
       if (plan === "none" && activePlans) continue;
       if (plan === "has" && !activePlans) continue;
-      const collected = collections ? collections.get(row.id) || emptyCollected() : null;
-      // "Bu Dönemde Ödeme Yapanlar": dönemde tahsilatı olan (beş yol + Diğer; Excel'den gelen önceden ödenen tek başına ödeme sayılmaz).
+      // 2.5.2 S-BKT2-1 = A (kullanıcı 03.12.2026 11:15 UTC): carinin Tahsilat'ı Excel'den gelen açılışı (Önceden Ödenen) İÇERİR (lib/account-collections.mjs withOpening —
+      // Grup Özeti ile TEK kural); satır, kart, TOPLAM, "Tahsilat · N cari", PDF / Excel / Yazdır bu sayıyı okur. 'Önceden Ödenen (Açılış)' kırılım olarak kalır.
+      const collected = collections ? withOpening(collections.get(row.id) || emptyCollected()) : null;
+      // "Bu Dönemde Ödeme Yapanlar": dönemde tahsilatı olan (beş yol + Diğer + Excel'den gelen önceden ödenen — yalnız açılışı olan cari de görünür; S-BKT2-1 = A).
       if (collections && paid && !(collected.total > 0.005)) continue;
       totals.count += 1;
       if (collected) {
@@ -568,6 +654,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       return { ...row, subgroups: real.length ? [...real, ...(rest ? [rest] : [])] : [] };
     });
     if (none.count) groups.push({ ...none, subgroups: [] });
+    // 2.5.2 S-GRT-1 = A (kullanıcı 03.12.2026 05:55 UTC) + S-BKT2-1 = A (kullanıcı 03.12.2026 11:15 UTC): Grup Özeti'nin (ve onu okuyan 'Grup Bazında Tahsilat ve Gecikme'
+    // raporunun) Tahsilat'ı ve TOPLAM'ı Excel'den gelen açılışı (Önceden Ödenen) İÇERİR; 'Önceden Ödenen (Açılış)' kırılım sütunu (kırılımların toplamı = Tahsilat). Açılış
+    // list()'te (cari başına, lib/account-collections.mjs withOpening — TEK kural) katılır; burada yalnız Liste'nin sayıları toplanır → Grup Özeti satırı = o gruba süzülmüş
+    // Liste kartı (Tahsilat ve "Tahsilat · N cari"), "Bu Dönemde Ödeme Yapanlar" işaretli / işaretsiz TOPLAM aynı (yalnız açılışı olan cari süzgeçte de var — BKT-2 dar kontrolü ORTA-2).
     const totals = { count: data.totals.count, balance: data.totals.balance, planRemaining: data.totals.planRemaining, overdue: data.totals.overdue, overdueCount: data.totals.overdueCount, lateInstallments: lateInstallments.value, collected: data.totals.collected, collectedCount: data.totals.collectedCount };
     return { groups, totals, period: data.period, canManage: data.canManage, today: data.today };
   }
@@ -775,6 +865,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const next = dueInput(body, { kind: opening.kind, date: opening.date, previous: opening, fields: OPENING_DUE_FIELDS, what: "açılış bakiyesinin" });
     if (next.dueDate === opening.dueDate && next.expectedDate === opening.expectedDate) return false;
     period?.assertOpen(opening.date, "Açılış bakiyesi");
+    // 2.5.2 D4a tur 2 (BM-DKDV (2); eksik yol): devrin yazdığı açılış satırının (devir_run) vadesi / beklenen tarihi bu formdan değişmez — tek borç sırasındaki yeri devrin planından.
+    assertNotDevirRow({ devirRun: devirRunOf(store, "account_entries", opening.id) }, { what: "Açılış bakiyesinin vadesi", date: opening.date });
     store.run("UPDATE account_entries SET due_date = ?, expected_date = ?, updated_by = ?, updated_at = ? WHERE id = ?", next.dueDate, next.expectedDate, user.id, now(), opening.id);
     audit(user, "account.entry.due", opening.id, { accountId, previous: { dueDate: opening.dueDate, expectedDate: opening.expectedDate }, ...next });
     return true;
@@ -815,6 +907,16 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       if (wantedRef && wantedRef !== previous.refNo && store.get("SELECT 1 AS found FROM accounts WHERE deleted_at IS NULL AND ref_no = ? AND id <> ?", wantedRef, previous.id)) throw new HttpError(409, `${wantedRef} numarası başka bir caride kullanılıyor.`);
       // Görünen grup adları birleştirilmez: grup boşaltılınca eski adla yeniden açılmasın.
       const input = accountInput({ ...previous, groupName: "", subgroupName: "", ...body }, user, previous);
+      // 2.5.2 D4a tur 2 (S-D4A1-1 = A): devirle açılış bakiyesi gelmiş carinin türü değişmez — devrin satırı arşivdeki yılın kontrol hesabından (120 / 320 / 336) geldi; tür değişirse
+      // yeni yılın açılışı başka hesaba kayar, arşivin kapanışıyla eşleşmez. DEVİR NEDEN DURDU düzeni (dört alan gövdede).
+      // 2.5.2 D4a TUR 9 (BULGU-1, BM-D4A2345-EKRAN): devir denetimi kilit denetiminden ÖNCE — devirli dosyada kilit K'de (devir tabanı) ve devirle gelen kartın Kayıt Tarihi ≤K olduğundan
+      // kilit iletisi ("… Gerekirse yönetici dönem kilidini açmalı.") önce çıkıyordu; kilit devir tabanının altına inemediği için kullanıcı çıkmaza düşüyordu. Devirsiz dosyada devir satırı
+      // yok → assertTypeFree hiçbir şey yapmaz, sıra ve ileti AYNEN.
+      if (input.type !== previous.type) assertTypeFree(previous, input.type);
+      // 2.5.2 D4a TUR 12 (DK B7 devir yanı — BM-D4A10-1 (4)(5b)): devir açılış satırı ALMAMIŞ ama devredilmiş yılda (≤ devir tabanı) hareketi / kartı olan cari (örn. KAPALI
+      // taksit kartlı cari) de devir cümlesini alır — kilit cümlesi ("… yönetici dönem kilidini açmalı") kilit devir tabanının altına inemediği için çıkmazdı. Devirsiz dosyada
+      // taban '' → denetim yok, sıra ve ileti AYNEN.
+      if (input.type !== previous.type) assertTypeDevirBase(previous, input.type);
       // v2.0.26 (A3): kapanmış dönemde hareketi olan carinin türü değişmez (kilitli mizanda 120/320/336 sınıfı kayardı).
       if (input.type !== previous.type) assertUnlocked(previous.id, "türü değiştirilemez");
       // Yargıç 2.3.0 #5 (15.10.2026; kabul K2 yalnız müşteri): şüpheli alacak kaydı olan carinin türü değişmez (128 satırları 320/336'ya kayardı).
@@ -868,6 +970,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   function lockedSince(accountId) {
     const lock = period?.lockedUntil?.() || "";
     if (!lock) return "";
+    return movedThrough(accountId, lock) ? lock : "";
+  }
+  // Carinin verilen gün ve öncesinde hareketi var mı (lockedSince'in tanımı; 2.5.2 D4a TUR 12'de devir tabanı denetimi de aynı tanımı kullanır).
+  function movedThrough(accountId, lock) {
     const hit = store.get(
       `SELECT 1 AS found WHERE EXISTS (SELECT 1 FROM account_entries WHERE account_id = ?1 AND date <= ?2)
           OR EXISTS (SELECT 1 FROM plans p WHERE p.account_id = ?1 AND p.deleted_at IS NULL
@@ -878,7 +984,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
                             OR (${waivesSql("p")} AND ${closeDaySql("p")} <= ?2)))`,
       accountId, lock,
     );
-    return hit ? lock : "";
+    return Boolean(hit);
   }
   /**
    * 2.4.3 (keşif A5): cari silinemiyorsa nedeni ({ message, extra }), silinebiliyorsa null. Silme ucu bununla 409 verir; cari kartı (detail)
@@ -888,10 +994,31 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
    * (BAŞ MİMAR YORUMU Y1: silmedeki eski account-has-invoices / account-bank-linked / account-doubtful-open / period-locked kalktı). İleti Pasife Al önerir;
    * eski "önce kartları / stok hareketlerini silin" yönlendirmesi yok (gerçek işlem cariyi silmek için silinmez).
    */
+  // KTA-2 (g): devredilmiş yılda hareketi olan (yeni yılda satırı olmayan) carinin silme reddi — dört alan (lib/devir/iletiler.mjs devirIletisi).
+  function devirliCariSilmeIletisi(account, years, passive) {
+    const yearText = years.length > 1 ? `${years.slice(0, -1).join(", ")} ve ${years.at(-1)} yıllarında` : `${years[0]} yılında`;
+    return devirIletisi({
+      kod: "devir-account-delete",
+      seviye: "durdurur",
+      baslik: "Devredilmiş Yılda Kaydı Olan Cari Silinmez",
+      neOldu: `${account.name} carisinin ${yearText} kaydı var; o yılın kayıtları yıl sonu devriyle arşive taşındığı ve bakiyesi sıfır devrettiği için yeni yılda hareketi görünmüyor`,
+      neden: "Hareketi olan cari silinmez; devir yapılmamış olsaydı bu cari o yılın hareketleri yüzünden yine silinmezdi",
+      neYapmali: passive ? ["Bir şey yapmanız gerekmez; cari zaten pasif (geçmişi ve bakiyesi korunur)"] : ["Kullanmayacaksanız Pasife Al ile pasife alın (geçmişi ve bakiyesi korunur, cari listede Pasif altında durur)"],
+      nereye: DEVIR_TARGETS.cari,
+      guvence: "Verileriniz değişmedi",
+    });
+  }
   function deleteBlock(account) {
     const found = accountMovements(store, account.id);
     if (found.total > 0) {
       const passive = account.status === "passive";
+      // 2.5.2 KTA-2 (g) — S-KTAH-2 = A (kullanıcı 10.12.2026 03:46 UTC): devirli dosyada carinin TEK izi devredilmiş yıldaki hareketiyse (arşiv başvurusu — lib/account-movements.mjs
+      // devirYillari) ret devrin cümlesiyle (DEVİR NEDEN DURDU: dört alan); kod devirsizdeki gibi account-has-movements (çıkmaz kilit cümlesi değil), yol devirsiz ret cümlesinin yolu (Pasife Al).
+      const years = found.devirYillari || [];
+      if (years.length && found.total === years.length) {
+        const ileti = devirliCariSilmeIletisi(account, years, passive);
+        return { message: ileti.metin, extra: { code: "account-has-movements", counts: found.counts, passive, devirYillari: years, ileti } };
+      }
       return { message: movementBlockText(found.counts, { passive }), extra: { code: "account-has-movements", counts: found.counts, passive } };
     }
     // Savunma (yeni kuralda erişilmez: kilitli dönem denetiminin baktığı satırlar ve kartlar yukarıda zaten hareket sayılır).
@@ -1029,6 +1156,17 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     if (!invoiceId) return "";
     if (kind !== "in" && kind !== "out") throw new HttpError(400, "Fatura bağı yalnız tahsilat ve ödemede seçilir.", extra);
     const invoice = store.get("SELECT id, kind, status, account_id AS accountId, plan_id AS planId FROM invoices WHERE id = ?", invoiceId);
+    // 2.5.2 D4c TUR 2 (B1; BM-D4A4-1 (4)): devirli dosyada ≤K açık faturanın bağı devrin yazdığı fatura KALEMİNE yönelir (`devir-<yıl>-kalem-inv:<fatura>` — aynı carinin devir satırı;
+    // lib/obligation-queue.mjs onu faturanın kalemi gibi okur). Düzeltmede bu bağ GEÇERLİDİR (önceden fatura tablosunda bulunamadığından sessizce '' oluyordu — KAYIT BAĞI B1: bağ sessizce
+    // kopmaz); yeni kayıtta da aynı caride ve yönde seçilebilir (Kapatılacak Fatura seçicisi kalemi listeler — routes/invoices.mjs). Devirsiz dosyada kalem yok → yol AYNEN.
+    if (!invoice && /^devir-\d{4}-kalem-inv:/.test(invoiceId)) {
+      const item = store.get("SELECT id, kind, account_id AS accountId FROM account_entries WHERE id = ? AND devir_run <> ''", invoiceId);
+      if (keep && invoiceId === keep && item && item.accountId === accountId) return item.id;
+      if (!item || item.accountId !== accountId) throw new HttpError(404, "Kapatılacak fatura bu caride bulunamadı.", extra);
+      const itemSide = item.kind === "debt" ? "in" : item.kind === "credit" ? "out" : "";
+      if (itemSide !== kind) throw new HttpError(409, kind === "in" ? "Tahsilat yalnız satış faturasını ya da alıştan iadeyi (tedarikçinin geri ödemesi) kapatır; alış faturası ve satıştan iade için Ödeme girin." : "Ödeme yalnız alış faturasını ya da satıştan iadeyi (müşteriye geri ödeme) kapatır; satış faturası ve alıştan iade için Tahsilat girin.", extra);
+      return item.id;
+    }
     if (keep && invoiceId === keep) return invoice && invoice.accountId === accountId ? invoice.id : "";
     if (!invoice || invoice.accountId !== accountId) throw new HttpError(404, "Kapatılacak fatura bu caride bulunamadı.", extra);
     if (invoice.status !== "issued") throw new HttpError(409, "Yalnız kaydedilmiş fatura kapatılır (taslak ya da iptal edilmiş fatura seçilemez).", extra);
@@ -1288,6 +1426,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const account = accountRow(params.id);
     // Gövde okunmadan önceki denetimler yalnız erken yanıt içindir (yok / yetkisiz / kilitli dönem); karar aşağıda işlemin İÇİNDE güncel satırla yinelenir.
     const opened = entryOf(account.id, params.entryId);
+    // 2.5.2 D4a tur 1 — devir satırı koruması (lib/devir/kurallar.mjs; tasarım §4.4 madde 3): devrin yazdığı açılış satırı normal ekrandan değişmez.
+    assertNotDevirRow({ devirRun: devirRunOf(store, "account_entries", opened.id) }, { what: "Bu cari hareketi", date: opened.date });
     const body = await readJson(req);
     // 2.5.0 Ç5-B — düzeltmede CARİ değişimi (gövdede accountId; BAŞ MİMAR 06.11 12:09: bugüne kadar yok sayılıyordu). Red sırası K10-1: kilitli dönem → (Kasa açılışı,
     // Ç5-K) → FATURA_DUZENLENMELI (S80 / S83 / S84: fatura formunda alınan / yapılan peşinin carisi ya da bağı yalnız faturadan değişir) → BAG_KALDIRILMALI (S57) →
@@ -1392,6 +1532,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const account = accountRow(params.id);
     const previous = entryOf(account.id, params.entryId);
     requireEntryRight(user, previous);
+    // 2.5.2 D4a tur 1 — devir satırı koruması (lib/devir/kurallar.mjs; tasarım §4.4 madde 3): devrin yazdığı açılış satırı normal ekrandan değişmez.
+    assertNotDevirRow({ devirRun: devirRunOf(store, "account_entries", previous.id) }, { what: "Bu cari hareketi", date: previous.date });
     period?.assertOpen(previous.date, "Bu cari hareketi");
     assertOffsetFree(previous);
     if (previous.kind === "in" || previous.kind === "out") cash?.guardChange?.(previous, null, url.searchParams.get("cashForce") === "1", previous.kind === "in" ? "Bu tahsilat silinince" : "Bu ödeme silinince");
@@ -2300,7 +2442,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       doubtfulPrint = "";
     }
     const linksPrint = store.get("SELECT COUNT(*) || '/' || COALESCE(group_concat(invoice_id, ''), '') AS f FROM (SELECT invoice_id FROM account_entries WHERE invoice_id <> '' ORDER BY rowid)").f;
-    return createHash("sha256").update([row.n, row.at, row.total, dated, people, offsets, refunds, doubtfulPrint, linksPrint].join("|")).digest("base64url").slice(0, 22);
+    // 2.5.2 KİLİT PAKETİ TUR 3 (G1): Kalan Dönem Kilidi'ne de bağlıdır (S-T4-1-K = A) — kilit değişince takvim ve Anlık Durum yenilenir (lib/obligation-input.mjs lockPrintOf).
+    return createHash("sha256").update([row.n, row.at, row.total, dated, people, offsets, refunds, doubtfulPrint, linksPrint, lockPrintOf(store)].join("|")).digest("base64url").slice(0, 22);
   };
   const fingerprint = () => {
     const row = store.get("SELECT (SELECT COUNT(*) || '/' || COALESCE(MAX(COALESCE(updated_at, created_at)), '') FROM account_entries) AS e, (SELECT COUNT(*) || '/' || COALESCE(MAX(updated_at), '') || '/' || COUNT(deleted_at) FROM accounts) AS a");
@@ -2441,5 +2584,5 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     return `Cari hareketi geri eklendi; bakiye ve Kasa yeniden hesaplandı.${kept.dropped ? ` ${bank.droppedText(kept.dropped)}` : ""}`;
   }
 
-  return { exists, accountRow, createFromPlan, matchPerson, planDuplicate, personIndex, personIndexFor, matchName, stockEntry, invoiceEntry, posEntry, doubtfulEntry, taxIdentity, fingerprint, deletedList, restoreDeleted, restoreEntry, detail, waFacts, list, allLedgers, assertUnlocked, invoiceLink, dueItems, openDueItems, dueFingerprint };
+  return { exists, accountRow, createFromPlan, matchPerson, planDuplicate, personIndex, personIndexFor, matchName, stockEntry, invoiceEntry, posEntry, doubtfulEntry, taxIdentity, fingerprint, deletedList, restoreDeleted, restoreEntry, detail, waFacts, list, groupSummary, allLedgers, assertUnlocked, invoiceLink, dueItems, openDueItems, dueFingerprint };
 }

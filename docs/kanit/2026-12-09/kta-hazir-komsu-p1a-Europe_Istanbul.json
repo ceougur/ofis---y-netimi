@@ -1,0 +1,32 @@
+{
+  "ad": "kta-hazir-komsu-p1a-Europe_Istanbul",
+  "komut": "node --test --test-reporter=tap --test-concurrency=1 test/accounts-stock.test.mjs test/acilis-519-250.test.mjs test/acilis-eslestirme-250.test.mjs test/acilis-isareti-246.test.mjs test/acilis-sinir-250.test.mjs test/asama0-226.test.mjs test/banka-210-acilis.test.mjs test/banka-210-altin.test.mjs test/banka-210-ariza.test.mjs test/banka-210-asama5-cari.test.mjs test/banka-210-defter.test.mjs test/banka-210-ertelenen.test.mjs test/banka-210-fis.test.mjs test/banka-210-gg-geri-yukle.test.mjs test/banka-210-gg-kapi.test.mjs test/banka-210-gg-turler.test.mjs test/banka-210-gg2-bag.test.mjs test/banka-210-gg3-eski-satir.test.mjs test/banka-210-goc-zinciri.test.mjs test/banka-210-goc.test.mjs test/banka-210-hiz-esdegerlik.test.mjs test/banka-210-ileri-tarihli-eski.test.mjs test/banka-210-kapi-plan.test.mjs test/banka-210-kurumsal-kart.test.mjs test/banka-210-onarim.test.mjs test/banka-210-post-statik.test.mjs test/banka-210-post.test.mjs test/banka-210-rapor-bulgu.test.mjs test/banka-210-rapor-is-parcacigi-kapanis.test.mjs test/banka-210-raporlar.test.mjs test/banka-210-sihirbaz.test.mjs test/banka-210-ters-kayit.test.mjs test/banka-210-transfer.test.mjs test/banka-220-pos-iz3.test.mjs test/banka-220-pos-kdv.test.mjs test/banka-220-pos-valor.test.mjs test/banka-220-senet-121.test.mjs test/banka-220-tahsile-ver.test.mjs test/banka-230-46-iade-iptal.test.mjs test/banka-230-supheli-bozma.test.mjs test/banka-230-supheli-ekran.test.mjs test/birlesik-tur2-yaris-250.test.mjs test/bkt2-grup-tahsilat-acilis-252.test.mjs test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs test/bulgu-223.test.mjs test/c6h-alt-hesap-farki.test.mjs test/c6h-bilanco-uc.test.mjs test/c6h-degerleme-dondurma.test.mjs test/c6h-kural-farki-fis.test.mjs",
+  "commit": "0fbd1ba7b30bc0fe478588f7855e5e7d2fe00d10",
+  "dal": "worktree-agent-a01d1b56ed0b84622",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T01:42:59.015Z",
+  "sure_sn": 384.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 622,
+    "gecen": 622,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/kta-hazir/kanit/2026-12-10/kta-hazir-komsu-p1a-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a01d1b56ed0b84622",
+  "ham_cikti_sha256": "974d3c6b4b8bfb3bbaac818f7740b39218299655619ed3943849888be5ec844f",
+  "ham_cikti_bayt": 299715
+}

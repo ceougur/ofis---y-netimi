@@ -1,0 +1,63 @@
+{
+  "ad": "d4c2-taban-d3-Europe-Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/devir-d3-bag.test.mjs test/devir-d3-tarih.test.mjs test/devir-d3-mahsup.test.mjs",
+  "commit": "361f50fd5fe913c45f28e83a3812d66768978b43",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T06:00:46.165Z",
+  "sure_sn": 11.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 19,
+    "gecen": 13,
+    "basarisiz": 6,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 6 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D3 tur 2 — K sonrası bağlar (bağ yönlendirmesi) ve K / K+1 aynı tutarlı kayıtlar › DEVİRSİZ EŞDEĞER (aynı kilitle — S24 = A): bağı açık kaleme YÖNLENDİRİLMİŞ devirli kuyruk = devirsiz (gecikmiş, açık kalemler, en eski vade); elle: A1 02.01 = 600, A2 02.01 = 0, A8 11.01 = 900",
+      "konum": "test/devir-d3-bag.test.mjs:144:3",
+      "hata": "b2 2027-01-01 gecikmiş · 40000 !== 25000 (beklenen 25000, gelen 40000)"
+    },
+    {
+      "ad": "D3 tur 2 — K sonrası bağlar (bağ yönlendirmesi) ve K / K+1 aynı tutarlı kayıtlar › S-T2-1 = B (KULLANICI 27.11.2026; D3 tur 4 — tur 2'de sayılar 400 ↔ 250 idi): K sonrası Mahsup Et'in KARŞI belgesi ≤K (B2) — gecikmiş 01.01–29.01 devirsiz 400,00 = devirli 400,00",
+      "konum": "test/devir-d3-bag.test.mjs:160:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "D3 tur 4 — S-T2-1 = B: K sonrası Mahsup Et'in ≤K belgesi K kuyruğunda o mahsuba ayrılır (devirli = devirsiz) › DEVİRSİZ EŞDEĞER (aynı kilitle): gecikmiş, açık kalemler, en eski vade — her senaryo, her gün; örnek AYNEN: M1 01.01 = 400, 01.02 = 550",
+      "konum": "test/devir-d3-mahsup.test.mjs:171:3",
+      "hata": "m1 2027-01-01 gecikmiş · 40000 !== 25000 (beklenen 25000, gelen 40000)"
+    },
+    {
+      "ad": "D3 tur 5 — kâhin okuması (a): K sonrası mahsup kendi gününden itibaren — tarih tarih devirli = devirsiz › devirsiz PROGRAM (cari kartının Gecikmiş Borç'u, o günün verisiyle) — elle: 250 · 250 · 400 · 400 · 550 (kâhinin (a) okumasıyla aynı)",
+      "konum": "test/devir-d3-tarih.test.mjs:65:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D3 tur 5 — kâhin okuması (a): K sonrası mahsup kendi gününden itibaren — tarih tarih devirli = devirsiz › o gün hazırlanan ön izlemenin DEVİRLİ eşdeğeri = devirsiz program, TARİH TARİH; mahsuptan önce ayırım YOK (alış satışı netler), mahsuptan sonra alış 150 ayrılır",
+      "konum": "test/devir-d3-tarih.test.mjs:70:3",
+      "hata": "2027-01-17 devirli = devirsiz program · 40000 !== 25000 (beklenen 25000, gelen 40000)"
+    },
+    {
+      "ad": "D3 tur 5 — kâhin okuması (a): K sonrası mahsup kendi gününden itibaren — tarih tarih devirli = devirsiz › GERİYE DÖNÜK görünüm (bütün veriyle, geçmiş günün gecikmişi): Mahsup Et tarihten bağımsız 0. adım → devirsiz = devirli = 400 · 400 · 400 · 400 · 550; programda ileri tarihli Mahsup Et girilemez",
+      "konum": "test/devir-d3-tarih.test.mjs:84:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c2/kanit/2026-12-05/d4c2-taban-d3-Europe-Istanbul.log",
+  "klasor": "/dev/shm/d4c2-eski/kod",
+  "ham_cikti_sha256": "e8b8ff28ba422e36416dc2974e03c3f1abfe8f6b07c846d64ceb297d6bfc5ca8",
+  "ham_cikti_bayt": 15523
+}

@@ -1,0 +1,87 @@
+{
+ "ad": "s183b-b17-kf-fisi-excel-devirsiz",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "kural_farki_yeni_kural": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "kfo": {
+     "oneri": "yok"
+    },
+    "mod": {
+     "cari|C1": 180000,
+     "kasa": 2230000,
+     "taksit_odenen|TE1": 60000
+    },
+    "mz": {
+     "ana": {
+      "100": {
+       "alacak": 0,
+       "bakiye": 2230000,
+       "borc": 0,
+       "devir": 2230000
+      },
+      "120": {
+       "alacak": 0,
+       "bakiye": 180000,
+       "borc": 0,
+       "devir": 180000
+      },
+      "519": {
+       "alacak": 0,
+       "bakiye": -2410000,
+       "borc": 0,
+       "devir": -2410000
+      }
+     },
+     "bas": "2027-01-01",
+     "satirlar": {
+      "100": {
+       "alacak": 0,
+       "bakiye": 2230000,
+       "borc": 0,
+       "devir": 2230000
+      },
+      "120|C1": {
+       "alacak": 0,
+       "bakiye": 180000,
+       "borc": 0,
+       "devir": 180000
+      },
+      "519": {
+       "alacak": 0,
+       "bakiye": -2410000,
+       "borc": 0,
+       "devir": -2410000
+      }
+     },
+     "son": "2027-01-31",
+     "toplam": {
+      "alacak": 0,
+      "bakiye": 0,
+      "borc": 0,
+      "devir": 0
+     }
+    }
+   },
+   "redler": []
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

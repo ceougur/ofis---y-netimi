@@ -1,0 +1,298 @@
+{
+ "tz": "UTC",
+ "sonuc": [
+  {
+   "mutant": "M01 netleşme kalksın",
+   "dosya": "server/lib/obligation-queue.mjs",
+   "cikis": 1,
+   "ozet": {
+    "tests": "39",
+    "pass": "36",
+    "fail": "3",
+    "cancelled": "0"
+   },
+   "oldu": "ÖLDÜ",
+   "kirmizi": [
+    "not ok 1 - devir izi yok → aynı nesne; netleşme + kart → net pay toplamı korur",
+    "not ok 6 - D4a TUR 3 — ön geçiş saf işlevi: devir izi olmayan girdi AYNEN döner (devirsiz dosyada kuyruk değişmez)",
+    "not ok 2 - sayılar (İş 0 tablosu, d4a3-tasarim §0): devirsiz 2.990 / 2.490 / 1.390 / 4 — devirli AYNI",
+    "not ok 7 - D4a TUR 3 — İş 0 / §15.1 / §15.2: kartlı cariler, gruplar (Cari Listesi, Grup Özeti, Geciken Taksit, taksitler, takvim) devirli = devirsiz",
+    "not ok 2 - devirli = devirsiz (her cari, her kart, takvim)",
+    "not ok 8 - D4a TUR 3 — §7 B2–B6: sıra, bağsız tahsilat kartı kapatmış, alacaklı cari, K'de kapanmış kart, aynı vadeli iki kalem"
+   ],
+   "sure_sn": 18.2
+  },
+  {
+   "mutant": "M02 kart → net pay eski hâl (ön geçiş kartı görmez)",
+   "dosya": "server/lib/obligation-queue.mjs",
+   "cikis": 1,
+   "ozet": {
+    "tests": "39",
+    "pass": "36",
+    "fail": "3",
+    "cancelled": "0"
+   },
+   "oldu": "ÖLDÜ",
+   "kirmizi": [
+    "not ok 1 - devir izi yok → aynı nesne; netleşme + kart → net pay toplamı korur",
+    "not ok 6 - D4a TUR 3 — ön geçiş saf işlevi: devir izi olmayan girdi AYNEN döner (devirsiz dosyada kuyruk değişmez)",
+    "not ok 2 - sayılar (İş 0 tablosu, d4a3-tasarim §0): devirsiz 2.990 / 2.490 / 1.390 / 4 — devirli AYNI",
+    "not ok 7 - D4a TUR 3 — İş 0 / §15.1 / §15.2: kartlı cariler, gruplar (Cari Listesi, Grup Özeti, Geciken Taksit, taksitler, takvim) devirli = devirsiz",
+    "not ok 2 - devirli = devirsiz (her cari, her kart, takvim)",
+    "not ok 8 - D4a TUR 3 — §7 B2–B6: sıra, bağsız tahsilat kartı kapatmış, alacaklı cari, K'de kapanmış kart, aynı vadeli iki kalem"
+   ],
+   "sure_sn": 18.9
+  },
+  {
+   "mutant": "M03 bağ hedefi (b) kalksın",
+   "dosya": "server/lib/obligation-queue.mjs",
+   "cikis": 1,
+   "ozet": {
+    "tests": "39",
+    "pass": "38",
+    "fail": "1",
+    "cancelled": "0"
+   },
+   "oldu": "ÖLDÜ",
+   "kirmizi": [
+    "not ok 2 - devirli = devirsiz (cariler, takvim) ve yeni yıl faturası FB3'ün durumu / kalanı aynı",
+    "not ok 9 - D4a TUR 3 — §7 B7 / B8: Ocak'ta eski faturaya Kapatılacak Fatura, kapanmış faturaya bağ, iki tarafı ≤K mahsup, yeni yıl faturasıyla mahsup (BM-T2-1 = (b), BM-T4-1)"
+   ],
+   "sure_sn": 21.9
+  },
+  {
+   "mutant": "M04 tutma yönü ters (en eski vadeden)",
+   "dosya": "server/lib/obligation-queue.mjs",
+   "cikis": 0,
+   "ozet": {
+    "tests": "39",
+    "pass": "39",
+    "fail": "0",
+    "cancelled": "0"
+   },
+   "oldu": "YAŞIYOR",
+   "kirmizi": [],
+   "sure_sn": 20.1
+  },
+  {
+   "mutant": "M05 Cari Listesi devir kartını tanımasın",
+   "dosya": "server/routes/accounts.mjs",
+   "cikis": 1,
+   "ozet": {
+    "tests": "39",
+    "pass": "33",
+    "fail": "2",
+    "cancelled": "4"
+   },
+   "oldu": "ÖLDÜ",
+   "kirmizi": [
+    "not ok 3 - devir olayından sonra yeni yılda işlem: portföydeki çek 03.01.2027 tahsil — devirli = devirsiz (Kasa Ocak özeti, cari bakiye); geri alınınca devir olayı kalır, ikinci geri alma reddedilir",
+    "not ok 2 - D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ",
+    "not ok 3 - mutabakat-yeni-yil YEŞİL (D4a TUR 3: Cari Listesi devir kartı + 519 beklenen tutarı devir satırları — önceki BİLİNEN kırmızılar kapandı)",
+    "not ok 3 - D4a tur 2 — defter rotası: ortak senaryo kuru koşu",
+    "not ok 1 - kuru koşunun BÜTÜN değişmezleri yeşil ('bekleyen' sınıfı dahil) ve takas geçti",
+    "not ok 2 - sayılar (İş 0 tablosu, d4a3-tasarim §0): devirsiz 2.990 / 2.490 / 1.390 / 4 — devirli AYNI"
+   ],
+   "sure_sn": 21.5
+  },
+  {
+   "mutant": "M06 Cari Listesi devir açılışını düşmesin (Grup Özeti dahil)",
+   "dosya": "server/routes/accounts.mjs",
+   "cikis": 1,
+   "ozet": {
+    "tests": "39",
+    "pass": "33",
+    "fail": "2",
+    "cancelled": "4"
+   },
+   "oldu": "ÖLDÜ",
+   "kirmizi": [
+    "not ok 3 - devir olayından sonra yeni yılda işlem: portföydeki çek 03.01.2027 tahsil — devirli = devirsiz (Kasa Ocak özeti, cari bakiye); geri alınınca devir olayı kalır, ikinci geri alma reddedilir",
+    "not ok 2 - D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ",
+    "not ok 3 - mutabakat-yeni-yil YEŞİL (D4a TUR 3: Cari Listesi devir kartı + 519 beklenen tutarı devir satırları — önceki BİLİNEN kırmızılar kapandı)",
+    "not ok 3 - D4a tur 2 — defter rotası: ortak senaryo kuru koşu",
+    "not ok 1 - kuru koşunun BÜTÜN değişmezleri yeşil ('bekleyen' sınıfı dahil) ve takas geçti",
+    "not ok 2 - sayılar (İş 0 tablosu, d4a3-tasarim §0): devirsiz 2.990 / 2.490 / 1.390 / 4 — devirli AYNI"
+   ],
+   "sure_sn": 17.3
+  },
+  {
+   "mutant": "M07 openingCounterpart devir cari satırını saymasın",
+   "dosya": "server/lib/ledger-opening.mjs",
+   "cikis": 1,
+   "ozet": {
+    "tests": "39",
+    "pass": "32",
+    "fail": "3",
+    "cancelled": "4"
+   },
+   "oldu": "ÖLDÜ",
+   "kirmizi": [
+    "not ok 3 - mutabakat-yeni-yil YEŞİL (D4a TUR 3: Cari Listesi devir kartı + 519 beklenen tutarı devir satırları — önceki BİLİNEN kırmızılar kapandı)",
+    "not ok 3 - D4a tur 2 — defter rotası: ortak senaryo kuru koşu",
+    "not ok 2 - kuru koşu: yeni yılın Mutabakat'ında 190 / 360 ve opening:519 YEŞİL (KDV açılışı beklenen tutarlarda; 519 beklenen tutarı vergi açılışını sayar — D4a TUR 3)",
+    "not ok 5 - D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz",
+    "not ok 1 - kuru koşunun BÜTÜN değişmezleri yeşil ('bekleyen' sınıfı dahil) ve takas geçti",
+    "not ok 2 - sayılar (İş 0 tablosu, d4a3-tasarim §0): devirsiz 2.990 / 2.490 / 1.390 / 4 — devirli AYNI"
+   ],
+   "sure_sn": 23.4
+  },
+  {
+   "mutant": "M08 openingCounterpart devir kartı açılışını saysın",
+   "dosya": "server/lib/ledger-opening.mjs",
+   "cikis": 1,
+   "ozet": {
+    "tests": "39",
+    "pass": "34",
+    "fail": "1",
+    "cancelled": "4"
+   },
+   "oldu": "ÖLDÜ",
+   "kirmizi": [
+    "not ok 3 - mutabakat-yeni-yil YEŞİL (D4a TUR 3: Cari Listesi devir kartı + 519 beklenen tutarı devir satırları — önceki BİLİNEN kırmızılar kapandı)",
+    "not ok 3 - D4a tur 2 — defter rotası: ortak senaryo kuru koşu",
+    "not ok 1 - kuru koşunun BÜTÜN değişmezleri yeşil ('bekleyen' sınıfı dahil) ve takas geçti",
+    "not ok 2 - sayılar (İş 0 tablosu, d4a3-tasarim §0): devirsiz 2.990 / 2.490 / 1.390 / 4 — devirli AYNI",
+    "not ok 7 - D4a TUR 3 — İş 0 / §15.1 / §15.2: kartlı cariler, gruplar (Cari Listesi, Grup Özeti, Geciken Taksit, taksitler, takvim) devirli = devirsiz",
+    "not ok 1 - kuru koşunun BÜTÜN değişmezleri yeşil ve takas geçti"
+   ],
+   "sure_sn": 20.1
+  },
+  {
+   "mutant": "M09 openingCounterpart devir evrakını saymasın",
+   "dosya": "server/lib/ledger-opening.mjs",
+   "cikis": 1,
+   "ozet": {
+    "tests": "39",
+    "pass": "38",
+    "fail": "1",
+    "cancelled": "0"
+   },
+   "oldu": "ÖLDÜ",
+   "kirmizi": [
+    "not ok 3 - mutabakat-yeni-yil YEŞİL (D4a TUR 3: Cari Listesi devir kartı + 519 beklenen tutarı devir satırları — önceki BİLİNEN kırmızılar kapandı)",
+    "not ok 3 - D4a tur 2 — defter rotası: ortak senaryo kuru koşu"
+   ],
+   "sure_sn": 18.5
+  },
+  {
+   "mutant": "M10 openingCounterpart KDV açılışını saymasın",
+   "dosya": "server/lib/ledger-opening.mjs",
+   "cikis": 1,
+   "ozet": {
+    "tests": "39",
+    "pass": "38",
+    "fail": "1",
+    "cancelled": "0"
+   },
+   "oldu": "ÖLDÜ",
+   "kirmizi": [
+    "not ok 2 - kuru koşu: yeni yılın Mutabakat'ında 190 / 360 ve opening:519 YEŞİL (KDV açılışı beklenen tutarlarda; 519 beklenen tutarı vergi açılışını sayar — D4a TUR 3)",
+    "not ok 5 - D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz"
+   ],
+   "sure_sn": 18.9
+  },
+  {
+   "mutant": "M11 net alacak ödeme sayılmasın (yükümlülük kalsın)",
+   "dosya": "server/lib/obligation-queue.mjs",
+   "cikis": 1,
+   "ozet": {
+    "tests": "39",
+    "pass": "38",
+    "fail": "1",
+    "cancelled": "0"
+   },
+   "oldu": "ÖLDÜ",
+   "kirmizi": [
+    "not ok 2 - devirli = devirsiz (her cari, her kart, takvim)",
+    "not ok 8 - D4a TUR 3 — §7 B2–B6: sıra, bağsız tahsilat kartı kapatmış, alacaklı cari, K'de kapanmış kart, aynı vadeli iki kalem"
+   ],
+   "sure_sn": 17.5
+  },
+  {
+   "mutant": "M12 K'de kapanan kartın kalemleri karta dönmesin",
+   "dosya": "server/lib/obligation-queue.mjs",
+   "cikis": 1,
+   "ozet": {
+    "tests": "39",
+    "pass": "38",
+    "fail": "1",
+    "cancelled": "0"
+   },
+   "oldu": "ÖLDÜ",
+   "kirmizi": [
+    "not ok 2 - devirli = devirsiz (her cari, her kart, takvim)",
+    "not ok 8 - D4a TUR 3 — §7 B2–B6: sıra, bağsız tahsilat kartı kapatmış, alacaklı cari, K'de kapanmış kart, aynı vadeli iki kalem"
+   ],
+   "sure_sn": 19.5
+  },
+  {
+   "mutant": "M13 BM-T4-1 mahsup süzgeci kalksın",
+   "dosya": "server/lib/obligation-queue.mjs",
+   "cikis": 1,
+   "ozet": {
+    "tests": "39",
+    "pass": "38",
+    "fail": "1",
+    "cancelled": "0"
+   },
+   "oldu": "ÖLDÜ",
+   "kirmizi": [
+    "not ok 1 - devir izi yok → aynı nesne; netleşme + kart → net pay toplamı korur",
+    "not ok 6 - D4a TUR 3 — ön geçiş saf işlevi: devir izi olmayan girdi AYNEN döner (devirsiz dosyada kuyruk değişmez)"
+   ],
+   "sure_sn": 22.3
+  },
+  {
+   "mutant": "M14 devirClosedAtK hep yanlış",
+   "dosya": "server/lib/accounts.mjs",
+   "cikis": 1,
+   "ozet": {
+    "tests": "39",
+    "pass": "38",
+    "fail": "1",
+    "cancelled": "0"
+   },
+   "oldu": "ÖLDÜ",
+   "kirmizi": [
+    "not ok 2 - devirli = devirsiz (her cari, her kart, takvim)",
+    "not ok 8 - D4a TUR 3 — §7 B2–B6: sıra, bağsız tahsilat kartı kapatmış, alacaklı cari, K'de kapanmış kart, aynı vadeli iki kalem"
+   ],
+   "sure_sn": 21.3
+  },
+  {
+   "mutant": "M15 bekleyen sınıfı sessizce geçsin (takas şartı)",
+   "dosya": "server/routes/devir.mjs",
+   "cikis": 1,
+   "ozet": {
+    "tests": "39",
+    "pass": "38",
+    "fail": "1",
+    "cancelled": "0"
+   },
+   "oldu": "ÖLDÜ",
+   "kirmizi": [
+    "not ok 1 - bekleyen değişmez kırmızıyken (K sonrası eski yıl faturasına bağ — D4a TUR 3) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok",
+    "not ok 12 - D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen)"
+   ],
+   "sure_sn": 20.9
+  },
+  {
+   "mutant": "M16 K'de ödenen en eskiden düşülmesin",
+   "dosya": "server/lib/obligation-queue.mjs",
+   "cikis": 1,
+   "ozet": {
+    "tests": "39",
+    "pass": "38",
+    "fail": "1",
+    "cancelled": "0"
+   },
+   "oldu": "ÖLDÜ",
+   "kirmizi": [
+    "not ok 1 - devir izi yok → aynı nesne; netleşme + kart → net pay toplamı korur",
+    "not ok 6 - D4a TUR 3 — ön geçiş saf işlevi: devir izi olmayan girdi AYNEN döner (devirsiz dosyada kuyruk değişmez)"
+   ],
+   "sure_sn": 21.9
+  }
+ ]
+}

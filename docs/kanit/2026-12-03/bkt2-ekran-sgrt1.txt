@@ -1,0 +1,22 @@
+S-GRT-1 ekran · 10:51:47 · yük 4.45 4.63 4.06 5/157 24463
+=== eski (/dev/shm/bkt2-eski/eski)
+(node:24469) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+veri tabanı: bugünkü Excel açılışı 450 (beklenen 450)
+Grup Özeti kartı: ₺100,00 Tahsilat · Bugün · 03.12.2026 · 1 cari · ipucu: Nakit ₺100,00 · POS ₺0,00 · Havale / EFT ₺0,00 · Çek ₺0,00 · Senet ₺0,00 · Önceden Ödenen (Açılış) ₺450,00 (tahsilata dahil değil)
+Grup Özeti dipnot: Satıra tıklayın (ya da Enter): Liste o gruba süzülmüş açılır. ▸ alt grupları gösterir. Tahsilat seçilen dönemde carilerden alınan paradır (nakit, POS, havale / EFT, çek, senet); Excel'den gelen önceden ödenen ayrı sütunda, tahsilata dahil değil. Carinin eski tahsilatı bugünkü grubunda sayılır.
+rapor: A Grubu · Tahsilat ₺100,00 · Nakit ₺100,00 · Önceden Ödenen ₺300,00
+rapor: Grupsuz · Tahsilat ₺0,00 · Nakit ₺0,00 · Önceden Ödenen ₺150,00
+rapor: TOPLAM · Tahsilat ₺100,00 · Nakit ₺100,00 · Önceden Ödenen ₺450,00
+çıkış 0
+=== yeni (/home/user/ofis---y-netimi/.claude/worktrees/agent-ad016ea18add50435)
+(node:24777) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+veri tabanı: bugünkü Excel açılışı 450 (beklenen 450)
+Grup Özeti kartı: ₺550,00 Tahsilat · Bugün · 03.12.2026 · 3 cari · ipucu: Nakit ₺100,00 · POS ₺0,00 · Havale / EFT ₺0,00 · Çek ₺0,00 · Senet ₺0,00 · Önceden Ödenen (Açılış) ₺450,00 (tahsilata dahil)
+Grup Özeti dipnot: Satıra tıklayın (ya da Enter): Liste o gruba süzülmüş açılır. ▸ alt grupları gösterir. Tahsilat seçilen dönemde carilerden alınan paradır (nakit, POS, havale / EFT, çek, senet ve Excel'den gelen önceden ödenen); önceden ödenen kendi sütununda da görünür, tahsilata dahildir. Carinin eski tahsilatı bugünkü grubunda sayılır.
+rapor: A Grubu · Tahsilat ₺400,00 · Nakit ₺100,00 · Önceden Ödenen ₺300,00
+rapor: Grupsuz · Tahsilat ₺150,00 · Nakit ₺0,00 · Önceden Ödenen ₺150,00
+rapor: TOPLAM · Tahsilat ₺550,00 · Nakit ₺100,00 · Önceden Ödenen ₺450,00
+çıkış 0
+F3 ekran çıkış 0 · 14 geçti, 0 kaldı

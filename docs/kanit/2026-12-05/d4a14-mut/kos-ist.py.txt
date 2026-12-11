@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+# D4a TUR 14 mutasyon koşusu (SÜRDÜRME: TZ = MUT_TZ ortam değişkeni; çıktı mut-ist/): her mutant /dev/shm/d4a14-mut kopyasına uygulanır, ilgili test koşulur, dosya geri yüklenir.
+import os, subprocess, sys, shutil
+M = "/dev/shm/d4a14-mut"
+OUT = "/tmp/claude-0/s/464153500745/scratchpad/d4a14/mut-ist"  # SÜRDÜRME: İstanbul koşusu
+PLAN = "server/lib/devir/plan.mjs"
+AGING = "server/lib/receivable-aging.mjs"
+FIX = 'openKeys.has(key) && link.table !== "plans"'
+NEW_WHEN = "CASE WHEN devir_run <> '' AND id LIKE 'devir-____-kalem-line:%' AND note GLOB"
+mutants = [
+    ("M2a-bag-kaleme (taban)", PLAN, FIX, "openKeys.has(key)", "test/devir-d4a14-iade-kart.test.mjs"),
+    ("M2b-butun-baglar-arsive", PLAN, FIX, "false", "test/devir-d4a14-iade-kart.test.mjs"),
+    ("M2c-iade-bagi-de-arsive", PLAN, FIX, 'openKeys.has(key) && link.table !== "plans" && link.table !== "invoices"', "test/devir-d4a14-iade-kart.test.mjs"),
+    ("MS1-butun-kalemler", AGING, "id LIKE 'devir-____-kalem-line:%'", "id LIKE 'devir-____-kalem-%'", "test/devir-d4a14-is-s.test.mjs"),
+    ("MS2-kural-yok (taban)", AGING, NEW_WHEN, "CASE WHEN 0 AND note GLOB", "test/devir-d4a14-is-s.test.mjs"),
+    ("MS3-devir-gunu", AGING, "THEN substr(note, -5, 4) || '-' || substr(note, -8, 2) || '-' || substr(note, -11, 2)", "THEN date", "test/devir-d4a14-is-s.test.mjs"),
+    ("MS4-gun-ay-ters", AGING, "substr(note, -5, 4) || '-' || substr(note, -8, 2) || '-' || substr(note, -11, 2)", "substr(note, -5, 4) || '-' || substr(note, -11, 2) || '-' || substr(note, -8, 2)", "test/devir-d4a14-is-s.test.mjs"),
+]
+only = sys.argv[1:] or None
+env = dict(os.environ, TZ=os.environ.get("MUT_TZ", "UTC"), HUKUK_LICENSE_URL="http://127.0.0.1:9", TMPDIR="/dev/shm/d4a14-tmp")
+rows = []
+for name, rel, old, new, test in mutants:
+    if only and not any(name.startswith(o) for o in only):
+        continue
+    path = os.path.join(M, rel)
+    orig = open(path, encoding="utf-8").read()
+    if orig.count(old) != 1:
+        rows.append((name, "UYGULANAMADI", f"desen {orig.count(old)} kez"))
+        continue
+    open(path, "w", encoding="utf-8").write(orig.replace(old, new, 1))
+    try:
+        r = subprocess.run(["timeout", "-k", "5", "600", "node", "--test", test], cwd=M, env=env, capture_output=True, text=True)
+        out = r.stdout + r.stderr
+        pas = next((l for l in out.splitlines() if l.startswith("# pass")), "# pass ?")
+        fail = next((l for l in out.splitlines() if l.startswith("# fail")), "# fail ?")
+        reason = next((l.strip() for l in out.splitlines() if "AssertionError" in l or "devir durmamalı" in l or "+ actual" in l), "")
+        verdict = "ÖLDÜ" if r.returncode != 0 and "# fail 0" not in fail else "YAŞADI"
+        rows.append((name, verdict, f"çıkış {r.returncode} {pas} {fail} {reason[:160]}"))
+        open(os.path.join(OUT, f"{name.split(' ')[0]}.txt"), "w", encoding="utf-8").write(out)
+    finally:
+        open(path, "w", encoding="utf-8").write(orig)
+for row in rows:
+    print(" | ".join(row))

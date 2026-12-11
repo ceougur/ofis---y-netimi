@@ -1,0 +1,458 @@
+HIZ · KİLİT TUR 4b-1 · eski /dev/shm/kilit4b1-eski/eski (ff173dc6d) · yeni /home/user/ofis---y-netimi/.claude/worktrees/agent-a0047e698b900eff3 (21999dd05) · nproc 4 · başta 2.09 3.25 4.62 4/129 26346 · 16:12:39
+=== 100k · eski · başta 2.09 3.25 4.62 1/126 26355 · GEÇERSİZ (yük > 2)
+kod /dev/shm/kilit4b1-eski/eski · veri /dev/shm/kilit4b1-olc/kopya · yük (başta) 2.09 3.25 4.62
+açılış 24111 ms
+veri: 1484 cari, 102295 cari satırı, 34026 fatura · kilit yok · etkin Kural Farkı Düzeltme Fişi 0
+tur 0 (ılıtma, sayılmaz) · yük 1.86 3.10 4.53
+  kilit kartı GET: 200 · 8.7 ms · olay döngüsü en çok 5.7 ms
+  Kural Farkı ön izleme GET: 200 · 84.8 ms · olay döngüsü en çok 0 ms
+tur 1 · yük 1.86 3.10 4.53
+  kilit kartı GET: 200 · 3 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 2.4 ms · olay döngüsü en çok 0 ms
+tur 2 · yük 1.86 3.10 4.53
+  kilit kartı GET: 200 · 2.1 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 1.8 ms · olay döngüsü en çok 0 ms
+tur 3 · yük 1.86 3.10 4.53
+  kilit kartı GET: 200 · 1.8 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 3.2 ms · olay döngüsü en çok 0 ms
+tur 4 · yük 1.86 3.10 4.53
+  kilit kartı GET: 200 · 2 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 1.8 ms · olay döngüsü en çok 0 ms
+tur 5 · yük 1.86 3.10 4.53
+  kilit kartı GET: 200 · 1.5 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 1.4 ms · olay döngüsü en çok 0 ms
+tur 6 · yük 1.86 3.10 4.53
+  kilit kartı GET: 200 · 1.5 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 1.3 ms · olay döngüsü en çok 0 ms
+tur 7 · yük 1.86 3.10 4.53
+  kilit kartı GET: 200 · 1.3 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 1.3 ms · olay döngüsü en çok 0 ms
+MEDYAN kilit kartı GET: 1.8 ms (n 7, en az 1.3, en çok 3)
+MEDYAN Kural Farkı ön izleme GET: 1.8 ms (n 7, en az 1.3, en çok 3.2)
+yük (sonda) 1.86 3.10 4.53
+çıkış 0 · sonda 1.86 3.10 4.53 1/132 26513
+=== 100k · yeni · başta 1.86 3.10 4.53 1/132 26521 
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a0047e698b900eff3 · veri /dev/shm/kilit4b1-olc/kopya · yük (başta) 1.86 3.10 4.53
+açılış 27164 ms
+veri: 1484 cari, 102295 cari satırı, 34026 fatura · kilit yok · etkin Kural Farkı Düzeltme Fişi 0
+tur 0 (ılıtma, sayılmaz) · yük 1.76 2.96 4.44
+  kilit kartı GET: 200 · 7.2 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 77.8 ms · olay döngüsü en çok 76 ms
+tur 1 · yük 1.76 2.96 4.44
+  kilit kartı GET: 200 · 3.2 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 2.6 ms · olay döngüsü en çok 0 ms
+tur 2 · yük 1.76 2.96 4.44
+  kilit kartı GET: 200 · 2.3 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 2.2 ms · olay döngüsü en çok 0 ms
+tur 3 · yük 1.76 2.96 4.44
+  kilit kartı GET: 200 · 2.1 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 3.3 ms · olay döngüsü en çok 0 ms
+tur 4 · yük 1.76 2.96 4.44
+  kilit kartı GET: 200 · 2.4 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 1.7 ms · olay döngüsü en çok 0 ms
+tur 5 · yük 1.76 2.96 4.44
+  kilit kartı GET: 200 · 1.5 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 1.6 ms · olay döngüsü en çok 0 ms
+tur 6 · yük 1.76 2.96 4.44
+  kilit kartı GET: 200 · 1.6 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 1.6 ms · olay döngüsü en çok 0 ms
+tur 7 · yük 1.76 2.96 4.44
+  kilit kartı GET: 200 · 1.4 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 1.7 ms · olay döngüsü en çok 0 ms
+MEDYAN kilit kartı GET: 2.1 ms (n 7, en az 1.4, en çok 3.2)
+MEDYAN Kural Farkı ön izleme GET: 1.7 ms (n 7, en az 1.6, en çok 3.3)
+yük (sonda) 1.76 2.96 4.44
+çıkış 0 · sonda 1.76 2.96 4.44 1/135 26687
+=== 100k · yeni · başta 1.76 2.96 4.44 1/135 26695 
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a0047e698b900eff3 · veri /dev/shm/kilit4b1-olc/kopya · yük (başta) 1.76 2.96 4.44
+açılış 25650 ms
+veri: 1484 cari, 102295 cari satırı, 34026 fatura · kilit yok · etkin Kural Farkı Düzeltme Fişi 0
+tur 0 (ılıtma, sayılmaz) · yük 1.70 2.85 4.36
+  kilit kartı GET: 200 · 10.8 ms · olay döngüsü en çok 7.1 ms
+  Kural Farkı ön izleme GET: 200 · 111.9 ms · olay döngüsü en çok 0 ms
+tur 1 · yük 1.70 2.85 4.36
+  kilit kartı GET: 200 · 4.8 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 4.1 ms · olay döngüsü en çok 0 ms
+tur 2 · yük 1.70 2.85 4.36
+  kilit kartı GET: 200 · 3.6 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 3.6 ms · olay döngüsü en çok 0 ms
+tur 3 · yük 1.70 2.85 4.36
+  kilit kartı GET: 200 · 3.1 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 5 ms · olay döngüsü en çok 0 ms
+tur 4 · yük 1.70 2.85 4.36
+  kilit kartı GET: 200 · 3.1 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 2.7 ms · olay döngüsü en çok 0 ms
+tur 5 · yük 1.70 2.85 4.36
+  kilit kartı GET: 200 · 2.5 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 2.5 ms · olay döngüsü en çok 0 ms
+tur 6 · yük 1.70 2.85 4.36
+  kilit kartı GET: 200 · 2.4 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 1.8 ms · olay döngüsü en çok 0 ms
+tur 7 · yük 1.70 2.85 4.36
+  kilit kartı GET: 200 · 1.8 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 2.3 ms · olay döngüsü en çok 0 ms
+MEDYAN kilit kartı GET: 3.1 ms (n 7, en az 1.8, en çok 4.8)
+MEDYAN Kural Farkı ön izleme GET: 2.7 ms (n 7, en az 1.8, en çok 5)
+yük (sonda) 1.70 2.85 4.36
+çıkış 0 · sonda 1.70 2.85 4.36 1/136 26716
+=== 100k · eski · başta 1.70 2.85 4.36 1/136 26724 
+kod /dev/shm/kilit4b1-eski/eski · veri /dev/shm/kilit4b1-olc/kopya · yük (başta) 1.70 2.85 4.36
+açılış 25470 ms
+veri: 1484 cari, 102295 cari satırı, 34026 fatura · kilit yok · etkin Kural Farkı Düzeltme Fişi 0
+tur 0 (ılıtma, sayılmaz) · yük 1.46 2.70 4.27
+  kilit kartı GET: 200 · 10.7 ms · olay döngüsü en çok 7.1 ms
+  Kural Farkı ön izleme GET: 200 · 116.1 ms · olay döngüsü en çok 0 ms
+tur 1 · yük 1.46 2.70 4.27
+  kilit kartı GET: 200 · 4.3 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 3.9 ms · olay döngüsü en çok 0 ms
+tur 2 · yük 1.46 2.70 4.27
+  kilit kartı GET: 200 · 3.4 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 3.2 ms · olay döngüsü en çok 0 ms
+tur 3 · yük 1.46 2.70 4.27
+  kilit kartı GET: 200 · 2.9 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 4.8 ms · olay döngüsü en çok 0 ms
+tur 4 · yük 1.46 2.70 4.27
+  kilit kartı GET: 200 · 3.3 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 2.5 ms · olay döngüsü en çok 0 ms
+tur 5 · yük 1.46 2.70 4.27
+  kilit kartı GET: 200 · 2.5 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 2.3 ms · olay döngüsü en çok 0 ms
+tur 6 · yük 1.46 2.70 4.27
+  kilit kartı GET: 200 · 2.5 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 2.3 ms · olay döngüsü en çok 0 ms
+tur 7 · yük 1.46 2.70 4.27
+  kilit kartı GET: 200 · 2.1 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 2.7 ms · olay döngüsü en çok 0 ms
+MEDYAN kilit kartı GET: 2.9 ms (n 7, en az 2.1, en çok 4.3)
+MEDYAN Kural Farkı ön izleme GET: 2.7 ms (n 7, en az 2.3, en çok 4.8)
+yük (sonda) 1.46 2.70 4.27
+çıkış 0 · sonda 1.46 2.70 4.27 1/139 26738
+=== fis1 · eski · başta 1.46 2.70 4.27 1/139 26746 
+kod /dev/shm/kilit4b1-eski/eski · veri /dev/shm/kilit4b1-olc/kopya · yük (başta) 1.46 2.70 4.27
+açılış 196 ms
+veri: 7 cari, 2 cari satırı, 0 fatura · kilit 2026-03-31 · etkin Kural Farkı Düzeltme Fişi 1
+tur 0 (ılıtma, sayılmaz) · yük 1.46 2.70 4.27
+  kilit kartı GET: 200 · 10.3 ms · olay döngüsü en çok 7 ms
+  Kural Farkı ön izleme GET: 200 · 14.3 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 4.7 ms · olay döngüsü en çok 0 ms
+tur 1 · yük 1.46 2.70 4.27
+  kilit kartı GET: 200 · 3.6 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 5.7 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.4 ms · olay döngüsü en çok 0 ms
+tur 2 · yük 1.46 2.70 4.27
+  kilit kartı GET: 200 · 2.4 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 6.4 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.9 ms · olay döngüsü en çok 0 ms
+tur 3 · yük 1.46 2.70 4.27
+  kilit kartı GET: 200 · 2.2 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 4.6 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.4 ms · olay döngüsü en çok 0 ms
+tur 4 · yük 1.46 2.70 4.27
+  kilit kartı GET: 200 · 2.2 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 4.8 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.3 ms · olay döngüsü en çok 0 ms
+tur 5 · yük 1.46 2.70 4.27
+  kilit kartı GET: 200 · 1.9 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 4.6 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.4 ms · olay döngüsü en çok 0 ms
+tur 6 · yük 1.46 2.70 4.27
+  kilit kartı GET: 200 · 1.8 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 5 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.4 ms · olay döngüsü en çok 0 ms
+tur 7 · yük 1.46 2.70 4.27
+  kilit kartı GET: 200 · 2.4 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 4.6 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.6 ms · olay döngüsü en çok 0 ms
+MEDYAN kilit kartı GET: 2.2 ms (n 7, en az 1.8, en çok 3.6)
+MEDYAN Kural Farkı ön izleme GET: 4.8 ms (n 7, en az 4.6, en çok 6.4)
+MEDYAN PUT Kilidi Kaldır (ret): 2.4 ms (n 7, en az 2.3, en çok 3.4)
+yük (sonda) 1.46 2.70 4.27
+çıkış 0 · sonda 1.46 2.70 4.27 1/136 26756
+=== fis1 · yeni · başta 1.46 2.70 4.27 1/136 26764 
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a0047e698b900eff3 · veri /dev/shm/kilit4b1-olc/kopya · yük (başta) 1.46 2.70 4.27
+açılış 204 ms
+veri: 7 cari, 2 cari satırı, 0 fatura · kilit 2026-03-31 · etkin Kural Farkı Düzeltme Fişi 1
+tur 0 (ılıtma, sayılmaz) · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 9.7 ms · olay döngüsü en çok 6.6 ms
+  Kural Farkı ön izleme GET: 200 · 9.2 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.9 ms · olay döngüsü en çok 0 ms
+tur 1 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.8 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 7 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.6 ms · olay döngüsü en çok 0 ms
+tur 2 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.3 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 6.9 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 4.2 ms · olay döngüsü en çok 0 ms
+tur 3 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.3 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 5 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.6 ms · olay döngüsü en çok 0 ms
+tur 4 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.3 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 6.5 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.3 ms · olay döngüsü en çok 0 ms
+tur 5 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 1.8 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 4.5 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.9 ms · olay döngüsü en çok 0 ms
+tur 6 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.8 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 4.7 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.1 ms · olay döngüsü en çok 0 ms
+tur 7 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 1.7 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 4.9 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.4 ms · olay döngüsü en çok 0 ms
+MEDYAN kilit kartı GET: 2.3 ms (n 7, en az 1.7, en çok 2.8)
+MEDYAN Kural Farkı ön izleme GET: 5 ms (n 7, en az 4.5, en çok 7)
+MEDYAN PUT Kilidi Kaldır (ret): 2.9 ms (n 7, en az 2.1, en çok 4.2)
+yük (sonda) 1.42 2.67 4.25
+çıkış 0 · sonda 1.42 2.67 4.25 1/135 26774
+=== fis1 · yeni · başta 1.42 2.67 4.25 1/135 26782 
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a0047e698b900eff3 · veri /dev/shm/kilit4b1-olc/kopya · yük (başta) 1.42 2.67 4.25
+açılış 195 ms
+veri: 7 cari, 2 cari satırı, 0 fatura · kilit 2026-03-31 · etkin Kural Farkı Düzeltme Fişi 1
+tur 0 (ılıtma, sayılmaz) · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 10.7 ms · olay döngüsü en çok 7.4 ms
+  Kural Farkı ön izleme GET: 200 · 11.3 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 5 ms · olay döngüsü en çok 0 ms
+tur 1 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 3.2 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 7.8 ms · olay döngüsü en çok 6.1 ms
+  PUT Kilidi Kaldır (ret): 409 · 4.4 ms · olay döngüsü en çok 0 ms
+tur 2 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 3.1 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 8.3 ms · olay döngüsü en çok 5.7 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.9 ms · olay döngüsü en çok 0 ms
+tur 3 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.9 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 5.5 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.2 ms · olay döngüsü en çok 0 ms
+tur 4 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 3 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 6.5 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.2 ms · olay döngüsü en çok 0 ms
+tur 5 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 1.8 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 5.5 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.2 ms · olay döngüsü en çok 0 ms
+tur 6 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 1.8 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 4.5 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.4 ms · olay döngüsü en çok 0 ms
+tur 7 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 4.4 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.3 ms · olay döngüsü en çok 0 ms
+MEDYAN kilit kartı GET: 2.9 ms (n 7, en az 1.8, en çok 3.2)
+MEDYAN Kural Farkı ön izleme GET: 5.5 ms (n 7, en az 4.4, en çok 8.3)
+MEDYAN PUT Kilidi Kaldır (ret): 2.4 ms (n 7, en az 2.2, en çok 4.4)
+yük (sonda) 1.42 2.67 4.25
+çıkış 0 · sonda 1.42 2.67 4.25 1/136 26793
+=== fis1 · eski · başta 1.42 2.67 4.25 1/136 26801 
+kod /dev/shm/kilit4b1-eski/eski · veri /dev/shm/kilit4b1-olc/kopya · yük (başta) 1.42 2.67 4.25
+açılış 225 ms
+veri: 7 cari, 2 cari satırı, 0 fatura · kilit 2026-03-31 · etkin Kural Farkı Düzeltme Fişi 1
+tur 0 (ılıtma, sayılmaz) · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 10.8 ms · olay döngüsü en çok 7.7 ms
+  Kural Farkı ön izleme GET: 200 · 10.2 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 5.1 ms · olay döngüsü en çok 0 ms
+tur 1 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 3 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 6.1 ms · olay döngüsü en çok 4.6 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.8 ms · olay döngüsü en çok 0 ms
+tur 2 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 3 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 8.5 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 4.4 ms · olay döngüsü en çok 0 ms
+tur 3 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.9 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 6.1 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.2 ms · olay döngüsü en çok 0 ms
+tur 4 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.7 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 5.7 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.7 ms · olay döngüsü en çok 0 ms
+tur 5 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.3 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 5.6 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.6 ms · olay döngüsü en çok 0 ms
+tur 6 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.4 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 6.3 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.9 ms · olay döngüsü en çok 0 ms
+tur 7 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.5 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 5.6 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.1 ms · olay döngüsü en çok 0 ms
+MEDYAN kilit kartı GET: 2.7 ms (n 7, en az 2.3, en çok 3)
+MEDYAN Kural Farkı ön izleme GET: 6.1 ms (n 7, en az 5.6, en çok 8.5)
+MEDYAN PUT Kilidi Kaldır (ret): 3.1 ms (n 7, en az 2.6, en çok 4.4)
+yük (sonda) 1.42 2.67 4.25
+çıkış 0 · sonda 1.42 2.67 4.25 1/136 26811
+=== fis2 · eski · başta 1.42 2.67 4.25 1/136 26819 
+kod /dev/shm/kilit4b1-eski/eski · veri /dev/shm/kilit4b1-olc/kopya · yük (başta) 1.42 2.67 4.25
+açılış 162 ms
+veri: 7 cari, 2 cari satırı, 0 fatura · kilit 2026-03-31 · etkin Kural Farkı Düzeltme Fişi 2
+tur 0 (ılıtma, sayılmaz) · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 9.6 ms · olay döngüsü en çok 6.4 ms
+  Kural Farkı ön izleme GET: 200 · 11 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 4.3 ms · olay döngüsü en çok 0 ms
+tur 1 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 3 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 5.8 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.3 ms · olay döngüsü en çok 0 ms
+tur 2 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 3.1 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 7.5 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.5 ms · olay döngüsü en çok 0 ms
+tur 3 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.6 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 4.8 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.7 ms · olay döngüsü en çok 0 ms
+tur 4 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 3 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 5.3 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.6 ms · olay döngüsü en çok 0 ms
+tur 5 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.1 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 4.6 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.8 ms · olay döngüsü en çok 0 ms
+tur 6 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 3.7 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 7.9 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.8 ms · olay döngüsü en çok 0 ms
+tur 7 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 1.9 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 3.7 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.2 ms · olay döngüsü en çok 0 ms
+MEDYAN kilit kartı GET: 3 ms (n 7, en az 1.9, en çok 3.7)
+MEDYAN Kural Farkı ön izleme GET: 5.3 ms (n 7, en az 3.7, en çok 7.9)
+MEDYAN PUT Kilidi Kaldır (ret): 2.8 ms (n 7, en az 2.2, en çok 3.5)
+yük (sonda) 1.42 2.67 4.25
+çıkış 0 · sonda 1.42 2.67 4.25 1/136 26829
+=== fis2 · yeni · başta 1.42 2.67 4.25 1/136 26837 
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a0047e698b900eff3 · veri /dev/shm/kilit4b1-olc/kopya · yük (başta) 1.42 2.67 4.25
+açılış 197 ms
+veri: 7 cari, 2 cari satırı, 0 fatura · kilit 2026-03-31 · etkin Kural Farkı Düzeltme Fişi 2
+tur 0 (ılıtma, sayılmaz) · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 10.1 ms · olay döngüsü en çok 7.4 ms
+  Kural Farkı ön izleme GET: 200 · 8.7 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 4.6 ms · olay döngüsü en çok 0 ms
+tur 1 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.8 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 5.5 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.4 ms · olay döngüsü en çok 0 ms
+tur 2 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.5 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 7.2 ms · olay döngüsü en çok 5 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.3 ms · olay döngüsü en çok 0 ms
+tur 3 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.9 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 5.3 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.7 ms · olay döngüsü en çok 0 ms
+tur 4 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.3 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 5.6 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.5 ms · olay döngüsü en çok 0 ms
+tur 5 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.2 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 4.9 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.8 ms · olay döngüsü en çok 0 ms
+tur 6 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.2 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 4.7 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 2.3 ms · olay döngüsü en çok 0 ms
+tur 7 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 1.8 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 4.3 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 6.4 ms · olay döngüsü en çok 4.8 ms
+MEDYAN kilit kartı GET: 2.3 ms (n 7, en az 1.8, en çok 2.9)
+MEDYAN Kural Farkı ön izleme GET: 5.3 ms (n 7, en az 4.3, en çok 7.2)
+MEDYAN PUT Kilidi Kaldır (ret): 2.8 ms (n 7, en az 2.3, en çok 6.4)
+yük (sonda) 1.42 2.67 4.25
+çıkış 0 · sonda 1.42 2.67 4.25 1/136 26847
+=== fis2 · yeni · başta 1.42 2.67 4.25 2/136 26855 
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a0047e698b900eff3 · veri /dev/shm/kilit4b1-olc/kopya · yük (başta) 1.42 2.67 4.25
+açılış 190 ms
+veri: 7 cari, 2 cari satırı, 0 fatura · kilit 2026-03-31 · etkin Kural Farkı Düzeltme Fişi 2
+tur 0 (ılıtma, sayılmaz) · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 12.9 ms · olay döngüsü en çok 9.6 ms
+  Kural Farkı ön izleme GET: 200 · 11.6 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 21.5 ms · olay döngüsü en çok 0 ms
+tur 1 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 3 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 5.5 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 3 ms · olay döngüsü en çok 0 ms
+tur 2 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 12.4 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 8 ms · olay döngüsü en çok 5.7 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.5 ms · olay döngüsü en çok 0 ms
+tur 3 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.5 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 12.8 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 4.5 ms · olay döngüsü en çok 0 ms
+tur 4 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 3 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 8.6 ms · olay döngüsü en çok 7.2 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.5 ms · olay döngüsü en çok 0 ms
+tur 5 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.4 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 6 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 3 ms · olay döngüsü en çok 0 ms
+tur 6 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.5 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 7.6 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 3 ms · olay döngüsü en çok 0 ms
+tur 7 · yük 1.42 2.67 4.25
+  kilit kartı GET: 200 · 2.5 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 11.4 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.2 ms · olay döngüsü en çok 0 ms
+MEDYAN kilit kartı GET: 2.5 ms (n 7, en az 2.4, en çok 12.4)
+MEDYAN Kural Farkı ön izleme GET: 8 ms (n 7, en az 5.5, en çok 12.8)
+MEDYAN PUT Kilidi Kaldır (ret): 3.2 ms (n 7, en az 3, en çok 4.5)
+yük (sonda) 1.42 2.67 4.25
+çıkış 0 · sonda 1.42 2.67 4.25 1/136 26865
+=== fis2 · eski · başta 1.42 2.67 4.25 1/136 26873 
+kod /dev/shm/kilit4b1-eski/eski · veri /dev/shm/kilit4b1-olc/kopya · yük (başta) 1.42 2.67 4.25
+açılış 194 ms
+veri: 7 cari, 2 cari satırı, 0 fatura · kilit 2026-03-31 · etkin Kural Farkı Düzeltme Fişi 2
+tur 0 (ılıtma, sayılmaz) · yük 1.39 2.64 4.23
+  kilit kartı GET: 200 · 12 ms · olay döngüsü en çok 8.4 ms
+  Kural Farkı ön izleme GET: 200 · 11.3 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 5.9 ms · olay döngüsü en çok 0 ms
+tur 1 · yük 1.39 2.64 4.23
+  kilit kartı GET: 200 · 4 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 8.1 ms · olay döngüsü en çok 6.3 ms
+  PUT Kilidi Kaldır (ret): 409 · 4.5 ms · olay döngüsü en çok 0 ms
+tur 2 · yük 1.39 2.64 4.23
+  kilit kartı GET: 200 · 3.5 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 9.8 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 4.4 ms · olay döngüsü en çok 0 ms
+tur 3 · yük 1.39 2.64 4.23
+  kilit kartı GET: 200 · 3.1 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 6.5 ms · olay döngüsü en çok 5.3 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.5 ms · olay döngüsü en çok 0 ms
+tur 4 · yük 1.39 2.64 4.23
+  kilit kartı GET: 200 · 3.2 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 6.9 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.1 ms · olay döngüsü en çok 0 ms
+tur 5 · yük 1.39 2.64 4.23
+  kilit kartı GET: 200 · 2.6 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 6.2 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.2 ms · olay döngüsü en çok 0 ms
+tur 6 · yük 1.39 2.64 4.23
+  kilit kartı GET: 200 · 2.7 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 6.5 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.4 ms · olay döngüsü en çok 0 ms
+tur 7 · yük 1.39 2.64 4.23
+  kilit kartı GET: 200 · 2.7 ms · olay döngüsü en çok 0 ms
+  Kural Farkı ön izleme GET: 200 · 6 ms · olay döngüsü en çok 0 ms
+  PUT Kilidi Kaldır (ret): 409 · 3.7 ms · olay döngüsü en çok 0 ms
+MEDYAN kilit kartı GET: 3.1 ms (n 7, en az 2.6, en çok 4)
+MEDYAN Kural Farkı ön izleme GET: 6.5 ms (n 7, en az 6, en çok 9.8)
+MEDYAN PUT Kilidi Kaldır (ret): 3.5 ms (n 7, en az 3.1, en çok 4.5)
+yük (sonda) 1.39 2.64 4.23
+çıkış 0 · sonda 1.39 2.64 4.23 1/136 26883
+bitti 16:14:33

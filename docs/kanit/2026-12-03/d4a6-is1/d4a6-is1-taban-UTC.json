@@ -1,0 +1,63 @@
+{
+  "ad": "d4a6-is1-taban-UTC",
+  "komut": "node --test test/devir-d4a6-kayit-tahsilati.test.mjs",
+  "commit": "85ca5a7b94b43432ee9e15aff2a5459937ee97ff",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T18:41:22.108Z",
+  "sure_sn": 5.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 7,
+    "gecen": 1,
+    "basarisiz": 6,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 6 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 6 — İş 1: kayıt tahsilatı (336.90) bakiyesi yeni yıla alt defter açılışıyla taşınır (göç 60; karşı 519) › kuru koşu durmaz; BÜTÜN değişmezler yeşil (tabanda 'devirli-devirsiz-bekleyen' 336.90 beklenen −170.000 bulunan −20.000 kuruş, 519 beklenen 0 bulunan −150.000)",
+      "konum": "test/devir-d4a6-kayit-tahsilati.test.mjs:74:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 1: kayıt tahsilatı (336.90) bakiyesi yeni yıla alt defter açılışıyla taşınır (göç 60; karşı 519) › takaslı devir biter ('done'); yeni yıl dosyası açılır",
+      "konum": "test/devir-d4a6-kayit-tahsilati.test.mjs:80:3",
+      "hata": "[{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı).\",\"neden\":\"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı.\",\"neYapmali\":[\"Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.\",\"Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.\",\"Sorun sürerse Devir Raporu'nu destek ekibine iletin.\"],\"nereye\":{\"ekran\":\"Yönetim › Sistem › Mutabakat Testi\",\"hedef\":\"admin:integrity\"},\"git\":{\"ekran\":\"Yönetim › Sistem › Mutabakat Testi\",\"hedef\":\"admin:integrity\"},\"metin\":\"Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı). Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Yapılacaklar: (1) Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın. (2) Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin. (3) Sorun sürerse Devir Raporu'nu destek ekibine iletin. Gidilecek yer: Yönetim › Sistem › Mutabakat Testi. Verileriniz değişmedi; hazırlanan kopyalar silindi.\",\"guvence\":\"Verileriniz değişmedi; hazırlanan kopyalar silindi. · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 1: kayıt tahsilatı (336.90) bakiyesi yeni yıla alt defter açılışıyla taşınır (göç 60; karşı 519) › yeni yıl: kayıt tahsilatı alt defterinin TEK açılışı (01.01.2027, −1.500,00, devir izli); ≤K kayıt tahsilatları budandı, Ocak tahsilatı AYNEN",
+      "konum": "test/devir-d4a6-kayit-tahsilati.test.mjs:86:3",
+      "hata": "Cannot read properties of undefined (reading 'app')"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 1: kayıt tahsilatı (336.90) bakiyesi yeni yıla alt defter açılışıyla taşınır (göç 60; karşı 519) › devirli = devirsiz: mizan 100 / 336 / 336.90 (519 = 0); Mutabakat YEŞİL",
+      "konum": "test/devir-d4a6-kayit-tahsilati.test.mjs:95:3",
+      "hata": "Cannot read properties of undefined (reading 'api')"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 1: kayıt tahsilatı (336.90) bakiyesi yeni yıla alt defter açılışıyla taşınır (göç 60; karşı 519) › açılış Ocak hareketi SAYILMAZ: Kayıt Tahsilatları (Ocak) 1 tahsilat / 200,00 ve Kasa Hareketleri (Ocak) özeti devirli = devirsiz",
+      "konum": "test/devir-d4a6-kayit-tahsilati.test.mjs:105:3",
+      "hata": "Cannot read properties of undefined (reading 'api')"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 1: kayıt tahsilatı (336.90) bakiyesi yeni yıla alt defter açılışıyla taşınır (göç 60; karşı 519) › Yevmiye (Ocak): açılış maddesi 'Devir · Kayıt Tahsilatı Açılışı' (B 519 / A 336.90 1.500,00, 01.01.2027); kayıt tahsilatı maddesi olarak değil",
+      "konum": "test/devir-d4a6-kayit-tahsilati.test.mjs:113:3",
+      "hata": "Cannot read properties of undefined (reading 'api')"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a6/kanit/2026-12-03/d4a6-is1-taban-UTC.log",
+  "klasor": "/dev/shm/d4a6-eski/eski",
+  "ham_cikti_sha256": "dc006fe7f1ca06f3fa69cc15ce89d46309a2cf2d4c23ee4723916d56f980ff72",
+  "ham_cikti_bayt": 9828
+}

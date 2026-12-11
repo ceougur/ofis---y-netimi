@@ -231,13 +231,49 @@ function itemClassOf(item, cardById) {
 }
 const ITEM_LABELS = Object.freeze({ fatura: "", elle: "", karsiliksiz: "Karşılıksız Evrak", "kart-kalani": "Taksit Kartı Kalanı", diger: "Cari Kalemi" });
 
+// 2.5.2 KTA-IADE (c) — D4a TUR 14 İş 3 (BAŞ MİMAR NETLEŞTİRMESİ (1)): K'de açık İADE BELGESİNİN cari satırı (tek borç sırasında ödeme rolünde vadesiz kalem — 'diger' sınıfı) belge
+// numarası + türüyle yazılır: "Devir: <belge no> Alıştan İade (<gün>)" / "… Satıştan İade (…)" (önceden "Devir: Cari Kalemi (<gün>)"). Yalnız açıklama — tutar, rol, vade, kimlik AYNEN.
+// Açıklamanın sonu "(gg.aa.yyyy)" kalır (lib/receivable-aging.mjs asıl hareket günü bu kalıptan okur); lib/devir/open-items.mjs kalemi bu açıklamadan 'Alacak (Alıştan İade)' diye tanır.
+// İade kalemi tek borç sırasında belgesiz gelir (tür 'note', satır kimliği iadenin cari satırı); belge ≤K defter maddesinden (`invoice:<iade>` — tarih, cari, tutar) eşlenir. Aynı cari / gün /
+// tür / tutarda birden çok iade varsa (ayırt edilemez) açıklama eskisi gibi "Cari Kalemi" kalır.
+const RETURN_LABELS = Object.freeze({ purchase_return: "Alıştan İade", sale_return: "Satıştan İade" });
+const returnKeyOf = (party, date, kind, minor) => `${party}|${date}|${kind}|${minor}`;
+function returnDocIndex(entries, docs) {
+  const wanted = new Map();
+  for (const [id, doc] of docs) if (RETURN_LABELS[doc.kind]) wanted.set(`invoice:${id}`, doc);
+  const out = new Map();
+  if (!wanted.size) return out;
+  for (const entry of entries) {
+    const doc = wanted.get(entry.id);
+    if (!doc) continue;
+    for (const line of entry.lines || []) {
+      if (!line.party) continue;
+      const key = returnKeyOf(line.party, entry.date, doc.kind, Math.abs((Number(line.debit) || 0) - (Number(line.credit) || 0)));
+      const list = out.get(key) || [];
+      if (!list.includes(doc)) list.push(doc);
+      out.set(key, list);
+    }
+  }
+  return out;
+}
+function returnDocOf(item, party, returns) {
+  if (item.kind !== "note" || item.origin !== "invoice" || !returns?.size) return null;
+  const kind = item.side === "receivable" ? "purchase_return" : "sale_return";
+  const list = returns.get(returnKeyOf(party, item.date, kind, Math.round((Number(item.amount) || 0) * 100))) || [];
+  return list.length === 1 ? list[0] : null;
+}
+
 /** Açık kalemin açıklaması: "Devir: <belge no / tür> (<belge tarihi>)" (G2, EK-1 M12). */
-function itemText(item, cls, docs) {
+function itemText(item, cls, docs, { party = "", returns = null } = {}) {
   if (cls === "fatura") {
     const doc = docs.get(item.invoiceId);
     return `Devir: ${doc?.number || "Fatura"} (${dayText(item.date)})`;
   }
   if (cls === "elle") return `Devir: ${item.lineKind === "credit" ? "Alacak Yaz" : "Borç Yaz"} (${dayText(item.date)})`;
+  if (cls === "diger") {
+    const ret = returnDocOf(item, party, returns);
+    if (ret) return `Devir: ${ret.number || "İade"} ${RETURN_LABELS[ret.kind]} (${dayText(item.date)})`;
+  }
   return `Devir: ${ITEM_LABELS[cls]} (${dayText(item.date)})`;
 }
 
@@ -245,7 +281,7 @@ function itemText(item, cls, docs) {
  * Bir carinin devir satırları (tasarım §3.5): açık kalemler (TYK'nın K'deki kalemleri, şüpheli pay düşülmüş — M13), Borç Toplamı / Alacak Toplamı ya da Devir Bakiyesi.
  * items: buildObligations(...).items (TL; program biçimi). debit / credit: CH'nin ≤K borç / alacak toplamı (kuruş). Dönüş: satırlar + özet.
  */
-export function accountRows({ party, account, debit, credit, items, option, year, nextDay, cardById, docs }) {
+export function accountRows({ party, account, debit, credit, items, option, year, nextDay, cardById, docs, returns = null }) {
   const balance = debit - credit;
   const open = [];
   for (const item of items) {
@@ -256,7 +292,10 @@ export function accountRows({ party, account, debit, credit, items, option, year
     const receivable = item.side === "receivable";
     // Alacak tarafındaki yükümlülük olmayan kalem (avans, fazla ödeme, açık iade belgesi) net satıra girer (EK-1 M2 A: "Net açılış satırı … K'de açık ALACAK"); alacak tarafındaki
     // yükümlülükler (alış faturası, Alacak Yaz) ve borç tarafındaki her kalem (gecikmişe girer — EK-1 §1 adım 5) ayrı açık kalem (türetildi: M2 A değişmezi).
-    if (!receivable && !item.due) continue;
+    // 2.5.2 birleşik tur D (3)(c) — BM-KTAIADE-R (c) / KTA-IADE §23 BAŞ MİMAR 3: K'de AÇIK SATIŞTAN İADE belgesi (müşterinin alacağı; belgesi ≤K defterinden tek anlamlı eşlenen — returnDocOf)
+    // net satıra değil AYRI kaleme gider (devirsiz Açık Faturalar'daki 'Borç (Satıştan İade)' satırı; açık alıştan iade kalemiyle aynı düzen). Bakiye / defter değişmez (net satır kalemi
+    // kadar küçülür); kalem ödeme rolünde, vadesi asıl gün (devirsiz borç sırasındaki yeri). Ayırt edilemeyen (aynı cari / gün / tutarda birden çok) iade eskisi gibi net satırda.
+    if (!receivable && !item.due && !returnDocOf(item, party, returns)) continue;
     open.push({ item, cls, amount, receivable });
   }
   // Aynı gün sırası: açık kalemler vade sırasıyla, eşitse belge tarihi, eşitse kuyruğun kendi sırası (EK-1 M12; ders 31).
@@ -285,7 +324,7 @@ export function accountRows({ party, account, debit, credit, items, option, year
       tarih: nextDay,
       yon: receivable ? "debt" : "credit",
       tutarMinor: amount,
-      aciklama: itemText(item, cls, docs),
+      aciklama: itemText(item, cls, docs, { party, returns }),
       kaynak: "devir",
       kaynakKimlik: item.key,
       acilis: false,
@@ -383,6 +422,7 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
   const parties = new Map((facts.parties || []).map(party => [party.id, party]));
   const cardById = new Map((facts.cards || []).map(card => [card.id, card]));
   const docs = facts.invoiceDocs || new Map();
+  const returns = returnDocIndex(entries, docs);
   // Kasa (N-09 / M-01).
   const cash = { kimlik: `devir-${year}-kasa`, tarih: nextDay, minor: sumWhere(row => row.hesap === "100") };
   for (const row of closingBalances) if (row.hesap === "100") cover(row.hesap, row.alt, row.cari, row.minor);
@@ -390,6 +430,9 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
   const bankBySub = new Map((facts.bankAccounts || []).map(item => [item.sub, item]));
   // D3 tur 2: 108.NN'nin sahibi POS tanımı (pos_terminals.gl_sub); `posTerminali` alanı D4a'nın POS açılışı (N-11) için.
   const posBySub = new Map((facts.posTerminals || []).map(item => [item.sub, item]));
+  // KTA-X (S-D4A11-2 = A): K'de bankaya geçmemiş POS kayıtları — POS başına iz brütü / ≤K komisyonu / neti ve bu sürümde taşınamayan alt durumlar (plan-reader.mjs posCarryOf). Ön denetim
+  // (preflight.mjs posKarsilanmayan), takas şartı (routes/devir.mjs) ve yazıcı (apply.mjs writeOpenings — 108.POS satırının karşılığı) buradan okur. Banka satırları (newYear.banka) AYNEN.
+  const posCarry = { posBazinda: facts.posDevir?.posBazinda || {}, desteklenmeyen: facts.posDevir?.desteklenmeyen || [], satislar: (facts.posDevir?.satislar || []).map(row => ({ satis: row.id, pos: row.posId, tur: row.kind, tarih: row.date, brutMinor: row.signedMinor, komisyonMinor: row.sigmaMinor, valorIlk: row.valorIlk || "", valorSon: row.valorSon || "", ...(row.kismi ? { kismi: true } : {}) })) };
   const bank = [];
   for (const row of closingBalances) {
     if (!["102", "108", "300", "309"].includes(row.hesap)) continue;
@@ -437,12 +480,19 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
     for (const account of kinds) {
       const cell = list.get(account) || { debit: 0, credit: 0 };
       const mine = account === own;
-      const out = accountRows({ party: account === own ? id : `${id}-${account}`, account, debit: cell.debit, credit: cell.credit, items: mine ? items : [], option, year, nextDay, cardById, docs });
+      const out = accountRows({ party: account === own ? id : `${id}-${account}`, account, debit: cell.debit, credit: cell.credit, items: mine ? items : [], option, year, nextDay, cardById, docs, returns });
       // Kartlı / şüpheli olmayan … : CH hücresi (K kapanışı) = satırların toplamı (yön işaretli) — değişmez (M13: CH açılışı + Σ CH açık kalemleri = CH bakiyesi, 128 hariç).
       const rowsMinor = out.rows.reduce((sum, row) => sum + (row.yon === "debt" ? row.tutarMinor : -row.tutarMinor), 0);
       if (rowsMinor !== out.balance) problems.push({ kod: "cari-satir-farki", cari: id, hesap: account, beklenenMinor: out.balance, bulunanMinor: rowsMinor });
       cover(account, "", id, out.balance);
       const doubtful = mine ? doubtfulByParty.get(id) : null;
+      // 2.5.2 birleşik tur D (4) — BM-KTB-R (a), BAŞ MİMAR KARARI B: şüpheli alacak devir satırının ASIL günü planda (okuyucu not metnini ayrıştırmaz; tek kaynak plan). Şüpheli pay
+      // borç sırasında kalemlere düşülmüştür (item.doubtful); asıl gün o kalemin devirsiz yaşlandırmadaki günüdür — faturada vadesi, faturasız harekette hareket günü (kalem satırlarıyla
+      // aynı düzen: fatura kalemi vadesiyle, cari kalemi hareket gününden yaşlanır). Birden çok kalemde pay varsa EN ESKİ gün (devirsiz dağıtım kalanı en eski harekete bırakır).
+      if (doubtful?.remainingMinor) {
+        const days = items.filter(item => minorOf(item.doubtful) > 0).map(item => (item.invoiceId ? item.vade || item.date : item.date)).filter(Boolean).sort(cmp);
+        if (days.length) doubtful.asilGun = days[0];
+      }
       if (!out.rows.length && !doubtful?.remainingMinor && !doubtful?.provisionMinor && !mine) continue;
       accounts.push({
         cari: id,
@@ -467,7 +517,7 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
   const doubtful = [];
   for (const [party, row] of [...doubtfulByParty.entries()].sort(([a], [b]) => cmp(a, b))) {
     for (const record of row.records.sort((a, b) => cmp(a.date, b.date) || cmp(a.id, b.id))) {
-      doubtful.push({ kimlik: `devir-${year}-supheli-${record.id}`, kayit: record.id, cari: party, tarih: nextDay, kayitTarihi: record.date, kalanMinor: record.remainingMinor, karsilikMinor: record.provisionMinor, ...(record.invoiceNo ? { faturaNo: record.invoiceNo } : {}) });
+      doubtful.push({ kimlik: `devir-${year}-supheli-${record.id}`, kayit: record.id, cari: party, tarih: nextDay, vade: row.asilGun || "", kayitTarihi: record.date, kalanMinor: record.remainingMinor, karsilikMinor: record.provisionMinor, ...(record.invoiceNo ? { faturaNo: record.invoiceNo } : {}) });
     }
     cover("128", "", party, row.remainingMinor);
   }
@@ -499,6 +549,8 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       tarih: nextDay,
       toplamMinor: card.totalMinor,
       odenenMinor: card.paidMinor,
+      // 2.5.2 D4a TUR 10 (7a): ödenenin K'den sonra yüklenmiş Excel açılışı kısmı — yeni yılda o satır iz olarak kalır, kartın devir açılışına girmez (devir/apply.mjs).
+      ...(card.excelIzMinor ? { excelIzMinor: card.excelIzMinor } : {}),
       kalanMinor: card.closedAtK ? 0 : Math.max(0, card.totalMinor - card.paidMinor),
       durum: card.closedAtK ? "kapali" : "acik",
       kapanisKurali: card.closeRule || "",
@@ -513,7 +565,9 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
   for (const item of [...(facts.cheques || [])].sort((a, b) => cmp(a.id, b.id))) {
     const gl = item.instrument === "note" ? { portfolio: "121.01", bank: "121.02", given: "321" } : { portfolio: "101.01", bank: "101.02", given: "103" };
     const place = item.direction === "in" ? (item.stateK === "portfolio" ? gl.portfolio : item.stateK === "bank" ? gl.bank : "") : item.stateK === "pending" ? gl.given : "";
-    cheques.push({ kimlik: `devir-${year}-evrak-${item.id}`, evrak: item.id, yon: item.direction, tur: item.instrument === "note" ? "senet" : "cek", durum: item.stateK, cari: item.party || "", tarih: nextDay, minor: item.amountMinor, hesap: place ? place.split(".")[0] : "", alt: place.includes(".") ? place : "", seriNo: item.serial || "", vade: item.due || "" });
+    // 2.5.2 D4a TUR 7 (İş 3): bankada tahsildeki evrağın tahsil fişi (kayıt, numara, asıl verilme günü) — yeni yılın arşiv başvurusu numarayı buradan yazar (apply.mjs 6b; Devri Yenile aynı planı okur).
+    const slip = item.stateK === "bank" && item.collection ? { tahsilFisi: { kayit: item.collection.kayit, no: item.collection.no || "", tarih: item.collection.tarih || "" } } : {};
+    cheques.push({ kimlik: `devir-${year}-evrak-${item.id}`, evrak: item.id, yon: item.direction, tur: item.instrument === "note" ? "senet" : "cek", durum: item.stateK, cari: item.party || "", tarih: nextDay, minor: item.amountMinor, hesap: place ? place.split(".")[0] : "", alt: place.includes(".") ? place : "", seriNo: item.serial || "", vade: item.due || "", ...slip });
     if (place) cover(place.split(".")[0], place.includes(".") ? place : "", "", item.direction === "in" ? item.amountMinor : -item.amountMinor);
   }
   // Stok (KG-9 / KG-10, M5, S207): ürün bazında yearEnd(K); miktar eksi dahil, eksi / silinmiş üründe değer 0; silinmiş ürüne açılış YAZILMAZ.
@@ -615,8 +669,15 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       const target = link.entryId || link.invoiceId;
       const doc = docs.get(link.invoiceId);
       const offset = link.table === "invoice_offsets" && offsetKind.has(link.rowId) ? { mahsup: offsetKind.get(link.rowId) } : {};
-      return openKeys.has(key)
-        ? { tablo: link.table, satir: link.rowId, alan: link.field, tarih: link.date, eskiHedef: target, yeniHedef: `devir-${year}-kalem-${key}`, tur: "acik-kalem", ...offset }
+      // 2.5.2 D4a TUR 5 (İş 3): evrağın fatura bağı açık kaleme yönelse de arşivdeki faturanın künyesini taşır (ekran "Arşiv <yıl> · Fatura No …" — apply.mjs 9b başvurusu).
+      const archiveOf = link.table === "cheques" ? { arsiv: { yil: year, no: doc?.number || "", tarih: doc?.date || link.docDate || "" } } : {};
+      // 2.5.2 D4a TUR 14 (BM-K4B4-1 (4) 'BM-K4B4-DEVIR'; durum #13): taksit kartının fatura bağı (plans.invoice_id) devir KALEMİNE yönelmez — kart faturanın taşıdığı kalanı kendisi
+      // taşır (kart → net pay), kalem bir cari satırıdır, fatura değildir: Mutabakat 'Fatura ↔ taksit kartı bağı' (invoice:plan) kalem kimliğini fatura bulamayıp devri durduruyordu
+      // (K'den önce kesilmiş taksitli faturaya K'den SONRA bağlı iade yazılınca fatura açık kalem anahtarı olur; iadesiz / ≤K iadede bağ zaten arşiv başvurusuydu). Bağ, kalemli
+      // faturada da arşiv başvurusu olur ('' + arşivdeki faturanın künyesi) — iadesiz durumla AYNI biçim. Yeni yılda iade ↔ kart yolu asıl faturayı (arşivde) okuyamadığından bağın
+      // kaleme yönelmesinin işlevi yoktu (routes/invoices.mjs: asıl faturanın plan_id'si). Öbür tabloların bağları (iade → asıl fatura, tahsilat, mahsup, evrak) AYNEN kaleme.
+      return openKeys.has(key) && link.table !== "plans"
+        ? { tablo: link.table, satir: link.rowId, alan: link.field, tarih: link.date, eskiHedef: target, yeniHedef: `devir-${year}-kalem-${key}`, tur: "acik-kalem", ...archiveOf, ...offset }
         : { tablo: link.table, satir: link.rowId, alan: link.field, tarih: link.date, eskiHedef: target, yeniHedef: "", tur: "arsiv-basvurusu", arsiv: { yil: year, no: doc?.number || "", tarih: doc?.date || link.docDate || "" }, ...offset };
     });
   const offsetPlan = reservations.map(row => ({ kimlik: `devir-${year}-mahsup-${row.mahsup}`, mahsup: row.mahsup, cari: row.cari, tarih: row.tarih, belgeler: [...row.belgeler].sort(cmp), karsi: row.karsi, tutarMinor: row.tutarMinor, tur: row.tur }));
@@ -667,7 +728,7 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       donemSonucuMinor: closing.result,
       oncekiYillar: closing.priorResults,
     },
-    newYear: { kasa: cash, banka: bank, cariler: accounts, digerAltDefter: other, kartlar: cards, evraklar: cheques, stok: stock, supheli: doubtful, vergi: vat, acilisFisi: openingVoucher, baglar: links, mahsupAyirmalari: offsetPlan, sablonlar: repeats, budama: prune },
+    newYear: { kasa: cash, banka: bank, cariler: accounts, digerAltDefter: other, kartlar: cards, evraklar: cheques, stok: stock, supheli: doubtful, vergi: vat, acilisFisi: openingVoucher, baglar: links, mahsupAyirmalari: offsetPlan, sablonlar: repeats, budama: prune, pos: posCarry },
     degismezler: invariants,
     sorunlar: problems,
     sayilar: counts,

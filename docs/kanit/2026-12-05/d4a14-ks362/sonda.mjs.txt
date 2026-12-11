@@ -1,0 +1,39 @@
+// KS36-2 sonda: devirden önce hareketi olup K'de bakiyesi 0 olan carinin türü yeni yılda değişir mi? Devirsiz eşi: Dönem Kilidi 31.12.
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+const ROOT = process.env.ROOT;
+const imp = p => import(pathToFileURL(path.join(ROOT, p)).href);
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const { NOW, takas, restart } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+async function kur(api) {
+  await must("kasa", api.post("/api/workspace/cash/opening", { amount: "5000", date: "2026-01-01" }));
+  const C = (await must("cari", api.post("/api/workspace/accounts", { name: "Sıfır Bakiyeli Cari", type: "customer", registeredOn: "2026-03-01" }))).id;
+  await must("borç", api.post(`/api/workspace/accounts/${C}/entries`, { kind: "debt", amount: "100", date: "2026-11-05", note: "Kasım satışı" }));
+  await must("tahsilat", api.post(`/api/workspace/accounts/${C}/entries`, { kind: "in", amount: "100", date: "2026-11-20", note: "Kasım tahsilatı", method: "cash", cashForce: true }));
+  const Y = (await must("yeni", api.post("/api/workspace/accounts", { name: "Hiç Hareketsiz Cari", type: "customer", registeredOn: "2026-03-01" }))).id;
+  return { C, Y };
+}
+const dene = async (api, id, name) => {
+  const r = await api.put(`/api/workspace/accounts/${id}`, { name, type: "supplier" });
+  return `${r.status} ${r.data?.code || r.data?.error?.code || ""} ${String(r.data?.message || r.data?.error?.message || r.data?.error || "").slice(0, 160)}`;
+};
+{
+  const side = await boot({ now: NOW });
+  const ids = await kur(side.api);
+  await must("kilit", side.api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
+  console.log("DEVIRSIZ sıfır bakiyeli:", await dene(side.api, ids.C, "Sıfır Bakiyeli Cari"));
+  console.log("DEVIRSIZ hareketsiz:", await dene(side.api, ids.Y, "Hiç Hareketsiz Cari"));
+  await side.server.app.close();
+}
+{
+  let side = await boot({ now: NOW });
+  const ids = await kur(side.api);
+  const { job } = await takas(side.api);
+  console.log("devir", job.state);
+  side = await restart(side, { now: NOW });
+  console.log("DEVIRLI sıfır bakiyeli:", await dene(side.api, ids.C, "Sıfır Bakiyeli Cari"));
+  console.log("DEVIRLI hareketsiz:", await dene(side.api, ids.Y, "Hiç Hareketsiz Cari"));
+  await side.server.app.close();
+}
+process.exit(0);

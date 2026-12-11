@@ -1,0 +1,36 @@
+(node:20439) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ Kurulum: yönetici girer; Ali Veli (bugün 100 nakit); ikinci kullanıcı (yönetici rolü) ayrı tarayıcıda
+
+■ (a0) Sessiz ofis, sayfa yeni açıldı (hiç olay almadı): bağlantı ömrü 3 sn; 10 sn
+    yenilemeler (hello, resumed): [false,false] · pencere içindeki istekler: /api/workspace/whatsapp/connection/expiry-notice ×1, /api/workspace/tasks ×3, /api/workspace/stock/alerts ×3, /api/workspace/cases/satir%3A47ac4883d9462692/activity ×8, /api/chat ×2, /api/workspace/dataset ×2, /api/companies ×2, /api/workspace/sessions ×2, /api/workspace/profile ×2, /api/workspace/cases/satir%3A47ac4883d9462692/documents ×2, /api/license ×2, /api/maliyet/durum ×6, /api/workspace/overview ×2, /api/workspace/insight ×4, /api/workspace/client-state ×2, /api/workspace/case-notes ×2, /api/workspace/liens ×2, /api/workspace/plans ×2, /api/workspace/cheques ×2, /api/workspace/invoices ×2, /api/workspace/bank/badge ×2, /api/workspace/cases/satir%3A47ac4883d9462692/checks ×6, /api/trpc/sheets.getRows ×2, /api/workspace/dues ×4, /api/admin/recovery ×1
+  ✓ (a0) planlı yenileme sayısı 2 (≥ 2)
+  ✗ (a0) eşitleme (live:resync) 2 (beklenen 0); her yenileme kaldığı yerden: false
+  ✗ (a0) yenilemeden doğan Anlık Durum / Takvim / ekran isteği 6 (beklenen 0): /api/workspace/overview ×2, /api/workspace/dues ×4
+    F2 TABLOSU (a0): neden = planlı yenileme ×2, sekme hiç olay almadı · eşitleme 2 · istek (yenileme kaynaklı) 6 · bütün istekler 68
+
+■ Rapor Merkezi → Cari Bazında Tahsilat (Bugün) açık
+  ✓ başlangıç Toplam ₺100,00 (beklenen 100)
+
+■ (a) Sessiz ofis: bağlantı ömrü 3 sn; 14 sn boyunca kimse kayıt girmez
+    yenilemeler (hello, resumed): [false,false,false]
+    pencere içindeki istekler: /api/workspace/cases/satir%3A47ac4883d9462692/checks ×11, /api/workspace/dues ×8, /api/workspace/insight ×7, /api/workspace/cases/satir%3A47ac4883d9462692/activity ×13, /api/maliyet/durum ×10, /api/chat ×3, /api/workspace/dataset ×3, /api/companies ×3, /api/workspace/sessions ×3, /api/workspace/profile ×3, /api/workspace/cases/satir%3A47ac4883d9462692/documents ×3, /api/license ×3, /api/workspace/overview ×3, /api/workspace/client-state ×3, /api/workspace/case-notes ×3, /api/workspace/tasks ×3, /api/workspace/liens ×3, /api/workspace/plans ×3, /api/workspace/cheques ×3, /api/workspace/invoices ×3, /api/workspace/bank/badge ×3, /api/trpc/sheets.getRows ×3, /api/workspace/report-center/cari-tahsilat ×3, /api/workspace/stock/alerts ×3
+  ✓ planlı yenileme sayısı 3 (≥ 3 — 15 dk'daki 5 dk'lık ömürle eşdeğer)
+  ✗ eşitleme (live:resync) 3 (beklenen 0); her yenileme kaldığı yerden: false
+  ✗ yenilemeden doğan Rapor Merkezi / Anlık Durum / Takvim isteği 14 (beklenen 0): /api/workspace/dues ×8, /api/workspace/overview ×3, /api/workspace/report-center/cari-tahsilat ×3
+    F2 TABLOSU (a): neden = planlı yenileme ×3 · yenilendi mi = evet · istek (yenileme kaynaklı) 14 · bütün istekler 106
+
+■ (b) Kopukken başka kullanıcının kaydı: ağ kesilir → ikinci kullanıcı Ali'ye 250 tahsilat → ağ gelir → ekranda Toplam 350
+  ✓ bağlantı koptu: ağsız 8 sn'de yeni bağlantı 0 (bağlıyken ≥ 2 olurdu)
+  ✓ ağ yokken kayıt ekrana gelmedi (Toplam ₺100,00) — olay kopuk kanaldan geçmedi
+  ✓ kayıt ekrana geldi: Toplam 350 = veri tabanı 350 (1.1 sn)
+    F2 TABLOSU (b): neden = ağ kopukluğu · yeniden bağlanma [false] · eşitleme 1 · istekler /api/trpc/sheets.getRows ×2, /api/workspace/cases/satir%3A47ac4883d9462692/activity ×3, /api/chat ×1, /api/workspace/dataset ×1, /api/companies ×1, /api/workspace/sessions ×1, /api/workspace/profile ×1, /api/workspace/cases/satir%3A47ac4883d9462692/documents ×1, /api/license ×1, /api/maliyet/durum ×2, /api/workspace/overview ×1, /api/workspace/insight ×1, /api/workspace/client-state ×1, /api/workspace/case-notes ×1, /api/workspace/tasks ×1, /api/workspace/liens ×1, /api/workspace/plans ×1, /api/workspace/cheques ×1, /api/workspace/invoices ×1, /api/workspace/bank/badge ×1, /api/workspace/dues ×2, /api/workspace/cases/satir%3A47ac4883d9462692/checks ×1, /api/workspace/report-center/cari-tahsilat ×1
+
+■ (c) Sunucu yeniden başlar (aynı veri, aynı kapı) → ekran eşitlenir
+  ✓ sunucu yeniden başladı: eşitleme 1, Rapor Merkezi ön izlemesi 1 kez yenilendi
+  ✓ ekran sayıları aynı: Toplam ₺350,00
+    F2 TABLOSU (c): neden = sunucu yeniden başladı · yeniden bağlanma [false] · eşitleme 1 · istekler /api/workspace/cases/satir%3A47ac4883d9462692/checks ×4, /api/workspace/dues ×3, /api/workspace/insight ×3, /api/workspace/cases/satir%3A47ac4883d9462692/activity ×5, /api/maliyet/durum ×4, /api/chat ×2, /api/workspace/dataset ×1, /api/companies ×1, /api/workspace/sessions ×1, /api/workspace/profile ×1, /api/workspace/cases/satir%3A47ac4883d9462692/documents ×1, /api/license ×1, /api/workspace/overview ×1, /api/workspace/client-state ×1, /api/workspace/case-notes ×1, /api/workspace/tasks ×1, /api/workspace/liens ×1, /api/workspace/plans ×1, /api/workspace/cheques ×1, /api/workspace/invoices ×1, /api/workspace/bank/badge ×1, /api/trpc/sheets.getRows ×1, /api/workspace/report-center/cari-tahsilat ×1, /api/workspace/stock/alerts ×1
+  ✓ sayfada JavaScript hatası yok
+
+Senaryo BKT-2 F2 (canlı bağlantı yenilemesi): 9 geçti, 4 kaldı. Ekranlar: test/e2e/artifacts/senaryo-bkt2-canli-252

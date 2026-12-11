@@ -51,7 +51,9 @@ gerilemesini getirebildi; bu yüzden tek tur yetmez, düzeltmeden sonra yalnız 
   bir yorum "kime kaç kez" kuralına dokunuyorsa bilgi diye geçilmez, soru olarak sorulur (öz denetim 2, 31.10.2026).
 
 ## 5. Düzeltme ajanının kuralları
-- Ayrı worktree ve dalda çalışır; commit yalnız kendi yollarıyla (ders 44); PUSH YOK (ana oturum birleştirir).
+- Ayrı worktree ve dalda çalışır; commit yalnız kendi yollarıyla (ders 44); çalışma dalına / master'a / etiketlere PUSH YOK (ana oturum birleştirir).
+  YEDEK DALI (2.5.2'den; kullanıcı 02.12.2026, AYNEN: "ortam kopmasına karşı çalışacak ajanlar iş bitince hep yüklesin"): ajan her commit'ten sonra ve iş
+  bitince YALNIZ kendi yedek dalına gönderir (`claude/ajan-<sürüm>-<ad>`; zorla gönderme yok; CI bu dalları koşmaz) — birleştirme, yeniden koşu ve dar kontrol yine ana oturumda.
 - Her yeni test: eski kodda (ayrı kopya) beklenen nedenle kırmızı + yeni kodda yeşil; mutasyonda kırmızı (ders 7, 38).
 - Her koşu `tools/kanit.mjs kos` ile; ham çıktılar `docs/kanit/<gün>/` ve ayrı "Kanıt:" commit'i (KANIT KURALI 4).
 - Bitişte değişen alanın dar listesi + o davranışa dokunan e2e'ler; tam `npm test` adayda.

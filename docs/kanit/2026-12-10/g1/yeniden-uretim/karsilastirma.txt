@@ -1,0 +1,1 @@
+Okuma karşılaştırması (sen kodu, UTC): yeniden üretilen dosya ↔ depodaki fikstür (matris-sen-UTC.txt) — v249-g1-251: 18 alanın 18'i AYNI (Ana Defter özetleri dahil); v249-kilitsiz-251: 18 alanın 18'i AYNI. Dosya baytları farklı (kimlikler / zaman damgaları üretimde yeni) — karşılaştırma okunan sayılarla.

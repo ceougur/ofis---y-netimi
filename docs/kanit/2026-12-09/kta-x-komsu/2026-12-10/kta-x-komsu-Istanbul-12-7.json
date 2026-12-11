@@ -1,0 +1,32 @@
+{
+  "ad": "kta-x-komsu-Istanbul-12-7",
+  "komut": "node --test --test-concurrency=1 test/devir-d4c2-geri-al-sayim.test.mjs test/devir-d4c2-yenile-kesinti.test.mjs test/devir-d4c2-yenile.test.mjs test/devir-d4c3-001-yenile-kesinti.test.mjs test/devir-d4c3-001-yenile.test.mjs test/devir-d4c3-b5.test.mjs test/devir-d4c3-g.test.mjs test/devir-d4c3-v251.test.mjs test/devir-d4c3-yaris.test.mjs test/devir-d4c4-b1.test.mjs test/devir-d4c4-cakisma.test.mjs test/devir-d4c4-k1-ozet.test.mjs test/devir-d4c4-kdv.test.mjs test/devir-d4c4-kilit-tek-yer.test.mjs test/devir-d4c4-neden.test.mjs test/devir-d4c4-sifirla-kilit.test.mjs test/devir-d4on-belge-temizligi-251.test.mjs test/devir-d4on-yedek-tasima-251.test.mjs test/devir-d4on-yol-251.test.mjs test/devir-d5-saf.test.mjs test/devir-d5t2-saf.test.mjs test/devir-d5t3-saf.test.mjs test/devir-hiz-onizleme.test.mjs test/devir-hiz-yedek.test.mjs test/devir-kta-x-pos.test.mjs test/dkfix-s234-kapali-kart-250.test.mjs test/donem-213.test.mjs test/donmus-defter-250.test.mjs test/donmus-defter-bellek-250.test.mjs test/donmus-defter-kilit-ucu-250.test.mjs test/donmus-defter-tur1-250.test.mjs test/donmus-defter-tur3-250.test.mjs test/donmus-defter-tur4-250.test.mjs test/donmus-defter-yasam-250.test.mjs test/ebelge-243-gonderim.test.mjs test/ebelge-244-gonderim-izi.test.mjs test/edoc-kullanim-yedek-247.test.mjs",
+  "commit": "ede9e92e97ae3891e95199aac7286a2e592ab2e4",
+  "dal": "worktree-agent-ad3f98b586fc1f8c2",
+  "kirli": 0,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T02:24:50.735Z",
+  "sure_sn": 388.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 437,
+    "gecen": 437,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-09/kta-x-komsu/2026-12-10/kta-x-komsu-Istanbul-12-7.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ad3f98b586fc1f8c2",
+  "ham_cikti_sha256": "73d85b8f3884c411533da51e9bc57ec81487a41a8b466a5c7cfa35271c62af7a",
+  "ham_cikti_bayt": 197854
+}

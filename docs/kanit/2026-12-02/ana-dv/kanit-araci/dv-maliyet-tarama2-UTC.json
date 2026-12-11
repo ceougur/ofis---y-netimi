@@ -1,0 +1,32 @@
+{
+  "ad": "dv-maliyet-tarama2-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test test/maliyet-bagsizlik.test.mjs",
+  "commit": "3ec4d7395d320838a1620688f62192aac1f251a8",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T17:53:58.794Z",
+  "sure_sn": 0.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 4,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-dv/kanit/2026-12-02/dv-maliyet-tarama2-UTC.log",
+  "klasor": "/dev/shm/sa-dv",
+  "ham_cikti_sha256": "05e96bf7839af30bc7356deb8a82a071c5285e344d4361ffe7ae7c9476e3a019",
+  "ham_cikti_bayt": 1587
+}

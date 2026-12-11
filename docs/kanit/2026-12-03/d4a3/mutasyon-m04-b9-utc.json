@@ -1,0 +1,22 @@
+{
+ "tz": "UTC",
+ "sonuc": [
+  {
+   "mutant": "M04 tutma yönü ters (en eski vadeden)",
+   "dosya": "server/lib/obligation-queue.mjs",
+   "cikis": 1,
+   "ozet": {
+    "tests": "39",
+    "pass": "38",
+    "fail": "1",
+    "cancelled": "0"
+   },
+   "oldu": "ÖLDÜ",
+   "kirmizi": [
+    "not ok 2 - devirli = devirsiz (her cari, her kart, takvim)",
+    "not ok 8 - D4a TUR 3 — §7 B2–B6 + B9: sıra, bağsız tahsilat kartı kapatmış, alacaklı cari, K'de kapanmış kart, aynı vadeli iki kalem, aynı caride iki kart"
+   ],
+   "sure_sn": 15.6
+  }
+ ]
+}

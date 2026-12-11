@@ -1,0 +1,12 @@
+=== 1 · once (b07465f08) · UTC · 01:24:13 · yük 0.46 1.01 1.92
+{"yuk_once":"0.85 1.07 1.93 3/138 26065","Mutabakat":{"status":200,"sha":"1e67f070e6d8263c","bytes":11116,"ortanca_ms":6071.8,"olcumler_ms":[6357.3,6125.9,6071.8,5428.1,5736.4]},"Ana Defter (tam)":{"status":200,"sha":"a0ddc02862ecdc9f","bytes":6277,"ortanca_ms":2466.3,"olcumler_ms":[2324.4,2305.2,2466.3,2469.8,2826.3]},"yuk_sonra":"0.94 1.06 1.87 1/137 26163"}
+çıkış 0 · sonda 0.94 1.06 1.87 1/129 26164
+=== 2 · sonra (f4cc65fa4) · UTC · 01:25:22 · yük 0.94 1.06 1.87
+{"yuk_once":"1.03 1.07 1.87 1/139 26230","Mutabakat":{"status":200,"sha":"ce0461118c451b29","bytes":11141,"ortanca_ms":5744.8,"olcumler_ms":[6376.8,5744.8,5358,4987.1,5900.8]},"Ana Defter (tam)":{"status":200,"sha":"a0ddc02862ecdc9f","bytes":6277,"ortanca_ms":2498.1,"olcumler_ms":[2463.1,2498.1,2641.7,2767.7,2430.1]},"yuk_sonra":"1.08 1.07 1.82 1/139 26279"}
+çıkış 0 · sonda 1.08 1.07 1.82 1/132 26281
+=== 3 · sonra (f4cc65fa4) · UTC · 01:26:31 · yük 1.08 1.07 1.82
+{"yuk_once":"1.41 1.15 1.83 1/140 26351","Mutabakat":{"status":200,"sha":"ce0461118c451b29","bytes":11141,"ortanca_ms":5459.8,"olcumler_ms":[5358.6,5493.8,5625.8,5389.2,5459.8]},"Ana Defter (tam)":{"status":200,"sha":"a0ddc02862ecdc9f","bytes":6277,"ortanca_ms":2637.5,"olcumler_ms":[2860.6,2915.7,2637.5,2519.2,2606.1]},"yuk_sonra":"1.34 1.17 1.80 1/137 26423"}
+çıkış 0 · sonda 1.34 1.17 1.80 1/129 26424
+=== 4 · once (b07465f08) · UTC · 01:27:37 · yük 1.34 1.17 1.80
+{"yuk_once":"1.17 1.14 1.78 1/140 26467","Mutabakat":{"status":200,"sha":"1e67f070e6d8263c","bytes":11116,"ortanca_ms":6007.3,"olcumler_ms":[6007.3,5853.7,6583.7,6366.1,5622.9]},"Ana Defter (tam)":{"status":200,"sha":"a0ddc02862ecdc9f","bytes":6277,"ortanca_ms":2473.3,"olcumler_ms":[2384.7,2662.3,2833,2473.3,2394.3]},"yuk_sonra":"1.34 1.18 1.76 1/140 26547"}
+çıkış 0 · sonda 1.34 1.18 1.76 1/129 26548

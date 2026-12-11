@@ -1,0 +1,81 @@
+(node:17480) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 001 devri: program yeniden başladı (1)
+  ✓ 001 devri yapıldı (arşiv kayıtlı)
+  ✓ 002 çalışma yılında '+ Sayfa' var (karşılaştırmanın dişi)
+  ✓ 002 devri tamam (done)
+  ✓ 002: Devri Yenile açık
+  ✓ ders 57: Devri Yenile komşusu Doğrula ile aynı görünür
+  ✓ ders 57: Devir Raporu komşusu Doğrula ile aynı görünür
+  ✓ kalıcı Devir Raporu: ekran 82 satır = API 82
+  ✓ Excel: 87 satır (ekran 82)
+  ✓ PDF 200
+  ✓ uyarı sunucunun metniyle: Bu yılın beyannamesi verildiyse ya da e-Defter beratı yüklendiyse burada yapacağ…
+  ✓ gerekçesiz düğme pasif
+  ✓ pasif düğmenin nedeni görünür
+  ✓ uyarı onaysız: neden değişti
+  ✓ gerekçe + onay: düğme açık
+  ✓ oturumun son anı: Oturum 05.01.2027 12:00'ye kadar açık kalır; o ana kadar bitirilmezse kendiliğinden kapanır ve düzeltmeler uygulanmaz.
+  ✓ şerit: Devir Düzeltme Oturumu2026 Arşivi · 002 · Yenile Şirketi05.01.2027 12:00'ye kadarBitirVazgeç
+  ✓ ders 57: Bitir ve Vazgeç aynı görünür
+  ✓ oturumda sayfa şeridi var, '+ Sayfa' yok
+  ✓ oturumda Aralık mahsubu geri alındı (oturumun kendi isteği)
+  ✓ oturumda borç 900 (900)
+  ✓ canlının açılışı oturumda 700 kalır ([700])
+  ✓ oturumda yeni Aralık faturası
+  ✓ oturumda Aralık stok çıkışı
+  ✓ oturumda Aralık mahsubu yeniden
+  ✓ oturumda izinsiz yazma 403
+  ✓ izinsiz yazmanın cümlesi Türkçe: 2026 devir düzeltme oturumunda yalnız fatura, cari, kasa, stok, çek / senet, taksit, banka
+  ✓ oturum boyunca canlı ve arşiv aynı
+  ✓ önceki rapor saklı (1)
+  ✓ yenilenmiş rapor ekranda = API
+  ✓ ekrandaki yedek yenilemenin yedeği (2026-12-10T03-00-22-738Z-devri-yenile-oncesi-2026; ilk devrin 2026-12-10T03-00-16-487Z-devir-oncesi-2026)
+  ✓ yeni yılın açılışı 900 ([900])
+  ✓ Ocak tahsilatı devir kalemine bağlı kaldı
+  ✓ sayfa yenilenince durum: Yenilendi
+  ✓ sayfa yenilenince Devir Raporu yerinde (yenilenmiş rapor)
+  ✓ arşiv adresi şirketi taşır (http://127.0.0.1:35553/?arsiv=2026&sirket=sirket-8aaea3a7-947a-446c-9583-6efe9dd07ed8)
+  ✓ şeritte 002 (002 · Yenile Şirketi)
+  ✓ arşiv 002'nin ve yenilenmiş (Düzeltilecek Cari 900)
+  ✓ arşivde sayfa şeridi var, '+ Sayfa' yok
+  ✓ Arşivi Aç seçimi değiştirmedi (sirket-001)
+  ✓ çek künyesi: Arşiv 2026 · BNK-2026-000005
+  ✓ seçicide iki devir kalemi: Arşiv 2026 · FIS2026000000001 · 12.12.2026 · Kalan ₺700,00 | Arşiv 2026 · FIS2026000000002 · 20.12.2026 · Kalan ₺600,00
+  ✓ seçilen (ikinci) kalem 600 → 300, ilk kalem 700 kalır (liste [700,300])
+  ✓ veri tabanı: seçilen kaleme yalnız bu 300 bağlı ([{"tutar":300}])
+  ✓ Faturalı Cari bakiyesi 200 + 1.200 + 600 − 300 (çek) − 400 (Ocak) − 300 = 1.000 (1000)
+  ✓ KDV Özeti Geçen Ay (Aralık 2026): 'bu dönem arşivde' notu, tamamı biçimi (Bu dönemin hareketleri 2026 arşivinde: 2026 yılı 31.12.2026 tarihinde devredildi)
+  ✓ KDV Özeti Bu Ay (Ocak 2027): arşiv notu yok ({"not":"","secili":["thisMonth"],"from":"2027-01-01","to":"2027-01-31"})
+  ✓ Vazgeç sonucu: Düzeltmeden Vazgeçildi Düzeltme oturumu kapatıldı; oturumda yapılanlar uygulanmadı. Şirketin verisi değişmedi. Düzeltmed
+  ✓ Vazgeç: canlı ve arşiv bayt bayt aynı
+  ✓ ikinci onay: sunucunun cümlesi (30.04.2027)
+  ✓ ikinci onaysız düğme pasif + neden
+  ✓ oturumda unutulan Aralık tahsilatı 900 (faturaya)
+  ✓ çakışma listesi ekranda = iş (["03.01.2027 · Tahsilat400,001.100,00200,00Kalemin tutarı bağlı tutarın altına indi"]; bağlı 40000, yeni 20000)
+  ✓ çakışma nedeni dört alanla, iç kod yok
+  ✓ çakışma: canlı ve arşiv bayt bayt aynı
+  ✓ 001: sunucu yenile.durum hazır ({"mumkun":true,"durum":"hazir","neden":null})
+  ✓ 001: Devri Yenile açık
+  ✓ 001: neden kutusu yok
+  ✓ yetkisiz: POST /api/admin/devir/yenile → 403
+  ✓ yetkisiz: GET /api/admin/devir/rapor → 403
+  ✓ yetkisiz: şeritte kesim (arsiv-bilgi)
+  ✓ yetkisiz: Yıl Sonu Devri sekmesi ve Devri Yenile düğmesi yok
+(node:17480) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ kilit 04.01.2027
+  ✓ F: giriş metni devir tabanını söyler
+  ✓ F: ileti kilidin son hâli (“002 · Yenile Şirketi” verisi sıfırlandı. Yedek: destekofis-002-2026-12-10T03-01-28-269Z-sifirlama-oncesi-002.sqlite. Dönem kilidi 31.12.2026'ya (devir tabanı) indirildi.×)
+(node:17480) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ Geri Al: dönülecek yedek ilk devrin yedeği, başlığıyla (Devir Öncesi Yedek · 2026 · 10.12.2026 06:00 · Ofis yöneticisi; 2026-12-10T03-00-16-487Z-devir-oncesi-2026)
+  ✓ Geri Al: yenilendiği söylenir (Bu devir 05.01.2027 10:00 tarihinde yenilendi. Geri alınca şirket ilk devirden önceki yedeğe döner; yenilemede yapılan düzeltmeler de geri alınır.)
+  ✓ Geri Al: kod kutusu 002 ile dolu
+  ✓ Geri Al: devirden sonra değişen kayıt → ikinci onay kutusu
+  ✓ Geri Al: 002'nin 2026 arşivi listeden kalktı (001'inki durur)
+  ✓ Geri Al: 001'in arşivi yerinde
+  ✓ Geri Al: Aralık borcu ilk devirden önceki hâliyle 700 (yenilemedeki 900 geri alındı) ([700])
+  ✓ sayfa hatası yok ()
+
+senaryo-d5t2-yenile: 73 denetim geçti, 0 başarısız

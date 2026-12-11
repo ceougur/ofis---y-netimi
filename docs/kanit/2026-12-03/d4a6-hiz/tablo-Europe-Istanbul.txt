@@ -1,0 +1,68 @@
+## devirsiz Europe-Istanbul · açılış (göç dahil) eski 25503 ms · yeni 25232 ms · yük başta eski [5.09 4.04 3.99 4/195 19567] yeni [3.39 3.51 3.85 3/190 18514]
+   Ana Defter (tam) | 200/200 | sha AYNI a0ddc02862ecdc9f a0ddc02862ecdc9f | sıcak medyan 3562 → 3379 | döngü en çok 3563 → 3381
+   Ana Defter (2026) | 200/200 | sha AYNI 2ecc0979962f4762 2ecc0979962f4762 | sıcak medyan 3307 → 3385 | döngü en çok 3307 → 3387
+   Mutabakat | 200/200 | sha AYNI ce0461118c451b29 ce0461118c451b29 | sıcak medyan 7376 → 7178 | döngü en çok 7378 → 7172
+   Şüpheli Alacaklar Raporu (tümü) | 200/200 | sha AYNI 02443c0221239ea6 02443c0221239ea6 | sıcak medyan 5 → 3 | döngü en çok 7 → 7
+   Şüpheli Alacaklar Raporu (açık) | 200/200 | sha AYNI b000d26b06b7743a b000d26b06b7743a | sıcak medyan 4 → 3 | döngü en çok 6 → 5
+   şüpheli carilerin kartı | None/None | sha AYNI 90876d47ec5e5f40 90876d47ec5e5f40 | sıcak medyan 135 → 142 | döngü en çok 95 → 74
+   şüpheli carilerin şüpheli listesi | None/None | sha AYNI f8927e1256f1cfa7 f8927e1256f1cfa7 | sıcak medyan 6 → 7 | döngü en çok 8 → 10
+   Evrak Listesi | 200/200 | sha AYNI f36a73ef0cbbd9e2 f36a73ef0cbbd9e2 | sıcak medyan 310 → 278 | döngü en çok 309 → 277
+   40 evrak kartı (faturalı önce) | None/None | sha AYNI b35bc4f19c21dfc1 b35bc4f19c21dfc1 | sıcak medyan 56 → 72 | döngü en çok 8 → 17
+   KDV Özeti (2026) | 200/200 | sha AYNI 89be43d559be7b5b 89be43d559be7b5b | sıcak medyan 2434 → 2194 | döngü en çok 2435 → 2196
+   KDV Özeti (tümü) | 200/200 | sha AYNI c94b281be0986ee9 c94b281be0986ee9 | sıcak medyan 2398 → 2270 | döngü en çok 2399 → 2271
+   Stok Durumu (2026) | 200/200 | sha AYNI 11f7832dd3e8660a 11f7832dd3e8660a | sıcak medyan 281 → 321 | döngü en çok 280 → 320
+   Stok Durumu (tümü) | 200/200 | sha AYNI e8e7c56806dc7302 e8e7c56806dc7302 | sıcak medyan 214 → 257 | döngü en çok 213 → 255
+   Stok Hareketleri (2026) | 200/200 | sha AYNI a57c9a8d508cbc20 a57c9a8d508cbc20 | sıcak medyan 141 → 203 | döngü en çok 136 → 195
+   Stok Hareketleri (tümü) | 200/200 | sha AYNI 238331bec6ecae62 238331bec6ecae62 | sıcak medyan 907 → 994 | döngü en çok 905 → 992
+   Stok Özet (2026) | 200/200 | sha AYNI cb86c3a3e1bae8d7 cb86c3a3e1bae8d7 | sıcak medyan 321 → 340 | döngü en çok 321 → 340
+   Stok Özet (tümü) | 200/200 | sha AYNI 23129c3e5d313d88 23129c3e5d313d88 | sıcak medyan 297 → 303 | döngü en çok 286 → 302
+   Cari Bazında Tahsilat (2026) | 200/200 | sha AYNI 71a8118f8bbe58c7 71a8118f8bbe58c7 | sıcak medyan 1525 → 1635 | döngü en çok 1527 → 1637
+   Cari Bazında Tahsilat (tümü) | 200/200 | sha AYNI 63e4a29c9e15a969 63e4a29c9e15a969 | sıcak medyan 1490 → 1817 | döngü en çok 1490 → 1810
+   Taksit Tahsilatları (2026) | 200/200 | sha AYNI fb0b911daef0b889 fb0b911daef0b889 | sıcak medyan 167 → 217 | döngü en çok 167 → 217
+   Taksit Tahsilatları (tümü) | 200/200 | sha AYNI e6fe5113af761610 e6fe5113af761610 | sıcak medyan 225 → 259 | döngü en çok 225 → 259
+   Cari Listesi | 200/200 | sha AYNI 886521c35ac09f43 886521c35ac09f43 | sıcak medyan 680 → 837 | döngü en çok 674 → 831
+   Vade Takip | 200/200 | sha AYNI 1d0320675eb9d864 1d0320675eb9d864 | sıcak medyan 766 → 831 | döngü en çok 1779 → 1916
+   40 cari kartı | None/None | sha AYNI de41d54ed4adfc29 de41d54ed4adfc29 | sıcak medyan 5217 → 4945 | döngü en çok 239 → 225
+   Banka Genel Bakış | 200/200 | sha AYNI cb4acfafdfd0fdce cb4acfafdfd0fdce | sıcak medyan 58 → 57 | döngü en çok 336 → 336
+   Hesabı Atanmamış Eski Hareketler | 200/200 | sha AYNI 65448cb28354734a 65448cb28354734a | sıcak medyan 957 → 1013 | döngü en çok 1018 → 1071
+   türetme (süzgeçsiz) | None/None | sha AYNI 7de26a4794289bc3 7de26a4794289bc3 | sıcak medyan 3337 → 3318 | döngü en çok 0 → 0
+   türetme (süzgeç: 40 cari) | None/None | sha AYNI a4418fde3783130b a4418fde3783130b | sıcak medyan 98 → 95 | döngü en çok 0 → 0
+   türetme (süzgeç: 40 evrak) | None/None | sha AYNI 0b89a1167ad2a5bd 0b89a1167ad2a5bd | sıcak medyan 3 → 3 | döngü en çok 0 → 0
+   türetme (süzgeç: şüpheli carileri) | None/None | sha AYNI 68da9dba945e742c 68da9dba945e742c | sıcak medyan 3 → 3 | döngü en çok 0 → 0
+   519 beklenen (ledger-opening) | None/None | sha AYNI ed54f285d7e92015 ed54f285d7e92015 | sıcak medyan 208 → 206 | döngü en çok 0 → 0
+   sha aynı 31 · farklı 0
+## devirli Europe-Istanbul · açılış (göç dahil) eski 5723 ms · yeni 5124 ms · yük başta eski [2.48 3.43 3.78 2/168 20746] yeni [2.74 3.60 3.84 1/177 20456]
+   Ana Defter (tam) | 200/200 | sha FARKLI d0d75c9592107258 ed4b2ee28c8e9188 | sıcak medyan 1348 → 1289 | döngü en çok 1346 → 1283
+   Ana Defter (2026) | 200/200 | sha FARKLI 23c9ca235165c618 980ea165151a0acb | sıcak medyan 1446 → 1229 | döngü en çok 1447 → 1232
+   Mutabakat | 200/200 | sha FARKLI 1b6a3681aab8a6fa 7e2e3d2ac457d085 | sıcak medyan 2578 → 2255 | döngü en çok 2561 → 2246
+   Şüpheli Alacaklar Raporu (tümü) | 200/200 | sha AYNI 006472b36a600b79 006472b36a600b79 | sıcak medyan 2 → 2 | döngü en çok 5 → 5
+   Şüpheli Alacaklar Raporu (açık) | 200/200 | sha AYNI ed6cc73fc0f88223 ed6cc73fc0f88223 | sıcak medyan 2 → 2 | döngü en çok 0 → 0
+   şüpheli carilerin kartı | None/None | sha AYNI 9fa28f3d77435f1d 9fa28f3d77435f1d | sıcak medyan 13 → 10 | döngü en çok 16 → 11
+   şüpheli carilerin şüpheli listesi | None/None | sha AYNI 6e9a266002aa848f 6e9a266002aa848f | sıcak medyan 2 → 2 | döngü en çok 5 → 5
+   Evrak Listesi | 200/200 | sha AYNI 54ed24f8706d63b9 54ed24f8706d63b9 | sıcak medyan 159 → 126 | döngü en çok 160 → 122
+   40 evrak kartı (faturalı önce) | None/None | sha AYNI 1eb6f21f7e5a5b92 1eb6f21f7e5a5b92 | sıcak medyan 74 → 60 | döngü en çok 8 → 7
+   KDV Özeti (2026) | 200/200 | sha AYNI 42c81d16f2c6fc4a 42c81d16f2c6fc4a | sıcak medyan 641 → 689 | döngü en çok 642 → 686
+   KDV Özeti (tümü) | 200/200 | sha AYNI b5f4fed3983b0da1 b5f4fed3983b0da1 | sıcak medyan 626 → 571 | döngü en çok 627 → 571
+   Stok Durumu (2026) | 200/200 | sha AYNI 11f7832dd3e8660a 11f7832dd3e8660a | sıcak medyan 53 → 29 | döngü en çok 37 → 28
+   Stok Durumu (tümü) | 200/200 | sha AYNI e8e7c56806dc7302 e8e7c56806dc7302 | sıcak medyan 16 → 22 | döngü en çok 19 → 21
+   Stok Hareketleri (2026) | 200/200 | sha AYNI 2fed0c7405e1b3bb 2fed0c7405e1b3bb | sıcak medyan 3 → 2 | döngü en çok 0 → 0
+   Stok Hareketleri (tümü) | 200/200 | sha AYNI df96381f3b55ded7 df96381f3b55ded7 | sıcak medyan 13 → 14 | döngü en çok 13 → 14
+   Stok Özet (2026) | 200/200 | sha AYNI da656c562151d734 da656c562151d734 | sıcak medyan 13 → 14 | döngü en çok 14 → 12
+   Stok Özet (tümü) | 200/200 | sha AYNI 64f9d1e475d5cf9b 64f9d1e475d5cf9b | sıcak medyan 19 → 18 | döngü en çok 19 → 17
+   Cari Bazında Tahsilat (2026) | 200/200 | sha AYNI 56077ee8efdd77e2 56077ee8efdd77e2 | sıcak medyan 693 → 548 | döngü en çok 687 → 548
+   Cari Bazında Tahsilat (tümü) | 200/200 | sha AYNI 02a3de74f8e19bb8 02a3de74f8e19bb8 | sıcak medyan 570 → 552 | döngü en çok 565 → 552
+   Taksit Tahsilatları (2026) | 200/200 | sha AYNI 2f1d97ef7b5154e2 2f1d97ef7b5154e2 | sıcak medyan 10 → 12 | döngü en çok 10 → 13
+   Taksit Tahsilatları (tümü) | 200/200 | sha AYNI dc2c16c9acac5c10 dc2c16c9acac5c10 | sıcak medyan 17 → 16 | döngü en çok 17 → 16
+   Cari Listesi | 200/200 | sha AYNI b728bd1846ad097f b728bd1846ad097f | sıcak medyan 824 → 650 | döngü en çok 818 → 643
+   Vade Takip | 200/200 | sha FARKLI 88e738bb6b88d3da 345a8067106075db | sıcak medyan 796 → 757 | döngü en çok 1367 → 1123
+   40 cari kartı | None/None | sha AYNI f236ca9ad288c329 f236ca9ad288c329 | sıcak medyan 646 → 518 | döngü en çok 33 → 23
+   Banka Genel Bakış | 200/200 | sha AYNI 829b1786e9ecd1d1 829b1786e9ecd1d1 | sıcak medyan 5 → 4 | döngü en çok 24 → 15
+   Hesabı Atanmamış Eski Hareketler | 200/200 | sha AYNI f55b75a7f647ef9f f55b75a7f647ef9f | sıcak medyan 24 → 19 | döngü en çok 27 → 19
+   türetme (süzgeçsiz) | None/None | sha FARKLI 06989d83c47d1614 b6c9b5fe12861f4a | sıcak medyan 1000 → 697 | döngü en çok 0 → 0
+   türetme (süzgeç: 40 cari) | None/None | sha AYNI a87d8c77880af26b a87d8c77880af26b | sıcak medyan 21 → 27 | döngü en çok 0 → 0
+   türetme (süzgeç: 40 evrak) | None/None | sha AYNI 65bb4ec79d1db8ee 65bb4ec79d1db8ee | sıcak medyan 2 → 2 | döngü en çok 0 → 0
+   türetme (süzgeç: şüpheli carileri) | None/None | sha AYNI 734e4d77a629c582 734e4d77a629c582 | sıcak medyan 1 → 1 | döngü en çok 0 → 0
+   519 beklenen (ledger-opening) | None/None | sha FARKLI f88b1f9797f8df12 7a491598255d446d | sıcak medyan 33 → 41 | döngü en çok 0 → 0
+   sha aynı 25 · farklı 6
+devir eski Europe-Istanbul: yük [3.26 3.59 3.94] ön izleme 17291 ms done · kuru 53607 ms done · takas 56251 ms done · yük sonda [3.49 3.54 3.87]
+devir yeni Europe-Istanbul: yük [4.36 3.75 4.06] ön izleme 19999 ms done · kuru 53385 ms done · takas 53042 ms done · yük sonda [2.92 3.55 3.95]

@@ -1,0 +1,29 @@
+#!/bin/bash
+# 2.5.2 ana oturum — D4a2345 BİRLEŞİM DAR TESTİ (t252-d4a2345-birlesim = çalışma dalı ab4969c4c (BKT-2 dahil) + t252-d4a2345-sinama1; çakışma YOK, ortak tek dosya
+# server/routes/accounts.mjs farklı bölümlerde). Ağaç /dev/shm/d4a2345-bir. Kilit: kibar paylaşılan (yuk-kilit.sh). Her parça ≤ ~30 dk. Kullanım: bash kosdb.sh <parça>...
+#  DU (BKT-2'nin 4 testi + 7 cari testi, iki TZ) · DD1 / DD2 (D4a2345'in 24 testi, UTC / İstanbul) · DL (CI / kanıt listesi testleri) · DE (cari + grup e2e, UTC)
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+D=$SP/k252-d4a2345; K=$D/kanit-bir; ANA=/home/user/ofis---y-netimi; AG=/dev/shm/d4a2345-bir
+mkdir -p "$K" /dev/shm/d4a2345-tmp
+[ "$(git -C $AG rev-parse HEAD)" = "$(git -C $ANA rev-parse t252-d4a2345-birlesim)" ] || { echo "$(date -u +%H:%M) DB: ağaç birleşim etiketinde değil" >> "$K/ADIMLAR.txt"; exit 5; }
+kos() { local agac=$1 ad=$2 tz=$3 sinir=$4; shift 4
+  ( cd "$agac" && TZ=$tz LANG=C.UTF-8 HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=$SP/pw-1194 KANIT_DIR=$K TMPDIR=/dev/shm/d4a2345-tmp bash "$SP/yuk-kilit.sh" timeout -k 5 "$sinir" node $ANA/tools/kanit.mjs kos "$ad" -- "$@" > "$K/$ad.konsol" 2>&1 )
+  local rc=$?; echo "$(date -u +%H:%M) $ad çıkış $rc · $(grep -a '^\[kanit\] '"$ad" "$K/$ad.konsol" | sed 's/ · commit.*//' | cut -c1-170)" >> "$K/ADIMLAR.txt"; }
+NT="node --disable-warning=ExperimentalWarning --test --test-concurrency=1"
+NT2="node --disable-warning=ExperimentalWarning --test --test-concurrency=2"
+U4="test/bkt2-grup-tahsilat-acilis-252.test.mjs test/mi2d-grup-raporu-252.test.mjs test/mi2-grup-ozeti-251.test.mjs test/bkt2-canli-imlec-252.test.mjs"
+CARI="test/accounts-stock.test.mjs test/cari-243.test.mjs test/cari-bilgi-222.test.mjs test/cari-duzeltme-yaris-250.test.mjs test/cari-hareket-249.test.mjs test/cari-tur-222.test.mjs test/cari-vade-245.test.mjs"
+DV="test/defter-kaynak-iz-250.test.mjs test/devir-d3-damga-kaynak.test.mjs test/devir-d3-esdeger.test.mjs test/devir-d4a1-goc.test.mjs test/devir-d4a1-modul.test.mjs test/devir-d4a2-defter.test.mjs test/devir-d4a2-eksik-yol.test.mjs test/devir-d4a2-goc.test.mjs test/devir-d4a2-ice-aktarma.test.mjs test/devir-d4a3-kuyruk.test.mjs test/devir-d4a3-takas.test.mjs test/devir-d4a4-bekleyen.test.mjs test/devir-d4a4-evrak-tahsil.test.mjs test/devir-d4a4-is-parcacigi.test.mjs test/devir-d4a4-kapi.test.mjs test/devir-d4a4-kilit-istisna.test.mjs test/devir-d4a5-atanmamis.test.mjs test/devir-d4a5-donem-sonucu.test.mjs test/devir-d4a5-evrak.test.mjs test/devir-d4a5-supheli.test.mjs test/devir-d4b2-takas.test.mjs test/donmus-defter-250.test.mjs test/donmus-defter-yasam-250.test.mjs test/kural-farki-kapi-disi-250.test.mjs"
+for parca in "$@"; do
+  echo "$(date -u +%H:%M) DB PARÇA $parca başladı · yük $(cut -d' ' -f1-3 /proc/loadavg) · bellek boş $(free -g | awk 'NR==2{print $7}') GB · disk boş $(df -h / | awk 'NR==2{print $4}')" >> "$K/ADIMLAR.txt"
+  case $parca in
+  DU) for tz in UTC Europe/Istanbul; do kos $AG db-u-${tz##*/} $tz 1500 $NT $U4 $CARI; done ;;
+  DD1) kos $AG db-devir-UTC UTC 1800 $NT2 $DV ;;
+  DD2) kos $AG db-devir-Istanbul Europe/Istanbul 1800 $NT2 $DV ;;
+  DL) kos $AG db-liste-UTC UTC 600 $NT test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs ;;
+  DE) for s in senaryo-bkt1-cari-252 senaryo-grup-raporu-252; do kos $AG db-$s-UTC UTC 900 node test/e2e/$s.mjs; done ;;
+  *) echo "$(date -u +%H:%M) DB bilinmeyen parça $parca" >> "$K/ADIMLAR.txt" ;;
+  esac
+  echo "$(date -u +%H:%M) DB PARÇA $parca bitti" >> "$K/ADIMLAR.txt"
+done
+echo "$(date -u +%H:%M) DB BITTI $*" >> "$K/ADIMLAR.txt"

@@ -1,0 +1,67 @@
+TAP version 13
+# (node:17180) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17180) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-2 (c) G1 — 2.4.9 kilidinin içindeki Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A; dört sınıf birlikte — ders 59)
+    # Subtest: 'ikisi de içeride' (G1) — Kayıt Tarihi 15.06 VE yükleme 20.11 2.4.9 kilidinin (30.11) içinde: kilitli dönemde Cari Mizanı = Hesap 120, satır 20.11'de (2.5.1'deki gibi)
+    ok 1 - 'ikisi de içeride' (G1) — Kayıt Tarihi 15.06 VE yükleme 20.11 2.4.9 kilidinin (30.11) içinde: kilitli dönemde Cari Mizanı = Hesap 120, satır 20.11'de (2.5.1'deki gibi)
+      ---
+      duration_ms: 464.774112
+      type: 'test'
+      ...
+# (node:17180) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: sınıf (a) — Kayıt Tarihi kilidin içinde, yükleme (03.12) dışında: TUR 13 O1 AYNEN
+    ok 2 - sınıf (a) — Kayıt Tarihi kilidin içinde, yükleme (03.12) dışında: TUR 13 O1 AYNEN
+      ---
+      duration_ms: 340.040168
+      type: 'test'
+      ...
+    # Subtest: sınıf (b) — 2.5.1'de kilitlenmiş: S-SUR7-2 = A AYNEN (açılış Kayıt Tarihi'nde)
+    ok 3 - sınıf (b) — 2.5.1'de kilitlenmiş: S-SUR7-2 = A AYNEN (açılış Kayıt Tarihi'nde)
+      ---
+      duration_ms: 164.915313
+      type: 'test'
+      ...
+    # Subtest: kilitsiz dosya (v2.4.9'da aynı gün yüklenmiş, kilit yok): S-SUR7-2 = A AYNEN
+    ok 4 - kilitsiz dosya (v2.4.9'da aynı gün yüklenmiş, kilit yok): S-SUR7-2 = A AYNEN
+      ---
+      duration_ms: 142.954539
+      type: 'test'
+      ...
+# (node:17180) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: devirli dosya — 'ikisi de içeride'
+    ok 5 - devirli dosya — 'ikisi de içeride'
+      ---
+      duration_ms: 462.345122
+      type: 'test'
+      ...
+    # Subtest: devirli dosya — (b)
+    ok 6 - devirli dosya — (b)
+      ---
+      duration_ms: 1413.5053
+      type: 'test'
+      ...
+    # Subtest: devirli dosya — kilitsiz
+    ok 7 - devirli dosya — kilitsiz
+      ---
+      duration_ms: 1396.289245
+      type: 'test'
+      ...
+    1..7
+ok 1 - KTA-2 (c) G1 — 2.4.9 kilidinin içindeki Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A; dört sınıf birlikte — ders 59)
+  ---
+  duration_ms: 4385.883554
+  type: 'suite'
+  ...
+1..1
+# tests 7
+# suites 1
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4745.109504

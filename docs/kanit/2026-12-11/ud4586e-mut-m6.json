@@ -1,0 +1,38 @@
+{
+  "ad": "ud4586e-mut-m6",
+  "komut": "node --test --test-reporter=tap test/ud4586e-kilit-kaydi-252.test.mjs test/ud4586d-kilit-degisimi-252.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T13:13:54.955Z",
+  "sure_sn": 10.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 20,
+    "gecen": 19,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "UD \\#4586 devam 4 (BM-UD4586E-K8) — K8 ve kartın kendi hesabı kilitli hâlde 2.5.1'deki gibi (kuralına giren iadenin kartta tutulan payı) › (E5) kilit kalkınca çift sayım yok: kart 01.03 / 01.04 × 300, sıradaki 01.03 / 300; 600 → kabul, F 0 · D 1.000 (2.5.1 gibi)",
+      "konum": "test/ud4586e-kilit-kaydi-252.test.mjs:123:33",
+      "hata": "sıradaki 01.03 / 300 · + actual - expected · + '2027-04-01:30000' (beklenen 2027-03-01:30000, gelen 2027-04-01:30000)"
+    }
+  ],
+  "ham_cikti": "../../../../home/user/ofis---y-netimi/.claude/worktrees/agent-ab674daf71266b044/docs/kanit/2026-12-11/ud4586e-mut-m6.log",
+  "klasor": "/root/destek-ortam/ud4586e/mut-m6",
+  "ham_cikti_sha256": "674e289ae5bd0762feb836bef448fa866883e1bb7233167735fe1fa897da3926",
+  "ham_cikti_bayt": 24795
+}

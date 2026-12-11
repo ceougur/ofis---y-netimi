@@ -1,0 +1,22 @@
+M1-yeni-yil-budama-sinir YAKALANDI {'tests': '7', 'pass': '0', 'fail': '7', 'cancelled': '0'}
+M2-arsiv-budama-sinir YAKALANDI {'tests': '7', 'pass': '0', 'fail': '7', 'cancelled': '0'}
+M3-cari-acilis-tutari YAKALANDI {'tests': '7', 'pass': '5', 'fail': '2', 'cancelled': '0'}
+M4-kasa-acilis-tutari YAKALANDI {'tests': '7', 'pass': '0', 'fail': '7', 'cancelled': '0'}
+M5-stok-acilis-miktari UYGULANAMADI 0
+M6-kopya-silinmez YAKALANDI {'tests': '19', 'pass': '9', 'fail': '10', 'cancelled': '0'}
+M7-degismez-atlanir YAKALANDI {'tests': '19', 'pass': '17', 'fail': '2', 'cancelled': '0'}
+M8-kesintide-canliya-yazim YAKALANDI {'tests': '19', 'pass': '8', 'fail': '11', 'cancelled': '0'}
+M9-evrak-devir-olayi-ani YAKALANDI {'tests': '7', 'pass': '6', 'fail': '1', 'cancelled': '0'}
+M10-fis-budama-sinir YAKALANDI {'tests': '16', 'pass': '15', 'fail': '1', 'cancelled': '0'}
+M11-donmus-iz-eski-veri YAKALANDI {'tests': '9', 'pass': '8', 'fail': '1', 'cancelled': '0'}
+M12-arsiv-kilit-geri-cekilmez YAKALANDI {'tests': '7', 'pass': '6', 'fail': '1', 'cancelled': '0'}
+M13-yeni-yil-kilit-K-ye-inmez YAKALANDI {'tests': '7', 'pass': '1', 'fail': '6', 'cancelled': '0'}
+M14-on-izleme-bayat-denetimi-yok YAKALANDI {'tests': '19', 'pass': '3', 'fail': '16', 'cancelled': '0'}
+M15-arsiv-evrak-durumu-geri-kurulmaz YAKALANDI {'tests': '7', 'pass': '0', 'fail': '7', 'cancelled': '0'}
+M16-arsiv-kart-kapanisi-geri-alinmaz YAKALANDI {'tests': '9', 'pass': '8', 'fail': '1', 'cancelled': '0'}
+M17-arsiv-tahsile-verme-geri-alinmaz YAKALANDI {'tests': '9', 'pass': '8', 'fail': '1', 'cancelled': '0'}
+M18-arsiv-ters-kayit-durumu-kalir YAKALANDI {'tests': '9', 'pass': '8', 'fail': '1', 'cancelled': '0'}
+M19-stok-birim-fiyat-yuvarlanmis YAKALANDI {'tests': '16', 'pass': '15', 'fail': '1', 'cancelled': '0'}
+YAKALANAN 18 / 19
+
+[kanit] dv-mut-d4b1: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok · commit 37893ab +1 izlenmeyen · linux 6.18.44-fc-v1098 x64 · Node v22.23.4

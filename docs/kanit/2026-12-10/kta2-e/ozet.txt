@@ -1,0 +1,17 @@
+KTA-2 (e) — S-KC37-1 = B, ÖNCE ÖLÇ (10.12.2026)
+Komut: bash kc37-hepsi.sh <ROOT> <çıktı.jsonl>  (kc37-olc.mjs her düzende ayrı süreç; TZ UTC ve Europe/Istanbul; ROOT = bu dalın kopyası /dev/shm/kta2-ben (git archive HEAD 6b6acf755 — obligation-queue/-input ddaf2357b ile aynı) ve taban t252-kta2-taban kopyası /dev/shm/kta2-eski)
+Örnek: 15.12 F0 100 (vade 25.01); F1 800 POS'la tahsil (bağlı) — i / iii: 22.12 (valör 24.12, K'den önce bankaya geçti), ii / iv / kilitsiz: 30.12 (K'de bekleyen); K = 31.12 (i / ii Dönem Kilidi, iii / iv programın devri — iki seçenek); 08.01 POS iadesi 200; okuma 08.01 ve 20.01.
+ivB = iv ama tahsilat faturaya BAĞSIZ (bağlı iv'de devir durdu — aşağıda).
+
+S-KC37-1 ÖLÇÜM TABLOSU (ayrıntı olcum-tablo.txt; iki TZ ve taban / bu dal AYNI):
+| düzen | POS K'de | iade yolu | 20.01 kalemleri | gecikmiş 08.01 / 20.01 | bakiye | Açık Faturalar | F1 |
+| i   | bankaya geçmiş | POS İşlemleri › İade | POS İadesi 08.01 200 + F0 25.01 100 | 0 / 200 | 300 | F0 100 | kapalı (listede yok) |
+| ii  | bekleyen       | POS İşlemleri › İade | POS İadesi 08.01 200 + F0 25.01 100 | 0 / 200 | 300 | F0 100 | kapalı |
+| iii (borç-alacak / sadece bakiye) | bankaya geçmiş | satış arşivde → cari kartından kaynaksız POS İadesi | POS İadesi 08.01 200 + F0 (devir kalemi) 25.01 100 | 0 / 200 | 300 | F0 100 | yeni yılda yok (arşivde) |
+| iv bağlı (iki seçenek) | bekleyen | — | DEVİR DURDU: 'Devir Denetimi Tutmadı' — Mutabakat Testi (Yeni Yıl) kırmızı: 'Fatura kapama bağı ve mahsup fişleri' (invoice:offset) 1 bağ — taban da AYNI (iv-ayrinti.json) | — | — | — | — |
+| ivB (iki seçenek) | bekleyen | POS İşlemleri › İade (satış yeni yılda — KTA-X izi) | POS İadesi 08.01 200 + F0 25.01 100 | 0 / 200 | 300 | F0 100 | yeni yılda yok |
+| kilitsiz (gerileme) | bekleyen | POS İşlemleri › İade | F1 30.12 200 + F0 25.01 100 | 200 / 200 | 300 | F1 200 + F0 100 | 200 açık (S-SUR-1 = B) |
+SONUÇ: ölçülebilen her düzen B — kod değişmedi; yalnız kalıcı test (test/kta2-kc37-pos-iade-252.test.mjs, 7 sınama).
+Kalıcı test: bu dal UTC 7/7, İstanbul 7/7 (yeni-*.out); taban UTC 7/7 (taban-UTC.out — davranış zaten B).
+Dişi: S-KD3-1 = a dalı (obligation-queue.mjs withPosRefunds 'if (lock && origin.date <= lock) continue;') kaldırılınca (mutant-e.diff) UTC 5/7 — (i) ve (ii) KIRMIZI, neden: 20.01 kalemlerinde 'F1' çıktı (mutant-e-UTC.out). Devirli satırlar bu mutanta duyarsız (iii kaynaksız iade; iv bağsız — devir kolu).
+BAŞ MİMAR KARARI GEREKİYOR (KTA-POS alanı — apply.mjs keepPosTrace / yeni yıl budaması): F1'e BAĞLI ve K'de bekleyen POS tahsilatı olan dosyada devir 'Devir Denetimi Tutmadı' ile durur; Mutabakat örneği bir cari satırının fatura bağı (aentry-…). Muhtemel neden (DOĞRULANMADI): yeni yılda tutulan POS izi cari satırı arşive giden F1'e bağlı kalıyor.

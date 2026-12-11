@@ -75,7 +75,7 @@ describe("Mİ-2 — dönemlik tahsilat ve Grup Özeti", () => {
     await must("pasif yap", api.put(`/api/workspace/accounts/${ids.pasif.id}`, { status: "passive" }));
     // Aynı adlı iki cari (ikisi de "Ali Kaya"? hayır — ikinci "Ali Kaya" grupsuz, tahsilatsız): kimlikle toplanır.
     ids.ali2 = await cari("Ali Kaya");
-    // Excel'den önceden ödenen (açılış) 300: dönem tahsilatına KARIŞMAZ, ayrı sütun.
+    // Excel'den önceden ödenen (açılış) 300: 2.5.2 S-BKT2-1 = A (kullanıcı 03.12.2026 11:15 UTC; BEKLENTİ BİLEREK DEĞİŞTİ — ders 28): Liste'nin Tahsilat'ına DAHİL, kırılımda ayrı sütun (önce: karışmaz).
     const matrix = [["Ad Soyad", "Telefon", "Toplam Tutar", "Taksit Sayısı", "İlk Vade", "Ödenen"], ["Excel Velisi", "0533 251 30 01", "1.200", "4", "05.11.2026", "300"]];
     const preview = await must("içe aktarım önizleme", api.post("/api/workspace/plans/import/preview", { matrix }));
     await must("içe aktarım", api.post("/api/workspace/plans/import", { matrix, headerAt: preview.headerAt, roles: preview.roles, fileName: "taksit.xlsx" }));
@@ -101,7 +101,7 @@ describe("Mİ-2 — dönemlik tahsilat ve Grup Özeti", () => {
     assert.equal(data.accounts.some(item => "collected" in item), false);
   });
 
-  it("(b) ELLE: Bugün — her yol ayrı; tedarikçi ödemesi, silinen tahsilat, dünkü tahsilat sayılmaz; açılış ayrı", async () => {
+  it("(b) ELLE: Bugün — her yol ayrı; tedarikçi ödemesi, silinen tahsilat, dünkü tahsilat sayılmaz; açılış Tahsilat'a dahil, kırılımda ayrı (S-BKT2-1 = A)", async () => {
     const data = await listOf("period=today");
     assert.deepEqual([data.period.from, data.period.to, data.period.label], [TODAY, TODAY, "Bugün"]);
     //                       total cash card bank cheque note other opening
@@ -111,21 +111,24 @@ describe("Mİ-2 — dönemlik tahsilat ve Grup Özeti", () => {
     assert.deepEqual(pick(rowOf(data, ids.bora.id).collected), [70, 70, 0, 0, 0, 0, 0, 0], "Bora: taksit 70; silinen 888 yok");
     assert.deepEqual(pick(rowOf(data, ids.nur.id).collected), [60, 0, 0, 60, 0, 0, 0, 0]);
     assert.deepEqual(pick(rowOf(data, ids.tedarik.id).collected), [0, 0, 0, 0, 0, 0, 0, 0], "tedarikçiye ödeme tahsilat değil");
-    assert.deepEqual(pick(rowOf(data, ids.excel.id).collected), [0, 0, 0, 0, 0, 0, 0, 300], "önceden ödenen 300 ayrı, Tahsilat'a karışmaz");
+    // 2.5.2 S-BKT2-1 = A (kullanıcı 03.12.2026 11:15 UTC; BEKLENTİ BİLEREK DEĞİŞTİ — ders 28): önceden ödenen 300 Tahsilat'a dahil (önce [0, …, 300]).
+    assert.deepEqual(pick(rowOf(data, ids.excel.id).collected), [300, 0, 0, 0, 0, 0, 0, 300], "önceden ödenen 300 Tahsilat'a dahil, kırılımda ayrı");
     assert.equal(rowOf(data, ids.pasif.id), undefined, "pasif cari Aktif süzgecinde yok");
-    assert.deepEqual(pick(data.totals.collected), [1630, 170, 200, 360, 400, 500, 0, 300], "kart: Tahsilat 1.630 (açılış 300 ayrı)");
-    assert.equal(data.totals.collectedCount, 4, "ödeme yapan 4 cari (Ali, Ayla, Bora, Nur)");
+    // 2.5.2 S-BKT2-1 = A (kullanıcı 03.12.2026 11:15 UTC; BEKLENTİ BİLEREK DEĞİŞTİ — ders 28): kart 1.630 → 1.930, ödeme yapan 4 → 5 (yalnız açılışı olan Excel Velisi).
+    assert.deepEqual(pick(data.totals.collected), [1930, 170, 200, 360, 400, 500, 0, 300], "kart: Tahsilat 1.930 = 1.630 + açılış 300");
+    assert.equal(data.totals.collectedCount, 5, "ödeme yapan 5 cari (Ali, Ayla, Bora, Nur, Excel Velisi)");
   });
 
   it("(b) ELLE: Dün, Bu Hafta, Bu Ay, Tarih Aralığı; Tümü durumunda pasif dahil", async () => {
     assert.deepEqual(pick((await listOf("period=yesterday")).totals.collected), [50, 50, 0, 0, 0, 0, 0, 0]);
     const week = await listOf("period=week");
     assert.deepEqual([week.period.from, week.period.to], ["2026-10-19", "2026-10-25"], "pazartesi–pazar");
-    assert.equal(week.totals.collected.total, 1680);
-    assert.equal((await listOf("period=month")).totals.collected.total, 1680);
+    // 2.5.2 S-BKT2-1 = A (kullanıcı 03.12.2026 11:15 UTC; BEKLENTİ BİLEREK DEĞİŞTİ — ders 28): Bu Hafta / Bu Ay açılışın yükleme gününü (bugün) içerir → 1.680 + 300 (önce 1.680); Dün ve 21–31.10 açılışı içermez (değişmedi).
+    assert.equal(week.totals.collected.total, 1980);
+    assert.equal((await listOf("period=month")).totals.collected.total, 1980);
     assert.equal((await listOf("period=range&from=2026-10-19&to=2026-10-19")).totals.collected.total, 50);
     assert.equal((await listOf("period=range&from=2026-10-21&to=2026-10-31")).totals.collected.total, 0, "dönemde tahsilat yok → 0");
-    assert.equal((await listOf("period=today&status=all")).totals.collected.total, 1640, "pasif carinin 10'u Tümü'nde");
+    assert.equal((await listOf("period=today&status=all")).totals.collected.total, 1940, "pasif carinin 10'u Tümü'nde (+ açılış 300; önce 1.640)");
     const bad = await h.api.get("/api/workspace/accounts?period=range&from=2026-10-25&to=2026-10-19");
     assert.equal(bad.status, 400, "başlangıç > bitiş 400");
     assert.equal((await h.api.get("/api/workspace/accounts?period=range&from=&to=2026-10-19")).status, 400, "eksik gün 400");
@@ -133,9 +136,10 @@ describe("Mİ-2 — dönemlik tahsilat ve Grup Özeti", () => {
 
   it("(b) 'Bu Dönemde Ödeme Yapanlar' grup / tür / bakiye / gecikme süzgeçleriyle BİRLİKTE; kartlar süzgeçten SONRA", async () => {
     const payers = await listOf("period=today&paid=1");
-    assert.deepEqual(payers.accounts.map(item => item.name).sort(), ["Ali Kaya", "Ayla Kaya", "Bora Er", "Nur Su"]);
-    assert.equal(payers.totals.count, 4);
-    assert.equal(payers.totals.collected.total, 1630);
+    // 2.5.2 S-BKT2-1 = A (kullanıcı 03.12.2026 11:15 UTC; BEKLENTİ BİLEREK DEĞİŞTİ — ders 28): yalnız açılışı olan Excel Velisi 'Bu Dönemde Ödeme Yapanlar'da GÖRÜNÜR (önce 4 cari, 1.630).
+    assert.deepEqual(payers.accounts.map(item => item.name).sort(), ["Ali Kaya", "Ayla Kaya", "Bora Er", "Excel Velisi", "Nur Su"]);
+    assert.equal(payers.totals.count, 5);
+    assert.equal(payers.totals.collected.total, 1930);
     const aPayers = await listOf(`period=today&paid=1&group=${ids.A}`);
     assert.deepEqual(aPayers.accounts.map(item => item.name).sort(), ["Ali Kaya", "Ayla Kaya"]);
     assert.equal(aPayers.totals.collected.total, 1500, "A grubu bugün 1.500");
@@ -159,7 +163,9 @@ describe("Mİ-2 — dönemlik tahsilat ve Grup Özeti", () => {
     assert.deepEqual(byName["A Grubu"].subgroups.map(sub => [sub.name, sub.count, sub.collected.total]), [["1. Sınıf", 1, 600], ["2. Sınıf", 1, 900], ["Alt Grupsuz", 1, 0]]);
     assert.deepEqual([byName["B Grubu"].count, byName["B Grubu"].collected.total, byName["B Grubu"].subgroups.length], [2, 70, 0]);
     assert.deepEqual([byName["C Grubu (Boş)"].count, byName["C Grubu (Boş)"].collected.total], [0, 0]);
-    assert.deepEqual([byName.Grupsuz.count, byName.Grupsuz.collected.total, byName.Grupsuz.collected.opening], [3, 60, 300]);
+    // 2.5.2 S-GRT-1 = A (kullanıcı 03.12.2026; BEKLENTİ BİLEREK DEĞİŞTİ — ders 28): Grup Özeti'nin Tahsilat'ı Excel açılışını İÇERİR → Grupsuz 60 + açılış 300 = 360
+    // (önce 60, açılış ayrı). 2.5.2 S-BKT2-1 = A (kullanıcı 03.12.2026 11:15 UTC; BEKLENTİ BİLEREK DEĞİŞTİ — ders 28): Liste de açılışı içerir → aşağıda Grup Özeti = Liste kartı (2.5.1'deki eşitlik; BKT-2'de "Liste + Liste açılışı" idi).
+    assert.deepEqual([byName.Grupsuz.count, byName.Grupsuz.collected.total, byName.Grupsuz.collected.opening], [3, 360, 300]);
     const sum = (rows, key) => Math.round(rows.reduce((acc, row) => acc + (key.startsWith("c.") ? row.collected[key.slice(2)] : row[key]), 0) * 100) / 100;
     const options = [
       "period=today",
@@ -190,7 +196,10 @@ describe("Mİ-2 — dönemlik tahsilat ve Grup Özeti", () => {
       assert.equal(summary.totals.balance, list.totals.balance, `${option}: Bakiye = Borçlular − Alacaklılar`);
       assert.equal(summary.totals.planRemaining, list.totals.planRemaining, `${option}: Taksitlerden Kalan kartı`);
       assert.equal(summary.totals.overdue, list.totals.overdue, `${option}: Gecikmiş Borç kartı`);
-      assert.deepEqual(pick(summary.totals.collected), pick(list.totals.collected), `${option}: Tahsilat kartı`);
+      assert.deepEqual(pick(summary.totals.collected), pick(list.totals.collected), `${option}: Tahsilat kartı = Liste kartı (S-GRT-1 = A + S-BKT2-1 = A)`);
+      assert.equal(summary.totals.collectedCount, list.totals.collectedCount, `${option}: "Tahsilat · N cari" = Liste`);
+      // Kırılımların toplamı = Tahsilat (açılış bir kırılım sütunu).
+      assert.equal(Math.round(["cash", "card", "bank", "cheque", "note", "other", "opening"].reduce((acc, way) => acc + summary.totals.collected[way], 0) * 100) / 100, summary.totals.collected.total, `${option}: kırılımlar = Tahsilat`);
       const late = list.accounts.reduce((acc, item) => acc + (item.planOverdueCount ?? item.overdueInstallmentCount ?? 0), 0);
       assert.equal(summary.totals.lateInstallments, late, `${option}: Geciken Taksit = satırlardaki "N geciken" toplamı`);
       // Satıra tıklayınca Liste o gruba süzülür: grubun sayıları = o süzgeçteki Liste.
@@ -205,7 +214,7 @@ describe("Mİ-2 — dönemlik tahsilat ve Grup Özeti", () => {
     }
   });
 
-  it("(a) EŞDEĞERLİK: cari başına Tahsilat + Önceden Ödenen = 'Cari Bazında Tahsilat' raporunun Toplam'ı; açılış = raporun açılış sütunu (Bugün, Bu Ay, tüm yıl)", async () => {
+  it("(a) EŞDEĞERLİK: cari başına Tahsilat (açılış dahil — S-BKT2-1 = A) = 'Cari Bazında Tahsilat' raporunun Toplam'ı; açılış = raporun açılış sütunu (Bugün, Bu Ay, tüm yıl)", async () => {
     for (const [query, from, to] of [["period=today", TODAY, TODAY], ["period=month", "2026-10-01", "2026-10-31"], ["period=range&from=2026-01-01&to=2026-12-31", "2026-01-01", "2026-12-31"]]) {
       const list = await listOf(`${query}&status=all`);
       const report = await h.must("rapor", h.api.get(`/api/workspace/report-center/cari-tahsilat?from=${from}&to=${to}`));
@@ -214,13 +223,14 @@ describe("Mİ-2 — dönemlik tahsilat ve Grup Özeti", () => {
       let compared = 0;
       for (const item of list.accounts) {
         const row = byRef.get(`${item.refNo}|${item.name}`);
-        const mine = Math.round((item.collected.total + item.collected.opening) * 100) / 100;
+        // 2.5.2 S-BKT2-1 = A (kullanıcı 03.12.2026 11:15 UTC; BEKLENTİ BİLEREK DEĞİŞTİ — ders 28): Tahsilat açılışı içerir (önce: Tahsilat + Önceden Ödenen = rapor Toplam).
+        const mine = item.collected.total;
         if (!row) {
           assert.equal(mine, 0, `${query}: ${item.name} raporda yok → 0`);
           continue;
         }
         compared += 1;
-        assert.equal(mine, num(row[col("Toplam")]), `${query}: ${item.name} Tahsilat + Önceden Ödenen = rapor Toplam`);
+        assert.equal(mine, num(row[col("Toplam")]), `${query}: ${item.name} Tahsilat = rapor Toplam`);
         assert.equal(item.collected.opening, num(row[col("Önceden Ödenen (Açılış)")]), `${query}: ${item.name} açılış`);
         assert.equal(Math.round((item.collected.cheque + item.collected.note) * 100) / 100, num(row[col("Çek / Senet (alınan)")]), `${query}: ${item.name} çek + senet`);
       }
@@ -258,8 +268,8 @@ describe("Mİ-2 — dönemlik tahsilat ve Grup Özeti", () => {
     const { collectionsByAccount } = await helper();
     const { DatabaseSync } = await import("node:sqlite");
     const db = new DatabaseSync(":memory:");
-    db.exec(`CREATE TABLE accounts (id TEXT, deleted_at TEXT); CREATE TABLE account_entries (id TEXT, account_id TEXT, kind TEXT, amount REAL, date TEXT, method TEXT, source TEXT DEFAULT '', source_id TEXT DEFAULT '', fin_ref TEXT DEFAULT '');
-      CREATE TABLE plans (id TEXT, account_id TEXT, deleted_at TEXT); CREATE TABLE plan_entries (id TEXT, plan_id TEXT, kind TEXT, amount REAL, date TEXT, method TEXT, opening INTEGER DEFAULT 0, cheque_id TEXT DEFAULT '');
+    db.exec(`CREATE TABLE accounts (id TEXT, deleted_at TEXT); CREATE TABLE account_entries (id TEXT, account_id TEXT, kind TEXT, amount REAL, date TEXT, method TEXT, source TEXT DEFAULT '', source_id TEXT DEFAULT '', fin_ref TEXT DEFAULT '', devir_run TEXT NOT NULL DEFAULT '');
+      CREATE TABLE plans (id TEXT, account_id TEXT, deleted_at TEXT); CREATE TABLE plan_entries (id TEXT, plan_id TEXT, kind TEXT, amount REAL, date TEXT, method TEXT, opening INTEGER DEFAULT 0, cheque_id TEXT DEFAULT '', devir_run TEXT NOT NULL DEFAULT '');
       CREATE TABLE cheques (id TEXT, instrument TEXT);
       INSERT INTO accounts VALUES ('x', NULL), ('silik', '2026-10-01');
       INSERT INTO account_entries (id, account_id, kind, amount, date, method) VALUES ('e0', 'x', 'in', 1, '2026-10-18', 'cash'), ('e1', 'x', 'in', 10, '2026-10-19', 'cash'), ('e2', 'x', 'in', 100, '2026-10-20', 'card'), ('e3', 'x', 'in', 1000, '2026-10-21', 'bank'), ('e4', 'silik', 'in', 5, '2026-10-20', 'cash');
@@ -310,7 +320,7 @@ describe("Mİ-2 — dönemlik tahsilat ve Grup Özeti", () => {
     const bora = rows.find(row => row[header.indexOf("Ad / Unvan")] === "Bora Er");
     assert.equal(num(bora[header.indexOf("Gecikmiş Borç")]), 330, "Gecikmiş Borç sütunu dolu (Bora: 130 + 200)");
     const total = rows.find(row => row[header.indexOf("Ad / Unvan")] === "TOPLAM");
-    assert.equal(num(total[header.indexOf("Tahsilat")]), 1630);
+    assert.equal(num(total[header.indexOf("Tahsilat")]), 1930, "2.5.2 S-BKT2-1 = A (kullanıcı 03.12.2026 11:15 UTC; BEKLENTİ BİLEREK DEĞİŞTİ — ders 28): Excel TOPLAM 1.630 + açılış 300");
     const plain = xlsxRows((await h.client.raw("GET", "/api/workspace/accounts/export.xlsx?title=Cari")).buffer);
     assert.ok(!plain.some(row => row.includes("Tahsilat")), "dönemsiz Excel'de Tahsilat sütunu yok");
   });
@@ -329,7 +339,7 @@ describe("Mİ-2 — dönemlik tahsilat ve Grup Özeti", () => {
     await staff.login("personel9", "Personel-2026!");
     const seen = unwrap(await staff.get("/api/workspace/accounts/group-summary?period=today"));
     assert.equal(seen.status, 200);
-    assert.equal(seen.data.totals.collected.total, 1630);
+    assert.equal(seen.data.totals.collected.total, 1930, "Grup Özeti Tahsilat 1.630 + açılış 300 (S-GRT-1 = A; önce 1.630)");
   });
 
   // 2.5.1 Mİ tur 3 (dar kontrol Mİ SONRAKİ SÜRÜME maddesi 'dişsiz test'; prensip §4 'yalnız teste dokunan DÜŞÜK aynı turda'): yukarıdaki senaryoda 'Diğer' hep 0'dı —
@@ -347,11 +357,12 @@ describe("Mİ-2 — dönemlik tahsilat ve Grup Özeti", () => {
     const list = await listOf("period=today");
     //                       total cash card bank cheque note other opening
     assert.deepEqual(pick(rowOf(list, ids.tedarik.id).collected), [45, 0, 0, 0, 0, 0, 45, 0], "tedarikçi: Kredi Kartına İade 45 Diğer'de, POS 0");
-    assert.deepEqual(pick(list.totals.collected), [1675, 170, 200, 360, 400, 500, 45, 300], "kart: Tahsilat 1.675 = 1.630 + Diğer 45; POS 200 değişmedi");
+    // 2.5.2 S-BKT2-1 = A (kullanıcı 03.12.2026 11:15 UTC; BEKLENTİ BİLEREK DEĞİŞTİ — ders 28): kart Tahsilat açılışı içerir (önce 1.675).
+    assert.deepEqual(pick(list.totals.collected), [1975, 170, 200, 360, 400, 500, 45, 300], "kart: Tahsilat 1.975 = 1.630 + Diğer 45 + açılış 300; POS 200 değişmedi");
     const s = await summaryOf("period=today");
     const b = s.groups.find(row => row.name === "B Grubu");
     assert.deepEqual([b.collected.total, b.collected.card, b.collected.other], [115, 0, 45], "B Grubu: taksit 70 + Diğer 45; POS 0");
-    assert.deepEqual([s.totals.collected.total, s.totals.collected.card, s.totals.collected.other], [1675, 200, 45], "TOPLAM: Diğer 45, POS 200");
+    assert.deepEqual([s.totals.collected.total, s.totals.collected.card, s.totals.collected.other], [1975, 200, 45], "TOPLAM: Diğer 45, POS 200; Tahsilat 1.675 + açılış 300 (S-GRT-1 = A; önce 1.675)");
     assert.equal(Math.round(s.groups.reduce((acc, row) => acc + row.collected.other, 0) * 100) / 100, s.totals.collected.other, "Diğer: satırlar = TOPLAM");
     const report = await h.must("rapor", h.api.get(`/api/workspace/report-center/cari-tahsilat?from=${TODAY}&to=${TODAY}`));
     const r = report.rows.find(row => row[report.headers.indexOf("Cari")] === "Kırtasiye Tedarik");

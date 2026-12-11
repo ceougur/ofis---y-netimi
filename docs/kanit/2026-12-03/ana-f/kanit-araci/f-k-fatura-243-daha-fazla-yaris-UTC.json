@@ -1,0 +1,32 @@
+{
+  "ad": "f-k-fatura-243-daha-fazla-yaris-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/fatura-243-daha-fazla-yaris.mjs",
+  "commit": "18b0a94721f278051743a337f8a6a744cd8f4c1e",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T02:49:53.610Z",
+  "sure_sn": 47.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 9,
+    "gecen": 9,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-f/kanit/2026-12-03/f-k-fatura-243-daha-fazla-yaris-UTC.log",
+  "klasor": "/dev/shm/sa-f",
+  "ham_cikti_sha256": "49f5f93ed067bcba11ed44984e23aaa68df431c480ded571e01d03c0e4b87508",
+  "ham_cikti_bayt": 911
+}

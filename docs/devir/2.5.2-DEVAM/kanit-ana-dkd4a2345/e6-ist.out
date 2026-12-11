@@ -1,0 +1,16 @@
+takas done
+EVRAK SATIRI account:devir-cheque:cheque-6ed42e0b-8e4d-4a25-8a89-1df7d9995c1c · 2027-01-01 · sahibi (YOK) · [["101",120000,0]]
+EVRAK SATIRI account:devir-cheque:cheque-ef2b791f-3099-4dae-960f-861a6d9ead25 · 2027-01-01 · sahibi (YOK) · [["101",80000,0]]
+EVRAK SATIRI cheque:cevent-30e6e6ec-0b84-461f-b1db-b1207ae52732 · 2027-01-04 · sahibi cheque-6ed42e0b-8e4d-4a25-8a89-1df7d9995c1c · [["101",0,120000]]
+evraklar: [{"id":"cheque-6ed42e0b-8e4d-4a25-8a89-1df7d9995c1c","no":"DK-1","status":"collected","amount":1200},{"id":"cheque-ef2b791f-3099-4dae-960f-861a6d9ead25","no":"DK-2","status":"portfolio","amount":800}]
+evrak olayları: [{"id":"cevent-30e6e6ec-0b84-461f-b1db-b1207ae52732","c":"cheque-6ed42e0b-8e4d-4a25-8a89-1df7d9995c1c","kind":"collect","date":"2027-01-04","devir_run":""},{"id":"devir-2026-evrak-cheque-6ed42e0b-8e4d-4a25-8a89-1df7d9995c1c","c":"cheque-6ed42e0b-8e4d-4a25-8a89-1df7d9995c1c","kind":"devir","date":"2027-01-01","devir_run":"devir-2026-fe244c5e"},{"id":"devir-2026-evrak-cheque-ef2b791f-3099-4dae-960f-861a6d9ead25","c":"cheque-ef2b791f-3099-4dae-960f-861a6d9ead25","kind":"devir","date":"2027-01-01","devir_run":"devir-2026-fe244c5e"}]
+YAZIM evrak vade (devir evrakı DK-2): 200  · kapı full (evrak bazında eski sapma (çek/senet))
+YAZIM cari tahsilat (devir evraklı Evrak Müşteri): 200  · kapı full (doğrulama)
+YAZIM cari borç (evraksız Uzman Müşteri): 200  · kapı full (doğrulama)
+YAZIM kasa gider: 200  · kapı full (doğrulama)
+YAZIM evrak tahsil (DK-2): 200  · kapı full (evrak bazında eski sapma (çek/senet))
+kapı sayacı {"evrak bazında eski sapma":2,"temiz":3}
+gelir-2027: 200 / 200
+bilanco-0105: 200 / 200
+bilanco-0101: 200 / 200
+bitti

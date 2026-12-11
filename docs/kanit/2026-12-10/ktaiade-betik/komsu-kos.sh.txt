@@ -1,0 +1,12 @@
+#!/bin/bash
+# KTA-IADE komşu koşusu: beş parça (her biri ≤ 30 dk sınırlı), TZ=$1, kendi kodum. Kanıt /root/destek-ortam/ktaiade/kanit (ktaiade-komsu-p0N-<TZ>).
+TZV=${1:-UTC}; n=${TZV##*/}
+export TMPDIR=/dev/shm/ktaiade-tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=/root/destek-ortam/ktaiade/kanit
+cd /home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971 || exit 1
+mkdir -p /dev/shm/ktaiade-tmp || exit 1
+for p in ${PARCALAR:-00 01 02 03 04}; do
+  echo "== p$p $n $(date -u +%H:%M:%S) yuk $(cut -d' ' -f1 /proc/loadavg) bellek $(free -g | awk '/Mem/{print $7}') GB"
+  TZ=$TZV bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 1800 node tools/kanit.mjs kos ktaiade-komsu-p$p-$n -- node --test --test-concurrency=2 $(cat /root/destek-ortam/ktaiade/komsu-parca-$p) 2>&1 | tail -4
+  python3 -I /root/destek-ortam/ktaiade/tmp-temizle.py
+done
+echo "== bitti $(date -u +%H:%M:%S)"

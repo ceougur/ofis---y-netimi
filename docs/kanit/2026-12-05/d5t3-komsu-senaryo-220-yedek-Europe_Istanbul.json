@@ -1,0 +1,32 @@
+{
+  "ad": "d5t3-komsu-senaryo-220-yedek-Europe_Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-220-yedek.mjs",
+  "commit": "b0fb14a00a8025ae130dc2a71aea5b3e4c8c948b",
+  "dal": "worktree-agent-a26d310fbc757d224",
+  "kirli": 0,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T11:31:57.434Z",
+  "sure_sn": 10.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 38,
+    "gecen": 38,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-05/d5t3-komsu-senaryo-220-yedek-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a26d310fbc757d224",
+  "ham_cikti_sha256": "d04b45811d5db0d6aebbfb7dcfa668a027d9ca6fc6c6ef528cd140350411c5b1",
+  "ham_cikti_bayt": 4015
+}

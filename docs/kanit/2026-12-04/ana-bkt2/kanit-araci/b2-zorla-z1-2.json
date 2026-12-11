@@ -1,0 +1,38 @@
+{
+  "ad": "b2-zorla-z1-2",
+  "komut": "node test/e2e/zz-canli-z1.mjs",
+  "commit": "3acada96d049a89fc6ea0dd8df6ba787e3cc5a26",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 4,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T12:17:57.747Z",
+  "sure_sn": 74.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 13,
+    "gecen": 12,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "bağlantı koptu: ağsız 8 sn'de yeni bağlantı 1 (bağlıyken ≥ 2 olurdu)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-bkt2/kanit/2026-12-03/b2-zorla-z1-2.log",
+  "klasor": "/dev/shm/bkt2-zorla",
+  "ham_cikti_sha256": "d0f155e0643fa993504f55b2eccb6a4fa3050cae356527b16e9b5c9df621a2eb",
+  "ham_cikti_bayt": 3854
+}

@@ -1,0 +1,36 @@
+temel (bozulmamış model): 303 test, 0 kırmızı
+aralık 383:412: 29 / 412 mutant
+B132 İ15-1 S-PG-3: A ölçülmez (bütün ödeme gidere — açık borç payı yok)        ÖLDÜ       (1/110 test kırmızı: test_gp01_b15_gider_odemesi_temel)
+B132b İ15-1 (b): karşılık K = P (A düşülmez)                                   ÖLDÜ       (1/110 test kırmızı: test_gp01_b15_gider_odemesi_temel)
+B132c İ15-1 (b) G3: karşılık satırı kuyruğa girer, ödeme kalemi azalmaz        ÖLDÜ       (1/114 test kırmızı: test_gp05_b15_gider_odemesi_komsular)
+B132d İ15-1 (b) G3: ödemenin CH kalemi K kadar azalmaz (karşılık yine kuyruk dışı) ÖLDÜ       (1/93 test kırmızı: test_KD2_rastgele_tohum_ekleri)
+B132e İ15-1 S-PG-1: Gider Türü yok sayılır — hep 770.90                        ÖLDÜ       (1/110 test kırmızı: test_gp01_b15_gider_odemesi_temel)
+B132f İ15-1 S-PG-1: Reklam / Nakliye 760 değil 770                             ÖLDÜ       (1/110 test kırmızı: test_gp01_b15_gider_odemesi_temel)
+B132g İ15-1 G2: A'ya tahsilat kaynaklı alınan avans da girer                   ÖLDÜ       (1/114 test kırmızı: test_gp05_b15_gider_odemesi_komsular)
+B133 İ15-1 G9: Müşteri türlü caride işaret RET değil                           ÖLDÜ       (1/110 test kırmızı: test_gp01_b15_gider_odemesi_temel)
+B133b İ15-1 S-PG-4: çek / senetle ödemede işaret RET değil                     ÖLDÜ       (1/110 test kırmızı: test_gp01_b15_gider_odemesi_temel)
+B133c İ15-1 G9: bağlı ödemede işaret RET değil                                 ÖLDÜ       (1/110 test kırmızı: test_gp01_b15_gider_odemesi_temel)
+B133d İ15-1 S-PG-1: listede olmayan Gider Türü RET değil                       ÖLDÜ       (1/110 test kırmızı: test_gp01_b15_gider_odemesi_temel)
+B134 İ15-1 S-PG-8: düzeltmede A yeniden ölçülür (sabit değil)                  ÖLDÜ       (1/111 test kırmızı: test_gp02_b15_gider_odemesi_duzelt_sil_kilit)
+B134b İ15-1 S-PG-8: işaret kaldırılınca (gider_odemesi: false) karşılık kalır  ÖLDÜ       (1/111 test kırmızı: test_gp02_b15_gider_odemesi_duzelt_sil_kilit)
+B135 İ15-1 (c) M6: Karşılığını Yaz kilitli dönemdeki ödemeye de yazar          ÖLDÜ       (1/112 test kırmızı: test_gp03_b15_karsiligini_yaz)
+B135b İ15-1 (c): Karşılığını Yaz ödemenin TAMAMINI gidere yazar (kalan değil)  ÖLDÜ       (1/112 test kırmızı: test_gp03_b15_karsiligini_yaz)
+B135c İ15-2: arşivdeki ödemeye Karşılığını Yaz DEVIR_ONCESI değil (RED YOK)    ÖLDÜ       (1/113 test kırmızı: test_gp04_b15_devir_bilgi)
+B135d İ15-1 (c): çek / senetle ödemeye Karşılığını Yaz yazılır                 ÖLDÜ       (1/112 test kırmızı: test_gp03_b15_karsiligini_yaz)
+B135e İ15-1 (c): Karşılığını Yaz'ın Gider Türü ödemeye geçmez                  ÖLDÜ       (1/112 test kırmızı: test_gp03_b15_karsiligini_yaz)
+B136 İ15-2 S-PG-9 = B: devir bilgi satırı yazılmaz                             ÖLDÜ       (1/113 test kırmızı: test_gp04_b15_devir_bilgi)
+B136b İ15-2: devir bilgi satırı Müşteri carinin ödemesini de yazar             ÖLDÜ       (1/114 test kırmızı: test_gp05_b15_gider_odemesi_komsular)
+B137 İ15-4 S-KLDK-1 = A: etkin düzeltme fişinde Kilidi Aç her zaman RET (eski K-D 3 okuması) ÖLDÜ       (1/197 test kırmızı: test_s157_b15_kldk1_kilidi_ac_duzelttigi_gun)
+B137b İ15-4 S-KLDK-1: kilidin tamamen kaldırılması (tarihsiz) kabul            ÖLDÜ       (1/92 test kırmızı: test_KD2_8_kilit_ac_etkin_fisle_reddedilir_ve_devir_tabani)
+B137c İ15-4 S-KLDK-1: düzelttiği gün de RET (o gün dahil değil)                ÖLDÜ       (1/197 test kırmızı: test_s157_b15_kldk1_kilidi_ac_duzelttigi_gun)
+B138 İ15-6 S-KLDK-2 = B: kilitten sonra yazılan iade kilitli faturanın kartını küçültür ÖLDÜ       (1/198 test kırmızı: test_s158_b15_kldk2_kilitten_sonra_bagli_iade)
+B138b İ15-6 S-KLDK-2: kilit iadenin yazılışından değil bugünden okunur (S19 A dışı) ÖLDÜ       (1/203 test kırmızı: test_s162_b15_kldk2_kilit_sonra_kalkar)
+B139 İ15-9 S-SUR-1 = B: aşan POS iadesi RET değil                              ÖLDÜ       (1/104 test kırmızı: test_SSUR1_iade_tahsilati_asarsa_susar_ve_coklu_iade_toplanir)
+B139b İ15-9: silinmiş POS iadesi de toplama sayılır                            ÖLDÜ       (1/114 test kırmızı: test_gp05_b15_gider_odemesi_komsular)
+B140 İ15-7 S-K3-1 = A: kilit anında kapanmış satışın Mahsup Et'i öbür belgeyi kapatmaz (eski okuma) ÖLDÜ       (1/199 test kırmızı: test_s159_b15_sk31_mahsup_kilitten_sonra)
+B140b İ15-7: S-K3-1 alış tarafına da uygulanır (karar (3) okuması bozulur — s137d) ÖLDÜ       (1/169 test kırmızı: test_s137d_kd2_mahsup_kilit_K_iken_yazildi)
+# tests 29
+# pass 29
+# fail 0
+
+[kanit] kc35-muh-yeni-mut-utc: GEÇTİ · çıkış 0 · 29/29 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 6974d26 +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

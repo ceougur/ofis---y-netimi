@@ -1,0 +1,158 @@
+{
+  "ad": "dv-d4b1-eski-Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/devir-d4b1-uygula.test.mjs test/devir-d4b1-durma.test.mjs test/devir-d4b1-sinif.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T16:33:53.341Z",
+  "sure_sn": 9.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 35,
+    "gecen": 0,
+    "basarisiz": 31,
+    "iptal": 4,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 31 başarısız, 4 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe › ön izlemesiz ya da başka seçeneğin ön izlemesiyle: 409 Önce Ön İzleme Gerekli — bakım kipi açılmaz, yedek alınmaz",
+      "konum": "test/devir-d4b1-durma.test.mjs:42:3",
+      "hata": "uygulayıcı yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe › ön izlemeden SONRA kayıt girildi: 409 Ön İzlemeden Sonra Kayıt Girildi — başlamaz (uzman görüşü (2))",
+      "konum": "test/devir-d4b1-durma.test.mjs:57:3",
+      "hata": "Expected values to be strictly equal: · 404 !== 409 (beklenen 409, gelen 404)"
+    },
+    {
+      "ad": "D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe › bakımdaki şirket: 409 Şirket Bakımda; ikinci devir isteği (biri sürerken): 409 Başka Bir Devir Sürüyor",
+      "konum": "test/devir-d4b1-durma.test.mjs:70:3",
+      "hata": "iletiler.devirUygulamaIletisi is not a function"
+    },
+    {
+      "ad": "D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe › kesme noktası \"kip\": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı",
+      "konum": "test/devir-d4b1-durma.test.mjs:104:5",
+      "hata": "Cannot set properties of undefined (setting 'kes')"
+    },
+    {
+      "ad": "D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe › kesme noktası \"yedek\": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı",
+      "konum": "test/devir-d4b1-durma.test.mjs:104:5",
+      "hata": "Cannot set properties of undefined (setting 'kes')"
+    },
+    {
+      "ad": "D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe › kesme noktası \"alan\": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı",
+      "konum": "test/devir-d4b1-durma.test.mjs:104:5",
+      "hata": "Cannot set properties of undefined (setting 'kes')"
+    },
+    {
+      "ad": "D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe › kesme noktası \"kopya\": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı",
+      "konum": "test/devir-d4b1-durma.test.mjs:104:5",
+      "hata": "Cannot set properties of undefined (setting 'kes')"
+    },
+    {
+      "ad": "D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe › kesme noktası \"plan\": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı",
+      "konum": "test/devir-d4b1-durma.test.mjs:104:5",
+      "hata": "Cannot set properties of undefined (setting 'kes')"
+    },
+    {
+      "ad": "D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe › kesme noktası \"arsiv\": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı",
+      "konum": "test/devir-d4b1-durma.test.mjs:104:5",
+      "hata": "Cannot set properties of undefined (setting 'kes')"
+    },
+    {
+      "ad": "D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe › kesme noktası \"yeni-yil\": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı",
+      "konum": "test/devir-d4b1-durma.test.mjs:104:5",
+      "hata": "Cannot set properties of undefined (setting 'kes')"
+    },
+    {
+      "ad": "D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe › kesme noktası \"degismez\": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı",
+      "konum": "test/devir-d4b1-durma.test.mjs:104:5",
+      "hata": "Cannot set properties of undefined (setting 'kes')"
+    },
+    {
+      "ad": "D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe › boş alan denetimi (0 bayt): iş durur (disk-dolu), kopyalar silindi, canlı aynen",
+      "konum": "test/devir-d4b1-durma.test.mjs:133:5",
+      "hata": "Cannot set properties of undefined (setting 'bosBayt')"
+    },
+    {
+      "ad": "D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe › kopya sırasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen",
+      "konum": "test/devir-d4b1-durma.test.mjs:133:5",
+      "hata": "Cannot set properties of undefined (setting 'diskDolu')"
+    },
+    {
+      "ad": "D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe › arşiv kopyasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen",
+      "konum": "test/devir-d4b1-durma.test.mjs:133:5",
+      "hata": "Cannot set properties of undefined (setting 'diskDolu')"
+    },
+    {
+      "ad": "D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe › yeni yıl budamasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen",
+      "konum": "test/devir-d4b1-durma.test.mjs:133:5",
+      "hata": "Cannot set properties of undefined (setting 'diskDolu')"
+    },
+    {
+      "ad": "D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe › değişmez tutmadı (yeni yılın kasa açılışı kopyada bozuldu): iş durur (degismez), kopyalar silindi, canlı aynen",
+      "konum": "test/devir-d4b1-durma.test.mjs:133:5",
+      "hata": "Cannot set properties of undefined (setting 'boz')"
+    },
+    {
+      "ad": "D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe › değişmez tutmadı (arşivin kasa satırı kopyada bozuldu): iş durur (degismez), kopyalar silindi, canlı aynen",
+      "konum": "test/devir-d4b1-durma.test.mjs:133:5",
+      "hata": "Cannot set properties of undefined (setting 'boz')"
+    },
+    {
+      "ad": "D4b tur 1 — ön denetim DURDURUR: uygulayıcı BAŞLAMAZ (yedek yok, kip yok); önceki kesintiden kalan çalışma klasörü açılışta silinir › Açılış Olabilir onay bekleyen kayıt (S-2 = A): 409 Ön Denetim Devri Durdurdu + ön denetimin kendi iletisi; yedek alınmadı; canlı aynen",
+      "konum": "test/devir-d4b1-durma.test.mjs:161:3",
+      "hata": "uygulayıcı yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 1 — ön denetim DURDURUR: uygulayıcı BAŞLAMAZ (yedek yok, kip yok); önceki kesintiden kalan çalışma klasörü açılışta silinir › açılışta: devir-calisma/ altındaki yarım klasör (önceki kesinti) silinir — yalnız devir çalışma kimliği biçimindeki klasör; başka klasöre dokunulmaz",
+      "konum": "test/devir-d4b1-durma.test.mjs:186:3",
+      "hata": "uygulayıcı yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 1 — tablo sınıflaması (şemadaki her tablo) › göçlerden sonraki şemanın HER tablosu planın sınıf listesinde ve uygulayıcının kuralında; kural yalnız bilinen değerlerle",
+      "konum": "test/devir-d4b1-sinif.test.mjs:34:3",
+      "hata": "uygulayıcı yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 1 — tablo sınıflaması (şemadaki her tablo) › ZORLAMA: şemaya kuralsız yeni tablo eklenince kırmızı (neden: tablonun adı kuralsız ve sınıfsız listede)",
+      "konum": "test/devir-d4b1-sinif.test.mjs:53:3",
+      "hata": "uygulayıcı yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 1 — arşivin KVKK / ortak katman hazırlığı (B-1, G8) › scrubArchive: WhatsApp iş satırında telefon / içerik / PDF adı boşalır, PDF tablosu boşalır, gönderim kaydında telefon ve metin boşalır; oturum ve mobil tabloları boşalır; satır sayıları (iz) kalır",
+      "konum": "test/devir-d4b1-sinif.test.mjs:64:3",
+      "hata": "uygulayıcı yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 1 — arşivde K'deki hâlin geri kurulması (100 bin satırlık eğitim verisinde ölçülen üç açık — rapor §7) › pruneArchive: K'den sonra kapatılan kart açık (kapanış günü programın tanımıyla: closed_at, eski kartta son güncelleme), K'den sonra kapanan tahsile verme bekleyen, K'den sonra ters kaydedilen ≤K banka işlemi etkin; K ve öncesinde kapanmış olan AYNEN",
+      "konum": "test/devir-d4b1-sinif.test.mjs:83:3",
+      "hata": "uygulayıcı yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 1 — arşivde K'deki hâlin geri kurulması (100 bin satırlık eğitim verisinde ölçülen üç açık — rapor §7) › writeOpenings (stok): planın yuvarlanmış birim maliyeti miktarla çarpılınca planın değerini vermiyorsa birim fiyat değer ÷ miktar — Ana Defter'in açılış değeri (miktar × birim, kuruşa) = plan",
+      "konum": "test/devir-d4b1-sinif.test.mjs:116:3",
+      "hata": "uygulayıcı yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 1 — DEVİR NEDEN DURDU: uygulayıcının her nedeni dört alanlı, temiz › tablodaki HER kod üretilir (kaynak taraması: kod listesi = sınanan liste); dört alan, yasak kalıp yok, tablo adı yok, en az iki adım, güvence",
+      "konum": "test/devir-d4b1-sinif.test.mjs:140:3",
+      "hata": "uygulayıcının iletileri yok (eski kod)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-dv/kanit/2026-12-02/dv-d4b1-eski-Istanbul.log",
+  "klasor": "/dev/shm/sa-dv-d4b1-eski",
+  "ham_cikti_sha256": "9bfa28e4cd358a98198c010a7d35fdd239c2a44c2bba92f5d1f8b740aac7495d",
+  "ham_cikti_bayt": 41955
+}

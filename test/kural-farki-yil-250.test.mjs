@@ -12,6 +12,7 @@ import { describe, it } from "node:test";
 // Ad alanıyla (eski kodda yeni işlev yoksa dosya yüklenir, vakalar kendi nedeniyle düşer — ders 38).
 import * as opening from "../server/lib/ledger-opening.mjs";
 import { CURRENT, bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
+import { acmaReddedilir, eskiSurumKilidi } from "./fixtures/eski-kilit-yolu.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const URL = "/api/admin/ledger/rule-diff-correction";
@@ -179,8 +180,15 @@ describe("Ç5-A tur 2e — Kural Farkı Düzeltme Fişi: yıl kuralı (program, 
       for (const key of ["r1", "r2", "r3"]) assert.equal(review(ids[key]), "candidate", `ön koşul: göç 48 ${key} satırını aday yaptı`);
       const view = async () => must("ön izleme", api.get(URL));
       const item = async () => ((await must("Mutabakat Testi", api.get("/api/workspace/ledger/integrity"))).checks || []).find(check => check.code === RULE_DIFF) || null;
+      // 2.5.1 S-KD2-3 = A (kullanıcı 27.11 18:16 UTC; BAŞ MİMAR KD3-4): etkin fiş varken açma (kaldırma / geriye alma) 409 — BEKLENTİ BİLEREK DEĞİŞTİ (önceden 200); o adımda eski
+      // sürümün kilit yoluyla (test/fixtures/eski-kilit-yolu.mjs): fişin fazla / kendi yılında kaldığı durum (S185 = A) eski sürüm verisinde sürer.
       const lock = async until => {
-        await must(`kilit ${until || "yok"}`, api.put("/api/admin/period-lock", { lockedUntil: until }));
+        if (acmaReddedilir(app, until)) {
+          const refused = await api.put("/api/admin/period-lock", { lockedUntil: until });
+          assert.equal(refused.status, 409, `kilit ${until || "yok"} (etkin fiş): ${refused.status} ${JSON.stringify(refused.data).slice(0, 300)}`);
+          assert.equal(refused.data?.code ?? refused.data?.error?.code, "rule-diff-correction-active");
+          await eskiSurumKilidi(app, until);
+        } else await must(`kilit ${until || "yok"}`, api.put("/api/admin/period-lock", { lockedUntil: until }));
         await app.ledger.snapshots.runPending();
       };
       const decide = (id, decision) => must(`karar ${decision}`, api.post(`${REVIEW}/${id}`, { decision }));
@@ -277,23 +285,36 @@ describe("Ç5-A tur 2e — Kural Farkı Düzeltme Fişi: yıl kuralı (program, 
       await lock("2026-12-31");
       const i9 = await item();
       assert.ok(i9?.correction?.over === true && i9.correction.remainderMinor === 70_000, `yeniden kilit: fazla 700: ${JSON.stringify(i9)}`);
-      // Tur 2f DÜŞÜK-1 (beklenti DEĞİŞTİ — tur 2e: "… artık fazla — … ters kaydedin."): fiş 1'in tarihi (06.10.2026) kilitli dönemde; ekrandaki Ters Kaydet fişin kendi tarihiyle yazar
-      // ve 409 alır — ipucu ekranda yapılabilen yolu (ön izlemedeki fiş, ilk açık güne) söyler.
-      assert.match(i9.hint, /\(Fiş 2026-000001\) artık fazla\. Fişin tarihi kilitli dönemde olduğu için ters kaydı yazılamaz — Yönetim › Sistem › Kural Farkı Düzeltme'de ön izlemedeki fişi kaydedin; fazla ilk açık güne alınır\.$/);
-      assert.doesNotMatch(i9.hint, /ters kaydedin/, "ekrandan yapılamayan ters kayıt önerilmez");
+      // 2.5.2 KİLİT TUR 4b-2 — BEKLENTİ BİLEREK DEĞİŞTİ (S-SONDA-K1 = A, kullanıcı 04.12.2026 ~10:43 UTC: fişin TAMAMI fazlaysa kilit hangi günde olursa olsun yeni fiş ÖNERİLMEZ;
+      // fazla fiş adıyla gösterilir ve Ters Kaydet'e yönlendirilir). Önceden (tur 2f DÜŞÜK-1) fiş kilitli dönemdeyken ipucu "ön izlemedeki fişi kaydedin" diyor, ekran 500 / 681 700'lük
+      // İKİNCİ fiş öneriyordu. Şimdi ikisi de aynı yol: ters kayıt fişin kendi tarihiyle → fişin yanındaki adımlar (önce kilit fişin düzelttiği güne, 05.10.2026) — lockGuide.reverse.
+      // Hangi yanlış kod geçerdi (ders 59): ekranı değiştirip ipucunu eski bırakan (ilk assert), ipucunu değiştirip ekranda satır bırakan (lines / code), ölçüyü 'kısmi'den alan (v7 adımı
+      // 300'lük kısmi fazlada öneriyi sürdürüyor — orada lines dolu kalmalı).
+      assert.match(i9.hint, /\(Fiş 2026-000001\) artık fazla; yeni düzeltme fişi önerilmez\. Fişin tarihi kilitli dönemde olduğu için ters kayıt fişin kendi tarihiyle yazılır — Yönetim › Sistem › Kural Farkı Düzeltme'de fişin yanındaki adımları izleyip ters kaydedin\.$/);
+      assert.doesNotMatch(i9.hint, /ön izlemedeki fişi kaydedin/, "ikinci fiş yolu önerilmez");
       const screenReverse = await api.post(`/api/admin/ledger/vouchers/${p1.voucher.id}/reverse`, { requestId: rid() });
       assert.equal(screenReverse.status, 409, "ekranın tarihsiz ters kaydı (fişin kendi tarihi, kilitli) yazılmaz");
       assert.equal(screenReverse.data?.code, "period-locked");
       const v9 = await view();
-      same(v9, i9, "yeniden kilit");
-      assert.deepEqual(lineText(v9.lines), ["A 500 700", "B 681 700"], "2026'nın fazla düzeltmesi 2027'de önceki yıla ait (M7: borç yönlü 681)");
+      assert.equal(v9.code, "rule-diff-over", v9.reason);
+      assert.equal(v9.disabled, true);
+      assert.deepEqual(lineText(v9.lines), [], "fazla fişte ikinci fiş önerilmez (önceden A 500 700 / B 681 700)");
+      assert.equal(v9.totalMinor, 0);
+      assert.match(v9.reason, /Kural Farkı Düzeltme Fişi \(Fiş 2026-000001\) artık fazla; yeni düzeltme fişi önerilmez\. Fişi aşağıdaki Yazılmış Düzeltme Fişleri'nden Ters Kaydet ile ters kaydedin \(fişin tarihi kilitli dönemdeyse önce fişin yanındaki adımları izleyin\)\.$/);
+      const own = v9.vouchers.find(voucher => voucher.noText === "Fiş 2026-000001");
+      assert.equal(own?.tersKayit?.serbest, false, "kilitli fişin Ters Kaydet'i adımla");
+      assert.deepEqual(own.tersKayit.adimlar.map(step => step.tur), ["kilit", "ters"], JSON.stringify(own.tersKayit));
+      assert.equal(own.tersKayit.adimlar[0].gun, "2026-10-05", "önce kilit fişin düzelttiği güne");
+      assert.equal(i9.correction.remainderMinor, 70_000, "Mutabakat'ın fazla tutarı aynı (fiş 1'in kalan fazlası)");
       // Tek aday düzeltme turu (dar kontrol t3c7a DÜŞÜK — N11): kilit TAM fişin günündeyse (kilit = 06.10.2026 = fiş 1'in tarihi) fiş de kilitli dönemdedir (kilit günü dahil
-      // kapalı) — ipucu yine ekranda yapılabilen yolu söyler, ters kaydı önermez. Sonra kilit 31.12'ye döner (adım 7 değişmez).
+      // kapalı) — ipucu fişin yanındaki adımlara götürür (2.5.2 KİLİT TUR 4b-2, S-SONDA-K1 = A — BEKLENTİ BİLEREK DEĞİŞTİ; önceden "ters kaydı yazılamaz … ön izlemedeki fişi
+      // kaydedin"); ekran da fiş önermez. Sonra kilit 31.12'ye döner (adım 7 değişmez).
       await lock("2026-10-06");
       const iSame = await item();
       assert.ok(iSame?.correction?.over === true, `kilit = fiş günü: fazla: ${JSON.stringify(iSame)}`);
-      assert.match(iSame.hint, /Fişin tarihi kilitli dönemde olduğu için ters kaydı yazılamaz/, "kilit günü = fiş günü: fiş kilitli sayılır");
-      assert.doesNotMatch(iSame.hint, /ters kaydedin/);
+      assert.match(iSame.hint, /Fişin tarihi kilitli dönemde olduğu için ters kayıt fişin kendi tarihiyle yazılır — .*fişin yanındaki adımları izleyip ters kaydedin\.$/, "kilit günü = fiş günü: fiş kilitli sayılır");
+      const vSame = await view();
+      assert.deepEqual([vSame.code, vSame.lines.length], ["rule-diff-over", 0], vSame.reason);
       const sameDayReverse = await api.post(`/api/admin/ledger/vouchers/${p1.voucher.id}/reverse`, { requestId: rid() });
       assert.equal(sameDayReverse.status, 409, "kilit günündeki fişin tarihsiz ters kaydı yazılmaz (ipucu doğru yolu söylüyor)");
       assert.equal(sameDayReverse.data?.code, "period-locked");
@@ -352,8 +373,15 @@ describe("Ç5-A tur 2e — Kural Farkı Düzeltme Fişi: yıl kuralı (program, 
         const { app } = server;
         await app.ledger.snapshots.runPending();
         const api = await server.login();
+        // 2.5.1 S-KD2-3 = A (kullanıcı 27.11 18:16 UTC; BAŞ MİMAR KD3-4): etkin fiş varken açma (kaldırma / geriye alma) 409 — BEKLENTİ BİLEREK DEĞİŞTİ (önceden 200); o adımda eski
+        // sürümün kilit yoluyla (test/fixtures/eski-kilit-yolu.mjs): fişin fazla / kendi yılında kaldığı durum (S185 = A) eski sürüm verisinde sürer.
         const lock = async until => {
-          await must(`kilit ${until || "yok"}`, api.put("/api/admin/period-lock", { lockedUntil: until }));
+          if (acmaReddedilir(app, until)) {
+            const refused = await api.put("/api/admin/period-lock", { lockedUntil: until });
+            assert.equal(refused.status, 409, `kilit ${until || "yok"} (etkin fiş): ${refused.status} ${JSON.stringify(refused.data).slice(0, 300)}`);
+            assert.equal(refused.data?.code ?? refused.data?.error?.code, "rule-diff-correction-active");
+            await eskiSurumKilidi(app, until);
+          } else await must(`kilit ${until || "yok"}`, api.put("/api/admin/period-lock", { lockedUntil: until }));
           await app.ledger.snapshots.runPending();
         };
         const view = async () => must("ön izleme", api.get(URL));

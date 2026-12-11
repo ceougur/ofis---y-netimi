@@ -1,0 +1,38 @@
+{
+  "ad": "a611-tarayicilar-utc",
+  "komut": "node --test test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
+  "commit": "0dab4a0555c10e67c626fca46d27162c52fd0090",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T18:03:19.909Z",
+  "sure_sn": 3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 73,
+    "gecen": 72,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Doğrulama Kapısı — beklenen liste ↔ CI adımları › yayın iş akışı CI'nin koştuğu her arayüz senaryosunu koşar",
+      "konum": "test/ci-kapi-listesi.test.mjs:51:3",
+      "hata": "release.yml'de koşmayan arayüz senaryosu: test:senaryo-d4a11-rapor-merkezi-252 · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-a611/kanit/2026-12-04/a611-tarayicilar-utc.log",
+  "klasor": "/dev/shm/ana-a611",
+  "ham_cikti_sha256": "b5456f138d9f902131cff98c3538bfb15753fd4eccaa81400f3ec706ef7bf289",
+  "ham_cikti_bayt": 22841
+}

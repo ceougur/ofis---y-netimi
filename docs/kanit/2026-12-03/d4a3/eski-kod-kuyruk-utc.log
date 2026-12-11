@@ -1,0 +1,329 @@
+TAP version 13
+# (node:13913) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 3 — ön geçiş saf işlevi: devir izi olmayan girdi AYNEN döner (devirsiz dosyada kuyruk değişmez)
+    # Subtest: devir izi yok → aynı nesne; netleşme + kart → net pay toplamı korur
+    not ok 1 - devir izi yok → aynı nesne; netleşme + kart → net pay toplamı korur
+      ---
+      duration_ms: 0.720145
+      type: 'test'
+      location: '/dev/shm/d4a3-eski/test/devir-d4a3-kuyruk.test.mjs:83:3'
+      failureType: 'testCodeFailure'
+      error: 'queue.withDevir is not a function'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        withDevir (file:///dev/shm/d4a3-eski/test/devir-d4a3-kuyruk.test.mjs:12:34)
+        TestContext.<anonymous> (file:///dev/shm/d4a3-eski/test/devir-d4a3-kuyruk.test.mjs:85:18)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+      ...
+    1..1
+not ok 1 - D4a TUR 3 — ön geçiş saf işlevi: devir izi olmayan girdi AYNEN döner (devirsiz dosyada kuyruk değişmez)
+  ---
+  duration_ms: 1.483721
+  type: 'suite'
+  location: '/dev/shm/d4a3-eski/test/devir-d4a3-kuyruk.test.mjs:82:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:13913) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13913) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13913) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13913) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 3 — İş 0 / §15.1 / §15.2: kartlı cariler, gruplar (Cari Listesi, Grup Özeti, Geciken Taksit, taksitler, takvim) devirli = devirsiz
+    # Subtest: kuru koşunun BÜTÜN değişmezleri yeşil ('bekleyen' sınıfı dahil) ve takas geçti
+    not ok 1 - kuru koşunun BÜTÜN değişmezleri yeşil ('bekleyen' sınıfı dahil) ve takas geçti
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/dev/shm/d4a3-eski/test/devir-d4a3-kuyruk.test.mjs:133:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: sayılar (İş 0 tablosu, d4a3-tasarim §0): devirsiz 2.990 / 2.490 / 1.390 / 4 — devirli AYNI
+    not ok 2 - sayılar (İş 0 tablosu, d4a3-tasarim §0): devirsiz 2.990 / 2.490 / 1.390 / 4 — devirli AYNI
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/dev/shm/d4a3-eski/test/devir-d4a3-kuyruk.test.mjs:138:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    1..2
+not ok 2 - D4a TUR 3 — İş 0 / §15.1 / §15.2: kartlı cariler, gruplar (Cari Listesi, Grup Özeti, Geciken Taksit, taksitler, takvim) devirli = devirsiz
+  ---
+  duration_ms: 6428.609777
+  type: 'suite'
+  location: '/dev/shm/d4a3-eski/test/devir-d4a3-kuyruk.test.mjs:109:1'
+  failureType: 'hookFailed'
+  error: |-
+    takas: [{"kod":"mutabakat-yeni-yil","ad":"Mutabakat Testi (Yeni Yıl)","dosya":"yeni-yil","kabul":false,"ok":false,"ayrinti":{"kirmizi":[{"kod":"gl:120","ad":"120 Alıcılar (Müşteri Carileri)","adet":null,"fark":-3200,"defter":2990,"beklenen":6190},{"kod":"party:accounts","ad":"Cari bazında mutabakat (her cari ayrı)","adet":4,"fark":-3200,"ornek":["1 Aslı A1: defter 1189 / kart 1989","2 Ali A Altsız: defter 578 / kart 1378","3 Bora B: defter 467 / kart 1267","4 Nur Grupsuz: defter 756 / kart 1556"]},{"kod":"opening:519","ad":"Açılış Karşılığı (519 Eşleştirilecek Açılış Bakiyeleri = Kasa, cari, banka, stok, taksit ve evrak açılışları + fişler)","adet":1,"fark":-2100,"defter":0,"beklenen":2100}]}}]
+    
+    'stopped' !== 'done'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'done'
+  actual: 'stopped'
+  operator: 'strictEqual'
+  stack: |-
+    pair (file:///dev/shm/d4a3-eski/test/devir-d4a3-kuyruk.test.mjs:66:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async SuiteContext.<anonymous> (file:///dev/shm/d4a3-eski/test/devir-d4a3-kuyruk.test.mjs:112:11)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+    async Suite.runHook (node:internal/test_runner/test:965:9)
+    async Suite.run (node:internal/test_runner/test:1436:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: D4a TUR 3 — §7 B2–B6: sıra, bağsız tahsilat kartı kapatmış, alacaklı cari, K'de kapanmış kart, aynı vadeli iki kalem
+    # Subtest: kuru koşunun BÜTÜN değişmezleri yeşil ve takas geçti
+    not ok 1 - kuru koşunun BÜTÜN değişmezleri yeşil ve takas geçti
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/dev/shm/d4a3-eski/test/devir-d4a3-kuyruk.test.mjs:191:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: devirli = devirsiz (her cari, her kart, takvim)
+    not ok 2 - devirli = devirsiz (her cari, her kart, takvim)
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/dev/shm/d4a3-eski/test/devir-d4a3-kuyruk.test.mjs:196:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    1..2
+not ok 3 - D4a TUR 3 — §7 B2–B6: sıra, bağsız tahsilat kartı kapatmış, alacaklı cari, K'de kapanmış kart, aynı vadeli iki kalem
+  ---
+  duration_ms: 5298.133386
+  type: 'suite'
+  location: '/dev/shm/d4a3-eski/test/devir-d4a3-kuyruk.test.mjs:147:1'
+  failureType: 'hookFailed'
+  error: |-
+    takas: [{"kod":"mutabakat-yeni-yil","ad":"Mutabakat Testi (Yeni Yıl)","dosya":"yeni-yil","kabul":false,"ok":false,"ayrinti":{"kirmizi":[{"kod":"gl:120","ad":"120 Alıcılar (Müşteri Carileri)","adet":null,"fark":-4300,"defter":1570,"beklenen":5870},{"kod":"party:accounts","ad":"Cari bazında mutabakat (her cari ayrı)","adet":4,"fark":-4300,"ornek":["1 Sıra Tahsilat Önce: defter 900 / kart 2100","2 Bağsız Tahsilatlı: defter 550 / kart 1750","3 Alacaklı Cari: defter -800 / kart 400","4 Kapalı Kartlı: defter 850 / kart 1550"]},{"kod":"opening:519","ad":"Açılış Karşılığı (519 Eşleştirilecek Açılış Bakiyeleri = Kasa, cari, banka, stok, taksit ve evrak açılışları + fişler)","adet":1,"fark":-1650,"defter":0,"beklenen":1650}]}}]
+    
+    'stopped' !== 'done'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'done'
+  actual: 'stopped'
+  operator: 'strictEqual'
+  stack: |-
+    pair (file:///dev/shm/d4a3-eski/test/devir-d4a3-kuyruk.test.mjs:66:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async SuiteContext.<anonymous> (file:///dev/shm/d4a3-eski/test/devir-d4a3-kuyruk.test.mjs:150:11)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+    async Suite.runHook (node:internal/test_runner/test:965:9)
+    async Suite.run (node:internal/test_runner/test:1436:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# (node:13913) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13913) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 3 — §7 B7 / B8: Ocak'ta eski faturaya Kapatılacak Fatura, kapanmış faturaya bağ, iki tarafı ≤K mahsup, yeni yıl faturasıyla mahsup (BM-T2-1 = (b), BM-T4-1)
+    # Subtest: kuru koşunun tek kırmızısı mutabakat-yeni-yil › invoice:offset (bağ 1 + mahsup 2 — sınır dışı, BİLİNEN); öbür bütün değişmezler yeşil
+    not ok 1 - kuru koşunun tek kırmızısı mutabakat-yeni-yil › invoice:offset (bağ 1 + mahsup 2 — sınır dışı, BİLİNEN); öbür bütün değişmezler yeşil
+      ---
+      duration_ms: 3.43938
+      type: 'test'
+      location: '/dev/shm/d4a3-eski/test/devir-d4a3-kuyruk.test.mjs:235:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+        +     'opening:519',
+        +     1
+        +   ],
+        +   [
+              'invoice:offset',
+              3
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'invoice:offset'
+          1: 3
+      actual:
+        0:
+          0: 'opening:519'
+          1: 1
+        1:
+          0: 'invoice:offset'
+          1: 3
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a3-eski/test/devir-d4a3-kuyruk.test.mjs:239:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: devirli = devirsiz (cariler, takvim) ve yeni yıl faturası FB3'ün durumu / kalanı aynı
+    not ok 2 - devirli = devirsiz (cariler, takvim) ve yeni yıl faturası FB3'ün durumu / kalanı aynı
+      ---
+      duration_ms: 63.655913
+      type: 'test'
+      location: '/dev/shm/d4a3-eski/test/devir-d4a3-kuyruk.test.mjs:243:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        B7 / B8: cari — devirli = devirsiz
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            'Bağ Bir': {
+              bakiye: 600,
+              gecikenTaksit: 0,
+              gecikmeBasi: '2026-12-01',
+        ...
+              gecikmeBasi: '2026-12-20',
+        +     gecikmis: 250,
+        -     gecikmis: 400,
+              gecikmisAdet: 1,
+              kartBakiye: 550,
+        +     kartGecikmis: 250,
+        -     kartGecikmis: 400,
+              kartGecikmisAdet: 1,
+              taksittenKalan: 0
+            }
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        Bağ Bir:
+          bakiye: 600
+          taksittenKalan: 0
+          gecikmis: 600
+          gecikmisAdet: 1
+          gecikenTaksit: 0
+          kartBakiye: 600
+          kartGecikmis: 600
+          kartGecikmisAdet: 1
+          gecikmeBasi: '2026-12-01'
+        Bağ İki:
+          bakiye: -200
+          taksittenKalan: 0
+          gecikmis: 0
+          gecikmisAdet: 0
+          gecikenTaksit: 0
+          kartBakiye: -200
+          kartGecikmis: 0
+          kartGecikmisAdet: 0
+          gecikmeBasi: ''
+        Mahsup Bir:
+          bakiye: 500
+          taksittenKalan: 0
+          gecikmis: 500
+          gecikmisAdet: 1
+          gecikenTaksit: 0
+          kartBakiye: 500
+          kartGecikmis: 500
+          kartGecikmisAdet: 1
+          gecikmeBasi: '2026-12-20'
+        Mahsup İki:
+          bakiye: 550
+          taksittenKalan: 0
+          gecikmis: 400
+          gecikmisAdet: 1
+          gecikenTaksit: 0
+          kartBakiye: 550
+          kartGecikmis: 400
+          kartGecikmisAdet: 1
+          gecikmeBasi: '2026-12-20'
+      actual:
+        Bağ Bir:
+          bakiye: 600
+          taksittenKalan: 0
+          gecikmis: 600
+          gecikmisAdet: 1
+          gecikenTaksit: 0
+          kartBakiye: 600
+          kartGecikmis: 600
+          kartGecikmisAdet: 1
+          gecikmeBasi: '2026-12-01'
+        Bağ İki:
+          bakiye: -200
+          taksittenKalan: 0
+          gecikmis: 0
+          gecikmisAdet: 0
+          gecikenTaksit: 0
+          kartBakiye: -200
+          kartGecikmis: 0
+          kartGecikmisAdet: 0
+          gecikmeBasi: ''
+        Mahsup Bir:
+          bakiye: 500
+          taksittenKalan: 0
+          gecikmis: 500
+          gecikmisAdet: 1
+          gecikenTaksit: 0
+          kartBakiye: 500
+          kartGecikmis: 500
+          kartGecikmisAdet: 1
+          gecikmeBasi: '2026-12-20'
+        Mahsup İki:
+          bakiye: 550
+          taksittenKalan: 0
+          gecikmis: 250
+          gecikmisAdet: 1
+          gecikenTaksit: 0
+          kartBakiye: 550
+          kartGecikmis: 250
+          kartGecikmisAdet: 1
+          gecikmeBasi: '2026-12-20'
+      operator: 'deepStrictEqual'
+      stack: |-
+        same (file:///dev/shm/d4a3-eski/test/devir-d4a3-kuyruk.test.mjs:79:86)
+        TestContext.<anonymous> (file:///dev/shm/d4a3-eski/test/devir-d4a3-kuyruk.test.mjs:244:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 4 - D4a TUR 3 — §7 B7 / B8: Ocak'ta eski faturaya Kapatılacak Fatura, kapanmış faturaya bağ, iki tarafı ≤K mahsup, yeni yıl faturasıyla mahsup (BM-T2-1 = (b), BM-T4-1)
+  ---
+  duration_ms: 4769.540229
+  type: 'suite'
+  location: '/dev/shm/d4a3-eski/test/devir-d4a3-kuyruk.test.mjs:201:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..4
+# tests 7
+# suites 4
+# pass 0
+# fail 3
+# cancelled 4
+# skipped 0
+# todo 0
+# duration_ms 16992.985079

@@ -431,13 +431,19 @@
    "redler": [
     {
      "kod": "DEVIR_K_31_ARALIK",
-     "neden": "2028-02-29",
+     "neden": "DEVIR_K_31_ARALIK: 2028-02-29",
+     "nedenler": [
+      "DEVIR_K_31_ARALIK"
+     ],
      "olay": 12,
      "tur": "devir"
     },
     {
      "kod": "DEVIR_K_GELECEK",
-     "neden": "2028-12-31 ≥ bugün 2028-03-02",
+     "neden": "DEVIR_K_GELECEK: 2028-12-31 ≥ bugün 2028-03-02",
+     "nedenler": [
+      "DEVIR_K_GELECEK"
+     ],
      "olay": 13,
      "tur": "devir"
     }

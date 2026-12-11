@@ -1,0 +1,58 @@
+{
+  "ad": "kta-x-taban-e2e-UTC",
+  "komut": "node test/e2e/senaryo-kta-x-pos-devir-252.mjs",
+  "commit": "fdc1f9dd8a696fc68edf11d1f5c3d8cb768ba1d0",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 4,
+  "platform": "linux 6.18.44-fc-v1422 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-09T15:34:56.236Z",
+  "sure_sn": 41.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 8,
+    "gecen": 3,
+    "basarisiz": 5,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 5 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Ön Denetim: durduran neden yok (ekran 1 / API pos-bekleyen)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Ön Denetim'de 'Bankaya Geçmemiş POS Tahsilatı' cümlesi YOK",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "İleri açık",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "ön izleme planı: POS başına brüt / ≤K komisyonu ({})",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen: page.click: Timeout 20000ms exceeded.",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../home/user/ofis---y-netimi/.claude/worktrees/agent-ad3f98b586fc1f8c2/docs/kanit/2026-12-09/kta-x-kirmizi-son/2026-12-09/kta-x-taban-e2e-UTC.log",
+  "klasor": "/dev/shm/kta-x-eski/eski",
+  "ham_cikti_sha256": "e3657161baa1c4bd7d340c1933ddebd393d2abae7553d5c3670bad0644014cad",
+  "ham_cikti_bayt": 3683
+}

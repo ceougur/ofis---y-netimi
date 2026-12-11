@@ -1,0 +1,95 @@
+TAP version 13
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: G1 — 2.4.9 kilidinin içindeki Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A; dört sınıf birlikte — ders 59)
+    # Subtest: 'ikisi de içeride' (G1) — Kayıt Tarihi 15.06 VE yükleme 20.11 2.4.9 kilidinin (30.11) içinde: kilitli dönemde Cari Mizanı = Hesap 120, satır 20.11'de (2.5.1'deki gibi)
+    ok 1 - 'ikisi de içeride' (G1) — Kayıt Tarihi 15.06 VE yükleme 20.11 2.4.9 kilidinin (30.11) içinde: kilitli dönemde Cari Mizanı = Hesap 120, satır 20.11'de (2.5.1'deki gibi)
+      ---
+      duration_ms: 562.250454
+      type: 'test'
+      ...
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: sınıf (a) — Kayıt Tarihi kilidin içinde, yükleme (03.12) dışında: TUR 13 O1 AYNEN
+    ok 2 - sınıf (a) — Kayıt Tarihi kilidin içinde, yükleme (03.12) dışında: TUR 13 O1 AYNEN
+      ---
+      duration_ms: 467.002256
+      type: 'test'
+      ...
+    # Subtest: sınıf (b) — 2.5.1'de kilitlenmiş: S-SUR7-2 = A AYNEN (açılış Kayıt Tarihi'nde)
+    ok 3 - sınıf (b) — 2.5.1'de kilitlenmiş: S-SUR7-2 = A AYNEN (açılış Kayıt Tarihi'nde)
+      ---
+      duration_ms: 331.365612
+      type: 'test'
+      ...
+    # Subtest: kilitsiz dosya (v2.4.9'da aynı gün yüklenmiş, kilit yok): S-SUR7-2 = A AYNEN
+    ok 4 - kilitsiz dosya (v2.4.9'da aynı gün yüklenmiş, kilit yok): S-SUR7-2 = A AYNEN
+      ---
+      duration_ms: 272.090864
+      type: 'test'
+      ...
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 'ikisi de içeride' — Ana Defter (Hesap Planı Mizanı, yevmiye) tabanla AYNI: cari tarafı seçeneği Ana Defter'e girmez
+    ok 5 - 'ikisi de içeride' — Ana Defter (Hesap Planı Mizanı, yevmiye) tabanla AYNI: cari tarafı seçeneği Ana Defter'e girmez
+      ---
+      duration_ms: 512.226669
+      type: 'test'
+      ...
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 'ikisi de içeride' — kilit kaldırılıp 2.5.x kuralıyla yeniden konunca eski kurallı bölge kalmaz: kart yeni kuralla (S-SUR7-2 = A — sınıf (b) ile aynı)
+    ok 6 - 'ikisi de içeride' — kilit kaldırılıp 2.5.x kuralıyla yeniden konunca eski kurallı bölge kalmaz: kart yeni kuralla (S-SUR7-2 = A — sınıf (b) ile aynı)
+      ---
+      duration_ms: 855.848451
+      type: 'test'
+      ...
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: devirli dosya — 'ikisi de içeride': cari tarafı devirli = devirsiz
+    ok 7 - devirli dosya — 'ikisi de içeride': cari tarafı devirli = devirsiz
+      ---
+      duration_ms: 3606.604352
+      type: 'test'
+      ...
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: devirli dosya — (b): cari tarafı devirli = devirsiz
+    ok 8 - devirli dosya — (b): cari tarafı devirli = devirsiz
+      ---
+      duration_ms: 2543.276758
+      type: 'test'
+      ...
+# (node:23328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: devirli dosya — kilitsiz: cari tarafı devirli = devirsiz
+    ok 9 - devirli dosya — kilitsiz: cari tarafı devirli = devirsiz
+      ---
+      duration_ms: 2546.76839
+      type: 'test'
+      ...
+    1..9
+ok 1 - G1 — 2.4.9 kilidinin içindeki Excel kartı cari tarafta eski yerinde (S-DKA611-1 = A; dört sınıf birlikte — ders 59)
+  ---
+  duration_ms: 11698.7827
+  type: 'suite'
+  ...
+1..1
+# tests 9
+# suites 1
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13176.403879

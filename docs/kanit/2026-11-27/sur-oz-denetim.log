@@ -1,0 +1,51 @@
+UTC                vade       s22-devir-temel                          KIRMIZI      kırmızı 0 → 2 · devir: account-287afab3-50b0-4e50-9b3b-f1120146c6e6 açık kalem inv:invoice-bc2fc254-66cc-41a9-82e1-9b6fa7d500d9 vadesi +1 gün
+                              devir acik_kalem:C3
+                              devir ekstre_satirlar:C3
+UTC                isaret     s22-devir-temel                          KIRMIZI      kırmızı 0 → 6 · devir: account-d8f53186-9654-4d3a-bdf4-9c80b97fb0fc 'Devir — Borç Toplamı' satırının yönü ters
+                              devir yeni:320|T1
+                              devir yeni:519
+                              devir yeni_ana:320
+                              devir yeni_ana:519
+                              devir ekstre_toplam:T1
+                              devir ekstre_satirlar:T1
+UTC                sira       s22-devir-temel                          KIRMIZI      kırmızı 0 → 1 · devir: kapanış fişleri N-01 ↔ N-07 yer değişti
+                              devir kapanis:fiş sırası
+UTC                aktarim    s47-m4-onceki-yil-kilitli                KIRMIZI      kırmızı 0 → 1 · devir: önceki yıl sonucu fişi onceki-yil-2024 çıkarıldı
+                              devir kapanis:onceki_yil 2024 fiş (570 / 580.2024)
+UTC                kart       s127-kd-kapali-odenmis-kart-devir        KIRMIZI      kırmızı 4 → 5 · devir: kapalı / ödenmiş kart plan-9cfd971c-64be-434f-9b0a-70c0f81a5cee listeden düştü
+                              devir acik_kalem:C3
+                              devir ekstre_aciklama:C3
+                              devir kart_var:TK1
+                              devir@sadece_bakiye acik_kalem:C3
+                              devir@sadece_bakiye ekstre_aciklama:C3
+UTC                ondenetim  s124a-kd-acilis-olabilir-onay-devir      KIRMIZI      kırmızı 0 → 1 · devir_red: DURDURUR maddeleri kaldırıldı (devir geçer)
+                              RED #3 KAHIN_REDDETTI
+Europe-Istanbul    vade       s22-devir-temel                          KIRMIZI      kırmızı 0 → 2 · devir: account-62fae48f-c791-4a57-977e-af4854c63b45 açık kalem inv:invoice-44028512-88a7-4344-91f8-68c2b58c7dce vadesi +1 gün
+                              devir acik_kalem:T1
+                              devir ekstre_satirlar:T1
+Europe-Istanbul    isaret     s22-devir-temel                          KIRMIZI      kırmızı 0 → 6 · devir: account-62fae48f-c791-4a57-977e-af4854c63b45 'Devir — Borç Toplamı' satırının yönü ters
+                              devir yeni:320|T1
+                              devir yeni:519
+                              devir yeni_ana:320
+                              devir yeni_ana:519
+                              devir ekstre_toplam:T1
+                              devir ekstre_satirlar:T1
+Europe-Istanbul    sira       s22-devir-temel                          KIRMIZI      kırmızı 0 → 1 · devir: kapanış fişleri N-01 ↔ N-07 yer değişti
+                              devir kapanis:fiş sırası
+Europe-Istanbul    aktarim    s47-m4-onceki-yil-kilitli                KIRMIZI      kırmızı 0 → 1 · devir: önceki yıl sonucu fişi onceki-yil-2024 çıkarıldı
+                              devir kapanis:onceki_yil 2024 fiş (570 / 580.2024)
+Europe-Istanbul    kart       s127-kd-kapali-odenmis-kart-devir        KIRMIZI      kırmızı 4 → 5 · devir: kapalı / ödenmiş kart plan-88af09aa-ab9d-4df7-a056-1780ee9c5a5e listeden düştü
+                              devir acik_kalem:C3
+                              devir ekstre_aciklama:C3
+                              devir kart_var:TK1
+                              devir@sadece_bakiye acik_kalem:C3
+                              devir@sadece_bakiye ekstre_aciklama:C3
+Europe-Istanbul    ondenetim  s124a-kd-acilis-olabilir-onay-devir      KIRMIZI      kırmızı 0 → 1 · devir_red: DURDURUR maddeleri kaldırıldı (devir geçer)
+                              RED #3 KAHIN_REDDETTI
+
+# tests 12
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

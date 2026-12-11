@@ -1,0 +1,32 @@
+{
+  "ad": "ktapos2-taban-iade-Europe-Istanbul",
+  "komut": "node --test --test-name-pattern=tavan|kismi-iade|iadesi olan kısmi test/devir-ktapos.test.mjs",
+  "commit": "a2564b4772a9713ec422fd49ef75c1151fa2c2d5",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T11:23:11.989Z",
+  "sure_sn": 3.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 2,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../kanit/2026-12-10/ktapos2-taban-iade-Europe-Istanbul.log",
+  "klasor": "/root/destek-ortam/ktapos2/eski",
+  "ham_cikti_sha256": "5de7cd6e328071a9a7e04f75270e059f96b4820e45b2381f754347e3af4d2a36",
+  "ham_cikti_bayt": 1326
+}

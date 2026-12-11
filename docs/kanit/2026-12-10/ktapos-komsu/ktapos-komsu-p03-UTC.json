@@ -1,0 +1,32 @@
+{
+  "ad": "ktapos-komsu-p03-UTC",
+  "komut": "node --test test/devir-d4c3-001-yenile.test.mjs test/devir-d4c3-b5.test.mjs test/devir-d4c3-g.test.mjs test/devir-d4c3-v251.test.mjs test/devir-d4c3-yaris.test.mjs test/devir-d4c4-b1.test.mjs test/devir-d4c4-cakisma.test.mjs test/devir-d4c4-k1-ozet.test.mjs test/devir-d4c4-kdv.test.mjs test/devir-d4c4-kilit-tek-yer.test.mjs test/devir-d4c4-neden.test.mjs test/devir-d4c4-sifirla-kilit.test.mjs test/devir-d5-saf.test.mjs test/devir-d5t2-saf.test.mjs test/devir-d5t3-saf.test.mjs test/devir-hiz-onizleme.test.mjs test/devir-kta-is9-mahsup.test.mjs test/devir-kta-ks362-tur.test.mjs test/devir-kta-v251.test.mjs test/devir-kta-x-pos.test.mjs test/devir-kta-yenile-geri-al.test.mjs test/kilit-bm-t5-3-251.test.mjs test/kilit-s-kd2-3-251.test.mjs test/kilit2-devir-sonradan-kilit-251.test.mjs test/kilit4a-s-kldk-1-252.test.mjs test/kilit4b1-tablo-252.test.mjs test/kilit4b3-devir-mahsup-252.test.mjs test/maliyet-bagsizlik.test.mjs test/whatsapp-t2-1-248.test.mjs",
+  "commit": "5ea6d43b4d19df8d2d0b5afaf30de9a6c1eda3fb",
+  "dal": "worktree-agent-a382ea635e0d78d34",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T05:29:56.827Z",
+  "sure_sn": 101.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 405,
+    "gecen": 405,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ktapos/kanit/2026-12-10/ktapos-komsu-p03-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a382ea635e0d78d34",
+  "ham_cikti_sha256": "f77dc2be279f4e1e8caebdd92d3f76a083f96f2a5fcf48987b0c16f4c905ca8a",
+  "ham_cikti_bayt": 189600
+}

@@ -1582,6 +1582,8 @@
     const exportBar = state.key === "main" ? root()?.querySelector("[data-mv-export]") : null;
     if (exportBar) exportBar.outerHTML = movesExportHtml(state);
     if (state.key === "main") showClear();
+    // 2.5.2 D5 TUR 2: Hareketler'in dönemi devredilmiş yıla düşerse 'bu dönem arşivde' notu (ortak yardımcı hof-devir.js; devirsiz dosyada hiçbir şey eklemez).
+    if (state.key === "main" && !state.planned) HOF.devirArsiv?.not(node, { from: state.filter.from || "", to: state.filter.to || "" });
   }
   /** Hareket satırları: tarih, İşlem No, tür (durum rozetiyle), [hesap], açıklama (cari, açıklama, referans, fatura), tutar, [bakiye]. */
   // debt (GG2 düşük): kurumsal kart ve kredi hesabında yürüyen bakiye "Borç" kolonunda artı gösterilir (başlıktaki Borç ve Açılıştaki Borç gibi).

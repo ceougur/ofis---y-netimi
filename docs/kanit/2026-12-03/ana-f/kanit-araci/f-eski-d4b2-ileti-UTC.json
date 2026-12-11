@@ -1,0 +1,43 @@
+{
+  "ad": "f-eski-d4b2-ileti-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 --test-timeout=240000 test/devir-d4b2-ileti.test.mjs",
+  "commit": "0dbe74ab7828bb1a9594dd584f78e4043d1f968f",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T02:40:25.539Z",
+  "sure_sn": 0.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 0,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4b tur 2 — takasın iletileri ve bakım kapısı (DEVİR NEDEN DURDU) › takas kataloğunun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'",
+      "konum": "test/devir-d4b2-ileti.test.mjs:26:3",
+      "hata": "takasın iletileri yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 2 — takasın iletileri ve bakım kapısı (DEVİR NEDEN DURDU) › bakım kapısının iletisi dört alanlı: şirket ve neden (devir / yenileme / geri alma), 001'in yeniden başlatma beklemesi ayrı cümle; eski cümlenin başı korunur",
+      "konum": "test/devir-d4b2-ileti.test.mjs:51:3",
+      "hata": "bakım kapısının dört alanlı iletisi yok (eski kod)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-f/kanit/2026-12-03/f-eski-d4b2-ileti-UTC.log",
+  "klasor": "/dev/shm/f-eski-d4b2",
+  "ham_cikti_sha256": "40239603c0fd2ca5e08299b84623fc7a1a477a37460da2a89812b1c28cc72adc",
+  "ham_cikti_bayt": 3095
+}

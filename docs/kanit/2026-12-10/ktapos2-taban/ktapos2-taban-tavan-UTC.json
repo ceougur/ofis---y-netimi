@@ -1,0 +1,32 @@
+{
+  "ad": "ktapos2-taban-tavan-UTC",
+  "komut": "node --test --test-name-pattern=POS İadesi test/devir-ktapos.test.mjs",
+  "commit": "a2564b4772a9713ec422fd49ef75c1151fa2c2d5",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T11:24:26.339Z",
+  "sure_sn": 13.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 4,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../kanit/2026-12-10/ktapos2-taban-tavan-UTC.log",
+  "klasor": "/root/destek-ortam/ktapos2/eski",
+  "ham_cikti_sha256": "095e039e3753d6e12f99ae573c0b58ddb0f57745d0b895e066062cda567f1f4a",
+  "ham_cikti_bayt": 6533
+}

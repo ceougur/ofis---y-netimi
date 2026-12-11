@@ -19,6 +19,9 @@
 //            (belge >K, KARŞI belge ≤K). K: FB4 FB5'i netler → açık kalem FB5 250,00. Devirsiz (Mahsup zamandan bağımsız, karar (2)): FB4 mahsuba ayrılır → FB5 400,00, FB3 150,00.
 //            Devirli (tur 2): FB4 arşivde (bağ = arşiv başvurusu) → FB5 250,00, FB3 300,00 — gecikmiş 01.01–29.01 FARKLI (250 ↔ 400) → S-T2-1. KULLANICI 27.11.2026 14:18 UTC S-T2-1 = B
 //            (D3 tur 4; test/devir-d3-mahsup.test.mjs): FB4 K kuyruğunda mahsuba AYRILIR → FB5 400,00 açık, FB4 150,00 açık alacak kalemi, bağ FB4'ün devir kalemine; devirli = devirsiz.
+//            2.5.2 KİLİT TUR 4b-3 — BM-SORU-15 (4) / S-K4B2-4 = A (KULLANICI 05.12.2026 03:35 UTC, AYNEN: "önerini uygula"; S-KS35-6 = A devirli dosyada da): FB4 K'de kilit anında FB5'i
+//            netlemişti → netleşme yerinde kalır, AYRILMAZ: K açık kalem FB5 250,00; bağ FB4 için arşiv başvurusu; yeni yılda FB3 150,00 açık + mahsuptan kesilen 150,00 bağsız ödeme kalemi
+//            (devirsizdeki gibi). Gecikmiş 01.01 = 250,00 (önce 400,00), 01.02 = 550,00 AYNI — devirli = devirsiz (ders 40: kaynak kullanıcı kararı).
 //   A8 (bağın dişi): G1 satış 300,00 (01.10, vade 01.11) · F9 satış 1.000,00 (02.11, vade 01.12) · 10.01.2027 tahsilat 400,00 F9'a bağlı. Devirsiz: F9 600,00 + G1 300,00 açık
 //            (11.01 gecikmiş 900,00). Bağ yönlendirilmezse Ocak tahsilatı bağsız gibi önce G1'i kapatır (kalemler ayrışır).
 //   H1 (h1): 31.12.2026 Borç Yaz 250,00 + 01.01.2027 Borç Yaz 250,00 · 31.12 tahsilat 100,00 + 01.01 tahsilat 100,00 → K bakiyesi 150,00 (yalnız 31.12'ler); açık kalem Borç Yaz 150,00.
@@ -116,7 +119,7 @@ describe("D3 tur 2 — K sonrası bağlar (bağ yönlendirmesi) ve K / K+1 aynı
       ["account_entries", "invoice_id", "2027-01-12", "f2", "arsiv-basvurusu", "", "2026|2026-11-05"], // A2: K'de kapanmış fatura
       ["cheque_events", "invoice_id", "2027-01-05", "f6", "acik-kalem", "f6", ""], // A5 çek olayı
       ["invoice_offsets", "counter_id", "2027-01-15", "fb2", "arsiv-basvurusu", "", "2026|2026-12-02"], // B1 mahsubun karşı tarafı (alış K'de netleşmiş)
-      ["invoice_offsets", "counter_id", "2027-01-17", "fb4", "acik-kalem", "fb4", ""], // B2 mahsup: belge >K, KARŞI belge ≤K (a5) — S-T2-1 = B: FB4 mahsuba ayrıldı, açık kalem
+      ["invoice_offsets", "counter_id", "2027-01-17", "fb4", "arsiv-basvurusu", "", "2026|2026-12-03"], // B2 mahsup: belge >K, KARŞI belge ≤K (a5) — BM-SORU-15 (4): FB4 K'de netleşmiş, ayrılmaz → arşiv başvurusu
       ["invoice_offsets", "invoice_id", "2027-01-15", "fb1", "acik-kalem", "fb1", ""], // B1 mahsup (iki belge ≤K)
       ["invoices", "original_id", "2027-01-18", "f5", "acik-kalem", "f5", ""], // A4 iade → asıl fatura (a6)
     ].sort();
@@ -135,7 +138,7 @@ describe("D3 tur 2 — K sonrası bağlar (bağ yönlendirmesi) ve K / K+1 aynı
     assert.deepEqual(openOf("a6"), [["f7", "debt", 20000, "2026-12-18"]]);
     assert.deepEqual(openOf("a8"), [["g1", "debt", 30000, "2026-11-01"], ["f9", "debt", 100000, "2026-12-01"]]);
     assert.deepEqual(openOf("b1"), [["fb1", "debt", 50000, "2026-12-20"]]);
-    assert.deepEqual(openOf("b2"), [["fb4", "credit", 15000, "2026-12-03"], ["fb5", "debt", 40000, "2026-12-20"]]); // S-T2-1 = B (D3 tur 4)
+    assert.deepEqual(openOf("b2"), [["fb5", "debt", 25000, "2026-12-20"]]); // BM-SORU-15 (4) (önce S-T2-1 = B: FB4 15000 alacak + FB5 40000)
     assert.deepEqual([rowOf("a7").kBakiyeMinor, rowOf("a7").satirlar.length], [0, 0]);
     assert.deepEqual(job.result.plan.sorunlar, []);
     assert.deepEqual(job.result.onDenetim.durdurur.map(row => row.kod), []);
@@ -157,11 +160,11 @@ describe("D3 tur 2 — K sonrası bağlar (bağ yönlendirmesi) ve K / K+1 aynı
     assert.deepEqual([at("a1", "2027-01-02"), at("a2", "2027-01-02"), at("a8", "2027-01-11")], [60000, 0, 90000]);
   });
 
-  it("S-T2-1 = B (KULLANICI 27.11.2026; D3 tur 4 — tur 2'de sayılar 400 ↔ 250 idi): K sonrası Mahsup Et'in KARŞI belgesi ≤K (B2) — gecikmiş 01.01–29.01 devirsiz 400,00 = devirli 400,00", () => {
+  it("S-T2-1 = B + BM-SORU-15 (4) (KULLANICI 05.12.2026 — S-K4B2-4 = A; önce 400,00): K sonrası Mahsup Et'in KARŞI belgesi ≤K (B2) — gecikmiş 01.01 devirsiz 250,00 = devirli 250,00, 01.02 = 550,00", () => {
     assert.ok(planModule, "D3 devir planı modülü yok (eski kod)");
     const eq = fixture.createEquivalence(ctx.store);
     const out = Object.fromEntries(eq.compare(ids.b2, rowOf("b2"), K, ["2027-01-01", "2027-02-01"], { redirect: true }).map(row => [row.day, [row.devirsiz, row.devirli]]));
-    assert.deepEqual(out, { "2027-01-01": [40000, 40000], "2027-02-01": [55000, 55000] });
+    assert.deepEqual(out, { "2027-01-01": [25000, 25000], "2027-02-01": [55000, 55000] });
   });
 
   it("DİŞ (D4a şartı): K sonrası bağ açık kaleme yönlendirilmezse (bağsız gibi dağılırsa) A8'de devirli ≠ devirsiz — planın `baglar` listesi gerekli", () => {

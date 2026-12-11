@@ -1,0 +1,68 @@
+{
+  "ad": "d4b1-eski-sinif-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test test/devir-d4b1-sinif.test.mjs",
+  "commit": "cff5ded62635b88b8c0b7f52c9f00c0e6bc59b77",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T15:40:50.326Z",
+  "sure_sn": 0.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 7,
+    "gecen": 0,
+    "basarisiz": 7,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 7 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4b tur 1 — tablo sınıflaması (şemadaki her tablo) › göçlerden sonraki şemanın HER tablosu planın sınıf listesinde ve uygulayıcının kuralında; kural yalnız bilinen değerlerle",
+      "konum": "test/devir-d4b1-sinif.test.mjs:34:3",
+      "hata": "uygulayıcı yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 1 — tablo sınıflaması (şemadaki her tablo) › ZORLAMA: şemaya kuralsız yeni tablo eklenince kırmızı (neden: tablonun adı kuralsız ve sınıfsız listede)",
+      "konum": "test/devir-d4b1-sinif.test.mjs:53:3",
+      "hata": "uygulayıcı yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 1 — arşivin KVKK / ortak katman hazırlığı (B-1, G8) › scrubArchive: WhatsApp iş satırında telefon / içerik / PDF adı boşalır, PDF tablosu boşalır, gönderim kaydında telefon ve metin boşalır; oturum ve mobil tabloları boşalır; satır sayıları (iz) kalır",
+      "konum": "test/devir-d4b1-sinif.test.mjs:64:3",
+      "hata": "uygulayıcı yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 1 — DEVİR NEDEN DURDU: uygulayıcının her nedeni dört alanlı, temiz › tablodaki HER kod üretilir (kaynak taraması: kod listesi = sınanan liste); dört alan, yasak kalıp yok, tablo adı yok, en az iki adım, güvence",
+      "konum": "test/devir-d4b1-sinif.test.mjs:89:3",
+      "hata": "uygulayıcının iletileri yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 1 — dar işlevler (fiş defteri ve donmuş defter budaması) › pruneVouchersThrough keep 'after': ≤K fişler ve satırları gider, K+1 fişleri yazım sırasıyla kalır, izler BUDANMAZ, tetikleyiciler geri gelir; işlem dışında çağrılamaz",
+      "konum": "test/devir-d4b1-sinif.test.mjs:118:3",
+      "hata": "dar işlev yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 1 — dar işlevler (fiş defteri ve donmuş defter budaması) › pruneVouchersThrough keep 'through' (arşiv): yalnız K ve öncesi kalır (K günü iki fiş dahil)",
+      "konum": "test/devir-d4b1-sinif.test.mjs:129:3",
+      "hata": "dar işlev yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 1 — dar işlevler (fiş defteri ve donmuş defter budaması) › pruneThrough: kilitli (K) dosyada donmuş satırlar ve koşular gider, kapsamı K olan tek satırsız koşu kalır; kilit izi tutar; açılış onarımı dokunmaz; tetikleyiciler geri gelir",
+      "konum": "test/devir-d4b1-sinif.test.mjs:136:3",
+      "hata": "dar işlev yok (eski kod)"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-02/d4b1-eski-sinif-UTC.log",
+  "klasor": "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/eski",
+  "ham_cikti_sha256": "4da533fa38701d32eca288d2c5954724a0989c81a261cff2ca352140500e84e0",
+  "ham_cikti_bayt": 11434
+}

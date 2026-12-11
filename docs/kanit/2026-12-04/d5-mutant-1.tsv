@@ -1,0 +1,16 @@
+M1	İleri durduran nedene bakmaz	saf	rc=1	YAKALANDI	# fail 2	not ok 2 - Ön Denetim: sürerken / hatalıyken / 1 neden varken kapalı, nedeni ayrı cümle; neden yoksa açık	0sn
+M1	İleri durduran nedene bakmaz	e2e-devir	rc=1	YAKALANDI	senaryo-d5-devir-252: 13 denetim geçti, 4 başarısız	✗ İleri pasif	26sn
+M2	Not sınırı K hariç (from > K yerine from >= K)	saf	rc=1	YAKALANDI	# fail 1	not ok 2 - dönemin başı K'den sonra → not yok; K'nin kendisi → not var (K dahil)	0sn
+M3	Not 'to'ya bakmaz (her zaman 'tamamı' cümlesi)	saf	rc=1	YAKALANDI	# fail 1	not ok 4 - K'yi aşan dönem → kısmi cümle (yalnız devir açılışı görünür)	0sn
+M3	Not 'to'ya bakmaz (her zaman 'tamamı' cümlesi)	e2e-devir	rc=1	YAKALANDI	senaryo-d5-devir-252: 67 denetim geçti, 1 başarısız	✗ Tüm Zamanlar: kısmi not (“Bu dönemin hareketleri 2026 arşivinde: 2026 yılı 31.12.2026 tarihinde devredildi. [Arşivi ”)	34sn
+M4	Devirsiz dosyada da not (taban denetimi yok)	saf	rc=1	YAKALANDI	# fail 1	not ok 1 - devirsiz dosyada ve arşiv kipinde hiç not yok	0sn
+M4	Devirsiz dosyada da not (taban denetimi yok)	e2e-dom	rc=1	YAKALANDI	senaryo-d5-devirsiz-dom-252: 2 denetim geçti, 5 başarısız	✗ Rapor Merkezi lastMonth: devirsiz dosyada not yok	13sn
+M5	Geri Al ikinci onayı istemez	saf	rc=1	YAKALANDI	# fail 1	not ok 3 - devirden sonra kayıt varsa ikinci onay (sayısıyla); yoksa istenmez	0sn
+M5	Geri Al ikinci onayı istemez	e2e-devir	rc=1	YAKALANDI	senaryo-d5-devir-252: 66 denetim geçti, 2 başarısız	✗ kayıt varken ikinci onaysız Geri Al pasif	34sn
+M6	Arşiv kipinde hofArchive eklenmez	saf	rc=1	YAKALANDI	# fail 2	not ok 2 - /?arsiv=2026 → her şirket isteğine hofArchive=2026; ortak yollara değil; yetki okuma listesine iner	0sn
+M6	Arşiv kipinde hofArchive eklenmez	e2e-devir	rc=1	YAKALANDI	senaryo-d5-devir-252: 41 denetim geçti, 2 başarısız	✗ arşive yazma 403 ({"status":409,"code":"devir-closed"})	44sn
+M7	Arşivde sunucunun yazma bayrakları düşürülmez	saf	rc=1	YAKALANDI	# fail 1	not ok 4 - arşivde arşive giden yanıtların yazma bayrakları false (okuma bayrağı ve ortak yol yanıtı aynen); arşivsiz pencerede yanıt hiç değişmez	0sn
+M7	Arşivde sunucunun yazma bayrakları düşürülmez	e2e-v251	rc=1	YAKALANDI	senaryo-d5-v251-devir-252: 15 denetim geçti, 1 başarısız	✗ arşivde cari kartında yazma düğmesi yok (yazma: + Tahsilat, Borç Yaz, Alacak Yaz, − Ödeme, Düzenle, Pasife Al, Sil, Şüpheli Alacağa Al, ✎, ×; görünen düğmeler: ×, ← Liste, + Tahsilat, Borç Yaz, Alacak Yaz, − Ödeme, Yaz	13sn
+M8	Yeniden başlatma beklenmez	e2e-devir	rc=0	YAŞADI	senaryo-d5-devir-252: 68 denetim geçti, 0 başarısız		34sn
+M9	Şerit kenar çubuğunu örter (kenar çubuğu kaydırılmaz)	e2e-devir	rc=1	YAKALANDI	senaryo-d5-devir-252: 67 denetim geçti, 1 başarısız	✗ şerit üstte sabit, kenar çubuğu ve sayfa altından başlar ({"barTop":0,"barBottom":49,"sideTop":0,"pad":"49px"})	34sn
+BITTI

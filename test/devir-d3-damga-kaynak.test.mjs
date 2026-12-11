@@ -37,6 +37,13 @@ const VERI_DISI = Object.freeze({
   "case.status_note.": "durum notu",
   "maliyet.": "Maliyet Hesabı sekmeleri (para kaydı değil)",
   "dues.": "Tahsilat Takvimi hatırlatmasının elle kapatılması (ayar; para kaydı değil)",
+  // 2.5.2 D4b tur 2 BİLEREK DEĞİŞTİ (yeni iz türleri): devrin kendi izi — yeni yıl dosyasına devir BİTTİKTEN sonra (001'de açılışta) yazılır; dosyanın kendisi değişti (takas), damga
+  // yeni dosyadan okunur; para / kayıt yazmaz.
+  "devir.completed": "devrin tamamlandığının izi (takastan sonra; dosya değişti — damga yeni dosyadan)",
+  "devir.swap_failed": "001'in devir hazırlığı açılışta uygulanamadı (kayıt geri alındı; para / kayıt yazmaz)",
+  // 2.5.2 D4c TUR 3 BİLEREK DEĞİŞTİ (yeni iz türleri): 001'in Devri Yenile hazırlığının açılış sonucu — dosya takasla değişti (uygulandı) ya da önceki çift kaldı (uygulanamadı); para / kayıt yazmaz.
+  "devir.renew_applied": "001'in Devri Yenile hazırlığı açılışta uygulandı (takas; dosya değişti — damga yeni dosyadan; para / kayıt yazmaz)",
+  "devir.renew_failed": "001'in Devri Yenile hazırlığı açılışta uygulanamadı (şirket ve arşiv önceki çiftte; para / kayıt yazmaz)",
 });
 
 const files = [];
@@ -122,6 +129,13 @@ describe("D3 tur 5 — veri damgasının iz türü listesi (kaynak taraması)", 
       bank_plans: "banka planı — bank.plan.* izi",
       trash: "silme — kaynak tablonun satırı ve silme izi (… .deleted)",
       cheque_collections: "bankaya tahsile verme — çek / senet olayı (cheque_events sayılır) ve cheque.* / bank.* izi",
+      // 2.5.2 D4a TUR 4 — BİLEREK DEĞİŞTİ (BM-D4A2-AK-2 (e)): KDV devir açılışı (göç 58) devir TÜREVİ — tabloyu yalnız yıl sonu devrinin uygulayıcısı (server/lib/devir/) yazar,
+      // kullanıcının hiçbir yolu yazmaz / değiştirmez (kaynak taraması test/devir-d4a4-kilit-istisna.test.mjs); ön izleme ile uygulama arasında veri değişimi olamaz.
+      vat_openings: "devir TÜREVİ — yalnız devir uygulayıcısı yazar (kaynak taraması devir-d4a4-kilit-istisna); kullanıcı yolu yok",
+      // 2.5.2 D4a TUR 6 — BİLEREK DEĞİŞTİ (İş 1; göç 60): kayıt tahsilatı devir açılışı da devir TÜREVİ (aynı gerekçe).
+      payment_openings: "devir TÜREVİ — yalnız devir uygulayıcısı yazar (kaynak taraması devir-d4a4-kilit-istisna); kullanıcı yolu yok",
+      // 2.5.2 D4a TUR 6 — BİLEREK DEĞİŞTİ (İş 3; göç 63): KDV Özeti detayının devir açılışı da devir TÜREVİ (aynı gerekçe).
+      vat_invoice_openings: "devir TÜREVİ — yalnız devir uygulayıcısı yazar (kaynak taraması devir-d4a4-kilit-istisna); kullanıcı yolu yok",
     };
     const classes = reader.DEVIR_TABLE_CLASSES;
     const uncovered = Object.entries(classes).filter(([, spec]) => spec.sinif === "B" || spec.sinif === "A").map(([table]) => table).filter(table => !counted.has(table) && !covered[table]);

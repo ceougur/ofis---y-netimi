@@ -1,0 +1,9 @@
+#!/bin/bash
+# hiz20 komşu / dar test parçası: bash komsu.sh <kod kökü> <koşu adı> <TZ> <test dosyaları...>
+# Paylaşılan ölçüm kilidi (yuk-kilit.sh) altında, kanit.mjs kos ile; TMPDIR /dev/shm/hiz20-tmp.
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+R=$1; AD=$2; Z=$3; shift 3
+mkdir -p /dev/shm/hiz20-tmp $SP/hiz20/kanit || exit 1
+cd "$R" || exit 1
+TMPDIR=/dev/shm/hiz20-tmp TZ=$Z HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$SP/hiz20/kanit \
+  bash $SP/yuk-kilit.sh node /home/user/ofis---y-netimi/.claude/worktrees/agent-a0838271df55b1b67/tools/kanit.mjs kos "$AD" -- node --test --test-concurrency=2 "$@"

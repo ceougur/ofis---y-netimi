@@ -24,7 +24,7 @@
           .map(
             (item, index) => `<tr data-devir-backup="${index}">
               <td><b>${esc(item.companyLabel || "")}</b></td>
-              <td><code>${esc(item.name)}</code>${item.year ? `<br><small class="adm-muted">${esc(item.year)} yılı · ${esc(item.label || "")}</small>` : ""}</td>
+              <td>${item.title ? `<span data-devir-backup-title title="${esc(item.title)}">${esc(item.title)}</span>` : `<code>${esc(item.name)}</code>${item.year ? `<br><small class="adm-muted">${esc(item.year)} yılı · ${esc(item.label || "")}</small>` : ""}`}</td>
               <td>${item.createdAt ? esc(HOF.formatDateTime(item.createdAt)) : "—"}</td>
               <td class="adm-right">${item.state === "tamam" ? esc(size(item.size)) : "—"}</td>
               <td data-devir-state>${esc(STATE[item.state] || item.state)}</td>
@@ -71,8 +71,20 @@
     }
   });
 
+  // 2.5.2 D5 TUR 1: bölümden Yıl Sonu Devri'ne bağlantı (Devri Geri Al ve arşivler o sekmededir).
+  const addLink = () => {
+    const section = $("#adm-devir-backups");
+    if (!section || section.querySelector("[data-devir-sekme]")) return;
+    const link = HOF.el("p", { class: "adm-muted" }, 'Devri geri almak ve arşivleri görmek için <a href="#devir" data-devir-sekme>Yıl Sonu Devri</a> sekmesine gidin.');
+    link.querySelector("a").addEventListener("click", event => {
+      event.preventDefault();
+      document.querySelector('.adm-tabs [data-tab="devir"]')?.click();
+    });
+    section.querySelector("h2")?.after(link);
+  };
   // Yedekler sekmesi görünür olunca (admin.js loaders.backups ile aynı anda) liste tazelenir.
   const start = () => {
+    addLink();
     const panel = document.querySelector('[data-panel="backups"]');
     if (!panel) return;
     let shown = !panel.hidden;

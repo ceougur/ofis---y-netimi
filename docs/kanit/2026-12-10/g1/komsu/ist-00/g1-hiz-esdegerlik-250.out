@@ -1,0 +1,49 @@
+TAP version 13
+# (node:30715) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: G1 hız 3 — coveredWays / balances tek saklı okumadan: eski okumalarla ve JS koşuluyla birebir
+    # Subtest: 1. hesap yok: sayılmış satır yok; balances = rawGroups
+    ok 1 - 1. hesap yok: sayılmış satır yok; balances = rawGroups
+      ---
+      duration_ms: 9.254557
+      type: 'test'
+      ...
+    # Subtest: 2. Ziraat (havale) ve Şirket Kartı (kart) 01.10'da açıldı: havale ve kart ÇIKIŞI sayılır, POS girişi sayılmaz
+    ok 2 - 2. Ziraat (havale) ve Şirket Kartı (kart) 01.10'da açıldı: havale ve kart ÇIKIŞI sayılır, POS girişi sayılmaz
+      ---
+      duration_ms: 39.535279
+      type: 'test'
+      ...
+    # Subtest: 2b. sınırlar aynıyken sayılmış satır silinir (25.09 ödeme): saklı değer kullanılmaz
+    ok 3 - 2b. sınırlar aynıyken sayılmış satır silinir (25.09 ödeme): saklı değer kullanılmaz
+      ---
+      duration_ms: 28.855862
+      type: 'test'
+      ...
+    # Subtest: 3. Devir Kapanışı (D = 01.10): POS girişi de ve kapanış satırları sayılır
+    ok 4 - 3. Devir Kapanışı (D = 01.10): POS girişi de ve kapanış satırları sayılır
+      ---
+      duration_ms: 21.016112
+      type: 'test'
+      ...
+    # Subtest: 4. Geri Al: ters kaydın satırları (bugünün tarihinde) tarihinden bağımsız sayılır; her gün sınırında birebir
+    ok 5 - 4. Geri Al: ters kaydın satırları (bugünün tarihinde) tarihinden bağımsız sayılır; her gün sınırında birebir
+      ---
+      duration_ms: 19.532755
+      type: 'test'
+      ...
+    1..5
+ok 1 - G1 hız 3 — coveredWays / balances tek saklı okumadan: eski okumalarla ve JS koşuluyla birebir
+  ---
+  duration_ms: 750.24301
+  type: 'suite'
+  ...
+1..1
+# tests 5
+# suites 1
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1125.029591

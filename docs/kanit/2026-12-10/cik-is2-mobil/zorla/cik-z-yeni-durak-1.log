@@ -1,0 +1,25 @@
+TAP version 13
+# Subtest: mobil özet hazırlanırken olay döngüsüne sıra verilir (M-H2)
+    # Subtest: özet hazırlanırken olay döngüsünün tek turu yüklemenin sorgularının küçük bir parçasını taşır (iç istekler arasında masaüstüne sıra)
+    ok 1 - özet hazırlanırken olay döngüsünün tek turu yüklemenin sorgularının küçük bir parçasını taşır (iç istekler arasında masaüstüne sıra)
+      ---
+      duration_ms: 1343.404927
+      type: 'test'
+      ...
+    # olay döngüsünün tek turunda en çok 38 / 5668 sorgu (oran 0.007; sınır 0,35) · tanı: en uzun kesintisiz 283 ms / yükleme 1335 ms (oran 0.21)
+    1..1
+ok 1 - mobil özet hazırlanırken olay döngüsüne sıra verilir (M-H2)
+  ---
+  duration_ms: 19851.843454
+  type: 'suite'
+  ...
+# [durak] 25766 75 duraklama, 226,157,190,275,223,158,287,168,255,251,183,177,241,287,184,280,224,170,295,270,296,176,233,253,217,267,300,244,298,216,151,252,299,261,194,241,197,285,271,208,257,241,155,266,179,199,287,271,209,286,297,183,267,173,186,232,243,162,282,277,280,225,234,188,234,281,186,183,154,294,234,246,201,163,232 ms
+1..1
+# tests 1
+# suites 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20364.239435

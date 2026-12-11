@@ -1,0 +1,16 @@
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-ac1c5bfba2fb1791c · TZ UTC · yük 1.22 1.37 1.31
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+devirsiz-genelBakis: 200 · ms 10852 / 174 / 174 (medyan 174) · döngü en çok 10846 · özet 8ab25614a7a78741 · satır null
+devirsiz-cariDetay: 200 · ms 256 / 226 / 193 (medyan 226) · döngü en çok 224 · özet 45e6c163a4b37ca5 · satır null
+devirsiz-evrakKarti: 200 · ms 11 / 2 / 2 (medyan 2) · döngü en çok 0 · özet 4df2685c06984dbf · satır null
+mahsup: 51 ay yazıldı
+onIzleme2 done 15545 ms · DURDURUR []
+kuru koşu done 45573 ms · kırmızı değişmez YOK
+onIzleme3 done 14787 ms · DURDURUR []
+takas done 44895 ms · ""
+yeni yıl Mutabakat 2281 ms: 92 / 92
+devirli-genelBakis: 200 · ms 653 / 39 / 37 (medyan 39) · döngü en çok 652 · özet 94a91ae92f7102a1 · satır null
+devirli-cariDetay: 200 · ms 14 / 10 / 10 (medyan 10) · döngü en çok 0 · özet 06d036da4f5e9c47 · satır null
+devirli-evrakKarti: 200 · ms 2 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 427e83302763fe24 · satır null
+devirli-sifirla: 409 · ms 801 · döngü en çok 0 · kilit 2026-12-31 · vat 3 · {"ok":false,"error":"İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Kapanmış dönem (2026-12-31 ve öncesi) değişemez). Hiçbir değişiklik yazılmadı; yöneticinize bildirin.","code":"ledger-integrity","failures":[{"code":"period-lock","name":"Kapanmış dönem (2026-12-31 ve öncesi) değişemez","ok":false,"count":1,"tables":["cash_entries","payments","account_entries","stock_moves","plan_entries","plan_items","plans","cheque_events","cheques","fin_events","bank_lines","pos_sales","pos_items","cheque_collections","doubtful_receivables","doubtful_provisions","ledger_voucher_lines","ledger_vouchers","bank_accounts"]}]}
+yük (sonda) 2.11 2.05 1.67

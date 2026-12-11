@@ -1,0 +1,32 @@
+{
+  "ad": "birlesik-d-ktb-komsu-Europe_Istanbul",
+  "komut": "node --test --test-concurrency=2 test/devir-d3-damga-kaynak.test.mjs test/devir-d3-ileti-tum.test.mjs test/devir-d3-ileti.test.mjs test/devir-d3-plan.test.mjs test/devir-d3-supheli.test.mjs test/devir-d4a1-goc.test.mjs test/devir-d4a4-kilit-istisna.test.mjs test/devir-d4a5-supheli.test.mjs test/devir-d4a9-kdv-ileti.test.mjs test/devir-d4a9-kg17.test.mjs test/devir-d4b1-sinif.test.mjs test/devir-d5-saf.test.mjs test/devir-d5t2-saf.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4a11-yaslandirma.test.mjs test/devir-d4a14-iade-kart.test.mjs test/devir-d4a14-is-s.test.mjs test/devir-d4c3-b5.test.mjs test/devir-kta-is9-mahsup.test.mjs test/devir-kta-x-pos.test.mjs test/devir-ktaiade-a-acik.test.mjs test/devir-ktaiade-b-iade.test.mjs test/devir-ktapos.test.mjs test/kta2-g1-252.test.mjs test/banka-230-supheli-ekran.test.mjs test/supheli-230-karar.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/yaslandirma-carisiz-evrak-250.test.mjs test/birlesik-d-ktaiade-252.test.mjs test/birlesik-d-eiv-pos-bag-252.test.mjs test/devir-ktb-tur11-kabul.test.mjs test/birlesik-d-ktb-supheli-252.test.mjs",
+  "commit": "dee4d8380338a8198c472c2d11b91fd444496e1f",
+  "dal": "worktree-agent-a0c9b8990fb4467ec",
+  "kirli": 3,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T19:14:52.244Z",
+  "sure_sn": 156.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 489,
+    "gecen": 489,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/birlesik-d/kanit-4/2026-12-10/birlesik-d-ktb-komsu-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0c9b8990fb4467ec",
+  "ham_cikti_sha256": "4ba5eb280a65b214d6431cafe25a12394a17ccb098ab4cc89ea3b9d881961307",
+  "ham_cikti_bayt": 217963
+}

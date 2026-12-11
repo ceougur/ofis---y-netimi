@@ -1,0 +1,118 @@
+{
+ "KIP": "kontrol",
+ "ROOT": "/dev/shm/kta2-dmut",
+ "devir": "done",
+ "kirmiziDevirSonrasi": {
+  "status": 200,
+  "kirmizi": []
+ },
+ "acilisOnce": [
+  {
+   "kind": "in",
+   "tutar": 50975,
+   "date": "2027-01-01"
+  }
+ ],
+ "nedenTam": "[{\"kod\":\"yenile-denetim\",\"seviye\":\"durdurur\",\"baslik\":\"Yenilenen Yeni Yıl Devirle Tutmadı\",\"neOldu\":\"Devri Yenile'nin yeni yıla yazdığı devir açılışları, devrin denetlediği tutarlarla tutmadı. Fark: “Düzeltilecek Cari” carisinin devir açılışı: beklenen 900,00 TL, bulunan 901,00 TL.\",\"neden\":\"Denetlenen tutarlardan farklı yazılan açılış yeni yılın bakiyelerini bozardı; bu bir program hatasıdır (düzeltmenizden kaynaklanmaz), yenileme uygulanmadı.\",\"neYapmali\":[\"Devri Yenile'yi yeniden başlatın.\",\"Fark yine çıkarsa bu iletiyi ve Devir Raporu'nu (PDF) destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor.\"],\"nereye\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"git\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"metin\":\"Devri Yenile'nin yeni yıla yazdığı devir açılışları, devrin denetlediği tutarlarla tutmadı. Fark: “Düzeltilecek Cari” carisinin devir açılışı: beklenen 900,00 TL, bulunan 901,00 TL. Denetlenen tutarlardan farklı yazılan açılış yeni yılın bakiyelerini bozardı; bu bir program hatasıdır (düzeltmenizden kaynaklanmaz), yenileme uygulanmadı. Yapılacaklar: (1) Devri Yenile'yi yeniden başlatın. (2) Fark yine çıkarsa bu iletiyi ve Devir Raporu'nu (PDF) destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi; şirketin verisi ve arşivi yenilemeden önceki hâlinde, düzeltme oturumunda yaptıklarınız uygulanmadı.\",\"guvence\":\"Verileriniz değişmedi; şirketin verisi ve arşivi yenilemeden önceki hâlinde, düzeltme oturumunda yaptıklarınız uygulanmadı.\"}]",
+ "yenile": {
+  "state": "stopped",
+  "nedenler": [
+   "yenile-denetim: Devri Yenile'nin yeni yıla yazdığı devir açılışları, devrin denetlediği tutarlarla tutmadı. Fark: “Düzeltilecek Cari” carisinin devir açılışı: beklenen 900,00 TL, bulunan 901,00 TL."
+  ],
+  "mutabakat": null
+ },
+ "kirmiziYenileSonrasi": {
+  "status": 200,
+  "kirmizi": []
+ },
+ "acilisSonra": {
+  "cari": [
+   {
+    "cari": "Düzeltilecek Cari",
+    "kind": "debt",
+    "tutar": 700,
+    "date": "2027-01-01",
+    "acilis": 0,
+    "rol": "",
+    "tur": "kalem"
+   },
+   {
+    "cari": "Faturalı Cari",
+    "kind": "debt",
+    "tutar": 1200,
+    "date": "2027-01-01",
+    "acilis": 0,
+    "rol": "",
+    "tur": "kalem"
+   }
+  ],
+  "kasa": [
+   {
+    "kind": "in",
+    "tutar": 50975,
+    "date": "2027-01-01"
+   }
+  ],
+  "stok": [
+   {
+    "urun": "Devir Ürünü Bir",
+    "kind": "in",
+    "qty": 7,
+    "tutar": 700,
+    "date": "2027-01-01"
+   }
+  ],
+  "kdv": [
+   {
+    "hesap": "360",
+    "donem": "",
+    "minor": -20000
+   }
+  ],
+  "fis": [
+   {
+    "hesap": "519",
+    "alt": "",
+    "borc": 337500,
+    "alacak": 0
+   },
+   {
+    "hesap": "590",
+    "alt": "",
+    "borc": 0,
+    "alacak": 337500
+   }
+  ],
+  "kdvDetay": [
+   {
+    "n": 0,
+    "s": 0
+   }
+  ]
+ },
+ "arsivCari": [
+  {
+   "cari": "Düzeltilecek Cari",
+   "bakiye": 700
+  },
+  {
+   "cari": "Faturalı Cari",
+   "bakiye": 1200
+  },
+  {
+   "cari": "Kapalı Müşteri",
+   "bakiye": 0
+  }
+ ],
+ "arsivKasa": {
+  "kasa": 49975
+ },
+ "arsivKasaK": {
+  "kasa": 49975,
+  "n": 2
+ },
+ "arsivKasaSonra": [],
+ "yeniKasaAcilis": {
+  "kasa": 50975
+ }
+}

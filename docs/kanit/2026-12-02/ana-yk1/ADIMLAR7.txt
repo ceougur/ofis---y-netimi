@@ -1,0 +1,5 @@
+yk1-k15-d71-UTC çıkış 0
+yk1-k15-kapi-UTC çıkış 0
+yk1-k15-d71-Istanbul çıkış 0
+yk1-k15-kapi-Istanbul çıkış 0
+BITTI

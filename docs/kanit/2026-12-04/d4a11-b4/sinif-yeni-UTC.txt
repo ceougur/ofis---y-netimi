@@ -1,0 +1,97 @@
+(node:13222) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+sütunlar: undefined
+(node:13222) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+== borc-alacak
+  AYNI  S2 Kısmen Ödenmiş Fatura
+     devirsiz ["S2 Kısmen Ödenmiş Fatura","36","0,00 TL","0,00 TL","5.000,00 TL","0,00 TL","0,00 TL","","","5.000,00 TL","5.000,00 TL"]
+     devirli  ["S2 Kısmen Ödenmiş Fatura","36","0,00 TL","0,00 TL","5.000,00 TL","0,00 TL","0,00 TL","5.000,00 TL","","5.000,00 TL","5.000,00 TL"]
+  AYNI  S1 Tam Açık Fatura
+     devirsiz ["S1 Tam Açık Fatura","36","0,00 TL","0,00 TL","3.000,00 TL","0,00 TL","0,00 TL","","","3.000,00 TL","3.000,00 TL"]
+     devirli  ["S1 Tam Açık Fatura","36","0,00 TL","0,00 TL","3.000,00 TL","0,00 TL","0,00 TL","3.000,00 TL","","3.000,00 TL","3.000,00 TL"]
+  AYNI  S7 Kartlı Cari
+     devirsiz ["S7 Kartlı Cari","65","2.000,00 TL","1.000,00 TL","1.000,00 TL","1.000,00 TL","0,00 TL","","","3.000,00 TL","5.000,00 TL"]
+     devirli  ["S7 Kartlı Cari","65","2.000,00 TL","1.000,00 TL","1.000,00 TL","1.000,00 TL","0,00 TL","","","3.000,00 TL","5.000,00 TL"]
+  AYNI  S9 Fatura ve Dekont
+     devirsiz ["S9 Fatura ve Dekont","41","0,00 TL","900,00 TL","1.400,00 TL","0,00 TL","0,00 TL","900,00 TL","","2.300,00 TL","2.300,00 TL"]
+     devirli  ["S9 Fatura ve Dekont","41","0,00 TL","900,00 TL","1.400,00 TL","0,00 TL","0,00 TL","2.300,00 TL","","2.300,00 TL","2.300,00 TL"]
+  FARK  S5 Borç Dekontu Vadeli
+     devirsiz ["S5 Borç Dekontu Vadeli","96","0,00 TL","700,00 TL","0,00 TL","0,00 TL","1.400,00 TL","2.100,00 TL","","2.100,00 TL","2.100,00 TL"]
+     devirli  ["S5 Borç Dekontu Vadeli","96","700,00 TL","0,00 TL","0,00 TL","0,00 TL","1.400,00 TL","2.100,00 TL","","1.400,00 TL","2.100,00 TL"]
+  AYNI  S3 İki Açık Fatura
+     devirsiz ["S3 İki Açık Fatura","82","1.500,00 TL","0,00 TL","0,00 TL","2.000,00 TL","0,00 TL","","","2.000,00 TL","3.500,00 TL"]
+     devirli  ["S3 İki Açık Fatura","82","1.500,00 TL","0,00 TL","0,00 TL","2.000,00 TL","0,00 TL","3.500,00 TL","","2.000,00 TL","3.500,00 TL"]
+  AYNI  S4 Açılış Borcu
+     devirsiz ["S4 Açılış Borcu","157","0,00 TL","0,00 TL","0,00 TL","0,00 TL","2.000,00 TL","2.000,00 TL","","2.000,00 TL","2.000,00 TL"]
+     devirli  ["S4 Açılış Borcu","157","0,00 TL","0,00 TL","0,00 TL","0,00 TL","2.000,00 TL","2.000,00 TL","","2.000,00 TL","2.000,00 TL"]
+  AYNI  S8 Evraklı Cari
+     devirsiz ["S8 Evraklı Cari","26","800,00 TL","400,00 TL","0,00 TL","0,00 TL","0,00 TL","","","400,00 TL","1.200,00 TL"]
+     devirli  ["S8 Evraklı Cari","26","800,00 TL","400,00 TL","0,00 TL","0,00 TL","0,00 TL","400,00 TL","","400,00 TL","1.200,00 TL"]
+  özet devirsiz [["Vadesi Gelmemiş","4.300,00 TL"],["1–30 gün","3.000,00 TL"],["31–60 gün","10.400,00 TL"],["61–90 gün","3.000,00 TL"],["90+ gün","3.400,00 TL"],["Toplam Gecikmiş","19.800,00 TL"],["Toplam","24.100,00 TL"],["Faturasız Alacak (dilimlere dahil)","5.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]]
+  özet devirli  [["Vadesi Gelmemiş","5.000,00 TL"],["1–30 gün","2.300,00 TL"],["31–60 gün","10.400,00 TL"],["61–90 gün","3.000,00 TL"],["90+ gün","3.400,00 TL"],["Toplam Gecikmiş","19.100,00 TL"],["Toplam","24.100,00 TL"],["Faturasız Alacak (dilimlere dahil)","18.300,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]]
+     satır karma · cari-account-288e9b52-94bb-40fc-89c0-97b0b09317be-borc-toplami · debt 600 · tarih 2027-01-01 · vade - · rol - · Devir — Borç Toplamı
+     satır karma · cari-account-288e9b52-94bb-40fc-89c0-97b0b09317be-alacak-toplami · credit 600 · tarih 2027-01-01 · vade - · rol - · Devir — Alacak Toplamı
+     satır karma · kalem-inv:invoice-ca53507e-4f2c-4af7-aec6-19caff546775 · debt 1400 · tarih 2027-01-01 · vade 2026-11-25 · rol - · Devir: FIS2026000000003 (01.11.2026)
+     satır karma · kalem-line:aentry-5673fd19-a855-4e78-a13a-80f5993da5f0 · debt 900 · tarih 2027-01-01 · vade 2026-12-15 · rol - · Devir: Borç Yaz (15.12.2026)
+     satır kart · cari-account-3541dcd3-c0f7-4808-b403-596cb8d6d303-borc-toplami · debt 6000 · tarih 2027-01-01 · vade - · rol - · Devir — Borç Toplamı
+     satır kart · cari-account-3541dcd3-c0f7-4808-b403-596cb8d6d303-alacak-toplami · credit 1000 · tarih 2027-01-01 · vade - · rol - · Devir — Alacak Toplamı
+     satır acilis · cari-account-404af058-4fc0-4a6c-a44b-cba68ddd4a52-borc-toplami · debt 500 · tarih 2027-01-01 · vade - · rol - · Devir — Borç Toplamı
+     satır acilis · cari-account-404af058-4fc0-4a6c-a44b-cba68ddd4a52-alacak-toplami · credit 500 · tarih 2027-01-01 · vade - · rol - · Devir — Alacak Toplamı
+     satır acilis · kalem-line:aentry-6c6c74b8-809e-4940-998a-42f064132ce8 · debt 2000 · tarih 2027-01-01 · vade 2026-08-01 · rol - · Devir: Borç Yaz (01.08.2026)
+     satır alacakli · kalem-line:aentry-1caa0d73-7ca5-460e-bf98-d82b68e624d0 · credit 1000 · tarih 2027-01-01 · vade 2026-11-05 · rol - · Devir: Alacak Yaz (05.11.2026)
+     satır iki · kalem-inv:invoice-056a9fdd-0289-404a-9131-9fcfb0f8f662 · debt 2000 · tarih 2027-01-01 · vade 2026-10-15 · rol - · Devir: FIS2026000000001 (01.09.2026)
+     satır iki · kalem-inv:invoice-b0a82cc9-856a-4b8a-87df-6eb45e6d6311 · debt 1500 · tarih 2027-01-01 · vade 2027-01-20 · rol - · Devir: FIS2026000000005 (01.12.2026)
+     satır tam · kalem-inv:invoice-8a726adb-02cb-44d0-8ee7-70e1f6a2bc2d · debt 3000 · tarih 2027-01-01 · vade 2026-11-30 · rol - · Devir: FIS2026000000002 (20.10.2026)
+     satır dekont · cari-account-e8a6c27e-eeb1-48d1-a766-23213ff09046-borc-toplami · debt 300 · tarih 2027-01-01 · vade - · rol - · Devir — Borç Toplamı
+     satır dekont · cari-account-e8a6c27e-eeb1-48d1-a766-23213ff09046-alacak-toplami · credit 300 · tarih 2027-01-01 · vade - · rol - · Devir — Alacak Toplamı
+     satır dekont · kalem-line:aentry-cd1dced4-45f2-43e3-9118-0bb24c40db83 · debt 1500 · tarih 2027-01-01 · vade 2026-10-01 · rol - · Devir: Borç Yaz (01.10.2026)
+     satır dekont · kalem-line:aentry-79d56b60-773d-43ec-bdd9-01092140ceeb · debt 700 · tarih 2027-01-01 · vade 2027-02-10 · rol - · Devir: Borç Yaz (28.12.2026)
+     satır evrak · cari-account-f411a78c-1849-4c4e-9312-7871230f1bfe-borc-toplami · debt 800 · tarih 2027-01-01 · vade - · rol - · Devir — Borç Toplamı
+     satır evrak · cari-account-f411a78c-1849-4c4e-9312-7871230f1bfe-alacak-toplami · credit 800 · tarih 2027-01-01 · vade - · rol - · Devir — Alacak Toplamı
+     satır evrak · kalem-inv:invoice-c2335cb6-baf9-4fe2-b44f-216e6747ebcc · debt 400 · tarih 2027-01-01 · vade 2026-12-10 · rol - · Devir: FIS2026000000006 (01.12.2026)
+     satır kismi · cari-account-f6db1f86-5eda-4e83-8704-378ba2260fba-borc-toplami · debt 4000 · tarih 2027-01-01 · vade - · rol - · Devir — Borç Toplamı
+     satır kismi · cari-account-f6db1f86-5eda-4e83-8704-378ba2260fba-alacak-toplami · credit 4000 · tarih 2027-01-01 · vade - · rol - · Devir — Alacak Toplamı
+     satır kismi · kalem-inv:invoice-9f31ecb8-02c9-4aa8-bd95-0ae8e89eee67 · debt 6000 · tarih 2027-01-01 · vade 2026-11-30 · rol - · Devir: FIS2026000000004 (10.11.2026)
+  bakiyeler devirli = devirsiz: true {"S1 Tam Açık Fatura":3000,"S2 Kısmen Ödenmiş Fatura":5000,"S3 İki Açık Fatura":3500,"S4 Açılış Borcu":2000,"S5 Borç Dekontu Vadeli":2100,"S6 Alacaklı Cari":-1000,"S7 Kartlı Cari":5000,"S8 Evraklı Cari":400,"S9 Fatura ve Dekont":2300}
+== sadece-bakiye
+  AYNI  S2 Kısmen Ödenmiş Fatura
+     devirsiz ["S2 Kısmen Ödenmiş Fatura","36","0,00 TL","0,00 TL","5.000,00 TL","0,00 TL","0,00 TL","","","5.000,00 TL","5.000,00 TL"]
+     devirli  ["S2 Kısmen Ödenmiş Fatura","36","0,00 TL","0,00 TL","5.000,00 TL","0,00 TL","0,00 TL","5.000,00 TL","","5.000,00 TL","5.000,00 TL"]
+  AYNI  S1 Tam Açık Fatura
+     devirsiz ["S1 Tam Açık Fatura","36","0,00 TL","0,00 TL","3.000,00 TL","0,00 TL","0,00 TL","","","3.000,00 TL","3.000,00 TL"]
+     devirli  ["S1 Tam Açık Fatura","36","0,00 TL","0,00 TL","3.000,00 TL","0,00 TL","0,00 TL","3.000,00 TL","","3.000,00 TL","3.000,00 TL"]
+  AYNI  S7 Kartlı Cari
+     devirsiz ["S7 Kartlı Cari","65","2.000,00 TL","1.000,00 TL","1.000,00 TL","1.000,00 TL","0,00 TL","","","3.000,00 TL","5.000,00 TL"]
+     devirli  ["S7 Kartlı Cari","65","2.000,00 TL","1.000,00 TL","1.000,00 TL","1.000,00 TL","0,00 TL","","","3.000,00 TL","5.000,00 TL"]
+  AYNI  S9 Fatura ve Dekont
+     devirsiz ["S9 Fatura ve Dekont","41","0,00 TL","900,00 TL","1.400,00 TL","0,00 TL","0,00 TL","900,00 TL","","2.300,00 TL","2.300,00 TL"]
+     devirli  ["S9 Fatura ve Dekont","41","0,00 TL","900,00 TL","1.400,00 TL","0,00 TL","0,00 TL","2.300,00 TL","","2.300,00 TL","2.300,00 TL"]
+  FARK  S5 Borç Dekontu Vadeli
+     devirsiz ["S5 Borç Dekontu Vadeli","96","0,00 TL","700,00 TL","0,00 TL","0,00 TL","1.400,00 TL","2.100,00 TL","","2.100,00 TL","2.100,00 TL"]
+     devirli  ["S5 Borç Dekontu Vadeli","96","700,00 TL","0,00 TL","0,00 TL","0,00 TL","1.400,00 TL","2.100,00 TL","","1.400,00 TL","2.100,00 TL"]
+  AYNI  S3 İki Açık Fatura
+     devirsiz ["S3 İki Açık Fatura","82","1.500,00 TL","0,00 TL","0,00 TL","2.000,00 TL","0,00 TL","","","2.000,00 TL","3.500,00 TL"]
+     devirli  ["S3 İki Açık Fatura","82","1.500,00 TL","0,00 TL","0,00 TL","2.000,00 TL","0,00 TL","3.500,00 TL","","2.000,00 TL","3.500,00 TL"]
+  AYNI  S4 Açılış Borcu
+     devirsiz ["S4 Açılış Borcu","157","0,00 TL","0,00 TL","0,00 TL","0,00 TL","2.000,00 TL","2.000,00 TL","","2.000,00 TL","2.000,00 TL"]
+     devirli  ["S4 Açılış Borcu","157","0,00 TL","0,00 TL","0,00 TL","0,00 TL","2.000,00 TL","2.000,00 TL","","2.000,00 TL","2.000,00 TL"]
+  AYNI  S8 Evraklı Cari
+     devirsiz ["S8 Evraklı Cari","26","800,00 TL","400,00 TL","0,00 TL","0,00 TL","0,00 TL","","","400,00 TL","1.200,00 TL"]
+     devirli  ["S8 Evraklı Cari","26","800,00 TL","400,00 TL","0,00 TL","0,00 TL","0,00 TL","400,00 TL","","400,00 TL","1.200,00 TL"]
+  özet devirsiz [["Vadesi Gelmemiş","4.300,00 TL"],["1–30 gün","3.000,00 TL"],["31–60 gün","10.400,00 TL"],["61–90 gün","3.000,00 TL"],["90+ gün","3.400,00 TL"],["Toplam Gecikmiş","19.800,00 TL"],["Toplam","24.100,00 TL"],["Faturasız Alacak (dilimlere dahil)","5.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]]
+  özet devirli  [["Vadesi Gelmemiş","5.000,00 TL"],["1–30 gün","2.300,00 TL"],["31–60 gün","10.400,00 TL"],["61–90 gün","3.000,00 TL"],["90+ gün","3.400,00 TL"],["Toplam Gecikmiş","19.100,00 TL"],["Toplam","24.100,00 TL"],["Faturasız Alacak (dilimlere dahil)","18.300,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]]
+     satır karma · kalem-inv:invoice-ca53507e-4f2c-4af7-aec6-19caff546775 · debt 1400 · tarih 2027-01-01 · vade 2026-11-25 · rol - · Devir: FIS2026000000003 (01.11.2026)
+     satır karma · kalem-line:aentry-5673fd19-a855-4e78-a13a-80f5993da5f0 · debt 900 · tarih 2027-01-01 · vade 2026-12-15 · rol - · Devir: Borç Yaz (15.12.2026)
+     satır kart · cari-account-3541dcd3-c0f7-4808-b403-596cb8d6d303-devir-bakiyesi · debt 5000 · tarih 2027-01-01 · vade - · rol - · Devir Bakiyesi
+     satır acilis · kalem-line:aentry-6c6c74b8-809e-4940-998a-42f064132ce8 · debt 2000 · tarih 2027-01-01 · vade 2026-08-01 · rol - · Devir: Borç Yaz (01.08.2026)
+     satır alacakli · kalem-line:aentry-1caa0d73-7ca5-460e-bf98-d82b68e624d0 · credit 1000 · tarih 2027-01-01 · vade 2026-11-05 · rol - · Devir: Alacak Yaz (05.11.2026)
+     satır iki · kalem-inv:invoice-056a9fdd-0289-404a-9131-9fcfb0f8f662 · debt 2000 · tarih 2027-01-01 · vade 2026-10-15 · rol - · Devir: FIS2026000000001 (01.09.2026)
+     satır iki · kalem-inv:invoice-b0a82cc9-856a-4b8a-87df-6eb45e6d6311 · debt 1500 · tarih 2027-01-01 · vade 2027-01-20 · rol - · Devir: FIS2026000000005 (01.12.2026)
+     satır tam · kalem-inv:invoice-8a726adb-02cb-44d0-8ee7-70e1f6a2bc2d · debt 3000 · tarih 2027-01-01 · vade 2026-11-30 · rol - · Devir: FIS2026000000002 (20.10.2026)
+     satır dekont · kalem-line:aentry-cd1dced4-45f2-43e3-9118-0bb24c40db83 · debt 1500 · tarih 2027-01-01 · vade 2026-10-01 · rol - · Devir: Borç Yaz (01.10.2026)
+     satır dekont · kalem-line:aentry-79d56b60-773d-43ec-bdd9-01092140ceeb · debt 700 · tarih 2027-01-01 · vade 2027-02-10 · rol - · Devir: Borç Yaz (28.12.2026)
+     satır evrak · kalem-inv:invoice-c2335cb6-baf9-4fe2-b44f-216e6747ebcc · debt 400 · tarih 2027-01-01 · vade 2026-12-10 · rol - · Devir: FIS2026000000006 (01.12.2026)
+     satır kismi · kalem-inv:invoice-9f31ecb8-02c9-4aa8-bd95-0ae8e89eee67 · debt 6000 · tarih 2027-01-01 · vade 2026-11-30 · rol - · Devir: FIS2026000000004 (10.11.2026)
+  bakiyeler devirli = devirsiz: true {"S1 Tam Açık Fatura":3000,"S2 Kısmen Ödenmiş Fatura":5000,"S3 İki Açık Fatura":3500,"S4 Açılış Borcu":2000,"S5 Borç Dekontu Vadeli":2100,"S6 Alacaklı Cari":-1000,"S7 Kartlı Cari":5000,"S8 Evraklı Cari":400,"S9 Fatura ve Dekont":2300}
+# sınıf farkı 2

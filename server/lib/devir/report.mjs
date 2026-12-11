@@ -20,6 +20,8 @@ const TABLE_CLASS = Object.freeze({ B: "Budanır", A: "Açık Olan Kalır", D: "
 /** Rapor tablosunun kolonları (ekran = PDF = Excel). */
 export const REPORT_HEADERS = Object.freeze(["Bölüm", "Kod", "Ad", "Arşiv (Kesim Günü)", "Yeni Yıl (Açılış Günü)", "Fark"]);
 export const REPORT_TYPES = Object.freeze(["", "", "", "money", "money", "money"]);
+/** 2.5.2 D4b tur 2: ÖLÇÜMLÜ raporun (devir uygulanırken — iki dosyanın ölçülmüş bakiyeleri) ek kolonları: "Yeni Yıl" kolonu ölçümdür, planın yazacağı ve farkı sona eklenir. */
+export const MEASURED_EXTRA_HEADERS = Object.freeze(["Yeni Yıl Planı", "Plan ↔ Ölçüm Farkı"]);
 
 /** Planın yazacağı açılış bakiyeleri (hesap|alt|cari → kuruş): modül açılışları + N-13 fişi (rapor = plan; D4 ölçümü verince ölçüm). */
 export function plannedOpenings(plan) {
@@ -66,13 +68,17 @@ export function devirReport(plan, preflight = null, { companyLabel = "", measure
     current = { kod, ad, satirSayisi: 0 };
     sections.push(current);
   };
-  const row = (kod, ad, arsiv, yeni, fark, money3 = true) => {
-    rows.push([current.ad, kod, ad, money3 ? tl(arsiv) : count(arsiv), money3 ? tl(yeni) : count(yeni), money3 ? tl(fark) : count(fark)]);
+  // 2.5.2 D4b tur 2 (görev maddesi 4 (h)): ölçümlü raporda her satır iki kolon daha taşır — planın yazacağı ve plan ↔ ölçüm farkı (yalnız Hesaplar bölümünde dolu; öbür satırlarda boş).
+  const withMeasure = Boolean(measured);
+  const row = (kod, ad, arsiv, yeni, fark, money3 = true, planned = null) => {
+    const cells = [current.ad, kod, ad, money3 ? tl(arsiv) : count(arsiv), money3 ? tl(yeni) : count(yeni), money3 ? tl(fark) : count(fark)];
+    if (withMeasure) cells.push(planned === null ? "" : tl(planned), planned === null ? "" : tl(planned - yeni));
+    rows.push(cells);
     current.satirSayisi += 1;
   };
-  const total = (ad, arsiv, yeni, money3 = true) => row("TOPLAM", ad, arsiv, yeni, arsiv - yeni, money3);
+  const total = (ad, arsiv, yeni, money3 = true, planned = null) => row("TOPLAM", ad, arsiv, yeni, arsiv - yeni, money3, planned);
   const textRow = (kod, ad) => {
-    rows.push([current.ad, kod, ad, "", "", ""]);
+    rows.push(withMeasure ? [current.ad, kod, ad, "", "", "", "", ""] : [current.ad, kod, ad, "", "", ""]);
     current.satirSayisi += 1;
   };
   // 0. D3 tur 3 (DEVİR NEDEN DURDU — kullanıcı 27.11 11:39): "Devri Durduran Nedenler" ve "Uyarılar" İKİ AYRI başlık, ön denetimin AYNI cümleleriyle (iletiler.mjs — dört alan
@@ -85,6 +91,8 @@ export function devirReport(plan, preflight = null, { companyLabel = "", measure
       textRow(item.baslik, `${item.seviye === "uyarir" ? "Neden Önemli" : "Neden Duruyor"}: ${item.neden}${item.guvence ? ` ${item.guvence}` : ""}`);
       textRow(item.baslik, `Ne Yapmalı: ${(item.neYapmali || []).map((step, index) => `(${index + 1}) ${step}`).join(" ")}`);
       textRow(item.baslik, `Nereye: ${item.nereye?.ekran || "Yıl Sonu Devri"}`);
+      // 2.5.2 D4a TUR 9 (BM-D4A8-3 (3)): kısaltılmış listenin tamamı (ör. KDV mahsubu yapılmamış 49 ay) — ekranda madde kısa, raporda eksiksiz.
+      if (item.tamListe) textRow(item.baslik, `Ayrıntı: ${item.tamListe}`);
     }
   };
   // D3 tur 4 — uzman görüşü (6) → BAŞ MİMAR KARARI 27.11: raporun BAŞINDA ön izlemeyi hazırlayan, aktarılan kalem sayıları ve uyarılar / istisnalar. Ekran = PDF = Excel: "Özet" bölümünün
@@ -124,28 +132,34 @@ export function devirReport(plan, preflight = null, { companyLabel = "", measure
   for (const [label, value] of head) textRow(label, value);
   reasons("durduranlar", "Devri Durduran Nedenler", preflight?.durdurur || [], "Devri durduran neden yok.");
   reasons("uyarilar", "Uyarılar", preflight?.uyarir || [], "Uyarı yok.");
-  const opening = measured || plannedOpenings(plan);
+  const planned = plannedOpenings(plan);
+  const opening = measured || planned;
   // 1. Hesap hesap (kuruşu kuruşuna): arşiv K kapanışı ↔ yeni yıl K+1 açılışı; fark ≠ 0 → devir durur (değişmez kitap §6.2).
   open("hesaplar", "Hesaplar");
-  const keys = new Set([...plan.archive.kapanisBakiyeleri.map(item => `${item.hesap}|${item.alt}|${item.cari}`), ...[...opening.entries()].filter(([, minor]) => minor !== 0).map(([key]) => key)]);
+  const keys = new Set([...plan.archive.kapanisBakiyeleri.map(item => `${item.hesap}|${item.alt}|${item.cari}`), ...[...opening.entries()].filter(([, minor]) => minor !== 0).map(([key]) => key), ...(withMeasure ? [...planned.entries()].filter(([, minor]) => minor !== 0).map(([key]) => key) : [])]);
   const closingOf = new Map(plan.archive.kapanisBakiyeleri.map(item => [`${item.hesap}|${item.alt}|${item.cari}`, item.minor]));
   let debitA = 0;
   let creditA = 0;
   let debitN = 0;
   let creditN = 0;
+  let debitP = 0;
+  let creditP = 0;
   for (const key of [...keys].sort()) {
     const [account, sub, party] = key.split("|");
     const a = closingOf.get(key) || 0;
     const n = opening.get(key) || 0;
+    const p = planned.get(key) || 0;
     if (a > 0) debitA += a;
     else creditA -= a;
     if (n > 0) debitN += n;
     else creditN -= n;
-    row(`${account}${sub ? ` · ${sub}` : ""}`, `${accountName(account)}${sub && subName(sub) ? ` (${subName(sub)})` : ""}${party ? ` · ${partyLabel(party)}` : ""}`, a, n, a - n);
+    if (p > 0) debitP += p;
+    else creditP -= p;
+    row(`${account}${sub ? ` · ${sub}` : ""}`, `${accountName(account)}${sub && subName(sub) ? ` (${subName(sub)})` : ""}${party ? ` · ${partyLabel(party)}` : ""}`, a, n, a - n, true, withMeasure ? p : null);
   }
-  total("Borç Bakiyeli Hesaplar", debitA, debitN);
-  total("Alacak Bakiyeli Hesaplar", creditA, creditN);
-  total(`${OPENING_GL} ${accountName(OPENING_GL)}`, closingOf.get(`${OPENING_GL}||`) || 0, opening.get(`${OPENING_GL}||`) || 0);
+  total("Borç Bakiyeli Hesaplar", debitA, debitN, true, withMeasure ? debitP : null);
+  total("Alacak Bakiyeli Hesaplar", creditA, creditN, true, withMeasure ? creditP : null);
+  total(`${OPENING_GL} ${accountName(OPENING_GL)}`, closingOf.get(`${OPENING_GL}||`) || 0, opening.get(`${OPENING_GL}||`) || 0, true, withMeasure ? planned.get(`${OPENING_GL}||`) || 0 : null);
   // 2. Kapanış: fişlerin dokunduğu hesaplar (kapanış öncesi ↔ sonrası); 590 / 591 = Ç6 Dönem Net Kârı; önceki yıl sonuçları.
   open("kapanis", "Kapanış");
   for (const item of plan.archive.kapanisEtkisi) row(`${item.hesap}${item.alt ? ` · ${item.alt}` : ""}`, `${accountName(item.hesap)} — Kapanış Öncesi / Sonrası`, item.onceMinor, item.sonraMinor, item.onceMinor - item.sonraMinor);
@@ -176,6 +190,36 @@ export function devirReport(plan, preflight = null, { companyLabel = "", measure
   for (const item of plan.newYear.vergi) moduleRow(item.hesap, `${accountName(item.hesap)}${item.donem ? ` — ${monthText(item.donem)}` : ""}`, item.minor);
   for (const item of plan.newYear.supheli) moduleRow("Şüpheli Alacak", `${partyLabel(item.cari)} — Karşılık ${tl(item.karsilikMinor)}`, item.kalanMinor);
   for (const item of plan.newYear.digerAltDefter || []) moduleRow(`${item.hesap}${item.alt ? ` · ${item.alt}` : ""}`, item.neden === "kayit-tahsilati" ? "Kayıt Tahsilatları (Carisiz)" : `${accountName(item.hesap)} (Carisiz)`, item.minor);
+  // 3a. KTA-POS (S-KTAX-1 = A): "Bekleyen POS" bölümü — K'de bankaya geçmemiş, yeni yıla taşınan POS tahsilatları — POS başına brüt, K'ye kadar yazılan komisyon (yeni yılda ters satırla açılır; ödeme
+  // kuruluşunda 0) ve bankaya geçecek net; valör aralığı adda. Alt TOPLAM üç satır. Ekran = PDF = Excel aynı satırlar. Taşınan kayıt yoksa bölüm YOK (öbür raporlar aynen).
+  const posSales = plan.newYear.pos?.satislar || [];
+  if (posSales.length) {
+    open("bekleyen-pos", "Bekleyen POS");
+    const posName = new Map((plan.newYear.banka || []).filter(item => item.posTerminali).map(item => [item.posTerminali, item.ad]));
+    const byPos = new Map();
+    for (const sale of posSales) {
+      const acc = byPos.get(sale.pos) || { ad: posName.get(sale.pos) || "POS", adet: 0, brut: 0, komisyon: 0, ilk: "", son: "" };
+      acc.adet += 1;
+      acc.brut += sale.brutMinor || 0;
+      acc.komisyon += sale.komisyonMinor || 0;
+      if (sale.valorIlk && (!acc.ilk || sale.valorIlk < acc.ilk)) acc.ilk = sale.valorIlk;
+      if (sale.valorSon && sale.valorSon > acc.son) acc.son = sale.valorSon;
+      byPos.set(sale.pos, acc);
+    }
+    let brut = 0;
+    let komisyon = 0;
+    for (const acc of [...byPos.values()].sort((a, b) => a.ad.localeCompare(b.ad, "tr"))) {
+      const valor = acc.ilk ? `Valör ${dayText(acc.ilk)}${acc.son && acc.son !== acc.ilk ? `–${dayText(acc.son)}` : ""}` : "";
+      row(acc.ad, `Brüt — Bankaya Geçmemiş, Yeni Yıla Taşınan Tahsilat (${count(acc.adet)} Tahsilat${valor ? ` · ${valor}` : ""})`, acc.brut, acc.brut, 0);
+      row(acc.ad, "Komisyon — Kesim Gününe Kadar Yazılan (Yeni Yılda Ters Satırla Açılır)", acc.komisyon, acc.komisyon, 0);
+      row(acc.ad, "Net — Bankaya Geçecek", acc.brut - acc.komisyon, acc.brut - acc.komisyon, 0);
+      brut += acc.brut;
+      komisyon += acc.komisyon;
+    }
+    total("Bekleyen POS Brüt", brut, brut);
+    total("Bekleyen POS Komisyon", komisyon, komisyon);
+    total("Bekleyen POS Net", brut - komisyon, brut - komisyon);
+  }
   // 4. Hareket sayıları: devir öncesi = arşiv ≤K + yeni yıl >K (kitap §6.6).
   open("hareketler", "Hareketler");
   let le = 0;
@@ -211,7 +255,9 @@ export function devirReport(plan, preflight = null, { companyLabel = "", measure
     ["Not", "590 / 591 vergi öncesi dönem sonucudur."],
   ];
   // pdfCellLines (D3 tur 3): devri durduran nedenlerin cümleleri PDF'te kesilmez (varsayılan 4 satırdan sonra "…" olurdu) — ekran = PDF = Excel aynı cümle.
-  return { title, subtitle, headers: [...REPORT_HEADERS], types: [...REPORT_TYPES], rows, footers: null, summary, sections, pdfCellLines: 40 };
+  const headers = withMeasure ? [...REPORT_HEADERS.slice(0, 4), "Yeni Yıl Ölçümü (Açılış Günü)", "Fark", ...MEASURED_EXTRA_HEADERS] : [...REPORT_HEADERS];
+  const types = withMeasure ? [...REPORT_TYPES, "money", "money"] : [...REPORT_TYPES];
+  return { title, subtitle, headers, types, rows, footers: null, summary, sections, pdfCellLines: 40 };
 }
 
 /** PDF ve Excel (ekran = PDF = Excel: aynı satırlar). ctx: lib/report-files.mjs reportPdf / reportXlsx bağlamı ({ now, companyLabel, userName, header }). */

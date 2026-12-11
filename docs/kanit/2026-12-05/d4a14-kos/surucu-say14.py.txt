@@ -1,0 +1,29 @@
+# D4a TUR 14 (TUR 13 surucu-say13.py'den) — muhasebe sürücüsü öz denetim satırlarının toplamları + senaryo senaryo taban ↔ yeni farkı.
+# Kullanım: python3 -I surucu-say14.py <taban.log> <yeni.log>
+import re, sys, os
+KEYS = ["AYNI", "U", "P", "K", "R", "SINIFLANMADI", "ÖLÇÜLEMEDİ", "SUSMA", "red farkı", "adım farkı"]
+per = {}
+for f in sys.argv[1:]:
+    tot = {k: 0 for k in KEYS}; n = 0; red = 0; olc = 0; rows = {}
+    for line in open(f, encoding="utf-8", errors="replace"):
+        if "öz denetim" in line:
+            n += 1
+            for k in KEYS:
+                m = re.search(r"(?:·|TAMAM ·) " + re.escape(k) + r" (\d+)", line)
+                if m: tot[k] += int(m.group(1))
+            s = line.strip()
+            name = " ".join(s.split(" ")[:2])  # senaryo + [TZ]
+            rows[name] = re.sub(r"\s+\(\d+ sn \+ \d+ sn\)\s*$", "", s)
+        if re.search(r"\bRED #\d+", line): red += 1
+        if "→ OLCULEMEDI" in line: olc += 1
+    kan = [l.strip()[:240] for l in open(f, encoding="utf-8", errors="replace") if l.startswith("[kanit]")]
+    per[f] = rows
+    print(os.path.basename(f), "· senaryo×TZ", n, "·", " · ".join(f"{k} {v}" for k, v in tot.items()), f"· 'RED #' satırı {red} · '→ OLCULEMEDI' satırı {olc}")
+    print("   ", kan[-1] if kan else "kanit satırı yok")
+if len(sys.argv) == 3:
+    a = per[sys.argv[1]]; b = per[sys.argv[2]]
+    diff = [k for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)]
+    for tz in ["[UTC]", "[Europe/Istanbul]"]:
+        print(tz, "senaryo farkı (taban ↔ yeni):", len([k for k in diff if k.endswith(tz)]))
+    for k in diff:
+        print("  T", a.get(k)); print("  Y", b.get(k))

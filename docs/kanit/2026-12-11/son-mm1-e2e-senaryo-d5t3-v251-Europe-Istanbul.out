@@ -1,0 +1,29 @@
+(node:15164) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ veri üreten program v2.5.1
+  ✓ 2.5.1'de Ege 2.100 (2100)
+  ✓ göçten sonra Ege 2.100 (2100)
+  ✓ 001 devri (2.5.1 verisi): program yeniden başladı (1)
+  ✓ devirden sonra Ege açılışı 2.100 ({"toplam":2100,"kalemler":[300,600,1200]})
+ISTEK-SAYISI {"tz":"Europe/Istanbul","yer":"v251-001-ilk-acilis","toplam":5,"yenile":0,"devir":["GET /api/admin/devir/archives"]}
+  ✓ açılışta Yenile ucuna istek yok ([])
+  ✓ sunucu: yenile.durum hazır ({"mumkun":true,"durum":"hazir","neden":null})
+  ✓ 001 (2.5.1 verisi): Devri Yenile açık, neden kutusu yok
+  ✓ gerekçe + onay (klavye): düğme açık
+  ✓ oturum şeridi
+CUMLE {"tz":"Europe/Istanbul","yer":"v251-001-bekleme","metin":"2026 yılının devri düzeltmelerle yeniden hazırlandı; düzeltilmiş açılışlar program yeniden başlayınca devreye girer. Program şimdi kendiliğinden yeniden başlatılıyor; hazır olunca bu ekran kendiliğinden yenilenir."}
+  ✓ bekleme cümlesi (istendi): 2026 yılının devri düzeltmelerle yeniden hazırlandı; düzeltilmiş açılışlar program yeniden başlayınca devreye girer. Program şimdi kendiliğinden yeniden başlatılıyor; hazır olunca bu ekran kendiliğinden yenilenir.
+  ✓ bekleme anında 'Devir Yenilendi' yok, iç kod yok
+  ✓ bekleme anında canlının Ege açılışı HÂLÂ 2.100 ({"toplam":2100,"kalemler":[300,600,1200]})
+2026-12-11T03:00:11.252Z [WARN] Yarıda kalan devri yenileme (2026) açılışta tamamlandı.
+  ✓ program yenileme için yeniden başladı (2)
+CUMLE {"tz":"Europe/Istanbul","yer":"v251-001-tamam","metin":"Devir Yenilendi 2026 yılının devri düzeltmelerle yeniden yapıldı: 2026 arşivi ve 2027 yılının açılışları yenilendi. Düzeltilmiş açılışlar program açılırken devreye girdi. Önceki Devir Raporu arşivde saklı. Devri Yenile öncesi yedek: 2026-12-11T03-00-07-666Z-devri-yenile-oncesi-2026 2026 Arşivini AçDuruma Dön 2026 Devir Raporu Son İşlem Tarihi31.12.2026 Devir Anı05.01.2027 10:00 YapanOfis yöneticis"}
+  ✓ sonuç: 'program açılırken devreye girdi', iç kod yok
+  ✓ yenilenmiş Devir Raporu ekranda 72 satır = API 72 (yedek 2026-12-11T03-00-03-780Z-devir-oncesi-2026 → 2026-12-11T03-00-07-666Z-devri-yenile-oncesi-2026)
+RAPOR-EGE {"tz":"Europe/Istanbul","satirlar":["Hesaplar120Alıcılar (Müşteri Carileri) · Ege Mimarlık2.300,00 TL2.300,00 TL0,00 TL2.300,00 TL0,00 TL","ModüllerCari · 120Ege Mimarlık — 3 Açık Kalem (2.300,00 TL)2.300,00 TL2.300,00 TL0,00 TL"]}
+  ✓ sunucu: sonYenile ok ({"ok":true,"yil":"2026","an":"2026-12-11T03:00:11.250Z","calisma":"devir-2026-30fc0eaf"})
+  ✓ veri tabanı: yeni yılın Ege açılışı 2.300, fatura kalemleri 1.200 / 600 ({"toplam":2300,"kalemler":[500,600,1200]})
+  ✓ çalışma yılında Ege kartı: borç toplamı EKRANDA ₺2.300,00
+  ✓ sayfa hatası yok ()
+
+senaryo-d5t3-v251: 20 denetim geçti, 0 başarısız

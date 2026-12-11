@@ -1,0 +1,45 @@
+(node:20886) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "devirsiz": {
+    "cumle": "",
+    "uyarilar": [
+      "Aralık 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın."
+    ],
+    "dugmeler": [
+      {
+        "yazi": "Kapat",
+        "pasif": false
+      },
+      {
+        "yazi": "Mahsup Fişini Oluştur",
+        "pasif": true
+      },
+      {
+        "yazi": "Geri Al",
+        "pasif": false
+      }
+    ],
+    "sayfaHatasi": []
+  },
+  "devirli": {
+    "cumle": "Devirden önce mahsubu yapılmamış önceki yıl ayı (Kasım 2025) dönemleriyle birlikte açılış olarak bu yıla devretti; KDV Özeti'ndeki Önceki Dönemden Devreden satırı devir yapılmamış dosyadakinden farklı görünebilir (hesap bakiyeleri aynıdır).",
+    "uyarilar": [
+      "Aralık 2026 devredilmiş yılda (2026 yılı 31.12.2026 kesim günüyle devredildi; o yılın hareketleri arşivde); mahsup fişi bu dosyada yazılamaz. Geçen yılın mahsubunu düzeltmek için Yönetim › Yıl Sonu Devri'nde Devri Yenile'yi kullanın.",
+      "Aralık 2026 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.",
+      "Devirden önce mahsubu yapılmamış önceki yıl ayı (Kasım 2025) dönemleriyle birlikte açılış olarak bu yıla devretti; KDV Özeti'ndeki Önceki Dönemden Devreden satırı devir yapılmamış dosyadakinden farklı görünebilir (hesap bakiyeleri aynıdır)."
+    ],
+    "dugmeler": [
+      {
+        "yazi": "Kapat",
+        "pasif": false
+      },
+      {
+        "yazi": "Mahsup Fişini Oluştur",
+        "pasif": true
+      }
+    ],
+    "sayfaHatasi": []
+  }
+}
+EKRAN-KDV: GEÇTİ (cümle yalnız devirli dosyada)

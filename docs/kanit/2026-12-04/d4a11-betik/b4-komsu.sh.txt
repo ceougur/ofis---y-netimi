@@ -1,0 +1,10 @@
+#!/bin/bash
+# İş 1 (f) komşu — B4 sınıf sondası (Nakit Akış Projeksiyonu 'Faturasız Cari Alacağı' girişleri, overdue=1 düzeltilmiş) taban + yeni, iki TZ.
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb
+E=/dev/shm/d4a11-eski
+for tz in UTC Europe/Istanbul; do t=${tz//\//_}
+  (cd $E && TMPDIR=/dev/shm/d4a11-tmp TZ=$tz timeout -k 5 600 bash $SP/yuk-kilit.sh node $SP/d4a11/betik/b4-sinif.mjs $E > $SP/d4a11/b4/komsu2-taban-$t.txt 2>&1); echo "b4 komşu taban $t $?"
+  (cd $W && TMPDIR=/dev/shm/d4a11-tmp TZ=$tz timeout -k 5 600 bash $SP/yuk-kilit.sh node $SP/d4a11/betik/b4-sinif.mjs $W > $SP/d4a11/b4/komsu2-yeni-$t.txt 2>&1); echo "b4 komşu yeni $t $?"
+done
+echo B4-KOMSU BITTI

@@ -1,0 +1,62 @@
+{
+ "status": 200,
+ "data": {
+  "id": "kdv-ozeti",
+  "group": "Fatura",
+  "title": "KDV Özeti (Beyanname Hazırlığı)",
+  "subtitle": "01.01.2027 – 31.12.2027",
+  "headers": [
+   "Ay",
+   "Belge Türü",
+   "KDV %",
+   "Belge",
+   "Matrah",
+   "KDV",
+   "Tevkifat"
+  ],
+  "types": [
+   "",
+   "",
+   "number",
+   "number",
+   "money",
+   "money",
+   "money"
+  ],
+  "rows": [],
+  "total": 0,
+  "footer": null,
+  "footers": [],
+  "summary": [
+   [
+    "Hesaplanan KDV (391) (İadeler Düşülmüş)",
+    "0,00 TL"
+   ],
+   [
+    "İndirilecek KDV (191) (İadeler Düşülmüş)",
+    "0,00 TL"
+   ],
+   [
+    "Alıcı Olarak Kesilen Tevkifat (2 No.lu)",
+    "0,00 TL"
+   ],
+   [
+    "Önceki Dönemden Devreden KDV",
+    "0,00 TL"
+   ],
+   [
+    "Ödenecek KDV",
+    "0,00 TL"
+   ],
+   [
+    "Sonraki Döneme Devreden KDV",
+    "0,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-12-31"
+  }
+ }
+}

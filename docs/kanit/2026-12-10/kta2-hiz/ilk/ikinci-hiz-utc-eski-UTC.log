@@ -1,0 +1,25 @@
+kod /root/destek-ortam/kta2-eski · TZ UTC · yük 2.40 5.09 6.64
+kilitsiz-cariListesi: 200 · ms 1266 / 487 / 478 (medyan 487) · döngü en çok 1257 · özet 426c16298831b6e8 · satır 300
+kilitsiz-cariKarti: 200 · ms 122 / 102 / 100 (medyan 102) · döngü en çok 116 · özet 824dcc8a4e93a23e · satır null
+kilitsiz-acikFaturalar: 200 · ms 615 / 803 / 494 (medyan 615) · döngü en çok 493 · özet 5674d7eaa0681054 · satır 200
+kilitsiz-alacakYaslandirma: 200 · ms 1519 / 1286 / 1302 (medyan 1302) · döngü en çok 0 · özet 224930ff15e334b7 · satır 200
+kilitsiz-genelBakis: 200 · ms 1980 / 117 / 109 (medyan 117) · döngü en çok 0 · özet c47ae3bba3dfabe8 · satır null
+kilitsiz-cariSilmeReddi: 409 account-has-movements · ms 25 · döngü en çok 0
+kilitKoy: 200  · ms 5008 · döngü en çok 12
+kilitli-cariListesi: 200 · ms 10396 / 1563 / 1652 (medyan 1652) · döngü en çok 10385 · özet e478a34a0d3d7765 · satır 300
+kilitli-cariKarti: 200 · ms 167 / 175 / 148 (medyan 167) · döngü en çok 172 · özet 824dcc8a4e93a23e · satır null
+kilitli-acikFaturalar: 200 · ms 1688 / 1599 / 1648 (medyan 1648) · döngü en çok 1644 · özet 5674d7eaa0681054 · satır 200
+kilitli-alacakYaslandirma: 200 · ms 2270 / 2395 / 2205 (medyan 2270) · döngü en çok 2389 · özet 224930ff15e334b7 · satır 200
+kilitli-genelBakis: 200 · ms 2845 / 121 / 114 (medyan 121) · döngü en çok 2837 · özet c47ae3bba3dfabe8 · satır null
+kilit kaldır 200; mahsup reddi 21: 2021-01 409 "Ocak 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok." | 2021-02 409 "Şubat 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok." | 2021-03 409 "Mart 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok." … 2022-08 409 "Ağustos 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok." | 2022-09 409 "Eylül 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok."
+hazırlık: 954 taslak (0 başarısız), mahsup 51 ay
+onIzleme1 done 14443 ms · döngü en çok 144 · DURDURUR [] []
+kuru koşu done 49189 ms · kırmızı YOK
+onIzleme2 done 14996 ms · döngü en çok 168 · DURDURUR [] []
+takas done 44790 ms · ""
+devirli-cariListesi: 200 · ms 857 / 666 / 601 (medyan 666) · döngü en çok 854 · özet 8b93426e29a85749 · satır 300
+devirli-cariKarti: 200 · ms 25 / 20 / 20 (medyan 20) · döngü en çok 24 · özet 26f5fe32eecb041e · satır null
+devirli-acikFaturalar: 200 · ms 74 / 59 / 53 (medyan 59) · döngü en çok 0 · özet 879aee346d88472b · satır 200
+devirli-alacakYaslandirma: 200 · ms 1046 / 1068 / 1003 (medyan 1046) · döngü en çok 998 · özet 7fe74e3deba48915 · satır 200
+devirli-genelBakis: 200 · ms 655 / 46 / 44 (medyan 46) · döngü en çok 655 · özet 0b4d3d1c45a57c6e · satır null
+devirli-cariSilmeReddi: 409 account-has-movements · ms 7 · döngü en çok 0

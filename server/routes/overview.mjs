@@ -14,6 +14,7 @@ import { foldText } from "../lib/insight/validators.mjs";
 import { roundMoney } from "../lib/money.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { dayText, isoDay } from "../lib/plans.mjs";
+import { devirOpenInvoiceItems } from "../lib/devir/open-items.mjs";
 import { createReportHeader } from "../lib/report-header.mjs";
 import { tablePdf, tl } from "../lib/report-pdf.mjs";
 import { statementData, statementFileName, statementPdf } from "../lib/statement-pdf.mjs";
@@ -157,6 +158,7 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
     // Kart "bugünkü kasa"yı gösterir (ileri tarihli kira/maaş henüz kasadan çıkmadı); nakit akışı da buradan başlar.
     // Kasa ekranındaki "güncel kasa (tüm hareketler)" ileri tarihlileri de içerir; fark kartta ayrıca yazılır.
     // v2.0.17 (müşteri): Kasa yalnız nakit → kart "Nakit Kasa"; banka tarafı (havale/EFT + POS/kredi kartı) ayrı kart.
+    // 2.5.2 D4c TUR 4 — İş 5 (K1): devirli dosyada 'Bugün'ün devir açılışını saymaması artık özetin kendisinde (bank/money-lines.mjs summary); D4c TUR 3'ün geçici ikinci sorgusu kalktı.
     const nakit = cashSummary.cashOnly || { balance: cashSummary.balance, balanceToday: cashSummary.balanceToday, today: cashSummary.today, month: cashSummary.month, futureEntries: cashSummary.futureEntries };
     const banka = cashSummary.noncash || { balance: 0, balanceToday: 0, today: { in: 0, out: 0 } };
     const cashBlock = { balance: nakit.balanceToday, allEntries: nakit.balance, today: nakit.today, month: nakit.month, futureEntries: nakit.futureEntries, byMethod: cashSummary.byMethod || null, byMethodAt: cashSummary.byMethodAt || null, bank: bankBlock(day, banka) };
@@ -203,7 +205,9 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
          FROM invoices WHERE status = 'issued' AND issue_date >= ? AND issue_date <= ?`,
         monthStart, day,
       );
-      const open = invoices().openItems(day);
+      // 2.5.2 D4c TUR 3 (B5): devirli dosyada K'de açık kalan faturanın yeni yıldaki kalemi de (lib/devir/open-items.mjs; kalan tek borç sırasından) — devirsiz eşdeğeriyle aynı sayı.
+      // Devirsiz dosyada tek satırlık yoklama, liste AYNEN.
+      const open = [...invoices().openItems(day), ...devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates?.() })];
       const sum = filter => roundMoney(open.filter(filter).reduce((total, item) => total + item.open, 0));
       invoiceBlock = {
         month: { sale: roundMoney(month.sale), purchase: roundMoney(month.purchase), vat: roundMoney(month.vat), saleCount: month.saleCount, purchaseCount: month.purchaseCount },
@@ -375,14 +379,20 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
     // Yalnız Cari görüntüleme (accounts.view) yetkisi olana — zil, takvim ve Vade Takip'le aynı kural (ana oturum kararı, 25.10.2026). Yetkisi olmayan Finans
     // Raporları kullanıcısının projeksiyonu 2.4.5'teki gibidir: carinin vadeli borcu bir kez, faturasız cari alacağında (kayıt gününde); carinin vadeli alacağı
     // (tedarikçiye elle borç) 2.4.5'te olduğu gibi yoktur.
-    const accountDue = canUser(user, "accounts.view") && accounts()?.openDueItems ? accounts().openDueItems(day) : [];
+    const seesAccounts = canUser(user, "accounts.view");
+    const accountDue = seesAccounts && accounts()?.openDueItems ? accounts().openDueItems(day) : [];
     flows.push(...accountDue.map(accountDueFlow));
+    // 2.5.2 KTB (d)(b) — TUR 11'in doğrulanmamış kabulü (devirli = devirsiz; S-D4A11-3 = A): devirli dosyada K'de açık kalan faturanın yeni yıldaki kalemi (lib/devir/open-items.mjs)
+    // Cari görüntüleme yetkisi OLMAYAN kişinin projeksiyonunda devirsizdeki faturası gibi — vadesinde Satış / Alış faturası (giriş / çıkış). Önceden satış kalemi 'Faturasız Cari
+    // Alacağı' sayılıyor, alış kalemi (tedarikçiye borç) projeksiyondan HİÇ çıkmıyordu. Yetkili kişide kalem cari kalemidir (Vade Takip'le aynı — değişmedi). Devirsiz dosyada liste boş.
+    const devirInvoices = !seesAccounts && invoices()?.allEntryStates ? devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates() }) : [];
+    for (const item of devirInvoices) flows.push({ ...invoiceFlow(item), ref: { type: "account", id: item.accountId } });
     // MM5 (2.4.3, uzman mali müşavir; kullanıcı kararı 18.10.2026): faturasız cari alacağı (devir, Borç Yaz, karşılıksız çek, veresiye satış — carinin
     // bakiyesinden açık taksit ve vadeli satış faturası düşülünce kalan; lib/receivable-aging.mjs, Alacak Yaşlandırma ile aynı kural) hareket tarihinde
     // beklenen giriştir (vadesi yok: hareket günü vadedir — geçmiş tarihliler gecikmiş girişlerde, Alacak Yaşlandırma'daki dilimiyle aynı). Taksit ve
     // fatura kalemleri değişmez (kaleme bağlanmamış tahsilat burada kalemi küçültmez; carinin girişi en az bakiyesi kadardır).
     // 2.4.6 madde 11: cari vade kalemleri de bakiyeden düşülür (aynı borç iki kez sayılmaz) — bkz. unbilledFlows.
-    flows.push(...unbilledFlows(day, accountDue));
+    flows.push(...unbilledFlows(day, accountDue, devirInvoices));
     // Tablolardaki ödeme günleri ve ödeme sözleri (v2.0.9, tahsilat takvimiyle aynı kalemler) beklenen giriştir. Taksit
     // kartı olan kişinin sözü kartındaki taksitle aynı parayı anlatır; nakit tahmininde ikinci kez sayılmaz.
     if (withTable) for (const item of await tableItems()) if (!item.deadline && item.amount > 0 && !(item.promise && item.carded)) flows.push(tableFlow(item, { projection: true }));
@@ -406,7 +416,7 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
   //     olduğu için faturasız alacağın hesabında bakiyeye geri eklenir (yoksa aynı alacak bir kez bakiyede, bir kez çıkış olarak iki kez düşerdi);
   //   - kalemi olan kayıt, kalan faturasız alacağın tarih dayanağı değildir (skip): kalan vadesiz borçlardandır, kendi hareket günüyle yaşlanır (yoksa en yeni
   //     vadeli kaydın gününe düşüyordu).
-  function unbilledFlows(day, accountDue = []) {
+  function unbilledFlows(day, accountDue = [], devirInvoices = []) {
     if (!accounts()?.list) return [];
     const items = [];
     for (const item of plans()?.openItems ? plans().openItems(day, { withoutDoubtful: true }) : []) if (item.accountId) items.push({ accountId: item.accountId, date: item.date, amount: item.amount });
@@ -419,7 +429,12 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
       if (item.side === "sale") items.push({ accountId: item.accountId, date: item.dueDate, amount: item.open });
       else if (item.side === "purchase" && item.accountId) owe(item.accountId, item.open);
     }
-    const skip = new Set();
+    // KTB (d)(b): devrin fatura kalemi (yalnız Cari görüntüleme yetkisi olmayan gözde verilir) faturanın kalemi gibi düşülür ve faturasız dağıtımın tarih dayanağı olmaz.
+    for (const item of devirInvoices) {
+      if (item.side === "sale") items.push({ accountId: item.accountId, date: item.dueDate, amount: item.open });
+      else owe(item.accountId, item.open);
+    }
+    const skip = new Set(devirInvoices.map(item => item.id));
     for (const item of accountDue) {
       skip.add(item.entryId);
       if (item.direction === "in") items.push({ accountId: item.accountId, date: item.dueDate, amount: item.amount });

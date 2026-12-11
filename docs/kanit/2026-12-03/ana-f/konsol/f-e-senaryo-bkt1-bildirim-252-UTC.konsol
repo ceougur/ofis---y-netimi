@@ -1,0 +1,35 @@
+(node:23572) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+A) S-DKA-2 — aynı ret ikinci kez: uzun bildirim görünür
+  ✓ 1440 px: ilk ret — görünen uzun bildirim 1
+  ✓ 1440 px: aynı ret ikinci kez — görünen uzun bildirim 1 (sayaç ×2) (beklenen 1, ×2)
+  ✓ 1440 px: ret — ödeme satırı yerinde, bakiye 0 = önce 0
+  ✓ 390 px: ilk ret — görünen uzun bildirim 1
+  ✓ 390 px: aynı ret ikinci kez — görünen uzun bildirim 1 (sayaç ×2) (beklenen 1, ×2)
+  ✓ 390 px: ret — ödeme satırı yerinde, bakiye 0 = önce 0
+B) DÜŞÜK (3) — telefonda bildirim kart satırlarının düğmelerini örtmez
+  ✓ 390 × 844: Değersiz satırının ×'ı ekranın altına kaydırılınca bildirimin üstünde (düğme alt 538, bildirim üst 549)
+  ✓ 390 × 844: kaydın ×'ı ekranın altına kaydırılınca bildirimin üstünde (düğme alt 538, bildirim üst 549)
+  ✓ 390 × 844: reddedilen ödemenin ×'ı ekranın altına kaydırılınca bildirimin üstünde (düğme alt 538, bildirim üst 549)
+  ✓ 360 × 640: Değersiz satırının ×'ı ekranın altına kaydırılınca bildirimin üstünde (düğme alt 387, bildirim üst 398)
+  ✓ 360 × 640: kaydın ×'ı ekranın altına kaydırılınca bildirimin üstünde (düğme alt 387, bildirim üst 398)
+  ✓ 360 × 640: reddedilen ödemenin ×'ı ekranın altına kaydırılınca bildirimin üstünde (düğme alt 387, bildirim üst 398)
+C) DÜŞÜK (4) — kart açıkken bildirimin ×'ına Tab ile ulaşılır
+  ✓ pencerenin son öğesinden Tab: bildirim:Bildirimi Kopyala → bildirim:Bildirimi kapat → pencere
+  ✓ × Enter: görünen uzun bildirim 0, odak pencerede (Kapat)
+D) DÜŞÜK (5) — KDV Özeti uzun adlı azalış kartı telefonda kesilmez
+  ✓ 320 × 568: 10 kart / not (azalış: "Önceki Dönem İndirilecek KDV Azalışı (Ocak 2026)"); ekran dışında / kesik []; pencere 282 px, rapor alanı 246 px (içerik 246); pencere yana kayıyor false, sayfa false
+  ✓ 360 × 640: 10 kart / not (azalış: "Önceki Dönem İndirilecek KDV Azalışı (Ocak 2026)"); ekran dışında / kesik []; pencere 322 px, rapor alanı 286 px (içerik 286); pencere yana kayıyor false, sayfa false
+  ✓ 390 × 844: 10 kart / not (azalış: "Önceki Dönem İndirilecek KDV Azalışı (Ocak 2026)"); ekran dışında / kesik []; pencere 352 px, rapor alanı 316 px (içerik 316); pencere yana kayıyor false, sayfa false
+E) DÜŞÜK (6) — Mahsup Edilen Aylar telefonda yana kaymaz
+  ✓ 390 × 844: tablo 314/314 px (yana kaymıyor), pencere yana kaymıyor, Geri Al ekranda true, 3 ay, rozet "Mahsuptan Sonra Değişti"
+  ✓ 360 × 640: tablo 284/284 px (yana kaymıyor), pencere yana kaymıyor, Geri Al ekranda true, 3 ay, rozet "Mahsuptan Sonra Değişti"
+F) DERS 57 — 2.5.1'in yeni denetimleri komşularıyla aynı (yazı ailesi / punto / yükseklik / çerçeve)
+  ✓ KDV Özeti parametre satırı: 2 denetim, farklı 0
+  ✓ KDV Mahsup Fişi ay seçicisi: 1 denetim, farklı 0 (select[data-vat-month]: fontFamily="DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif fontSize=12.5px height=32px borderTopWidth=1px fon)
+  ✓ Değersiz Alacak Yaz penceresi: 3 denetim, farklı 0
+  ✓ sayfa hatası yok (0)
+
+23 geçti, 0 kaldı
+
+[kanit] f-e-senaryo-bkt1-bildirim-252-UTC: GEÇTİ · çıkış 0 · 23/23 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 18b0a94 +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

@@ -1,0 +1,16 @@
+// Geçici (commit edilmez; çalışırken test/fixtures/'e kopyalanır): hız ölçümü için 2.5.1'in gerçek koduyla bir ve iki etkin fişli durum (kilit 31.03.2026) üretir, hedef klasöre kopyalar.
+// Kullanım: node test/fixtures/olc-veri.mjs <hedef kök>  →  <kök>/fis1/{data,backups}, <kök>/fis2/{data,backups}
+import { cpSync, mkdirSync } from "node:fs";
+import path from "node:path";
+import { kur251 } from "./kilit4b1-veri251.mjs";
+
+const out = process.argv[2];
+for (const n of [1, 2]) {
+  const durum = await kur251({ fisSayisi: n, kilit: "2026-03-31" });
+  const dest = path.join(out, `fis${n}`);
+  mkdirSync(dest, { recursive: true });
+  cpSync(durum.dataDir, path.join(dest, "data"), { recursive: true });
+  cpSync(durum.backupDir, path.join(dest, "backups"), { recursive: true });
+  console.log(`fis${n}: ${durum.fisler.map(f => `${f.no} ${f.date} ${f.totalMinor / 100} TL`).join(", ")} · kilit ${durum.lock} · bugün ${durum.today}`);
+  durum.cleanup();
+}

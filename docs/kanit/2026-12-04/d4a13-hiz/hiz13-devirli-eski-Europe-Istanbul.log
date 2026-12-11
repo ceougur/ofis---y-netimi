@@ -1,0 +1,27 @@
+kod /dev/shm/d4a13-eski · TZ Europe/Istanbul · yük 1.14 1.19 1.33
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+devirsiz-genelBakis: 200 · ms 9725 / 117 / 106 (medyan 117) · döngü en çok 9731 · özet 8ab25614a7a78741 · satır null
+devirsiz-cariListesi: 200 · ms 573 / 617 / 559 (medyan 573) · döngü en çok 612 · özet ae7426c2411a9e9d · satır null
+devirsiz-cariDetay: 200 · ms 146 / 158 / 142 (medyan 146) · döngü en çok 144 · özet 45e6c163a4b37ca5 · satır null
+devirsiz-cariMizani2026: 200 · ms 1288 / 1348 / 1282 (medyan 1288) · döngü en çok 1277 · özet 744e33fe649ac4d8 · satır 200
+devirsiz-cariMizani2027: 200 · ms 1407 / 1187 / 1149 (medyan 1187) · döngü en çok 1405 · özet 1d6fa9947dcaceb8 · satır 200
+devirsiz-cariEkstre: 200 · ms 158 / 178 / 143 (medyan 158) · döngü en çok 177 · özet d2fbf4b4ed54b680 · satır 97
+devirsiz-hesapMizani: 200 · ms 2623 / 2909 / 2747 (medyan 2747) · döngü en çok 0 · özet ce789f2f77ee4019 · satır 34
+devirsiz-evrakKarti: 200 · ms 4 / 2 / 2 (medyan 2) · döngü en çok 0 · özet 4df2685c06984dbf · satır null
+mahsup: 51 ay yazıldı
+onIzleme2 done 14935 ms · DURDURUR []
+kuru koşu done 45608 ms · kırmızı değişmez YOK
+onIzleme3 done 15614 ms · DURDURUR []
+takas done 44365 ms · ""
+yeni yıl Mutabakat 2347 ms: 92 / 92
+devirli-genelBakis: 200 · ms 608 / 37 / 35 (medyan 37) · döngü en çok 607 · özet 94a91ae92f7102a1 · satır null
+devirli-cariListesi: 200 · ms 537 / 564 / 577 (medyan 564) · döngü en çok 575 · özet 45a00f05c2249a50 · satır null
+devirli-cariDetay: 200 · ms 19 / 11 / 10 (medyan 11) · döngü en çok 18 · özet 06d036da4f5e9c47 · satır null
+devirli-cariMizani2026: 200 · ms 478 / 463 / 461 (medyan 463) · döngü en çok 0 · özet 87acb1932d786566 · satır 200
+devirli-cariMizani2027: 200 · ms 475 / 492 / 538 (medyan 492) · döngü en çok 537 · özet 1d6fa9947dcaceb8 · satır 200
+devirli-cariEkstre: 200 · ms 15 / 12 / 12 (medyan 12) · döngü en çok 0 · özet f644dc5e960ed204 · satır 40
+devirli-hesapMizani: 200 · ms 987 / 963 / 918 (medyan 963) · döngü en çok 0 · özet af400710265aca63 · satır 19
+devirli-evrakKarti: 200 · ms 3 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 427e83302763fe24 · satır null
+devirli-cariTuru: 409 devir-account-type · ms 3 · döngü en çok 0
+devirli-sifirla: 200 · ms 599 · döngü en çok 0 · kilit 2026-12-31 · vat 0 · göç60 1 · göç63 0 · 
+yük (sonda) 1.33 1.21 1.28

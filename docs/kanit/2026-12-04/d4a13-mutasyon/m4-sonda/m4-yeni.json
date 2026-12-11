@@ -1,0 +1,50 @@
+{
+ "take": {
+  "status": 200,
+  "body": "{\"record\":{\"id\":\"dbt-8d7df0b1-bb89-4ba2-b1f8-5a7fd68dc6ee\",\"accountId\":\"account-8219275a-5551-4675-a928-6041f986be80\",\"accountName\":\"Haziran Öğrencisi\",\"accountRefNo\":\"1\",\"date\":\"2026-12-02\",\"reason\":\"other\",\"reasonLabel\":\"Diğer\",\"note\":\"sonda\",\"chequeId\":\"\",\"chequeSerialNo\":\"\",\"closedDate\":\"\",\"eventId\":\"ev-0mx9hqzxn0000-56aafc97-f019-41aa\",\"eventNo\":\"BNK-2026-000001\",\"closeEventId\":\"\",\"closeEventNo\":\"\",\"createdBy\":\"user-f049f80a-a4c9-4939-b832-cefe89bee8cf\",\"createdAt\":\"2026-12-05T07:00:00.000Z\",\"status\":\"open\",\"stateKey\":\"open\",\"statusLabel\":\"Şüpheli Alacakta\",\"amountMinor\":150000,\"amount\":1"
+ },
+ "liste": "{\"records\":[{\"id\":\"dbt-8d7df0b1-bb89-4ba2-b1f8-5a7fd68dc6ee\",\"accountId\":\"account-8219275a-5551-4675-a928-6041f986be80\",\"accountName\":\"Haziran Öğrencisi\",\"accountRefNo\":\"1\",\"date\":\"2026-12-02\",\"reason\":\"other\",\"reasonLabel\":\"Diğer\",\"note\":\"sonda\",\"chequeId\":\"\",\"chequeSerialNo\":\"\",\"closedDate\":\"\",\"eventId\":\"ev-0mx9hqzxn0000-56aafc97-f019-41aa\",\"eventNo\":\"BNK-2026-000001\",\"closeEventId\":\"\",\"closeEventNo\":\"\",\"createdBy\":\"user-f049f80a-a4c9-4939-b832-cefe89bee8cf\",\"createdAt\":\"2026-12-05T07:00:00.000Z\",\"status\":\"open\",\"stateKey\":\"open\",\"statusLabel\":\"Şüpheli Alacakta\",\"amountMinor\":150000,\"amount\":1500,\"collectedMinor\":60000,\"writtenOffMinor\":0,\"releasedMinor\":0,\"remainingMinor\":90000,\"provisionMinor\":0,\"provisionAddedMinor\":0,\"provisionReleasedMinor\":0,\"provisionUsedMinor\":0,\"lossMinor\":0,\"closedOn\":\"\",\"provisions\":[],\"writeOffs\":[],\"writeOff\":{\"anyMinor\":90000,\"today\":{\"date\":\"2026-12-05\",\"limitMinor\":90000,\"offerMinor\":90000,\"why\":\"remaining\",\"whyText\":\"kayıtta kalan şüpheli tutar\",\"s155\":false,\"s155Text\":\"\"},\"best\":{\"date\":\"2026-12-02\",\"limitMinor\":90000,\"offerMinor\":90000,\"why\":\"remaining\",\"whyText\":\"kayıtta kalan şüpheli tutar\",\"s155\":false,\"s155Text\":\"\"}}}],\"summary\":{\"count\":1,\"openCount\":1,\"openMinor\":90000,\"provisionMinor\":0,\"collectedMinor\":60000,\"writtenOffMinor\":0,\"releasedMinor\":0}}",
+ "quote-2026-12-01": "{\"recordId\":\"dbt-8d7df0b1-bb89-4ba2-b1f8-5a7fd68dc6ee\",\"date\":\"2026-12-01\",\"limitMinor\":0,\"offerMinor\":0,\"why\":\"closed\",\"whyText\":\"kayıt kapalı\",\"s155\":false,\"s155Text\":\"\",\"blocked\":\"before\",\"blockedText\":\"tarih şüpheli kaydın tarihinden (02.12.2026) önce\",\"today\":{\"date\":\"2026-12-05\",\"limitMinor\":90000,\"offerMinor\":90000,\"why\":\"remaining\",\"whyText\":\"kayıtta kalan şüpheli tutar\",\"s155\":false,\"s155Text\":\"\"},\"best\":{\"date\":\"2026-12-02\",\"limitMinor\":90000,\"offerMinor\":90000,\"why\":\"remaining\",\"whyText\":\"kayıtta kalan şüpheli tutar\",\"s155\":false,\"s155Text\":\"\"},\"anyMinor\":90000,\"balanceMinor\":180000}",
+ "quote-2026-12-02": "{\"recordId\":\"dbt-8d7df0b1-bb89-4ba2-b1f8-5a7fd68dc6ee\",\"date\":\"2026-12-02\",\"limitMinor\":90000,\"offerMinor\":90000,\"why\":\"remaining\",\"whyText\":\"kayıtta kalan şüpheli tutar\",\"s155\":false,\"s155Text\":\"\",\"blocked\":\"\",\"blockedText\":\"\",\"today\":{\"date\":\"2026-12-05\",\"limitMinor\":90000,\"offerMinor\":90000,\"why\":\"remaining\",\"whyText\":\"kayıtta kalan şüpheli tutar\",\"s155\":false,\"s155Text\":\"\"},\"best\":{\"date\":\"2026-12-02\",\"limitMinor\":90000,\"offerMinor\":90000,\"why\":\"remaining\",\"whyText\":\"kayıtta kalan şüpheli tutar\",\"s155\":false,\"s155Text\":\"\"},\"anyMinor\":90000,\"balanceMinor\":180000}",
+ "quote-2026-12-04": "{\"recordId\":\"dbt-8d7df0b1-bb89-4ba2-b1f8-5a7fd68dc6ee\",\"date\":\"2026-12-04\",\"limitMinor\":90000,\"offerMinor\":90000,\"why\":\"remaining\",\"whyText\":\"kayıtta kalan şüpheli tutar\",\"s155\":false,\"s155Text\":\"\",\"blocked\":\"\",\"blockedText\":\"\",\"today\":{\"date\":\"2026-12-05\",\"limitMinor\":90000,\"offerMinor\":90000,\"why\":\"remaining\",\"whyText\":\"kayıtta kalan şüpheli tutar\",\"s155\":false,\"s155Text\":\"\"},\"best\":{\"date\":\"2026-12-02\",\"limitMinor\":90000,\"offerMinor\":90000,\"why\":\"remaining\",\"whyText\":\"kayıtta kalan şüpheli tutar\",\"s155\":false,\"s155Text\":\"\"},\"anyMinor\":90000,\"balanceMinor\":180000}",
+ "mizan-2026-12-02": [
+  [
+   "120",
+   "Alıcılar (Müşteri Carileri)",
+   "0,00 TL",
+   "2.400,00 TL",
+   "1.500,00 TL",
+   "900,00 TL"
+  ],
+  [
+   "128",
+   "Şüpheli Ticari Alacaklar",
+   "0,00 TL",
+   "1.500,00 TL",
+   "0,00 TL",
+   "1.500,00 TL"
+  ]
+ ],
+ "mizan-2026-12-04": [
+  [
+   "120",
+   "Alıcılar (Müşteri Carileri)",
+   "0,00 TL",
+   "2.400,00 TL",
+   "1.500,00 TL",
+   "900,00 TL"
+  ],
+  [
+   "128",
+   "Şüpheli Ticari Alacaklar",
+   "0,00 TL",
+   "1.500,00 TL",
+   "600,00 TL",
+   "900,00 TL"
+  ]
+ ],
+ "mutabakat": {
+  "ok": true,
+  "kirmizi": []
+ }
+}

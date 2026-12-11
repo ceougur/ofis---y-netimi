@@ -1,0 +1,16 @@
+#!/bin/bash
+# D4a TUR 12 — komşu test koşusu (ders 10, 58). Kullanım: komsu.sh <kod kökü> <TZ> <ad>
+ROOT="$1"; TZV="$2"; AD="$3"
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a12
+cd "$ROOT" || exit 1
+{
+  grep -rlE 'companies/sirket-00[12]/reset|coreNote|devir-account-type|/api/workspace/overview"|cashOnly|money-lines' test --include='*.test.mjs'
+  ls test/sema-kapisi-bs7*.test.mjs test/devir-d4*.test.mjs test/devir-d3*.test.mjs
+  echo test/sirketler-217.test.mjs
+  echo test/yedek-220-inceleme.test.mjs
+  for f in lisans-servisi-izolasyonu platform-tasinabilirlik yazim-duzeni ci-kapi-listesi kanit-araci; do echo "test/$f.test.mjs"; done
+} | sort -u > "$S/komsu-liste-$AD.txt"
+mkdir -p /dev/shm/d4a12-tmp "$S/kanit"
+export TZ="$TZV" TMPDIR=/dev/shm/d4a12-tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR="$S/kanit"
+bash /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/yuk-kilit.sh node tools/kanit.mjs kos "d4a12-$AD" -- node --test --test-concurrency=1 $(cat "$S/komsu-liste-$AD.txt") > "$S/komsu-$AD.out" 2>&1
+echo "cikis $?" >> "$S/komsu-$AD.out"

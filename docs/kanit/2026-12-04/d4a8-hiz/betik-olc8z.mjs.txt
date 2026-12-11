@@ -1,0 +1,54 @@
+// D4a TUR 8 — İş 5 ek ölçüm: ön izlemenin bileşen zamanlaması (programın kendi 'zamanlama' alanı; plan-worker.mjs) — eski ↔ yeni, ön denetim bileşeninin payı.
+// Akış: taslaklar API ile silinir → ön izleme 3 kez (ham veri; yeni kodda KDV durdurması olur — süreye bakılır) → 2021-01'den 72 ay mahsup → ön izleme 3 kez.
+// Parola: OLCUM_PAROLA (geçici, bellekte; yalnız /dev/shm kopyasının admin satırına). Kullanım: OLCUM_PAROLA=<geçici> node olc8z.mjs <kod kökü> <veri kopyası> <çıktı.json>
+import { readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { DatabaseSync } from "node:sqlite";
+
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const [root, dir, outFile] = process.argv.slice(2);
+const PASS = process.env.OLCUM_PAROLA;
+if (!PASS) throw new Error("OLCUM_PAROLA yok");
+const load = () => readFileSync("/proc/loadavg", "utf8").trim().split(" ").slice(0, 3).join(" ");
+{
+  const { hashPassword } = await import(pathToFileURL(path.join(root, "server", "lib", "passwords.mjs")).href);
+  const db = new DatabaseSync(path.join(dir, "data", "destekofis.sqlite"));
+  const changed = db.prepare("UPDATE users SET password_hash = ? WHERE username = 'admin'").run(hashPassword(PASS)).changes;
+  db.close();
+  if (changed !== 1) throw new Error(`admin satırı ${changed}`);
+}
+const { createApp } = await import(pathToFileURL(path.join(root, "server", "app.mjs")).href);
+const { createClient } = await import(pathToFileURL(path.join(root, "test", "helpers.mjs")).href);
+const app = createApp({
+  dataDir: path.join(dir, "data"), backupDir: path.join(dir, "backups"), logLevel: "silent", scheduleBackups: false,
+  env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" },
+  startLicenseTimers: false, integrityScan: false, analysisWorker: false, now: "2027-01-10T12:00:00+03:00", moneyStrict: false,
+});
+const { port } = await app.listen(0, "127.0.0.1");
+const client = createClient(`http://127.0.0.1:${port}`);
+if ((await client.login("admin", PASS)).status !== 200) throw new Error("giriş");
+const body = res => (res.data && typeof res.data === "object" && res.data.ok === true ? res.data.data : res.data);
+const K = "2026-12-31";
+for (const { id } of app.store.all("SELECT id FROM invoices WHERE status = 'draft' AND issue_date <= ?", K)) await client.del(`/api/workspace/invoices/${id}`);
+const base = { company: "sirket-001", cutoff: K, option: "borc-alacak" };
+const preview = async () => {
+  const st = body(await client.post("/api/admin/devir/preview", base));
+  const deadline = Date.now() + 900_000;
+  let last;
+  while (Date.now() < deadline) {
+    last = body(await client.get(`/api/admin/devir/preview/${st.id}`));
+    if (last?.state && last.state !== "running") break;
+    await new Promise(res => setTimeout(res, 300));
+  }
+  return { state: last?.state, zamanlama: last?.result?.zamanlama || null, durdurur: (last?.result?.onDenetim?.durdurur || []).map(item => item.kod) };
+};
+const out = { kod: root, tz: process.env.TZ, load: load(), ham: [], mahsuplu: [] };
+for (let i = 0; i < 3; i += 1) out.ham.push(await preview());
+for (let i = 0; i < 72; i += 1) await client.post("/api/workspace/tax/vat-offset", { month: `${2021 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, "0")}` });
+for (let i = 0; i < 3; i += 1) out.mahsuplu.push(await preview());
+out.loadEnd = load();
+writeFileSync(outFile, JSON.stringify(out, null, 1));
+for (const tag of ["ham", "mahsuplu"]) for (const row of out[tag]) console.log(`${tag} ${row.state} onDenetim ${row.zamanlama?.onDenetim} toplam ${row.zamanlama?.toplam} durdurur ${row.durdurur.join(",")}`);
+console.log(`yük ${out.load} → ${out.loadEnd}`);
+await app.close();

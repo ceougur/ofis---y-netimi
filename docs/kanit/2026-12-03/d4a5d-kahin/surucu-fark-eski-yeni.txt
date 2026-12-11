@@ -1,0 +1,4 @@
+936c936
+< Ölçüm (olay döngüsü en çok, ms): rastgele-7 [UTC] 433 (koşu ; GET ledger ort 23 / en çok ) · s148b-kd3-kilidi-ac-etkin-fis-kilit-K [UTC] 427 (koşu ; GET ledger ort 7 / en çok ) · rastgele-2 [Europe/Istanbul] 416 (koşu ; GET ledger ort 28 / en çok ) · rastgele-1 [UTC] 356 (koşu ; GET ledger ort 32 / en çok ) · rastgele-3 [UTC] 354 (koşu ; GET ledger ort 29 / en çok )
+---
+> Ölçüm (olay döngüsü en çok, ms): rastgele-3 [UTC] 472 (koşu ; GET ledger ort 28 / en çok ) · rastgele-2 [UTC] 471 (koşu ; GET ledger ort 29 / en çok ) · rastgele-2 [Europe/Istanbul] 428 (koşu ; GET ledger ort 31 / en çok ) · rastgele-1 [UTC] 419 (koşu ; GET ledger ort 34 / en çok ) · s89-s53-kilitsiz-gecmis-yil [Europe/Istanbul] 375 (koşu ; GET ledger ort 5 / en çok )

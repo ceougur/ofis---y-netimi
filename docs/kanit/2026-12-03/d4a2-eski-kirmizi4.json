@@ -1,0 +1,43 @@
+{
+  "ad": "d4a2-eski-kirmizi4",
+  "komut": "env TZ=UTC node --test --test-name-pattern=190 / 360 YEŞİL|G-4 \\(veri tabanı\\) test/devir-d4a2-defter.test.mjs",
+  "commit": "f8427f47edab41b9e902f5eaac0f0414d7b6d633",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T04:25:16.557Z",
+  "sure_sn": 2.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 0,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz › kuru koşu: yeni yılın Mutabakat'ında 190 / 360 YEŞİL (KDV açılışı beklenen tutarlarda); kalan tek kırmızı opening:519 (BİLİNEN — lib/ledger-opening.mjs, D4a TUR 3'E)",
+      "konum": "test/devir-d4a2-defter.test.mjs:145:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz › G-4 (veri tabanı): Ocak iadesinin ≤K asıl faturası (K'de kapalı) archive_refs'te — yıl, belge no, tarih, eski hedef",
+      "konum": "test/devir-d4a2-defter.test.mjs:160:3",
+      "hata": "no such table: archive_refs"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a2d/kanit/2026-12-03/d4a2-eski-kirmizi4.log",
+  "klasor": "/dev/shm/d4a2d-eski",
+  "ham_cikti_sha256": "82e9f59be7a00a6a5978bc4479aceeb01d58ef42ff780eb03ec8250907b36036",
+  "ham_cikti_bayt": 3526
+}

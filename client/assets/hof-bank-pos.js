@@ -781,15 +781,20 @@
     const saved = await definePos();
     if (saved) await bank.reloadView();
   }
+  // 2.5.2 BKT-1 (kullanıcı 30.11.2026; komşu taraması): POS Satışları'nın Başlangıç / Bitiş kutuları elle yazılırken ara yıllarda (0002, 0020, 0202) liste istenmez
+  // — tam tarihte, Enter'da ya da kutudan çıkınca (çubuk zaten korunuyordu: hof-bank.js render).
+  const applySalesFilter = filter => {
+    state.salesFilter[filter.dataset.posFilter] = filter.value;
+    state.sales = null;
+    bank.rerender();
+    return reloadTab();
+  };
+  const salesDates = HOF.dateEntry(document, '.hof-bank-modal input[data-pos-filter="from"], .hof-bank-modal input[data-pos-filter="to"]', applySalesFilter);
   document.addEventListener("change", event => {
     if (!event.target.closest?.(".hof-bank-modal")) return;
+    if (salesDates.owns(event.target)) return;
     const filter = event.target.closest("[data-pos-filter]");
-    if (filter) {
-      state.salesFilter[filter.dataset.posFilter] = filter.value;
-      state.sales = null;
-      bank.rerender();
-      return reloadTab();
-    }
+    if (filter) return applySalesFilter(filter);
     if (event.target.matches("[data-pos-month]")) {
       state.month = event.target.value || HOF.localToday().slice(0, 7);
       state.commission = null;

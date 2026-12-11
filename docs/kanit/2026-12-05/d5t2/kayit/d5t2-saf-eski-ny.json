@@ -1,0 +1,158 @@
+{
+  "ad": "d5t2-saf-eski-ny",
+  "komut": "node --test /dev/shm/d5t2-eski/test/devir-d5t2-saf.test.mjs",
+  "commit": "d31bd496ccc82ce109def63a0cb7da4e8960d1c9",
+  "dal": "worktree-agent-a7d92c4a2743f87d9",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T07:30:05.291Z",
+  "sure_sn": 0.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 88,
+    "gecen": 26,
+    "basarisiz": 62,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 62 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D5 TUR 2 saf — yenilemenin aşamaları adıyla › aşama basladi genel cümleye düşmez",
+      "konum": "test/devir-d5t2-saf.test.mjs:68:5",
+      "hata": "basladi (beklenen Sürüyor, gelen Sürüyor)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — yenilemenin aşamaları adıyla › aşama oturum genel cümleye düşmez",
+      "konum": "test/devir-d5t2-saf.test.mjs:68:5",
+      "hata": "oturum (beklenen Sürüyor, gelen Sürüyor)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — yenilemenin aşamaları adıyla › aşama bitir genel cümleye düşmez",
+      "konum": "test/devir-d5t2-saf.test.mjs:68:5",
+      "hata": "bitir (beklenen Sürüyor, gelen Sürüyor)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — yenilemenin aşamaları adıyla › aşama kopya genel cümleye düşmez",
+      "konum": "test/devir-d5t2-saf.test.mjs:68:5",
+      "hata": "kopya (beklenen Sürüyor, gelen Sürüyor)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — yenilemenin aşamaları adıyla › aşama plan genel cümleye düşmez",
+      "konum": "test/devir-d5t2-saf.test.mjs:68:5",
+      "hata": "plan (beklenen Sürüyor, gelen Sürüyor)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — yenilemenin aşamaları adıyla › aşama arsiv genel cümleye düşmez",
+      "konum": "test/devir-d5t2-saf.test.mjs:68:5",
+      "hata": "arsiv (beklenen Sürüyor, gelen Sürüyor)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — yenilemenin aşamaları adıyla › aşama yeni-yil genel cümleye düşmez",
+      "konum": "test/devir-d5t2-saf.test.mjs:68:5",
+      "hata": "yeni-yil (beklenen Sürüyor, gelen Sürüyor)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — yenilemenin aşamaları adıyla › aşama degismez genel cümleye düşmez",
+      "konum": "test/devir-d5t2-saf.test.mjs:68:5",
+      "hata": "degismez (beklenen Sürüyor, gelen Sürüyor)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — yenilemenin aşamaları adıyla › aşama yenile-fark genel cümleye düşmez",
+      "konum": "test/devir-d5t2-saf.test.mjs:68:5",
+      "hata": "yenile-fark (beklenen Sürüyor, gelen Sürüyor)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — yenilemenin aşamaları adıyla › aşama yenile-onceki-plan genel cümleye düşmez",
+      "konum": "test/devir-d5t2-saf.test.mjs:68:5",
+      "hata": "yenile-onceki-plan (beklenen Sürüyor, gelen Sürüyor)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — yenilemenin aşamaları adıyla › aşama yenile-yeni-yil genel cümleye düşmez",
+      "konum": "test/devir-d5t2-saf.test.mjs:68:5",
+      "hata": "yenile-yeni-yil (beklenen Sürüyor, gelen Sürüyor)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — yenilemenin aşamaları adıyla › aşama yenile-takas-kapat genel cümleye düşmez",
+      "konum": "test/devir-d5t2-saf.test.mjs:68:5",
+      "hata": "yenile-takas-kapat (beklenen Sürüyor, gelen Sürüyor)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — yenilemenin aşamaları adıyla › aşama yenile-takas-eski-arsiv genel cümleye düşmez",
+      "konum": "test/devir-d5t2-saf.test.mjs:68:5",
+      "hata": "yenile-takas-eski-arsiv (beklenen Sürüyor, gelen Sürüyor)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — yenilemenin aşamaları adıyla › aşama yenile-takas-arsiv genel cümleye düşmez",
+      "konum": "test/devir-d5t2-saf.test.mjs:68:5",
+      "hata": "yenile-takas-arsiv (beklenen Sürüyor, gelen Sürüyor)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — yenilemenin aşamaları adıyla › aşama yenile-takas-canli genel cümleye düşmez",
+      "konum": "test/devir-d5t2-saf.test.mjs:68:5",
+      "hata": "yenile-takas-canli (beklenen Sürüyor, gelen Sürüyor)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — yenilemenin aşamaları adıyla › bilinmeyen aşama iç adı göstermez",
+      "konum": "test/devir-d5t2-saf.test.mjs:75:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'Sürüyor' (beklenen Devri Yenileme Sürüyor, gelen Sürüyor)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — yenilemenin aşamaları adıyla › yoklama: oturum 15 sn / gizli 60 sn; bitirme sürerken devrin aralığı",
+      "konum": "test/devir-d5t2-saf.test.mjs:76:3",
+      "hata": "hof-devir.js saf kısmında yenileYoklamaAraligi yok · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — Türkçe yönelme eki › 1'e",
+      "konum": "test/devir-d5t2-saf.test.mjs:88:32",
+      "hata": "hof-devir.js saf kısmında yonelmeEki yok · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — Türkçe yönelme eki › 2'ye",
+      "konum": "test/devir-d5t2-saf.test.mjs:88:32",
+      "hata": "hof-devir.js saf kısmında yonelmeEki yok · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — Türkçe yönelme eki › 3'e",
+      "konum": "test/devir-d5t2-saf.test.mjs:88:32",
+      "hata": "hof-devir.js saf kısmında yonelmeEki yok · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — Türkçe yönelme eki › 4'e",
+      "konum": "test/devir-d5t2-saf.test.mjs:88:32",
+      "hata": "hof-devir.js saf kısmında yonelmeEki yok · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — Türkçe yönelme eki › 5'e",
+      "konum": "test/devir-d5t2-saf.test.mjs:88:32",
+      "hata": "hof-devir.js saf kısmında yonelmeEki yok · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — Türkçe yönelme eki › 6'ya",
+      "konum": "test/devir-d5t2-saf.test.mjs:88:32",
+      "hata": "hof-devir.js saf kısmında yonelmeEki yok · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — Türkçe yönelme eki › 7'ye",
+      "konum": "test/devir-d5t2-saf.test.mjs:88:32",
+      "hata": "hof-devir.js saf kısmında yonelmeEki yok · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — Türkçe yönelme eki › 8'e",
+      "konum": "test/devir-d5t2-saf.test.mjs:88:32",
+      "hata": "hof-devir.js saf kısmında yonelmeEki yok · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d5t2/kanit/2026-12-05/d5t2-saf-eski-ny.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7d92c4a2743f87d9",
+  "ham_cikti_sha256": "ad064993900c6a5d01b4ed70cb5925321bf5f22704499240ebaa720a7317ad50",
+  "ham_cikti_bayt": 77193
+}

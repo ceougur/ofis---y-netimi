@@ -1,0 +1,32 @@
+{
+  "ad": "d4a2345-surucu-yeni-3",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo s143b-kd2-hesapsiz-pos-devir-kapanisli,s144-kd3-pos-iadesi-tahsilati-azaltir,s145-kd3-kart-kapat-belge-tarihi,s146a-kd3-bm5-k-sonrasi-kart-kapat-devirli,s146b-kd3-bm5-k-sonrasi-kart-kapat-devirsiz,s147-kd3-uzman-ilk-kabul-raporlar,s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi,s148b-kd3-kilidi-ac-etkin-fis-kilit-K,s149a-kd3-st51-bakiye-sifir-sadece-bakiye,s149b-kd3-st51-bakiye-sifir-borc-alacak,s149c-kd3-st51-bakiye-sifir-devirsiz,s150-kd3-stok-urun-urun-devir,s151-kd3-evrak-yon-durum-devir,s152-kd3-bm6-odeme-kalemi-devir,s153-kd3-kalemsiz-iade-miktari,s155-kd3-devri-yenile-st21 --tz UTC,Europe/Istanbul --paralel 2 --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-d4a2345/surucu-yeni-3",
+  "commit": "f4cc65fa450ed4fdb46a1ee026fbccab3f736175",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T19:53:06.905Z",
+  "sure_sn": 70.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2140,
+    "gecen": 2056,
+    "basarisiz": 78,
+    "iptal": 0,
+    "atlanan": 6
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 78 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-d4a2345/kanit/2026-12-03/d4a2345-surucu-yeni-3.log",
+  "klasor": "/dev/shm/sa-d4a2345",
+  "ham_cikti_sha256": "28a8b3e543db13862b8683d21da9c3309ea8c4c0d3e13a61ca778cce03d3aafa",
+  "ham_cikti_bayt": 30727
+}

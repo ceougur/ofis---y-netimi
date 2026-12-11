@@ -1,0 +1,28 @@
+# D4a TUR 14 — komşu tablosu (dosya adlarıyla, iki TZ, son kod). Kullanım: python3 -I komsu-tablo.py
+import subprocess, re
+D = "/tmp/claude-0/s/464153500745/scratchpad/d4a14"
+K = "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab05874101f8cbaaa/docs/kanit/2026-12-05/d4a14-kanit"
+parts = ["devir-p00", "devir-p01", "devir-p02", "devir-p03", "diger-p4"]
+def parse(p, log):
+    out = subprocess.run(["python3", "-I", D + "/dosya-say.py", D + "/komsu/" + p, f"{K}/{log}.log"], capture_output=True, text=True).stdout
+    d = {}
+    for l in out.splitlines():
+        m = re.match(r"^\| (\S+) \| (\d+) / (\d+) \|$", l)
+        if m: d[m.group(1)] = (int(m.group(2)), int(m.group(3)))
+    return d
+tot = [0, 0, 0, 0]; n = 0
+print("| parça | dosya | UTC (son kod) geçen / başarısız | İstanbul geçen / başarısız | not |")
+print("|---|---|---|---|---|")
+for p in parts:
+    u = parse(p, f"d4a14-komsu-{p}-UTC-son"); i = parse(p, f"d4a14-komsu-{p}-Europe_Istanbul")
+    for f in open(D + "/komsu/" + p).read().split():
+        n += 1
+        a = u.get(f, (0, 0)); b = i.get(f, (0, 0))
+        tot[0] += a[0]; tot[1] += a[1]; tot[2] += b[0]; tot[3] += b[1]
+        note = ""
+        if re.search(r"mutabakat|guvenilirlik", f): note = "DERS 60"
+        elif re.search(r"lisans-servisi|platform-tasin|yazim-duzeni|ci-kapi|kanit-araci", f): note = "kaynak tarayıcı (ders 58)"
+        elif "d4a14" in f: note = "YENİ (bu tur)"
+        elif "d4a11-yaslandirma" in f: note = "bilerek değişti (S10)"
+        print(f"| {p} | {f} | {a[0]} / {a[1]} | {b[0]} / {b[1]} | {note} |")
+print(f"| TOPLAM | {n} dosya | {tot[0]} / {tot[1]} | {tot[2]} / {tot[3]} | |")

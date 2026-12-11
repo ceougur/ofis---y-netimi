@@ -1,0 +1,54 @@
+TAP version 13
+# (node:9081) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9081) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizle aynı
+    # Subtest: ön koşul (veri tabanı): devir satırları var — devir kartı, devir evrak olayı, devir cari satırı
+    ok 1 - ön koşul (veri tabanı): devir satırları var — devir kartı, devir evrak olayı, devir cari satırı
+      ---
+      duration_ms: 1.252788
+      type: 'test'
+      ...
+    # Subtest: her süzgeçte: süzgeçli maddelerin her biri süzgeçsiz türetmedeki aynı kimlikli maddeyle birebir; devir maddeleri süzgeçte görünür
+    not ok 2 - her süzgeçte: süzgeçli maddelerin her biri süzgeçsiz türetmedeki aynı kimlikli maddeyle birebir; devir maddeleri süzgeçte görünür
+      ---
+      duration_ms: 13.664805
+      type: 'test'
+      location: '/dev/shm/d4a4-eski/mut/test/devir-d4a4-kapi.test.mjs:72:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        yalnız cariler: account:devir-2026-kalem-line:aentry-2e2f18bc-a4fa-4ffb-a6ce-bbf714d4cf4e süzgeçsizdekiyle aynı değil
+         süzgeçli: {"id":"account:devir-2026-kalem-line:aentry-2e2f18bc-a4fa-4ffb-a6ce-bbf714d4cf4e","date":"2027-01-01","source":"Cari (borç yaz)","text":"Devir: Borç Yaz (05.12.2026)","lines":[["120","","account-416cefe2-9bb5-4621-97b3-7cc4a28d0ae1",600000,0],["602","602.90","",0,600000]]}
+         süzgeçsiz: {"id":"account:devir-2026-kalem-line:aentry-2e2f18bc-a4fa-4ffb-a6ce-bbf714d4cf4e","date":"2027-01-01","source":"Cari (borç yaz)","text":"Devir: Borç Yaz (05.12.2026)","lines":[["120","","account-416cefe2-9bb5-4621-97b3-7cc4a28d0ae1",600000,0],["519","","",0,600000]]}
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a4-eski/mut/test/devir-d4a4-kapi.test.mjs:86:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 1 - D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizle aynı
+  ---
+  duration_ms: 3966.247036
+  type: 'suite'
+  location: '/dev/shm/d4a4-eski/mut/test/devir-d4a4-kapi.test.mjs:19:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4535.141181

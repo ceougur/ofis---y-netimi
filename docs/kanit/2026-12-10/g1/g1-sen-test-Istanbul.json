@@ -1,0 +1,32 @@
+{
+  "ad": "g1-sen-test-Istanbul",
+  "komut": "node --test test/kta2-g1-252.test.mjs",
+  "commit": "854c93ef1d6d72e3f3a99f8c21a80f56060a39b5",
+  "dal": "worktree-agent-a3ca6cf092180ad48",
+  "kirli": 0,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T12:10:11.239Z",
+  "sure_sn": 9.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 9,
+    "gecen": 9,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/g1/kanit/2026-12-10/g1-sen-test-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a3ca6cf092180ad48",
+  "ham_cikti_sha256": "c2f5f9619e50efc472895ab36471b494cad14cbf9fdadfbc9744a0defd1170b0",
+  "ham_cikti_bayt": 4514
+}

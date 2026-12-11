@@ -1,0 +1,32 @@
+{
+  "ad": "ktb-yeni-Eur",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=2 test/devir-ktb-sirayla-mahsup.test.mjs test/devir-d4a8-kdv-mahsup.test.mjs test/devir-ktb-tur11-kabul.test.mjs test/devir-ktb-o2-iki-sirket.test.mjs test/devir-ktb-kilit-cari.test.mjs",
+  "commit": "0e96a09a34de391f4e4255d7a230635d425778f6",
+  "dal": "worktree-agent-a0d63a48de412f5ec",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T03:38:15.445Z",
+  "sure_sn": 17.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 26,
+    "gecen": 26,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ktb/kanit/2026-12-10/ktb-yeni-Eur.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0d63a48de412f5ec",
+  "ham_cikti_sha256": "e609288ee3b6b1026cfb00c82e0095c3f7b2ca66f5792b4e7bf351aca1d8a7c4",
+  "ham_cikti_bayt": 13387
+}

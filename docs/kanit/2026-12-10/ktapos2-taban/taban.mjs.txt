@@ -1,0 +1,17 @@
+// KTA-POS2 keşif 0: tabanda kayıt / stok POS'u ön izlemede ne diyor (durdurur + ileti AYNEN) ve kuru koşu. Kullanım: KTAPOS2_KOK=<kök> TZ=... node taban.mjs
+const { bootDunya, previewOf, K } = await import("./dunya.mjs");
+const out = [];
+for (const durum of ["kayit", "stok"]) for (const tur of ["banka", "kurulus"]) for (const valor of ["gec", "once"]) {
+  const { side } = await bootDunya(durum, tur, valor);
+  try {
+    const items = side.store.all("SELECT s.kind, s.gross_minor AS gross, s.tax_kind AS taxKind, (SELECT group_concat(i.status || ':' || i.value_date || ':' || COALESCE(i.settled_on,''), ',') FROM pos_items i WHERE i.sale_id = s.id) AS items FROM pos_sales s").map(r => ({ ...r }));
+    const preview = await previewOf(side.api, {});
+    const stops = preview.result?.onDenetim?.durdurur || [];
+    const pos = stops.filter(row => /^pos/.test(row.kod)).map(row => ({ kod: row.kod, baslik: row.baslik, neOldu: row.neOldu, neden: row.neden, neYapmali: row.neYapmali, nereye: row.nereye }));
+    const dry = await side.api.post("/api/admin/devir/uygula-dene", { company: "sirket-001", cutoff: K, option: "borc-alacak", previewId: preview.id });
+    out.push({ durum, tur, valor, TZ: process.env.TZ, satislar: items, onIzleme: preview.state, durdurur: stops.map(row => row.kod), pos, kuruKosu: { status: dry.status, kod: dry.data?.code || dry.code || "", ileti: String(dry.data?.message || dry.error || "").slice(0, 200) } });
+  } finally {
+    await side.server.close().catch(() => {});
+  }
+}
+console.log(JSON.stringify(out, null, 1));

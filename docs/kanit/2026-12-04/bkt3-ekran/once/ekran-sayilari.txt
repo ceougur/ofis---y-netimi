@@ -1,0 +1,21 @@
+VERİ TABANI (bugün 2026-12-04): Excel açılışı 450, karttan tahsilat 200, cari tahsilatı 100
+LİSTE (Bugün) kart: ₺300,00 Tahsilat · Bugün · 04.12.2026 · 2 cari | ipucu: Nakit ₺300,00 · POS ₺0,00 · Havale / EFT ₺0,00 · Çek ₺0,00 · Senet ₺0,00 · Önceden Ödenen (Açılış) ₺450,00 (tahsilata dahil değil)
+  satır: 1 Excel Veli A Grubu › 1. Sınıf · 0533 777 30 01 ₺1.200,00 ₺500,00 ₺700,00 Borçlu ₺200,00 Nakit ₺200,00 Önceden Ödenen (Açılış) ₺300,00 ₺700,00 1 kart 05.12.2027 · sıradaki taksit
+  satır: 2 Nakit Naci A Grubu · 0532 777 40 99 ₺0,00 ₺100,00 ₺100,00 Alacaklı ₺100,00 Nakit ₺100,00 —
+  satır: 3 Açılış Ayşe Grupsuz · 0533 777 30 02 ₺600,00 ₺150,00 ₺450,00 Borçlu ₺0,00 Önceden Ödenen (Açılış) ₺150,00 ₺450,00 1 kart 05.11.2027 · sıradaki taksit
+DERS 57 (Liste): {"kart":{"font":"\"DM Sans\"","size":"20px","weight":"700","height":82,"border":"1px"},"komsu":{"font":"\"DM Sans\"","size":"20px","weight":"700","height":82,"border":"1px"}}
+LİSTE (Bugün · Bu Dönemde Ödeme Yapanlar) kart: ₺300,00 Tahsilat · Bugün · 04.12.2026 · 2 cari; satır sayısı 2: 1 Excel Veli | 2 Nakit Naci
+GRUP ÖZETİ (Bugün, işaretsiz) kart: ₺750,00 Tahsilat · Bugün · 04.12.2026 · 3 cari
+  ▸A Grubu 2 ₺600,00 Borçlu ₺700,00 ₺0,00 0 ₺600,00 ₺300,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺300,00
+  › 1. Sınıf1₺700,00Borçlu₺700,00₺0,000₺500,00₺200,00₺0,00₺0,00₺0,00₺0,00₺300,00
+  › Alt Grupsuz1₺100,00Alacaklı₺0,00₺0,000₺100,00₺100,00₺0,00₺0,00₺0,00₺0,00₺0,00
+  Grupsuz 1 ₺450,00 Borçlu ₺450,00 ₺0,00 0 ₺150,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺150,00
+  TOPLAM 3 ₺1.050,00 Borçlu ₺1.150,00 ₺0,00 0 ₺750,00 ₺300,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺450,00
+DERS 57 (Grup Özeti): {"kart":{"font":"\"DM Sans\"","size":"20px","weight":"700","height":82,"border":"1px"},"komsu":{"font":"\"DM Sans\"","size":"20px","weight":"700","height":82,"border":"1px"}}
+GRUP ÖZETİ (Bugün, işaretli) kart: ₺600,00 Tahsilat · Bugün · 04.12.2026 · 2 cari
+  ▸A Grubu 2 ₺600,00 Borçlu ₺700,00 ₺0,00 0 ₺600,00 ₺300,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺300,00
+  › 1. Sınıf1₺700,00Borçlu₺700,00₺0,000₺500,00₺200,00₺0,00₺0,00₺0,00₺0,00₺300,00
+  › Alt Grupsuz1₺100,00Alacaklı₺0,00₺0,000₺100,00₺100,00₺0,00₺0,00₺0,00₺0,00₺0,00
+  TOPLAM 2 ₺600,00 Borçlu ₺700,00 ₺0,00 0 ₺600,00 ₺300,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺300,00
+390 px LİSTE kart: ₺300,00 Tahsilat · Bugün · 04.12.2026 · 2 cari; yatay taşma 0 px
+390 px GRUP ÖZETİ kart: ₺750,00 Tahsilat · Bugün · 04.12.2026 · 3 cari

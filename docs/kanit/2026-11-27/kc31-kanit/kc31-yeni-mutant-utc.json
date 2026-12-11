@@ -1,0 +1,32 @@
+{
+  "ad": "kc31-yeni-mutant-utc",
+  "komut": "python3 -I docs/kanit/2026-11-27/kc31-arac/yeni-mutant.py test/bagimsiz/cari",
+  "commit": "c406e7bde4368219f461a53a9449bb56fdc327a1",
+  "dal": "worktree-agent-a3483f24f8cf5f9fd",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-27T16:35:12.347Z",
+  "sure_sn": 0.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 21,
+    "gecen": 21,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc31-kanit/2026-11-27/kc31-yeni-mutant-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a3483f24f8cf5f9fd",
+  "ham_cikti_sha256": "f725dbfdde1e92bd0240c75bdf4ade56257441297f0d3d476d79871d5b5d262e",
+  "ham_cikti_bayt": 3622
+}

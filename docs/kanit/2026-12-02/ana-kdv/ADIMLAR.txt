@@ -1,0 +1,41 @@
+15:36 PARÇA A başladı · yük 3.20 2.83 3.62
+15:37 kdv-yk-UTC çıkış 0
+15:37 kdv-e2e-UTC çıkış 0
+15:38 kdv-komsu-UTC çıkış 0
+15:38 kdv-uretim-UTC çıkış 0
+15:38 kdv-uretim-UTC bsecenek-UTC.txt ile FARKLI (kdv-uretim-UTC.fark)
+15:38 kdv-yk-Istanbul çıkış 0
+15:39 kdv-e2e-Istanbul çıkış 0
+15:40 kdv-komsu-Istanbul çıkış 0
+15:40 kdv-uretim-Istanbul çıkış 0
+15:40 kdv-uretim-Istanbul bsecenek-UTC.txt ile FARKLI (kdv-uretim-Istanbul.fark)
+15:40 PARÇA A bitti
+15:40 PARÇA C başladı · yük 5.67 4.64 4.20
+15:41 kdv-t2t-yk-UTC çıkış 0
+15:42 kdv-t2t-rastgele-UTC çıkış 0
+15:42 kdv-t1t-yk-UTC çıkış 0
+15:43 kdv-t1t-rastgele-UTC çıkış 0
+15:43 kdv-t2t-yk-Istanbul çıkış 0
+15:44 kdv-t2t-rastgele-Istanbul çıkış 0
+15:44 kdv-t1t-yk-Istanbul çıkış 0
+15:45 kdv-t1t-rastgele-Istanbul çıkış 0
+15:45 kdv-t2t-e2e-UTC çıkış 0
+15:46 kdv-t1t-e2e-UTC çıkış 0
+15:46 PARÇA C bitti
+15:46 BITTI A C
+15:48 PARÇA B başladı · yük 1.63 3.45 3.88
+15:55 kdv-rastgele-UTC çıkış 0
+16:05 kdv-rastgele-Istanbul çıkış 0
+16:05 PARÇA B bitti
+16:05 PARÇA D başladı · yük 1.52 1.75 2.48
+16:06 kdv-komsu-e2e-senaryo-kdv-mahsup-sonrasi-251 çıkış 0
+16:07 kdv-komsu-e2e-senaryo-kdv-zincir-251 çıkış 0
+16:07 kdv-komsu-e2e-senaryo-kdv-devreden-251 çıkış 0
+16:07 kdv-komsu-e2e-senaryo-kdv-donemi-250 çıkış 0
+16:08 kdv-komsu-e2e-senaryo-ui251-gorunum çıkış 0
+16:09 kdv-komsu-e2e-senaryo-defter-243 çıkış 0
+16:09 kdv-komsu-e2e-senaryo-c7b-kabul-250 çıkış 0
+16:09 kdv-komsu-e2e-senaryo-mobil-247 çıkış 0
+16:15 kdv-komsu-e2e-senaryo-banka-210 çıkış 0
+16:15 PARÇA D bitti
+16:15 BITTI B D

@@ -1,0 +1,38 @@
+{
+  "ad": "d5-eski-e2e-v251-ist",
+  "komut": "node test/e2e/senaryo-d5-v251-devir-252.mjs",
+  "commit": "660b0960ab05a6b181e63044602aef8072ae98a6",
+  "dal": "worktree-agent-a56c8e16f02901553",
+  "kirli": 18,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T19:46:50.166Z",
+  "sure_sn": 25.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 4,
+    "gecen": 3,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "beklenmeyen: page.waitForSelector: Timeout 20000ms exceeded.",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-04/d5-eski-e2e-v251-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a56c8e16f02901553",
+  "ham_cikti_sha256": "c771d03afa4169ba3928e48ca7b5c492c85c07653a8fcff77345f083e6ba6264",
+  "ham_cikti_bayt": 686
+}

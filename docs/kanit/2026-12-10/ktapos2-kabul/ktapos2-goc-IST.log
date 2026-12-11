@@ -1,0 +1,50 @@
+TAP version 13
+# (node:27264) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-POS2 — göç 67 (yeni dosya)
+    # Subtest: son göç 67; adı; sütunlar NOT NULL DEFAULT '' ve dizinler kısmi
+    ok 1 - son göç 67; adı; sütunlar NOT NULL DEFAULT '' ve dizinler kısmi
+      ---
+      duration_ms: 1.861608
+      type: 'test'
+      ...
+    1..1
+ok 1 - KTA-POS2 — göç 67 (yeni dosya)
+  ---
+  duration_ms: 537.252157
+  type: 'suite'
+  ...
+# Subtest: KTA-POS2 — göç 67: v2.4.4 → v2.5.1'in GERÇEK kodundan dosya zincirleme göçle açılır; satırlar, Mutabakat, POS ve stok okumaları değişmez
+    # Subtest: göç zinciri v2.5.1'in sürümünden (54) 67'ye; şema yeni dosyayla aynı
+    ok 1 - göç zinciri v2.5.1'in sürümünden (54) 67'ye; şema yeni dosyayla aynı
+      ---
+      duration_ms: 0.568443
+      type: 'test'
+      ...
+    # Subtest: eski satırlar: sayılar aynı, yeni sütunlar '' (iz değil, taban yok); bekleyen POS kayıtları aynı
+    ok 2 - eski satırlar: sayılar aynı, yeni sütunlar '' (iz değil, taban yok); bekleyen POS kayıtları aynı
+      ---
+      duration_ms: 0.331348
+      type: 'test'
+      ...
+    # Subtest: Mutabakat yeşil (v2.5.1'de de yeşildi); Stok Listesi ve kayıt tahsilatları göçten etkilenmez (süzgeç '' satırları dışlamaz)
+    ok 3 - Mutabakat yeşil (v2.5.1'de de yeşildi); Stok Listesi ve kayıt tahsilatları göçten etkilenmez (süzgeç '' satırları dışlamaz)
+      ---
+      duration_ms: 27.66449
+      type: 'test'
+      ...
+    1..3
+ok 2 - KTA-POS2 — göç 67: v2.4.4 → v2.5.1'in GERÇEK kodundan dosya zincirleme göçle açılır; satırlar, Mutabakat, POS ve stok okumaları değişmez
+  ---
+  duration_ms: 315.647643
+  type: 'suite'
+  ...
+1..2
+# tests 4
+# suites 2
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1200.395925

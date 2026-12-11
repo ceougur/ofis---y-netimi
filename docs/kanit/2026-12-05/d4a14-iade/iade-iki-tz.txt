@@ -1,0 +1,32 @@
+== sale UTC
+DEVIRSIZ AF ["16.12.2026 | IAD2026000000001 | Borç (Satıştan İade) | Peşin İade Carisi | 16.12.2026 | 120,00 TL | 120,00 TL |  | 1–30 Gün"] [["Açık Alacak","0,00 TL"],["Açık Borç","120,00 TL"]]
+DEVIRSIZ YAS []
+DEVIRSIZ KART {"debit":240,"credit":360,"balance":-120,"collected":240,"planTotal":0,"planRemaining":0,"overdue":0,"overdueCount":0,"overdueInstallments":0,"overdueDebt":0,"overdueDebtCount":0,"overdueSince":"","doubtfulQueue":0,"promiseUntil":"","promiseActive":false}
+devir done
+DEVIRLI AF [] [["Açık Alacak","0,00 TL"],["Açık Borç","0,00 TL"]]
+DEVIRLI YAS []
+DEVIRLI KART {"debit":240,"credit":360,"balance":-120,"collected":0,"planTotal":0,"planRemaining":0,"overdue":0,"overdueCount":0,"overdueInstallments":0,"overdueDebt":0,"overdueDebtCount":0,"overdueSince":"","doubtfulQueue":0,"promiseUntil":"","promiseActive":false}
+== sale Europe/Istanbul
+DEVIRSIZ AF ["16.12.2026 | IAD2026000000001 | Borç (Satıştan İade) | Peşin İade Carisi | 16.12.2026 | 120,00 TL | 120,00 TL |  | 1–30 Gün"] [["Açık Alacak","0,00 TL"],["Açık Borç","120,00 TL"]]
+DEVIRSIZ YAS []
+DEVIRSIZ KART {"debit":240,"credit":360,"balance":-120,"collected":240,"planTotal":0,"planRemaining":0,"overdue":0,"overdueCount":0,"overdueInstallments":0,"overdueDebt":0,"overdueDebtCount":0,"overdueSince":"","doubtfulQueue":0,"promiseUntil":"","promiseActive":false}
+devir done
+DEVIRLI AF [] [["Açık Alacak","0,00 TL"],["Açık Borç","0,00 TL"]]
+DEVIRLI YAS []
+DEVIRLI KART {"debit":240,"credit":360,"balance":-120,"collected":0,"planTotal":0,"planRemaining":0,"overdue":0,"overdueCount":0,"overdueInstallments":0,"overdueDebt":0,"overdueDebtCount":0,"overdueSince":"","doubtfulQueue":0,"promiseUntil":"","promiseActive":false}
+== purchase UTC
+DEVIRSIZ AF ["16.12.2026 | FIS2026000000001 | Alacak (Alıştan İade) | Peşin İade Carisi | 16.12.2026 | 120,00 TL | 120,00 TL |  | 1–30 Gün"] [["Açık Alacak","120,00 TL"],["Açık Borç","0,00 TL"]]
+DEVIRSIZ YAS ["Peşin İade Carisi |  | 120,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 120,00 TL |  | 0,00 TL | 120,00 TL"]
+DEVIRSIZ KART {"debit":360,"credit":240,"balance":120,"collected":0,"planTotal":0,"planRemaining":0,"overdue":0,"overdueCount":0,"overdueInstallments":0,"overdueDebt":120,"overdueDebtCount":1,"overdueSince":"2026-12-16","doubtfulQueue":0,"promiseUntil":"","promiseActive":false}
+devir done
+DEVIRLI AF [] [["Açık Alacak","0,00 TL"],["Açık Borç","0,00 TL"]]
+DEVIRLI YAS ["Peşin İade Carisi | 20 | 0,00 TL | 120,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 120,00 TL |  | 120,00 TL | 120,00 TL"]
+DEVIRLI KART {"debit":360,"credit":240,"balance":120,"collected":0,"planTotal":0,"planRemaining":0,"overdue":0,"overdueCount":0,"overdueInstallments":0,"overdueDebt":120,"overdueDebtCount":1,"overdueSince":"2026-12-16","doubtfulQueue":0,"promiseUntil":"","promiseActive":false}
+== purchase Europe/Istanbul
+DEVIRSIZ AF ["16.12.2026 | FIS2026000000001 | Alacak (Alıştan İade) | Peşin İade Carisi | 16.12.2026 | 120,00 TL | 120,00 TL |  | 1–30 Gün"] [["Açık Alacak","120,00 TL"],["Açık Borç","0,00 TL"]]
+DEVIRSIZ YAS ["Peşin İade Carisi |  | 120,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 120,00 TL |  | 0,00 TL | 120,00 TL"]
+DEVIRSIZ KART {"debit":360,"credit":240,"balance":120,"collected":0,"planTotal":0,"planRemaining":0,"overdue":0,"overdueCount":0,"overdueInstallments":0,"overdueDebt":120,"overdueDebtCount":1,"overdueSince":"2026-12-16","doubtfulQueue":0,"promiseUntil":"","promiseActive":false}
+devir done
+DEVIRLI AF [] [["Açık Alacak","0,00 TL"],["Açık Borç","0,00 TL"]]
+DEVIRLI YAS ["Peşin İade Carisi | 20 | 0,00 TL | 120,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 120,00 TL |  | 120,00 TL | 120,00 TL"]
+DEVIRLI KART {"debit":360,"credit":240,"balance":120,"collected":0,"planTotal":0,"planRemaining":0,"overdue":0,"overdueCount":0,"overdueInstallments":0,"overdueDebt":120,"overdueDebtCount":1,"overdueSince":"2026-12-16","doubtfulQueue":0,"promiseUntil":"","promiseActive":false}

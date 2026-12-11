@@ -1,0 +1,39 @@
+Sen DestekOfis projesinde 2.5.2'nin D4c TUR 1 kod ajanısın — İKİNCİ KESİNTİNİN DEVAMI (eforun high). Görev metnin İLK ajanınkiyle AYNI: /home/user/ofis---y-netimi/docs/devir/2.5.2-DEVAM/d4c1-istem.txt — dosyanın TAMAMINI oku ve harfiyen uygula. İlk devamın farkları /home/user/ofis---y-netimi/docs/devir/2.5.2-DEVAM/d4c1d-istem.txt dosyasında; onun FARK 3 ve FARK 4'ü de geçerli, FARK 1 ve FARK 2'si aşağıdakilerle DEĞİŞİR. Aşağıdaki FARKLAR dışında her kural aynen geçerli.
+
+FARK 1 — NEDEN İKİNCİ DEVAM: ilk devam ajanı (02.12.2026 23:59 UTC'de başladı) 03.12.2026 ~01:00 UTC'de kapsayıcı yenilenince kesildi. İşini yedek dalına göndermişti: `claude/ajan-252-d4c1` = c44b6d086 (yerel etiket `t252-d4c1-kesik2`). `t252-d4c1-kesik` (23433834) → c44b6d086 arasında 9 commit var:
+- Geri Al yolları testi; kesme noktaları testi; iletiler testi.
+- WhatsApp devirde kabul testi.
+- Devri Yenile tasarım notu.
+- WhatsApp'a açık toplu iş.
+- Eski kod kırmızısı + yeni kod + mutasyon UTC kanıtı.
+- Rapor taslağı `docs/devir/2.5.2-DEVAM/d4c1-rapor.md` (mutasyon 15/15 iki TZ).
+- Son kod 45/45 iki TZ + komşular 189 dosya, 4 parça, 2245/2245 (UTC) kanıtı.
+Rapor taslağında iki bölüm BOŞ: §9 HIZ ('§9a'da doldurulur') ve §23 commit listesi / ana oturumun yeniden koşacağı komutlar ('§23a'da doldurulur').
+Kesildiği an hız ölçüm aracı `test/devir-d4c1-hiz-olcum.mjs`'te COMMIT EDİLMEMİŞ bir değişiklik vardı:
+- ölçüm verisine OLCUM_PAROLA / OLCUM_KULLANICI ile giriş;
+- 001'de devrin ve Geri Al hazırlığının yeniden başlatmada uygulanması;
+- açılış süresinin ölçülmesi.
+Ana oturum bu farkı kaybolmasın diye sakladı: /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c1d2/kesik2-hiz-olcum.patch (`git diff` biçimi, 73 satır). Hız ölçümünün sonucu ya da kanıtı YOK.
+
+FARK 2 — HAZIRLIK VE KALAN İŞ:
+Hazırlık:
+- Kendi ağacında `git reset --hard t252-d4c1-kesik2`; `git log --oneline -3` ile c44b6d086'yı doğrula.
+- `git apply <yukarıdaki patch>` uygula ve farkı OKU. Bu önceki ajanın yarım işi; kendi işin gibi sına ve gerekiyorsa tamamla.
+- ESKİ KOD (kırmızı kanıtı) yine `t252-d4c1-taban`.
+Kalan iş:
+1. HIZ ölçümü (görev metninin madde 7'si; ders 47, 52, 53):
+   - Araç farkını commit et.
+   - Ölçüm `flock -x` ortak ölçüm kilidiyle yapılır. Ana oturum aynı anda paylaşımlı kilitle test parçaları koşuyor; sıra flock'la kurulur, bekleme döngüsü yazılmaz.
+   - Kilidi aldıktan sonra /proc/loadavg'ı oku. Yük > 2 ise ölçüm GEÇERSİZ; yeniden ölç.
+   - Sonucu rapor §9'a yaz, kanıtı `docs/kanit/<gün>/` altına koy.
+2. Rapor §23: commit listesi, dal ucu, ana oturumun yeniden koşacağı komutlar.
+3. Son kanıt commit'i, yedek dalına gönderim, rapor.
+Biten adımlar YENİDEN KOŞULMAZ: eski kod kırmızısı, mutasyon iki TZ, son kod 45/45 iki TZ, komşular. Ürün kodunu değiştirirsen yalnız o farkın testleri yeniden koşulur (kanıt kuralı aynen).
+
+FARK 3 — YEDEK DALI aynı: `claude/ajan-252-d4c1`. c44b6d086'nın ÜSTÜNE sürdür; zorla gönderme YOK.
+
+FARK 4 — KULLANIM VE KOPMA: kapsayıcı iki kez kesildi (kullanım sınırı ve yenilenme).
+- Gereksiz büyük okuma, uzun çıktı ya da tekrar eden koşu yapma; kanıt için GEREKEN kadar koş.
+- 30 dakikayı aşacak her koşuyu ≤ ~30 dk'lık parçalara böl (kullanıcı kuralı TEST BÖLME).
+- Her bitmiş adımı HEMEN commit et ve yedek dalına gönder.
+- /dev/shm yenilenmede silinir. Kalıcı ara dosyayı kendi ağacına ya da not defterinde BENZERSİZ adlı klasöre koy.

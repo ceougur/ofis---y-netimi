@@ -1,0 +1,61 @@
+"""KTA-POS mutasyon koşucusu: ayrı kopyada (/dev/shm/ktapos-mut) her mutantı uygular, devir-ktapos testini iki TZ'de koşar, sonucu yazar, dosyayı geri yükler."""
+import json, os, pathlib, re, shutil, subprocess, sys
+
+SRC = pathlib.Path(sys.argv[1])
+MUT = pathlib.Path("/dev/shm/ktapos-mut")
+OUT = pathlib.Path("/root/destek-ortam/ktapos/mutasyon")
+OUT.mkdir(parents=True, exist_ok=True)
+
+def line_all(marker, old, new):
+    def f(text):
+        lines = text.split("\n")
+        hits = [i for i, l in enumerate(lines) if marker in l]
+        assert len(hits) == 1, (marker, len(hits))
+        assert old in lines[hits[0]]
+        lines[hits[0]] = lines[hits[0]].replace(old, new)
+        return "\n".join(lines)
+    return f
+
+def once(old, new):
+    def f(text):
+        assert text.count(old) == 1, (old[:80], text.count(old))
+        return text.replace(old, new)
+    return f
+
+MUTANTS = [
+    ("M1-iz-cari-bakiyesinde-iki-kez", "server/routes/accounts.mjs", line_all("AS amount FROM account_entries WHERE devir_role <> '' AND devir_role = 'pos'", "devir_role = 'pos'", "devir_role = 'posX'")),
+    ("M2-komisyon-ters-satiri-unutulur", "server/routes/ledger.mjs", once("        if (kept.size) {\n          out.posCommission = out.posCommission.map(", "        if (false && kept.size) {\n          out.posCommission = out.posCommission.map(")),
+    ("M3-komisyon-iki-kez", "server/routes/ledger.mjs", once('parts: JSON.stringify(parts.map(([event, minor]) => [event, minor, "519"]))', 'parts: JSON.stringify(parts.map(([event, minor]) => [event, 2 * minor, "519"]))')),
+    ("M4a-kismide-gecmis-taksit-de-tasinir-yazici", "server/lib/devir/apply.mjs", once("const posPart = posKept ? carryPartialPos(store, K, runId) : 0;", "const posPart = 0;")),
+    ("M4b-kismide-gecmis-taksit-de-tasinir-plan", "server/lib/devir/plan-reader.mjs", once("""export const POS_CARRY_PART = "NOT (i.status = 'settled' AND i.settled_on <> '' AND i.settled_on <= ?2)";""", """export const POS_CARRY_PART = "(1 OR ?2 IS NULL)";""")),
+    ("M5-pesin-izi-faturaya-bagli-kalir", "server/lib/devir/apply.mjs", once("""    store.run("UPDATE account_entries SET source = '' WHERE devir_run = ?1 AND devir_role = 'pos' AND source = 'invoice'", runId);""", "")),
+    ("M6-onarim-durdurmasi-kalkar", "server/lib/devir/plan-reader.mjs", once('    if (sale.status === "repair") why.push("onarim");\n', "")),
+    ("M7-bekletin-yanlis-yerde", "server/lib/devir/iletiler.mjs", once("bankaya geçmesini ya da devri beklemek bu nedeni gidermez", "kalan taksitler bankaya geçene kadar devri bekletin")),
+    ("M8-komisyon-butun-taksitlerden", "server/lib/devir/plan-reader.mjs", once("WHERE s.id = ? AND ${POS_CARRY_SCOPE} AND ${POS_CARRY_PART}`, sale.id, K).n) || 0;", "WHERE s.id = ? AND ${POS_CARRY_SCOPE} AND (1 OR ?2 IS NULL)`, sale.id, K).n) || 0;")),
+    ("M9-valor-butun-taksitlerden", "server/lib/devir/plan-reader.mjs", once("SELECT MIN(i.value_date) AS ilk, MAX(i.value_date) AS son FROM pos_items i WHERE i.sale_id = ? AND i.status <> 'void' AND ${POS_CARRY_PART}`", "SELECT MIN(i.value_date) AS ilk, MAX(i.value_date) AS son FROM pos_items i WHERE i.sale_id = ? AND i.status <> 'void' AND (1 OR ?2 IS NULL)`")),
+    ("M10-rapor-bolumu-yok", "server/lib/devir/report.mjs", once("  if (posSales.length) {\n", "  if (false && posSales.length) {\n")),
+]
+only = sys.argv[2:] or None
+results = []
+env = dict(os.environ, TMPDIR="/dev/shm/ktapos-tmp", HUKUK_LICENSE_URL="http://127.0.0.1:9")
+for name, rel, fn in MUTANTS:
+    if only and name not in only:
+        continue
+    target = MUT / rel
+    original = (SRC / rel).read_text(encoding="utf-8")
+    target.write_text(fn(original), encoding="utf-8")
+    row = {"mutant": name, "dosya": rel}
+    try:
+        for tz in ["UTC", "Europe/Istanbul"]:
+            log = OUT / f"{name}-{tz.replace('/', '-')}.txt"
+            with open(log, "w", encoding="utf-8") as fh:
+                rc = subprocess.run(["timeout", "-k", "5", "600", "node", "--test", "test/devir-ktapos.test.mjs"], cwd=MUT, env=dict(env, TZ=tz), stdout=fh, stderr=subprocess.STDOUT).returncode
+            text = log.read_text(encoding="utf-8")
+            nums = {k: int(v) for k, v in re.findall(r"^# (tests|pass|fail|cancelled) (\d+)$", text, re.M)}
+            failed = sorted(set(re.findall(r"^    not ok \d+ - (.{0,110})", text, re.M)))
+            row[tz] = {"cikis": rc, **nums, "kirmizi": failed[:6]}
+    finally:
+        target.write_text(original, encoding="utf-8")
+    results.append(row)
+    print(json.dumps(row, ensure_ascii=False), flush=True)
+(OUT / "sonuc.json").write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")

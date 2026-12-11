@@ -1,0 +1,10 @@
+d69-c5c-dkm2-2-degersiz-iptal-iade eski: 12 / 24 kırmızı — adim:b1i:durum, adim:b1i:neden, k1:cari:B1:bakiye, adim:b2i:durum, adim:b2i:neden, k1:cari:B2:bakiye, adim:b6i:durum, adim:b6i:neden, k1:cari:B6:bakiye, adim:b7i:durum, adim:b7i:neden, k1:cari:B7:bakiye
+d69-c5c-dkm2-2-degersiz-iptal-iade yeni: 0 / 24 kırmızı
+  çıkarılan cariler (yeni dil adımı): B14, B15, B3, B4
+d71-c5c-mahsup-kilit-komsular eski: 0 / 54 kırmızı
+d71-c5c-mahsup-kilit-komsular yeni: 0 / 54 kırmızı
+  çıkarılan cariler (yeni dil adımı): M, M0
+TOPLAM eski 12 / 78 kırmızı · yeni 0 / 78
+# tests 1
+# pass 1
+# fail 0

@@ -1,0 +1,58 @@
+# KTA-2: muhasebe sürücüsünün iki koşusunu (taban / ben, aynı TZ) senaryo senaryo karşılaştırır.
+# Kullanım: python3 -I surucu-fark.py <eski.out> <ben.out>   (.out dosyasının 'Çıktı:' satırındaki klasör okunur)
+import json, os, re, sys
+
+def outdir(p):
+    for line in open(p, encoding="utf-8", errors="replace"):
+        m = re.match(r"Çıktı: (\S+)", line.strip())
+        if m:
+            return m.group(1)
+    return None
+
+UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+DROP = re.compile(r"(cari_kimlik|^at$|At$|Ms$|^ms$|duration|elapsed|checkedAt|generatedAt|took|runId|zaman)", re.I)
+def norm(v):
+    # Koşuya özgü kimlik / zaman: UUID'ler ve cari kimlik eşlemesi karşılaştırılmaz (iki koşuda rastgele).
+    if isinstance(v, list):
+        # Sıra kimliğe (UUID) göre olabilir → normalleştirilmiş içerikle sıralanır.
+        return sorted((norm(x) for x in v), key=lambda x: json.dumps(x, ensure_ascii=False, sort_keys=True))
+    if isinstance(v, dict):
+        return {UUID.sub("<uuid>", k): norm(x) for k, x in v.items() if not DROP.search(k)}
+    if isinstance(v, str):
+        return UUID.sub("<uuid>", v)
+    return v
+def load(d):
+    res = {}
+    for root, _, files in os.walk(d):
+        for f in files:
+            if f.endswith(".fark.json"):
+                try:
+                    res[os.path.relpath(os.path.join(root, f), d)] = norm(json.load(open(os.path.join(root, f), encoding="utf-8")))
+                except Exception as e:
+                    res[os.path.relpath(os.path.join(root, f), d)] = f"OKUNAMADI {e}"
+    return res
+
+a, b = outdir(sys.argv[1]), outdir(sys.argv[2])
+print("taban klasör", a, "· ben klasör", b)
+ea, eb = load(a), load(b)
+for n, d in (("taban", a), ("ben", b)):
+    try:
+        print(n, "ozet.say", json.dumps(json.load(open(os.path.join(d, "ozet.json"), encoding="utf-8")).get("say"), ensure_ascii=False))
+    except Exception as e:
+        print(n, "ozet okunamadı", e)
+keys = sorted(set(ea) | set(eb))
+only_a = [k for k in keys if k not in eb]
+only_b = [k for k in keys if k not in ea]
+diff = [k for k in keys if k in ea and k in eb and ea[k] != eb[k]]
+print(f"dosya: taban {len(ea)} · ben {len(eb)} · yalnız tabanda {len(only_a)} · yalnız bende {len(only_b)} · içerik farklı {len(diff)}")
+for k in only_a[:20]:
+    print("  yalnız taban:", k)
+for k in only_b[:20]:
+    print("  yalnız ben:", k)
+for k in diff[:60]:
+    x, y = ea[k], eb[k]
+    sx, sy = json.dumps(x, ensure_ascii=False, sort_keys=True), json.dumps(y, ensure_ascii=False, sort_keys=True)
+    i = 0
+    while i < min(len(sx), len(sy)) and sx[i] == sy[i]:
+        i += 1
+    print(f"  FARK {k}: …{sx[max(0, i - 160):i + 200]}…\n        ben …{sy[max(0, i - 160):i + 200]}…")

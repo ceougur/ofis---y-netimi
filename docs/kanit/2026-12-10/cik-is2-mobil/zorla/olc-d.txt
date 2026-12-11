@@ -1,0 +1,13 @@
+cik-z-eski-tek-1 02:54:35 yük 1.57 2.71 2.90 gecerli
+  çıkış 1 · # en uzun kesintisiz 228 ms / yükleme 410 ms (oran 0.56; sınır 0,35) · [durak] 30679 0 duraklama
+cik-z-yeni-tek-1 02:54:38 yük 1.57 2.71 2.90 gecerli
+  çıkış 0 · # olay döngüsünün tek turunda en çok 38 / 5668 sorgu (oran 0.007; sınır 0,35) · tanı: en uzun kesintisiz 248 ms / yükleme 486 ms (oran 0.51) · [durak] 30750 0 duraklama
+cik-z-eski-tek-2 02:54:41 yük 1.52 2.68 2.89 gecerli
+  çıkış 1 · # en uzun kesintisiz 195 ms / yükleme 434 ms (oran 0.45; sınır 0,35) · [durak] 30814 0 duraklama
+cik-z-yeni-tek-2 02:54:45 yük 1.52 2.68 2.89 gecerli
+  çıkış 0 · # olay döngüsünün tek turunda en çok 38 / 5668 sorgu (oran 0.007; sınır 0,35) · tanı: en uzun kesintisiz 272 ms / yükleme 506 ms (oran 0.54) · [durak] 30885 0 duraklama
+cik-z-eski-tek-3 02:54:48 yük 1.48 2.66 2.88 gecerli
+  çıkış 1 · # en uzun kesintisiz 270 ms / yükleme 535 ms (oran 0.50; sınır 0,35) · [durak] 30958 0 duraklama
+cik-z-yeni-tek-3 02:54:51 yük 1.44 2.63 2.87 gecerli
+  çıkış 0 · # olay döngüsünün tek turunda en çok 38 / 5668 sorgu (oran 0.007; sınır 0,35) · tanı: en uzun kesintisiz 224 ms / yükleme 420 ms (oran 0.53) · [durak] 31021 0 duraklama
+BITTI

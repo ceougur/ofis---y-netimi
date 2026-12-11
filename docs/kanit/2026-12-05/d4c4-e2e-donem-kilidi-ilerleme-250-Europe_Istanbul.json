@@ -1,0 +1,32 @@
+{
+  "ad": "d4c4-e2e-donem-kilidi-ilerleme-250-Europe_Istanbul",
+  "komut": "node test/e2e/senaryo-donem-kilidi-ilerleme-250.mjs",
+  "commit": "b23064d671f299a775c2a4c3732f37bdf0b4fd73",
+  "dal": "worktree-agent-a71ee77d96b35c092",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T17:28:29.438Z",
+  "sure_sn": 48.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 39,
+    "gecen": 39,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/d4c4/kanit/2026-12-05/d4c4-e2e-donem-kilidi-ilerleme-250-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a71ee77d96b35c092",
+  "ham_cikti_sha256": "4220154ff0d109166f57198523c543d1285fe301772f76b61784d57d15d141d7",
+  "ham_cikti_bayt": 5379
+}

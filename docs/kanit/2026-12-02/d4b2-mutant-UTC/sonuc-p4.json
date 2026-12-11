@@ -1,0 +1,12 @@
+[
+ {
+  "mutant": "M17 001'in takasında boş alan çarpanı 3 (açılıştaki yer gözetilmez)",
+  "testler": [
+   "dosya"
+  ],
+  "cikis": 1,
+  "durum": "YAKALANDI",
+  "ilkKirmizi": "not ok 4 - boş alan: 001'in takası 5 × dosya ister (açılışta güvenlik yedeği + hazırlık kopyası), 002'ninki 3 ×; 4 × yer varken 001 DURUR (Diskte Yer Yok), 002 devredilir — error: |- Expected values to be strictly equal: ",
+  "sn": 14
+ }
+]

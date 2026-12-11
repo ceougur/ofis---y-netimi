@@ -1,0 +1,32 @@
+{
+  "ad": "d4a11-r-komsu-senaryo-bkt2-rapor-merkezi-252-Europe_Istanbul",
+  "komut": "node test/e2e/senaryo-bkt2-rapor-merkezi-252.mjs",
+  "commit": "7cc7d95524f21f4cf3be6fe89f5fb938b3d124c5",
+  "dal": "worktree-agent-aeb3a323275a772bb",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T11:52:46.977Z",
+  "sure_sn": 152.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 48,
+    "gecen": 48,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a11/kanit/2026-12-04/d4a11-r-komsu-senaryo-bkt2-rapor-merkezi-252-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb",
+  "ham_cikti_sha256": "d21ef3721d09a3db902f7dd843e299be6ef7c881966c4f7d305ad8f411c1260c",
+  "ham_cikti_bayt": 11211
+}

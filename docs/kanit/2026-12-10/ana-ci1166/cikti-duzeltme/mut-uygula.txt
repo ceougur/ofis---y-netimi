@@ -1,0 +1,1 @@
+mut: İş R ürün farkı geri alındı (ileri yönde yeniden uygulanabilir)

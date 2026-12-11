@@ -1,0 +1,92 @@
+[
+ {
+  "mutant": "M1 takas sırası (8b canlı, 8a arşivden ÖNCE)",
+  "testler": [
+   "kesinti"
+  ],
+  "cikis": 1,
+  "durum": "YAKALANDI",
+  "ilkKirmizi": "not ok 3 - 002 · ölüm · arsiv — error: |- canlı ESKİ hâlinde ",
+  "sn": 51
+ },
+ {
+  "mutant": "M2 addArchive atlanır (002)",
+  "testler": [
+   "takas"
+  ],
+  "cikis": 1,
+  "durum": "YAKALANDI",
+  "ilkKirmizi": "not ok 1 - 002 devredilir: arşiv yerinde ve kayıtlı, canlı = doğrulanan yeni yıl kopyası (bayt bayt), devir.years, Devir Raporu kalıcı (plan ↔ ölçüm), denetim izi; 001 aynen; Mutabakat iki dosyada yeşil — error: |- canlı dosya doğrulanan kopyanın baytı baytına aynısı ",
+  "sn": 11
+ },
+ {
+  "mutant": "M3 sahipsiz arşiv SİLİNİR (taşınmaz)",
+  "testler": [
+   "kesinti"
+  ],
+  "cikis": 1,
+  "durum": "YAKALANDI",
+  "ilkKirmizi": "not ok 9 - 002 · hata · arsiv — error: |- kaldırılmış arşivler: ",
+  "sn": 52
+ },
+ {
+  "mutant": "M4 yeniden deneme kaldırılır (tek deneme)",
+  "testler": [
+   "dosya"
+  ],
+  "cikis": 1,
+  "durum": "YAKALANDI",
+  "ilkKirmizi": "not ok 1 - geçici EPERM üç kez: dördüncü denemede taşınır; beklemeler artan (100, 200, 300 ms), koruyucu her denemeden ÖNCE — error: 'EPERM: operation not permitted (sahte)' code: 'EPERM' stack: |-",
+  "sn": 6
+ },
+ {
+  "mutant": "M5 001 hazırlığı atlanır",
+  "testler": [
+   "takas"
+  ],
+  "cikis": 1,
+  "durum": "YAKALANDI",
+  "ilkKirmizi": "not ok 1 - 001 devri: hazırlık + arşiv + kayıt yeniden başlatmadan ÖNCE; bekleyişte yazma 503 (dört alan), ortak katman yazımı açık; açılışta yeni yıl, kayıt, Mutabakat, iz; geri yükleme bildirimi yok — error: \"ENOENT: no such file or directory, open '/tmp/destekofis-test-9ZjO1c/data/geri-yukleme.json'\" code: 'ENOENT' stack: |-",
+  "sn": 12
+ },
+ {
+  "mutant": "M6 kip kapanmaz (002)",
+  "testler": [
+   "takas"
+  ],
+  "cikis": 1,
+  "durum": "YAKALANDI",
+  "ilkKirmizi": "not ok 1 - 002 devredilir: arşiv yerinde ve kayıtlı, canlı = doğrulanan yeni yıl kopyası (bayt bayt), devir.years, Devir Raporu kalıcı (plan ↔ ölçüm), denetim izi; 001 aynen; Mutabakat iki dosyada yeşil — error: |- Mutabakat Testi: 503 {\"ok\":false,\"error\":\"“002 · Takas İkinci” şirketinde yıl sonu devri yapılıyor; bu sırada şirketin 2026 arşivi açılamaz. Birkaç dakika sonra yeniden deneyin.\",\"code\":\"maintenance\",\"maintenance\":{\"companyId\":\"sirket-f6d529aa-a4d3-4ed4-86f0-98b3f7c1979f\",\"label\":\"002",
+  "sn": 13
+ },
+ {
+  "mutant": "M13 ters kayıt (BM-D4B1 (1)) denetimi yok",
+  "testler": [
+   "takas"
+  ],
+  "cikis": 1,
+  "durum": "YAKALANDI",
+  "ilkKirmizi": "not ok 1 - Aralık fişi Ocak'ta ters kaydedildiyse devir (kuru koşu da, takas da) BAŞLAMAZ — 409, dört alanlı neden; Aralık içinde ters kaydedilen fiş devri durdurmaz — error: |- /api/admin/devir/uygula-dene: 200 {\"id\":\"uygula-074f36f1-73bd-408e-b7b4-af34c0788a1e\",\"company\":\"sirket-001\",\"cutoff\":\"2026-12-31\",\"option\":\"borc-alacak\",\"mode\":\"dene\",\"state\":\"running\",\"asama\":\"basladi\",\"runId\":\"devir-2026-19f9abf2\",\"startedAt\":\"2027-01-05T07:00:00.000Z\",\"finishedAt\":\"\",\"",
+  "sn": 12
+ },
+ {
+  "mutant": "M14 canlının yerine geçme yeniden denemesiz",
+  "testler": [
+   "dosya"
+  ],
+  "cikis": 0,
+  "durum": "YAŞADI",
+  "ilkKirmizi": "",
+  "sn": 9
+ },
+ {
+  "mutant": "M16 001 yeniden başlatmaya kadar kip açık tutulmaz",
+  "testler": [
+   "takas"
+  ],
+  "cikis": 1,
+  "durum": "YAKALANDI",
+  "ilkKirmizi": "not ok 1 - 001 devri: hazırlık + arşiv + kayıt yeniden başlatmadan ÖNCE; bekleyişte yazma 503 (dört alan), ortak katman yazımı açık; açılışta yeni yıl, kayıt, Mutabakat, iz; geri yükleme bildirimi yok — error: |- Expected values to be strictly equal: ",
+  "sn": 11
+ }
+]

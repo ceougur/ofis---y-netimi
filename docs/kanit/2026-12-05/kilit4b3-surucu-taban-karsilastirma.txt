@@ -1,0 +1,47 @@
+taban satır 156 {'SINIFLANMADI': 26, 'R': 24, 'K': 94, 'P': 2, 'OLCULEMEDI': 10}
+yeni satır 134 {'SINIFLANMADI': 26, 'K': 94, 'R': 2, 'P': 2, 'OLCULEMEDI': 10}
+
+== YALNIZ TABANDA (yeni kodda KAPANAN) ==
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir acik_kalem:C1 program 2026-12-05>2026-12-20:40000,2026-12-10>2027-03-31:-15000 · kâhin 2026-12-05>2026-12-20:25000 · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir acik_kalem_turu:C1 program [object Object] · kâhin [object Object] · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir ekstre_acik_kalem_sayisi:C1 program 2 · kâhin 1 · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir ekstre_aciklama:C1 program Devir: S1 (2026-12-05),Devir: A1 (2026-12-10) · kâhin Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: S1 (2026-12-05) · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir ekstre_satirlar:C1 program 2027-01-01,40000,0,2026-12-20,40000,2027-01-01,0,15000,2027-03-31,25000 · kâhin 2027-01-01,15000,0,,15000,2027-01-01,0,15000,,0,2027-01-01,25000,0,2026-12-20,25000 · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir ekstre_toplam:C1 program [object Object] · kâhin [object Object] · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir@sadece_bakiye acik_kalem:C1 program 2026-12-05>2026-12-20:40000,2026-12-10>2027-03-31:-15000 · kâhin 2026-12-05>2026-12-20:25000 · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir@sadece_bakiye acik_kalem_turu:C1 program [object Object] · kâhin [object Object] · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir@sadece_bakiye ekstre_acik_kalem_sayisi:C1 program 2 · kâhin 1 · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir@sadece_bakiye ekstre_aciklama:C1 program Devir: S1 (2026-12-05),Devir: A1 (2026-12-10) · kâhin Devir: S1 (2026-12-05) · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir@sadece_bakiye ekstre_satirlar:C1 program 2027-01-01,40000,0,2026-12-20,40000,2027-01-01,0,15000,2027-03-31,25000 · kâhin 2027-01-01,25000,0,2026-12-20,25000 · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir acik_kalem:C1 program 2026-12-05>2026-12-20:40000,2026-12-10>2027-03-31:-15000 · kâhin 2026-12-05>2026-12-20:25000 · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir acik_kalem_turu:C1 program [object Object] · kâhin [object Object] · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir ekstre_acik_kalem_sayisi:C1 program 2 · kâhin 1 · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir ekstre_aciklama:C1 program Devir: S1 (2026-12-05),Devir: A1 (2026-12-10) · kâhin Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: S1 (2026-12-05) · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir ekstre_satirlar:C1 program 2027-01-01,40000,0,2026-12-20,40000,2027-01-01,0,15000,2027-03-31,25000 · kâhin 2027-01-01,15000,0,,15000,2027-01-01,0,15000,,0,2027-01-01,25000,0,2026-12-20,25000 · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir ekstre_toplam:C1 program [object Object] · kâhin [object Object] · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir@sadece_bakiye acik_kalem:C1 program 2026-12-05>2026-12-20:40000,2026-12-10>2027-03-31:-15000 · kâhin 2026-12-05>2026-12-20:25000 · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir@sadece_bakiye acik_kalem_turu:C1 program [object Object] · kâhin [object Object] · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir@sadece_bakiye ekstre_acik_kalem_sayisi:C1 program 2 · kâhin 1 · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir@sadece_bakiye ekstre_aciklama:C1 program Devir: S1 (2026-12-05),Devir: A1 (2026-12-10) · kâhin Devir: S1 (2026-12-05) · bugün — R
+ - s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir@sadece_bakiye ekstre_satirlar:C1 program 2027-01-01,40000,0,2026-12-20,40000,2027-01-01,0,15000,2027-03-31,25000 · kâhin 2027-01-01,25000,0,2026-12-20,25000 · bugün — R
+
+== YALNIZ YENİDE (yeni kodda AÇILAN) ==
+
+== İKİSİNDE AYNI: senaryo × sınıf ==
+  rastgele-7 SINIFLANMADI 2
+  s04-gider-yansitma-stopaj-devir SINIFLANMADI 2
+  s130-kd-esmm-defter-turu-devir SINIFLANMADI 2
+  s138a-kd2-mahsup-k-oncesi-satis-devirli K 22
+  s138b-kd2-mahsup-k-oncesi-satis-devirsiz SINIFLANMADI 2
+  s141-kd2-ret-nedenleri-kumesi R 2
+  s144-kd3-pos-iadesi-tahsilati-azaltir SINIFLANMADI 8
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye K 34
+  s149b-kd3-st51-bakiye-sifir-borc-alacak K 34
+  s149c-kd3-st51-bakiye-sifir-devirsiz SINIFLANMADI 2
+  s159-b15-sk31-mahsup-kilitten-sonra K 4
+  s23-devir-pos-valor-kg6 SINIFLANMADI 2
+  s67-s19-kilit-ilerletme SINIFLANMADI 4
+  s72-s21-pos-valor-resmi-tatil SINIFLANMADI 2
+  s82-s45-bagli-geri-yuklenen-kayit-cari P 2
+  s87-s51-geri-alinan-acilis OLCULEMEDI 4
+  s92-b11-kasa-acilis-oncesi-duzeltme OLCULEMEDI 6

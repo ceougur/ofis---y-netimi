@@ -1,0 +1,26 @@
+// Ölçüm (kod değiştirmeden): ROOT kökünün gerçek koduyla sınıfları API'den kurar, programın tek borç sırasını okur.
+// node olc.mjs <kök> <kilitli|kilitsiz> <fikstür yolu>
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+const ROOT = path.resolve(process.argv[2]);
+const LOCK = process.argv[3] !== "kilitsiz";
+const imp = rel => import(pathToFileURL(path.join(ROOT, rel)).href);
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const fx = await import(pathToFileURL(path.resolve(process.argv[4])).href);
+const { buildObligations } = await imp("server/lib/obligation-queue.mjs");
+const { createObligationInput } = await imp("server/lib/obligation-input.mjs");
+const ctx = await boot({ now: { time: "2027-01-05T10:00:00+03:00", fixed: true } });
+try {
+  const ids = await fx.buildClasses({ api: ctx.api, must, clock: iso => ctx.server.clock.set(iso), lock: LOCK });
+  const input = createObligationInput({ store: ctx.store });
+  const inv = { a: "a_f1", b: "b_g1", cb: "cb_f", ck: "ck_f", d: "d_s", e: "e_p1", g: "g_f1" };
+  for (const key of fx.CLASSES) {
+    const v = fx.viewOf({ store: ctx.store, input, buildObligations, ids, key, invoiceKey: inv[key] });
+    const detail = (await ctx.api.get(`/api/workspace/accounts/${ids[key]}`)).data;
+    const exp = fx.EXPECTED[key];
+    const same = JSON.stringify(v.items) === JSON.stringify(exp.items) && v.overdue === exp.overdue && v.balance === exp.balance;
+    console.log(JSON.stringify({ key, A: same, items: v.items, overdue: v.overdue, balance: v.balance, apiOverdue: detail?.totals?.overdueDebt, apiBalance: detail?.totals?.balance, closers: v.closers }));
+  }
+} finally {
+  ctx.server.close();
+}

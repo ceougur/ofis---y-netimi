@@ -20,6 +20,7 @@ import { createObligationInput } from "../obligation-input.mjs";
 import { createAccountLines } from "../account-lines.mjs";
 import { accountLedger, waivesSql } from "../accounts.mjs";
 import { doubtfulBefore } from "../obligation-queue.mjs";
+import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "../devir/archives.mjs";
 
 export const DOUBTFUL_TABLES = Object.freeze(["doubtful_receivables", "doubtful_provisions"]);
 export const DOUBTFUL_TYPES = Object.freeze(new Set(["doubtful_take", "doubtful_release", "doubtful_provision", "doubtful_writeoff"]));
@@ -34,6 +35,7 @@ export const hasDoubtful = store => hasTable(store, "doubtful_receivables");
 export const doubtfulUsed = store => hasDoubtful(store) && Boolean(store.get("SELECT 1 AS found FROM doubtful_receivables LIMIT 1"));
 
 const RECORD_SQL = `SELECT d.id, d.rowid AS seq, d.account_id AS party, d.date, d.amount_minor AS amountMinor, d.reason, d.note, d.cheque_id AS chequeId, d.status,
+    d.devir_run AS devirRun, d.devir_open_minor AS devirOpenMinor, d.devir_provision_minor AS devirProvisionMinor,
     d.closed_date AS closedDate, d.event_id AS eventId, d.close_event_id AS closeEventId, d.created_by AS createdBy, d.created_at AS createdAt,
     COALESCE(a.type, '') AS accountType, COALESCE(a.name, '') AS accountName, COALESCE(a.ref_no, '') AS accountRefNo, a.deleted_at AS accountDeletedAt,
     COALESCE(c.serial_no, '') AS chequeSerialNo, COALESCE(c.instrument, '') AS chequeInstrument,
@@ -42,7 +44,40 @@ const RECORD_SQL = `SELECT d.id, d.rowid AS seq, d.account_id AS party, d.date, 
     LEFT JOIN fin_events e ON e.id = d.event_id LEFT JOIN fin_events x ON x.id = d.close_event_id AND d.close_event_id <> ''`;
 const PROVISION_SQL = `SELECT p.id, p.doubtful_id AS recordId, p.date, p.amount_minor AS amountMinor, p.note, p.status, p.event_id AS eventId, COALESCE(e.no, '') AS eventNo
   FROM doubtful_provisions p LEFT JOIN fin_events e ON e.id = p.event_id`;
-const withControl = row => ({ ...row, control: doubtfulControl(row.accountType), reasonLabel: DOUBTFUL_REASONS[row.reason] || row.reason });
+/**
+ * 2.5.2 D4a TUR 5 (İş 2 — 2b; d4a5-tasarim.md): devirle gelen kaydın açılış günü — kaydın devir çalışması (doubtful_receivables.devir_run, göç 57) → devir yılları ayarındaki (devir.years)
+ * kesim tarihinin ertesi günü (K+1). Zincirde (iki devir) kayıt son devrin çalışmasını taşır (lib/devir/apply.mjs adım 7 yeniden yazar). Çalışma ayarda yoksa en büyük kesim tarihinin ertesi günü.
+ */
+// nextDay: modülün aşağıdaki ortak yardımcısı (yalnız çağrı anında okunur).
+function devirDaysOf(store) {
+  const years = devirYearsOfSetting(store.get("SELECT value FROM settings WHERE key = ?", DEVIR_YEARS_KEY)?.value ?? "");
+  const byRun = new Map();
+  let last = "";
+  for (const row of years) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(row.cutoff || ""))) continue;
+    if (row.runId) byRun.set(String(row.runId), nextDay(row.cutoff));
+    if (row.cutoff > last) last = row.cutoff;
+  }
+  return { byRun, fallback: last ? nextDay(last) : "" };
+}
+/**
+ * Kayıt satırı → yükleyicilerin kaydı (kontrol hesabı, neden adı). Devir alanları (devirDate, devirOpenMinor, devirProvisionMinor) YALNIZ devirle gelen kayıtta eklenir — devirsiz kaydın
+ * nesnesi (ve ekrana / API'ye giden alanları) önceki hâliyle AYNI (2b: devirsiz okuma yolları bayt bayt aynı). Devir günü çağrı başına tembel okunur (ayar devirsiz dosyada hiç okunmaz).
+ */
+const controlOf = store => {
+  let days = null;
+  return row => {
+    const { devirRun, devirOpenMinor, devirProvisionMinor, ...rest } = row;
+    const out = { ...rest, control: doubtfulControl(row.accountType), reasonLabel: DOUBTFUL_REASONS[row.reason] || row.reason };
+    if (devirRun) {
+      days ||= devirDaysOf(store);
+      out.devirDate = days.byRun.get(String(devirRun)) || days.fallback;
+      out.devirOpenMinor = Number(devirOpenMinor) || 0;
+      out.devirProvisionMinor = Number(devirProvisionMinor) || 0;
+    }
+    return out;
+  };
+};
 
 /**
  * Yevmiyenin ve beklenenlerin kayıtları: silinmemiş carinin iptal edilmemiş kayıtları ve etkin karşılıkları. parties: yalnız bu cariler
@@ -56,8 +91,8 @@ export function doubtfulRows(store, { parties = null } = {}) {
   // idx_doubtful_receivables_account → idx_doubtful_provisions_record), cari ve başlık birincil anahtarla; silinme/durum kolonlarının indeksi
   // tekli + ile kapalı (istatistiksiz planlayıcı accounts.deleted_at indeksini seçip tabloyu dolaşıyordu).
   const records = list
-    ? store.all(`${RECORD_SQL.replace("FROM doubtful_receivables d", "FROM json_each(?) j CROSS JOIN doubtful_receivables d ON d.account_id = j.value")} WHERE +a.deleted_at IS NULL AND +d.status <> 'cancelled' ORDER BY d.date, d.rowid`, list).map(withControl)
-    : store.all(`${RECORD_SQL} WHERE +a.deleted_at IS NULL AND +d.status <> 'cancelled' ORDER BY d.date, d.rowid`).map(withControl);
+    ? store.all(`${RECORD_SQL.replace("FROM doubtful_receivables d", "FROM json_each(?) j CROSS JOIN doubtful_receivables d ON d.account_id = j.value")} WHERE +a.deleted_at IS NULL AND +d.status <> 'cancelled' ORDER BY d.date, d.rowid`, list).map(controlOf(store))
+    : store.all(`${RECORD_SQL} WHERE +a.deleted_at IS NULL AND +d.status <> 'cancelled' ORDER BY d.date, d.rowid`).map(controlOf(store));
   const provisions = list
     ? store.all(
         `SELECT p.id, p.doubtful_id AS recordId, p.date, p.amount_minor AS amountMinor, p.note, p.status, p.event_id AS eventId, COALESCE(e.no, '') AS eventNo
@@ -102,14 +137,14 @@ export function doubtfulCredits(store, parties) {
     `SELECT 'account:' || e.id AS key, e.account_id AS party, e.date, ${c("e.amount")} AS minor, CASE WHEN e.source = 'doubtful' THEN e.source_id ELSE '' END AS target, '' AS openedOn,
             COALESCE(e.created_at, '') AS at, e.rowid AS seq
      FROM json_each(?1) j CROSS JOIN account_entries e ON e.account_id = j.value
-     WHERE (e.kind = 'in' AND e.doubtful_skip = 0 AND e.source <> 'invoice') OR (e.kind = 'credit' AND e.source <> 'invoice')`,
+     WHERE ((e.kind = 'in' AND e.doubtful_skip = 0 AND e.source <> 'invoice') OR (e.kind = 'credit' AND e.source <> 'invoice')) AND substr(e.id, 1, 6) <> 'devir-'`,
   ];
   if (has("plans") && has("plan_entries")) {
     // openedOn: kartın açılış tarihi — şüpheli kaydından SONRA açılan kartın taksiti / vazgeçilen kalanı o kayıttan düşmez (doubtful-gl).
     // Kontrol turu 2 K1 (15.10.2026): "Mevcut borcu taksitlendir" (covers_balance) kartı yeni alacak getirmez (yevmiyede 602 yazılmaz; borç
     // caride zaten yazılı) → tarih kapısı YOK, taksiti şüpheliden düşer (önceden 128'den hiç düşmüyor, 120 bitince kapı reddediyordu).
     const openedOn = "CASE WHEN p.covers_balance = 1 THEN '' ELSE COALESCE(NULLIF(p.registered_on, ''), substr(p.created_at, 1, 10)) END";
-    parts.push(`SELECT 'plan-entry:' || pe.id, p.account_id, pe.date, ${c("pe.amount")}, '', ${openedOn}, COALESCE(pe.created_at, ''), pe.rowid FROM json_each(?1) j CROSS JOIN plans p ON p.account_id = j.value AND p.deleted_at IS NULL CROSS JOIN plan_entries pe ON pe.plan_id = p.id WHERE pe.kind = 'in'`);
+    parts.push(`SELECT 'plan-entry:' || pe.id, p.account_id, pe.date, ${c("pe.amount")}, '', ${openedOn}, COALESCE(pe.created_at, ''), pe.rowid FROM json_each(?1) j CROSS JOIN plans p ON p.account_id = j.value AND p.deleted_at IS NULL CROSS JOIN plan_entries pe ON pe.plan_id = p.id WHERE pe.kind = 'in' AND substr(pe.id, 1, 6) <> 'devir-'`);
     // Vazgeçilen kalan kuruşla: kart tutarı (kuruş) − net tahsilat (her satır kuruşa çevrilip toplanır; banka kodunda REAL toplam yok).
     // 2.5.0 Ç7b tur 3b (karar (6) "Borçta Kalsın"): YALNIZ kalanı düşülen (eski kural, göç 53 '2.4.9') kart — yevmiyenin 689'uyla aynı yardımcı (lib/accounts.mjs waivesSql).
     parts.push(
@@ -536,13 +571,18 @@ export function doubtfulProblems(store, { parties = null } = {}) {
   const out = [];
   const fail = (key, sample) => out.push({ key, sample });
   const header = (id, type) => (id ? store.get("SELECT id, type, status, src_table AS srcTable, src_id AS srcId, party_id AS partyId, date, try_minor AS tryMinor FROM fin_events WHERE id = ?", id) : null);
-  for (const row of store.all(`${RECORD_SQL} WHERE ${where} AND +d.status <> 'cancelled'`, ...args)) {
+  const control = controlOf(store);
+  let provisionDays = null;
+  for (const raw of store.all(`${RECORD_SQL} WHERE ${where} AND +d.status <> 'cancelled'`, ...args)) {
+    const row = control(raw);
     const tag = `${row.id} (${row.accountName || row.party})`;
+    // 2.5.2 D4a TUR 5 (2b): devirle gelen kaydın ≤K Şüpheli Alacağa Al başlığı arşivdedir (yeni yılda budanır); kayıt yeni yılda devrin açılışıyla durur — başlık denetimi arşive kalır.
+    const archived = row.devirDate && row.date < row.devirDate;
     if (!["open", "released"].includes(row.status)) fail(`${row.id}:status`, `${tag}: tanınmayan durum ${row.status}`);
     if (!(Number(row.amountMinor) > 0)) fail(`${row.id}:amount`, `${tag}: tutar sıfır ya da eksi`);
     if (row.accountDeletedAt || !row.accountType) fail(`${row.id}:account`, `${tag}: carisi silinmiş ya da yok; şüpheli kaydı defterden düştü`);
-    const head = header(row.eventId);
-    if (!head || head.type !== "doubtful_take" || head.status !== "active" || head.srcTable !== "doubtful_receivables" || head.srcId !== row.id || head.partyId !== row.party || head.date !== row.date || Number(head.tryMinor) !== Number(row.amountMinor)) {
+    const head = archived ? null : header(row.eventId);
+    if (!archived && (!head || head.type !== "doubtful_take" || head.status !== "active" || head.srcTable !== "doubtful_receivables" || head.srcId !== row.id || head.partyId !== row.party || head.date !== row.date || Number(head.tryMinor) !== Number(row.amountMinor))) {
       fail(`${row.id}:event`, `${tag}: Şüpheli Alacağa Al başlığı yok, etkin değil ya da kayıtla uyuşmuyor`);
     }
     if (row.status === "released") {
@@ -554,12 +594,14 @@ export function doubtfulProblems(store, { parties = null } = {}) {
     `${PROVISION_SQL} JOIN doubtful_receivables d ON d.id = p.doubtful_id WHERE ${where} AND +p.status = 'active'`,
     ...args,
   )) {
-    const record = store.get("SELECT id, date, status FROM doubtful_receivables WHERE id = ?", row.recordId);
-    const head = header(row.eventId);
+    const record = store.get("SELECT id, date, status, devir_run AS devirRun FROM doubtful_receivables WHERE id = ?", row.recordId);
+    // 2b: devir kaydının ≤K karşılığının başlığı arşivde (karşılık yeni yılda devrin açılışında — devir_provision_minor).
+    const archivedProvision = Boolean(record?.devirRun) && record.status !== "cancelled" && row.date < ((provisionDays ||= devirDaysOf(store)).byRun.get(String(record.devirRun)) || provisionDays.fallback);
+    const head = archivedProvision ? null : header(row.eventId);
     if (!record || record.status === "cancelled") fail(`${row.id}:record`, `karşılık ${row.id}: kaydı yok ya da iptal edilmiş`);
     else if (row.date < record.date) fail(`${row.id}:date`, `karşılık ${row.id}: tarihi (${dayText(row.date)}) kaydın tarihinden (${dayText(record.date)}) önce`);
     if (!(Number(row.amountMinor) > 0)) fail(`${row.id}:amount`, `karşılık ${row.id}: tutar sıfır ya da eksi`);
-    if (!head || head.type !== "doubtful_provision" || head.status !== "active" || head.srcTable !== "doubtful_provisions" || head.srcId !== row.id || head.date !== row.date || Number(head.tryMinor) !== Number(row.amountMinor)) fail(`${row.id}:event`, `karşılık ${row.id}: başlığı yok ya da uyuşmuyor`);
+    if (!archivedProvision && (!head || head.type !== "doubtful_provision" || head.status !== "active" || head.srcTable !== "doubtful_provisions" || head.srcId !== row.id || head.date !== row.date || Number(head.tryMinor) !== Number(row.amountMinor))) fail(`${row.id}:event`, `karşılık ${row.id}: başlığı yok ya da uyuşmuyor`);
   }
   if (hasTable(store, "account_entries")) {
     for (const row of store.all(
@@ -982,7 +1024,7 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
   function recordRow(id, { accountId = "" } = {}) {
     const row = store.get(`${RECORD_SQL} WHERE d.id = ?`, text(id).slice(0, 120));
     if (!row || row.status === "cancelled" || (accountId && row.party !== accountId)) throw new HttpError(404, "Şüpheli alacak kaydı bulunamadı. Silinmiş ya da başka cariye ait olabilir.", { code: "doubtful-missing" });
-    return withControl(row);
+    return controlOf(store)(row);
   }
   const writeOffsOf = recordId =>
     store.all(

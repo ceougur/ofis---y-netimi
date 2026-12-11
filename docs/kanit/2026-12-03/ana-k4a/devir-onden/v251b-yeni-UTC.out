@@ -1,0 +1,15 @@
+MOD yeni · kod /dev/shm/sa-k4a · TZ UTC · kilit (başta) 2025-11-30 · etkin fiş ["2026-1 2026-01-01"]
+3) [yeni] defter 1–5 farkı (2.5.1'den gelen veri): {}
+   [yeni] kilit kartı: kilit 2025-11-30 · unlock {"allowed":false,"reason":"Fiş 2026-000001 (01.01.2026, 22.300,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (31.12.2025 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit kaldırılırsa fişin düzelttiği dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez sayılır, defter tutmaz. Kilit, fiş yerinde kalarak en e
+   [yeni] Kural Farkı ön izleme: disabled true rule-diff-nothing · tarih 2025-12-01 · tutar 0 · Fişle düzeltilebilen fark kalmadı.
+4) [yeni] devir ön izlemesi: 200 · durum done · durdurur: kural-farki-fis-yeni-yilda
+    [kural-farki-fis-yeni-yilda] Kural Farkı Düzeltme Fişi Fiş 2026-000001 (01.01.2026, 22.300,00 TL) yeni yılın içinde yazılmış; düzelttiği fark 2025 ve öncesindeki kayıtlara ait.
+      adım 1: Yönetim › Sistem › Kural Farkı Düzeltme'de bu fişi Ters Kaydet ile geri alın.
+      adım 2: Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2025 yazıp Kilitle'yi seçin (kilit geriye alınır).
+      adım 3: Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2025, tutarı 22.300,00 TL).
+      adım 4: Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 30.11.2025 yazıp Kilitle'yi seçin.
+      adım 5: Dondurma bitince Ön İzleme'yi yeniden başlatın.
+5) [yeni] kilidi yeniden fişin düzelttiği güne (31.12.2025) al
+  PUT kilit 2025-12-31: 200  → kilit 2025-12-31
+   [yeni] defter 1–5 farkı: {}
+bitti

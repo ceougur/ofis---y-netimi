@@ -1,0 +1,518 @@
+TAP version 13
+# (node:813) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c TUR 2 — Devri Yenile kesme noktaları: YA önceki çift YA yenilenmiş çift
+    # Subtest: hata @ kapat → onceki
+    not ok 1 - hata @ kapat → onceki
+      ---
+      duration_ms: 1479.621558
+      type: 'test'
+      location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:79:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c2-eski/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:38:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:80:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: hata @ eski-arsiv → onceki
+    not ok 2 - hata @ eski-arsiv → onceki
+      ---
+      duration_ms: 1197.024973
+      type: 'test'
+      location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:79:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c2-eski/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:38:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:80:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: hata @ arsiv → onceki
+    not ok 3 - hata @ arsiv → onceki
+      ---
+      duration_ms: 1079.199957
+      type: 'test'
+      location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:79:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c2-eski/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:38:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:80:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: hata @ canli → yeni
+    not ok 4 - hata @ canli → yeni
+      ---
+      duration_ms: 1205.704352
+      type: 'test'
+      location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:79:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c2-eski/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:38:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:80:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: hata @ kayit → yeni
+    not ok 5 - hata @ kayit → yeni
+      ---
+      duration_ms: 1134.766266
+      type: 'test'
+      location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:79:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c2-eski/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:38:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:80:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:813) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: ölüm @ kapat → onceki
+    not ok 6 - ölüm @ kapat → onceki
+      ---
+      duration_ms: 1170.039771
+      type: 'test'
+      location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:79:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c2-eski/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:38:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:80:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ölüm @ eski-arsiv → onceki
+    not ok 7 - ölüm @ eski-arsiv → onceki
+      ---
+      duration_ms: 1254.99427
+      type: 'test'
+      location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:79:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c2-eski/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:38:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:80:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ölüm @ arsiv → onceki
+    not ok 8 - ölüm @ arsiv → onceki
+      ---
+      duration_ms: 1169.27904
+      type: 'test'
+      location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:79:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c2-eski/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:38:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:80:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ölüm @ canli → yeni
+    not ok 9 - ölüm @ canli → yeni
+      ---
+      duration_ms: 1151.179631
+      type: 'test'
+      location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:79:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c2-eski/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:38:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:80:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ölüm @ kayit → yeni
+    not ok 10 - ölüm @ kayit → yeni
+      ---
+      duration_ms: 1270.794899
+      type: 'test'
+      location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:79:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c2-eski/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:38:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:80:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..10
+not ok 1 - D4c TUR 2 — Devri Yenile kesme noktaları: YA önceki çift YA yenilenmiş çift
+  ---
+  duration_ms: 12114.674094
+  type: 'suite'
+  location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile-kesinti.test.mjs:77:1'
+  failureType: 'subtestsFailed'
+  error: '10 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:814) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:814) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c TUR 2 — Devri Yenile: açılışlar devirsiz devirle aynı (kâhin)
+    # Subtest: ön koşul (ders 59): yenilemeden önceki açılışlar kâhinden FARKLI (cari, stok, KDV)
+    ok 1 - ön koşul (ders 59): yenilemeden önceki açılışlar kâhinden FARKLI (cari, stok, KDV)
+      ---
+      duration_ms: 1.702888
+      type: 'test'
+      ...
+    # Subtest: oturum: düzeltme ekranları oturum kopyasına yazar; canlı ve arşiv oturum boyunca DEĞİŞMEZ; izinsiz uç 403
+    not ok 2 - oturum: düzeltme ekranları oturum kopyasına yazar; canlı ve arşiv oturum boyunca DEĞİŞMEZ; izinsiz uç 403
+      ---
+      duration_ms: 10.366176
+      type: 'test'
+      location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile.test.mjs:62:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c2-eski/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile.test.mjs:66:11)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Bitir: yeni yılın açılışları kâhinle AYNI; Ocak tahsilatının bağı korunur; yeni çalışma; önceki rapor saklı
+    not ok 3 - Bitir: yeni yılın açılışları kâhinle AYNI; Ocak tahsilatının bağı korunur; yeni çalışma; önceki rapor saklı
+      ---
+      duration_ms: 0.809805
+      type: 'test'
+      location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile.test.mjs:76:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'id')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        bitir (file:///dev/shm/d4c2-eski/kod/test/fixtures/d4c2-yenile-ortak.mjs:84:62)
+        TestContext.<anonymous> (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile.test.mjs:77:26)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: arşiv: düzeltilmiş Aralık arşivde (yeni fatura ve 900,00 borç), Ocak kaydı arşivde yok
+    not ok 4 - arşiv: düzeltilmiş Aralık arşivde (yeni fatura ve 900,00 borç), Ocak kaydı arşivde yok
+      ---
+      duration_ms: 2.077323
+      type: 'test'
+      location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile.test.mjs:100:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        0 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile.test.mjs:102:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:814) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:814) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Yenile → Geri Al: İLK devrin öncesine döner (düzeltmeler gider, devir yok)
+    ok 5 - Yenile → Geri Al: İLK devrin öncesine döner (düzeltmeler gider, devir yok)
+      ---
+      duration_ms: 773.201994
+      type: 'test'
+      ...
+    1..5
+not ok 2 - D4c TUR 2 — Devri Yenile: açılışlar devirsiz devirle aynı (kâhin)
+  ---
+  duration_ms: 3602.051074
+  type: 'suite'
+  location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile.test.mjs:31:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı değişmez)
+    # Subtest: S-YEN-1: kalem bağlı tutarın altına inerse DURUR, liste cümleyle; canlı ve arşiv bayt bayt aynı
+    not ok 1 - S-YEN-1: kalem bağlı tutarın altına inerse DURUR, liste cümleyle; canlı ve arşiv bayt bayt aynı
+      ---
+      duration_ms: 63.622946
+      type: 'test'
+      location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile.test.mjs:130:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   bagli: false,
+        +   kalem: null,
+        -   bagli: true,
+        -   kalem: 120000,
+            tutar: 1000
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        bagli: true
+        tutar: 1000
+        kalem: 120000
+      actual:
+        bagli: false
+        tutar: 1000
+        kalem: ~
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile.test.mjs:135:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: K sonrası değişiklik oturumda DURDURUR (yeni yılın kaydı oturumda düzeltilmez)
+    not ok 2 - K sonrası değişiklik oturumda DURDURUR (yeni yılın kaydı oturumda düzeltilmez)
+      ---
+      duration_ms: 5.877935
+      type: 'test'
+      location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile.test.mjs:152:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c2-eski/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile.test.mjs:155:17)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Vazgeç: oturum kapanır, canlı ve arşiv bayt bayt aynı, bakım kipi kalkar; ikinci Vazgeç reddedilir
+    not ok 3 - Vazgeç: oturum kapanır, canlı ve arşiv bayt bayt aynı, bakım kipi kalkar; ikinci Vazgeç reddedilir
+      ---
+      duration_ms: 5.949299
+      type: 'test'
+      location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile.test.mjs:163:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c2-eski/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile.test.mjs:167:17)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: süre aşımı: oturum kendiliğinden kapanır (Vazgeç gibi)
+    not ok 4 - süre aşımı: oturum kendiliğinden kapanır (Vazgeç gibi)
+      ---
+      duration_ms: 4.380368
+      type: 'test'
+      location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile.test.mjs:183:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c2-eski/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile.test.mjs:189:13)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: başlatma redleri: 001, gerekçe, uyarı; tek kilit (oturum açıkken devir / Geri Al / ikinci Yenile 409)
+    not ok 5 - başlatma redleri: 001, gerekçe, uyarı; tek kilit (oturum açıkken devir / Geri Al / ikinci Yenile 409)
+      ---
+      duration_ms: 2.14077
+      type: 'test'
+      location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile.test.mjs:199:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        404 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile.test.mjs:201:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 3 - D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı değişmez)
+  ---
+  duration_ms: 1209.117494
+  type: 'suite'
+  location: '/dev/shm/d4c2-eski/kod/test/devir-d4c2-yenile.test.mjs:118:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..3
+# tests 20
+# suites 3
+# pass 2
+# fail 18
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12599.734635

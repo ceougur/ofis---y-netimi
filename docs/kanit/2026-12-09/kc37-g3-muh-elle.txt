@@ -1,0 +1,79 @@
+eski 194 yeni 214 yalnız yenide ['s174a-b17-kilitsiz-iade-devirli.json', 's174b-b17-kilitsiz-iade-devirsiz.json', 's175-b17-kilitsiz-iade-kilit-duzenle.json', 's176a-b17-acik-iade-devirli.json', 's176b-b17-acik-iade-devirsiz.json', 's177a-b17-odenmis-kart-iade-kilitten-sonra.json', 's177b-b17-odenmis-kart-iade-kilitten-once.json', 's178a-b17-kf-adim-bir-kilit.json', 's178b-b17-kf-adim-kilit-ileride.json', 's178c-b17-kf-adim-251-duzeni.json', 's178d-b17-kf-adim-dizisi-yurur.json', 's179a-b17-pos-iade-devirli.json', 's179b-b17-pos-iade-devirsiz.json', 's180a-b17-sifir-bakiyeli-cari-turu-devirli.json', 's180b-b17-sifir-bakiyeli-cari-turu-devirsiz.json', 's181a-b17-excel-kartlari-tek-dosya-devirli.json', 's181b-b17-excel-kartlari-tek-dosya-devirsiz.json', 's182-b17-kdv-mahsup-k-oncesi-ay.json', 's183a-b17-kf-fisi-excel-devirli.json', 's183b-b17-kf-fisi-excel-devirsiz.json'] yalnız eskide []
+== s137d-kd2-mahsup-kilit-K-iken-yazildi.json: çıkan 10, eklenen 0, değişen 0
+   - dallar/A/susmalar/0/cari "C1"
+   - dallar/A/susmalar/0/dosya "canli"
+   - dallar/A/susmalar/0/kural "İ16-13-gecikmis"
+   - dallar/A/susmalar/0/rapor "g2"
+   - dallar/A/susmalar/0/tarih "2027-01-20"
+   - dallar/A/susmalar/1/cari "C1"
+   - dallar/A/susmalar/1/dosya "canli"
+   - dallar/A/susmalar/1/kural "İ16-13-gecikmis"
+   - dallar/A/susmalar/1/rapor "g3"
+   - dallar/A/susmalar/1/tarih "2027-02-01"
+== s139a-kd2-kilit-K-fis-yeni-yila.json: çıkan 0, eklenen 9, değişen 0
+   + dallar/A/redler/0/adimlar/0/adim "kilidi_geri_al"
+   + dallar/A/redler/0/adimlar/0/once "2026-12-31"
+   + dallar/A/redler/0/adimlar/1/adim "kural_farki_duzelt"
+   + dallar/A/redler/1/adimlar/0/adim "ters_kaydet"
+   + dallar/A/redler/1/adimlar/0/fis "KF1"
+   + dallar/A/redler/1/adimlar/0/tarih "2027-01-01"
+   + dallar/A/redler/1/adimlar/1/adim "kilidi_geri_al"
+   + dallar/A/redler/1/adimlar/1/once "2026-12-31"
+   + dallar/A/redler/1/adimlar/2/adim "kural_farki_duzelt"
+== s139b-kd2-kilit-tamamen-acilir.json: çıkan 0, eklenen 3, değişen 0
+   + dallar/A/redler/0/adimlar/0/adim "kilidi_geri_al"
+   + dallar/A/redler/0/adimlar/0/once "2026-12-31"
+   + dallar/A/redler/0/adimlar/1/adim "kural_farki_duzelt"
+== s141-kd2-ret-nedenleri-kumesi.json: çıkan 0, eklenen 6, değişen 0
+   + dallar/A/redler/0/adimlar/0/adim "kilidi_geri_al"
+   + dallar/A/redler/0/adimlar/0/once "2026-12-31"
+   + dallar/A/redler/0/adimlar/1/adim "kural_farki_duzelt"
+   + dallar/A/redler/1/adimlar/0/adim "kilidi_geri_al"
+   + dallar/A/redler/1/adimlar/0/once "2026-12-31"
+   + dallar/A/redler/1/adimlar/1/adim "kural_farki_duzelt"
+== s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi.json: çıkan 0, eklenen 9, değişen 0
+   + dallar/A/redler/0/adimlar/0/adim "ters_kaydet"
+   + dallar/A/redler/0/adimlar/0/fis "KF1"
+   + dallar/A/redler/0/adimlar/0/tarih "2026-04-01"
+   + dallar/A/redler/0/adimlar/1/adim "kilidi_geri_al"
+   + dallar/A/redler/0/adimlar/1/tarih "2026-02-28"
+   + dallar/A/redler/1/adimlar/0/adim "ters_kaydet"
+   + dallar/A/redler/1/adimlar/0/fis "KF1"
+   + dallar/A/redler/1/adimlar/0/tarih "2026-04-01"
+   + dallar/A/redler/1/adimlar/1/adim "kilidi_kaldir"
+== s148b-kd3-kilidi-ac-etkin-fis-kilit-K.json: çıkan 0, eklenen 8, değişen 0
+   + dallar/A/redler/0/adimlar/0/adim "kilidi_geri_al"
+   + dallar/A/redler/0/adimlar/0/once "2026-12-31"
+   + dallar/A/redler/0/adimlar/1/adim "kural_farki_duzelt"
+   + dallar/A/redler/1/adimlar/0/adim "ters_kaydet"
+   + dallar/A/redler/1/adimlar/0/fis "KF1"
+   + dallar/A/redler/1/adimlar/0/tarih "2027-01-01"
+   + dallar/A/redler/1/adimlar/1/adim "kilidi_geri_al"
+   + dallar/A/redler/1/adimlar/1/tarih "2026-11-30"
+== s157-b15-kldk1-kilidi-ac-duzelttigi-gun.json: çıkan 0, eklenen 13, değişen 0
+   + dallar/A/redler/0/adimlar/0/adim "kilidi_geri_al"
+   + dallar/A/redler/0/adimlar/0/tarih "2026-03-31"
+   + dallar/A/redler/0/adimlar/1/adim "ters_kaydet"
+   + dallar/A/redler/0/adimlar/1/fis "KF1"
+   + dallar/A/redler/0/adimlar/1/tarih "2026-04-01"
+   + dallar/A/redler/0/adimlar/2/adim "kilidi_geri_al"
+   + dallar/A/redler/0/adimlar/2/tarih "2026-02-28"
+   + dallar/A/redler/1/adimlar/0/adim "kilidi_geri_al"
+   + dallar/A/redler/1/adimlar/0/tarih "2026-03-31"
+   + dallar/A/redler/1/adimlar/1/adim "ters_kaydet"
+   + dallar/A/redler/1/adimlar/1/fis "KF1"
+   + dallar/A/redler/1/adimlar/1/tarih "2026-04-01"
+== s172-b16-mahsup-alis-yonu-kilit.json: çıkan 0, eklenen 23, değişen 0
+   + dallar/A/raporlar/g01/cari "C1"
+   + dallar/A/raporlar/g01/detay/0/kalan 25000
+   + dallar/A/raporlar/g01/detay/0/kalem "fatura:S1"
+   + dallar/A/raporlar/g01/detay/0/vade "2026-12-20"
+   + dallar/A/raporlar/g01/detay/1/kalan 15000
+   + dallar/A/raporlar/g01/detay/1/kalem "mahsup:M1"
+   + dallar/A/raporlar/g01/detay/1/vade "2027-01-17"
+   + dallar/A/raporlar/g01/detay/2/kalan 15000
+   + dallar/A/raporlar/g01/detay/2/kalem "fatura:S2"
+   + dallar/A/raporlar/g01/detay/2/vade "2027-01-30"
+   + dallar/A/raporlar/g01/gecikmis 55000
+   + dallar/A/raporlar/g01/supheli 0
+farklı dosya 8

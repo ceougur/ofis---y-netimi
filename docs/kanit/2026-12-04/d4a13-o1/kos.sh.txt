@@ -1,0 +1,12 @@
+#!/bin/bash
+# Kullanım: bash kos.sh <kod kökü> <kanıt klasörü> <ad> <test dosyaları...>   — iki TZ, kanit.mjs kos + yuk-kilit sarıcısı.
+R=$1; D=$2; AD=$3; shift 3
+mkdir -p "$D" /dev/shm/d4a13-tmp
+cd "$R" || exit 1
+export HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/d4a13-tmp KANIT_DIR="$D"
+cat /proc/loadavg
+for tz in UTC Europe/Istanbul; do
+  n=${tz//\//-}
+  TZ=$tz bash /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/yuk-kilit.sh timeout -k 5 1700 node /home/user/ofis---y-netimi/.claude/worktrees/agent-a507ce995fd66ff2e/tools/kanit.mjs kos "d4a13-$AD-$n" -- node --test --test-concurrency=1 "$@" > "$D/d4a13-$AD-$n.konsol" 2>&1
+  echo "$AD $n çıkış $?"; grep -E "^# (tests|pass|fail|cancelled|skipped)" "$D/d4a13-$AD-$n.konsol" | tr '\n' ' '; echo
+done

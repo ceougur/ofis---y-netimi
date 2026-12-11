@@ -1,0 +1,34 @@
+surucu UTC: fark.json eski 171 yeni 171 · yalnız eskide [] · yalnız yenide [] · bayt farkı olan 2 ['s04-gider-yansitma-stopaj-devir.fark.json', 's130-kd-esmm-defter-turu-devir.fark.json']
+surucu Europe-Istanbul: fark.json eski 171 yeni 171 · yalnız eskide [] · yalnız yenide [] · bayt farkı olan 2 ['s04-gider-yansitma-stopaj-devir.fark.json', 's130-kd-esmm-defter-turu-devir.fark.json']
+ozet.json (program yolu ve süre alanları hariç): farklı üst anahtar ['durdurur', 'sonuclar']
+ozet.say eski {'AYNI': 18836, 'U': 474, 'P': 24, 'K': 90, 'R': 24, 'SINIFLANMADI': 8, 'OLCULEMEDI': 422, 'SUSMA': 22} · yeni {'AYNI': 18836, 'U': 474, 'P': 24, 'K': 90, 'R': 24, 'SINIFLANMADI': 8, 'OLCULEMEDI': 422, 'SUSMA': 22}
+konsol cari UTC: satır eski 665 yeni 665 · farklı satır 1
+    [664] eski: [kanit] d4a8-kahin-cari-KOD-UTC: GEÇTİ · çıkış 0 · 29333/29333 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit X +N izlenmeyen · linux X x64 · Node v22.23.4
+    [664] yeni: [kanit] d4a9-kahin-cari-KOD-UTC: GEÇTİ · çıkış 0 · 29333/29333 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit X +N izlenmeyen · linux X x64 · Node v22.23.4
+konsol cari Europe-Istanbul: satır eski 665 yeni 665 · farklı satır 1
+    [664] eski: [kanit] d4a8-kahin-cari-KOD-Europe-Istanbul: GEÇTİ · çıkış 0 · 29333/29333 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit X +N izlenmeyen · linux X x64 · Node 
+    [664] yeni: [kanit] d4a9-kahin-cari-KOD-Europe-Istanbul: GEÇTİ · çıkış 0 · 29333/29333 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit X +N izlenmeyen · linux X x64 · Node 
+konsol defter UTC: satır eski 32 yeni 32 · farklı satır 1
+    [31] eski: [kanit] d4a8-kahin-defter-KOD-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit X +N izlenmeyen · linux X x64 · Node v22.23.4
+    [31] yeni: [kanit] d4a9-kahin-defter-KOD-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit X +N izlenmeyen · linux X x64 · Node v22.23.4
+konsol defter Europe-Istanbul: satır eski 32 yeni 32 · farklı satır 1
+    [31] eski: [kanit] d4a8-kahin-defter-KOD-Europe-Istanbul: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit X +N izlenmeyen · linux X x64 · Node v2
+    [31] yeni: [kanit] d4a9-kahin-defter-KOD-Europe-Istanbul: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit X +N izlenmeyen · linux X x64 · Node v2
+konsol surucu UTC: satır eski 957 yeni 957 · farklı satır 58
+    [0] eski: rastgele-1 [TZ=Europe/Istanbul]: 1186 olay · yapıldı 1129 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [0] yeni: rastgele-1 [TZ=UTC]: 1186 olay · yapıldı 1129 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [1] eski:     rastgele-1 [Europe/Istanbul] öz denetim TAMAM · AYNI 376 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · 
+    [1] yeni:     rastgele-1 [UTC] öz denetim TAMAM · AYNI 376 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0
+    [2] eski: rastgele-1 [TZ=UTC]: 1186 olay · yapıldı 1129 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [2] yeni: rastgele-1 [TZ=Europe/Istanbul]: 1186 olay · yapıldı 1129 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [3] eski:     rastgele-1 [UTC] öz denetim TAMAM · AYNI 376 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0
+    [3] yeni:     rastgele-1 [Europe/Istanbul] öz denetim TAMAM · AYNI 376 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · 
+    [4] eski: rastgele-2 [TZ=UTC]: 1143 olay · yapıldı 1081 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [4] yeni: rastgele-2 [TZ=Europe/Istanbul]: 1143 olay · yapıldı 1081 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [5] eski:     rastgele-2 [UTC] öz denetim TAMAM · AYNI 348 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0
+    [5] yeni:     rastgele-2 [Europe/Istanbul] öz denetim TAMAM · AYNI 348 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · 
+    [6] eski: rastgele-2 [TZ=Europe/Istanbul]: 1143 olay · yapıldı 1081 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [6] yeni: rastgele-2 [TZ=UTC]: 1143 olay · yapıldı 1081 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [7] eski:     rastgele-2 [Europe/Istanbul] öz denetim TAMAM · AYNI 348 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · 
+    [7] yeni:     rastgele-2 [UTC] öz denetim TAMAM · AYNI 348 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0
+konsol surucu Europe-Istanbul: eski YOK (sürücü iki TZ'yi tek koşuda yazar — UTC dosyasında)

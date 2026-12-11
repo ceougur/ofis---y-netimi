@@ -1,0 +1,70 @@
+senaryo: UTC 69 İST 69 taban 44
+TOPLAM UTC {'AYNI': 6637, 'U': 44, 'P': 0, 'K': 0, 'R': 0, 'SINIFLANMADI': 279, 'ÖLÇÜLEMEDİ': 159, 'SUSMA': 2, 'red': 15, 'adim': 2, 'adim_sinifsiz': 2}
+TOPLAM İST {'AYNI': 6651, 'U': 44, 'P': 0, 'K': 0, 'R': 0, 'SINIFLANMADI': 246, 'ÖLÇÜLEMEDİ': 159, 'SUSMA': 2, 'red': 15, 'adim': 2, 'adim_sinifsiz': 2}
+öz denetim TAMAM olmayan: [] []
+YENİ senaryo (tabanda yok): 25
+   s136a-kd2-mahsup-k-oncesi-alis-devirli s137a-kd2-mahsup-kismi s137b-kd2-mahsup-devirden-once-silindi s137c-kd2-mahsup-devirden-sonra-silindi s137d-kd2-mahsup-kilit-K-iken-yazildi s138a-kd2-mahsup-k-oncesi-satis-devirli s139a-kd2-kilit-K-fis-yeni-yila s139b-kd2-kilit-tamamen-acilir s140-kd2-excel-kayit-tarihi-devir s141-kd2-ret-nedenleri-kumesi s142-kd2-ayni-yil-ikinci-devir s143a-kd2-hesapsiz-pos-devir-kapanissiz s143b-kd2-hesapsiz-pos-devir-kapanisli s145-kd3-kart-kapat-belge-tarihi s146a-kd3-bm5-k-sonrasi-kart-kapat-devirli s147-kd3-uzman-ilk-kabul-raporlar s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi s148b-kd3-kilidi-ac-etkin-fis-kilit-K s149a-kd3-st51-bakiye-sifir-sadece-bakiye s149b-kd3-st51-bakiye-sifir-borc-alacak s150-kd3-stok-urun-urun-devir s151-kd3-evrak-yon-durum-devir s152-kd3-bm6-odeme-kalemi-devir s155-kd3-devri-yenile-st21 s156-kd3-zincirleme-devir-st21
+TABANDA olup burada olmayan: []
+UTC ↔ İST farklı senaryolar:
+   s140-kd2-excel-kayit-tarihi-devir {'AYNI': (69, 83), 'SINIFLANMADI': (33, 0)}
+ESKİ senaryolarda taban ↔ yeni (UTC; AYNI / U / P / K / R / SUSMA / ÖLÇÜLEMEDİ / SINIFLANMADI):
+   rastgele-1 taban (294, 0, 0, 0, 0, 0, 34, 0) → yeni (376, 4, 0, 0, 0, 0, 34, 0) | red 0 adım 0 0
+   rastgele-2 taban (260, 0, 0, 0, 10, 0, 34, 0) → yeni (348, 4, 0, 0, 0, 0, 34, 0) | red 0 adım 0 0
+   rastgele-3 taban (302, 0, 0, 0, 0, 0, 34, 0) → yeni (386, 4, 0, 0, 0, 0, 34, 0) | red 0 adım 0 0
+   rastgele-7 taban (232, 0, 0, 0, 0, 18, 52, 0) → yeni (320, 4, 0, 0, 0, 2, 51, 0) | red 0 adım 2 2
+   s04-gider-yansitma-stopaj-devir taban (120, 0, 0, 0, 0, 0, 0, 0) → yeni (146, 4, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s122-kd-kredi-devri taban (54, 0, 0, 0, 0, 0, 0, 0) → yeni (60, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s123-kd-hesapsiz-acilis-oncesi-devir taban (70, 0, 0, 0, 0, 0, 0, 0) → yeni (76, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s124a-kd-acilis-olabilir-onay-devir taban (82, 0, 0, 0, 0, 0, 0, 0) → yeni (87, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s124b-kd-acilis-olabilir-ret-devir taban (74, 0, 0, 0, 0, 0, 0, 0) → yeni (79, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s125-kd-kural-farki-devir taban (70, 0, 0, 0, 0, 0, 0, 0) → yeni (76, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s126-kd-excel-karti-devir taban (58, 0, 0, 0, 0, 0, 2, 0) → yeni (62, 0, 0, 0, 0, 0, 2, 0) | red 0 adım 0 0
+   s127-kd-kapali-odenmis-kart-devir taban (92, 0, 4, 0, 0, 0, 0, 0) → yeni (101, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s128-kd-degersiz-alacak-devir taban (54, 0, 0, 0, 0, 0, 0, 0) → yeni (59, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s129-kd-k-oncesi-kayit-devir-tabani taban (90, 0, 0, 0, 0, 0, 0, 0) → yeni (97, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s130-kd-esmm-defter-turu-devir taban (118, 0, 0, 0, 0, 0, 0, 0) → yeni (128, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s131-kd-cari-turu-devir taban (54, 0, 0, 0, 0, 0, 0, 0) → yeni (57, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s132-kd-odeme-sozu-devir taban (54, 0, 0, 0, 0, 0, 0, 0) → yeni (59, 1, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s133-kd-geri-al-yeniden-devir taban (70, 0, 0, 0, 0, 0, 0, 0) → yeni (75, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s134-kd-ikinci-yil-devri-kar taban (54, 0, 0, 0, 0, 0, 0, 0) → yeni (57, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s135-kd-ikinci-yil-devri-zarar taban (54, 0, 0, 0, 0, 0, 0, 0) → yeni (57, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s21-devir-ayni-adli-iki-cari taban (78, 0, 0, 0, 0, 0, 0, 0) → yeni (83, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s22-devir-temel taban (144, 0, 0, 0, 0, 0, 0, 0) → yeni (160, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s23-devir-pos-valor-kg6 taban (38, 0, 0, 0, 0, 0, 0, 0) → yeni (42, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s24-devir-eksi-stok-kg9 taban (94, 0, 0, 0, 0, 0, 0, 0) → yeni (105, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s25-devir-onceki-yil-kg12 taban (122, 0, 0, 0, 0, 0, 0, 0) → yeni (139, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s26a-devir-borc-ve-alacaklari-aktar taban (70, 0, 0, 0, 0, 0, 0, 0) → yeni (78, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s26b-devir-sadece-bakiyeyi-aktar taban (70, 0, 0, 0, 0, 0, 0, 0) → yeni (78, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s27-devir-yoldaki-supheli-evrak-taksit taban (134, 0, 0, 0, 0, 0, 2, 0) → yeni (150, 0, 0, 0, 0, 0, 2, 0) | red 0 adım 0 0
+   s28-devri-yenile-kg7 taban (80, 0, 0, 0, 0, 0, 0, 0) → yeni (87, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s29-devri-geri-al taban (70, 0, 0, 0, 0, 0, 0, 0) → yeni (75, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s31-eslestirme-sonra-devir taban (102, 0, 0, 0, 0, 0, 0, 0) → yeni (109, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s32-yil-donumu-29-subat taban (80, 0, 0, 0, 0, 0, 0, 0) → yeni (101, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s34-ocakta-aralik-iadesi taban (100, 0, 0, 0, 0, 0, 0, 0) → yeni (107, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s39-mahsup-acik-kalem taban (54, 0, 0, 0, 0, 0, 0, 0) → yeni (64, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s45-m2-devirde-gecikmis-ayni taban (70, 0, 0, 0, 0, 0, 0, 0) → yeni (77, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s46-m3-m12-tek-net-satir-ekstre taban (94, 0, 0, 0, 0, 0, 0, 0) → yeni (102, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s47-m4-onceki-yil-kilitli taban (138, 0, 0, 0, 0, 0, 0, 0) → yeni (154, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s48-m5-eksi-stok-devri taban (82, 0, 0, 0, 0, 0, 0, 0) → yeni (88, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s50-m13-supheli-devir taban (64, 0, 0, 0, 0, 0, 2, 0) → yeni (68, 0, 0, 0, 0, 0, 2, 0) | red 0 adım 0 0
+   s56-r3-kilitli-bag taban (62, 0, 0, 0, 0, 0, 0, 0) → yeni (70, 3, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s63-s11-kilitli-karsiliksiz taban (62, 0, 0, 0, 0, 0, 0, 0) → yeni (92, 7, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s66-s18-avans-evrak-karsiliksiz taban (90, 0, 0, 0, 0, 0, 0, 0) → yeni (106, 6, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s72-s21-pos-valor-resmi-tatil taban (46, 0, 0, 0, 0, 0, 0, 0) → yeni (60, 0, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+   s73-s24-devir-k-kilidi taban (70, 0, 0, 0, 0, 0, 0, 0) → yeni (86, 5, 0, 0, 0, 0, 0, 0) | red 0 adım 0 0
+SINIFLANMADI > 0 ya da red / adım farkı olan (UTC):
+   rastgele-7 SIN 0 red 0 adım 2 sınıfsız 2 | eski
+   s137b-kd2-mahsup-devirden-once-silindi SIN 11 red 0 adım 0 sınıfsız 0 | yeni
+   s137d-kd2-mahsup-kilit-K-iken-yazildi SIN 11 red 0 adım 0 sınıfsız 0 | yeni
+   s138a-kd2-mahsup-k-oncesi-satis-devirli SIN 10 red 1 adım 0 sınıfsız 0 | yeni
+   s139a-kd2-kilit-K-fis-yeni-yila SIN 24 red 3 adım 0 sınıfsız 0 | yeni
+   s139b-kd2-kilit-tamamen-acilir SIN 26 red 2 adım 0 sınıfsız 0 | yeni
+   s140-kd2-excel-kayit-tarihi-devir SIN 33 red 0 adım 0 sınıfsız 0 | yeni
+   s141-kd2-ret-nedenleri-kumesi SIN 24 red 4 adım 0 sınıfsız 0 | yeni
+   s143a-kd2-hesapsiz-pos-devir-kapanissiz SIN 24 red 0 adım 0 sınıfsız 0 | yeni
+   s143b-kd2-hesapsiz-pos-devir-kapanisli SIN 32 red 0 adım 0 sınıfsız 0 | yeni
+   s147-kd3-uzman-ilk-kabul-raporlar SIN 2 red 0 adım 0 sınıfsız 0 | yeni
+   s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi SIN 26 red 1 adım 0 sınıfsız 0 | yeni
+   s148b-kd3-kilidi-ac-etkin-fis-kilit-K SIN 24 red 2 adım 0 sınıfsız 0 | yeni
+   s149a-kd3-st51-bakiye-sifir-sadece-bakiye SIN 16 red 1 adım 0 sınıfsız 0 | yeni
+   s149b-kd3-st51-bakiye-sifir-borc-alacak SIN 16 red 1 adım 0 sınıfsız 0 | yeni

@@ -1,0 +1,7 @@
+#!/bin/bash
+# Birleşik D (7): kalan kâhin koşuları sırayla (her biri taban + yeni paralel).
+B=/root/destek-ortam/birlesik-d/betik
+bash $B/kahin.sh cari Europe/Istanbul
+bash $B/kahin.sh defter UTC
+bash $B/kahin.sh defter Europe/Istanbul
+echo "zincir bitti $(date -u +%H:%M:%S)"

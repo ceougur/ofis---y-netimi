@@ -1,0 +1,26 @@
+3.98 5.22 4.53 7/227 12652
+mutant M1-kosul-yok
+M1-kosul-yok deterministik çıkış=1 # pass 9 # fail 13 
+M1-kosul-yok rastgele çıkış=1 # pass 0 # fail 1  60 tohumda 60 sapma
+mutant M2-ayni-ay
+M2-ayni-ay deterministik çıkış=1 # pass 9 # fail 13 
+M2-ayni-ay rastgele çıkış=1 # pass 0 # fail 1  60 tohumda 60 sapma
+mutant M3-kilit
+M3-kilit deterministik çıkış=1 # pass 20 # fail 2 
+M3-kilit rastgele çıkış=1 # pass 0 # fail 1  60 tohumda 29 sapma
+mutant M4-yil-donumu
+M4-yil-donumu deterministik çıkış=1 # pass 21 # fail 1 
+M4-yil-donumu rastgele çıkış=0 # pass 1 # fail 0  
+mutant M5-hemen-sonraki-ay
+M5-hemen-sonraki-ay deterministik çıkış=1 # pass 20 # fail 2 
+M5-hemen-sonraki-ay rastgele çıkış=1 # pass 0 # fail 1  60 tohumda 26 sapma
+mutant M6-geri-alinan-fis
+M6-geri-alinan-fis deterministik çıkış=1 # pass 20 # fail 2 
+M6-geri-alinan-fis rastgele çıkış=0 # pass 1 # fail 0  
+mutant M7-kosul-ters
+M7-kosul-ters deterministik çıkış=1 # pass 3 # fail 19 
+M7-kosul-ters rastgele çıkış=1 # pass 0 # fail 1  60 tohumda 60 sapma
+mutant asil
+kopya geri yüklendi
+PARCA2-BITTI
+6.58 6.07 5.21 4/323 20789

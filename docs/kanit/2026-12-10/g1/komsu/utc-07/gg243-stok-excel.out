@@ -1,0 +1,31 @@
+TAP version 13
+# (node:28284) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: gg243: Stok Excel bildirimi — atlanan satır ile boş bırakılan alan ayrı sayılır
+    # Subtest: tanınmayan KDV (18) ve başka üründeki Stok Kodu: satır aktarılır, 'atlandı' sayılmaz; gerçek atlama ayrı
+    ok 1 - tanınmayan KDV (18) ve başka üründeki Stok Kodu: satır aktarılır, 'atlandı' sayılmaz; gerçek atlama ayrı
+      ---
+      duration_ms: 32.901029
+      type: 'test'
+      ...
+    # Subtest: 'atla' kipinde zaten var olan satır gerçekten atlanır ve öyle sayılır
+    ok 2 - 'atla' kipinde zaten var olan satır gerçekten atlanır ve öyle sayılır
+      ---
+      duration_ms: 10.502783
+      type: 'test'
+      ...
+    1..2
+ok 1 - gg243: Stok Excel bildirimi — atlanan satır ile boş bırakılan alan ayrı sayılır
+  ---
+  duration_ms: 463.468098
+  type: 'suite'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 790.422769

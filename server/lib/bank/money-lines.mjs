@@ -599,17 +599,30 @@ export function createMoneyLines(store, { verify = false } = {}) {
    * hareket sayısı; ANLIK DURUM için nakit (cashOnly) ve banka tarafı (noncash). Kasa görünümlerinde Kasa ↔ Banka transferinin nakit bacağı
    * sayılır (fiziki nakit girer/çıkar; §3.4).
    */
+  // Devrin yazdığı işlem başlıklarının kimlikleri (devir yılı kaydı yoksa sorgu yok).
+  function devirEventIds() {
+    if (!String(store.setting("devir.years", "") || "").trim()) return [];
+    if (!store.all("PRAGMA table_info(fin_events)").some(column => column.name === "devir_run")) return [];
+    return store.all("SELECT id FROM fin_events WHERE devir_run <> ''").map(row => row.id);
+  }
   function summary(day, monthStart = `${day.slice(0, 7)}-01`) {
     // GG2: "Kasa ve Banka" toplamları VARLIKTIR (nakit, banka, POS / Hesabı Atanmamış POS); kurumsal kart (ccard, 309) ve kredi (loan, 300)
     // borçtur — ayrı (debt). Önceden kart açılış borcu ANLIK DURUM'un Banka / POS kutusundan ve nakit akış başlangıcından düşüyor, kredi kullanımı
     // nakit akışta görünmüyordu.
+    // 2.5.2 D4a TUR 12 (D2 — BM-D4A10-1 (4)(5d)): 'Bu Ay' giriş / çıkış devrin açılış satırlarını (işlem başlığı devir_run'lı: kasa açılışı, banka hesabı açılışı) SAYMAZ —
+    // açılış bakiyeye girer, dönemin girişi değildir (Hesap Mizanı'ndaki Devir sütunuyla aynı ilke; banka görünümünün flows()'u açılışı zaten saymıyor). Bakiyeler AYNEN.
+    // Devirsiz dosyada (devir yılı kaydı yok) koşul eklenmez, sorgu AYNEN.
+    // 2.5.2 D4c TUR 4 — İş 5 (K1 kök; BM-DKA1213-1, d4c3-rapor §10): 'Bugün' giriş / çıkış da (toplam, nakit, banka / POS) aynı süzgeçle — 1 Ocak'ta yapılan devirde Kasa ekranının
+    // 'Bugün'ü açılışı sayıyordu (Genel Bakış'taki geçici blok kalktı; bütün summary() çağıranları aynı sayıyı görür).
+    const devirIds = devirEventIds();
+    const notDevir = devirIds.length ? " AND w.event_id NOT IN (SELECT value FROM json_each(:devirIds))" : "";
     const row = store.get(
       `SELECT COALESCE(SUM(CASE WHEN way IN ('ccard', 'loan') THEN 0 WHEN kind = 'in' THEN cents ELSE -cents END), 0) AS balance,
               COALESCE(SUM(CASE WHEN way IN ('ccard', 'loan') THEN 0 WHEN date <= :day THEN (CASE WHEN kind = 'in' THEN cents ELSE -cents END) END), 0) AS balanceToday,
-              COALESCE(SUM(CASE WHEN way NOT IN ('ccard', 'loan') AND date = :day AND kind = 'in' THEN cents END), 0) AS todayIn,
-              COALESCE(SUM(CASE WHEN way NOT IN ('ccard', 'loan') AND date = :day AND kind = 'out' THEN cents END), 0) AS todayOut,
-              COALESCE(SUM(CASE WHEN way NOT IN ('ccard', 'loan') AND date >= :month AND date <= :day AND kind = 'in' THEN cents END), 0) AS monthIn,
-              COALESCE(SUM(CASE WHEN way NOT IN ('ccard', 'loan') AND date >= :month AND date <= :day AND kind = 'out' THEN cents END), 0) AS monthOut,
+              COALESCE(SUM(CASE WHEN way NOT IN ('ccard', 'loan') AND date = :day AND kind = 'in'${notDevir} THEN cents END), 0) AS todayIn,
+              COALESCE(SUM(CASE WHEN way NOT IN ('ccard', 'loan') AND date = :day AND kind = 'out'${notDevir} THEN cents END), 0) AS todayOut,
+              COALESCE(SUM(CASE WHEN way NOT IN ('ccard', 'loan') AND date >= :month AND date <= :day AND kind = 'in'${notDevir} THEN cents END), 0) AS monthIn,
+              COALESCE(SUM(CASE WHEN way NOT IN ('ccard', 'loan') AND date >= :month AND date <= :day AND kind = 'out'${notDevir} THEN cents END), 0) AS monthOut,
               COALESCE(SUM(CASE WHEN way = 'ccard' THEN (CASE WHEN kind = 'in' THEN cents ELSE -cents END) END), 0) AS ccardAll,
               COALESCE(SUM(CASE WHEN way = 'loan' THEN (CASE WHEN kind = 'in' THEN cents ELSE -cents END) END), 0) AS loanAll,
               COUNT(CASE WHEN date > :day THEN 1 END) AS future,
@@ -620,15 +633,15 @@ export function createMoneyLines(store, { verify = false } = {}) {
               COALESCE(SUM(CASE WHEN way = 'cash' AND date <= :day THEN (CASE WHEN kind = 'in' THEN cents ELSE -cents END) END), 0) AS cashToday,
               COALESCE(SUM(CASE WHEN way = 'bank' AND date <= :day THEN (CASE WHEN kind = 'in' THEN cents ELSE -cents END) END), 0) AS bankToday,
               COALESCE(SUM(CASE WHEN way = 'card' AND date <= :day THEN (CASE WHEN kind = 'in' THEN cents ELSE -cents END) END), 0) AS cardToday,
-              COALESCE(SUM(CASE WHEN way = 'cash' AND date = :day AND kind = 'in' THEN cents END), 0) AS cashTodayIn,
-              COALESCE(SUM(CASE WHEN way = 'cash' AND date = :day AND kind = 'out' THEN cents END), 0) AS cashTodayOut,
-              COALESCE(SUM(CASE WHEN way = 'cash' AND date >= :month AND date <= :day AND kind = 'in' THEN cents END), 0) AS cashMonthIn,
-              COALESCE(SUM(CASE WHEN way = 'cash' AND date >= :month AND date <= :day AND kind = 'out' THEN cents END), 0) AS cashMonthOut,
+              COALESCE(SUM(CASE WHEN way = 'cash' AND date = :day AND kind = 'in'${notDevir} THEN cents END), 0) AS cashTodayIn,
+              COALESCE(SUM(CASE WHEN way = 'cash' AND date = :day AND kind = 'out'${notDevir} THEN cents END), 0) AS cashTodayOut,
+              COALESCE(SUM(CASE WHEN way = 'cash' AND date >= :month AND date <= :day AND kind = 'in'${notDevir} THEN cents END), 0) AS cashMonthIn,
+              COALESCE(SUM(CASE WHEN way = 'cash' AND date >= :month AND date <= :day AND kind = 'out'${notDevir} THEN cents END), 0) AS cashMonthOut,
               COUNT(CASE WHEN way = 'cash' AND date > :day THEN 1 END) AS cashFuture,
-              COALESCE(SUM(CASE WHEN way IN ('bank', 'card') AND date = :day AND kind = 'in' THEN cents END), 0) AS otherTodayIn,
-              COALESCE(SUM(CASE WHEN way IN ('bank', 'card') AND date = :day AND kind = 'out' THEN cents END), 0) AS otherTodayOut
+              COALESCE(SUM(CASE WHEN way IN ('bank', 'card') AND date = :day AND kind = 'in'${notDevir} THEN cents END), 0) AS otherTodayIn,
+              COALESCE(SUM(CASE WHEN way IN ('bank', 'card') AND date = :day AND kind = 'out'${notDevir} THEN cents END), 0) AS otherTodayOut
        FROM (${waySql({ light: true })}) w`,
-      { day, month: monthStart },
+      devirIds.length ? { day, month: monthStart, devirIds: JSON.stringify(devirIds) } : { day, month: monthStart },
     );
     const cashOnly = { balance: tl(row.cashAll), balanceToday: tl(row.cashToday), today: { in: tl(row.cashTodayIn), out: tl(row.cashTodayOut) }, month: { in: tl(row.cashMonthIn), out: tl(row.cashMonthOut) }, futureEntries: row.cashFuture };
     const noncash = { balance: roundMoney(tl(row.bankAll) + tl(row.cardAll)), balanceToday: roundMoney(tl(row.bankToday) + tl(row.cardToday)), today: { in: tl(row.otherTodayIn), out: tl(row.otherTodayOut) } };

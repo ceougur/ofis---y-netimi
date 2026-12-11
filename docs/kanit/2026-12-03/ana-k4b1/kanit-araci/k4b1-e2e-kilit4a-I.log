@@ -1,0 +1,68 @@
+(node:19486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ ön koşul: kilit 31.12.2025 (2025-12-31)
+  ✓ ön koşul: Kural Farkı Düzeltme Fişi Fiş 2026-000001 2026-01-01 (22300 TL)
+
+■ Kilitle 31.03.2026 (ileri) → kabul; Kilidi Kaldır PASİF, neden yazısında fişin DÜZELTTİĞİ dönem (31.12.2025 ve öncesi) ve en erken gün
+(node:19486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ bildirim: 31.03.2026 ve öncesi kilitlendi.×
+  ✓ veri tabanı: kilit 2026-03-31
+  ✓ Kilidi Kaldır pasif
+  neden: Kilidi Kaldır kullanılamıyor: Fiş 2026-000001 (01.01.2026, 22.300,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (31.12.2025 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit kaldırılırsa fişin düzelttiği dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez sayılır, defter tutmaz. Kilit, fiş yerinde kalarak en erken 31.12.2025 gününe geri alınabilir. Yapılacaklar: (1) Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2025 yazıp Kilitle'yi seçin (fişin düzelttiği gün; fiş yerinde kalır). (2) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.01.2026). (3) Sonra Dönem Kilidi'nde Kilidi Kaldır'ı seçin; kilit yeniden konduğunda o dönemde fark hâlâ varsa program yeni düzeltme fişini önerir. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi.
+  ✓ dönem fişin düzelttiği gün (şimdiki kilit değil)
+  ✓ en erken gün yazıda
+  ✓ üç adım yazıda
+
+■ Kural Farkı Düzeltme: fiş kilitli dönemde → Ters Kaydet PASİF, nedeni görünür (önce kilidi 31.12.2025'e alın)
+  ✓ Ters Kaydet pasif
+  neden: Fiş kilitli dönemde (31.03.2026 ve öncesi kilitli); ters kayıt fişin kendi tarihiyle (01.01.2026) yazılır. Önce Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2025 yazıp Kilitle'yi seçin (fişin düzelttiği gün; fiş yerinde kalır).
+  ✓ neden: kilitli dönem, fişin tarihi ve önce alınacak gün
+  ✓ listede fişin düzelttiği dönem
+  pasif düğme: {"font":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif | 12px | 700","border":"1px solid","height":32,"whiteSpace":"nowrap"}
+
+■ Kilitle 31.01.2026 (fişin düzelttiği günden sonra) → KABUL; fiş yerinde, ikinci fiş yok
+  ✓ bildirim: 31.01.2026 ve öncesi kilitlendi.×
+  ✓ veri tabanı: kilit 2026-01-31
+  ✓ veri tabanı: düzeltme fişi sayısı 1
+
+■ Kilitle 30.11.2025 (düzelttiği günün öncesi) → RET; ileti kartta kalır (31.12.2025 ve öncesi + üç adım), kilit değişmez
+  ✓ bildirim hata türünde: Fiş 2026-000001 (01.01.2026, 22.300,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (31.12.2025 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit…
+  ✓ veri tabanı: kilit değişmedi (2026-01-31)
+  ✓ ret iletisi kartta görünür yazı
+  ileti: Kilit 30.11.2025 gününe alınamadı: Fiş 2026-000001 (01.01.2026, 22.300,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (31.12.2025 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit 30.11.2025 gününe alınırsa fişin düzelttiği dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez sayılır, defter tutmaz. Kilit, fiş yerinde kalarak en erken 31.12.2025 gününe geri alınabilir. Yapılacaklar: (1) Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2025 yazıp Kilitle'yi seçin (fişin düzelttiği gün; fiş yerinde kalır). (2) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.01.2026). (3) Sonra Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.11.2025 yazıp Kilitle'yi seçin; o dönemde fark hâlâ varsa program yeni düzeltme fişini önerir. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi.
+  ✓ yazı reddedilen günle başlar
+  ✓ dönem ve üç adım
+  ✓ ret yazısı ile neden yazısı aynı stil ("DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif | 14px | 400 | rgb(138, 88, 16) | 21px / "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif | 14px | 400 | rgb(138, 88, 16) | 21px)
+
+■ Adım 1: Kilitle 31.12.2025 (fişin düzelttiği gün) → KABUL; ret yazısı kalkar
+  ✓ bildirim: 31.12.2025 ve öncesi kilitlendi.×
+  ✓ veri tabanı: kilit 2025-12-31
+  ✓ ret yazısı kalktı
+
+■ Adım 2: Kural Farkı Düzeltme → Ters Kaydet (etkin; onay metni fişin kendi tarihi 01.01.2026) → ters kayıt 01.01.2026 (veri tabanı)
+  ✓ Ters Kaydet etkin
+  ✓ neden yazısı yok
+  etkin düğme: {"font":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif | 12px | 700","border":"1px solid","height":32,"whiteSpace":"nowrap"}
+  ✓ Ters Kaydet pasif ve etkin hâlde aynı yazı / punto / yükseklik / çerçeve (ders 57)
+  onay: Ters kayıt fişi düzeltme fişinin kendi tarihiyle (01.01.2026) yazılır; kural farkı yeniden düzeltilmemiş görünür.
+  ✓ onay metni fişin kendi tarihini söyler
+  ✓ veri tabanı: ters kayıt tarihi 2026-01-01
+  ✓ Kilidi Kaldır etkin
+
+■ Adım 3: Kilitle 30.11.2025 → KABUL; Kural Farkı Düzeltme farkı yeni fişle öneriyor (22.300,00)
+  ✓ bildirim: 30.11.2025 ve öncesi kilitlendi.×
+  ✓ veri tabanı: kilit 2025-11-30
+  toplam satırı: Toplam₺22.300,00₺22.300,00
+  ✓ önerilen fişin toplamı 22.300,00
+  ✓ fiş tarihi (ilk açık gün) 01.12.2025
+  ✓ veri tabanı: yeni fiş henüz yazılmadı (1)
+  ✓ sayfa hatası yok
+
+TAMAM: 35 denetim geçti, 0 başarısız.
+
+# tests 35
+# pass 35
+# fail 0

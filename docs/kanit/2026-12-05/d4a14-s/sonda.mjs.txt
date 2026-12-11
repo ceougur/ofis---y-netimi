@@ -1,0 +1,36 @@
+// İş S ölçümü (S-D4A11-3 = A): Aralık'ta yazılmış, vadesi Şubat olan Borç Yaz — Alacak Yaşlandırma devirsiz ↔ devirli.
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+const ROOT = process.env.ROOT;
+const imp = p => import(pathToFileURL(path.join(ROOT, p)).href);
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const { NOW, takas, restart } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+async function kur(api) {
+  await must("kasa", api.post("/api/workspace/cash/opening", { amount: "5000", date: "2026-01-01" }));
+  const C = (await must("cari", api.post("/api/workspace/accounts", { name: "Vadeli Borç Carisi", type: "customer", registeredOn: "2026-03-01" }))).id;
+  await must("borç vadeli", api.post(`/api/workspace/accounts/${C}/entries`, { kind: "debt", amount: "700", date: "2026-12-28", dueDate: "2027-02-10", note: "Aralık vadeli" }));
+  await must("borç vadesiz", api.post(`/api/workspace/accounts/${C}/entries`, { kind: "debt", amount: "300", date: "2026-11-15", note: "Kasım" }));
+  return C;
+}
+const ekran = async (api, lbl) => {
+  const y = await must("yas", api.get("/api/workspace/report-center/alacak-yaslandirma"));
+  console.log(lbl, "BASLIK", JSON.stringify(y.columns || y.headers || ""));
+  console.log(lbl, "YAS", JSON.stringify((y.rows || []).map(c => c.join(" | "))), JSON.stringify(y.summary || ""));
+};
+{
+  const side = await boot({ now: NOW });
+  await kur(side.api);
+  await ekran(side.api, "DEVIRSIZ");
+  await side.server.app.close();
+}
+{
+  let side = await boot({ now: NOW });
+  await kur(side.api);
+  const { job } = await takas(side.api);
+  console.log("devir", job.state);
+  side = await restart(side, { now: NOW });
+  await ekran(side.api, "DEVIRLI");
+  await side.server.app.close();
+}
+process.exit(0);

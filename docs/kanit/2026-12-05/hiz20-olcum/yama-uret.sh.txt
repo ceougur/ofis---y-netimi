@@ -1,0 +1,16 @@
+#!/bin/bash
+# hiz20: öneri yamasının diff dosyaları (taban kopyası /dev/shm/hiz20-eski/kod ↔ öneri kopyası /dev/shm/hiz20-oneri/kod)
+D=/home/user/ofis---y-netimi/.claude/worktrees/agent-a0838271df55b1b67/docs/kanit/2026-12-05/hiz20-oneri
+mkdir -p $D || exit 1
+cd /dev/shm || exit 1
+: > $D/yama-uclar.patch
+for f in server/routes/devir.mjs server/lib/devir/devir-backups.mjs server/lib/company-backups.mjs; do
+  diff -u --label a/$f --label b/$f hiz20-eski/kod/$f hiz20-oneri/kod/$f >> $D/yama-uclar.patch
+done
+: > $D/h1-dalinda.patch
+for f in server/lib/devir/plan-worker.mjs server/lib/devir/hiz-ozet.mjs server/lib/devir/hiz-yedek.mjs; do
+  if [ -f hiz20-eski/kod/$f ]; then diff -u --label a/$f --label b/$f hiz20-eski/kod/$f hiz20-oneri/kod/$f >> $D/h1-dalinda.patch
+  else diff -u --label /dev/null --label b/$f /dev/null hiz20-oneri/kod/$f >> $D/h1-dalinda.patch; fi
+done
+cat $D/h1-dalinda.patch $D/yama-uclar.patch > $D/yama-tabana-tam.patch
+wc -l $D/*.patch

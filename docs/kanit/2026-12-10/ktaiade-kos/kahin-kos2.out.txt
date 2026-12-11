@@ -1,0 +1,4 @@
+== sen UTC kahin-cari (yeniden) 07:19:29 yuk 1.08 bellek 12 GB
+yuk-kilit: 3600 sn içinde paylaşılan kilit alınamadı
+silinen 1075 kalan 5
+== taban surucu-muhasebe 08:19:30 yuk 1.14 commit 2b5262568

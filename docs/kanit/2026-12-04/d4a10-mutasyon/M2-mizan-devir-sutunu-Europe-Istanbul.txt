@@ -1,0 +1,156 @@
+TAP version 13
+# Subtest: D4a TUR 10 — İş 3: Cari Mizanı'nda devir cari başına NET Devir sütununda (S-D4A2345-1 = A)
+    # Subtest: Cari Mizanı (01.01–31.12.2027): devir NET Devir sütununda, Dönem Borç / Alacak 0
+    not ok 1 - Cari Mizanı (01.01–31.12.2027): devir NET Devir sütununda, Dönem Borç / Alacak 0
+      ---
+      duration_ms: 13.448104
+      type: 'test'
+      location: '/dev/shm/d4a10-mut/test/devir-d4a10-cari-mizani.test.mjs:24:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            closing: 2500,
+        +   credit: 3500,
+        +   debit: 6000,
+        +   opening: 0
+        -   credit: 0,
+        -   debit: 0,
+        -   opening: 2500
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        opening: 2500
+        debit: 0
+        credit: 0
+        closing: 2500
+      actual:
+        opening: 0
+        debit: 6000
+        credit: 3500
+        closing: 2500
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a10-mut/test/devir-d4a10-cari-mizani.test.mjs:27:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # DEVIRLI {"rows":{"Çok Satırlı Müşteri":{"opening":0,"debit":6000,"credit":3500,"closing":2500},"Alacaklı Müşteri":{"opening":0,"debit":300,"credit":500,"closing":-200},"Devir Tedarikçisi":{"opening":0,"debit":600,"credit":1500,"closing":-900},"Ortak Carisi":{"opening":0,"debit":400,"credit":100,"closing":300},"Şüpheli Müşteri":{"opening":0,"debit":1600,"credit":600,"closing":1000},"Kapanmış Müşteri":{"opening":0,"debit":0,"credit":0,"closing":0}},"totals":{"opening":0,"debit":8900,"credit":6200,"closing":2700,"openingDebtor":0,"openingCreditor":0,"closingDebtor":3800,"closingCreditor":1100,"count":6}}
+    # Subtest: devirli = devirsiz: 01.01–31.12.2027 Bakiye sütunu ve Devir toplamı aynı (devirsiz dosyada 2026 hareketi Devir'de)
+    not ok 2 - devirli = devirsiz: 01.01–31.12.2027 Bakiye sütunu ve Devir toplamı aynı (devirsiz dosyada 2026 hareketi Devir'de)
+      ---
+      duration_ms: 12.121604
+      type: 'test'
+      location: '/dev/shm/d4a10-mut/test/devir-d4a10-cari-mizani.test.mjs:36:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Çok Satırlı Müşteri
+        + actual - expected
+        
+          {
+            closing: 2500,
+        +   credit: 3500,
+        +   debit: 6000,
+        +   opening: 0
+        -   credit: 0,
+        -   debit: 0,
+        -   opening: 2500
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        opening: 2500
+        debit: 0
+        credit: 0
+        closing: 2500
+      actual:
+        opening: 0
+        debit: 6000
+        credit: 3500
+        closing: 2500
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a10-mut/test/devir-d4a10-cari-mizani.test.mjs:39:69)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Cari Mizanı ↔ Hesap Planı Mizanı aynı netlik (KG-17 A): 2027'de 120 / 320 dönem borç / alacak yalnız yeni yıl
+    ok 3 - Cari Mizanı ↔ Hesap Planı Mizanı aynı netlik (KG-17 A): 2027'de 120 / 320 dönem borç / alacak yalnız yeni yıl
+      ---
+      duration_ms: 13.100262
+      type: 'test'
+      ...
+    # Subtest: 01.01'den sonra başlayan dönemde Devir sütunu = devir + aradaki hareketler; devirsiz dosyada aynı dönem aynı
+    not ok 4 - 01.01'den sonra başlayan dönemde Devir sütunu = devir + aradaki hareketler; devirsiz dosyada aynı dönem aynı
+      ---
+      duration_ms: 50.862668
+      type: 'test'
+      location: '/dev/shm/d4a10-mut/test/devir-d4a10-cari-mizani.test.mjs:48:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            closing: 2600,
+        +   credit: 3500,
+        +   debit: 6100,
+        +   opening: 0
+        -   credit: 0,
+        -   debit: 100,
+        -   opening: 2500
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        opening: 2500
+        debit: 100
+        credit: 0
+        closing: 2600
+      actual:
+        opening: 0
+        debit: 6100
+        credit: 3500
+        closing: 2600
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a10-mut/test/devir-d4a10-cari-mizani.test.mjs:53:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Cari Mizanı PDF ve Excel çıktısı aynı işlevden (200)
+    ok 5 - Cari Mizanı PDF ve Excel çıktısı aynı işlevden (200)
+      ---
+      duration_ms: 27.127682
+      type: 'test'
+      ...
+    1..5
+not ok 1 - D4a TUR 10 — İş 3: Cari Mizanı'nda devir cari başına NET Devir sütununda (S-D4A2345-1 = A)
+  ---
+  duration_ms: 3247.026435
+  type: 'suite'
+  location: '/dev/shm/d4a10-mut/test/devir-d4a10-cari-mizani.test.mjs:11:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 5
+# suites 1
+# pass 2
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3636.986844

@@ -1,0 +1,85 @@
+{
+ "ad": "s180b-b17-sifir-bakiyeli-cari-turu-devirsiz",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "mz": {
+     "ana": {
+      "102": {
+       "alacak": 0,
+       "bakiye": 10000,
+       "borc": 0,
+       "devir": 10000
+      },
+      "120": {
+       "alacak": 0,
+       "bakiye": 5000,
+       "borc": 5000,
+       "devir": 0
+      },
+      "602": {
+       "alacak": 5000,
+       "bakiye": -15000,
+       "borc": 0,
+       "devir": -10000
+      }
+     },
+     "bas": "2027-01-01",
+     "satirlar": {
+      "102.B1": {
+       "alacak": 0,
+       "bakiye": 10000,
+       "borc": 0,
+       "devir": 10000
+      },
+      "120|D1": {
+       "alacak": 0,
+       "bakiye": 5000,
+       "borc": 5000,
+       "devir": 0
+      },
+      "602.90": {
+       "alacak": 5000,
+       "bakiye": -15000,
+       "borc": 0,
+       "devir": -10000
+      }
+     },
+     "son": "2027-02-28",
+     "toplam": {
+      "alacak": 5000,
+      "bakiye": 0,
+      "borc": 5000,
+      "devir": 0
+     }
+    }
+   },
+   "redler": [
+    {
+     "kod": "KILITLI_DONEM",
+     "neden": "kilitli dönemde hareketi olan carinin türü değişmez",
+     "olay": 4,
+     "tur": "cari_tur_degistir"
+    }
+   ]
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

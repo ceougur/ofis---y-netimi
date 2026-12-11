@@ -6406,3 +6406,1397 @@ senaryo / elle beklenen, kural kodu, mutant ve kanıt sayıları sonraki commit'
   Etkisi: ertesi gün Değersiz en çok 100 / 73,55; aynı gün Değersiz (2.950) ve bakiye her seçenekte aynı. Ertesi gün tarihli bağsız 50 önce yazılınca (A18) A: 2.850, B: 2.876,45. Yaygın programlarda: doğrulanmış kaynak okunmadı.
 - **Değerlendirmeye (soru değil; BAŞ MİMAR):** Y30-2 (1) — D'den SONRAKİ günün bağlı payı düşülmez (A27: @18.09 3.000, @21.09 123,55); Y30-6 — S155 Değersiz'i sınırın altında reddedebilir (A26: sınır 3.000, kabul edilen en çok 2.923,55):
   girdinin "ekranın önerdiği tutar HER ZAMAN kabul edilir" sözü için ekran S155'i de bilmeli (program tarafı).
+
+## 43. 2.5.1 Ç5-C — Cari kâhini bakımı 31: Ödeme Hatırlatma KİME / HANGİ TUTAR / HANGİ VADE + yeni taksit kartının açma sınırı (S-C5C-1 … S-C5C-4, S-C5C-10 = A; taslak §1–§3, §6.1–§6.2 tutar yanı, §8.1 son paragraf) (27.11.2026; girdi `docs/devir/2.5.1-DEVAM/c5c-kararlar.md` + onaylı ilke taslağı `docs/devir/C5C-ILKE-TASLAK.md`; kodu görmeyen AYRI el) — kural seti `2.5.0` = §13 + … + §42 + bu bölüm
+
+Bu bakım girdinin §2'sinde CARİ KÂHİNİNE verilen taslak maddelerini işler. §13–§42'nin öbür kuralları DEĞİŞMEZ. `--kural 2.4.9` (ve 2.4.6 / 2.4.5 / `--legacy`) AYNEN (bu bölümün bütün yolları yalnız `k250` ve yalnız yeni
+`kontrol {hatirlatma}` alanında). **Bu bölümün ilk commit'i yalnız YORUMDUR (ders 40 — önce kural, sonra kod); senaryo / elle beklenen, kural kodu, mutant ve kanıt sayıları sonraki commit'lerde eklenir.**
+
+### C00aj Temiz oda (bakım 31)
+- **Girdi (tek yeni karar kaynağı):** `docs/devir/2.5.1-DEVAM/c5c-kararlar.md` (§1 kullanıcı kararı AYNEN: taslak ONAYLI, S-C5C-1 … S-C5C-10 = A, "ÖNERİ UYGULANIR" maddeleri aynen, 2.2 okuması onaylı; baş mimar
+  ekleri; §2 iş bölümü B-1 — DEĞERLENDİRİLDİ, aşağıda; §3 senaryo sınıfları; §4 kapsam dışı; §5 kullanıcı kuralları) ve onun gösterdiği ONAYLI taslak `docs/devir/C5C-ILKE-TASLAK.md` (TAMAMI okundu). Taslaktaki
+  "bugün GİDİYOR / GİTMİYOR", "örnek 14 carilik deneme", "1.484 cari", "68,1 → 157,0 milyon" sayıları programın 2.5.0 davranışının ÖLÇÜMÜDÜR — kural kaynağı SAYILMADI; beklenenler aşağıdaki kurallardan elle.
+- **Birlikte okunan (kâhinin kendi belgesi):** bu dosyanın başı ve §0–§3 (etiketler), §13 (C13.4 TYK, C13.5 — "Otomatik hatırlatmanın elemesi … Ç5-C'de — burada YOK"), §15 (S69 söz günü), §16 (S91 / S92 / S93, C16.3 / C16.4),
+  §19 SK-18 (G2 (b) iki okuma), §25 (S130), §26 başı (S139 `_gecikmis_s139`), §25 Y14-11 (S131 = C), §34 (S220), §36 (`kart_kapat` — KG-23 / S220), §41 başı, §42 (düzen); `model.py` (`gecikmis250`, `_gecikmis_s139`,
+  `_gecikmis_brut`, `s130`, `kalanlar`, `supheli_durum`, `cari_ac`, `kart_ac` / `_g2b_okumalar`, `kart_kapat`, `kontrol`, `_sus17`, `kos` SUS dünyaları, `MUTASYONLAR`), `oz-test.py`, `uretici.py`, `senaryolar/` (d7 / d62 biçimi);
+  `kos.mjs` YALNIZ dil / eşleme (cari türünün gönderimi) ve yapım aşaması listesinin üretimi için.
+- **Okunmayan:** `server/**`, `client/**`, `bulut/**`, `tools/**` (yalnız `kanit.mjs` çalıştırılır), programın `test/*.test.mjs`, `test/e2e/`, `test/mutabakat/`, öbür kâhinler ve sürücüleri (WhatsApp kâhini `test/bagimsiz/whatsapp-248/`
+  dahil), `docs/whatsapp/**`, `docs/kanit/**` (kendi `kc31-*` dışında), `docs/2.5.0-IS-LISTESI*`, `docs/2.5.1-IS-LISTESI*`, `docs/devir/2.5.0-DEVAM/`, `docs/devir/2.5.1-DEVAM/` (girdi dışında; `pc5c-*` HİÇ), `docs/erp/*-TASARIM.md`,
+  `YAPIM-ASAMASI.json` / `BILINEN.json` içeriği, git geçmişi. Program koşulmadı (yalnız yapım aşaması listesinin üretici komutu — içeriği programla karşılaştırılmaz).
+
+### Kâhinin BUGÜNKÜ (taban `t251-m2-taban` = 0e96418a) okuması — bu alanda (açıkça)
+- **Gecikmiş Borç** (`kontrol {gecikmis}` → `<k>:cari:<ad>:gecikmis`) tek borç sırasından ZATEN modelli: C16.4 `gecikmis250` (vadesi bugünden önce olan net kuyruk kalanı; vade günü değil — M1f; vadesiz kalem ertesi gün — S1;
+  Ödeme Sözü değiştirmez — S52; kart alttaki borcu tüketir — M1e; verilen avans ödeme gününün ertesinden — S93; tedarikçide de) ve şüpheli kayıtlı caride S139 `_gecikmis_s139` (Şüpheli Alacağa alınan tutar Tahsil
+  Edilecek kalemlerinden tek sıra ile en eskiden düşmüş GÖRÜNEN kalanlardan — S130 / S136). Kapatılmış kartın (Borçta Kalsın) taksiti min(kendi vadesi, kapanış günü) ile kuyrukta (S220 — §36). Tanımsız alanlarda
+  (C13.4 (11), C16.2, S149 = C, S130 SUS, S162 / S163 / S166 BİLİNEN SINIR'ları) `gecikmis` YAZILMAZ.
+- **Ödeme Hatırlatma'nın KİME / ELEME / {{3}} / {{5}} kuralları kâhinde YOK** (C13.5 / C12f / C12h "WhatsApp kâhininde / Ç5-C"). Cari türü dilde yalnız `musteri` (varsayılan) ve `tedarikci`.
+- **Yeni taksit kartının açma sınırı** (G2 (b), §19 Y7-3): iki okuma — kalem okuması (kartın gününde M1e'nin tüketebileceği açık borç yönlü kalemler, kartın kendi taksitleri hariç; başka kartın açık taksiti DAHİL) ve
+  bakiye okuması `T ≤ bakiye − Σ öbür kartların ve taksitli faturaların açık taksitlerinin TEK SIRA (kuyruk) kalanı`; ayrışırsa SUS (SK-18; başka kartın taksitini tüketen dalı S131 = C ile BİLİNEN SINIR — §25 Y14-11).
+  Bakiye okumasındaki "taksitlendirilmiş" kartın KENDİ hesabı (tutar − kendi tahsilatları) DEĞİL, tek sıranın kalanıdır.
+
+### Kural başına yorum (ders 40 — taslağın maddeleri; kod yazılmadan ÖNCE; baş mimar kullanıcıya gösterir)
+| Madde | Modelde bugün | Ne değişecek | Eski beklenti (eski → yeni) |
+|---|---|---|---|
+| 1.1 (KARARLI — gecikmiş borcu olan cari, kaynağı ne olursa olsun) | gecikmiş tek sıradan (fatura, elle Borç, Açılış, stok veresiye, karşılıksız, kart / taksitli fatura taksiti, kapalı kartın kalanı, verilen avans) | YENİ alıcı işlevi: gider = (eleme yok) ∧ Gecikmiş Borç > 0 (Y31-1, Y31-2) | yok (yeni anahtarlar) |
+| 1.2 (KARARLI — vade < bugün; vade günü değil; tatil kaydırması yok) | C13.5 / M1f aynen | alıcı işlevi aynı sınırı kullanır (Y31-2); {{3}} yalnız vade < bugün kalemlerden (Y31-3) | yok |
+| 1.3 (S-C5C-1 = A — vadesiz kalem ertesi gün girer) | S1 aynen (vadesiz v = belge günü) | gider bu kalemlerle de; BAŞ MİMAR EKİ "vadesi yazılmamış kalem yüzünden listeye giren N kişi" (Y31-10 (a)) | yok |
+| 2.1 (KARARLI — tedarikçiye gitmez) + S-C5C-2 = A (Diğer gider) + S-C5C-3 = A (tedarikçi hiçbir yoldan) | tür yalnız müşteri / tedarikçi | neden "Tedarikçi" (elle seçimle de aşılmaz); dil eki `cari_ac {tur: "diger"}` — müşteri gibi (Y31-6) | yok (dilde `diger` yoktu) |
+| 2.2 (KARARLI — şüpheli kaydı açık müşteri otomatik girmez; "kaydı açık" = kalanı olan kayıt; kapanınca etiket kalkar) | şüpheli kaydın kalanı (§8 ŞÜPHELİ KALAN) modelli | neden "Şüpheli Alacağı Var" yalnız kayıtlardan biri kalan > 0 iken; elle → gider (Y31-7) | yok |
+| 2.3 (KARARLI — söz süren girmez; söz günü de; söz ertesi takvim günü girer; söz bütün borcu kapsar) | Beklenen Ödeme Tarihi elle kayıt / Açılış'ta | neden "Ödeme Sözü Var": açık borç yönlü kayıtta Beklenen ≥ bugün (Y31-8); söz verilen kalem kapandıysa iki okuma → SK-56 (SUS) | yok |
+| 2.4 (KARARLI — bize alacaklıya gitmez; ÖNERİ: tek ad "Gecikmiş Borç Yok") | gecikmiş ≤ net borç zaten (C16.4 (i)) | ayrı ad yok: Gecikmiş Borç 0 → "Gecikmiş Borç Yok" (Y31-9) | yok |
+| 2.5 (ÖNERİ UYGULANIR — tek neden, sıra; önizlemede sayılar; etiketli kişi görünür) | yok | sıra AYNEN (Y31-5); "Elenenler ve Nedenleri" sayıları bütün adlarla; WhatsApp tarafı nedenleri GİRDİ (Y31-5) | yok |
+| 3.1 (KARARLI — {{4}} = Gecikmiş Borç, şüpheliye alınan hariç) | C16.4 / S139 | {{4}} = AYNI işlevin değeri (yeniden yazılmaz); değer yazılmayan caride hatırlatma da yazılmaz (Y31-2) | yok |
+| 3.2 (KARARLI — {{3}} en eski gecikmiş AÇIK kalemin vadesi; ÖNERİ: kısmen ödenmiş açık, şüpheliye alınmış sayılmaz) | yok | Y31-3 | yok |
+| 3.3 (KARARLI — Borçta Kalsın kalanı kendi vadesinde, iki kez değil; 2.5.0'dan önce kapatılmış kart borç değil) | S220 (§36) aynen | alıcı işlevi kuyruğu okur — ayrıca toplamaz (Y31-3); 2.5.0'dan önce kapatılmış kart dilde yok (kural geçişi yok — §32 C2) → DENENMEYEN | yok |
+| 3.4 (KARARLI — elle şüpheli: şüphesiz gecikmiş, net borçla sınırlı; yoksa Gecikmiş Borç Yok) + S-C5C-10 = A ({{5}} bütün bakiye) | S139 = şüphesiz gecikmiş | elle şüpheli caride {{4}} = S139 değeri; 0 ise elle seçimde de "Gecikmiş Borç Yok"; {{5}} = carinin bakiyesi (şüpheli dahil) (Y31-4, Y31-7) | yok |
+| 3.5 (ÖNERİ UYGULANIR — elle metinde "N kalem (tutar)") | yok | `kalemSayisi` = {{3}}'ün kalemlerinin sayısı, tutar = {{4}} (Y31-11) | yok |
+| 3.6 (S-C5C-4 = A — yeni kart sınırı tek borç sırasından; taslak örneği 600'lük kart AÇILIR) | G2 (b) bakiye okuması zaten tek sıranın kalanıyla; örnekte iki okuma da KABUL | kural DEĞİŞMEZ — yalnız senaryo (örnek + sınır) ve mutant (kartın kendi hesabı) (Y31-14); (600, 900] aralığı → SK-57 | yok (G3: bu alanda değişen beklenti BEKLENMİYOR) |
+| 6.1–6.2 tutar yanı (elle seçilen şüpheli / söz carisinde tutar ve bakiye) | — | elle söz: {{4}} = bütün Gecikmiş Borç (taslak 2.3 örneği 1.000); elle şüpheli: Y31-7; {{5}} = bakiye (Y31-12) | yok |
+| 8.1 son paragraf (devirden sonra gecikmiş ve kişi kümesi devirden önceki günle aynı) | dilde devir yok | kural: alıcı işlevi yalnız kalemlerden ve kendi vadelerinden — devirli = devirsiz değişmezi SÜRÜCÜ İÇİN (Y31-13); DENENMEYEN | yok |
+
+- **Y31-1 — alıcı işlevi (KULLANICI — taslak onaylı):** `kontrol {hatirlatma: {secim: [cari], elle: [cari], dis: {cari: [ad]}}}` → kişi kümesi = `secim` ∪ `elle` (elle = önizlemede "Yine de Ekle" işaretli kişi — S-C5C-7 A; yalnız
+  "Şüpheli Alacağı Var" / "Ödeme Sözü Var"ı aşar — taslak 6.1). Her kişi için 2.5 sırasıyla İLK tutan neden (TEK ad); hiçbiri tutmazsa GİDER.
+- **Y31-2 — {{4}} tutar (KULLANICI 1.1 / 3.1 / 3.4):** {{4}} = carinin cari kartındaki Gecikmiş Borç'u — bu kâhinde `kontrol {gecikmis}`'in yazdığı `<k>:cari:<ad>:gecikmis` değeri (C16.4 ya da S139; aynı kontrolün SON çıktısı —
+  `_sus17`'den sonra). Değer yazılmayan (tanımsız / BİLİNEN SINIR) caride, karar önceki bir nedenle verilmiyorsa kişinin hatırlatma anahtarları yazılmaz, `belirsiz` "hatırlatma tanımsız (§43 Y31-2)"; o kontrolün
+  sayıları da yazılmaz. Gider ⇔ Gecikmiş Borç > 0 (gecikmiş ≤ net borç — 2.4 kendiliğinden).
+- **Y31-3 — {{3}} vade (KULLANICI 3.2 + ÖNERİ):** Gecikmiş Borç toplamına giren kalemler — C16.4'ün iki kolundan aynı kalemler (yalın caride net kuyruğun açık borç yönlü satırları; öbür caride kendi tarafının kuyruğu + verilen avans
+  satırları; şüpheli kayıtlı caride S130 GÖRÜNEN kalanı > 0 olanlar) — içinde vadesi en eski olanın vadesi (kalemin TYK vadesi: elle kayıtta Vade Tarihi, vadesizde belge günü — S1; taksitte taksit günü, kapalı kartta
+  min(taksit günü, kapanış) — S220; verilen avansta ödeme günü — S93). Kısmen ödenmiş açık kalem sayılır; Şüpheli Alacağa alınarak görünen kalanı 0'a inen kalem sayılmaz. Kalemlerin toplamı {{4}}'e eşit değilse
+  (kâhinin iç tutarsızlığı) yazılmaz.
+- **Y31-4 — {{5}} bakiye (KULLANICI S-C5C-10 = A):** carinin bakiyesi (`cari:<ad>:bakiye` ile aynı sayı; şüpheli dahil — "kartta görünen").
+- **Y31-5 — neden sırası ve adlar (KULLANICI 2.5):** Cari Silinmiş → WhatsApp Mesajı İstemiyor → Pasif Cari → Numara → Tedarikçi → Şüpheli Alacağı Var → Ödeme Sözü Var → Gecikmiş Borç Yok → Zaten Kuyrukta → Sonucu Belirsiz →
+  Daha Önce Gönderildi. Cari kâhininin kendi verisinden: Cari Silinmiş (`cari_sil` ile silinmiş), Pasif Cari (`pasife_al`), Tedarikçi, Şüpheli Alacağı Var, Ödeme Sözü Var, Gecikmiş Borç Yok. WhatsApp tarafının nedenleri
+  (WhatsApp Mesajı İstemiyor, Numara, Zaten Kuyrukta, Sonucu Belirsiz, Daha Önce Gönderildi) bu kâhinde HESAPLANMAZ — `dis` GİRDİSİYLE verilir (iş bölümü B-1'in aynası: kime / tutar burada, kaç kez WhatsApp
+  kâhininde); kâhin yalnız sıradaki yerlerini uygular. "Numara" taslağın "numara" sınıfının (2.4.8'in numara nedenleri) bu kâhindeki ADIDIR — programın ad(lar)ı sürücüde eşlenir (SÜRÜCÜ İÇİN). Önizleme sayıları:
+  `<k>:hatirlatma:giden` + her ad için `<k>:hatirlatma:elenen:<ad>` (0 dahil); "Daha Önce Gönderildi" sayısına önceki nedenlerle elenen girmez (tek ad — taslak 2.5 / Y20-17).
+- **Y31-6 — Tedarikçi / Diğer (KULLANICI S93, S-C5C-2 = A, S-C5C-3 = A):** tür `tedarikci` → "Tedarikçi", elle seçimle de (hiçbir yoldan). Dil eki `cari_ac {tur: "diger"}` (taslak 2.1 "ortak, personel, kurum …"):
+  para kurallarında müşteri gibi (S93 "cari türüne bakılmaz"), hatırlatmada müşteri gibi GİDER. Diğer türünün TDHP karşılığı bu kâhinde yok → o senaryoda mizan denetlenmez.
+- **Y31-7 — Şüpheli (KULLANICI S7, 2.2 okuması, S17, S7-a):** "kaydı açık" = carinin Şüpheli Alacak kayıtlarından en az birinin KALANI > 0 (§8 ŞÜPHELİ KALAN — tahsil, Değersiz düşer; Şüpheliden Çıkar dilde yok — DENENMEYEN).
+  Açıksa ve elle değilse "Şüpheli Alacağı Var". Elle ise {{4}} = S139 (şüphesiz gecikmiş); 0 ise "Gecikmiş Borç Yok". Kayıt kapanınca etiket kalkar, kişi normal kurala döner (gecikmiş yine S139 kolundan — R = 0'da kuyrukla aynı).
+- **Y31-8 — Ödeme Sözü (KULLANICI S52, S72, S73; BAŞ MİMAR K9-1):** "söz süren" = carinin AÇIK (Kalan > 0 — `kalanlar`, K6.5 (a) dahil) borç yönlü elle kaydında (elle Borç ya da borçlu Açılış) Beklenen Ödeme Tarihi ≥ bugün
+  (söz günü de; ertesi takvim günü geçmiştir). Sözün kalemin vadesine göre yeri (vadeden önce / sonra) ve kalemin gecikmiş olup olmadığı bakılmaz (S73 "söz carinin bütün borcunu kapsar; başka kalemi gecikse de").
+  Alacak yönlü (Ödenecek Borç) kayıttaki Beklenen müşterinin sözü değildir — sayılmaz (yorum; bu durumda açık alacak yönlü kalem = net borç yok → kişi zaten "Gecikmiş Borç Yok" ile elenir; yalnız gösterilen ad — kime
+  DEĞİŞMEZ; BAŞ MİMAR değerlendirir). **Söz verilen kalem KAPANMIŞ (Kalan 0), söz günü gelmemiş, carinin başka gecikmiş borcu var → iki okuma (SK-56) → kâhin SUSAR.**
+- **Y31-9 — bize alacaklı / bakiye 0 (KULLANICI (5), 2.4):** Gecikmiş Borç 0 → "Gecikmiş Borç Yok" (ayrı "Net Borcu Yok" adı yok).
+- **Y31-10 — iki bilgi satırı:** (a) BAŞ MİMAR EKİ (S-C5C-1): `<k>:hatirlatma:bilgi:vadesiz` = GİDEN kişilerden, {{3}} kalemlerinin HEPSİ vadesi yazılmamış (vadesiz elle kayıt / Açılış, taksitsiz satış faturası, stok veresiye,
+  karşılıksız evrak, verilen avans — S1 / S91 listesi) olanların sayısı ("o kalem yüzünden listeye giren": vadesi yazılmış gecikmiş kalemi olan kişi zaten girerdi). (b) ÖNERİ UYGULANIR 7.2: `<k>:hatirlatma:bilgi:yeni` = GİDEN
+  kişilerden 2.5.0 kuralıyla gitmeyecek olanların sayısı; 2.5.0 kuralı (taslak "Değişikliğin özü" ve 7.2: "yalnız taksit kartlarının gecikmişi") kâhinde AYRI basit işlev `_c5c_eski250`: carinin AÇIK (kapatılmamış) taksit
+  kartlarının (Taksitler'den açılan / Tablodan Aktar kartı) taksitleri, kartın KENDİ tahsilatları (Taksit Tahsilatı + taşınan) en eski taksitten düşülmüş, vadesi bugünden önce olanların kalanı; > 0 ise 2.5.0'da da giderdi.
+  (Etiket YAYGIN — 2.5.0'ın kuralı bu kâhinin kararlarında yok; bilgi satırı, kime DEĞİŞMEZ.)
+- **Y31-11 — 3.5 "N kalem (tutar)" (KULLANICI — öneri uygulandı):** `<k>:hatirlatma:<ad>:kalemSayisi` = Y31-3 kalemlerinin sayısı (yalnız GİDEN kişide); tutar = {{4}}.
+- **Y31-12 — 6.1–6.2 tutar yanı:** elle eklenen söz carisinde {{4}} = bütün Gecikmiş Borç (söz kalemi dahil — taslak 2.3 örneği 600 + 400 = 1.000); elle eklenen şüpheli caride Y31-7; ikisinde de {{5}} = bakiye; etiket
+  (`<k>:hatirlatma:<ad>:etiket`) aşılan etiket ("Şüpheli Alacağı Var" / "Ödeme Sözü Var" — 6.2 "onay penceresinde 'Şüpheli Alacağı Var'"); elenen kişide etiket = neden; öbür gidenlerde boş.
+- **Y31-13 — 8.1 son paragraf:** kâhinin dilinde devir yok. Alıcı işlevi yalnız kalemlerden ve kendi vadelerinden hesaplandığı için devirli dosyada aynı kalemler aynı sonucu verir (değişmez "devirli = devirsiz" — sürücü / ana
+  oturum aynı senaryonun devirli koşusuyla karşılaştırır). DENENMEYEN.
+- **Y31-14 — S-C5C-4 = A:** kâhinin G2 (b)'si değişmez (bakiye okuması tek sıranın kalanıyla). Taslak örneği (F 900 · K 600 · karta bağlanmadan tahsilat 600 · F2 600 → 600'lük kart): bakiye 900 − K'nin tek sıra kalanı 300 = 600 ≥ 600
+  ve kalem okuması F2 600'ü tüketir → iki okuma KABUL. 900'ü aşan kart iki okumada RET. **(600, 900] aralığı:** kalem okuması K'nin açık taksitlerini de tüketir (kabul), bakiye okuması reddeder → SUS sürer (SK-18 + S131 = C) —
+  S-C5C-4'ün "sınır tek borç sırasından" sözü bu aralığı iki okumaya açık bırakıyor → **SK-57**.
+- **Y31-15 — 9.2 iki şirket:** dilde şirket yok; kural şirkete göre değişmez → DENENMEYEN (her şirketin verisi ayrı senaryo gibi).
+
+### KULLANICIYA SORULMALI (bakım 31 — yorum aşaması; son hâl kanıt bölümünde)
+- **SK-56 (KİME — ders 43, 45; UÇ):** Ödeme Sözü verilen kalem tamamen ödendi, söz günü henüz gelmedi; carinin BAŞKA gecikmiş kalemi var. Örnek (bugün 08.10): 01.09 Borç 300 (vade 01.09, söz 20.10) · 01.09 Borç 200 (vade 10.09) ·
+  15.09 tahsilat 300 (vadesi en önce gelen ilk kalemi kapatır). **A (öneri):** söz kalemiyle biter — 200 TL'lik hatırlatma gider (vade 10.09) / **B:** söz, söz gününe kadar sürer (S73 "bütün borcu kapsar") — 20.10'a kadar
+  "Ödeme Sözü Var" ile elenir / **C:** uç durum böyle kalsın (BİLİNEN SINIR). Kâhin: SUS (o kişinin hatırlatma anahtarları ve kontrolün sayıları yazılmaz).
+- **SK-57 (PARA / taksitlendirme sınırı — ders 43; S-C5C-4'ün sınırı):** taslak örneğinde F2'den sonra açılacak kart 600'ü aşarsa (ör. 600,01 … 900): **A (öneri):** sınır 600 — öbür kartın açık taksitleri zaten taksitlendirilmiştir,
+  yeni kart onları içine almaz (600,01 reddedilir) / **B:** sınır carinin bütün açık borcu 900 — yeni kart öbür kartın açık taksitlerini de içine alır (iki kart aynı borcu taşır; S131 = C alanı) / **C:** uç durum böyle kalsın (BİLİNEN SINIR —
+  bugünkü S131 = C; kâhin SUS).
+
+### Kurallar (bakım 31 kod commit'i `79d697a1` (model) + `c406e7bd` (üretici, öz test); yorumların `model.py`'deki karşılığı)
+- `kontrol_hatirlatma` (Y31-1, Y31-5; `kontrol`'ün SONUNDA — `_sus17`'den sonra, yalnız `k250`): `gecikmis: true` zorunlu (yoksa senaryo hatası); kişi kümesi `secim` ∪ `elle`; kişi başına `_c5c_kisi` İKİ OKUMADA (SK-56 "A" / "B")
+  çalışır, iki okumada farklı çıkan anahtar yazılmaz (`belirsiz` "… KULLANICIYA SORULMALI SK-56 (§43 Y31-8)"); bir kişi tanımsızsa (`None`) o kişinin anahtarları ve kontrolün sayıları yazılmaz (`belirsiz` "hatırlatma tanımsız (§43 Y31-2)").
+  Etiketler: kişi anahtarları ve sayılar KULLANICI; `bilgi:vadesiz` BAŞ MİMAR; `bilgi:yeni` YAYGIN.
+- `_c5c_kisi` (Y31-5 … Y31-12): `C5C_NEDENLER` sırasıyla ilk tutan neden; dış nedenler yalnız `dis` girdisinden (`C5C_DIS` dışı ad → senaryo hatası); Tedarikçi elle seçimle aşılmaz; Şüpheli / Ödeme Sözü elle seçimle aşılır;
+  Gecikmiş Borç = AYNI kontrolün `<k>:cari:<ad>:gecikmis` değeri (yazılmadıysa tanımsız); giden kişide {{3}} / kalem sayısı `_c5c_kalemler`'den, Σ kalem ≠ Gecikmiş Borç ise tanımsız (iç denetim); {{5}} = `bakiye`; etiket Y31-12.
+- `_c5c_kalemler` (Y31-3): `_gecikmis_s139` / `gecikmis250` ile aynı üç kol (şüpheli kayıtlı → S130 görünen; yalın → `net250`; öbür → `tyk250` kuyruğu + `b250` verilen avans), kalem (ad, vade, kalan, vadeli mi).
+- `_c5c_soz` (Y31-8): açık borç yönlü elle kayıt / borçlu Açılış'ta Beklenen ≥ bugün → True; söz yalnız kapanmış kalemde → okuma A False / B True; net görünümü tanımsız caride sözlü kayıt varsa None.
+- `_c5c_eski250` (Y31-10 (b)): açık (kapatılmamış) kartların kendi tahsilatlı taksit gecikmişi.
+- Dil eki `cari_ac {tur: "diger"}` (Y31-6): para kuralları müşteri gibi; `mizanBilinir = False`.
+- `kart_ac` (Y31-14): kural DEĞİŞMEDİ; yalnız mutant 387.
+- `--kural 2.4.9` / 2.4.6 / 2.4.5 / `--legacy`: hiçbir yol değişmedi (yeni yollar yalnız `hatirlatma` kontrolünde ve `k250`; `diger` türü eski senaryolarda yok); s1 / ux18 / m2 üreticileri aynı dizi.
+
+### C8aj Nasıl bozulur? (bakım 31 — taslak §0'ın CARİ KÂHİNİ satırları; senaryolar ve mutantlar)
+| # | Bozulma (taslak) | Senaryo / mutant |
+|---|---|---|
+| N1 | faturası / borç kaydı gecikmiş, kartsız müşteri hatırlatma almaz | d63 A, B, D3, M, P, R, X1 (376) |
+| N2 | tutar Gecikmiş Borç'tan farklı | d63 Y 1.100 (376: 600), bütün gidenlerde `tutar` = `cari:gecikmis`; öz test §11 değişmezi |
+| N3 | bakiye 0 / bize alacaklıya gider | d63 C, D, D2, AC (389: D2 / D3) |
+| N4 | tedarikçiye (avans) gider | d63 E (elle de), W6 (380); öz test §11 |
+| N5 | şüpheli kaydı açık müşteriye otomatik gider | d63 F, T; S7 kapanış H / H2 (382) |
+| N6 / N7 | söz günü gelmeden / başka kalem gecikince gider | d63 I, AA, K (söz günü — 381), L (söz dün gider) (390) |
+| N8 | dün kesilen vadesiz fatura (S-C5C-1 A: GİDER; bugün kesilen gitmez); vade günü gecikmiş değil | d63 M ↔ N, O (377, 378) |
+| N9 | {{3}} kısmen ödenmiş / şüpheliye alınmış kalem | d63 P 01.09 (388), G 05.10 (384) |
+| N10 | Borçta Kalsın kalanı görünmez ya da iki kez | d63 Q 600 / 05.09 (385) |
+| N11 | elle şüpheliye şüpheli tutar | d63 G 300 (383), Z elle "Gecikmiş Borç Yok" (391), {{5}} G 600 (392) |
+| N26 | elle metindeki "N kalem (tutar)" | `kalemSayisi` d63 J 2, P 2, Q 2, Y 3, d64 SB 2 |
+| N27 | birden çok nedende ad farklı | d63 S (Pasif Cari), T (Şüpheli), W2 (söz ↔ Sonucu Belirsiz), W3 (İstemiyor ↔ Tedarikçi), W5 (Pasif ↔ Numara), W6 (Numara ↔ Tedarikçi) (386) |
+| N28 | önizleme sayıları / bilgi satırı; etiketli kişi kaybolur | d63 `giden` 14, `elenen:*` 11 ad, `bilgi:vadesiz` 3 (393), `bilgi:yeni` 13 (394); elenen her kişide neden + etiket yazılı |
+| N29 | taksit kartı ↔ cari kartı ↔ yeni kart sınırı farklı borç | d64 SD (kartın tek sıra kalanı 0 ↔ kendi hesabı 600; ikinci kart 600 KABUL — 387 RET), SA (taslak örneği kabul — 387 RET) |
+| ek | Diğer türü (S-C5C-2 A) | d63 R (379) |
+| ek | söz alacak yönlü kayıtta (Y31-8) | d63 AC (396) |
+| ek | aynı adlı iki kişi | d63 X1 (gider) / X2 (Gecikmiş Borç Yok) |
+| ek | silinmiş cari | d63 V |
+| ek | SK-56 / SK-57 SUS | d65 AB, AD (elle — iki okumada gider), SC (395) |
+| ek | iki şirket (9.2) | dilde yok — DENENMEYEN |
+| ek | rastgele dizi (tohumlu) | `uretici.py --tur c5c` tohum 1–5 × 120 — öz test §11 değişmezleri |
+
+### C10aj Mutantlar (bakım 31; `oz-test.py` DEĞERLE)
+- 376–394, 396 DEĞERLE; 395 SUS kuralı (öz testin SUS kuralı kümesine eklendi). Ayrı koşu (`kc31-arac/yeni-mutant.py`): sayılar kanıt bölümünde.
+
+### Senaryolar (bakım 31)
+- **yeni `d63-c5c-hatirlatma-kime`** (bugün 08.10.2026; 36 kişi, elle 5 — G, J, E, Z, B; dış neden 6 — W1 … W6; 101 adım; 262 elleBeklenen + 88 elleYok).
+- **yeni `d64-c5c-s260-yeni-kart-siniri`** (bugün 05.12.2026; SA taslak örneği — kart KABUL, sonraki göstergeler S135 = C SUS; SB 900,01 RET; SD N29; 37 elleBeklenen + 30 elleYok + 2 elleBelirsiz).
+- **yeni `d65-c5c-sus-sk56-sk57`** (bugün 08.10.2026; AB SK-56 SUS, AD elle (iki okumada gider, etiket SUS), SC SK-57 / SK-18 SUS; 11 + 26 + 2).
+- Elle tablolar karar metinlerinden ve §43'ten, kâhin koşulmadan (üreteç `docs/kanit/2026-11-27/kc31-arac/uret-elle.py`, commit `c3e4f52b` — kâhin bu senaryolarda koşulmadan ÖNCE). **ELLE HESAP DÜZELTMESİ (açıkça, bir sınıf):** ilk kâhin
+  koşusunda d64 SA'nın ikinci karttan SONRAKİ göstergeleri / gecikmişi / hatırlatması kâhinde tanımsız çıktı (S110 alanı — kart açılırken açık borç 900 > kart 600; "öbür kartların açık taksitleri sayılmasa eşit" dalı S135 = C,
+  BİLİNEN SINIR — §25 Y14-14). Elle hesabım M1e'nin S2 sırasıyla (ikinci kart = F2) yazılmıştı; bu, kâhinin önceki kullanıcı kararını (S110 A / S135 = C) atlıyordu → elle tablo düzeltildi (SA: kart KABUL değer, sonrası
+  `elleYok` + `elleBelirsiz` "S135"), N29 yeni SD carisine taşındı (SD'nin elle değerleri kâhin SD'de koşulmadan yazıldı). Düzeltme commit'i `60f0e175` — kural kodu commit'i `79d697a1`'den önce, AMA kâhin kodu çalışma ağacında yazılmış ve d63 / d64 / d65'te BİR KEZ koşulmuştu: düzeltme o koşudan SONRA (açıkça); program koşulmadı. → **SK-58**. d63 (350 denetim) ve d65 ilk koşuda düzeltmesiz tuttu.
+- Eski elle senaryoların adımları ve elle tabloları DEĞİŞMEDİ.
+
+### Dil ekleri (/3, bakım 31)
+- `cari_ac {tur: "diger"}` — Diğer türü (müşteri gibi; mizan denetlenmez).
+- `kontrol {gecikmis: true, hatirlatma: {secim: [cari], elle: [cari], dis: {cari: [ad]}}}` — `dis` adları yalnız: WhatsApp Mesajı İstemiyor, Numara, Zaten Kuyrukta, Sonucu Belirsiz, Daha Önce Gönderildi.
+
+### SÜRÜCÜ İÇİN — alıcı işlevinin çıktı sözleşmesi (kâhin tarafı; programın önizleme sonucu bununla karşılaştırılır; sürücüye DOKUNULMADI)
+| Anahtar | Değer | Ne zaman | Programdaki karşılığı (sürücü eşler) |
+|---|---|---|---|
+| `<k>:hatirlatma:<ad>:gider` | true / false | kişi tanımlıysa | önizlemede kişi "gönderilecek" mi |
+| `<k>:hatirlatma:<ad>:neden` | 11 addan biri (Y31-5) ya da "" | kişi tanımlıysa | elenme nedeni (TEK ad); "Numara" = 2.4.8'in numara nedenleri (sürücü adları tek sınıfa eşler) |
+| `<k>:hatirlatma:<ad>:etiket` | elenen: = neden · elle eklenen: aşılan etiket ("Şüpheli Alacağı Var" / "Ödeme Sözü Var") · öbür: "" | kişi tanımlıysa ve iki okumada aynıysa | satırdaki etiket |
+| `<k>:hatirlatma:<ad>:vade` | "YYYY-AA-GG" ({{3}}) | yalnız giden | iletideki en eski vade |
+| `<k>:hatirlatma:<ad>:tutar` | kuruş ({{4}}) | yalnız giden | iletideki tutar (= cari kartındaki Gecikmiş Borç — `GECIKMIS_ALAN` ile aynı sayı olmalı) |
+| `<k>:hatirlatma:<ad>:bakiye` | kuruş ({{5}}; işaretli — alacaklıda eksi) | yalnız giden | iletideki güncel bakiye |
+| `<k>:hatirlatma:<ad>:kalemSayisi` | tamsayı | yalnız giden | elle (wa.me) metnindeki "N kalem (tutar)" N'i |
+| `<k>:hatirlatma:giden` | tamsayı | bütün kişiler tanımlıysa | önizlemenin gönderilecek sayısı |
+| `<k>:hatirlatma:elenen:<ad>` | tamsayı (11 adın hepsi, 0 dahil) | aynı | "Elenenler ve Nedenleri" (0 olan ad programda görünmeyebilir → 0 okunur) |
+| `<k>:hatirlatma:bilgi:vadesiz` | tamsayı | aynı | "vadesi yazılmamış kalem yüzünden listeye giren N kişi" |
+| `<k>:hatirlatma:bilgi:yeni` | tamsayı | aynı | 7.2 "bu seçimde N cari yeni" (kâhinde 2.5.0 kuralı `_c5c_eski250` — YAYGIN) |
+- Girdi eşlemesi (sürücü kurar): `secim` = Cari Listesi seçimi; `elle` = önizlemede "Yine de Ekle" işaretli kişiler; `dis` = WhatsApp tarafı durumları (WhatsApp Mesajı İstemiyor işareti, numarasız / geçersiz numara,
+  kuyrukta iş, Sonucu Belirsiz iş, o gün gönderilmiş hatırlatma) — sürücü bunları programda KURAR. Önizleme ANINDA okunur (gönderim yapılmaz; kaç kez / gönderim anı WhatsApp kâhininde).
+- Cari türü: `tur: "diger"` → programın Diğer türü (bugün sürücü `tedarikci` dışını müşteri gönderiyor — eşleme gerekir).
+- Değişmez (§8.1 son paragraf — Y31-13): aynı senaryonun devirli koşusunda bu anahtarlar devirsiz koşuyla AYNI olmalı (sürücü / ana oturum).
+
+## 44. 2.5.1 Ç5-C — Cari kâhini bakımı 32: SK-56 = A, SK-57 = A, SK-58 = A + KİLİT SINIRINDA BAĞ (madde 28 / 2B-S2 = A, S-T4-1 = A) + bakım 31'in yarım kalan kanıtı (27.11.2026; girdi `docs/devir/2.5.1-DEVAM/c5c2-kararlar.md`; kodu görmeyen AYRI el) — kural seti `2.5.0` = §13 + … + §43 + bu bölüm
+
+Bu bakım girdinin §1.2 (SK-56 / SK-57 / SK-58 = A — bakım 31'in susan / iki okumalı yerleri) ve §1.3'ünü (madde 28 = A + S-T4-1 = A) işler; §3 gereği bakım 31'in koşulmamış işlerini (öz test, G3, tam mutasyon, yapım aşaması
+listesi, kanıt) bakım 31 + 32 BİRLİKTE yapar. §13–§43'ün öbür kuralları DEĞİŞMEZ. `--kural 2.4.9` (ve 2.4.6 / 2.4.5 / `--legacy`) AYNEN (yeni yolların hepsi `k250`). **Bu bölümün ilk commit'i yalnız YORUMDUR
+(ders 40 — önce kural, sonra kod); senaryo / elle beklenen, kural kodu, mutant ve kanıt sayıları sonraki commit'lerde eklenir.**
+
+### C00ak Temiz oda (bakım 32)
+- **Girdi (tek yeni karar kaynağı):** `docs/devir/2.5.1-DEVAM/c5c2-kararlar.md` — §1.2 (SK-56 / SK-57 / SK-58 = A, soru metinleri AYNEN), §1.3 (2.5.0 kararı 2B-S2 / 28 = A AYNEN; S-T4-1 = A AYNEN ve sorunun metni; BAŞ MİMAR
+  OKUMASI — DEĞERLENDİRİLDİ, aşağıda Y32-4 (ç)), §2 (iş bölümü), §3 (bakım 31'in yarım kalanları), §4 (cari satırının sınıfları). Önceki girdi `c5c-kararlar.md` (bakım 31'in girdisi — iş bölümü ve kapsam için).
+  Sorunun metnindeki "Program: … 408,00 + 1.117,40", "v2.5.0'ın gerçek kodu", "tohum 11" programın ÖLÇÜMÜDÜR — kural kaynağı SAYILMADI.
+- **Birlikte okunan:** CLAUDE.md, `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md`; baş mimar okumasının gösterdiği kaynak `docs/erp/MUHASEBELESTIRME-KURAL-KITABI-EK-2B.md` — madde 24, madde 28 (SINIF, iddia düzeltmesi, F1 / F2 / F3
+  örneği, "KURAL (öneri A, kâhin biçimi)"), §4 2B-S2 (A / B metni), §5 kâhin notları 1–3 (bu dosya §13 C00f'den beri bu belgeyi okuyor); bu dosyanın başı, §8 C6 (S1, K6.5 (b) — kilit vade alanları), §13 C13.4
+  (1)–(11) / C13.5 / C12f, §19 SK-18 / Y7-3, §25 (S131 / S134 / S135 = C), §43 (bütünü); `model.py` (`_tyk`, `_baglar250`, `_alacak_govde250`, `_alacak_hesap250`, `_borc_tarafi_250`, `kart_ac`, `_g2b_okumalar`,
+  `kart_tahsilat`, `donem_kilitle`, `iade`, `evrak`, `bag_degistir`, `_s234_plan` başı, `_c5c_*`, `kontrol_hatirlatma`, `MUTASYONLAR` sonu), `oz-test.py` (`saf_tyk`, `basit`, §1, §2, §3, §10, §11), `senaryolar/` d63 / d64 / d65,
+  bakım 31'in araçları `docs/kanit/2026-11-27/kc31-arac/` ve kanıtı `kc31-kanit/` (öz test özeti).
+- **Okunmayan:** `server/**`, `client/**`, `bulut/**`, `tools/**` (yalnız `kanit.mjs` çalıştırılır), programın `test/*.test.mjs`, `test/e2e/`, `test/mutabakat/`, öbür kâhinler ve sürücüleri (WhatsApp kâhini dahil),
+  `docs/whatsapp/**`, `docs/kanit/**` (kendi `kc31-*` / `kc32-*` dışında), `docs/2.5.0-IS-LISTESI*`, `docs/2.5.1-IS-LISTESI*`, `docs/devir/2.5.0-DEVAM/`, `docs/devir/2.5.1-DEVAM/` (iki girdi dışında; `pc5c-*`, `d3*` HİÇ),
+  `docs/erp/*-TASARIM.md`, `docs/devir/C5C-ILKE-TASLAK.md` (bakım 31'in Y31-14 kodlaması yeterli — bu bakımda açılmadı), `kos.mjs` (açılmadı), `YAPIM-ASAMASI.json` / `BILINEN.json` içeriği, git geçmişi (kendi bakımının
+  ve bakım 31'in commit başlıkları dışında). Program koşulmadı (yalnız yapım aşaması listesinin üretici komutu — içeriği programla karşılaştırılmaz).
+
+### Kâhinin BUGÜNKÜ (bakım 31 ucu `t251-kc31-yarim` = 0c4237a1) okuması — bu alanda (açıkça)
+- **SK-56:** `_c5c_soz` iki okuma (A: söz kalemiyle biter · B: söz gününe kadar sürer); ayrışan kişide hatırlatma anahtarları ve kontrolün sayıları YAZILMIYOR (d65 AB / AD).
+- **SK-57:** G2 (b) iki okuma — kalem okuması (kartın gününde M1e'nin tüketebileceği açık borç; başka kartın açık taksiti DAHİL) / bakiye okuması (bakiye − öbür kartların ve taksitli faturaların açık taksitlerinin TEK
+  SIRA kalanı); taslak 3.6'da (600, 900] aralığında ayrışıyor → SUS (SK-18, d65 SC).
+- **SK-58:** taslak 3.6'da ikinci kart (600) açılınca M1e'nin tüketebileceği borç O = F2 600 + öbür kartın açık taksitleri 300 = 900 > 600 → S110 / S120 elle kolu → elle borç yok, öbür kartın taksiti var (S200 değil) →
+  SK-20 susması + S135 = C metni: ikinci karttan sonraki göstergeler, gecikmiş, hatırlatma YAZILMIYOR (d64 SA).
+- **Kilit sınırında bağ:** YOK. `donem_kilitle` yalnız vade alanlarını kilitliyor (K6.5 (b)) ve net görünümde S134 = C karşılaştırmasını açıyor. C13.4 (3) "bağlar önce" zamandan ve kilitten bağımsız — kilitten
+  sonraki bağ, kilitli dönemde bağsız kapanmış hedefini geri alır (madde 24; §13 C12f "kilit sınırında bağ (2B-S2 / (3)) — cari kâhininin dilinde kilitli bağ yok"). Yani kâhin bugün S-T4-1'in **B**'sini verir
+  (sorunun örneğinde 408,00 + 1.117,40; F1 / F2 / F3 örneğinde 11.01'de gecikmiş 10.000).
+
+### Kural başına yorum (ders 40 — kararların sözü; kod yazılmadan ÖNCE; baş mimar kullanıcıya gösterir)
+| Karar (girdi satırı) | Modelde bugün | Ne değişecek | Eski beklenti (eski → yeni; neden) |
+|---|---|---|---|
+| SK-56 = A (§1.2 — "sözlü kalem ödenince söz biter, başka gecikmiş kalem için hatırlatma gider") | iki okuma, SUS | tek okuma A (Y32-1) | d65 AB: hatırlatma SUS → gider (200, vade 10.09); AD: etiket SUS → ""; kontrolün sayıları SUS → yazılır (SK-56 = A) |
+| SK-57 = A (§1.2 — "yeni kartın sınırı 600 — öbür kartın açık taksitleri ikinci kez taksitlendirilmez") | (600, 900] SUS (SK-18) | sınır bakiye okuması; kalem okuması öbür KARTLARIN taksitlerini saymaz → iki okuma birleşir, 600,01 RET (Y32-2) | d65 SC: kart adımı SUS → RET; SC'nin gecikmiş / hatırlatması SUS → değer (SK-57 = A) |
+| SK-58 = A (§1.2 — "yeni kart, karta girmemiş açık borcu tek borç sırasıyla taşır; göstergeler buna göre") | ikinci karttan sonrası SUS (SK-20 + S135 metni) | yeni Taksitler kartı öbür kartın taksitlerini O'ya da tüketime de katmaz; karta girmemiş açık borcu S2 sırasıyla tüketir (Y32-3) | d64 SA: göstergeler / gecikmiş / hatırlatma SUS → değer (SK-58 = A); öbür kartın taksitini tüketen eski değerler (varsa) G3'te nedeniyle |
+| 2B-S2 / 28 = A (2.5.0) + S-T4-1 = A (2.5.1) (§1.3) | yok (madde 24 her durumda) | Y32-4: tarihi > L bağ hedefin L itibarıyla açık kısmını kapatır, fazlası bağsız; kilit kalkınca madde 24 | yalnız kilitli + L'den sonra bağlı senaryolarda (G3 sayar; beklenen: yalnız böyle bir caride) |
+
+- **Y32-1 — SK-56 = A (KULLANICI):** "söz süren" (Y31-8) = carinin AÇIK (Kalan > 0) borç yönlü elle kaydında Beklenen ≥ bugün. Söz verilen kalem KAPANINCA (Kalan 0) söz BİTER — başka gecikmiş kalem için hatırlatma gider
+  (SK-56'nın örneği: 300 sözlü kalem ödendi + 200 gecikmiş → 200 TL'lik hatırlatma, vade 10.09). Sözlü kalem KISMEN ödenmişse kalem açıktır → söz sürer (Y31-8 aynen; "ödenince" = Kalan 0 — tek okuma, soru doğmuyor).
+  Elle eklenen ("Yine de Ekle") kişide söz bitmişse aşılan etiket yoktur → etiket "". Kalan'ı tanımsız (net görünüm tanımsız) caride söz durumu tanımsız (Y31-8 aynen). Kod: `_c5c_soz` tek okuma; kontrolün iki dünyası kalkar.
+- **Y32-2 — SK-57 = A (KULLANICI):** Taksitler'den elle açılan "Carinin Mevcut Borcunu Taksitlendir" kartının sınırı T ≤ bakiye − Σ öbür etkin kartların ve taksitli faturaların açık taksitlerinin TEK SIRA kalanı (G2 (b) bakiye
+  okuması; S-C5C-4 = A "tek borç sırasından"). "Öbür kartın açık taksitleri ikinci kez taksitlendirilmez": kalem okuması (M1e'nin kartın gününde tüketebileceği açık borç) öbür KARTLARIN (Taksitler'den / Tablodan
+  Aktar'ın kartı) taksitlerini artık SAYMAZ (Y32-3) — taslak 3.6'da iki okuma birleşir: 600 KABUL, 600,01 ve 900 RET (d64 SB 900,01 RET aynen). Taksitli faturanın KENDİ kartının taksitleri bu kararın örneğinde yok →
+  o dal SK-59'a (aşağıda; bugünkü SK-18 susması aynen).
+- **Y32-3 — SK-58 = A (KULLANICI):** aynı kart (Taksitler'den elle Mevcut Borç kartı; satış kartı ve Tablodan Aktar'ın kartı DEĞİL) açıldığı gün M1e ile "karta girmemiş açık borcu" — hiçbir Taksitler / Tablodan Aktar kartının
+  taksiti olmayan açık borç yönlü kalemleri — S2 sırasıyla tüketir; öbür kartın açık taksitleri ne S110'un açık borcuna (O) ne tüketime girer. Kartın göstergeleri (S129 — tek kuyruk), carinin gecikmişi (C13.5 / C16.4) ve
+  hatırlatma tutarı (Y31-2) bu kuyruktan. Taslak 3.6 / d64 SA (elle, kâhin koşulmadan): F 900 (01.09) · K 600 (02.09, 3 taksit 01.11 / 01.12 / 01.01, F'den 600 tüketir — S200 E = 0) · bağsız 600 (05.09: F'in kuyruk kalanı 300 + K
+  t1 200 + t2 100) · F2 600 (10.09) · K2 600 (10.09, 2 taksit 01.12 / 01.01): sınır 900 − 300 = 600 ≥ 600 KABUL, K2 F2'yi tüketir. Bugün 05.12: K ödenen 300 (200 / 100 / 0), kalan 300; K2 ödenen 0, kalan 600; gecikmiş =
+  K t2 100 + K2 t1 300 = 400; hatırlatma gider, {{4}} 400, {{3}} 2026-12-01, {{5}} 900, kalem 2.
+- **Y32-4 — KİLİT SINIRINDA BAĞ (KULLANICI 2B-S2 / 28 = A + S-T4-1 = A; kâhin biçimi EK-2B madde 28 "KURAL (öneri A, kâhin biçimi)"):**
+  (a) L = kontrol anındaki dönem kilidi (`donem_kilitle` — son adım; boşsa kilit yok). Tarihi > L olan her BAĞ — faturaya bağlı tahsilat / evrak (faturanın kendi evrakı dahil), kart tahsilatı (karta doğrudan), satış iadesinin asıl
+  fatura bağı; borç tarafında faturaya bağlı Ödeme (S68 = A: iki taraf aynı kural) — hedefi tarihi ≤ L olan bir kalemse hedefin **L itibarıyla açık kalan kısmını** kapatır; fazlası bağ fazlası gibi kendi tarihinde BAĞSIZ
+  alacaktır (C13.4 (3) / (4) — ANINDA, S2 sırası). "L itibarıyla açık kalan kısım": yalnız ≤ L tarihli kayıtlarla kurulan zaman çizelgesinde (L'ye kadarki bağlar önce — madde 24; bağsızlar kendi tarihlerinde S2 sırasıyla
+  — madde 23; tarihi > L bağ HENÜZ YOK) hedefin L günü sonundaki kuyruk kalanı. Kart tahsilatında hedef kartın taksitleridir: her taksit en çok kendi L itibarıyla açık kısmı kadar, vadesi ilk gelen taksitten.
+  (b) Aynı hedefe birden çok > L bağ: tarih → yazım sırasıyla aynı L itibarıyla açık kısmı paylaşır (bağlı tahsilatlar önce, iade bağı sonra — C13.4 (3)'ün bugünkü sırası). L'den SONRAKİ bağsız ödemelerle bağ arasında
+  madde 24 AYNEN (açık dönem): bağ, L itibarıyla açık kısımda onlardan önce gelir. Hedefi L'den sonra doğan kalem ya da tarihi ≤ L olan bağ: kural YOK (madde 24 aynen). Kilit kaldırılınca (L boş) kural kalkar —
+  bağ önceliği geri gelir (madde 24); kilit yeniden konunca kontrol anındaki L.
+  (c) Değişmezler (öz test): kilitli dönemdeki her kalemin L itibarıyla kalanı, L'den sonraki bağlardan BAĞIMSIZ (aynı veri L'den sonraki adımlar yokken aynı sayı); kalemler toplamı = bakiye.
+  (ç) **BAŞ MİMAR OKUMASI değerlendirmesi:** karar metnine UYUYOR. S-T4-1 = A'nın sözü "Dönem Kilidi'nden sonra kurulan bağ … faturanın kilit anındaki bağsız kapanışını KAYDIRMAZ; karar 28 = A ile aynı çizgi"; okuma
+  bunu madde 28'in ölçüm anı (L itibarıyla, sonraki bağ yokken) olarak yazıyor — kâhin biçiminin sözüyle ("Tarihi > L … yalnız ≤ L tarihli kayıtlarla … hedefin L itibarıyla açık kalan kısmını kapatır, fazlası bağsız
+  alacak olur. Kilit kaldırılınca kural o dönem için kalkar") birebir. İki not (yorum; baş mimar değerlendirir): (1) "kilitten sonra kurulan" kâhinde bağın TARİHİYLE okunur (tarihi > L — kâhin biçimi böyle; program ≤ L
+  tarihli kaydı kilitliyken almadığı için kilit konduktan sonra girilen her bağ zaten > L); kilit bağdan SONRA konmuşsa da (bağın tarihi > L) kural işler. (2) Okumanın örneği (fatura 350,40 · 175,20 iade + 175,20 bağsız
+  havale · 06.01.2027 bağlı 128,00 → 280,00 (vade 22.12.2026) + 1.245,40 (vade 19.01.2027), 19.01'e kadar gecikmiş 280,00, bakiye 1.525,40) elle senaryoda AYNEN kurulur (kayıtlar sorunun metninden: 22.12 vadeli kalem
+  havaleden SONRA doğan vadesiz fatura 408,00, 19.01 vadeli kalem havaleden ÖNCE yazılmış elle Borç 1.245,40 — sorunun iki dosyadaki sayılarını ancak bu sıra verir; kurulumun kendisi yorum).
+  (d) **S134 ile sınır (S134 = C, BİLİNEN SINIR — beklentisi DEĞİŞMEZ):** S134 net görünümde (karşı yönlü kalemlerin netleşmesi — C16.2 / S95) kilitli dönemde netleşmiş borç ↔ alacağın kilitten sonraki BAĞSIZ
+  ödemeyle geri alınmasıdır; Y32-4 yalnız BAĞLAR ve carinin kendi tarafının kuyruğu (bağsız ödemelerin kapanışı). Aynı caride ikisi birlikte olursa S134'ün susması (net görünüm tanımsız) AYNEN, Y32-4 kuyruğu kurar.
+  (e) Tek okumalı alt durumlar (kodlanır): kilit anında KISMEN açık hedef (bağ yalnız o kadarını kapatır, fazlası bağsız); tarihi = L olan bağ (≤ L — kilitli dönemin içinde, madde 24); L günündeki bağsız (≤ L — kilitli
+  dönemde); kilidin kaldırılıp yeniden konması (kontrol anındaki L); bağın silinmesi (bağ yok — durum baştan kurulur) ve evrak bağının değiştirilmesi (yeni hedefe göre); L'den sonraki bağsız + bağ (madde 24);
+  karşılıksız dönen ≤ L evrak (S8 / C13.4 (8): karşılıksız evrak hiç kapatıcı sayılmaz — L itibarıyla açık kısım da onsuz kurulur; bugünkü S8 okumasının devamı — örnek denediğim sıralarda iki okuma aynı sayıyı verdi);
+  S255 (kartın içine aldığı faturaya kartın açılmasından sonra bağlı ödeme) — bağ tarihi > L iken gösterilen açığı en çok L itibarıyla açık kısmı kadar kapatır; S234 (kartı küçülten iade) — küçülme planı iadenin
+  yazıldığı andaki kuyruktan (kilitli dönemin kapanışı o kuyrukta zaten bu kuralla) — ayrı kural yok.
+- **Y32-5 — kural seti / eski kurallar:** yeni yolların hepsi `k250` içinde; `--kural 2.4.9` ve öncesi bayt bayt aynı (G3'te denetlenir).
+
+### KULLANICIYA SORULMALI (bakım 32 — yorum aşaması; son hâl kanıt bölümünde)
+- **SK-59 (PARA / taksitlendirme — ders 43; UÇ; SK-57 / SK-58'in sınırı):** carinin başka "taksitlendirilmiş" borcu bir Taksitler kartı değil, taksitli FATURANIN kendi taksitleriyse (S135'in kendi örneği: fatura F 600 +
+  elle borç X 300 + taksitli fatura B 300; Taksitler'den elle kart 900; karta 300 tahsilat). **A (öneri):** SK-57 / SK-58 ile aynı ilke — B'nin taksitleri de "karta girmiş" sayılır, yeni kart onları içine almaz: kart F + X'i
+  taşır (900 = karta girmemiş açık borç), 300 tahsilat S126 sırasıyla (içine alma sırası) F'den düşer → F'in açığı 300, X 300 açık, B 300 kendi taksitlerinde; sınır 900 (bakiye 1.200 − B 300). **B:** S135 = C kalsın
+  (BİLİNEN SINIR — kâhin susar; bugünkü). **C:** uç durum böyle kalsın (BİLİNEN SINIR; B gibi). Kâhin: SUS (bugünkü SK-18 / SK-20 + S135 metni aynen). Yaygın programlar: belgesi okunmadı.
+- **SK-60 (KAPAMA — ders 43; UÇ; S134 = C'nin bağlı karşılığı) — kod aşamasında görüldü:** yalın (net görünüm) caride fatura kilitli dönemde karşı yönlü bir yükümlülük kalemiyle NETLEŞMİŞ (S92), kilitten sonra ona
+  bağlı tahsilat geliyor: "L itibarıyla açık kısım" netleşmeli mi, netleşmesiz mi okunur? Örnek (d67 N; bugün 15.01.2027): 01.12 fatura NF 1.000 · 05.12 elle Alacak NA 400 (müşteriye borcumuz; net görünümde NF ile netleşir) ·
+  dönem kilidi 31.12 · 10.01 tahsilat 1.000 "Kapatılacak Fatura: NF". **A:** netleşmesiz (belge) okuma — L itibarıyla NF'nin açığı 1.000: bağ NF'yi kapatır, NA 400 "Ödenecek Borç" olarak açık kalır (kilitli dönemdeki
+  netleşme bağla çözülür — madde 24 gibi). **B:** netleşmeli okuma — L itibarıyla açık 600: bağ 600, fazlası 400 bağsız 10.01'de → açık borç yok → alınan avans 400; NF–NA netleşmesi kalır. Bakiye iki okumada −400; fark yalnız
+  açık kalemin türü (Ödenecek Borç ↔ avans). **C (öneri):** uç durum böyle kalsın (BİLİNEN SINIR — kâhin susar; S134 = C ile aynı aile: kilitli dönemde netleşmiş kalemin kilitten sonraki ödemeyle durumu). Kâhin: SUS
+  (C16.2 'tanımsız' düzeni — bakiye ve belge durumu yazılır; Kalan / takvim / gecikmiş yazılmaz; neden "… KULLANICIYA SORULMALI SK-60 (§44)"). Yaygın programlar: belgesi okunmadı.
+
+### Kurallar (bakım 32 kod commit'leri `67bfee89` (model), `78c6ebfb` / `05d78ae2` / `9b0db39c` / `4efd2ed2` / `d32761d5` (üretici, öz test), `70864b66` (mutant 406), `b88fba81` (SK-58 görünüm); yorumların `model.py`'deki karşılığı)
+- `_alacak_govde250` (Y32-4 (a) / (b)): L = kontrol anındaki `self.kilit` (yalnız `k250`); tarihi > L olan bağların (faturaya bağlı tahsilat / evrak — hedef ≤ L satış faturası; kart tahsilatı — kart ≤ L açılmış; satış iadesinin
+  asıl fatura bağı — S234 kart küçülmesi OLMAYAN iade) adları toplanır; varsa aynı işlev `m28 {"haric": …}` ile (o bağlar YOK, > L iadenin bağ payı 0) yeniden koşar, `_tyk`'nin `kesim` görüntüsünden (ilk > L olaydan önceki
+  açık kalemlerin kuyruk kalanı) hedef başına L itibarıyla açık kısım (`sinir28`) alınır. Bağlar önce (C13.4 (3)) aynen; yalnız > L bağın hedefe düşen kısmı `_m28_sinir` ile o kısımdan (paylaşılarak) kırpılır, kalanı bağ
+  fazlası (kendi gününde 'd' havuzu; iadede 'i'). Kart tahsilatında taksit başına; S255 bağında (`kart_bag`) `m28` sınırı.
+- `_borc_tarafi_250` (Y32-4 (a), S68 = A): aynı düzen — faturaya bağlı Ödeme, alış faturası ≤ L; `m28` kipinde yalnız L görüntüsünü döndürür.
+- `_net_satirlar` (Y32-4 (a), yalın cari — C16.2 net görünüm): L itibarıyla açık kısım ≤ L satırlarla (`kesim`) ilk okumanın NETLEŞMESİZ (belge — `yy False`) kuyruğundan; netleşmeli okuma başka sayı verirse SK-60 → net
+  görünüm tanımsız (`m28sus`; `net_durum`, `_gecikmis_s139`, `_c5c_kalemler` S134 gibi susar).
+- `donem_kilitle`: önbellek boşalır (kilit kuyruğu değiştirir); `_kilit_son` (yalnız mutant 398).
+- `_tyk` (Y32-2 / Y32-3): Taksitler'den açılan elle Mevcut Borç kartı (`api`, satış kartı değil) öbür Taksitler / Tablodan Aktar kartlarının açık taksitlerini (`_kart_taksiti`) S110'un açık borcuna (O) ve tüketime
+  KATMAZ; öbür kartın açık taksiti dışarıda kaldıysa kartın görünümü S110 alanının kurallarıyla (`s110` = `("sk58",)` — kuyruk kalanı). Taksitli faturanın kendi taksitleri AYNEN (SK-59). Kalem okuması (`_g2b_okumalar`
+  ok_k) bu tüketimden — taslak 3.6'da bakiye okumasıyla birleşir.
+- `_c5c_soz` / `kontrol_hatirlatma` (Y32-1): tek okuma "A"; iki dünya ve SK-56 belirsiz kaydı kalktı.
+- `--kural 2.4.9` / 2.4.6 / 2.4.5 / `--legacy`: hiçbir yol değişmedi (G3: eski kurallar bayt bayt aynı — aşağıda).
+
+### C8ak Nasıl bozulur? (bakım 32 — önce yazıldı; senaryo karşılıkları)
+| # | Bozulma | Senaryo / mutant |
+|---|---|---|
+| Z320 | kilitten sonraki bağ kilitli dönemin bağsız kapanışını geri alır (madde 24 her durumda — S-T4-1 B) | d66 T / F / K / C / E / I / A / H (397) |
+| Z321 | kilit kaldırılınca da kural sürer | d66 k2 (398) |
+| Z322 | bağın fazlası bağsız değil hedeften sonraki kalemlere zamandan bağımsız düşer | d66 K / A (399) |
+| Z323 | tarihi = L bağ kilitten sonra sayılır (aynı gün) | d66 G (400) |
+| Z324 | borç tarafında (faturaya bağlı Ödeme) kural yok | d66 A (401) |
+| Z325 | kart tahsilatı / iade bağında kural yok | d66 C (404), I (405) |
+| Z326 | kilit anında kısmen açık hedefte bağ hepsini kapatır ya da hiçbirini | d66 K (kısmi 400 + fazlası 900) |
+| Z327 | kilit bağdan sonra konunca (bağın tarihi > L) kural işlemez | d66 H |
+| Z328 | bağ silinince durum eski bağla kalır | d66 D |
+| Z329 | kilit yeniden konunca k1'den farklı | d66 k3; öz test §12 (d) |
+| Z330 | netleşmiş hedefte değer uydurulur | d67 N (SK-60 SUS — 406) |
+| Z331 | SK-56: söz kalemi kapanınca da "Ödeme Sözü Var" | d65 AB (395) |
+| Z332 | SK-57: öbür kartın taksitleri sınıra sayılır (900'e kadar) | d65 SC, d38 M14 (402) |
+| Z333 | SK-58: yeni kart karta girmemiş borcu taşımaz (çift sayım) | d64 SA, d38 M14 (403) |
+| Z334 | rastgele sırada kilitli dönemin L kalanı kayar / Σ ≠ bakiye | `uretici.py --tur m28` tohum 1–5 × 120 — öz test §12 (a)–(d) |
+| Z335 | saf hesapla model ayrışır (kilit sınırında) | öz test §3 `saf_tyk`, §5 `saf_net` — kilit sınırı model.py'den AYRI yazıldı |
+
+### C10ak Mutantlar (bakım 32; `oz-test.py` DEĞERLE)
+- 395 YENİDEN TANIMLANDI (bakım 31'de SK-56 SUS kuralının mutantıydı → SK-56 B: söz gününe kadar sürer), DEĞERLE; 397–405 DEĞERLE; 406 SK-60 SUS kuralı (öz testin SUS kümesinde). Ayrı koşu (`kc32-arac/yeni-mutant.py`): kanıt bölümünde.
+
+### Senaryolar (bakım 32)
+- **yeni `d66-c5c-m28-kilit-siniri-bag`** (bugün 15.01.2027; L 31.12.2026; 10 cari; k1 kilitli + hatırlatma, k2 kilit kaldırıldı, k3 kilit yeniden): T S-T4-1 sorusunun örneği AYNEN (280,00 / 1.245,40, gecikmiş 280,00, bakiye 1.525,40;
+  k2'de 408,00 / 1.117,40 — madde 24), F EK-2B madde 28 F1 / F2 / F3 örneği (11.01'den sonra gecikmiş 0; k2'de 10.000), K kilit anında kısmen açık hedef + fazlası ANINDA + sonra doğan kalem, C kart tahsilatı, G tarihi = L bağ,
+  H kilit adımından önce yazılmış > L bağ, D silinen bağ, E çek bağı, I iade bağı, A borç tarafı. Elle tablolar kâhin koşulmadan (`kc32-arac/uret-elle.py`, commit `36eb7cd7`).
+- **yeni `d67-c5c-m28-sk60-netlesmis-hedef`** (N SK-60 SUS; P eşi değer; commit `0bb9adf6`, kâhin koşulmadan).
+- **değişen elle tablolar (bakım 31'in kendi senaryoları — birleşmemişti):** d64 SA (SK-58 = A: SUS → değer — KSA ödenen 300 (200 / 100 / 0), kalan 300; KSA2 0 / 600; gecikmiş 400; hatırlatma 400, vade 01.12, bakiye 900, kalem 2;
+  sayılar giden 3), d65 AB / AD / SC (SK-56 = A: AB gider 200 vade 10.09; AD etiket ""; SK-57 = A: 600,01 RET, SC gecikmiş / hatırlatma 600 vade 10.09; giden 3, vadesiz 1, yeni 3). Bakım 31'in SUS satırları (`elleYok` /
+  `elleBelirsiz`) kalktı.
+- **değişen ESKİ elle tablo:** d38 M14 (SK-57 = A — KM14 700 > sınır 300 → RET; KM14A ödenen 200 (200 / 0), kalan 200; gecikmiş 400; `kc32-arac/d38-duzelt.py`; dosyanın kendi biçimiyle).
+- **ELLE HESAP DÜZELTMELERİ (açıkça — üçü de kâhin ilk koşusundan SONRA; hiçbiri bir kural değerini değiştirmedi):** (1) d66 C'nin `hareket:cx:kalan`'ı — kartlı ve faturalı caride elle kaydın Kalan'ı kâhinin tanım alanı DIŞINDA
+  (C6 S1 / K6.5 (a); yazılmaz) → `elleYok`'a; açık 300 hatırlatmanın {{3}}'ünden okunuyor. (2) d67 NF'nin belge açığı — C16.2 'tanımsız' düzeninde belge durumu YAZILIR (§25 Y14-13) ve iki okumada da 0 → `elleBeklenen`'e.
+  (3) d38 M14 — öz test ilk koşusu M14'ün susmadığını gösterdi (SK-57 = A'nın eski senaryoya etkisi); değerler sonra elle hesaplandı (hesap `d38-duzelt.py`'nin başında); hata çıktısında M14'ün iki değeri (gecikmiş 400, KM14A
+  ödenen 200) elle hesaptan ÖNCE görüldü — açıkça. Ayrıca d66'nın kilitli dönem adımları öz testin G1 (belge sırası) denetimi için tarih sırasına dizildi (değerler aynı).
+- Eski elle senaryoların ADIMLARI değişmedi (d38 yalnız elle tablosu).
+
+### Dil ekleri (/3, bakım 32)
+- `donem_kilitle {tarih}` artık tek borç sırasını da etkiler (Y32-4); başka ek yok.
+
+### SÜRÜCÜ İÇİN — kilit sınırında bağ ve alıcı işlevinin değişen çıktıları (kâhin tarafı; sürücüye DOKUNULMADI)
+- **Kilit:** `donem_kilitle {tarih: L}` = programın Dönem Kilidi (`PUT /api/admin/period-lock {lockedUntil}`); `tarih: ""` = Kilidi Aç. Kâhin kontrol ANINDAKİ kilide bakar — sürücü kilidi adımla aynı sırada kurar. Kilitliyken
+  ≤ L tarihli kayıt adımı senaryolarda yok (program reddeder — kâhin bu reddi modellemez; d66 / m28 senaryoları ≤ L kayıtlarını kilitten ÖNCE yazar). d66 H ve m28'in `ayni_gun` adımı: > L (ya da = L) tarihli bağ kilit adımından
+  ÖNCE yazılır — program kabul etmeli (kilit sonra konuyor).
+- **Değişen anahtarlar (yeni anahtar YOK):** kilitli ve > L bağlı carilerde `<k>:fatura:<ad>:acik` / `gosterilen`, `<k>:hareket:<ad>:kalan`, `<k>:kart:<no>:odenen` / `kalan` / `taksitN:odenen`, `<k>:cari:<ad>:gecikmis`, takvim / Vade Takip
+  kalemleri ve hatırlatmanın `vade` / `tutar` / `kalemSayisi` / `gider` / `neden` değerleri Y32-4 kuyruğundan. Program "Bu fatura kilitli dönemde kapanmış; tahsilat carinin vadesi en önce gelen borcuna sayılacak" uyarısını
+  yazarsa (EK-2B madde 28) kâhin bunu denetlemez — DENENMEYEN.
+- **SK-60:** net görünüm tanımsız caride (d67 N) bakiye ve belge durumu yazılır, öbürleri yazılmaz (`belirsiz` "SK-60").
+- **Alıcı işlevi (§43 sözleşmesi AYNEN; değişen):** SK-56 = A — kapanmış sözlü kalemli kişi artık değerle (`gider` / `neden` / sayılar); kontrolün sayıları (`giden`, `elenen:*`, `bilgi:*`) SK-56 yüzünden hiç düşmez.
+  SK-57 / SK-58 = A — taslak 3.6 ailesinde ikinci kart adımı `adim:<id>:durum` kabul / RET tek değer (SUS yok), sonraki kart göstergeleri / gecikmiş / hatırlatma değerle.
+
+### C12ak DENENMEYEN (bakım 32; neden)
+- Mahsup Et ile gelen bağ (dilde yok — Y32-4 kuralı aynı; senaryo yok).
+- S255 bağı (kartın içine aldığı faturaya > L bağ — `kart_bag` sınırı kodlandı) ve S234 (kartı küçülten > L iade — ayrı kural yok, yorum (e)) için ELLE senaryo yok; yalnız rastgele m28'in Mevcut Borç kartlı carilerinde
+  dolaylı (öz test §12 değişmezleri).
+- Karşılıksız dönen ≤ L evrak + > L bağ (yorum (e) — S8 okumasının devamı; senaryo yok).
+- Kilitliyken ≤ L tarihli kayıt adımı ve ≤ L kaydın kilitten sonra silinmesi / iptali (programın reddi; kâhin bugünkü durumdan hesaplar).
+- Devir (L = K): dilde yok — "devirli = aynı kilitle devirsiz" karşılaştırması (EK-2B madde 28 kâhin notu) sürücü / ana oturumda.
+- Programın "Bu fatura kilitli dönemde kapanmış; tahsilat carinin vadesi en önce gelen borcuna sayılacak" uyarısı (EK-2B madde 28) — kâhin denetlemez.
+- Öz test §12 (a) yalnız alacak tarafı (borç tarafı: elle d66 A + mutant 401).
+- Tablodan Aktar'ın mevcut borç kartı ve satış kartı açılırken öbür kartın taksiti (Y32-3 yalnız Taksitler'den açılan elle kart).
+- İki şirket (dilde yok). Program koşulmadı (görev — yapım aşaması listesinin üretici komutu dışında).
+
+### SONRAKİ SÜRÜME (20.11 kuralı — programı / kullanıcıyı etkilemeyen iç hususlar)
+- d64 / d65 dosya adları ("sus") artık değer taşıyor — kâhin iç düzeni, ad değişmedi (yapım aşaması listesi / G3 kimliği korunsun diye).
+- `g3.py`'nin "BEKLENMEYEN" sayısı mekanik; sınıflama ayrı araçla (`g3-sinif.py`) — ikisi birleştirilebilir.
+- Öz test §12 (a)'nın borç tarafı karşılığı.
+
+### C0ak Değişen eski beklentiler (G3; taban `t251-m2-taban` = 0e96418a ↔ bakım 31 + 32 kâhin çıktısı, `2.5.0`; eski kopyanın BÜTÜN elle senaryoları + rastgele s1 / ux18 tohum 1–10 × 120; `kc32-arac/g3.py` + `g3-sinif.py`, iki TZ)
+- Üretici 20/20 aynı dizi; eski elle senaryoların adımları DEĞİŞMEDİ; `--kural 2.4.9` / 2.4.6 / 2.4.5 (/1 /2 için 2.4.4): **451/451 bayt bayt aynı**.
+- 2.5.0: 136 senaryo · eski 81.227 denetim · yeni 81.235 · değişen 0 · kalkan 0 · yeni 8 · yalnız etiketi değişen 0 · belirsiz farkı 1 → **9 satırın 9'u sınıflandı, BEKLENMEYEN 0**: d38 M14 — SK-57 = A (Y32-2): KM14 RET
+  (`adim:km14:durum`, `k1:cari:M14:gecikmis` / `acikToplam` / `acikEsitBakiye`, `k1:kart:KM14A:odenen` / `kalan` / `taksit1:odenen` / `taksit2:odenen` YENİ; M14'ün SK-18 / SK-26 belirsiz kaydı kalktı). Döküm UTC ↔ Europe/Istanbul
+  başlık satırı dışında aynı.
+- Bakım 31'in değişikliklerinin eski senaryolara etkisi 0 (yeni yollar yalnız `hatirlatma` kontrolünde ve `diger` türünde). Kilitli eski senaryolarda (c6b, d40, d48 …) > L bağ yok → Y32-4 etkisi 0. İlk G3 koşusunda (kod `d32761d5`)
+  d53 / d54 A6'nın takvim / Vade Takip anahtarlarının 49'u KALKIYORDU (Y32-3'ün yan etkisi — değer değil, görünümün tanım alanı kaybı); `b88fba81` ile düzeltildi (görünüm S110 kurallarıyla), ikinci koşuda 0.
+
+### Eski kâhin kırmızısı (yeni / değişen elle tablolar d63–d67; eski kâhin bakım 31 ucu `t251-kc31-yarim`, `kc32-arac/elle.py --kirmizi-bekle`, iki TZ aynı)
+- **131/665 kırmızı:** d63 0 (bakım 31'in tablosu — değişmedi), d64 31 (SK-58: SA SUS → değer), d65 31 (SK-56 AB / AD, SK-57 SC), d66 66 (Y32-4: T / F / K / C / H / E / I / A'nın k1 / k3 değerleri ve hatırlatmaları; madde 24 ile aynı
+  çıkan G / D / k2 satırları ve bakiyeler kırmızı DEĞİL), d67 3 (SK-60 susması). d38 M14'ün kırmızısı G3'te (8 + 1).
+
+### Yapım aşaması listesi
+- Kendi kopyada (not defteri `kc32-b32/yapim/`; `node_modules` KOPYALANDI — bağlanmadı, ders 29) `kos.mjs --yapim-asamasi-yaz --mutasyonsuz` (UTC, `HUKUK_LICENSE_URL=http://127.0.0.1:9`): **474 kayıt**; ESKİ (bakım 31 ucu =
+  t251-m2-taban) LİSTEYLE FARK: 52 → 474 — **yeni 422, kapanan 0, değeri değişen 0** (senaryo başına d38 5, d63 178, d64 65, d65 35, d66 138, d67 1; paket etiketi AYRIŞTIRILMADI 412, "Ç5-B tur 2" 10; anahtar türü hatirlatma 312, öbür 110;
+  `kc32-kanit/kc32-yapim-fark.txt`). İçerik programla KARŞILAŞTIRILMADI (ana oturumun işi). Not (açıkça): üretici koşusunun günlüğü program değerlerini de yazar; kâhinin kuralı ve elle tabloları bu koşudan ÖNCE commit edildi
+  (`b88fba81`, `707fa604`); koşudan sonra kurala / elle tabloya dokunulmadı. Ara bir üretici koşusu (eski kod `d32761d5`) kullanılmadı — bir günlük satırı (program değeri) okundu, hiçbir yere taşınmadı.
+
+### Kanıt (bakım 31 + 32; iki saat dilimi; kâhin kodu `b88fba81` (model / öz test / üretici son değişiklik), araçlar `f020c105`; `docs/kanit/2026-11-27/kc32-kanit/`, araçlar `kc32-arac/`)
+- oz-test **16.365/16.365** (UTC ve Europe/Istanbul; çıktılar başlık dışında bayt bayt aynı; bütün mutantlar 200–406 elle tabloyla ya da çıktı farkıyla yakalandı; C5C değişmezi 647, M28 değişmezi 752 denetim, ihlal 0) ·
+  yeni / yeniden tanımlanan mutantlar ayrı koşu **11/11** (395, 397–406; iki TZ) · elle d63–d67 **665/665** (iki TZ) · ESKİ kâhinde **131/665 kırmızı** · G3 **BEKLENMEYEN 0** (eski kurallar 451/451 aynı) · yapım aşaması listesi
+  52 → 474 · tam mutasyon taraması (`kc32-arac/mutasyon-tara.py` — bütün elle senaryolar × kuralları + rastgele c5c / m28 tohum 1 × 120; 123 dosya) **371/371 mutant yakalandı** (iki TZ; döküm başlık dışında aynı; ~430 sn).
+- Bakım 31'in ara kanıtı (`docs/kanit/2026-11-27/kc31-kanit/`, öz test f46e819e ÖNCESİ 15.036 / 15.037) bu koşularla YERİNE GEÇTİ.
+- Not (açıkça): bazı koşular yük 4'ün üstündeyken başlatıldı (başka oturumların yükü 4,8–6,2; bir kez beklendi). Hazırlıkta okuma komutları kilitsiz koşuldu. Bir arada (yeni mutantların ilk denemesi) kanıtsız koşu yapıldı —
+  kanıt koşuları ayrıca. Bir commit iletisi (`70864b66`) d67 düzeltmesini içerdiğini söylüyor ama düzeltme bir sonraki commit'te (`707fa604`).
+
+### KULLANICIYA SORULMALI (bakım 32 — son hâl; ikisi de UÇ, toplu)
+- **SK-59** (yukarıda; taksitli faturanın kendi taksitleri "karta girmiş" mi — S135'in kendi örneği; A öneri / B S135 = C kalsın / C uç durum). Kâhin SUS.
+- **SK-60** (yukarıda; kilitli dönemde netleşmiş hedefe > L bağ — A netleşmesiz / B netleşmeli / C öneri uç durum, S134 = C ailesi). Kâhin SUS (d67 N).
+
+## 45. 2.5.1 — Cari kâhini bakımı 33: SK-59 = A, S-DKM2-2 = A, S-DKM2-3 = C, SK-60 = C + bakım 32'nin DENENMEYEN'leri (Mahsup Et bağı ve kilit sınırı, S255 / S234 / karşılıksız evrak kilit sınırında, Tablodan Aktar / satış kartında SK-58) (28.11.2026; girdi `docs/devir/2.5.1-DEVAM/kc33-kararlar.md`; kodu görmeyen AYRI el) — kural seti `2.5.0` = §13 + … + §44 + bu bölüm
+
+Bu bakım girdinin §1.1–§1.4'ünü (dört yanıt — 27.11 20:26 yetkisiyle uygulanmış ÖNERİLER; bu kâhinde **KULLANICI** etiketi, kullanıcı dönünce değişebilir) ve §2'nin DENENMEYEN maddelerini işler. §13–§44'ün öbür kuralları DEĞİŞMEZ.
+`--kural 2.4.9` (ve 2.4.6 / 2.4.5 / `--legacy`) AYNEN (yeni yolların hepsi `k250`; yeni dil adımları eski senaryolarda yok). **Bu bölümün ilk commit'i yalnız YORUMDUR (ders 40 — önce kural, sonra kod); senaryo / elle beklenen,
+kural kodu, mutant ve kanıt sayıları sonraki commit'lerde eklenir.**
+
+### C00al Temiz oda (bakım 33)
+- **Girdi (tek yeni karar kaynağı):** `docs/devir/2.5.1-DEVAM/kc33-kararlar.md` — §0 (yanıtların dayanağı AYNEN), §1.1 SK-59 = A, §1.2 S-DKM2-2 = A (soru metni ve "KÂHİNE DÜŞEN" AYNEN), §1.3 S-DKM2-3 = C ("KÂHİNE DÜŞEN" AYNEN), §1.4 SK-60 = C,
+  §2 (bakım 32'den kalanlar). Soru metinlerindeki "Bugün: iptal … reddediliyor, … iade KABUL ediliyor", "v2.5.0 verisinde …", "eski kod kabul ediyordu (bakiye 2.300)", "ileti …" cümleleri programın ÖLÇÜMÜDÜR — kural kaynağı SAYILMADI;
+  kural seçilen şıktır. Önceki girdiler (`c5c-kararlar.md`, `c5c2-kararlar.md`) bu bakımda AÇILMADI (gerekmedi — §43 / §44'ün kendi metni yeterli).
+- **Birlikte okunan:** CLAUDE.md, `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md`, `docs/erp/MUHASEBELESTIRME-KURAL-KITABI-EK-2B.md` (§0, madde 23, 24, 28, §3–§7); bu dosyanın başı, K6 (satır 476–480 — "karşılıklı kapama yalnız açık Mahsup Et ile"),
+  §13'ün bağ listesi (satır 1728–1731), §25 S135 sorusu (satır 3000–3012), §40 S230 (5092–5095), §42 (bütünü), §43 (bütünü), §44 (bütünü); `model.py` (`degersiz`, `_kapatici`, `supheli_durum` / `_supheli_hesap` /
+  `_supheli_olaylar`, `_s145_adim`, `bakiye`, `tahsilat`, `odeme`, `hareket_sil`, `fatura`, `iade`, `fatura_iptal`, `fatura_duzenle` başı, `evrak` / `evrak_ret` / `karsiliksiz`, `kart_ac`, `_g2b_okumalar`, `_tyk` kart tüketimi,
+  `_kart_taksiti`, `_alacak_govde250` başı (bağlar, m28), `_borc_tarafi_250` başı, S110 neden metinleri, `kos`, `MUTASYONLAR` sonu, sabitler), `oz-test.py` (yapı, §1, §2, §8–§10), `senaryolar/` d40 / d64 / d66 / d67;
+  bakım 32'nin kâhin araçları `docs/kanit/2026-11-27/kc32-arac/` (g3.py, g3-sinif.py, elle.py, yeni-mutant.py, mutasyon-tara.py — kâhinin kendi araçları; program değeri taşımıyor).
+- **Okunmayan:** `server/**`, `client/**`, `bulut/**`, `tools/**` (yalnız `kanit.mjs` çalıştırılır), programın `test/*.test.mjs`, `test/e2e/`, `test/mutabakat/`, öbür kâhinler ve sürücüleri (WhatsApp kâhini dahil), `docs/kanit/**`
+  (kendi `kc33-*` ve yukarıdaki kâhin araçları dışında — `kc32-kanit/` dahil AÇILMADI), `docs/2.5.0-IS-LISTESI*`, `docs/2.5.1-IS-LISTESI*`, `docs/devir/2.5.0-DEVAM/`, `docs/devir/2.5.1-DEVAM/` (görev metni ve girdi dışında; `pc5c-*`, `d3*`,
+  `m2*`, `dk-*` HİÇ), `docs/erp/*-TASARIM.md`, `kos.mjs` (açılmadı), `YAPIM-ASAMASI.json` / `BILINEN.json` içeriği, git geçmişi. Program koşulmadı (yalnız yapım aşaması listesinin üretici komutu — içeriği programla karşılaştırılmaz).
+
+### Kâhinin BUGÜNKÜ (bakım 32 ucu `t251-kc32` = f8ccd96e) okuması — bu alanda (açıkça)
+- **SK-59:** `_tyk`'de Taksitler'den açılan elle Mevcut Borç kartı (Y32-3) yalnız öbür Taksitler / Tablodan Aktar kartlarının taksitlerini O'dan ve tüketimden çıkarıyor (`_kart_taksiti`); taksitli faturanın KENDİ kartının
+  taksitleri O'ya sayılıyor → S135'in örneğinde O = 1.200 > T = 900 → S120 elle kolu → elle borç 300 < 900, öbür tür kalem var → SK-20 susması + S135 = C metni (d40 Q8: kart göstergeleri, gecikmiş, Q8x Kalan, takvim YAZILMIYOR).
+  Sınırın bakiye okuması (G2 (b)) taksitli faturanın açık taksitlerini ZATEN düşüyor (1.200 − 300 = 900).
+- **S-DKM2-2:** Değersiz Alacak'tan sonra faturanın iptali ve iadesi KABUL: `_s145_adim` (S155) açık şüpheli 0 iken bağlamıyor (Y17-1 / S159 — A = A' = 0); Değersiz yazımındaki S270 değişmezi (Y30-3 (ii)) yalnız yazım anında.
+  Girdinin örneğinde iptal de iade de kabul, bakiye −2.476,45. Değersiz satırını silme adımı dilde YOK (§42 Y30-7).
+- **S-DKM2-3:** Şüpheli Alacak kaydını silme adımı dilde YOK.
+- **SK-60:** net görünümde L itibarıyla açık kısım iki okumalıysa `m28sus` → net görünüm tanımsız; neden "KULLANICIYA SORULMALI SK-60 (§44)" (d67 N).
+- **§2:** Mahsup Et dilde YOK (§44 C12ak); S255 bağı (`kart_bag` m28 sınırı) ve S234 (> L iade) yalnız rastgele m28'de dolaylı; karşılıksız ≤ L evrak + > L bağ senaryosu yok; Tablodan Aktar'ın kartı (`api` yok) ve satış kartı Y32-3'ün
+  dışında (Tablodan Aktar kartı tüketimde öbür kartın açık taksitini de kuyruk sırasıyla alabiliyor; satış kartı yalnız kendi satışını — C13.4 (6)).
+
+### Kural başına yorum (ders 40 — kararların sözü; kod yazılmadan ÖNCE; baş mimar kullanıcıya gösterir)
+| Karar (girdi satırı) | Modelde bugün | Ne değişecek | Eski beklenti (eski → yeni; neden) |
+|---|---|---|---|
+| §1.1 SK-59 = A ("B'nin taksitleri de 'karta girmiş' sayılır — kart F ile X'i taşır, sınır 900, 300 tahsilat F'den düşer (F'in açığı 300), X 300 açık kalır") | SK-20 + S135 SUS | Y33-1: Taksitler'den açılan elle kart taksitli faturanın kendi taksitlerini de O'ya ve tüketime katmaz | d40 Q8: SUS → değer (kart göstergeleri, gecikmiş, takvim; belirsiz kaydı kalkar) — SK-59 = A |
+| §1.2 S-DKM2-2 = A ("iptal de iade de reddedilsin"; KÂHİNE DÜŞEN: Değersiz yüzünden eksiye düşürecek iptal ve iade — ikisi de — ret; Değersiz satırı silinince geçer) | iki adım da kabul; Değersiz silme adımı yok | Y33-2: ret + neden anahtarı; dil eki `degersiz_sil`; iki okumalı komşular SUS (SK-61, SK-62) | eski senaryolarda bu sınıf beklenmiyor (Değersiz'den sonra eksiye düşüren iptal / iade yok) — G3 sayar; çıkarsa S-DKM2-2 ile |
+| §1.3 S-DKM2-3 = C ("uç durum böyle kalsın (BİLİNEN SINIR)"; KÂHİNE DÜŞEN: bu sınıfta kâhin SUSAR, susma kodu açıkça) | dilde yok | Y33-3: dil eki `supheli_sil` + iki dünya SUS, kod "S-DKM2-3" | yok (yeni dil) |
+| §1.4 SK-60 = C ("uç durum böyle kalsın — S134 = C ile aynı aile") | SUS, neden "KULLANICIYA SORULMALI SK-60" | Y33-4: SUS AYNEN; neden metni "BİLİNEN SINIR (kullanıcı kararı SK-60 = C) SK-60" | d67 N: değerler aynı; yalnız belirsiz metni (G3 "belirsiz farkı" — SK-60 = C ile) |
+| §2 Mahsup Et bağının kilit sınırı ("faturaya bağlı tahsilat / mahsup"; dil adımı eklenir) | dilde yok | Y33-5: dil eki `mahsup` = iki bağ (satışa bağlı para dışı alacak + alışa bağlı para dışı ödeme); Y32-4 iki tarafta AYNEN | yok (yeni dil) |
+| §2 S255 / S234 / karşılıksız ≤ L evrak / kilitliyken ≤ L kayıt / Tablodan Aktar ve satış kartında SK-58 / iki şirket | kodlu ya da dilde yok | Y33-6: elle senaryolar; Tablodan Aktar kartı → SK-63 (soru, SUS); kilitliyken ≤ L kayıt ve iki şirket DENENMEYEN | Tablodan Aktar SUS'u eski senaryoda tutarsa G3'te SK-63 ile |
+
+- **Y33-1 — SK-59 = A (KULLANICI — 20:26 yetkisiyle öneri):** Y32-3'ün "karta girmemiş açık borç" tanımı genişler: Taksitler'den açılan elle "Carinin Mevcut Borcunu Taksitlendir" kartı açıldığı gün M1e ile yalnız HİÇBİR taksit
+  planında olmayan açık borç yönlü kalemleri — Taksitler / Tablodan Aktar kartlarının taksitleri VE taksitli faturaların KENDİ kartlarının taksitleri dışındakileri — S2 sırasıyla tüketir; taksitli faturanın açık taksitleri ne S110'un
+  açık borcuna (O) ne tüketime girer ("karta girmiş" sayılır — B kendi taksitlerinde kalır). Sınırın bakiye okuması (G2 (b): bakiye − öbür kartların VE taksitli faturaların açık taksitlerinin tek sıra kalanı) zaten böyle → kalem
+  okuması onunla birleşir (S135 örneğinde ikisi de 900 KABUL, 900,01 RET). Kartın tahsilatı kartın içine aldığı kalemlere S126 sırasıyla (içine alma sırası — vade → belge → yazım; F 01.03 X 02.03'ten önce) düşer: S135 örneği
+  (F 600 01.03 · X Borç 300 02.03 · B taksitli 300 03.03, 2 taksit · kart 900 15.03, 3 taksit · karta 300 tahsilat) → kart F 600 + X 300'ü taşır; 300 F'den → F'in açığı 300, X 300 açık; B 300 kendi taksitlerinde; bakiye 900.
+  Kapsam yalnız Taksitler'den açılan elle kart (SK-57 / SK-58'in kartı); satış kartı ve Tablodan Aktar kartı Y33-6 (d).
+- **Y33-2 — S-DKM2-2 = A (KULLANICI — 20:26 yetkisiyle öneri):**
+  (a) **Ret kümesi (tür + neden kodu):** adım türü ∈ {`fatura_iptal` (kesilmiş satış faturası), `iade` (satış faturasının iadesi — tam ya da `adet` ile kısmi)}; koşul (adımın sonucuna bakılarak — S155 düzeni, durum geri alınır):
+  adımdan ÖNCE carinin etkin Değersiz Alacak satırlarının toplamı ΣD > 0; adımdan SONRA bakiye B' < 0 ve B' < B (adım bakiyeyi düşürdü) ve **B' + ΣD ≥ 0** (Değersiz satırları olmasa cari eksiye düşmezdi — "Değersiz yüzünden").
+  → **RET**: hiçbir satır yazılmaz (fatura kesilmiş kalır, iade belgesi oluşmaz, Kasa / bakiye / şüpheli kalan aynı); `adim:<id>:durum` = "ret", `adim:<id>:neden` = "S-DKM2-2" (ileti metni kâhinin işi değil — girdinin sözü; programın
+  "en çok … yazılabilirdi" sayısı bu kâhinde B' + ΣD'dir ama denetlenmez). Örnek (girdi AYNEN): F 2.900 (10.09) + Borç 3.400 (12.09) · 17.09 F'ye bağlı tahsilat 2.876,45 · 17.09 Şüpheliye Al 3.000 · Değersiz 3.000 @17.09
+  (bakiye 423,55) → iptal: B' = −2.476,45, B' + ΣD = 523,55 ≥ 0 → RET; tam iade → RET.
+  (b) **Değersiz satırı silinince geçer:** dil eki `degersiz_sil {degersiz: <Değersiz adımının id'si>}` (Değersiz satırı Silinenler'e — bakiye ve kaydın kalanı geri gelir; S155 sarmalayıcısı aynen). Örnekte silme → bakiye
+  3.423,55 → iptal: B' = 523,55 ≥ 0 → KABUL (tam iade de). Silinen Değersiz yeniden yazılabilir (§42 sınırıyla).
+  (c) **Tek okumalı komşular (kural bağlamaz — bugünkü gibi):** `geri: "nakit"` iade (bakiye değişmez); iadenin iptali, alış faturasının iptali (bakiyeyi düşürmez); faturaya bağlı evrakın karşılıksız dönmesi ya da iadesi (bakiyeyi
+  ARTIRIR — cariyi eksiye düşüremez; girdinin andığı komşu yol — iki okuma çıkmıyor); Değersiz satırı olmayan caride eksiye düşüren iptal / iade (kabul — alınan avans; bugünkü); başka carideki Değersiz (cari başına).
+  (ç) **İki okumalı komşular (girdi: "iki okuması çıkarsa KODLAMA — KULLANICIYA SORULMALI") → kâhin SUSAR** (adım kabul / adım yok iki dünyası; iki dünyada aynı çıkanlar yazılır, adımın durumu yazılmaz):
+  **SK-61** — Değersiz'li caride fatura **Düzenle ile tutarın düşürülmesi** (`fatura_duzenle` adetle azaltma) aynı koşulla (B' < 0, B' < B, ΣD > 0): A aynı ret (iade gibi) / B kabul (karar yalnız iptal ve iadeyi diyor);
+  **SK-62** — iptal / iade **B' + ΣD < 0** iken (Değersiz satırları olmasa da cari eksiye düşerdi — eksinin yalnız bir kısmı Değersiz'den): A ret (S270 değişmezi (ii): Değersiz eksi bakiyede duramaz) / B kabul (cariyi eksiye
+  düşüren Değersiz değil işlemin kendisi).
+  (d) **S155 ile sıra:** S-DKM2-2 denetimi adımın sonucunda S155'ten (Y16-1) ÖNCE; ikisi birlikte tutarsa ret, neden "S-DKM2-2". S155 SUS'ları (Y16-4, SK-38 (d)) aynen.
+- **Y33-3 — S-DKM2-3 = C (KULLANICI — 20:26 yetkisiyle öneri; BİLİNEN SINIR):** dil eki `supheli_sil {supheli}` — Şüpheli Alacak kaydının silinmesi (kayıt hatası düzeltmesi). Bu kâhinin kararlarında şüpheli kaydı silmenin
+  kuralı YOK (kabul / ret, Değersiz'lerin ve düşen tahsilatların yeri) → adım HER durumda iki dünya SUS (adım kabul: kayıt ve kendi Değersiz satırları yok sayılır · adım yok); iki dünyada aynı çıkan denetimler (bakiye — şüpheliye
+  alma bakiyeyi değiştirmez) yazılır, adımın durumu yazılmaz. **Susma kodu:** carinin BAŞKA bir kaydında etkin Değersiz satırı varken silme o kaydın S270 değişmezini (i) bozacaksa (silinen kayıttan düşmüş alacak satırları silmeden
+  sonra Değersiz yazılan kayda düşer — girdinin sınıfı) → "BİLİNEN SINIR (kullanıcı kararı S-DKM2-3 = C) S-DKM2-3"; öbür silmeler → "kâhinin sınırı — şüpheli kaydın silinmesinin kuralı kararlarda yok (§45 Y33-3)".
+  Örnek (girdinin sayılarını veren kurulum — kurulum yorum): Borç 6.300 (01.09) · S2 1.000 (10.09) · S1 3.000 (11.09) · bağsız tahsilat 1.000 (12.09 — en eski kayıt S2'yi kapatır) · Değersiz 3.000 S1 @20.09 (bakiye 2.300) ·
+  S2 silinir → S-DKM2-3 SUS (A'nın bakiyesi 2.300, B'ninki 3.300 — kâhin denetlemez); bakiye 2.300 iki dünyada aynı → yazılır.
+- **Y33-4 — SK-60 = C (KULLANICI — 20:26 yetkisiyle öneri; BİLİNEN SINIR):** §44 SK-60 susması AYNEN (değer yok); neden metni "KULLANICIYA SORULMALI SK-60 (§44)" yerine "BİLİNEN SINIR (kullanıcı kararı SK-60 = C) SK-60 (§44, §45)".
+- **Y33-5 — Mahsup Et (girdi §2: "faturaya bağlı tahsilat / mahsup"; kâhinin kendi belgesi K6 "karşılıklı kapama yalnız açık Mahsup Et ile", §13 bağ listesi "(Mahsup Et, Kapatılacak Fatura, iade, kart tahsilatı) hedefini her durumda
+  kapatır", EK-2B madde 24 bağ listesi):** dil eki `mahsup {id, fatura: <satış faturası>, karsi: <aynı carinin alış faturası>, tutar, tarih}` = İKİ bağ: (1) satış faturasına bağlı PARA DIŞI alacak (faturaya bağlı tahsilatın bütün
+  kuralları — bağlar önce, fazlası kendi gününde bağsız, Y32-4 kilit sınırı (a) / (b)); (2) alış faturasına bağlı PARA DIŞI ödeme (borç tarafında faturaya bağlı Ödeme — S68 = A, Y32-4 borç tarafı). Bakiye ve Kasa DEĞİŞMEZ
+  (iki bağ eşit); iki faturanın Açık / Ödendi durumu bağ kadar değişir ((5) "yalnız Mahsup Et ile"). Ret: faturalardan biri yoksa / kesilmiş değilse / türü yanlışsa / cariler farklıysa (YAYGIN).
+  Kâhinin DIŞINDA (senaryo kurmaz / susar): şüpheli kayıtlı caride Mahsup Et (S168 payı kararda yok → iki dünya SUS, "kâhinin sınırı"); tutar sınırı / önerilen tutar (kararda yok — senaryolar iki faturanın açığını aşmaz);
+  Mahsup Et'in silinmesi / geri yüklenmesi; C1 hareket listesi ve mizan (denetlenmez). Kilit sınırı: tarihi > L mahsubun satış bağı hedefin (≤ L) L itibarıyla açık kısmını kapatır, fazlası bağsız alacak (madde 28 = A, S-T4-1 = A
+  "faturaya bağlı tahsilat / mahsup"); alış bağı aynı kural (S68 = A). Kilit kalkınca madde 24.
+- **Y33-6 — §2'nin öbür DENENMEYEN'leri:** (a) **S255 yolu** (kartın içine aldığı faturaya kartın açılmasından sonra ve L'den sonra bağlı ödeme): Y32-4 (e) AYNEN — gösterilen açığı en çok L itibarıyla açık kısmı kadar kapatır; elle senaryo.
+  (b) **S234 yolu** (kartı küçülten > L iade): Y32-4 (e) AYNEN — küçülme planı iadenin yazıldığı andaki kuyruktan; ayrı kural yok; elle senaryo. (c) **karşılıksız dönen ≤ L evrak + > L bağ:** S8 / C13.4 (8) — karşılıksız evrak
+  hiç kapatıcı sayılmaz, L itibarıyla açık kısım da onsuz kurulur; elle senaryo. (ç) **kilitliyken ≤ L tarihli kayıt girme / silme:** programın reddi bu kâhinin kuralı değil (K6.5 (b) — kilit yalnız vade alanları; kâhinin
+  belgelerinde kilitli döneme yazım reddinin kaynağı yok → ders 40 gereği kodlanmaz) → DENENMEYEN / SONRAKİ SÜRÜME. (d) **Tablodan Aktar ve satış kartlarında SK-58:** satış kartı (satışla birlikte açılan kart) yalnız KENDİ
+  satışını tüketir (C13.4 (6), Y7-2) — öbür kartın taksiti zaten dışarıda (tek okuma; değişiklik yok; elle senaryo). Tablodan Aktar'ın mevcut borç kartı (B1.4) — SK-57 / SK-58 / SK-59 Taksitler'den açılan kartın kararlarıdır;
+  Tablodan Aktar kartı öbür bir kartın / taksitli faturanın açık taksitini içine alır mı iki okumalı → **SK-63** (aşağıda) → o sınıfta kâhin SUSAR (carinin kuyruğu tanımsız — C13.4 (11) düzeni). (e) **iki şirket:** dilde şirket yok
+  — DENENMEYEN (kural şirkete göre değişmez; her şirket ayrı senaryo gibi).
+- **Y33-7 — kural seti / eski kurallar:** yeni yolların hepsi `k250`; `--kural 2.4.9` ve öncesi bayt bayt aynı (G3'te denetlenir). Yeni dil adımları (`degersiz_sil`, `supheli_sil`, `mahsup`) eski senaryolarda yok.
+
+### KULLANICIYA SORULMALI (bakım 33 — yorum aşaması; son hâl kanıt bölümünde)
+- **SK-61 (PARA — ders 43; UÇ; S-DKM2-2'nin komşusu):** Değersiz Alacak yazılmış caride faturanın **Düzenle ile tutarı düşürülürse** ve sonuç cariyi Değersiz yüzünden eksiye düşürürse? A: iptal / iade gibi reddedilsin /
+  B: kabul (karar yalnız iptal ve iadeyi diyor) / C: uç durum böyle kalsın (BİLİNEN SINIR). Kâhin SUS. (Sayılı örnek kanıt bölümünde.)
+- **SK-62 (PARA — ders 43; UÇ):** iptal / iade sonrası cari, Değersiz satırları olmasa DA eksiye düşüyorsa (B' + ΣD < 0 — örn. Değersiz'den sonra alınan avans)? A: ret (Değersiz eksi bakiyede duramaz) / B: kabul / C: uç durum böyle kalsın.
+  Kâhin SUS.
+- **SK-63 (PARA / taksitlendirme — ders 43; UÇ; SK-57 / SK-58 / SK-59'un Tablodan Aktar karşılığı):** Tablodan Aktar'ın mevcut borç kartı, carinin başka bir kartının ya da taksitli faturasının açık taksitini içine alsın mı?
+  A: almasın (SK-57 / SK-59 ilkesi — taksitlendirilmiş borç ikinci kez taksitlendirilmez) / B: alsın (kuyruk sırasıyla — bugünkü kâhin) / C: uç durum böyle kalsın (BİLİNEN SINIR). Kâhin SUS.
+
+- **Y33-1 (b) — kod aşamasında görüldü (ilk kâhin koşusundan SONRA, açıkça; elle tablo DEĞİŞMEDİ):** Y32-3'ün `s110 = ("sk58",)` işareti (karta girmiş kalem dışarıda kaldı) kartı S110 elle kolu gibi sayıyordu → çok kalemli kartta
+  (S135 örneğinde F + X) dağılım "kararda yok" (C13.4 (11)) ve cari tanımsız çıkıyordu. SK-59 = A'nın kendi sözü ("kart F ile X'i taşır … 300 tahsilat F'den düşer (F'in açığı 300)") bu kartı O = T kartı (S122 / S126 —
+  karta girmemiş açık borç kadar açılan; ödeme içine alma sırasıyla) okur; SK-58 = A "göstergeler buna göre" aynı. → İşaretli kart S110 elle kolu SAYILMAZ (S122 / S126 alanı). Etki: d40 Q8 / d68 Y1 / Y3 / Y5 değerle; G3'te başka
+  eski senaryoya etkisi 0. Mutant 416 (bakım 32 okuması). BAŞ MİMAR değerlendirir (yorum; tek okuma sayıldı).
+- **Y33-6 (d) ek — SK-63 ile S131 = C (kod aşamasında görüldü):** Tablodan Aktar kartı öbür kartın BİRDEN ÇOK taksitini alırsa kâhin zaten "birden çok kalemi tüketti" (C13.4 (11)) ile susuyordu; SK-63 susması tek kalemli durumu da
+  kapatır (d72 KTA tek taksit — mutant 415'in dişi için tam mutasyon taramasından SONRA değişti; elle değerler aynı). S131 = C'nin ("bakiye kadar açılan kartın içine başka kartın taksiti girerse — BİLİNEN SINIR") Tablodan Aktar ailesi.
+
+### Kurallar (bakım 33 kod commit'leri `92d84541` (model), `fc22058b` (Y33-1 (b)), `316c45d0` (öz test §13, mutant 412), `f524b2f0` (mutant 411 net görünümde); yorumların `model.py`'deki karşılığı)
+- `_karta_girmis` (Y33-1): Taksitler'den açılan elle kartın O'su ve tüketimi için 'karta girmiş' = kalemin kartı var (Taksitler / Tablodan Aktar kartı ya da taksitli faturanın kendi kartı); `_tyk`'de Y32-3'ün üç yerinde
+  `_kart_taksiti` yerine. Mutant 407 (SK-59 B): yalnız kart taksitleri (bakım 32).
+- `api_kart` (Y33-1 (b)): `s110 = ("sk58",)` işaretli kart S110 elle kolu sayılmaz → S122 / S126 (O = T) dağılımı. Mutant 416.
+- `_s145_adim` + `_dkm2_2` (Y33-2): kabul edilmiş iptal / iade / Düzenle adımının sonucunda (S155'ten ÖNCE) — ret: durum geri alınır, `adim:<id>:neden` = "S-DKM2-2" (KULLANICI); SUS: `sus_dkm` (SK-61 Düzenle, SK-62 B' + ΣD < 0).
+  Mutantlar 408 (iade kabul), 409 (iptal kabul), 413 (SK-62 SUS yok), 414 (SK-61 SUS yok).
+- `degersiz_sil` (Y33-2 (b), dil eki): Değersiz kapatıcısı etkisiz (Silinenler). Mutant 412: silme etkisiz.
+- `supheli_sil` (Y33-3, dil eki): kayıt ve kendi Değersiz'leri çıkar; HER durumda `sus_dkm` (kod S-DKM2-3 — başka kayıttaki Değersiz'in kalanı eksiye iner; yoksa Y33-3). Mutant 410: SUS yok.
+- `mahsup` (Y33-5, dil eki): `tahsilatlar[<id>:a]` (satışa bağlı, `nakit` False, `mahsup`) + `odemeler[<id>:b]` (alışa bağlı, `mahsup`); Kasa dokunulmaz, `mizanBilinir` False; şüpheli kayıtlı caride `sus_dkm` (Y33-5). Kilit sınırı
+  Y32-4'ün mevcut yolları (`_alacak_govde250`, `_borc_tarafi_250`, net görünüm `_net_satirlar`). Mutant 411: mahsubun bağları > L bağ kümesine girmez (üç yolda).
+- SK-63 (Y33-6 (d)): `_tyk` tüketiminde Tablodan Aktar'ın mevcut borç kartı (`api` yok, satış kartı değil) karta girmiş kalemi tüketirse `s110 = ("sus", …, "SK-63", kalem)` → C13.4 (11) neden. Mutant 415.
+- SK-60 = C (Y33-4): yalnız neden metni.
+- `kos`: `sus_dkm` iki dünyası (adım ve ona başvuran sonraki adımlar — `degersiz` alanı dahil — yok); `belirsiz` "adım <id>: cari <c> <kod> — …".
+- `--kural 2.4.9` / 2.4.6 / 2.4.5 / `--legacy`: kural yolları değişmedi (yeni dallar `k250`; G3 466/466 bayt bayt); yeni dil adımları eski kurallarda da çalışır (çökmez — tam mutasyon taramasında dört kip).
+
+### C8al Nasıl bozulur? (bakım 33 — senaryolarla birlikte yazıldı)
+| # | Bozulma | Senaryo / mutant |
+|---|---|---|
+| Z336 | Taksitli faturanın taksitleri yeni karta sayılır (S135 = C susması sürer) | d68 Y1, Y3, Y5; d40 Q8; d38 M15 (407) |
+| Z337 | Karta girmiş kalem dışarıda kaldığı için kart S110 sayılır — dağılım tanımsız | d68 Y1 / Y3 / Y5, d40 Q8 (416) |
+| Z338 | Sınır 900 / 750 / 600'ü aşan kart kabul | d68 Y2 / Y4 / Y6; d38 M15 |
+| Z339 | Değersiz yüzünden eksiye düşüren iade kabul | d69 B2, B7 (408) |
+| Z340 | Değersiz yüzünden eksiye düşüren iptal kabul | d69 B1, B6, B14, B15 (409) |
+| Z341 | Değersiz silinince de ret | d69 B3, B4, B14 (412) |
+| Z342 | Sıfıra inen iptal reddedilir / kuruş sınırı kayar | d69 B5 (0 kabul), B6 (−0,01 ret) |
+| Z343 | Geri ödemeli iade, başka fatura, Değersiz'siz cari yanlışlıkla reddedilir | d69 B9, B10, B11 |
+| Z344 | SK-61 / SK-62 alanında değer uydurulur | d69 B12 (414), B8 (413) |
+| Z345 | Şüpheli kayıt silmede değer uydurulur | d70 Z1 / Z2 / Z3 (410) |
+| Z346 | Mahsup Et bakiyeyi değiştirir / faturaların açığını kapatmaz | d71 M0 |
+| Z347 | Mahsup Et bağı kilit sınırını görmez | d71 M k1 / k3 (411) |
+| Z348 | S255 / S234 / karşılıksız evrak yolunda kilit sınırı yanlış | d71 SK, IK, EK |
+| Z349 | Tablodan Aktar kartı öbür kartın taksitini alırken değer uydurulur | d72 TA (415); TB eşi değer |
+| Z350 | S-DKM2-2 değişmezi bozulur (saf) | öz test §13 (elle senaryolar, 11 adım) |
+| Z351 | > L S234 küçülmesi L itibarıyla kalanı "bağ dışı" kaydırır (öz test §12 (a)) | d71 IK (öz test §12 — küçülme beklenen azalma sayıldı) |
+
+### C10al Mutantlar (bakım 33; `oz-test.py` DEĞERLE)
+- 407–409, 411, 412, 416 DEĞERLE; 410, 413, 414, 415 SUS kuralı (öz testin SUS kümesine eklendi). Ayrı koşu (`kc33-arac/yeni-mutant.py`, iki TZ): **10/10** (ilk yakalayan: 407 d40 `Q8:gecikmis`, 408 d69 `b2i`, 409 `b1i`, 410 d70 `z1sil`,
+  411 d71 `mb:kalan`, 412 d69 `b3i`, 413 `b8i`, 414 `b12e`, 415 d72 `belirsiz SK-63`, 416 d40 `Q8:gecikmis`).
+
+### Senaryolar (bakım 33)
+- **yeni `d68-c5c-sk59-taksitli-fatura-kart`** (bugün 15.06.2026; 6 cari; 60 elleBeklenen + 3 elleYok): Y1 S135'in kendi örneği AYNEN (KABUL; karta 300 → F açığı 300, X Kalan 300; gecikmiş 900), Y2 900,01 RET, Y3 / Y4 kısmen
+  ödenmiş (750 kabul / 750,01 ret), Y5 / Y6 öbür Taksitler kartı + taksitli fatura (600 kabul / 600,01 ret).
+- **yeni `d69-c5c-dkm2-2-degersiz-iptal-iade`** (bugün 15.10.2026; 14 cari; 45 + 4 + 2): taban girdinin örneği AYNEN; B1 iptal RET · B2 iade RET · B3 / B4 Değersiz silinince KABUL (523,55) · B5 sıfıra inen KABUL · B6 kuruş
+  aşan RET · B7 kısmi iade RET · B8 SK-62 SUS · B9 geri ödemeli iade KABUL · B10 başka fatura KABUL · B11 Değersiz'siz cari KABUL (−1.000) · B12 SK-61 SUS · B14 iki Değersiz satırı (ret, ret, kabul) · B15 sil + yeniden yaz (RET).
+- **yeni `d70-c5c-dkm2-3-supheli-sil`** (bugün 15.10.2026; 7 + 3 + 3): Z1 girdinin sınıfı (S-DKM2-3 SUS, bakiye 2.300 yazılır), Z2 / Z3 öbür silmeler (Y33-3 SUS).
+- **yeni `d71-c5c-mahsup-kilit-komsular`** (bugün 15.01.2027; L 31.12.2026; k1 kilitli, k2 kilit kaldırıldı, k3 yeniden; 86 + 24 + 2): M (EK-2B madde 28 F1 / F2 / F3 örneği, bağ = Mahsup Et — k1 gecikmiş 0, k2 10.000),
+  M0 kilitsiz mahsup, SK S255 + kilit, IK S234 + kilit, EK karşılıksız ≤ L evrak + > L bağ, SS satış kartı + öbür kart (yalnız bakiye — Y7-2 (5)).
+- **yeni `d72-c5c-sk63-tablodan-aktar-karti`** (bugün 15.01.2027; anahtar açık sunucu; 6 + 1 + 1): TA SK-63 SUS, TB eşi değer.
+- **değişen ESKİ elle tablolar:** d40 Q8 (SK-59 = A — SUS → değer; `uret-elle.py` içinde satır düzenlemesi), d38 M15 (SK-59 = A — KM15 RET, M15 değerle; `kc33-arac/d38-duzelt.py`); dosyaların biçimi korundu.
+- Elle tablolar karar metinlerinden ve §45'ten, kâhin bu senaryolarda koşulmadan (üreteç `docs/kanit/2026-11-28/kc33-arac/uret-elle.py`, commit `69834cb1` — kural kodu `92d84541`'den ÖNCE).
+  **ELLE HESAP DÜZELTMELERİ (açıkça — üçü de kâhin ilk koşusundan SONRA; hiçbiri bir kural değerini değiştirmedi):** (1) d71 KIK'in taksit1–3 Ödenen'i (küçülmeyle 0'a inen taksitin satırı §36 Y24-9 (iv) — kâhin yazmaz) ve d71 SS'nin
+  kart göstergeleri / gecikmişi (satış kartı + başka Mevcut Borç kartı — bakım 7 Y7-2 (5)) `elleYok` + `elleBelirsiz`'e (`11099a94`). (2) d38 M15 — öz testin ilk koşusu M15'in artık susmadığını gösterdi (SK-59 = A'nın eski senaryoya
+  etkisi); değerler sonra elle hesaplandı (hesap `d38-duzelt.py`'nin başında); hata çıktısında M15'in dört değeri elle hesaptan ÖNCE görüldü — açıkça (`088bc0d4`). (3) d72 KTA iki taksitten TEK taksite (mutant 415'in dişi;
+  elle değerler aynı — `a2d8c309`). İlk koşudaki d40 Q8 / d68 Y1 / Y3 / Y5 kırmızıları KÂHİN hatasıydı (Y33-1 (b)) — kâhin düzeltildi (`fc22058b`), elle tablo DEĞİŞMEDİ.
+- Eski elle senaryoların ADIMLARI değişmedi (d38 / d40 yalnız elle tablosu).
+
+### Dil ekleri (/3, bakım 33)
+- `degersiz_sil {degersiz: <Değersiz adımının id'si>}` — Değersiz Alacak satırını sil.
+- `supheli_sil {supheli: <kayıt adı>}` — Şüpheli Alacak kaydını sil (kâhin SUSAR).
+- `mahsup {fatura: <satış faturası>, karsi: <aynı carinin alış faturası>, tutar, tarih}` — Mahsup Et.
+
+### SÜRÜCÜ İÇİN (kâhin tarafı; sürücüye DOKUNULMADI)
+- `degersiz_sil` = programın Değersiz Alacak satırını silmesi; `supheli_sil` = Şüpheli Alacak kaydının silinmesi; `mahsup` = faturanın Mahsup Et'i (satış faturasını aynı carinin alış faturasıyla karşılıklı kapama; tutar). Programın bu
+  yolları sürücüde eşlenmeli (eşlenmezse yapım aşaması listesine düşer).
+- **Yeni anahtar:** `adim:<id>:neden` = "S-DKM2-2" — S-DKM2-2 reddinin SINIFI (girdinin "ret kümesi: tür + neden kodu"); programın ret kodu / iletisi bu sınıfa eşlenir (ileti metni kâhinin işi değil — denetlenmez).
+- **Değişen:** d38 M15, d40 Q8 ve SK-59 ailesi (Taksitler'den açılan kartın sınırı ve göstergeleri taksitli faturalı caride), SK-60 belirsiz metni. d72: anahtar açık sunucu (`sunucu_yeniden {anahtar: {legacyTableTransfer: true}}`).
+
+### C12al DENENMEYEN (bakım 33; neden)
+- Kilitliyken ≤ L tarihli kayıt girme / silme (programın reddi bu kâhinin kuralı değil — K6.5 (b); kaynak yok, ders 40).
+- İki şirket (dilde şirket yok).
+- Satış kartının öbür kartla birlikte göstergeleri (kâhinin tanım alanı dışında — Y7-2 (5); d71 SS yalnız bakiye).
+- Mahsup Et: şüpheli kayıtlı caride (SUS), tutar sınırı / önerilen tutar, silinmesi / geri yüklenmesi, taksitli faturada, C1 hareket listesi, mizan; kilitli dönemde netleşmiş alış faturasına > L mahsup (SK-60 ailesi).
+- S-DKM2-2: rastgele dizide (üretici iptal / iade + Değersiz üretmiyor — öz test §13 yalnız elle senaryolarda); Değersiz satırının Silinenler'den geri yüklenmesi.
+- Program koşulmadı (görev — yapım aşaması listesinin üretici komutu dışında; o komutun günlüğünde ilerleme satırları göründü, içerik programla karşılaştırılmadı).
+
+### SONRAKİ SÜRÜME (20.11 kuralı — programı / kullanıcıyı etkilemeyen iç hususlar)
+- `uretici.py --tur m2`'ye iptal / iade / Değersiz silme adımları (S-DKM2-2 değişmezinin rastgele sırada saf denetimi).
+- d64 / d65 dosya adlarındaki 'sus'; G3 aracının mekanik sayacı (sınıflama ayrı araçla); öz test §12'nin borç tarafı (bakım 32'den — dokunulmadı).
+
+### C0al Değişen eski beklentiler (G3; taban `t251-kc32` = f8ccd96e ↔ bakım 33 kâhin çıktısı (kod `088bc0d4`), `2.5.0`; eski kopyanın BÜTÜN elle senaryoları + rastgele s1 / ux18 tohum 1–10 × 120; `kc33-arac/g3.py` + `g3-sinif.py`, iki TZ)
+- Üretici 20/20 aynı dizi; eski elle senaryoların adımları DEĞİŞMEDİ; `--kural 2.4.9` / 2.4.6 / 2.4.5 (/1 /2 için 2.4.4): **466/466 bayt bayt aynı**.
+- 2.5.0: 141 senaryo · eski 83.107 denetim · yeni 83.140 · değişen 0 · kalkan 0 · yeni 33 · yalnız etiketi değişen 0 · belirsiz farkı 3 → **36 satırın 36'sı sınıflandı, BEKLENMEYEN 0**: SK-59 = A — d40 Q8 22 + belirsiz 1, d38 M15 11
+  + belirsiz 1 (KM15 RET, M15 değerle); SK-60 = C — d67 belirsiz metni 1. Döküm UTC ↔ Europe/Istanbul aynı. (d72'nin sonradan değişen adımı G3'ün kümesinde değil — kâhin kodu `088bc0d4` ↔ `a2d8c309` aynı.)
+
+### Eski kâhin kırmızısı (yeni / değişen elle tablolar d40 + d68–d72; eski kâhin `t251-kc32`, `kc33-arac/elle.py --kirmizi-bekle`, iki TZ aynı)
+- **228/347 kırmızı:** d40 9 (Q8 SUS), d68 41 (S135 = C SUS; Y2 / Y4 / Y6 SK-18 SUS — RET değil), d69 51 / d70 13 / d71 112 (eski kâhin yeni dil adımlarını bilmiyor — `ÇALIŞMADI`), d72 2 (SK-63 yok — gecikmiş yazılıyor).
+  **Neden ayrımı** (`kc33-arac/eski-dil-disi.py` — yeni dil adımına dokunan carileri çıkarınca): d69'un kalan carilerinde eski kâhin **12/24 kırmızı** — B1 / B2 / B6 / B7 iptal / iade KABUL + bakiye (S-DKM2-2'nin kendisi), yeni 0;
+  d71'in kalan carileri (SK, IK, EK, SS) iki kâhinde aynı (Y33-6 — bu yollarda kural değişmedi; beklenen).
+
+### Yapım aşaması listesi
+- Kendi kopyada (not defteri `kc33-b33/yapim/` — `git archive` + `node_modules` KOPYALANDI, bağlanmadı, ders 29) `kos.mjs --yapim-asamasi-yaz --mutasyonsuz` (UTC, `HUKUK_LICENSE_URL=http://127.0.0.1:9`). **İlk koşu YAZMADI** — sürücü yeni dil
+  adımını bilmiyor (`koşucu işlemi bilmiyor: degersiz_sil`; aynı durum `supheli_sil`, `mahsup`). İkinci koşuda d69 / d70 / d71 YALNIZ KOPYADA senaryo klasörünün dışına alındı → **483 kayıt**; ESKİ (`t251-kc32`) LİSTEYLE FARK: 474 → 483 —
+  **yeni 9, kapanan 0, değeri değişen 0** (d40 3, d68 3, d72 3; paket etiketi AYRIŞTIRILMADI 9; `kc33-kanit/kc33-yapim-fark.log`). d69 / d70 / d71 listede YOK — sürücü eşlemesinden (SÜRÜCÜ İÇİN) sonra ana oturum yeniden üretir.
+  İçerik programla KARŞILAŞTIRILMADI (ana oturumun işi). Not (açıkça): üretici günlüğünün ilerleme satırları (senaryo başına "… tuttu" sayıları) ve hata satırı göründü; kâhinin kuralı ve elle tabloları bu koşudan ÖNCE commit edildi
+  (`088bc0d4`, `a2d8c309`), koşudan sonra kurala / elle tabloya dokunulmadı.
+
+### Kanıt (bakım 33; iki saat dilimi; kâhin kodu `088bc0d4` / senaryolar `a2d8c309`; `docs/kanit/2026-11-28/kc33-kanit/`, araçlar `kc33-arac/`)
+- oz-test **16.804/16.804** (UTC ve Europe/Istanbul; çıktılar başlık dışında bayt bayt aynı; bütün mutantlar 200–416 elle tabloyla ya da çıktı farkıyla yakalandı; §12 M28 767, §13 S-DKM2-2 11 adım) · yeni mutantlar ayrı koşu **10/10** (iki TZ) ·
+  elle d40 + d68–d72 **347/347** (iki TZ) · ESKİ kâhinde **228/347 kırmızı** (neden ayrımı yukarıda) · G3 **BEKLENMEYEN 0** (eski kurallar 466/466 aynı) · tam mutasyon taraması (`kc33-arac/mutasyon-tara.py` — bütün elle senaryolar ×
+  kuralları + rastgele c5c / m28 tohum 1 × 120; 128 dosya) **381/381** (iki TZ; döküm başlık dışında aynı).
+- Ara koşular (açıkça): öz test UTC ilk koşu 16.797/16.806 (d38 M15 → elle tablo; 411 / 412 eski bellek kopyası; d71 IK §12 (a) → öz testin S234 düzeltmesi), ikinci koşu 16.804/16.804; tam mutasyonun ilk koşusu 380/381 (415 — d72 düzeltildi);
+  yeni mutantın ilk koşusu 9/10 (411 net görünüm — kâhin düzeltildi); elle ilk koşu 283/351 (yukarıdaki Y33-1 (b) ve d71 tanım alanı).
+- Not (açıkça): koşuların çoğu yük 4'ün üstündeyken başlatıldı (başka oturumların yükü 4,2–10,7; her seferinde bir kez beklendi). Hazırlıkta okuma komutları ve birkaç keşif koşusu (mutant 411 / 415 denemesi, `belirsiz` dökümü) kilitli
+  ama kanıtsız koşuldu — kanıt koşuları ayrıca. `316c45d0` commit'i öz testle birlikte mutant 412'nin yeniden tanımını da içeriyor.
+
+### KULLANICIYA SORULMALI (bakım 33 — son hâl; üçü de UÇ, toplu)
+- **SK-61 (PARA — ders 43; UÇ; S-DKM2-2'nin komşusu):** Değersiz Alacak yazılmış caride faturanın **Düzenle ile tutarı düşürülürse** ve sonuç cariyi Değersiz yüzünden eksiye düşürürse ne olsun? Örnek (d69 B12): F 2.900 (2 adet) +
+  Borç 3.400 · 17.09 F'ye bağlı tahsilat 2.876,45 · Şüpheliye Al 3.000 · Değersiz 3.000 (bakiye 423,55) · F Düzenle 2 → 1 adet (2.900 → 1.450) → bakiye −1.026,45 (Değersiz olmasa 1.973,55). **A (öneri):** iptal / iade gibi reddedilsin
+  ('önce Değersiz Alacak satırını silin') — S-DKM2-2 ile aynı ilke / **B:** kabul (karar yalnız iptal ve iadeyi diyor; cari 1.026,45 alacaklı) / **C:** uç durum böyle kalsın (BİLİNEN SINIR). Kâhin SUS. Yaygın programlarda: belgesi okunmadı.
+- **SK-62 (PARA — ders 43; UÇ):** iptal / iade sonrası cari, Değersiz satırları olmasa DA eksiye düşüyorsa? Örnek (d69 B8): taban + Değersiz 3.000 (423,55) · 20.09 bağsız tahsilat 1.000 (bakiye −576,45 — açık şüpheli 0, kural bağlamaz) ·
+  F iptali → bakiye −3.476,45; Değersiz olmasa −476,45. **A (öneri):** reddedilsin (Değersiz Alacak eksi bakiyede duramaz — S270 değişmezi (ii); ileti 'en çok 0 yazılabilirdi') / **B:** kabul (cariyi eksiye düşüren Değersiz değil işlemin
+  kendisi) / **C:** uç durum böyle kalsın (BİLİNEN SINIR). Kâhin SUS. Yaygın programlarda: belgesi okunmadı.
+- **SK-63 (PARA / taksitlendirme — ders 43; UÇ; yalnız anahtar açık sunucuda Tablodan Aktar):** Tablodan Aktar'ın mevcut borç kartı, carinin başka bir Taksitler kartının ya da taksitli faturasının açık taksitini içine alsın mı?
+  Örnek (d72 TA): Borç 600 · Taksitler kartı 600 (Borç'u taşır) · Tablodan Aktar kaydı (kalan 600) mevcut borç kartı → açık borç yalnız öbür kartın taksiti. **A:** almasın (SK-57 / SK-59 ilkesi — taksitlendirilmiş borç ikinci kez
+  taksitlendirilmez) / **B:** alsın (kuyruk sırasıyla — bakım 32'ye kadarki kâhin) / **C (öneri):** uç durum böyle kalsın (BİLİNEN SINIR — S131 = C ailesi; yol yalnız eski anahtarla açık). Kâhin SUS. Yaygın programlarda: belgesi okunmadı.
+- **Değerlendirmeye (soru değil; BAŞ MİMAR):** Y33-1 (b) (karta girmiş kalem yüzünden işaretli kart S122 / S126 alanında); Y33-5 (Mahsup Et = iki para dışı bağ; dil eki); Y33-2 (a) "Değersiz yüzünden" = B' < 0 ve B' + ΣD ≥ 0.
+
+## 46. 2.5.1 — Cari kâhini bakımı 34: S-M2T2-1 = A, S-M2T2-2 = A, S-DKM2T3-1 = A (Değersiz Alacak'lı caride eksiye götüren değişiklik), S-KSEML-1 = A (Mahsup Et açığı aşamaz), SK-63 = C + kilit sınırı (S-T4-1-K = A, S-T4-1-K-İ = A) + POS iadesi (S-SUR-1 = B) + sürücü eşlemesinin iki senaryo boşluğu (28.11.2026; girdi `docs/devir/2.5.1-DEVAM/kc34-kararlar.md`; kodu görmeyen AYRI el) — kural seti `2.5.0` = §13 + … + §45 + bu bölüm
+
+Bu bakım girdinin §1.1–§1.7'sini (yanıtların hepsi 27.11 20:26 yetkisiyle uygulanmış ÖNERİLER; bu kâhinde **KULLANICI** etiketi, kullanıcı dönünce değişebilir) ve §2'sini işler. §13–§45'in öbür kuralları DEĞİŞMEZ.
+`--kural 2.4.9` (ve 2.4.6 / 2.4.5 / `--legacy`) AYNEN (yeni yolların hepsi `k250`). **Bu bölümün ilk commit'i yalnız YORUMDUR (ders 40 — önce kural, sonra kod); senaryo / elle beklenen, kural kodu, mutant ve kanıt
+sayıları sonraki commit'lerde eklenir.**
+
+### C00am Temiz oda (bakım 34)
+- **Girdi (tek yeni karar kaynağı):** `docs/devir/2.5.1-DEVAM/kc34-kararlar.md` — §0 (yanıtların dayanağı AYNEN), §1.1–§1.7 (soru metinleri ve "KÂHİNE DÜŞEN" satırları AYNEN), §2 (senaryo girdileri). Soru metinlerindeki
+  "bugün … reddediliyor / kabul ediliyor", "program bugün (v2.5.0'da da) 409 …", "program 280 (ölçüldü)", "tur 2'nin kodu böyle", "POS İşlemleri › İade yolu bugün ayrı kalem veriyordu" cümleleri programın ÖLÇÜMÜDÜR —
+  kural kaynağı SAYILMADI; kural seçilen şıktır. Önceki girdiler (`c5c-kararlar.md`, `c5c2-kararlar.md`, `kc33-kararlar.md`) bu bakımda AÇILMADI (§43–§45'in kendi metni yeterli).
+- **Birlikte okunan:** CLAUDE.md, `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md`, görev metni `docs/devir/2.5.1-DEVAM/kc34-istem.txt`, `docs/erp/MUHASEBELESTIRME-KURAL-KITABI-EK-2B.md` (§0, madde 23 / 24 / 28, §4, §5); bu dosyanın
+  başlıkları, §16 C16.2 / C16.3 / C16.4, §42, §44, §45 (bütünü); `model.py` (`_s145_adim`, `_dkm_degersiz`, `_dkm2_2`, `degersiz_sil`, `supheli_sil`, `mahsup`, `supheli_al`, `bakiye`, `kart_sil`, `kart_ac` başı,
+  `hareket_sil`, `hareket_duzenle`, `donem_kilitle`, `fatura_duzenle` başı, `_m28_sinir`, `_baglar250`, `_alacak_govde250` m28 bölümü, `_borc_tarafi_250` m28 bölümü, `_net_satirlar` m28 bölümü, kontrolün fatura açığı
+  bölümü, `kos` SUS dünyaları, `MUTASYONLAR` sonu), `oz-test.py` (baş, §12, §13), `uretici.py` (`uret_m28`), `senaryolar/` d66 / d69 / d70 / d71 / d72; bakım 33'ün kâhin araçları `docs/kanit/2026-11-28/kc33-arac/`
+  (elle.py, g3.py, g3-sinif.py, yeni-mutant.py, mutasyon-tara.py, yapim-fark.py — kâhinin kendi araçları); `kos.mjs` YALNIZ `mahsup` eşlemesinin satırları (535–546 — dil / eşleme: formun açıldığı fatura `fatura`,
+  karşı belge `karsi`).
+- **Okunmayan:** `server/**`, `client/**`, `bulut/**`, `tools/**` (yalnız `kanit.mjs` çalıştırılır), programın `test/*.test.mjs`, `test/e2e/`, `test/mutabakat/`, öbür kâhinler ve sürücüleri (WhatsApp kâhini dahil),
+  `docs/kanit/**` (kendi `kc34-*` ve yukarıdaki kâhin araçları dışında — `kseml-*` HİÇ), `docs/2.5.0-IS-LISTESI*`, `docs/2.5.1-IS-LISTESI*`, `docs/devir/2.5.0-DEVAM/`, `docs/devir/2.5.1-DEVAM/` (görev metni ve girdi
+  dışında; `pc5c-*`, `d3*`, `m2*`, `dk-*` HİÇ), `docs/erp/*-TASARIM.md`, `kos.mjs`'in geri kalanı, `YAPIM-ASAMASI.json` / `BILINEN.json` içeriği, git geçmişi. Program koşulmadı (yalnız yapım aşaması listesinin üretici
+  komutu — içeriği programla karşılaştırılmaz).
+
+### Kâhinin BUGÜNKÜ (taban `t251-kseml` = 42a1a74c) okuması — bu alanda (açıkça)
+- **S-DKM2-2 ailesi:** `_dkm2_2` yalnız kesilmiş SATIŞ faturasının iptali / iadesi / Düzenle'si için: ΣD > 0, B' < 0, B' < B ve **B' + ΣD ≥ 0** → RET (neden "S-DKM2-2"); B' + ΣD < 0 → SUS (SK-62); Düzenle → SUS (SK-61).
+  elle Borç satırının silinmesi / Düzenle ile azaltılması ve kart silme: kural YOK (kabul; S155 sarmalayıcısı aynen — açık şüpheli 0 iken bağlamaz).
+- **Mahsup Et:** tutar sınırı YOK; satış bağı "bağlar önce" (C13.4 (3), madde 24) hedefini kapatır, hedefi önceden kapatmış bağsız tahsilat serbest kalır; > L ise Y32-4 kırpması. `fatura` yalnız satış faturası
+  (`fatura` alış, `karsi` satış → RET YAYGIN "türü yanlış").
+- **Kilit:** L = kontrol anındaki kilit; tarihi > L bağ hedefin L itibarıyla açık kısmıyla sınırlı; kilit ileri alınıp bağın tarihi ≤ yeni L olunca kural YOK (madde 24) — S-T4-1-K-İ'nin **B**'si.
+- **SK-63:** SUS; neden metni "… KULLANICIYA SORULMALI SK-63 (§45 Y33-6 (d))".
+- **POS iadesi (tahsilatın kısmi iadesi):** dilde adım YOK.
+- **§2:** d70 yalnız carinin ilk yazılan şüpheli kaydını siliyor; Mahsup Et yalnız satış faturasının kartından.
+
+### Kural başına yorum (ders 40 — kararların sözü; kod yazılmadan ÖNCE; baş mimar kullanıcıya gösterir)
+| Karar (girdi satırı) | Modelde bugün | Ne değişecek | Eski beklenti (eski → yeni; neden) |
+|---|---|---|---|
+| §1.1 S-M2T2-1 = A ("Değersiz Alacak satırı olan caride bakiyeyi düşürüp eksiye götüren HER iptal / iade reddedilir"; bakım 33'ün 'Değersiz yüzünden' koşulu KALKAR) | B' + ΣD ≥ 0 koşulu; altında SUS SK-62 | Y34-1: ΣD > 0, B' < 0, B' < B → RET "S-DKM2-2"; SK-62 SUS kalkar | d69 B8: SUS → RET (`adim:b8i:durum` ret, neden S-DKM2-2; bakiye −576,45 yazılır); belirsiz SK-62 kalkar — S-M2T2-1 = A |
+| §1.2 S-M2T2-2 = A ("borç yönlü belgenin tutarının Düzenle ile düşürülmesi ya da carisinin değiştirilmesi, sonuç cariyi eksiye götürüyorsa reddedilir (iade gibi). Tutar artışı, eksiye götürmeyen azalış kabul") | SUS SK-61 | Y34-2: Düzenle (satış faturası adet azaltma) aynı koşulla RET "S-DKM2-2"; SK-61 SUS kalkar | d69 B12: SUS → RET (bakiye 423,55 yazılır); belirsiz SK-61 kalkar — S-M2T2-2 = A |
+| §1.3 S-DKM2T3-1 = A ("Borç Yaz satırının silinmesi ya da tutarının düşürülmesi cariyi eksiye götürüyorsa reddedilir (aynı kural). Taksit kartı silme aynı sınıf") | kural yok (kabul) | Y34-3: elle Borç silme / azaltma ve kendi borcunu taşıyan kartın silinmesi aynı koşulla RET "S-DKM2-2"; iki okumalı komşular SUS (SK-64) | eski senaryolarda Değersiz'den sonra eksiye götüren silme / azaltma yok (beklenen) — G3 sayar; çıkarsa S-DKM2T3-1 ile |
+| §1.4 S-KSEML-1 = A ("Mahsup Et yalnız faturanın bağsız tahsilattan SONRA kalan açığına yapılır; açığı aşan Mahsup Et reddedilir … ret kümesi: tür + neden") | sınır yok (bağlar önce) | Y34-4: tutar ≤ satış faturasının açığı VE ≤ alış faturasının açığı (adım anındaki belge durumu) — aşarsa RET "S-KSEML-1" | d71 M: `adim:mm:durum` ok → ret (+ neden); k1 / k3 MF3 0 → 10.000, MA 0 → 10.000; k2 mb Kalan 0 → 10.000, MA 0 → 10.000, gecikmiş 10.000 → 0 (MF3 MA ile netleşir) — S-KSEML-1 = A |
+| §1.5 SK-63 = C ("uç durum böyle kalsın (BİLİNEN SINIR)") | SUS, "KULLANICIYA SORULMALI SK-63" | Y34-5: SUS AYNEN; metin "BİLİNEN SINIR (kullanıcı kararı SK-63 = C) SK-63" | d72: değerler aynı; yalnız belirsiz metni (G3 "belirsiz farkı") — SK-63 = C |
+| §1.6 S-T4-1-K = A (bağın kilit sınırı bağın TARİHİ + GÜNCEL kilit) | **zaten var — §44 Y32-4 (a) / (b) ve (ç) not (1)** (L = kontrol anındaki kilit; kilit bağdan sonra konsa da işler — d66 H; kaldırılınca madde 24 — d66 k2; yeniden konunca — k3) | yeniden işlenmez | yok |
+| §1.6 S-T4-1-K-İ = A ("kilit sonradan İLERİ alınınca … ölçüm bağın tarihinden önceki SON kilit gününde yapılır … devirli = devirsiz") | yok — ileri alınınca bağ ≤ L → madde 24 (B) | Y34-6: kilit ZİNCİRİ; bağın sınırı L_b = bağın tarihinden önceki son kilit günü; zincirin iki okumalı yeri SUS (SK-65) | yalnız kilidi ileri alınmış senaryolarda (eski elle senaryolarda ve rastgele m28'de kilit hiç ileri alınmıyor — beklenen 0; G3 sayar) |
+| §1.7 S-SUR-1 = B (POS iadesi iade edilen tahsilatı azaltır, kapattığı fatura o kadar kendi vadesiyle yeniden açılır) | dilde yok | Y34-7: kural yazılır; dil adımı YOK → kodlanmaz, DENENMEYEN; sürücü / dil için öneri | yok |
+| §2 ikinci şüpheli kaydın silinmesi; Mahsup Et'in alış faturası kartından açılması | d70 yalnız ilk kayıt; `mahsup` yalnız satış kartından | Y34-8: yeni elle senaryolar (`supheli_sil`, `mahsup` — VAR OLAN adımlar; `mahsup`'ta `fatura` = formun açıldığı fatura, satış YA DA alış) | yok (yeni senaryolar); `mahsup {fatura: <alış>, karsi: <satış>}` artık RET değil — eski senaryolarda yok |
+
+- **Y34-1 — S-M2T2-1 = A (KULLANICI — 20:26 yetkisiyle öneri):** §45 Y33-2 (a)'nın ret kümesi genişler: adım türü `fatura_iptal` (kesilmiş satış faturası — dilde iptali bakiyeyi DÜŞÜREN öbür belge yok: alış faturası ve iade
+  belgesinin iptali bakiyeyi artırır) ya da `iade` (satış faturasının tam / kısmi iadesi); koşul (adımın sonucuna bakılarak — S155 düzeni, durum geri alınır): adımdan ÖNCE carinin etkin Değersiz Alacak satırlarının toplamı
+  ΣD > 0, adımdan SONRA B' < 0 ve B' < B. **B' + ΣD ≥ 0 koşulu KALKAR** ("KÂHİNE DÜŞEN" AYNEN) → SK-62 SUS'u kalkar. RET: hiçbir satır yazılmaz; `adim:<id>:neden` = "S-DKM2-2" (tek ret sınıfı — §1.1–§1.3 "aynı kural",
+  "iade gibi"; ileti metni kâhinin işi değil). Kararın örneği AYNEN (taban T + Değersiz 3.000 @17.09 = 423,55): 05.10 avans 3.000 (bakiye −2.576,45 — S159 = A: açık şüpheli 0, kabul) · fatura 2.900 iptal → B' = −5.476,45 → RET,
+  bakiye −2.576,45 kalır. Değişmeyen (tek okumalı komşular — §45 Y33-2 (c) AYNEN): `geri: "nakit"` iade (bakiye değişmez), iadenin / alış faturasının iptali, evrakın karşılıksız dönmesi (bakiyeyi artırır), Değersiz satırı
+  OLMAYAN caride eksiye götüren iptal / iade (kabul — avans), Değersiz satırı silinince (kabul); yeni para satırları (tahsilat, elle Alacak, stok iadesi …) S159 = A ile AYNEN (değişiklik değil, yeni kayıt).
+- **Y34-2 — S-M2T2-2 = A (KULLANICI — öneri):** `fatura_duzenle` (dilde: kesilmiş satış faturasının miktarı `adet` ile) sonucu ΣD > 0, B' < 0, B' < B ise RET "S-DKM2-2" (iade gibi); tutar ARTIŞI (B' > B) ve eksiye
+  götürmeyen azalış kabul (bugünkü Düzenle kuralları aynen — S241 / S242 / S249 / S251). Kararın örneği AYNEN: taban T'de fatura 2.900 → 100 → B' = −2.376,45 → RET, bakiye 423,55. "Carisinin değiştirilmesi" ve "SMM / alıştan
+  iade" belgelerinin Düzenle'si dilde YOK → DENENMEYEN (dil eki ana oturumun işi — SONRAYA). Sıra: S-DKM2-2 denetimi S251 retinden sonra (S251 zaten durumu değiştirmez) ve S155'ten önce (§45 Y33-2 (d) aynen).
+- **Y34-3 — S-DKM2T3-1 = A (KULLANICI — öneri):** aynı kural (ΣD > 0, B' < 0, B' < B → RET "S-DKM2-2") şu adımlarda: (a) `hareket_sil` — elle Borç satırı; (b) `hareket_duzenle` — elle Borç satırının tutarının düşürülmesi
+  (tarih / vade değişikliği bakiyeyi değiştirmez → bağlamaz); (c) `kart_sil` — kendi borcunu taşıyan (mevcut borç kartı OLMAYAN — `mevcut: false`) taksit kartı ("taksit kartı silme aynı sınıf … kâhinde kart silme de bu kurala
+  girer"); Mevcut Borç kartının silinmesi bakiyeyi değiştirmez → bağlamaz. Kararın örneği AYNEN: taban T + Değersiz 3.000 · Borç Yaz 3.400 silme → B' = −2.976,45 → RET, bakiye 423,55; tutarı 100'e düşürme → B' = −2.876,45 → RET.
+  **İki okumalı komşular → kâhin SUSAR (SK-64):** Değersiz'li caride bakiyeyi düşürüp eksiye götüren öbür kayıt DEĞİŞİKLİKLERİ — cariye yapılmış Ödeme satırının silinmesi (`hareket_sil` ödeme) ve elle Alacak satırının
+  tutarının artırılması (`hareket_duzenle` alacak). Karar metinleri "fatura" / "Borç Yaz" / "taksit kartı" diyor; öneri A'nın gerekçesi ("borcu düşüren kayıt değişikliği Değersiz yazılmış alacağı eksiye çevirir") bunları
+  da kapsayabilir → iki okuma (A ret / B kabul) — adım kabul / adım yok iki dünyası, adımın durumu yazılmaz; neden "KULLANICIYA SORULMALI SK-64 (§46 Y34-3)".
+- **Y34-4 — S-KSEML-1 = A (KULLANICI — öneri; "Mahsup Et formu da yalnız açık belgeleri listeliyor", "kapanmış faturada karşılıklı kapamaya konu açık yok"):** `mahsup` adımı anında (o ana kadar yazılmış bütün kayıtlarla,
+  adımın kendisi yokken) satış faturasının açığı aS (C13.4 tek kuyruk — bağlar önce, bağsızlar S2 sırasıyla; kilit varsa Y32-4 / Y34-6 ile — kontroldeki `fatura:<ad>:acik` ile aynı hesap) ve alış faturasının açığı aA (S68 = A
+  borç tarafı — belge durumu; netleşmesiz, C16.2 (3)). **tutar > aS ya da tutar > aA → RET**, `adim:<id>:neden` = "S-KSEML-1"; hiçbir satır yazılmaz. tutar ≤ ikisi → kabul (Y33-5 AYNEN — iki para dışı bağ; bakiye ve Kasa
+  değişmez). Tek okuma sayıldı (BAŞ MİMAR değerlendirir): kararın sözü "faturanın … açığı" — alış tarafı S68 = A ("iki taraf aynı kural") ve kararın gerekçesi ("karşılıklı kapamaya konu açık", formun yalnız açık belgeleri
+  listelemesi) ile; ölçüm anı adımın anı (formun gösterdiği açık). Açık tanımsızsa (C13.4 (11) / belge tanımsız) adım iki dünya SUS (kâhinin sınırı). Şüpheli kayıtlı caride: sınır önce (RET), kabulse Y33-5 SUS'u AYNEN.
+  Kilit: kabul edilmiş mahsup sonra > L bağ olursa (ör. önce mahsup, sonra geriye tarihli bağsız tahsilat, sonra kilit) Y32-4 / Y33-5 kırpması AYNEN. Kararın örneği AYNEN (d71 M): MF1 10.000 bağsız tahsilatla kapanmış · MA 10.000
+  ile Mahsup Et 10.000 → aS = 0 → RET → MA açık 10.000, MF3 açık 10.000, elle Borç Kalan 10.000.
+- **Y34-5 — SK-63 = C (KULLANICI — öneri; BİLİNEN SINIR):** §45 SK-63 susması AYNEN (değer yok); neden metni "KULLANICIYA SORULMALI SK-63" yerine "BİLİNEN SINIR (kullanıcı kararı SK-63 = C) SK-63 (§45 Y33-6 (d), §46)".
+- **Y34-6 — S-T4-1-K-İ = A (KULLANICI — öneri; "kilidi ileri almak geçmiş dönemi daha çok korumalı, gevşetmemeli; devirli = devirsiz ölçütü korunur"):**
+  (a) **Kilit zinciri Z** (`donem_kilitle` sırasıyla): tarih boş → Z = [] (kilit kalktı — S-T4-1-K = A: kural kalkar); Z boş ya da tarih < Z'nin sonu (geri alma) → Z = [tarih] (S-T4-1-K = A: güncel kilit); tarih > Z'nin sonu
+  (İLERİ alma) → Z'ye eklenir; aynı tarih → değişmez. Güncel kilit L = Z'nin sonu.
+  (b) **Bağın sınırı:** L_b = max { d ∈ Z : d < bağın tarihi } ("bağın tarihinden önceki SON kilit günü"); yoksa kural YOK (madde 24). Hedef ≤ L_b ise §44 Y32-4 (a) / (b) L := L_b ile; "L_b itibarıyla açık kısım" yalnız
+  ≤ L_b tarihli kayıtlarla kurulan zaman çizelgesinin L_b günü sonundaki kuyruk kalanıdır — o çizelgede tarihi ≤ L_b olan bağlar KENDİ L'leriyle (zincirin alt halkaları) kırpılmış olarak yer alır. Tek kilitte (Z = [L])
+  §44 Y32-4 bayt bayt AYNEN (tarihi > L bağ; tarihi = L bağ madde 24 — d66 G).
+  (c) Kararın örneği (S-T4-1'in tohum 11 eşdeğeri = d66 T): kilit 31.12 → 31.01 İLERİ: bağ 06.01 → L_b = 31.12 → 280,00 / 1.245,40, gecikmiş 280,00 (A — kararın sayısı; B 408 / 1.117,40); kilit 30.06'ya GERİ: Z = [30.06], hedef
+  (01.12) > 30.06 → kural yok → 408 / 1.117,40 (S-T4-1-K = A — kararın sayısı); kaldırılınca 408 (S-T4-1-K = A).
+  (ç) Değişmez (öz test): kilidi, kilitli dönemden sonraki bütün bağların tarihinden sonraya İLERİ almak hiçbir denetimi değiştirmez ("gevşetmemeli").
+  (d) **İki okumalı yer → kâhin SUSAR (SK-65):** zincir bir KALDIRMA ya da GERİ ALMADAN sonra yeniden ileri kurulmuşsa (ör. 31.12 → 30.06 → 31.01; 31.12 → kaldır → 31.01) kaldırılan / geri alınan kilidin günü
+  (31.12) "son kilit günü" sayılır mı: (i) sayılmaz — zincir kaldırma / geri almadan sonraki halkalardır (S-T4-1-K = A "kaldırılınca kural kalkar"); (ii) sayılır — güncel kilide kadar konmuş BÜTÜN kilit günleri (devirli = devirsiz
+  ölçütü: devir 31.12'de yapıldıysa sonradan geri alma / kaldırma devri geri almaz). Bir bağın L_b'si iki okumada farklıysa o cari tanımsız (C13.4 (11) düzeni — bakiye, belge dışı göstergeler yazılmaz); neden
+  "KULLANICIYA SORULMALI SK-65 (§46 Y34-6 (d))".
+- **Y34-7 — S-SUR-1 = B (KULLANICI 27.11 16:16 "önerilerini uygula açık sorulara"):** POS ile alınmış tahsilatın (kısmi) iadesi AYRI borç kalemi DEĞİLDİR: iade edilen tahsilatın tutarı o kadar azalır; tahsilatın kapattığı kalem
+  (bağlıysa hedef fatura, bağsızsa S2 sırasıyla kapattığı kalem) o kadar KENDİ vadesiyle yeniden açılır; bakiye ve toplam iade kadar artar (A ile aynı). Kâhinin dilinde tahsilatın tutarını değiştiren / kısmi iade eden adım YOK
+  (Düzenle yalnız elle Borç / Alacak'ta) → **kodlanmaz, DENENMEYEN**; önerilen dil eki (ana oturumun / sürücünün işi — SONRAYA): `tahsilat_iade {tahsilat: <tahsilat adımının id'si>, tutar, tarih}` = tahsilatın tutarı − tutar
+  (kendi tarihinde, bağı aynen). Not (girdi): programın POS İşlemleri › İade yolu ölçümde ayrı kalem veriyordu — kâhin karar metnine göre (B).
+- **Y34-8 — §2 senaryo girdileri (VAR OLAN adımlarla; yeni dil adımı YOK):** (a) carinin İKİNCİ (sonra yazılan) şüpheli kaydını silen `supheli_sil` (S-DKM2-3 = C / Y33-3 SUS AYNEN — elle senaryoda iki kayıttan sonrakinin
+  silinmesi; ilk kayıt yerinde kalır); (b) `mahsup {fatura: <alış faturası>, karsi: <aynı carinin satış faturası>}` = Mahsup Et'in ALIŞ faturasının kartından açılması (sürücünün eşlemesi: form `fatura`'nın kartından, karşı belge
+  `karsi`) — kâhinin hesabı simetrik (iki bağ aynı; Y34-4 sınırı iki belgede); bugünkü "türü yanlış" reddi bu yön için KALKAR.
+- **Y34-9 — kural seti / eski kurallar:** yeni yolların hepsi `k250`; `--kural 2.4.9` ve öncesi bayt bayt aynı (G3'te denetlenir).
+
+### KULLANICIYA SORULMALI (bakım 34 — yorum aşaması; son hâl kanıt bölümünde)
+- **SK-64 (PARA — ders 43; UÇ; S-DKM2T3-1'in komşusu):** Değersiz Alacak yazılmış caride cariye yapılmış Ödeme satırının SİLİNMESİ ya da elle Alacak satırının tutarının ARTIRILMASI cariyi eksiye götürüyorsa? A: aynı kural
+  (reddedilsin) / B: kabul (kararlar fatura / Borç Yaz / taksit kartı diyor) / C: uç durum böyle kalsın (BİLİNEN SINIR). Kâhin SUS. (Sayılı örnek kanıt bölümünde.)
+- **SK-65 (KAPAMA — ders 43; UÇ; S-T4-1-K-İ'nin sınırı):** kilit kaldırılıp ya da geri alınıp sonra yeniden İLERİ konunca, eski kilidin günü 'bağın tarihinden önceki son kilit günü' sayılsın mı? A / B / C (kanıt bölümünde
+  sayılarla). Kâhin SUS.
+
+### Kurallar (bakım 34 kod commit'i `df95c17b` (model); öz test `8a1fa55f`; yorumların `model.py`'deki karşılığı)
+- `_dkm2_2` (Y34-1 … Y34-3): adım türü + hedef → (cari, tür): `fatura_iptal` / `iade` / `fatura_duzenle` (fatura), `hareket_sil` / `hareket_duzenle` elle Borç (ret türü), `hareket_sil` Ödeme ve `hareket_duzenle`
+  elle Alacak (SK-64 türü), `kart_sil` (ret türü); koşul ΣD > 0 ∧ B' < 0 ∧ B' < B (adımın sonucunda, S155'ten önce — `_s145_adim`); ret → durum geri alınır, `adim:<id>:neden` = "S-DKM2-2"; SK-64 → `sus_dkm`
+  iki dünya. 'Değersiz yüzünden' (B' + ΣD ≥ 0) koşulu ve SK-61 / SK-62 SUS'ları KALKTI. Mutantlar 408 / 409 (bakım 33), 413 (S-M2T2-1 B — koşul geri gelir), 414 (S-M2T2-2 B), 417 / 418 / 419 (S-DKM2T3-1 B),
+  420 (SK-64 SUS yok).
+- `mahsup` (Y34-4, Y34-8 (b)): `fatura` alış ise roller yer değiştirir (formun açıldığı fatura); `k250`'de adım anında `belge250` (kontroldeki `fatura:<ad>:acik` ile aynı hesap) ile satış ve alış açığı —
+  tutar > birinden → RET, neden "S-KSEML-1"; cari tanımsızsa (C13.4 (11) / belge tanımsız) `sus_dkm` "Y34-4" (kâhinin sınırı); şüpheli kayıtlı caride kabulse Y33-5 SUS'u aynen. Mutantlar 421 (sınır yok), 422 (yalnız satış).
+- `donem_kilitle` + `_zincir250` / `_zincir250_ii` / `_lb` (Y34-6): `_kilit_zincir` (kaldırma boşaltır, ilk kilit / geri alma yeniden başlatır, ileri alma ekler), `_kilit_tum` (bütün kilit günleri — SK-65 okuma (ii));
+  `_lb(Z, d)` = max {z ∈ Z : z < d} (mutant 400: ≤). Bakım 32'nin mutantları 397 / 398 `_zincir250`'de aynen; mutant 424: yalnız güncel kilit.
+- `_alacak_govde250` (Y34-6 (b)): tek L yerine halka listesi — her halka L_i için `_m28_adaylar` (bakım 32'nin > L bağ / iade seçimi, ayrı işlev) ve L_b = L_i olan bağ varsa `m28 {"haric", "Z": Z[:i],
+  "kesim": L_i}` ile özyinelemeli alt hesap (alt halkalar orada kendi L'leriyle kırpılır); `sinir28` = [{"L", "Z", "cap"}]; `_m28_sinir` bağın L_b'sine göre halkayı seçer; S255 bağı ve iade bağı aynı. Tek halkada
+  bakım 32'nin hesabı birebir (G3: eski kurallar ve 2.5.0'da kilitli eski senaryolar DEĞİŞMEDİ). SK-65: `_sk65_bag` — carinin kilit kuralına girebilecek her bağının (alacak + borç tarafı) etkin L_b'si iki okumada
+  farklıysa `neden` (C13.4 (11) tanımsız cari). Mutant 425: SK-65 SUS yok.
+- `_borc_tarafi_250` ve `_net_satirlar` (Y34-6): aynı halka düzeni (net görünümde `kesim` + `Z` ile özyinelemeli; SK-60 denetimi halka başına).
+- SK-63 (Y34-5): yalnız neden metni. Mutant 423 (Y34-8 (a)): `supheli_sil` carinin İLK kaydını siler.
+- `--kural 2.4.9` / 2.4.6 / 2.4.5 / `--legacy`: kural yolları değişmedi (G3 481/481 bayt bayt); `mahsup`'un rol değişimi dil düzeyinde (eski senaryolarda alıştan Mahsup Et yok).
+
+### C8am Nasıl bozulur? (bakım 34 — senaryolarla birlikte yazıldı)
+| # | Bozulma | Senaryo / mutant |
+|---|---|---|
+| Z352 | 'Değersiz yüzünden' koşulu kalır — B' + ΣD < 0 iken iptal / iade kabul (ya da SUS) | d73 E1 / E1B / E11, d69 B8 (413) |
+| Z353 | Düzenle ile tutar düşürme kabul | d73 E2, d69 B12 (414) |
+| Z354 | Artış / eksiye götürmeyen azalış reddedilir | d73 E2B / E2C / E5 |
+| Z355 | Borç Yaz silme / azaltma kabul | d73 E3 / E4 (417 / 418); rastgele s1 2 / 3 / 5 / 7 / 10 (G3 neden ayrımı) |
+| Z356 | Kendi borcunu taşıyan kartın silinmesi kabul | d73 E7 (419) |
+| Z357 | Değersiz'siz caride kural bağlar / Değersiz silindikten sonra bağlar | d73 E6 / E10 |
+| Z358 | Ödeme silme / Alacak artırma için değer uydurulur | d73 E8 / E9 (420 — SUS kuralı) |
+| Z359 | İkinci şüpheli kaydın silinmesinde yanlış kayıt silinir | d73 E13 (423) |
+| Z360 | Mahsup Et kapanmış faturaya / açığı aşan tutarla kabul | d71 M, d74 N1 / N4 / N7 (421) |
+| Z361 | Mahsup Et sınırı alış tarafını görmez | d74 N3 / N5 (422) |
+| Z362 | Alış kartından açılan Mahsup Et reddedilir / ters işlenir | d74 N2 / N3 |
+| Z363 | Kilit ileri alınınca bağ madde 24'e döner | d75 k2 (T, F, MH) (424); öz test §12 (e) |
+| Z364 | Geri alınan / kaldırılan kilit kural taşır | d75 k3 / k5 |
+| Z365 | Zincirin iki okumalı yerinde değer uydurulur | d75 k4 (425 — SUS kuralı); G k4'te yazılır (cari başına) |
+| Z366 | Önce kabul edilen Mahsup Et sonra kilit sınırını görmez | d75 MH (411 — bakım 33'ün mutantı artık bu senaryoda dişli: S-KSEML-1 d71 M'nin kilit kırpmasını kaldırdı) |
+| Z367 | Saf hesapla ayrışma (zincir, Mahsup Et sınırı, S-DKM2-2 ailesi) | öz test §12 (b) saf zincir, §13, §14 |
+
+### C10am Mutantlar (bakım 34; `oz-test.py` DEĞERLE)
+- 413 / 414 YENİDEN TANIMLANDI (bakım 33'te SK-62 / SK-61 SUS kuralı → S-M2T2-1 / S-M2T2-2 B), DEĞERLE; 417–419, 421–424 DEĞERLE; 420 (SK-64) ve 425 (SK-65) SUS kuralı (öz testin SUS kümesine eklendi; 413 / 414 kümeden çıktı).
+  Ayrı koşu (`kc34-arac/yeni-mutant.py`, iki TZ): **11/11** (ilk yakalayan: 413 d69 `b8i:durum`, 414 d69 `b12e:durum`, 417 d73 `e3s`, 418 `e4e`, 419 `e7s`, 420 `e8s`, 421 d71 `k1:fatura:MF3:acik`, 422 d74 `n3m`,
+  423 d73 `k1:cari:E13:bakiye`, 424 d75 `k2:fatura:TF2:acik`, 425 d75 `k4:fatura:TF:acik`). Mutant 411 (bakım 33) öz testte artık d75 MH ile yakalanıyor (`k1:hareket:mb:kalan`).
+
+### Senaryolar (bakım 34)
+- **yeni `d73-c5c-m2t2-degersiz-eksi-degisiklik`** (bugün 15.10.2026; 15 cari; 53 elleBeklenen + 10 elleYok + 3 elleBelirsiz): taban girdinin örneği AYNEN (F 2.900 + Borç 3.400 · 17.09 bağlı 2.876,45 · Şüpheliye Al 3.000 ·
+  Değersiz 3.000 = 423,55). E1 S-M2T2-1'in kendi örneği (05.10 avans 3.000 → iptal RET, −2.576,45) · E1B aynı + iade · E2 S-M2T2-2'nin kendi örneği (2.900 → 100 RET, 423,55) · E2B azalış eksiye götürmüyor (323,55) · E2C artış
+  (523,55) · E3 S-DKM2T3-1'in kendi örneği (Borç 3.400 silme RET, 423,55) · E4 3.400 → 100 RET · E5 3.400 → 3.000 kabul (23,55) · E6 Değersiz'siz cari (Borç silme kabul, −3.100) · E7 kendi borcunu taşıyan kart silme RET (3.300) ·
+  E8 / E9 SK-64 SUS · E10 Değersiz silindikten sonra azaltma kabul (3.223,55) · E11 eski SK-62 alanında iade RET (−576,45) · E13 §2: iki kayıttan SONRA yazılanın silinmesi (Y33-3 SUS, bakiye 3.300 yazılır).
+- **yeni `d74-c5c-kseml-mahsup-acik-siniri`** (bugün 15.01.2027; 7 cari; 35 + 4): N1 S-KSEML-1 kilitsiz (RET), N2 alış kartından kabul, N3 alış kartından RET (alış bağsız ödemeyle kapanmış), N4 satış açığı 300 (300,01 RET / 300
+  kabul), N5 alış açığı 200 (250 RET / 200 kabul), N6 bağlı tahsilatla kısmen kapalı (600 kabul), N7 ölçüm anı (sonra tarihli ama önce yazılmış bağsız → RET).
+- **yeni `d75-c5c-kilit-ileri-zincir`** (bugün 15.01.2027; 4 cari; 5 kontrol; 85 + 13 + 3): T S-T4-1'in tohum 11 eşdeğeri (d66 T AYNEN), F EK-2B madde 28 F1 / F2 / F3, G bağsız, MH Mahsup Et → geriye tarihli bağsız → kilit;
+  k1 31.12 · k2 İLERİ 10.01 (= k1 — S-T4-1-K-İ = A: 280,00 / 1.245,40) · k3 GERİ 30.06 (madde 24: 408,00 / 1.117,40 — S-T4-1-K = A) · k4 İLERİ 10.01 (SK-65 SUS — T / F / MH tanımsız, bakiyeler ve G yazılır) · k5 kaldırıldı (madde 24).
+- **değişen ESKİ elle tablolar:** d69 B8 (SK-62 SUS → RET, bakiye −576,45) ve B12 (SK-61 SUS → RET, bakiye 423,55); d71 M (S-KSEML-1 = A — kararın örneği AYNEN: Mahsup Et RET; k1 / k2 / k3 MF1 0, mb Kalan 10.000,
+  MF3 10.000, MA 10.000, bakiye 10.000, gecikmiş 0). Elle tablolar karar metinlerinden ve §46'dan, kâhin koşulmadan (üreteç `docs/kanit/2026-11-28/kc34-arac/uret-elle.py`, commit `d46c402b` — kural kodu `df95c17b`'den
+  ÖNCE). **İlk kâhin koşusunda 370 elle denetimin HEPSİ tuttu (elle hesap düzeltmesi YOK).**
+- Eski elle senaryoların ADIMLARI değişmedi (d69 / d71 yalnız elle tablosu).
+
+### Dil ekleri (/3, bakım 34)
+- Yeni dil adımı YOK. `mahsup {fatura, karsi}`: `fatura` artık satış YA DA alış (formun açıldığı fatura), `karsi` karşı belge. `donem_kilitle` sırası (ileri / geri / kaldır) kilit zincirini kurar (Y34-6 (a)).
+
+### SÜRÜCÜ İÇİN (kâhin tarafı; sürücüye DOKUNULMADI)
+- `adim:<id>:neden` = "S-DKM2-2" artık `fatura_duzenle`, `hareket_sil` (elle Borç), `hareket_duzenle` (elle Borç), `kart_sil` adımlarında da (ret sınıfı aynı); = "S-KSEML-1" `mahsup` reddinde (açık aşıldı). Programın ret
+  kodu / iletisi bu sınıflara eşlenmeli (ileti metni denetlenmez).
+- `mahsup {fatura: <alış>, karsi: <satış>}` (d74 N2 / N3): sürücünün bugünkü eşlemesi formu `fatura`'nın kartından açıyor (offsets POST'u `fatura`'ya) — alış faturasının kartından Mahsup Et'e karşılık gelir; programın bu yönü
+  kabul edip etmediği ana oturumun koşusunda görülür.
+- Değişen anahtarlar: d69 B8 / B12, d71 M ve rastgele s1 tohum 2 / 3 / 5 / 7 / 10 (Değersiz'li caride elle Borç silme RET ve sonraki göstergeler — G3 neden ayrımı); d72 belirsiz metni.
+- **POS iadesi (S-SUR-1 = B) için dil adımı YOK — DUR (görev metni §2 son satırı):** önerilen ek `tahsilat_iade {tahsilat: <tahsilat adımının id'si>, tutar, tarih}` (tahsilatın tutarı iade kadar azalır, bağı aynen; kapattığı
+  kalem kendi vadesiyle yeniden açılır); sürücü eşlemesi (POS İşlemleri › İade) ve kâhin kuralının kodu bu ekten sonra — ana oturumun kararı.
+
+### C12am DENENMEYEN (bakım 34; neden)
+- POS iadesi (S-SUR-1 = B): dil adımı yok (yukarıda) — kural yazıldı, kodlanmadı.
+- Düzenle ile carinin değiştirilmesi ve SMM / alıştan iade belgelerinin Düzenle'si (S-M2T2-2 sözü): dilde yok.
+- Tahsilatlı kartın silinmesi (dil `kart_sil` yalnız tahsilatsız kart) ve Mevcut Borç kartının silinmesi (bakiye değişmez — kural bağlamaz; elle senaryo yok).
+- Mahsup Et: şüpheli kayıtlı caride sınır (kod: sınır önce, kabulse SUS), açığı tanımsız caride SUS (elle senaryo yok), taksitli fatura (dil reddi), kilitli dönemde netleşmiş belgeye.
+- Kilit zinciri: üç ve daha çok halka (elle yalnız iki); alış tarafında (S68) ve kart tahsilatı / iade bağında zincirli elle senaryo yok (yalnız tek kilitte d66 / d71); rastgele m28'de kilit ileri alınmıyor — öz test §12 (e)
+  yalnız "bütün bağlardan sonraya" ileri alma (iki halkanın arasına düşen bağ yalnız elle d75).
+- S-DKM2-2 ailesi rastgele dizide yalnız rastgele s1'in kendiliğinden ürettiği 5 Borç silmesiyle (üretici iptal / iade / Düzenle / kart silme + Değersiz üretmiyor).
+- Program koşulmadı (görev — yapım aşaması listesinin üretici komutu dışında).
+
+### SONRAKİ SÜRÜME (20.11 kuralı — programı / kullanıcıyı etkilemeyen iç hususlar)
+- `uretici.py --tur m28`'e kilit İLERİ alma ve geri alma adımları (zincirin rastgele sırada saf denetimi); `--tur m2`'ye iptal / iade / Düzenle / kart silme + Değersiz (bakım 33'ten).
+- G3 aracının mekanik sayacı (sınıflama ayrı araçla — g3-sinif + g3-neden); d64 / d65 dosya adlarındaki 'sus'; öz test §12 (a)'nın borç tarafı (bakım 32'den).
+
+### C0am Değişen eski beklentiler (G3; taban `t251-kseml` = 42a1a74c ↔ bakım 34 kâhin çıktısı (kod `df95c17b`), `2.5.0`; eski kopyanın BÜTÜN elle senaryoları (126) + rastgele s1 / ux18 tohum 1–10 × 120; `kc34-arac/g3.py` + `g3-neden.py` + `g3-sinif.py`, iki TZ)
+- Üretici 20/20 aynı dizi; eski elle senaryoların adımları DEĞİŞMEDİ; `--kural 2.4.9` / 2.4.6 / 2.4.5 (/1 /2 için 2.4.4): **481/481 bayt bayt aynı**.
+- 2.5.0: 146 senaryo · eski 84.071 denetim · yeni 84.158 · değişen 127 · kalkan 7 · yeni 94 · yalnız etiketi değişen 25 · belirsiz farkı 2 → **255 satırın 255'i sınıflandı, BEKLENMEYEN 0**: S-M2T2-1 = A — d69 B8 9;
+  S-M2T2-2 = A — d69 B12 7; d69 belirsiz 1; S-KSEML-1 = A — d71 M 26; SK-63 = C — d72 belirsiz metni 1; **S-DKM2T3-1 = A — rastgele s1 tohum 2 / 3 / 5 / 7 / 10: 211** (her birinde TEK adım: Değersiz'li caride eksiye götüren
+  elle Borç silmesi — s1-2 s098, s1-3 s024, s1-5 s057, s1-7 s108, s1-10 s075 — RET; sonraki "Silinenler'den geri yükle" adımı (s1-3 s094, s1-5 s073, s1-10 s090) silinmemiş kaydı bulamayıp RET; değişen kalan / takvim /
+  Vade Takip anahtarları bunların sonucu). **Neden ayrımı** (`g3-neden.py`): eski kâhin, bu adımlar ve onlara başvuran SONRAKİ geri yükleme çıkarılmış senaryoyla koşulunca yeni kâhinle — o adımların kendi `adim:`
+  anahtarları dışında — değer + etiket + belirsiz kaydıyla **bayt bayt aynı (5/5)**; her adım türü ve koşuluyla S-DKM2T3-1 sınıfında (ΣD > 0, eski kâhinde sonra bakiye < 0 ve < önce). Döküm UTC ↔ Europe/Istanbul aynı.
+- Açıkça: g3-sinif.py'nin İLK hâli anahtarı ilk ":"de kesiyordu (ayrıştırma hatası) ve B8 / B12'nin kalem adlarını (FB8, b-b8, b-b12) saymıyordu; rastgele s1 sınıfı (S-DKM2T3-1) G3'ün İLK koşusundan SONRA, neden
+  ayrımı aracıyla eklendi (yorum tablosu bu sınıfı "eski senaryolarda beklenmiyor — G3 sayar; çıkarsa S-DKM2T3-1 ile" diye önceden yazmıştı). g3-neden.py'nin ilk hâli "bağımlı adım"a carinin ÖNCEKİ adımını (s1-7 s049) da
+  alıyordu — yalnız sonraki adımlara daraltıldı.
+
+### Eski kâhin kırmızısı (yeni / değişen elle tablolar d69 + d71 + d73–d75; eski kâhin `t251-kseml`, `kc34-arac/elle.py --kirmizi-bekle`, iki TZ aynı)
+- **83/370 kırmızı:** d69 6 (B8 / B12 SUS — durum ve bakiye yazılmıyordu), d71 9 (M — Mahsup Et kabul, MF3 / MA / mb / gecikmiş), d73 27 (E1 / E1B / E2 / E11 SUS, E3 / E4 / E7 kabul, E8 / E9 değerle), d74 16 (sınırsız Mahsup Et;
+  alış kartından "türü yanlış" RET), d75 25 (k2 madde 24 — 9; k4 değerle — 13 + 3 belirsiz). **Kırmızısı OLMAYAN (287):** kararla aynı kalan yerler — d73 E2B / E2C / E5 / E6 / E10 / E13, d74 N6, d75 k1 / k3 / k5 ve G, bütün bakiyeler
+  (S-KSEML-1 ve zincir bakiyeyi değiştirmez).
+
+### Yapım aşaması listesi
+- Kendi kopyada (not defteri `kc34-b34/yapim/` — `git archive HEAD` (docs/kanit hariç) + `node_modules` KOPYALANDI, bağlanmadı, ders 29) `kos.mjs --yapim-asamasi-yaz --mutasyonsuz` (UTC, `HUKUK_LICENSE_URL=http://127.0.0.1:9`;
+  211 sn; kanit.mjs hükmü "BELİRSİZ — özet satırı tanınmadı": koşucu TAP özeti yazmıyor, çıkış 0, liste yazıldı). Yeni dil adımı olmadığından bütün senaryolar listede. **ESKİ (`t251-kseml`) LİSTEYLE FARK: 498 → 577 —
+  yeni 99, kapanan 20, değeri değişen 0** (yeni: d69 8, d71 1, d73 41, d74 5, d75 44; kapanan: d71 20; paket etiketi AYRIŞTIRILMADI 85 + 20, "Ç5-B tur 2" 14; `kc34-kanit/kc34-yapim-fark.txt`). Liste ayrı commit'te
+  (`48a79f8f`). İçerik programla KARŞILAŞTIRILMADI (ana oturumun işi). Not (açıkça): üretici günlüğü program değerlerini de yazar — günlükten yalnız mekanizma satırları (liste mutasyonları "YAKALANDI") okundu, değerler okunmadı;
+  kâhinin kuralı ve elle tabloları bu koşudan ÖNCE commit edildi (`df95c17b`, `d46c402b`), koşudan sonra kurala / elle tabloya dokunulmadı. Günlük depoya alınmadı.
+
+### Kanıt (bakım 34; iki saat dilimi; kâhin kodu `df95c17b`, öz test `8a1fa55f`, araçlar `d443559a` / `b0574fe` (diş aracı); `docs/kanit/2026-11-28/kc34-kanit/`, araçlar `kc34-arac/`)
+- oz-test **17.255/17.255** (UTC ve Europe/Istanbul; çıktılar başlık dışında bayt bayt aynı; bütün mutantlar 200–425 yakalandı; §12 M28 804, §13 S-DKM2-2 24 adım, §14 S-KSEML-1 12 adım) · yeni / yeniden tanımlanan mutantlar ayrı koşu
+  **11/11** (iki TZ) · elle d69 + d71 + d73–d75 **370/370** (iki TZ; ilk koşuda da 370/370) · ESKİ kâhinde **83/370 kırmızı** · G3 **BEKLENMEYEN 0** (eski kurallar 481/481 aynı; neden ayrımı 5/5) · ileri kilit değişmezinin dişi
+  (`kc34-arac/ileri-kilit-dis.py`, iki TZ): yeni kâhin 16 kontrolde fark 0, mutant 424'te 11 / 16, eski kâhinde (d75 hariç) 10 / 14 · tam mutasyon taraması (`kc34-arac/mutasyon-tara.py` — bütün elle senaryolar × kuralları + rastgele
+  c5c / m28 tohum 1 × 120; 131 dosya) **390/390** (iki TZ ayrı arka plan işi, her biri 3.600 sn sınırla — ~518 sn; döküm başlık dışında aynı) · yapım aşaması listesi 498 → 577.
+- Ara koşular (açıkça): öz testin UTC ilk koşusu 17.254/17.255 (§13'ün saf dünyası gerçek dünyada REDDEDİLEN önceki iptali kabul ediyordu — d69 b14i2; öz test düzeltildi, kâhin ve elle tablo DEĞİŞMEDİ); elle ve yeni mutantların ilk
+  denemeleri kanıtsız (kilitli) koşuldu; G3 sınıflamasının ve neden ayrımının ilk hâlleri yukarıda (C0am).
+- Not (açıkça): ilk iki keşif koşusu (elle, yeni mutant) yük 4'ün üstündeyken (5,6 / 5,2 — başka oturumların yükü) beklemeden başlatıldı; sonraki koşularda bir kez beklendi (araya kod işi girerek), birkaçı yine 4,3–5,6 yükte koşuldu.
+  Okuma komutları kilitsiz koşuldu. Mutasyon taramaları görev metninin "ön planda" sözüne karşın arka plan işi olarak başlatıldı (iki TZ ayrı işler, kendi sınırlarıyla — ders 55); rapor ikisi de bittikten sonra yazıldı.
+
+### KULLANICIYA SORULMALI (bakım 34 — son hâl; ikisi de UÇ, toplu)
+- **SK-64 (PARA — ders 43; UÇ; S-DKM2T3-1'in komşusu):** Değersiz Alacak yazılmış caride cariye yapılmış Ödeme satırının SİLİNMESİ ya da elle Alacak satırının tutarının ARTIRILMASI cariyi eksiye götürüyorsa ne olsun?
+  Örnek (d73 E8): taban (423,55) · 20.09 bağsız tahsilat 1.000 (−576,45) · 21.09 Ödeme 500 (−76,45) · Ödeme satırı silinir → −576,45. (d73 E9): taban · Alacak 100 (323,55) · Alacak 100 → 1.000 → −576,45.
+  **A (öneri):** aynı kural — reddedilsin (bakiye −76,45 / 323,55 kalır; S-DKM2T3-1'in gerekçesi "borcu düşüren kayıt değişikliği Değersiz yazılmış alacağı eksiye çevirir"); **B:** kabul (kararlar fatura / Borç Yaz / taksit kartı
+  diyor — bakiye −576,45); **C:** uç durum böyle kalsın (BİLİNEN SINIR — kâhin susar; sayılar B ile aynı). Yaygın programlarda: belgesi okunmadı.
+- **SK-65 (KAPAMA — ders 43; UÇ; S-T4-1-K-İ'nin sınırı):** kilit GERİ alınıp (ya da kaldırılıp) sonra yeniden İLERİ konunca, eski kilidin günü "bağın tarihinden önceki son kilit günü" sayılsın mı? Örnek (d75 T — S-T4-1'in
+  tohum 11 eşdeğeri): kilit 31.12 → 30.06'ya geri → 10.01'e ileri; 06.01'deki bağlı tahsilat 128: **A (öneri):** sayılmasın — geri alma / kaldırma o dönemi açar, zincir yeniden başlar (S-T4-1-K = A "kaldırılınca kural kalkar"
+  ile aynı çizgi): bağın sınırı 30.06, fatura 01.12'de doğduğu için kural yok → 408,00 / 1.117,40, gecikmiş 408; **B:** sayılsın — bugüne dek konmuş bütün kilit günleri (31.12 korunur) → 280,00 / 1.245,40, gecikmiş 280;
+  **C:** uç durum böyle kalsın (BİLİNEN SINIR — kâhin susar; bakiye her seçenekte 1.525,40). Yaygın programlarda: belgesi okunmadı.
+- **Değerlendirmeye (soru değil; BAŞ MİMAR):** Y34-4 — Mahsup Et sınırı İKİ belgenin açığında (alış tarafı S68 = A ile; d74 N3 / N5) ve ölçüm anı ADIMIN anı (d74 N7: geriye tarihli Mahsup Et, sonra tarihli ama önce yazılmış bağsız
+  tahsilat → RET); Y34-1 … Y34-3 — bütün Değersiz-eksi retleri tek neden sınıfı "S-DKM2-2"; Y34-6 (b) — halka başına L_b itibarıyla açık kısım (alt halkalar kendi L'leriyle) — tek kilitte bakım 32 aynen; §1.7 (S-SUR-1 = B) —
+  dil adımı yok, kodlanmadı (ölçüme göre programın POS iadesi bugün ayrı kalem veriyor — karar B; kâhin dil eki olmadan denetleyemez).
+
+
+## 47. 2.5.2 — Cari kâhini bakımı 35: Gider Ödemesi (S-PG-1 … S-PG-8 = A, S-PG-9 = B — G1 … G11), POS iadesi (S-SUR-1 = B — dil eki), SK-63 = C (Tablodan Aktar özeti SUS), S-K3-2 = A (kilit zinciri), S-K3-1 = A, S-KLDK-2 = A (kilitten sonra bağlı iade), S-SUR7-1 = A, S-GRT-1 = A (03.12.2026; girdi `docs/devir/2.5.2-DEVAM/kc35-kararlar.md`; kodu görmeyen AYRI el; muhasebe kâhini bakımı 15 ile aynı toplu bakım) — kural seti `2.5.0` = §13 + … + §46 + bu bölüm
+
+Bu bakım girdinin §1.1–§1.8'ini işler (§4 dil eki yetkisiyle). §13–§46'nın öbür kuralları DEĞİŞMEZ. `--kural 2.4.9` (ve 2.4.6 / 2.4.5 / `--legacy`) AYNEN (yeni yolların hepsi `k250`; yeni dil adımları eski
+senaryolarda yok). **Bu bölümün ilk commit'i yalnız YORUMDUR (ders 40 — önce kural, sonra kod); senaryo / elle beklenen, kural kodu, mutant ve kanıt sayıları sonraki commit'lerde eklenir.**
+
+### C00am Temiz oda (bakım 35)
+- **Girdi (tek yeni karar kaynağı):** `docs/devir/2.5.2-DEVAM/kc35-kararlar.md` — §0 (dayanaklar AYNEN), §1.1 (S-PG-1 … S-PG-9 seçilen şıklar + G1 … G11 + Gider Türü listesi + senaryo önerileri), §1.2 (POS iadesi, BAŞ MİMAR
+  KARARI 03.12: dil eki), §1.3 (SK-63 = C), §1.4 (S-K3-2 = A), §1.5 (S-K3-1 = A), §1.6 (S-KLDK-2 = A), §1.7 (S-SUR7-1 = A), §1.8 (S-GRT-1 = A), §3 (girmeyenler), §4 (dil eki yetkisi). OKUMA KURALI: soru
+  metinlerindeki "BUGÜN: …", "program bugün …", "ölçüldü", "2.5.1 kodunda …", "ajan ölçtü", "ajanın TÜRETTİĞİ değerler" cümleleri programın ÖLÇÜMÜDÜR — kural kaynağı SAYILMADI; kural seçilen şıktır (ve ana
+  oturumun KURALLAR özeti G1 … G11). Kararın örnek sayıları (S-K3-2'nin 280,00 / 1.245,40'ı dahil) elle YENİDEN hesaplandı.
+- **Birlikte okunan:** CLAUDE.md, `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md`; bu dosyanın başlıkları, §44 / §45 / §46 (bütünü), 'POS', 'Excel', 'Alacak Yaz', 'avans', 'iade', 'Mahsup Et', 'Tablodan Aktar' geçen
+  bölümler (aramayla); `model.py` (`odeme`, `tahsilat`, `borc`, `hareket_sil`, `hareket_geri_yukle`, `hareket_duzenle`, `donem_kilitle`, `_zincir250`, `_zincir250_ii`, `_lb`, `_m28_adaylar`, `_sk65_bag`,
+  `_borc_tarafi_250`, `_avans_kalemleri250`, `iade`, `_s234_plan`, `aktar`, `kart_ac`, `bakiye`, `kos`, kontrolün avans kalemi, SK-63 susması, `MUTASYONLAR` sonu), `oz-test.py`, `senaryolar/` d66 / d72 / d75,
+  `kos.mjs` (yalnız eşleme görmek için — koşulmadı, değişmedi). Muhasebe kâhininin README'si (bakım 14, K-D 2, K-D 3 — kâhinin öbür yarısı; cari kurallarına kaynak SAYILMADI).
+- **Okunmayan:** `server/**`, `client/**`, `bulut/**`, `packaging/**`, `tools/**` (yalnız `kanit.mjs` çalıştırılır), programın `test/*.test.mjs`, `test/e2e/`, `test/mutabakat/`, `test/bagimsiz/muhasebe-surucu/`, öbür
+  kâhinler (WhatsApp dahil), `YAPIM-ASAMASI.json` / `BILINEN.json`, `docs/2.5.0-IS-LISTESI*` / `2.5.1-IS-LISTESI*` / `2.5.2-IS-LISTESI*`, `docs/devir/**` (girdi ve kendi raporum dışında), `docs/erp/*-TASARIM.md`,
+  başka ajanların `docs/kanit/**` dosyaları, git geçmişinin içeriği. Program koşulmadı.
+
+### Kâhinin BUGÜNKÜ (taban `t252-kc35-taban` = bakım 34 ucu) okuması — bu alanda (açıkça)
+- **Gider Ödemesi:** dilde YOK. `odeme` bağsız ödeme (borç tarafı kuyruğunda S2 sırasıyla; artanı "Verilen Avans" kalemi — C17 / S96: takvim / Vade Takip / projeksiyon kalemi, etiket "Tahsil Edilecek Borç").
+  Ödeme düzeltmesi dilde YOK (`hareket_duzenle` yalnız elle Borç / Alacak). Ortak örnekte bugün: bakiye 9.000, avans kalemi 9.000 (girdinin "Bugün" cümlesiyle aynı — ölçüm değil, kâhinin hesabı).
+- **POS iadesi:** dilde YOK; §46 Y34-7 kuralı yazılı, kodlanmamış (DENENMEYEN). `tahsilat` yolu yalnız `nakit` / `havale` (POS yolu yok).
+- **SK-63:** `_tyk` tüketiminde Tablodan Aktar kartı karta girmiş kalemi tüketirse cari tanımsız ("BİLİNEN SINIR … SK-63"); ama `aktar` adımının özeti (`adim:<id>:olusan / tasinanAdet / tasinanTutar / kapsanan /
+  atlanan`) her durumda yazılıyor (d72 `xta`).
+- **S-K3-2:** §46 Y34-6 (a): GERİ almada Z = [tarih] — geri alınmamış eski kilit günü (31.03) de zincirden düşüyor → 15.05 bağında L_b yok → madde 24 (B: TF2 408,00 / Borç 1.117,40).
+- **S-K3-1:** d75 MH k1: MHA 0, MHF3 0, Borç kalan 10.000 (A) — kâhinin okuması.
+- **S-KLDK-2:** `iade` yazıldığı anda asıl faturayı içine alan Mevcut Borç kartını küçültür (S234 — §36 Y24-3 / Y24-4), kilitten bağımsız; S234 küçülmesi olan iade Y32-4'ün > L bağ kümesine girmez (`_m28_adaylar`
+  "S234 küçülmesi olmayan"). Kararın örneğinde bugün (kâhinin kendi koşusu, kc35 deneme): k1 SKF2 açık 300, gecikmiş 300, kart toplam 300 / kalan 300 / ödenen 0 — B ile aynı aile.
+- **S-SUR7-1:** Excel / Sheets'ten yüklenen taksit kartı dilde YOK (Tablodan Aktar `aktar` var; onun "önceden ödenen"i kartın tahsilatları — tarihli tahsilat adımları). Kâhinde kartın "Excel'de ödenmiş" kısmı için
+  tarih alanı / hareketi yok.
+- **S-GRT-1:** grup / tahsilat raporu (Grup Bazında Tahsilat ve Gecikme, Cari Bazında Tahsilat, Grup Özeti) toplamı kâhinde YOK.
+
+### Kural başına yorum (ders 40 — kararların sözü; kod yazılmadan ÖNCE; baş mimar kullanıcıya gösterir)
+| Madde (girdi) | Modelde bugün | Ne değişir | SUS'a dönen / SUS'tan çıkan | Eski → yeni beklenti; dayanak |
+|---|---|---|---|---|
+| 1.1 Gider Ödemesi (G1–G11) | dilde yok | Y35-1 … Y35-9: `odeme {gider: true, giderTuru}`, `odeme_duzenle`, `karsiligini_yaz`; çift TYK girdisinde birlikte çıkar | SUS'tan çıkan yok; yeni SUS: Y35-9 (ç) (iki okumalı alt durumlar) | eski senaryolarda yeni adım yok → değişmez; YALNIZ G8 etiketi: ödemenin avans kaleminin `label`'ı "Tahsil Edilecek Borç" → "Verilen Avans (Karşılığı Girilmedi)" (S-PG-6 = A) |
+| 1.2 POS iadesi (S-SUR-1 = B) | kural yazılı, dil yok | Y35-10: `tahsilat {yol: "pos"}` + `tahsilat_iade {tahsilat, tutar, tarih}` | yeni SUS: kilitli tahsilatın > L iadesi, sonraki bağsız alacak (Y35-10 (c)) | yok (yeni dil); dayanak §46 Y34-7 + girdi §1.2 |
+| 1.3 SK-63 = C | özet yazılıyor | Y35-11: SK-63 sınıfında `aktar` özetinin beş anahtarı SUS | **SUS'a DÖNEN:** d72 `adim:xta:olusan`, `adim:xta:tasinanAdet`, `adim:xta:tasinanTutar`, `adim:xta:kapsanan`, `adim:xta:atlanan` | değer → SUS; dayanak girdi §1.3 |
+| 1.4 S-K3-2 = A | Y34-6 (a) geri almada Z = [tarih] (B sayıları) | Y35-12: geri almada Z = [z ∈ Z : z < tarih] + [tarih] | SUS'a dönen / çıkan yok (SK-65 aynen) | yalnız "ileri → geri, geri alınmamış eski gün < yeni kilit" senaryolarında (eski elle senaryolarda yok — G3 sayar); dayanak girdi §1.4 |
+| 1.5 S-K3-1 = A | A (d75 MH k1) | yok | yok | **zaten var — §45 Y33-5 / §46 Y34-6 (d75 MH k1: MHA 0, MHF3 0, Borç 10.000)** |
+| 1.6 S-KLDK-2 = A | S234 küçülmesi kilitten bağımsız (B ailesi) | Y35-13: kilitten sonra kilitli dönemdeki faturaya bağlı iade, kartı küçültmez — Y32-4 / Y34-6 bağı | yeni SUS: iadeden sonra kilit kaldırılır / geri alınırsa (Y35-13 (b)); taksitli faturanın kendi kartı (Y35-13 (c)) | yalnız kilitli + kartlı + > L iade senaryolarında (eski elle senaryolarda yok — G3 sayar) |
+| 1.7 S-SUR7-1 = A | Excel kartı dilde yok | yok | yok | **kapsam dışı — tarih yok** (Excel / Sheets kartının "önceden ödenen" kısmı kâhinde tarihsiz / yok); DENENMEYEN |
+| 1.8 S-GRT-1 = A | rapor toplamı yok | yok (yalnız kural metni) | yok | kural Y35-14'te yazılı; senaryo ve dil eki AÇILMADI; DENENMEYEN |
+
+- **Y35-1 — Gider Ödemesi işareti ve Gider Türü (G1, G9; S-PG-1 = A, S-PG-4 = A, S-PG-7 = A) (KULLANICI):** dil eki `odeme {…, gider: true, giderTuru: "<ad>"}` (giderTuru isteğe bağlı — verilmezse
+  carinin varsayılanı; kâhinde varsayılanın değeri sayıları değiştirmez). Gider Türü listesi (S-PG-1 = A, girdi AYNEN): Kira, Elektrik Su ve Doğalgaz, İnternet ve Telefon, Kırtasiye ve Ofis Malzemesi, Yakıt ve Ulaşım,
+  Bakım ve Onarım, Danışmanlık Muhasebe ve Hukuk, Yemek ve İkram, Sigorta, Yazılım ve Abonelik, Temizlik ve Güvenlik, Maaş ve Personel, Reklam ve Pazarlama, Nakliye ve Kargo, Diğer Giderler. Hesabı (770 / 760 /
+  770.90) cari kâhininin işi değil (muhasebe kâhini bakımı 15). **RET (hiçbir satır yazılmaz; `adim:<id>:neden`):** cari türü Müşteri → "G9"; ödeme faturaya ya da iadeye BAĞLI (`fatura` alanı) → "G9"; listede
+  olmayan Gider Türü (Demirbaş, Banka Masrafları, POS ve Ödeme Kuruluşu Komisyonları ve öbürleri) → "S-PG-1"; tarihi ≤ güncel kilit → "G11". Çek / Senetle ödeme ve POS İadesi bu kâhinin `odeme` adımında yok
+  (çek / senet ödemesi dilde yok; POS İadesi ayrı adım — Y35-10) → işaret o adımlarda alan olarak YOK (S-PG-4 = A "kutu görünmez" — DENENMEYEN satırı). Mobil (S-PG-7 = A) kanal farkı kâhinde yok — aynı adım.
+- **Y35-2 — Karşılık tutarı (G2; S-PG-3 = A) (KULLANICI):** K = max(0, P − A); A = ödeme TARİHİNDE carinin açık "ödenecek" kalemlerinin toplamı = borç tarafı kuyruğunun (C13.4 (9) / C14.1) ödeme günü
+  SONUNDAKİ görüntüsünde (yalnız ödeme tarihine kadar tarihli kayıtlar; bu ödeme hariç) açık kalanların toplamı — alış faturası, elle Alacak, alacak yönlü Açılış, müşteriye iade geri ödemesi kalemi ("not:"). A adımın
+  ANINDA (o ana kadar girilmiş kayıtlarla) bir kez ölçülür ve kayıtta SABİT kalır (G6). Örnek (S-PG-3, girdi AYNEN): 01.10 Alacak Yaz 3.000; 16.10 ödeme 12.000 işaretli → A 3.000, K 9.000, bakiye 0.
+- **Y35-3 — Çiftin kuyruktaki yeri (G3, BM-PG-1; G4) (KULLANICI / BAŞ MİMAR):** karşılık (Alacak K) ile ödemenin K kadarı tek borç sırasının ve fatura kapamasının GİRDİSİNDE birlikte çıkar: kâhinde ödeme kuyruğa
+  ve bakiyeye NET (P − K = A) tutarla girer, karşılık hiç girmez (ikisinin bakiyeye net etkisi: +P − K = A — G3 "net etki kalan kısım kadar"); Kasa BRÜT P ile azalır (ödemenin kendisi). Kalan kısım (A) bugünkü bağsız
+  ödeme kuralıyla (C14.1 S2 — ödeme gününde) dağılır; yeni bağ türü YOK. Sonuç: tam gider ödemesinde (A = 0) bakiye değişmez, borç tarafında kalem yok → takvim / Vade Takip / projeksiyon / gecikmiş / hatırlatmada
+  kalem YOK (G4). Aynı gün Borç Yaz (carinin borcu) karşılığa DOKUNMAZ (A yalnız ödenecekler — Borç Yaz alacak tarafında). Sonradan girilen, ödemeden önceye tarihli alış faturası: A ve K kayıtta sabit → fatura açık
+  kalır, karşılık kapalı (girdinin senaryo önerisi AYNEN).
+- **Y35-4 — Silme / geri alma; karşılığın kendisi (G5) (KULLANICI):** `hareket_sil {hareket: <ödeme>}` çifti birlikte siler (Kasa P geri); `hareket_geri_yukle` birlikte döndürür. Karşılığın kimliği `<ödeme>:k`
+  (sürücü: ekstredeki karşılık satırı): `hareket_sil` / `hareket_duzenle` bu kimlikle → RET, neden "G5" (tek başına silinemez / düzeltilemez). Kilitli dönemdeki çift (ödeme tarihi ≤ L) silinemez → RET "G11";
+  geri yükleme de (kilitli döneme yazım) → RET "G11".
+- **Y35-5 — Düzeltme (G6; S-PG-8 = A) (KULLANICI):** dil eki `odeme_duzenle {odeme, tutar?, tarih?, cari?, gider?}` — YALNIZ işaretli ödemede (işaretsiz ödemenin düzeltmesi bu kâhinin kuralı değil — senaryo
+  hatası). Tarih ve cari karşılığa taşınır (çift birlikte); tutar değişince A SABİT, K' = max(0, P' − A) (örnek: 12.000 → 10.000 → K 7.000, bakiye 0); `gider: false` → karşılık silinir, ödeme bağsız ödeme olur
+  (tutar P aynen). Eski ya da yeni tarih ≤ güncel kilit → RET "G11". Yeni cari Müşteri türlüyse → RET "G9". Kasa: tutar farkı kadar.
+- **Y35-6 — Sonradan Karşılığını Yaz (G7; S-PG-5 = A, S-PG-6 = A) (KULLANICI):** dil eki `karsiligini_yaz {odemeler: [<ödeme>…], giderTuru?}` — tek kalem (bir öğe) ya da toplu. Her ödeme için: (a) tarihi ≤ güncel
+  kilit → YAZILAMAYAN, neden "kilit"; (b) "Devirden önceki yıl" — devir dilde yok → bu kâhinde OLUŞMAZ (DENENMEYEN); (c) "Çek / senetle ödeme" — dilde yok → OLUŞMAZ (DENENMEYEN); (ç) yazılabilen: K = ödemenin
+  Verilen Avans kaleminin KALANI (adımın anında; C17 avans kalemi `avans:<ödeme>`), tarih = ÖDEMENİN tarihi; kayıt artık işaretli ödemedir (A = P − K sabit; G1–G6 / G11 aynen). Yazılabilenler TEK adımda
+  birlikte yazılır; yazılamayanlar yazılmaz. Çıktı (yeni anahtarlar): `adim:<id>:yazilan` (ödeme kimlikleri listesi, sıralı), `adim:<id>:yazilamayan:<ödeme>` = neden kodu. Hiçbiri yazılamasa da adım "ok" (liste
+  boş — girdinin "yazılamayanlar ayrı listelenir"). Örnek (S-PG-5, girdi AYNEN): 16.10 ödeme 9.000 (işaretsiz), kilit 31.10, bugün 02.12 → YAZILAMAYAN (kilit), sayılar değişmez; kilit kalkınca → 16.10 karşılık 9.000,
+  bakiye 0, kalem yok.
+- **Y35-7 — Etiket (G8; S-PG-6 = A) (KULLANICI):** karşılığı girilmemiş Ödeme'nin avans kalemi (C17 — takvim / Vade Takip / projeksiyon `hareket:<ödeme>`) etiketi "Verilen Avans (Karşılığı Girilmedi)"; öbür alacak
+  kalemleri "Tahsil Edilecek Borç" AYNEN; tutar / gün / durum DEĞİŞMEZ. Ciro avansının kalemi (kimliksiz — SK-7) değişmez. Zil grubu "Karşılığı Girilmedi": kâhinde zil grubu çıktısı YOK → yalnız bu satır (DENENMEYEN).
+- **Y35-8 — Devir (G10; S-PG-9 = B):** dilde devir yok → DENENMEYEN (muhasebe kâhini bakımı 15 M5).
+- **Y35-9 — Kâhinin sınırları (Gider Ödemesi):** (a) Müşteri türlü caride `karsiligini_yaz` (işaret G9'da Müşteri'de RET; sonradan yazımın Müşteri'de olup olmadığı kararda yok) → senaryo hatası (kâhin SUSAR —
+  KULLANICIYA SORULMALI, uç); (b) işaretli ödemenin `odeme_duzenle` ile CARİSİ değişirken A > 0 (açık borca giden kısım eski carinin borcunu kapatıyordu — yeni caride neye gideceği kararda yok) → senaryo hatası (SUS);
+  (c) şüpheli kayıtlı caride işaretli ödeme / Karşılığını Yaz (S168 / S130 payı kararda yok) → SUS (iki dünya, kod "kâhinin sınırı"); (ç) net görünümde (yalın cari, C16.2) avansın netleştiği caride Karşılığını Yaz'ın
+  "kalan"ı (borç tarafı kuyruğunun avansı ile net görünümün kalemi ayrışabilir) — kâhin borç tarafı kuyruğunun avansını alır; ayrışan senaryo kurulmadı (DENENMEYEN).
+- **Y35-10 — POS iadesi (S-SUR-1 = B; §46 Y34-7; BAŞ MİMAR KARARI 03.12 dil eki) (KULLANICI):** (a) dil eki `tahsilat {…, yol: "pos"}` — POS ile tahsilat (Kasa'ya girmez; mizan denetlenmez — havale gibi);
+  `tahsilat_iade {id, tahsilat: <tahsilat adımının id'si>, tutar, tarih}` — POS tahsilatının (kısmi) iadesi: tahsilatın tutarı iade kadar azalır (bağı aynen); kapattığı kalem o kadar KENDİ vadesiyle yeniden açılır
+  (ayrı borç kalemi YOK); bakiye iade kadar artar. (b) RET: iade toplamı tahsilatın tutarını aşarsa → RET, neden "S-SUR-1" (girdi "aşan iade RET"); tahsilat POS değilse ya da etkin değilse → senaryo hatası (programda
+  POS İşlemleri › İade yalnız POS tahsilatına). (c) İki okumalı yerler → kâhin SUSAR (cari tanımsız — C13.4 (11) düzeni): tahsilat güncel kilitte (≤ L_b, iade > L_b — kilitli dönemdeki kapanışın açılması
+  Y32-4 / Y34-6 ile "kendi vadesiyle açılır" sözü iki okumalı; muhasebe K-D 3 KULLANICIYA SORULMALI 1'in cari karşılığı — YİNELENMEZ); bağsız tahsilattan sonra iadeye kadar başka bağsız alacak (yeniden oynatma ile
+  "kapattığı kalem" farklı kalemi açabilir — muhasebe K-D 3 KS 2'nin karşılığı); şüpheliden düşmüş tahsilat (S168 payı). Örnek (girdi AYNEN): fatura 3.577,42; POS tahsilatı 189,00; 12.11 iade 10,00 → fatura 627,63
+  açık, kendi vadesiyle; 12.11'de gecikmiş 627,63.
+- **Y35-11 — SK-63 = C (girdi §1.3) (KULLANICI):** Tablodan Aktar'ın kartı SK-63 sınıfına girdiğinde (kart karta girmiş kalemi tüketiyor — §45 Y33-6 (d)) o `aktar` adımının özet anahtarları (`olusan`,
+  `tasinanAdet`, `tasinanTutar`, `kapsanan`, `atlanan`) YAZILMAZ; `adim:<id>:durum` "ok" yazılır; `belirsiz` "… SK-63 … aktar özeti". Sınıfın tespiti aktarım anında (kartın carisinin kuyruğu) ve sonraki
+  kontrollerde (SK-63 izi).
+- **Y35-12 — S-K3-2 = A (girdi §1.4) (KULLANICI):** §46 Y34-6 (a)'nın GERİ ALMA kolu değişir: tarih < Z'nin sonu → Z = [z ∈ Z : z < tarih] + [tarih] (hiç geri alınmamış eski kilit günleri zincirde KALIR);
+  kaldırma (tarih boş) Z = [] AYNEN (S-T4-1-K = A); ileri alma ve ilk kilit AYNEN. L_b ve halka hesabı (Y34-6 (b)) aynen. SK-65 (geri alınan / kaldırılan kilidin günü — okuma (i) / (ii)) AYNEN (bu karar
+  yalnız GERİ ALINMAMIŞ eski günü söylüyor). Örnek (kararın kurgusu; sayılar ELLE): kilit 31.03 → 31.12 → 30.06; 15.05 tarihli bağ (tahsilatın faturaya bağlanması) → L_b = 31.03 → TF2 280,00 / Borç 1.245,40
+  (B: 408,00 / 1.117,40); bakiye aynı.
+- **Y35-13 — S-KLDK-2 = A (girdi §1.6) (KULLANICI):** (a) iade YAZILDIĞI anda güncel kilit L varsa, asıl satış faturası ≤ L ve iadenin tarihi > L ise S234 küçülmesi UYGULANMAZ — iade, Y32-4 / Y34-6'nın
+  "satış iadesinin asıl fatura bağı" olarak kurulur (L_b itibarıyla açık kısmı kapatır, fazlası kendi tarihinde bağsız). Kararın örneği (girdi AYNEN; sayılar ELLE): SKF 01.12 900 (3 adet) · 02.12 Mevcut Borç kartı 600
+  (3 taksit, ilk vade 01.02.2027) · 10.12 bağsız tahsilat 300 · kilit 31.12 · 05.01 SKF2 300 · 10.01 SKF'ye bağlı iade 300 (1 adet) → SKF2 kapanır, gecikmiş 0, kart ödenen 0 / kalan 600; bakiye 600.
+  (b) İadeden SONRA kilit kaldırılır ya da asıl faturayı açacak biçimde geri alınırsa (kontrol anında iade artık > L_b bağı değil) küçülmenin sonradan kurulup kurulmayacağı kararda yok → cari tanımsız (SUS, neden
+  "S-KLDK-2 … kâhinin sınırı"; DENENMEYEN / KULLANICIYA SORULMALI, uç). (c) Taksitli faturanın KENDİ kartını küçülten > L iade (S234 "fatura" planı) — kararın örneği Mevcut Borç kartı; L itibarıyla açık kısmın
+  taksitli faturada okunuşu kararda yok → SUS (aynı neden ailesi). (ç) Kilitten ÖNCE yazılmış (L yokken) iade: bugünkü S234 AYNEN (kararın B'si "kilitten ÖNCE kesilen iadedeki gibi").
+- **Y35-14 — S-GRT-1 = A (girdi §1.8 — kural metni; kâhinde rapor YOK):** "Grup Bazında Tahsilat ve Gecikme raporunun Tahsilat sütunu ve TOPLAM'ı, Excel'den gelen açılışı (Önceden Ödenen) İÇERİR. 'Önceden Ödenen
+  (Açılış)' Nakit / POS / Havale / Çek / Senet gibi kırılım sütunudur; kırılımların toplamı = Tahsilat. Cari ekranındaki Grup Özeti'nin Tahsilat'ı da aynı kuraldır." (girdi AYNEN). Senaryo / dil eki AÇILMADI.
+- **Y35-15 — kural seti / eski kurallar:** yeni yolların hepsi `k250`; `--kural 2.4.9` ve öncesi bayt bayt aynı (G3'te denetlenir); yeni dil adımları eski kurallarda çökmeden çalışır (gider işareti yok sayılmaz
+  — aynı hesap; A'nın borç tarafı görüntüsü yalnız `k250`'de, eski kurallarda A = 0).
+- **Y35-7 NETLEŞME (kod ÖNCESİ, 03.12 — yorumun netleşen yeri; BAŞ MİMAR değerlendirir):** etiket YALNIZ cari türü Tedarikçi ya da Diğer olan carinin Ödeme avansında değişir; Müşteri türlü cariye Ödeme'nin
+  (iade bedeli vb.) avans kalemi "Tahsil Edilecek Borç" AYNEN. Gerekçe: G9 — karşılık yalnız Tedarikçi / Diğer'de girilebilir; "karşılığı girilmemiş ödeme" karşılığı girilebilen ödemedir (Müşteri'de
+  'Karşılığını Yaz' düğmesi de Y35-9 (a) SUS). Eski elle tablolarda değişen etiketler (betik kc35-a/arac/g8-etiket.py — kâhin koşulmadan; yalnız senaryonun ödeme adımı + carinin türü): d17 (o1, ob, os,
+  og, oa), d18 (ob), d22 (v1o, v3o), d23 (v1o), d26 (s12o), d33 (t12bo, t12co) — `k1:takvim:hareket:<ödeme>.label`. Eski kurallarda (`--kural 2.4.9` ve öncesi) C17 kalemi yok → etiket değişikliği yalnız `k250`.
+
+### KULLANICIYA SORULMALI (bakım 35 — yorum aşaması; son hâl kanıt bölümünde)
+- Ön liste (kod sırasında kesinleşir): Y35-9 (a) (Müşteri türlü caride sonradan Karşılığını Yaz — UÇ), Y35-13 (b) (kilitten sonra bağlı iadeden SONRA kilidin kaldırılması / geri alınması — UÇ). Y35-10 (c)'nin iki
+  okumalı yerleri muhasebe K-D 3'ün sorularının cari karşılığıdır — YİNELENMEZ.
+- **BAŞ MİMAR değerlendirir (soru değil):** Y35-2 (A'nın ölçüsü: borç tarafı kuyruğunun ödeme günü sonundaki görüntüsü, adımın anında bir kez); Y35-3 (çift = net ödeme; Kasa brüt); Y35-4 (karşılık kimliği `<ödeme>:k`);
+  Y35-7 (etiket yalnız Tedarikçi / Diğer carinin Ödeme avansında — Müşteri'ye ödeme "Tahsil Edilecek Borç" aynen; kod öncesi netleşme, Y35-7 NETLEŞME satırı); Y35-10 (a) (`yol: "pos"` POS iadesinin ön koşulu olarak dil ekine dahil).
+
+### Kod sırasında netleşen / DÜZELTİLEN yorum (bakım 35; yukarıdaki yorum tablosu ilk commit'teki hâliyle AYNEN durur)
+- **"Kâhinin BUGÜNKÜ okuması — S-K3-2" DÜZELTME:** "geri almada Z = [tarih] → 15.05 bağında L_b yok → madde 24 (B: TF2 408,00 / Borç 1.117,40)" cümlesi d78'in kurgusunda YANLIŞTI. Eski kâhin (taban)
+  d78'in k2'sinde B sayılarını değil **SK-65 SUS'unu** verir (eski kırmızı kanıtı: `k2:fatura:TF:acik`, `TF2:acik`, `hareket:tb:kalan` ANAHTAR YOK; belirsiz "… okuma (i) zincirde yok, okuma (ii) …
+  KULLANICIYA SORULMALI SK-65 (§46 Y34-6 (d))"). S-K3-2 = A geri alınmamış eski günü (31.03) zincirde tuttuğu için bu sınıf SK-65'ten ÇIKAR (değerle: TF 0, TF2 280,00, Borç 1.245,40). Mutant 441 eski okumayı
+  üretir (d78'de aynı SUS — beklenen neden). Sınıf yeni senaryoda (d78) olduğundan G3'e girmez.
+- **Y35-13 kod:** (a) Mevcut Borç kartı planında küçülme yok, iade `kldk2` işaretiyle Y32-4 / Y34-6 bağı; (b) kontrol anında L_b yoksa ya da asıl fatura > L_b → cari SUS (mutant 444); (c) taksitli faturanın
+  KENDİ kartı (S234 "fatura" planı) → SUS. d71 IK bu kuralla değişti (aşağıda SUS listesi).
+- **Y35-10 (c):** d77'de F6 adımı F5'in önüne alındı (G1 — aynı cari olmayan adımların tarih sırası; beklenen değişmedi).
+- **Öz test §12 (bakım 32 kilit değişmezleri — kilitli kalemin L itibarıyla kalanı kilitten sonraki adımlardan bağımsız):** Y35 susması (`sus_dkm` — Y35-9 / Y35-10 (c) / Y35-13) olan cari bu
+  denetimden atlanır (iki dünya — ör. kilitli dönemdeki POS tahsilatının > L iadesi, kararın sözüyle L itibarıyla kalanı açar).
+- **Üretici (rastgele; ayrı tohumlu kaynak, düşük oran, ana akış AYNEN):** c5c `random.Random(tohum × 3535 + 35)` — Gider Ödemesi (%15), işaretsiz ödeme + Karşılığını Yaz (%8), POS tahsilatı + POS iadesi
+  (%10; ara sıra aşan iade → RET); m28 `random.Random(tohum × 4747 + 47)` — kilitli / kilitten sonra Gider Ödemesi + Düzenle, kilitten sonra POS tahsilatı + iadesi. Bu adımlar işlem sayacına girmez.
+  İlk öz test koşusunda (keşif, UTC, 17704 / 17720) m28 rastgele senaryolarının ikisinde §12 denetimi kırmızıydı: üretici kilitli dönemdeki POS tahsilatını kilitten sonra iade ediyor (bilerek — SUS yolu sınanır) ve iade kilitli kalemi açıyordu;
+  model Y35-10 (c) ile SUSUYORDU ama §12 SUS'u tanımıyordu → yukarıdaki atlama (kural değişmedi). Aynı koşuda d71 (S-KLDK-2 elle güncellemesi bekleniyordu) ve d77 (G1 sırası) kırmızıydı.
+
+### Senaryolar (bakım 35; beklenenler kâhin koşulmadan ELLE — `kc35-arac/uret-elle-cari.py`, `d71-guncelle.py`, `d72-guncelle.py`, `g8-etiket.py`; commit'ten sonra koşuldu)
+| Senaryo | Kural | Ne sınar |
+|---|---|---|
+| gp01-c5c-gider-odemesi-temel (Gider Ödemesi — ayrı ön ek `gp`) | Y35-1 … Y35-3, Y35-7 | ortak örnek (G4), S-PG-3, aynı gün Borç Yaz, geriye tarihli alış, RET'ler (G9 Müşteri, G9 fatura, S-PG-1) |
+| gp02-c5c-gider-odemesi-duzelt-sil-kilit | Y35-4, Y35-5, Y35-7, G11 | düzeltme 12.000 → 10.000 (K 7.000), sil / geri al, `:k` RET G5, işaret kaldırma, kilit RET'leri |
+| gp03-c5c-gider-odemesi-karsiligini-yaz | Y35-6, Y35-7, Y35-9 | tek / toplu Karşılığını Yaz, kalanı kadar, kilitli YAZILAMAYAN, Müşteri / cari değişimi SUS |
+| d76-c5c-pos-iadesi | Y35-10 (a) / (b) | kararın örneği (627,63 gecikmiş), bağsız POS iadesi, aşan iade RET |
+| d77-c5c-pos-iadesi-sus | Y35-10 (c) | kilitli tahsilatın > L iadesi, sonraki bağsız tahsilat → SUS; kilitten sonraki yazılır |
+| d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu | Y35-12 | 31.03 → 31.12 → 30.06: TF2 280,00 / Borç 1.245,40 |
+| d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade | Y35-13 (a) | kararın örneği (SKF2 kapanır, gecikmiş 0, kart 600) |
+| d80-c5c-s-kldk-2-kilit-kalkinca-sus | Y35-13 (b) | iadeden sonra kilit kaldırılır → cari SUS |
+| d71 (değişti) | Y35-13 | IK: kart küçülmez (900), iade taksit 2'yi kapatır; k2 (kilit kaldırıldı) cari IK SUS |
+| d72 (değişti) | Y35-11 | `aktar` özetinin beş anahtarı SUS (elleYok) |
+| d17, d18, d22, d23, d26, d33 (değişti) | Y35-7 | Tedarikçi / Diğer carinin ödeme avansının takvim etiketi "Verilen Avans (Karşılığı Girilmedi)" |
+
+### Dil ekleri (/3, bakım 35)
+`odeme {…, gider: true, giderTuru?}` · `odeme_duzenle {id, odeme, tutar?, tarih?, cari?, gider?}` · `karsiligini_yaz {id, odemeler: […], giderTuru?}` · `tahsilat {…, yol: "pos"}` ·
+`tahsilat_iade {id, tahsilat, tutar, tarih}`. Yeni çıktı anahtarları: `adim:<id>:yazilan` (sıralı liste), `adim:<id>:yazilamayan:<ödeme>` (= "kilit"); RET nedenleri "G5", "G9", "G11", "S-PG-1", "S-SUR-1".
+
+### SÜRÜCÜ İÇİN (kâhin tarafı; sürücüye DOKUNULMADI — eşleme ana oturumun / sürücünün işi)
+- `odeme {gider: true, giderTuru}` → programda Ödeme formunda "Gider Ödemesi" işareti + Gider Türü (YAPIM AŞAMASI); `giderTuru` yoksa carinin varsayılanı. Karşılık satırının kimliği `<ödeme>:k` (ekstre
+  satırı); `hareket_sil` / `hareket_duzenle` bu kimlikle → RET "G5" beklenir.
+- `odeme_duzenle` → işaretli ödemenin Düzenle'si; `gider: false` → işaretin kaldırılması.
+- `karsiligini_yaz` → "Karşılığını Yaz" (tek / toplu); `adim:<id>:yazilamayan:<ödeme>` = "kilit" programın "yazılamayanlar" listesindeki kilit nedenine eşlenir (metin değil, sınıf).
+- `tahsilat {yol: "pos"}` → POS ile tahsilat (Kasa'ya girmez); `tahsilat_iade` → POS İşlemleri › İade.
+- Takvim etiketi: Tedarikçi / Diğer carinin işaretsiz, bağsız Ödeme avansında "Verilen Avans (Karşılığı Girilmedi)" (Y35-7).
+- Tablodan Aktar SK-63 sınıfında `adim:<id>:olusan / tasinanAdet / tasinanTutar / kapsanan / atlanan` YAZILMAZ — sürücü bu anahtarları karşılaştırmaz (belirsiz satırı "aktar özeti").
+- Muhasebe kâhiniyle ad eşlemesi (aynı kural): cari "kilit" ↔ muhasebe `DONEM_KILITLI`; cari RET "S-SUR-1" ↔ muhasebe `POS_IADE_ASIMI`; cari "G9" (Müşteri / bağlı) ↔ muhasebe `GIDER_ODEMESI_MUSTERI` /
+  `GIDER_ODEMESI_BAGLI`; cari "S-PG-1" ↔ muhasebe `GIDER_TURU_YOK`.
+
+### SUS'a DÖNEN / SUS'tan ÇIKAN anahtarlar (G3'ten TAM liste — yalnız kural 2.5.0; `--kural 2.4.9` 0 fark)
+- **SUS'a DÖNEN:** d72 `adim:xta:olusan`, `adim:xta:tasinanAdet`, `adim:xta:tasinanTutar`, `adim:xta:kapsanan`, `adim:xta:atlanan` (+ belirsiz "aktar özeti" — Y35-11); d71 `k2:cari:IK:gecikmis`,
+  `k2:kart:KIK:kalan`, `k2:kart:KIK:odenen`, `k2:fatura:IKF:{acik, gosterilen, kartta, liste:gosterilen, liste:taksitte, taksitte}`, `k2:fatura:IKI:{acik, gosterilen, kartta, liste:gosterilen,
+  liste:taksitte, taksitte}` (+ belirsiz "k2: cari IK tanımsız … S-KLDK-2 (§47 Y35-13 (b))").
+- **SUS'tan ÇIKAN:** d71 `k1:kart:KIK:taksit1:odenen` (30000), `taksit2:odenen` (0), `taksit3:odenen` (0) ve k3'ün aynı üçü (Y24-9 (iv) susması kalktı — küçülme yok); belirsiz "k1 / k2 / k3: kart KIK
+  taksit satırları yazılmadı … Y24-9 (iv)" düştü.
+- **Değeri değişen:** d71 `k1 / k2 / k3:kart:KIK:toplam` 60000 → 90000 (Y35-13 (a)); 26 takvim etiketi (Y35-7: d17, d18, d22, d23, d26, d33, d63, c14a, c14e ve rastgele s1-4 — yalnız `label`).
+
+### G3 (taban `t252-kc35-taban` = bakım 34 ucu ↔ bakım 35; eski kopyanın BÜTÜN elle senaryoları (129) × 2 kural (2.5.0, 2.4.9) + eski üreticiyle s1 / ux18 tohum 1–10 × 120 işlem = 278 koşu;
+`kc35-arac/g3-cari.py`, iki TZ aynı)
+60 fark, **BEKLENMEYEN 0**: Y35-7 etiket 26; Y35-13 (d71 IK değer) 12; Y35-13 (b) SUS (d71 k2) 13; Y35-13 Y24-9 (iv) susması kalktı 3; Y35-11 SK-63 aktar özeti 6. Kural 2.4.9'da fark YOK (Y35-15).
+İlk koşu (sınıflayıcı d71'in k2 SUS'unu tanımıyordu) 16 "BEKLENMEYEN" verdi — hepsi d71 IK'nin Y35-13 (b) SUS'u (belirsiz satırı "S-KLDK-2 (§47 Y35-13 (b))" adını taşıyor); sınıflayıcıya kural adıyla
+eklendi, ikinci koşu temiz.
+
+### Eski kâhin kırmızısı (yeni / değişen 16 elle tablo, eski kâhin `t252-kc35-taban`, `kc35-arac/elle-kars.py`, iki TZ aynı)
+16 / 16 kırmızı, beklenen nedenle: d17 / d18 / d22 / d23 / d26 / d33 etiket "Tahsil Edilecek Borç"; d71 kart KIK toplam 60000 (S234 küçülmesi); d72 aktar özeti yazılıyor; d76 / d77 `tahsilat_iade` dilde yok;
+d78 k2 SK-65 SUS (yukarıdaki düzeltme); d79 SKF2 300 açık, kart 300; d80 değer yazılıyor, SUS yok; gp01 E 9.500 bakiye (işaret yok sayılıyor); gp02 `odeme_duzenle`, gp03 `karsiligini_yaz` dilde yok.
+
+### Mutantlar 426–447 (22; AYRI koşu `kc35-arac/cari-yeni-mut.py` — bakım 35'in 16 elle tablosunda; iki TZ aynı) — 22 / 22 YAKALANDI, BEKLENEN NEDENLE (ilk fark satırları kanıt dosyasında)
+426 (A yok) / 427 (net yok) / 428 (A yeniden ölçülür) → gp01–gp03 bakiye ve avans kalemi; 429 (POS Kasa'ya) → d76 / d77 kasa; 430 / 431 / 432 → gp01 RET G9 / G9 / S-PG-1 yok; 433 / 434 / 440 → gp02 G11 yok;
+435 / 436 → gp03 (kilitli yazılır / tutar yazılır); 437 (aşan iade kabul) / 438 (ayrı borç kalemi) → d76 / d77; 439 → gp02 G5 yok; 441 → d78 (SK-65 SUS — eski okuma); 442 → G8 etiketleri (8 tablo); 443 → d71 /
+d79 / d80 (küçülme); 444 → d71 / d80 (SUS yok); 445 → d72 (özet yazılır); 446 → gp03 (SUS yok); 447 → d77 (SUS yok). 444–447 `SUSMA_MUTANTLARI`'nda (elleYok / elleBelirsiz ile yakalanır).
+
+### Kanıt (bakım 35 — SON HÂL; ham çıktılar `docs/kanit/2026-12-03/kc35-kanit/`, araçlar `kc35-arac/`; iki TZ çıktıları aynı)
+| Koşu | UTC (s · çıkış · sonuç) | İstanbul (s · çıkış · sonuç) |
+|---|---|---|
+| öz test (`oz-test.py` — 200 ve sonrası BÜTÜN mutantlar dahil: 246 YAKALANDI, 0 YAKALANMADI) | 419,7 · 0 · 17.717 / 17.717 | 408,9 · 0 · 17.717 / 17.717 |
+| yeni mutantlar 426–447 (`cari-yeni-mut.py`, 16 elle tablo) | 58,4 · 0 · 22 / 22 YAKALANDI | 59,9 · 0 · 22 / 22 YAKALANDI |
+| G3 (`g3-cari.py`, 278 koşu) | 57,9 · 0 · 60 fark, BEKLENMEYEN 0 | 57,1 · 0 · 60 fark, BEKLENMEYEN 0 |
+| eski kâhin kırmızısı (`elle-kars.py`, eski `model.py`, 16 tablo) | 2,9 · 1 · 16 / 16 kırmızı (12 fark + 4 dil adımı yok) | 2,8 · 1 · aynı |
+Öz test tek koşuda ≤ 7 dk (bölme gerekmedi). Yaşayan mutant YOK. (Muhasebe kâhininin tam mutasyonu ve yaşayan KD3-01c'nin kapanışı muhasebe README bakım 15'te.)
+
+### KULLANICIYA SORULMALI (kc35 — cari bakım 35 + muhasebe bakım 15; SON HÂL, TEK liste; kâhinler bu durumlarda SUSAR ya da kararın bugünkü okumasını AYNEN tutar — kodlanmadı)
+Önceki bakımlarda sorulanlar YİNELENMEDİ (muhasebe K-D 3 KS 1 / KS 2 — POS iadesinin kilitli tahsilattaki iki okumalı yerleri — cari Y35-10 (c)'de yalnız SUS olarak; soru o bakımda). "Yaygın programlarda nasıl": hiçbir
+maddede Mikro / Netsis / Logo / AKINSOFT belgesi OKUNMADI → dayanak yazılmadı.
+
+**KS35-1 — S-KLDK-2 (b): kilitten sonra kilitli dönemdeki faturaya bağlı iade yazıldıktan SONRA kilit kaldırılır (ya da asıl faturayı açacak biçimde geri alınır) (UÇ).**
+Bugün: muhasebe kâhini kâhinin MEVCUT kuralını (Y11 / EK-2B 28 "kilit kaldırılınca kural o dönem için kalkar") uygular → küçülme kurulur (s162 g2); cari kâhini SUSAR (§47 Y35-13 (b), d80). İki kâhin bu sınıfta ayrı;
+karar hiçbirini söylemiyor.
+En küçük örnek (s162 / d80): SKF 01.12 900 · 02.12 Mevcut Borç kartı 600 (3 × 200; ilk vade 01.02.2027) · 10.12 bağsız tahsilat 300 · kilit 31.12 · 05.01 SKF2 300 · 10.01 SKF'ye bağlı iade 300 · (sonra) kilit kaldırılır;
+15.01'de bakılır.
+- **A — kilit kalkınca kural da kalkar (iade kilitsiz yazılmış gibi; S234 küçülmesi kurulur):** SKF2 300 AÇIK, gecikmiş 300; kart iade kadar küçülür (S234 / karar (4)); bakiye 600.
+- **B — iadenin yazıldığı andaki karar kalıcı (küçülme hiç kurulmaz):** SKF2 kapalı, gecikmiş 0; kart 600 (ödenen 0 / kalan 600); bakiye 600.
+- **C — Uç durum böyle kalsın (BİLİNEN SINIR):** muhasebe A, cari SUS; teslim notuna.
+- ÖNERİ: **A** — kilidin kaldırılmasının kâhinlerde zaten yerleşik anlamı "kural o dönem için kalkar" (Y11 / EK-2B 28); S-KLDK-2'nin gerekçesi kilitli dönemin korunması, kilit yoksa korunacak dönem yok. A seçilirse cari
+  kâhini muhasebeyle aynı sayıyı verir (Y35-13 (b) SUS'u kalkar — d71 k2 ve d80).
+
+**KS35-2 — S-KLDK-2 (c): kilitten sonra yazılan iade, kilitli dönemdeki TAKSİTLİ faturanın KENDİ kartını küçültecekse (S234 "fatura" planı).**
+Kararın örneği Mevcut Borç kartıydı; taksitli faturanın kendi kartında "L itibarıyla açık kısmı kapatır" sözünün okunuşu kararda yok. Bugün: muhasebe kâhini aynı kuralı uygular (küçülme yok); cari kâhini SUSAR (Y35-13 (c)).
+En küçük örnek: SKF 01.12 900, kendi kartı 3 × 300 (vade 01.02 / 01.03 / 01.04.2027) · 10.12 tahsilat 300 (taksit 1) · kilit 31.12 · 10.01 SKF'ye bağlı iade 300.
+- **A — kural aynen (küçülme yok; iade L itibarıyla açık kısmı en eski taksitten kapatır):** kart toplam 900, taksit 1 ve 2 ödenmiş, taksit 3 300 açık (vade 01.04); bakiye 300.
+- **B — taksitli faturanın kendi kartı istisna (bugünkü S234 küçülmesi):** kart toplam 600'e iner, taksit 1 ödenmiş, kalan 300 (S234'ün küçülme sırasıyla son taksit düşer; açık taksit 01.03); bakiye 300.
+  Sayılar ELLE (cari kâhini bu sınıfta SUSAR).
+- **C — Uç durum böyle kalsın (BİLİNEN SINIR).**
+- ÖNERİ: **A** — kararın gerekçesi (kilitli dönemdeki fatura değişmez) faturanın kartı için de aynı; muhasebe kâhini bunu zaten uyguluyor. Bakiye iki okumada aynı, fark kartın toplamı ve açık taksitin VADESİ (gecikmiş / takvim).
+
+**KS35-3 — Y35-9 (a) / İ15-1 (d): Müşteri türlü caride sonradan "Karşılığını Yaz" (UÇ).**
+G9 işareti Müşteri'de reddeder; sonradan yazmanın Müşteri'de olup olmadığı kararda yok. İki kâhin SUSAR.
+En küçük örnek: Müşteri C1'e 05.11 bağsız ödeme 500 (iade bedeli) → "Tahsil Edilecek Borç" 500; C1'in bu ödemesi için Karşılığını Yaz.
+- **A — yazılamaz (yazılamayanlar listesinde "Müşteri carisi"):** bakiye C1'den 500 alacak; kalem açık (takvim / gecikmiş / hatırlatmada görünür); gider yok.
+- **B — yazılır:** 500 gider (770.90 ya da seçilen tür), C1 bakiyesi 0, kalem yok.
+- **C — Uç durum böyle kalsın (BİLİNEN SINIR).**
+- ÖNERİ: **A** — G9 ile tutarlı (Müşteri'ye ödeme genellikle iade bedelidir, gider değildir; Gider Ödemesi yalnız Tedarikçi / Diğer).
+
+**KS35-4 — Y35-9 (b) / İ15-1 (d): Gider Ödemesi'nin Düzenle ile CARİSİ değiştirilirken A > 0 (ödemenin bir kısmı eski carinin açık borcunu kapatıyordu) (UÇ).**
+G6 "A kayıtta sabit" yalnız tutar düzeltmesini söylüyor; cari değişince A'nın yeni caride ne olacağı kararda yok. İki kâhin SUSAR.
+En küçük örnek: T1 alış 01.10 3.000 · 16.10 T1'e Gider Ödemesi 12.000 (A 3.000, K 9.000) · Düzenle: cari T1 → T2 (T2'de açık borç yok).
+- **A — A yeni caride yeniden ölçülür:** A' = 0, K' = 12.000 → T1'in alışı 3.000 yeniden AÇIK (T1'e borç 3.000), T2 bakiyesi 0, gider 12.000.
+- **B — A sabit kalır (3.000 yeni caride bağsız ödeme):** T1'in alışı 3.000 açık, T2'de Verilen Avans 3.000 (karşılığı girilmemiş), gider 9.000.
+- **C — Uç durum böyle kalsın (BİLİNEN SINIR).**
+- ÖNERİ: **A** — yeni carinin borcu olmayan bir alışı kapatıyor gibi görünmesi ve hayalet avans doğması engellenir; gider = ödenen tutar − yeni carinin açık borcu (G2'nin kuralı yeni caride).
+
+**KS35-5 — Y35-9 (c) / İ15-1 (d): Şüpheli Alacak kaydı olan caride Gider Ödemesi / Karşılığını Yaz (UÇ).**
+S168 / S130 (şüpheli payı) ile Gider Ödemesi'nin A'sı kararda bağlanmamış. İki kâhin SUSAR.
+En küçük örnek: Diğer türlü D1'de 01.09 satış 1.000, 01.11 Şüpheli Alacak kaydı 1.000 · 16.11 D1'e Gider Ödemesi 500.
+- **A — engellenir (RET; "Şüpheli alacağı olan cariye Gider Ödemesi yapılamaz — önce şüpheli kaydı kapatın"):** sayılar değişmez.
+- **B — bugünkü kural (A yalnız "ödenecek" kalemler; şüpheli pay A'ya girmez):** A 0, K 500 → 500 gider; şüpheli 1.000 aynen; bakiye 1.000.
+- **C — Uç durum böyle kalsın (BİLİNEN SINIR).**
+- ÖNERİ: **B** — şüpheli alacak cari "alacak" tarafıdır, Gider Ödemesi "ödenecek" tarafını ölçer; birbirine dokunmaz (A'nın tanımı G2'de zaten "ödenecek" kalemler). (Uç: C de kabul edilebilir.)
+
+**KS35-6 — S-K3-1'in SİMETRİĞİ: kilitten sonra yazılan Mahsup Et'in ALIŞ faturası kilit anında bağsız kapanmışsa (UÇ).**
+Karar S-K3-1 = A satış tarafını söylüyor; alış tarafı kararda yok. Bugün: muhasebe kâhini alış tarafında karar (3)'ü AYNEN tutar (s137d); cari kâhininde bu sınıfta senaryo yok.
+En küçük örnek (s137d): S1 satış 05.12 400 (vade 20.12) · A1 alış 10.12 150 (bağsız S1'in 150'sini kapatır) · kilit 31.12 · S2 satış 10.01 300 (vade 30.01) · 17.01 Mahsup Et S2 ↔ A1 150; 01.02'de bakılır.
+- **A — satış tarafıyla simetrik (alışın kesilen 150'si bağsız ödeme gibi en eski açık ödenecek kaleme; yoksa Verilen Avans):** açık kalemler S1 250, S2 150, Verilen Avans 150 (17.01); faturalardan gecikmiş 400; bakiye 550
+  (mahsup aynı caride bakiyeyi değiştirmez). Sayılar ELLE (kâhinde kodlanmadı). Not: kâhinde denendiğinde devirli = devirsiz değişmezi bozuldu (devirli dosyada A1 arşivde — kesilen kısmın kuralı devirde de yazılmalı; satış tarafının devirli hâli de DENENMEYEN).
+- **B — karar (3) aynen (kilitte kapanmış alış yerinde; mahsup S2'yi kapatamaz):** S1 250, S2 300 açık; gecikmiş 550; bakiye 550.
+- **C — Uç durum böyle kalsın (BİLİNEN SINIR).**
+- ÖNERİ: **A** — kullanıcının S-K3-1 = A kararının gerekçesi yöne bağlı değil; ama A seçilirse devirli dosya için (arşivdeki belgenin kesilen kısmı) ayrı kural gerekir — o yüzden kod iki yönde birlikte ve devir senaryosuyla.
+
+### BAŞ MİMAR KARARI GEREKİYOR (kc35 — iki kâhin ortak)
+- **BM35-1 — kilit sınırının ölçüm anı:** muhasebe kâhini bağın / iadenin / Mahsup Et'in YAZILDIĞI andaki kilidi kullanır (S19 A — README bakım 3 Y11 / Y12); cari kâhini KONTROL anındaki kilit zincirini
+  (S-T4-1-K = A, Y34-6, Y35-12). İkisi de kullanıcı kararı; "kilitten ÖNCE yazılıp sonra kilitlenen > L bağ" sınıfında iki kâhin farklı sayı verir. Bu bakımda dokunulmadı (KS35-1 bu ayrımın bir yüzü).
+- **BM35-2 — değerlendir (soru değil):** cari Y35-2 (A'nın ölçüsü: borç tarafı kuyruğunun ödeme günü sonundaki görüntüsü, adımın anında bir kez), Y35-3 (çift = net ödeme; Kasa brüt), Y35-4 (karşılık kimliği `<ödeme>:k`),
+  Y35-7 NETLEŞME (etiket yalnız Tedarikçi / Diğer carinin Ödeme avansında), Y35-10 (a) (`yol: "pos"` dil eki); muhasebe İ15-1 (b) (A'ya tahsilat kaynaklı alınan avans girmez — gp05), İ15-1 (e) (üreticide Devri
+  Yenile carisine K sonrası işaretli ödeme yazılmaz — devir eşinin anlatamadığı yazılış sırası), İ15-7 (S-K3-1 yalnız satış yönüne).
+
+### SONRAKİ SÜRÜME (2.5.1 / 20.11 kuralı — programı ve kullanıcıyı etkilemez; yeni tur açmaz)
+- Muhasebe rastgele üreticisine Karşılığını Yaz, Gider Ödemesi Düzenle ve aşan POS iadesi adımları (bu bakımda yalnız elle tablolarda ve mutantlarla).
+- Cari üretici devir üretmez → Gider Ödemesi'nin devir yolu (Y35-8) cari kâhininde yalnız muhasebe tarafında (gp04 / gp05).
+- Muhasebe üreticisinde Devri Yenile carisine K sonrası Gider Ödemesi (İ15-1 (e)) — devirsiz eşin yazılış sırası sorunu çözülünce açılabilir.
+- G3 sınıflayıcıları (`kc35-arac/g3-*.py`) kural adına / metin parçasına bakar; ileride ortak bir "bilinen fark" kayıt biçimi.
+
+### DENENMEYEN (kc35)
+- S-PG-2 Gider Raporu (Türüne Göre) — iki kâhinde rapor yok (İ15-3).
+- S-SUR7-1 (Excel / Sheets kartının ödenmiş kısmı) — cari kâhininde kart dilde yok (1.7); muhasebe zaten KD2-4 (İ15-5).
+- S-GRT-1 (Grup Bazında Tahsilat) — cari kâhininde rapor yok; kural metni Y35-14'te.
+- Y35-8: Gider Ödemesi'nin devri cari kâhininde (dilde devir yok); muhasebede gp04 / gp05.
+- Zil grubu "Karşılığı Girilmedi" (kâhinde zil çıktısı yok); mobil kanal (aynı adım).
+- Cari kâhininde POS iadesinin SİLİNMESİ (dilde `tahsilat_iade` silme yolu yok; muhasebede gp05).
+- Devirli dosyada S-K3-1 (arşivde kalan satışın K sonrası Mahsup Et'i) ve KS35-6'nın devirli hâli.
+- Y35-9 (ç): net görünümde Karşılığını Yaz'ın "kalan"ı (ayrışan senaryo kurulmadı).
+- Cari kâhininde S-KLDK-2 ile kilidin İLERİ alınması (muhasebede s162 (1)); cari d80 yalnız kaldırma.
+- Çek / senetle ödemede Gider Ödemesi işaretinin "kutu görünmez" hâli (S-PG-4) cari kâhininde (çek / senet ödemesi dilde yok); muhasebede RET `GIDER_ODEMESI_EVRAK` / `CEK_SENET`.
+
+## 48. 2.5.2 — Cari kâhini bakımı 36: S-KS35-2 = A (taksitli faturanın kendi kartı — Y35-13 (c) SUS'u kalkar), S-KS35-6 = A + S-K4B2-1 / -2 / -4 = A (Mahsup Et'in alış yönü), devir / Excel / rapor kararlarının kapsam dışı kayıtları (05.12.2026; girdi `docs/devir/2.5.2-DEVAM/kc36-kararlar.md`; kodu görmeyen AYRI el; muhasebe kâhini bakımı 16 / K-D 4 ile aynı toplu bakım) — kural seti `2.5.0` = §13 + … + §47 + bu bölüm
+
+Okuma kuralı (girdi): "bugün / program / ölçüldü" cümleleri ölçümdür; kural "= X" şıkkı ve "KÂHİNE DÜŞEN" satırıdır. İki okuma → kodlanmaz (SUS + KULLANICIYA SORULMALI). Bu bölüm KODDAN ÖNCE yazıldı
+(ders 40); kod sırasında netleşen yer ayrı alt bölümde.
+
+### Kural başına yorum (Y36-1 … Y36-9)
+
+| No | Girdi | Kâhinin bugünkü okuması | Ne değişir | SUS'a dönen / çıkan | Eski → yeni beklenti | Dayanak |
+|---|---|---|---|---|---|---|
+| Y36-1 | 2.3 (a) S-KS35-2 = A | §47 Y35-13 (c): kilitten sonra kilitli dönemdeki TAKSİTLİ faturaya bağlı iade, faturanın kendi kartını ("fatura" planı) küçültecekse cari SUSAR | Kart planındaki Y35-13 (a) kuralı taksitli faturanın KENDİ kartına da: S234 küçülmesi YOK, iade Y32-4 / Y34-6'nın satış iadesi bağı (`kldk2`; L_b itibarıyla açık kısmı en eski açık taksitten kapatır, fazlası bağsız). Kararın örneği: kart 900, taksit 1 ve 2 ödenmiş, taksit 3 300 açık (vade 01.04.2027), bakiye 300 | ÇIKAN: Y35-13 (c). Y35-13 (b) (iadeden sonra kilit kalkar) AYNEN SUS (KS35-1 yanıtsız) | eski elle senaryolarda bu sınıf yok (d71 IK Mevcut Borç kartı) — G3 sayar | girdi 2.3 (a) |
+| Y36-2 | 2.3 (b) S-KS35-6 = A, S-K4B2-1 = A | Mahsup Et'in alış bağı kilitte karşı yönlü kalemle NETLEŞMİŞ ≤ L alış faturasına → net görünüm SK-60 SUS'u ("netleşmeli mi netleşmesiz mi kararda yok — BİLİNEN SINIR SK-60 = C") | Bu sınıfta (bağ = Mahsup Et'in bağı; satış ya da alış) kararın sayıları NET okumayı seçiyor: hedefin L itibarıyla açık kısmı netleşmiş görünümden (alış A1 kilitte kapanmış → 0); Mahsup Et'in alış bağı tutarı bağsız ödeme gibi (açık ödenecek yoksa Verilen Avans; borç tarafı 'o' havuzu, gecikmişe girer — S-K4B2-1 = A); satış bağı S2'yi kapatır. Örnek (01.02.2027): S1 250, S2 150, Verilen Avans 150 açık; bakiye 550; gecikmiş 550 | ÇIKAN: SK-60 yalnız Mahsup Et bağlarında; faturaya bağlı tahsilat / ödeme / evrak bağlarında SK-60 = C AYNEN | yeni elle senaryo | girdi 2.3 (b) + S-K4B2-1 |
+| Y36-3 | 2.3 (b) S-K4B2-4 = A, S-K4B2-2 = A | Cari kâhininde DEVİR YOK (dil `destekofis-cari/3`) | — devirli hâli muhasebe kâhininde (İ16-13). S-K4B2-2: yeni kural yok, senaryo açılmaz | — | — | girdi 2.3 (b) |
+| Y36-4 | 2.1 S-D4A1-1 = A | devir yok | — (kapsam dışı; muhasebe KD21) | — | — | — |
+| Y36-5 | 2.2 S-YEN-1 = A | Devri Yenile yok | — (kapsam dışı; muhasebe İ16-11) | — | — | — |
+| Y36-6 | 2.4 S-D4A2345-1 = A | devir yok (Cari Mizanı'nda devir satırı oluşmaz) | — (kapsam dışı) | — | DENENMEYEN | — |
+| Y36-7 | 2.5 S-D4A11-3 = A | devir yok, yaşlandırma raporu yok | — (kapsam dışı) | — | DENENMEYEN | — |
+| Y36-8 | 2.6 S-SUR7-2 = A, S-BKT2-1 = A | Excel / Sheets taksit kartı ("Önceden Ödenen") dilde YOK; Tahsilat raporları / Cari Listesi Tahsilat kartı yok | — (kapsam dışı; muhasebe İ16-16 `donem_toplamlari`) | — | DENENMEYEN | — |
+| Y36-9 | 2.7 / 1.8 S-DKA611-1 = A | Excel kartı ve kilit kural sürümü dilde yok | — (kapsam dışı; muhasebe İ16-10) | — | DENENMEYEN | — |
+
+Yeni mutantlar (kod sırasında kesinleşir): 448 — Y36-1'in tersi (taksitli faturanın kendi kartında S234 küçülmesi: kart 600, açık taksit vade 01.03 — kararın B'si); 449 — Y36-2'nin tersi (Mahsup Et alış bağında belge okuması: A1 150 açık sayılır → S2 300 açık, avans yok — kararın B'si); 450 — Y36-2 SUS'unun geri gelmesi (SK-60 her bağda).
+Girmeyenler (girdi §3): Gider Ödemesi (bakım 35 senaryolarına dokunulmadı), Gelir Tablosu / Bilanço, Ödeme Hatırlatma / WhatsApp, yanıtsız sorular (KS35-1 AYNEN SUS).
+
+### Kod sırasında netleşen (bakım 36; yukarıdaki yorum tablosu DEĞİŞTİRİLMEDİ — ders 40)
+- **Cari kâhininin kodu bu bakımda DEĞİŞMEDİ** (model, senaryolar, mutantlar aynen; G3 farkı 0 olmalı). Y36-1 ve Y36-2 denendi, ikisi de geri alındı:
+  - **Y36-1 (S-KS35-2 = A):** Y35-13 (c) susması kaldırılınca kararın örneğini kuran elle senaryoda (taksitli fatura TF'nin kendi kartı, kilitten sonra bağlı iade) kâhin bir alt sınırda yine
+    susuyor: "taksitli faturanın iadesi ((4) / 2B-S3 Ç7b)" — taksitli faturanın iadesinin kendi kartı nasıl küçülttüğü / kapattığı kâhinin Ç7b sınırı; S-KS35-2 yalnız kilit sınırındaki BAĞ
+    kuralını söylüyor, Ç7b'nin iade dağıtımını değil. Kararın sayısı (kart 900, taksit 3 300 açık, bakiye 300) bu sınır açılmadan kurulamıyor → Y35-13 (c) SUS'u AYNEN; DENENMEYEN + BAŞ MİMAR
+    KARARI GEREKİYOR (Ç7b sınırının açılması ayrı bakım işi). Muhasebe kâhini aynı kuralı zaten uyguluyor (İ16-12; yeni elle senaryo orada).
+  - **Y36-2 (S-KS35-6 = A):** SK-60 susması Mahsup Et bağlarında kaldırılınca net kuyruk yine kurulamıyor ("gecikmiş tutarı tanımsız — C16.4: net kuyruk kurulamıyor"): kilitli dönemde
+    netleşmiş kalemin kilitten sonraki bağla yeniden açılması S134 = C (BİLİNEN SINIR) okumasına bağlı. SK-60 SUS'u AYNEN; DENENMEYEN + BAŞ MİMAR KARARI GEREKİYOR. Kuralın alış yönü ve devirli
+    hâli muhasebe kâhininde kuruldu (İ16-13).
+- **Y36-2 / Y36-3 dayanağı DÜZELTİLDİ:** tablo "S-K4B2-1 = A" (Verilen Avans gecikmişe girer, gecikmiş 550) ve "S-K4B2-4 / -2 = A" yazıyor; bu kodlar girdide YOK (kâhinin kaynak listesinde olmayan
+  bir metinden alınmıştı). Girdinin S-KS35-6 örneği gecikmiş **400** diyor; kural metni + gecikmiş kuralı 550 veriyor — İKİ OKUMA → KULLANICIYA SORULMALI KS36-1 (muhasebe README "Kod sırasında
+  netleşen" 2; muhasebe kâhini o raporu susar).
+- **Planlanan mutantlar 448 / 449 / 450 KULLANILMADI** (kural kodlanmadı; mutasyon listesi aynen).
+- **Soru listesi ve BAŞ MİMAR maddeleri tek yerde:** muhasebe README "KULLANICIYA SORULMALI (kc36 …)" (KS36-1 cari tarafı da kapsar: cari kâhini o sınıfta zaten SUSAR — SK-60) ve "BAŞ MİMAR KARARI GEREKİYOR (kc36)" 2 / 3.
+
+
+## 49. 2.5.2 — Cari kâhini bakımı 37: S-DKD1-1 = A (KS36-1 geri alındı), S-K4B3-2 = B / S-K4B4-1 = A / S-K4B3-1 = C (kilitsiz yazılan iade), KS36-2 = A, devir / Excel / yaşlandırma kapsam ekleri (09.12.2026; girdi `docs/devir/2.5.2-DEVAM/kc37-kararlar.md`; kodu görmeyen AYRI el; muhasebe kâhini bakımı 17 / K-D 5 ile aynı toplu bakım) — kural seti `2.5.0` = §13 + … + §48 + bu bölüm
+
+Okuma kuralı (girdi): "program / yeni kod / taban / ölçüldü / 2.5.1'de" cümleleri ölçümdür; kural "= X" şıkkı ve "KÂHİNE DÜŞEN" satırıdır; "SENARYO VERİSİ" yalnız kurulumdur. İki okuma → kodlanmaz (SUS
++ KULLANICIYA SORULMALI). Konusu dilde HİÇ olmayan madde yalnız buraya yazılır (DENENMEYEN). Bu bölüm KODDAN ÖNCE yazıldı (ders 40); kod sırasında netleşen yer ayrı alt bölümde.
+Okunan / okunmayan dosyalar muhasebe README "Kâhin bakımı 17 / K-D 5 — Kaynaklar ve bağımsızlık" ile aynı (cari tarafında ek: bu dosyanın başlıkları, §47 başı, §48 tamamı, Y35-13 / KS35-1 / KS35-2
+satırları; `model.py` `iade` / `_s234_plan` çevresi ve `MUTASYONLAR` sonu; `oz-test.py` başı; `senaryolar/` d79; `kos.mjs` KOŞULMADI, DEĞİŞMEDİ, YAPIM-ASAMASI.json / BILINEN.json OKUNMADI).
+
+### Kural başına yorum (Y37-1 … Y37-8)
+
+| No | Girdi | Kâhinin bugünkü okuması | Ne değişir | SUS'a dönen / çıkan | Eski → yeni beklenti | Dayanak |
+|---|---|---|---|---|---|---|
+| Y37-1 | 1.1 S-DKD1-1 = A (KS36-1 geri alındı) | Mahsup Et'in alış bağında kilitte netleşmiş belge → net kuyruk kurulamıyor, SK-60 SUS (§48 Y36-2 "kod sırasında netleşen": SUS'un NEDENİ S134 = C — kilitli dönemde netleşmiş kalemin kilitten sonraki bağla yeniden açılması — KS36-1 DEĞİL) | yok — KS36-1'in yanıtı (gecikmiş 550) bu SUS'u kaldırmaz; S134 = C (BİLİNEN SINIR) AYNEN. Kararın sayısı muhasebe kâhininde kurulur (İ17-1: s172 / s137d) | yok (SK-60 AYNEN) | yok | girdi 1.1; §48 Y36-2; DENENMEYEN (cari tarafı) |
+| Y37-2 | 1.2 (a) S-K4B3-2 = B | §47 Y35-13 (a): kilit kuralı `iade` adımının YAZILDIĞI andaki `self.kilit` ile (sonradan konan kilit adımı geriye etkilemez) → kilitsiz yazılan iade S234 ile kartı küçültür → **zaten var — Y35-13 (a)** | yok (kural); yeni elle senaryo d81 (kilitsiz iade → sonra kilit; kart küçülür) + mutant 451 (kilitsiz yazılan iadeye de kural) | yok | yok (yeni senaryo) | girdi 1.2 (a) |
+| Y37-3 | 1.2 (b) S-K4B4-1 = A | Dilde iade DÜZENLE adımı YOK (`fatura_duzenle` yalnız satış faturası; iadesi olan faturayı S251 ile reddeder) | **kapsam dışı — dilde iade Düzenle yok** (§4 (a) yalnız alan verir, adım değil) | — | — | girdi 1.2 (b); DENENMEYEN + SÜRÜCÜ İÇİN |
+| Y37-4 | 1.2 (c) S-K4B3-1 = C | Kartın 'Tahsil Edilen'i (`odenen`) iadeyi saymaz (S158); S-K4B3-1'in sınıfı (kilitten sonra kilitli TAKSİTLİ faturanın kendi kartına iade) Y35-13 (c) ile SUS (§48 Y36-1 kod sırasında: Ç7b sınırı) | yok — **zaten SUS (Y35-13 (c))**; 'İade ile Kapandı' / Hareketler / ayrı gösterge alanı dilde YOK | yok | yok | girdi 1.2 (c) |
+| Y37-5 | 1.3 KS36-2 = A | Dilde DEVİR YOK (§48 Y36-3 / Y36-4) | **kapsam dışı — devir yok** (muhasebe İ17-5) | — | — | DENENMEYEN |
+| Y37-6 | 1.4 S-D4A11-3, 1.5 BAŞ MİMAR, 1.6 S-DKA611-1 | Devir, Alacak Yaşlandırma, Excel / Sheets kartı, kilit kural sürümü dilde YOK (§48 Y36-7 … Y36-9) | **kapsam dışı** (muhasebe İ17-6 / İ17-7 / İ17-8) | — | — | DENENMEYEN |
+| Y37-7 | 1.7 BAŞ MİMAR (fazla ödeme + kilitli taksitli faturanın iadesi Düzenle) | (i) kilit VARKEN yazılan iade taksitli faturanın kendi kartında → Y35-13 (c) SUS; (ii) kilit YOKKEN yazılan iade: S234 / taksitli fatura (Ç7b) — kâhinin koşusu: fatura gösterimi Y23-6 (ii) SUS, cari bakiye / iade belgesi açığı / gecikmiş değerle; iade Düzenle dilde yok | yok (kural); yeni elle senaryo d82 (iki cari: (i) SUS, (ii) değerle — Düzenle'siz) | yok | yok (yeni senaryo) | girdi 1.7; Düzenle kısmı DENENMEYEN |
+| Y37-8 | 2.1 … 2.4 | Kural Farkı, KDV mahsubu, devir, POS valörü cari dilinde YOK | **kapsam dışı** (muhasebe İ17-10 … İ17-13) | — | — | DENENMEYEN |
+
+
+### Kod sırasında netleşen (bakım 37; yorum tablosu DEĞİŞMEDİ)
+
+- **Y37-2:** yeni elle senaryo d81 (d79'un iadesi kilit YOKKEN, kilit SONRA): kart KS toplam 300 / kalan 300 / tahsil 0, SKF2 300 açık, gecikmiş 300, bakiye 600. Mutant 451 (`iade` adımında kilit yokken de kilit kuralı — asıl faturanın günü kilit sayılır) d81'i kırmızıya çevirmeli. Kural kodu DEĞİŞMEDİ.
+- **Y37-7:** yeni elle senaryo d82 — iki cari: P (iade kilitsiz, sonra kilit) değerle: bakiye −350, iade belgesi SIP 300 açık, TFP açık 0, gecikmiş 0; R (iade kilitten sonra) cari R tanımsız (`elleBelirsiz` "cari R" + "tanımsız"; `elleYok` gecikmiş), bakiye −350 (her okumada aynı); TF gösterimi iki caride Y23-6 (ii) SUS. d82'nin elle sayıları önce elle yazıldı; anahtar adları (`fatura:SIP:acik`) bir deneme koşusuyla bulundu (sayılar o koşudan alınmadı).
+- 448 / 449 / 450 numaraları boş (bakım 36'da planlanıp kullanılmadı); yeni mutant 451.
+
+### SÜRÜCÜ İÇİN (bakım 37)
+
+- Yeni adım / alan YOK. İade Düzenle (Y37-3) cari dilinde yok — programda iade Düzenle'yi sürecek bir adım gerekirse dil eki ayrı bakımda (SONRAKİ SÜRÜME).
+
+
+## 50. 2.5.2 — Cari kâhini bakımı 38: S-KC37-1 = B (kilitli dönemdeki POS tahsilatının kilitten sonraki iadesi ayrı borç kalemi), d81'in dayanağı (S-K4B3-2 = B / S-KLDK-2 = A), S-KTAH-1 / S-KTAH-2 / S-DKD2-2 / S-DKD2-3 / S-KTAX-1 kapsam ekleri (10.12.2026; girdi `docs/devir/2.5.2-DEVAM/kc38-kararlar.md`; kodu görmeyen AYRI el; muhasebe kâhini bakımı 18 / K-D 6 ile aynı toplu bakım) — kural seti `2.5.0` = §13 + … + §49 + bu bölüm
+
+Okuma kuralı (girdi): "program / bugün / ölçüm / sınama / tabanda / 2.5.1'de" cümleleri ölçümdür; kural "= X" şıkkı, KÂHİNE DÜŞEN satırı ve BAŞ MİMAR satırıdır; "SENARYO VERİSİ" yalnız kurulumdur.
+İki okuma → kodlanmaz (SUS + KULLANICIYA SORULMALI). Konusu dilde HİÇ olmayan madde yalnız buraya yazılır (DENENMEYEN). Bu bölüm KODDAN ÖNCE yazıldı (ders 40); kod sırasında netleşen yer ayrı
+alt bölümde. Okunan / okunmayan dosyalar muhasebe README "Kâhin bakımı 18 / K-D 6 — Kaynaklar ve bağımsızlık" ile aynı (cari tarafında ek: bu dosyanın başlıkları, §37 S239 / Y25-3 satırları,
+§47 … §49 tamamı; `model.py` `tahsilat_iade`, `borc`, `cari_sil`, `donem_kilitle` / kilit zinciri, iade susmaları ve `MUTASYONLAR` sonu; `oz-test.py` başı; `senaryolar/` d76 / d77 / d81;
+`kos.mjs` KOŞULMADI, DEĞİŞMEDİ; YAPIM-ASAMASI.json / BILINEN.json OKUNMADI).
+
+### Kural başına yorum (Y38-1 … Y38-7)
+
+| No | Girdi | Kâhinin bugünkü okuması | Ne değişir | SUS'a dönen / çıkan | Eski → yeni beklenti | Dayanak |
+|---|---|---|---|---|---|---|
+| Y38-1 | 1.1 (i) S-KC37-1 = B | §47 Y35-10 (c): iade edilen POS tahsilatı güncel kilitte (tahsilat ≤ L < iade) → adım `sus_dkm` (iki dünyada farklı çıkan denetimler yazılmaz); kilitsiz iadede tahsilatın tutarı iade kadar azalır, kapattığı kalem KENDİ vadesiyle açılır | (a) FATURAYA BAĞLI tahsilatta (tahsilat ≤ L < iade, L iadenin YAZILDIĞI andaki kilit): tahsilatın tutarı AZALMAZ (fatura kapalı kalır), iade tutarında AYRI borç kalemi (elle borç gibi; tarih = vade = iade günü — 'POS İadesi <iade günü>'); bakiye iade kadar artar; Kasa değişmez; RET sınırı (S-SUR-1: iadeler toplamı tahsilatı aşamaz) aynen. (b) Kilit SONRADAN kaldırılır ya da tahsilatın gününden geriye alınırsa (tahsilat artık kilitte değil) ayrı kalemin akıbeti kararda yok → SUS (KS38-2; KS35-1 ile aynı aile). Kilitsiz ikiz (tahsilat > L) DEĞİŞMEZ | SUS'tan ÇIKAN: Y35-10 (c)'nin "kilitli dönemdeki tahsilat" kolu FATURAYA BAĞLI tahsilat için. SUS'ta KALAN: kilitli BAĞSIZ tahsilatın iadesi (KS38-1), "sonraki bağsız" ve S168 kolları (aynen). SUS'a DÖNEN: (b) | d77 i4: `elleYok` → değer: F4 açık 0, C4 bakiye 100, C4 gecikmiş 100 (02.12'de; iade vadesi 05.11). Yeni d83 / d84 (kararın örneği, bakış 08.01 ve 20.01), d85 (KS38-1 / KS38-2 SUS) | girdi 1.1 |
+| Y38-2 | 1.1 (ii) / (iii), 1.2, 1.3, 1.4, 1.7 | Cari dilinde DEVİR YOK (`destekofis-cari/3`) | — **kapsam dışı** (muhasebe İ18-1 … İ18-5) | — | — | DENENMEYEN |
+| Y38-3 | 1.5 S-KTAH-2 = A | `cari_sil` → §12 C1 (2.4.9): HAREKETLİ cari silinemez (bakiye 0 da olsa), hareketsiz silinir | Devirsiz kural **zaten var — §12 C1** (kararın "devirsizdeki kural" sözüyle aynı); devirli kısım **kapsam dışı** (devir yok) | — | — | girdi 1.5; DENENMEYEN (devirli) |
+| Y38-4 | 1.6 (S-K4B3-2 = B, S-KLDK-2 = A) | §49 Y37-2 / d81: kilitsiz yazılan iade (kilit sonra) S234 ile Mevcut Borç kartını küçültür — kart KS toplam 300 / kalan 300 / tahsil 0 | YOK — TEK OKUMA (aşağıda elle hesap): kart toplamı ve tahsil edileni **Y25-3**'ün ölçüsüne dayanır: "iadenin YAZILDIĞI anda … faturanın bir kısmı kuyrukta kartın DIŞINDA açık (D > 0)" — 10.01'de SKF'nin dış 300'ü 10.12 bağsız tahsilatla KAPALI (D = 0) → iadenin tamamı kartın payını düşer, kart karar (4) / S234 ile küçülür; kullanıcının seçtiği S-K4B3-2 B metni de aynı sonucu söylüyor ("kilitsizken yazılan iade eskisi gibi kartı küçültür"). "Bağlar önce" (C13.4 (3)) kuyruğun KURULUŞ sırasıdır (yazılmış bağlar bağsız paradan önce); iadenin yazıldığı anda henüz olmayan bağı geriye taşımaz. S-KLDK-2'nin B şıkkı seçilmedi (kural değil) ama parantezi de aynı | yok | yok (d81 AYNEN); yeni d86 / d87 (d81 kart vadelerinden sonraki iki bakış günü: 15.03.2027 gecikmiş 400, 15.04.2027 gecikmiş 600) | §37 Y25-3, girdi 1.6 |
+| Y38-5 | 2.1 S-DKD2-2 = A | KDV mahsubu dilde YOK | — **kapsam dışı** (muhasebe İ18-6); dil eki §4 (d) yalnız "modelde yoksa" muhasebe için — cari dilinde KDV yok | — | — | DENENMEYEN |
+| Y38-6 | 2.2 / 2.3 / 2.4 | devir / defter yok | — **kapsam dışı** (muhasebe İ18-4 / İ18-5 / İ18-1) | — | — | DENENMEYEN |
+| Y38-7 | §3 girmeyenler | — | S-DKD2-1 (Devri Yenile), 'Sırayla Mahsup Et', ileti cümleleri, Gider Ödemesi, Gelir Tablosu / Bilanço, Ödeme Hatırlatma, 102.00 kovası, yanıtsız sorular (KS35-1 AYNEN SUS) — cari dilinde ya yok ya da dokunulmadı | — | — | — |
+
+### Y38-4 — 1.6'nın elle hesabı (iki okuma; kâhin TEK okumayı seçti)
+
+Veri (d81 = S-KLDK-2'nin örneği, kilit sonra): SKF 01.12.2026 900 (3 adet); 02.12 Mevcut Borç kartı KS 600, 3 × 200, vadeler 01.02 / 01.03 / 01.04.2027 (SKF'nin 600'ünü içine alır; SKF'nin
+300'ü kartın dışında, kendi vadesi 01.12); 10.12 bağsız tahsilat 300; 05.01.2027 SKF2 300 (vadesiz → vade 05.01); 10.01 SKF'ye bağlı iade 300 (kilit YOK); sonra kilit 31.12.2026.
+
+| | Okuma 1 — "bağlar önce": dış kısım iade için AÇIK | Okuma 2 — iadenin yazıldığı an: dış kısım KAPALI (kâhin, Y25-3) |
+|---|---|---|
+| İade nereye | SKF'nin dış 300'ü (bağ); kart değişmez | Kartın payı: kart 300 küçülür (vadesi en önce gelen açık taksitten — S234 / S237) |
+| 10.12 bağsız 300 | sıradaki borca: kartın 01.02 taksiti 200 + 01.03 taksitinden 100 | SKF'nin dış 300'ü (zaman sırası; bağ yok) |
+| Kart toplamı | 600 | 300 |
+| Tahsil edilen | 300 | 0 |
+| Kalan | 300 | 300 |
+| Taksit taksit açık (vade) | 01.02: 0 · 01.03: 100 · 01.04: 200 | 01.02: 0 (küçüldü) · 01.03: 100 (100 küçüldü) · 01.04: 200 |
+| SKF2 açık | 300 (05.01) | 300 (05.01) |
+| Bakiye | 900 + 300 − 300 − 300 = 600 | 600 |
+| Gecikmiş 15.01.2027 | 300 (SKF2) | 300 |
+| Gecikmiş 15.03.2027 | 300 + 100 = 400 | 400 |
+| Gecikmiş 15.04.2027 | 300 + 100 + 200 = 600 | 600 |
+
+İki okuma yalnız **kart toplamı** (600 / 300) ve **tahsil edilen** (300 / 0) alanlarında ayrışır; açık tutarlar, vadeler, bakiye, gecikmiş aynı. Kâhin Okuma 2'de kalır (dayanak yukarıda: Y25-3'ün "YAZILDIĞI
+anda … kuyrukta" ölçüsü + kullanıcının seçtiği S-K4B3-2 B metni "kartı küçültür" — Okuma 1'de kart KÜÇÜLMEZ, seçilen metinle çelişir). Model DEĞİŞMEZ. Ana oturumun programla karşılaştırmasında
+bu iki alanda fark çıkarsa: fark yeniden üretilir (ders 6); kâhinin seçimi kullanıcıya teyit için iletilebilir (rapor "BAŞ MİMAR" bölümünde not).
+
+**Ders 59 (planlanan):** Y38-1 — "fatura yeniden açılır" okuması (A) d83'te (bakış 08.01) F1 açık 200 + gecikmiş 200 verir (B: F1 0, gecikmiş 0 — iade kaleminin vadesi 08.01, "vade < bugün" değil);
+"ayrı kalemin vadesi asıl tahsilat günü" kodu d83'te gecikmiş 200 verir; d84 (20.01) iki okumada gecikmiş 200 — yalnız F1 açık ayırır. Y38-4 — d86 / d87 bakış günleri iki okumayı ayırmaz (tablo);
+ayıran yalnız kart toplamı / tahsil edilen (d81'de zaten var — mutant 451 ve "küçültmeyi tahsilatlı taksitten yapan" kod d81'i kırmızıya çevirir).
+
+
+### Kod sırasında netleşen (bakım 38; yorum tablosu DEĞİŞMEDİ — ders 40)
+
+- **Y38-1 — tahsilat_iade:** kuralın alanı = faturaya BAĞLI (`fatura`), taksit kartına bağlı OLMAYAN, şüpheliden düşmemiş (S168) POS tahsilatı; güncel kilitte (tahsilat ≤ L < iade). Ayrı kalem elle Borç Yaz
+  yoluyla kurulur (`borc` — tarihi iade günü, vadesiz → vade = tarih, "vade < bugün" ertesi gün; C16.4 / S1); bu yüzden adımdan sonra `mizanBilinir` false (elle borcun karşı hesabı — banka — planda
+  yok; bakım 35'ten beri kilitsiz POS iadesinde mizan tahsilat tutarından türer). Aşım sayacı (S-SUR-1) ayrı kalemde de işler (iade toplamı ilk tutarla karşılaştırılır).
+- **Y38-1 (b) SUS dünyası:** iki dünyalı SUS (adım kabul / adım yok) ayrı kalem DURURKEN koşulsaydı F2 açığı iki dünyada aynı (0) çıkıp YAZILIRDI — oysa "fatura yeniden açılır" okumasında 100. Bu
+  yüzden kilit kalkınca (ya da tahsilattan önceye alınınca) kâhin o adımı ÖBÜR okumaya (tahsilat iade kadar azalır, kalem kalkar) çevirir; iki dünyada farklı çıkan fatura açığı / bakiye / gecikmiş
+  yazılmaz (d85 C2). Kilitli kalan cari (d85 C3) değerle.
+- **d77 C4:** elle tablo kâhin koşulmadan yazıldı (F4 0 / bakiye 100 / gecikmiş 100), ilk koşuda tuttu. d83 / d84: kararın F0'ı (vade 25.01) cari dilinde fatura vadesi olmadığından **vadeli elle
+  Borç Yaz** (B0) ile kuruldu — kararın bakiye 300 / 20.01 gecikmiş 200 sayıları aynen; "Açık Faturalar yalnız F0" cari dilinde ölçülmez (muhasebe s179 / s190 ölçer).
+- **Mutantlar:** 452 (A okuması — fatura yeniden açılır), 453 (ayrı kalem asıl tahsilat gününde), 454 (Y38-1 (b) SUS yok — `SUSMA_MUTANTLARI`'na eklendi). Hedefli ön bakış: 452 → d77 / d83 / d84 / d85,
+  453 → d83, 454 → d85 kırmızı; eski 438 (d76 / d77), 447 (d77 / d85), 451 (d81 / d86 / d87) hâlâ kırmızı. Kanıt koşusu aşağıda.
+
+### SÜRÜCÜ İÇİN (bakım 38)
+
+- Kilitli dönemde faturaya bağlı POS tahsilatının kilitten sonraki iadesi: programda iade, faturayı AÇMAMALI; carinin açık kalemlerinde / gecikmişinde iade gününde (vadesi iade günü) ayrı borç kalemi
+  ("POS İadesi <gün>") görünmeli; tahsilat kaydının tutarı değişmemeli. Kâhinin dil adımı aynı (`tahsilat_iade`); yeni alan yok.
+
+### Kanıt (bakım 38; ham çıktılar `docs/kanit/2026-12-10/kc38-*`)
+
+- Öz test (`oz-test.py`, bütün mutantlar dahil): UTC **17868 / 17868** çıkış 0 (339 sn, commit 29f490f), İstanbul **17868 / 17868** çıkış 0 (318 sn, commit 1e957ee). 250 mutant satırının
+  hepsi YAKALANDI; yeni 452 / 453 / 454 DEĞERLE (ilk yakalayan: 452 → d77 `k1:fatura:F4:acik`, 453 → d83 `k1:cari:K:gecikmis`, 454 → d85 `adim:i2:durum`), eski 438 / 447 / 451 hâlâ DEĞERLE.
+- Eski kâhin kırmızısı (taban be4da99a3'ün modeli + yeni senaryolar, d7* / d8*): çıkış 1, 4 / 8 — d77 / d83 / d84 / d85 kırmızı (neden: eski Y35-10 (c) SUS — yeni anahtarlar YOK; d85'te Y38-1 (b)
+  belirsizi yok); d76 / d81 / d86 / d87 yeşil (d76 / d81 eski; d86 / d87 Y38-4 tek okumasının kapsam eki — model değişmedi).
+- G3 (tabana göre, 117 senaryo, rastgele dahil): DEĞİŞEN 1 (d77 — i4 anahtarları YOK → değer, projeksiyon / takvim / vade takibinde i4 kalemi, belirsizden Y35-10 i4 çıktı), YENİ d83–d87,
+  KALKAN 0, BEKLENMEYEN 0. SUS'tan ÇIKAN: d77 i4 (Y35-10 (c)); eski senaryolarda SUS'a GİREN yok; yeni d85'te bilerek SUS: C1 (bağsız — KS38-1) ve C2 (Y38-1 (b) — KS38-2).
+
+
+## 51. 2.5.2 — Cari kâhini bakımı 39: KS38-1 = A (kilitli dönemdeki BAĞSIZ / taksit kartlı POS tahsilatının kilitten sonraki iadesi ayrı borç kalemi), KS38-2 = B (kilit kalkınca / tahsilattan önceye alınınca ayrı kalem kalkar), KS38-3 = A (kilitsiz yazılan iadede kart Toplam 600 / Ödenen 300 — bakım 38'in Y38-4 tek okuması GERİ ALINDI), S-KTA2-1 = B, S-KTAPOS-1 = B, S-KTAPOS-2 = A, 1.7 BAŞ MİMAR, S7B1-B = C (10.12.2026; girdi `docs/devir/2.5.2-DEVAM/kc39-kararlar.md`; kodu görmeyen AYRI el; muhasebe kâhini bakımı 19 / K-D 7 ile aynı toplu bakım) — kural seti `2.5.0` = §13 + … + §50 + bu bölüm
+
+Okuma kuralı (girdi, bağlayıcı): "program / bugün / ölçüm / ÖLÇÜLDÜ / sınama / s7-c / s7-d / 2.5.1'de / 2.5.2'nin şimdiki kodu" cümleleri programın davranışının ölçümüdür — kural kaynağı DEĞİL; kural satır başındaki
+"= X" şıkkının kendi cümlesi ve KÂHİNE DÜŞEN satırıdır; "SENARYO VERİSİ" yalnız kurulumdur (beklenenler kâhinin kurallarından ELLE). İki okuma → kodlanmaz (SUS + KULLANICIYA SORULMALI). Konusu dilde HİÇ olmayan
+madde yalnız buraya yazılır (DENENMEYEN). Bu bölüm KODDAN ÖNCE yazıldı (ders 40); kod sırasında netleşen yer ayrı alt bölümde. Okunan / okunmayan dosyalar muhasebe README "Kâhin bakımı 19 / K-D 7 —
+Kaynaklar ve bağımsızlık" ile aynı (cari tarafında ek: bu dosyanın başlıkları, §48 … §50 tamamı, C13.4 (1)–(11), §40 S255 / Y28-1 başı; `model.py` `tahsilat`, `kart_tahsilat`, `tahsilat_iade`, `donem_kilitle`,
+`iade`, `_s234_plan`, `_s234_kaydet`, kuyruktaki iade bağı, `MUTASYONLAR` sonu; `oz-test.py` `main`; `senaryolar/` d81, d83, d85; `kos.mjs` KOŞULMADI, DEĞİŞMEDİ, OKUNMADI; YAPIM-ASAMASI.json / BILINEN.json OKUNMADI).
+
+### Kural başına yorum (Y39-1 … Y39-9)
+
+| No | Girdi | Kâhinin bugünkü okuması | Ne değişir | SUS'a dönen / çıkan | Eski → yeni beklenti | Dayanak |
+|---|---|---|---|---|---|---|
+| Y39-1 | 1.1 KS38-1 = A | §50 Y38-1: ayrı borç kalemi YALNIZ faturaya bağlı (`fatura`), karta bağlı olmayan, şüpheliden düşmemiş POS tahsilatında (tahsilat ≤ L < iade); bağsız ve taksit kartlı tahsilatın kilitten sonraki iadesi Y35-10 (c) iki dünyalı SUS (KS38-1). Dilde taksit kartına POS'la tahsilat YOK (`kart_tahsilat` yalnız nakit — Kasa'ya girer) | (a) Kilitli dönemdeki (tahsilat ≤ L < iade; L iadenin YAZILDIĞI andaki kilit — bakım 38 ile aynı ölçü) BAĞSIZ ya da taksit kartına bağlı POS tahsilatının iadesi de bağlı tahsilat gibi: tahsilatın tutarı AZALMAZ (kapanışlar değişmez), iade tutarında AYRI borç kalemi (tarihi = vadesi = iade günü); bakiye iade kadar artar; Kasa değişmez; S-SUR-1 RET sınırı aynen. Şüpheliden düşmüş (S168) tahsilat AYNEN SUS (kararın konusu değil). (b) DİL EKİ — §4'ün tek istisnası: `kart_tahsilat` adımına `yol: "pos"` ALANI (kart ve POS adımları zaten var; bağ tek alanla kurulur): POS'la taksit tahsilatı — Kasa'ya girmez (Y35-10 (a) ile aynı), kartın taksitlerini kart tahsilatı gibi kapatır (C13.4 (3)), `tahsilat_iade` onu iade edebilir. Kilitsiz kart POS iadesi S-SUR-1 = B'nin genel kuralıyla (tahsilat azalır, kapattığı taksit kendi vadesiyle açılır) — kararlar ayrıca söylemiyor; bu bakımda senaryosu YOK (DENENMEYEN) | SUS'tan ÇIKAN: Y35-10 (c)'nin "kilitli dönemdeki tahsilat" kolu bağsız ve kartlı tahsilat için (S168 kolu ve kilitsiz "sonraki bağsız" kolu AYNEN SUS) | d85 C1 (`i1`, bağsız): `elleYok` → değer (kilit sonra 03.10'a alındığı için Y39-2 ile birlikte: F1 açık 100, bakiye 100, gecikmiş 100). Yeni elle senaryolar: kararın örneği (bağsız; bakış 08.01 ve 20.01.2027) + taksit kartlı POS (bakış 08.01 ve 20.01.2027) | girdi 1.1 (KÂHİNE DÜŞEN "bakım 38 §1.1'in ayrı borç kalemi BAĞSIZ tahsilata ve taksit kartına bağlı POS tahsilatına da uygulanır"); §4 |
+| Y39-2 | 1.2 KS38-2 = B | §50 Y38-1 (b): ayrı kaleme dönmüş iadenin tahsilatı artık kilitli dönemde değil (kilit kaldırıldı ya da tahsilatın gününden geriye alındı) → kâhin o adımı öbür okumaya (tahsilat iade kadar azalır, kalem kalkar) çevirir ve iki dünyalı SUS koyar | SUS KALKAR, çevirme KALIR: kilit kalkınca ya da tahsilattan ÖNCEKİ bir güne alınınca (kontrol anındaki kilit — S-T4-1-K = A) ayrı kalem kalkar, tahsilatın tutarı iade kadar azalır, kapattığı kalem KENDİ vadesiyle açılır (S-SUR-1 = B). Bağsız tahsilatta tahsilattan iadeye kadar başka bağsız tahsilat varsa kilitsiz yolun Y35-10 (c) SUS'u aynen. Kilit tahsilatla iade ARASINDAKİ bir güne alınırsa tahsilat hâlâ kilitli dönemde → kalem KALIR (kararın kendi sözü: kalem yalnız "kilit kalkınca ya da tahsilattan ÖNCEKİ bir güne alınınca" kalkar — tek okuma). Kilit önce tahsilattan önceye alınıp SONRA yeniden tahsilatı kapsayan güne getirilirse: kâhinin kuralları iki okuma veriyor (cari: çevirme kalıcı — kalem dönmez; muhasebe: S19 A + EK-2B 28 `min(yazılış kilidi, güncel kilit)` — kalem döner) → **KULLANICIYA SORULMALI KS39-1** + iki dünyalı SUS (yeni kod Y39-2 (c)) | SUS'tan ÇIKAN: Y38-1 (b) (her senaryoda). SUS'a DÖNEN (yeni): Y39-2 (c) — kilit geri alınıp yeniden tahsilatı kapsayan güne getirilmiş ayrı kalem | d85 C2: `elleYok` (`adim:i2:durum`, `k1:fatura:F2:acik`, `k1:cari:C2:bakiye`, `k1:cari:C2:gecikmis`) + belirsiz Y38-1 → değer: i2 ok, F2 açık 100, bakiye 100, gecikmiş (02.12) 100 — kararın sayıları. Yeni ders 59 eşleri (ayrı cariler): kilit tamamen kaldırılır; kilit tahsilatla iade arasına (kalem kalır); kilit önce geriye sonra yeniden ileri (SUS) | girdi 1.2 KÂHİNE DÜŞEN; S-T4-1-K = A (§44 Y32-4) |
+| Y39-3 | 1.3 KS38-3 = A | §50 Y38-4 Okuma 2 (d81 / d86 / d87): iadenin YAZILDIĞI anda kuyrukta (iade hariç, bağsız para dahil) faturanın kart dışındaki açığı D = 0 → iadenin tamamı kartın payını düşer — kart Toplam 300 / Ödenen 0 / Kalan 300 | Bakım 38'in tek okuması GERİ ALINIR → Okuma 1. Kural: Y25-3'ün (S239 = A) "önce kartın dışındaki açık" ölçüsü C13.4 (3) "bağlar önce" ile okunur — iade asıl faturasına bir BAĞDIR ve hedefini "zamandan bağımsız", BAĞSIZ paradan ÖNCE kapatır; bu yüzden D, iadenin bağı kuyruğa konmuş hâlde (bağlar önce, bağsız para sonra) faturanın kart dışındaki kısmının iadeye açık kalanıdır; o kısmı daha önce kapatmış bağsız para C13.4 (4) ile sıradaki açık borca (kartın taksitleri dahil — C13.4 (5)) kayar. Kart yalnız iadenin bu kısma SIĞMAYAN kısmı kadar küçülür (karar (4) / S234 / S237 — vadesi en önce gelen açık taksitten). Kapsam: iade YAZILDIĞI anda kilit kuralına (S-KLDK-2 = A / Y35-13 (a)) girmeyen iade — yani "kilitsizken yazılan iade" (S-K4B3-2 = B'nin "ESKİSİ GİBİ" sözü); kilit VARKEN yazılan iade (Y35-13 (a) / (c)) DEĞİŞMEZ. Düzenle'nin azaltması (aynı plan işlevi) DEĞİŞMEZ (kararın konusu değil) | yok | d81: `k1:kart:KS:toplam` 30000 → 60000, `k1:kart:KS:odenen` 0 → 30000 (`kalan` 30000, SKF2 300, gecikmiş 300, bakiye 600 AYNEN). d86 / d87: kart anahtarları varsa aynı eski → yeni; gecikmiş 400 / 600 AYNEN. Yeni bakış: 02.03.2027 (01.03 vadesinin ertesi günü — gecikmiş SKF2 300 + 01.03 taksitinin kalanı 100 = 400) | girdi 1.3; C13.4 (3) / (4) / (5); §37 Y25-3 |
+| Y39-4 | 1.4 S-KTA2-1 = B | Dilde bir iadeyi "eski sürümün yazdığı" diye kurmanın yolu YOK (kilit kuralı yalnız iadenin yazıldığı andaki `self.kilit` ile) | Kural belgeye: 2.5.1 ve öncesinin yazdığı (işaretsiz) satış iadesi 2.5.1'deki gibi kalır; kilit kuralları (S-KLDK-2 = A, S-K4B3-2 = B, §50 Y38-1, bu bölümün Y39-1) yalnız 2.5.2'nin YAZDIĞI iadeye | — | — (senaryo açılmaz; bağımsız beklentisi 2.5.1'in gerçek kodu — eski sürüm fark testi) | girdi 1.4; DENENMEYEN |
+| Y39-5 | 1.5 S-KTAPOS-1 = B | Devirsiz üst sınır **zaten var — §47 Y35-10 (b)** (S-SUR-1: iadelerin toplamı tahsilatın İLK tutarını aşamaz — `posIlk`, kaydın bütünü); dilde DEVİR ve POS'un bankaya geçişi (valör, taksit taksit aktarım) YOK | **kapsam dışı — devir / bankaya geçiş yok** (muhasebe İ19-3) | — | — | girdi 1.5; DENENMEYEN (devirli) |
+| Y39-6 | 1.6 S-KTAPOS-2 = A | Kayıt tahsilatı dilde geçersiz işlem (`GECERSIZ_ISLEM` "kayit_tahsilat"); stok satışının POS'la tahsili ve devir YOK | **kapsam dışı** (muhasebe İ19-4) | — | — | girdi 1.6; DENENMEYEN |
+| Y39-7 | 1.7 BAŞ MİMAR (K'de açık iade belgesinin devri) | devir yok | **kapsam dışı** (muhasebe İ19-7 — zaten var İ17-7) | — | — | DENENMEYEN |
+| Y39-8 | 1.8 S7B1-B = C | Excel / Sheets taksit kartı dilde YOK (§48 Y36-8 / Y36-9) | **kapsam dışı**; not: **"S7B1-B = C — BİLİNEN SINIF"** (ters sıralı Excel kartının 'Excel'de ödenmiş' kısmı — kâhinlerin S-SUR7-1 = A kuralı değişmez, karşılaştırmada bu sınıfın farkı adıyla ayrılır; muhasebe İ19-5) | — | — | girdi 1.8; DENENMEYEN |
+| Y39-9 | §3 girmeyenler | — | S-DKA611-1 'ikisi de içeride' (zaten var — muhasebe İ17-8 / İ16-10; cari dilinde Excel kartı yok); ayrı POS iadesi kaleminin 'Kalan'ı ve fazla ödenmiş taksitli faturaya kilitsiz iade (§49 / §50 beklentileri AYNEN — d82 / d83 / d84 değişmez); ileti cümleleri, ekran adları, Mutabakat iç denetimleri, 'Sırayla Mahsup Et'; Gider Ödemesi, Gelir Tablosu / Bilanço, Ödeme Hatırlatma (sonraki sürüm); yanıtsız soru yok (KS35-1 AYNEN SUS) | — | — | girdi §3 |
+
+### Y39-3 — 1.3'te geri alınan okuma ve yeni sonucun dayanağı (KODDAN ÖNCE)
+
+- **Geri alınan:** §50 Y38-4 "Okuma 2" — ölçü "iadenin YAZILDIĞI anda … kuyrukta kartın DIŞINDA açık (D > 0)" (Y25-3) iade HARİÇ, bağsız para DAHİL kurulmuş kuyrukta okunmuştu: 10.12 bağsız 300 SKF'nin dış 300'ünü
+  kapatmış → D = 0 → kart küçülür. Dayanağı olarak gösterilen S-K4B3-2 B metnindeki "kartı küçültür" sözü kullanıcının kendi yanıtıyla (KS38-3 = A: "S-K4B3-2 = B'nin 'kilitsizken yazılan iade ESKİSİ
+  GİBİ' sözü") 2.5.1'in gösterimi diye netleşti.
+- **Yeni sonuç (Okuma 1) kâhinin hangi kuralından:** C13.4 (3) "Bağlar önce … satış iadesinin asıl faturası — hedefini **zamandan bağımsız** kapatır" + C13.4 (4) "bağsız alacak … KENDİ TARİHİNDE açık olan
+  kalemlere … dağılır" + C13.4 (5) "kart seçilmeden alınan tahsilat taksitleri de kapatır". İade bir bağ olduğu için SKF'nin kart dışındaki 300'ünü bağsız 10.12 tahsilatından ÖNCE kapatır; 10.12 tahsilatı
+  kendi gününde açık olan sıradaki borca (kartın 01.02 taksiti 200 + 01.03 taksitinden 100) kayar. Y25-3'ün "önce dış açık" ölçüsü bu bağlar-önce kuyruğunda okunur (D = 300 → iadenin tamamı dışa, kart
+  küçülmez). §40 Y28-1 (S255) bağın zamandan bağımsızlığını kart gününden sonraki BAĞLI TAHSİLAT için aynı sözle okumuştu ("aradaki bağsız ödemeler bu kısmı ondan önce alamaz").
+- **Sayılar (kararın 'İKİ SEÇENEKTE AYNI' sayıları elle):** SKF 900 (3 adet), kart KS 600 (SKF'nin 600'ünü 02.12'de tüketir), dış 300 (vade 01.12). İade 10.01 300 → dış 300 kapanır (bağ). 10.12 bağsız 300 →
+  kartın 01.02 taksiti 200 + 01.03 taksitinden 100. SKF2 05.01 300 açık. Kart: Toplam 600, Ödenen 300, Kalan 300; taksit kalanları 0 / 100 / 200. Bakiye 900 + 300 − 300 − 300 = 600. Gecikmiş 15.01: SKF2 300;
+  02.03: 300 + 100 = 400; 15.03: 400; 15.04: 300 + 100 + 200 = 600. Kararın sayılarıyla AYNI (fark yok).
+- **Ders 59:** Okuma 2'yi (bakım 38 kodu) uygulayan kod d81'de kart toplamı 300 / ödenen 0 verir → kırmızı (yeni mutant 457). Bakış günleri iki okumayı AYIRMAZ (gecikmiş ve kalanlar aynı) — ayıran yalnız
+  kart Toplam / Ödenen (yazılı).
+
+### Ders 59 (planlanan; sayılar senaryo yorumlarında ELLE)
+
+- Y39-1 bağsız (kararın örneği; cari dilinde fatura vadesi yok → d83'teki gibi vadeli elle Borç Yaz: B1 300 vade 01.12.2026, B2 200 vade 10.12.2026; 05.12.2026 bağsız POS 500; kilit 31.12.2026; 08.01.2027 iade
+  200): A → bakiye 200; 08.01'de gecikmiş 0 (kalemin vadesi 08.01 — "vade < bugün" değil), 20.01'de 200. "En son kapanan kalem geri açılır" (B; yeni mutant 455) → B2 200 (vade 10.12) → 08.01'de gecikmiş
+  200 → kırmızı. "Kalem asıl tahsilat gününde" (mutant 453 bağsız kolu) → 08.01'de gecikmiş 200 → kırmızı. 20.01'de iki okuma aynı (200) — ayıran 08.01.
+- Y39-1 kartlı: KF 600 (01.10.2026), Mevcut Borç kartı KK 600 (3 × 200, vadeler 01.11 / 01.12.2026 / 01.01.2027), 05.12.2026 POS'la Taksit Tahsilatı 400 (taksit 1 ve 2 kapanır), kilit 31.12.2026, 08.01.2027
+  iade 150. A → kart Ödenen 400 / Kalan 200 (taksit 3); ayrı kalem 150 (vade 08.01); bakiye 350; 08.01 gecikmiş 200 (taksit 3); 20.01 gecikmiş 350. B (iade taksiti geri açar) → kart Ödenen 250 / Kalan 350
+  (taksit 2: 150, vade 01.12) → 08.01 gecikmiş 350 → kırmızı.
+- Y39-2: kilit tamamen kaldırılır (B: fatura kendi vadesiyle açık; A — mutant 456 — fatura 0); kilit tahsilatla iade arasına (kalem KALIR — "kilit kalkınca kalem kalkar"ı her geri almada uygulayan kod fatura
+  açığını 100 yazar → kırmızı); kilit geri sonra ileri (SUS — SUS koymayan kod — mutant 458 — değer yazar → `elleYok` kırmızı).
+- Yeni mutantlar: 455 (KS38-1 B — bağsız / kartlı kilitli tahsilatın iadesi kilitsiz yoldan: tahsilat azalır), 456 (KS38-2 A — kilit geri alınınca kalem kalır), 457 (KS38-3 B — bakım 38'in Okuma 2'si),
+  458 (Y39-2 (c) SUS yok — SUSMA). Bakım 38'in 452 / 453 / 454'ü: 452 ve 453 bağlı kolda aynen; 454 (Y38-1 (b) SUS yok) kural olduğu için KALKAR (SUS kalktı — mutantın kendisi artık kural).
+
+### Kod sırasında netleşen (bakım 39; yorum tablosu DEĞİŞMEDİ — ders 40)
+- **Y39-3 ölçüsünün alanı:** "bağlar önce" ölçüsü (iadenin bağı kuyruğa küçülmesiz konmuş hâlde kartın faturadan tüketebildiği) YALNIZ faturanın kart dışındaki kısmı (tutar − kartın payı) iadeden az
+  açıkken hesaplanır — kart faturanın tamamını içine almışsa (d56 N2: kart FN2A'nın 600'ünü almış, iade 600) ölçü değişmez, bakım 25'in yolu AYNEN (bu sınırlama olmadan d56 N2'de geçici bağ kartı
+  FN2B'ye kaydırıyor ve "başka kalem" SUS'u yanlışlıkla çıkıyordu — ilk koşuda görüldü, kural metni değişmedi). Ölçü bakım 25'in ölçüsünden BÜYÜK çıkınca dış kısım küçülme planının `dis`'i olur;
+  iadenin tamamı kart dışına gidiyorsa plan "küçülme 0, dış = iade" olarak yazılır (kuyrukta bağ, kart tüketiminden önce faturadan düşer). Kart bu ölçüde başka kalem de tüketiyorsa SUS (Y39-3 — kâhinin
+  sınırı; d81 / d86 / d87 / d95'te yok).
+- **Y39-2 (c) SUS'unun biçimi:** iki dünyalı SUS'ların "adım kabul / adım yok" dünyası bu sınıfın iki OKUMASINI temsil etmiyor (rastgele m28 tohum 2 ve 5'te "kilit yeniden konunca (k3) = k1"
+  değişmezi `projeksiyon:cari` / `takvim:cariKalemSayisi`de kırıldı — ilk tam öz testte görüldü). SUS, bakım 30'un SK-55 düzeniyle İKİ OKUMA dünyasına çevrildi: bu koşu "çevirme kalıcı", karşılaştırma
+  dünyası "kalem döner" (yeniden kilitlemede çevirme geri alınır — muhasebe kâhininin `min`'i); iki okumada farklı çıkan denetim yazılmaz. d94'te iki okumada AYNI çıkan bakiye (100) ve gecikmiş (100 —
+  F2 vadesi 20.09 ↔ kalem vadesi 05.11, ikisi de 02.12'den önce) yazılır, F2 açığı ve kalem (`hareket:i2:var`) yazılmaz.
+- **Taksit kartlı POS'ta hareket Kalan'ı:** kartlı ve faturalı caride elle hareket Kalan'ı bakım 4'ten beri yazılmıyor (sayım kesin değil) — d90 / d91'de ayrı kalemin `kalan` anahtarı yok, `var` var;
+  bakiye ve gecikmiş kalemi taşıyor.
+
+### SÜRÜCÜ İÇİN (bakım 39)
+- `kart_tahsilat {yol: "pos"}` (girdi §4 istisnası, 1.1 (iii)): kartın Taksit Tahsilatı POS'la alınır — programda kart seçilerek alınan POS tahsilatı (Banka → POS Tahsilatı, kayıt = kart). Kasa'ya
+  yazılmaz; tahsilat kimliği `tahsilat_iade`'nin `tahsilat` alanında kullanılır. Komisyon / valör cari kâhinin alanı değil (sürücü programın varsayılanını verir).
+- `tahsilat_iade` (POS iadesi) — kilitli dönemdeki bağsız / kartlı tahsilatta da adım KABUL, ayrı borç kalemi (Y39-1); şüpheliden düşmüş (S168) tahsilatta SUS aynen.
+- `donem_kilitle` sırası (KS38-2): kilit geri alma / kaldırma ve yeniden ileri alma adımları programda Dönem Kilidi ekranının "Kilidi Aç" / "Kilitle" işlemleri; Y39-2 (c) dünyasında (d94) beklenen
+  yalnız iki okumada aynı anahtarlar.
+- Yeni senaryolar d88–d95 (elle); d81 / d85 / d86 / d87'nin beklentileri değişti (G3).
+
+### Kanıt (bakım 39; ham çıktılar `docs/kanit/2026-12-10/kc39-*`)
+- Rapor `docs/devir/2.5.2-DEVAM/kc39-rapor.md`'de (öz test iki saat diliminde, mutantlar, eski modelde kırmızılar, G3).
+
+
+## 52. 2.5.2 — Cari kâhini bakımı 40: Ç7b sınırı açılır (BAŞ MİMAR + karar (4) 2B-S3 = A + S238 = A), S-KS35-2 = A + S-UD4586-1 = A (kilitten sonra taksitli faturanın KENDİ kartına iade), KS35-1 = A + S-UD4586-3 = A (kilit kalkınca küçülme), S-UD4586-4 = A (yeniden kilitte aynı taksitlere geri büyüme), 1.5 BAŞ MİMAR (kilitli hâlde kartın kendi hesabı), S-DKUD4586E-1 = B (BİLİNEN SINIF) (11.12.2026; girdi `docs/devir/2.5.2-DEVAM/kc40-kararlar.md`; kodu görmeyen AYRI el) — kural seti `2.5.0` = §13 + … + §51 + bu bölüm
+
+Okuma kuralı (girdi, bağlayıcı): "program / son aday / ÖLÇÜLDÜ / 2.5.1'de / açılış onarımı" cümleleri ölçümdür — kural kaynağı DEĞİL; kural seçilen şıkkın kendi cümlesi ve "KÂHİNE DÜŞEN" satırı; "BAŞ MİMAR
+KARARI" satırları adıyla kaynak; "SENARYO VERİSİ" yalnız kurulum (beklenenler kâhinin kurallarından ELLE). İki okuma → kodlanmaz (SUS + KULLANICIYA SORULMALI). Konusu dilde HİÇ olmayan madde yalnız buraya
+(DENENMEYEN). YENİ DİL ADIMI / ALANI YOK (girdi §3). Bu bölüm KODDAN ÖNCE yazıldı (ders 40); kod sırasında netleşen yer ayrı alt bölümde. Okunan / okunmayan dosyalar raporda
+(`docs/devir/2.5.2-DEVAM/kc40-rapor.md`); muhasebe kâhini bu bakımda YAZILMADI.
+
+### Kural başına yorum (Y40-1 … Y40-9)
+
+| No | Girdi | Kâhinin bugünkü okuması | Ne değişir | SUS'a dönen / çıkan | Eski → yeni beklenti | Dayanak |
+|---|---|---|---|---|---|---|
+| Y40-1 | 1.1 Ç7b açılır (kilitsiz ya da kilit faturayı kapsamıyorken yazılan iade; iade iptali) | **Büyük kısmı zaten var — §36 Y24-4 / Y24-5** (S234 "fatura" planı: iade yazıldığı anda taksitli faturanın kendi kartını vadesi en önce gelen AÇIK taksitten küçültür, fazlası carinin avansı — bağsız 'i' havuzu; iptalde küçülmenin tersi AYNI taksitlere — S238). Kalan Ç7b susması: C13.4 (11) "taksitli faturanın iadesi ((4) / 2B-S3 Ç7b)" — iadenin küçülme planı OLMAYAN kolu (parası geri verilen iade: kapatıcı tutar 0); Y23-6 (ii) fatura gösterim susması her taksitli faturada | (a) Parası geri verilen (`geri: "nakit"`) iade: karar (4) 2B-S3 = A'nın kendi cümlesi "parası geri verilen iadede kart değişmez" → kart AYNEN, iade hiçbir taksiti kapatmaz, Ç7b susması KALKAR. (b) Y23-6 (ii) gösterim: kural taksitli faturanın kendi kartının GÖSTERİLEN açığını söylemiyor — iki okuma: (1) Y23-4 gibi (kendi kart "Mevcut Borç kartı" değil: gösterilen = kendi, kartta 0, 'Taksitte' değil) ↔ (2) Y23-3 gibi (kart faturanın tamamını almış: gösterilen 0, kartta = kendi, 'Taksitte' kendi > 0 iken). İki okumanın AYNI çıktığı yer — kendi açık 0 → gösterilen 0, kartta 0 — DEĞERLE yazılır (yalnız iadesi olan taksitli faturada — "bu sınıfa bağlı"); kendi açık > 0 ve 'Taksitte' SUS kalır → BAŞ MİMAR KARARI GEREKİYOR (görünüm; para değil). (c) "Fazlası carinin avansı" (2B-S3) ile S-UD4586-1'in "artanı bağsız gider" — AYNI kavram: C13.4 (4) iadenin artanını kendi gününde bağsız alacak ('i' havuzu) sayar, avans bunun açık kalanıdır; Y24-3 bunu zaten böyle okuyor → tek okuma, soru yok | ÇIKAN: Ç7b (geri ödenen iade kolu); Y23-6 (ii)'nin kendi açık 0 kolu (iadesi olan taksitli faturada) | Yeni elle senaryolar: kararın örneği (3 × 3.000, 15.03 iadesi 3.000 → gecikmiş 3.000; B 6.000), K2 / K3 / B2 / B3 kilitsiz (15.01 / 15.02 / 15.03), K2 / K3 iade iptali (S238; 15.02 / 15.03), geri ödenen iade. d82 P'de TFP gösterilen 0 / kartta 0 (`elleYok` → değer) | girdi 1.1; karar (4) 2B-S3 = A; EK-2B 32 (a); S238 = A; §35 Y23-3 / Y23-4 |
+| Y40-2 | 1.2 S-KS35-2 = A + S-UD4586-1 = A + BAŞ MİMAR (09:24) | §47 Y35-13 (c): kilit VARKEN yazılan, kilitli dönemdeki taksitli faturanın kendi kartına giden iade → SUS (`("sus", … S-KLDK-2 (§47 Y35-13 (c)))`); §48 Y36-1 denendi, Ç7b yüzünden geri alındı | Kilit VARKEN yazılan (L var, asıl fatura ≤ L < iade) iade, taksitli faturanın KENDİ kartında da `kldk2` bağı: S234 küçülmesi YOK (kart 900 kalır); iade faturanın kendi kartının taksitlerini **vadesi en önce gelen açıktan** (vade → sıra) kapatır; her taksitte üst sınır Y32-4 / Y34-6'nın "L_b itibarıyla açık kısmı" (> L bağlar yokken kurulan zaman çizelgesinin L_b günü sonundaki taksit kalanı — kilit anındaki kapanışlar yerinde kalır); artanı kendi gününde bağsız ('i' havuzu → carinin en eski açık borcu, yoksa açık iade belgesi). Taksitli faturanın kendi kalemi yok (C13.4 (1) / (6) — fatura kendi kartının taksitleriyle kuyrukta), "önce faturanın kendi kaleminden" adımı boş. Kapsayan Mevcut Borç kartında S-KLDK-2 = A DEĞİŞMEZ. §49 Y37-4 (S-K4B3-1 = C — gösterim) AYNEN | ÇIKAN: Y35-13 (c) | d82 R: `elleYok` / `elleBelirsiz` (cari R tanımsız) → değer (TFR kapalı, artan 300 'i' havuzunda — SIR açık 300 — S-D82-1 = A'nın alanı AYNEN, kâhin d82 P ile aynı okur; bakiye −350; gecikmiş 0). Yeni: K1 / K2 / K3 / K4 / B2 / B3 kilitli (15.01 / 15.02 / 15.03 / 15.04) | girdi 1.2; §44 Y32-4; §46 Y34-6; §47 Y35-13 (a) |
+| Y40-3 | 1.3 KS35-1 = A + S-UD4586-3 = A + BAŞ MİMAR (11:51) | §47 Y35-13 (b): `kldk2` iadesinden sonra kilit kalkar / faturayı açacak biçimde geri alınırsa cari SUSAR (d80, d71 k2) | Güncel kilit zinciri (S-T4-1-K = A; §46 Y34-6 / §47 Y35-12 AYNEN) asıl faturayı artık kapsamıyorsa (L_b yok ya da fatura > L_b) o iade için Y40-2 düşer, kart 1.1'in kuralıyla küçülmüş sayılır — HEMEN, kilit adımının kendisinde. Küçülme iadenin YAZILDIĞI andaki plandır ("iade hiç kilitli olmamış gibi"): iade yazılırken kilit yokmuş gibi kurulan S234 planı (taksitli: §36 Y24-4; Mevcut Borç kartı: §51 Y39-3 "bağlar önce" ölçüsü — kilitsiz yazılan iadenin bugünkü kuralı) saklanır ve kilit kalkınca uygulanır. Kilit fatura ile iade ARASINA alınırsa fatura hâlâ kilitli → Y40-2 sürer. Kapsayan Mevcut Borç kartında da (KS35-1'in kendi örneği d80) aynı. Küçülmüş karta kalanı aşan Taksit Tahsilatı RET (BAŞ MİMAR 11:51) — S165 = A / S118 = B sınırı kartın o anki (küçülmüş) tutarıyla; modelde kart durumu kilit adımında küçüldüğü için ek kural yok. "Yazıldığı an" ↔ "kilidin kalktığı an" okumaları ara işlem yüzünden ayrışırsa beklenen "yazıldığı an", ayrışan alan "1.6 ADAYI — <tetikleyici>" etiketiyle DEĞERLE (Y40-6) | ÇIKAN: Y35-13 (b) (d80, d71 k2) | d80: `elleYok` / `elleBelirsiz` → KS35-1 A sayıları (SKF2 açık 300, gecikmiş 300, bakiye 600; kart §51 Y39-3 ölçüsüyle — kilitsiz yazılan iadenin bugünkü kuralı). Yeni: B2 / K2 / K3 / K4 kilit (a) kaldırılır, (b) 30.11'e, (c) 15.12'ye (15.01 / 15.03 / 15.04); Mevcut Borç kartlı cari: kilit kalkınca kart küçülür, kalanı aşan Taksit Tahsilatı RET (kilitliyken KABUL) | girdi 1.3; §46 Y34-6; §47 Y35-12 / KS35-1; §28 / §29 S118 B / S165 A |
+| Y40-4 | 1.4 S-UD4586-4 = A + BAŞ MİMAR (~11:29) | yok (Y35-13 (b) SUS'u içinde) | Güncel kilit zinciri faturayı YENİDEN kapsayınca Y40-2 yeniden geçerli: kilit kalkınca uygulanan küçülme TERSİYLE geri alınır — AYNI taksitlere, kesildikleri tutarla (§36 `_s234_uygula` +1 — S238'in düzeni; "kilit hiç kalkmamış gibi"). Kilit kalkıkken iadenin iptali: S238 = A (§36 Y24-5 AYNEN — aynı taksitlere geri büyür), sonra yeniden kilit iadesiz carideki gibi. Kilit dururken `kldk2` iadesinin iptali: iade hiç olmamış gibi (kapattığı taksitler yeniden açık — bağ kalkar) | — | Yeni: B2 / K2 / K3 kilit 15.01 kaldırılır, 16.01 31.12'ye yeniden (15.02 / 15.03); K2 / K3 kaldır → 16.01 iade iptali → 17.01 yeniden kilit; K3 kilit dururken iade iptali | girdi 1.4; §36 Y24-5; §37 S238 |
+| Y40-5 | 1.5 BAŞ MİMAR (12:36 — kilitli hâlde kartın kendi hesabı) | Dilde taksitli faturanın KENDİ kartına Taksit Tahsilatı YOK (`kart_tahsilat` yalnız `kart_ac` kartı; §18 Y6-3, §32 Y21-4 (a) — taksitli faturaya bağlı tahsilat bağsız) | **kapsam dışı — dilde yok** (girdi §3: yeni adım / alan açılmaz). Kapsayan Mevcut Borç kartında 1.5 YOK (S-KLDK-2 = A değişmez — kararın kendi sınırı). Önerilen taksit dilde yok | — | — (DENENMEYEN + SÜRÜCÜ İÇİN) | girdi 1.5; DENENMEYEN |
+| Y40-6 | 1.6 S-DKUD4586E-1 = B (BİLİNEN SINIF; beklenen A) | yok | Beklenen A: kuralına giren (`kldk2`) iade YAZILDIĞI anda kapattığı taksite bağlı kalır — kilitli hâlde dağılım ve kilit kalkınca küçülme bu kayda göre. Kâhin İKİ OKUMA dünyası kurar (§42 SK-55 düzeni): bu koşu "yazıldığı anki taksit" (A), karşılaştırma dünyası "o anki en eski açık taksit / kilidin kalktığı anki plan". Aynı faturaya kilitten sonra iki `kldk2` iadesi ve birinin iptali olan senaryoda iki dünyada FARKLI çıkan denetimler YAZILMAZ (SUS) + belirsiz "S-DKUD4586E-1 = B — BİLİNEN SINIF". Gerekçe (SUS mu etiket mi): karşılaştırma aracı denetimin açıklamasını okumaz, değeri okur — A'yı değerle yazmak 2.5.2'nin bilinen farkını her koşuda kırmızı gösterir (yanlış eşleme riski); SUS bu sınıfta hiçbir değer iddia etmez, iki okumada AYNI çıkan alanlar (bakiye, fatura açığı, kart Toplam / Kalan, öbür vade günleri) DEĞERLE kalır. Başka tetikleyicide ayrışma (ör. iadeden önceki bir kapanışın sonradan kalkması, 1.3'teki ara işlem): değer A ile YAZILIR, açıklamaya " · 1.6 ADAYI — <tetikleyici>" eklenir, belirsiz satırı ayrışan anahtarları sayar (sınıflama ana oturumda) | SUS'a DÖNEN (yeni): S-DKUD4586E-1 = B sınıfı (yalnız iki dünyada farklı alanlar) | Yeni: K3 iki iade (10.01 / 12.01), 14.01 ilkinin iptali (15.02 SUS, 15.03 değer); aynı K2 ile (15.02 değer, 15.03 SUS) | girdi 1.6; §42 Y30-1 (SK-55 düzeni) |
+| Y40-7 | 1.7 değişmeyenler | — | S-K4B3-2 = B / KS38-3 = A (kilitsiz yazılan iade — Y39-3 AYNEN), S-K4B4-1 = A, S-KTA2-1 = B (DENENMEYEN AYNEN), S-KLDK-2 = A (kapsayan Mevcut Borç kartı — Y35-13 (a) AYNEN), KS38-1 / KS38-2 / S-KC37-1 (POS iadesi ayrı kalemi AYNEN), S-D82-1 = A (d82 SIP açık 300 AYNEN — dokunulmadı) | — | d82'nin değişen alanları G3'te adıyla | girdi 1.7 |
+| Y40-8 | §2 girmeyenler | — | Muhasebe kâhini (yalnız İ16-12 çevresi okunur, yazılmaz); devir (cari dilinde yok — §48 Y36-3); taksit sıra numarası, ekran seçicileri, ileti cümleleri, Mutabakat iç denetimleri; Gider Ödemesi, Gelir Tablosu / Bilanço, Ödeme Hatırlatma | — | — | girdi §2 |
+| Y40-9 | §3 rastgele üretici | — | Var olan adımlarla yeni bölüm (ANA YANITTAN SONRA): taksitli fatura + kendi kartı, bağsız tahsilat (kart tahsilatının dildeki karşılığı — Y40-10), eski borç, Dönem Kilidi koy / kaldır / geri al / yeniden koy, kilitten sonra bağlı iade (açığın içinde / aşan), iade iptali; 1.6 sınıfını bilerek KURMAZ | — | — | girdi §3 |
+
+### Y40-10 — dil uyarlaması (KODDAN ÖNCE; girdi §3 "eksik çıkarsa: SUS + DENENMEYEN + SÜRÜCÜ İÇİN")
+- Kurgu ailesinin "10.12.2026 kart tahsilatı 300" adımı taksitli faturanın KENDİ kartına Taksit Tahsilatıdır — dilde YOK. Sayıca eşdeğer kurulum: 10.12.2026 BAĞSIZ tahsilat 300 (C13.4 (5): kart seçilmeden
+  alınan tahsilat taksitleri de kapatır) ve "eski borç" D 11.12.2026 açık hesap satış faturası (tahsilatın gününde carinin tek açık kalemi taksit 1 → bağsız 300 taksit 1'i kapatır; kurgunun 01.11'i
+  kart tahsilatlı kurgularda 11.12'ye kayar — kilitli dönemde, bakış günlerinde gecikmiş). Tahsilatsız K3 / K4'te D 01.11.2026 AYNEN. Fark: kartın 'Tahsil Edilen'i (taksitli faturanın kendi kartında
+  kâhin zaten yazmaz) ve 1.5 / 1.3'ün karttan tahsilat adımları (DENENMEYEN).
+- Kilitli hâlde (Y40-2) iade ile bağsız tahsilat aynı taksiti hedeflemez: tahsilat ≤ L kapanışı kilit anında yerinde (üst sınır 0); kilitsiz plan (Y40-3) yazıldığı anki kuyruğu okur.
+
+### Elle sayılar (KODDAN ÖNCE; kuralların metninden — kâhin koşulmadan)
+F 01.12.2026 900 (3 × 300; vade 01.02 / 01.03 / 01.04.2027), iade 10.01.2027. "t1 / t2 / t3" = taksitler; gecikmiş "vade < bakış günü".
+- **1.1 kararın örneği** (3 × 3.000, ödemesiz, 15.03 iade 3.000): t1 küçülür → 15.03 gecikmiş 3.000 (t2); B (son taksitten — mutant 335) 6.000. Tutuyor.
+- **Kilitsiz** — K2: t1 bağsızla ödenmiş, iade t2'yi keser → kart 600 / Kalan 300 (t3); gecikmiş 1.000 (15.01 / 15.02 / 15.03); bakiye 1.300. K3: iade t1'i keser → kart 600 / Kalan 600; gecikmiş 15.01 1.000,
+  15.02 1.000, 15.03 1.300; bakiye 1.600 (B: son taksitten → 15.02 1.300). B2: t2 + t3 kesilir (600), fazla 300 avans → D 700; kart 300 / Kalan 0; gecikmiş 700; bakiye 700. B3: kart 300 / 0; fazla 300 → D 200
+  kapanır, iade belgesi 100 açık; bakiye −100; gecikmiş 0. İptal (20.01): K3 → kart 900, t1 / t2 / t3 açık → 15.02 1.300, 15.03 1.600 (B — son taksite — 15.02 1.000); K2 → 15.02 1.000, 15.03 1.300 (B 1.000).
+- **Kilitli** — K1: t1 (bağsız) + t2 (iade) kapalı, t3 300 açık (01.04); kart 900; bakiye 300 (S-KS35-2 A'nın sayıları — tutuyor). K2: aynı + D 1.000 → gecikmiş 1.000 (15.01 / 15.02 / 15.03), 1.300 (15.04);
+  bakiye 1.300. K3: iade t1 → gecikmiş 1.000 / 1.000 / 1.300 / 1.600; kart 900 / Kalan 600; bakiye 1.600. K4: 0 / 0 / 300 / 600; bakiye 600. B2: t2 + t3 (600; t1'in L itibarıyla açığı 0), artan 300 → D
+  700; kart 900 / Kalan 0; fatura açık 0; gecikmiş 700 (S-UD4586-1 A'nın B2 sayıları — tutuyor). B3: kart 900 / 0; artan 300 → D 200 kapanır, iade belgesi 100 açık; bakiye −100; gecikmiş 0.
+- **Kilit kalkınca** (15.01; (a) kaldır, (b) 30.11): B2 kart 300 / Kalan 0, gecikmiş 700 (S-UD4586-3 A — tutuyor); K2 kart 600 / Kalan 300, gecikmiş 1.000 (tutuyor); K4 15.03 gecikmiş 300, bakiye 600 (KS35-1'in
+  "gecikmiş 300, bakiye 600"ı — K4'ün 15.03'ü; kararın kendi örneği d80 da aynı sayıları verir). (c) 15.12: kilitli sayılar. Sorunun ölçümü (hayalet — kart 900 kalır, iade bağsız olur) B2'de gecikmiş 100 verir.
+- **Yeniden kilit** (16.01 → 31.12): kilitli sayılar (B2 900 / 0; K2 900 / Kalan 300; K3 900 / 600, 15.03 1.300). S-UD4586-4'ün 1.300'ü = K3'ün 15.03'ü (yanlış — geri gelen tutar son taksite — 1.000; K2'de
+  iki okuma 15.03'te aynı: 1.000).
+- **1.6** — K3: iade1 t1, iade2 t2; iade1 iptal → A: t1 + t3 açık → 15.02 1.300, 15.03 1.300; B (en eski açık): t2 + t3 açık → 15.02 1.000, 15.03 1.300 (kararın "1.000 / 1.300"ü — tutuyor).
+  K2: t1 bağsız, iade1 t2, iade2 t3; iade1 iptal → A: t2 açık → 15.02 1.000, 15.03 1.300; B: t3 açık → 15.02 1.000, 15.03 1.000. Bakiye / fatura açığı / kart iki okumada aynı.
+
+### Ders 59 (planlanan mutantlar; numaralar kod sırasında kesinleşir — 459'dan)
+- "Kartı küçülten" (S-KS35-2 B): 443 (var; kilitten bağımsız S234) — kilitli K2'de kart 600 (Toplam ayırır; gecikmiş aynı).
+- "İadeyi kendi kartına bağlamayıp bağsız dağıtan": kilitli K3 15.01 → D 700 (A 1.000). "Taksitleri en YENİDEN kapatan": kilitli K3 15.02 → 1.300 (A 1.000). "Artanı düşen" (fazlası avans olmaz): kilitli B2 →
+  1.000 (A 700).
+- "Kilit kalkınca kartı kilitteki hâlinde bırakan" iki biçimde: (i) iade kartı kapatmayı sürdürür (S-UD4586-3 B) → B2 kart 900 (A 300; para aynı); (ii) hayalet (iade bağsız olur) → B2 gecikmiş 100 (A 700).
+- "Yeniden konmada kartı büyütmeyen" (S-UD4586-4 B) → K3 kart 600 (A 900); "geri gelen tutarı son taksite yazan" → K3 15.03 1.000 (A 1.300).
+- Kilitsiz: 335 (son taksitten — var), 337 (iptalde son taksite — var), "fazlasını kartta borç bırakan" (fazla avans olmaz) → B2 1.000 (A 700); "parası geri verilen iadede kart küçülür" → kart 600.
+- 1.6 SUS'unun mutantı (SUS yok — A değerle): `elleYok` ile. 444 (Y35-13 (b) SUS yok) KALKAR (SUS kural oldu — bakım 39'daki 454 gibi).
+
+### Kod sırasında netleşen (bakım 40; yorum tablosu DEĞİŞMEDİ — ders 40)
+- Mutant numaraları kesinleşti: 459 iadeyi kendi kartına bağlamaz, bağsız dağıtır · 460 taksitleri en YENİDEN kapatır · 461 artan (açığı aşan kısım) hedeften düşer, avans olmaz · 462 kilit kalkınca kart
+  kilitteki hâlinde kalır, iade kartı kapatmayı sürdürür (S-UD4586-3 C / "B (i)") · 463 kilit kalkınca hayalet — kart küçülmez, iade bağsız olur (sorunun ölçülen yanlışı) · 464 yeniden konmada kart büyümez
+  (S-UD4586-4 B) · 465 yeniden konmada geri gelen tutar SON taksite · 466 kilitsiz iadenin fazlası avans olmaz (kartta kalır) · 467 parası geri verilen iade de kartı küçültür · 468 1.6'nın SUS'u yok (iki
+  okumanın farklı çıktığı alan SUS'suz yazılır — `SUSMA_MUTANTLARI`). 443 (kilitten bağımsız S234 — "kartı küçülten", S-KS35-2 B) AYNEN; 335 / 337 AYNEN. 444 KALKTI (Y35-13 (b) SUS'u KS35-1 = A +
+  S-UD4586-3 = A ile kural oldu — Y40-3).
+- 1.6 yolu (Y40-6): iki dünya (§42 SK-55 düzeni) — bu koşu "yazıldığı anki taksit" (A; kayıt `kc40kad`), karşılaştırma dünyası (`_kc40_b`) "o anki en eski açık / kilidin kalktığı anki plan". Ayrışan alan:
+  (i) aynı faturaya kilitten sonra yazılmış iadelerden en az biri kesilmiş, en az biri iptal edilmişse (S-DKUD4586E-1'in sınıfı) → SUS + belirsiz "S-DKUD4586E-1 = B — BİLİNEN SINIF" (programın 2.5.2'de
+  bilinen sınırı; beklenen A 2.5.3'te); (ii) başka ayrışma → değer A ile YAZILIR, nedenine " · 1.6 ADAYI — <tetikleyici>" eklenir + belirsiz "1.6 ADAYI" (sürücü bilinen sınıf saymadan karşılaştırır).
+- Taksitli faturanın kendi kartı çıktıları (`kart:fatura:<F>:toplam / kapali / kalan`) iadesi olan taksitli faturada da yazılır (önceden yalnız kapanış / artış / düzenleme izinde) — G3'te yeni anahtar sınıfı
+  (değer değişmez, yalnız görünür olur).
+- Y40-1 (b): iadesi olan taksitli faturanın kendi açığı 0 iken "gösterilen" ve "kartta" 0 (Y23-3 / Y23-4 okumaları aynı); "Taksitte" bayrağı Y23-6 (ii) gibi tanımsız kalır — BAŞ MİMAR KARARI GEREKİYOR
+  (rapor).
+- d71 k2 (IK; kapsayan Mevcut Borç kartı, S234 yolu): Y35-13 (b) SUS'u kalktı → kilit kalkınca iadenin YAZILDIĞI anki kilitsiz plan (§51 Y39-3 "bağlar önce"): kart 900 → 600, Ödenen 300, Kalan 300,
+  gecikmiş 0 (vadeler 01.02'den), bakiye 300; taksit satırları Y24-9 (iv) gereği yazılmaz. k3 (yeniden kilit) k1'in sayıları. d80: KS35-1 = A sayıları. d82: R cari değerleri (Ç7b açıldı).
+- Y40-10 AYNEN: taksitli faturanın kendi kartına Taksit Tahsilatı dilde yok — 1.5'in ve 1.3'ün karttan tahsilat adımları DENENMEYEN; kapsayan Mevcut Borç kartında (k40-09 … k40-17 cari M) kalanı aşan
+  Taksit Tahsilatı kilit kalkınca RET, kilitliyken KABUL (Y40-3 BAŞ MİMAR 11:51).
+
+### Rastgele bölüm ve 469 (bakım 40; ANA YANITTAN SONRA — yorum tablosu DEĞİŞMEDİ)
+- Üretici `--tur k40` (Y40-9): her bölüm yeni müşteri — Aralık'ta taksitli satış faturası (adet = taksit sayısı) ya da %15 taksitsiz fatura + onu kapsayan Mevcut Borç kartı (eski borçsuz —
+  S120 / S200 BİLİNEN SINIR'ına girmesin); %50 eski borç, %50 L'den önce bağsız tahsilat; iade (adet 1 … n) %70 kilitten SONRA, %20 kilitten ÖNCE yazılmış (tarihi Ocak), %10 yok; %30 kilitten
+  sonra bağsız tahsilat; k1 kilitli → kilit kaldır / 30.11 / 15.12 → k2 → %25 iade iptali → k2b → kilit L → k3. Aynı faturaya en çok bir iade (1.6'nın sınıfı kurulmaz).
+- Öz test §15 değişmezleri (SAF — iki model koşusunun çıktısı karşılaştırılır, kural işlevi çağrılmaz): (a) çökmez; (b) bakiye kilit adımları çıkarılmış kopyayla aynı (her kontrolde); (c) k1'de
+  kilitten sonra yazılmış iadenin taksitli faturasının kendi kartı Toplam = fatura tutarı (S-KS35-2 = A); (d) k2'de kilit faturayı kapsamıyorsa carinin bütün anahtarları kilitsiz kopyayla
+  aynı (Y40-3 "iade hiç kilitli olmamış gibi"); (e) k3: iptalsiz caride k1 ile aynı, kilit kalkıkken iadesi iptal edilen caride iade + iptal çıkarılmış kopyanın k3'ü ile (ortak anahtarlar)
+  aynı (Y40-4); (f) S-DKUD4586E-1 BİLİNEN SINIF satırı 0; "1.6 ADAYI" satırları sayılır ve yazılır.
+- Bulgu (1.6 ADAYI — girdi 1.3'ün öngördüğü "ara işlem"): kilitten SONRA ve iadeden SONRA (aynı gün ya da sonra) yazılmış BAĞSIZ tahsilat, kilit kalkınca "yazıldığı an" ↔ "kilidin
+  kalktığı an" okumalarını kart Toplam'ında ayırır (bakiye, gecikmiş, Kalan, fatura açığı iki okumada aynı). Beklenen "yazıldığı an" (değer); alan etiketli. Elle senaryo k40-24 (Z: kart
+  k2 300 — "kalktığı an" okuması 600) ve mutant 469 ("kalktığı an" planı).
+
+### SÜRÜCÜ İÇİN (bakım 40)
+- Yeni adım / dil eki YOK (dil `destekofis-cari/3` aynen). `iade` adımı kilitten sonra kilitli dönemdeki taksitli faturaya da artık KABUL ve değerle (Y35-13 (c) SUS'u kalktı); `donem_kilitle` adımının
+  kaldırma (`tarih: ""`), geri alma ve yeniden koyma biçimleri programda Dönem Kilidi ekranının "Kilidi Aç" / "Kilitle" işlemleri — kilit adımından sonra kartın küçülmesi / geri büyümesi ANINDA (aynı
+  denetimde) beklenir; iadenin iptali (`fatura_iptal`, iade belgesi) kilit kalkıkken S238 = A.
+- Yeni / görünür olan anahtarlar: `kart:fatura:<F>:toplam`, `:kapali`, `:kalan` (iadesi olan taksitli faturanın kendi kartı); iadesi olan taksitli faturada `fatura:<F>:gosterilen` / `liste:gosterilen` /
+  `kartta` kendi açık 0 iken 0 (neden "BAŞ MİMAR"); `taksitte` bayrağı yazılmaz (Y23-6 (ii) — tanımsız).
+- Neden metninde " · 1.6 ADAYI — …" geçen alan: değer A ("iadenin yazıldığı anki taksit") — sürücü bilinen sınıf saymadan karşılaştırır; uyuşmazlık rapor edilir (ders 6). "S-DKUD4586E-1 = B — BİLİNEN
+  SINIF" belirsiz kaydı olan caride ayrışan alanlar YAZILMAZ (programın 2.5.2'deki bilinen sınırı; sürücü o anahtarları karşılaştırmaz).
+- Kapsayan Mevcut Borç kartında (S-KLDK-2 = A, Y35-13 (a) AYNEN) kilit kalkınca kartın kalanını aşan Taksit Tahsilatı RET (sürücü programın reddini bekler; kilitliyken KABUL).
+- Yeni senaryolar k40-01 … k40-24 (elle); d71 / d80 / d82'nin beklentileri değişti (G3). Rastgele `--tur k40` (öz test §15). Neden metninde "1.6 ADAYI" geçen kart Toplam'ı (k40-24) programın 'kilidin kalktığı an' okumasıyla farklı çıkarsa sürücü uyuşmazlığı ana oturuma raporlar.

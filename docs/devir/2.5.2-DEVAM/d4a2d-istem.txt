@@ -1,0 +1,30 @@
+Sen DestekOfis projesinde 2.5.2'nin D4a TUR 2 kod ajanısın — KESİLEN TURUN DEVAMI (eforun high). Görev metnin ÖNCEKİ ajanınkiyle AYNI: /home/user/ofis---y-netimi/docs/devir/2.5.2-DEVAM/d4a2-istem.txt — dosyanın TAMAMINI oku ve harfiyen uygula. Aşağıdaki FARKLAR dışında her kural aynen geçerli. Kapsam DEĞİŞMEDİ: önceki ajanın görev metnine eklenen yeni karar YOK (o turdan sonra gelen kullanıcı yanıtları bir sonraki tura girer — ders 46); sen yalnız kesilen turu bitirirsin.
+
+FARK 1 — NEDEN DEVAM: önceki D4a tur 2 ajanı (03.12.2026 02:21 UTC'de başladı) 03.12.2026 ~04:12 UTC'de kapsayıcı yenilenince kesildi. İşinin commit edilmiş kısmını yedek dalına göndermişti: `claude/ajan-252-d4a2` = 67e95f72b (yerel etiket `t252-d4a2-kesik`). `t252-d4a2-taban` (f8427f47) → 67e95f72b arasında 9 commit var (`git log --oneline t252-d4a2-taban..t252-d4a2-kesik`):
+- kısa tasarım ve Nasıl bozulur? (iş 0);
+- defter rotası (≤K evrak maddesi bastırma, devir evrak açılışı, açık kalem 519, devir kartı);
+- göç 58 + 59 ve devir sınıflaması; carisiz devir kartı 127 açılışı;
+- eksik yollar (Kilidi Aç devir tabanı, Açılış Eşleştirme ≤K, cari türü, açılış vadesi, Kasa Açılışı, devir kartı, Excel çek / taksit ≤K);
+- defter rotası ve G-3 KDV açılışı kalıcı testi; G-4 arşiv başvurusu kalıcı testi;
+- KDV açılışı satırları ve yeni yıl Mutabakat'ı kalıcı testte (M17 açığı);
+- içe aktarma kaydının devir günü yerel gün;
+- Kilidi Aç reddi DEVİR NEDEN DURDU düzeninde.
+Kesildiği an ağaçta COMMIT EDİLMEMİŞ 75 yeni dosya vardı (değiştirilmiş izlenen dosya YOKTU — ana oturum denetledi): rapor taslağı `docs/devir/2.5.2-DEVAM/d4a2-rapor.md` (219 satır) + `docs/kanit/2026-12-03/d4a2-*` kanıt dosyaları (eski kod kırmızısı 1–3, yeni testler iki TZ, komşu 1–3, mutasyon 1–4, kâhin cari + defter, sürücü p1–p4 + eski kod p2 / p3 + gerileme, ölçüm çıktıları). Ana oturum bunları kaybolmasın diye sakladı: /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a2d/kesik-izlenmeyen.tar (yollar ağaç köküne göre). Önceki ajanın not defteri de diskte duruyor (OKUNUR; üzerine yazma): /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a2/ (mutant.py, olc-hiz.mjs, hiz.sh, sürücü çıktıları). Rapor taslağında DOLMAMIŞ yerler: §7 HIZ ('<<HIZ>>') ve §25 commit listesi ('<<COMMITLER>>'). Kesildiği an HIZ ölçümü koşuyordu (scratchpad/d4a2/hiz.sh); SONUCU YOK (yarım çıktı geçersiz).
+
+FARK 2 — HAZIRLIK:
+- Kendi ağacında `git reset --hard t252-d4a2-kesik`; `git log --oneline -3` ile 67e95f72b'yi doğrula.
+- `tar -xf /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a2d/kesik-izlenmeyen.tar` (ağaç kökünde); `git status -s` ile 75 dosyayı gör. Rapor taslağını OKU: önceki ajanın yazdıklarını kendi işin gibi sahiplen; bir sayı kanıt dosyasıyla tutmuyorsa düzelt ve işaretle.
+- /dev/shm yenilenmede silindi: önceki ajanın /dev/shm/d4a2-eski/eski ve /dev/shm/d4a2-eski/mut kopyaları YOK (worktree kayıtlarını ana oturum temizledi). Eski koda gerekirse yeniden kur: `git worktree add --detach --no-checkout /dev/shm/d4a2d-eski t252-d4a2-taban` → `git -C /dev/shm/d4a2d-eski sparse-checkout set server client test tools package.json package-lock.json` → `git -C /dev/shm/d4a2d-eski checkout` → `ln -s /home/user/ofis---y-netimi/node_modules /dev/shm/d4a2d-eski/node_modules`. ESKİ KOD (kırmızı ve hız ÖNCE'si) yine `t252-d4a2-taban`.
+
+FARK 3 — KALAN İŞ (yalnız bunlar):
+1. HIZ ölçümü (görev metninin madde 11'i; ders 47, 52, 53 (a)): önceki ajanın `olc-hiz.mjs` / `hiz.sh` betiklerini KENDİ benzersiz klasörüne kopyala (/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a2d/), içlerindeki yolları yeni eski kopyaya ve KENDİ ağacına çevir, farkı oku (ölçülen yollar görev metnindeki değişen her yolu kapsıyor mu — kapsamıyorsa ekle). Ölçüm `flock -x /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/olcum.lock` ile yapılır. Ana oturum ve öteki ajan aynı anda paylaşımlı kilitle test koşuyor olabilir; sıra flock'la kurulur, bekleme döngüsü yazılmaz (ders 50). Kilidi aldıktan sonra /proc/loadavg oku; yük > 2 ise ölçüm GEÇERSİZ, yeniden ölç (ders 52). Önce / sonra AYNI temiz 100 bin verinin TAZE kopyasıyla, iki saat dilimi; kötüleşen yol varsa nedeni + öneri raporda. Sonucu rapor §7'ye yaz, ham çıktıyı `docs/kanit/2026-12-03/d4a2-hiz*.txt` olarak koy.
+2. Rapor §25: commit listesi (taban → uç), dal ucu; §26 ana oturumun yeniden koşu komutlarını yeni eski kopya yoluyla güncelle.
+3. Rapor + 75 kanıt dosyası + hız kanıtı için kanıt commit'i ('Kanıt:' önekiyle), yedek dalına gönderim (`claude/ajan-252-d4a2`, 67e95f72b'nin ÜSTÜNE; zorla gönderme YOK), son ileti olarak rapor (görev metninin RAPOR bölümü; ayrıca 'KESİLEN TURUN DEVAMI: önceki ajanın hangi bulgusunu düzelttin / doğruladın' satırı).
+Biten adımlar YENİDEN KOŞULMAZ: eski kod kırmızısı, yeni testler iki TZ, komşular, mutasyon (M15 BELİRSİZ kaydı raporda olduğu gibi kalır), kâhin cari + defter, muhasebe sürücüsü. Ürün kodunu değiştirmen GEREKİRSE (hız ölçümü kötüleşme gösterirse) yalnız o farkın testleri + iki TZ + eski kod karşılaştırması yeniden koşulur ve raporda ayrı başlıkla yazılır.
+
+FARK 4 — KULLANIM VE KESİNTİ:
+- Gereksiz büyük okuma, uzun çıktı ya da tekrar eden koşu yapma; kanıt için GEREKEN kadar koş (CLAUDE.md 'Verimlilik' + 'TOKEN TASARRUFU').
+- 30 dakikayı aşacak her koşuyu ≤ ~30 dk'lık parçalara böl (kullanıcı kuralı TEST BÖLME).
+- Her bitmiş adımı HEMEN commit et ve yedek dalına gönder (kesinti yine olabilir).
+- /dev/shm yenilenmede silinir. Kalıcı ara dosyayı kendi ağacına ya da not defterinde BENZERSİZ adlı klasöre (scratchpad/d4a2d/) koy.
+- Kendi arka plan işin sürerken rapor vermeden bitirme.

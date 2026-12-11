@@ -1,0 +1,148 @@
+{
+  "ad": "kc40-oz-test-utc",
+  "komut": "python3 -I -B test/bagimsiz/cari/oz-test.py",
+  "commit": "d3d6cabfd95aec3227baffdc397a62ac2f9ebe0a",
+  "dal": "worktree-agent-a16a05e291f7dcd0e",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T14:59:56.881Z",
+  "sure_sn": 395.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 19135,
+    "gecen": 19112,
+    "basarisiz": 23,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 23 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "k40-01-c5c-2b-s3-ornek-ve-geri-odenen-iade.json G1 seriden numara alan belgeler tarih sırasıyla f-G 2026-12-01 < 2027-03-15; i-G 2027-01-10 < 2027-03-15",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-02-c5c-c7b-kilitsiz-iade-15-01.json G1 seriden numara alan belgeler tarih sırasıyla f-AK3 2026-12-01 < 2027-01-10; d-AK3 2026-11-01 < 2027-01-10; f-AB2 2026-12-01 < 2027-01-10; d-AB2 2026-12-11 < 2027-01-10; f-AB3 2026-12-01 < 2027-01-10; d-AB3 2026-12-11 < 2027-01-10",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-03-c5c-c7b-kilitsiz-iade-15-02.json G1 seriden numara alan belgeler tarih sırasıyla f-AK3 2026-12-01 < 2027-01-10; d-AK3 2026-11-01 < 2027-01-10; f-AB2 2026-12-01 < 2027-01-10; d-AB2 2026-12-11 < 2027-01-10; f-AB3 2026-12-01 < 2027-01-10; d-AB3 2026-12-11 < 2027-01-10; f-AI2 2026-12-01 < 2027-01",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-04-c5c-c7b-kilitsiz-iade-15-03.json G1 seriden numara alan belgeler tarih sırasıyla f-AK3 2026-12-01 < 2027-01-10; d-AK3 2026-11-01 < 2027-01-10; f-AB2 2026-12-01 < 2027-01-10; d-AB2 2026-12-11 < 2027-01-10; f-AB3 2026-12-01 < 2027-01-10; d-AB3 2026-12-11 < 2027-01-10; f-AI2 2026-12-01 < 2027-01",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-05-c5c-kilitten-sonra-iade-15-01.json G1 seriden numara alan belgeler tarih sırasıyla f-LK3 2026-12-01 < 2026-12-11; d-LK3 2026-11-01 < 2026-12-11; f-LK4 2026-12-01 < 2026-12-11; f-LB2 2026-12-01 < 2026-12-11; f-LB3 2026-12-01 < 2026-12-11; f-LI3 2026-12-01 < 2026-12-11; d-LI3 2026-11-01 < 2026-",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-06-c5c-kilitten-sonra-iade-15-02.json G1 seriden numara alan belgeler tarih sırasıyla f-LK3 2026-12-01 < 2026-12-11; d-LK3 2026-11-01 < 2026-12-11; f-LK4 2026-12-01 < 2026-12-11; f-LB2 2026-12-01 < 2026-12-11; f-LB3 2026-12-01 < 2026-12-11; f-LI3 2026-12-01 < 2026-12-11; d-LI3 2026-11-01 < 2026-",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-07-c5c-kilitten-sonra-iade-15-03.json G1 seriden numara alan belgeler tarih sırasıyla f-LK3 2026-12-01 < 2026-12-11; d-LK3 2026-11-01 < 2026-12-11; f-LK4 2026-12-01 < 2026-12-11; f-LB2 2026-12-01 < 2026-12-11; f-LB3 2026-12-01 < 2026-12-11; f-LI3 2026-12-01 < 2026-12-11; d-LI3 2026-11-01 < 2026-",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-08-c5c-kilitten-sonra-iade-15-04.json G1 seriden numara alan belgeler tarih sırasıyla f-LK3 2026-12-01 < 2026-12-11; d-LK3 2026-11-01 < 2026-12-11; f-LK4 2026-12-01 < 2026-12-11; f-LB2 2026-12-01 < 2026-12-11; f-LB3 2026-12-01 < 2026-12-11; f-LI3 2026-12-01 < 2026-12-11; d-LI3 2026-11-01 < 2026-",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-09-c5c-kilit-a-kaldirilir-15-01.json G1 seriden numara alan belgeler tarih sırasıyla f-UK2 2026-12-01 < 2026-12-11; f-UK3 2026-12-01 < 2026-12-11; d-UK3 2026-11-01 < 2026-12-11; f-UK4 2026-12-01 < 2026-12-11; f-M 2026-12-01 < 2026-12-11",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-10-c5c-kilit-a-kaldirilir-15-03.json G1 seriden numara alan belgeler tarih sırasıyla f-UK2 2026-12-01 < 2026-12-11; f-UK3 2026-12-01 < 2026-12-11; d-UK3 2026-11-01 < 2026-12-11; f-UK4 2026-12-01 < 2026-12-11; f-M 2026-12-01 < 2026-12-11",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-11-c5c-kilit-a-kaldirilir-15-04.json G1 seriden numara alan belgeler tarih sırasıyla f-UK2 2026-12-01 < 2026-12-11; f-UK3 2026-12-01 < 2026-12-11; d-UK3 2026-11-01 < 2026-12-11; f-UK4 2026-12-01 < 2026-12-11; f-M 2026-12-01 < 2026-12-11",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-12-c5c-kilit-b-faturadan-once-15-01.json G1 seriden numara alan belgeler tarih sırasıyla f-UK2 2026-12-01 < 2026-12-11; f-UK3 2026-12-01 < 2026-12-11; d-UK3 2026-11-01 < 2026-12-11; f-UK4 2026-12-01 < 2026-12-11; f-M 2026-12-01 < 2026-12-11",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-13-c5c-kilit-b-faturadan-once-15-03.json G1 seriden numara alan belgeler tarih sırasıyla f-UK2 2026-12-01 < 2026-12-11; f-UK3 2026-12-01 < 2026-12-11; d-UK3 2026-11-01 < 2026-12-11; f-UK4 2026-12-01 < 2026-12-11; f-M 2026-12-01 < 2026-12-11",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-14-c5c-kilit-b-faturadan-once-15-04.json G1 seriden numara alan belgeler tarih sırasıyla f-UK2 2026-12-01 < 2026-12-11; f-UK3 2026-12-01 < 2026-12-11; d-UK3 2026-11-01 < 2026-12-11; f-UK4 2026-12-01 < 2026-12-11; f-M 2026-12-01 < 2026-12-11",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-15-c5c-kilit-c-fatura-ile-iade-arasi-15-01.json G1 seriden numara alan belgeler tarih sırasıyla f-UK2 2026-12-01 < 2026-12-11; f-UK3 2026-12-01 < 2026-12-11; d-UK3 2026-11-01 < 2026-12-11; f-UK4 2026-12-01 < 2026-12-11; f-M 2026-12-01 < 2026-12-11",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03.json G1 seriden numara alan belgeler tarih sırasıyla f-UK2 2026-12-01 < 2026-12-11; f-UK3 2026-12-01 < 2026-12-11; d-UK3 2026-11-01 < 2026-12-11; f-UK4 2026-12-01 < 2026-12-11; f-M 2026-12-01 < 2026-12-11",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04.json G1 seriden numara alan belgeler tarih sırasıyla f-UK2 2026-12-01 < 2026-12-11; f-UK3 2026-12-01 < 2026-12-11; d-UK3 2026-11-01 < 2026-12-11; f-UK4 2026-12-01 < 2026-12-11; f-M 2026-12-01 < 2026-12-11",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-18-c5c-kilit-kaldir-yeniden-koy-15-02.json G1 seriden numara alan belgeler tarih sırasıyla f-RK2 2026-12-01 < 2026-12-11; f-RK3 2026-12-01 < 2026-12-11; d-RK3 2026-11-01 < 2026-12-11",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-19-c5c-kilit-kaldir-yeniden-koy-15-03.json G1 seriden numara alan belgeler tarih sırasıyla f-RK2 2026-12-01 < 2026-12-11; f-RK3 2026-12-01 < 2026-12-11; d-RK3 2026-11-01 < 2026-12-11",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-20-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-02.json G1 seriden numara alan belgeler tarih sırasıyla f-QK3 2026-12-01 < 2026-12-11; d-QK3 2026-11-01 < 2026-12-11",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-21-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-03.json G1 seriden numara alan belgeler tarih sırasıyla f-QK3 2026-12-01 < 2026-12-11; d-QK3 2026-11-01 < 2026-12-11",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-22-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-02.json G1 seriden numara alan belgeler tarih sırasıyla d-PK3 2026-11-01 < 2026-12-01; i-PK2a 2027-01-10 < 2027-01-12",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-23-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-03.json G1 seriden numara alan belgeler tarih sırasıyla d-PK3 2026-11-01 < 2026-12-01; i-PK2a 2027-01-10 < 2027-01-12",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/kc40/kanit/2026-12-11/kc40-oz-test-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a16a05e291f7dcd0e",
+  "ham_cikti_sha256": "68beeb34e6466d552dba79d77ce3cb8eb6e8870c4df20f6791c4bf0720087663",
+  "ham_cikti_bayt": 69316
+}

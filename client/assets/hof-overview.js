@@ -474,6 +474,8 @@
     // Kullanıcının kendi değişikliğinde yalnız odak kutulardayken korunur (HOF.swapKeeping; birleşik tur 6'nın POS kalıbı).
     HOF.swapKeeping(node, tabBar + content, "[data-rep-dates]", { pending: background });
     if (report.tab === "flow" && s.data) wireChart(node.querySelector("[data-chart]"), s.data);
+    // 2.5.2 D5 TUR 1 (BM-D4A9-5): Cari Mizanı / Ekstre'nin dönemi devredilmiş yıla düşüyorsa 'bu dönem arşivde' notu (ortak yardımcı hof-devir.js; devirsiz dosyada hiçbir şey eklemez).
+    if (report.tab === "mizan" && s.data) HOF.devirArsiv?.not(node.querySelector(".hof-rep-table"), { from: s.preset === "all" ? "" : s.from, to: s.to, rapor: { tur: "genel-bakis" } });
   }
 
   // --- Mizan ve ekstre ---
@@ -833,9 +835,11 @@
     const reportSoon = HOF.refresher(() => (report?.modal && !PANE_TABS.has(report.tab) && state()?.data ? run({ quiet: true }) : null), { delay: 400, gap: 2000 });
     HOF.onLedger(["cash", "accounts", "plans", "stock", "cheques", "bank", "invoices"], detail => (detail?.local ? reportSoon.now() : reportSoon()), 400);
     HOF.on("live:resync", () => reloadSoon(200));
-    HOF.on("live:hello", () => {
+    // 2.5.2 BKT-2 F2: kaldığı yerden süren yeniden bağlanmada (resumed; kaçırılanlar zaten geldi) kart yeniden yüklenmez, yalnız "canlı" işareti çizilir.
+    HOF.on("live:hello", data => {
       live = true;
-      reloadSoon(300);
+      if (data?.resumed) render();
+      else reloadSoon(300);
     });
     HOF.on("live:disconnected", () => {
       live = false;

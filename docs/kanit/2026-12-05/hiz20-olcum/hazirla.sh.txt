@@ -1,0 +1,13 @@
+#!/bin/bash
+# hiz20 veri hazırlığı: temiz-100k → /dev/shm/hiz20-hazir/data (programın kendi uçlarıyla: taslak sil + KDV mahsubu 72 ay; ön izlemede DURDURUR yok)
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+R=${1:-/home/user/ofis---y-netimi/.claude/worktrees/agent-a0838271df55b1b67}
+H=/dev/shm/hiz20-hazir
+OLCUM_PAROLA=$(python3 -I -c "import re,sys;print(re.search(r'const PASS = \"([^\"]+)\"', open(sys.argv[1]).read()).group(1))" $SP/ana-kabul/betik/olc-kart.mjs) || exit 1
+export OLCUM_PAROLA HUKUK_LICENSE_URL=http://127.0.0.1:9 TZ=UTC TMPDIR=/dev/shm/hiz20-tmp
+mkdir -p /dev/shm/hiz20-tmp || exit 1
+rm -rf "$H" && mkdir -p "$H" && cp -a $SP/ana-kabul/temiz-100k/data "$H/data" || exit 1
+cd $R && timeout -k 5 1500 node --disable-warning=ExperimentalWarning test/devir-hiz-hazirlik.mjs $H/data 2026-12-31 2027-01-10 > $SP/hiz20/olcum/hazirlik.json 2> $SP/hiz20/olcum/hazirlik.log; c=$?
+echo "hazırlık çıkış $c · $(cat $SP/hiz20/olcum/hazirlik.json)"
+rm -rf "$H/backups-hazirlik"
+exit $c

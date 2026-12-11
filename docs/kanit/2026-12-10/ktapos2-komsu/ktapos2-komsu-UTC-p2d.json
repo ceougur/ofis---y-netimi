@@ -1,0 +1,32 @@
+{
+  "ad": "ktapos2-komsu-UTC-p2d",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=2 test/gg243-dar3-stok.test.mjs test/gg243-stok-excel.test.mjs test/goc-243-iade-ref.test.mjs test/goc-243-stok-acilis.test.mjs test/goc-243-stok-kdv.test.mjs test/goc-244-esmm-gonderim.test.mjs test/goc-244-iptal-suresi.test.mjs test/goc-244-numara-tabani.test.mjs test/goc-244-silinen-numara.test.mjs test/goc-245-cari-vade.test.mjs test/goc-246-iade-bagi.test.mjs test/goc48-bosluk-250.test.mjs test/guvenilirlik-221-ariza.test.mjs test/guvenilirlik-221-bulgular.test.mjs test/guvenilirlik-221-goc.test.mjs test/guvenilirlik-221-rastgele.test.mjs test/guvenilirlik-221-tatbikat.test.mjs test/hakem-k3-kasa-istek-kimligi.test.mjs test/hakem-k4-yineleme-sirasi.test.mjs test/hesapsiz-acilis-v249-250.test.mjs test/hiz-243-arka-plan.test.mjs",
+  "commit": "a9706fefab7221c6fd054a02afbced306874e638",
+  "dal": "worktree-agent-a0503a9749c6e7c2a",
+  "kirli": 1,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T14:11:00.145Z",
+  "sure_sn": 68.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 87,
+    "gecen": 87,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ktapos2/kanit/2026-12-10/ktapos2-komsu-UTC-p2d.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0503a9749c6e7c2a",
+  "ham_cikti_sha256": "0edeb666272da930bb32a03065901846af31d76d91b5b6aa3d5de9d897d59f27",
+  "ham_cikti_bayt": 34805
+}

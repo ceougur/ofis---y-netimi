@@ -1,0 +1,16 @@
+import re, sys, difflib
+D = "/tmp/claude-0/s/464153500745/scratchpad/kta-hazir/kanit-kahin/"
+def n(p):
+    out = []
+    for l in open(D + p, encoding="utf-8").read().splitlines():
+        l = re.sub(r"kahin-(defter|cari)-[A-Za-z0-9]{6}", "kahin-X", l)
+        l = re.sub(r"[0-9]+ ms", "N ms", l)
+        l = re.sub(r"[0-9.]+ ?sn", "N sn", l)
+        out.append(l)
+    return out
+for s in ("cari", "defter"):
+    for a, b in (("eski-UTC", "yeni-UTC"), ("eski-Europe_Istanbul", "yeni-Europe_Istanbul"), ("eski-UTC", "eski-Europe_Istanbul"), ("yeni-UTC", "yeni-Europe_Istanbul")):
+        x = n(f"kta-hazir-kahin-{s}-{a}.log"); y = n(f"kta-hazir-kahin-{s}-{b}.log")
+        d = [l for l in difflib.unified_diff(x, y, lineterm="", n=0) if l[:1] in "+-" and not l.startswith(("+++", "---"))]
+        print(f"{s} {a} <-> {b}: satır {len(x)}/{len(y)} fark satırı {len(d)}")
+        for l in d[:4]: print("   ", l[:200])

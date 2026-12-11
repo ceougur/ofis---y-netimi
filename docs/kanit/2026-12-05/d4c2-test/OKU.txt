@@ -1,0 +1,6 @@
+D4c TUR 2 — dar test koşuları (05.12.2026; kod 8f38dc0b8)
+y5d-*: Yenile + D5 girdileri testleri birlikte, ARA deneme. D5 girdileri yeşil (çek listesinde arşiv künyesi denetimi dahil); Yenile 17/18'in tek kırmızısı:
+       eklenen 'şirketler arası kilit' denetimi oturum AÇIKKEN yapıldığı için bakım kapısına (503) takıldı (ürün doğru: bakım kipi bütün devir uçlarını tutar);
+       denetim, bakım kipinin AÇILIŞI bekletilerek kurulan aralığa taşındı (ayrı test).
+y5-*:  Yenile testi son hâli, iki TZ 13/13 yeşil.
+Mutant Y5 (Yenile işi kilide yazılmaz) bu testle ÖLDÜ, iki TZ: kırmızı nedeni 'on-izleme-gerekli' !== 'devir-suruyor' (d4c2-mut/mut-Y5-iki-kilit-*.txt).

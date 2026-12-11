@@ -1,0 +1,32 @@
+{
+  "ad": "kilit-son-kahin-defter-ist",
+  "komut": "npm run test:kahin-defter",
+  "commit": "437bec078f037b9e6da1425d4cddd716a14442bc",
+  "dal": "worktree-agent-a532fd824fd23d232",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-28T00:05:09.009Z",
+  "sure_sn": 4.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "kahin-defter",
+    "toplam": 187,
+    "gecen": 187,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit-k1/kanit/2026-11-28/kilit-son-kahin-defter-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a532fd824fd23d232",
+  "ham_cikti_sha256": "90572cdf7781e337073fd95034cca70474f71f009c966f74c51116e77fa27af2",
+  "ham_cikti_bayt": 2825
+}

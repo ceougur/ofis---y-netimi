@@ -1,0 +1,18 @@
+#!/bin/bash
+# D4a TUR 5 devamı — devirli Ana Defter (2026) / Mutabakat farkının sıra etkisi mi gerçek mi olduğunu ayırmak için: devirli 100 bin veride yeni / eski dönüşümlü dört koşu (UTC), her biri taze kopyada.
+# Kullanım: OLCUM_PAROLA=… flock -x <scratchpad>/olcum.lock bash hiz-devirli-sira.sh
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+V=/dev/shm/d4a5d-veri
+O=$S/d4a5d/cikti/hiz-sira
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+mkdir -p $O
+n=0
+for kod in yeni eski yeni eski; do
+  n=$((n + 1))
+  if [ $kod = eski ]; then R=/dev/shm/d4a5d-eski; else R=/dev/shm/d4a5d-yeni; fi
+  rm -rf $V/hiz-olcum && mkdir -p $V/hiz-olcum/backups && cp -a $V/hiz-devirli/data $V/hiz-olcum/data || exit 1
+  echo "=== $n · $kod · yük $(cat /proc/loadavg)" | tee -a $O/calisma.txt
+  TZ=UTC timeout -k 5 900 node --disable-warning=ExperimentalWarning $S/d4a5d/betik/olc-esdeger.mjs $R $V/hiz-olcum 2027-01-10T12:00:00+03:00 $O/devirli-$n-$kod.json > $O/devirli-$n-$kod.log 2>&1
+  echo "çıkış $? · yük (sonda) $(cat /proc/loadavg)" | tee -a $O/calisma.txt
+done
+rm -rf $V/hiz-olcum

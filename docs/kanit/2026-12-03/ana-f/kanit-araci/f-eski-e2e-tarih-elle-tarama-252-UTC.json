@@ -1,0 +1,88 @@
+{
+  "ad": "f-eski-e2e-tarih-elle-tarama-252-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/tarih-elle-tarama-252.mjs",
+  "commit": "9f560d9f26f3a73b43d65b9644e68ab6a91a2564",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T02:46:32.767Z",
+  "sure_sn": 200.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 30,
+    "gecen": 19,
+    "basarisiz": 11,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 11 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "cari-donem-baslangic (hof-accounts.js) .hof-modal-backdrop.is-visible [data-accounts] input[data-period-from]: değer  · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 3 denetim, farklı 2 [{\"who\":\"input[type=date][data-period-from] «Başlangıç tarihi»\",\"differs\":{\"height\":\"24px (i",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "cari-donem-bitis (hof-accounts.js) .hof-modal-backdrop.is-visible [data-accounts] input[data-period-to]: değer  · odak kutuda · 0 yıllı istek 3 [/api/workspace/accounts?q=&type=&group=&subgroup=&status=active&balance=all&sort=no&period=range&from=0002-06-01&to=0002-06-15&limit=300&off | /api/workspa",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kasa-aralik-baslangic (hof-workspace.js) .hof-modal-backdrop.is-visible [data-range] input[data-from]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 3 [/api/workspace/cash?from=0002-06-15&to=2026-06-20&method=cash&hofCompany=sirket-001&hofPage=dataset://ofis | /api/workspace/cash?from=0020-06-15&to",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "cek-vade-basi (hof-cheques.js) .hof-modal-backdrop.is-visible input[type=date][data-filter=\"from\"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 3 [/api/workspace/cheques?direction=in&status=open&from=0002-06-15&sort=due&offset=0&limit=300&hofCompany=sirket-001&hofPage=dataset://ofis | /api/worksp",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "cek-vade-sonu (hof-cheques.js) .hof-modal-backdrop.is-visible input[type=date][data-filter=\"to\"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 3 [/api/workspace/cheques?direction=in&status=open&from=2026-06-15&to=0002-06-15&sort=due&offset=0&limit=300&hofCompany=sirket-001&hofPage=data | /api/work",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "fatura-liste-baslangic (hof-invoices.js) .hof-modal-backdrop.is-visible [data-invoices] input[type=date][data-filter=\"from\"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 3 [/api/workspace/invoices?tab=sale&from=0002-06-15&offset=0&limit=200&hofCompany=sirket-001&hofPage=dataset://ofis | /api/work",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "fatura-liste-bitis (hof-invoices.js) .hof-modal-backdrop.is-visible [data-invoices] input[type=date][data-filter=\"to\"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 3 [/api/workspace/invoices?tab=sale&from=2026-06-15&to=0002-06-15&offset=0&limit=200&hofCompany=sirket-001&hofPage=dataset://ofis | /",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "fatura-form-tarih (hof-invoices.js) .hof-modal-backdrop.is-visible input[type=date][data-f=\"issueDate\"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 3 [/api/workspace/bank/balances?date=0002-06-15&hofCompany=sirket-001&hofPage=dataset://ofis | /api/workspace/bank/balances?date=0020-06-15&hofCompa",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "pos-satis-baslangic (hof-bank-pos.js) .hof-modal-backdrop.is-visible input[type=date][data-pos-filter=\"from\"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 3 [/api/workspace/bank/pos/sales?status=active&from=0002-06-15&hofCompany=sirket-001&hofPage=dataset://ofis | /api/workspace/bank/pos/sales?st",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "pos-satis-bitis (hof-bank-pos.js) .hof-modal-backdrop.is-visible input[type=date][data-pos-filter=\"to\"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 3 [/api/workspace/bank/pos/sales?status=active&from=2026-06-15&to=0002-06-15&hofCompany=sirket-001&hofPage=dataset://ofis | /api/workspace/bank/pos/",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "acilis-eslestirme-fis-tarihi (hof-acilis-eslestirme.js) input[type=date][data-match-date]: değer 2026-06-06 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 1 denetim, farklı 0",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-f/kanit/2026-12-03/f-eski-e2e-tarih-elle-tarama-252-UTC.log",
+  "klasor": "/dev/shm/f-eski-bkt1",
+  "ham_cikti_sha256": "fc9d0db9af14128316520803c1c26122cefbf007f16fd0bf1d7280836f83580c",
+  "ham_cikti_bayt": 10599
+}

@@ -1,0 +1,73 @@
+{
+  "ad": "son-mm1-mut-m8-UTC",
+  "komut": "node --test --test-reporter=tap test/son-mm1-yenile-durma.test.mjs test/son-mm1-ileti.test.mjs",
+  "commit": "c7181dd8c95fd9f783441783661efc97c4a7f0e7",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T02:38:10.830Z",
+  "sure_sn": 8.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 17,
+    "gecen": 9,
+    "basarisiz": 8,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 8 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "son-mm1 (a) — 001: Bitir ön denetimde durur, oturum AÇIK; oturumda giderilir → yenilenir; açılışlar kâhinle birebir › 001 akışı",
+      "konum": "test/son-mm1-yenile-durma.test.mjs:94:3",
+      "hata": "yalnız taban ve oturum dosyası kaldı · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma › (e) + (c): üst üste iki durma → oturum açık, düzeltme duruyor, nedenler birikmez; sonra Vazgeç → canlı ve arşiv aynı, klasör silinir, bakım kapanır",
+      "konum": "test/son-mm1-yenile-durma.test.mjs:166:3",
+      "hata": "002 ikinci durma · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma › (d): durmadan sonra süre TAM süreyle yeniden başlar ve dolunca oturum 'sure-doldu' ile kapanır",
+      "konum": "test/son-mm1-yenile-durma.test.mjs:189:3",
+      "hata": "yenile: 503 {\"ok\":false,\"error\":\"“002 · İkinci Şirket” şirketinde devir yenileniyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.\",\"code\":\"maintenance\",\"maintenance\":{\"companyId\":\"sirket-fa5b3be6-05b7-47cb-b32c-bfbc1ee11d27\",\"label\":\"002 · İkinci Şirket\",\"reason\":\"devri-yenile\",\"reasonText\":\"devir yenileniyor\",\"runId\":\"yenile-2026 · 503 !== 200 (beklenen 200, gelen 503)"
+    },
+    {
+      "ad": "son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma › K sonrası değişiklikte de oturum açık; ileti oturumda yapılacakları söyler",
+      "konum": "test/son-mm1-yenile-durma.test.mjs:211:3",
+      "hata": "yenile: 503 {\"ok\":false,\"error\":\"“002 · İkinci Şirket” şirketinde devir yenileniyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.\",\"code\":\"maintenance\",\"maintenance\":{\"companyId\":\"sirket-fa5b3be6-05b7-47cb-b32c-bfbc1ee11d27\",\"label\":\"002 · İkinci Şirket\",\"reason\":\"devri-yenile\",\"reasonText\":\"devir yenileniyor\",\"runId\":\"yenile-2026 · 503 !== 200 (beklenen 200, gelen 503)"
+    },
+    {
+      "ad": "son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma › (f): takas aşamasında kesilen Bitir → oturum kapanır; ileti düzeltmelerin aktarılamadığını söyler; canlı ve arşiv aynı",
+      "konum": "test/son-mm1-yenile-durma.test.mjs:224:3",
+      "hata": "yenile: 503 {\"ok\":false,\"error\":\"“002 · İkinci Şirket” şirketinde devir yenileniyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.\",\"code\":\"maintenance\",\"maintenance\":{\"companyId\":\"sirket-fa5b3be6-05b7-47cb-b32c-bfbc1ee11d27\",\"label\":\"002 · İkinci Şirket\",\"reason\":\"devri-yenile\",\"reasonText\":\"devir yenileniyor\",\"runId\":\"yenile-2026 · 503 !== 200 (beklenen 200, gelen 503)"
+    },
+    {
+      "ad": "son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma › (i): durmadan sonra oturum açıkken program yeniden başlarsa bugünkü gibi — oturum bulunamaz, bakım kalkar, canlı ve arşiv aynı, Yenile yeniden açılır",
+      "konum": "test/son-mm1-yenile-durma.test.mjs:249:3",
+      "hata": "yenile: 503 {\"ok\":false,\"error\":\"“002 · İkinci Şirket” şirketinde devir yenileniyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.\",\"code\":\"maintenance\",\"maintenance\":{\"companyId\":\"sirket-fa5b3be6-05b7-47cb-b32c-bfbc1ee11d27\",\"label\":\"002 · İkinci Şirket\",\"reason\":\"devri-yenile\",\"reasonText\":\"devir yenileniyor\",\"runId\":\"yenile-2026 · 503 !== 200 (beklenen 200, gelen 503)"
+    },
+    {
+      "ad": "son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma › (b): 002 kısa eşi — durma → oturumda giderilir → Bitir → yenilenir; açılışlar kâhinle birebir",
+      "konum": "test/son-mm1-yenile-durma.test.mjs:260:3",
+      "hata": "yenile: 503 {\"ok\":false,\"error\":\"“002 · İkinci Şirket” şirketinde devir yenileniyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.\",\"code\":\"maintenance\",\"maintenance\":{\"companyId\":\"sirket-fa5b3be6-05b7-47cb-b32c-bfbc1ee11d27\",\"label\":\"002 · İkinci Şirket\",\"reason\":\"devri-yenile\",\"reasonText\":\"devir yenileniyor\",\"runId\":\"yenile-2026 · 503 !== 200 (beklenen 200, gelen 503)"
+    },
+    {
+      "ad": "son-mm1 (j) — çıktı bırakan durma üst üste; çıktılar silinemezse iş asılı kalmaz › 002: çakışma → (silinemez) çakışma, beklenmeyen → (engel kalktı) çakışma, çakışma; canlı / arşiv aynı; Vazgeç",
+      "konum": "test/son-mm1-yenile-durma.test.mjs:287:3",
+      "hata": "üçüncü Bitir: iş parçacığı yeniden koştu (eski çıktılar silindi) · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-11/son-mm1-mut-m8-UTC.log",
+  "klasor": "/root/destek-ortam/son-mm1/mut",
+  "ham_cikti_sha256": "2b13e90318e052df3c85fc304e7a8e49f200c2e905c37b1682159cf1c5daf4a4",
+  "ham_cikti_bayt": 17810
+}

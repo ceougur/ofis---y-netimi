@@ -1,0 +1,16 @@
+test/banka-210-mutabakat-araci.test.mjs
+test/mutabakat-213.test.mjs
+test/mutabakat-araci-uyari-250.test.mjs
+test/mutabakat-cekirdek.test.mjs
+test/mutabakat-yil-donumu.test.mjs
+test/guvenilirlik-221-ariza.test.mjs
+test/guvenilirlik-221-bulgular.test.mjs
+test/guvenilirlik-221-goc.test.mjs
+test/guvenilirlik-221-rastgele.test.mjs
+test/guvenilirlik-221-tatbikat.test.mjs
+test/lisans-servisi-izolasyonu.test.mjs
+test/platform-tasinabilirlik.test.mjs
+test/yazim-duzeni.test.mjs
+test/ci-kapi-listesi.test.mjs
+test/kanit-araci.test.mjs
+test/devir-ktapos.test.mjs

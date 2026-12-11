@@ -1,0 +1,99 @@
+{
+ "kod": "/dev/shm/cik-olc/mob-eski",
+ "enj": "yok",
+ "yuk": "1.53 3.63 3.70 1/200 22044",
+ "sonuclar": [
+  {
+   "tur": 1,
+   "toplamSorgu": 4810,
+   "enCokTurSorgu": 4805,
+   "enCokTurSorguSureMs": 135,
+   "turOrani": 0.999,
+   "ok": true,
+   "kullanici": 3,
+   "toplamMs": 149,
+   "enUzunMs": 135,
+   "oran": 0.905,
+   "dongu": 1538,
+   "enUzunIcindekiCagrilar": {
+    "store.setting": 0.18,
+    "store.setSetting": 0.04,
+    "store.all": 28.87,
+    "store.get": 38.15
+   },
+   "cagrilar": {
+    "store.setting": {
+     "sayi": 437,
+     "toplamMs": 1.19,
+     "enCokMs": 0.06
+    },
+    "store.all": {
+     "sayi": 2019,
+     "toplamMs": 31.84,
+     "enCokMs": 0.25
+    },
+    "store.setSetting": {
+     "sayi": 2,
+     "toplamMs": 0.04,
+     "enCokMs": 0.03
+    },
+    "store.get": {
+     "sayi": 2354,
+     "toplamMs": 40.96,
+     "enCokMs": 0.28
+    },
+    "zlib.gzipSync": {
+     "sayi": 3,
+     "toplamMs": 1.26,
+     "enCokMs": 0.42
+    }
+   }
+  },
+  {
+   "tur": 2,
+   "toplamSorgu": 4810,
+   "enCokTurSorgu": 4805,
+   "enCokTurSorguSureMs": 135,
+   "turOrani": 0.999,
+   "ok": true,
+   "kullanici": 3,
+   "toplamMs": 152,
+   "enUzunMs": 135,
+   "oran": 0.89,
+   "dongu": 3351,
+   "enUzunIcindekiCagrilar": {
+    "store.setting": 0.24,
+    "store.setSetting": 0.04,
+    "store.all": 30.02,
+    "store.get": 37.21
+   },
+   "cagrilar": {
+    "store.setting": {
+     "sayi": 437,
+     "toplamMs": 1.21,
+     "enCokMs": 0.06
+    },
+    "store.all": {
+     "sayi": 2019,
+     "toplamMs": 32.71,
+     "enCokMs": 0.25
+    },
+    "store.setSetting": {
+     "sayi": 2,
+     "toplamMs": 0.04,
+     "enCokMs": 0.03
+    },
+    "store.get": {
+     "sayi": 2354,
+     "toplamMs": 40.03,
+     "enCokMs": 0.19
+    },
+    "zlib.gzipSync": {
+     "sayi": 3,
+     "toplamMs": 1.43,
+     "enCokMs": 0.5
+    }
+   }
+  }
+ ]
+}

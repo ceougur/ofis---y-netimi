@@ -1,0 +1,253 @@
+{
+ "root": "/dev/shm/sa-f",
+ "tz": "UTC",
+ "red": [],
+ "excelCari": {
+  "id": "account-92b5afef-0f16-49a1-9123-5803704a44f4",
+  "phone": "0533 777 30 01"
+ },
+ "kart": {
+  "id": "plan-10391b2b-2aa9-40b5-a9d4-56a2aa7ee84f"
+ },
+ "grup": {
+  "keys": [
+   "id",
+   "group",
+   "title",
+   "subtitle",
+   "headers",
+   "types",
+   "rows",
+   "total",
+   "footer",
+   "footers",
+   "summary",
+   "tabs",
+   "query"
+  ],
+  "columns": [
+   "Grup",
+   "Cari",
+   "Net Bakiye",
+   "Taksitlerden Kalan",
+   "Gecikmiş Borç",
+   "Geciken Taksit",
+   "Geciken Taksit Tutarı",
+   "Tahsilat",
+   "Nakit",
+   "POS",
+   "Havale / EFT",
+   "Çek",
+   "Senet",
+   "Önceden Ödenen (Açılış)"
+  ],
+  "rows": [
+   [
+    "A Grubu",
+    "2",
+    "600,00 TL",
+    "700,00 TL",
+    "100,00 TL",
+    "1",
+    "100,00 TL",
+    "300,00 TL",
+    "300,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "300,00 TL"
+   ]
+  ],
+  "totals": [
+   "TOPLAM",
+   "2",
+   "600,00 TL",
+   "700,00 TL",
+   "100,00 TL",
+   "1",
+   "100,00 TL",
+   "300,00 TL",
+   "300,00 TL",
+   "0,00 TL",
+   "0,00 TL",
+   "0,00 TL",
+   "0,00 TL",
+   "300,00 TL"
+  ]
+ },
+ "cariTahsilat": {
+  "keys": [
+   "id",
+   "group",
+   "title",
+   "subtitle",
+   "headers",
+   "types",
+   "rows",
+   "total",
+   "footer",
+   "footers",
+   "summary",
+   "tabs",
+   "query"
+  ],
+  "columns": [
+   "Cari No",
+   "Cari",
+   "Nakit / Havale",
+   "Taksit Tahsilatı",
+   "Çek / Senet (alınan)",
+   "Önceden Ödenen (Açılış)",
+   "Toplam",
+   "İşlem",
+   "Son Tahsilat"
+  ],
+  "rows": [
+   [
+    "1",
+    "Excel Veli",
+    "",
+    "200,00 TL",
+    "",
+    "300,00 TL",
+    "500,00 TL",
+    "2",
+    "20.10.2026"
+   ],
+   [
+    "2",
+    "Nakit Naci",
+    "100,00 TL",
+    "",
+    "",
+    "",
+    "100,00 TL",
+    "1",
+    "20.10.2026"
+   ]
+  ],
+  "totals": [
+   "TOPLAM",
+   "",
+   "100,00 TL",
+   "200,00 TL",
+   "",
+   "300,00 TL",
+   "600,00 TL",
+   "3",
+   ""
+  ]
+ },
+ "taksitTahsilat": {
+  "keys": [
+   "id",
+   "group",
+   "title",
+   "subtitle",
+   "headers",
+   "types",
+   "rows",
+   "total",
+   "footer",
+   "footers",
+   "summary",
+   "tabs",
+   "query"
+  ],
+  "columns": [
+   "Tarih",
+   "Makbuz",
+   "Kart",
+   "Cari",
+   "Taksit",
+   "Tür",
+   "Yöntem",
+   "Tutar",
+   "Açıklama",
+   "Giren"
+  ],
+  "rows": [
+   [
+    "20.10.2026",
+    "",
+    "Excel Veli",
+    "Excel Veli",
+    "1. taksit",
+    "Önceden Ödenen (Açılış)",
+    "Excel'den",
+    "300,00 TL",
+    "Excel'de ödenmiş (açılış)",
+    "Ofis yöneticisi"
+   ],
+   [
+    "20.10.2026",
+    "1",
+    "Excel Veli",
+    "Excel Veli",
+    "",
+    "Tahsilat",
+    "Nakit / havale",
+    "200,00 TL",
+    "",
+    "Ofis yöneticisi"
+   ]
+  ],
+  "totals": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "500,00 TL",
+   "",
+   ""
+  ]
+ },
+ "grupOzeti": {
+  "groups": [
+   {
+    "id": "group-690cc328-7071-41ba-8623-1beb025f3344",
+    "name": "A Grubu",
+    "kind": "group",
+    "count": 2,
+    "balance": 600,
+    "planRemaining": 700,
+    "overdue": 100,
+    "overdueCount": 1,
+    "lateInstallments": 1,
+    "collected": {
+     "total": 300,
+     "cash": 300,
+     "card": 0,
+     "bank": 0,
+     "cheque": 0,
+     "note": 0,
+     "other": 0,
+     "opening": 300
+    }
+   }
+  ],
+  "totals": {
+   "count": 2,
+   "balance": 600,
+   "planRemaining": 700,
+   "overdue": 100,
+   "overdueCount": 1,
+   "lateInstallments": 1,
+   "collected": {
+    "total": 300,
+    "cash": 300,
+    "card": 0,
+    "bank": 0,
+    "cheque": 0,
+    "note": 0,
+    "other": 0,
+    "opening": 300
+   },
+   "collectedCount": 2
+  }
+ }
+}

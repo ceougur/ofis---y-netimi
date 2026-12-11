@@ -1,0 +1,12 @@
+MUTASYON · kök /dev/shm/bkt1-mut · başta 7.39 5.98 5.28 11/309 23157 · 14:37:47
+M1 fullDate her yılı kabul eder [senaryo-bkt1-cari-252.mjs]: YAKALANDI (kırmızı) · çıkış 1 · 35 geçti, 1 kaldı · 53 sn · ilk kırmızı: ✗ yavaş yazım (900 ms / tuş): 2025-01-01 – 2025-12-31, ara yıllı istek 3, liste isteği 4
+bitti 14:38:40 · sonda 8.03 6.41 5.47 4/287 23728
+MUTASYON · kök /dev/shm/bkt1-mut · başta 8.03 6.41 5.47 4/287 23729 · 14:38:40
+M2 dateEntry beklemez (her change'te hemen uygular) [senaryo-bkt1-cari-252.mjs]: YAKALANDI (kırmızı) · çıkış 1 · 25 geçti, 11 kaldı · 53 sn · ilk kırmızı: ✗ 01.01.2025 → 31.12.2025 (dolu kutunun üstüne): 2026-06-01 – 2026-06-15, odak BUTTON | ✗ 2025 Tahsilat ekranda Ahmet ₺250,00 / Ayla ₺0,00 / Deniz ₺0,00 = veri tabanı 400 / 600 / 0 (beklenen 400 / 600 / 0)
+bitti 14:39:33 · sonda 6.60 6.34 5.50 7/292 24076
+MUTASYON · kök /dev/shm/bkt1-mut · başta 6.60 6.34 5.50 6/292 24077 · 14:39:33
+M11 KDV kartı satırdan geniş olabilir [senaryo-bkt1-bildirim-252.mjs]: YAKALANDI (kırmızı) · çıkış 1 · 22 geçti, 1 kaldı · 33 sn · ilk kırmızı: ✗ 320 × 568: 10 kart / not (azalış: "Önceki Dönem İndirilecek KDV Azalışı (Ocak 2026)"); ekran dışında / kesik ["Önceki Dönem İndirilecek KDV Azalışı (Ocak 2026)"]; pencere 282 px, rapor alanı 246 px (içerik 278); pencere yana kayıyor true, sayfa false
+bitti 14:40:07 · sonda 7.48 6.60 5.62 5/291 24346
+MUTASYON · kök /dev/shm/bkt1-mut · başta 7.48 6.60 5.62 6/291 24347 · 14:40:07
+M14 dar ekranda rapor alanı en geniş öğeye göre açılır (grid kuralı yok) [senaryo-bkt1-bildirim-252.mjs]: YAŞADI (yeşil) · çıkış 0 · 23 geçti, 0 kaldı · 33 sn · ilk kırmızı: 
+bitti 14:40:41 · sonda 7.76 6.75 5.70 9/284 24570

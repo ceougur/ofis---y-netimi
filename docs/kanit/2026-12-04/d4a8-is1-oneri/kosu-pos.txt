@@ -1,0 +1,10 @@
+pos-temel çıkış 0 04:39:27
+pos-iade-ocak çıkış 0 04:39:31
+pos-iki-pos çıkış 0 04:39:35
+pos-sifir çıkış 0 04:39:39
+pos-taksit çıkış 0 04:39:44
+pos-kdv çıkış 0 04:39:48
+pos-k-oncesi çıkış 0 04:39:52
+pos-k-gunu çıkış 0 04:39:56
+
+[exited with code 0]

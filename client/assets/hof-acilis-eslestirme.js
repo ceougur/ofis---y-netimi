@@ -47,7 +47,7 @@
   function render(state) {
     const { view } = state;
     return `<p class="hof-modal-text">Kasa, cari, banka, stok, taksit ve evrak açılışlarının karşılığı 519 Eşleştirilecek Açılış Bakiyeleri'nde toplanır. Açılış bilançonuzdaki öz kaynak hesaplarıyla (Sermaye 500, Geçmiş Yıllar Kârları 570 …) eşleştirin; kısmen ya da birden çok kez yapılabilir. Fiş 519'u ters bakiyeye geçiremez.</p>
-      <div class="adm-inline"><label class="hof-field"><span>Fiş Tarihi</span><input type="date" data-match-date value="${esc(view.date)}" max="${esc(view.today)}"></label></div>
+      <div class="adm-inline" data-match-date-bar><label class="hof-field"><span>Fiş Tarihi</span><input type="date" data-match-date value="${esc(view.date)}" max="${esc(view.today)}"></label></div>
       ${view.disabled ? `<p class="adm-warn-text" data-match-reason>${esc(view.reason)}</p>` : ""}
       ${balanceBlock(view)}
       <h3>Hedef Hesaplar</h3>
@@ -83,7 +83,30 @@
     if (!root) return;
     current = modal;
     const host = root.querySelector("[data-match-body]");
-    const paint = () => (host.innerHTML = render(state));
+    // 2.5.2 BKT-1 (kullanıcı 30.11.2026; komşu taraması): odak Fiş Tarihi kutusundayken yeniden çizim kutunun satırını KURMAZ — çevresi yeni çizimden gelir, yazılan
+    // bölümler ve imleç kalır (önce her "change"te kutu yeniden kuruluyor, yıl yazılırken imleç başa dönüyordu). Öbür durumlarda bugünkü gibi.
+    const paint = () => {
+      const html = render(state);
+      const active = document.activeElement;
+      const keep = active?.matches?.("[data-match-date]") && host.contains(active) ? host.querySelector("[data-match-date-bar]") : null;
+      const template = document.createElement("template");
+      template.innerHTML = html;
+      const fresh = template.content.querySelector("[data-match-date-bar]");
+      if (!keep || keep.parentNode !== host || fresh?.parentNode !== template.content) {
+        host.innerHTML = html;
+        return;
+      }
+      let seen = false;
+      const before = [];
+      const after = [];
+      for (const child of [...template.content.childNodes]) {
+        if (child === fresh) seen = true;
+        else (seen ? after : before).push(child);
+      }
+      for (const child of [...host.childNodes]) if (child !== keep) host.removeChild(child);
+      for (const child of before) host.insertBefore(child, keep);
+      for (const child of after) host.appendChild(child);
+    };
     paint();
     // Satır girdisi değişince ön izleme geçersizleşir (kaydedilen satırlar ön izlemede görülenlerdir).
     const readRows = () => {
@@ -107,16 +130,20 @@
         stale();
       }
     });
+    // Fiş Tarihi: elle yazılırken ara yıllarda (0002, 0020, 0202) yüklenmez — tam tarihte (son tuştan 700 ms sonra), Enter'da ya da kutudan çıkınca (HOF.dateEntry).
+    const matchDate = HOF.dateEntry(root, "[data-match-date]", async input => {
+      const focused = document.activeElement === input;
+      try {
+        await load(input.value);
+      } catch (error) {
+        HOF.toastError(error);
+      }
+      paint();
+      if (focused && document.activeElement !== root.querySelector("[data-match-date]")) root.querySelector("[data-match-date]")?.focus();
+    });
     root.addEventListener("change", async event => {
-      if (event.target.matches("[data-match-date]")) {
-        try {
-          await load(event.target.value);
-        } catch (error) {
-          HOF.toastError(error);
-        }
-        paint();
-        root.querySelector("[data-match-date]")?.focus();
-      } else if (event.target.closest("[data-match-row]")) {
+      if (matchDate.owns(event.target)) return;
+      if (event.target.closest("[data-match-row]")) {
         readRows();
         stale();
       } else if (event.target.matches("[data-match-confirm]")) {

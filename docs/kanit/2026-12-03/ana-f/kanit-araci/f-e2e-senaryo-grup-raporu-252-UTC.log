@@ -1,0 +1,50 @@
+
+■ Kurulum: yönetici girer, başlangıç tablosu yüklenir
+
+■ 1. Gruplar, cariler, taksit, her yoldan tahsilat (programın kendi uçları)
+  ✓ veri tabanı bugün: A 1500, B 70, Grupsuz 0 (beklenen 1.500 / 70 / 0)
+
+■ 2. Raporlar → Tüm Raporlar → 'Grup Bazında Tahsilat ve Gecikme' (Enter ile) → Bugün
+  ✓ dönem düğmeleri: Bugün, Dün, Bu Hafta, Bu Ay, Geçen Ay, Son 30 Gün, Bu Yıl, Tüm Zamanlar
+  ✓ ilk açılış Bu Yıl (kalıcı ürün kararı)
+  ✓ sütunlar: Grup, Cari, Net Bakiye, Taksitlerden Kalan, Gecikmiş Borç, Geciken Taksit, Geciken Taksit Tutarı, Tahsilat, Nakit, POS, Havale / EFT, Çek, Senet
+  ✓ satırlar: A Grubu, › 1. Sınıf, › 2. Sınıf, B Grubu, Grupsuz
+  ✓ A Grubu: ["A Grubu","3","₺1.500,00","₺2.700,00","₺700,00","1","₺700,00","₺1.500,00","₺100,00","₺200,00","₺300,00","₺400,00","₺500,00"] (veri tabanı 1500)
+  ✓ alt gruplar 600 + 900 = A Grubu
+  ✓ B Grubu ₺70,00, Grupsuz 1 cari
+  ✓ A Grubu geciken: 1 / ₺700,00 (beklenen 1 / 700)
+  ✓ TOPLAM: ["TOPLAM","5","₺1.430,00","₺2.700,00","₺700,00","1","₺700,00","₺1.570,00","₺170,00","₺200,00","₺300,00","₺400,00","₺500,00"] (Tahsilat 1.570, Cari 5)
+  ✓ alt grup satırları girintili: 18px, 18px
+
+■ 3. Grup raporu PDF ve Excel: satır sayısı ve TOPLAM ekranla aynı
+  ✓ PDF: TOPLAM ve 1.570,00 (200)
+  ✓ Excel: 5 satır (ekran 5), TOPLAM Tahsilat 1570
+
+■ 4. Cari Bazında Tahsilat: Grup (klavye: Tab + ok tuşu) → A Grubu; Alt Grup → 1. Sınıf; ders 57 stil
+  ✓ Tüm Gruplar: Toplam ₺1.570,00 (= grup raporu TOPLAM 1.570)
+  ✓ süzgeç adları: Cari Türü, Grup, Alt Grup
+  ✓ grup seçilmeden Alt Grup pasif
+  ✓ Tab ile Cari Türü'nden Grup'a geçildi (group)
+  ✓ A Grubu: Ece Öğrenci, Ela Öğrenci, Elif Öğrenci · Toplam ₺1.500,00 · 03.12.2026 – 03.12.2026 · Tüm cariler · Grup: A Grubu
+  ✓ Alt Grup seçenekleri A'nınkiler: Tüm Alt Gruplar, 1. Sınıf, 2. Sınıf, Alt Grupsuz
+  ✓ A › 1. Sınıf: [["2","Ela Öğrenci","₺300,00","","","","₺300,00","2","03.12.2026"],["1","Elif Öğrenci","","₺300,00","","","₺300,00","1","03.12.2026"]] · 03.12.2026 – 03.12.2026 · Tüm cariler · Grup: A Grubu › 1. Sınıf
+  ✓ ders 57: aynı satırdaki kutular aynı (yazı ailesi / punto / yükseklik / çerçeve): [["from","12.5px","32px","1px"],["to","12.5px","32px","1px"],["type","12.5px","32px","1px"],["group","12.5px","32px","1px"],["subgroup","12.5px","32px","1px"]]
+  ✓ Excel bağı seçili grubu taşır: /api/workspace/report-center/cari-tahsilat/xlsx?from=2026-12-03&to=2026-12-03&group=group-a4dfeeef-295c-4b85-871c-8036ad49eda6&subgroup=group-13e88701-e933-4807-9325-2523338f7954
+
+■ 5. Geciken Taksitler: Grup B → boş; Grup A → Elif'in 1. taksiti; Grupsuz → boş
+  ✓ B Grubu: geciken yok ([]) · 03.12.2026 itibarıyla · Grup: B Grubu
+  ✓ A Grubu: [["13.11.2026","Elif Öğrenci","Elif Öğrenci","","1. taksit","₺1.000,00","₺300,00","₺700,00","20 gün gecikti"]]
+
+■ 6. Taksit Tahsilatları (Bugün): Grupsuz → boş; A Grubu → Elif 300. Hatırlanan seçim: Cari Bazında Tahsilat'a dönünce A › 1. Sınıf seçili
+  ✓ Grupsuz: taksit tahsilatı yok (0) · 03.12.2026 – 03.12.2026 · Grup: Grupsuz
+  ✓ A Grubu: [["03.12.2026","1","Elif Öğrenci","Elif Öğrenci","","Tahsilat","Nakit / havale","₺300,00","","Ofis yöneticisi"]]
+  ✓ hatırlandı: A Grubu › 1. Sınıf · 03.12.2026 – 03.12.2026 · Tüm cariler · Grup: A Grubu › 1. Sınıf
+
+■ 7. Telefon genişliği (390 px): sayfa yatay taşmaz; süzgeçler sığar
+  ✓ yatay taşma yok: belge 390 px, pencere 390 px
+  ✓ seçiciler ekranda: sağ kenarlar 162, 289, 187
+  ✓ alt grup adı tek satırda (yükseklik 20, 20 px; satır 19.5 px)
+  ✓ Mutabakat Testi tutarlı
+  ✓ sayfada JavaScript hatası yok
+
+Senaryo Mİ-2 (d) (Rapor Merkezi gruba göre rapor): 32 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo-grup-raporu-252

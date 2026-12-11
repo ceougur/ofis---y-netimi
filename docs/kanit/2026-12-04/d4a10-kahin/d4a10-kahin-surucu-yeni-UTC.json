@@ -1,0 +1,32 @@
+{
+  "ad": "d4a10-kahin-surucu-yeni-UTC",
+  "komut": "node test/bagimsiz/muhasebe-surucu/kos.mjs --program /home/user/ofis---y-netimi/.claude/worktrees/agent-af7a8d8caebf7f60c --cikti /dev/shm/d4a10-surucu",
+  "commit": "54f8bf902c54401c72b9ee32178d5cc0e48cdf0a",
+  "dal": "worktree-agent-af7a8d8caebf7f60c",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T10:08:09.359Z",
+  "sure_sn": 732,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 19924,
+    "gecen": 19324,
+    "basarisiz": 160,
+    "iptal": 0,
+    "atlanan": 440
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 160 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a10/kanit/2026-12-04/d4a10-kahin-surucu-yeni-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-af7a8d8caebf7f60c",
+  "ham_cikti_sha256": "29934581ed665a486dd5647d4e7c2f40f7c08150d2fda7e9cddc97319aee6c0d",
+  "ham_cikti_bayt": 195131
+}

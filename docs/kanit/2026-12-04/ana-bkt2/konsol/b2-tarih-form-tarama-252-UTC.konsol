@@ -1,0 +1,22 @@
+(node:29432) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Form tarih alanlarına gerçek klavyeyle 15.06.2026; yazım ortasında zorla canlı yenileme:
+  ✓ cari-tahsilat-tarih (hof-accounts.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="date"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ cari-odeme-tarih (hof-accounts.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="date"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ cari-kayit-tarihi (hof-accounts.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="registeredOn"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ taksit-yeni-kayit-tarihi (hof-plans.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="registeredOn"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ taksit-tahsilat-tarih (hof-plans.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="date"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ personel-dogum-tarihi (hof-staff.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="birthDate"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ personel-ise-giris (hof-staff.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="hireDate"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ personel-ayrilis (hof-staff.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="leaveDate"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ stok-giris-tarih (hof-stock.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="date"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ vergi-odeme-tarih (hof-tax.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="date"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ cek-vade (hof-cheques.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="dueDate"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ cek-alis-tarihi (hof-cheques.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="issueDate"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ kasa-tahsilat-tarih (hof-workspace.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="date"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ kasa-odeme-tarih (hof-workspace.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="date"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+
+ÖZET: 14 alan · bozuk 0 · açılamadı 0 · sayfa hatası 0
+14 geçti, 0 kaldı
+
+[kanit] b2-tarih-form-tarama-252-UTC: GEÇTİ · çıkış 0 · 14/14 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 3d48b8f +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

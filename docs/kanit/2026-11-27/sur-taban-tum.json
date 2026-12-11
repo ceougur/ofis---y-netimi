@@ -1,0 +1,32 @@
+{
+  "ad": "sur-taban-tum",
+  "komut": "node --disable-warning=ExperimentalWarning /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/sur-ajan/taban/test/bagimsiz/muhasebe-surucu/kos.mjs --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/sur-ajan/taban-cikti --veri /dev/shm/sur-ajan-veri-taban --paralel 2",
+  "commit": "2cc4023f76c7f992e0d38536e51aa613b3f6cc56",
+  "dal": "worktree-agent-ae02d026ae52fa58b",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-27T14:03:47.662Z",
+  "sure_sn": 869.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 8810,
+    "gecen": 8608,
+    "basarisiz": 50,
+    "iptal": 0,
+    "atlanan": 152
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 50 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/sur-ajan/kanit/2026-11-27/sur-taban-tum.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ae02d026ae52fa58b",
+  "ham_cikti_sha256": "506841a505a2b1666da4c8b7dcdde3a35d152d62347c701f84683d49ea757512",
+  "ham_cikti_bayt": 133523
+}

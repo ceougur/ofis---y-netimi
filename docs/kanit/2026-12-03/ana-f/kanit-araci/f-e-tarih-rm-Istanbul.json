@@ -1,0 +1,38 @@
+{
+  "ad": "f-e-tarih-rm-Istanbul",
+  "komut": "node /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-f/tarih-yazim-f.mjs /dev/shm/sa-f",
+  "commit": "18b0a94721f278051743a337f8a6a744cd8f4c1e",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T04:01:06.647Z",
+  "sure_sn": 370.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 177,
+    "gecen": 176,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Belgeler · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 1 · yeni hata bildirimi 0",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-f/kanit/2026-12-03/f-e-tarih-rm-Istanbul.log",
+  "klasor": "/dev/shm/sa-f",
+  "ham_cikti_sha256": "21654e158845ed0e887b0a81c46c07675d33d0f620dd2e03e60aecde483d3fc1",
+  "ham_cikti_bayt": 28255
+}

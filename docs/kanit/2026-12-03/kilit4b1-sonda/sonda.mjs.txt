@@ -1,0 +1,26 @@
+// Geçici sonda (commit edilmez): 2.5.1 verisinde S6 / S5 / S2 durumlarını kurar, güncel kodla iletiyi / kartı / ipucunu döker; süreleri ölçer.
+import { CURRENT, bootVersion } from "../guvenilirlik/surumler.mjs";
+import { kur251, kopya, saatOf } from "./kilit4b1-veri251.mjs";
+const t0 = Date.now();
+const ms = () => `${Date.now() - t0} ms`;
+for (const [ad, fisSayisi, kilit, hedefler] of [["S6", 2, "2025-10-15", ["2025-09-30", ""]], ["S5", 2, "2026-03-31", ["2025-10-30", ""]], ["S2", 1, "2025-11-30", ["2025-11-29"]]]) {
+  const durum = await kur251({ fisSayisi, kilit });
+  console.log(`${ad} 2.5.1 kuruldu ${ms()} fişler ${JSON.stringify(durum.fisler)}`);
+  const c = kopya(durum);
+  const s = await bootVersion(CURRENT, { dataDir: c.dataDir, backupDir: c.backupDir, maxCompanies: 10, now: saatOf(durum.today), integrityScan: false });
+  await s.app.ledger.snapshots.runPending();
+  const api = await s.login();
+  console.log(`${ad} güncel açıldı ${ms()}`);
+  const card = (await api.get("/api/workspace/ledger/lock")).data;
+  console.log(`${ad} KART ${JSON.stringify(card.unlock)}`);
+  const view = (await api.get("/api/admin/ledger/rule-diff-correction")).data;
+  console.log(`${ad} ÖN İZLEME code=${view.code} vouchers=${JSON.stringify(view.vouchers.map(v => ({ no: v.noText, date: v.date, tersKayit: v.tersKayit, duzelttigiGun: v.duzelttigiGun })))}`);
+  for (const h of hedefler) {
+    const r = await api.put("/api/admin/period-lock", { lockedUntil: h, force: true });
+    console.log(`${ad} PUT ${h || "kaldır"} → ${r.status} ${JSON.stringify(r.data).slice(0, 2500)}`);
+  }
+  await s.close();
+  c.cleanup();
+  durum.cleanup();
+  console.log(`${ad} bitti ${ms()}`);
+}

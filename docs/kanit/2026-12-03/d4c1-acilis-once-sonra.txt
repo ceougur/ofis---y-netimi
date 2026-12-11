@@ -1,0 +1,7 @@
+özel kilit 01:32:19 yük 1.16 1.01 1.32 2/129 7107
+ısınma (yeni; göçler): {"yukBasta":"1.16 1.01 1.32 1/138 7121","acilisMs":[18433,16307],"bekleyenHazirlik":null,"yukSonda":"1.17 1.02 1.32 1/133 7154"}
+eski: {"yukBasta":"1.17 1.02 1.32 1/133 7165","acilisMs":[16832,16587],"bekleyenHazirlik":null,"yukSonda":"1.69 1.16 1.35 1/138 7244"}
+yeni: {"yukBasta":"1.69 1.16 1.35 1/138 7253","acilisMs":[17174,16332],"bekleyenHazirlik":null,"yukSonda":"1.38 1.14 1.34 1/137 7266"}
+eski: {"yukBasta":"1.38 1.14 1.34 1/137 7275","acilisMs":[16181,16568],"bekleyenHazirlik":null,"yukSonda":"1.53 1.20 1.35 1/136 7280"}
+yeni: {"yukBasta":"1.53 1.20 1.35 1/136 7289","acilisMs":[17282,16427],"bekleyenHazirlik":null,"yukSonda":"1.62 1.27 1.37 1/136 7293"}
+bitti 01:35:09 yük 1.62 1.27 1.37 1/128 7295

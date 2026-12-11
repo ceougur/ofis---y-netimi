@@ -1,0 +1,40 @@
+=== defter UTC
+  taban: ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: <yol>
+  yeni : ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: <yol>
+  taban: [kanit] d4a12-kahin-defter-<taraf>-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit <c>· linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+  yeni : [kanit] d4a12-kahin-defter-<taraf>-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit <c>· linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+  normalleştirilmiş satır farkı: 0
+=== defter Europe-Istanbul
+  taban: ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: <yol>
+  yeni : ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: <yol>
+  taban: [kanit] d4a12-kahin-defter-<taraf>-Europe-Istanbul: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit <c>· linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+  yeni : [kanit] d4a12-kahin-defter-<taraf>-Europe-Istanbul: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit <c>· linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+  normalleştirilmiş satır farkı: 0
+=== cari UTC
+  taban: ÖZET [2.5.0]: 129 senaryo, 30417 denetim, 0 fark (BULGU 0), 7 bilinen sınır (BILINEN.json; başarısız sayılmaz), 640 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: Cari kâhini 36 2, Gider Ödemesi (GÖ) 245, K1–K5 birleşik tur 5, KİLİT TUR 4b-2: S-K3-1 12, KİLİT TUR 4b-2: S-KLDK-2 17, eşleme 6, Ç5-C 353; 640 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmal
+  yeni : ÖZET [2.5.0]: 129 senaryo, 30417 denetim, 0 fark (BULGU 0), 7 bilinen sınır (BILINEN.json; başarısız sayılmaz), 640 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: Cari kâhini 36 2, Gider Ödemesi (GÖ) 245, K1–K5 birleşik tur 5, KİLİT TUR 4b-2: S-K3-1 12, KİLİT TUR 4b-2: S-KLDK-2 17, eşleme 6, Ç5-C 353; 640 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmal
+  taban: 29777/29777 denetim geçti (7 bilinen sınır dahil) (640 yapım aşaması ayrı sayıldı — 640 denetim + 0 okuma hatası; geçti sayılmadı)
+  yeni : 29777/29777 denetim geçti (7 bilinen sınır dahil) (640 yapım aşaması ayrı sayıldı — 640 denetim + 0 okuma hatası; geçti sayılmadı)
+  taban: [kanit] d4a12-kahin-cari-<taraf>-UTC: GEÇTİ · çıkış 0 · 29777/29777 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit <c>· linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+  yeni : [kanit] d4a12-kahin-cari-<taraf>-UTC: GEÇTİ · çıkış 0 · 29777/29777 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit <c>· linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+  normalleştirilmiş satır farkı: 0
+=== cari Europe-Istanbul
+  taban: ÖZET [2.5.0]: 129 senaryo, 30417 denetim, 0 fark (BULGU 0), 7 bilinen sınır (BILINEN.json; başarısız sayılmaz), 640 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: Cari kâhini 36 2, Gider Ödemesi (GÖ) 245, K1–K5 birleşik tur 5, KİLİT TUR 4b-2: S-K3-1 12, KİLİT TUR 4b-2: S-KLDK-2 17, eşleme 6, Ç5-C 353; 640 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmal
+  yeni : ÖZET [2.5.0]: 129 senaryo, 30417 denetim, 0 fark (BULGU 0), 7 bilinen sınır (BILINEN.json; başarısız sayılmaz), 640 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: Cari kâhini 36 2, Gider Ödemesi (GÖ) 245, K1–K5 birleşik tur 5, KİLİT TUR 4b-2: S-K3-1 12, KİLİT TUR 4b-2: S-KLDK-2 17, eşleme 6, Ç5-C 353; 640 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmal
+  taban: 29777/29777 denetim geçti (7 bilinen sınır dahil) (640 yapım aşaması ayrı sayıldı — 640 denetim + 0 okuma hatası; geçti sayılmadı)
+  yeni : 29777/29777 denetim geçti (7 bilinen sınır dahil) (640 yapım aşaması ayrı sayıldı — 640 denetim + 0 okuma hatası; geçti sayılmadı)
+  taban: [kanit] d4a12-kahin-cari-<taraf>-Europe-Istanbul: GEÇTİ · çıkış 0 · 29777/29777 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit <c>· linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+  yeni : [kanit] d4a12-kahin-cari-<taraf>-Europe-Istanbul: GEÇTİ · çıkış 0 · 29777/29777 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit <c>· linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+  normalleştirilmiş satır farkı: 0
+=== surucu UTC
+  taban: [kanit] d4a12-kahin-surucu-<taraf>-UTC: BAŞARISIZ (çıkış 1; 80 başarısız, 0 iptal) · çıkış 1 · 10154/10456 geçti, 80 başarısız, 0 iptal, 222 atlanan · commit <c>· linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+  yeni : [kanit] d4a12-kahin-surucu-<taraf>-UTC: BAŞARISIZ (çıkış 1; 80 başarısız, 0 iptal) · çıkış 1 · 10154/10456 geçti, 80 başarısız, 0 iptal, 222 atlanan · commit <c>· linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+  normalleştirilmiş satır farkı: 2
+   -Ölçüm (olay döngüsü en çok, ms): rastgele-1 [UTC] 600 (koşu <süre>; GET ledger ort 16 / en çok <süre>) · s124a-kd-acilis-olabilir-onay-devir [UTC] 420 (koşu <süre>; GET ledger ort 6 / en çok <süre>) · rastgele-2 [UTC] 349 (koşu <süre>; GET ledger ort 15 / en çok <süre>) · s124b-kd-acilis-olabilir-r
+   +Ölçüm (olay döngüsü en çok, ms): rastgele-3 [UTC] 282 (koşu <süre>; GET ledger ort 13 / en çok <süre>) · s109-s85-geri-yuklenmis-cari-tutar [UTC] 263 (koşu <süre>; GET ledger ort 7 / en çok <süre>) · s111-s174-s180-kural-farki-kendi-yilinda [UTC] 257 (koşu <süre>; GET ledger ort 9 / en çok <süre>) 
+=== surucu Europe-Istanbul
+  taban: [kanit] d4a12-kahin-surucu-<taraf>-Europe-Istanbul: BAŞARISIZ (çıkış 1; 80 başarısız, 0 iptal) · çıkış 1 · 10154/10456 geçti, 80 başarısız, 0 iptal, 222 atlanan · commit <c>· linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+  yeni : [kanit] d4a12-kahin-surucu-<taraf>-Europe-Istanbul: BAŞARISIZ (çıkış 1; 80 başarısız, 0 iptal) · çıkış 1 · 10154/10456 geçti, 80 başarısız, 0 iptal, 222 atlanan · commit <c>· linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+  normalleştirilmiş satır farkı: 2
+   -Ölçüm (olay döngüsü en çok, ms): rastgele-1 [Europe/Istanbul] 266 (koşu <süre>; GET ledger ort 14 / en çok <süre>) · s17-cari-duzeltme-kg16 [Europe/Istanbul] 249 (koşu <süre>; GET ledger ort 5 / en çok <süre>) · s76-s26-geri-yuklenen-kasa-tutar-duzelt [Europe/Istanbul] 229 (koşu <süre>; GET ledger 
+   +Ölçüm (olay döngüsü en çok, ms): s80-s44-geri-yuklenen-kasa-fatura-bagi [Europe/Istanbul] 327 (koşu <süre>; GET ledger ort 6 / en çok <süre>) · s30-kilit-kural-farki-kg15 [Europe/Istanbul] 238 (koşu <süre>; GET ledger ort 9 / en çok <süre>) · rastgele-2 [Europe/Istanbul] 236 (koşu <süre>; GET ledge

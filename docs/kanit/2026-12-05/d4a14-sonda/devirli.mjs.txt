@@ -1,0 +1,66 @@
+// KİLİT 4b-4 keşif (NASIL BOZULUR #13): iade devirden ÖNCE kilitsiz yazılır → takaslı devir (K 31.12) → kart tahsilatı düzenlenir → kart. Devirsiz eşi: aynı veri, Dönem Kilidi 31.12.
+// Kullanım: ROOT=<kod kökü> node devirli.mjs
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+const ROOT = process.env.ROOT;
+const imp = p => import(pathToFileURL(path.join(ROOT, p)).href);
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const { takas, restart } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+const NOW = { time: "2027-01-05T10:00:00+03:00", fixed: true };
+const pay = { cash: [], cheques: [], endorse: [], rest: "open" };
+const kurus = v => Math.round((Number(v) || 0) * 100);
+async function kur(api) {
+  const ids = {};
+  ids.C = (await must("cari", api.post("/api/workspace/accounts", { name: "Devirli Kart İade", type: "customer", registeredOn: "2026-10-01" }))).id;
+  const f = await must("fatura", api.post("/api/workspace/invoices", { kind: "sale", accountId: ids.C, issueDate: "2026-12-01", lines: [{ name: "Hizmet", qty: 3, unitPrice: 300, discountRate: 0, vatRate: 0 }], payment: { ...pay, rest: "installments", installments: { count: 3, firstDue: "2027-02-01" } }, force: true, cashForce: true }));
+  ids.F = f.id; ids.P = f.planId || f.plan?.id;
+  ids.line = f.lines?.[0]?.id || (await must("f", api.get(`/api/workspace/invoices/${ids.F}`))).lines[0].id;
+  await must("tahsilat", api.post(`/api/workspace/plans/${ids.P}/entries`, { kind: "in", amount: "300", method: "cash", date: "2026-12-10", cashForce: true }));
+  if (process.env.NOIADE) return ids;
+  ids.R = (await must("iade", api.post("/api/workspace/invoices", { kind: "sale_return", accountId: ids.C, originalId: ids.F, issueDate: process.env.IADEGUN || "2027-01-03", lines: [{ originLineId: ids.line, qty: 1 }], payment: {}, force: true }))).id;
+  return ids;
+}
+async function oku(side, ids, label) {
+  const api = side.api;
+  const st = side.app?.store || side.server?.app?.store;
+  const plan = (await api.get(`/api/workspace/plans/${ids.P}`));
+  const acc = (await api.get(`/api/workspace/accounts/${ids.C}`));
+  const db = st ? { total: st.get("SELECT total FROM plans WHERE id = ?", ids.P)?.total, items: st.all("SELECT due_date AS d, amount AS a FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq", ids.P).map(r => `${r.d}:${r.a}`), mark: st.get("SELECT json_extract(payment_json, '$.lockAwareReturn') AS v FROM invoices WHERE id = ?", ids.R || "")?.v, fRow: st.get("SELECT status FROM invoices WHERE id = ?", ids.F)?.status } : {};
+  console.log(`${label}: kart GET ${plan.status} · cari ${acc.status} bakiye ${acc.data?.data?.totals?.balance ?? acc.data?.totals?.balance} · db ${JSON.stringify(db)}`);
+}
+async function editTahsilat(api, ids) {
+  const r = await api.post(`/api/workspace/plans/${ids.P}/entries`, { kind: "in", amount: "100", method: "cash", date: "2027-01-04", cashForce: true });
+  const id = (r.data?.data ?? r.data)?.entryId;
+  console.log(`  tahsilat 04.01: ${r.status} ${id ? "" : JSON.stringify(r.data).slice(0, 300)}`);
+  if (!id) return;
+  const e = await api.put(`/api/workspace/plans/${ids.P}/entries/${id}`, { kind: "in", amount: "150", method: "cash", date: "2027-01-04", note: "düzenlendi", cashForce: true });
+  console.log(`  tahsilat düzenle: ${e.status} ${e.status === 200 ? "" : JSON.stringify(e.data).slice(0, 300)}`);
+}
+// DEVİRSİZ
+{
+  const side = await boot({ now: NOW });
+  try {
+    const ids = await kur(side.api);
+    await oku(side, ids, "devirsiz iade sonrası");
+    await must("kilit", side.api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
+    await editTahsilat(side.api, ids);
+    await oku(side, ids, "devirsiz SON");
+  } finally { await side.server.close(); }
+}
+// DEVİRLİ
+{
+  let side = await boot({ now: NOW });
+  try {
+    const ids = await kur(side.api);
+    await oku(side, ids, "devirli iade sonrası");
+    try {
+      const { preview, job } = await takas(side.api);
+      console.log(`  devir İŞ: ${JSON.stringify(job).slice(-2500)}`); console.log(`  devir: ${job.state} · durdurur ${JSON.stringify(preview.result?.onDenetim?.durdurur || []).slice(0, 600)} · hata ${JSON.stringify(job.error || job.hata || "").slice(0, 600)}`);
+    } catch (e) { console.log(`  devir HATA: ${String(e.message).slice(0, 900)}`); }
+    side = await restart(side, { now: NOW });
+    await oku(side, ids, "devirli devir sonrası");
+    await editTahsilat(side.api, ids);
+    await oku(side, ids, "devirli SON");
+  } finally { await (side.server?.close?.() ?? side.server?.app?.close?.()); }
+}

@@ -1,0 +1,21 @@
+pos-temel UTC çıkış 0 11:55:27
+pos-iade-ocak UTC çıkış 0 11:55:30
+pos-iki-pos UTC çıkış 0 11:55:32
+pos-sifir UTC çıkış 0 11:55:34
+pos-taksit UTC çıkış 0 11:55:36
+pos-kdv UTC çıkış 0 11:55:37
+pos-k-oncesi UTC çıkış 0 11:55:41
+pos-k-gunu UTC çıkış 0 11:55:46
+kdv-mahsupsuz UTC çıkış 0 11:55:48
+kdv-mahsuplu UTC çıkış 0 11:55:53
+pos-temel Europe_Istanbul çıkış 0 11:55:55
+pos-iade-ocak Europe_Istanbul çıkış 0 11:55:57
+pos-iki-pos Europe_Istanbul çıkış 0 11:55:59
+pos-sifir Europe_Istanbul çıkış 0 11:56:02
+pos-taksit Europe_Istanbul çıkış 0 11:56:04
+pos-kdv Europe_Istanbul çıkış 0 11:56:07
+pos-k-oncesi Europe_Istanbul çıkış 0 11:56:12
+pos-k-gunu Europe_Istanbul çıkış 0 11:56:17
+kdv-mahsupsuz Europe_Istanbul çıkış 0 11:56:19
+kdv-mahsuplu Europe_Istanbul çıkış 0 11:56:22
+X-OLC BITTI

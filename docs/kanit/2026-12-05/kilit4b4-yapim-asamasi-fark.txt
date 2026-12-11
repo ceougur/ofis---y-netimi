@@ -1,0 +1,10 @@
+2612,2613c2612
+<    "paket": "Ç5-C",
+<    "not": "2.5.2 SE2 elle: taban listesindeki ana oturum etiketi (Ç5-C) GERİ KONDU — üretici kural metnindeki S92 / S93 yüzünden 'Ç5-B tur 2' veriyor; değer değişmedi"
+---
+>    "paket": "Ç5-B tur 2"
+2622,2623c2621
+<    "paket": "Ç5-C",
+<    "not": "2.5.2 SE2 elle: taban listesindeki ana oturum etiketi (Ç5-C) GERİ KONDU — üretici kural metnindeki S92 / S93 yüzünden 'Ç5-B tur 2' veriyor; değer değişmedi"
+---
+>    "paket": "Ç5-B tur 2"

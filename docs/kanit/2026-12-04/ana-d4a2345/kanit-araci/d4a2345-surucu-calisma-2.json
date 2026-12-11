@@ -1,0 +1,32 @@
+{
+  "ad": "d4a2345-surucu-calisma-2",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo s135-kd-ikinci-yil-devri-zarar,s136a-kd2-mahsup-k-oncesi-alis-devirli,s136b-kd2-mahsup-k-oncesi-alis-devirsiz,s137a-kd2-mahsup-kismi,s137b-kd2-mahsup-devirden-once-silindi,s137c-kd2-mahsup-devirden-sonra-silindi,s137d-kd2-mahsup-kilit-K-iken-yazildi,s138a-kd2-mahsup-k-oncesi-satis-devirli,s138b-kd2-mahsup-k-oncesi-satis-devirsiz,s139a-kd2-kilit-K-fis-yeni-yila,s139b-kd2-kilit-tamamen-acilir,s14-kdv-mahsup-360,s140-kd2-excel-kayit-tarihi-devir,s141-kd2-ret-nedenleri-kumesi,s142-kd2-ayni-yil-ikinci-devir,s143a-kd2-hesapsiz-pos-devir-kapanissiz --tz UTC,Europe/Istanbul --paralel 2 --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-d4a2345/surucu-calisma-2",
+  "commit": "b07465f081f11d2adfde288920f97607452f94a7",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T20:31:14.457Z",
+  "sure_sn": 39.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1856,
+    "gecen": 1802,
+    "basarisiz": 50,
+    "iptal": 0,
+    "atlanan": 4
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 50 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-d4a2345/kanit/2026-12-03/d4a2345-surucu-calisma-2.log",
+  "klasor": "/dev/shm/d4a5-ana-calisma",
+  "ham_cikti_sha256": "6976d6125f46340c2d3df65c3fc63b2ce096f19301d32cddcb22a4954650b85f",
+  "ham_cikti_bayt": 28342
+}

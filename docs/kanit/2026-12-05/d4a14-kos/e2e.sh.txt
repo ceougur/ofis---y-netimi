@@ -1,0 +1,15 @@
+#!/bin/bash
+# D4a TUR 14 — ilgili mevcut e2e (iki TZ; yeni ekran senaryosu YOK). Değişen yollar: Alacak Yaşlandırma (receivable-aging), devir planı (bağ eşlemesi).
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+D=$SP/d4a14
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-aec44b18b7bb1fd4b
+cd $W || exit 1
+export HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/d4a14-tmp KANIT_DIR=$D/kanit PLAYWRIGHT_BROWSERS_PATH=$SP/pw-1194
+for tz in UTC Europe/Istanbul; do t=${tz//\//_}
+  for s in senaryo-d5t3-b5 senaryo-d4a11-rapor-merkezi-252 senaryo-d5-devir-252 senaryo-defter-243; do
+    echo "$(date -u +%H:%M:%S) BASLA e2e $s $t" >> $D/komsu/ilerleme-e2e.txt
+    EKRAN_DIR=$D/ekran/$s-$t TZ=$tz timeout -k 10 1500 bash $SP/yuk-kilit.sh node tools/kanit.mjs kos d4a14-e2e-$s-$t -- node test/e2e/$s.mjs > $D/komsu/e2e-$s-$t.out 2>&1
+    echo "$(date -u +%H:%M:%S) BITTI e2e $s $t rc=$? $(grep -E '\[kanit\] d4a14' $D/komsu/e2e-$s-$t.out | tail -1 | cut -c1-200)" >> $D/komsu/ilerleme-e2e.txt
+  done
+done
+echo "$(date -u +%H:%M:%S) E2E BITTI" >> $D/komsu/ilerleme-e2e.txt

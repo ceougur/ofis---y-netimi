@@ -1,0 +1,45 @@
+commit adcd0ccc960da5cda1ebed08a77d25bb203f0b57
+Author: Claude <noreply@anthropic.com>
+Date:   Fri Dec 4 11:41:25 2026 +0000
+
+    2.5.2: D4a TUR 11 İş R — Rapor Merkezi düşen ön izlemeyi kendiliğinden yenilemez (S-DKBKT3-1 = B)
+    
+    BKT-3'ün Rapor Merkezi'ndeki 3 satırı geri alındı (dosya 1be55d8c7 ile aynı); ortak canlı
+    yenileme katmanı (hof-core / hof-live) değişmedi. Yeni uçtan uca senaryo T1 / T2 / eşitleme /
+    planlı yenileme / kalıcı 500 / ağ hatasız canlı yenileme.
+    
+    Co-Authored-By: Claude <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og
+
+diff --git a/client/assets/hof-report-center.js b/client/assets/hof-report-center.js
+index f637c1292..920197a0a 100644
+--- a/client/assets/hof-report-center.js
++++ b/client/assets/hof-report-center.js
+@@ -578,7 +578,6 @@
+       const preview = await HOF.api(`/api/workspace/report-center/${encodeURIComponent(report.id)}?${queryString()}`);
+       if (!center || ticket !== center.ticket) return;
+       center.preview = preview;
+-      center.failed = false;
+       center.holdHeight = 0;
+       renderMain({ background: quiet });
+     } catch (error) {
+@@ -586,10 +585,6 @@
+       HOF.toastError(error);
+       // Eski sonuç yeni süzgecin sonucu sanılmasın: yer tutucuda hata yazılır.
+       center.preview = null;
+-      // 2.5.2 BKT-3 (ORTA-1): yüklenemeyen ön izleme sonraki yenilemede (değişiklik olayı, ağ gelince eşitleme) yeniden denenir — önceden ön izleme boşaldığı için
+-      // yenileme atlanıyor, ekran kullanıcı bir şeye tıklayana kadar hata yazısında kalıyordu. Yalnız ağ / sunucu hatası (durum 0 ya da 5xx); süzgeç reddi (4xx) her
+-      // değişiklikte yeniden denenip hata bildirimi yinelenmesin.
+-      center.failed = !(error?.status > 0 && error.status < 500);
+       center.holdHeight = 0;
+       renderMain();
+       setBusy(false);
+@@ -662,7 +657,7 @@
+   // Para/stok/cari/taksit/çek değişince açık ön izleme yenilenir (işlem bu ekranda ya da başka bilgisayarda).
+   // v2.0.22: başka bilgisayardaki değişikliklerde birleştirilerek (en sık 2 sn'de bir; HOF.refresher).
+   HOF.whenReady(() => {
+-    const previewSoon = HOF.refresher(() => (center?.host?.isConnected && (center.preview || center.failed) ? run({ quiet: true }) : null), { delay: 400, gap: 2000 });
++    const previewSoon = HOF.refresher(() => (center?.host?.isConnected && center.preview ? run({ quiet: true }) : null), { delay: 400, gap: 2000 });
+     HOF.onLedger(["cash", "accounts", "plans", "stock", "cheques", "bank", "invoices"], detail => (detail?.local ? previewSoon.now() : previewSoon()), 400);
+   });
+   HOF.reportCenter = { open, mount };

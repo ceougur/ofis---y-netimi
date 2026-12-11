@@ -1,0 +1,32 @@
+{
+  "ad": "d4a11-58a-ci-kapi-listesi-UTC",
+  "komut": "node --test --test-concurrency=1 test/ci-kapi-listesi.test.mjs",
+  "commit": "b24c894097a748b988c6125cffc30df14790ae40",
+  "dal": "worktree-agent-aeb3a323275a772bb",
+  "kirli": 148,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T12:10:24.821Z",
+  "sure_sn": 0.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 4,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a11/kanit/2026-12-04/d4a11-58a-ci-kapi-listesi-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb",
+  "ham_cikti_sha256": "b41fa1f09ff005bbbc032b899e8d97682f7cf51400be22ff194f3e6603310d19",
+  "ham_cikti_bayt": 1815
+}

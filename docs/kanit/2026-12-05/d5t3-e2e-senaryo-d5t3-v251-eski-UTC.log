@@ -1,0 +1,23 @@
+(node:26663) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ veri üreten program v2.5.1
+  ✓ 2.5.1'de Ege 2.100 (2100)
+  ✓ göçten sonra Ege 2.100 (2100)
+  ✓ 001 devri (2.5.1 verisi): program yeniden başladı (1)
+  ✓ devirden sonra Ege açılışı 2.100 ({"toplam":2100,"kalemler":[300,600,1200]})
+ISTEK-SAYISI {"tz":"UTC","yer":"v251-001-ilk-acilis","toplam":6,"yenile":1,"devir":["GET /api/admin/devir/archives","POST /api/admin/devir/yenile"]}
+  ✗ açılışta Yenile ucuna istek yok (["POST /api/admin/devir/yenile"])
+  ✓ sunucu: yenile.durum hazır ({"mumkun":true,"durum":"hazir","neden":null})
+  ✓ 001 (2.5.1 verisi): Devri Yenile açık, neden kutusu yok
+  ✓ gerekçe + onay (klavye): düğme açık
+  ✓ oturum şeridi
+(node:26663) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✗ beklenmeyen: page.waitForSelector: Timeout 180000ms exceeded.
+Call log:
+[2m  - waiting for locator('#adm-devir [data-devir-yenile-durum="yeniden-baslatma"]') to be visible[22m
+
+    at /dev/shm/d5t3-eski/k/test/e2e/senaryo-d5t3-v251.mjs:220:14
+2026-12-05T06:03:13.967Z [WARN] Yarıda kalan devri yenileme (2026) açılışta tamamlandı.
+
+senaryo-d5t3-v251: 9 denetim geçti, 2 başarısız

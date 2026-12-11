@@ -1,0 +1,21 @@
+#!/bin/bash
+# hiz20 zincir 2: komşu B (öneri kopyası, d3 ön izleme testleri), komşu C (dal, plan-worker kullananlar), mutantlar (ayrı kopya). Her adımdan önce yük < 3 beklenir
+# (en çok 30 dk); her adım paylaşılan ölçüm kilidi altında. Sonuçlar $SP/hiz20/zincir2.txt.
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a0838271df55b1b67
+Z=$SP/hiz20/zincir2.txt
+export YUK_KILIT_BEKLE=5400
+bekle() { timeout 1800 bash -c 'until awk "{exit !(\$1<3)}" /proc/loadavg; do sleep 30; done'; echo "$(date -u +%H:%M) $1 başlıyor · yük $(cut -d' ' -f1-3 /proc/loadavg)" >> $Z; }
+O=/dev/shm/hiz20-oneri/kod
+bekle B
+B_LIST=$(cd $O && ls test/devir-d3-*.test.mjs | tr '\n' ' ')
+bash $SP/hiz20/komsu.sh $O hiz20-komsu-oneri-B UTC $B_LIST test/devir-d5-saf.test.mjs test/t3hiz-esdegerlik-250.test.mjs > $SP/hiz20/komsu-B.out 2>&1
+echo "B çıkış $? $(date -u +%H:%M) · $(grep -a '^\[kanit\] hiz20' $SP/hiz20/komsu-B.out)" >> $Z
+bekle C
+bash $SP/hiz20/komsu.sh $W hiz20-komsu-dal-C UTC test/devir-d3-ileti.test.mjs test/devir-d3-kural.test.mjs test/devir-d3-olgu.test.mjs test/devir-d3-uc.test.mjs test/devir-d4a7-kural-farki-etkin-fis.test.mjs test/kilit-bm-t5-3-251.test.mjs test/devir-d4b2-takas.test.mjs test/devir-d4on-yol-251.test.mjs > $SP/hiz20/komsu-C.out 2>&1
+echo "C çıkış $? $(date -u +%H:%M) · $(grep -a '^\[kanit\] hiz20' $SP/hiz20/komsu-C.out)" >> $Z
+bekle mutant
+TMPDIR=/dev/shm/hiz20-tmp bash $SP/yuk-kilit.sh python3 -I $SP/hiz20/mutant.py /dev/shm/hiz20-mut/kod $SP/hiz20/mutant > $SP/hiz20/mutant.out 2>&1
+echo "mutant çıkış $? $(date -u +%H:%M)" >> $Z
+cat $SP/hiz20/mutant/MUTANT.txt >> $Z 2>/dev/null
+echo "ZİNCİR2 BİTTİ $(date -u +%H:%M)" >> $Z

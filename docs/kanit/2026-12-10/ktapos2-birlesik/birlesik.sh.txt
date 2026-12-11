@@ -1,0 +1,10 @@
+#!/bin/bash
+# KTA-POS2 kuru birleşim (ktaiade) etkileşen testler, iki TZ sırayla.
+cd /root/destek-ortam/ktapos2/birlesim-ktaiade || exit 1
+F="test/devir-ktapos2.test.mjs test/devir-ktapos2-goc.test.mjs test/devir-ktapos.test.mjs test/devir-kta-x-pos.test.mjs test/devir-kta-is9-mahsup.test.mjs test/devir-ktaiade-a-acik.test.mjs test/devir-ktaiade-b-alis.test.mjs test/devir-ktaiade-b-iade.test.mjs test/devir-ktaiade-b-v251.test.mjs test/devir-ktaiade-b-yenile.test.mjs test/devir-ktaiade-c-iade-kalemi.test.mjs"
+for tz in UTC Europe/Istanbul; do
+  n=$(echo $tz | tr / -)
+  TZ=$tz TMPDIR=/root/destek-ortam/ktapos2/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=/root/destek-ortam/ktapos2/kanit YUK_KILIT_BEKLE=6000 \
+    timeout -k 5 1700 bash /root/destek-ortam/yuk-kilit.sh node tools/kanit.mjs kos ktapos2-birlesik-ktaiade-$n -- node --disable-warning=ExperimentalWarning --test --test-concurrency=2 $F > /root/destek-ortam/ktapos2/komsu/birlesik-ktaiade-$n.log 2>&1
+  echo "$tz çıkış $? · $(grep -E '^# (tests|pass|fail|cancelled)' /root/destek-ortam/ktapos2/komsu/birlesik-ktaiade-$n.log | tr '\n' ' ')"
+done

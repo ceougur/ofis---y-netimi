@@ -1,6 +1,6 @@
 // DestekOfis merkezi sunucusu: uygulamayı kurar, göçleri çalıştırır ve HTTP isteklerini yönlendirir.
 import { createServer } from "node:http";
-import { existsSync, mkdirSync, readdirSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import path from "node:path";
 import { createAudit } from "./lib/audit.mjs";
 import { createAccess } from "./lib/access.mjs";
@@ -42,7 +42,7 @@ import { createMoneyLines } from "./lib/bank/money-lines.mjs";
 import { migrateBankGrants } from "./lib/bank/grants.mjs";
 import { markLegacyRows, repairBank } from "./lib/bank/repair.mjs";
 import { clearVouchers, repairLegacyReset } from "./lib/ledger-vouchers.mjs";
-import { clearSnapshots } from "./lib/ledger-snapshots.mjs";
+import { clearSnapshots, pruneThrough } from "./lib/ledger-snapshots.mjs";
 import { RULE_SHIFT_KEY } from "./lib/ledger-rule-shift.mjs";
 import { LOCK_KEY, createPeriod } from "./lib/period.mjs";
 import { registerDueRoutes } from "./routes/dues.mjs";
@@ -78,9 +78,12 @@ import { registerGettingStartedRoutes } from "./routes/getting-started.mjs";
 import { createBackup } from "./lib/backup.mjs";
 import { applyStagedRestore, commonLayer, createCompanyBackups } from "./lib/company-backups.mjs";
 import { ARCHIVE_READ_ONLY_CODE, archiveFileOf, archiveKey, validYear } from "./lib/devir/archives.mjs";
+import { RENEW_SEND_BLOCKED, RENEW_WRITE_ALLOWED } from "./lib/devir/renew.mjs";
 import { archiveStatus, prepareArchive } from "./lib/devir/archive-open.mjs";
-import { MAINTENANCE_CODE, applyWriteGuard, archiveMaintenanceMessage, createMaintenance, isMaintenanceAbort, maintenanceMessage } from "./lib/devir/maintenance.mjs";
+import { MAINTENANCE_CODE, applyWriteGuard, archiveMaintenanceMessage, createMaintenance, isMaintenanceAbort } from "./lib/devir/maintenance.mjs";
 import { registerDevirRoutes } from "./routes/devir.mjs";
+import { bakimKapisiIletisi, devirTakasIletisi, devirYenileIletisi } from "./lib/devir/iletiler.mjs";
+import { rollbackRootDevirSync } from "./lib/devir/swap.mjs";
 import { resolveDbPath } from "./lib/db-path.mjs";
 import { createReportRunner } from "./lib/report-runner.mjs";
 import { USAGE_MONTHS, journalRowsOf, summarizeUsage, windowMonths } from "./lib/einvoice/kullanim.mjs";
@@ -155,6 +158,9 @@ function buildApp(overrides, opening) {
   const archive = overrides.hub && overrides.archive?.file ? overrides.archive : null;
   const baseConfig = loadConfig(overrides);
   const config = archive ? Object.freeze({ ...baseConfig, dbPath: archive.file }) : baseConfig;
+  // 2.5.2 D4c TUR 2 (Devri Yenile — d4c2-tasarim.md §B Y-4): DÜZELTME OTURUMU örneği — arşiv örneği gibi kurulur (göç yok, açılış onarımı yok, arka plan yazıcısı yok, bakım kapısı yok) ama
+  // veri dosyası (devir kaynağının oturum kopyası) YAZILABİLİR; yazma yalnız düzeltme ekranlarının uçlarına (lib/devir/renew.mjs RENEW_WRITE_ALLOWED), e-Belge / e-SMM kapalı.
+  const renewMode = Boolean(archive?.renew);
   const log = overrides.log || createLogger(config.logLevel);
   opening.log = log;
   // 2.4.9 B1 (YALNIZ TEST — test/createapp-acilis-geri-alma-249.test.mjs; __testWriteLockProbe emsali): açılışın verilen aşamasında kesinti. Yalnız programdan
@@ -180,8 +186,22 @@ function buildApp(overrides, opening) {
   const children = new Map();
   // Bekleyen 001 geri yüklemesi (v2.0.20): veri tabanı açılmadan uygulanır (Yönetim → Yedekler → Geri Yükle).
   const stagedRestore = hub ? null : applyStagedRestore({ dataDir: config.dataDir, backupRoot: config.backupDir, dbPath: config.dbPath, keep: config.backupKeep, log });
+  // 2.5.2 D4b tur 2: 001'in devri yeniden başlatmada UYGULANDIYSA önceki çalışmanın bakım izi "yarıda kaldı" değildir (kip, hazırlıktan yeniden başlatmaya kadar BİLEREK açık tutuldu) —
+  // iz yalnız bütün girdileri bu devir çalışmasınınsa silinir (bakım kipi aşağıda kurulurken okunmasın).
+  // 2.5.2 D4c tur 1: Devri Geri Al'ın 001 hazırlığı da aynı (kip, hazırlıktan yeniden başlatmaya kadar BİLEREK açık).
+  // 2.5.2 D4c TUR 3: Devri Yenile'nin 001 hazırlığı da (kip, Bitir'den yeniden başlatmaya kadar BİLEREK açık) — kipin izi yenile İŞİNİN kimliğiyle (routes/devir.mjs maintenance.enter runId: iş).
+  const stagedRunId = stagedRestore?.ok ? stagedRestore.devir?.yenile || stagedRestore.devir?.runId || stagedRestore.geriAl?.id || "" : "";
+  if (stagedRunId) {
+    const markerFile = path.join(config.dataDir, "bakim-kipi.json");
+    try {
+      const entries = existsSync(markerFile) ? JSON.parse(readFileSync(markerFile, "utf8"))?.entries || [] : [];
+      if (entries.length && entries.every(item => item?.runId === stagedRunId)) rmSync(markerFile, { force: true });
+    } catch {
+      // okunamayan iz bakım kipinde "okunamadı" diye gösterilir
+    }
+  }
 
-  const db = openDatabase(config.dbPath, archive ? { readOnly: true } : undefined);
+  const db = openDatabase(config.dbPath, archive && !renewMode ? { readOnly: true } : undefined);
   undo.push(() => db.close());
   // 2.5.0 BS-7 (şema sürüm kapısı; docs/devir/DEVIR-PLANI.md G6): veri dosyası programın daha yeni bir sürümüyle açılmışsa (user_version > LATEST_VERSION) şirket
   // YAZILABİLİR açılmaz — göç koşmaz, yazma istekleri 409 SCHEMA_AHEAD alır, arka plan işleri yazmaz, açılıştaki onarım / ayna / kayıt adımları atlanır; okuma çalışır.
@@ -192,8 +212,10 @@ function buildApp(overrides, opening) {
   if (schemaGate && hub) db.exec("PRAGMA query_only = ON");
   // 2.5.0 D2: arşiv örneğinde HİÇBİR yazma isteği geçmez (403 archive-read-only); bağlantı da salt okunur. Açılıştaki onarım / ayna / göç adımları ve arka plan
   // yazıcıları yeni şemalı şirketteki (BS-7) gibi atlanır — writeGate ikisinin birleşimidir; schemaGate (ekran şeridi) yalnız şema kapısını anlatır.
-  const archiveGate = archive ? Object.freeze({ code: ARCHIVE_READ_ONLY_CODE, year: String(archive.year), cutoff: String(archive.cutoff || ""), message: `${archive.year} arşivi yalnız görüntülenir; kayıt eklenemez, değiştirilemez, silinemez.`, warning: archive.warning || "", schemaAhead: Boolean(schemaGate) }) : null;
+  const archiveGate = archive && !renewMode ? Object.freeze({ code: ARCHIVE_READ_ONLY_CODE, year: String(archive.year), cutoff: String(archive.cutoff || ""), message: `${archive.year} arşivi yalnız görüntülenir; kayıt eklenemez, değiştirilemez, silinemez.`, warning: archive.warning || "", schemaAhead: Boolean(schemaGate) }) : null;
   const writeGate = schemaGate || archiveGate;
+  // Arka plan yazıcıları ve açılıştaki yazımlar düzeltme oturumunda da kapalı (oturum kopyasına yalnız kullanıcının düzeltmesi yazılır).
+  const quietGate = writeGate || (renewMode ? Object.freeze({ code: "devir-renew" }) : null);
   // 2.5.0 D2 (G1.1): bakım kipi ortak katmanda tek kayıt; şirket örnekleri hub'dan okur. 002+ bakımdayken bağlantı query_only (aşağıda setMaintenanceGuard).
   let maintenance = null; // ortak katmanda aşağıda (servis yöneticisi bağlantısından sonra) kurulur
   const maintenanceOf = () => (hub ? hub.maintenance : maintenance);
@@ -206,6 +228,21 @@ function buildApp(overrides, opening) {
   // maxCompanies yalnız programdan verilir (çok şirketli eski kurulumu canlandıran testler); kurulumda hep MAX_COMPANIES.
   const companies = hub ? hub.companies : createCompanyRegistry({ dataDir: config.dataDir, backupDir: config.backupDir, hubStore: store, log, ...(overrides.maxCompanies ? { maxCompanies: overrides.maxCompanies } : {}) });
   const companyId = overrides.companyId || ROOT_COMPANY_ID;
+  // 2.5.2 D4b tur 2: 001'in devir hazırlığı açılışta UYGULANAMADIYSA (kesinti, güncellemenin deneme açılışı, bozuk hazırlık) bu çalışmanın arşiv kaydı geri alınır ve arşiv klasörü
+  // kaldırılmış arşivlere taşınır — canlı eski hâlinde, K yılı tek dosyada (lib/devir/swap.mjs rollbackRootDevirSync); neden aşağıda denetim izinde ve devir.lastSwap'ta.
+  // 2.5.2 D4c TUR 3: Devri Yenile'nin hazırlığında kayıt SİLİNMEZ (o yılın önceki devrinin kaydı); yarım yenilemeyi routes/devir.mjs açılış döngüsü (lib/devir/renew.mjs resolveRenewJournalSync)
+  // önceki çifte (eski arşiv + eski kayıt) döndürür.
+  const devirRollback = !hub && stagedRestore?.devir && !stagedRestore.devir.yenile && !stagedRestore.ok ? (() => {
+    try {
+      const result = rollbackRootDevirSync({ registry: companies, companyId: ROOT_COMPANY_ID, companyDataDir: config.dataDir, devir: stagedRestore.devir });
+      companies.reconcileArchives();
+      log.warn?.(`001'in ${stagedRestore.devir.year} devri açılışta uygulanamadı (${stagedRestore.error}); arşiv kaydı geri alındı${result.tasindi ? `, arşiv klasörü ${result.tasindi} yerine taşındı` : ""}.`);
+      return result;
+    } catch (error) {
+      log.error?.("Uygulanamayan devrin arşiv kaydı geri alınamadı", error);
+      return { error: error.message };
+    }
+  })() : null;
   // Bu örneğin şirketi ve yedek klasörü (<yedek kökü>/<kod> - <ad>; ad/kod değişince yeni klasör — her kullanımda çözülür).
   const selfCompany = () => companies.get(companyId) || { id: companyId, code: "001", name: "", dir: "" };
   const companyIdentity = () => {
@@ -306,7 +343,8 @@ function buildApp(overrides, opening) {
     undo.push(() => whatsapp.scheduler.stop()); // tersten: önce işçi (async, beklenmez; açılışta başlamamıştır), sonra defter
   }
   // 001 yedekten geri yüklendiyse (açılışta uygulandı) eski toplu gönderimler defterde durdurulur: geri yüklenen veri eski işleri diriltmez (plan §6 W2).
-  if (!hub && stagedRestore?.ok) whatsapp.ledger.stopCompany(companyId, "restored", new Date(config.now()).toISOString());
+  // 2.5.2 D4b tur 2: devrin 001 takası geri yükleme DEĞİLDİR — gönderimler "geri yükleme" diye durdurulmaz (002'nin canlı takasıyla aynı; Ç5-C'nin devir kısmı ayrı tur).
+  if (!hub && stagedRestore?.ok && !stagedRestore.devir) whatsapp.ledger.stopCompany(companyId, "restored", new Date(config.now()).toISOString());
   // 2.4.7 E4 (S4): açılışta bütün şirketlerin izi kullanım defterine aktarılır (önceki çalışmada deftere eklenemeyen satır tamamlanır).
   if (!hub) syncUsageAll();
   // 2.0.21 öncesinden gelen şirketler (gözden geçirme bulgusu): veri dosyası olan her şirket "açılmış" sayılır; dosyası
@@ -322,7 +360,7 @@ function buildApp(overrides, opening) {
     }
   }
   if (!hub) ensureInitialAdmin(store, config, log);
-  else if (!writeGate && !inMaintenance()) mirrorUsers(hub.store, store); // BS-7: yeni şemalı çocuğa kullanıcı aynası yazılmaz (yalnız ad gösterimi içindir); D2: arşive ve bakımdaki şirkete de
+  else if (!quietGate && !inMaintenance()) mirrorUsers(hub.store, store); // BS-7: yeni şemalı çocuğa kullanıcı aynası yazılmaz (yalnız ad gösterimi içindir); D2: arşive ve bakımdaki şirkete de
   openFault("after-users");
   // Gözden geçirme D5 (K4): eski sürümün (2.0.25/2.0.26) rol ya da kişi kaydında sildiği banka yetkileri ortak katmanın her açılışında geri
   // gelir (yalnız işaretsiz rol/kişi; yalnız EKLER, bugünkü yetkilerden). Çalışmasa da program açılır.
@@ -378,7 +416,7 @@ function buildApp(overrides, opening) {
   // (cari, kasa, fatura, sıfırlama…) iletilmez: her şirket kendi verisinin olayını kendi kanalında yayınlar.
   const unbridgeHubEvents = hub?.events ? hub.events.tap((event, data, target) => isSharedEvent(event, data) && events.publish(event, data, target)) : null;
   undo.push(() => unbridgeHubEvents?.());
-  const chat = createChat({ store, events, audit, roles: access, canWrite: () => !writeGate && !inMaintenance() });
+  const chat = createChat({ store, events, audit, roles: access, canWrite: () => !quietGate && !inMaintenance() });
   // 2.4.8 İş P1 (lib/write-lock.mjs): arka plan işleri kilitli şirket dosyasına yazmayı denemez (olay döngüsü tutulmaz). __testWriteLock* yalnız test oluşturucusundan.
   const baseWriteLock = createWriteLock({ probe: overrides.__testWriteLockProbe !== false, ...(Number.isFinite(overrides.__testWriteLockBackoffMs) ? { backoffMs: overrides.__testWriteLockBackoffMs } : {}) });
   // 2.5.0 D2 (G1.1): bakım kipindeki şirket arka plan işleri için "kilitli" görünür — WhatsApp işçisi (queue.canWrite → guard) o şirketin işini yürütmez, bakımını yapmaz.
@@ -391,7 +429,7 @@ function buildApp(overrides, opening) {
   // BS-7: yeni şemalı şirkete hiçbir arka plan işi yazmaz (WhatsApp işçisi, belge temizliği, Sheets eşitlemesi, POS valör kuyruğu, oturum temizliği, sohbet arşivi,
   // mutabakat taraması, mobil özet, WhatsApp durum bildirimi 503 "yeniden denenecek"). Otomatik yedek okumadır; sürer (lib/company-backups.mjs scheduleTargets).
   // 2.5.0 D2: arşiv örneği ve bakım kipindeki şirket de (otomatik yedek bakımdaki şirketi atlar — scheduleTargets paused).
-  const canWriteInBackground = () => !writeGate && !inMaintenance() && writeLock.guard(companyId, store);
+  const canWriteInBackground = () => !quietGate && !inMaintenance() && writeLock.guard(companyId, store);
   // 30 günden eski sohbet mesajları veri klasöründeki mesaj-arsivi/ klasörüne taşınır (v2.0.2).
   const chatArchive = createChatArchive({ store, dir: path.join(config.dataDir, "mesaj-arsivi"), log });
   // Lisans (Faz 3): süresi dolan, engellenen veya doğrulanamayan kurulum salt okunur çalışır. Veri eşitlemesi de
@@ -427,7 +465,7 @@ function buildApp(overrides, opening) {
   const analysisRunner = createAnalysisRunner({ log, enabled: overrides.analysisWorker !== false });
   undo.push(() => analysisRunner.close());
   const profile = createProfileService({ store, dataset, audit, events, log, free, runner: analysisRunner, clock: config.now });
-  if (!writeGate && !inMaintenance()) profile.init();
+  if (!quietGate && !inMaintenance()) profile.init();
   dataset.onChange(() => profile.invalidate());
   const licenseOptions = overrides.license || {};
   if (hub) license = hub.license;
@@ -454,6 +492,7 @@ function buildApp(overrides, opening) {
   openFault("after-dataset");
   // Sunucunun yeniden başlatılması (001 geri yüklemesi): servis yöneticisi altında server.mjs bağlar; yoksa false.
   let restartHandler = null;
+  let devirRoutes = null; // 2.5.2 D4b tur 2 (aşağıda registerDevirRoutes'un dönüşü)
   const requestRestart = reason => {
     if (hub) return hub.requestRestart(reason);
     if (!restartHandler) return false;
@@ -501,7 +540,28 @@ function buildApp(overrides, opening) {
       counts: ({ from = "" } = {}) => usageLedger.counts({ from, companyId }),
     },
   };
-  if (stagedRestore) {
+  if (stagedRestore?.devir?.yenile) {
+    // 2.5.2 D4c TUR 3: Devri Yenile'nin 001 hazırlığının sonucu (devir.renewed izi yeni yıl dosyasında hazırlıktan önce yazıldı; burada uygulama izi) — devir.lastSwap'a yenile: true
+    // ile (routes/devir.mjs arşiv durumunun sonYenile alanı); uygulanamadıysa dört alanlı Yenile iletisi.
+    const actor = stagedRestore.by ? { id: stagedRestore.by, display_name: stagedRestore.byName } : null;
+    const { year, cutoff, runId, yenile } = stagedRestore.devir;
+    if (!schemaGate) audit(actor, stagedRestore.ok ? "devir.renew_applied" : "devir.renew_failed", runId, { year, cutoff, company: "001", job: yenile, safety: stagedRestore.safety || "", error: stagedRestore.error || "" });
+    try {
+      store.setSetting("devir.lastSwap", JSON.stringify({ ok: stagedRestore.ok, yenile: true, year, cutoff, runId, at: new Date().toISOString(), ...(stagedRestore.ok ? {} : { ileti: devirYenileIletisi("hazirlik-uygulanmadi", { yil: year }) }) }));
+    } catch (error) {
+      log.warn?.(`Devri yenilemenin sonucu kaydedilemedi: ${error.message}`);
+    }
+  } else if (stagedRestore?.devir) {
+    // 2.5.2 D4b tur 2: devrin 001 takasının sonucu (denetim izi + devir.lastSwap — D5 Yıl Sonu Devri'nde gösterir; "devir." anahtarları Şirket Verisini Sıfırla'da kalır).
+    const actor = stagedRestore.by ? { id: stagedRestore.by, display_name: stagedRestore.byName } : null;
+    const { year, cutoff, runId } = stagedRestore.devir;
+    if (!schemaGate) audit(actor, stagedRestore.ok ? "devir.completed" : "devir.swap_failed", runId, { year, cutoff, company: "001", safety: stagedRestore.safety || "", error: stagedRestore.error || "", rollback: devirRollback || null });
+    try {
+      store.setSetting("devir.lastSwap", JSON.stringify({ ok: stagedRestore.ok, year, cutoff, runId, at: new Date().toISOString(), ...(stagedRestore.ok ? {} : { ileti: devirTakasIletisi("hazirlik-uygulanmadi", { yil: year }) }) }));
+    } catch (error) {
+      log.warn?.(`Devrin sonucu kaydedilemedi: ${error.message}`);
+    }
+  } else if (stagedRestore) {
     const actor = stagedRestore.by ? { id: stagedRestore.by, display_name: stagedRestore.byName } : null;
     // BS-7: 001 yeni şemalıyken (geri yükleme başarısız, kapı açık) denetim izi (şirket verisi) yazılmaz; sonuç satırı aşağıda YİNE yazılır.
     if (!schemaGate) audit(actor, stagedRestore.ok ? "system.backup_restored" : "system.backup_restore_failed", stagedRestore.name, { company: "001", safety: stagedRestore.safety || "", error: stagedRestore.error || "" });
@@ -526,7 +586,9 @@ function buildApp(overrides, opening) {
   registerMobileTunnelRoutes(router, context);
   if (!hub) registerCompanyRoutes(router, { ...context, appFor: company => appFor(company), resetData: (company, ...args) => appFor(company).resetData(...args), closeCompany: id => closeCompany(id) });
   // 2.5.0 D2 (routes/devir.mjs): arşiv kaydı + durum, arşiv bütünlük denetimi, devir yedekleri listesi, bakım kipi durumu — ortak katmanda.
-  if (!hub) registerDevirRoutes(router, { ...context, archiveView: company => archiveView(company), archiveCache: () => archiveVerifyCache, appFor: company => appFor(company) });
+  // 2.5.2 D4b tur 2: dönüş değeri bakım kapısının iletisine "001 yeniden başlatma bekliyor" bilgisini verir.
+  // 2.5.2 D4c tur 1: stagedRestore — Devri Geri Al'ın 001 hazırlığı açılışta uygulanamadıysa nedeni yarım Geri Al'ın iletisine (routes/devir.mjs açılış denetimi).
+  devirRoutes = hub ? null : registerDevirRoutes(router, { ...context, archiveView: company => archiveView(company), archiveCache: () => archiveVerifyCache, appFor: company => appFor(company), stagedRestore, closeRenewSession: id => closeRenewChild(id) });
   // Hareket tarihi ve dönem kilidi (v2.0.13): Kasa, Cari, Stok ve Taksit aynı kuralla. v2.0.26 (A1): kayıt tahsilatı da
   // (çalışma alanı rotaları) aynı kurala bağlı; bu yüzden onlardan önce kurulur.
   context.period = createPeriod({ store, now: config.now });
@@ -566,7 +628,7 @@ function buildApp(overrides, opening) {
   // toplanır (tek işlem; yalnız ilgili kayıtlar). Onarım başarısız olsa da program açılır; sapmalar kapının tabanı ve Mutabakat Testi'nde.
   // BS-7: yeni şemalı dosyada açılış onarımları koşmaz (eski kodun onarım kuralı yeni sürümün verisine uygulanmaz).
   // 2.5.0 D2: arşiv örneğinde (salt okunur) ve bakım kipinde açılan şirkette de koşmaz (bakım bitince sonraki açılışta koşar).
-  const openRepairs = !writeGate && !inMaintenance();
+  const openRepairs = !quietGate && !inMaintenance();
   if (openRepairs) {
     try {
       repairBank({ store, now: config.now, period: context.period, log });
@@ -581,6 +643,13 @@ function buildApp(overrides, opening) {
       context.ownCardRepair = context.invoices.repairOwnCards({ log });
     } catch (error) {
       log.error?.("Taksit kartı açılış onarımı çalışmadı", error);
+    }
+    // 2.5.2 UD #4586 devam 3 (S-UD4586-3 = A; KS35-1 = A): kilit altında yazılmış iadenin faturasının kartı güncel kilide göre (önceki sürümün kilit değişiminde kurulmamış kart dahil).
+    // ud4586e (C1; dar kontrol dk-ud4586d DÜŞÜK): açılışın kendi notu / günlük satırı (kilit değişmeden yapılan onarım "Dönem Kilidi değişti" yazmaz).
+    try {
+      context.ownCardRelock = context.invoices.relockOwnCards(null, { log, note: "Açılış onarımı: Dönem Kilidi'ne göre yeniden kuruldu", logText: "Açılış onarımı: Dönem Kilidi'ne göre yeniden kurulan taksit kartları" });
+    } catch (error) {
+      log.error?.("Taksit kartı kilit onarımı çalışmadı", error);
     }
   }
   // 2.5.0 Ç2 (BS-7 tasarım girdisi; lib/ledger-vouchers.mjs repairLegacyReset): fiş defterini bilmeyen eski sürümde yapılan Şirket Verisini Sıfırla'dan artakalan fişler
@@ -603,7 +672,7 @@ function buildApp(overrides, opening) {
   }
   // 2.5.0 D2 (ders 47): arşiv örneğinde kapı KURULMAZ — taban ölçümü bütün defteri tarar (100.000 satırda ~1,7 sn olay döngüsü) ama arşive hiçbir yazma ulaşmaz
   // (403 + salt okunur bağlantı), kapının denetleyeceği işlem yoktur. Mutabakat Testi (okuma) arşivde de kendi taramasını yapar.
-  if (!archiveGate) context.integrity.start();
+  if (!archiveGate && !renewMode) context.integrity.start();
   // 2.5.0 Ç3: bekleyen koşu (göç 47'nin 2.4.9 koşusu, yarım kalmış dondurma, onarım) açılışı beklemeden iş parçacığında donar; kapanışta durur (app.close).
   // Açılış sonradan düşerse (openFault / hata) geri alınır: kapalı bağlantıya çarpan iş olmaz (createapp-acilis-geri-alma-249).
   const snapshotStart = !openRepairs ? null : setImmediate(() => context.ledger.snapshots.runPending().catch(error => log.error?.("Donmuş defter dondurulamadı", error)));
@@ -635,7 +704,7 @@ function buildApp(overrides, opening) {
   context.whatsapp = registerWhatsappRoutes(router, { ...context, whatsapp, accounts: () => context.accounts, mobileSyncOf: () => context.mobileSync });
   // BS-7: yeni şemalı şirketin WhatsApp kuyruğu toparlanmaz ve işçiye kaydedilmez (süren iş defterde bekler; program güncellenince sürer).
   // 2.5.0 D2: arşiv örneğinin kuyruğu da (canlı şirketin kuyruğu işçide kayıtlı kalır); bakım kipinde açılan şirket kaydolur ama işçi kip bitene dek yürütmez (writeLock).
-  if (context.whatsapp.queue && !writeGate) {
+  if (context.whatsapp.queue && !quietGate) {
     if (!inMaintenance()) {
       try {
         const recovered = context.whatsapp.queue.recover();
@@ -695,21 +764,77 @@ function buildApp(overrides, opening) {
     throw new HttpError(409, schemaGate.message, { code: schemaGate.code, schemaGate });
   }
   // 2.5.0 D2 (DEVIR-PLANI §2.2): arşiv örneğine giden HER yazma isteği 403 archive-read-only (istisna yok; ortak katman yolları arşive hiç gelmez — dispatchApp).
-  function assertArchiveWritable() {
+  function assertArchiveWritable(pathname = "") {
     if (archiveGate) throw new HttpError(403, archiveGate.message, { code: ARCHIVE_READ_ONLY_CODE, archive: archiveGate });
+    // 2.5.2 D4c TUR 2: düzeltme oturumunda yalnız düzeltme ekranlarının uçları yazar (e-Belge gönderimi yok).
+    if (renewMode && (!RENEW_WRITE_ALLOWED.test(pathname) || RENEW_SEND_BLOCKED.test(pathname))) {
+      throw new HttpError(403, `${archive.year} devir düzeltme oturumunda yalnız fatura, cari, kasa, stok, çek / senet, taksit, banka ve KDV mahsup kayıtları düzeltilir; bu işlem oturumda yapılamaz.`, { code: "devir-renew-read-only" });
+    }
   }
   // 2.5.0 D2 (G1.1): bakım kipi. Şirket örneğinde (002+) bütün yazma istekleri; 001'de ortak katman yolları DIŞINDAKİ bütün yazma istekleri 503. Herhangi bir şirket
   // bakımdayken ortak katmanın dosya / kayıt defteri / güncelleme işleri de 503 (şirket ekle / sil / ad / Ayır / sıfırla, yedek al / geri yükle, güncelleme kur, devir).
   // Açık kalanlar: giriş / çıkış / parola (ortak katman oturumu — takasta canlıdan aktarılır), lisans, şirket seçimi, kullanıcı / rol / kurtarma / mobil yönetimi.
   const MAINTENANCE_HUB_BLOCKED = /^\/api\/(?:companies(?!\/select$)(?:\/|$)|admin\/(?:backups|update|devir)(?:\/|$))/;
+  // 2.5.2 D4c TUR 2 (Y-4): Devri Yenile oturumu bakım kipinde sürer; oturumu bitiren / bırakan uç YALNIZ kipi o oturum açtıysa (neden devri-yenile, aynı iş kimliği) kipin içinden
+  // çağrılır — başka her bakımda (devir, Geri Al, başka oturum) 503 aynen.
+  const RENEW_SESSION_CONTROL = /^\/api\/admin\/devir\/yenile\/([^/]+)\/(?:bitir|vazgec)$/;
   function assertNotInMaintenance(pathname) {
     const registry = maintenanceOf();
     if (!registry || archive) return;
+    const renewControl = hub ? null : RENEW_SESSION_CONTROL.exec(pathname);
+    if (renewControl && registry.list().some(item => item.reason === "devri-yenile" && item.runId === renewControl[1])) return;
     let entry = null;
     if (hub) entry = registry.get(companyId);
     else if (HUB_ONLY.test(pathname)) entry = MAINTENANCE_HUB_BLOCKED.test(pathname) ? registry.list()[0] || null : null;
     else entry = registry.get(companyId);
-    if (entry) throw new HttpError(503, maintenanceMessage(entry), { code: MAINTENANCE_CODE, maintenance: entry, retryAfter: 30 });
+    if (entry) {
+      const ileti = maintenanceRefusal(entry);
+      throw new HttpError(503, ileti.metin, { code: MAINTENANCE_CODE, maintenance: entry, ileti, retryAfter: 30 });
+    }
+  }
+  // 2.5.2 D4b tur 2 (görev maddesi 4 (g)): bakım kapısının iletisi DEVİR NEDEN DURDU'nun dört alanıyla (lib/devir/iletiler.mjs bakimKapisiIletisi); 001'in devri hazırlanıp program yeniden
+  // başlatılmayı beklerken ayrı cümle (routes/devir.mjs restartPending). Makine alanı code: "maintenance" aynen.
+  function maintenanceRefusal(entry) {
+    const pending = Boolean(entry?.companyId) && (hub ? false : Boolean(devirRoutes?.restartPending(entry.companyId)));
+    return bakimKapisiIletisi(entry, { yenidenBaslatma: pending });
+  }
+  // 2.5.2 D4c TUR 2 (D (5); BM-D5-1 (4); d5-rapor §11-5): arşiv örneğinin JSON yanıtlarında yazma bayrakları (can… / editable) KAPALI — ekran yazma düğmesi göstermez; sunucu yazmayı
+  // ayrıca reddeder (archiveGate), istemci süzgeci ikinci kat. Okuma bayrakları (canReport, canRefresh) aynen. Gövde AYRIŞTIRILMAZ: JSON.stringify çıktısında tek geçişli
+  // değiştirme (100 bin veride ayrıştır + yeniden yaz arşiv fatura listesini / Genel Bakış'ı %10–40 yavaşlatıyordu). Güvenli: JSON dizgesinin içindeki tırnak kaçışlıdır (\"),
+  // kaçışsız `"ad":true` dizisi yalnız bir nesne anahtarında oluşur — kullanıcının yazdığı metin değişmez.
+  const ARCHIVE_WRITE_FLAGS = /"(can(?!Report"|Refresh")[A-Z][A-Za-z]*|editable)":true/g;
+  function archiveFlagsOff(res) {
+    // Başlıklar writeHead'e nesneyle verilir (lib/http.mjs sendBody) — gövde değişeceği için yazımı end'e kadar ertelenir.
+    let head = null;
+    const writeHead = res.writeHead.bind(res);
+    res.writeHead = (status, ...args) => {
+      head = { status, args };
+      return res;
+    };
+    const flush = () => {
+      if (head) writeHead(head.status, ...head.args);
+      head = null;
+    };
+    // Akışlı yanıt (dosya, PDF; pipe da write çağırır): ilk yazımda başlıklar aynen gider.
+    const write = res.write.bind(res);
+    res.write = (...args) => {
+      flush();
+      return write(...args);
+    };
+    const end = res.end.bind(res);
+    res.end = (body, ...rest) => {
+      const headers = head?.args.find(arg => arg && typeof arg === "object") || {};
+      const type = String(headers["content-type"] || res.getHeader?.("content-type") || "");
+      if (body == null || !head || head.status !== 200 || !type.startsWith("application/json")) {
+        flush();
+        return end(body, ...rest);
+      }
+      const textBody = Buffer.isBuffer(body) ? body.toString("utf8") : String(body);
+      const next = textBody.replace(ARCHIVE_WRITE_FLAGS, '"$1":false');
+      if (next !== textBody && headers["content-length"] !== undefined) headers["content-length"] = Buffer.byteLength(next);
+      flush();
+      return end(next === textBody ? body : next, ...rest);
+    };
   }
   async function handle(req, res) {
     const url = new URL(req.url || "/", "http://localhost");
@@ -719,13 +844,14 @@ function buildApp(overrides, opening) {
         if (!["GET", "HEAD"].includes(req.method)) {
           assertSameOrigin(req, config.trustProxy);
           license.assertWritable(req.method, pathname);
-          assertArchiveWritable();
+          assertArchiveWritable(pathname);
           assertSchemaWritable(pathname);
           assertNotInMaintenance(pathname);
         }
         const matched = router.match(req.method, pathname);
         if (!matched) throw new HttpError(404, "Endpoint bulunamadı.");
         if (matched.methodNotAllowed) throw new HttpError(405, "Bu yöntem desteklenmiyor.");
+        if (archiveGate && req.method === "GET") archiveFlagsOff(res);
         await matched.handler({ req, res, url, params: matched.params });
         return;
       }
@@ -749,7 +875,8 @@ function buildApp(overrides, opening) {
       if (isMaintenanceAbort(error)) {
         const entry = maintenanceOf()?.get(companyId) || null;
         if (res.headersSent) return res.end();
-        return send(res, 503, { ok: false, error: maintenanceMessage(entry), code: MAINTENANCE_CODE, maintenance: entry }, { "retry-after": "30" });
+        const ileti = maintenanceRefusal(entry);
+        return send(res, 503, { ok: false, error: ileti.metin, code: MAINTENANCE_CODE, maintenance: entry, ileti }, { "retry-after": "30" });
       }
       log.error(`API hatası ${req.method} ${pathname}`, error);
       if (res.headersSent) return res.end();
@@ -839,6 +966,42 @@ function buildApp(overrides, opening) {
     })().finally(() => archiveOpening.delete(key));
     archiveOpening.set(key, opening);
     return opening;
+  }
+  // 2.5.2 D4c TUR 2 (Devri Yenile): düzeltme oturumunun örneği (yazılabilir oturum kopyası; arşiv örneği gibi arka plan işi yok). Oturum Bitir / Vazgeç / süre aşımında kapanır.
+  const renewChildren = new Map();
+  function openRenewChild(company, session) {
+    if (renewChildren.has(session.id)) return renewChildren.get(session.id);
+    const child = createApp({
+      ...overrides,
+      dataDir: companies.dirsOf(company).dataDir,
+      networkFile: config.networkFile,
+      backupDir: config.backupDir,
+      log,
+      companyId: company.id,
+      archive: { year: session.year, cutoff: session.cutoff, file: session.file, renew: session.id },
+      edocEnabled: false,
+      edocLive: false,
+      esmmEnabled: false,
+      supervisorLink: undefined,
+      startLicenseTimers: false,
+      scheduleBackups: false,
+      now: config.now,
+      integrityScan: false,
+      chatArchive: false,
+      alertScheduler: false,
+      posQueue: false,
+      hub: childHub(),
+    });
+    renewChildren.set(session.id, child);
+    log.info(`Devir düzeltme oturumu açıldı: ${company.code} · ${company.name} ${session.year}`);
+    return child;
+  }
+  async function closeRenewChild(id) {
+    const child = renewChildren.get(id);
+    if (!child) return false;
+    renewChildren.delete(id);
+    await child.close({ reason: "company" });
+    return true;
   }
   // Şirketin açık arşiv örnekleri kapanır (şirket geri yükleniyor / siliniyor / Ayır; D4: arşiv değiştirilmeden önce). year verilirse yalnız o yıl.
   async function closeArchives(companyId, year = null) {
@@ -1002,6 +1165,31 @@ function buildApp(overrides, opening) {
       archiveYear = new URL(req.url || "/", "http://x").searchParams.get("hofArchive") || "";
     } catch {
       archiveYear = "";
+    }
+    // 2.5.2 D4c TUR 2: ?hofArchive=<yıl>&yenile=<oturum> → devir düzeltme oturumu (yalnız oturumu açan yönetici; şirket ve yıl oturumunki).
+    let renewId = "";
+    try {
+      renewId = archiveYear ? new URL(req.url || "/", "http://x").searchParams.get("yenile") || "" : "";
+    } catch {
+      renewId = "";
+    }
+    if (renewId) {
+      const session = devirRoutes?.renewSession?.(renewId) || null;
+      if (!user) {
+        send(res, 401, { ok: false, error: "Oturum açmanız gerekiyor." });
+        return Promise.resolve();
+      }
+      if (!session || !selected || session.companyId !== selected.id || session.year !== archiveYear || session.adminId !== user.id) {
+        send(res, 404, { ok: false, error: "Devir düzeltme oturumu bulunamadı ya da kapanmış; Yıl Sonu Devri'nde Devri Yenile ile yeni oturum açın.", code: "devir-renew-missing" });
+        return Promise.resolve();
+      }
+      try {
+        return openRenewChild(selected, session).handleScoped(req, res);
+      } catch (error) {
+        log.error(`Devir düzeltme oturumu açılamadı (${selected.code} · ${selected.name} ${archiveYear})`, error);
+        send(res, 503, { ok: false, error: "Devir düzeltme oturumu açılamadı; Vazgeç ile kapatıp yeniden deneyin. Şirketin verisi değişmedi.", code: "devir-renew-unavailable" });
+        return Promise.resolve();
+      }
     }
     if (archiveYear) {
       if (!validYear(archiveYear)) {
@@ -1233,7 +1421,13 @@ function buildApp(overrides, opening) {
     "doubtful_receivables", "doubtful_provisions",
     // 2.5.0 Ç7b tur 2e (SIFIRLA ↔ KDV MAHSUBU = HATA — BAŞ MİMAR KARARI 19.11 09:29; docs/erp/C7B-FATURA-TASARIM.md §15.3): KDV Mahsup Fişi (2.4.3) faturalar gibi hareket kaydıdır; listede
     // yoktu → sıfırlanan şirkette faturasız 191 / 360 / 391 / 190 kalıyordu (iki kipte de).
-    "vat_offsets"];
+    "vat_offsets",
+    // 2.5.2 D4a TUR 12 (DK B2 — BM-D4A10-1 (4)(5a); emsal 2.5.0 Ç7b vat_offsets): devrin yazdığı KDV açılışının dönem boyutu ve arşiv başvurusu yeni yılın hareket kaydıdır —
+    // listede yoktu → iki kipte de sıfırlanan devirli dosyada Hesap Mizanı 190 / 519 (KDV açılışı) ve arşiv bağları kalıyordu.
+    "vat_openings", "archive_refs",
+    // 2.5.2 D4a TUR 13 — O2 (BM-DKA611 ORTA-2; BM-D4A12-1 (3)(b)): devrin yazdığı öbür iki açılış — kayıt tahsilatının (göç 60) ve KDV Özeti detayının (göç 63) devir açılışı — yeni yılın
+    // hareket kaydıdır; listede yoktu → iki kipte de sıfırlanan devirli dosyada Hesap Mizanı 336 / 519, Ocak yevmiyesi ve Ocak KDV Özeti satırı kalıyordu.
+    "payment_openings", "vat_invoice_openings"];
   const CARD_TABLES = ["accounts", "stock_items", "plan_groups", "dataset_rows", "dataset_imports", "records", "overrides", "deleted_records", "notes", "phones", "liens", "tasks", "case_notes", "case_documents", "source_snapshots", "free_cells", "free_rows", "free_history", "free_sheets", "messages",
     "bank_accounts", "pos_terminals", "pos_rates",
     // 2.4.4 Personel Özlük: çalışan kartları kart verisidir — "Tümünü Sıfırla" siler, "Tüm Hareketleri Sil" dokunmaz.
@@ -1253,7 +1447,10 @@ function buildApp(overrides, opening) {
   function resetData(user, { mode = "movements", resetNumbers = true } = {}) {
     if (archiveGate) throw new HttpError(403, archiveGate.message, { code: ARCHIVE_READ_ONLY_CODE, archive: archiveGate });
     if (schemaGate) throw new HttpError(409, schemaGate.message, { code: schemaGate.code, schemaGate });
-    if (inMaintenance()) throw new HttpError(503, maintenanceMessage(maintenanceOf().get(companyId)), { code: MAINTENANCE_CODE, retryAfter: 30 });
+    if (inMaintenance()) {
+      const ileti = maintenanceRefusal(maintenanceOf().get(companyId));
+      throw new HttpError(503, ileti.metin, { code: MAINTENANCE_CODE, ileti, retryAfter: 30 });
+    }
     if (!["movements", "all"].includes(mode)) throw new HttpError(400, "Sıfırlama türü 'movements' ya da 'all' olmalı.");
     const company = companies.get(companyId);
     // Zorunlu yedek şirketin kendi klasörüne (v2.0.20: <kod> - <ad>, adında kod, içinde şirket kimliği).
@@ -1264,6 +1461,13 @@ function buildApp(overrides, opening) {
     // kapısı işlemi geri alıyordu (409). Sıfırlamada kilit de kaldırılır (onay penceresinde yazar) ve işlem geçmişine
     // "ledger.period.unlocked" yazılır. "Tümünü Sıfırla" kilit ayarını zaten siliyordu; o da aynı kaydı bırakır.
     const unlocked = context.period?.lockedUntil?.() || "";
+    // 2.5.2 D4a TUR 12 (DK B2 eki — BM-D4A10-1 (3) (c)): devirli dosyada sıfırlama kilidi '' yapmaz, DEVİR TABANINA (devir yılı kaydındaki en büyük kesim günü) koyar; devir
+    // yılı kaydı (devir.*) iki kipte de KALIR (2.5.0 D2). 'Kilit devir tabanının altına inemez' kuralı (Kilidi Kaldır 409 devir-base-lock) sıfırlamadan sonra da tutar. Kilit,
+    // devrin kilidi K'ye koyduğu AYNI yolla konur (lib/devir/apply.mjs writeOpenings: period.setLock(K) + pruneThrough(K)). Devir yoksa bugünkü gibi ''.
+    const devirBase = context.period?.devirBase?.() || "";
+    // 2.5.2 D4c TUR 4 (İş 3 — F, BM-DKA1213-1 + D5 TUR 2 §15): yanıtta kilidin önceki ve sonraki hâli + devir tabanı (istemci ileti için ayrı kilit okuması yapmasın). Devirli dosyada
+    // kilit kaldırılmadığı için 'unlocked' boş; devirsiz dosyada 'unlocked' bugünkü gibi önceki kilit (yeni alan yalnız eklenir).
+    const kilit = { onceki: unlocked, sonraki: devirBase, devirTabani: devirBase };
     context.ledger?.snapshots?.cancel?.();
     store.raw("company.reset", () => store.tx(() => {
       const tables = mode === "all" ? [...MOVEMENT_TABLES, ...CARD_TABLES] : MOVEMENT_TABLES;
@@ -1303,7 +1507,11 @@ function buildApp(overrides, opening) {
       store.run("DELETE FROM settings WHERE key = ?", RULE_SHIFT_KEY);
       if (unlocked) {
         store.run("DELETE FROM settings WHERE key = ?", LOCK_KEY);
-        audit(user, "ledger.period.unlocked", "period", { previous: unlocked, lockedUntil: "", reason: "company.reset", mode });
+        // 2.5.2 D4c TUR 4 (İş 3 — F, BM-DKA1213-1): devirli dosyada kilit KALKMAZ, devir tabanına İNER (aşağıda ayrı işlemde) — iz Dönem Kilidi'nin kilidi indirirken yazdığı AYNI olay
+        // ('ledger.period.locked' { previous, lockedUntil }); kilit zaten devir tabanındaysa iz YOK. Önceden her durumda 'ledger.period.unlocked' yazılıyordu (kilit değişmese de; tek
+        // borç sırasının kilit geçmişi bu olayı 'kilit yok' okur). Devirsiz dosyada bugünkü olay AYNEN.
+        if (!devirBase) audit(user, "ledger.period.unlocked", "period", { previous: unlocked, lockedUntil: devirBase, reason: "company.reset", mode });
+        else if (unlocked !== devirBase) audit(user, "ledger.period.locked", "period", { previous: unlocked, lockedUntil: devirBase, reason: "company.reset", mode });
       }
       if (mode === "all") {
         for (const row of store.all("SELECT key FROM settings")) {
@@ -1312,8 +1520,16 @@ function buildApp(overrides, opening) {
       }
       // Eski satır işareti yenilenir: silinen para tablolarında rowid baştan başlar (v2.1.0; lib/bank/repair.mjs).
       if (has("fin_events")) markLegacyRows(store, { now: config.now });
-      audit(user, "company.reset", companyId, { mode, resetNumbers, backup: backup?.name || "", counts, unlocked });
+      audit(user, "company.reset", companyId, { mode, resetNumbers, backup: backup?.name || "", counts, unlocked: devirBase ? "" : unlocked, kilit });
     }));
+    // Kilit devir tabanına AYRI işlemde konur: aynı işlemde kalsaydı mutabakat kapısı 'kilit aynı kalırken kapanmış dönemin satırları silindi' diye sıfırlamayı
+    // geri alıyordu (409 period-lock; 100 bin devirli veride görüldü). Devirdeki sıra da budur: önce satırlar, sonra period.setLock(K) + pruneThrough(K).
+    if (devirBase) {
+      store.raw("company.reset.lock", () => store.tx(() => {
+        context.period.setLock(devirBase);
+        pruneThrough(store, devirBase, { user, now: () => new Date(config.now()) });
+      }));
+    }
     try {
       whatsapp.ledger.stopCompany(companyId, "reset", new Date(config.now()).toISOString());
     } catch (error) {
@@ -1329,7 +1545,7 @@ function buildApp(overrides, opening) {
     }
     events?.publish("workspace.changed", { kind: "reset", actorId: user?.id, actorName: user?.display_name, mode });
     log.info(`Şirket verisi sıfırlandı (${company?.code || "001"}, ${mode}); yedek: ${backup?.name}`);
-    return { mode, backup: backup?.name || "", counts, unlocked };
+    return { mode, backup: backup?.name || "", counts, unlocked: devirBase ? "" : unlocked, kilit };
   }
 
   let closed = false;

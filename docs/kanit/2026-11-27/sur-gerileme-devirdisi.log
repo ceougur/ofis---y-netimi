@@ -1,0 +1,11 @@
+GERİLEME DENETİMİ: 280 koşu (senaryo × saat dilimi); program çıktısı BİREBİR 192, FARKLI 88
+DEVİR DIŞI program.json (gerileme.py): 192 koşu, BİREBİR 192, FARKLI 0
+DEVİR DIŞI fark.json (karşılaştırma sonucu): 192 koşu, BİREBİR 192, FARKLI 0
+DEVİRLİ (beklenen fark — devir artık ön izlemeyle): 88 koşu FARKLI / 88
+
+# tests 384
+# pass 384
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

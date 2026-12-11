@@ -1,0 +1,31 @@
+u-excel-odenen-k-sonrasi [UTC] öz denetim TAMAM · AYNI 55 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 3 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+    bil_K cari:C1 → SINIFLANMADI · program 90000 · kâhin 80000
+    devir kart_acik_taksitler:EX1 → SINIFLANMADI · program [["2026-12-15", 30000], ["2027-01-15", 30000], ["2027-02-15", 30000]] · kâhin [["2026-12-15", 20000], ["2027-01-15", 30000], ["2027-02-15", 30000]]
+    devir@sadece_bakiye kart_acik_taksitler:EX1 → SINIFLANMADI · program [["2026-12-15", 30000], ["2027-01-15", 30000], ["2027-02-15", 30000]] · kâhin [["2026-12-15", 20000], ["2027-01-15", 30000], ["2027-02-15", 30000]]
+u-excel-odenen-kayit-gunu [UTC] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+u137d-devirsiz [UTC] öz denetim TAMAM · AYNI 6 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 1 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+    g gecikmis:C1 → SINIFLANMADI · program 40000 · kâhin 25000
+u138a-mahsupsuz [UTC] öz denetim TAMAM · AYNI 67 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+u149a-mahsupsuz [UTC] öz denetim TAMAM · AYNI 44 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+u149b-mahsupsuz [UTC] öz denetim TAMAM · AYNI 44 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+u140-kayit-tarihi-k1 [UTC] öz denetim TAMAM · AYNI 21 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+u-excel-odenen-k-sonrasi [Europe/Istanbul] öz denetim TAMAM · AYNI 55 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 3 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+    bil_K cari:C1 → SINIFLANMADI · program 90000 · kâhin 80000
+    devir kart_acik_taksitler:EX1 → SINIFLANMADI · program [["2026-12-15", 30000], ["2027-01-15", 30000], ["2027-02-15", 30000]] · kâhin [["2026-12-15", 20000], ["2027-01-15", 30000], ["2027-02-15", 30000]]
+    devir@sadece_bakiye kart_acik_taksitler:EX1 → SINIFLANMADI · program [["2026-12-15", 30000], ["2027-01-15", 30000], ["2027-02-15", 30000]] · kâhin [["2026-12-15", 20000], ["2027-01-15", 30000], ["2027-02-15", 30000]]
+u-excel-odenen-kayit-gunu [Europe/Istanbul] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+u137d-devirsiz [Europe/Istanbul] öz denetim TAMAM · AYNI 6 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 1 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+    g gecikmis:C1 → SINIFLANMADI · program 40000 · kâhin 25000
+u138a-mahsupsuz [Europe/Istanbul] öz denetim TAMAM · AYNI 67 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+u149a-mahsupsuz [Europe/Istanbul] öz denetim TAMAM · AYNI 44 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+u149b-mahsupsuz [Europe/Istanbul] öz denetim TAMAM · AYNI 44 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+u140-kayit-tarihi-k1 [Europe/Istanbul] öz denetim TAMAM · AYNI 21 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+
+# tests 14
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+
+[kanit] sur7-uretim-bu-surucu: GEÇTİ · çıkış 0 · 14/14 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit c818548 +1 izlenmeyen · linux 6.18.44-fc-v1098 x64 · Node v22.23.4

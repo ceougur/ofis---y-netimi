@@ -1,0 +1,32 @@
+{
+  "ad": "kilit4b3-mutasyon-p4",
+  "komut": "node test/kilit-mutasyon-251.mjs --kopya /dev/shm/kilit4b3-mut4 --kur --secim M1,M2,M3,M4,M5,M6,M7,M8,M9,M10,M11,M12,N1,N2,N3,N4,N5,N6,N7,N8,P1,P2,P4,R1,R2,R3,R4,R5,R6,R7,R8,R9,T1,T2,T3,T4,T5,T6,T7,T8,T9",
+  "commit": "301e68ea418f62b5d5ce62a6b75fc51396fb2ab4",
+  "dal": "worktree-agent-a7e7316409311f3c0",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T04:35:37.251Z",
+  "sure_sn": 458.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 41,
+    "gecen": 41,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit4b3/kanit/2026-12-05/kilit4b3-mutasyon-p4.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7e7316409311f3c0",
+  "ham_cikti_sha256": "23a6b1718bad01eff0cf3561b9ca4897dbdfbe293ada584d31436d52511767af",
+  "ham_cikti_bayt": 4701
+}

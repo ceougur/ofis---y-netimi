@@ -2,6 +2,9 @@
 // taksit kartı (ad, bilgi notu, telefon, toplam, taksitler), kart üstünde tahsilat/ödeme girişi, gecikme uyarısı,
 // makbuz ve ekstre PDF'i, Excel'den ilk yükleme. Hareketler Kasa'ya kendiliğinden düşer (routes/cash.mjs bu servisi okur).
 // Hesap kuralı server/lib/plans.mjs içinde (saf, testli); burada yalnızca doğrulama, kayıt ve yetki vardır.
+import { assertNotDevirRow, devirClosedError, devirRunOf } from "../lib/devir/kurallar.mjs";
+// 2.5.2 D4a tur 2: devir tabanının ertesi günü (YYYY-MM-DD; UTC takvim aritmetiği).
+const nextDayOfBase = iso => new Date(Date.parse(`${iso}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
 import { randomUUID } from "node:crypto";
 import { HttpError, limited, ok, readJson, sendBuffer, text } from "../lib/http.mjs";
 import { matrixText, parseAmount, roundMoney } from "../lib/money.mjs";
@@ -12,6 +15,7 @@ import { writeOffBalanceGuard } from "../lib/bank/doubtful.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { allocate, dayText, daysUntil, distribute, isoDay, mapHeaders, parseDay } from "../lib/plans.mjs";
 import { createAccountLines } from "../lib/account-lines.mjs";
+import { oldRulePinnedPlans } from "../lib/ledger-opening.mjs";
 import { itemNumbers, itemText, numberedView, planItemNumbers, withNo } from "../lib/plan-item-no.mjs";
 import { waivesRemaining, waivesSql } from "../lib/accounts.mjs";
 import { extractSchedules, spreadPaid } from "../lib/insight/schedules.mjs";
@@ -431,11 +435,63 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   }
   // Kart ekranı (GET): kartın kendi hesabı + kuyruk görünümü.
   // 2.5.1 Mİ (S-Mİ1-1 = A): pencerenin, makbuzun ve kart ekstresinin taksit numarası görünen numara (lib/plan-item-no.mjs; kartın kendi vadesinden — shaped.items).
+  // 2.5.2 UD #4586 devam 4 (ud4586e — BM-UD4586E-K8, BAŞ MİMAR KARARI; S118 = B "sınır, soru ve formda önerilen tutar kartın KENDİ kalanından"): kilitli hâlde kart küçülmez (S-KS35-2 = A),
+  // ama kartın KENDİ hesabı 2.5.1'deki gibi — kuralına giren iadenin kartta tutulan payı (invoices.ownCardHeld) iadenin GÜNÜNDE kartı kesmiş sayılır (2.5.1'de iade kartı keserdi). Kesim kuralı
+  // shrinkPlan / cutTargets'ın AYNISI, SANAL: iade başına (yazım sırası) o güne kadarki kart tahsilatlarıyla kesim = min(pay, o günkü kalan); önce allocate'e göre en eski açık taksitler, artarsa
+  // sondan. Sonra MEVCUT allocate (lib/plans.mjs — değişmez) sanal taksitler + (toplam − kesim) + tahsilatlarla. history: kesimin tarihçesi (bütün tahsilatlar); entries: son allocate (düzeltmede
+  // düzeltilen hariç). Dönüş { cut, ledger } ya da null (pay yok). YALNIZ assertRoom ve tek kartın ayrıntısı (detailView) çağırır — liste / özet / kuyruk yolları DEĞİŞMEZ.
+  function heldLedger(plan, items, history, entries, held) {
+    if (!held?.returns?.length) return null;
+    const virtual = items.map(item => ({ ...item, amount: roundMoney(Number(item.amount) || 0) }));
+    let cutTotal = 0;
+    for (const part of held.returns) {
+      const before = history.filter(entry => String(entry.date || "") <= part.date);
+      const net = before.reduce((sum, entry) => sum + (entry.kind === "in" ? Number(entry.amount) || 0 : -(Number(entry.amount) || 0)), 0);
+      const left = roundMoney(Math.max(0, (Number(plan.total) || 0) - cutTotal - Math.max(0, roundMoney(net))));
+      const cut = roundMoney(Math.min(Number(part.amount) || 0, left));
+      if (!(cut > 0.005)) continue;
+      const open = new Map(allocate({ total: 0 }, virtual, before, { today: today() }).items.map(item => [item.id, item.remaining]));
+      const byDue = [...virtual].sort((a, b) => (a.dueDate === b.dueDate ? a.seq - b.seq : a.dueDate < b.dueDate ? -1 : 1));
+      let rest = cut;
+      for (const item of byDue) {
+        if (!(rest > 0.005)) break;
+        const take = roundMoney(Math.min(rest, open.get(item.id) || 0, item.amount));
+        if (!(take > 0.005)) continue;
+        item.amount = roundMoney(item.amount - take);
+        rest = roundMoney(rest - take);
+      }
+      for (const item of [...byDue].reverse()) {
+        if (!(rest > 0.005)) break;
+        const take = roundMoney(Math.min(rest, item.amount));
+        if (!(take > 0.005)) continue;
+        item.amount = roundMoney(item.amount - take);
+        rest = roundMoney(rest - take);
+      }
+      cutTotal = roundMoney(cutTotal + cut - rest);
+    }
+    if (!(cutTotal > 0.005)) return null;
+    return { cut: cutTotal, ledger: allocate({ total: roundMoney((Number(plan.total) || 0) - cutTotal), status: plan.status }, virtual, entries, { today: today() }) };
+  }
+  // Tek kartın ayrıntısı: kartın KENDİ hesabının dört alanı (formun okuduğu — sıradaki taksit, satırın kendi kalanı, kendi kalan, fazla tahsilat) tutulan payla; gösterilen sayılar (S129 = A) aynen.
+  function withHeld(plan, view) {
+    const held = invoices()?.ownCardHeld?.(plan.id);
+    if (!held) return view;
+    const entries = entriesOf(plan.id);
+    const own = heldLedger(plan, itemsOf(plan.id), entries, entries, held);
+    if (!own) return view;
+    const left = new Map(own.ledger.items.map(item => [item.id, item.remaining]));
+    return {
+      ...view,
+      items: view.items.map(item => (left.has(item.id) ? { ...item, ownRemaining: left.get(item.id) } : item)),
+      totals: { ...view.totals, ownRemaining: own.ledger.totals.remaining, extra: own.ledger.totals.extra },
+      ownNext: own.ledger.next || null,
+    };
+  }
   const detailView = (id, user) => {
     const plan = planRow(id);
     const shaped = shape(plan, user);
     const view = withQueue(plan, shaped, queueFor(plan.accountId));
-    return numberedView(view === shaped ? shaped : { ...shaped, ...view }, itemNumbers(shaped.items));
+    return numberedView(withHeld(plan, view === shaped ? shaped : { ...shaped, ...view }), itemNumbers(shaped.items));
   };
   // 2.5.0 Ç7b aday düzeltme turu (YB-1): kart penceresinin GÖSTERDİĞİ kalan (detailView ile aynı kural — S129 = A tek kuyruk: totals.remaining) işlemin İÇİNDE, güncel kartla.
   // Önceden denetim detail() → shape() okuyordu: işlem içinde kuyruk kurulmadığı için kartın KENDİ hesabı (allocate) çıkıyordu — cari kartından tahsilat girilmiş kartta pencere
@@ -858,7 +914,15 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     if (!row || !waivesRemaining(row)) return "";
     return row.closedOn && row.closedOn > row.startOn ? row.closedOn : row.startOn;
   };
+  // 2.5.2 D4a tur 2: kartın devir çalışma kimliği (devirle gelen kart; boşsa kart bu dosyada açıldı).
+  const devirCardRun = planId => store.get("SELECT devir_run AS run FROM plans WHERE id = ?", planId)?.run || "";
   function assertCloseOpen(planId, what) {
+    // 2.5.2 D4a tur 2 (BM-DKDV (3); eksik yol — kart kapama): devredilmiş yılda (≤ devir tabanı) kapatılmış kart yeni yılda yeniden açılmaz / değişmez — kapanışı devrin açılışına girdi.
+    const base = period?.devirBase?.() || "";
+    if (base) {
+      const closed = store.get("SELECT status, COALESCE(closed_at, substr(updated_at, 1, 10)) AS closedOn FROM plans WHERE id = ?", planId);
+      if (closed?.status === "closed" && closed.closedOn && closed.closedOn <= base) throw devirClosedError(closed.closedOn, base, "Bu kart");
+    }
     const lock = period?.lockedUntil?.() || "";
     const day = lock ? closeDayOf(planId) : "";
     if (day && day <= lock) throw new HttpError(409, `Bu kart ${dayText(day)} tarihinde kapatıldı (kalan alacaktan vazgeçildi); ${dayText(lock)} ve öncesi kapatılmış (kilitli) dönemdir. ${what} Gerekirse yönetici dönem kilidini açmalı.`, { code: "period-locked", lockedUntil: lock });
@@ -866,6 +930,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // v2.0.26 (gözden geçirme G2): kartın tahsilatları kartın carisinin hesabına (120/320/336) yazılır; kapanmış dönemde tahsilatı
   // olan kartın carisi değişirse kilitli dönemin cari bakiyeleri kayar (kilit izi integrity.mjs "plans_party_lock").
   function assertPartyOpen(planId) {
+    // 2.5.2 D4a tur 2: devirle gelen kartın (plans.devir_run) carisi değişmez — kartın K kalanı devrin cari satırında (kart → net pay).
+    assertNotDevirRow({ devirRun: devirCardRun(planId) }, { what: "Bu taksit kartının carisi", action: "değiştirilemez" });
     const lock = period?.lockedUntil?.() || "";
     const first = lock ? store.get("SELECT MIN(date) AS day FROM plan_entries WHERE plan_id = ? AND date <= ?", planId, lock)?.day : "";
     if (first) throw new HttpError(409, `Bu kartın ${dayText(lock)} ve öncesinde (kapatılmış dönem) tahsilatı var (${dayText(first)}); carisi değiştirilemez. Kapanmış dönemin cari bakiyeleri değişirdi. Gerekirse yönetici dönem kilidini açmalı.`, { code: "period-locked", lockedUntil: lock });
@@ -973,6 +1039,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         }
       }
       if (accountId !== previous.accountId) assertPartyOpen(previous.id);
+      // 2.5.2 D4a tur 2: devir kartının tutarı ve Kayıt Tarihi değişmez (devrin açılışı kartın K kalanıyla hesaplandı).
+      if (moneyChange) assertNotDevirRow({ devirRun: devirCardRun(previous.id) }, { what: "Bu taksit kartının tutarı ve Kayıt Tarihi", action: "değiştirilemez" });
       // v2.0.23 (3. gözden geçirme): Mevcut Borç kartı açıldığı andaki borcu taksitlendirir; tutarı sonradan büyütülünce kart
       // yeni borcu da sayıyor ya da başka faturayı "ödenmiş" gösteriyordu. Yeni borç için yeni kart açılır.
       if (previous.coversBalance && !previous.invoiceId && input.total > roundMoney(Number(previous.total) || 0) + 0.005) throw new HttpError(409, GROW_COVER, { code: "cover-grow" });
@@ -1017,6 +1085,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const firstEntry = store.get("SELECT MIN(date) AS day FROM plan_entries WHERE plan_id = ?", plan.id)?.day;
     if (firstEntry) period?.assertOpen(firstEntry, "Bu kartın ilk tahsilatı");
     assertCloseOpen(plan.id, "Kart silinemez.");
+    // 2.5.2 D4a tur 2: devirle gelen kart silinmez (kartın K kalanı devrin cari satırında — silinince yeni yılın cari bakiyesi kayardı).
+    assertNotDevirRow({ devirRun: devirCardRun(plan.id) }, { what: "Bu taksit kartı", action: "silinemez" });
     if (linked) throw new HttpError(409, `Bu karta sayılmış ${linked} çek/senet var. Önce Çek/Senet'ten evrakı silin ya da başka karta taşıyın.`);
     // Yargıç K1 (plan §3.8 "Taksit kartı", Aşama 8, Ek A 13): banka hesabına bağlı tahsilatı/iadesi olan kart silinmez (kart silinince satırları
     // hesaptan sessizce düşüyordu: bank.cancel ve eksi bakiye denetimi atlanıyordu). Önce o hareketler tek tek silinir (bank.cancel, K7).
@@ -1056,6 +1126,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         if (!plan.coversBalance) period?.assertOpen(plan.registeredOn, "Bu kartın Kayıt Tarihi");
         else if (total > roundMoney(Number(plan.total) || 0) + 0.005) throw new HttpError(409, GROW_COVER, { code: "cover-grow" });
         assertCloseOpen(plan.id, "Kartın tutarı değiştirilemez.");
+        assertNotDevirRow({ devirRun: devirCardRun(plan.id) }, { what: "Bu taksit kartının tutarı", action: "değiştirilemez" });
         // 2.5.1 M2 tur 5 — ORTA-A (dar kontrol DK-M2T4; BAŞ MİMAR KARARI 28.11 08:22: "Kararın metni kart toplamını düşüren her yolu kapsıyor"): S-DKM2T3-1 = A (28.11 04:49 UTC — KULLANICI
         // KARARIYLA ÖNERİ UYGULANDI, 20:26 yetkisi; AYNEN: "taksit kartı silme de aynı sınıf — ölçülür, aynı kuralla ele alınır") — Otomatik Dağıt kartın toplamını değiştiriyorsa kart
         // düzenlemesiyle AYNI denetim: yazımdan ÖNCE kurulur, kart ve taksitler yazıldıktan SONRA denetlenir; ret işlemin içinde (store.tx) — hiçbir şey yazılmaz. Dönem kilidi önce (yukarıda).
@@ -1200,7 +1271,13 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   function assertRoom(user, planId, amount, { itemId = null, overpay = false, exceptId = "", op = "create", avans = true } = {}) {
     const row = store.get("SELECT total, status FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
     if (!row) return;
-    const left = roundMoney(Math.max(0, (Number(row.total) || 0) - Math.max(0, netPaid(planId, exceptId))));
+    // 2.5.2 ud4586e (K8 — BM-UD4586E-K8; dar kontrol dk-ud4586d DÜŞÜK, KULLANICI KARARIYLA bu turda — S-UD4586-4 = A): kilitli hâlde kuralına giren iadenin kartta tutulan payı kartın KENDİ
+    // kalanından düşer (2.5.1'deki "kartın kendi kalanı": toplam − tutulan pay − net kart tahsilatı); taksit seçiminde pay en eski açık taksiti kapatmış sayılır (heldLedger). Ret kodları /
+    // iletileri aynen. Pay yoksa (işaretli iadesi olmayan kart — tek sorgu; kilit yok) bugünkü hesap.
+    const held = invoices()?.ownCardHeld?.(planId) || null;
+    const history = held ? entriesOf(planId) : null;
+    const own = held ? heldLedger({ total: row.total, status: row.status }, itemsOf(planId), history, history.filter(entry => entry.id !== exceptId), held) : null;
+    const left = roundMoney(Math.max(0, (Number(row.total) || 0) - (own ? own.cut : 0) - Math.max(0, netPaid(planId, exceptId))));
     const leftMinor = toMinor(left);
     const amountMinor = toMinor(roundMoney(Number(amount) || 0));
     const rule = leftMinor <= 0 ? "plan-paid" : amountMinor > leftMinor ? "plan-overpay" : "";
@@ -1221,7 +1298,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     if (itemId) {
       const entries = entriesOf(planId).filter(entry => entry.id !== exceptId);
       const rows = itemsOf(planId);
-      const item = allocate({ total: row.total, status: row.status }, rows, entries, { today: today() }).items.find(candidate => candidate.id === itemId);
+      const item = (own ? own.ledger : allocate({ total: row.total, status: row.status }, rows, entries, { today: today() })).items.find(candidate => candidate.id === itemId);
       const no = item ? itemNumbers(rows).get(item.id) : null;
       if (item && toMinor(item.remaining) <= 0) throw new HttpError(409, `Seçilen ${no}. taksit ödendi (kalan ${tl(0)}); tahsilatı açık bir taksite ya da "En Eski Açık Taksite (önerilen)" seçeneğiyle yazın.`, { code: "installment-paid", planId, itemId, seq: item.seq, no });
     }
@@ -1290,6 +1367,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     // Gövde okunmadan önceki denetimler yalnız erken yanıt içindir (yok / yetkisiz / kilitli dönem); karar aşağıda işlemin İÇİNDE güncel satırla yinelenir.
     const opened = entryOf(plan.id, params.entryId);
     requireEntryRight(user, opened);
+    // 2.5.2 D4a tur 1 — devir satırı koruması (lib/devir/kurallar.mjs; tasarım §4.4 madde 3): devrin yazdığı açılış satırı normal ekrandan değişmez.
+    assertNotDevirRow({ devirRun: devirRunOf(store, "plan_entries", opened.id) }, { what: "Bu taksit hareketi", date: opened.date });
     period?.assertOpen(opened.date, "Bu taksit hareketi");
     assertCloseOpen(plan.id, "Kartın tahsilatı ve iadesi değiştirilemez.");
     const body = await readJson(req);
@@ -1356,6 +1435,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const plan = planRow(params.id);
     const previous = entryOf(plan.id, params.entryId);
     requireEntryRight(user, previous);
+    // 2.5.2 D4a tur 1 — devir satırı koruması (lib/devir/kurallar.mjs; tasarım §4.4 madde 3): devrin yazdığı açılış satırı normal ekrandan değişmez.
+    assertNotDevirRow({ devirRun: devirRunOf(store, "plan_entries", previous.id) }, { what: "Bu taksit hareketi", date: previous.date });
     period?.assertOpen(previous.date, "Bu taksit hareketi");
     assertCloseOpen(plan.id, "Kartın tahsilatı ve iadesi değiştirilemez.");
     if (previous.kind === "in") assertNetPaid(plan.id, 0, previous.id);
@@ -1879,10 +1960,13 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const imported = new Set(store.all("SELECT id FROM plans WHERE account_id = ? AND import_id <> ''", accountId).map(row => row.id));
     const rows = store.all(`${PLAN_SQL} WHERE p.deleted_at IS NULL AND p.account_id = ? ORDER BY (p.status = 'active') DESC, p.created_at`, accountId);
     const sales = saleSources(rows.filter(plan => plan.coversBalance && !imported.has(plan.id)).map(plan => plan.id));
+    // 2.5.2 D4a TUR 13 — O1 (S-DKA611-1 = A): Ana Defter'in eski kural kararı (lib/ledger-opening.mjs oldRulePinnedPlans) — cari defteri (lib/accounts.mjs excelPaid) aynı kartı aynı yerde tutar.
+    // 2.5.2 G1 (S-DKA611-1 = A, BM-G1-0): cari tarafı frozenInside verir — 'ikisi de içeride' kart da (donmuş defterde maddesi varsa) eski yerinde (lib/account-lines.mjs ile AYNI karar).
+    const pinned = imported.size ? oldRulePinnedPlans(store, { ids: rows.filter(plan => imported.has(plan.id) && !plan.coversBalance).map(plan => plan.id), frozenInside: true }) : new Set();
     return rows.map(plan => {
       const shaped = shape(plan, user);
       const seqOf = new Map(shaped.items.map(item => [item.id, item.seq]));
-      return { ...shaped, itemCount: shaped.items.length, returnCuts: cutsOf.get(plan.id) || 0, importId: imported.has(plan.id) ? "import" : "", saleMoveId: sales.get(plan.id) || "", entries: shaped.entries.map(entry => ({ ...entry, itemSeq: entry.itemId ? seqOf.get(entry.itemId) || null : null })) };
+      return { ...shaped, itemCount: shaped.items.length, returnCuts: cutsOf.get(plan.id) || 0, importId: imported.has(plan.id) ? "import" : "", saleMoveId: sales.get(plan.id) || "", entries: shaped.entries.map(entry => ({ ...entry, itemSeq: entry.itemId ? seqOf.get(entry.itemId) || null : null })), ...(pinned.has(plan.id) ? { pinnedOld: 1 } : {}) };
     });
   }
   // Carinin toplu taksitlendirmesi (routes/accounts.mjs): kartı cariye bağlı açar, isterse taksitleri dağıtır.
@@ -2035,6 +2119,9 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // v2.0.26 (gözden geçirme G6): aktarılan kart cariye Kayıt Tarihi'nde borç yazar; o gün kapanmış dönemdeyse kişi aktarılmaz,
   // nedeni aktarım raporuna yazılır (önceden bütün aktarım kapıda nedensiz 409 ile duruyordu).
   function lockedStartReason(start) {
+    // 2.5.2 D4a tur 2 (BM-DKDV (3); eksik yol — Excel / Sheets taksit yüklemesi, Tablodan Aktar): devredilmiş yıla (≤ devir tabanı) Kayıt Tarihi düşen kart açılmaz.
+    const base = period?.devirBase?.() || "";
+    if (base && start && start <= base) return `Kartın Kayıt Tarihi (${dayText(start)}; ilk vade ya da kayıt günü) devredilmiş yılda (${base.slice(0, 4)} yılı ${dayText(base)} tarihinde devredildi; hareketleri arşivde); kart açılmadı. Kayıt Tarihi ${dayText(nextDayOfBase(base))} ya da sonrası olmalı.`;
     const lock = period?.lockedUntil?.() || "";
     return lock && start && start <= lock ? `Kartın Kayıt Tarihi (${dayText(start)}; ilk vade ya da kayıt günü) kapatılmış (kilitli) dönemde (${dayText(lock)} ve öncesi); kart açılmadı. Yönetici dönem kilidini açarsa yeniden aktarın.` : "";
   }

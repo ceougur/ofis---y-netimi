@@ -1,0 +1,135 @@
+{
+ "load": "0.53 1.14 1.84",
+ "drafts": 424,
+ "failed": 0,
+ "dongu": {
+  "onIzleme1": 155,
+  "onIzleme2": 158,
+  "kuruKosu": 299,
+  "onIzleme3": 149,
+  "takas": 321,
+  "yeniYilMutabakat": 0
+ },
+ "onIzleme1Load": "0.53 1.14 1.84",
+ "onIzleme1Ms": 13713,
+ "onIzleme1State": "done",
+ "onIzleme1Durdurur": [],
+ "onIzleme1Uyarir": [
+  {
+   "kod": "aralik-mahsubu",
+   "neOldu": "Aralık 2026 KDV Mahsup Fişi yapılmamış."
+  },
+  {
+   "kod": "yeniden-baslatma",
+   "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+  },
+  {
+   "kod": "erken-devir",
+   "neOldu": "Son işlem tarihinin üzerinden 10 gün geçti."
+  }
+ ],
+ "mahsup": [
+  {
+   "month": "2026-01",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-02",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-03",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-04",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-05",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-06",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-07",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-08",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-09",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-10",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-11",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-12",
+   "status": 200,
+   "ileti": ""
+  }
+ ],
+ "onIzleme2Load": "1.33 1.27 1.85",
+ "onIzleme2Ms": 13043,
+ "onIzleme2State": "done",
+ "onIzleme2Durdurur": [],
+ "onIzleme2Uyarir": [
+  {
+   "kod": "yeniden-baslatma",
+   "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+  },
+  {
+   "kod": "erken-devir",
+   "neOldu": "Son işlem tarihinin üzerinden 10 gün geçti."
+  }
+ ],
+ "dryMs": 44064,
+ "dryState": "done",
+ "dryKirmizi": [],
+ "dryNedenler": null,
+ "onIzleme3Load": "1.77 1.39 1.85",
+ "onIzleme3Ms": 15305,
+ "onIzleme3State": "done",
+ "onIzleme3Durdurur": [],
+ "onIzleme3Uyarir": [
+  {
+   "kod": "yeniden-baslatma",
+   "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+  },
+  {
+   "kod": "erken-devir",
+   "neOldu": "Son işlem tarihinin üzerinden 10 gün geçti."
+  }
+ ],
+ "takasMs": 43846,
+ "takasState": "done",
+ "takasNedenler": null,
+ "yeniYilMutabakatMs": 2199,
+ "yeniYilMutabakat": {
+  "toplam": 92,
+  "yesil": 92,
+  "kirmizi": []
+ },
+ "loadEnd": "1.50 1.41 1.83"
+}

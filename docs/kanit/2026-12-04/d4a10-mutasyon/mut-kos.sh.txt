@@ -1,0 +1,10 @@
+#!/bin/bash
+# D4a TUR 10 — İş 11 mutasyon, iki TZ sırayla (kopya /dev/shm/d4a10-mut). Çıktı: <not defteri>/d4a10/mutasyon/
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+B=$S/d4a10/betik
+for TZV in UTC Europe/Istanbul; do
+  TZE=$(echo $TZV | tr '/' '-')
+  timeout -k 5 3600 bash $B/yuk-bekle.sh python3 -I $B/mutant.py $TZV > $S/d4a10/mutasyon-$TZE.txt 2>&1
+  echo "mutasyon $TZV cikis $?"
+  cat $S/d4a10/mutasyon-$TZE.txt
+done

@@ -1,0 +1,70 @@
+{
+ "load": "1.70 2.05 2.03",
+ "drafts": 424,
+ "failed": 0,
+ "olcum": {
+  "devirsiz-alacakYaslandirma": {
+   "status": 200,
+   "ms": [
+    11940,
+    1826,
+    1990,
+    1896,
+    1910,
+    1826,
+    1711,
+    1952,
+    1714,
+    1681,
+    1719
+   ],
+   "medyan": 1826,
+   "donguEnCok": 1989,
+   "ozet": "ae71810e75ff5eb5",
+   "satir": 200,
+   "url": "/api/workspace/report-center/alacak-yaslandirma"
+  },
+  "devirsiz-nakitAkisi": {
+   "status": 200,
+   "ms": [
+    3762,
+    3495,
+    3911,
+    3866,
+    3164,
+    3343,
+    3092,
+    3329,
+    3391,
+    3556,
+    3627
+   ],
+   "medyan": 3495,
+   "donguEnCok": 3783,
+   "ozet": "a8472709f5a6bfac",
+   "satir": 270,
+   "url": "/api/workspace/overview/nakit-akisi"
+  },
+  "devirsiz-genelBakis": {
+   "status": 200,
+   "ms": [
+    1929,
+    114,
+    110,
+    108,
+    110,
+    110,
+    109,
+    110,
+    107,
+    111,
+    114
+   ],
+   "medyan": 110,
+   "donguEnCok": 1928,
+   "ozet": "8ab25614a7a78741",
+   "satir": null,
+   "url": "/api/workspace/overview"
+  }
+ }
+}

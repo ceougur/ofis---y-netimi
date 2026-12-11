@@ -1,0 +1,185 @@
+{
+ "aciklama": "K-D 2 S-KD-3 = B: Excel'den yüklenen kart Kayıt Tarihi'ne göre yıla sayılır (yükleme anı değil); K günü arşive, K+1 günü yeni yıla.",
+ "ad": "s140-kd2-excel-kayit-tarihi-devir",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "bil/aktif/I.C": 1050000,
+   "bil/pasif/V.G": 1050000,
+   "bil_K/aktif/I.C": 1000000,
+   "bil_K/pasif/V.G": 1000000,
+   "devir/acilis/kartlar/EX1/acik_taksitler/0/kalan": 900000,
+   "devir/acilis/kartlar/EX2/acik_taksitler/0/kalan": 100000,
+   "devir/arsiv_kapanis/120|C1": 900000,
+   "devir/arsiv_kapanis/120|C3": 100000,
+   "devir/arsiv_kapanis/519": -1000000,
+   "devir/yeni_acilis/120|C1": 900000,
+   "devir/yeni_acilis/120|C2": 0,
+   "devir/yeni_acilis/120|C3": 100000,
+   "devir/yeni_acilis/519": -1000000,
+   "g/gecikmis": 900000,
+   "redler": [],
+   "yev": []
+  }
+ },
+ "kapsam": [
+  "S-KD-3",
+  "§3 madde 3",
+  "KG-5",
+  "H-06",
+  "M-10",
+  "B5",
+  "G-4",
+  "BM§2 (5)"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "cari": "C1",
+   "id": "EX1",
+   "odenen": 0,
+   "taksitler": [
+    {
+     "tutar": 900000,
+     "vade": "2027-02-01"
+    }
+   ],
+   "tarih": "2026-12-20",
+   "toplam": 900000,
+   "tur": "taksit_excel",
+   "yukleme_ani": "2027-01-03T10:00:00+03:00"
+  },
+  {
+   "cari": "C3",
+   "id": "EX2",
+   "odenen": 0,
+   "taksitler": [
+    {
+     "tutar": 100000,
+     "vade": "2027-03-01"
+    }
+   ],
+   "tarih": "2026-12-31",
+   "toplam": 100000,
+   "tur": "taksit_excel",
+   "yukleme_ani": "2027-01-02T09:00:00+03:00"
+  },
+  {
+   "cari": "C2",
+   "id": "EX3",
+   "odenen": 0,
+   "taksitler": [
+    {
+     "tutar": 50000,
+     "vade": "2027-03-01"
+    }
+   ],
+   "tarih": "2027-01-01",
+   "toplam": 50000,
+   "tur": "taksit_excel",
+   "yukleme_ani": "2027-01-01T00:30:00+03:00"
+  },
+  {
+   "ad": "bil_K",
+   "rapor": "bilanco",
+   "tarih": "2026-12-31",
+   "tur": "rapor"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "devir",
+   "bugun": "2027-01-10",
+   "tur": "devir"
+  },
+  {
+   "ad": "bil",
+   "rapor": "bilanco",
+   "tarih": "2027-01-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2027-02-02",
+   "tur": "rapor"
+  },
+  {
+   "ad": "yev",
+   "bas": "2026-01-01",
+   "rapor": "yevmiye",
+   "son": "2026-12-31",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

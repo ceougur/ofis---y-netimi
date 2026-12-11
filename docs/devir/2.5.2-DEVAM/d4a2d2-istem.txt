@@ -1,0 +1,14 @@
+Sen DestekOfis projesinde 2.5.2'nin D4a TUR 2 kod ajanısın — KESİLEN TURUN İKİNCİ DEVAMI (eforun high). Görev metnin İLK ajanınkiyle AYNI: /home/user/ofis---y-netimi/docs/devir/2.5.2-DEVAM/d4a2-istem.txt — dosyanın TAMAMINI oku ve harfiyen uygula. İlk devamın farkları /home/user/ofis---y-netimi/docs/devir/2.5.2-DEVAM/d4a2d-istem.txt dosyasında; onun FARK 3 (kalan iş) ve FARK 4'ü (kullanım ve kesinti) de geçerli, FARK 1 ve FARK 2'si aşağıdakilerle DEĞİŞİR. Kapsam DEĞİŞMEDİ (yeni karar yok — ders 46).
+
+FARK 1 — NEDEN İKİNCİ DEVAM: ilk devam ajanı (03.12.2026 ~04:18 UTC'de başladı) ~04:36 UTC'de kapsayıcı YİNE yenilenince kesildi. İşini yedek dalına göndermişti: `claude/ajan-252-d4a2` = b6c9b4907 (yerel etiket `t252-d4a2-kesik2`). 67e95f72b'nin üstünde iki kanıt commit'i var: cd749b537 (kesilen turun 75 kanıt dosyası + rapor taslağı) ve b6c9b4907 (sonradan eklenen iki alt testin eski kod kırmızısı). Kesildiği an:
+- Rapor taslağında COMMIT EDİLMEMİŞ bir düzenleme vardı; ana oturum sakladı: /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a2d/kesik2-rapor.patch (`git diff` biçimi, 52 satır).
+- HIZ ölçümünün 1. parçası (İstanbul, ESKİ kodun okuma yolları) koşuyordu; yarım çıktı /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a2d/hiz-p1-istanbul.txt — YARIM, GEÇERSİZ (yalnız süre bütçesi için okunabilir: eski kod açılış ~15 sn, okuma yollarının bir turu ~25 sn).
+- Ölçüm betikleri not defterinde duruyor: scratchpad/d4a2d/ (hiz.sh, olc-hiz.mjs, ozet.py, karsilastir.py). hiz.sh'taki YENİ kod yolu artık YOK (önceki ajanın ağacı) → KENDİ ağacına çevir; ölçüm verisinin parolasını betiğe yazma, ortam değişkeniyle ver (commit edilen hiçbir dosyaya girmez).
+
+FARK 2 — HAZIRLIK:
+- Kendi ağacında `git reset --hard t252-d4a2-kesik2`; `git log --oneline -3` ile b6c9b4907'yi doğrula.
+- `git apply <yukarıdaki patch>`; farkı OKU ve kendi işin gibi sahiplen.
+- /dev/shm yine silindi: eski kopyayı d4a2d-istem.txt FARK 2'deki tarifle yeniden kur (/dev/shm/d4a2d-eski; worktree kaydını ana oturum temizledi).
+- Kalan iş d4a2d-istem.txt FARK 3 ile AYNI: HIZ (§7) → §25 / §26 → kanıt commit'i + gönderim → rapor.
+
+FARK 3 — KESİNTİYE DAYANIKLILIK (kapsayıcı 25 dakikada iki kez yenilendi): HIZ ölçümünü ≤ ~10 dk'lık parçalara böl (ör. TZ × kod × okuma yolları / devir ön izleme ayrı parçalar); her parçanın ham çıktısını biter bitmez `docs/kanit/2026-12-03/d4a2-hiz-<parça>.txt` olarak commit edip yedek dalına gönder; kesilirsen sonraki ajan yalnız yarım parçayı yeniden koşar. Rapor taslağındaki her düzenlemeyi de küçük commit'lerle gönder.

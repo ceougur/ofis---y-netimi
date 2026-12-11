@@ -168,6 +168,14 @@
       modal.dialog.classList.add("hof-invoices-modal");
       modal.dialog.addEventListener("click", onClick);
       modal.dialog.addEventListener("change", onChange);
+      // 2.5.2 BKT-1 (kullanıcı 30.11.2026; komşu taraması): liste süzgecinin Başlangıç / Bitiş kutuları elle yazılırken ara yıllarda (0002, 0020, 0202) liste
+      // istenmez — tam tarihte, Enter'da ya da kutudan çıkınca (çubuk zaten korunuyordu).
+      listDates = HOF.dateEntry(modal.dialog, LIST_DATES, input => {
+        if (view.mode !== "list") return;
+        view[input.dataset.filter] = input.value;
+        view.preset = "custom";
+        loadList();
+      });
       modal.dialog.addEventListener("input", onInput);
       modal.dialog.addEventListener("keydown", onKey);
       // v2.2.0 (İz 2.4): peşin satırdaki "Banka Hesabı / Kredi Kartı Tanımla" ile kaydedilen hesap o satırda seçili gelir.
@@ -551,8 +559,11 @@
       return renderList();
     }
   }
+  const LIST_DATES = '[data-list-dates] input[data-filter="from"], [data-list-dates] input[data-filter="to"]';
+  let listDates = null;
   function onChange(event) {
     if (view.mode === "form") return formChange(event);
+    if (listDates?.owns(event.target)) return;
     if (view.mode === "settings") return event.target.matches("[data-logo-file]") ? pickLogo(event.target) : event.target.matches("[data-stamp-file]") ? pickStamp(event.target) : undefined;
     // Birleşik tur 6: Gelen e-Faturalar'ın tarih aralığı görünümde tutulur — yeniden çizim (canlı yenileme) yazılanı ay başına geri almaz.
     if (event.target.matches("[data-inbox-from], [data-inbox-to]")) {
@@ -724,7 +735,8 @@
       // excludeReturn (v2.0.17): iade düzenlenirken asıl faturanın kalanı bu iadenin kendi miktarı hariç gelir.
       const original = doc || (await HOF.api(`/api/workspace/invoices/${encodeURIComponent(originalId)}${excludeReturn ? `?excludeReturn=${encodeURIComponent(excludeReturn)}` : ""}`));
       const left = new Map((original.returnable || []).map(item => [item.id, item.left]));
-      form.original = { id: original.id, number: original.displayNo || original.number, rawNumber: original.number || "", issueDate: original.issueDate, accountName: original.accountName, payableTotal: original.payableTotal, currency: original.currency };
+      // 2.5.2 KTA-IADE (b): devredilmiş yılın faturası (archiveYear) salt okunur — seçilen fatura bağlantısız yazı olarak görünür.
+      form.original = { id: original.id, number: original.displayNo || original.number, rawNumber: original.number || "", issueDate: original.issueDate, accountName: original.accountName, payableTotal: original.payableTotal, currency: original.currency, archiveYear: original.archiveYear || "" };
       if (!form.returnRefTouched) form.returnRef = returnRefNeeded(form) ? returnRefSuggestion(form.original.rawNumber) : "";
       form.account = { id: original.accountId, name: original.accountName };
       form.currency = original.currency;
@@ -1057,6 +1069,8 @@
       note.hidden = !block;
     }
   }
+  // 2.5.2 KTA-IADE (b): devredilmiş yılın grubu — "<yıl> (Devredilmiş Yıl)" (sunucunun returnable 'group' adıyla aynı).
+  const archiveGroupLabel = year => `${year} (Devredilmiş Yıl)`;
   // İade edilecek faturayı bulan arama (en üstte).
   function renderReturn() {
     const form = view.form;
@@ -1065,13 +1079,13 @@
     const side = form.kind === "purchase_return" ? "purchase" : "sale";
     const hits = form.returnHits;
     slot.innerHTML = form.original
-      ? `<div class="hof-inv-return-chosen"><span>İade Edilen Fatura</span><b><a href="#" data-open-invoice="${esc(form.original.id)}">${esc(form.original.number)}</a></b><small>${esc(form.original.accountName)} · ${esc(HOF.formatDate(form.original.issueDate))} · ${esc(curMoney(form.original.payableTotal, form.original.currency))}</small>${form.id ? "" : '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="change-original">Başka Fatura Seç</button>'}</div><div data-return-ref>${returnRefField(form)}</div>`
+      ? `<div class="hof-inv-return-chosen"><span>İade Edilen Fatura</span><b>${form.original.archiveYear ? esc(form.original.number) : `<a href="#" data-open-invoice="${esc(form.original.id)}">${esc(form.original.number)}</a>`}</b><small>${esc(form.original.accountName)} · ${esc(HOF.formatDate(form.original.issueDate))} · ${esc(curMoney(form.original.payableTotal, form.original.currency))}${form.original.archiveYear ? ` · ${esc(archiveGroupLabel(form.original.archiveYear))} — salt okunur` : ""}</small>${form.id ? "" : '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="change-original">Başka Fatura Seç</button>'}</div><div data-return-ref>${returnRefField(form)}</div>`
       : `<label class="hof-field hof-inv-return-search"><span>İade Edilecek ${side === "purchase" ? "Alış" : "Satış"} Faturasını Bulun</span><input type="search" data-return-q value="${esc(form.returnQuery)}" placeholder="Fatura no, cari adı, ürün ya da VKN yazın…" autocomplete="off"><small>Yalnız iade edilebilir miktarı kalan kaydedilmiş faturalar listelenir.</small></label>
         <ul class="hof-inv-return-hits">${
           hits === null
             ? ""
             : hits.length
-              ? hits.map(hit => `<li data-original="${esc(hit.id)}" tabindex="0"><b>${esc(hit.number)}</b> · ${esc(hit.accountName)} · ${esc(HOF.formatDate(hit.issueDate))}<small>${esc(curMoney(hit.payableTotal, hit.currency))} · ${hit.lines.filter(line => line.left > 0).length} kalem iade edilebilir: ${esc(hit.lines.filter(line => line.left > 0).slice(0, 3).map(line => `${line.name} (${String(line.left).replace(".", ",")} ${line.unit})`).join(", "))}</small></li>`).join("")
+              ? hits.map((hit, index) => `${hit.archiveYear && hits[index - 1]?.archiveYear !== hit.archiveYear ? `<li class="hof-inv-return-group" role="presentation">${esc(archiveGroupLabel(hit.archiveYear))}<small>Geçen yılın faturaları arşivdedir: salt okunur; iade yeni yılda kaydedilir.</small></li>` : ""}<li data-original="${esc(hit.id)}" tabindex="0"${hit.archiveYear ? ' class="is-archived"' : ""}><b>${esc(hit.number)}</b> · ${esc(hit.accountName)} · ${esc(HOF.formatDate(hit.issueDate))}<small>${esc(curMoney(hit.payableTotal, hit.currency))} · ${hit.lines.filter(line => line.left > 0).length} kalem iade edilebilir: ${esc(hit.lines.filter(line => line.left > 0).slice(0, 3).map(line => `${line.name} (${String(line.left).replace(".", ",")} ${line.unit})`).join(", "))}</small></li>`).join("")
               : '<li class="is-empty">Eşleşen fatura yok.</li>'
         }</ul>`;
     if (!form.original && hits === null) searchReturnable("");
@@ -2103,6 +2117,8 @@
     }
     if (target.dataset.f && HEAD_FIELDS.has(target.dataset.f)) {
       form[target.dataset.f] = target.value;
+      // 2.5.2 BKT-1: tarih elle yazılırken ara yılda (0002 …) hesap istenmez (aşağıda formChange ile aynı kural).
+      if (target.dataset.f === "issueDate" && target.value && !HOF.fullDate(target.value)) return;
       if (target.dataset.f !== "note") scheduleCalc();
     }
   }
@@ -2200,6 +2216,9 @@
     }
     if (target.dataset.f && HEAD_FIELDS.has(target.dataset.f)) {
       form[target.dataset.f] = target.value;
+      // 2.5.2 BKT-1 (kullanıcı 30.11.2026; komşu taraması): Tarih elle yazılırken ara yıllarda (0002, 0020, 0202) yan işler (KDV dönemi, ödeme bölümü, tarihteki
+      // bakiyeler, hesap) yapılmaz — her hanede sunucuya ara yıllı istek gidiyordu. Değer formda o anki hâliyle durur (Kaydet'te sunucu denetler).
+      if (target.dataset.f === "issueDate" && target.value && !HOF.fullDate(target.value)) return;
       if (target.dataset.f === "vatPeriod") {
         form.vatPeriodNote = "";
         const note = body()?.querySelector("[data-vat-period-note]");
@@ -2683,7 +2702,9 @@
     // v2.0.23: taksitli fatura kendi taksit kartıyla kapanır; mahsup edilmez (sunucu da reddeder).
     const canOffset = doc.canManage && doc.open > 0.004 && !doc.planId;
     const hint = doc.planId ? " Taksitli fatura kendi taksit kartıyla kapanır; tahsilat taksit kartından girilir." : sideOf(doc.kind) === "sale" ? " Aynı cariye kesilen alış faturası ve Alacak Yaz satırı kendiliğinden ödeme sayılmaz; karşılıklı kapama için Mahsup Et." : " Aynı cariye kesilen satış faturası ve Borç Yaz satırı kendiliğinden ödeme sayılmaz; karşılıklı kapama için Mahsup Et.";
-    return `<div class="hof-inv-closers"><h5>${doc.kind === "smm" ? "Bu Makbuzu Kapatanlar" : "Bu Faturayı Kapatanlar"}</h5>${rows.length ? `<ul>${rows.join("")}</ul>` : `<p class="hof-muted">Henüz kapatan yok.${hint}</p>`}${canOffset ? '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="offset">Mahsup Et</button>' : ""}</div>`;
+    // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d) (karar 28 = A "program bunu kayıtta yazar"): bu faturaya bağlı olup fatura kilitli dönemde kapandığı için faturaya yazılamayan tutar (sunucu lockCuts).
+    const lockCutHtml = (doc.lockCuts || []).map(cut => `<p class="hof-muted" data-lock-cut>${esc(HOF.formatDate(cut.date))} tarihli ${esc(cut.label || "ödeme")} ${esc(money(cut.amount))} bu faturaya bağlıydı; fatura kilitli dönemde kapandığı için bu tutar vadesi en önce gelen açık borca gitti.</p>`).join("");
+    return `<div class="hof-inv-closers"><h5>${doc.kind === "smm" ? "Bu Makbuzu Kapatanlar" : "Bu Faturayı Kapatanlar"}</h5>${rows.length ? `<ul>${rows.join("")}</ul>` : `<p class="hof-muted">Henüz kapatan yok.${hint}</p>`}${lockCutHtml}${canOffset ? '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="offset">Mahsup Et</button>' : ""}</div>`;
   }
   // 2.4.4 (uzman UX17): kartın üstündeki tutarın adı belgenin durumuna göre. Kapanmış (ödenmiş / mahsup edilmiş) faturada "Tahsil Edilecek"
   // yazmaz: "Genel Toplam" (tevkifat / stopaj kesintisi varsa "Kesinti Sonrası Toplam"); kısmen ödenmişte büyük rakam "Kalan" (headAmountHtml). Tutar değişmez
@@ -2759,9 +2780,11 @@
         <button type="button" class="hof-inv-big-pill" data-open-account="${esc(doc.accountId)}"><b>Cari Kartı</b><small>${esc(doc.accountName)}</small></button>
         ${
           ret
-            ? doc.originalId
-              ? `<button type="button" class="hof-inv-big-pill" data-open-invoice="${esc(doc.originalId)}"><b>Asıl Fatura</b><small>${esc(doc.originalNumber || "")}</small></button>`
-              : ""
+            ? doc.originalArchiveYear
+              ? `<button type="button" class="hof-inv-big-pill" disabled title="Asıl fatura ${esc(archiveGroupLabel(doc.originalArchiveYear))} arşivinde; salt okunur."><b>Asıl Fatura</b><small>${esc(doc.originalNumber || "")} · ${esc(doc.originalArchiveYear)} Arşivi</small></button>`
+              : doc.originalId
+                ? `<button type="button" class="hof-inv-big-pill" data-open-invoice="${esc(doc.originalId)}"><b>Asıl Fatura</b><small>${esc(doc.originalNumber || "")}</small></button>`
+                : ""
             : `<button type="button" class="hof-inv-big-pill" data-act="return" ${doc.canReturn ? "" : "disabled"} title="${doc.canReturn ? "Bu faturadan iade oluştur" : doc.kind === "smm" && doc.returnBlock ? esc(doc.returnBlock) : doc.status === "issued" ? "İade edilebilecek kalem kalmadı" : "Yalnız kaydedilmiş faturadan iade oluşturulur"}"><b>İade</b><small>${doc.returns?.length ? `${doc.returns.length} iade` : doc.canReturn ? "Bu Faturadan İade Oluştur" : "İade Yok"}</small></button>`
         }
       </div>
@@ -2787,7 +2810,7 @@
         ${fact("e-Belge", doc.sendBlock ? `<span class="hof-inv-warn">${esc(doc.sendBlock)}</span>` : doc.eStatus === "waiting" ? "Gönderilecekler'de: numara entegratöre gönderilirken verilir." : edoc() && doc.eUnsent ? `<span class="hof-inv-warn">${doc.eStatusLabel === "Sonucu Belirsiz" ? "Son gönderimin sonucu belirsiz: önce Durum Sorgula'ya basın." : "Numara aldı ama entegratöre ulaşmadı; Gönderilecekler'de bekliyor. e-Belge Gönder ile ya da Gönderilecekler'den (Tümünü Gönder) gönderin."}</span>` : "")}
         ${fact("Son İptal Günü", doc.status === "issued" && doc.cancelWindow ? (doc.cancelWindow.late ? `<span class="hof-inv-warn">Süre Doldu (en geç ${esc(HOF.formatDate(doc.cancelWindow.lastDay))})</span>` : esc(doc.cancelDeadline || "")) : "")}
         ${fact("Para Birimi", cur !== "TRY" ? `${esc(cur)} · kur ${esc(String(doc.rate).replace(".", ","))}` : "")}
-        ${fact("Asıl Fatura", doc.originalId ? `<a href="#" data-open-invoice="${esc(doc.originalId)}">${esc(doc.originalNumber || "")}</a> · ${esc(HOF.formatDate(doc.originalDate))}` : "")}
+        ${fact("Asıl Fatura", doc.originalArchiveYear ? `${esc(doc.originalNumber || "")} · ${esc(HOF.formatDate(doc.originalDate))} · ${esc(archiveGroupLabel(doc.originalArchiveYear))} (salt okunur)` : doc.originalId ? `<a href="#" data-open-invoice="${esc(doc.originalId)}">${esc(doc.originalNumber || "")}</a> · ${esc(HOF.formatDate(doc.originalDate))}` : "")}
         ${fact("Sipariş", doc.orderNo ? `${esc(doc.orderNo)}${doc.orderDate ? ` · ${esc(HOF.formatDate(doc.orderDate))}` : ""}` : "")}
         ${fact("KDV İndirim Dönemi", doc.kind === "purchase" && doc.vatPeriod ? esc(periodLabel(doc.vatPeriod)) : "")}
         ${fact("İrsaliye", doc.despatchNo ? `${esc(doc.despatchNo)}${doc.despatchDate ? ` · ${esc(HOF.formatDate(doc.despatchDate))}` : ""}` : "")}
@@ -4080,7 +4103,14 @@
     return open({ account: account || {}, tab: "all" });
   };
   // sendPendingTimeoutMs: Tümünü Gönder isteğinin zaman aşımı (0 = 150 sn); ekran testi (gg243-tumunu-gonder) kısaltır.
-  HOF.invoices = { open, newFor, openDoc, payDoc, forAccount, sendPendingTimeoutMs: 0, eUnitAsAdet: unit => Boolean(meta) && eUnitAsAdet(unit), edocEnabled: () => meta?.edocEnabled === true, autoCheckUser: () => meta?.edocEnabled === true && meta?.settings?.integrator?.autoCheckUser === true };
+  // 2.5.2 D5 TUR 2 (BM-D4A2-1 (2); d5t2-tasarim.md §1): Kapatılacak Fatura seçicisinde devir kalemleri — devirli dosyada devredilmiş yılın açık faturası yeni yılda devir kalemi
+  // olarak durur; sunucu fatura listesinin ilk sayfasına `devirKalemleri` ekler (yalnız devirli dosyada; devirsizde alan yok → seçici AYNEN). Satır: "Arşiv 2026 · <no> · <gün> ·
+  // Kalan <tutar>"; değer sunucunun verdiği kalem kimliği (bağı sunucu devir kalemine kurar; ret iletisi sunucunun cümlesiyle AYNEN). Mahsup Et'in ucu kalem vermiyor → D4c TUR 3.
+  const devirKalemSecenekleri = data =>
+    (Array.isArray(data?.devirKalemleri) ? data.devirKalemleri : [])
+      .filter(item => item && item.devirKalemi === true && typeof item.id === "string" && item.id && Number(item.remaining) > 0.004)
+      .map(item => ({ value: item.id, devirKalemi: true, label: [`Arşiv ${item.year || ""}`.trim(), item.number || "Fatura", item.issueDate ? HOF.formatDate(item.issueDate) : "", `Kalan ${money(item.remaining)}`].filter(Boolean).join(" · ") }));
+  HOF.invoices = { open, newFor, openDoc, payDoc, forAccount, devirKalemSecenekleri, sendPendingTimeoutMs: 0, eUnitAsAdet: unit => Boolean(meta) && eUnitAsAdet(unit), edocEnabled: () => meta?.edocEnabled === true, autoCheckUser: () => meta?.edocEnabled === true && meta?.settings?.integrator?.autoCheckUser === true };
   // 2.3.0 İz 5.5 Hızlı Arama: sekmeler TABS'tan (purchase sekmesi "Alınan" — müşteri "alış f" yazar: Alış Faturaları eş adı), işlemler
   // yetkiye göre (Yeni Satış / Alış Faturası → senaryo seçimi; Yeni İade → İadeler sekmesi).
   HOF.search?.register(() => {

@@ -1,0 +1,32 @@
+{
+  "ad": "d4c3-taban-komsukirmizi-utc",
+  "komut": "node --test test/devir-d3-damga-kaynak.test.mjs test/devir-d4a1-uzman.test.mjs",
+  "commit": "fddd92c56f409d048f374d23ae3628d01a1443df",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 9,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T08:51:07.368Z",
+  "sure_sn": 6.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 15,
+    "gecen": 15,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c3/kanit/2026-12-05/d4c3-taban-komsukirmizi-utc.log",
+  "klasor": "/dev/shm/d4c3-taban/kod",
+  "ham_cikti_sha256": "3c80ce3ec57931df11f4f6d27eebcf521bae3c9fbf755b6fb6e5dc308bd32a98",
+  "ham_cikti_bayt": 6578
+}

@@ -1,0 +1,187 @@
+TAP version 13
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KİLİT TUR 4b-2 — S-KLDK-2 = A: kilitten sonraki iade kilitli dönemdeki faturanın kilit anındaki kapanışını yeniden açmaz
+    # Subtest: kilitli 31.12 (S-KLDK-2 = A): iade 0 alır, 300 bağsız gibi SKF2'ye
+    ok 1 - kilitli 31.12 (S-KLDK-2 = A): iade 0 alır, 300 bağsız gibi SKF2'ye
+      ---
+      duration_ms: 894.035568
+      type: 'test'
+      ...
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit İLERİ 12.01 (iadenin günü de kilitli; L = 31.12 — S-T4-1-K = A) → kural sürer
+    ok 2 - kilit İLERİ 12.01 (iadenin günü de kilitli; L = 31.12 — S-T4-1-K = A) → kural sürer
+      ---
+      duration_ms: 1120.21873
+      type: 'test'
+      ...
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — kilit kaldırıldı (KS35-1 = A, kilitsiz eşdeğer): iade faturayı kapatır, bağsız karta
+    ok 3 - DEĞİŞMEZ — kilit kaldırıldı (KS35-1 = A, kilitsiz eşdeğer): iade faturayı kapatır, bağsız karta
+      ---
+      duration_ms: 856.902176
+      type: 'test'
+      ...
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — iade kilitten ÖNCE (20.12; L yok): bugünkü bağ (kart yazma yolunda 300'e küçülür)
+    ok 4 - DEĞİŞMEZ — iade kilitten ÖNCE (20.12; L yok): bugünkü bağ (kart yazma yolunda 300'e küçülür)
+      ---
+      duration_ms: 658.585366
+      type: 'test'
+      ...
+    1..4
+ok 1 - KİLİT TUR 4b-2 — S-KLDK-2 = A: kilitten sonraki iade kilitli dönemdeki faturanın kilit anındaki kapanışını yeniden açmaz
+  ---
+  duration_ms: 3530.721003
+  type: 'suite'
+  ...
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KİLİT TUR 4b-2 — Mahsup Et tek taraflı kilitli dönemde, satış faturasının sayfasından girildi (S-K3-1 = A, S-KS35-6 = A — iki giriş sayfası aynı)
+    # Subtest: S-K3-1 (satış tarafı kilitli): MHF3 0, MHA 0, gecikmiş 0, bakiye 10.000 — takvimde MH kalemi yok (Borç Yaz 31.03 ufkun dışında)
+    ok 1 - S-K3-1 (satış tarafı kilitli): MHF3 0, MHA 0, gecikmiş 0, bakiye 10.000 — takvimde MH kalemi yok (Borç Yaz 31.03 ufkun dışında)
+      ---
+      duration_ms: 622.711546
+      type: 'test'
+      ...
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — S-K3-1 verisinde kilit kaldırıldı: bugünkü sayılar (kilitsiz eşdeğer)
+    ok 2 - DEĞİŞMEZ — S-K3-1 verisinde kilit kaldırıldı: bugünkü sayılar (kilitsiz eşdeğer)
+      ---
+      duration_ms: 806.150887
+      type: 'test'
+      ...
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: S-KS35-6 (alış tarafı kilitli, netleşmiş): takvim S1 250 / S2 150; fatura durumu S1 400 / S2 150 / A1 0; gecikmiş 550; bakiye 550
+    ok 3 - S-KS35-6 (alış tarafı kilitli, netleşmiş): takvim S1 250 / S2 150; fatura durumu S1 400 / S2 150 / A1 0; gecikmiş 550; bakiye 550
+      ---
+      duration_ms: 705.436966
+      type: 'test'
+      ...
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: S-KS35-6 sınır (< ↔ ≤): A1 KİLİT GÜNÜNDE (31.12) — kilitli dönemde sayılır, sayılar aynı
+    ok 4 - S-KS35-6 sınır (< ↔ ≤): A1 KİLİT GÜNÜNDE (31.12) — kilitli dönemde sayılır, sayılar aynı
+      ---
+      duration_ms: 707.960822
+      type: 'test'
+      ...
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: S-KS35-6 KISMİ (ikinci veri): A1 kilit anında 50 açık → A1 50 alır, S2 150 alır, kesilen 100 A0'a: A0 200, A1 0, S2 150; bakiye −50
+    ok 5 - S-KS35-6 KISMİ (ikinci veri): A1 kilit anında 50 açık → A1 50 alır, S2 150 alır, kesilen 100 A0'a: A0 200, A1 0, S2 150; bakiye −50
+      ---
+      duration_ms: 643.038171
+      type: 'test'
+      ...
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — Mahsup Et silinince kesilen kalem de kalkar (girdiden türer): S1 400 / S2 300 / A1 150; takvim S1 250, S2 300; bakiye 550
+    ok 6 - DEĞİŞMEZ — Mahsup Et silinince kesilen kalem de kalkar (girdiden türer): S1 400 / S2 300 / A1 150; takvim S1 250, S2 300; bakiye 550
+      ---
+      duration_ms: 715.30253
+      type: 'test'
+      ...
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — S-KS35-6 verisinde kilit kaldırıldı (kilitsiz eşdeğer): bugünkü sayılar
+    ok 7 - DEĞİŞMEZ — S-KS35-6 verisinde kilit kaldırıldı (kilitsiz eşdeğer): bugünkü sayılar
+      ---
+      duration_ms: 723.190732
+      type: 'test'
+      ...
+    1..7
+ok 2 - KİLİT TUR 4b-2 — Mahsup Et tek taraflı kilitli dönemde, satış faturasının sayfasından girildi (S-K3-1 = A, S-KS35-6 = A — iki giriş sayfası aynı)
+  ---
+  duration_ms: 4932.656625
+  type: 'suite'
+  ...
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KİLİT TUR 4b-2 — Mahsup Et tek taraflı kilitli dönemde, alış faturasının sayfasından girildi (S-K3-1 = A, S-KS35-6 = A — iki giriş sayfası aynı)
+    # Subtest: S-K3-1 (satış tarafı kilitli): MHF3 0, MHA 0, gecikmiş 0, bakiye 10.000 — takvimde MH kalemi yok (Borç Yaz 31.03 ufkun dışında)
+    ok 1 - S-K3-1 (satış tarafı kilitli): MHF3 0, MHA 0, gecikmiş 0, bakiye 10.000 — takvimde MH kalemi yok (Borç Yaz 31.03 ufkun dışında)
+      ---
+      duration_ms: 745.293118
+      type: 'test'
+      ...
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — S-K3-1 verisinde kilit kaldırıldı: bugünkü sayılar (kilitsiz eşdeğer)
+    ok 2 - DEĞİŞMEZ — S-K3-1 verisinde kilit kaldırıldı: bugünkü sayılar (kilitsiz eşdeğer)
+      ---
+      duration_ms: 813.05254
+      type: 'test'
+      ...
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: S-KS35-6 (alış tarafı kilitli, netleşmiş): takvim S1 250 / S2 150; fatura durumu S1 400 / S2 150 / A1 0; gecikmiş 550; bakiye 550
+    ok 3 - S-KS35-6 (alış tarafı kilitli, netleşmiş): takvim S1 250 / S2 150; fatura durumu S1 400 / S2 150 / A1 0; gecikmiş 550; bakiye 550
+      ---
+      duration_ms: 736.321265
+      type: 'test'
+      ...
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: S-KS35-6 sınır (< ↔ ≤): A1 KİLİT GÜNÜNDE (31.12) — kilitli dönemde sayılır, sayılar aynı
+    ok 4 - S-KS35-6 sınır (< ↔ ≤): A1 KİLİT GÜNÜNDE (31.12) — kilitli dönemde sayılır, sayılar aynı
+      ---
+      duration_ms: 628.221675
+      type: 'test'
+      ...
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: S-KS35-6 KISMİ (ikinci veri): A1 kilit anında 50 açık → A1 50 alır, S2 150 alır, kesilen 100 A0'a: A0 200, A1 0, S2 150; bakiye −50
+    ok 5 - S-KS35-6 KISMİ (ikinci veri): A1 kilit anında 50 açık → A1 50 alır, S2 150 alır, kesilen 100 A0'a: A0 200, A1 0, S2 150; bakiye −50
+      ---
+      duration_ms: 662.833358
+      type: 'test'
+      ...
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — Mahsup Et silinince kesilen kalem de kalkar (girdiden türer): S1 400 / S2 300 / A1 150; takvim S1 250, S2 300; bakiye 550
+    ok 6 - DEĞİŞMEZ — Mahsup Et silinince kesilen kalem de kalkar (girdiden türer): S1 400 / S2 300 / A1 150; takvim S1 250, S2 300; bakiye 550
+      ---
+      duration_ms: 569.721804
+      type: 'test'
+      ...
+# (node:26403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — S-KS35-6 verisinde kilit kaldırıldı (kilitsiz eşdeğer): bugünkü sayılar
+    ok 7 - DEĞİŞMEZ — S-KS35-6 verisinde kilit kaldırıldı (kilitsiz eşdeğer): bugünkü sayılar
+      ---
+      duration_ms: 570.471705
+      type: 'test'
+      ...
+    1..7
+ok 3 - KİLİT TUR 4b-2 — Mahsup Et tek taraflı kilitli dönemde, alış faturasının sayfasından girildi (S-K3-1 = A, S-KS35-6 = A — iki giriş sayfası aynı)
+  ---
+  duration_ms: 4726.611233
+  type: 'suite'
+  ...
+1..3
+# tests 18
+# suites 3
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13647.401378

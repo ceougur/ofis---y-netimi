@@ -1,0 +1,57 @@
+== accounts-stock 05:20:04 yük 5.61
+   çıkış 0 # tests 34 # pass 34 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== asama0-226 05:20:18 yük 5.62
+   çıkış 0 # tests 54 # pass 54 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== banka-210-asama5-cari 05:20:26 yük 5.73
+   çıkış 0 # tests 19 # pass 19 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== banka-210-gg2-hiz 05:20:29 yük 5.83
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== banka-210-hesap 05:20:40 yük 5.78
+   çıkış 0 # tests 12 # pass 12 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== banka-210-mutabakat-araci 05:20:43 yük 5.80
+   çıkış 0 # tests 5 # pass 5 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== banka-210-sihirbaz 05:20:46 yük 5.80
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== banka-210-tek-kaynak 05:20:50 yük 5.65
+   çıkış 0 # tests 9 # pass 9 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== banka-210-ters-kayit 05:20:52 yük 5.60
+   çıkış 0 # tests 9 # pass 9 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== banka-210-yargic 05:20:55 yük 5.60
+   çıkış 0 # tests 18 # pass 18 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== banka-230-supheli-bozma 05:21:00 yük 5.87
+   çıkış 0 # tests 15 # pass 15 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== c1-tur1-249 05:21:05 yük 6.04
+   çıkış 0 # tests 15 # pass 15 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== c7b-tur3-kart-250 05:21:11 yük 5.88
+   çıkış 0 # tests 9 # pass 9 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== cari-243 05:21:13 yük 5.73
+   çıkış 0 # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== cari-hareket-249 05:21:14 yük 5.73
+   çıkış 0 # tests 14 # pass 14 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== cari-vade-245 05:21:18 yük 5.75
+   çıkış 0 # tests 22 # pass 22 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== ci-kapi-listesi 05:21:21 yük 5.75
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== defter-kaynak-iz-250 05:21:22 yük 5.75
+   çıkış 0 # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d2-bakim-250 05:21:25 yük 5.77
+   çıkış 0 # tests 10 # pass 10 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-esdeger 05:21:34 yük 5.88
+   çıkış 0 # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-ikinci 05:21:37 yük 5.88
+   çıkış 0 # tests 10 # pass 10 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-ileti-tum 05:21:41 yük 5.89
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-ileti 05:21:41 yük 5.89
+   çıkış 0 # tests 13 # pass 13 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-kural 05:21:44 yük 5.90
+   çıkış 0 # tests 10 # pass 10 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-plan 05:21:52 yük 6.31
+   çıkış 0 # tests 21 # pass 21 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-stok 05:21:52 yük 6.36
+   çıkış 0 # tests 3 # pass 3 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-uzman 05:21:54 yük 6.36
+   çıkış 0 # tests 8 # pass 8 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== devir-d3-wa 05:21:56 yük 6.36
+   çıkış 0 # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0 # todo 0 
+== bitti 05:21:58

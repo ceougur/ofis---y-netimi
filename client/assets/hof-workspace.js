@@ -713,9 +713,8 @@
       if (custom.from > custom.to) return "Başlangıç tarihi bitiş tarihinden sonra olamaz.";
       return "";
     };
-    rangeBox.addEventListener("change", event => {
-      const input = event.target.closest("input");
-      if (!input) return;
+    // 2.5.2 BKT-1 (kullanıcı 30.11.2026; komşu taraması): elle yazılırken ara yıllarda (0002, 0020, 0202) Kasa istenmez — tam tarihte, Enter'da ya da kutudan çıkınca.
+    HOF.dateEntry(rangeBox, "input[data-from], input[data-to]", input => {
       custom[input.matches("[data-from]") ? "from" : "to"] = input.value;
       load();
     });
@@ -732,6 +731,8 @@
       try {
         data = await HOF.api(`/api/workspace/cash?from=${range.from}&to=${range.to}&method=cash`);
         render();
+        // 2.5.2 D5 TUR 2: Kasa'nın dönemi devredilmiş yıla düşerse 'bu dönem arşivde' notu (ortak yardımcı hof-devir.js; devirsiz dosyada hiçbir şey eklemez).
+        HOF.devirArsiv?.not(list, { from: range.from || "", to: range.to || "" });
       } catch (error) {
         list.innerHTML = `<p class="hof-empty">${esc(error.message)}</p>`;
       }
@@ -1329,7 +1330,8 @@
     if (change?.kind !== "permissions") return;
     try {
       const me = await HOF.api("/api/auth/me");
-      HOF.user = { ...HOF.user, ...me, permissions: me.permissions };
+      // 2.5.2 D5 TUR 1: arşiv kipinde yenilenen yetkiler de yalnız okumaya iner (hof-core.js HOF.archivePermissions; arşivsiz sayfada aynen).
+      HOF.user = { ...HOF.user, ...me, permissions: HOF.archivePermissions ? HOF.archivePermissions(me.permissions) : me.permissions };
       HOF.applyPermissions?.(HOF.user);
       renderUser();
       HOF.emit("user-changed", HOF.user);

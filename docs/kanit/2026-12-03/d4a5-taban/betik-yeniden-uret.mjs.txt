@@ -1,0 +1,68 @@
+// D4a TUR 5 — İş 0 (b): küçük senaryoda yeniden üretim (taban kodu). Kullanım: node yeniden-uret.mjs <kod kökü> <senaryo: atanmamis | supheli>
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+const ROOTDIR = path.resolve(process.argv[2]);
+const which = process.argv[3] || "atanmamis";
+const imp = rel => import(pathToFileURL(path.join(ROOTDIR, rel)).href);
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const { applyDry, NOW } = await imp("test/fixtures/devir-d4b1-ortak.mjs");
+const { startTakas, waitJob, restart, readAll } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+
+async function build(side) {
+  const api = side.api;
+  side.server.clock.set("2026-09-01T10:00:00+03:00");
+  await api.post("/api/workspace/bank/setup/dismiss", {});
+  if (which === "atanmamis") {
+    const a = await must("A", api.post("/api/workspace/accounts", { name: "Havale Müşterisi", type: "customer", registeredOn: "2026-09-01" }));
+    const b = await must("B", api.post("/api/workspace/accounts", { name: "POS Müşterisi", type: "customer", registeredOn: "2026-09-01" }));
+    await must("borç A", api.post(`/api/workspace/accounts/${a.id}/entries`, { kind: "debt", amount: "1000", date: "2026-09-01", note: "Satış" }));
+    await must("borç B", api.post(`/api/workspace/accounts/${b.id}/entries`, { kind: "debt", amount: "500", date: "2026-09-01", note: "Satış" }));
+    side.server.clock.set("2026-12-20T10:00:00+03:00");
+    await must("havale", api.post(`/api/workspace/accounts/${a.id}/entries`, { kind: "in", amount: "700", date: "2026-11-20", method: "bank", note: "Havale" }));
+    await must("pos", api.post(`/api/workspace/accounts/${b.id}/entries`, { kind: "in", amount: "300", date: "2026-12-01", method: "card", note: "POS" }));
+  } else {
+    const s = await must("S", api.post("/api/workspace/accounts", { name: "Şüpheli Müşteri", type: "customer", registeredOn: "2026-09-01" }));
+    await must("borç", api.post(`/api/workspace/accounts/${s.id}/entries`, { kind: "debt", amount: "1000", date: "2026-09-01", note: "Satış" }));
+    side.server.clock.set("2026-12-20T10:00:00+03:00");
+    const rec = await must("şüpheliye al", api.post(`/api/workspace/accounts/${s.id}/doubtful`, { date: "2026-09-15", amount: "600", reason: "lawsuit", note: "Dava" }));
+    const did = rec.id || rec.record?.id;
+    await must("karşılık", api.post(`/api/workspace/accounts/${s.id}/doubtful/${did}/provision`, { date: "2026-10-01", amount: "200" }));
+    await must("tahsilat", api.post(`/api/workspace/accounts/${s.id}/entries`, { kind: "in", amount: "100", date: "2026-11-01", method: "cash", note: "Tahsilat" }));
+  }
+  side.server.clock.set(NOW.time);
+}
+if (process.env.ZORLA === "1") (await imp("server/routes/devir.mjs")).__devirUygulamaTest.olcumSartAtla = true;
+const side = await boot({ now: NOW });
+try {
+  await build(side);
+  const ledger = await must("mizan", side.api.get("/api/workspace/ledger"));
+  console.log("mizan:", JSON.stringify(ledger.trial.accounts.filter(r => /^(102|108|120|128|129|519|500|654|644)/.test(String(r.code))).map(r => [r.code, r.balance])));
+  for (const a of (await must("cariler", side.api.get("/api/workspace/accounts"))).accounts || []) console.log("devirsiz kart", a.name, JSON.stringify((await must("kart", side.api.get(`/api/workspace/accounts/${a.id}`))).totals));
+  const dry = await applyDry(side.api, { option: "borc-alacak" });
+  const red = (dry.job?.sonuc?.degismezler || []).filter(row => !row.ok);
+  console.log("kuru koşu durumu:", dry.job?.state);
+  for (const row of red) console.log("KIRMIZI", row.kod, JSON.stringify(row.ayrinti || {}).slice(0, 1500));
+  const { started } = await startTakas(side.api);
+  console.log("takas başlatma:", started.status, JSON.stringify(started.data).slice(0, 1500));
+  let cur = side;
+  if (started.status === 200) {
+    const job = await waitJob(side.api, started.data.id);
+    console.log("takas:", job.state);
+    if (job.state === "done") {
+      cur = await restart(side);
+      const file = cur.server.app.config.dbPath;
+      console.log("cari satırları:", JSON.stringify(readAll(file, "SELECT kind, amount, date, note, devir_run FROM account_entries ORDER BY date, rowid")));
+      console.log("şüpheli:", JSON.stringify(readAll(file, "SELECT id, date, amount_minor, status, devir_run, devir_open_minor, devir_provision_minor FROM doubtful_receivables")));
+      const led = await must("defter", cur.api.get("/api/workspace/ledger"));
+      console.log("ledger anahtarları:", Object.keys(led).join(","));
+      console.log("mizan (yeni yıl):", JSON.stringify(led.trial.accounts.filter(r => /^(102|108|120|128|129|519|500|654|644)/.test(String(r.code))).map(r => [r.code, r.balance])));
+      const entries = led.journal?.entries || led.entries || led.journal || [];
+      for (const e of (Array.isArray(entries) ? entries : [])) if (JSON.stringify(e).match(/"(128|129|644|654)"/)) console.log("madde", JSON.stringify(e).slice(0, 400));
+      const accs = readAll(file, "SELECT id FROM accounts");
+      for (const a of accs) console.log("cari kartı", a.id, JSON.stringify((await must("kart", cur.api.get(`/api/workspace/accounts/${a.id}`))).totals));
+    }
+  }
+  side.__cur = cur;
+} finally {
+  await (side.__cur || side).server.close().catch(() => {});
+}

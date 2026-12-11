@@ -1,0 +1,53 @@
+{
+  "ad": "kilit4b4-e2e-kilit4b3-taban-Europe-Istanbul",
+  "komut": "node test/e2e/senaryo-kilit4b3-252.mjs",
+  "commit": "bc624192061f1affaaae25d97d28e4efbdd8090f",
+  "dal": "kilit4b4",
+  "kirli": 1,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T08:35:40.361Z",
+  "sure_sn": 18.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 22,
+    "gecen": 18,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "veri tabanı (kilitsiz yazılan iade): kart 600, taksitler 01.02 300 · 01.04 300 ([[\"2027-02-01\",300],[\"2027-04-01\",600]])",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "veri tabanı: kilitsiz yazılan iadenin işareti false",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "her taksitin tutarı 300,00 (₺300,00 · ₺600,00)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kart penceresinde 600,00 görünür, 900,00 görünmez",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit4b4/kanit2/2026-12-05/kilit4b4-e2e-kilit4b3-taban-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a49a30f2f1202544a",
+  "ham_cikti_sha256": "bd7a6438c47f58644ed104b7d993f7404ec9060a111b0d6918e147e197ed4dce",
+  "ham_cikti_bayt": 3061
+}

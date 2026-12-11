@@ -1,0 +1,32 @@
+# taban POS tahsilat 500 bağlı=0 kilitli
+{"lock":true,"day":"2027-01-02","overdue":0,"items":[["payment:account/out","receivable","2027-01-02",1000]],"f1":0,"paidEntry":true}
+{"lock":true,"day":"2027-01-03","overdue":1000,"items":[["payment:account/out","receivable","2027-01-02",1000]],"f1":0,"paidEntry":true}
+API 03.01 {"overdueDebt":10,"balance":10}
+# taban POS tahsilat 500 bağlı=0 kilitsiz
+{"lock":false,"day":"2027-01-02","overdue":0,"items":[["payment:account/out","receivable","2027-01-02",1000]],"f1":0,"paidEntry":true}
+{"lock":false,"day":"2027-01-03","overdue":1000,"items":[["payment:account/out","receivable","2027-01-02",1000]],"f1":0,"paidEntry":true}
+API 03.01 {"overdueDebt":10,"balance":10}
+# taban POS tahsilat 300 bağlı=0 kilitli
+{"lock":true,"day":"2027-01-02","overdue":20000,"items":[["F1","receivable","2026-12-15",20000],["payment:account/out","receivable","2027-01-02",1000]],"f1":200,"paidEntry":true}
+{"lock":true,"day":"2027-01-03","overdue":21000,"items":[["F1","receivable","2026-12-15",20000],["payment:account/out","receivable","2027-01-02",1000]],"f1":200,"paidEntry":true}
+API 03.01 {"overdueDebt":210,"balance":210}
+# taban POS tahsilat 300 bağlı=0 kilitsiz
+{"lock":false,"day":"2027-01-02","overdue":20000,"items":[["F1","receivable","2026-12-15",20000],["payment:account/out","receivable","2027-01-02",1000]],"f1":200,"paidEntry":true}
+{"lock":false,"day":"2027-01-03","overdue":21000,"items":[["F1","receivable","2026-12-15",20000],["payment:account/out","receivable","2027-01-02",1000]],"f1":200,"paidEntry":true}
+API 03.01 {"overdueDebt":210,"balance":210}
+# taban POS tahsilat 500 bağlı=1 kilitli
+{"lock":true,"day":"2027-01-02","overdue":0,"items":[["payment:account/out","receivable","2027-01-02",1000]],"f1":0,"paidEntry":true}
+{"lock":true,"day":"2027-01-03","overdue":1000,"items":[["payment:account/out","receivable","2027-01-02",1000]],"f1":0,"paidEntry":true}
+API 03.01 {"overdueDebt":10,"balance":10}
+# taban POS tahsilat 500 bağlı=1 kilitsiz
+{"lock":false,"day":"2027-01-02","overdue":0,"items":[["payment:account/out","receivable","2027-01-02",1000]],"f1":0,"paidEntry":true}
+{"lock":false,"day":"2027-01-03","overdue":1000,"items":[["payment:account/out","receivable","2027-01-02",1000]],"f1":0,"paidEntry":true}
+API 03.01 {"overdueDebt":10,"balance":10}
+# taban POS tahsilat 300 bağlı=1 kilitli
+{"lock":true,"day":"2027-01-02","overdue":20000,"items":[["F1","receivable","2026-12-15",20000],["payment:account/out","receivable","2027-01-02",1000]],"f1":200,"paidEntry":true}
+{"lock":true,"day":"2027-01-03","overdue":21000,"items":[["F1","receivable","2026-12-15",20000],["payment:account/out","receivable","2027-01-02",1000]],"f1":200,"paidEntry":true}
+API 03.01 {"overdueDebt":210,"balance":210}
+# taban POS tahsilat 300 bağlı=1 kilitsiz
+{"lock":false,"day":"2027-01-02","overdue":20000,"items":[["F1","receivable","2026-12-15",20000],["payment:account/out","receivable","2027-01-02",1000]],"f1":200,"paidEntry":true}
+{"lock":false,"day":"2027-01-03","overdue":21000,"items":[["F1","receivable","2026-12-15",20000],["payment:account/out","receivable","2027-01-02",1000]],"f1":200,"paidEntry":true}
+API 03.01 {"overdueDebt":210,"balance":210}

@@ -1,0 +1,16 @@
+// KTA-2 (f) önizleme: ROOT kodunun 'degismez' iletisini taban örneğiyle üretir.
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+const m = await import(pathToFileURL(path.join(process.env.ROOT, "server/lib/devir/iletiler.mjs")).href);
+const degismezler = [
+  { ok: false, dosya: "arsiv", ad: "Arşiv Kapanıştan Sonra 6 / 7 Sınıfı Sıfır", ayrinti: { hesaplar: [{ anahtar: "600||", minor: -50000 }] } },
+  { ok: false, dosya: "arsiv", ad: "Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiyeleri (Hesap, Alt Hesap, Cari)", ayrinti: { farklar: [{ anahtar: "519||", beklenenMinor: -180000, bulunanMinor: -420000 }] } },
+  { ok: false, dosya: "yeni-yil", ad: "Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı)", ayrinti: { farklar: [{ anahtar: "120||account-abc123", cariAd: "Deneme Ltd", beklenenMinor: 180000, bulunanMinor: 420000 }] } },
+  { ok: false, dosya: "yeni-yil", ad: "Mutabakat Testi (Yeni Yıl)", ayrinti: { kirmizi: [{ ad: "Fatura kapama bağı ve mahsup fişleri", adet: 1 }] } },
+];
+const chart = { 600: "Yurt İçi Satışlar", 519: "Eşleştirilecek Açılış Bakiyeleri", 120: "Alıcılar" };
+const farklar = m.degismezFarklari(degismezler, chart);
+for (const canli of [[], ["Cari bakiye ↔ Ana Defter"], null]) {
+  const i = m.devirUygulamaIletisi("degismez", { adlar: degismezler.map(r => r.ad), farklar, canliKirmizi: canli });
+  console.log(`--- canlı ${JSON.stringify(canli)}\n${i.metin}\nDENETİM ${JSON.stringify(m.iletiDenetimi(i))}`);
+}

@@ -1,0 +1,1547 @@
+TAP version 13
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UD \#4586 (S-UD4586-1 = A) — ÇEKİRDEK: açığı aşan / açığın içindeki kilitli iade, kart küçülmez, iade kendi kartının taksitlerini kapatır
+    # Subtest: (a) B2 — açık 600, iade 900, eski borç 1.000: kart 900 / 900 / 0, F 0, eski borç 700, bakiye 700, gecikmiş 700; taksit satırları değişmez
+    not ok 1 - (a) B2 — açık 600, iade 900, eski borç 1.000: kart 900 / 900 / 0, F 0, eski borç 700, bakiye 700, gecikmiş 700; taksit satırları değişmez
+      ---
+      duration_ms: 606.887322
+      type: 'test'
+      location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:128:39'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","bagsizPay":[0,0],"f":30000,"d":40000,"g":[],"bakiye":70000,"gecikmis":40000}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-04-01:30000',
+        -   acikTaksit: '',
+            bakiye: 70000,
+        +   d: 40000,
+        -   d: 70000,
+            db: [
+        +     60000,
+        +     '2027-02-01:30000 2027-04-01:30000'
+        -     90000,
+        -     '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            ],
+        +   f: 30000,
+        +   gecikmis: 40000,
+        -   f: 0,
+        -   gecikmis: 70000,
+            kart: [
+        +     60000,
+        +     30000,
+        +     30000
+        -     90000,
+        -     90000,
+        -     0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        acikTaksit: ''
+        f: 0
+        d: 70000
+        bakiye: 70000
+        gecikmis: 70000
+      actual:
+        db:
+          0: 60000
+          1: '2027-02-01:30000 2027-04-01:30000'
+        kart:
+          0: 60000
+          1: 30000
+          2: 30000
+        acikTaksit: '2027-04-01:30000'
+        f: 30000
+        d: 40000
+        bakiye: 70000
+        gecikmis: 40000
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:144:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:131:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # {"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","bagsizPay":[0,0],"f":30000,"d":40000,"g":[],"bakiye":70000,"gecikmis":40000}
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (b) B — açık 600, iade 900, başka borç yok: kart 900 / 900 / 0, F 0, bakiye −300, gecikmiş 0
+    not ok 2 - (b) B — açık 600, iade 900, başka borç yok: kart 900 / 900 / 0, F 0, bakiye −300, gecikmiş 0
+      ---
+      duration_ms: 449.293331
+      type: 'test'
+      location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:128:39'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,60000,0],"acikTaksit":"","bagsizPay":[0,30000],"f":0,"d":null,"g":[],"bakiye":-30000,"gecikmis":0}
+        + actual - expected
+        
+          {
+            acikTaksit: '',
+            bakiye: -30000,
+            db: [
+        +     60000,
+        +     '2027-02-01:30000 2027-04-01:30000'
+        -     90000,
+        -     '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            ],
+            f: 0,
+            gecikmis: 0,
+            kart: [
+        +     60000,
+        +     60000,
+        -     90000,
+        -     90000,
+              0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        acikTaksit: ''
+        f: 0
+        bakiye: -30000
+        gecikmis: 0
+      actual:
+        db:
+          0: 60000
+          1: '2027-02-01:30000 2027-04-01:30000'
+        kart:
+          0: 60000
+          1: 60000
+          2: 0
+        acikTaksit: ''
+        f: 0
+        bakiye: -30000
+        gecikmis: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:150:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:131:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,60000,0],"acikTaksit":"","bagsizPay":[0,30000],"f":0,"d":null,"g":[],"bakiye":-30000,"gecikmis":0}
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (c) tür b — F 4 × 300, açık 900, iade 1.200, D 500: kart 1.200 / 1.200 / 0, F 0, D 200, bakiye 200, gecikmiş 200
+    not ok 3 - (c) tür b — F 4 × 300, açık 900, iade 1.200, D 500: kart 1.200 / 1.200 / 0, F 0, D 200, bakiye 200, gecikmiş 200
+      ---
+      duration_ms: 472.722867
+      type: 'test'
+      location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:128:39'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"db":[90000,"2027-02-01:30000 2027-04-01:30000 2027-05-01:30000"],"kart":[90000,70000,20000],"acikTaksit":"2027-05-01:20000","bagsizPay":[0,30000,10000],"f":20000,"d":0,"g":[],"bakiye":20000,"gecikmis":0}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-05-01:20000',
+        -   acikTaksit: '',
+            bakiye: 20000,
+        +   d: 0,
+        -   d: 20000,
+            db: [
+        +     90000,
+        +     '2027-02-01:30000 2027-04-01:30000 2027-05-01:30000'
+        -     120000,
+        -     '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000 2027-05-01:30000'
+            ],
+        +   f: 20000,
+        +   gecikmis: 0,
+        -   f: 0,
+        -   gecikmis: 20000,
+            kart: [
+        +     90000,
+        +     70000,
+        +     20000
+        -     120000,
+        -     120000,
+        -     0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        db:
+          0: 120000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000 2027-05-01:30000'
+        kart:
+          0: 120000
+          1: 120000
+          2: 0
+        acikTaksit: ''
+        f: 0
+        d: 20000
+        bakiye: 20000
+        gecikmis: 20000
+      actual:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-04-01:30000 2027-05-01:30000'
+        kart:
+          0: 90000
+          1: 70000
+          2: 20000
+        acikTaksit: '2027-05-01:20000'
+        f: 20000
+        d: 0
+        bakiye: 20000
+        gecikmis: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:158:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:131:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"db":[90000,"2027-02-01:30000 2027-04-01:30000 2027-05-01:30000"],"kart":[90000,70000,20000],"acikTaksit":"2027-05-01:20000","bagsizPay":[0,30000,10000],"f":20000,"d":0,"g":[],"bakiye":20000,"gecikmis":0}
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (e) iadeden önce tamamen ödenmiş kart: kart 900 / 900 / 0, F 0, G 0, bakiye −500; taksit 2 / 3 kilit anındaki bağsız tahsilatla kapalı kalır
+    not ok 4 - (e) iadeden önce tamamen ödenmiş kart: kart 900 / 900 / 0, F 0, G 0, bakiye −500; taksit 2 / 3 kilit anındaki bağsız tahsilatla kapalı kalır
+      ---
+      duration_ms: 469.933484
+      type: 'test'
+      location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:128:39'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,60000,0],"acikTaksit":"","bagsizPay":[0,30000],"f":0,"d":null,"g":[0],"bakiye":-50000,"gecikmis":0}
+        + actual - expected
+        
+          {
+            acikTaksit: '',
+            bagsizPay: [
+              0,
+              30000,
+        -     30000
+            ],
+            bakiye: -50000,
+            db: [
+        +     60000,
+        +     '2027-02-01:30000 2027-04-01:30000'
+        -     90000,
+        -     '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            ],
+            f: 0,
+            g: [
+              0
+            ],
+            gecikmis: 0,
+            kart: [
+        +     60000,
+        +     60000,
+        -     90000,
+        -     90000,
+              0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        acikTaksit: ''
+        bagsizPay:
+          0: 0
+          1: 30000
+          2: 30000
+        f: 0
+        g:
+          0: 0
+        bakiye: -50000
+        gecikmis: 0
+      actual:
+        db:
+          0: 60000
+          1: '2027-02-01:30000 2027-04-01:30000'
+        kart:
+          0: 60000
+          1: 60000
+          2: 0
+        acikTaksit: ''
+        bagsizPay:
+          0: 0
+          1: 30000
+        f: 0
+        g:
+          0: 0
+        bakiye: -50000
+        gecikmis: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:167:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:131:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,60000,0],"acikTaksit":"","bagsizPay":[0,30000],"f":0,"d":null,"g":[0],"bakiye":-50000,"gecikmis":0}
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (l) K2 — açık 600, iade 300, eski borç 1.000: kart 900 / 600 / 300 (01.04 açık), F 300, D 1.000, bakiye 1.300, gecikmiş 1.000; Alacak Yaşlandırma toplamı 1.300
+    not ok 5 - (l) K2 — açık 600, iade 300, eski borç 1.000: kart 900 / 600 / 300 (01.04 açık), F 300, D 1.000, bakiye 1.300, gecikmiş 1.000; Alacak Yaşlandırma toplamı 1.300
+      ---
+      duration_ms: 457.166105
+      type: 'test'
+      location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:128:39'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bagsizPay":[0,0,0],"f":60000,"d":70000,"g":[],"bakiye":130000,"gecikmis":70000}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-03-01:30000 2027-04-01:30000',
+        -   acikTaksit: '2027-04-01:30000',
+            bakiye: 130000,
+        +   d: 70000,
+        -   d: 100000,
+            db: [
+              90000,
+              '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            ],
+        +   f: 60000,
+        +   gecikmis: 70000,
+        -   f: 30000,
+        -   gecikmis: 100000,
+            kart: [
+              90000,
+        +     30000,
+              60000,
+        -     30000
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 60000
+          2: 30000
+        acikTaksit: '2027-04-01:30000'
+        f: 30000
+        d: 100000
+        bakiye: 130000
+        gecikmis: 100000
+      actual:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 30000
+          2: 60000
+        acikTaksit: '2027-03-01:30000 2027-04-01:30000'
+        f: 60000
+        d: 70000
+        bakiye: 130000
+        gecikmis: 70000
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:174:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:131:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bagsizPay":[0,0,0],"f":60000,"d":70000,"g":[],"bakiye":130000,"gecikmis":70000} · yaşlandırma {"columns":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"row":["Kart İade Kilit Aşan","75",60000,0,0,70000,0,"","",70000,130000]}
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (m) B3 — açık 600, iade 900, eski borç 200: kart 900 / 900 / 0, F 0, D 0, bakiye −100, gecikmiş 0
+    not ok 6 - (m) B3 — açık 600, iade 900, eski borç 200: kart 900 / 900 / 0, F 0, D 0, bakiye −100, gecikmiş 0
+      ---
+      duration_ms: 480.768624
+      type: 'test'
+      location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:128:39'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,60000,0],"acikTaksit":"","bagsizPay":[0,30000],"f":0,"d":0,"g":[],"bakiye":-10000,"gecikmis":0}
+        + actual - expected
+        
+          {
+            acikTaksit: '',
+            bakiye: -10000,
+            d: 0,
+            db: [
+        +     60000,
+        +     '2027-02-01:30000 2027-04-01:30000'
+        -     90000,
+        -     '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            ],
+            f: 0,
+            gecikmis: 0,
+            kart: [
+        +     60000,
+        +     60000,
+        -     90000,
+        -     90000,
+              0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        acikTaksit: ''
+        f: 0
+        d: 0
+        bakiye: -10000
+        gecikmis: 0
+      actual:
+        db:
+          0: 60000
+          1: '2027-02-01:30000 2027-04-01:30000'
+        kart:
+          0: 60000
+          1: 60000
+          2: 0
+        acikTaksit: ''
+        f: 0
+        d: 0
+        bakiye: -10000
+        gecikmis: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:187:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:131:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,60000,0],"acikTaksit":"","bagsizPay":[0,30000],"f":0,"d":0,"g":[],"bakiye":-10000,"gecikmis":0}
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (o) kilit anında bağsız tahsilatın kapattığı taksit yerinde kalır: taksit 1'in kapatanı 15.12 tahsilatı, iade taksit 2'yi kapatır; F 300 (01.04), G 300, gecikmiş 300
+    not ok 7 - (o) kilit anında bağsız tahsilatın kapattığı taksit yerinde kalır: taksit 1'in kapatanı 15.12 tahsilatı, iade taksit 2'yi kapatır; F 300 (01.04), G 300, gecikmiş 300
+      ---
+      duration_ms: 455.392275
+      type: 'test'
+      location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:128:39'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bagsizPay":[30000,0,0],"f":60000,"d":null,"g":[0],"bakiye":60000,"gecikmis":0}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-03-01:30000 2027-04-01:30000',
+        -   acikTaksit: '2027-04-01:30000',
+            bakiye: 60000,
+            db: [
+              90000,
+              '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            ],
+        +   f: 60000,
+        -   f: 30000,
+            g: [
+        +     0
+        -     30000
+            ],
+        +   gecikmis: 0,
+        -   gecikmis: 30000,
+            kart: [
+              90000,
+        +     30000,
+              60000,
+        -     30000
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 60000
+          2: 30000
+        acikTaksit: '2027-04-01:30000'
+        f: 30000
+        g:
+          0: 30000
+        bakiye: 60000
+        gecikmis: 30000
+      actual:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 30000
+          2: 60000
+        acikTaksit: '2027-03-01:30000 2027-04-01:30000'
+        f: 60000
+        g:
+          0: 0
+        bakiye: 60000
+        gecikmis: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:195:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:131:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bagsizPay":[30000,0,0],"f":60000,"d":null,"g":[0],"bakiye":60000,"gecikmis":0}
+    1..7
+not ok 1 - UD \#4586 (S-UD4586-1 = A) — ÇEKİRDEK: açığı aşan / açığın içindeki kilitli iade, kart küçülmez, iade kendi kartının taksitlerini kapatır
+  ---
+  duration_ms: 3393.350026
+  type: 'suite'
+  location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:138:1'
+  failureType: 'subtestsFailed'
+  error: '7 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UD \#4586 — (n) S-KLDK-2 kapsayan kart (d79) DEĞİŞMEZ
+    # Subtest: (n) d79: SKF2 açık 0, gecikmiş 0, kart 600 / 0 / 600, bakiye 600
+    ok 1 - (n) d79: SKF2 açık 0, gecikmiş 0, kart 600 / 0 / 600, bakiye 600
+      ---
+      duration_ms: 480.695955
+      type: 'test'
+      ...
+    # {"kart":[60000,0,60000],"skf2":0,"gecikmis":0,"bakiye":60000}
+    1..1
+ok 2 - UD \#4586 — (n) S-KLDK-2 kapsayan kart (d79) DEĞİŞMEZ
+  ---
+  duration_ms: 480.889031
+  type: 'suite'
+  ...
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UD \#4586 — (g) DEĞİŞMEYENLER: kural dışı iadede uzantı yok (tabanla aynı)
+    # Subtest: (g1) kilitsizken yazılmış iade (S-K4B3-2 = B), kilit sonra 31.12: kart eskisi gibi küçülür (300), F 0, D 700, gecikmiş 700
+    ok 1 - (g1) kilitsizken yazılmış iade (S-K4B3-2 = B), kilit sonra 31.12: kart eskisi gibi küçülür (300), F 0, D 700, gecikmiş 700
+      ---
+      duration_ms: 456.763069
+      type: 'test'
+      ...
+    # (g1) kilitsizken yazılmış iade (S-K4B3-2 = B), kilit sonra 31.12: kart eskisi gibi küçülür (300), F 0, D 700, gecikmiş 700: {"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","bagsizPay":[0],"f":0,"d":70000,"g":[],"bakiye":70000,"gecikmis":70000}
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (g2) kilitsizken yazılıp kilitten sonra düzenlenen iade (2 → 3 adet; S-K4B4-1 = A): tabanla aynı
+    ok 2 - (g2) kilitsizken yazılıp kilitten sonra düzenlenen iade (2 → 3 adet; S-K4B4-1 = A): tabanla aynı
+      ---
+      duration_ms: 479.002753
+      type: 'test'
+      ...
+    # (g2) kilitsizken yazılıp kilitten sonra düzenlenen iade (2 → 3 adet; S-K4B4-1 = A): tabanla aynı: {"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","bagsizPay":[0],"f":0,"d":70000,"g":[],"bakiye":70000,"gecikmis":70000}
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (g3) kilit kaldırılır, kart tahsilatı düzenlenir: kural düşer — tabanla aynı para sayıları
+    ok 3 - (g3) kilit kaldırılır, kart tahsilatı düzenlenir: kural düşer — tabanla aynı para sayıları
+      ---
+      duration_ms: 529.179892
+      type: 'test'
+      ...
+    # (g3) kilit kaldırılır, kart tahsilatı düzenlenir: kural düşer — tabanla aynı para sayıları: {"db":[35000,"2027-02-01:30000 2027-04-01:5000"],"kart":[35000,35000,0],"acikTaksit":"","bagsizPay":[0,0],"f":0,"d":65000,"g":[],"bakiye":65000,"gecikmis":65000}
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (g4) kilit geri alınır (30.11 — fatura artık kilitli dönemde değil), kart tahsilatı düzenlenir: kural düşer — tabanla aynı para sayıları
+    ok 4 - (g4) kilit geri alınır (30.11 — fatura artık kilitli dönemde değil), kart tahsilatı düzenlenir: kural düşer — tabanla aynı para sayıları
+      ---
+      duration_ms: 640.590643
+      type: 'test'
+      ...
+    # (g4) kilit geri alınır (30.11 — fatura artık kilitli dönemde değil), kart tahsilatı düzenlenir: kural düşer — tabanla aynı para sayıları: {"db":[35000,"2027-02-01:30000 2027-04-01:5000"],"kart":[35000,35000,0],"acikTaksit":"","bagsizPay":[0,0],"f":0,"d":65000,"g":[],"bakiye":65000,"gecikmis":65000}
+    1..4
+ok 3 - UD \#4586 — (g) DEĞİŞMEYENLER: kural dışı iadede uzantı yok (tabanla aynı)
+  ---
+  duration_ms: 2105.899559
+  type: 'suite'
+  ...
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UD \#4586 — (g5) 2.5.1'in yazdığı işaretsiz iade (B2): eski ↔ yeni AYNI
+    # Subtest: (g5) 2.5.1 kurdu (kilit 31.12, iade 10.01 900, eski borç 1.000) → 2.5.1 ve 2.5.2 aynı sayılar
+    ok 1 - (g5) 2.5.1 kurdu (kilit 31.12, iade 10.01 900, eski borç 1.000) → 2.5.1 ve 2.5.2 aynı sayılar
+      ---
+      duration_ms: 933.952202
+      type: 'test'
+      ...
+    # eski {"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000} · yeni {"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000}
+    1..1
+ok 4 - UD \#4586 — (g5) 2.5.1'in yazdığı işaretsiz iade (B2): eski ↔ yeni AYNI
+  ---
+  duration_ms: 934.134245
+  type: 'suite'
+  ...
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UD \#4586 — İŞ 2 KALAN: (d) geri ödemeli iade — geri ödenen kısım faturaya / karta düşmez
+    # Subtest: (d1) B2 + geri ödeme 200: kart 900 / 900 / 0, F 0, D 900, bakiye 900, gecikmiş 900
+    not ok 1 - (d1) B2 + geri ödeme 200: kart 900 / 900 / 0, F 0, D 900, bakiye 900, gecikmiş 900
+      ---
+      duration_ms: 502.2947
+      type: 'test'
+      location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:128:39'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"db":[80000,"2027-02-01:30000 2027-03-01:20000 2027-04-01:30000"],"kart":[80000,30000,50000],"acikTaksit":"2027-03-01:20000 2027-04-01:30000","bagsizPay":[0,0,0],"f":50000,"d":40000,"g":[],"bakiye":90000,"gecikmis":40000}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-03-01:20000 2027-04-01:30000',
+        -   acikTaksit: '',
+            bakiye: 90000,
+        +   d: 40000,
+        -   d: 90000,
+            db: [
+        +     80000,
+        +     '2027-02-01:30000 2027-03-01:20000 2027-04-01:30000'
+        -     90000,
+        -     '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            ],
+        +   f: 50000,
+        +   gecikmis: 40000,
+        -   f: 0,
+        -   gecikmis: 90000,
+            kart: [
+        +     80000,
+        +     30000,
+        +     50000
+        -     90000,
+        -     90000,
+        -     0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        acikTaksit: ''
+        f: 0
+        d: 90000
+        bakiye: 90000
+        gecikmis: 90000
+      actual:
+        db:
+          0: 80000
+          1: '2027-02-01:30000 2027-03-01:20000 2027-04-01:30000'
+        kart:
+          0: 80000
+          1: 30000
+          2: 50000
+        acikTaksit: '2027-03-01:20000 2027-04-01:30000'
+        f: 50000
+        d: 40000
+        bakiye: 90000
+        gecikmis: 40000
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:316:10
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:131:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # (d1) B2 + geri ödeme 200: kart 900 / 900 / 0, F 0, D 900, bakiye 900, gecikmiş 900: {"db":[80000,"2027-02-01:30000 2027-03-01:20000 2027-04-01:30000"],"kart":[80000,30000,50000],"acikTaksit":"2027-03-01:20000 2027-04-01:30000","bagsizPay":[0,0,0],"f":50000,"d":40000,"g":[],"bakiye":90000,"gecikmis":40000}
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (d2) B2 + geri ödeme 500: kart 900 / 700 / 200 (01.04 açık 200), F 200, D 1.000, bakiye 1.200, gecikmiş 1.000
+    not ok 2 - (d2) B2 + geri ödeme 500: kart 900 / 700 / 200 (01.04 açık 200), F 200, D 1.000, bakiye 1.200, gecikmiş 1.000
+      ---
+      duration_ms: 484.610023
+      type: 'test'
+      location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:128:39'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bagsizPay":[0,0,0],"f":60000,"d":60000,"g":[],"bakiye":120000,"gecikmis":60000}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-03-01:30000 2027-04-01:30000',
+        -   acikTaksit: '2027-04-01:20000',
+            bakiye: 120000,
+        +   d: 60000,
+        -   d: 100000,
+            db: [
+              90000,
+              '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            ],
+        +   f: 60000,
+        +   gecikmis: 60000,
+        -   f: 20000,
+        -   gecikmis: 100000,
+            kart: [
+              90000,
+        +     30000,
+        +     60000
+        -     70000,
+        -     20000
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 70000
+          2: 20000
+        acikTaksit: '2027-04-01:20000'
+        f: 20000
+        d: 100000
+        bakiye: 120000
+        gecikmis: 100000
+      actual:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 30000
+          2: 60000
+        acikTaksit: '2027-03-01:30000 2027-04-01:30000'
+        f: 60000
+        d: 60000
+        bakiye: 120000
+        gecikmis: 60000
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:316:10
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:131:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # (d2) B2 + geri ödeme 500: kart 900 / 700 / 200 (01.04 açık 200), F 200, D 1.000, bakiye 1.200, gecikmiş 1.000: {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bagsizPay":[0,0,0],"f":60000,"d":60000,"g":[],"bakiye":120000,"gecikmis":60000}
+    1..2
+not ok 5 - UD \#4586 — İŞ 2 KALAN: (d) geri ödemeli iade — geri ödenen kısım faturaya / karta düşmez
+  ---
+  duration_ms: 987.279162
+  type: 'suite'
+  location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:319:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UD \#4586 — İŞ 2 KALAN: (f) A ve K değişmez
+    # Subtest: (f1) A — kart ödenmiş, iade 300: kart 900 / 900 / 0, F 0, bakiye −300, gecikmiş 0
+    ok 1 - (f1) A — kart ödenmiş, iade 300: kart 900 / 900 / 0, F 0, bakiye −300, gecikmiş 0
+      ---
+      duration_ms: 494.192369
+      type: 'test'
+      ...
+    # (f1) A — kart ödenmiş, iade 300: kart 900 / 900 / 0, F 0, bakiye −300, gecikmiş 0: {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","bagsizPay":[0,0,0],"f":0,"d":null,"g":[],"bakiye":-30000,"gecikmis":0}
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (f2) K — açık 600, iade 300: kart 900 / 600 / 300 (01.04 açık), F 300, bakiye 300, gecikmiş 0
+    ok 2 - (f2) K — açık 600, iade 300: kart 900 / 600 / 300 (01.04 açık), F 300, bakiye 300, gecikmiş 0
+      ---
+      duration_ms: 494.647913
+      type: 'test'
+      ...
+    # (f2) K — açık 600, iade 300: kart 900 / 600 / 300 (01.04 açık), F 300, bakiye 300, gecikmiş 0: {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","bagsizPay":[0,30000,0],"f":30000,"d":null,"g":[],"bakiye":30000,"gecikmis":0}
+    1..2
+ok 6 - UD \#4586 — İŞ 2 KALAN: (f) A ve K değişmez
+  ---
+  duration_ms: 989.059794
+  type: 'suite'
+  ...
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UD \#4586 — İŞ 2 KALAN: (h) Düzenle / İptal / Sil
+    # Subtest: (h1) B2 iadesi Düzenle 3 → 2: kart 900 / 900 / 0, F 0, D 1.000, bakiye 1.000, gecikmiş 1.000; işaret yerinde
+    not ok 1 - (h1) B2 iadesi Düzenle 3 → 2: kart 900 / 900 / 0, F 0, D 1.000, bakiye 1.000, gecikmiş 1.000; işaret yerinde
+      ---
+      duration_ms: 515.236447
+      type: 'test'
+      location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:128:39'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bagsizPay":[0,0,0],"f":60000,"d":40000,"g":[],"bakiye":100000,"gecikmis":40000}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-03-01:30000 2027-04-01:30000',
+        -   acikTaksit: '',
+            bakiye: 100000,
+        +   d: 40000,
+        -   d: 100000,
+            db: [
+              90000,
+              '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            ],
+        +   f: 60000,
+        +   gecikmis: 40000,
+        -   f: 0,
+        -   gecikmis: 100000,
+            kart: [
+              90000,
+        +     30000,
+        +     60000
+        -     90000,
+        -     0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        acikTaksit: ''
+        f: 0
+        d: 100000
+        bakiye: 100000
+        gecikmis: 100000
+      actual:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 30000
+          2: 60000
+        acikTaksit: '2027-03-01:30000 2027-04-01:30000'
+        f: 60000
+        d: 40000
+        bakiye: 100000
+        gecikmis: 40000
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:316:10
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:131:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # (h1) B2 iadesi Düzenle 3 → 2: kart 900 / 900 / 0, F 0, D 1.000, bakiye 1.000, gecikmiş 1.000; işaret yerinde: {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bagsizPay":[0,0,0],"f":60000,"d":40000,"g":[],"bakiye":100000,"gecikmis":40000}
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (h2) K2 iadesi Düzenle 1 → 3: B2'nin sayıları (kart 900 / 900 / 0, F 0, D 700, gecikmiş 700)
+    not ok 2 - (h2) K2 iadesi Düzenle 1 → 3: B2'nin sayıları (kart 900 / 900 / 0, F 0, D 700, gecikmiş 700)
+      ---
+      duration_ms: 494.769729
+      type: 'test'
+      location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:128:39'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","bagsizPay":[0,0],"f":30000,"d":40000,"g":[],"bakiye":70000,"gecikmis":40000}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-04-01:30000',
+        -   acikTaksit: '',
+            bakiye: 70000,
+        +   d: 40000,
+        -   d: 70000,
+            db: [
+        +     60000,
+        +     '2027-02-01:30000 2027-04-01:30000'
+        -     90000,
+        -     '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            ],
+        +   f: 30000,
+        +   gecikmis: 40000,
+        -   f: 0,
+        -   gecikmis: 70000,
+            kart: [
+        +     60000,
+        +     30000,
+        +     30000
+        -     90000,
+        -     90000,
+        -     0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        acikTaksit: ''
+        f: 0
+        d: 70000
+        bakiye: 70000
+        gecikmis: 70000
+      actual:
+        db:
+          0: 60000
+          1: '2027-02-01:30000 2027-04-01:30000'
+        kart:
+          0: 60000
+          1: 30000
+          2: 30000
+        acikTaksit: '2027-04-01:30000'
+        f: 30000
+        d: 40000
+        bakiye: 70000
+        gecikmis: 40000
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:316:10
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:131:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # (h2) K2 iadesi Düzenle 1 → 3: B2'nin sayıları (kart 900 / 900 / 0, F 0, D 700, gecikmiş 700): {"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","bagsizPay":[0,0],"f":30000,"d":40000,"g":[],"bakiye":70000,"gecikmis":40000}
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (h3) B2 iadesi İptal: kart 900 / 300 / 600, F 600, D 1.000, bakiye 1.600, gecikmiş 1.000
+    ok 3 - (h3) B2 iadesi İptal: kart 900 / 300 / 600, F 600, D 1.000, bakiye 1.600, gecikmiş 1.000
+      ---
+      duration_ms: 490.289846
+      type: 'test'
+      ...
+    # (h3) B2 iadesi İptal: kart 900 / 300 / 600, F 600, D 1.000, bakiye 1.600, gecikmiş 1.000: {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bagsizPay":[0,0,0],"f":60000,"d":100000,"g":[],"bakiye":160000,"gecikmis":100000}
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (h4) B2 iadesi iptal edilip yeniden yazılır: B2'nin sayıları
+    not ok 4 - (h4) B2 iadesi iptal edilip yeniden yazılır: B2'nin sayıları
+      ---
+      duration_ms: 559.803825
+      type: 'test'
+      location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:128:39'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","bagsizPay":[0,0],"f":30000,"d":40000,"g":[],"bakiye":70000,"gecikmis":40000}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-04-01:30000',
+        -   acikTaksit: '',
+            bakiye: 70000,
+        +   d: 40000,
+        -   d: 70000,
+            db: [
+        +     60000,
+        +     '2027-02-01:30000 2027-04-01:30000'
+        -     90000,
+        -     '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            ],
+        +   f: 30000,
+        +   gecikmis: 40000,
+        -   f: 0,
+        -   gecikmis: 70000,
+            kart: [
+        +     60000,
+        +     30000,
+        +     30000
+        -     90000,
+        -     90000,
+        -     0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        acikTaksit: ''
+        f: 0
+        d: 70000
+        bakiye: 70000
+        gecikmis: 70000
+      actual:
+        db:
+          0: 60000
+          1: '2027-02-01:30000 2027-04-01:30000'
+        kart:
+          0: 60000
+          1: 30000
+          2: 30000
+        acikTaksit: '2027-04-01:30000'
+        f: 30000
+        d: 40000
+        bakiye: 70000
+        gecikmis: 40000
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:316:10
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:131:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # (h4) B2 iadesi iptal edilip yeniden yazılır: B2'nin sayıları: {"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","bagsizPay":[0,0],"f":30000,"d":40000,"g":[],"bakiye":70000,"gecikmis":40000}
+    1..4
+not ok 7 - UD \#4586 — İŞ 2 KALAN: (h) Düzenle / İptal / Sil
+  ---
+  duration_ms: 2060.567245
+  type: 'suite'
+  location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:347:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UD \#4586 — İŞ 2 KALAN: (i) açılış onarımı — yeniden açılışta kart ve sayılar değişmez
+    # Subtest: (i) B2: yeniden açılıştan sonra aynı sayılar
+    not ok 1 - (i) B2: yeniden açılıştan sonra aynı sayılar
+      ---
+      duration_ms: 575.897244
+      type: 'test'
+      location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:385:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        açılıştan önce: {"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":40000,"bakiye":70000,"gecikmis":40000}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-04-01:30000',
+        -   acikTaksit: '',
+            bakiye: 70000,
+        +   d: 40000,
+        -   d: 70000,
+            db: [
+        +     60000,
+        +     '2027-02-01:30000 2027-04-01:30000'
+        -     90000,
+        -     '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            ],
+        +   f: 30000,
+        +   gecikmis: 40000,
+        -   f: 0,
+        -   gecikmis: 70000,
+            kart: [
+        +     60000,
+        +     30000,
+        +     30000
+        -     90000,
+        -     90000,
+        -     0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        acikTaksit: ''
+        f: 0
+        d: 70000
+        bakiye: 70000
+        gecikmis: 70000
+      actual:
+        db:
+          0: 60000
+          1: '2027-02-01:30000 2027-04-01:30000'
+        kart:
+          0: 60000
+          1: 30000
+          2: 30000
+        acikTaksit: '2027-04-01:30000'
+        f: 30000
+        d: 40000
+        bakiye: 70000
+        gecikmis: 40000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:402:18)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # önce {"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":40000,"bakiye":70000,"gecikmis":40000} · sonra {"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":40000,"bakiye":70000,"gecikmis":40000}
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (i) d2 (geri ödeme 500): yeniden açılıştan sonra aynı sayılar
+    not ok 2 - (i) d2 (geri ödeme 500): yeniden açılıştan sonra aynı sayılar
+      ---
+      duration_ms: 590.26418
+      type: 'test'
+      location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:385:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        açılıştan önce: {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":60000,"bakiye":120000,"gecikmis":60000}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-03-01:30000 2027-04-01:30000',
+        -   acikTaksit: '2027-04-01:20000',
+            bakiye: 120000,
+        +   d: 60000,
+        -   d: 100000,
+            db: [
+              90000,
+              '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            ],
+        +   f: 60000,
+        +   gecikmis: 60000,
+        -   f: 20000,
+        -   gecikmis: 100000,
+            kart: [
+              90000,
+        +     30000,
+        +     60000
+        -     70000,
+        -     20000
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 70000
+          2: 20000
+        acikTaksit: '2027-04-01:20000'
+        f: 20000
+        d: 100000
+        bakiye: 120000
+        gecikmis: 100000
+      actual:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 30000
+          2: 60000
+        acikTaksit: '2027-03-01:30000 2027-04-01:30000'
+        f: 60000
+        d: 60000
+        bakiye: 120000
+        gecikmis: 60000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:402:18)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # önce {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":60000,"bakiye":120000,"gecikmis":60000} · sonra {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":60000,"bakiye":120000,"gecikmis":60000}
+    1..2
+not ok 8 - UD \#4586 — İŞ 2 KALAN: (i) açılış onarımı — yeniden açılışta kart ve sayılar değişmez
+  ---
+  duration_ms: 1166.514813
+  type: 'suite'
+  location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:380:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UD \#4586 — İŞ 2 KALAN: (p) kartın kendi tahsilatı kilitten sonra — iadeden önce / sonra
+    # Subtest: (p1) K + 12.01 kart tahsilatı 300 iadeden ÖNCE: kart 900 / 900 / 0, F 0, bakiye 0
+    ok 1 - (p1) K + 12.01 kart tahsilatı 300 iadeden ÖNCE: kart 900 / 900 / 0, F 0, bakiye 0
+      ---
+      duration_ms: 512.489395
+      type: 'test'
+      ...
+    # (p1) K + 12.01 kart tahsilatı 300 iadeden ÖNCE: kart 900 / 900 / 0, F 0, bakiye 0: {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","bagsizPay":[0,0,30000],"f":0,"d":null,"g":[],"bakiye":0,"gecikmis":0}
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (p2) K + 12.01 kart tahsilatı 300 iadeden SONRA: kart 900 / 900 / 0, F 0, bakiye 0
+    ok 2 - (p2) K + 12.01 kart tahsilatı 300 iadeden SONRA: kart 900 / 900 / 0, F 0, bakiye 0
+      ---
+      duration_ms: 470.171037
+      type: 'test'
+      ...
+    # (p2) K + 12.01 kart tahsilatı 300 iadeden SONRA: kart 900 / 900 / 0, F 0, bakiye 0: {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","bagsizPay":[0,0,30000],"f":0,"d":null,"g":[],"bakiye":0,"gecikmis":0}
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (p3) B + 12.01 kart tahsilatı 300 iadeden ÖNCE: kart 900 / 900 / 0, F 0, bakiye −600
+    not ok 3 - (p3) B + 12.01 kart tahsilatı 300 iadeden ÖNCE: kart 900 / 900 / 0, F 0, bakiye −600
+      ---
+      duration_ms: 464.070851
+      type: 'test'
+      location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:128:39'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"db":[60000,"2027-02-01:30000 2027-03-01:30000"],"kart":[60000,60000,0],"acikTaksit":"","bagsizPay":[0,0],"f":0,"d":null,"g":[],"bakiye":-60000,"gecikmis":0}
+        + actual - expected
+        
+          {
+            acikTaksit: '',
+            bakiye: -60000,
+            db: [
+        +     60000,
+        +     '2027-02-01:30000 2027-03-01:30000'
+        -     90000,
+        -     '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            ],
+            f: 0,
+            gecikmis: 0,
+            kart: [
+        +     60000,
+        +     60000,
+        -     90000,
+        -     90000,
+              0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        acikTaksit: ''
+        f: 0
+        bakiye: -60000
+        gecikmis: 0
+      actual:
+        db:
+          0: 60000
+          1: '2027-02-01:30000 2027-03-01:30000'
+        kart:
+          0: 60000
+          1: 60000
+          2: 0
+        acikTaksit: ''
+        f: 0
+        bakiye: -60000
+        gecikmis: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:316:10
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:131:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # (p3) B + 12.01 kart tahsilatı 300 iadeden ÖNCE: kart 900 / 900 / 0, F 0, bakiye −600: {"db":[60000,"2027-02-01:30000 2027-03-01:30000"],"kart":[60000,60000,0],"acikTaksit":"","bagsizPay":[0,0],"f":0,"d":null,"g":[],"bakiye":-60000,"gecikmis":0}
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (p4) B + iadeden SONRA 12.01 kart tahsilatı 300: kart 900 / 900 / 0, F 0, bakiye −600 (fazla avans)
+    not ok 4 - (p4) B + iadeden SONRA 12.01 kart tahsilatı 300: kart 900 / 900 / 0, F 0, bakiye −600 (fazla avans)
+      ---
+      duration_ms: 467.350337
+      type: 'test'
+      location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:128:39'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,60000,0],"acikTaksit":"","bagsizPay":[0,0],"f":0,"d":null,"g":[],"bakiye":-60000,"gecikmis":0}
+        + actual - expected
+        
+          {
+            acikTaksit: '',
+            bakiye: -60000,
+            db: [
+        +     60000,
+        +     '2027-02-01:30000 2027-04-01:30000'
+        -     90000,
+        -     '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            ],
+            f: 0,
+            gecikmis: 0,
+            kart: [
+        +     60000,
+        +     60000,
+        -     90000,
+        -     90000,
+              0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        acikTaksit: ''
+        f: 0
+        bakiye: -60000
+        gecikmis: 0
+      actual:
+        db:
+          0: 60000
+          1: '2027-02-01:30000 2027-04-01:30000'
+        kart:
+          0: 60000
+          1: 60000
+          2: 0
+        acikTaksit: ''
+        f: 0
+        bakiye: -60000
+        gecikmis: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:316:10
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:131:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # kapalı karta 12.01 tahsilatı: 200
+    # (p4) B + iadeden SONRA 12.01 kart tahsilatı 300: kart 900 / 900 / 0, F 0, bakiye −600 (fazla avans): {"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,60000,0],"acikTaksit":"","bagsizPay":[0,0],"f":0,"d":null,"g":[],"bakiye":-60000,"gecikmis":0}
+    1..4
+not ok 9 - UD \#4586 — İŞ 2 KALAN: (p) kartın kendi tahsilatı kilitten sonra — iadeden önce / sonra
+  ---
+  duration_ms: 1914.474798
+  type: 'suite'
+  location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:418:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UD \#4586 — İŞ 2 KALAN: (k) 2.5.1 verisi + 2.5.2'de yazılan açığı aşan iade
+    # Subtest: (k) 2.5.1 kurdu (B2 iadesiz) → 2.5.2'de iade 900: kart 900 / 900 / 0, F 0, D 700, gecikmiş 700
+    not ok 1 - (k) 2.5.1 kurdu (B2 iadesiz) → 2.5.2'de iade 900: kart 900 / 900 / 0, F 0, D 700, gecikmiş 700
+      ---
+      duration_ms: 561.661729
+      type: 'test'
+      location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:449:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":40000,"bakiye":70000,"gecikmis":40000}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-04-01:30000',
+        -   acikTaksit: '',
+            bakiye: 70000,
+        +   d: 40000,
+        -   d: 70000,
+            db: [
+        +     60000,
+        +     '2027-02-01:30000 2027-04-01:30000'
+        -     90000,
+        -     '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            ],
+        +   f: 30000,
+        +   gecikmis: 40000,
+        -   f: 0,
+        -   gecikmis: 70000,
+            kart: [
+        +     60000,
+        +     30000,
+        +     30000
+        -     90000,
+        -     90000,
+        -     0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        db:
+          0: 90000
+          1: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        acikTaksit: ''
+        f: 0
+        d: 70000
+        bakiye: 70000
+        gecikmis: 70000
+      actual:
+        db:
+          0: 60000
+          1: '2027-02-01:30000 2027-04-01:30000'
+        kart:
+          0: 60000
+          1: 30000
+          2: 30000
+        acikTaksit: '2027-04-01:30000'
+        f: 30000
+        d: 40000
+        bakiye: 70000
+        gecikmis: 40000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:468:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"db":[60000,"2027-02-01:30000 2027-04-01:30000"],"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":40000,"bakiye":70000,"gecikmis":40000}
+    1..1
+not ok 10 - UD \#4586 — İŞ 2 KALAN: (k) 2.5.1 verisi + 2.5.2'de yazılan açığı aşan iade
+  ---
+  duration_ms: 561.974259
+  type: 'suite'
+  location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:448:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:19867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UD \#4586 — İŞ 2 KALAN: (j) devirli = devirsiz (B — başka borç yok)
+    # Subtest: (j) B: devirli ve devirsiz dosyada kart 900 / 900 / 0, açık taksit yok, bakiye −300, gecikmiş 0
+    not ok 1 - (j) B: devirli ve devirsiz dosyada kart 900 / 900 / 0, açık taksit yok, bakiye −300, gecikmiş 0
+      ---
+      duration_ms: 1933.611674
+      type: 'test'
+      location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:485:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz: {"devirsiz":{"kart":[60000,60000,0],"taksit":"2027-02-01:30000 2027-04-01:30000","acikTaksit":"","bakiye":-30000,"gecikmis":0},"devirli":{"kart":[90000,90000,0],"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"","bakiye":-30000,"gecikmis":0}}
+        + actual - expected
+        
+          {
+            acikTaksit: '',
+            bakiye: -30000,
+            gecikmis: 0,
+            kart: [
+        +     90000,
+        +     90000,
+        -     60000,
+        -     60000,
+              0
+            ],
+        +   taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        -   taksit: '2027-02-01:30000 2027-04-01:30000'
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        kart:
+          0: 60000
+          1: 60000
+          2: 0
+        taksit: '2027-02-01:30000 2027-04-01:30000'
+        acikTaksit: ''
+        bakiye: -30000
+        gecikmis: 0
+      actual:
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        acikTaksit: ''
+        bakiye: -30000
+        gecikmis: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:513:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"devirsiz":{"kart":[60000,60000,0],"taksit":"2027-02-01:30000 2027-04-01:30000","acikTaksit":"","bakiye":-30000,"gecikmis":0},"devirli":{"kart":[90000,90000,0],"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"","bakiye":-30000,"gecikmis":0}}
+    1..1
+not ok 11 - UD \#4586 — İŞ 2 KALAN: (j) devirli = devirsiz (B — başka borç yok)
+  ---
+  duration_ms: 1933.922006
+  type: 'suite'
+  location: '/root/destek-ortam/ud4586b/eski-taban/test/ud4586b-iade-kart-252.test.mjs:484:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..11
+# tests 29
+# suites 11
+# pass 11
+# fail 18
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16798.697718

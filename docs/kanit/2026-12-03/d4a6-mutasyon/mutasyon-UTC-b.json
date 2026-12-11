@@ -1,0 +1,251 @@
+{
+ "tz": "UTC",
+ "sonuc": [
+  {
+   "mutant": "M15",
+   "ad": "göç 63 atlanır (vat_invoice_openings yok)",
+   "dosya": "server/lib/migrations.mjs",
+   "testler": [
+    "test/devir-d4a6-kdv-ozeti.test.mjs",
+    "test/devir-d4a6-v251-zincir.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 11,
+   "pass": 1,
+   "fail": 10,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "kuru koşu ve takaslı devir biter ('done'; ölçüm şartı atlanmadan)",
+    "yeni yıl dosyası: iki alış faturasının KDV satırları devir izli (A-12 bir oran, A-13 iki oran); devirsiz dosyada tablo boş",
+    "KDV Özeti (Ocak): satırlar, TOPLAM satırları ve özet devirli = devirsiz",
+    "KDV Özeti (Şubat): satırlar, TOPLAM satırları ve özet devirli = devirsiz",
+    "KDV Özeti (Yıl): satırlar, TOPLAM satırları ve özet devirli = devirsiz",
+    "KDV Özeti (ay ortası): satırlar, TOPLAM satırları ve özet devirli = devirsiz"
+   ],
+   "sn": 6.3
+  },
+  {
+   "mutant": "M16",
+   "ad": "devir KDV Özeti detayını yazmaz",
+   "dosya": "server/lib/devir/apply.mjs",
+   "testler": [
+    "test/devir-d4a6-kdv-ozeti.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 8,
+   "pass": 3,
+   "fail": 5,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "yeni yıl dosyası: iki alış faturasının KDV satırları devir izli (A-12 bir oran, A-13 iki oran); devirsiz dosyada tablo boş",
+    "KDV Özeti (Ocak): satırlar, TOPLAM satırları ve özet devirli = devirsiz",
+    "KDV Özeti (Şubat): satırlar, TOPLAM satırları ve özet devirli = devirsiz",
+    "KDV Özeti (Yıl): satırlar, TOPLAM satırları ve özet devirli = devirsiz",
+    "KDV Özeti (ay ortası): satırlar, TOPLAM satırları ve özet devirli = devirsiz"
+   ],
+   "sn": 3.9
+  },
+  {
+   "mutant": "M17",
+   "ad": "KDV Özeti devir detayını okumaz",
+   "dosya": "server/routes/report-center.mjs",
+   "testler": [
+    "test/devir-d4a6-kdv-ozeti.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 8,
+   "pass": 4,
+   "fail": 4,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "KDV Özeti (Ocak): satırlar, TOPLAM satırları ve özet devirli = devirsiz",
+    "KDV Özeti (Şubat): satırlar, TOPLAM satırları ve özet devirli = devirsiz",
+    "KDV Özeti (Yıl): satırlar, TOPLAM satırları ve özet devirli = devirsiz",
+    "KDV Özeti (ay ortası): satırlar, TOPLAM satırları ve özet devirli = devirsiz"
+   ],
+   "sn": 3.9
+  },
+  {
+   "mutant": "M18",
+   "ad": "Devir Denetimi Tutmadı farkları yazmaz",
+   "dosya": "server/lib/devir/iletiler.mjs",
+   "testler": [
+    "test/devir-d4a6-iletiler.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 8,
+   "pass": 5,
+   "fail": 3,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "canlı YEŞİL: NE OLDU'da ilk 3 fark (+ 've 1 fark daha'); Mutabakat Testi adımı YOK; gidilecek yer Devir Raporu",
+    "canlı KIRMIZI: Mutabakat Testi adımı canlının kırmızı maddeleriyle; gidilecek yer Mutabakat Testi",
+    "NE OLDU: 100 Kasa beklenen 50,00 / bulunan 51,00; Mutabakat Testi adımı yok; canlının Mutabakat'ı ölçüldü (kırmızısız)"
+   ],
+   "sn": 2.0
+  },
+  {
+   "mutant": "M19",
+   "ad": "canlı yeşilken de 'Mutabakat Testi'ni çalıştırın' der",
+   "dosya": "server/lib/devir/iletiler.mjs",
+   "testler": [
+    "test/devir-d4a6-iletiler.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 8,
+   "pass": 6,
+   "fail": 2,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "canlı YEŞİL: NE OLDU'da ilk 3 fark (+ 've 1 fark daha'); Mutabakat Testi adımı YOK; gidilecek yer Devir Raporu",
+    "NE OLDU: 100 Kasa beklenen 50,00 / bulunan 51,00; Mutabakat Testi adımı yok; canlının Mutabakat'ı ölçüldü (kırmızısız)"
+   ],
+   "sn": 2.0
+  },
+  {
+   "mutant": "M20",
+   "ad": "atanmamış banka iletisi eski metin",
+   "dosya": "server/lib/devir/iletiler.mjs",
+   "testler": [
+    "test/devir-d4b2-ileti.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 2,
+   "pass": 1,
+   "fail": 1,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "takas kataloğunun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'"
+   ],
+   "sn": 0.4
+  },
+  {
+   "mutant": "M21",
+   "ad": "kuyruk devrin şüpheli satırını kaydın gününde saymaz",
+   "dosya": "server/lib/obligation-input.mjs",
+   "testler": [
+    "test/devir-d4a6-v251-zincir.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 3,
+   "pass": 2,
+   "fail": 1,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "devirli dosya: yeni yılın Mutabakat'ı yeşil; okumalar devirsiz dosyayla AYNI"
+   ],
+   "sn": 3.8
+  },
+  {
+   "mutant": "M22",
+   "ad": "Tablodan Aktar devredilmiş yılı atlamaz",
+   "dosya": "server/routes/plans.mjs",
+   "testler": [
+    "test/devir-d4a6-tablodan-aktar.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 2,
+   "pass": 1,
+   "fail": 1,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "aktarım: ≤K satır nedeniyle atlanır (rapor), K+1 satır kart açar; veri tabanında yalnız bir kart ve onun borcu"
+   ],
+   "sn": 1.2
+  },
+  {
+   "mutant": "M23",
+   "ad": "devirle gelen 0 bakiyeli banka hesabına açılış yazılır",
+   "dosya": "server/lib/devir/kurallar.mjs",
+   "testler": [
+    "test/devir-d4a4-kilit-istisna.test.mjs"
+   ],
+   "cikis": 0,
+   "tests": 7,
+   "pass": 7,
+   "fail": 0,
+   "cancelled": 0,
+   "olduruldu": false,
+   "kirmizi": [],
+   "sn": 0.4
+  },
+  {
+   "mutant": "M24",
+   "ad": "işçi ön denetimin DURDURUR maddesinde durmaz",
+   "dosya": "server/lib/devir/devir-worker.mjs",
+   "testler": [
+    "test/devir-d4a4-kapi.test.mjs",
+    "test/devir-d4b2-ileti.test.mjs"
+   ],
+   "cikis": 0,
+   "tests": 4,
+   "pass": 4,
+   "fail": 0,
+   "cancelled": 0,
+   "olduruldu": false,
+   "kirmizi": [],
+   "sn": 4.4
+  },
+  {
+   "mutant": "M25",
+   "ad": "işçi tutmayan değişmezde durmaz",
+   "dosya": "server/lib/devir/devir-worker.mjs",
+   "testler": [
+    "test/devir-d4a6-iletiler.test.mjs",
+    "test/devir-d4a4-kapi.test.mjs"
+   ],
+   "cikis": 0,
+   "tests": 10,
+   "pass": 10,
+   "fail": 0,
+   "cancelled": 0,
+   "olduruldu": false,
+   "kirmizi": [],
+   "sn": 6.4
+  },
+  {
+   "mutant": "M26",
+   "ad": "tahsildeki evrağın asıl günü arşive yazılmaz",
+   "dosya": "server/lib/devir/apply.mjs",
+   "testler": [
+    "test/devir-d4a5-evrak.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 8,
+   "pass": 7,
+   "fail": 1,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "devirli = devirsiz (devirden hemen sonra): 101 / 101.01 / 101.02 / 102 / 120, carinin kartı, evrak durumları; Mutabakat yeşil"
+   ],
+   "sn": 4.4
+  },
+  {
+   "mutant": "M27",
+   "ad": "etiket arşiv gününü okumaz",
+   "dosya": "server/lib/bank/collections.mjs",
+   "testler": [
+    "test/devir-d4a5-evrak.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 8,
+   "pass": 7,
+   "fail": 1,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "devirli = devirsiz (devirden hemen sonra): 101 / 101.01 / 101.02 / 102 / 120, carinin kartı, evrak durumları; Mutabakat yeşil"
+   ],
+   "sn": 4.8
+  }
+ ]
+}

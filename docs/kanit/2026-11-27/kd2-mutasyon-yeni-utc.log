@@ -1,0 +1,26 @@
+temel (bozulmamış model): 266 test, 0 kırmızı
+aralık 345:366: 21 / 366 mutant
+KD2-01 S-T2-1: devir K sonrası mahsubun K öncesi karşı belgesini AYIRMAZ (Devir Raporu / ekstre) ÖLDÜ       (5/266 test kırmızı: test_ST21_bakiyesi_sifir_carinin_ayrilmis_kalemleri_susar, test_s136a_kd2_mahsup_k_oncesi_alis_devirli, test_s137a_kd2_mahsup_kismi …)
+KD2-01b S-T2-1: yeni yıl kuyruğu ayrılmış K durumunu hiç yüklemez              ÖLDÜ       (5/266 test kırmızı: test_ST21_devirsiz_es_mahsubu_K_kilidine_cekerse_m2_yakalar, test_s136a_kd2_mahsup_k_oncesi_alis_devirli, test_s137a_kd2_mahsup_kismi …)
+KD2-02 S-T2-1: devirsiz eş (ve yeni yıl) mahsubu K kilidine çeker (S24 = A'nın eski geniş okuması) ÖLDÜ       (6/266 test kırmızı: test_ST21_bakiyesi_sifir_carinin_ayrilmis_kalemleri_susar, test_ST21_devirsiz_es_mahsubu_K_kilidine_cekerse_m2_yakalar, test_s136a_kd2_mahsup_k_oncesi_alis_devirli …)
+KD2-03 S-T2-1: yeni yıl kuyruğu ayrılmış durumu mahsubun gününden önce de yükler (t itibarıyla okuma bozulur) ÖLDÜ       (1/266 test kırmızı: test_s138a_kd2_mahsup_k_oncesi_satis_devirli)
+KD2-04 S-KD-1: kural farkı yalnız TOPLAMDAN aranır (toplam 0 alt defter farkı devri durdurmaz) ÖLDÜ       (2/266 test kırmızı: test_KD4_S3_alt_defter_farki_ve_yeni_yila_dusen_fis_durdurur, test_SKD1_alt_defter_farki_durdurur_kilidi_ac_yeniden_kilitle_gecer)
+KD2-05 S-KD-1: alt defter farkı devri durdurmaz                                ÖLDÜ       (2/266 test kırmızı: test_KD4_S3_alt_defter_farki_ve_yeni_yila_dusen_fis_durdurur, test_SKD1_alt_defter_farki_durdurur_kilidi_ac_yeniden_kilitle_gecer)
+KD2-06 S-KD-2: kilit K'deyken fiş K+1'e yazılınca devir geçer                  ÖLDÜ       (2/266 test kırmızı: test_KD4_S3_alt_defter_farki_ve_yeni_yila_dusen_fis_durdurur, test_s139a_kd2_kilit_K_fis_yeni_yila)
+KD2-07 S-KD-2: kilit K'de ve fiş yazılmamışken 'fiş yeni yıla düşer' nedeni yazılmaz ÖLDÜ       (4/266 test kırmızı: test_KD4_S3_alt_defter_farki_ve_yeni_yila_dusen_fis_durdurur, test_s139a_kd2_kilit_K_fis_yeni_yila, test_s139b_kd2_kilit_tamamen_acilir …)
+KD2-08 S-KD-3: Excel kartının maddesi yükleme anının gününde (B5 geri)         ÖLDÜ       (6/266 test kırmızı: test_KD9_excel_yukleme_K_sonrasi_kayit_tarihiyle, test_SKD3_yukleme_ani_yok_sayilir, test_tohum_7 …)
+KD2-09 DEVİR NEDEN DURDU: ret ilk nedende kesilir (küme tek neden)             ÖLDÜ       (6/266 test kırmızı: test_KD4_S3_alt_defter_farki_ve_yeni_yila_dusen_fis_durdurur, test_ret_nedenleri_kumesi_durdurmayan_girmez, test_s139a_kd2_kilit_K_fis_yeni_yila …)
+KD2-10 DEVİR NEDEN DURDU: durdurmayan durum (eksi stok, Kesin Değil) ret kümesine girer ÖLDÜ       (4/266 test kırmızı: test_ret_nedenleri_kumesi_durdurmayan_girmez, test_s141_kd2_ret_nedenleri_kumesi, test_s24_devir_eksi_stok_kg9 …)
+KD2-11 S184: Devir Kapanışı yapılmamış hesapsız POS tahsilatı 519'a geçer      ÖLDÜ       (1/266 test kırmızı: test_s143a_kd2_hesapsiz_pos_devir_kapanissiz)
+KD2-12 S215: devirde 108.00 Hesabı Atanmamış kovası açılmaz                    ÖLDÜ       (3/266 test kırmızı: test_KD2_rastgele_tohum_ekleri, test_s143a_kd2_hesapsiz_pos_devir_kapanissiz, test_s143b_kd2_hesapsiz_pos_devir_kapanisli)
+KD2-13 §3 madde 6: aynı yılın ikinci devri geçer                               ÖLDÜ       (1/266 test kırmızı: test_s142_kd2_ayni_yil_ikinci_devir)
+KD2-14 §3 madde 6: devredilmiş yıldan önceki yılın devri geçer                 ÖLDÜ       (1/266 test kırmızı: test_s142_kd2_ayni_yil_ikinci_devir)
+KD2-15 Kilidi Aç: açılan dönemin donmuş satırları düşmez                       ÖLDÜ       (3/266 test kırmızı: test_KD2_8_kilit_ac_etkin_fisle_susar_ve_devir_tabani, test_SKD1_alt_defter_farki_durdurur_kilidi_ac_yeniden_kilitle_gecer, test_s139b_kd2_kilit_tamamen_acilir)
+KD2-16 Kilidi Aç: yeni yıl dosyasında kilit devir tabanının altına iner        ÖLDÜ       (1/266 test kırmızı: test_KD2_8_kilit_ac_etkin_fisle_susar_ve_devir_tabani)
+KD2-17 S-T2-1: m2 değişmezi mahsup gününü denetlemez                           ÖLDÜ       (1/266 test kırmızı: test_ST21_devirsiz_es_mahsubu_K_kilidine_cekerse_m2_yakalar)
+KD2-18 S-T2-1: bakiyesi 0 caride ayrılmış açık kalem susması yok               ÖLDÜ       (1/266 test kırmızı: test_ST21_bakiyesi_sifir_carinin_ayrilmis_kalemleri_susar)
+KD2-19 S184: hesapsız POS Hesabı Atanmamış kovası (modül) yazılmaz             ÖLDÜ       (3/266 test kırmızı: test_KD2_rastgele_tohum_ekleri, test_s143a_kd2_hesapsiz_pos_devir_kapanissiz, test_s143b_kd2_hesapsiz_pos_devir_kapanisli)
+KD2-20 §3 madde 6: Devri Geri Al devri kayıttan düşmez (yeniden devir 'yıl devredildi' reddi) ÖLDÜ       (3/266 test kırmızı: test_s133_kd_geri_al_yeniden_devir, test_s142_kd2_ayni_yil_ikinci_devir, test_KD23_geri_al_yeniden_devir_raporu_ayni)
+# tests 21
+# pass 21
+# fail 0

@@ -1,0 +1,8 @@
+GÖ işaretli adım 34; GÖ OLMAYAN 0
+
+# tests 34
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

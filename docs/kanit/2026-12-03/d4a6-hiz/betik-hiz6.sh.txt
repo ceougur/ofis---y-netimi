@@ -1,0 +1,36 @@
+#!/bin/bash
+# D4a TUR 6 — hız + devirsiz eşdeğerlik (ders 47, 52, 53 (a)); TUR 5'in hiz.sh'ından. Kullanım:
+#   OLCUM_PAROLA=… flock -x <scratchpad>/olcum.lock bash hiz6.sh hazirla <TZ> <sira>  → devirli 100 bin veri iki kodla (eski: tabanın kancasıyla 'zorla' — taban 100 bin veride kancasız takası
+#        geçemez; yeni: KANCASIZ 'takas'); ön izleme / kuru koşu / takas süreleri bu koşunun ölçümüdür.
+#   OLCUM_PAROLA=… flock -x <scratchpad>/olcum.lock bash hiz6.sh olc <TZ> <sira: eski-once|yeni-once>
+# Her ölçüm taze veri kopyasında; ölçümden hemen önce /proc/loadavg yazılır (1 dk yük > 2 → GEÇERSİZ). Eski kod v63 dosyasını açamadığından devirli okumalar her kodun KENDİ devirli dosyasında.
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+ESKI=/dev/shm/d4a6-eski/eski
+YENI=/dev/shm/d4a6-yeni/k2
+V=/dev/shm/d4a6-veri
+O=$S/d4a6/cikti/hiz
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+mkdir -p $O
+TZV=$2; SIRA=$3; TZA=$(echo $TZV | tr '/' '-')
+if [ "$SIRA" = eski-once ]; then KODLAR="eski yeni"; else KODLAR="yeni eski"; fi
+kok() { if [ $1 = eski ]; then echo $ESKI; else echo $YENI; fi; }
+if [ "$1" = hazirla ]; then
+  for kod in $KODLAR; do
+    if [ $kod = eski ]; then kip=zorla; else kip=takas; fi
+    rm -rf $V/hiz-devirli-$kod && mkdir -p $V/hiz-devirli-$kod/backups && cp -a $S/ana-kabul/temiz-100k/data $V/hiz-devirli-$kod/data || exit 1
+    echo "=== hazırla · $kod ($kip) · $TZV · yük $(cat /proc/loadavg)" | tee -a $O/calisma-$TZA.txt
+    TZ=$TZV timeout -k 5 1500 node --disable-warning=ExperimentalWarning $S/d4a6/betik/olc-sinif.mjs $(kok $kod) $V/hiz-devirli-$kod $O/devir-$kod-$TZA.json $kip > $O/devir-$kod-$TZA.log 2>&1
+    echo "çıkış $? · yük (sonda) $(cat /proc/loadavg)" | tee -a $O/calisma-$TZA.txt
+  done
+  exit 0
+fi
+olc() { # olc <tür> <kod> <kaynak veri> <şimdi>
+  local tur=$1 kod=$2 src=$3 nowt=$4
+  rm -rf $V/hiz-olcum && mkdir -p $V/hiz-olcum/backups && cp -a $src/data $V/hiz-olcum/data || exit 1
+  echo "=== $tur · $kod · $TZV · yük $(cat /proc/loadavg)" | tee -a $O/calisma-$TZA.txt
+  TZ=$TZV timeout -k 5 900 node --disable-warning=ExperimentalWarning $S/d4a6/betik/olc-esdeger6.mjs $(kok $kod) $V/hiz-olcum $nowt $O/$tur-$kod-$TZA.json > $O/$tur-$kod-$TZA.log 2>&1
+  echo "çıkış $? · yük (sonda) $(cat /proc/loadavg)" | tee -a $O/calisma-$TZA.txt
+}
+for kod in $KODLAR; do olc devirsiz $kod $S/ana-kabul/temiz-100k 2026-10-08T12:00:00+03:00; done
+for kod in $KODLAR; do olc devirli $kod $V/hiz-devirli-$kod 2027-01-10T12:00:00+03:00; done
+rm -rf $V/hiz-olcum

@@ -1,0 +1,38 @@
+{
+  "ad": "kta-hazir-mut-MK-4-UTC",
+  "komut": "node --test --test-reporter=tap test/devir-kta-ks362-tur.test.mjs test/devir-kta-v251.test.mjs test/devir-kta-yenile-geri-al.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1422 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-09T14:57:43.447Z",
+  "sure_sn": 5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 8,
+    "gecen": 7,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "KTA-HAZIR KS36-2 — devirde satırı yazılmamış (K bakiyesi 0) ama ≤K hareketli carinin türü yeni yılda değişmez › BS-12 (dosya sınırı): işaret yalnız tür değiştirme reddine bağlı — silme yolu kilit cümlesine ('… yönetici dönem kilidini açmalı' — devirli dosyada çıkmaz) düşmez",
+      "konum": "test/devir-kta-ks362-tur.test.mjs:116:3",
+      "hata": "devirli silme kilit cümlesine düştü: {\"status\":409,\"data\":{\"ok\":false,\"error\":\"Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari silinemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidini açmalı.\",\"code\":\"period-locked\",\"lockedUntil\":\"2026-12-31\"},\"code\":\"period-locked\",\"error\":\"Bu carinin 31 (beklenen period-locked, gelen period-locked)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/s/464153500745/scratchpad/kta-hazir/kanit-mut/2026-12-09/kta-hazir-mut-MK-4-UTC.log",
+  "klasor": "/dev/shm/kta-hazir-eski",
+  "ham_cikti_sha256": "79e0d67b68f212ac7a1c4d4f811443ae3f2589723caed2739e6138d8290969f9",
+  "ham_cikti_bayt": 13441
+}

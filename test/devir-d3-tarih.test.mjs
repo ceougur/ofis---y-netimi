@@ -13,6 +13,12 @@
 //     alışı + mahsup, sonra Aralık tahsilatı, kilitsiz dönemde) oluşur; plan: Kasım satışının 150'si ayrılır (açık kalem 150, vade 30.11), Aralık tahsilatının kalan 150'si AVANS — EK-1 M2 A gereği
 //     net satırda (Sadece Bakiyeyi Aktar: "Devir Bakiyesi" alacak 150; Borç ve Alacakları Aktar: Borç Toplamı 250 + Alacak Toplamı 400). Bakiye 0; satırlar yazılır (M12 "bakiye 0 → satır yok"
 //     açık kalem varken uygulanmaz); devirli = devirsiz.
+// 2.5.2 KİLİT TUR 4b-2 / 4b-3 — S-KS35-6 = A (KULLANICI 03.12.2026 14:12 UTC) + S-K3-1 = A (03.12.2026 03:57 UTC) + BM-SORU-15 (1) / (4) (S-K4B2-1 = A, S-K4B2-4 = A; KULLANICI
+// 05.12.2026 03:35 UTC, AYNEN: "önerini uygula"): kilitli dönemde (≤K) netleşmiş belge kilitten sonraki Mahsup Et'te yalnız KİLİT ANINDAKİ açığını alır; kesilen kısım bağsız ödeme
+// kalemi (vadesi mahsubun günü — o gün gecikmiş değil, sonra gecikmiş: S96 = A); devirli dosyada da aynı (≤K belge AYRILMAZ). Bu kararlarla değişen elle beklentiler (ders 40: kaynak
+// kullanıcı kararı, programa uydurulmadı): (a) program / devirli 01.01 250 · 16.01 250 · 17.01 250 (önce 400) · 29.01 400 · 01.02 550; ayırım hiç yok (önce 17.01'den sonra alış 150);
+// geriye dönük görünüm 250 · 250 · 250 · 400 · 550 (önce 400 · 400 · 400 · 400 · 550). (b) Kasım satışı K'de bağsız tahsilatla kapanmış → Ocak'taki Mahsup Et'in satış tarafı kesilir
+// (S-K3-1 = A): K'de açık kalem yok, ayırım yok → bakiyesi 0 carinin K satırı YOK (M12); yeni yılda alış mahsupla kapanır, kesilen 150 avans (devirli = devirsiz, bakiye −150 AYNI).
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { boot, must } from "./banka-210-ortak.mjs";
@@ -62,12 +68,12 @@ describe("D3 tur 5 — kâhin okuması (a): K sonrası mahsup kendi gününden i
   });
   after(() => ctx?.server.close());
 
-  it("devirsiz PROGRAM (cari kartının Gecikmiş Borç'u, o günün verisiyle) — elle: 250 · 250 · 400 · 400 · 550 (kâhinin (a) okumasıyla aynı)", () => {
-    assert.deepEqual(DAYS.map(day => seen[day].program), [25000, 25000, 40000, 40000, 55000]);
+  it("devirsiz PROGRAM (cari kartının Gecikmiş Borç'u, o günün verisiyle) — elle (S-KS35-6 = A, BM-SORU-15 (1)): 250 · 250 · 250 · 400 · 550", () => {
+    assert.deepEqual(DAYS.map(day => seen[day].program), [25000, 25000, 25000, 40000, 55000]);
     assert.deepEqual(DAYS.map(day => seen[day].bakiye), [25000, 55000, 55000, 55000, 55000]);
   });
 
-  it("o gün hazırlanan ön izlemenin DEVİRLİ eşdeğeri = devirsiz program, TARİH TARİH; mahsuptan önce ayırım YOK (alış satışı netler), mahsuptan sonra alış 150 ayrılır", () => {
+  it("o gün hazırlanan ön izlemenin DEVİRLİ eşdeğeri = devirsiz program, TARİH TARİH; alış K'de satışı netler, mahsuptan sonra da AYRILMAZ (BM-SORU-15 (4))", () => {
     assert.ok(planModule, "D3 devir planı modülü yok (eski kod)");
     for (const day of DAYS) {
       assert.equal(seen[day].out.devirli, seen[day].program, `${day} devirli = devirsiz program`);
@@ -76,16 +82,17 @@ describe("D3 tur 5 — kâhin okuması (a): K sonrası mahsup kendi gününden i
     const open = day => seen[day].row.satirlar.filter(item => item.tur === "acik-kalem").map(item => [item.yon, item.tutarMinor, item.vade]);
     assert.deepEqual(open("2027-01-01"), [["debt", 25000, "2026-12-20"]]);
     assert.deepEqual(open("2027-01-16"), [["debt", 25000, "2026-12-20"]]);
-    assert.deepEqual(open("2027-01-17"), [["credit", 15000, "2026-12-03"], ["debt", 40000, "2026-12-20"]]);
-    assert.deepEqual(DAYS.map(day => seen[day].ayirim.map(item => [item.tur, item.tutarMinor])), [[], [], [["yeni-yila-ayrildi", 15000]], [["yeni-yila-ayrildi", 15000]], [["yeni-yila-ayrildi", 15000]]]);
+    assert.deepEqual(open("2027-01-17"), [["debt", 25000, "2026-12-20"]]);
+    assert.deepEqual(open("2027-02-01"), [["debt", 25000, "2026-12-20"]]);
+    assert.deepEqual(DAYS.map(day => seen[day].ayirim.map(item => [item.tur, item.tutarMinor])), [[], [], [], [], []]);
     assert.ok(DAYS.every(day => seen[day].row.kBakiyeMinor === 25000), "K bakiyesi her gün 250");
   });
 
-  it("GERİYE DÖNÜK görünüm (bütün veriyle, geçmiş günün gecikmişi): Mahsup Et tarihten bağımsız 0. adım → devirsiz = devirli = 400 · 400 · 400 · 400 · 550; programda ileri tarihli Mahsup Et girilemez", async () => {
+  it("GERİYE DÖNÜK görünüm (bütün veriyle, geçmiş günün gecikmişi): devirsiz = devirli = 250 · 250 · 250 · 400 · 550 (kesilen 150'nin vadesi 17.01 — BM-SORU-15); programda ileri tarihli Mahsup Et girilemez", async () => {
     assert.ok(planModule, "D3 devir planı modülü yok (eski kod)");
     const eq = fixture.createEquivalence(ctx.store);
     const outs = eq.compare(ids.t1, seen["2027-02-01"].row, K, DAYS, { redirect: true });
-    assert.deepEqual(outs.map(out => [out.devirsiz, out.devirli]), [[40000, 40000], [40000, 40000], [40000, 40000], [40000, 40000], [55000, 55000]]);
+    assert.deepEqual(outs.map(out => [out.devirsiz, out.devirli]), [[25000, 25000], [25000, 25000], [25000, 25000], [40000, 40000], [55000, 55000]]);
     const future = await api.post(`/api/workspace/invoices/${ids.j}/offsets`, { counterType: "invoice", counterId: ids.a, amount: "1", date: "2027-02-02" });
     assert.deepEqual([future.status, future.code], [400, "date-future"], JSON.stringify(future.data));
   });
@@ -126,16 +133,17 @@ describe("D3 tur 5 — kâhin okuması (b): bakiyesi 0 caride S-T2-1 ayırmasıy
     assert.match(String(refused.error || refused.data?.error || ""), /açık tutarını \(0,00 TL\) aşamaz|karşı yöndeki faturası olmalı/);
   });
 
-  it("plan (elle): K bakiyesi 0; Kasım satışının 150'si ayrılır (açık kalem 150, vade 30.11); avans 150 net satırda (EK-1 M2 A); iki seçenekte satırlar", () => {
+  it("plan (elle; S-K3-1 = A + BM-SORU-15 (4)): K bakiyesi 0; Kasım satışı K'de kapanmış → ayrılmaz; açık kalem yok → iki seçenekte satır yok (M12)", () => {
     assert.ok(planModule, "D3 devir planı modülü yok (eski kod)");
     assert.equal(job.state, "done", JSON.stringify(job.error));
     const row = j => j.result.plan.newYear.cariler.find(item => item.cari === ids.z);
     assert.equal(row(job).kBakiyeMinor, 0);
     const lines = j => row(j).satirlar.map(item => [item.tur, item.yon, item.tutarMinor, item.vade || ""]);
-    assert.deepEqual(lines(job), [["borc-toplami", "debt", 25000, ""], ["alacak-toplami", "credit", 40000, ""], ["acik-kalem", "debt", 15000, "2026-11-30"]]);
-    assert.deepEqual(lines(other), [["devir-bakiyesi", "credit", 15000, ""], ["acik-kalem", "debt", 15000, "2026-11-30"]]);
-    assert.deepEqual([row(job).netMinor, row(other).netMinor], [-15000, -15000]);
-    assert.deepEqual(job.result.plan.newYear.mahsupAyirmalari.map(item => [item.tur, item.tutarMinor]), [["yeni-yila-ayrildi", 15000]]);
+    // Önce (S-T2-1 = B, 4b-2 öncesi): Borç Toplamı 250 + Alacak Toplamı 400 + açık kalem 150 / Devir Bakiyesi alacak 150 + açık kalem 150; ayırım 150.
+    assert.deepEqual(lines(job), []);
+    assert.deepEqual(lines(other), []);
+    assert.deepEqual([row(job).netMinor, row(other).netMinor], [0, 0]);
+    assert.deepEqual(job.result.plan.newYear.mahsupAyirmalari.map(item => [item.tur, item.tutarMinor]), []);
     assert.equal(row(job).satirlar.reduce((sum, item) => sum + (item.yon === "debt" ? item.tutarMinor : -item.tutarMinor), 0), 0, "satırların toplamı = K bakiyesi 0");
   });
 

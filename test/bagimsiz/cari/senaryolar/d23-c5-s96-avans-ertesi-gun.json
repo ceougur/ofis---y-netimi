@@ -6,7 +6,7 @@
  "elleBeklenen": {
   "k1:takvim:hareket:v0o": {"amount": 40000, "dueDate": "2026-06-15", "direction": "in", "label": "Tahsil Edilecek Borç", "state": "overdue", "days": -1, "cari": "V0", "person": "Vedat Bugün"},
   "k1:cari:V0:gecikmis": 40000,
-  "k1:takvim:hareket:v1o": {"amount": 20000, "dueDate": "2026-06-10", "direction": "in", "label": "Tahsil Edilecek Borç", "state": "overdue", "days": -6, "cari": "V1", "person": "Volkan Avans"},
+  "k1:takvim:hareket:v1o": {"amount": 20000, "dueDate": "2026-06-10", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "overdue", "days": -6, "cari": "V1", "person": "Volkan Avans"},
   "k1:cari:V1:gecikmis": 20000,
   "k1:projeksiyon:hareket:v0o": {"amount": 40000, "date": "2026-06-15", "direction": "in"},
   "k1:takvim:cariKalemSayisi": 5

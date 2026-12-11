@@ -1,0 +1,44 @@
+u140-kayit-tarihi-k1 [UTC] öz denetim TAMAM · AYNI 21 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 33 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+    bil_K ana:120 → SINIFLANMADI · program 50000 · kâhin 0
+    bil_K ana:519 → SINIFLANMADI · program -50000 · kâhin 0
+    bil_K cari:C2 → SINIFLANMADI · program 50000 · kâhin 0
+    devir arsiv:120|C2 → SINIFLANMADI · program 50000 · kâhin 0
+    devir arsiv:519 → SINIFLANMADI · program -50000 · kâhin 0
+    devir arsiv_ana:120 → SINIFLANMADI · program 50000 · kâhin 0
+    devir arsiv_ana:519 → SINIFLANMADI · program -50000 · kâhin 0
+    devir yeni:120|C2 → SINIFLANMADI · program 50000 · kâhin 0
+    devir yeni:519 → SINIFLANMADI · program -50000 · kâhin 0
+    devir yeni_ana:120 → SINIFLANMADI · program 50000 · kâhin 0
+    devir yeni_ana:519 → SINIFLANMADI · program -50000 · kâhin 0
+    devir cari_bakiye:C2 → SINIFLANMADI · program 50000 · kâhin 0
+    devir cari_net:C2 → SINIFLANMADI · program 50000 · kâhin 0
+    devir ekstre_cariler:küme → SINIFLANMADI · program ["C2"] · kâhin []
+    devir ekstre_toplam:C2 → SINIFLANMADI · program {"Borç Toplamı": 50000} · kâhin {}
+    devir ekstre_satirlar:C2 → SINIFLANMADI · program [["2027-01-01", 50000, 0, null, 50000]] · kâhin []
+    devir ekstre_aciklama:C2 → SINIFLANMADI · program ["Devir — Borç Toplamı"] · kâhin []
+    devir kart_var:EX3 → SINIFLANMADI · program true · kâhin false
+    devir@sadece_bakiye arsiv:120|C2 → SINIFLANMADI · program 50000 · kâhin 0
+    devir@sadece_bakiye arsiv:519 → SINIFLANMADI · program -50000 · kâhin 0
+    devir@sadece_bakiye arsiv_ana:120 → SINIFLANMADI · program 50000 · kâhin 0
+    devir@sadece_bakiye arsiv_ana:519 → SINIFLANMADI · program -50000 · kâhin 0
+    devir@sadece_bakiye yeni:120|C2 → SINIFLANMADI · program 50000 · kâhin 0
+    devir@sadece_bakiye yeni:519 → SINIFLANMADI · program -50000 · kâhin 0
+    devir@sadece_bakiye yeni_ana:120 → SINIFLANMADI · program 50000 · kâhin 0
+    devir@sadece_bakiye yeni_ana:519 → SINIFLANMADI · program -50000 · kâhin 0
+    devir@sadece_bakiye cari_bakiye:C2 → SINIFLANMADI · program 50000 · kâhin 0
+    devir@sadece_bakiye cari_net:C2 → SINIFLANMADI · program 50000 · kâhin 0
+    devir@sadece_bakiye ekstre_cariler:küme → SINIFLANMADI · program ["C2"] · kâhin []
+    devir@sadece_bakiye ekstre_toplam:C2 → SINIFLANMADI · program {"Devir Bakiyesi": 50000} · kâhin {}
+    devir@sadece_bakiye ekstre_satirlar:C2 → SINIFLANMADI · program [["2027-01-01", 50000, 0, null, 50000]] · kâhin []
+    devir@sadece_bakiye ekstre_aciklama:C2 → SINIFLANMADI · program ["Devir Bakiyesi"] · kâhin []
+    devir@sadece_bakiye kart_var:EX3 → SINIFLANMADI · program true · kâhin false
+u140-kayit-tarihi-k1 [Europe/Istanbul] öz denetim TAMAM · AYNI 21 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+
+# tests 2
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+
+[kanit] sur7-uretim-taban-surucu-u140: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 8ada284 +1 izlenmeyen · linux 6.18.44-fc-v1098 x64 · Node v22.23.4

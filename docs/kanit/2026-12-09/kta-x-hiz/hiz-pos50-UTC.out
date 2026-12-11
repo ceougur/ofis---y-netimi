@@ -1,0 +1,43 @@
+kilit alındı 17:15:07 · yük 1.11 1.15 1.22 · bellek kullanılabilir 9 GB · /dev/shm boş 11G · OLC_POS 50
+=== yeni · 17:15:08 · yük 1.11 1.15 1.22 · GEÇERLİ
+çıkış 0
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-ad3f98b586fc1f8c2 · TZ UTC · yük 1.10 1.14 1.22
+taslak silme: 954 taslak, 0 başarısız (hazırlık)
+devirsiz-cariListesi: 200 · ms 14156 / 749 / 689 (medyan 749) · döngü en çok 14152 · özet 426c16298831b6e8 · satır null
+devirsiz-cariKarti: 200 · ms 167 / 161 / 167 (medyan 167) · döngü en çok 165 · özet 824dcc8a4e93a23e · satır null
+devirsiz-alacakYaslandirma: 200 · ms 2305 / 2494 / 2404 (medyan 2404) · döngü en çok 2489 · özet 224930ff15e334b7 · satır 200
+devirsiz-mutabakat: 200 · ms 9459 / 8738 / 8956 (medyan 8956) · döngü en çok 9462 · özet 11743c492233e611 · satır null
+devirsiz-anaDefter: 200 · ms 3872 / 4202 / 3739 (medyan 3872) · döngü en çok 0 · özet da0f85b5b7b0e056 · satır 33
+devirsiz-altHesapMizani: 200 · ms 519 / 2 / 2 (medyan 2) · döngü en çok 0 · özet 598195e6ed0087d8 · satır 9
+POS ekleme: {"hesap":true,"posStatus":200,"satis":50,"red":0,"bekleyen":50}
+mahsup: 51 ay yazıldı
+onIzleme2 done 19440 ms · DURDURUR []
+kuru koşu done 57468 ms · kırmızı değişmez YOK
+onIzleme3 done 18834 ms · DURDURUR []
+takas done 56598 ms · ""
+yeni yıl Mutabakat 2865 ms: 99 / 99
+devirli-cariListesi: 200 · ms 665 / 574 / 595 (medyan 595) · döngü en çok 663 · özet bd759328291d7b79 · satır null
+devirli-cariKarti: 200 · ms 24 / 20 / 16 (medyan 20) · döngü en çok 23 · özet 26f5fe32eecb041e · satır null
+devirli-alacakYaslandirma: 200 · ms 1329 / 1326 / 1278 (medyan 1326) · döngü en çok 0 · özet 77e0ee44d5f7ac3c · satır 200
+devirli-mutabakat: 200 · ms 2307 / 2287 / 2418 (medyan 2307) · döngü en çok 2397 · özet 05a23c05a4331aa3 · satır null
+devirli-anaDefter: 200 · ms 1409 / 1357 / 1328 (medyan 1357) · döngü en çok 1402 · özet c035c243d5167d84 · satır 20
+devirli-altHesapMizani: 200 · ms 64 / 4 / 3 (medyan 4) · döngü en çok 0 · özet 449baf2e89cea8b1 · satır 8
+yeni yılda POS izi satırı: 50
+yük (sonda) 1.16 1.12 1.13
+--- sonda yük 1.16 1.12 1.13
+=== eski · 17:30:41 · yük 1.16 1.12 1.13 · GEÇERLİ
+çıkış 0
+kod /dev/shm/kta-x-eski/eski · TZ UTC · yük 1.16 1.12 1.13
+taslak silme: 954 taslak, 0 başarısız (hazırlık)
+devirsiz-cariListesi: 200 · ms 11407 / 656 / 638 (medyan 656) · döngü en çok 11400 · özet 426c16298831b6e8 · satır null
+devirsiz-cariKarti: 200 · ms 159 / 153 / 162 (medyan 159) · döngü en çok 157 · özet 6fd58dfad5632bbe · satır null
+devirsiz-alacakYaslandirma: 200 · ms 2072 / 2137 / 2064 (medyan 2072) · döngü en çok 2132 · özet 224930ff15e334b7 · satır 200
+devirsiz-mutabakat: 200 · ms 7928 / 7375 / 7655 (medyan 7655) · döngü en çok 0 · özet 11743c492233e611 · satır null
+devirsiz-anaDefter: 200 · ms 3302 / 3189 / 3316 (medyan 3302) · döngü en çok 0 · özet da0f85b5b7b0e056 · satır 33
+devirsiz-altHesapMizani: 200 · ms 442 / 2 / 2 (medyan 2) · döngü en çok 0 · özet 598195e6ed0087d8 · satır 9
+POS ekleme: {"hesap":true,"posStatus":200,"satis":50,"red":0,"bekleyen":50}
+mahsup: 51 ay yazıldı
+onIzleme2 done 15979 ms · DURDURUR ["pos-bekleyen"]
+yük (sonda) 1.48 1.25 1.19
+--- sonda yük 1.48 1.25 1.19
+=== bitti 17:42:30 · 1.48 1.25 1.19 1/148 549

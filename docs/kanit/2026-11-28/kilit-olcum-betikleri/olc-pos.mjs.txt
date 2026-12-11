@@ -1,0 +1,36 @@
+// (f) S-KD3-1 ölçümü: POS tahsilatı kilitli dönemde, kısmi POS iadesi kilitten sonra. node olc-pos.mjs <kök> <kilitli|kilitsiz>
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+const ROOT = path.resolve(process.argv[2]);
+const LOCK = process.argv[3] !== "kilitsiz";
+const imp = rel => import(pathToFileURL(path.join(ROOT, rel)).href);
+const P = await imp("test/banka-220-pos-ortak.mjs");
+const { buildObligations } = await imp("server/lib/obligation-queue.mjs");
+const { createObligationInput } = await imp("server/lib/obligation-input.mjs");
+const ctx = await P.bootBank({ now: { time: "2026-12-01T10:00:00+03:00", fixed: true } });
+const clock = iso => ctx.server.clock.set(iso);
+try {
+  const api = ctx.api;
+  const acc = await P.openAcceptanceAccounts(api);
+  const pos = await P.openPos(api, P.ziraatPos(acc.ziraat.id));
+  const party = await P.must("cari", api.post("/api/workspace/accounts", { name: "POS İade Carisi", type: "customer" }));
+  const f1 = await P.must("F1", api.post("/api/workspace/invoices", { kind: "sale", accountId: party.id, issueDate: "2026-12-01", lines: [{ name: "Hizmet", qty: 1, unitPrice: 500, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2026-12-15" }, force: true }));
+  clock("2026-12-28T10:00:00+03:00");
+  const paid = await P.must("POS tahsilatı", api.post(`/api/workspace/accounts/${party.id}/entries`, { kind: "in", method: "card", amount: process.env.POS_TL || "500", date: "2026-12-28", posId: pos.id, note: "POS", ...(process.env.POS_BAGLI ? { invoiceId: f1.id } : {}) }));
+  clock("2027-01-02T09:00:00+03:00");
+  if (LOCK) await P.must("kilit", api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
+  clock("2027-01-02T10:00:00+03:00");
+  const sale = (await P.salesOf(api, "?kind=sale&status=")).find(row => row.party?.id === party.id);
+  const back = await api.post(`${P.BANK}/pos/sales/${sale.id}/refund`, { amount: "10", date: "2027-01-02", note: "Kısmi iade" });
+  console.log("iade yanıtı", back.status, JSON.stringify(back.data).slice(0, 160));
+  const input = createObligationInput({ store: ctx.store });
+  for (const day of ["2027-01-02", "2027-01-03"]) {
+    const r = buildObligations(input.accountInput(party.id, day));
+    console.log(JSON.stringify({ lock: LOCK, day, overdue: Math.round(r.overdue(day).amount * 100), items: r.items.filter(i => i.remaining > 0.005).map(i => [i.invoiceId === f1.id ? "F1" : `${i.kind}:${i.origin}/${i.lineKind}`, i.side, i.vade, Math.round(i.remaining * 100)]), f1: r.invoices.get(f1.id)?.open, paidEntry: Boolean(paid.entryId) }));
+  }
+  clock("2027-01-03T10:00:00+03:00");
+  const detail = await api.get(`/api/workspace/accounts/${party.id}`);
+  console.log("API 03.01", JSON.stringify({ overdueDebt: detail.data?.totals?.overdueDebt, balance: detail.data?.totals?.balance }));
+} finally {
+  ctx.server.close();
+}

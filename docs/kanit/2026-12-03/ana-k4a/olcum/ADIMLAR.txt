@@ -1,0 +1,18 @@
+09:01 koşu 1 taban başladı · yük 1.50 1.31 1.58
+09:05 koşu 1 taban çıkış 0 · yük 1.21 1.20 1.45
+09:07 koşu 2 yeni başladı · yük 1.53 1.29 1.46
+09:09 koşu 2 yeni çıkış 0 · yük 1.15 1.14 1.37
+09:11 koşu 3 yeni başladı · yük 1.38 1.24 1.38
+09:12 koşu 3 yeni çıkış 0 · yük 1.21 1.23 1.36
+09:14 koşu 4 taban başladı · yük 2.16 1.58 1.47
+09:17 koşu 4 taban çıkış 0 · yük 1.56 1.66 1.53
+09:17 BITTI
+09:17 koşub 1 yeni başladı · yük 1.99 1.74 1.56
+09:22 koşub 1 yeni çıkış 0 · yük 1.61 2.06 1.79
+09:24 koşub 2 taban başladı · yük 1.25 1.89 1.76
+09:25 koşub 2 taban çıkış 0 · yük 1.37 1.81 1.73
+09:26 koşub 3 taban başladı · yük 1.43 1.72 1.71
+09:28 koşub 3 taban çıkış 0 · yük 1.58 1.67 1.69
+09:30 koşub 4 yeni başladı · yük 1.13 1.49 1.62
+09:35 koşub 4 yeni çıkış 0 · yük 1.41 1.35 1.51
+09:35 BITTI

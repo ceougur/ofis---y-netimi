@@ -1,0 +1,43 @@
+TAP version 13
+# (node:28654) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.4.8 İş O — kilitli dosyada bakım turu ve bellekteki 'art arda' sayacı
+    # Subtest: O1: teslim edilmiş iletinin PDF'i silinmemişken dosya kilitli → bakım ≤ 12 sn (önce ~30 sn); kilit kalkınca kayıt yazılır, Meta'ya ikinci silme isteği gitmez
+    ok 1 - O1: teslim edilmiş iletinin PDF'i silinmemişken dosya kilitli → bakım ≤ 12 sn (önce ~30 sn); kilit kalkınca kayıt yazılır, Meta'ya ikinci silme isteği gitmez
+      ---
+      duration_ms: 10753.23507
+      type: 'test'
+      ...
+    # Subtest: O2: kilitte sayaç birikti → Duraklat → Devam Et → tek disk dolu hatası toplu işi DURAKLATMAZ (art arda 1)
+    ok 2 - O2: kilitte sayaç birikti → Duraklat → Devam Et → tek disk dolu hatası toplu işi DURAKLATMAZ (art arda 1)
+      ---
+      duration_ms: 40726.2089
+      type: 'test'
+      ...
+    # Subtest: O3a: kilitte biriken 4 + kilit kalkınca tek disk dolu hatası = art arda 5 → Duraklatıldı (bellekteki sayaç dosyaya geçer)
+    ok 3 - O3a: kilitte biriken 4 + kilit kalkınca tek disk dolu hatası = art arda 5 → Duraklatıldı (bellekteki sayaç dosyaya geçer)
+      ---
+      duration_ms: 40537.791191
+      type: 'test'
+      ...
+    # Subtest: O3b: kilitte biriken 4 → kilit kalkınca bir iş BAŞARIYLA gider (sayaç sıfırlanır) → sonraki tek disk dolu hatası art arda 1
+    ok 4 - O3b: kilitte biriken 4 → kilit kalkınca bir iş BAŞARIYLA gider (sayaç sıfırlanır) → sonraki tek disk dolu hatası art arda 1
+      ---
+      duration_ms: 40697.631069
+      type: 'test'
+      ...
+    1..4
+ok 1 - 2.4.8 İş O — kilitli dosyada bakım turu ve bellekteki 'art arda' sayacı
+  ---
+  duration_ms: 132716.074302
+  type: 'suite'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 133055.666389

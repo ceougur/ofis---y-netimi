@@ -1,0 +1,38 @@
+{
+  "ad": "d4b2-komsu-p1-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/accounts-stock.test.mjs test/acilis-519-250.test.mjs test/acilis-isareti-246.test.mjs test/asama0-226.test.mjs test/banka-210-ariza.test.mjs test/banka-210-asama5-cari.test.mjs test/banka-210-asama6-kasa.test.mjs test/banka-210-asama78-modul.test.mjs test/banka-210-gg-geri-yukle.test.mjs test/banka-210-gg-olay.test.mjs test/banka-210-gg2-bag.test.mjs test/banka-210-gg3-bag.test.mjs test/banka-210-goc.test.mjs test/banka-210-kurumsal-kart.test.mjs test/banka-210-post-statik.test.mjs test/banka-210-post.test.mjs test/banka-210-rapor-is-parcacigi-kapanis.test.mjs test/banka-210-sira.test.mjs test/banka-210-yargic.test.mjs test/banka-210-yetki-matrisi.test.mjs test/banka-220-pos-valor.test.mjs test/banka-220-senet-121.test.mjs test/banka-220-tahsile-ver.test.mjs test/banka-230-46-iade-iptal.test.mjs test/banka-230-k8-taksit.test.mjs test/banka-230-supheli-bozma.test.mjs test/bulgu-223.test.mjs test/c1-tur1-249.test.mjs test/c6h-bilanco-uc.test.mjs test/c6h-degerleme-dondurma.test.mjs test/c7b-gecis-gunu-250.test.mjs test/cari-hareket-249.test.mjs test/cari-vade-245.test.mjs test/cek-istek-kimligi-247.test.mjs test/cheques-overview.test.mjs test/choices.test.mjs test/createapp-acilis-geri-alma-249.test.mjs test/defter-243-stok-acilis.test.mjs test/defter-243-vergi.test.mjs test/defter-turu-c4.test.mjs test/devir-arsiv-wal-250.test.mjs test/devir-d2-arsiv-250.test.mjs test/devir-d2-arsiv-goc-kesinti-250.test.mjs test/devir-d2-yedek-250.test.mjs test/devir-d3-acik.test.mjs test/devir-d3-bag.test.mjs test/devir-d3-banka.test.mjs test/devir-d3-damga-kaynak.test.mjs test/devir-d3-damga.test.mjs test/devir-d3-esdeger.test.mjs test/devir-d3-eski-kapali-kart.test.mjs test/devir-d3-evrak-sinif.test.mjs test/devir-d3-evrak.test.mjs test/devir-d3-ikinci.test.mjs test/devir-d3-ileti.test.mjs test/devir-d3-kart-tarihi.test.mjs test/devir-d3-kilit-bag.test.mjs test/devir-d3-kural.test.mjs test/devir-d3-mahsup-borc.test.mjs test/devir-d3-mahsup.test.mjs test/devir-d3-olgu.test.mjs test/devir-d3-plan.test.mjs",
+  "commit": "de62b415e47f9719d3b0c89460499c2ffd797d2c",
+  "dal": "worktree-agent-aeebc4e2204cfba94",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T17:11:54.552Z",
+  "sure_sn": 401.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 765,
+    "gecen": 764,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D3 tur 5 — veri damgasının iz türü listesi (kaynak taraması) › her iz türü sınıflandırılmış: ya veri damgasında ya gerekçeli VERİ DIŞI listede (yeni para yazıcısı listeye girmeden eklenemez)",
+      "konum": "test/devir-d3-damga-kaynak.test.mjs:94:3",
+      "hata": "sınıflandırılmamış iz türü: veri damgasına girecekse plan-reader.mjs DATA_AUDIT_TYPES'a, girmeyecekse bu testin VERİ DIŞI listesine gerekçesiyle ekleyin · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-02/d4b2-komsu-p1-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aeebc4e2204cfba94",
+  "ham_cikti_sha256": "a502dea412584302ee4d07e537aefbb0318a63baebb76a3cd39aa17c29596d60",
+  "ham_cikti_bayt": 307069
+}

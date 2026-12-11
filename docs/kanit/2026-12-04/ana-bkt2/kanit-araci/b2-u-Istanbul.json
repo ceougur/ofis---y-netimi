@@ -1,0 +1,32 @@
+{
+  "ad": "b2-u-Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/bkt2-grup-tahsilat-acilis-252.test.mjs test/mi2d-grup-raporu-252.test.mjs test/mi2-grup-ozeti-251.test.mjs test/bkt2-canli-imlec-252.test.mjs",
+  "commit": "3d48b8f2af644fc77276592289e5e81e62a76fb7",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T12:22:59.124Z",
+  "sure_sn": 7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 44,
+    "gecen": 44,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-bkt2/kanit/2026-12-03/b2-u-Istanbul.log",
+  "klasor": "/dev/shm/sa-bkt2",
+  "ham_cikti_sha256": "7b62f0aa70fbb23497217b84815e3f6889c5c9ce3b1495245dff93ecf55991b5",
+  "ham_cikti_bayt": 17049
+}

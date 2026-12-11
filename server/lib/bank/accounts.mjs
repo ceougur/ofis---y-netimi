@@ -15,6 +15,7 @@
 // Sihirbazı (§10.3): Devir Kapanışı (açılış gününden önceki 102.00/108.00 bakiyesi 500'e kapanır) + açılıştan sonraki eski havale satırlarını
 // hesaba bağlama; tek dış işlem, istek kimlikli, GERİ ALINABİLİR. "Bankaya Geçmiş Say" / "Kart Borcuna Aktar": 108.00 bakiyesinin hesaba
 // aktarımı (aynı geri alma yoluyla). Çalışmalar bank_jobs'ta ("setup" kaydı) ve işlem başlığında (legacy_assign) izlenir.
+import { assertNotDevirRow, devirCarriedAccountRun, devirRunOf } from "../devir/kurallar.mjs";
 import { randomUUID } from "node:crypto";
 import { HttpError, limited, text } from "../http.mjs";
 import { systemClock } from "../clock.mjs";
@@ -25,7 +26,7 @@ import { KIND_GL, accountSpan } from "./checks.mjs";
 import { NON_MONEY_TYPES } from "./event-types.mjs";
 import { MODULE_TABLES, MONEY_SOURCES } from "./money-lines.mjs";
 import { coverBounds, isCovered } from "./opening-cover.mjs";
-import { commissionTrial } from "./pos-commission.mjs";
+import { commissionTrial, dayAfterOf, devirPosTraceOf } from "./pos-commission.mjs";
 import { createBankSettings } from "./settings.mjs";
 import { assertLines, carryLines, openingLines, reclassLines } from "./voucher.mjs";
 import { bankPassiveError, negativeConfirmed } from "./module-ref.mjs";
@@ -668,6 +669,8 @@ export function createBankAccounts({ store, bank, period, money, ledger, now = s
     const cheques = openChequeCount(row.id);
     if (cheques) throw new HttpError(409, `Bu hesaptan verilmiş ${cheques} ödenmemiş çek/senet var; hesap silinmez. Kullanılmayacaksa Pasife Alın.`, { code: "bank-account-has-cheques", count: cheques });
     const opening = openingOf(row.id);
+    // 2.5.2 D4a tur 1 — devirle gelen açılış (fin_events.devir_run) hesap silinerek ters kaydedilmez (lib/devir/kurallar.mjs).
+    if (opening) assertNotDevirRow({ devirRun: devirRunOf(store, "fin_events", opening.eventId) }, { what: "Bu hesabın açılış bakiyesi", date: opening.date, action: "hesap silinemez" });
     if (opening) period?.assertOpen(opening.date, "Bu hesabın açılışı");
     let reversed = null;
     bank.post({
@@ -691,6 +694,8 @@ export function createBankAccounts({ store, bank, period, money, ledger, now = s
     const existing = openingOf(row.id);
     const opening = openingInput(body, row, { confirmedDefault: Boolean(row.balance_confirmed) });
     if (existing) {
+      // 2.5.2 D4a tur 1 — devirle gelen açılış (K+1) Açılışı Düzelt ile değişmez; devirden SONRA açılan hesabın kendi açılışı (devir_run boş) düzeltilir.
+      assertNotDevirRow({ devirRun: devirRunOf(store, "fin_events", existing.eventId) }, { what: "Bu hesabın açılış bakiyesi", date: existing.date, action: "düzeltilemez" });
       period?.assertOpen(existing.date, "Bu hesabın açılışı");
       // GG2: kurulumlu hesabın açılış TARİHİ değişirse Devir Kapanışı başka bir güne göre kalırdı (aralıktaki eski hareket hem kapanmış hem
       // bağlanabilir olurdu). Tutar aynı günde düzeltilir; tarih için önce kurulum geri alınır.
@@ -701,6 +706,8 @@ export function createBankAccounts({ store, bank, period, money, ledger, now = s
         return { account: view(rowOf(row.id)), reversed: null };
       }
     }
+    // 2.5.2 D4a TUR 6: devirle gelmiş, K'de bakiyesi 0 olan hesabın (açılış fişi yok) yeni yılda açılışı yazılamaz — açılışı devrin 0 bakiyesidir (kurallar.mjs devirCarriedAccountRun).
+    if (!existing) assertNotDevirRow({ devirRun: devirCarriedAccountRun(store, row) }, { what: "Bu hesabın açılış bakiyesi (yıl sonu devrinde 0,00 TL olarak devredildi)", date: row.opening_date, action: "girilemez" });
     // Yargıç B3 (plan §3.5 "Pasif hesap → 400"): Açılış Bakiyesi Gir / Açılışı Düzelt pasif hesabın bakiyesini değiştirir (yalnız "Bakiye
     // Doğrulandı" işareti — para değişmeden — yukarıda serbest).
     assertActive(row);
@@ -1369,7 +1376,40 @@ export function createBankAccounts({ store, bank, period, money, ledger, now = s
         ...Object.entries(money.unassignedWays()).map(([way, sums]) => ({ way, ref: "", ...sums })),
       ].filter(group => group.count === undefined || group.count > 0).map(group => ({ way: group.way, ref: group.ref, opening: 0, debit: group.debit, credit: group.credit }));
     // 2.5.0 Ç7a tur 2b (KG-6 = A; pos-commission.mjs): POS'un alt hesabı (108.POS) Ana Defter'in maddeleriyle — satış günü komisyon maddesi ve gün fişinin net 108 satırı.
-    for (const [posId, delta] of commissionTrial(store, { from, to })) {
+    // KTA-X (S-D4A11-2 = A): yeni yılda K'de bankaya geçmemiş POS kaydının ≤K izi (modül satırı ve satış günü komisyonu) Ana Defter'deki gibi devrin gününde (K+1) — iz satırı oradan
+    // kaldırılıp K+1'e konur (para satırları kaynağı lib/bank/money-lines.mjs aynen; düzeltme yalnız burada), komisyon commissionTrial'ın devir tabanıyla. Devirsiz dosyada taban yok.
+    const devirBase = period?.devirBase?.() || "";
+    const posDelta = new Map();
+    const cellOf = posId => {
+      if (!posDelta.has(posId)) posDelta.set(posId, { opening: 0, debit: 0, credit: 0 });
+      return posDelta.get(posId);
+    };
+    const placeAt = (cell, date, debit, credit, sign) => {
+      if (to && date > to) return;
+      if (from && date < from) cell.opening += sign * (debit - credit);
+      else {
+        cell.debit += sign * debit;
+        cell.credit += sign * credit;
+      }
+    };
+    if (devirBase) {
+      const trace = devirPosTraceOf(store, devirBase);
+      const day = dayAfterOf(devirBase);
+      for (const row of trace.rows) {
+        if (!refs.pos[row.posId]) continue;
+        const debit = row.minor > 0 ? row.minor : 0;
+        const credit = row.minor < 0 ? -row.minor : 0;
+        placeAt(cellOf(row.posId), row.date, debit, credit, -1);
+        placeAt(cellOf(row.posId), day, debit, credit, 1);
+      }
+    }
+    for (const [posId, delta] of commissionTrial(store, { from, to, devirBase })) {
+      const cell = cellOf(posId);
+      cell.opening += delta.opening;
+      cell.debit += delta.debit;
+      cell.credit += delta.credit;
+    }
+    for (const [posId, delta] of posDelta) {
       if (!refs.pos[posId]) continue;
       let group = groups.find(item => item.way === "card" && item.ref === posId);
       if (!group) groups.push((group = { way: "card", ref: posId, opening: 0, debit: 0, credit: 0 }));

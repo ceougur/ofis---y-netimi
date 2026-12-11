@@ -1,0 +1,349 @@
+TAP version 13
+# (node:12791) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12791) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12791) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 11 — Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada (evrak sınıfları, iki yıl, iki seçenek)
+    # Subtest: borc-alacak · 2026: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+    not ok 1 - borc-alacak · 2026: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+      ---
+      duration_ms: 58.834708
+      type: 'test'
+      location: '/dev/shm/d4a11-mut/test/devir-d4a11-alt-mizan.test.mjs:63:7'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli 2026: alt {"101.01":[0,3050,0,3050],"121.01":[0,450,0,450]}
+        + actual - expected
+        
+        + {
+        +   '101': [
+        +     0,
+        +     3050,
+        +     0,
+        +     3050
+        +   ],
+        +   '121': [
+        +     0,
+        +     450,
+        +     0,
+        +     450
+        +   ]
+        + }
+        - {}
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        101:
+          0: 0
+          1: 3050
+          2: 0
+          3: 3050
+        121:
+          0: 0
+          1: 450
+          2: 0
+          3: 450
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a11-mut/test/devir-d4a11-alt-mizan.test.mjs:66:18)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: borc-alacak · 2027: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+    not ok 2 - borc-alacak · 2027: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+      ---
+      duration_ms: 32.310838
+      type: 'test'
+      location: '/dev/shm/d4a11-mut/test/devir-d4a11-alt-mizan.test.mjs:63:7'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli 2027: alt {"101.01":[3050,3050,2000,4100],"101.02":[0,800,0,800],"121.01":[450,450,0,900]}
+        + actual - expected
+        
+          {
+            '101': [
+        +     3050,
+        -     0,
+              3850,
+              2000,
+        +     4900
+        -     1850
+            ],
+            '121': [
+        -     0,
+              450,
+        +     450,
+              0,
+        +     900
+        -     450
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        101:
+          0: 0
+          1: 3850
+          2: 2000
+          3: 1850
+        121:
+          0: 0
+          1: 450
+          2: 0
+          3: 450
+      actual:
+        101:
+          0: 3050
+          1: 3850
+          2: 2000
+          3: 4900
+        121:
+          0: 450
+          1: 450
+          2: 0
+          3: 900
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a11-mut/test/devir-d4a11-alt-mizan.test.mjs:66:18)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: borc-alacak: ayırt edici sayılar (ders 59) — 2026 devirli alt mizan boş; 2027 devirli 101.01 [0; 3.050; 2.000; 1.050], 101.02 [0; 800; 0; 800], 121.01 [0; 450; 0; 450]; Mutabakat yeşil
+    not ok 3 - borc-alacak: ayırt edici sayılar (ders 59) — 2026 devirli alt mizan boş; 2027 devirli 101.01 [0; 3.050; 2.000; 1.050], 101.02 [0; 800; 0; 800], 121.01 [0; 450; 0; 450]; Mutabakat yeşil
+      ---
+      duration_ms: 4.503138
+      type: 'test'
+      location: '/dev/shm/d4a11-mut/test/devir-d4a11-alt-mizan.test.mjs:70:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + {
+        +   '101.01': [
+        +     0,
+        +     3050,
+        +     0,
+        +     3050
+        +   ],
+        +   '121.01': [
+        +     0,
+        +     450,
+        +     0,
+        +     450
+        +   ]
+        + }
+        - {}
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        101.01:
+          0: 0
+          1: 3050
+          2: 0
+          3: 3050
+        121.01:
+          0: 0
+          1: 450
+          2: 0
+          3: 450
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a11-mut/test/devir-d4a11-alt-mizan.test.mjs:71:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye · 2026: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+    not ok 4 - sadece-bakiye · 2026: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+      ---
+      duration_ms: 38.085642
+      type: 'test'
+      location: '/dev/shm/d4a11-mut/test/devir-d4a11-alt-mizan.test.mjs:63:7'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli 2026: alt {"101.01":[0,3050,0,3050],"121.01":[0,450,0,450]}
+        + actual - expected
+        
+        + {
+        +   '101': [
+        +     0,
+        +     3050,
+        +     0,
+        +     3050
+        +   ],
+        +   '121': [
+        +     0,
+        +     450,
+        +     0,
+        +     450
+        +   ]
+        + }
+        - {}
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        101:
+          0: 0
+          1: 3050
+          2: 0
+          3: 3050
+        121:
+          0: 0
+          1: 450
+          2: 0
+          3: 450
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a11-mut/test/devir-d4a11-alt-mizan.test.mjs:66:18)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye · 2027: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+    not ok 5 - sadece-bakiye · 2027: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+      ---
+      duration_ms: 22.411522
+      type: 'test'
+      location: '/dev/shm/d4a11-mut/test/devir-d4a11-alt-mizan.test.mjs:63:7'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli 2027: alt {"101.01":[3050,3050,2000,4100],"101.02":[0,800,0,800],"121.01":[450,450,0,900]}
+        + actual - expected
+        
+          {
+            '101': [
+        +     3050,
+        -     0,
+              3850,
+              2000,
+        +     4900
+        -     1850
+            ],
+            '121': [
+        -     0,
+              450,
+        +     450,
+              0,
+        +     900
+        -     450
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        101:
+          0: 0
+          1: 3850
+          2: 2000
+          3: 1850
+        121:
+          0: 0
+          1: 450
+          2: 0
+          3: 450
+      actual:
+        101:
+          0: 3050
+          1: 3850
+          2: 2000
+          3: 4900
+        121:
+          0: 450
+          1: 450
+          2: 0
+          3: 900
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a11-mut/test/devir-d4a11-alt-mizan.test.mjs:66:18)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: sadece-bakiye: ayırt edici sayılar (ders 59) — 2026 devirli alt mizan boş; 2027 devirli 101.01 [0; 3.050; 2.000; 1.050], 101.02 [0; 800; 0; 800], 121.01 [0; 450; 0; 450]; Mutabakat yeşil
+    not ok 6 - sadece-bakiye: ayırt edici sayılar (ders 59) — 2026 devirli alt mizan boş; 2027 devirli 101.01 [0; 3.050; 2.000; 1.050], 101.02 [0; 800; 0; 800], 121.01 [0; 450; 0; 450]; Mutabakat yeşil
+      ---
+      duration_ms: 5.255268
+      type: 'test'
+      location: '/dev/shm/d4a11-mut/test/devir-d4a11-alt-mizan.test.mjs:70:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + {
+        +   '101.01': [
+        +     0,
+        +     3050,
+        +     0,
+        +     3050
+        +   ],
+        +   '121.01': [
+        +     0,
+        +     450,
+        +     0,
+        +     450
+        +   ]
+        + }
+        - {}
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        101.01:
+          0: 0
+          1: 3050
+          2: 0
+          3: 3050
+        121.01:
+          0: 0
+          1: 450
+          2: 0
+          3: 450
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a11-mut/test/devir-d4a11-alt-mizan.test.mjs:71:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ön koşul: devirli dosyada bankada tahsildeki evrakın verme kaydı devrin gününde (01.01.2027) — ≤K günlü verme kaydı yok
+    ok 7 - ön koşul: devirli dosyada bankada tahsildeki evrakın verme kaydı devrin gününde (01.01.2027) — ≤K günlü verme kaydı yok
+      ---
+      duration_ms: 0.925913
+      type: 'test'
+      ...
+    1..7
+not ok 1 - D4a TUR 11 — Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada (evrak sınıfları, iki yıl, iki seçenek)
+  ---
+  duration_ms: 7537.927626
+  type: 'suite'
+  location: '/dev/shm/d4a11-mut/test/devir-d4a11-alt-mizan.test.mjs:18:1'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 7
+# suites 1
+# pass 1
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8117.061037

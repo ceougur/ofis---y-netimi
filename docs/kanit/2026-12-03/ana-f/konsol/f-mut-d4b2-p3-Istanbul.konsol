@@ -1,0 +1,4 @@
+M11 takas şartı (bekleyen değişmez) kaldırılır → YAKALANDI not ok 1 - bekleyen değişmez kırmızıyken (açık kalem — D4a TUR 2) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok — error: |- Expected values to be strictly equa
+M14 canlının yerine geçme yeniden denemesiz → YAKALANDI not ok 5 - canlının yerine geçme (swapInRestoredFileAsync): -wal / -shm silme ve ad değişimi yeniden denemeli; eşzamanlı sürüm (açılış) de yeniden dener — error: 'EPERM: operation not permitted (sahte
+
+[kanit] f-mut-d4b2-p3-Istanbul: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok · commit 18b0a94 +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

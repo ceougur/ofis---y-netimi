@@ -1,0 +1,53 @@
+{
+  "ad": "birlesik-d-ktb-eski-Europe_Istanbul",
+  "komut": "node --test test/birlesik-d-ktb-supheli-252.test.mjs test/devir-ktb-tur11-kabul.test.mjs",
+  "commit": "c319431b4adac9a19c5043c855c9ef322fa7a515",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T19:11:43.135Z",
+  "sure_sn": 20.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 11,
+    "gecen": 7,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır: devirli Alacak Yaşlandırma = devirsiz (faturasız + faturalı şüpheli) › borc-alacak: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz",
+      "konum": "test/birlesik-d-ktb-supheli-252.test.mjs:80:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır: devirli Alacak Yaşlandırma = devirsiz (faturasız + faturalı şüpheli) › sadece-bakiye: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz",
+      "konum": "test/birlesik-d-ktb-supheli-252.test.mjs:80:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTB (d)(a) — v2.5.1'in GERÇEK verisinde devirli Alacak Yaşlandırma = devirsiz (iki seçenek) › borc-alacak: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz",
+      "konum": "test/devir-ktb-tur11-kabul.test.mjs:87:5",
+      "hata": "ön koşul: fikstürde şüpheli devir satırı olan tek cari; vadesi borcun asıl günü (kaydın günü değil) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTB (d)(a) — v2.5.1'in GERÇEK verisinde devirli Alacak Yaşlandırma = devirsiz (iki seçenek) › sadece-bakiye: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz",
+      "konum": "test/devir-ktb-tur11-kabul.test.mjs:87:5",
+      "hata": "ön koşul: fikstürde şüpheli devir satırı olan tek cari; vadesi borcun asıl günü (kaydın günü değil) · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit-4/2026-12-10/birlesik-d-ktb-eski-Europe_Istanbul.log",
+  "klasor": "/root/destek-ortam/birlesik-d/eski",
+  "ham_cikti_sha256": "29f41d86308591a99ca95974ef1f413fed855a51a578dc19793850bc78f62c59",
+  "ham_cikti_bayt": 15673
+}

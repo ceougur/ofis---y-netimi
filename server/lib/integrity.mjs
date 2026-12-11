@@ -40,6 +40,8 @@ import { runScanWorker } from "./integrity-scan-runner.mjs";
 import { cashBeforeOpening, cashExplained, cashRestoreMark } from "./cash-opening.mjs";
 import { ledgerBalanceOf, openingCounterpart, openingMatchState, openingReviewDrift, unlockedPastYears } from "./ledger-opening.mjs";
 import { systemClock } from "./clock.mjs";
+import { devirPosTraceOf } from "./bank/pos-commission.mjs";
+import { DEVIR_YEARS_KEY, devirBaseOf } from "./devir/kurallar.mjs";
 import { RULE_SHIFT_KEY } from "./ledger-rule-shift.mjs";
 import { roundMoney, toCents } from "./money.mjs";
 import { closeDaySql, waivedOf, waivesSql } from "./accounts.mjs";
@@ -468,7 +470,9 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
     if (has("plan_entries")) for (const row of store.all("SELECT id, cheque_id AS c FROM plan_entries WHERE cheque_id <> ''")) owner.set(`plan-entry:${row.id}`, row.c);
     const got = new Map();
     for (const entry of entries) {
-      const cheque = owner.get(entry.id) || /^account:free-(?:in|out|bounce):(.+)$/.exec(entry.id)?.[1];
+      // 2.5.2 D4a TUR 10 — İş 2 (DK-D4a2345 B1): devir evrakının açılış satırı (routes/ledger.mjs `account:devir-cheque:<evrak>`, yeni yıl dosyası) da sahibine bağlanır — bağlanmazsa
+      // her devir evrakı kalıcı "evrak bazında eski sapma" sayılır, ona dokunan yazım tam doğrulamaya düşer (100 bin veride yazım başına ~8 sn). Devirsiz dosyada böyle satır yok.
+      const cheque = owner.get(entry.id) || /^account:(?:free-(?:in|out|bounce)|devir-cheque):(.+)$/.exec(entry.id)?.[1];
       if (!cheque) continue;
       // 2.2.0 İz 4.2: evrak hesapları 101 / 103 (çek) ve 121 / 321 (senet); evrakın türüne ait OLMAYAN hesaptaki satır da sapmadır.
       for (const line of entry.lines) {
@@ -637,7 +641,8 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
     }
     // Stok: ekrandaki mevcut = girişler − çıkışlar (hareketlerin kendisinden, bağımsız toplam).
     if (stock()?.list && has("stock_moves")) {
-      const raw = new Map(store.all("SELECT item_id AS id, SUM(CASE WHEN kind = 'in' THEN qty ELSE -qty END) AS qty FROM stock_moves GROUP BY item_id").map(row => [row.id, row.qty]));
+      // KTA-POS2 (S-KTAPOS-2 = A; göç 67): devrin bekleyen POS izi (stok satışı, devir_role 'pos') stok hareketi değil — Stok Listesi de süzer (routes/stock.mjs).
+      const raw = new Map(store.all(`SELECT item_id AS id, SUM(CASE WHEN kind = 'in' THEN qty ELSE -qty END) AS qty FROM stock_moves${hasColumn("stock_moves", "devir_role") ? " WHERE devir_role = ''" : ""} GROUP BY item_id`).map(row => [row.id, row.qty]));
       const wrong = [];
       for (const item of stock().list(AUDITOR).items || []) {
         if (item.kind === "service" || item.service) continue;
@@ -652,7 +657,14 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
     // hesaba yazılmış madde sapmadır. Yalnız açılış stoku olan veride görünür (denetim listesi 2.4.2 ile aynı kalır).
     if (lastEntries && hasColumn("stock_moves", "is_opening") && store.get("SELECT 1 AS found FROM stock_moves WHERE is_opening = 1 LIMIT 1")) {
       const want = new Map();
-      for (const row of store.all("SELECT id, qty, unit_price AS price FROM stock_moves WHERE is_opening = 1 AND kind = 'in' AND pay = 'none'")) {
+      // 2.5.2 D4a TUR 6 (S-D4A4-1 = A): devir izli açılışta denetim DEĞER üzerinden — beklenen, hareketin tutarı (kuruş; devir arşivin kapanış değerini kuruşu kuruşuna taşır);
+      // öbür açılışlar AYNEN miktar × birim fiyat (devirsiz dosyada sonuç değişmez).
+      const devirRun = hasColumn("stock_moves", "devir_run") ? "devir_run" : "''";
+      for (const row of store.all(`SELECT id, qty, unit_price AS price, amount, ${devirRun} AS devirRun FROM stock_moves WHERE is_opening = 1 AND kind = 'in' AND pay = 'none'`)) {
+        if (row.devirRun) {
+          want.set(`stock-open:${row.id}`, Math.round((Number(row.amount) || 0) * 100));
+          continue;
+        }
         const units = BigInt(Math.round((Number(row.qty) || 0) * 1000)) * BigInt(Math.round((Number(row.price) || 0) * 10000));
         want.set(`stock-open:${row.id}`, Number((units + 50_000n) / 100_000n));
       }
@@ -676,6 +688,10 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
     // YALNIZ tam taramada (açılış, Mutabakat Testi, arka plan taraması, Defter Mutabakatı); COMMIT kapısında yok. Kullanılmayan veride (açılışsız, fişsiz) denetim listede yok.
     if (lastEntries && !touched) {
       const want = openingCounterpart(store);
+      // KTA-X (S-D4A11-2 = A): K'de bankaya geçmemiş POS kaydının izinin devir açılışı (A 519 brüt, ≤K komisyonunun ters satırı B 519 — routes/ledger.mjs rows) da açılıştır:
+      // 519'un beklenenine eklenir (ikinci yükleyici modülün kendi tablolarından — lib/bank/pos-commission.mjs devirPosTraceOf; Ana Defter okunmaz). Devirsiz dosyada 0.
+      const posTrace = devirPosTraceOf(store, devirBaseOf(store.setting?.(DEVIR_YEARS_KEY, "") || ""));
+      if (posTrace.sales.size) want[519] -= posTrace.grossMinor - posTrace.sigmaMinor;
       const got = { 519: ledgerBalanceOf(lastEntries, "519"), 500: ledgerBalanceOf(lastEntries, "500") };
       if (want[519] || want[500] || got[519] || got[500]) {
         for (const code of ["519", "500"]) {
@@ -776,17 +792,56 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
         checks.push({ code: "invoice:orphan", name: "Faturası olmayan cari satırı", ok: orphans.length === 0, count: orphans.length, sample: orphans.map(row => row.id) });
         // v2.0.17: fatura bağı ve mahsup fişi yalnız aynı carinin kesilmiş faturasına; mahsup toplamı faturayı aşmaz.
         if (has("invoice_offsets") && store.all("PRAGMA table_info(account_entries)").some(col => col.name === "invoice_id")) {
-          const badLinks = store.all("SELECT e.id FROM account_entries e LEFT JOIN invoices i ON i.id = e.invoice_id WHERE e.invoice_id <> '' AND (i.id IS NULL OR i.status <> 'issued' OR i.account_id <> e.account_id) LIMIT 5");
-          const badOffsets = store.all(
-            `SELECT o.id FROM invoice_offsets o LEFT JOIN invoices i ON i.id = o.invoice_id
+          // 2.5.2 D4a TUR 4 (BM-D4A3-1 (1) = A; d4a4-tasarim.md §2c): DEVİRLİ dosyada (devir satırı var) bağ / mahsup hedefi devir kalemi de olabilir — devir ≤K faturanın açık kalemini yeni
+          // yıla `devir-<yıl>-kalem-inv:<fatura>` cari satırı olarak yazar ve K sonrası bağı ona yöneltir (BM-T2-1 = (b); tek borç sırası onu faturanın kalemi gibi okur — lib/obligation-
+          // queue.mjs withDevir (3)). Kalem AYNI carinin devir satırıysa bağ geçerlidir. İki tarafı da ≤K belgeye yönelen K sonrası Mahsup Et (bağ değerleri devir kalemi ya da '') yeni yılda
+          // yeniden uygulanmaz (BM-T4-1 — withDevir (4)): denetim onu saymaz. Devirsiz dosyada (devir satırı yok) sorgular ÖNCEKİYLE AYNI (eşdeğerlik testi devir-d4a4-bekleyen).
+          const devirFile = store.all("PRAGMA table_info(account_entries)").some(col => col.name === "devir_run") && Boolean(store.get("SELECT 1 AS found FROM account_entries WHERE devir_run <> '' LIMIT 1"));
+          const KALEM = "'devir-[0-9][0-9][0-9][0-9]-kalem-*'";
+          const KALEM_INV = "'devir-[0-9][0-9][0-9][0-9]-kalem-inv:*'";
+          // Mahsubun bir tarafı devrin yazdığı biçimdeyse (devir kalemi ya da devrin boşalttığı bağ — '' + archive_refs başvurusu, apply.mjs 9b) BM-T4-1 sayılır; başvurusuz '' bozuk
+          // veridir (devirsiz dosyadaki gibi kırmızı). Tutar denetimi (amount <= 0) her mahsupta.
+          const devirSide = field => `(o.${field} GLOB ${KALEM} OR (o.${field} = ''${has("archive_refs") ? ` AND EXISTS (SELECT 1 FROM archive_refs r WHERE r.src_table = 'invoice_offsets' AND r.src_id = o.id AND r.field = '${field}')` : ""}))`;
+          const badLinks = devirFile
+            ? store.all(
+                `SELECT e.id FROM account_entries e LEFT JOIN invoices i ON i.id = e.invoice_id
+                   LEFT JOIN account_entries d ON d.id = e.invoice_id AND d.devir_run <> '' AND d.id GLOB ${KALEM_INV}
+                 WHERE e.invoice_id <> '' AND (i.id IS NULL OR i.status <> 'issued' OR i.account_id <> e.account_id) AND (d.id IS NULL OR d.account_id <> e.account_id) LIMIT 5`,
+              )
+            : store.all("SELECT e.id FROM account_entries e LEFT JOIN invoices i ON i.id = e.invoice_id WHERE e.invoice_id <> '' AND (i.id IS NULL OR i.status <> 'issued' OR i.account_id <> e.account_id) LIMIT 5");
+          const badOffsets = devirFile
+            ? store.all(
+                `SELECT o.id FROM invoice_offsets o LEFT JOIN invoices i ON i.id = o.invoice_id
+                   LEFT JOIN invoices ci ON ci.id = o.counter_id AND o.counter_type = 'invoice' LEFT JOIN account_entries ce ON ce.id = o.counter_id AND o.counter_type = 'entry'
+                   LEFT JOIN account_entries di ON di.id = o.invoice_id AND di.devir_run <> '' AND di.id GLOB ${KALEM_INV}
+                   LEFT JOIN account_entries dc ON dc.id = o.counter_id AND o.counter_type = 'invoice' AND dc.devir_run <> '' AND dc.id GLOB ${KALEM_INV}
+                 WHERE o.amount <= 0 OR (NOT (${devirSide("invoice_id")} AND ${devirSide("counter_id")})
+                   AND ((i.id IS NULL AND di.id IS NULL) OR (i.id IS NOT NULL AND (i.status <> 'issued' OR i.account_id <> o.account_id)) OR (di.id IS NOT NULL AND di.account_id <> o.account_id)
+                     OR (o.counter_type = 'invoice' AND ((ci.id IS NULL AND dc.id IS NULL) OR (ci.id IS NOT NULL AND (ci.status <> 'issued' OR ci.account_id <> o.account_id)) OR (dc.id IS NOT NULL AND dc.account_id <> o.account_id)))
+                     OR (o.counter_type = 'entry' AND (ce.id IS NULL OR ce.account_id <> o.account_id)))) LIMIT 5`,
+              )
+            : store.all(
+                `SELECT o.id FROM invoice_offsets o LEFT JOIN invoices i ON i.id = o.invoice_id
                LEFT JOIN invoices ci ON ci.id = o.counter_id AND o.counter_type = 'invoice' LEFT JOIN account_entries ce ON ce.id = o.counter_id AND o.counter_type = 'entry'
              WHERE i.id IS NULL OR i.status <> 'issued' OR i.account_id <> o.account_id OR (o.counter_type = 'invoice' AND (ci.id IS NULL OR ci.status <> 'issued' OR ci.account_id <> o.account_id))
                 OR (o.counter_type = 'entry' AND (ce.id IS NULL OR ce.account_id <> o.account_id)) OR o.amount <= 0 LIMIT 5`,
-          );
+              );
           const over = store.all(`SELECT i.number FROM invoices i WHERE i.status = 'issued' AND (SELECT COALESCE(SUM(${c("o.amount")}), 0) FROM invoice_offsets o WHERE o.invoice_id = i.id OR (o.counter_type = 'invoice' AND o.counter_id = i.id)) > ${c("i.try_payable")} LIMIT 5`);
           // 2.4.4 UX18: Kapatılacak Fatura ile bağlanan çek/senet (yalnız alış/veriliş olayının bağı; faturanın kendi evrakı değil) — cari kartındaki
           // bağın kuralı: evrakın carisinin kaydedilmiş, taksitsiz, yön uyumlu faturası; taksite sayılan evrak bağlanmaz. Silinen evrak sayılmaz.
-          const badBonds = has("cheques") && has("cheque_events") ? store.all(CHEQUE_BOND_SQL) : [];
+          // 2.5.2 D4a TUR 7 (İş 2 — 'bekleyen' sınıfının kaldırılması; d4a7-tasarim.md §0 (b)): DEVİRLİ dosyada K'den sonra Kapatılacak Fatura ile bağlanan evrağın hedefi devir kalemi de
+          // olabilir (fatura ≤K'de açık kaldı — bağ `devir-<yıl>-kalem-inv:<fatura>` AYNI carinin devir satırına yönelir; TUR 4'ün bağ / mahsup dalıyla aynı kural). Yön kuralı faturalınınkiyle
+          // aynı: alınan evrak alacak kalemini (borç yönlü satır — satış / SMM / alıştan iade), verilen evrak borç kalemini (alacak yönlü satır — alış / satıştan iade) kapatır; taksite sayılan
+          // evrak bağlanmaz. Devirsiz dosyada sorgu ÖNCEKİYLE AYNI (CHEQUE_BOND_SQL).
+          const badBonds = has("cheques") && has("cheque_events")
+            ? devirFile
+              ? store.all(
+                  `SELECT ev.id FROM cheque_events ev JOIN cheques c ON c.id = ev.cheque_id LEFT JOIN invoices i ON i.id = ev.invoice_id
+                     LEFT JOIN account_entries d ON d.id = ev.invoice_id AND d.devir_run <> '' AND d.id GLOB ${KALEM_INV} AND d.account_id = c.account_id
+                   WHERE ${CHEQUE_BOND_BAD} AND (d.id IS NULL OR c.plan_id <> '' OR (c.direction = 'in' AND d.kind <> 'debt') OR (c.direction = 'out' AND d.kind <> 'credit')) LIMIT 5`,
+                )
+              : store.all(CHEQUE_BOND_SQL)
+            : [];
           const bad = [...badLinks.map(row => `bağ ${row.id}`), ...badOffsets.map(row => `mahsup ${row.id}`), ...over.map(row => `mahsup toplamı faturayı aşıyor: ${row.number}`), ...badBonds.map(row => `evrak bağı ${row.id}`)];
           checks.push({ code: "invoice:offset", name: "Fatura kapama bağı ve mahsup fişleri", ok: bad.length === 0, count: bad.length, sample: bad.slice(0, 5) });
         }
@@ -803,7 +858,16 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
       }
       // 5. Çek/senet ve taksit: faturayla açılan evrak/kart yalnız kesilmiş faturada yaşar.
       if (has("cheques")) {
-        const stray = store.all("SELECT c.id FROM cheques c LEFT JOIN invoices i ON i.id = c.invoice_id WHERE c.invoice_id <> '' AND c.deleted_at IS NULL AND (i.id IS NULL OR i.status <> 'issued') LIMIT 5");
+        // 2.5.2 D4a TUR 5 (İş 3; BM-D4A4-1 (1)): DEVİRLİ dosyada faturayla kaydedilen evrağın bağı devir kalemine de yönelebilir (fatura ≤K'de açık kaldı — lib/devir/plan-reader.mjs linksAfter;
+        // `devir-<yıl>-kalem-inv:<fatura>` aynı carinin devir satırı). ≤K kapanmış faturaya bağ yeni yılda '' (+ arşiv başvurusu) — denetime zaten girmez. Devirsiz dosyada sorgu ÖNCEKİYLE AYNI.
+        const devirCheques = has("account_entries") && store.all("PRAGMA table_info(account_entries)").some(col => col.name === "devir_run") && Boolean(store.get("SELECT 1 AS found FROM account_entries WHERE devir_run <> '' LIMIT 1"));
+        const stray = devirCheques
+          ? store.all(
+              `SELECT c.id FROM cheques c LEFT JOIN invoices i ON i.id = c.invoice_id
+                 LEFT JOIN account_entries d ON d.id = c.invoice_id AND d.devir_run <> '' AND d.id GLOB 'devir-[0-9][0-9][0-9][0-9]-kalem-inv:*' AND d.account_id = c.account_id
+               WHERE c.invoice_id <> '' AND c.deleted_at IS NULL AND (i.id IS NULL OR i.status <> 'issued') AND d.id IS NULL LIMIT 5`,
+            )
+          : store.all("SELECT c.id FROM cheques c LEFT JOIN invoices i ON i.id = c.invoice_id WHERE c.invoice_id <> '' AND c.deleted_at IS NULL AND (i.id IS NULL OR i.status <> 'issued') LIMIT 5");
         checks.push({ code: "invoice:cheque", name: "Fatura ↔ çek/senet bağı", ok: stray.length === 0, count: stray.length, sample: stray.map(row => row.id) });
       }
       if (hasColumn("plans", "invoice_id")) {

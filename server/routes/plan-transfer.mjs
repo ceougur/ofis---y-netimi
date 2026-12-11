@@ -84,6 +84,8 @@ export function registerPlanTransfer(router, { store, bank, auth, audit, events,
   };
 
   // Veri, kartlar, tahsilatlar ve "ödendi say" işaretleri: ön izleme ile aktarma arasında değişirse aktarım durur.
+  // KTA-POS2 (göç 67): devrin bekleyen POS izi (devir_role 'pos') kayıt tahsilatı değil — aktarım onu görmez (parmak izi aynen: iz ön izleme ile aktarma arasında değişmez).
+  const paymentTrace = glue => (store.all("PRAGMA table_info(payments)").some(column => column.name === "devir_role") ? ` ${glue} devir_role = ''` : "");
   const fingerprint = () => {
     const payments = store.get("SELECT COUNT(*) AS n, COALESCE(MAX(COALESCE(updated_at, created_at)), '') AS at, COALESCE(SUM(amount), 0) AS sum FROM payments");
     const accountsRow = store.get("SELECT COUNT(*) AS n, COALESCE(MAX(updated_at), '') AS at FROM accounts");
@@ -189,7 +191,8 @@ export function registerPlanTransfer(router, { store, bank, auth, audit, events,
     // Kaydın kayıt kartından girilmiş tahsilatları (Kasa'daki "kayıt tahsilatı").
     const keys = new Set(records.map(record => record.key));
     const payments = new Map();
-    for (const payment of store.all("SELECT id, case_key AS caseKey, amount, date, note FROM payments ORDER BY date, created_at")) {
+    // KTA-POS2 (S-KTAPOS-2 = A; göç 67): devrin bekleyen POS izi (devir_role 'pos') kayıt tahsilatı değil — karta taşınmaz, kilit denetimine girmez, silinmez.
+    for (const payment of store.all(`SELECT id, case_key AS caseKey, amount, date, note FROM payments${paymentTrace("WHERE")} ORDER BY date, created_at`)) {
       if (!keys.has(payment.caseKey)) continue;
       if (!payments.has(payment.caseKey)) payments.set(payment.caseKey, []);
       payments.get(payment.caseKey).push(payment);
@@ -456,7 +459,7 @@ export function registerPlanTransfer(router, { store, bank, auth, audit, events,
         // v2.0.26 (gözden geçirme G6): kapanmış dönemdeki kayıt tahsilatı karta taşınmaz (kilitli dönemin kayıt tahsilatı ve taksit
         // hareketi değişirdi); kişi nedeniyle atlanır, tahsilat kayıtta kalır. Önceden bütün aktarım kapıda nedensiz 409 alıyordu.
         const lock = period?.lockedUntil?.() || "";
-        const lockedPay = lock && options.payments ? store.get("SELECT MIN(date) AS day FROM payments WHERE case_key = ? AND date <= ?", record.key, lock)?.day : "";
+        const lockedPay = lock && options.payments ? store.get(`SELECT MIN(date) AS day FROM payments WHERE case_key = ? AND date <= ?${paymentTrace("AND")}`, record.key, lock)?.day : "";
         if (lockedPay) {
           report.skipped.push({ key: record.key, name: record.name, reason: `${dayText(lockedPay)} tarihli kayıt tahsilatı kapatılmış (kilitli) dönemde (${dayText(lock)} ve öncesi); karta taşınamaz, kişi aktarılmadı. Tahsilatları taşımadan aktarabilir ya da yönetici dönem kilidini açınca yeniden deneyebilirsiniz.` });
           continue;
@@ -535,7 +538,7 @@ export function registerPlanTransfer(router, { store, bank, auth, audit, events,
         // Kayıt kartından girilmiş tahsilatlar karta taşınır (Kasa toplamı değişmez).
         if (options.payments) {
           const itemRows = store.all("SELECT id, due_date AS dueDate FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq", planId);
-          for (const payment of store.all("SELECT * FROM payments WHERE case_key = ? ORDER BY date, created_at, rowid", record.key)) {
+          for (const payment of store.all(`SELECT * FROM payments WHERE case_key = ?${paymentTrace("AND")} ORDER BY date, created_at, rowid`, record.key)) {
             const entryId = plansService.adoptPayment(user, planId, payment, itemForNote(payment.note, itemRows));
             store.run("DELETE FROM payments WHERE id = ?", payment.id);
             undo.payments.push({ row: payment, entryId });

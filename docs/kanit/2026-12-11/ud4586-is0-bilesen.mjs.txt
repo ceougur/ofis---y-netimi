@@ -1,0 +1,46 @@
+// UD #4586 İş 0 (b): saklanan veri tabanının KOPYASINDA (yalnız okuma — motor koşusu YOK) asıl faturanın kart / bağ defteri bileşenleri.
+// Kullanım: node bilesen.mjs <kod ağacı> <veri kopyası> <fatura no>
+// Açılışta taban kodun açılış onarımı (repairOwnCards) koşar — sonucu da yazılır (kopya üzerinde; asıl veri tabanı açılmaz).
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+const [ROOT, DATA, NUMBER] = process.argv.slice(2);
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const { startTestServer } = await import(pathToFileURL(path.join(ROOT, "test/helpers.mjs")).href);
+const server = await startTestServer({ bankPickLegacy: true, now: { time: "2026-12-11T12:00:00+03:00", fixed: true }, dataDir: DATA, backupDir: DATA + "-yedek", integrityScan: false });
+const r2 = v => Math.round((Number(v) || 0) * 100) / 100;
+try {
+  const ctx = server.app.context;
+  const store = server.app.store;
+  console.log("AÇILIŞ ONARIMI", JSON.stringify(ctx.ownCardRepair || null));
+  const row = store.get("SELECT id, number, issue_date AS date, account_id AS accountId, try_payable AS tryPayable, plan_id AS planId, payment_json AS paymentJson FROM invoices WHERE number = ?", NUMBER);
+  const st = ctx.invoices.cardLedgerState(row);
+  const plan = store.get("SELECT total, status FROM plans WHERE id = ?", row.planId);
+  const planIn = store.all("SELECT kind, amount FROM plan_entries WHERE plan_id = ?", row.planId).reduce((s, e) => s + (e.kind === "out" ? -1 : 1) * (Number(e.amount) || 0), 0);
+  const left = ctx.plans.leftOf ? ctx.plans.leftOf(row.planId) : null;
+  console.log("FATURA", row.number, row.date, "ödenecek", row.tryPayable, "kart toplamı", plan?.total, plan?.status, "kartın kendi tahsilatı", r2(planIn), "kart kalanı (leftOf)", left);
+  console.log("  durum (sonra): açık", st.open, "fazla (excess)", st.excess, "kapsanan", JSON.stringify(st.coveredBy || {}));
+  let closedAll = 0;
+  let artanAll = 0;
+  for (const r of store.all("SELECT id, number, issue_date AS date, payment_json AS j FROM invoices WHERE kind = 'sale_return' AND status = 'issued' AND original_id = ?", row.id)) {
+    const pj = JSON.parse(r.j || "{}");
+    const credits = store.all("SELECT id, amount FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind <> 'out'", r.id);
+    const ids = new Set(credits.map(e => e.id));
+    const credit = r2(credits.reduce((s, e) => s + Number(e.amount), 0));
+    const refund = r2(store.all("SELECT amount FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind = 'out'", r.id).reduce((s, e) => s + Number(e.amount), 0));
+    const closed = r2((st.closers || []).filter(c => ids.has(c.id)).reduce((s, c) => s + Number(c.amount), 0));
+    const rs = ctx.invoices.cardLedgerState({ id: r.id, accountId: row.accountId, tryPayable: 0 });
+    const nonAuto = r2((rs.closers || []).filter(c => c.mode !== "auto").reduce((s, c) => s + Number(c.amount), 0));
+    const auto = r2((rs.closers || []).filter(c => c.mode === "auto").reduce((s, c) => s + Number(c.amount), 0));
+    const artan = r2(Math.max(0, credit - nonAuto));
+    closedAll += closed;
+    artanAll += artan;
+    console.log("  İADE", r.number, r.date, "işaret", pj.lockAwareReturn ?? null, "alacak", credit, "geri ödeme (out)", refund, "asıl faturayı kapatan", closed, "iadenin kendi kapatanları (auto dışı)", nonAuto, "en eski borca (auto)", auto, "iade açığı", rs.open, "ARTAN (1. adım sonu)", artan);
+  }
+  const eski = r2(Math.max(0, st.open + closedAll - st.excess));
+  const yeni = r2(Math.max(0, st.open + closedAll + Math.min(st.excess, artanAll) - st.excess));
+  console.log("  iadeden ÖNCE (türetilmiş): açık", r2(st.open + closedAll), "fazla", r2(st.excess - Math.min(st.excess, artanAll)));
+  console.log("  HEDEF taban formülü = max(0, açık + kapatan − fazla) =", eski, "· DÜZELTİLMİŞ = max(0, açık + kapatan − (fazla − min(fazla, artan))) =", yeni);
+  console.log("  kart kalanı = hedef ise kart toplamı = kartın kendi tahsilatı + hedef:", "taban", r2(planIn + eski), "· düzeltilmiş", r2(planIn + yeni));
+} finally {
+  await server.close();
+}

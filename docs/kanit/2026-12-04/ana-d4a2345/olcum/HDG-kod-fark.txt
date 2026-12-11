@@ -1,0 +1,9 @@
+t4 denetim 85 · sonra 84 · t4 ok 80 · sonra ok 82
+YALNIZ t4: ledger:rule-diff Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2026 ve Öncesi) ok False count 2 fark 1690.7
+FARK doubtful:records count 2 → 0
+FARK doubtful:records ok false → true
+ÖRNEK SAYISI doubtful:records 2 → 0 ["dbt-3e9c5034-0401-4824-805b-b2699b4e2550 (Şüpheli Müşteri B T11): Şüpheli Alacağa Al başlığı yok, etkin değil ya da kayıtla uyuşmuyor"]
+FARK invoice:cheque count 5 → 0
+FARK invoice:cheque ok false → true
+ÖRNEK SAYISI invoice:cheque 5 → 0 ["cheque-e8999527-ee77-42e3-ab60-cade5b8d2006~3"]
+ÜST failures [{"code": "doubtful:records", "name": "Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)", "ok": false, "count": 2, "sample": ["d → [{"code": "stock:opening", "name": "Açılış Stoku ↔ Ana Defter (B 153 / A 519)", "ok": false, "count": 903, "sample": ["stock-open:devir-2026-stok-stoc

@@ -1,0 +1,21 @@
+import json, sys
+B = "/root/destek-ortam/birlesik-d"
+for name in sys.argv[1:]:
+    try:
+        d = json.load(open(f"{B}/iptal-{name}.json"))
+    except Exception as e:
+        print(name, "okunamadı", e); continue
+    print("=====", name)
+    if "hata" in d:
+        print("HATA", d["hata"][:1500]); continue
+    for k in ["devirsizKilitli", "borc-alacak", "sadece-bakiye", "devirsizKilitsiz"]:
+        r = d.get(k)
+        if not r: print(k, "yok"); continue
+        print("--", k, "durum değişti:", r["degisti"], "| Mutabakat önce", r["once"]["mutabakat"], "sonra", r["sonra"]["mutabakat"])
+        print("   satış önce:", r["once"]["satis"])
+        if r["degisti"]: print("   satış sonra:", r["sonra"]["satis"]); print("   hesap önce/sonra:", r["once"]["hesap"], r["sonra"]["hesap"]); print("   bakiye:", r["once"]["bakiye"], r["sonra"]["bakiye"]); print("   stok:", r["once"]["stok"], r["sonra"]["stok"])
+        for t in r["tries"]:
+            print("   ", t["satis"], "void:", t["void"][:2], t["void"][2][:110], "| sil(", t["hedef"], "):", t["sil"][:2], (t["sil"][2][:110] if len(t["sil"]) > 2 else ""))
+    a, b = d.get("devirsizKilitli"), d.get("borc-alacak")
+    if a and b:
+        print("ÖNCE durum devirli(b-a) = devirsiz kilitli:", {k: a["once"][k] == b["once"][k] for k in ["hesap", "satis", "bakiye", "stok", "mutabakat"]})

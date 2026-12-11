@@ -1,0 +1,33 @@
+[kanit] son-o1-is4-p2b-UTC: GEÇTİ · çıkış 0 · 199/199 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit cd48dc0 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+[kanit] son-o1-is4-p2b-Europe-Istanbul: GEÇTİ · çıkış 0 · 199/199 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit cd48dc0 +14 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+m1-azalis-kolu-yok: uygulandı
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+m1-azalis-kolu-yok UTC çıkış 1 # pass 3 # fail 9 # cancelled 0  düşen: (a) (b) (d) (e) (f) (f2) (i) (h) (g) 
+m1-azalis-kolu-yok Europe-Istanbul çıkış 1 # pass 3 # fail 9 # cancelled 0  düşen: (a) (b) (d) (e) (f) (f2) (i) (h) (g) 
+m2-karsilanmis-da-durdurur: uygulandı
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+m2-karsilanmis-da-durdurur UTC çıkış 1 # pass 9 # fail 3 # cancelled 0  düşen: (c) (c2) (d) 
+m2-karsilanmis-da-durdurur Europe-Istanbul çıkış 1 # pass 9 # fail 3 # cancelled 0  düşen: (c) (c2) (d) 
+m3-mahsupsuz-ay-yok-sayilir: uygulandı
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+m3-mahsupsuz-ay-yok-sayilir UTC çıkış 1 # pass 11 # fail 1 # cancelled 0  düşen: (c2) 
+m3-mahsupsuz-ay-yok-sayilir Europe-Istanbul çıkış 1 # pass 11 # fail 1 # cancelled 0  düşen: (c2) 
+m4-onceki-yil-da-durdurur: uygulandı
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+m4-onceki-yil-da-durdurur UTC çıkış 1 # pass 11 # fail 1 # cancelled 0  düşen: (f) 
+m4-onceki-yil-da-durdurur Europe-Istanbul çıkış 1 # pass 11 # fail 1 # cancelled 0  düşen: (f) 
+m5-tutar-ters-artti: uygulandı
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+m5-tutar-ters-artti UTC çıkış 1 # pass 4 # fail 8 # cancelled 0  düşen: (a) (b) (d) (f) (f2) (i) (h) (g) 
+m5-tutar-ters-artti Europe-Istanbul çıkış 1 # pass 4 # fail 8 # cancelled 0  düşen: (a) (b) (d) (f) (f2) (i) (h) (g) 
+m6-esik-1-tl: uygulandı
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+m6-esik-1-tl UTC çıkış 1 # pass 11 # fail 1 # cancelled 0  düşen: (i) 
+m6-esik-1-tl Europe-Istanbul çıkış 1 # pass 11 # fail 1 # cancelled 0  düşen: (i) 
+m7-K-sonrasi-mahsup-sayilmaz: uygulandı
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+m7-K-sonrasi-mahsup-sayilmaz UTC çıkış 1 # pass 11 # fail 1 # cancelled 0  düşen: (j) 
+m7-K-sonrasi-mahsup-sayilmaz Europe-Istanbul çıkış 1 # pass 11 # fail 1 # cancelled 0  düşen: (j) 
+?? node_modules
+
+[exited with code 0]

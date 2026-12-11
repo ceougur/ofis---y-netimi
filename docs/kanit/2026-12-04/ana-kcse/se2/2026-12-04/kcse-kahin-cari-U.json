@@ -1,0 +1,32 @@
+{
+  "ad": "kcse-kahin-cari-U",
+  "komut": "npm run -s test:kahin-cari",
+  "commit": "fe09d95d2e92b6dc259d7aeb5aa70398062506c7",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T07:49:19.065Z",
+  "sure_sn": 1158.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 29777,
+    "gecen": 29777,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-se2/kanit/2026-12-04/kcse-kahin-cari-U.log",
+  "klasor": "/dev/shm/kcse-sin",
+  "ham_cikti_sha256": "33532884ff233847ac6f0c496bc08c820b1a5e2c56503ee1021c62af6cb99ae1",
+  "ham_cikti_bayt": 105167
+}

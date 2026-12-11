@@ -1,0 +1,21 @@
+# D4a TUR 13 — ABBAAB dönüşümlü ölçüm tablosu: her yol için eski / yeni üç açılışın 'ilk hariç medyan'ları ve ortalamaları (iki TZ); özet eski = yeni denetimi.
+import json, glob, os, statistics
+D = "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a13/hiz/ab"
+rows = {}
+ozet = {}
+loads = []
+for f in sorted(glob.glob(D + "/ab-*.json")):
+    d = json.load(open(f))
+    base = os.path.basename(f)[3:-5]
+    tz, n, et = base.rsplit("-", 2)
+    loads.append(f"{tz} {n} {et}: {d['load']}")
+    for tag, v in d["olcum"].items():
+        rows.setdefault((tz, tag), {"eski": [], "yeni": []})[et].append(v["medyanIlkHaric"])
+        ozet.setdefault((tz, tag), set()).add(v["ozet"])
+print("| TZ | yol | eski (3 açılış, ilk hariç medyan) ms | yeni ms | ortalama eski → yeni | fark | özet eski = yeni |")
+print("|---|---|---|---|---|---|---|")
+for (tz, tag), v in rows.items():
+    a, b = statistics.mean(v["eski"]), statistics.mean(v["yeni"])
+    print(f"| {tz} | {tag} | {' / '.join(map(str, v['eski']))} | {' / '.join(map(str, v['yeni']))} | {a:.0f} → {b:.0f} | {(b - a) / a * 100:+.1f}% | {'EVET' if len(ozet[(tz, tag)]) == 1 else 'HAYIR ' + ','.join(ozet[(tz, tag)])} |")
+print()
+print("Başta yük (1 / 5 / 15 dk): " + " · ".join(loads))

@@ -1,0 +1,18 @@
+| TZ | yol | eski (3 açılış, ilk hariç medyan) ms | yeni ms | ortalama eski → yeni | fark | özet eski = yeni |
+|---|---|---|---|---|---|---|
+| Europe-Istanbul | genelBakis | 38 / 44 / 35 | 46 / 38 / 36 | 39 → 40 | +2.6% | EVET |
+| Europe-Istanbul | cariListesi | 487 / 553 / 478 | 518 / 488 / 573 | 506 → 526 | +4.0% | EVET |
+| Europe-Istanbul | cariDetay | 13 / 11 / 10 | 10 / 10 / 10 | 11 → 10 | -11.8% | EVET |
+| Europe-Istanbul | cariMizani2026 | 410 / 456 / 399 | 388 / 424 / 369 | 422 → 394 | -6.6% | EVET |
+| Europe-Istanbul | cariMizani2027 | 418 / 420 / 419 | 383 / 400 / 437 | 419 → 407 | -2.9% | EVET |
+| Europe-Istanbul | cariEkstre | 10 / 11 / 11 | 11 / 10 / 9 | 11 → 10 | -6.2% | EVET |
+| Europe-Istanbul | hesapMizani | 942 / 938 / 943 | 961 / 959 / 931 | 941 → 950 | +1.0% | EVET |
+| UTC | genelBakis | 50 / 38 / 37 | 44 / 48 / 35 | 42 → 42 | +1.6% | EVET |
+| UTC | cariListesi | 612 / 566 / 508 | 583 / 571 / 502 | 562 → 552 | -1.8% | EVET |
+| UTC | cariDetay | 15 / 11 / 11 | 13 / 13 / 13 | 12 → 13 | +5.4% | EVET |
+| UTC | cariMizani2026 | 426 / 483 / 450 | 468 / 413 / 376 | 453 → 419 | -7.5% | EVET |
+| UTC | cariMizani2027 | 492 / 468 / 447 | 489 / 474 / 419 | 469 → 461 | -1.8% | EVET |
+| UTC | cariEkstre | 13 / 12 / 13 | 10 / 14 / 11 | 13 → 12 | -7.9% | EVET |
+| UTC | hesapMizani | 1050 / 1014 / 1089 | 988 / 1068 / 927 | 1051 → 994 | -5.4% | EVET |
+
+Başta yük (1 / 5 / 15 dk): Europe-Istanbul 1 eski: 0.98 1.16 1.26 · Europe-Istanbul 2 yeni: 1.28 1.21 1.28 · Europe-Istanbul 3 yeni: 1.20 1.20 1.27 · Europe-Istanbul 4 eski: 1.16 1.19 1.27 · Europe-Istanbul 5 eski: 1.47 1.26 1.29 · Europe-Istanbul 6 yeni: 1.37 1.24 1.28 · UTC 1 eski: 0.88 1.23 1.30 · UTC 2 yeni: 0.92 1.22 1.29 · UTC 3 yeni: 0.93 1.20 1.28 · UTC 4 eski: 0.95 1.19 1.28 · UTC 5 eski: 0.97 1.18 1.27 · UTC 6 yeni: 0.98 1.17 1.26

@@ -1,0 +1,29 @@
+a, g5b, ikd, dtd, ctd, s2sil, sgy, kks, kkd, kky, s2g, dt2); gp03-c5c-gider-odemesi-karsiligini-yaz (xo, ky1, ky2, ky3, kym, xd)
+
+ÖZET [2.5.0]: 129 senaryo, 30417 denetim, 20 fark (BULGU 16), 7 bilinen sınır (BILINEN.json; başarısız sayılmaz), 638 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: Gider Ödemesi (GÖ) 245, K1–K5 birleşik tur 5, KİLİT TUR 4b-2: S-K3-1 12, KİLİT TUR 4b-2: S-KLDK-2 17, eşleme 6, Ç5-C 353; 638 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmalı), 0 okuma hatası, 0 yakalanmayan mutasyon, 12 atlanan senaryo. Ham çıktı: /dev/shm/se2-tmp/mut4
+BİLİNEN SINIRLAR (7): b3y-taahhut-alacak-bakiye k1:k4:akis; b3y-taahhut-alacak-bakiye k1:k4:kisiler; b3y-taahhut-alacak-bakiye k1:k4:vade; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:borc; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:grup; b3y-taahhut-alacak-bakiye k1:rapor:2026/1013:borc; b3y-taahhut-alacak-bakiye k1:rapor:2026/1013:grup
+29759/29779 denetim geçti (7 bilinen sınır dahil) (638 yapım aşaması ayrı sayıldı — 638 denetim + 0 okuma hatası; geçti sayılmadı)
+
+[kanit] başarısız testler (20):
+  ✖ [BULGU PLAN · SINIF DIŞI · GÖ: GÖ adımı i1 programa gönderilmedi] adim:i1:durum: program "program özelliği yok — Gider Ödemesi (GÖ)" · kâhin "ok" (adım kabul edilir)
+  ✖ [BULGU PLAN · SINIF DIŞI · GÖ: GÖ adımı i2 programa gönderilmedi] adim:i2:durum: program "program özelliği yok — Gider Ödemesi (GÖ)" · kâhin "ok" (adım kabul edilir)
+  ✖ [BULGU KULLANICI · SINIF DIŞI · GÖ: GÖ adımı i3 programa gönderilmedi] adim:i3:durum: program "program özelliği yok — Gider Ödemesi (GÖ)" · kâhin "ret" (§47 Y35-10 (b) S-SUR-1 = B: POS iadelerinin toplamı (19000) tahsilatın tutarını (18900) aşıyor — ret)
+  ✖ [BULGU KULLANICI · SINIF DIŞI · GÖ: GÖ adımı i3 programa gönderilmedi] adim:i3:neden: program "okunamadı" · kâhin "S-SUR-1" (§47 Y35-10 (b) S-SUR-1 = B: POS iadelerinin toplamı (19000) tahsilatın tutarını (18900) aşıyor — ret)
+  ✖ [BULGU PLAN · SINIF DIŞI · GÖ: senaryonun ilk GÖ adımından (i1) sonra] k1:cari:C1:bakiye: program 61763 · kâhin 62763 (B1.1/B2.7 bakiye = borçlar − alacaklar)
+  ✖ [BULGU KULLANICI · GÖ: senaryonun ilk GÖ adımından (i1) sonra] k1:cari:C1:gecikmis: program 61763 · kâhin 62763 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesind
+  ✖ [BULGU PLAN · SINIF DIŞI · GÖ: senaryonun ilk GÖ adımından (i1) sonra] k1:cari:C3:bakiye: program -5000 · kâhin -2000 (B1.1/B2.7 bakiye = borçlar − alacaklar)
+  ✖ [BULGU KULLANICI · SINIF DIŞI · GÖ: senaryonun ilk GÖ adımından (i1) sonra] k1:fatura:F1:acik: program 61763 · kâhin 62763 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta))
+  ✖ [BULGU KULLANICI · GÖ: senaryonun ilk GÖ adımından (i1) sonra] k1:fatura:F1:gosterilen: program 61763 · kâhin 62763 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✖ [BULGU KULLANICI · GÖ: senaryonun ilk GÖ adımından (i1) sonra] k1:fatura:F1:liste:gosterilen: program 61763 · kâhin 62763 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✖ [İNCELE YAYGIN · SINIF DIŞI · GÖ: senaryonun ilk GÖ adımından (i1) sonra] k1:takvim:fatura:F1: program {"amount":61763,"direction":"in"} · kâhin {"amount":62763,"direction":"in"} (madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık))
+  ✖ [BULGU PLAN · SINIF DIŞI · GÖ: GÖ adımı i6 programa gönderilmedi] adim:i6:durum: program "program özelliği yok — Gider Ödemesi (GÖ)" · kâhin "ok" (adım kabul edilir)
+  ✖ [BULGU PLAN · SINIF DIŞI · GÖ: senaryonun ilk GÖ adımından (i4) sonra] k1:cari:C6:bakiye: program 0 · kâhin 10000 (B1.1/B2.7 bakiye = borçlar − alacaklar)
+  ✖ [BULGU KULLANICI · GÖ: senaryonun ilk GÖ adımından (i4) sonra] k1:cari:C6:gecikmis: program 0 · kâhin 10000 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (
+  ✖ [BULGU KULLANICI · SINIF DIŞI · GÖ: senaryonun ilk GÖ adımından (i4) sonra] k1:fatura:F6:acik: program 0 · kâhin 10000 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta))
+  ✖ [BULGU KULLANICI · GÖ: senaryonun ilk GÖ adımından (i4) sonra] k1:fatura:F6:gosterilen: program 0 · kâhin 10000 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✖ [BULGU KULLANICI · GÖ: senaryonun ilk GÖ adımından (i4) sonra] k1:fatura:F6:liste:gosterilen: program 0 · kâhin 10000 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✖ [İNCELE YAYGIN · SINIF DIŞI · GÖ: senaryonun ilk GÖ adımından (i4) sonra] k1:takvim:fatura:F6: program "yok" · kâhin {"amount":10000,"direction":"in"} (madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık))
+  ✖ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:projeksiyon:cari: program "tuttu" · kâhin 0 (YAPIM AŞAMASI KAPANDI — listeden silin (Cari kâhini 36; liste program 1))
+  ✖ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:takvim:cariKalemSayisi: program "tuttu" · kâhin 0 (YAPIM AŞAMASI KAPANDI — listeden silin (Cari kâhini 36; liste program 1))
+
+[kanit] se2-mutant-cari-4: BAŞARISIZ (çıkış 1; 20 başarısız, 0 iptal) · çıkış 1 · 29759/29779 geçti, 20 başarısız, 0 iptal, 0 atlanan · commit 824bb2d +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

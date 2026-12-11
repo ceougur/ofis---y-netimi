@@ -1,0 +1,122 @@
+--- a/server/lib/devir/plan-worker.mjs
++++ b/server/lib/devir/plan-worker.mjs
+@@ -15,6 +15,7 @@
+ import { buildDevirPlan, checkCutoff } from "./plan.mjs";
+ import { devirPreflight } from "./preflight.mjs";
+ import { devirReport } from "./report.mjs";
++import { previewOzeti } from "./hiz-ozet.mjs";
+ 
+ /** İş parçacığında (ya da iş parçacığısız yolda) Ana Defter servisinin salt okuma kurulumu. */
+ export function readOnlyServices({ store, time }) {
+@@ -57,6 +58,7 @@
+   const { dbPath, time, job } = workerData;
+   let db = null;
+   let reply;
++  let transfer = [];
+   try {
+     db = openDatabase(dbPath, { readOnly: true });
+     const store = createStore(db);
+@@ -65,7 +67,16 @@
+     try {
+       // Sonuç iş parçacığında JSON'a çevrilir (ana iş parçacığı büyük nesneyi ne kopyalar ne yeniden çevirir — olay döngüsü ≤ 50 ms; ders 47). Rapor satırları PDF / Excel için ayrıca.
+       const data = runPreview({ store, ledger, job, progress: asama => parentPort.postMessage({ type: "progress", asama }) });
+-      reply = { type: "result", ok: true, json: JSON.stringify(data), raporJson: JSON.stringify(data.rapor) };
++      const json = JSON.stringify(data);
++      if (workerData.bayt) {
++        // 2.5.2 A 20 (H1; ÖLÇÜLDÜ — docs/devir/2.5.2-DEVAM/hiz20-rapor.md): 100 bin satırda sonuç ~28 MB; METİN olarak iletilince ana iş parçacığı iletiyi çözerken ve
++        // yanıtı UTF-8'e çevirirken 100–140 ms durur, Devri Başlat ön izlemeyi yeniden ayrıştırırken ~60–100 ms. 'bayt' kipinde sonuç iş parçacığında UTF-8 BAYTLARINA
++        // çevrilir ve kopyasız AKTARILIR (transfer); başlatmanın okuduğu küçük özet ayrıca (sonucun aynı alanları — hiz-ozet.mjs). Baytlar = JSON.stringify(data)'nın
++        // UTF-8'i (eşdeğerlik: test/devir-hiz-onizleme.test.mjs). Kip verilmezse eski düzen (metin) aynen.
++        const bytes = new TextEncoder().encode(json);
++        reply = { type: "result", ok: true, bytes, ozetJson: JSON.stringify(previewOzeti(data)), raporJson: JSON.stringify(data.rapor) };
++        transfer = [bytes.buffer];
++      } else reply = { type: "result", ok: true, json, raporJson: JSON.stringify(data.rapor) };
+     } finally {
+       db.exec("COMMIT");
+     }
+@@ -78,5 +89,5 @@
+       // zaten kapalı
+     }
+   }
+-  parentPort.postMessage(reply);
++  parentPort.postMessage(reply, transfer);
+ }
+--- /dev/null
++++ b/server/lib/devir/hiz-ozet.mjs
+@@ -0,0 +1,17 @@
++// 2.5.2 A 20 (H1) — ön izleme sonucunun Devri Başlat'ın okuduğu KÜÇÜK özeti (ana iş parçacığı 100 bin satırda ~28 MB'lık sonucu yeniden ayrıştırmasın — ölçüm
++// docs/devir/2.5.2-DEVAM/hiz20-rapor.md). Özet sonucun AYNI alanlarının aynı yapıdaki alt kümesidir: başlatma (routes/devir.mjs startApply) yalnız
++// onDenetim.durdurur, plan.newYear.banka ve plan.meta.veriSurumu okur. Eşdeğerlik: test/devir-hiz-onizleme.test.mjs (özet = sonucun bu alanları, bayt bayt).
++export const OZET_ALANLARI = Object.freeze(["onDenetim.durdurur", "plan.newYear.banka", "plan.meta.veriSurumu"]);
++
++/** data: runPreview'un dönüşü (ya da JSON'dan ayrıştırılmış hâli) → { onDenetim: { durdurur }, plan: { newYear: { banka }, meta: { veriSurumu } } } (olmayan alan yazılmaz). */
++export function previewOzeti(data) {
++  const out = {};
++  if (data?.onDenetim && "durdurur" in data.onDenetim) out.onDenetim = { durdurur: data.onDenetim.durdurur };
++  const plan = data?.plan;
++  if (plan) {
++    out.plan = {};
++    if (plan.newYear && "banka" in plan.newYear) out.plan.newYear = { banka: plan.newYear.banka };
++    if (plan.meta && "veriSurumu" in plan.meta) out.plan.meta = { veriSurumu: plan.meta.veriSurumu };
++  }
++  return out;
++}
+--- /dev/null
++++ b/server/lib/devir/hiz-yedek.mjs
+@@ -0,0 +1,56 @@
++// 2.5.2 A 20 (H1) — devir yedeğinin veri tabanı kopyasını (createBackup: VACUUM INTO + kullanım defteri + şirket kimliği) İŞ PARÇACIĞINDA alır.
++// ÖLÇÜLDÜ (docs/devir/2.5.2-DEVAM/hiz20-rapor.md): 100 bin satırlık 001'de devir yedeğinin VACUUM INTO'su ana iş parçacığında ~240 ms (olay döngüsü bütçesi 50 ms;
++// 1 M satırda ~2,4 sn). Bu işlev AYNI createBackup'ı iş parçacığında, canlı dosyaya açılan KISA SÜRELİ SALT OKUNUR bağlantıyla çağırır (devir iş parçacığının
++// çalışma kopyasıyla aynı düzen — apply.mjs makeWorkCopies). Çağıran bakım kipinde olmalıdır (yazım yok; WAL'daki işlenmiş satırlar salt okunur bağlantıda görünür).
++// Sonuç createBackup'ın dönüşüyle AYNI ({ name, path, size, folder, company, identity }); hata createBackup'ınki (ileti + kod) — iş parçacığı kapanırsa Error.
++// Eşdeğerlik: test/devir-hiz-yedek.test.mjs (ana iş parçacığı ↔ iş parçacığı yedeği: dosya adı, tablolar ve satırlar aynı).
++// KULLANIM (öneri yaması — lib/devir/devir-backups.mjs createDevirBackup; H2'de uygulanır): createBackup(db, …) yerine await createBackupInWorker({ dbPath, backupDir, options }).
++import { isMainThread, parentPort, Worker, workerData } from "node:worker_threads";
++import { createBackup } from "../backup.mjs";
++import { openDatabase } from "../db.mjs";
++
++const ENTRY = new URL(import.meta.url);
++export const BACKUP_WORKER_TIMEOUT_MS = 30 * 60_000;
++
++/** dbPath: canlı veri dosyası; backupDir + options: createBackup'ın aynı bağımsız değişkenleri (kopyalanabilir değerler). */
++export function createBackupInWorker({ dbPath, backupDir, options = {}, timeoutMs = BACKUP_WORKER_TIMEOUT_MS }) {
++  return new Promise((resolve, reject) => {
++    let settled = false;
++    const worker = new Worker(ENTRY, { workerData: { devirYedekVt: true, dbPath, backupDir, options }, name: "destekofis-devir-yedek" });
++    worker.unref();
++    const finish = (error, value) => {
++      if (settled) return;
++      settled = true;
++      clearTimeout(timer);
++      if (error) reject(error);
++      else resolve(value);
++      worker.terminate().catch(() => {});
++    };
++    const timer = setTimeout(() => finish(new Error("devir yedeği zamanında alınamadı")), timeoutMs);
++    timer.unref?.();
++    worker.on("message", message => {
++      if (message?.ok) return finish(null, message.result);
++      return finish(Object.assign(new Error(message?.message || "devir yedeği alınamadı"), { code: message?.code || undefined, stack: message?.stack || "" }));
++    });
++    worker.once("error", error => finish(error instanceof Error ? error : new Error(String(error))));
++    worker.once("exit", code => finish(new Error(`devir yedeği iş parçacığı kapandı (kod ${code})`)));
++  });
++}
++
++if (!isMainThread && workerData?.devirYedekVt) {
++  let reply;
++  let db = null;
++  try {
++    db = openDatabase(workerData.dbPath, { readOnly: true });
++    reply = { ok: true, result: createBackup(db, workerData.backupDir, workerData.options || {}) };
++  } catch (error) {
++    reply = { ok: false, message: String(error?.message || error), code: error?.code || "", stack: String(error?.stack || "") };
++  } finally {
++    try {
++      db?.close();
++    } catch {
++      // zaten kapalı
++    }
++  }
++  parentPort.postMessage(reply);
++}

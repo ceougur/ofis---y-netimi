@@ -1,0 +1,40 @@
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: kilit izinin önbelleği: aynı durumda aynı iz; bu bağlantının yazımı, başka bağlantının yazımı ve geri alınan işlem sonrası baştan hesaplanan izle aynı
+    ok 2 - kilit izinin önbelleği: aynı durumda aynı iz; bu bağlantının yazımı, başka bağlantının yazımı ve geri alınan işlem sonrası baştan hesaplanan izle aynı
+      ---
+      duration_ms: 34.624617
+      type: 'test'
+      ...
+    1..2
+not ok 474 - Ç5-A tur 1f — Ana Defter türetmesinin okuduğu her sütun kilit izinde ya da gerekçeli açık istisnada (kalıcı kaynak tarama; §16)
+  ---
+  duration_ms: 2084.5774
+  type: 'suite'
+  location: '/dev/shm/sa-d4a2/test/defter-kaynak-iz-250.test.mjs:304:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..474
+# tests 1812
+# suites 438
+# pass 1807
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 902836.639434
+
+[kanit] başarısız testler (5):
+  ✖ kapı süzgeci — sorgu planı veriyle büyümez (EXPLAIN QUERY PLAN) › günlük işlerin hiçbirinde büyük tablo baştan sona dolaşılmaz [test/banka-210-kapi-plan.test.mjs:167:3] — cari havale tahsilatı: süzgeç yolunda tam tarama · + actual - expected · + [ (beklenen , gelen )
+  ✖ kapı süzgeci — sorgu planı veriyle büyümez (EXPLAIN QUERY PLAN) › banka hesabı yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan [test/banka-210-kapi-plan.test.mjs:201:3] — Bu Hesaba Ata: süzgeç yolunda tam tarama · + actual - expected · + [ (beklenen , gelen )
+  ✖ kapı süzgeci — sorgu planı veriyle büyümez (EXPLAIN QUERY PLAN) › Banka Fişi yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan [test/banka-210-kapi-plan.test.mjs:232:3] — masraf (KDV: fatura + havale): süzgeç yolunda tam tarama · + actual - expected · + [ (beklenen , gelen )
+  ✖ kapı süzgeci — sorgu planı veriyle büyümez (EXPLAIN QUERY PLAN) › Bankaya Tahsile Ver yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan [test/banka-210-kapi-plan.test.mjs:262:3] — Bankaya Tahsile Ver: süzgeç yolunda tam tarama · + actual - expected · + [ (beklenen , gelen )
+  ✖ Ç5-A tur 1f — Ana Defter türetmesinin okuduğu her sütun kilit izinde ya da gerekçeli açık istisnada (kalıcı kaynak tarama; §16) › türetmenin okuduğu her sütun: kilitli satırda değişince iz değişir ya da açık istisnada; istisnalar güncel (hepsi türetmede okunuyor) [test/defter-kaynak-iz-250.test.mjs:308:3] — kilit izinde OLMAYAN ve istisna listesinde de olmayan türetme sütunları (LOCK_SQL'e ekleyin ya da gerekçeyle istisnaya yazın): cheque_events.devir_run, cheque_events.to_status, plan_entries.devir_run, plans.devir_open_minor, plans.devir_run, vat_openings.account, vat_openings.date, vat_openings.devir_run, vat_openings.id, vat_openings.minor, vat_openings.period · + actual - expected · + [ (beklenen , gelen )
+
+[kanit] d4a2-tam-P8a: BAŞARISIZ (çıkış 1; 5 başarısız, 0 iptal) · çıkış 1 · 1807/1812 geçti, 5 başarısız, 0 iptal, 0 atlanan · commit 6016158 +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

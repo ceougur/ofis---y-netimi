@@ -1,0 +1,38 @@
+{
+  "ad": "yk-cik-eski-yavas-UTC",
+  "komut": "env NODE_OPTIONS=--import=file:///dev/shm/ana-yk/cik-eski/test/fixtures/edm-yavas-yol.mjs EDM_YAVAS_MS=3200 EDM_YAVAS_ILK=1 EDM_YAVAS_SON=20 node --test --test-reporter=tap --test-name-pattern=testin dişi test/edm-gercek-duzenek.test.mjs",
+  "commit": "c5579a16ea8fa2f5f56bbf647694846bbfa397c5",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T03:06:17.125Z",
+  "sure_sn": 29.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1,
+    "gecen": 0,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "--eszamanli: kuru koşu (sahte EDM) › testin dişi: sahte EDM'ye enjekte edilen her hata düzeneği KIRMIZI yapar, neden iletide (kayıp, çift kayıt, yanlış durum, askı)",
+      "konum": "test/edm-gercek-duzenek.test.mjs:345:3",
+      "hata": "askıda yalnız o istek kalır; belge yine izlenir ve öbür değişmezler geçer: · ya-eszamanli-kayit: A02 (fatura1, VKN) ASKIDA: 3 sn içinde yanıt yok 3000 ms: Kaydet ve Gönder → TES2026772528289, e-Belge durumu sent (beklenen: EDM'ye iletildi) · ya-eszamanli-kayit: A03 (fatura2, TCKN) ASKIDA: 3 sn içinde yanıt yok 3000 ms: Kaydet ve Gönder → TES2026772528290, e-Belge durumu sent (beklenen: EDM'ye iletildi) (beklenen 1, gelen 19)"
+    }
+  ],
+  "ham_cikti": "../../../../root/destek-ortam/ana-yedek/yedek-ana/d2/yk-1210/kanit/2026-12-10/yk-cik-eski-yavas-UTC.log",
+  "klasor": "/dev/shm/ana-yk/cik-eski",
+  "ham_cikti_sha256": "9669f7d1f1a5c947dbf5db834d4346cb141a409c22130216c20fff1ea2f3d3ad",
+  "ham_cikti_bayt": 5141
+}
