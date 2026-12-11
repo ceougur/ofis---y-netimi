@@ -11,6 +11,7 @@
 #           + kaynak tarayıcılar (ders 58), UTC + İST, ≤ ~30 dk'lık parçalar — beklenen: hepsi YEŞİL; değişen beklenti yalnız ajanın raporunda gerekçeli olanlar
 # 11.12 ud4586c: DOSYA SINIRI'na server/lib/obligation-input.mjs eklendi (BAŞ MİMAR KARARI BM-UD4586-SINIR-1 — sıranın girdi kurucusu).
 # 11.12 ud4586d: DOSYA SINIRI'na server/routes/ledger.mjs (kilit yazan ortak işlevden yalnız çağrı) ve server/app.mjs (açılışta yalnız çağrı) eklendi — görev metni DOSYA SINIRI (BM-UD4586D-0).
+# 11.12 ud4586d G34: EKSTRA_DEGISEN="<yol> ..." — DEĞİŞMİŞ (eklenmemiş) test dosyaları da eski ağaca kopyalanıp koşulur (ders 7: yeni beklenti eski kodda kırmızı); koşudan sonra git checkout ile geri alınır.
 # Her iş ayrı arka plan işi (dış sınır 2 saat; ders 50 / 55). Kırmızı parça yeşil için YENİDEN KOŞULMAZ (ders 20). Kanıt commit'e göre klasörlenir.
 ANA=/home/user/ofis---y-netimi
 B=/root/destek-ortam/ana-yk
@@ -63,10 +64,12 @@ case $IS in
     kur "$E" "$TABAN" || exit 1
     temiz "$E" || { echo "taban ağacı temiz değil (önceki kopya kalıntısı?) — DUR" >> "$OZ"; exit 1; }
     mapfile -t EK < <(git -C "$ANA" diff --name-only --diff-filter=A "$TABAN" "$C" -- test)
-    for f in "${EK[@]}"; do mkdir -p "$E/$(dirname "$f")" && git -C "$ANA" show "$C:$f" > "$E/$f" || exit 1; done
-    echo "    taban ağacına kopyalanan (yalnız EKLENEN): ${EK[*]}" >> "$OZ"
-    for tz in UTC Europe/Istanbul; do n=${tz/Europe\/Istanbul/IST}; kos ud4586-yk-eski-$TK-$n "$tz" 1800 "$E" node --test --test-concurrency=2 "${YENI[@]}"; done
+    DEG=(${EKSTRA_DEGISEN:-})
+    for f in "${EK[@]}" "${DEG[@]}"; do mkdir -p "$E/$(dirname "$f")" && git -C "$ANA" show "$C:$f" > "$E/$f" || exit 1; done
+    echo "    taban ağacına kopyalanan (EKLENEN): ${EK[*]}; (DEĞİŞMİŞ, ders 7): ${DEG[*]:-yok}" >> "$OZ"
+    for tz in UTC Europe/Istanbul; do n=${tz/Europe\/Istanbul/IST}; kos ud4586-yk-eski-$TK-$n "$tz" 1800 "$E" node --test --test-concurrency=2 "${YENI[@]}" "${DEG[@]}"; done
     for f in "${EK[@]}"; do rm -f -- "$E/$f"; done
+    for f in "${DEG[@]}"; do git -C "$E" checkout -q -- "$f"; done
     temiz "$E" || echo "    taban ağacı koşudan sonra temiz değil: $(git -C "$E" status --porcelain | head -5 | tr '\n' ' ')" >> "$OZ" ;;
   tohum)
     O=$D/tohum-$C
