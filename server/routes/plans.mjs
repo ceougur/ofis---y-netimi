@@ -435,11 +435,63 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   }
   // Kart ekranı (GET): kartın kendi hesabı + kuyruk görünümü.
   // 2.5.1 Mİ (S-Mİ1-1 = A): pencerenin, makbuzun ve kart ekstresinin taksit numarası görünen numara (lib/plan-item-no.mjs; kartın kendi vadesinden — shaped.items).
+  // 2.5.2 UD #4586 devam 4 (ud4586e — BM-UD4586E-K8, BAŞ MİMAR KARARI; S118 = B "sınır, soru ve formda önerilen tutar kartın KENDİ kalanından"): kilitli hâlde kart küçülmez (S-KS35-2 = A),
+  // ama kartın KENDİ hesabı 2.5.1'deki gibi — kuralına giren iadenin kartta tutulan payı (invoices.ownCardHeld) iadenin GÜNÜNDE kartı kesmiş sayılır (2.5.1'de iade kartı keserdi). Kesim kuralı
+  // shrinkPlan / cutTargets'ın AYNISI, SANAL: iade başına (yazım sırası) o güne kadarki kart tahsilatlarıyla kesim = min(pay, o günkü kalan); önce allocate'e göre en eski açık taksitler, artarsa
+  // sondan. Sonra MEVCUT allocate (lib/plans.mjs — değişmez) sanal taksitler + (toplam − kesim) + tahsilatlarla. history: kesimin tarihçesi (bütün tahsilatlar); entries: son allocate (düzeltmede
+  // düzeltilen hariç). Dönüş { cut, ledger } ya da null (pay yok). YALNIZ assertRoom ve tek kartın ayrıntısı (detailView) çağırır — liste / özet / kuyruk yolları DEĞİŞMEZ.
+  function heldLedger(plan, items, history, entries, held) {
+    if (!held?.returns?.length) return null;
+    const virtual = items.map(item => ({ ...item, amount: roundMoney(Number(item.amount) || 0) }));
+    let cutTotal = 0;
+    for (const part of held.returns) {
+      const before = history.filter(entry => String(entry.date || "") <= part.date);
+      const net = before.reduce((sum, entry) => sum + (entry.kind === "in" ? Number(entry.amount) || 0 : -(Number(entry.amount) || 0)), 0);
+      const left = roundMoney(Math.max(0, (Number(plan.total) || 0) - cutTotal - Math.max(0, roundMoney(net))));
+      const cut = roundMoney(Math.min(Number(part.amount) || 0, left));
+      if (!(cut > 0.005)) continue;
+      const open = new Map(allocate({ total: 0 }, virtual, before, { today: today() }).items.map(item => [item.id, item.remaining]));
+      const byDue = [...virtual].sort((a, b) => (a.dueDate === b.dueDate ? a.seq - b.seq : a.dueDate < b.dueDate ? -1 : 1));
+      let rest = cut;
+      for (const item of byDue) {
+        if (!(rest > 0.005)) break;
+        const take = roundMoney(Math.min(rest, open.get(item.id) || 0, item.amount));
+        if (!(take > 0.005)) continue;
+        item.amount = roundMoney(item.amount - take);
+        rest = roundMoney(rest - take);
+      }
+      for (const item of [...byDue].reverse()) {
+        if (!(rest > 0.005)) break;
+        const take = roundMoney(Math.min(rest, item.amount));
+        if (!(take > 0.005)) continue;
+        item.amount = roundMoney(item.amount - take);
+        rest = roundMoney(rest - take);
+      }
+      cutTotal = roundMoney(cutTotal + cut - rest);
+    }
+    if (!(cutTotal > 0.005)) return null;
+    return { cut: cutTotal, ledger: allocate({ total: roundMoney((Number(plan.total) || 0) - cutTotal), status: plan.status }, virtual, entries, { today: today() }) };
+  }
+  // Tek kartın ayrıntısı: kartın KENDİ hesabının dört alanı (formun okuduğu — sıradaki taksit, satırın kendi kalanı, kendi kalan, fazla tahsilat) tutulan payla; gösterilen sayılar (S129 = A) aynen.
+  function withHeld(plan, view) {
+    const held = invoices()?.ownCardHeld?.(plan.id);
+    if (!held) return view;
+    const entries = entriesOf(plan.id);
+    const own = heldLedger(plan, itemsOf(plan.id), entries, entries, held);
+    if (!own) return view;
+    const left = new Map(own.ledger.items.map(item => [item.id, item.remaining]));
+    return {
+      ...view,
+      items: view.items.map(item => (left.has(item.id) ? { ...item, ownRemaining: left.get(item.id) } : item)),
+      totals: { ...view.totals, ownRemaining: own.ledger.totals.remaining, extra: own.ledger.totals.extra },
+      ownNext: own.ledger.next || null,
+    };
+  }
   const detailView = (id, user) => {
     const plan = planRow(id);
     const shaped = shape(plan, user);
     const view = withQueue(plan, shaped, queueFor(plan.accountId));
-    return numberedView(view === shaped ? shaped : { ...shaped, ...view }, itemNumbers(shaped.items));
+    return numberedView(withHeld(plan, view === shaped ? shaped : { ...shaped, ...view }), itemNumbers(shaped.items));
   };
   // 2.5.0 Ç7b aday düzeltme turu (YB-1): kart penceresinin GÖSTERDİĞİ kalan (detailView ile aynı kural — S129 = A tek kuyruk: totals.remaining) işlemin İÇİNDE, güncel kartla.
   // Önceden denetim detail() → shape() okuyordu: işlem içinde kuyruk kurulmadığı için kartın KENDİ hesabı (allocate) çıkıyordu — cari kartından tahsilat girilmiş kartta pencere
@@ -1219,7 +1271,13 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   function assertRoom(user, planId, amount, { itemId = null, overpay = false, exceptId = "", op = "create", avans = true } = {}) {
     const row = store.get("SELECT total, status FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
     if (!row) return;
-    const left = roundMoney(Math.max(0, (Number(row.total) || 0) - Math.max(0, netPaid(planId, exceptId))));
+    // 2.5.2 ud4586e (K8 — BM-UD4586E-K8; dar kontrol dk-ud4586d DÜŞÜK, KULLANICI KARARIYLA bu turda — S-UD4586-4 = A): kilitli hâlde kuralına giren iadenin kartta tutulan payı kartın KENDİ
+    // kalanından düşer (2.5.1'deki "kartın kendi kalanı": toplam − tutulan pay − net kart tahsilatı); taksit seçiminde pay en eski açık taksiti kapatmış sayılır (heldLedger). Ret kodları /
+    // iletileri aynen. Pay yoksa (işaretli iadesi olmayan kart — tek sorgu; kilit yok) bugünkü hesap.
+    const held = invoices()?.ownCardHeld?.(planId) || null;
+    const history = held ? entriesOf(planId) : null;
+    const own = held ? heldLedger({ total: row.total, status: row.status }, itemsOf(planId), history, history.filter(entry => entry.id !== exceptId), held) : null;
+    const left = roundMoney(Math.max(0, (Number(row.total) || 0) - (own ? own.cut : 0) - Math.max(0, netPaid(planId, exceptId))));
     const leftMinor = toMinor(left);
     const amountMinor = toMinor(roundMoney(Number(amount) || 0));
     const rule = leftMinor <= 0 ? "plan-paid" : amountMinor > leftMinor ? "plan-overpay" : "";
@@ -1240,7 +1298,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     if (itemId) {
       const entries = entriesOf(planId).filter(entry => entry.id !== exceptId);
       const rows = itemsOf(planId);
-      const item = allocate({ total: row.total, status: row.status }, rows, entries, { today: today() }).items.find(candidate => candidate.id === itemId);
+      const item = (own ? own.ledger : allocate({ total: row.total, status: row.status }, rows, entries, { today: today() })).items.find(candidate => candidate.id === itemId);
       const no = item ? itemNumbers(rows).get(item.id) : null;
       if (item && toMinor(item.remaining) <= 0) throw new HttpError(409, `Seçilen ${no}. taksit ödendi (kalan ${tl(0)}); tahsilatı açık bir taksite ya da "En Eski Açık Taksite (önerilen)" seçeneğiyle yazın.`, { code: "installment-paid", planId, itemId, seq: item.seq, no });
     }

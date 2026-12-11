@@ -1,0 +1,38 @@
+{
+  "ad": "ud4586e-is4-p3",
+  "komut": "node --test --test-reporter=tap test/kilit2-devir-sonradan-kilit-251.test.mjs test/kilit2-s-sur-1-251.test.mjs test/kilit2-s-t4-1-k-251.test.mjs test/kilit3-s255-kilit-252.test.mjs test/kilit3-sk65-252.test.mjs test/kilit3-zincir-252.test.mjs test/kilit4a-s-kldk-1-252.test.mjs test/kilit4b1-tablo-252.test.mjs test/kilit4b2-iade-mahsup-252.test.mjs test/kilit4b3-devir-mahsup-252.test.mjs test/kilit4b3-iade-kart-252.test.mjs test/kilit4b4-iade-kart-252.test.mjs test/kta2-d81-iade-bag-252.test.mjs test/kta2-devirli-cari-silme-252.test.mjs test/kta2-g1-252.test.mjs test/kta2-kc37-pos-iade-252.test.mjs test/kural-farki-alarm-250.test.mjs test/kural-farki-duzeltme-250.test.mjs test/kural-farki-kapi-disi-250.test.mjs test/kural-farki-yil-250.test.mjs test/mobil-yazma-247.test.mjs test/mutabakat-cekirdek.test.mjs test/numara-silinen-tarih-244.test.mjs test/obligation-input-250.test.mjs test/pos-komisyon-v249-250.test.mjs test/s127-tek-kez-250.test.mjs test/s160-iptal-yollari-250.test.mjs test/s160-kilitli-tahsilat-bagi-250.test.mjs test/s223-turkce-ad-eslesme-250.test.mjs test/s231-grup-adi-turkce-250.test.mjs test/silinenler-donem-kilidi-244.test.mjs test/supheli-degersiz-hiz-m2t2-251.test.mjs test/supheli-degersiz-m2t3-251.test.mjs test/supheli-degersiz-m2t5-251.test.mjs test/supheli-degersiz-m2t6-251.test.mjs test/supheli-degersiz-siniri-m2-251.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/t3hiz-esdegerlik-250.test.mjs test/tablodan-aktar-244.test.mjs test/takvim-govde-250.test.mjs test/tyk-api-250.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs test/tyk-goc-249-250.test.mjs test/tyk-kapanis-250.test.mjs test/tyk-kilit-taksitli-250.test.mjs test/tyk-onbellek-250.test.mjs test/tyk-son-250.test.mjs test/tyk-tur2a-250.test.mjs test/tyk-tur2b1-250.test.mjs test/tyk-tur2b2-250.test.mjs test/ux18-cek-fatura-244.test.mjs",
+  "commit": "17a81163eed279b420bb674c8dd670de61f1dc81",
+  "dal": "worktree-agent-ab674daf71266b044",
+  "kirli": 0,
+  "izlenmeyen": 18,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T13:14:24.559Z",
+  "sure_sn": 132.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 637,
+    "gecen": 636,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Birleşik tur 8 — İş 1: kart göstergelerinin yer tablosu kaynakla aynı (yeni bir gösterim yeri eklenince kırmızı) › routes/plans.mjs ve öbür yollar: kartın kendi hesabını (allocate) kuran her yer kuyruk görünümüne bağlı ya da iç çağıran olarak listede",
+      "konum": "test/tyk-birlesik8-ekranlar-250.test.mjs:250:3",
+      "hata": "server/routes/plans.mjs: allocate( çağıranları — yeni bir yer yer tablosuna (tasarım §15.1) ve bu teste eklenmeli · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-11/ud4586e-is4-p3.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab674daf71266b044",
+  "ham_cikti_sha256": "caeb44d6a7c3ae37cd400753e685369e0dbf28b3684ccb2fb336e831785c56c3",
+  "ham_cikti_bayt": 354687
+}

@@ -1,4 +1,4 @@
-{"dil": "destekofis-cari/3", "ad": "d80-c5c-s-kldk-2-kilit-kalkinca-sus", "bugun": "2027-01-15", "aciklama": "2.5.2 bakım 35 (KARARLAR.md §47 Y35-13 (b)): d79'un iadesinden SONRA kilit kaldırılır — iade artık > L_b bağı değil; küçülmenin sonradan kurulup kurulmayacağı kararda yok → cari S tanımsız (SUS). Elle tablo kc35-a/arac/uret-elle-cari.py — kâhin koşulmadan.", "dayanak": "KARARLAR.md §47 Y35-13 (b)", "adimlar": [
+{"dil": "destekofis-cari/3", "ad": "d80-c5c-s-kldk-2-kilit-kalkinca-sus", "bugun": "2027-01-15", "aciklama": "2.5.2 bakım 35 (KARARLAR.md §47 Y35-13 (b)): d79'un iadesinden SONRA kilit kaldırılır — bakım 35'te SUS. Bakım 40 (KARARLAR §52 Y40-3; KS35-1 = A + S-UD4586-3 = A): kilit kalkınca kural düşer, iadenin YAZILDIĞI anki kilitsiz planı kurulur — kilitsiz yazılan iadenin bugünkü kuralı (§51 Y39-3 bağlar önce: iade SKF'nin kart dışı 300'ünü kapatır, kart küçülmez; 10.12 bağsız 300 kartın t1 200 + t2 100'ünü kapatır) → SKF2 300 açık, gecikmiş 300 (KS35-1 A'nın sayısı), bakiye 600, kart 600 / Ödenen 300 / Kalan 300. Elle (kâhin koşulmadan). Ders 59: bu kurguda kilit kalkınca kural kalıcı (462) ve hayalet (463) okumaları AYNI sayıyı verir (iade kart dışı açığa gider) — ayıran kurgu k40-09 … k40-14 (M ve UB2).", "dayanak": "KARARLAR.md §47 Y35-13 (b); §52 Y40-3", "adimlar": [
 {"id": "c-s", "islem": "cari_ac", "ad": "S", "isim": "Sevgi Kilit İade", "tarih": "2026-09-01"},
 {"id": "skf", "islem": "fatura", "ad": "SKF", "cari": "S", "tutar": "900", "adet": 3, "tarih": "2026-12-01"},
 {"id": "ks", "islem": "kart_ac", "ad": "KS", "cari": "S", "tutar": "600", "taksit": 3, "ilkVade": "2027-02-01", "tarih": "2026-12-02", "mevcut": true},
@@ -8,4 +8,4 @@
 {"id": "si", "islem": "iade", "ad": "SI", "fatura": "SKF", "adet": 1, "tarih": "2027-01-10"},
 {"id": "kilit0", "islem": "donem_kilitle", "tarih": ""},
 {"id": "k1", "islem": "kontrol", "gecikmis": true}],
-"elleBeklenen": {"adim:si:durum": "ok", "k1:cari:S:bakiye": 60000}, "elleYok": ["k1:cari:S:gecikmis", "k1:fatura:SKF2:acik"], "elleBelirsiz": [["cari S", "S-KLDK-2"]]}
+"elleBeklenen": {"adim:si:durum": "ok", "k1:cari:S:bakiye": 60000, "k1:cari:S:gecikmis": 30000, "k1:fatura:SKF2:acik": 30000, "k1:kart:KS:toplam": 60000, "k1:kart:KS:odenen": 30000, "k1:kart:KS:kalan": 30000}}

@@ -1,0 +1,32 @@
+{
+  "ad": "ud4586d-yeni-ist",
+  "komut": "node --test --test-reporter=tap test/ud4586d-kilit-degisimi-252.test.mjs",
+  "commit": "3fd2ff0e056b8f23075c5be2454377bc629de3c4",
+  "dal": "worktree-agent-a144add3fe691ca90",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T11:43:09.007Z",
+  "sure_sn": 8.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 9,
+    "gecen": 9,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/kanit/2026-12-11/ud4586d-yeni-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a144add3fe691ca90",
+  "ham_cikti_sha256": "815b73a38b75b31639852eea02bec88d7c0778c7e768f92f55b5172d71c89d4d",
+  "ham_cikti_bayt": 8882
+}

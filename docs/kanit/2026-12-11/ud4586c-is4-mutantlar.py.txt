@@ -1,0 +1,20 @@
+import sys
+M = {
+ "n1": [("server/lib/obligation-queue.mjs", "const archive = archived?.returns.get(noteId) || null;", "const archive = null;", 1)],
+ "n2": [("server/lib/obligation-queue.mjs", "if (lock && originDay <= lock && link.writeLock === undefined) ownReturnLinks(link, ownCardOf(link, null), lock);", "if (lock && link.writeLock === undefined) ownReturnLinks(link, ownCardOf(link, null), lock);", 1),
+        ("server/lib/obligation-queue.mjs", "if (order === 4 && lock && originDay <= lock && link.writeLock === undefined) ownReturnLinks(link, ownCardOf(link, target), lock);", "if (order === 4 && lock && link.writeLock === undefined) ownReturnLinks(link, ownCardOf(link, target), lock);", 1)],
+ "n2a": [("server/lib/obligation-queue.mjs", "if (lock && originDay <= lock && link.writeLock === undefined) ownReturnLinks(link, ownCardOf(link, null), lock);", "if (lock && link.writeLock === undefined) ownReturnLinks(link, ownCardOf(link, null), lock);", 1)],
+ "n3": [("server/lib/obligation-queue.mjs", "if (lock && originDay <= lock && link.writeLock === undefined) ownReturnLinks(link, ownCardOf(link, null), lock);", "if (lock && originDay <= lock) ownReturnLinks(link, ownCardOf(link, null), lock);", 1),
+        ("server/lib/obligation-queue.mjs", "if (order === 4 && lock && originDay <= lock && link.writeLock === undefined) ownReturnLinks(link, ownCardOf(link, target), lock);", "if (order === 4 && lock && originDay <= lock) ownReturnLinks(link, ownCardOf(link, target), lock);", 1)],
+ "n3b": [("server/routes/invoices.mjs", "if (mark !== null) {\n          const payment = parseJson", "if (false) {\n          const payment = parseJson", 1)],
+ "n4": [("server/lib/obligation-queue.mjs", "if (link.archive) return cards.get(archived?.cards.get(link.archive.id) || \"\") || null;", "if (link.archive) { const own = archived?.cards.get(link.archive.id); return [...cards.values()].find(c => c.planId !== own && c.installments.length) || null; }", 1)],
+ "n5": [("server/lib/obligation-queue.mjs", "Math.min(free, ownReturnCap(id, inst))", "free", 1)],
+ "n6": [("server/lib/obligation-queue.mjs", "if (closedByL === null) return 0; // ölçüm geçişi: bağ serbest\n    return Math.max(0, inst.amount - closedByL - (inst.lockTaken || 0));", "if (closedByL === null) return 0; // ölçüm geçişi: bağ serbest\n    return linkCap({ id }, inst);", 1)],
+}
+name = sys.argv[1]
+for path, a, b, n in M[name]:
+    s = open(path, encoding="utf-8").read()
+    if s.count(a) != n:
+        sys.exit(f"{name}: desen {s.count(a)} kez ({path}): {a[:80]}")
+    open(path, "w", encoding="utf-8").write(s.replace(a, b))
+print(f"{name}: uygulandı")

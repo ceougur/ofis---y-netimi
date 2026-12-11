@@ -1,0 +1,68 @@
+{
+  "ad": "ud4586b-cekirdek-taban-UTC",
+  "komut": "node --test test/ud4586b-iade-kart-252.test.mjs",
+  "commit": "93335e95850de9cd7df04751809e55ef8b40ac1f",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T09:42:07.464Z",
+  "sure_sn": 8.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 13,
+    "gecen": 6,
+    "basarisiz": 7,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 7 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "UD \\#4586 (S-UD4586-1 = A) — ÇEKİRDEK: açığı aşan / açığın içindeki kilitli iade, kart küçülmez, iade kendi kartının taksitlerini kapatır › (a) B2 — açık 600, iade 900, eski borç 1.000: kart 900 / 900 / 0, F 0, eski borç 700, bakiye 700, gecikmiş 700; taksit satırları değişmez",
+      "konum": "test/ud4586b-iade-kart-252.test.mjs:121:39",
+      "hata": "{\"db\":[60000,\"2027-02-01:30000 2027-04-01:30000\"],\"kart\":[60000,30000,30000],\"acikTaksit\":\"2027-04-01:30000\",\"bagsizPay\":[0,0],\"f\":30000,\"d\":40000,\"g\":[],\"bakiye\":70000,\"gecikmis\":40000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 (S-UD4586-1 = A) — ÇEKİRDEK: açığı aşan / açığın içindeki kilitli iade, kart küçülmez, iade kendi kartının taksitlerini kapatır › (b) B — açık 600, iade 900, başka borç yok: kart 900 / 900 / 0, F 0, bakiye −300, gecikmiş 0",
+      "konum": "test/ud4586b-iade-kart-252.test.mjs:121:39",
+      "hata": "{\"db\":[60000,\"2027-02-01:30000 2027-04-01:30000\"],\"kart\":[60000,60000,0],\"acikTaksit\":\"\",\"bagsizPay\":[0,30000],\"f\":0,\"d\":null,\"g\":[],\"bakiye\":-30000,\"gecikmis\":0} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 (S-UD4586-1 = A) — ÇEKİRDEK: açığı aşan / açığın içindeki kilitli iade, kart küçülmez, iade kendi kartının taksitlerini kapatır › (c) tür b — F 4 × 300, açık 900, iade 1.200, D 500: kart 1.200 / 1.200 / 0, F 0, D 200, bakiye 200, gecikmiş 200",
+      "konum": "test/ud4586b-iade-kart-252.test.mjs:121:39",
+      "hata": "{\"db\":[90000,\"2027-02-01:30000 2027-04-01:30000 2027-05-01:30000\"],\"kart\":[90000,70000,20000],\"acikTaksit\":\"2027-05-01:20000\",\"bagsizPay\":[0,30000,10000],\"f\":20000,\"d\":0,\"g\":[],\"bakiye\":20000,\"gecikmis\":0} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 (S-UD4586-1 = A) — ÇEKİRDEK: açığı aşan / açığın içindeki kilitli iade, kart küçülmez, iade kendi kartının taksitlerini kapatır › (e) iadeden önce tamamen ödenmiş kart: kart 900 / 900 / 0, F 0, G 0, bakiye −500; taksit 2 / 3 kilit anındaki bağsız tahsilatla kapalı kalır",
+      "konum": "test/ud4586b-iade-kart-252.test.mjs:121:39",
+      "hata": "{\"db\":[60000,\"2027-02-01:30000 2027-04-01:30000\"],\"kart\":[60000,60000,0],\"acikTaksit\":\"\",\"bagsizPay\":[0,30000],\"f\":0,\"d\":null,\"g\":[0],\"bakiye\":-50000,\"gecikmis\":0} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 (S-UD4586-1 = A) — ÇEKİRDEK: açığı aşan / açığın içindeki kilitli iade, kart küçülmez, iade kendi kartının taksitlerini kapatır › (l) K2 — açık 600, iade 300, eski borç 1.000: kart 900 / 600 / 300 (01.04 açık), F 300, D 1.000, bakiye 1.300, gecikmiş 1.000; Alacak Yaşlandırma toplamı 1.300",
+      "konum": "test/ud4586b-iade-kart-252.test.mjs:121:39",
+      "hata": "{\"db\":[90000,\"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000\"],\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bagsizPay\":[0,0,0],\"f\":60000,\"d\":70000,\"g\":[],\"bakiye\":130000,\"gecikmis\":70000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 (S-UD4586-1 = A) — ÇEKİRDEK: açığı aşan / açığın içindeki kilitli iade, kart küçülmez, iade kendi kartının taksitlerini kapatır › (m) B3 — açık 600, iade 900, eski borç 200: kart 900 / 900 / 0, F 0, D 0, bakiye −100, gecikmiş 0",
+      "konum": "test/ud4586b-iade-kart-252.test.mjs:121:39",
+      "hata": "{\"db\":[60000,\"2027-02-01:30000 2027-04-01:30000\"],\"kart\":[60000,60000,0],\"acikTaksit\":\"\",\"bagsizPay\":[0,30000],\"f\":0,\"d\":0,\"g\":[],\"bakiye\":-10000,\"gecikmis\":0} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 (S-UD4586-1 = A) — ÇEKİRDEK: açığı aşan / açığın içindeki kilitli iade, kart küçülmez, iade kendi kartının taksitlerini kapatır › (o) kilit anında bağsız tahsilatın kapattığı taksit yerinde kalır: taksit 1'in kapatanı 15.12 tahsilatı, iade taksit 2'yi kapatır; F 300 (01.04), G 300, gecikmiş 300",
+      "konum": "test/ud4586b-iade-kart-252.test.mjs:121:39",
+      "hata": "{\"db\":[90000,\"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000\"],\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bagsizPay\":[30000,0,0],\"f\":60000,\"d\":null,\"g\":[0],\"bakiye\":60000,\"gecikmis\":0} · + actual - expected · { (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-11/ud4586b-cekirdek-taban-UTC.log",
+  "klasor": "/root/destek-ortam/ud4586b/eski-taban",
+  "ham_cikti_sha256": "93c5e0a795a37e6062b867000373e339ed199a9c2867317b0ba728f8c2542ed3",
+  "ham_cikti_bayt": 26780
+}

@@ -1,0 +1,48 @@
+{
+  "ad": "ud4586d-mut-n4",
+  "komut": "node --test --test-reporter=tap test/ud4586d-kilit-degisimi-252.test.mjs test/ud4586b-iade-kart-252.test.mjs test/ud4586c-devirli-iade-252.test.mjs",
+  "commit": "6aaf9ae1151048ab4482cdd87d4d5d37648175a9",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T11:59:19.835Z",
+  "sure_sn": 48.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 52,
+    "gecen": 49,
+    "basarisiz": 3,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 3 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "UD \\#4586 — (g) DEĞİŞMEYENLER: kural dışı iadede uzantı yok (tabanla aynı) › (g3) kilit kaldırılır, kart tahsilatı düzenlenir: kural düşer — tabanla aynı para sayıları",
+      "konum": "test/ud4586b-iade-kart-252.test.mjs:128:39",
+      "hata": "kart tahsilatı (12.01): 409 {\"ok\":false,\"error\":\"Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \\\\\"Fazlasını Avans Yaz\\\\\" ile kaydedin.\",\"code\":\"plan-paid\",\"planId\":\"plan-72d95742-1f21-4f11-87eb-bf18d108ef51\",\"remaining\":0,\"amount\":100,\"excess\":100} (beklenen true, gelen false)"
+    },
+    {
+      "ad": "UD \\#4586 — (g) DEĞİŞMEYENLER: kural dışı iadede uzantı yok (tabanla aynı) › (g4) kilit geri alınır (30.11 — fatura artık kilitli dönemde değil), kart tahsilatı düzenlenir: kural düşer — tabanla aynı para sayıları",
+      "konum": "test/ud4586b-iade-kart-252.test.mjs:128:39",
+      "hata": "kart tahsilatı (12.01): 409 {\"ok\":false,\"error\":\"Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \\\\\"Fazlasını Avans Yaz\\\\\" ile kaydedin.\",\"code\":\"plan-paid\",\"planId\":\"plan-be709f9d-ed96-4071-935c-a87bdb508cde\",\"remaining\":0,\"amount\":100,\"excess\":100} (beklenen true, gelen false)"
+    },
+    {
+      "ad": "UD \\#4586 devam 3 (S-UD4586-3 = A) — Dönem Kilidi değişince kilit altında yazılmış iadenin faturasının kartı yeniden kurulur › (f) kilit yokken yazılmış (işaretsiz) iadenin kartı kilit kaldırma / geri almada değişmez",
+      "konum": "test/ud4586d-kilit-degisimi-252.test.mjs:130:28",
+      "hata": "elle büyütülmüş kart · kilit kaldır: işaretsiz iadenin kartı ve sayıları değişmez {\"db\":[30000,\"2027-02-01:30000\"],\"kart\":[30000,30000,0],\"acikTaksit\":\"\",\"bagsizPay\":[0],\"f\":0,\"d\":70000,\"g\":[],\"bakiye\":70000,\"gecikmis\":70000} · + actual - expected · { (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/s/464153500745/scratchpad/kanit/2026-12-11/ud4586d-mut-n4.log",
+  "klasor": "/root/destek-ortam/ud4586d/mut",
+  "ham_cikti_sha256": "52308b954e40a8abee1e6c79dd9f205628390301da73e1c7d9e392adbe28f628",
+  "ham_cikti_bayt": 57203
+}

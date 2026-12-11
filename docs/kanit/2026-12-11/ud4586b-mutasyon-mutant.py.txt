@@ -1,0 +1,40 @@
+# UD4586b İş 4 — mutantlar: python3 -I mutant.py <kök> <mN>  (ayrı kopyada uygular; her değiştirme tam bir kez bulunmalı)
+import sys, pathlib
+root, name = pathlib.Path(sys.argv[1]), sys.argv[2]
+Q = "server/lib/obligation-queue.mjs"; R = "server/routes/invoices.mjs"
+GATE = "if (order === 4 && lock && target.date <= lock && link.writeLock === undefined) ownReturnLinks(link, target, lock);"
+M = {
+  # m1 artan yeniden düşülür (kart küçülür — taslak öncesi hedef)
+  "m1": [(R, "- ((state?.excess ?? 0) - lockKeptExcess(state))", "- (state?.excess ?? 0)")],
+  # m2 kural işaretsiz / kilitsiz iadeye de uygulanır (yol + sıra)
+  "m2": [(R, ".filter(row => lockAwareOf(row.j));", ".filter(() => true);"),
+         (Q, GATE, "if (order === 4 && target.date <= (bondLock(link.from.date) || \"\")) ownReturnLinks(link, target, bondLock(link.from.date));")],
+  # m3 artan faturada kalır (iadenin kalanı borca dağılmaz)
+  "m3": [(Q, GATE, GATE + " if (order === 4 && lock && target.date <= lock && link.writeLock === undefined) link.from.left = 0;")],
+  # m4 geri ödeme artandan düşülmez
+  "m4": [(R, "const used = own.closers.filter(closer => closer.mode !== \"auto\")",
+          "const outs = new Set(store.all(\"SELECT id FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind = 'out'\", id).map(e => e.id)); const used = own.closers.filter(closer => closer.mode !== \"auto\" && !outs.has(closer.id))")],
+  # m5 açılış onarımı işaretli iadeyi bilmez
+  "m5": [(R, "decide(state, refunds, keptHere ? lockKept(state) : null)", "decide(state, refunds, null)")],
+  # m6 kilit kalkınca / geri alınınca kural sürer (yol + sıra)
+  "m6": [(R, "for (const row of rows) if (underLock(bond, day, row.date)) out.add(row.id);", "for (const row of rows) out.add(row.id);"),
+         (Q, GATE, "if (order === 4 && link.writeLock === undefined && link.lockable !== false) ownReturnLinks(link, target, lock || \"9999-12-31\");")],
+  # m7 uzantı bağ sınırını yok sayar
+  "m7": [(Q, "const take = lockCaps?.has(id) ? Math.min(free, linkCap({ id }, inst)) : free;", "const take = free;")],
+  # m8 uzantı başka karta / kapsayan karta uzanır
+  "m8": [(Q, "const card = cards.get(byId.get(target.invoiceId)?.planId || \"\");\n    if (!card || card.kind !== \"own\" || card.invoiceId !== target.invoiceId) return;",
+          "const card = cards.get(byId.get(target.invoiceId)?.planId || \"\") || [...cards.values()][0];\n    if (!card) return;")],
+  # m9 taksitler en yeniden kapanır
+  "m9": [(Q, "const ordered = [...card.installments].sort(s2);\n    if (!lockCaps)", "const ordered = [...card.installments].sort(s2).reverse();\n    if (!lockCaps)")],
+  # m10 uzantı kurala girmeyen iadeye de (kilit / tarih / yazılış kilidi koşulu yok)
+  "m10": [(Q, GATE, "if (order === 4) ownReturnLinks(link, target, lock);")],
+  # m11 uzantı yok
+  "m11": [(Q, GATE, "")],
+}
+for f, old, new in M[name]:
+    p = root / f
+    s = p.read_text(encoding="utf-8")
+    n = s.count(old)
+    if n != 1: sys.exit(f"{name}: {f} içinde {n} eşleşme: {old[:80]}")
+    p.write_text(s.replace(old, new), encoding="utf-8")
+print(f"{name} uygulandı")

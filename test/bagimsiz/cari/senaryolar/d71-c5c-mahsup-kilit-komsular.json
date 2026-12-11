@@ -2,7 +2,7 @@
  "dil": "destekofis-cari/3",
  "ad": "d71-c5c-mahsup-kilit-komsular",
  "bugun": "2027-01-15",
- "aciklama": "2.5.1 bakım 33 (KARARLAR.md §45 Y33-5 / Y33-6): Mahsup Et (dil eki `mahsup` — iki bağ: satışa bağlı para dışı alacak + alışa bağlı para dışı ödeme; bakiye değişmez) ve kilit sınırı (M: EK-2B madde 28 F1 / F2 / F3 örneğinin bağı Mahsup Et — kilitli gecikmiş 0, kilitsiz 10.000; M0 kilitsiz mahsup), S255 yolunda kilit (SK), S234 yolunda kilit (IK), karşılıksız ≤ L evrak + > L bağ (EK), satış kartı öbür kartın taksitini almaz (SS). k1 kilitli, k2 kilit kaldırıldı, k3 kilit yeniden. Bugün 15.01.2027. 2.5.2 bakım 35 (§47 Y35-13; S-KLDK-2 = A): IK'nin iadesi kilitten sonra kilitli dönemdeki faturaya bağlı — kart küçülmez (900), iade bağsız gibi taksit 2'yi kapatır; kilit kaldırılınca (k2) cari IK SUS.",
+ "aciklama": "2.5.1 bakım 33 (KARARLAR.md §45 Y33-5 / Y33-6): Mahsup Et (dil eki `mahsup` — iki bağ: satışa bağlı para dışı alacak + alışa bağlı para dışı ödeme; bakiye değişmez) ve kilit sınırı (M: EK-2B madde 28 F1 / F2 / F3 örneğinin bağı Mahsup Et — kilitli gecikmiş 0, kilitsiz 10.000; M0 kilitsiz mahsup), S255 yolunda kilit (SK), S234 yolunda kilit (IK), karşılıksız ≤ L evrak + > L bağ (EK), satış kartı öbür kartın taksitini almaz (SS). k1 kilitli, k2 kilit kaldırıldı, k3 kilit yeniden. Bugün 15.01.2027. 2.5.2 bakım 35 (§47 Y35-13; S-KLDK-2 = A): IK'nin iadesi kilitten sonra kilitli dönemdeki faturaya bağlı — kart küçülmez (900), iade bağsız gibi taksit 2'yi kapatır; kilit kaldırılınca (k2) cari IK SUS. 2.5.2 bakım 40 (§52 Y40-3; KS35-1 = A + S-UD4586-3 = A): kilit kaldırılınca (k2) asıl fatura artık kilitli değil — iadenin YAZILDIĞI anki kilitsiz plan (Mevcut Borç kartı, §51 Y39-3 'bağlar önce') hemen uygulanır: kart KIK 900 → 600 (iade 300), 10.12 tahsilatı taksit 1'de (ödenen 300), kalan 300, bugün 15.01 vadeler 01.02'den → gecikmiş 0, bakiye 300 (taksit satırları Y24-9 (iv) gereği yazılmaz, elleYok); k3'te kilit yeniden konunca (Y40-4) k1'in sayıları geri gelir (kart 900, taksit 2 iade ile kapalı).",
  "dayanak": "KARARLAR.md §45 Y33-5, Y33-6; kc33-kararlar.md §2; §47 Y35-13",
  "adimlar": [
   {
@@ -359,7 +359,7 @@
   "k1:kart:KIK:kalan": 30000,
   "k1:cari:IK:bakiye": 30000,
   "k1:cari:IK:gecikmis": 0,
-  "k2:kart:KIK:toplam": 90000,
+  "k2:kart:KIK:toplam": 60000,
   "k2:cari:IK:bakiye": 30000,
   "k3:kart:KIK:toplam": 90000,
   "k3:kart:KIK:odenen": 30000,
@@ -385,7 +385,10 @@
   "k1:kart:KIK:taksit3:odenen": 0,
   "k3:kart:KIK:taksit1:odenen": 30000,
   "k3:kart:KIK:taksit2:odenen": 0,
-  "k3:kart:KIK:taksit3:odenen": 0
+  "k3:kart:KIK:taksit3:odenen": 0,
+  "k2:kart:KIK:odenen": 30000,
+  "k2:kart:KIK:kalan": 30000,
+  "k2:cari:IK:gecikmis": 0
  },
  "elleYok": [
   "k2:kart:KIK:taksit1:odenen",
@@ -405,20 +408,12 @@
   "k3:kart:KSS:kalan",
   "k3:kart:KSS2:odenen",
   "k3:kart:KSS2:kalan",
-  "k3:cari:SS:gecikmis",
-  "k2:kart:KIK:odenen",
-  "k2:kart:KIK:kalan",
-  "k2:cari:IK:gecikmis"
+  "k3:cari:SS:gecikmis"
  ],
  "elleBelirsiz": [
   [
    "cari SS tanımsız",
    "Y7-2 (5)"
-  ],
-  [
-   "k2",
-   "cari IK",
-   "S-KLDK-2"
   ]
  ]
 }

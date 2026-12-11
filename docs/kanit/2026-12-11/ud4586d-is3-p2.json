@@ -1,0 +1,32 @@
+{
+  "ad": "ud4586d-is3-p2",
+  "komut": "node --test --test-concurrency=3 --test-reporter=tap test/acilis-519-250.test.mjs test/acilis-duzeni-v249-250.test.mjs test/acilis-eslestirme-250.test.mjs test/acilis-olabilir-250.test.mjs test/acilis-olabilir-yetki-250.test.mjs test/acilis-sinir-250.test.mjs test/asama0-226.test.mjs test/banka-210-acilis.test.mjs test/banka-210-fis.test.mjs test/banka-210-gg-kapi.test.mjs test/banka-210-goc.test.mjs test/banka-210-ileri-tarihli-eski.test.mjs test/banka-210-kapi-kapsam.test.mjs test/banka-210-onarim.test.mjs test/banka-210-sihirbaz.test.mjs test/banka-210-ters-kayit.test.mjs test/banka-210-transfer.test.mjs test/banka-220-pos-iz3.test.mjs test/banka-220-pos-kdv.test.mjs test/banka-220-pos-valor.test.mjs test/banka-220-senet-121.test.mjs test/banka-220-tahsile-ver.test.mjs test/banka-230-46-iade-iptal.test.mjs test/banka-230-supheli-bozma.test.mjs test/birlesik-d-eiv-pos-bag-252.test.mjs test/birlesik-d-ktb-supheli-252.test.mjs test/birlesik-d-pos-iptal-252.test.mjs test/birlesik-tur2-yaris-250.test.mjs test/bulgu-223.test.mjs test/c6h-kural-farki-fis.test.mjs test/c6h-tek-okuma.test.mjs test/c7b-eski-surum-sinif-250.test.mjs test/c7b-gecis-gunu-250.test.mjs test/c7b-goc52-kilit-izi-250.test.mjs test/c7b-kilit-izi-250.test.mjs test/c7b-tur3b-borcta-kalsin-250.test.mjs test/c7b-tur3b-eski-surum-250.test.mjs test/c7bt-ayni-adli-excel-karti-250.test.mjs test/cari-hareket-249.test.mjs test/defter-kaynak-iz-250.test.mjs test/defter-turu-c4.test.mjs test/devir-d3-bag.test.mjs test/devir-d3-kilit-bag.test.mjs test/devir-d3-kural.test.mjs test/devir-d3-mahsup-borc.test.mjs test/devir-d3-mahsup.test.mjs test/devir-d3-olgu.test.mjs test/devir-d3-sifir-pay.test.mjs test/devir-d3-tarih.test.mjs test/devir-d3-uzman.test.mjs test/devir-d4a1-taban.test.mjs test/devir-d4a12-is5.test.mjs test/devir-d4a2-defter.test.mjs test/devir-d4a2-eksik-yol.test.mjs test/devir-d4a4-is-parcacigi.test.mjs test/devir-d4a7-kural-farki-etkin-fis.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-d4a9-sur7.test.mjs",
+  "commit": "9830fdab4805c1f60446b2efd106020de969279b",
+  "dal": "worktree-agent-a144add3fe691ca90",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T11:48:58.040Z",
+  "sure_sn": 143.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 594,
+    "gecen": 594,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/kanit/2026-12-11/ud4586d-is3-p2.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a144add3fe691ca90",
+  "ham_cikti_sha256": "a5c044e535ff67216a9ee868f2cfcecc83cc84feabe0eca5aa26d7d13cc81a75",
+  "ham_cikti_bayt": 309742
+}

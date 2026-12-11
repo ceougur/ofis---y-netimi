@@ -1,0 +1,32 @@
+{
+  "ad": "ud4586d-is3-p1",
+  "komut": "node --test --test-concurrency=3 --test-reporter=tap test/acilis-onarimi-hiz-250.test.mjs test/acilis-onarimi-savunma-250.test.mjs test/birlesik-d-ktaiade-252.test.mjs test/devir-d4a14-iade-kart.test.mjs test/devir-d4c4-kilit-tek-yer.test.mjs test/devir-ktaiade-b-iade.test.mjs test/donem-213.test.mjs test/donmus-defter-kilit-ucu-250.test.mjs test/fis-defteri-250.test.mjs test/fis-defteri-koruma-250.test.mjs test/iade-210-onarim.test.mjs test/izt4-s255-bagli-odeme-250.test.mjs test/kilit-bm-t5-3-251.test.mjs test/kilit-s-kd2-3-251.test.mjs test/kilit2-s-t4-1-k-251.test.mjs test/kilit3-s255-kilit-252.test.mjs test/kilit3-sk65-252.test.mjs test/kilit3-zincir-252.test.mjs test/kilit4a-s-kldk-1-252.test.mjs test/kilit4b1-tablo-252.test.mjs test/kilit4b2-iade-mahsup-252.test.mjs test/kilit4b3-devir-mahsup-252.test.mjs test/kilit4b3-iade-kart-252.test.mjs test/kilit4b4-iade-kart-252.test.mjs test/kta2-d81-iade-bag-252.test.mjs test/kta2-g1-252.test.mjs test/kta2-kc37-pos-iade-252.test.mjs test/s160-kilitli-tahsilat-bagi-250.test.mjs test/tyk-kilit-taksitli-250.test.mjs",
+  "commit": "6aaf9ae1151048ab4482cdd87d4d5d37648175a9",
+  "dal": "worktree-agent-a144add3fe691ca90",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T11:46:39.973Z",
+  "sure_sn": 115.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 324,
+    "gecen": 324,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/kanit/2026-12-11/ud4586d-is3-p1.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a144add3fe691ca90",
+  "ham_cikti_sha256": "db7dfddb8bc64f8570054bc9e7d2bc02d553b3f4e704e7c56aca3b7278712d6c",
+  "ham_cikti_bayt": 211748
+}
