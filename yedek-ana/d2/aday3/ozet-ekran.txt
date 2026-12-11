@@ -17,3 +17,4 @@
     AYNI  k2-kaldir ↔ v2.5.1 k2 · iadenin kapatan satırlarının toplamı · aday 30000 · v2.5.1 30000
     AYNI  k2-kaldir ↔ v2.5.1 k2 · taksit kartı Toplam / Ödenen / Kalan (ekranın aldığı API yanıtı) · aday [60000, 30000, 30000] · v2.5.1 [60000, 30000, 30000]
     AYNI  k2-kaldir ↔ v2.5.1 k2 · taksit tablosunda açık taksitler (Vade:Kalan) · aday ["01.04.2027 76 gün kaldı:30000"] · v2.5.1 ["01.04.2027 76 gün kaldı:30000"]
+18:11:25 ekran BİTTİ; yük 0.52 0.89 1.10 1/147 23535
