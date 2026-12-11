@@ -1,0 +1,121 @@
+{
+ "ok": true,
+ "data": {
+  "id": "cari-listesi",
+  "group": "Cari",
+  "title": "Cari Listesi ve Bakiyeler",
+  "subtitle": "Tüm cariler · 2 cari",
+  "headers": [
+   "Cari No",
+   "Cari",
+   "Tür",
+   "Telefon",
+   "Grup",
+   "Borç",
+   "Alacak",
+   "Bakiye",
+   "Durum",
+   "Geciken"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   "",
+   "money"
+  ],
+  "rows": [
+   [
+    "1",
+    "Alfa Eski Ltd",
+    "Müşteri",
+    "05330000001",
+    "",
+    "1.200,00 TL",
+    "1.200,00 TL",
+    "0,00 TL",
+    "Kapalı",
+    ""
+   ],
+   [
+    "2",
+    "Beta Eski A.Ş.",
+    "Müşteri",
+    "05330000002",
+    "",
+    "12.000,00 TL",
+    "4.000,00 TL",
+    "8.000,00 TL",
+    "Borçlu",
+    ""
+   ]
+  ],
+  "total": 2,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "",
+   "13.200,00 TL",
+   "5.200,00 TL",
+   "8.000,00 TL",
+   "Borçlu",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "",
+    "13.200,00 TL",
+    "5.200,00 TL",
+    "8.000,00 TL",
+    "Borçlu",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Cari",
+    "2"
+   ],
+   [
+    "Toplam Borç",
+    "13.200,00 TL"
+   ],
+   [
+    "Toplam Alacak",
+    "5.200,00 TL"
+   ],
+   [
+    "Müşteri Alacakları (Borçlu Cariler)",
+    "8.000,00 TL"
+   ],
+   [
+    "Tedarikçi Borçları (Alacaklı Cariler)",
+    "0,00 TL"
+   ],
+   [
+    "Net Bakiye (Müşteri Alacakları − Tedarikçi Borçları)",
+    "8.000,00 TL"
+   ],
+   [
+    "Geciken Taksit",
+    "0,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-01-01",
+   "to": "2026-12-31"
+  }
+ }
+}

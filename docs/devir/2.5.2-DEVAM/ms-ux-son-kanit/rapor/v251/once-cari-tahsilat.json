@@ -1,0 +1,111 @@
+{
+ "ok": true,
+ "data": {
+  "id": "cari-tahsilat",
+  "group": "Cari",
+  "title": "Cari Bazında Tahsilat",
+  "subtitle": "01.01.2026 – 31.12.2026 · Tüm cariler",
+  "headers": [
+   "Cari No",
+   "Cari",
+   "Nakit / Havale",
+   "Taksit Tahsilatı",
+   "Çek / Senet (alınan)",
+   "Önceden Ödenen (Açılış)",
+   "Toplam",
+   "İşlem",
+   "Son Tahsilat"
+  ],
+  "types": [
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   "money",
+   "money",
+   "number",
+   ""
+  ],
+  "rows": [
+   [
+    "2",
+    "Beta Eski A.Ş.",
+    "4.000,00 TL",
+    "",
+    "",
+    "",
+    "4.000,00 TL",
+    "1",
+    "15.12.2026"
+   ],
+   [
+    "1",
+    "Alfa Eski Ltd",
+    "1.200,00 TL",
+    "",
+    "",
+    "",
+    "1.200,00 TL",
+    "1",
+    "15.11.2026"
+   ]
+  ],
+  "total": 2,
+  "footer": [
+   "TOPLAM",
+   "",
+   "5.200,00 TL",
+   "",
+   "",
+   "",
+   "5.200,00 TL",
+   "2",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "5.200,00 TL",
+    "",
+    "",
+    "",
+    "5.200,00 TL",
+    "2",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Cari",
+    "2"
+   ],
+   [
+    "Nakit / Havale",
+    "5.200,00 TL"
+   ],
+   [
+    "Taksit Tahsilatı",
+    "0,00 TL"
+   ],
+   [
+    "Çek / Senet (alınan)",
+    "0,00 TL"
+   ],
+   [
+    "Önceden Ödenen (Açılış)",
+    "0,00 TL"
+   ],
+   [
+    "Toplam",
+    "5.200,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-01-01",
+   "to": "2026-12-31"
+  }
+ }
+}

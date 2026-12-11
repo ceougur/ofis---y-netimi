@@ -1,0 +1,84 @@
+{
+ "ok": true,
+ "data": {
+  "id": "acik-faturalar",
+  "group": "Fatura",
+  "title": "Açık Faturalar ve Yaşlandırma",
+  "subtitle": "05.01.2027 itibarıyla · taksitli faturalar taksit kartında izlenir",
+  "headers": [
+   "Vade",
+   "Fatura No",
+   "Taraf",
+   "Cari",
+   "Fatura Tarihi",
+   "Fatura Tutarı",
+   "Kalan",
+   "Gecikme",
+   "Dilim"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "",
+   ""
+  ],
+  "rows": [
+   [
+    "20.01.2027",
+    "FIS2026000000002",
+    "Alacak (Satış)",
+    "Beta Eski A.Ş.",
+    "10.12.2026",
+    "8.000,00 TL",
+    "8.000,00 TL",
+    "",
+    "Vadesi Gelmemiş"
+   ]
+  ],
+  "total": 1,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "",
+   "8.000,00 TL",
+   "8.000,00 TL",
+   "",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "",
+    "8.000,00 TL",
+    "8.000,00 TL",
+    "",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Açık Alacak",
+    "8.000,00 TL"
+   ],
+   [
+    "Açık Borç",
+    "0,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31"
+  }
+ }
+}

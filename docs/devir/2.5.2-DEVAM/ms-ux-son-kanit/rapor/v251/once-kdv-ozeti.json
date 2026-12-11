@@ -1,0 +1,140 @@
+{
+ "ok": true,
+ "data": {
+  "id": "kdv-ozeti",
+  "group": "Fatura",
+  "title": "KDV Özeti (Beyanname Hazırlığı)",
+  "subtitle": "01.01.2026 – 31.12.2026",
+  "headers": [
+   "Ay",
+   "Belge Türü",
+   "KDV %",
+   "Belge",
+   "Matrah",
+   "KDV",
+   "Tevkifat"
+  ],
+  "types": [
+   "",
+   "",
+   "number",
+   "number",
+   "money",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "Kasım 2026",
+    "Satış",
+    "%20",
+    "1",
+    "1.000,00 TL",
+    "200,00 TL",
+    "0,00 TL"
+   ],
+   [
+    "Kasım 2026",
+    "Ödenecek KDV",
+    "",
+    "",
+    "",
+    "200,00 TL",
+    ""
+   ],
+   [
+    "Aralık 2026",
+    "Satış",
+    "%20",
+    "1",
+    "10.000,00 TL",
+    "2.000,00 TL",
+    "0,00 TL"
+   ],
+   [
+    "Aralık 2026",
+    "Ödenecek KDV",
+    "",
+    "",
+    "",
+    "2.000,00 TL",
+    ""
+   ]
+  ],
+  "total": 4,
+  "footer": null,
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "2",
+    "11.000,00 TL",
+    "2.200,00 TL",
+    "0,00 TL"
+   ],
+   [
+    "",
+    "Önceki Dönemden Devreden KDV",
+    "",
+    "",
+    "",
+    "0,00 TL",
+    ""
+   ],
+   [
+    "",
+    "Ödenecek KDV",
+    "",
+    "",
+    "",
+    "2.200,00 TL",
+    ""
+   ],
+   [
+    "",
+    "Sonraki Döneme Devreden KDV",
+    "",
+    "",
+    "",
+    "0,00 TL",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Hesaplanan KDV (391) (İadeler Düşülmüş)",
+    "2.200,00 TL"
+   ],
+   [
+    "İndirilecek KDV (191) (İadeler Düşülmüş)",
+    "0,00 TL"
+   ],
+   [
+    "Alıcı Olarak Kesilen Tevkifat (2 No.lu)",
+    "0,00 TL"
+   ],
+   [
+    "Önceki Dönemden Devreden KDV",
+    "0,00 TL"
+   ],
+   [
+    "Ödenecek KDV",
+    "2.200,00 TL"
+   ],
+   [
+    "Sonraki Döneme Devreden KDV",
+    "0,00 TL"
+   ],
+   [
+    "KDV Mahsup Fişi",
+    "Kasım 2026"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-01-01",
+   "to": "2026-12-31"
+  }
+ }
+}

@@ -1,0 +1,4 @@
+--- JS "Geri Al || Aralık 2026\t₺2.066,67\t₺0,00\t₺2.690,00\t₺0,00\t₺623,33\tMahsuptan Sonra Değişti\tGeri Al"
+--- JS "ok"
+--- JS "Aralık 2026 mahsup fişi ters kayıtla geri alınsın mı? Ay yeniden mahsup edilebilir. || "
+--- ISTEK SAYISI 67

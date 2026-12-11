@@ -1,0 +1,108 @@
+{
+ "ok": true,
+ "data": {
+  "id": "kasa-hareketleri",
+  "group": "Kasa",
+  "title": "Kasa Hareketleri",
+  "subtitle": "01.01.2026 – 31.12.2026",
+  "headers": [
+   "Tarih",
+   "Kaynak",
+   "Açıklama",
+   "Giriş",
+   "Çıkış",
+   "Bakiye",
+   "Giren"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   ""
+  ],
+  "rows": [
+   [
+    "01.01.2026",
+    "Devir",
+    "Dönem başı kasa",
+    "",
+    "",
+    "0,00 TL",
+    ""
+   ],
+   [
+    "15.11.2026",
+    "Fatura",
+    "Satış FIS2026000000001 · tahsilat · Alfa Eski Ltd",
+    "1.200,00 TL",
+    "",
+    "1.200,00 TL",
+    "Ofis yöneticisi"
+   ],
+   [
+    "15.12.2026",
+    "Cari",
+    "Beta Eski A.Ş. · Aralık tahsilatı",
+    "4.000,00 TL",
+    "",
+    "5.200,00 TL",
+    "Ofis yöneticisi"
+   ]
+  ],
+  "total": 3,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "5.200,00 TL",
+   "",
+   "",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "5.200,00 TL",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Devir",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Giriş",
+    "5.200,00 TL"
+   ],
+   [
+    "Dönem Çıkış",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Net",
+    "5.200,00 TL"
+   ],
+   [
+    "Dönem Sonu Kasa",
+    "5.200,00 TL"
+   ],
+   [
+    "Güncel Kasa (tüm hareketler)",
+    "5.200,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-01-01",
+   "to": "2026-12-31"
+  }
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "ok": true,
+ "data": {
+  "id": "hesap-mizani",
+  "group": "Ana Defter",
+  "title": "Hesap Planı Mizanı",
+  "subtitle": "01.01.2027 – 31.01.2027 · Borç = Alacak · Mutabakat tutarlı",
+  "headers": [
+   "Hesap",
+   "Hesap Adı",
+   "Devir",
+   "Borç",
+   "Alacak",
+   "Bakiye",
+   "Yön"
+  ],
+  "types": [
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   "money",
+   ""
+  ],
+  "rows": [
+   [
+    "100",
+    "Kasa (Nakit)",
+    "0,00 TL",
+    "5.200,00 TL",
+    "0,00 TL",
+    "5.200,00 TL",
+    "Borç"
+   ],
+   [
+    "120",
+    "Alıcılar (Müşteri Carileri)",
+    "0,00 TL",
+    "8.000,00 TL",
+    "0,00 TL",
+    "8.000,00 TL",
+    "Borç"
+   ],
+   [
+    "360",
+    "Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)",
+    "0,00 TL",
+    "0,00 TL",
+    "2.200,00 TL",
+    "2.200,00 TL",
+    "Alacak"
+   ],
+   [
+    "519",
+    "Eşleştirilecek Açılış Bakiyeleri",
+    "0,00 TL",
+    "13.200,00 TL",
+    "13.200,00 TL",
+    "0,00 TL",
+    ""
+   ],
+   [
+    "590",
+    "Dönem Net Kârı",
+    "0,00 TL",
+    "0,00 TL",
+    "11.000,00 TL",
+    "11.000,00 TL",
+    "Alacak"
+   ]
+  ],
+  "total": 5,
+  "footer": [
+   "TOPLAM",
+   "",
+   "0,00 TL",
+   "26.400,00 TL",
+   "26.400,00 TL",
+   "",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "0,00 TL",
+    "26.400,00 TL",
+    "26.400,00 TL",
+    "",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Dönem Borç",
+    "26.400,00 TL"
+   ],
+   [
+    "Dönem Alacak",
+    "26.400,00 TL"
+   ],
+   [
+    "Fark",
+    "0,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-01-31"
+  }
+ }
+}

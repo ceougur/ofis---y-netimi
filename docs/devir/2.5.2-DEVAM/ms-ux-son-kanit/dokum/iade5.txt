@@ -1,0 +1,8 @@
+--- JS "Kod / Barkod=LPT-01 | Ürün ya da hizmet adı…=Dizüstü Bilgisayar | =2 | =Adet | 0,00=3.000,00 | 0="
+--- JS "ok"
+--- JS "İADE ÖDEMESİ\n+ Nakit\n+ Havale / EFT\n+ POS İadesi\nKalanın Tamamını Öde\n\nKalan ₺3.600,00 carinin bakiyesinden düşülür (mahsup).\n\nTOPLAMLAR\nToplam\n₺3.000,00\nAra Toplam\n₺3.000,00\nKDV %20\n₺600,00\nGenel Toplam\n₺3.600,00\n\nYalnız Üç Bin Altı Yüz Türk Lirası\n\nNot (Belgenin Altına Basılır)\n\nVazgeç\nTaslak Olarak Kaydet\nİadeyi Kaydet"
+--- JS "ok"
+--- JS "×\n\nONAY\n\nİadeyi Kaydet\n\nAlfa Ticaret Ltd için satıştan iade faturası kaydedilecek: ₺3.600,00. Stok, cari, Kasa, çek/senet ve taksit kayıtları birlikte yazılır. Yanlışsa sonradan kartındaki “Düzenle” ile düzeltilir.\n\nVazgeç\nİadeyi Kaydet"
+--- JS "ok İadeyi Kaydet"
+--- JS "Tabloya Atla\nMenüye Atla\n\nDestekOfis\n\nOfis Yönetimi\n\nŞİRKET\n001 · Şirket 1\nCtrl+K\n\nOPERASYON MERKEZİ\n\n✓\nGörevler\n✉\nMesajlar\n+\nGörev Ata\n☰\nCari\n₺\nKasa\n▦\nStok\n≡\nFatura\n✎\nÇek / Senet\n▤\nTaksitler\n1\n▣\nBanka\n▤\nRaporlar\n↗\nPersonel Raporu\n?\nKullanım Kılavuzu\nOY\nOfis yöneticisi\nYönetici\nProfil\nParola\nYönetim\nBaşlarken\nÇıkış\nAyarlar\n\n001 · Şirket 1\n\nSenkron bekliyor\n\nÇalışma Tablosu\n0 kayıt · 0 kolon\n\n5 OCAK 2027 SALI\n\nÇalışma Tablosu\n6\nBaşlarken\nProgramı kullanmaya başlamadan önce şirketinizin temel bilgilerini girin.\n\n5 adımdan 2 tanesi tamamlandı.\n\nŞirket Adını Yazın\nEkranlarda, yedeklerde ve raporla"
+--- ISTEK SAYISI 57

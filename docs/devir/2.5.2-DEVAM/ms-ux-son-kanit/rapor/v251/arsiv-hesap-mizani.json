@@ -1,0 +1,141 @@
+{
+ "ok": true,
+ "data": {
+  "id": "hesap-mizani",
+  "group": "Ana Defter",
+  "title": "Hesap Planı Mizanı",
+  "subtitle": "01.01.2026 – 31.12.2026 · Borç = Alacak · Mutabakat tutarlı",
+  "headers": [
+   "Hesap",
+   "Hesap Adı",
+   "Devir",
+   "Borç",
+   "Alacak",
+   "Bakiye",
+   "Yön"
+  ],
+  "types": [
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   "money",
+   ""
+  ],
+  "rows": [
+   [
+    "100",
+    "Kasa (Nakit)",
+    "0,00 TL",
+    "5.200,00 TL",
+    "0,00 TL",
+    "5.200,00 TL",
+    "Borç"
+   ],
+   [
+    "120",
+    "Alıcılar (Müşteri Carileri)",
+    "0,00 TL",
+    "13.200,00 TL",
+    "5.200,00 TL",
+    "8.000,00 TL",
+    "Borç"
+   ],
+   [
+    "360",
+    "Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)",
+    "0,00 TL",
+    "0,00 TL",
+    "2.200,00 TL",
+    "2.200,00 TL",
+    "Alacak"
+   ],
+   [
+    "391",
+    "Hesaplanan KDV",
+    "0,00 TL",
+    "2.200,00 TL",
+    "2.200,00 TL",
+    "0,00 TL",
+    ""
+   ],
+   [
+    "590",
+    "Dönem Net Kârı",
+    "0,00 TL",
+    "0,00 TL",
+    "11.000,00 TL",
+    "11.000,00 TL",
+    "Alacak"
+   ],
+   [
+    "600",
+    "Yurt İçi Satışlar (Stok)",
+    "0,00 TL",
+    "11.000,00 TL",
+    "11.000,00 TL",
+    "0,00 TL",
+    ""
+   ],
+   [
+    "690",
+    "Dönem Kârı veya Zararı",
+    "0,00 TL",
+    "11.000,00 TL",
+    "11.000,00 TL",
+    "0,00 TL",
+    ""
+   ],
+   [
+    "692",
+    "Dönem Net Kârı veya Zararı",
+    "0,00 TL",
+    "11.000,00 TL",
+    "11.000,00 TL",
+    "0,00 TL",
+    ""
+   ]
+  ],
+  "total": 8,
+  "footer": [
+   "TOPLAM",
+   "",
+   "0,00 TL",
+   "53.600,00 TL",
+   "53.600,00 TL",
+   "",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "0,00 TL",
+    "53.600,00 TL",
+    "53.600,00 TL",
+    "",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Dönem Borç",
+    "53.600,00 TL"
+   ],
+   [
+    "Dönem Alacak",
+    "53.600,00 TL"
+   ],
+   [
+    "Fark",
+    "0,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-01-01",
+   "to": "2026-12-31"
+  }
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "ok": true,
+ "data": {
+  "id": "mizan",
+  "group": "Cari",
+  "title": "Cari Mizanı",
+  "subtitle": "01.01.2026 – 31.12.2026 · Tüm cariler",
+  "headers": [
+   "Cari No",
+   "Cari",
+   "Tür",
+   "Devir",
+   "Borç",
+   "Alacak",
+   "Bakiye",
+   "Durum"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   "money",
+   ""
+  ],
+  "rows": [
+   [
+    "1",
+    "Alfa Eski Ltd",
+    "Müşteri",
+    "0,00 TL",
+    "1.200,00 TL",
+    "1.200,00 TL",
+    "0,00 TL",
+    "Kapalı"
+   ],
+   [
+    "2",
+    "Beta Eski A.Ş.",
+    "Müşteri",
+    "0,00 TL",
+    "12.000,00 TL",
+    "4.000,00 TL",
+    "8.000,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "total": 2,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "0,00 TL",
+   "13.200,00 TL",
+   "5.200,00 TL",
+   "8.000,00 TL",
+   "Borçlu"
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "0,00 TL",
+    "13.200,00 TL",
+    "5.200,00 TL",
+    "8.000,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "summary": [
+   [
+    "Cari Sayısı",
+    "2"
+   ],
+   [
+    "Dönem Borç",
+    "13.200,00 TL"
+   ],
+   [
+    "Dönem Alacak",
+    "5.200,00 TL"
+   ],
+   [
+    "Borçlular Toplamı",
+    "8.000,00 TL"
+   ],
+   [
+    "Alacaklılar Toplamı",
+    "0,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-01-01",
+   "to": "2026-12-31"
+  }
+ }
+}
