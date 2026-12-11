@@ -1493,6 +1493,11 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         }
         const b = bindBank(method);
         const r = await api("POST", `/api/workspace/plans/${id}/entries`, { kind: "in", amount: tl(amount), method, date: day, ...(over && force ? { overpay: true } : {}), ...(b ? { bankAccountId: b.id, similarOk: true } : {}) });
+        if (over && !force && process.env.MOTOR_DUR && r.code !== (left <= 0 ? "plan-paid" : "plan-overpay")) { // YENİDEN ÜRETİM KOPYASI: uyuşmazlık ANINDA model + program kartı
+          const dd = await api("GET", `/api/workspace/plans/${id}`);
+          console.log("MODEL KART O ANDA:", id, JSON.stringify({ left, amount, over, force, lock, p }).slice(0, 3000));
+          console.log("PROGRAM KART O ANDA:", JSON.stringify({ total: dd.data?.total, totals: dd.data?.totals, items: dd.data?.items, entries: dd.data?.entries }).slice(0, 5000));
+        }
         if (over && !force) return expectReject(r, left <= 0 ? "plan-paid" : "plan-overpay", kind);
         if (r.status !== 200 && process.env.MOTOR_DUR) console.log("MODEL KART (yeniden üretim kopyası):", id, JSON.stringify({ left, amount, over, force, p }).slice(0, 3000)); // YENİDEN ÜRETİM KOPYASI
         mustOk(r, kind);
