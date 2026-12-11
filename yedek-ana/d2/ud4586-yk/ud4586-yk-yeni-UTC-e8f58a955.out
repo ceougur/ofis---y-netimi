@@ -540,3 +540,32 @@ ok 16 - UD \#4586 C — KALAN: (h) aynı carinin iki arşiv faturası — iade y
   duration_ms: 2171.616937
   type: 'suite'
   ...
+# (node:11124) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11124) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UD \#4586 C — KALAN: (x) kilitten sonra kartın kendi tahsilatı iadeden ÖNCE (uzantının üst sınırı)
+    # Subtest: (x1) K2 + 12.01 kart tahsilatı 100 iadeden önce: kart 900 / 700 / 200 (01.04 açık 200), bakiye 1.200, gecikmiş 1.000
+    ok 1 - (x1) K2 + 12.01 kart tahsilatı 100 iadeden önce: kart 900 / 700 / 200 (01.04 açık 200), bakiye 1.200, gecikmiş 1.000
+      ---
+      duration_ms: 2223.96848
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[90000,70000,20000],"acikTaksit":"2027-04-01:20000","bakiye":120000,"gecikmis":100000,"bag":"invoice-e332288d-aca1-48d7-ae75-aa009a769dc5","isaret":1},"devirli":{"kart":[90000,70000,20000],"acikTaksit":"2027-04-01:20000","bakiye":120000,"gecikmis":100000,"bag":"","isaret":1}}
+    1..1
+ok 17 - UD \#4586 C — KALAN: (x) kilitten sonra kartın kendi tahsilatı iadeden ÖNCE (uzantının üst sınırı)
+  ---
+  duration_ms: 2224.108489
+  type: 'suite'
+  ...
+1..17
+# tests 43
+# suites 17
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 34254.408209
+
+[kanit] ud4586-yk-yeni-UTC: GEÇTİ · çıkış 0 · 43/43 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit e8f58a9 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5

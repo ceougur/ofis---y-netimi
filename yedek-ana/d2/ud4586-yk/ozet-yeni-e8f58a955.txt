@@ -1,2 +1,9 @@
 11:04:20 BAŞLADI yeni commit e8f58a955; yeni test dosyaları: test/ud4586b-iade-kart-252.test.mjs test/ud4586c-devirli-iade-252.test.mjs; değişen kod:  4 files changed, 147 insertions(+), 19 deletions(-); yük 0.16 0.51 0.86 4/155 11008; grup rss 2 MB, kullanım 10697 / 13674 MB
 11:04:20 BAŞLA ud4586-yk-yeni-UTC (TZ=UTC) yük 0.16 0.51 0.86; grup rss 4 MB, kullanım 10698 / 13674 MB
+11:04:54 BİTTİ ud4586-yk-yeni-UTC çıkış 0; [kanit] ud4586-yk-yeni-UTC: GEÇTİ · çıkış 0 · 43/43 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit e8f58a9 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup rss 28 MB, kullanım 10725 / 13674 MB
+    # tests 43
+    # pass 43
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
