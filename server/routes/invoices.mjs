@@ -2423,22 +2423,36 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
   const lockKeptAmount = state => lockKept(state).closed;
   const lockKeptExcess = state => lockKept(state).excess;
+  // 2.5.2 UD #4586 devam 4 (ud4586e — S-UD4586-4 = A, BM-UD4586E-K8): iade başına iki terim (asıl faturayı kapatan kısım closed, açığı aşan artan over) ayrı işlevde — lockKeptOf
+  // toplamları buradan (DAVRANIŞ AYNEN: aynı sorgular, aynı toplama sırası); kilit kalkınca kesim kaydının bölüşümü (relockOwnCards) ve kartın kendi hesabındaki pay (ownCardHeld) da.
+  function keptParts(state, ids) {
+    const out = [];
+    for (const id of ids) {
+      const credits = store.all("SELECT id, amount FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind <> 'out'", id);
+      const lineIds = new Set(credits.map(entry => entry.id));
+      const closed = (state.closers || []).filter(closer => lineIds.has(closer.id)).reduce((sum, closer) => sum + (Number(closer.amount) || 0), 0);
+      const own = settledFor({ id, accountId: state.row.accountId, tryPayable: 0 });
+      if (!Array.isArray(own?.closers)) {
+        out.push({ id, closed, over: 0 }); // iadenin kendi durumu yoksa (olmamalı) artan sayılmaz — bugünkü hedef
+        continue;
+      }
+      const used = own.closers.filter(closer => closer.mode !== "auto").reduce((sum, closer) => sum + (Number(closer.amount) || 0), 0);
+      out.push({ id, closed, over: Math.max(0, credits.reduce((sum, entry) => sum + (Number(entry.amount) || 0), 0) - used) });
+    }
+    return out;
+  }
   function lockKeptOf(state) {
-    const none = { closed: 0, excess: 0 };
+    const none = { closed: 0, excess: 0, parts: [] };
     const kept = lockKeptReturns(state.row.id);
     if (!kept.size) return none;
     let closed = 0;
     let over = 0;
-    for (const id of kept) {
-      const credits = store.all("SELECT id, amount FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind <> 'out'", id);
-      const lineIds = new Set(credits.map(entry => entry.id));
-      closed += (state.closers || []).filter(closer => lineIds.has(closer.id)).reduce((sum, closer) => sum + (Number(closer.amount) || 0), 0);
-      const own = settledFor({ id, accountId: state.row.accountId, tryPayable: 0 });
-      if (!Array.isArray(own?.closers)) continue; // iadenin kendi durumu yoksa (olmamalı) artan sayılmaz — bugünkü hedef
-      const used = own.closers.filter(closer => closer.mode !== "auto").reduce((sum, closer) => sum + (Number(closer.amount) || 0), 0);
-      over += Math.max(0, credits.reduce((sum, entry) => sum + (Number(entry.amount) || 0), 0) - used);
+    const parts = keptParts(state, kept);
+    for (const part of parts) {
+      closed += part.closed;
+      over += part.over;
     }
-    return { closed: roundMoney(closed), excess: roundMoney(Math.min(Math.max(0, Number(state.excess) || 0), over)) };
+    return { closed: roundMoney(closed), excess: roundMoney(Math.min(Math.max(0, Number(state.excess) || 0), over)), parts };
   }
   // İade (kaydı, düzenlemesi, iptali) sonrası asıl faturayı taksitlendiren kart yeni duruma getirilir:
   //  - faturanın kendi kartının kalanı = faturanın açığı (küçülür; iade azaldıysa/iptal edildiyse fatura kalanına kadar büyür);
@@ -2631,7 +2645,49 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // taksit, eksik gecikmiş borç). Bu işlev kilit DEĞİŞİNCE (Dönem Kilidi'ni yazan işlemin İÇİNDE — routes/ledger.mjs) ve açılışta (app.mjs) işaretli iadesi olan her kartlı faturanın kartını
   // MEVCUT hesapla (ownCard → ownTarget; küçültme shrinkPlan, büyütme growForInvoice) yeniden kurar. Yeni hedef formülü yok. Aday seçimi tek sorgu: yalnız işaretli (lockAwareReturn: true)
   // etkin iadesi olan, etkin kartlı faturalar (ders 47 — başka fatura okunmaz); işaretsiz iade (kilitsizken ya da 2.5.1'in yazdığı) ve kartı aday OLMAZ. İdempotent: kart hedefteyse yazım yok.
-  function relockOwnCards(user = null, { log = null } = {}) {
+  // 2.5.2 UD #4586 devam 4 (ud4586e — S-UD4586-4 = A, KULLANICI 11.12.2026 12:21 UTC, AYNEN: "düşük bulguyu, fren sorusunu hemen bir ajana düzelltirelim. ajan kapsamını özeleştirine göre yap.
+  // dar kontrol sonucu gelen bulgu varsa ekleyelim düzeltmeye"; S238 = A — iade iptalinde 'aynı taksitlere geri'): kilit kalkınca kesilen taksitler KAYDEDİLİR, kilit yeniden konunca ve
+  // kilit kalkıkken iade iptal edilince / düzenlenince AYNI taksitlere geri büyür (önceden kayıt yoktu: büyüme SON taksite yığılıyordu — açık tutar daha geç vadeye, eksik gecikmiş borç).
+  // Kayıt: kuralını bu değişimde yitiren işaretli iadenin ödeme alanındaki MEVCUT ownCutItems ({ [kart]: [...] } — iade yazımının kesim kaydı; undoReturnCuts iptal / Düzenle'de okur).
+  // Karar yalnız ŞİMDİKİ durumdan (iade başına): kuralı DIŞINDA + kaydı YOK → küçültmenin kesimi (cutPlan günlüğü) rowid sırasıyla bunlara, her biri en çok kendi payı kadar (keptParts:
+  // closed + over), artan son alıcıya; kuralı İÇİNDE + kaydı VAR → kayıtlar büyümeye restore olarak verilir (growForInvoice ters sırayla aynı taksitlere), sonra kayıt SİLİNİR. Aynı kilitle
+  // ikinci çağrı (açılış) hiçbir şey yazmaz. İşaretsiz iade aday sorgusuna girmez. note / logText (C1): açılış çağrısının kendi notu (app.mjs).
+  const ownCutsOf = (json, planId) => {
+    const items = parseJson(json, {}).ownCutItems;
+    return items && Array.isArray(items[planId]) && items[planId].length ? items[planId] : null;
+  };
+  function putOwnCuts(returnId, planId, list) {
+    const payment = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", returnId)?.j, {});
+    const items = payment.ownCutItems && typeof payment.ownCutItems === "object" ? { ...payment.ownCutItems } : {};
+    if (list && list.length) items[planId] = list;
+    else delete items[planId];
+    if (Object.keys(items).length) payment.ownCutItems = items;
+    else delete payment.ownCutItems;
+    store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify(payment), returnId);
+  }
+  // Kesim günlüğünü (cutPlan: kimlik, sıra, vade, not, kesilen) alıcılara böler: sırayla her biri en çok kendi payı (cap); artan sonuncuya. Bir taksitin kesileni iki alıcıya bölünebilir.
+  function splitCuts(log, recipients) {
+    const out = recipients.map(() => []);
+    if (!recipients.length) return out;
+    let at = 0;
+    let room = roundMoney(Math.max(0, recipients[0].cap));
+    for (const row of log) {
+      let rest = roundMoney(Number(row.take) || 0);
+      while (rest > 0.005) {
+        while (at < recipients.length - 1 && !(room > 0.005)) {
+          at += 1;
+          room = roundMoney(Math.max(0, recipients[at].cap));
+        }
+        const last = at === recipients.length - 1;
+        const take = last ? rest : roundMoney(Math.min(rest, room));
+        out[at].push({ ...row, take });
+        rest = roundMoney(rest - take);
+        room = roundMoney(room - take);
+      }
+    }
+    return out;
+  }
+  function relockOwnCards(user = null, { log = null, note = "Dönem Kilidi değişti", logText = "Dönem Kilidi değişti: kilit altında yazılmış iadenin taksit kartları yeniden kuruldu" } = {}) {
     const p = plans();
     if (!p?.shrinkPlan || !p.leftOf) return { touched: [] };
     const actor = user || { id: "system", role: "admin", display_name: "Dönem Kilidi" };
@@ -2643,9 +2699,26 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (!rows.length) return { touched: [] };
     const touched = { plans: new Set() };
     store.tx(() => {
-      for (const row of rows) ownCard(actor, row, touched, "Dönem Kilidi değişti");
+      for (const row of rows) {
+        const marked = store.all("SELECT id, payment_json AS j FROM invoices WHERE kind = 'sale_return' AND status = 'issued' AND original_id = ? ORDER BY rowid", row.id).filter(ret => lockAwareOf(ret.j));
+        const inRule = lockKeptReturns(row.id);
+        const back = marked.filter(ret => inRule.has(ret.id) && ownCutsOf(ret.j, row.planId));
+        const takers = marked.filter(ret => !inRule.has(ret.id) && !ownCutsOf(ret.j, row.planId));
+        const restore = back.length ? back.flatMap(ret => ownCutsOf(ret.j, row.planId)) : null;
+        const cutLog = [];
+        ownCard(actor, row, touched, note, { log: cutLog, restore });
+        if (cutLog.length && takers.length) {
+          const state = coverState(row.id);
+          const caps = new Map(state ? keptParts(state, takers.map(ret => ret.id)).map(part => [part.id, roundMoney(part.closed + part.over)]) : []);
+          const parts = splitCuts(cutLog, takers.map(ret => ({ id: ret.id, cap: caps.get(ret.id) || 0 })));
+          takers.forEach((ret, index) => {
+            if (parts[index].length) putOwnCuts(ret.id, row.planId, parts[index]);
+          });
+        }
+        for (const ret of back) putOwnCuts(ret.id, row.planId, null);
+      }
     });
-    if (touched.plans.size) log?.info?.("Dönem Kilidi değişti: kilit altında yazılmış iadenin taksit kartları yeniden kuruldu", { plans: touched.plans.size });
+    if (touched.plans.size) log?.info?.(logText, { plans: touched.plans.size });
     return { touched: [...touched.plans] };
   }
   function retarget(user, pre, touched, note, returnId, { lockMark = null } = {}) {

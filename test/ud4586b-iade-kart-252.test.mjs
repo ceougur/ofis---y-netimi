@@ -24,7 +24,7 @@
 //     bağsız kapanan payı (accountPaid: doğrusu 300 · 0 · 0, m7'de 0 · 300 · 0). Taban da kırmızı (uzantı yok): iade bağsız dağılıp vadesi önce gelen G'yi kapatıyordu (F 600, G 0,
 //     gecikmiş 0 — K2 ile aynı sınıf).
 //   (g) DEĞİŞMEYENLER: "uzantı kural dışı iadeye de uygulanır" (m10) → B2 verisinde F / D tabandan farklı (kırmızı).
-//   (g3) / (g4) "kilit değişince kartı yeniden kurmayan" (e8f58a955) → kart 900 kalır, 12.01 tahsilatı yazılır (409 yerine 201) ve F / D / gecikmiş hayaletle farklı (kırmızı).
+//   (g3) / (g4) "kilit değişince kartı yeniden kurmayan" (e8f58a955) → kart 900 kalır, 12.01 tahsilatı yazılır (409 yerine 200) ve F / D / gecikmiş hayaletle farklı (kırmızı).
 // Lisans servisi yok (ders 30). Sayılar API yanıtından ve veri tabanından (ders 3, 12).
 import assert from "node:assert/strict";
 import { cpSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
