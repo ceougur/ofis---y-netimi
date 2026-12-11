@@ -77,4 +77,4 @@ CLAUDE.md; docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md; docs/devir/2.5.2-DEVAM/dk-ud4586
 Kanıt: `docs/kanit/2026-12-11/dk-ud4586e/` (sonda1–4.mjs, s1–s4 jsonl, h-eski-yeni-test-utc.txt). Komut: `ROOT=<ağaç> TZ=UTC|Europe/Istanbul TMPDIR=/root/destek-ortam/dk-ud4586e/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 node sondaN.mjs [hücre]`.
 
 ## git ls-remote origin claude/ajan-252-dk-ud4586e
-(son gönderimden sonra aşağıya eklenir)
+`ef928525785028767a68b601e473fd7516d8781f	refs/heads/claude/ajan-252-dk-ud4586e` (rapor ve sonda 4 commit'i; bu satırı ekleyen commit ondan sonraki tek belge commit'i)
