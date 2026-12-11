@@ -33,11 +33,11 @@
 ✓ PDF metninde YOK: “Kurumsal Kredi”
 ✓ PDF metninde YOK: “Tamamı Peşin”
 ✓ PDF kapağı ve dip notu program sürümü 2.5.2 (bulunan: 2.5.2)
-✓ client/kilavuz kopyası aynı dosya (sha256 d49616710dcdbfcd58918e52a3f6152c98da2dab6cb9666047bd7a275c17aeaf)
-(node:676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✓ client/kilavuz kopyası aynı dosya (sha256 1ec4a78532c3c33e91da9e8e1bbbebe0bb40048c0383874e278f809ef285955e)
+(node:2185) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
 ✓ açılış ekranında “Resimli kullanım kılavuzunu açın” bağlantısı /kilavuz/DestekOfis-Kullanim-Kilavuzu.pdf
-✓ sunucunun verdiği kılavuz: 200 application/pdf sha256 d49616710dcdbfcd58918e52a3f6152c98da2dab6cb9666047bd7a275c17aeaf
+✓ sunucunun verdiği kılavuz: 200 application/pdf sha256 1ec4a78532c3c33e91da9e8e1bbbebe0bb40048c0383874e278f809ef285955e
 ✓ sol menü “Kullanım Kılavuzu” → yeni sekme /kilavuz/DestekOfis-Kullanim-Kilavuzu.pdf
 # tests 39
 # pass 39

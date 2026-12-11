@@ -1,7 +1,7 @@
 {
   "ad": "aday-belge-kilavuz-metin",
   "komut": "npm run test:kilavuz-metin",
-  "commit": "38191de4c5df7d651792dd41b137dadb3fce9b50",
+  "commit": "c353abcf8b6d65916335815fbc1c14f1e3ec582b",
   "dal": "worktree-agent-a50b986ae8d1746fc",
   "kirli": 0,
   "izlenmeyen": 1,
@@ -9,8 +9,8 @@
   "node": "v22.23.5",
   "cpu": 4,
   "bellek_gb": 16,
-  "basladi": "2026-12-11T03:37:38.446Z",
-  "sure_sn": 149.6,
+  "basladi": "2026-12-11T03:41:51.071Z",
+  "sure_sn": 152.4,
   "cikis_kodu": 0,
   "sinyal": null,
   "zaman_asimi": false,
@@ -27,6 +27,6 @@
   "basarisiz_testler": [],
   "ham_cikti": "../../../../../../root/destek-ortam/aday-belge/kanit/2026-12-11/aday-belge-kilavuz-metin.log",
   "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a50b986ae8d1746fc",
-  "ham_cikti_sha256": "422e6ed54b63c6219dc2daf6589edafccafbbdc069fd505b2edfb88df7d69e11",
+  "ham_cikti_sha256": "7016e7cd44e5793d25908fbb992129e78ac8d052c9587b28bb0974a586c1cfcb",
   "ham_cikti_bayt": 33837
 }

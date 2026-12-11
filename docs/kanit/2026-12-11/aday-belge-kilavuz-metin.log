@@ -50,7 +50,7 @@
 ✓ tedarikçi tahsilatında yol POS: Kredi Kartına İade kutusu
 ✓ Stok + Giriş: Kredi Kartı → Kredi Kartı alanı
 ✓ kart borcu 1.500 kaldı: -1500
-✓ Kredi Hesabı açıldı ({"id":"bacc-c1c2da8d-0d1a-4be0-9a17-75f70d2b19e8","code":"ZIR-KREDI","gl":"300","glSub":"300.01","kind":"loan","kindLabe)
+✓ Kredi Hesabı açıldı ({"id":"bacc-af8d2eb3-5d1b-4fa1-88f0-d2141496a1d2","code":"ZIR-KREDI","gl":"300","glSub":"300.01","kind":"loan","kindLabe)
 ✓ Diğer İşlem türleri: Diğer Gelir, Diğer Gider, Kart Borcu Ödemesi, Kredi Kullanımı, Kredi Geri Ödemesi
 ✓ kredi borcu 50.000: -50000
 ✓ Hesap Detayı düğmeleri: + Masraf | + Faiz | + Diğer İşlem | + Vergi Ödemesi | Transfer | Düzenle | Açılışı Düzelt | Pasife Al | Sil
@@ -69,7 +69,7 @@
 ✓ cari POS tahsilatı POS işlemi olarak yazıldı
 ✓ POS Ödeme Takvimi'nde Şimdi Aktar
 ✓ POS İşlemleri → İptal Et: durum void
-✓ asıl satış faturası (API) {"id":"invoice-6c785648-ed6f-4c1e-9d4c-fb22b0d301c2","kind":"sale","kindLabel":"Satış Faturası","sce
+✓ asıl satış faturası (API) {"id":"invoice-d188acb7-e397-4026-8916-09f0cfba4d65","kind":"sale","kindLabel":"Satış Faturası","sce
 ✓ Satış faturasında + POS
 ✓ Satıştan iade faturasında + POS İadesi
 ✓ örnek kullanıcı (200)
