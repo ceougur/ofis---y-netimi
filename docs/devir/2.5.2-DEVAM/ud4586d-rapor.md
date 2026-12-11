@@ -3,7 +3,8 @@
 Taban e8f58a955; görev metni docs/devir/2.5.2-DEVAM/ud4586d-istem.txt (c265affb7). Ortam (başlangıç): 4 çekirdek, yük 3,30, bellek boş ~13 GB (kullanılabilir), disk boş 29 GB.
 
 ## SÜREN KOŞU
-- ud4586d-is3-p1 (İş 3, UTC, 29 dosya, ≤ 20 dk) — başlangıç 11:46 UTC — kanıt docs/kanit/2026-12-11/ud4586d-is3-p1.*
+- ud4586d-is3-p1 BİTTİ: 29 dosya 324 / 324 GEÇTİ (~2 dk); ud4586d-tarayici (ders 58, beş kaynak tarayıcı) 73 / 73 GEÇTİ
+- ud4586d-is3-p2 / -p3 (kalan 116 dosya, UTC, iki parça ≤ 15 dk) — başlangıç 11:48 UTC — kanıt docs/kanit/2026-12-11/ud4586d-is3-p2.*, -p3.*
 
 ## ANA YANIT (kod 69e9bd3b3, test 32acfe086; koşular 3fd2ff0e0 = kod + belge)
 ### B2 / K2 — her kilit eyleminde önce (e8f58a955) → sonra; sütunlar kart Toplam/Ödenen/Kalan · açık taksit · F · D · bakiye · gecikmiş (TL); UTC ve Europe/Istanbul AYNI
