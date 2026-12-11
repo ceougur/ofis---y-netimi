@@ -115,5 +115,15 @@ Yok — yeni dosya `test/**/*.test.mjs` deseninde (`npm test` kendiliğinden al�
 ## 14. Kılavuz metni önerisi (kılavuza DOKUNULMADI)
 "KDV mahsubunu yaptıktan sonra o aya ya da önceki aylara ait bir alış faturasını sildiyseniz ya da iptal ettiyseniz, Yıl Sonu Devri ön izlemesi durur. KDV Mahsup Fişi Oluştur penceresinde son mahsubu Geri Al ile geri alıp yeniden mahsup edin, sonra ön izlemeyi yeniden başlatın."
 
-## 15. Commit listesi
-(doldurulacak)
+## 15. Commit listesi (t252-b2..; İş 1 ve 2 aynı dosyada olduğu için TEK commit)
+68b27c9bf İş 0 · 18821eca3 İş 1 + 2 · 60c4dedf2 İş 3 (a)–(j) · c39607af8 İş 3 (g)(h) · c9de18934 İş 4 liste · cd48dc0f8 İş 4 mevcut test beklentisi · f85652361 İş 4–6 kanıt + (f2) · 5aa9cf310 Kanıt İş 5 · (bu rapor commit'i)
+`git diff t252-b2 --stat`: preflight.mjs (+/− 48), yeni test + fikstür, belgeler / kanıt; DOSYA SINIRI dışı TEK dosya `test/kta2-kdv-mahsup-sonrasi-252.test.mjs` (§2 gerekçe).
+
+## 16. Ana oturumun yeniden koşacağı komutlar
+```
+HUKUK_LICENSE_URL=http://127.0.0.1:9 TZ=UTC node tools/kanit.mjs kos son-o1-yeni -- node --test test/devir-son-o1-kdv-azalis-252.test.mjs test/kta2-kdv-mahsup-sonrasi-252.test.mjs
+HUKUK_LICENSE_URL=http://127.0.0.1:9 TZ=Europe/Istanbul node tools/kanit.mjs kos son-o1-yeni-ist -- node --test test/devir-son-o1-kdv-azalis-252.test.mjs test/kta2-kdv-mahsup-sonrasi-252.test.mjs
+# taban kırmızısı: git worktree add --detach <kopya> t252-b2; yeni test dosyası + test/fixtures/son-o1-v251/ kopyaya; aynı komut (beklenen 9 kırmızı / 3 yeşil: c, c2, j)
+# komşular: docs/kanit/2026-12-11/son-o1-test/is4-test-listesi.txt (45 dosya); mutasyon: docs/kanit/2026-12-11/son-o1-mutasyon/kos.sh (MUT kopyası yolu içinde)
+# e2e (ana oturumda): senaryo-kdv-mahsup-sonrasi-251, senaryo-bkt1-bildirim-252, senaryo-ui251-gorunum, senaryo-d5-devir-252, senaryo-kdv-devreden-251, senaryo-kdv-zincir-251, senaryo-defter-243
+```
