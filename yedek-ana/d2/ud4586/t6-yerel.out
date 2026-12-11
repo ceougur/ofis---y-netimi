@@ -1,0 +1,12 @@
+✗ işlem 4286 fatura-iade:
+    fatura FIS2026000000197 2026-10-20: ödenecek undefined açık 0 ödenen 8297 · kapatanlar 2026-11-23:1265:linked:Fatura | 2026-10-29:1659.4:linked:Taksit Tahsilatı | 2026-10-29:1659.4:linked:Taksit Tahsilatı | 2026-10-29:1659.4:linked:Taksit Tahsilatı | 2026-10-29:1659.4:linked:Taksit Tahsilatı | 2026-10-29:394.4:linked:Taksit Tahsilatı
+  Taksit kartı Müşteri 6 T6 (plan-516321da-ed57-41fe-89c8-efa7f7062c9e, fatura invoice-5aa51385-fb0d-4385-b6e5-320b470ddd9e, durum active): program 7032/7032 · model 8297,00/7032,00 · taksitler [2026-11-27:1659.4/1659.4 2026-12-27:1659.4/1659.4 2027-01-27:1659.4/1659.4 2027-02-27:1659.4/1659.4 2027-03-27:394.4/394.4] · tahsilatlar [2026-10-29:7032]
+  Taksitli fatura FIS2026000000197: açık 0 (geri ödenen 0,00) ≠ kartın kalanı 0,00 · kapatanlar 2026-11-23:1265:Fatura | 2026-10-29:1659.4:Taksit Tahsilatı | 2026-10-29:1659.4:Taksit Tahsilatı | 2026-10-29:1659.4:Taksit Tahsilatı | 2026-10-29:1659.4:Taksit Tahsilatı | 2026-10-29:394.4:Taksit Tahsilatı
+
+Tohum 6: 4286 işlem, uyuşmazlık 1
+KİLİTLER ["2026-09-17","2026-11-02"]
+ZAMAN ÇİZGİSİ {"from":"2026-08-13","to":"2026-12-11"}
+UYUŞMAZLIK işlem 4286 (fatura-iade, 2026-11-23)
+    fatura FIS2026000000197 2026-10-20: ödenecek undefined açık 0 ödenen 8297 · kapatanlar 2026-11-23:1265:linked:Fatura | 2026-10-29:1659.4:linked:Taksit Tahsilatı | 2026-10-29:1659.4:linked:Taksit Tahsilatı | 2026-10-29:1659.4:linked:Taksit Tahsilatı | 2026-10-29:1659.4:linked:Taksit Tahsilatı | 2026-10-29:394.4:linked:Taksit Tahsilatı
+  Taksit kartı Müşteri 6 T6 (plan-516321da-ed57-41fe-89c8-efa7f7062c9e, fatura invoice-5aa51385-fb0d-4385-b6e5-320b470ddd9e, durum active): program 7032/7032 · model 8297,00/7032,00 · taksitler [2026-11-27:1659.4/1659.4 2026-12-27:1659.4/1659.4 2027-01-27:1659.4/1659.4 2027-02-27:1659.4/1659.4 2027-03-27:394.4/394.4] · tahsilatlar [2026-10-29:7032]
+  Taksitli fatura FIS2026000000197: açık 0 (geri ödenen 0,00) ≠ kartın kalanı 0,00 · kapatanlar 2026-11-23:1265:Fatura | 2026-10-29:1659.4:Taksit Tahsilatı | 2026-10-29:1659.4:Taksit Tahsilatı | 2026-10-29:1659.4:Taksit Tahsilatı | 2026-10-29:1659.4:Taksit Tahsilatı | 2026-10-29:394.4:Taksit Tahsilatı

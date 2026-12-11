@@ -1,0 +1,10 @@
+✗ işlem 3983 fatura-iade:
+    fatura FIS2026000000028 2026-08-23: ödenecek undefined açık 0 ödenen 1144.17 · kapatanlar 2026-08-23:571.66:linked:Tahsilat | 2026-08-15:519.87:auto:Tahsilat | 2026-08-15:52.64:auto:Tahsilat
+  Taksit kartı Aynı Ad Müşteri T4 (plan-aa01a1e4-e1bf-41c7-bce3-fa8b19b620a9, fatura invoice-902c66da-593d-4b73-ab19-e4ccc3770f4a, durum closed): program 52.64/0 · model 572,51/0,00 · taksitler [2026-11-29:52.64/52.64] · tahsilatlar []
+
+Tohum 4: 3983 işlem, uyuşmazlık 1
+KİLİTLER ["2026-09-17","2026-11-02"]
+ZAMAN ÇİZGİSİ {"from":"2026-08-13","to":"2026-12-11"}
+UYUŞMAZLIK işlem 3983 (fatura-iade, 2026-11-16)
+    fatura FIS2026000000028 2026-08-23: ödenecek undefined açık 0 ödenen 1144.17 · kapatanlar 2026-08-23:571.66:linked:Tahsilat | 2026-08-15:519.87:auto:Tahsilat | 2026-08-15:52.64:auto:Tahsilat
+  Taksit kartı Aynı Ad Müşteri T4 (plan-aa01a1e4-e1bf-41c7-bce3-fa8b19b620a9, fatura invoice-902c66da-593d-4b73-ab19-e4ccc3770f4a, durum closed): program 52.64/0 · model 572,51/0,00 · taksitler [2026-11-29:52.64/52.64] · tahsilatlar []

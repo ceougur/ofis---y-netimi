@@ -1,0 +1,16 @@
+KİLİT AYARI 
+KİLİT İZİ 2026-12-11T06:03:38.400Z ledger.period.locked {"previous":"","lockedUntil":"2026-09-17"}
+KİLİT İZİ 2026-12-11T06:13:45.653Z ledger.period.locked {"previous":"2026-09-17","lockedUntil":"2026-11-02"}
+KİLİT İZİ 2026-12-11T06:17:47.002Z ledger.period.unlocked {"previous":"2026-11-02","lockedUntil":""}
+FATURA invoice-902c66da-593d-4b73-ab19-e4ccc3770f4a sale FIS2026000000028 2026-08-23 issued kart plan-aa01a1e4-e1bf-41c7-bce3-fa8b19b620a9 yazım 2026-12-11T06:00:25.454Z
+  ödeme {"cash":[{"amount":571.66,"method":"cash","lineKey":"i0"}],"cheques":[],"endorse":[],"mode":"installments","installments":{"count":3,"firstDue":"2026-09-29","everyMonths":1},"rest":572.51}
+İADE invoice-2ad782ee-0849-49bf-9aa3-1cab25312ad4 IAD2026000000038 2026-11-16 issued yazım 2026-12-11T06:17:46.363Z güncelleme 2026-12-11T06:17:46.363Z
+  ödeme {"cash":[{"amount":51.79,"method":"card","lineKey":"i0"}],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":1092.38,"lockAwareReturn":true,"ownCutItems":{"plan-aa01a1e4-e1bf-41c7-bce3-fa8b19b620a9":[{"id":"item-7fbae57d-b264-4358-b88c-731df9ae1414","seq":1,"dueDate":"2026-09-29","note":"","take":190.83},{"id":"item-398049a2-2fe3-47c0-a8e4-1f88665ff4a4","seq":2,"dueDate":"2026-10-29","note":"","take":190.83},{"id":"item-42dcd5d1-0477-435d-ae9f-51edfa330f21","seq":3,"dueDate":"2026-11-29","note":"","take":138.21}]}}
+  cari satırı {"id":"aentry-ff403cef-f8bc-43e1-b9bb-8a32687a694e","kind":"credit","amount":1144.17,"date":"2026-11-16","note":"Satıştan İade Faturası IAD2026000000038"}
+  cari satırı {"id":"aentry-6d4f3fa7-3960-4b0f-94b3-f5e66d08f6cd","kind":"out","amount":51.79,"date":"2026-11-16","note":"Satıştan İade Faturası IAD2026000000038 · iade ödemesi"}
+KART {"id":"plan-aa01a1e4-e1bf-41c7-bce3-fa8b19b620a9","total":52.64,"status":"closed","note":"Satış Faturası FIS2026000000028","created_at":"2026-12-11T06:00:25.454Z","updated_at":"2026-12-11T06:17:46.373Z","deleted_at":null}
+  taksit {"seq":3,"due_date":"2026-11-29","amount":52.64,"note":"","updated_at":"2026-12-11T06:17:46.373Z"}
+İZ 2026-12-11T06:00:25.454Z plan.created plan-aa01a1e4-e1bf {"name":"Aynı Ad Müşteri T4","total":572.51,"accountId":"account-0b3c5f1b-1b20-473e-89b9-a687a51248e1","bulk":true,"coversBalance":true,"invoiceId":"invoice-902c66da-593d-4b73-ab19-e4ccc3770f4a","saleMoveId":""}
+İZ 2026-12-11T06:00:25.455Z invoice.created invoice-902c66da-5 {"kind":"sale","number":"FIS2026000000028","accountId":"account-0b3c5f1b-1b20-473e-89b9-a687a51248e1","payable":1144.17,"currency":"TRY","date":"2026-08-23","originalId":"","payment":{"cash":1,"cheques":0,"endorse":0,"mode":"installments"}}
+İZ 2026-12-11T06:00:56.598Z plan.updated plan-aa01a1e4-e1bf {"previous":{"name":"Aynı Ad Müşteri T4","total":572.51,"status":"active","accountId":"account-0b3c5f1b-1b20-473e-89b9-a687a51248e1"},"name":"Aynı Ad Müşteri T4","phone":"0532 004 00 11","note":"Satış Faturası FIS2026000000028","total":572.51,"refNo":"15","registeredOn":"2026-08-23","caseKey":"","caseSource":"","caseTitle":"","accountId":"account-0b3c5f1b-1b20-473e-89b9-a687a51248e1","groupId":nul
+İZ 2026-12-11T06:17:46.373Z plan.trimmed plan-aa01a1e4-e1bf {"accountId":"account-0b3c5f1b-1b20-473e-89b9-a687a51248e1","from":572.51,"to":52.64,"reason":"İade IAD2026000000038"}

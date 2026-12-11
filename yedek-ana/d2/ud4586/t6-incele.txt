@@ -1,0 +1,20 @@
+KİLİT AYARI 
+KİLİT İZİ 2026-12-11T06:03:23.037Z ledger.period.locked {"previous":"","lockedUntil":"2026-09-17"}
+KİLİT İZİ 2026-12-11T06:13:25.507Z ledger.period.locked {"previous":"2026-09-17","lockedUntil":"2026-11-02"}
+KİLİT İZİ 2026-12-11T06:20:05.865Z ledger.period.unlocked {"previous":"2026-11-02","lockedUntil":""}
+FATURA invoice-5aa51385-fb0d-4385-b6e5-320b470ddd9e sale FIS2026000000197 2026-10-20 issued kart plan-516321da-ed57-41fe-89c8-efa7f7062c9e yazım 2026-12-11T06:08:56.136Z
+  ödeme {"cash":[],"cheques":[],"endorse":[],"mode":"installments","installments":{"count":5,"firstDue":"2026-11-27","everyMonths":1},"rest":8297}
+İADE invoice-4f164ba8-97ef-4f9a-a7cd-b515283d34f0 IAD6-32 2026-11-23 issued yazım 2026-12-11T06:20:05.249Z güncelleme 2026-12-11T06:20:05.249Z
+  ödeme {"cash":[{"amount":3902.94,"method":"cash","lineKey":"i0"}],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":4317.84,"lockAwareReturn":true,"ownCutItems":{"plan-516321da-ed57-41fe-89c8-efa7f7062c9e":[{"id":"item-fcd3ff71-a3e5-4e95-bb0f-2707bd833704","seq":5,"dueDate":"2027-03-27","note":"","take":1265}]}}
+  cari satırı {"id":"aentry-0dd63434-4bd5-4c84-9255-a5c917252150","kind":"credit","amount":8220.78,"date":"2026-11-23","note":"Satıştan İade Faturası IAD6-32"}
+  cari satırı {"id":"aentry-8a3c4a18-c14c-4805-b1b9-d81bd09264a9","kind":"out","amount":3902.94,"date":"2026-11-23","note":"Satıştan İade Faturası IAD6-32 · iade ödemesi"}
+KART {"id":"plan-516321da-ed57-41fe-89c8-efa7f7062c9e","total":7032,"status":"active","note":"Satış Faturası FIS2026000000197","created_at":"2026-12-11T06:08:56.137Z","updated_at":"2026-12-11T06:20:05.265Z","deleted_at":null}
+  taksit {"seq":1,"due_date":"2026-11-27","amount":1659.4,"note":"","updated_at":"2026-12-11T06:08:56.137Z"}
+  taksit {"seq":2,"due_date":"2026-12-27","amount":1659.4,"note":"","updated_at":"2026-12-11T06:08:56.137Z"}
+  taksit {"seq":3,"due_date":"2027-01-27","amount":1659.4,"note":"","updated_at":"2026-12-11T06:08:56.137Z"}
+  taksit {"seq":4,"due_date":"2027-02-27","amount":1659.4,"note":"","updated_at":"2026-12-11T06:08:56.137Z"}
+  taksit {"seq":5,"due_date":"2027-03-27","amount":394.4,"note":"","updated_at":"2026-12-11T06:20:05.265Z"}
+  kart hareketi {"id":"entry-caf4fd73-ca9f-45cf-a16a-96c23cecdc18","plan_id":"plan-516321da-ed57-41fe-89c8-efa7f7062c9e","item_id":null,"kind":"in","amount":7032,"date":"2026-10-29","note":"","receipt_no":239,"created_by":"user-10aa2050-31c1-41dd-ac97-a038e25cc6a0","created_at":"2026-12-11T06:11:20.216Z","updated_b
+İZ 2026-12-11T06:08:56.137Z invoice.created invoice-5aa51385-f {"kind":"sale","number":"FIS2026000000197","accountId":"account-7f4e5ac1-d992-421d-850b-049fc801c726","payable":8297,"currency":"TRY","date":"2026-10-20","originalId":"","payment":{"cash":0,"cheques":0,"endorse":0,"mode":"installments"}}
+İZ 2026-12-11T06:08:56.137Z plan.created plan-516321da-ed57 {"name":"Müşteri 6 T6","total":8297,"accountId":"account-7f4e5ac1-d992-421d-850b-049fc801c726","bulk":true,"coversBalance":true,"invoiceId":"invoice-5aa51385-fb0d-4385-b6e5-320b470ddd9e","saleMoveId":""}
+İZ 2026-12-11T06:20:05.265Z plan.trimmed plan-516321da-ed57 {"accountId":"account-7f4e5ac1-d992-421d-850b-049fc801c726","from":8297,"to":7032,"reason":"İade IAD6-32"}
