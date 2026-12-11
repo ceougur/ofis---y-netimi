@@ -1,0 +1,43 @@
+{
+  "ad": "ud4586d-bc-ist",
+  "komut": "node --test --test-reporter=tap test/ud4586b-iade-kart-252.test.mjs test/ud4586c-devirli-iade-252.test.mjs",
+  "commit": "3fd2ff0e056b8f23075c5be2454377bc629de3c4",
+  "dal": "worktree-agent-a144add3fe691ca90",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T11:44:19.574Z",
+  "sure_sn": 44.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 43,
+    "gecen": 41,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "UD \\#4586 — (g) DEĞİŞMEYENLER: kural dışı iadede uzantı yok (tabanla aynı) › (g3) kilit kaldırılır, kart tahsilatı düzenlenir: kural düşer — tabanla aynı para sayıları",
+      "konum": "test/ud4586b-iade-kart-252.test.mjs:128:39",
+      "hata": "kart tahsilatı (12.01): 409 {\"ok\":false,\"error\":\"Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \\\\\"Fazlasını Avans Yaz\\\\\" ile kaydedin.\",\"code\":\"plan-paid\",\"planId\":\"plan-dcc3c6ed-4331-4cde-b5c6-b7653e41f5ae\",\"remaining\":0,\"amount\":100,\"excess\":100} (beklenen true, gelen false)"
+    },
+    {
+      "ad": "UD \\#4586 — (g) DEĞİŞMEYENLER: kural dışı iadede uzantı yok (tabanla aynı) › (g4) kilit geri alınır (30.11 — fatura artık kilitli dönemde değil), kart tahsilatı düzenlenir: kural düşer — tabanla aynı para sayıları",
+      "konum": "test/ud4586b-iade-kart-252.test.mjs:128:39",
+      "hata": "kart tahsilatı (12.01): 409 {\"ok\":false,\"error\":\"Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \\\\\"Fazlasını Avans Yaz\\\\\" ile kaydedin.\",\"code\":\"plan-paid\",\"planId\":\"plan-e8690948-21e8-4a9a-8649-81de7d1471f0\",\"remaining\":0,\"amount\":100,\"excess\":100} (beklenen true, gelen false)"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/kanit/2026-12-11/ud4586d-bc-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a144add3fe691ca90",
+  "ham_cikti_sha256": "bc3fd5869c24e2afa449d23d72bec00e3c696a839784ae5d95eb99589e372ebc",
+  "ham_cikti_bayt": 44995
+}
