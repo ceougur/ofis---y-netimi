@@ -1,0 +1,6 @@
+04:59:39 BAŞLA aday UTC (1289379b6) yük 1.07 1.12 1.15
+04:59:44 BİTTİ aday UTC çıkış 0; # tests 4 # pass 4 # fail 0 
+04:59:44 BAŞLA aday Europe/Istanbul (1289379b6) yük 1.15 1.13 1.15
+04:59:48 BİTTİ aday Europe/Istanbul çıkış 0; # tests 4 # pass 4 # fail 0 
+04:59:48 BAŞLA b2 UTC (04fa11d18) yük 1.22 1.15 1.16
+04:59:54 BİTTİ b2 UTC çıkış 0; # tests 4 # pass 4 # fail 0 
