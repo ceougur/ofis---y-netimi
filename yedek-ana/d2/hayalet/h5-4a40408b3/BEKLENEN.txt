@@ -1,0 +1,8 @@
+hayalet5 — ÖNCEDEN YAZILAN BEKLENEN (11.12.2026, koşudan ÖNCE; dosyanın zamanı koşu başlangıcından önce olmalı — stat ile denetlenir).
+Kaynak: 2.5.1'in kuralı (K8: kartın kendi kalanı; 2.5.1'de iade kartı küçültür — hayalet3 / hayalet4'te ölçülen v2.5.1 'kilitli' satırı: kart [60000, 0, 60000], 03-01 + 04-01).
+B3 (fatura 01.12.2026 900 = 3 × 300; kart tahsilatı yok; eski borç D 1.000; kilit 31.12; iade 300 (10.01.2027)); bugün 15.03.2027; kilit DEĞİŞMEZ; 12.01'de sırayla:
+  v251 · 700 : 409 plan-overpay, kalan 600 (60000 değil, TL: 600)
+  v251 · 600 : 2xx; sonra kart [60000, 60000, 0]; f 0; d 100000; bakiye 100000; gecikmiş 100000
+  v251 · 100 : 409 plan-paid (kalan 0)
+  yeni (4a40408b3, K8 düzeltmesinden ÖNCE): 700 KABUL beklenir (kartın kendi kalanı 900 − 0 = 900; DÜŞÜK bulgu K8'in kısmi hâli) — düzeltmeden SONRA v251 ile aynı üç yanıt beklenir
+  (600'den sonra kart [90000, 90000, 0] — kilitli hâlde kart küçülmez, ödenen = 600 tahsilat + 300 iade kapatışı).
