@@ -3,6 +3,11 @@
 #   (Verimlilik 'ADAY KAPISI SON DALGADA'; S-BITIS-1 = A; ders 41: yapısal çekirdek değişikliği → bu adayda BİR KEZ tam npm test). Taban: kos-aday2.sh (koşulmadı — aday 2
 #   ud4586c'de kalmıştı) ← kos-son.sh. S-FARK251-1 = B (kullanıcı 15:20 UTC) — açık bulgu yok; kâhin bakımı KC-40 kullanıcının 14:12 isteğiyle PARALEL (D BM-FARK251-KAPI-2):
 #   'kahin' işi KC-40 BİRLEŞTİKTEN sonra, birleşik ağaçla (W= ve 2. argüman o commit) — beklenen sayıları o an bu başlığa eklenir (KC-40 raporu + ana oturum yeniden koşusu).
+#   KAHIN (11.12 ~16:00 UTC, KC-40 bitti — fef57a73a = f7beac70c + yalnız kâhin / kanıt / rapor; program kodu BİREBİR): W=/root/destek-ortam/ana-yk/aday3k, 2. argüman fef57a73a.
+#     ÖNCEDEN YAZILAN BEKLENEN: kâhin defter 187 / 0 fark (değişmedi); kâhin cari çıkış 0 — yeni k40-01…24 dahil, farklar YALNIZ kâhinin bilinen / etiketli sınıflarında
+#     (S-DKUD4586E-1 = B, S-FARK251-1 = B ailesi — KC-40 '1.6 ADAYI' etiketi); etiketsiz her fark ders 6 ile okunur; muhasebe modeli 380 / 380; d79 olumlu denetim
+#     aday SKF2 açık 0 / v2.5.1 300; okuyan testler + kaynak tarayıcılar yeşil; sürücü: B2 sayıları beklenir, farklı çıkan her senaryo okunur (UD4586 kart sayıları değiştirdi).
+#     YAPIM-ASAMASI: birleşimde --yapim-asamasi-yaz ile AYNI commit'te yeniden üretilir; yayın adayında BOŞ olmalı.
 #   Ağaç W (varsayılan /root/destek-ortam/ana-yk/aday3; W= ile değişir) = BEKLENEN (2. argüman, 9 hane). Kanıt commit'e göre klasörlenir (kanit/<BEKLENEN>/).
 #   SIRA: dar → tam-1 → tam-2 → e2e → d3 → ekran (her biri ayrı arka plan işi, öncekinin bildirimiyle başlatılır — ders 50 / 55; yük kuralı); hız ayrı (hiz-ud4586.sh + hiz-k8.sh,
 #   özel ölçüm kilidi); kahin KC-40'tan sonra.
