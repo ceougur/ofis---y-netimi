@@ -25,3 +25,5 @@
 05:18:05 BİTTİ son-muh-model-IST çıkış 0; [kanit] son-muh-model-IST: GEÇTİ · çıkış 0 · 380/380 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 4272 / 13674 MB
 05:18:07 BAŞLA son-okuyan-IST (TZ=Europe/Istanbul) yük 1.00 1.01 1.05; grup bellek 4271 / 13674 MB
 05:18:35 BİTTİ son-okuyan-IST çıkış 0; [kanit] son-okuyan-IST: GEÇTİ · çıkış 0 · 126/126 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 5855 / 13674 MB
+05:18:39 BAŞLA son-surucu-UTC (TZ=UTC) yük 1.20 1.07 1.07; grup bellek 5843 / 13674 MB
+05:29:55 BİTTİ son-surucu-UTC çıkış 1; [kanit] son-surucu-UTC: BAŞARISIZ (çıkış 1; 328 başarısız, 0 iptal) · çıkış 1 · 24840/25900 geçti, 328 başarısız, 0 iptal, 732 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 5966 / 13674 MB

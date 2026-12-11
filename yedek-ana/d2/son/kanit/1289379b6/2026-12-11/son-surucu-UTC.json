@@ -1,0 +1,32 @@
+{
+  "ad": "son-surucu-UTC",
+  "komut": "npm run test:surucu-muhasebe",
+  "commit": "1289379b600d59293507fee9a8bbd553c8e00aaf",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T05:18:39.404Z",
+  "sure_sn": 676.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 25900,
+    "gecen": 24840,
+    "basarisiz": 328,
+    "iptal": 0,
+    "atlanan": 732
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 328 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/son/kanit/1289379b6/2026-12-11/son-surucu-UTC.log",
+  "klasor": "/root/destek-ortam/ana-yk/aday",
+  "ham_cikti_sha256": "eb91adbe92dfebb3e354ea24075d085e665cc3cdb14c58bb3b44c3c596a64f51",
+  "ham_cikti_bayt": 261832
+}
