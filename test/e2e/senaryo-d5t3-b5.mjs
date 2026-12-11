@@ -193,6 +193,16 @@ try {
   const satirId = (detay.invoice || detay).lines?.[0]?.id;
   const iade = await post("alıştan iade", "/api/workspace/invoices", { kind: "purchase_return", originalId: alisId, issueDate: "2026-12-15", lines: [{ originLineId: satirId, qty: 1 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true });
   const iadeNo = (iade.invoice || iade).number || "";
+  // 2.5.2 UD #4586 İş 6 (BM-CI1172-B5; test düzeni — program değişmez): ortak fikstür (b5Verisi) Aralık 2026 KDV mahsubunu yapar, alış (05.12) ve alıştan iade (15.12) ondan SONRA
+  // girilir — S-DKD2-2 = A (mahsuptan sonra değişmiş KDV ayı devri durdurur) gereği devir 409 'kdv-mahsup-sonrasi-degisti' ile durur. Programın kendi yolu: Aralık mahsubu Geri Al →
+  // yeniden mahsup (devrin durdurma iletisinin söylediği); ikisinin de yanıtı 200 (ders 3).
+  const mahsuplar = await must("KDV mahsupları (Aralık 2026)", api.get(at("/api/workspace/tax/vat-offset?month=2026-12", co)));
+  const aralik = (mahsuplar.offsets || []).find(row => row.month === "2026-12" && row.status === "active");
+  if (!aralik) throw new Error(`Aralık 2026'nın etkin KDV mahsubu yok: ${JSON.stringify(mahsuplar.offsets || []).slice(0, 400)}`);
+  ok(aralik.stale === true, `Aralık 2026 mahsubu alış / iadeden sonra 'Güncel Değil' (stale ${aralik.stale})`);
+  await post("Aralık 2026 mahsubunu geri al", `/api/workspace/tax/vat-offset/${aralik.id}/reverse`, {});
+  const yeniden = await post("Aralık 2026 yeniden mahsup", "/api/workspace/tax/vat-offset", { month: "2026-12" });
+  ok(Boolean(yeniden.offset?.id) && (yeniden.offsets || []).filter(row => row.month === "2026-12" && row.status === "active").map(row => row.id).join() === yeniden.offset.id, `Aralık 2026 yeniden mahsup edildi (${JSON.stringify(yeniden.offset || {}).slice(0, 200)})`);
   const once = await ekranlar(A, "B5 Şirketi", "a1-devirsiz");
   const done = await takas(api, { company: co });
   ok(done.job.state === "done", `002 devri tamam (${done.job.state} ${JSON.stringify(done.job.nedenler || []).slice(0, 300)})`);
