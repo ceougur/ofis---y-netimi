@@ -17,11 +17,12 @@ D=$Y/yedek-ana/d2/ud4586-yk
 SP=/tmp/claude-0/s/464153500745/scratchpad/ud4586-yk
 IS=${1:?iş: yeni | eski | tohum | kahin | komsu}
 C=${2:?commit (9 hane)}
-TABAN=t252-ud4586-taban
+TABAN=${TABAN:-t252-ud4586-taban}   # 11.12 ud4586c: eski kırmızısı b506d2bd0'a karşı da koşulur (TABAN=b506d2bd0)
+TK=$(git -C "$ANA" rev-parse --short=9 "$TABAN^{commit}") || exit 1
 W=$B/ud4586-yeni-$C
-E=$B/ud4586-eski
+E=$B/ud4586-eski; [ "$TABAN" = t252-ud4586-taban ] || E=$B/ud4586-eski-$TK
 KD=$D/kanit/$C
-OZ=$D/ozet-$IS-$C.txt
+OZ=$D/ozet-$IS-$C.txt; [ "$TABAN" = t252-ud4586-taban ] || OZ=$D/ozet-$IS-$C-taban-$TK.txt
 CG=/sys/fs/cgroup/memory$(grep ':memory:' /proc/self/cgroup | cut -d: -f3)
 grup() { echo "grup rss $(( $(awk '/^total_rss /{print $2}' $CG/memory.stat) / 1048576 )) MB, kullanım $(( $(cat $CG/memory.usage_in_bytes) / 1048576 )) / $(( $(cat $CG/memory.limit_in_bytes) / 1048576 )) MB"; }
 export HUKUK_LICENSE_URL=http://127.0.0.1:9 LANG=tr_TR.UTF-8 TMPDIR=$B/tmp-ud4586-$IS PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194
@@ -47,9 +48,9 @@ kos() {  # $1 ad, $2 TZ, $3 sn, $4 ağaç, gerisi komut
 }
 kur "$W" "$C" || exit 1
 temiz "$W" || { echo "$(date -u +%H:%M:%S) yeni ağaç temiz değil — DUR" >> "$OZ"; exit 1; }
-[ -z "$(git -C "$ANA" diff --name-only "$TABAN" "$C" -- server client tools package.json package-lock.json .github | grep -v -E '^server/routes/invoices\.mjs$|^server/lib/invoice-settle\.mjs$|^server/lib/obligation-queue\.mjs$')" ] \
+[ -z "$(git -C "$ANA" diff --name-only "$TABAN" "$C" -- server client tools package.json package-lock.json .github | grep -v -E '^server/routes/invoices\.mjs$|^server/lib/invoice-settle\.mjs$|^server/lib/obligation-queue\.mjs$|^server/lib/devir/archive-invoices\.mjs$')" ] \
   || { echo "$(date -u +%H:%M:%S) DOSYA SINIRI DIŞINDA değişiklik: $(git -C "$ANA" diff --name-only "$TABAN" "$C" -- server client tools package.json package-lock.json .github | tr '\n' ' ') — DUR" >> "$OZ"; exit 1; }
-mapfile -t YENI < <(git -C "$ANA" diff --name-only --diff-filter=A "$TABAN" "$C" -- 'test/*.test.mjs' 'test/**/*.test.mjs')
+mapfile -t YENI < <(git -C "$ANA" diff --name-only --diff-filter=A "$TABAN" "$C" -- 'test/*.test.mjs' 'test/**/*.test.mjs' | grep -E "${YENI_FILTRE:-.}")
 echo "$(date -u +%H:%M:%S) BAŞLADI $IS commit $C; yeni test dosyaları: ${YENI[*]:-YOK}; değişen kod: $(git -C "$ANA" diff --stat "$TABAN" "$C" -- server | tail -1); yük $(cat /proc/loadavg); $(grup)" >> "$OZ"
 case $IS in
   yeni)
@@ -62,7 +63,7 @@ case $IS in
     mapfile -t EK < <(git -C "$ANA" diff --name-only --diff-filter=A "$TABAN" "$C" -- test)
     for f in "${EK[@]}"; do mkdir -p "$E/$(dirname "$f")" && git -C "$ANA" show "$C:$f" > "$E/$f" || exit 1; done
     echo "    taban ağacına kopyalanan (yalnız EKLENEN): ${EK[*]}" >> "$OZ"
-    for tz in UTC Europe/Istanbul; do n=${tz/Europe\/Istanbul/IST}; kos ud4586-yk-eski-$n "$tz" 1800 "$E" node --test --test-concurrency=2 "${YENI[@]}"; done
+    for tz in UTC Europe/Istanbul; do n=${tz/Europe\/Istanbul/IST}; kos ud4586-yk-eski-$TK-$n "$tz" 1800 "$E" node --test --test-concurrency=2 "${YENI[@]}"; done
     for f in "${EK[@]}"; do rm -f -- "$E/$f"; done
     temiz "$E" || echo "    taban ağacı koşudan sonra temiz değil: $(git -C "$E" status --porcelain | head -5 | tr '\n' ' ')" >> "$OZ" ;;
   tohum)
@@ -85,10 +86,12 @@ case $IS in
     mapfile -t DAR < <(cd "$W" && { git grep -l -E "lockAwareReturn|lockKept|S-KS35-2|S-K4B3-2|ownCutItems|coverCuts|ownTarget|repairOwnCards" -- 'test/*.test.mjs'; ls test/kilit4b*.test.mjs; })
     # BM-UD4586-AJ-1 = A (11.12): tek borç sırası değişti → doğrudan sıra testleri de komşu (ders 10)
     mapfile -t SIRA < <(cd "$W" && git grep -l -E "obligation-queue|buildObligations|doubtfulBefore|calendarState|returnBondGate|withPosRefunds|withDevir" -- 'test/*.test.mjs')
+    # BM-UD4586-DVR-1 = A (11.12): devirli dosyada arşiv başvurulu iade → arşiv iadesi testleri de komşu (ders 10)
+    mapfile -t ARSIV < <(cd "$W" && git grep -l -E "arsiv:|archive_refs|writeReturnArchiveRef|returnable" -- 'test/*.test.mjs')
     mapfile -t D60 < <(cd "$W" && ls test/mutabakat-*.test.mjs test/banka-210-mutabakat-araci.test.mjs test/guvenilirlik-221-*.test.mjs)
     TARAYICI=(test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs)
-    mapfile -t K1 < <(printf '%s\n' "${DAR[@]}" "${SIRA[@]}" "${GENIS[@]}" "${TARAYICI[@]}" | awk '!g[$0]++' | grep -v -x -F -f <(printf '%s\n' "${YENI[@]}" "${D60[@]}"))
-    echo "    komşu: geniş ${#GENIS[@]}, dar ${#DAR[@]}, sıra ${#SIRA[@]}, ders 60 ${#D60[@]}, tarayıcı ${#TARAYICI[@]} → birleşik ${#K1[@]} + ders 60 ${#D60[@]} dosya" >> "$OZ"
+    mapfile -t K1 < <(printf '%s\n' "${DAR[@]}" "${SIRA[@]}" "${ARSIV[@]}" "${GENIS[@]}" "${TARAYICI[@]}" | awk '!g[$0]++' | grep -v -x -F -f <(printf '%s\n' "${YENI[@]}" "${D60[@]}"))
+    echo "    komşu: geniş ${#GENIS[@]}, dar ${#DAR[@]}, sıra ${#SIRA[@]}, arşiv iadesi ${#ARSIV[@]}, ders 60 ${#D60[@]}, tarayıcı ${#TARAYICI[@]} → birleşik ${#K1[@]} + ders 60 ${#D60[@]} dosya" >> "$OZ"
     printf '%s\n' "${K1[@]}" > "$KD/komsu-listesi.txt"; printf '%s\n' "${D60[@]}" > "$KD/ders60-listesi.txt"
     PB=${PARCA_BOYU:-28}
     for tz in UTC Europe/Istanbul; do
