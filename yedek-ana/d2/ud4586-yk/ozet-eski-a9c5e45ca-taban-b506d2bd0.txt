@@ -9,3 +9,4 @@
     # cancelled 0
     # skipped 0
     # todo 0
+10:47:08 BAŞLA ud4586-yk-eski-b506d2bd0-IST (TZ=Europe/Istanbul) yük 1.27 0.50 0.63; grup rss 553 MB, kullanım 12597 / 13674 MB

@@ -1,0 +1,63 @@
+TAP version 13
+# (node:4364) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4364) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UD \#4586 (BM-UD4586-DVR-1 = A) — ÇEKİRDEK: devirli dosyada arşivdeki taksitli faturaya iade, devirli = devirsiz
+    # Subtest: (a) B2 — iade 900, eski borç 1.000: kart 900 / 900 / 0, açık taksit yok, bakiye 700, gecikmiş 700 (devirli = devirsiz)
+    not ok 1 - (a) B2 — iade 900, eski borç 1.000: kart 900 / 900 / 0, açık taksit yok, bakiye 700, gecikmiş 700 (devirli = devirsiz)
+      ---
+      duration_ms: 2572.511824
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:100:37'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli: {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"invoice-2edd131a-03bb-4f79-84a5-5f1487add12f","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"bag":"","isaret":null}}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-03-01:30000 2027-04-01:30000',
+        -   acikTaksit: '',
+            bakiye: 70000,
+        +   gecikmis: 10000,
+        -   gecikmis: 70000,
+            kart: [
+              90000,
+        +     30000,
+        +     60000
+        -     90000,
+        -     0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        acikTaksit: ''
+        bakiye: 70000
+        gecikmis: 70000
+      actual:
+        kart:
+          0: 90000
+          1: 30000
+          2: 60000
+        acikTaksit: '2027-03-01:30000 2027-04-01:30000'
+        bakiye: 70000
+        gecikmis: 10000
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:136:12
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:122:11)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"invoice-2edd131a-03bb-4f79-84a5-5f1487add12f","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"bag":"","isaret":null}}
+# (node:4364) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
