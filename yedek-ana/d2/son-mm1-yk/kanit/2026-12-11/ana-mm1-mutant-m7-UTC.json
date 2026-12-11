@@ -1,0 +1,38 @@
+{
+  "ad": "ana-mm1-mutant-m7-UTC",
+  "komut": "node --test test/son-mm1-yenile-durma.test.mjs test/son-mm1-ileti.test.mjs test/devir-d4c2-yenile.test.mjs test/devir-d4c4-cakisma.test.mjs test/devir-d4c4-neden.test.mjs test/devir-ktapos2.test.mjs",
+  "commit": "cf3d4762ce8aee07847f66ef8ae8b9fbf7be86c9",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T03:07:40.307Z",
+  "sure_sn": 34.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 76,
+    "gecen": 75,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "son-mm1 (j) — çıktı bırakan durma üst üste; çıktılar silinemezse iş asılı kalmaz › 002: çakışma → (silinemez) çakışma, beklenmeyen → (engel kalktı) çakışma, çakışma; canlı / arşiv aynı; Vazgeç",
+      "konum": "test/son-mm1-yenile-durma.test.mjs:288:3",
+      "hata": "EPERM: operation not permitted, unlink '/root/destek-ortam/ana-yk/tmp-mm1/destekofis-test-33Mwhc/data/sirketler/002/devir-calisma/devir-2026-b1cb9231/arsiv.sqlite' (YALNIZ TEST)"
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/son-mm1-yk/kanit/2026-12-11/ana-mm1-mutant-m7-UTC.log",
+  "klasor": "/root/destek-ortam/ana-yk/mm1-mut",
+  "ham_cikti_sha256": "b8c463103831a02f997c2c7d1d3f3d2d869ea2741d2a2a5e063fe8029fbab918",
+  "ham_cikti_bayt": 35717
+}

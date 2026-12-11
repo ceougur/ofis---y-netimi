@@ -1,0 +1,63 @@
+{
+  "ad": "ana-mm1-mutant-m6-UTC",
+  "komut": "node --test test/son-mm1-yenile-durma.test.mjs test/son-mm1-ileti.test.mjs test/devir-d4c2-yenile.test.mjs test/devir-d4c4-cakisma.test.mjs test/devir-d4c4-neden.test.mjs test/devir-ktapos2.test.mjs",
+  "commit": "cf3d4762ce8aee07847f66ef8ae8b9fbf7be86c9",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T03:07:04.014Z",
+  "sure_sn": 36,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 76,
+    "gecen": 70,
+    "basarisiz": 6,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 6 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle › 002 — takas kesildi (eski arşiv taşınırken; dosya kullanımı DEĞİL) → yenile:takas-kesildi",
+      "konum": "test/devir-d4c4-neden.test.mjs:83:5",
+      "hata": "{\"id\":\"yenile-2026-9bfdca1c\",\"company\":\"sirket-e4bf970f-1340-4407-9f3d-8eb7af785711\",\"yil\":\"2026\",\"kesim\":\"2026-12-31\",\"oncekiCalisma\":\"devir-2026-2eff95a7\",\"yeniCalisma\":\"devir-2026-f8c4d195\",\"state\":\"oturum\",\"asama\":\"oturum\",\"startedAt\":\"2027-01-05T07:00:00.000Z\",\"finishedAt\":\"\",\"sonGun\":\"2027-01-05T09:00:00.000Z\",\"yedek\":\"2026-12-11T03-07-06-606Z-devri-yenile-oncesi-2026\",\"kaynak\":\"2026-12-11T0 · + actual - expected · + 'oturum' (beklenen stopped, gelen oturum)"
+    },
+    {
+      "ad": "D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle › 002 — dosya gerçekten kullanımda (EPERM; yeniden denemeden sonra) → yenile:kilitli-dosya",
+      "konum": "test/devir-d4c4-neden.test.mjs:83:5",
+      "hata": "{\"id\":\"yenile-2026-c51679a5\",\"company\":\"sirket-70b651c5-8a1a-47cd-bc9f-bb022e7fd8a4\",\"yil\":\"2026\",\"kesim\":\"2026-12-31\",\"oncekiCalisma\":\"devir-2026-bc6bcc27\",\"yeniCalisma\":\"devir-2026-2acfc32d\",\"state\":\"oturum\",\"asama\":\"oturum\",\"startedAt\":\"2027-01-05T07:00:00.000Z\",\"finishedAt\":\"\",\"sonGun\":\"2027-01-05T09:00:00.000Z\",\"yedek\":\"2026-12-11T03-07-08-797Z-devri-yenile-oncesi-2026\",\"kaynak\":\"2026-12-11T0 · + actual - expected · + 'oturum' (beklenen stopped, gelen oturum)"
+    },
+    {
+      "ad": "D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle › 001 — bekleyen başka bir 001 hazırlığı varken → yenile:bekleyen-hazirlik",
+      "konum": "test/devir-d4c4-neden.test.mjs:94:3",
+      "hata": "{\"id\":\"yenile-2026-d6eeaca8\",\"company\":\"sirket-001\",\"yil\":\"2026\",\"kesim\":\"2026-12-31\",\"oncekiCalisma\":\"devir-2026-2661dea4\",\"yeniCalisma\":\"devir-2026-138f50de\",\"state\":\"oturum\",\"asama\":\"oturum\",\"startedAt\":\"2027-01-05T07:00:00.000Z\",\"finishedAt\":\"\",\"sonGun\":\"2027-01-05T09:00:00.000Z\",\"yedek\":\"2026-12-11T03-07-12-820Z-devri-yenile-oncesi-2026\",\"kaynak\":\"2026-12-11T03-07-11-838Z-devir-oncesi-2026\",\" · + actual - expected · + 'oturum' (beklenen stopped, gelen oturum)"
+    },
+    {
+      "ad": "son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma › (f): takas aşamasında kesilen Bitir → oturum kapanır; ileti düzeltmelerin aktarılamadığını söyler; canlı ve arşiv aynı",
+      "konum": "test/son-mm1-yenile-durma.test.mjs:225:3",
+      "hata": "{\"id\":\"yenile-2026-05e7bb15\",\"company\":\"sirket-06909600-31e2-43c2-a8de-3723eed3b83a\",\"yil\":\"2026\",\"kesim\":\"2026-12-31\",\"oncekiCalisma\":\"devir-2026-2b8b811a\",\"yeniCalisma\":\"devir-2026-b076999f\",\"state\":\"oturum\",\"asama\":\"oturum\",\"startedAt\":\"2027-01-05T07:00:00.000Z\",\"finishedAt\":\"\",\"sonGun\":\"2027-01-05T09:00:00.000Z\",\"yedek\":\"2026-12-11T03-07-31-049Z-devri-yenile-oncesi-2026\",\"kaynak\":\"2026-12-11T0 · + actual - expected · + 'oturum' (beklenen stopped, gelen oturum)"
+    },
+    {
+      "ad": "son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma › (i): durmadan sonra oturum açıkken program yeniden başlarsa bugünkü gibi — oturum bulunamaz, bakım kalkar, canlı ve arşiv aynı, Yenile yeniden açılır",
+      "konum": "test/son-mm1-yenile-durma.test.mjs:250:3",
+      "hata": "yenile: 503 {\"ok\":false,\"error\":\"“002 · İkinci Şirket” şirketinde devir yenileniyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.\",\"code\":\"maintenance\",\"maintenance\":{\"companyId\":\"sirket-06909600-31e2-43c2-a8de-3723eed3b83a\",\"label\":\"002 · İkinci Şirket\",\"reason\":\"devri-yenile\",\"reasonText\":\"devir yenileniyor\",\"runId\":\"yenile-2026 · 503 !== 200 (beklenen 200, gelen 503)"
+    },
+    {
+      "ad": "son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma › (b): 002 kısa eşi — durma → oturumda giderilir → Bitir → yenilenir; açılışlar kâhinle birebir",
+      "konum": "test/son-mm1-yenile-durma.test.mjs:261:3",
+      "hata": "yenile: 503 {\"ok\":false,\"error\":\"“002 · İkinci Şirket” şirketinde devir yenileniyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.\",\"code\":\"maintenance\",\"maintenance\":{\"companyId\":\"sirket-06909600-31e2-43c2-a8de-3723eed3b83a\",\"label\":\"002 · İkinci Şirket\",\"reason\":\"devri-yenile\",\"reasonText\":\"devir yenileniyor\",\"runId\":\"yenile-2026 · 503 !== 200 (beklenen 200, gelen 503)"
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/son-mm1-yk/kanit/2026-12-11/ana-mm1-mutant-m6-UTC.log",
+  "klasor": "/root/destek-ortam/ana-yk/mm1-mut",
+  "ham_cikti_sha256": "3b383936ffd273e524db136866b0836c397861ed423c3cc676bbc5bc2d2581db",
+  "ham_cikti_bayt": 43380
+}

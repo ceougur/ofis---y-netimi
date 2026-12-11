@@ -6,3 +6,19 @@
 03:05:44 ana-mm1-eski-degisen-Istanbul TZ=Europe/Istanbul cikis 0
 03:05:48 ana-mm1-yeni-Istanbul TZ=Europe/Istanbul cikis 0
 03:06:09 ana-mm1-degisen-Istanbul TZ=Europe/Istanbul cikis 0
+m2 uygulandı: server/routes/devir.mjs
+ server/routes/devir.mjs | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+03:06:49 ana-mm1-e2e-son-mm1-UTC TZ=UTC cikis 0
+03:07:03 ana-mm1-mutant-m2-UTC TZ=UTC cikis 0
+m6 uygulandı: server/routes/devir.mjs
+ server/routes/devir.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+03:07:32 ana-mm1-e2e-d5t2-yenile-UTC TZ=UTC cikis 0
+03:07:40 ana-mm1-mutant-m6-UTC TZ=UTC cikis 0
+m7 uygulandı: server/routes/devir.mjs
+ server/routes/devir.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+03:07:44 ana-mm1-e2e-son-mm1-Istanbul TZ=Europe/Istanbul cikis 0
+03:08:14 ana-mm1-mutant-m7-UTC TZ=UTC cikis 0
+mut kopyasi temiz
