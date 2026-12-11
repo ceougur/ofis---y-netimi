@@ -1,0 +1,32 @@
+{
+  "ad": "son-dar-birim-UTC",
+  "komut": "node --test test/birlesik-d-kdv-olgu-252.test.mjs test/c7b-kdv-donemi-250.test.mjs test/c7b-kdv-ozeti-donem-250.test.mjs test/c7b-kdv-s4-250.test.mjs test/ci-kapi-listesi.test.mjs test/devir-d3-ikinci.test.mjs test/devir-d3-ileti-tum.test.mjs test/devir-d3-ileti.test.mjs test/devir-d3-kural.test.mjs test/devir-d3-olgu.test.mjs test/devir-d3-stok.test.mjs test/devir-d3-uzman.test.mjs test/devir-d3-wa.test.mjs test/devir-d4a1-taban.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4a10-kdv-kapsam.test.mjs test/devir-d4a2-eksik-yol.test.mjs test/devir-d4a6-iletiler.test.mjs test/devir-d4a7-on-izleme-nedenleri.test.mjs test/devir-d4a8-kdv-mahsup.test.mjs test/devir-d4a9-kdv-ileti.test.mjs test/devir-d4b1-durma.test.mjs test/devir-d4b1-sinif.test.mjs test/devir-d4b2-ileti.test.mjs test/devir-d4c1-ileti.test.mjs test/devir-d4c2-yenile.test.mjs test/devir-d4c4-cakisma.test.mjs test/devir-d4c4-neden.test.mjs test/devir-d5-saf.test.mjs test/devir-d5t3-saf.test.mjs test/devir-ktb-o2-iki-sirket.test.mjs test/devir-ktb-sirayla-mahsup.test.mjs test/kanit-araci.test.mjs test/kdv-ozeti-devreden-251.test.mjs test/kilit-bm-t5-3-251.test.mjs test/kilit-s-kd2-3-251.test.mjs test/kilit4a-s-kldk-1-252.test.mjs test/kilit4b1-tablo-252.test.mjs test/kta2-devir-denetimi-ileti-252.test.mjs test/kta2-devirli-cari-silme-252.test.mjs test/kta2-kdv-mahsup-sonrasi-252.test.mjs test/kta2-yenile-denetim-252.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/devir-son-o1-kdv-azalis-252.test.mjs test/son-mm1-ileti.test.mjs test/son-mm1-yenile-durma.test.mjs test/devir-ktapos2.test.mjs",
+  "commit": "1289379b600d59293507fee9a8bbd553c8e00aaf",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T04:44:24.988Z",
+  "sure_sn": 88.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 558,
+    "gecen": 558,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/son/kanit/1289379b6/2026-12-11/son-dar-birim-UTC.log",
+  "klasor": "/root/destek-ortam/ana-yk/aday",
+  "ham_cikti_sha256": "4d55d3bd201043b3f7794a34ef30a9ba22dfa462d7bfcb76780e89cf4d295ca7",
+  "ham_cikti_bayt": 273520
+}
