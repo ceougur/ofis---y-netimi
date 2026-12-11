@@ -1,0 +1,232 @@
+TAP version 13
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ana oturum — hayalet8: fark251 p1 sınıflarının hedefli yeniden üretimi (son aday ↔ v2.5.1)
+    # Subtest: A1-fazla-sil
+    ok 1 - A1-fazla-sil
+      ---
+      duration_ms: 2849.910209
+      type: 'test'
+      ...
+    # kurulum  kilit null  = AYNI bakiye 800 gecikmiş 800 F 800 D - kart 900/100/800 açık [2027-01-01:35000 2027-02-01:45000]
+    # 0 c0 iade\#0 2027-01-10 3 adet kilit 2026-12-31 2xx:\\n   yeni bakiye -100 gecikmiş 0 F 0 D - kart 900/900/0 açık []\\n   v251 bakiye -100 gecikmiş 0 F 0 D - kart 100/100/0 açık []
+    # 1 c0 tahsil\#1 2027-01-12 300 fazla kilit 2026-12-31 2xx:\\n   yeni bakiye -400 gecikmiş 0 F 0 D - kart 900/900/0 açık []\\n   v251 bakiye -400 gecikmiş 0 F 0 D - kart 100/400/0 açık []
+    # 2 kilit kaldır kilit null 2xx:\\n   yeni bakiye -400 gecikmiş 0 F 0 D - kart 400/400/0 açık []\\n   v251 bakiye -400 gecikmiş 0 F 0 D - kart 100/400/0 açık []
+    # 3 c0 sil \#1 kilit null 2xx: = AYNI bakiye -100 gecikmiş 0 F 0 D - kart 100/100/0 açık []
+    # 4 kilit 2026-12-31 kilit 2026-12-31 2xx:\\n   yeni bakiye -100 gecikmiş 0 F 0 D - kart 900/900/0 açık []\\n   v251 bakiye -100 gecikmiş 0 F 0 D - kart 100/100/0 açık []
+    # bakış 2027-03-15  kilit 2026-12-31 \\n   yeni bakiye -100 gecikmiş 0 F 0 D - kart 900/900/0 açık []\\n   v251 bakiye -100 gecikmiş 0 F 0 D - kart 100/100/0 açık []
+    # bakış 2027-04-15  kilit 2026-12-31 \\n   yeni bakiye -100 gecikmiş 0 F 0 D - kart 900/900/0 açık []\\n   v251 bakiye -100 gecikmiş 0 F 0 D - kart 100/100/0 açık []
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: A2-kismi-sil
+    ok 2 - A2-kismi-sil
+      ---
+      duration_ms: 1970.174997
+      type: 'test'
+      ...
+    # kurulum  kilit null  = AYNI bakiye 1900 gecikmiş 1600 F 900 D 1000 kart 900/0/900 açık [2027-01-01:30000 2027-02-01:30000 2027-03-01:30000]
+    # 0 c0 iade\#0 2027-01-10 1 adet kilit 2026-12-31 2xx:\\n   yeni bakiye 1600 gecikmiş 1300 F 600 D 1000 kart 900/300/600 açık [2027-02-01:30000 2027-03-01:30000]\\n   v251 bakiye 1600 gecikmiş 1300 F 600 D 1000 kart 600/0/600 açık [2027-02-01:30000 2027-03-01:30000]
+    # 1 c0 tahsil\#0 2027-01-12 300 kilit 2026-12-31 2xx:\\n   yeni bakiye 1300 gecikmiş 1000 F 300 D 1000 kart 900/600/300 açık [2027-03-01:30000]\\n   v251 bakiye 1300 gecikmiş 1000 F 300 D 1000 kart 600/300/300 açık [2027-03-01:30000]
+    # 2 kilit kaldır kilit null 2xx: = AYNI bakiye 1300 gecikmiş 1000 F 300 D 1000 kart 600/300/300 açık [2027-03-01:30000]
+    # 3 c0 sil \#0 kilit null 2xx:\\n   yeni bakiye 1600 gecikmiş 1300 F 600 D 1000 kart 600/0/600 açık [2027-01-01:30000 2027-03-01:30000]\\n   v251 bakiye 1600 gecikmiş 1300 F 600 D 1000 kart 600/0/600 açık [2027-02-01:30000 2027-03-01:30000]
+    # 4 kilit 2026-12-31 kilit 2026-12-31 2xx:\\n   yeni bakiye 1600 gecikmiş 1300 F 600 D 1000 kart 900/300/600 açık [2027-02-01:30000 2027-03-01:30000]\\n   v251 bakiye 1600 gecikmiş 1300 F 600 D 1000 kart 600/0/600 açık [2027-02-01:30000 2027-03-01:30000]
+    # bakış 2027-03-15  kilit 2026-12-31 \\n   yeni bakiye 1600 gecikmiş 1600 F 600 D 1000 kart 900/300/600 açık [2027-02-01:30000 2027-03-01:30000]\\n   v251 bakiye 1600 gecikmiş 1600 F 600 D 1000 kart 600/0/600 açık [2027-02-01:30000 2027-03-01:30000]
+    # bakış 2027-04-15  kilit 2026-12-31 \\n   yeni bakiye 1600 gecikmiş 1600 F 600 D 1000 kart 900/300/600 açık [2027-02-01:30000 2027-03-01:30000]\\n   v251 bakiye 1600 gecikmiş 1600 F 600 D 1000 kart 600/0/600 açık [2027-02-01:30000 2027-03-01:30000]
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: A3-kismi-iptal
+    ok 3 - A3-kismi-iptal
+      ---
+      duration_ms: 2015.191905
+      type: 'test'
+      ...
+    # kurulum  kilit null  = AYNI bakiye 1900 gecikmiş 1600 F 900 D 1000 kart 900/0/900 açık [2027-01-01:30000 2027-02-01:30000 2027-03-01:30000]
+    # 0 c0 iade\#0 2027-01-10 1 adet kilit 2026-12-31 2xx:\\n   yeni bakiye 1600 gecikmiş 1300 F 600 D 1000 kart 900/300/600 açık [2027-02-01:30000 2027-03-01:30000]\\n   v251 bakiye 1600 gecikmiş 1300 F 600 D 1000 kart 600/0/600 açık [2027-02-01:30000 2027-03-01:30000]
+    # 1 c0 tahsil\#0 2027-01-12 300 kilit 2026-12-31 2xx:\\n   yeni bakiye 1300 gecikmiş 1000 F 300 D 1000 kart 900/600/300 açık [2027-03-01:30000]\\n   v251 bakiye 1300 gecikmiş 1000 F 300 D 1000 kart 600/300/300 açık [2027-03-01:30000]
+    # 2 kilit kaldır kilit null 2xx: = AYNI bakiye 1300 gecikmiş 1000 F 300 D 1000 kart 600/300/300 açık [2027-03-01:30000]
+    # 3 c0 iptal \#0 kilit null 2xx: = AYNI bakiye 1600 gecikmiş 1300 F 600 D 1000 kart 900/300/600 açık [2027-02-01:30000 2027-03-01:30000]
+    # 4 kilit 2026-12-31 kilit 2026-12-31 2xx: = AYNI bakiye 1600 gecikmiş 1300 F 600 D 1000 kart 900/300/600 açık [2027-02-01:30000 2027-03-01:30000]
+    # bakış 2027-03-15  kilit 2026-12-31  = AYNI bakiye 1600 gecikmiş 1600 F 600 D 1000 kart 900/300/600 açık [2027-02-01:30000 2027-03-01:30000]
+    # bakış 2027-04-15  kilit 2026-12-31  = AYNI bakiye 1600 gecikmiş 1600 F 600 D 1000 kart 900/300/600 açık [2027-02-01:30000 2027-03-01:30000]
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B1-sonra-tarihli-tahsil-sil
+    ok 4 - B1-sonra-tarihli-tahsil-sil
+      ---
+      duration_ms: 1741.015481
+      type: 'test'
+      ...
+    # kurulum  kilit null  = AYNI bakiye 500 gecikmiş 333.32 F 500 D - kart 500/0/500 açık [2027-01-01:16666 2027-02-01:16666 2027-03-01:16668]
+    # 0 c0 tahsil\#0 2027-02-10 100 kilit 2026-12-15 2xx: = AYNI bakiye 400 gecikmiş 233.32 F 400 D - kart 500/100/400 açık [2027-01-01:6666 2027-02-01:16666 2027-03-01:16668]
+    # 1 c0 iade\#0 2027-02-05 1 adet kilit 2026-12-15 2xx:\\n   yeni bakiye 150 gecikmiş 0 F 150 D - kart 500/350/150 açık [2027-03-01:15000]\\n   v251 bakiye 150 gecikmiş 0 F 150 D - kart 250/100/150 açık [2027-03-01:15000]
+    # 2 c0 sil \#0 kilit 2026-12-15 2xx:\\n   yeni bakiye 250 gecikmiş 83.32 F 250 D - kart 500/250/250 açık [2027-02-01:8332 2027-03-01:16668]\\n   v251 bakiye 250 gecikmiş 100 F 250 D - kart 250/0/250 açık [2027-01-01:10000 2027-03-01:15000]
+    # 3 kilit kaldır kilit null 2xx:\\n   yeni bakiye 250 gecikmiş 83.32 F 250 D - kart 250/0/250 açık [2027-02-01:8332 2027-03-01:16668]\\n   v251 bakiye 250 gecikmiş 100 F 250 D - kart 250/0/250 açık [2027-01-01:10000 2027-03-01:15000]
+    # bakış 2027-03-15  kilit null \\n   yeni bakiye 250 gecikmiş 250 F 250 D - kart 250/0/250 açık [2027-02-01:8332 2027-03-01:16668]\\n   v251 bakiye 250 gecikmiş 250 F 250 D - kart 250/0/250 açık [2027-01-01:10000 2027-03-01:15000]
+    # bakış 2027-04-15  kilit null \\n   yeni bakiye 250 gecikmiş 250 F 250 D - kart 250/0/250 açık [2027-02-01:8332 2027-03-01:16668]\\n   v251 bakiye 250 gecikmiş 250 F 250 D - kart 250/0/250 açık [2027-01-01:10000 2027-03-01:15000]
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B2-on-tahsil-kaldir-sil-koy
+    ok 5 - B2-on-tahsil-kaldir-sil-koy
+      ---
+      duration_ms: 2253.7889
+      type: 'test'
+      ...
+    # kurulum  kilit null  = AYNI bakiye 950 gecikmiş 650 F 450 D 500 kart 900/450/450 açık [2027-02-01:15000 2027-03-01:30000]
+    # 0 c0 iade\#0 2027-01-10 1 adet kilit 2026-12-31 2xx:\\n   yeni bakiye 650 gecikmiş 500 F 150 D 500 kart 900/750/150 açık [2027-03-01:15000]\\n   v251 bakiye 650 gecikmiş 500 F 150 D 500 kart 600/450/150 açık [2027-03-01:15000]
+    # 1 kilit kaldır kilit null 2xx: = AYNI bakiye 650 gecikmiş 500 F 150 D 500 kart 600/450/150 açık [2027-03-01:15000]
+    # 2 c0 sil \#0 kilit null 2xx: = AYNI bakiye 1100 gecikmiş 950 F 600 D 500 kart 600/0/600 açık [2027-01-01:30000 2027-02-01:15000 2027-03-01:15000]
+    # 3 kilit 2026-12-31 kilit 2026-12-31 2xx:\\n   yeni bakiye 1100 gecikmiş 800 F 600 D 500 kart 900/300/600 açık [2027-02-01:30000 2027-03-01:30000]\\n   v251 bakiye 1100 gecikmiş 950 F 600 D 500 kart 600/0/600 açık [2027-01-01:30000 2027-02-01:15000 2027-03-01:15000]
+    # bakış 2027-03-15  kilit 2026-12-31 \\n   yeni bakiye 1100 gecikmiş 1100 F 600 D 500 kart 900/300/600 açık [2027-02-01:30000 2027-03-01:30000]\\n   v251 bakiye 1100 gecikmiş 1100 F 600 D 500 kart 600/0/600 açık [2027-01-01:30000 2027-02-01:15000 2027-03-01:15000]
+    # bakış 2027-04-15  kilit 2026-12-31 \\n   yeni bakiye 1100 gecikmiş 1100 F 600 D 500 kart 900/300/600 açık [2027-02-01:30000 2027-03-01:30000]\\n   v251 bakiye 1100 gecikmiş 1100 F 600 D 500 kart 600/0/600 açık [2027-01-01:30000 2027-02-01:15000 2027-03-01:15000]
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: C1-iki-iade-ileri-kilit
+    ok 6 - C1-iki-iade-ileri-kilit
+      ---
+      duration_ms: 2802.748805
+      type: 'test'
+      ...
+    # kurulum  kilit null  = AYNI bakiye 950 gecikmiş 500 F 450 D 500 kart 900/450/450 açık [2027-03-01:15000 2027-04-01:30000]
+    # 0 c0 iade\#0 2027-01-05 1 adet kilit 2026-12-31 2xx:\\n   yeni bakiye 650 gecikmiş 500 F 150 D 500 kart 900/750/150 açık [2027-04-01:15000]\\n   v251 bakiye 650 gecikmiş 500 F 150 D 500 kart 600/450/150 açık [2027-04-01:15000]
+    # 1 kilit 2026-12-15 kilit 2026-12-15 2xx:\\n   yeni bakiye 650 gecikmiş 500 F 150 D 500 kart 900/750/150 açık [2027-04-01:15000]\\n   v251 bakiye 650 gecikmiş 500 F 150 D 500 kart 600/450/150 açık [2027-04-01:15000]
+    # 2 c0 iade\#1 2027-01-10 2 adet kilit 2026-12-15 2xx:\\n   yeni bakiye 50 gecikmiş 50 F 0 D 50 kart 900/900/0 açık []\\n   v251 bakiye 50 gecikmiş 50 F 0 D 50 kart 450/450/0 açık []
+    # 3 kilit 2027-01-15 kilit 2027-01-15 2xx:\\n   yeni bakiye 50 gecikmiş 50 F 0 D 50 kart 900/900/0 açık []\\n   v251 bakiye 50 gecikmiş 50 F 50 D 0 kart 450/400/50 açık [2027-02-01:5000]
+    # 4 kilit 2026-12-31 kilit 2026-12-31 2xx:\\n   yeni bakiye 50 gecikmiş 50 F 0 D 50 kart 900/900/0 açık []\\n   v251 bakiye 50 gecikmiş 50 F 0 D 50 kart 450/450/0 açık []
+    # 5 kilit kaldır kilit null 2xx: = AYNI bakiye 50 gecikmiş 50 F 0 D 50 kart 450/450/0 açık []
+    # bakış 2027-03-15  kilit null  = AYNI bakiye 50 gecikmiş 50 F 0 D 50 kart 450/450/0 açık []
+    # bakış 2027-04-15  kilit null  = AYNI bakiye 50 gecikmiş 50 F 0 D 50 kart 450/450/0 açık []
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: C2-tek-iade-ileri-kilit
+    ok 7 - C2-tek-iade-ileri-kilit
+      ---
+      duration_ms: 2168.491908
+      type: 'test'
+      ...
+    # kurulum  kilit null  = AYNI bakiye 1900 gecikmiş 1300 F 900 D 1000 kart 900/0/900 açık [2027-02-01:30000 2027-03-01:30000 2027-04-01:30000]
+    # 0 c0 iade\#0 2027-01-10 1 adet kilit 2026-12-31 2xx:\\n   yeni bakiye 1600 gecikmiş 1000 F 600 D 1000 kart 900/300/600 açık [2027-03-01:30000 2027-04-01:30000]\\n   v251 bakiye 1600 gecikmiş 1000 F 600 D 1000 kart 600/0/600 açık [2027-03-01:30000 2027-04-01:30000]
+    # 1 kilit 2027-01-15 kilit 2027-01-15 2xx:\\n   yeni bakiye 1600 gecikmiş 1000 F 600 D 1000 kart 900/300/600 açık [2027-03-01:30000 2027-04-01:30000]\\n   v251 bakiye 1600 gecikmiş 1000 F 600 D 1000 kart 600/0/600 açık [2027-03-01:30000 2027-04-01:30000]
+    # 2 kilit 2026-12-31 kilit 2026-12-31 2xx:\\n   yeni bakiye 1600 gecikmiş 1000 F 600 D 1000 kart 900/300/600 açık [2027-03-01:30000 2027-04-01:30000]\\n   v251 bakiye 1600 gecikmiş 1000 F 600 D 1000 kart 600/0/600 açık [2027-03-01:30000 2027-04-01:30000]
+    # bakış 2027-03-15  kilit 2026-12-31 \\n   yeni bakiye 1600 gecikmiş 1300 F 600 D 1000 kart 900/300/600 açık [2027-03-01:30000 2027-04-01:30000]\\n   v251 bakiye 1600 gecikmiş 1300 F 600 D 1000 kart 600/0/600 açık [2027-03-01:30000 2027-04-01:30000]
+    # bakış 2027-04-15  kilit 2026-12-31 \\n   yeni bakiye 1600 gecikmiş 1600 F 600 D 1000 kart 900/300/600 açık [2027-03-01:30000 2027-04-01:30000]\\n   v251 bakiye 1600 gecikmiş 1600 F 600 D 1000 kart 600/0/600 açık [2027-03-01:30000 2027-04-01:30000]
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: C3-tahsilli-tek-iade-ileri-kilit
+    ok 8 - C3-tahsilli-tek-iade-ileri-kilit
+      ---
+      duration_ms: 2321.705437
+      type: 'test'
+      ...
+    # kurulum  kilit null  = AYNI bakiye 950 gecikmiş 500 F 450 D 500 kart 900/450/450 açık [2027-03-01:15000 2027-04-01:30000]
+    # 0 c0 iade\#0 2027-01-10 2 adet kilit 2026-12-31 2xx:\\n   yeni bakiye 350 gecikmiş 350 F 0 D 350 kart 900/900/0 açık []\\n   v251 bakiye 350 gecikmiş 350 F 0 D 350 kart 450/450/0 açık []
+    # 1 kilit 2027-01-15 kilit 2027-01-15 2xx:\\n   yeni bakiye 350 gecikmiş 350 F 0 D 350 kart 900/900/0 açık []\\n   v251 bakiye 350 gecikmiş 350 F 0 D 350 kart 450/450/0 açık []
+    # 2 kilit 2026-12-31 kilit 2026-12-31 2xx:\\n   yeni bakiye 350 gecikmiş 350 F 0 D 350 kart 900/900/0 açık []\\n   v251 bakiye 350 gecikmiş 350 F 0 D 350 kart 450/450/0 açık []
+    # bakış 2027-03-15  kilit 2026-12-31 \\n   yeni bakiye 350 gecikmiş 350 F 0 D 350 kart 900/900/0 açık []\\n   v251 bakiye 350 gecikmiş 350 F 0 D 350 kart 450/450/0 açık []
+    # bakış 2027-04-15  kilit 2026-12-31 \\n   yeni bakiye 350 gecikmiş 350 F 0 D 350 kart 900/900/0 açık []\\n   v251 bakiye 350 gecikmiş 350 F 0 D 350 kart 450/450/0 açık []
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: C4-asan-iade-ileri-kilit
+    ok 9 - C4-asan-iade-ileri-kilit
+      ---
+      duration_ms: 2056.871935
+      type: 'test'
+      ...
+    # kurulum  kilit null  = AYNI bakiye 1400 gecikmiş 800 F 900 D 500 kart 900/0/900 açık [2027-02-01:30000 2027-03-01:30000 2027-04-01:30000]
+    # 0 c0 iade\#0 2027-01-10 3 adet kilit 2026-12-31 2xx:\\n   yeni bakiye 500 gecikmiş 500 F 0 D 500 kart 900/900/0 açık []\\n   v251 bakiye 500 gecikmiş 500 F 0 D 500 kart 0/0/0 açık []
+    # 1 kilit 2027-01-15 kilit 2027-01-15 2xx:\\n   yeni bakiye 500 gecikmiş 500 F 0 D 500 kart 900/900/0 açık []\\n   v251 bakiye 500 gecikmiş 500 F 0 D 500 kart 0/0/0 açık []
+    # 2 kilit 2026-12-31 kilit 2026-12-31 2xx:\\n   yeni bakiye 500 gecikmiş 500 F 0 D 500 kart 900/900/0 açık []\\n   v251 bakiye 500 gecikmiş 500 F 0 D 500 kart 0/0/0 açık []
+    # bakış 2027-03-15  kilit 2026-12-31 \\n   yeni bakiye 500 gecikmiş 500 F 0 D 500 kart 900/900/0 açık []\\n   v251 bakiye 500 gecikmiş 500 F 0 D 500 kart 0/0/0 açık []
+    # bakış 2027-04-15  kilit 2026-12-31 \\n   yeni bakiye 500 gecikmiş 500 F 0 D 500 kart 900/900/0 açık []\\n   v251 bakiye 500 gecikmiş 500 F 0 D 500 kart 0/0/0 açık []
+    1..9
+ok 1 - ana oturum — hayalet8: fark251 p1 sınıflarının hedefli yeniden üretimi (son aday ↔ v2.5.1)
+  ---
+  duration_ms: 20181.485613
+  type: 'suite'
+  ...
+1..1
+# tests 9
+# suites 1
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20462.55465
+
+[kanit] hayalet8-UTC: GEÇTİ · çıkış 0 · 9/9 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f7beac7 +3 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5

@@ -58,3 +58,6 @@
     "tohum":38,"tz":"UTC","alan":415,"fark":0,"istisna":{"E1":19,"E2":0}
     "tohum":39,"tz":"UTC","alan":415,"fark":0,"istisna":{"E1":5,"E2":0}
     "tohum":40,"tz":"UTC","alan":415,"fark":0,"istisna":{"E1":9,"E2":0}
+14:50:11 p1 BİTTİ
+14:51:54 BAŞLADI p2 tohum 41-200 TZ UTC,IST commit f7beac70c; BEKLENEN.txt zamanı 2026-12-11 14:41:27.971421626 +0000
+14:51:54 BAŞLA p2-UTC yük 0.22 0.60 1.63
