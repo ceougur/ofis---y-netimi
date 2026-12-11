@@ -1,0 +1,83 @@
+TAP version 13
+# (node:28211) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28211) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28211) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28211) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1)
+    # Subtest: tohum 1
+    not ok 1 - tohum 1
+      ---
+      duration_ms: 4484.105185
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:224:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        istisna dışı fark: [{"tohum":1,"adim":8,"op":"kilit kaldır","kilit":null,"cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[40000,40000],"v251":[10000,40000],"e1":false,"e2":false},{"tohum":1,"adim":9,"op":"c2 sil #-1","kilit":null,"cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[40000,40000],"v251":[10000,40000],"e1":false,"e2":false},{"tohum":1,"adim":10,"op":"c0 iade#2 2027-01-20 2 adet","kilit":null,"cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[40000,40000],"v251":[10000,40000],"e1":false,"e2":false}]
+        
+        10 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 10
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:234:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # {"tohum":1,"tz":"UTC","alan":415,"fark":10,"istisna":{"E1":15,"E2":0},"ilkFarklar":[{"tohum":1,"adim":8,"op":"kilit kaldır","kilit":null,"cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[40000,40000],"v251":[10000,40000],"e1":false,"e2":false},{"tohum":1,"adim":9,"op":"c2 sil \#-1","kilit":null,"cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[40000,40000],"v251":[10000,40000],"e1":false,"e2":false},{"tohum":1,"adim":10,"op":"c0 iade\#2 2027-01-20 2 adet","kilit":null,"cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[40000,40000],"v251":[10000,40000],"e1":false,"e2":false},{"tohum":1,"adim":11,"op":"c1 iade\#3 2027-02-05 1 adet","kilit":null,"cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[40000,40000],"v251":[10000,40000],"e1":false,"e2":false},{"tohum":1,"adim":12,"op":"kilit kaldır","kilit":null,"cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[40000,40000],"v251":[10000,40000],"e1":false,"e2":false}]}
+    # Subtest: tohum 2
+    not ok 2 - tohum 2
+      ---
+      duration_ms: 265.184599
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:224:5'
+      failureType: 'testCodeFailure'
+      error: 'eski borç: 400 {"ok":false,"error":"FIS serisinde son belge FIS2026000000001 01.12.2026 tarihli; yeni belge daha eski tarihli kaydedilemez (numara ve tarih sırası uyuşmalı). Belge tarihini 01.12.2026 ya da sonrası yapın.","code":"chronology","field":"issueDate"}'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        ok (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:55:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async kur (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:74:26)
+        async kos (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:170:11)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:228:22)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 1 - ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1)
+  ---
+  duration_ms: 4750.18041
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:222:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5075.574269
+
+[kanit] başarısız testler (2):
+  ✖ ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 1 [test/fark251-ana.test.mjs:224:5] — istisna dışı fark: [{"tohum":1,"adim":8,"op":"kilit kaldır","kilit":null,"cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[40000,40000],"v251":[10000,40000],"e1":false,"e2":false},{"tohum":1,"adim":9,"op":"c2 sil #-1","kilit":null,"cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[40000,40000],"v251":[10000,40000],"e1":false,"e2":false},{"tohum":1,"adim":10,"op":"c0 iade#2 2027-01-20 2 adet","kilit":null,"cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[40000,40000],"v251":[10000,40000],"e1":false,"e2":false}] · 10 !== 0 (beklenen 0, gelen 10)
+  ✖ ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 2 [test/fark251-ana.test.mjs:224:5] — eski borç: 400 {"ok":false,"error":"FIS serisinde son belge FIS2026000000001 01.12.2026 tarihli; yeni belge daha eski tarihli kaydedilemez (numara ve tarih sırası uyuşmalı). Belge tarihini 01.12.2026 ya da sonrası yapın.","code":"chronology","field":"issueDate"} (beklenen true, gelen false)
+
+[kanit] fark251-p0-UTC: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 0/2 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit f7beac7 +2 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5

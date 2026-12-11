@@ -1,0 +1,10 @@
+14:45:02 BAŞLADI p0 tohum 1-2 TZ UTC commit f7beac70c; BEKLENEN.txt zamanı 2026-12-11 14:41:27.971421626 +0000
+14:45:02 BAŞLA p0-UTC yük 0.03 0.99 2.29
+14:45:07 BİTTİ p0-UTC çıkış 1 — [kanit] fark251-p0-UTC: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 0/2 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit f7beac7 +2 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+    not ok 1 - ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1)
+    # tests 2
+    # pass 0
+    # fail 2
+    # cancelled 0
+    # skipped 0
+    "tohum":1,"tz":"UTC","alan":415,"fark":10,"istisna":{"E1":15,"E2":0}
