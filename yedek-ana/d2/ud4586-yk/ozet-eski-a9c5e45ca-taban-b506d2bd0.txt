@@ -1,0 +1,11 @@
+10:46:49 BAŞLADI eski commit a9c5e45ca; yeni test dosyaları: test/ud4586c-devirli-iade-252.test.mjs; değişen kod:  4 files changed, 82 insertions(+), 10 deletions(-); yük 0.50 0.32 0.57 4/179 3895; grup rss 319 MB, kullanım 10786 / 13674 MB
+    taban ağacına kopyalanan (yalnız EKLENEN): test/ud4586c-devirli-iade-252.test.mjs
+10:46:55 BAŞLA ud4586-yk-eski-b506d2bd0-UTC (TZ=UTC) yük 0.78 0.38 0.59; grup rss 399 MB, kullanım 12443 / 13674 MB
+10:47:06 BİTTİ ud4586-yk-eski-b506d2bd0-UTC çıkış 1; [kanit] ud4586-yk-eski-b506d2bd0-UTC: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 2/4 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit b506d2b +2 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup rss 532 MB, kullanım 12583 / 13674 MB
+    not ok 1 - UD \#4586 (BM-UD4586-DVR-1 = A) — ÇEKİRDEK: devirli dosyada arşivdeki taksitli faturaya iade, devirli = devirsiz
+    # tests 4
+    # pass 2
+    # fail 2
+    # cancelled 0
+    # skipped 0
+    # todo 0
