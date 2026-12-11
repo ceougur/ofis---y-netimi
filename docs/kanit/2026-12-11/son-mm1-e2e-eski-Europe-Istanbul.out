@@ -1,0 +1,21 @@
+(node:5441) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5441) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 002 devri tamam (done)
+  ✓ oturumda tedarikçi (200 )
+  ✓ oturumda 28.12.2026 alış faturası 500,00 + %20 (200 )
+2026-12-11T03:00:09.074Z [WARN] Devri Yenile tamamlanamadı (002 · Yenile Şirketi): Error: on-denetim
+    at Worker.<anonymous> (file:///root/destek-ortam/son-mm1/eski-b2/server/routes/devir.mjs:1382:57)
+    at Worker.emit (node:events:519:28)
+    at MessagePort.<anonymous> (node:internal/worker:270:53)
+    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:843:20)
+    at MessagePort.<anonymous> (node:internal/per_context/messageport:23:28)
+    at MessagePort.callbackTrampoline (node:internal/async_hooks:130:17)
+  ✗ beklenmeyen: page.waitForSelector: Timeout 180000ms exceeded.
+Call log:
+[2m  - waiting for locator('#adm-devir [data-devir-yenile-durum="durdu"]') to be visible[22m
+
+    at /home/user/ofis---y-netimi/.claude/worktrees/agent-a17c10861c1ddaad9/test/e2e/senaryo-son-mm1.mjs:193:14
+
+senaryo-son-mm1: 3 denetim geçti, 1 başarısız

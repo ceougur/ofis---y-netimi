@@ -1,0 +1,32 @@
+{
+  "ad": "son-mm1-yeni-UTC",
+  "komut": "node --test --test-reporter=tap test/son-mm1-yenile-durma.test.mjs test/son-mm1-ileti.test.mjs",
+  "commit": "060f249d1ba0ba2a0df35201b017259e51cfe786",
+  "dal": "worktree-agent-a17c10861c1ddaad9",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T02:01:09.479Z",
+  "sure_sn": 19.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 16,
+    "gecen": 16,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/son-mm1/kanit/2026-12-11/son-mm1-yeni-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a17c10861c1ddaad9",
+  "ham_cikti_sha256": "19aa2cfe5975475f89fe99fcb2a0a5d316f18449f012a81cd8b3be846a9d9bd2",
+  "ham_cikti_bayt": 6149
+}
