@@ -1,0 +1,6 @@
+hayalet6 — KEŞİF ÖLÇÜMÜ (11.12.2026, koşudan ÖNCE yazıldı; stat ile denetlenir). Amaç: ud4586e'nin K8 beklenen sayılarına v2.5.1'in GERÇEK kodunun sayılarını almak (ders 5: kâhin = eski sürümün gerçek kodu).
+Ön tahmin (yalnız 2.5.1 kuralından; tutmazsa nedeni okunur, ders 6 / 40):
+  v251 B3 (kart 600 = 01.03 + 01.04, kendi tahsilatı yok): ownNext 01.03 kalan 300; 700 'Fazlasını Avans Yaz' → kabul; kartta 100 fazla (extra), cari bakiyesi 900.
+  v251 B2 (kart 300 = 01.02, 10.12 tahsilatı 300 → ödendi): ownNext yok (null); 100 'Fazlasını Avans Yaz' → kabul; cari bakiyesi 600.
+  yeni (4a40408b3) B3: ownNext 01.02 kalan 300 (kartın kendi hesabı iade kapatışını saymaz) — ekranda 01.02 kapalı görünür; 700 → kabul (sınır 900).
+  yeni B2: ownNext 01.03 (ya da 01.04) kalan 300; 100 → kabul.
