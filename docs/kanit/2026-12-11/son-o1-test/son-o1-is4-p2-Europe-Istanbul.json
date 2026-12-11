@@ -1,0 +1,38 @@
+{
+  "ad": "son-o1-is4-p2-Europe-Istanbul",
+  "komut": "node --test test/kanit-araci.test.mjs test/kdv-ozeti-devreden-251.test.mjs test/kilit-bm-t5-3-251.test.mjs test/kilit-s-kd2-3-251.test.mjs test/kilit4a-s-kldk-1-252.test.mjs test/kilit4b1-tablo-252.test.mjs test/kta2-devir-denetimi-ileti-252.test.mjs test/kta2-devirli-cari-silme-252.test.mjs test/kta2-kdv-mahsup-sonrasi-252.test.mjs test/kta2-yenile-denetim-252.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs",
+  "commit": "c9de1893428ccba015c2e013eb9078b142ad1f34",
+  "dal": "worktree-agent-af7afc4102a1ec8ff",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T04:10:14.827Z",
+  "sure_sn": 38.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 199,
+    "gecen": 198,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "KTA-2 (b) — mahsuptan sonra değişmiş KDV ayı (S-DKD2-2 = A) › ölçü KDV ekranınınkiyle aynı: Hesaplanan değişti / İ arttı → var; İ azaldı (S4 taşır) → yok; mahsupsuz ay ve K sonrası ay → yok",
+      "konum": "test/kta2-kdv-mahsup-sonrasi-252.test.mjs:25:3",
+      "hata": "İ AZALDI: ekran 'Etkin' der (S4 sonraki aya taşır) · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/son-o1/kanit/2026-12-11/son-o1-is4-p2-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-af7afc4102a1ec8ff",
+  "ham_cikti_sha256": "c3e3ad0ea787dbb3a326dd3d76628d2fcc4d8578692b32bbe550cc3f94e48964",
+  "ham_cikti_bayt": 109378
+}

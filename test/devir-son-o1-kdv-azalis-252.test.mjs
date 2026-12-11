@@ -271,11 +271,20 @@ describe("son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1
   });
 
   it("(f2) BAŞ MİMAR KARARI GEREKİYOR noktası — önceki yılın ayı, devredilen yılın mahsuplarından SONRA azalırsa: azalış devredilen yılın son mahsubunda (Aralık 2026) düşülecek tutar sayılır → DURDURUR ('10,00 TL azaldı')", async () => {
-    const { side } = await kur("onceki-K");
+    const { side, m } = await kur("onceki-K");
     const view = await previewOf(side.api);
     const row = view.durdurur.find(item => item.kod === KOD);
     assert.ok(row, `durdurur ${JSON.stringify(view.durdurur.map(item => item.kod))}`);
     assert.match(row.neOldu, /^Aralık 2026 .*: İndirilecek KDV 60,00 TL iken 50,00 TL oldu \(10,00 TL azaldı\)\.$/);
+    // Adımlar izlenince (elle): Aralık 2026 yeniden mahsup — İ 60 − 10 (2025 azalışı S4 ile) = 50 → ödenecek 100 − 50 = 50; devir; Ocak 40; Şubat sonu 191 = 0,
+    // 360 = −(2025 Aralık 10 + Kasım 200 + Aralık 50 + Ocak 40) = −300 — devirsiz eş aynı adımlarla aynı (B seçeneği devirli 191 −10, 360 −290 bırakırdı).
+    const again = await adimlariIzle(side.api, row);
+    assert.equal(again.payableMinor, 5000);
+    const sonuc = await devirli(side, m);
+    assert.equal(sonuc.kdv191.reduce((sum, [, minor]) => sum + minor, 0), 0, `191 açılışları net 0: ${JSON.stringify(sonuc.kdv191)}`);
+    assert.deepEqual([sonuc.ocakOdenecek, sonuc.m191, sonuc.m360], [4000, 0, -30000]);
+    const es = await devirsizEs("onceki-K", { adimli: true });
+    assert.deepEqual([es.ocakOdenecek, es.m191, es.m360], [4000, 0, -30000], "devirsiz eş aynı adımlarla aynı");
   });
 
   it("(i) eşik: 0,01 TL'lik azalış da DURDURUR ('60,01 TL iken 60,00 TL', '0,01 TL azaldı')", async () => {
