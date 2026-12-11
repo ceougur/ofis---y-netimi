@@ -1015,10 +1015,14 @@ export function devirYenileIletisi(kod, ayrinti = {}) {
   const extra = acik
     ? { neYapmali: YENILE_ACIK_ADIMLAR[key], nereye: YENILE_ACIK_HEDEF[key] || base.nereye, guvence: YENILE_ACIK_GUVENCE }
     : takas
-      ? { neden: `${base.neden}; düzeltme oturumunda girdiğiniz düzeltmeler yeni yıla aktarılamadı ve oturum kapandı`, neYapmali: [...base.neYapmali.map(step => step.replace(/^Devri Yenile'yi yeniden (başlatın|deneyin)$/, "Devri Yenile'yi yeniden başlatıp düzeltmeleri yeniden girin")), ...(base.neYapmali.some(step => /^Devri Yenile'yi yeniden (başlatın|deneyin)$/.test(step)) ? [] : ["Bekleyen işlem bitince Devri Yenile'yi yeniden başlatıp düzeltmeleri yeniden girin"])], guvence: YENILE_TAKAS_GUVENCE }
+      ? { neden: `${base.neden}; düzeltme oturumunda girdiğiniz düzeltmeler yeni yıla aktarılamadı ve oturum kapandı`, neYapmali: yenidenGirin(base.neYapmali), guvence: YENILE_TAKAS_GUVENCE }
       : {};
   return devirIletisi({ kod: `yenile:${key}`, seviye: "durdurur", ...base, ...extra });
 }
+
+// son-mm1: takas aşamasında duran Yenile'de "Devri Yenile'yi yeniden başlatın / deneyin" adımı (tek başına ya da adımın sonunda) "… başlatıp düzeltmeleri yeniden girin" olur; böyle adım yoksa sona eklenir.
+const YENIDEN = /Devri Yenile'yi yeniden (başlatın|deneyin)$/;
+const yenidenGirin = steps => (steps.some(step => YENIDEN.test(step)) ? steps.map(step => step.replace(YENIDEN, "Devri Yenile'yi yeniden başlatıp düzeltmeleri yeniden girin")) : [...steps, "Devri Yenile'yi yeniden başlatıp düzeltmeleri yeniden girin"]);
 
 // ---------- son-mm1 (2.5.2; MM-1 + UX-13; S-MS-1 = A — kullanıcı 11.12.2026 01:39 UTC, 5 dk yetkisiyle) ----------
 // Devri Yenile'nin Bitir'i TAKAS BAŞLAMADAN durunca düzeltme oturumu AÇIK kalır, girilen düzeltmeler durur. İleti devrin cümlelerini ('devir başlatılmadı', 'Ön İzleme'yi yeniden

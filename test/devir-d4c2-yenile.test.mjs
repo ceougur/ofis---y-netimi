@@ -157,8 +157,9 @@ describe("D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı deği
     const job = await yenileBaslat(side.api, company);
     // Oturumda unutulan Aralık tahsilatı 600,00 girilir → faturanın K'deki kalanı (yeni kalem) 600,00 < bağlı 1.000,00.
     await must("Aralık tahsilatı (oturumda)", side.api.post(oturum(`/api/workspace/accounts/${ids.c3}/entries`, company, job), { kind: "in", amount: "600", date: "2026-12-20", note: "Unutulan Aralık tahsilatı", method: "cash", cashForce: true, invoiceId: ids.inv }));
+    // son-mm1 (S-MS-1 = A): takas başlamadan duran Bitir oturumu AÇIK bırakır (düzeltmeler durur); sonraki sınama tek kilidi beklediği için oturum Vazgeç ile kapatılır.
     const result = await bitir(side.api, job);
-    assert.equal(result.state, "stopped");
+    assert.equal(result.state, "oturum");
     assert.equal(result.nedenler[0].kod, "yenile:cakisma", JSON.stringify(result.nedenler).slice(0, 600));
     assert.match(result.nedenler[0].metin, /03\.01\.2027 tarihli tahsilat 1\.000,00 TL, düzeltilen kalem 600,00 TL \(önceki 1\.200,00 TL\)/);
     assert.equal(result.cakisma.length, 1);
@@ -166,6 +167,7 @@ describe("D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı deği
     assert.equal(dataDigest(live), liveBefore, "canlı aynı");
     assert.equal(archiveSha(side, company), archiveBefore, "arşiv aynı");
     assert.equal(result.canli.ayni, true);
+    assert.equal((await side.api.post(`/api/admin/devir/yenile/${job.id}/vazgec`, {})).status, 200, "oturum Vazgeç ile kapanır");
   });
 
   it("K sonrası değişiklik oturumda DURDURUR (yeni yılın kaydı oturumda düzeltilmez)", async () => {
@@ -173,10 +175,12 @@ describe("D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı deği
     const liveBefore = dataDigest(live);
     const job = await yenileBaslat(side.api, company);
     await must("Ocak gideri oturumda", side.api.post(oturum("/api/workspace/cash", company, job), { kind: "out", amount: "10", date: "2027-01-04", description: "oturumda Ocak" }));
+    // son-mm1 (S-MS-1 = A): takas başlamadan duran Bitir oturumu AÇIK bırakır (düzeltmeler durur); sonraki sınama tek kilidi beklediği için oturum Vazgeç ile kapatılır.
     const result = await bitir(side.api, job);
-    assert.equal(result.state, "stopped");
+    assert.equal(result.state, "oturum");
     assert.equal(result.nedenler[0].kod, "yenile:k-sonrasi", JSON.stringify(result.nedenler).slice(0, 600));
     assert.equal(dataDigest(live), liveBefore);
+    assert.equal((await side.api.post(`/api/admin/devir/yenile/${job.id}/vazgec`, {})).status, 200, "oturum Vazgeç ile kapanır");
   });
 
   it("Vazgeç: oturum kapanır, canlı ve arşiv bayt bayt aynı, bakım kipi kalkar; ikinci Vazgeç reddedilir", async () => {

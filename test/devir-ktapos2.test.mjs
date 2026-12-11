@@ -548,13 +548,17 @@ describe("KTA-POS2 — kayıt tahsilatı + stok satışı izli devir → Devri Y
     const silinecek = side.server.app.store.get("SELECT id FROM payments WHERE case_key = 'DOSYA-K2'").id;
     await must("K2 sil (Yenile oturumunda, eski yıl)", side.api.del(oturumOf(`/api/workspace/payments/${silinecek}`, ROOT, oturum)));
     const done = await bitir001(side.api, oturum);
-    assert.equal(done.state, "stopped", JSON.stringify(done).slice(0, 600));
+    // son-mm1 (S-MS-1 = A): takas başlamadan duran Bitir oturumu AÇIK bırakır; kullanıcı gibi Vazgeç ile kapatılır, sonra yeni yıl aynen.
+    assert.equal(done.state, "oturum", JSON.stringify(done).slice(0, 600));
     const neden = (done.nedenler || []).find(item => item.kod === "yenile:k-sonrasi");
     assert.ok(neden, JSON.stringify(done.nedenler || []).slice(0, 600));
     assert.equal(neden.baslik, "Düzeltme Yeni Yıla Dokunuyor");
     assert.match(neden.neOldu, /31\.12\.2026 tarihinden sonra tarihli \d+ kayıt eklendi, değiştirildi ya da silindi/);
     assert.ok(neden.neden && neden.neYapmali?.length && neden.nereye?.ekran, "dört alan");
     assert.doesNotMatch(JSON.stringify([neden.baslik, neden.neOldu, neden.neden, neden.neYapmali]), /\b(error|undefined|null|stopped)\b/i);
+    const vazgec = await side.api.post(`/api/admin/devir/yenile/${oturum.id}/vazgec`, {});
+    assert.equal(vazgec.status, 200, JSON.stringify(vazgec.data).slice(0, 300));
+    assert.equal(vazgec.data.state, "stopped");
     const sonra = await snapshot(track(await restart(side, { now: NOW })));
     assert.deepEqual(sonra, once);
   });

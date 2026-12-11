@@ -26,29 +26,32 @@ after(async () => {
   for (const dir of new Set(roots)) removeTestDir(dir);
 });
 
-const YENILE_GUVENCE = "Şirketin verisi ve arşivi yenilemeden önceki hâlinde.";
+// son-mm1 (S-MS-1 = A; BAŞ MİMAR NETLEŞTİRMESİ (2)): takas aşamasında duran Yenile'de oturum kapanır, düzeltmeler AKTARILAMAZ — ileti bunu dürüstçe söyler (neden sonuna
+// '…aktarılamadı ve oturum kapandı', 'Devri Yenile'yi yeniden başlatıp düzeltmeleri yeniden girin', güvence 'düzeltmeleriniz uygulanmadı'); başlık ve Ne Oldu aynen.
+const YENILE_GUVENCE = "Canlı veriniz ve arşiv değişmedi (yenilemeden önceki hâlinde); düzeltme oturumu kapandı, düzeltmeleriniz uygulanmadı.";
+const AKTARILAMADI = "; düzeltme oturumunda girdiğiniz düzeltmeler yeni yıla aktarılamadı ve oturum kapandı.";
 // Beklenen iletiler AYNEN (dört alan + güvence).
 const BEKLENEN = {
   "yenile:takas-kesildi": {
     baslik: "Yenileme Yerine Konurken Kesildi",
     neOldu: "Yenilenmiş arşiv ve yeni yıl dosyası yerine konurken beklenmeyen bir dosya sorunu çıktı ve takas tamamlanamadı.",
-    neden: "Yarım kalan takas uygulanmaz; şirket ve arşivi yenilemeden önceki hâlinde bırakıldı.",
-    neYapmali: ["Devri Yenile'yi yeniden başlatın.", "Sorun sürerse Yönetim › Sistem › Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin."],
+    neden: `Yarım kalan takas uygulanmaz; şirket ve arşivi yenilemeden önceki hâlinde bırakıldı${AKTARILAMADI}`,
+    neYapmali: ["Devri Yenile'yi yeniden başlatıp düzeltmeleri yeniden girin.", "Sorun sürerse Yönetim › Sistem › Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin."],
     guvence: YENILE_GUVENCE,
   },
   "yenile:kilitli-dosya": {
     baslik: "Devir Dosyası Kullanımda",
     neOldu: "Yenilemenin son adımında şirketin dosyası ya da arşiv klasörü başka bir program tarafından kullanıldığı için taşınamadı.",
-    neden: "Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez.",
-    neYapmali: ["Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın.", "Devri Yenile'yi yeniden başlatın."],
+    neden: `Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez${AKTARILAMADI}`,
+    neYapmali: ["Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın.", "Devri Yenile'yi yeniden başlatıp düzeltmeleri yeniden girin."],
     guvence: YENILE_GUVENCE,
   },
   "yenile:bekleyen-hazirlik": {
     baslik: "Bekleyen Başka Bir İşlem Var",
     neOldu: "İlk şirkette (001) program yeniden başlatılınca uygulanacak başka bir işlem (yedekten geri yükleme, devir ya da devri geri alma) bekliyor.",
-    neden: "İlk şirketin dosyası yalnız program yeniden başlarken değiştirilebilir; aynı anda iki değişiklik hazırlanırsa biri öbürünü bozar.",
-    neYapmali: ["Programı yeniden başlatın; bekleyen işlem uygulanınca Devri Yenile'yi yeniden başlatın.", "Bekleyen işlem bir geri yüklemeyse ve istemiyorsanız Yönetim › Yedekler'den vazgeçebilirsiniz."],
-    guvence: "Verileriniz değişmedi.",
+    neden: `İlk şirketin dosyası yalnız program yeniden başlarken değiştirilebilir; aynı anda iki değişiklik hazırlanırsa biri öbürünü bozar${AKTARILAMADI}`,
+    neYapmali: ["Programı yeniden başlatın; bekleyen işlem uygulanınca Devri Yenile'yi yeniden başlatıp düzeltmeleri yeniden girin.", "Bekleyen işlem bir geri yüklemeyse ve istemiyorsanız Yönetim › Yedekler'den vazgeçebilirsiniz."],
+    guvence: YENILE_GUVENCE,
   },
 };
 const fields = ileti => ({ baslik: ileti.baslik, neOldu: ileti.neOldu, neden: ileti.neden, neYapmali: ileti.neYapmali, guvence: ileti.guvence });
