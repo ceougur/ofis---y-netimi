@@ -1,0 +1,3 @@
+00:28:34 BAŞLADI komsu-2 birleşik 7244baf60; yük 15.30 5.84 2.26 1/152 636; disk 15G; grup bellek 548 / 13674 MB
+00:28:35 BAŞLA birlesik-komsu-IST-p02 (TZ=Europe/Istanbul) yük 14.32 5.80 2.27; grup bellek 549 / 13674 MB
+00:41:25 BİTTİ birlesik-komsu-IST-p02 çıkış 1; # tests 1499 # pass 1495 # fail 4 # cancelled 0 # skipped 0 ; [kanit] birlesik-komsu-IST-p02: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 1495/1499 geçti, 4 başarısız, 0 iptal, 0 atlanan · commit 7244baf +1 izlenmeyen · linux 6.18.4; grup bellek 2215 / 13674 MB

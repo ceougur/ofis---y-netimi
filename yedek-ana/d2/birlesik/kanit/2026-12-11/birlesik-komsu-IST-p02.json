@@ -1,0 +1,53 @@
+{
+  "ad": "birlesik-komsu-IST-p02",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/ebelge-240-kontrol3.test.mjs test/ebelge-243-gonderim.test.mjs test/ebelge-243.test.mjs test/ebelge-244-gonderim-izi.test.mjs test/ebelge-uygunluk.test.mjs test/edm-gercek-sozlesme.test.mjs test/edoc-kullanim-247.test.mjs test/edoc-kullanim-yedek-247.test.mjs test/einvoice-240-taslak.test.mjs test/einvoice-edm.test.mjs test/ekstre-ayrinti-245.test.mjs test/ekstre-ayrinti-247.test.mjs test/elestirmen-220.test.mjs test/ertelenen-224.test.mjs test/excel-denetim/denetim.mjs test/excel-denetim/ekran-hafta.mjs test/excel-denetim/rapor-al.mjs test/excel-denetim/saldiri.mjs test/fatura-215.test.mjs test/fatura-216.test.mjs test/fatura-217.test.mjs test/fatura-230-ayarlar-banka.test.mjs test/fatura-243-stok-kdv.test.mjs test/fatura-244-numara-tarih-onay.test.mjs test/fatura-buyuk-tutar-210.test.mjs test/fatura-durum-222.test.mjs test/fatura-liste-243-fark.test.mjs test/fatura-model.test.mjs test/fis-defteri-250.test.mjs test/fis-defteri-kayit-250.test.mjs test/fis-defteri-koruma-250.test.mjs test/fis-defteri-yasam-250.test.mjs test/g1-hiz-esdegerlik-250.test.mjs test/geri-yukleme-uyari-244.test.mjs test/gg243-dar-kontrol-ek.test.mjs test/gg243-dar-kontrol-gonderim.test.mjs test/gg243-dar2-iade-sira.test.mjs test/gg243-dar3-stok.test.mjs test/goc-243-iade-ref.test.mjs test/goc-243-stok-acilis.test.mjs test/goc-243-stok-kdv.test.mjs test/goc-244-esmm-gonderim.test.mjs test/goc-244-iptal-suresi.test.mjs test/goc-244-numara-tabani.test.mjs test/goc-244-silinen-numara.test.mjs test/goc-245-cari-vade.test.mjs test/goc-246-iade-bagi.test.mjs test/goc48-bosluk-250.test.mjs test/guvenilirlik-221-ariza.test.mjs test/guvenilirlik-221-bulgular.test.mjs test/guvenilirlik-221-goc.test.mjs test/guvenilirlik-221-rastgele.test.mjs test/guvenilirlik-221-tatbikat.test.mjs test/guvenilirlik/defter-olgulari.mjs test/guvenilirlik/iade-onarim-veri.mjs test/guvenilirlik/kapama-k1-fark.mjs test/guvenilirlik/kapama-k1-oncesi.mjs test/guvenilirlik/kirmizi-r1-r2.mjs test/guvenilirlik/m30-fark.mjs test/guvenilirlik/m30-uretici.mjs test/guvenilirlik/onarim-dokum.mjs test/guvenilirlik/onarim-hiz-veri.mjs test/guvenilirlik/uretici.mjs test/hakem-k3-kasa-istek-kimligi.test.mjs test/hakem-k4-yineleme-sirasi.test.mjs test/hakem-k5-banka-eksi-kodu.test.mjs test/helpers.mjs test/hesap-plani-sinif-250.test.mjs test/hesapsiz-acilis-250.test.mjs test/hesapsiz-acilis-v249-250.test.mjs test/hesapsiz-isaret-250.test.mjs test/hesapsiz-tumu-250.test.mjs test/iade-210-fazla-tahsilat.test.mjs test/iade-210-onarim.test.mjs test/iade-210.test.mjs test/iade-224.test.mjs test/iade-geri-odeme-246.test.mjs test/iade-kapama-k1.test.mjs test/iade-kesinti-tarama-249.test.mjs test/ice-alma-sayi-hucre-api.test.mjs test/inceleme-221.test.mjs test/inceleme-222.test.mjs test/inceleme-226-2.test.mjs test/inceleme-226.test.mjs test/is-akisi.test.mjs test/istek-kimligi-222.test.mjs test/iz1-excel-sirket.test.mjs test/iz1-kasa-acilis.test.mjs test/izt-izleyen-tur-250.test.mjs test/izt2-izleyen-tur-250.test.mjs test/izt3-kapi-rowid-250.test.mjs test/izt3-stok-iade-canli-250.test.mjs test/izt4-s255-bagli-odeme-250.test.mjs test/kalan-borc-ortak-30a.test.mjs test/kalan-borc-satir-31d.test.mjs test/kalan-metin-246.test.mjs test/kanit-araci.test.mjs test/kapali-kart-ekstre-tarihi-250.test.mjs test/kapama-ks7-245.test.mjs test/kapama-rastgele-223.test.mjs test/kapama-tek-gecis-245.test.mjs test/kapanis-zamanlayici-248.test.mjs test/kapi-para-245.test.mjs test/kapi-uyari-245.test.mjs test/kart-faizi-250.test.mjs test/kart-iade-musteri-249.test.mjs test/kasa-acilis-b6-250.test.mjs test/kasa-acilis-iz-250.test.mjs test/kasa-acilis-kimlik-b7-250.test.mjs test/kasa-acilis-mutant-b6-250.test.mjs test/kasa-acilis-once-250.test.mjs test/kasa-acilis-silinenler-ozet-b8-250.test.mjs test/kasa-acilis-uyari-250.test.mjs test/kasa-acilis-uyari-artis-250.test.mjs test/kasa-acilis-vergi-s94-250.test.mjs test/kayit-bag-31e.test.mjs test/kayit-tahsilat-244.test.mjs test/kdv-ozeti-devreden-251.test.mjs test/kdv-ozeti-kayitsiz-atlama-252.test.mjs test/kdv-ozeti-zincir-251.test.mjs test/kg16-geri-alma-250.test.mjs test/kilit-bm-t5-3-251.test.mjs test/kilit-izi-alanlar-250.test.mjs test/kilit-s-kd2-3-251.test.mjs test/kilit-s-kd3-1-251.test.mjs test/kilit-s-t4-1-251.test.mjs test/kilit2-bag-izi-251.test.mjs test/kilit2-devir-sonradan-kilit-251.test.mjs test/kilit2-ileti-adimlari-251.test.mjs test/kilit2-pos-olcum.mjs test/kilit2-s-sur-1-251.test.mjs test/kilit2-s-t4-1-k-251.test.mjs test/kilit3-s255-kilit-252.test.mjs test/kilit3-sk65-252.test.mjs test/kilit3-zincir-252.test.mjs test/kilit4a-s-kldk-1-252.test.mjs test/kilit4b1-tablo-252.test.mjs test/kilit4b2-iade-mahsup-252.test.mjs test/kilit4b3-devir-mahsup-252.test.mjs test/kilit4b3-iade-kart-252.test.mjs test/kilit4b4-iade-kart-252.test.mjs test/koruma-taban-ailesi-250.test.mjs test/kta2-d81-iade-bag-252.test.mjs test/kta2-devir-denetimi-ileti-252.test.mjs test/kta2-devirli-cari-silme-252.test.mjs test/kta2-g1-252.test.mjs test/kta2-kc37-pos-iade-252.test.mjs",
+  "commit": "7244baf60cd7b73e657c9dbc049816ac5e190311",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T00:28:47.713Z",
+  "sure_sn": 757.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1499,
+    "gecen": 1495,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "test/excel-denetim/denetim.mjs",
+      "konum": "test/excel-denetim/denetim.mjs:1:1",
+      "hata": "test failed"
+    },
+    {
+      "ad": "test/excel-denetim/ekran-hafta.mjs",
+      "konum": "test/excel-denetim/ekran-hafta.mjs:1:1",
+      "hata": "test failed"
+    },
+    {
+      "ad": "test/excel-denetim/rapor-al.mjs",
+      "konum": "test/excel-denetim/rapor-al.mjs:1:1",
+      "hata": "test failed"
+    },
+    {
+      "ad": "test/excel-denetim/saldiri.mjs",
+      "konum": "test/excel-denetim/saldiri.mjs:1:1",
+      "hata": "test failed"
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/birlesik/kanit/2026-12-11/birlesik-komsu-IST-p02.log",
+  "klasor": "/root/destek-ortam/ana-yk/birlesik",
+  "ham_cikti_sha256": "00c0ff8202854c9b9f1ead5164f9ef20dd0ee99b605e4e3e8fc300667ffa74cc",
+  "ham_cikti_bayt": 624747
+}
