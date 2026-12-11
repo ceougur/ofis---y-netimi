@@ -2,6 +2,11 @@
 
 Sürümler [anlamsal sürümleme](https://semver.org/lang/tr/) kurallarına uyar.
 
+## 2.5.2 — Yıl Sonu Devri ve Dönem Kilidi
+
+- Yeni: Yıl Sonu Devri — Ön İzleme, devri durduran her nedenin açık Türkçe cümlesi ve yapılacak işi, devir, Devir Raporu (PDF), geçen yılın arşivi, Devri Geri Al ve Devri Yenile; bankaya geçmemiş POS tahsilatları, açık faturalar, taksit ve Excel kartları yeni yıla taşınır, geçen yılın faturasına iade yapılabilir; KDV Mahsup Fişi'nde Sırayla Mahsup Et; Rapor Merkezi'nde Grup Bazında Tahsilat ve Gecikme.
+- İyileştirmeler: Dönem Kilidi devirle uyumlu (kilitli dönemde kapanmış tutarlar yerinde kalır, kilitten sonraki iade ve mahsup açık borca ya da avansa gider, iletiler kilidin yerini söyler); KDV mahsubu yapılmamış ya da mahsuptan sonra değişmiş ay devirden önce gösterilir; tahsilat raporlarının toplamı Excel açılışını içerir; tarih kutularına klavyeyle yazım, Rapor Merkezi'nde girilen tarih korunur. Ayrıntı: docs/2.5.2-DEGISIKLIKLER.md.
+
 ## 2.5.1 — KDV Özeti, Değersiz Alacak ve Müşteri İstekleri
 
 - Yeni: geciken taksitin numarası her yerde ("45 gün gecikti (2. taksit)"; makbuz, ekstre, WhatsApp ve raporlarda taksitler boşluksuz 1, 2, 3…); Cari'de Grup Özeti (grup ve alt grup başına bakiye, gecikmiş borç, tahsilat), Tahsilat Dönemi ve Bu Dönemde Ödeme Yapanlar; KDV Özeti'nde Önceki Dönemden Devreden KDV, Ödenecek KDV ve Sonraki Döneme Devreden KDV, KDV Mahsup Fişi'yle aynı hesapla ve ayları sırayla mahsup ederek.
