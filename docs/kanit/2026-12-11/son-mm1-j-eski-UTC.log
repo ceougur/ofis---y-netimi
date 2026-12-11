@@ -1,0 +1,54 @@
+TAP version 13
+# (node:15307) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:15307) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:15307) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: son-mm1 (j) — çıktı bırakan durma üst üste; çıktılar silinemezse iş asılı kalmaz
+    # Subtest: 002: çakışma → (silinemez) çakışma, beklenmeyen → (engel kalktı) çakışma, çakışma; canlı / arşiv aynı; Vazgeç
+    not ok 1 - 002: çakışma → (silinemez) çakışma, beklenmeyen → (engel kalktı) çakışma, çakışma; canlı / arşiv aynı; Vazgeç
+      ---
+      duration_ms: 2144.177599
+      type: 'test'
+      location: '/root/destek-ortam/son-mm1/eski-b2/test/son-mm1-yenile-durma.test.mjs:287:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        [{"kod":"yenile:cakisma","seviye":"durdurur","baslik":"Yeni Yıldaki Bağlı Kayıt Çakışıyor","neOldu":"Düzeltme, yeni yılda ona bağlı kayıt bulunan 1 devir kalemini bağlı tutarın altına indiriyor ya da kaldırıyor: Faturalı Cari, FIS2026000000001 numaralı belge — 03.01.2027 tarihli tahsilat 1.000,00 TL, düzeltilen kalem 600,00 TL (önceki 1.200,00 TL).","neden":"Yeni yıldaki tahsilat / ödeme / mahsup 
+        + actual - expected
+        
+        + 'stopped'
+        - 'oturum'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'oturum'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/son-mm1/eski-b2/test/son-mm1-yenile-durma.test.mjs:303:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 1 - son-mm1 (j) — çıktı bırakan durma üst üste; çıktılar silinemezse iş asılı kalmaz
+  ---
+  duration_ms: 2145.14335
+  type: 'suite'
+  location: '/root/destek-ortam/son-mm1/eski-b2/test/son-mm1-yenile-durma.test.mjs:286:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2495.329708

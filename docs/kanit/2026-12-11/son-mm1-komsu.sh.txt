@@ -1,0 +1,11 @@
+#!/bin/bash
+# kullanım: komsu.sh <ad> <tz> <liste dosyası> [depo]
+AD=$1; TZV=$2; LISTE=$3; DEPO=${4:-/home/user/ofis---y-netimi/.claude/worktrees/agent-a17c10861c1ddaad9}
+cd "$DEPO" || exit 1
+F=$(for t in $(cat "$LISTE"); do echo test/$t.test.mjs; done)
+echo "boş MB $(free -m | awk '/Mem:/{print $7}')"
+KANIT_DIR=/root/destek-ortam/son-mm1/kanit TZ=$TZV LANG=tr_TR.UTF-8 TMPDIR=/root/destek-ortam/son-mm1/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 \
+  timeout 1800 bash /root/destek-ortam/yuk-kilit.sh node tools/kanit.mjs kos "$AD" -- node --test $F > /root/destek-ortam/son-mm1/kanit/$AD.out 2>&1
+echo "çıkış $?"
+tail -1 /root/destek-ortam/son-mm1/kanit/$AD.out
+grep -E "^not ok|^    not ok" /root/destek-ortam/son-mm1/kanit/$AD.out | head -40

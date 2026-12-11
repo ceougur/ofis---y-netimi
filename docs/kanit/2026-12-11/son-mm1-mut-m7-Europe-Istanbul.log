@@ -1,0 +1,166 @@
+TAP version 13
+# (node:17258) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: son-mm1 (g) — Devri Yenile durma iletileri
+    # Subtest: ön denetim: özet Yenile cümleleriyle (n neden = neden satırı sayısı), neden satırında yalnız RESTART → Bitir, güvence açık oturumun
+    ok 1 - ön denetim: özet Yenile cümleleriyle (n neden = neden satırı sayısı), neden satırında yalnız RESTART → Bitir, güvence açık oturumun
+      ---
+      duration_ms: 6.560775
+      type: 'test'
+      ...
+    # Subtest: RESTART seçimi tam eşitlikle: öbür 'Ön İzleme' adımları AYNEN
+    ok 2 - RESTART seçimi tam eşitlikle: öbür 'Ön İzleme' adımları AYNEN
+      ---
+      duration_ms: 0.238075
+      type: 'test'
+      ...
+    # Subtest: iş parçacığının öbür durma kodları: Yenile cümleleri, açık oturumun güvencesi, temiz
+    ok 3 - iş parçacığının öbür durma kodları: Yenile cümleleri, açık oturumun güvencesi, temiz
+      ---
+      duration_ms: 3.023444
+      type: 'test'
+      ...
+    # Subtest: Yenile kataloğu: oturum açık bağlamında (RENEW_STOP + beklenmeyen) açık oturumun güvencesi; takas bağlamında 'aktarılamadı'; her bağlamda temiz; bağlamsız AYNEN
+    ok 4 - Yenile kataloğu: oturum açık bağlamında (RENEW_STOP + beklenmeyen) açık oturumun güvencesi; takas bağlamında 'aktarılamadı'; her bağlamda temiz; bağlamsız AYNEN
+      ---
+      duration_ms: 12.505847
+      type: 'test'
+      ...
+    # Subtest: olağan devrin iletileri DEĞİŞMEDİ (taban metinleri)
+    ok 5 - olağan devrin iletileri DEĞİŞMEDİ (taban metinleri)
+      ---
+      duration_ms: 0.669434
+      type: 'test'
+      ...
+    1..5
+ok 1 - son-mm1 (g) — Devri Yenile durma iletileri
+  ---
+  duration_ms: 26.010641
+  type: 'suite'
+  ...
+# Subtest: son-mm1 (h) — UX-13: başlıktaki sayı özet satırını saymaz
+    # Subtest: Yenile: özet + 1 neden → başlık 1 = özetin sayısı; özet sırasız ve en üstte
+    ok 1 - Yenile: özet + 1 neden → başlık 1 = özetin sayısı; özet sırasız ve en üstte
+      ---
+      duration_ms: 1.571855
+      type: 'test'
+      ...
+    # Subtest: olağan devir (kopyada ön denetim; özet kodu 'on-denetim', işaretsiz): aynı sayım
+    ok 2 - olağan devir (kopyada ön denetim; özet kodu 'on-denetim', işaretsiz): aynı sayım
+      ---
+      duration_ms: 1.152582
+      type: 'test'
+      ...
+    # Subtest: özetsiz liste: her ileti sayılır; boş liste 0
+    ok 3 - özetsiz liste: her ileti sayılır; boş liste 0
+      ---
+      duration_ms: 0.579082
+      type: 'test'
+      ...
+    1..3
+ok 2 - son-mm1 (h) — UX-13: başlıktaki sayı özet satırını saymaz
+  ---
+  duration_ms: 3.71008
+  type: 'suite'
+  ...
+# (node:17259) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: son-mm1 (a) — 001: Bitir ön denetimde durur, oturum AÇIK; oturumda giderilir → yenilenir; açılışlar kâhinle birebir
+    # Subtest: 001 akışı
+    ok 1 - 001 akışı
+      ---
+      duration_ms: 3522.468501
+      type: 'test'
+      ...
+    1..1
+ok 3 - son-mm1 (a) — 001: Bitir ön denetimde durur, oturum AÇIK; oturumda giderilir → yenilenir; açılışlar kâhinle birebir
+  ---
+  duration_ms: 3523.123165
+  type: 'suite'
+  ...
+# (node:17259) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma
+    # Subtest: hazırlık: 002 devri
+    ok 1 - hazırlık: 002 devri
+      ---
+      duration_ms: 1203.085906
+      type: 'test'
+      ...
+    # Subtest: (e) + (c): üst üste iki durma → oturum açık, düzeltme duruyor, nedenler birikmez; sonra Vazgeç → canlı ve arşiv aynı, klasör silinir, bakım kapanır
+    ok 2 - (e) + (c): üst üste iki durma → oturum açık, düzeltme duruyor, nedenler birikmez; sonra Vazgeç → canlı ve arşiv aynı, klasör silinir, bakım kapanır
+      ---
+      duration_ms: 672.143497
+      type: 'test'
+      ...
+    # Subtest: (d): durmadan sonra süre TAM süreyle yeniden başlar ve dolunca oturum 'sure-doldu' ile kapanır
+    ok 3 - (d): durmadan sonra süre TAM süreyle yeniden başlar ve dolunca oturum 'sure-doldu' ile kapanır
+      ---
+      duration_ms: 10377.762147
+      type: 'test'
+      ...
+    # Subtest: K sonrası değişiklikte de oturum açık; ileti oturumda yapılacakları söyler
+    ok 4 - K sonrası değişiklikte de oturum açık; ileti oturumda yapılacakları söyler
+      ---
+      duration_ms: 275.736469
+      type: 'test'
+      ...
+    # Subtest: (f): takas aşamasında kesilen Bitir → oturum kapanır; ileti düzeltmelerin aktarılamadığını söyler; canlı ve arşiv aynı
+    ok 5 - (f): takas aşamasında kesilen Bitir → oturum kapanır; ileti düzeltmelerin aktarılamadığını söyler; canlı ve arşiv aynı
+      ---
+      duration_ms: 567.161449
+      type: 'test'
+      ...
+    # Subtest: (i): durmadan sonra oturum açıkken program yeniden başlarsa bugünkü gibi — oturum bulunamaz, bakım kalkar, canlı ve arşiv aynı, Yenile yeniden açılır
+    ok 6 - (i): durmadan sonra oturum açıkken program yeniden başlarsa bugünkü gibi — oturum bulunamaz, bakım kalkar, canlı ve arşiv aynı, Yenile yeniden açılır
+      ---
+      duration_ms: 478.568042
+      type: 'test'
+      ...
+    # Subtest: (b): 002 kısa eşi — durma → oturumda giderilir → Bitir → yenilenir; açılışlar kâhinle birebir
+    ok 7 - (b): 002 kısa eşi — durma → oturumda giderilir → Bitir → yenilenir; açılışlar kâhinle birebir
+      ---
+      duration_ms: 1998.805885
+      type: 'test'
+      ...
+    1..7
+ok 4 - son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma
+  ---
+  duration_ms: 15574.045614
+  type: 'suite'
+  ...
+# Subtest: son-mm1 (j) — çıktı bırakan durma üst üste; çıktılar silinemezse iş asılı kalmaz
+    # Subtest: 002: çakışma → (silinemez) çakışma, beklenmeyen → (engel kalktı) çakışma, çakışma; canlı / arşiv aynı; Vazgeç
+    not ok 1 - 002: çakışma → (silinemez) çakışma, beklenmeyen → (engel kalktı) çakışma, çakışma; canlı / arşiv aynı; Vazgeç
+      ---
+      duration_ms: 3165.282165
+      type: 'test'
+      location: '/root/destek-ortam/son-mm1/mut/test/son-mm1-yenile-durma.test.mjs:287:3'
+      failureType: 'unhandledRejection'
+      error: "EPERM: operation not permitted, unlink '/root/destek-ortam/son-mm1/tmp/destekofis-test-yv3c6w/data/sirketler/002/devir-calisma/devir-2026-d614fb05/arsiv.sqlite' (YALNIZ TEST)"
+      code: 'EPERM'
+      stack: |-
+        Object.rm (file:///root/destek-ortam/son-mm1/mut/server/routes/devir.mjs:527:31)
+        removeWithRetry (file:///root/destek-ortam/son-mm1/mut/server/lib/devir/swap.mjs:54:17)
+        async clearRenewOutputs (file:///root/destek-ortam/son-mm1/mut/server/routes/devir.mjs:1496:7)
+        async runRenew (file:///root/destek-ortam/son-mm1/mut/server/routes/devir.mjs:1466:19)
+      ...
+    1..1
+not ok 5 - son-mm1 (j) — çıktı bırakan durma üst üste; çıktılar silinemezse iş asılı kalmaz
+  ---
+  duration_ms: 3166.072775
+  type: 'suite'
+  location: '/root/destek-ortam/son-mm1/mut/test/son-mm1-yenile-durma.test.mjs:286:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..5
+# tests 17
+# suites 5
+# pass 16
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22661.992126

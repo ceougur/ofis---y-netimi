@@ -1,0 +1,15 @@
+#!/bin/bash
+# son-mm1 İŞ 6 — mutasyonlar m1–m6, her biri iki TZ, ayrı kopyada (/root/destek-ortam/son-mm1/mut). Yalnız kendi kopyası geri alınır.
+M=/root/destek-ortam/son-mm1/mut
+cd $M || exit 1
+for m in ${MUTANTLAR:-m1 m2 m3 m4 m5 m6 m7 m8}; do
+  git -C $M checkout -q -- server client || exit 1
+  python3 /root/destek-ortam/son-mm1/betik/mutant.py $M $m || exit 1
+  for tz in UTC Europe/Istanbul; do
+    d=$(echo $tz | tr / -)
+    TZ=$tz TMPDIR=/root/destek-ortam/son-mm1/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=/root/destek-ortam/son-mm1/kanit timeout -k 5 900 bash /root/destek-ortam/yuk-kilit.sh node tools/kanit.mjs kos son-mm1-mut-$m-$d -- node --test --test-reporter=tap test/son-mm1-yenile-durma.test.mjs test/son-mm1-ileti.test.mjs > /root/destek-ortam/son-mm1/kanit/son-mm1-mut-$m-$d.out 2>&1
+    echo "$m $tz çıkış $? :: $(tail -1 /root/destek-ortam/son-mm1/kanit/son-mm1-mut-$m-$d.out)"
+  done
+done
+git -C $M checkout -q -- server client
+git -C $M status -s | head
