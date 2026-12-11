@@ -1,0 +1,12 @@
+hayalet3 — ÖNCEDEN YAZILAN BEKLENEN (11.12.2026 ~12:17 UTC, koşudan ÖNCE; kaynak: S-KS35-2 = A, BM-UD4586-AJ-1 = A (iade önce faturanın KENDİ kartının açık taksitlerini kapatır, en eskiden), K8 (2.3.0: kalan 0 → 409 plan-paid), BM-SORU-38 (4) BAŞ MİMAR KARARI (kilit aynı kapsama yeniden konunca kart kilitteki hâline döner; para sütunları iki yolda aynı), 2.5.1 davranışı (kart iade kadar küçülür)).
+Sayılar kuruş. Bugün 15.03.2027 (sabit). Kilit 31.12.2026. Kart = [Toplam, Ödenen, Kalan].
+B3 (fatura 01.12.2026 900 = 3 × 300, vade 01.02 / 01.03 / 01.04; kart tahsilatı YOK; eski borç D 1.000 (01.11.2026); iade 300 (10.01.2027)):
+  yeni · yok                  : kart [90000, 30000, 60000]; açık 2027-03-01:30000 2027-04-01:30000; f 60000; d 100000; bakiye 160000; gecikmiş 130000 (D 1.000 + 01.03'ün 300'ü)
+  yeni · kaldir-sonra-31.12   : KARARA GÖRE yok ile AYNI (gecikmiş 130000). Taksitler birleşirse (hayalet2'de görülen) açık 2027-03-01:60000 ve gecikmiş 160000 → AYKIRI (BM-SORU-38 (4)).
+  onceki · yok / yeniden kilit: yeni · yok ile aynı (eski aday kilit değişince kartı yeniden kurmuyordu).
+  taban (son aday) · yok      : ölçülür (UD #4586 öncesi kod; yalnız karşılaştırma).
+  v251 · her iki eylem        : kart [60000, 0, 60000]; açık 2027-02-01:30000 2027-03-01:30000; f 60000; d 100000; bakiye 160000; gecikmiş 160000.
+B2 (aynı fatura; kart tahsilatı 300 (10.12.2026); D 1.000; iade 900):
+  yeni · yok                  : kart [90000, 90000, 0]; açık yok; f 0; d 70000; bakiye 70000; gecikmiş 70000; 12.01 tahsilatı → 409 plan-paid (K8: görünen kalan 0).
+  yeni · kaldir-sonra-31.12   : yok ile aynı (hayalet2'de tahsilat 200 görüldü → K8 AYKIRI mı ölçülür).
+  v251 · her iki eylem        : kart [30000, 30000, 0]; f 0; d 70000; bakiye 70000; gecikmiş 70000; 12.01 tahsilatı → 409 plan-paid.
