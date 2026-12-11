@@ -33,7 +33,7 @@ B=/root/destek-ortam/ana-yk
 W=$B/aday
 V=$B/v251-k
 IS=${1:?iş adı: kahin | dar | e2e | d3}
-BEKLENEN=${2:?son aday commit'i (9 hane)}
+BEKLENEN=${2:?son aday commit kısaltması (9 hane)}
 KD=$D/kanit/$BEKLENEN
 CG=/sys/fs/cgroup/memory$(grep ':memory:' /proc/self/cgroup | cut -d: -f3)
 grup() { [ -r "$CG/memory.usage_in_bytes" ] && echo "grup bellek $(( $(cat $CG/memory.usage_in_bytes) / 1048576 )) / $(( $(cat $CG/memory.limit_in_bytes) / 1048576 )) MB"; }
