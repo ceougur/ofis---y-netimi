@@ -1,0 +1,9 @@
+13:34:46 BAŞLADI f7beac70c; yük 0.36 0.38 0.68; disk boş 18G
+13:36:10 1) yeni çıkış 0
+13:36:32 2) eski çıkış 0
+13:37:27 3) hayalet2 çıkış 0
+13:37:56 3) hayalet3 çıkış 0
+13:38:10 3) hayalet4 çıkış 0
+13:38:16 3) hayalet5 çıkış 0
+13:38:26 3) hayalet6 çıkış 0
+13:38:26 BİTTİ; yük 1.71 1.07 0.90; disk boş 17G
