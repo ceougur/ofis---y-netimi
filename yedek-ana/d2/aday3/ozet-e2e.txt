@@ -19,3 +19,5 @@
 17:26:17 BİTTİ a3-e2e-senaryo-218-UTC çıkış 0; [kanit] a3-e2e-senaryo-218-UTC: GEÇTİ · çıkış 0 · 50/50 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 12507 / 13674 MB
 17:26:19 BAŞLA a3-e2e-senaryo-is-akisi-248-UTC (TZ=UTC) yük 2.22 2.20 2.07; grup bellek 12529 / 13674 MB
 17:28:32 BİTTİ a3-e2e-senaryo-is-akisi-248-UTC çıkış 0; [kanit] a3-e2e-senaryo-is-akisi-248-UTC: GEÇTİ · çıkış 0 · 184/184 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 12933 / 13674 MB
+17:28:34 BAŞLA a3-e2e-senaryo-raporlar-UTC (TZ=UTC) yük 1.78 2.04 2.03; grup bellek 12957 / 13674 MB
+17:29:02 BİTTİ a3-e2e-senaryo-raporlar-UTC çıkış 0; [kanit] a3-e2e-senaryo-raporlar-UTC: GEÇTİ · çıkış 0 · 87/87 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 12998 / 13674 MB
