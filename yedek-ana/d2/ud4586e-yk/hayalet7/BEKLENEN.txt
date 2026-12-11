@@ -1,0 +1,23 @@
+hayalet7 — ÖNCEDEN YAZILAN BEKLENEN (11.12.2026, koşudan ÖNCE; dosya zamanı koşu başlangıcından önce olmalı — stat ile denetlenir).
+Amaç: dar kontrol dk-ud4586e B-2'nin (iki işaretli iadede yol bağımlılığı) ana oturumca yeniden üretimi ve v2.5.1'in GERÇEK koduyla karşılaştırılması (ajan v2.5.1'i ölçmedi; ders 6 / 16).
+Kaynak: 2.5.1 davranışı (hayalet3 / hayalet4'te ölçülen: iade yazıldığı anda kartın en ERKEN açık taksitini keser; iptal kestiği taksite geri yazar — S238 = A; kilit kartı değiştirmez);
+kilitli hâl kuralı BM-UD4586-AJ-1 = A (kuralına giren iade önce faturanın KENDİ kartının açık taksitlerini kapatır, en eskiden); KS35-1 = A (kilit kalkınca küçülme kurulur); S-UD4586-4 = A.
+Sayılar kuruş. Kart = [Toplam, Ödenen, Kalan]. İki "bugün": 15.02.2027 ve 15.03.2027 (sabit). Kilit 31.12.2026.
+Veri: D 1.000 (01.11.2026); F 01.12.2026 900 = 3 × 300 (vade 01.02 / 01.03 / 01.04.2027), kart tahsilatı YOK; kilit 31.12; R1 10.01.2027 1 adet (300), R2 20.01.2027 1 adet (300) — ikisi kilitten sonra (işaretli).
+
+v251 (iki yolda da):
+  iki iade sonrası     : taksit 01.04:30000; açık 01.04:30000; f 30000; d 100000; bakiye 130000; gecikmiş 100000 (iki bugünde)
+  R1 iptalinden sonra (ve sonraki her kilit adımında — kilit kartı değiştirmez): taksit 01.02:30000 01.04:30000; açık aynı; f 60000; d 100000; bakiye 160000; gecikmiş 130000 (iki bugünde)
+yeni (f7beac70c):
+  kilitli (iki iade)   : taksit 3 × 30000; kart [90000, 60000, 30000]; açık 01.04:30000; f 30000; bakiye 130000; gecikmiş 100000 = v251 para sayıları
+  yol kaldir-iptal-31.12-kaldir:
+    kaldır             : taksit 01.04:30000; açık 01.04; f 30000; gecikmiş 100000 = v251
+    R1 iptal           : taksit 01.02 + 01.04; açık aynı; f 60000; bakiye 160000; gecikmiş 130000 (iki bugünde) = v251
+    31.12'ye yeniden   : taksit 3 × 30000; kart [90000, 30000, 60000]; açık 01.03 + 01.04; f 60000; bakiye 160000; gecikmiş 15.02'de 100000 (v251 130000 → FARK 300), 15.03'te 130000 (= v251)
+    ikinci kaldır      : taksit 01.03 + 01.04; açık aynı; gecikmiş 15.02'de 100000 (FARK 300), 15.03'te 130000 (= v251)   [dk-ud4586e B-2'nin sayıları]
+  yol kilitli-iptal-kaldir (ajanın denemediği yol — kilit hiç değişmeden R1 iptali):
+    R1 iptal (kilitli) : taksit 3 × 30000; kart [90000, 30000, 60000]; açık 01.03 + 01.04; f 60000; bakiye 160000; gecikmiş 15.02'de 100000 (v251 130000 → FARK 300), 15.03'te 130000
+    kaldır             : taksit 01.03 + 01.04; gecikmiş 15.02'de 100000 (FARK), 15.03'te 130000
+  açılış (kapat → aç) : son adımla aynı.
+Bakiye, f, d her hücrede v251 ile aynı beklenir; fark yalnız hangi taksitin açık kaldığında ve 15.02 bugününde gecikmişte (300).
+Tahmin tutmazsa nedeni okunur (ders 6 / 40); v251 satırları kâhindir (eski sürümün gerçek kodu).
