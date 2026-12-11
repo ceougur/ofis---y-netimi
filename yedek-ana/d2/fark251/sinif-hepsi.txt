@@ -1,0 +1,29 @@
+koşu (tohum × TZ): 400 | sınıf başına cari: {'A1': 18, 'B': 12, 'E6-C': 6, 'E6-D': 10} | sınıf başına tohum: {'A1': 18, 'B': 12, 'E6-C': 6, 'E6-D': 10}
+== E6-C 6
+  tohum 33 UTC adım 11 kilit 2027-01-15 kilit 2027-01-15 cari 2 alanlar ['D açığı', 'F açığı', 'açık taksitler', 'kart Kalan'] yeni 0 v251 5000
+     geçmiş: iade#0 2027-01-05:2xx | kilit 2026-12-15:2xx | iade#1 2027-01-10:2xx | iade#2 2027-01-20:400 | iade#3 2027-01-20:400 | kilit None:2xx | kilit 2026-12-15:2xx | kilit 2027-01-15:2xx
+  tohum 75 UTC adım 10 kilit 2027-01-15 kilit 2027-01-15 cari 1 alanlar ['D açığı', 'F açığı', 'gecikmiş'] yeni 0 v251 10000
+     geçmiş: iade#0 2027-01-10:2xx | kilit 2026-12-31:2xx | tahsil#1 2027-01-12:409 | iade#1 2027-01-20:400 | kilit 2026-11-30:2xx | kilit 2026-11-30:2xx | kilit 2026-12-31:2xx | kilit 2027-01-15:2xx
+  tohum 91 UTC adım 4 kilit 2027-01-15 kilit 2027-01-15 cari 0 alanlar ['D açığı', 'F açığı', 'gecikmiş'] yeni 0 v251 20000
+     geçmiş: iade#0 2027-01-05:2xx | kilit 2026-12-31:2xx | iade#1 2027-01-20:400 | kilit 2027-01-15:2xx
+== E6-D 10
+  tohum 78 UTC adım 2 kilit 2026-12-31 kilit 2026-12-31 cari 0 alanlar ['açık taksitler', 'gecikmiş'] yeni 0 v251 20000
+     geçmiş: kilit 2026-11-30:2xx | tahsil#1 2026-12-22:2xx | kilit 2026-12-31:2xx
+  tohum 94 UTC adım kurulum  kilit None cari 2 alanlar ['açık taksitler', 'gecikmiş'] yeni 0 v251 15000
+     geçmiş: 
+  tohum 118 UTC adım kurulum  kilit None cari 1 alanlar ['açık taksitler'] yeni 2027-02-01:15000 v251 2027-01-01:15000
+     geçmiş: 
+== A1 18
+  tohum 1 UTC adım 8 kilit kaldır kilit None cari 1 alanlar ['kart Toplam / Tahsil Edilen'] yeni [40000, 40000] v251 [10000, 40000]
+     geçmiş: iade#0 2027-01-10:2xx | tahsil#1 2027-01-12:2xx | kilit 2026-12-15:2xx | kilit 2026-12-31:2xx | iade#1 2027-02-05:400 | iade#2 2027-02-05:400 | kilit None:2xx
+  tohum 6 UTC adım 7 kilit kaldır kilit None cari 0 alanlar ['kart Toplam / Tahsil Edilen'] yeni [75000, 105000] v251 [50000, 105000]
+     geçmiş: iade#0 2027-02-05:2xx | tahsil#0 2027-02-10:2xx | tahsil#1 2026-12-22:409 | tahsil#2 2027-01-25:2xx | kilit None:2xx
+  tohum 63 UTC adım 14 kilit 2026-11-30 kilit 2026-11-30 cari 1 alanlar ['kart Toplam / Tahsil Edilen'] yeni [60000, 90000] v251 [0, 90000]
+     geçmiş: iptal#-1 :atlandı | iade#0 2026-12-20:409 | iade#1 2027-01-10:2xx | iade#2 2027-02-05:400 | tahsil#0 2027-01-12:2xx | iade#3 2027-02-05:400 | kilit 2026-11-30:2xx
+== B 12
+  tohum 31 UTC adım 12 c0 sil #0 kilit 2027-01-15 cari 0 alanlar ['açık taksitler', 'gecikmiş'] yeni 8332 v251 10000
+     geçmiş: kilit 2026-12-15:2xx | tahsil#0 2027-02-10:2xx | iade#0 2027-02-05:2xx | iade#1 2027-01-10:400 | kilit 2026-12-31:2xx | kilit 2027-01-15:2xx | sil#0 :2xx
+  tohum 89 UTC adım 14 c2 sil #0 kilit 2027-01-15 cari 2 alanlar ['açık taksitler', 'gecikmiş'] yeni 100000 v251 110000
+     geçmiş: iade#0 2027-01-20:2xx | iptal#0 :2xx | tahsil#0 2027-02-10:2xx | iade#1 2027-02-15:2xx | kilit 2027-01-15:2xx | iade#2 2026-12-20:400 | iade#3 2027-02-05:400 | sil#0 :2xx
+  tohum 124 UTC adım 14 kilit 2026-12-31 kilit 2026-12-31 cari 1 alanlar ['açık taksitler'] yeni 2027-04-01:25000 v251 2027-03-01:15000 2027-04-01:10000
+     geçmiş: tahsil#0 2027-01-25:2xx | iade#0 2027-02-05:2xx | kilit None:2xx | iade#1 2027-02-05:2xx | sil#0 :2xx | iade#2 2027-01-05:400 | kilit 2026-12-31:2xx

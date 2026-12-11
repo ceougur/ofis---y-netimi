@@ -446,3 +446,4 @@
     "tohum":38,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":19,"E2":0}
     "tohum":39,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":5,"E2":0}
     "tohum":40,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":9,"E2":0}
+15:15:54 p1 BİTTİ
