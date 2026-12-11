@@ -12,12 +12,20 @@
 //   'eşik 1 TL / yuvarlama': (i) 0,01 TL → kırmızı. 'kilit adımı yok': (e) ilk adım kilit → kırmızı.
 import "./fixtures/surec-saati-sabah.mjs";
 import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
 import { after, describe, it } from "node:test";
 import { boot, must } from "./banka-210-ortak.mjs";
 import { K } from "./fixtures/devir-d4b1-ortak.mjs";
 import { devirliKur } from "./fixtures/devir-d4a-yeni-yil.mjs";
 import { removeTestDir } from "./helpers.mjs";
 import { iletiDenetimi } from "../server/lib/devir/iletiler.mjs";
+import { ROOT, restart, takas } from "./fixtures/devir-d4b2-ortak.mjs";
+import { yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
+import { bitir001, oturumOf } from "./fixtures/d4c3-ortak.mjs";
 
 const OCAK = { time: "2027-01-05T10:00:00+03:00", fixed: true };
 const SUBAT = { time: "2027-02-05T10:00:00+03:00", fixed: true };
@@ -284,5 +292,55 @@ describe("son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1
     const want = { ocakOdenecek: 10000, m191: 0, m360: -34000 };
     assert.deepEqual(await devirli(side, m, { now: SUBAT, ocakVar: true }), { kdv191: [["2026-12", -6000]], ...want });
     assert.deepEqual(await devirsizEs("ocak-once", { now: SUBAT, ocakVar: true }), want);
+  });
+});
+
+// (h) Devri Yenile: devir temiz veriyle yapılır (Aralık mahsubu yerinde, azalış yok); Yenile oturumunda Aralık alışı iptal edilir (mahsuptan SONRA) → Bitir'in ön denetimi aynı nedenle durur.
+// Yalnız nedenin varlığı ve 'azaldı' metni iddia edilir; oturumun açık / kapalı kalması ve son adım İDDİA EDİLMEZ (son-mm1 aynı turda Yenile durma akışını değiştiriyor — görev metni madde 5).
+// DERS 59: tabanda (azalış kolu yok) Bitir bu nedenle durmaz → nedenlerde KOD yok → kırmızı; 'arttı' yazan kod → metin kırmızı.
+describe("son-o1 (h) — Devri Yenile: oturumda mahsuptan sonra azalan İndirilecek KDV Bitir'i durdurur", () => {
+  it("(h) devir (temiz) → Yenile oturumunda Aralık alışı iptal → Bitir'in nedenlerinde 'kdv-mahsup-sonrasi-degisti' ve '60,00 TL azaldı'", async () => {
+    const { side, ids } = await kur("temiz");
+    const done = await takas(side.api, { company: ROOT });
+    assert.equal(done.job.state, "done", JSON.stringify(done.job.nedenler || []).slice(0, 600));
+    const after = await restart(side, { now: OCAK });
+    sides.push(after);
+    roots.push(after.server.root);
+    const job = await yenileBaslat(after.api, ROOT);
+    await must("oturumda Aralık alışı iptal", after.api.del(oturumOf(`/api/workspace/invoices/${ids.alis}?reason=hata&force=1&cashForce=1`, ROOT, job)));
+    const bitti = await bitir001(after.api, job);
+    const neden = (bitti.nedenler || []).find(row => row.kod === KOD);
+    assert.ok(neden, `Bitir bu nedenle durmalı: ${JSON.stringify(bitti.nedenler || bitti).slice(0, 900)}`);
+    assert.match(neden.neOldu, /Aralık 2026 KDV mahsubundan sonra .*İndirilecek KDV 60,00 TL iken 0,00 TL oldu \(60,00 TL azaldı\)/);
+    assert.deepEqual(iletiDenetimi(neden), [], neden.metin);
+  });
+});
+
+// (g) 2.5.1'den gelen veri (BM-K4A-2; test/fixtures/son-o1-v251/uret.mjs.txt — v2.5.1'in GERÇEK koduyla, API'den): Kasım ve Aralık mahsupları 2.5.1'de yapılmış, Aralık alışı 2.5.1'de
+// mahsuptan SONRA silinmiş. 2.5.2 bu dosyayı açınca devir ön izlemesi aynı nedenle DURUR; adımlar izlenir, devir yapılır; yeni yıl (a) ile aynı sayılar (Aralık 100, 191 = 0, Ocak 40, 360 −340).
+// DERS 59: tabanda durmaz (kırmızı); 2.5.1 verisinde mahsup satırının alanları (fişteki İndirilecek) farklı okunursa tutar '60,00 TL' çıkmaz → kırmızı.
+const V251 = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures", "son-o1-v251");
+describe("son-o1 (g) — 2.5.1'in gerçek koduyla üretilmiş veri: mahsuptan sonra silinmiş Aralık alışı devri durdurur", () => {
+  it("(g) 2.5.1 verisi → ön izleme DURUR ('60,00 TL azaldı'); adımlar izlenince Aralık 100, devir; yeni yılda 191 = 0, Ocak 40, 360 −340", async () => {
+    const facts = JSON.parse(readFileSync(path.join(V251, "v251.json"), "utf8"));
+    assert.equal(facts.kod, "v2.5.1");
+    assert.deepEqual(facts.mahsuplar, { "2026-11": 20000, "2026-12": 4000 }, "ön koşul: 2.5.1'de Kasım 200, Aralık 40 ödenecek");
+    const root = mkdtempSync(path.join(tmpdir(), "son-o1-v251-"));
+    roots.push(root);
+    const dataDir = path.join(root, "data");
+    mkdirSync(dataDir, { recursive: true });
+    writeFileSync(path.join(dataDir, "destekofis.sqlite"), gunzipSync(readFileSync(path.join(V251, "destekofis.sqlite.gz"))));
+    const side = await boot({ dataDir, backupDir: path.join(root, "backups"), now: OCAK, env: ENV });
+    sides.push(side);
+    const view = await previewOf(side.api);
+    assert.deepEqual(kdvKodlari(view.durdurur), [KOD], JSON.stringify(view.durdurur).slice(0, 900));
+    const row = view.durdurur.find(item => item.kod === KOD);
+    assert.equal(row.neOldu, "Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 0,00 TL oldu (60,00 TL azaldı).");
+    assert.deepEqual(iletiDenetimi(row), [], row.metin);
+    const again = await adimlariIzle(side.api, row);
+    assert.equal(again.payableMinor, 10000, "Aralık yeniden: 100 ödenecek");
+    assert.deepEqual(kdvKodlari((await previewOf(side.api)).durdurur), [], "adımlardan sonra KDV nedeni kalmaz");
+    const sonuc = await devirli(side, { id: facts.kimlikler.M });
+    assert.deepEqual(sonuc, { kdv191: [], ocakOdenecek: 4000, m191: 0, m360: -34000 });
   });
 });
