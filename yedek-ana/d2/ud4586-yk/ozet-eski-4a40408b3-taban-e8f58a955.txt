@@ -1,0 +1,3 @@
+12:17:48 BAŞLADI eski commit 4a40408b3; yeni test dosyaları: test/ud4586d-kilit-degisimi-252.test.mjs; değişen kod:  3 files changed, 43 insertions(+), 3 deletions(-); yük 2.62 2.80 4.06 3/169 31605; grup rss 537 MB, kullanım 11941 / 13674 MB
+    taban ağacına kopyalanan (EKLENEN): test/ud4586d-kilit-degisimi-252.test.mjs; (DEĞİŞMİŞ, ders 7): test/ud4586b-iade-kart-252.test.mjs
+12:17:53 BAŞLA ud4586-yk-eski-e8f58a955-UTC (TZ=UTC) yük 2.62 2.80 4.06; grup rss 538 MB, kullanım 12692 / 13674 MB

@@ -1,1 +1,13 @@
 11:13:59 BAŞLADI tohum commit e8f58a955; yeni test dosyaları: test/ud4586b-iade-kart-252.test.mjs test/ud4586c-devirli-iade-252.test.mjs; değişen kod:  4 files changed, 147 insertions(+), 19 deletions(-); yük 0.69 0.98 0.99 1/157 15642; grup rss 1 MB, kullanım 6947 / 13674 MB
+11:13:59 BAŞLA tohum 4 commit e8f58a955 yük 0.69 0.98 0.99
+11:13:59 BAŞLA tohum 6 commit e8f58a955 yük 0.69 0.98 0.99
+11:13:59 BAŞLA tohum 8 commit e8f58a955 yük 0.69 0.98 0.99
+11:40:47 BİTTİ tohum 8 çıkış 0; Tohum 8: 5000 işlem, 5002 doğrulama, 1254 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 1607.7 sn; son:   ✓ Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı.
+11:40:47 BAŞLA tohum 10 commit e8f58a955 yük 3.92 3.46 3.09
+11:41:31 BİTTİ tohum 6 çıkış 0; Tohum 6: 5000 işlem, 5002 doğrulama, 1174 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 1651.9 sn; son:   ✓ Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı.
+11:41:31 BAŞLA tohum 7 commit e8f58a955 yük 4.42 3.66 3.17
+11:42:05 BİTTİ tohum 4 çıkış 0; Tohum 4: 5000 işlem, 5002 doğrulama, 1136 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 1685.8 sn; son:   ✓ Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı.
+11:42:05 BAŞLA tohum 5 commit e8f58a955 yük 4.35 3.71 3.20
+12:13:30 BİTTİ tohum 7 çıkış 0; Tohum 7: 5000 işlem, 5002 doğrulama, 1198 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 1917.9 sn; son:   ✓ Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı.
+12:13:50 BİTTİ tohum 10 çıkış 0; Tohum 10: 5000 işlem, 5002 doğrulama, 1269 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 1982.5 sn; son:   ✓ Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı.
+12:18:11 BİTTİ tohum 5 çıkış 0; Tohum 5: 5000 işlem, 5002 doğrulama, 1174 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 2165.3 sn; son:   ✓ Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı.
