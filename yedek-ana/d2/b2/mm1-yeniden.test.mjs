@@ -3,7 +3,7 @@
 // geç Aralık alış faturası (28.12.2026, 500 + %20 KDV, açık) -> Bitir. Gözlenen her şey çıktıya yazılır. İddialar MS/UX raporunun söyledikleri (bulgu VARSA geçer).
 import assert from "node:assert/strict";
 import { after, describe, it } from "node:test";
-import { ROOT, must } from "./fixtures/devir-d4b2-ortak.mjs";
+import { NOW, ROOT, must } from "./fixtures/devir-d4b2-ortak.mjs";
 import { yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { bitir001, oturumOf, renewStatus, rootWithDevir } from "./fixtures/d4c3-ortak.mjs";
 import { removeTestDir } from "./helpers.mjs";
@@ -24,7 +24,7 @@ const gecFaturalar = list => (list?.invoices || []).filter(row => String(row.iss
 
 describe("MM-1 yeniden üretimi", () => {
   it("Bitir ön denetimde durunca oturuma girilen düzeltme", async () => {
-    const { side } = await rootWithDevir({ track });
+    const { side } = await rootWithDevir({ now: NOW, track });
     const api = side.api;
     const job = await yenileBaslat(api, ROOT);
     yaz("oturum", { id: job.id, state: job.state });
