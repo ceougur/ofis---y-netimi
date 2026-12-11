@@ -45,3 +45,4 @@
     ok 14 - 001: S-T2-1 sınıfı — K sonrası mahsubun ≤K belgesi yeni yıla ayrıldı ve carisi devirsiz eşdeğerde (4 cari)
     not ok 19 - 002: ön denetimde DURDURUR yok (kdv-mahsup-yapilmamis)
     # veri klasörü (inceleme için kaldı): /root/destek-ortam/ana-yk/tmp-son-d3/d3-gercek-veri-pYX9PH
+07:24:01 d3 BİTTİ; yük 5.51 5.30 4.67 6/177 25843
