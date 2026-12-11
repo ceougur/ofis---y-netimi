@@ -9,6 +9,7 @@
 #   kahin : kâhin defter + cari, UTC + İST — B2 / son aday tabanı: defter 187 denetim 0 fark; cari 30.986 / 30.986 (629 bilinen) çıkış 0; farklı her sayı okunur
 #   komsu : ders 10 geniş komşu (fatura iadesi + taksit kartı geçen test dosyaları) + İş 3 dar listesi + kilit 4b ailesi + ders 60 (mutabakat + güvenilirlik)
 #           + kaynak tarayıcılar (ders 58), UTC + İST, ≤ ~30 dk'lık parçalar — beklenen: hepsi YEŞİL; değişen beklenti yalnız ajanın raporunda gerekçeli olanlar
+# 11.12 ud4586c: DOSYA SINIRI'na server/lib/obligation-input.mjs eklendi (BAŞ MİMAR KARARI BM-UD4586-SINIR-1 — sıranın girdi kurucusu).
 # Her iş ayrı arka plan işi (dış sınır 2 saat; ders 50 / 55). Kırmızı parça yeşil için YENİDEN KOŞULMAZ (ders 20). Kanıt commit'e göre klasörlenir.
 ANA=/home/user/ofis---y-netimi
 B=/root/destek-ortam/ana-yk
@@ -48,7 +49,7 @@ kos() {  # $1 ad, $2 TZ, $3 sn, $4 ağaç, gerisi komut
 }
 kur "$W" "$C" || exit 1
 temiz "$W" || { echo "$(date -u +%H:%M:%S) yeni ağaç temiz değil — DUR" >> "$OZ"; exit 1; }
-[ -z "$(git -C "$ANA" diff --name-only "$TABAN" "$C" -- server client tools package.json package-lock.json .github | grep -v -E '^server/routes/invoices\.mjs$|^server/lib/invoice-settle\.mjs$|^server/lib/obligation-queue\.mjs$|^server/lib/devir/archive-invoices\.mjs$')" ] \
+[ -z "$(git -C "$ANA" diff --name-only "$TABAN" "$C" -- server client tools package.json package-lock.json .github | grep -v -E '^server/routes/invoices\.mjs$|^server/lib/invoice-settle\.mjs$|^server/lib/obligation-queue\.mjs$|^server/lib/devir/archive-invoices\.mjs$|^server/lib/obligation-input\.mjs$')" ] \
   || { echo "$(date -u +%H:%M:%S) DOSYA SINIRI DIŞINDA değişiklik: $(git -C "$ANA" diff --name-only "$TABAN" "$C" -- server client tools package.json package-lock.json .github | tr '\n' ' ') — DUR" >> "$OZ"; exit 1; }
 mapfile -t YENI < <(git -C "$ANA" diff --name-only --diff-filter=A "$TABAN" "$C" -- 'test/*.test.mjs' 'test/**/*.test.mjs' | grep -E "${YENI_FILTRE:-.}")
 echo "$(date -u +%H:%M:%S) BAŞLADI $IS commit $C; yeni test dosyaları: ${YENI[*]:-YOK}; değişen kod: $(git -C "$ANA" diff --stat "$TABAN" "$C" -- server | tail -1); yük $(cat /proc/loadavg); $(grup)" >> "$OZ"
