@@ -7,3 +7,5 @@
 17:13:15 BAŞLADI kâhin-esle HEAD df1309201; program farkı fef57a73a..HEAD (test/bagimsiz dışı): 0 dosya
 17:13:15 BAŞLA esle-kahin-cari-UTC yük 1.22 1.56 1.86
 17:26:08 BİTTİ esle-kahin-cari-UTC çıkış 0; [kanit] esle-kahin-cari-UTC: GEÇTİ · çıkış 0 · 33895/33895 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit df13092 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; BİLİNEN DEĞİŞTİ 2; BİLİNEN KAPANDI 0
+17:26:10 BAŞLA esle-kahin-cari-IST yük 2.36 2.22 2.08
+17:39:02 BİTTİ esle-kahin-cari-IST çıkış 0; [kanit] esle-kahin-cari-IST: GEÇTİ · çıkış 0 · 33895/33895 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit df13092 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; BİLİNEN DEĞİŞTİ 2; BİLİNEN KAPANDI 0
