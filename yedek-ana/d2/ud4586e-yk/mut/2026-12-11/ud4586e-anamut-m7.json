@@ -1,0 +1,53 @@
+{
+  "ad": "ud4586e-anamut-m7",
+  "komut": "node --test --test-concurrency=1 test/ud4586e-kilit-kaydi-252.test.mjs test/ud4586d-kilit-degisimi-252.test.mjs test/ud4586b-iade-kart-252.test.mjs test/ud4586c-devirli-iade-252.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T14:01:13.807Z",
+  "sure_sn": 74.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 73,
+    "gecen": 69,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "UD \\#4586 devam 4 (BM-UD4586E-K8) — K8 ve kartın kendi hesabı kilitli hâlde 2.5.1'deki gibi (kuralına giren iadenin kartta tutulan payı) › (E4-B3) ayrıntı: sıradaki 01.03 / 300, satırların kendi kalanı 0 / 300 / 300, kendi kalan 600; sırayla 700 → 409 plan-overpay (kalan 600), 600 → kabul, 100 → 409 plan-paid",
+      "konum": "test/ud4586e-kilit-kaydi-252.test.mjs:123:33",
+      "hata": "B3 ayrıntı (kartın kendi hesabı) · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 4 (BM-UD4586E-K8) — K8 ve kartın kendi hesabı kilitli hâlde 2.5.1'deki gibi (kuralına giren iadenin kartta tutulan payı) › (E4-B3a) 'Fazlasını Avans Yaz' 700 → kabul; F 0 · D 900 · bakiye 900 · gecikmiş 900; fazla 100, kendi kalan 0",
+      "konum": "test/ud4586e-kilit-kaydi-252.test.mjs:123:33",
+      "hata": "B3 avans: fazla 100, kendi kalan 0 · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 4 (BM-UD4586E-K8) — K8 ve kartın kendi hesabı kilitli hâlde 2.5.1'deki gibi (kuralına giren iadenin kartta tutulan payı) › (E4-B2) ayrıntı: sıradaki taksit YOK, satırların kendi kalanı 0; 100 → 409 plan-paid",
+      "konum": "test/ud4586e-kilit-kaydi-252.test.mjs:123:33",
+      "hata": "B2 ayrıntı (kartın kendi hesabı) · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 devam 4 (BM-UD4586E-K8) — K8 ve kartın kendi hesabı kilitli hâlde 2.5.1'deki gibi (kuralına giren iadenin kartta tutulan payı) › (E4-B2a) 'Fazlasını Avans Yaz' 100 → kabul; D 600 · bakiye 600 · gecikmiş 600; fazla 100",
+      "konum": "test/ud4586e-kilit-kaydi-252.test.mjs:123:33",
+      "hata": "B2 avans: fazla 100 · 0 !== 10000 (beklenen 10000, gelen 0)"
+    }
+  ],
+  "ham_cikti": "../../../ana-yedek/yedek-ana/d2/ud4586e-yk/mut/2026-12-11/ud4586e-anamut-m7.log",
+  "klasor": "/root/destek-ortam/ana-yk/mut-ud4586e/m-m7",
+  "ham_cikti_sha256": "c997f4dfaa83df03399d048636c26f2c2063d697322ef6d306143e0d8e51b99d",
+  "ham_cikti_bayt": 76457
+}

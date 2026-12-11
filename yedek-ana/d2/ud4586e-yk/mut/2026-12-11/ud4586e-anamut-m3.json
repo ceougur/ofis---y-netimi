@@ -1,0 +1,38 @@
+{
+  "ad": "ud4586e-anamut-m3",
+  "komut": "node --test --test-concurrency=1 test/ud4586e-kilit-kaydi-252.test.mjs test/ud4586d-kilit-degisimi-252.test.mjs test/ud4586b-iade-kart-252.test.mjs test/ud4586c-devirli-iade-252.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T13:56:14.217Z",
+  "sure_sn": 75.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 73,
+    "gecen": 72,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "UD \\#4586 devam 4 (S-UD4586-4 = A) — kilit kalkınca kesilen taksitler kaydedilir, kilit yeniden konunca ve iade iptalinde AYNI taksitlere geri yazılır › (E1k) kesim kaydı: kaldırmada yazılır (01.02 / 300), kapat → aç aynı, 31.12'de silinir, yeniden kaldırmada yeniden yazılır",
+      "konum": "test/ud4586e-kilit-kaydi-252.test.mjs:123:33",
+      "hata": "kilit 2026-12-31: iadenin kesim kaydı · + actual - expected · + '2027-02-01:30000' (beklenen ~, gelen 2027-02-01:30000)"
+    }
+  ],
+  "ham_cikti": "../../../ana-yedek/yedek-ana/d2/ud4586e-yk/mut/2026-12-11/ud4586e-anamut-m3.log",
+  "klasor": "/root/destek-ortam/ana-yk/mut-ud4586e/m-m3",
+  "ham_cikti_sha256": "ed5d153cf398bc5c380faa053b8d0d16ebbca0250abbd6683803045ec839e61c",
+  "ham_cikti_bayt": 72314
+}

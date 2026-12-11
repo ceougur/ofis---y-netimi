@@ -1,0 +1,30 @@
+m1 uygulandı
+m2 uygulandı
+m3 uygulandı
+m4 uygulandı
+m5 uygulandı
+m6 uygulandı
+m7 uygulandı
+13:52:28 BAŞLA m0 yük 3.36 3.36 2.31
+13:53:43 BİTTİ m0 çıkış 0; [kanit] ud4586e-anamut-m0: GEÇTİ · çıkış 0 · 73/73 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit undefined · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+13:53:43 BAŞLA m1 yük 4.45 3.68 2.50
+13:54:58 BİTTİ m1 çıkış 1; [kanit] ud4586e-anamut-m1: BAŞARISIZ (çıkış 1; 5 başarısız, 0 iptal) · çıkış 1 · 68/73 geçti, 5 başarısız, 0 iptal, 0 atlanan · commit undefined · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+    not ok 22 - UD \#4586 devam 4 (S-UD4586-4 = A) — kilit kalkınca kesilen taksitler kaydedilir, kilit yeniden konunca ve iade iptalinde AYNI taksitlere geri yazılır
+13:54:58 BAŞLA m2 yük 5.49 4.27 2.81
+13:56:14 BİTTİ m2 çıkış 1; [kanit] ud4586e-anamut-m2: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 69/73 geçti, 4 başarısız, 0 iptal, 0 atlanan · commit undefined · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+    not ok 22 - UD \#4586 devam 4 (S-UD4586-4 = A) — kilit kalkınca kesilen taksitler kaydedilir, kilit yeniden konunca ve iade iptalinde AYNI taksitlere geri yazılır
+13:56:14 BAŞLA m3 yük 5.26 4.46 2.99
+13:57:29 BİTTİ m3 çıkış 1; [kanit] ud4586e-anamut-m3: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 72/73 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit undefined · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+    not ok 22 - UD \#4586 devam 4 (S-UD4586-4 = A) — kilit kalkınca kesilen taksitler kaydedilir, kilit yeniden konunca ve iade iptalinde AYNI taksitlere geri yazılır
+13:57:29 BAŞLA m4 yük 4.60 4.47 3.11
+13:58:44 BİTTİ m4 çıkış 1; [kanit] ud4586e-anamut-m4: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 72/73 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit undefined · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+    not ok 22 - UD \#4586 devam 4 (S-UD4586-4 = A) — kilit kalkınca kesilen taksitler kaydedilir, kilit yeniden konunca ve iade iptalinde AYNI taksitlere geri yazılır
+13:58:44 BAŞLA m5 yük 5.69 4.84 3.35
+13:59:58 BİTTİ m5 çıkış 1; [kanit] ud4586e-anamut-m5: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 71/73 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit undefined · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+    not ok 23 - UD \#4586 devam 4 (BM-UD4586E-K8) — K8 ve kartın kendi hesabı kilitli hâlde 2.5.1'deki gibi (kuralına giren iadenin kartta tutulan payı)
+13:59:58 BAŞLA m6 yük 4.87 4.77 3.44
+14:01:13 BİTTİ m6 çıkış 1; [kanit] ud4586e-anamut-m6: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 72/73 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit undefined · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+    not ok 23 - UD \#4586 devam 4 (BM-UD4586E-K8) — K8 ve kartın kendi hesabı kilitli hâlde 2.5.1'deki gibi (kuralına giren iadenin kartta tutulan payı)
+14:01:13 BAŞLA m7 yük 5.57 4.97 3.62
+14:02:28 BİTTİ m7 çıkış 1; [kanit] ud4586e-anamut-m7: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 69/73 geçti, 4 başarısız, 0 iptal, 0 atlanan · commit undefined · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+    not ok 23 - UD \#4586 devam 4 (BM-UD4586E-K8) — K8 ve kartın kendi hesabı kilitli hâlde 2.5.1'deki gibi (kuralına giren iadenin kartta tutulan payı)

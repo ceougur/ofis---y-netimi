@@ -1,0 +1,38 @@
+{
+  "ad": "ud4586e-anamut-m6",
+  "komut": "node --test --test-concurrency=1 test/ud4586e-kilit-kaydi-252.test.mjs test/ud4586d-kilit-degisimi-252.test.mjs test/ud4586b-iade-kart-252.test.mjs test/ud4586c-devirli-iade-252.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T13:59:58.572Z",
+  "sure_sn": 75.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 73,
+    "gecen": 72,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "UD \\#4586 devam 4 (BM-UD4586E-K8) — K8 ve kartın kendi hesabı kilitli hâlde 2.5.1'deki gibi (kuralına giren iadenin kartta tutulan payı) › (E5) kilit kalkınca çift sayım yok: kart 01.03 / 01.04 × 300, sıradaki 01.03 / 300; 600 → kabul, F 0 · D 1.000 (2.5.1 gibi)",
+      "konum": "test/ud4586e-kilit-kaydi-252.test.mjs:123:33",
+      "hata": "sıradaki 01.03 / 300 · + actual - expected · + '2027-04-01:30000' (beklenen 2027-03-01:30000, gelen 2027-04-01:30000)"
+    }
+  ],
+  "ham_cikti": "../../../ana-yedek/yedek-ana/d2/ud4586e-yk/mut/2026-12-11/ud4586e-anamut-m6.log",
+  "klasor": "/root/destek-ortam/ana-yk/mut-ud4586e/m-m6",
+  "ham_cikti_sha256": "bf75a9929d566b9f2163088e954fa1810edb35bdf3741f5ddfae71c51b8f36d4",
+  "ham_cikti_bayt": 72731
+}
