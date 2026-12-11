@@ -1,0 +1,226 @@
+k40-01-c5c-2b-s3-ornek-ve-geri-odenen-iade.json KIRMIZI (7 alan)
+     k1:kart:fatura:FE:toplam elle 600000 · model ANAHTAR YOK
+     k1:kart:fatura:FE:kalan elle 600000 · model ANAHTAR YOK
+     k1:cari:G:gecikmis elle 60000 · model ANAHTAR YOK
+     k1:kart:fatura:FG:toplam elle 90000 · model ANAHTAR YOK
+     k1:kart:fatura:FG:kalan elle 90000 · model ANAHTAR YOK
+     k1:fatura:FG:acik elle 90000 · model ANAHTAR YOK
+k40-02-c5c-c7b-kilitsiz-iade-15-01.json KIRMIZI (8 alan)
+     k1:kart:fatura:FAK2:toplam elle 60000 · model ANAHTAR YOK
+     k1:kart:fatura:FAK2:kalan elle 30000 · model ANAHTAR YOK
+     k1:kart:fatura:FAK3:toplam elle 60000 · model ANAHTAR YOK
+     k1:kart:fatura:FAK3:kalan elle 60000 · model ANAHTAR YOK
+     k1:kart:fatura:FAB2:toplam elle 30000 · model ANAHTAR YOK
+     k1:kart:fatura:FAB2:kalan elle 0 · model ANAHTAR YOK
+k40-03-c5c-c7b-kilitsiz-iade-15-02.json KIRMIZI (12 alan)
+     k1:kart:fatura:FAK2:toplam elle 60000 · model ANAHTAR YOK
+     k1:kart:fatura:FAK2:kalan elle 30000 · model ANAHTAR YOK
+     k1:kart:fatura:FAK3:toplam elle 60000 · model ANAHTAR YOK
+     k1:kart:fatura:FAK3:kalan elle 60000 · model ANAHTAR YOK
+     k1:kart:fatura:FAB2:toplam elle 30000 · model ANAHTAR YOK
+     k1:kart:fatura:FAB2:kalan elle 0 · model ANAHTAR YOK
+k40-04-c5c-c7b-kilitsiz-iade-15-03.json KIRMIZI (12 alan)
+     k1:kart:fatura:FAK2:toplam elle 60000 · model ANAHTAR YOK
+     k1:kart:fatura:FAK2:kalan elle 30000 · model ANAHTAR YOK
+     k1:kart:fatura:FAK3:toplam elle 60000 · model ANAHTAR YOK
+     k1:kart:fatura:FAK3:kalan elle 60000 · model ANAHTAR YOK
+     k1:kart:fatura:FAB2:toplam elle 30000 · model ANAHTAR YOK
+     k1:kart:fatura:FAB2:kalan elle 0 · model ANAHTAR YOK
+k40-05-c5c-kilitten-sonra-iade-15-01.json KIRMIZI (31 alan)
+     k1:cari:LK1:gecikmis elle 0 · model ANAHTAR YOK
+     k1:kart:fatura:FLK1:toplam elle 90000 · model ANAHTAR YOK
+     k1:kart:fatura:FLK1:kalan elle 30000 · model ANAHTAR YOK
+     k1:fatura:FLK1:acik elle 30000 · model ANAHTAR YOK
+     k1:cari:LK2:gecikmis elle 100000 · model ANAHTAR YOK
+     k1:kart:fatura:FLK2:toplam elle 90000 · model ANAHTAR YOK
+     belirsiz: k1: cari LK1 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FLK1) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+     belirsiz: k1: cari LK2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FLK2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+k40-06-c5c-kilitten-sonra-iade-15-02.json KIRMIZI (31 alan)
+     k1:cari:LK1:gecikmis elle 0 · model ANAHTAR YOK
+     k1:kart:fatura:FLK1:toplam elle 90000 · model ANAHTAR YOK
+     k1:kart:fatura:FLK1:kalan elle 30000 · model ANAHTAR YOK
+     k1:fatura:FLK1:acik elle 30000 · model ANAHTAR YOK
+     k1:cari:LK2:gecikmis elle 100000 · model ANAHTAR YOK
+     k1:kart:fatura:FLK2:toplam elle 90000 · model ANAHTAR YOK
+     belirsiz: k1: cari LK1 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FLK1) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+     belirsiz: k1: cari LK2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FLK2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+k40-07-c5c-kilitten-sonra-iade-15-03.json KIRMIZI (31 alan)
+     k1:cari:LK1:gecikmis elle 0 · model ANAHTAR YOK
+     k1:kart:fatura:FLK1:toplam elle 90000 · model ANAHTAR YOK
+     k1:kart:fatura:FLK1:kalan elle 30000 · model ANAHTAR YOK
+     k1:fatura:FLK1:acik elle 30000 · model ANAHTAR YOK
+     k1:cari:LK2:gecikmis elle 100000 · model ANAHTAR YOK
+     k1:kart:fatura:FLK2:toplam elle 90000 · model ANAHTAR YOK
+     belirsiz: k1: cari LK1 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FLK1) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+     belirsiz: k1: cari LK2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FLK2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+k40-08-c5c-kilitten-sonra-iade-15-04.json KIRMIZI (31 alan)
+     k1:cari:LK1:gecikmis elle 30000 · model ANAHTAR YOK
+     k1:kart:fatura:FLK1:toplam elle 90000 · model ANAHTAR YOK
+     k1:kart:fatura:FLK1:kalan elle 30000 · model ANAHTAR YOK
+     k1:fatura:FLK1:acik elle 30000 · model ANAHTAR YOK
+     k1:cari:LK2:gecikmis elle 130000 · model ANAHTAR YOK
+     k1:kart:fatura:FLK2:toplam elle 90000 · model ANAHTAR YOK
+     belirsiz: k1: cari LK1 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FLK1) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+     belirsiz: k1: cari LK2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FLK2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+k40-09-c5c-kilit-a-kaldirilir-15-01.json KIRMIZI (22 alan)
+     k1:cari:UB2:gecikmis elle 70000 · model ANAHTAR YOK
+     k1:kart:fatura:FUB2:toplam elle 30000 · model ANAHTAR YOK
+     k1:kart:fatura:FUB2:kalan elle 0 · model ANAHTAR YOK
+     k1:fatura:FUB2:acik elle 0 · model ANAHTAR YOK
+     k1:fatura:DUB2:acik elle 70000 · model ANAHTAR YOK
+     k1:cari:UK2:gecikmis elle 100000 · model ANAHTAR YOK
+     belirsiz: k1: cari UB2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FUB2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+     belirsiz: k1: cari UK2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FUK2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+k40-10-c5c-kilit-a-kaldirilir-15-03.json KIRMIZI (24 alan)
+     k1:cari:UB2:gecikmis elle 70000 · model ANAHTAR YOK
+     k1:kart:fatura:FUB2:toplam elle 30000 · model ANAHTAR YOK
+     k1:kart:fatura:FUB2:kalan elle 0 · model ANAHTAR YOK
+     k1:fatura:FUB2:acik elle 0 · model ANAHTAR YOK
+     k1:fatura:DUB2:acik elle 70000 · model ANAHTAR YOK
+     k1:cari:UK2:gecikmis elle 100000 · model ANAHTAR YOK
+     belirsiz: k1: cari UB2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FUB2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+     belirsiz: k1: cari UK2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FUK2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+k40-11-c5c-kilit-a-kaldirilir-15-04.json KIRMIZI (24 alan)
+     k1:cari:UB2:gecikmis elle 70000 · model ANAHTAR YOK
+     k1:kart:fatura:FUB2:toplam elle 30000 · model ANAHTAR YOK
+     k1:kart:fatura:FUB2:kalan elle 0 · model ANAHTAR YOK
+     k1:fatura:FUB2:acik elle 0 · model ANAHTAR YOK
+     k1:fatura:DUB2:acik elle 70000 · model ANAHTAR YOK
+     k1:cari:UK2:gecikmis elle 130000 · model ANAHTAR YOK
+     belirsiz: k1: cari UB2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FUB2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+     belirsiz: k1: cari UK2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FUK2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+k40-12-c5c-kilit-b-faturadan-once-15-01.json KIRMIZI (22 alan)
+     k1:cari:UB2:gecikmis elle 70000 · model ANAHTAR YOK
+     k1:kart:fatura:FUB2:toplam elle 30000 · model ANAHTAR YOK
+     k1:kart:fatura:FUB2:kalan elle 0 · model ANAHTAR YOK
+     k1:fatura:FUB2:acik elle 0 · model ANAHTAR YOK
+     k1:fatura:DUB2:acik elle 70000 · model ANAHTAR YOK
+     k1:cari:UK2:gecikmis elle 100000 · model ANAHTAR YOK
+     belirsiz: k1: cari UB2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FUB2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+     belirsiz: k1: cari UK2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FUK2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+k40-13-c5c-kilit-b-faturadan-once-15-03.json KIRMIZI (24 alan)
+     k1:cari:UB2:gecikmis elle 70000 · model ANAHTAR YOK
+     k1:kart:fatura:FUB2:toplam elle 30000 · model ANAHTAR YOK
+     k1:kart:fatura:FUB2:kalan elle 0 · model ANAHTAR YOK
+     k1:fatura:FUB2:acik elle 0 · model ANAHTAR YOK
+     k1:fatura:DUB2:acik elle 70000 · model ANAHTAR YOK
+     k1:cari:UK2:gecikmis elle 100000 · model ANAHTAR YOK
+     belirsiz: k1: cari UB2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FUB2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+     belirsiz: k1: cari UK2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FUK2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+k40-14-c5c-kilit-b-faturadan-once-15-04.json KIRMIZI (24 alan)
+     k1:cari:UB2:gecikmis elle 70000 · model ANAHTAR YOK
+     k1:kart:fatura:FUB2:toplam elle 30000 · model ANAHTAR YOK
+     k1:kart:fatura:FUB2:kalan elle 0 · model ANAHTAR YOK
+     k1:fatura:FUB2:acik elle 0 · model ANAHTAR YOK
+     k1:fatura:DUB2:acik elle 70000 · model ANAHTAR YOK
+     k1:cari:UK2:gecikmis elle 130000 · model ANAHTAR YOK
+     belirsiz: k1: cari UB2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FUB2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+     belirsiz: k1: cari UK2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FUK2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+k40-15-c5c-kilit-c-fatura-ile-iade-arasi-15-01.json KIRMIZI (19 alan)
+     k1:cari:UB2:gecikmis elle 70000 · model ANAHTAR YOK
+     k1:kart:fatura:FUB2:toplam elle 90000 · model ANAHTAR YOK
+     k1:kart:fatura:FUB2:kalan elle 0 · model ANAHTAR YOK
+     k1:fatura:FUB2:acik elle 0 · model ANAHTAR YOK
+     k1:fatura:DUB2:acik elle 70000 · model ANAHTAR YOK
+     k1:cari:UK2:gecikmis elle 100000 · model ANAHTAR YOK
+     belirsiz: k1: cari UB2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FUB2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+     belirsiz: k1: cari UK2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FUK2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03.json KIRMIZI (19 alan)
+     k1:cari:UB2:gecikmis elle 70000 · model ANAHTAR YOK
+     k1:kart:fatura:FUB2:toplam elle 90000 · model ANAHTAR YOK
+     k1:kart:fatura:FUB2:kalan elle 0 · model ANAHTAR YOK
+     k1:fatura:FUB2:acik elle 0 · model ANAHTAR YOK
+     k1:fatura:DUB2:acik elle 70000 · model ANAHTAR YOK
+     k1:cari:UK2:gecikmis elle 100000 · model ANAHTAR YOK
+     belirsiz: k1: cari UB2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FUB2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+     belirsiz: k1: cari UK2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FUK2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04.json KIRMIZI (19 alan)
+     k1:cari:UB2:gecikmis elle 70000 · model ANAHTAR YOK
+     k1:kart:fatura:FUB2:toplam elle 90000 · model ANAHTAR YOK
+     k1:kart:fatura:FUB2:kalan elle 0 · model ANAHTAR YOK
+     k1:fatura:FUB2:acik elle 0 · model ANAHTAR YOK
+     k1:fatura:DUB2:acik elle 70000 · model ANAHTAR YOK
+     k1:cari:UK2:gecikmis elle 130000 · model ANAHTAR YOK
+     belirsiz: k1: cari UB2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FUB2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+     belirsiz: k1: cari UK2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FUK2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+k40-18-c5c-kilit-kaldir-yeniden-koy-15-02.json KIRMIZI (15 alan)
+     k1:cari:RB2:gecikmis elle 70000 · model ANAHTAR YOK
+     k1:kart:fatura:FRB2:toplam elle 90000 · model ANAHTAR YOK
+     k1:kart:fatura:FRB2:kalan elle 0 · model ANAHTAR YOK
+     k1:fatura:FRB2:acik elle 0 · model ANAHTAR YOK
+     k1:fatura:DRB2:acik elle 70000 · model ANAHTAR YOK
+     k1:cari:RK2:gecikmis elle 100000 · model ANAHTAR YOK
+     belirsiz: k1: cari RB2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FRB2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+     belirsiz: k1: cari RK2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FRK2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+k40-19-c5c-kilit-kaldir-yeniden-koy-15-03.json KIRMIZI (15 alan)
+     k1:cari:RB2:gecikmis elle 70000 · model ANAHTAR YOK
+     k1:kart:fatura:FRB2:toplam elle 90000 · model ANAHTAR YOK
+     k1:kart:fatura:FRB2:kalan elle 0 · model ANAHTAR YOK
+     k1:fatura:FRB2:acik elle 0 · model ANAHTAR YOK
+     k1:fatura:DRB2:acik elle 70000 · model ANAHTAR YOK
+     k1:cari:RK2:gecikmis elle 100000 · model ANAHTAR YOK
+     belirsiz: k1: cari RB2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FRB2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+     belirsiz: k1: cari RK2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FRK2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhini
+k40-20-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-02.json KIRMIZI (4 alan)
+     k1:kart:fatura:FQK2:toplam elle 90000 · model ANAHTAR YOK
+     k1:kart:fatura:FQK2:kalan elle 60000 · model ANAHTAR YOK
+     k1:kart:fatura:FQK3:toplam elle 90000 · model ANAHTAR YOK
+     k1:kart:fatura:FQK3:kalan elle 90000 · model ANAHTAR YOK
+k40-21-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-03.json KIRMIZI (4 alan)
+     k1:kart:fatura:FQK2:toplam elle 90000 · model ANAHTAR YOK
+     k1:kart:fatura:FQK2:kalan elle 60000 · model ANAHTAR YOK
+     k1:kart:fatura:FQK3:toplam elle 90000 · model ANAHTAR YOK
+     k1:kart:fatura:FQK3:kalan elle 90000 · model ANAHTAR YOK
+k40-22-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-02.json KIRMIZI (8 alan)
+     k1:kart:fatura:FPK3:toplam elle 90000 · model ANAHTAR YOK
+     k1:kart:fatura:FPK2:toplam elle 90000 · model ANAHTAR YOK
+     k1:kart:fatura:FPK3:kalan elle 60000 · model ANAHTAR YOK
+     k1:kart:fatura:FPK2:kalan elle 30000 · model ANAHTAR YOK
+     k1:fatura:FPK3:acik elle 60000 · model ANAHTAR YOK
+     k1:fatura:FPK2:acik elle 30000 · model ANAHTAR YOK
+     belirsiz: k1: cari PK3 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın iadesi — carinin kuyruğu iadeden önce tanımsız (taksitli faturanın (FPK3) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L it
+     belirsiz: k1: cari PK2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın iadesi — carinin kuyruğu iadeden önce tanımsız (taksitli faturanın (FPK2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L it
+k40-23-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-03.json KIRMIZI (8 alan)
+     k1:kart:fatura:FPK3:toplam elle 90000 · model ANAHTAR YOK
+     k1:kart:fatura:FPK2:toplam elle 90000 · model ANAHTAR YOK
+     k1:kart:fatura:FPK3:kalan elle 60000 · model ANAHTAR YOK
+     k1:kart:fatura:FPK2:kalan elle 30000 · model ANAHTAR YOK
+     k1:fatura:FPK3:acik elle 60000 · model ANAHTAR YOK
+     k1:fatura:FPK2:acik elle 30000 · model ANAHTAR YOK
+     belirsiz: k1: cari PK3 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın iadesi — carinin kuyruğu iadeden önce tanımsız (taksitli faturanın (FPK3) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L it
+     belirsiz: k1: cari PK2 tanımsız (2.5.0 C13.4 (11)): taksitli faturanın iadesi — carinin kuyruğu iadeden önce tanımsız (taksitli faturanın (FPK2) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L it
+k40-24-c5c-1-6-adayi-iadeden-sonra-bagsiz-tahsilat-kilit-kalkar.json KIRMIZI (13 alan)
+     k1:cari:Z:gecikmis elle 0 · model ANAHTAR YOK
+     k1:fatura:FZ:acik elle 0 · model ANAHTAR YOK
+     k1:kart:fatura:FZ:kalan elle 0 · model ANAHTAR YOK
+     k2:cari:Z:gecikmis elle 0 · model ANAHTAR YOK
+     k2:fatura:FZ:acik elle 0 · model ANAHTAR YOK
+     k2:kart:fatura:FZ:kalan elle 0 · model ANAHTAR YOK
+     belirsiz: k1: cari Z tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FZ) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhinin sı
+     belirsiz: k2: cari Z tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (FZ) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhinin sı
+d71-c5c-mahsup-kilit-komsular.json KIRMIZI (4 alan)
+     k2:kart:KIK:toplam elle 60000 · model 90000  [SUS/neden: B1.3 kart tutarı = tablodaki kalan]
+     k2:kart:KIK:odenen elle 30000 · model ANAHTAR YOK
+     k2:kart:KIK:kalan elle 30000 · model ANAHTAR YOK
+     k2:cari:IK:gecikmis elle 0 · model ANAHTAR YOK
+     belirsiz: k2: cari IK tanımsız (2.5.0 C13.4 (11)): Mevcut Borç kartı KIK açık borçtan büyük (EK-2B 32) — eksik kısım avansla kapanmış borçtan karşılanmıyor (S101 kurulmaz); iade IKI kilitten (2026-12-31) sonra bağ olarak kuruldu, 
+d80-c5c-s-kldk-2-kilit-kalkinca-sus.json KIRMIZI (4 alan)
+     k1:cari:S:gecikmis elle 30000 · model ANAHTAR YOK
+     k1:fatura:SKF2:acik elle 30000 · model ANAHTAR YOK
+     k1:kart:KS:odenen elle 30000 · model ANAHTAR YOK
+     k1:kart:KS:kalan elle 30000 · model ANAHTAR YOK
+     belirsiz: k1: cari S tanımsız (2.5.0 C13.4 (11)): iade SI kilitten (2026-12-31) sonra bağ olarak kuruldu, kilit sonradan kaldırıldı / geri alındı — küçülmenin akıbeti kararda yok — KULLANICIYA SORULMALI S-KLDK-2 (§47 Y35-13 (b))
+d82-c5c-fazla-odeme-taksitli-fatura-iadesi.json KIRMIZI (8 alan)
+     k1:cari:R:gecikmis elle 0 · model ANAHTAR YOK
+     k1:fatura:SIR:acik elle 30000 · model ANAHTAR YOK
+     k1:fatura:TFR:acik elle 0 · model ANAHTAR YOK
+     k1:fatura:TFP:gosterilen elle 0 · model ANAHTAR YOK
+     k1:fatura:TFP:kartta elle 0 · model ANAHTAR YOK
+     k1:fatura:TFR:gosterilen elle 0 · model ANAHTAR YOK
+     belirsiz: k1: cari R tanımsız (2.5.0 C13.4 (11)): taksitli faturanın (TFR) kendi kartı — kilitten (2026-12-31) sonra kilitli dönemdeki faturaya bağlı iade; L itibarıyla açık kısmın taksitli faturada okunuşu kararda yok — kâhinin s
+TOPLAM kırmızı 27 · yeşil 0
+# tests 27
+# pass 27
+# fail 0
+
+[kanit] kc40yk-eski-kirmizi-IST: GEÇTİ · çıkış 0 · 27/27 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5

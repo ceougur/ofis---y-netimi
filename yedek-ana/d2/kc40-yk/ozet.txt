@@ -30,3 +30,7 @@
 15:59:01 BİTTİ kc40yk-yeni-mutant-IST çıkış 0; [kanit] kc40yk-yeni-mutant-IST: GEÇTİ · çıkış 0 · 11/11 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
     mutasyon 468 (2.5.2 C52 (Y40-6 SUS yok): S-DKUD4586E-1 sınıfında iki okumada farklı çıkan denetimler 'yazıldığı an' değeriyle yazılır — SUS kuralı): YAKALANDI — 2 senaryo
     [kanit] kc40yk-yeni-mutant-IST: GEÇTİ · çıkış 0 · 11/11 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+15:59:03 BAŞLA kc40yk-eski-kirmizi-IST (TZ=Europe/Istanbul) yük 5.67 3.32 1.98
+15:59:03 BİTTİ kc40yk-eski-kirmizi-IST çıkış 0; [kanit] kc40yk-eski-kirmizi-IST: GEÇTİ · çıkış 0 · 27/27 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
+    TOPLAM kırmızı 27 · yeşil 0
+    [kanit] kc40yk-eski-kirmizi-IST: GEÇTİ · çıkış 0 · 27/27 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
