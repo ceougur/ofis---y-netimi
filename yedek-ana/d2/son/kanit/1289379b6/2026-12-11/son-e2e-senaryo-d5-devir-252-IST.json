@@ -1,0 +1,32 @@
+{
+  "ad": "son-e2e-senaryo-d5-devir-252-IST",
+  "komut": "env EKRAN_DIR=/root/destek-ortam/ana-yk/tmp-son-e2e/ekran-d5-devir-IST node test/e2e/senaryo-d5-devir-252.mjs",
+  "commit": "1289379b600d59293507fee9a8bbd553c8e00aaf",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T06:00:13.165Z",
+  "sure_sn": 35.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 76,
+    "gecen": 76,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/son/kanit/1289379b6/2026-12-11/son-e2e-senaryo-d5-devir-252-IST.log",
+  "klasor": "/root/destek-ortam/ana-yk/aday",
+  "ham_cikti_sha256": "3d2e23fb92808046397d9f8aafe127bbd2abd2bd65f93d9f7ed51f6e0c9a85e6",
+  "ham_cikti_bayt": 8469
+}
