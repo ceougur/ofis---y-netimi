@@ -1,0 +1,32 @@
+=== 100 bin devir belleği · 10:07:43 · başta yük 0.80 · GEÇERLİ · taban grup rss 3 MB · betik sha 86e4b84225f2
+çıkış 0 · süre 469 sn · en yüksek grup rss 3822 MB (10:15:13) · node VmHWM son okunan 3894 MB · sonda yük 1.27 1.26 1.33
+    kod /root/destek-ortam/ana-yk/aday · TZ Europe/Istanbul · yük 0.80 1.44 1.43
+    açılış (göç dahil) 14684 ms · sürüm 67
+    taslak silme: 954 taslak, 0 başarısız (hazırlık)
+    devirsiz-acikFaturalar: 200 · ms 8335 / 695 / 691 (medyan 695) · döngü en çok 695 · özet 5674d7eaa0681054 · satır 200
+    devirsiz-alacakYaslandirma: 200 · ms 1826 / 1379 / 1472 (medyan 1472) · döngü en çok 0 · özet 224930ff15e334b7 · satır 200
+    devirsiz-nakitAkisi: 200 · ms 3293 / 3112 / 2874 (medyan 3112) · döngü en çok 3024 · özet a56e19d20cede2b5 · satır 189
+    devirsiz-genelBakis: 200 · ms 1715 / 110 / 113 (medyan 113) · döngü en çok 1714 · özet 5160af773a183888 · satır null
+    devirsiz-cariListesi: 200 · ms 478 / 469 / 470 (medyan 470) · döngü en çok 463 · özet 426c16298831b6e8 · satır null
+    devirsiz-mutabakat: 200 · ms 5418 / 4878 / 5131 (medyan 5131) · döngü en çok 5419 · özet 11743c492233e611 · satır null
+    mahsup: 51 ay yazıldı
+    onIzleme2 done 13594 ms · DURDURUR []
+    kuru koşu done 41193 ms · kırmızı değişmez YOK
+    onIzleme3 done 13602 ms · DURDURUR []
+    devirRaporuPdf: 200 · ms 1462 · döngü en çok 1427
+    devirRaporuXlsx: 200 · ms 324 · döngü en çok 318
+    Devir Raporu 'Bekleyen POS' satırı: 0
+    takas done 41090 ms · ""
+    yeni yıl Mutabakat 1974 ms: 92 / 92
+    devirli-acikFaturalar: 200 · ms 72 / 49 / 55 (medyan 55) · döngü en çok 68 · özet 879aee346d88472b · satır 200
+    devirli-alacakYaslandirma: 200 · ms 925 / 879 / 866 (medyan 879) · döngü en çok 0 · özet 224930ff15e334b7 · satır 200
+    devirli-nakitAkisi: 200 · ms 1570 / 1629 / 1655 (medyan 1629) · döngü en çok 1534 · özet 2bb4d691c1fe4a6d · satır 189
+    devirli-genelBakis: 200 · ms 482 / 37 / 36 (medyan 37) · döngü en çok 482 · özet 0b4d3d1c45a57c6e · satır null
+    devirli-cariListesi: 200 · ms 350 / 366 / 368 (medyan 366) · döngü en çok 366 · özet 8b93426e29a85749 · satır null
+    devirli-mutabakat: 200 · ms 1363 / 1350 / 1447 (medyan 1363) · döngü en çok 1430 · özet 36b705109d9558d7 · satır null
+    devirli-kaliciDevirRaporu: 200 · ms 46 / 44 / 41 (medyan 44) · döngü en çok 29 · özet 76dc578065a3a285 · satır null
+    yeni yılda POS izi: {"payments":0,"stock_moves":0,"account_entries":0}
+    Devri Yenile done 60444 ms · ""
+    Devri Yenile sonrası açılış 3972 ms · iz {"payments":0,"stock_moves":0} · Mutabakat {"ms":1895,"kirmizi":[]}
+    yeni yılda POS izi satırı: [object Object]
+    yük (sonda) 1.27 1.26 1.33
