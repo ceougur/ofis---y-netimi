@@ -1,0 +1,91 @@
+// son-mm1 İŞ 0 — TABAN DAVRANIŞI ÖLÇÜMÜ (t252-b2 kopyasında koşulur; depoya test olarak girmez, kanıt olarak docs/kanit altına kopyalanır).
+// (1) MM-1 akışı 001'de: Bitir durunca iş durumu, nedenler (başlık sayısı / özet adedi), güvence, oturum adresi, çalışma klasörü, bakım kipi, arşiv satırının Yenile durumu, yeni Yenile açılabiliyor mu.
+// (2) 002'de aynı akış (takaslı 002 devri; yeniden başlatma yok).
+// (3) Olağan devrin ön denetim reddi (409): özetin adedi ↔ nedenler dizisinin uzunluğu.
+import assert from "node:assert/strict";
+import { existsSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { after, describe, it } from "node:test";
+import { NOW, ROOT, at, boot, must, takas } from "./fixtures/devir-d4b2-ortak.mjs";
+import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
+import { yenileBaslat, yenileBekle, yenileVerisi } from "./fixtures/d4c2-yenile-ortak.mjs";
+import { bitir001, oturumOf, renewStatus, rootWithDevir } from "./fixtures/d4c3-ortak.mjs";
+import { removeTestDir } from "./helpers.mjs";
+
+const roots = [];
+const servers = [];
+const track = side => {
+  roots.push(side.server.root);
+  servers.push(side.server);
+  return side;
+};
+after(async () => {
+  for (const server of servers) await server.app.close().catch(() => {});
+  for (const dir of [...new Set(roots)]) removeTestDir(dir);
+});
+const yaz = (ad, deger) => console.log(`# OLCUM ${ad}: ${typeof deger === "string" ? deger : JSON.stringify(deger)}`);
+const gec = list => (list?.invoices || []).filter(row => String(row.issueDate || row.issue_date || "").startsWith("2026-12-28"));
+const workDirs = dataDir => {
+  const dir = path.join(dataDir, "devir-calisma");
+  return existsSync(dir) ? readdirSync(dir) : [];
+};
+
+async function akis(side, company) {
+  const api = side.api;
+  const job = await yenileBaslat(api, company);
+  const dataDir = path.dirname(side.server.app.config.dbPath);
+  yaz(`${company} oturum`, { id: job.id, state: job.state, sonGun: job.sonGun });
+  yaz(`${company} çalışma klasörleri (oturum)`, workDirs(dataDir));
+  const ted = await must("tedarikçi", api.post(oturumOf("/api/workspace/accounts", company, job), { name: "Geç Gelen Tedarikçi", type: "supplier" }));
+  await must("geç alış faturası", api.post(oturumOf("/api/workspace/invoices", company, job), { kind: "purchase", accountId: ted.id, number: "GEC-1", issueDate: "2026-12-28", lines: [{ name: "Malzeme", qty: 1, unitPrice: 500, discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true }));
+  const bitti = company === ROOT ? await bitir001(api, job) : await (async () => {
+    const r = await api.post(`/api/admin/devir/yenile/${job.id}/bitir`, {});
+    assert.equal(r.status, 200);
+    return yenileBekle(api, job.id);
+  })();
+  yaz(`${company} bitir state/asama`, { state: bitti.state, asama: bitti.asama, oturum: bitti.oturum, sonGun: bitti.sonGun });
+  yaz(`${company} nedenler sayısı (başlıktaki sayı)`, (bitti.nedenler || []).length);
+  yaz(`${company} nedenler`, (bitti.nedenler || []).map(n => ({ kod: n.kod, baslik: n.baslik, neOldu: n.neOldu, guvence: n.guvence, neYapmali: n.neYapmali })));
+  yaz(`${company} çalışma klasörleri (durmadan sonra)`, workDirs(dataDir));
+  yaz(`${company} bakım kipi`, (await must("bakım", api.get("/api/admin/maintenance"))).active);
+  yaz(`${company} arşiv satırı yenile`, (await renewStatus(api, company)).row?.yenile || null);
+  const adres = await api.get(oturumOf("/api/workspace/invoices?tab=purchase", company, job));
+  yaz(`${company} eski oturum adresi`, { status: adres.status, kod: adres.data?.code || "", adet: adres.status === 200 ? gec(adres.data).length : null });
+  const yeni = await api.post("/api/admin/devir/yenile", { company, gerekce: "Aralık düzeltmesi", uyari: true });
+  yaz(`${company} yeni Yenile açılışı`, { status: yeni.status, state: yeni.data?.state || "", baslik: yeni.data?.ileti?.baslik || yeni.data?.baslik || "" });
+  if (yeni.status === 200) {
+    const job2 = yeni.data.state === "oturum" ? yeni.data : await yenileBekle(api, yeni.data.id, item => item.state !== "running");
+    const liste = await api.get(oturumOf("/api/workspace/invoices?tab=purchase", company, job2));
+    yaz(`${company} yeni oturumda 28.12 faturası`, gec(liste.data).length);
+    await api.post(`/api/admin/devir/yenile/${job2.id}/vazgec`, {});
+  }
+  return bitti;
+}
+
+describe("son-mm1 taban ölçümü (t252-b2)", () => {
+  it("001: MM-1 akışı", async () => {
+    const { side } = await rootWithDevir({ now: NOW, track });
+    const bitti = await akis(side, ROOT);
+    assert.equal(bitti.state, "stopped");
+  });
+  it("002: MM-1 akışı", async () => {
+    const side = track(await boot({ now: NOW }));
+    const company = (await must("şirket 002", side.api.post("/api/companies", { name: "İkinci Şirket" }))).company.id;
+    await yenileVerisi(side.api, company);
+    const done = await takas(side.api, { company });
+    assert.equal(done.job.state, "done", JSON.stringify(done.job.nedenler || []).slice(0, 600));
+    const bitti = await akis(side, company);
+    assert.equal(bitti.state, "stopped");
+  });
+  it("olağan devir: ön denetim reddinin biçimi", async () => {
+    const side = track(await boot({ now: NOW }));
+    const api = side.api;
+    const c = (await must("cari", api.post("/api/workspace/accounts", { name: "Mahsupsuz Cari", type: "customer" }))).id;
+    await must("Aralık KDV'li satış", api.post("/api/workspace/invoices", { kind: "sale", accountId: c, issueDate: "2026-12-12", lines: [{ name: "Hizmet", qty: 1, unitPrice: 1000, discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true }));
+    const preview = await previewOf(api, { company: ROOT });
+    yaz("olağan ön izleme durdurur", (preview.result?.onDenetim?.durdurur || []).map(n => n.baslik));
+    const started = await api.post("/api/admin/devir/uygula", { company: ROOT, cutoff: "2026-12-31", option: "borc-alacak", previewId: preview.id });
+    yaz("olağan uygula reddi", { status: started.status, ozetBaslik: started.data?.ileti?.baslik || "", ozetNeOldu: started.data?.ileti?.neOldu || "", nedenlerUzunlugu: (started.data?.ileti?.nedenler || started.data?.nedenler || []).length });
+    assert.ok(started.status >= 400);
+  });
+});
