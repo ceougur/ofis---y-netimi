@@ -1,0 +1,138 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k40-21-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-03",
+ "bugun": "2027-03-15",
+ "aciklama": "2.5.2 bakım 40 (KARARLAR §52 Y40-4; S238 = A): kilit 31.12 → iade 10.01 → kilit kaldırılır (kart küçülür) → 16.01 iade iptali (kart AYNI taksitlere geri büyür) → 17.01 kilit yeniden (iadesiz cari). Ders 59: iptalde son taksite (337) QK3 15.02 1.000, QK2 15.03 1.000. Kurgu (KARARLAR §52 Y40-10): F 01.12.2026 900 (3 × 300; vade 01.02 / 01.03 / 01.04.2027); 'kart tahsilatı 300' dilde YOK → 10.12 bağsız 300 + eski borç D 11.12 (tahsilsiz kurguda D 01.11); iade 10.01.2027 F'ye bağlı. Beklenenler ELLE (§52 'Elle sayılar'), kâhin koşulmadan.",
+ "dayanak": "KARARLAR §52 Y40-4; §37 S238",
+ "adimlar": [
+  {
+   "id": "c-QK2",
+   "islem": "cari_ac",
+   "ad": "QK2",
+   "isim": "Kc40 QK2",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f-QK2",
+   "islem": "fatura",
+   "ad": "FQK2",
+   "cari": "QK2",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "t-QK2",
+   "islem": "tahsilat",
+   "cari": "QK2",
+   "tutar": "300",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "d-QK2",
+   "islem": "fatura",
+   "ad": "DQK2",
+   "cari": "QK2",
+   "tutar": "1000",
+   "tarih": "2026-12-11"
+  },
+  {
+   "id": "c-QK3",
+   "islem": "cari_ac",
+   "ad": "QK3",
+   "isim": "Kc40 QK3",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f-QK3",
+   "islem": "fatura",
+   "ad": "FQK3",
+   "cari": "QK3",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "d-QK3",
+   "islem": "fatura",
+   "ad": "DQK3",
+   "cari": "QK3",
+   "tutar": "1000",
+   "tarih": "2026-11-01"
+  },
+  {
+   "id": "kilit",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "i-QK2",
+   "islem": "iade",
+   "ad": "IQK2",
+   "fatura": "FQK2",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "i-QK3",
+   "islem": "iade",
+   "ad": "IQK3",
+   "fatura": "FQK3",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "kilit0",
+   "islem": "donem_kilitle",
+   "tarih": ""
+  },
+  {
+   "id": "x-QK2",
+   "islem": "fatura_iptal",
+   "fatura": "IQK2",
+   "tarih": "2027-01-16"
+  },
+  {
+   "id": "x-QK3",
+   "islem": "fatura_iptal",
+   "fatura": "IQK3",
+   "tarih": "2027-01-16"
+  },
+  {
+   "id": "kilit2",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "k1:cari:QK2:bakiye": 160000,
+  "k1:cari:QK2:gecikmis": 130000,
+  "k1:kart:fatura:FQK2:toplam": 90000,
+  "k1:kart:fatura:FQK2:kalan": 60000,
+  "k1:fatura:FQK2:acik": 60000,
+  "k1:fatura:DQK2:acik": 100000,
+  "k1:cari:QK3:bakiye": 190000,
+  "k1:cari:QK3:gecikmis": 160000,
+  "k1:kart:fatura:FQK3:toplam": 90000,
+  "k1:kart:fatura:FQK3:kalan": 90000,
+  "k1:fatura:FQK3:acik": 90000,
+  "k1:fatura:DQK3:acik": 100000,
+  "adim:i-QK2:durum": "ok",
+  "adim:x-QK2:durum": "ok",
+  "adim:i-QK3:durum": "ok",
+  "adim:x-QK3:durum": "ok"
+ }
+}
