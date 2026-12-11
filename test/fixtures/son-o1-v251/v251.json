@@ -1,0 +1,24 @@
+{
+  "kod": "v2.5.1",
+  "surum": 54,
+  "kimlikler": {
+    "M": "account-f4c41f42-0c41-412c-a076-960dad102514",
+    "T": "account-404f3c67-ea43-47ae-9be2-3a667861616b",
+    "kasimSatis": "invoice-26032d10-9777-4df1-9f12-d7ad873dcfd7",
+    "aralikSatis": "invoice-f4139169-22d0-45eb-a9d9-937b5852b8d5",
+    "aralikAlis": "invoice-76a896ae-1096-48a2-8252-50aafbd97156"
+  },
+  "mahsuplar": {
+    "2026-11": 20000,
+    "2026-12": 4000
+  },
+  "alisDurumu": "silindi (2.5.1 açık alışı satırıyla kaldırır)",
+  "sayilar": {
+    "accounts": 2,
+    "invoices": 2,
+    "invoice_lines": 2,
+    "vat_offsets": 2
+  },
+  "mutabakat": true,
+  "kirmizi": []
+}

@@ -1,0 +1,32 @@
+{
+  "ad": "son-o1-yeni-tum-Europe-Istanbul",
+  "komut": "node --test test/devir-son-o1-kdv-azalis-252.test.mjs",
+  "commit": "60c4dedf2822321afad9a31920b885d1d34ad4d3",
+  "dal": "worktree-agent-af7afc4102a1ec8ff",
+  "kirli": 1,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T04:06:52.914Z",
+  "sure_sn": 25.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 12,
+    "gecen": 12,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/son-o1/kanit/2026-12-11/son-o1-yeni-tum-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-af7afc4102a1ec8ff",
+  "ham_cikti_sha256": "841c9cf8d1ea0dfc3303fe2a929c731247c7a90514363d3dfa920f2b644e2052",
+  "ham_cikti_bayt": 7148
+}

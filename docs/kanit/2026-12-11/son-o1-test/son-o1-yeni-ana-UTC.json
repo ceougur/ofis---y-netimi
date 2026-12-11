@@ -1,0 +1,32 @@
+{
+  "ad": "son-o1-yeni-ana-UTC",
+  "komut": "node --test test/devir-son-o1-kdv-azalis-252.test.mjs",
+  "commit": "18821eca3e44f3593b05e9c918b221105c75c1c6",
+  "dal": "worktree-agent-af7afc4102a1ec8ff",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T04:00:28.931Z",
+  "sure_sn": 31.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 10,
+    "gecen": 10,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/son-o1/kanit/2026-12-11/son-o1-yeni-ana-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-af7afc4102a1ec8ff",
+  "ham_cikti_sha256": "202b9b04c44eb66db88b390a55e7fab07ac8e4cde1cfdca386e80de8b946bbab",
+  "ham_cikti_bayt": 5977
+}

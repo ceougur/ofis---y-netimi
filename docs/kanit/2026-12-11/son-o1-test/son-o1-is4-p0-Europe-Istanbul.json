@@ -1,0 +1,32 @@
+{
+  "ad": "son-o1-is4-p0-Europe-Istanbul",
+  "komut": "node --test test/birlesik-d-kdv-olgu-252.test.mjs test/c7b-kdv-donemi-250.test.mjs test/c7b-kdv-ozeti-donem-250.test.mjs test/c7b-kdv-s4-250.test.mjs test/ci-kapi-listesi.test.mjs test/devir-d3-ikinci.test.mjs test/devir-d3-ileti-tum.test.mjs test/devir-d3-ileti.test.mjs test/devir-d3-kural.test.mjs test/devir-d3-olgu.test.mjs test/devir-d3-stok.test.mjs test/devir-d3-uzman.test.mjs test/devir-d3-wa.test.mjs test/devir-d4a1-taban.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4a10-kdv-kapsam.test.mjs test/devir-d4a2-eksik-yol.test.mjs",
+  "commit": "c9de1893428ccba015c2e013eb9078b142ad1f34",
+  "dal": "worktree-agent-af7afc4102a1ec8ff",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T04:09:35.239Z",
+  "sure_sn": 17.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 107,
+    "gecen": 107,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/son-o1/kanit/2026-12-11/son-o1-is4-p0-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-af7afc4102a1ec8ff",
+  "ham_cikti_sha256": "ab1f59c8312bb5a62943296e12474fbaece8eddd087ad3df5e20457a1b0a8551",
+  "ham_cikti_bayt": 53040
+}
