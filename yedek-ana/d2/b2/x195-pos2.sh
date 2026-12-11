@@ -26,6 +26,8 @@ for eski, yeni in (("s195a-b19-kayit-stok-pos-devirli", "x195a-pos2-devirli"), (
             assert o["pos"] == "POS1" and o["tarih"] == "2026-12-01" and o["valor"] == "2027-01-20", o
             o["pos"] = "POS2"; n += 1
     assert n == 1, n
+    assert "POS2" not in s["poslar"], s["poslar"]
+    s["poslar"]["POS2"] = {"ad": "Ziraat POS 2", "banka": s["poslar"]["POS1"]["banka"]}
     s["ad"] = yeni
     s["aciklama"] = "GEÇİCİ (ana oturum, x195): " + s.get("aciklama", "") + " — P2 POS2'den (aynı gün tek oran)."
     json.dump(s, open(os.path.join(SEN, yeni + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
