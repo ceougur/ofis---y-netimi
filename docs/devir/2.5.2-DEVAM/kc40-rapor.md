@@ -61,6 +61,19 @@ SUS'a DÖNEN (yalnız yeni senaryolarda): k40-22 `k1:cari:PK3:gecikmis` (15.02),
 
 Not (ders 38 — kırmızının nedeni): 461 ve 466 elle tabloyu iki biçimde kırmızıya çevirir — d82'de değerle (SIR / SIP açık 300 → 0: artanın gittiği iade belgesi açığı kaybolur), k40'ta carinin gecikmişi tanımsız olur (artan düşünce açık kalemler bakiyeyi tutmaz → C16.4 susması). 467 k40-01 G'de kart Toplam 900 → 600 (beklenen neden) + C13.4 (11) susması. 468 SUS kümesinde: `elleYok` anahtarı yazılır (k40-22 PK3, k40-23 PK2 gecikmiş 1.300).
 
+## ANA YANIT (15:3x UTC) — öz test, yeni mutantlar, eski kâhin kırmızısı (ham çıktılar `docs/kanit/2026-12-11/kc40-*`, commit 00b185baa)
+| Koşu | TZ=UTC | TZ=Europe/Istanbul |
+|---|---|---|
+| Öz test (`oz-test.py` — elle tablolar + BÜTÜN mutantlar ≥ 200 + değişmez bölümleri) | `kc40-oz-test-utc-2` GEÇTİ 19135/19135, çıkış 0, ~6,5 dk | `kc40-oz-test-ist` GEÇTİ 19135/19135, çıkış 0, ~6,5 dk |
+| Yeni mutantlar 459–468 (`kc40-arac/yeni-mutant.py`; senaryo + alan + değer yazar) | `kc40-yeni-mutant-utc` 10/10 yakalandı, YAŞAYAN 0, çıkış 0 | `kc40-yeni-mutant-ist` 10/10, YAŞAYAN 0, çıkış 0 (çıktı UTC ile bayt bayt aynı) |
+| Eski kâhin (taban `t252-ud4586e-son` kopyası, değişiklikten ÖNCE alındı) yeni / değişen 26 senaryoda (`kc40-arac/kirmizi.py`) | `kc40-eski-kirmizi-utc` 26/26 KIRMIZI, çıkış 0 | `kc40-eski-kirmizi-ist` 26/26 KIRMIZI (UTC ile aynı) |
+
+- İlk UTC koşusu (`kc40-oz-test-utc`): 19112/19135 — 23 başarısız, HEPSİ öz testin G1 denetimi (§19 Y7-1: seriden numara alan belgeler senaryoda tarih sırasıyla); k40 üreticim adımları cari cari diziyordu. Adımlar engel (kilit / kontrol) bölümleri içinde tarihe göre kararlı sıralandı (`kc40-arac/sirala.py`), elle değerler değişmedi (aynı cari içinde sıra korunur; para tarih sırasıyla işlenir), ikinci koşu temiz.
+- Yaşayan mutant: YOK (öz test BÜTÜN mutantları ≥ 200 değerle / SUS kümesiyle yakaladı; "YAKALANMADI" satırı 0). 444 kaldırıldı (Y35-13 (b) SUS'u kural oldu). Önceki bakımların mutantları aynen yakalanıyor; 335 / 337 / 443 ayrıca k40'ta da kırmızı (335: E 15.03 6.000, AK3 / AK2 / UK2 1.300; 337: AI3 / AI2 / RK3 / QK3 / QK2 1.000; 443: kilitli kartlar Toplam 600 / 300).
+- Yeni mutantların kırmızısının nedeni (ders 38; ilk kırmızı alan): 459 LK2 15.01 gecikmiş 1.000 → 700 (iade bağsız: eski borcu kapatır); 460 LK3 15.02 1.000 → 1.300 (en yeni taksit kapanır); 461 d82 SIR açık 300 → 0 ve k40 LB2 gecikmiş tanımsız (artan düşünce kalemler bakiyeyi tutmaz); 462 UB2 kart Toplam 300 → 900 (kilit kalkınca küçülmez), d71 k2 KIK 600 → 900; 463 UB2 15.01 gecikmiş 700 → 100 (hayalet — sorunun ölçümü); 464 RB2 kart 900 → 300 (yeniden kilitte büyümez); 465 RK3 15.03 1.300 → 1.000, d71 k3 taksit satırları; 466 d82 SIP açık 300 → 0, AB2 gecikmiş tanımsız; 467 G kart 900 → 600 (+ C13.4 (11) susması); 468 k40-22 / k40-23 `elleYok` anahtarı yazıldı (1.300).
+- Eski kâhinde kırmızının nedeni (iki TZ aynı): kilitli / kilit değişen senaryolarda (k40-05 … k40-19, k40-22 / 23, d82 R) cari SUS — "C13.4 (11) … kilitten sonra kilitli dönemdeki faturaya bağlı iade … S-KLDK-2 (§47 Y35-13 (c))"; d71 k2 / d80 — "… kilit sonradan kaldırıldı / geri alındı — S-KLDK-2 (§47 Y35-13 (b))"; k40-01 G — geri ödenen iade C13.4 (11) Ç7b susması. KİLİTSİZ senaryolarda (k40-02 … k40-04, k40-20 / 21, k40-01 E) eski kâhinin gecikmiş / bakiye / fatura açığı değerleri YENİ İLE AYNI — kırmızı yalnız yeni görünen `kart:fatura:<F>:toplam / kalan` anahtarlarından (1.1'in kuralı tabanda zaten vardı — §36 Y24-4 / Y24-5; yorum tablosu Y40-1 "büyük kısmı zaten var"). Bu senaryolarda testin dişi 335 / 337 / 466 mutantlarıdır.
+
 ## SÜREN KOŞU
 - kc40-oz-test-utc-2: GEÇTİ 19135/19135, çıkış 0 (15:07–15:14 UTC). İlk koşu kc40-oz-test-utc: 23 başarısız (hepsi G1 — k40 adım sırası; düzeltildi)
-- kc40-oz-test-ist + kc40-yeni-mutant-ist — başlangıç 15:14 UTC — TZ=Europe/Istanbul
+- kc40-oz-test-ist GEÇTİ 19135/19135; yeni mutant ve eski kâhin koşuları iki TZ bitti (ANA YANIT bölümü)
+- SIRADAKİ: G3 (taban t252-ud4586e-son), rastgele bölüm, tam mutasyon (UTC)
