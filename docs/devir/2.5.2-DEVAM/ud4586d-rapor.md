@@ -4,7 +4,8 @@ Taban e8f58a955; görev metni docs/devir/2.5.2-DEVAM/ud4586d-istem.txt (c265affb
 
 ## SÜREN KOŞU
 - ud4586d-is3-p1 BİTTİ: 29 dosya 324 / 324 GEÇTİ (~2 dk); ud4586d-tarayici (ders 58, beş kaynak tarayıcı) 73 / 73 GEÇTİ
-- ud4586d-is3-p2 / -p3 (kalan 116 dosya, UTC, iki parça ≤ 15 dk) — başlangıç 11:48 UTC — kanıt docs/kanit/2026-12-11/ud4586d-is3-p2.*, -p3.*
+- ud4586d-is3-p2 BİTTİ: 58 dosya 594 / 594 GEÇTİ (~2,4 dk); ud4586d-is3-p3 BİTTİ: 58 dosya 682 / 682 GEÇTİ (~5,3 dk) — İş 3 listesinin TAMAMI (145 test dosyası + ud4586b/c/d) koşuldu
+- ud4586d-mut-n1..n4 (İş 4, UTC, ayrı kopya /root/destek-ortam/ud4586d/mut) — başlangıç 11:56 UTC — kanıt docs/kanit/2026-12-11/ud4586d-mut-*
 
 ## ANA YANIT (kod 69e9bd3b3, test 32acfe086; koşular 3fd2ff0e0 = kod + belge)
 ### B2 / K2 — her kilit eyleminde önce (e8f58a955) → sonra; sütunlar kart Toplam/Ödenen/Kalan · açık taksit · F · D · bakiye · gecikmiş (TL); UTC ve Europe/Istanbul AYNI
