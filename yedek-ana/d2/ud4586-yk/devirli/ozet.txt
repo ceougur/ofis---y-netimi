@@ -1,0 +1,44 @@
+10:21:20 BASLA yeni UTC (ddd2cab8c) yuk 0.16 0.96 1.24
+10:21:25 BITTI yeni UTC cikis 0
+    not ok 1 - B2 devirli ↔ devirsiz
+    # B2 {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"iadeBag":"invoice-9a65b17f-0d31-4c56-905e-c78080b0d97e"},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"iadeBag":""}}
+    not ok 2 - K2 devirli ↔ devirsiz
+    # K2 {"devirsiz":{"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","bakiye":130000,"gecikmis":100000,"iadeBag":"invoice-a8365bc4-43b8-430b-82fa-cee7e0413e4a"},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":130000,"gecikmis":70000,"iadeBag":""}}
+    # tests 2
+    # pass 0
+    # fail 2
+    # cancelled 0
+    # skipped 0
+10:21:25 BASLA yeni IST (ddd2cab8c) yuk 0.23 0.96 1.23
+10:21:30 BITTI yeni IST cikis 0
+    not ok 1 - B2 devirli ↔ devirsiz
+    # B2 {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"iadeBag":"invoice-a60f0765-64d0-426e-8d34-27688e094d6e"},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"iadeBag":""}}
+    not ok 2 - K2 devirli ↔ devirsiz
+    # K2 {"devirsiz":{"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","bakiye":130000,"gecikmis":100000,"iadeBag":"invoice-fa28b2a2-b4c5-4bd6-a2eb-3e715e993c53"},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":130000,"gecikmis":70000,"iadeBag":""}}
+    # tests 2
+    # pass 0
+    # fail 2
+    # cancelled 0
+    # skipped 0
+10:21:30 BASLA eski UTC (93335e958) yuk 0.77 1.06 1.27
+10:21:35 BITTI eski UTC cikis 0
+    not ok 1 - B2 devirli ↔ devirsiz
+    # B2 {"devirsiz":{"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","bakiye":70000,"gecikmis":40000,"iadeBag":"invoice-143db040-4099-41e3-a6d6-8591cadbee44"},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"iadeBag":""}}
+    ok 2 - K2 devirli ↔ devirsiz
+    # K2 {"devirsiz":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":130000,"gecikmis":70000,"iadeBag":"invoice-77428cfd-19d1-4a56-bf29-a598f1b3ea2c"},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":130000,"gecikmis":70000,"iadeBag":""}}
+    # tests 2
+    # pass 1
+    # fail 1
+    # cancelled 0
+    # skipped 0
+10:21:35 BASLA eski IST (93335e958) yuk 0.87 1.07 1.27
+10:21:40 BITTI eski IST cikis 0
+    not ok 1 - B2 devirli ↔ devirsiz
+    # B2 {"devirsiz":{"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","bakiye":70000,"gecikmis":40000,"iadeBag":"invoice-a69d0e5f-108d-4063-8d55-fa27d978720b"},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"iadeBag":""}}
+    ok 2 - K2 devirli ↔ devirsiz
+    # K2 {"devirsiz":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":130000,"gecikmis":70000,"iadeBag":"invoice-ab0bd11c-adde-41f1-ad3b-152630e62c12"},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":130000,"gecikmis":70000,"iadeBag":""}}
+    # tests 2
+    # pass 1
+    # fail 1
+    # cancelled 0
+    # skipped 0

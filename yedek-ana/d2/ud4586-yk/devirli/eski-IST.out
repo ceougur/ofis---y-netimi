@@ -1,0 +1,80 @@
+TAP version 13
+# (node:28787) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28787) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B2 devirli ↔ devirsiz
+not ok 1 - B2 devirli ↔ devirsiz
+  ---
+  duration_ms: 2352.754979
+  type: 'test'
+  location: '/tmp/claude-0/s/464153500745/scratchpad/ud4586-yk/dvr/devirli-yoklama.mjs:17:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    B2 devirli ↔ devirsiz: {"devirsiz":{"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","bakiye":70000,"gecikmis":40000,"iadeBag":"invoice-a69d0e5f-108d-4063-8d55-fa27d978720b"},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"iadeBag":""}}
+    + actual - expected
+    
+      {
+    +   acikTaksit: '2027-03-01:30000 2027-04-01:30000',
+    -   acikTaksit: '2027-04-01:30000',
+        bakiye: 70000,
+    +   gecikmis: 10000,
+    -   gecikmis: 40000,
+        kart: [
+    +     90000,
+    +     30000,
+          60000,
+    -     30000,
+    -     30000
+        ]
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    kart:
+      0: 60000
+      1: 30000
+      2: 30000
+    acikTaksit: '2027-04-01:30000'
+    bakiye: 70000
+    gecikmis: 40000
+  actual:
+    kart:
+      0: 90000
+      1: 30000
+      2: 60000
+    acikTaksit: '2027-03-01:30000 2027-04-01:30000'
+    bakiye: 70000
+    gecikmis: 10000
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/claude-0/s/464153500745/scratchpad/ud4586-yk/dvr/devirli-yoklama.mjs:47:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# B2 {"devirsiz":{"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","bakiye":70000,"gecikmis":40000,"iadeBag":"invoice-a69d0e5f-108d-4063-8d55-fa27d978720b"},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"iadeBag":""}}
+# (node:28787) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: K2 devirli ↔ devirsiz
+ok 2 - K2 devirli ↔ devirsiz
+  ---
+  duration_ms: 2106.188007
+  type: 'test'
+  ...
+# K2 {"devirsiz":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":130000,"gecikmis":70000,"iadeBag":"invoice-ab0bd11c-adde-41f1-ad3b-152630e62c12"},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":130000,"gecikmis":70000,"iadeBag":""}}
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4735.062581
+
+[kanit] başarısız testler (1):
+  ✖ B2 devirli ↔ devirsiz [/tmp/claude-0/s/464153500745/scratchpad/ud4586-yk/dvr/devirli-yoklama.mjs:17:50] — B2 devirli ↔ devirsiz: {"devirsiz":{"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","bakiye":70000,"gecikmis":40000,"iadeBag":"invoice-a69d0e5f-108d-4063-8d55-fa27d978720b"},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"iadeBag":""}} · + actual - expected · { (beklenen , gelen )
+
+[kanit] ud4586-dvr-eski-IST: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 93335e9 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5

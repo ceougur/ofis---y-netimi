@@ -1,0 +1,43 @@
+{
+  "ad": "ud4586-dvr-yeni-UTC",
+  "komut": "node --test /tmp/claude-0/s/464153500745/scratchpad/ud4586-yk/dvr/devirli-yoklama.mjs",
+  "commit": "ddd2cab8cf127f894d1469c8b3d9057f244ab2dd",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T10:21:20.828Z",
+  "sure_sn": 4.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 0,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "B2 devirli ↔ devirsiz",
+      "konum": "/tmp/claude-0/s/464153500745/scratchpad/ud4586-yk/dvr/devirli-yoklama.mjs:17:50",
+      "hata": "B2 devirli ↔ devirsiz: {\"devirsiz\":{\"kart\":[90000,90000,0],\"acikTaksit\":\"\",\"bakiye\":70000,\"gecikmis\":70000,\"iadeBag\":\"invoice-9a65b17f-0d31-4c56-905e-c78080b0d97e\"},\"devirli\":{\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bakiye\":70000,\"gecikmis\":10000,\"iadeBag\":\"\"}} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "K2 devirli ↔ devirsiz",
+      "konum": "/tmp/claude-0/s/464153500745/scratchpad/ud4586-yk/dvr/devirli-yoklama.mjs:17:50",
+      "hata": "K2 devirli ↔ devirsiz: {\"devirsiz\":{\"kart\":[90000,60000,30000],\"acikTaksit\":\"2027-04-01:30000\",\"bakiye\":130000,\"gecikmis\":100000,\"iadeBag\":\"invoice-a8365bc4-43b8-430b-82fa-cee7e0413e4a\"},\"devirli\":{\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bakiye\":130000,\"gecikmis\":70000,\"iadeBag\":\"\"}} · + actual - expected · { (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/ud4586-yk/devirli/2026-12-11/ud4586-dvr-yeni-UTC.log",
+  "klasor": "/root/destek-ortam/ana-yk/ud4586-yeni-ddd2cab8c",
+  "ham_cikti_sha256": "c7bf952d794f3fc0c8c547d3431e5da9dcba56d0443721c6faa9ebbd2597a4eb",
+  "ham_cikti_bayt": 4430
+}
