@@ -1,0 +1,32 @@
+{
+  "ad": "ud4586-yk-yeni-IST",
+  "komut": "node --test --test-concurrency=2 test/ud4586b-iade-kart-252.test.mjs",
+  "commit": "ddd2cab8cf127f894d1469c8b3d9057f244ab2dd",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T10:15:45.780Z",
+  "sure_sn": 8.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 13,
+    "gecen": 13,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/ud4586-yk/kanit/ddd2cab8c/2026-12-11/ud4586-yk-yeni-IST.log",
+  "klasor": "/root/destek-ortam/ana-yk/ud4586-yeni-ddd2cab8c",
+  "ham_cikti_sha256": "63960d10ecca8ae96dc3470fc11fb0d0d53a7150be1ae083a33208946c0e7815",
+  "ham_cikti_bayt": 12348
+}
