@@ -1,0 +1,62 @@
+{
+ "toplam": 167,
+ "farklar": [
+  {
+   "anahtar": "k1:kart:fatura:FLB2:toplam",
+   "beklenen": 90000,
+   "program": 0,
+   "etiket": "PLAN",
+   "kural": "S99 faturanın kendi kartı = fatura tutarı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:kart:fatura:FLB3:toplam",
+   "beklenen": 90000,
+   "program": 0,
+   "etiket": "PLAN",
+   "kural": "S99 faturanın kendi kartı = fatura tutarı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:kart:fatura:FLK1:toplam",
+   "beklenen": 90000,
+   "program": 60000,
+   "etiket": "PLAN",
+   "kural": "S99 faturanın kendi kartı = fatura tutarı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:kart:fatura:FLK2:toplam",
+   "beklenen": 90000,
+   "program": 60000,
+   "etiket": "PLAN",
+   "kural": "S99 faturanın kendi kartı = fatura tutarı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:kart:fatura:FLK3:toplam",
+   "beklenen": 90000,
+   "program": 60000,
+   "etiket": "PLAN",
+   "kural": "S99 faturanın kendi kartı = fatura tutarı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:kart:fatura:FLK4:toplam",
+   "beklenen": 90000,
+   "program": 60000,
+   "etiket": "PLAN",
+   "kural": "S99 faturanın kendi kartı = fatura tutarı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  }
+ ],
+ "bilinen": [],
+ "hatalar": [],
+ "yapimAsamasi": []
+}

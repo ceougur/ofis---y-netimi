@@ -4,3 +4,6 @@
 16:39:02 BİTTİ deney v251 UTC çıkış 0
  M test/bagimsiz/cari/kos.mjs
 ?? node_modules
+16:39:49 BİTTİ deney2 aday UTC çıkış 0
+16:39:54 BİTTİ deney2 v251 UTC çıkış 0
+16:40:30 BİTTİ esle-v251 UTC çıkış 0 ÖZET [2.5.0]: 30 senaryo, 4119 denetim, 134 fark (BULGU 106), 13 bilinen sınır (BILINEN.json; başarısız sayılmaz), 0 yapım aşaması (YAPIM-ASAMASI.json

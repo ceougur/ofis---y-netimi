@@ -1,0 +1,53 @@
+{
+ "toplam": 155,
+ "farklar": [
+  {
+   "anahtar": "k1:fatura:IAB3:acik",
+   "beklenen": 10000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)",
+   "sinif": "İNCELE",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:fatura:IAB3:gosterilen",
+   "beklenen": 10000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "İNCELE",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:fatura:IAB3:liste:gosterilen",
+   "beklenen": 10000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "İNCELE",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:kart:fatura:FAB2:toplam",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "BAŞ MİMAR",
+   "kural": "S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:kart:fatura:FAB3:toplam",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "BAŞ MİMAR",
+   "kural": "S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  }
+ ],
+ "bilinen": [],
+ "hatalar": [],
+ "yapimAsamasi": []
+}

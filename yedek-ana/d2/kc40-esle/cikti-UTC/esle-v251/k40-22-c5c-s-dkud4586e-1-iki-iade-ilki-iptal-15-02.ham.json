@@ -1,0 +1,436 @@
+{
+ "k1:cari:PK3:deleteBlock": "Bu carinin 4 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:PK2:deleteBlock": "Bu carinin 1 cari hareketi, 4 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:DPK3": {
+  "open": 1000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FPK3": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FPK2": {
+  "open": 300,
+  "status": "issued",
+  "payState": "installment"
+ },
+ "k1:fatura:DPK2": {
+  "open": 1000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:IPK3a": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k1:fatura:IPK2a": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k1:fatura:IPK3b": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:fatura:IPK2b": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-e6c6ff8b-a49f-46b3-b3d6-930c38d704f5",
+   "kind": "sale_return",
+   "kindLabel": "Satıştan İade Faturası",
+   "scenario": "sale_return",
+   "scenarioLabel": "Satıştan İade",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "IAD2027000000004",
+   "displayNo": "IAD2027000000004",
+   "internalNumber": true,
+   "ettn": "f773f348-782d-4f5b-9308-1e730e5d86d6",
+   "issueDate": "2027-01-12",
+   "issueTime": "09:00",
+   "accountId": "account-a5fe556d-5545-4960-b32a-59b186bfa466",
+   "accountName": "Kc40 PK2",
+   "accountRef": "2",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "IADE",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 300,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 300,
+   "tryNet": 300,
+   "tryVat": 0,
+   "tryPayable": 300,
+   "dueDate": "2027-01-12",
+   "planId": "",
+   "originalId": "invoice-988375e3-fcce-4e57-b739-1d024fab42d4",
+   "originalNumber": "FIS2026000000003",
+   "originalDate": "2026-12-01",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-02-15T09:00:00.530Z",
+   "payState": "return",
+   "payStateLabel": "İade",
+   "paid": 300,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-27b0a3d0-1431-401a-a0f7-69a12cef684b",
+     "date": "2026-12-01",
+     "label": "Fatura",
+     "note": "Satış Faturası FIS2026000000003",
+     "method": "",
+     "amount": 300,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:kart:fatura:FPK3": {
+  "status": "active",
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2027-02-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2027-04-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:fatura:FPK2": {
+  "status": "active",
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2027-02-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2027-04-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:takvim": [
+  {
+   "id": "plan|plan-4412731c-69d8-4d35-b75e-a15bd53b92b4|item-e5eecb38-3c81-4132-b451-5ddba1477e86",
+   "source": "plan",
+   "planId": "plan-4412731c-69d8-4d35-b75e-a15bd53b92b4",
+   "itemId": "item-e5eecb38-3c81-4132-b451-5ddba1477e86",
+   "person": "Kc40 PK3",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2027-02-01",
+   "dueText": "01.02.2027",
+   "amount": 300,
+   "partial": false,
+   "days": -14,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-ee8293b6-6719-47a6-aaaa-b59c010b436d",
+   "accountRef": "1",
+   "refNo": "1"
+  },
+  {
+   "id": "invoice|invoice-73df8422-9902-4f56-a633-6f8c1aabcaad",
+   "source": "invoice",
+   "invoiceId": "invoice-73df8422-9902-4f56-a633-6f8c1aabcaad",
+   "direction": "in",
+   "person": "Kc40 PK3",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-11-01",
+   "dueText": "01.11.2026",
+   "amount": 1000,
+   "partial": false,
+   "days": -106,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-98009c71-bfac-4e2d-b2ce-908740e9dced",
+   "source": "invoice",
+   "invoiceId": "invoice-98009c71-bfac-4e2d-b2ce-908740e9dced",
+   "direction": "in",
+   "person": "Kc40 PK2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000004",
+   "kind": "date",
+   "dueDate": "2026-12-11",
+   "dueText": "11.12.2026",
+   "amount": 1000,
+   "partial": false,
+   "days": -66,
+   "state": "overdue"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-4412731c-69d8-4d35-b75e-a15bd53b92b4|item-e5eecb38-3c81-4132-b451-5ddba1477e86",
+    "source": "plan",
+    "planId": "plan-4412731c-69d8-4d35-b75e-a15bd53b92b4",
+    "itemId": "item-e5eecb38-3c81-4132-b451-5ddba1477e86",
+    "person": "Kc40 PK3",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2027-02-01",
+    "dueText": "01.02.2027",
+    "amount": 300,
+    "partial": false,
+    "days": -14,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-ee8293b6-6719-47a6-aaaa-b59c010b436d",
+    "accountRef": "1",
+    "refNo": "1"
+   },
+   {
+    "id": "invoice|invoice-73df8422-9902-4f56-a633-6f8c1aabcaad",
+    "source": "invoice",
+    "invoiceId": "invoice-73df8422-9902-4f56-a633-6f8c1aabcaad",
+    "direction": "in",
+    "person": "Kc40 PK3",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-11-01",
+    "dueText": "01.11.2026",
+    "amount": 1000,
+    "partial": false,
+    "days": -106,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-98009c71-bfac-4e2d-b2ce-908740e9dced",
+    "source": "invoice",
+    "invoiceId": "invoice-98009c71-bfac-4e2d-b2ce-908740e9dced",
+    "direction": "in",
+    "person": "Kc40 PK2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000004",
+    "kind": "date",
+    "dueDate": "2026-12-11",
+    "dueText": "11.12.2026",
+    "amount": 1000,
+    "partial": false,
+    "days": -66,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-11-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001",
+   "party": "Kc40 PK3",
+   "phone": "",
+   "detail": "Fatura tarihi 01.11.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-73df8422-9902-4f56-a633-6f8c1aabcaad"
+   },
+   "days": -106,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-11",
+   "direction": "in",
+   "amount": 1000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "Kc40 PK2",
+   "phone": "",
+   "detail": "Fatura tarihi 11.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-98009c71-bfac-4e2d-b2ce-908740e9dced"
+   },
+   "days": -66,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-02-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Kc40 PK3",
+   "ref": {
+    "type": "plan",
+    "id": "plan-4412731c-69d8-4d35-b75e-a15bd53b92b4"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-ee8293b6-6719-47a6-aaaa-b59c010b436d",
+   "accountName": "Kc40 PK3",
+   "detail": "Kart 1",
+   "days": -14,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-04-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Kc40 PK2",
+   "ref": {
+    "type": "plan",
+    "id": "plan-b884bd83-0d78-4cc0-9981-f1e2523ebbe9"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-a5fe556d-5545-4960-b32a-59b186bfa466",
+   "accountName": "Kc40 PK2",
+   "detail": "Kart 2",
+   "days": 45,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-04-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Kc40 PK3",
+   "ref": {
+    "type": "plan",
+    "id": "plan-4412731c-69d8-4d35-b75e-a15bd53b92b4"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-ee8293b6-6719-47a6-aaaa-b59c010b436d",
+   "accountName": "Kc40 PK3",
+   "detail": "Kart 1",
+   "days": 45,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-11-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001",
+   "party": "Kc40 PK3",
+   "phone": "",
+   "detail": "Fatura tarihi 01.11.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-73df8422-9902-4f56-a633-6f8c1aabcaad"
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "direction": "in",
+   "amount": 1000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "Kc40 PK2",
+   "phone": "",
+   "detail": "Fatura tarihi 11.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-98009c71-bfac-4e2d-b2ce-908740e9dced"
+   }
+  },
+  {
+   "date": "2027-02-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Kc40 PK3",
+   "ref": {
+    "type": "plan",
+    "id": "plan-4412731c-69d8-4d35-b75e-a15bd53b92b4"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-ee8293b6-6719-47a6-aaaa-b59c010b436d",
+   "accountName": "Kc40 PK3"
+  }
+ ]
+}

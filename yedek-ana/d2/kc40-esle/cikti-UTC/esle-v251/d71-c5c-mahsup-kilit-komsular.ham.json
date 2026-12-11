@@ -1,0 +1,1580 @@
+{
+ "mahsup:m0m": {
+  "http": 200,
+  "offsetId": "offset-d3265040-dbec-456b-ab16-8596511475d5",
+  "satisAcik": 600
+ },
+ "mahsup:mm": {
+  "http": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz."
+  }
+ },
+ "k1:cari:M:deleteBlock": "Bu carinin 2 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:M0:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 mahsup var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:SK:deleteBlock": "Bu carinin 2 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:IK:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:EK:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:SS:deleteBlock": "Bu carinin 1 cari hareketi, 1 stok hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 2 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:MF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:SKF": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:IKF": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:EKF": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:SSF": {
+  "open": 0,
+  "ownOpen": 100,
+  "inPlan": 100,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:M0F": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:M0A": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:MF3": {
+  "open": 10000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:SKF2": {
+  "open": 300,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:MA": {
+  "open": 10000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:IKI": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-aa483d12-f51e-410f-8cd9-ccdd8d48cae9",
+   "kind": "sale_return",
+   "kindLabel": "Satıştan İade Faturası",
+   "scenario": "sale_return",
+   "scenarioLabel": "Satıştan İade",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "IAD2027000000001",
+   "displayNo": "IAD2027000000001",
+   "internalNumber": true,
+   "ettn": "7f76423a-8bf7-40e3-a57c-2c40d1cbf1f4",
+   "issueDate": "2027-01-10",
+   "issueTime": "09:00",
+   "accountId": "account-a439d55f-4733-402f-9321-e748366277af",
+   "accountName": "İlker S234 Kilit",
+   "accountRef": "4",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "IADE",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 300,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 300,
+   "tryNet": 300,
+   "tryVat": 0,
+   "tryPayable": 300,
+   "dueDate": "2027-01-10",
+   "planId": "",
+   "originalId": "invoice-b7ace65f-bc81-4995-8425-79e1ff749700",
+   "originalNumber": "FIS2026000000003",
+   "originalDate": "2026-12-01",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-15T09:00:00.718Z",
+   "payState": "return",
+   "payStateLabel": "İade",
+   "paid": 300,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-a6cdb70e-75a3-45ca-813a-0069cc09d099",
+     "date": "2026-12-01",
+     "label": "Fatura",
+     "note": "Satış Faturası FIS2026000000003",
+     "method": "",
+     "amount": 300,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:kart:KSK": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2027-02-01",
+    null,
+    200,
+    200
+   ],
+   [
+    "2027-03-01",
+    null,
+    200,
+    100
+   ],
+   [
+    "2027-04-01",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KIK": {
+  "status": "active",
+  "closedAt": null,
+  "total": 300,
+  "remaining": 300,
+  "items": [
+   [
+    "2027-03-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KSS": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 100,
+  "items": [
+   [
+    "2027-02-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2027-03-01",
+    null,
+    300,
+    200
+   ]
+  ]
+ },
+ "k1:kart:KSS2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 400,
+  "remaining": 400,
+  "items": [
+   [
+    "2027-03-01",
+    null,
+    200,
+    0
+   ],
+   [
+    "2027-04-01",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k1:takvim": [
+  {
+   "id": "invoice|invoice-118edce1-32a8-448c-995d-745dd686f5d4",
+   "source": "invoice",
+   "invoiceId": "invoice-118edce1-32a8-448c-995d-745dd686f5d4",
+   "direction": "in",
+   "person": "Mert Mahsup",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2027000000001",
+   "kind": "date",
+   "dueDate": "2027-01-02",
+   "dueText": "02.01.2027",
+   "amount": 600,
+   "partial": true,
+   "days": -13,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-e097eac3-4484-45f5-b0fa-d3db3ea25bb0",
+   "source": "invoice",
+   "invoiceId": "invoice-e097eac3-4484-45f5-b0fa-d3db3ea25bb0",
+   "direction": "in",
+   "person": "Selim S255 Kilit",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2027000000003",
+   "kind": "date",
+   "dueDate": "2027-01-05",
+   "dueText": "05.01.2027",
+   "amount": 300,
+   "partial": false,
+   "days": -10,
+   "state": "overdue"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-118edce1-32a8-448c-995d-745dd686f5d4",
+    "source": "invoice",
+    "invoiceId": "invoice-118edce1-32a8-448c-995d-745dd686f5d4",
+    "direction": "in",
+    "person": "Mert Mahsup",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2027000000001",
+    "kind": "date",
+    "dueDate": "2027-01-02",
+    "dueText": "02.01.2027",
+    "amount": 600,
+    "partial": true,
+    "days": -13,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-e097eac3-4484-45f5-b0fa-d3db3ea25bb0",
+    "source": "invoice",
+    "invoiceId": "invoice-e097eac3-4484-45f5-b0fa-d3db3ea25bb0",
+    "direction": "in",
+    "person": "Selim S255 Kilit",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2027000000003",
+    "kind": "date",
+    "dueDate": "2027-01-05",
+    "dueText": "05.01.2027",
+    "amount": 300,
+    "partial": false,
+    "days": -10,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2027-01-02",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000001 (kalan)",
+   "party": "Mert Mahsup",
+   "phone": "",
+   "detail": "Fatura tarihi 02.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-118edce1-32a8-448c-995d-745dd686f5d4"
+   },
+   "days": -13,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000003",
+   "party": "Selim S255 Kilit",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-e097eac3-4484-45f5-b0fa-d3db3ea25bb0"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "İlker S234 Kilit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-6c2ba31a-e708-4147-a829-505a8e40d8c3"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-a439d55f-4733-402f-9321-e748366277af",
+   "accountName": "İlker S234 Kilit",
+   "detail": "Kart 2",
+   "days": 45,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Selim S255 Kilit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-62bdaee6-d4ef-4fb2-a689-ad22e3cb3a09"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-7383c178-0d9e-4afc-ab3f-3a85fcb46a7b",
+   "accountName": "Selim S255 Kilit",
+   "detail": "Kart 1",
+   "days": 45,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Sinan Satış Kartı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-676fbbef-36a3-4449-8c44-9a5a2b77d639"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "3",
+   "accountId": "account-c1d6d302-67a2-4191-bb36-124041e5beb0",
+   "accountName": "Sinan Satış Kartı",
+   "detail": "Kart 3",
+   "days": 45,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Sinan Satış Kartı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2af2cf88-7a45-46ca-91d9-b6843a4f7beb"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-c1d6d302-67a2-4191-bb36-124041e5beb0",
+   "accountName": "Sinan Satış Kartı",
+   "detail": "Kart 4",
+   "days": 45,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-03-31",
+   "direction": "in",
+   "amount": 10000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Melek Mahsup Kilit",
+   "phone": "",
+   "detail": "mb · Kayıt 05.12.2026 · 10.000,00 TL",
+   "id": "account|aentry-aadb6c2d-477d-48b6-b0bb-c47a7c5c275b",
+   "entryId": "aentry-aadb6c2d-477d-48b6-b0bb-c47a7c5c275b",
+   "ref": {
+    "type": "account",
+    "id": "account-0d81dad3-85a1-4704-ab62-50f9e5cf31fc",
+    "entryId": "aentry-aadb6c2d-477d-48b6-b0bb-c47a7c5c275b"
+   },
+   "days": 75,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-04-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Selim S255 Kilit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-62bdaee6-d4ef-4fb2-a689-ad22e3cb3a09"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-7383c178-0d9e-4afc-ab3f-3a85fcb46a7b",
+   "accountName": "Selim S255 Kilit",
+   "detail": "Kart 1",
+   "days": 76,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-04-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Sinan Satış Kartı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2af2cf88-7a45-46ca-91d9-b6843a4f7beb"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-c1d6d302-67a2-4191-bb36-124041e5beb0",
+   "accountName": "Sinan Satış Kartı",
+   "detail": "Kart 4",
+   "days": 76,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2027-01-02",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000001 (kalan)",
+   "party": "Mert Mahsup",
+   "phone": "",
+   "detail": "Fatura tarihi 02.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-118edce1-32a8-448c-995d-745dd686f5d4"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000003",
+   "party": "Selim S255 Kilit",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-e097eac3-4484-45f5-b0fa-d3db3ea25bb0"
+   }
+  }
+ ],
+ "k2:cari:M:deleteBlock": "Bu carinin 2 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:M0:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 mahsup var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:SK:deleteBlock": "Bu carinin 2 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:IK:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:EK:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:SS:deleteBlock": "Bu carinin 1 cari hareketi, 1 stok hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 2 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:fatura:MF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:SKF": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k2:fatura:IKF": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k2:fatura:EKF": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:SSF": {
+  "open": 0,
+  "ownOpen": 100,
+  "inPlan": 100,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k2:fatura:M0F": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:M0A": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:MF3": {
+  "open": 10000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:SKF2": {
+  "open": 300,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:MA": {
+  "open": 10000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:IKI": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-aa483d12-f51e-410f-8cd9-ccdd8d48cae9",
+   "kind": "sale_return",
+   "kindLabel": "Satıştan İade Faturası",
+   "scenario": "sale_return",
+   "scenarioLabel": "Satıştan İade",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "IAD2027000000001",
+   "displayNo": "IAD2027000000001",
+   "internalNumber": true,
+   "ettn": "7f76423a-8bf7-40e3-a57c-2c40d1cbf1f4",
+   "issueDate": "2027-01-10",
+   "issueTime": "09:00",
+   "accountId": "account-a439d55f-4733-402f-9321-e748366277af",
+   "accountName": "İlker S234 Kilit",
+   "accountRef": "4",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "IADE",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 300,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 300,
+   "tryNet": 300,
+   "tryVat": 0,
+   "tryPayable": 300,
+   "dueDate": "2027-01-10",
+   "planId": "",
+   "originalId": "invoice-b7ace65f-bc81-4995-8425-79e1ff749700",
+   "originalNumber": "FIS2026000000003",
+   "originalDate": "2026-12-01",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-15T09:00:00.718Z",
+   "payState": "return",
+   "payStateLabel": "İade",
+   "paid": 300,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-a6cdb70e-75a3-45ca-813a-0069cc09d099",
+     "date": "2026-12-01",
+     "label": "Fatura",
+     "note": "Satış Faturası FIS2026000000003",
+     "method": "",
+     "amount": 300,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k2:kart:KSK": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2027-02-01",
+    null,
+    200,
+    200
+   ],
+   [
+    "2027-03-01",
+    null,
+    200,
+    100
+   ],
+   [
+    "2027-04-01",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k2:kart:KIK": {
+  "status": "active",
+  "closedAt": null,
+  "total": 300,
+  "remaining": 300,
+  "items": [
+   [
+    "2027-03-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k2:kart:KSS": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 100,
+  "items": [
+   [
+    "2027-02-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2027-03-01",
+    null,
+    300,
+    200
+   ]
+  ]
+ },
+ "k2:kart:KSS2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 400,
+  "remaining": 400,
+  "items": [
+   [
+    "2027-03-01",
+    null,
+    200,
+    0
+   ],
+   [
+    "2027-04-01",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k2:takvim": [
+  {
+   "id": "invoice|invoice-118edce1-32a8-448c-995d-745dd686f5d4",
+   "source": "invoice",
+   "invoiceId": "invoice-118edce1-32a8-448c-995d-745dd686f5d4",
+   "direction": "in",
+   "person": "Mert Mahsup",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2027000000001",
+   "kind": "date",
+   "dueDate": "2027-01-02",
+   "dueText": "02.01.2027",
+   "amount": 600,
+   "partial": true,
+   "days": -13,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-e097eac3-4484-45f5-b0fa-d3db3ea25bb0",
+   "source": "invoice",
+   "invoiceId": "invoice-e097eac3-4484-45f5-b0fa-d3db3ea25bb0",
+   "direction": "in",
+   "person": "Selim S255 Kilit",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2027000000003",
+   "kind": "date",
+   "dueDate": "2027-01-05",
+   "dueText": "05.01.2027",
+   "amount": 300,
+   "partial": false,
+   "days": -10,
+   "state": "overdue"
+  }
+ ],
+ "k2:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-118edce1-32a8-448c-995d-745dd686f5d4",
+    "source": "invoice",
+    "invoiceId": "invoice-118edce1-32a8-448c-995d-745dd686f5d4",
+    "direction": "in",
+    "person": "Mert Mahsup",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2027000000001",
+    "kind": "date",
+    "dueDate": "2027-01-02",
+    "dueText": "02.01.2027",
+    "amount": 600,
+    "partial": true,
+    "days": -13,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-e097eac3-4484-45f5-b0fa-d3db3ea25bb0",
+    "source": "invoice",
+    "invoiceId": "invoice-e097eac3-4484-45f5-b0fa-d3db3ea25bb0",
+    "direction": "in",
+    "person": "Selim S255 Kilit",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2027000000003",
+    "kind": "date",
+    "dueDate": "2027-01-05",
+    "dueText": "05.01.2027",
+    "amount": 300,
+    "partial": false,
+    "days": -10,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [
+  {
+   "date": "2027-01-02",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000001 (kalan)",
+   "party": "Mert Mahsup",
+   "phone": "",
+   "detail": "Fatura tarihi 02.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-118edce1-32a8-448c-995d-745dd686f5d4"
+   },
+   "days": -13,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000003",
+   "party": "Selim S255 Kilit",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-e097eac3-4484-45f5-b0fa-d3db3ea25bb0"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "İlker S234 Kilit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-6c2ba31a-e708-4147-a829-505a8e40d8c3"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-a439d55f-4733-402f-9321-e748366277af",
+   "accountName": "İlker S234 Kilit",
+   "detail": "Kart 2",
+   "days": 45,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Selim S255 Kilit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-62bdaee6-d4ef-4fb2-a689-ad22e3cb3a09"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-7383c178-0d9e-4afc-ab3f-3a85fcb46a7b",
+   "accountName": "Selim S255 Kilit",
+   "detail": "Kart 1",
+   "days": 45,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Sinan Satış Kartı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-676fbbef-36a3-4449-8c44-9a5a2b77d639"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "3",
+   "accountId": "account-c1d6d302-67a2-4191-bb36-124041e5beb0",
+   "accountName": "Sinan Satış Kartı",
+   "detail": "Kart 3",
+   "days": 45,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Sinan Satış Kartı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2af2cf88-7a45-46ca-91d9-b6843a4f7beb"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-c1d6d302-67a2-4191-bb36-124041e5beb0",
+   "accountName": "Sinan Satış Kartı",
+   "detail": "Kart 4",
+   "days": 45,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-03-31",
+   "direction": "in",
+   "amount": 10000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Melek Mahsup Kilit",
+   "phone": "",
+   "detail": "mb · Kayıt 05.12.2026 · 10.000,00 TL",
+   "id": "account|aentry-aadb6c2d-477d-48b6-b0bb-c47a7c5c275b",
+   "entryId": "aentry-aadb6c2d-477d-48b6-b0bb-c47a7c5c275b",
+   "ref": {
+    "type": "account",
+    "id": "account-0d81dad3-85a1-4704-ab62-50f9e5cf31fc",
+    "entryId": "aentry-aadb6c2d-477d-48b6-b0bb-c47a7c5c275b"
+   },
+   "days": 75,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-04-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Selim S255 Kilit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-62bdaee6-d4ef-4fb2-a689-ad22e3cb3a09"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-7383c178-0d9e-4afc-ab3f-3a85fcb46a7b",
+   "accountName": "Selim S255 Kilit",
+   "detail": "Kart 1",
+   "days": 76,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-04-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Sinan Satış Kartı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2af2cf88-7a45-46ca-91d9-b6843a4f7beb"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-c1d6d302-67a2-4191-bb36-124041e5beb0",
+   "accountName": "Sinan Satış Kartı",
+   "detail": "Kart 4",
+   "days": 76,
+   "state": "upcoming"
+  }
+ ],
+ "k2:projeksiyon": [
+  {
+   "date": "2027-01-02",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000001 (kalan)",
+   "party": "Mert Mahsup",
+   "phone": "",
+   "detail": "Fatura tarihi 02.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-118edce1-32a8-448c-995d-745dd686f5d4"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000003",
+   "party": "Selim S255 Kilit",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-e097eac3-4484-45f5-b0fa-d3db3ea25bb0"
+   }
+  }
+ ],
+ "k3:cari:M:deleteBlock": "Bu carinin 2 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:M0:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 mahsup var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:SK:deleteBlock": "Bu carinin 2 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:IK:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:EK:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:SS:deleteBlock": "Bu carinin 1 cari hareketi, 1 stok hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 2 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:fatura:MF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:SKF": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k3:fatura:IKF": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k3:fatura:EKF": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:SSF": {
+  "open": 0,
+  "ownOpen": 100,
+  "inPlan": 100,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k3:fatura:M0F": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:fatura:M0A": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:MF3": {
+  "open": 10000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:fatura:SKF2": {
+  "open": 300,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:fatura:MA": {
+  "open": 10000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:fatura:IKI": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k3:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-aa483d12-f51e-410f-8cd9-ccdd8d48cae9",
+   "kind": "sale_return",
+   "kindLabel": "Satıştan İade Faturası",
+   "scenario": "sale_return",
+   "scenarioLabel": "Satıştan İade",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "IAD2027000000001",
+   "displayNo": "IAD2027000000001",
+   "internalNumber": true,
+   "ettn": "7f76423a-8bf7-40e3-a57c-2c40d1cbf1f4",
+   "issueDate": "2027-01-10",
+   "issueTime": "09:00",
+   "accountId": "account-a439d55f-4733-402f-9321-e748366277af",
+   "accountName": "İlker S234 Kilit",
+   "accountRef": "4",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "IADE",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 300,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 300,
+   "tryNet": 300,
+   "tryVat": 0,
+   "tryPayable": 300,
+   "dueDate": "2027-01-10",
+   "planId": "",
+   "originalId": "invoice-b7ace65f-bc81-4995-8425-79e1ff749700",
+   "originalNumber": "FIS2026000000003",
+   "originalDate": "2026-12-01",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-15T09:00:00.718Z",
+   "payState": "return",
+   "payStateLabel": "İade",
+   "paid": 300,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-a6cdb70e-75a3-45ca-813a-0069cc09d099",
+     "date": "2026-12-01",
+     "label": "Fatura",
+     "note": "Satış Faturası FIS2026000000003",
+     "method": "",
+     "amount": 300,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k3:kart:KSK": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2027-02-01",
+    null,
+    200,
+    200
+   ],
+   [
+    "2027-03-01",
+    null,
+    200,
+    100
+   ],
+   [
+    "2027-04-01",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k3:kart:KIK": {
+  "status": "active",
+  "closedAt": null,
+  "total": 300,
+  "remaining": 300,
+  "items": [
+   [
+    "2027-03-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k3:kart:KSS": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 100,
+  "items": [
+   [
+    "2027-02-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2027-03-01",
+    null,
+    300,
+    200
+   ]
+  ]
+ },
+ "k3:kart:KSS2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 400,
+  "remaining": 400,
+  "items": [
+   [
+    "2027-03-01",
+    null,
+    200,
+    0
+   ],
+   [
+    "2027-04-01",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k3:takvim": [
+  {
+   "id": "invoice|invoice-118edce1-32a8-448c-995d-745dd686f5d4",
+   "source": "invoice",
+   "invoiceId": "invoice-118edce1-32a8-448c-995d-745dd686f5d4",
+   "direction": "in",
+   "person": "Mert Mahsup",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2027000000001",
+   "kind": "date",
+   "dueDate": "2027-01-02",
+   "dueText": "02.01.2027",
+   "amount": 600,
+   "partial": true,
+   "days": -13,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-e097eac3-4484-45f5-b0fa-d3db3ea25bb0",
+   "source": "invoice",
+   "invoiceId": "invoice-e097eac3-4484-45f5-b0fa-d3db3ea25bb0",
+   "direction": "in",
+   "person": "Selim S255 Kilit",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2027000000003",
+   "kind": "date",
+   "dueDate": "2027-01-05",
+   "dueText": "05.01.2027",
+   "amount": 300,
+   "partial": false,
+   "days": -10,
+   "state": "overdue"
+  }
+ ],
+ "k3:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-118edce1-32a8-448c-995d-745dd686f5d4",
+    "source": "invoice",
+    "invoiceId": "invoice-118edce1-32a8-448c-995d-745dd686f5d4",
+    "direction": "in",
+    "person": "Mert Mahsup",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2027000000001",
+    "kind": "date",
+    "dueDate": "2027-01-02",
+    "dueText": "02.01.2027",
+    "amount": 600,
+    "partial": true,
+    "days": -13,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-e097eac3-4484-45f5-b0fa-d3db3ea25bb0",
+    "source": "invoice",
+    "invoiceId": "invoice-e097eac3-4484-45f5-b0fa-d3db3ea25bb0",
+    "direction": "in",
+    "person": "Selim S255 Kilit",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2027000000003",
+    "kind": "date",
+    "dueDate": "2027-01-05",
+    "dueText": "05.01.2027",
+    "amount": 300,
+    "partial": false,
+    "days": -10,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k3:vadeTakip": [
+  {
+   "date": "2027-01-02",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000001 (kalan)",
+   "party": "Mert Mahsup",
+   "phone": "",
+   "detail": "Fatura tarihi 02.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-118edce1-32a8-448c-995d-745dd686f5d4"
+   },
+   "days": -13,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000003",
+   "party": "Selim S255 Kilit",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-e097eac3-4484-45f5-b0fa-d3db3ea25bb0"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "İlker S234 Kilit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-6c2ba31a-e708-4147-a829-505a8e40d8c3"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-a439d55f-4733-402f-9321-e748366277af",
+   "accountName": "İlker S234 Kilit",
+   "detail": "Kart 2",
+   "days": 45,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Selim S255 Kilit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-62bdaee6-d4ef-4fb2-a689-ad22e3cb3a09"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-7383c178-0d9e-4afc-ab3f-3a85fcb46a7b",
+   "accountName": "Selim S255 Kilit",
+   "detail": "Kart 1",
+   "days": 45,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Sinan Satış Kartı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-676fbbef-36a3-4449-8c44-9a5a2b77d639"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "3",
+   "accountId": "account-c1d6d302-67a2-4191-bb36-124041e5beb0",
+   "accountName": "Sinan Satış Kartı",
+   "detail": "Kart 3",
+   "days": 45,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Sinan Satış Kartı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2af2cf88-7a45-46ca-91d9-b6843a4f7beb"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-c1d6d302-67a2-4191-bb36-124041e5beb0",
+   "accountName": "Sinan Satış Kartı",
+   "detail": "Kart 4",
+   "days": 45,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-03-31",
+   "direction": "in",
+   "amount": 10000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Melek Mahsup Kilit",
+   "phone": "",
+   "detail": "mb · Kayıt 05.12.2026 · 10.000,00 TL",
+   "id": "account|aentry-aadb6c2d-477d-48b6-b0bb-c47a7c5c275b",
+   "entryId": "aentry-aadb6c2d-477d-48b6-b0bb-c47a7c5c275b",
+   "ref": {
+    "type": "account",
+    "id": "account-0d81dad3-85a1-4704-ab62-50f9e5cf31fc",
+    "entryId": "aentry-aadb6c2d-477d-48b6-b0bb-c47a7c5c275b"
+   },
+   "days": 75,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-04-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Selim S255 Kilit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-62bdaee6-d4ef-4fb2-a689-ad22e3cb3a09"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-7383c178-0d9e-4afc-ab3f-3a85fcb46a7b",
+   "accountName": "Selim S255 Kilit",
+   "detail": "Kart 1",
+   "days": 76,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-04-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Sinan Satış Kartı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2af2cf88-7a45-46ca-91d9-b6843a4f7beb"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-c1d6d302-67a2-4191-bb36-124041e5beb0",
+   "accountName": "Sinan Satış Kartı",
+   "detail": "Kart 4",
+   "days": 76,
+   "state": "upcoming"
+  }
+ ],
+ "k3:projeksiyon": [
+  {
+   "date": "2027-01-02",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000001 (kalan)",
+   "party": "Mert Mahsup",
+   "phone": "",
+   "detail": "Fatura tarihi 02.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-118edce1-32a8-448c-995d-745dd686f5d4"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000003",
+   "party": "Selim S255 Kilit",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-e097eac3-4484-45f5-b0fa-d3db3ea25bb0"
+   }
+  }
+ ]
+}

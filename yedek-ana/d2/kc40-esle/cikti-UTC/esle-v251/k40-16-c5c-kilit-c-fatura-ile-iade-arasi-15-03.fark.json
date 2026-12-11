@@ -1,0 +1,206 @@
+{
+ "toplam": 131,
+ "farklar": [
+  {
+   "anahtar": "adim:kt-M2:durum",
+   "beklenen": "ok",
+   "program": "ret",
+   "etiket": "KULLANICI",
+   "kural": "§29 Y18-1 S165 A / S118 B OKUMASI: avansla ödenmiş kısım ve para dışı pay kartın kendi kalanını küçültmez — tutar ≤ kalan, soru yok, kabul",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:cari:M:bakiye",
+   "beklenen": -10000,
+   "program": 60000,
+   "etiket": "PLAN",
+   "kural": "B1.1/B2.7 bakiye = borçlar − alacaklar",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:cari:M:gecikmis",
+   "beklenen": 0,
+   "program": 30000,
+   "etiket": "KULLANICI",
+   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:fatura:FM:acik",
+   "beklenen": 0,
+   "program": 60000,
+   "etiket": "AJAN",
+   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)",
+   "sinif": "İNCELE",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:fatura:FM:kartta",
+   "beklenen": 0,
+   "program": 60000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "§35 Y23-2 KAPSAM (b): gösterilen + kartların aldığı = kendi açık",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:fatura:IM:acik",
+   "beklenen": 10000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)",
+   "sinif": "İNCELE",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:fatura:IM:gosterilen",
+   "beklenen": 10000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "İNCELE",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:fatura:IM:liste:gosterilen",
+   "beklenen": 10000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "İNCELE",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:kart:KM:kalan",
+   "beklenen": 0,
+   "program": 60000,
+   "etiket": "KULLANICI",
+   "kural": "C13.4 · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:kart:KM:odenen",
+   "beklenen": 70000,
+   "program": 0,
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:kart:KM:taksit1:odenen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:kart:KM:taksit2:odenen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:kart:KM:taksit3:odenen",
+   "beklenen": 10000,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:kart:KM:toplam",
+   "beklenen": 90000,
+   "program": 60000,
+   "etiket": "PLAN",
+   "kural": "B1.3 kart tutarı = tablodaki kalan",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:kart:fatura:FUB2:toplam",
+   "beklenen": 90000,
+   "program": 0,
+   "etiket": "PLAN",
+   "kural": "S99 faturanın kendi kartı = fatura tutarı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:kart:fatura:FUK2:toplam",
+   "beklenen": 90000,
+   "program": 60000,
+   "etiket": "PLAN",
+   "kural": "S99 faturanın kendi kartı = fatura tutarı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:kart:fatura:FUK3:toplam",
+   "beklenen": 90000,
+   "program": 60000,
+   "etiket": "PLAN",
+   "kural": "S99 faturanın kendi kartı = fatura tutarı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:kart:fatura:FUK4:toplam",
+   "beklenen": 90000,
+   "program": 60000,
+   "etiket": "PLAN",
+   "kural": "S99 faturanın kendi kartı = fatura tutarı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:kasa",
+   "beklenen": 130000,
+   "program": 60000,
+   "etiket": "KULLANICI",
+   "kural": "B1.2 Kasa değişmez / tahsilatlar Kasa'da",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:kasaRapor:giris",
+   "beklenen": 70000,
+   "program": 0,
+   "etiket": "KULLANICI",
+   "kural": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:mizan:100",
+   "beklenen": 130000,
+   "program": 60000,
+   "etiket": "PLAN",
+   "kural": "B2.6 §3.11a yevmiye",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:mizan:120",
+   "beklenen": 410000,
+   "program": 480000,
+   "etiket": "PLAN",
+   "kural": "B2.6 §3.11a yevmiye",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  }
+ ],
+ "bilinen": [],
+ "hatalar": [],
+ "yapimAsamasi": []
+}

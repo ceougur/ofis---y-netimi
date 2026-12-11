@@ -1,0 +1,501 @@
+{
+ "kip": "2.5.0",
+ "ozet": [
+  {
+   "ad": "d54-c5-s234-acik-kart-iade",
+   "toplam": 353,
+   "fark": 0,
+   "bulgu": 0,
+   "bilinen": 0
+  },
+  {
+   "ad": "d58-c5-s246-s243-kendi-kart-duzenle",
+   "toplam": 243,
+   "fark": 0,
+   "bulgu": 0,
+   "bilinen": 0
+  },
+  {
+   "ad": "d59-c5-s249-s251-kendi-kart-azaltma-iadeli-duzenle",
+   "toplam": 226,
+   "fark": 0,
+   "bulgu": 0,
+   "bilinen": 0
+  },
+  {
+   "ad": "d71-c5c-mahsup-kilit-komsular",
+   "toplam": 363,
+   "fark": 25,
+   "bulgu": 14,
+   "bilinen": 10
+  },
+  {
+   "ad": "d8-c5-tanimsiz",
+   "toplam": 48,
+   "fark": 0,
+   "bulgu": 0,
+   "bilinen": 0
+  },
+  {
+   "ad": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi",
+   "toplam": 54,
+   "fark": 2,
+   "bulgu": 2,
+   "bilinen": 3
+  },
+  {
+   "ad": "k40-01-c5c-2b-s3-ornek-ve-geri-odenen-iade",
+   "toplam": 36,
+   "fark": 0,
+   "bulgu": 0,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-02-c5c-c7b-kilitsiz-iade-15-01",
+   "toplam": 116,
+   "fark": 5,
+   "bulgu": 2,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-03-c5c-c7b-kilitsiz-iade-15-02",
+   "toplam": 155,
+   "fark": 5,
+   "bulgu": 2,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-04-c5c-c7b-kilitsiz-iade-15-03",
+   "toplam": 155,
+   "fark": 5,
+   "bulgu": 2,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-05-c5c-kilitten-sonra-iade-15-01",
+   "toplam": 167,
+   "fark": 6,
+   "bulgu": 6,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-06-c5c-kilitten-sonra-iade-15-02",
+   "toplam": 167,
+   "fark": 6,
+   "bulgu": 6,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-07-c5c-kilitten-sonra-iade-15-03",
+   "toplam": 167,
+   "fark": 6,
+   "bulgu": 6,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-08-c5c-kilitten-sonra-iade-15-04",
+   "toplam": 167,
+   "fark": 6,
+   "bulgu": 6,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-09-c5c-kilit-a-kaldirilir-15-01",
+   "toplam": 129,
+   "fark": 1,
+   "bulgu": 1,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-10-c5c-kilit-a-kaldirilir-15-03",
+   "toplam": 130,
+   "fark": 1,
+   "bulgu": 1,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-11-c5c-kilit-a-kaldirilir-15-04",
+   "toplam": 130,
+   "fark": 1,
+   "bulgu": 1,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-12-c5c-kilit-b-faturadan-once-15-01",
+   "toplam": 129,
+   "fark": 1,
+   "bulgu": 1,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-13-c5c-kilit-b-faturadan-once-15-03",
+   "toplam": 130,
+   "fark": 1,
+   "bulgu": 1,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-14-c5c-kilit-b-faturadan-once-15-04",
+   "toplam": 130,
+   "fark": 1,
+   "bulgu": 1,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-15-c5c-kilit-c-fatura-ile-iade-arasi-15-01",
+   "toplam": 132,
+   "fark": 6,
+   "bulgu": 6,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03",
+   "toplam": 131,
+   "fark": 22,
+   "bulgu": 18,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04",
+   "toplam": 131,
+   "fark": 22,
+   "bulgu": 18,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-18-c5c-kilit-kaldir-yeniden-koy-15-02",
+   "toplam": 92,
+   "fark": 3,
+   "bulgu": 3,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-19-c5c-kilit-kaldir-yeniden-koy-15-03",
+   "toplam": 92,
+   "fark": 3,
+   "bulgu": 3,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-20-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-02",
+   "toplam": 56,
+   "fark": 0,
+   "bulgu": 0,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-21-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-03",
+   "toplam": 56,
+   "fark": 0,
+   "bulgu": 0,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-22-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-02",
+   "toplam": 68,
+   "fark": 2,
+   "bulgu": 2,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-23-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-03",
+   "toplam": 68,
+   "fark": 2,
+   "bulgu": 2,
+   "bilinen": 0
+  },
+  {
+   "ad": "k40-24-c5c-1-6-adayi-iadeden-sonra-bagsiz-tahsilat-kilit-kalkar",
+   "toplam": 98,
+   "fark": 2,
+   "bulgu": 2,
+   "bilinen": 0
+  }
+ ],
+ "oncekiKural": "2.4.9",
+ "degisen": [
+  {
+   "senaryo": "d54-c5-s234-acik-kart-iade",
+   "adet": 190
+  },
+  {
+   "senaryo": "d58-c5-s246-s243-kendi-kart-duzenle",
+   "adet": 132
+  },
+  {
+   "senaryo": "d59-c5-s249-s251-kendi-kart-azaltma-iadeli-duzenle",
+   "adet": 135
+  },
+  {
+   "senaryo": "d71-c5c-mahsup-kilit-komsular",
+   "adet": 199
+  },
+  {
+   "senaryo": "d8-c5-tanimsiz",
+   "adet": 27
+  },
+  {
+   "senaryo": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi",
+   "adet": 28
+  },
+  {
+   "senaryo": "k40-01-c5c-2b-s3-ornek-ve-geri-odenen-iade",
+   "adet": 20
+  },
+  {
+   "senaryo": "k40-02-c5c-c7b-kilitsiz-iade-15-01",
+   "adet": 75
+  },
+  {
+   "senaryo": "k40-03-c5c-c7b-kilitsiz-iade-15-02",
+   "adet": 96
+  },
+  {
+   "senaryo": "k40-04-c5c-c7b-kilitsiz-iade-15-03",
+   "adet": 96
+  },
+  {
+   "senaryo": "k40-05-c5c-kilitten-sonra-iade-15-01",
+   "adet": 106
+  },
+  {
+   "senaryo": "k40-06-c5c-kilitten-sonra-iade-15-02",
+   "adet": 106
+  },
+  {
+   "senaryo": "k40-07-c5c-kilitten-sonra-iade-15-03",
+   "adet": 106
+  },
+  {
+   "senaryo": "k40-08-c5c-kilitten-sonra-iade-15-04",
+   "adet": 106
+  },
+  {
+   "senaryo": "k40-09-c5c-kilit-a-kaldirilir-15-01",
+   "adet": 80
+  },
+  {
+   "senaryo": "k40-10-c5c-kilit-a-kaldirilir-15-03",
+   "adet": 87
+  },
+  {
+   "senaryo": "k40-11-c5c-kilit-a-kaldirilir-15-04",
+   "adet": 87
+  },
+  {
+   "senaryo": "k40-12-c5c-kilit-b-faturadan-once-15-01",
+   "adet": 80
+  },
+  {
+   "senaryo": "k40-13-c5c-kilit-b-faturadan-once-15-03",
+   "adet": 87
+  },
+  {
+   "senaryo": "k40-14-c5c-kilit-b-faturadan-once-15-04",
+   "adet": 87
+  },
+  {
+   "senaryo": "k40-15-c5c-kilit-c-fatura-ile-iade-arasi-15-01",
+   "adet": 79
+  },
+  {
+   "senaryo": "k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03",
+   "adet": 79
+  },
+  {
+   "senaryo": "k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04",
+   "adet": 79
+  },
+  {
+   "senaryo": "k40-18-c5c-kilit-kaldir-yeniden-koy-15-02",
+   "adet": 56
+  },
+  {
+   "senaryo": "k40-19-c5c-kilit-kaldir-yeniden-koy-15-03",
+   "adet": 56
+  },
+  {
+   "senaryo": "k40-20-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-02",
+   "adet": 23
+  },
+  {
+   "senaryo": "k40-21-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-03",
+   "adet": 23
+  },
+  {
+   "senaryo": "k40-22-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-02",
+   "adet": 35
+  },
+  {
+   "senaryo": "k40-23-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-03",
+   "adet": 35
+  },
+  {
+   "senaryo": "k40-24-c5c-1-6-adayi-iadeden-sonra-bagsiz-tahsilat-kilit-kalkar",
+   "adet": 48
+  }
+ ],
+ "farkSinifi": {
+  "ic": 102,
+  "ks9": 0,
+  "dis": 32
+ },
+ "genelToplam": 4119,
+ "genelFark": 134,
+ "okumaHatasi": 0,
+ "kacan": 0,
+ "bilinen": 13,
+ "bilinenKayitlar": [
+  {
+   "senaryo": "d71-c5c-mahsup-kilit-komsular",
+   "anahtar": "k1:kart:KIK:odenen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
+   "sinif": "BİLİNEN",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "senaryo": "d71-c5c-mahsup-kilit-komsular",
+   "anahtar": "k1:kart:KIK:taksit1:odenen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
+   "sinif": "BİLİNEN",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "senaryo": "d71-c5c-mahsup-kilit-komsular",
+   "anahtar": "k1:kart:KIK:taksit2:odenen",
+   "beklenen": 0,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
+   "sinif": "BİLİNEN",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "senaryo": "d71-c5c-mahsup-kilit-komsular",
+   "anahtar": "k1:kart:KIK:taksit3:odenen",
+   "beklenen": 0,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
+   "sinif": "BİLİNEN",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "senaryo": "d71-c5c-mahsup-kilit-komsular",
+   "anahtar": "k1:kart:KIK:toplam",
+   "beklenen": 90000,
+   "program": 30000,
+   "etiket": "PLAN",
+   "kural": "B1.3 kart tutarı = tablodaki kalan",
+   "sinif": "BİLİNEN",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "senaryo": "d71-c5c-mahsup-kilit-komsular",
+   "anahtar": "k3:kart:KIK:odenen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+   "sinif": "BİLİNEN",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "senaryo": "d71-c5c-mahsup-kilit-komsular",
+   "anahtar": "k3:kart:KIK:taksit1:odenen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+   "sinif": "BİLİNEN",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "senaryo": "d71-c5c-mahsup-kilit-komsular",
+   "anahtar": "k3:kart:KIK:taksit2:odenen",
+   "beklenen": 0,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+   "sinif": "BİLİNEN",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "senaryo": "d71-c5c-mahsup-kilit-komsular",
+   "anahtar": "k3:kart:KIK:taksit3:odenen",
+   "beklenen": 0,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+   "sinif": "BİLİNEN",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "senaryo": "d71-c5c-mahsup-kilit-komsular",
+   "anahtar": "k3:kart:KIK:toplam",
+   "beklenen": 90000,
+   "program": 30000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+   "sinif": "BİLİNEN",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "senaryo": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi",
+   "anahtar": "k1:fatura:SIP:acik",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)",
+   "sinif": "BİLİNEN",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ (liste başlığındaki 'kâhin doğru kalır' varsayımının istisnası)."
+  },
+  {
+   "senaryo": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi",
+   "anahtar": "k1:fatura:SIP:gosterilen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "BİLİNEN",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ (liste başlığındaki 'kâhin doğru kalır' varsayımının istisnası)."
+  },
+  {
+   "senaryo": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi",
+   "anahtar": "k1:fatura:SIP:liste:gosterilen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "AJAN",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "BİLİNEN",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ (liste başlığındaki 'kâhin doğru kalır' varsayımının istisnası)."
+  }
+ ],
+ "bilinenListesiHatalari": [],
+ "atlanan": [],
+ "gecersizDenetim": [],
+ "goIsareti": [],
+ "yapimAsamasi": 0,
+ "yapimAsamasiDenetim": 0,
+ "yapimAsamasiKayitlar": [],
+ "yapimAsamasiListesiHatalari": []
+}

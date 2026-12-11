@@ -1,0 +1,60 @@
+{
+ "kip": "2.5.0",
+ "ozet": [
+  {
+   "ad": "x1-kilit-sabit-kontrol",
+   "toplam": 131,
+   "fark": 2,
+   "bulgu": 2,
+   "bilinen": 0
+  },
+  {
+   "ad": "x2-kilit-sabit-tahsilat",
+   "toplam": 130,
+   "fark": 18,
+   "bulgu": 14,
+   "bilinen": 0
+  },
+  {
+   "ad": "x3-kilit-oneye-kontrol",
+   "toplam": 132,
+   "fark": 2,
+   "bulgu": 2,
+   "bilinen": 0
+  }
+ ],
+ "oncekiKural": "2.4.9",
+ "degisen": [
+  {
+   "senaryo": "x1-kilit-sabit-kontrol",
+   "adet": 79
+  },
+  {
+   "senaryo": "x2-kilit-sabit-tahsilat",
+   "adet": 79
+  },
+  {
+   "senaryo": "x3-kilit-oneye-kontrol",
+   "adet": 79
+  }
+ ],
+ "farkSinifi": {
+  "ic": 7,
+  "ks9": 0,
+  "dis": 15
+ },
+ "genelToplam": 393,
+ "genelFark": 22,
+ "okumaHatasi": 0,
+ "kacan": 0,
+ "bilinen": 0,
+ "bilinenKayitlar": [],
+ "bilinenListesiHatalari": [],
+ "atlanan": [],
+ "gecersizDenetim": [],
+ "goIsareti": [],
+ "yapimAsamasi": 0,
+ "yapimAsamasiDenetim": 0,
+ "yapimAsamasiKayitlar": [],
+ "yapimAsamasiListesiHatalari": []
+}
