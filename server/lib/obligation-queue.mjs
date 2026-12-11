@@ -936,6 +936,26 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   }
   const deferred = link => link.order === 3 && firstReturn.has(link.targetKey) && bornAt(link.from.line) > firstReturn.get(link.targetKey);
   const capped = new Set();
+  // 2.5.2 UD #4586 (yukarıdaki sıra 4 dalı): kuralına giren iadenin faturanın KENDİ kartına uzantısı — açık taksitler S2 sırasıyla (vade ↑, en eski taksit); her taksit AYRI kilit
+  // duyarlı bağ (1c'deki kart tahsilatının taksit bağı gibi): ilk geçişte kartın BÜTÜN taksitleri ölçüme yazılır, sınırlı geçişte bağ taksitin kilit anındaki açığını aşmaz (linkCap —
+  // kilit anında bağsız tahsilatın kapattığı taksit yerinde kalır; S-T4-1 = A, S-KLDK-2 = A); sınırla kesilen pay bağsız dağılır (lockFreed). Artan bağsız (K1: en eski açık borç).
+  // Faturanın kendi kartı yoksa (kapsayan Mevcut Borç kartı — S-KLDK-2 = A) uzantı YOK; carinin başka hiçbir kartına uzanmaz.
+  const ownReturnLinks = (link, target, lock) => {
+    const card = cards.get(byId.get(target.invoiceId)?.planId || "");
+    if (!card || card.kind !== "own" || card.invoiceId !== target.invoiceId) return;
+    const ordered = [...card.installments].sort(s2);
+    if (!lockCaps) for (const inst of ordered) lockLinks.push({ id: `${link.id}:${inst.key}`, targetKey: inst.key, lock });
+    for (const inst of ordered) {
+      if (!(link.from.left > 0)) break;
+      const free = Math.min(inst.left, link.from.left);
+      if (!(free > 0)) continue;
+      const id = `${link.id}:${inst.key}`;
+      const take = lockCaps?.has(id) ? Math.min(free, linkCap({ id }, inst)) : free;
+      close(inst, link.from, take, "linked");
+      lockTook(id, inst, take);
+      if (take < free) link.from.lockFreed = true;
+    }
+  };
   const invoiceLinks = (order, { late = false } = {}) => {
     for (const link of linkList) {
       if (link.order !== order) continue;
@@ -961,6 +981,11 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       close(target, link.from, take, "linked");
       lockTook(link.id, target, take);
       if (take < avail) link.from.lockFreed = true; // karar (3): kilitli dönemde bağsız kapanmış hedef açılmaz, bağın o kısmı bağsız dağılır
+      // 2.5.2 UD #4586 — S-UD4586-1 = A (KULLANICI 11.12.2026 ~06:50 UTC, AYNEN: "önerin uygun ...") + S-KS35-2 = A ("iade L itibarıyla açık kısmı en eski taksitten kapatır"): kuralına
+      // giren iade (işaretli — returnBondGate işaret 1 → writeLock yok; asıl fatura ≤ L; güncel kilit zinciri — yukarıdaki `lock`) faturanın kalemi kapandıktan sonra faturanın KENDİ
+      // kartının açık taksitlerini kapatır (ownReturnLinks). Kart küçülmediği için (routes/invoices.mjs ownTarget) iadenin kart kısmı kaleme sığmıyordu: müşterinin daha eski açık
+      // borcu varsa önce o kapanıyor, faturada hayalet açık taksit kalıyordu (K2: gecikmiş 1.000 → 700; B2: 700 → 400).
+      if (order === 4 && lock && target.date <= lock && link.writeLock === undefined) ownReturnLinks(link, target, lock);
       // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d) (karar 28 = A "program bunu KAYITTA yazar"): faturaya bağlı ödemenin (sıra 3) kilit sınırıyla KESİLEN kısmı hem ödeme satırında hem bağlanan
       // faturada izlenir (yalnız sınırlı geçişte — ölçüm geçişi bağı serbest bırakır; kesinti = alabileceği − aldığı).
       if (order === 3 && take < avail && lockCaps?.get(link.id) !== null && lockCaps?.has(link.id)) {
