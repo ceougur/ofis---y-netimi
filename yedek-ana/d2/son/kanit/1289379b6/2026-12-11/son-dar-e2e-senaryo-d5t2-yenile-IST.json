@@ -1,0 +1,32 @@
+{
+  "ad": "son-dar-e2e-senaryo-d5t2-yenile-IST",
+  "komut": "env EKRAN_DIR=/root/destek-ortam/ana-yk/tmp-son-dar/ekran-senaryo-d5t2-yenile-IST node test/e2e/senaryo-d5t2-yenile.mjs",
+  "commit": "1289379b600d59293507fee9a8bbd553c8e00aaf",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T04:47:40.641Z",
+  "sure_sn": 39.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 75,
+    "gecen": 75,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/son/kanit/1289379b6/2026-12-11/son-dar-e2e-senaryo-d5t2-yenile-IST.log",
+  "klasor": "/root/destek-ortam/ana-yk/aday",
+  "ham_cikti_sha256": "b6d6ebbe925035e1b931bc1031106a19395919ca7c7c2199db4ae0333b937248",
+  "ham_cikti_bayt": 5787
+}
