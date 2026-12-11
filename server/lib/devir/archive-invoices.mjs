@@ -113,6 +113,33 @@ export function archiveReturnCandidates(entry, { kind, accountId = "", invoiceSq
   );
 }
 
+/**
+ * 2.5.2 UD #4586 — BM-UD4586-DVR-1 = A (BAŞ MİMAR KARARI 11.12.2026 10:25 UTC; S-UD4586-1 = A, S-KS35-2 = A — devirli = devirsiz): tek borç sırasının (lib/obligation-queue.mjs) arşiv
+ * başvurulu satış iadesini asıl faturasına ve faturanın yeni yıla taşınan KENDİ kartına bağlaması için TOPLU okuma (kuyruk saf işlevdir; girdi kurucusu lib/obligation-input.mjs
+ * obligationExtras çağırır). Devirli dosyada iadenin `original_id`'si devrin biçimindedir ('' ya da devir kalemi) ve faturanın kendi kartının `invoice_id`'si devirde '' yapılmıştır;
+ * ikisinin de karşılığı archive_refs'tedir (iade: src_table 'invoices' / field 'original_id' — routes writeReturnArchiveRef ya da apply 9b; kart: 'plans' / 'invoice_id' — apply).
+ * Dönüş: { returns: Map(iade → { id: arşivdeki fatura, date: faturanın günü }), cards: Map(arşivdeki fatura → kart) } ya da null (başvurulu satış iadesi yoksa — devirsiz dosyada
+ * tablo boş: tek sorgu, ikinci sorgu YOK). accountId verilirse yalnız o carinin (idx_archive_refs_src ile); verilmezse bütün cariler (iki sorgu; cari başına sorgu yok — ders 47).
+ */
+export function archiveReturnLinksOf(store, accountId = null) {
+  let rows;
+  try {
+    rows = accountId
+      ? store.all("SELECT r.src_id AS returnId, r.archive_id AS archiveId, r.doc_date AS date FROM invoices i JOIN archive_refs r ON r.src_table = 'invoices' AND r.src_id = i.id AND r.field = 'original_id' WHERE i.account_id = ? AND i.kind = 'sale_return' AND r.archive_id <> ''", accountId)
+      : store.all("SELECT r.src_id AS returnId, r.archive_id AS archiveId, r.doc_date AS date FROM archive_refs r JOIN invoices i ON i.id = r.src_id AND i.kind = 'sale_return' WHERE r.src_table = 'invoices' AND r.field = 'original_id' AND r.archive_id <> ''");
+  } catch {
+    return null; // archive_refs yoksa (göç öncesi kopya)
+  }
+  if (!rows.length) return null;
+  const returns = new Map(rows.map(row => [row.returnId, { id: row.archiveId, date: String(row.date || "") }]));
+  const wanted = new Set(rows.map(row => row.archiveId));
+  const cardRows = accountId
+    ? store.all("SELECT r.src_id AS planId, r.archive_id AS archiveId FROM plans p JOIN archive_refs r ON r.src_table = 'plans' AND r.src_id = p.id AND r.field = 'invoice_id' WHERE p.account_id = ? AND p.deleted_at IS NULL AND r.archive_id <> ''", accountId)
+    : store.all("SELECT r.src_id AS planId, r.archive_id AS archiveId FROM archive_refs r JOIN plans p ON p.id = r.src_id AND p.deleted_at IS NULL WHERE r.src_table = 'plans' AND r.field = 'invoice_id' AND r.archive_id <> ''");
+  const cards = new Map(cardRows.filter(row => wanted.has(row.archiveId)).map(row => [row.archiveId, row.planId]));
+  return { returns, cards };
+}
+
 // 2.5.2 KTA-IADE (b): kullanıcının iadesinin arşivdeki asıl faturaya başvurusu (archive_refs; lib/devir/apply.mjs 9b ile aynı sütunlar). Çağıran: routes/invoices.mjs (aynı işlemin
 // içinde, belge yazıldıktan sonra; tablo yoksa çağırmaz). Satır KULLANICININ iadesine aittir, devrin değil: devir_run = '' (kimlik `kullanici:invoices:<iade>:original_id`) — Devri
 // Yenile önceki devrin satırlarını (devir_run = önceki çalışma) siler; devrin biçimiyle yazılsaydı Yenile'den sonra asıl fatura künyesi kaybolurdu. Burada (lib/devir/) çünkü devir

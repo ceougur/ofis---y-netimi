@@ -10,6 +10,7 @@ import { doubtfulState } from "./bank/doubtful.mjs";
 import { dayText } from "./plans.mjs";
 import { createAccountLines } from "./account-lines.mjs";
 import { keptDueSql } from "./accounts.mjs";
+import { archiveReturnLinksOf } from "./devir/archive-invoices.mjs";
 
 /**
  * 2.5.2 KİLİT PAKETİ TUR 3 (rapor §1 satır 1 — G1, ders 10): Dönem Kilidi'nin tek borç sırasına giren durumu — denetim izi (sayı / son satır) + ayarın kendisi (güncel kilit; iz kaybında da).
@@ -186,7 +187,7 @@ export function createObligationInput({ store }) {
       if (row.expectedDate) promises.set(row.id, row.expectedDate);
     }
     const lockAt = lockResolver();
-    return { schedules, dueDates, promises, doubtful: doubtful || doubtfulRecordsOf(accountId ? [accountId] : null), lockAt, linkTimes: lockAt.active ? linkTimesOf(accountId) : new Map(), linkMoments: lockAt.active ? chequeLinkMoments(accountId) : new Map(), lockNow: lockNowOf(), posRefunds: posRefundsOf(accountId), devirPayments: devirPaymentsOf(accountId), devirDoubtful: devirDoubtfulOf(accountId) };
+    return { schedules, dueDates, promises, doubtful: doubtful || doubtfulRecordsOf(accountId ? [accountId] : null), lockAt, linkTimes: lockAt.active ? linkTimesOf(accountId) : new Map(), linkMoments: lockAt.active ? chequeLinkMoments(accountId) : new Map(), lockNow: lockNowOf(), posRefunds: posRefundsOf(accountId), devirPayments: devirPaymentsOf(accountId), devirDoubtful: devirDoubtfulOf(accountId), archiveReturns: archiveReturnLinksOf(store, accountId) };
   }
   // 2.5.2 D4a TUR 6 — BM-6 (göç 62; BAŞ MİMAR KARARI BM-D4A3-1 (2) = B): devrin ÖDEME rolündeki açık kalemleri (account_entries.devir_role = 'odeme'; yalnız devir uygulayıcısı yazar).
   // Devirsiz dosyada küme boş (kısmi dizin; tek satırlık okuma). Sütun yoksa (göç öncesi kopya) boş küme.
@@ -326,7 +327,7 @@ export function createObligationInput({ store }) {
       return line;
     });
   };
-  const withExtras = (input, extras, accountId) => ({ ...input, lines: devirPaymentLines(input.lines, extras.devirPayments, extras.dueDates, extras.devirDoubtful), schedules: extras.schedules, dueDates: extras.dueDates, promises: extras.promises, doubtfulRecords: extras.doubtful.get(accountId) || [], lockAt: extras.lockAt, linkTimes: extras.linkTimes, linkMoments: extras.linkMoments, lockNow: extras.lockNow, posRefunds: extras.posRefunds });
+  const withExtras = (input, extras, accountId) => ({ ...input, lines: devirPaymentLines(input.lines, extras.devirPayments, extras.dueDates, extras.devirDoubtful), schedules: extras.schedules, dueDates: extras.dueDates, promises: extras.promises, doubtfulRecords: extras.doubtful.get(accountId) || [], lockAt: extras.lockAt, linkTimes: extras.linkTimes, linkMoments: extras.linkMoments, lockNow: extras.lockNow, posRefunds: extras.posRefunds, archiveReturns: extras.archiveReturns || null });
   // Bir carinin kapama girdisi (tek carili yol): carinin defteri + faturaları + bağlar (paymentStates ve entryStates aynı kuralla).
   // withDue (2.5.0 İzleyen tur 2, §20.2): kapama defterinin kapsam seçimi (lib/cover-scope.mjs) elle borcun Vade Tarihi'ni de okur — kuyruk girdisi dueDates'i ekten (withExtras) alır;
   // kapama defteri tek başına kurulurken (routes/invoices.mjs settledFor) carinin vadeli elle satırları burada okunur (obligationExtras'ın tek cari sorgusunun vade kısmı).

@@ -2917,6 +2917,17 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       }
       // 2.5.2 KTA-IADE (b): arşivdeki asıl faturanın başvurusu (devrin biçimi; aynı işlemde).
       writeArchiveRef(invoiceId, doc.original, stamp);
+      // 2.5.2 UD #4586 — BM-UD4586-DVR-1 = A (BAŞ MİMAR KARARI 11.12.2026 10:25 UTC; S-UD4586-1 = A, S-KS35-2 = A — devirli = devirsiz): arşivdeki faturaya satıştan iadenin İŞARETİ.
+      // retarget arşivdeki faturada çalışmaz (asıl fatura canlı dosyada yok — coverState null) → işaret hiç yazılmıyordu; tek borç sırası işaretsiz satış iadesini kural dışı sayıyor
+      // (S-KTA2-1 = B dalı), iade faturanın yeni yıla taşınan KENDİ kartını kapatmıyordu. Ölçü retarget ile AYNI (kopya yok): yeni iade → yazım anındaki kilit (underLock, asıl faturanın
+      // günü = arşivdeki fatura); Düzenle → ESKİ belgenin işareti (S-K4B4-1 = A; yoksa yazılmaz).
+      if (doc.kind === "sale_return" && doc.original?.archived) {
+        const mark = edit ? lockMarkOf(edit.paymentJson) : underLock(bondLockNow(), String(doc.original.issueDate || ""), doc.date);
+        if (mark !== null) {
+          const payment = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", invoiceId)?.j, {});
+          if (payment[LOCK_AWARE] !== mark) store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify({ ...payment, [LOCK_AWARE]: mark }), invoiceId);
+        }
+      }
       if (later) store.run("UPDATE invoices SET e_status = 'waiting', e_profile = ? WHERE id = ?", doc.profile, invoiceId);
       // Kalemler ve stok hareketleri.
       const what = `${meta.label} ${number || "(gönderilecek)"}`;
