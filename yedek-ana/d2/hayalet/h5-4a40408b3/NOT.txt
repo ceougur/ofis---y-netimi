@@ -1,0 +1,1 @@
+NOT (11.12.2026 12:3x UTC, ana oturum): koşucu betiğin çıktı klasörü adı (h3-) yeniden adlandırılmadığı için hayalet5'in ham çıktısı ve özet satırları h3-4a40408b3/ klasörüne yazıldı (12:28:03–12:28:08 UTC, iki TZ 2/2, çıkış 0); aynı dosyalar buraya KOPYALANDI. BEKLENEN.txt bu klasörde 12:27:46 UTC'de, koşudan (12:28:03) ÖNCE yazıldı (stat).
