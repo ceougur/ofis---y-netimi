@@ -148,3 +148,5 @@ docs/devir/2.5.2-DEVAM/dk-son-istem.txt; docs/2.5.2-IS-LISTESI.md (B / C / D sat
 `git diff t252-s7-d..t252-b2 -- . ':!docs'` (server/lib/devir/{apply,plan,plan-reader,preflight,renew,integrity}.mjs, server/lib/obligation-queue.mjs, server/lib/report-center.mjs, server/routes/invoices.mjs, bank-post-izinli.json, test/** yeni / değişen dosyalar, test/bagimsiz/cari/kos.mjs, BILINEN.json, YAPIM-ASAMASI.json, test/bagimsiz/muhasebe-surucu/{gerileme.py,karsilastir.py,siniflama.json});
 okuma için server/routes/{overview,tax}.mjs ilgili satırları, test/fixtures/{devir-d4b2-ortak,d4c2-yenile-ortak,d4c3-ortak,devir-d4c1-ortak,devir-d4a-yeni-yil,devir-d4b1-ortak}.mjs, test/banka-210-ortak.mjs, test/banka-220-pos-ortak.mjs;
 kendi klasörlerim docs/kanit/2026-12-10/dk-son/ ve /root/destek-ortam/dk-son/; /root/destek-ortam/yuk-kilit.sh, pw-1194 (yalnız kullanım). Yasaklı dosyalar okunmadı.
+
+TEMİZLİK: /root/destek-ortam/dk-son/oncesi kaldırıldı (git worktree remove). /root/destek-ortam/dk-son/eski (t252-s7-d) KALDI — içine (j) için kopyalanan 8 test dosyası var, force yasak; ana oturum `git worktree remove --force` ya da elle silebilir (tam yol yalnız bu).
