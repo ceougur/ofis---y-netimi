@@ -7759,3 +7759,32 @@ F 01.12.2026 900 (3 × 300; vade 01.02 / 01.03 / 01.04.2027), iade 10.01.2027. "
 - "Yeniden konmada kartı büyütmeyen" (S-UD4586-4 B) → K3 kart 600 (A 900); "geri gelen tutarı son taksite yazan" → K3 15.03 1.000 (A 1.300).
 - Kilitsiz: 335 (son taksitten — var), 337 (iptalde son taksite — var), "fazlasını kartta borç bırakan" (fazla avans olmaz) → B2 1.000 (A 700); "parası geri verilen iadede kart küçülür" → kart 600.
 - 1.6 SUS'unun mutantı (SUS yok — A değerle): `elleYok` ile. 444 (Y35-13 (b) SUS yok) KALKAR (SUS kural oldu — bakım 39'daki 454 gibi).
+
+### Kod sırasında netleşen (bakım 40; yorum tablosu DEĞİŞMEDİ — ders 40)
+- Mutant numaraları kesinleşti: 459 iadeyi kendi kartına bağlamaz, bağsız dağıtır · 460 taksitleri en YENİDEN kapatır · 461 artan (açığı aşan kısım) hedeften düşer, avans olmaz · 462 kilit kalkınca kart
+  kilitteki hâlinde kalır, iade kartı kapatmayı sürdürür (S-UD4586-3 C / "B (i)") · 463 kilit kalkınca hayalet — kart küçülmez, iade bağsız olur (sorunun ölçülen yanlışı) · 464 yeniden konmada kart büyümez
+  (S-UD4586-4 B) · 465 yeniden konmada geri gelen tutar SON taksite · 466 kilitsiz iadenin fazlası avans olmaz (kartta kalır) · 467 parası geri verilen iade de kartı küçültür · 468 1.6'nın SUS'u yok (iki
+  okumanın farklı çıktığı alan SUS'suz yazılır — `SUSMA_MUTANTLARI`). 443 (kilitten bağımsız S234 — "kartı küçülten", S-KS35-2 B) AYNEN; 335 / 337 AYNEN. 444 KALKTI (Y35-13 (b) SUS'u KS35-1 = A +
+  S-UD4586-3 = A ile kural oldu — Y40-3).
+- 1.6 yolu (Y40-6): iki dünya (§42 SK-55 düzeni) — bu koşu "yazıldığı anki taksit" (A; kayıt `kc40kad`), karşılaştırma dünyası (`_kc40_b`) "o anki en eski açık / kilidin kalktığı anki plan". Ayrışan alan:
+  (i) aynı faturaya kilitten sonra yazılmış iadelerden en az biri kesilmiş, en az biri iptal edilmişse (S-DKUD4586E-1'in sınıfı) → SUS + belirsiz "S-DKUD4586E-1 = B — BİLİNEN SINIF" (programın 2.5.2'de
+  bilinen sınırı; beklenen A 2.5.3'te); (ii) başka ayrışma → değer A ile YAZILIR, nedenine " · 1.6 ADAYI — <tetikleyici>" eklenir + belirsiz "1.6 ADAYI" (sürücü bilinen sınıf saymadan karşılaştırır).
+- Taksitli faturanın kendi kartı çıktıları (`kart:fatura:<F>:toplam / kapali / kalan`) iadesi olan taksitli faturada da yazılır (önceden yalnız kapanış / artış / düzenleme izinde) — G3'te yeni anahtar sınıfı
+  (değer değişmez, yalnız görünür olur).
+- Y40-1 (b): iadesi olan taksitli faturanın kendi açığı 0 iken "gösterilen" ve "kartta" 0 (Y23-3 / Y23-4 okumaları aynı); "Taksitte" bayrağı Y23-6 (ii) gibi tanımsız kalır — BAŞ MİMAR KARARI GEREKİYOR
+  (rapor).
+- d71 k2 (IK; kapsayan Mevcut Borç kartı, S234 yolu): Y35-13 (b) SUS'u kalktı → kilit kalkınca iadenin YAZILDIĞI anki kilitsiz plan (§51 Y39-3 "bağlar önce"): kart 900 → 600, Ödenen 300, Kalan 300,
+  gecikmiş 0 (vadeler 01.02'den), bakiye 300; taksit satırları Y24-9 (iv) gereği yazılmaz. k3 (yeniden kilit) k1'in sayıları. d80: KS35-1 = A sayıları. d82: R cari değerleri (Ç7b açıldı).
+- Y40-10 AYNEN: taksitli faturanın kendi kartına Taksit Tahsilatı dilde yok — 1.5'in ve 1.3'ün karttan tahsilat adımları DENENMEYEN; kapsayan Mevcut Borç kartında (k40-09 … k40-17 cari M) kalanı aşan
+  Taksit Tahsilatı kilit kalkınca RET, kilitliyken KABUL (Y40-3 BAŞ MİMAR 11:51).
+
+### SÜRÜCÜ İÇİN (bakım 40)
+- Yeni adım / dil eki YOK (dil `destekofis-cari/3` aynen). `iade` adımı kilitten sonra kilitli dönemdeki taksitli faturaya da artık KABUL ve değerle (Y35-13 (c) SUS'u kalktı); `donem_kilitle` adımının
+  kaldırma (`tarih: ""`), geri alma ve yeniden koyma biçimleri programda Dönem Kilidi ekranının "Kilidi Aç" / "Kilitle" işlemleri — kilit adımından sonra kartın küçülmesi / geri büyümesi ANINDA (aynı
+  denetimde) beklenir; `iade_iptal` kilit kalkıkken S238 = A.
+- Yeni / görünür olan anahtarlar: `kart:fatura:<F>:toplam`, `:kapali`, `:kalan` (iadesi olan taksitli faturanın kendi kartı); iadesi olan taksitli faturada `fatura:<F>:gosterilen` / `liste:gosterilen` /
+  `kartta` kendi açık 0 iken 0 (neden "BAŞ MİMAR"); `taksitte` bayrağı yazılmaz (Y23-6 (ii) — tanımsız).
+- Neden metninde " · 1.6 ADAYI — …" geçen alan: değer A ("iadenin yazıldığı anki taksit") — sürücü bilinen sınıf saymadan karşılaştırır; uyuşmazlık rapor edilir (ders 6). "S-DKUD4586E-1 = B — BİLİNEN
+  SINIF" belirsiz kaydı olan caride ayrışan alanlar YAZILMAZ (programın 2.5.2'deki bilinen sınırı; sürücü o anahtarları karşılaştırmaz).
+- Kapsayan Mevcut Borç kartında (S-KLDK-2 = A, Y35-13 (a) AYNEN) kilit kalkınca kartın kalanını aşan Taksit Tahsilatı RET (sürücü programın reddini bekler; kilitliyken KABUL).
+- Yeni senaryolar k40-01 … k40-23 (elle); d71 / d80 / d82'nin beklentileri değişti (G3).
