@@ -1,0 +1,290 @@
+{
+ "kod": "/root/destek-ortam/ana-yk/eski-v2.5.1",
+ "tz": "Europe/Istanbul",
+ "kip": [
+  "k2"
+ ],
+ "ekran": {
+  "k2": {
+   "ids": {
+    "C": "account-4ed6b9b4-4d75-4702-8316-3d3d07f0ef94",
+    "D": "invoice-246bd699-304b-40a0-b6cf-c5765520493f",
+    "F": "invoice-260d489f-23b7-4515-bea5-01284e67e215",
+    "P": "plan-39b8e6c5-fa18-4e1c-941d-1531a2784712",
+    "line": "iline-912253fa-f165-407b-a485-eac6a9fa6d32",
+    "R": "invoice-8b59334c-1f07-491b-aa21-05c02a98275a"
+   },
+   "fNo": "FIS2026000000002",
+   "dNo": "FIS2026000000001",
+   "kart": {
+    "basliklar": [
+     "",
+     "NO",
+     "CARİ",
+     "BORÇ",
+     "ALACAK",
+     "BAKİYE",
+     "TAKSİT"
+    ],
+    "liste": [
+     "",
+     "1",
+     "Kart İade Kilit Aşan Grupsuz",
+     "₺1.900,00",
+     "₺600,00",
+     "₺1.300,00 Borçlu Gecikmiş ₺1.000,00",
+     "₺300,00 1 kart 01.04.2027 · sıradaki taksit"
+    ],
+    "satirlar": [
+     "Borç Toplamı",
+     "Alacak Toplamı · Tahsil ₺300,00",
+     "Bakiye · Borçlu",
+     "Taksitten Kalan (bakiyeye dahil)",
+     "Gecikmiş Borç · 1 kalem",
+     "Satış Faturası\tVadesi Geçti\t₺1.000,00\t₺1.000,00",
+     "Toplam\t₺1.900,00\t₺600,00"
+    ],
+    "api": {
+     "bakiye": 1300,
+     "gecikmis": 1000
+    },
+    "resim": "01-k2-cari-karti.png"
+   },
+   "fk": {
+    "kapatanlar": [
+     {
+      "metin": "10.01.2027 · Fatura Satıştan İade Faturası IAD2027000000001 ₺300,00 Bağlı",
+      "tutar": "₺300,00",
+      "rozet": "Bağlı"
+     },
+     {
+      "metin": "10.12.2026 · Taksit Tahsilatı ₺300,00 Bağlı",
+      "tutar": "₺300,00",
+      "rozet": "Bağlı"
+     }
+    ],
+    "kalanSatiri": [
+     "Kalan",
+     "Açık: ₺300,00 · ödenen ₺600,00"
+    ],
+    "resim": "02-k2-fatura-karti.png"
+   },
+   "tk": {
+    "baslik": [
+     "NO",
+     "VADE",
+     "TUTAR",
+     "ÖDENEN",
+     "KALAN",
+     "DURUM",
+     ""
+    ],
+    "satirlar": [
+     [
+      "1.",
+      "01.02.2027",
+      "₺300,00",
+      "₺300,00",
+      "₺0,00",
+      "Ödendi",
+      "✎×"
+     ],
+     [
+      "2.",
+      "01.04.2027 76 gün kaldı",
+      "₺300,00",
+      "",
+      "₺300,00",
+      "Bekliyor",
+      "₺✎×"
+     ]
+    ],
+    "ozetMetni": [
+     "Toplam Tutar",
+     "Kalan",
+     "Ödenen 1",
+     "Toplam\t₺600,00\t₺300,00\t₺300,00",
+     "Toplam\t₺300,00\t₺0,00"
+    ],
+    "api": [
+     60000,
+     30000,
+     30000
+    ],
+    "resim": "03-k2-taksit-karti.png"
+   },
+   "acikFaturalar": {
+    "heads": [
+     "Vade",
+     "Fatura No",
+     "Taraf",
+     "Cari",
+     "Fatura Tarihi",
+     "Fatura Tutarı",
+     "Kalan",
+     "Gecikme",
+     "Dilim"
+    ],
+    "rows": [
+     [
+      "01.11.2026",
+      "FIS2026000000001",
+      "Alacak (Satış)",
+      "Kart İade Kilit Aşan",
+      "01.11.2026",
+      "₺1.000,00",
+      "₺1.000,00",
+      "75 gün",
+      "61–90 Gün"
+     ]
+    ],
+    "foot": [
+     [
+      "TOPLAM",
+      "",
+      "",
+      "",
+      "",
+      "₺1.000,00",
+      "₺1.000,00",
+      "",
+      ""
+     ]
+    ],
+    "resim": "04-k2-acik-faturalar.png"
+   },
+   "yaslandirma": {
+    "heads": [
+     "Cari / Kişi",
+     "Vade Gecikme (Gün)",
+     "Vadesi Gelmemiş",
+     "1–30 Gün",
+     "31–60 Gün",
+     "61–90 Gün",
+     "90+ Gün",
+     "Faturasız Alacak (dilimlere dahil)",
+     "Şüpheli Alacak (dilimlere dahil)",
+     "Toplam Gecikmiş",
+     "Toplam"
+    ],
+    "row": [
+     "Kart İade Kilit Aşan",
+     "75",
+     "₺300,00",
+     "₺0,00",
+     "₺0,00",
+     "₺1.000,00",
+     "₺0,00",
+     "",
+     "",
+     "₺1.000,00",
+     "₺1.300,00"
+    ],
+    "foot": [
+     [
+      "TOPLAM",
+      "",
+      "₺300,00",
+      "₺0,00",
+      "₺0,00",
+      "₺1.000,00",
+      "₺0,00",
+      "",
+      "",
+      "₺1.000,00",
+      "₺1.300,00"
+     ]
+    ]
+   }
+  },
+  "k2|sayfaHatalari": []
+ },
+ "karsilastirma": [
+  {
+   "ad": "k2: cari kartı Bakiye / Gecikmiş Borç (ekranın aldığı API yanıtı)",
+   "ok": true,
+   "gorulen": [
+    130000,
+    100000
+   ],
+   "beklenen": [
+    130000,
+    100000
+   ]
+  },
+  {
+   "ad": "k2: Bu Faturayı Kapatanlar toplamı (= faturanın ödeneni)",
+   "ok": true,
+   "gorulen": 60000,
+   "beklenen": 60000
+  },
+  {
+   "ad": "k2: iadenin kapatan satırlarının rozeti",
+   "ok": true,
+   "gorulen": [
+    "Bağlı"
+   ],
+   "beklenen": [
+    "Bağlı"
+   ]
+  },
+  {
+   "ad": "k2: iadenin kapatan satırlarının toplamı",
+   "ok": true,
+   "gorulen": 30000,
+   "beklenen": 30000
+  },
+  {
+   "ad": "k2: taksit kartı Toplam / Ödenen / Kalan (ekranın aldığı API yanıtı)",
+   "ok": false,
+   "gorulen": [
+    60000,
+    30000,
+    30000
+   ],
+   "beklenen": [
+    90000,
+    60000,
+    30000
+   ]
+  },
+  {
+   "ad": "k2: taksit tablosunda açık taksitler (Vade:Kalan)",
+   "ok": false,
+   "gorulen": [
+    "01.04.2027 76 gün kaldı:30000"
+   ],
+   "beklenen": [
+    "01.04.2027:30000"
+   ]
+  },
+  {
+   "ad": "k2: Açık Faturalar F / D Kalan",
+   "ok": false,
+   "gorulen": [
+    "listede yok",
+    100000
+   ],
+   "beklenen": [
+    30000,
+    100000
+   ]
+  },
+  {
+   "ad": "k2: Alacak Yaşlandırma Vadesi Gelmemiş / 61–90 Gün / Toplam",
+   "ok": true,
+   "gorulen": [
+    30000,
+    100000,
+    130000
+   ],
+   "beklenen": [
+    30000,
+    100000,
+    130000
+   ]
+  }
+ ],
+ "hatalar": [],
+ "uymayan": 3
+}

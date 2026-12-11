@@ -1,0 +1,16 @@
+── k2: D 1000 · iade 1 adet (300)
+  [k2] cari listesi ["","NO","CARİ","BORÇ","ALACAK","BAKİYE","TAKSİT"] → ["","1","Kart İade Kilit Aşan Grupsuz","₺1.900,00","₺600,00","₺1.300,00 Borçlu Gecikmiş ₺1.000,00","₺300,00 1 kart 01.04.2027 · sıradaki taksit"] · kart satırları ["Borç Toplamı","Alacak Toplamı · Tahsil ₺300,00","Bakiye · Borçlu","Taksitten Kalan (bakiyeye dahil)","Gecikmiş Borç · 1 kalem","Satış Faturası\tVadesi Geçti\t₺1.000,00\t₺1.000,00","Toplam\t₺1.900,00\t₺600,00"]
+UYUYOR  · k2: cari kartı Bakiye / Gecikmiş Borç (ekranın aldığı API yanıtı) · görülen [130000,100000]
+  [k2] fatura FIS2026000000002 kapatanlar [{"metin":"10.01.2027 · Fatura Satıştan İade Faturası IAD2027000000001 ₺300,00 Bağlı","tutar":"₺300,00","rozet":"Bağlı"},{"metin":"10.12.2026 · Taksit Tahsilatı ₺300,00 Bağlı","tutar":"₺300,00","rozet":"Bağlı"}] · kalan satırı ["Kalan","Açık: ₺300,00 · ödenen ₺600,00"]
+UYUYOR  · k2: Bu Faturayı Kapatanlar toplamı (= faturanın ödeneni) · görülen 60000
+UYUYOR  · k2: iadenin kapatan satırlarının rozeti · görülen ["Bağlı"]
+UYUYOR  · k2: iadenin kapatan satırlarının toplamı · görülen 30000
+  [k2] taksit kartı ["NO","VADE","TUTAR","ÖDENEN","KALAN","DURUM",""] → [["1.","01.02.2027","₺300,00","₺300,00","₺0,00","Ödendi","✎×"],["2.","01.04.2027 76 gün kaldı","₺300,00","","₺300,00","Bekliyor","₺✎×"]] · özet ["Toplam Tutar","Kalan","Ödenen 1","Toplam\t₺600,00\t₺300,00\t₺300,00","Toplam\t₺300,00\t₺0,00"]
+UYMUYOR · k2: taksit kartı Toplam / Ödenen / Kalan (ekranın aldığı API yanıtı) · görülen [60000,30000,30000] · BEKLENEN [90000,60000,30000]
+UYMUYOR · k2: taksit tablosunda açık taksitler (Vade:Kalan) · görülen ["01.04.2027 76 gün kaldı:30000"] · BEKLENEN ["01.04.2027:30000"]
+  [k2] Açık Faturalar ["Vade","Fatura No","Taraf","Cari","Fatura Tarihi","Fatura Tutarı","Kalan","Gecikme","Dilim"] → [["01.11.2026","FIS2026000000001","Alacak (Satış)","Kart İade Kilit Aşan","01.11.2026","₺1.000,00","₺1.000,00","75 gün","61–90 Gün"]] · alt [["TOPLAM","","","","","₺1.000,00","₺1.000,00","",""]]
+UYMUYOR · k2: Açık Faturalar F / D Kalan · görülen ["listede yok",100000] · BEKLENEN [30000,100000]
+  [k2] Alacak Yaşlandırma ["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"] → ["Kart İade Kilit Aşan","75","₺300,00","₺0,00","₺0,00","₺1.000,00","₺0,00","","","₺1.000,00","₺1.300,00"] · alt [["TOPLAM","","₺300,00","₺0,00","₺0,00","₺1.000,00","₺0,00","","","₺1.000,00","₺1.300,00"]]
+UYUYOR  · k2: Alacak Yaşlandırma Vadesi Gelmemiş / 61–90 Gün / Toplam · görülen [30000,100000,130000]
+   (k2 10 sn)
+SONUÇ: 8 karşılaştırma, 3 uymayan/hata
