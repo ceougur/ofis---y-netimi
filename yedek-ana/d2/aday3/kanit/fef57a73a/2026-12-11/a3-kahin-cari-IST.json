@@ -1,0 +1,158 @@
+{
+  "ad": "a3-kahin-cari-IST",
+  "komut": "npm run test:kahin-cari",
+  "commit": "fef57a73a68ba05d2496b00af25571afa75f3380",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T16:07:05.671Z",
+  "sure_sn": 799.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 33895,
+    "gecen": 33528,
+    "basarisiz": 367,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 367 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "[BULGU BAŞ MİMAR] k1:kart:fatura:FA5:kalan: program \"okunamadı\" · kâhin 30000 (C13.4 / S99: kartın Kalan'ı = taksitlerin tek kuyruk kalanı · §36 Y24-4)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:kart:fatura:FA5:kapali: program \"okunamadı\" · kâhin false (§36 Y24-1 / Y24-2 KG-23 = A: taksitli faturanın kendi kartı Kartı Kapat ile kapalı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR] k1:kart:fatura:FA5:toplam: program \"okunamadı\" · kâhin 60000 (S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR] k2:kart:fatura:FA5:kalan: program \"okunamadı\" · kâhin 30000 (C13.4 / S99: kartın Kalan'ı = taksitlerin tek kuyruk kalanı · §36 Y24-4)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k2:kart:fatura:FA5:kapali: program \"okunamadı\" · kâhin false (§36 Y24-1 / Y24-2 KG-23 = A: taksitli faturanın kendi kartı Kartı Kapat ile kapalı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR] k2:kart:fatura:FA5:toplam: program \"okunamadı\" · kâhin 60000 (S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR] k0:kart:fatura:FR4:kalan: program \"okunamadı\" · kâhin 60000 (C13.4 / S99: kartın Kalan'ı = taksitlerin tek kuyruk kalanı · §36 Y24-4)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k0:kart:fatura:FR4:kapali: program \"okunamadı\" · kâhin false (§36 Y24-1 / Y24-2 KG-23 = A: taksitli faturanın kendi kartı Kartı Kapat ile kapalı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR] k0:kart:fatura:FR4:toplam: program \"okunamadı\" · kâhin 60000 (S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR] k0:kart:fatura:FU7:kalan: program \"okunamadı\" · kâhin 60000 (C13.4 / S99: kartın Kalan'ı = taksitlerin tek kuyruk kalanı · §36 Y24-4)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k0:kart:fatura:FU7:kapali: program \"okunamadı\" · kâhin false (§36 Y24-1 / Y24-2 KG-23 = A: taksitli faturanın kendi kartı Kartı Kapat ile kapalı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR] k0:kart:fatura:FU7:toplam: program \"okunamadı\" · kâhin 60000 (S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k2:kart:KIK:odenen: program 0 · kâhin 30000 (C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere ge",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BİLİNEN DEĞİŞTİ KULLANICI] k2:kart:KIK:toplam: program 30000 · kâhin 60000 (B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c)) · BİLİNEN list",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR] k1:kart:fatura:F1:kalan: program \"okunamadı\" · kâhin 0 (C13.4 / S99: kartın Kalan'ı = taksitlerin tek kuyruk kalanı · §36 Y24-4)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:kart:fatura:F1:kapali: program \"okunamadı\" · kâhin false (§36 Y24-1 / Y24-2 KG-23 = A: taksitli faturanın kendi kartı Kartı Kapat ile kapalı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR] k1:kart:fatura:F1:toplam: program \"okunamadı\" · kâhin 0 (S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:kart:fatura:TFP:kalan: program \"okunamadı\" · kâhin 0 (C13.4 / S99: kartın Kalan'ı = taksitlerin tek kuyruk kalanı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:kart:fatura:TFP:kapali: program \"okunamadı\" · kâhin false (§36 Y24-1 / Y24-2 KG-23 = A: taksitli faturanın kendi kartı Kartı Kapat ile kapalı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR] k1:kart:fatura:TFP:toplam: program \"okunamadı\" · kâhin 90000 (S99 faturanın kendi kartı = fatura tutarı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:kart:fatura:TFR:kalan: program \"okunamadı\" · kâhin 0 (C13.4 / S99: kartın Kalan'ı = taksitlerin tek kuyruk kalanı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:kart:fatura:TFR:kapali: program \"okunamadı\" · kâhin false (§36 Y24-1 / Y24-2 KG-23 = A: taksitli faturanın kendi kartı Kartı Kapat ile kapalı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN] k1:kart:fatura:TFR:toplam: program \"okunamadı\" · kâhin 90000 (S99 faturanın kendi kartı = fatura tutarı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR] k1:kart:fatura:FE:kalan: program \"okunamadı\" · kâhin 600000 (C13.4 / S99: kartın Kalan'ı = taksitlerin tek kuyruk kalanı · §36 Y24-4)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:kart:fatura:FE:kapali: program \"okunamadı\" · kâhin false (§36 Y24-1 / Y24-2 KG-23 = A: taksitli faturanın kendi kartı Kartı Kapat ile kapalı)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/aday3/kanit/fef57a73a/2026-12-11/a3-kahin-cari-IST.log",
+  "klasor": "/root/destek-ortam/ana-yk/aday3k",
+  "ham_cikti_sha256": "dac3398aea46407d9bc7905300c5bde86b29422fe46708d5d566af7f363f2180",
+  "ham_cikti_bayt": 685914
+}
