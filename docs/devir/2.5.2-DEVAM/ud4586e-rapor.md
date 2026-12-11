@@ -2,7 +2,9 @@
 
 Görev metni: docs/devir/2.5.2-DEVAM/ud4586e-istem.txt. Taban 4a40408b3. Yedek dalı claude/ajan-252-ud4586e. Tasarım notu: docs/devir/2.5.2-DEVAM/ud4586e-tasarim.md.
 
-SÜREN KOŞU: İş 4 — değişen alanın mevcut sınamaları (158 dosya, UTC, üç parça ud4586e-is4-p1..p3, her biri ≤ 30 dk; 13:10 UTC başladı). İş 5 (mutasyon) sırada.
+SÜREN KOŞU: yok (bütün koşular bitti, 13:17 UTC).
+
+ÖZET: E1–E5 yeni kodda iki saat diliminde 11/11 YEŞİL; eski kopyada beklenen 9 kırmızı (nedenleri aşağıda), E4-B3d ve E5 yeşil; ud4586b / c / d değişmeden 52/52 YEŞİL (uyarlama yok); 7 mutantın 7'si öldü; İş 4'te 1.812 sınamadan 1 KIRMIZI — kaynak taraması test/tyk-birlesik8-ekranlar-250.test.mjs:263 (yeni allocate( çağıranı heldLedger yer tablosunda yok; sınama dosya sınırı dışında, DEĞİŞTİRİLMEDİ — ana oturum güncellemezse CI kırmızı olur, aşağıda 'BAŞ MİMAR KARARI GEREKİYOR').
 
 ## ANA YANIT (İş 0 + 1 + 2 + 3) — commit a3558b273 (sınama), 8d3376d41 (kanıt)
 
@@ -74,3 +76,93 @@ Eski kopyadaki kırmızıların ilk iletisi: E1 'kilit 2026-12-31' (01.03:300 01
 - E3: son taksite yığan → kilitli dönemde 01.12:600.
 - E4: sınırda / ayrıntıda tutulan payı saymayan → B3'te 700 kabul / sıradaki 01.02; B2'de 100 kabul; avansta fazla 0. Gösterileni değiştiren yol E4-B3d'de kırmızı.
 - E5: payı kilit kalkınca da sayan → kilitsiz kartta 600 reddedilir.
+
+## İş 4 — değişen alanın mevcut sınamaları (UTC)
+
+Liste: `git grep -l -E "period-lock|relockOwnCards|ownCutItems|plan-overpay|plan-paid|installment-paid|ownNext|ownRemaining" -- test ':!test/bagimsiz' ':!test/mutabakat' ':!test/guvenilirlik' ':!test/e2e'` → 200 dosya, bunlardan `*.test.mjs` olan 158'i (ud4586b / c / d / e ayrıca koşuldu); tam liste docs/kanit/2026-12-11/ud4586e-is4-liste.txt. Üç parça, toplam ~7 dk.
+
+| Parça | Sonuç |
+|---|---|
+| ud4586e-is4-p1 (54 dosya) | 586/586 GEÇTİ |
+| ud4586e-is4-p2 (53 dosya) | 589/589 GEÇTİ |
+| ud4586e-is4-p3 (51 dosya) | 636/637 — 1 KIRMIZI |
+
+KIRMIZI: test/tyk-birlesik8-ekranlar-250.test.mjs:263 ('Birleşik tur 8 — İş 1: kart göstergelerinin yer tablosu kaynakla aynı' → 'routes/plans.mjs ve öbür yollar: kartın kendi hesabını (allocate) kuran her yer …'). İleti: "server/routes/plans.mjs: allocate( çağıranları — yeni bir yer yer tablosuna (tasarım §15.1) ve bu teste eklenmeli"; fark: listede yeni `heldLedger`. Neden: K8'in kartın kendi hesabını kuran yeni yardımcısı (routes/plans.mjs heldLedger — assertRoom ve tek kartın ayrıntısı withHeld çağırır). Taban 4a40408b3'te aynı alt sınama 4/4 yeşil (eski kopyada koşuldu). Sınama değiştirilmedi (görev metni: kırmızıda sınamaya dokunma; dosya sınırı dışında).
+
+## İş 5 — mutasyon (UTC; yeni sınama + ud4586d dosyası; her mutant kendi kopyasında, /root/destek-ortam/ud4586e/mut-<ad>, git archive HEAD)
+
+Tanımlar (tam eşleşmeli değişiklikler): docs/kanit/2026-12-11/ud4586e-mutantlar.py.txt.
+
+| Mutant | Değişiklik | Sonuç | Öldüren hücre(ler) ve neden |
+|---|---|---|---|
+| m1 | kilit kalkınca kesim kaydı yazılmaz (relockOwnCards'ta bölüşüm atlanır) | ÖLDÜ (5) | E1 31.12'de 01.04:600; E1k kaldırmada kayıt yok; E1b iptalde 01.04:600; E2 31.12; E3 31.12 (01.12:600) |
+| m2 | yeniden konmada kayıt okunmaz (restore = null; kayıt yine silinir) | ÖLDÜ (4) | E1, E2, E3 31.12'de son taksite yığılma; E1k ikinci kaldırmada kayıt 01.03 (doğrusu 01.02) |
+| m3 | kayıt yeniden konmada silinmez | ÖLDÜ (1) | E1k 31.12'de kayıt dolu (sayılar değişmiyor — yalnız kaydın doğrudan okunması öldürür) |
+| m4 | iptal / Düzenle kaydı okumaz (undoReturnCuts restore = null) | ÖLDÜ (1) | E1b iptalde 01.03:300 01.04:600 |
+| m5 | K8 sınırı tutulan payı saymaz (assertRoom held = null) | ÖLDÜ (2) | E4-B3 '700 reddedilir'; E4-B2 '100 reddedilir' |
+| m6 | yardımcı kilidi denetlemez (pay bütün işaretli iadelerden, kilit kalkınca da) | ÖLDÜ (1) | E5 'sıradaki 01.03 / 300' (çift sayım) |
+| m7 | ayrıntı görünümü payı saymaz (withHeld görünümü değiştirmez) | ÖLDÜ (4) | E4-B3 / B2 'ayrıntı (kartın kendi hesabı)'; E4-B3a / B2a 'fazla 100' |
+
+Yaşayan mutant yok. ud4586d dosyasının 9 sınaması yedi mutantta da yeşil (beklenen: o dosya bu turun yeni davranışını iddia etmiyor).
+
+## Değişen dosyalar (git diff 4a40408b3 --stat; hepsi dosya sınırı içinde)
+
+server/routes/invoices.mjs (keptParts, lockKeptOf parçaları, ownCardHeld + dışa açma, ownCutsOf / putOwnCuts / splitCuts, relockOwnCards), server/routes/plans.mjs (heldLedger, withHeld → detailView; assertRoom), server/app.mjs (açılış çağrısının notu ve günlük satırı — C1), test/ud4586b-iade-kart-252.test.mjs (yalnız C2 yorumu "201" → "200"), test/ud4586e-kilit-kaydi-252.test.mjs (yeni), docs/devir/2.5.2-DEVAM/ud4586e-tasarim.md, ud4586e-rapor.md, docs/kanit/2026-12-11/ud4586e-*.
+
+## KULLANICIYA SORULMALI
+
+Yok.
+
+## BAŞ MİMAR KARARI GEREKİYOR
+
+1. Kaynak taraması (CI'yi kırmızı yapar): test/tyk-birlesik8-ekranlar-250.test.mjs:254'teki izinli listeye (iddia satır 263) `heldLedger` eklenmeli — önerilen satır: `["server/routes/plans.mjs", ["assertRoom", "cutTargets", "dueItems", "heldLedger", "list", "openItems", "shape", "summariesByAccount"]]` ve yorum: "heldLedger (2.5.2 UD #4586 devam 4 — BM-UD4586E-K8): kilitli hâlde kartın KENDİ hesabı (kuralına giren iadenin kartta tutulan payı); assertRoom'un sınırı ve tek kartın ayrıntısının kendi alanları (withHeld → detailView: ownNext, satırların ownRemaining'i, totals.ownRemaining, totals.extra); gösterilen Toplam / Tahsil Edilen / Kalan kuyruktan (S129 = A) — değişmez". Dosya bu turun sınırı dışında; ana oturum ekler ya da karar verir.
+2. B2 tipi kartta değişmeyen giriş noktaları (cari kartının taksit özeti `totals.ownRemaining` 600 → cari kartındaki Tahsilat seçicisi ve dosya / kayıt penceresinin 'Tahsil Et' düğmesi kartı önerir; sunucu 409 plan-paid ile reddeder, para yanlış yazılmaz). 4a40408b3'te de aynı (bu turun gerilemesi değil); 2.5.1'de kart küçüldüğü için önerilmezdi. Kapatmak lib/plans.mjs / forAccount / forCase yoluna dokunmayı gerektirir (bu turda yasak). Öneri: BİLİNEN SINIR + 2.5.3 (görünüm / boşa düşen öneri; para doğru).
+
+## SONRAKİ SÜRÜME
+
+- B2 tipi kartın liste / cari kartı / dosya penceresindeki kendi kalanı (yukarıdaki 2. madde), karar verilirse.
+- Aynı faturada biri kuralına giren, biri girmeyen iki işaretli iade (tasarım notundaki uç: yalnız net küçülme kaydedilir) — sınaması yok.
+
+## DOĞRULANMADI
+
+- B2'nin değişmeyen giriş noktalarındaki öneri yalnız API sondasıyla ölçüldü (yeni kod ve 4a40408b3, UTC); ekrandan bakılmadı.
+
+## DENENMEYEN
+
+- Görev metninin dışarıda bıraktıkları: v2.5.1 karşılaştırması, iki işaretli iade senaryosu, devirli dosya, kapsayan Mevcut Borç kartı senaryosu, yedekten geri yükleme, eşzamanlılık, tam `npm test`, e2e, komşu taraması, mutabakat / güvenilirlik tohumları, kâhin / sürücüler (test/bagimsiz/** — ne dokunuldu ne koşuldu), gerçek veri, hız ölçümü, ekran yürüyüşü.
+- Kilit kalkıkken iadenin DÜZENLENMESİ (undoReturnCuts ownWithoutRecord: false) — kaydı iptalle aynı satır okur, ama ayrı hücresi yok; m4 yalnız iptal yolunda öldü.
+- İş 4 ve İş 5 yalnız UTC'de (görev metni gereği).
+
+## Diğer bulgular (birer satır)
+
+- Benim hatam: ud4586b / c / d'nin ilk Europe/Istanbul koşusu ortam değişkenleri dışa aktarılmadan başladı; çıktısı kök dizine düştü (/k-bcd-ist.txt, /bcd-ist.done). O koşunun kanıtı silindi, koşu doğru ortamla yinelendi (ud4586e-bcd-ist, 52/52). Kök dizindeki iki dosyanın silinmesi güvenlik denetimince reddedildi — ana oturum / kullanıcı tam yoluyla silebilir.
+- Diskte bırakılanlar: eski kopya /root/destek-ortam/ud4586e/eski-c (git worktree, 4a40408b3; yeni sınama dosyası içinde), mutant kopyaları /root/destek-ortam/ud4586e/mut-m1 … mut-m7 (~86 MB her biri) — ana oturumun yeniden koşusu için; işi bitince `git worktree remove /root/destek-ortam/ud4586e/eski-c` ve kopyaların tam yollarıyla silinmesi. Geçici klasör /root/destek-ortam/ud4586e/tmp silindi.
+
+## CI listesine eklenecek
+
+Yok — `npm test` globu (test/**/*.test.mjs) yeni dosyayı alır. AMA yukarıdaki 1. madde yapılmazsa CI'de test/tyk-birlesik8-ekranlar-250.test.mjs kırmızı olur.
+
+## Kılavuz metni önerisi
+
+Yok — kullanıcıya görünen metin değişmedi (açılış onarımının notu ve günlük satırı iç kayıt).
+
+## Ana oturumun yeniden koşusu (komutlar)
+
+```
+cd <bu ağaç, dal ucu claude/ajan-252-ud4586e>
+export TMPDIR=<tmp> HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$PWD/docs/kanit      # kanit.mjs tarih klasörünü kendisi ekler
+TZ=UTC             bash /root/destek-ortam/yuk-kilit.sh node tools/kanit.mjs kos ud4586e-yeni-utc -- node --test --test-reporter=tap test/ud4586e-kilit-kaydi-252.test.mjs
+TZ=Europe/Istanbul bash /root/destek-ortam/yuk-kilit.sh node tools/kanit.mjs kos ud4586e-yeni-ist -- node --test --test-reporter=tap test/ud4586e-kilit-kaydi-252.test.mjs
+TZ=UTC             bash /root/destek-ortam/yuk-kilit.sh node tools/kanit.mjs kos ud4586e-bcd-utc -- node --test --test-reporter=tap test/ud4586b-iade-kart-252.test.mjs test/ud4586c-devirli-iade-252.test.mjs test/ud4586d-kilit-degisimi-252.test.mjs
+# eski kod kırmızısı (ders 23 / 51): ayrı kopyaya yalnız yeni sınama dosyası
+git worktree add --detach <eski> 4a40408b3 && ln -s <depo>/node_modules <eski>/node_modules && cp test/ud4586e-kilit-kaydi-252.test.mjs <eski>/test/
+(cd <eski> && TZ=UTC bash /root/destek-ortam/yuk-kilit.sh node <ağaç>/tools/kanit.mjs kos ud4586e-eski-utc -- node --test --test-reporter=tap test/ud4586e-kilit-kaydi-252.test.mjs)
+# beklenen: 2/11 geçer (E4-B3d, E5); 9 kırmızı, ilk iletileri yukarıdaki 'Koşular' bölümünde
+# mutasyon: her mutant için git archive HEAD server client test tools package.json vendor | tar -x -C /root/destek-ortam/ud4586e/mut-<ad>; node_modules bağlantısı;
+# python3 -I docs/kanit/2026-12-11/ud4586e-mutantlar.py.txt (kopya yolu betikte sabit: /root/destek-ortam/ud4586e/mut-); her kopyada:
+TZ=UTC node --test --test-reporter=tap test/ud4586e-kilit-kaydi-252.test.mjs test/ud4586d-kilit-degisimi-252.test.mjs   # beklenen: hepsi kırmızı (tablodaki hücreler)
+```
+
+## Commit'ler (claude/ajan-252-ud4586e)
+
+8b9ccb5ad tasarım notu · 47a42ed9c İş 1 (A + C) · 1013c8409 İş 2 (B — K8) · a3558b273 ANA YANIT (sınama) · 8d3376d41 Kanıt (ANA YANIT koşuları) · de61413f1 / 17a81163e rapor taslağı · 253a47829 Kanıt (mutasyon) · 79944b70b Kanıt (İş 4) · (bu rapor) — dal ucu raporun son satırında.
