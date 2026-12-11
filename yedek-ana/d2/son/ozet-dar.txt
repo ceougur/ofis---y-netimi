@@ -2,3 +2,5 @@
     birim + komşu: 49 dosya
 04:44:24 BAŞLA son-dar-birim-UTC (TZ=UTC) yük 0.10 0.45 0.74; grup bellek 3208 / 13674 MB
 04:45:53 BİTTİ son-dar-birim-UTC çıkış 0; [kanit] son-dar-birim-UTC: GEÇTİ · çıkış 0 · 558/558 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 3366 / 13674 MB
+04:45:55 BAŞLA son-dar-birim-IST (TZ=Europe/Istanbul) yük 2.18 1.19 0.98; grup bellek 3364 / 13674 MB
+04:47:24 BİTTİ son-dar-birim-IST çıkış 0; [kanit] son-dar-birim-IST: GEÇTİ · çıkış 0 · 558/558 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1289379 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 3943 / 13674 MB
