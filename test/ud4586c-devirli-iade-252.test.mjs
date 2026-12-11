@@ -23,6 +23,9 @@ import { boot } from "./banka-210-ortak.mjs";
 import { K as KESIM } from "./fixtures/devir-d4b1-ortak.mjs";
 import { devirliKur } from "./fixtures/devir-d4a-yeni-yil.mjs";
 import { removeTestDir } from "./helpers.mjs";
+import { restart } from "./fixtures/devir-d4b2-ortak.mjs";
+import { yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
+import { bitir001 } from "./fixtures/d4c3-ortak.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const NOW = { time: "2027-01-15T10:00:00+03:00", fixed: true };
@@ -42,7 +45,7 @@ const lockTo = async (api, day) => {
 };
 
 // Devirsiz veriyi kurar (≤K). diger: eski borç D (01.11) tutarı; tahsil: [[gün, tutar]] kartın kendi tahsilatları.
-async function kur(api, { diger = 0, tahsil = [["2026-12-10", 300]] } = {}) {
+async function kur(api, { diger = 0, tahsil = [["2026-12-10", 300]], ikinci = false } = {}) {
   const ids = {};
   ids.C = (await okOf("cari", api.post("/api/workspace/accounts", { name: CARI, type: "customer", registeredOn: "2026-10-01" }))).id;
   if (diger) ids.D = (await okOf("D", api.post("/api/workspace/invoices", { kind: "sale", accountId: ids.C, issueDate: "2026-11-01", lines: [{ name: "Eski Hizmet", qty: 1, unitPrice: diger, discountRate: 0, vatRate: 0 }], payment: pay, force: true, cashForce: true }))).id;
@@ -55,10 +58,21 @@ async function kur(api, { diger = 0, tahsil = [["2026-12-10", 300]] } = {}) {
   assert.ok(ids.P, "faturanın kendi kartı açıldı");
   ids.line = f.lines?.[0]?.id || (await okOf("fatura", api.get(`/api/workspace/invoices/${ids.F}`))).lines[0].id;
   for (const [date, amount] of tahsil) await okOf("kart tahsilatı", api.post(`/api/workspace/plans/${ids.P}/entries`, { kind: "in", amount: String(amount), method: "cash", date, cashForce: true }));
+  if (ikinci) {
+    // (h) aynı carinin İKİNCİ taksitli faturası F2 (02.12.2026, 3 × 300, aynı vadeler) + kendi kartının 10.12 tahsilatı 300 — iade yalnız F'nin kartına uzanmalı.
+    const f2 = await okOf("ikinci taksitli fatura", api.post("/api/workspace/invoices", {
+      kind: "sale", accountId: ids.C, issueDate: "2026-12-02", lines: [{ name: "İkinci Hizmet", qty: 3, unitPrice: 300, discountRate: 0, vatRate: 0 }],
+      payment: { ...pay, rest: "installments", installments: { count: 3, firstDue: "2027-02-01" } }, force: true, cashForce: true,
+    }));
+    ids.F2 = f2.id;
+    ids.P2 = f2.planId || f2.plan?.id;
+    assert.ok(ids.P2, "ikinci faturanın kendi kartı açıldı");
+    await okOf("ikinci kart tahsilatı", api.post(`/api/workspace/plans/${ids.P2}/entries`, { kind: "in", amount: "300", method: "cash", date: "2026-12-10", cashForce: true }));
+  }
   return ids;
 }
 // İade (10.01.2027). Devirli dosyada asıl fatura arşivde: kimliği iade aramasından (`arsiv:<yıl>:<fatura>`) — programın kendi yolu.
-async function iadeYaz(side, ids, adet, { devirli }) {
+async function iadeYaz(side, ids, adet, { devirli, odeme = {} }) {
   let originalId = ids.F;
   if (devirli) {
     const list = await okOf("iade arama", side.api.get(`/api/workspace/invoices/returnable?side=sale&account=${ids.C}`));
@@ -66,7 +80,7 @@ async function iadeYaz(side, ids, adet, { devirli }) {
     assert.ok(hit, `arşivdeki fatura iade aramasında: ${JSON.stringify(list).slice(0, 400)}`);
     originalId = hit.id;
   }
-  const res = await okOf("iade", side.api.post("/api/workspace/invoices", { kind: "sale_return", originalId, issueDate: "2027-01-10", lines: [{ originLineId: ids.line, qty: adet }], payment: {}, force: true, cashForce: true }));
+  const res = await okOf("iade", side.api.post("/api/workspace/invoices", { kind: "sale_return", originalId, issueDate: "2027-01-10", lines: [{ originLineId: ids.line, qty: adet }], payment: odeme, force: true, cashForce: true }));
   return res.id;
 }
 async function yaslandirma(api) {
@@ -83,7 +97,15 @@ async function oku(side, ids, R) {
   const items = plan.items || plan.plan?.items || [];
   const acc = (await okOf("cari", side.api.get(`/api/workspace/accounts/${ids.C}`))).totals;
   const row = side.store.get("SELECT original_id AS o, json_extract(payment_json, '$.lockAwareReturn') AS m FROM invoices WHERE id = ?", R);
+  const ikinci = {};
+  if (ids.P2) {
+    const plan2 = await okOf("ikinci kart", side.api.get(`/api/workspace/plans/${ids.P2}`));
+    const t2 = plan2.totals || plan2.plan?.totals || {};
+    ikinci.kart2 = [kurus(t2.total), kurus(t2.paid), kurus(t2.remaining)];
+    ikinci.acikTaksit2 = (plan2.items || plan2.plan?.items || []).filter(item => kurus(item.remaining) > 0).map(item => `${item.dueDate}:${kurus(item.remaining)}`).join(" ");
+  }
   return {
+    ...ikinci,
     kart: [kurus(totals.total), kurus(totals.paid), kurus(totals.remaining)],
     acikTaksit: items.filter(item => kurus(item.remaining) > 0).map(item => `${item.dueDate}:${kurus(item.remaining)}`).join(" "),
     bakiye: kurus(acc.balance),
@@ -107,14 +129,25 @@ const cell = (name, opts, check) => it(name, { timeout: 300_000 }, async t => {
     assert.ok(mahsup.status === 200 || (mahsup.status === 409 && mahsup.data?.code === "vat-offset-blocked"), `Aralık KDV mahsubu: ${mahsup.status} ${JSON.stringify(mahsup.data).slice(0, 300)}`);
     let Rs = null;
     let Rd = null;
-    if (opts.once) Rs = await iadeYaz(side, ids, opts.adet, { devirli: false });
+    if (opts.once) Rs = await iadeYaz(side, ids, opts.adet, { devirli: false, odeme: opts.odeme });
     dv = await devirliKur(side, { K: KESIM, now: NOW });
     await bekle();
     await lockTo(side.api, KESIM);
+    if (opts.onceIade) {
+      await opts.onceIade(side, ids);
+      await opts.onceIade(dv, ids);
+    }
     if (opts.once) Rd = Rs;
     else {
-      Rs = await iadeYaz(side, ids, opts.adet, { devirli: false });
-      Rd = await iadeYaz(dv, ids, opts.adet, { devirli: true });
+      Rs = await iadeYaz(side, ids, opts.adet, { devirli: false, odeme: opts.odeme });
+      Rd = await iadeYaz(dv, ids, opts.adet, { devirli: true, odeme: opts.odeme });
+    }
+    if (opts.sonra) {
+      // Sonraki adım (Düzenle / İptal / Devri Yenile) iki dosyada; adım yeni iade kimliği ya da yeniden açılmış devirli sunucu döndürebilir.
+      const next = (await opts.sonra({ side, dv, ids, Rs, Rd, t })) || {};
+      if (next.dv) dv = next.dv;
+      Rs = next.Rs || Rs;
+      Rd = next.Rd || Rd;
     }
     const out = { devirsiz: await oku(side, ids, Rs), devirli: await oku(dv, ids, Rd) };
     if (opts.yas) out.yas = { devirsiz: await yaslandirma(side.api), devirli: await yaslandirma(dv.api) };
@@ -173,3 +206,94 @@ describe("UD #4586 (BM-UD4586-DVR-1 = A) — ÇEKİRDEK: devirli dosyada arşivd
 // (d)'nin beklenen sayıları (b506d2bd0'ın GERÇEK çıktısı — yukarıdaki not).
 const D_DEVIRSIZ = { kart: [60000, 30000, 30000], acikTaksit: "2027-04-01:30000", bakiye: 130000, gecikmis: 100000 };
 const D_DEVIRLI = { kart: [60000, 30000, 30000], acikTaksit: "2027-04-01:30000", bakiye: 130000, gecikmis: 100000 };
+
+// ---------- KALAN (görev metni ud4586c İş 2): (e) geri ödemeli nakit iade, (f) Düzenle ve İptal / Sil, (g) Devri Yenile'den sonra, (h) aynı carinin iki arşiv faturası, (x) kilitten sonra kart
+// tahsilatı. Her hücrede devirli = devirsiz; devirsiz sayılar önceki ajanın kullanıcı / baş mimar onaylı hesabıyla (test/ud4586b-iade-kart-252 (d1)(d2)(h1)–(h4) — aynı kurgu: D 01.11, F 01.12 3 × 300,
+// 10.12 kart tahsilatı 300, kilit 31.12, iade 10.01.2027) ya da aşağıdaki elle hesapla.
+const B2_SON = { kart: [90000, 90000, 0], acikTaksit: "", bakiye: 70000, gecikmis: 70000 };
+const nakit = amount => ({ cash: [{ amount, method: "cash" }], cheques: [], endorse: [], rest: "none" });
+const ARSIV = ids => `arsiv:${KESIM.slice(0, 4)}:${ids.F}`;
+const ikiDosya = (beklenen, extra = []) => out => {
+  const keys = [...Object.keys(beklenen), ...extra];
+  assert.deepEqual(pick(out.devirsiz, Object.keys(beklenen)), beklenen, `devirsiz: ${JSON.stringify(out)}`);
+  assert.deepEqual(pick(out.devirli, keys), pick(out.devirsiz, keys), `devirli = devirsiz: ${JSON.stringify(out)}`);
+};
+async function iadeDuzenle(side, ids, R, qty, { devirli }) {
+  const ret = await okOf("iade", side.api.get(`/api/workspace/invoices/${R}`));
+  await okOf(`iade düzenle (${qty} adet)`, side.api.post(`/api/workspace/invoices/${R}/edit`, { kind: "sale_return", accountId: ids.C, originalId: devirli ? ARSIV(ids) : ids.F, number: ret.number, issueDate: "2027-01-10", lines: [{ originLineId: ids.line, qty }], payment: {}, force: true, cashForce: true }));
+}
+const iptal = (side, R) => okOf("iade iptal", side.api.post(`/api/workspace/invoices/${R}/cancel`, { reason: "deneme" }));
+
+describe("UD #4586 C — KALAN: (e) geri ödemeli nakit iade — geri ödenen kısım karta düşmez (devirli = devirsiz)", () => {
+  // ud4586b (d1): B2 + 200 nakit geri ödeme → faturaya düşen 700: açık 600 kapanır, artan 100 eski borca; bakiye 900, gecikmiş 900.
+  cell("(e1) B2 + geri ödeme 200: kart 900 / 900 / 0, bakiye 900, gecikmiş 900", { diger: 1000, adet: 3, odeme: nakit(200) }, ikiDosya({ ...B2_SON, bakiye: 90000, gecikmis: 90000 }, ["isaret"]));
+  // ud4586b (d2): B2 + 500 geri ödeme → faturaya düşen 400: 01.03 (300) + 01.04'ün 100'ü; kart 900 / 700 / 200 (01.04 açık 200), bakiye 1.200, gecikmiş 1.000.
+  cell("(e2) B2 + geri ödeme 500: kart 900 / 700 / 200 (01.04 açık 200), bakiye 1.200, gecikmiş 1.000", { diger: 1000, adet: 3, odeme: nakit(500) }, ikiDosya({ kart: [90000, 70000, 20000], acikTaksit: "2027-04-01:20000", bakiye: 120000, gecikmis: 100000 }, ["isaret"]));
+});
+
+describe("UD #4586 C — KALAN: (f) Düzenle ve İptal / Sil (devirli = devirsiz)", () => {
+  // ud4586b (h1): B2 iadesi 3 → 2 adet (600 = açığın tamamı): kart kapanır, artan yok; bakiye 1.000, gecikmiş 1.000; işaret Düzenle'de korunur.
+  cell("(f1) B2 iadesi Düzenle 3 → 2: kart 900 / 900 / 0, bakiye 1.000, gecikmiş 1.000; işaret yerinde", { diger: 1000, adet: 3, sonra: async ({ side, dv, ids, Rs, Rd }) => {
+    await iadeDuzenle(side, ids, Rs, 2, { devirli: false });
+    await iadeDuzenle(dv, ids, Rd, 2, { devirli: true });
+  } }, out => {
+    ikiDosya({ ...B2_SON, bakiye: 100000, gecikmis: 100000 }, ["isaret"])(out);
+    assert.equal(out.devirli.isaret, 1, "devirli: Düzenle'den sonra işaret yerinde");
+  });
+  // ud4586b (h2): K2 iadesi 1 → 3 adet (900, açığı aşar): B2'nin sayıları.
+  cell("(f2) K2 iadesi Düzenle 1 → 3: B2'nin sayıları", { diger: 1000, adet: 1, sonra: async ({ side, dv, ids, Rs, Rd }) => {
+    await iadeDuzenle(side, ids, Rs, 3, { devirli: false });
+    await iadeDuzenle(dv, ids, Rd, 3, { devirli: true });
+  } }, ikiDosya(B2_SON, ["isaret"]));
+  // ud4586b (h3): B2 iadesi İptal → iade yok sayılır: kart 900 / 300 / 600 (01.03 + 01.04 açık), bakiye 1.600, gecikmiş 1.000.
+  cell("(f3) B2 iadesi İptal: kart 900 / 300 / 600, bakiye 1.600, gecikmiş 1.000", { diger: 1000, adet: 3, sonra: async ({ side, dv, Rs, Rd }) => {
+    await iptal(side, Rs);
+    await iptal(dv, Rd);
+  } }, ikiDosya({ kart: [90000, 30000, 60000], acikTaksit: "2027-03-01:30000 2027-04-01:30000", bakiye: 160000, gecikmis: 100000 }));
+  // ud4586b (h4): iptal + aynı iade yeniden yazılır (kilit K hâlâ) → yeni iade de işaretli → B2'nin sayıları.
+  cell("(f4) B2 iadesi iptal edilip yeniden yazılır: B2'nin sayıları; yeni iade işaretli", { diger: 1000, adet: 3, sonra: async ({ side, dv, ids, Rs, Rd }) => {
+    await iptal(side, Rs);
+    await iptal(dv, Rd);
+    await bekle();
+    return { Rs: await iadeYaz(side, ids, 3, { devirli: false }), Rd: await iadeYaz(dv, ids, 3, { devirli: true }) };
+  } }, out => {
+    ikiDosya(B2_SON, ["isaret"])(out);
+    assert.equal(out.devirli.isaret, 1, "devirli: yeniden yazılan iade işaretli");
+  });
+});
+
+describe("UD #4586 C — KALAN: (g) Devri Yenile'den sonra sayılar aynı", () => {
+  // Devirli dosyada iade yazıldıktan sonra Devri Yenile (oturum açılır, düzeltme yapılmadan Bitir) → program yeniden başlatılır: iadenin arşiv başvurusu ve işareti yerinde, B2 / K2 sayıları aynı.
+  const yenile = async ({ dv }) => {
+    const job = await yenileBaslat(dv.api, "sirket-001");
+    const done = await bitir001(dv.api, job);
+    assert.equal(done.state, "done", `Devri Yenile: ${JSON.stringify(done.nedenler || done).slice(0, 900)}`);
+    const next = await restart(dv, { now: NOW });
+    const staged = next.server.app.stagedRestore;
+    assert.equal(staged?.ok, true, `yenilenmiş yıl açılışta uygulandı: ${JSON.stringify(staged).slice(0, 400)}`);
+    return { dv: { server: next.server, api: next.api, store: next.server.app.store, root: dv.root } };
+  };
+  cell("(g1) B2 → Devri Yenile: kart 900 / 900 / 0, bakiye 700, gecikmiş 700; işaret yerinde", { diger: 1000, adet: 3, sonra: yenile }, out => {
+    ikiDosya(B2_SON, ["isaret"])(out);
+    assert.equal(out.devirli.isaret, 1, "devirli: yenilemeden sonra işaret yerinde");
+  });
+  cell("(g2) K2 → Devri Yenile: kart 900 / 600 / 300 (01.04 açık), bakiye 1.300, gecikmiş 1.000", { diger: 1000, adet: 1, sonra: yenile }, ikiDosya({ kart: [90000, 60000, 30000], acikTaksit: "2027-04-01:30000", bakiye: 130000, gecikmis: 100000 }, ["isaret"]));
+});
+
+describe("UD #4586 C — KALAN: (h) aynı carinin iki arşiv faturası — iade yalnız kendi faturasının kartına uzanır", () => {
+  // F (01.12) ve F2 (02.12) aynı vadeli 3 × 300 kartlar, ikisinin de 10.12 tahsilatı 300; D 1.000; F'ye iade 900. Elle: F'nin kartı 900 / 900 / 0 (açık 600 iadeyle), artan 300 en eski
+  // borca (D: 1.000 → 700); F2'nin kartı DEĞİŞMEZ 900 / 300 / 600 (01.03 + 01.04 açık); bakiye 1.000 + 900 + 900 − 300 − 300 − 900 = 1.300; gecikmiş = D 700 (taksitlerin vadesi gelmedi).
+  // Yanlış kod: iadeyi F2'nin kartına (ya da ilk bulduğu devir kartına) götüren → F'nin kartında açık kalır, F2'nin kartı kapanır — kırmızı.
+  cell("(h1) F'ye iade 900: F'nin kartı 900 / 900 / 0, F2'nin kartı 900 / 300 / 600 değişmez, bakiye 1.300, gecikmiş 700", { diger: 1000, adet: 3, ikinci: true },
+    ikiDosya({ ...B2_SON, bakiye: 130000, gecikmis: 70000, kart2: [90000, 30000, 60000], acikTaksit2: "2027-03-01:30000 2027-04-01:30000" }, ["isaret"]));
+});
+
+describe("UD #4586 C — KALAN: (x) kilitten sonra kartın kendi tahsilatı iadeden ÖNCE (uzantının üst sınırı)", () => {
+  // K2 + 12.01.2027 kart tahsilatı 100 (iadeden önce; kilitten sonra): tahsilat 01.03'ün 100'ünü kapatır; iade 300 faturanın kendi kartının açık taksitlerini EN ESKİDEN kapatır (01.03'ün
+  // kalan 200'ü + 01.04'ün 100'ü) → kart 900 / 700 / 200 (01.04 açık 200); bakiye 1.000 + 900 − 300 − 100 − 300 = 1.200; gecikmiş = D 1.000.
+  // Yanlış kod (ölçüldü, b506d2bd0): uzantı sınırından ölçüm geçişinin kartla ödeme payını (fixed) düşen DEVİRSİZ kod iadenin yalnız 200'ünü karta, 100'ünü eski borca götürür → kart
+  // 900 / 600 / 300 (01.04 açık 300), gecikmiş 900; arşiv başvurusunu çözmeyen DEVİRLİ kod → kart 900 / 400 / 500 (01.03 açık 200 + 01.04 300), gecikmiş 700 — ikisi de kırmızı.
+  const tahsilat12 = async (side, ids) => okOf("12.01 kart tahsilatı", side.api.post(`/api/workspace/plans/${ids.P}/entries`, { kind: "in", amount: "100", method: "cash", date: "2027-01-12", cashForce: true }));
+  cell("(x1) K2 + 12.01 kart tahsilatı 100 iadeden önce: kart 900 / 700 / 200 (01.04 açık 200), bakiye 1.200, gecikmiş 1.000", { diger: 1000, adet: 1, onceIade: tahsilat12 },
+    ikiDosya({ kart: [90000, 70000, 20000], acikTaksit: "2027-04-01:20000", bakiye: 120000, gecikmis: 100000 }, ["isaret"]));
+});
