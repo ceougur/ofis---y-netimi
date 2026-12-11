@@ -8,3 +8,4 @@
 15:58:34 BİTTİ a3-dar-e2e-senaryo-d5t3-b5-UTC çıkış 0; [kanit] a3-dar-e2e-senaryo-d5t3-b5-UTC: GEÇTİ · çıkış 0 · 27/27 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 8745 / 13674 MB
 15:58:37 BAŞLA a3-dar-e2e-senaryo-d5t3-b5-IST (TZ=Europe/Istanbul) yük 5.64 3.12 1.88; grup bellek 8743 / 13674 MB
 15:59:02 BİTTİ a3-dar-e2e-senaryo-d5t3-b5-IST çıkış 0; [kanit] a3-dar-e2e-senaryo-d5t3-b5-IST: GEÇTİ · çıkış 0 · 27/27 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 8726 / 13674 MB
+15:59:05 dar BİTTİ; yük 5.30 3.28 1.97 3/187 15750
