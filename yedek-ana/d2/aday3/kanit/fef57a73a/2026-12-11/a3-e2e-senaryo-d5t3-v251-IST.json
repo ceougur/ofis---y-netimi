@@ -1,0 +1,32 @@
+{
+  "ad": "a3-e2e-senaryo-d5t3-v251-IST",
+  "komut": "env D5_V251=/root/destek-ortam/ana-yk/eski-v2.5.1 EKRAN_DIR=/root/destek-ortam/ana-yk/tmp-aday3-e2e/ekran-d5t3-v251-IST node test/e2e/senaryo-d5t3-v251.mjs",
+  "commit": "fef57a73a68ba05d2496b00af25571afa75f3380",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T17:45:20.920Z",
+  "sure_sn": 13,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 20,
+    "gecen": 20,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/aday3/kanit/fef57a73a/2026-12-11/a3-e2e-senaryo-d5t3-v251-IST.log",
+  "klasor": "/root/destek-ortam/ana-yk/aday3k",
+  "ham_cikti_sha256": "b845110656068be33db28b2289e464094fcb2d0eb8ce99527bcc30f0564403c1",
+  "ham_cikti_bayt": 3077
+}
