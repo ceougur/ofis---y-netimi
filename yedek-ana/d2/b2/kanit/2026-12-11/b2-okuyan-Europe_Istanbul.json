@@ -1,0 +1,32 @@
+{
+  "ad": "b2-okuyan-Europe_Istanbul",
+  "komut": "node --test test/izt-izleyen-tur-250.test.mjs test/supheli-degersiz-s264-250.test.mjs test/supheli-degersiz-siniri-m2-251.test.mjs test/yapim-asamasi-kapisi.test.mjs test/platform-tasinabilirlik.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/kanit-araci.test.mjs test/ci-kapi-listesi.test.mjs test/yazim-duzeni.test.mjs",
+  "commit": "04fa11d1804a449456066184c977d8d3a5056aca",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T00:11:32.218Z",
+  "sure_sn": 34.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 126,
+    "gecen": 126,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/b2/kanit/2026-12-11/b2-okuyan-Europe_Istanbul.log",
+  "klasor": "/root/destek-ortam/ana-yk/b2",
+  "ham_cikti_sha256": "9447fa2716b364753b22935ac81c330e0373f4b11492c0c21a4a729b21b5b555",
+  "ham_cikti_bayt": 45501
+}
