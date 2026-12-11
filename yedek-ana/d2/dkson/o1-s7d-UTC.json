@@ -1,0 +1,107 @@
+{
+ "tz": "UTC",
+ "azalan:aralik": {
+  "out": 10000,
+  "in": 6000
+ },
+ "azalan:sonra": [
+  200,
+  "{\"id\":\"invoice-4ddc7641-e795-4af7-898f-bd5c1045e3bf\",\"number\":\"A-2026-12-11-300\",\"status\":\"cancelled\"}"
+ ],
+ "azalan:onizleme": {
+  "state": "done",
+  "durdurur": [],
+  "uyarir": [
+   "yeniden-baslatma",
+   "erken-devir"
+  ]
+ },
+ "azalan:devirsiz": {
+  "ocak": [
+   200,
+   "{\"offset\":{\"id\":\"vat-538e1230-5aae-4bf0-b6a8-04d260a547eb\",\"month\":\"2027-01\",\"date\":\"2027-01-31\",\"outMinor\":4000,\"inMinor\":-6000,\"carryInMinor\":0,\"carryOutMinor\":0,\"payableMinor\":10000,\"carriedInMinor\":-6000,\"label\":\"Ocak 2027\",\"lines\":[{\"account\":\"391\",\"name\":\"Hesaplanan KDV\",\"debitMinor\":4000,\"creditMinor\":0},{\"account\":\"191\",\"name\":\"İndirilecek KDV\",\"debitMinor\":6000,\"creditMinor\":0},{\"account\":\"360\",\"name\":\"Ödenecek Vergi ve Fonlar\",\"debitMinor\":0,\"creditMinor\":10000}],\"result\":\"payable\",\"blocks\":[],\"warnings\":[\"Önceki ayların mahsubundan sonra girilen, indirilecek KDV'yi azaltan kayıtlar "
+  ],
+  "liste": "[[\"2026-11\",\"active\",false,20000,0,0,20000],[\"2026-12\",\"active\",false,10000,6000,0,4000],[\"2027-01\",\"active\",false,4000,-6000,0,10000]]",
+  "mizan": [
+   [
+    "191",
+    -60,
+    60,
+    0,
+    0
+   ],
+   [
+    "360",
+    -240,
+    0,
+    100,
+    -340
+   ],
+   [
+    "391",
+    0,
+    40,
+    40,
+    0
+   ]
+  ]
+ },
+ "azalan:vat_openings": [
+  [
+   "191",
+   "2026-12",
+   -6000
+  ],
+  [
+   "360",
+   "",
+   -24000
+  ]
+ ],
+ "azalan:devirli": {
+  "ocak": [
+   200,
+   "{\"offset\":{\"id\":\"vat-5c3977bb-6150-444c-8cf6-ccf7ff3e95c0\",\"month\":\"2027-01\",\"date\":\"2027-01-31\",\"outMinor\":4000,\"inMinor\":0,\"carryInMinor\":0,\"carryOutMinor\":0,\"payableMinor\":4000,\"carriedInMinor\":0,\"label\":\"Ocak 2027\",\"lines\":[{\"account\":\"391\",\"name\":\"Hesaplanan KDV\",\"debitMinor\":4000,\"creditMinor\":0},{\"account\":\"360\",\"name\":\"Ödenecek Vergi ve Fonlar\",\"debitMinor\":0,\"creditMinor\":4000}],\"result\":\"payable\",\"blocks\":[],\"warnings\":[],\"allowed\":true},\"offsets\":[{\"id\":\"vat-5c3977bb-6150-444c-8cf6-ccf7ff3e95c0\",\"month\":\"2027-01\",\"date\":\"2027-01-31\",\"outMinor\":4000,\"inMinor\":0,\"carryInMinor\":0,\"carr"
+  ],
+  "liste": "[[\"2027-01\",\"active\",false,4000,0,0,4000]]",
+  "mizan": [
+   [
+    "191",
+    0,
+    0,
+    60,
+    -60
+   ],
+   [
+    "360",
+    0,
+    0,
+    280,
+    -280
+   ],
+   [
+    "391",
+    0,
+    40,
+    40,
+    0
+   ]
+  ]
+ },
+ "kurus:aralik": {
+  "out": 10000,
+  "in": 6000
+ },
+ "kurus:sonra": [
+  200,
+  "{\"id\":\"invoice-c3e9c383-57cc-4275-955f-ada1a03a487e\",\"kind\":\"sale\",\"kindLabel\":\"Satış Faturası\",\"scenario\":\"service_sale\",\"scenarioLabel\":\"Hizmet Satışı\",\"statu"
+ ],
+ "kurus:onizleme": {
+  "state": "done",
+  "durdurur": [],
+  "uyarir": [
+   "yeniden-baslatma",
+   "erken-devir"
+  ]
+ }
+}

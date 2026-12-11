@@ -1,0 +1,123 @@
+{
+ "tz": "UTC",
+ "azalan:aralik": {
+  "out": 10000,
+  "in": 6000
+ },
+ "azalan:sonra": [
+  200,
+  "{\"id\":\"invoice-80cc6234-a2ed-464d-b49a-57430726eb11\",\"number\":\"A-2026-12-11-300\",\"status\":\"cancelled\"}"
+ ],
+ "azalan:onizleme": {
+  "state": "done",
+  "durdurur": [],
+  "uyarir": [
+   "yeniden-baslatma",
+   "erken-devir"
+  ]
+ },
+ "azalan:devirsiz": {
+  "ocak": [
+   200,
+   "{\"offset\":{\"id\":\"vat-61a6edc1-a591-43a7-bbec-425b2e6aba40\",\"month\":\"2027-01\",\"date\":\"2027-01-31\",\"outMinor\":4000,\"inMinor\":-6000,\"carryInMinor\":0,\"carryOutMinor\":0,\"payableMinor\":10000,\"carriedInMinor\":-6000,\"label\":\"Ocak 2027\",\"lines\":[{\"account\":\"391\",\"name\":\"Hesaplanan KDV\",\"debitMinor\":4000,\"creditMinor\":0},{\"account\":\"191\",\"name\":\"İndirilecek KDV\",\"debitMinor\":6000,\"creditMinor\":0},{\"account\":\"360\",\"name\":\"Ödenecek Vergi ve Fonlar\",\"debitMinor\":0,\"creditMinor\":10000}],\"result\":\"payable\",\"blocks\":[],\"warnings\":[\"Önceki ayların mahsubundan sonra girilen, indirilecek KDV'yi azaltan kayıtlar "
+  ],
+  "liste": "[[\"2026-11\",\"active\",false,20000,0,0,20000],[\"2026-12\",\"active\",false,10000,6000,0,4000],[\"2027-01\",\"active\",false,4000,-6000,0,10000]]",
+  "mizan": [
+   [
+    "191",
+    -60,
+    60,
+    0,
+    0
+   ],
+   [
+    "360",
+    -240,
+    0,
+    100,
+    -340
+   ],
+   [
+    "391",
+    0,
+    40,
+    40,
+    0
+   ]
+  ]
+ },
+ "azalan:vat_openings": [
+  [
+   "191",
+   "2026-12",
+   -6000
+  ],
+  [
+   "360",
+   "",
+   -24000
+  ]
+ ],
+ "azalan:devirli": {
+  "ocak": [
+   200,
+   "{\"offset\":{\"id\":\"vat-91f150c3-027e-4a6e-8337-7f5ec8a8777e\",\"month\":\"2027-01\",\"date\":\"2027-01-31\",\"outMinor\":4000,\"inMinor\":0,\"carryInMinor\":0,\"carryOutMinor\":0,\"payableMinor\":4000,\"carriedInMinor\":0,\"label\":\"Ocak 2027\",\"lines\":[{\"account\":\"391\",\"name\":\"Hesaplanan KDV\",\"debitMinor\":4000,\"creditMinor\":0},{\"account\":\"360\",\"name\":\"Ödenecek Vergi ve Fonlar\",\"debitMinor\":0,\"creditMinor\":4000}],\"result\":\"payable\",\"blocks\":[],\"warnings\":[],\"allowed\":true},\"offsets\":[{\"id\":\"vat-91f150c3-027e-4a6e-8337-7f5ec8a8777e\",\"month\":\"2027-01\",\"date\":\"2027-01-31\",\"outMinor\":4000,\"inMinor\":0,\"carryInMinor\":0,\"carr"
+  ],
+  "liste": "[[\"2027-01\",\"active\",false,4000,0,0,4000]]",
+  "mizan": [
+   [
+    "191",
+    0,
+    0,
+    60,
+    -60
+   ],
+   [
+    "360",
+    0,
+    0,
+    280,
+    -280
+   ],
+   [
+    "391",
+    0,
+    40,
+    40,
+    0
+   ]
+  ]
+ },
+ "kurus:aralik": {
+  "out": 10000,
+  "in": 6000
+ },
+ "kurus:sonra": [
+  200,
+  "{\"id\":\"invoice-40f28121-cd46-435f-a741-5821e975f86c\",\"kind\":\"sale\",\"kindLabel\":\"Satış Faturası\",\"scenario\":\"service_sale\",\"scenarioLabel\":\"Hizmet Satışı\",\"statu"
+ ],
+ "kurus:onizleme": {
+  "state": "done",
+  "durdurur": [
+   {
+    "kod": "kdv-mahsup-sonrasi-degisti",
+    "neOldu": "Aralık 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: Hesaplanan KDV 100,00 TL iken 100,01 TL oldu (0,01 TL arttı).",
+    "ayrinti": [
+     {
+      "ay": "2026-12",
+      "eskiHesaplananMinor": 10000,
+      "hesaplananMinor": 10001,
+      "eskiIndirilecekMinor": 6000,
+      "indirilecekMinor": 6000,
+      "kilitli": false,
+      "sonrakiMahsuplar": []
+     }
+    ]
+   }
+  ],
+  "uyarir": [
+   "yeniden-baslatma",
+   "erken-devir"
+  ]
+ }
+}

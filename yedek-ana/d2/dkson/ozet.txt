@@ -1,0 +1,6 @@
+00:17:19 BAŞLA o1-b2-UTC 04fa11d18 TZ=UTC yük 2.52 2.84 2.59
+00:17:23 BİTTİ o1-b2-UTC çıkış 0
+00:17:24 BAŞLA o1-b2-Europe-Istanbul 04fa11d18 TZ=Europe/Istanbul yük 2.80 2.89 2.61
+00:17:27 BİTTİ o1-b2-Europe-Istanbul çıkış 0
+00:17:28 BAŞLA o1-s7d-UTC c319431b4 TZ=UTC yük 2.80 2.89 2.61
+00:17:31 BİTTİ o1-s7d-UTC çıkış 0
