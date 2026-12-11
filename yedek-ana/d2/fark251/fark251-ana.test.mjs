@@ -36,7 +36,8 @@ function uret(tohum) {
     ilkVade: sec(["2027-01-01", "2027-02-01"]), onTahsil: agir([[0, 4], [100, 2], [300, 3], [450, 1]]),
   }));
   const ilkKilit = r() < 0.85 ? "2026-12-31" : null;
-  const iadeSay = Array(CARI).fill(0), tahsilSay = Array(CARI).fill(0), adimlar = [];
+  // Kilitten önceki kart tahsilatı (onTahsil) tahsilat 0'dır — silme adımı onu da hedefleyebilir (BEKLENEN.txt'teki 'önceden bilinmeyen olası sınıf'ın yolu).
+  const iadeSay = Array(CARI).fill(0), tahsilSay = cariler.map(cfg => (cfg.onTahsil ? 1 : 0)), adimlar = [];
   for (let k = 0; k < ADIM; k++) {
     const tur = agir([["iade", 5], ["iptal", 2], ["kilit", 3], ["tahsil", 3], ["sil", 1]]);
     const c = Math.floor(r() * CARI);
@@ -68,10 +69,15 @@ async function tahsilYaz(api, x, tarih, tutar, fazla) {
 }
 async function kur(api, plan, iz) {
   const ids = { c: [] };
+  // Önce bütün carilerin eski borcu (01.11.2026), sonra taksitli faturalar (01.12.2026): belge serisinde tarih sırası (p0'da tohum 2 'chronology' ile kurulumda durdu — test düzeni hatası).
   for (const [i, cfg] of plan.cariler.entries()) {
     const x = { iadeler: [], tahsiller: [], e2: false };
     x.C = (await ok(`cari ${i}`, api.post("/api/workspace/accounts", { name: `Fark Cari ${i + 1}`, type: "customer", registeredOn: "2026-10-01" }))).id;
     if (cfg.eski) x.D = (await ok("eski borç", api.post("/api/workspace/invoices", { kind: "sale", accountId: x.C, issueDate: "2026-11-01", lines: [{ name: "Eski Hizmet", qty: 1, unitPrice: cfg.eski, discountRate: 0, vatRate: 0 }], payment: { ...pay }, force: true, cashForce: true }))).id;
+    ids.c.push(x);
+  }
+  for (const [i, cfg] of plan.cariler.entries()) {
+    const x = ids.c[i];
     const f = await ok("taksitli fatura", api.post("/api/workspace/invoices", {
       kind: "sale", accountId: x.C, issueDate: F_GUN, lines: [{ name: "Hizmet", qty: cfg.adet, unitPrice: cfg.birim, discountRate: 0, vatRate: 0 }],
       payment: { ...pay, rest: "installments", installments: { count: cfg.taksit, firstDue: cfg.ilkVade } }, force: true, cashForce: true,
@@ -85,7 +91,6 @@ async function kur(api, plan, iz) {
       assert.equal(t.durum, "2xx", `ön tahsilat ${JSON.stringify(t)}`);
       x.tahsiller.push(t.id);
     }
-    ids.c.push(x);
   }
   iz.kilit = null;
   if (plan.ilkKilit) {
