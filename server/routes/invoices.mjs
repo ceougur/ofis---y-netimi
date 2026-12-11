@@ -2406,14 +2406,39 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     for (const row of rows) if (underLock(bond, day, row.date)) out.add(row.id);
     return out;
   }
-  // Kuralına giren iadelerin asıl faturaya mahsup edilen kısmı (kart / bağ defterinin kapatanları — iadenin cari satırı). Kart bu kadarını tutmaya devam eder.
-  function lockKeptAmount(state) {
-    if (!state?.row?.id) return 0;
+  // Kuralına giren iadelerin kartın hedefindeki payı (kart / bağ defteri). closed: asıl faturaya mahsup edilen kısım (asıl faturanın kapatanları — iadenin cari satırı).
+  // 2.5.2 UD #4586 (S-UD4586-1 = A — KULLANICI 11.12.2026 ~06:50 UTC, AYNEN: "önerin uygun ..."; S-KS35-2 = A): excess — iadenin (kendi geri ödemesinden sonra) asıl faturanın açığını
+  // AŞAN kısmı (1. adımdan sonra kalan parası; K1 gereği en eski borca / iade açığına gider) asıl faturanın excess'ine girer; o da hedeften DÜŞÜLMEZ (önceden düşülüyordu: kart
+  // küçülüyor, artan < kapatılan iken faturada hayalet açık taksit kalıyordu). Artan = iadenin alacağı − iadenin kendi kapatanlarından en eski borç sırası ('auto') DIŞINDAKİLER
+  // (adım R geri ödemesi + 1. adımda asıl faturayı kapatan). excess payı faturanın excess'iyle sınırlı: iadeden GELMEYEN fazla (iadeden önce fazla ödenmiş fatura) bugünkü gibi düşülür.
+  // Kart bu kadarını tutmaya devam eder (kuralına giren iade hiç yazılmamış gibi).
+  const keptMemo = new WeakMap(); // aynı durum nesnesi için bir kez (ownTarget iki payı ayrı okur)
+  function lockKept(state) {
+    const none = { closed: 0, excess: 0 };
+    if (!state?.row?.id) return none;
+    if (keptMemo.has(state)) return keptMemo.get(state);
+    const out = lockKeptOf(state);
+    keptMemo.set(state, out);
+    return out;
+  }
+  const lockKeptAmount = state => lockKept(state).closed;
+  const lockKeptExcess = state => lockKept(state).excess;
+  function lockKeptOf(state) {
+    const none = { closed: 0, excess: 0 };
     const kept = lockKeptReturns(state.row.id);
-    if (!kept.size) return 0;
-    const lineIds = new Set();
-    for (const id of kept) for (const entry of store.all("SELECT id FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind <> 'out'", id)) lineIds.add(entry.id);
-    return roundMoney((state.closers || []).filter(closer => lineIds.has(closer.id)).reduce((sum, closer) => sum + (Number(closer.amount) || 0), 0));
+    if (!kept.size) return none;
+    let closed = 0;
+    let over = 0;
+    for (const id of kept) {
+      const credits = store.all("SELECT id, amount FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind <> 'out'", id);
+      const lineIds = new Set(credits.map(entry => entry.id));
+      closed += (state.closers || []).filter(closer => lineIds.has(closer.id)).reduce((sum, closer) => sum + (Number(closer.amount) || 0), 0);
+      const own = settledFor({ id, accountId: state.row.accountId, tryPayable: 0 });
+      if (!Array.isArray(own?.closers)) continue; // iadenin kendi durumu yoksa (olmamalı) artan sayılmaz — bugünkü hedef
+      const used = own.closers.filter(closer => closer.mode !== "auto").reduce((sum, closer) => sum + (Number(closer.amount) || 0), 0);
+      over += Math.max(0, credits.reduce((sum, entry) => sum + (Number(entry.amount) || 0), 0) - used);
+    }
+    return { closed: roundMoney(closed), excess: roundMoney(Math.min(Math.max(0, Number(state.excess) || 0), over)) };
   }
   // İade (kaydı, düzenlemesi, iptali) sonrası asıl faturayı taksitlendiren kart yeni duruma getirilir:
   //  - faturanın kendi kartının kalanı = faturanın açığı (küçülür; iade azaldıysa/iptal edildiyse fatura kalanına kadar büyür);
@@ -2431,8 +2456,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // geri ödemeyi geri ekliyordu (fatura 360 ↔ kart 600).
   function ownTarget(originalId) {
     const state = coverState(originalId);
-    // 2.5.2 KİLİT TUR 4b-3 — BM 2 (S-KS35-2 = A, S-K4B2-3 = A): kilitten sonra yazılmış işaretli iadenin mahsubu hedeften DÜŞÜLMEZ (yukarıda lockKeptAmount).
-    return roundMoney(Math.max(0, (state?.open ?? 0) + lockKeptAmount(state) - (state?.excess ?? 0) + (legacyClosing ? refundsFor(originalId) : 0)));
+    // 2.5.2 KİLİT TUR 4b-3 — BM 2 (S-KS35-2 = A, S-K4B2-3 = A): kilitten sonra yazılmış işaretli iadenin mahsubu hedeften DÜŞÜLMEZ; UD #4586 (S-UD4586-1 = A): açığı aşan artanı da
+    // (yukarıda lockKept).
+    return roundMoney(Math.max(0, (state?.open ?? 0) + lockKeptAmount(state) - ((state?.excess ?? 0) - lockKeptExcess(state)) + (legacyClosing ? refundsFor(originalId) : 0)));
   }
   // 2.5.0 İzleyen küçük tur (S238 = A; tasarım §19.3): log — kesilen taksitler (iade belgesine ownCutItems olarak yazılır); restore — iade iptalinde o iadenin kestiği taksitler (aynı taksitlere geri).
   function ownCard(user, original, touched, note, { log = null, restore = null } = {}) {
@@ -2524,15 +2550,20 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const accountOf = invoiceId => store.get("SELECT account_id AS accountId FROM invoices WHERE id = ?", invoiceId)?.accountId || "";
     // İmzalı açık (K1: geri ödenen iade faturadan düşülmez). Yeni hedef = max(0, imzalı açık); eski kuralın (2.0.24–2.0.26) hedefi = o
     // sürümlerin açığı (geri ödenen iade de düşülmüş, 0'da kırpılı) + geri ödenen.
-    const decide = (state, refunds) => {
+    // 2.5.2 UD #4586 (S-UD4586-1 = A, S-KS35-2 = A; komşu): kuralına giren iadesi olan kartın hedefi ownTarget ile AYNI (lockKept — iade hiç yazılmamış gibi); onarım işaretli
+    // iadenin kestirmediği kartı yeniden başlatmada kesmez. Önceden onarım kuralı bilmiyordu (hedef = açık − fazla).
+    const decide = (state, refunds, kept = null) => {
       const signed = roundMoney(state.open - state.excess + (legacyClosing ? refunds : 0));
-      return { target: roundMoney(Math.max(0, signed)), before: roundMoney(Math.max(0, signed - refunds) + refunds) };
+      const held = kept ? roundMoney(kept.closed + kept.excess) : 0;
+      return { target: roundMoney(Math.max(0, signed + held)), before: roundMoney(Math.max(0, signed - refunds) + refunds) };
     };
     for (const row of rows) {
       const refunds = refundsOf.get(row.id) || 0;
       if (!(refunds > 0.005)) continue;
-      // Eleme: toplu durum (carisi bu açılışta yazılmadıysa ve toplu sonuçta varsa); yoksa cari başına yol.
-      let exact = dirty.size > 0 && dirty.has(accountOf(row.id));
+      // Eleme: toplu durum (carisi bu açılışta yazılmadıysa ve toplu sonuçta varsa); yoksa cari başına yol. Kuralına giren iadesi olan aday (UD #4586) her zaman cari başına yoldan
+      // (lockKept asıl faturanın ve iadenin kapatanlarını okur — toplu durumda yok).
+      const keptHere = lockKeptReturns(row.id).size > 0;
+      let exact = keptHere || (dirty.size > 0 && dirty.has(accountOf(row.id)));
       let state = null;
       if (!exact) {
         if (!batch) {
@@ -2548,7 +2579,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       }
       if (exact) state = coverState(row.id);
       if (!state) continue;
-      let { target, before } = decide(state, refunds);
+      let { target, before } = decide(state, refunds, keptHere ? lockKept(state) : null);
       const left = p.leftOf(row.planId);
       if (!(left > target + 0.005) || left > before + 0.005) continue;
       if (!exact) {
