@@ -174,12 +174,19 @@
           <h4>${esc(baslik)}</h4>${govde}
         </article>`;
     }
+    // son-mm1 (UX-13): ön denetimin ÖZET satırı ("… n neden var (her biri aşağıda ayrıca yazılı)") bir neden değildir — başlık sayısına girmez, listenin üstünde sırasız durur;
+    // başlıktaki sayı = gerçek neden sayısı = özetin söylediği sayı. Özet: sunucunun işareti (ozet: true; Devri Yenile) ya da olağan devrin özet kodu.
+    const ozetMi = item => Boolean(item && typeof item === "object" && (item.ozet === true || item.kod === "on-denetim"));
     /** Nedenler ve uyarılar iki AYRI başlık altında, hepsi birlikte. */
     function nedenlerHtml(durdurur = [], uyarir = []) {
       const stop = Array.isArray(durdurur) ? durdurur : [];
       const warn = Array.isArray(uyarir) ? uyarir : [];
-      const block = (baslik, list, bos, tur) =>
-        `<section class="hof-devir-nedenler is-${tur}" data-devir-nedenler="${tur}" aria-label="${esc(baslik)}"><h3>${esc(baslik)} <span class="hof-devir-sayi">${sayi(list.length)}</span></h3>${list.length ? list.map((item, index) => iletiHtml({ ...item, seviye: tur === "uyarir" ? "uyarir" : item.seviye || "durdurur" }, { sira: index + 1 })).join("") : `<p class="hof-muted">${esc(bos)}</p>`}</section>`;
+      const block = (baslik, all, bos, tur) => {
+        const ozet = tur === "durdurur" ? all.filter(ozetMi) : [];
+        const list = tur === "durdurur" ? all.filter(item => !ozetMi(item)) : all;
+        const ust = ozet.map(item => iletiHtml({ ...item, seviye: item.seviye || "durdurur" }).replace('data-devir-neden="durdurur"', 'data-devir-neden="durdurur" data-devir-neden-ozet')).join("");
+        return `<section class="hof-devir-nedenler is-${tur}" data-devir-nedenler="${tur}" aria-label="${esc(baslik)}"><h3>${esc(baslik)} <span class="hof-devir-sayi">${sayi(list.length)}</span></h3>${ust}${list.length ? list.map((item, index) => iletiHtml({ ...item, seviye: tur === "uyarir" ? "uyarir" : item.seviye || "durdurur" }, { sira: index + 1 })).join("") : ozet.length ? "" : `<p class="hof-muted">${esc(bos)}</p>`}</section>`;
+      };
       return `${block("Devri Durduran Nedenler", stop, "Devri durduran neden yok.", "durdurur")}${block("Uyarılar", warn, "Uyarı yok.", "uyarir")}`;
     }
     /** Hatalı yanıttan nedenler (409 gövdesinin ileti.nedenler'i, yoksa tek ileti, yoksa sunucu cümlesi). */
@@ -1378,6 +1385,17 @@
           ${j.yedek ? `<p>Devri Yenile öncesi yedek: <code>${esc(j.yedek)}</code></p>` : ""}
           ${(j.uyarilar || []).length ? D5.nedenlerHtml([], j.uyarilar) : ""}
           ${bekleme.istendi ? "" : '<div class="adm-actions"><button type="button" class="hof-button hof-button-ghost" data-devir-durum-don>Duruma Dön</button></div>'}
+        </section>`;
+    }
+    // son-mm1 (S-MS-1 = A): Bitir takas başlamadan durdu — oturum AÇIK, düzeltmeler duruyor: nedenler + Düzeltme Oturumuna Dön (Git ile aynı yer ve görünüm), Bitir, Vazgeç.
+    if (j.state === "oturum" && (j.nedenler || []).length) {
+      return `<section class="adm-card hof-devir-yenile-kart" data-devir-yenile-durum="durdu">
+          <h3>Devri Yenileme Durdu</h3>
+          <p data-devir-yenile-acik>${esc(`${yil ? `${yil} yılının` : "Devrin"} yenilenmesi tamamlanmadı; düzeltme oturumunuz açık ve girdiğiniz düzeltmeler duruyor. Aşağıdaki nedenleri oturumda giderip Bitir'e yeniden basın.`)}${j.canli?.ayni === true ? " Şirketin verisi değişmedi." : ""}</p>
+          ${j.sonGun ? `<p data-devir-yenile-son>${esc(`Oturum ${D5.saatKadar(j.sonGun)} açık kalır; o ana kadar bitirilmezse kendiliğinden kapanır ve düzeltmeler uygulanmaz.`)}</p>` : ""}
+          ${D5.nedenlerHtml(j.nedenler || [], j.uyarilar || [])}
+          ${D5.cakismaHtml(j.cakisma)}
+          <div class="adm-actions">${j.oturum?.adres ? `<a class="hof-button" href="${esc(j.oturum.adres)}" data-devir-yenile-don>Düzeltme Oturumuna Dön</a>` : ""}<button type="button" class="hof-button hof-button-ghost" data-devir-yenile-bitir>Bitir</button><button type="button" class="hof-button hof-button-ghost" data-devir-yenile-vazgec>Vazgeç</button><button type="button" class="hof-button hof-button-ghost" data-devir-durum-don>Duruma Dön</button></div>
         </section>`;
     }
     if (j.state === "oturum") {
