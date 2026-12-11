@@ -7,3 +7,4 @@
     # cancelled 0
     # skipped 0
     # todo 0
+10:47:15 BAŞLA ud4586-yk-yeni-IST (TZ=Europe/Istanbul) yük 1.83 0.65 0.68; grup rss 549 MB, kullanım 12600 / 13674 MB

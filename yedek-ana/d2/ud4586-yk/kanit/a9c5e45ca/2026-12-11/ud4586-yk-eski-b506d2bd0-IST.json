@@ -1,0 +1,43 @@
+{
+  "ad": "ud4586-yk-eski-b506d2bd0-IST",
+  "komut": "node --test --test-concurrency=2 test/ud4586c-devirli-iade-252.test.mjs",
+  "commit": "b506d2bd03a33661e204e32e858730ae9477204c",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1523 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-11T10:47:08.389Z",
+  "sure_sn": 10.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 2,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "UD \\#4586 (BM-UD4586-DVR-1 = A) — ÇEKİRDEK: devirli dosyada arşivdeki taksitli faturaya iade, devirli = devirsiz › (a) B2 — iade 900, eski borç 1.000: kart 900 / 900 / 0, açık taksit yok, bakiye 700, gecikmiş 700 (devirli = devirsiz)",
+      "konum": "test/ud4586c-devirli-iade-252.test.mjs:100:37",
+      "hata": "devirli: {\"devirsiz\":{\"kart\":[90000,90000,0],\"acikTaksit\":\"\",\"bakiye\":70000,\"gecikmis\":70000,\"bag\":\"invoice-2edd131a-03bb-4f79-84a5-5f1487add12f\",\"isaret\":1},\"devirli\":{\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bakiye\":70000,\"gecikmis\":10000,\"bag\":\"\",\"isaret\":null}} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "UD \\#4586 (BM-UD4586-DVR-1 = A) — ÇEKİRDEK: devirli dosyada arşivdeki taksitli faturaya iade, devirli = devirsiz › (b) K2 — iade 300, eski borç 1.000: kart 900 / 600 / 300 (01.04 açık), bakiye 1.300, gecikmiş 1.000; Alacak Yaşlandırma VG 300 · 61–90 Gün 1.000 · Toplam 1.300 (devirli = devirsiz)",
+      "konum": "test/ud4586c-devirli-iade-252.test.mjs:100:37",
+      "hata": "devirli: {\"devirsiz\":{\"kart\":[90000,60000,30000],\"acikTaksit\":\"2027-04-01:30000\",\"bakiye\":130000,\"gecikmis\":100000,\"bag\":\"invoice-4eefaea7-c026-4099-a6d6-3e0811f58bfb\",\"isaret\":1},\"devirli\":{\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bakiye\":130000,\"gecikmis\":70000,\"bag\":\"\",\"isaret\":null},\"yas\":{\"devirsiz\":{\"cols\":[\"Cari / Kişi\",\"Vade Gecikme (Gün)\",\"Vadesi Gelmemiş\",\"1–30 Gün\",\"31–60 Gün\",\"61–90 Gün\",\"90+ Gün\",\"Faturasız Alacak (dilimlere dahil)\",\"Şüpheli Alacak (dilimlere dahil)\",\"Toplam Gecikmiş\",\"Toplam\"],\"row\":[\"Devirli İade Kartı\",\"75\",30000,0,0,100000,0,\"\",\"\",100000,130000]},\"devirli\":{\"cols\":[\"Cari / Kişi\",\"Vade Gecikme (Gün)\",\"Vadesi Gelmemiş\",\"1–30 Gün\",\"31–60 Gün\",\"61–90 Gün\",\"90+ Gün\",\"Faturasız Alacak (dilimlere dahil)\",\"Şüpheli Alacak (dilimlere dahil)\",\"Toplam Gecikmiş\",\"Toplam\"],\"row\":[\"Devirli İade Kartı\",\"75\",60000,0,0,70000,0,\"\",\"\",70000,130000]}}} · + actual - expected · { (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/ud4586-yk/kanit/a9c5e45ca/2026-12-11/ud4586-yk-eski-b506d2bd0-IST.log",
+  "klasor": "/root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0",
+  "ham_cikti_sha256": "e714d113fc2ae19ed6c1f5c1876fe6d71a5a415631ca9606df797d31bfdc5c88",
+  "ham_cikti_bayt": 9542
+}
