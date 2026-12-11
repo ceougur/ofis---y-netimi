@@ -12,6 +12,8 @@
 # 11.12 ud4586c: DOSYA SINIRI'na server/lib/obligation-input.mjs eklendi (BAŞ MİMAR KARARI BM-UD4586-SINIR-1 — sıranın girdi kurucusu).
 # 11.12 ud4586d: DOSYA SINIRI'na server/routes/ledger.mjs (kilit yazan ortak işlevden yalnız çağrı) ve server/app.mjs (açılışta yalnız çağrı) eklendi — görev metni DOSYA SINIRI (BM-UD4586D-0).
 # 11.12 ud4586d G34: EKSTRA_DEGISEN="<yol> ..." — DEĞİŞMİŞ (eklenmemiş) test dosyaları da eski ağaca kopyalanıp koşulur (ders 7: yeni beklenti eski kodda kırmızı); koşudan sonra git checkout ile geri alınır.
+# 11.12 ud4586e: DOSYA SINIRI'na server/routes/plans.mjs eklendi (K8 — kilitli hâlde kartın kendi hesabı; görev metni BM-SORU-39 / BM-UD4586E-K8);
+#   EKSTRA_YENI="<yol> ..." — yeni işinde önceki turların test dosyaları da (b / c / d + kaynak taraması) aynı ağaçta, iki TZ.
 # Her iş ayrı arka plan işi (dış sınır 2 saat; ders 50 / 55). Kırmızı parça yeşil için YENİDEN KOŞULMAZ (ders 20). Kanıt commit'e göre klasörlenir.
 ANA=/home/user/ofis---y-netimi
 B=/root/destek-ortam/ana-yk
@@ -51,14 +53,15 @@ kos() {  # $1 ad, $2 TZ, $3 sn, $4 ağaç, gerisi komut
 }
 kur "$W" "$C" || exit 1
 temiz "$W" || { echo "$(date -u +%H:%M:%S) yeni ağaç temiz değil — DUR" >> "$OZ"; exit 1; }
-[ -z "$(git -C "$ANA" diff --name-only "$TABAN" "$C" -- server client tools package.json package-lock.json .github | grep -v -E '^server/routes/invoices\.mjs$|^server/lib/invoice-settle\.mjs$|^server/lib/obligation-queue\.mjs$|^server/lib/devir/archive-invoices\.mjs$|^server/lib/obligation-input\.mjs$|^server/routes/ledger\.mjs$|^server/app\.mjs$')" ] \
+[ -z "$(git -C "$ANA" diff --name-only "$TABAN" "$C" -- server client tools package.json package-lock.json .github | grep -v -E '^server/routes/invoices\.mjs$|^server/lib/invoice-settle\.mjs$|^server/lib/obligation-queue\.mjs$|^server/lib/devir/archive-invoices\.mjs$|^server/lib/obligation-input\.mjs$|^server/routes/ledger\.mjs$|^server/app\.mjs$|^server/routes/plans\.mjs$')" ] \
   || { echo "$(date -u +%H:%M:%S) DOSYA SINIRI DIŞINDA değişiklik: $(git -C "$ANA" diff --name-only "$TABAN" "$C" -- server client tools package.json package-lock.json .github | tr '\n' ' ') — DUR" >> "$OZ"; exit 1; }
 mapfile -t YENI < <(git -C "$ANA" diff --name-only --diff-filter=A "$TABAN" "$C" -- 'test/*.test.mjs' 'test/**/*.test.mjs' | grep -E "${YENI_FILTRE:-.}")
 echo "$(date -u +%H:%M:%S) BAŞLADI $IS commit $C; yeni test dosyaları: ${YENI[*]:-YOK}; değişen kod: $(git -C "$ANA" diff --stat "$TABAN" "$C" -- server | tail -1); yük $(cat /proc/loadavg); $(grup)" >> "$OZ"
 case $IS in
   yeni)
     [ ${#YENI[@]} -gt 0 ] || { echo "yeni test dosyası yok — DUR" >> "$OZ"; exit 1; }
-    for tz in UTC Europe/Istanbul; do n=${tz/Europe\/Istanbul/IST}; kos ud4586-yk-yeni-$n "$tz" 1800 "$W" node --test --test-concurrency=2 "${YENI[@]}"; done ;;
+    EY=(${EKSTRA_YENI:-}); echo "    ek (önceki turlar): ${EY[*]:-yok}" >> "$OZ"
+    for tz in UTC Europe/Istanbul; do n=${tz/Europe\/Istanbul/IST}; kos ud4586-yk-yeni-$n "$tz" 1800 "$W" node --test --test-concurrency=2 "${YENI[@]}" "${EY[@]}"; done ;;
   eski)
     [ ${#YENI[@]} -gt 0 ] || { echo "yeni test dosyası yok — DUR" >> "$OZ"; exit 1; }
     kur "$E" "$TABAN" || exit 1
