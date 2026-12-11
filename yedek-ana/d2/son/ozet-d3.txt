@@ -29,3 +29,19 @@
     ok 14 - 001: S-T2-1 sınıfı — K sonrası mahsubun ≤K belgesi yeni yıla ayrıldı ve carisi devirsiz eşdeğerde (4 cari)
     not ok 19 - 002: ön denetimde DURDURUR yok (kdv-mahsup-yapilmamis)
     # veri klasörü (inceleme için kaldı): /root/destek-ortam/ana-yk/tmp-son-d3/d3-gercek-veri-dozGn7
+07:13:58 BAŞLA d3 eski v2.5.1 (2525b2f98) TZ Europe/Istanbul tohum 7 yük 5.72 5.34 4.06; grup bellek 7202 / 13674 MB
+07:23:59 BİTTİ d3 v2.5.1 Europe/Istanbul çıkış 1; # tests 22 # pass 18 # fail 4 
+    not ok 1 - 001 (çare öncesi): DURDURUR yalnız S-KD-1 "Kilidi Açıp Yeniden Kilitleyin" (kdv-mahsup-yapilmamis)
+    not ok 2 - 001 (çare öncesi): alt defter farkının carileri = Kayıt Tarihi ≤K olan Excel kartlarının carileri (0 / 4)
+    not ok 9 - 001: ön denetimde DURDURUR yok (kdv-mahsup-yapilmamis)
+    not ok 19 - 002: ön denetimde DURDURUR yok (kdv-mahsup-yapilmamis)
+    not ok 1 - 001 (çare öncesi): DURDURUR yalnız S-KD-1 "Kilidi Açıp Yeniden Kilitleyin" (kdv-mahsup-yapilmamis)
+    # 001 (çare öncesi) S-KD-1 iletisi: yok
+    not ok 9 - 001: ön denetimde DURDURUR yok (kdv-mahsup-yapilmamis)
+    # 001: devirsiz eşdeğer dışında kalan cari 51 (kartlı / şüpheli); bağ listesi 42 (açık kaleme 12, arşive 30); evrak 112 {"portfolio":{"adet":66,"minor":7007800},"bank":{"adet":4,"minor":496200},"endorsed":{"adet":15,"minor":1344500},"bounced":{"adet":16,"minor":1742400},"pending":{"adet"
+    # 001: BEKLENEN FARK (S-T4-1 = A; program düzeltmesi kilit paketinde): 0 cari, 0 karşılaştırma []
+    ok 13 - 001: devirsiz eşdeğer — 3684 karşılaştırma (cari × gün × seçenek), sınıf dışı fark 0 (S-T4-1 sınıfı ayrı: 0) []
+    # 001: S-T2-1 ayırımı 4 (yeni yıla 2, K'de kapanan 2); carisi 4, devirsiz eşdeğerde 4
+    ok 14 - 001: S-T2-1 sınıfı — K sonrası mahsubun ≤K belgesi yeni yıla ayrıldı ve carisi devirsiz eşdeğerde (4 cari)
+    not ok 19 - 002: ön denetimde DURDURUR yok (kdv-mahsup-yapilmamis)
+    # veri klasörü (inceleme için kaldı): /root/destek-ortam/ana-yk/tmp-son-d3/d3-gercek-veri-pYX9PH
