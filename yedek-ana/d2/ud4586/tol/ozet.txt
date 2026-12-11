@@ -1,0 +1,12 @@
+06:53:59 BAŞLA tohum 4 yük 0.07 0.05 0.55
+06:53:59 BAŞLA tohum 5 yük 0.07 0.05 0.55
+06:53:59 BAŞLA tohum 6 yük 0.07 0.05 0.55
+07:23:50 BİTTİ tohum 6 çıkış 0; tolerans 718; Tohum 6: 5000 işlem, 5002 doğrulama, 1174 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 1790.2 sn
+07:23:50 BAŞLA tohum 10 yük 5.34 5.26 4.65
+07:24:08 BİTTİ tohum 4 çıkış 0; tolerans 431; Tohum 4: 5000 işlem, 5002 doğrulama, 1136 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 1807.7 sn
+07:24:08 BAŞLA tohum 7 yük 5.31 5.26 4.66
+07:28:01 BİTTİ tohum 5 çıkış 0; tolerans 5128; Tohum 5: 5000 işlem, 5002 doğrulama, 1174 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 2041.1 sn
+07:28:01 BAŞLA tohum 8 yük 4.81 4.87 4.61
+07:52:32 BİTTİ tohum 7 çıkış 0; tolerans 1860; Tohum 7: 5000 işlem, 5002 doğrulama, 1198 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 1703.5 sn
+07:52:59 BİTTİ tohum 10 çıkış 0; tolerans 1319; Tohum 10: 5000 işlem, 5002 doğrulama, 1269 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 1747.5 sn
+07:55:21 BİTTİ tohum 8 çıkış 0; tolerans 124; Tohum 8: 5000 işlem, 5002 doğrulama, 1254 beklenen ret (eksiye düşürme / aşım), eşzamanlı 60 istek · 1638.9 sn
