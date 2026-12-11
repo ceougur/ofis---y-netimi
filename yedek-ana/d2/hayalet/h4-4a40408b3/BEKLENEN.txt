@@ -1,0 +1,5 @@
+hayalet4 — ÖNCEDEN YAZILAN BEKLENEN (11.12.2026 ~12:45 UTC, koşudan ÖNCE; kaynak: S238 = A (iade iptali kestiği taksitlere geri yazar — 2.5.0), 2.5.1 davranışı, hayalet3'te ölçülen 2.5.1 küçültme yönü (en erken açık taksit kesilir)).
+B3 (fatura 01.12.2026 900 = 3 × 300, vade 01.02 / 01.03 / 01.04; kart tahsilatı yok; eski borç D 1.000; kilit 31.12; iade 300 (10.01.2027)); bugün 15.03.2027; kilit kaldırılır, sonra İADE İPTAL edilir:
+  v251 ve onceki (e8f58a955) · iptal sonrası : kart [90000, 0, 90000]; taksitler 01.02 / 01.03 / 01.04 × 30000; açık üçü; f 90000; d 100000; bakiye 190000; gecikmiş 160000 (D 1.000 + 01.02 + 01.03).
+  yeni · iptal sonrası                        : AYNI olmalı (S238 = A). Dar kontrol BULGU 2 ölçümü: 01.03:300 01.04:600, gecikmiş 1.300 → AYKIRI.
+  · iptal + 31.12'ye yeniden koy              : iade iptal → işaretli iade yok → kart değişmez (iptal sonrası ile aynı).
