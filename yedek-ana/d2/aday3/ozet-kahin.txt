@@ -12,3 +12,4 @@
 15:51:36 BAŞLA a3-kahin-defter-UTC (TZ=UTC) yük 0.71 0.55 0.91; grup bellek 7922 / 13674 MB
 15:51:40 BİTTİ a3-kahin-defter-UTC çıkış 0; [kanit] a3-kahin-defter-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 7931 / 13674 MB
 15:51:42 BAŞLA a3-kahin-cari-UTC (TZ=UTC) yük 0.81 0.57 0.92; grup bellek 7927 / 13674 MB
+16:04:59 BİTTİ a3-kahin-cari-UTC çıkış 1; [kanit] a3-kahin-cari-UTC: BAŞARISIZ (çıkış 1; 367 başarısız, 0 iptal) · çıkış 1 · 33528/33895 geçti, 367 başarısız, 0 iptal, 0 atlanan · commit fef57a7 +1 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup bellek 8148 / 13674 MB
