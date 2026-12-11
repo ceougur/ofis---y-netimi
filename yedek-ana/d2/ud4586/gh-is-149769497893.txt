@@ -1,0 +1,454 @@
+﻿2026-12-11T05:34:51.0607636Z Current runner version: '2.338.2'
+2026-12-11T05:34:51.0640367Z ##[group]Runner Image Provisioner
+2026-12-11T05:34:51.0641528Z Hosted Compute Agent
+2026-12-11T05:34:51.0642450Z Version: 20261111.635
+2026-12-11T05:34:51.0643625Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T05:34:51.0644786Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T05:34:51.0645761Z Worker ID: {6b43a3bf-0b86-4651-a1b3-0491a0fed1aa}
+2026-12-11T05:34:51.0646798Z Region: eastus
+2026-12-11T05:34:51.0647663Z Cloud: Azure
+2026-12-11T05:34:51.0648480Z ##[endgroup]
+2026-12-11T05:34:51.0650369Z ##[group]Operating System
+2026-12-11T05:34:51.0651212Z Ubuntu
+2026-12-11T05:34:51.0652042Z 26.04.1
+2026-12-11T05:34:51.0652805Z LTS
+2026-12-11T05:34:51.0653765Z ##[endgroup]
+2026-12-11T05:34:51.0654706Z ##[group]Runner Image
+2026-12-11T05:34:51.0655565Z Image: ubuntu-26.04
+2026-12-11T05:34:51.0656495Z Version: 20261129.15.1
+2026-12-11T05:34:51.0658348Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-11T05:34:51.0660871Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-11T05:34:51.0662375Z ##[endgroup]
+2026-12-11T05:34:51.0664506Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T05:34:51.0666957Z Contents: read
+2026-12-11T05:34:51.0668072Z Metadata: read
+2026-12-11T05:34:51.0668679Z Packages: read
+2026-12-11T05:34:51.0669367Z ##[endgroup]
+2026-12-11T05:34:51.0671524Z Secret source: Actions
+2026-12-11T05:34:51.0672544Z Cache mode: write
+2026-12-11T05:34:51.0673590Z Prepare workflow directory
+2026-12-11T05:34:51.1208211Z Prepare all required actions
+2026-12-11T05:34:51.1280326Z Getting action download info
+2026-12-11T05:34:51.3825338Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-11T05:34:51.4850090Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-11T05:34:51.5642467Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-11T05:34:51.7337761Z Complete job name: Mutabakat (ubuntu-latest, tohum 5)
+2026-12-11T05:34:51.8174694Z ##[group]Run actions/checkout@v4
+2026-12-11T05:34:51.8175574Z with:
+2026-12-11T05:34:51.8175997Z   fetch-depth: 0
+2026-12-11T05:34:51.8176437Z   fetch-tags: true
+2026-12-11T05:34:51.8176916Z   repository: ceougur/ofis---y-netimi
+2026-12-11T05:34:51.8180622Z   token: ***
+2026-12-11T05:34:51.8181043Z   ssh-strict: true
+2026-12-11T05:34:51.8181485Z   ssh-user: git
+2026-12-11T05:34:51.8181923Z   persist-credentials: true
+2026-12-11T05:34:51.8182411Z   clean: true
+2026-12-11T05:34:51.8182853Z   sparse-checkout-cone-mode: true
+2026-12-11T05:34:51.8183544Z   show-progress: true
+2026-12-11T05:34:51.8183992Z   lfs: false
+2026-12-11T05:34:51.8184402Z   submodules: false
+2026-12-11T05:34:51.8184849Z   set-safe-directory: true
+2026-12-11T05:34:51.8185354Z   allow-unsafe-pr-checkout: false
+2026-12-11T05:34:51.8186098Z env:
+2026-12-11T05:34:51.8186519Z   MUTABAKAT_ISLEM: 5000
+2026-12-11T05:34:51.8187011Z   GUVENILIRLIK_ISLEM: 10000
+2026-12-11T05:34:51.8187498Z   KANIT_DIR: kanit-cikti
+2026-12-11T05:34:51.8187986Z ##[endgroup]
+2026-12-11T05:34:52.1395179Z Syncing repository: ceougur/ofis---y-netimi
+2026-12-11T05:34:52.1397520Z ##[group]Getting Git version info
+2026-12-11T05:34:52.1398398Z Working directory is '/home/runner/work/ofis---y-netimi/ofis---y-netimi'
+2026-12-11T05:34:52.1399802Z [command]/usr/bin/git version
+2026-12-11T05:34:52.1400406Z git version 2.56.1
+2026-12-11T05:34:52.1424797Z ##[endgroup]
+2026-12-11T05:34:52.1448927Z Temporarily overriding HOME='/home/runner/work/_temp/8bcc35c9-af28-49b4-b0db-6258d4bfc287' before making global git config changes
+2026-12-11T05:34:52.1451874Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T05:34:52.1459905Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ofis---y-netimi/ofis---y-netimi
+2026-12-11T05:34:52.1550681Z Deleting the contents of '/home/runner/work/ofis---y-netimi/ofis---y-netimi'
+2026-12-11T05:34:52.1555274Z ##[group]Initializing the repository
+2026-12-11T05:34:52.1559807Z [command]/usr/bin/git init /home/runner/work/ofis---y-netimi/ofis---y-netimi
+2026-12-11T05:34:52.1683529Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T05:34:52.1684871Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T05:34:52.1686143Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T05:34:52.1687687Z hint: call:
+2026-12-11T05:34:52.1688422Z hint:
+2026-12-11T05:34:52.1689374Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T05:34:52.1690673Z hint:
+2026-12-11T05:34:52.1691790Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T05:34:52.1693981Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T05:34:52.1695772Z hint:
+2026-12-11T05:34:52.1696675Z hint: 	git branch -m <name>
+2026-12-11T05:34:52.1697831Z hint:
+2026-12-11T05:34:52.1699192Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T05:34:52.1703542Z Initialized empty Git repository in /home/runner/work/ofis---y-netimi/ofis---y-netimi/.git/
+2026-12-11T05:34:52.1723225Z [command]/usr/bin/git remote add origin https://github.com/ceougur/ofis---y-netimi
+2026-12-11T05:34:52.1804706Z ##[endgroup]
+2026-12-11T05:34:52.1806851Z ##[group]Disabling automatic garbage collection
+2026-12-11T05:34:52.1814067Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T05:34:52.1858897Z ##[endgroup]
+2026-12-11T05:34:52.1860349Z ##[group]Setting up auth
+2026-12-11T05:34:52.1868136Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T05:34:52.1910728Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T05:34:52.2499008Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T05:34:52.2536635Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T05:34:52.2814322Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T05:34:52.2853362Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T05:34:52.3131532Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T05:34:52.3171433Z ##[endgroup]
+2026-12-11T05:34:52.3172543Z ##[group]Fetching the repository
+2026-12-11T05:34:52.3181725Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-11T05:35:05.7235660Z From https://github.com/ceougur/ofis---y-netimi
+2026-12-11T05:35:05.7236573Z  * [new branch]          claude/ajan-252-aday-belge -> origin/claude/ajan-252-aday-belge
+2026-12-11T05:35:05.7237709Z  * [new branch]          claude/ajan-252-ana     -> origin/claude/ajan-252-ana
+2026-12-11T05:35:05.7238853Z  * [new branch]          claude/ajan-252-birlesik-d -> origin/claude/ajan-252-birlesik-d
+2026-12-11T05:35:05.7240110Z  * [new branch]          claude/ajan-252-birlesik-k -> origin/claude/ajan-252-birlesik-k
+2026-12-11T05:35:05.7241163Z  * [new branch]          claude/ajan-252-bkt1    -> origin/claude/ajan-252-bkt1
+2026-12-11T05:35:05.7241856Z  * [new branch]          claude/ajan-252-bkt2    -> origin/claude/ajan-252-bkt2
+2026-12-11T05:35:05.7242593Z  * [new branch]          claude/ajan-252-bkt3    -> origin/claude/ajan-252-bkt3
+2026-12-11T05:35:05.7243795Z  * [new branch]          claude/ajan-252-c6on    -> origin/claude/ajan-252-c6on
+2026-12-11T05:35:05.7245031Z  * [new branch]          claude/ajan-252-cik     -> origin/claude/ajan-252-cik
+2026-12-11T05:35:05.7245664Z  * [new branch]          claude/ajan-252-d4a1    -> origin/claude/ajan-252-d4a1
+2026-12-11T05:35:05.7246222Z  * [new branch]          claude/ajan-252-d4a10   -> origin/claude/ajan-252-d4a10
+2026-12-11T05:35:05.7246784Z  * [new branch]          claude/ajan-252-d4a11   -> origin/claude/ajan-252-d4a11
+2026-12-11T05:35:05.7247345Z  * [new branch]          claude/ajan-252-d4a12   -> origin/claude/ajan-252-d4a12
+2026-12-11T05:35:05.7247927Z  * [new branch]          claude/ajan-252-d4a13   -> origin/claude/ajan-252-d4a13
+2026-12-11T05:35:05.7248508Z  * [new branch]          claude/ajan-252-d4a14   -> origin/claude/ajan-252-d4a14
+2026-12-11T05:35:05.7249061Z  * [new branch]          claude/ajan-252-d4a2    -> origin/claude/ajan-252-d4a2
+2026-12-11T05:35:05.7249583Z  * [new branch]          claude/ajan-252-d4a3    -> origin/claude/ajan-252-d4a3
+2026-12-11T05:35:05.7250108Z  * [new branch]          claude/ajan-252-d4a4    -> origin/claude/ajan-252-d4a4
+2026-12-11T05:35:05.7250656Z  * [new branch]          claude/ajan-252-d4a5    -> origin/claude/ajan-252-d4a5
+2026-12-11T05:35:05.7251267Z  * [new branch]          claude/ajan-252-d4a6    -> origin/claude/ajan-252-d4a6
+2026-12-11T05:35:05.7251901Z  * [new branch]          claude/ajan-252-d4a7    -> origin/claude/ajan-252-d4a7
+2026-12-11T05:35:05.7252429Z  * [new branch]          claude/ajan-252-d4a8    -> origin/claude/ajan-252-d4a8
+2026-12-11T05:35:05.7253228Z  * [new branch]          claude/ajan-252-d4a9    -> origin/claude/ajan-252-d4a9
+2026-12-11T05:35:05.7253858Z  * [new branch]          claude/ajan-252-d4b1    -> origin/claude/ajan-252-d4b1
+2026-12-11T05:35:05.7254392Z  * [new branch]          claude/ajan-252-d4b2    -> origin/claude/ajan-252-d4b2
+2026-12-11T05:35:05.7254933Z  * [new branch]          claude/ajan-252-d4c1    -> origin/claude/ajan-252-d4c1
+2026-12-11T05:35:05.7255473Z  * [new branch]          claude/ajan-252-d4c2    -> origin/claude/ajan-252-d4c2
+2026-12-11T05:35:05.7256003Z  * [new branch]          claude/ajan-252-d4c3    -> origin/claude/ajan-252-d4c3
+2026-12-11T05:35:05.7256987Z  * [new branch]          claude/ajan-252-d4c4    -> origin/claude/ajan-252-d4c4
+2026-12-11T05:35:05.7257597Z  * [new branch]          claude/ajan-252-d5      -> origin/claude/ajan-252-d5
+2026-12-11T05:35:05.7258115Z  * [new branch]          claude/ajan-252-d5t2    -> origin/claude/ajan-252-d5t2
+2026-12-11T05:35:05.7258627Z  * [new branch]          claude/ajan-252-d5t3    -> origin/claude/ajan-252-d5t3
+2026-12-11T05:35:05.7259147Z  * [new branch]          claude/ajan-252-deneme  -> origin/claude/ajan-252-deneme
+2026-12-11T05:35:05.7259694Z  * [new branch]          claude/ajan-252-dk-a1213 -> origin/claude/ajan-252-dk-a1213
+2026-12-11T05:35:05.7260241Z  * [new branch]          claude/ajan-252-dk-duz  -> origin/claude/ajan-252-dk-duz
+2026-12-11T05:35:05.7260805Z  * [new branch]          claude/ajan-252-dk-s7   -> origin/claude/ajan-252-dk-s7
+2026-12-11T05:35:05.7261346Z  * [new branch]          claude/ajan-252-dk-son  -> origin/claude/ajan-252-dk-son
+2026-12-11T05:35:05.7261882Z  * [new branch]          claude/ajan-252-dy1     -> origin/claude/ajan-252-dy1
+2026-12-11T05:35:05.7262400Z  * [new branch]          claude/ajan-252-dy2     -> origin/claude/ajan-252-dy2
+2026-12-11T05:35:05.7263127Z  * [new branch]          claude/ajan-252-dy3     -> origin/claude/ajan-252-dy3
+2026-12-11T05:35:05.7263657Z  * [new branch]          claude/ajan-252-g1      -> origin/claude/ajan-252-g1
+2026-12-11T05:35:05.7352177Z  * [new branch]          claude/ajan-252-hiz20   -> origin/claude/ajan-252-hiz20
+2026-12-11T05:35:05.7353493Z  * [new branch]          claude/ajan-252-kc35    -> origin/claude/ajan-252-kc35
+2026-12-11T05:35:05.7354362Z  * [new branch]          claude/ajan-252-kc36    -> origin/claude/ajan-252-kc36
+2026-12-11T05:35:05.7354944Z  * [new branch]          claude/ajan-252-kc37    -> origin/claude/ajan-252-kc37
+2026-12-11T05:35:05.7355513Z  * [new branch]          claude/ajan-252-kc38    -> origin/claude/ajan-252-kc38
+2026-12-11T05:35:05.7356400Z  * [new branch]          claude/ajan-252-kc39    -> origin/claude/ajan-252-kc39
+2026-12-11T05:35:05.7356961Z  * [new branch]          claude/ajan-252-kdv7    -> origin/claude/ajan-252-kdv7
+2026-12-11T05:35:05.7357515Z  * [new branch]          claude/ajan-252-kdv7t2  -> origin/claude/ajan-252-kdv7t2
+2026-12-11T05:35:05.7358071Z  * [new branch]          claude/ajan-252-kilit3  -> origin/claude/ajan-252-kilit3
+2026-12-11T05:35:05.7358629Z  * [new branch]          claude/ajan-252-kilit4a -> origin/claude/ajan-252-kilit4a
+2026-12-11T05:35:05.7359208Z  * [new branch]          claude/ajan-252-kilit4b1 -> origin/claude/ajan-252-kilit4b1
+2026-12-11T05:35:05.7359835Z  * [new branch]          claude/ajan-252-kilit4b2 -> origin/claude/ajan-252-kilit4b2
+2026-12-11T05:35:05.7360432Z  * [new branch]          claude/ajan-252-kilit4b3 -> origin/claude/ajan-252-kilit4b3
+2026-12-11T05:35:05.7361028Z  * [new branch]          claude/ajan-252-kilit4b4 -> origin/claude/ajan-252-kilit4b4
+2026-12-11T05:35:05.7361712Z  * [new branch]          claude/ajan-252-kta-hazir -> origin/claude/ajan-252-kta-hazir
+2026-12-11T05:35:05.7362325Z  * [new branch]          claude/ajan-252-kta-x   -> origin/claude/ajan-252-kta-x
+2026-12-11T05:35:05.7363215Z  * [new branch]          claude/ajan-252-kta2    -> origin/claude/ajan-252-kta2
+2026-12-11T05:35:05.7363819Z  * [new branch]          claude/ajan-252-ktaiade -> origin/claude/ajan-252-ktaiade
+2026-12-11T05:35:05.7364399Z  * [new branch]          claude/ajan-252-ktapos  -> origin/claude/ajan-252-ktapos
+2026-12-11T05:35:05.7365001Z  * [new branch]          claude/ajan-252-ktapos2 -> origin/claude/ajan-252-ktapos2
+2026-12-11T05:35:05.7365601Z  * [new branch]          claude/ajan-252-ktb     -> origin/claude/ajan-252-ktb
+2026-12-11T05:35:05.7366162Z  * [new branch]          claude/ajan-252-mi2d    -> origin/claude/ajan-252-mi2d
+2026-12-11T05:35:05.7366747Z  * [new branch]          claude/ajan-252-ms-ux-son -> origin/claude/ajan-252-ms-ux-son
+2026-12-11T05:35:05.7367384Z  * [new branch]          claude/ajan-252-pg      -> origin/claude/ajan-252-pg
+2026-12-11T05:35:05.7368205Z  * [new branch]          claude/ajan-252-s7b1    -> origin/claude/ajan-252-s7b1
+2026-12-11T05:35:05.7368771Z  * [new branch]          claude/ajan-252-se2     -> origin/claude/ajan-252-se2
+2026-12-11T05:35:05.7369325Z  * [new branch]          claude/ajan-252-son-mm1 -> origin/claude/ajan-252-son-mm1
+2026-12-11T05:35:05.7369906Z  * [new branch]          claude/ajan-252-son-o1  -> origin/claude/ajan-252-son-o1
+2026-12-11T05:35:05.7370462Z  * [new branch]          claude/ajan-252-sur7    -> origin/claude/ajan-252-sur7
+2026-12-11T05:35:05.7371005Z  * [new branch]          claude/ajan-252-sur8    -> origin/claude/ajan-252-sur8
+2026-12-11T05:35:05.7371630Z  * [new branch]          claude/awesome-faraday-vwvoqr -> origin/claude/awesome-faraday-vwvoqr
+2026-12-11T05:35:05.7372562Z  * [new branch]          claude/compassionate-galileo-f9kghg -> origin/claude/compassionate-galileo-f9kghg
+2026-12-11T05:35:05.7373563Z  * [new branch]          claude/epic-thompson-w0lc2l -> origin/claude/epic-thompson-w0lc2l
+2026-12-11T05:35:05.7374335Z  * [new branch]          claude/hopeful-goodall-6nmtcj -> origin/claude/hopeful-goodall-6nmtcj
+2026-12-11T05:35:05.7374989Z  * [new branch]          claude/kind-newton-fpmx3f -> origin/claude/kind-newton-fpmx3f
+2026-12-11T05:35:05.7375599Z  * [new branch]          claude/nice-euler-jvajxv -> origin/claude/nice-euler-jvajxv
+2026-12-11T05:35:05.7376239Z  * [new branch]          claude/youthful-euler-fl8ks4 -> origin/claude/youthful-euler-fl8ks4
+2026-12-11T05:35:05.7376964Z  * [new branch]          master                  -> origin/master
+2026-12-11T05:35:05.7377461Z  * [new branch]          teslim/v2.0.9           -> origin/teslim/v2.0.9
+2026-12-11T05:35:05.7377937Z  * [new tag]             v1.3.1                  -> v1.3.1
+2026-12-11T05:35:05.7378352Z  * [new tag]             v1.6.0                  -> v1.6.0
+2026-12-11T05:35:05.7378758Z  * [new tag]             v1.7.0                  -> v1.7.0
+2026-12-11T05:35:05.7379329Z  * [new tag]             v2.0.0                  -> v2.0.0
+2026-12-11T05:35:05.7379728Z  * [new tag]             v2.0.1                  -> v2.0.1
+2026-12-11T05:35:05.7380132Z  * [new tag]             v2.0.10                 -> v2.0.10
+2026-12-11T05:35:05.7380668Z  * [new tag]             v2.0.11                 -> v2.0.11
+2026-12-11T05:35:05.7381087Z  * [new tag]             v2.0.12                 -> v2.0.12
+2026-12-11T05:35:05.7381492Z  * [new tag]             v2.0.13                 -> v2.0.13
+2026-12-11T05:35:05.7381896Z  * [new tag]             v2.0.14                 -> v2.0.14
+2026-12-11T05:35:05.7382291Z  * [new tag]             v2.0.15                 -> v2.0.15
+2026-12-11T05:35:05.7382685Z  * [new tag]             v2.0.16                 -> v2.0.16
+2026-12-11T05:35:05.7383436Z  * [new tag]             v2.0.17                 -> v2.0.17
+2026-12-11T05:35:05.7383898Z  * [new tag]             v2.0.18                 -> v2.0.18
+2026-12-11T05:35:05.7384519Z  * [new tag]             v2.0.19                 -> v2.0.19
+2026-12-11T05:35:05.7384948Z  * [new tag]             v2.0.2                  -> v2.0.2
+2026-12-11T05:35:05.7385354Z  * [new tag]             v2.0.20                 -> v2.0.20
+2026-12-11T05:35:05.7385752Z  * [new tag]             v2.0.21                 -> v2.0.21
+2026-12-11T05:35:05.7386143Z  * [new tag]             v2.0.22                 -> v2.0.22
+2026-12-11T05:35:05.7386535Z  * [new tag]             v2.0.23                 -> v2.0.23
+2026-12-11T05:35:05.7386926Z  * [new tag]             v2.0.24                 -> v2.0.24
+2026-12-11T05:35:05.7387321Z  * [new tag]             v2.0.25                 -> v2.0.25
+2026-12-11T05:35:05.7387891Z  * [new tag]             v2.0.26                 -> v2.0.26
+2026-12-11T05:35:05.7388305Z  * [new tag]             v2.0.3                  -> v2.0.3
+2026-12-11T05:35:05.7388704Z  * [new tag]             v2.0.4                  -> v2.0.4
+2026-12-11T05:35:05.7389106Z  * [new tag]             v2.0.5                  -> v2.0.5
+2026-12-11T05:35:05.7389636Z  * [new tag]             v2.0.6                  -> v2.0.6
+2026-12-11T05:35:05.7390377Z  * [new tag]             v2.0.7                  -> v2.0.7
+2026-12-11T05:35:05.7390805Z  * [new tag]             v2.0.8                  -> v2.0.8
+2026-12-11T05:35:05.7391205Z  * [new tag]             v2.0.9                  -> v2.0.9
+2026-12-11T05:35:05.7391595Z  * [new tag]             v2.1.0                  -> v2.1.0
+2026-12-11T05:35:05.7391980Z  * [new tag]             v2.2.0                  -> v2.2.0
+2026-12-11T05:35:05.7392362Z  * [new tag]             v2.3.0                  -> v2.3.0
+2026-12-11T05:35:05.7392747Z  * [new tag]             v2.4.0                  -> v2.4.0
+2026-12-11T05:35:05.7393417Z  * [new tag]             v2.4.1                  -> v2.4.1
+2026-12-11T05:35:05.7393817Z  * [new tag]             v2.4.2                  -> v2.4.2
+2026-12-11T05:35:05.7394204Z  * [new tag]             v2.4.3                  -> v2.4.3
+2026-12-11T05:35:05.7394619Z  * [new tag]             v2.4.4                  -> v2.4.4
+2026-12-11T05:35:05.7395028Z  * [new tag]             v2.4.5                  -> v2.4.5
+2026-12-11T05:35:05.7395610Z  * [new tag]             v2.4.6                  -> v2.4.6
+2026-12-11T05:35:05.7396198Z  * [new tag]             v2.4.7                  -> v2.4.7
+2026-12-11T05:35:05.7396618Z  * [new tag]             v2.4.8                  -> v2.4.8
+2026-12-11T05:35:05.7397020Z  * [new tag]             v2.4.9                  -> v2.4.9
+2026-12-11T05:35:05.7397414Z  * [new tag]             v2.5.0                  -> v2.5.0
+2026-12-11T05:35:05.7397796Z  * [new tag]             v2.5.1                  -> v2.5.1
+2026-12-11T05:35:05.7399061Z [command]/usr/bin/git branch --list --remote origin/claude/epic-thompson-w0lc2l
+2026-12-11T05:35:05.7399633Z   origin/claude/epic-thompson-w0lc2l
+2026-12-11T05:35:05.7400781Z [command]/usr/bin/git rev-parse refs/remotes/origin/claude/epic-thompson-w0lc2l
+2026-12-11T05:35:05.7401626Z 93bd20bb3d5ec06b9eb41d309e72a4f8e7b02c4b
+2026-12-11T05:35:05.7402806Z ##[endgroup]
+2026-12-11T05:35:05.7403594Z ##[group]Determining the checkout info
+2026-12-11T05:35:05.7404118Z ##[endgroup]
+2026-12-11T05:35:05.7404432Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T05:35:05.7405331Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T05:35:05.7432638Z ##[group]Checking out the ref
+2026-12-11T05:35:05.7436877Z [command]/usr/bin/git checkout --progress --force -B claude/epic-thompson-w0lc2l refs/remotes/origin/claude/epic-thompson-w0lc2l
+2026-12-11T05:35:06.8261664Z Updating files:  13% (7038/53438)
+2026-12-11T05:35:06.8829367Z Updating files:  14% (7482/53438)
+2026-12-11T05:35:06.9130496Z Updating files:  15% (8016/53438)
+2026-12-11T05:35:06.9418196Z Updating files:  16% (8551/53438)
+2026-12-11T05:35:06.9740069Z Updating files:  17% (9085/53438)
+2026-12-11T05:35:07.0089340Z Updating files:  18% (9619/53438)
+2026-12-11T05:35:07.0669074Z Updating files:  19% (10154/53438)
+2026-12-11T05:35:07.1088579Z Updating files:  20% (10688/53438)
+2026-12-11T05:35:07.1404806Z Updating files:  21% (11222/53438)
+2026-12-11T05:35:07.1801676Z Updating files:  22% (11757/53438)
+2026-12-11T05:35:07.2173817Z Updating files:  23% (12291/53438)
+2026-12-11T05:35:07.2655658Z Updating files:  24% (12826/53438)
+2026-12-11T05:35:07.3002146Z Updating files:  25% (13360/53438)
+2026-12-11T05:35:07.3582420Z Updating files:  26% (13894/53438)
+2026-12-11T05:35:07.4624131Z Updating files:  27% (14429/53438)
+2026-12-11T05:35:07.5012489Z Updating files:  28% (14963/53438)
+2026-12-11T05:35:07.5487439Z Updating files:  29% (15498/53438)
+2026-12-11T05:35:07.5796628Z Updating files:  30% (16032/53438)
+2026-12-11T05:35:07.6401170Z Updating files:  31% (16566/53438)
+2026-12-11T05:35:07.7113560Z Updating files:  32% (17101/53438)
+2026-12-11T05:35:07.7591581Z Updating files:  33% (17635/53438)
+2026-12-11T05:35:07.7828624Z Updating files:  34% (18169/53438)
+2026-12-11T05:35:07.7859626Z Updating files:  34% (18661/53438)
+2026-12-11T05:35:07.8369982Z Updating files:  35% (18704/53438)
+2026-12-11T05:35:07.8873240Z Updating files:  36% (19238/53438)
+2026-12-11T05:35:07.9380840Z Updating files:  37% (19773/53438)
+2026-12-11T05:35:07.9788207Z Updating files:  38% (20307/53438)
+2026-12-11T05:35:08.0137004Z Updating files:  39% (20841/53438)
+2026-12-11T05:35:08.0617026Z Updating files:  40% (21376/53438)
+2026-12-11T05:35:08.1115389Z Updating files:  41% (21910/53438)
+2026-12-11T05:35:08.1462705Z Updating files:  42% (22444/53438)
+2026-12-11T05:35:08.1777594Z Updating files:  43% (22979/53438)
+2026-12-11T05:35:08.2126434Z Updating files:  44% (23513/53438)
+2026-12-11T05:35:08.2441029Z Updating files:  45% (24048/53438)
+2026-12-11T05:35:08.2829443Z Updating files:  46% (24582/53438)
+2026-12-11T05:35:08.3197811Z Updating files:  47% (25116/53438)
+2026-12-11T05:35:08.3674844Z Updating files:  48% (25651/53438)
+2026-12-11T05:35:08.4010300Z Updating files:  49% (26185/53438)
+2026-12-11T05:35:08.4349173Z Updating files:  50% (26719/53438)
+2026-12-11T05:35:08.4617689Z Updating files:  51% (27254/53438)
+2026-12-11T05:35:08.5014257Z Updating files:  52% (27788/53438)
+2026-12-11T05:35:08.5459349Z Updating files:  53% (28323/53438)
+2026-12-11T05:35:08.5777413Z Updating files:  54% (28857/53438)
+2026-12-11T05:35:08.6487622Z Updating files:  55% (29391/53438)
+2026-12-11T05:35:08.6774126Z Updating files:  56% (29926/53438)
+2026-12-11T05:35:08.7229367Z Updating files:  57% (30460/53438)
+2026-12-11T05:35:08.7503686Z Updating files:  58% (30995/53438)
+2026-12-11T05:35:08.7830302Z Updating files:  59% (31529/53438)
+2026-12-11T05:35:08.7973444Z Updating files:  59% (31824/53438)
+2026-12-11T05:35:08.8448700Z Updating files:  60% (32063/53438)
+2026-12-11T05:35:08.8831418Z Updating files:  61% (32598/53438)
+2026-12-11T05:35:08.9413749Z Updating files:  62% (33132/53438)
+2026-12-11T05:35:09.0057114Z Updating files:  63% (33666/53438)
+2026-12-11T05:35:09.0821893Z Updating files:  64% (34201/53438)
+2026-12-11T05:35:09.1181827Z Updating files:  65% (34735/53438)
+2026-12-11T05:35:09.1899449Z Updating files:  66% (35270/53438)
+2026-12-11T05:35:09.2634566Z Updating files:  67% (35804/53438)
+2026-12-11T05:35:09.3284374Z Updating files:  68% (36338/53438)
+2026-12-11T05:35:09.3742286Z Updating files:  69% (36873/53438)
+2026-12-11T05:35:09.4352527Z Updating files:  70% (37407/53438)
+2026-12-11T05:35:09.5290968Z Updating files:  71% (37941/53438)
+2026-12-11T05:35:09.6134586Z Updating files:  72% (38476/53438)
+2026-12-11T05:35:09.6970224Z Updating files:  73% (39010/53438)
+2026-12-11T05:35:09.7694371Z Updating files:  74% (39545/53438)
+2026-12-11T05:35:09.7827256Z Updating files:  75% (40079/53438)
+2026-12-11T05:35:09.8429294Z Updating files:  75% (40262/53438)
+2026-12-11T05:35:09.8985733Z Updating files:  76% (40613/53438)
+2026-12-11T05:35:09.9535564Z Updating files:  77% (41148/53438)
+2026-12-11T05:35:10.0292794Z Updating files:  78% (41682/53438)
+2026-12-11T05:35:10.1388158Z Updating files:  79% (42217/53438)
+2026-12-11T05:35:10.2649335Z Updating files:  80% (42751/53438)
+2026-12-11T05:35:10.3160401Z Updating files:  81% (43285/53438)
+2026-12-11T05:35:10.3821574Z Updating files:  82% (43820/53438)
+2026-12-11T05:35:10.4531511Z Updating files:  83% (44354/53438)
+2026-12-11T05:35:10.5336553Z Updating files:  84% (44888/53438)
+2026-12-11T05:35:10.5895184Z Updating files:  85% (45423/53438)
+2026-12-11T05:35:10.6662869Z Updating files:  86% (45957/53438)
+2026-12-11T05:35:10.7675191Z Updating files:  87% (46492/53438)
+2026-12-11T05:35:10.7826991Z Updating files:  88% (47026/53438)
+2026-12-11T05:35:10.8445591Z Updating files:  88% (47106/53438)
+2026-12-11T05:35:10.9080978Z Updating files:  89% (47560/53438)
+2026-12-11T05:35:10.9350441Z Updating files:  90% (48095/53438)
+2026-12-11T05:35:10.9789909Z Updating files:  91% (48629/53438)
+2026-12-11T05:35:11.0438779Z Updating files:  92% (49163/53438)
+2026-12-11T05:35:11.1277770Z Updating files:  93% (49698/53438)
+2026-12-11T05:35:11.2063443Z Updating files:  94% (50232/53438)
+2026-12-11T05:35:11.2640183Z Updating files:  95% (50767/53438)
+2026-12-11T05:35:11.3188524Z Updating files:  96% (51301/53438)
+2026-12-11T05:35:11.3824667Z Updating files:  97% (51835/53438)
+2026-12-11T05:35:11.4452579Z Updating files:  98% (52370/53438)
+2026-12-11T05:35:11.5133191Z Updating files:  99% (52904/53438)
+2026-12-11T05:35:11.5133678Z Updating files: 100% (53438/53438)
+2026-12-11T05:35:11.5657866Z Updating files: 100% (53438/53438), done.
+2026-12-11T05:35:11.5658374Z Switched to a new branch 'claude/epic-thompson-w0lc2l'
+2026-12-11T05:35:11.5660755Z branch 'claude/epic-thompson-w0lc2l' set up to track 'origin/claude/epic-thompson-w0lc2l'.
+2026-12-11T05:35:11.5817361Z ##[endgroup]
+2026-12-11T05:35:11.5865585Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T05:35:11.5895412Z 93bd20bb3d5ec06b9eb41d309e72a4f8e7b02c4b
+2026-12-11T05:35:11.6166569Z ##[group]Run actions/setup-node@v4
+2026-12-11T05:35:11.6166863Z with:
+2026-12-11T05:35:11.6167058Z   node-version: 24
+2026-12-11T05:35:11.6167259Z   cache: npm
+2026-12-11T05:35:11.6167451Z   always-auth: false
+2026-12-11T05:35:11.6167672Z   check-latest: false
+2026-12-11T05:35:11.6170068Z   token: ***
+2026-12-11T05:35:11.6170260Z env:
+2026-12-11T05:35:11.6170439Z   MUTABAKAT_ISLEM: 5000
+2026-12-11T05:35:11.6170666Z   GUVENILIRLIK_ISLEM: 10000
+2026-12-11T05:35:11.6170927Z   KANIT_DIR: kanit-cikti
+2026-12-11T05:35:11.6171143Z ##[endgroup]
+2026-12-11T05:35:11.7652353Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-11T05:35:11.7657341Z (node:2407) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T05:35:11.7658401Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T05:35:11.7659899Z ##[group]Environment details
+2026-12-11T05:35:12.2072359Z node: v24.22.3
+2026-12-11T05:35:12.2073247Z npm: 11.19.1
+2026-12-11T05:35:12.2073666Z yarn: 1.22.22
+2026-12-11T05:35:12.2075296Z ##[endgroup]
+2026-12-11T05:35:12.2098135Z [command]/opt/hostedtoolcache/node/24.22.3/x64/bin/npm config get cache
+2026-12-11T05:35:12.3250948Z /home/runner/.npm
+2026-12-11T05:35:12.4277123Z npm cache is not found
+2026-12-11T05:35:12.4449222Z ##[group]Run npm ci
+2026-12-11T05:35:12.4449515Z [36;1mnpm ci[0m
+2026-12-11T05:35:12.4494751Z shell: /usr/bin/bash -e {0}
+2026-12-11T05:35:12.4495026Z env:
+2026-12-11T05:35:12.4495231Z   MUTABAKAT_ISLEM: 5000
+2026-12-11T05:35:12.4495480Z   GUVENILIRLIK_ISLEM: 10000
+2026-12-11T05:35:12.4495741Z   KANIT_DIR: kanit-cikti
+2026-12-11T05:35:12.4495982Z ##[endgroup]
+2026-12-11T05:35:13.9601174Z 
+2026-12-11T05:35:13.9607902Z added 37 packages, and audited 38 packages in 1s
+2026-12-11T05:35:13.9608319Z 
+2026-12-11T05:35:13.9608567Z 6 packages are looking for funding
+2026-12-11T05:35:13.9608997Z   run `npm fund` for details
+2026-12-11T05:35:13.9623316Z 
+2026-12-11T05:35:13.9623652Z 1 high severity vulnerability
+2026-12-11T05:35:13.9623995Z 
+2026-12-11T05:35:13.9624231Z To address all issues, run:
+2026-12-11T05:35:13.9624732Z   npm audit fix
+2026-12-11T05:35:13.9624973Z 
+2026-12-11T05:35:13.9625193Z Run `npm audit` for details.
+2026-12-11T05:35:14.0116425Z ##[group]Run node tools/kanit.mjs kos mutabakat-ubuntu-latest-tohum5 --sure 330 -- npm run test:mutabakat -- --islem 5000 --tohum 5 --tohumlar 1
+2026-12-11T05:35:14.0117484Z [36;1mnode tools/kanit.mjs kos mutabakat-ubuntu-latest-tohum5 --sure 330 -- npm run test:mutabakat -- --islem 5000 --tohum 5 --tohumlar 1[0m
+2026-12-11T05:35:14.0152471Z shell: /usr/bin/bash -e {0}
+2026-12-11T05:35:14.0152726Z env:
+2026-12-11T05:35:14.0153123Z   MUTABAKAT_ISLEM: 5000
+2026-12-11T05:35:14.0153392Z   GUVENILIRLIK_ISLEM: 10000
+2026-12-11T05:35:14.0153630Z   KANIT_DIR: kanit-cikti
+2026-12-11T05:35:14.0153852Z ##[endgroup]
+2026-12-11T05:35:14.6308738Z 
+2026-12-11T05:35:14.6309687Z > destekofis@2.5.2 test:mutabakat
+2026-12-11T05:35:14.6310998Z > node --disable-warning=ExperimentalWarning test/mutabakat/kos.mjs --islem 5000 --tohum 5 --tohumlar 1
+2026-12-11T05:35:14.6311837Z 
+2026-12-11T05:49:15.5654692Z ✗ işlem 3010 fatura-iade:
+2026-12-11T05:49:15.5659438Z     fatura FIS2026000000082 2026-09-12: ödenecek undefined açık 758.07 ödenen 3380.87 · kapatanlar 2026-09-12:1276.17:linked:Tahsilat | 2026-09-12:974.38:linked:Çek / Senet | 2026-10-24:1130.32:linked:Fatura
+2026-12-11T05:49:15.5663290Z   Taksit kartı Müşteri 1 T5 (plan-13b3ca16-b092-42c3-b4cd-6906bb627f8a, fatura invoice-c8e6c072-fcdb-4733-af84-216bf2d79fad, durum active): program 758.07/0 · model 1888,39/0,00 · taksitler [2026-11-13:2.69/0 2026-12-13:377.67/0 2027-01-13:377.71/0] · tahsilatlar []
+2026-12-11T05:49:15.5666850Z   Taksitli fatura FIS2026000000082: açık 758.07 (geri ödenen 0,00) ≠ kartın kalanı 758,07 · kapatanlar 2026-09-12:1276.17:Tahsilat | 2026-09-12:974.38:Çek / Senet | 2026-10-24:1130.32:Fatura
+2026-12-11T05:49:15.5818725Z 
+2026-12-11T05:49:15.5820620Z Tohum 5: 3010 işlem, 3010 doğrulama, 665 beklenen ret (eksiye düşürme / aşım), eşzamanlı 0 istek · 840.2 sn
+2026-12-11T05:49:15.5827770Z   Beklenen retler: period-locked 84, due-before-start 54, date-invalid 47, date-missing 46, invoice-linked 39, plan-overpay 30, 400 26, stock-negative 24, date-future 24, bank-account-flag 21, cash-negative 19, cheque-duplicate 18, refund-exceeds 17, invoice-cancelled 17, cash-method 14, issueDate 13, bank-similar 13, doubtful-provision-exceeds 10, cheque-not-in-portfolio 9, invoice-has-returns 9, 409 8, payment.rest 8, cheque-moved 8, cheque-due-before-issue 7, return-exceeds 7, originalId 7, payment-exceeds 7, return-before-original 6, payment.cheques 6, invoice-duplicate 5, doubtful-has-writeoffs 5, chronology 5, 404 4, bank-account-required 4, bank-before-opening 4, cheque-deposited 4, vatRate 4, lines 4, amount-precision 3, bank-already-reversed 3, bank-correct-type 3, bank-account-invalid 3, doubtful-exceeds-balance 2, doubtful-normal-exceeds 2, pos-has-refunds 2, plan-paid 2, bank-channel 2, bank-reversal-of-reversal 2, plan-bank-linked 2, doubtful-writeoff-exceeds 1, cheque-deposited-method 1
+2026-12-11T05:49:15.5836843Z   İşlem türleri: alim 153, kasa 126, tarih-hatasi 93, taksit-tahsil 158, pos-tahsil 79, cek-tahsil 53, fatura-acid 53, cari-duzelt 54, banka-fis 101, fatura-hatasi 125, cek-geri-al 32, fatura-iptal 75, satis 277, fatura-satis 188, kayit-tahsil 60, taksit-sil 43, supheli-tahsil 39, banka-transfer 38, fatura-taslak 41, fatura-alis 111, cari 138, fatura-iade 78, banka-ters 26, supheli-borc 31, supheli-karsilik 31, kasa-duzelt 41, hareket-sil 26, iade 66, banka-duzelt 39, cek-ode 36, kart-kapat 25, vade-hatasi 47, geri-yukle 28, banka-benzer 13, kilit-ihlali 62, hareket-duzelt 46, kart 90, pos-iade 22, supheli-cikar 11, cek-tahsile-ver 28, kayit-duzelt 26, cari-sil 27, supheli-al 40, kasa-sil 23, kayit-sil 21, cek-bankadan-geri-al 10, fatura-bagli 16, pos-sil 13, supheli-sil 16, kart-sil 23, supheli-degersiz 11, banka-transfer-ters 12
+2026-12-11T05:49:15.5842857Z   Model: {"kasa":{"cash":"568526,48","bank":"414180,23","card":"-10095,36"},"cariler":12,"urunler":10,"kartlar":152,"kasaHareketi":114,"bankaSatiri":375,"bankaTersKayit":78,"bankalarArasiTransfer":28,"cariHareketi":274,"stokHareketi":941,"taksitHareketi":65,"hesabaBagliModulHavalesi":230,"kurumsalKartaBagli":26,"kurumsalKartBakiyesi":"-322204,88","supheliKayit":18,"supheliAcik":"2383,73"}
+2026-12-11T05:49:15.5846433Z   Fatura: {"kesilen":344,"iptal":27,"taslak":3,"turler":{"sale":173,"purchase":111,"sale_return":38,"purchase_return":40,"smm":9},"cek":139} · seriler {} · tekil ETTN -
+2026-12-11T05:49:15.5848342Z   Mutabakat kapısı süresi: ortanca 58 ms, en çok 168 ms
+2026-12-11T05:49:15.5849408Z   ✗ UYUŞMAZLIK (1):
+2026-12-11T05:49:15.5850318Z     işlem 3010 (fatura-iade, 2026-10-24)
+2026-12-11T05:49:15.5852697Z         fatura FIS2026000000082 2026-09-12: ödenecek undefined açık 758.07 ödenen 3380.87 · kapatanlar 2026-09-12:1276.17:linked:Tahsilat | 2026-09-12:974.38:linked:Çek / Senet | 2026-10-24:1130.32:linked:Fatura
+2026-12-11T05:49:15.5855730Z       Taksit kartı Müşteri 1 T5 (plan-13b3ca16-b092-42c3-b4cd-6906bb627f8a, fatura invoice-c8e6c072-fcdb-4733-af84-216bf2d79fad, durum active): program 758.07/0 · model 1888,39/0,00 · taksitler [2026-11-13:2.69/0 2026-12-13:377.67/0 2027-01-13:377.71/0] · tahsilatlar []
+2026-12-11T05:49:15.5857771Z       Taksitli fatura FIS2026000000082: açık 758.07 (geri ödenen 0,00) ≠ kartın kalanı 758,07 · kapatanlar 2026-09-12:1276.17:Tahsilat | 2026-09-12:974.38:Çek / Senet | 2026-10-24:1130.32:Fatura
+2026-12-11T05:49:15.6597095Z 
+2026-12-11T05:49:15.6598111Z [kanit] başarısız testler (2):
+2026-12-11T05:49:15.6598855Z   ✖ işlem 3010 fatura-iade:
+2026-12-11T05:49:15.6599725Z   ✖ UYUŞMAZLIK (1):
+2026-12-11T05:49:15.6600122Z 
+2026-12-11T05:49:15.6625656Z [kanit] mutabakat-ubuntu-latest-tohum5: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 0/1 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 93bd20b · linux 7.0.0-1020-azure x64 · Node v24.22.3
+2026-12-11T05:49:15.6657144Z ##[error]Process completed with exit code 1.
+2026-12-11T05:49:15.6754153Z ##[group]Run actions/upload-artifact@v4
+2026-12-11T05:49:15.6754457Z with:
+2026-12-11T05:49:15.6754676Z   name: kanit-mutabakat-ubuntu-latest-5
+2026-12-11T05:49:15.6754955Z   path: kanit-cikti/
+2026-12-11T05:49:15.6755182Z   if-no-files-found: warn
+2026-12-11T05:49:15.6755447Z   compression-level: 6
+2026-12-11T05:49:15.6755659Z   overwrite: false
+2026-12-11T05:49:15.6755873Z   include-hidden-files: false
+2026-12-11T05:49:15.6756113Z env:
+2026-12-11T05:49:15.6756305Z   MUTABAKAT_ISLEM: 5000
+2026-12-11T05:49:15.6756532Z   GUVENILIRLIK_ISLEM: 10000
+2026-12-11T05:49:15.6756763Z   KANIT_DIR: kanit-cikti
+2026-12-11T05:49:15.6756976Z ##[endgroup]
+2026-12-11T05:49:15.8512043Z (node:2779) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T05:49:15.8513405Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T05:49:15.8597354Z With the provided path, there will be 2 files uploaded
+2026-12-11T05:49:15.8598502Z Artifact name is valid!
+2026-12-11T05:49:15.8599062Z Root directory input is valid!
+2026-12-11T05:49:16.0700165Z Beginning upload of artifact content to blob storage
+2026-12-11T05:49:16.0949223Z (node:2779) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T05:49:16.1471604Z Uploaded bytes 2796
+2026-12-11T05:49:16.1729946Z Finished uploading artifact content to blob storage!
+2026-12-11T05:49:16.1731530Z SHA256 digest of uploaded artifact zip is 55e667248fb17f8feabb95f90b60c29f838852350355dba489cf5b82b3ad7465
+2026-12-11T05:49:16.1732659Z Finalizing artifact upload
+2026-12-11T05:49:16.4904291Z Artifact kanit-mutabakat-ubuntu-latest-5.zip successfully finalized. Artifact ID 16491437528
+2026-12-11T05:49:16.4906632Z Artifact kanit-mutabakat-ubuntu-latest-5 has been successfully uploaded! Final size is 2796 bytes. Artifact ID is 16491437528
+2026-12-11T05:49:16.4913933Z Artifact download URL: https://github.com/ceougur/ofis---y-netimi/actions/runs/48721727543/artifacts/16491437528
+2026-12-11T05:49:16.5135599Z Post job cleanup.
+2026-12-11T05:49:16.6072668Z [command]/usr/bin/git version
+2026-12-11T05:49:16.6119337Z git version 2.56.1
+2026-12-11T05:49:16.6165564Z Temporarily overriding HOME='/home/runner/work/_temp/f9c22d79-b7b9-45bc-bad7-5cb299ae3edc' before making global git config changes
+2026-12-11T05:49:16.6167199Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T05:49:16.6172585Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ofis---y-netimi/ofis---y-netimi
+2026-12-11T05:49:16.6221161Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T05:49:16.6265034Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T05:49:16.6748259Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T05:49:16.6785990Z http.https://github.com/.extraheader
+2026-12-11T05:49:16.6800180Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T05:49:16.6860494Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T05:49:16.7307729Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T05:49:16.7353477Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T05:49:16.7893612Z Cleaning up orphan processes
+2026-12-11T05:49:16.8314284Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

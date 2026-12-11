@@ -1,0 +1,36 @@
+149777268239	Windows'ta kurulum, servis ve kaldırma testi	completed	success	2026-12-11T05:59:29Z	2026-12-11T06:05:07Z
+149776359366	Windows'ta kurulum, servis ve kaldırma testi	completed	success	2026-12-11T05:53:43Z	2026-12-11T05:59:54Z
+149769571473	Kurulum dosyasını derle	completed	success	2026-12-11T05:51:53Z	2026-12-11T05:53:41Z
+149769541352	Kurulum dosyasını derle	completed	success	2026-12-11T05:49:20Z	2026-12-11T05:51:26Z
+149769498119	Mutabakat (ubuntu-latest, tohum 8)	completed	failure	2026-12-11T05:51:27Z	2026-12-11T06:15:41Z
+149769497958	Mutabakat (ubuntu-latest, tohum 6)	completed	failure	2026-12-11T05:34:50Z	2026-12-11T05:51:51Z
+149769497953	Güvenilirlik (ubuntu-latest, bos, tohum 1)	completed	success	2026-12-11T05:36:50Z	2026-12-11T06:30:47Z
+149769497917	Mutabakat (ubuntu-latest, tohum 10)	completed	failure	2026-12-11T05:59:55Z	2026-12-11T06:15:12Z
+149769497911	Güvenilirlik (ubuntu-latest, bos, tohum 5)	completed	success	2026-12-11T05:36:52Z	2026-12-11T06:21:28Z
+149769497900	Mutabakat (ubuntu-latest, tohum 9)	completed	success	2026-12-11T05:57:40Z	2026-12-11T06:28:32Z
+149769497895	Güvenilirlik (ubuntu-latest, bos, tohum 2)	completed	success	2026-12-11T05:34:50Z	2026-12-11T06:17:01Z
+149769497893	Mutabakat (ubuntu-latest, tohum 5)	completed	failure	2026-12-11T05:34:50Z	2026-12-11T05:49:18Z
+149769497889	Güvenilirlik (ubuntu-latest, surum-2.0.19-zincir, tohum 4)	in_progress	-	2026-12-11T06:21:29Z	-
+149769497874	Güvenilirlik (ubuntu-latest, bos, tohum 4)	completed	success	2026-12-11T05:34:50Z	2026-12-11T06:27:55Z
+149769497873	Güvenilirlik (ubuntu-latest, surum-2.0.19-zincir, tohum 2)	in_progress	-	2026-12-11T06:17:03Z	-
+149769497859	Güvenilirlik (windows-latest, bos, tohum 1)	in_progress	-	2026-12-11T06:27:57Z	-
+149769497845	Mutabakat (ubuntu-latest, tohum 2)	completed	success	2026-12-11T05:34:50Z	2026-12-11T06:01:59Z
+149769497832	Güvenilirlik (ubuntu-latest, surum-2.0.19-zincir, tohum 3)	in_progress	-	2026-12-11T06:18:58Z	-
+149769497828	Güvenilirlik (ubuntu-latest, bos, tohum 3)	completed	success	2026-12-11T05:34:50Z	2026-12-11T06:26:50Z
+149769497794	Güvenilirlik (ubuntu-latest, surum-2.0.19-zincir, tohum 5)	in_progress	-	2026-12-11T06:26:52Z	-
+149769497786	Mutabakat (ubuntu-latest, tohum 4)	completed	failure	2026-12-11T05:34:51Z	2026-12-11T05:51:08Z
+149769497784	Mutabakat (ubuntu-latest, tohum 3)	completed	success	2026-12-11T05:34:50Z	2026-12-11T05:57:38Z
+149769497783	Mutabakat (ubuntu-latest, tohum 1)	completed	success	2026-12-11T05:34:50Z	2026-12-11T05:59:27Z
+149769497765	Mutabakat (windows-latest, tohum 1)	in_progress	-	2026-12-11T06:02:01Z	-
+149769497746	Mutabakat (ubuntu-latest, tohum 7)	completed	failure	2026-12-11T05:51:10Z	2026-12-11T06:06:29Z
+149769497700	Güvenilirlik (ubuntu-latest, surum-2.0.19-zincir, tohum 1)	completed	success	2026-12-11T05:34:50Z	2026-12-11T06:18:56Z
+149769497684	Mutabakat (tek sıralı uzun koşu, 10.000 işlem)	in_progress	-	2026-12-11T05:34:50Z	-
+149769497680	Kâhin tutar (tohum 1–20 × 200 girdi)	completed	success	2026-12-11T05:34:50Z	2026-12-11T05:36:48Z
+149769497617	Kâhin cari/evrak (tohum 1–30 × 120 işlem)	completed	failure	2026-12-11T05:34:50Z	2026-12-11T06:18:00Z
+149769497239	Kâhin e-Belge (tohum 1–5 × 300 işlem)	completed	success	2026-12-11T05:34:50Z	2026-12-11T05:36:50Z
+149769496909	Test (windows-latest, Node 22)	in_progress	-	2026-12-11T05:34:50Z	-
+149769496815	Test (ubuntu-latest, Node 24)	in_progress	-	2026-12-11T05:34:50Z	-
+149769496810	Muhasebe Kâhini Mutasyon	in_progress	-	2026-12-11T05:34:54Z	-
+149769496763	Test (ubuntu-latest, Node 22)	in_progress	-	2026-12-11T05:34:50Z	-
+149769496738	Test (windows-latest, Node 24)	in_progress	-	2026-12-11T05:34:50Z	-
+149769496379	Uçtan uca (Chromium)	in_progress	-	2026-12-11T05:34:51Z	-

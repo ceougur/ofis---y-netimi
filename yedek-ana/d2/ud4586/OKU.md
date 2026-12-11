@@ -19,3 +19,12 @@
   lockKeptAmount kilitten sonra yazılmış işaretli iadenin YALNIZ asıl faturayı kapatan kısmını geri ekler; iadenin (kendi geri ödemesinden
   sonra) faturanın açığını AŞAN kısmı (K1: artanı en eski borca) asıl faturanın 'excess' değerine girer ve hedeften DÜŞÜLÜR → kart küçülür.
   Kilit testleri (kilit4b3 / kilit4b4) yalnız geri ödemesiz ve açığın içinde kalan iadeyi deniyor (excess 0) — kapsam açığı.
+- surum-karsilastir.mjs + sk-UTC.out / sk-Europe-Istanbul.out (11.12 06:34 UTC): 2.5.1'in GERÇEK kodu (etiket v2.5.1, surumler.mjs bootVersion) ↔ son aday,
+  kilit 4b-3 kurgusu (F 01.12.2026 900 = 3 × 300; kilit 31.12; iade 10.01.2027; bugün 15.01.2027), iki TZ aynı:
+  B  (açık 600, iade 900, başka borç yok): 2.5.1 kart 300, fatura açığı 0 · 2.5.2 kart 600, fatura açığı 0 · kural: kart 900, açık 0.
+  B2 (aynı + 01.11'de 1.000'lik eski açık borç): 2.5.1 kart 300, fatura açığı 0, eski borç 700, gecikmiş 700 · 2.5.2 kart 600, fatura açığı 300 (04.01 taksiti),
+     eski borç 400, GECİKMİŞ 400 · kural: kart 900, fatura açığı 0, eski borç 700, gecikmiş 700. Bakiye üçünde 700 → 2.5.2 GERİLEME (gecikmiş 300 eksik).
+  A  (tamamen ödenmiş, kart tahsilatıyla; iade 300): iki sürümde kart 900, açık 0 (kesilmedi).
+  K  (açık 600, iade 300 — açığın içinde): 2.5.1 kart 600 · 2.5.2 kart 900 (kural çalışıyor).
+- is-149769498119.log (tohum 8), is-149769497917.log (tohum 10): aynı sınıf. is-149769497617.log: kâhin cari — 17 / 17 'GÖ: Y35-7 etiketi (G8)'.
+- GitHub iş günlükleri gh-is-<iş>.txt adıyla (.log uzantısı depoda yok sayılıyor; 42073ea06'da günlükler bu yüzden girmemişti — 11.12 06:4x'te eklendi): 149769497786 tohum 4, 149769497893 tohum 5, 149769497958 tohum 6, 149769497746 tohum 7, 149769498119 tohum 8, 149769497917 tohum 10, 149769497617 kâhin cari.

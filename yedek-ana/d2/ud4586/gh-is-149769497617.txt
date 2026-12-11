@@ -1,0 +1,893 @@
+﻿2026-12-11T05:34:51.0956594Z Current runner version: '2.338.2'
+2026-12-11T05:34:51.0977138Z ##[group]Runner Image Provisioner
+2026-12-11T05:34:51.0977828Z Hosted Compute Agent
+2026-12-11T05:34:51.0978373Z Version: 20261111.635
+2026-12-11T05:34:51.0978959Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T05:34:51.0979722Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T05:34:51.0980315Z Worker ID: {6b98dd07-5107-410b-9681-5ddf8f11045f}
+2026-12-11T05:34:51.0980895Z Region: centralus
+2026-12-11T05:34:51.0981453Z Cloud: Azure
+2026-12-11T05:34:51.0981931Z ##[endgroup]
+2026-12-11T05:34:51.0983082Z ##[group]Operating System
+2026-12-11T05:34:51.0983669Z Ubuntu
+2026-12-11T05:34:51.0984102Z 26.04.1
+2026-12-11T05:34:51.0984549Z LTS
+2026-12-11T05:34:51.0985053Z ##[endgroup]
+2026-12-11T05:34:51.0985485Z ##[group]Runner Image
+2026-12-11T05:34:51.0986025Z Image: ubuntu-26.04
+2026-12-11T05:34:51.0986489Z Version: 20261129.15.1
+2026-12-11T05:34:51.0987571Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-11T05:34:51.0988789Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-11T05:34:51.0989789Z ##[endgroup]
+2026-12-11T05:34:51.0990735Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T05:34:51.0992585Z Contents: read
+2026-12-11T05:34:51.0993074Z Metadata: read
+2026-12-11T05:34:51.0993580Z Packages: read
+2026-12-11T05:34:51.0994055Z ##[endgroup]
+2026-12-11T05:34:51.0995737Z Secret source: Actions
+2026-12-11T05:34:51.0996595Z Cache mode: write
+2026-12-11T05:34:51.0997139Z Prepare workflow directory
+2026-12-11T05:34:51.1412889Z Prepare all required actions
+2026-12-11T05:34:51.1469613Z Getting action download info
+2026-12-11T05:34:51.4906309Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-11T05:34:51.5555947Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-11T05:34:51.6959355Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-11T05:34:51.8909395Z Complete job name: Kâhin cari/evrak (tohum 1–30 × 120 işlem)
+2026-12-11T05:34:51.9557754Z ##[group]Run actions/checkout@v4
+2026-12-11T05:34:51.9558466Z with:
+2026-12-11T05:34:51.9558874Z   repository: ceougur/ofis---y-netimi
+2026-12-11T05:34:51.9562506Z   token: ***
+2026-12-11T05:34:51.9562907Z   ssh-strict: true
+2026-12-11T05:34:51.9563298Z   ssh-user: git
+2026-12-11T05:34:51.9563683Z   persist-credentials: true
+2026-12-11T05:34:51.9564111Z   clean: true
+2026-12-11T05:34:51.9564502Z   sparse-checkout-cone-mode: true
+2026-12-11T05:34:51.9564963Z   fetch-depth: 1
+2026-12-11T05:34:51.9565356Z   fetch-tags: false
+2026-12-11T05:34:51.9565773Z   show-progress: true
+2026-12-11T05:34:51.9566168Z   lfs: false
+2026-12-11T05:34:51.9566535Z   submodules: false
+2026-12-11T05:34:51.9566931Z   set-safe-directory: true
+2026-12-11T05:34:51.9567369Z   allow-unsafe-pr-checkout: false
+2026-12-11T05:34:51.9568054Z env:
+2026-12-11T05:34:51.9568447Z   MUTABAKAT_ISLEM: 5000
+2026-12-11T05:34:51.9568856Z   GUVENILIRLIK_ISLEM: 10000
+2026-12-11T05:34:51.9569440Z   KANIT_DIR: kanit-cikti
+2026-12-11T05:34:51.9569886Z ##[endgroup]
+2026-12-11T05:34:52.1540021Z Syncing repository: ceougur/ofis---y-netimi
+2026-12-11T05:34:52.1542095Z ##[group]Getting Git version info
+2026-12-11T05:34:52.1542792Z Working directory is '/home/runner/work/ofis---y-netimi/ofis---y-netimi'
+2026-12-11T05:34:52.1544168Z [command]/usr/bin/git version
+2026-12-11T05:34:52.1580687Z git version 2.56.1
+2026-12-11T05:34:52.1597747Z ##[endgroup]
+2026-12-11T05:34:52.1612476Z Temporarily overriding HOME='/home/runner/work/_temp/75e035b9-2a89-4ed0-9292-403bb652e257' before making global git config changes
+2026-12-11T05:34:52.1614676Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T05:34:52.1621809Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ofis---y-netimi/ofis---y-netimi
+2026-12-11T05:34:52.1692817Z Deleting the contents of '/home/runner/work/ofis---y-netimi/ofis---y-netimi'
+2026-12-11T05:34:52.1697805Z ##[group]Initializing the repository
+2026-12-11T05:34:52.1715165Z [command]/usr/bin/git init /home/runner/work/ofis---y-netimi/ofis---y-netimi
+2026-12-11T05:34:52.1785003Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T05:34:52.1786472Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T05:34:52.1787567Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T05:34:52.1788398Z hint: call:
+2026-12-11T05:34:52.1788871Z hint:
+2026-12-11T05:34:52.1789713Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T05:34:52.1790676Z hint:
+2026-12-11T05:34:52.1791554Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T05:34:52.1792905Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T05:34:52.1794013Z hint:
+2026-12-11T05:34:52.1794697Z hint: 	git branch -m <name>
+2026-12-11T05:34:52.1795426Z hint:
+2026-12-11T05:34:52.1796374Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T05:34:52.1797979Z Initialized empty Git repository in /home/runner/work/ofis---y-netimi/ofis---y-netimi/.git/
+2026-12-11T05:34:52.1803105Z [command]/usr/bin/git remote add origin https://github.com/ceougur/ofis---y-netimi
+2026-12-11T05:34:52.1854285Z ##[endgroup]
+2026-12-11T05:34:52.1855120Z ##[group]Disabling automatic garbage collection
+2026-12-11T05:34:52.1857463Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T05:34:52.1898325Z ##[endgroup]
+2026-12-11T05:34:52.1899056Z ##[group]Setting up auth
+2026-12-11T05:34:52.1905572Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T05:34:52.1940672Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T05:34:52.2362137Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T05:34:52.2395291Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T05:34:52.2628319Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T05:34:52.2657246Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T05:34:52.2892589Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T05:34:52.2926670Z ##[endgroup]
+2026-12-11T05:34:52.2927481Z ##[group]Fetching the repository
+2026-12-11T05:34:52.2934614Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +93bd20bb3d5ec06b9eb41d309e72a4f8e7b02c4b:refs/remotes/origin/claude/epic-thompson-w0lc2l
+2026-12-11T05:35:04.1623496Z From https://github.com/ceougur/ofis---y-netimi
+2026-12-11T05:35:04.1624143Z  * [new ref]           93bd20bb3d5ec06b9eb41d309e72a4f8e7b02c4b -> origin/claude/epic-thompson-w0lc2l
+2026-12-11T05:35:04.1626182Z ##[endgroup]
+2026-12-11T05:35:04.1626956Z ##[group]Determining the checkout info
+2026-12-11T05:35:04.1628964Z ##[endgroup]
+2026-12-11T05:35:04.1634526Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T05:35:04.1681921Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T05:35:04.1707129Z ##[group]Checking out the ref
+2026-12-11T05:35:04.1710583Z [command]/usr/bin/git checkout --progress --force -B claude/epic-thompson-w0lc2l refs/remotes/origin/claude/epic-thompson-w0lc2l
+2026-12-11T05:35:05.2106853Z Updating files:  21% (11595/53438)
+2026-12-11T05:35:05.2402948Z Updating files:  22% (11757/53438)
+2026-12-11T05:35:05.2687370Z Updating files:  23% (12291/53438)
+2026-12-11T05:35:05.3053487Z Updating files:  24% (12826/53438)
+2026-12-11T05:35:05.3302327Z Updating files:  25% (13360/53438)
+2026-12-11T05:35:05.3711230Z Updating files:  26% (13894/53438)
+2026-12-11T05:35:05.4502126Z Updating files:  27% (14429/53438)
+2026-12-11T05:35:05.4780161Z Updating files:  28% (14963/53438)
+2026-12-11T05:35:05.5138385Z Updating files:  29% (15498/53438)
+2026-12-11T05:35:05.5359679Z Updating files:  30% (16032/53438)
+2026-12-11T05:35:05.5791299Z Updating files:  31% (16566/53438)
+2026-12-11T05:35:05.6337275Z Updating files:  32% (17101/53438)
+2026-12-11T05:35:05.6650276Z Updating files:  33% (17635/53438)
+2026-12-11T05:35:05.6841027Z Updating files:  34% (18169/53438)
+2026-12-11T05:35:05.7217148Z Updating files:  35% (18704/53438)
+2026-12-11T05:35:05.7629977Z Updating files:  36% (19238/53438)
+2026-12-11T05:35:05.7984248Z Updating files:  37% (19773/53438)
+2026-12-11T05:35:05.8274234Z Updating files:  38% (20307/53438)
+2026-12-11T05:35:05.8572463Z Updating files:  39% (20841/53438)
+2026-12-11T05:35:05.8917424Z Updating files:  40% (21376/53438)
+2026-12-11T05:35:05.9283966Z Updating files:  41% (21910/53438)
+2026-12-11T05:35:05.9526464Z Updating files:  42% (22444/53438)
+2026-12-11T05:35:05.9751739Z Updating files:  43% (22979/53438)
+2026-12-11T05:35:05.9998916Z Updating files:  44% (23513/53438)
+2026-12-11T05:35:06.0221821Z Updating files:  45% (24048/53438)
+2026-12-11T05:35:06.0504317Z Updating files:  46% (24582/53438)
+2026-12-11T05:35:06.0760067Z Updating files:  47% (25116/53438)
+2026-12-11T05:35:06.1120583Z Updating files:  48% (25651/53438)
+2026-12-11T05:35:06.1362269Z Updating files:  49% (26185/53438)
+2026-12-11T05:35:06.1603670Z Updating files:  50% (26719/53438)
+2026-12-11T05:35:06.1893145Z Updating files:  51% (27254/53438)
+2026-12-11T05:35:06.2033926Z Updating files:  52% (27788/53438)
+2026-12-11T05:35:06.2114093Z Updating files:  52% (28144/53438)
+2026-12-11T05:35:06.2438645Z Updating files:  53% (28323/53438)
+2026-12-11T05:35:06.2667573Z Updating files:  54% (28857/53438)
+2026-12-11T05:35:06.3207698Z Updating files:  55% (29391/53438)
+2026-12-11T05:35:06.3416339Z Updating files:  56% (29926/53438)
+2026-12-11T05:35:06.3743291Z Updating files:  57% (30460/53438)
+2026-12-11T05:35:06.3926675Z Updating files:  58% (30995/53438)
+2026-12-11T05:35:06.4228222Z Updating files:  59% (31529/53438)
+2026-12-11T05:35:06.4563888Z Updating files:  60% (32063/53438)
+2026-12-11T05:35:06.4836195Z Updating files:  61% (32598/53438)
+2026-12-11T05:35:06.5261540Z Updating files:  62% (33132/53438)
+2026-12-11T05:35:06.5748231Z Updating files:  63% (33666/53438)
+2026-12-11T05:35:06.6342288Z Updating files:  64% (34201/53438)
+2026-12-11T05:35:06.6624327Z Updating files:  65% (34735/53438)
+2026-12-11T05:35:06.7151680Z Updating files:  66% (35270/53438)
+2026-12-11T05:35:06.7725603Z Updating files:  67% (35804/53438)
+2026-12-11T05:35:06.8216934Z Updating files:  68% (36338/53438)
+2026-12-11T05:35:06.8607787Z Updating files:  69% (36873/53438)
+2026-12-11T05:35:06.9063795Z Updating files:  70% (37407/53438)
+2026-12-11T05:35:06.9788343Z Updating files:  71% (37941/53438)
+2026-12-11T05:35:07.0429882Z Updating files:  72% (38476/53438)
+2026-12-11T05:35:07.1061473Z Updating files:  73% (39010/53438)
+2026-12-11T05:35:07.1613909Z Updating files:  74% (39545/53438)
+2026-12-11T05:35:07.2048768Z Updating files:  75% (40079/53438)
+2026-12-11T05:35:07.2168452Z Updating files:  75% (40488/53438)
+2026-12-11T05:35:07.2588697Z Updating files:  76% (40613/53438)
+2026-12-11T05:35:07.2997699Z Updating files:  77% (41148/53438)
+2026-12-11T05:35:07.3570293Z Updating files:  78% (41682/53438)
+2026-12-11T05:35:07.4272069Z Updating files:  79% (42217/53438)
+2026-12-11T05:35:07.5242570Z Updating files:  80% (42751/53438)
+2026-12-11T05:35:07.5628639Z Updating files:  81% (43285/53438)
+2026-12-11T05:35:07.6154714Z Updating files:  82% (43820/53438)
+2026-12-11T05:35:07.6622017Z Updating files:  83% (44354/53438)
+2026-12-11T05:35:07.7230697Z Updating files:  84% (44888/53438)
+2026-12-11T05:35:07.7632597Z Updating files:  85% (45423/53438)
+2026-12-11T05:35:07.8208093Z Updating files:  86% (45957/53438)
+2026-12-11T05:35:07.8990753Z Updating files:  87% (46492/53438)
+2026-12-11T05:35:08.0781863Z Updating files:  88% (47026/53438)
+2026-12-11T05:35:08.1182220Z Updating files:  89% (47560/53438)
+2026-12-11T05:35:08.1380384Z Updating files:  90% (48095/53438)
+2026-12-11T05:35:08.1682760Z Updating files:  91% (48629/53438)
+2026-12-11T05:35:08.2043447Z Updating files:  92% (49163/53438)
+2026-12-11T05:35:08.2113715Z Updating files:  92% (49681/53438)
+2026-12-11T05:35:08.2752366Z Updating files:  93% (49698/53438)
+2026-12-11T05:35:08.3336039Z Updating files:  94% (50232/53438)
+2026-12-11T05:35:08.3730709Z Updating files:  95% (50767/53438)
+2026-12-11T05:35:08.4115079Z Updating files:  96% (51301/53438)
+2026-12-11T05:35:08.4579071Z Updating files:  97% (51835/53438)
+2026-12-11T05:35:08.5044401Z Updating files:  98% (52370/53438)
+2026-12-11T05:35:08.5556167Z Updating files:  99% (52904/53438)
+2026-12-11T05:35:08.5556594Z Updating files: 100% (53438/53438)
+2026-12-11T05:35:08.5557068Z Updating files: 100% (53438/53438), done.
+2026-12-11T05:35:08.6540270Z Switched to a new branch 'claude/epic-thompson-w0lc2l'
+2026-12-11T05:35:08.6540954Z branch 'claude/epic-thompson-w0lc2l' set up to track 'origin/claude/epic-thompson-w0lc2l'.
+2026-12-11T05:35:08.6671536Z ##[endgroup]
+2026-12-11T05:35:08.6717718Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T05:35:08.6741522Z 93bd20bb3d5ec06b9eb41d309e72a4f8e7b02c4b
+2026-12-11T05:35:08.7000171Z ##[group]Run actions/setup-node@v4
+2026-12-11T05:35:08.7000402Z with:
+2026-12-11T05:35:08.7000574Z   node-version: 24
+2026-12-11T05:35:08.7000753Z   cache: npm
+2026-12-11T05:35:08.7000922Z   always-auth: false
+2026-12-11T05:35:08.7001109Z   check-latest: false
+2026-12-11T05:35:08.7003034Z   token: ***
+2026-12-11T05:35:08.7003205Z env:
+2026-12-11T05:35:08.7003373Z   MUTABAKAT_ISLEM: 5000
+2026-12-11T05:35:08.7003581Z   GUVENILIRLIK_ISLEM: 10000
+2026-12-11T05:35:08.7003791Z   KANIT_DIR: kanit-cikti
+2026-12-11T05:35:08.7003997Z ##[endgroup]
+2026-12-11T05:35:08.8135821Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-11T05:35:08.8139288Z (node:2204) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T05:35:08.8139890Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T05:35:08.8141939Z ##[group]Environment details
+2026-12-11T05:35:09.1048791Z node: v24.22.3
+2026-12-11T05:35:09.1049126Z npm: 11.19.1
+2026-12-11T05:35:09.1049571Z yarn: 1.22.22
+2026-12-11T05:35:09.1050433Z ##[endgroup]
+2026-12-11T05:35:09.1066934Z [command]/opt/hostedtoolcache/node/24.22.3/x64/bin/npm config get cache
+2026-12-11T05:35:09.2314248Z /home/runner/.npm
+2026-12-11T05:35:09.4194516Z npm cache is not found
+2026-12-11T05:35:09.4327075Z ##[group]Run npm ci
+2026-12-11T05:35:09.4327313Z [36;1mnpm ci[0m
+2026-12-11T05:35:09.4368403Z shell: /usr/bin/bash -e {0}
+2026-12-11T05:35:09.4368625Z env:
+2026-12-11T05:35:09.4368802Z   MUTABAKAT_ISLEM: 5000
+2026-12-11T05:35:09.4369025Z   GUVENILIRLIK_ISLEM: 10000
+2026-12-11T05:35:09.4369451Z   KANIT_DIR: kanit-cikti
+2026-12-11T05:35:09.4369659Z ##[endgroup]
+2026-12-11T05:35:11.1312436Z 
+2026-12-11T05:35:11.1321624Z added 37 packages, and audited 38 packages in 2s
+2026-12-11T05:35:11.1321998Z 
+2026-12-11T05:35:11.1322427Z 6 packages are looking for funding
+2026-12-11T05:35:11.1322908Z   run `npm fund` for details
+2026-12-11T05:35:11.1331338Z 
+2026-12-11T05:35:11.1331734Z 1 high severity vulnerability
+2026-12-11T05:35:11.1331913Z 
+2026-12-11T05:35:11.1332033Z To address all issues, run:
+2026-12-11T05:35:11.1332265Z   npm audit fix
+2026-12-11T05:35:11.1332400Z 
+2026-12-11T05:35:11.1332506Z Run `npm audit` for details.
+2026-12-11T05:35:11.1714098Z ##[group]Run node tools/kanit.mjs kos kahin-cari-tohum1-30-islem120 --sure 120 -- npm run test:kahin-cari -- --tohum 1-30 --islem 120
+2026-12-11T05:35:11.1714836Z [36;1mnode tools/kanit.mjs kos kahin-cari-tohum1-30-islem120 --sure 120 -- npm run test:kahin-cari -- --tohum 1-30 --islem 120[0m
+2026-12-11T05:35:11.1747641Z shell: /usr/bin/bash -e {0}
+2026-12-11T05:35:11.1747868Z env:
+2026-12-11T05:35:11.1748049Z   MUTABAKAT_ISLEM: 5000
+2026-12-11T05:35:11.1748247Z   GUVENILIRLIK_ISLEM: 10000
+2026-12-11T05:35:11.1748454Z   KANIT_DIR: kanit-cikti
+2026-12-11T05:35:11.1748655Z ##[endgroup]
+2026-12-11T05:35:11.8376060Z 
+2026-12-11T05:35:11.8376870Z > destekofis@2.5.2 test:kahin-cari
+2026-12-11T05:35:11.8377739Z > node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos.mjs --tohum 1-30 --islem 120
+2026-12-11T05:35:11.8378068Z 
+2026-12-11T05:35:41.3548978Z rastgele-ux18-1: 3124/3124 tuttu
+2026-12-11T05:35:41.3550316Z   2.5.0 kararıyla değişen beklenti: 1591 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:35:46.3578885Z rastgele-s1-1: 2589/2589 tuttu
+2026-12-11T05:35:46.3579944Z   2.5.0 kararıyla değişen beklenti: 1183 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:35:50.5589122Z rastgele-ux18-2: 3450/3450 tuttu
+2026-12-11T05:35:50.5590278Z   2.5.0 kararıyla değişen beklenti: 1811 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:35:55.0424005Z rastgele-s1-2: 2844/2844 tuttu
+2026-12-11T05:35:55.0425099Z   2.5.0 kararıyla değişen beklenti: 1037 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:35:59.1003478Z rastgele-ux18-3: 2969/2969 tuttu
+2026-12-11T05:35:59.1004359Z   2.5.0 kararıyla değişen beklenti: 1421 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:36:03.5486730Z rastgele-s1-3: 2665/2665 tuttu
+2026-12-11T05:36:03.5487694Z   2.5.0 kararıyla değişen beklenti: 1277 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:36:07.3458396Z rastgele-ux18-4: 2745/2745 tuttu
+2026-12-11T05:36:07.3459312Z   2.5.0 kararıyla değişen beklenti: 1281 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:36:11.1492618Z rastgele-s1-4: 3315/3316 tuttu
+2026-12-11T05:36:11.1493558Z   2.5.0 kararıyla değişen beklenti: 1328 denetim · farkların 1/1'i bu sınıfta
+2026-12-11T05:36:11.1495920Z   ✗ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k2:takvim:hareket:s014: program {"amount":24434,"cari":"S","days":-94,"direction":"in","dueDate":"2026-03-28","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 4","state":"overdue"} · kâhin {"amount":24434,"cari":"S","days":-94,"direction":"in","dueDate":"2026-03-28","label":"Verilen Avans (Karşılığı Girilmedi)","person":"Rastgele Sigma Tedarik 4","state":"overdue"} (C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil)
+2026-12-11T05:36:15.1918989Z rastgele-ux18-5: 3370/3370 tuttu
+2026-12-11T05:36:15.1920204Z   2.5.0 kararıyla değişen beklenti: 1876 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:36:19.5162166Z rastgele-s1-5: 2332/2332 tuttu
+2026-12-11T05:36:19.5164870Z   2.5.0 kararıyla değişen beklenti: 857 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:36:23.4566940Z rastgele-ux18-6: 3160/3160 tuttu
+2026-12-11T05:36:23.4568280Z   2.5.0 kararıyla değişen beklenti: 1496 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:36:27.7028483Z rastgele-s1-6: 2257/2257 tuttu
+2026-12-11T05:36:27.7029590Z   2.5.0 kararıyla değişen beklenti: 804 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:36:31.6723118Z rastgele-ux18-7: 3290/3290 tuttu
+2026-12-11T05:36:31.6723934Z   2.5.0 kararıyla değişen beklenti: 1656 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:36:36.1625559Z rastgele-s1-7: 3394/3394 tuttu
+2026-12-11T05:36:36.1626498Z   2.5.0 kararıyla değişen beklenti: 1720 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:36:40.1027346Z rastgele-ux18-8: 3176/3176 tuttu
+2026-12-11T05:36:40.1028103Z   2.5.0 kararıyla değişen beklenti: 1576 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:36:43.8833743Z rastgele-s1-8: 2621/2621 tuttu
+2026-12-11T05:36:43.8835000Z   2.5.0 kararıyla değişen beklenti: 1090 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:36:47.7745256Z rastgele-ux18-9: 3337/3337 tuttu
+2026-12-11T05:36:47.7746236Z   2.5.0 kararıyla değişen beklenti: 1761 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:36:52.2726407Z rastgele-s1-9: 2466/2466 tuttu
+2026-12-11T05:36:52.2728165Z   2.5.0 kararıyla değişen beklenti: 1074 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:36:56.1206960Z rastgele-ux18-10: 3360/3360 tuttu
+2026-12-11T05:36:56.1208076Z   2.5.0 kararıyla değişen beklenti: 1626 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:36:59.7423718Z rastgele-s1-10: 2355/2355 tuttu
+2026-12-11T05:36:59.7424682Z   2.5.0 kararıyla değişen beklenti: 709 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:37:03.5865512Z rastgele-ux18-11: 3314/3314 tuttu
+2026-12-11T05:37:03.5866315Z   2.5.0 kararıyla değişen beklenti: 1621 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:37:06.7433336Z rastgele-s1-11: 3460/3460 tuttu
+2026-12-11T05:37:06.7434409Z   2.5.0 kararıyla değişen beklenti: 1360 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:37:10.4460076Z rastgele-ux18-12: 3022/3022 tuttu
+2026-12-11T05:37:10.4461052Z   2.5.0 kararıyla değişen beklenti: 1521 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:37:13.6449637Z rastgele-s1-12: 1731/1731 tuttu
+2026-12-11T05:37:13.6452110Z   2.5.0 kararıyla değişen beklenti: 646 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:37:17.3497672Z rastgele-ux18-13: 3117/3117 tuttu
+2026-12-11T05:37:17.3498656Z   2.5.0 kararıyla değişen beklenti: 1616 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:37:21.4785453Z rastgele-s1-13: 2644/2644 tuttu
+2026-12-11T05:37:21.4786241Z   2.5.0 kararıyla değişen beklenti: 993 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:37:25.3758211Z rastgele-ux18-14: 3672/3672 tuttu
+2026-12-11T05:37:25.3759079Z   2.5.0 kararıyla değişen beklenti: 1966 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:37:28.8901643Z rastgele-s1-14: 3004/3005 tuttu
+2026-12-11T05:37:28.8902763Z   2.5.0 kararıyla değişen beklenti: 1069 denetim · farkların 1/1'i bu sınıfta
+2026-12-11T05:37:28.8906200Z   ✗ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:s007: program {"amount":136203,"cari":"S","days":-111,"direction":"in","dueDate":"2026-03-11","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 14","state":"overdue"} · kâhin {"amount":136203,"cari":"S","days":-111,"direction":"in","dueDate":"2026-03-11","label":"Verilen Avans (Karşılığı Girilmedi)","person":"Rastgele Sigma Tedarik 14","state":"overdue"} (C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil)
+2026-12-11T05:37:32.4417136Z rastgele-ux18-15: 2801/2801 tuttu
+2026-12-11T05:37:32.4418162Z   2.5.0 kararıyla değişen beklenti: 1406 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:37:35.5254663Z rastgele-s1-15: 3462/3462 tuttu
+2026-12-11T05:37:35.5255516Z   2.5.0 kararıyla değişen beklenti: 1593 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:37:39.2393818Z rastgele-ux18-16: 2966/2966 tuttu
+2026-12-11T05:37:39.2394611Z   2.5.0 kararıyla değişen beklenti: 1481 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:37:42.9773878Z rastgele-s1-16: 2570/2570 tuttu
+2026-12-11T05:37:42.9774713Z   2.5.0 kararıyla değişen beklenti: 1110 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:37:46.6360923Z rastgele-ux18-17: 2800/2800 tuttu
+2026-12-11T05:37:46.6362073Z   2.5.0 kararıyla değişen beklenti: 1251 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:37:51.0600041Z rastgele-s1-17: 2226/2227 tuttu
+2026-12-11T05:37:51.0601004Z   2.5.0 kararıyla değişen beklenti: 965 denetim · farkların 1/1'i bu sınıfta
+2026-12-11T05:37:51.0603536Z   ✗ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k2:takvim:hareket:s011: program {"amount":18329,"cari":"S","days":-108,"direction":"in","dueDate":"2026-03-14","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 17","state":"overdue"} · kâhin {"amount":18329,"cari":"S","days":-108,"direction":"in","dueDate":"2026-03-14","label":"Verilen Avans (Karşılığı Girilmedi)","person":"Rastgele Sigma Tedarik 17","state":"overdue"} (C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil)
+2026-12-11T05:37:54.8983959Z rastgele-ux18-18: 3634/3634 tuttu
+2026-12-11T05:37:54.8984934Z   2.5.0 kararıyla değişen beklenti: 1986 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:37:58.1818297Z rastgele-s1-18: 2694/2694 tuttu
+2026-12-11T05:37:58.1819412Z   2.5.0 kararıyla değişen beklenti: 757 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:38:01.9806519Z rastgele-ux18-19: 3212/3212 tuttu
+2026-12-11T05:38:01.9807277Z   2.5.0 kararıyla değişen beklenti: 1701 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:38:05.8436861Z rastgele-s1-19: 2985/2985 tuttu
+2026-12-11T05:38:05.8437612Z   2.5.0 kararıyla değişen beklenti: 888 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:38:09.4139746Z rastgele-ux18-20: 2689/2689 tuttu
+2026-12-11T05:38:09.4140574Z   2.5.0 kararıyla değişen beklenti: 1226 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:38:12.6318056Z rastgele-s1-20: 2454/2454 tuttu
+2026-12-11T05:38:12.6318804Z   2.5.0 kararıyla değişen beklenti: 931 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:38:16.4261385Z rastgele-ux18-21: 3207/3207 tuttu
+2026-12-11T05:38:16.4262393Z   2.5.0 kararıyla değişen beklenti: 1616 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:38:19.7946338Z rastgele-s1-21: 2415/2417 tuttu
+2026-12-11T05:38:19.7947185Z   2.5.0 kararıyla değişen beklenti: 947 denetim · farkların 2/2'i bu sınıfta
+2026-12-11T05:38:19.7949572Z   ✗ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k3:takvim:hareket:s025: program {"amount":34458,"cari":"S","days":-94,"direction":"in","dueDate":"2026-03-28","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 21","state":"overdue"} · kâhin {"amount":34458,"cari":"S","days":-94,"direction":"in","dueDate":"2026-03-28","label":"Verilen Avans (Karşılığı Girilmedi)","person":"Rastgele Sigma Tedarik 21","state":"overdue"} (C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil)
+2026-12-11T05:38:19.7952839Z   ✗ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k5:takvim:hareket:s045: program {"amount":110018,"cari":"S","days":-70,"direction":"in","dueDate":"2026-04-21","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 21","state":"overdue"} · kâhin {"amount":110018,"cari":"S","days":-70,"direction":"in","dueDate":"2026-04-21","label":"Verilen Avans (Karşılığı Girilmedi)","person":"Rastgele Sigma Tedarik 21","state":"overdue"} (C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil)
+2026-12-11T05:38:23.3997885Z rastgele-ux18-22: 3076/3076 tuttu
+2026-12-11T05:38:23.3998907Z   2.5.0 kararıyla değişen beklenti: 1606 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:38:27.0712168Z rastgele-s1-22: 2964/2970 tuttu
+2026-12-11T05:38:27.0713212Z   2.5.0 kararıyla değişen beklenti: 1380 denetim · farkların 6/6'i bu sınıfta
+2026-12-11T05:38:27.0716322Z   ✗ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k3:takvim:hareket:s012: program {"amount":29673,"cari":"S","days":-105,"direction":"in","dueDate":"2026-03-17","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 22","state":"overdue"} · kâhin {"amount":29673,"cari":"S","days":-105,"direction":"in","dueDate":"2026-03-17","label":"Verilen Avans (Karşılığı Girilmedi)","person":"Rastgele Sigma Tedarik 22","state":"overdue"} (C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil)
+2026-12-11T05:38:27.0721878Z   ✗ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k3:takvim:hareket:s021: program {"amount":240258,"cari":"S","days":-96,"direction":"in","dueDate":"2026-03-26","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 22","state":"overdue"} · kâhin {"amount":240258,"cari":"S","days":-96,"direction":"in","dueDate":"2026-03-26","label":"Verilen Avans (Karşılığı Girilmedi)","person":"Rastgele Sigma Tedarik 22","state":"overdue"} (C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil)
+2026-12-11T05:38:27.0727633Z   ✗ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k3:takvim:hareket:s023: program {"amount":206937,"cari":"S","days":-90,"direction":"in","dueDate":"2026-04-01","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 22","state":"overdue"} · kâhin {"amount":206937,"cari":"S","days":-90,"direction":"in","dueDate":"2026-04-01","label":"Verilen Avans (Karşılığı Girilmedi)","person":"Rastgele Sigma Tedarik 22","state":"overdue"} (C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil)
+2026-12-11T05:38:27.0732001Z   ✗ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k3:takvim:hareket:s028: program {"amount":64699,"cari":"S","days":-87,"direction":"in","dueDate":"2026-04-04","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 22","state":"overdue"} · kâhin {"amount":64699,"cari":"S","days":-87,"direction":"in","dueDate":"2026-04-04","label":"Verilen Avans (Karşılığı Girilmedi)","person":"Rastgele Sigma Tedarik 22","state":"overdue"} (C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil)
+2026-12-11T05:38:27.0735460Z   ✗ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k4:takvim:hareket:s023: program {"amount":151258,"cari":"S","days":-90,"direction":"in","dueDate":"2026-04-01","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 22","state":"overdue"} · kâhin {"amount":151258,"cari":"S","days":-90,"direction":"in","dueDate":"2026-04-01","label":"Verilen Avans (Karşılığı Girilmedi)","person":"Rastgele Sigma Tedarik 22","state":"overdue"} (C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil)
+2026-12-11T05:38:27.0740124Z   ✗ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k4:takvim:hareket:s028: program {"amount":64699,"cari":"S","days":-87,"direction":"in","dueDate":"2026-04-04","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 22","state":"overdue"} · kâhin {"amount":64699,"cari":"S","days":-87,"direction":"in","dueDate":"2026-04-04","label":"Verilen Avans (Karşılığı Girilmedi)","person":"Rastgele Sigma Tedarik 22","state":"overdue"} (C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil)
+2026-12-11T05:38:30.6661527Z rastgele-ux18-23: 2959/2959 tuttu
+2026-12-11T05:38:30.6662547Z   2.5.0 kararıyla değişen beklenti: 1411 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:38:34.6915583Z rastgele-s1-23: 2874/2875 tuttu
+2026-12-11T05:38:34.6916556Z   2.5.0 kararıyla değişen beklenti: 1314 denetim · farkların 1/1'i bu sınıfta
+2026-12-11T05:38:34.6920047Z   ✗ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k5:takvim:hareket:s047: program {"amount":141918,"cari":"S","days":-53,"direction":"in","dueDate":"2026-05-08","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 23","state":"overdue"} · kâhin {"amount":141918,"cari":"S","days":-53,"direction":"in","dueDate":"2026-05-08","label":"Verilen Avans (Karşılığı Girilmedi)","person":"Rastgele Sigma Tedarik 23","state":"overdue"} (C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil)
+2026-12-11T05:38:38.3853910Z rastgele-ux18-24: 3154/3154 tuttu
+2026-12-11T05:38:38.3873005Z   2.5.0 kararıyla değişen beklenti: 1651 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:38:42.0333329Z rastgele-s1-24: 2916/2921 tuttu
+2026-12-11T05:38:42.0334250Z   2.5.0 kararıyla değişen beklenti: 913 denetim · farkların 5/5'i bu sınıfta
+2026-12-11T05:38:42.0337787Z   ✗ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k2:takvim:hareket:s016: program {"amount":85510,"cari":"S","days":-108,"direction":"in","dueDate":"2026-03-14","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 24","state":"overdue"} · kâhin {"amount":85510,"cari":"S","days":-108,"direction":"in","dueDate":"2026-03-14","label":"Verilen Avans (Karşılığı Girilmedi)","person":"Rastgele Sigma Tedarik 24","state":"overdue"} (C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil)
+2026-12-11T05:38:42.0342566Z   ✗ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k5:takvim:hareket:s046: program {"amount":15873,"cari":"S","days":-72,"direction":"in","dueDate":"2026-04-19","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 24","state":"overdue"} · kâhin {"amount":15873,"cari":"S","days":-72,"direction":"in","dueDate":"2026-04-19","label":"Verilen Avans (Karşılığı Girilmedi)","person":"Rastgele Sigma Tedarik 24","state":"overdue"} (C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil)
+2026-12-11T05:38:42.0346155Z   ✗ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k5:takvim:hareket:s048: program {"amount":85194,"cari":"S","days":-71,"direction":"in","dueDate":"2026-04-20","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 24","state":"overdue"} · kâhin {"amount":85194,"cari":"S","days":-71,"direction":"in","dueDate":"2026-04-20","label":"Verilen Avans (Karşılığı Girilmedi)","person":"Rastgele Sigma Tedarik 24","state":"overdue"} (C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil)
+2026-12-11T05:38:42.0349341Z   ✗ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k6:takvim:hareket:s046: program {"amount":15873,"cari":"S","days":-72,"direction":"in","dueDate":"2026-04-19","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 24","state":"overdue"} · kâhin {"amount":15873,"cari":"S","days":-72,"direction":"in","dueDate":"2026-04-19","label":"Verilen Avans (Karşılığı Girilmedi)","person":"Rastgele Sigma Tedarik 24","state":"overdue"} (C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil)
+2026-12-11T05:38:42.0352910Z   ✗ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k6:takvim:hareket:s057: program {"amount":19523,"cari":"S","days":-55,"direction":"in","dueDate":"2026-05-06","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 24","state":"overdue"} · kâhin {"amount":19523,"cari":"S","days":-55,"direction":"in","dueDate":"2026-05-06","label":"Verilen Avans (Karşılığı Girilmedi)","person":"Rastgele Sigma Tedarik 24","state":"overdue"} (C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil)
+2026-12-11T05:38:45.7842674Z rastgele-ux18-25: 2881/2881 tuttu
+2026-12-11T05:38:45.7843489Z   2.5.0 kararıyla değişen beklenti: 1331 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:38:50.0720991Z rastgele-s1-25: 3269/3269 tuttu
+2026-12-11T05:38:50.0721731Z   2.5.0 kararıyla değişen beklenti: 1408 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:38:53.6502889Z rastgele-ux18-26: 2819/2819 tuttu
+2026-12-11T05:38:53.6503737Z   2.5.0 kararıyla değişen beklenti: 1291 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:38:57.7479735Z rastgele-s1-26: 2289/2289 tuttu
+2026-12-11T05:38:57.7480709Z   2.5.0 kararıyla değişen beklenti: 738 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:39:01.4925189Z rastgele-ux18-27: 3161/3161 tuttu
+2026-12-11T05:39:01.4926198Z   2.5.0 kararıyla değişen beklenti: 1616 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:39:04.4734002Z rastgele-s1-27: 2876/2876 tuttu
+2026-12-11T05:39:04.4734755Z   2.5.0 kararıyla değişen beklenti: 1230 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:39:08.0145284Z rastgele-ux18-28: 2826/2826 tuttu
+2026-12-11T05:39:08.0146329Z   2.5.0 kararıyla değişen beklenti: 1291 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:39:12.4317191Z rastgele-s1-28: 2671/2671 tuttu
+2026-12-11T05:39:12.4318144Z   2.5.0 kararıyla değişen beklenti: 1358 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:39:16.1833559Z rastgele-ux18-29: 3173/3173 tuttu
+2026-12-11T05:39:16.1834560Z   2.5.0 kararıyla değişen beklenti: 1631 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:39:20.5785699Z rastgele-s1-29: 2609/2609 tuttu
+2026-12-11T05:39:20.5786623Z   2.5.0 kararıyla değişen beklenti: 1074 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:39:24.4174892Z rastgele-ux18-30: 3449/3449 tuttu
+2026-12-11T05:39:24.4175748Z   2.5.0 kararıyla değişen beklenti: 1836 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T05:39:28.1134230Z rastgele-s1-30: 2437/2437 tuttu
+2026-12-11T05:39:28.1135178Z   2.5.0 kararıyla değişen beklenti: 1133 denetim · farkların 0/0'i bu sınıfta
+2026-12-11T06:17:56.4772999Z   mutasyon 1 (5a: sığmayan tahsilat bölünür (kartı doldurana kadar parçası taşınır)): YAKALANDI (b1-5a-tasima)
+2026-12-11T06:17:56.4774324Z   mutasyon 2 (5a: sığmayan tahsilat atlanır, sonraki küçükler taşınmaya devam eder): YAKALANDI (b1-5a-tasima)
+2026-12-11T06:17:56.4775997Z   mutasyon 3 (5b: carinin borcuna taşınan tahsilatlar geri eklenmez (D = bakiye)): YAKALANDI (b1-5a-bayat-ve-yeniden, b1-5a-tasima, b1-5b-borc …)
+2026-12-11T06:17:56.4777235Z   mutasyon 4 (5b: borç kalandan azsa kişi aktarılmaz yerine yeni borç yazılır): YAKALANDI (b1-5a-bayat-ve-yeniden, b1-5a-tasima, b1-5b-borc …)
+2026-12-11T06:17:56.4778108Z   mutasyon 5 (5c: aynı dosya no her sekmede ayrı sayılır (çift sayım)): YAKALANDI (b1-5c-rapor)
+2026-12-11T06:17:56.4779769Z   mutasyon 6 (UX18: bağlı evrakın fazlası en eski açık faturaya gitmez (avans kalır)): YAKALANDI (b2-ux18-karsiliksiz[2.4.4], b2-ux18-temel[2.4.4], d47-c5-s168-s181-bagli-tahsilat[2.4.9] …)
+2026-12-11T06:17:56.4783649Z   mutasyon 7 (UX18: karşılıksız evrak faturayı yeniden açmaz): YAKALANDI (b2-ux18-karsiliksiz[2.4.4], b2-ux18-sira[2.4.4], b2-ux18-temel[2.4.4] …)
+2026-12-11T06:17:56.4792828Z   mutasyon 8 (UX18: fatura iptalinde evrakın bağı düşmez (evrak hiçbir faturayı kapatmaz)): YAKALANDI (b2-ux18-temel[2.4.4], rastgele-ux18-1[2.4.4], rastgele-ux18-6[2.4.4] …)
+2026-12-11T06:17:56.4794033Z   mutasyon 9 (Otomatik kapama en YENİ faturadan başlar): YAKALANDI (b2-ux18-karsiliksiz[2.4.4], b2-ux18-sira[2.4.4], b2-ux18-temel[2.4.4] …)
+2026-12-11T06:17:56.4794978Z   mutasyon 10 (Geri al: taşınan tahsilatlar cariye dönmez): YAKALANDI (b1-5a-bayat-ve-yeniden, b1-5a-tasima, b1-5b-borc …)
+2026-12-11T06:17:56.4796453Z   mutasyon 11 (5a: taşıma Kasa'yı azaltır): YAKALANDI (b1-5a-bayat-ve-yeniden, b1-5a-tasima, b1-5b-borc …)
+2026-12-11T06:17:56.4797302Z   mutasyon 12 (Kart: tahsilat en yeni taksitten başlayarak sayılır): YAKALANDI (b1-5a-bayat-ve-yeniden, b1-5a-tasima, b1-5b-borc …)
+2026-12-11T06:17:56.4798547Z   mutasyon 13 (Mizan: alınan senet 101'e yazılır (121 yerine)): YAKALANDI (b2-ux18-karsiliksiz, b2-ux18-temel, d11-c5-s66-carisiz-karsiliksiz …)
+2026-12-11T06:17:56.4800073Z   mutasyon 14 (K3: Kalan önceliği yok (toplam önce)): YAKALANDI (b3-u2-tablo-borcu, b3e-vergi-sutunu, b3o-seyrek-kalan …)
+2026-12-11T06:17:56.4801177Z   mutasyon 15 (K3: Ödeme Sözü tutarı borç sayılır): YAKALANDI (b1-5c-rapor, b3-u2-tablo-borcu, b3w-yalniz-soz-tutari …)
+2026-12-11T06:17:56.4802340Z   mutasyon 16 (K3: gün/adet sütunu tutar sayılır): YAKALANDI (b3-u2-tablo-borcu, b3b-k1-k4-donem-raporlar, rastgele-ux18-1 …)
+2026-12-11T06:17:56.4803616Z   mutasyon 17 (K3: Kalan hücresi boşsa borç 0 (toplama düşmez)): YAKALANDI (b3-u2-tablo-borcu, b3o-seyrek-kalan, b3q-takvim-kalemi …)
+2026-12-11T06:17:56.4805143Z   mutasyon 18 (K2 (04:09): farklı sekmede aynı dosya no tek kayıt — yalnız ilk borçlu sekme sayılır (03:12 kuralı)): YAKALANDI (b3-u2-tablo-borcu, b3c-k2-donem-ayni-no, b3d-c3-kisi-gruplama …)
+2026-12-11T06:17:56.4806314Z   mutasyon 19 (MM6: Nakit Akışı Kasa girişi yalnız cari tahsilatı sayar (evrak tahsili ve kayıt tahsilatı dışarıda)): YAKALANDI (b1-5c-rapor, b2-ux18-temel, b3-u2-tablo-borcu …)
+2026-12-11T06:17:56.4807179Z   mutasyon 20 (U1: Nihai Tüketici 11111111111'li en eski cariyi (adı belli olsa da) seçer): YAKALANDI (b5-u1-nihai-tuketici)
+2026-12-11T06:17:56.4807832Z   mutasyon 21 (U1: işaretli cari adı/kimliği değişse de kullanılır): YAKALANDI (b5-u1-nihai-tuketici)
+2026-12-11T06:17:56.4808394Z   mutasyon 22 (MM6: elle Kasa çıkışı Nakit Akışı'nda sayılmaz): YAKALANDI (b3-u2-tablo-borcu)
+2026-12-11T06:17:56.4809304Z   mutasyon 23 (K1: aynı sekmede tekrar eden dosya no yalnız ilk satırla sayılır): YAKALANDI (b3b-k1-k4-donem-raporlar, b3c-k2-donem-ayni-no, rastgele-ux18-1 …)
+2026-12-11T06:17:56.4810787Z   mutasyon 24 (K3: Kalan'sız Tutar + Tahsil Edilen tablosunda ödenen düşülmez): YAKALANDI (b3b-k1-k4-donem-raporlar, b3c-k2-donem-ayni-no, b3e-vergi-sutunu …)
+2026-12-11T06:17:56.4812159Z   mutasyon 25 (K3: toplam − ödenen negatifse 0'a çekilmez): YAKALANDI (b3b-k1-k4-donem-raporlar, b3e-vergi-sutunu, rastgele-ux18-1 …)
+2026-12-11T06:17:56.4813498Z   mutasyon 26 (K2: 'birden çok sekmede; ayrı sayıldı' notu yok (rapor ve Tahsilat Takvimi)): YAKALANDI (b1-5c-rapor, b3-u2-tablo-borcu, b3c-k2-donem-ayni-no …)
+2026-12-11T06:17:56.4814685Z   mutasyon 27 (K5: Kasa'yı görme yetkisi olmayan kullanıcı Kasa giriş/çıkışını görür): YAKALANDI (b3b-k1-k4-donem-raporlar[2.4.4], rastgele-ux18-3[2.4.4], rastgele-ux18-4[2.4.4] …)
+2026-12-11T06:17:56.4815623Z   mutasyon 28 (C3: aynı kimlik farklı adları birleştirir (kişi kimliğe göre)): YAKALANDI (b3d-c3-kisi-gruplama, b3p-ayni-ad-telefon, rastgele-ux18-5 …)
+2026-12-11T06:17:56.4816468Z   mutasyon 29 (C3: aynı ad farklı kimlik tek kişi (yalnız ada göre)): YAKALANDI (b3d-c3-kisi-gruplama, b3p-ayni-ad-telefon, rastgele-ux18-1 …)
+2026-12-11T06:17:56.4817548Z   mutasyon 30 (C3: kimliksiz satır aynı adın tek kimliğine katılmaz): YAKALANDI (b3d-c3-kisi-gruplama, rastgele-ux18-1, rastgele-ux18-2 …)
+2026-12-11T06:17:56.4818873Z   mutasyon 31 (C3: aynı adı paylaşan kişilerin etiketinde kimlik yok): YAKALANDI (b3d-c3-kisi-gruplama, b3p-ayni-ad-telefon, rastgele-ux18-1 …)
+2026-12-11T06:17:56.4820516Z   mutasyon 32 (C3 kimliksiz satır: çok kimlikli adın kimliksiz kaydı ilk kimliğe katılır (ayrı kalmaz)): YAKALANDI (b3d-c3-kisi-gruplama, rastgele-ux18-1, rastgele-ux18-2 …)
+2026-12-11T06:17:56.4822012Z   mutasyon 33 (C3 kimlik sütunu: sağlama hanesi tutmayan değer de kimlik sayılır): YAKALANDI (b3d-c3-kisi-gruplama, rastgele-ux18-1, rastgele-ux18-2 …)
+2026-12-11T06:17:56.4823520Z   mutasyon 34 (Kimlik sütunu: 'Vergi No' / 'Vergi Numarası' / 'Vergi Kimlik' tutar sayılır): YAKALANDI (b3d-c3-kisi-gruplama, b3f-kayit-anahtari, rastgele-ux18-1 …)
+2026-12-11T06:17:56.4825519Z   mutasyon 35 (Vergi sütunu (KDV, Vergi, Vergi Tutarı, Stopaj, Tevkifat, ÖTV) tutar sayılır ve Genel Toplam ayrı sınıf değil (eski K3: borç belirlenemez)): YAKALANDI (b3e-vergi-sutunu, b3k-vergi-tek-kolon, rastgele-ux18-1 …)
+2026-12-11T06:17:56.4826761Z   mutasyon 36 (Tutar + Genel Toplam tablosunda borç Tutar (KDV hariç)): YAKALANDI (b3e-vergi-sutunu, rastgele-ux18-3, rastgele-ux18-4 …)
+2026-12-11T06:17:56.4828382Z   mutasyon 37 (Borç sütunu belirlenemeyen kişiler raporda notsuz kaybolur): YAKALANDI (b3e-vergi-sutunu, b3n-borc-kolonu-kisi-ozniteligi, b3o-seyrek-kalan …)
+2026-12-11T06:17:56.4830229Z   mutasyon 38 (Yerine koy (aynı dosyayı yeniden yükle) kayda bağlı tahsilatı kayıttan koparır): YAKALANDI (b3f-kayit-anahtari, b3g-tablo-bag-surekliligi, b3h-dosya-no-ve-devam …)
+2026-12-11T06:17:56.4831821Z   mutasyon 39 (Sağlaması tutmayan Vergi No / TC değeri kayıt kimliğine girer (değer değişince tahsilat kopar)): YAKALANDI (b3f-kayit-anahtari, b3m-dosya-no-degisimi)
+2026-12-11T06:17:56.4833387Z   mutasyon 40 (Yerine koy güvenli eşleşmede de bağı koparır (satır içeriği anahtar)): YAKALANDI (b3f-kayit-anahtari, b3g-tablo-bag-surekliligi, b3h-dosya-no-ve-devam …)
+2026-12-11T06:17:56.4834417Z   mutasyon 41 (Güvenli eşleşme yokken uyarı ve onay yok (sessiz)): YAKALANDI (b3g-tablo-bag-surekliligi, b3j-ayni-ad-takas, b3m-dosya-no-degisimi …)
+2026-12-11T06:17:56.4835479Z   mutasyon 42 (N3 öncesi: aynı konum + aynı kişi eşleşmesi kişi değeri iki tabloda AYNI SAYIDA satırdayken de geçerli (bağ yanlış kişiye gidebilir)): YAKALANDI (b3g-tablo-bag-surekliligi, b3j-ayni-ad-takas)
+2026-12-11T06:17:56.4836381Z   mutasyon 43 (Devamı olarak ekle aynı kişi + aynı tutar satırını söylemez, onay istemez): YAKALANDI (b3h-dosya-no-ve-devam)
+2026-12-11T06:17:56.4837357Z   mutasyon 44 (İçeriği aynı satır yer değişince (aynı adlı iki satırın yer değiştirmesi) eşleşmez — onay ister): YAKALANDI (b3g-tablo-bag-surekliligi)
+2026-12-11T06:17:56.4838441Z   mutasyon 45 (Devamı olarak ekle içeriği tamamen aynı satırı ikinci kez ekler ve onay ister): YAKALANDI (b3i-devam-ayni-icerik)
+2026-12-11T06:17:56.4839539Z   mutasyon 46 (Devamı olarak ekle güvenli eşleşen (aynı kişi, başka hücresi farklı) satırı güncellemez, ikinci kez ekler ve onay ister): YAKALANDI (b3h-dosya-no-ve-devam)
+2026-12-11T06:17:56.4840358Z   mutasyon 47 (N4 öncesi: tablodaki TEK tutar kolonu vergi kolonuysa da borç sayılmaz): YAKALANDI (b3k-vergi-tek-kolon)
+2026-12-11T06:17:56.4841080Z   mutasyon 48 (N6 öncesi: tabloda artık olmayan kayda tahsilat yazımı kabul edilir): YAKALANDI (b3g-tablo-bag-surekliligi)
+2026-12-11T06:17:56.4841878Z   mutasyon 49 (N1 öncesi: Dosya No'lu tabloda dosya numarası değişen kaydın bağı kişi eşleşmesiyle yeni dosyaya taşınır): YAKALANDI (b3m-dosya-no-degisimi)
+2026-12-11T06:17:56.4842589Z   mutasyon 50 (N1: geri gelen dosya numarasının bağları yeniden görünmez): YAKALANDI (b3m-dosya-no-degisimi)
+2026-12-11T06:17:56.4843480Z   mutasyon 51 (Y1 öncesi: başlığında 'borç' geçen kişi özniteliği kolonu (Borçlu Telefon, Borçlu TC) tutar sayılır): YAKALANDI (b3g-tablo-bag-surekliligi, b3n-borc-kolonu-kisi-ozniteligi)
+2026-12-11T06:17:56.4844471Z   mutasyon 52 (Y1: iki tutar kolonlu (Kalan/toplam yok) tabloda ilk tutar kolonu borç sayılır (not yerine)): YAKALANDI (b3e-vergi-sutunu, b3n-borc-kolonu-kisi-ozniteligi)
+2026-12-11T06:17:56.4845432Z   mutasyon 53 (Y3 öncesi: Kalan hücresi boş, Toplam yok — tek tutar kolonu (Aidat) ana tutar sayılmaz (borç belirlenemez)): YAKALANDI (b3o-seyrek-kalan, b3w-yalniz-soz-tutari)
+2026-12-11T06:17:56.4846320Z   mutasyon 54 (Y3: Kalan hücresi boş, iki aday (Aidat + Gecikme Faizi) — ikisinin toplamı borç sayılır (not yerine)): YAKALANDI (b3o-seyrek-kalan)
+2026-12-11T06:17:56.4847441Z   mutasyon 55 (Y1: 'önce cari açın' Açılış Bakiyesi satırın ilk tutar hücresinden dolar (raporların borcundan değil)): YAKALANDI (b3b-k1-k4-donem-raporlar[2.4.4], b3c-k2-donem-ayni-no[2.4.4], b3n-borc-kolonu-kisi-ozniteligi[2.4.4] …)
+2026-12-11T06:17:56.4848691Z   mutasyon 56 (Y2 öncesi: aynı adlı iki satır telefonla ayırt edilse de güvenli eşleşme sayılmaz (kişi değeri yalnız ad + kimlik)): YAKALANDI (b3p-ayni-ad-telefon)
+2026-12-11T06:17:56.4849938Z   mutasyon 57 (TAKVİM KALEMİ öncesi: vade kaleminin tutarı satır borcudur (Kalan) — dönem / taksit tutarı kolonu yok sayılır): YAKALANDI (b3o-seyrek-kalan, b3q-takvim-kalemi, b3s-soz-tutari-kalemi …)
+2026-12-11T06:17:56.4850981Z   mutasyon 58 (TAKVİM KALEMİ: kalem tutarı dönem tutarıdır, Kalan Borç daha küçükse de (min alınmaz)): YAKALANDI (b3o-seyrek-kalan, b3q-takvim-kalemi, b3r-kalan-sifir-eksi …)
+2026-12-11T06:17:56.4852126Z   mutasyon 59 (TAKVİM KALEMİ: Tablodaki Kişiler de vade kaleminin tutarını (dönem tutarı) gösterir (satır borcu yerine)): YAKALANDI (b3o-seyrek-kalan, b3q-takvim-kalemi, b3r-kalan-sifir-eksi …)
+2026-12-11T06:17:56.4853065Z   mutasyon 60 (Z2 öncesi: Kalan Borç 0 ya da eksi satırın vade kalemi görünür (tutarı min(dönem tutarı, Kalan))): YAKALANDI (b3r-kalan-sifir-eksi)
+2026-12-11T06:17:56.4854023Z   mutasyon 61 (Z3 öncesi: ödeme sözü kalemi söz tutarı değil, min(dönem tutarı, Kalan)): YAKALANDI (b3s-soz-tutari-kalemi, b3t-sozlesme-tutari, b3u-sozlesme-tarihi-soz-basliklari …)
+2026-12-11T06:17:56.4855101Z   mutasyon 62 (SÖZ TUTARI öncesi: 'söz' ile başlayan her başlık söz sütunudur ('Sözleşme Tutarı', 'Sözleşme No' da söz)): YAKALANDI (b3t-sozlesme-tutari, b3v-taahhut-soz-miktari, b3w-yalniz-soz-tutari …)
+2026-12-11T06:17:56.4856030Z   mutasyon 63 (SÖZLEŞME TARİHİ öncesi: 'Sözleşme Tarihi' vade tarihi sayılır (vade kalemi açar)): YAKALANDI (b3u-sozlesme-tarihi-soz-basliklari)
+2026-12-11T06:17:56.4857076Z   mutasyon 64 (SÖZ TUTARI: yalnız 'Söz Tutarı' söz sütunu — 'Ödeme Sözü Tutarı', 'Taahhüt Tutarı' söz sayılmaz): YAKALANDI (b3u-sozlesme-tarihi-soz-basliklari, b3v-taahhut-soz-miktari, b3w-yalniz-soz-tutari …)
+2026-12-11T06:17:56.4858197Z   mutasyon 65 (ÖDEME SÖZÜ başlıkları: taahhüt ailesi tam sözcük ('Taahhütname', 'Taahhütlü' söz değil)): YAKALANDI (b3v-taahhut-soz-miktari, b3w-yalniz-soz-tutari, b3x-yalin-soz-ve-tutar …)
+2026-12-11T06:17:56.4859431Z   mutasyon 66 (ÖDEME SÖZÜ başlıkları: söz tutarı sütunu yalnız 'tutar' sözcüğüyle ('Söz Miktarı', 'Taahhüt Miktarı' söz tutarı değil)): YAKALANDI (b3v-taahhut-soz-miktari, b3w-yalniz-soz-tutari)
+2026-12-11T06:17:56.4860461Z   mutasyon 67 (5b + ÖDEME SÖZÜ: söz ailesi + dönem sözcüğü ('Taahhütlü Ücret') para kolonu sayılmaz (ücret borç / dönem tutarı olmaz)): YAKALANDI (b3w-yalniz-soz-tutari)
+2026-12-11T06:17:56.4861359Z   mutasyon 68 (5b + ÖDEME SÖZÜ: 'Taahhütlü Ücret' söz tutarı sayılır (ücret borç değil, kalemi ödeme sözü)): YAKALANDI (b3w-yalniz-soz-tutari)
+2026-12-11T06:17:56.4862248Z   mutasyon 69 (A1 + Z6: yalın sayı değerli 'Ödeme Sözü' / 'Söz' / 'Taahhüt' sütunu söz tutarıdır (söz kalemi bu sütundan tutar alır)): YAKALANDI (b3x-yalin-soz-ve-tutar)
+2026-12-11T06:17:56.4863035Z   mutasyon 70 (A1 + Z6: yalın sayı değerli 'Ödeme Sözü' / 'Söz' / 'Taahhüt' sütunu tutar sayılır (borç olur)): YAKALANDI (b3x-yalin-soz-ve-tutar)
+2026-12-11T06:17:56.4864016Z   mutasyon 71 (Y1/N4/K3 muafiyeti öncesi: borç/alacak/kalan/bakiye/toplam sözcüklü söz-ailesi başlığı ('Taahhüt Alacağı', 'Taahhüt Bakiyesi') yalın söz sayılır): YAKALANDI (b3y-taahhut-alacak-bakiye)
+2026-12-11T06:17:56.4864960Z   mutasyon 72 (K3 gün/adet/ay: '(Ay)' söz-ailesi miktar sütunu ('Taahhüt Miktarı (Ay)') söz tutarı sayılır): YAKALANDI (b3y-taahhut-alacak-bakiye)
+2026-12-11T06:17:56.4866105Z   mutasyon 73 (S1: elle Borç/Alacak ve Açılış kuyruğa girmez (bağsız ödeme yalnız faturaları kapatır; elle kaydın Kalan'ı tutarı)): YAKALANDI (c10-ks10-projeksiyon-cari-vade[2.4.9], c12-ks81-sb-kalan-dagilimi[2.4.9], c13-ks83-ayni-gun-sira[2.4.9] …)
+2026-12-11T06:17:56.4867319Z   mutasyon 74 (S1: Açılış Bakiyesi kuyruğa girmez): YAKALANDI (c10-ks10-projeksiyon-cari-vade[2.4.9], c6-cari-vade-fifo[2.4.9], c7-ks7-bagsiz-kapaticilar[2.4.9] …)
+2026-12-11T06:17:56.4868335Z   mutasyon 75 (S1: kuyruk Vade Tarihi'ne göre dizilir (kayıt tarihi yerine)): YAKALANDI (c10-ks10-projeksiyon-cari-vade[2.4.9], c13-ks83-ayni-gun-sira[2.4.9], c6-cari-vade-fifo[2.4.9] …)
+2026-12-11T06:17:56.4869521Z   mutasyon 76 (S1: aynı tarihte yazım sırası ters): YAKALANDI (c13-ks83-ayni-gun-sira[2.4.9], c14c-c1-silinmis-cariye-yazim[2.4.6], c6-cari-vade-fifo[2.4.9] …)
+2026-12-11T06:17:56.4870513Z   mutasyon 77 (S1: bağlı ödeme (Kapatılacak Fatura) de en eskiden dağıtılır): YAKALANDI (c12-ks81-sb-kalan-dagilimi[2.4.9], c6-cari-vade-fifo[2.4.9], c7b-supheli-kalan[2.4.9] …)
+2026-12-11T06:17:56.4871616Z   mutasyon 78 (S1: silinen tahsilat Kalan'ı geri açmaz (kuyrukta kalır)): YAKALANDI (c6-cari-vade-fifo[2.4.9], d36-c5-s122-kart-odemesi[2.4.9], d37-c5-s126-faturali-kart[2.4.9] …)
+2026-12-11T06:17:56.4872557Z   mutasyon 80 (K6.3: kalem tutarı kaydın tutarı (Kalan değil)): YAKALANDI (c10-ks10-projeksiyon-cari-vade, c12-ks81-sb-kalan-dagilimi, c14e-c1-pasife-al …)
+2026-12-11T06:17:56.4873513Z   mutasyon 81 (K6.3: kalem tarihi Vade Tarihi (Beklenen Ödeme Tarihi'ne kaymaz)): YAKALANDI (c10-ks10-projeksiyon-cari-vade, c6-cari-vade-fifo, c6b-cari-vade-dogrulama …)
+2026-12-11T06:17:56.4874557Z   mutasyon 82 (K6.3: Beklenen Ödeme Tarihi'nde etikete ' (Ödeme Sözü)' eklenmez): YAKALANDI (c10-ks10-projeksiyon-cari-vade, c6-cari-vade-fifo, c6b-cari-vade-dogrulama …)
+2026-12-11T06:17:56.4875530Z   mutasyon 83 (K6.3: ufuk yok (bugünden 7 günden sonraki kalem de görünür)): YAKALANDI (c10-ks10-projeksiyon-cari-vade, c6-cari-vade-fifo, d10-c5-s67-soz-takvim …)
+2026-12-11T06:17:56.4876456Z   mutasyon 84 (K6.3: Kalan'ı 0 olan kayıt da kalem): YAKALANDI (c10-ks10-projeksiyon-cari-vade, c12-ks81-sb-kalan-dagilimi, c13-ks83-ayni-gun-sira[2.4.9] …)
+2026-12-11T06:17:56.4877499Z   mutasyon 85 (K6.3: yalnız Vade Tarihi kalem açar (Beklenen Ödeme Tarihi tek başına açmaz)): YAKALANDI (c10-ks10-projeksiyon-cari-vade, c6-cari-vade-fifo, c6b-cari-vade-dogrulama …)
+2026-12-11T06:17:56.4878505Z   mutasyon 86 (K6.3: cari görüntüleme yetkisi olmayan kullanıcı cari kalemlerini görür): YAKALANDI (c6-cari-vade-fifo, rastgele-s1-1, rastgele-s1-3 …)
+2026-12-11T06:17:56.4879474Z   mutasyon 87 (K6.3: 'Ödendi Say' (settle) cari kalemini kabul eder ve kapatır): YAKALANDI (c6-cari-vade-fifo)
+2026-12-11T06:17:56.4880339Z   mutasyon 88 (K6.1: Vade / Beklenen Ödeme Tarihi kaydın tarihinden önce olabilir (400 yok)): YAKALANDI (c6b-cari-vade-dogrulama, rastgele-s1-3, rastgele-s1-4 …)
+2026-12-11T06:17:56.4881226Z   mutasyon 89 (K6.1: tahsilat (in) gönderilen Vade Tarihi'ni kaydeder): YAKALANDI (c6-cari-vade-fifo, rastgele-s1-1, rastgele-s1-2 …)
+2026-12-11T06:17:56.4882100Z   mutasyon 90 (K6.4: Düzenle (yalnız tutar/tarih) vade alanlarını siler): YAKALANDI (c6-cari-vade-fifo, c6b-cari-vade-dogrulama, rastgele-s1-1 …)
+2026-12-11T06:17:56.4882838Z   mutasyon 91 (K1: kayıt tahsilatı kapısı yok (POST 200, Kasa'ya girer)): YAKALANDI (c1-kayit-tahsilat-kapisi)
+2026-12-11T06:17:56.4883528Z   mutasyon 92 (K1: eski kayıt tahsilatının silinmesi de kapalı (DELETE ret)): YAKALANDI (c1-kayit-tahsilat-kapisi)
+2026-12-11T06:17:56.4884294Z   mutasyon 93 (K1: Silinenler'den geri yüklenen kayıt tahsilatı Kasa'ya dönmez): YAKALANDI (c1-kayit-tahsilat-kapisi)
+2026-12-11T06:17:56.4885019Z   mutasyon 94 (Madde 2: Tablodan Aktar kapısı yok (POST 200, kart açılır)): YAKALANDI (c2-tablodan-aktar-kapisi)
+2026-12-11T06:17:56.4885743Z   mutasyon 95 (Madde 2: eski aktarımın Geri Al'ı da kapalı): YAKALANDI (b1-5a-bayat-ve-yeniden, b1-5a-tasima, b1-5b-borc …)
+2026-12-11T06:17:56.4886670Z   mutasyon 96 (Madde 4: tablonun tutarlı kalemleri (ödeme günü, aidat, söz) Takvim'de kalır): YAKALANDI (b3b-k1-k4-donem-raporlar, b3c-k2-donem-ayni-no, b3k-vergi-tek-kolon …)
+2026-12-11T06:17:56.4887615Z   mutasyon 97 (Madde 4: tablonun tutarsız tarih hatırlatmaları (duruşma, sözleşme bitiş, icra son tarihi) da kalkar): YAKALANDI (c4-uyari-kapisi)
+2026-12-11T06:17:56.4888535Z   mutasyon 98 (Madde 4: Vade Takip'te tablo tutarlı kalemleri kalır): YAKALANDI (b3b-k1-k4-donem-raporlar, b3c-k2-donem-ayni-no, b3k-vergi-tek-kolon …)
+2026-12-11T06:17:56.4889862Z   mutasyon 99 (K6.3 (yalnız 2.4.5 kural seti — 2.4.6 kararıyla geçersiz, KS10 doğrusu): Nakit Akış Projeksiyonu cari vadesini katar): YAKALANDI (c10-ks10-projeksiyon-cari-vade[2.4.5], c12-ks81-sb-kalan-dagilimi[2.4.5], c6-cari-vade-fifo[2.4.5] …)
+2026-12-11T06:17:56.4891149Z   mutasyon 100 (K6.3: yön ters (carinin borcu 'out')): YAKALANDI (c10-ks10-projeksiyon-cari-vade, c12-ks81-sb-kalan-dagilimi, c13-ks83-ayni-gun-sira …)
+2026-12-11T06:17:56.4892340Z   mutasyon 101 (S1 borç tarafı: elle Alacak / alacak yönlü Açılış ödemelerle kapanmaz (yalnız alış faturaları)): YAKALANDI (c10-ks10-projeksiyon-cari-vade[2.4.9], c12-ks81-sb-kalan-dagilimi[2.4.9], c13-ks83-ayni-gun-sira[2.4.9] …)
+2026-12-11T06:17:56.4893501Z   mutasyon 102 (K6.1: biçimsiz tarih kabul edilir): YAKALANDI (c6b-cari-vade-dogrulama, rastgele-s1-2, rastgele-s1-4 …)
+2026-12-11T06:17:56.4894175Z   mutasyon 103 (K6.4: yedekten geri yüklemede vade alanları boş gelir): YAKALANDI (c6-cari-vade-fifo)
+2026-12-11T06:17:56.4895028Z   mutasyon 104 (K6.4: Silinenler'den geri yüklenen elle kayıt vade alanlarını yitirir): YAKALANDI (c10-ks10-projeksiyon-cari-vade, c6-cari-vade-fifo, rastgele-s1-1 …)
+2026-12-11T06:17:56.4895868Z   mutasyon 105 (K1: kayıt tahsilatı düzeltmesi (PUT /payments/:id) açık): YAKALANDI (c1-kayit-tahsilat-kapisi)
+2026-12-11T06:17:56.4896685Z   mutasyon 106 (KS5: ufkun sınır günü (bugün + 7) takvimde yok (hariç)): YAKALANDI (c6-cari-vade-fifo, rastgele-s1-2, rastgele-s1-3 …)
+2026-12-11T06:17:56.4897580Z   mutasyon 107 (KS4: Kasa sütunları Tablodaki Nakit Akışı'nda kalır (Kasa raporuyla aynı)): YAKALANDI (b2-ux18-karsiliksiz, b2-ux18-retler, b2-ux18-sira …)
+2026-12-11T06:17:56.4898605Z   mutasyon 108 (KS4: Kasa yetkisi olmayan kullanıcıya Tablodaki Nakit Akışı'nda Kasa notu kalır): YAKALANDI (b3b-k1-k4-donem-raporlar, rastgele-ux18-3, rastgele-ux18-4 …)
+2026-12-11T06:17:56.4899727Z   mutasyon 109 (K6.5: Beklenen Ödeme Tarihi Vade Tarihi'nden önce → 400): YAKALANDI (c10-ks10-projeksiyon-cari-vade, c6-cari-vade-fifo, c6b-cari-vade-dogrulama …)
+2026-12-11T06:17:56.4900633Z   mutasyon 110 (K6.5: açılış satırı yokken açılış vadesi kabul edilir (opening-missing yok)): YAKALANDI (c6b-cari-vade-dogrulama)
+2026-12-11T06:17:56.4901395Z   mutasyon 111 (K6.5: kapanmış dönemdeki kaydın vade alanları değiştirilebilir): YAKALANDI (c6b-cari-vade-dogrulama)
+2026-12-11T06:17:56.4902337Z   mutasyon 112 (K6.5: Mevcut Borç kartlı caride kalem tutarı kart kapsamı düşülmeden Kalan): YAKALANDI (c6c-mevcut-borc-karti, d2-c5-kg5-excel-kart, d34-c5-s110-kendi-borcu …)
+2026-12-11T06:17:56.4903439Z   mutasyon 113 (K6.5: Mevcut Borç kartlı caride Kalan kart kapsamını içermez (Kalan − kapsam)): YAKALANDI (c6c-mevcut-borc-karti, d2-c5-kg5-excel-kart, d34-c5-s110-kendi-borcu[2.4.9] …)
+2026-12-11T06:17:56.4904663Z   mutasyon 114 (KS7: faturasız stok Satış İadesi bağsız kapatıcı değil (D1 eski hata sınıfı)): YAKALANDI (c11-ks81-sa-mevcut-borc-karti[2.4.9], c12-ks81-sb-kalan-dagilimi[2.4.9], c13-ks83-ayni-gun-sira[2.4.9] …)
+2026-12-11T06:17:56.4905851Z   mutasyon 115 (KS7: Değersiz Alacak Yaz bağsız kapatıcı değil (D1 eski hata sınıfı)): YAKALANDI (c7-ks7-bagsiz-kapaticilar[2.4.9], c7b-supheli-kalan[2.4.9], d39-c5-s130-supheli-kalemleri[2.4.9] …)
+2026-12-11T06:17:56.4907063Z   mutasyon 116 (KS7: Şüpheli Alacağa Al da kapatıcı (bakiye değişmediği hâlde borçları kapatır)): YAKALANDI (c7-ks7-bagsiz-kapaticilar[2.4.9], c7b-supheli-kalan[2.4.9], d39-c5-s130-supheli-kalemleri[2.4.9] …)
+2026-12-11T06:17:56.4908441Z   mutasyon 117 (KS9 (madde 10) / KS7 simetri: faturasız Alış İadesi (preturn) bağsız ödeme değil (alış faturasını / elle Alacak'ı kapatmaz)): YAKALANDI (c12-ks81-sb-kalan-dagilimi[2.4.9], c13-ks83-ayni-gun-sira[2.4.9], c8-ks8-iade-geri-odemesi[2.4.9] …)
+2026-12-11T06:17:56.4909888Z   mutasyon 118 (KS7.1: tedarikçiye nedensiz stok çıkışı ('Stok satışı') alış iadesi gibi bağsız ödeme sayılır): YAKALANDI (c7-ks7-bagsiz-kapaticilar[2.4.9], d16-c5-s92-net-gorunum[2.4.9], d30-c5-s101-bitti-kart[2.4.9] …)
+2026-12-11T06:17:56.4911115Z   mutasyon 119 (§3.11b (a): tahsilat şüpheli kaydın kalanını düşürmez (değersiz sınırı alınan − değersiz)): YAKALANDI (c7b-supheli-kalan, d39-c5-s130-supheli-kalemleri, d40-c5-s130-sus-bilinen-sinir …)
+2026-12-11T06:17:56.4912404Z   mutasyon 120 (§3.11b / K3: kayıt tarihinden ÖNCE tarihli alacak satırı da şüpheliden düşer): YAKALANDI (c7-ks7-bagsiz-kapaticilar, c7b-supheli-kalan, d39-c5-s130-supheli-kalemleri …)
+2026-12-11T06:17:56.4913495Z   mutasyon 121 (§3.11b (b): faturaya bağlı tahsilat da şüpheliden düşer): YAKALANDI (c7b-supheli-kalan, d47-c5-s168-s181-bagli-tahsilat, d50-c5-s206-s25c-b1-iptal-havale …)
+2026-12-11T06:17:56.4914770Z   mutasyon 122 (KS10: Nakit Akış Projeksiyonu cari vadesini katmaz (2.4.5 BİLİNEN SINIR davranışı)): YAKALANDI (c10-ks10-projeksiyon-cari-vade, c12-ks81-sb-kalan-dagilimi, c13-ks83-ayni-gun-sira …)
+2026-12-11T06:17:56.4915931Z   mutasyon 123 (KS10: Projeksiyon kalemi FIFO Kalan yerine kaydın tutarı): YAKALANDI (c10-ks10-projeksiyon-cari-vade, c12-ks81-sb-kalan-dagilimi, c13-ks83-ayni-gun-sira[2.4.9] …)
+2026-12-11T06:17:56.4917060Z   mutasyon 124 (KS10: Projeksiyon kalem tarihi Vade Tarihi (Beklenen Ödeme Tarihi'ne kaymaz)): YAKALANDI (c10-ks10-projeksiyon-cari-vade, c6-cari-vade-fifo, c6b-cari-vade-dogrulama …)
+2026-12-11T06:17:56.4918280Z   mutasyon 125 (KS10 + K6.5 (1): Mevcut Borç kartlı caride projeksiyon kalemi kart kapsamı düşülmeden Kalan (taksitlerle çift)): YAKALANDI (c6c-mevcut-borc-karti, d2-c5-kg5-excel-kart, d34-c5-s110-kendi-borcu …)
+2026-12-11T06:17:56.4919815Z   mutasyon 126 (KS10 'bir kez': carinin projeksiyon toplamı iki kat (Faturasız Cari Alacağı + vadeli kalem çift sayım)): YAKALANDI (c10-ks10-projeksiyon-cari-vade, c14a-c1-hareket-turleri, c14b-c1-silinenler-ve-geri-yukleme …)
+2026-12-11T06:17:56.4921051Z   mutasyon 127 (KS10: projeksiyon penceresinden (bugün + 30) sonraki kalem de görünür): YAKALANDI (c10-ks10-projeksiyon-cari-vade, c6-cari-vade-fifo, d16-c5-s92-net-gorunum …)
+2026-12-11T06:17:56.4922139Z   mutasyon 128 (KS10: vadesi geçmiş cari kalemi projeksiyonda (gecikenler dahil) görünmez): YAKALANDI (c10-ks10-projeksiyon-cari-vade, c12-ks81-sb-kalan-dagilimi, c14a-c1-hareket-turleri …)
+2026-12-11T06:17:56.4923576Z   mutasyon 129 (KS8 (DB1): iade geri ödemesi yok — müşteriye bağsız Ödeme borç tarafında ödeme sayılır, iade yine borçları kapatır (2.4.5 davranışı)): YAKALANDI (c11-ks81-sa-mevcut-borc-karti[2.4.9], c12-ks81-sb-kalan-dagilimi[2.4.9], c13-ks83-ayni-gun-sira[2.4.9] …)
+2026-12-11T06:17:56.4925083Z   mutasyon 130 (KS8: Ödeme ile geri ödenen FATURA iadesi asıl faturanın açığından yine düşer (geri ödeme bağı yalnız stok iadesinde)): YAKALANDI (c12-ks81-sb-kalan-dagilimi[2.4.9], c8-ks8-iade-geri-odemesi[2.4.9], c8b-ks8-bagli-iade-odemesi[2.4.9] …)
+2026-12-11T06:17:56.4926336Z   mutasyon 131 (KS8: kısmi geri ödemede iadenin TAMAMI geri ödenmiş sayılır): YAKALANDI (c12-ks81-sb-kalan-dagilimi[2.4.9], c8-ks8-iade-geri-odemesi[2.4.9], rastgele-s1-2[2.4.9] …)
+2026-12-11T06:17:56.4927792Z   mutasyon 133 (KS8.3 okuması (25.10 ~15:30 GERİ ALINDI): bağsız para ÖNCE iadenin geri ödemesi (açık not + kapatıcı kısım), sonra karşı taraftaki yükümlülükler (elle Alacak)): YAKALANDI (c13-ks83-ayni-gun-sira[2.4.9], c14c-c1-silinmis-cariye-yazim[2.4.6], c8-ks8-iade-geri-odemesi[2.4.9] …)
+2026-12-11T06:17:56.4929547Z   mutasyon 134 (R1 / K1 İADE KAPANIŞI: iadenin kendi geri ödemesi (geri nakit) iadeyi kapatmaz — iade yine asıl faturanın açığından düşer): YAKALANDI (c8-ks8-iade-geri-odemesi[2.4.9], d69-c5c-dkm2-2-degersiz-iptal-iade[2.4.9])
+2026-12-11T06:17:56.4931093Z   mutasyon 135 (KS9 simetri: tedarikçiden iade bedelinin geri tahsilatı (Tahsilat) alış iadesine bağlanmaz — alış iadesi yine alış faturasını kapatır): YAKALANDI (c12-ks81-sb-kalan-dagilimi[2.4.9], c8-ks8-iade-geri-odemesi[2.4.9], d61-c5-s266-s265-yalin-olmayan[2.4.9] …)
+2026-12-11T06:17:56.4932449Z   mutasyon 136 (KS8: Kapatılacak Fatura = iade belgesi olan (bağlı) Ödeme iadeyi kapatmaz (havuza gider)): YAKALANDI (c8b-ks8-bagli-iade-odemesi[2.4.9])
+2026-12-11T06:17:56.4933911Z   mutasyon 137 (KS8.1 (B2): bağsız geri ödeme yalnız iadenin AÇIK notunu geri öder (ikinci aşama yok) — iadenin kapattığı borcu yeniden açmaz, artan avans): YAKALANDI (c11-ks81-sa-mevcut-borc-karti[2.4.9], c12-ks81-sb-kalan-dagilimi[2.4.9], c13-ks83-ayni-gun-sira[2.4.9] …)
+2026-12-11T06:17:56.4935358Z   mutasyon 138 (K-e: ciro / tedarikçiden alınan evrak iade geri ödemesi sayılmaz (yalnız nakit Ödeme / Tahsilat)): YAKALANDI (c13-ks83-ayni-gun-sira[2.4.9], rastgele-s1-4[2.4.9], rastgele-s1-23[2.4.9] …)
+2026-12-11T06:17:56.4936426Z   mutasyon 139 (K-P1: projeksiyon penceresinin son günü (bugün + 30) hariç): YAKALANDI (c10-ks10-projeksiyon-cari-vade, rastgele-s1-13, rastgele-s1-25 …)
+2026-12-11T06:17:56.4937645Z   mutasyon 140 (K6.5 (1) (B1): Mevcut Borç kartlı caride fatura kalemi kart kapsamı düşülmeden açık (taksitlerle çift sayım)): YAKALANDI (c11-ks81-sa-mevcut-borc-karti, d30-c5-s101-bitti-kart[2.4.9], d34-c5-s110-kendi-borcu …)
+2026-12-11T06:17:56.4938814Z   mutasyon 141 (KS8.2 öncesi: iadeden ÖNCE tarihli bağsız Ödeme iade geri ödemesi sayılmaz (tarih koşulu var)): YAKALANDI (c13-ks83-ayni-gun-sira[2.4.9], d26-c5-bakim5-susan[2.4.9])
+2026-12-11T06:17:56.4940327Z   mutasyon 142 (§9 ilk okuması: iadenin TAMAMI (açık not + kapatıcı kısım) kendi tarihinde K-b FIFO'sunda — KS8.1 'artan' koşulu yok (daha eski tarihli iade elle Alacak'tan önce geri ödenir)): YAKALANDI (c12-ks81-sb-kalan-dagilimi, c13-ks83-ayni-gun-sira, c8-ks8-iade-geri-odemesi …)
+2026-12-11T06:17:56.4941732Z   mutasyon 143 (KS8.1: ikinci aşamada (artan para) EN YENİ kapatıcı iade önce geri ödenir (karar: en eski önce)): YAKALANDI (c12-ks81-sb-kalan-dagilimi[2.4.9], rastgele-s1-3[2.4.9], rastgele-s1-4[2.4.9] …)
+2026-12-11T06:17:56.4942844Z   mutasyon 150 (C1.1: hareketli cari silinebilir (hareket denetimi yok)): YAKALANDI (c14a-c1-hareket-turleri, c14b-c1-silinenler-ve-geri-yukleme, c14d-c1-ayni-ad …)
+2026-12-11T06:17:56.4944000Z   mutasyon 151 (C1.4 S1 B: Silinenler'deki kayıt (silinmiş tahsilat / Borç Yaz / evrak / taslak fatura / taksit kartı) hareket sayılır): YAKALANDI (c14b-c1-silinenler-ve-geri-yukleme, c14f-c1-geri-al-y2)
+2026-12-11T06:17:56.4944886Z   mutasyon 152 (C1.5 S2 B: tutarı sıfır taksit kartı hareket sayılmaz): YAKALANDI (c14a-c1-hareket-turleri)
+2026-12-11T06:17:56.4945852Z   mutasyon 153 (C1.1 İLKE: taslak ve iptal fatura hareket sayılmaz (yalnız düzenlenmiş fatura)): YAKALANDI (c14a-c1-hareket-turleri, c14b-c1-silinenler-ve-geri-yukleme, c14f-c1-geri-al-y2 …)
+2026-12-11T06:17:56.4946892Z   mutasyon 154 (C1.1 İLKE: Borç / Alacak Yaz ve Açılış Bakiyesi hareket sayılmaz): YAKALANDI (c14a-c1-hareket-turleri, c14d-c1-ayni-ad, c14e-c1-pasife-al …)
+2026-12-11T06:17:56.4947805Z   mutasyon 155 (C1.6: silinmiş cariye tahsilat yazılır (yazım anında cari denetimi yok) — Kasa'ya girer): YAKALANDI (c14c-c1-silinmis-cariye-yazim)
+2026-12-11T06:17:56.4948775Z   mutasyon 156 (C1.7: Silinenler'den geri yüklenen kayıt hareket sayılmaz (geri yüklenen hareketli cari yine silinir)): YAKALANDI (c14b-c1-silinenler-ve-geri-yukleme)
+2026-12-11T06:17:56.4949679Z   mutasyon 157 (C1.10 Y2: aktarımın açtığı cari hareketli olsa da Geri Al'da kalkar): YAKALANDI (c14f-c1-geri-al-y2)
+2026-12-11T06:17:56.4950440Z   mutasyon 158 (C1.10 Y2: Silinenler'deki kayıt aktarımın açtığı cariyi tutmaz (S1 A Y2'ye de uygulanır)): YAKALANDI (c14f-c1-geri-al-y2)
+2026-12-11T06:17:56.4951589Z   mutasyon 159 (C1.2: silinen hareketsiz cari Silinenler'e gitmez (geri yüklenemez)): YAKALANDI (b5-u1-nihai-tuketici, c14a-c1-hareket-turleri, c14b-c1-silinenler-ve-geri-yukleme …)
+2026-12-11T06:17:56.4952502Z   mutasyon 160 (C1.9: Pasife Al carinin nakit tahsilat / ödemelerini Kasa'dan düşürür): YAKALANDI (c14e-c1-pasife-al)
+2026-12-11T06:17:56.4953165Z   mutasyon 161 (C1.9: pasif hareketli cari silinebilir): YAKALANDI (c14e-c1-pasife-al)
+2026-12-11T06:17:56.4953766Z   mutasyon 162 (C1.1 H11: ciro alan cari hareketsiz sayılır): YAKALANDI (c14a-c1-hareket-turleri)
+2026-12-11T06:17:56.4954414Z   mutasyon 163 (C1.1 H4: stok hareketinin cari satırı hareket sayılmaz): YAKALANDI (c14a-c1-hareket-turleri)
+2026-12-11T06:17:56.4955226Z   mutasyon 164 (C1.12: hareket ada göre aranır (aynı adlı başka carinin hareketi bu cariyi de kilitler)): YAKALANDI (c14d-c1-ayni-ad)
+2026-12-11T06:17:56.4955934Z   mutasyon 165 (C1.3: değişiklik geçmişi (ad değişikliği) hareket sayılır): YAKALANDI (c14d-c1-ayni-ad)
+2026-12-11T06:17:56.4956633Z   mutasyon 166 (C1.3: kayıt (tablo) tahsilatı kayda bağlı carinin hareketi sayılır): YAKALANDI (c14g-c1-kayit-tahsilati)
+2026-12-11T06:17:56.4957501Z   mutasyon 167 (C1.2: hareketsiz cari de silinemez): YAKALANDI (b5-u1-nihai-tuketici, c14a-c1-hareket-turleri, c14b-c1-silinenler-ve-geri-yukleme …)
+2026-12-11T06:17:56.4958446Z   mutasyon 168 (C1.6: carisi silinmişken Silinenler'den hareket / evrak / fatura geri yüklenir): YAKALANDI (c14b-c1-silinenler-ve-geri-yukleme)
+2026-12-11T06:17:56.4959457Z   mutasyon 169 (C1.7: cari geri yüklenince ayrı silinmiş kayıtları da geri gelir): YAKALANDI (c14b-c1-silinenler-ve-geri-yukleme)
+2026-12-11T06:17:56.4960373Z   mutasyon 170 (C1.8: taksit kartı geri yüklemesi silinmiş carisini geri getirmez (kart geri yüklenemez — çıkmaz)): YAKALANDI (c14b-c1-silinenler-ve-geri-yukleme)
+2026-12-11T06:17:56.4961160Z   mutasyon 171 (C1.11: ürünü silinen stok satırı hareket sayılmaz): YAKALANDI (c14a-c1-hareket-turleri)
+2026-12-11T06:17:56.4962002Z   mutasyon 172 (C1.1 H11: alınan çek / senet hareket sayılmaz): YAKALANDI (c14a-c1-hareket-turleri, c14b-c1-silinenler-ve-geri-yukleme, c14f-c1-geri-al-y2 …)
+2026-12-11T06:17:56.4963220Z   mutasyon 173 (C1.1: ret Kasa'yı değiştirir — silinemeyen carinin nakit tahsilat / ödemeleri Kasa'dan düşer (müşteri bulgusunun belirtisi)): YAKALANDI (c14a-c1-hareket-turleri, c14b-c1-silinenler-ve-geri-yukleme, c14d-c1-ayni-ad …)
+2026-12-11T06:17:56.4964459Z   mutasyon 174 (C1.6: silinmiş cariye Borç / Alacak Yaz, ödeme, fatura, evrak, kart, stok satırı yazılır (yalnız tahsilat denetlenir)): YAKALANDI (c14c-c1-silinmis-cariye-yazim)
+2026-12-11T06:17:56.4965371Z   mutasyon 200 (Ç5 C13.1 (30.10 B): açılış karşı hesabı 500): YAKALANDI (c6c-mevcut-borc-karti, d1-c5-acilis-519, d2-c5-kg5-excel-kart …)
+2026-12-11T06:17:56.4966205Z   mutasyon 201 (Ç5 C13.1: alacaklı açılışın karşılığı ters yönde (B CH / A 519)): YAKALANDI (d1-c5-acilis-519, rastgele-s1-8)
+2026-12-11T06:17:56.4967234Z   mutasyon 202 (Ç5 C13.2 (KG-5 B): Tablodan Aktar yeni borç kartı gelire (B 120 / A 600)): YAKALANDI (c14f-c1-geri-al-y2, c2-tablodan-aktar-kapisi, d2-c5-kg5-excel-kart …)
+2026-12-11T06:17:56.4968126Z   mutasyon 203 (Ç5 C13.2: Mevcut Borç kartı da madde yazar (B 120 / A 519)): YAKALANDI (c6c-mevcut-borc-karti, d2-c5-kg5-excel-kart)
+2026-12-11T06:17:56.4968872Z   mutasyon 204 (Ç5 C13.3 (S49 B): carisiz evrak 519'a): YAKALANDI (d11-c5-s66-carisiz-karsiliksiz, d3-c5-carisiz-evrak)
+2026-12-11T06:17:56.4970170Z   mutasyon 205 (Ç5 C13.4 (S50 B): kart seçilmeden alınan tahsilat taksit kapatmaz (taksitler yalnız kart tahsilatıyla)): YAKALANDI (d27-c5-s99-taksitli-avans, d28-c5-s99-taksit-vade-gunu, d29-c5-s99-taksit-ertesi-gun …)
+2026-12-11T06:17:56.4971412Z   mutasyon 206 (Ç5 C13.4 (S2 B): kapama belge tarihi sırasıyla (Vade sırayı değiştirmez — 2.4.9)): YAKALANDI (c10-ks10-projeksiyon-cari-vade, c13-ks83-ayni-gun-sira, c6-cari-vade-fifo …)
+2026-12-11T06:17:56.4972760Z   mutasyon 207 (Ç5 C13.4 ((1) B): HAVUZ — bağsız ödeme sonradan doğan erken vadeli borca kayar): YAKALANDI (d16-c5-s92-net-gorunum, d26-c5-bakim5-susan, d27-c5-s99-taksitli-avans …)
+2026-12-11T06:17:56.4973905Z   mutasyon 208 (Ç5 C13.4 (M1e B): Mevcut Borç kartı alttaki borcu tüketmez (kart ile borç birlikte)): YAKALANDI (c11-ks81-sa-mevcut-borc-karti, c6c-mevcut-borc-karti, d30-c5-s101-bitti-kart …)
+2026-12-11T06:17:56.4975064Z   mutasyon 209 (Ç5 C13.5 (S52 B): ileri tarihli Ödeme Sözü varken borç gecikmiş sayılmaz): YAKALANDI (d10-c5-s67-soz-takvim, d12-c5-s69-soz-gunu-ve-gecmis, d13-c5-s69-soz-ertesi-gun …)
+2026-12-11T06:17:56.4976228Z   mutasyon 210 (Ç5 C13.5 (S1 B): vadesiz kalem gecikmiş sayılmaz): YAKALANDI (d10-c5-s67-soz-takvim, d11-c5-s66-carisiz-karsiliksiz, d12-c5-s69-soz-gunu-ve-gecmis …)
+2026-12-11T06:17:56.4977211Z   mutasyon 211 (Ç5 C13.5 (M1f B): vade günü gecikmiş sayılır): YAKALANDI (d10-c5-s67-soz-takvim, d12-c5-s69-soz-gunu-ve-gecmis, d14-c5-s91-vadesiz-kayit-gunu …)
+2026-12-11T06:17:56.4978213Z   mutasyon 212 (Ç5 C13.5 ((5) B): gecikmiş tutar net borçla sınırlanmaz): YAKALANDI (d16-c5-s92-net-gorunum, d17-c5-s93-verilen-avans, d18-c5-s93-avans-ertesi-gun …)
+2026-12-11T06:17:56.4979485Z   mutasyon 213 (Ç5 C13.4 ((2) B): bağ, hedefi önceden bağsız kapanmışsa bağsız olur ('ilk gelen kazanır')): YAKALANDI (c12-ks81-sb-kalan-dagilimi, d17-c5-s93-verilen-avans, d18-c5-s93-avans-ertesi-gun …)
+2026-12-11T06:17:56.4980809Z   mutasyon 214 (Ç5 C14.1 (S68 B): borç tarafında bağsız ödeme / ciro / iade bedeli kayıt tarihi + yazım sırasıyla kapatır (2.4.5 K-b)): YAKALANDI (c13-ks83-ayni-gun-sira, d33-c5-s102-s105-sinirlar, d66-c5c-m28-kilit-siniri-bag …)
+2026-12-11T06:17:56.4982152Z   mutasyon 215 (Ç5 C14.2 (S67 B): vadesi geçmiş borca ileri tarihli sözde takvim kaleminin durumu ve gün sayısı söz tarihine göre (K6.3)): YAKALANDI (c6-cari-vade-fifo, d10-c5-s67-soz-takvim, d13-c5-s69-soz-ertesi-gun …)
+2026-12-11T06:17:56.4983210Z   mutasyon 216 (Ç5 C14.3 (S66 B): carisiz evrakın karşılıksızı, cari seçilmezse gidere (B 770 / A 101)): YAKALANDI (d11-c5-s66-carisiz-karsiliksiz)
+2026-12-11T06:17:56.4984246Z   mutasyon 217 (Ç5 C14.3 (S66): cari seçilse de cari borçlanmaz (B 649 / A 101)): YAKALANDI (d11-c5-s66-carisiz-karsiliksiz, d14-c5-s91-vadesiz-kayit-gunu, d15-c5-s91-vadesiz-ertesi-gun …)
+2026-12-11T06:17:56.4985587Z   mutasyon 218 (Ç5 C14.3 (S66): seçilen carinin karşılıksız borcu tek yükümlülük kuyruğunda kalem değil (avans kapatmaz, gecikmiş sayılmaz)): YAKALANDI (d11-c5-s66-carisiz-karsiliksiz, d14-c5-s91-vadesiz-kayit-gunu, d15-c5-s91-vadesiz-ertesi-gun …)
+2026-12-11T06:17:56.4986906Z   mutasyon 219 (Ç5 C15.1 (S69 B): söz günü kalem 'Bugün, 0', söz geçince gün sayısı sözden (K6.3)): YAKALANDI (c10-ks10-projeksiyon-cari-vade, d10-c5-s67-soz-takvim, d12-c5-s69-soz-gunu-ve-gecmis …)
+2026-12-11T06:17:56.4988025Z   mutasyon 220 (Ç5 C15.1 sınırı: S69 yalnız söz GEÇMİŞSE — söz günü (Beklenen = bugün) K6.3 'today' 0): YAKALANDI (d10-c5-s67-soz-takvim, d12-c5-s69-soz-gunu-ve-gecmis, d63-c5c-hatirlatma-kime …)
+2026-12-11T06:17:56.4989260Z   mutasyon 221 (Ç5 C15.2 (a) sınırı: söz vadeden ÖNCE iken de durum Gecikmiş, gün sayısı vadeden): YAKALANDI (c6b-cari-vade-dogrulama, d10-c5-s67-soz-takvim, d12-c5-s69-soz-gunu-ve-gecmis …)
+2026-12-11T06:17:56.4990307Z   mutasyon 222 (Ç5 C15.1 sınırı: gün sayısı vade ERTESİNDEN (bir gün eksik)): YAKALANDI (c10-ks10-projeksiyon-cari-vade, c6-cari-vade-fifo, d10-c5-s67-soz-takvim …)
+2026-12-11T06:17:56.4991356Z   mutasyon 223 (Ç5 C15.2 (b) / C14.2 sınırı (M1f B): vade günü vadesi geçmiş sayılır (v ≤ bugün)): YAKALANDI (d10-c5-s67-soz-takvim, d12-c5-s69-soz-gunu-ve-gecmis, rastgele-s1-14 …)
+2026-12-11T06:17:56.4992728Z   mutasyon 224 (Ç5 C16.1 (S91 B): vadesiz kayıt takvim / Vade Takip / projeksiyon kalemi değil (K6.3 aynen — yalnız Vade / Beklenen Ödeme Tarihi'li kayıt)): YAKALANDI (c10-ks10-projeksiyon-cari-vade, c14a-c1-hareket-turleri, c14b-c1-silinenler-ve-geri-yukleme …)
+2026-12-11T06:17:56.4994118Z   mutasyon 225 (Ç5 C16.1 sınırı: vadesiz kalemin günü kayıt gününün ERTESİ (kayıt günü ↔ ertesi gün)): YAKALANDI (c10-ks10-projeksiyon-cari-vade, c14a-c1-hareket-turleri, c14b-c1-silinenler-ve-geri-yukleme …)
+2026-12-11T06:17:56.4995550Z   mutasyon 226 (Ç5 C16.2 (S92 B): Kalan / takvim / Vade Takip'te iki taraf ayrı (KS2 aynen), yalnız gecikmiş netleşir): YAKALANDI (c12-ks81-sb-kalan-dagilimi, c13-ks83-ayni-gun-sira, c6b-cari-vade-dogrulama …)
+2026-12-11T06:17:56.4996962Z   mutasyon 227 (Ç5 C16.4 (S9 eski okuma — C13.5): gecikmiş = min(net borç, kendi tarafının brüt gecikmişi) — karşı kalem vadesi en önce gelen borçtan düşülmez): YAKALANDI (d16-c5-s92-net-gorunum, d17-c5-s93-verilen-avans, d18-c5-s93-avans-ertesi-gun …)
+2026-12-11T06:17:56.4998613Z   mutasyon 228 (Ç5 C16.2 sınırı (netleşme tarihi): karşı yönlü kalemler BELGE tarihinde değil VADELERİNDE netleşir (vadesi gelmemiş karşı kalem düşülmez)): YAKALANDI (d16-c5-s92-net-gorunum, d19-c5-s92-okuma-ayrisan, d20-c5-s95-netlesme-sonrasi-odeme …)
+2026-12-11T06:17:56.5000179Z   mutasyon 229 (Ç5 C16.2 sınırı (netleşme tarihi): karşı yönlü kalemler zamandan bağımsız, ödemelerden ÖNCE netleşir): YAKALANDI (c12-ks81-sb-kalan-dagilimi, c8-ks8-iade-geri-odemesi, d16-c5-s92-net-gorunum …)
+2026-12-11T06:17:56.5001504Z   mutasyon 230 (Ç5 C16.3 (S93 B): tedarikçi türündeki caride gecikmiş tutar yok (yalnız müşteri rolündeki carilerde)): YAKALANDI (d11-c5-s66-carisiz-karsiliksiz, d17-c5-s93-verilen-avans, d18-c5-s93-avans-ertesi-gun …)
+2026-12-11T06:17:56.5002586Z   mutasyon 231 (Ç5 C16.3 sınırı: verilen avans ödeme GÜNÜ gecikmiş sayılır (v ≤ bugün)): YAKALANDI (d17-c5-s93-verilen-avans, d22-c5-s96-avans-kalemi)
+2026-12-11T06:17:56.5003736Z   mutasyon 232 (Ç5 C16.1: stok veresiye / karşılıksız borç kalemi görünüm toplamına girmez (yalnız elle kayıt ve fatura)): YAKALANDI (d14-c5-s91-vadesiz-kayit-gunu, d15-c5-s91-vadesiz-ertesi-gun, d30-c5-s101-bitti-kart …)
+2026-12-11T06:17:56.5005010Z   mutasyon 233 (Ç5 C16.2 ((5) B): karşı yönlü kalemli caride faturanın belge durumu (açık) da netleşir (Mahsup Et'siz)): YAKALANDI (c7-ks7-bagsiz-kapaticilar, c8-ks8-iade-geri-odemesi, d16-c5-s92-net-gorunum …)
+2026-12-11T06:17:56.5006317Z   mutasyon 234 (Ç5 C17 (S95 B): netleşme geri alınmaz — sonradan gelen bağsız ödeme netleşmiş kalanı kapatır, artanı avans): YAKALANDI (c12-ks81-sb-kalan-dagilimi, c8-ks8-iade-geri-odemesi, d19-c5-s92-okuma-ayrisan …)
+2026-12-11T06:17:56.5007593Z   mutasyon 235 (Ç5 C17 (S96 B): verilen avans takvim / Vade Takip / projeksiyon kalemi değil (yalnız gecikmiş toplamında)): YAKALANDI (c14a-c1-hareket-turleri, c14e-c1-pasife-al, c8-ks8-iade-geri-odemesi …)
+2026-12-11T06:17:56.5008789Z   mutasyon 236 (Ç5 C17 (S97 B): aynı gün her taraf önce kendi içinde — ödeme o günün netleşmesini de geri alır): YAKALANDI (d19-c5-s92-okuma-ayrisan, d24-c5-s97-ayni-gun, d26-c5-bakim5-susan …)
+2026-12-11T06:17:56.5010054Z   mutasyon 237 (Ç5 C17 (S98 B): gelen alacak yönlü satır önce yükümlülük kalemlerini, sonra verilen avansı kapatır): YAKALANDI (d19-c5-s92-okuma-ayrisan, d22-c5-s96-avans-kalemi, d23-c5-s96-avans-ertesi-gun …)
+2026-12-11T06:17:56.5011160Z   mutasyon 238 (Ç5 C17 sınırı (S96): avans kaleminin günü ödeme gününün ERTESİ): YAKALANDI (c14a-c1-hareket-turleri, c14e-c1-pasife-al, c8-ks8-iade-geri-odemesi …)
+2026-12-11T06:17:56.5012394Z   mutasyon 239 (Ç5 C17 sınırı (S95): yalnız iki gün ve daha önceki netleşme geri alınır (ertesi günkü ödeme dünkü netleşmeyi bozmaz)): YAKALANDI (d20-c5-s95-netlesme-sonrasi-odeme, d21-c5-s95-ertesi-ay, d24-c5-s97-ayni-gun …)
+2026-12-11T06:17:56.5013623Z   mutasyon 240 (Ç5 C17 sınırı (S98): avansın sıradaki vadesi ödeme gününün ertesi (vadesi o gün olan borçla eşitte belge günü önce)): YAKALANDI (d25-c5-s98-avans-sirasi, d33-c5-s102-s105-sinirlar)
+2026-12-11T06:17:56.5014924Z   mutasyon 241 (Ç5 C18 (S99 B): bağsız para taksitli faturanın taksitlerini kapatmaz (2.4.9 kuralı — fatura durumu ve kuyruk)): YAKALANDI (d27-c5-s99-taksitli-avans, d28-c5-s99-taksit-vade-gunu, d29-c5-s99-taksit-ertesi-gun …)
+2026-12-11T06:17:56.5016311Z   mutasyon 242 (Ç5 C18 sınırı (S99): taksitli faturanın taksitleri kuyruğa faturanın gününde vadeli girer (taksit tarihi değil)): YAKALANDI (d27-c5-s99-taksitli-avans, d28-c5-s99-taksit-vade-gunu, d29-c5-s99-taksit-ertesi-gun …)
+2026-12-11T06:17:56.5018009Z   mutasyon 243 (Ç5 C18 (S101 B): kart kendi borcunu taksitleriyle taşır — avansın kapattığı borç karta geçince avans serbest kalır, kartın taksitleri bağsız parayla kapanmaz): YAKALANDI (d30-c5-s101-bitti-kart, d31-c5-s101-taksit-vade-gunu, d32-c5-s101-taksit-ertesi-gun …)
+2026-12-11T06:17:56.5019684Z   mutasyon 244 (Ç5 C18 sınırı (S101): avansla ödenmiş sayılan kısım kartın vadesi EN SON gelen taksitinden): YAKALANDI (d30-c5-s101-bitti-kart, d31-c5-s101-taksit-vade-gunu, d32-c5-s101-taksit-ertesi-gun …)
+2026-12-11T06:17:56.5020754Z   mutasyon 245 (Ç5 C18 (S102 B / SK-9 B): netleşme kalanlar arasında tarih sırasıyla yeniden kurulur (biçim K1)): YAKALANDI (d26-c5-bakim5-susan, rastgele-s1-2, rastgele-s1-4 …)
+2026-12-11T06:17:56.5021778Z   mutasyon 246 (Ç5 C18 (S103 B / SK-10 B): verilen avansın alışla kapanışı sonraki bağsız tahsilatla geri alınır): YAKALANDI (d26-c5-bakim5-susan, d33-c5-s102-s105-sinirlar, rastgele-s1-21 …)
+2026-12-11T06:17:56.5022798Z   mutasyon 247 (Ç5 C18 (S104 B / SK-11 B): bağsız Ödeme önce alacak yönlü kalemleri, sonra alınan avansı kapatır): YAKALANDI (d26-c5-bakim5-susan, d33-c5-s102-s105-sinirlar)
+2026-12-11T06:17:56.5023877Z   mutasyon 248 (Ç5 C18 (S105 B / SK-12 B): gelen alış faturası açık alış iadesi alacağı ile verilen avansı vade sırasıyla kapatır): YAKALANDI (d26-c5-bakim5-susan, d33-c5-s102-s105-sinirlar)
+2026-12-11T06:17:56.5025064Z   mutasyon 249 (Ç5 C18 (SK-13 B): faturanın belge durumu tek taraflı kuyruktan (verilen avans kalem sayılmaz)): YAKALANDI (d25-c5-s98-avans-sirasi, d26-c5-bakim5-susan, d27-c5-s99-taksitli-avans …)
+2026-12-11T06:17:56.5026207Z   mutasyon 250 (Ç5 C18 sınırı (S104): alınan avansın sıradaki vadesi tahsilat gününün ertesi (vadesi o gün olan Alacak'la eşitte belge günü önce)): YAKALANDI (d33-c5-s102-s105-sinirlar)
+2026-12-11T06:17:56.5027615Z   mutasyon 251 (Ç5 C19 (G2 (b) kalkar): elle Mevcut Borç kartı taksitlendirilebilecek borçtan büyükken / borç yokken de kabul edilir (bakım 6 davranışı — S101 / EK-2B 32)): YAKALANDI (d30-c5-s101-bitti-kart, d38-c5-s128-ozge-kalemli-kart, d64-c5c-s260-yeni-kart-siniri …)
+2026-12-11T06:17:56.5029423Z   mutasyon 252 (Ç5 C19 (S101 B, satışla açılan kart): kart kendi satışını taksitleriyle taşır — avansın kapattığı satış karta geçince avans serbest, kartın taksitleri bağsız parayla kapanmaz): YAKALANDI (d30-c5-s101-bitti-kart, d31-c5-s101-taksit-vade-gunu, d32-c5-s101-taksit-ertesi-gun …)
+2026-12-11T06:17:56.5030814Z   mutasyon 253 (Ç5 C19 sınırı (G2 (b)): kart = taksitlendirilebilecek borç da reddedilir): YAKALANDI (c11-ks81-sa-mevcut-borc-karti, d19-c5-s92-okuma-ayrisan, d30-c5-s101-bitti-kart …)
+2026-12-11T06:17:56.5031967Z   mutasyon 254 (Ç5 C19 sınırı (G2 (b)): kart taksitlendirilebilecek borcu 1 kuruş aşınca kabul edilir): YAKALANDI (c11-ks81-sa-mevcut-borc-karti, d30-c5-s101-bitti-kart, d34-c5-s110-kendi-borcu …)
+2026-12-11T06:17:56.5033099Z   mutasyon 255 (Ç5 C19 (Y7-2 (1) B): satışla açılan kart kendi satışını değil kuyruktaki açık borcu vade sırasıyla tüketir): YAKALANDI (d30-c5-s101-bitti-kart, d34-c5-s110-kendi-borcu)
+2026-12-11T06:17:56.5034346Z   mutasyon 256 (Ç5 C20 (S110 B): açık borç kart tutarından fazlayken kart (elle ve satışla açılan) vadesi en önce gelen borçları içine alır (S2)): YAKALANDI (d30-c5-s101-bitti-kart, d34-c5-s110-kendi-borcu, d35-c5-s120-elle-borclar …)
+2026-12-11T06:17:56.5035692Z   mutasyon 257 (Ç5 C20 (S110 yalnız satış kolunda): elle Mevcut Borç kartı açık borç fazlayken vade sırasıyla tüketir (bakım 7 davranışı)): YAKALANDI (d34-c5-s110-kendi-borcu, d35-c5-s120-elle-borclar, d36-c5-s122-kart-odemesi …)
+2026-12-11T06:17:56.5036960Z   mutasyon 258 (Ç5 C20 sınırı (S110): açık borç kart tutarına EŞİTken de kural uygulanır (fazla ↔ eşit)): YAKALANDI (c11-ks81-sa-mevcut-borc-karti, d30-c5-s101-bitti-kart, d34-c5-s110-kendi-borcu …)
+2026-12-11T06:17:56.5037942Z   mutasyon 259 (Ç5 C20 sınırı (S110): açık borç kart tutarını yalnız 1 kuruştan fazla aşınca kural uygulanır): YAKALANDI (d34-c5-s110-kendi-borcu)
+2026-12-11T06:17:56.5039026Z   mutasyon 260 (Ç5 C20 (S110 yalnız elle kolda): satışla açılan kart açık borç fazlayken vade sırasıyla tüketir): YAKALANDI (d30-c5-s101-bitti-kart, d34-c5-s110-kendi-borcu)
+2026-12-11T06:17:56.5040415Z   mutasyon 261 (Ç5 C21 (S120 B): tutarı karta eşit bir kalem (türü ne olursa) varsa onu, yoksa bütün borçları vade sırasıyla içine alır): YAKALANDI (d34-c5-s110-kendi-borcu, d35-c5-s120-elle-borclar, d36-c5-s122-kart-odemesi …)
+2026-12-11T06:17:56.5041892Z   mutasyon 262 (Ç5 C21 (faturayı da içine alan elle kol): tek eşit elle borç yoksa kart faturalar dahil bütün borçları eskiden yeniye içine alır): YAKALANDI (d34-c5-s110-kendi-borcu, d35-c5-s120-elle-borclar, d36-c5-s122-kart-odemesi …)
+2026-12-11T06:17:56.5043067Z   mutasyon 263 (Ç5 C21 (sıra ters): elle borçları yeniden eskiye içine alır): YAKALANDI (d34-c5-s110-kendi-borcu, d35-c5-s120-elle-borclar, d36-c5-s122-kart-odemesi …)
+2026-12-11T06:17:56.5044222Z   mutasyon 264 (Ç5 C21 ('eşit TEK elle borç' istisnası ezilir): karta eşit tek elle borç varken de elle borçları eskiden yeniye içine alır): YAKALANDI (d35-c5-s120-elle-borclar, d40-c5-s130-sus-bilinen-sinir)
+2026-12-11T06:17:56.5045435Z   mutasyon 265 (Ç5 C22 (S122 B): kartın ödenen kısmı elle borçlara en yeniden (içine alma sırasının tersi) düşer): YAKALANDI (d35-c5-s120-elle-borclar, d36-c5-s122-kart-odemesi, d37-c5-s126-faturali-kart …)
+2026-12-11T06:17:56.5046618Z   mutasyon 266 (Ç5 C22 (orantılı): kartın ödenen kısmı elle borçlara karttaki paylarıyla orantılı dağılır): YAKALANDI (d35-c5-s120-elle-borclar, d36-c5-s122-kart-odemesi, d37-c5-s126-faturali-kart …)
+2026-12-11T06:17:56.5048035Z   mutasyon 267 (Ç5 C22 (her ödeme baştan): her taksitin ödenen kısmı ayrı ayrı ilk elle borçtan başlayarak dağılır (yalnız ilk ödemede doğru — önceki ödemeyi bilmez)): YAKALANDI (d36-c5-s122-kart-odemesi, d37-c5-s126-faturali-kart, d38-c5-s128-ozge-kalemli-kart …)
+2026-12-11T06:17:56.5049362Z   mutasyon 268 (Ç5 C22 (kuyruğu da düşürür): elle borca düşen pay kuyruk kalanından da düşer (gecikmiş / takvim değişir)): YAKALANDI (d36-c5-s122-kart-odemesi)
+2026-12-11T06:17:56.5050573Z   mutasyon 269 (Ç5 C22 (kart ödeneni görünmez): elle borçlara dağıtılan ödeme kartın ödenen kısmından düşer (kart kalanı = kart tutarı)): YAKALANDI (d35-c5-s120-elle-borclar, d36-c5-s122-kart-odemesi, d37-c5-s126-faturali-kart …)
+2026-12-11T06:17:56.5051946Z   mutasyon 270 (Ç5 C23 (S126 B): faturalı bakiye kadar kartta ödeme önce elle borçlara (içine alma sırasıyla), sonra faturalara düşer): YAKALANDI (d36-c5-s122-kart-odemesi, d37-c5-s126-faturali-kart, d38-c5-s128-ozge-kalemli-kart …)
+2026-12-11T06:17:56.5053326Z   mutasyon 271 (Ç5 C23 (yalnız fatura): faturalı bakiye kadar kartta ödeme yalnız faturaların açığını düşürür (elle kayıtların Kalan'ı düşmez)): YAKALANDI (d37-c5-s126-faturali-kart, d56-c5-s238-s240-iade-ve-secilmeyen)
+2026-12-11T06:17:56.5054663Z   mutasyon 272 (Ç5 C23 (yalnız elle): faturalı bakiye kadar kartta ödeme yalnız elle kayıtların Kalan'ını düşürür (faturanın açığı düşmez)): YAKALANDI (d36-c5-s122-kart-odemesi, d37-c5-s126-faturali-kart, d38-c5-s128-ozge-kalemli-kart …)
+2026-12-11T06:17:56.5056221Z   mutasyon 273 (Ç5 C23 (bakiye çift sayım): faturalı bakiye kadar kartta faturaya düşen pay cari bakiyesini bir kez daha düşürür): YAKALANDI (d36-c5-s122-kart-odemesi, d37-c5-s126-faturali-kart, d38-c5-s128-ozge-kalemli-kart …)
+2026-12-11T06:17:56.5057704Z   mutasyon 274 (Ç5 C23 (gecikmiş): faturalı bakiye kadar kartın içindeki faturanın açığı kuyrukta kendi vadesiyle de sayılır (gecikmiş / takvim değişir)): YAKALANDI (d36-c5-s122-kart-odemesi, d37-c5-s126-faturali-kart, d38-c5-s128-ozge-kalemli-kart …)
+2026-12-11T06:17:56.5059337Z   mutasyon 275 (Ç5 C24 (S128 B): öbür kalem türlü bakiye kadar kartta ödeme önce fatura ve elle borçlara (içine alma sırasıyla), sonra öbür kalemlere düşer): YAKALANDI (d37-c5-s126-faturali-kart, d38-c5-s128-ozge-kalemli-kart)
+2026-12-11T06:17:56.5060628Z   mutasyon 276 (Ç5 C24 (yalnız fatura / elle): öbür kalem türlü bakiye kadar kartta ödeme yalnız fatura ve elle kalemleri düşürür (stok / karşılıksız kalemi atlanır)): YAKALANDI (d37-c5-s126-faturali-kart, d38-c5-s128-ozge-kalemli-kart)
+2026-12-11T06:17:56.5061902Z   mutasyon 277 (Ç5 C24 (yalnız öbür tür): öbür kalem türlü bakiye kadar kartta ödeme yalnız stok / karşılıksız kalemlerini düşürür (fatura açığı / elle Kalan düşmez)): YAKALANDI (d38-c5-s128-ozge-kalemli-kart)
+2026-12-11T06:17:56.5063156Z   mutasyon 278 (Ç5 C24 (bakiye çift sayım): öbür kalem türlü bakiye kadar kartta stok / karşılıksız kalemine düşen pay cari bakiyesini bir kez daha düşürür): YAKALANDI (d37-c5-s126-faturali-kart, d38-c5-s128-ozge-kalemli-kart)
+2026-12-11T06:17:56.5064589Z   mutasyon 279 (Ç5 C24 (gecikmiş): öbür kalem türlü bakiye kadar kartın içindeki stok / karşılıksız kaleminin defter kalanı kuyrukta kendi vadesiyle de sayılır (gecikmiş / takvim değişir)): YAKALANDI (d37-c5-s126-faturali-kart, d38-c5-s128-ozge-kalemli-kart)
+2026-12-11T06:17:56.5066121Z   mutasyon 280 (Ç5 C25 (S130 B): Şüpheli Alacağa alınan tutar takvim / Vade Takip / projeksiyon kalemlerinden düşmez (kalemler = kuyruk kalanı)): YAKALANDI (c7-ks7-bagsiz-kapaticilar, d39-c5-s130-supheli-kalemleri, d40-c5-s130-sus-bilinen-sinir …)
+2026-12-11T06:17:56.5067518Z   mutasyon 281 (Ç5 C25 (en yeniden): Şüpheli Alacağa alınan tutar kalemlerden en yeniden (kuyruk sırasının tersi) düşer): YAKALANDI (c7-ks7-bagsiz-kapaticilar, c7b-supheli-kalan, d39-c5-s130-supheli-kalemleri …)
+2026-12-11T06:17:56.5068794Z   mutasyon 282 (Ç5 C25 (orantılı): Şüpheli Alacağa alınan tutar kalemlere kuyruk kalanlarıyla orantılı dağılır): YAKALANDI (c7-ks7-bagsiz-kapaticilar, c7b-supheli-kalan, d39-c5-s130-supheli-kalemleri …)
+2026-12-11T06:17:56.5070079Z   mutasyon 283 (Ç5 C25 (bakiye de düşer): Şüpheli Alacağa alınan tutar cari bakiyesini de düşürür): YAKALANDI (c7-ks7-bagsiz-kapaticilar, d39-c5-s130-supheli-kalemleri, d40-c5-s130-sus-bilinen-sinir …)
+2026-12-11T06:17:56.5071448Z   mutasyon 284 (Ç5 C25 (Değersiz sonrası değişir): Değersiz yazılan kısım şüpheli tutardan düşülmez — Değersiz yazılınca kalemler bir kez daha düşer): YAKALANDI (c7-ks7-bagsiz-kapaticilar, c7b-supheli-kalan, d39-c5-s130-supheli-kalemleri …)
+2026-12-11T06:17:56.5072814Z   mutasyon 285 (Ç5 C25 ('en eski' belge tarihi): Şüpheli Alacağa alınan tutar kalemlerden belge (hareket) tarihi → yazım sırasıyla düşer (vade sırası değil)): YAKALANDI (c7-ks7-bagsiz-kapaticilar, d39-c5-s130-supheli-kalemleri)
+2026-12-11T06:17:56.5074027Z   mutasyon 286 (Ç5 C26 (S136 B): Şüpheli Alacağa alınan tutar taksit kalemlerinden ve verilen avans kaleminden düşmez (taksitler / avans kendi tutarıyla)): YAKALANDI (d41-c5-s136-s139-s145-s148)
+2026-12-11T06:17:56.5075003Z   mutasyon 287 (Ç5 C26 (S136 yarım): taksitlerden düşer ama verilen avans kaleminden düşmez): YAKALANDI (d41-c5-s136-s139-s145-s148)
+2026-12-11T06:17:56.5076071Z   mutasyon 288 (Ç5 C26 (S139 B): şüpheli kayıtlı caride gecikmiş şüpheli tutar dahil (kuyruk kalanından)): YAKALANDI (d39-c5-s130-supheli-kalemleri, d40-c5-s130-sus-bilinen-sinir, d41-c5-s136-s139-s145-s148 …)
+2026-12-11T06:17:56.5077305Z   mutasyon 289 (Ç5 C26 (S139 yarım): gecikmişte taksit kalemleri görünen değil kuyruk kalanıyla): YAKALANDI (d40-c5-s130-sus-bilinen-sinir, d41-c5-s136-s139-s145-s148)
+2026-12-11T06:17:56.5078407Z   mutasyon 290 (Ç5 C26 (S140 öncesi): satış kartından sonraki faturasız stok iadesi kuyruk sırasıyla (S2) dağılır — kart kendi satışını taşımaz): YAKALANDI (d42-c5-s140-s151-satis-karti-iade)
+2026-12-11T06:17:56.5080446Z   mutasyon 291 (Ç5 C26 (S140 B): kart elle borcu da içine alır — iade önce kart dışı kalemleri, sonra kartın SON taksitinden kapatır): YAKALANDI (d42-c5-s140-s151-satis-karti-iade)
+2026-12-11T06:17:56.5081413Z   mutasyon 292 (Ç5 C26 (S140 yarım): iade kartın taksitlerini SONDAN (en son taksitten) kapatır): YAKALANDI (d42-c5-s140-s151-satis-karti-iade)
+2026-12-11T06:17:56.5082658Z   mutasyon 293 (Ç5 C26 / C27 (S145 B): tahsilat (bağsız / bağlı / Taksit Tahsilatı) hiç reddedilmez (borç açık şüphelinin altına düşse de; öbür türler denetlenir)): YAKALANDI (d39-c5-s130-supheli-kalemleri, d41-c5-s136-s139-s145-s148, d44-c5-s155-s158 …)
+2026-12-11T06:17:56.5083968Z   mutasyon 294 (Ç5 C26 / C27 (S155 sınır): adımdan sonra borç açık şüpheli tutara EŞİTKEN de ret): YAKALANDI (d41-c5-s136-s139-s145-s148, d44-c5-s155-s158, d47-c5-s168-s181-bagli-tahsilat …)
+2026-12-11T06:17:56.5085221Z   mutasyon 295 (Ç5 C26 / C27 (S155 sınır): şüpheliyle AYNI günün alacak satırı denetimde şüpheliden düşmemiş ('önceki') sayılır): YAKALANDI (d41-c5-s136-s139-s145-s148, d62-c5-m2-degersiz-siniri, d69-c5c-dkm2-2-degersiz-iptal-iade …)
+2026-12-11T06:17:56.5086517Z   mutasyon 296 (Ç5 C26 / C27 (S145 yarım): şüpheli tarihinden önceki her tahsilat ret (toplam borç yetse de)): YAKALANDI (c7b-supheli-kalan, d39-c5-s130-supheli-kalemleri, d41-c5-s136-s139-s145-s148 …)
+2026-12-11T06:17:56.5087642Z   mutasyon 297 (Ç5 C26 (S151 A): satış kartının 'Tahsil Edilen'i / taksit 'Ödenen'i faturasız stok iadesini sayar): YAKALANDI (d42-c5-s140-s151-satis-karti-iade, d44-c5-s155-s158)
+2026-12-11T06:17:56.5088725Z   mutasyon 298 (Ç5 C26 (S151 yarım): kartın 'Tahsil Edilen'i iadeyi saymaz ama taksit 'Ödenen'i sayar): YAKALANDI (d44-c5-s155-s158, d45-c5-s159-s154-s162-s163, d46-c5-s165-s118-sinir …)
+2026-12-11T06:17:56.5090264Z   mutasyon 299 (Ç5 C27 (S155 B): TARİH ölçüsü — her adımda şüpheli kaydının GÜNÜNDEKİ borç (o günün borç yönlü satırları dahil) şüpheli tutara yetmiyorsa ret; toplam ölçü yok): YAKALANDI (d44-c5-s155-s158, d45-c5-s159-s154-s162-s163, d47-c5-s168-s181-bagli-tahsilat …)
+2026-12-11T06:17:56.5091782Z   mutasyon 300 (Ç5 C27 (S155 yarım): toplam ölçü yalnız tahsilatta (tahsilat / Taksit Tahsilatı); çek, Alacak Yaz, iade, borç silme, geri yükleme denetlenmez (kabul)): YAKALANDI (d41-c5-s136-s139-s145-s148, d44-c5-s155-s158, d45-c5-s159-s154-s162-s163 …)
+2026-12-11T06:17:56.5093235Z   mutasyon 301 (Ç5 C27 (S158 B): satış kartı OLMAYAN kartta 'Tahsil Edilen' / taksit 'Ödenen' iadeyi ve Değersiz'i sayar (yalnız satış kartında sayılmaz)): YAKALANDI (d42-c5-s140-s151-satis-karti-iade, d44-c5-s155-s158, d45-c5-s159-s154-s162-s163 …)
+2026-12-11T06:17:56.5094757Z   mutasyon 302 (Ç5 C27 (S158 yarım): yalnız faturasız stok iadesi sayılmaz — Değersiz ve iade faturası artanı 'Tahsil Edilen' / 'Ödenen'e sayılır): YAKALANDI (d44-c5-s155-s158, d71-c5c-mahsup-kilit-komsular, d73-c5c-m2t2-degersiz-eksi-degisiklik …)
+2026-12-11T06:17:56.5096041Z   mutasyon 303 (Ç5 C28 (S159 B): adım açık şüpheliyi sıfırlayıp bakiyeyi eksiye indirirse RET (S155'in harfi — borç < açık şüpheli 0)): YAKALANDI (d44-c5-s155-s158, d45-c5-s159-s154-s162-s163)
+2026-12-11T06:17:56.5097403Z   mutasyon 304 (Ç5 C28 (seçenek yok sayılır — her zaman kabul): kartın kendi kalanını aşan Taksit Tahsilatı seçeneksiz de kabul, fazlası bağsız (bakım 16 davranışı)): YAKALANDI (d30-c5-s101-bitti-kart, d43-c5-bilinen-sinir-sus15, d45-c5-s159-s154-s162-s163 …)
+2026-12-11T06:17:56.5098844Z   mutasyon 305 (Ç5 C28 (seçenek yok sayılır — her zaman ret): kartın kendi kalanını aşan Taksit Tahsilatı 'Fazlasını Avans Yaz' seçeneğiyle de RET): YAKALANDI (d43-c5-bilinen-sinir-sus15, d45-c5-s159-s154-s162-s163, d46-c5-s165-s118-sinir …)
+2026-12-11T06:17:56.5100525Z   mutasyon 306 (Ç5 C28 (S154 A): 'Fazlasını Avans Yaz' ile kapanan kartın 'Tahsil Edilen'i kart tutarını aşmaz (tek kuyruk ödeneni)): YAKALANDI (d43-c5-bilinen-sinir-sus15, d45-c5-s159-s154-s162-s163, d46-c5-s165-s118-sinir …)
+2026-12-11T06:17:56.5101965Z   mutasyon 307 (Ç5 C28 (S118 A): kart tahsilatının sınırı tek kuyruk Kalan'ı (kart seçilmeden alınan tahsilatın S50 payı da düşer) — kartın kendi kalanı değil): YAKALANDI (d30-c5-s101-bitti-kart, d31-c5-s101-taksit-vade-gunu, d32-c5-s101-taksit-ertesi-gun …)
+2026-12-11T06:17:56.5103494Z   mutasyon 308 (Ç5 C29 (S165 B): kart tahsilatının sınırından kartın taksitlerini kapatan para dışı pay (faturasız iade, iade faturası artanı, Değersiz) da düşülür): YAKALANDI (d45-c5-s159-s154-s162-s163, d46-c5-s165-s118-sinir)
+2026-12-11T06:17:56.5104810Z   mutasyon 309 (Ç5 C29 (S118 A dar — avans): kart tahsilatının sınırından kartın avansla ödenmiş sayılan kısmı (S101) da düşülür): YAKALANDI (d30-c5-s101-bitti-kart, d31-c5-s101-taksit-vade-gunu, d32-c5-s101-taksit-ertesi-gun …)
+2026-12-11T06:17:56.5106158Z   mutasyon 310 (Ç5 C30 (iade her zaman sondan küçültür): S162 = B'nin sondan küçülmesi carinin başka borcu varken de — kart toplamı faturasız iade payı kadar küçülür): YAKALANDI (d45-c5-s159-s154-s162-s163, d46-c5-s165-s118-sinir)
+2026-12-11T06:17:56.5107540Z   mutasyon 311 (Ç5 C30 (iade her zaman ilk taksitten): faturasız stok iadesi S2 sırası yerine her zaman önce carinin kartının açık taksitlerini kapatır): YAKALANDI (d34-c5-s110-kendi-borcu, d35-c5-s120-elle-borclar, d45-c5-s159-s154-s162-s163 …)
+2026-12-11T06:17:56.5108814Z   mutasyon 312 (Ç5 C30 (S162 ölçütü kontrol anı — bakım 17): alan, kontrol anında kart dışında açık borç yoksa (iadenin yazıldığı andaki durum değil)): YAKALANDI (d45-c5-s159-s154-s162-s163)
+2026-12-11T06:17:56.5110270Z   mutasyon 313 (Ç5 C31 (S168 A / bakım 19): faturaya bağlı tahsilat şüpheliden hiç düşmez; bağlı evrak bağına bakılmadan düşer (pay yok sayılır)): YAKALANDI (d44-c5-s155-s158, d47-c5-s168-s181-bagli-tahsilat, d49-c5-s15-s25-iptal-ve-fazla …)
+2026-12-11T06:17:56.5111627Z   mutasyon 314 (Ç5 C31 (pay yok sayılır — tamamı): faturaya bağlı tahsilat / evrak bağsız gibi açık şüphelinin tamamından düşer): YAKALANDI (c7b-supheli-kalan, d47-c5-s168-s181-bagli-tahsilat, d49-c5-s15-s25-iptal-ve-fazla …)
+2026-12-11T06:17:56.5112834Z   mutasyon 315 (Ç5 C31 (bağlı evrak bakım 19): faturaya bağlı evrak payına bakılmadan tamamıyla şüpheliden düşer): YAKALANDI (d47-c5-s168-s181-bagli-tahsilat, d49-c5-s15-s25-iptal-ve-fazla)
+2026-12-11T06:17:56.5113865Z   mutasyon 316 (Ç5 C31 (SK-38 susması yok): payı tanımsız adım ve S181 ↔ S159 alanı değerle (pay 0 / S159 kabul)): YAKALANDI (d47-c5-s168-s181-bagli-tahsilat)
+2026-12-11T06:17:56.5114891Z   mutasyon 317 (Ç5 C32 (KG-3 eski yön): kayıt tahsilatı 2.5.0'da da B 100 / A 602 (336 yok)): YAKALANDI (c1-kayit-tahsilat-kapisi, c14g-c1-kayit-tahsilati, d48-c5-kg3-kayit-tahsilati-336 …)
+2026-12-11T06:17:56.5116016Z   mutasyon 318 (Ç5 C32 (geçiş günü = o anki kilit): güncellemeden SONRA konan dönem kilidinin tarihine kadarki kayıt tahsilatları 602'de): YAKALANDI (d48-c5-kg3-kayit-tahsilati-336)
+2026-12-11T06:17:56.5117158Z   mutasyon 319 (Ç5 C32 (geçiş günü yeniden açılışta): programın yeniden açıldığı andaki kilit geçiş günü sayılır — o tarihe kadarki kayıt tahsilatları 602'de): YAKALANDI (d48-c5-kg3-kayit-tahsilati-336)
+2026-12-11T06:17:56.5118514Z   mutasyon 320 (Ç5 C32 (S25 (b) fazla şüpheliden): çekin / tahsilatın faturanın açık kısmını aşan fazlası bağsız gibi şüpheliden düşer (120'ye değil)): YAKALANDI (d47-c5-s168-s181-bagli-tahsilat, d49-c5-s15-s25-iptal-ve-fazla, d62-c5-m2-degersiz-siniri …)
+2026-12-11T06:17:56.5119996Z   mutasyon 321 (Ç5 C32 (S25 (a) önce 120): kısmen şüpheli faturaya bağlı adım önce faturanın normal (görünen) kısmından, kalanı şüpheliden düşer): YAKALANDI (d47-c5-s168-s181-bagli-tahsilat, d50-c5-s206-s25c-b1-iptal-havale)
+2026-12-11T06:17:56.5121589Z   mutasyon 322 (Ç5 C32 (S15 iptalde kart tahsilatı kaybolur): faturayı içine alan kartın tahsilatları fatura iptalinde carinin alacağından düşer): YAKALANDI (d49-c5-s15-s25-iptal-ve-fazla, d50-c5-s206-s25c-b1-iptal-havale, d51-c5-s210-s211-kart-kapanir …)
+2026-12-11T06:17:56.5123176Z   mutasyon 323 (Ç5 C33 (S206 B — bakım 21 davranışı): Mevcut Borç kartının içine aldığı faturanın iptalinde kart açık kalır (tahsilatı kartta; carinin kuyruğu C13.4 (11) tanımsız)): YAKALANDI (d49-c5-s15-s25-iptal-ve-fazla, d50-c5-s206-s25c-b1-iptal-havale)
+2026-12-11T06:17:56.5124936Z   mutasyon 324 (Ç5 C33 / C34 (kapanmış kartın göstergesi SUS değil): S206 / S210 / S211 ile kapanan kartın göstergesi yazılır (var = false) — bakım 22'den beri yalnız bu): YAKALANDI (d49-c5-s15-s25-iptal-ve-fazla, d50-c5-s206-s25c-b1-iptal-havale, d51-c5-s210-s211-kart-kapanir …)
+2026-12-11T06:17:56.5126321Z   mutasyon 325 (Ç5 C33 (S25 (c) havale): şüpheliye aktarılmış faturaya bağlı HAVALE tahsilatı şüpheliden düşmez (yalnız nakit / çek payı kadar düşer)): YAKALANDI (d50-c5-s206-s25c-b1-iptal-havale)
+2026-12-11T06:17:56.5127665Z   mutasyon 326 (Ç5 C34 (S210 B / bakım 21b davranışı): çok kalemli kartın içine aldığı faturanın iptalinde kart açık kalır (SK-41 (a) susması; carinin kuyruğu tanımsız)): YAKALANDI (d50-c5-s206-s25c-b1-iptal-havale, d51-c5-s210-s211-kart-kapanir)
+2026-12-11T06:17:56.5129029Z   mutasyon 327 (Ç5 C34 (S211 B / bakım 21b davranışı): tahsilatsız kartın içine aldığı faturanın iptalinde kart borçsuz açık kalır (SK-41 (b) susması)): YAKALANDI (d50-c5-s206-s25c-b1-iptal-havale, d51-c5-s210-s211-kart-kapanir)
+2026-12-11T06:17:56.5130744Z   mutasyon 328 (Ç5 C34 (S210: kapanan kartın tahsilatı avans olmaz): çok kalemli / tahsilatsız kart kapanır ama kartın Taksit Tahsilatları carinin alacağından düşer): YAKALANDI (d50-c5-s206-s25c-b1-iptal-havale, d51-c5-s210-s211-kart-kapanir)
+2026-12-11T06:17:56.5132246Z   mutasyon 329 (Ç5 C35 (S229 / S230 B — kart payı düşülmez): Mevcut Borç kartının içine aldığı faturanın GÖSTERİLEN açığı kendi açığıdır (kartta 0, 'Taksitte' değil)): YAKALANDI (c11-ks81-sa-mevcut-borc-karti, d34-c5-s110-kendi-borcu, d35-c5-s120-elle-borclar …)
+2026-12-11T06:17:56.5133762Z   mutasyon 330 (Ç5 C35 (tam alınan açık sayılır): kart faturanın tamamını aldıysa da fatura kendi açığıyla açık görünür ('Taksitte' değil); kısmen alınanda kural aynen): YAKALANDI (c11-ks81-sa-mevcut-borc-karti, d34-c5-s110-kendi-borcu, d36-c5-s122-kart-odemesi …)
+2026-12-11T06:17:56.5135312Z   mutasyon 331 (Ç5 C35 (S200 sıra — faturalardan en yeniden): SK-20 alanında kartın eksik kısmı taksitsiz satış faturalarından EN YENİDEN alınır): YAKALANDI (d52-c5-s229-s230-gosterilen-acik, d56-c5-s238-s240-iade-ve-secilmeyen, d58-c5-s246-s243-kendi-kart-duzenle …)
+2026-12-11T06:17:56.5136738Z   mutasyon 332 (Ç5 C35 (S200 sıra — önce faturalar): SK-20 alanında kart önce faturaları, sonra elle borçları içine alır): YAKALANDI (d35-c5-s120-elle-borclar, d36-c5-s122-kart-odemesi, d52-c5-s229-s230-gosterilen-acik …)
+2026-12-11T06:17:56.5138058Z   mutasyon 333 (Ç5 C35 (S200 yok — S123 = C bakım 22 davranışı): SK-20 alanı susar (cari C13.4 (11) tanımsız)): YAKALANDI (d35-c5-s120-elle-borclar, d52-c5-s229-s230-gosterilen-acik, d56-c5-s238-s240-iade-ve-secilmeyen …)
+2026-12-11T06:17:56.5139956Z   mutasyon 334 (Ç5 C36 (S234 B / C — kapanmış kart küçülmez): Borçta Kalsın ile kapanmış kartın (ya da kapanmış taksitli faturanın) içine aldığı faturaya iade / Düzenle kartı küçültmez): YAKALANDI (d53-c5-s234-kapali-kart-iade, d56-c5-s238-s240-iade-ve-secilmeyen, d57-c5-s241-s242-duzenle …)
+2026-12-11T06:17:56.5141651Z   mutasyon 335 (Ç5 C36 (S237 B — küçülme SON taksitten): kart planın vadesi EN GEÇ gelen açık taksitinden küçülür): YAKALANDI (d53-c5-s234-kapali-kart-iade, d54-c5-s234-acik-kart-iade, d55-c5-s234-iade-iptal-gecikmis …)
+2026-12-11T06:17:56.5142979Z   mutasyon 336 (Ç5 C36 (KAPSAM (c) yok — iade iptalinde kart büyümez): iade belgesi iptal edilince kart küçülmüş kalır): YAKALANDI (d53-c5-s234-kapali-kart-iade, d54-c5-s234-acik-kart-iade, d55-c5-s234-iade-iptal-gecikmis …)
+2026-12-11T06:17:56.5144437Z   mutasyon 337 (Ç5 C36 (KAPSAM (c) tersi değil — iade iptalinde büyüme son taksite): geri gelen tutar küçülen taksitlere değil kartın son taksitine eklenir): YAKALANDI (d53-c5-s234-kapali-kart-iade, d54-c5-s234-acik-kart-iade, d55-c5-s234-iade-iptal-gecikmis …)
+2026-12-11T06:17:56.5145738Z   mutasyon 338 (Ç5 C36 (KAPSAM (e) yok — Düzenle kartı küçültmez): faturanın Düzenle ile azaltılan tutarı kartı küçültmez): YAKALANDI (d53-c5-s234-kapali-kart-iade, d57-c5-s241-s242-duzenle)
+2026-12-11T06:17:56.5146940Z   mutasyon 339 (Ç5 C36 (KAPSAM (f) — yanlış kart): iade, asıl faturayı içine alan kart yerine carinin en son açılan Mevcut Borç kartını küçültür): YAKALANDI (d53-c5-s234-kapali-kart-iade, d54-c5-s234-acik-kart-iade)
+2026-12-11T06:17:56.5148395Z   mutasyon 340 (Ç5 C36 ((4) 'fazlası avans' yok): küçülme taksitin AÇIK kısmıyla sınırlanmaz (ödenmiş kısmı da düşer) — kartın açık kalanını aşan iade avansa gitmez): YAKALANDI (d55-c5-s234-iade-iptal-gecikmis, d56-c5-s238-s240-iade-ve-secilmeyen, d57-c5-s241-s242-duzenle …)
+2026-12-11T06:17:56.5149783Z   mutasyon 341 (Ç5 C37 (S241 yok — bakım 24 davranışı): Düzenle kartın açık kalanından fazla azaltınca fazlası avans olmaz, cari SUS (SK-42 (a))): YAKALANDI (d57-c5-s241-s242-duzenle)
+2026-12-11T06:17:56.5151132Z   mutasyon 342 (Ç5 C37 (S242 B — artış kartı büyütür): Düzenle ile artan tutar Mevcut Borç kartının son taksitine eklenir (bakım 26: taksitli faturanın kendi kartı S246 = B ile kuralın kendisi — mutant yalnız Mevcut Borç kartında)): YAKALANDI (d57-c5-s241-s242-duzenle)
+2026-12-11T06:17:56.5152761Z   mutasyon 343 (Ç5 C37 (§3 — seçilmeyen kalemin iptali kartı küçültür): kartın içine ALMADIĞI faturanın İptal Et'i carinin Taksitler kartını fatura tutarı kadar (son taksitten) küçültür): YAKALANDI (d56-c5-s238-s240-iade-ve-secilmeyen, d58-c5-s246-s243-kendi-kart-duzenle)
+2026-12-11T06:17:56.5154303Z   mutasyon 345 (Ç5 C37 (S239 B — önce kartın içindeki pay): kısmen kartta olan faturaya iade önce kartı küçültür, dış açık sonra): YAKALANDI (d56-c5-s238-s240-iade-ve-secilmeyen, d57-c5-s241-s242-duzenle, d60-c5-s255-s254-bagli-odeme-kartli-fatura …)
+2026-12-11T06:17:56.5155560Z   mutasyon 346 (Ç5 C37 (S240 B — iade gelen kalem ödemeden önce pay alır): çok kalemli kartta ödeme önce iade gelen faturaya dağılır): YAKALANDI (d56-c5-s238-s240-iade-ve-secilmeyen)
+2026-12-11T06:17:56.5156847Z   mutasyon 348 (Ç5 C38 (S246 A — bakım 25 davranışı): taksitli faturanın Düzenle ile artırılmasında kendi kartı ESKİ tutarda kalır, artış faturanın günüyle ayrı açık): YAKALANDI (d57-c5-s241-s242-duzenle, d58-c5-s246-s243-kendi-kart-duzenle)
+2026-12-11T06:17:56.5158151Z   mutasyon 349 (Ç5 C38 (S243 B — en yeni fatura): yalnız faturaların açık olduğu (E = 0) S200 kartı faturalardan EN YENİDEN başlayarak içine alır): YAKALANDI (d56-c5-s238-s240-iade-ve-secilmeyen)
+2026-12-11T06:17:56.5159648Z   mutasyon 350 (Ç5 C38 (S235 A — kapanış korunur): Borçta Kalsın ile kapanmış tahsilatsız kendi kartında Düzenle ile artırma (bakım 27: ve S249 (b) azaltma) kartı KAPALI kurar): YAKALANDI (d58-c5-s246-s243-kendi-kart-duzenle, d59-c5-s249-s251-kendi-kart-azaltma-iadeli-duzenle)
+2026-12-11T06:17:56.5161794Z   mutasyon 351 (Ç5 C39 (S249 B — iade gibi küçülür; bakım 26'da SK-48 SUS kuralının mutantıydı): kendi kartında Düzenle ile azaltma kartı vadesi en önce gelen açık taksitten küçültür, kartın açık kalanını aşan kısım ayrı avans (bakım 24 / 25 davranışı)): YAKALANDI (d57-c5-s241-s242-duzenle, d58-c5-s246-s243-kendi-kart-duzenle, d59-c5-s249-s251-kendi-kart-azaltma-iadeli-duzenle …)
+2026-12-11T06:17:56.5163576Z   mutasyon 352 (Ç5 C38 (S243 yok — bakım 25 davranışı): S200 kartının aday faturasının iptali / iadesi / Düzenle'si SK-45 SUS kalır): YAKALANDI (d56-c5-s238-s240-iade-ve-secilmeyen, d58-c5-s246-s243-kendi-kart-duzenle)
+2026-12-11T06:17:56.5164864Z   mutasyon 353 (Ç5 C38 (S245 SUS yok — SK-47): art arda Düzenle (önceki Düzenle iz bırakmadıysa) ve Düzenle'den sonra iade kartın göstergelerini değerle yazar — SUS kuralı): YAKALANDI (d58-c5-s246-s243-kendi-kart-duzenle)
+2026-12-11T06:17:56.5166470Z   mutasyon 354 (Ç5 C39 (S251 B — Düzenle kabul; bakım 26'da SK-50 SUS kuralının mutantıydı): iadesi olan faturanın Düzenle'si kabul edilir, kart / iade bakım 24 / 25 kurallarıyla yeniden hesaplanır): YAKALANDI (d58-c5-s246-s243-kendi-kart-duzenle, d59-c5-s249-s251-kendi-kart-azaltma-iadeli-duzenle)
+2026-12-11T06:17:56.5168095Z   mutasyon 355 (Ç5 C39 (S249 — fazla avans yok): ödemeli kendi kartında Düzenle ile azaltmada kart ödenen tutarın altına inmez (kart = en çok (yeni tutar, ödenen))): YAKALANDI (d57-c5-s241-s242-duzenle, d59-c5-s249-s251-kendi-kart-azaltma-iadeli-duzenle)
+2026-12-11T06:17:56.5169704Z   mutasyon 356 (Ç5 C39 (S251 yalnız taksitli): iadesi olan faturanın Düzenle'si yalnız taksitli faturada reddedilir; Mevcut Borç kartlı / kartsız faturada kabul): YAKALANDI (d59-c5-s249-s251-kendi-kart-azaltma-iadeli-duzenle)
+2026-12-11T06:17:56.5171107Z   mutasyon 357 (Ç5 C39 (SK-51 SUS yok): Borçta Kalsın ile kapanmış ve ödemeli kendi kartında Düzenle ile azaltma S249 (a) gibi değerle yazılır (kart AÇIK kurulur) — SUS kuralı): YAKALANDI (d59-c5-s249-s251-kendi-kart-azaltma-iadeli-duzenle)
+2026-12-11T06:17:56.5172878Z   mutasyon 358 (Ç5 C40 (S255 B — önce kartın aldığı kısım): kartın içine aldığı faturaya kartın açılmasından sonra bağlı ödeme önce kartın taksitlerini (faturadan aldığı kısım kadar, taksit sırasıyla), sonra faturanın gösterilen açığını kapatır): YAKALANDI (d60-c5-s255-s254-bagli-odeme-kartli-fatura, d71-c5c-mahsup-kilit-komsular)
+2026-12-11T06:17:56.5174577Z   mutasyon 359 (Ç5 C40 (S255 — fazlası en son taksite): bağlı ödemenin gösterilen açığı aşan kısmı kartın EN SON taksitinden başlayarak kapatır (tek kuyruk S2 yerine)): YAKALANDI (d60-c5-s255-s254-bagli-odeme-kartli-fatura, d71-c5c-mahsup-kilit-komsular)
+2026-12-11T06:17:56.5176269Z   mutasyon 360 (Ç5 C40 (S255 yok — bakım 27 davranışı): kartın içine aldığı faturaya bağlı ödeme zaman çizelgesinden önce faturanın kendi kalemini kapatır (kart sonra kalanı tüketir; açık borçtan büyük kart SUS)): YAKALANDI (d60-c5-s255-s254-bagli-odeme-kartli-fatura, d71-c5c-mahsup-kilit-komsular)
+2026-12-11T06:17:56.5177833Z   mutasyon 361 (Ç5 C40 (S254 SUS yok): iki Mevcut Borç kartı + faturasız stok iadesi S2 dağıtımıyla değerle yazılır (kartların toplamı, Tahsil Edilen / Kalan, gecikmiş) — SUS kuralı): YAKALANDI (d60-c5-s255-s254-bagli-odeme-kartli-fatura)
+2026-12-11T06:17:56.5179583Z   mutasyon 362 (Ç5 C41 (S266 yok — bakım 28 davranışı): yalın olmayan (KS8 / şüpheli) caride bağsız Ödeme açık alınan avansı kapatmaz — tek taraflı kuyruğun artanı verilen avans kalemi): YAKALANDI (d61-c5-s266-s265-yalin-olmayan, d73-c5c-m2t2-degersiz-eksi-degisiklik, rastgele-s1-4 …)
+2026-12-11T06:17:56.5181005Z   mutasyon 363 (Ç5 C41 (S104 B yalın olmayan caride): bağsız Ödeme önce alacak yönlü yükümlülükleri (Alacak / alış) kapatır, açık alınan avansı yalnız artanıyla): YAKALANDI (d61-c5-s266-s265-yalin-olmayan)
+2026-12-11T06:17:56.5182155Z   mutasyon 364 (Ç5 C41 (SK-54 SUS yok): avans ↔ iade notu sırası iade geri ödemesini değiştirse de tek vade sırası (avans önce) değerle yazılır — SUS kuralı): YAKALANDI (d61-c5-s266-s265-yalin-olmayan)
+2026-12-11T06:17:56.5183716Z   mutasyon 365 (Ç5 C41 (S265 susması taşar): alış iadesi + bağsız tahsilatlı HER tedarikçide alış faturalarının açığı SUS (aynı gün stok satışı / açık alış iadesi koşulu yok)): YAKALANDI (c13-ks83-ayni-gun-sira, c8-ks8-iade-geri-odemesi, d61-c5-s266-s265-yalin-olmayan …)
+2026-12-11T06:17:56.5185077Z   mutasyon 366 (Ç5 C41 (S265 SUS yok): S265 bileşiminde alış faturalarının açığı / gösterilen açığı değerle yazılır — SUS kuralı): YAKALANDI (d61-c5-s266-s265-yalin-olmayan, rastgele-s1-3, rastgele-s1-10 …)
+2026-12-11T06:17:56.5186757Z   mutasyon 367 (2.5.1 C42 (S-M2-1 yok — bakım 29 davranışı): aynı gün şüpheliye almadan ÖNCE yazılmış faturaya bağlı tahsilat şüpheliden düşmez (bağlı evrak bağına bakılmadan tamamı)): YAKALANDI (d62-c5-m2-degersiz-siniri, d69-c5c-dkm2-2-degersiz-iptal-iade, d73-c5c-m2t2-degersiz-eksi-degisiklik …)
+2026-12-11T06:17:56.5188050Z   mutasyon 368 (2.5.1 C42 (S270 yarım): Değersiz tarihinden SONRA tarihli bağsız tahsilat / kapatıcı sınırı küçültmez): YAKALANDI (d62-c5-m2-degersiz-siniri)
+2026-12-11T06:17:56.5188996Z   mutasyon 369 (2.5.1 C42 (S270 yarım): Değersiz tarihinden SONRA tarihli Değersiz satırları sınırdan düşülmez): YAKALANDI (d62-c5-m2-degersiz-siniri)
+2026-12-11T06:17:56.5190218Z   mutasyon 370 (2.5.1 C42 (S-M2-1 A): Değersiz tarihinden ÖNCEKİ günlerin bağlı payı da düşülmez (sınır ve denetim)): YAKALANDI (d47-c5-s168-s181-bagli-tahsilat, d49-c5-s15-s25-iptal-ve-fazla, d50-c5-s206-s25c-b1-iptal-havale …)
+2026-12-11T06:17:56.5191607Z   mutasyon 371 (2.5.1 C42 (S264 yok): Değersiz gününün bağlı payı Değersiz'den ÖNCE düşülür (sınır = o günün bağlı payı düşülmüş kalan)): YAKALANDI (d62-c5-m2-degersiz-siniri, d69-c5c-dkm2-2-degersiz-iptal-iade, d73-c5c-m2t2-degersiz-eksi-degisiklik …)
+2026-12-11T06:17:56.5192933Z   mutasyon 372 (2.5.1 C42 (değişmez denetimi yok): sınır yalnız formül (F) — yeniden değerlendirmede kalanın eksiye düşmesi / bakiyenin eksiye inmesi denetlenmez): YAKALANDI (d62-c5-m2-degersiz-siniri)
+2026-12-11T06:17:56.5193909Z   mutasyon 373 (2.5.1 C42 (S270 bakiye kolu yok): Değersiz yazımı cariyi eksi bakiyeye düşürebilir): YAKALANDI (d62-c5-m2-degersiz-siniri)
+2026-12-11T06:17:56.5194916Z   mutasyon 374 (2.5.1 C42 (S269 yok): 'kayıt kapalı' denetimi sınırdan ÖNCE — kaydın bugünkü kalanı 0 ise ret): YAKALANDI (d62-c5-m2-degersiz-siniri, d69-c5c-dkm2-2-degersiz-iptal-iade)
+2026-12-11T06:17:56.5196004Z   mutasyon 375 (2.5.1 C42 (SK-55 SUS yok): aynı gün önce yazılmış bağlı satırın payı iki okumada farklıyken (ii) okuması değerle yazılır — SUS kuralı): YAKALANDI (d62-c5-m2-degersiz-siniri)
+2026-12-11T06:17:56.5197226Z   mutasyon 376 (2.5.1 C43 (3.1 yok): hatırlatma tutarı ve alıcısı yalnız taksit kartlarının gecikmişinden (2.5.0 kuralı)): YAKALANDI (d63-c5c-hatirlatma-kime, d64-c5c-s260-yeni-kart-siniri, d65-c5c-sus-sk56-sk57 …)
+2026-12-11T06:17:56.5198384Z   mutasyon 377 (2.5.1 C43 (S-C5C-1 B): vadesi yazılmamış kalem hatırlatmaya hiç girmez): YAKALANDI (d63-c5c-hatirlatma-kime, d64-c5c-s260-yeni-kart-siniri, d65-c5c-sus-sk56-sk57 …)
+2026-12-11T06:17:56.5199376Z   mutasyon 378 (2.5.1 C43 (1.2 / M1f B): vade günü gecikmiş sayılır (hatırlatmada)): YAKALANDI (d63-c5c-hatirlatma-kime)
+2026-12-11T06:17:56.5200063Z   mutasyon 379 (2.5.1 C43 (S-C5C-2 B): Diğer türü elenir ('Müşteri Değil')): YAKALANDI (d63-c5c-hatirlatma-kime)
+2026-12-11T06:17:56.5200700Z   mutasyon 380 (2.5.1 C43 (S-C5C-3 B): tedarikçi elle eklenince gider): YAKALANDI (d63-c5c-hatirlatma-kime)
+2026-12-11T06:17:56.5201419Z   mutasyon 381 (2.5.1 C43 (S72 B): söz günü gider (söz yalnız ertesi günden önce sürer)): YAKALANDI (d63-c5c-hatirlatma-kime)
+2026-12-11T06:17:56.5202224Z   mutasyon 382 (2.5.1 C43 (2.2 okuması yok): şüpheli kaydı kapandıktan sonra da 'Şüpheli Alacağı Var'): YAKALANDI (d63-c5c-hatirlatma-kime)
+2026-12-11T06:17:56.5203043Z   mutasyon 383 (2.5.1 C43 (S17 / 3.4 B): elle seçilen şüpheli caride şüpheli tutar da iletiye girer): YAKALANDI (d63-c5c-hatirlatma-kime)
+2026-12-11T06:17:56.5203804Z   mutasyon 384 (2.5.1 C43 (3.2 öneri B): {{3}} şüpheliye alınmış kalemin vadesi de sayılır): YAKALANDI (d63-c5c-hatirlatma-kime)
+2026-12-11T06:17:56.5204698Z   mutasyon 385 (2.5.1 C43 (S220 / 3.3 B): kapatılmış kartın Borçta Kalsın kalanı iki kez sayılır): YAKALANDI (d63-c5c-hatirlatma-kime)
+2026-12-11T06:17:56.5205672Z   mutasyon 386 (2.5.1 C43 (2.5 B): neden sırası karışık (Ödeme Sözü Şüpheli'den, Gecikmiş Borç Yok Tedarikçi'den önce)): YAKALANDI (d63-c5c-hatirlatma-kime, d66-c5c-m28-kilit-siniri-bag)
+2026-12-11T06:17:56.5207058Z   mutasyon 387 (2.5.1 C43 (S-C5C-4 B): yeni Mevcut Borç kartının sınırı öbür kartların KENDİ hesabından (tutar − kendi tahsilatları)): YAKALANDI (d30-c5-s101-bitti-kart, d38-c5-s128-ozge-kalemli-kart, d64-c5c-s260-yeni-kart-siniri …)
+2026-12-11T06:17:56.5208172Z   mutasyon 388 (2.5.1 C43 (3.2 öneri B): kısmen ödenmiş kalemin vadesi {{3}}'e girmez): YAKALANDI (d63-c5c-hatirlatma-kime, d66-c5c-m28-kilit-siniri-bag)
+2026-12-11T06:17:56.5209334Z   mutasyon 389 (2.5.1 C43 ((5) / 2.4 B): hatırlatma tutarı net borçla sınırlanmaz (karşı yönlü kalem düşülmez)): YAKALANDI (d63-c5c-hatirlatma-kime, d65-c5c-sus-sk56-sk57, d66-c5c-m28-kilit-siniri-bag …)
+2026-12-11T06:17:56.5210319Z   mutasyon 390 (2.5.1 C43 (S73 B): söz yalnız kendi kalemini kapsar — öbür gecikmiş kalemle gider): YAKALANDI (d63-c5c-hatirlatma-kime)
+2026-12-11T06:17:56.5211162Z   mutasyon 391 (2.5.1 C43 (S7-a B): elle seçilen şüpheli caride şüphesiz gecikmiş 0 iken de gider): YAKALANDI (d63-c5c-hatirlatma-kime)
+2026-12-11T06:17:56.5211888Z   mutasyon 392 (2.5.1 C43 (S-C5C-10 B): {{5}} şüpheli hariç bakiye): YAKALANDI (d63-c5c-hatirlatma-kime)
+2026-12-11T06:17:56.5212677Z   mutasyon 393 (2.5.1 C43 (bilgi satırı (a) B): vadesiz kalemi olan HER giden sayılır): YAKALANDI (d63-c5c-hatirlatma-kime, d64-c5c-s260-yeni-kart-siniri)
+2026-12-11T06:17:56.5213692Z   mutasyon 394 (2.5.1 C43 (7.2 B): 'yeni' 2.5.0 kuralına bakmadan bütün gidenler): YAKALANDI (d63-c5c-hatirlatma-kime, d64-c5c-s260-yeni-kart-siniri, d66-c5c-m28-kilit-siniri-bag …)
+2026-12-11T06:17:56.5214778Z   mutasyon 395 (2.5.1 C44 (SK-56 B — bakım 31'de SUS kuralının mutantıydı): söz verilen kalem kapansa da söz, söz gününe kadar sürer ('Ödeme Sözü Var')): YAKALANDI (d65-c5c-sus-sk56-sk57)
+2026-12-11T06:17:56.5215700Z   mutasyon 396 (2.5.1 C43 (Y31-8 B): alacak yönlü (Ödenecek) kayıttaki söz de 'Ödeme Sözü Var'): YAKALANDI (d63-c5c-hatirlatma-kime)
+2026-12-11T06:17:56.5217004Z   mutasyon 397 (2.5.1 C44 (madde 28 / S-T4-1 B — bakım 31 davranışı): kilitten sonraki bağ, kilitli dönemde bağsız kapanmış hedefini geri alır (madde 24 her durumda)): YAKALANDI (d66-c5c-m28-kilit-siniri-bag, d67-c5c-m28-sk60-netlesmis-hedef, d71-c5c-mahsup-kilit-komsular …)
+2026-12-11T06:17:56.5218375Z   mutasyon 398 (2.5.1 C44 (Y32-4 (b) B): kilit kaldırılınca da kural sürer (son konan kilit)): YAKALANDI (d66-c5c-m28-kilit-siniri-bag, d71-c5c-mahsup-kilit-komsular, d75-c5c-kilit-ileri-zincir …)
+2026-12-11T06:17:56.5219762Z   mutasyon 399 (2.5.1 C44 (Y32-4 (a) — fazlası): > L bağın L itibarıyla açığı aşan kısmı bağsız değil, zamandan bağımsız hedeften sonraki açık kalemlere (S2) bağ gibi düşer): YAKALANDI (d66-c5c-m28-kilit-siniri-bag)
+2026-12-11T06:17:56.5221036Z   mutasyon 400 (2.5.1 C44 (Y32-4 (e) sınır): tarihi = L olan bağ da kilitten sonra sayılır (≥ L)): YAKALANDI (d66-c5c-m28-kilit-siniri-bag, d75-c5c-kilit-ileri-zincir)
+2026-12-11T06:17:56.5221887Z   mutasyon 401 (2.5.1 C44 (Y32-4 (a) — borç tarafı): faturaya bağlı Ödeme'de kural yok): YAKALANDI (d66-c5c-m28-kilit-siniri-bag)
+2026-12-11T06:17:56.5222991Z   mutasyon 402 (2.5.1 C44 (SK-57 B): yeni Mevcut Borç kartının sınırı öbür kartın açık taksitlerini de sayar (taslak 3.6'da 900'e kadar)): YAKALANDI (d30-c5-s101-bitti-kart, d38-c5-s128-ozge-kalemli-kart, d65-c5c-sus-sk56-sk57 …)
+2026-12-11T06:17:56.5224494Z   mutasyon 403 (2.5.1 C44 (SK-58 B): öbür kartın açık taksiti varken yeni kart karta girmemiş açık borcu taşımaz (alttaki borç kuyrukta kalır)): YAKALANDI (d38-c5-s128-ozge-kalemli-kart, d46-c5-s165-s118-sinir, d53-c5-s234-kapali-kart-iade …)
+2026-12-11T06:17:56.5225702Z   mutasyon 404 (2.5.1 C44 (Y32-4 (a) — kart tahsilatı): kart tahsilatında kural yok (kilitli dönemde bağsız kapanmış taksiti geri alır)): YAKALANDI (d66-c5c-m28-kilit-siniri-bag)
+2026-12-11T06:17:56.5226931Z   mutasyon 405 (2.5.1 C44 (Y32-4 (a) — iade bağı): satış iadesinin asıl fatura bağında kural yok): YAKALANDI (d66-c5c-m28-kilit-siniri-bag, d71-c5c-mahsup-kilit-komsular, d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade …)
+2026-12-11T06:17:56.5228141Z   mutasyon 406 (2.5.1 C44 (SK-60 SUS yok): kilitli dönemde netleşmiş hedefe > L bağ netleşmesiz (belge) okumayla değerle yazılır — SUS kuralı): YAKALANDI (d67-c5c-m28-sk60-netlesmis-hedef)
+2026-12-11T06:17:56.5229652Z   mutasyon 407 (2.5.1 C45 (SK-59 B — S135 = C kalsın): Taksitler'den açılan elle kart taksitli faturanın kendi taksitlerini O'ya ve tüketime katar (bakım 32 davranışı)): YAKALANDI (d38-c5-s128-ozge-kalemli-kart, d40-c5-s130-sus-bilinen-sinir, d68-c5c-sk59-taksitli-fatura-kart …)
+2026-12-11T06:17:56.5230959Z   mutasyon 408 (2.5.1 C45 (S-DKM2-2 — iade): Değersiz yüzünden cariyi eksiye düşüren iade KABUL edilir): YAKALANDI (d69-c5c-dkm2-2-degersiz-iptal-iade, d73-c5c-m2t2-degersiz-eksi-degisiklik)
+2026-12-11T06:17:56.5232074Z   mutasyon 409 (2.5.1 C45 (S-DKM2-2 — iptal): Değersiz yüzünden cariyi eksiye düşüren fatura iptali KABUL edilir): YAKALANDI (d69-c5c-dkm2-2-degersiz-iptal-iade, d73-c5c-m2t2-degersiz-eksi-degisiklik)
+2026-12-11T06:17:56.5233161Z   mutasyon 410 (2.5.1 C45 (S-DKM2-3 SUS yok): şüpheli kaydın silinmesi değerle (kabul) yazılır — SUS kuralı): YAKALANDI (d70-c5c-dkm2-3-supheli-sil, d73-c5c-m2t2-degersiz-eksi-degisiklik)
+2026-12-11T06:17:56.5234179Z   mutasyon 411 (2.5.1 C45 (Mahsup Et — kilit): mahsup bağı kilit sınırını görmez (madde 24 — kilitli dönemin bağsız kapanışını geri alır)): YAKALANDI (d75-c5c-kilit-ileri-zincir)
+2026-12-11T06:17:56.5235349Z   mutasyon 412 (2.5.1 C45 (S-DKM2-2 — Değersiz silme): Değersiz satırının silinmesi satırı kaldırmaz (silindikten sonra da ret)): YAKALANDI (d69-c5c-dkm2-2-degersiz-iptal-iade, d73-c5c-m2t2-degersiz-eksi-degisiklik)
+2026-12-11T06:17:56.5236675Z   mutasyon 413 (2.5.1 C46 (S-M2T2-1 B — 'Değersiz yüzünden' koşulu geri gelir): B' + ΣD < 0 iken eksiye götüren iptal / iade KABUL edilir): YAKALANDI (d69-c5c-dkm2-2-degersiz-iptal-iade, d73-c5c-m2t2-degersiz-eksi-degisiklik)
+2026-12-11T06:17:56.5237909Z   mutasyon 414 (2.5.1 C46 (S-M2T2-2 B): Değersiz'li caride eksiye götüren Düzenle (tutar düşürme) KABUL edilir): YAKALANDI (d69-c5c-dkm2-2-degersiz-iptal-iade, d73-c5c-m2t2-degersiz-eksi-degisiklik)
+2026-12-11T06:17:56.5239247Z   mutasyon 415 (2.5.1 C45 (SK-63 SUS yok): Tablodan Aktar kartının öbür kartın / taksitli faturanın açık taksitini içine alması değerle (kuyruk sırasıyla) yazılır — SUS kuralı): YAKALANDI (d72-c5c-sk63-tablodan-aktar-karti)
+2026-12-11T06:17:56.5240825Z   mutasyon 416 (2.5.1 C45 (Y33-1 (b)): 'karta girmiş' kalem dışarıda kaldığı için işaretlenen (O = T) kart S110 elle kolu sayılır — çok kalemli kartın dağılımı tanımsız (bakım 32)): YAKALANDI (d40-c5-s130-sus-bilinen-sinir, d68-c5c-sk59-taksitli-fatura-kart)
+2026-12-11T06:17:56.5243117Z   mutasyon 417 (2.5.1 C46 (S-DKM2T3-1 B — silme): Değersiz'li caride eksiye götüren elle Borç satırı silme KABUL edilir): YAKALANDI (d73-c5c-m2t2-degersiz-eksi-degisiklik, rastgele-s1-2, rastgele-s1-3 …)
+2026-12-11T06:17:56.5245169Z   mutasyon 418 (2.5.1 C46 (S-DKM2T3-1 B — azaltma): Değersiz'li caride eksiye götüren elle Borç tutarı düşürme KABUL edilir): YAKALANDI (d73-c5c-m2t2-degersiz-eksi-degisiklik, rastgele-s1-17, rastgele-s1-26 …)
+2026-12-11T06:17:56.5247456Z   mutasyon 419 (2.5.1 C46 (S-DKM2T3-1 B — kart): Değersiz'li caride eksiye götüren (kendi borcunu taşıyan) taksit kartı silme KABUL edilir): YAKALANDI (d73-c5c-m2t2-degersiz-eksi-degisiklik)
+2026-12-11T06:17:56.5249580Z   mutasyon 420 (2.5.1 C46 (SK-64 SUS yok): Değersiz'li caride eksiye götüren Ödeme silme / Alacak artırma değerle (kabul) yazılır — SUS kuralı): YAKALANDI (d73-c5c-m2t2-degersiz-eksi-degisiklik)
+2026-12-11T06:17:56.5251522Z   mutasyon 421 (2.5.1 C46 (S-KSEML-1 B — sınır yok): Mahsup Et açığı aşarken KABUL edilir (bağlar önce — bakım 33)): YAKALANDI (d71-c5c-mahsup-kilit-komsular, d74-c5c-kseml-mahsup-acik-siniri)
+2026-12-11T06:17:56.5253471Z   mutasyon 422 (2.5.1 C46 (S-KSEML-1 — yalnız satış): Mahsup Et sınırı yalnız satış faturasının açığından (alış faturasının açığı aşılabilir)): YAKALANDI (d74-c5c-kseml-mahsup-acik-siniri)
+2026-12-11T06:17:56.5255054Z   mutasyon 423 (2.5.1 C46 (§2 — ikinci şüpheli kayıt): carinin sonra yazılan şüpheli kaydı silinirken İLK kaydı silinir): YAKALANDI (d73-c5c-m2t2-degersiz-eksi-degisiklik)
+2026-12-11T06:17:56.5256279Z   mutasyon 424 (2.5.1 C46 (S-T4-1-K-İ B): kilit ileri alınınca yalnız güncel kilit (zincir yok — bağın tarihi ≤ yeni kilit ise madde 24)): YAKALANDI (d75-c5c-kilit-ileri-zincir, d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu)
+2026-12-11T06:17:56.5257433Z   mutasyon 425 (2.5.1 C46 (SK-65 SUS yok): kaldırma / geri almadan sonra ileri kurulan zincirde okuma (i) değerle yazılır — SUS kuralı): YAKALANDI (d75-c5c-kilit-ileri-zincir)
+2026-12-11T06:17:56.5258807Z   mutasyon 426 (2.5.2 C47 (S-PG-3 / Y35-2 — A yok): Gider Ödemesinin açık borca giden kısmı 0 sayılır (bütün tutar gidere yazılır)): YAKALANDI (gp01-c5c-gider-odemesi-temel, gp02-c5c-gider-odemesi-duzelt-sil-kilit, gp03-c5c-gider-odemesi-karsiligini-yaz …)
+2026-12-11T06:17:56.5260571Z   mutasyon 427 (2.5.2 C47 (Y35-2 — net yok): işaretli ödeme bakiyede brüt tutarla (P) yazılır (gidere yazılan K düşülmez)): YAKALANDI (gp01-c5c-gider-odemesi-temel, gp02-c5c-gider-odemesi-duzelt-sil-kilit, gp03-c5c-gider-odemesi-karsiligini-yaz …)
+2026-12-11T06:17:56.5261929Z   mutasyon 428 (2.5.2 C47 (S-PG-8 B): Düzenle'de açık borca giden kısım YENİDEN ölçülür (A sabit değil)): YAKALANDI (gp02-c5c-gider-odemesi-duzelt-sil-kilit, gp03-c5c-gider-odemesi-karsiligini-yaz)
+2026-12-11T06:17:56.5263043Z   mutasyon 429 (2.5.2 C47 (Y35-10 (a)): POS tahsilatı Kasa'ya girer): YAKALANDI (d76-c5c-pos-iadesi, d77-c5c-pos-iadesi-sus, d83-c5c-s-kc37-1-pos-iade-ayri-kalem-08-01 …)
+2026-12-11T06:17:56.5263911Z   mutasyon 430 (2.5.2 C47 (G9 yok): Müşteri türlü caride Gider Ödemesi kabul): YAKALANDI (gp01-c5c-gider-odemesi-temel)
+2026-12-11T06:17:56.5264688Z   mutasyon 431 (2.5.2 C47 (G9 — fatura bağı): faturaya bağlı ödemede Gider Ödemesi kabul): YAKALANDI (gp01-c5c-gider-odemesi-temel)
+2026-12-11T06:17:56.5265501Z   mutasyon 432 (2.5.2 C47 (S-PG-1 — gider türü): listede olmayan gider türü (Demirbaş) kabul): YAKALANDI (gp01-c5c-gider-odemesi-temel)
+2026-12-11T06:17:56.5266393Z   mutasyon 433 (2.5.2 C47 (G11 — yeni ödeme): kilitli tarihli Gider Ödemesi kabul): YAKALANDI (gp02-c5c-gider-odemesi-duzelt-sil-kilit)
+2026-12-11T06:17:56.5267483Z   mutasyon 434 (2.5.2 C47 (G11 — Düzenle): kilitli dönemdeki işaretli ödemenin Düzenle'si kabul): YAKALANDI (gp02-c5c-gider-odemesi-duzelt-sil-kilit)
+2026-12-11T06:17:56.5268367Z   mutasyon 435 (2.5.2 C47 (Y35-6 — kilit): Karşılığını Yaz kilitli dönemdeki ödemeyi de yazar): YAKALANDI (gp03-c5c-gider-odemesi-karsiligini-yaz)
+2026-12-11T06:17:56.5269461Z   mutasyon 436 (2.5.2 C47 (Y35-6 — K): Karşılığını Yaz ödemenin tutarını yazar (avansın açık kalanı değil)): YAKALANDI (gp03-c5c-gider-odemesi-karsiligini-yaz)
+2026-12-11T06:17:56.5270448Z   mutasyon 437 (2.5.2 C47 (S-SUR-1 = B yok): POS iadelerinin toplamı tahsilatı aşınca kabul): YAKALANDI (d76-c5c-pos-iadesi)
+2026-12-11T06:17:56.5271394Z   mutasyon 438 (2.5.2 C47 (Y35-10 (b)): POS iadesi ayrı borç kalemi olarak yazılır (kapattığı kalemi kendi vadesiyle açmaz)): YAKALANDI (d76-c5c-pos-iadesi, d77-c5c-pos-iadesi-sus)
+2026-12-11T06:17:56.5272507Z   mutasyon 439 (2.5.2 C47 (G5 yok): işaretli ödemenin gider (:k) satırı ayrı silinebilir / düzenlenebilir): YAKALANDI (gp02-c5c-gider-odemesi-duzelt-sil-kilit)
+2026-12-11T06:17:56.5273488Z   mutasyon 440 (2.5.2 C47 (G11 — sil / geri yükle): kilitli dönemdeki işaretli ödeme silinir / geri yüklenir): YAKALANDI (gp02-c5c-gider-odemesi-duzelt-sil-kilit)
+2026-12-11T06:17:56.5274483Z   mutasyon 441 (2.5.2 C47 (S-K3-2 B — bakım 34'ün okuması): kilit geri alınınca eski kilit günleri zincirden düşer): YAKALANDI (d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu)
+2026-12-11T06:17:56.5275645Z   mutasyon 442 (2.5.2 C47 (Y35-7 G8 — etiket): Tedarikçi / Diğer carinin ödeme kalemi 'Tahsil Edilecek Borç' etiketiyle): YAKALANDI (c14a-c1-hareket-turleri, c14e-c1-pasife-al, d17-c5-s93-verilen-avans …)
+2026-12-11T06:17:56.5277078Z   mutasyon 443 (2.5.2 C47 (S-KLDK-2 B): kilitten sonra kilitli dönemdeki faturaya bağlı iade kartı yine küçültür (S234)): YAKALANDI (d71-c5c-mahsup-kilit-komsular, d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade, d80-c5c-s-kldk-2-kilit-kalkinca-sus …)
+2026-12-11T06:17:56.5278286Z   mutasyon 444 (2.5.2 C47 (S-KLDK-2 (b) SUS yok): kilit kaldırılınca da iade bağı değerle yazılır — SUS kuralı): YAKALANDI (d80-c5c-s-kldk-2-kilit-kalkinca-sus)
+2026-12-11T06:17:56.5279410Z   mutasyon 445 (2.5.2 C47 (Y35-11 SK-63 SUS yok): SK-63 sınıfındaki Tablodan Aktar kartının özeti değerle yazılır — SUS kuralı): YAKALANDI (d72-c5c-sk63-tablodan-aktar-karti)
+2026-12-11T06:17:56.5280494Z   mutasyon 446 (2.5.2 C47 (Y35-9 SUS yok): şüpheli / Müşteri / cari değişimi olan Gider Ödemesi adımları değerle yazılır — SUS kuralı): YAKALANDI (gp03-c5c-gider-odemesi-karsiligini-yaz)
+2026-12-11T06:17:56.5281457Z   mutasyon 447 (2.5.2 C47 (Y35-10 (c) SUS yok): kilitli / iki okumalı POS iadesi değerle yazılır — SUS kuralı): YAKALANDI (d77-c5c-pos-iadesi-sus)
+2026-12-11T06:17:56.5282591Z   mutasyon 451 (2.5.2 C49 (Y37-2, S-K4B3-2 = B'nin tersi): kilit YOKKEN yazılan iadeye de kilit kuralı (kart küçülmez)): YAKALANDI (d53-c5-s234-kapali-kart-iade, d54-c5-s234-acik-kart-iade, d55-c5-s234-iade-iptal-gecikmis …)
+2026-12-11T06:17:56.5284276Z   mutasyon 452 (2.5.2 C50 (Y38-1, S-KC37-1 = A okuması): kilitli dönemde faturaya bağlı POS tahsilatının kilitten sonraki iadesi faturayı yeniden açar (tahsilat azalır)): YAKALANDI (d77-c5c-pos-iadesi-sus, d83-c5c-s-kc37-1-pos-iade-ayri-kalem-08-01, d84-c5c-s-kc37-1-pos-iade-ayri-kalem-20-01 …)
+2026-12-11T06:17:56.5285839Z   mutasyon 453 (2.5.2 C50 (Y38-1): ayrı borç kalemi asıl tahsilatın gününde (iade günü değil)): YAKALANDI (d77-c5c-pos-iadesi-sus, d83-c5c-s-kc37-1-pos-iade-ayri-kalem-08-01, d84-c5c-s-kc37-1-pos-iade-ayri-kalem-20-01 …)
+2026-12-11T06:17:56.5287480Z   mutasyon 455 (2.5.2 C51 (Y39-1, KS38-1 = B okuması): kilitli dönemdeki BAĞSIZ / taksit kartlı POS tahsilatının kilitten sonraki iadesi kapanışı geri açar (tahsilat azalır)): YAKALANDI (d85-c5c-s-kc37-1-sus-kalanlar, d88-c5c-ks38-1-bagsiz-pos-iade-08-01, d89-c5c-ks38-1-bagsiz-pos-iade-20-01 …)
+2026-12-11T06:17:56.5289076Z   mutasyon 456 (2.5.2 C51 (Y39-2, KS38-2 = A okuması): kilit kaldırılınca / tahsilattan önceye alınınca ayrı borç kalemi KALIR): YAKALANDI (d85-c5c-s-kc37-1-sus-kalanlar, d92-c5c-ks38-2-kilit-kaldirilir, d94-c5c-ks38-2-kilit-geri-sonra-ileri …)
+2026-12-11T06:17:56.5290937Z   mutasyon 457 (2.5.2 C51 (Y39-3, KS38-3 = B — bakım 38'in Okuma 2'si): kilitsiz yazılan iadede kart dışı açık bağsız para dahil ölçülür (kart küçülür)): YAKALANDI (d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit, d86-c5c-s-k4b3-2-kilitsiz-iade-15-03, d87-c5c-s-k4b3-2-kilitsiz-iade-15-04 …)
+2026-12-11T06:17:56.5292654Z   mutasyon 458 (2.5.2 C51 (Y39-2 (c) SUS yok): kilit geri alınıp yeniden tahsilatı kapsayan güne getirilince ayrı kalem değerle yazılır — SUS kuralı (KS39-1)): YAKALANDI (d94-c5c-ks38-2-kilit-geri-sonra-ileri)
+2026-12-11T06:17:56.5293441Z   liste mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+2026-12-11T06:17:56.5293856Z   liste mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+2026-12-11T06:17:56.5294293Z   liste mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+2026-12-11T06:17:56.5294823Z   liste mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+2026-12-11T06:17:56.5295258Z   liste mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+2026-12-11T06:17:56.5295727Z   yapım aşaması listesi mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+2026-12-11T06:17:56.5296217Z   yapım aşaması listesi mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+2026-12-11T06:17:56.5296729Z   yapım aşaması listesi mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+2026-12-11T06:17:56.5297241Z   yapım aşaması listesi mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+2026-12-11T06:17:56.5297772Z   yapım aşaması listesi mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+2026-12-11T06:17:56.5298029Z 
+2026-12-11T06:17:56.5300861Z GEÇERSİZ DENETİM (2.4.5 kararıyla; --legacy'de koşar — KARARLAR.md §8 C0): 1248 denetim, 30 senaryo — rastgele-ux18-1 26, rastgele-ux18-2 26, rastgele-ux18-3 52, rastgele-ux18-4 52, rastgele-ux18-5 52, rastgele-ux18-6 26, rastgele-ux18-7 52, rastgele-ux18-8 52, rastgele-ux18-9 26, rastgele-ux18-10 52, rastgele-ux18-11 52, rastgele-ux18-12 52, rastgele-ux18-13 26, rastgele-ux18-14 26, rastgele-ux18-15 26, rastgele-ux18-16 52, rastgele-ux18-17 52, rastgele-ux18-18 26, rastgele-ux18-19 52, rastgele-ux18-20 26, rastgele-ux18-21 52, rastgele-ux18-22 52, rastgele-ux18-23 26, rastgele-ux18-24 52, rastgele-ux18-25 52, rastgele-ux18-26 52, rastgele-ux18-27 52, rastgele-ux18-28 26, rastgele-ux18-29 26, rastgele-ux18-30 52
+2026-12-11T06:17:56.5302625Z 
+2026-12-11T06:17:56.5303018Z ATLANAN (2.4.5 kararıyla geçersiz — --legacy ile koşar): 0
+2026-12-11T06:17:56.5303228Z 
+2026-12-11T06:17:56.5303845Z 2.5.0 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §13; 2.4.9 kâhinine göre): 80036 denetim, 60 senaryo · programla farkların 17'i bu sınıfta, 0'i SINIF DIŞI
+2026-12-11T06:17:56.5304261Z 
+2026-12-11T06:17:56.5304563Z program özelliği yok — Gider Ödemesi (GÖ) (se2-rapor.md §1): 0 adım, 0 senaryo
+2026-12-11T06:17:56.5304817Z 
+2026-12-11T06:17:56.5306190Z ÖZET [2.5.0]: 60 senaryo, 175318 denetim, 17 fark (BULGU 17), 0 bilinen sınır (BILINEN.json; başarısız sayılmaz), 0 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: yok; 0 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmalı), 0 okuma hatası, 0 yakalanmayan mutasyon, 0 atlanan senaryo. Ham çıktı: /tmp/kahin-cari-e4tcFn
+2026-12-11T06:17:56.5307252Z 175301/175318 denetim geçti
+2026-12-11T06:17:56.5582320Z 
+2026-12-11T06:17:56.5582971Z [kanit] başarısız testler (17):
+2026-12-11T06:17:56.5584953Z   ✖ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k2:takvim:hareket:s014: program {"amount":24434,"cari":"S","days":-94,"direction":"in","dueDate":"2026-03-28","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 4","state":"overdue"} · kâhin {"amount":24434,"cari":"S","days":-94,"direction":"in
+2026-12-11T06:17:56.5587271Z   ✖ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:s007: program {"amount":136203,"cari":"S","days":-111,"direction":"in","dueDate":"2026-03-11","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 14","state":"overdue"} · kâhin {"amount":136203,"cari":"S","days":-111,"direction
+2026-12-11T06:17:56.5588974Z   ✖ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k2:takvim:hareket:s011: program {"amount":18329,"cari":"S","days":-108,"direction":"in","dueDate":"2026-03-14","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 17","state":"overdue"} · kâhin {"amount":18329,"cari":"S","days":-108,"direction":
+2026-12-11T06:17:56.5591831Z   ✖ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k3:takvim:hareket:s025: program {"amount":34458,"cari":"S","days":-94,"direction":"in","dueDate":"2026-03-28","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 21","state":"overdue"} · kâhin {"amount":34458,"cari":"S","days":-94,"direction":"i
+2026-12-11T06:17:56.5593449Z   ✖ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k5:takvim:hareket:s045: program {"amount":110018,"cari":"S","days":-70,"direction":"in","dueDate":"2026-04-21","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 21","state":"overdue"} · kâhin {"amount":110018,"cari":"S","days":-70,"direction":
+2026-12-11T06:17:56.5595175Z   ✖ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k3:takvim:hareket:s012: program {"amount":29673,"cari":"S","days":-105,"direction":"in","dueDate":"2026-03-17","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 22","state":"overdue"} · kâhin {"amount":29673,"cari":"S","days":-105,"direction":
+2026-12-11T06:17:56.5596793Z   ✖ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k3:takvim:hareket:s021: program {"amount":240258,"cari":"S","days":-96,"direction":"in","dueDate":"2026-03-26","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 22","state":"overdue"} · kâhin {"amount":240258,"cari":"S","days":-96,"direction":
+2026-12-11T06:17:56.5598342Z   ✖ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k3:takvim:hareket:s023: program {"amount":206937,"cari":"S","days":-90,"direction":"in","dueDate":"2026-04-01","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 22","state":"overdue"} · kâhin {"amount":206937,"cari":"S","days":-90,"direction":
+2026-12-11T06:17:56.5600124Z   ✖ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k3:takvim:hareket:s028: program {"amount":64699,"cari":"S","days":-87,"direction":"in","dueDate":"2026-04-04","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 22","state":"overdue"} · kâhin {"amount":64699,"cari":"S","days":-87,"direction":"i
+2026-12-11T06:17:56.5601677Z   ✖ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k4:takvim:hareket:s023: program {"amount":151258,"cari":"S","days":-90,"direction":"in","dueDate":"2026-04-01","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 22","state":"overdue"} · kâhin {"amount":151258,"cari":"S","days":-90,"direction":
+2026-12-11T06:17:56.5603200Z   ✖ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k4:takvim:hareket:s028: program {"amount":64699,"cari":"S","days":-87,"direction":"in","dueDate":"2026-04-04","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 22","state":"overdue"} · kâhin {"amount":64699,"cari":"S","days":-87,"direction":"i
+2026-12-11T06:17:56.5604727Z   ✖ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k5:takvim:hareket:s047: program {"amount":141918,"cari":"S","days":-53,"direction":"in","dueDate":"2026-05-08","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 23","state":"overdue"} · kâhin {"amount":141918,"cari":"S","days":-53,"direction":
+2026-12-11T06:17:56.5606266Z   ✖ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k2:takvim:hareket:s016: program {"amount":85510,"cari":"S","days":-108,"direction":"in","dueDate":"2026-03-14","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 24","state":"overdue"} · kâhin {"amount":85510,"cari":"S","days":-108,"direction":
+2026-12-11T06:17:56.5607787Z   ✖ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k5:takvim:hareket:s046: program {"amount":15873,"cari":"S","days":-72,"direction":"in","dueDate":"2026-04-19","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 24","state":"overdue"} · kâhin {"amount":15873,"cari":"S","days":-72,"direction":"i
+2026-12-11T06:17:56.5609530Z   ✖ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k5:takvim:hareket:s048: program {"amount":85194,"cari":"S","days":-71,"direction":"in","dueDate":"2026-04-20","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 24","state":"overdue"} · kâhin {"amount":85194,"cari":"S","days":-71,"direction":"i
+2026-12-11T06:17:56.5611064Z   ✖ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k6:takvim:hareket:s046: program {"amount":15873,"cari":"S","days":-72,"direction":"in","dueDate":"2026-04-19","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 24","state":"overdue"} · kâhin {"amount":15873,"cari":"S","days":-72,"direction":"i
+2026-12-11T06:17:56.5612734Z   ✖ [BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k6:takvim:hareket:s057: program {"amount":19523,"cari":"S","days":-55,"direction":"in","dueDate":"2026-05-06","label":"Tahsil Edilecek Borç","person":"Rastgele Sigma Tedarik 24","state":"overdue"} · kâhin {"amount":19523,"cari":"S","days":-55,"direction":"i
+2026-12-11T06:17:56.5613543Z 
+2026-12-11T06:17:56.5614330Z [kanit] kahin-cari-tohum1-30-islem120: BAŞARISIZ (çıkış 1; 17 başarısız, 0 iptal) · çıkış 1 · 175301/175318 geçti, 17 başarısız, 0 iptal, 0 atlanan · commit 93bd20b · linux 7.0.0-1020-azure x64 · Node v24.22.3
+2026-12-11T06:17:56.5636364Z ##[error]Process completed with exit code 1.
+2026-12-11T06:17:56.5702140Z ##[group]Run actions/upload-artifact@v4
+2026-12-11T06:17:56.5702399Z with:
+2026-12-11T06:17:56.5702571Z   name: kanit-kahin-cari
+2026-12-11T06:17:56.5702769Z   path: kanit-cikti/
+2026-12-11T06:17:56.5702958Z   if-no-files-found: warn
+2026-12-11T06:17:56.5703157Z   compression-level: 6
+2026-12-11T06:17:56.5703346Z   overwrite: false
+2026-12-11T06:17:56.5703542Z   include-hidden-files: false
+2026-12-11T06:17:56.5703745Z env:
+2026-12-11T06:17:56.5703907Z   MUTABAKAT_ISLEM: 5000
+2026-12-11T06:17:56.5704097Z   GUVENILIRLIK_ISLEM: 10000
+2026-12-11T06:17:56.5704296Z   KANIT_DIR: kanit-cikti
+2026-12-11T06:17:56.5704482Z ##[endgroup]
+2026-12-11T06:17:56.7060278Z (node:3281) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T06:17:56.7061326Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T06:17:56.7151725Z With the provided path, there will be 2 files uploaded
+2026-12-11T06:17:56.7155052Z Artifact name is valid!
+2026-12-11T06:17:56.7155773Z Root directory input is valid!
+2026-12-11T06:17:56.9633695Z Beginning upload of artifact content to blob storage
+2026-12-11T06:17:56.9920942Z (node:3281) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T06:17:57.2036996Z Uploaded bytes 23021
+2026-12-11T06:17:57.2550346Z Finished uploading artifact content to blob storage!
+2026-12-11T06:17:57.2551412Z SHA256 digest of uploaded artifact zip is 3435057e0581e0b473f8ee9d46314b5c860b6dfce058144597d0d5b353a91da2
+2026-12-11T06:17:57.2552395Z Finalizing artifact upload
+2026-12-11T06:17:57.6106085Z Artifact kanit-kahin-cari.zip successfully finalized. Artifact ID 16492766213
+2026-12-11T06:17:57.6107050Z Artifact kanit-kahin-cari has been successfully uploaded! Final size is 23021 bytes. Artifact ID is 16492766213
+2026-12-11T06:17:57.6112879Z Artifact download URL: https://github.com/ceougur/ofis---y-netimi/actions/runs/48721727543/artifacts/16492766213
+2026-12-11T06:17:57.6298289Z Post job cleanup.
+2026-12-11T06:17:57.6969614Z [command]/usr/bin/git version
+2026-12-11T06:17:57.7006152Z git version 2.56.1
+2026-12-11T06:17:57.7040316Z Temporarily overriding HOME='/home/runner/work/_temp/fcea0682-3756-4d9b-af33-21fa7d0de6b3' before making global git config changes
+2026-12-11T06:17:57.7041755Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T06:17:57.7044779Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ofis---y-netimi/ofis---y-netimi
+2026-12-11T06:17:57.7081864Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T06:17:57.7111981Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T06:17:57.7449678Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T06:17:57.7482211Z http.https://github.com/.extraheader
+2026-12-11T06:17:57.7491796Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T06:17:57.7529727Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T06:17:57.7863102Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T06:17:57.7894667Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T06:17:57.8346748Z Cleaning up orphan processes
+2026-12-11T06:17:57.8652296Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
