@@ -1,0 +1,469 @@
+{
+ "k1:cari:A7:deleteBlock": "Bu carinin 2 cari hareketi, 1 stok hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:A8:deleteBlock": "Bu carinin 2 cari hareketi, 1 stok hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:R1:deleteBlock": "Bu carinin 2 cari hareketi ve 2 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:R2:deleteBlock": "Bu carinin 2 cari hareketi ve 2 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:R3:deleteBlock": "Bu carinin 2 cari hareketi ve 2 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Q7:deleteBlock": "Bu carinin 1 cari hareketi, 1 stok hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Q8:deleteBlock": "Bu carinin 1 cari hareketi, 1 stok hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Q9:deleteBlock": "Bu carinin 1 cari hareketi, 1 stok hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:kart:KA7": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    100
+   ]
+  ]
+ },
+ "k1:kart:KA8": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    300
+   ]
+  ]
+ },
+ "k1:kart:KQ7": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-06-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-07-01",
+    null,
+    300,
+    300
+   ]
+  ]
+ },
+ "k1:kart:KQ8": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-06-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-07-01",
+    null,
+    300,
+    300
+   ]
+  ]
+ },
+ "k1:kart:KQ9": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-06-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-07-01",
+    null,
+    300,
+    300
+   ]
+  ]
+ },
+ "k1:kart:KR1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 1000,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    500,
+    500
+   ],
+   [
+    "2026-05-01",
+    null,
+    500,
+    500
+   ]
+  ]
+ },
+ "k1:kart:KR1B": {
+  "status": "active",
+  "closedAt": null,
+  "total": 200,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-07-01",
+    null,
+    200,
+    200
+   ]
+  ]
+ },
+ "k1:kart:KR2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 1000,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    500,
+    400
+   ],
+   [
+    "2026-05-01",
+    null,
+    500,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KR2B": {
+  "status": "active",
+  "closedAt": null,
+  "total": 200,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-07-01",
+    null,
+    200,
+    200
+   ]
+  ]
+ },
+ "k1:kart:KR3": {
+  "status": "active",
+  "closedAt": null,
+  "total": 1000,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    500,
+    500
+   ],
+   [
+    "2026-05-01",
+    null,
+    500,
+    500
+   ]
+  ]
+ },
+ "k1:kart:KR3B": {
+  "status": "active",
+  "closedAt": null,
+  "total": 200,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-07-01",
+    null,
+    200,
+    200
+   ]
+  ]
+ },
+ "k1:takvim": [
+  {
+   "id": "plan|plan-cd09aae2-ae64-41df-b8b7-b93d317f8de4|item-d77feb6f-4f89-4680-b308-a574402fe678",
+   "source": "plan",
+   "planId": "plan-cd09aae2-ae64-41df-b8b7-b93d317f8de4",
+   "itemId": "item-d77feb6f-4f89-4680-b308-a574402fe678",
+   "person": "Rana Örnek Aşan Yanıtsız",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-04-01",
+   "dueText": "01.04.2026",
+   "amount": 100,
+   "partial": true,
+   "days": -75,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-d2aae907-ea96-4a30-a5aa-aef2a3776589",
+   "accountRef": "4",
+   "refNo": "8"
+  },
+  {
+   "id": "plan|plan-cd09aae2-ae64-41df-b8b7-b93d317f8de4|item-79d5cf8d-7510-4ea4-b2c6-0d04d9cfc198",
+   "source": "plan",
+   "planId": "plan-cd09aae2-ae64-41df-b8b7-b93d317f8de4",
+   "itemId": "item-79d5cf8d-7510-4ea4-b2c6-0d04d9cfc198",
+   "person": "Rana Örnek Aşan Yanıtsız",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "2. taksit",
+   "kind": "date",
+   "dueDate": "2026-05-01",
+   "dueText": "01.05.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -45,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-d2aae907-ea96-4a30-a5aa-aef2a3776589",
+   "accountRef": "4",
+   "refNo": "8"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-cd09aae2-ae64-41df-b8b7-b93d317f8de4|item-d77feb6f-4f89-4680-b308-a574402fe678",
+    "source": "plan",
+    "planId": "plan-cd09aae2-ae64-41df-b8b7-b93d317f8de4",
+    "itemId": "item-d77feb6f-4f89-4680-b308-a574402fe678",
+    "person": "Rana Örnek Aşan Yanıtsız",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-04-01",
+    "dueText": "01.04.2026",
+    "amount": 100,
+    "partial": true,
+    "days": -75,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-d2aae907-ea96-4a30-a5aa-aef2a3776589",
+    "accountRef": "4",
+    "refNo": "8"
+   },
+   {
+    "id": "plan|plan-cd09aae2-ae64-41df-b8b7-b93d317f8de4|item-79d5cf8d-7510-4ea4-b2c6-0d04d9cfc198",
+    "source": "plan",
+    "planId": "plan-cd09aae2-ae64-41df-b8b7-b93d317f8de4",
+    "itemId": "item-79d5cf8d-7510-4ea4-b2c6-0d04d9cfc198",
+    "person": "Rana Örnek Aşan Yanıtsız",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "2. taksit",
+    "kind": "date",
+    "dueDate": "2026-05-01",
+    "dueText": "01.05.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -45,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-d2aae907-ea96-4a30-a5aa-aef2a3776589",
+    "accountRef": "4",
+    "refNo": "8"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-04-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "1. taksit (kalan)",
+   "party": "Rana Örnek Aşan Yanıtsız",
+   "ref": {
+    "type": "plan",
+    "id": "plan-cd09aae2-ae64-41df-b8b7-b93d317f8de4"
+   },
+   "seq": 1,
+   "fullAmount": 500,
+   "partial": true,
+   "phone": "",
+   "refNo": "8",
+   "accountId": "account-d2aae907-ea96-4a30-a5aa-aef2a3776589",
+   "accountName": "Rana Örnek Aşan Yanıtsız",
+   "detail": "Kart 8",
+   "days": -75,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 500,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Rana Örnek Aşan Yanıtsız",
+   "ref": {
+    "type": "plan",
+    "id": "plan-cd09aae2-ae64-41df-b8b7-b93d317f8de4"
+   },
+   "seq": 2,
+   "fullAmount": 500,
+   "partial": false,
+   "phone": "",
+   "refNo": "8",
+   "accountId": "account-d2aae907-ea96-4a30-a5aa-aef2a3776589",
+   "accountName": "Rana Örnek Aşan Yanıtsız",
+   "detail": "Kart 8",
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-30",
+   "direction": "in",
+   "amount": 400,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ata İade Sonra Ret",
+   "phone": "",
+   "detail": "a7z · Kayıt 01.03.2026 · 500,00 TL · kalan",
+   "id": "account|aentry-f7cc7194-7b10-47f6-8cee-61840edb4273",
+   "entryId": "aentry-f7cc7194-7b10-47f6-8cee-61840edb4273",
+   "ref": {
+    "type": "account",
+    "id": "account-6ca4ab1d-221a-4fff-9ccb-68f9ee6bf1c8",
+    "entryId": "aentry-f7cc7194-7b10-47f6-8cee-61840edb4273"
+   },
+   "days": 15,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-06-30",
+   "direction": "in",
+   "amount": 400,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ata İade Sonra Ret",
+   "phone": "",
+   "detail": "a7z · Kayıt 01.03.2026 · 500,00 TL · kalan",
+   "id": "account|aentry-f7cc7194-7b10-47f6-8cee-61840edb4273",
+   "entryId": "aentry-f7cc7194-7b10-47f6-8cee-61840edb4273",
+   "ref": {
+    "type": "account",
+    "id": "account-6ca4ab1d-221a-4fff-9ccb-68f9ee6bf1c8",
+    "entryId": "aentry-f7cc7194-7b10-47f6-8cee-61840edb4273"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 15
+   },
+   "balance": 10201
+  },
+  {
+   "date": "2026-04-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "1. taksit (kalan)",
+   "party": "Rana Örnek Aşan Yanıtsız",
+   "ref": {
+    "type": "plan",
+    "id": "plan-cd09aae2-ae64-41df-b8b7-b93d317f8de4"
+   },
+   "seq": 1,
+   "fullAmount": 500,
+   "partial": true,
+   "phone": "",
+   "refNo": "8",
+   "accountId": "account-d2aae907-ea96-4a30-a5aa-aef2a3776589",
+   "accountName": "Rana Örnek Aşan Yanıtsız"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 500,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Rana Örnek Aşan Yanıtsız",
+   "ref": {
+    "type": "plan",
+    "id": "plan-cd09aae2-ae64-41df-b8b7-b93d317f8de4"
+   },
+   "seq": 2,
+   "fullAmount": 500,
+   "partial": false,
+   "phone": "",
+   "refNo": "8",
+   "accountId": "account-d2aae907-ea96-4a30-a5aa-aef2a3776589",
+   "accountName": "Rana Örnek Aşan Yanıtsız"
+  }
+ ]
+}

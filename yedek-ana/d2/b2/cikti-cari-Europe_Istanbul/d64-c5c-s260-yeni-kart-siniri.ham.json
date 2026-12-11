@@ -1,0 +1,656 @@
+{
+ "k1:cari:SA:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:SB:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:SD:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:SAF": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:SBF": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:SDF": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:SAF2": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:SBF2": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:SDF2": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-34db0c43-4807-474f-b3c4-b64fd001c9d3",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000006",
+   "displayNo": "FIS2026000000006",
+   "internalNumber": false,
+   "ettn": "adaf9348-600d-46ce-bf7a-b56e1845d989",
+   "issueDate": "2026-09-10",
+   "issueTime": "09:00",
+   "accountId": "account-1322f951-b920-4759-a845-63009665732b",
+   "accountName": "Sedat Tam Ödedi",
+   "accountRef": "3",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 600,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 600,
+   "tryNet": 600,
+   "tryVat": 0,
+   "tryPayable": 600,
+   "dueDate": "2026-09-10",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-12-05T06:00:00.475Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 0,
+   "open": 600,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:kart:KSA": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-11-01",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-12-01",
+    null,
+    200,
+    100
+   ],
+   [
+    "2027-01-01",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KSB": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-11-01",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-12-01",
+    null,
+    200,
+    100
+   ],
+   [
+    "2027-01-01",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KSD": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-11-01",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-12-01",
+    null,
+    200,
+    200
+   ],
+   [
+    "2027-01-01",
+    null,
+    200,
+    200
+   ]
+  ]
+ },
+ "k1:takvim": [
+  {
+   "id": "plan|plan-0edeb99a-09a4-419b-aa27-3dee461b5043|item-11151a18-b581-4fde-91f1-24a205098b85",
+   "source": "plan",
+   "planId": "plan-0edeb99a-09a4-419b-aa27-3dee461b5043",
+   "itemId": "item-11151a18-b581-4fde-91f1-24a205098b85",
+   "person": "Sabri Örnek",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "2. taksit",
+   "kind": "date",
+   "dueDate": "2026-12-01",
+   "dueText": "01.12.2026",
+   "amount": 100,
+   "partial": true,
+   "days": -4,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-85c86985-d7dc-4625-9455-16cca938379c",
+   "accountRef": "1",
+   "refNo": "1"
+  },
+  {
+   "id": "plan|plan-6e01c4f3-048b-4ad6-b91c-d963a9b0e007|item-435b5689-08c5-40ca-bfad-8eea794aff42",
+   "source": "plan",
+   "planId": "plan-6e01c4f3-048b-4ad6-b91c-d963a9b0e007",
+   "itemId": "item-435b5689-08c5-40ca-bfad-8eea794aff42",
+   "person": "Seda Aşan",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "2. taksit",
+   "kind": "date",
+   "dueDate": "2026-12-01",
+   "dueText": "01.12.2026",
+   "amount": 100,
+   "partial": true,
+   "days": -4,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-65aac578-e9fd-446b-9432-2c064ae18787",
+   "accountRef": "2",
+   "refNo": "2"
+  },
+  {
+   "id": "invoice|invoice-152c2e61-7f89-4ce7-83e5-a2dc3f7c4974",
+   "source": "invoice",
+   "invoiceId": "invoice-152c2e61-7f89-4ce7-83e5-a2dc3f7c4974",
+   "direction": "in",
+   "person": "Sabri Örnek",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000004",
+   "kind": "date",
+   "dueDate": "2026-09-10",
+   "dueText": "10.09.2026",
+   "amount": 600,
+   "partial": false,
+   "days": -86,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-6f48e1d7-d13f-4108-bca5-28caba6cbb38",
+   "source": "invoice",
+   "invoiceId": "invoice-6f48e1d7-d13f-4108-bca5-28caba6cbb38",
+   "direction": "in",
+   "person": "Seda Aşan",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000005",
+   "kind": "date",
+   "dueDate": "2026-09-10",
+   "dueText": "10.09.2026",
+   "amount": 600,
+   "partial": false,
+   "days": -86,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-34db0c43-4807-474f-b3c4-b64fd001c9d3",
+   "source": "invoice",
+   "invoiceId": "invoice-34db0c43-4807-474f-b3c4-b64fd001c9d3",
+   "direction": "in",
+   "person": "Sedat Tam Ödedi",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000006",
+   "kind": "date",
+   "dueDate": "2026-09-10",
+   "dueText": "10.09.2026",
+   "amount": 600,
+   "partial": false,
+   "days": -86,
+   "state": "overdue"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-0edeb99a-09a4-419b-aa27-3dee461b5043|item-11151a18-b581-4fde-91f1-24a205098b85",
+    "source": "plan",
+    "planId": "plan-0edeb99a-09a4-419b-aa27-3dee461b5043",
+    "itemId": "item-11151a18-b581-4fde-91f1-24a205098b85",
+    "person": "Sabri Örnek",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "2. taksit",
+    "kind": "date",
+    "dueDate": "2026-12-01",
+    "dueText": "01.12.2026",
+    "amount": 100,
+    "partial": true,
+    "days": -4,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-85c86985-d7dc-4625-9455-16cca938379c",
+    "accountRef": "1",
+    "refNo": "1"
+   },
+   {
+    "id": "plan|plan-6e01c4f3-048b-4ad6-b91c-d963a9b0e007|item-435b5689-08c5-40ca-bfad-8eea794aff42",
+    "source": "plan",
+    "planId": "plan-6e01c4f3-048b-4ad6-b91c-d963a9b0e007",
+    "itemId": "item-435b5689-08c5-40ca-bfad-8eea794aff42",
+    "person": "Seda Aşan",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "2. taksit",
+    "kind": "date",
+    "dueDate": "2026-12-01",
+    "dueText": "01.12.2026",
+    "amount": 100,
+    "partial": true,
+    "days": -4,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-65aac578-e9fd-446b-9432-2c064ae18787",
+    "accountRef": "2",
+    "refNo": "2"
+   },
+   {
+    "id": "invoice|invoice-152c2e61-7f89-4ce7-83e5-a2dc3f7c4974",
+    "source": "invoice",
+    "invoiceId": "invoice-152c2e61-7f89-4ce7-83e5-a2dc3f7c4974",
+    "direction": "in",
+    "person": "Sabri Örnek",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000004",
+    "kind": "date",
+    "dueDate": "2026-09-10",
+    "dueText": "10.09.2026",
+    "amount": 600,
+    "partial": false,
+    "days": -86,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-6f48e1d7-d13f-4108-bca5-28caba6cbb38",
+    "source": "invoice",
+    "invoiceId": "invoice-6f48e1d7-d13f-4108-bca5-28caba6cbb38",
+    "direction": "in",
+    "person": "Seda Aşan",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000005",
+    "kind": "date",
+    "dueDate": "2026-09-10",
+    "dueText": "10.09.2026",
+    "amount": 600,
+    "partial": false,
+    "days": -86,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-34db0c43-4807-474f-b3c4-b64fd001c9d3",
+    "source": "invoice",
+    "invoiceId": "invoice-34db0c43-4807-474f-b3c4-b64fd001c9d3",
+    "direction": "in",
+    "person": "Sedat Tam Ödedi",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000006",
+    "kind": "date",
+    "dueDate": "2026-09-10",
+    "dueText": "10.09.2026",
+    "amount": 600,
+    "partial": false,
+    "days": -86,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-09-10",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "Sabri Örnek",
+   "phone": "",
+   "detail": "Fatura tarihi 10.09.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-152c2e61-7f89-4ce7-83e5-a2dc3f7c4974"
+   },
+   "days": -86,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-09-10",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005",
+   "party": "Seda Aşan",
+   "phone": "",
+   "detail": "Fatura tarihi 10.09.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-6f48e1d7-d13f-4108-bca5-28caba6cbb38"
+   },
+   "days": -86,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-09-10",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000006",
+   "party": "Sedat Tam Ödedi",
+   "phone": "",
+   "detail": "Fatura tarihi 10.09.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-34db0c43-4807-474f-b3c4-b64fd001c9d3"
+   },
+   "days": -86,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Sabri Örnek",
+   "ref": {
+    "type": "plan",
+    "id": "plan-0edeb99a-09a4-419b-aa27-3dee461b5043"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-85c86985-d7dc-4625-9455-16cca938379c",
+   "accountName": "Sabri Örnek",
+   "detail": "Kart 1",
+   "days": -4,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Seda Aşan",
+   "ref": {
+    "type": "plan",
+    "id": "plan-6e01c4f3-048b-4ad6-b91c-d963a9b0e007"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-65aac578-e9fd-446b-9432-2c064ae18787",
+   "accountName": "Seda Aşan",
+   "detail": "Kart 2",
+   "days": -4,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Sabri Örnek",
+   "ref": {
+    "type": "plan",
+    "id": "plan-0edeb99a-09a4-419b-aa27-3dee461b5043"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-85c86985-d7dc-4625-9455-16cca938379c",
+   "accountName": "Sabri Örnek",
+   "detail": "Kart 1",
+   "days": 27,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-01-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Seda Aşan",
+   "ref": {
+    "type": "plan",
+    "id": "plan-6e01c4f3-048b-4ad6-b91c-d963a9b0e007"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-65aac578-e9fd-446b-9432-2c064ae18787",
+   "accountName": "Seda Aşan",
+   "detail": "Kart 2",
+   "days": 27,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2027-01-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Sabri Örnek",
+   "ref": {
+    "type": "plan",
+    "id": "plan-0edeb99a-09a4-419b-aa27-3dee461b5043"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-85c86985-d7dc-4625-9455-16cca938379c",
+   "accountName": "Sabri Örnek",
+   "balance": 4300
+  },
+  {
+   "date": "2027-01-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Seda Aşan",
+   "ref": {
+    "type": "plan",
+    "id": "plan-6e01c4f3-048b-4ad6-b91c-d963a9b0e007"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-65aac578-e9fd-446b-9432-2c064ae18787",
+   "accountName": "Seda Aşan",
+   "balance": 4500
+  },
+  {
+   "date": "2026-09-10",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "Sabri Örnek",
+   "phone": "",
+   "detail": "Fatura tarihi 10.09.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-152c2e61-7f89-4ce7-83e5-a2dc3f7c4974"
+   }
+  },
+  {
+   "date": "2026-09-10",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005",
+   "party": "Seda Aşan",
+   "phone": "",
+   "detail": "Fatura tarihi 10.09.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-6f48e1d7-d13f-4108-bca5-28caba6cbb38"
+   }
+  },
+  {
+   "date": "2026-09-10",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000006",
+   "party": "Sedat Tam Ödedi",
+   "phone": "",
+   "detail": "Fatura tarihi 10.09.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-34db0c43-4807-474f-b3c4-b64fd001c9d3"
+   }
+  },
+  {
+   "date": "2026-12-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Sabri Örnek",
+   "ref": {
+    "type": "plan",
+    "id": "plan-0edeb99a-09a4-419b-aa27-3dee461b5043"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-85c86985-d7dc-4625-9455-16cca938379c",
+   "accountName": "Sabri Örnek"
+  },
+  {
+   "date": "2026-12-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Seda Aşan",
+   "ref": {
+    "type": "plan",
+    "id": "plan-6e01c4f3-048b-4ad6-b91c-d963a9b0e007"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-65aac578-e9fd-446b-9432-2c064ae18787",
+   "accountName": "Seda Aşan"
+  }
+ ]
+}

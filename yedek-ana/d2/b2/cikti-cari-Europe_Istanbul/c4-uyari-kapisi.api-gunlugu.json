@@ -1,0 +1,322 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/dataset/stage",
+  "body": {
+   "kind": "excel",
+   "fileName": "c4-uyari-kapisi.xlsx",
+   "sheets": [
+    {
+     "name": "Takip",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Tutar",
+       "Son Ödeme",
+       "Duruşma Tarihi",
+       "Sözleşme Bitiş",
+       "İcra Son Tarihi"
+      ],
+      [
+       "2026/1",
+       "Kemal Kaya",
+       "",
+       "2.000,00 ₺",
+       "17.06.2026",
+       "19.06.2026",
+       "20.06.2026",
+       "21.06.2026"
+      ],
+      [
+       "2026/3",
+       "Nail Er",
+       "",
+       "1.500,00 ₺",
+       "12.06.2026",
+       "16.06.2026",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "name": "Sözler",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Söz Tarihi",
+       "Söz Tutarı"
+      ],
+      [
+       "2026/2",
+       "Leyla Ak",
+       "16.06.2026",
+       "300,00 ₺"
+      ]
+     ]
+    },
+    {
+     "name": "Aidat",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Aidat",
+       "Son Ödeme"
+      ],
+      [
+       "2026/4",
+       "Mert Ay",
+       "",
+       "800,00 ₺",
+       "18.06.2026"
+      ]
+     ]
+    }
+   ]
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/dataset/commit",
+  "body": {
+   "stageId": "stage-77380ad8-2282-42f3-8c21-20696d38c95b",
+   "mode": "replace"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/from-table",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Nail Er",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-06-01",
+   "caseKey": "2026/3",
+   "caseTitle": "Nail Er"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Ali Alıcı",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-05-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-29805e46-efaf-4e5a-930d-cdd0149b87f2",
+     "qty": 1,
+     "unitPrice": "400,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-55ed65b9-2c40-472e-b95a-63c180a451f1",
+   "issueDate": "2026-06-05",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/cheques",
+  "body": {
+   "direction": "in",
+   "instrument": "cheque",
+   "accountId": "account-55ed65b9-2c40-472e-b95a-63c180a451f1",
+   "amount": "100,00",
+   "issueDate": "2026-06-14",
+   "dueDate": "2026-06-14",
+   "serialNo": "KH-1",
+   "bank": "Ziraat"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Tuna Tedarik",
+   "type": "supplier",
+   "phone": "",
+   "registeredOn": "2026-05-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "purchase",
+   "scenario": "expense_purchase",
+   "lines": [
+    {
+     "name": "Kâhin Gideri",
+     "qty": 1,
+     "unitPrice": "150,00",
+     "vatRate": 0,
+     "expenseCode": "general"
+    }
+   ],
+   "number": "KH-A2",
+   "accountId": "account-a6759ad0-ed01-42c9-80d3-365a58169c33",
+   "issueDate": "2026-06-06",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-ec34024f-c2fd-4069-b2d5-a55f51d0770a",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-55ed65b9-2c40-472e-b95a-63c180a451f1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-a6759ad0-ed01-42c9-80d3-365a58169c33",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-4d249d6d-2795-41c2-93ce-a72b2870caf5",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-ac907579-3bc1-466c-ab9d-35ea28a01e83",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-15&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1&table=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ }
+]

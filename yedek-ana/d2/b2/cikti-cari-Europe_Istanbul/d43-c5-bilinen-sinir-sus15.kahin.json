@@ -1,0 +1,692 @@
+{
+ "ad": "d43-c5-bilinen-sinir-sus15",
+ "belirsiz": [
+  "k1: cari U2 satış faturalarının belge açığı tanımsız (2.5.0 §26 Y15-12): kart KU2 tahsilatının fazlası — fatura listesi ↔ kuyruk — BİLİNEN SINIR (kullanıcı kararı S141 = C) S141",
+  "k1: cari U3 net görünüm tanımsız (2.5.0 C16.2): karşı yönlü kalemler + taksit kartı — net görünüm kâhinin tanım alanı dışında",
+  "k1: cari U3 gecikmiş tutarı tanımsız (2.5.0 C16.4): net kuyruk kurulamıyor (karşı yönlü kalem / açık satır; yalın değil ya da okumalar ayrışıyor)",
+  "k1: cari U4 gecikmiş tutarı tanımsız (2.5.0 §26 Y15-16): vadesi gelmemiş, Ödeme Sözü günü geçmiş açık borç (u4x) — 'gecikmiş' cari tarafında vadeden, takvim tarafında sözden — BİLİNEN SINIR (kullanıcı kararı S149 = C) S149",
+  "k1: cari U6 gecikmiş tutarı tanımsız (2.5.0 §26 Y15-16): vadesi gelmemiş, Ödeme Sözü günü geçmiş açık borç (u6x) — 'gecikmiş' cari tarafında vadeden, takvim tarafında sözden — BİLİNEN SINIR (kullanıcı kararı S149 = C) S149",
+  "k1: kart KU3 göstergeleri kısmen tanımsız (2.5.0 §26): Kalan yazılmadı (S143 = C) — BİLİNEN SINIR (kullanıcı kararı S143 = C) S143",
+  "k1: takvim kalemi u4x (cari U4) tanımsız (2.5.0 §26 Y15-16): vadesi gelmemiş, Ödeme Sözü günü geçmiş — BİLİNEN SINIR (kullanıcı kararı S149 = C) S149",
+  "k1: takvim kalemi u6x (cari U6) tanımsız (2.5.0 §26 Y15-16): vadesi gelmemiş, Ödeme Sözü günü geçmiş — BİLİNEN SINIR (kullanıcı kararı S149 = C) S149",
+  "k1: cari U4 takvim pencere toplamı tanımsız (2.5.0 §30 Y19-5 (3)): takvim kalemi S149 = C ile tanımsız — BİLİNEN SINIR (kullanıcı kararı S149 = C) S149",
+  "k1: cari U6 takvim pencere toplamı tanımsız (2.5.0 §30 Y19-5 (3)): takvim kalemi S149 = C ile tanımsız — BİLİNEN SINIR (kullanıcı kararı S149 = C) S149"
+ ],
+ "denetimler": {
+  "adim:cu1:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:cu2:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:cu3:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:cu4:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:cu5:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:cu6:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:cu7:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:ku1:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:ku2:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:ku3:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:u1k:durum": {
+   "b": "ok",
+   "e": "KULLANICI",
+   "k": "§28 Y17-2 S118 B: tutar kartın kendi kalanını aşıyor — 'Fazlasını Avans Yaz' → kayıt yazılır, aşan kısım avans (C13.4 (3) bağ fazlası)"
+  },
+  "adim:u1x:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:u2f:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:u2k:durum": {
+   "b": "ok",
+   "e": "KULLANICI",
+   "k": "§28 Y17-2 S118 B: tutar kartın kendi kalanını aşıyor — 'Fazlasını Avans Yaz' → kayıt yazılır, aşan kısım avans (C13.4 (3) bağ fazlası)"
+  },
+  "adim:u2x:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:u3a:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:u3x:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:u4x:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:u5x:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:u6x:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:u7x:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "k1:cari:U1:acikEsitBakiye": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "KS8.1 değişmezi Σ açık = bakiye (dağıtılmamış para yoksa)"
+  },
+  "k1:cari:U1:acikToplam": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "KS8.1: carinin açık kalemlerinin işaretli toplamı"
+  },
+  "k1:cari:U1:bakiye": {
+   "b": -10000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:U1:gecikmis": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)"
+  },
+  "k1:cari:U2:bakiye": {
+   "b": 40000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:U2:gecikmis": {
+   "b": 40000,
+   "e": "KULLANICI",
+   "k": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)"
+  },
+  "k1:cari:U3:bakiye": {
+   "b": 70000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:U4:acikEsitBakiye": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "KS8.1 değişmezi Σ açık = bakiye (dağıtılmamış para yoksa)"
+  },
+  "k1:cari:U4:acikToplam": {
+   "b": 15000,
+   "e": "BAŞ MİMAR",
+   "k": "KS8.1: carinin açık kalemlerinin işaretli toplamı"
+  },
+  "k1:cari:U4:bakiye": {
+   "b": 15000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:U5:acikEsitBakiye": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "KS8.1 değişmezi Σ açık = bakiye (dağıtılmamış para yoksa)"
+  },
+  "k1:cari:U5:acikToplam": {
+   "b": 15000,
+   "e": "BAŞ MİMAR",
+   "k": "KS8.1: carinin açık kalemlerinin işaretli toplamı"
+  },
+  "k1:cari:U5:bakiye": {
+   "b": 15000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:U5:gecikmis": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)"
+  },
+  "k1:cari:U6:acikEsitBakiye": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "KS8.1 değişmezi Σ açık = bakiye (dağıtılmamış para yoksa)"
+  },
+  "k1:cari:U6:acikToplam": {
+   "b": 15000,
+   "e": "BAŞ MİMAR",
+   "k": "KS8.1: carinin açık kalemlerinin işaretli toplamı"
+  },
+  "k1:cari:U6:bakiye": {
+   "b": 15000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:U7:acikEsitBakiye": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "KS8.1 değişmezi Σ açık = bakiye (dağıtılmamış para yoksa)"
+  },
+  "k1:cari:U7:acikToplam": {
+   "b": 15000,
+   "e": "BAŞ MİMAR",
+   "k": "KS8.1: carinin açık kalemlerinin işaretli toplamı"
+  },
+  "k1:cari:U7:bakiye": {
+   "b": 15000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:U7:gecikmis": {
+   "b": 15000,
+   "e": "KULLANICI",
+   "k": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)"
+  },
+  "k1:hareket:u1x:beklenen": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Beklenen Ödeme Tarihi (boş = yok)"
+  },
+  "k1:hareket:u1x:kalan": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
+  },
+  "k1:hareket:u1x:vade": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Vade Tarihi (boş = yok)"
+  },
+  "k1:hareket:u1x:var": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)"
+  },
+  "k1:hareket:u2x:beklenen": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Beklenen Ödeme Tarihi (boş = yok)"
+  },
+  "k1:hareket:u2x:kalan": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
+  },
+  "k1:hareket:u2x:vade": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Vade Tarihi (boş = yok)"
+  },
+  "k1:hareket:u2x:var": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)"
+  },
+  "k1:hareket:u3a:beklenen": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Beklenen Ödeme Tarihi (boş = yok)"
+  },
+  "k1:hareket:u3a:vade": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Vade Tarihi (boş = yok)"
+  },
+  "k1:hareket:u3a:var": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)"
+  },
+  "k1:hareket:u3x:beklenen": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Beklenen Ödeme Tarihi (boş = yok)"
+  },
+  "k1:hareket:u3x:vade": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Vade Tarihi (boş = yok)"
+  },
+  "k1:hareket:u3x:var": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)"
+  },
+  "k1:hareket:u4x:beklenen": {
+   "b": "2026-06-10",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Beklenen Ödeme Tarihi (boş = yok)"
+  },
+  "k1:hareket:u4x:kalan": {
+   "b": 15000,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
+  },
+  "k1:hareket:u4x:vade": {
+   "b": "2026-06-25",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Vade Tarihi (boş = yok)"
+  },
+  "k1:hareket:u4x:var": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)"
+  },
+  "k1:hareket:u5x:beklenen": {
+   "b": "2026-06-15",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Beklenen Ödeme Tarihi (boş = yok)"
+  },
+  "k1:hareket:u5x:kalan": {
+   "b": 15000,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
+  },
+  "k1:hareket:u5x:vade": {
+   "b": "2026-06-25",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Vade Tarihi (boş = yok)"
+  },
+  "k1:hareket:u5x:var": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)"
+  },
+  "k1:hareket:u6x:beklenen": {
+   "b": "2026-06-10",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Beklenen Ödeme Tarihi (boş = yok)"
+  },
+  "k1:hareket:u6x:kalan": {
+   "b": 15000,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
+  },
+  "k1:hareket:u6x:vade": {
+   "b": "2026-06-15",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Vade Tarihi (boş = yok)"
+  },
+  "k1:hareket:u6x:var": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)"
+  },
+  "k1:hareket:u7x:beklenen": {
+   "b": "2026-06-10",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Beklenen Ödeme Tarihi (boş = yok)"
+  },
+  "k1:hareket:u7x:kalan": {
+   "b": 15000,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
+  },
+  "k1:hareket:u7x:vade": {
+   "b": "2026-06-05",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Vade Tarihi (boş = yok)"
+  },
+  "k1:hareket:u7x:var": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)"
+  },
+  "k1:kart:KU1:kalan": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "C13.4 · §28 Y17-3 S154 B: 'Fazlasını Avans Yaz' ile kapanan kartta 'Tahsil Edilen' karttan alınan paranın tamamı"
+  },
+  "k1:kart:KU1:mevcutBorc": {
+   "b": true,
+   "e": "PLAN",
+   "k": "B1.4 mevcut borcu taksitlendir"
+  },
+  "k1:kart:KU1:odenen": {
+   "b": 110000,
+   "e": "KULLANICI",
+   "k": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §28 Y17-3 S154 B: 'Fazlasını Avans Yaz' ile kapanan kartta 'Tahsil Edilen' karttan alınan paranın tamamı"
+  },
+  "k1:kart:KU1:taksit1:odenen": {
+   "b": 50000,
+   "e": "KULLANICI",
+   "k": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §28 Y17-3 S154 B: 'Fazlasını Avans Yaz' ile kapanan kartta 'Tahsil Edilen' karttan alınan paranın tamamı"
+  },
+  "k1:kart:KU1:taksit2:odenen": {
+   "b": 50000,
+   "e": "KULLANICI",
+   "k": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §28 Y17-3 S154 B: 'Fazlasını Avans Yaz' ile kapanan kartta 'Tahsil Edilen' karttan alınan paranın tamamı"
+  },
+  "k1:kart:KU1:toplam": {
+   "b": 100000,
+   "e": "PLAN",
+   "k": "B1.3 kart tutarı = tablodaki kalan"
+  },
+  "k1:kart:KU1:var": {
+   "b": true,
+   "e": "PLAN",
+   "k": "B1.3 kart açıldı"
+  },
+  "k1:kart:KU2:kalan": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "C13.4 · §28 Y17-3 S154 B: 'Fazlasını Avans Yaz' ile kapanan kartta 'Tahsil Edilen' karttan alınan paranın tamamı"
+  },
+  "k1:kart:KU2:mevcutBorc": {
+   "b": true,
+   "e": "PLAN",
+   "k": "B1.4 mevcut borcu taksitlendir"
+  },
+  "k1:kart:KU2:odenen": {
+   "b": 60000,
+   "e": "KULLANICI",
+   "k": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §28 Y17-3 S154 B: 'Fazlasını Avans Yaz' ile kapanan kartta 'Tahsil Edilen' karttan alınan paranın tamamı"
+  },
+  "k1:kart:KU2:taksit1:odenen": {
+   "b": 20000,
+   "e": "KULLANICI",
+   "k": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §28 Y17-3 S154 B: 'Fazlasını Avans Yaz' ile kapanan kartta 'Tahsil Edilen' karttan alınan paranın tamamı"
+  },
+  "k1:kart:KU2:taksit2:odenen": {
+   "b": 20000,
+   "e": "KULLANICI",
+   "k": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §28 Y17-3 S154 B: 'Fazlasını Avans Yaz' ile kapanan kartta 'Tahsil Edilen' karttan alınan paranın tamamı"
+  },
+  "k1:kart:KU2:toplam": {
+   "b": 40000,
+   "e": "PLAN",
+   "k": "B1.3 kart tutarı = tablodaki kalan"
+  },
+  "k1:kart:KU2:var": {
+   "b": true,
+   "e": "PLAN",
+   "k": "B1.3 kart açıldı"
+  },
+  "k1:kart:KU3:mevcutBorc": {
+   "b": true,
+   "e": "PLAN",
+   "k": "B1.4 mevcut borcu taksitlendir"
+  },
+  "k1:kart:KU3:odenen": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50)"
+  },
+  "k1:kart:KU3:taksit1:odenen": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat"
+  },
+  "k1:kart:KU3:taksit2:odenen": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat"
+  },
+  "k1:kart:KU3:taksit3:odenen": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat"
+  },
+  "k1:kart:KU3:toplam": {
+   "b": 90000,
+   "e": "PLAN",
+   "k": "B1.3 kart tutarı = tablodaki kalan"
+  },
+  "k1:kart:KU3:var": {
+   "b": true,
+   "e": "PLAN",
+   "k": "B1.3 kart açıldı"
+  },
+  "k1:kasa": {
+   "b": 170000,
+   "e": "KULLANICI",
+   "k": "B1.2 Kasa değişmez / tahsilatlar Kasa'da"
+  },
+  "k1:kasaRapor:cikis": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)"
+  },
+  "k1:kasaRapor:giris": {
+   "b": 170000,
+   "e": "KULLANICI",
+   "k": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)"
+  },
+  "k1:nakit:kasaSutunu": {
+   "b": "yok",
+   "e": "BAŞ MİMAR",
+   "k": "KS4 madde 5: Tablodaki Nakit Akışı'nda Kasa sütunu yok"
+  },
+  "k1:projeksiyon:cariToplam:U4": {
+   "b": 15000,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin projeksiyon kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:projeksiyon:cariToplam:U5": {
+   "b": 15000,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin projeksiyon kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:projeksiyon:cariToplam:U6": {
+   "b": 15000,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin projeksiyon kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:projeksiyon:cariToplam:U7": {
+   "b": 15000,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin projeksiyon kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:projeksiyon:hareket:u1x": {
+   "b": "yok",
+   "e": "BAŞ MİMAR",
+   "k": "KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan − Mevcut Borç kartının açık kapsamı, K6.5 (1) bir kez; pencere bugün → +30, gecikenler dahil)"
+  },
+  "k1:projeksiyon:hareket:u2x": {
+   "b": "yok",
+   "e": "BAŞ MİMAR",
+   "k": "KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan − Mevcut Borç kartının açık kapsamı, K6.5 (1) bir kez; pencere bugün → +30, gecikenler dahil)"
+  },
+  "k1:projeksiyon:hareket:u4x": {
+   "b": {
+    "amount": 15000,
+    "date": "2026-06-10",
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil)"
+  },
+  "k1:projeksiyon:hareket:u5x": {
+   "b": {
+    "amount": 15000,
+    "date": "2026-06-15",
+    "direction": "in"
+   },
+   "e": "BAŞ MİMAR",
+   "k": "KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil)"
+  },
+  "k1:projeksiyon:hareket:u6x": {
+   "b": {
+    "amount": 15000,
+    "date": "2026-06-10",
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil)"
+  },
+  "k1:projeksiyon:hareket:u7x": {
+   "b": {
+    "amount": 15000,
+    "date": "2026-06-10",
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil)"
+  },
+  "k1:takvim:cariToplam:U5": {
+   "b": 15000,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin takvim kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:takvim:cariToplam:U7": {
+   "b": 15000,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin takvim kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:takvim:fatura:U2F": {
+   "b": {
+    "amount": 40000,
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)"
+  },
+  "k1:takvim:hareket:u1x": {
+   "b": "yok",
+   "e": "BAŞ MİMAR",
+   "k": "K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan − Mevcut Borç kartının açık kapsamı (K6.5); ufuk geçmiş + 7 gün · C16.1 S91 A: vadesiz kayıt kayıt gününde vadeli kalem (gün = kayıt günü)"
+  },
+  "k1:takvim:hareket:u2x": {
+   "b": "yok",
+   "e": "BAŞ MİMAR",
+   "k": "K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan − Mevcut Borç kartının açık kapsamı (K6.5); ufuk geçmiş + 7 gün · C16.1 S91 A: vadesiz kayıt kayıt gününde vadeli kalem (gün = kayıt günü)"
+  },
+  "k1:takvim:hareket:u5x": {
+   "b": {
+    "amount": 15000,
+    "cari": "U5",
+    "days": 0,
+    "direction": "in",
+    "dueDate": "2026-06-15",
+    "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+    "person": "Ülkü Söz Bugün",
+    "state": "today"
+   },
+   "e": "BAŞ MİMAR",
+   "k": "K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün"
+  },
+  "k1:takvim:hareket:u7x": {
+   "b": {
+    "amount": 15000,
+    "cari": "U7",
+    "days": -10,
+    "direction": "in",
+    "dueDate": "2026-06-10",
+    "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+    "person": "Ünsal Vade Geçti Söz Geçti",
+    "state": "overdue"
+   },
+   "e": "KULLANICI",
+   "k": "K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün · C15.1 S69 A: vadesi geçmiş borçta söz günü / söz geçmiş — durum Gecikmiş, gün sayısı vadeden"
+  },
+  "k1:vadeTakip:cariToplam:U4": {
+   "b": 15000,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin vadeTakip kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:vadeTakip:cariToplam:U5": {
+   "b": 15000,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin vadeTakip kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:vadeTakip:cariToplam:U6": {
+   "b": 15000,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin vadeTakip kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:vadeTakip:cariToplam:U7": {
+   "b": 15000,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin vadeTakip kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:vadeTakip:hareket:u1x": {
+   "b": "yok",
+   "e": "BAŞ MİMAR",
+   "k": "K6.3 kalem olmayan kayıt Vade Takip'te yok"
+  },
+  "k1:vadeTakip:hareket:u2x": {
+   "b": "yok",
+   "e": "BAŞ MİMAR",
+   "k": "K6.3 kalem olmayan kayıt Vade Takip'te yok"
+  },
+  "k1:vadeTakip:hareket:u4x": {
+   "b": {
+    "amount": 15000,
+    "date": "2026-06-10",
+    "direction": "in"
+   },
+   "e": "BAŞ MİMAR",
+   "k": "K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir"
+  },
+  "k1:vadeTakip:hareket:u5x": {
+   "b": {
+    "amount": 15000,
+    "date": "2026-06-15",
+    "direction": "in"
+   },
+   "e": "BAŞ MİMAR",
+   "k": "K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir"
+  },
+  "k1:vadeTakip:hareket:u6x": {
+   "b": {
+    "amount": 15000,
+    "date": "2026-06-10",
+    "direction": "in"
+   },
+   "e": "BAŞ MİMAR",
+   "k": "K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir"
+  },
+  "k1:vadeTakip:hareket:u7x": {
+   "b": {
+    "amount": 15000,
+    "date": "2026-06-10",
+    "direction": "in"
+   },
+   "e": "BAŞ MİMAR",
+   "k": "K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir"
+  }
+ },
+ "dil": "destekofis-cari/3",
+ "kural": "2.5.0"
+}

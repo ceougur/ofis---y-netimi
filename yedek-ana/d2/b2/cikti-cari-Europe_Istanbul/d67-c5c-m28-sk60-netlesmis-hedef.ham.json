@@ -1,0 +1,214 @@
+{
+ "k1:cari:N:deleteBlock": "Bu carinin 2 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:P:deleteBlock": "Bu carinin 2 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:NF": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:PF": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-bcd0410e-8300-40e7-941d-4d37d7373cf9",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000002",
+   "displayNo": "FIS2026000000002",
+   "internalNumber": false,
+   "ettn": "ca981bd7-d100-4038-ba8f-01a743ab10ce",
+   "issueDate": "2026-12-01",
+   "issueTime": "09:00",
+   "accountId": "account-254c3c13-d509-4d4c-b9cf-75b4c73aeef9",
+   "accountName": "Pelin Eşi",
+   "accountRef": "2",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 1000,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 1000,
+   "tryNet": 1000,
+   "tryVat": 0,
+   "tryPayable": 1000,
+   "dueDate": "2026-12-01",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-15T06:00:00.354Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 1000,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-cb03ba22-1ec7-4501-ae2a-6d31ade4d741",
+     "date": "2027-01-10",
+     "label": "Tahsilat",
+     "note": "pt",
+     "method": "cash",
+     "amount": 600,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": "Nakit"
+    },
+    {
+     "id": "aentry-2352b563-922f-41c4-b6b1-092ded7838bf",
+     "date": "2026-12-05",
+     "label": "Tahsilat",
+     "note": "pp",
+     "method": "cash",
+     "amount": 400,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": "Nakit"
+    }
+   ],
+   "lockCuts": [
+    {
+     "id": "aentry-cb03ba22-1ec7-4501-ae2a-6d31ade4d741",
+     "date": "2027-01-10",
+     "label": "Tahsilat",
+     "amount": 400
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:takvim": [
+  {
+   "id": "account|aentry-aa14f999-5c08-4e34-bff8-5b618239bdfe",
+   "source": "account",
+   "accountId": "account-8dcadb95-e401-4b28-857a-4b49b156b0a7",
+   "entryId": "aentry-aa14f999-5c08-4e34-bff8-5b618239bdfe",
+   "direction": "out",
+   "person": "Nur Netleşmiş",
+   "label": "Ödenecek Borç",
+   "dueDate": "2026-12-05",
+   "dueText": "05.12.2026",
+   "amount": 400,
+   "days": -41,
+   "state": "overdue",
+   "note": "na",
+   "entryDate": "2026-12-05",
+   "entryAmount": 400,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "account|aentry-aa14f999-5c08-4e34-bff8-5b618239bdfe",
+    "source": "account",
+    "accountId": "account-8dcadb95-e401-4b28-857a-4b49b156b0a7",
+    "entryId": "aentry-aa14f999-5c08-4e34-bff8-5b618239bdfe",
+    "direction": "out",
+    "person": "Nur Netleşmiş",
+    "label": "Ödenecek Borç",
+    "dueDate": "2026-12-05",
+    "dueText": "05.12.2026",
+    "amount": 400,
+    "days": -41,
+    "state": "overdue",
+    "note": "na",
+    "entryDate": "2026-12-05",
+    "entryAmount": 400,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-12-05",
+   "direction": "out",
+   "amount": 400,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Nur Netleşmiş",
+   "phone": "",
+   "detail": "na · Kayıt 05.12.2026 · 400,00 TL",
+   "id": "account|aentry-aa14f999-5c08-4e34-bff8-5b618239bdfe",
+   "entryId": "aentry-aa14f999-5c08-4e34-bff8-5b618239bdfe",
+   "ref": {
+    "type": "account",
+    "id": "account-8dcadb95-e401-4b28-857a-4b49b156b0a7",
+    "entryId": "aentry-aa14f999-5c08-4e34-bff8-5b618239bdfe"
+   },
+   "days": -41,
+   "state": "overdue"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-12-05",
+   "direction": "out",
+   "amount": 400,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Nur Netleşmiş",
+   "phone": "",
+   "detail": "na · Kayıt 05.12.2026 · 400,00 TL",
+   "id": "account|aentry-aa14f999-5c08-4e34-bff8-5b618239bdfe",
+   "entryId": "aentry-aa14f999-5c08-4e34-bff8-5b618239bdfe",
+   "ref": {
+    "type": "account",
+    "id": "account-8dcadb95-e401-4b28-857a-4b49b156b0a7",
+    "entryId": "aentry-aa14f999-5c08-4e34-bff8-5b618239bdfe"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -41
+   }
+  }
+ ]
+}

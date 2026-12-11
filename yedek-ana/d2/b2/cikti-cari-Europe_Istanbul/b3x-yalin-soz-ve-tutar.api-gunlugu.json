@@ -1,0 +1,250 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/dataset/stage",
+  "body": {
+   "kind": "excel",
+   "fileName": "b3x-yalin-soz-ve-tutar.xlsx",
+   "sheets": [
+    {
+     "name": "Sözler Yalın",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Söz Tarihi",
+       "Ödeme Sözü"
+      ],
+      [
+       "2026/1001",
+       "Emre Ak",
+       "",
+       "20.06.2026",
+       "1.100,00 ₺"
+      ]
+     ]
+    },
+    {
+     "name": "Söz Yalın",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Söz Tarihi",
+       "Söz"
+      ],
+      [
+       "2026/1002",
+       "Figen Er",
+       "",
+       "20.06.2026",
+       "1.200,00 ₺"
+      ]
+     ]
+    },
+    {
+     "name": "Taahhüt Yalın",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Taahhüt Tarihi",
+       "Taahhüt"
+      ],
+      [
+       "2026/1003",
+       "Gökhan Su",
+       "",
+       "20.06.2026",
+       "1.300,00 ₺"
+      ]
+     ]
+    },
+    {
+     "name": "Tutar ve Söz",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Tutar",
+       "Söz Tarihi",
+       "Söz Tutarı"
+      ],
+      [
+       "2026/1004",
+       "Hande Ok",
+       "",
+       "5.000,00 ₺",
+       "20.06.2026",
+       "1.500,00 ₺"
+      ]
+     ]
+    },
+    {
+     "name": "Tutar ve Taahhütname",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Tutar",
+       "Taahhütname Tarihi",
+       "Taahhütname Tutarı"
+      ],
+      [
+       "2026/1005",
+       "Irmak Ay",
+       "",
+       "4.000,00 ₺",
+       "20.06.2026",
+       "1.000,00 ₺"
+      ]
+     ]
+    },
+    {
+     "name": "Söz ve Borç",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Ödeme Sözü",
+       "Borç",
+       "Son Ödeme"
+      ],
+      [
+       "2026/1006",
+       "Jülide Tan",
+       "",
+       "700,00 ₺",
+       "6.000,00 ₺",
+       "20.06.2026"
+      ]
+     ]
+    }
+   ]
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/dataset/commit",
+  "body": {
+   "stageId": "stage-cc4805c7-8411-4ecf-bb4f-f045feee88ca",
+   "mode": "replace"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/from-table",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-17",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-17&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-17&to=2026-07-17&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-17&to=2026-07-17&overdue=1&table=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2026-01-01&to=2026-06-17",
+  "status": 200
+ }
+]

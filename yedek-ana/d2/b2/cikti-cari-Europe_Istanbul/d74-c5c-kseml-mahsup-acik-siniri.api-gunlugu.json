@@ -1,0 +1,852 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Nail Kapalı Fatura",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-10-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Nur Alış Kartından",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-10-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Nermin Alış Kapalı",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-10-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Necla Kısmi Satış",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-10-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Nevzat Kısmi Alış",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-10-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Nazlı Bağlı Kısmi",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-10-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Nusret Sonra Tarihli Bağsız",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-10-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-f503e7d4-8708-409e-963c-867b4cb50fb5",
+     "qty": 1,
+     "unitPrice": "10000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-ab502819-0a9c-4a9e-af94-476900736994",
+   "issueDate": "2026-11-01",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-ab502819-0a9c-4a9e-af94-476900736994/entries",
+  "body": {
+   "kind": "in",
+   "amount": "10000,00",
+   "date": "2026-11-20",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "n1t"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-ab502819-0a9c-4a9e-af94-476900736994",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-f503e7d4-8708-409e-963c-867b4cb50fb5",
+     "qty": 1,
+     "unitPrice": "1000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-0592df58-f51d-43e1-bf6d-dadaef0e4971",
+   "issueDate": "2027-01-02",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-f503e7d4-8708-409e-963c-867b4cb50fb5",
+     "qty": 1,
+     "unitPrice": "1000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-223c10ce-809b-4443-bcef-eb3f5f6e9d1b",
+   "issueDate": "2027-01-02",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-f503e7d4-8708-409e-963c-867b4cb50fb5",
+     "qty": 1,
+     "unitPrice": "1000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-d1faee69-99e2-4e20-8d02-48d0ef9d60c1",
+   "issueDate": "2027-01-02",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-f503e7d4-8708-409e-963c-867b4cb50fb5",
+     "qty": 1,
+     "unitPrice": "1000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-129da996-21c0-49f2-9b05-3c642612f5cd",
+   "issueDate": "2027-01-02",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-f503e7d4-8708-409e-963c-867b4cb50fb5",
+     "qty": 1,
+     "unitPrice": "1000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-0b2474db-fb45-48d9-b8a5-698e1d329933",
+   "issueDate": "2027-01-02",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-f503e7d4-8708-409e-963c-867b4cb50fb5",
+     "qty": 1,
+     "unitPrice": "1000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-24917333-cfbd-4a43-a1d2-78e83333d3d4",
+   "issueDate": "2027-01-02",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "purchase",
+   "scenario": "expense_purchase",
+   "lines": [
+    {
+     "name": "Kâhin Gideri",
+     "qty": 1,
+     "unitPrice": "400,00",
+     "vatRate": 0,
+     "expenseCode": "general"
+    }
+   ],
+   "number": "KH-A1",
+   "accountId": "account-0592df58-f51d-43e1-bf6d-dadaef0e4971",
+   "issueDate": "2027-01-03",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "purchase",
+   "scenario": "expense_purchase",
+   "lines": [
+    {
+     "name": "Kâhin Gideri",
+     "qty": 1,
+     "unitPrice": "500,00",
+     "vatRate": 0,
+     "expenseCode": "general"
+    }
+   ],
+   "number": "KH-A2",
+   "accountId": "account-223c10ce-809b-4443-bcef-eb3f5f6e9d1b",
+   "issueDate": "2027-01-03",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-d1faee69-99e2-4e20-8d02-48d0ef9d60c1/entries",
+  "body": {
+   "kind": "in",
+   "amount": "700,00",
+   "date": "2027-01-03",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "n4t"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-d1faee69-99e2-4e20-8d02-48d0ef9d60c1",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "purchase",
+   "scenario": "expense_purchase",
+   "lines": [
+    {
+     "name": "Kâhin Gideri",
+     "qty": 1,
+     "unitPrice": "500,00",
+     "vatRate": 0,
+     "expenseCode": "general"
+    }
+   ],
+   "number": "KH-A3",
+   "accountId": "account-129da996-21c0-49f2-9b05-3c642612f5cd",
+   "issueDate": "2027-01-03",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-0b2474db-fb45-48d9-b8a5-698e1d329933/entries",
+  "body": {
+   "kind": "in",
+   "amount": "400,00",
+   "date": "2027-01-03",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "n6t",
+   "invoiceId": "invoice-137a264e-5a84-4223-9005-7866af8f1181"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-0b2474db-fb45-48d9-b8a5-698e1d329933",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "purchase",
+   "scenario": "expense_purchase",
+   "lines": [
+    {
+     "name": "Kâhin Gideri",
+     "qty": 1,
+     "unitPrice": "1000,00",
+     "vatRate": 0,
+     "expenseCode": "general"
+    }
+   ],
+   "number": "KH-A4",
+   "accountId": "account-24917333-cfbd-4a43-a1d2-78e83333d3d4",
+   "issueDate": "2027-01-03",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-223c10ce-809b-4443-bcef-eb3f5f6e9d1b/entries",
+  "body": {
+   "kind": "out",
+   "amount": "500,00",
+   "date": "2027-01-04",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "n3o"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-223c10ce-809b-4443-bcef-eb3f5f6e9d1b",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "purchase",
+   "scenario": "expense_purchase",
+   "lines": [
+    {
+     "name": "Kâhin Gideri",
+     "qty": 1,
+     "unitPrice": "500,00",
+     "vatRate": 0,
+     "expenseCode": "general"
+    }
+   ],
+   "number": "KH-A5",
+   "accountId": "account-d1faee69-99e2-4e20-8d02-48d0ef9d60c1",
+   "issueDate": "2027-01-04",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-129da996-21c0-49f2-9b05-3c642612f5cd/entries",
+  "body": {
+   "kind": "out",
+   "amount": "300,00",
+   "date": "2027-01-04",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "n5o"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-129da996-21c0-49f2-9b05-3c642612f5cd",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "purchase",
+   "scenario": "expense_purchase",
+   "lines": [
+    {
+     "name": "Kâhin Gideri",
+     "qty": 1,
+     "unitPrice": "1000,00",
+     "vatRate": 0,
+     "expenseCode": "general"
+    }
+   ],
+   "number": "KH-A6",
+   "accountId": "account-0b2474db-fb45-48d9-b8a5-698e1d329933",
+   "issueDate": "2027-01-04",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "purchase",
+   "scenario": "expense_purchase",
+   "lines": [
+    {
+     "name": "Kâhin Gideri",
+     "qty": 1,
+     "unitPrice": "10000,00",
+     "vatRate": 0,
+     "expenseCode": "general"
+    }
+   ],
+   "number": "KH-A7",
+   "accountId": "account-ab502819-0a9c-4a9e-af94-476900736994",
+   "issueDate": "2027-01-06",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-24917333-cfbd-4a43-a1d2-78e83333d3d4/entries",
+  "body": {
+   "kind": "in",
+   "amount": "1000,00",
+   "date": "2027-01-10",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "n7t"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-24917333-cfbd-4a43-a1d2-78e83333d3d4",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices/invoice-b497a58e-8a04-4574-897c-e9a76fa2dc6b/offsets",
+  "body": {
+   "counterType": "invoice",
+   "counterId": "invoice-85d8612b-c469-4dd9-8c5d-81b2f76de984",
+   "amount": "400,00",
+   "date": "2027-01-05",
+   "note": "n2m"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices/invoice-b15e16e4-d86f-41ce-b89e-b32146b406c2/offsets",
+  "body": {
+   "counterType": "invoice",
+   "counterId": "invoice-dee700b3-fe3f-44ea-abc3-29d288238f47",
+   "amount": "500,00",
+   "date": "2027-01-05",
+   "note": "n3m"
+  },
+  "status": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.",
+   "code": "offset-exceeds-open"
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices/invoice-38cb58e1-ab15-4693-b78c-23061e612638/offsets",
+  "body": {
+   "counterType": "invoice",
+   "counterId": "invoice-48fafa93-efec-41a9-924d-4b470887c6ca",
+   "amount": "300,01",
+   "date": "2027-01-05",
+   "note": "n4m1"
+  },
+  "status": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Mahsup tutarı faturanın açık tutarını (300,00 TL) aşamaz.",
+   "code": "offset-exceeds-open"
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices/invoice-38cb58e1-ab15-4693-b78c-23061e612638/offsets",
+  "body": {
+   "counterType": "invoice",
+   "counterId": "invoice-48fafa93-efec-41a9-924d-4b470887c6ca",
+   "amount": "300,00",
+   "date": "2027-01-06",
+   "note": "n4m2"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices/invoice-fc5685bf-a8f6-4dd6-b47e-aaed14ba3970/offsets",
+  "body": {
+   "counterType": "invoice",
+   "counterId": "invoice-af54b65c-2bce-4993-8524-d83985350504",
+   "amount": "250,00",
+   "date": "2027-01-05",
+   "note": "n5m1"
+  },
+  "status": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Mahsup tutarı karşı belgenin kalanını (200,00 TL) aşamaz.",
+   "code": "offset-exceeds-counter"
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices/invoice-fc5685bf-a8f6-4dd6-b47e-aaed14ba3970/offsets",
+  "body": {
+   "counterType": "invoice",
+   "counterId": "invoice-af54b65c-2bce-4993-8524-d83985350504",
+   "amount": "200,00",
+   "date": "2027-01-06",
+   "note": "n5m2"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices/invoice-137a264e-5a84-4223-9005-7866af8f1181/offsets",
+  "body": {
+   "counterType": "invoice",
+   "counterId": "invoice-fd470745-e0c1-4afc-a21a-11d25facac06",
+   "amount": "600,00",
+   "date": "2027-01-05",
+   "note": "n6m"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices/invoice-2bd19519-46db-47c2-a7ec-526a25313ebb/offsets",
+  "body": {
+   "counterType": "invoice",
+   "counterId": "invoice-30bfbcca-77bb-407b-9413-d6867e2fd295",
+   "amount": "1000,00",
+   "date": "2027-01-05",
+   "note": "n7m"
+  },
+  "status": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.",
+   "code": "offset-exceeds-open"
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices/invoice-bc91c9a8-272d-45a3-8849-efb8506c6a7b/offsets",
+  "body": {
+   "counterType": "invoice",
+   "counterId": "invoice-4acc4c10-45bf-4539-91fb-42c28a83842b",
+   "amount": "10000,00",
+   "date": "2027-01-10",
+   "note": "n1m"
+  },
+  "status": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.",
+   "code": "offset-exceeds-open"
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-ab502819-0a9c-4a9e-af94-476900736994",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-0592df58-f51d-43e1-bf6d-dadaef0e4971",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-223c10ce-809b-4443-bcef-eb3f5f6e9d1b",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-d1faee69-99e2-4e20-8d02-48d0ef9d60c1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-129da996-21c0-49f2-9b05-3c642612f5cd",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-0b2474db-fb45-48d9-b8a5-698e1d329933",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-24917333-cfbd-4a43-a1d2-78e83333d3d4",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-bc91c9a8-272d-45a3-8849-efb8506c6a7b",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-85d8612b-c469-4dd9-8c5d-81b2f76de984",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-dee700b3-fe3f-44ea-abc3-29d288238f47",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-38cb58e1-ab15-4693-b78c-23061e612638",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-fc5685bf-a8f6-4dd6-b47e-aaed14ba3970",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-137a264e-5a84-4223-9005-7866af8f1181",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-2bd19519-46db-47c2-a7ec-526a25313ebb",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-b497a58e-8a04-4574-897c-e9a76fa2dc6b",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-b15e16e4-d86f-41ce-b89e-b32146b406c2",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-af54b65c-2bce-4993-8524-d83985350504",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-30bfbcca-77bb-407b-9413-d6867e2fd295",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-48fafa93-efec-41a9-924d-4b470887c6ca",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-fd470745-e0c1-4afc-a21a-11d25facac06",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-4acc4c10-45bf-4539-91fb-42c28a83842b",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2027-01-01&to=2027-01-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2027-01-01&to=2027-01-15&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2027-01-15&to=2027-02-14&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2027-01-15&to=2027-02-14&overdue=1&table=1",
+  "status": 200
+ }
+]

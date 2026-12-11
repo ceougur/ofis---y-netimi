@@ -1,0 +1,472 @@
+{
+ "tablo:t:onizleme": [
+  {
+   "key": "satir:1b6aa7c2a1baa87c",
+   "tab": "Taksitler",
+   "name": "Kemal Kart",
+   "caseNo": "M-1",
+   "phone": "",
+   "shape": "series",
+   "total": 1000,
+   "paid": 0,
+   "programPaid": 0,
+   "paymentCount": 0,
+   "accountMoved": 0,
+   "accountMoveCount": 0,
+   "accountKept": 0,
+   "cover": false,
+   "remaining": 1000,
+   "groupName": "Taksitler",
+   "subgroupName": "",
+   "account": "new",
+   "accountName": "",
+   "linkPlanId": "",
+   "linkPlanName": "",
+   "status": "ready",
+   "selectable": true,
+   "selected": true
+  },
+  {
+   "key": "satir:b777c1559682dd2b",
+   "tab": "Taksitler",
+   "name": "Leyla Mevcut",
+   "caseNo": "M-2",
+   "phone": "",
+   "shape": "series",
+   "total": 600,
+   "paid": 0,
+   "programPaid": 0,
+   "paymentCount": 0,
+   "accountMoved": 0,
+   "accountMoveCount": 0,
+   "accountKept": 0,
+   "cover": false,
+   "remaining": 600,
+   "groupName": "Taksitler",
+   "subgroupName": "",
+   "account": "new",
+   "accountName": "",
+   "linkPlanId": "",
+   "linkPlanName": "",
+   "status": "ready",
+   "selectable": true,
+   "selected": true
+  }
+ ],
+ "k1:cari:K:deleteBlock": "Bu carinin 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L:deleteBlock": "Bu carinin 1 cari hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:takvim": [
+  {
+   "id": "account|aentry-2247fcae-cabe-4adf-8169-6f307ebf5dec",
+   "source": "account",
+   "accountId": "account-73429377-d786-4151-9680-bcdd2c82e4ea",
+   "entryId": "aentry-2247fcae-cabe-4adf-8169-6f307ebf5dec",
+   "direction": "in",
+   "person": "Leyla Mevcut",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-05-01",
+   "dueText": "01.05.2026",
+   "amount": 300,
+   "days": -45,
+   "state": "overdue",
+   "note": "Açılış bakiyesi",
+   "entryDate": "2026-05-01",
+   "entryAmount": 900,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "account|aentry-2247fcae-cabe-4adf-8169-6f307ebf5dec",
+    "source": "account",
+    "accountId": "account-73429377-d786-4151-9680-bcdd2c82e4ea",
+    "entryId": "aentry-2247fcae-cabe-4adf-8169-6f307ebf5dec",
+    "direction": "in",
+    "person": "Leyla Mevcut",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-05-01",
+    "dueText": "01.05.2026",
+    "amount": 300,
+    "days": -45,
+    "state": "overdue",
+    "note": "Açılış bakiyesi",
+    "entryDate": "2026-05-01",
+    "entryAmount": 900,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Leyla Mevcut",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 900,00 TL · kalan",
+   "id": "account|aentry-2247fcae-cabe-4adf-8169-6f307ebf5dec",
+   "entryId": "aentry-2247fcae-cabe-4adf-8169-6f307ebf5dec",
+   "ref": {
+    "type": "account",
+    "id": "account-73429377-d786-4151-9680-bcdd2c82e4ea",
+    "entryId": "aentry-2247fcae-cabe-4adf-8169-6f307ebf5dec"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 500,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Kemal Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-0db0f615-6b0a-4ac6-b1bc-65232ce495bd"
+   },
+   "seq": 1,
+   "fullAmount": 500,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-ba3bb1cb-689d-4e83-a4df-5aeb763a92bf",
+   "accountName": "Kemal Kart",
+   "detail": "Kart M-1",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Leyla Mevcut",
+   "ref": {
+    "type": "plan",
+    "id": "plan-f872cbee-3cb3-4bd4-9163-da9a7f447b61"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-2",
+   "accountId": "account-73429377-d786-4151-9680-bcdd2c82e4ea",
+   "accountName": "Leyla Mevcut",
+   "detail": "Kart M-2",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-01",
+   "direction": "in",
+   "amount": 500,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Kemal Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-0db0f615-6b0a-4ac6-b1bc-65232ce495bd"
+   },
+   "seq": 2,
+   "fullAmount": 500,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-ba3bb1cb-689d-4e83-a4df-5aeb763a92bf",
+   "accountName": "Kemal Kart",
+   "detail": "Kart M-1",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Leyla Mevcut",
+   "ref": {
+    "type": "plan",
+    "id": "plan-f872cbee-3cb3-4bd4-9163-da9a7f447b61"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-2",
+   "accountId": "account-73429377-d786-4151-9680-bcdd2c82e4ea",
+   "accountName": "Leyla Mevcut",
+   "detail": "Kart M-2",
+   "days": 47,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 500,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Kemal Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-0db0f615-6b0a-4ac6-b1bc-65232ce495bd"
+   },
+   "seq": 1,
+   "fullAmount": 500,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-ba3bb1cb-689d-4e83-a4df-5aeb763a92bf",
+   "accountName": "Kemal Kart",
+   "balance": 800
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Leyla Mevcut",
+   "ref": {
+    "type": "plan",
+    "id": "plan-f872cbee-3cb3-4bd4-9163-da9a7f447b61"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-2",
+   "accountId": "account-73429377-d786-4151-9680-bcdd2c82e4ea",
+   "accountName": "Leyla Mevcut",
+   "balance": 1100
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Leyla Mevcut",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 900,00 TL · kalan",
+   "id": "account|aentry-2247fcae-cabe-4adf-8169-6f307ebf5dec",
+   "entryId": "aentry-2247fcae-cabe-4adf-8169-6f307ebf5dec",
+   "ref": {
+    "type": "account",
+    "id": "account-73429377-d786-4151-9680-bcdd2c82e4ea",
+    "entryId": "aentry-2247fcae-cabe-4adf-8169-6f307ebf5dec"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -45
+   }
+  }
+ ],
+ "k1:raporGenis": [],
+ "k1:rapor": [],
+ "k1:not:M-1": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k1:kayip:M-1": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ },
+ "k1:not:M-2": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k1:kayip:M-2": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ },
+ "k2:cari:K:deleteBlock": "",
+ "k2:cari:L:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k2:takvim": [
+  {
+   "id": "account|aentry-2247fcae-cabe-4adf-8169-6f307ebf5dec",
+   "source": "account",
+   "accountId": "account-73429377-d786-4151-9680-bcdd2c82e4ea",
+   "entryId": "aentry-2247fcae-cabe-4adf-8169-6f307ebf5dec",
+   "direction": "in",
+   "person": "Leyla Mevcut",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-05-01",
+   "dueText": "01.05.2026",
+   "amount": 900,
+   "days": -45,
+   "state": "overdue",
+   "note": "Açılış bakiyesi",
+   "entryDate": "2026-05-01",
+   "entryAmount": 900,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k2:takvimV3": {
+  "items": [
+   {
+    "id": "account|aentry-2247fcae-cabe-4adf-8169-6f307ebf5dec",
+    "source": "account",
+    "accountId": "account-73429377-d786-4151-9680-bcdd2c82e4ea",
+    "entryId": "aentry-2247fcae-cabe-4adf-8169-6f307ebf5dec",
+    "direction": "in",
+    "person": "Leyla Mevcut",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-05-01",
+    "dueText": "01.05.2026",
+    "amount": 900,
+    "days": -45,
+    "state": "overdue",
+    "note": "Açılış bakiyesi",
+    "entryDate": "2026-05-01",
+    "entryAmount": 900,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 900,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Leyla Mevcut",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 900,00 TL",
+   "id": "account|aentry-2247fcae-cabe-4adf-8169-6f307ebf5dec",
+   "entryId": "aentry-2247fcae-cabe-4adf-8169-6f307ebf5dec",
+   "ref": {
+    "type": "account",
+    "id": "account-73429377-d786-4151-9680-bcdd2c82e4ea",
+    "entryId": "aentry-2247fcae-cabe-4adf-8169-6f307ebf5dec"
+   },
+   "days": -45,
+   "state": "overdue"
+  }
+ ],
+ "k2:projeksiyon": [
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 900,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Leyla Mevcut",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 900,00 TL",
+   "id": "account|aentry-2247fcae-cabe-4adf-8169-6f307ebf5dec",
+   "entryId": "aentry-2247fcae-cabe-4adf-8169-6f307ebf5dec",
+   "ref": {
+    "type": "account",
+    "id": "account-73429377-d786-4151-9680-bcdd2c82e4ea",
+    "entryId": "aentry-2247fcae-cabe-4adf-8169-6f307ebf5dec"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -45
+   }
+  }
+ ],
+ "k2:raporGenis": [],
+ "k2:rapor": [],
+ "k2:not:M-1": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k2:kayip:M-1": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ },
+ "k2:not:M-2": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k2:kayip:M-2": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ }
+}

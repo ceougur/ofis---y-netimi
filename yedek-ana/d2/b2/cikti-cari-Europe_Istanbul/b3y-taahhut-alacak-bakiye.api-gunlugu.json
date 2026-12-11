@@ -1,0 +1,199 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/dataset/stage",
+  "body": {
+   "kind": "excel",
+   "fileName": "b3y-taahhut-alacak-bakiye.xlsx",
+   "sheets": [
+    {
+     "name": "Taahhüt Alacakları",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Taahhüt Alacağı",
+       "Son Ödeme"
+      ],
+      [
+       "2026/1011",
+       "Kerem Ak",
+       "",
+       "2.200,00 ₺",
+       "20.06.2026"
+      ]
+     ]
+    },
+    {
+     "name": "Aylık Taahhütler",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Aylık Ücret",
+       "Taahhüt Bakiyesi",
+       "Son Ödeme"
+      ],
+      [
+       "2026/1012",
+       "Leman Er",
+       "",
+       "1.000,00 ₺",
+       "4.000,00 ₺",
+       "20.06.2026"
+      ],
+      [
+       "2026/1013",
+       "Mert Ay",
+       "",
+       "1.000,00 ₺",
+       "300,00 ₺",
+       "20.06.2026"
+      ]
+     ]
+    },
+    {
+     "name": "Taahhüt Süreleri",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Kalan Borç",
+       "Taahhüt Tarihi",
+       "Taahhüt Miktarı (Ay)"
+      ],
+      [
+       "2026/1014",
+       "Nazlı Su",
+       "",
+       "5.000,00 ₺",
+       "20.06.2026",
+       "6"
+      ]
+     ]
+    }
+   ]
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/dataset/commit",
+  "body": {
+   "stageId": "stage-73d31597-7d39-4c40-b2b2-230e02dd18ba",
+   "mode": "replace"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/from-table",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-17",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-17&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-17&to=2026-07-17&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-17&to=2026-07-17&overdue=1&table=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2026-01-01&to=2026-06-17",
+  "status": 200
+ }
+]

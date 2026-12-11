@@ -1,0 +1,282 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/dataset/stage",
+  "body": {
+   "kind": "excel",
+   "fileName": "d72-c5c-sk63-tablodan-aktar-karti.xlsx",
+   "sheets": [
+    {
+     "name": "Taksitler",
+     "matrix": [
+      [
+       "Müşteri No",
+       "Müşteri",
+       "Telefon",
+       "Toplam",
+       "1. Taksit Tarihi",
+       "1. Taksit Tutarı",
+       "2. Taksit Tarihi",
+       "2. Taksit Tutarı"
+      ],
+      [
+       "T-1",
+       "Tuna Aktar",
+       "",
+       "600,00 ₺",
+       "20.02.2027",
+       "300,00 ₺",
+       "20.03.2027",
+       "300,00 ₺"
+      ],
+      [
+       "T-2",
+       "Tülay Aktar",
+       "",
+       "600,00 ₺",
+       "20.02.2027",
+       "300,00 ₺",
+       "20.03.2027",
+       "300,00 ₺"
+      ]
+     ]
+    }
+   ]
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/dataset/commit",
+  "body": {
+   "stageId": "stage-ac567f71-cfd3-49ec-983d-411e184a7087",
+   "mode": "replace"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/from-table",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Tuna Aktar",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-11-01",
+   "caseKey": "satir:b2932a859a31bf2f",
+   "caseTitle": "Tuna Aktar"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Tülay Aktar",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-11-01",
+   "caseKey": "satir:245c0985fa1ed5c3",
+   "caseTitle": "Tülay Aktar"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-8b7be83a-eb27-4cd9-8a7c-f99b9b991c2a/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "600,00",
+   "date": "2026-12-01",
+   "note": "tab"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-8b7be83a-eb27-4cd9-8a7c-f99b9b991c2a",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-fae2687a-ef13-4a2d-9c5d-40717d583973/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "600,00",
+   "date": "2026-12-01",
+   "note": "tbb"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-fae2687a-ef13-4a2d-9c5d-40717d583973",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Tuna Aktar",
+   "registeredOn": "2026-12-02",
+   "total": "600,00",
+   "accountId": "account-8b7be83a-eb27-4cd9-8a7c-f99b9b991c2a",
+   "mode": "auto",
+   "count": "1",
+   "firstDue": "2027-02-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/from-table?accountIn=0&coverDebt=1",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/from-table?accountIn=0&coverDebt=1",
+  "body": {
+   "keys": [
+    "satir:b2932a859a31bf2f",
+    "satir:245c0985fa1ed5c3"
+   ],
+   "fingerprint": "dataset://ofis|0:|dataset://ofis|2|0/|0/|0|2026-12-11T00:01:31.510Z|d72-c5c-sk63-tablodan-aktar-karti.xlsx|2027-0-15|0/|0/|0:|0:|0|0/|1/2027-01-15T06:00:00.121Z|1/2027-01-15T06:00:00.121Z/0|0//0|2/2027-01-15T06:00:00.084Z|2/2027-01-15T06:00:00.107Z/1200|0|",
+   "accountIn": false,
+   "coverDebt": true
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-8b7be83a-eb27-4cd9-8a7c-f99b9b991c2a",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-fae2687a-ef13-4a2d-9c5d-40717d583973",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-5f2e695c-ce34-44fe-92df-ac193a62f02f",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-a22f6aef-a964-4a59-b3b5-215a4a3ce179",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-5f2e695c-ce34-44fe-92df-ac193a62f02f",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2027-01-01&to=2027-01-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2027-01-01&to=2027-01-15&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2027-01-15&to=2027-02-14&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2027-01-15&to=2027-02-14&overdue=1&table=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2027-01-01&to=2027-01-15",
+  "status": 200
+ }
+]

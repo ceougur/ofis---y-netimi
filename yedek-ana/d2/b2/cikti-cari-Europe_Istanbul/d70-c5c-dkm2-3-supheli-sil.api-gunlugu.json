@@ -1,0 +1,326 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Zeki İki Kayıt",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-08-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Zehra Tek Kayıt",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-08-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Zafer Önceki Tahsilat",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-08-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-5e0cf34a-5be4-425a-95b3-f3d91b621935/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "6300,00",
+   "date": "2026-09-01",
+   "note": "z1b"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-5e0cf34a-5be4-425a-95b3-f3d91b621935",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-54df217a-5e29-4ac5-a35b-1e511688c99e/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "2000,00",
+   "date": "2026-09-01",
+   "note": "z2b"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-54df217a-5e29-4ac5-a35b-1e511688c99e",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-b895d608-80c4-40a9-8229-cdd06326b619/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "6300,00",
+   "date": "2026-09-01",
+   "note": "z3b"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-b895d608-80c4-40a9-8229-cdd06326b619",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-5e0cf34a-5be4-425a-95b3-f3d91b621935/doubtful",
+  "body": {
+   "amount": "1000,00",
+   "date": "2026-09-10",
+   "reason": "other"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-54df217a-5e29-4ac5-a35b-1e511688c99e/doubtful",
+  "body": {
+   "amount": "1000,00",
+   "date": "2026-09-10",
+   "reason": "other"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-b895d608-80c4-40a9-8229-cdd06326b619/doubtful",
+  "body": {
+   "amount": "1000,00",
+   "date": "2026-09-10",
+   "reason": "other"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-b895d608-80c4-40a9-8229-cdd06326b619/entries",
+  "body": {
+   "kind": "in",
+   "amount": "1000,00",
+   "date": "2026-09-10",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "z3t"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-b895d608-80c4-40a9-8229-cdd06326b619",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-5e0cf34a-5be4-425a-95b3-f3d91b621935/doubtful",
+  "body": {
+   "amount": "3000,00",
+   "date": "2026-09-11",
+   "reason": "other"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-b895d608-80c4-40a9-8229-cdd06326b619/doubtful",
+  "body": {
+   "amount": "3000,00",
+   "date": "2026-09-11",
+   "reason": "other"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-5e0cf34a-5be4-425a-95b3-f3d91b621935/entries",
+  "body": {
+   "kind": "in",
+   "amount": "1000,00",
+   "date": "2026-09-12",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "z1t"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-5e0cf34a-5be4-425a-95b3-f3d91b621935",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-5e0cf34a-5be4-425a-95b3-f3d91b621935/doubtful/dbt-7a54fefd-a861-4fb5-bedb-09f93d92a909/write-off",
+  "body": {
+   "amount": "3000,00",
+   "date": "2026-09-20"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-b895d608-80c4-40a9-8229-cdd06326b619/doubtful/dbt-ba0410d1-fca8-4d0f-84b7-3cfade5a9c67/write-off",
+  "body": {
+   "amount": "3000,00",
+   "date": "2026-09-20"
+  },
+  "status": 200
+ },
+ {
+  "method": "DELETE",
+  "url": "/api/workspace/accounts/account-5e0cf34a-5be4-425a-95b3-f3d91b621935/doubtful/dbt-00468041-fa0f-4f7d-8bf5-3b1109a32cc1",
+  "status": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Şüpheli alacak kaydı silinemez: bu kayıt silinirse carinin bağsız tahsilatı Değersiz Alacak yazılan kayda düşer ve o kaydın 20.09.2026 tarihli 3.000,00 TL Değersiz Alacak satırı, kayda düşen tahsilat çıkınca kalanı aşar (Değersiz Alacak bu kalanı aşamaz). Ne yapmalı: önce o Değersiz Alacak satırını silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi), sonra bu işlemi yeniden deneyin; gerekirse Değersiz Alacak'ı yeniden yazın (form yazılabilecek tutarı gösterir). Hiçbir şey kaydedilmedi.",
+   "code": "doubtful-delete-conflict",
+   "problems": [
+    "Değersiz Alacak satırı aentry-01a3095b-241e-46c7-bddd-06b07b3000dd: kaydın kalanını 1.000,00 TL aşıyor (değersiz satırından önceye düşen tahsilat kalanı küçülttü); tahsilatı değersiz satırından sonraki tarihe yazın ya da önce değersiz satırını silin",
+    "Değersiz Alacak satırı 20.09.2026 3.000,00 TL: yazıldığı andaki sınırı (2.000,00 TL) aşıyor — kaydın kalanından önce yararlanan bağsız tahsilat düşülmeden yazılmış (S270)"
+   ]
+  }
+ },
+ {
+  "method": "DELETE",
+  "url": "/api/workspace/accounts/account-54df217a-5e29-4ac5-a35b-1e511688c99e/doubtful/dbt-453b4ebf-0d33-40ec-b64d-79c93420e5bc",
+  "status": 200
+ },
+ {
+  "method": "DELETE",
+  "url": "/api/workspace/accounts/account-b895d608-80c4-40a9-8229-cdd06326b619/doubtful/dbt-d52da755-1963-46a4-8511-ee79f45297cd",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-5e0cf34a-5be4-425a-95b3-f3d91b621935",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-54df217a-5e29-4ac5-a35b-1e511688c99e",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-b895d608-80c4-40a9-8229-cdd06326b619",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-10-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-10-15&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-10-15&to=2026-11-14&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-10-15&to=2026-11-14&overdue=1&table=1",
+  "status": 200
+ }
+]

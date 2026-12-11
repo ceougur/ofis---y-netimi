@@ -1,0 +1,200 @@
+{
+ "pos:kurulum": {
+  "banka": 200,
+  "ayar": 200,
+  "pos": 200
+ },
+ "iade:i2": {
+  "tahsilat": "p2",
+  "hareket": "aentry-447f682d-8754-4b93-8314-8d0d95b397b5",
+  "satislar": 200,
+  "sale": "psale-81be717c-9694-4968-ba12-dd802c273731"
+ },
+ "k1:cari:E:deleteBlock": "Bu carinin 2 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:F2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-e02a1abe-8223-4cff-ac43-112a24c81c10",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000001",
+   "displayNo": "FIS2026000000001",
+   "internalNumber": false,
+   "ettn": "b06440bb-cb1b-4374-8758-b347fc55781b",
+   "issueDate": "2026-09-20",
+   "issueTime": "09:00",
+   "accountId": "account-ef3a8b4f-cd8b-4bfa-8ce9-a206f98805a1",
+   "accountName": "Ekin Kilit Değişen",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 500,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 500,
+   "tryNet": 500,
+   "tryVat": 0,
+   "tryPayable": 500,
+   "dueDate": "2026-09-20",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-12-02T06:00:00.344Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 500,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-447f682d-8754-4b93-8314-8d0d95b397b5",
+     "date": "2026-10-05",
+     "label": "Tahsilat",
+     "note": "p2",
+     "method": "card",
+     "amount": 500,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": "POS / Kredi Kartı"
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:takvim": [
+  {
+   "id": "account|aentry-45d2fc63-1978-4b08-995a-a7895114f8c1",
+   "source": "account",
+   "accountId": "account-ef3a8b4f-cd8b-4bfa-8ce9-a206f98805a1",
+   "entryId": "aentry-45d2fc63-1978-4b08-995a-a7895114f8c1",
+   "direction": "in",
+   "person": "Ekin Kilit Değişen",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-11-05",
+   "dueText": "05.11.2026",
+   "amount": 100,
+   "days": -27,
+   "state": "overdue",
+   "note": "i2",
+   "entryDate": "2026-11-05",
+   "entryAmount": 100,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "account|aentry-45d2fc63-1978-4b08-995a-a7895114f8c1",
+    "source": "account",
+    "accountId": "account-ef3a8b4f-cd8b-4bfa-8ce9-a206f98805a1",
+    "entryId": "aentry-45d2fc63-1978-4b08-995a-a7895114f8c1",
+    "direction": "in",
+    "person": "Ekin Kilit Değişen",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-11-05",
+    "dueText": "05.11.2026",
+    "amount": 100,
+    "days": -27,
+    "state": "overdue",
+    "note": "i2",
+    "entryDate": "2026-11-05",
+    "entryAmount": 100,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ekin Kilit Değişen",
+   "phone": "",
+   "detail": "i2 · Kayıt 05.11.2026 · 100,00 TL",
+   "id": "account|aentry-45d2fc63-1978-4b08-995a-a7895114f8c1",
+   "entryId": "aentry-45d2fc63-1978-4b08-995a-a7895114f8c1",
+   "ref": {
+    "type": "account",
+    "id": "account-ef3a8b4f-cd8b-4bfa-8ce9-a206f98805a1",
+    "entryId": "aentry-45d2fc63-1978-4b08-995a-a7895114f8c1"
+   },
+   "days": -27,
+   "state": "overdue"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ekin Kilit Değişen",
+   "phone": "",
+   "detail": "i2 · Kayıt 05.11.2026 · 100,00 TL",
+   "id": "account|aentry-45d2fc63-1978-4b08-995a-a7895114f8c1",
+   "entryId": "aentry-45d2fc63-1978-4b08-995a-a7895114f8c1",
+   "ref": {
+    "type": "account",
+    "id": "account-ef3a8b4f-cd8b-4bfa-8ce9-a206f98805a1",
+    "entryId": "aentry-45d2fc63-1978-4b08-995a-a7895114f8c1"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -27
+   }
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "pos:kurulum": {
+  "banka": 200,
+  "ayar": 200,
+  "pos": 200
+ },
+ "iade:i2": {
+  "tahsilat": "p2",
+  "hareket": "aentry-fbbf9970-00d4-4b56-9094-dcc74b314755",
+  "satislar": 200,
+  "sale": "psale-61db7874-d984-4e39-8d57-b060f9cd64ad"
+ },
+ "k1:cari:E:deleteBlock": "Bu carinin 2 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:F2": {
+  "open": 100,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-e440f1a5-8cbf-4719-a461-fa151fd280a4",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000001",
+   "displayNo": "FIS2026000000001",
+   "internalNumber": false,
+   "ettn": "0f2e0f9b-aff6-44f2-90c1-d5b7a600e4cb",
+   "issueDate": "2026-09-20",
+   "issueTime": "09:00",
+   "accountId": "account-54e74cc4-a610-49e3-81ee-413a4ecf1ca5",
+   "accountName": "Ekin Kilit Değişen",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 500,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 500,
+   "tryNet": 500,
+   "tryVat": 0,
+   "tryPayable": 500,
+   "dueDate": "2026-09-20",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-12-02T06:00:00.343Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 400,
+   "open": 100,
+   "closers": [
+    {
+     "id": "aentry-fbbf9970-00d4-4b56-9094-dcc74b314755",
+     "date": "2026-10-05",
+     "label": "Tahsilat",
+     "note": "p2",
+     "method": "card",
+     "amount": 400,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": "POS / Kredi Kartı"
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:takvim": [
+  {
+   "id": "invoice|invoice-e440f1a5-8cbf-4719-a461-fa151fd280a4",
+   "source": "invoice",
+   "invoiceId": "invoice-e440f1a5-8cbf-4719-a461-fa151fd280a4",
+   "direction": "in",
+   "person": "Ekin Kilit Değişen",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-09-20",
+   "dueText": "20.09.2026",
+   "amount": 100,
+   "partial": true,
+   "days": -73,
+   "state": "overdue"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-e440f1a5-8cbf-4719-a461-fa151fd280a4",
+    "source": "invoice",
+    "invoiceId": "invoice-e440f1a5-8cbf-4719-a461-fa151fd280a4",
+    "direction": "in",
+    "person": "Ekin Kilit Değişen",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-09-20",
+    "dueText": "20.09.2026",
+    "amount": 100,
+    "partial": true,
+    "days": -73,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-09-20",
+   "direction": "in",
+   "amount": 100,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "Ekin Kilit Değişen",
+   "phone": "",
+   "detail": "Fatura tarihi 20.09.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-e440f1a5-8cbf-4719-a461-fa151fd280a4"
+   },
+   "days": -73,
+   "state": "overdue"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-09-20",
+   "direction": "in",
+   "amount": 100,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "Ekin Kilit Değişen",
+   "phone": "",
+   "detail": "Fatura tarihi 20.09.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-e440f1a5-8cbf-4719-a461-fa151fd280a4"
+   }
+  }
+ ]
+}

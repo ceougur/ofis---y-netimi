@@ -1,0 +1,3293 @@
+{
+ "k1:cari:T:deleteBlock": "Bu carinin 3 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:F:deleteBlock": "Bu carinin 3 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:K:deleteBlock": "Bu carinin 3 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:C:deleteBlock": "Bu carinin 2 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:G:deleteBlock": "Bu carinin 3 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:H:deleteBlock": "Bu carinin 3 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:D:deleteBlock": "Bu carinin 2 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:E:deleteBlock": "Bu carinin 2 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:I:deleteBlock": "Bu carinin 2 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:A:deleteBlock": "Bu carinin 3 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:FF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:TF": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:KF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:CF": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:GF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:HF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:DF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:EF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:IF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:AF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:TI": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:fatura:KF2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:GF2": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:HF2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:DF2": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:EF2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:IF2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:AF2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:TF2": {
+  "open": 280,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FF3": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:II": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:fatura:KF4": {
+  "open": 300,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:AF4": {
+  "open": 300,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55",
+   "kind": "purchase",
+   "kindLabel": "Alış Faturası",
+   "scenario": "expense_purchase",
+   "scenarioLabel": "Hizmet ve Gider Alışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "KH-A4",
+   "displayNo": "KH-A4",
+   "internalNumber": false,
+   "ettn": "4627004a-ae1a-40bb-8bed-12ad7fb6ff3d",
+   "issueDate": "2027-01-12",
+   "issueTime": "09:00",
+   "accountId": "account-5d5dd361-2540-4f51-94aa-9a03b6cd830c",
+   "accountName": "Arda Tedarik",
+   "accountRef": "10",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 300,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 300,
+   "tryNet": 300,
+   "tryVat": 0,
+   "tryPayable": 300,
+   "dueDate": "2027-01-12",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-15T06:00:01.239Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 0,
+   "open": 300,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:kart:CK": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-12-10",
+    null,
+    300,
+    300
+   ],
+   [
+    "2027-01-10",
+    null,
+    300,
+    300
+   ],
+   [
+    "2027-02-10",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:takvim": [
+  {
+   "id": "cheque|cheque-f57c4dec-0138-4453-8bc4-aa35ca0caaee",
+   "source": "cheque",
+   "chequeId": "cheque-f57c4dec-0138-4453-8bc4-aa35ca0caaee",
+   "direction": "in",
+   "person": "Ece Evrak Bağı",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-3",
+   "kind": "date",
+   "dueDate": "2027-01-05",
+   "dueText": "05.01.2027",
+   "amount": 1000,
+   "partial": false,
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55",
+   "source": "invoice",
+   "invoiceId": "invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55",
+   "direction": "out",
+   "person": "Arda Tedarik",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Ödenecek Fatura KH-A4",
+   "kind": "date",
+   "dueDate": "2027-01-12",
+   "dueText": "12.01.2027",
+   "amount": 300,
+   "partial": false,
+   "days": -3,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-183942c2-32cb-4299-86fa-d8440e1cca8c",
+   "source": "invoice",
+   "invoiceId": "invoice-183942c2-32cb-4299-86fa-d8440e1cca8c",
+   "direction": "in",
+   "person": "Gül Aynı Gün",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000011",
+   "kind": "date",
+   "dueDate": "2026-12-20",
+   "dueText": "20.12.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-3b494435-05dd-4747-9da1-de2d0e9a1155",
+   "source": "invoice",
+   "invoiceId": "invoice-3b494435-05dd-4747-9da1-de2d0e9a1155",
+   "direction": "in",
+   "person": "Deniz Bağ Silindi",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000013",
+   "kind": "date",
+   "dueDate": "2026-12-20",
+   "dueText": "20.12.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-86b75185-da80-400a-aaef-1e87dbf3d992",
+   "source": "invoice",
+   "invoiceId": "invoice-86b75185-da80-400a-aaef-1e87dbf3d992",
+   "direction": "in",
+   "person": "Tülin S-T4-1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000016",
+   "kind": "date",
+   "dueDate": "2026-12-22",
+   "dueText": "22.12.2026",
+   "amount": 280,
+   "partial": true,
+   "days": -24,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-e993e7be-7657-4115-8d40-da5425540c5c",
+   "source": "invoice",
+   "invoiceId": "invoice-e993e7be-7657-4115-8d40-da5425540c5c",
+   "direction": "in",
+   "person": "Kemal Kısmi",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2027000000002",
+   "kind": "date",
+   "dueDate": "2027-01-12",
+   "dueText": "12.01.2027",
+   "amount": 300,
+   "partial": false,
+   "days": -3,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-fc39ac15-9740-4f3e-b32e-ec11af3aec2e",
+   "source": "account",
+   "accountId": "account-e0897bba-1d94-4588-a71f-086ec7c8f6a8",
+   "entryId": "aentry-fc39ac15-9740-4f3e-b32e-ec11af3aec2e",
+   "direction": "in",
+   "person": "Cem Kart Tahsilatı",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2027-01-05",
+   "dueText": "05.01.2027",
+   "amount": 300,
+   "days": -10,
+   "state": "overdue",
+   "note": "cx",
+   "entryDate": "2026-12-03",
+   "entryAmount": 300,
+   "entryDueDate": "2027-01-05",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "4",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+   "source": "account",
+   "accountId": "account-dab048b2-d8ca-4faa-a77a-865a76f1b53b",
+   "entryId": "aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+   "direction": "in",
+   "person": "Tülin S-T4-1",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2027-01-19",
+   "dueText": "19.01.2027",
+   "amount": 1245.4,
+   "days": 4,
+   "state": "upcoming",
+   "note": "tb",
+   "entryDate": "2026-12-05",
+   "entryAmount": 1245.4,
+   "entryDueDate": "2027-01-19",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-f57c4dec-0138-4453-8bc4-aa35ca0caaee",
+    "source": "cheque",
+    "chequeId": "cheque-f57c4dec-0138-4453-8bc4-aa35ca0caaee",
+    "direction": "in",
+    "person": "Ece Evrak Bağı",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-3",
+    "kind": "date",
+    "dueDate": "2027-01-05",
+    "dueText": "05.01.2027",
+    "amount": 1000,
+    "partial": false,
+    "days": -10,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55",
+    "source": "invoice",
+    "invoiceId": "invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55",
+    "direction": "out",
+    "person": "Arda Tedarik",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Ödenecek Fatura KH-A4",
+    "kind": "date",
+    "dueDate": "2027-01-12",
+    "dueText": "12.01.2027",
+    "amount": 300,
+    "partial": false,
+    "days": -3,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-183942c2-32cb-4299-86fa-d8440e1cca8c",
+    "source": "invoice",
+    "invoiceId": "invoice-183942c2-32cb-4299-86fa-d8440e1cca8c",
+    "direction": "in",
+    "person": "Gül Aynı Gün",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000011",
+    "kind": "date",
+    "dueDate": "2026-12-20",
+    "dueText": "20.12.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -26,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-3b494435-05dd-4747-9da1-de2d0e9a1155",
+    "source": "invoice",
+    "invoiceId": "invoice-3b494435-05dd-4747-9da1-de2d0e9a1155",
+    "direction": "in",
+    "person": "Deniz Bağ Silindi",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000013",
+    "kind": "date",
+    "dueDate": "2026-12-20",
+    "dueText": "20.12.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -26,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-86b75185-da80-400a-aaef-1e87dbf3d992",
+    "source": "invoice",
+    "invoiceId": "invoice-86b75185-da80-400a-aaef-1e87dbf3d992",
+    "direction": "in",
+    "person": "Tülin S-T4-1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000016",
+    "kind": "date",
+    "dueDate": "2026-12-22",
+    "dueText": "22.12.2026",
+    "amount": 280,
+    "partial": true,
+    "days": -24,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-e993e7be-7657-4115-8d40-da5425540c5c",
+    "source": "invoice",
+    "invoiceId": "invoice-e993e7be-7657-4115-8d40-da5425540c5c",
+    "direction": "in",
+    "person": "Kemal Kısmi",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2027000000002",
+    "kind": "date",
+    "dueDate": "2027-01-12",
+    "dueText": "12.01.2027",
+    "amount": 300,
+    "partial": false,
+    "days": -3,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-fc39ac15-9740-4f3e-b32e-ec11af3aec2e",
+    "source": "account",
+    "accountId": "account-e0897bba-1d94-4588-a71f-086ec7c8f6a8",
+    "entryId": "aentry-fc39ac15-9740-4f3e-b32e-ec11af3aec2e",
+    "direction": "in",
+    "person": "Cem Kart Tahsilatı",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2027-01-05",
+    "dueText": "05.01.2027",
+    "amount": 300,
+    "days": -10,
+    "state": "overdue",
+    "note": "cx",
+    "entryDate": "2026-12-03",
+    "entryAmount": 300,
+    "entryDueDate": "2027-01-05",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "4",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+    "source": "account",
+    "accountId": "account-dab048b2-d8ca-4faa-a77a-865a76f1b53b",
+    "entryId": "aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+    "direction": "in",
+    "person": "Tülin S-T4-1",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2027-01-19",
+    "dueText": "19.01.2027",
+    "amount": 1245.4,
+    "days": 4,
+    "state": "upcoming",
+    "note": "tb",
+    "entryDate": "2026-12-05",
+    "entryAmount": 1245.4,
+    "entryDueDate": "2027-01-19",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-12-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013",
+   "party": "Deniz Bağ Silindi",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-3b494435-05dd-4747-9da1-de2d0e9a1155"
+   },
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000011",
+   "party": "Gül Aynı Gün",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-183942c2-32cb-4299-86fa-d8440e1cca8c"
+   },
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-22",
+   "direction": "in",
+   "amount": 280,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000016 (kalan)",
+   "party": "Tülin S-T4-1",
+   "phone": "",
+   "detail": "Fatura tarihi 22.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-86b75185-da80-400a-aaef-1e87dbf3d992"
+   },
+   "days": -24,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Cem Kart Tahsilatı",
+   "phone": "",
+   "detail": "cx · Kayıt 03.12.2026 · 300,00 TL",
+   "id": "account|aentry-fc39ac15-9740-4f3e-b32e-ec11af3aec2e",
+   "entryId": "aentry-fc39ac15-9740-4f3e-b32e-ec11af3aec2e",
+   "ref": {
+    "type": "account",
+    "id": "account-e0897bba-1d94-4588-a71f-086ec7c8f6a8",
+    "entryId": "aentry-fc39ac15-9740-4f3e-b32e-ec11af3aec2e"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 1000,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-3 · Ziraat",
+   "party": "Ece Evrak Bağı",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-f57c4dec-0138-4453-8bc4-aa35ca0caaee"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-12",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000002",
+   "party": "Kemal Kısmi",
+   "phone": "",
+   "detail": "Fatura tarihi 12.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-e993e7be-7657-4115-8d40-da5425540c5c"
+   },
+   "days": -3,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-12",
+   "direction": "out",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Alış faturası KH-A4",
+   "party": "Arda Tedarik",
+   "phone": "",
+   "detail": "Fatura tarihi 12.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55"
+   },
+   "days": -3,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-19",
+   "direction": "in",
+   "amount": 1245.4,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tülin S-T4-1",
+   "phone": "",
+   "detail": "tb · Kayıt 05.12.2026 · 1.245,40 TL",
+   "id": "account|aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+   "entryId": "aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+   "ref": {
+    "type": "account",
+    "id": "account-dab048b2-d8ca-4faa-a77a-865a76f1b53b",
+    "entryId": "aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5"
+   },
+   "days": 4,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-02-10",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Cem Kart Tahsilatı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2a89bcde-340d-4945-9c94-7d3b07f16930"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-e0897bba-1d94-4588-a71f-086ec7c8f6a8",
+   "accountName": "Cem Kart Tahsilatı",
+   "detail": "Kart 1",
+   "days": 26,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-02-28",
+   "direction": "in",
+   "amount": 1000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Deniz Bağ Silindi",
+   "phone": "",
+   "detail": "db · Kayıt 02.12.2026 · 1.000,00 TL",
+   "id": "account|aentry-61dc99ab-4617-4939-9775-d443c631e150",
+   "entryId": "aentry-61dc99ab-4617-4939-9775-d443c631e150",
+   "ref": {
+    "type": "account",
+    "id": "account-b6934dfc-ba2b-4f04-a53a-83acb5f8395e",
+    "entryId": "aentry-61dc99ab-4617-4939-9775-d443c631e150"
+   },
+   "days": 44,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-02-28",
+   "direction": "in",
+   "amount": 500,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ece Evrak Bağı",
+   "phone": "",
+   "detail": "eb · Kayıt 02.12.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-d761baae-fb6a-4ca4-89fb-9a0c48b22441",
+   "entryId": "aentry-d761baae-fb6a-4ca4-89fb-9a0c48b22441",
+   "ref": {
+    "type": "account",
+    "id": "account-3f75ca66-c5ac-4d15-8e71-c4647b81fdf4",
+    "entryId": "aentry-d761baae-fb6a-4ca4-89fb-9a0c48b22441"
+   },
+   "days": 44,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-02-28",
+   "direction": "in",
+   "amount": 500,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Hakan Kilit Sonra",
+   "phone": "",
+   "detail": "hb · Kayıt 02.12.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-25c0bda9-b002-42f1-8ef7-dff50f7b2086",
+   "entryId": "aentry-25c0bda9-b002-42f1-8ef7-dff50f7b2086",
+   "ref": {
+    "type": "account",
+    "id": "account-a7a05748-79b7-4d61-a61c-41657caa7e72",
+    "entryId": "aentry-25c0bda9-b002-42f1-8ef7-dff50f7b2086"
+   },
+   "days": 44,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-02-28",
+   "direction": "in",
+   "amount": 1000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "İpek İade Bağı",
+   "phone": "",
+   "detail": "ib · Kayıt 02.12.2026 · 1.000,00 TL",
+   "id": "account|aentry-91d4b790-e8d7-4e89-bc3f-d9d7c2d2d038",
+   "entryId": "aentry-91d4b790-e8d7-4e89-bc3f-d9d7c2d2d038",
+   "ref": {
+    "type": "account",
+    "id": "account-ba1805b2-59ef-45b8-9c32-7669c1512847",
+    "entryId": "aentry-91d4b790-e8d7-4e89-bc3f-d9d7c2d2d038"
+   },
+   "days": 44,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-02-28",
+   "direction": "in",
+   "amount": 600,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Kemal Kısmi",
+   "phone": "",
+   "detail": "kb · Kayıt 02.12.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-62c1ad40-fdd8-46d8-abfa-8540a6671203",
+   "entryId": "aentry-62c1ad40-fdd8-46d8-abfa-8540a6671203",
+   "ref": {
+    "type": "account",
+    "id": "account-73c52df0-0b10-43dd-922d-f180416804d3",
+    "entryId": "aentry-62c1ad40-fdd8-46d8-abfa-8540a6671203"
+   },
+   "days": 44,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-02-28",
+   "direction": "out",
+   "amount": 600,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Arda Tedarik",
+   "phone": "",
+   "detail": "ab · Kayıt 02.12.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-d35f45b6-37b2-476c-aa8b-c274a9156d90",
+   "entryId": "aentry-d35f45b6-37b2-476c-aa8b-c274a9156d90",
+   "ref": {
+    "type": "account",
+    "id": "account-5d5dd361-2540-4f51-94aa-9a03b6cd830c",
+    "entryId": "aentry-d35f45b6-37b2-476c-aa8b-c274a9156d90"
+   },
+   "days": 44,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-03-31",
+   "direction": "in",
+   "amount": 10000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ferda F1F2F3",
+   "phone": "",
+   "detail": "ff2 · Kayıt 05.12.2026 · 10.000,00 TL",
+   "id": "account|aentry-eaf1bd03-1f11-4479-b92c-547eac037236",
+   "entryId": "aentry-eaf1bd03-1f11-4479-b92c-547eac037236",
+   "ref": {
+    "type": "account",
+    "id": "account-a8a5d3d1-f924-428d-95d5-3f0e0fe9cc72",
+    "entryId": "aentry-eaf1bd03-1f11-4479-b92c-547eac037236"
+   },
+   "days": 75,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2027-01-19",
+   "direction": "in",
+   "amount": 1245.4,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tülin S-T4-1",
+   "phone": "",
+   "detail": "tb · Kayıt 05.12.2026 · 1.245,40 TL",
+   "id": "account|aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+   "entryId": "aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+   "ref": {
+    "type": "account",
+    "id": "account-dab048b2-d8ca-4faa-a77a-865a76f1b53b",
+    "entryId": "aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 4
+   },
+   "balance": 31553.4
+  },
+  {
+   "date": "2027-02-10",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Cem Kart Tahsilatı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2a89bcde-340d-4945-9c94-7d3b07f16930"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-e0897bba-1d94-4588-a71f-086ec7c8f6a8",
+   "accountName": "Cem Kart Tahsilatı",
+   "balance": 31853.4
+  },
+  {
+   "date": "2026-12-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000011",
+   "party": "Gül Aynı Gün",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-183942c2-32cb-4299-86fa-d8440e1cca8c"
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013",
+   "party": "Deniz Bağ Silindi",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-3b494435-05dd-4747-9da1-de2d0e9a1155"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "direction": "in",
+   "amount": 280,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000016 (kalan)",
+   "party": "Tülin S-T4-1",
+   "phone": "",
+   "detail": "Fatura tarihi 22.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-86b75185-da80-400a-aaef-1e87dbf3d992"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 1000,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-3 · Ziraat",
+   "party": "Ece Evrak Bağı",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-f57c4dec-0138-4453-8bc4-aa35ca0caaee"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Cem Kart Tahsilatı",
+   "phone": "",
+   "detail": "cx · Kayıt 03.12.2026 · 300,00 TL",
+   "id": "account|aentry-fc39ac15-9740-4f3e-b32e-ec11af3aec2e",
+   "entryId": "aentry-fc39ac15-9740-4f3e-b32e-ec11af3aec2e",
+   "ref": {
+    "type": "account",
+    "id": "account-e0897bba-1d94-4588-a71f-086ec7c8f6a8",
+    "entryId": "aentry-fc39ac15-9740-4f3e-b32e-ec11af3aec2e"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -10
+   }
+  },
+  {
+   "date": "2027-01-12",
+   "direction": "out",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Alış faturası KH-A4",
+   "party": "Arda Tedarik",
+   "phone": "",
+   "detail": "Fatura tarihi 12.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55"
+   }
+  },
+  {
+   "date": "2027-01-12",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000002",
+   "party": "Kemal Kısmi",
+   "phone": "",
+   "detail": "Fatura tarihi 12.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-e993e7be-7657-4115-8d40-da5425540c5c"
+   }
+  }
+ ],
+ "k2:cari:T:deleteBlock": "Bu carinin 3 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:F:deleteBlock": "Bu carinin 3 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:K:deleteBlock": "Bu carinin 3 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:C:deleteBlock": "Bu carinin 2 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:G:deleteBlock": "Bu carinin 3 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:H:deleteBlock": "Bu carinin 3 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:D:deleteBlock": "Bu carinin 2 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:E:deleteBlock": "Bu carinin 2 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:I:deleteBlock": "Bu carinin 2 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:A:deleteBlock": "Bu carinin 3 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:fatura:FF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:TF": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:KF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:CF": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k2:fatura:GF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:HF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:DF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:EF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:IF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:AF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:TI": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k2:fatura:KF2": {
+  "open": 200,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:GF2": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:HF2": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:DF2": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:EF2": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:IF2": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:AF2": {
+  "open": 200,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:TF2": {
+  "open": 408,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:FF3": {
+  "open": 10000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:II": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k2:fatura:KF4": {
+  "open": 300,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:AF4": {
+  "open": 300,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55",
+   "kind": "purchase",
+   "kindLabel": "Alış Faturası",
+   "scenario": "expense_purchase",
+   "scenarioLabel": "Hizmet ve Gider Alışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "KH-A4",
+   "displayNo": "KH-A4",
+   "internalNumber": false,
+   "ettn": "4627004a-ae1a-40bb-8bed-12ad7fb6ff3d",
+   "issueDate": "2027-01-12",
+   "issueTime": "09:00",
+   "accountId": "account-5d5dd361-2540-4f51-94aa-9a03b6cd830c",
+   "accountName": "Arda Tedarik",
+   "accountRef": "10",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 300,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 300,
+   "tryNet": 300,
+   "tryVat": 0,
+   "tryPayable": 300,
+   "dueDate": "2027-01-12",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-15T06:00:01.239Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 0,
+   "open": 300,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k2:kart:CK": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-12-10",
+    null,
+    300,
+    300
+   ],
+   [
+    "2027-01-10",
+    null,
+    300,
+    0
+   ],
+   [
+    "2027-02-10",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k2:takvim": [
+  {
+   "id": "plan|plan-2a89bcde-340d-4945-9c94-7d3b07f16930|item-71928627-e459-44f3-827c-55bba37b96a0",
+   "source": "plan",
+   "planId": "plan-2a89bcde-340d-4945-9c94-7d3b07f16930",
+   "itemId": "item-71928627-e459-44f3-827c-55bba37b96a0",
+   "person": "Cem Kart Tahsilatı",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "2. taksit",
+   "kind": "date",
+   "dueDate": "2027-01-10",
+   "dueText": "10.01.2027",
+   "amount": 300,
+   "partial": false,
+   "days": -5,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-e0897bba-1d94-4588-a71f-086ec7c8f6a8",
+   "accountRef": "4",
+   "refNo": "1"
+  },
+  {
+   "id": "cheque|cheque-f57c4dec-0138-4453-8bc4-aa35ca0caaee",
+   "source": "cheque",
+   "chequeId": "cheque-f57c4dec-0138-4453-8bc4-aa35ca0caaee",
+   "direction": "in",
+   "person": "Ece Evrak Bağı",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-3",
+   "kind": "date",
+   "dueDate": "2027-01-05",
+   "dueText": "05.01.2027",
+   "amount": 1000,
+   "partial": false,
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-d7990917-fd3f-49cb-bf25-62a2973dc720",
+   "source": "invoice",
+   "invoiceId": "invoice-d7990917-fd3f-49cb-bf25-62a2973dc720",
+   "direction": "out",
+   "person": "Arda Tedarik",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Ödenecek Fatura KH-A2",
+   "kind": "date",
+   "dueDate": "2026-12-20",
+   "dueText": "20.12.2026",
+   "amount": 200,
+   "partial": true,
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55",
+   "source": "invoice",
+   "invoiceId": "invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55",
+   "direction": "out",
+   "person": "Arda Tedarik",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Ödenecek Fatura KH-A4",
+   "kind": "date",
+   "dueDate": "2027-01-12",
+   "dueText": "12.01.2027",
+   "amount": 300,
+   "partial": false,
+   "days": -3,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-4f4f2e3a-99cc-4418-bba5-ee86fdb92fe6",
+   "source": "invoice",
+   "invoiceId": "invoice-4f4f2e3a-99cc-4418-bba5-ee86fdb92fe6",
+   "direction": "in",
+   "person": "Kemal Kısmi",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000010",
+   "kind": "date",
+   "dueDate": "2026-12-20",
+   "dueText": "20.12.2026",
+   "amount": 200,
+   "partial": true,
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-183942c2-32cb-4299-86fa-d8440e1cca8c",
+   "source": "invoice",
+   "invoiceId": "invoice-183942c2-32cb-4299-86fa-d8440e1cca8c",
+   "direction": "in",
+   "person": "Gül Aynı Gün",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000011",
+   "kind": "date",
+   "dueDate": "2026-12-20",
+   "dueText": "20.12.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-52230e9c-4f0d-4f61-91e0-d7c791dac6d2",
+   "source": "invoice",
+   "invoiceId": "invoice-52230e9c-4f0d-4f61-91e0-d7c791dac6d2",
+   "direction": "in",
+   "person": "Hakan Kilit Sonra",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000012",
+   "kind": "date",
+   "dueDate": "2026-12-20",
+   "dueText": "20.12.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-3b494435-05dd-4747-9da1-de2d0e9a1155",
+   "source": "invoice",
+   "invoiceId": "invoice-3b494435-05dd-4747-9da1-de2d0e9a1155",
+   "direction": "in",
+   "person": "Deniz Bağ Silindi",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000013",
+   "kind": "date",
+   "dueDate": "2026-12-20",
+   "dueText": "20.12.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-8008a7fe-59e9-426b-8cd1-f4f171892363",
+   "source": "invoice",
+   "invoiceId": "invoice-8008a7fe-59e9-426b-8cd1-f4f171892363",
+   "direction": "in",
+   "person": "Ece Evrak Bağı",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000014",
+   "kind": "date",
+   "dueDate": "2026-12-20",
+   "dueText": "20.12.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-1c94e07c-a303-4fc8-91b5-3fcb433029e1",
+   "source": "invoice",
+   "invoiceId": "invoice-1c94e07c-a303-4fc8-91b5-3fcb433029e1",
+   "direction": "in",
+   "person": "İpek İade Bağı",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000015",
+   "kind": "date",
+   "dueDate": "2026-12-20",
+   "dueText": "20.12.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-86b75185-da80-400a-aaef-1e87dbf3d992",
+   "source": "invoice",
+   "invoiceId": "invoice-86b75185-da80-400a-aaef-1e87dbf3d992",
+   "direction": "in",
+   "person": "Tülin S-T4-1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000016",
+   "kind": "date",
+   "dueDate": "2026-12-22",
+   "dueText": "22.12.2026",
+   "amount": 408,
+   "partial": false,
+   "days": -24,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-1e24f345-85b0-4b2a-aa28-95391e1f3ac3",
+   "source": "invoice",
+   "invoiceId": "invoice-1e24f345-85b0-4b2a-aa28-95391e1f3ac3",
+   "direction": "in",
+   "person": "Ferda F1F2F3",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2027000000001",
+   "kind": "date",
+   "dueDate": "2027-01-05",
+   "dueText": "05.01.2027",
+   "amount": 10000,
+   "partial": false,
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-e993e7be-7657-4115-8d40-da5425540c5c",
+   "source": "invoice",
+   "invoiceId": "invoice-e993e7be-7657-4115-8d40-da5425540c5c",
+   "direction": "in",
+   "person": "Kemal Kısmi",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2027000000002",
+   "kind": "date",
+   "dueDate": "2027-01-12",
+   "dueText": "12.01.2027",
+   "amount": 300,
+   "partial": false,
+   "days": -3,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+   "source": "account",
+   "accountId": "account-dab048b2-d8ca-4faa-a77a-865a76f1b53b",
+   "entryId": "aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+   "direction": "in",
+   "person": "Tülin S-T4-1",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2027-01-19",
+   "dueText": "19.01.2027",
+   "amount": 1117.4,
+   "days": 4,
+   "state": "upcoming",
+   "note": "tb",
+   "entryDate": "2026-12-05",
+   "entryAmount": 1245.4,
+   "entryDueDate": "2027-01-19",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k2:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-2a89bcde-340d-4945-9c94-7d3b07f16930|item-71928627-e459-44f3-827c-55bba37b96a0",
+    "source": "plan",
+    "planId": "plan-2a89bcde-340d-4945-9c94-7d3b07f16930",
+    "itemId": "item-71928627-e459-44f3-827c-55bba37b96a0",
+    "person": "Cem Kart Tahsilatı",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "2. taksit",
+    "kind": "date",
+    "dueDate": "2027-01-10",
+    "dueText": "10.01.2027",
+    "amount": 300,
+    "partial": false,
+    "days": -5,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-e0897bba-1d94-4588-a71f-086ec7c8f6a8",
+    "accountRef": "4",
+    "refNo": "1"
+   },
+   {
+    "id": "cheque|cheque-f57c4dec-0138-4453-8bc4-aa35ca0caaee",
+    "source": "cheque",
+    "chequeId": "cheque-f57c4dec-0138-4453-8bc4-aa35ca0caaee",
+    "direction": "in",
+    "person": "Ece Evrak Bağı",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-3",
+    "kind": "date",
+    "dueDate": "2027-01-05",
+    "dueText": "05.01.2027",
+    "amount": 1000,
+    "partial": false,
+    "days": -10,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-d7990917-fd3f-49cb-bf25-62a2973dc720",
+    "source": "invoice",
+    "invoiceId": "invoice-d7990917-fd3f-49cb-bf25-62a2973dc720",
+    "direction": "out",
+    "person": "Arda Tedarik",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Ödenecek Fatura KH-A2",
+    "kind": "date",
+    "dueDate": "2026-12-20",
+    "dueText": "20.12.2026",
+    "amount": 200,
+    "partial": true,
+    "days": -26,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55",
+    "source": "invoice",
+    "invoiceId": "invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55",
+    "direction": "out",
+    "person": "Arda Tedarik",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Ödenecek Fatura KH-A4",
+    "kind": "date",
+    "dueDate": "2027-01-12",
+    "dueText": "12.01.2027",
+    "amount": 300,
+    "partial": false,
+    "days": -3,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-4f4f2e3a-99cc-4418-bba5-ee86fdb92fe6",
+    "source": "invoice",
+    "invoiceId": "invoice-4f4f2e3a-99cc-4418-bba5-ee86fdb92fe6",
+    "direction": "in",
+    "person": "Kemal Kısmi",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000010",
+    "kind": "date",
+    "dueDate": "2026-12-20",
+    "dueText": "20.12.2026",
+    "amount": 200,
+    "partial": true,
+    "days": -26,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-183942c2-32cb-4299-86fa-d8440e1cca8c",
+    "source": "invoice",
+    "invoiceId": "invoice-183942c2-32cb-4299-86fa-d8440e1cca8c",
+    "direction": "in",
+    "person": "Gül Aynı Gün",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000011",
+    "kind": "date",
+    "dueDate": "2026-12-20",
+    "dueText": "20.12.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -26,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-52230e9c-4f0d-4f61-91e0-d7c791dac6d2",
+    "source": "invoice",
+    "invoiceId": "invoice-52230e9c-4f0d-4f61-91e0-d7c791dac6d2",
+    "direction": "in",
+    "person": "Hakan Kilit Sonra",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000012",
+    "kind": "date",
+    "dueDate": "2026-12-20",
+    "dueText": "20.12.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -26,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-3b494435-05dd-4747-9da1-de2d0e9a1155",
+    "source": "invoice",
+    "invoiceId": "invoice-3b494435-05dd-4747-9da1-de2d0e9a1155",
+    "direction": "in",
+    "person": "Deniz Bağ Silindi",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000013",
+    "kind": "date",
+    "dueDate": "2026-12-20",
+    "dueText": "20.12.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -26,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-8008a7fe-59e9-426b-8cd1-f4f171892363",
+    "source": "invoice",
+    "invoiceId": "invoice-8008a7fe-59e9-426b-8cd1-f4f171892363",
+    "direction": "in",
+    "person": "Ece Evrak Bağı",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000014",
+    "kind": "date",
+    "dueDate": "2026-12-20",
+    "dueText": "20.12.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -26,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-1c94e07c-a303-4fc8-91b5-3fcb433029e1",
+    "source": "invoice",
+    "invoiceId": "invoice-1c94e07c-a303-4fc8-91b5-3fcb433029e1",
+    "direction": "in",
+    "person": "İpek İade Bağı",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000015",
+    "kind": "date",
+    "dueDate": "2026-12-20",
+    "dueText": "20.12.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -26,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-86b75185-da80-400a-aaef-1e87dbf3d992",
+    "source": "invoice",
+    "invoiceId": "invoice-86b75185-da80-400a-aaef-1e87dbf3d992",
+    "direction": "in",
+    "person": "Tülin S-T4-1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000016",
+    "kind": "date",
+    "dueDate": "2026-12-22",
+    "dueText": "22.12.2026",
+    "amount": 408,
+    "partial": false,
+    "days": -24,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-1e24f345-85b0-4b2a-aa28-95391e1f3ac3",
+    "source": "invoice",
+    "invoiceId": "invoice-1e24f345-85b0-4b2a-aa28-95391e1f3ac3",
+    "direction": "in",
+    "person": "Ferda F1F2F3",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2027000000001",
+    "kind": "date",
+    "dueDate": "2027-01-05",
+    "dueText": "05.01.2027",
+    "amount": 10000,
+    "partial": false,
+    "days": -10,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-e993e7be-7657-4115-8d40-da5425540c5c",
+    "source": "invoice",
+    "invoiceId": "invoice-e993e7be-7657-4115-8d40-da5425540c5c",
+    "direction": "in",
+    "person": "Kemal Kısmi",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2027000000002",
+    "kind": "date",
+    "dueDate": "2027-01-12",
+    "dueText": "12.01.2027",
+    "amount": 300,
+    "partial": false,
+    "days": -3,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+    "source": "account",
+    "accountId": "account-dab048b2-d8ca-4faa-a77a-865a76f1b53b",
+    "entryId": "aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+    "direction": "in",
+    "person": "Tülin S-T4-1",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2027-01-19",
+    "dueText": "19.01.2027",
+    "amount": 1117.4,
+    "days": 4,
+    "state": "upcoming",
+    "note": "tb",
+    "entryDate": "2026-12-05",
+    "entryAmount": 1245.4,
+    "entryDueDate": "2027-01-19",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [
+  {
+   "date": "2026-12-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013",
+   "party": "Deniz Bağ Silindi",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-3b494435-05dd-4747-9da1-de2d0e9a1155"
+   },
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000014",
+   "party": "Ece Evrak Bağı",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-8008a7fe-59e9-426b-8cd1-f4f171892363"
+   },
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000011",
+   "party": "Gül Aynı Gün",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-183942c2-32cb-4299-86fa-d8440e1cca8c"
+   },
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000012",
+   "party": "Hakan Kilit Sonra",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-52230e9c-4f0d-4f61-91e0-d7c791dac6d2"
+   },
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000015",
+   "party": "İpek İade Bağı",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-1c94e07c-a303-4fc8-91b5-3fcb433029e1"
+   },
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-20",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000010 (kalan)",
+   "party": "Kemal Kısmi",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-4f4f2e3a-99cc-4418-bba5-ee86fdb92fe6"
+   },
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-20",
+   "direction": "out",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Alış faturası KH-A2 (kalan)",
+   "party": "Arda Tedarik",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-d7990917-fd3f-49cb-bf25-62a2973dc720"
+   },
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-22",
+   "direction": "in",
+   "amount": 408,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000016",
+   "party": "Tülin S-T4-1",
+   "phone": "",
+   "detail": "Fatura tarihi 22.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-86b75185-da80-400a-aaef-1e87dbf3d992"
+   },
+   "days": -24,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 1000,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-3 · Ziraat",
+   "party": "Ece Evrak Bağı",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-f57c4dec-0138-4453-8bc4-aa35ca0caaee"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 10000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000001",
+   "party": "Ferda F1F2F3",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-1e24f345-85b0-4b2a-aa28-95391e1f3ac3"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-10",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Cem Kart Tahsilatı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2a89bcde-340d-4945-9c94-7d3b07f16930"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-e0897bba-1d94-4588-a71f-086ec7c8f6a8",
+   "accountName": "Cem Kart Tahsilatı",
+   "detail": "Kart 1",
+   "days": -5,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-12",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000002",
+   "party": "Kemal Kısmi",
+   "phone": "",
+   "detail": "Fatura tarihi 12.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-e993e7be-7657-4115-8d40-da5425540c5c"
+   },
+   "days": -3,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-12",
+   "direction": "out",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Alış faturası KH-A4",
+   "party": "Arda Tedarik",
+   "phone": "",
+   "detail": "Fatura tarihi 12.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55"
+   },
+   "days": -3,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-19",
+   "direction": "in",
+   "amount": 1117.4,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tülin S-T4-1",
+   "phone": "",
+   "detail": "tb · Kayıt 05.12.2026 · 1.245,40 TL · kalan",
+   "id": "account|aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+   "entryId": "aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+   "ref": {
+    "type": "account",
+    "id": "account-dab048b2-d8ca-4faa-a77a-865a76f1b53b",
+    "entryId": "aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5"
+   },
+   "days": 4,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-02-10",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Cem Kart Tahsilatı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2a89bcde-340d-4945-9c94-7d3b07f16930"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-e0897bba-1d94-4588-a71f-086ec7c8f6a8",
+   "accountName": "Cem Kart Tahsilatı",
+   "detail": "Kart 1",
+   "days": 26,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-02-28",
+   "direction": "in",
+   "amount": 1000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Deniz Bağ Silindi",
+   "phone": "",
+   "detail": "db · Kayıt 02.12.2026 · 1.000,00 TL",
+   "id": "account|aentry-61dc99ab-4617-4939-9775-d443c631e150",
+   "entryId": "aentry-61dc99ab-4617-4939-9775-d443c631e150",
+   "ref": {
+    "type": "account",
+    "id": "account-b6934dfc-ba2b-4f04-a53a-83acb5f8395e",
+    "entryId": "aentry-61dc99ab-4617-4939-9775-d443c631e150"
+   },
+   "days": 44,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-02-28",
+   "direction": "in",
+   "amount": 500,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "İpek İade Bağı",
+   "phone": "",
+   "detail": "ib · Kayıt 02.12.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-91d4b790-e8d7-4e89-bc3f-d9d7c2d2d038",
+   "entryId": "aentry-91d4b790-e8d7-4e89-bc3f-d9d7c2d2d038",
+   "ref": {
+    "type": "account",
+    "id": "account-ba1805b2-59ef-45b8-9c32-7669c1512847",
+    "entryId": "aentry-91d4b790-e8d7-4e89-bc3f-d9d7c2d2d038"
+   },
+   "days": 44,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-02-28",
+   "direction": "in",
+   "amount": 400,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Kemal Kısmi",
+   "phone": "",
+   "detail": "kb · Kayıt 02.12.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-62c1ad40-fdd8-46d8-abfa-8540a6671203",
+   "entryId": "aentry-62c1ad40-fdd8-46d8-abfa-8540a6671203",
+   "ref": {
+    "type": "account",
+    "id": "account-73c52df0-0b10-43dd-922d-f180416804d3",
+    "entryId": "aentry-62c1ad40-fdd8-46d8-abfa-8540a6671203"
+   },
+   "days": 44,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-02-28",
+   "direction": "out",
+   "amount": 400,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Arda Tedarik",
+   "phone": "",
+   "detail": "ab · Kayıt 02.12.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-d35f45b6-37b2-476c-aa8b-c274a9156d90",
+   "entryId": "aentry-d35f45b6-37b2-476c-aa8b-c274a9156d90",
+   "ref": {
+    "type": "account",
+    "id": "account-5d5dd361-2540-4f51-94aa-9a03b6cd830c",
+    "entryId": "aentry-d35f45b6-37b2-476c-aa8b-c274a9156d90"
+   },
+   "days": 44,
+   "state": "upcoming"
+  }
+ ],
+ "k2:projeksiyon": [
+  {
+   "date": "2027-01-19",
+   "direction": "in",
+   "amount": 1117.4,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tülin S-T4-1",
+   "phone": "",
+   "detail": "tb · Kayıt 05.12.2026 · 1.245,40 TL · kalan",
+   "id": "account|aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+   "entryId": "aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+   "ref": {
+    "type": "account",
+    "id": "account-dab048b2-d8ca-4faa-a77a-865a76f1b53b",
+    "entryId": "aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 4
+   },
+   "balance": 43053.4
+  },
+  {
+   "date": "2027-02-10",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Cem Kart Tahsilatı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2a89bcde-340d-4945-9c94-7d3b07f16930"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-e0897bba-1d94-4588-a71f-086ec7c8f6a8",
+   "accountName": "Cem Kart Tahsilatı",
+   "balance": 43353.4
+  },
+  {
+   "date": "2026-12-20",
+   "direction": "out",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Alış faturası KH-A2 (kalan)",
+   "party": "Arda Tedarik",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-d7990917-fd3f-49cb-bf25-62a2973dc720"
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000010 (kalan)",
+   "party": "Kemal Kısmi",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-4f4f2e3a-99cc-4418-bba5-ee86fdb92fe6"
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000011",
+   "party": "Gül Aynı Gün",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-183942c2-32cb-4299-86fa-d8440e1cca8c"
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000012",
+   "party": "Hakan Kilit Sonra",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-52230e9c-4f0d-4f61-91e0-d7c791dac6d2"
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013",
+   "party": "Deniz Bağ Silindi",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-3b494435-05dd-4747-9da1-de2d0e9a1155"
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000014",
+   "party": "Ece Evrak Bağı",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-8008a7fe-59e9-426b-8cd1-f4f171892363"
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000015",
+   "party": "İpek İade Bağı",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-1c94e07c-a303-4fc8-91b5-3fcb433029e1"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "direction": "in",
+   "amount": 408,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000016",
+   "party": "Tülin S-T4-1",
+   "phone": "",
+   "detail": "Fatura tarihi 22.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-86b75185-da80-400a-aaef-1e87dbf3d992"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 1000,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-3 · Ziraat",
+   "party": "Ece Evrak Bağı",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-f57c4dec-0138-4453-8bc4-aa35ca0caaee"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 10000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000001",
+   "party": "Ferda F1F2F3",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-1e24f345-85b0-4b2a-aa28-95391e1f3ac3"
+   }
+  },
+  {
+   "date": "2027-01-10",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Cem Kart Tahsilatı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2a89bcde-340d-4945-9c94-7d3b07f16930"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-e0897bba-1d94-4588-a71f-086ec7c8f6a8",
+   "accountName": "Cem Kart Tahsilatı"
+  },
+  {
+   "date": "2027-01-12",
+   "direction": "out",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Alış faturası KH-A4",
+   "party": "Arda Tedarik",
+   "phone": "",
+   "detail": "Fatura tarihi 12.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55"
+   }
+  },
+  {
+   "date": "2027-01-12",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000002",
+   "party": "Kemal Kısmi",
+   "phone": "",
+   "detail": "Fatura tarihi 12.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-e993e7be-7657-4115-8d40-da5425540c5c"
+   }
+  }
+ ],
+ "k3:cari:T:deleteBlock": "Bu carinin 3 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:F:deleteBlock": "Bu carinin 3 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:K:deleteBlock": "Bu carinin 3 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:C:deleteBlock": "Bu carinin 2 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:G:deleteBlock": "Bu carinin 3 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:H:deleteBlock": "Bu carinin 3 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:D:deleteBlock": "Bu carinin 2 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:E:deleteBlock": "Bu carinin 2 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:I:deleteBlock": "Bu carinin 2 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:A:deleteBlock": "Bu carinin 3 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:fatura:FF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:TF": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:KF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:CF": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k3:fatura:GF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:HF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:DF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:EF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:IF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:AF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:TI": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k3:fatura:KF2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:GF2": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:fatura:HF2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:DF2": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:fatura:EF2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:IF2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:AF2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:TF2": {
+  "open": 280,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:fatura:FF3": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:II": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k3:fatura:KF4": {
+  "open": 300,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:fatura:AF4": {
+  "open": 300,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55",
+   "kind": "purchase",
+   "kindLabel": "Alış Faturası",
+   "scenario": "expense_purchase",
+   "scenarioLabel": "Hizmet ve Gider Alışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "KH-A4",
+   "displayNo": "KH-A4",
+   "internalNumber": false,
+   "ettn": "4627004a-ae1a-40bb-8bed-12ad7fb6ff3d",
+   "issueDate": "2027-01-12",
+   "issueTime": "09:00",
+   "accountId": "account-5d5dd361-2540-4f51-94aa-9a03b6cd830c",
+   "accountName": "Arda Tedarik",
+   "accountRef": "10",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 300,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 300,
+   "tryNet": 300,
+   "tryVat": 0,
+   "tryPayable": 300,
+   "dueDate": "2027-01-12",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-15T06:00:01.239Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 0,
+   "open": 300,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k3:kart:CK": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-12-10",
+    null,
+    300,
+    300
+   ],
+   [
+    "2027-01-10",
+    null,
+    300,
+    300
+   ],
+   [
+    "2027-02-10",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k3:takvim": [
+  {
+   "id": "cheque|cheque-f57c4dec-0138-4453-8bc4-aa35ca0caaee",
+   "source": "cheque",
+   "chequeId": "cheque-f57c4dec-0138-4453-8bc4-aa35ca0caaee",
+   "direction": "in",
+   "person": "Ece Evrak Bağı",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-3",
+   "kind": "date",
+   "dueDate": "2027-01-05",
+   "dueText": "05.01.2027",
+   "amount": 1000,
+   "partial": false,
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55",
+   "source": "invoice",
+   "invoiceId": "invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55",
+   "direction": "out",
+   "person": "Arda Tedarik",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Ödenecek Fatura KH-A4",
+   "kind": "date",
+   "dueDate": "2027-01-12",
+   "dueText": "12.01.2027",
+   "amount": 300,
+   "partial": false,
+   "days": -3,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-183942c2-32cb-4299-86fa-d8440e1cca8c",
+   "source": "invoice",
+   "invoiceId": "invoice-183942c2-32cb-4299-86fa-d8440e1cca8c",
+   "direction": "in",
+   "person": "Gül Aynı Gün",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000011",
+   "kind": "date",
+   "dueDate": "2026-12-20",
+   "dueText": "20.12.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-3b494435-05dd-4747-9da1-de2d0e9a1155",
+   "source": "invoice",
+   "invoiceId": "invoice-3b494435-05dd-4747-9da1-de2d0e9a1155",
+   "direction": "in",
+   "person": "Deniz Bağ Silindi",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000013",
+   "kind": "date",
+   "dueDate": "2026-12-20",
+   "dueText": "20.12.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-86b75185-da80-400a-aaef-1e87dbf3d992",
+   "source": "invoice",
+   "invoiceId": "invoice-86b75185-da80-400a-aaef-1e87dbf3d992",
+   "direction": "in",
+   "person": "Tülin S-T4-1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000016",
+   "kind": "date",
+   "dueDate": "2026-12-22",
+   "dueText": "22.12.2026",
+   "amount": 280,
+   "partial": true,
+   "days": -24,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-e993e7be-7657-4115-8d40-da5425540c5c",
+   "source": "invoice",
+   "invoiceId": "invoice-e993e7be-7657-4115-8d40-da5425540c5c",
+   "direction": "in",
+   "person": "Kemal Kısmi",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2027000000002",
+   "kind": "date",
+   "dueDate": "2027-01-12",
+   "dueText": "12.01.2027",
+   "amount": 300,
+   "partial": false,
+   "days": -3,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-fc39ac15-9740-4f3e-b32e-ec11af3aec2e",
+   "source": "account",
+   "accountId": "account-e0897bba-1d94-4588-a71f-086ec7c8f6a8",
+   "entryId": "aentry-fc39ac15-9740-4f3e-b32e-ec11af3aec2e",
+   "direction": "in",
+   "person": "Cem Kart Tahsilatı",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2027-01-05",
+   "dueText": "05.01.2027",
+   "amount": 300,
+   "days": -10,
+   "state": "overdue",
+   "note": "cx",
+   "entryDate": "2026-12-03",
+   "entryAmount": 300,
+   "entryDueDate": "2027-01-05",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "4",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+   "source": "account",
+   "accountId": "account-dab048b2-d8ca-4faa-a77a-865a76f1b53b",
+   "entryId": "aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+   "direction": "in",
+   "person": "Tülin S-T4-1",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2027-01-19",
+   "dueText": "19.01.2027",
+   "amount": 1245.4,
+   "days": 4,
+   "state": "upcoming",
+   "note": "tb",
+   "entryDate": "2026-12-05",
+   "entryAmount": 1245.4,
+   "entryDueDate": "2027-01-19",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k3:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-f57c4dec-0138-4453-8bc4-aa35ca0caaee",
+    "source": "cheque",
+    "chequeId": "cheque-f57c4dec-0138-4453-8bc4-aa35ca0caaee",
+    "direction": "in",
+    "person": "Ece Evrak Bağı",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-3",
+    "kind": "date",
+    "dueDate": "2027-01-05",
+    "dueText": "05.01.2027",
+    "amount": 1000,
+    "partial": false,
+    "days": -10,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55",
+    "source": "invoice",
+    "invoiceId": "invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55",
+    "direction": "out",
+    "person": "Arda Tedarik",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Ödenecek Fatura KH-A4",
+    "kind": "date",
+    "dueDate": "2027-01-12",
+    "dueText": "12.01.2027",
+    "amount": 300,
+    "partial": false,
+    "days": -3,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-183942c2-32cb-4299-86fa-d8440e1cca8c",
+    "source": "invoice",
+    "invoiceId": "invoice-183942c2-32cb-4299-86fa-d8440e1cca8c",
+    "direction": "in",
+    "person": "Gül Aynı Gün",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000011",
+    "kind": "date",
+    "dueDate": "2026-12-20",
+    "dueText": "20.12.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -26,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-3b494435-05dd-4747-9da1-de2d0e9a1155",
+    "source": "invoice",
+    "invoiceId": "invoice-3b494435-05dd-4747-9da1-de2d0e9a1155",
+    "direction": "in",
+    "person": "Deniz Bağ Silindi",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000013",
+    "kind": "date",
+    "dueDate": "2026-12-20",
+    "dueText": "20.12.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -26,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-86b75185-da80-400a-aaef-1e87dbf3d992",
+    "source": "invoice",
+    "invoiceId": "invoice-86b75185-da80-400a-aaef-1e87dbf3d992",
+    "direction": "in",
+    "person": "Tülin S-T4-1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000016",
+    "kind": "date",
+    "dueDate": "2026-12-22",
+    "dueText": "22.12.2026",
+    "amount": 280,
+    "partial": true,
+    "days": -24,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-e993e7be-7657-4115-8d40-da5425540c5c",
+    "source": "invoice",
+    "invoiceId": "invoice-e993e7be-7657-4115-8d40-da5425540c5c",
+    "direction": "in",
+    "person": "Kemal Kısmi",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2027000000002",
+    "kind": "date",
+    "dueDate": "2027-01-12",
+    "dueText": "12.01.2027",
+    "amount": 300,
+    "partial": false,
+    "days": -3,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-fc39ac15-9740-4f3e-b32e-ec11af3aec2e",
+    "source": "account",
+    "accountId": "account-e0897bba-1d94-4588-a71f-086ec7c8f6a8",
+    "entryId": "aentry-fc39ac15-9740-4f3e-b32e-ec11af3aec2e",
+    "direction": "in",
+    "person": "Cem Kart Tahsilatı",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2027-01-05",
+    "dueText": "05.01.2027",
+    "amount": 300,
+    "days": -10,
+    "state": "overdue",
+    "note": "cx",
+    "entryDate": "2026-12-03",
+    "entryAmount": 300,
+    "entryDueDate": "2027-01-05",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "4",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+    "source": "account",
+    "accountId": "account-dab048b2-d8ca-4faa-a77a-865a76f1b53b",
+    "entryId": "aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+    "direction": "in",
+    "person": "Tülin S-T4-1",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2027-01-19",
+    "dueText": "19.01.2027",
+    "amount": 1245.4,
+    "days": 4,
+    "state": "upcoming",
+    "note": "tb",
+    "entryDate": "2026-12-05",
+    "entryAmount": 1245.4,
+    "entryDueDate": "2027-01-19",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k3:vadeTakip": [
+  {
+   "date": "2026-12-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013",
+   "party": "Deniz Bağ Silindi",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-3b494435-05dd-4747-9da1-de2d0e9a1155"
+   },
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000011",
+   "party": "Gül Aynı Gün",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-183942c2-32cb-4299-86fa-d8440e1cca8c"
+   },
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-22",
+   "direction": "in",
+   "amount": 280,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000016 (kalan)",
+   "party": "Tülin S-T4-1",
+   "phone": "",
+   "detail": "Fatura tarihi 22.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-86b75185-da80-400a-aaef-1e87dbf3d992"
+   },
+   "days": -24,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Cem Kart Tahsilatı",
+   "phone": "",
+   "detail": "cx · Kayıt 03.12.2026 · 300,00 TL",
+   "id": "account|aentry-fc39ac15-9740-4f3e-b32e-ec11af3aec2e",
+   "entryId": "aentry-fc39ac15-9740-4f3e-b32e-ec11af3aec2e",
+   "ref": {
+    "type": "account",
+    "id": "account-e0897bba-1d94-4588-a71f-086ec7c8f6a8",
+    "entryId": "aentry-fc39ac15-9740-4f3e-b32e-ec11af3aec2e"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 1000,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-3 · Ziraat",
+   "party": "Ece Evrak Bağı",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-f57c4dec-0138-4453-8bc4-aa35ca0caaee"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-12",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000002",
+   "party": "Kemal Kısmi",
+   "phone": "",
+   "detail": "Fatura tarihi 12.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-e993e7be-7657-4115-8d40-da5425540c5c"
+   },
+   "days": -3,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-12",
+   "direction": "out",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Alış faturası KH-A4",
+   "party": "Arda Tedarik",
+   "phone": "",
+   "detail": "Fatura tarihi 12.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55"
+   },
+   "days": -3,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-19",
+   "direction": "in",
+   "amount": 1245.4,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tülin S-T4-1",
+   "phone": "",
+   "detail": "tb · Kayıt 05.12.2026 · 1.245,40 TL",
+   "id": "account|aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+   "entryId": "aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+   "ref": {
+    "type": "account",
+    "id": "account-dab048b2-d8ca-4faa-a77a-865a76f1b53b",
+    "entryId": "aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5"
+   },
+   "days": 4,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-02-10",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Cem Kart Tahsilatı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2a89bcde-340d-4945-9c94-7d3b07f16930"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-e0897bba-1d94-4588-a71f-086ec7c8f6a8",
+   "accountName": "Cem Kart Tahsilatı",
+   "detail": "Kart 1",
+   "days": 26,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-02-28",
+   "direction": "in",
+   "amount": 1000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Deniz Bağ Silindi",
+   "phone": "",
+   "detail": "db · Kayıt 02.12.2026 · 1.000,00 TL",
+   "id": "account|aentry-61dc99ab-4617-4939-9775-d443c631e150",
+   "entryId": "aentry-61dc99ab-4617-4939-9775-d443c631e150",
+   "ref": {
+    "type": "account",
+    "id": "account-b6934dfc-ba2b-4f04-a53a-83acb5f8395e",
+    "entryId": "aentry-61dc99ab-4617-4939-9775-d443c631e150"
+   },
+   "days": 44,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-02-28",
+   "direction": "in",
+   "amount": 500,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ece Evrak Bağı",
+   "phone": "",
+   "detail": "eb · Kayıt 02.12.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-d761baae-fb6a-4ca4-89fb-9a0c48b22441",
+   "entryId": "aentry-d761baae-fb6a-4ca4-89fb-9a0c48b22441",
+   "ref": {
+    "type": "account",
+    "id": "account-3f75ca66-c5ac-4d15-8e71-c4647b81fdf4",
+    "entryId": "aentry-d761baae-fb6a-4ca4-89fb-9a0c48b22441"
+   },
+   "days": 44,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-02-28",
+   "direction": "in",
+   "amount": 500,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Hakan Kilit Sonra",
+   "phone": "",
+   "detail": "hb · Kayıt 02.12.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-25c0bda9-b002-42f1-8ef7-dff50f7b2086",
+   "entryId": "aentry-25c0bda9-b002-42f1-8ef7-dff50f7b2086",
+   "ref": {
+    "type": "account",
+    "id": "account-a7a05748-79b7-4d61-a61c-41657caa7e72",
+    "entryId": "aentry-25c0bda9-b002-42f1-8ef7-dff50f7b2086"
+   },
+   "days": 44,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-02-28",
+   "direction": "in",
+   "amount": 1000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "İpek İade Bağı",
+   "phone": "",
+   "detail": "ib · Kayıt 02.12.2026 · 1.000,00 TL",
+   "id": "account|aentry-91d4b790-e8d7-4e89-bc3f-d9d7c2d2d038",
+   "entryId": "aentry-91d4b790-e8d7-4e89-bc3f-d9d7c2d2d038",
+   "ref": {
+    "type": "account",
+    "id": "account-ba1805b2-59ef-45b8-9c32-7669c1512847",
+    "entryId": "aentry-91d4b790-e8d7-4e89-bc3f-d9d7c2d2d038"
+   },
+   "days": 44,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-02-28",
+   "direction": "in",
+   "amount": 600,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Kemal Kısmi",
+   "phone": "",
+   "detail": "kb · Kayıt 02.12.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-62c1ad40-fdd8-46d8-abfa-8540a6671203",
+   "entryId": "aentry-62c1ad40-fdd8-46d8-abfa-8540a6671203",
+   "ref": {
+    "type": "account",
+    "id": "account-73c52df0-0b10-43dd-922d-f180416804d3",
+    "entryId": "aentry-62c1ad40-fdd8-46d8-abfa-8540a6671203"
+   },
+   "days": 44,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-02-28",
+   "direction": "out",
+   "amount": 600,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Arda Tedarik",
+   "phone": "",
+   "detail": "ab · Kayıt 02.12.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-d35f45b6-37b2-476c-aa8b-c274a9156d90",
+   "entryId": "aentry-d35f45b6-37b2-476c-aa8b-c274a9156d90",
+   "ref": {
+    "type": "account",
+    "id": "account-5d5dd361-2540-4f51-94aa-9a03b6cd830c",
+    "entryId": "aentry-d35f45b6-37b2-476c-aa8b-c274a9156d90"
+   },
+   "days": 44,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-03-31",
+   "direction": "in",
+   "amount": 10000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ferda F1F2F3",
+   "phone": "",
+   "detail": "ff2 · Kayıt 05.12.2026 · 10.000,00 TL",
+   "id": "account|aentry-eaf1bd03-1f11-4479-b92c-547eac037236",
+   "entryId": "aentry-eaf1bd03-1f11-4479-b92c-547eac037236",
+   "ref": {
+    "type": "account",
+    "id": "account-a8a5d3d1-f924-428d-95d5-3f0e0fe9cc72",
+    "entryId": "aentry-eaf1bd03-1f11-4479-b92c-547eac037236"
+   },
+   "days": 75,
+   "state": "upcoming"
+  }
+ ],
+ "k3:projeksiyon": [
+  {
+   "date": "2027-01-19",
+   "direction": "in",
+   "amount": 1245.4,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tülin S-T4-1",
+   "phone": "",
+   "detail": "tb · Kayıt 05.12.2026 · 1.245,40 TL",
+   "id": "account|aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+   "entryId": "aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5",
+   "ref": {
+    "type": "account",
+    "id": "account-dab048b2-d8ca-4faa-a77a-865a76f1b53b",
+    "entryId": "aentry-e276a96c-a875-472d-a8e5-0f1be6cb70f5"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 4
+   },
+   "balance": 31553.4
+  },
+  {
+   "date": "2027-02-10",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Cem Kart Tahsilatı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-2a89bcde-340d-4945-9c94-7d3b07f16930"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-e0897bba-1d94-4588-a71f-086ec7c8f6a8",
+   "accountName": "Cem Kart Tahsilatı",
+   "balance": 31853.4
+  },
+  {
+   "date": "2026-12-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000011",
+   "party": "Gül Aynı Gün",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-183942c2-32cb-4299-86fa-d8440e1cca8c"
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013",
+   "party": "Deniz Bağ Silindi",
+   "phone": "",
+   "detail": "Fatura tarihi 20.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-3b494435-05dd-4747-9da1-de2d0e9a1155"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "direction": "in",
+   "amount": 280,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000016 (kalan)",
+   "party": "Tülin S-T4-1",
+   "phone": "",
+   "detail": "Fatura tarihi 22.12.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-86b75185-da80-400a-aaef-1e87dbf3d992"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 1000,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-3 · Ziraat",
+   "party": "Ece Evrak Bağı",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-f57c4dec-0138-4453-8bc4-aa35ca0caaee"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Cem Kart Tahsilatı",
+   "phone": "",
+   "detail": "cx · Kayıt 03.12.2026 · 300,00 TL",
+   "id": "account|aentry-fc39ac15-9740-4f3e-b32e-ec11af3aec2e",
+   "entryId": "aentry-fc39ac15-9740-4f3e-b32e-ec11af3aec2e",
+   "ref": {
+    "type": "account",
+    "id": "account-e0897bba-1d94-4588-a71f-086ec7c8f6a8",
+    "entryId": "aentry-fc39ac15-9740-4f3e-b32e-ec11af3aec2e"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -10
+   }
+  },
+  {
+   "date": "2027-01-12",
+   "direction": "out",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Alış faturası KH-A4",
+   "party": "Arda Tedarik",
+   "phone": "",
+   "detail": "Fatura tarihi 12.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-8f954245-666c-4f3e-be6b-3bd99c49ee55"
+   }
+  },
+  {
+   "date": "2027-01-12",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000002",
+   "party": "Kemal Kısmi",
+   "phone": "",
+   "detail": "Fatura tarihi 12.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-e993e7be-7657-4115-8d40-da5425540c5c"
+   }
+  }
+ ]
+}

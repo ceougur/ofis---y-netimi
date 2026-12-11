@@ -1,0 +1,356 @@
+{
+ "pos:kurulum": {
+  "banka": 200,
+  "ayar": 200,
+  "pos": 200
+ },
+ "iade:i1": {
+  "tahsilat": "p1",
+  "hareket": "aentry-26d4a532-de80-4f17-96b6-62865883464a",
+  "satislar": 200,
+  "sale": "psale-6af70cf9-fb3c-4157-8ce3-2a04acd76c96"
+ },
+ "iade:i2": {
+  "tahsilat": "p2",
+  "hareket": "aentry-a7cf47ac-49c3-48a3-94b7-1079f2457c23",
+  "satislar": 200,
+  "sale": "psale-90720625-afe8-4c63-8565-57d6764109c0"
+ },
+ "iade:i3": {
+  "tahsilat": "p3",
+  "hareket": "aentry-914fe199-a3d5-468c-9188-7767a5fb2b1c",
+  "satislar": 200,
+  "sale": "psale-a8f2f017-185f-49e0-bf89-7a9a85cc8cf1"
+ },
+ "k1:cari:C1:deleteBlock": "Bu carinin 2 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:C2:deleteBlock": "Bu carinin 2 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:C3:deleteBlock": "Bu carinin 2 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:F1": {
+  "open": 100,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:F2": {
+  "open": 100,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:F3": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-dd7f5eed-3637-4779-92ec-bdf4f7c622ac",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000003",
+   "displayNo": "FIS2026000000003",
+   "internalNumber": false,
+   "ettn": "e61a5758-8a9f-403c-a44d-11e855d5dc97",
+   "issueDate": "2026-09-20",
+   "issueTime": "09:00",
+   "accountId": "account-9e853c5c-9b3e-45f0-8b04-71d4345dee7f",
+   "accountName": "Ceren Kilitli Kalan",
+   "accountRef": "3",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 500,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 500,
+   "tryNet": 500,
+   "tryVat": 0,
+   "tryPayable": 500,
+   "dueDate": "2026-09-20",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-12-02T06:00:00.351Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 500,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-914fe199-a3d5-468c-9188-7767a5fb2b1c",
+     "date": "2026-10-01",
+     "label": "Tahsilat",
+     "note": "p3",
+     "method": "card",
+     "amount": 500,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": "POS / Kredi Kartı"
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:takvim": [
+  {
+   "id": "invoice|invoice-1b56368b-309e-40c2-b571-19c5fe3560a5",
+   "source": "invoice",
+   "invoiceId": "invoice-1b56368b-309e-40c2-b571-19c5fe3560a5",
+   "direction": "in",
+   "person": "Can Bağsız POS",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-09-20",
+   "dueText": "20.09.2026",
+   "amount": 100,
+   "partial": true,
+   "days": -73,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-605414a2-9043-44ab-a2c8-a28a382acb0d",
+   "source": "invoice",
+   "invoiceId": "invoice-605414a2-9043-44ab-a2c8-a28a382acb0d",
+   "direction": "in",
+   "person": "Cem Geri Alınan Kilit",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000002",
+   "kind": "date",
+   "dueDate": "2026-09-20",
+   "dueText": "20.09.2026",
+   "amount": 100,
+   "partial": true,
+   "days": -73,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-75b21ff9-0eda-4427-afd5-7bfc8e19cec5",
+   "source": "account",
+   "accountId": "account-9e853c5c-9b3e-45f0-8b04-71d4345dee7f",
+   "entryId": "aentry-75b21ff9-0eda-4427-afd5-7bfc8e19cec5",
+   "direction": "in",
+   "person": "Ceren Kilitli Kalan",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-11-05",
+   "dueText": "05.11.2026",
+   "amount": 100,
+   "days": -27,
+   "state": "overdue",
+   "note": "i3",
+   "entryDate": "2026-11-05",
+   "entryAmount": 100,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "3",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-1b56368b-309e-40c2-b571-19c5fe3560a5",
+    "source": "invoice",
+    "invoiceId": "invoice-1b56368b-309e-40c2-b571-19c5fe3560a5",
+    "direction": "in",
+    "person": "Can Bağsız POS",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-09-20",
+    "dueText": "20.09.2026",
+    "amount": 100,
+    "partial": true,
+    "days": -73,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-605414a2-9043-44ab-a2c8-a28a382acb0d",
+    "source": "invoice",
+    "invoiceId": "invoice-605414a2-9043-44ab-a2c8-a28a382acb0d",
+    "direction": "in",
+    "person": "Cem Geri Alınan Kilit",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000002",
+    "kind": "date",
+    "dueDate": "2026-09-20",
+    "dueText": "20.09.2026",
+    "amount": 100,
+    "partial": true,
+    "days": -73,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-75b21ff9-0eda-4427-afd5-7bfc8e19cec5",
+    "source": "account",
+    "accountId": "account-9e853c5c-9b3e-45f0-8b04-71d4345dee7f",
+    "entryId": "aentry-75b21ff9-0eda-4427-afd5-7bfc8e19cec5",
+    "direction": "in",
+    "person": "Ceren Kilitli Kalan",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-11-05",
+    "dueText": "05.11.2026",
+    "amount": 100,
+    "days": -27,
+    "state": "overdue",
+    "note": "i3",
+    "entryDate": "2026-11-05",
+    "entryAmount": 100,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "3",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-09-20",
+   "direction": "in",
+   "amount": 100,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "Can Bağsız POS",
+   "phone": "",
+   "detail": "Fatura tarihi 20.09.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-1b56368b-309e-40c2-b571-19c5fe3560a5"
+   },
+   "days": -73,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-09-20",
+   "direction": "in",
+   "amount": 100,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002 (kalan)",
+   "party": "Cem Geri Alınan Kilit",
+   "phone": "",
+   "detail": "Fatura tarihi 20.09.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-605414a2-9043-44ab-a2c8-a28a382acb0d"
+   },
+   "days": -73,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ceren Kilitli Kalan",
+   "phone": "",
+   "detail": "i3 · Kayıt 05.11.2026 · 100,00 TL",
+   "id": "account|aentry-75b21ff9-0eda-4427-afd5-7bfc8e19cec5",
+   "entryId": "aentry-75b21ff9-0eda-4427-afd5-7bfc8e19cec5",
+   "ref": {
+    "type": "account",
+    "id": "account-9e853c5c-9b3e-45f0-8b04-71d4345dee7f",
+    "entryId": "aentry-75b21ff9-0eda-4427-afd5-7bfc8e19cec5"
+   },
+   "days": -27,
+   "state": "overdue"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-09-20",
+   "direction": "in",
+   "amount": 100,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "Can Bağsız POS",
+   "phone": "",
+   "detail": "Fatura tarihi 20.09.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-1b56368b-309e-40c2-b571-19c5fe3560a5"
+   }
+  },
+  {
+   "date": "2026-09-20",
+   "direction": "in",
+   "amount": 100,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002 (kalan)",
+   "party": "Cem Geri Alınan Kilit",
+   "phone": "",
+   "detail": "Fatura tarihi 20.09.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-605414a2-9043-44ab-a2c8-a28a382acb0d"
+   }
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ceren Kilitli Kalan",
+   "phone": "",
+   "detail": "i3 · Kayıt 05.11.2026 · 100,00 TL",
+   "id": "account|aentry-75b21ff9-0eda-4427-afd5-7bfc8e19cec5",
+   "entryId": "aentry-75b21ff9-0eda-4427-afd5-7bfc8e19cec5",
+   "ref": {
+    "type": "account",
+    "id": "account-9e853c5c-9b3e-45f0-8b04-71d4345dee7f",
+    "entryId": "aentry-75b21ff9-0eda-4427-afd5-7bfc8e19cec5"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -27
+   }
+  }
+ ]
+}

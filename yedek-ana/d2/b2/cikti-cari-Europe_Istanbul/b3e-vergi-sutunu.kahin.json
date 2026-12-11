@@ -1,0 +1,177 @@
+{
+ "ad": "b3e-vergi-sutunu",
+ "belirsiz": [],
+ "denetimler": {
+  "adim:t1:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "k1:kasa": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "B1.2 Kasa değişmez / tahsilatlar Kasa'da"
+  },
+  "k1:kasaRapor:cikis": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)"
+  },
+  "k1:kasaRapor:giris": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)"
+  },
+  "k1:mizan:100": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:mizan:101": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:mizan:120": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:mizan:121": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:mizan:320": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:mizan:500": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "C13.1 / C13.2 açılış karşılığı 519 (30.10 açılış düzeni; KG-5 A); 500 yalnız eşleştirme fişiyle; C13.3 carisiz evrak 649 (S49 A)"
+  },
+  "k1:mizan:519": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "C13.1 / C13.2 açılış karşılığı 519 (30.10 açılış düzeni; KG-5 A); 500 yalnız eşleştirme fişiyle; C13.3 carisiz evrak 649 (S49 A)"
+  },
+  "k1:mizan:600": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:nakit:kasaSutunu": {
+   "b": "yok",
+   "e": "BAŞ MİMAR",
+   "k": "KS4 madde 5: Tablodaki Nakit Akışı'nda Kasa sütunu yok"
+  },
+  "k1:rapor:2026/501:borc": {
+   "b": 100000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/501:grup": {
+   "b": [
+    "2026/501"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/502:borc": {
+   "b": 500000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/502:grup": {
+   "b": [
+    "2026/502"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/503:borc": {
+   "b": 200000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/503:grup": {
+   "b": [
+    "2026/503"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/504:borc": {
+   "b": 35000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/504:grup": {
+   "b": [
+    "2026/504"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/505:gorunurVeyaNot": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "Y1/Y3: borç kolonu yok / ana tutar belirlenemiyor — satır notsuz kaybolmaz"
+  },
+  "k1:rapor:F-1001:borc": {
+   "b": 120000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:F-1001:grup": {
+   "b": [
+    "F-1001"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:F-1002:borc": {
+   "b": 60000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:F-1002:grup": {
+   "b": [
+    "F-1002"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:F-2001:borc": {
+   "b": 90000,
+   "e": "YAYGIN",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı · karar A Genel Toplam − ödenen (hangi toplam: YAYGIN)"
+  },
+  "k1:rapor:F-2001:grup": {
+   "b": [
+    "F-2001"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:F-2002:borc": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı · karar A Genel Toplam − ödenen (hangi toplam: YAYGIN)"
+  },
+  "k1:rapor:cokSekmeNotu": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "B3 K2 (04:09) Tablodaki Kişiler 'N dosya no birden çok sekmede; ayrı sayıldı' notu (0 = not yok)"
+  },
+  "k1:rapor:tutarli": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "B1.8 ders 11 toplam = satırlar"
+  }
+ },
+ "dil": "destekofis-cari/3",
+ "kural": "2.5.0"
+}

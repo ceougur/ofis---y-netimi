@@ -1,0 +1,299 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/dataset/stage",
+  "body": {
+   "kind": "excel",
+   "fileName": "b3b-k1-k4-donem-raporlar.xlsx",
+   "sheets": [
+    {
+     "name": "2025 Aidat",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Tutar",
+       "Ödeme Sözü"
+      ],
+      [
+       "2026/201",
+       "Ayla Can",
+       "0532 222 22 01",
+       "1.000,00 ₺",
+       "20.06.2026"
+      ],
+      [
+       "2026/201",
+       "Ayla Can",
+       "0532 222 22 01",
+       "1.000,00 ₺",
+       "20.06.2026"
+      ],
+      [
+       "2026/202",
+       "Bora Er",
+       "0532 222 22 02",
+       "800,00 ₺",
+       "20.06.2026"
+      ]
+     ]
+    },
+    {
+     "name": "2026 Aidat",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Tutar",
+       "Ödeme Sözü"
+      ],
+      [
+       "2026/203",
+       "Cem Ok",
+       "0532 222 22 03",
+       "900,00 ₺",
+       "20.06.2026"
+      ],
+      [
+       "2026/204",
+       "Duru Ay",
+       "0532 222 22 04",
+       "700,00 ₺",
+       "20.06.2026"
+      ]
+     ]
+    },
+    {
+     "name": "Okul Servisi",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Tutar",
+       "Tahsil Edilen",
+       "Ödeme Sözü"
+      ],
+      [
+       "2026/205",
+       "Ece Tan",
+       "0532 222 22 05",
+       "3.000,00 ₺",
+       "1.200,00 ₺",
+       "20.06.2026"
+      ],
+      [
+       "2026/206",
+       "Filiz Su",
+       "0532 222 22 06",
+       "500,00 ₺",
+       "700,00 ₺",
+       "20.06.2026"
+      ]
+     ]
+    },
+    {
+     "name": "Kira",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Aylık Ücret",
+       "Kalan Gün",
+       "Ödeme Sözü"
+      ],
+      [
+       "2026/207",
+       "Gül Ak",
+       "0532 222 22 07",
+       "4.000,00 ₺",
+       "3",
+       "20.06.2026"
+      ]
+     ]
+    }
+   ]
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/dataset/commit",
+  "body": {
+   "stageId": "stage-6d1314f4-82cc-416d-b899-330be0b7de42",
+   "mode": "replace"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/from-table",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/admin/users",
+  "body": {
+   "username": "kahin-y1",
+   "name": "Y1",
+   "role": "avukat",
+   "password": "Kahin-Yetkisiz-2026!",
+   "mustChangePassword": false
+  },
+  "status": 200
+ },
+ {
+  "method": "PATCH",
+  "url": "/api/admin/users/user-a077bab0-bd49-4889-a36b-85125f50984d",
+  "body": {
+   "grants": {
+    "add": [],
+    "remove": [
+     "cash.view"
+    ]
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Zeki Nakit",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-06-17"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-64211e17-862c-4650-932e-a5e46c7e89d3/entries",
+  "body": {
+   "kind": "in",
+   "amount": "300,00",
+   "date": "2026-06-16",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "th1"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-64211e17-862c-4650-932e-a5e46c7e89d3",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-64211e17-862c-4650-932e-a5e46c7e89d3",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-17",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-17&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-17&to=2026-07-17&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-17&to=2026-07-17&overdue=1&table=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2026-01-01&to=2026-06-17",
+  "status": 200
+ }
+]

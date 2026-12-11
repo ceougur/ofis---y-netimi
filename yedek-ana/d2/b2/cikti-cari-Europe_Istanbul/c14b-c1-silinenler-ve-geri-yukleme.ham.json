@@ -1,0 +1,1079 @@
+{
+ "k0:cari:ST:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:SB:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:SE:deleteBlock": "Bu carinin 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:SF:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:SK:deleteBlock": "Bu carinin 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:SZ:deleteBlock": "Bu carinin 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:fatura:FT": {
+  "open": 0,
+  "status": "draft",
+  "payState": "draft"
+ },
+ "k0:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-3a7d4ad0-15ce-4f7e-ba15-3d904557a665",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "draft",
+   "statusLabel": "Taslak",
+   "number": "",
+   "displayNo": "Taslak",
+   "internalNumber": false,
+   "ettn": "e478c545-354b-46f6-bc5c-eb3d6331db2e",
+   "issueDate": "2026-06-06",
+   "issueTime": "09:00",
+   "accountId": "account-60c08552-12a0-4888-8339-42a6e3c94242",
+   "accountName": "Saim Fatura",
+   "accountRef": "4",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 900,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 900,
+   "tryNet": 900,
+   "tryVat": 0,
+   "tryPayable": 900,
+   "dueDate": "",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-15T06:00:00.361Z",
+   "payState": "draft",
+   "payStateLabel": "Taslak",
+   "paid": 0,
+   "open": 0,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k0:kart:K1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 1200,
+  "remaining": 1200,
+  "items": [
+   [
+    "2026-07-10",
+    null,
+    400,
+    0
+   ],
+   [
+    "2026-08-10",
+    null,
+    400,
+    0
+   ],
+   [
+    "2026-09-10",
+    null,
+    400,
+    0
+   ]
+  ]
+ },
+ "k0:kart:K0": {
+  "status": "active",
+  "closedAt": null,
+  "total": 0,
+  "remaining": 0,
+  "items": []
+ },
+ "k0:takvim": [
+  {
+   "id": "cheque|cheque-3b66a06d-444a-4b43-bc58-45d085195287",
+   "source": "cheque",
+   "chequeId": "cheque-3b66a06d-444a-4b43-bc58-45d085195287",
+   "direction": "in",
+   "person": "Selin Evrak",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-1",
+   "kind": "date",
+   "dueDate": "2026-06-06",
+   "dueText": "06.06.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -9,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-8b986832-0819-4172-a91b-264c180c1bd5",
+   "source": "account",
+   "accountId": "account-9772b563-fdff-4321-ac63-a38951622e89",
+   "entryId": "aentry-8b986832-0819-4172-a91b-264c180c1bd5",
+   "direction": "in",
+   "person": "Sinan Borç",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-05",
+   "dueText": "05.06.2026",
+   "amount": 700,
+   "days": -10,
+   "state": "overdue",
+   "note": "b1",
+   "entryDate": "2026-06-05",
+   "entryAmount": 700,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k0:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-3b66a06d-444a-4b43-bc58-45d085195287",
+    "source": "cheque",
+    "chequeId": "cheque-3b66a06d-444a-4b43-bc58-45d085195287",
+    "direction": "in",
+    "person": "Selin Evrak",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-1",
+    "kind": "date",
+    "dueDate": "2026-06-06",
+    "dueText": "06.06.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -9,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-8b986832-0819-4172-a91b-264c180c1bd5",
+    "source": "account",
+    "accountId": "account-9772b563-fdff-4321-ac63-a38951622e89",
+    "entryId": "aentry-8b986832-0819-4172-a91b-264c180c1bd5",
+    "direction": "in",
+    "person": "Sinan Borç",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-05",
+    "dueText": "05.06.2026",
+    "amount": 700,
+    "days": -10,
+    "state": "overdue",
+    "note": "b1",
+    "entryDate": "2026-06-05",
+    "entryAmount": 700,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k0:vadeTakip": [
+  {
+   "date": "2026-06-05",
+   "direction": "in",
+   "amount": 700,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Sinan Borç",
+   "phone": "",
+   "detail": "b1 · Kayıt 05.06.2026 · 700,00 TL",
+   "id": "account|aentry-8b986832-0819-4172-a91b-264c180c1bd5",
+   "entryId": "aentry-8b986832-0819-4172-a91b-264c180c1bd5",
+   "ref": {
+    "type": "account",
+    "id": "account-9772b563-fdff-4321-ac63-a38951622e89",
+    "entryId": "aentry-8b986832-0819-4172-a91b-264c180c1bd5"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-06",
+   "direction": "in",
+   "amount": 500,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Selin Evrak",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-3b66a06d-444a-4b43-bc58-45d085195287"
+   },
+   "days": -9,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-07-10",
+   "direction": "in",
+   "amount": 400,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Suna Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a8f2f1be-d7ac-4da0-8561-cc935688d8da"
+   },
+   "seq": 1,
+   "fullAmount": 400,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-819c1922-0a48-40c5-a315-c63c9e72d458",
+   "accountName": "Suna Kart",
+   "detail": "Kart 1",
+   "days": 25,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-10",
+   "direction": "in",
+   "amount": 400,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Suna Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a8f2f1be-d7ac-4da0-8561-cc935688d8da"
+   },
+   "seq": 2,
+   "fullAmount": 400,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-819c1922-0a48-40c5-a315-c63c9e72d458",
+   "accountName": "Suna Kart",
+   "detail": "Kart 1",
+   "days": 56,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-09-10",
+   "direction": "in",
+   "amount": 400,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Suna Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a8f2f1be-d7ac-4da0-8561-cc935688d8da"
+   },
+   "seq": 3,
+   "fullAmount": 400,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-819c1922-0a48-40c5-a315-c63c9e72d458",
+   "accountName": "Suna Kart",
+   "detail": "Kart 1",
+   "days": 87,
+   "state": "upcoming"
+  }
+ ],
+ "k0:projeksiyon": [
+  {
+   "date": "2026-07-10",
+   "direction": "in",
+   "amount": 400,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Suna Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a8f2f1be-d7ac-4da0-8561-cc935688d8da"
+   },
+   "seq": 1,
+   "fullAmount": 400,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-819c1922-0a48-40c5-a315-c63c9e72d458",
+   "accountName": "Suna Kart",
+   "balance": 2000
+  },
+  {
+   "date": "2026-06-05",
+   "direction": "in",
+   "amount": 700,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Sinan Borç",
+   "phone": "",
+   "detail": "b1 · Kayıt 05.06.2026 · 700,00 TL",
+   "id": "account|aentry-8b986832-0819-4172-a91b-264c180c1bd5",
+   "entryId": "aentry-8b986832-0819-4172-a91b-264c180c1bd5",
+   "ref": {
+    "type": "account",
+    "id": "account-9772b563-fdff-4321-ac63-a38951622e89",
+    "entryId": "aentry-8b986832-0819-4172-a91b-264c180c1bd5"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -10
+   }
+  },
+  {
+   "date": "2026-06-06",
+   "direction": "in",
+   "amount": 500,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Selin Evrak",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-3b66a06d-444a-4b43-bc58-45d085195287"
+   }
+  }
+ ],
+ "k1:cari:ST:deleteBlock": "",
+ "k1:cari:SB:deleteBlock": "",
+ "k1:cari:SE:deleteBlock": "",
+ "k1:cari:SF:deleteBlock": "",
+ "k1:cari:SK:deleteBlock": "",
+ "k1:cari:SZ:deleteBlock": "",
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:takvim": [],
+ "k1:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [],
+ "k1:projeksiyon": [],
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k2:takvim": [],
+ "k2:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [],
+ "k2:projeksiyon": [],
+ "k3:cari:ST:deleteBlock": "",
+ "k3:cari:SE:deleteBlock": "",
+ "k3:cari:SF:deleteBlock": "",
+ "k3:cari:SK:deleteBlock": "Bu carinin 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k3:kart:K1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 1200,
+  "remaining": 1200,
+  "items": [
+   [
+    "2026-07-10",
+    null,
+    400,
+    0
+   ],
+   [
+    "2026-08-10",
+    null,
+    400,
+    0
+   ],
+   [
+    "2026-09-10",
+    null,
+    400,
+    0
+   ]
+  ]
+ },
+ "k3:takvim": [],
+ "k3:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k3:vadeTakip": [
+  {
+   "date": "2026-07-10",
+   "direction": "in",
+   "amount": 400,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Suna Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a8f2f1be-d7ac-4da0-8561-cc935688d8da"
+   },
+   "seq": 1,
+   "fullAmount": 400,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-819c1922-0a48-40c5-a315-c63c9e72d458",
+   "accountName": "Suna Kart",
+   "detail": "Kart 1",
+   "days": 25,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-10",
+   "direction": "in",
+   "amount": 400,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Suna Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a8f2f1be-d7ac-4da0-8561-cc935688d8da"
+   },
+   "seq": 2,
+   "fullAmount": 400,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-819c1922-0a48-40c5-a315-c63c9e72d458",
+   "accountName": "Suna Kart",
+   "detail": "Kart 1",
+   "days": 56,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-09-10",
+   "direction": "in",
+   "amount": 400,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Suna Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a8f2f1be-d7ac-4da0-8561-cc935688d8da"
+   },
+   "seq": 3,
+   "fullAmount": 400,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-819c1922-0a48-40c5-a315-c63c9e72d458",
+   "accountName": "Suna Kart",
+   "detail": "Kart 1",
+   "days": 87,
+   "state": "upcoming"
+  }
+ ],
+ "k3:projeksiyon": [
+  {
+   "date": "2026-07-10",
+   "direction": "in",
+   "amount": 400,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Suna Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a8f2f1be-d7ac-4da0-8561-cc935688d8da"
+   },
+   "seq": 1,
+   "fullAmount": 400,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-819c1922-0a48-40c5-a315-c63c9e72d458",
+   "accountName": "Suna Kart",
+   "balance": 400
+  }
+ ],
+ "k4:cari:ST:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k4:cari:SE:deleteBlock": "Bu carinin 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k4:cari:SF:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k4:cari:SK:deleteBlock": "Bu carinin 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k4:fatura:FT": {
+  "open": 0,
+  "status": "draft",
+  "payState": "draft"
+ },
+ "k4:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-3a7d4ad0-15ce-4f7e-ba15-3d904557a665",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "draft",
+   "statusLabel": "Taslak",
+   "number": "",
+   "displayNo": "Taslak",
+   "internalNumber": false,
+   "ettn": "e478c545-354b-46f6-bc5c-eb3d6331db2e",
+   "issueDate": "2026-06-06",
+   "issueTime": "09:00",
+   "accountId": "account-60c08552-12a0-4888-8339-42a6e3c94242",
+   "accountName": "Saim Fatura",
+   "accountRef": "4",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 900,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 900,
+   "tryNet": 900,
+   "tryVat": 0,
+   "tryPayable": 900,
+   "dueDate": "",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-15T06:00:00.361Z",
+   "payState": "draft",
+   "payStateLabel": "Taslak",
+   "paid": 0,
+   "open": 0,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k4:kart:K1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 1200,
+  "remaining": 1200,
+  "items": [
+   [
+    "2026-07-10",
+    null,
+    400,
+    0
+   ],
+   [
+    "2026-08-10",
+    null,
+    400,
+    0
+   ],
+   [
+    "2026-09-10",
+    null,
+    400,
+    0
+   ]
+  ]
+ },
+ "k4:takvim": [
+  {
+   "id": "cheque|cheque-3b66a06d-444a-4b43-bc58-45d085195287",
+   "source": "cheque",
+   "chequeId": "cheque-3b66a06d-444a-4b43-bc58-45d085195287",
+   "direction": "in",
+   "person": "Selin Evrak",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-1",
+   "kind": "date",
+   "dueDate": "2026-06-06",
+   "dueText": "06.06.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -9,
+   "state": "overdue"
+  }
+ ],
+ "k4:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-3b66a06d-444a-4b43-bc58-45d085195287",
+    "source": "cheque",
+    "chequeId": "cheque-3b66a06d-444a-4b43-bc58-45d085195287",
+    "direction": "in",
+    "person": "Selin Evrak",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-1",
+    "kind": "date",
+    "dueDate": "2026-06-06",
+    "dueText": "06.06.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -9,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k4:vadeTakip": [
+  {
+   "date": "2026-06-06",
+   "direction": "in",
+   "amount": 500,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Selin Evrak",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-3b66a06d-444a-4b43-bc58-45d085195287"
+   },
+   "days": -9,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-07-10",
+   "direction": "in",
+   "amount": 400,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Suna Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a8f2f1be-d7ac-4da0-8561-cc935688d8da"
+   },
+   "seq": 1,
+   "fullAmount": 400,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-819c1922-0a48-40c5-a315-c63c9e72d458",
+   "accountName": "Suna Kart",
+   "detail": "Kart 1",
+   "days": 25,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-10",
+   "direction": "in",
+   "amount": 400,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Suna Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a8f2f1be-d7ac-4da0-8561-cc935688d8da"
+   },
+   "seq": 2,
+   "fullAmount": 400,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-819c1922-0a48-40c5-a315-c63c9e72d458",
+   "accountName": "Suna Kart",
+   "detail": "Kart 1",
+   "days": 56,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-09-10",
+   "direction": "in",
+   "amount": 400,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Suna Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a8f2f1be-d7ac-4da0-8561-cc935688d8da"
+   },
+   "seq": 3,
+   "fullAmount": 400,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-819c1922-0a48-40c5-a315-c63c9e72d458",
+   "accountName": "Suna Kart",
+   "detail": "Kart 1",
+   "days": 87,
+   "state": "upcoming"
+  }
+ ],
+ "k4:projeksiyon": [
+  {
+   "date": "2026-07-10",
+   "direction": "in",
+   "amount": 400,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Suna Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a8f2f1be-d7ac-4da0-8561-cc935688d8da"
+   },
+   "seq": 1,
+   "fullAmount": 400,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-819c1922-0a48-40c5-a315-c63c9e72d458",
+   "accountName": "Suna Kart",
+   "balance": 1300
+  },
+  {
+   "date": "2026-06-06",
+   "direction": "in",
+   "amount": 500,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Selin Evrak",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-3b66a06d-444a-4b43-bc58-45d085195287"
+   }
+  }
+ ],
+ "k5:cari:ST:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k5:cari:SE:deleteBlock": "Bu carinin 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k5:cari:SF:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k5:cari:SK:deleteBlock": "Bu carinin 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k5:fatura:FT": {
+  "open": 0,
+  "status": "draft",
+  "payState": "draft"
+ },
+ "k5:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-3a7d4ad0-15ce-4f7e-ba15-3d904557a665",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "draft",
+   "statusLabel": "Taslak",
+   "number": "",
+   "displayNo": "Taslak",
+   "internalNumber": false,
+   "ettn": "e478c545-354b-46f6-bc5c-eb3d6331db2e",
+   "issueDate": "2026-06-06",
+   "issueTime": "09:00",
+   "accountId": "account-60c08552-12a0-4888-8339-42a6e3c94242",
+   "accountName": "Saim Fatura",
+   "accountRef": "4",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 900,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 900,
+   "tryNet": 900,
+   "tryVat": 0,
+   "tryPayable": 900,
+   "dueDate": "",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-15T06:00:00.361Z",
+   "payState": "draft",
+   "payStateLabel": "Taslak",
+   "paid": 0,
+   "open": 0,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k5:kart:K1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 1200,
+  "remaining": 1200,
+  "items": [
+   [
+    "2026-07-10",
+    null,
+    400,
+    0
+   ],
+   [
+    "2026-08-10",
+    null,
+    400,
+    0
+   ],
+   [
+    "2026-09-10",
+    null,
+    400,
+    0
+   ]
+  ]
+ },
+ "k5:takvim": [
+  {
+   "id": "cheque|cheque-3b66a06d-444a-4b43-bc58-45d085195287",
+   "source": "cheque",
+   "chequeId": "cheque-3b66a06d-444a-4b43-bc58-45d085195287",
+   "direction": "in",
+   "person": "Selin Evrak",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-1",
+   "kind": "date",
+   "dueDate": "2026-06-06",
+   "dueText": "06.06.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -9,
+   "state": "overdue"
+  }
+ ],
+ "k5:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-3b66a06d-444a-4b43-bc58-45d085195287",
+    "source": "cheque",
+    "chequeId": "cheque-3b66a06d-444a-4b43-bc58-45d085195287",
+    "direction": "in",
+    "person": "Selin Evrak",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-1",
+    "kind": "date",
+    "dueDate": "2026-06-06",
+    "dueText": "06.06.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -9,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k5:vadeTakip": [
+  {
+   "date": "2026-06-06",
+   "direction": "in",
+   "amount": 500,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Selin Evrak",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-3b66a06d-444a-4b43-bc58-45d085195287"
+   },
+   "days": -9,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-07-10",
+   "direction": "in",
+   "amount": 400,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Suna Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a8f2f1be-d7ac-4da0-8561-cc935688d8da"
+   },
+   "seq": 1,
+   "fullAmount": 400,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-819c1922-0a48-40c5-a315-c63c9e72d458",
+   "accountName": "Suna Kart",
+   "detail": "Kart 1",
+   "days": 25,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-10",
+   "direction": "in",
+   "amount": 400,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Suna Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a8f2f1be-d7ac-4da0-8561-cc935688d8da"
+   },
+   "seq": 2,
+   "fullAmount": 400,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-819c1922-0a48-40c5-a315-c63c9e72d458",
+   "accountName": "Suna Kart",
+   "detail": "Kart 1",
+   "days": 56,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-09-10",
+   "direction": "in",
+   "amount": 400,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Suna Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a8f2f1be-d7ac-4da0-8561-cc935688d8da"
+   },
+   "seq": 3,
+   "fullAmount": 400,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-819c1922-0a48-40c5-a315-c63c9e72d458",
+   "accountName": "Suna Kart",
+   "detail": "Kart 1",
+   "days": 87,
+   "state": "upcoming"
+  }
+ ],
+ "k5:projeksiyon": [
+  {
+   "date": "2026-07-10",
+   "direction": "in",
+   "amount": 400,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Suna Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a8f2f1be-d7ac-4da0-8561-cc935688d8da"
+   },
+   "seq": 1,
+   "fullAmount": 400,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-819c1922-0a48-40c5-a315-c63c9e72d458",
+   "accountName": "Suna Kart",
+   "balance": 1300
+  },
+  {
+   "date": "2026-06-06",
+   "direction": "in",
+   "amount": 500,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Selin Evrak",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-3b66a06d-444a-4b43-bc58-45d085195287"
+   }
+  }
+ ]
+}

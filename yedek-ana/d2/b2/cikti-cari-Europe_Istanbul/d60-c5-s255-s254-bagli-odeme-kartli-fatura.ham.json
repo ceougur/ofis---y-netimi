@@ -1,0 +1,3451 @@
+{
+ "k0:cari:V1:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:V2:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:V3:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:V4:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:V5:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:V6:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:V7:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:V8:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:V9:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:V10:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:V11:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:V12:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:Q1:deleteBlock": "Bu carinin 2 cari hareketi, 1 stok hareketi ve 2 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:Q2:deleteBlock": "Bu carinin 2 cari hareketi, 1 stok hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 2 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:fatura:FV1": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k0:fatura:FV2": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k0:fatura:FV3": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k0:fatura:FV4": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k0:fatura:FV5": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k0:fatura:FV6": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k0:fatura:FV7": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k0:fatura:FV8": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k0:fatura:FV9": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k0:fatura:FV10": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k0:fatura:FV11": {
+  "open": 300,
+  "ownOpen": 900,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "overdue",
+  "ownPayState": "overdue"
+ },
+ "k0:fatura:FV12": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k0:fatura:IV8": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k0:fatura:IV9": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k0:fatura:IV10": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k0:fatura:FQ2": {
+  "open": 400,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k0:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-27bd4633-7e92-4755-8c35-ae6fa21c1556",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000013",
+   "displayNo": "FIS2026000000013",
+   "internalNumber": false,
+   "ettn": "54a47b6e-eb24-4517-bb3b-37a5c2176610",
+   "issueDate": "2026-10-15",
+   "issueTime": "09:00",
+   "accountId": "account-83715b1e-db54-41f1-a2c7-b509daacf604",
+   "accountName": "Kerem İki Kart Faturalı İade",
+   "accountRef": "14",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 500,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 500,
+   "tryNet": 500,
+   "tryVat": 0,
+   "tryPayable": 500,
+   "dueDate": "2026-10-15",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-10-20T06:00:01.137Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 100,
+   "open": 400,
+   "closers": [
+    {
+     "id": "aentry-9b12e33d-c0f8-4580-b8ba-8958ee512f89",
+     "date": "2026-10-20",
+     "label": "Alacak",
+     "note": "Satış iadesi: Kâhin Malı 1 Adet × 300,00 TL",
+     "method": "",
+     "amount": 100,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k0:kart:KV1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k0:kart:KV2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    100
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k0:kart:KV3": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    200
+   ]
+  ]
+ },
+ "k0:kart:KV4": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    200
+   ]
+  ]
+ },
+ "k0:kart:KV5": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    200
+   ]
+  ]
+ },
+ "k0:kart:KV6": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    100
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k0:kart:KV7": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-11-05",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k0:kart:KV8": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    200
+   ]
+  ]
+ },
+ "k0:kart:KV9": {
+  "status": "active",
+  "closedAt": null,
+  "total": 300,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-11-05",
+    null,
+    100,
+    100
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    200
+   ]
+  ]
+ },
+ "k0:kart:KV10": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    100
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k0:kart:KV11": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k0:kart:KV12": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k0:kart:K1Q1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k0:kart:K2Q1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 300,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-12-05",
+    null,
+    100,
+    0
+   ],
+   [
+    "2027-01-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k0:kart:K1Q2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 400,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k0:kart:K2Q2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-11-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2027-01-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k0:takvim": [
+  {
+   "id": "plan|plan-4db11a96-f60c-4513-abac-00ed13221dbf|item-a8ec291c-ea35-423f-b7a2-a42e200bf53c",
+   "source": "plan",
+   "planId": "plan-4db11a96-f60c-4513-abac-00ed13221dbf",
+   "itemId": "item-a8ec291c-ea35-423f-b7a2-a42e200bf53c",
+   "person": "Vedat Bağlı 300",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-10-05",
+   "dueText": "05.10.2026",
+   "amount": 200,
+   "partial": false,
+   "days": -15,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-f60e0dff-86bf-444d-a7a9-c0bdaa3d422e",
+   "accountRef": "1",
+   "refNo": "1"
+  },
+  {
+   "id": "plan|plan-f27ccf17-67b6-4d12-b45a-265a155a33fd|item-1752156a-e504-4ba1-8bf7-c4daf68dbff7",
+   "source": "plan",
+   "planId": "plan-f27ccf17-67b6-4d12-b45a-265a155a33fd",
+   "itemId": "item-1752156a-e504-4ba1-8bf7-c4daf68dbff7",
+   "person": "Veysel Sil Geri Yükle",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-10-05",
+   "dueText": "05.10.2026",
+   "amount": 200,
+   "partial": false,
+   "days": -15,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-3b928449-d38f-4380-8317-37d9116c4214",
+   "accountRef": "11",
+   "refNo": "11"
+  },
+  {
+   "id": "plan|plan-c16a6de0-6bb2-4e2a-aaf4-3921540ce59b|item-9efe782b-00c9-414c-b6a5-b92325b63166",
+   "source": "plan",
+   "planId": "plan-c16a6de0-6bb2-4e2a-aaf4-3921540ce59b",
+   "itemId": "item-9efe782b-00c9-414c-b6a5-b92325b63166",
+   "person": "Vahit Kart Öncesi Bağlı",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-10-05",
+   "dueText": "05.10.2026",
+   "amount": 200,
+   "partial": false,
+   "days": -15,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-8e0ab64f-362f-411d-ac93-c0b46d1c3da4",
+   "accountRef": "12",
+   "refNo": "12"
+  },
+  {
+   "id": "plan|plan-069d87f6-3bbe-46ed-bfba-faf661aff015|item-450b29d3-24d6-49be-bf34-83379a9b4c42",
+   "source": "plan",
+   "planId": "plan-069d87f6-3bbe-46ed-bfba-faf661aff015",
+   "itemId": "item-450b29d3-24d6-49be-bf34-83379a9b4c42",
+   "person": "Kuzey İki Kart İade",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-10-05",
+   "dueText": "05.10.2026",
+   "amount": 200,
+   "partial": false,
+   "days": -15,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-cbafe5de-d179-4f75-be4a-b1ce3d8fe6da",
+   "accountRef": "13",
+   "refNo": "13"
+  },
+  {
+   "id": "invoice|invoice-80dccf8b-bf8c-456f-bd06-d4f3ffcad4c1",
+   "source": "invoice",
+   "invoiceId": "invoice-80dccf8b-bf8c-456f-bd06-d4f3ffcad4c1",
+   "direction": "in",
+   "person": "Veysel Sil Geri Yükle",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000011",
+   "kind": "date",
+   "dueDate": "2026-09-01",
+   "dueText": "01.09.2026",
+   "amount": 300,
+   "partial": true,
+   "days": -49,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-27bd4633-7e92-4755-8c35-ae6fa21c1556",
+   "source": "invoice",
+   "invoiceId": "invoice-27bd4633-7e92-4755-8c35-ae6fa21c1556",
+   "direction": "in",
+   "person": "Kerem İki Kart Faturalı İade",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000013",
+   "kind": "date",
+   "dueDate": "2026-10-15",
+   "dueText": "15.10.2026",
+   "amount": 400,
+   "partial": true,
+   "days": -5,
+   "state": "overdue"
+  }
+ ],
+ "k0:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-4db11a96-f60c-4513-abac-00ed13221dbf|item-a8ec291c-ea35-423f-b7a2-a42e200bf53c",
+    "source": "plan",
+    "planId": "plan-4db11a96-f60c-4513-abac-00ed13221dbf",
+    "itemId": "item-a8ec291c-ea35-423f-b7a2-a42e200bf53c",
+    "person": "Vedat Bağlı 300",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-10-05",
+    "dueText": "05.10.2026",
+    "amount": 200,
+    "partial": false,
+    "days": -15,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-f60e0dff-86bf-444d-a7a9-c0bdaa3d422e",
+    "accountRef": "1",
+    "refNo": "1"
+   },
+   {
+    "id": "plan|plan-f27ccf17-67b6-4d12-b45a-265a155a33fd|item-1752156a-e504-4ba1-8bf7-c4daf68dbff7",
+    "source": "plan",
+    "planId": "plan-f27ccf17-67b6-4d12-b45a-265a155a33fd",
+    "itemId": "item-1752156a-e504-4ba1-8bf7-c4daf68dbff7",
+    "person": "Veysel Sil Geri Yükle",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-10-05",
+    "dueText": "05.10.2026",
+    "amount": 200,
+    "partial": false,
+    "days": -15,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-3b928449-d38f-4380-8317-37d9116c4214",
+    "accountRef": "11",
+    "refNo": "11"
+   },
+   {
+    "id": "plan|plan-c16a6de0-6bb2-4e2a-aaf4-3921540ce59b|item-9efe782b-00c9-414c-b6a5-b92325b63166",
+    "source": "plan",
+    "planId": "plan-c16a6de0-6bb2-4e2a-aaf4-3921540ce59b",
+    "itemId": "item-9efe782b-00c9-414c-b6a5-b92325b63166",
+    "person": "Vahit Kart Öncesi Bağlı",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-10-05",
+    "dueText": "05.10.2026",
+    "amount": 200,
+    "partial": false,
+    "days": -15,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-8e0ab64f-362f-411d-ac93-c0b46d1c3da4",
+    "accountRef": "12",
+    "refNo": "12"
+   },
+   {
+    "id": "plan|plan-069d87f6-3bbe-46ed-bfba-faf661aff015|item-450b29d3-24d6-49be-bf34-83379a9b4c42",
+    "source": "plan",
+    "planId": "plan-069d87f6-3bbe-46ed-bfba-faf661aff015",
+    "itemId": "item-450b29d3-24d6-49be-bf34-83379a9b4c42",
+    "person": "Kuzey İki Kart İade",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-10-05",
+    "dueText": "05.10.2026",
+    "amount": 200,
+    "partial": false,
+    "days": -15,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-cbafe5de-d179-4f75-be4a-b1ce3d8fe6da",
+    "accountRef": "13",
+    "refNo": "13"
+   },
+   {
+    "id": "invoice|invoice-80dccf8b-bf8c-456f-bd06-d4f3ffcad4c1",
+    "source": "invoice",
+    "invoiceId": "invoice-80dccf8b-bf8c-456f-bd06-d4f3ffcad4c1",
+    "direction": "in",
+    "person": "Veysel Sil Geri Yükle",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000011",
+    "kind": "date",
+    "dueDate": "2026-09-01",
+    "dueText": "01.09.2026",
+    "amount": 300,
+    "partial": true,
+    "days": -49,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-27bd4633-7e92-4755-8c35-ae6fa21c1556",
+    "source": "invoice",
+    "invoiceId": "invoice-27bd4633-7e92-4755-8c35-ae6fa21c1556",
+    "direction": "in",
+    "person": "Kerem İki Kart Faturalı İade",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000013",
+    "kind": "date",
+    "dueDate": "2026-10-15",
+    "dueText": "15.10.2026",
+    "amount": 400,
+    "partial": true,
+    "days": -5,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k0:vadeTakip": [
+  {
+   "date": "2026-09-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000011 (kalan)",
+   "party": "Veysel Sil Geri Yükle",
+   "phone": "",
+   "detail": "Fatura tarihi 01.09.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-80dccf8b-bf8c-456f-bd06-d4f3ffcad4c1"
+   },
+   "days": -49,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Kuzey İki Kart İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-069d87f6-3bbe-46ed-bfba-faf661aff015"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "13",
+   "accountId": "account-cbafe5de-d179-4f75-be4a-b1ce3d8fe6da",
+   "accountName": "Kuzey İki Kart İade",
+   "detail": "Kart 13",
+   "days": -15,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Vahit Kart Öncesi Bağlı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c16a6de0-6bb2-4e2a-aaf4-3921540ce59b"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "12",
+   "accountId": "account-8e0ab64f-362f-411d-ac93-c0b46d1c3da4",
+   "accountName": "Vahit Kart Öncesi Bağlı",
+   "detail": "Kart 12",
+   "days": -15,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Vedat Bağlı 300",
+   "ref": {
+    "type": "plan",
+    "id": "plan-4db11a96-f60c-4513-abac-00ed13221dbf"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-f60e0dff-86bf-444d-a7a9-c0bdaa3d422e",
+   "accountName": "Vedat Bağlı 300",
+   "detail": "Kart 1",
+   "days": -15,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Veysel Sil Geri Yükle",
+   "ref": {
+    "type": "plan",
+    "id": "plan-f27ccf17-67b6-4d12-b45a-265a155a33fd"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-3b928449-d38f-4380-8317-37d9116c4214",
+   "accountName": "Veysel Sil Geri Yükle",
+   "detail": "Kart 11",
+   "days": -15,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-10-15",
+   "direction": "in",
+   "amount": 400,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013 (kalan)",
+   "party": "Kerem İki Kart Faturalı İade",
+   "phone": "",
+   "detail": "Fatura tarihi 15.10.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-27bd4633-7e92-4755-8c35-ae6fa21c1556"
+   },
+   "days": -5,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Kerem İki Kart Faturalı İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-45fa659a-8af0-4e23-957f-7bf08be0b6ad"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "15",
+   "accountId": "account-83715b1e-db54-41f1-a2c7-b509daacf604",
+   "accountName": "Kerem İki Kart Faturalı İade",
+   "detail": "Kart 15",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Kerem İki Kart Faturalı İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-829fa886-f5ff-4841-8b70-d0067d370602"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "16",
+   "accountId": "account-83715b1e-db54-41f1-a2c7-b509daacf604",
+   "accountName": "Kerem İki Kart Faturalı İade",
+   "detail": "Kart 16",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Kuzey İki Kart İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-069d87f6-3bbe-46ed-bfba-faf661aff015"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "13",
+   "accountId": "account-cbafe5de-d179-4f75-be4a-b1ce3d8fe6da",
+   "accountName": "Kuzey İki Kart İade",
+   "detail": "Kart 13",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Vahap Bağsız 600",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3278ee1e-12c6-41d1-9ca1-8a71b19e9bea"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-0b9e0248-f730-4dca-b5ba-248d37004b2d",
+   "accountName": "Vahap Bağsız 600",
+   "detail": "Kart 6",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Vahit Kart Öncesi Bağlı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c16a6de0-6bb2-4e2a-aaf4-3921540ce59b"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "12",
+   "accountId": "account-8e0ab64f-362f-411d-ac93-c0b46d1c3da4",
+   "accountName": "Vahit Kart Öncesi Bağlı",
+   "detail": "Kart 12",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Vecdi Tamamı Kartta",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e04c4965-1702-44a4-90f6-9b13a0ed959d"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "7",
+   "accountId": "account-73286ef9-1426-4e6d-bca6-f925b49e23a4",
+   "accountName": "Vecdi Tamamı Kartta",
+   "detail": "Kart 7",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Vedat Bağlı 300",
+   "ref": {
+    "type": "plan",
+    "id": "plan-4db11a96-f60c-4513-abac-00ed13221dbf"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-f60e0dff-86bf-444d-a7a9-c0bdaa3d422e",
+   "accountName": "Vedat Bağlı 300",
+   "detail": "Kart 1",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Vefa İade İptali Sonra Bağlı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-1ae045cd-a55f-407a-9131-db48d0768a8a"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "10",
+   "accountId": "account-c4c336f5-7440-41bd-a183-53f28231e211",
+   "accountName": "Vefa İade İptali Sonra Bağlı",
+   "detail": "Kart 10",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Veli Bağlı 600",
+   "ref": {
+    "type": "plan",
+    "id": "plan-b7ac7f73-cbdf-4a68-84a4-e419186f1e7b"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-979e0cfd-4572-4c16-870f-46e7d7537a0d",
+   "accountName": "Veli Bağlı 600",
+   "detail": "Kart 2",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Veysel Sil Geri Yükle",
+   "ref": {
+    "type": "plan",
+    "id": "plan-f27ccf17-67b6-4d12-b45a-265a155a33fd"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-3b928449-d38f-4380-8317-37d9116c4214",
+   "accountName": "Veysel Sil Geri Yükle",
+   "detail": "Kart 11",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Kerem İki Kart Faturalı İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-45fa659a-8af0-4e23-957f-7bf08be0b6ad"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "15",
+   "accountId": "account-83715b1e-db54-41f1-a2c7-b509daacf604",
+   "accountName": "Kerem İki Kart Faturalı İade",
+   "detail": "Kart 15",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Kerem İki Kart Faturalı İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-829fa886-f5ff-4841-8b70-d0067d370602"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "16",
+   "accountId": "account-83715b1e-db54-41f1-a2c7-b509daacf604",
+   "accountName": "Kerem İki Kart Faturalı İade",
+   "detail": "Kart 16",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Kuzey İki Kart İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-069d87f6-3bbe-46ed-bfba-faf661aff015"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "13",
+   "accountId": "account-cbafe5de-d179-4f75-be4a-b1ce3d8fe6da",
+   "accountName": "Kuzey İki Kart İade",
+   "detail": "Kart 13",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Kuzey İki Kart İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-df55cee8-b068-4cf9-b9d1-f9c3069964bb"
+   },
+   "seq": 2,
+   "fullAmount": 100,
+   "partial": false,
+   "phone": "",
+   "refNo": "14",
+   "accountId": "account-cbafe5de-d179-4f75-be4a-b1ce3d8fe6da",
+   "accountName": "Kuzey İki Kart İade",
+   "detail": "Kart 14",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Vahap Bağsız 600",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3278ee1e-12c6-41d1-9ca1-8a71b19e9bea"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-0b9e0248-f730-4dca-b5ba-248d37004b2d",
+   "accountName": "Vahap Bağsız 600",
+   "detail": "Kart 6",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Vahit Kart Öncesi Bağlı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c16a6de0-6bb2-4e2a-aaf4-3921540ce59b"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "12",
+   "accountId": "account-8e0ab64f-362f-411d-ac93-c0b46d1c3da4",
+   "accountName": "Vahit Kart Öncesi Bağlı",
+   "detail": "Kart 12",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Vecdi Tamamı Kartta",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e04c4965-1702-44a4-90f6-9b13a0ed959d"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "7",
+   "accountId": "account-73286ef9-1426-4e6d-bca6-f925b49e23a4",
+   "accountName": "Vecdi Tamamı Kartta",
+   "detail": "Kart 7",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Vedat Bağlı 300",
+   "ref": {
+    "type": "plan",
+    "id": "plan-4db11a96-f60c-4513-abac-00ed13221dbf"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-f60e0dff-86bf-444d-a7a9-c0bdaa3d422e",
+   "accountName": "Vedat Bağlı 300",
+   "detail": "Kart 1",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Vefa İade İptali Sonra Bağlı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-1ae045cd-a55f-407a-9131-db48d0768a8a"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "10",
+   "accountId": "account-c4c336f5-7440-41bd-a183-53f28231e211",
+   "accountName": "Vefa İade İptali Sonra Bağlı",
+   "detail": "Kart 10",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Veli Bağlı 600",
+   "ref": {
+    "type": "plan",
+    "id": "plan-b7ac7f73-cbdf-4a68-84a4-e419186f1e7b"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-979e0cfd-4572-4c16-870f-46e7d7537a0d",
+   "accountName": "Veli Bağlı 600",
+   "detail": "Kart 2",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Veysel Sil Geri Yükle",
+   "ref": {
+    "type": "plan",
+    "id": "plan-f27ccf17-67b6-4d12-b45a-265a155a33fd"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-3b928449-d38f-4380-8317-37d9116c4214",
+   "accountName": "Veysel Sil Geri Yükle",
+   "detail": "Kart 11",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Kerem İki Kart Faturalı İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-829fa886-f5ff-4841-8b70-d0067d370602"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "16",
+   "accountId": "account-83715b1e-db54-41f1-a2c7-b509daacf604",
+   "accountName": "Kerem İki Kart Faturalı İade",
+   "detail": "Kart 16",
+   "days": 77,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Kuzey İki Kart İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-df55cee8-b068-4cf9-b9d1-f9c3069964bb"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "14",
+   "accountId": "account-cbafe5de-d179-4f75-be4a-b1ce3d8fe6da",
+   "accountName": "Kuzey İki Kart İade",
+   "detail": "Kart 14",
+   "days": 77,
+   "state": "upcoming"
+  }
+ ],
+ "k0:projeksiyon": [
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Kerem İki Kart Faturalı İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-829fa886-f5ff-4841-8b70-d0067d370602"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "16",
+   "accountId": "account-83715b1e-db54-41f1-a2c7-b509daacf604",
+   "accountName": "Kerem İki Kart Faturalı İade",
+   "balance": 8300
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Vedat Bağlı 300",
+   "ref": {
+    "type": "plan",
+    "id": "plan-4db11a96-f60c-4513-abac-00ed13221dbf"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-f60e0dff-86bf-444d-a7a9-c0bdaa3d422e",
+   "accountName": "Vedat Bağlı 300",
+   "balance": 8500
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Vecdi Tamamı Kartta",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e04c4965-1702-44a4-90f6-9b13a0ed959d"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "7",
+   "accountId": "account-73286ef9-1426-4e6d-bca6-f925b49e23a4",
+   "accountName": "Vecdi Tamamı Kartta",
+   "balance": 8800
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Veysel Sil Geri Yükle",
+   "ref": {
+    "type": "plan",
+    "id": "plan-f27ccf17-67b6-4d12-b45a-265a155a33fd"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-3b928449-d38f-4380-8317-37d9116c4214",
+   "accountName": "Veysel Sil Geri Yükle",
+   "balance": 9000
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Vahit Kart Öncesi Bağlı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c16a6de0-6bb2-4e2a-aaf4-3921540ce59b"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "12",
+   "accountId": "account-8e0ab64f-362f-411d-ac93-c0b46d1c3da4",
+   "accountName": "Vahit Kart Öncesi Bağlı",
+   "balance": 9200
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Kuzey İki Kart İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-069d87f6-3bbe-46ed-bfba-faf661aff015"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "13",
+   "accountId": "account-cbafe5de-d179-4f75-be4a-b1ce3d8fe6da",
+   "accountName": "Kuzey İki Kart İade",
+   "balance": 9400
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Kerem İki Kart Faturalı İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-45fa659a-8af0-4e23-957f-7bf08be0b6ad"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "15",
+   "accountId": "account-83715b1e-db54-41f1-a2c7-b509daacf604",
+   "accountName": "Kerem İki Kart Faturalı İade",
+   "balance": 9600
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Veli Bağlı 600",
+   "ref": {
+    "type": "plan",
+    "id": "plan-b7ac7f73-cbdf-4a68-84a4-e419186f1e7b"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-979e0cfd-4572-4c16-870f-46e7d7537a0d",
+   "accountName": "Veli Bağlı 600",
+   "balance": 9700
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Vahap Bağsız 600",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3278ee1e-12c6-41d1-9ca1-8a71b19e9bea"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-0b9e0248-f730-4dca-b5ba-248d37004b2d",
+   "accountName": "Vahap Bağsız 600",
+   "balance": 9800
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Vefa İade İptali Sonra Bağlı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-1ae045cd-a55f-407a-9131-db48d0768a8a"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "10",
+   "accountId": "account-c4c336f5-7440-41bd-a183-53f28231e211",
+   "accountName": "Vefa İade İptali Sonra Bağlı",
+   "balance": 9900
+  },
+  {
+   "date": "2026-09-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000011 (kalan)",
+   "party": "Veysel Sil Geri Yükle",
+   "phone": "",
+   "detail": "Fatura tarihi 01.09.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-80dccf8b-bf8c-456f-bd06-d4f3ffcad4c1"
+   }
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Vedat Bağlı 300",
+   "ref": {
+    "type": "plan",
+    "id": "plan-4db11a96-f60c-4513-abac-00ed13221dbf"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-f60e0dff-86bf-444d-a7a9-c0bdaa3d422e",
+   "accountName": "Vedat Bağlı 300"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Veysel Sil Geri Yükle",
+   "ref": {
+    "type": "plan",
+    "id": "plan-f27ccf17-67b6-4d12-b45a-265a155a33fd"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-3b928449-d38f-4380-8317-37d9116c4214",
+   "accountName": "Veysel Sil Geri Yükle"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Vahit Kart Öncesi Bağlı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c16a6de0-6bb2-4e2a-aaf4-3921540ce59b"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "12",
+   "accountId": "account-8e0ab64f-362f-411d-ac93-c0b46d1c3da4",
+   "accountName": "Vahit Kart Öncesi Bağlı"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Kuzey İki Kart İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-069d87f6-3bbe-46ed-bfba-faf661aff015"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "13",
+   "accountId": "account-cbafe5de-d179-4f75-be4a-b1ce3d8fe6da",
+   "accountName": "Kuzey İki Kart İade"
+  },
+  {
+   "date": "2026-10-15",
+   "direction": "in",
+   "amount": 400,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013 (kalan)",
+   "party": "Kerem İki Kart Faturalı İade",
+   "phone": "",
+   "detail": "Fatura tarihi 15.10.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-27bd4633-7e92-4755-8c35-ae6fa21c1556"
+   }
+  }
+ ],
+ "k1:cari:V1:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:V2:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:V3:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:V4:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:V5:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:V6:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:V7:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:V8:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:V9:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:V10:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:V11:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:V12:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Q1:deleteBlock": "Bu carinin 2 cari hareketi, 1 stok hareketi ve 2 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Q2:deleteBlock": "Bu carinin 2 cari hareketi, 1 stok hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 2 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:FV1": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:FV2": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:FV3": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:FV4": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:FV5": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:FV6": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:FV7": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:FV8": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:FV9": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:FV10": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:FV11": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:FV12": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:IV8": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:fatura:IV9": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:fatura:IV10": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k1:fatura:FQ2": {
+  "open": 400,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-27bd4633-7e92-4755-8c35-ae6fa21c1556",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000013",
+   "displayNo": "FIS2026000000013",
+   "internalNumber": false,
+   "ettn": "54a47b6e-eb24-4517-bb3b-37a5c2176610",
+   "issueDate": "2026-10-15",
+   "issueTime": "09:00",
+   "accountId": "account-83715b1e-db54-41f1-a2c7-b509daacf604",
+   "accountName": "Kerem İki Kart Faturalı İade",
+   "accountRef": "14",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 500,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 500,
+   "tryNet": 500,
+   "tryVat": 0,
+   "tryPayable": 500,
+   "dueDate": "2026-10-15",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-10-20T06:00:01.137Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 100,
+   "open": 400,
+   "closers": [
+    {
+     "id": "aentry-9b12e33d-c0f8-4580-b8ba-8958ee512f89",
+     "date": "2026-10-20",
+     "label": "Alacak",
+     "note": "Satış iadesi: Kâhin Malı 1 Adet × 300,00 TL",
+     "method": "",
+     "amount": 100,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:kart:KV1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KV2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    100
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KV3": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    200
+   ]
+  ]
+ },
+ "k1:kart:KV4": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    200
+   ]
+  ]
+ },
+ "k1:kart:KV5": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    200
+   ]
+  ]
+ },
+ "k1:kart:KV6": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    100
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KV7": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-11-05",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KV8": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    200
+   ]
+  ]
+ },
+ "k1:kart:KV9": {
+  "status": "active",
+  "closedAt": null,
+  "total": 300,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-11-05",
+    null,
+    100,
+    100
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    200
+   ]
+  ]
+ },
+ "k1:kart:KV10": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    100
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KV11": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    100
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KV12": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k1:kart:K1Q1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k1:kart:K2Q1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 300,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-12-05",
+    null,
+    100,
+    0
+   ],
+   [
+    "2027-01-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k1:kart:K1Q2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 400,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-11-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k1:kart:K2Q2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-11-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    200,
+    0
+   ],
+   [
+    "2027-01-05",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k1:takvim": [
+  {
+   "id": "plan|plan-4db11a96-f60c-4513-abac-00ed13221dbf|item-a8ec291c-ea35-423f-b7a2-a42e200bf53c",
+   "source": "plan",
+   "planId": "plan-4db11a96-f60c-4513-abac-00ed13221dbf",
+   "itemId": "item-a8ec291c-ea35-423f-b7a2-a42e200bf53c",
+   "person": "Vedat Bağlı 300",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-10-05",
+   "dueText": "05.10.2026",
+   "amount": 200,
+   "partial": false,
+   "days": -15,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-f60e0dff-86bf-444d-a7a9-c0bdaa3d422e",
+   "accountRef": "1",
+   "refNo": "1"
+  },
+  {
+   "id": "plan|plan-c16a6de0-6bb2-4e2a-aaf4-3921540ce59b|item-9efe782b-00c9-414c-b6a5-b92325b63166",
+   "source": "plan",
+   "planId": "plan-c16a6de0-6bb2-4e2a-aaf4-3921540ce59b",
+   "itemId": "item-9efe782b-00c9-414c-b6a5-b92325b63166",
+   "person": "Vahit Kart Öncesi Bağlı",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-10-05",
+   "dueText": "05.10.2026",
+   "amount": 200,
+   "partial": false,
+   "days": -15,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-8e0ab64f-362f-411d-ac93-c0b46d1c3da4",
+   "accountRef": "12",
+   "refNo": "12"
+  },
+  {
+   "id": "plan|plan-069d87f6-3bbe-46ed-bfba-faf661aff015|item-450b29d3-24d6-49be-bf34-83379a9b4c42",
+   "source": "plan",
+   "planId": "plan-069d87f6-3bbe-46ed-bfba-faf661aff015",
+   "itemId": "item-450b29d3-24d6-49be-bf34-83379a9b4c42",
+   "person": "Kuzey İki Kart İade",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-10-05",
+   "dueText": "05.10.2026",
+   "amount": 200,
+   "partial": false,
+   "days": -15,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-cbafe5de-d179-4f75-be4a-b1ce3d8fe6da",
+   "accountRef": "13",
+   "refNo": "13"
+  },
+  {
+   "id": "invoice|invoice-27bd4633-7e92-4755-8c35-ae6fa21c1556",
+   "source": "invoice",
+   "invoiceId": "invoice-27bd4633-7e92-4755-8c35-ae6fa21c1556",
+   "direction": "in",
+   "person": "Kerem İki Kart Faturalı İade",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000013",
+   "kind": "date",
+   "dueDate": "2026-10-15",
+   "dueText": "15.10.2026",
+   "amount": 400,
+   "partial": true,
+   "days": -5,
+   "state": "overdue"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-4db11a96-f60c-4513-abac-00ed13221dbf|item-a8ec291c-ea35-423f-b7a2-a42e200bf53c",
+    "source": "plan",
+    "planId": "plan-4db11a96-f60c-4513-abac-00ed13221dbf",
+    "itemId": "item-a8ec291c-ea35-423f-b7a2-a42e200bf53c",
+    "person": "Vedat Bağlı 300",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-10-05",
+    "dueText": "05.10.2026",
+    "amount": 200,
+    "partial": false,
+    "days": -15,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-f60e0dff-86bf-444d-a7a9-c0bdaa3d422e",
+    "accountRef": "1",
+    "refNo": "1"
+   },
+   {
+    "id": "plan|plan-c16a6de0-6bb2-4e2a-aaf4-3921540ce59b|item-9efe782b-00c9-414c-b6a5-b92325b63166",
+    "source": "plan",
+    "planId": "plan-c16a6de0-6bb2-4e2a-aaf4-3921540ce59b",
+    "itemId": "item-9efe782b-00c9-414c-b6a5-b92325b63166",
+    "person": "Vahit Kart Öncesi Bağlı",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-10-05",
+    "dueText": "05.10.2026",
+    "amount": 200,
+    "partial": false,
+    "days": -15,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-8e0ab64f-362f-411d-ac93-c0b46d1c3da4",
+    "accountRef": "12",
+    "refNo": "12"
+   },
+   {
+    "id": "plan|plan-069d87f6-3bbe-46ed-bfba-faf661aff015|item-450b29d3-24d6-49be-bf34-83379a9b4c42",
+    "source": "plan",
+    "planId": "plan-069d87f6-3bbe-46ed-bfba-faf661aff015",
+    "itemId": "item-450b29d3-24d6-49be-bf34-83379a9b4c42",
+    "person": "Kuzey İki Kart İade",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-10-05",
+    "dueText": "05.10.2026",
+    "amount": 200,
+    "partial": false,
+    "days": -15,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-cbafe5de-d179-4f75-be4a-b1ce3d8fe6da",
+    "accountRef": "13",
+    "refNo": "13"
+   },
+   {
+    "id": "invoice|invoice-27bd4633-7e92-4755-8c35-ae6fa21c1556",
+    "source": "invoice",
+    "invoiceId": "invoice-27bd4633-7e92-4755-8c35-ae6fa21c1556",
+    "direction": "in",
+    "person": "Kerem İki Kart Faturalı İade",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000013",
+    "kind": "date",
+    "dueDate": "2026-10-15",
+    "dueText": "15.10.2026",
+    "amount": 400,
+    "partial": true,
+    "days": -5,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Kuzey İki Kart İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-069d87f6-3bbe-46ed-bfba-faf661aff015"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "13",
+   "accountId": "account-cbafe5de-d179-4f75-be4a-b1ce3d8fe6da",
+   "accountName": "Kuzey İki Kart İade",
+   "detail": "Kart 13",
+   "days": -15,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Vahit Kart Öncesi Bağlı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c16a6de0-6bb2-4e2a-aaf4-3921540ce59b"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "12",
+   "accountId": "account-8e0ab64f-362f-411d-ac93-c0b46d1c3da4",
+   "accountName": "Vahit Kart Öncesi Bağlı",
+   "detail": "Kart 12",
+   "days": -15,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Vedat Bağlı 300",
+   "ref": {
+    "type": "plan",
+    "id": "plan-4db11a96-f60c-4513-abac-00ed13221dbf"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-f60e0dff-86bf-444d-a7a9-c0bdaa3d422e",
+   "accountName": "Vedat Bağlı 300",
+   "detail": "Kart 1",
+   "days": -15,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-10-15",
+   "direction": "in",
+   "amount": 400,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013 (kalan)",
+   "party": "Kerem İki Kart Faturalı İade",
+   "phone": "",
+   "detail": "Fatura tarihi 15.10.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-27bd4633-7e92-4755-8c35-ae6fa21c1556"
+   },
+   "days": -5,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Kerem İki Kart Faturalı İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-45fa659a-8af0-4e23-957f-7bf08be0b6ad"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "15",
+   "accountId": "account-83715b1e-db54-41f1-a2c7-b509daacf604",
+   "accountName": "Kerem İki Kart Faturalı İade",
+   "detail": "Kart 15",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Kerem İki Kart Faturalı İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-829fa886-f5ff-4841-8b70-d0067d370602"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "16",
+   "accountId": "account-83715b1e-db54-41f1-a2c7-b509daacf604",
+   "accountName": "Kerem İki Kart Faturalı İade",
+   "detail": "Kart 16",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Kuzey İki Kart İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-069d87f6-3bbe-46ed-bfba-faf661aff015"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "13",
+   "accountId": "account-cbafe5de-d179-4f75-be4a-b1ce3d8fe6da",
+   "accountName": "Kuzey İki Kart İade",
+   "detail": "Kart 13",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Vahap Bağsız 600",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3278ee1e-12c6-41d1-9ca1-8a71b19e9bea"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-0b9e0248-f730-4dca-b5ba-248d37004b2d",
+   "accountName": "Vahap Bağsız 600",
+   "detail": "Kart 6",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Vahit Kart Öncesi Bağlı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c16a6de0-6bb2-4e2a-aaf4-3921540ce59b"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "12",
+   "accountId": "account-8e0ab64f-362f-411d-ac93-c0b46d1c3da4",
+   "accountName": "Vahit Kart Öncesi Bağlı",
+   "detail": "Kart 12",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Vecdi Tamamı Kartta",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e04c4965-1702-44a4-90f6-9b13a0ed959d"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "7",
+   "accountId": "account-73286ef9-1426-4e6d-bca6-f925b49e23a4",
+   "accountName": "Vecdi Tamamı Kartta",
+   "detail": "Kart 7",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Vedat Bağlı 300",
+   "ref": {
+    "type": "plan",
+    "id": "plan-4db11a96-f60c-4513-abac-00ed13221dbf"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-f60e0dff-86bf-444d-a7a9-c0bdaa3d422e",
+   "accountName": "Vedat Bağlı 300",
+   "detail": "Kart 1",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Vefa İade İptali Sonra Bağlı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-1ae045cd-a55f-407a-9131-db48d0768a8a"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "10",
+   "accountId": "account-c4c336f5-7440-41bd-a183-53f28231e211",
+   "accountName": "Vefa İade İptali Sonra Bağlı",
+   "detail": "Kart 10",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Veli Bağlı 600",
+   "ref": {
+    "type": "plan",
+    "id": "plan-b7ac7f73-cbdf-4a68-84a4-e419186f1e7b"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-979e0cfd-4572-4c16-870f-46e7d7537a0d",
+   "accountName": "Veli Bağlı 600",
+   "detail": "Kart 2",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Veysel Sil Geri Yükle",
+   "ref": {
+    "type": "plan",
+    "id": "plan-f27ccf17-67b6-4d12-b45a-265a155a33fd"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-3b928449-d38f-4380-8317-37d9116c4214",
+   "accountName": "Veysel Sil Geri Yükle",
+   "detail": "Kart 11",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Kerem İki Kart Faturalı İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-45fa659a-8af0-4e23-957f-7bf08be0b6ad"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "15",
+   "accountId": "account-83715b1e-db54-41f1-a2c7-b509daacf604",
+   "accountName": "Kerem İki Kart Faturalı İade",
+   "detail": "Kart 15",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Kerem İki Kart Faturalı İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-829fa886-f5ff-4841-8b70-d0067d370602"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "16",
+   "accountId": "account-83715b1e-db54-41f1-a2c7-b509daacf604",
+   "accountName": "Kerem İki Kart Faturalı İade",
+   "detail": "Kart 16",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Kuzey İki Kart İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-069d87f6-3bbe-46ed-bfba-faf661aff015"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "13",
+   "accountId": "account-cbafe5de-d179-4f75-be4a-b1ce3d8fe6da",
+   "accountName": "Kuzey İki Kart İade",
+   "detail": "Kart 13",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Kuzey İki Kart İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-df55cee8-b068-4cf9-b9d1-f9c3069964bb"
+   },
+   "seq": 2,
+   "fullAmount": 100,
+   "partial": false,
+   "phone": "",
+   "refNo": "14",
+   "accountId": "account-cbafe5de-d179-4f75-be4a-b1ce3d8fe6da",
+   "accountName": "Kuzey İki Kart İade",
+   "detail": "Kart 14",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Vahap Bağsız 600",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3278ee1e-12c6-41d1-9ca1-8a71b19e9bea"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-0b9e0248-f730-4dca-b5ba-248d37004b2d",
+   "accountName": "Vahap Bağsız 600",
+   "detail": "Kart 6",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Vahit Kart Öncesi Bağlı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c16a6de0-6bb2-4e2a-aaf4-3921540ce59b"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "12",
+   "accountId": "account-8e0ab64f-362f-411d-ac93-c0b46d1c3da4",
+   "accountName": "Vahit Kart Öncesi Bağlı",
+   "detail": "Kart 12",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Vecdi Tamamı Kartta",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e04c4965-1702-44a4-90f6-9b13a0ed959d"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "7",
+   "accountId": "account-73286ef9-1426-4e6d-bca6-f925b49e23a4",
+   "accountName": "Vecdi Tamamı Kartta",
+   "detail": "Kart 7",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Vedat Bağlı 300",
+   "ref": {
+    "type": "plan",
+    "id": "plan-4db11a96-f60c-4513-abac-00ed13221dbf"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-f60e0dff-86bf-444d-a7a9-c0bdaa3d422e",
+   "accountName": "Vedat Bağlı 300",
+   "detail": "Kart 1",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Vefa İade İptali Sonra Bağlı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-1ae045cd-a55f-407a-9131-db48d0768a8a"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "10",
+   "accountId": "account-c4c336f5-7440-41bd-a183-53f28231e211",
+   "accountName": "Vefa İade İptali Sonra Bağlı",
+   "detail": "Kart 10",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Veli Bağlı 600",
+   "ref": {
+    "type": "plan",
+    "id": "plan-b7ac7f73-cbdf-4a68-84a4-e419186f1e7b"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-979e0cfd-4572-4c16-870f-46e7d7537a0d",
+   "accountName": "Veli Bağlı 600",
+   "detail": "Kart 2",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Veysel Sil Geri Yükle",
+   "ref": {
+    "type": "plan",
+    "id": "plan-f27ccf17-67b6-4d12-b45a-265a155a33fd"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-3b928449-d38f-4380-8317-37d9116c4214",
+   "accountName": "Veysel Sil Geri Yükle",
+   "detail": "Kart 11",
+   "days": 46,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Kerem İki Kart Faturalı İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-829fa886-f5ff-4841-8b70-d0067d370602"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "16",
+   "accountId": "account-83715b1e-db54-41f1-a2c7-b509daacf604",
+   "accountName": "Kerem İki Kart Faturalı İade",
+   "detail": "Kart 16",
+   "days": 77,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Kuzey İki Kart İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-df55cee8-b068-4cf9-b9d1-f9c3069964bb"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "14",
+   "accountId": "account-cbafe5de-d179-4f75-be4a-b1ce3d8fe6da",
+   "accountName": "Kuzey İki Kart İade",
+   "detail": "Kart 14",
+   "days": 77,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Kerem İki Kart Faturalı İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-829fa886-f5ff-4841-8b70-d0067d370602"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "16",
+   "accountId": "account-83715b1e-db54-41f1-a2c7-b509daacf604",
+   "accountName": "Kerem İki Kart Faturalı İade",
+   "balance": 8400
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Vedat Bağlı 300",
+   "ref": {
+    "type": "plan",
+    "id": "plan-4db11a96-f60c-4513-abac-00ed13221dbf"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-f60e0dff-86bf-444d-a7a9-c0bdaa3d422e",
+   "accountName": "Vedat Bağlı 300",
+   "balance": 8600
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Vecdi Tamamı Kartta",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e04c4965-1702-44a4-90f6-9b13a0ed959d"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "7",
+   "accountId": "account-73286ef9-1426-4e6d-bca6-f925b49e23a4",
+   "accountName": "Vecdi Tamamı Kartta",
+   "balance": 8900
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Vahit Kart Öncesi Bağlı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c16a6de0-6bb2-4e2a-aaf4-3921540ce59b"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "12",
+   "accountId": "account-8e0ab64f-362f-411d-ac93-c0b46d1c3da4",
+   "accountName": "Vahit Kart Öncesi Bağlı",
+   "balance": 9100
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Kuzey İki Kart İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-069d87f6-3bbe-46ed-bfba-faf661aff015"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "13",
+   "accountId": "account-cbafe5de-d179-4f75-be4a-b1ce3d8fe6da",
+   "accountName": "Kuzey İki Kart İade",
+   "balance": 9300
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Kerem İki Kart Faturalı İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-45fa659a-8af0-4e23-957f-7bf08be0b6ad"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "15",
+   "accountId": "account-83715b1e-db54-41f1-a2c7-b509daacf604",
+   "accountName": "Kerem İki Kart Faturalı İade",
+   "balance": 9500
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Veli Bağlı 600",
+   "ref": {
+    "type": "plan",
+    "id": "plan-b7ac7f73-cbdf-4a68-84a4-e419186f1e7b"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-979e0cfd-4572-4c16-870f-46e7d7537a0d",
+   "accountName": "Veli Bağlı 600",
+   "balance": 9600
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Vahap Bağsız 600",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3278ee1e-12c6-41d1-9ca1-8a71b19e9bea"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-0b9e0248-f730-4dca-b5ba-248d37004b2d",
+   "accountName": "Vahap Bağsız 600",
+   "balance": 9700
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Vefa İade İptali Sonra Bağlı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-1ae045cd-a55f-407a-9131-db48d0768a8a"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "10",
+   "accountId": "account-c4c336f5-7440-41bd-a183-53f28231e211",
+   "accountName": "Vefa İade İptali Sonra Bağlı",
+   "balance": 9800
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Veysel Sil Geri Yükle",
+   "ref": {
+    "type": "plan",
+    "id": "plan-f27ccf17-67b6-4d12-b45a-265a155a33fd"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-3b928449-d38f-4380-8317-37d9116c4214",
+   "accountName": "Veysel Sil Geri Yükle",
+   "balance": 9900
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Vedat Bağlı 300",
+   "ref": {
+    "type": "plan",
+    "id": "plan-4db11a96-f60c-4513-abac-00ed13221dbf"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-f60e0dff-86bf-444d-a7a9-c0bdaa3d422e",
+   "accountName": "Vedat Bağlı 300"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Vahit Kart Öncesi Bağlı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c16a6de0-6bb2-4e2a-aaf4-3921540ce59b"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "12",
+   "accountId": "account-8e0ab64f-362f-411d-ac93-c0b46d1c3da4",
+   "accountName": "Vahit Kart Öncesi Bağlı"
+  },
+  {
+   "date": "2026-10-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Kuzey İki Kart İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-069d87f6-3bbe-46ed-bfba-faf661aff015"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "13",
+   "accountId": "account-cbafe5de-d179-4f75-be4a-b1ce3d8fe6da",
+   "accountName": "Kuzey İki Kart İade"
+  },
+  {
+   "date": "2026-10-15",
+   "direction": "in",
+   "amount": 400,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013 (kalan)",
+   "party": "Kerem İki Kart Faturalı İade",
+   "phone": "",
+   "detail": "Fatura tarihi 15.10.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-27bd4633-7e92-4755-8c35-ae6fa21c1556"
+   }
+  }
+ ]
+}

@@ -1,0 +1,640 @@
+{
+ "k1:cari:P1:deleteBlock": "Bu carinin 2 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:P2:deleteBlock": "",
+ "k1:cari:P3:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:takvim": [
+  {
+   "id": "account|aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+   "source": "account",
+   "accountId": "account-55cb7e16-0ccc-4f76-bca7-5cb8dec97749",
+   "entryId": "aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+   "direction": "in",
+   "person": "Pınar Pasif",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-03",
+   "dueText": "03.06.2026",
+   "amount": 700,
+   "days": -12,
+   "state": "overdue",
+   "note": "b-p1",
+   "entryDate": "2026-06-03",
+   "entryAmount": 1200,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+   "source": "account",
+   "accountId": "account-636f1e03-9c86-4f42-82ad-40162d1bcdf2",
+   "entryId": "aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+   "direction": "in",
+   "person": "Pelin Öde",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-06",
+   "dueText": "06.06.2026",
+   "amount": 300,
+   "days": -9,
+   "state": "overdue",
+   "note": "o-p3",
+   "entryDate": "2026-06-06",
+   "entryAmount": 300,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "3",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "account|aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+    "source": "account",
+    "accountId": "account-55cb7e16-0ccc-4f76-bca7-5cb8dec97749",
+    "entryId": "aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+    "direction": "in",
+    "person": "Pınar Pasif",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-03",
+    "dueText": "03.06.2026",
+    "amount": 700,
+    "days": -12,
+    "state": "overdue",
+    "note": "b-p1",
+    "entryDate": "2026-06-03",
+    "entryAmount": 1200,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+    "source": "account",
+    "accountId": "account-636f1e03-9c86-4f42-82ad-40162d1bcdf2",
+    "entryId": "aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+    "direction": "in",
+    "person": "Pelin Öde",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-06",
+    "dueText": "06.06.2026",
+    "amount": 300,
+    "days": -9,
+    "state": "overdue",
+    "note": "o-p3",
+    "entryDate": "2026-06-06",
+    "entryAmount": 300,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "3",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-06-03",
+   "direction": "in",
+   "amount": 700,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Pınar Pasif",
+   "phone": "",
+   "detail": "b-p1 · Kayıt 03.06.2026 · 1.200,00 TL · kalan",
+   "id": "account|aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+   "entryId": "aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+   "ref": {
+    "type": "account",
+    "id": "account-55cb7e16-0ccc-4f76-bca7-5cb8dec97749",
+    "entryId": "aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf"
+   },
+   "days": -12,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-06",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Pelin Öde",
+   "phone": "",
+   "detail": "o-p3 · Kayıt 06.06.2026 · 300,00 TL",
+   "id": "account|aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+   "entryId": "aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+   "ref": {
+    "type": "account",
+    "id": "account-636f1e03-9c86-4f42-82ad-40162d1bcdf2",
+    "entryId": "aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8"
+   },
+   "days": -9,
+   "state": "overdue"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-06-03",
+   "direction": "in",
+   "amount": 700,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Pınar Pasif",
+   "phone": "",
+   "detail": "b-p1 · Kayıt 03.06.2026 · 1.200,00 TL · kalan",
+   "id": "account|aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+   "entryId": "aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+   "ref": {
+    "type": "account",
+    "id": "account-55cb7e16-0ccc-4f76-bca7-5cb8dec97749",
+    "entryId": "aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -12
+   }
+  },
+  {
+   "date": "2026-06-06",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Pelin Öde",
+   "phone": "",
+   "detail": "o-p3 · Kayıt 06.06.2026 · 300,00 TL",
+   "id": "account|aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+   "entryId": "aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+   "ref": {
+    "type": "account",
+    "id": "account-636f1e03-9c86-4f42-82ad-40162d1bcdf2",
+    "entryId": "aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -9
+   }
+  }
+ ],
+ "k2:cari:P1:deleteBlock": "Bu carinin 2 cari hareketi var. Hareketi olan cari silinmez; cari zaten pasif (hareketleri ve bakiyesi korunur).",
+ "k2:cari:P2:deleteBlock": "",
+ "k2:cari:P3:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; cari zaten pasif (hareketleri ve bakiyesi korunur).",
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k2:takvim": [
+  {
+   "id": "account|aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+   "source": "account",
+   "accountId": "account-55cb7e16-0ccc-4f76-bca7-5cb8dec97749",
+   "entryId": "aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+   "direction": "in",
+   "person": "Pınar Pasif",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-03",
+   "dueText": "03.06.2026",
+   "amount": 700,
+   "days": -12,
+   "state": "overdue",
+   "note": "b-p1",
+   "entryDate": "2026-06-03",
+   "entryAmount": 1200,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+   "source": "account",
+   "accountId": "account-636f1e03-9c86-4f42-82ad-40162d1bcdf2",
+   "entryId": "aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+   "direction": "in",
+   "person": "Pelin Öde",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-06",
+   "dueText": "06.06.2026",
+   "amount": 300,
+   "days": -9,
+   "state": "overdue",
+   "note": "o-p3",
+   "entryDate": "2026-06-06",
+   "entryAmount": 300,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "3",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k2:takvimV3": {
+  "items": [
+   {
+    "id": "account|aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+    "source": "account",
+    "accountId": "account-55cb7e16-0ccc-4f76-bca7-5cb8dec97749",
+    "entryId": "aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+    "direction": "in",
+    "person": "Pınar Pasif",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-03",
+    "dueText": "03.06.2026",
+    "amount": 700,
+    "days": -12,
+    "state": "overdue",
+    "note": "b-p1",
+    "entryDate": "2026-06-03",
+    "entryAmount": 1200,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+    "source": "account",
+    "accountId": "account-636f1e03-9c86-4f42-82ad-40162d1bcdf2",
+    "entryId": "aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+    "direction": "in",
+    "person": "Pelin Öde",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-06",
+    "dueText": "06.06.2026",
+    "amount": 300,
+    "days": -9,
+    "state": "overdue",
+    "note": "o-p3",
+    "entryDate": "2026-06-06",
+    "entryAmount": 300,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "3",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [
+  {
+   "date": "2026-06-03",
+   "direction": "in",
+   "amount": 700,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Pınar Pasif",
+   "phone": "",
+   "detail": "b-p1 · Kayıt 03.06.2026 · 1.200,00 TL · kalan",
+   "id": "account|aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+   "entryId": "aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+   "ref": {
+    "type": "account",
+    "id": "account-55cb7e16-0ccc-4f76-bca7-5cb8dec97749",
+    "entryId": "aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf"
+   },
+   "days": -12,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-06",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Pelin Öde",
+   "phone": "",
+   "detail": "o-p3 · Kayıt 06.06.2026 · 300,00 TL",
+   "id": "account|aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+   "entryId": "aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+   "ref": {
+    "type": "account",
+    "id": "account-636f1e03-9c86-4f42-82ad-40162d1bcdf2",
+    "entryId": "aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8"
+   },
+   "days": -9,
+   "state": "overdue"
+  }
+ ],
+ "k2:projeksiyon": [
+  {
+   "date": "2026-06-03",
+   "direction": "in",
+   "amount": 700,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Pınar Pasif",
+   "phone": "",
+   "detail": "b-p1 · Kayıt 03.06.2026 · 1.200,00 TL · kalan",
+   "id": "account|aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+   "entryId": "aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+   "ref": {
+    "type": "account",
+    "id": "account-55cb7e16-0ccc-4f76-bca7-5cb8dec97749",
+    "entryId": "aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -12
+   }
+  },
+  {
+   "date": "2026-06-06",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Pelin Öde",
+   "phone": "",
+   "detail": "o-p3 · Kayıt 06.06.2026 · 300,00 TL",
+   "id": "account|aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+   "entryId": "aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+   "ref": {
+    "type": "account",
+    "id": "account-636f1e03-9c86-4f42-82ad-40162d1bcdf2",
+    "entryId": "aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -9
+   }
+  }
+ ],
+ "k3:cari:P1:deleteBlock": "Bu carinin 2 cari hareketi var. Hareketi olan cari silinmez; cari zaten pasif (hareketleri ve bakiyesi korunur).",
+ "k3:cari:P3:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; cari zaten pasif (hareketleri ve bakiyesi korunur).",
+ "k3:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k3:takvim": [
+  {
+   "id": "account|aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+   "source": "account",
+   "accountId": "account-55cb7e16-0ccc-4f76-bca7-5cb8dec97749",
+   "entryId": "aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+   "direction": "in",
+   "person": "Pınar Pasif",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-03",
+   "dueText": "03.06.2026",
+   "amount": 700,
+   "days": -12,
+   "state": "overdue",
+   "note": "b-p1",
+   "entryDate": "2026-06-03",
+   "entryAmount": 1200,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+   "source": "account",
+   "accountId": "account-636f1e03-9c86-4f42-82ad-40162d1bcdf2",
+   "entryId": "aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+   "direction": "in",
+   "person": "Pelin Öde",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-06",
+   "dueText": "06.06.2026",
+   "amount": 300,
+   "days": -9,
+   "state": "overdue",
+   "note": "o-p3",
+   "entryDate": "2026-06-06",
+   "entryAmount": 300,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "3",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k3:takvimV3": {
+  "items": [
+   {
+    "id": "account|aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+    "source": "account",
+    "accountId": "account-55cb7e16-0ccc-4f76-bca7-5cb8dec97749",
+    "entryId": "aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+    "direction": "in",
+    "person": "Pınar Pasif",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-03",
+    "dueText": "03.06.2026",
+    "amount": 700,
+    "days": -12,
+    "state": "overdue",
+    "note": "b-p1",
+    "entryDate": "2026-06-03",
+    "entryAmount": 1200,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+    "source": "account",
+    "accountId": "account-636f1e03-9c86-4f42-82ad-40162d1bcdf2",
+    "entryId": "aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+    "direction": "in",
+    "person": "Pelin Öde",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-06",
+    "dueText": "06.06.2026",
+    "amount": 300,
+    "days": -9,
+    "state": "overdue",
+    "note": "o-p3",
+    "entryDate": "2026-06-06",
+    "entryAmount": 300,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "3",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k3:vadeTakip": [
+  {
+   "date": "2026-06-03",
+   "direction": "in",
+   "amount": 700,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Pınar Pasif",
+   "phone": "",
+   "detail": "b-p1 · Kayıt 03.06.2026 · 1.200,00 TL · kalan",
+   "id": "account|aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+   "entryId": "aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+   "ref": {
+    "type": "account",
+    "id": "account-55cb7e16-0ccc-4f76-bca7-5cb8dec97749",
+    "entryId": "aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf"
+   },
+   "days": -12,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-06",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Pelin Öde",
+   "phone": "",
+   "detail": "o-p3 · Kayıt 06.06.2026 · 300,00 TL",
+   "id": "account|aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+   "entryId": "aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+   "ref": {
+    "type": "account",
+    "id": "account-636f1e03-9c86-4f42-82ad-40162d1bcdf2",
+    "entryId": "aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8"
+   },
+   "days": -9,
+   "state": "overdue"
+  }
+ ],
+ "k3:projeksiyon": [
+  {
+   "date": "2026-06-03",
+   "direction": "in",
+   "amount": 700,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Pınar Pasif",
+   "phone": "",
+   "detail": "b-p1 · Kayıt 03.06.2026 · 1.200,00 TL · kalan",
+   "id": "account|aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+   "entryId": "aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf",
+   "ref": {
+    "type": "account",
+    "id": "account-55cb7e16-0ccc-4f76-bca7-5cb8dec97749",
+    "entryId": "aentry-811cf511-77c4-4b29-aa7b-ab37680b12cf"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -12
+   }
+  },
+  {
+   "date": "2026-06-06",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Pelin Öde",
+   "phone": "",
+   "detail": "o-p3 · Kayıt 06.06.2026 · 300,00 TL",
+   "id": "account|aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+   "entryId": "aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8",
+   "ref": {
+    "type": "account",
+    "id": "account-636f1e03-9c86-4f42-82ad-40162d1bcdf2",
+    "entryId": "aentry-f02549c4-2246-4bf3-8cd9-27788d89d1e8"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -9
+   }
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+{
+ "k1:cari:Q2:deleteBlock": "Bu carinin 1 cari hareketi, 1 stok hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Q4:deleteBlock": "Bu carinin 1 cari hareketi, 1 stok hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:kart:KQ2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 200,
+  "items": [
+   [
+    "2026-06-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-07-01",
+    null,
+    300,
+    100
+   ]
+  ]
+ },
+ "k1:kart:KQ4": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 100,
+  "items": [
+   [
+    "2026-06-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-07-01",
+    null,
+    300,
+    200
+   ]
+  ]
+ },
+ "k1:takvim": [
+  {
+   "id": "plan|plan-c9b12199-07f4-4475-a79a-50218d475c70|item-2a17d6fc-9fa3-4a2a-bfab-fb437fc253e8",
+   "source": "plan",
+   "planId": "plan-c9b12199-07f4-4475-a79a-50218d475c70",
+   "itemId": "item-2a17d6fc-9fa3-4a2a-bfab-fb437fc253e8",
+   "person": "Kısmi Bitti",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "2. taksit",
+   "kind": "date",
+   "dueDate": "2026-07-01",
+   "dueText": "01.07.2026",
+   "amount": 200,
+   "partial": true,
+   "days": 0,
+   "state": "today",
+   "phone": "",
+   "accountId": "account-a5af5515-5e31-43d0-8ac4-cc54004367ae",
+   "accountRef": "1",
+   "refNo": "1"
+  },
+  {
+   "id": "plan|plan-43dcd7b8-d07d-4e80-9841-335ae2a1f878|item-e92d79ad-0506-4d23-86e1-2279ef3ff462",
+   "source": "plan",
+   "planId": "plan-43dcd7b8-d07d-4e80-9841-335ae2a1f878",
+   "itemId": "item-e92d79ad-0506-4d23-86e1-2279ef3ff462",
+   "person": "Aşmayan Taksit",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "2. taksit",
+   "kind": "date",
+   "dueDate": "2026-07-01",
+   "dueText": "01.07.2026",
+   "amount": 100,
+   "partial": true,
+   "days": 0,
+   "state": "today",
+   "phone": "",
+   "accountId": "account-021cedb7-a72e-445b-9cde-c30d162636e4",
+   "accountRef": "2",
+   "refNo": "2"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-c9b12199-07f4-4475-a79a-50218d475c70|item-2a17d6fc-9fa3-4a2a-bfab-fb437fc253e8",
+    "source": "plan",
+    "planId": "plan-c9b12199-07f4-4475-a79a-50218d475c70",
+    "itemId": "item-2a17d6fc-9fa3-4a2a-bfab-fb437fc253e8",
+    "person": "Kısmi Bitti",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "2. taksit",
+    "kind": "date",
+    "dueDate": "2026-07-01",
+    "dueText": "01.07.2026",
+    "amount": 200,
+    "partial": true,
+    "days": 0,
+    "state": "today",
+    "phone": "",
+    "accountId": "account-a5af5515-5e31-43d0-8ac4-cc54004367ae",
+    "accountRef": "1",
+    "refNo": "1"
+   },
+   {
+    "id": "plan|plan-43dcd7b8-d07d-4e80-9841-335ae2a1f878|item-e92d79ad-0506-4d23-86e1-2279ef3ff462",
+    "source": "plan",
+    "planId": "plan-43dcd7b8-d07d-4e80-9841-335ae2a1f878",
+    "itemId": "item-e92d79ad-0506-4d23-86e1-2279ef3ff462",
+    "person": "Aşmayan Taksit",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "2. taksit",
+    "kind": "date",
+    "dueDate": "2026-07-01",
+    "dueText": "01.07.2026",
+    "amount": 100,
+    "partial": true,
+    "days": 0,
+    "state": "today",
+    "phone": "",
+    "accountId": "account-021cedb7-a72e-445b-9cde-c30d162636e4",
+    "accountRef": "2",
+    "refNo": "2"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Aşmayan Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-43dcd7b8-d07d-4e80-9841-335ae2a1f878"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-021cedb7-a72e-445b-9cde-c30d162636e4",
+   "accountName": "Aşmayan Taksit",
+   "detail": "Kart 2",
+   "days": 0,
+   "state": "today"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Kısmi Bitti",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c9b12199-07f4-4475-a79a-50218d475c70"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-a5af5515-5e31-43d0-8ac4-cc54004367ae",
+   "accountName": "Kısmi Bitti",
+   "detail": "Kart 1",
+   "days": 0,
+   "state": "today"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Kısmi Bitti",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c9b12199-07f4-4475-a79a-50218d475c70"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-a5af5515-5e31-43d0-8ac4-cc54004367ae",
+   "accountName": "Kısmi Bitti",
+   "balance": 1100
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Aşmayan Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-43dcd7b8-d07d-4e80-9841-335ae2a1f878"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-021cedb7-a72e-445b-9cde-c30d162636e4",
+   "accountName": "Aşmayan Taksit",
+   "balance": 1200
+  }
+ ]
+}

@@ -1,0 +1,3717 @@
+{
+ "k1:cari:A:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:B:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:T:deleteBlock": "",
+ "k1:fatura:Y": {
+  "open": 1000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:W": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:X": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:Z": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000004",
+   "displayNo": "FIS2026000000004",
+   "internalNumber": false,
+   "ettn": "bf986ec8-1576-4a5a-8cf2-fbf087b4d3d1",
+   "issueDate": "2026-06-04",
+   "issueTime": "09:00",
+   "accountId": "account-44136d84-fc36-46d7-b6d5-21ff3524d416",
+   "accountName": "UX Beta",
+   "accountRef": "2",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 500,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 500,
+   "tryNet": 500,
+   "tryVat": 0,
+   "tryPayable": 500,
+   "dueDate": "2026-06-04",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-20T06:00:00.437Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 0,
+   "open": 500,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:takvim": [
+  {
+   "id": "cheque|cheque-4f01d610-2576-49d7-a047-0d4dd92d1992",
+   "source": "cheque",
+   "chequeId": "cheque-4f01d610-2576-49d7-a047-0d4dd92d1992",
+   "direction": "in",
+   "person": "UX Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-1",
+   "kind": "date",
+   "dueDate": "2026-06-05",
+   "dueText": "05.06.2026",
+   "amount": 800,
+   "partial": false,
+   "days": -15,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3",
+   "source": "invoice",
+   "invoiceId": "invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3",
+   "direction": "in",
+   "person": "UX Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-06-01",
+   "dueText": "01.06.2026",
+   "amount": 1000,
+   "partial": false,
+   "days": -19,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+   "source": "invoice",
+   "invoiceId": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+   "direction": "in",
+   "person": "UX Beta",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000002",
+   "kind": "date",
+   "dueDate": "2026-06-02",
+   "dueText": "02.06.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -18,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+   "source": "invoice",
+   "invoiceId": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+   "direction": "in",
+   "person": "UX Beta",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000004",
+   "kind": "date",
+   "dueDate": "2026-06-04",
+   "dueText": "04.06.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -16,
+   "state": "overdue"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-4f01d610-2576-49d7-a047-0d4dd92d1992",
+    "source": "cheque",
+    "chequeId": "cheque-4f01d610-2576-49d7-a047-0d4dd92d1992",
+    "direction": "in",
+    "person": "UX Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-1",
+    "kind": "date",
+    "dueDate": "2026-06-05",
+    "dueText": "05.06.2026",
+    "amount": 800,
+    "partial": false,
+    "days": -15,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3",
+    "source": "invoice",
+    "invoiceId": "invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3",
+    "direction": "in",
+    "person": "UX Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-06-01",
+    "dueText": "01.06.2026",
+    "amount": 1000,
+    "partial": false,
+    "days": -19,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+    "source": "invoice",
+    "invoiceId": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+    "direction": "in",
+    "person": "UX Beta",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000002",
+    "kind": "date",
+    "dueDate": "2026-06-02",
+    "dueText": "02.06.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -18,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+    "source": "invoice",
+    "invoiceId": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+    "direction": "in",
+    "person": "UX Beta",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000004",
+    "kind": "date",
+    "dueDate": "2026-06-04",
+    "dueText": "04.06.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -16,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001",
+   "party": "UX Alfa",
+   "phone": "",
+   "detail": "Fatura tarihi 01.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3"
+   },
+   "days": -19,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-02",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 02.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248"
+   },
+   "days": -18,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-04",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 04.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80"
+   },
+   "days": -16,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-05",
+   "direction": "in",
+   "amount": 800,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-4f01d610-2576-49d7-a047-0d4dd92d1992"
+   },
+   "days": -15,
+   "state": "overdue"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001",
+   "party": "UX Alfa",
+   "phone": "",
+   "detail": "Fatura tarihi 01.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3"
+   }
+  },
+  {
+   "date": "2026-06-02",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 02.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248"
+   }
+  },
+  {
+   "date": "2026-06-04",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 04.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80"
+   }
+  },
+  {
+   "date": "2026-06-05",
+   "direction": "in",
+   "amount": 800,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-4f01d610-2576-49d7-a047-0d4dd92d1992"
+   }
+  }
+ ],
+ "k2:cari:A:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:B:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:T:deleteBlock": "",
+ "k2:fatura:Y": {
+  "open": 1000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:W": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:X": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:Z": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000004",
+   "displayNo": "FIS2026000000004",
+   "internalNumber": false,
+   "ettn": "bf986ec8-1576-4a5a-8cf2-fbf087b4d3d1",
+   "issueDate": "2026-06-04",
+   "issueTime": "09:00",
+   "accountId": "account-44136d84-fc36-46d7-b6d5-21ff3524d416",
+   "accountName": "UX Beta",
+   "accountRef": "2",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 500,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 500,
+   "tryNet": 500,
+   "tryVat": 0,
+   "tryPayable": 500,
+   "dueDate": "2026-06-04",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-20T06:00:00.437Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 500,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-8ebefb08-f17a-4a81-b534-3d27203e7524",
+     "date": "2026-06-06",
+     "label": "Çek / Senet",
+     "note": "Çek alındı · No KH-2 · Ziraat · vade 06.06.2026",
+     "method": "",
+     "amount": 500,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k2:takvim": [
+  {
+   "id": "cheque|cheque-4f01d610-2576-49d7-a047-0d4dd92d1992",
+   "source": "cheque",
+   "chequeId": "cheque-4f01d610-2576-49d7-a047-0d4dd92d1992",
+   "direction": "in",
+   "person": "UX Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-1",
+   "kind": "date",
+   "dueDate": "2026-06-05",
+   "dueText": "05.06.2026",
+   "amount": 800,
+   "partial": false,
+   "days": -15,
+   "state": "overdue"
+  },
+  {
+   "id": "cheque|cheque-fccdcf63-cbca-45ae-b8e4-e7ea5e1d558b",
+   "source": "cheque",
+   "chequeId": "cheque-fccdcf63-cbca-45ae-b8e4-e7ea5e1d558b",
+   "direction": "in",
+   "person": "UX Beta",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-2",
+   "kind": "date",
+   "dueDate": "2026-06-06",
+   "dueText": "06.06.2026",
+   "amount": 1000,
+   "partial": false,
+   "days": -14,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3",
+   "source": "invoice",
+   "invoiceId": "invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3",
+   "direction": "in",
+   "person": "UX Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-06-01",
+   "dueText": "01.06.2026",
+   "amount": 1000,
+   "partial": false,
+   "days": -19,
+   "state": "overdue"
+  }
+ ],
+ "k2:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-4f01d610-2576-49d7-a047-0d4dd92d1992",
+    "source": "cheque",
+    "chequeId": "cheque-4f01d610-2576-49d7-a047-0d4dd92d1992",
+    "direction": "in",
+    "person": "UX Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-1",
+    "kind": "date",
+    "dueDate": "2026-06-05",
+    "dueText": "05.06.2026",
+    "amount": 800,
+    "partial": false,
+    "days": -15,
+    "state": "overdue"
+   },
+   {
+    "id": "cheque|cheque-fccdcf63-cbca-45ae-b8e4-e7ea5e1d558b",
+    "source": "cheque",
+    "chequeId": "cheque-fccdcf63-cbca-45ae-b8e4-e7ea5e1d558b",
+    "direction": "in",
+    "person": "UX Beta",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-2",
+    "kind": "date",
+    "dueDate": "2026-06-06",
+    "dueText": "06.06.2026",
+    "amount": 1000,
+    "partial": false,
+    "days": -14,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3",
+    "source": "invoice",
+    "invoiceId": "invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3",
+    "direction": "in",
+    "person": "UX Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-06-01",
+    "dueText": "01.06.2026",
+    "amount": 1000,
+    "partial": false,
+    "days": -19,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001",
+   "party": "UX Alfa",
+   "phone": "",
+   "detail": "Fatura tarihi 01.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3"
+   },
+   "days": -19,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-05",
+   "direction": "in",
+   "amount": 800,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-4f01d610-2576-49d7-a047-0d4dd92d1992"
+   },
+   "days": -15,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-06",
+   "direction": "in",
+   "amount": 1000,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-2 · Ziraat",
+   "party": "UX Beta",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-fccdcf63-cbca-45ae-b8e4-e7ea5e1d558b"
+   },
+   "days": -14,
+   "state": "overdue"
+  }
+ ],
+ "k2:projeksiyon": [
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001",
+   "party": "UX Alfa",
+   "phone": "",
+   "detail": "Fatura tarihi 01.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3"
+   }
+  },
+  {
+   "date": "2026-06-05",
+   "direction": "in",
+   "amount": 800,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-4f01d610-2576-49d7-a047-0d4dd92d1992"
+   }
+  },
+  {
+   "date": "2026-06-06",
+   "direction": "in",
+   "amount": 1000,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-2 · Ziraat",
+   "party": "UX Beta",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-fccdcf63-cbca-45ae-b8e4-e7ea5e1d558b"
+   }
+  }
+ ],
+ "k3:cari:A:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:B:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:T:deleteBlock": "",
+ "k3:fatura:Y": {
+  "open": 1000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:fatura:W": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:fatura:X": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:Z": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000004",
+   "displayNo": "FIS2026000000004",
+   "internalNumber": false,
+   "ettn": "bf986ec8-1576-4a5a-8cf2-fbf087b4d3d1",
+   "issueDate": "2026-06-04",
+   "issueTime": "09:00",
+   "accountId": "account-44136d84-fc36-46d7-b6d5-21ff3524d416",
+   "accountName": "UX Beta",
+   "accountRef": "2",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 500,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 500,
+   "tryNet": 500,
+   "tryVat": 0,
+   "tryPayable": 500,
+   "dueDate": "2026-06-04",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-20T06:00:00.437Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 0,
+   "open": 500,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k3:takvim": [
+  {
+   "id": "cheque|cheque-4f01d610-2576-49d7-a047-0d4dd92d1992",
+   "source": "cheque",
+   "chequeId": "cheque-4f01d610-2576-49d7-a047-0d4dd92d1992",
+   "direction": "in",
+   "person": "UX Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-1",
+   "kind": "date",
+   "dueDate": "2026-06-05",
+   "dueText": "05.06.2026",
+   "amount": 800,
+   "partial": false,
+   "days": -15,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3",
+   "source": "invoice",
+   "invoiceId": "invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3",
+   "direction": "in",
+   "person": "UX Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-06-01",
+   "dueText": "01.06.2026",
+   "amount": 1000,
+   "partial": false,
+   "days": -19,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+   "source": "invoice",
+   "invoiceId": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+   "direction": "in",
+   "person": "UX Beta",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000002",
+   "kind": "date",
+   "dueDate": "2026-06-02",
+   "dueText": "02.06.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -18,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+   "source": "invoice",
+   "invoiceId": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+   "direction": "in",
+   "person": "UX Beta",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000004",
+   "kind": "date",
+   "dueDate": "2026-06-04",
+   "dueText": "04.06.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -16,
+   "state": "overdue"
+  }
+ ],
+ "k3:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-4f01d610-2576-49d7-a047-0d4dd92d1992",
+    "source": "cheque",
+    "chequeId": "cheque-4f01d610-2576-49d7-a047-0d4dd92d1992",
+    "direction": "in",
+    "person": "UX Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-1",
+    "kind": "date",
+    "dueDate": "2026-06-05",
+    "dueText": "05.06.2026",
+    "amount": 800,
+    "partial": false,
+    "days": -15,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3",
+    "source": "invoice",
+    "invoiceId": "invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3",
+    "direction": "in",
+    "person": "UX Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-06-01",
+    "dueText": "01.06.2026",
+    "amount": 1000,
+    "partial": false,
+    "days": -19,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+    "source": "invoice",
+    "invoiceId": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+    "direction": "in",
+    "person": "UX Beta",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000002",
+    "kind": "date",
+    "dueDate": "2026-06-02",
+    "dueText": "02.06.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -18,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+    "source": "invoice",
+    "invoiceId": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+    "direction": "in",
+    "person": "UX Beta",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000004",
+    "kind": "date",
+    "dueDate": "2026-06-04",
+    "dueText": "04.06.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -16,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k3:vadeTakip": [
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001",
+   "party": "UX Alfa",
+   "phone": "",
+   "detail": "Fatura tarihi 01.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3"
+   },
+   "days": -19,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-02",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 02.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248"
+   },
+   "days": -18,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-04",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 04.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80"
+   },
+   "days": -16,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-05",
+   "direction": "in",
+   "amount": 800,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-4f01d610-2576-49d7-a047-0d4dd92d1992"
+   },
+   "days": -15,
+   "state": "overdue"
+  }
+ ],
+ "k3:projeksiyon": [
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001",
+   "party": "UX Alfa",
+   "phone": "",
+   "detail": "Fatura tarihi 01.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3"
+   }
+  },
+  {
+   "date": "2026-06-02",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 02.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248"
+   }
+  },
+  {
+   "date": "2026-06-04",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 04.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80"
+   }
+  },
+  {
+   "date": "2026-06-05",
+   "direction": "in",
+   "amount": 800,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-4f01d610-2576-49d7-a047-0d4dd92d1992"
+   }
+  }
+ ],
+ "k4:cari:A:deleteBlock": "Bu carinin 3 fatura / makbuz (taslak ve iptal dahil) ve 3 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k4:cari:B:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k4:cari:T:deleteBlock": "",
+ "k4:fatura:Y": {
+  "open": 100,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k4:fatura:W": {
+  "open": 200,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k4:fatura:X": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k4:fatura:Z": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k4:fatura:V": {
+  "open": 400,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k4:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-f504c459-d146-494b-b8a7-105df908a43b",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000005",
+   "displayNo": "FIS2026000000005",
+   "internalNumber": false,
+   "ettn": "5194b852-b451-49cb-9b41-3bb6dc659d88",
+   "issueDate": "2026-06-12",
+   "issueTime": "09:00",
+   "accountId": "account-e71c380b-64b9-4d8d-ae33-fddd9472e7f0",
+   "accountName": "UX Alfa",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 400,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 400,
+   "tryNet": 400,
+   "tryVat": 0,
+   "tryPayable": 400,
+   "dueDate": "2026-06-12",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-20T06:00:00.711Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 0,
+   "open": 400,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k4:takvim": [
+  {
+   "id": "cheque|cheque-06351845-98eb-4c85-875d-0cefecaada59",
+   "source": "cheque",
+   "chequeId": "cheque-06351845-98eb-4c85-875d-0cefecaada59",
+   "direction": "in",
+   "person": "UX Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek senet No KH-3",
+   "kind": "date",
+   "dueDate": "2026-06-10",
+   "dueText": "10.06.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "id": "cheque|cheque-13a67144-5aae-4eaf-bdc9-0a311a84eb18",
+   "source": "cheque",
+   "chequeId": "cheque-13a67144-5aae-4eaf-bdc9-0a311a84eb18",
+   "direction": "in",
+   "person": "UX Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-4",
+   "kind": "date",
+   "dueDate": "2026-06-12",
+   "dueText": "12.06.2026",
+   "amount": 600,
+   "partial": false,
+   "days": -8,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3",
+   "source": "invoice",
+   "invoiceId": "invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3",
+   "direction": "in",
+   "person": "UX Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-06-01",
+   "dueText": "01.06.2026",
+   "amount": 100,
+   "partial": true,
+   "days": -19,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+   "source": "invoice",
+   "invoiceId": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+   "direction": "in",
+   "person": "UX Beta",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000002",
+   "kind": "date",
+   "dueDate": "2026-06-02",
+   "dueText": "02.06.2026",
+   "amount": 200,
+   "partial": true,
+   "days": -18,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+   "source": "invoice",
+   "invoiceId": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+   "direction": "in",
+   "person": "UX Beta",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000004",
+   "kind": "date",
+   "dueDate": "2026-06-04",
+   "dueText": "04.06.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -16,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-f504c459-d146-494b-b8a7-105df908a43b",
+   "source": "invoice",
+   "invoiceId": "invoice-f504c459-d146-494b-b8a7-105df908a43b",
+   "direction": "in",
+   "person": "UX Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000005",
+   "kind": "date",
+   "dueDate": "2026-06-12",
+   "dueText": "12.06.2026",
+   "amount": 400,
+   "partial": false,
+   "days": -8,
+   "state": "overdue"
+  }
+ ],
+ "k4:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-06351845-98eb-4c85-875d-0cefecaada59",
+    "source": "cheque",
+    "chequeId": "cheque-06351845-98eb-4c85-875d-0cefecaada59",
+    "direction": "in",
+    "person": "UX Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek senet No KH-3",
+    "kind": "date",
+    "dueDate": "2026-06-10",
+    "dueText": "10.06.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -10,
+    "state": "overdue"
+   },
+   {
+    "id": "cheque|cheque-13a67144-5aae-4eaf-bdc9-0a311a84eb18",
+    "source": "cheque",
+    "chequeId": "cheque-13a67144-5aae-4eaf-bdc9-0a311a84eb18",
+    "direction": "in",
+    "person": "UX Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-4",
+    "kind": "date",
+    "dueDate": "2026-06-12",
+    "dueText": "12.06.2026",
+    "amount": 600,
+    "partial": false,
+    "days": -8,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3",
+    "source": "invoice",
+    "invoiceId": "invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3",
+    "direction": "in",
+    "person": "UX Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-06-01",
+    "dueText": "01.06.2026",
+    "amount": 100,
+    "partial": true,
+    "days": -19,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+    "source": "invoice",
+    "invoiceId": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+    "direction": "in",
+    "person": "UX Beta",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000002",
+    "kind": "date",
+    "dueDate": "2026-06-02",
+    "dueText": "02.06.2026",
+    "amount": 200,
+    "partial": true,
+    "days": -18,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+    "source": "invoice",
+    "invoiceId": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+    "direction": "in",
+    "person": "UX Beta",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000004",
+    "kind": "date",
+    "dueDate": "2026-06-04",
+    "dueText": "04.06.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -16,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-f504c459-d146-494b-b8a7-105df908a43b",
+    "source": "invoice",
+    "invoiceId": "invoice-f504c459-d146-494b-b8a7-105df908a43b",
+    "direction": "in",
+    "person": "UX Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000005",
+    "kind": "date",
+    "dueDate": "2026-06-12",
+    "dueText": "12.06.2026",
+    "amount": 400,
+    "partial": false,
+    "days": -8,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k4:vadeTakip": [
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "UX Alfa",
+   "phone": "",
+   "detail": "Fatura tarihi 01.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3"
+   },
+   "days": -19,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-02",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002 (kalan)",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 02.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248"
+   },
+   "days": -18,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-04",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 04.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80"
+   },
+   "days": -16,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 300,
+   "source": "note",
+   "label": "Alınan senet · No KH-3 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-06351845-98eb-4c85-875d-0cefecaada59"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-12",
+   "direction": "in",
+   "amount": 600,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-4 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-13a67144-5aae-4eaf-bdc9-0a311a84eb18"
+   },
+   "days": -8,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-12",
+   "direction": "in",
+   "amount": 400,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005",
+   "party": "UX Alfa",
+   "phone": "",
+   "detail": "Fatura tarihi 12.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-f504c459-d146-494b-b8a7-105df908a43b"
+   },
+   "days": -8,
+   "state": "overdue"
+  }
+ ],
+ "k4:projeksiyon": [
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "UX Alfa",
+   "phone": "",
+   "detail": "Fatura tarihi 01.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-4c445f3b-91d7-4c4a-adb9-f9b9f7b1d1c3"
+   }
+  },
+  {
+   "date": "2026-06-02",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002 (kalan)",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 02.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248"
+   }
+  },
+  {
+   "date": "2026-06-04",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 04.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80"
+   }
+  },
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 300,
+   "source": "note",
+   "label": "Alınan senet · No KH-3 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-06351845-98eb-4c85-875d-0cefecaada59"
+   }
+  },
+  {
+   "date": "2026-06-12",
+   "direction": "in",
+   "amount": 600,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-4 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-13a67144-5aae-4eaf-bdc9-0a311a84eb18"
+   }
+  },
+  {
+   "date": "2026-06-12",
+   "direction": "in",
+   "amount": 400,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005",
+   "party": "UX Alfa",
+   "phone": "",
+   "detail": "Fatura tarihi 12.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-f504c459-d146-494b-b8a7-105df908a43b"
+   }
+  }
+ ],
+ "k5:cari:A:deleteBlock": "Bu carinin 3 fatura / makbuz (taslak ve iptal dahil) ve 3 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k5:cari:B:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k5:cari:T:deleteBlock": "",
+ "k5:fatura:Y": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k5:fatura:W": {
+  "open": 200,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k5:fatura:X": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:Z": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k5:fatura:V": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-f504c459-d146-494b-b8a7-105df908a43b",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000005",
+   "displayNo": "FIS2026000000005",
+   "internalNumber": false,
+   "ettn": "5194b852-b451-49cb-9b41-3bb6dc659d88",
+   "issueDate": "2026-06-12",
+   "issueTime": "09:00",
+   "accountId": "account-e71c380b-64b9-4d8d-ae33-fddd9472e7f0",
+   "accountName": "UX Alfa",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 400,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 400,
+   "tryNet": 400,
+   "tryVat": 0,
+   "tryPayable": 400,
+   "dueDate": "2026-06-12",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-20T06:00:00.711Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 400,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-520aa6e2-5a7a-414f-ac98-2fcaa0810de5",
+     "date": "2026-06-10",
+     "label": "Çek / Senet",
+     "note": "Senet alındı · No KH-3 · Ziraat · vade 10.06.2026",
+     "method": "",
+     "amount": 300,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": ""
+    },
+    {
+     "id": "aentry-c21bc5ad-8817-4d03-8a6c-980e43891ac5",
+     "date": "2026-06-12",
+     "label": "Çek / Senet",
+     "note": "Çek alındı · No KH-4 · Ziraat · vade 12.06.2026",
+     "method": "",
+     "amount": 100,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k5:takvim": [
+  {
+   "id": "cheque|cheque-06351845-98eb-4c85-875d-0cefecaada59",
+   "source": "cheque",
+   "chequeId": "cheque-06351845-98eb-4c85-875d-0cefecaada59",
+   "direction": "in",
+   "person": "UX Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek senet No KH-3",
+   "kind": "date",
+   "dueDate": "2026-06-10",
+   "dueText": "10.06.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "id": "cheque|cheque-13a67144-5aae-4eaf-bdc9-0a311a84eb18",
+   "source": "cheque",
+   "chequeId": "cheque-13a67144-5aae-4eaf-bdc9-0a311a84eb18",
+   "direction": "in",
+   "person": "UX Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-4",
+   "kind": "date",
+   "dueDate": "2026-06-12",
+   "dueText": "12.06.2026",
+   "amount": 600,
+   "partial": false,
+   "days": -8,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+   "source": "invoice",
+   "invoiceId": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+   "direction": "in",
+   "person": "UX Beta",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000002",
+   "kind": "date",
+   "dueDate": "2026-06-02",
+   "dueText": "02.06.2026",
+   "amount": 200,
+   "partial": true,
+   "days": -18,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+   "source": "invoice",
+   "invoiceId": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+   "direction": "in",
+   "person": "UX Beta",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000004",
+   "kind": "date",
+   "dueDate": "2026-06-04",
+   "dueText": "04.06.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -16,
+   "state": "overdue"
+  }
+ ],
+ "k5:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-06351845-98eb-4c85-875d-0cefecaada59",
+    "source": "cheque",
+    "chequeId": "cheque-06351845-98eb-4c85-875d-0cefecaada59",
+    "direction": "in",
+    "person": "UX Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek senet No KH-3",
+    "kind": "date",
+    "dueDate": "2026-06-10",
+    "dueText": "10.06.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -10,
+    "state": "overdue"
+   },
+   {
+    "id": "cheque|cheque-13a67144-5aae-4eaf-bdc9-0a311a84eb18",
+    "source": "cheque",
+    "chequeId": "cheque-13a67144-5aae-4eaf-bdc9-0a311a84eb18",
+    "direction": "in",
+    "person": "UX Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-4",
+    "kind": "date",
+    "dueDate": "2026-06-12",
+    "dueText": "12.06.2026",
+    "amount": 600,
+    "partial": false,
+    "days": -8,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+    "source": "invoice",
+    "invoiceId": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+    "direction": "in",
+    "person": "UX Beta",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000002",
+    "kind": "date",
+    "dueDate": "2026-06-02",
+    "dueText": "02.06.2026",
+    "amount": 200,
+    "partial": true,
+    "days": -18,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+    "source": "invoice",
+    "invoiceId": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+    "direction": "in",
+    "person": "UX Beta",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000004",
+    "kind": "date",
+    "dueDate": "2026-06-04",
+    "dueText": "04.06.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -16,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k5:vadeTakip": [
+  {
+   "date": "2026-06-02",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002 (kalan)",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 02.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248"
+   },
+   "days": -18,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-04",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 04.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80"
+   },
+   "days": -16,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 300,
+   "source": "note",
+   "label": "Alınan senet · No KH-3 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-06351845-98eb-4c85-875d-0cefecaada59"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-12",
+   "direction": "in",
+   "amount": 600,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-4 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-13a67144-5aae-4eaf-bdc9-0a311a84eb18"
+   },
+   "days": -8,
+   "state": "overdue"
+  }
+ ],
+ "k5:projeksiyon": [
+  {
+   "date": "2026-06-02",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002 (kalan)",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 02.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248"
+   }
+  },
+  {
+   "date": "2026-06-04",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 04.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80"
+   }
+  },
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 300,
+   "source": "note",
+   "label": "Alınan senet · No KH-3 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-06351845-98eb-4c85-875d-0cefecaada59"
+   }
+  },
+  {
+   "date": "2026-06-12",
+   "direction": "in",
+   "amount": 600,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-4 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-13a67144-5aae-4eaf-bdc9-0a311a84eb18"
+   }
+  }
+ ],
+ "k6:cari:A:deleteBlock": "Bu carinin 3 fatura / makbuz (taslak ve iptal dahil) ve 2 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k6:cari:B:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k6:cari:T:deleteBlock": "Bu carinin 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k6:fatura:Y": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k6:fatura:W": {
+  "open": 200,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k6:fatura:X": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:Z": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k6:fatura:V": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-f504c459-d146-494b-b8a7-105df908a43b",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000005",
+   "displayNo": "FIS2026000000005",
+   "internalNumber": false,
+   "ettn": "5194b852-b451-49cb-9b41-3bb6dc659d88",
+   "issueDate": "2026-06-12",
+   "issueTime": "09:00",
+   "accountId": "account-e71c380b-64b9-4d8d-ae33-fddd9472e7f0",
+   "accountName": "UX Alfa",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 400,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 400,
+   "tryNet": 400,
+   "tryVat": 0,
+   "tryPayable": 400,
+   "dueDate": "2026-06-12",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-20T06:00:00.711Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 400,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-c21bc5ad-8817-4d03-8a6c-980e43891ac5",
+     "date": "2026-06-12",
+     "label": "Çek / Senet",
+     "note": "Çek alındı · No KH-4 · Ziraat · vade 12.06.2026",
+     "method": "",
+     "amount": 400,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k6:takvim": [
+  {
+   "id": "invoice|invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+   "source": "invoice",
+   "invoiceId": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+   "direction": "in",
+   "person": "UX Beta",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000002",
+   "kind": "date",
+   "dueDate": "2026-06-02",
+   "dueText": "02.06.2026",
+   "amount": 200,
+   "partial": true,
+   "days": -18,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+   "source": "invoice",
+   "invoiceId": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+   "direction": "in",
+   "person": "UX Beta",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000004",
+   "kind": "date",
+   "dueDate": "2026-06-04",
+   "dueText": "04.06.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -16,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "source": "account",
+   "accountId": "account-4b83469f-07a8-4ca1-9114-5f78e2869e13",
+   "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "direction": "in",
+   "person": "UX Tedarik",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-14",
+   "dueText": "14.06.2026",
+   "amount": 600,
+   "days": -6,
+   "state": "overdue",
+   "note": "Çek ciro edildi · No KH-4 · Ziraat · vade 12.06.2026",
+   "entryDate": "2026-06-14",
+   "entryAmount": 600,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "3",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k6:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+    "source": "invoice",
+    "invoiceId": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+    "direction": "in",
+    "person": "UX Beta",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000002",
+    "kind": "date",
+    "dueDate": "2026-06-02",
+    "dueText": "02.06.2026",
+    "amount": 200,
+    "partial": true,
+    "days": -18,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+    "source": "invoice",
+    "invoiceId": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+    "direction": "in",
+    "person": "UX Beta",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000004",
+    "kind": "date",
+    "dueDate": "2026-06-04",
+    "dueText": "04.06.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -16,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+    "source": "account",
+    "accountId": "account-4b83469f-07a8-4ca1-9114-5f78e2869e13",
+    "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+    "direction": "in",
+    "person": "UX Tedarik",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-14",
+    "dueText": "14.06.2026",
+    "amount": 600,
+    "days": -6,
+    "state": "overdue",
+    "note": "Çek ciro edildi · No KH-4 · Ziraat · vade 12.06.2026",
+    "entryDate": "2026-06-14",
+    "entryAmount": 600,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "3",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k6:vadeTakip": [
+  {
+   "date": "2026-06-02",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002 (kalan)",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 02.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248"
+   },
+   "days": -18,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-04",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 04.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80"
+   },
+   "days": -16,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-14",
+   "direction": "in",
+   "amount": 600,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "UX Tedarik",
+   "phone": "",
+   "detail": "Çek ciro edildi · No KH-4 · Ziraat · vade 12.06.2026 · Kayıt 14.06.2026 · 600,00 TL",
+   "id": "account|aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "ref": {
+    "type": "account",
+    "id": "account-4b83469f-07a8-4ca1-9114-5f78e2869e13",
+    "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b"
+   },
+   "days": -6,
+   "state": "overdue"
+  }
+ ],
+ "k6:projeksiyon": [
+  {
+   "date": "2026-06-02",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002 (kalan)",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 02.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248"
+   }
+  },
+  {
+   "date": "2026-06-04",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 04.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80"
+   }
+  },
+  {
+   "date": "2026-06-14",
+   "direction": "in",
+   "amount": 600,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "UX Tedarik",
+   "phone": "",
+   "detail": "Çek ciro edildi · No KH-4 · Ziraat · vade 12.06.2026 · Kayıt 14.06.2026 · 600,00 TL",
+   "id": "account|aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "ref": {
+    "type": "account",
+    "id": "account-4b83469f-07a8-4ca1-9114-5f78e2869e13",
+    "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -6
+   }
+  }
+ ],
+ "k7:cari:A:deleteBlock": "Bu carinin 5 fatura / makbuz (taslak ve iptal dahil) ve 4 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k7:cari:B:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k7:cari:T:deleteBlock": "Bu carinin 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k7:fatura:Y": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k7:fatura:W": {
+  "open": 200,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k7:fatura:X": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k7:fatura:Z": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k7:fatura:V": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k7:fatura:Q": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k7:fatura:R": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k7:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-135b8bbf-fe16-4ce3-8061-1c3ccfeffc5f",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000007",
+   "displayNo": "FIS2026000000007",
+   "internalNumber": false,
+   "ettn": "af6723b6-3a07-4919-8aa6-f227e56606e5",
+   "issueDate": "2026-06-16",
+   "issueTime": "09:00",
+   "accountId": "account-e71c380b-64b9-4d8d-ae33-fddd9472e7f0",
+   "accountName": "UX Alfa",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 350,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 350,
+   "tryNet": 350,
+   "tryVat": 0,
+   "tryPayable": 350,
+   "dueDate": "2026-06-16",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-20T06:00:00.968Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 350,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-6cdbb3e0-e628-471f-b15a-0741e4415e43",
+     "date": "2026-06-16",
+     "label": "Çek / Senet",
+     "note": "Çek alındı · No KH-5 · Ziraat · vade 16.06.2026",
+     "method": "",
+     "amount": 300,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    },
+    {
+     "id": "aentry-c21bc5ad-8817-4d03-8a6c-980e43891ac5",
+     "date": "2026-06-12",
+     "label": "Çek / Senet",
+     "note": "Çek alındı · No KH-4 · Ziraat · vade 12.06.2026",
+     "method": "",
+     "amount": 50,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k7:takvim": [
+  {
+   "id": "cheque|cheque-06351845-98eb-4c85-875d-0cefecaada59",
+   "source": "cheque",
+   "chequeId": "cheque-06351845-98eb-4c85-875d-0cefecaada59",
+   "direction": "in",
+   "person": "UX Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek senet No KH-3",
+   "kind": "date",
+   "dueDate": "2026-06-10",
+   "dueText": "10.06.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "id": "cheque|cheque-3509a418-07a5-4f38-92a4-442cb4789a3a",
+   "source": "cheque",
+   "chequeId": "cheque-3509a418-07a5-4f38-92a4-442cb4789a3a",
+   "direction": "in",
+   "person": "UX Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-5",
+   "kind": "date",
+   "dueDate": "2026-06-16",
+   "dueText": "16.06.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -4,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+   "source": "invoice",
+   "invoiceId": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+   "direction": "in",
+   "person": "UX Beta",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000002",
+   "kind": "date",
+   "dueDate": "2026-06-02",
+   "dueText": "02.06.2026",
+   "amount": 200,
+   "partial": true,
+   "days": -18,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+   "source": "invoice",
+   "invoiceId": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+   "direction": "in",
+   "person": "UX Beta",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000004",
+   "kind": "date",
+   "dueDate": "2026-06-04",
+   "dueText": "04.06.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -16,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "source": "account",
+   "accountId": "account-4b83469f-07a8-4ca1-9114-5f78e2869e13",
+   "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "direction": "in",
+   "person": "UX Tedarik",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-14",
+   "dueText": "14.06.2026",
+   "amount": 600,
+   "days": -6,
+   "state": "overdue",
+   "note": "Çek ciro edildi · No KH-4 · Ziraat · vade 12.06.2026",
+   "entryDate": "2026-06-14",
+   "entryAmount": 600,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "3",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k7:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-06351845-98eb-4c85-875d-0cefecaada59",
+    "source": "cheque",
+    "chequeId": "cheque-06351845-98eb-4c85-875d-0cefecaada59",
+    "direction": "in",
+    "person": "UX Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek senet No KH-3",
+    "kind": "date",
+    "dueDate": "2026-06-10",
+    "dueText": "10.06.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -10,
+    "state": "overdue"
+   },
+   {
+    "id": "cheque|cheque-3509a418-07a5-4f38-92a4-442cb4789a3a",
+    "source": "cheque",
+    "chequeId": "cheque-3509a418-07a5-4f38-92a4-442cb4789a3a",
+    "direction": "in",
+    "person": "UX Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-5",
+    "kind": "date",
+    "dueDate": "2026-06-16",
+    "dueText": "16.06.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -4,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+    "source": "invoice",
+    "invoiceId": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+    "direction": "in",
+    "person": "UX Beta",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000002",
+    "kind": "date",
+    "dueDate": "2026-06-02",
+    "dueText": "02.06.2026",
+    "amount": 200,
+    "partial": true,
+    "days": -18,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+    "source": "invoice",
+    "invoiceId": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+    "direction": "in",
+    "person": "UX Beta",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000004",
+    "kind": "date",
+    "dueDate": "2026-06-04",
+    "dueText": "04.06.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -16,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+    "source": "account",
+    "accountId": "account-4b83469f-07a8-4ca1-9114-5f78e2869e13",
+    "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+    "direction": "in",
+    "person": "UX Tedarik",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-14",
+    "dueText": "14.06.2026",
+    "amount": 600,
+    "days": -6,
+    "state": "overdue",
+    "note": "Çek ciro edildi · No KH-4 · Ziraat · vade 12.06.2026",
+    "entryDate": "2026-06-14",
+    "entryAmount": 600,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "3",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k7:vadeTakip": [
+  {
+   "date": "2026-06-02",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002 (kalan)",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 02.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248"
+   },
+   "days": -18,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-04",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 04.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80"
+   },
+   "days": -16,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 300,
+   "source": "note",
+   "label": "Alınan senet · No KH-3 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-06351845-98eb-4c85-875d-0cefecaada59"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-14",
+   "direction": "in",
+   "amount": 600,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "UX Tedarik",
+   "phone": "",
+   "detail": "Çek ciro edildi · No KH-4 · Ziraat · vade 12.06.2026 · Kayıt 14.06.2026 · 600,00 TL",
+   "id": "account|aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "ref": {
+    "type": "account",
+    "id": "account-4b83469f-07a8-4ca1-9114-5f78e2869e13",
+    "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b"
+   },
+   "days": -6,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-16",
+   "direction": "in",
+   "amount": 300,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-5 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-3509a418-07a5-4f38-92a4-442cb4789a3a"
+   },
+   "days": -4,
+   "state": "overdue"
+  }
+ ],
+ "k7:projeksiyon": [
+  {
+   "date": "2026-06-02",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002 (kalan)",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 02.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248"
+   }
+  },
+  {
+   "date": "2026-06-04",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 04.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80"
+   }
+  },
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 300,
+   "source": "note",
+   "label": "Alınan senet · No KH-3 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-06351845-98eb-4c85-875d-0cefecaada59"
+   }
+  },
+  {
+   "date": "2026-06-14",
+   "direction": "in",
+   "amount": 600,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "UX Tedarik",
+   "phone": "",
+   "detail": "Çek ciro edildi · No KH-4 · Ziraat · vade 12.06.2026 · Kayıt 14.06.2026 · 600,00 TL",
+   "id": "account|aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "ref": {
+    "type": "account",
+    "id": "account-4b83469f-07a8-4ca1-9114-5f78e2869e13",
+    "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -6
+   }
+  },
+  {
+   "date": "2026-06-16",
+   "direction": "in",
+   "amount": 300,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-5 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-3509a418-07a5-4f38-92a4-442cb4789a3a"
+   }
+  }
+ ],
+ "k8:cari:A:deleteBlock": "Bu carinin 5 fatura / makbuz (taslak ve iptal dahil) ve 4 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k8:cari:B:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k8:cari:T:deleteBlock": "Bu carinin 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k8:fatura:Y": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k8:fatura:W": {
+  "open": 200,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k8:fatura:X": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k8:fatura:Z": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k8:fatura:V": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k8:fatura:Q": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k8:fatura:R": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k8:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-135b8bbf-fe16-4ce3-8061-1c3ccfeffc5f",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000007",
+   "displayNo": "FIS2026000000007",
+   "internalNumber": false,
+   "ettn": "af6723b6-3a07-4919-8aa6-f227e56606e5",
+   "issueDate": "2026-06-16",
+   "issueTime": "09:00",
+   "accountId": "account-e71c380b-64b9-4d8d-ae33-fddd9472e7f0",
+   "accountName": "UX Alfa",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 350,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 350,
+   "tryNet": 350,
+   "tryVat": 0,
+   "tryPayable": 350,
+   "dueDate": "2026-06-16",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-20T06:00:00.968Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 350,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-c21bc5ad-8817-4d03-8a6c-980e43891ac5",
+     "date": "2026-06-12",
+     "label": "Çek / Senet",
+     "note": "Çek alındı · No KH-4 · Ziraat · vade 12.06.2026",
+     "method": "",
+     "amount": 350,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k8:takvim": [
+  {
+   "id": "cheque|cheque-06351845-98eb-4c85-875d-0cefecaada59",
+   "source": "cheque",
+   "chequeId": "cheque-06351845-98eb-4c85-875d-0cefecaada59",
+   "direction": "in",
+   "person": "UX Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek senet No KH-3",
+   "kind": "date",
+   "dueDate": "2026-06-10",
+   "dueText": "10.06.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "id": "cheque|cheque-3509a418-07a5-4f38-92a4-442cb4789a3a",
+   "source": "cheque",
+   "chequeId": "cheque-3509a418-07a5-4f38-92a4-442cb4789a3a",
+   "direction": "in",
+   "person": "UX Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-5",
+   "kind": "date",
+   "dueDate": "2026-06-16",
+   "dueText": "16.06.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -4,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+   "source": "invoice",
+   "invoiceId": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+   "direction": "in",
+   "person": "UX Beta",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000002",
+   "kind": "date",
+   "dueDate": "2026-06-02",
+   "dueText": "02.06.2026",
+   "amount": 200,
+   "partial": true,
+   "days": -18,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+   "source": "invoice",
+   "invoiceId": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+   "direction": "in",
+   "person": "UX Beta",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000004",
+   "kind": "date",
+   "dueDate": "2026-06-04",
+   "dueText": "04.06.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -16,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "source": "account",
+   "accountId": "account-4b83469f-07a8-4ca1-9114-5f78e2869e13",
+   "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "direction": "in",
+   "person": "UX Tedarik",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-14",
+   "dueText": "14.06.2026",
+   "amount": 600,
+   "days": -6,
+   "state": "overdue",
+   "note": "Çek ciro edildi · No KH-4 · Ziraat · vade 12.06.2026",
+   "entryDate": "2026-06-14",
+   "entryAmount": 600,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "3",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k8:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-06351845-98eb-4c85-875d-0cefecaada59",
+    "source": "cheque",
+    "chequeId": "cheque-06351845-98eb-4c85-875d-0cefecaada59",
+    "direction": "in",
+    "person": "UX Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek senet No KH-3",
+    "kind": "date",
+    "dueDate": "2026-06-10",
+    "dueText": "10.06.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -10,
+    "state": "overdue"
+   },
+   {
+    "id": "cheque|cheque-3509a418-07a5-4f38-92a4-442cb4789a3a",
+    "source": "cheque",
+    "chequeId": "cheque-3509a418-07a5-4f38-92a4-442cb4789a3a",
+    "direction": "in",
+    "person": "UX Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-5",
+    "kind": "date",
+    "dueDate": "2026-06-16",
+    "dueText": "16.06.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -4,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+    "source": "invoice",
+    "invoiceId": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+    "direction": "in",
+    "person": "UX Beta",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000002",
+    "kind": "date",
+    "dueDate": "2026-06-02",
+    "dueText": "02.06.2026",
+    "amount": 200,
+    "partial": true,
+    "days": -18,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+    "source": "invoice",
+    "invoiceId": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+    "direction": "in",
+    "person": "UX Beta",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000004",
+    "kind": "date",
+    "dueDate": "2026-06-04",
+    "dueText": "04.06.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -16,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+    "source": "account",
+    "accountId": "account-4b83469f-07a8-4ca1-9114-5f78e2869e13",
+    "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+    "direction": "in",
+    "person": "UX Tedarik",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-14",
+    "dueText": "14.06.2026",
+    "amount": 600,
+    "days": -6,
+    "state": "overdue",
+    "note": "Çek ciro edildi · No KH-4 · Ziraat · vade 12.06.2026",
+    "entryDate": "2026-06-14",
+    "entryAmount": 600,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "3",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k8:vadeTakip": [
+  {
+   "date": "2026-06-02",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002 (kalan)",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 02.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248"
+   },
+   "days": -18,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-04",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 04.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80"
+   },
+   "days": -16,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 300,
+   "source": "note",
+   "label": "Alınan senet · No KH-3 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-06351845-98eb-4c85-875d-0cefecaada59"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-14",
+   "direction": "in",
+   "amount": 600,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "UX Tedarik",
+   "phone": "",
+   "detail": "Çek ciro edildi · No KH-4 · Ziraat · vade 12.06.2026 · Kayıt 14.06.2026 · 600,00 TL",
+   "id": "account|aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "ref": {
+    "type": "account",
+    "id": "account-4b83469f-07a8-4ca1-9114-5f78e2869e13",
+    "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b"
+   },
+   "days": -6,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-16",
+   "direction": "in",
+   "amount": 300,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-5 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-3509a418-07a5-4f38-92a4-442cb4789a3a"
+   },
+   "days": -4,
+   "state": "overdue"
+  }
+ ],
+ "k8:projeksiyon": [
+  {
+   "date": "2026-06-02",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002 (kalan)",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 02.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248"
+   }
+  },
+  {
+   "date": "2026-06-04",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 04.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80"
+   }
+  },
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 300,
+   "source": "note",
+   "label": "Alınan senet · No KH-3 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-06351845-98eb-4c85-875d-0cefecaada59"
+   }
+  },
+  {
+   "date": "2026-06-14",
+   "direction": "in",
+   "amount": 600,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "UX Tedarik",
+   "phone": "",
+   "detail": "Çek ciro edildi · No KH-4 · Ziraat · vade 12.06.2026 · Kayıt 14.06.2026 · 600,00 TL",
+   "id": "account|aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "ref": {
+    "type": "account",
+    "id": "account-4b83469f-07a8-4ca1-9114-5f78e2869e13",
+    "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -6
+   }
+  },
+  {
+   "date": "2026-06-16",
+   "direction": "in",
+   "amount": 300,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-5 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-3509a418-07a5-4f38-92a4-442cb4789a3a"
+   }
+  }
+ ],
+ "k9:cari:A:deleteBlock": "Bu carinin 5 fatura / makbuz (taslak ve iptal dahil) ve 4 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k9:cari:B:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k9:cari:T:deleteBlock": "Bu carinin 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k9:fatura:Y": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k9:fatura:W": {
+  "open": 200,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k9:fatura:X": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k9:fatura:Z": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k9:fatura:V": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k9:fatura:Q": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k9:fatura:R": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k9:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-135b8bbf-fe16-4ce3-8061-1c3ccfeffc5f",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000007",
+   "displayNo": "FIS2026000000007",
+   "internalNumber": false,
+   "ettn": "af6723b6-3a07-4919-8aa6-f227e56606e5",
+   "issueDate": "2026-06-16",
+   "issueTime": "09:00",
+   "accountId": "account-e71c380b-64b9-4d8d-ae33-fddd9472e7f0",
+   "accountName": "UX Alfa",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 350,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 350,
+   "tryNet": 350,
+   "tryVat": 0,
+   "tryPayable": 350,
+   "dueDate": "2026-06-16",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-20T06:00:00.968Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 350,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-c21bc5ad-8817-4d03-8a6c-980e43891ac5",
+     "date": "2026-06-12",
+     "label": "Çek / Senet",
+     "note": "Çek alındı · No KH-4 · Ziraat · vade 12.06.2026",
+     "method": "",
+     "amount": 200,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": ""
+    },
+    {
+     "id": "aentry-6cdbb3e0-e628-471f-b15a-0741e4415e43",
+     "date": "2026-06-16",
+     "label": "Çek / Senet",
+     "note": "Çek alındı · No KH-5 · Ziraat · vade 16.06.2026",
+     "method": "",
+     "amount": 150,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k9:takvim": [
+  {
+   "id": "cheque|cheque-06351845-98eb-4c85-875d-0cefecaada59",
+   "source": "cheque",
+   "chequeId": "cheque-06351845-98eb-4c85-875d-0cefecaada59",
+   "direction": "in",
+   "person": "UX Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek senet No KH-3",
+   "kind": "date",
+   "dueDate": "2026-06-10",
+   "dueText": "10.06.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "id": "cheque|cheque-3509a418-07a5-4f38-92a4-442cb4789a3a",
+   "source": "cheque",
+   "chequeId": "cheque-3509a418-07a5-4f38-92a4-442cb4789a3a",
+   "direction": "in",
+   "person": "UX Alfa",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-5",
+   "kind": "date",
+   "dueDate": "2026-06-16",
+   "dueText": "16.06.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -4,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+   "source": "invoice",
+   "invoiceId": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+   "direction": "in",
+   "person": "UX Beta",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000002",
+   "kind": "date",
+   "dueDate": "2026-06-02",
+   "dueText": "02.06.2026",
+   "amount": 200,
+   "partial": true,
+   "days": -18,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+   "source": "invoice",
+   "invoiceId": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+   "direction": "in",
+   "person": "UX Beta",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000004",
+   "kind": "date",
+   "dueDate": "2026-06-04",
+   "dueText": "04.06.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -16,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "source": "account",
+   "accountId": "account-4b83469f-07a8-4ca1-9114-5f78e2869e13",
+   "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "direction": "in",
+   "person": "UX Tedarik",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-14",
+   "dueText": "14.06.2026",
+   "amount": 600,
+   "days": -6,
+   "state": "overdue",
+   "note": "Çek ciro edildi · No KH-4 · Ziraat · vade 12.06.2026",
+   "entryDate": "2026-06-14",
+   "entryAmount": 600,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "3",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k9:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-06351845-98eb-4c85-875d-0cefecaada59",
+    "source": "cheque",
+    "chequeId": "cheque-06351845-98eb-4c85-875d-0cefecaada59",
+    "direction": "in",
+    "person": "UX Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek senet No KH-3",
+    "kind": "date",
+    "dueDate": "2026-06-10",
+    "dueText": "10.06.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -10,
+    "state": "overdue"
+   },
+   {
+    "id": "cheque|cheque-3509a418-07a5-4f38-92a4-442cb4789a3a",
+    "source": "cheque",
+    "chequeId": "cheque-3509a418-07a5-4f38-92a4-442cb4789a3a",
+    "direction": "in",
+    "person": "UX Alfa",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-5",
+    "kind": "date",
+    "dueDate": "2026-06-16",
+    "dueText": "16.06.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -4,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+    "source": "invoice",
+    "invoiceId": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248",
+    "direction": "in",
+    "person": "UX Beta",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000002",
+    "kind": "date",
+    "dueDate": "2026-06-02",
+    "dueText": "02.06.2026",
+    "amount": 200,
+    "partial": true,
+    "days": -18,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+    "source": "invoice",
+    "invoiceId": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80",
+    "direction": "in",
+    "person": "UX Beta",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000004",
+    "kind": "date",
+    "dueDate": "2026-06-04",
+    "dueText": "04.06.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -16,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+    "source": "account",
+    "accountId": "account-4b83469f-07a8-4ca1-9114-5f78e2869e13",
+    "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+    "direction": "in",
+    "person": "UX Tedarik",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-14",
+    "dueText": "14.06.2026",
+    "amount": 600,
+    "days": -6,
+    "state": "overdue",
+    "note": "Çek ciro edildi · No KH-4 · Ziraat · vade 12.06.2026",
+    "entryDate": "2026-06-14",
+    "entryAmount": 600,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "3",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k9:vadeTakip": [
+  {
+   "date": "2026-06-02",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002 (kalan)",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 02.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248"
+   },
+   "days": -18,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-04",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 04.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80"
+   },
+   "days": -16,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 300,
+   "source": "note",
+   "label": "Alınan senet · No KH-3 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-06351845-98eb-4c85-875d-0cefecaada59"
+   },
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-14",
+   "direction": "in",
+   "amount": 600,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "UX Tedarik",
+   "phone": "",
+   "detail": "Çek ciro edildi · No KH-4 · Ziraat · vade 12.06.2026 · Kayıt 14.06.2026 · 600,00 TL",
+   "id": "account|aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "ref": {
+    "type": "account",
+    "id": "account-4b83469f-07a8-4ca1-9114-5f78e2869e13",
+    "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b"
+   },
+   "days": -6,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-16",
+   "direction": "in",
+   "amount": 300,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-5 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-3509a418-07a5-4f38-92a4-442cb4789a3a"
+   },
+   "days": -4,
+   "state": "overdue"
+  }
+ ],
+ "k9:projeksiyon": [
+  {
+   "date": "2026-06-02",
+   "direction": "in",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002 (kalan)",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 02.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-060c95fe-ca41-4086-9007-00f1ca6f2248"
+   }
+  },
+  {
+   "date": "2026-06-04",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "UX Beta",
+   "phone": "",
+   "detail": "Fatura tarihi 04.06.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-5386bad5-ecd5-4ce7-904a-fda8ad271e80"
+   }
+  },
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 300,
+   "source": "note",
+   "label": "Alınan senet · No KH-3 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-06351845-98eb-4c85-875d-0cefecaada59"
+   }
+  },
+  {
+   "date": "2026-06-14",
+   "direction": "in",
+   "amount": 600,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "UX Tedarik",
+   "phone": "",
+   "detail": "Çek ciro edildi · No KH-4 · Ziraat · vade 12.06.2026 · Kayıt 14.06.2026 · 600,00 TL",
+   "id": "account|aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b",
+   "ref": {
+    "type": "account",
+    "id": "account-4b83469f-07a8-4ca1-9114-5f78e2869e13",
+    "entryId": "aentry-8430465a-ba7f-4cbc-a2a8-37bb42f1fb5b"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -6
+   }
+  },
+  {
+   "date": "2026-06-16",
+   "direction": "in",
+   "amount": 300,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-5 · Ziraat",
+   "party": "UX Alfa",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-3509a418-07a5-4f38-92a4-442cb4789a3a"
+   }
+  }
+ ]
+}

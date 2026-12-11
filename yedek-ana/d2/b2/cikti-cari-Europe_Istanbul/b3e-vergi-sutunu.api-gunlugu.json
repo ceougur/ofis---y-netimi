@@ -1,0 +1,307 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/dataset/stage",
+  "body": {
+   "kind": "excel",
+   "fileName": "b3e-vergi-sutunu.xlsx",
+   "sheets": [
+    {
+     "name": "Faturalar",
+     "matrix": [
+      [
+       "Fatura No",
+       "Müşteri",
+       "Telefon",
+       "Tutar",
+       "KDV",
+       "Genel Toplam",
+       "Vade"
+      ],
+      [
+       "F-1001",
+       "Kemal Uz",
+       "",
+       "1.000,00 ₺",
+       "200,00 ₺",
+       "1.200,00 ₺",
+       "20.06.2026"
+      ],
+      [
+       "F-1002",
+       "Leyla Su",
+       "",
+       "500,00 ₺",
+       "100,00 ₺",
+       "600,00 ₺",
+       "20.06.2026"
+      ]
+     ]
+    },
+    {
+     "name": "Tahsilli Faturalar",
+     "matrix": [
+      [
+       "Fatura No",
+       "Müşteri",
+       "Telefon",
+       "Tutar",
+       "KDV",
+       "Genel Toplam",
+       "Tahsil Edilen",
+       "Vade"
+      ],
+      [
+       "F-2001",
+       "Mert Ay",
+       "",
+       "1.000,00 ₺",
+       "200,00 ₺",
+       "1.200,00 ₺",
+       "300,00 ₺",
+       "20.06.2026"
+      ],
+      [
+       "F-2002",
+       "Nil Su",
+       "",
+       "400,00 ₺",
+       "80,00 ₺",
+       "480,00 ₺",
+       "600,00 ₺",
+       "20.06.2026"
+      ]
+     ]
+    },
+    {
+     "name": "KDV'li Aidat",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Tutar",
+       "KDV"
+      ],
+      [
+       "2026/501",
+       "Okan Ak",
+       "",
+       "1.000,00 ₺",
+       "180,00 ₺"
+      ]
+     ]
+    },
+    {
+     "name": "Stopajlı Ücret",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Ücret",
+       "Stopaj"
+      ],
+      [
+       "2026/502",
+       "Pınar Ay",
+       "",
+       "5.000,00 ₺",
+       "1.000,00 ₺"
+      ]
+     ]
+    },
+    {
+     "name": "Vergili Satış",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Tutar",
+       "ÖTV",
+       "Tevkifat",
+       "Vergi",
+       "Vergi Tutarı"
+      ],
+      [
+       "2026/503",
+       "Rıza Ok",
+       "",
+       "2.000,00 ₺",
+       "100,00 ₺",
+       "50,00 ₺",
+       "40,00 ₺",
+       "30,00 ₺"
+      ]
+     ]
+    },
+    {
+     "name": "Kalanlı Fatura",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Tutar",
+       "KDV",
+       "Genel Toplam",
+       "Kalan Borç"
+      ],
+      [
+       "2026/504",
+       "Sevda Ak",
+       "",
+       "500,00 ₺",
+       "100,00 ₺",
+       "600,00 ₺",
+       "350,00 ₺"
+      ]
+     ]
+    },
+    {
+     "name": "Belirsiz Ücretler",
+     "matrix": [
+      [
+       "Dosya No",
+       "Borçlu",
+       "Telefon",
+       "Aidat",
+       "Ek Ücret"
+      ],
+      [
+       "2026/505",
+       "Tülin Er",
+       "",
+       "300,00 ₺",
+       "150,00 ₺"
+      ]
+     ]
+    }
+   ]
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/dataset/commit",
+  "body": {
+   "stageId": "stage-47874cab-9510-4ff6-be5d-9eea8271b214",
+   "mode": "replace"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/from-table",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-17",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-17&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-17&to=2026-07-17&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-17&to=2026-07-17&overdue=1&table=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2026-01-01&to=2026-06-17",
+  "status": 200
+ }
+]

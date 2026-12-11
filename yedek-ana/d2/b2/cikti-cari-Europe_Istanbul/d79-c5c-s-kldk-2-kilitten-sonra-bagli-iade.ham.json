@@ -1,0 +1,220 @@
+{
+ "k1:cari:S:deleteBlock": "Bu carinin 1 cari hareketi, 3 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:SKF": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:SKF2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:SI": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-ea65a67f-b2f6-40e2-ac25-7a8d14b3b282",
+   "kind": "sale_return",
+   "kindLabel": "Satıştan İade Faturası",
+   "scenario": "sale_return",
+   "scenarioLabel": "Satıştan İade",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "IAD2027000000001",
+   "displayNo": "IAD2027000000001",
+   "internalNumber": true,
+   "ettn": "a36eeed3-aa65-4d43-947d-0b113f892551",
+   "issueDate": "2027-01-10",
+   "issueTime": "09:00",
+   "accountId": "account-f54183c1-fd16-4d49-8ee1-7f4c0a6521a2",
+   "accountName": "Sevgi Kilit İade",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "IADE",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 300,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 300,
+   "tryNet": 300,
+   "tryVat": 0,
+   "tryPayable": 300,
+   "dueDate": "2027-01-10",
+   "planId": "",
+   "originalId": "invoice-7e130ebf-7d43-41b8-b6eb-129027ed4399",
+   "originalNumber": "FIS2026000000001",
+   "originalDate": "2026-12-01",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-15T06:00:00.628Z",
+   "payState": "return",
+   "payStateLabel": "İade",
+   "paid": 300,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-9d909879-bfaa-4849-a7bc-e6ad4e8ae4dc",
+     "date": "2027-01-05",
+     "label": "Fatura",
+     "note": "Satış Faturası FIS2027000000001",
+     "method": "",
+     "amount": 300,
+     "mode": "locked",
+     "modeLabel": "Bağsız (kilitli dönemde kapanmıştı)",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:kart:KS": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2027-02-01",
+    null,
+    200,
+    0
+   ],
+   [
+    "2027-03-01",
+    null,
+    200,
+    0
+   ],
+   [
+    "2027-04-01",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k1:takvim": [],
+ "k1:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2027-02-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Sevgi Kilit İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-388f5c7e-7024-40d1-b275-06f5690f60a9"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-f54183c1-fd16-4d49-8ee1-7f4c0a6521a2",
+   "accountName": "Sevgi Kilit İade",
+   "detail": "Kart 1",
+   "days": 17,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Sevgi Kilit İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-388f5c7e-7024-40d1-b275-06f5690f60a9"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-f54183c1-fd16-4d49-8ee1-7f4c0a6521a2",
+   "accountName": "Sevgi Kilit İade",
+   "detail": "Kart 1",
+   "days": 45,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-04-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Sevgi Kilit İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-388f5c7e-7024-40d1-b275-06f5690f60a9"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-f54183c1-fd16-4d49-8ee1-7f4c0a6521a2",
+   "accountName": "Sevgi Kilit İade",
+   "detail": "Kart 1",
+   "days": 76,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2027-02-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Sevgi Kilit İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-388f5c7e-7024-40d1-b275-06f5690f60a9"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-f54183c1-fd16-4d49-8ee1-7f4c0a6521a2",
+   "accountName": "Sevgi Kilit İade",
+   "balance": 500
+  }
+ ]
+}

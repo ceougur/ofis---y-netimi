@@ -1,0 +1,9092 @@
+{
+ "tablo:tablo:onizleme": [],
+ "tablo:tablo:anahtarlar": {
+  "F2-032": [
+   "satir:6a3670d6370dabc4"
+  ],
+  "F2-033": [
+   "satir:ef1186120f9bce17"
+  ]
+ },
+ "k1:cari:A:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:B:deleteBlock": "Bu carinin 3 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:C:deleteBlock": "Bu carinin 2 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:T:deleteBlock": "",
+ "k1:fatura:F1": {
+  "open": 3859.6,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:F2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:F3": {
+  "open": 82.88,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:F4": {
+  "open": 12,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:F5": {
+  "open": 846.07,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-bce61389-907c-4f5a-8bdf-d5c51a5fbcfb",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000005",
+   "displayNo": "FIS2026000000005",
+   "internalNumber": false,
+   "ettn": "16edf878-4325-470a-89dd-3f15e33b43de",
+   "issueDate": "2026-03-10",
+   "issueTime": "09:00",
+   "accountId": "account-a2fbbc9e-6e0e-4f40-b7db-3654c551c612",
+   "accountName": "Rastgele Beta 2",
+   "accountRef": "2",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 846.07,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 846.07,
+   "tryNet": 846.07,
+   "tryVat": 0,
+   "tryPayable": 846.07,
+   "dueDate": "2026-03-10",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-30T06:00:00.469Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 0,
+   "open": 846.07,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:takvim": [
+  {
+   "id": "invoice|invoice-d6c00a15-12b3-454e-9de7-4235bc8201c7",
+   "source": "invoice",
+   "invoiceId": "invoice-d6c00a15-12b3-454e-9de7-4235bc8201c7",
+   "direction": "in",
+   "person": "Rastgele Alfa 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-03-02",
+   "dueText": "02.03.2026",
+   "amount": 3859.6,
+   "partial": false,
+   "days": -120,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-d0007661-e37e-4e04-893d-091fcf4ba7e4",
+   "source": "invoice",
+   "invoiceId": "invoice-d0007661-e37e-4e04-893d-091fcf4ba7e4",
+   "direction": "in",
+   "person": "Rastgele Beta 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000003",
+   "kind": "date",
+   "dueDate": "2026-03-04",
+   "dueText": "04.03.2026",
+   "amount": 82.88,
+   "partial": true,
+   "days": -118,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-4f3d66bb-0cbe-461c-b629-3c4c9886cfd3",
+   "source": "invoice",
+   "invoiceId": "invoice-4f3d66bb-0cbe-461c-b629-3c4c9886cfd3",
+   "direction": "in",
+   "person": "Rastgele Alfa 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000004",
+   "kind": "date",
+   "dueDate": "2026-03-05",
+   "dueText": "05.03.2026",
+   "amount": 12,
+   "partial": false,
+   "days": -117,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-bce61389-907c-4f5a-8bdf-d5c51a5fbcfb",
+   "source": "invoice",
+   "invoiceId": "invoice-bce61389-907c-4f5a-8bdf-d5c51a5fbcfb",
+   "direction": "in",
+   "person": "Rastgele Beta 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000005",
+   "kind": "date",
+   "dueDate": "2026-03-10",
+   "dueText": "10.03.2026",
+   "amount": 846.07,
+   "partial": false,
+   "days": -112,
+   "state": "overdue"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-d6c00a15-12b3-454e-9de7-4235bc8201c7",
+    "source": "invoice",
+    "invoiceId": "invoice-d6c00a15-12b3-454e-9de7-4235bc8201c7",
+    "direction": "in",
+    "person": "Rastgele Alfa 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-03-02",
+    "dueText": "02.03.2026",
+    "amount": 3859.6,
+    "partial": false,
+    "days": -120,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-d0007661-e37e-4e04-893d-091fcf4ba7e4",
+    "source": "invoice",
+    "invoiceId": "invoice-d0007661-e37e-4e04-893d-091fcf4ba7e4",
+    "direction": "in",
+    "person": "Rastgele Beta 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000003",
+    "kind": "date",
+    "dueDate": "2026-03-04",
+    "dueText": "04.03.2026",
+    "amount": 82.88,
+    "partial": true,
+    "days": -118,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-4f3d66bb-0cbe-461c-b629-3c4c9886cfd3",
+    "source": "invoice",
+    "invoiceId": "invoice-4f3d66bb-0cbe-461c-b629-3c4c9886cfd3",
+    "direction": "in",
+    "person": "Rastgele Alfa 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000004",
+    "kind": "date",
+    "dueDate": "2026-03-05",
+    "dueText": "05.03.2026",
+    "amount": 12,
+    "partial": false,
+    "days": -117,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-bce61389-907c-4f5a-8bdf-d5c51a5fbcfb",
+    "source": "invoice",
+    "invoiceId": "invoice-bce61389-907c-4f5a-8bdf-d5c51a5fbcfb",
+    "direction": "in",
+    "person": "Rastgele Beta 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000005",
+    "kind": "date",
+    "dueDate": "2026-03-10",
+    "dueText": "10.03.2026",
+    "amount": 846.07,
+    "partial": false,
+    "days": -112,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-03-02",
+   "direction": "in",
+   "amount": 3859.6,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 02.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-d6c00a15-12b3-454e-9de7-4235bc8201c7"
+   },
+   "days": -120,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-04",
+   "direction": "in",
+   "amount": 82.88,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000003 (kalan)",
+   "party": "Rastgele Beta 2",
+   "phone": "",
+   "detail": "Fatura tarihi 04.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-d0007661-e37e-4e04-893d-091fcf4ba7e4"
+   },
+   "days": -118,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-05",
+   "direction": "in",
+   "amount": 12,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 05.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-4f3d66bb-0cbe-461c-b629-3c4c9886cfd3"
+   },
+   "days": -117,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-10",
+   "direction": "in",
+   "amount": 846.07,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005",
+   "party": "Rastgele Beta 2",
+   "phone": "",
+   "detail": "Fatura tarihi 10.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-bce61389-907c-4f5a-8bdf-d5c51a5fbcfb"
+   },
+   "days": -112,
+   "state": "overdue"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-03-02",
+   "direction": "in",
+   "amount": 3859.6,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 02.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-d6c00a15-12b3-454e-9de7-4235bc8201c7"
+   }
+  },
+  {
+   "date": "2026-03-04",
+   "direction": "in",
+   "amount": 82.88,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000003 (kalan)",
+   "party": "Rastgele Beta 2",
+   "phone": "",
+   "detail": "Fatura tarihi 04.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-d0007661-e37e-4e04-893d-091fcf4ba7e4"
+   }
+  },
+  {
+   "date": "2026-03-05",
+   "direction": "in",
+   "amount": 12,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 05.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-4f3d66bb-0cbe-461c-b629-3c4c9886cfd3"
+   }
+  },
+  {
+   "date": "2026-03-10",
+   "direction": "in",
+   "amount": 846.07,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005",
+   "party": "Rastgele Beta 2",
+   "phone": "",
+   "detail": "Fatura tarihi 10.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-bce61389-907c-4f5a-8bdf-d5c51a5fbcfb"
+   }
+  }
+ ],
+ "k1:raporGenis": [
+  {
+   "cari": "Tablo Kişi 2-1",
+   "debit": 3765.48,
+   "credit": 0,
+   "keys": [
+    "T2/001"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-10",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "T2/010"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-11",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "T2/011"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-12",
+   "debit": 540.92,
+   "credit": 0,
+   "keys": [
+    "T2/012"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-13",
+   "debit": 69,
+   "credit": 0,
+   "keys": [
+    "T2/013"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-14",
+   "debit": 6,
+   "credit": 0,
+   "keys": [
+    "T2/014"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-15",
+   "debit": 85,
+   "credit": 0,
+   "keys": [
+    "T2/015"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-16",
+   "debit": 3617.13,
+   "credit": 0,
+   "keys": [
+    "T2/016"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17",
+   "debit": 3142.46,
+   "credit": 0,
+   "keys": [
+    "T2/023"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 24071063924)",
+   "debit": 3578.34,
+   "credit": 0,
+   "keys": [
+    "T2/017",
+    "T2/019"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 95564546330)",
+   "debit": 6080.94,
+   "credit": 0,
+   "keys": [
+    "T2/018"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-2",
+   "debit": 7276.35,
+   "credit": 0,
+   "keys": [
+    "T2/002"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-20",
+   "debit": 110,
+   "credit": 0,
+   "keys": [
+    "T2/022",
+    "T2/024",
+    "T2/021",
+    "T2/020"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25",
+   "debit": 66,
+   "credit": 0,
+   "keys": [
+    "T2/027"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 0208551240)",
+   "debit": 8028.4,
+   "credit": 0,
+   "keys": [
+    "T2/026"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 2656855052)",
+   "debit": 4174.13,
+   "credit": 0,
+   "keys": [
+    "T2/025"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-28",
+   "debit": 4167.44,
+   "credit": 0,
+   "keys": [
+    "T2/028",
+    "T2/029"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-3",
+   "debit": 5113.14,
+   "credit": 0,
+   "keys": [
+    "T2/003"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-30",
+   "debit": 63,
+   "credit": 0,
+   "keys": [
+    "T2/030"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-31",
+   "debit": 28,
+   "credit": 0,
+   "keys": [
+    "T2/031"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-32",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "satir:6a3670d6370dabc4"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-33",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "satir:ef1186120f9bce17"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-4",
+   "debit": 4261.62,
+   "credit": 0,
+   "keys": [
+    "T2/004"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-5",
+   "debit": 2024.39,
+   "credit": 0,
+   "keys": [
+    "T2/005"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-6",
+   "debit": 29,
+   "credit": 0,
+   "keys": [
+    "T2/006"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-7",
+   "debit": 3071.32,
+   "credit": 0,
+   "keys": [
+    "T2/007"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-8",
+   "debit": 3194.71,
+   "credit": 0,
+   "keys": [
+    "T2/008"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-9",
+   "debit": 27,
+   "credit": 0,
+   "keys": [
+    "T2/009"
+   ]
+  }
+ ],
+ "k1:rapor": [
+  {
+   "cari": "Tablo Kişi 2-1",
+   "debit": 3765.48,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/001",
+     "borc": 3686.48,
+     "alacak": null,
+     "key": "T2/001"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/001",
+     "borc": 79,
+     "alacak": null,
+     "key": "T2/001"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-10",
+   "debit": 0,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/010",
+     "borc": 0,
+     "alacak": null,
+     "key": "T2/010"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-11",
+   "debit": 0,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/011",
+     "borc": 0,
+     "alacak": null,
+     "key": "T2/011"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-12",
+   "debit": 540.92,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Kira · T2/012",
+     "borc": 540.92,
+     "alacak": null,
+     "key": "T2/012"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-13",
+   "debit": 69,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Kira · T2/013",
+     "borc": 69,
+     "alacak": null,
+     "key": "T2/013"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-14",
+   "debit": 6,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/014",
+     "borc": 6,
+     "alacak": null,
+     "key": "T2/014"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-15",
+   "debit": 85,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/015",
+     "borc": 85,
+     "alacak": null,
+     "key": "T2/015"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-16",
+   "debit": 3617.13,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/016",
+     "borc": 3617.13,
+     "alacak": null,
+     "key": "T2/016"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17",
+   "debit": 3142.46,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/023",
+     "borc": 3142.46,
+     "alacak": null,
+     "key": "T2/023"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 24071063924)",
+   "debit": 3578.34,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/017",
+     "borc": 3517.34,
+     "alacak": null,
+     "key": "T2/017"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/019",
+     "borc": 1,
+     "alacak": null,
+     "key": "T2/019"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/017",
+     "borc": 60,
+     "alacak": null,
+     "key": "T2/017"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 95564546330)",
+   "debit": 6080.94,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/018",
+     "borc": 6080.94,
+     "alacak": null,
+     "key": "T2/018"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-2",
+   "debit": 7276.35,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 36,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 60,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 2324.1,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/002",
+     "borc": 4787.25,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/002",
+     "borc": 69,
+     "alacak": null,
+     "key": "T2/002"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-20",
+   "debit": 110,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/022",
+     "borc": 17,
+     "alacak": null,
+     "key": "T2/022"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/024",
+     "borc": 4,
+     "alacak": null,
+     "key": "T2/024"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/021",
+     "borc": 64,
+     "alacak": null,
+     "key": "T2/021"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/020",
+     "borc": 25,
+     "alacak": null,
+     "key": "T2/020"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25",
+   "debit": 66,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/027",
+     "borc": 66,
+     "alacak": null,
+     "key": "T2/027"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 0208551240)",
+   "debit": 8028.4,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/026",
+     "borc": 8028.4,
+     "alacak": null,
+     "key": "T2/026"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 2656855052)",
+   "debit": 4174.13,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/025",
+     "borc": 4174.13,
+     "alacak": null,
+     "key": "T2/025"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-28",
+   "debit": 4167.44,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/028",
+     "borc": 4155.44,
+     "alacak": null,
+     "key": "T2/028"
+    },
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/029",
+     "borc": 12,
+     "alacak": null,
+     "key": "T2/029"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-3",
+   "debit": 5113.14,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 5017.14,
+     "alacak": null,
+     "key": "T2/003"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 87,
+     "alacak": null,
+     "key": "T2/003"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 9,
+     "alacak": null,
+     "key": "T2/003"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-30",
+   "debit": 63,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/030",
+     "borc": 63,
+     "alacak": null,
+     "key": "T2/030"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-31",
+   "debit": 28,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/031",
+     "borc": 28,
+     "alacak": null,
+     "key": "T2/031"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-4",
+   "debit": 4261.62,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 17,
+     "alacak": null,
+     "key": "T2/004"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 4166.62,
+     "alacak": null,
+     "key": "T2/004"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 78,
+     "alacak": null,
+     "key": "T2/004"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-5",
+   "debit": 2024.39,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/005",
+     "borc": 2024.39,
+     "alacak": null,
+     "key": "T2/005"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-6",
+   "debit": 29,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/006",
+     "borc": 29,
+     "alacak": null,
+     "key": "T2/006"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-7",
+   "debit": 3071.32,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/007",
+     "borc": 2973.32,
+     "alacak": null,
+     "key": "T2/007"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/007",
+     "borc": 98,
+     "alacak": null,
+     "key": "T2/007"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-8",
+   "debit": 3194.71,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Okul Servisi · T2/008",
+     "borc": 3194.71,
+     "alacak": null,
+     "key": "T2/008"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-9",
+   "debit": 27,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/009",
+     "borc": 27,
+     "alacak": null,
+     "key": "T2/009"
+    }
+   ]
+  }
+ ],
+ "k2:cari:A:deleteBlock": "Bu carinin 2 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:B:deleteBlock": "Bu carinin 6 cari hareketi ve 5 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:C:deleteBlock": "Bu carinin 2 cari hareketi, 3 fatura / makbuz (taslak ve iptal dahil) ve 2 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:T:deleteBlock": "",
+ "k2:fatura:F1": {
+  "open": 219.75,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:F2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:F3": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:F4": {
+  "open": 12,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:F5": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:F6": {
+  "open": 272.92,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:F7": {
+  "open": 4358.18,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:F8": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:F9": {
+  "open": 14,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:fatura:F10": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-8d11e3cc-74be-4fd7-bfa1-3f2adec3d52d",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000010",
+   "displayNo": "FIS2026000000010",
+   "internalNumber": false,
+   "ettn": "109eda7f-8d2f-4a22-9fb6-8fe098a0aad7",
+   "issueDate": "2026-03-17",
+   "issueTime": "09:00",
+   "accountId": "account-3919b857-5f53-4508-b93c-a283398348c7",
+   "accountName": "Rastgele Gama 2",
+   "accountRef": "3",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 8,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 8,
+   "tryNet": 8,
+   "tryVat": 0,
+   "tryPayable": 8,
+   "dueDate": "2026-03-17",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-30T06:00:00.734Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 8,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-991e916c-31f6-4eab-8661-bd529e2fc215",
+     "date": "2026-03-17",
+     "label": "Çek / Senet",
+     "note": "Çek alındı · No KH-2 · Ziraat · vade 17.03.2026 · FIS2026000000010",
+     "method": "",
+     "amount": 3.83,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    },
+    {
+     "id": "aentry-3491312f-bc9e-4ecc-91a6-90a3f09e21f4",
+     "date": "2026-03-08",
+     "label": "Tahsilat",
+     "note": "s007",
+     "method": "cash",
+     "amount": 4.17,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": "Nakit"
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k2:takvim": [
+  {
+   "id": "cheque|cheque-52b7881f-0ce3-4c7d-977d-92eeb5e46be7",
+   "source": "cheque",
+   "chequeId": "cheque-52b7881f-0ce3-4c7d-977d-92eeb5e46be7",
+   "direction": "in",
+   "person": "Rastgele Gama 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-1",
+   "kind": "date",
+   "dueDate": "2026-03-15",
+   "dueText": "15.03.2026",
+   "amount": 5.6,
+   "partial": false,
+   "days": -107,
+   "state": "overdue"
+  },
+  {
+   "id": "cheque|cheque-8e14b1f3-f234-41b7-9e3b-d10155e01f40",
+   "source": "cheque",
+   "chequeId": "cheque-8e14b1f3-f234-41b7-9e3b-d10155e01f40",
+   "direction": "in",
+   "person": "Rastgele Gama 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-2",
+   "kind": "date",
+   "dueDate": "2026-03-17",
+   "dueText": "17.03.2026",
+   "amount": 3.83,
+   "partial": false,
+   "days": -105,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-d6c00a15-12b3-454e-9de7-4235bc8201c7",
+   "source": "invoice",
+   "invoiceId": "invoice-d6c00a15-12b3-454e-9de7-4235bc8201c7",
+   "direction": "in",
+   "person": "Rastgele Alfa 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-03-02",
+   "dueText": "02.03.2026",
+   "amount": 219.75,
+   "partial": true,
+   "days": -120,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-4f3d66bb-0cbe-461c-b629-3c4c9886cfd3",
+   "source": "invoice",
+   "invoiceId": "invoice-4f3d66bb-0cbe-461c-b629-3c4c9886cfd3",
+   "direction": "in",
+   "person": "Rastgele Alfa 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000004",
+   "kind": "date",
+   "dueDate": "2026-03-05",
+   "dueText": "05.03.2026",
+   "amount": 12,
+   "partial": false,
+   "days": -117,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-c149b282-c65d-4b3e-8677-4d9bc2615bc7",
+   "source": "invoice",
+   "invoiceId": "invoice-c149b282-c65d-4b3e-8677-4d9bc2615bc7",
+   "direction": "in",
+   "person": "Rastgele Beta 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000006",
+   "kind": "date",
+   "dueDate": "2026-03-13",
+   "dueText": "13.03.2026",
+   "amount": 272.92,
+   "partial": true,
+   "days": -109,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-cf944778-a428-42e3-8824-63a3734fa20d",
+   "source": "invoice",
+   "invoiceId": "invoice-cf944778-a428-42e3-8824-63a3734fa20d",
+   "direction": "in",
+   "person": "Rastgele Beta 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000007",
+   "kind": "date",
+   "dueDate": "2026-03-14",
+   "dueText": "14.03.2026",
+   "amount": 4358.18,
+   "partial": false,
+   "days": -108,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-596fb7ed-ff36-482c-9e89-aa1b7c873a7f",
+   "source": "invoice",
+   "invoiceId": "invoice-596fb7ed-ff36-482c-9e89-aa1b7c873a7f",
+   "direction": "in",
+   "person": "Rastgele Beta 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000009",
+   "kind": "date",
+   "dueDate": "2026-03-17",
+   "dueText": "17.03.2026",
+   "amount": 14,
+   "partial": false,
+   "days": -105,
+   "state": "overdue"
+  }
+ ],
+ "k2:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-52b7881f-0ce3-4c7d-977d-92eeb5e46be7",
+    "source": "cheque",
+    "chequeId": "cheque-52b7881f-0ce3-4c7d-977d-92eeb5e46be7",
+    "direction": "in",
+    "person": "Rastgele Gama 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-1",
+    "kind": "date",
+    "dueDate": "2026-03-15",
+    "dueText": "15.03.2026",
+    "amount": 5.6,
+    "partial": false,
+    "days": -107,
+    "state": "overdue"
+   },
+   {
+    "id": "cheque|cheque-8e14b1f3-f234-41b7-9e3b-d10155e01f40",
+    "source": "cheque",
+    "chequeId": "cheque-8e14b1f3-f234-41b7-9e3b-d10155e01f40",
+    "direction": "in",
+    "person": "Rastgele Gama 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-2",
+    "kind": "date",
+    "dueDate": "2026-03-17",
+    "dueText": "17.03.2026",
+    "amount": 3.83,
+    "partial": false,
+    "days": -105,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-d6c00a15-12b3-454e-9de7-4235bc8201c7",
+    "source": "invoice",
+    "invoiceId": "invoice-d6c00a15-12b3-454e-9de7-4235bc8201c7",
+    "direction": "in",
+    "person": "Rastgele Alfa 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-03-02",
+    "dueText": "02.03.2026",
+    "amount": 219.75,
+    "partial": true,
+    "days": -120,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-4f3d66bb-0cbe-461c-b629-3c4c9886cfd3",
+    "source": "invoice",
+    "invoiceId": "invoice-4f3d66bb-0cbe-461c-b629-3c4c9886cfd3",
+    "direction": "in",
+    "person": "Rastgele Alfa 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000004",
+    "kind": "date",
+    "dueDate": "2026-03-05",
+    "dueText": "05.03.2026",
+    "amount": 12,
+    "partial": false,
+    "days": -117,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-c149b282-c65d-4b3e-8677-4d9bc2615bc7",
+    "source": "invoice",
+    "invoiceId": "invoice-c149b282-c65d-4b3e-8677-4d9bc2615bc7",
+    "direction": "in",
+    "person": "Rastgele Beta 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000006",
+    "kind": "date",
+    "dueDate": "2026-03-13",
+    "dueText": "13.03.2026",
+    "amount": 272.92,
+    "partial": true,
+    "days": -109,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-cf944778-a428-42e3-8824-63a3734fa20d",
+    "source": "invoice",
+    "invoiceId": "invoice-cf944778-a428-42e3-8824-63a3734fa20d",
+    "direction": "in",
+    "person": "Rastgele Beta 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000007",
+    "kind": "date",
+    "dueDate": "2026-03-14",
+    "dueText": "14.03.2026",
+    "amount": 4358.18,
+    "partial": false,
+    "days": -108,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-596fb7ed-ff36-482c-9e89-aa1b7c873a7f",
+    "source": "invoice",
+    "invoiceId": "invoice-596fb7ed-ff36-482c-9e89-aa1b7c873a7f",
+    "direction": "in",
+    "person": "Rastgele Beta 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000009",
+    "kind": "date",
+    "dueDate": "2026-03-17",
+    "dueText": "17.03.2026",
+    "amount": 14,
+    "partial": false,
+    "days": -105,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [
+  {
+   "date": "2026-03-02",
+   "direction": "in",
+   "amount": 219.75,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 02.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-d6c00a15-12b3-454e-9de7-4235bc8201c7"
+   },
+   "days": -120,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-05",
+   "direction": "in",
+   "amount": 12,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 05.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-4f3d66bb-0cbe-461c-b629-3c4c9886cfd3"
+   },
+   "days": -117,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-13",
+   "direction": "in",
+   "amount": 272.92,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000006 (kalan)",
+   "party": "Rastgele Beta 2",
+   "phone": "",
+   "detail": "Fatura tarihi 13.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-c149b282-c65d-4b3e-8677-4d9bc2615bc7"
+   },
+   "days": -109,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-14",
+   "direction": "in",
+   "amount": 4358.18,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000007",
+   "party": "Rastgele Beta 2",
+   "phone": "",
+   "detail": "Fatura tarihi 14.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-cf944778-a428-42e3-8824-63a3734fa20d"
+   },
+   "days": -108,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-15",
+   "direction": "in",
+   "amount": 5.6,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Rastgele Gama 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-52b7881f-0ce3-4c7d-977d-92eeb5e46be7"
+   },
+   "days": -107,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-17",
+   "direction": "in",
+   "amount": 14,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000009",
+   "party": "Rastgele Beta 2",
+   "phone": "",
+   "detail": "Fatura tarihi 17.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-596fb7ed-ff36-482c-9e89-aa1b7c873a7f"
+   },
+   "days": -105,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-17",
+   "direction": "in",
+   "amount": 3.83,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-2 · Ziraat",
+   "party": "Rastgele Gama 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-8e14b1f3-f234-41b7-9e3b-d10155e01f40"
+   },
+   "days": -105,
+   "state": "overdue"
+  }
+ ],
+ "k2:projeksiyon": [
+  {
+   "date": "2026-03-02",
+   "direction": "in",
+   "amount": 219.75,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 02.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-d6c00a15-12b3-454e-9de7-4235bc8201c7"
+   }
+  },
+  {
+   "date": "2026-03-05",
+   "direction": "in",
+   "amount": 12,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 05.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-4f3d66bb-0cbe-461c-b629-3c4c9886cfd3"
+   }
+  },
+  {
+   "date": "2026-03-13",
+   "direction": "in",
+   "amount": 272.92,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000006 (kalan)",
+   "party": "Rastgele Beta 2",
+   "phone": "",
+   "detail": "Fatura tarihi 13.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-c149b282-c65d-4b3e-8677-4d9bc2615bc7"
+   }
+  },
+  {
+   "date": "2026-03-14",
+   "direction": "in",
+   "amount": 4358.18,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000007",
+   "party": "Rastgele Beta 2",
+   "phone": "",
+   "detail": "Fatura tarihi 14.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-cf944778-a428-42e3-8824-63a3734fa20d"
+   }
+  },
+  {
+   "date": "2026-03-15",
+   "direction": "in",
+   "amount": 5.6,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Rastgele Gama 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-52b7881f-0ce3-4c7d-977d-92eeb5e46be7"
+   }
+  },
+  {
+   "date": "2026-03-17",
+   "direction": "in",
+   "amount": 3.83,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-2 · Ziraat",
+   "party": "Rastgele Gama 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-8e14b1f3-f234-41b7-9e3b-d10155e01f40"
+   }
+  },
+  {
+   "date": "2026-03-17",
+   "direction": "in",
+   "amount": 14,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000009",
+   "party": "Rastgele Beta 2",
+   "phone": "",
+   "detail": "Fatura tarihi 17.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-596fb7ed-ff36-482c-9e89-aa1b7c873a7f"
+   }
+  }
+ ],
+ "k2:raporGenis": [
+  {
+   "cari": "Tablo Kişi 2-1",
+   "debit": 3765.48,
+   "credit": 0,
+   "keys": [
+    "T2/001"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-10",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "T2/010"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-11",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "T2/011"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-12",
+   "debit": 540.92,
+   "credit": 0,
+   "keys": [
+    "T2/012"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-13",
+   "debit": 69,
+   "credit": 0,
+   "keys": [
+    "T2/013"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-14",
+   "debit": 6,
+   "credit": 0,
+   "keys": [
+    "T2/014"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-15",
+   "debit": 85,
+   "credit": 0,
+   "keys": [
+    "T2/015"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-16",
+   "debit": 3617.13,
+   "credit": 0,
+   "keys": [
+    "T2/016"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17",
+   "debit": 3142.46,
+   "credit": 0,
+   "keys": [
+    "T2/023"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 24071063924)",
+   "debit": 3578.34,
+   "credit": 0,
+   "keys": [
+    "T2/017",
+    "T2/019"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 95564546330)",
+   "debit": 6080.94,
+   "credit": 0,
+   "keys": [
+    "T2/018"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-2",
+   "debit": 7276.35,
+   "credit": 0,
+   "keys": [
+    "T2/002"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-20",
+   "debit": 110,
+   "credit": 0,
+   "keys": [
+    "T2/022",
+    "T2/024",
+    "T2/021",
+    "T2/020"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25",
+   "debit": 66,
+   "credit": 0,
+   "keys": [
+    "T2/027"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 0208551240)",
+   "debit": 8028.4,
+   "credit": 0,
+   "keys": [
+    "T2/026"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 2656855052)",
+   "debit": 4174.13,
+   "credit": 0,
+   "keys": [
+    "T2/025"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-28",
+   "debit": 4167.44,
+   "credit": 0,
+   "keys": [
+    "T2/028",
+    "T2/029"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-3",
+   "debit": 5113.14,
+   "credit": 0,
+   "keys": [
+    "T2/003"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-30",
+   "debit": 63,
+   "credit": 0,
+   "keys": [
+    "T2/030"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-31",
+   "debit": 28,
+   "credit": 0,
+   "keys": [
+    "T2/031"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-32",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "satir:6a3670d6370dabc4"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-33",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "satir:ef1186120f9bce17"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-4",
+   "debit": 4261.62,
+   "credit": 0,
+   "keys": [
+    "T2/004"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-5",
+   "debit": 2024.39,
+   "credit": 0,
+   "keys": [
+    "T2/005"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-6",
+   "debit": 29,
+   "credit": 0,
+   "keys": [
+    "T2/006"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-7",
+   "debit": 3071.32,
+   "credit": 0,
+   "keys": [
+    "T2/007"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-8",
+   "debit": 3194.71,
+   "credit": 0,
+   "keys": [
+    "T2/008"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-9",
+   "debit": 27,
+   "credit": 0,
+   "keys": [
+    "T2/009"
+   ]
+  }
+ ],
+ "k2:rapor": [
+  {
+   "cari": "Tablo Kişi 2-1",
+   "debit": 3765.48,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/001",
+     "borc": 3686.48,
+     "alacak": null,
+     "key": "T2/001"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/001",
+     "borc": 79,
+     "alacak": null,
+     "key": "T2/001"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-10",
+   "debit": 0,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/010",
+     "borc": 0,
+     "alacak": null,
+     "key": "T2/010"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-11",
+   "debit": 0,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/011",
+     "borc": 0,
+     "alacak": null,
+     "key": "T2/011"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-12",
+   "debit": 540.92,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Kira · T2/012",
+     "borc": 540.92,
+     "alacak": null,
+     "key": "T2/012"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-13",
+   "debit": 69,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Kira · T2/013",
+     "borc": 69,
+     "alacak": null,
+     "key": "T2/013"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-14",
+   "debit": 6,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/014",
+     "borc": 6,
+     "alacak": null,
+     "key": "T2/014"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-15",
+   "debit": 85,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/015",
+     "borc": 85,
+     "alacak": null,
+     "key": "T2/015"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-16",
+   "debit": 3617.13,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/016",
+     "borc": 3617.13,
+     "alacak": null,
+     "key": "T2/016"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17",
+   "debit": 3142.46,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/023",
+     "borc": 3142.46,
+     "alacak": null,
+     "key": "T2/023"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 24071063924)",
+   "debit": 3578.34,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/017",
+     "borc": 3517.34,
+     "alacak": null,
+     "key": "T2/017"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/019",
+     "borc": 1,
+     "alacak": null,
+     "key": "T2/019"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/017",
+     "borc": 60,
+     "alacak": null,
+     "key": "T2/017"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 95564546330)",
+   "debit": 6080.94,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/018",
+     "borc": 6080.94,
+     "alacak": null,
+     "key": "T2/018"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-2",
+   "debit": 7276.35,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 36,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 60,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 2324.1,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/002",
+     "borc": 4787.25,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/002",
+     "borc": 69,
+     "alacak": null,
+     "key": "T2/002"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-20",
+   "debit": 110,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/022",
+     "borc": 17,
+     "alacak": null,
+     "key": "T2/022"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/024",
+     "borc": 4,
+     "alacak": null,
+     "key": "T2/024"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/021",
+     "borc": 64,
+     "alacak": null,
+     "key": "T2/021"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/020",
+     "borc": 25,
+     "alacak": null,
+     "key": "T2/020"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25",
+   "debit": 66,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/027",
+     "borc": 66,
+     "alacak": null,
+     "key": "T2/027"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 0208551240)",
+   "debit": 8028.4,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/026",
+     "borc": 8028.4,
+     "alacak": null,
+     "key": "T2/026"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 2656855052)",
+   "debit": 4174.13,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/025",
+     "borc": 4174.13,
+     "alacak": null,
+     "key": "T2/025"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-28",
+   "debit": 4167.44,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/028",
+     "borc": 4155.44,
+     "alacak": null,
+     "key": "T2/028"
+    },
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/029",
+     "borc": 12,
+     "alacak": null,
+     "key": "T2/029"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-3",
+   "debit": 5113.14,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 5017.14,
+     "alacak": null,
+     "key": "T2/003"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 87,
+     "alacak": null,
+     "key": "T2/003"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 9,
+     "alacak": null,
+     "key": "T2/003"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-30",
+   "debit": 63,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/030",
+     "borc": 63,
+     "alacak": null,
+     "key": "T2/030"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-31",
+   "debit": 28,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/031",
+     "borc": 28,
+     "alacak": null,
+     "key": "T2/031"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-4",
+   "debit": 4261.62,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 17,
+     "alacak": null,
+     "key": "T2/004"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 4166.62,
+     "alacak": null,
+     "key": "T2/004"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 78,
+     "alacak": null,
+     "key": "T2/004"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-5",
+   "debit": 2024.39,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/005",
+     "borc": 2024.39,
+     "alacak": null,
+     "key": "T2/005"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-6",
+   "debit": 29,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/006",
+     "borc": 29,
+     "alacak": null,
+     "key": "T2/006"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-7",
+   "debit": 3071.32,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/007",
+     "borc": 2973.32,
+     "alacak": null,
+     "key": "T2/007"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/007",
+     "borc": 98,
+     "alacak": null,
+     "key": "T2/007"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-8",
+   "debit": 3194.71,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Okul Servisi · T2/008",
+     "borc": 3194.71,
+     "alacak": null,
+     "key": "T2/008"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-9",
+   "debit": 27,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/009",
+     "borc": 27,
+     "alacak": null,
+     "key": "T2/009"
+    }
+   ]
+  }
+ ],
+ "k3:cari:A:deleteBlock": "Bu carinin 3 cari hareketi ve 4 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:B:deleteBlock": "Bu carinin 6 cari hareketi, 5 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:C:deleteBlock": "Bu carinin 2 cari hareketi, 5 fatura / makbuz (taslak ve iptal dahil) ve 2 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:T:deleteBlock": "",
+ "k3:fatura:F1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:F2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:F3": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:F4": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:F5": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:F6": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:F7": {
+  "open": 1219.84,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:fatura:F8": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:F9": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:F10": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:F11": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k3:fatura:F12": {
+  "open": 332.55,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:fatura:F13": {
+  "open": 98.59,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:fatura:F14": {
+  "open": 3,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k3:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-1aeb9f34-1c06-42f7-b1ea-9a58c391aac9",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000014",
+   "displayNo": "FIS2026000000014",
+   "internalNumber": false,
+   "ettn": "abb4eb4f-f4f8-40d9-a0cd-eb59bd8c1b08",
+   "issueDate": "2026-03-24",
+   "issueTime": "09:00",
+   "accountId": "account-3919b857-5f53-4508-b93c-a283398348c7",
+   "accountName": "Rastgele Gama 2",
+   "accountRef": "3",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 3,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 3,
+   "tryNet": 3,
+   "tryVat": 0,
+   "tryPayable": 3,
+   "dueDate": "2026-03-24",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-30T06:00:00.940Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 0,
+   "open": 3,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k3:takvim": [
+  {
+   "id": "cheque|cheque-582752a3-6978-412f-a9a8-cb2d1c404a60",
+   "source": "cheque",
+   "chequeId": "cheque-582752a3-6978-412f-a9a8-cb2d1c404a60",
+   "direction": "in",
+   "person": "Rastgele Beta 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek senet No KH-4",
+   "kind": "date",
+   "dueDate": "2026-03-24",
+   "dueText": "24.03.2026",
+   "amount": 3425.26,
+   "partial": false,
+   "days": -98,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-cf944778-a428-42e3-8824-63a3734fa20d",
+   "source": "invoice",
+   "invoiceId": "invoice-cf944778-a428-42e3-8824-63a3734fa20d",
+   "direction": "in",
+   "person": "Rastgele Beta 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000007",
+   "kind": "date",
+   "dueDate": "2026-03-14",
+   "dueText": "14.03.2026",
+   "amount": 1219.84,
+   "partial": true,
+   "days": -108,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-2d5bf157-1b09-4718-b50a-fe3043651a6e",
+   "source": "invoice",
+   "invoiceId": "invoice-2d5bf157-1b09-4718-b50a-fe3043651a6e",
+   "direction": "in",
+   "person": "Rastgele Gama 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000012",
+   "kind": "date",
+   "dueDate": "2026-03-21",
+   "dueText": "21.03.2026",
+   "amount": 332.55,
+   "partial": true,
+   "days": -101,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-6130d525-f60f-43de-b695-5c12b4f104a4",
+   "source": "invoice",
+   "invoiceId": "invoice-6130d525-f60f-43de-b695-5c12b4f104a4",
+   "direction": "in",
+   "person": "Rastgele Alfa 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000013",
+   "kind": "date",
+   "dueDate": "2026-03-22",
+   "dueText": "22.03.2026",
+   "amount": 98.59,
+   "partial": true,
+   "days": -100,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-1aeb9f34-1c06-42f7-b1ea-9a58c391aac9",
+   "source": "invoice",
+   "invoiceId": "invoice-1aeb9f34-1c06-42f7-b1ea-9a58c391aac9",
+   "direction": "in",
+   "person": "Rastgele Gama 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000014",
+   "kind": "date",
+   "dueDate": "2026-03-24",
+   "dueText": "24.03.2026",
+   "amount": 3,
+   "partial": false,
+   "days": -98,
+   "state": "overdue"
+  }
+ ],
+ "k3:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-582752a3-6978-412f-a9a8-cb2d1c404a60",
+    "source": "cheque",
+    "chequeId": "cheque-582752a3-6978-412f-a9a8-cb2d1c404a60",
+    "direction": "in",
+    "person": "Rastgele Beta 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek senet No KH-4",
+    "kind": "date",
+    "dueDate": "2026-03-24",
+    "dueText": "24.03.2026",
+    "amount": 3425.26,
+    "partial": false,
+    "days": -98,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-cf944778-a428-42e3-8824-63a3734fa20d",
+    "source": "invoice",
+    "invoiceId": "invoice-cf944778-a428-42e3-8824-63a3734fa20d",
+    "direction": "in",
+    "person": "Rastgele Beta 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000007",
+    "kind": "date",
+    "dueDate": "2026-03-14",
+    "dueText": "14.03.2026",
+    "amount": 1219.84,
+    "partial": true,
+    "days": -108,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-2d5bf157-1b09-4718-b50a-fe3043651a6e",
+    "source": "invoice",
+    "invoiceId": "invoice-2d5bf157-1b09-4718-b50a-fe3043651a6e",
+    "direction": "in",
+    "person": "Rastgele Gama 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000012",
+    "kind": "date",
+    "dueDate": "2026-03-21",
+    "dueText": "21.03.2026",
+    "amount": 332.55,
+    "partial": true,
+    "days": -101,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-6130d525-f60f-43de-b695-5c12b4f104a4",
+    "source": "invoice",
+    "invoiceId": "invoice-6130d525-f60f-43de-b695-5c12b4f104a4",
+    "direction": "in",
+    "person": "Rastgele Alfa 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000013",
+    "kind": "date",
+    "dueDate": "2026-03-22",
+    "dueText": "22.03.2026",
+    "amount": 98.59,
+    "partial": true,
+    "days": -100,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-1aeb9f34-1c06-42f7-b1ea-9a58c391aac9",
+    "source": "invoice",
+    "invoiceId": "invoice-1aeb9f34-1c06-42f7-b1ea-9a58c391aac9",
+    "direction": "in",
+    "person": "Rastgele Gama 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000014",
+    "kind": "date",
+    "dueDate": "2026-03-24",
+    "dueText": "24.03.2026",
+    "amount": 3,
+    "partial": false,
+    "days": -98,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k3:vadeTakip": [
+  {
+   "date": "2026-03-14",
+   "direction": "in",
+   "amount": 1219.84,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000007 (kalan)",
+   "party": "Rastgele Beta 2",
+   "phone": "",
+   "detail": "Fatura tarihi 14.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-cf944778-a428-42e3-8824-63a3734fa20d"
+   },
+   "days": -108,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-21",
+   "direction": "in",
+   "amount": 332.55,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000012 (kalan)",
+   "party": "Rastgele Gama 2",
+   "phone": "",
+   "detail": "Fatura tarihi 21.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-2d5bf157-1b09-4718-b50a-fe3043651a6e"
+   },
+   "days": -101,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-22",
+   "direction": "in",
+   "amount": 98.59,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013 (kalan)",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 22.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-6130d525-f60f-43de-b695-5c12b4f104a4"
+   },
+   "days": -100,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-24",
+   "direction": "in",
+   "amount": 3425.26,
+   "source": "note",
+   "label": "Alınan senet · No KH-4 · Ziraat",
+   "party": "Rastgele Beta 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-582752a3-6978-412f-a9a8-cb2d1c404a60"
+   },
+   "days": -98,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-24",
+   "direction": "in",
+   "amount": 3,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000014",
+   "party": "Rastgele Gama 2",
+   "phone": "",
+   "detail": "Fatura tarihi 24.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-1aeb9f34-1c06-42f7-b1ea-9a58c391aac9"
+   },
+   "days": -98,
+   "state": "overdue"
+  }
+ ],
+ "k3:projeksiyon": [
+  {
+   "date": "2026-03-14",
+   "direction": "in",
+   "amount": 1219.84,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000007 (kalan)",
+   "party": "Rastgele Beta 2",
+   "phone": "",
+   "detail": "Fatura tarihi 14.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-cf944778-a428-42e3-8824-63a3734fa20d"
+   }
+  },
+  {
+   "date": "2026-03-21",
+   "direction": "in",
+   "amount": 332.55,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000012 (kalan)",
+   "party": "Rastgele Gama 2",
+   "phone": "",
+   "detail": "Fatura tarihi 21.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-2d5bf157-1b09-4718-b50a-fe3043651a6e"
+   }
+  },
+  {
+   "date": "2026-03-22",
+   "direction": "in",
+   "amount": 98.59,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013 (kalan)",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 22.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-6130d525-f60f-43de-b695-5c12b4f104a4"
+   }
+  },
+  {
+   "date": "2026-03-24",
+   "direction": "in",
+   "amount": 3425.26,
+   "source": "note",
+   "label": "Alınan senet · No KH-4 · Ziraat",
+   "party": "Rastgele Beta 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-582752a3-6978-412f-a9a8-cb2d1c404a60"
+   }
+  },
+  {
+   "date": "2026-03-24",
+   "direction": "in",
+   "amount": 3,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000014",
+   "party": "Rastgele Gama 2",
+   "phone": "",
+   "detail": "Fatura tarihi 24.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-1aeb9f34-1c06-42f7-b1ea-9a58c391aac9"
+   }
+  }
+ ],
+ "k3:raporGenis": [
+  {
+   "cari": "Tablo Kişi 2-1",
+   "debit": 3765.48,
+   "credit": 0,
+   "keys": [
+    "T2/001"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-10",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "T2/010"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-11",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "T2/011"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-12",
+   "debit": 540.92,
+   "credit": 0,
+   "keys": [
+    "T2/012"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-13",
+   "debit": 69,
+   "credit": 0,
+   "keys": [
+    "T2/013"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-14",
+   "debit": 6,
+   "credit": 0,
+   "keys": [
+    "T2/014"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-15",
+   "debit": 85,
+   "credit": 0,
+   "keys": [
+    "T2/015"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-16",
+   "debit": 3617.13,
+   "credit": 0,
+   "keys": [
+    "T2/016"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17",
+   "debit": 3142.46,
+   "credit": 0,
+   "keys": [
+    "T2/023"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 24071063924)",
+   "debit": 3578.34,
+   "credit": 0,
+   "keys": [
+    "T2/017",
+    "T2/019"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 95564546330)",
+   "debit": 6080.94,
+   "credit": 0,
+   "keys": [
+    "T2/018"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-2",
+   "debit": 7276.35,
+   "credit": 0,
+   "keys": [
+    "T2/002"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-20",
+   "debit": 110,
+   "credit": 0,
+   "keys": [
+    "T2/022",
+    "T2/024",
+    "T2/021",
+    "T2/020"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25",
+   "debit": 66,
+   "credit": 0,
+   "keys": [
+    "T2/027"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 0208551240)",
+   "debit": 8028.4,
+   "credit": 0,
+   "keys": [
+    "T2/026"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 2656855052)",
+   "debit": 4174.13,
+   "credit": 0,
+   "keys": [
+    "T2/025"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-28",
+   "debit": 4167.44,
+   "credit": 0,
+   "keys": [
+    "T2/028",
+    "T2/029"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-3",
+   "debit": 5113.14,
+   "credit": 0,
+   "keys": [
+    "T2/003"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-30",
+   "debit": 63,
+   "credit": 0,
+   "keys": [
+    "T2/030"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-31",
+   "debit": 28,
+   "credit": 0,
+   "keys": [
+    "T2/031"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-32",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "satir:6a3670d6370dabc4"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-33",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "satir:ef1186120f9bce17"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-4",
+   "debit": 4261.62,
+   "credit": 0,
+   "keys": [
+    "T2/004"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-5",
+   "debit": 2024.39,
+   "credit": 0,
+   "keys": [
+    "T2/005"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-6",
+   "debit": 29,
+   "credit": 0,
+   "keys": [
+    "T2/006"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-7",
+   "debit": 3071.32,
+   "credit": 0,
+   "keys": [
+    "T2/007"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-8",
+   "debit": 3194.71,
+   "credit": 0,
+   "keys": [
+    "T2/008"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-9",
+   "debit": 27,
+   "credit": 0,
+   "keys": [
+    "T2/009"
+   ]
+  }
+ ],
+ "k3:rapor": [
+  {
+   "cari": "Tablo Kişi 2-1",
+   "debit": 3765.48,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/001",
+     "borc": 3686.48,
+     "alacak": null,
+     "key": "T2/001"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/001",
+     "borc": 79,
+     "alacak": null,
+     "key": "T2/001"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-10",
+   "debit": 0,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/010",
+     "borc": 0,
+     "alacak": null,
+     "key": "T2/010"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-11",
+   "debit": 0,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/011",
+     "borc": 0,
+     "alacak": null,
+     "key": "T2/011"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-12",
+   "debit": 540.92,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Kira · T2/012",
+     "borc": 540.92,
+     "alacak": null,
+     "key": "T2/012"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-13",
+   "debit": 69,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Kira · T2/013",
+     "borc": 69,
+     "alacak": null,
+     "key": "T2/013"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-14",
+   "debit": 6,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/014",
+     "borc": 6,
+     "alacak": null,
+     "key": "T2/014"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-15",
+   "debit": 85,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/015",
+     "borc": 85,
+     "alacak": null,
+     "key": "T2/015"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-16",
+   "debit": 3617.13,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/016",
+     "borc": 3617.13,
+     "alacak": null,
+     "key": "T2/016"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17",
+   "debit": 3142.46,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/023",
+     "borc": 3142.46,
+     "alacak": null,
+     "key": "T2/023"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 24071063924)",
+   "debit": 3578.34,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/017",
+     "borc": 3517.34,
+     "alacak": null,
+     "key": "T2/017"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/019",
+     "borc": 1,
+     "alacak": null,
+     "key": "T2/019"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/017",
+     "borc": 60,
+     "alacak": null,
+     "key": "T2/017"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 95564546330)",
+   "debit": 6080.94,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/018",
+     "borc": 6080.94,
+     "alacak": null,
+     "key": "T2/018"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-2",
+   "debit": 7276.35,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 36,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 60,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 2324.1,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/002",
+     "borc": 4787.25,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/002",
+     "borc": 69,
+     "alacak": null,
+     "key": "T2/002"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-20",
+   "debit": 110,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/022",
+     "borc": 17,
+     "alacak": null,
+     "key": "T2/022"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/024",
+     "borc": 4,
+     "alacak": null,
+     "key": "T2/024"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/021",
+     "borc": 64,
+     "alacak": null,
+     "key": "T2/021"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/020",
+     "borc": 25,
+     "alacak": null,
+     "key": "T2/020"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25",
+   "debit": 66,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/027",
+     "borc": 66,
+     "alacak": null,
+     "key": "T2/027"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 0208551240)",
+   "debit": 8028.4,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/026",
+     "borc": 8028.4,
+     "alacak": null,
+     "key": "T2/026"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 2656855052)",
+   "debit": 4174.13,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/025",
+     "borc": 4174.13,
+     "alacak": null,
+     "key": "T2/025"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-28",
+   "debit": 4167.44,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/028",
+     "borc": 4155.44,
+     "alacak": null,
+     "key": "T2/028"
+    },
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/029",
+     "borc": 12,
+     "alacak": null,
+     "key": "T2/029"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-3",
+   "debit": 5113.14,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 5017.14,
+     "alacak": null,
+     "key": "T2/003"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 87,
+     "alacak": null,
+     "key": "T2/003"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 9,
+     "alacak": null,
+     "key": "T2/003"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-30",
+   "debit": 63,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/030",
+     "borc": 63,
+     "alacak": null,
+     "key": "T2/030"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-31",
+   "debit": 28,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/031",
+     "borc": 28,
+     "alacak": null,
+     "key": "T2/031"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-4",
+   "debit": 4261.62,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 17,
+     "alacak": null,
+     "key": "T2/004"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 4166.62,
+     "alacak": null,
+     "key": "T2/004"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 78,
+     "alacak": null,
+     "key": "T2/004"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-5",
+   "debit": 2024.39,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/005",
+     "borc": 2024.39,
+     "alacak": null,
+     "key": "T2/005"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-6",
+   "debit": 29,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/006",
+     "borc": 29,
+     "alacak": null,
+     "key": "T2/006"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-7",
+   "debit": 3071.32,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/007",
+     "borc": 2973.32,
+     "alacak": null,
+     "key": "T2/007"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/007",
+     "borc": 98,
+     "alacak": null,
+     "key": "T2/007"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-8",
+   "debit": 3194.71,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Okul Servisi · T2/008",
+     "borc": 3194.71,
+     "alacak": null,
+     "key": "T2/008"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-9",
+   "debit": 27,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/009",
+     "borc": 27,
+     "alacak": null,
+     "key": "T2/009"
+    }
+   ]
+  }
+ ],
+ "k4:cari:A:deleteBlock": "Bu carinin 4 cari hareketi, 5 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k4:cari:B:deleteBlock": "Bu carinin 6 cari hareketi, 6 fatura / makbuz (taslak ve iptal dahil) ve 2 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k4:cari:C:deleteBlock": "Bu carinin 3 cari hareketi, 7 fatura / makbuz (taslak ve iptal dahil) ve 3 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k4:cari:T:deleteBlock": "Bu carinin 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k4:fatura:F1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k4:fatura:F2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k4:fatura:F3": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k4:fatura:F4": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k4:fatura:F5": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k4:fatura:F6": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k4:fatura:F7": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k4:fatura:F8": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k4:fatura:F9": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k4:fatura:F10": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k4:fatura:F11": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k4:fatura:F12": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k4:fatura:F13": {
+  "open": 30.1,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k4:fatura:F14": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k4:fatura:F15": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k4:fatura:F16": {
+  "open": 1.33,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k4:fatura:F17": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k4:fatura:F18": {
+  "open": 1220.59,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k4:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-f51e29a0-c158-4be6-8688-bb398488aa81",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000018",
+   "displayNo": "FIS2026000000018",
+   "internalNumber": false,
+   "ettn": "695470b2-08ac-4b98-b187-c67f45a534fc",
+   "issueDate": "2026-04-02",
+   "issueTime": "09:00",
+   "accountId": "account-3919b857-5f53-4508-b93c-a283398348c7",
+   "accountName": "Rastgele Gama 2",
+   "accountRef": "3",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 3478.56,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 3478.56,
+   "tryNet": 3478.56,
+   "tryVat": 0,
+   "tryPayable": 3478.56,
+   "dueDate": "2026-04-02",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-30T06:00:01.171Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 2257.97,
+   "open": 1220.59,
+   "closers": [
+    {
+     "id": "aentry-595906c8-a845-4ad0-a569-e589fc69357e",
+     "date": "2026-03-25",
+     "label": "Çek / Senet",
+     "note": "Senet alındı · No KH-5 · Ziraat · vade 25.03.2026",
+     "method": "",
+     "amount": 40.14,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": ""
+    },
+    {
+     "id": "aentry-679e054d-0437-423f-bebd-673799a160f0",
+     "date": "2026-03-27",
+     "label": "Tahsilat",
+     "note": "s032",
+     "method": "cash",
+     "amount": 2217.83,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": "Nakit"
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k4:takvim": [
+  {
+   "id": "cheque|cheque-96b4e444-6309-4244-a1ca-556451e615a7",
+   "source": "cheque",
+   "chequeId": "cheque-96b4e444-6309-4244-a1ca-556451e615a7",
+   "direction": "in",
+   "person": "Rastgele Gama 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek senet No KH-5",
+   "kind": "date",
+   "dueDate": "2026-03-25",
+   "dueText": "25.03.2026",
+   "amount": 421.69,
+   "partial": false,
+   "days": -97,
+   "state": "overdue"
+  },
+  {
+   "id": "cheque|cheque-149bef9d-70fe-4b71-9744-78b45bf165a0",
+   "source": "cheque",
+   "chequeId": "cheque-149bef9d-70fe-4b71-9744-78b45bf165a0",
+   "direction": "in",
+   "person": "Rastgele Alfa 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-7",
+   "kind": "date",
+   "dueDate": "2026-03-28",
+   "dueText": "28.03.2026",
+   "amount": 10.67,
+   "partial": false,
+   "days": -94,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-6130d525-f60f-43de-b695-5c12b4f104a4",
+   "source": "invoice",
+   "invoiceId": "invoice-6130d525-f60f-43de-b695-5c12b4f104a4",
+   "direction": "in",
+   "person": "Rastgele Alfa 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000013",
+   "kind": "date",
+   "dueDate": "2026-03-22",
+   "dueText": "22.03.2026",
+   "amount": 30.1,
+   "partial": true,
+   "days": -100,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-df0200f2-c319-4e0f-95ca-3726024d9f70",
+   "source": "invoice",
+   "invoiceId": "invoice-df0200f2-c319-4e0f-95ca-3726024d9f70",
+   "direction": "in",
+   "person": "Rastgele Alfa 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000016",
+   "kind": "date",
+   "dueDate": "2026-03-28",
+   "dueText": "28.03.2026",
+   "amount": 1.33,
+   "partial": true,
+   "days": -94,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-f51e29a0-c158-4be6-8688-bb398488aa81",
+   "source": "invoice",
+   "invoiceId": "invoice-f51e29a0-c158-4be6-8688-bb398488aa81",
+   "direction": "in",
+   "person": "Rastgele Gama 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000018",
+   "kind": "date",
+   "dueDate": "2026-04-02",
+   "dueText": "02.04.2026",
+   "amount": 1220.59,
+   "partial": true,
+   "days": -89,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "source": "account",
+   "accountId": "account-3a2f0277-04b6-4e8d-ab3c-c2cfba6dadf8",
+   "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "direction": "in",
+   "person": "Rastgele Tedarik 2",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-03-29",
+   "dueText": "29.03.2026",
+   "amount": 2684.79,
+   "days": -93,
+   "state": "overdue",
+   "note": "Çek ciro edildi · No KH-6 · Ziraat · vade 28.03.2026",
+   "entryDate": "2026-03-29",
+   "entryAmount": 2684.79,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "4",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k4:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-96b4e444-6309-4244-a1ca-556451e615a7",
+    "source": "cheque",
+    "chequeId": "cheque-96b4e444-6309-4244-a1ca-556451e615a7",
+    "direction": "in",
+    "person": "Rastgele Gama 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek senet No KH-5",
+    "kind": "date",
+    "dueDate": "2026-03-25",
+    "dueText": "25.03.2026",
+    "amount": 421.69,
+    "partial": false,
+    "days": -97,
+    "state": "overdue"
+   },
+   {
+    "id": "cheque|cheque-149bef9d-70fe-4b71-9744-78b45bf165a0",
+    "source": "cheque",
+    "chequeId": "cheque-149bef9d-70fe-4b71-9744-78b45bf165a0",
+    "direction": "in",
+    "person": "Rastgele Alfa 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-7",
+    "kind": "date",
+    "dueDate": "2026-03-28",
+    "dueText": "28.03.2026",
+    "amount": 10.67,
+    "partial": false,
+    "days": -94,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-6130d525-f60f-43de-b695-5c12b4f104a4",
+    "source": "invoice",
+    "invoiceId": "invoice-6130d525-f60f-43de-b695-5c12b4f104a4",
+    "direction": "in",
+    "person": "Rastgele Alfa 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000013",
+    "kind": "date",
+    "dueDate": "2026-03-22",
+    "dueText": "22.03.2026",
+    "amount": 30.1,
+    "partial": true,
+    "days": -100,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-df0200f2-c319-4e0f-95ca-3726024d9f70",
+    "source": "invoice",
+    "invoiceId": "invoice-df0200f2-c319-4e0f-95ca-3726024d9f70",
+    "direction": "in",
+    "person": "Rastgele Alfa 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000016",
+    "kind": "date",
+    "dueDate": "2026-03-28",
+    "dueText": "28.03.2026",
+    "amount": 1.33,
+    "partial": true,
+    "days": -94,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-f51e29a0-c158-4be6-8688-bb398488aa81",
+    "source": "invoice",
+    "invoiceId": "invoice-f51e29a0-c158-4be6-8688-bb398488aa81",
+    "direction": "in",
+    "person": "Rastgele Gama 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000018",
+    "kind": "date",
+    "dueDate": "2026-04-02",
+    "dueText": "02.04.2026",
+    "amount": 1220.59,
+    "partial": true,
+    "days": -89,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+    "source": "account",
+    "accountId": "account-3a2f0277-04b6-4e8d-ab3c-c2cfba6dadf8",
+    "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+    "direction": "in",
+    "person": "Rastgele Tedarik 2",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-03-29",
+    "dueText": "29.03.2026",
+    "amount": 2684.79,
+    "days": -93,
+    "state": "overdue",
+    "note": "Çek ciro edildi · No KH-6 · Ziraat · vade 28.03.2026",
+    "entryDate": "2026-03-29",
+    "entryAmount": 2684.79,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "4",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k4:vadeTakip": [
+  {
+   "date": "2026-03-22",
+   "direction": "in",
+   "amount": 30.1,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013 (kalan)",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 22.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-6130d525-f60f-43de-b695-5c12b4f104a4"
+   },
+   "days": -100,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-25",
+   "direction": "in",
+   "amount": 421.69,
+   "source": "note",
+   "label": "Alınan senet · No KH-5 · Ziraat",
+   "party": "Rastgele Gama 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-96b4e444-6309-4244-a1ca-556451e615a7"
+   },
+   "days": -97,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-28",
+   "direction": "in",
+   "amount": 10.67,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-7 · Ziraat",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-149bef9d-70fe-4b71-9744-78b45bf165a0"
+   },
+   "days": -94,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-28",
+   "direction": "in",
+   "amount": 1.33,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000016 (kalan)",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 28.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-df0200f2-c319-4e0f-95ca-3726024d9f70"
+   },
+   "days": -94,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-29",
+   "direction": "in",
+   "amount": 2684.79,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Rastgele Tedarik 2",
+   "phone": "",
+   "detail": "Çek ciro edildi · No KH-6 · Ziraat · vade 28.03.2026 · Kayıt 29.03.2026 · 2.684,79 TL",
+   "id": "account|aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "ref": {
+    "type": "account",
+    "id": "account-3a2f0277-04b6-4e8d-ab3c-c2cfba6dadf8",
+    "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d"
+   },
+   "days": -93,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-02",
+   "direction": "in",
+   "amount": 1220.59,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000018 (kalan)",
+   "party": "Rastgele Gama 2",
+   "phone": "",
+   "detail": "Fatura tarihi 02.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-f51e29a0-c158-4be6-8688-bb398488aa81"
+   },
+   "days": -89,
+   "state": "overdue"
+  }
+ ],
+ "k4:projeksiyon": [
+  {
+   "date": "2026-03-22",
+   "direction": "in",
+   "amount": 30.1,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013 (kalan)",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 22.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-6130d525-f60f-43de-b695-5c12b4f104a4"
+   }
+  },
+  {
+   "date": "2026-03-25",
+   "direction": "in",
+   "amount": 421.69,
+   "source": "note",
+   "label": "Alınan senet · No KH-5 · Ziraat",
+   "party": "Rastgele Gama 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-96b4e444-6309-4244-a1ca-556451e615a7"
+   }
+  },
+  {
+   "date": "2026-03-28",
+   "direction": "in",
+   "amount": 10.67,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-7 · Ziraat",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-149bef9d-70fe-4b71-9744-78b45bf165a0"
+   }
+  },
+  {
+   "date": "2026-03-28",
+   "direction": "in",
+   "amount": 1.33,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000016 (kalan)",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 28.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-df0200f2-c319-4e0f-95ca-3726024d9f70"
+   }
+  },
+  {
+   "date": "2026-03-29",
+   "direction": "in",
+   "amount": 2684.79,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Rastgele Tedarik 2",
+   "phone": "",
+   "detail": "Çek ciro edildi · No KH-6 · Ziraat · vade 28.03.2026 · Kayıt 29.03.2026 · 2.684,79 TL",
+   "id": "account|aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "ref": {
+    "type": "account",
+    "id": "account-3a2f0277-04b6-4e8d-ab3c-c2cfba6dadf8",
+    "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -93
+   }
+  },
+  {
+   "date": "2026-04-02",
+   "direction": "in",
+   "amount": 1220.59,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000018 (kalan)",
+   "party": "Rastgele Gama 2",
+   "phone": "",
+   "detail": "Fatura tarihi 02.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-f51e29a0-c158-4be6-8688-bb398488aa81"
+   }
+  }
+ ],
+ "k4:raporGenis": [
+  {
+   "cari": "Tablo Kişi 2-1",
+   "debit": 3765.48,
+   "credit": 0,
+   "keys": [
+    "T2/001"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-10",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "T2/010"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-11",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "T2/011"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-12",
+   "debit": 540.92,
+   "credit": 0,
+   "keys": [
+    "T2/012"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-13",
+   "debit": 69,
+   "credit": 0,
+   "keys": [
+    "T2/013"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-14",
+   "debit": 6,
+   "credit": 0,
+   "keys": [
+    "T2/014"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-15",
+   "debit": 85,
+   "credit": 0,
+   "keys": [
+    "T2/015"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-16",
+   "debit": 3617.13,
+   "credit": 0,
+   "keys": [
+    "T2/016"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17",
+   "debit": 3142.46,
+   "credit": 0,
+   "keys": [
+    "T2/023"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 24071063924)",
+   "debit": 3578.34,
+   "credit": 0,
+   "keys": [
+    "T2/017",
+    "T2/019"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 95564546330)",
+   "debit": 6080.94,
+   "credit": 0,
+   "keys": [
+    "T2/018"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-2",
+   "debit": 7276.35,
+   "credit": 0,
+   "keys": [
+    "T2/002"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-20",
+   "debit": 110,
+   "credit": 0,
+   "keys": [
+    "T2/022",
+    "T2/024",
+    "T2/021",
+    "T2/020"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25",
+   "debit": 66,
+   "credit": 0,
+   "keys": [
+    "T2/027"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 0208551240)",
+   "debit": 8028.4,
+   "credit": 0,
+   "keys": [
+    "T2/026"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 2656855052)",
+   "debit": 4174.13,
+   "credit": 0,
+   "keys": [
+    "T2/025"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-28",
+   "debit": 4167.44,
+   "credit": 0,
+   "keys": [
+    "T2/028",
+    "T2/029"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-3",
+   "debit": 5113.14,
+   "credit": 0,
+   "keys": [
+    "T2/003"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-30",
+   "debit": 63,
+   "credit": 0,
+   "keys": [
+    "T2/030"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-31",
+   "debit": 28,
+   "credit": 0,
+   "keys": [
+    "T2/031"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-32",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "satir:6a3670d6370dabc4"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-33",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "satir:ef1186120f9bce17"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-4",
+   "debit": 4261.62,
+   "credit": 0,
+   "keys": [
+    "T2/004"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-5",
+   "debit": 2024.39,
+   "credit": 0,
+   "keys": [
+    "T2/005"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-6",
+   "debit": 29,
+   "credit": 0,
+   "keys": [
+    "T2/006"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-7",
+   "debit": 3071.32,
+   "credit": 0,
+   "keys": [
+    "T2/007"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-8",
+   "debit": 3194.71,
+   "credit": 0,
+   "keys": [
+    "T2/008"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-9",
+   "debit": 27,
+   "credit": 0,
+   "keys": [
+    "T2/009"
+   ]
+  }
+ ],
+ "k4:rapor": [
+  {
+   "cari": "Tablo Kişi 2-1",
+   "debit": 3765.48,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/001",
+     "borc": 3686.48,
+     "alacak": null,
+     "key": "T2/001"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/001",
+     "borc": 79,
+     "alacak": null,
+     "key": "T2/001"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-10",
+   "debit": 0,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/010",
+     "borc": 0,
+     "alacak": null,
+     "key": "T2/010"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-11",
+   "debit": 0,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/011",
+     "borc": 0,
+     "alacak": null,
+     "key": "T2/011"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-12",
+   "debit": 540.92,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Kira · T2/012",
+     "borc": 540.92,
+     "alacak": null,
+     "key": "T2/012"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-13",
+   "debit": 69,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Kira · T2/013",
+     "borc": 69,
+     "alacak": null,
+     "key": "T2/013"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-14",
+   "debit": 6,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/014",
+     "borc": 6,
+     "alacak": null,
+     "key": "T2/014"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-15",
+   "debit": 85,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/015",
+     "borc": 85,
+     "alacak": null,
+     "key": "T2/015"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-16",
+   "debit": 3617.13,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/016",
+     "borc": 3617.13,
+     "alacak": null,
+     "key": "T2/016"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17",
+   "debit": 3142.46,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/023",
+     "borc": 3142.46,
+     "alacak": null,
+     "key": "T2/023"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 24071063924)",
+   "debit": 3578.34,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/017",
+     "borc": 3517.34,
+     "alacak": null,
+     "key": "T2/017"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/019",
+     "borc": 1,
+     "alacak": null,
+     "key": "T2/019"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/017",
+     "borc": 60,
+     "alacak": null,
+     "key": "T2/017"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 95564546330)",
+   "debit": 6080.94,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/018",
+     "borc": 6080.94,
+     "alacak": null,
+     "key": "T2/018"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-2",
+   "debit": 7276.35,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 36,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 60,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 2324.1,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/002",
+     "borc": 4787.25,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/002",
+     "borc": 69,
+     "alacak": null,
+     "key": "T2/002"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-20",
+   "debit": 110,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/022",
+     "borc": 17,
+     "alacak": null,
+     "key": "T2/022"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/024",
+     "borc": 4,
+     "alacak": null,
+     "key": "T2/024"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/021",
+     "borc": 64,
+     "alacak": null,
+     "key": "T2/021"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/020",
+     "borc": 25,
+     "alacak": null,
+     "key": "T2/020"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25",
+   "debit": 66,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/027",
+     "borc": 66,
+     "alacak": null,
+     "key": "T2/027"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 0208551240)",
+   "debit": 8028.4,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/026",
+     "borc": 8028.4,
+     "alacak": null,
+     "key": "T2/026"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 2656855052)",
+   "debit": 4174.13,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/025",
+     "borc": 4174.13,
+     "alacak": null,
+     "key": "T2/025"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-28",
+   "debit": 4167.44,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/028",
+     "borc": 4155.44,
+     "alacak": null,
+     "key": "T2/028"
+    },
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/029",
+     "borc": 12,
+     "alacak": null,
+     "key": "T2/029"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-3",
+   "debit": 5113.14,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 5017.14,
+     "alacak": null,
+     "key": "T2/003"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 87,
+     "alacak": null,
+     "key": "T2/003"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 9,
+     "alacak": null,
+     "key": "T2/003"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-30",
+   "debit": 63,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/030",
+     "borc": 63,
+     "alacak": null,
+     "key": "T2/030"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-31",
+   "debit": 28,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/031",
+     "borc": 28,
+     "alacak": null,
+     "key": "T2/031"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-4",
+   "debit": 4261.62,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 17,
+     "alacak": null,
+     "key": "T2/004"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 4166.62,
+     "alacak": null,
+     "key": "T2/004"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 78,
+     "alacak": null,
+     "key": "T2/004"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-5",
+   "debit": 2024.39,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/005",
+     "borc": 2024.39,
+     "alacak": null,
+     "key": "T2/005"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-6",
+   "debit": 29,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/006",
+     "borc": 29,
+     "alacak": null,
+     "key": "T2/006"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-7",
+   "debit": 3071.32,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/007",
+     "borc": 2973.32,
+     "alacak": null,
+     "key": "T2/007"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/007",
+     "borc": 98,
+     "alacak": null,
+     "key": "T2/007"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-8",
+   "debit": 3194.71,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Okul Servisi · T2/008",
+     "borc": 3194.71,
+     "alacak": null,
+     "key": "T2/008"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-9",
+   "debit": 27,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/009",
+     "borc": 27,
+     "alacak": null,
+     "key": "T2/009"
+    }
+   ]
+  }
+ ],
+ "k5:cari:A:deleteBlock": "Bu carinin 5 cari hareketi, 7 fatura / makbuz (taslak ve iptal dahil) ve 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k5:cari:B:deleteBlock": "Bu carinin 7 cari hareketi, 7 fatura / makbuz (taslak ve iptal dahil) ve 3 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k5:cari:C:deleteBlock": "Bu carinin 4 cari hareketi, 8 fatura / makbuz (taslak ve iptal dahil) ve 3 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k5:cari:T:deleteBlock": "Bu carinin 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k5:fatura:F1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:F2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:F3": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:F4": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:F5": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:F6": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:F7": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:F8": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:F9": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:F10": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:F11": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:F12": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:F13": {
+  "open": 30.1,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k5:fatura:F14": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:F15": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:F16": {
+  "open": 0.37,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k5:fatura:F17": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:F18": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:F19": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k5:fatura:F20": {
+  "open": 1956.08,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k5:fatura:F21": {
+  "open": 4457.81,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k5:fatura:F22": {
+  "open": 2670.54,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k5:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-fab1db1c-ba73-4a6b-9e6e-1ba758f75196",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000022",
+   "displayNo": "FIS2026000000022",
+   "internalNumber": false,
+   "ettn": "1b4e85e7-1f3e-4b23-b52c-e44c4037d338",
+   "issueDate": "2026-04-08",
+   "issueTime": "09:00",
+   "accountId": "account-3919b857-5f53-4508-b93c-a283398348c7",
+   "accountName": "Rastgele Gama 2",
+   "accountRef": "3",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 3456.89,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 3456.89,
+   "tryNet": 3456.89,
+   "tryVat": 0,
+   "tryPayable": 3456.89,
+   "dueDate": "2026-04-08",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-30T06:00:01.422Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 786.35,
+   "open": 2670.54,
+   "closers": [
+    {
+     "id": "aentry-80e0005e-5741-4007-b825-feb6b162b325",
+     "date": "2026-04-07",
+     "label": "Tahsilat",
+     "note": "s046",
+     "method": "cash",
+     "amount": 786.35,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": "Nakit"
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k5:takvim": [
+  {
+   "id": "cheque|cheque-149bef9d-70fe-4b71-9744-78b45bf165a0",
+   "source": "cheque",
+   "chequeId": "cheque-149bef9d-70fe-4b71-9744-78b45bf165a0",
+   "direction": "in",
+   "person": "Rastgele Alfa 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-7",
+   "kind": "date",
+   "dueDate": "2026-03-28",
+   "dueText": "28.03.2026",
+   "amount": 10.67,
+   "partial": false,
+   "days": -94,
+   "state": "overdue"
+  },
+  {
+   "id": "cheque|cheque-1c379657-d5a5-48e2-84cf-7a1b9a6df82d",
+   "source": "cheque",
+   "chequeId": "cheque-1c379657-d5a5-48e2-84cf-7a1b9a6df82d",
+   "direction": "in",
+   "person": "Rastgele Beta 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek senet No KH-8",
+   "kind": "date",
+   "dueDate": "2026-04-05",
+   "dueText": "05.04.2026",
+   "amount": 1091.82,
+   "partial": false,
+   "days": -86,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-6130d525-f60f-43de-b695-5c12b4f104a4",
+   "source": "invoice",
+   "invoiceId": "invoice-6130d525-f60f-43de-b695-5c12b4f104a4",
+   "direction": "in",
+   "person": "Rastgele Alfa 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000013",
+   "kind": "date",
+   "dueDate": "2026-03-22",
+   "dueText": "22.03.2026",
+   "amount": 30.1,
+   "partial": true,
+   "days": -100,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-df0200f2-c319-4e0f-95ca-3726024d9f70",
+   "source": "invoice",
+   "invoiceId": "invoice-df0200f2-c319-4e0f-95ca-3726024d9f70",
+   "direction": "in",
+   "person": "Rastgele Alfa 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000016",
+   "kind": "date",
+   "dueDate": "2026-03-28",
+   "dueText": "28.03.2026",
+   "amount": 0.37,
+   "partial": true,
+   "days": -94,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-b4bb9bac-8f9a-4ef2-bc36-743931043fe9",
+   "source": "invoice",
+   "invoiceId": "invoice-b4bb9bac-8f9a-4ef2-bc36-743931043fe9",
+   "direction": "in",
+   "person": "Rastgele Alfa 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000020",
+   "kind": "date",
+   "dueDate": "2026-04-07",
+   "dueText": "07.04.2026",
+   "amount": 1956.08,
+   "partial": false,
+   "days": -84,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-c255658e-2f91-4b43-a879-b5a4b93c2af4",
+   "source": "invoice",
+   "invoiceId": "invoice-c255658e-2f91-4b43-a879-b5a4b93c2af4",
+   "direction": "in",
+   "person": "Rastgele Alfa 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000021",
+   "kind": "date",
+   "dueDate": "2026-04-08",
+   "dueText": "08.04.2026",
+   "amount": 4457.81,
+   "partial": false,
+   "days": -83,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-fab1db1c-ba73-4a6b-9e6e-1ba758f75196",
+   "source": "invoice",
+   "invoiceId": "invoice-fab1db1c-ba73-4a6b-9e6e-1ba758f75196",
+   "direction": "in",
+   "person": "Rastgele Gama 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000022",
+   "kind": "date",
+   "dueDate": "2026-04-08",
+   "dueText": "08.04.2026",
+   "amount": 2670.54,
+   "partial": true,
+   "days": -83,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "source": "account",
+   "accountId": "account-3a2f0277-04b6-4e8d-ab3c-c2cfba6dadf8",
+   "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "direction": "in",
+   "person": "Rastgele Tedarik 2",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-03-29",
+   "dueText": "29.03.2026",
+   "amount": 2684.79,
+   "days": -93,
+   "state": "overdue",
+   "note": "Çek ciro edildi · No KH-6 · Ziraat · vade 28.03.2026",
+   "entryDate": "2026-03-29",
+   "entryAmount": 2684.79,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "4",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k5:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-149bef9d-70fe-4b71-9744-78b45bf165a0",
+    "source": "cheque",
+    "chequeId": "cheque-149bef9d-70fe-4b71-9744-78b45bf165a0",
+    "direction": "in",
+    "person": "Rastgele Alfa 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-7",
+    "kind": "date",
+    "dueDate": "2026-03-28",
+    "dueText": "28.03.2026",
+    "amount": 10.67,
+    "partial": false,
+    "days": -94,
+    "state": "overdue"
+   },
+   {
+    "id": "cheque|cheque-1c379657-d5a5-48e2-84cf-7a1b9a6df82d",
+    "source": "cheque",
+    "chequeId": "cheque-1c379657-d5a5-48e2-84cf-7a1b9a6df82d",
+    "direction": "in",
+    "person": "Rastgele Beta 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek senet No KH-8",
+    "kind": "date",
+    "dueDate": "2026-04-05",
+    "dueText": "05.04.2026",
+    "amount": 1091.82,
+    "partial": false,
+    "days": -86,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-6130d525-f60f-43de-b695-5c12b4f104a4",
+    "source": "invoice",
+    "invoiceId": "invoice-6130d525-f60f-43de-b695-5c12b4f104a4",
+    "direction": "in",
+    "person": "Rastgele Alfa 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000013",
+    "kind": "date",
+    "dueDate": "2026-03-22",
+    "dueText": "22.03.2026",
+    "amount": 30.1,
+    "partial": true,
+    "days": -100,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-df0200f2-c319-4e0f-95ca-3726024d9f70",
+    "source": "invoice",
+    "invoiceId": "invoice-df0200f2-c319-4e0f-95ca-3726024d9f70",
+    "direction": "in",
+    "person": "Rastgele Alfa 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000016",
+    "kind": "date",
+    "dueDate": "2026-03-28",
+    "dueText": "28.03.2026",
+    "amount": 0.37,
+    "partial": true,
+    "days": -94,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-b4bb9bac-8f9a-4ef2-bc36-743931043fe9",
+    "source": "invoice",
+    "invoiceId": "invoice-b4bb9bac-8f9a-4ef2-bc36-743931043fe9",
+    "direction": "in",
+    "person": "Rastgele Alfa 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000020",
+    "kind": "date",
+    "dueDate": "2026-04-07",
+    "dueText": "07.04.2026",
+    "amount": 1956.08,
+    "partial": false,
+    "days": -84,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-c255658e-2f91-4b43-a879-b5a4b93c2af4",
+    "source": "invoice",
+    "invoiceId": "invoice-c255658e-2f91-4b43-a879-b5a4b93c2af4",
+    "direction": "in",
+    "person": "Rastgele Alfa 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000021",
+    "kind": "date",
+    "dueDate": "2026-04-08",
+    "dueText": "08.04.2026",
+    "amount": 4457.81,
+    "partial": false,
+    "days": -83,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-fab1db1c-ba73-4a6b-9e6e-1ba758f75196",
+    "source": "invoice",
+    "invoiceId": "invoice-fab1db1c-ba73-4a6b-9e6e-1ba758f75196",
+    "direction": "in",
+    "person": "Rastgele Gama 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000022",
+    "kind": "date",
+    "dueDate": "2026-04-08",
+    "dueText": "08.04.2026",
+    "amount": 2670.54,
+    "partial": true,
+    "days": -83,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+    "source": "account",
+    "accountId": "account-3a2f0277-04b6-4e8d-ab3c-c2cfba6dadf8",
+    "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+    "direction": "in",
+    "person": "Rastgele Tedarik 2",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-03-29",
+    "dueText": "29.03.2026",
+    "amount": 2684.79,
+    "days": -93,
+    "state": "overdue",
+    "note": "Çek ciro edildi · No KH-6 · Ziraat · vade 28.03.2026",
+    "entryDate": "2026-03-29",
+    "entryAmount": 2684.79,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "4",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k5:vadeTakip": [
+  {
+   "date": "2026-03-22",
+   "direction": "in",
+   "amount": 30.1,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013 (kalan)",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 22.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-6130d525-f60f-43de-b695-5c12b4f104a4"
+   },
+   "days": -100,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-28",
+   "direction": "in",
+   "amount": 10.67,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-7 · Ziraat",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-149bef9d-70fe-4b71-9744-78b45bf165a0"
+   },
+   "days": -94,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-28",
+   "direction": "in",
+   "amount": 0.37,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000016 (kalan)",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 28.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-df0200f2-c319-4e0f-95ca-3726024d9f70"
+   },
+   "days": -94,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-29",
+   "direction": "in",
+   "amount": 2684.79,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Rastgele Tedarik 2",
+   "phone": "",
+   "detail": "Çek ciro edildi · No KH-6 · Ziraat · vade 28.03.2026 · Kayıt 29.03.2026 · 2.684,79 TL",
+   "id": "account|aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "ref": {
+    "type": "account",
+    "id": "account-3a2f0277-04b6-4e8d-ab3c-c2cfba6dadf8",
+    "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d"
+   },
+   "days": -93,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-05",
+   "direction": "in",
+   "amount": 1091.82,
+   "source": "note",
+   "label": "Alınan senet · No KH-8 · Ziraat",
+   "party": "Rastgele Beta 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-1c379657-d5a5-48e2-84cf-7a1b9a6df82d"
+   },
+   "days": -86,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-07",
+   "direction": "in",
+   "amount": 1956.08,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000020",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 07.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-b4bb9bac-8f9a-4ef2-bc36-743931043fe9"
+   },
+   "days": -84,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-08",
+   "direction": "in",
+   "amount": 4457.81,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000021",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 08.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-c255658e-2f91-4b43-a879-b5a4b93c2af4"
+   },
+   "days": -83,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-08",
+   "direction": "in",
+   "amount": 2670.54,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000022 (kalan)",
+   "party": "Rastgele Gama 2",
+   "phone": "",
+   "detail": "Fatura tarihi 08.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-fab1db1c-ba73-4a6b-9e6e-1ba758f75196"
+   },
+   "days": -83,
+   "state": "overdue"
+  }
+ ],
+ "k5:projeksiyon": [
+  {
+   "date": "2026-03-22",
+   "direction": "in",
+   "amount": 30.1,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013 (kalan)",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 22.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-6130d525-f60f-43de-b695-5c12b4f104a4"
+   }
+  },
+  {
+   "date": "2026-03-28",
+   "direction": "in",
+   "amount": 10.67,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-7 · Ziraat",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-149bef9d-70fe-4b71-9744-78b45bf165a0"
+   }
+  },
+  {
+   "date": "2026-03-28",
+   "direction": "in",
+   "amount": 0.37,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000016 (kalan)",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 28.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-df0200f2-c319-4e0f-95ca-3726024d9f70"
+   }
+  },
+  {
+   "date": "2026-03-29",
+   "direction": "in",
+   "amount": 2684.79,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Rastgele Tedarik 2",
+   "phone": "",
+   "detail": "Çek ciro edildi · No KH-6 · Ziraat · vade 28.03.2026 · Kayıt 29.03.2026 · 2.684,79 TL",
+   "id": "account|aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "ref": {
+    "type": "account",
+    "id": "account-3a2f0277-04b6-4e8d-ab3c-c2cfba6dadf8",
+    "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -93
+   }
+  },
+  {
+   "date": "2026-04-05",
+   "direction": "in",
+   "amount": 1091.82,
+   "source": "note",
+   "label": "Alınan senet · No KH-8 · Ziraat",
+   "party": "Rastgele Beta 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-1c379657-d5a5-48e2-84cf-7a1b9a6df82d"
+   }
+  },
+  {
+   "date": "2026-04-07",
+   "direction": "in",
+   "amount": 1956.08,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000020",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 07.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-b4bb9bac-8f9a-4ef2-bc36-743931043fe9"
+   }
+  },
+  {
+   "date": "2026-04-08",
+   "direction": "in",
+   "amount": 4457.81,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000021",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 08.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-c255658e-2f91-4b43-a879-b5a4b93c2af4"
+   }
+  },
+  {
+   "date": "2026-04-08",
+   "direction": "in",
+   "amount": 2670.54,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000022 (kalan)",
+   "party": "Rastgele Gama 2",
+   "phone": "",
+   "detail": "Fatura tarihi 08.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-fab1db1c-ba73-4a6b-9e6e-1ba758f75196"
+   }
+  }
+ ],
+ "k5:raporGenis": [
+  {
+   "cari": "Tablo Kişi 2-1",
+   "debit": 3765.48,
+   "credit": 0,
+   "keys": [
+    "T2/001"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-10",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "T2/010"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-11",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "T2/011"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-12",
+   "debit": 540.92,
+   "credit": 0,
+   "keys": [
+    "T2/012"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-13",
+   "debit": 69,
+   "credit": 0,
+   "keys": [
+    "T2/013"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-14",
+   "debit": 6,
+   "credit": 0,
+   "keys": [
+    "T2/014"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-15",
+   "debit": 85,
+   "credit": 0,
+   "keys": [
+    "T2/015"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-16",
+   "debit": 3617.13,
+   "credit": 0,
+   "keys": [
+    "T2/016"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17",
+   "debit": 3142.46,
+   "credit": 0,
+   "keys": [
+    "T2/023"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 24071063924)",
+   "debit": 3578.34,
+   "credit": 0,
+   "keys": [
+    "T2/017",
+    "T2/019"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 95564546330)",
+   "debit": 6080.94,
+   "credit": 0,
+   "keys": [
+    "T2/018"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-2",
+   "debit": 7276.35,
+   "credit": 0,
+   "keys": [
+    "T2/002"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-20",
+   "debit": 110,
+   "credit": 0,
+   "keys": [
+    "T2/022",
+    "T2/024",
+    "T2/021",
+    "T2/020"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25",
+   "debit": 66,
+   "credit": 0,
+   "keys": [
+    "T2/027"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 0208551240)",
+   "debit": 8028.4,
+   "credit": 0,
+   "keys": [
+    "T2/026"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 2656855052)",
+   "debit": 4174.13,
+   "credit": 0,
+   "keys": [
+    "T2/025"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-28",
+   "debit": 4167.44,
+   "credit": 0,
+   "keys": [
+    "T2/028",
+    "T2/029"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-3",
+   "debit": 5113.14,
+   "credit": 0,
+   "keys": [
+    "T2/003"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-30",
+   "debit": 63,
+   "credit": 0,
+   "keys": [
+    "T2/030"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-31",
+   "debit": 28,
+   "credit": 0,
+   "keys": [
+    "T2/031"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-32",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "satir:6a3670d6370dabc4"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-33",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "satir:ef1186120f9bce17"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-4",
+   "debit": 4261.62,
+   "credit": 0,
+   "keys": [
+    "T2/004"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-5",
+   "debit": 2024.39,
+   "credit": 0,
+   "keys": [
+    "T2/005"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-6",
+   "debit": 29,
+   "credit": 0,
+   "keys": [
+    "T2/006"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-7",
+   "debit": 3071.32,
+   "credit": 0,
+   "keys": [
+    "T2/007"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-8",
+   "debit": 3194.71,
+   "credit": 0,
+   "keys": [
+    "T2/008"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-9",
+   "debit": 27,
+   "credit": 0,
+   "keys": [
+    "T2/009"
+   ]
+  }
+ ],
+ "k5:rapor": [
+  {
+   "cari": "Tablo Kişi 2-1",
+   "debit": 3765.48,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/001",
+     "borc": 3686.48,
+     "alacak": null,
+     "key": "T2/001"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/001",
+     "borc": 79,
+     "alacak": null,
+     "key": "T2/001"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-10",
+   "debit": 0,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/010",
+     "borc": 0,
+     "alacak": null,
+     "key": "T2/010"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-11",
+   "debit": 0,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/011",
+     "borc": 0,
+     "alacak": null,
+     "key": "T2/011"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-12",
+   "debit": 540.92,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Kira · T2/012",
+     "borc": 540.92,
+     "alacak": null,
+     "key": "T2/012"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-13",
+   "debit": 69,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Kira · T2/013",
+     "borc": 69,
+     "alacak": null,
+     "key": "T2/013"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-14",
+   "debit": 6,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/014",
+     "borc": 6,
+     "alacak": null,
+     "key": "T2/014"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-15",
+   "debit": 85,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/015",
+     "borc": 85,
+     "alacak": null,
+     "key": "T2/015"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-16",
+   "debit": 3617.13,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/016",
+     "borc": 3617.13,
+     "alacak": null,
+     "key": "T2/016"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17",
+   "debit": 3142.46,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/023",
+     "borc": 3142.46,
+     "alacak": null,
+     "key": "T2/023"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 24071063924)",
+   "debit": 3578.34,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/017",
+     "borc": 3517.34,
+     "alacak": null,
+     "key": "T2/017"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/019",
+     "borc": 1,
+     "alacak": null,
+     "key": "T2/019"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/017",
+     "borc": 60,
+     "alacak": null,
+     "key": "T2/017"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 95564546330)",
+   "debit": 6080.94,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/018",
+     "borc": 6080.94,
+     "alacak": null,
+     "key": "T2/018"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-2",
+   "debit": 7276.35,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 36,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 60,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 2324.1,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/002",
+     "borc": 4787.25,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/002",
+     "borc": 69,
+     "alacak": null,
+     "key": "T2/002"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-20",
+   "debit": 110,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/022",
+     "borc": 17,
+     "alacak": null,
+     "key": "T2/022"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/024",
+     "borc": 4,
+     "alacak": null,
+     "key": "T2/024"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/021",
+     "borc": 64,
+     "alacak": null,
+     "key": "T2/021"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/020",
+     "borc": 25,
+     "alacak": null,
+     "key": "T2/020"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25",
+   "debit": 66,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/027",
+     "borc": 66,
+     "alacak": null,
+     "key": "T2/027"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 0208551240)",
+   "debit": 8028.4,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/026",
+     "borc": 8028.4,
+     "alacak": null,
+     "key": "T2/026"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 2656855052)",
+   "debit": 4174.13,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/025",
+     "borc": 4174.13,
+     "alacak": null,
+     "key": "T2/025"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-28",
+   "debit": 4167.44,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/028",
+     "borc": 4155.44,
+     "alacak": null,
+     "key": "T2/028"
+    },
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/029",
+     "borc": 12,
+     "alacak": null,
+     "key": "T2/029"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-3",
+   "debit": 5113.14,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 5017.14,
+     "alacak": null,
+     "key": "T2/003"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 87,
+     "alacak": null,
+     "key": "T2/003"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 9,
+     "alacak": null,
+     "key": "T2/003"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-30",
+   "debit": 63,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/030",
+     "borc": 63,
+     "alacak": null,
+     "key": "T2/030"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-31",
+   "debit": 28,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/031",
+     "borc": 28,
+     "alacak": null,
+     "key": "T2/031"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-4",
+   "debit": 4261.62,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 17,
+     "alacak": null,
+     "key": "T2/004"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 4166.62,
+     "alacak": null,
+     "key": "T2/004"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 78,
+     "alacak": null,
+     "key": "T2/004"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-5",
+   "debit": 2024.39,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/005",
+     "borc": 2024.39,
+     "alacak": null,
+     "key": "T2/005"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-6",
+   "debit": 29,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/006",
+     "borc": 29,
+     "alacak": null,
+     "key": "T2/006"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-7",
+   "debit": 3071.32,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/007",
+     "borc": 2973.32,
+     "alacak": null,
+     "key": "T2/007"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/007",
+     "borc": 98,
+     "alacak": null,
+     "key": "T2/007"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-8",
+   "debit": 3194.71,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Okul Servisi · T2/008",
+     "borc": 3194.71,
+     "alacak": null,
+     "key": "T2/008"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-9",
+   "debit": 27,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/009",
+     "borc": 27,
+     "alacak": null,
+     "key": "T2/009"
+    }
+   ]
+  }
+ ],
+ "k6:cari:A:deleteBlock": "Bu carinin 7 cari hareketi, 7 fatura / makbuz (taslak ve iptal dahil) ve 3 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k6:cari:B:deleteBlock": "Bu carinin 9 cari hareketi, 8 fatura / makbuz (taslak ve iptal dahil) ve 3 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k6:cari:C:deleteBlock": "Bu carinin 4 cari hareketi, 8 fatura / makbuz (taslak ve iptal dahil) ve 3 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k6:cari:T:deleteBlock": "Bu carinin 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k6:fatura:F1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:F2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:F3": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:F4": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:F5": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:F6": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:F7": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:F8": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:F9": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:F10": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:F11": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:F12": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:F13": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:F14": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:F15": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:F16": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:F17": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:F18": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:F19": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:F20": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:fatura:F21": {
+  "open": 1464.22,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k6:fatura:F22": {
+  "open": 2670.54,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k6:fatura:F23": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k6:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-e497d9ff-eb65-47dd-8c02-8efd010fd6d9",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000023",
+   "displayNo": "FIS2026000000023",
+   "internalNumber": false,
+   "ettn": "17bff0b3-4077-4b28-9d24-cca832126453",
+   "issueDate": "2026-04-09",
+   "issueTime": "09:00",
+   "accountId": "account-a2fbbc9e-6e0e-4f40-b7db-3654c551c612",
+   "accountName": "Rastgele Beta 2",
+   "accountRef": "2",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 4540.25,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 4540.25,
+   "tryNet": 4540.25,
+   "tryVat": 0,
+   "tryPayable": 4540.25,
+   "dueDate": "2026-04-09",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-30T06:00:01.550Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 4540.25,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-aa8e8981-4903-486c-8f9e-953525c10da4",
+     "date": "2026-03-28",
+     "label": "Çek / Senet",
+     "note": "Çek alındı · No KH-6 · Ziraat · vade 28.03.2026",
+     "method": "",
+     "amount": 2464.77,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": ""
+    },
+    {
+     "id": "aentry-c78e0839-b434-4608-9a54-a67a0f0690da",
+     "date": "2026-04-07",
+     "label": "Tahsilat",
+     "note": "s047",
+     "method": "cash",
+     "amount": 638.22,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": "Nakit"
+    },
+    {
+     "id": "aentry-096730b7-3aad-4486-a985-3306f045fe26",
+     "date": "2026-04-09",
+     "label": "Tahsilat",
+     "note": "s050",
+     "method": "cash",
+     "amount": 1437.26,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": "Nakit"
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k6:takvim": [
+  {
+   "id": "cheque|cheque-149bef9d-70fe-4b71-9744-78b45bf165a0",
+   "source": "cheque",
+   "chequeId": "cheque-149bef9d-70fe-4b71-9744-78b45bf165a0",
+   "direction": "in",
+   "person": "Rastgele Alfa 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-7",
+   "kind": "date",
+   "dueDate": "2026-03-28",
+   "dueText": "28.03.2026",
+   "amount": 10.67,
+   "partial": false,
+   "days": -94,
+   "state": "overdue"
+  },
+  {
+   "id": "cheque|cheque-1c379657-d5a5-48e2-84cf-7a1b9a6df82d",
+   "source": "cheque",
+   "chequeId": "cheque-1c379657-d5a5-48e2-84cf-7a1b9a6df82d",
+   "direction": "in",
+   "person": "Rastgele Beta 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek senet No KH-8",
+   "kind": "date",
+   "dueDate": "2026-04-05",
+   "dueText": "05.04.2026",
+   "amount": 1091.82,
+   "partial": false,
+   "days": -86,
+   "state": "overdue"
+  },
+  {
+   "id": "cheque|cheque-11b20442-8acc-45b0-980f-6604c91dc672",
+   "source": "cheque",
+   "chequeId": "cheque-11b20442-8acc-45b0-980f-6604c91dc672",
+   "direction": "in",
+   "person": "Rastgele Alfa 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-10",
+   "kind": "date",
+   "dueDate": "2026-04-11",
+   "dueText": "11.04.2026",
+   "amount": 817.99,
+   "partial": false,
+   "days": -80,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-c255658e-2f91-4b43-a879-b5a4b93c2af4",
+   "source": "invoice",
+   "invoiceId": "invoice-c255658e-2f91-4b43-a879-b5a4b93c2af4",
+   "direction": "in",
+   "person": "Rastgele Alfa 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000021",
+   "kind": "date",
+   "dueDate": "2026-04-08",
+   "dueText": "08.04.2026",
+   "amount": 1464.22,
+   "partial": true,
+   "days": -83,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-fab1db1c-ba73-4a6b-9e6e-1ba758f75196",
+   "source": "invoice",
+   "invoiceId": "invoice-fab1db1c-ba73-4a6b-9e6e-1ba758f75196",
+   "direction": "in",
+   "person": "Rastgele Gama 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000022",
+   "kind": "date",
+   "dueDate": "2026-04-08",
+   "dueText": "08.04.2026",
+   "amount": 2670.54,
+   "partial": true,
+   "days": -83,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "source": "account",
+   "accountId": "account-3a2f0277-04b6-4e8d-ab3c-c2cfba6dadf8",
+   "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "direction": "in",
+   "person": "Rastgele Tedarik 2",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-03-29",
+   "dueText": "29.03.2026",
+   "amount": 2684.79,
+   "days": -93,
+   "state": "overdue",
+   "note": "Çek ciro edildi · No KH-6 · Ziraat · vade 28.03.2026",
+   "entryDate": "2026-03-29",
+   "entryAmount": 2684.79,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "4",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k6:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-149bef9d-70fe-4b71-9744-78b45bf165a0",
+    "source": "cheque",
+    "chequeId": "cheque-149bef9d-70fe-4b71-9744-78b45bf165a0",
+    "direction": "in",
+    "person": "Rastgele Alfa 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-7",
+    "kind": "date",
+    "dueDate": "2026-03-28",
+    "dueText": "28.03.2026",
+    "amount": 10.67,
+    "partial": false,
+    "days": -94,
+    "state": "overdue"
+   },
+   {
+    "id": "cheque|cheque-1c379657-d5a5-48e2-84cf-7a1b9a6df82d",
+    "source": "cheque",
+    "chequeId": "cheque-1c379657-d5a5-48e2-84cf-7a1b9a6df82d",
+    "direction": "in",
+    "person": "Rastgele Beta 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek senet No KH-8",
+    "kind": "date",
+    "dueDate": "2026-04-05",
+    "dueText": "05.04.2026",
+    "amount": 1091.82,
+    "partial": false,
+    "days": -86,
+    "state": "overdue"
+   },
+   {
+    "id": "cheque|cheque-11b20442-8acc-45b0-980f-6604c91dc672",
+    "source": "cheque",
+    "chequeId": "cheque-11b20442-8acc-45b0-980f-6604c91dc672",
+    "direction": "in",
+    "person": "Rastgele Alfa 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-10",
+    "kind": "date",
+    "dueDate": "2026-04-11",
+    "dueText": "11.04.2026",
+    "amount": 817.99,
+    "partial": false,
+    "days": -80,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-c255658e-2f91-4b43-a879-b5a4b93c2af4",
+    "source": "invoice",
+    "invoiceId": "invoice-c255658e-2f91-4b43-a879-b5a4b93c2af4",
+    "direction": "in",
+    "person": "Rastgele Alfa 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000021",
+    "kind": "date",
+    "dueDate": "2026-04-08",
+    "dueText": "08.04.2026",
+    "amount": 1464.22,
+    "partial": true,
+    "days": -83,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-fab1db1c-ba73-4a6b-9e6e-1ba758f75196",
+    "source": "invoice",
+    "invoiceId": "invoice-fab1db1c-ba73-4a6b-9e6e-1ba758f75196",
+    "direction": "in",
+    "person": "Rastgele Gama 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000022",
+    "kind": "date",
+    "dueDate": "2026-04-08",
+    "dueText": "08.04.2026",
+    "amount": 2670.54,
+    "partial": true,
+    "days": -83,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+    "source": "account",
+    "accountId": "account-3a2f0277-04b6-4e8d-ab3c-c2cfba6dadf8",
+    "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+    "direction": "in",
+    "person": "Rastgele Tedarik 2",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-03-29",
+    "dueText": "29.03.2026",
+    "amount": 2684.79,
+    "days": -93,
+    "state": "overdue",
+    "note": "Çek ciro edildi · No KH-6 · Ziraat · vade 28.03.2026",
+    "entryDate": "2026-03-29",
+    "entryAmount": 2684.79,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "4",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k6:vadeTakip": [
+  {
+   "date": "2026-03-28",
+   "direction": "in",
+   "amount": 10.67,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-7 · Ziraat",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-149bef9d-70fe-4b71-9744-78b45bf165a0"
+   },
+   "days": -94,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-29",
+   "direction": "in",
+   "amount": 2684.79,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Rastgele Tedarik 2",
+   "phone": "",
+   "detail": "Çek ciro edildi · No KH-6 · Ziraat · vade 28.03.2026 · Kayıt 29.03.2026 · 2.684,79 TL",
+   "id": "account|aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "ref": {
+    "type": "account",
+    "id": "account-3a2f0277-04b6-4e8d-ab3c-c2cfba6dadf8",
+    "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d"
+   },
+   "days": -93,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-05",
+   "direction": "in",
+   "amount": 1091.82,
+   "source": "note",
+   "label": "Alınan senet · No KH-8 · Ziraat",
+   "party": "Rastgele Beta 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-1c379657-d5a5-48e2-84cf-7a1b9a6df82d"
+   },
+   "days": -86,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-08",
+   "direction": "in",
+   "amount": 1464.22,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000021 (kalan)",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 08.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-c255658e-2f91-4b43-a879-b5a4b93c2af4"
+   },
+   "days": -83,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-08",
+   "direction": "in",
+   "amount": 2670.54,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000022 (kalan)",
+   "party": "Rastgele Gama 2",
+   "phone": "",
+   "detail": "Fatura tarihi 08.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-fab1db1c-ba73-4a6b-9e6e-1ba758f75196"
+   },
+   "days": -83,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-11",
+   "direction": "in",
+   "amount": 817.99,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-10 · Ziraat",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-11b20442-8acc-45b0-980f-6604c91dc672"
+   },
+   "days": -80,
+   "state": "overdue"
+  }
+ ],
+ "k6:projeksiyon": [
+  {
+   "date": "2026-03-28",
+   "direction": "in",
+   "amount": 10.67,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-7 · Ziraat",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-149bef9d-70fe-4b71-9744-78b45bf165a0"
+   }
+  },
+  {
+   "date": "2026-03-29",
+   "direction": "in",
+   "amount": 2684.79,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Rastgele Tedarik 2",
+   "phone": "",
+   "detail": "Çek ciro edildi · No KH-6 · Ziraat · vade 28.03.2026 · Kayıt 29.03.2026 · 2.684,79 TL",
+   "id": "account|aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "ref": {
+    "type": "account",
+    "id": "account-3a2f0277-04b6-4e8d-ab3c-c2cfba6dadf8",
+    "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -93
+   }
+  },
+  {
+   "date": "2026-04-05",
+   "direction": "in",
+   "amount": 1091.82,
+   "source": "note",
+   "label": "Alınan senet · No KH-8 · Ziraat",
+   "party": "Rastgele Beta 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-1c379657-d5a5-48e2-84cf-7a1b9a6df82d"
+   }
+  },
+  {
+   "date": "2026-04-08",
+   "direction": "in",
+   "amount": 1464.22,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000021 (kalan)",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 08.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-c255658e-2f91-4b43-a879-b5a4b93c2af4"
+   }
+  },
+  {
+   "date": "2026-04-08",
+   "direction": "in",
+   "amount": 2670.54,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000022 (kalan)",
+   "party": "Rastgele Gama 2",
+   "phone": "",
+   "detail": "Fatura tarihi 08.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-fab1db1c-ba73-4a6b-9e6e-1ba758f75196"
+   }
+  },
+  {
+   "date": "2026-04-11",
+   "direction": "in",
+   "amount": 817.99,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-10 · Ziraat",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-11b20442-8acc-45b0-980f-6604c91dc672"
+   }
+  }
+ ],
+ "k6:raporGenis": [
+  {
+   "cari": "Tablo Kişi 2-1",
+   "debit": 3765.48,
+   "credit": 0,
+   "keys": [
+    "T2/001"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-10",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "T2/010"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-11",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "T2/011"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-12",
+   "debit": 540.92,
+   "credit": 0,
+   "keys": [
+    "T2/012"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-13",
+   "debit": 69,
+   "credit": 0,
+   "keys": [
+    "T2/013"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-14",
+   "debit": 6,
+   "credit": 0,
+   "keys": [
+    "T2/014"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-15",
+   "debit": 85,
+   "credit": 0,
+   "keys": [
+    "T2/015"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-16",
+   "debit": 3617.13,
+   "credit": 0,
+   "keys": [
+    "T2/016"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17",
+   "debit": 3142.46,
+   "credit": 0,
+   "keys": [
+    "T2/023"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 24071063924)",
+   "debit": 3578.34,
+   "credit": 0,
+   "keys": [
+    "T2/017",
+    "T2/019"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 95564546330)",
+   "debit": 6080.94,
+   "credit": 0,
+   "keys": [
+    "T2/018"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-2",
+   "debit": 7276.35,
+   "credit": 0,
+   "keys": [
+    "T2/002"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-20",
+   "debit": 110,
+   "credit": 0,
+   "keys": [
+    "T2/022",
+    "T2/024",
+    "T2/021",
+    "T2/020"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25",
+   "debit": 66,
+   "credit": 0,
+   "keys": [
+    "T2/027"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 0208551240)",
+   "debit": 8028.4,
+   "credit": 0,
+   "keys": [
+    "T2/026"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 2656855052)",
+   "debit": 4174.13,
+   "credit": 0,
+   "keys": [
+    "T2/025"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-28",
+   "debit": 4167.44,
+   "credit": 0,
+   "keys": [
+    "T2/028",
+    "T2/029"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-3",
+   "debit": 5113.14,
+   "credit": 0,
+   "keys": [
+    "T2/003"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-30",
+   "debit": 63,
+   "credit": 0,
+   "keys": [
+    "T2/030"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-31",
+   "debit": 28,
+   "credit": 0,
+   "keys": [
+    "T2/031"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-32",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "satir:6a3670d6370dabc4"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-33",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "satir:ef1186120f9bce17"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-4",
+   "debit": 4261.62,
+   "credit": 0,
+   "keys": [
+    "T2/004"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-5",
+   "debit": 2024.39,
+   "credit": 0,
+   "keys": [
+    "T2/005"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-6",
+   "debit": 29,
+   "credit": 0,
+   "keys": [
+    "T2/006"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-7",
+   "debit": 3071.32,
+   "credit": 0,
+   "keys": [
+    "T2/007"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-8",
+   "debit": 3194.71,
+   "credit": 0,
+   "keys": [
+    "T2/008"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-9",
+   "debit": 27,
+   "credit": 0,
+   "keys": [
+    "T2/009"
+   ]
+  }
+ ],
+ "k6:rapor": [
+  {
+   "cari": "Tablo Kişi 2-1",
+   "debit": 3765.48,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/001",
+     "borc": 3686.48,
+     "alacak": null,
+     "key": "T2/001"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/001",
+     "borc": 79,
+     "alacak": null,
+     "key": "T2/001"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-10",
+   "debit": 0,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/010",
+     "borc": 0,
+     "alacak": null,
+     "key": "T2/010"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-11",
+   "debit": 0,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/011",
+     "borc": 0,
+     "alacak": null,
+     "key": "T2/011"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-12",
+   "debit": 540.92,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Kira · T2/012",
+     "borc": 540.92,
+     "alacak": null,
+     "key": "T2/012"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-13",
+   "debit": 69,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Kira · T2/013",
+     "borc": 69,
+     "alacak": null,
+     "key": "T2/013"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-14",
+   "debit": 6,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/014",
+     "borc": 6,
+     "alacak": null,
+     "key": "T2/014"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-15",
+   "debit": 85,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/015",
+     "borc": 85,
+     "alacak": null,
+     "key": "T2/015"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-16",
+   "debit": 3617.13,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/016",
+     "borc": 3617.13,
+     "alacak": null,
+     "key": "T2/016"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17",
+   "debit": 3142.46,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/023",
+     "borc": 3142.46,
+     "alacak": null,
+     "key": "T2/023"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 24071063924)",
+   "debit": 3578.34,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/017",
+     "borc": 3517.34,
+     "alacak": null,
+     "key": "T2/017"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/019",
+     "borc": 1,
+     "alacak": null,
+     "key": "T2/019"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/017",
+     "borc": 60,
+     "alacak": null,
+     "key": "T2/017"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 95564546330)",
+   "debit": 6080.94,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/018",
+     "borc": 6080.94,
+     "alacak": null,
+     "key": "T2/018"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-2",
+   "debit": 7276.35,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 36,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 60,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 2324.1,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/002",
+     "borc": 4787.25,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/002",
+     "borc": 69,
+     "alacak": null,
+     "key": "T2/002"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-20",
+   "debit": 110,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/022",
+     "borc": 17,
+     "alacak": null,
+     "key": "T2/022"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/024",
+     "borc": 4,
+     "alacak": null,
+     "key": "T2/024"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/021",
+     "borc": 64,
+     "alacak": null,
+     "key": "T2/021"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/020",
+     "borc": 25,
+     "alacak": null,
+     "key": "T2/020"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25",
+   "debit": 66,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/027",
+     "borc": 66,
+     "alacak": null,
+     "key": "T2/027"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 0208551240)",
+   "debit": 8028.4,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/026",
+     "borc": 8028.4,
+     "alacak": null,
+     "key": "T2/026"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 2656855052)",
+   "debit": 4174.13,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/025",
+     "borc": 4174.13,
+     "alacak": null,
+     "key": "T2/025"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-28",
+   "debit": 4167.44,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/028",
+     "borc": 4155.44,
+     "alacak": null,
+     "key": "T2/028"
+    },
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/029",
+     "borc": 12,
+     "alacak": null,
+     "key": "T2/029"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-3",
+   "debit": 5113.14,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 5017.14,
+     "alacak": null,
+     "key": "T2/003"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 87,
+     "alacak": null,
+     "key": "T2/003"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 9,
+     "alacak": null,
+     "key": "T2/003"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-30",
+   "debit": 63,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/030",
+     "borc": 63,
+     "alacak": null,
+     "key": "T2/030"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-31",
+   "debit": 28,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/031",
+     "borc": 28,
+     "alacak": null,
+     "key": "T2/031"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-4",
+   "debit": 4261.62,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 17,
+     "alacak": null,
+     "key": "T2/004"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 4166.62,
+     "alacak": null,
+     "key": "T2/004"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 78,
+     "alacak": null,
+     "key": "T2/004"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-5",
+   "debit": 2024.39,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/005",
+     "borc": 2024.39,
+     "alacak": null,
+     "key": "T2/005"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-6",
+   "debit": 29,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/006",
+     "borc": 29,
+     "alacak": null,
+     "key": "T2/006"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-7",
+   "debit": 3071.32,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/007",
+     "borc": 2973.32,
+     "alacak": null,
+     "key": "T2/007"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/007",
+     "borc": 98,
+     "alacak": null,
+     "key": "T2/007"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-8",
+   "debit": 3194.71,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Okul Servisi · T2/008",
+     "borc": 3194.71,
+     "alacak": null,
+     "key": "T2/008"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-9",
+   "debit": 27,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/009",
+     "borc": 27,
+     "alacak": null,
+     "key": "T2/009"
+    }
+   ]
+  }
+ ],
+ "kson:cari:A:deleteBlock": "Bu carinin 7 cari hareketi, 7 fatura / makbuz (taslak ve iptal dahil) ve 3 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "kson:cari:B:deleteBlock": "Bu carinin 9 cari hareketi, 8 fatura / makbuz (taslak ve iptal dahil) ve 3 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "kson:cari:C:deleteBlock": "Bu carinin 4 cari hareketi, 8 fatura / makbuz (taslak ve iptal dahil) ve 3 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "kson:cari:T:deleteBlock": "Bu carinin 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "kson:fatura:F1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:fatura:F2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:fatura:F3": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:fatura:F4": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:fatura:F5": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:fatura:F6": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:fatura:F7": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:fatura:F8": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:fatura:F9": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:fatura:F10": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:fatura:F11": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:fatura:F12": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:fatura:F13": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:fatura:F14": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:fatura:F15": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:fatura:F16": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:fatura:F17": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:fatura:F18": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:fatura:F19": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:fatura:F20": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:fatura:F21": {
+  "open": 1464.22,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "kson:fatura:F22": {
+  "open": 2670.54,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "kson:fatura:F23": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "kson:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-e497d9ff-eb65-47dd-8c02-8efd010fd6d9",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000023",
+   "displayNo": "FIS2026000000023",
+   "internalNumber": false,
+   "ettn": "17bff0b3-4077-4b28-9d24-cca832126453",
+   "issueDate": "2026-04-09",
+   "issueTime": "09:00",
+   "accountId": "account-a2fbbc9e-6e0e-4f40-b7db-3654c551c612",
+   "accountName": "Rastgele Beta 2",
+   "accountRef": "2",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 4540.25,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 4540.25,
+   "tryNet": 4540.25,
+   "tryVat": 0,
+   "tryPayable": 4540.25,
+   "dueDate": "2026-04-09",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-30T06:00:01.550Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 4540.25,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-aa8e8981-4903-486c-8f9e-953525c10da4",
+     "date": "2026-03-28",
+     "label": "Çek / Senet",
+     "note": "Çek alındı · No KH-6 · Ziraat · vade 28.03.2026",
+     "method": "",
+     "amount": 2464.77,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": ""
+    },
+    {
+     "id": "aentry-c78e0839-b434-4608-9a54-a67a0f0690da",
+     "date": "2026-04-07",
+     "label": "Tahsilat",
+     "note": "s047",
+     "method": "cash",
+     "amount": 638.22,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": "Nakit"
+    },
+    {
+     "id": "aentry-096730b7-3aad-4486-a985-3306f045fe26",
+     "date": "2026-04-09",
+     "label": "Tahsilat",
+     "note": "s050",
+     "method": "cash",
+     "amount": 1437.26,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": "Nakit"
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "kson:takvim": [
+  {
+   "id": "cheque|cheque-149bef9d-70fe-4b71-9744-78b45bf165a0",
+   "source": "cheque",
+   "chequeId": "cheque-149bef9d-70fe-4b71-9744-78b45bf165a0",
+   "direction": "in",
+   "person": "Rastgele Alfa 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-7",
+   "kind": "date",
+   "dueDate": "2026-03-28",
+   "dueText": "28.03.2026",
+   "amount": 10.67,
+   "partial": false,
+   "days": -94,
+   "state": "overdue"
+  },
+  {
+   "id": "cheque|cheque-1c379657-d5a5-48e2-84cf-7a1b9a6df82d",
+   "source": "cheque",
+   "chequeId": "cheque-1c379657-d5a5-48e2-84cf-7a1b9a6df82d",
+   "direction": "in",
+   "person": "Rastgele Beta 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek senet No KH-8",
+   "kind": "date",
+   "dueDate": "2026-04-05",
+   "dueText": "05.04.2026",
+   "amount": 1091.82,
+   "partial": false,
+   "days": -86,
+   "state": "overdue"
+  },
+  {
+   "id": "cheque|cheque-11b20442-8acc-45b0-980f-6604c91dc672",
+   "source": "cheque",
+   "chequeId": "cheque-11b20442-8acc-45b0-980f-6604c91dc672",
+   "direction": "in",
+   "person": "Rastgele Alfa 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-10",
+   "kind": "date",
+   "dueDate": "2026-04-11",
+   "dueText": "11.04.2026",
+   "amount": 817.99,
+   "partial": false,
+   "days": -80,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-c255658e-2f91-4b43-a879-b5a4b93c2af4",
+   "source": "invoice",
+   "invoiceId": "invoice-c255658e-2f91-4b43-a879-b5a4b93c2af4",
+   "direction": "in",
+   "person": "Rastgele Alfa 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000021",
+   "kind": "date",
+   "dueDate": "2026-04-08",
+   "dueText": "08.04.2026",
+   "amount": 1464.22,
+   "partial": true,
+   "days": -83,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-fab1db1c-ba73-4a6b-9e6e-1ba758f75196",
+   "source": "invoice",
+   "invoiceId": "invoice-fab1db1c-ba73-4a6b-9e6e-1ba758f75196",
+   "direction": "in",
+   "person": "Rastgele Gama 2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000022",
+   "kind": "date",
+   "dueDate": "2026-04-08",
+   "dueText": "08.04.2026",
+   "amount": 2670.54,
+   "partial": true,
+   "days": -83,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "source": "account",
+   "accountId": "account-3a2f0277-04b6-4e8d-ab3c-c2cfba6dadf8",
+   "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "direction": "in",
+   "person": "Rastgele Tedarik 2",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-03-29",
+   "dueText": "29.03.2026",
+   "amount": 2684.79,
+   "days": -93,
+   "state": "overdue",
+   "note": "Çek ciro edildi · No KH-6 · Ziraat · vade 28.03.2026",
+   "entryDate": "2026-03-29",
+   "entryAmount": 2684.79,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "4",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "kson:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-149bef9d-70fe-4b71-9744-78b45bf165a0",
+    "source": "cheque",
+    "chequeId": "cheque-149bef9d-70fe-4b71-9744-78b45bf165a0",
+    "direction": "in",
+    "person": "Rastgele Alfa 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-7",
+    "kind": "date",
+    "dueDate": "2026-03-28",
+    "dueText": "28.03.2026",
+    "amount": 10.67,
+    "partial": false,
+    "days": -94,
+    "state": "overdue"
+   },
+   {
+    "id": "cheque|cheque-1c379657-d5a5-48e2-84cf-7a1b9a6df82d",
+    "source": "cheque",
+    "chequeId": "cheque-1c379657-d5a5-48e2-84cf-7a1b9a6df82d",
+    "direction": "in",
+    "person": "Rastgele Beta 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek senet No KH-8",
+    "kind": "date",
+    "dueDate": "2026-04-05",
+    "dueText": "05.04.2026",
+    "amount": 1091.82,
+    "partial": false,
+    "days": -86,
+    "state": "overdue"
+   },
+   {
+    "id": "cheque|cheque-11b20442-8acc-45b0-980f-6604c91dc672",
+    "source": "cheque",
+    "chequeId": "cheque-11b20442-8acc-45b0-980f-6604c91dc672",
+    "direction": "in",
+    "person": "Rastgele Alfa 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-10",
+    "kind": "date",
+    "dueDate": "2026-04-11",
+    "dueText": "11.04.2026",
+    "amount": 817.99,
+    "partial": false,
+    "days": -80,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-c255658e-2f91-4b43-a879-b5a4b93c2af4",
+    "source": "invoice",
+    "invoiceId": "invoice-c255658e-2f91-4b43-a879-b5a4b93c2af4",
+    "direction": "in",
+    "person": "Rastgele Alfa 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000021",
+    "kind": "date",
+    "dueDate": "2026-04-08",
+    "dueText": "08.04.2026",
+    "amount": 1464.22,
+    "partial": true,
+    "days": -83,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-fab1db1c-ba73-4a6b-9e6e-1ba758f75196",
+    "source": "invoice",
+    "invoiceId": "invoice-fab1db1c-ba73-4a6b-9e6e-1ba758f75196",
+    "direction": "in",
+    "person": "Rastgele Gama 2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000022",
+    "kind": "date",
+    "dueDate": "2026-04-08",
+    "dueText": "08.04.2026",
+    "amount": 2670.54,
+    "partial": true,
+    "days": -83,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+    "source": "account",
+    "accountId": "account-3a2f0277-04b6-4e8d-ab3c-c2cfba6dadf8",
+    "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+    "direction": "in",
+    "person": "Rastgele Tedarik 2",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-03-29",
+    "dueText": "29.03.2026",
+    "amount": 2684.79,
+    "days": -93,
+    "state": "overdue",
+    "note": "Çek ciro edildi · No KH-6 · Ziraat · vade 28.03.2026",
+    "entryDate": "2026-03-29",
+    "entryAmount": 2684.79,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "4",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "kson:vadeTakip": [
+  {
+   "date": "2026-03-28",
+   "direction": "in",
+   "amount": 10.67,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-7 · Ziraat",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-149bef9d-70fe-4b71-9744-78b45bf165a0"
+   },
+   "days": -94,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-29",
+   "direction": "in",
+   "amount": 2684.79,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Rastgele Tedarik 2",
+   "phone": "",
+   "detail": "Çek ciro edildi · No KH-6 · Ziraat · vade 28.03.2026 · Kayıt 29.03.2026 · 2.684,79 TL",
+   "id": "account|aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "ref": {
+    "type": "account",
+    "id": "account-3a2f0277-04b6-4e8d-ab3c-c2cfba6dadf8",
+    "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d"
+   },
+   "days": -93,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-05",
+   "direction": "in",
+   "amount": 1091.82,
+   "source": "note",
+   "label": "Alınan senet · No KH-8 · Ziraat",
+   "party": "Rastgele Beta 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-1c379657-d5a5-48e2-84cf-7a1b9a6df82d"
+   },
+   "days": -86,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-08",
+   "direction": "in",
+   "amount": 1464.22,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000021 (kalan)",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 08.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-c255658e-2f91-4b43-a879-b5a4b93c2af4"
+   },
+   "days": -83,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-08",
+   "direction": "in",
+   "amount": 2670.54,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000022 (kalan)",
+   "party": "Rastgele Gama 2",
+   "phone": "",
+   "detail": "Fatura tarihi 08.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-fab1db1c-ba73-4a6b-9e6e-1ba758f75196"
+   },
+   "days": -83,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-11",
+   "direction": "in",
+   "amount": 817.99,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-10 · Ziraat",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-11b20442-8acc-45b0-980f-6604c91dc672"
+   },
+   "days": -80,
+   "state": "overdue"
+  }
+ ],
+ "kson:projeksiyon": [
+  {
+   "date": "2026-03-28",
+   "direction": "in",
+   "amount": 10.67,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-7 · Ziraat",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-149bef9d-70fe-4b71-9744-78b45bf165a0"
+   }
+  },
+  {
+   "date": "2026-03-29",
+   "direction": "in",
+   "amount": 2684.79,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Rastgele Tedarik 2",
+   "phone": "",
+   "detail": "Çek ciro edildi · No KH-6 · Ziraat · vade 28.03.2026 · Kayıt 29.03.2026 · 2.684,79 TL",
+   "id": "account|aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d",
+   "ref": {
+    "type": "account",
+    "id": "account-3a2f0277-04b6-4e8d-ab3c-c2cfba6dadf8",
+    "entryId": "aentry-18ddf6f8-b7c9-4e34-b8f4-1bbd74af8b1d"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -93
+   }
+  },
+  {
+   "date": "2026-04-05",
+   "direction": "in",
+   "amount": 1091.82,
+   "source": "note",
+   "label": "Alınan senet · No KH-8 · Ziraat",
+   "party": "Rastgele Beta 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-1c379657-d5a5-48e2-84cf-7a1b9a6df82d"
+   }
+  },
+  {
+   "date": "2026-04-08",
+   "direction": "in",
+   "amount": 1464.22,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000021 (kalan)",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "detail": "Fatura tarihi 08.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-c255658e-2f91-4b43-a879-b5a4b93c2af4"
+   }
+  },
+  {
+   "date": "2026-04-08",
+   "direction": "in",
+   "amount": 2670.54,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000022 (kalan)",
+   "party": "Rastgele Gama 2",
+   "phone": "",
+   "detail": "Fatura tarihi 08.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-fab1db1c-ba73-4a6b-9e6e-1ba758f75196"
+   }
+  },
+  {
+   "date": "2026-04-11",
+   "direction": "in",
+   "amount": 817.99,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-10 · Ziraat",
+   "party": "Rastgele Alfa 2",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-11b20442-8acc-45b0-980f-6604c91dc672"
+   }
+  }
+ ],
+ "kson:raporGenis": [
+  {
+   "cari": "Tablo Kişi 2-1",
+   "debit": 3765.48,
+   "credit": 0,
+   "keys": [
+    "T2/001"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-10",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "T2/010"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-11",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "T2/011"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-12",
+   "debit": 540.92,
+   "credit": 0,
+   "keys": [
+    "T2/012"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-13",
+   "debit": 69,
+   "credit": 0,
+   "keys": [
+    "T2/013"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-14",
+   "debit": 6,
+   "credit": 0,
+   "keys": [
+    "T2/014"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-15",
+   "debit": 85,
+   "credit": 0,
+   "keys": [
+    "T2/015"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-16",
+   "debit": 3617.13,
+   "credit": 0,
+   "keys": [
+    "T2/016"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17",
+   "debit": 3142.46,
+   "credit": 0,
+   "keys": [
+    "T2/023"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 24071063924)",
+   "debit": 3578.34,
+   "credit": 0,
+   "keys": [
+    "T2/017",
+    "T2/019"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 95564546330)",
+   "debit": 6080.94,
+   "credit": 0,
+   "keys": [
+    "T2/018"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-2",
+   "debit": 7276.35,
+   "credit": 0,
+   "keys": [
+    "T2/002"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-20",
+   "debit": 110,
+   "credit": 0,
+   "keys": [
+    "T2/022",
+    "T2/024",
+    "T2/021",
+    "T2/020"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25",
+   "debit": 66,
+   "credit": 0,
+   "keys": [
+    "T2/027"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 0208551240)",
+   "debit": 8028.4,
+   "credit": 0,
+   "keys": [
+    "T2/026"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 2656855052)",
+   "debit": 4174.13,
+   "credit": 0,
+   "keys": [
+    "T2/025"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-28",
+   "debit": 4167.44,
+   "credit": 0,
+   "keys": [
+    "T2/028",
+    "T2/029"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-3",
+   "debit": 5113.14,
+   "credit": 0,
+   "keys": [
+    "T2/003"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-30",
+   "debit": 63,
+   "credit": 0,
+   "keys": [
+    "T2/030"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-31",
+   "debit": 28,
+   "credit": 0,
+   "keys": [
+    "T2/031"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-32",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "satir:6a3670d6370dabc4"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-33",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "satir:ef1186120f9bce17"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-4",
+   "debit": 4261.62,
+   "credit": 0,
+   "keys": [
+    "T2/004"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-5",
+   "debit": 2024.39,
+   "credit": 0,
+   "keys": [
+    "T2/005"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-6",
+   "debit": 29,
+   "credit": 0,
+   "keys": [
+    "T2/006"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-7",
+   "debit": 3071.32,
+   "credit": 0,
+   "keys": [
+    "T2/007"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-8",
+   "debit": 3194.71,
+   "credit": 0,
+   "keys": [
+    "T2/008"
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-9",
+   "debit": 27,
+   "credit": 0,
+   "keys": [
+    "T2/009"
+   ]
+  }
+ ],
+ "kson:rapor": [
+  {
+   "cari": "Tablo Kişi 2-1",
+   "debit": 3765.48,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/001",
+     "borc": 3686.48,
+     "alacak": null,
+     "key": "T2/001"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/001",
+     "borc": 79,
+     "alacak": null,
+     "key": "T2/001"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-10",
+   "debit": 0,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/010",
+     "borc": 0,
+     "alacak": null,
+     "key": "T2/010"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-11",
+   "debit": 0,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/011",
+     "borc": 0,
+     "alacak": null,
+     "key": "T2/011"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-12",
+   "debit": 540.92,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Kira · T2/012",
+     "borc": 540.92,
+     "alacak": null,
+     "key": "T2/012"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-13",
+   "debit": 69,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Kira · T2/013",
+     "borc": 69,
+     "alacak": null,
+     "key": "T2/013"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-14",
+   "debit": 6,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/014",
+     "borc": 6,
+     "alacak": null,
+     "key": "T2/014"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-15",
+   "debit": 85,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/015",
+     "borc": 85,
+     "alacak": null,
+     "key": "T2/015"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-16",
+   "debit": 3617.13,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/016",
+     "borc": 3617.13,
+     "alacak": null,
+     "key": "T2/016"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17",
+   "debit": 3142.46,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/023",
+     "borc": 3142.46,
+     "alacak": null,
+     "key": "T2/023"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 24071063924)",
+   "debit": 3578.34,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/017",
+     "borc": 3517.34,
+     "alacak": null,
+     "key": "T2/017"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/019",
+     "borc": 1,
+     "alacak": null,
+     "key": "T2/019"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/017",
+     "borc": 60,
+     "alacak": null,
+     "key": "T2/017"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-17 (TC 95564546330)",
+   "debit": 6080.94,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/018",
+     "borc": 6080.94,
+     "alacak": null,
+     "key": "T2/018"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-2",
+   "debit": 7276.35,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 36,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 60,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/002",
+     "borc": 2324.1,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/002",
+     "borc": 4787.25,
+     "alacak": null,
+     "key": "T2/002"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/002",
+     "borc": 69,
+     "alacak": null,
+     "key": "T2/002"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-20",
+   "debit": 110,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/022",
+     "borc": 17,
+     "alacak": null,
+     "key": "T2/022"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/024",
+     "borc": 4,
+     "alacak": null,
+     "key": "T2/024"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/021",
+     "borc": 64,
+     "alacak": null,
+     "key": "T2/021"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · T2/020",
+     "borc": 25,
+     "alacak": null,
+     "key": "T2/020"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25",
+   "debit": 66,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/027",
+     "borc": 66,
+     "alacak": null,
+     "key": "T2/027"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 0208551240)",
+   "debit": 8028.4,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/026",
+     "borc": 8028.4,
+     "alacak": null,
+     "key": "T2/026"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-25 (VKN 2656855052)",
+   "debit": 4174.13,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/025",
+     "borc": 4174.13,
+     "alacak": null,
+     "key": "T2/025"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-28",
+   "debit": 4167.44,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/028",
+     "borc": 4155.44,
+     "alacak": null,
+     "key": "T2/028"
+    },
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/029",
+     "borc": 12,
+     "alacak": null,
+     "key": "T2/029"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-3",
+   "debit": 5113.14,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 5017.14,
+     "alacak": null,
+     "key": "T2/003"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 87,
+     "alacak": null,
+     "key": "T2/003"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/003",
+     "borc": 9,
+     "alacak": null,
+     "key": "T2/003"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-30",
+   "debit": 63,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/030",
+     "borc": 63,
+     "alacak": null,
+     "key": "T2/030"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-31",
+   "debit": 28,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · T2/031",
+     "borc": 28,
+     "alacak": null,
+     "key": "T2/031"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-4",
+   "debit": 4261.62,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 17,
+     "alacak": null,
+     "key": "T2/004"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 4166.62,
+     "alacak": null,
+     "key": "T2/004"
+    },
+    {
+     "kind": "borc",
+     "d": "2025 Aidat · T2/004",
+     "borc": 78,
+     "alacak": null,
+     "key": "T2/004"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-5",
+   "debit": 2024.39,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/005",
+     "borc": 2024.39,
+     "alacak": null,
+     "key": "T2/005"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-6",
+   "debit": 29,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/006",
+     "borc": 29,
+     "alacak": null,
+     "key": "T2/006"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-7",
+   "debit": 3071.32,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/007",
+     "borc": 2973.32,
+     "alacak": null,
+     "key": "T2/007"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · T2/007",
+     "borc": 98,
+     "alacak": null,
+     "key": "T2/007"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-8",
+   "debit": 3194.71,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Okul Servisi · T2/008",
+     "borc": 3194.71,
+     "alacak": null,
+     "key": "T2/008"
+    }
+   ]
+  },
+  {
+   "cari": "Tablo Kişi 2-9",
+   "debit": 27,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Borçlular · T2/009",
+     "borc": 27,
+     "alacak": null,
+     "key": "T2/009"
+    }
+   ]
+  }
+ ]
+}

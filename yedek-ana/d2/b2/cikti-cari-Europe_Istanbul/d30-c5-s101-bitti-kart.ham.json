@@ -1,0 +1,1363 @@
+{
+ "k1:cari:Q2:deleteBlock": "Bu carinin 1 cari hareketi, 1 stok hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Q4:deleteBlock": "Bu carinin 1 cari hareketi, 1 stok hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Q1:deleteBlock": "Bu carinin 2 cari hareketi, 1 stok hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Q3:deleteBlock": "Bu carinin 1 cari hareketi, 1 stok hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Q5:deleteBlock": "Bu carinin 3 cari hareketi, 1 stok hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Q6:deleteBlock": "Bu carinin 1 cari hareketi ve 1 stok hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Q7:deleteBlock": "Bu carinin 2 stok hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Q8a:deleteBlock": "Bu carinin 1 cari hareketi, 1 stok hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Q8b:deleteBlock": "Bu carinin 1 stok hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Q9:deleteBlock": "Bu carinin 2 stok hareketi ve 2 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:QR1:deleteBlock": "Bu carinin 2 cari hareketi ve 1 stok hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:QR2:deleteBlock": "Bu carinin 1 cari hareketi ve 1 stok hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:QR3:deleteBlock": "Bu carinin 1 cari hareketi, 1 stok hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:QR4:deleteBlock": "Bu carinin 1 cari hareketi ve 1 stok hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:QR5:deleteBlock": "Bu carinin 2 stok hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:QS:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:QSF": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:QSA": {
+  "open": 300,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-9e4cc500-6485-48dd-824d-87d53fee0493",
+   "kind": "purchase",
+   "kindLabel": "Alış Faturası",
+   "scenario": "expense_purchase",
+   "scenarioLabel": "Hizmet ve Gider Alışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "KH-A1",
+   "displayNo": "KH-A1",
+   "internalNumber": false,
+   "ettn": "ed002640-3665-4c12-ae4e-55c7287cd98d",
+   "issueDate": "2026-05-02",
+   "issueTime": "09:00",
+   "accountId": "account-52b57a0d-1efa-4212-91b0-d3975ec2aa68",
+   "accountName": "Çift Yönlü Kartlı",
+   "accountRef": "16",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 300,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 300,
+   "tryNet": 300,
+   "tryVat": 0,
+   "tryPayable": 300,
+   "dueDate": "2026-05-02",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-15T06:00:01.304Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 0,
+   "open": 300,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:kart:KQ2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 200,
+  "items": [
+   [
+    "2026-06-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-07-01",
+    null,
+    300,
+    100
+   ]
+  ]
+ },
+ "k1:kart:KQ4": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 100,
+  "items": [
+   [
+    "2026-06-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-07-01",
+    null,
+    300,
+    200
+   ]
+  ]
+ },
+ "k1:kart:KQ1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-06-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-07-01",
+    null,
+    300,
+    300
+   ]
+  ]
+ },
+ "k1:kart:KQ3": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-06-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-07-01",
+    null,
+    300,
+    300
+   ]
+  ]
+ },
+ "k1:kart:KQ5": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-06-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-07-01",
+    null,
+    300,
+    300
+   ]
+  ]
+ },
+ "k1:kart:KQ7": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-07-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KQ8": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-06-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-07-01",
+    null,
+    300,
+    300
+   ]
+  ]
+ },
+ "k1:kart:KQ8B": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-07-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KQ9A": {
+  "status": "active",
+  "closedAt": null,
+  "total": 400,
+  "remaining": 400,
+  "items": [
+   [
+    "2026-04-15",
+    null,
+    200,
+    0
+   ],
+   [
+    "2026-05-15",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KQ9B": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-07-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KQR3": {
+  "status": "active",
+  "closedAt": null,
+  "total": 200,
+  "remaining": 200,
+  "items": [
+   [
+    "2026-06-01",
+    null,
+    100,
+    0
+   ],
+   [
+    "2026-07-01",
+    null,
+    100,
+    0
+   ]
+  ]
+ },
+ "k1:takvim": [
+  {
+   "id": "plan|plan-568c3189-54fe-4e50-bcba-488efbb4aa69|item-fb08e0d3-23c3-440a-8a3a-05da9ee379a2",
+   "source": "plan",
+   "planId": "plan-568c3189-54fe-4e50-bcba-488efbb4aa69",
+   "itemId": "item-fb08e0d3-23c3-440a-8a3a-05da9ee379a2",
+   "person": "Aynı Kart",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-06-01",
+   "dueText": "01.06.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -14,
+   "state": "overdue",
+   "phone": "05550000008",
+   "accountId": "account-fefba5cf-49fc-459d-bd47-745be7f1ac26",
+   "accountRef": "9",
+   "refNo": "8"
+  },
+  {
+   "id": "plan|plan-6c687cfe-dff3-4626-a26c-bfb997cf92b0|item-58d2c33b-177a-45c5-ac3e-19657291ba1d",
+   "source": "plan",
+   "planId": "plan-6c687cfe-dff3-4626-a26c-bfb997cf92b0",
+   "itemId": "item-58d2c33b-177a-45c5-ac3e-19657291ba1d",
+   "person": "İki Taksitli",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-04-15",
+   "dueText": "15.04.2026",
+   "amount": 200,
+   "partial": false,
+   "days": -61,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-545d579f-5e59-47ce-ba80-e1e2d51eea89",
+   "accountRef": "10",
+   "refNo": "9"
+  },
+  {
+   "id": "plan|plan-6c687cfe-dff3-4626-a26c-bfb997cf92b0|item-45f2817f-e11d-4746-b923-4baeaf5df7a0",
+   "source": "plan",
+   "planId": "plan-6c687cfe-dff3-4626-a26c-bfb997cf92b0",
+   "itemId": "item-45f2817f-e11d-4746-b923-4baeaf5df7a0",
+   "person": "İki Taksitli",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "2. taksit",
+   "kind": "date",
+   "dueDate": "2026-05-15",
+   "dueText": "15.05.2026",
+   "amount": 200,
+   "partial": false,
+   "days": -31,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-545d579f-5e59-47ce-ba80-e1e2d51eea89",
+   "accountRef": "10",
+   "refNo": "9"
+  },
+  {
+   "id": "plan|plan-ce3dca10-e855-4f16-9e3e-c5007bb1ebe7|item-83c979b1-b2be-4041-b4e0-b8cf40ad0007",
+   "source": "plan",
+   "planId": "plan-ce3dca10-e855-4f16-9e3e-c5007bb1ebe7",
+   "itemId": "item-83c979b1-b2be-4041-b4e0-b8cf40ad0007",
+   "person": "İki Taksitli",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-06-01",
+   "dueText": "01.06.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -14,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-545d579f-5e59-47ce-ba80-e1e2d51eea89",
+   "accountRef": "10",
+   "refNo": "10"
+  },
+  {
+   "id": "plan|plan-ed8a733b-3aba-4fce-992d-22164e3149f9|item-2123c787-fa97-4e2c-b549-c12706a7c10b",
+   "source": "plan",
+   "planId": "plan-ed8a733b-3aba-4fce-992d-22164e3149f9",
+   "itemId": "item-2123c787-fa97-4e2c-b549-c12706a7c10b",
+   "person": "Elle Sınır",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-06-01",
+   "dueText": "01.06.2026",
+   "amount": 100,
+   "partial": false,
+   "days": -14,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-3754d55e-be57-43ed-809f-75459fc6c954",
+   "accountRef": "13",
+   "refNo": "11"
+  },
+  {
+   "id": "invoice|invoice-bd9d7ea0-4648-418a-b943-410aef45ab3c",
+   "source": "invoice",
+   "invoiceId": "invoice-bd9d7ea0-4648-418a-b943-410aef45ab3c",
+   "direction": "in",
+   "person": "Çift Yönlü Kartlı",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-05-01",
+   "dueText": "01.05.2026",
+   "amount": 300,
+   "partial": true,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-c322600f-8e4a-47d0-be5f-213a886efe3a",
+   "source": "account",
+   "accountId": "account-1a5a98ce-01c9-458d-9a76-df5fc468532e",
+   "entryId": "aentry-c322600f-8e4a-47d0-be5f-213a886efe3a",
+   "direction": "in",
+   "person": "Elle Bitti Yok",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-05-12",
+   "dueText": "12.05.2026",
+   "amount": 100,
+   "days": -34,
+   "state": "overdue",
+   "note": "qr1b",
+   "entryDate": "2026-05-12",
+   "entryAmount": 500,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "11",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-45d16c27-c7a6-4793-ad1c-1e3c1894323d",
+   "source": "account",
+   "accountId": "account-9aa790a1-3ef7-4ee8-baa4-af602a605fca",
+   "entryId": "aentry-45d16c27-c7a6-4793-ad1c-1e3c1894323d",
+   "direction": "in",
+   "person": "Elle Kısmi",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-05-05",
+   "dueText": "05.05.2026",
+   "amount": 200,
+   "days": -41,
+   "state": "overdue",
+   "note": "Stok satışı: Kâhin Malı 1 Adet × 600,00 TL",
+   "entryDate": "2026-05-05",
+   "entryAmount": 600,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "12",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-f0961cb0-33d0-464d-b541-a8c5b014972d",
+   "source": "account",
+   "accountId": "account-3c67ee4b-ff02-4985-b984-251e0ca93eab",
+   "entryId": "aentry-f0961cb0-33d0-464d-b541-a8c5b014972d",
+   "direction": "in",
+   "person": "Elle Sınır Aşan",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-05-05",
+   "dueText": "05.05.2026",
+   "amount": 200,
+   "days": -41,
+   "state": "overdue",
+   "note": "Stok satışı: Kâhin Malı 1 Adet × 600,00 TL",
+   "entryDate": "2026-05-05",
+   "entryAmount": 600,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "14",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-568c3189-54fe-4e50-bcba-488efbb4aa69|item-fb08e0d3-23c3-440a-8a3a-05da9ee379a2",
+    "source": "plan",
+    "planId": "plan-568c3189-54fe-4e50-bcba-488efbb4aa69",
+    "itemId": "item-fb08e0d3-23c3-440a-8a3a-05da9ee379a2",
+    "person": "Aynı Kart",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-06-01",
+    "dueText": "01.06.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -14,
+    "state": "overdue",
+    "phone": "05550000008",
+    "accountId": "account-fefba5cf-49fc-459d-bd47-745be7f1ac26",
+    "accountRef": "9",
+    "refNo": "8"
+   },
+   {
+    "id": "plan|plan-6c687cfe-dff3-4626-a26c-bfb997cf92b0|item-58d2c33b-177a-45c5-ac3e-19657291ba1d",
+    "source": "plan",
+    "planId": "plan-6c687cfe-dff3-4626-a26c-bfb997cf92b0",
+    "itemId": "item-58d2c33b-177a-45c5-ac3e-19657291ba1d",
+    "person": "İki Taksitli",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-04-15",
+    "dueText": "15.04.2026",
+    "amount": 200,
+    "partial": false,
+    "days": -61,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-545d579f-5e59-47ce-ba80-e1e2d51eea89",
+    "accountRef": "10",
+    "refNo": "9"
+   },
+   {
+    "id": "plan|plan-6c687cfe-dff3-4626-a26c-bfb997cf92b0|item-45f2817f-e11d-4746-b923-4baeaf5df7a0",
+    "source": "plan",
+    "planId": "plan-6c687cfe-dff3-4626-a26c-bfb997cf92b0",
+    "itemId": "item-45f2817f-e11d-4746-b923-4baeaf5df7a0",
+    "person": "İki Taksitli",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "2. taksit",
+    "kind": "date",
+    "dueDate": "2026-05-15",
+    "dueText": "15.05.2026",
+    "amount": 200,
+    "partial": false,
+    "days": -31,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-545d579f-5e59-47ce-ba80-e1e2d51eea89",
+    "accountRef": "10",
+    "refNo": "9"
+   },
+   {
+    "id": "plan|plan-ce3dca10-e855-4f16-9e3e-c5007bb1ebe7|item-83c979b1-b2be-4041-b4e0-b8cf40ad0007",
+    "source": "plan",
+    "planId": "plan-ce3dca10-e855-4f16-9e3e-c5007bb1ebe7",
+    "itemId": "item-83c979b1-b2be-4041-b4e0-b8cf40ad0007",
+    "person": "İki Taksitli",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-06-01",
+    "dueText": "01.06.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -14,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-545d579f-5e59-47ce-ba80-e1e2d51eea89",
+    "accountRef": "10",
+    "refNo": "10"
+   },
+   {
+    "id": "plan|plan-ed8a733b-3aba-4fce-992d-22164e3149f9|item-2123c787-fa97-4e2c-b549-c12706a7c10b",
+    "source": "plan",
+    "planId": "plan-ed8a733b-3aba-4fce-992d-22164e3149f9",
+    "itemId": "item-2123c787-fa97-4e2c-b549-c12706a7c10b",
+    "person": "Elle Sınır",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-06-01",
+    "dueText": "01.06.2026",
+    "amount": 100,
+    "partial": false,
+    "days": -14,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-3754d55e-be57-43ed-809f-75459fc6c954",
+    "accountRef": "13",
+    "refNo": "11"
+   },
+   {
+    "id": "invoice|invoice-bd9d7ea0-4648-418a-b943-410aef45ab3c",
+    "source": "invoice",
+    "invoiceId": "invoice-bd9d7ea0-4648-418a-b943-410aef45ab3c",
+    "direction": "in",
+    "person": "Çift Yönlü Kartlı",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-05-01",
+    "dueText": "01.05.2026",
+    "amount": 300,
+    "partial": true,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-c322600f-8e4a-47d0-be5f-213a886efe3a",
+    "source": "account",
+    "accountId": "account-1a5a98ce-01c9-458d-9a76-df5fc468532e",
+    "entryId": "aentry-c322600f-8e4a-47d0-be5f-213a886efe3a",
+    "direction": "in",
+    "person": "Elle Bitti Yok",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-05-12",
+    "dueText": "12.05.2026",
+    "amount": 100,
+    "days": -34,
+    "state": "overdue",
+    "note": "qr1b",
+    "entryDate": "2026-05-12",
+    "entryAmount": 500,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "11",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-45d16c27-c7a6-4793-ad1c-1e3c1894323d",
+    "source": "account",
+    "accountId": "account-9aa790a1-3ef7-4ee8-baa4-af602a605fca",
+    "entryId": "aentry-45d16c27-c7a6-4793-ad1c-1e3c1894323d",
+    "direction": "in",
+    "person": "Elle Kısmi",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-05-05",
+    "dueText": "05.05.2026",
+    "amount": 200,
+    "days": -41,
+    "state": "overdue",
+    "note": "Stok satışı: Kâhin Malı 1 Adet × 600,00 TL",
+    "entryDate": "2026-05-05",
+    "entryAmount": 600,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "12",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-f0961cb0-33d0-464d-b541-a8c5b014972d",
+    "source": "account",
+    "accountId": "account-3c67ee4b-ff02-4985-b984-251e0ca93eab",
+    "entryId": "aentry-f0961cb0-33d0-464d-b541-a8c5b014972d",
+    "direction": "in",
+    "person": "Elle Sınır Aşan",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-05-05",
+    "dueText": "05.05.2026",
+    "amount": 200,
+    "days": -41,
+    "state": "overdue",
+    "note": "Stok satışı: Kâhin Malı 1 Adet × 600,00 TL",
+    "entryDate": "2026-05-05",
+    "entryAmount": 600,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "14",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-04-15",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "İki Taksitli",
+   "ref": {
+    "type": "plan",
+    "id": "plan-6c687cfe-dff3-4626-a26c-bfb997cf92b0"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "9",
+   "accountId": "account-545d579f-5e59-47ce-ba80-e1e2d51eea89",
+   "accountName": "İki Taksitli",
+   "detail": "Kart 9",
+   "days": -61,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "Çift Yönlü Kartlı",
+   "phone": "",
+   "detail": "Fatura tarihi 01.05.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-bd9d7ea0-4648-418a-b943-410aef45ab3c"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-05-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Elle Kısmi",
+   "phone": "",
+   "detail": "Stok satışı: Kâhin Malı 1 Adet × 600,00 TL · Kayıt 05.05.2026 · 600,00 TL · kalan",
+   "id": "account|aentry-45d16c27-c7a6-4793-ad1c-1e3c1894323d",
+   "entryId": "aentry-45d16c27-c7a6-4793-ad1c-1e3c1894323d",
+   "ref": {
+    "type": "account",
+    "id": "account-9aa790a1-3ef7-4ee8-baa4-af602a605fca",
+    "entryId": "aentry-45d16c27-c7a6-4793-ad1c-1e3c1894323d"
+   },
+   "days": -41,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-05-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Elle Sınır Aşan",
+   "phone": "",
+   "detail": "Stok satışı: Kâhin Malı 1 Adet × 600,00 TL · Kayıt 05.05.2026 · 600,00 TL · kalan",
+   "id": "account|aentry-f0961cb0-33d0-464d-b541-a8c5b014972d",
+   "entryId": "aentry-f0961cb0-33d0-464d-b541-a8c5b014972d",
+   "ref": {
+    "type": "account",
+    "id": "account-3c67ee4b-ff02-4985-b984-251e0ca93eab",
+    "entryId": "aentry-f0961cb0-33d0-464d-b541-a8c5b014972d"
+   },
+   "days": -41,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-05-12",
+   "direction": "in",
+   "amount": 100,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Elle Bitti Yok",
+   "phone": "",
+   "detail": "qr1b · Kayıt 12.05.2026 · 500,00 TL · kalan",
+   "id": "account|aentry-c322600f-8e4a-47d0-be5f-213a886efe3a",
+   "entryId": "aentry-c322600f-8e4a-47d0-be5f-213a886efe3a",
+   "ref": {
+    "type": "account",
+    "id": "account-1a5a98ce-01c9-458d-9a76-df5fc468532e",
+    "entryId": "aentry-c322600f-8e4a-47d0-be5f-213a886efe3a"
+   },
+   "days": -34,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-05-15",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "İki Taksitli",
+   "ref": {
+    "type": "plan",
+    "id": "plan-6c687cfe-dff3-4626-a26c-bfb997cf92b0"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "9",
+   "accountId": "account-545d579f-5e59-47ce-ba80-e1e2d51eea89",
+   "accountName": "İki Taksitli",
+   "detail": "Kart 9",
+   "days": -31,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Aynı Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-568c3189-54fe-4e50-bcba-488efbb4aa69"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "05550000008",
+   "refNo": "8",
+   "accountId": "account-fefba5cf-49fc-459d-bd47-745be7f1ac26",
+   "accountName": "Aynı Kart",
+   "detail": "Kart 8",
+   "days": -14,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Elle Sınır",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ed8a733b-3aba-4fce-992d-22164e3149f9"
+   },
+   "seq": 1,
+   "fullAmount": 100,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-3754d55e-be57-43ed-809f-75459fc6c954",
+   "accountName": "Elle Sınır",
+   "detail": "Kart 11",
+   "days": -14,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "İki Taksitli",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ce3dca10-e855-4f16-9e3e-c5007bb1ebe7"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "10",
+   "accountId": "account-545d579f-5e59-47ce-ba80-e1e2d51eea89",
+   "accountName": "İki Taksitli",
+   "detail": "Kart 10",
+   "days": -14,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-30",
+   "direction": "in",
+   "amount": 100,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ayrışan Kart",
+   "phone": "",
+   "detail": "q5x · Kayıt 06.05.2026 · 500,00 TL · kalan",
+   "id": "account|aentry-c90a1086-021d-45b5-8b68-54333cbb9bb1",
+   "entryId": "aentry-c90a1086-021d-45b5-8b68-54333cbb9bb1",
+   "ref": {
+    "type": "account",
+    "id": "account-587579c3-6b25-4315-a663-be6999539064",
+    "entryId": "aentry-c90a1086-021d-45b5-8b68-54333cbb9bb1"
+   },
+   "days": 15,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Aşmayan Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-75e0fbc7-b06f-423f-872d-bb72c5c9fdb2"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-20afa85c-d368-4645-b204-9d5acd207a3d",
+   "accountName": "Aşmayan Taksit",
+   "detail": "Kart 2",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Aynı Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-568c3189-54fe-4e50-bcba-488efbb4aa69"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "05550000008",
+   "refNo": "8",
+   "accountId": "account-fefba5cf-49fc-459d-bd47-745be7f1ac26",
+   "accountName": "Aynı Kart",
+   "detail": "Kart 8",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Elle Sınır",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ed8a733b-3aba-4fce-992d-22164e3149f9"
+   },
+   "seq": 2,
+   "fullAmount": 100,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-3754d55e-be57-43ed-809f-75459fc6c954",
+   "accountName": "Elle Sınır",
+   "detail": "Kart 11",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "İki Taksitli",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ce3dca10-e855-4f16-9e3e-c5007bb1ebe7"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "10",
+   "accountId": "account-545d579f-5e59-47ce-ba80-e1e2d51eea89",
+   "accountName": "İki Taksitli",
+   "detail": "Kart 10",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Kısmi Bitti",
+   "ref": {
+    "type": "plan",
+    "id": "plan-8d9a38a3-d6f5-4c2c-962d-7592b5d72bca"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-3a267b08-5ef0-474c-804a-266fe89c45e4",
+   "accountName": "Kısmi Bitti",
+   "detail": "Kart 1",
+   "days": 16,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-06-30",
+   "direction": "in",
+   "amount": 100,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ayrışan Kart",
+   "phone": "",
+   "detail": "q5x · Kayıt 06.05.2026 · 500,00 TL · kalan",
+   "id": "account|aentry-c90a1086-021d-45b5-8b68-54333cbb9bb1",
+   "entryId": "aentry-c90a1086-021d-45b5-8b68-54333cbb9bb1",
+   "ref": {
+    "type": "account",
+    "id": "account-587579c3-6b25-4315-a663-be6999539064",
+    "entryId": "aentry-c90a1086-021d-45b5-8b68-54333cbb9bb1"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 15
+   },
+   "balance": 10200
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Aynı Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-568c3189-54fe-4e50-bcba-488efbb4aa69"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "05550000008",
+   "refNo": "8",
+   "accountId": "account-fefba5cf-49fc-459d-bd47-745be7f1ac26",
+   "accountName": "Aynı Kart",
+   "balance": 10500
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "İki Taksitli",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ce3dca10-e855-4f16-9e3e-c5007bb1ebe7"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "10",
+   "accountId": "account-545d579f-5e59-47ce-ba80-e1e2d51eea89",
+   "accountName": "İki Taksitli",
+   "balance": 10800
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Elle Sınır",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ed8a733b-3aba-4fce-992d-22164e3149f9"
+   },
+   "seq": 2,
+   "fullAmount": 100,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-3754d55e-be57-43ed-809f-75459fc6c954",
+   "accountName": "Elle Sınır",
+   "balance": 10900
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Kısmi Bitti",
+   "ref": {
+    "type": "plan",
+    "id": "plan-8d9a38a3-d6f5-4c2c-962d-7592b5d72bca"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-3a267b08-5ef0-474c-804a-266fe89c45e4",
+   "accountName": "Kısmi Bitti",
+   "balance": 11100
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Aşmayan Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-75e0fbc7-b06f-423f-872d-bb72c5c9fdb2"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-20afa85c-d368-4645-b204-9d5acd207a3d",
+   "accountName": "Aşmayan Taksit",
+   "balance": 11200
+  },
+  {
+   "date": "2026-04-15",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "İki Taksitli",
+   "ref": {
+    "type": "plan",
+    "id": "plan-6c687cfe-dff3-4626-a26c-bfb997cf92b0"
+   },
+   "seq": 1,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "9",
+   "accountId": "account-545d579f-5e59-47ce-ba80-e1e2d51eea89",
+   "accountName": "İki Taksitli"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "Çift Yönlü Kartlı",
+   "phone": "",
+   "detail": "Fatura tarihi 01.05.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-bd9d7ea0-4648-418a-b943-410aef45ab3c"
+   }
+  },
+  {
+   "date": "2026-05-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Elle Kısmi",
+   "phone": "",
+   "detail": "Stok satışı: Kâhin Malı 1 Adet × 600,00 TL · Kayıt 05.05.2026 · 600,00 TL · kalan",
+   "id": "account|aentry-45d16c27-c7a6-4793-ad1c-1e3c1894323d",
+   "entryId": "aentry-45d16c27-c7a6-4793-ad1c-1e3c1894323d",
+   "ref": {
+    "type": "account",
+    "id": "account-9aa790a1-3ef7-4ee8-baa4-af602a605fca",
+    "entryId": "aentry-45d16c27-c7a6-4793-ad1c-1e3c1894323d"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -41
+   }
+  },
+  {
+   "date": "2026-05-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Elle Sınır Aşan",
+   "phone": "",
+   "detail": "Stok satışı: Kâhin Malı 1 Adet × 600,00 TL · Kayıt 05.05.2026 · 600,00 TL · kalan",
+   "id": "account|aentry-f0961cb0-33d0-464d-b541-a8c5b014972d",
+   "entryId": "aentry-f0961cb0-33d0-464d-b541-a8c5b014972d",
+   "ref": {
+    "type": "account",
+    "id": "account-3c67ee4b-ff02-4985-b984-251e0ca93eab",
+    "entryId": "aentry-f0961cb0-33d0-464d-b541-a8c5b014972d"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -41
+   }
+  },
+  {
+   "date": "2026-05-12",
+   "direction": "in",
+   "amount": 100,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Elle Bitti Yok",
+   "phone": "",
+   "detail": "qr1b · Kayıt 12.05.2026 · 500,00 TL · kalan",
+   "id": "account|aentry-c322600f-8e4a-47d0-be5f-213a886efe3a",
+   "entryId": "aentry-c322600f-8e4a-47d0-be5f-213a886efe3a",
+   "ref": {
+    "type": "account",
+    "id": "account-1a5a98ce-01c9-458d-9a76-df5fc468532e",
+    "entryId": "aentry-c322600f-8e4a-47d0-be5f-213a886efe3a"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -34
+   }
+  },
+  {
+   "date": "2026-05-15",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "İki Taksitli",
+   "ref": {
+    "type": "plan",
+    "id": "plan-6c687cfe-dff3-4626-a26c-bfb997cf92b0"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "9",
+   "accountId": "account-545d579f-5e59-47ce-ba80-e1e2d51eea89",
+   "accountName": "İki Taksitli"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Aynı Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-568c3189-54fe-4e50-bcba-488efbb4aa69"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "05550000008",
+   "refNo": "8",
+   "accountId": "account-fefba5cf-49fc-459d-bd47-745be7f1ac26",
+   "accountName": "Aynı Kart"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "İki Taksitli",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ce3dca10-e855-4f16-9e3e-c5007bb1ebe7"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "10",
+   "accountId": "account-545d579f-5e59-47ce-ba80-e1e2d51eea89",
+   "accountName": "İki Taksitli"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Elle Sınır",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ed8a733b-3aba-4fce-992d-22164e3149f9"
+   },
+   "seq": 1,
+   "fullAmount": 100,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-3754d55e-be57-43ed-809f-75459fc6c954",
+   "accountName": "Elle Sınır"
+  }
+ ]
+}

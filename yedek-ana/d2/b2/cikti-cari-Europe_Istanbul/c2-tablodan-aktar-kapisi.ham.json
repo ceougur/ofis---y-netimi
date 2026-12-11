@@ -1,0 +1,652 @@
+{
+ "tablo:t:onizleme": [
+  {
+   "key": "satir:9c638d876e47cf0c",
+   "tab": "Taksitler",
+   "name": "Ayşe Kara",
+   "caseNo": "M-1",
+   "phone": "",
+   "shape": "series",
+   "total": 3000,
+   "paid": 0,
+   "programPaid": 0,
+   "paymentCount": 0,
+   "accountMoved": 0,
+   "accountMoveCount": 0,
+   "accountKept": 0,
+   "cover": false,
+   "remaining": 3000,
+   "groupName": "Taksitler",
+   "subgroupName": "",
+   "account": "new",
+   "accountName": "",
+   "linkPlanId": "",
+   "linkPlanName": "",
+   "status": "ready",
+   "selectable": true,
+   "selected": true
+  },
+  {
+   "key": "satir:eb7ce21084d08a4e",
+   "tab": "Taksitler",
+   "name": "Burak Ak",
+   "caseNo": "M-2",
+   "phone": "",
+   "shape": "series",
+   "total": 1000,
+   "paid": 0,
+   "programPaid": 0,
+   "paymentCount": 0,
+   "accountMoved": 0,
+   "accountMoveCount": 0,
+   "accountKept": 0,
+   "cover": false,
+   "remaining": 1000,
+   "groupName": "Taksitler",
+   "subgroupName": "",
+   "account": "new",
+   "accountName": "",
+   "linkPlanId": "",
+   "linkPlanName": "",
+   "status": "ready",
+   "selectable": true,
+   "selected": true
+  }
+ ],
+ "k1:cari:A:deleteBlock": "Bu carinin 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:B:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:takvim": [
+  {
+   "id": "plan|plan-f73ce475-571f-437b-8613-e794df49ef88|item-7852a666-0727-4087-ae91-805827a75ec7",
+   "source": "plan",
+   "planId": "plan-f73ce475-571f-437b-8613-e794df49ef88",
+   "itemId": "item-7852a666-0727-4087-ae91-805827a75ec7",
+   "person": "Ayşe Kara",
+   "caseNo": "Taksitler",
+   "caseKey": "satir:9c638d876e47cf0c",
+   "caseSource": "dataset://ofis",
+   "caseTitle": "Ayşe Kara",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-06-20",
+   "dueText": "20.06.2026",
+   "amount": 600,
+   "partial": true,
+   "days": 5,
+   "state": "upcoming",
+   "phone": "",
+   "accountId": "account-2a26835d-4b9d-4d23-bdd8-57c6ae311b53",
+   "accountRef": "1",
+   "refNo": "M-1"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-f73ce475-571f-437b-8613-e794df49ef88|item-7852a666-0727-4087-ae91-805827a75ec7",
+    "source": "plan",
+    "planId": "plan-f73ce475-571f-437b-8613-e794df49ef88",
+    "itemId": "item-7852a666-0727-4087-ae91-805827a75ec7",
+    "person": "Ayşe Kara",
+    "caseNo": "Taksitler",
+    "caseKey": "satir:9c638d876e47cf0c",
+    "caseSource": "dataset://ofis",
+    "caseTitle": "Ayşe Kara",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-06-20",
+    "dueText": "20.06.2026",
+    "amount": 600,
+    "partial": true,
+    "days": 5,
+    "state": "upcoming",
+    "phone": "",
+    "accountId": "account-2a26835d-4b9d-4d23-bdd8-57c6ae311b53",
+    "accountRef": "1",
+    "refNo": "M-1"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-06-20",
+   "direction": "in",
+   "amount": 600,
+   "source": "plan",
+   "label": "1. taksit (kalan)",
+   "party": "Ayşe Kara",
+   "ref": {
+    "type": "plan",
+    "id": "plan-f73ce475-571f-437b-8613-e794df49ef88"
+   },
+   "seq": 1,
+   "fullAmount": 1000,
+   "partial": true,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-2a26835d-4b9d-4d23-bdd8-57c6ae311b53",
+   "accountName": "Ayşe Kara",
+   "detail": "Kart M-1",
+   "days": 5,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-20",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ayşe Kara",
+   "ref": {
+    "type": "plan",
+    "id": "plan-f73ce475-571f-437b-8613-e794df49ef88"
+   },
+   "seq": 2,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-2a26835d-4b9d-4d23-bdd8-57c6ae311b53",
+   "accountName": "Ayşe Kara",
+   "detail": "Kart M-1",
+   "days": 35,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-20",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Ayşe Kara",
+   "ref": {
+    "type": "plan",
+    "id": "plan-f73ce475-571f-437b-8613-e794df49ef88"
+   },
+   "seq": 3,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-2a26835d-4b9d-4d23-bdd8-57c6ae311b53",
+   "accountName": "Ayşe Kara",
+   "detail": "Kart M-1",
+   "days": 66,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-06-20",
+   "direction": "in",
+   "amount": 600,
+   "source": "plan",
+   "label": "1. taksit (kalan)",
+   "party": "Ayşe Kara",
+   "ref": {
+    "type": "plan",
+    "id": "plan-f73ce475-571f-437b-8613-e794df49ef88"
+   },
+   "seq": 1,
+   "fullAmount": 1000,
+   "partial": true,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-2a26835d-4b9d-4d23-bdd8-57c6ae311b53",
+   "accountName": "Ayşe Kara",
+   "balance": 1200
+  }
+ ],
+ "k1:raporGenis": [
+  {
+   "cari": "Ayşe Kara",
+   "debit": 0,
+   "credit": 400,
+   "keys": [
+    "satir:9c638d876e47cf0c"
+   ]
+  },
+  {
+   "cari": "Burak Ak",
+   "debit": 0,
+   "credit": 200,
+   "keys": [
+    "satir:eb7ce21084d08a4e"
+   ]
+  }
+ ],
+ "k1:rapor": [
+  {
+   "cari": "Ayşe Kara",
+   "debit": 0,
+   "credit": 400,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat · ta",
+     "borc": null,
+     "alacak": 400,
+     "key": "satir:9c638d876e47cf0c"
+    }
+   ]
+  },
+  {
+   "cari": "Burak Ak",
+   "debit": 0,
+   "credit": 200,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat · tb",
+     "borc": null,
+     "alacak": 200,
+     "key": "satir:eb7ce21084d08a4e"
+    }
+   ]
+  }
+ ],
+ "k1:not:M-1": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k1:not:M-2": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k2:cari:A:deleteBlock": "Bu carinin 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:B:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k2:takvim": [
+  {
+   "id": "plan|plan-f73ce475-571f-437b-8613-e794df49ef88|item-7852a666-0727-4087-ae91-805827a75ec7",
+   "source": "plan",
+   "planId": "plan-f73ce475-571f-437b-8613-e794df49ef88",
+   "itemId": "item-7852a666-0727-4087-ae91-805827a75ec7",
+   "person": "Ayşe Kara",
+   "caseNo": "Taksitler",
+   "caseKey": "satir:9c638d876e47cf0c",
+   "caseSource": "dataset://ofis",
+   "caseTitle": "Ayşe Kara",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-06-20",
+   "dueText": "20.06.2026",
+   "amount": 600,
+   "partial": true,
+   "days": 5,
+   "state": "upcoming",
+   "phone": "",
+   "accountId": "account-2a26835d-4b9d-4d23-bdd8-57c6ae311b53",
+   "accountRef": "1",
+   "refNo": "M-1"
+  }
+ ],
+ "k2:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-f73ce475-571f-437b-8613-e794df49ef88|item-7852a666-0727-4087-ae91-805827a75ec7",
+    "source": "plan",
+    "planId": "plan-f73ce475-571f-437b-8613-e794df49ef88",
+    "itemId": "item-7852a666-0727-4087-ae91-805827a75ec7",
+    "person": "Ayşe Kara",
+    "caseNo": "Taksitler",
+    "caseKey": "satir:9c638d876e47cf0c",
+    "caseSource": "dataset://ofis",
+    "caseTitle": "Ayşe Kara",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-06-20",
+    "dueText": "20.06.2026",
+    "amount": 600,
+    "partial": true,
+    "days": 5,
+    "state": "upcoming",
+    "phone": "",
+    "accountId": "account-2a26835d-4b9d-4d23-bdd8-57c6ae311b53",
+    "accountRef": "1",
+    "refNo": "M-1"
+   }
+  ],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [
+  {
+   "date": "2026-06-20",
+   "direction": "in",
+   "amount": 600,
+   "source": "plan",
+   "label": "1. taksit (kalan)",
+   "party": "Ayşe Kara",
+   "ref": {
+    "type": "plan",
+    "id": "plan-f73ce475-571f-437b-8613-e794df49ef88"
+   },
+   "seq": 1,
+   "fullAmount": 1000,
+   "partial": true,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-2a26835d-4b9d-4d23-bdd8-57c6ae311b53",
+   "accountName": "Ayşe Kara",
+   "detail": "Kart M-1",
+   "days": 5,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-20",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ayşe Kara",
+   "ref": {
+    "type": "plan",
+    "id": "plan-f73ce475-571f-437b-8613-e794df49ef88"
+   },
+   "seq": 2,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-2a26835d-4b9d-4d23-bdd8-57c6ae311b53",
+   "accountName": "Ayşe Kara",
+   "detail": "Kart M-1",
+   "days": 35,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-20",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Ayşe Kara",
+   "ref": {
+    "type": "plan",
+    "id": "plan-f73ce475-571f-437b-8613-e794df49ef88"
+   },
+   "seq": 3,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-2a26835d-4b9d-4d23-bdd8-57c6ae311b53",
+   "accountName": "Ayşe Kara",
+   "detail": "Kart M-1",
+   "days": 66,
+   "state": "upcoming"
+  }
+ ],
+ "k2:projeksiyon": [
+  {
+   "date": "2026-06-20",
+   "direction": "in",
+   "amount": 600,
+   "source": "plan",
+   "label": "1. taksit (kalan)",
+   "party": "Ayşe Kara",
+   "ref": {
+    "type": "plan",
+    "id": "plan-f73ce475-571f-437b-8613-e794df49ef88"
+   },
+   "seq": 1,
+   "fullAmount": 1000,
+   "partial": true,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-2a26835d-4b9d-4d23-bdd8-57c6ae311b53",
+   "accountName": "Ayşe Kara",
+   "balance": 1200
+  }
+ ],
+ "k2:raporGenis": [
+  {
+   "cari": "Ayşe Kara",
+   "debit": 0,
+   "credit": 400,
+   "keys": [
+    "satir:9c638d876e47cf0c"
+   ]
+  },
+  {
+   "cari": "Burak Ak",
+   "debit": 0,
+   "credit": 200,
+   "keys": [
+    "satir:eb7ce21084d08a4e"
+   ]
+  }
+ ],
+ "k2:rapor": [
+  {
+   "cari": "Ayşe Kara",
+   "debit": 0,
+   "credit": 400,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat · ta",
+     "borc": null,
+     "alacak": 400,
+     "key": "satir:9c638d876e47cf0c"
+    }
+   ]
+  },
+  {
+   "cari": "Burak Ak",
+   "debit": 0,
+   "credit": 200,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat · tb",
+     "borc": null,
+     "alacak": 200,
+     "key": "satir:eb7ce21084d08a4e"
+    }
+   ]
+  }
+ ],
+ "k2:not:M-1": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k2:not:M-2": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k3:cari:A:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:B:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k3:takvim": [],
+ "k3:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k3:vadeTakip": [],
+ "k3:projeksiyon": [],
+ "k3:raporGenis": [
+  {
+   "cari": "Ayşe Kara",
+   "debit": 0,
+   "credit": 400,
+   "keys": [
+    "satir:9c638d876e47cf0c"
+   ]
+  },
+  {
+   "cari": "Burak Ak",
+   "debit": 0,
+   "credit": 200,
+   "keys": [
+    "satir:eb7ce21084d08a4e"
+   ]
+  }
+ ],
+ "k3:rapor": [
+  {
+   "cari": "Ayşe Kara",
+   "debit": 0,
+   "credit": 400,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat · ta",
+     "borc": null,
+     "alacak": 400,
+     "key": "satir:9c638d876e47cf0c"
+    }
+   ]
+  },
+  {
+   "cari": "Burak Ak",
+   "debit": 0,
+   "credit": 200,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat · tb",
+     "borc": null,
+     "alacak": 200,
+     "key": "satir:eb7ce21084d08a4e"
+    }
+   ]
+  }
+ ],
+ "k3:not:M-1": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k3:not:M-2": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k4:cari:A:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k4:cari:B:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k4:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k4:takvim": [],
+ "k4:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k4:vadeTakip": [],
+ "k4:projeksiyon": [],
+ "k4:raporGenis": [
+  {
+   "cari": "Ayşe Kara",
+   "debit": 0,
+   "credit": 400,
+   "keys": [
+    "satir:9c638d876e47cf0c"
+   ]
+  },
+  {
+   "cari": "Burak Ak",
+   "debit": 0,
+   "credit": 200,
+   "keys": [
+    "satir:eb7ce21084d08a4e"
+   ]
+  }
+ ],
+ "k4:rapor": [
+  {
+   "cari": "Ayşe Kara",
+   "debit": 0,
+   "credit": 400,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat · ta",
+     "borc": null,
+     "alacak": 400,
+     "key": "satir:9c638d876e47cf0c"
+    }
+   ]
+  },
+  {
+   "cari": "Burak Ak",
+   "debit": 0,
+   "credit": 200,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat · tb",
+     "borc": null,
+     "alacak": 200,
+     "key": "satir:eb7ce21084d08a4e"
+    }
+   ]
+  }
+ ],
+ "k4:not:M-1": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k4:not:M-2": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı, 3. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ]
+}

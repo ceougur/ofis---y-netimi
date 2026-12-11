@@ -1,0 +1,1159 @@
+{
+ "toplam": 173,
+ "farklar": [],
+ "bilinen": [
+  {
+   "anahtar": "adim:ky1:durum",
+   "beklenen": "ok",
+   "program": "program özelliği yok — Gider Ödemesi (GÖ)",
+   "etiket": "PLAN",
+   "kural": "adım kabul edilir",
+   "sinif": "BİLİNEN",
+   "go": "GÖ adımı ky1 programa gönderilmedi",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "adim:ky1:yazilamayan:l1o",
+   "beklenen": "kilit",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§47 Y35-6 (a) S-PG-5 = A: kilitli dönemdeki ödeme — yazılamayanlar listesinde",
+   "sinif": "BİLİNEN",
+   "go": "GÖ adımı ky1 programa gönderilmedi",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "adim:ky1:yazilan",
+   "beklenen": [],
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§47 Y35-6 S-PG-5 / S-PG-6 = A: Karşılığını Yaz — yazılabilenler tek adımda (ödemenin tarihiyle, Verilen Avans kaleminin kalanı)",
+   "sinif": "BİLİNEN",
+   "go": "GÖ adımı ky1 programa gönderilmedi",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "adim:ky2:durum",
+   "beklenen": "ok",
+   "program": "program özelliği yok — Gider Ödemesi (GÖ)",
+   "etiket": "PLAN",
+   "kural": "adım kabul edilir",
+   "sinif": "BİLİNEN",
+   "go": "GÖ adımı ky2 programa gönderilmedi",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "adim:ky2:yazilamayan:l1o",
+   "beklenen": "kilit",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§47 Y35-6 (a) S-PG-5 = A: kilitli dönemdeki ödeme — yazılamayanlar listesinde",
+   "sinif": "BİLİNEN",
+   "go": "GÖ adımı ky2 programa gönderilmedi",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "adim:ky2:yazilan",
+   "beklenen": [
+    "a1o",
+    "a2o",
+    "a3o"
+   ],
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§47 Y35-6 S-PG-5 / S-PG-6 = A: Karşılığını Yaz — yazılabilenler tek adımda (ödemenin tarihiyle, Verilen Avans kaleminin kalanı)",
+   "sinif": "BİLİNEN",
+   "go": "GÖ adımı ky2 programa gönderilmedi",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "adim:ky3:durum",
+   "beklenen": "ok",
+   "program": "program özelliği yok — Gider Ödemesi (GÖ)",
+   "etiket": "PLAN",
+   "kural": "adım kabul edilir",
+   "sinif": "BİLİNEN",
+   "go": "GÖ adımı ky3 programa gönderilmedi",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "adim:ky3:yazilan",
+   "beklenen": [
+    "l1o"
+   ],
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§47 Y35-6 S-PG-5 / S-PG-6 = A: Karşılığını Yaz — yazılabilenler tek adımda (ödemenin tarihiyle, Verilen Avans kaleminin kalanı)",
+   "sinif": "BİLİNEN",
+   "go": "GÖ adımı ky3 programa gönderilmedi",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "adim:xo:durum",
+   "beklenen": "ok",
+   "program": "program özelliği yok — Gider Ödemesi (GÖ)",
+   "etiket": "PLAN",
+   "kural": "adım kabul edilir",
+   "sinif": "BİLİNEN",
+   "go": "GÖ adımı xo programa gönderilmedi",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k0:cari:X1:bakiye",
+   "beklenen": 0,
+   "program": -300000,
+   "etiket": "PLAN",
+   "kural": "B1.1/B2.7 bakiye = borçlar − alacaklar",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k0:hareket:xa:kalan",
+   "beklenen": 0,
+   "program": 300000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k0:kasa",
+   "beklenen": -4150000,
+   "program": -2950000,
+   "etiket": "KULLANICI",
+   "kural": "B1.2 Kasa değişmez / tahsilatlar Kasa'da",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k0:kasaRapor:cikis",
+   "beklenen": 4150000,
+   "program": 2950000,
+   "etiket": "KULLANICI",
+   "kural": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k0:projeksiyon:cari",
+   "beklenen": 5,
+   "program": 6,
+   "etiket": "YAYGIN",
+   "kural": "KS10 madde 11: Nakit Akış Projeksiyonu cari vadeli kalemleri KATAR (2.4.5 BİLİNEN SINIR kapandı) — kalem sayısı",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k0:projeksiyon:cariToplam:X1",
+   "beklenen": 0,
+   "program": -300000,
+   "etiket": "YAYGIN",
+   "kural": "KS10 'bir kez': carinin projeksiyon satırlarının işaretli toplamı = vadeli kalemlerinin toplamı (Faturasız Cari Alacağı ile çift sayım yok) — KARAR GEREKİR K-P2",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k0:projeksiyon:hareket:xa",
+   "beklenen": "yok",
+   "program": {
+    "amount": 300000,
+    "date": "2026-10-01",
+    "direction": "out"
+   },
+   "etiket": "BAŞ MİMAR",
+   "kural": "KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k0:projeksiyon:hareket:xo",
+   "beklenen": "yok",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Nakit Akış Projeksiyonu (KS10 penceresi, gecikenler dahil — K-P1)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k0:takvim:cariKalemSayisi",
+   "beklenen": 5,
+   "program": 6,
+   "etiket": "BAŞ MİMAR",
+   "kural": "K6.3 takvimdeki cari kalemlerinin sayısı",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k0:takvim:hareket:a1o",
+   "beklenen": {
+    "amount": 900000,
+    "cari": "A1",
+    "days": -22,
+    "direction": "in",
+    "dueDate": "2026-11-10",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Aslı Tek Kalem",
+    "state": "overdue"
+   },
+   "program": {
+    "amount": 900000,
+    "cari": "A1",
+    "days": -22,
+    "direction": "in",
+    "dueDate": "2026-11-10",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Aslı Tek Kalem",
+    "state": "overdue"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k0:takvim:hareket:a2o",
+   "beklenen": {
+    "amount": 500000,
+    "cari": "A2",
+    "days": -22,
+    "direction": "in",
+    "dueDate": "2026-11-10",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Ayla Kısmi Kapanmış",
+    "state": "overdue"
+   },
+   "program": {
+    "amount": 500000,
+    "cari": "A2",
+    "days": -22,
+    "direction": "in",
+    "dueDate": "2026-11-10",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Ayla Kısmi Kapanmış",
+    "state": "overdue"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k0:takvim:hareket:a3o",
+   "beklenen": {
+    "amount": 200000,
+    "cari": "A3",
+    "days": -27,
+    "direction": "in",
+    "dueDate": "2026-11-05",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Ahmet Toplu",
+    "state": "overdue"
+   },
+   "program": {
+    "amount": 200000,
+    "cari": "A3",
+    "days": -27,
+    "direction": "in",
+    "dueDate": "2026-11-05",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Ahmet Toplu",
+    "state": "overdue"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k0:takvim:hareket:l1o",
+   "beklenen": {
+    "amount": 900000,
+    "cari": "L1",
+    "days": -47,
+    "direction": "in",
+    "dueDate": "2026-10-16",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Leyla Kilitli",
+    "state": "overdue"
+   },
+   "program": {
+    "amount": 900000,
+    "cari": "L1",
+    "days": -47,
+    "direction": "in",
+    "dueDate": "2026-10-16",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Leyla Kilitli",
+    "state": "overdue"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k0:takvim:hareket:xa",
+   "beklenen": "yok",
+   "program": {
+    "amount": 300000,
+    "cari": "X1",
+    "days": -62,
+    "direction": "out",
+    "dueDate": "2026-10-01",
+    "label": "Ödenecek Borç",
+    "person": "Xenia Taşıma Açık",
+    "state": "overdue"
+   },
+   "etiket": "BAŞ MİMAR",
+   "kural": "K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün · C16.1 S91 A: vadesiz kayıt kayıt gününde vadeli kalem (gün = kayıt günü)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k0:takvim:hareket:xo",
+   "beklenen": "yok",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k0:vadeTakip:hareket:xa",
+   "beklenen": "yok",
+   "program": {
+    "amount": 300000,
+    "date": "2026-10-01",
+    "direction": "out"
+   },
+   "etiket": "BAŞ MİMAR",
+   "kural": "K6.3 kalem olmayan kayıt Vade Takip'te yok",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k0:vadeTakip:hareket:xo",
+   "beklenen": "yok",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Vade Takip aynı kalem",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:cari:A1:bakiye",
+   "beklenen": 0,
+   "program": 900000,
+   "etiket": "PLAN",
+   "kural": "B1.1/B2.7 bakiye = borçlar − alacaklar",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:cari:A1:gecikmis",
+   "beklenen": 0,
+   "program": 900000,
+   "etiket": "KULLANICI",
+   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:cari:A2:bakiye",
+   "beklenen": 0,
+   "program": 500000,
+   "etiket": "PLAN",
+   "kural": "B1.1/B2.7 bakiye = borçlar − alacaklar",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:cari:A2:gecikmis",
+   "beklenen": 0,
+   "program": 500000,
+   "etiket": "KULLANICI",
+   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:cari:A3:bakiye",
+   "beklenen": 0,
+   "program": 200000,
+   "etiket": "PLAN",
+   "kural": "B1.1/B2.7 bakiye = borçlar − alacaklar",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:cari:A3:gecikmis",
+   "beklenen": 0,
+   "program": 200000,
+   "etiket": "KULLANICI",
+   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:cari:X1:bakiye",
+   "beklenen": 0,
+   "program": -300000,
+   "etiket": "PLAN",
+   "kural": "B1.1/B2.7 bakiye = borçlar − alacaklar",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:hareket:xa:kalan",
+   "beklenen": 0,
+   "program": 300000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:kasa",
+   "beklenen": -4150000,
+   "program": -2950000,
+   "etiket": "KULLANICI",
+   "kural": "B1.2 Kasa değişmez / tahsilatlar Kasa'da",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:kasaRapor:cikis",
+   "beklenen": 4150000,
+   "program": 2950000,
+   "etiket": "KULLANICI",
+   "kural": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:projeksiyon:cari",
+   "beklenen": 2,
+   "program": 6,
+   "etiket": "YAYGIN",
+   "kural": "KS10 madde 11: Nakit Akış Projeksiyonu cari vadeli kalemleri KATAR (2.4.5 BİLİNEN SINIR kapandı) — kalem sayısı",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:projeksiyon:cariToplam:A1",
+   "beklenen": 0,
+   "program": 900000,
+   "etiket": "YAYGIN",
+   "kural": "KS10 'bir kez': carinin projeksiyon satırlarının işaretli toplamı = vadeli kalemlerinin toplamı (Faturasız Cari Alacağı ile çift sayım yok) — KARAR GEREKİR K-P2",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:projeksiyon:cariToplam:A3",
+   "beklenen": 0,
+   "program": 200000,
+   "etiket": "YAYGIN",
+   "kural": "KS10 'bir kez': carinin projeksiyon satırlarının işaretli toplamı = vadeli kalemlerinin toplamı (Faturasız Cari Alacağı ile çift sayım yok) — KARAR GEREKİR K-P2",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:projeksiyon:cariToplam:X1",
+   "beklenen": 0,
+   "program": -300000,
+   "etiket": "YAYGIN",
+   "kural": "KS10 'bir kez': carinin projeksiyon satırlarının işaretli toplamı = vadeli kalemlerinin toplamı (Faturasız Cari Alacağı ile çift sayım yok) — KARAR GEREKİR K-P2",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:projeksiyon:hareket:a1o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 900000,
+    "date": "2026-11-10",
+    "direction": "in"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Nakit Akış Projeksiyonu (KS10 penceresi, gecikenler dahil — K-P1)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:projeksiyon:hareket:a2o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 500000,
+    "date": "2026-11-10",
+    "direction": "in"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Nakit Akış Projeksiyonu (KS10 penceresi, gecikenler dahil — K-P1)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:projeksiyon:hareket:a3o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 200000,
+    "date": "2026-11-05",
+    "direction": "in"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Nakit Akış Projeksiyonu (KS10 penceresi, gecikenler dahil — K-P1)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:projeksiyon:hareket:xa",
+   "beklenen": "yok",
+   "program": {
+    "amount": 300000,
+    "date": "2026-10-01",
+    "direction": "out"
+   },
+   "etiket": "BAŞ MİMAR",
+   "kural": "KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:projeksiyon:hareket:xo",
+   "beklenen": "yok",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Nakit Akış Projeksiyonu (KS10 penceresi, gecikenler dahil — K-P1)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:takvim:cariKalemSayisi",
+   "beklenen": 2,
+   "program": 6,
+   "etiket": "BAŞ MİMAR",
+   "kural": "K6.3 takvimdeki cari kalemlerinin sayısı",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:takvim:hareket:a1o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 900000,
+    "cari": "A1",
+    "days": -22,
+    "direction": "in",
+    "dueDate": "2026-11-10",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Aslı Tek Kalem",
+    "state": "overdue"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:takvim:hareket:a2o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 500000,
+    "cari": "A2",
+    "days": -22,
+    "direction": "in",
+    "dueDate": "2026-11-10",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Ayla Kısmi Kapanmış",
+    "state": "overdue"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:takvim:hareket:a3o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 200000,
+    "cari": "A3",
+    "days": -27,
+    "direction": "in",
+    "dueDate": "2026-11-05",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Ahmet Toplu",
+    "state": "overdue"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:takvim:hareket:l1o",
+   "beklenen": {
+    "amount": 900000,
+    "cari": "L1",
+    "days": -47,
+    "direction": "in",
+    "dueDate": "2026-10-16",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Leyla Kilitli",
+    "state": "overdue"
+   },
+   "program": {
+    "amount": 900000,
+    "cari": "L1",
+    "days": -47,
+    "direction": "in",
+    "dueDate": "2026-10-16",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Leyla Kilitli",
+    "state": "overdue"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:takvim:hareket:xa",
+   "beklenen": "yok",
+   "program": {
+    "amount": 300000,
+    "cari": "X1",
+    "days": -62,
+    "direction": "out",
+    "dueDate": "2026-10-01",
+    "label": "Ödenecek Borç",
+    "person": "Xenia Taşıma Açık",
+    "state": "overdue"
+   },
+   "etiket": "BAŞ MİMAR",
+   "kural": "K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün · C16.1 S91 A: vadesiz kayıt kayıt gününde vadeli kalem (gün = kayıt günü)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:takvim:hareket:xo",
+   "beklenen": "yok",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:vadeTakip:hareket:a1o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 900000,
+    "date": "2026-11-10",
+    "direction": "in"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Vade Takip aynı kalem",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:vadeTakip:hareket:a2o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 500000,
+    "date": "2026-11-10",
+    "direction": "in"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Vade Takip aynı kalem",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:vadeTakip:hareket:a3o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 200000,
+    "date": "2026-11-05",
+    "direction": "in"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Vade Takip aynı kalem",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:vadeTakip:hareket:xa",
+   "beklenen": "yok",
+   "program": {
+    "amount": 300000,
+    "date": "2026-10-01",
+    "direction": "out"
+   },
+   "etiket": "BAŞ MİMAR",
+   "kural": "K6.3 kalem olmayan kayıt Vade Takip'te yok",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k1:vadeTakip:hareket:xo",
+   "beklenen": "yok",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Vade Takip aynı kalem",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:cari:A1:bakiye",
+   "beklenen": 0,
+   "program": 900000,
+   "etiket": "PLAN",
+   "kural": "B1.1/B2.7 bakiye = borçlar − alacaklar",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:cari:A1:gecikmis",
+   "beklenen": 0,
+   "program": 900000,
+   "etiket": "KULLANICI",
+   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:cari:A2:bakiye",
+   "beklenen": 0,
+   "program": 500000,
+   "etiket": "PLAN",
+   "kural": "B1.1/B2.7 bakiye = borçlar − alacaklar",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:cari:A2:gecikmis",
+   "beklenen": 0,
+   "program": 500000,
+   "etiket": "KULLANICI",
+   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:cari:A3:bakiye",
+   "beklenen": 0,
+   "program": 200000,
+   "etiket": "PLAN",
+   "kural": "B1.1/B2.7 bakiye = borçlar − alacaklar",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:cari:A3:gecikmis",
+   "beklenen": 0,
+   "program": 200000,
+   "etiket": "KULLANICI",
+   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:cari:L1:bakiye",
+   "beklenen": 0,
+   "program": 900000,
+   "etiket": "PLAN",
+   "kural": "B1.1/B2.7 bakiye = borçlar − alacaklar",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:cari:L1:gecikmis",
+   "beklenen": 0,
+   "program": 900000,
+   "etiket": "KULLANICI",
+   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:kasa",
+   "beklenen": -4150000,
+   "program": -2950000,
+   "etiket": "KULLANICI",
+   "kural": "B1.2 Kasa değişmez / tahsilatlar Kasa'da",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:kasaRapor:cikis",
+   "beklenen": 4150000,
+   "program": 2950000,
+   "etiket": "KULLANICI",
+   "kural": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:projeksiyon:cariToplam:A1",
+   "beklenen": 0,
+   "program": 900000,
+   "etiket": "YAYGIN",
+   "kural": "KS10 'bir kez': carinin projeksiyon satırlarının işaretli toplamı = vadeli kalemlerinin toplamı (Faturasız Cari Alacağı ile çift sayım yok) — KARAR GEREKİR K-P2",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:projeksiyon:cariToplam:A3",
+   "beklenen": 0,
+   "program": 200000,
+   "etiket": "YAYGIN",
+   "kural": "KS10 'bir kez': carinin projeksiyon satırlarının işaretli toplamı = vadeli kalemlerinin toplamı (Faturasız Cari Alacağı ile çift sayım yok) — KARAR GEREKİR K-P2",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:projeksiyon:cariToplam:L1",
+   "beklenen": 0,
+   "program": 900000,
+   "etiket": "YAYGIN",
+   "kural": "KS10 'bir kez': carinin projeksiyon satırlarının işaretli toplamı = vadeli kalemlerinin toplamı (Faturasız Cari Alacağı ile çift sayım yok) — KARAR GEREKİR K-P2",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:projeksiyon:hareket:a1o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 900000,
+    "date": "2026-11-10",
+    "direction": "in"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Nakit Akış Projeksiyonu (KS10 penceresi, gecikenler dahil — K-P1)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:projeksiyon:hareket:a2o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 500000,
+    "date": "2026-11-10",
+    "direction": "in"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Nakit Akış Projeksiyonu (KS10 penceresi, gecikenler dahil — K-P1)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:projeksiyon:hareket:a3o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 200000,
+    "date": "2026-11-05",
+    "direction": "in"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Nakit Akış Projeksiyonu (KS10 penceresi, gecikenler dahil — K-P1)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:projeksiyon:hareket:l1o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 900000,
+    "date": "2026-10-16",
+    "direction": "in"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Nakit Akış Projeksiyonu (KS10 penceresi, gecikenler dahil — K-P1)",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:takvim:hareket:a1o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 900000,
+    "cari": "A1",
+    "days": -22,
+    "direction": "in",
+    "dueDate": "2026-11-10",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Aslı Tek Kalem",
+    "state": "overdue"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:takvim:hareket:a2o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 500000,
+    "cari": "A2",
+    "days": -22,
+    "direction": "in",
+    "dueDate": "2026-11-10",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Ayla Kısmi Kapanmış",
+    "state": "overdue"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:takvim:hareket:a3o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 200000,
+    "cari": "A3",
+    "days": -27,
+    "direction": "in",
+    "dueDate": "2026-11-05",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Ahmet Toplu",
+    "state": "overdue"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:takvim:hareket:l1o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 900000,
+    "cari": "L1",
+    "days": -47,
+    "direction": "in",
+    "dueDate": "2026-10-16",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Leyla Kilitli",
+    "state": "overdue"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:vadeTakip:hareket:a1o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 900000,
+    "date": "2026-11-10",
+    "direction": "in"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Vade Takip aynı kalem",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:vadeTakip:hareket:a2o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 500000,
+    "date": "2026-11-10",
+    "direction": "in"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Vade Takip aynı kalem",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:vadeTakip:hareket:a3o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 200000,
+    "date": "2026-11-05",
+    "direction": "in"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Vade Takip aynı kalem",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  },
+  {
+   "anahtar": "k2:vadeTakip:hareket:l1o",
+   "beklenen": "yok",
+   "program": {
+    "amount": 900000,
+    "date": "2026-10-16",
+    "direction": "in"
+   },
+   "etiket": "KULLANICI",
+   "kural": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Vade Takip aynı kalem",
+   "sinif": "BİLİNEN",
+   "go": "senaryonun ilk GÖ adımından (xo) sonra",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). Gider Ödemesi kodu SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:24 UTC (BM-SORU-11), AYNEN: \"ödeme hatırlatma adımları ile gider ödemesi kodu kalsın diğer sürüme diye düşünüyorum. devir zincirini tamamlayıp yapalım uygunsa?\". Kâhin beklentisi DOĞRU kalır."
+  }
+ ],
+ "hatalar": [],
+ "yapimAsamasi": []
+}

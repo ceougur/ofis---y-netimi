@@ -1,0 +1,1123 @@
+{
+ "tablo:t:onizleme": [
+  {
+   "key": "M-1",
+   "tab": "Taksitler",
+   "name": "Mert Bir",
+   "caseNo": "M-1",
+   "phone": "",
+   "shape": "series",
+   "total": 2000,
+   "paid": 0,
+   "programPaid": 0,
+   "paymentCount": 0,
+   "accountMoved": 0,
+   "accountMoveCount": 0,
+   "accountKept": 0,
+   "cover": false,
+   "remaining": 2000,
+   "groupName": "Taksitler",
+   "subgroupName": "",
+   "account": "new",
+   "accountName": "",
+   "linkPlanId": "",
+   "linkPlanName": "",
+   "status": "ready",
+   "selectable": true,
+   "selected": true
+  },
+  {
+   "key": "M-2",
+   "tab": "Taksitler",
+   "name": "Melis İki",
+   "caseNo": "M-2",
+   "phone": "",
+   "shape": "series",
+   "total": 2000,
+   "paid": 0,
+   "programPaid": 0,
+   "paymentCount": 0,
+   "accountMoved": 0,
+   "accountMoveCount": 0,
+   "accountKept": 0,
+   "cover": false,
+   "remaining": 2000,
+   "groupName": "Taksitler",
+   "subgroupName": "",
+   "account": "new",
+   "accountName": "",
+   "linkPlanId": "",
+   "linkPlanName": "",
+   "status": "ready",
+   "selectable": true,
+   "selected": true
+  },
+  {
+   "key": "M-3",
+   "tab": "Taksitler",
+   "name": "Murat Üç",
+   "caseNo": "M-3",
+   "phone": "",
+   "shape": "series",
+   "total": 2000,
+   "paid": 0,
+   "programPaid": 0,
+   "paymentCount": 0,
+   "accountMoved": 0,
+   "accountMoveCount": 0,
+   "accountKept": 0,
+   "cover": false,
+   "remaining": 2000,
+   "groupName": "Taksitler",
+   "subgroupName": "",
+   "account": "new",
+   "accountName": "",
+   "linkPlanId": "",
+   "linkPlanName": "",
+   "status": "ready",
+   "selectable": true,
+   "selected": true
+  },
+  {
+   "key": "M-4",
+   "tab": "Taksitler",
+   "name": "Meltem Dört",
+   "caseNo": "M-4",
+   "phone": "",
+   "shape": "series",
+   "total": 2000,
+   "paid": 0,
+   "programPaid": 0,
+   "paymentCount": 0,
+   "accountMoved": 0,
+   "accountMoveCount": 0,
+   "accountKept": 0,
+   "cover": false,
+   "remaining": 2000,
+   "groupName": "Taksitler",
+   "subgroupName": "",
+   "account": "new",
+   "accountName": "",
+   "linkPlanId": "",
+   "linkPlanName": "",
+   "status": "ready",
+   "selectable": true,
+   "selected": true
+  },
+  {
+   "key": "M-5",
+   "tab": "Taksitler",
+   "name": "Mehmet Beş",
+   "caseNo": "M-5",
+   "phone": "",
+   "shape": "series",
+   "total": 2000,
+   "paid": 0,
+   "programPaid": 0,
+   "paymentCount": 0,
+   "accountMoved": 0,
+   "accountMoveCount": 0,
+   "accountKept": 0,
+   "cover": false,
+   "remaining": 2000,
+   "groupName": "Taksitler",
+   "subgroupName": "",
+   "account": "new",
+   "accountName": "",
+   "linkPlanId": "",
+   "linkPlanName": "",
+   "status": "ready",
+   "selectable": true,
+   "selected": true
+  },
+  {
+   "key": "M-6",
+   "tab": "Taksitler",
+   "name": "Mine Altı",
+   "caseNo": "M-6",
+   "phone": "",
+   "shape": "series",
+   "total": 2000,
+   "paid": 0,
+   "programPaid": 0,
+   "paymentCount": 0,
+   "accountMoved": 0,
+   "accountMoveCount": 0,
+   "accountKept": 0,
+   "cover": false,
+   "remaining": 2000,
+   "groupName": "Taksitler",
+   "subgroupName": "",
+   "account": "new",
+   "accountName": "",
+   "linkPlanId": "",
+   "linkPlanName": "",
+   "status": "ready",
+   "selectable": true,
+   "selected": true
+  }
+ ],
+ "k1:cari:@M-1:deleteBlock": "Bu carinin 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:@M-2:deleteBlock": "Bu carinin 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:@M-3:deleteBlock": "Bu carinin 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:@M-4:deleteBlock": "Bu carinin 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:@M-5:deleteBlock": "Bu carinin 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:@M-6:deleteBlock": "Bu carinin 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:takvim": [],
+ "k1:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Mehmet Beş",
+   "ref": {
+    "type": "plan",
+    "id": "plan-68125151-5169-4860-ab17-31c98c35cf0f"
+   },
+   "seq": 1,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-5",
+   "accountId": "account-5c799e9f-0cc9-4ef6-b0b9-d9bf5adba035",
+   "accountName": "Mehmet Beş",
+   "detail": "Kart M-5",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Melis İki",
+   "ref": {
+    "type": "plan",
+    "id": "plan-63124cda-8c39-4727-8e53-193daef9401d"
+   },
+   "seq": 1,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-2",
+   "accountId": "account-fdccd293-0c34-4530-a2f0-9ff5c3f2aecb",
+   "accountName": "Melis İki",
+   "detail": "Kart M-2",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Meltem Dört",
+   "ref": {
+    "type": "plan",
+    "id": "plan-87285184-71de-4d6f-80a2-f1354d1cbb4a"
+   },
+   "seq": 1,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-4",
+   "accountId": "account-70ccedc4-31fd-4210-9347-27be1bbee0a2",
+   "accountName": "Meltem Dört",
+   "detail": "Kart M-4",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Mert Bir",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3b52c4fe-0a33-4538-87a9-877fbce4cedc"
+   },
+   "seq": 1,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-b1795d9a-373b-4acb-b3df-f8e509e30b12",
+   "accountName": "Mert Bir",
+   "detail": "Kart M-1",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Mine Altı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-9cc4792b-e2df-4830-aacb-0b4507196127"
+   },
+   "seq": 1,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-6",
+   "accountId": "account-8bc72bd3-35ca-4ddb-8606-dc060b67e387",
+   "accountName": "Mine Altı",
+   "detail": "Kart M-6",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Murat Üç",
+   "ref": {
+    "type": "plan",
+    "id": "plan-bc2cdd5b-f678-41b9-9755-58ac361ca3de"
+   },
+   "seq": 1,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-3",
+   "accountId": "account-dd069401-b343-4735-baec-7eb66ce063e6",
+   "accountName": "Murat Üç",
+   "detail": "Kart M-3",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Mehmet Beş",
+   "ref": {
+    "type": "plan",
+    "id": "plan-68125151-5169-4860-ab17-31c98c35cf0f"
+   },
+   "seq": 2,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-5",
+   "accountId": "account-5c799e9f-0cc9-4ef6-b0b9-d9bf5adba035",
+   "accountName": "Mehmet Beş",
+   "detail": "Kart M-5",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Melis İki",
+   "ref": {
+    "type": "plan",
+    "id": "plan-63124cda-8c39-4727-8e53-193daef9401d"
+   },
+   "seq": 2,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-2",
+   "accountId": "account-fdccd293-0c34-4530-a2f0-9ff5c3f2aecb",
+   "accountName": "Melis İki",
+   "detail": "Kart M-2",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Meltem Dört",
+   "ref": {
+    "type": "plan",
+    "id": "plan-87285184-71de-4d6f-80a2-f1354d1cbb4a"
+   },
+   "seq": 2,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-4",
+   "accountId": "account-70ccedc4-31fd-4210-9347-27be1bbee0a2",
+   "accountName": "Meltem Dört",
+   "detail": "Kart M-4",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Mert Bir",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3b52c4fe-0a33-4538-87a9-877fbce4cedc"
+   },
+   "seq": 2,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-b1795d9a-373b-4acb-b3df-f8e509e30b12",
+   "accountName": "Mert Bir",
+   "detail": "Kart M-1",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Mine Altı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-9cc4792b-e2df-4830-aacb-0b4507196127"
+   },
+   "seq": 2,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-6",
+   "accountId": "account-8bc72bd3-35ca-4ddb-8606-dc060b67e387",
+   "accountName": "Mine Altı",
+   "detail": "Kart M-6",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-08-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Murat Üç",
+   "ref": {
+    "type": "plan",
+    "id": "plan-bc2cdd5b-f678-41b9-9755-58ac361ca3de"
+   },
+   "seq": 2,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-3",
+   "accountId": "account-dd069401-b343-4735-baec-7eb66ce063e6",
+   "accountName": "Murat Üç",
+   "detail": "Kart M-3",
+   "days": 47,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Mert Bir",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3b52c4fe-0a33-4538-87a9-877fbce4cedc"
+   },
+   "seq": 1,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-1",
+   "accountId": "account-b1795d9a-373b-4acb-b3df-f8e509e30b12",
+   "accountName": "Mert Bir",
+   "balance": 1000
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Melis İki",
+   "ref": {
+    "type": "plan",
+    "id": "plan-63124cda-8c39-4727-8e53-193daef9401d"
+   },
+   "seq": 1,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-2",
+   "accountId": "account-fdccd293-0c34-4530-a2f0-9ff5c3f2aecb",
+   "accountName": "Melis İki",
+   "balance": 2000
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Murat Üç",
+   "ref": {
+    "type": "plan",
+    "id": "plan-bc2cdd5b-f678-41b9-9755-58ac361ca3de"
+   },
+   "seq": 1,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-3",
+   "accountId": "account-dd069401-b343-4735-baec-7eb66ce063e6",
+   "accountName": "Murat Üç",
+   "balance": 3000
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Meltem Dört",
+   "ref": {
+    "type": "plan",
+    "id": "plan-87285184-71de-4d6f-80a2-f1354d1cbb4a"
+   },
+   "seq": 1,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-4",
+   "accountId": "account-70ccedc4-31fd-4210-9347-27be1bbee0a2",
+   "accountName": "Meltem Dört",
+   "balance": 4000
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Mehmet Beş",
+   "ref": {
+    "type": "plan",
+    "id": "plan-68125151-5169-4860-ab17-31c98c35cf0f"
+   },
+   "seq": 1,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-5",
+   "accountId": "account-5c799e9f-0cc9-4ef6-b0b9-d9bf5adba035",
+   "accountName": "Mehmet Beş",
+   "balance": 5000
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Mine Altı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-9cc4792b-e2df-4830-aacb-0b4507196127"
+   },
+   "seq": 1,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "M-6",
+   "accountId": "account-8bc72bd3-35ca-4ddb-8606-dc060b67e387",
+   "accountName": "Mine Altı",
+   "balance": 6000
+  }
+ ],
+ "k1:raporGenis": [],
+ "k1:rapor": [],
+ "k1:not:M-1": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k1:kayip:M-1": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ },
+ "k1:not:M-2": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k1:kayip:M-2": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ },
+ "k1:not:M-3": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k1:kayip:M-3": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ },
+ "k1:not:M-4": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k1:kayip:M-4": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ },
+ "k1:not:M-5": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k1:kayip:M-5": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ },
+ "k1:not:M-6": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k1:kayip:M-6": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ },
+ "k2:cari:@M-2:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:@M-3:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:@M-4:deleteBlock": "",
+ "k2:cari:@M-5:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:@M-6:deleteBlock": "Bu carinin 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:fatura:F3": {
+  "open": 0,
+  "status": "draft",
+  "payState": "draft"
+ },
+ "k2:fatura:F5": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-825d0685-d844-4eae-9f11-c16ed99fb37b",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "cancelled",
+   "statusLabel": "İptal Edildi",
+   "number": "FIS2026000000001",
+   "displayNo": "FIS2026000000001",
+   "internalNumber": false,
+   "ettn": "738bfc62-fd12-4536-b6c6-f80ce7c7d1bd",
+   "issueDate": "2026-06-12",
+   "issueTime": "09:00",
+   "accountId": "account-5c799e9f-0cc9-4ef6-b0b9-d9bf5adba035",
+   "accountName": "Mehmet Beş",
+   "accountRef": "5",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 800,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 800,
+   "tryNet": 800,
+   "tryVat": 0,
+   "tryPayable": 800,
+   "dueDate": "2026-06-12",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-15T06:00:00.525Z",
+   "payState": "cancelled",
+   "payStateLabel": "İptal",
+   "paid": 0,
+   "open": 0,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k2:takvim": [
+  {
+   "id": "cheque|cheque-7ecd372b-42a8-4d38-8847-d0fd53cd2610",
+   "source": "cheque",
+   "chequeId": "cheque-7ecd372b-42a8-4d38-8847-d0fd53cd2610",
+   "direction": "in",
+   "person": "Mine Altı",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-1",
+   "kind": "date",
+   "dueDate": "2026-06-12",
+   "dueText": "12.06.2026",
+   "amount": 400,
+   "partial": false,
+   "days": -3,
+   "state": "overdue"
+  }
+ ],
+ "k2:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-7ecd372b-42a8-4d38-8847-d0fd53cd2610",
+    "source": "cheque",
+    "chequeId": "cheque-7ecd372b-42a8-4d38-8847-d0fd53cd2610",
+    "direction": "in",
+    "person": "Mine Altı",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-1",
+    "kind": "date",
+    "dueDate": "2026-06-12",
+    "dueText": "12.06.2026",
+    "amount": 400,
+    "partial": false,
+    "days": -3,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [
+  {
+   "date": "2026-06-12",
+   "direction": "in",
+   "amount": 400,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Mine Altı",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-7ecd372b-42a8-4d38-8847-d0fd53cd2610"
+   },
+   "days": -3,
+   "state": "overdue"
+  }
+ ],
+ "k2:projeksiyon": [
+  {
+   "date": "2026-06-12",
+   "direction": "in",
+   "amount": 400,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Mine Altı",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-7ecd372b-42a8-4d38-8847-d0fd53cd2610"
+   }
+  }
+ ],
+ "k2:raporGenis": [
+  {
+   "cari": "Melis İki",
+   "debit": 0,
+   "credit": 300,
+   "keys": [
+    "M-2"
+   ]
+  }
+ ],
+ "k2:rapor": [
+  {
+   "cari": "Melis İki",
+   "debit": 0,
+   "credit": 300,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat · t2",
+     "borc": null,
+     "alacak": 300,
+     "key": "M-2"
+    }
+   ]
+  }
+ ],
+ "k2:not:M-1": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k2:kayip:M-1": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ },
+ "k2:not:M-2": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k2:not:M-3": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k2:kayip:M-3": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ },
+ "k2:not:M-4": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k2:kayip:M-4": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ },
+ "k2:not:M-5": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k2:kayip:M-5": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ },
+ "k2:not:M-6": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k2:kayip:M-6": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ },
+ "k3:cari:@M-2:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:@M-3:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:@M-5:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:@M-6:deleteBlock": "Bu carinin 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:fatura:F3": {
+  "open": 0,
+  "status": "draft",
+  "payState": "draft"
+ },
+ "k3:fatura:F5": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k3:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-825d0685-d844-4eae-9f11-c16ed99fb37b",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "cancelled",
+   "statusLabel": "İptal Edildi",
+   "number": "FIS2026000000001",
+   "displayNo": "FIS2026000000001",
+   "internalNumber": false,
+   "ettn": "738bfc62-fd12-4536-b6c6-f80ce7c7d1bd",
+   "issueDate": "2026-06-12",
+   "issueTime": "09:00",
+   "accountId": "account-5c799e9f-0cc9-4ef6-b0b9-d9bf5adba035",
+   "accountName": "Mehmet Beş",
+   "accountRef": "5",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 800,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 800,
+   "tryNet": 800,
+   "tryVat": 0,
+   "tryPayable": 800,
+   "dueDate": "2026-06-12",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-15T06:00:00.525Z",
+   "payState": "cancelled",
+   "payStateLabel": "İptal",
+   "paid": 0,
+   "open": 0,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k3:takvim": [
+  {
+   "id": "cheque|cheque-7ecd372b-42a8-4d38-8847-d0fd53cd2610",
+   "source": "cheque",
+   "chequeId": "cheque-7ecd372b-42a8-4d38-8847-d0fd53cd2610",
+   "direction": "in",
+   "person": "Mine Altı",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-1",
+   "kind": "date",
+   "dueDate": "2026-06-12",
+   "dueText": "12.06.2026",
+   "amount": 400,
+   "partial": false,
+   "days": -3,
+   "state": "overdue"
+  }
+ ],
+ "k3:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-7ecd372b-42a8-4d38-8847-d0fd53cd2610",
+    "source": "cheque",
+    "chequeId": "cheque-7ecd372b-42a8-4d38-8847-d0fd53cd2610",
+    "direction": "in",
+    "person": "Mine Altı",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-1",
+    "kind": "date",
+    "dueDate": "2026-06-12",
+    "dueText": "12.06.2026",
+    "amount": 400,
+    "partial": false,
+    "days": -3,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k3:vadeTakip": [
+  {
+   "date": "2026-06-12",
+   "direction": "in",
+   "amount": 400,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Mine Altı",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-7ecd372b-42a8-4d38-8847-d0fd53cd2610"
+   },
+   "days": -3,
+   "state": "overdue"
+  }
+ ],
+ "k3:projeksiyon": [
+  {
+   "date": "2026-06-12",
+   "direction": "in",
+   "amount": 400,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-1 · Ziraat",
+   "party": "Mine Altı",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-7ecd372b-42a8-4d38-8847-d0fd53cd2610"
+   }
+  }
+ ],
+ "k3:raporGenis": [
+  {
+   "cari": "Melis İki",
+   "debit": 0,
+   "credit": 300,
+   "keys": [
+    "M-2"
+   ]
+  }
+ ],
+ "k3:rapor": [
+  {
+   "cari": "Melis İki",
+   "debit": 0,
+   "credit": 300,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat · t2",
+     "borc": null,
+     "alacak": 300,
+     "key": "M-2"
+    }
+   ]
+  }
+ ],
+ "k3:not:M-1": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k3:kayip:M-1": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ },
+ "k3:not:M-2": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k3:not:M-3": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k3:kayip:M-3": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ },
+ "k3:not:M-4": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k3:kayip:M-4": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ },
+ "k3:not:M-5": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k3:kayip:M-5": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ },
+ "k3:not:M-6": [
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k3:kayip:M-6": {
+  "not": true,
+  "notlar": [
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Taksitler” sekmesinde borç sütunu seçilemedi (Toplam, 1. Taksit Tutarı, 2. Taksit Tutarı): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ }
+}

@@ -1,0 +1,552 @@
+{
+ "k1:cari:M:deleteBlock": "Bu carinin 1 stok hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:SA": {
+  "open": 700,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-1d626d59-f536-4982-939b-fdc9fc847183",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000001",
+   "displayNo": "FIS2026000000001",
+   "internalNumber": false,
+   "ettn": "2867790c-0db8-4c5a-bd95-046db5be59ab",
+   "issueDate": "2026-04-16",
+   "issueTime": "09:00",
+   "accountId": "account-88d2f18a-f0fb-4c62-835c-f3f935520dff",
+   "accountName": "Mira Taksitli",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 1000,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 1000,
+   "tryNet": 1000,
+   "tryVat": 0,
+   "tryPayable": 1000,
+   "dueDate": "2026-04-16",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-15T06:00:00.343Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 300,
+   "open": 700,
+   "closers": [
+    {
+     "id": "aentry-e2b2fd62-a7bc-47b7-b9e5-fad9b42b09bc",
+     "date": "2026-05-06",
+     "label": "Alacak",
+     "note": "Satış iadesi: Kâhin Malı 1 Adet × 300,00 TL",
+     "method": "",
+     "amount": 300,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:takvim": [
+  {
+   "id": "invoice|invoice-1d626d59-f536-4982-939b-fdc9fc847183",
+   "source": "invoice",
+   "invoiceId": "invoice-1d626d59-f536-4982-939b-fdc9fc847183",
+   "direction": "in",
+   "person": "Mira Taksitli",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-04-16",
+   "dueText": "16.04.2026",
+   "amount": 700,
+   "partial": true,
+   "days": -60,
+   "state": "overdue"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-1d626d59-f536-4982-939b-fdc9fc847183",
+    "source": "invoice",
+    "invoiceId": "invoice-1d626d59-f536-4982-939b-fdc9fc847183",
+    "direction": "in",
+    "person": "Mira Taksitli",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-04-16",
+    "dueText": "16.04.2026",
+    "amount": 700,
+    "partial": true,
+    "days": -60,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-04-16",
+   "direction": "in",
+   "amount": 700,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "Mira Taksitli",
+   "phone": "",
+   "detail": "Fatura tarihi 16.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-1d626d59-f536-4982-939b-fdc9fc847183"
+   },
+   "days": -60,
+   "state": "overdue"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-04-16",
+   "direction": "in",
+   "amount": 700,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001 (kalan)",
+   "party": "Mira Taksitli",
+   "phone": "",
+   "detail": "Fatura tarihi 16.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-1d626d59-f536-4982-939b-fdc9fc847183"
+   }
+  }
+ ],
+ "k2:cari:M:deleteBlock": "Bu carinin 1 cari hareketi, 1 stok hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:fatura:SA": {
+  "open": 1000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-1d626d59-f536-4982-939b-fdc9fc847183",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000001",
+   "displayNo": "FIS2026000000001",
+   "internalNumber": false,
+   "ettn": "2867790c-0db8-4c5a-bd95-046db5be59ab",
+   "issueDate": "2026-04-16",
+   "issueTime": "09:00",
+   "accountId": "account-88d2f18a-f0fb-4c62-835c-f3f935520dff",
+   "accountName": "Mira Taksitli",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 1000,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 1000,
+   "tryNet": 1000,
+   "tryVat": 0,
+   "tryPayable": 1000,
+   "dueDate": "2026-04-16",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-15T06:00:00.343Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 0,
+   "open": 1000,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k2:takvim": [
+  {
+   "id": "invoice|invoice-1d626d59-f536-4982-939b-fdc9fc847183",
+   "source": "invoice",
+   "invoiceId": "invoice-1d626d59-f536-4982-939b-fdc9fc847183",
+   "direction": "in",
+   "person": "Mira Taksitli",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-04-16",
+   "dueText": "16.04.2026",
+   "amount": 1000,
+   "partial": false,
+   "days": -60,
+   "state": "overdue"
+  }
+ ],
+ "k2:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-1d626d59-f536-4982-939b-fdc9fc847183",
+    "source": "invoice",
+    "invoiceId": "invoice-1d626d59-f536-4982-939b-fdc9fc847183",
+    "direction": "in",
+    "person": "Mira Taksitli",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-04-16",
+    "dueText": "16.04.2026",
+    "amount": 1000,
+    "partial": false,
+    "days": -60,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [
+  {
+   "date": "2026-04-16",
+   "direction": "in",
+   "amount": 1000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001",
+   "party": "Mira Taksitli",
+   "phone": "",
+   "detail": "Fatura tarihi 16.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-1d626d59-f536-4982-939b-fdc9fc847183"
+   },
+   "days": -60,
+   "state": "overdue"
+  }
+ ],
+ "k2:projeksiyon": [
+  {
+   "date": "2026-04-16",
+   "direction": "in",
+   "amount": 1000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001",
+   "party": "Mira Taksitli",
+   "phone": "",
+   "detail": "Fatura tarihi 16.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-1d626d59-f536-4982-939b-fdc9fc847183"
+   }
+  }
+ ],
+ "k3:cari:M:deleteBlock": "Bu carinin 1 cari hareketi, 1 stok hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:fatura:SA": {
+  "open": 0,
+  "ownOpen": 1000,
+  "inPlan": 1000,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k3:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-1d626d59-f536-4982-939b-fdc9fc847183",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000001",
+   "displayNo": "FIS2026000000001",
+   "internalNumber": false,
+   "ettn": "2867790c-0db8-4c5a-bd95-046db5be59ab",
+   "issueDate": "2026-04-16",
+   "issueTime": "09:00",
+   "accountId": "account-88d2f18a-f0fb-4c62-835c-f3f935520dff",
+   "accountName": "Mira Taksitli",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 1000,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 1000,
+   "tryNet": 1000,
+   "tryVat": 0,
+   "tryPayable": 1000,
+   "dueDate": "2026-04-16",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-15T06:00:00.343Z",
+   "payState": "installment",
+   "payStateLabel": "Taksitte",
+   "paid": 0,
+   "open": 0,
+   "ownOpen": 1000,
+   "ownPayState": "overdue",
+   "inPlan": 1000,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k3:kart:KM": {
+  "status": "active",
+  "closedAt": null,
+  "total": 1000,
+  "remaining": 1000,
+  "items": [
+   [
+    "2026-06-05",
+    null,
+    500,
+    0
+   ],
+   [
+    "2026-07-05",
+    null,
+    500,
+    0
+   ]
+  ]
+ },
+ "k3:takvim": [
+  {
+   "id": "plan|plan-672bd762-4655-4108-bc34-8cba38dc62cb|item-27e450cd-566c-486d-957d-ea26f7d6292a",
+   "source": "plan",
+   "planId": "plan-672bd762-4655-4108-bc34-8cba38dc62cb",
+   "itemId": "item-27e450cd-566c-486d-957d-ea26f7d6292a",
+   "person": "Mira Taksitli",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-06-05",
+   "dueText": "05.06.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -10,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-88d2f18a-f0fb-4c62-835c-f3f935520dff",
+   "accountRef": "1",
+   "refNo": "1"
+  }
+ ],
+ "k3:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-672bd762-4655-4108-bc34-8cba38dc62cb|item-27e450cd-566c-486d-957d-ea26f7d6292a",
+    "source": "plan",
+    "planId": "plan-672bd762-4655-4108-bc34-8cba38dc62cb",
+    "itemId": "item-27e450cd-566c-486d-957d-ea26f7d6292a",
+    "person": "Mira Taksitli",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-06-05",
+    "dueText": "05.06.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -10,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-88d2f18a-f0fb-4c62-835c-f3f935520dff",
+    "accountRef": "1",
+    "refNo": "1"
+   }
+  ],
+  "deadlines": []
+ },
+ "k3:vadeTakip": [
+  {
+   "date": "2026-06-05",
+   "direction": "in",
+   "amount": 500,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Mira Taksitli",
+   "ref": {
+    "type": "plan",
+    "id": "plan-672bd762-4655-4108-bc34-8cba38dc62cb"
+   },
+   "seq": 1,
+   "fullAmount": 500,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-88d2f18a-f0fb-4c62-835c-f3f935520dff",
+   "accountName": "Mira Taksitli",
+   "detail": "Kart 1",
+   "days": -10,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-07-05",
+   "direction": "in",
+   "amount": 500,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Mira Taksitli",
+   "ref": {
+    "type": "plan",
+    "id": "plan-672bd762-4655-4108-bc34-8cba38dc62cb"
+   },
+   "seq": 2,
+   "fullAmount": 500,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-88d2f18a-f0fb-4c62-835c-f3f935520dff",
+   "accountName": "Mira Taksitli",
+   "detail": "Kart 1",
+   "days": 20,
+   "state": "upcoming"
+  }
+ ],
+ "k3:projeksiyon": [
+  {
+   "date": "2026-07-05",
+   "direction": "in",
+   "amount": 500,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Mira Taksitli",
+   "ref": {
+    "type": "plan",
+    "id": "plan-672bd762-4655-4108-bc34-8cba38dc62cb"
+   },
+   "seq": 2,
+   "fullAmount": 500,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-88d2f18a-f0fb-4c62-835c-f3f935520dff",
+   "accountName": "Mira Taksitli",
+   "balance": 700
+  },
+  {
+   "date": "2026-06-05",
+   "direction": "in",
+   "amount": 500,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Mira Taksitli",
+   "ref": {
+    "type": "plan",
+    "id": "plan-672bd762-4655-4108-bc34-8cba38dc62cb"
+   },
+   "seq": 1,
+   "fullAmount": 500,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-88d2f18a-f0fb-4c62-835c-f3f935520dff",
+   "accountName": "Mira Taksitli"
+  }
+ ]
+}

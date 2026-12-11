@@ -1,0 +1,433 @@
+{
+ "k1:cari:M:deleteBlock": "Bu carinin 2 cari hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:P:deleteBlock": "Bu carinin 2 cari hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:kart:K1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 3000,
+  "remaining": 1500,
+  "items": [
+   [
+    "2026-05-20",
+    null,
+    1000,
+    1000
+   ],
+   [
+    "2026-06-20",
+    null,
+    1000,
+    500
+   ],
+   [
+    "2026-07-20",
+    null,
+    1000,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KP": {
+  "status": "active",
+  "closedAt": null,
+  "total": 1500,
+  "remaining": 1500,
+  "items": [
+   [
+    "2026-05-20",
+    null,
+    500,
+    0
+   ],
+   [
+    "2026-06-20",
+    null,
+    500,
+    0
+   ],
+   [
+    "2026-07-20",
+    null,
+    500,
+    0
+   ]
+  ]
+ },
+ "k1:takvim": [
+  {
+   "id": "plan|plan-56740213-b0f5-4e3a-aa5a-7c22e81fd0d4|item-5cf05f8e-f23a-4d8a-b891-2abe5e67927d",
+   "source": "plan",
+   "planId": "plan-56740213-b0f5-4e3a-aa5a-7c22e81fd0d4",
+   "itemId": "item-5cf05f8e-f23a-4d8a-b891-2abe5e67927d",
+   "person": "Mert Taksit",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "2. taksit",
+   "kind": "date",
+   "dueDate": "2026-06-20",
+   "dueText": "20.06.2026",
+   "amount": 500,
+   "partial": true,
+   "days": -5,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-d98b020e-a7fe-4c05-8878-9dd60fa41ccf",
+   "accountRef": "1",
+   "refNo": "1"
+  },
+  {
+   "id": "plan|plan-632cf86b-0db8-4bd1-b4d8-c22ac64bd613|item-905a20f7-881d-4cd9-8b6f-422addb72be7",
+   "source": "plan",
+   "planId": "plan-632cf86b-0db8-4bd1-b4d8-c22ac64bd613",
+   "itemId": "item-905a20f7-881d-4cd9-8b6f-422addb72be7",
+   "person": "Pelin Önce",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-05-20",
+   "dueText": "20.05.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -36,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-8f538c51-0efd-4ff2-9dd3-b6267c15d0b4",
+   "accountRef": "2",
+   "refNo": "2"
+  },
+  {
+   "id": "plan|plan-632cf86b-0db8-4bd1-b4d8-c22ac64bd613|item-90e1a268-f054-419b-9dde-8a792ec26542",
+   "source": "plan",
+   "planId": "plan-632cf86b-0db8-4bd1-b4d8-c22ac64bd613",
+   "itemId": "item-90e1a268-f054-419b-9dde-8a792ec26542",
+   "person": "Pelin Önce",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "2. taksit",
+   "kind": "date",
+   "dueDate": "2026-06-20",
+   "dueText": "20.06.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -5,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-8f538c51-0efd-4ff2-9dd3-b6267c15d0b4",
+   "accountRef": "2",
+   "refNo": "2"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-56740213-b0f5-4e3a-aa5a-7c22e81fd0d4|item-5cf05f8e-f23a-4d8a-b891-2abe5e67927d",
+    "source": "plan",
+    "planId": "plan-56740213-b0f5-4e3a-aa5a-7c22e81fd0d4",
+    "itemId": "item-5cf05f8e-f23a-4d8a-b891-2abe5e67927d",
+    "person": "Mert Taksit",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "2. taksit",
+    "kind": "date",
+    "dueDate": "2026-06-20",
+    "dueText": "20.06.2026",
+    "amount": 500,
+    "partial": true,
+    "days": -5,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-d98b020e-a7fe-4c05-8878-9dd60fa41ccf",
+    "accountRef": "1",
+    "refNo": "1"
+   },
+   {
+    "id": "plan|plan-632cf86b-0db8-4bd1-b4d8-c22ac64bd613|item-905a20f7-881d-4cd9-8b6f-422addb72be7",
+    "source": "plan",
+    "planId": "plan-632cf86b-0db8-4bd1-b4d8-c22ac64bd613",
+    "itemId": "item-905a20f7-881d-4cd9-8b6f-422addb72be7",
+    "person": "Pelin Önce",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-05-20",
+    "dueText": "20.05.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -36,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-8f538c51-0efd-4ff2-9dd3-b6267c15d0b4",
+    "accountRef": "2",
+    "refNo": "2"
+   },
+   {
+    "id": "plan|plan-632cf86b-0db8-4bd1-b4d8-c22ac64bd613|item-90e1a268-f054-419b-9dde-8a792ec26542",
+    "source": "plan",
+    "planId": "plan-632cf86b-0db8-4bd1-b4d8-c22ac64bd613",
+    "itemId": "item-90e1a268-f054-419b-9dde-8a792ec26542",
+    "person": "Pelin Önce",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "2. taksit",
+    "kind": "date",
+    "dueDate": "2026-06-20",
+    "dueText": "20.06.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -5,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-8f538c51-0efd-4ff2-9dd3-b6267c15d0b4",
+    "accountRef": "2",
+    "refNo": "2"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-05-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Pelin Önce",
+   "ref": {
+    "type": "plan",
+    "id": "plan-632cf86b-0db8-4bd1-b4d8-c22ac64bd613"
+   },
+   "seq": 1,
+   "fullAmount": 500,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-8f538c51-0efd-4ff2-9dd3-b6267c15d0b4",
+   "accountName": "Pelin Önce",
+   "detail": "Kart 2",
+   "days": -36,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Mert Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-56740213-b0f5-4e3a-aa5a-7c22e81fd0d4"
+   },
+   "seq": 2,
+   "fullAmount": 1000,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-d98b020e-a7fe-4c05-8878-9dd60fa41ccf",
+   "accountName": "Mert Taksit",
+   "detail": "Kart 1",
+   "days": -5,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Pelin Önce",
+   "ref": {
+    "type": "plan",
+    "id": "plan-632cf86b-0db8-4bd1-b4d8-c22ac64bd613"
+   },
+   "seq": 2,
+   "fullAmount": 500,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-8f538c51-0efd-4ff2-9dd3-b6267c15d0b4",
+   "accountName": "Pelin Önce",
+   "detail": "Kart 2",
+   "days": -5,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-07-20",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Mert Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-56740213-b0f5-4e3a-aa5a-7c22e81fd0d4"
+   },
+   "seq": 3,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-d98b020e-a7fe-4c05-8878-9dd60fa41ccf",
+   "accountName": "Mert Taksit",
+   "detail": "Kart 1",
+   "days": 25,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Pelin Önce",
+   "ref": {
+    "type": "plan",
+    "id": "plan-632cf86b-0db8-4bd1-b4d8-c22ac64bd613"
+   },
+   "seq": 3,
+   "fullAmount": 500,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-8f538c51-0efd-4ff2-9dd3-b6267c15d0b4",
+   "accountName": "Pelin Önce",
+   "detail": "Kart 2",
+   "days": 25,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-07-20",
+   "direction": "in",
+   "amount": 1000,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Mert Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-56740213-b0f5-4e3a-aa5a-7c22e81fd0d4"
+   },
+   "seq": 3,
+   "fullAmount": 1000,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-d98b020e-a7fe-4c05-8878-9dd60fa41ccf",
+   "accountName": "Mert Taksit",
+   "balance": 4500
+  },
+  {
+   "date": "2026-07-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Pelin Önce",
+   "ref": {
+    "type": "plan",
+    "id": "plan-632cf86b-0db8-4bd1-b4d8-c22ac64bd613"
+   },
+   "seq": 3,
+   "fullAmount": 500,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-8f538c51-0efd-4ff2-9dd3-b6267c15d0b4",
+   "accountName": "Pelin Önce",
+   "balance": 5000
+  },
+  {
+   "date": "2026-05-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Pelin Önce",
+   "ref": {
+    "type": "plan",
+    "id": "plan-632cf86b-0db8-4bd1-b4d8-c22ac64bd613"
+   },
+   "seq": 1,
+   "fullAmount": 500,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-8f538c51-0efd-4ff2-9dd3-b6267c15d0b4",
+   "accountName": "Pelin Önce"
+  },
+  {
+   "date": "2026-06-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Pelin Önce",
+   "ref": {
+    "type": "plan",
+    "id": "plan-632cf86b-0db8-4bd1-b4d8-c22ac64bd613"
+   },
+   "seq": 2,
+   "fullAmount": 500,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-8f538c51-0efd-4ff2-9dd3-b6267c15d0b4",
+   "accountName": "Pelin Önce"
+  },
+  {
+   "date": "2026-06-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Mert Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-56740213-b0f5-4e3a-aa5a-7c22e81fd0d4"
+   },
+   "seq": 2,
+   "fullAmount": 1000,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-d98b020e-a7fe-4c05-8878-9dd60fa41ccf",
+   "accountName": "Mert Taksit"
+  }
+ ]
+}

@@ -1,0 +1,551 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "rastgele-s1-1",
+ "aciklama": "uretici.py --tur s1 --tohum 1 --islem 60",
+ "dayanak": "KARARLAR.md C (2.4.5 madde 6: S1, K6.1–K6.4); ders 17",
+ "bugun": "2026-06-30",
+ "adimlar": [
+  {
+   "id": "c-d",
+   "islem": "cari_ac",
+   "ad": "D",
+   "isim": "Rastgele Delta 1",
+   "tarih": "2026-03-01",
+   "acilis": "1784,63",
+   "acilisVade": "2026-04-28"
+  },
+  {
+   "id": "c-e",
+   "islem": "cari_ac",
+   "ad": "E",
+   "isim": "Rastgele Epsilon 1",
+   "tarih": "2026-03-01",
+   "acilis": "2000,09",
+   "acilisVade": "2026-05-05"
+  },
+  {
+   "id": "c-s",
+   "islem": "cari_ac",
+   "ad": "S",
+   "isim": "Rastgele Sigma Tedarik 1",
+   "tarih": "2026-03-01",
+   "tur": "tedarikci",
+   "acilis": "785,46",
+   "acilisYon": "alacak"
+  },
+  {
+   "id": "u-v",
+   "islem": "kullanici_ac",
+   "ad": "V1",
+   "rol": "avukat",
+   "kaldir": [
+    "accounts.view"
+   ]
+  },
+  {
+   "id": "s000",
+   "islem": "alis_iade",
+   "cari": "S",
+   "tutar": "237,63",
+   "tarih": "2026-03-03"
+  },
+  {
+   "id": "s001",
+   "islem": "fatura",
+   "ad": "G1",
+   "cari": "D",
+   "tutar": "1680,40",
+   "tarih": "2026-03-03"
+  },
+  {
+   "id": "s002",
+   "islem": "tahsilat",
+   "cari": "S",
+   "tutar": "360,36",
+   "tarih": "2026-03-05"
+  },
+  {
+   "id": "s003",
+   "islem": "fatura",
+   "ad": "G2",
+   "cari": "D",
+   "tutar": "2715,06",
+   "tarih": "2026-03-06"
+  },
+  {
+   "id": "s004",
+   "islem": "evrak",
+   "ad": "EV1",
+   "cari": "D",
+   "tur": "cek",
+   "tutar": "1006,13",
+   "tarih": "2026-03-08"
+  },
+  {
+   "id": "s005",
+   "islem": "stok_satis_hesap",
+   "cari": "S",
+   "tutar": "382,26",
+   "tarih": "2026-03-11"
+  },
+  {
+   "id": "s006",
+   "islem": "tahsilat",
+   "cari": "D",
+   "tutar": "3198,07",
+   "tarih": "2026-03-11"
+  },
+  {
+   "id": "s007",
+   "islem": "evrak",
+   "ad": "EV2",
+   "cari": "D",
+   "tur": "cek",
+   "tutar": "850,80",
+   "tarih": "2026-03-14"
+  },
+  {
+   "id": "s008",
+   "islem": "stok_satis_hesap",
+   "cari": "S",
+   "tutar": "971,64",
+   "tarih": "2026-03-14"
+  },
+  {
+   "id": "s009",
+   "islem": "supheli_al",
+   "ad": "SPs009",
+   "cari": "E",
+   "tutar": "181,31",
+   "tarih": "2026-03-14"
+  },
+  {
+   "id": "s009d",
+   "islem": "degersiz",
+   "supheli": "SPs009",
+   "tutar": "181,31",
+   "tarih": "2026-03-14"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol"
+  },
+  {
+   "id": "s010",
+   "islem": "borc",
+   "cari": "E",
+   "tutar": "2042,44",
+   "tarih": "2026-03-14"
+  },
+  {
+   "id": "s011",
+   "islem": "stok_satis_hesap",
+   "cari": "S",
+   "tutar": "647,19",
+   "tarih": "2026-03-16"
+  },
+  {
+   "id": "s012",
+   "islem": "tahsilat",
+   "cari": "D",
+   "tutar": "2173,16",
+   "tarih": "2026-03-17"
+  },
+  {
+   "id": "s013",
+   "islem": "tahsilat",
+   "cari": "E",
+   "tutar": "1861,08",
+   "tarih": "2026-03-17"
+  },
+  {
+   "id": "s014",
+   "islem": "tahsilat",
+   "cari": "D",
+   "tutar": "2057,58",
+   "tarih": "2026-03-17"
+  },
+  {
+   "id": "s015",
+   "islem": "evrak",
+   "ad": "EV3",
+   "cari": "E",
+   "tur": "cek",
+   "tutar": "1214,06",
+   "tarih": "2026-03-17"
+  },
+  {
+   "id": "s016",
+   "islem": "tahsilat",
+   "cari": "D",
+   "tutar": "429,15",
+   "tarih": "2026-03-18"
+  },
+  {
+   "id": "s017",
+   "islem": "fatura",
+   "ad": "A1",
+   "cari": "S",
+   "tur": "alis",
+   "tutar": "3700,00",
+   "tarih": "2026-03-20"
+  },
+  {
+   "id": "s018",
+   "islem": "tahsilat",
+   "cari": "E",
+   "tutar": "163,66",
+   "tarih": "2026-03-21"
+  },
+  {
+   "id": "s019",
+   "islem": "hareket_duzenle",
+   "hareket": "s010",
+   "beklenen": "2026-05-28"
+  },
+  {
+   "id": "k2",
+   "islem": "kontrol"
+  },
+  {
+   "id": "s020",
+   "islem": "borc",
+   "cari": "D",
+   "tutar": "1390,54",
+   "tarih": "2026-03-24"
+  },
+  {
+   "id": "s021",
+   "islem": "fatura",
+   "ad": "G3",
+   "cari": "E",
+   "tutar": "756,58",
+   "tarih": "2026-03-24"
+  },
+  {
+   "id": "s022",
+   "islem": "supheli_al",
+   "ad": "SPs022",
+   "cari": "E",
+   "tutar": "964,85",
+   "tarih": "2026-03-26"
+  },
+  {
+   "id": "s022d",
+   "islem": "degersiz",
+   "supheli": "SPs022",
+   "tutar": "964,85",
+   "tarih": "2026-03-26"
+  },
+  {
+   "id": "s023",
+   "islem": "fatura",
+   "ad": "G4",
+   "cari": "D",
+   "tutar": "4700,00",
+   "tarih": "2026-03-28"
+  },
+  {
+   "id": "s024",
+   "islem": "fatura",
+   "ad": "A2",
+   "cari": "S",
+   "tur": "alis",
+   "tutar": "2774,98",
+   "tarih": "2026-03-28"
+  },
+  {
+   "id": "s025",
+   "islem": "fatura",
+   "ad": "G5",
+   "cari": "D",
+   "tutar": "2725,87",
+   "tarih": "2026-03-28"
+  },
+  {
+   "id": "s026",
+   "islem": "fatura",
+   "ad": "G6",
+   "cari": "D",
+   "tutar": "4800,00",
+   "tarih": "2026-03-31"
+  },
+  {
+   "id": "s027",
+   "islem": "alacak",
+   "cari": "S",
+   "tutar": "4500,00",
+   "tarih": "2026-03-31",
+   "vade": "2026-07-15"
+  },
+  {
+   "id": "s028",
+   "islem": "stok_satis_hesap",
+   "cari": "S",
+   "tutar": "711,02",
+   "tarih": "2026-03-31"
+  },
+  {
+   "id": "s029",
+   "islem": "supheli_al",
+   "ad": "SPs029",
+   "cari": "D",
+   "tutar": "584,20",
+   "tarih": "2026-04-01"
+  },
+  {
+   "id": "s029d",
+   "islem": "degersiz",
+   "supheli": "SPs029",
+   "tutar": "584,20",
+   "tarih": "2026-04-01"
+  },
+  {
+   "id": "k3",
+   "islem": "kontrol"
+  },
+  {
+   "id": "s030",
+   "islem": "fatura",
+   "ad": "G7",
+   "cari": "E",
+   "tutar": "2300,00",
+   "tarih": "2026-04-03"
+  },
+  {
+   "id": "s031",
+   "islem": "tahsilat",
+   "cari": "D",
+   "tutar": "763,15",
+   "tarih": "2026-04-03"
+  },
+  {
+   "id": "s032",
+   "islem": "hareket_sil",
+   "hareket": "s006"
+  },
+  {
+   "id": "s033",
+   "islem": "fatura",
+   "ad": "A3",
+   "cari": "S",
+   "tur": "alis",
+   "tutar": "1198,58",
+   "tarih": "2026-04-04"
+  },
+  {
+   "id": "s034",
+   "islem": "borc",
+   "cari": "D",
+   "tutar": "1196,98",
+   "tarih": "2026-04-07",
+   "vade": "2026-06-04"
+  },
+  {
+   "id": "s035",
+   "islem": "hareket_geri_yukle",
+   "hareket": "s006"
+  },
+  {
+   "id": "s036",
+   "islem": "alis_iade",
+   "cari": "S",
+   "tutar": "136,17",
+   "tarih": "2026-04-10"
+  },
+  {
+   "id": "s037",
+   "islem": "odeme",
+   "cari": "S",
+   "tutar": "1612,75",
+   "tarih": "2026-04-11"
+  },
+  {
+   "id": "s038",
+   "islem": "evrak",
+   "ad": "EV4",
+   "cari": "E",
+   "tur": "cek",
+   "tutar": "950,18",
+   "tarih": "2026-04-14"
+  },
+  {
+   "id": "s039",
+   "islem": "evrak",
+   "ad": "EV5",
+   "cari": "D",
+   "tur": "cek",
+   "tutar": "1188,90",
+   "tarih": "2026-04-14"
+  },
+  {
+   "id": "k4",
+   "islem": "kontrol"
+  },
+  {
+   "id": "s040",
+   "islem": "fatura",
+   "ad": "G8",
+   "cari": "E",
+   "tutar": "1300,00",
+   "tarih": "2026-04-15"
+  },
+  {
+   "id": "s041",
+   "islem": "tahsilat",
+   "cari": "E",
+   "tutar": "598,67",
+   "tarih": "2026-04-18",
+   "fatura": "G8"
+  },
+  {
+   "id": "s042",
+   "islem": "borc",
+   "cari": "D",
+   "tutar": "4700,00",
+   "tarih": "2026-04-19",
+   "vade": "2026-06-27",
+   "beklenen": "2026-08-16"
+  },
+  {
+   "id": "s043",
+   "islem": "tahsilat",
+   "cari": "E",
+   "tutar": "128,89",
+   "tarih": "2026-04-20"
+  },
+  {
+   "id": "s044",
+   "islem": "fatura",
+   "ad": "G9",
+   "cari": "E",
+   "tutar": "400,00",
+   "tarih": "2026-04-22"
+  },
+  {
+   "id": "s045",
+   "islem": "odeme",
+   "cari": "S",
+   "tutar": "364,37",
+   "tarih": "2026-04-22",
+   "fatura": "A3"
+  },
+  {
+   "id": "s046",
+   "islem": "alacak",
+   "cari": "S",
+   "tutar": "2467,81",
+   "tarih": "2026-04-22",
+   "beklenen": "2026-08-19"
+  },
+  {
+   "id": "s047",
+   "islem": "hareket_sil",
+   "hareket": "s037"
+  },
+  {
+   "id": "s048",
+   "islem": "fatura",
+   "ad": "A4",
+   "cari": "S",
+   "tur": "alis",
+   "tutar": "1400,00",
+   "tarih": "2026-04-25"
+  },
+  {
+   "id": "s049",
+   "islem": "odeme",
+   "cari": "S",
+   "tutar": "730,69",
+   "tarih": "2026-04-27",
+   "fatura": "A3"
+  },
+  {
+   "id": "k5",
+   "islem": "kontrol"
+  },
+  {
+   "id": "s050",
+   "islem": "fatura",
+   "ad": "G10",
+   "cari": "E",
+   "tutar": "4200,00",
+   "tarih": "2026-04-28"
+  },
+  {
+   "id": "s051",
+   "islem": "alis_iade",
+   "cari": "S",
+   "tutar": "1125,88",
+   "tarih": "2026-04-30"
+  },
+  {
+   "id": "s052",
+   "islem": "fatura",
+   "ad": "G11",
+   "cari": "E",
+   "tutar": "2024,51",
+   "tarih": "2026-04-30"
+  },
+  {
+   "id": "s053",
+   "islem": "fatura",
+   "ad": "A5",
+   "cari": "S",
+   "tur": "alis",
+   "tutar": "3300,00",
+   "tarih": "2026-05-01"
+  },
+  {
+   "id": "s054",
+   "islem": "tahsilat",
+   "cari": "E",
+   "tutar": "961,74",
+   "tarih": "2026-05-03"
+  },
+  {
+   "id": "s055",
+   "islem": "odeme",
+   "cari": "S",
+   "tutar": "91,16",
+   "tarih": "2026-05-04"
+  },
+  {
+   "id": "s056",
+   "islem": "tahsilat",
+   "cari": "S",
+   "tutar": "748,83",
+   "tarih": "2026-05-04"
+  },
+  {
+   "id": "s057",
+   "islem": "odeme",
+   "cari": "S",
+   "tutar": "1496,52",
+   "tarih": "2026-05-04"
+  },
+  {
+   "id": "s058",
+   "islem": "borc",
+   "cari": "E",
+   "tutar": "2613,02",
+   "tarih": "2026-05-05"
+  },
+  {
+   "id": "s059",
+   "islem": "borc",
+   "cari": "E",
+   "tutar": "1439,92",
+   "tarih": "2026-05-06",
+   "vade": "2026-08-02"
+  },
+  {
+   "id": "k6",
+   "islem": "kontrol"
+  },
+  {
+   "id": "kson",
+   "islem": "kontrol"
+  }
+ ]
+}
