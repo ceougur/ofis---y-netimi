@@ -5,3 +5,5 @@
 15:51:28 BİTTİ d79 UTC v251 çıkış 1; d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade: 41/52 tuttu; k1:cari:S:bakiye=60000 k1:cari:S:gecikmis=30000 k1:fatura:SKF2:acik=30000 k1:kart:KS:kalan=30000 k1:kart:KS:odenen=30000 k1:kart:KS:toplam=60000
 15:51:30 BAŞLA d79 Europe_Istanbul aday yük 0.59 0.52 0.90
 15:51:31 BİTTİ d79 Europe_Istanbul aday çıkış 0; d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade: 52/52 tuttu; k1:cari:S:bakiye=60000 k1:cari:S:gecikmis=0 k1:fatura:SKF2:acik=0 k1:kart:KS:kalan=60000 k1:kart:KS:odenen=0 k1:kart:KS:toplam=60000
+15:51:33 BAŞLA d79 Europe_Istanbul v251 yük 0.59 0.52 0.90
+15:51:34 BİTTİ d79 Europe_Istanbul v251 çıkış 1; d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade: 41/52 tuttu; k1:cari:S:bakiye=60000 k1:cari:S:gecikmis=30000 k1:fatura:SKF2:acik=30000 k1:kart:KS:kalan=30000 k1:kart:KS:odenen=30000 k1:kart:KS:toplam=60000
