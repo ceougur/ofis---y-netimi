@@ -4,3 +4,5 @@
 03:05:21 ana-mm1-degisen-UTC TZ=UTC cikis 0
 03:05:22 ana-mm1-eski-yeni-Istanbul TZ=Europe/Istanbul cikis 0
 03:05:44 ana-mm1-eski-degisen-Istanbul TZ=Europe/Istanbul cikis 0
+03:05:48 ana-mm1-yeni-Istanbul TZ=Europe/Istanbul cikis 0
+03:06:09 ana-mm1-degisen-Istanbul TZ=Europe/Istanbul cikis 0
