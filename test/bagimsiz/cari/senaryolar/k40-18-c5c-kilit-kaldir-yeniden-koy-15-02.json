@@ -13,10 +13,58 @@
    "tarih": "2026-09-01"
   },
   {
+   "id": "c-RK2",
+   "islem": "cari_ac",
+   "ad": "RK2",
+   "isim": "Kc40 RK2",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-RK3",
+   "islem": "cari_ac",
+   "ad": "RK3",
+   "isim": "Kc40 RK3",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "d-RK3",
+   "islem": "fatura",
+   "ad": "DRK3",
+   "cari": "RK3",
+   "tutar": "1000",
+   "tarih": "2026-11-01"
+  },
+  {
    "id": "f-RB2",
    "islem": "fatura",
    "ad": "FRB2",
    "cari": "RB2",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-RK2",
+   "islem": "fatura",
+   "ad": "FRK2",
+   "cari": "RK2",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-RK3",
+   "islem": "fatura",
+   "ad": "FRK3",
+   "cari": "RK3",
    "tutar": "900",
    "adet": 3,
    "tarih": "2026-12-01",
@@ -33,6 +81,13 @@
    "tarih": "2026-12-10"
   },
   {
+   "id": "t-RK2",
+   "islem": "tahsilat",
+   "cari": "RK2",
+   "tutar": "300",
+   "tarih": "2026-12-10"
+  },
+  {
    "id": "d-RB2",
    "islem": "fatura",
    "ad": "DRB2",
@@ -41,67 +96,12 @@
    "tarih": "2026-12-11"
   },
   {
-   "id": "c-RK2",
-   "islem": "cari_ac",
-   "ad": "RK2",
-   "isim": "Kc40 RK2",
-   "tarih": "2026-09-01"
-  },
-  {
-   "id": "f-RK2",
-   "islem": "fatura",
-   "ad": "FRK2",
-   "cari": "RK2",
-   "tutar": "900",
-   "adet": 3,
-   "tarih": "2026-12-01",
-   "taksit": {
-    "sayi": 3,
-    "ilkVade": "2027-02-01"
-   }
-  },
-  {
-   "id": "t-RK2",
-   "islem": "tahsilat",
-   "cari": "RK2",
-   "tutar": "300",
-   "tarih": "2026-12-10"
-  },
-  {
    "id": "d-RK2",
    "islem": "fatura",
    "ad": "DRK2",
    "cari": "RK2",
    "tutar": "1000",
    "tarih": "2026-12-11"
-  },
-  {
-   "id": "c-RK3",
-   "islem": "cari_ac",
-   "ad": "RK3",
-   "isim": "Kc40 RK3",
-   "tarih": "2026-09-01"
-  },
-  {
-   "id": "f-RK3",
-   "islem": "fatura",
-   "ad": "FRK3",
-   "cari": "RK3",
-   "tutar": "900",
-   "adet": 3,
-   "tarih": "2026-12-01",
-   "taksit": {
-    "sayi": 3,
-    "ilkVade": "2027-02-01"
-   }
-  },
-  {
-   "id": "d-RK3",
-   "islem": "fatura",
-   "ad": "DRK3",
-   "cari": "RK3",
-   "tutar": "1000",
-   "tarih": "2026-11-01"
   },
   {
    "id": "kilit",

@@ -13,10 +13,146 @@
    "tarih": "2026-09-01"
   },
   {
+   "id": "c-LK2",
+   "islem": "cari_ac",
+   "ad": "LK2",
+   "isim": "Kc40 LK2",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-LK3",
+   "islem": "cari_ac",
+   "ad": "LK3",
+   "isim": "Kc40 LK3",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-LK4",
+   "islem": "cari_ac",
+   "ad": "LK4",
+   "isim": "Kc40 LK4",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-LB2",
+   "islem": "cari_ac",
+   "ad": "LB2",
+   "isim": "Kc40 LB2",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-LB3",
+   "islem": "cari_ac",
+   "ad": "LB3",
+   "isim": "Kc40 LB3",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-LI3",
+   "islem": "cari_ac",
+   "ad": "LI3",
+   "isim": "Kc40 LI3",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "d-LK3",
+   "islem": "fatura",
+   "ad": "DLK3",
+   "cari": "LK3",
+   "tutar": "1000",
+   "tarih": "2026-11-01"
+  },
+  {
+   "id": "d-LI3",
+   "islem": "fatura",
+   "ad": "DLI3",
+   "cari": "LI3",
+   "tutar": "1000",
+   "tarih": "2026-11-01"
+  },
+  {
    "id": "f-LK1",
    "islem": "fatura",
    "ad": "FLK1",
    "cari": "LK1",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-LK2",
+   "islem": "fatura",
+   "ad": "FLK2",
+   "cari": "LK2",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-LK3",
+   "islem": "fatura",
+   "ad": "FLK3",
+   "cari": "LK3",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-LK4",
+   "islem": "fatura",
+   "ad": "FLK4",
+   "cari": "LK4",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-LB2",
+   "islem": "fatura",
+   "ad": "FLB2",
+   "cari": "LB2",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-LB3",
+   "islem": "fatura",
+   "ad": "FLB3",
+   "cari": "LB3",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-LI3",
+   "islem": "fatura",
+   "ad": "FLI3",
+   "cari": "LI3",
    "tutar": "900",
    "adet": 3,
    "tarih": "2026-12-01",
@@ -33,29 +169,23 @@
    "tarih": "2026-12-10"
   },
   {
-   "id": "c-LK2",
-   "islem": "cari_ac",
-   "ad": "LK2",
-   "isim": "Kc40 LK2",
-   "tarih": "2026-09-01"
-  },
-  {
-   "id": "f-LK2",
-   "islem": "fatura",
-   "ad": "FLK2",
-   "cari": "LK2",
-   "tutar": "900",
-   "adet": 3,
-   "tarih": "2026-12-01",
-   "taksit": {
-    "sayi": 3,
-    "ilkVade": "2027-02-01"
-   }
-  },
-  {
    "id": "t-LK2",
    "islem": "tahsilat",
    "cari": "LK2",
+   "tutar": "300",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "t-LB2",
+   "islem": "tahsilat",
+   "cari": "LB2",
+   "tutar": "300",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "t-LB3",
+   "islem": "tahsilat",
+   "cari": "LB3",
    "tutar": "300",
    "tarih": "2026-12-10"
   },
@@ -68,81 +198,6 @@
    "tarih": "2026-12-11"
   },
   {
-   "id": "c-LK3",
-   "islem": "cari_ac",
-   "ad": "LK3",
-   "isim": "Kc40 LK3",
-   "tarih": "2026-09-01"
-  },
-  {
-   "id": "f-LK3",
-   "islem": "fatura",
-   "ad": "FLK3",
-   "cari": "LK3",
-   "tutar": "900",
-   "adet": 3,
-   "tarih": "2026-12-01",
-   "taksit": {
-    "sayi": 3,
-    "ilkVade": "2027-02-01"
-   }
-  },
-  {
-   "id": "d-LK3",
-   "islem": "fatura",
-   "ad": "DLK3",
-   "cari": "LK3",
-   "tutar": "1000",
-   "tarih": "2026-11-01"
-  },
-  {
-   "id": "c-LK4",
-   "islem": "cari_ac",
-   "ad": "LK4",
-   "isim": "Kc40 LK4",
-   "tarih": "2026-09-01"
-  },
-  {
-   "id": "f-LK4",
-   "islem": "fatura",
-   "ad": "FLK4",
-   "cari": "LK4",
-   "tutar": "900",
-   "adet": 3,
-   "tarih": "2026-12-01",
-   "taksit": {
-    "sayi": 3,
-    "ilkVade": "2027-02-01"
-   }
-  },
-  {
-   "id": "c-LB2",
-   "islem": "cari_ac",
-   "ad": "LB2",
-   "isim": "Kc40 LB2",
-   "tarih": "2026-09-01"
-  },
-  {
-   "id": "f-LB2",
-   "islem": "fatura",
-   "ad": "FLB2",
-   "cari": "LB2",
-   "tutar": "900",
-   "adet": 3,
-   "tarih": "2026-12-01",
-   "taksit": {
-    "sayi": 3,
-    "ilkVade": "2027-02-01"
-   }
-  },
-  {
-   "id": "t-LB2",
-   "islem": "tahsilat",
-   "cari": "LB2",
-   "tutar": "300",
-   "tarih": "2026-12-10"
-  },
-  {
    "id": "d-LB2",
    "islem": "fatura",
    "ad": "DLB2",
@@ -151,67 +206,12 @@
    "tarih": "2026-12-11"
   },
   {
-   "id": "c-LB3",
-   "islem": "cari_ac",
-   "ad": "LB3",
-   "isim": "Kc40 LB3",
-   "tarih": "2026-09-01"
-  },
-  {
-   "id": "f-LB3",
-   "islem": "fatura",
-   "ad": "FLB3",
-   "cari": "LB3",
-   "tutar": "900",
-   "adet": 3,
-   "tarih": "2026-12-01",
-   "taksit": {
-    "sayi": 3,
-    "ilkVade": "2027-02-01"
-   }
-  },
-  {
-   "id": "t-LB3",
-   "islem": "tahsilat",
-   "cari": "LB3",
-   "tutar": "300",
-   "tarih": "2026-12-10"
-  },
-  {
    "id": "d-LB3",
    "islem": "fatura",
    "ad": "DLB3",
    "cari": "LB3",
    "tutar": "200",
    "tarih": "2026-12-11"
-  },
-  {
-   "id": "c-LI3",
-   "islem": "cari_ac",
-   "ad": "LI3",
-   "isim": "Kc40 LI3",
-   "tarih": "2026-09-01"
-  },
-  {
-   "id": "f-LI3",
-   "islem": "fatura",
-   "ad": "FLI3",
-   "cari": "LI3",
-   "tutar": "900",
-   "adet": 3,
-   "tarih": "2026-12-01",
-   "taksit": {
-    "sayi": 3,
-    "ilkVade": "2027-02-01"
-   }
-  },
-  {
-   "id": "d-LI3",
-   "islem": "fatura",
-   "ad": "DLI3",
-   "cari": "LI3",
-   "tutar": "1000",
-   "tarih": "2026-11-01"
   },
   {
    "id": "kilit",

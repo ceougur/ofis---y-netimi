@@ -13,6 +13,13 @@
    "tarih": "2026-09-01"
   },
   {
+   "id": "c-G",
+   "islem": "cari_ac",
+   "ad": "G",
+   "isim": "Kc40 G",
+   "tarih": "2026-09-01"
+  },
+  {
    "id": "f-E",
    "islem": "fatura",
    "ad": "FE",
@@ -24,21 +31,6 @@
     "sayi": 3,
     "ilkVade": "2027-02-01"
    }
-  },
-  {
-   "id": "i-E",
-   "islem": "iade",
-   "ad": "IE",
-   "fatura": "FE",
-   "adet": 1,
-   "tarih": "2027-03-15"
-  },
-  {
-   "id": "c-G",
-   "islem": "cari_ac",
-   "ad": "G",
-   "isim": "Kc40 G",
-   "tarih": "2026-09-01"
   },
   {
    "id": "f-G",
@@ -61,6 +53,14 @@
    "adet": 1,
    "tarih": "2027-01-10",
    "geri": "nakit"
+  },
+  {
+   "id": "i-E",
+   "islem": "iade",
+   "ad": "IE",
+   "fatura": "FE",
+   "adet": 1,
+   "tarih": "2027-03-15"
   },
   {
    "id": "k1",

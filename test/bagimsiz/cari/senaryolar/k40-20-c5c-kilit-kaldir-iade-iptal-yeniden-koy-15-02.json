@@ -13,10 +13,38 @@
    "tarih": "2026-09-01"
   },
   {
+   "id": "c-QK3",
+   "islem": "cari_ac",
+   "ad": "QK3",
+   "isim": "Kc40 QK3",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "d-QK3",
+   "islem": "fatura",
+   "ad": "DQK3",
+   "cari": "QK3",
+   "tutar": "1000",
+   "tarih": "2026-11-01"
+  },
+  {
    "id": "f-QK2",
    "islem": "fatura",
    "ad": "FQK2",
    "cari": "QK2",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-QK3",
+   "islem": "fatura",
+   "ad": "FQK3",
+   "cari": "QK3",
    "tutar": "900",
    "adet": 3,
    "tarih": "2026-12-01",
@@ -39,34 +67,6 @@
    "cari": "QK2",
    "tutar": "1000",
    "tarih": "2026-12-11"
-  },
-  {
-   "id": "c-QK3",
-   "islem": "cari_ac",
-   "ad": "QK3",
-   "isim": "Kc40 QK3",
-   "tarih": "2026-09-01"
-  },
-  {
-   "id": "f-QK3",
-   "islem": "fatura",
-   "ad": "FQK3",
-   "cari": "QK3",
-   "tutar": "900",
-   "adet": 3,
-   "tarih": "2026-12-01",
-   "taksit": {
-    "sayi": 3,
-    "ilkVade": "2027-02-01"
-   }
-  },
-  {
-   "id": "d-QK3",
-   "islem": "fatura",
-   "ad": "DQK3",
-   "cari": "QK3",
-   "tutar": "1000",
-   "tarih": "2026-11-01"
   },
   {
    "id": "kilit",

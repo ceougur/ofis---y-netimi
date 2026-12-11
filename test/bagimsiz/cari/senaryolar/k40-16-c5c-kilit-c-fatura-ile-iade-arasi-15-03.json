@@ -13,6 +13,42 @@
    "tarih": "2026-09-01"
   },
   {
+   "id": "c-UK2",
+   "islem": "cari_ac",
+   "ad": "UK2",
+   "isim": "Kc40 UK2",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-UK3",
+   "islem": "cari_ac",
+   "ad": "UK3",
+   "isim": "Kc40 UK3",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-UK4",
+   "islem": "cari_ac",
+   "ad": "UK4",
+   "isim": "Kc40 UK4",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-M",
+   "islem": "cari_ac",
+   "ad": "M",
+   "isim": "Kc40 M",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "d-UK3",
+   "islem": "fatura",
+   "ad": "DUK3",
+   "cari": "UK3",
+   "tutar": "1000",
+   "tarih": "2026-11-01"
+  },
+  {
    "id": "f-UB2",
    "islem": "fatura",
    "ad": "FUB2",
@@ -24,28 +60,6 @@
     "sayi": 3,
     "ilkVade": "2027-02-01"
    }
-  },
-  {
-   "id": "t-UB2",
-   "islem": "tahsilat",
-   "cari": "UB2",
-   "tutar": "300",
-   "tarih": "2026-12-10"
-  },
-  {
-   "id": "d-UB2",
-   "islem": "fatura",
-   "ad": "DUB2",
-   "cari": "UB2",
-   "tutar": "1000",
-   "tarih": "2026-12-11"
-  },
-  {
-   "id": "c-UK2",
-   "islem": "cari_ac",
-   "ad": "UK2",
-   "isim": "Kc40 UK2",
-   "tarih": "2026-09-01"
   },
   {
    "id": "f-UK2",
@@ -61,28 +75,6 @@
    }
   },
   {
-   "id": "t-UK2",
-   "islem": "tahsilat",
-   "cari": "UK2",
-   "tutar": "300",
-   "tarih": "2026-12-10"
-  },
-  {
-   "id": "d-UK2",
-   "islem": "fatura",
-   "ad": "DUK2",
-   "cari": "UK2",
-   "tutar": "1000",
-   "tarih": "2026-12-11"
-  },
-  {
-   "id": "c-UK3",
-   "islem": "cari_ac",
-   "ad": "UK3",
-   "isim": "Kc40 UK3",
-   "tarih": "2026-09-01"
-  },
-  {
    "id": "f-UK3",
    "islem": "fatura",
    "ad": "FUK3",
@@ -96,21 +88,6 @@
    }
   },
   {
-   "id": "d-UK3",
-   "islem": "fatura",
-   "ad": "DUK3",
-   "cari": "UK3",
-   "tutar": "1000",
-   "tarih": "2026-11-01"
-  },
-  {
-   "id": "c-UK4",
-   "islem": "cari_ac",
-   "ad": "UK4",
-   "isim": "Kc40 UK4",
-   "tarih": "2026-09-01"
-  },
-  {
    "id": "f-UK4",
    "islem": "fatura",
    "ad": "FUK4",
@@ -122,13 +99,6 @@
     "sayi": 3,
     "ilkVade": "2027-02-01"
    }
-  },
-  {
-   "id": "c-M",
-   "islem": "cari_ac",
-   "ad": "M",
-   "isim": "Kc40 M",
-   "tarih": "2026-09-01"
   },
   {
    "id": "f-M",
@@ -149,6 +119,36 @@
    "ilkVade": "2027-02-01",
    "tarih": "2026-12-02",
    "mevcut": true
+  },
+  {
+   "id": "t-UB2",
+   "islem": "tahsilat",
+   "cari": "UB2",
+   "tutar": "300",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "t-UK2",
+   "islem": "tahsilat",
+   "cari": "UK2",
+   "tutar": "300",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "d-UB2",
+   "islem": "fatura",
+   "ad": "DUB2",
+   "cari": "UB2",
+   "tutar": "1000",
+   "tarih": "2026-12-11"
+  },
+  {
+   "id": "d-UK2",
+   "islem": "fatura",
+   "ad": "DUK2",
+   "cari": "UK2",
+   "tutar": "1000",
+   "tarih": "2026-12-11"
   },
   {
    "id": "kilit",

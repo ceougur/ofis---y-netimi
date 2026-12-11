@@ -13,6 +13,21 @@
    "tarih": "2026-09-01"
   },
   {
+   "id": "c-PK2",
+   "islem": "cari_ac",
+   "ad": "PK2",
+   "isim": "Kc40 PK2",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "d-PK3",
+   "islem": "fatura",
+   "ad": "DPK3",
+   "cari": "PK3",
+   "tutar": "1000",
+   "tarih": "2026-11-01"
+  },
+  {
    "id": "f-PK3",
    "islem": "fatura",
    "ad": "FPK3",
@@ -24,21 +39,6 @@
     "sayi": 3,
     "ilkVade": "2027-02-01"
    }
-  },
-  {
-   "id": "d-PK3",
-   "islem": "fatura",
-   "ad": "DPK3",
-   "cari": "PK3",
-   "tutar": "1000",
-   "tarih": "2026-11-01"
-  },
-  {
-   "id": "c-PK2",
-   "islem": "cari_ac",
-   "ad": "PK2",
-   "isim": "Kc40 PK2",
-   "tarih": "2026-09-01"
   },
   {
    "id": "f-PK2",
@@ -82,20 +82,6 @@
    "tarih": "2027-01-10"
   },
   {
-   "id": "i-PK3b",
-   "islem": "iade",
-   "ad": "IPK3b",
-   "fatura": "FPK3",
-   "adet": 1,
-   "tarih": "2027-01-12"
-  },
-  {
-   "id": "x-PK3",
-   "islem": "fatura_iptal",
-   "fatura": "IPK3a",
-   "tarih": "2027-01-14"
-  },
-  {
    "id": "i-PK2a",
    "islem": "iade",
    "ad": "IPK2a",
@@ -104,12 +90,26 @@
    "tarih": "2027-01-10"
   },
   {
+   "id": "i-PK3b",
+   "islem": "iade",
+   "ad": "IPK3b",
+   "fatura": "FPK3",
+   "adet": 1,
+   "tarih": "2027-01-12"
+  },
+  {
    "id": "i-PK2b",
    "islem": "iade",
    "ad": "IPK2b",
    "fatura": "FPK2",
    "adet": 1,
    "tarih": "2027-01-12"
+  },
+  {
+   "id": "x-PK3",
+   "islem": "fatura_iptal",
+   "fatura": "IPK3a",
+   "tarih": "2027-01-14"
   },
   {
    "id": "x-PK2",
