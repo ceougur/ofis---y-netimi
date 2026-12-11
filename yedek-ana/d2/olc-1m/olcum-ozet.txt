@@ -8,3 +8,5 @@
 08:56:18 BAŞLA hazırlık DEVAM (izli) 001; sınır 6600 sn; yük 0.09 0.85 1.15; grup bellek 7365 / 13674 MB (rss 1); disk boş 30G
 09:44:02 BİTTİ hazırlık DEVAM çıkış 0; koruma 0; en yüksek grup rss 10747 MB, kullanım 13674 MB; 72 ay denendi; yük 2.03 1.78 1.65; grup bellek 2517 / 13674 MB (rss 2); disk boş 26G
 09:45:57 BAŞLA ölçüm devir 001 (A); yük 0.39 1.24 1.46; grup bellek 6890 / 13674 MB (rss 1); disk boş 23G
+10:01:38 BELLEK KORUMASI: grup rss 12007 MB > 12000 MB — bu işin süreç grubu (14146) durduruluyor; yük 1.12 1.34 1.38; grup bellek 13674 / 13674 MB (rss 12008); disk boş 11G
+10:01:54 BİTTİ ölçüm devir çıkış 143; koruma 1; en yüksek grup rss 12007 MB, kullanım 13674 MB; ; yük 1.36 1.39 1.39; grup bellek 13674 / 13674 MB (rss 12001); disk boş 11G
