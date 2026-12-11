@@ -32,7 +32,7 @@ D=$Y/yedek-ana/d2/son
 B=/root/destek-ortam/ana-yk
 W=$B/aday
 V=$B/v251-k
-IS=${1:?iş adı: kahin | e2e | d3}
+IS=${1:?iş adı: kahin | dar | e2e | d3}
 BEKLENEN=${2:?son aday commit'i (9 hane)}
 KD=$D/kanit/$BEKLENEN
 CG=/sys/fs/cgroup/memory$(grep ':memory:' /proc/self/cgroup | cut -d: -f3)
@@ -152,6 +152,16 @@ PY
       kos son-okuyan-$n "$tz" 1800 node --test test/izt-izleyen-tur-250.test.mjs test/supheli-degersiz-s264-250.test.mjs test/supheli-degersiz-siniri-m2-251.test.mjs test/yapim-asamasi-kapisi.test.mjs test/platform-tasinabilirlik.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/kanit-araci.test.mjs test/ci-kapi-listesi.test.mjs test/yazim-duzeni.test.mjs
     done
     kos son-surucu-UTC UTC 3000 npm run test:surucu-muhasebe ;;
+  dar)  # 11.12 ~05:05 UTC eklendi — MM-1 × O-1 BİRLEŞİK AĞAÇ (son aday) ana oturum birleşim sınaması (AKIŞ; ders 9 / 10 / 58): iki farkın yeni + değişen birim testleri ve
+        # O-1'in 45 dosyalık komşu listesi (kaynak tarayıcılar dahil) UTC + İST; ci.yml'deki ilgili uçtan uca senaryolar İST'de (CI UTC'de koşar; d5-devir-252 'e2e' işinde iki TZ).
+        # ÖNCEDEN YAZILAN BEKLENEN: birim + komşu hepsi YEŞİL iki TZ (O-1 ağacında 16 / 16 + 488 / 488, MM-1 ağacında yeni + değişen testler yeşildi; birleşim çakışmasız);
+        # sekiz uçtan uca senaryo İST'de YEŞİL. Hız kabul ölçümü YOK: değişen yollar Yenile'nin durma kolu (BM-SON-MM1-R 'gerekmez') ve ön denetimin saf işlevi (ay × mahsup; okuyucu / SQL değişmedi).
+    mapfile -t TUM < <( { grep -E '^test/.+\.test\.mjs$' "$W/docs/kanit/2026-12-11/son-o1-test/is4-test-listesi.txt"; printf '%s\n' test/devir-son-o1-kdv-azalis-252.test.mjs test/son-mm1-ileti.test.mjs test/son-mm1-yenile-durma.test.mjs test/devir-ktapos2.test.mjs; } | awk '!g[$0]++')
+    echo "    birim + komşu: ${#TUM[@]} dosya" >> "$OZ"
+    for tz in UTC Europe/Istanbul; do n=${tz/Europe\/Istanbul/IST}; kos son-dar-birim-$n "$tz" 1800 node --test "${TUM[@]}"; done
+    for e in senaryo-son-mm1 senaryo-d5t2-yenile senaryo-kdv-mahsup-sonrasi-251 senaryo-bkt1-bildirim-252 senaryo-ui251-gorunum senaryo-kdv-devreden-251 senaryo-kdv-zincir-251 senaryo-defter-243; do
+      mkdir -p "$TMPDIR/ekran-$e-IST"; kos son-dar-e2e-$e-IST Europe/Istanbul 1200 env EKRAN_DIR="$TMPDIR/ekran-$e-IST" node test/e2e/$e.mjs
+    done ;;
   e2e)
     V251=$(eski_kur v2.5.1) || exit 1
     S7D=$(eski_kur t252-s7-d) || exit 1
