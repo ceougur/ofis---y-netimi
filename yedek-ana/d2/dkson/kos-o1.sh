@@ -8,7 +8,8 @@ kos() {  # kos <ad> <ağaç> <TZ>
   [ -z "$(git -C "$R" status --porcelain | grep -v node_modules)" ] || { echo "$ad: ağaç temiz değil" >> $D/ozet.txt; return 1; }
   echo "$(date -u +%H:%M:%S) BAŞLA $ad $(git -C "$R" rev-parse --short=9 HEAD) TZ=$tz yük $(cut -d' ' -f1-3 /proc/loadavg)" >> $D/ozet.txt
   ( cd "$R" && ROOT_KOD="$R" TZ=$tz TMPDIR=/root/destek-ortam/ana-yk/tmp-dkson bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 900 node --disable-warning=ExperimentalWarning "$D/d-kdv-azalan.mjs" ) > "$D/$ad.json" 2> "$D/$ad.err"
-  echo "$(date -u +%H:%M:%S) BİTTİ $ad çıkış $?" >> $D/ozet.txt
+  local r=$?
+  echo "$(date -u +%H:%M:%S) BİTTİ $ad çıkış $r" >> $D/ozet.txt
 }
 mkdir -p /root/destek-ortam/ana-yk/tmp-dkson
 kos o1-b2-UTC /root/destek-ortam/ana-yk/b2 UTC
