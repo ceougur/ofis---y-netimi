@@ -1,0 +1,16 @@
+11:04:20 BAŞLADI eski commit e8f58a955; yeni test dosyaları: test/ud4586c-devirli-iade-252.test.mjs; değişen kod:  4 files changed, 82 insertions(+), 10 deletions(-); yük 0.16 0.51 0.86 2/154 11029; grup rss 3 MB, kullanım 10698 / 13674 MB
+    taban ağacına kopyalanan (yalnız EKLENEN): test/ud4586c-devirli-iade-252.test.mjs
+11:04:20 BAŞLA ud4586-yk-eski-b506d2bd0-UTC (TZ=UTC) yük 0.16 0.51 0.86; grup rss 24 MB, kullanım 10719 / 13674 MB
+11:04:54 BİTTİ ud4586-yk-eski-b506d2bd0-UTC çıkış 1; [kanit] ud4586-yk-eski-b506d2bd0-UTC: BAŞARISIZ (çıkış 1; 11 başarısız, 0 iptal) · çıkış 1 · 3/14 geçti, 11 başarısız, 0 iptal, 0 atlanan · commit b506d2b +2 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5; grup rss 330 MB, kullanım 11046 / 13674 MB
+    not ok 1 - UD \#4586 (BM-UD4586-DVR-1 = A) — ÇEKİRDEK: devirli dosyada arşivdeki taksitli faturaya iade, devirli = devirsiz
+    not ok 2 - UD \#4586 C — KALAN: (e) geri ödemeli nakit iade — geri ödenen kısım karta düşmez (devirli = devirsiz)
+    not ok 3 - UD \#4586 C — KALAN: (f) Düzenle ve İptal / Sil (devirli = devirsiz)
+    not ok 4 - UD \#4586 C — KALAN: (g) Devri Yenile'den sonra sayılar aynı
+    not ok 5 - UD \#4586 C — KALAN: (h) aynı carinin iki arşiv faturası — iade yalnız kendi faturasının kartına uzanır
+    not ok 6 - UD \#4586 C — KALAN: (x) kilitten sonra kartın kendi tahsilatı iadeden ÖNCE (uzantının üst sınırı)
+    # tests 14
+    # pass 3
+    # fail 11
+    # cancelled 0
+    # skipped 0
+    # todo 0

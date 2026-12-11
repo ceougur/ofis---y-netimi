@@ -1,0 +1,814 @@
+TAP version 13
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UD \#4586 (BM-UD4586-DVR-1 = A) — ÇEKİRDEK: devirli dosyada arşivdeki taksitli faturaya iade, devirli = devirsiz
+    # Subtest: (a) B2 — iade 900, eski borç 1.000: kart 900 / 900 / 0, açık taksit yok, bakiye 700, gecikmiş 700 (devirli = devirsiz)
+    not ok 1 - (a) B2 — iade 900, eski borç 1.000: kart 900 / 900 / 0, açık taksit yok, bakiye 700, gecikmiş 700 (devirli = devirsiz)
+      ---
+      duration_ms: 2744.594425
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:128:37'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli: {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"invoice-25f81c39-578d-438d-8669-23c69fc72973","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"bag":"","isaret":null}}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-03-01:30000 2027-04-01:30000',
+        -   acikTaksit: '',
+            bakiye: 70000,
+        +   gecikmis: 10000,
+        -   gecikmis: 70000,
+            kart: [
+              90000,
+        +     30000,
+        +     60000
+        -     90000,
+        -     0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        acikTaksit: ''
+        bakiye: 70000
+        gecikmis: 70000
+      actual:
+        kart:
+          0: 90000
+          1: 30000
+          2: 60000
+        acikTaksit: '2027-03-01:30000 2027-04-01:30000'
+        bakiye: 70000
+        gecikmis: 10000
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:176:12
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:162:11)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Açık Faturalar: {"devirsiz":{"cols":["Vade","Fatura No","Taraf","Cari","Fatura Tarihi","Fatura Tutarı","Kalan","Gecikme","Dilim"],"rows":[["01.11.2026","FIS2026000000001","Alacak (Satış)","Devirli İade Kartı","01.11.2026","1.000,00 TL","700,00 TL","75 gün","61–90 Gün"]]},"devirli":{"cols":["Vade","Fatura No","Taraf","Cari","Fatura Tarihi","Fatura Tutarı","Kalan","Gecikme","Dilim"],"rows":[["01.11.2026","FIS2026000000001","Alacak (Satış)","Devirli İade Kartı","01.11.2026","1.000,00 TL","100,00 TL","75 gün","61–90 Gün"]]}}
+    # {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"invoice-25f81c39-578d-438d-8669-23c69fc72973","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"bag":"","isaret":null}}
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (b) K2 — iade 300, eski borç 1.000: kart 900 / 600 / 300 (01.04 açık), bakiye 1.300, gecikmiş 1.000; Alacak Yaşlandırma VG 300 · 61–90 Gün 1.000 · Toplam 1.300 (devirli = devirsiz)
+    not ok 2 - (b) K2 — iade 300, eski borç 1.000: kart 900 / 600 / 300 (01.04 açık), bakiye 1.300, gecikmiş 1.000; Alacak Yaşlandırma VG 300 · 61–90 Gün 1.000 · Toplam 1.300 (devirli = devirsiz)
+      ---
+      duration_ms: 2204.053047
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:128:37'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli: {"devirsiz":{"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","bakiye":130000,"gecikmis":100000,"bag":"invoice-3a8babd4-1b3a-4abc-90f8-cafb49ac6af8","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":130000,"gecikmis":70000,"bag":"","isaret":null},"yas":{"devirsiz":{"cols":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"row":["Devirli İade Kartı","75",30000,0,0,100000,0,"","",100000,130000]},"devirli":{"cols":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"row":["Devirli İade Kartı","75",60000,0,0,70000,0,"","",70000,130000]}}}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-03-01:30000 2027-04-01:30000',
+        -   acikTaksit: '2027-04-01:30000',
+            bakiye: 130000,
+        +   gecikmis: 70000,
+        -   gecikmis: 100000,
+            kart: [
+              90000,
+        +     30000,
+              60000,
+        -     30000
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        kart:
+          0: 90000
+          1: 60000
+          2: 30000
+        acikTaksit: '2027-04-01:30000'
+        bakiye: 130000
+        gecikmis: 100000
+      actual:
+        kart:
+          0: 90000
+          1: 30000
+          2: 60000
+        acikTaksit: '2027-03-01:30000 2027-04-01:30000'
+        bakiye: 130000
+        gecikmis: 70000
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:185:12
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:162:11)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Açık Faturalar: {"devirsiz":{"cols":["Vade","Fatura No","Taraf","Cari","Fatura Tarihi","Fatura Tutarı","Kalan","Gecikme","Dilim"],"rows":[["01.11.2026","FIS2026000000001","Alacak (Satış)","Devirli İade Kartı","01.11.2026","1.000,00 TL","1.000,00 TL","75 gün","61–90 Gün"]]},"devirli":{"cols":["Vade","Fatura No","Taraf","Cari","Fatura Tarihi","Fatura Tutarı","Kalan","Gecikme","Dilim"],"rows":[["01.11.2026","FIS2026000000001","Alacak (Satış)","Devirli İade Kartı","01.11.2026","1.000,00 TL","700,00 TL","75 gün","61–90 Gün"]]}}
+    # {"devirsiz":{"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","bakiye":130000,"gecikmis":100000,"bag":"invoice-3a8babd4-1b3a-4abc-90f8-cafb49ac6af8","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":130000,"gecikmis":70000,"bag":"","isaret":null},"yas":{"devirsiz":{"cols":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"row":["Devirli İade Kartı","75",30000,0,0,100000,0,"","",100000,130000]},"devirli":{"cols":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"row":["Devirli İade Kartı","75",60000,0,0,70000,0,"","",70000,130000]}}}
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (c) B — iade 900, başka borç yok: kart 900 / 900 / 0, bakiye −300, gecikmiş 0 (devirli = devirsiz)
+    ok 3 - (c) B — iade 900, başka borç yok: kart 900 / 900 / 0, bakiye −300, gecikmiş 0 (devirli = devirsiz)
+      ---
+      duration_ms: 2366.030986
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":-30000,"gecikmis":0,"bag":"invoice-a6459730-e598-4b5e-9a49-b2bc2071647d","isaret":1},"devirli":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":-30000,"gecikmis":0,"bag":"","isaret":null}}
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (d) değişmeyen — devirden önce ve kilitsizken yazılmış iade (işaret false): uzantı uygulanmaz, sayılar b506d2bd0 ile aynı
+    ok 4 - (d) değişmeyen — devirden önce ve kilitsizken yazılmış iade (işaret false): uzantı uygulanmaz, sayılar b506d2bd0 ile aynı
+      ---
+      duration_ms: 2202.47202
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","bakiye":130000,"gecikmis":100000,"bag":"invoice-ea357536-9dff-4244-9c61-be561f877cc1","isaret":0},"devirli":{"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","bakiye":130000,"gecikmis":100000,"bag":"devir-2026-kalem-inv:invoice-ea357536-9dff-4244-9c61-be561f877cc1","isaret":0}}
+    1..4
+not ok 1 - UD \#4586 (BM-UD4586-DVR-1 = A) — ÇEKİRDEK: devirli dosyada arşivdeki taksitli faturaya iade, devirli = devirsiz
+  ---
+  duration_ms: 9518.339234
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:172:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UD \#4586 C — KALAN: (e) geri ödemeli nakit iade — geri ödenen kısım karta düşmez (devirli = devirsiz)
+    # Subtest: (e1) B2 + geri ödeme 200: kart 900 / 900 / 0, bakiye 900, gecikmiş 900
+    not ok 1 - (e1) B2 + geri ödeme 200: kart 900 / 900 / 0, bakiye 900, gecikmiş 900
+      ---
+      duration_ms: 2342.703324
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:128:37'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz: {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":90000,"gecikmis":90000,"bag":"invoice-4e76b2bd-6a9f-4bb5-b4ef-4e49603d2984","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":90000,"gecikmis":30000,"bag":"","isaret":null}}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-03-01:30000 2027-04-01:30000',
+        -   acikTaksit: '',
+            bakiye: 90000,
+        +   gecikmis: 30000,
+        +   isaret: null,
+        -   gecikmis: 90000,
+        -   isaret: 1,
+            kart: [
+              90000,
+        +     30000,
+        +     60000
+        -     90000,
+        -     0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        acikTaksit: ''
+        bakiye: 90000
+        gecikmis: 90000
+        isaret: 1
+      actual:
+        kart:
+          0: 90000
+          1: 30000
+          2: 60000
+        acikTaksit: '2027-03-01:30000 2027-04-01:30000'
+        bakiye: 90000
+        gecikmis: 30000
+        isaret: ~
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:226:10
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:162:11)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":90000,"gecikmis":90000,"bag":"invoice-4e76b2bd-6a9f-4bb5-b4ef-4e49603d2984","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":90000,"gecikmis":30000,"bag":"","isaret":null}}
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (e2) B2 + geri ödeme 500: kart 900 / 700 / 200 (01.04 açık 200), bakiye 1.200, gecikmiş 1.000
+    not ok 2 - (e2) B2 + geri ödeme 500: kart 900 / 700 / 200 (01.04 açık 200), bakiye 1.200, gecikmiş 1.000
+      ---
+      duration_ms: 2363.276413
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:128:37'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz: {"devirsiz":{"kart":[90000,70000,20000],"acikTaksit":"2027-04-01:20000","bakiye":120000,"gecikmis":100000,"bag":"invoice-5a6c0f92-f839-4032-b048-91e7983e9981","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":120000,"gecikmis":60000,"bag":"","isaret":null}}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-03-01:30000 2027-04-01:30000',
+        -   acikTaksit: '2027-04-01:20000',
+            bakiye: 120000,
+        +   gecikmis: 60000,
+        +   isaret: null,
+        -   gecikmis: 100000,
+        -   isaret: 1,
+            kart: [
+              90000,
+        +     30000,
+        +     60000
+        -     70000,
+        -     20000
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        kart:
+          0: 90000
+          1: 70000
+          2: 20000
+        acikTaksit: '2027-04-01:20000'
+        bakiye: 120000
+        gecikmis: 100000
+        isaret: 1
+      actual:
+        kart:
+          0: 90000
+          1: 30000
+          2: 60000
+        acikTaksit: '2027-03-01:30000 2027-04-01:30000'
+        bakiye: 120000
+        gecikmis: 60000
+        isaret: ~
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:226:10
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:162:11)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"devirsiz":{"kart":[90000,70000,20000],"acikTaksit":"2027-04-01:20000","bakiye":120000,"gecikmis":100000,"bag":"invoice-5a6c0f92-f839-4032-b048-91e7983e9981","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":120000,"gecikmis":60000,"bag":"","isaret":null}}
+    1..2
+not ok 2 - UD \#4586 C — KALAN: (e) geri ödemeli nakit iade — geri ödenen kısım karta düşmez (devirli = devirsiz)
+  ---
+  duration_ms: 4706.396757
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:234:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UD \#4586 C — KALAN: (f) Düzenle ve İptal / Sil (devirli = devirsiz)
+    # Subtest: (f1) B2 iadesi Düzenle 3 → 2: kart 900 / 900 / 0, bakiye 1.000, gecikmiş 1.000; işaret yerinde
+    not ok 1 - (f1) B2 iadesi Düzenle 3 → 2: kart 900 / 900 / 0, bakiye 1.000, gecikmiş 1.000; işaret yerinde
+      ---
+      duration_ms: 2325.01596
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:128:37'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz: {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":100000,"gecikmis":100000,"bag":"invoice-ecea19ee-c903-4ca1-83bd-ebc2024125da","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":100000,"gecikmis":40000,"bag":"","isaret":null}}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-03-01:30000 2027-04-01:30000',
+        -   acikTaksit: '',
+            bakiye: 100000,
+        +   gecikmis: 40000,
+        +   isaret: null,
+        -   gecikmis: 100000,
+        -   isaret: 1,
+            kart: [
+              90000,
+        +     30000,
+        +     60000
+        -     90000,
+        -     0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        acikTaksit: ''
+        bakiye: 100000
+        gecikmis: 100000
+        isaret: 1
+      actual:
+        kart:
+          0: 90000
+          1: 30000
+          2: 60000
+        acikTaksit: '2027-03-01:30000 2027-04-01:30000'
+        bakiye: 100000
+        gecikmis: 40000
+        isaret: ~
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:226:10
+        file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:247:74
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:162:11)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":100000,"gecikmis":100000,"bag":"invoice-ecea19ee-c903-4ca1-83bd-ebc2024125da","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":100000,"gecikmis":40000,"bag":"","isaret":null}}
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (f2) K2 iadesi Düzenle 1 → 3: B2'nin sayıları
+    not ok 2 - (f2) K2 iadesi Düzenle 1 → 3: B2'nin sayıları
+      ---
+      duration_ms: 2433.002004
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:128:37'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz: {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"invoice-3a836705-99cd-490c-8ca9-176f32c2e5e8","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"bag":"","isaret":null}}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-03-01:30000 2027-04-01:30000',
+        -   acikTaksit: '',
+            bakiye: 70000,
+        +   gecikmis: 10000,
+        +   isaret: null,
+        -   gecikmis: 70000,
+        -   isaret: 1,
+            kart: [
+              90000,
+        +     30000,
+        +     60000
+        -     90000,
+        -     0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        acikTaksit: ''
+        bakiye: 70000
+        gecikmis: 70000
+        isaret: 1
+      actual:
+        kart:
+          0: 90000
+          1: 30000
+          2: 60000
+        acikTaksit: '2027-03-01:30000 2027-04-01:30000'
+        bakiye: 70000
+        gecikmis: 10000
+        isaret: ~
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:226:10
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:162:11)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"invoice-3a836705-99cd-490c-8ca9-176f32c2e5e8","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"bag":"","isaret":null}}
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (f3) B2 iadesi İptal: kart 900 / 300 / 600, bakiye 1.600, gecikmiş 1.000
+    ok 3 - (f3) B2 iadesi İptal: kart 900 / 300 / 600, bakiye 1.600, gecikmiş 1.000
+      ---
+      duration_ms: 2247.298123
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":160000,"gecikmis":100000,"bag":"invoice-0da25eb2-f6f8-429b-a042-f7e8b84a6d7d","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":160000,"gecikmis":100000,"bag":"","isaret":null}}
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (f4) B2 iadesi iptal edilip yeniden yazılır: B2'nin sayıları; yeni iade işaretli
+    not ok 4 - (f4) B2 iadesi iptal edilip yeniden yazılır: B2'nin sayıları; yeni iade işaretli
+      ---
+      duration_ms: 2237.905104
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:128:37'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz: {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"invoice-6f8c7f51-3c40-494c-ad31-969b20675276","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"bag":"","isaret":null}}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-03-01:30000 2027-04-01:30000',
+        -   acikTaksit: '',
+            bakiye: 70000,
+        +   gecikmis: 10000,
+        +   isaret: null,
+        -   gecikmis: 70000,
+        -   isaret: 1,
+            kart: [
+              90000,
+        +     30000,
+        +     60000
+        -     90000,
+        -     0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        acikTaksit: ''
+        bakiye: 70000
+        gecikmis: 70000
+        isaret: 1
+      actual:
+        kart:
+          0: 90000
+          1: 30000
+          2: 60000
+        acikTaksit: '2027-03-01:30000 2027-04-01:30000'
+        bakiye: 70000
+        gecikmis: 10000
+        isaret: ~
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:226:10
+        file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:267:33
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:162:11)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"invoice-6f8c7f51-3c40-494c-ad31-969b20675276","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"bag":"","isaret":null}}
+    1..4
+not ok 3 - UD \#4586 C — KALAN: (f) Düzenle ve İptal / Sil (devirli = devirsiz)
+  ---
+  duration_ms: 9243.96709
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:241:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UD \#4586 C — KALAN: (g) Devri Yenile'den sonra sayılar aynı
+    # Subtest: (g1) B2 → Devri Yenile: kart 900 / 900 / 0, bakiye 700, gecikmiş 700; işaret yerinde
+    not ok 1 - (g1) B2 → Devri Yenile: kart 900 / 900 / 0, bakiye 700, gecikmiş 700; işaret yerinde
+      ---
+      duration_ms: 2797.568769
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:128:37'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz: {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"invoice-dec47748-98b4-485d-a779-984a63b1068e","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"bag":"","isaret":null}}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-03-01:30000 2027-04-01:30000',
+        -   acikTaksit: '',
+            bakiye: 70000,
+        +   gecikmis: 10000,
+        +   isaret: null,
+        -   gecikmis: 70000,
+        -   isaret: 1,
+            kart: [
+              90000,
+        +     30000,
+        +     60000
+        -     90000,
+        -     0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        acikTaksit: ''
+        bakiye: 70000
+        gecikmis: 70000
+        isaret: 1
+      actual:
+        kart:
+          0: 90000
+          1: 30000
+          2: 60000
+        acikTaksit: '2027-03-01:30000 2027-04-01:30000'
+        bakiye: 70000
+        gecikmis: 10000
+        isaret: ~
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:226:10
+        file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:284:33
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:162:11)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"invoice-dec47748-98b4-485d-a779-984a63b1068e","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"bag":"","isaret":null}}
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (g2) K2 → Devri Yenile: kart 900 / 600 / 300 (01.04 açık), bakiye 1.300, gecikmiş 1.000
+    not ok 2 - (g2) K2 → Devri Yenile: kart 900 / 600 / 300 (01.04 açık), bakiye 1.300, gecikmiş 1.000
+      ---
+      duration_ms: 2795.256599
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:128:37'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz: {"devirsiz":{"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","bakiye":130000,"gecikmis":100000,"bag":"invoice-85730a71-b252-43aa-aec7-c7fccf4595c8","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":130000,"gecikmis":70000,"bag":"","isaret":null}}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-03-01:30000 2027-04-01:30000',
+        -   acikTaksit: '2027-04-01:30000',
+            bakiye: 130000,
+        +   gecikmis: 70000,
+        +   isaret: null,
+        -   gecikmis: 100000,
+        -   isaret: 1,
+            kart: [
+              90000,
+        +     30000,
+              60000,
+        -     30000
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        kart:
+          0: 90000
+          1: 60000
+          2: 30000
+        acikTaksit: '2027-04-01:30000'
+        bakiye: 130000
+        gecikmis: 100000
+        isaret: 1
+      actual:
+        kart:
+          0: 90000
+          1: 30000
+          2: 60000
+        acikTaksit: '2027-03-01:30000 2027-04-01:30000'
+        bakiye: 130000
+        gecikmis: 70000
+        isaret: ~
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:226:10
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:162:11)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"devirsiz":{"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","bakiye":130000,"gecikmis":100000,"bag":"invoice-85730a71-b252-43aa-aec7-c7fccf4595c8","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":130000,"gecikmis":70000,"bag":"","isaret":null}}
+    1..2
+not ok 4 - UD \#4586 C — KALAN: (g) Devri Yenile'den sonra sayılar aynı
+  ---
+  duration_ms: 5593.27398
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:272:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UD \#4586 C — KALAN: (h) aynı carinin iki arşiv faturası — iade yalnız kendi faturasının kartına uzanır
+    # Subtest: (h1) F'ye iade 900: F'nin kartı 900 / 900 / 0, F2'nin kartı 900 / 300 / 600 değişmez, bakiye 1.300, gecikmiş 700
+    not ok 1 - (h1) F'ye iade 900: F'nin kartı 900 / 900 / 0, F2'nin kartı 900 / 300 / 600 değişmez, bakiye 1.300, gecikmiş 700
+      ---
+      duration_ms: 2173.692018
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:128:37'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz: {"devirsiz":{"kart2":[90000,30000,60000],"acikTaksit2":"2027-03-01:30000 2027-04-01:30000","kart":[90000,90000,0],"acikTaksit":"","bakiye":130000,"gecikmis":70000,"bag":"invoice-ba20f905-4229-49af-b712-3b9effef6461","isaret":1},"devirli":{"kart2":[90000,30000,60000],"acikTaksit2":"2027-03-01:30000 2027-04-01:30000","kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":130000,"gecikmis":10000,"bag":"","isaret":null}}
+        + actual - expected
+        
+          {
+            acikTaksit2: '2027-03-01:30000 2027-04-01:30000',
+        +   acikTaksit: '2027-03-01:30000 2027-04-01:30000',
+        -   acikTaksit: '',
+            bakiye: 130000,
+        +   gecikmis: 10000,
+        +   isaret: null,
+        -   gecikmis: 70000,
+        -   isaret: 1,
+            kart2: [
+              90000,
+              30000,
+              60000
+            ],
+            kart: [
+              90000,
+        +     30000,
+        +     60000
+        -     90000,
+        -     0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        kart:
+          0: 90000
+          1: 90000
+          2: 0
+        acikTaksit: ''
+        bakiye: 130000
+        gecikmis: 70000
+        kart2:
+          0: 90000
+          1: 30000
+          2: 60000
+        acikTaksit2: '2027-03-01:30000 2027-04-01:30000'
+        isaret: 1
+      actual:
+        kart:
+          0: 90000
+          1: 30000
+          2: 60000
+        acikTaksit: '2027-03-01:30000 2027-04-01:30000'
+        bakiye: 130000
+        gecikmis: 10000
+        kart2:
+          0: 90000
+          1: 30000
+          2: 60000
+        acikTaksit2: '2027-03-01:30000 2027-04-01:30000'
+        isaret: ~
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:226:10
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:162:11)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"devirsiz":{"kart2":[90000,30000,60000],"acikTaksit2":"2027-03-01:30000 2027-04-01:30000","kart":[90000,90000,0],"acikTaksit":"","bakiye":130000,"gecikmis":70000,"bag":"invoice-ba20f905-4229-49af-b712-3b9effef6461","isaret":1},"devirli":{"kart2":[90000,30000,60000],"acikTaksit2":"2027-03-01:30000 2027-04-01:30000","kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":130000,"gecikmis":10000,"bag":"","isaret":null}}
+    1..1
+not ok 5 - UD \#4586 C — KALAN: (h) aynı carinin iki arşiv faturası — iade yalnız kendi faturasının kartına uzanır
+  ---
+  duration_ms: 2173.998819
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:290:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:11166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UD \#4586 C — KALAN: (x) kilitten sonra kartın kendi tahsilatı iadeden ÖNCE (uzantının üst sınırı)
+    # Subtest: (x1) K2 + 12.01 kart tahsilatı 100 iadeden önce: kart 900 / 700 / 200 (01.04 açık 200), bakiye 1.200, gecikmiş 1.000
+    not ok 1 - (x1) K2 + 12.01 kart tahsilatı 100 iadeden önce: kart 900 / 700 / 200 (01.04 açık 200), bakiye 1.200, gecikmiş 1.000
+      ---
+      duration_ms: 2232.235489
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:128:37'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirsiz: {"devirsiz":{"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","bakiye":120000,"gecikmis":90000,"bag":"invoice-275b8b1a-f387-4e38-97cf-4ac9b00e91f6","isaret":1},"devirli":{"kart":[90000,40000,50000],"acikTaksit":"2027-03-01:20000 2027-04-01:30000","bakiye":120000,"gecikmis":70000,"bag":"","isaret":null}}
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-04-01:30000',
+        -   acikTaksit: '2027-04-01:20000',
+            bakiye: 120000,
+        +   gecikmis: 90000,
+        -   gecikmis: 100000,
+            kart: [
+              90000,
+        +     60000,
+        +     30000
+        -     70000,
+        -     20000
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        kart:
+          0: 90000
+          1: 70000
+          2: 20000
+        acikTaksit: '2027-04-01:20000'
+        bakiye: 120000
+        gecikmis: 100000
+      actual:
+        kart:
+          0: 90000
+          1: 60000
+          2: 30000
+        acikTaksit: '2027-04-01:30000'
+        bakiye: 120000
+        gecikmis: 90000
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:225:10
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:162:11)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"devirsiz":{"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","bakiye":120000,"gecikmis":90000,"bag":"invoice-275b8b1a-f387-4e38-97cf-4ac9b00e91f6","isaret":1},"devirli":{"kart":[90000,40000,50000],"acikTaksit":"2027-03-01:20000 2027-04-01:30000","bakiye":120000,"gecikmis":70000,"bag":"","isaret":null}}
+    1..1
+not ok 6 - UD \#4586 C — KALAN: (x) kilitten sonra kartın kendi tahsilatı iadeden ÖNCE (uzantının üst sınırı)
+  ---
+  duration_ms: 2232.526046
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/ud4586-eski-b506d2bd0/test/ud4586c-devirli-iade-252.test.mjs:298:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..6
+# tests 14
+# suites 6
+# pass 3
+# fail 11
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 33769.456137
+
+[kanit] başarısız testler (11):
+  ✖ UD \#4586 (BM-UD4586-DVR-1 = A) — ÇEKİRDEK: devirli dosyada arşivdeki taksitli faturaya iade, devirli = devirsiz › (a) B2 — iade 900, eski borç 1.000: kart 900 / 900 / 0, açık taksit yok, bakiye 700, gecikmiş 700 (devirli = devirsiz) [test/ud4586c-devirli-iade-252.test.mjs:128:37] — devirli: {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"invoice-25f81c39-578d-438d-8669-23c69fc72973","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"bag":"","isaret":null}} · + actual - expected · { (beklenen , gelen )
+  ✖ UD \#4586 (BM-UD4586-DVR-1 = A) — ÇEKİRDEK: devirli dosyada arşivdeki taksitli faturaya iade, devirli = devirsiz › (b) K2 — iade 300, eski borç 1.000: kart 900 / 600 / 300 (01.04 açık), bakiye 1.300, gecikmiş 1.000; Alacak Yaşlandırma VG 300 · 61–90 Gün 1.000 · Toplam 1.300 (devirli = devirsiz) [test/ud4586c-devirli-iade-252.test.mjs:128:37] — devirli: {"devirsiz":{"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","bakiye":130000,"gecikmis":100000,"bag":"invoice-3a8babd4-1b3a-4abc-90f8-cafb49ac6af8","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":130000,"gecikmis":70000,"bag":"","isaret":null},"yas":{"devirsiz":{"cols":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"row":["Devirli İade Kartı","75",30000,0,0,100000,0,"","",100000,130000]},"devirli":{"cols":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"row":["Devirli İade Kartı","75",60000,0,0,70000,0,"","",70000,130000]}}} · + actual - expected · { (beklenen , gelen )
+  ✖ UD \#4586 C — KALAN: (e) geri ödemeli nakit iade — geri ödenen kısım karta düşmez (devirli = devirsiz) › (e1) B2 + geri ödeme 200: kart 900 / 900 / 0, bakiye 900, gecikmiş 900 [test/ud4586c-devirli-iade-252.test.mjs:128:37] — devirli = devirsiz: {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":90000,"gecikmis":90000,"bag":"invoice-4e76b2bd-6a9f-4bb5-b4ef-4e49603d2984","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":90000,"gecikmis":30000,"bag":"","isaret":null}} · + actual - expected · { (beklenen , gelen )
+  ✖ UD \#4586 C — KALAN: (e) geri ödemeli nakit iade — geri ödenen kısım karta düşmez (devirli = devirsiz) › (e2) B2 + geri ödeme 500: kart 900 / 700 / 200 (01.04 açık 200), bakiye 1.200, gecikmiş 1.000 [test/ud4586c-devirli-iade-252.test.mjs:128:37] — devirli = devirsiz: {"devirsiz":{"kart":[90000,70000,20000],"acikTaksit":"2027-04-01:20000","bakiye":120000,"gecikmis":100000,"bag":"invoice-5a6c0f92-f839-4032-b048-91e7983e9981","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":120000,"gecikmis":60000,"bag":"","isaret":null}} · + actual - expected · { (beklenen , gelen )
+  ✖ UD \#4586 C — KALAN: (f) Düzenle ve İptal / Sil (devirli = devirsiz) › (f1) B2 iadesi Düzenle 3 → 2: kart 900 / 900 / 0, bakiye 1.000, gecikmiş 1.000; işaret yerinde [test/ud4586c-devirli-iade-252.test.mjs:128:37] — devirli = devirsiz: {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":100000,"gecikmis":100000,"bag":"invoice-ecea19ee-c903-4ca1-83bd-ebc2024125da","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":100000,"gecikmis":40000,"bag":"","isaret":null}} · + actual - expected · { (beklenen , gelen )
+  ✖ UD \#4586 C — KALAN: (f) Düzenle ve İptal / Sil (devirli = devirsiz) › (f2) K2 iadesi Düzenle 1 → 3: B2'nin sayıları [test/ud4586c-devirli-iade-252.test.mjs:128:37] — devirli = devirsiz: {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"invoice-3a836705-99cd-490c-8ca9-176f32c2e5e8","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"bag":"","isaret":null}} · + actual - expected · { (beklenen , gelen )
+  ✖ UD \#4586 C — KALAN: (f) Düzenle ve İptal / Sil (devirli = devirsiz) › (f4) B2 iadesi iptal edilip yeniden yazılır: B2'nin sayıları; yeni iade işaretli [test/ud4586c-devirli-iade-252.test.mjs:128:37] — devirli = devirsiz: {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"invoice-6f8c7f51-3c40-494c-ad31-969b20675276","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"bag":"","isaret":null}} · + actual - expected · { (beklenen , gelen )
+  ✖ UD \#4586 C — KALAN: (g) Devri Yenile'den sonra sayılar aynı › (g1) B2 → Devri Yenile: kart 900 / 900 / 0, bakiye 700, gecikmiş 700; işaret yerinde [test/ud4586c-devirli-iade-252.test.mjs:128:37] — devirli = devirsiz: {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"invoice-dec47748-98b4-485d-a779-984a63b1068e","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":70000,"gecikmis":10000,"bag":"","isaret":null}} · + actual - expected · { (beklenen , gelen )
+  ✖ UD \#4586 C — KALAN: (g) Devri Yenile'den sonra sayılar aynı › (g2) K2 → Devri Yenile: kart 900 / 600 / 300 (01.04 açık), bakiye 1.300, gecikmiş 1.000 [test/ud4586c-devirli-iade-252.test.mjs:128:37] — devirli = devirsiz: {"devirsiz":{"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","bakiye":130000,"gecikmis":100000,"bag":"invoice-85730a71-b252-43aa-aec7-c7fccf4595c8","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":130000,"gecikmis":70000,"bag":"","isaret":null}} · + actual - expected · { (beklenen , gelen )
+  ✖ UD \#4586 C — KALAN: (h) aynı carinin iki arşiv faturası — iade yalnız kendi faturasının kartına uzanır › (h1) F'ye iade 900: F'nin kartı 900 / 900 / 0, F2'nin kartı 900 / 300 / 600 değişmez, bakiye 1.300, gecikmiş 700 [test/ud4586c-devirli-iade-252.test.mjs:128:37] — devirli = devirsiz: {"devirsiz":{"kart2":[90000,30000,60000],"acikTaksit2":"2027-03-01:30000 2027-04-01:30000","kart":[90000,90000,0],"acikTaksit":"","bakiye":130000,"gecikmis":70000,"bag":"invoice-ba20f905-4229-49af-b712-3b9effef6461","isaret":1},"devirli":{"kart2":[90000,30000,60000],"acikTaksit2":"2027-03-01:30000 2027-04-01:30000","kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":130000,"gecikmis":10000,"bag":"","isaret":null}} · + actual - expected · { (beklenen , gelen )
+  ✖ UD \#4586 C — KALAN: (x) kilitten sonra kartın kendi tahsilatı iadeden ÖNCE (uzantının üst sınırı) › (x1) K2 + 12.01 kart tahsilatı 100 iadeden önce: kart 900 / 700 / 200 (01.04 açık 200), bakiye 1.200, gecikmiş 1.000 [test/ud4586c-devirli-iade-252.test.mjs:128:37] — devirsiz: {"devirsiz":{"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","bakiye":120000,"gecikmis":90000,"bag":"invoice-275b8b1a-f387-4e38-97cf-4ac9b00e91f6","isaret":1},"devirli":{"kart":[90000,40000,50000],"acikTaksit":"2027-03-01:20000 2027-04-01:30000","bakiye":120000,"gecikmis":70000,"bag":"","isaret":null}} · + actual - expected · { (beklenen , gelen )
+
+[kanit] ud4586-yk-eski-b506d2bd0-UTC: BAŞARISIZ (çıkış 1; 11 başarısız, 0 iptal) · çıkış 1 · 3/14 geçti, 11 başarısız, 0 iptal, 0 atlanan · commit b506d2b +2 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
