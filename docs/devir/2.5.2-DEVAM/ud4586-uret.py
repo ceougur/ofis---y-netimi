@@ -39,7 +39,10 @@ D_SAT = D_BOL.split('\n')
 
 def dblok(kod, zorunlu=True):
     """D kaydı (yeni düzen '- <kod> (' çok satırlı blok ya da eski düzen '- … — <kod> (' tek satır), AYNEN."""
-    yer = [i for i, l in enumerate(D_SAT) if l.startswith('- ' + kod + ' (') or (l.startswith('- ') and ' — ' in l and l.split(' — ', 1)[1].startswith(kod + ' ('))]
+    # Önce yeni düzen; yoksa eski düzen (yeni düzenli başka bir kaydın ilk satırı 'ana oturum — <kod> (…)' diye anabilir — 11.12 09:07).
+    yer = [i for i, l in enumerate(D_SAT) if l.startswith('- ' + kod + ' (')]
+    if not yer:
+        yer = [i for i, l in enumerate(D_SAT) if l.startswith('- ') and ' — ' in l and l.split(' — ', 1)[1].startswith(kod + ' (')]
     if not yer and not zorunlu:
         return ''
     assert len(yer) == 1, (kod, len(yer))
