@@ -1,0 +1,12 @@
+ docs/2.0.17-MALI-MUSAVIR-TESTI.md                  |  4 +-
+ test/fixtures/surum-2.0.26-iade/fikstur.json       | 60 +++++++++++-----------
+ test/fixtures/surum-2.0.26-onarim-250/fikstur.json | 18 +++----
+ 3 files changed, 41 insertions(+), 41 deletions(-)
+ M docs/2.0.17-MALI-MUSAVIR-TESTI.md
+ M test/fixtures/surum-2.0.26-iade/fikstur.json
+ M test/fixtures/surum-2.0.26-onarim-250/fikstur.json
+?? node_modules
+?? test/fixtures/surum-nesneler/14075b1db26034884b9f13fa8388b609fad4019ec7cd49e438d57f137c465644.br
+?? test/fixtures/surum-nesneler/9c1e51bcba3fd2894eb7f85ffb74539577880c898a7a4c69e27edf9493258932.br
+?? test/fixtures/surum-nesneler/9f1558bb1841483ed237cabbf167441f9c1b8890c278b4330a9344b4db224856.br
+?? test/fixtures/surum-nesneler/ccc32f8ce184f44a6125d6632336650892328c01b966e201f09e3685a7ddc188.br
