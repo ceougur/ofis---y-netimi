@@ -46,3 +46,36 @@ BİLİNEN: 633 kayıt (622 `kural: "2.5.0"`, 4 `"2.4.4"`, 7 kuralsız); süzgeç
 değeri değişen 0; 6 YAPIM kaydı (d81 / d86 / d87 'k1:kart:KS:odenen / toplam' — KC-38 d81 kart gösterimi) KAPANDI (BİLİNEN'de yok — doğru); 6 YENİ BİLİNEN kaydı t252-s7-d'nin YAPIM'ında yoktu (d85 'k1:hareket:i1/i2:var' kâhin false / program true;
 d88 / d89 'i1:kalan' kâhin 200,00 / program 'alan yok'; d92 'i2:var'; d93 'i2:kalan') — kaynak metinleri 'YAPIM listesinden taşındı' diyor (KC-39'un yeni senaryolarının farkları; kaynak metni yanıltıcı — DÜŞÜK, belge). Programın davranışı KS38-1 = A / KS38-2 = B / S-KC37-1 = B ile
 (ayrı kalem var, Kalan alanı yok) uyumlu → kâhin tarafı. YAPIM-ASAMASI.json şimdi BOŞ (0 kayıt) → yayın kapısı (kanit.mjs yapimAsamasiGate) geçer. Okuma hatası kaydı BİLİNEN'de 0.
+
+### (d) — KDV olgusu (S-DKD2-2 = A, YAYIN KAPISI) — DENENDİ, BİR ORTA BULGU (O-1)
+O-1 (ORTA — KDV sayısı yanlışı; devirli ≠ devirsiz): Aralık mahsubundan SONRA Aralık'ın İndirilecek KDV'si AZALIRSA (Aralık alış faturası silinir / iptal edilir) devir DURMUYOR, azalan fark yeni yılda HİÇBİR mahsupla kapanmıyor.
+Betik `docs/kanit/2026-12-10/dk-son/d-kdv-azalan.mjs`; çıktı `d-kdv-azalan-b2-Europe-Istanbul.json`, `d-kdv-azalan-b2-UTC.json` (iki TZ aynı), eski kod `d-kdv-azalan-s7d-Europe-Istanbul.json`.
+Veri: Kasım satış 1.000 + 200 KDV ve mahsup; Aralık satış 500 + 100, alış 300 + 60 ve Aralık mahsubu (Hesaplanan 100 / İndirilecek 60 / ödenecek 40); 05.01.2027'de Aralık alışı silinir (durum 'cancelled' — İndirilecek 60 → 0);
+yeni yılda 03.01 satış 200 + 40; 05.02.2027'de Ocak mahsubu.
+- Ön izleme: durdurur [] (yalnız uyarır 'yeniden-baslatma', 'erken-devir') → devir TAMAM; vat_openings: 191 dönem 2026-12 −60,00; 360 −240,00.
+- DEVİRSİZ eş (aynı veri + Dönem Kilidi 31.12): Ocak mahsubu Hesaplanan 40 / İndirilecek −60 (carriedIn −60, uyarı 'Önceki ayların mahsubundan sonra girilen, indirilecek KDV'yi azaltan kayıtlar …') → ÖDENECEK 100,00; Şubat sonu mizan 191 = 0, 360 = −340.
+- DEVİRLİ: Ocak mahsubu Hesaplanan 40 / İndirilecek 0 → ÖDENECEK 40,00 (60,00 TL eksik); mizan 191 = −60,00 ALACAK bakiyesi yeni yılda kalıyor (kapanamaz), 360 = −280.
+Kök neden: `server/lib/devir/preflight.mjs` kdvMahsupSonrasiAylar (satır 639–641) S4 kuralını ('İndirilecek'i AZALTAN fark bayat sayılmaz, sonraki mahsuba düşer') devirde de uyguluyor: `if (now.out === outMinor && !(input > inMinor)) continue;` — AZALAN İndirilecek durdurmuyor;
+ama devredilen yılın son mahsubundan sonraki azalış yeni yılda düşeceği bir mahsup bulamıyor (yeni yıl dosyasının ay tablosu devir KDV açılışını dönemi yeni yılın ayından küçükse atlıyor — plan-reader.mjs 675 / routes/tax.mjs aynı kural).
+Plan metni (S-DKD2-2 = A, 'mahsuptan SONRA değişmiş ayı da devri DURDURUR … fark yeni yıla geçerse hiçbir mahsupla kapanamaz') bu durumu kapsıyor; program yalnız ARTAN tarafı yakalıyor.
+Eski kod: t252-s7-d'de AYNI sayılar (olgu hiç üretilmiyordu; artan durum da durmuyordu) → bu turun GERİLEMESİ DEĞİL, S-DKD2-2 = A'nın EKSİK kolu. v2.5.1 / t252-s7-oncesi: ölçülmedi (devir bu kolda aynı yoldan geçiyor; ölçülmedi diye yazıldı).
+'kurus' kolu: mahsuptan sonra 0,01 TL KDV'li satış → DURDURUR, ileti 'Hesaplanan KDV 100,00 TL iken 100,01 TL oldu (0,01 TL arttı)' (eşik doğru; eski kodda durmuyordu).
+En küçük düzeltme (öneri): kdvMahsupSonrasiAylar'da devredilen yılın (K yılının) aylarında İndirilecek'in AZALMASINI da 'değişti' saymak (`input !== inMinor`; ileti zaten 'azaldı' yazıyor — changeText) — ya da daha dar:
+devredilen yılın SON etkin mahsubundan sonra taşınacak azalış (S4 taşıması) ≠ 0 ise durdurmak. İş: son adayın TEK düzeltme turu (YAYIN KAPISI maddesinin kolu). KULLANICIYA SORULMALI mı: S-DKD2-2 = A'nın metni 'değişmiş ay' diyor (yön ayırmıyor) → ana oturum
+'karar metni kapsıyor' derse soru gerekmez; ayrı kural sayarsa (ders 43): A — azalan İndirilecek de devri durdurur (öneri; Geri Al + yeniden mahsup ile kapanır), B — devir azalışı yeni yılın ilk mahsubuna taşır (devirsiz gibi; yeni kod: devir KDV açılışının dönemi yeni yıl tablosunda okunur),
+C — uç durum böyle kalsın (BİLİNEN SINIR; 191 alacak bakiyesi elle düzeltilir).
+
+### (e) / (n) — (e)-iv POS iz bağı: Devri Yenile İKİ KEZ, Devri Geri Al → yeniden devir — DENENDİ, BULGU YOK
+Betik `docs/kanit/2026-12-10/dk-son/e-pos-iz-yenile.mjs`; çıktı `e-pos-iz-yenile-b2-Europe-Istanbul.json`, `e-pos-iz-yenile-b2-UTC.json`. Veri: birlesik-d-eiv-pos-bag'in 'banka POS'u · kısmi (500)' düzeni.
+A) devir → Yenile → Yenile: her adımda iz satırı bağı '', arşiv başvurusu TEK (kimliği yeni çalışma önekiyle, src satırı var — yetim 0), dosyada tek devir çalışması, Mutabakat yeşil; 08.01 POS iadesi 200 → 20.01: Açık Faturalar F2 300 / F1 100,
+bakiye 600,00, gecikmiş 500,00, Mutabakat [] = testin elle yazılmış devirsiz beklentisi (BEKLENEN[500]).
+B) devir → Geri Al (archive_refs 0, POS tahsilatı yeniden F1'e bağlı, Mutabakat yeşil) → YENİDEN devir (done; başvuru TEK, yeni çalışma) → aynı iade ve okuma = BEKLENEN[500]. İki TZ aynı.
+DENENMEYEN (e): eski yedekten geri yükleme, iki şirket, düzeltmeli Yenile (arşivde değişiklikle), Devir Raporu POS bölümü, POS Mutabakatı ekranı.
+
+### (f) — KTA-IADE: ayırt edilemeyen iade — DENENDİ, BİR DÜŞÜK BULGU (D-1)
+Betik `docs/kanit/2026-12-10/dk-son/f-iade-ayirt.mjs`; çıktı `f-iade-ayirt-b2-Europe-Istanbul.json`. M1: aynı gün (06.12) iki peşin satış 240 → aynı gün (16.12) iki açık satıştan iade 120 + 120; M2: tek iade 120 (denetim); M3: iade 120, K'de açık satış 50 → 70 açık.
+Devirsiz + kilit: Açık Faturalar dört 'Borç (Satıştan İade)' satırı (M1 120 + 120, M2 120, M3 Kalan 70), Açık Borç 430,00. Devirli (iki seçenek): M2 ve M3 ayrı kalem ('Devir: IAD… Satıştan İade (16.12.2026)', vade 16.12; M3 tutarı 70),
+M1'in iki iadesi NET satırda → Açık Faturalar'da yok, Açık Borç 190,00. Kart bakiye / gecikmiş (M1 −240 / 0, M2 −120 / 0, M3 −70 / 0), Genel Bakış, Mutabakat: devirli = devirsiz.
+D-1 (DÜŞÜK — rapor satırı / özet; bakiye, gecikmiş, defter aynı; uç durum: aynı cari, gün ve tutarda iki açık iade): `server/lib/devir/plan.mjs` returnDocOf (259–264) anahtar (cari, gün, tür, tutar) birden çok belgeye düşünce null → eskisi gibi net satır
+(kodun yorumu bunu söylüyor). Eski kod t252-s7-d: devirlide açık satıştan iade HİÇ görünmüyordu (Açık Borç 0) → gerileme değil, kısmi iyileşme. M3'te 'Fatura Tutarı' devirli 70 / devirsiz 120 (devredilen tutar — bilinen §22 sınırı; Kalan aynı).
+Öneri: BİLİNEN SINIR + 2.5.3 (aynı anahtarlı iadeleri sırayla eşlemek). Devirsiz dosyada rapor değişmedi (devirOpenInvoiceItems devir kalemi yokken [] döner; c ve f betiklerinde devirsiz satırlar beklenen).

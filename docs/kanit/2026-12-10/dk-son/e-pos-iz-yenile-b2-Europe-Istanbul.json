@@ -1,0 +1,222 @@
+TAP version 13
+{
+ "tz": "Europe/Istanbul",
+ "A_devir": "done",
+ "A_0": {
+  "iz": [
+   {
+    "id": "aentry-5d0541e5-1870-4a4c-8626-3c81f5af6d49",
+    "bag": "",
+    "run": "devir-2026-25d76243"
+   }
+  ],
+  "ref": [
+   {
+    "id": "devir-2026-25d76243:account_entries:aentry-5d0541e5-1870-4a4c-8626-3c81f5af6d49:invoice_id",
+    "t": "account_entries",
+    "sid": "aentry-5d0541e5-1870-4a4c-8626-3c81f5af6d49",
+    "field": "invoice_id",
+    "no": "FIS2026000000002",
+    "gun": "2026-12-30",
+    "run": "devir-2026-25d76243"
+   }
+  ],
+  "yetim": [],
+  "runs": [
+   "devir-2026-25d76243"
+  ],
+  "mut": []
+ },
+ "A_yenile1": {
+  "state": "done",
+  "yeniCalisma": "devir-2026-91686019"
+ },
+ "A_1": {
+  "iz": [
+   {
+    "id": "aentry-5d0541e5-1870-4a4c-8626-3c81f5af6d49",
+    "bag": "",
+    "run": "devir-2026-91686019"
+   }
+  ],
+  "ref": [
+   {
+    "id": "devir-2026-91686019:account_entries:aentry-5d0541e5-1870-4a4c-8626-3c81f5af6d49:invoice_id",
+    "t": "account_entries",
+    "sid": "aentry-5d0541e5-1870-4a4c-8626-3c81f5af6d49",
+    "field": "invoice_id",
+    "no": "FIS2026000000002",
+    "gun": "2026-12-30",
+    "run": "devir-2026-91686019"
+   }
+  ],
+  "yetim": [],
+  "runs": [
+   "devir-2026-91686019"
+  ],
+  "mut": []
+ },
+ "A_yenile2": {
+  "state": "done",
+  "yeniCalisma": "devir-2026-f6210967"
+ },
+ "A_2": {
+  "iz": [
+   {
+    "id": "aentry-5d0541e5-1870-4a4c-8626-3c81f5af6d49",
+    "bag": "",
+    "run": "devir-2026-f6210967"
+   }
+  ],
+  "ref": [
+   {
+    "id": "devir-2026-f6210967:account_entries:aentry-5d0541e5-1870-4a4c-8626-3c81f5af6d49:invoice_id",
+    "t": "account_entries",
+    "sid": "aentry-5d0541e5-1870-4a4c-8626-3c81f5af6d49",
+    "field": "invoice_id",
+    "no": "FIS2026000000002",
+    "gun": "2026-12-30",
+    "run": "devir-2026-f6210967"
+   }
+  ],
+  "yetim": [],
+  "runs": [
+   "devir-2026-f6210967"
+  ],
+  "mut": []
+ },
+ "A_son": {
+  "iade": 200,
+  "acikFaturalar": [
+   [
+    "FIS2026000000002",
+    "300,00 TL"
+   ],
+   [
+    "FIS2026000000001",
+    "100,00 TL"
+   ]
+  ],
+  "bakiye": 60000,
+  "gecikmisKart": 50000,
+  "mutabakat": [],
+  "_sira": [
+   [
+    "entry",
+    "2026-12-30",
+    30000
+   ],
+   [
+    "payment",
+    "2027-01-08",
+    20000
+   ],
+   [
+    "entry",
+    "2027-01-25",
+    10000
+   ]
+  ]
+ },
+ "A_son_BEKLENEN": true,
+ "B_devir1": "done",
+ "B_1": {
+  "iz": [
+   {
+    "id": "aentry-fdcc6756-b863-4dec-8210-46a467a22dc9",
+    "bag": "",
+    "run": "devir-2026-3f7b93ba"
+   }
+  ],
+  "ref": [
+   {
+    "id": "devir-2026-3f7b93ba:account_entries:aentry-fdcc6756-b863-4dec-8210-46a467a22dc9:invoice_id",
+    "t": "account_entries",
+    "sid": "aentry-fdcc6756-b863-4dec-8210-46a467a22dc9",
+    "field": "invoice_id",
+    "no": "FIS2026000000002",
+    "gun": "2026-12-30",
+    "run": "devir-2026-3f7b93ba"
+   }
+  ],
+  "yetim": [],
+  "runs": [
+   "devir-2026-3f7b93ba"
+  ]
+ },
+ "B_geriAl": "done",
+ "B_geri": {
+  "refs": 0,
+  "bag": 1,
+  "mut": []
+ },
+ "B_devir2": "done",
+ "B_2": {
+  "iz": [
+   {
+    "id": "aentry-fdcc6756-b863-4dec-8210-46a467a22dc9",
+    "bag": "",
+    "run": "devir-2026-fba768b6"
+   }
+  ],
+  "ref": [
+   {
+    "id": "devir-2026-fba768b6:account_entries:aentry-fdcc6756-b863-4dec-8210-46a467a22dc9:invoice_id",
+    "t": "account_entries",
+    "sid": "aentry-fdcc6756-b863-4dec-8210-46a467a22dc9",
+    "field": "invoice_id",
+    "no": "FIS2026000000002",
+    "gun": "2026-12-30",
+    "run": "devir-2026-fba768b6"
+   }
+  ],
+  "yetim": [],
+  "runs": [
+   "devir-2026-fba768b6"
+  ],
+  "mut": []
+ },
+ "B_son": {
+  "iade": 200,
+  "acikFaturalar": [
+   [
+    "FIS2026000000002",
+    "300,00 TL"
+   ],
+   [
+    "FIS2026000000001",
+    "100,00 TL"
+   ]
+  ],
+  "bakiye": 60000,
+  "gecikmisKart": 50000,
+  "mutabakat": [],
+  "_sira": [
+   [
+    "entry",
+    "2026-12-30",
+    30000
+   ],
+   [
+    "payment",
+    "2027-01-08",
+    20000
+   ],
+   [
+    "entry",
+    "2027-01-25",
+    10000
+   ]
+  ]
+ },
+ "B_son_BEKLENEN": true
+}
+1..0
+# tests 0
+# suites 0
+# pass 0
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6115.918791
