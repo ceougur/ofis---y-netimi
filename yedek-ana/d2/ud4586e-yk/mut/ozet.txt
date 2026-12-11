@@ -28,3 +28,4 @@ m7 uygulandı
 14:01:13 BAŞLA m7 yük 5.57 4.97 3.62
 14:02:28 BİTTİ m7 çıkış 1; [kanit] ud4586e-anamut-m7: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 69/73 geçti, 4 başarısız, 0 iptal, 0 atlanan · commit undefined · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
     not ok 23 - UD \#4586 devam 4 (BM-UD4586E-K8) — K8 ve kartın kendi hesabı kilitli hâlde 2.5.1'deki gibi (kuralına giren iadenin kartta tutulan payı)
+14:02:30 HEPSİ BİTTİ
