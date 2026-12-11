@@ -1,6 +1,6 @@
 # UD #4586 düzeltme turu — DEVAM (ajan ud4586b; 11.12.2026) — rapor taslağı
 
-SÜREN KOŞU: yok.
+SÜREN KOŞU: İş 2 kalanı (yeni kod UTC) — ölçüm kilidini bekliyor (ana oturumun 1 milyon satır devir ölçümü); sonra İş 3 ve İş 4 (mutasyon).
 
 ## ANA YANIT (commit ddd2cab8c kod + test, 76543aef6 kanıt; yedek dalı claude/ajan-252-ud4586b)
 
@@ -39,3 +39,13 @@ Yan etki (gösterim): kuralına giren iadenin taksiti kapatışı önceden bağs
 (m) B3 kart 600; (o) iade bağsız dağılıp G'yi kapatıyor (F 600, G 0, gecikmiş 0) — hepsi beklenen neden (kart küçülüyor ya da iade kendi kartına bağlanmıyor). Tabanda YEŞİL: (n) d79 ve
 (g1)–(g5) (değişmeyenler) — beklendiği gibi. (o) tabanda "yalnız uzantının beklenen nedeniyle kırmızı".
 Kanıt: docs/kanit/2026-12-11/ud4586b-cekirdek-UTC.*, -EuropeIstanbul.*, -taban-UTC.*.
+
+## İŞ 5 — HIZ (akıl yürütmeyle; ölçüm yok — ana oturumda)
+- Sıra (obligation-queue): ek iş YALNIZ kuralına giren iade bağında (sıra 4, `lock && target.date <= lock && writeLock yok`): faturanın kendi kartının taksitleri bir kez sıralanır (taksit sayısı n,
+  O(n log n)) ve bir döngüyle kapatılır; ilk geçişte taksit başına bir kilit bağı kaydı (n kayıt), sınırlı geçişte taksit başına `linkCap` (sabit iş). Veri tabanı okuması YOK (kart ve taksitler
+  kuyruğun girdisinde zaten var). Kuralına girmeyen her bağda tek koşul denetimi. Kilitsiz şirkette ve işaretsiz iadede ek iş sıfır.
+- Yol (routes/invoices.mjs — taslak 313dd8902, değişmedi): `lockKeptOf` kuralına giren her iade için bir `settledFor` (iadenin kendi durumu) + bir SQL okur; yalnız iadesi kuralına giren
+  faturanın kart güncellemesinde (iade kaydı / Düzenle / İptal / kart tahsilatı) ve açılış onarımında geri ödemeli + kuralına giren aday için (toplu durum yerine cari başına yol). Bu
+  adaylar sayıca küçük (kilitten sonra kilitli döneme düşen taksitli faturaya geri ödemeli iade); toplu açılış yolu diğer adaylarda değişmedi.
+- Beklenen etki: kuralına giren iadesi olmayan veride ölçülebilir fark yok; olanda cari başına küçük sabit artış. Ölçülmesi önerilen (ana oturum, ders 53): iade kaydı (B2 kurgusu) ve
+  açılış onarımı (geri ödemeli kuralına giren iade içeren büyük veri) önce / sonra.
