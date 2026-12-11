@@ -1,0 +1,2805 @@
+TAP version 13
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1)
+    # Subtest: tohum 41
+    ok 1 - tohum 41
+      ---
+      duration_ms: 3831.984879
+      type: 'test'
+      ...
+    # {"tohum":41,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":4,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 42
+    ok 2 - tohum 42
+      ---
+      duration_ms: 4269.196858
+      type: 'test'
+      ...
+    # {"tohum":42,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":17,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 43
+    ok 3 - tohum 43
+      ---
+      duration_ms: 4920.038964
+      type: 'test'
+      ...
+    # {"tohum":43,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":9,"E2":20},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 44
+    ok 4 - tohum 44
+      ---
+      duration_ms: 3800.587229
+      type: 'test'
+      ...
+    # {"tohum":44,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 45
+    ok 5 - tohum 45
+      ---
+      duration_ms: 3681.624785
+      type: 'test'
+      ...
+    # {"tohum":45,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":11,"E2":40},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 46
+    ok 6 - tohum 46
+      ---
+      duration_ms: 4157.364887
+      type: 'test'
+      ...
+    # {"tohum":46,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":22,"E2":26},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 47
+    ok 7 - tohum 47
+      ---
+      duration_ms: 3739.950553
+      type: 'test'
+      ...
+    # {"tohum":47,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 48
+    ok 8 - tohum 48
+      ---
+      duration_ms: 4521.344296
+      type: 'test'
+      ...
+    # {"tohum":48,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":12,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 49
+    ok 9 - tohum 49
+      ---
+      duration_ms: 3267.536534
+      type: 'test'
+      ...
+    # {"tohum":49,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 50
+    ok 10 - tohum 50
+      ---
+      duration_ms: 3848.380815
+      type: 'test'
+      ...
+    # {"tohum":50,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":5,"E2":5},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 51
+    ok 11 - tohum 51
+      ---
+      duration_ms: 5103.784813
+      type: 'test'
+      ...
+    # {"tohum":51,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":8,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 52
+    ok 12 - tohum 52
+      ---
+      duration_ms: 3995.459609
+      type: 'test'
+      ...
+    # {"tohum":52,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":45,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 53
+    ok 13 - tohum 53
+      ---
+      duration_ms: 3591.073334
+      type: 'test'
+      ...
+    # {"tohum":53,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":7,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 54
+    ok 14 - tohum 54
+      ---
+      duration_ms: 3644.212081
+      type: 'test'
+      ...
+    # {"tohum":54,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":23,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 55
+    ok 15 - tohum 55
+      ---
+      duration_ms: 3927.135567
+      type: 'test'
+      ...
+    # {"tohum":55,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":11,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 56
+    ok 16 - tohum 56
+      ---
+      duration_ms: 4479.376266
+      type: 'test'
+      ...
+    # {"tohum":56,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":16,"E2":3},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 57
+    ok 17 - tohum 57
+      ---
+      duration_ms: 4109.712543
+      type: 'test'
+      ...
+    # {"tohum":57,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":2,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 58
+    ok 18 - tohum 58
+      ---
+      duration_ms: 3924.454298
+      type: 'test'
+      ...
+    # {"tohum":58,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":15,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 59
+    ok 19 - tohum 59
+      ---
+      duration_ms: 4162.649867
+      type: 'test'
+      ...
+    # {"tohum":59,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":25,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 60
+    ok 20 - tohum 60
+      ---
+      duration_ms: 3630.401464
+      type: 'test'
+      ...
+    # {"tohum":60,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 61
+    ok 21 - tohum 61
+      ---
+      duration_ms: 4074.633301
+      type: 'test'
+      ...
+    # {"tohum":61,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":29,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 62
+    ok 22 - tohum 62
+      ---
+      duration_ms: 3693.539769
+      type: 'test'
+      ...
+    # {"tohum":62,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":16,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 63
+    not ok 23 - tohum 63
+      ---
+      duration_ms: 3538.873999
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:229:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        istisna dışı fark: [{"tohum":63,"adim":14,"op":"kilit 2026-11-30","kilit":"2026-11-30","cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,90000],"v251":[0,90000],"e1":false,"e2":false},{"tohum":63,"adim":15,"op":"c2 iptal #1","kilit":"2026-11-30","cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,90000],"v251":[0,90000],"e1":false,"e2":false},{"tohum":63,"adim":"bakış 2027-03-15","op":"","kilit":"2026-11-30","cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,90000],"v251":[0,90000],"e1":false,"e2":false}]
+        
+        4 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 4
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:239:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"tohum":63,"tz":"Europe/Istanbul","alan":415,"fark":4,"istisna":{"E1":29,"E2":4},"ilkFarklar":[{"tohum":63,"adim":14,"op":"kilit 2026-11-30","kilit":"2026-11-30","cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,90000],"v251":[0,90000],"e1":false,"e2":false},{"tohum":63,"adim":15,"op":"c2 iptal \#1","kilit":"2026-11-30","cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,90000],"v251":[0,90000],"e1":false,"e2":false},{"tohum":63,"adim":"bakış 2027-03-15","op":"","kilit":"2026-11-30","cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,90000],"v251":[0,90000],"e1":false,"e2":false},{"tohum":63,"adim":"bakış 2027-04-15","op":"","kilit":"2026-11-30","cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,90000],"v251":[0,90000],"e1":false,"e2":false}]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 64
+    ok 24 - tohum 64
+      ---
+      duration_ms: 4248.56655
+      type: 'test'
+      ...
+    # {"tohum":64,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 65
+    ok 25 - tohum 65
+      ---
+      duration_ms: 3370.643894
+      type: 'test'
+      ...
+    # {"tohum":65,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":9,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 66
+    ok 26 - tohum 66
+      ---
+      duration_ms: 4237.972383
+      type: 'test'
+      ...
+    # {"tohum":66,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":11,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 67
+    ok 27 - tohum 67
+      ---
+      duration_ms: 3370.434069
+      type: 'test'
+      ...
+    # {"tohum":67,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 68
+    ok 28 - tohum 68
+      ---
+      duration_ms: 3676.990647
+      type: 'test'
+      ...
+    # {"tohum":68,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":7,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 69
+    ok 29 - tohum 69
+      ---
+      duration_ms: 4556.078
+      type: 'test'
+      ...
+    # {"tohum":69,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":8,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 70
+    ok 30 - tohum 70
+      ---
+      duration_ms: 3637.50667
+      type: 'test'
+      ...
+    # {"tohum":70,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 71
+    ok 31 - tohum 71
+      ---
+      duration_ms: 3748.568495
+      type: 'test'
+      ...
+    # {"tohum":71,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":26,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 72
+    ok 32 - tohum 72
+      ---
+      duration_ms: 4117.330828
+      type: 'test'
+      ...
+    # {"tohum":72,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":19,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 73
+    ok 33 - tohum 73
+      ---
+      duration_ms: 3878.995985
+      type: 'test'
+      ...
+    # {"tohum":73,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":17,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 74
+    ok 34 - tohum 74
+      ---
+      duration_ms: 3584.253699
+      type: 'test'
+      ...
+    # {"tohum":74,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":18,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 75
+    not ok 35 - tohum 75
+      ---
+      duration_ms: 4043.816489
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:229:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        istisna dışı fark: [{"tohum":75,"adim":10,"op":"kilit 2027-01-15","kilit":"2027-01-15","cari":1,"alan":"F açığı","yeni":0,"v251":10000,"e1":false,"e2":false},{"tohum":75,"adim":10,"op":"kilit 2027-01-15","kilit":"2027-01-15","cari":1,"alan":"D açığı","yeni":10000,"v251":0,"e1":false,"e2":false},{"tohum":75,"adim":10,"op":"kilit 2027-01-15","kilit":"2027-01-15","cari":1,"alan":"gecikmiş","yeni":10000,"v251":0,"e1":false,"e2":false}]
+        
+        22 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 22
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:239:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"tohum":75,"tz":"Europe/Istanbul","alan":415,"fark":22,"istisna":{"E1":10,"E2":0},"ilkFarklar":[{"tohum":75,"adim":10,"op":"kilit 2027-01-15","kilit":"2027-01-15","cari":1,"alan":"F açığı","yeni":0,"v251":10000,"e1":false,"e2":false},{"tohum":75,"adim":10,"op":"kilit 2027-01-15","kilit":"2027-01-15","cari":1,"alan":"D açığı","yeni":10000,"v251":0,"e1":false,"e2":false},{"tohum":75,"adim":10,"op":"kilit 2027-01-15","kilit":"2027-01-15","cari":1,"alan":"gecikmiş","yeni":10000,"v251":0,"e1":false,"e2":false},{"tohum":75,"adim":11,"op":"c2 tahsil\#0 2027-01-12 100 fazla","kilit":"2027-01-15","cari":1,"alan":"F açığı","yeni":0,"v251":10000,"e1":false,"e2":false},{"tohum":75,"adim":11,"op":"c2 tahsil\#0 2027-01-12 100 fazla","kilit":"2027-01-15","cari":1,"alan":"D açığı","yeni":10000,"v251":0,"e1":false,"e2":false}]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 76
+    ok 36 - tohum 76
+      ---
+      duration_ms: 3422.006516
+      type: 'test'
+      ...
+    # {"tohum":76,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":17,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 77
+    ok 37 - tohum 77
+      ---
+      duration_ms: 3961.543078
+      type: 'test'
+      ...
+    # {"tohum":77,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":11,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 78
+    not ok 38 - tohum 78
+      ---
+      duration_ms: 4233.184151
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:229:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        istisna dışı fark: [{"tohum":78,"adim":2,"op":"kilit 2026-12-31","kilit":"2026-12-31","cari":0,"alan":"gecikmiş","yeni":0,"v251":20000,"e1":false,"e2":false},{"tohum":78,"adim":2,"op":"kilit 2026-12-31","kilit":"2026-12-31","cari":0,"alan":"açık taksitler","yeni":"2027-03-01:20000","v251":"2027-02-01:20000","e1":false,"e2":false},{"tohum":78,"adim":3,"op":"c2 iade#0 2027-01-20 1 adet","kilit":"2026-12-31","cari":0,"alan":"gecikmiş","yeni":0,"v251":20000,"e1":false,"e2":false}]
+        
+        8 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 8
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:239:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"tohum":78,"tz":"Europe/Istanbul","alan":415,"fark":8,"istisna":{"E1":15,"E2":0},"ilkFarklar":[{"tohum":78,"adim":2,"op":"kilit 2026-12-31","kilit":"2026-12-31","cari":0,"alan":"gecikmiş","yeni":0,"v251":20000,"e1":false,"e2":false},{"tohum":78,"adim":2,"op":"kilit 2026-12-31","kilit":"2026-12-31","cari":0,"alan":"açık taksitler","yeni":"2027-03-01:20000","v251":"2027-02-01:20000","e1":false,"e2":false},{"tohum":78,"adim":3,"op":"c2 iade\#0 2027-01-20 1 adet","kilit":"2026-12-31","cari":0,"alan":"gecikmiş","yeni":0,"v251":20000,"e1":false,"e2":false},{"tohum":78,"adim":3,"op":"c2 iade\#0 2027-01-20 1 adet","kilit":"2026-12-31","cari":0,"alan":"açık taksitler","yeni":"2027-03-01:20000","v251":"2027-02-01:20000","e1":false,"e2":false},{"tohum":78,"adim":4,"op":"c0 iade\#0 2026-12-20 3 adet","kilit":"2026-12-31","cari":0,"alan":"gecikmiş","yeni":0,"v251":20000,"e1":false,"e2":false}]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 79
+    ok 39 - tohum 79
+      ---
+      duration_ms: 3864.138675
+      type: 'test'
+      ...
+    # {"tohum":79,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":2,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 80
+    ok 40 - tohum 80
+      ---
+      duration_ms: 3791.897695
+      type: 'test'
+      ...
+    # {"tohum":80,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 81
+    ok 41 - tohum 81
+      ---
+      duration_ms: 4276.620245
+      type: 'test'
+      ...
+    # {"tohum":81,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":11,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 82
+    ok 42 - tohum 82
+      ---
+      duration_ms: 4175.370621
+      type: 'test'
+      ...
+    # {"tohum":82,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":18,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 83
+    ok 43 - tohum 83
+      ---
+      duration_ms: 3834.591899
+      type: 'test'
+      ...
+    # {"tohum":83,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":1,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 84
+    ok 44 - tohum 84
+      ---
+      duration_ms: 3222.260172
+      type: 'test'
+      ...
+    # {"tohum":84,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":1,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 85
+    ok 45 - tohum 85
+      ---
+      duration_ms: 3617.471054
+      type: 'test'
+      ...
+    # {"tohum":85,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":25,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 86
+    ok 46 - tohum 86
+      ---
+      duration_ms: 4050.784909
+      type: 'test'
+      ...
+    # {"tohum":86,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":2,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 87
+    ok 47 - tohum 87
+      ---
+      duration_ms: 4604.374747
+      type: 'test'
+      ...
+    # {"tohum":87,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":13,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 88
+    ok 48 - tohum 88
+      ---
+      duration_ms: 4084.941445
+      type: 'test'
+      ...
+    # {"tohum":88,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":10,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 89
+    not ok 49 - tohum 89
+      ---
+      duration_ms: 3782.796956
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:229:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        istisna dışı fark: [{"tohum":89,"adim":14,"op":"c2 sil #0","kilit":"2027-01-15","cari":2,"alan":"gecikmiş","yeni":100000,"v251":110000,"e1":true,"e2":false},{"tohum":89,"adim":14,"op":"c2 sil #0","kilit":"2027-01-15","cari":2,"alan":"açık taksitler","yeni":"2027-03-01:30000 2027-04-01:30000","v251":"2027-02-01:10000 2027-03-01:20000 2027-04-01:30000","e1":true,"e2":false},{"tohum":89,"adim":15,"op":"c1 iade#1 2027-01-20 1 adet","kilit":"2027-01-15","cari":2,"alan":"gecikmiş","yeni":100000,"v251":110000,"e1":true,"e2":false}]
+        
+        6 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 6
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:239:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"tohum":89,"tz":"Europe/Istanbul","alan":415,"fark":6,"istisna":{"E1":14,"E2":0},"ilkFarklar":[{"tohum":89,"adim":14,"op":"c2 sil \#0","kilit":"2027-01-15","cari":2,"alan":"gecikmiş","yeni":100000,"v251":110000,"e1":true,"e2":false},{"tohum":89,"adim":14,"op":"c2 sil \#0","kilit":"2027-01-15","cari":2,"alan":"açık taksitler","yeni":"2027-03-01:30000 2027-04-01:30000","v251":"2027-02-01:10000 2027-03-01:20000 2027-04-01:30000","e1":true,"e2":false},{"tohum":89,"adim":15,"op":"c1 iade\#1 2027-01-20 1 adet","kilit":"2027-01-15","cari":2,"alan":"gecikmiş","yeni":100000,"v251":110000,"e1":true,"e2":false},{"tohum":89,"adim":15,"op":"c1 iade\#1 2027-01-20 1 adet","kilit":"2027-01-15","cari":2,"alan":"açık taksitler","yeni":"2027-03-01:30000 2027-04-01:30000","v251":"2027-02-01:10000 2027-03-01:20000 2027-04-01:30000","e1":true,"e2":false},{"tohum":89,"adim":"bakış 2027-03-15","op":"","kilit":"2027-01-15","cari":2,"alan":"açık taksitler","yeni":"2027-03-01:30000 2027-04-01:30000","v251":"2027-02-01:10000 2027-03-01:20000 2027-04-01:30000","e1":true,"e2":false}]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 90
+    not ok 50 - tohum 90
+      ---
+      duration_ms: 3701.806905
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:229:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        istisna dışı fark: [{"tohum":90,"adim":9,"op":"kilit kaldır","kilit":null,"cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[85000,85000],"v251":[60000,85000],"e1":false,"e2":false}]
+        
+        1 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 1
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:239:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"tohum":90,"tz":"Europe/Istanbul","alan":415,"fark":1,"istisna":{"E1":5,"E2":0},"ilkFarklar":[{"tohum":90,"adim":9,"op":"kilit kaldır","kilit":null,"cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[85000,85000],"v251":[60000,85000],"e1":false,"e2":false}]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 91
+    not ok 51 - tohum 91
+      ---
+      duration_ms: 4788.661319
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:229:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        istisna dışı fark: [{"tohum":91,"adim":4,"op":"kilit 2027-01-15","kilit":"2027-01-15","cari":0,"alan":"F açığı","yeni":0,"v251":20000,"e1":true,"e2":false},{"tohum":91,"adim":4,"op":"kilit 2027-01-15","kilit":"2027-01-15","cari":0,"alan":"D açığı","yeni":20000,"v251":0,"e1":true,"e2":false},{"tohum":91,"adim":4,"op":"kilit 2027-01-15","kilit":"2027-01-15","cari":0,"alan":"gecikmiş","yeni":20000,"v251":0,"e1":true,"e2":false}]
+        
+        3 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 3
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:239:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"tohum":91,"tz":"Europe/Istanbul","alan":415,"fark":3,"istisna":{"E1":45,"E2":0},"ilkFarklar":[{"tohum":91,"adim":4,"op":"kilit 2027-01-15","kilit":"2027-01-15","cari":0,"alan":"F açığı","yeni":0,"v251":20000,"e1":true,"e2":false},{"tohum":91,"adim":4,"op":"kilit 2027-01-15","kilit":"2027-01-15","cari":0,"alan":"D açığı","yeni":20000,"v251":0,"e1":true,"e2":false},{"tohum":91,"adim":4,"op":"kilit 2027-01-15","kilit":"2027-01-15","cari":0,"alan":"gecikmiş","yeni":20000,"v251":0,"e1":true,"e2":false}]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 92
+    ok 52 - tohum 92
+      ---
+      duration_ms: 3310.504261
+      type: 'test'
+      ...
+    # {"tohum":92,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":21,"E2":5},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 93
+    ok 53 - tohum 93
+      ---
+      duration_ms: 3988.751078
+      type: 'test'
+      ...
+    # {"tohum":93,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":12,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 94
+    not ok 54 - tohum 94
+      ---
+      duration_ms: 3623.917212
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:229:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        istisna dışı fark: [{"tohum":94,"adim":"kurulum","op":"","kilit":null,"cari":2,"alan":"gecikmiş","yeni":0,"v251":15000,"e1":false,"e2":false},{"tohum":94,"adim":"kurulum","op":"","kilit":null,"cari":2,"alan":"açık taksitler","yeni":"2027-03-01:15000","v251":"2027-02-01:15000","e1":false,"e2":false},{"tohum":94,"adim":0,"op":"c1 tahsil#1 2026-12-22 100","kilit":"2026-12-31","cari":2,"alan":"gecikmiş","yeni":0,"v251":15000,"e1":false,"e2":false}]
+        
+        8 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 8
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:239:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"tohum":94,"tz":"Europe/Istanbul","alan":415,"fark":8,"istisna":{"E1":4,"E2":0},"ilkFarklar":[{"tohum":94,"adim":"kurulum","op":"","kilit":null,"cari":2,"alan":"gecikmiş","yeni":0,"v251":15000,"e1":false,"e2":false},{"tohum":94,"adim":"kurulum","op":"","kilit":null,"cari":2,"alan":"açık taksitler","yeni":"2027-03-01:15000","v251":"2027-02-01:15000","e1":false,"e2":false},{"tohum":94,"adim":0,"op":"c1 tahsil\#1 2026-12-22 100","kilit":"2026-12-31","cari":2,"alan":"gecikmiş","yeni":0,"v251":15000,"e1":false,"e2":false},{"tohum":94,"adim":0,"op":"c1 tahsil\#1 2026-12-22 100","kilit":"2026-12-31","cari":2,"alan":"açık taksitler","yeni":"2027-03-01:15000","v251":"2027-02-01:15000","e1":false,"e2":false},{"tohum":94,"adim":5,"op":"c2 iptal \#0","kilit":"2027-01-15","cari":2,"alan":"gecikmiş","yeni":0,"v251":15000,"e1":false,"e2":false}]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 95
+    ok 55 - tohum 95
+      ---
+      duration_ms: 3989.797797
+      type: 'test'
+      ...
+    # {"tohum":95,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":4,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 96
+    ok 56 - tohum 96
+      ---
+      duration_ms: 4088.871483
+      type: 'test'
+      ...
+    # {"tohum":96,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":11,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 97
+    ok 57 - tohum 97
+      ---
+      duration_ms: 2733.885795
+      type: 'test'
+      ...
+    # {"tohum":97,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 98
+    ok 58 - tohum 98
+      ---
+      duration_ms: 3995.162163
+      type: 'test'
+      ...
+    # {"tohum":98,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 99
+    ok 59 - tohum 99
+      ---
+      duration_ms: 3396.505587
+      type: 'test'
+      ...
+    # {"tohum":99,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":11,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 100
+    ok 60 - tohum 100
+      ---
+      duration_ms: 3662.861575
+      type: 'test'
+      ...
+    # {"tohum":100,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":6,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 101
+    ok 61 - tohum 101
+      ---
+      duration_ms: 4113.102977
+      type: 'test'
+      ...
+    # {"tohum":101,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":20,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 102
+    ok 62 - tohum 102
+      ---
+      duration_ms: 3743.903516
+      type: 'test'
+      ...
+    # {"tohum":102,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 103
+    ok 63 - tohum 103
+      ---
+      duration_ms: 3778.940799
+      type: 'test'
+      ...
+    # {"tohum":103,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":1,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 104
+    ok 64 - tohum 104
+      ---
+      duration_ms: 3285.294658
+      type: 'test'
+      ...
+    # {"tohum":104,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":3,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 105
+    ok 65 - tohum 105
+      ---
+      duration_ms: 4163.614823
+      type: 'test'
+      ...
+    # {"tohum":105,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":9,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 106
+    ok 66 - tohum 106
+      ---
+      duration_ms: 3487.455994
+      type: 'test'
+      ...
+    # {"tohum":106,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":17,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 107
+    ok 67 - tohum 107
+      ---
+      duration_ms: 3878.804899
+      type: 'test'
+      ...
+    # {"tohum":107,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":10,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 108
+    ok 68 - tohum 108
+      ---
+      duration_ms: 4178.907375
+      type: 'test'
+      ...
+    # {"tohum":108,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":13,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 109
+    ok 69 - tohum 109
+      ---
+      duration_ms: 4292.865246
+      type: 'test'
+      ...
+    # {"tohum":109,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":8,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 110
+    ok 70 - tohum 110
+      ---
+      duration_ms: 3259.200489
+      type: 'test'
+      ...
+    # {"tohum":110,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":14,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 111
+    ok 71 - tohum 111
+      ---
+      duration_ms: 3559.77788
+      type: 'test'
+      ...
+    # {"tohum":111,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":30,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 112
+    ok 72 - tohum 112
+      ---
+      duration_ms: 3931.676852
+      type: 'test'
+      ...
+    # {"tohum":112,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":9,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 113
+    ok 73 - tohum 113
+      ---
+      duration_ms: 3212.423132
+      type: 'test'
+      ...
+    # {"tohum":113,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":20,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 114
+    ok 74 - tohum 114
+      ---
+      duration_ms: 3849.731888
+      type: 'test'
+      ...
+    # {"tohum":114,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 115
+    ok 75 - tohum 115
+      ---
+      duration_ms: 3719.972352
+      type: 'test'
+      ...
+    # {"tohum":115,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":7,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 116
+    ok 76 - tohum 116
+      ---
+      duration_ms: 4406.35503
+      type: 'test'
+      ...
+    # {"tohum":116,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 117
+    ok 77 - tohum 117
+      ---
+      duration_ms: 4326.147513
+      type: 'test'
+      ...
+    # {"tohum":117,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":6,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 118
+    not ok 78 - tohum 118
+      ---
+      duration_ms: 4359.138823
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:229:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        istisna dışı fark: [{"tohum":118,"adim":"kurulum","op":"","kilit":null,"cari":1,"alan":"açık taksitler","yeni":"2027-02-01:15000","v251":"2027-01-01:15000","e1":false,"e2":false},{"tohum":118,"adim":0,"op":"c1 tahsil#1 2027-01-12 300","kilit":"2026-12-31","cari":1,"alan":"açık taksitler","yeni":"2027-02-01:15000","v251":"2027-01-01:15000","e1":false,"e2":false},{"tohum":118,"adim":1,"op":"c0 iade#0 2027-01-20 1 adet","kilit":"2026-12-31","cari":1,"alan":"açık taksitler","yeni":"2027-02-01:15000","v251":"2027-01-01:15000","e1":false,"e2":false}]
+        
+        9 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 9
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:239:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"tohum":118,"tz":"Europe/Istanbul","alan":415,"fark":9,"istisna":{"E1":9,"E2":0},"ilkFarklar":[{"tohum":118,"adim":"kurulum","op":"","kilit":null,"cari":1,"alan":"açık taksitler","yeni":"2027-02-01:15000","v251":"2027-01-01:15000","e1":false,"e2":false},{"tohum":118,"adim":0,"op":"c1 tahsil\#1 2027-01-12 300","kilit":"2026-12-31","cari":1,"alan":"açık taksitler","yeni":"2027-02-01:15000","v251":"2027-01-01:15000","e1":false,"e2":false},{"tohum":118,"adim":1,"op":"c0 iade\#0 2027-01-20 1 adet","kilit":"2026-12-31","cari":1,"alan":"açık taksitler","yeni":"2027-02-01:15000","v251":"2027-01-01:15000","e1":false,"e2":false},{"tohum":118,"adim":2,"op":"c2 iptal \#-1","kilit":"2026-12-31","cari":1,"alan":"açık taksitler","yeni":"2027-02-01:15000","v251":"2027-01-01:15000","e1":false,"e2":false},{"tohum":118,"adim":3,"op":"c2 iade\#0 2027-01-10 1 adet","kilit":"2026-12-31","cari":1,"alan":"açık taksitler","yeni":"2027-02-01:15000","v251":"2027-01-01:15000","e1":false,"e2":false}]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 119
+    ok 79 - tohum 119
+      ---
+      duration_ms: 3767.703993
+      type: 'test'
+      ...
+    # {"tohum":119,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 120
+    ok 80 - tohum 120
+      ---
+      duration_ms: 3679.251643
+      type: 'test'
+      ...
+    # {"tohum":120,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":10,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 121
+    ok 81 - tohum 121
+      ---
+      duration_ms: 3298.433564
+      type: 'test'
+      ...
+    # {"tohum":121,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":32,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 122
+    ok 82 - tohum 122
+      ---
+      duration_ms: 3849.440278
+      type: 'test'
+      ...
+    # {"tohum":122,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":3,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 123
+    ok 83 - tohum 123
+      ---
+      duration_ms: 3579.192336
+      type: 'test'
+      ...
+    # {"tohum":123,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":7,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 124
+    not ok 84 - tohum 124
+      ---
+      duration_ms: 3766.396575
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:229:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        istisna dışı fark: [{"tohum":124,"adim":14,"op":"kilit 2026-12-31","kilit":"2026-12-31","cari":1,"alan":"açık taksitler","yeni":"2027-04-01:25000","v251":"2027-03-01:15000 2027-04-01:10000","e1":true,"e2":false},{"tohum":124,"adim":15,"op":"c0 sil #0","kilit":"2026-12-31","cari":1,"alan":"açık taksitler","yeni":"2027-04-01:25000","v251":"2027-03-01:15000 2027-04-01:10000","e1":true,"e2":false},{"tohum":124,"adim":"bakış 2027-03-15","op":"","kilit":"2026-12-31","cari":1,"alan":"gecikmiş","yeni":100000,"v251":115000,"e1":true,"e2":false}]
+        
+        5 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 5
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:239:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"tohum":124,"tz":"Europe/Istanbul","alan":415,"fark":5,"istisna":{"E1":11,"E2":0},"ilkFarklar":[{"tohum":124,"adim":14,"op":"kilit 2026-12-31","kilit":"2026-12-31","cari":1,"alan":"açık taksitler","yeni":"2027-04-01:25000","v251":"2027-03-01:15000 2027-04-01:10000","e1":true,"e2":false},{"tohum":124,"adim":15,"op":"c0 sil \#0","kilit":"2026-12-31","cari":1,"alan":"açık taksitler","yeni":"2027-04-01:25000","v251":"2027-03-01:15000 2027-04-01:10000","e1":true,"e2":false},{"tohum":124,"adim":"bakış 2027-03-15","op":"","kilit":"2026-12-31","cari":1,"alan":"gecikmiş","yeni":100000,"v251":115000,"e1":true,"e2":false},{"tohum":124,"adim":"bakış 2027-03-15","op":"","kilit":"2026-12-31","cari":1,"alan":"açık taksitler","yeni":"2027-04-01:25000","v251":"2027-03-01:15000 2027-04-01:10000","e1":true,"e2":false},{"tohum":124,"adim":"bakış 2027-04-15","op":"","kilit":"2026-12-31","cari":1,"alan":"açık taksitler","yeni":"2027-04-01:25000","v251":"2027-03-01:15000 2027-04-01:10000","e1":true,"e2":false}]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 125
+    not ok 85 - tohum 125
+      ---
+      duration_ms: 4093.038614
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:229:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        istisna dışı fark: [{"tohum":125,"adim":9,"op":"c0 sil #0","kilit":"2026-12-15","cari":0,"alan":"açık taksitler","yeni":"2027-02-01:25000 2027-03-01:25000","v251":"2027-01-01:10000 2027-02-01:15000 2027-03-01:25000","e1":true,"e2":false},{"tohum":125,"adim":10,"op":"c2 iptal #0","kilit":"2026-12-15","cari":0,"alan":"açık taksitler","yeni":"2027-02-01:25000 2027-03-01:25000","v251":"2027-01-01:10000 2027-02-01:15000 2027-03-01:25000","e1":true,"e2":false},{"tohum":125,"adim":11,"op":"c0 iade#1 2027-01-10 2 adet","kilit":"2026-12-15","cari":0,"alan":"açık taksitler","yeni":"2027-02-01:25000 2027-03-01:25000","v251":"2027-01-01:10000 2027-02-01:15000 2027-03-01:25000","e1":true,"e2":false}]
+        
+        9 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 9
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:239:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"tohum":125,"tz":"Europe/Istanbul","alan":415,"fark":9,"istisna":{"E1":15,"E2":0},"ilkFarklar":[{"tohum":125,"adim":9,"op":"c0 sil \#0","kilit":"2026-12-15","cari":0,"alan":"açık taksitler","yeni":"2027-02-01:25000 2027-03-01:25000","v251":"2027-01-01:10000 2027-02-01:15000 2027-03-01:25000","e1":true,"e2":false},{"tohum":125,"adim":10,"op":"c2 iptal \#0","kilit":"2026-12-15","cari":0,"alan":"açık taksitler","yeni":"2027-02-01:25000 2027-03-01:25000","v251":"2027-01-01:10000 2027-02-01:15000 2027-03-01:25000","e1":true,"e2":false},{"tohum":125,"adim":11,"op":"c0 iade\#1 2027-01-10 2 adet","kilit":"2026-12-15","cari":0,"alan":"açık taksitler","yeni":"2027-02-01:25000 2027-03-01:25000","v251":"2027-01-01:10000 2027-02-01:15000 2027-03-01:25000","e1":true,"e2":false},{"tohum":125,"adim":12,"op":"c1 tahsil\#2 2027-01-25 100 fazla","kilit":"2026-12-15","cari":0,"alan":"açık taksitler","yeni":"2027-02-01:25000 2027-03-01:25000","v251":"2027-01-01:10000 2027-02-01:15000 2027-03-01:25000","e1":true,"e2":false},{"tohum":125,"adim":13,"op":"c2 sil \#-1","kilit":"2026-12-15","cari":0,"alan":"açık taksitler","yeni":"2027-02-01:25000 2027-03-01:25000","v251":"2027-01-01:10000 2027-02-01:15000 2027-03-01:25000","e1":true,"e2":false}]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 126
+    ok 86 - tohum 126
+      ---
+      duration_ms: 4147.206296
+      type: 'test'
+      ...
+    # {"tohum":126,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":6,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 127
+    ok 87 - tohum 127
+      ---
+      duration_ms: 4009.577318
+      type: 'test'
+      ...
+    # {"tohum":127,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":7,"E2":21},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 128
+    ok 88 - tohum 128
+      ---
+      duration_ms: 3318.087379
+      type: 'test'
+      ...
+    # {"tohum":128,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":10,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 129
+    ok 89 - tohum 129
+      ---
+      duration_ms: 4015.565957
+      type: 'test'
+      ...
+    # {"tohum":129,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":3,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 130
+    ok 90 - tohum 130
+      ---
+      duration_ms: 4281.059095
+      type: 'test'
+      ...
+    # {"tohum":130,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 131
+    ok 91 - tohum 131
+      ---
+      duration_ms: 3239.168977
+      type: 'test'
+      ...
+    # {"tohum":131,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 132
+    ok 92 - tohum 132
+      ---
+      duration_ms: 4963.27621
+      type: 'test'
+      ...
+    # {"tohum":132,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":25,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 133
+    not ok 93 - tohum 133
+      ---
+      duration_ms: 3799.206886
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:229:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        istisna dışı fark: [{"tohum":133,"adim":8,"op":"c1 sil #0","kilit":"2026-12-31","cari":1,"alan":"gecikmiş","yeni":0,"v251":15000,"e1":true,"e2":false},{"tohum":133,"adim":8,"op":"c1 sil #0","kilit":"2026-12-31","cari":1,"alan":"açık taksitler","yeni":"2027-03-01:25000","v251":"2027-02-01:15000 2027-03-01:10000","e1":true,"e2":false},{"tohum":133,"adim":9,"op":"c2 iade#1 2027-02-15 2 adet","kilit":"2026-12-31","cari":1,"alan":"gecikmiş","yeni":0,"v251":15000,"e1":true,"e2":false}]
+        
+        7 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 7
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:239:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"tohum":133,"tz":"Europe/Istanbul","alan":415,"fark":7,"istisna":{"E1":14,"E2":8},"ilkFarklar":[{"tohum":133,"adim":8,"op":"c1 sil \#0","kilit":"2026-12-31","cari":1,"alan":"gecikmiş","yeni":0,"v251":15000,"e1":true,"e2":false},{"tohum":133,"adim":8,"op":"c1 sil \#0","kilit":"2026-12-31","cari":1,"alan":"açık taksitler","yeni":"2027-03-01:25000","v251":"2027-02-01:15000 2027-03-01:10000","e1":true,"e2":false},{"tohum":133,"adim":9,"op":"c2 iade\#1 2027-02-15 2 adet","kilit":"2026-12-31","cari":1,"alan":"gecikmiş","yeni":0,"v251":15000,"e1":true,"e2":false},{"tohum":133,"adim":9,"op":"c2 iade\#1 2027-02-15 2 adet","kilit":"2026-12-31","cari":1,"alan":"açık taksitler","yeni":"2027-03-01:25000","v251":"2027-02-01:15000 2027-03-01:10000","e1":true,"e2":false},{"tohum":133,"adim":10,"op":"kilit 2026-12-15","kilit":"2026-12-15","cari":1,"alan":"gecikmiş","yeni":0,"v251":15000,"e1":true,"e2":false}]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 134
+    not ok 94 - tohum 134
+      ---
+      duration_ms: 4368.599409
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:229:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        istisna dışı fark: [{"tohum":134,"adim":12,"op":"kilit 2026-11-30","kilit":"2026-11-30","cari":2,"alan":"kart Toplam / Tahsil Edilen","yeni":[40000,40000],"v251":[30000,40000],"e1":false,"e2":false},{"tohum":134,"adim":13,"op":"c0 iade#0 2027-02-15 1 adet","kilit":"2026-11-30","cari":2,"alan":"kart Toplam / Tahsil Edilen","yeni":[40000,40000],"v251":[30000,40000],"e1":false,"e2":false},{"tohum":134,"adim":14,"op":"c1 iade#0 2027-01-10 1 adet","kilit":"2026-11-30","cari":2,"alan":"kart Toplam / Tahsil Edilen","yeni":[40000,40000],"v251":[30000,40000],"e1":false,"e2":false}]
+        
+        3 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 3
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:239:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"tohum":134,"tz":"Europe/Istanbul","alan":415,"fark":3,"istisna":{"E1":15,"E2":0},"ilkFarklar":[{"tohum":134,"adim":12,"op":"kilit 2026-11-30","kilit":"2026-11-30","cari":2,"alan":"kart Toplam / Tahsil Edilen","yeni":[40000,40000],"v251":[30000,40000],"e1":false,"e2":false},{"tohum":134,"adim":13,"op":"c0 iade\#0 2027-02-15 1 adet","kilit":"2026-11-30","cari":2,"alan":"kart Toplam / Tahsil Edilen","yeni":[40000,40000],"v251":[30000,40000],"e1":false,"e2":false},{"tohum":134,"adim":14,"op":"c1 iade\#0 2027-01-10 1 adet","kilit":"2026-11-30","cari":2,"alan":"kart Toplam / Tahsil Edilen","yeni":[40000,40000],"v251":[30000,40000],"e1":false,"e2":false}]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 135
+    ok 95 - tohum 135
+      ---
+      duration_ms: 3030.656465
+      type: 'test'
+      ...
+    # {"tohum":135,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":6,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 136
+    ok 96 - tohum 136
+      ---
+      duration_ms: 3678.438825
+      type: 'test'
+      ...
+    # {"tohum":136,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 137
+    ok 97 - tohum 137
+      ---
+      duration_ms: 4573.892296
+      type: 'test'
+      ...
+    # {"tohum":137,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":9,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 138
+    ok 98 - tohum 138
+      ---
+      duration_ms: 4696.632202
+      type: 'test'
+      ...
+    # {"tohum":138,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":13,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 139
+    ok 99 - tohum 139
+      ---
+      duration_ms: 3417.728565
+      type: 'test'
+      ...
+    # {"tohum":139,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":3,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 140
+    ok 100 - tohum 140
+      ---
+      duration_ms: 3367.92021
+      type: 'test'
+      ...
+    # {"tohum":140,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":7,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 141
+    ok 101 - tohum 141
+      ---
+      duration_ms: 3492.465131
+      type: 'test'
+      ...
+    # {"tohum":141,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 142
+    ok 102 - tohum 142
+      ---
+      duration_ms: 4750.038121
+      type: 'test'
+      ...
+    # {"tohum":142,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":13,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 143
+    ok 103 - tohum 143
+      ---
+      duration_ms: 3836.587895
+      type: 'test'
+      ...
+    # {"tohum":143,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":15,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 144
+    ok 104 - tohum 144
+      ---
+      duration_ms: 3484.845822
+      type: 'test'
+      ...
+    # {"tohum":144,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":9,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 145
+    ok 105 - tohum 145
+      ---
+      duration_ms: 3858.128584
+      type: 'test'
+      ...
+    # {"tohum":145,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":22,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 146
+    ok 106 - tohum 146
+      ---
+      duration_ms: 3797.546702
+      type: 'test'
+      ...
+    # {"tohum":146,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":21,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 147
+    not ok 107 - tohum 147
+      ---
+      duration_ms: 4037.687324
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:229:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        istisna dışı fark: [{"tohum":147,"adim":15,"op":"kilit 2026-11-30","kilit":"2026-11-30","cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,60000],"v251":[50000,60000],"e1":false,"e2":false},{"tohum":147,"adim":"bakış 2027-03-15","op":"","kilit":"2026-11-30","cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,60000],"v251":[50000,60000],"e1":false,"e2":false},{"tohum":147,"adim":"bakış 2027-04-15","op":"","kilit":"2026-11-30","cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,60000],"v251":[50000,60000],"e1":false,"e2":false}]
+        
+        3 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 3
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:239:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"tohum":147,"tz":"Europe/Istanbul","alan":415,"fark":3,"istisna":{"E1":29,"E2":0},"ilkFarklar":[{"tohum":147,"adim":15,"op":"kilit 2026-11-30","kilit":"2026-11-30","cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,60000],"v251":[50000,60000],"e1":false,"e2":false},{"tohum":147,"adim":"bakış 2027-03-15","op":"","kilit":"2026-11-30","cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,60000],"v251":[50000,60000],"e1":false,"e2":false},{"tohum":147,"adim":"bakış 2027-04-15","op":"","kilit":"2026-11-30","cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,60000],"v251":[50000,60000],"e1":false,"e2":false}]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 148
+    ok 108 - tohum 148
+      ---
+      duration_ms: 4123.199448
+      type: 'test'
+      ...
+    # {"tohum":148,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":3,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 149
+    ok 109 - tohum 149
+      ---
+      duration_ms: 5531.966595
+      type: 'test'
+      ...
+    # {"tohum":149,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":7,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 150
+    ok 110 - tohum 150
+      ---
+      duration_ms: 4079.647817
+      type: 'test'
+      ...
+    # {"tohum":150,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":1,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 151
+    not ok 111 - tohum 151
+      ---
+      duration_ms: 4441.925527
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:229:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        istisna dışı fark: [{"tohum":151,"adim":6,"op":"kilit kaldır","kilit":null,"cari":0,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,60000],"v251":[30000,60000],"e1":false,"e2":false},{"tohum":151,"adim":7,"op":"c1 iade#0 2027-01-05 2 adet","kilit":null,"cari":0,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,60000],"v251":[30000,60000],"e1":false,"e2":false}]
+        
+        2 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 2
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:239:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"tohum":151,"tz":"Europe/Istanbul","alan":415,"fark":2,"istisna":{"E1":16,"E2":0},"ilkFarklar":[{"tohum":151,"adim":6,"op":"kilit kaldır","kilit":null,"cari":0,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,60000],"v251":[30000,60000],"e1":false,"e2":false},{"tohum":151,"adim":7,"op":"c1 iade\#0 2027-01-05 2 adet","kilit":null,"cari":0,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,60000],"v251":[30000,60000],"e1":false,"e2":false}]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 152
+    ok 112 - tohum 152
+      ---
+      duration_ms: 4080.963402
+      type: 'test'
+      ...
+    # {"tohum":152,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 153
+    ok 113 - tohum 153
+      ---
+      duration_ms: 4190.522015
+      type: 'test'
+      ...
+    # {"tohum":153,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":31,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 154
+    ok 114 - tohum 154
+      ---
+      duration_ms: 3779.30197
+      type: 'test'
+      ...
+    # {"tohum":154,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":17,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 155
+    ok 115 - tohum 155
+      ---
+      duration_ms: 4002.370155
+      type: 'test'
+      ...
+    # {"tohum":155,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 156
+    ok 116 - tohum 156
+      ---
+      duration_ms: 3423.540314
+      type: 'test'
+      ...
+    # {"tohum":156,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":2,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 157
+    ok 117 - tohum 157
+      ---
+      duration_ms: 4084.090197
+      type: 'test'
+      ...
+    # {"tohum":157,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":3,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 158
+    ok 118 - tohum 158
+      ---
+      duration_ms: 5188.637089
+      type: 'test'
+      ...
+    # {"tohum":158,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":8,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 159
+    ok 119 - tohum 159
+      ---
+      duration_ms: 4038.135298
+      type: 'test'
+      ...
+    # {"tohum":159,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":1,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 160
+    not ok 120 - tohum 160
+      ---
+      duration_ms: 3879.425586
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:229:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        istisna dışı fark: [{"tohum":160,"adim":"kurulum","op":"","kilit":null,"cari":0,"alan":"gecikmiş","yeni":0,"v251":5000,"e1":false,"e2":false},{"tohum":160,"adim":"kurulum","op":"","kilit":null,"cari":0,"alan":"açık taksitler","yeni":"2027-03-01:5000","v251":"2027-02-01:5000","e1":false,"e2":false},{"tohum":160,"adim":0,"op":"c0 iptal #-1","kilit":"2026-12-31","cari":0,"alan":"gecikmiş","yeni":0,"v251":5000,"e1":false,"e2":false}]
+        
+        4 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 4
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:239:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"tohum":160,"tz":"Europe/Istanbul","alan":415,"fark":4,"istisna":{"E1":5,"E2":0},"ilkFarklar":[{"tohum":160,"adim":"kurulum","op":"","kilit":null,"cari":0,"alan":"gecikmiş","yeni":0,"v251":5000,"e1":false,"e2":false},{"tohum":160,"adim":"kurulum","op":"","kilit":null,"cari":0,"alan":"açık taksitler","yeni":"2027-03-01:5000","v251":"2027-02-01:5000","e1":false,"e2":false},{"tohum":160,"adim":0,"op":"c0 iptal \#-1","kilit":"2026-12-31","cari":0,"alan":"gecikmiş","yeni":0,"v251":5000,"e1":false,"e2":false},{"tohum":160,"adim":0,"op":"c0 iptal \#-1","kilit":"2026-12-31","cari":0,"alan":"açık taksitler","yeni":"2027-03-01:5000","v251":"2027-02-01:5000","e1":false,"e2":false}]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 161
+    ok 121 - tohum 161
+      ---
+      duration_ms: 3548.746733
+      type: 'test'
+      ...
+    # {"tohum":161,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":25,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 162
+    ok 122 - tohum 162
+      ---
+      duration_ms: 4340.469386
+      type: 'test'
+      ...
+    # {"tohum":162,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":34,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 163
+    not ok 123 - tohum 163
+      ---
+      duration_ms: 3863.684889
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:229:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        istisna dışı fark: [{"tohum":163,"adim":7,"op":"kilit kaldır","kilit":null,"cari":0,"alan":"kart Toplam / Tahsil Edilen","yeni":[50000,90000],"v251":[25000,90000],"e1":false,"e2":false},{"tohum":163,"adim":8,"op":"c0 iptal #0","kilit":null,"cari":0,"alan":"kart Toplam / Tahsil Edilen","yeni":[50000,90000],"v251":[25000,90000],"e1":false,"e2":false},{"tohum":163,"adim":9,"op":"c2 iptal #0","kilit":null,"cari":0,"alan":"kart Toplam / Tahsil Edilen","yeni":[50000,90000],"v251":[25000,90000],"e1":false,"e2":false}]
+        
+        11 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 11
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:239:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"tohum":163,"tz":"Europe/Istanbul","alan":415,"fark":11,"istisna":{"E1":12,"E2":0},"ilkFarklar":[{"tohum":163,"adim":7,"op":"kilit kaldır","kilit":null,"cari":0,"alan":"kart Toplam / Tahsil Edilen","yeni":[50000,90000],"v251":[25000,90000],"e1":false,"e2":false},{"tohum":163,"adim":8,"op":"c0 iptal \#0","kilit":null,"cari":0,"alan":"kart Toplam / Tahsil Edilen","yeni":[50000,90000],"v251":[25000,90000],"e1":false,"e2":false},{"tohum":163,"adim":9,"op":"c2 iptal \#0","kilit":null,"cari":0,"alan":"kart Toplam / Tahsil Edilen","yeni":[50000,90000],"v251":[25000,90000],"e1":false,"e2":false},{"tohum":163,"adim":10,"op":"c2 tahsil\#1 2027-01-12 600","kilit":null,"cari":0,"alan":"kart Toplam / Tahsil Edilen","yeni":[50000,90000],"v251":[25000,90000],"e1":false,"e2":false},{"tohum":163,"adim":11,"op":"c1 tahsil\#2 2027-02-10 900 fazla","kilit":null,"cari":0,"alan":"kart Toplam / Tahsil Edilen","yeni":[50000,90000],"v251":[25000,90000],"e1":false,"e2":false}]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 164
+    ok 124 - tohum 164
+      ---
+      duration_ms: 4662.441267
+      type: 'test'
+      ...
+    # {"tohum":164,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":14,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 165
+    not ok 125 - tohum 165
+      ---
+      duration_ms: 4255.599297
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:229:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        istisna dışı fark: [{"tohum":165,"adim":12,"op":"c2 sil #0","kilit":null,"cari":2,"alan":"gecikmiş","yeni":60000,"v251":50000,"e1":false,"e2":false},{"tohum":165,"adim":12,"op":"c2 sil #0","kilit":null,"cari":2,"alan":"açık taksitler","yeni":"2027-02-01:10000 2027-03-01:20000","v251":"2027-03-01:30000","e1":false,"e2":false},{"tohum":165,"adim":13,"op":"c0 iade#2 2027-01-20 1 adet","kilit":null,"cari":2,"alan":"gecikmiş","yeni":60000,"v251":50000,"e1":false,"e2":false}]
+        
+        10 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 10
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:239:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"tohum":165,"tz":"Europe/Istanbul","alan":415,"fark":10,"istisna":{"E1":11,"E2":0},"ilkFarklar":[{"tohum":165,"adim":12,"op":"c2 sil \#0","kilit":null,"cari":2,"alan":"gecikmiş","yeni":60000,"v251":50000,"e1":false,"e2":false},{"tohum":165,"adim":12,"op":"c2 sil \#0","kilit":null,"cari":2,"alan":"açık taksitler","yeni":"2027-02-01:10000 2027-03-01:20000","v251":"2027-03-01:30000","e1":false,"e2":false},{"tohum":165,"adim":13,"op":"c0 iade\#2 2027-01-20 1 adet","kilit":null,"cari":2,"alan":"gecikmiş","yeni":60000,"v251":50000,"e1":false,"e2":false},{"tohum":165,"adim":13,"op":"c0 iade\#2 2027-01-20 1 adet","kilit":null,"cari":2,"alan":"açık taksitler","yeni":"2027-02-01:10000 2027-03-01:20000","v251":"2027-03-01:30000","e1":false,"e2":false},{"tohum":165,"adim":14,"op":"c0 iade\#3 2026-12-20 1 adet","kilit":null,"cari":2,"alan":"gecikmiş","yeni":60000,"v251":50000,"e1":false,"e2":false}]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 166
+    ok 126 - tohum 166
+      ---
+      duration_ms: 3640.877873
+      type: 'test'
+      ...
+    # {"tohum":166,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":22,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 167
+    ok 127 - tohum 167
+      ---
+      duration_ms: 3698.606393
+      type: 'test'
+      ...
+    # {"tohum":167,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":12,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 168
+    ok 128 - tohum 168
+      ---
+      duration_ms: 3939.982014
+      type: 'test'
+      ...
+    # {"tohum":168,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":3,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 169
+    ok 129 - tohum 169
+      ---
+      duration_ms: 4047.592563
+      type: 'test'
+      ...
+    # {"tohum":169,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 170
+    not ok 130 - tohum 170
+      ---
+      duration_ms: 3963.543508
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:229:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        istisna dışı fark: [{"tohum":170,"adim":"kurulum","op":"","kilit":null,"cari":2,"alan":"açık taksitler","yeni":"2027-04-01:5000","v251":"2027-03-01:5000","e1":false,"e2":false},{"tohum":170,"adim":0,"op":"c0 tahsil#0 2027-01-25 600 fazla","kilit":"2026-12-31","cari":2,"alan":"açık taksitler","yeni":"2027-04-01:5000","v251":"2027-03-01:5000","e1":false,"e2":false},{"tohum":170,"adim":1,"op":"c0 iade#0 2027-02-05 1 adet","kilit":"2026-12-31","cari":2,"alan":"açık taksitler","yeni":"2027-04-01:5000","v251":"2027-03-01:5000","e1":false,"e2":false}]
+        
+        13 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 13
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:239:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"tohum":170,"tz":"Europe/Istanbul","alan":415,"fark":13,"istisna":{"E1":10,"E2":0},"ilkFarklar":[{"tohum":170,"adim":"kurulum","op":"","kilit":null,"cari":2,"alan":"açık taksitler","yeni":"2027-04-01:5000","v251":"2027-03-01:5000","e1":false,"e2":false},{"tohum":170,"adim":0,"op":"c0 tahsil\#0 2027-01-25 600 fazla","kilit":"2026-12-31","cari":2,"alan":"açık taksitler","yeni":"2027-04-01:5000","v251":"2027-03-01:5000","e1":false,"e2":false},{"tohum":170,"adim":1,"op":"c0 iade\#0 2027-02-05 1 adet","kilit":"2026-12-31","cari":2,"alan":"açık taksitler","yeni":"2027-04-01:5000","v251":"2027-03-01:5000","e1":false,"e2":false},{"tohum":170,"adim":9,"op":"kilit 2026-12-31","kilit":"2026-12-31","cari":2,"alan":"açık taksitler","yeni":"2027-04-01:5000","v251":"2027-03-01:5000","e1":false,"e2":false},{"tohum":170,"adim":10,"op":"c1 iade\#0 2027-01-05 1 adet","kilit":"2026-12-31","cari":2,"alan":"açık taksitler","yeni":"2027-04-01:5000","v251":"2027-03-01:5000","e1":false,"e2":false}]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 171
+    ok 131 - tohum 171
+      ---
+      duration_ms: 3692.493951
+      type: 'test'
+      ...
+    # {"tohum":171,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":1,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 172
+    ok 132 - tohum 172
+      ---
+      duration_ms: 3804.755703
+      type: 'test'
+      ...
+    # {"tohum":172,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 173
+    ok 133 - tohum 173
+      ---
+      duration_ms: 3921.224548
+      type: 'test'
+      ...
+    # {"tohum":173,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":4,"E2":9},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 174
+    ok 134 - tohum 174
+      ---
+      duration_ms: 3407.742136
+      type: 'test'
+      ...
+    # {"tohum":174,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":5,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 175
+    ok 135 - tohum 175
+      ---
+      duration_ms: 3356.265391
+      type: 'test'
+      ...
+    # {"tohum":175,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":25,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 176
+    ok 136 - tohum 176
+      ---
+      duration_ms: 4388.216809
+      type: 'test'
+      ...
+    # {"tohum":176,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":16,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 177
+    ok 137 - tohum 177
+      ---
+      duration_ms: 4465.482118
+      type: 'test'
+      ...
+    # {"tohum":177,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":10,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 178
+    ok 138 - tohum 178
+      ---
+      duration_ms: 5410.420639
+      type: 'test'
+      ...
+    # {"tohum":178,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":7,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 179
+    ok 139 - tohum 179
+      ---
+      duration_ms: 4359.343489
+      type: 'test'
+      ...
+    # {"tohum":179,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":6,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 180
+    ok 140 - tohum 180
+      ---
+      duration_ms: 3693.720172
+      type: 'test'
+      ...
+    # {"tohum":180,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 181
+    ok 141 - tohum 181
+      ---
+      duration_ms: 4239.470879
+      type: 'test'
+      ...
+    # {"tohum":181,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":13,"E2":13},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 182
+    ok 142 - tohum 182
+      ---
+      duration_ms: 4130.744023
+      type: 'test'
+      ...
+    # {"tohum":182,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":16,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 183
+    ok 143 - tohum 183
+      ---
+      duration_ms: 4873.06192
+      type: 'test'
+      ...
+    # {"tohum":183,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":19,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 184
+    ok 144 - tohum 184
+      ---
+      duration_ms: 4682.479806
+      type: 'test'
+      ...
+    # {"tohum":184,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":10,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 185
+    ok 145 - tohum 185
+      ---
+      duration_ms: 5110.868765
+      type: 'test'
+      ...
+    # {"tohum":185,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":22,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 186
+    ok 146 - tohum 186
+      ---
+      duration_ms: 4206.39661
+      type: 'test'
+      ...
+    # {"tohum":186,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":16,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 187
+    ok 147 - tohum 187
+      ---
+      duration_ms: 3247.774821
+      type: 'test'
+      ...
+    # {"tohum":187,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":12,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 188
+    ok 148 - tohum 188
+      ---
+      duration_ms: 3211.314612
+      type: 'test'
+      ...
+    # {"tohum":188,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 189
+    ok 149 - tohum 189
+      ---
+      duration_ms: 3726.112842
+      type: 'test'
+      ...
+    # {"tohum":189,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":20,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 190
+    ok 150 - tohum 190
+      ---
+      duration_ms: 4181.003189
+      type: 'test'
+      ...
+    # {"tohum":190,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 191
+    ok 151 - tohum 191
+      ---
+      duration_ms: 4667.395668
+      type: 'test'
+      ...
+    # {"tohum":191,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":11,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 192
+    ok 152 - tohum 192
+      ---
+      duration_ms: 4010.246123
+      type: 'test'
+      ...
+    # {"tohum":192,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":6,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 193
+    ok 153 - tohum 193
+      ---
+      duration_ms: 4240.607499
+      type: 'test'
+      ...
+    # {"tohum":193,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":4,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 194
+    ok 154 - tohum 194
+      ---
+      duration_ms: 4261.900078
+      type: 'test'
+      ...
+    # {"tohum":194,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 195
+    ok 155 - tohum 195
+      ---
+      duration_ms: 4409.585765
+      type: 'test'
+      ...
+    # {"tohum":195,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 196
+    ok 156 - tohum 196
+      ---
+      duration_ms: 4402.951132
+      type: 'test'
+      ...
+    # {"tohum":196,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":1,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 197
+    ok 157 - tohum 197
+      ---
+      duration_ms: 4380.192888
+      type: 'test'
+      ...
+    # {"tohum":197,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 198
+    ok 158 - tohum 198
+      ---
+      duration_ms: 3731.470964
+      type: 'test'
+      ...
+    # {"tohum":198,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":8,"E2":3},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 199
+    ok 159 - tohum 199
+      ---
+      duration_ms: 3385.806666
+      type: 'test'
+      ...
+    # {"tohum":199,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":0,"E2":0},"ilkFarklar":[]}
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 200
+    ok 160 - tohum 200
+      ---
+      duration_ms: 4799.766771
+      type: 'test'
+      ...
+    # {"tohum":200,"tz":"Europe/Istanbul","alan":415,"fark":0,"istisna":{"E1":20,"E2":0},"ilkFarklar":[]}
+    1..160
+not ok 1 - ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1)
+  ---
+  duration_ms: 635548.980152
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/ud4586-yeni-f7beac70c/test/fark251-ana.test.mjs:227:1'
+  failureType: 'subtestsFailed'
+  error: '18 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 160
+# suites 1
+# pass 142
+# fail 18
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 635853.244046
+
+[kanit] başarısız testler (18):
+  ✖ ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 63 [test/fark251-ana.test.mjs:229:5] — istisna dışı fark: [{"tohum":63,"adim":14,"op":"kilit 2026-11-30","kilit":"2026-11-30","cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,90000],"v251":[0,90000],"e1":false,"e2":false},{"tohum":63,"adim":15,"op":"c2 iptal #1","kilit":"2026-11-30","cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,90000],"v251":[0,90000],"e1":false,"e2":false},{"tohum":63,"adim":"bakış 2027-03-15","op":"","kilit":"2026-11-30","cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,90000],"v251":[0,90000],"e1":false,"e2":false}] · 4 !== 0 (beklenen 0, gelen 4)
+  ✖ ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 75 [test/fark251-ana.test.mjs:229:5] — istisna dışı fark: [{"tohum":75,"adim":10,"op":"kilit 2027-01-15","kilit":"2027-01-15","cari":1,"alan":"F açığı","yeni":0,"v251":10000,"e1":false,"e2":false},{"tohum":75,"adim":10,"op":"kilit 2027-01-15","kilit":"2027-01-15","cari":1,"alan":"D açığı","yeni":10000,"v251":0,"e1":false,"e2":false},{"tohum":75,"adim":10,"op":"kilit 2027-01-15","kilit":"2027-01-15","cari":1,"alan":"gecikmiş","yeni":10000,"v251":0,"e1":false,"e2":false}] · 22 !== 0 (beklenen 0, gelen 22)
+  ✖ ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 78 [test/fark251-ana.test.mjs:229:5] — istisna dışı fark: [{"tohum":78,"adim":2,"op":"kilit 2026-12-31","kilit":"2026-12-31","cari":0,"alan":"gecikmiş","yeni":0,"v251":20000,"e1":false,"e2":false},{"tohum":78,"adim":2,"op":"kilit 2026-12-31","kilit":"2026-12-31","cari":0,"alan":"açık taksitler","yeni":"2027-03-01:20000","v251":"2027-02-01:20000","e1":false,"e2":false},{"tohum":78,"adim":3,"op":"c2 iade#0 2027-01-20 1 adet","kilit":"2026-12-31","cari":0,"alan":"gecikmiş","yeni":0,"v251":20000,"e1":false,"e2":false}] · 8 !== 0 (beklenen 0, gelen 8)
+  ✖ ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 89 [test/fark251-ana.test.mjs:229:5] — istisna dışı fark: [{"tohum":89,"adim":14,"op":"c2 sil #0","kilit":"2027-01-15","cari":2,"alan":"gecikmiş","yeni":100000,"v251":110000,"e1":true,"e2":false},{"tohum":89,"adim":14,"op":"c2 sil #0","kilit":"2027-01-15","cari":2,"alan":"açık taksitler","yeni":"2027-03-01:30000 2027-04-01:30000","v251":"2027-02-01:10000 2027-03-01:20000 2027-04-01:30000","e1":true,"e2":false},{"tohum":89,"adim":15,"op":"c1 iade#1 2027-01-20 1 adet","kilit":"2027-01-15","cari":2,"alan":"gecikmiş","yeni":100000,"v251":110000,"e1":true,"e2":false}] · 6 !== 0 (beklenen 0, gelen 6)
+  ✖ ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 90 [test/fark251-ana.test.mjs:229:5] — istisna dışı fark: [{"tohum":90,"adim":9,"op":"kilit kaldır","kilit":null,"cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[85000,85000],"v251":[60000,85000],"e1":false,"e2":false}] · 1 !== 0 (beklenen 0, gelen 1)
+  ✖ ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 91 [test/fark251-ana.test.mjs:229:5] — istisna dışı fark: [{"tohum":91,"adim":4,"op":"kilit 2027-01-15","kilit":"2027-01-15","cari":0,"alan":"F açığı","yeni":0,"v251":20000,"e1":true,"e2":false},{"tohum":91,"adim":4,"op":"kilit 2027-01-15","kilit":"2027-01-15","cari":0,"alan":"D açığı","yeni":20000,"v251":0,"e1":true,"e2":false},{"tohum":91,"adim":4,"op":"kilit 2027-01-15","kilit":"2027-01-15","cari":0,"alan":"gecikmiş","yeni":20000,"v251":0,"e1":true,"e2":false}] · 3 !== 0 (beklenen 0, gelen 3)
+  ✖ ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 94 [test/fark251-ana.test.mjs:229:5] — istisna dışı fark: [{"tohum":94,"adim":"kurulum","op":"","kilit":null,"cari":2,"alan":"gecikmiş","yeni":0,"v251":15000,"e1":false,"e2":false},{"tohum":94,"adim":"kurulum","op":"","kilit":null,"cari":2,"alan":"açık taksitler","yeni":"2027-03-01:15000","v251":"2027-02-01:15000","e1":false,"e2":false},{"tohum":94,"adim":0,"op":"c1 tahsil#1 2026-12-22 100","kilit":"2026-12-31","cari":2,"alan":"gecikmiş","yeni":0,"v251":15000,"e1":false,"e2":false}] · 8 !== 0 (beklenen 0, gelen 8)
+  ✖ ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 118 [test/fark251-ana.test.mjs:229:5] — istisna dışı fark: [{"tohum":118,"adim":"kurulum","op":"","kilit":null,"cari":1,"alan":"açık taksitler","yeni":"2027-02-01:15000","v251":"2027-01-01:15000","e1":false,"e2":false},{"tohum":118,"adim":0,"op":"c1 tahsil#1 2027-01-12 300","kilit":"2026-12-31","cari":1,"alan":"açık taksitler","yeni":"2027-02-01:15000","v251":"2027-01-01:15000","e1":false,"e2":false},{"tohum":118,"adim":1,"op":"c0 iade#0 2027-01-20 1 adet","kilit":"2026-12-31","cari":1,"alan":"açık taksitler","yeni":"2027-02-01:15000","v251":"2027-01-01:15000","e1":false,"e2":false}] · 9 !== 0 (beklenen 0, gelen 9)
+  ✖ ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 124 [test/fark251-ana.test.mjs:229:5] — istisna dışı fark: [{"tohum":124,"adim":14,"op":"kilit 2026-12-31","kilit":"2026-12-31","cari":1,"alan":"açık taksitler","yeni":"2027-04-01:25000","v251":"2027-03-01:15000 2027-04-01:10000","e1":true,"e2":false},{"tohum":124,"adim":15,"op":"c0 sil #0","kilit":"2026-12-31","cari":1,"alan":"açık taksitler","yeni":"2027-04-01:25000","v251":"2027-03-01:15000 2027-04-01:10000","e1":true,"e2":false},{"tohum":124,"adim":"bakış 2027-03-15","op":"","kilit":"2026-12-31","cari":1,"alan":"gecikmiş","yeni":100000,"v251":115000,"e1":true,"e2":false}] · 5 !== 0 (beklenen 0, gelen 5)
+  ✖ ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 125 [test/fark251-ana.test.mjs:229:5] — istisna dışı fark: [{"tohum":125,"adim":9,"op":"c0 sil #0","kilit":"2026-12-15","cari":0,"alan":"açık taksitler","yeni":"2027-02-01:25000 2027-03-01:25000","v251":"2027-01-01:10000 2027-02-01:15000 2027-03-01:25000","e1":true,"e2":false},{"tohum":125,"adim":10,"op":"c2 iptal #0","kilit":"2026-12-15","cari":0,"alan":"açık taksitler","yeni":"2027-02-01:25000 2027-03-01:25000","v251":"2027-01-01:10000 2027-02-01:15000 2027-03-01:25000","e1":true,"e2":false},{"tohum":125,"adim":11,"op":"c0 iade#1 2027-01-10 2 adet","kilit":"2026-12-15","cari":0,"alan":"açık taksitler","yeni":"2027-02-01:25000 2027-03-01:25000","v251":"2027-01-01:10000 2027-02-01:15000 2027-03-01:25000","e1":true,"e2":false}] · 9 !== 0 (beklenen 0, gelen 9)
+  ✖ ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 133 [test/fark251-ana.test.mjs:229:5] — istisna dışı fark: [{"tohum":133,"adim":8,"op":"c1 sil #0","kilit":"2026-12-31","cari":1,"alan":"gecikmiş","yeni":0,"v251":15000,"e1":true,"e2":false},{"tohum":133,"adim":8,"op":"c1 sil #0","kilit":"2026-12-31","cari":1,"alan":"açık taksitler","yeni":"2027-03-01:25000","v251":"2027-02-01:15000 2027-03-01:10000","e1":true,"e2":false},{"tohum":133,"adim":9,"op":"c2 iade#1 2027-02-15 2 adet","kilit":"2026-12-31","cari":1,"alan":"gecikmiş","yeni":0,"v251":15000,"e1":true,"e2":false}] · 7 !== 0 (beklenen 0, gelen 7)
+  ✖ ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 134 [test/fark251-ana.test.mjs:229:5] — istisna dışı fark: [{"tohum":134,"adim":12,"op":"kilit 2026-11-30","kilit":"2026-11-30","cari":2,"alan":"kart Toplam / Tahsil Edilen","yeni":[40000,40000],"v251":[30000,40000],"e1":false,"e2":false},{"tohum":134,"adim":13,"op":"c0 iade#0 2027-02-15 1 adet","kilit":"2026-11-30","cari":2,"alan":"kart Toplam / Tahsil Edilen","yeni":[40000,40000],"v251":[30000,40000],"e1":false,"e2":false},{"tohum":134,"adim":14,"op":"c1 iade#0 2027-01-10 1 adet","kilit":"2026-11-30","cari":2,"alan":"kart Toplam / Tahsil Edilen","yeni":[40000,40000],"v251":[30000,40000],"e1":false,"e2":false}] · 3 !== 0 (beklenen 0, gelen 3)
+  ✖ ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 147 [test/fark251-ana.test.mjs:229:5] — istisna dışı fark: [{"tohum":147,"adim":15,"op":"kilit 2026-11-30","kilit":"2026-11-30","cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,60000],"v251":[50000,60000],"e1":false,"e2":false},{"tohum":147,"adim":"bakış 2027-03-15","op":"","kilit":"2026-11-30","cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,60000],"v251":[50000,60000],"e1":false,"e2":false},{"tohum":147,"adim":"bakış 2027-04-15","op":"","kilit":"2026-11-30","cari":1,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,60000],"v251":[50000,60000],"e1":false,"e2":false}] · 3 !== 0 (beklenen 0, gelen 3)
+  ✖ ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 151 [test/fark251-ana.test.mjs:229:5] — istisna dışı fark: [{"tohum":151,"adim":6,"op":"kilit kaldır","kilit":null,"cari":0,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,60000],"v251":[30000,60000],"e1":false,"e2":false},{"tohum":151,"adim":7,"op":"c1 iade#0 2027-01-05 2 adet","kilit":null,"cari":0,"alan":"kart Toplam / Tahsil Edilen","yeni":[60000,60000],"v251":[30000,60000],"e1":false,"e2":false}] · 2 !== 0 (beklenen 0, gelen 2)
+  ✖ ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 160 [test/fark251-ana.test.mjs:229:5] — istisna dışı fark: [{"tohum":160,"adim":"kurulum","op":"","kilit":null,"cari":0,"alan":"gecikmiş","yeni":0,"v251":5000,"e1":false,"e2":false},{"tohum":160,"adim":"kurulum","op":"","kilit":null,"cari":0,"alan":"açık taksitler","yeni":"2027-03-01:5000","v251":"2027-02-01:5000","e1":false,"e2":false},{"tohum":160,"adim":0,"op":"c0 iptal #-1","kilit":"2026-12-31","cari":0,"alan":"gecikmiş","yeni":0,"v251":5000,"e1":false,"e2":false}] · 4 !== 0 (beklenen 0, gelen 4)
+  ✖ ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 163 [test/fark251-ana.test.mjs:229:5] — istisna dışı fark: [{"tohum":163,"adim":7,"op":"kilit kaldır","kilit":null,"cari":0,"alan":"kart Toplam / Tahsil Edilen","yeni":[50000,90000],"v251":[25000,90000],"e1":false,"e2":false},{"tohum":163,"adim":8,"op":"c0 iptal #0","kilit":null,"cari":0,"alan":"kart Toplam / Tahsil Edilen","yeni":[50000,90000],"v251":[25000,90000],"e1":false,"e2":false},{"tohum":163,"adim":9,"op":"c2 iptal #0","kilit":null,"cari":0,"alan":"kart Toplam / Tahsil Edilen","yeni":[50000,90000],"v251":[25000,90000],"e1":false,"e2":false}] · 11 !== 0 (beklenen 0, gelen 11)
+  ✖ ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 165 [test/fark251-ana.test.mjs:229:5] — istisna dışı fark: [{"tohum":165,"adim":12,"op":"c2 sil #0","kilit":null,"cari":2,"alan":"gecikmiş","yeni":60000,"v251":50000,"e1":false,"e2":false},{"tohum":165,"adim":12,"op":"c2 sil #0","kilit":null,"cari":2,"alan":"açık taksitler","yeni":"2027-02-01:10000 2027-03-01:20000","v251":"2027-03-01:30000","e1":false,"e2":false},{"tohum":165,"adim":13,"op":"c0 iade#2 2027-01-20 1 adet","kilit":null,"cari":2,"alan":"gecikmiş","yeni":60000,"v251":50000,"e1":false,"e2":false}] · 10 !== 0 (beklenen 0, gelen 10)
+  ✖ ana oturum — fark251: hedefli rastgele 2.5.1 fark testi (son aday ↔ v2.5.1) › tohum 170 [test/fark251-ana.test.mjs:229:5] — istisna dışı fark: [{"tohum":170,"adim":"kurulum","op":"","kilit":null,"cari":2,"alan":"açık taksitler","yeni":"2027-04-01:5000","v251":"2027-03-01:5000","e1":false,"e2":false},{"tohum":170,"adim":0,"op":"c0 tahsil#0 2027-01-25 600 fazla","kilit":"2026-12-31","cari":2,"alan":"açık taksitler","yeni":"2027-04-01:5000","v251":"2027-03-01:5000","e1":false,"e2":false},{"tohum":170,"adim":1,"op":"c0 iade#0 2027-02-05 1 adet","kilit":"2026-12-31","cari":2,"alan":"açık taksitler","yeni":"2027-04-01:5000","v251":"2027-03-01:5000","e1":false,"e2":false}] · 13 !== 0 (beklenen 0, gelen 13)
+
+[kanit] fark251-p2-IST: BAŞARISIZ (çıkış 1; 18 başarısız, 0 iptal) · çıkış 1 · 142/160 geçti, 18 başarısız, 0 iptal, 0 atlanan · commit f7beac7 +2 izlenmeyen · linux 6.18.44-fc-v1523 x64 · Node v22.23.5
