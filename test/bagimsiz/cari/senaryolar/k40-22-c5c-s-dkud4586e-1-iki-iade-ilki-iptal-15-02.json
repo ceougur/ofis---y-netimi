@@ -2,8 +2,8 @@
  "dil": "destekofis-cari/3",
  "ad": "k40-22-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-02",
  "bugun": "2027-02-15",
- "aciklama": "2.5.2 bakım 40 (KARARLAR §52 Y40-6; S-DKUD4586E-1 = B — BİLİNEN SINIF, beklenen A): kilit 31.12; aynı taksitli faturaya kilitten sonra iki iade (10.01, 12.01; 1'er adet), 14.01 ilki iptal. A (yazıldığı anki taksit) ↔ B (o anki en eski açık): PK3 15.02 1.300 ↔ 1.000 (SUS), 15.03 1.300 = 1.300 (değer); PK2 15.02 1.000 = 1.000 (değer), 15.03 1.300 ↔ 1.000 (SUS). Bakiye / kart / fatura açığı iki okumada aynı (değer). Ders 59: SUS'u kaldıran (468) → `elleYok` kırmızı. Kurgu (KARARLAR §52 Y40-10): F 01.12.2026 900 (3 × 300; vade 01.02 / 01.03 / 01.04.2027); 'kart tahsilatı 300' dilde YOK → 10.12 bağsız 300 + eski borç D 11.12 (tahsilsiz kurguda D 01.11); iade 10.01.2027 F'ye bağlı. Beklenenler ELLE (§52 'Elle sayılar'), kâhin koşulmadan.",
- "dayanak": "KARARLAR §52 Y40-6",
+ "aciklama": "2.5.2 bakım 40 (KARARLAR §52 Y40-6; S-DKUD4586E-1 = B — BİLİNEN SINIF, beklenen A): kilit 31.12; aynı taksitli faturaya kilitten sonra iki iade (10.01, 12.01; 1'er adet), 14.01 ilki iptal. A (yazıldığı anki taksit) ↔ B (o anki en eski açık): PK3 15.02 1.300 ↔ 1.000 (SUS), 15.03 1.300 = 1.300 (değer); PK2 15.02 1.000 = 1.000 (değer), 15.03 1.300 ↔ 1.000 (SUS). Bakiye / kart / fatura açığı iki okumada aynı (değer). Ders 59: SUS'u kaldıran (468) → `elleYok` kırmızı. Kurgu (KARARLAR §52 Y40-10): F 01.12.2026 900 (3 × 300; vade 01.02 / 01.03 / 01.04.2027); 'kart tahsilatı 300' dilde YOK → 10.12 bağsız 300 + eski borç D 11.12 (tahsilsiz kurguda D 01.11); iade 10.01.2027 F'ye bağlı. Beklenenler ELLE (§52 'Elle sayılar'), kâhin koşulmadan. · Bakım 41 (KARARLAR §53 Y41-1; S-DKUD4586E-1 → A'nın kuralı TEK beklenti — iade başına kayıt, iptalde geri yazma): PK3'te iade2'nin kaydı t2 → iade1 iptal edilince t1 geri açılır, iade2 t2'de kalır → açık D 1.000 + t1 300 + t3 300; 15.02 gecikmiş D 1.000 + t1 300 = 1.300 (B'nin en eski açık okuması 1.000 verirdi → bu gün ayırt eder). SUS ve etiket kalktı. Ders 59: iade2'yi en eski açığa kaydıran kod (470) 1.000 → kırmızı.",
+ "dayanak": "KARARLAR §52 Y40-6; §53 Y41-1",
  "adimlar": [
   {
    "id": "c-PK3",
@@ -138,14 +138,7 @@
   "adim:i-PK2a:durum": "ok",
   "adim:i-PK2b:durum": "ok",
   "adim:x-PK2:durum": "ok",
-  "k1:cari:PK2:gecikmis": 100000
- },
- "elleYok": [
-  "k1:cari:PK3:gecikmis"
- ],
- "elleBelirsiz": [
-  [
-   "S-DKUD4586E-1 = B"
-  ]
- ]
+  "k1:cari:PK2:gecikmis": 100000,
+  "k1:cari:PK3:gecikmis": 130000
+ }
 }

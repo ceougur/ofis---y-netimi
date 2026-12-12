@@ -23,7 +23,100 @@
   "KC-38 — d81 kart gösterimi",
   "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)",
   "Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi)",
+  "2.5.3 P1 — iadenin kestiği taksit kaydı (KS41)",
+  "2.5.3 G1 — ayrı POS iadesi kaleminin Kalan'ı (plan 212 (3))",
   "AYRIŞTIRILMADI"
  ],
- "kayitlar": []
+ "kayitlar": [
+  {
+   "senaryo": "d94-c5c-ks38-2-kilit-geri-sonra-ileri",
+   "anahtar": "k1:hareket:i2:kalan",
+   "beklenen": 10000,
+   "program": "alan yok",
+   "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
+   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
+   "paket": "2.5.3 G1 — ayrı POS iadesi kaleminin Kalan'ı (plan 212 (3))",
+   "not": "KB-1 1.7 (KS39-1 = A) kâhinin Kalan susmasını kaldırdı; ayrı POS iadesi kaleminin hesap satırında Kalan alanı yok — aynı sınıfın 2.5.2 kayıtları BILINEN'de (BM-KALEM-KALAN); plan 212 (3) G1 kapatır (D BM-253-YAPIM-D3D)"
+  },
+  {
+   "senaryo": "k40-22-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-02",
+   "anahtar": "k1:cari:PK3:gecikmis",
+   "beklenen": 130000,
+   "program": 100000,
+   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
+   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
+   "paket": "2.5.3 P1 — iadenin kestiği taksit kaydı (KS41)",
+   "not": "KB-1 bakımı (41) KS41: iadenin kestiği taksit kaydı kâhinin kuyruğunu değiştirdi, gecikmiş farkı bundan; kural metnindeki S92 / S93 2.5.1'in Ç5-B işaretidir — etiket ana oturumca P1 (D BM-253-YAPIM-D3D)"
+  },
+  {
+   "senaryo": "k40-23-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-03",
+   "anahtar": "k1:cari:PK2:gecikmis",
+   "beklenen": 130000,
+   "program": 100000,
+   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
+   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
+   "paket": "2.5.3 P1 — iadenin kestiği taksit kaydı (KS41)",
+   "not": "KB-1 bakımı (41) KS41: iadenin kestiği taksit kaydı kâhinin kuyruğunu değiştirdi, gecikmiş farkı bundan; kural metnindeki S92 / S93 2.5.1'in Ç5-B işaretidir — etiket ana oturumca P1 (D BM-253-YAPIM-D3D)"
+  },
+  {
+   "senaryo": "k41-01-c5c-s-dkud4586e-1-iki-iade-kilit-kaldir-yeniden-02-02",
+   "anahtar": "k1:cari:A3:gecikmis",
+   "beklenen": 130000,
+   "program": 100000,
+   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
+   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
+   "paket": "2.5.3 P1 — iadenin kestiği taksit kaydı (KS41)",
+   "not": "KB-1 bakımı (41) KS41: iadenin kestiği taksit kaydı kâhinin kuyruğunu değiştirdi, gecikmiş farkı bundan; kural metnindeki S92 / S93 2.5.1'in Ç5-B işaretidir — etiket ana oturumca P1 (D BM-253-YAPIM-D3D)"
+  },
+  {
+   "senaryo": "k41-01-c5c-s-dkud4586e-1-iki-iade-kilit-kaldir-yeniden-02-02",
+   "anahtar": "k2:cari:A3:gecikmis",
+   "beklenen": 130000,
+   "program": 100000,
+   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
+   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
+   "paket": "2.5.3 P1 — iadenin kestiği taksit kaydı (KS41)",
+   "not": "KB-1 bakımı (41) KS41: iadenin kestiği taksit kaydı kâhinin kuyruğunu değiştirdi, gecikmiş farkı bundan; kural metnindeki S92 / S93 2.5.1'in Ç5-B işaretidir — etiket ana oturumca P1 (D BM-253-YAPIM-D3D)"
+  },
+  {
+   "senaryo": "k41-01-c5c-s-dkud4586e-1-iki-iade-kilit-kaldir-yeniden-02-02",
+   "anahtar": "k3:cari:A3:gecikmis",
+   "beklenen": 130000,
+   "program": 100000,
+   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
+   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
+   "paket": "2.5.3 P1 — iadenin kestiği taksit kaydı (KS41)",
+   "not": "KB-1 bakımı (41) KS41: iadenin kestiği taksit kaydı kâhinin kuyruğunu değiştirdi, gecikmiş farkı bundan; kural metnindeki S92 / S93 2.5.1'in Ç5-B işaretidir — etiket ana oturumca P1 (D BM-253-YAPIM-D3D)"
+  },
+  {
+   "senaryo": "k41-02-c5c-s-fark251-1-kart-tahsilati-silinir-02-02",
+   "anahtar": "k1:cari:SA:gecikmis",
+   "beklenen": 30000,
+   "program": 0,
+   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
+   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
+   "paket": "2.5.3 P1 — iadenin kestiği taksit kaydı (KS41)",
+   "not": "KB-1 bakımı (41) KS41: iadenin kestiği taksit kaydı kâhinin kuyruğunu değiştirdi, gecikmiş farkı bundan; kural metnindeki S92 / S93 2.5.1'in Ç5-B işaretidir — etiket ana oturumca P1 (D BM-253-YAPIM-D3D)"
+  },
+  {
+   "senaryo": "k41-03-c5c-s-fark251-1-kilit-kaldir-tahsilat-sil-yeniden-02-02",
+   "anahtar": "k3:cari:KR:gecikmis",
+   "beklenen": 30000,
+   "program": 0,
+   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
+   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
+   "paket": "2.5.3 P1 — iadenin kestiği taksit kaydı (KS41)",
+   "not": "KB-1 bakımı (41) KS41: iadenin kestiği taksit kaydı kâhinin kuyruğunu değiştirdi, gecikmiş farkı bundan; kural metnindeki S92 / S93 2.5.1'in Ç5-B işaretidir — etiket ana oturumca P1 (D BM-253-YAPIM-D3D)"
+  },
+  {
+   "senaryo": "k41-07-c5c-ks39-1-kilit-geri-sonra-tahsilat-ile-iade-arasina",
+   "anahtar": "k1:hareket:i2:kalan",
+   "beklenen": 10000,
+   "program": "alan yok",
+   "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
+   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
+   "paket": "2.5.3 G1 — ayrı POS iadesi kaleminin Kalan'ı (plan 212 (3))",
+   "not": "KB-1 1.7 (KS39-1 = A) kâhinin Kalan susmasını kaldırdı; ayrı POS iadesi kaleminin hesap satırında Kalan alanı yok — aynı sınıfın 2.5.2 kayıtları BILINEN'de (BM-KALEM-KALAN); plan 212 (3) G1 kapatır (D BM-253-YAPIM-D3D)"
+  }
+ ]
 }

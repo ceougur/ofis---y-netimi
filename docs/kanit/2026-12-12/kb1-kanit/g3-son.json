@@ -1,0 +1,1182 @@
+{
+ "ozet": {
+  "senaryo": 189,
+  "kip": 5,
+  "ayni": 901,
+  "farkli": 44
+ },
+ "fark": [
+  {
+   "senaryo": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi.json",
+   "kip": "2.5.0",
+   "anahtar": [
+    [
+     "k1:fatura:SIP:acik",
+     30000,
+     0
+    ],
+    [
+     "k1:fatura:SIP:gosterilen",
+     30000,
+     0
+    ],
+    [
+     "k1:fatura:SIP:liste:gosterilen",
+     30000,
+     0
+    ],
+    [
+     "k1:fatura:SIR:acik",
+     30000,
+     "YOK"
+    ],
+    [
+     "k1:fatura:SIR:gosterilen",
+     30000,
+     "YOK"
+    ],
+    [
+     "k1:fatura:SIR:liste:gosterilen",
+     30000,
+     "YOK"
+    ],
+    [
+     "k1:kart:fatura:TFP:toplam",
+     90000,
+     "YOK"
+    ]
+   ],
+   "belirsiz_kalkan": [],
+   "belirsiz_yeni": [
+    "KS41-1: kilit varken yazılmış taksitli faturanın iadesinin L_b açığını aşan artanı iade belgesinde açık mı (C13.4 (10)) carinin avansı mı (S-D82-1 = A genellemesi) — iki okumada farklı çıkan denetimler yazılmadı: k1:fatura:SIR:acik,k1:fatur",
+    "k1: taksitli fatura TFP kendi kartının Toplam gösterimi (iade SIP küçülmesi açık kalanı aştı, kartta ödenmiş kısım var) — '1.6 — kendi kart Toplam gösterimi' BELİRSİZ: KULLANICIYA SORULMALI (§53 Y41-6)"
+   ]
+  },
+  {
+   "senaryo": "d94-c5c-ks38-2-kilit-geri-sonra-ileri.json",
+   "kip": "2.5.0",
+   "anahtar": [
+    [
+     "k1:fatura:F2:acik",
+     "YOK",
+     0
+    ],
+    [
+     "k1:fatura:F2:gosterilen",
+     "YOK",
+     0
+    ],
+    [
+     "k1:fatura:F2:liste:gosterilen",
+     "YOK",
+     0
+    ],
+    [
+     "k1:hareket:i2:beklenen",
+     "YOK",
+     ""
+    ],
+    [
+     "k1:hareket:i2:kalan",
+     "YOK",
+     10000
+    ],
+    [
+     "k1:hareket:i2:vade",
+     "YOK",
+     ""
+    ],
+    [
+     "k1:hareket:i2:var",
+     "YOK",
+     true
+    ],
+    [
+     "k1:projeksiyon:cari",
+     "YOK",
+     1
+    ],
+    [
+     "k1:projeksiyon:hareket:i2",
+     "YOK",
+     {
+      "amount": 10000,
+      "date": "2026-11-05",
+      "direction": "in"
+     }
+    ],
+    [
+     "k1:takvim:cariKalemSayisi",
+     "YOK",
+     1
+    ],
+    [
+     "k1:takvim:fatura:F2",
+     "YOK",
+     "yok"
+    ],
+    [
+     "k1:takvim:hareket:i2",
+     "YOK",
+     {
+      "amount": 10000,
+      "dueDate": "2026-11-05",
+      "direction": "in",
+      "label": "Tahsil Edilecek Borç",
+      "state": "overdue",
+      "days": -27,
+      "cari": "E",
+      "person": "Ekin Kilit Değişen"
+     }
+    ],
+    [
+     "k1:vadeTakip:hareket:i2",
+     "YOK",
+     {
+      "amount": 10000,
+      "date": "2026-11-05",
+      "direction": "in"
+     }
+    ]
+   ],
+   "belirsiz_kalkan": [
+    "adım i2: cari E Y39-2 (c) — ayrı kaleme dönmüş POS iadesinin tahsilatı (2026-10-05) kilit geri alınınca kilit dışına çıktı (kalem kalktı), kilit SONRA yeniden tahsilatı kapsayan güne (2026-10-31) getirildi — kalemin geri dönüp dönmeyeceği i"
+   ],
+   "belirsiz_yeni": []
+  },
+  {
+   "senaryo": "d94-c5c-ks38-2-kilit-geri-sonra-ileri.json",
+   "kip": "2.4.9",
+   "anahtar": [
+    [
+     "k1:fatura:F2:acik",
+     "YOK",
+     0
+    ],
+    [
+     "k1:hareket:i2:beklenen",
+     "YOK",
+     ""
+    ],
+    [
+     "k1:hareket:i2:kalan",
+     "YOK",
+     10000
+    ],
+    [
+     "k1:hareket:i2:vade",
+     "YOK",
+     ""
+    ],
+    [
+     "k1:hareket:i2:var",
+     "YOK",
+     true
+    ],
+    [
+     "k1:takvim:fatura:F2",
+     "YOK",
+     "yok"
+    ],
+    [
+     "k1:vadeTakip:hareket:i2",
+     "YOK",
+     "yok"
+    ]
+   ],
+   "belirsiz_kalkan": [
+    "adım i2: cari E Y39-2 (c) — ayrı kaleme dönmüş POS iadesinin tahsilatı (2026-10-05) kilit geri alınınca kilit dışına çıktı (kalem kalktı), kilit SONRA yeniden tahsilatı kapsayan güne (2026-10-31) getirildi — kalemin geri dönüp dönmeyeceği i"
+   ],
+   "belirsiz_yeni": []
+  },
+  {
+   "senaryo": "d94-c5c-ks38-2-kilit-geri-sonra-ileri.json",
+   "kip": "2.4.6",
+   "anahtar": [
+    [
+     "k1:fatura:F2:acik",
+     "YOK",
+     0
+    ],
+    [
+     "k1:hareket:i2:beklenen",
+     "YOK",
+     ""
+    ],
+    [
+     "k1:hareket:i2:kalan",
+     "YOK",
+     10000
+    ],
+    [
+     "k1:hareket:i2:vade",
+     "YOK",
+     ""
+    ],
+    [
+     "k1:hareket:i2:var",
+     "YOK",
+     true
+    ],
+    [
+     "k1:takvim:fatura:F2",
+     "YOK",
+     "yok"
+    ],
+    [
+     "k1:vadeTakip:hareket:i2",
+     "YOK",
+     "yok"
+    ]
+   ],
+   "belirsiz_kalkan": [
+    "adım i2: cari E Y39-2 (c) — ayrı kaleme dönmüş POS iadesinin tahsilatı (2026-10-05) kilit geri alınınca kilit dışına çıktı (kalem kalktı), kilit SONRA yeniden tahsilatı kapsayan güne (2026-10-31) getirildi — kalemin geri dönüp dönmeyeceği i"
+   ],
+   "belirsiz_yeni": []
+  },
+  {
+   "senaryo": "d94-c5c-ks38-2-kilit-geri-sonra-ileri.json",
+   "kip": "2.4.5",
+   "anahtar": [
+    [
+     "k1:fatura:F2:acik",
+     "YOK",
+     0
+    ],
+    [
+     "k1:hareket:i2:beklenen",
+     "YOK",
+     ""
+    ],
+    [
+     "k1:hareket:i2:kalan",
+     "YOK",
+     10000
+    ],
+    [
+     "k1:hareket:i2:vade",
+     "YOK",
+     ""
+    ],
+    [
+     "k1:hareket:i2:var",
+     "YOK",
+     true
+    ],
+    [
+     "k1:takvim:fatura:F2",
+     "YOK",
+     "yok"
+    ],
+    [
+     "k1:vadeTakip:hareket:i2",
+     "YOK",
+     "yok"
+    ]
+   ],
+   "belirsiz_kalkan": [
+    "adım i2: cari E Y39-2 (c) — ayrı kaleme dönmüş POS iadesinin tahsilatı (2026-10-05) kilit geri alınınca kilit dışına çıktı (kalem kalktı), kilit SONRA yeniden tahsilatı kapsayan güne (2026-10-31) getirildi — kalemin geri dönüp dönmeyeceği i"
+   ],
+   "belirsiz_yeni": []
+  },
+  {
+   "senaryo": "d94-c5c-ks38-2-kilit-geri-sonra-ileri.json",
+   "kip": "2.4.4",
+   "anahtar": [
+    [
+     "k1:fatura:F2:acik",
+     "YOK",
+     0
+    ],
+    [
+     "k1:hareket:i2:beklenen",
+     "YOK",
+     ""
+    ],
+    [
+     "k1:hareket:i2:kalan",
+     "YOK",
+     10000
+    ],
+    [
+     "k1:hareket:i2:vade",
+     "YOK",
+     ""
+    ],
+    [
+     "k1:hareket:i2:var",
+     "YOK",
+     true
+    ],
+    [
+     "k1:takvim:fatura:F2",
+     "YOK",
+     "yok"
+    ],
+    [
+     "k1:vadeTakip:hareket:i2",
+     "YOK",
+     "yok"
+    ]
+   ],
+   "belirsiz_kalkan": [
+    "adım i2: cari E Y39-2 (c) — ayrı kaleme dönmüş POS iadesinin tahsilatı (2026-10-05) kilit geri alınınca kilit dışına çıktı (kalem kalktı), kilit SONRA yeniden tahsilatı kapsayan güne (2026-10-31) getirildi — kalemin geri dönüp dönmeyeceği i"
+   ],
+   "belirsiz_yeni": []
+  },
+  {
+   "senaryo": "k40-02-c5c-c7b-kilitsiz-iade-15-01.json",
+   "kip": "2.5.0",
+   "anahtar": [
+    [
+     "k1:fatura:IAB3:acik",
+     10000,
+     0
+    ],
+    [
+     "k1:fatura:IAB3:gosterilen",
+     10000,
+     0
+    ],
+    [
+     "k1:fatura:IAB3:liste:gosterilen",
+     10000,
+     0
+    ],
+    [
+     "k1:kart:fatura:FAB2:toplam",
+     30000,
+     "YOK"
+    ],
+    [
+     "k1:kart:fatura:FAB3:toplam",
+     30000,
+     "YOK"
+    ]
+   ],
+   "belirsiz_kalkan": [],
+   "belirsiz_yeni": [
+    "k1: taksitli fatura FAB2 kendi kartının Toplam gösterimi (iade IAB2 küçülmesi açık kalanı aştı, kartta ödenmiş kısım var) — '1.6 — kendi kart Toplam gösterimi' BELİRSİZ: KULLANICIYA SORULMALI (§53 Y41-6)",
+    "k1: taksitli fatura FAB3 kendi kartının Toplam gösterimi (iade IAB3 küçülmesi açık kalanı aştı, kartta ödenmiş kısım var) — '1.6 — kendi kart Toplam gösterimi' BELİRSİZ: KULLANICIYA SORULMALI (§53 Y41-6)"
+   ]
+  },
+  {
+   "senaryo": "k40-03-c5c-c7b-kilitsiz-iade-15-02.json",
+   "kip": "2.5.0",
+   "anahtar": [
+    [
+     "k1:fatura:IAB3:acik",
+     10000,
+     0
+    ],
+    [
+     "k1:fatura:IAB3:gosterilen",
+     10000,
+     0
+    ],
+    [
+     "k1:fatura:IAB3:liste:gosterilen",
+     10000,
+     0
+    ],
+    [
+     "k1:kart:fatura:FAB2:toplam",
+     30000,
+     "YOK"
+    ],
+    [
+     "k1:kart:fatura:FAB3:toplam",
+     30000,
+     "YOK"
+    ]
+   ],
+   "belirsiz_kalkan": [],
+   "belirsiz_yeni": [
+    "k1: taksitli fatura FAB2 kendi kartının Toplam gösterimi (iade IAB2 küçülmesi açık kalanı aştı, kartta ödenmiş kısım var) — '1.6 — kendi kart Toplam gösterimi' BELİRSİZ: KULLANICIYA SORULMALI (§53 Y41-6)",
+    "k1: taksitli fatura FAB3 kendi kartının Toplam gösterimi (iade IAB3 küçülmesi açık kalanı aştı, kartta ödenmiş kısım var) — '1.6 — kendi kart Toplam gösterimi' BELİRSİZ: KULLANICIYA SORULMALI (§53 Y41-6)"
+   ]
+  },
+  {
+   "senaryo": "k40-04-c5c-c7b-kilitsiz-iade-15-03.json",
+   "kip": "2.5.0",
+   "anahtar": [
+    [
+     "k1:fatura:IAB3:acik",
+     10000,
+     0
+    ],
+    [
+     "k1:fatura:IAB3:gosterilen",
+     10000,
+     0
+    ],
+    [
+     "k1:fatura:IAB3:liste:gosterilen",
+     10000,
+     0
+    ],
+    [
+     "k1:kart:fatura:FAB2:toplam",
+     30000,
+     "YOK"
+    ],
+    [
+     "k1:kart:fatura:FAB3:toplam",
+     30000,
+     "YOK"
+    ]
+   ],
+   "belirsiz_kalkan": [],
+   "belirsiz_yeni": [
+    "k1: taksitli fatura FAB2 kendi kartının Toplam gösterimi (iade IAB2 küçülmesi açık kalanı aştı, kartta ödenmiş kısım var) — '1.6 — kendi kart Toplam gösterimi' BELİRSİZ: KULLANICIYA SORULMALI (§53 Y41-6)",
+    "k1: taksitli fatura FAB3 kendi kartının Toplam gösterimi (iade IAB3 küçülmesi açık kalanı aştı, kartta ödenmiş kısım var) — '1.6 — kendi kart Toplam gösterimi' BELİRSİZ: KULLANICIYA SORULMALI (§53 Y41-6)"
+   ]
+  },
+  {
+   "senaryo": "k40-05-c5c-kilitten-sonra-iade-15-01.json",
+   "kip": "2.5.0",
+   "anahtar": [
+    [
+     "k1:fatura:ILB3:acik",
+     10000,
+     "YOK"
+    ],
+    [
+     "k1:fatura:ILB3:gosterilen",
+     10000,
+     "YOK"
+    ],
+    [
+     "k1:fatura:ILB3:liste:gosterilen",
+     10000,
+     "YOK"
+    ]
+   ],
+   "belirsiz_kalkan": [],
+   "belirsiz_yeni": [
+    "KS41-1: kilit varken yazılmış taksitli faturanın iadesinin L_b açığını aşan artanı iade belgesinde açık mı (C13.4 (10)) carinin avansı mı (S-D82-1 = A genellemesi) — iki okumada farklı çıkan denetimler yazılmadı: k1:fatura:ILB3:acik,k1:fatu"
+   ]
+  },
+  {
+   "senaryo": "k40-06-c5c-kilitten-sonra-iade-15-02.json",
+   "kip": "2.5.0",
+   "anahtar": [
+    [
+     "k1:fatura:ILB3:acik",
+     10000,
+     "YOK"
+    ],
+    [
+     "k1:fatura:ILB3:gosterilen",
+     10000,
+     "YOK"
+    ],
+    [
+     "k1:fatura:ILB3:liste:gosterilen",
+     10000,
+     "YOK"
+    ]
+   ],
+   "belirsiz_kalkan": [],
+   "belirsiz_yeni": [
+    "KS41-1: kilit varken yazılmış taksitli faturanın iadesinin L_b açığını aşan artanı iade belgesinde açık mı (C13.4 (10)) carinin avansı mı (S-D82-1 = A genellemesi) — iki okumada farklı çıkan denetimler yazılmadı: k1:fatura:ILB3:acik,k1:fatu"
+   ]
+  },
+  {
+   "senaryo": "k40-07-c5c-kilitten-sonra-iade-15-03.json",
+   "kip": "2.5.0",
+   "anahtar": [
+    [
+     "k1:fatura:ILB3:acik",
+     10000,
+     "YOK"
+    ],
+    [
+     "k1:fatura:ILB3:gosterilen",
+     10000,
+     "YOK"
+    ],
+    [
+     "k1:fatura:ILB3:liste:gosterilen",
+     10000,
+     "YOK"
+    ]
+   ],
+   "belirsiz_kalkan": [],
+   "belirsiz_yeni": [
+    "KS41-1: kilit varken yazılmış taksitli faturanın iadesinin L_b açığını aşan artanı iade belgesinde açık mı (C13.4 (10)) carinin avansı mı (S-D82-1 = A genellemesi) — iki okumada farklı çıkan denetimler yazılmadı: k1:fatura:ILB3:acik,k1:fatu"
+   ]
+  },
+  {
+   "senaryo": "k40-08-c5c-kilitten-sonra-iade-15-04.json",
+   "kip": "2.5.0",
+   "anahtar": [
+    [
+     "k1:fatura:ILB3:acik",
+     10000,
+     "YOK"
+    ],
+    [
+     "k1:fatura:ILB3:gosterilen",
+     10000,
+     "YOK"
+    ],
+    [
+     "k1:fatura:ILB3:liste:gosterilen",
+     10000,
+     "YOK"
+    ]
+   ],
+   "belirsiz_kalkan": [],
+   "belirsiz_yeni": [
+    "KS41-1: kilit varken yazılmış taksitli faturanın iadesinin L_b açığını aşan artanı iade belgesinde açık mı (C13.4 (10)) carinin avansı mı (S-D82-1 = A genellemesi) — iki okumada farklı çıkan denetimler yazılmadı: k1:fatura:ILB3:acik,k1:fatu"
+   ]
+  },
+  {
+   "senaryo": "k40-22-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-02.json",
+   "kip": "2.5.0",
+   "anahtar": [
+    [
+     "k1:cari:PK3:gecikmis",
+     "YOK",
+     130000
+    ]
+   ],
+   "belirsiz_kalkan": [
+    "S-DKUD4586E-1 = B — BİLİNEN SINIF: aynı faturaya (FPK2,FPK3) kilitten sonra iki iade, biri iptal — 'yazıldığı anki taksit' ↔ 'o anki en eski açık taksit' okumalarında farklı çıkan denetimler yazılmadı: k1:cari:PK3:gecikmis (§52 Y40-6)"
+   ],
+   "belirsiz_yeni": []
+  },
+  {
+   "senaryo": "k40-23-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-03.json",
+   "kip": "2.5.0",
+   "anahtar": [
+    [
+     "k1:cari:PK2:gecikmis",
+     "YOK",
+     130000
+    ]
+   ],
+   "belirsiz_kalkan": [
+    "S-DKUD4586E-1 = B — BİLİNEN SINIF: aynı faturaya (FPK2,FPK3) kilitten sonra iki iade, biri iptal — 'yazıldığı anki taksit' ↔ 'o anki en eski açık taksit' okumalarında farklı çıkan denetimler yazılmadı: k1:cari:PK2:gecikmis (§52 Y40-6)"
+   ],
+   "belirsiz_yeni": []
+  },
+  {
+   "senaryo": "k40-24-c5c-1-6-adayi-iadeden-sonra-bagsiz-tahsilat-kilit-kalkar.json",
+   "kip": "2.5.0",
+   "anahtar": [],
+   "belirsiz_kalkan": [
+    "1.6 ADAYI — kilit adımı kilit0: küçülme planı yazıldığı an ↔ kilidin kalktığı an; kilitli hâlde dağılım: yazıldığı anki taksit ↔ o anki en eski açık taksit: 'yazıldığı an' (yazılan değer) ↔ karşılaştırma okuması farklı: k2:kart:fatura:FZ:to"
+   ],
+   "belirsiz_yeni": []
+  },
+  {
+   "senaryo": "k41-01-c5c-s-dkud4586e-1-iki-iade-kilit-kaldir-yeniden-02-02.json",
+   "kip": "2.5.0",
+   "anahtar": [
+    [
+     "k1:cari:A3:gecikmis",
+     "YOK",
+     130000
+    ],
+    [
+     "k2:cari:A3:gecikmis",
+     "YOK",
+     130000
+    ],
+    [
+     "k3:cari:A3:gecikmis",
+     "YOK",
+     130000
+    ]
+   ],
+   "belirsiz_kalkan": [
+    "S-DKUD4586E-1 = B — BİLİNEN SINIF: aynı faturaya (FA3) kilitten sonra iki iade, biri iptal — 'yazıldığı anki taksit' ↔ 'o anki en eski açık taksit' okumalarında farklı çıkan denetimler yazılmadı: k1:cari:A3:gecikmis,k2:cari:A3:gecikmis,k3:c"
+   ],
+   "belirsiz_yeni": []
+  },
+  {
+   "senaryo": "k41-02-c5c-s-fark251-1-kart-tahsilati-silinir-02-02.json",
+   "kip": "2.5.0",
+   "eski_hata": "KeyError('kayit')",
+   "yeni_hata": null
+  },
+  {
+   "senaryo": "k41-02-c5c-s-fark251-1-kart-tahsilati-silinir-02-02.json",
+   "kip": "2.4.9",
+   "eski_hata": "KeyError('kayit')",
+   "yeni_hata": null
+  },
+  {
+   "senaryo": "k41-02-c5c-s-fark251-1-kart-tahsilati-silinir-02-02.json",
+   "kip": "2.4.6",
+   "eski_hata": "KeyError('kayit')",
+   "yeni_hata": null
+  },
+  {
+   "senaryo": "k41-02-c5c-s-fark251-1-kart-tahsilati-silinir-02-02.json",
+   "kip": "2.4.5",
+   "eski_hata": "KeyError('kayit')",
+   "yeni_hata": null
+  },
+  {
+   "senaryo": "k41-02-c5c-s-fark251-1-kart-tahsilati-silinir-02-02.json",
+   "kip": "2.4.4",
+   "eski_hata": "KeyError('kayit')",
+   "yeni_hata": null
+  },
+  {
+   "senaryo": "k41-03-c5c-s-fark251-1-kilit-kaldir-tahsilat-sil-yeniden-02-02.json",
+   "kip": "2.5.0",
+   "eski_hata": "KeyError('kayit')",
+   "yeni_hata": null
+  },
+  {
+   "senaryo": "k41-03-c5c-s-fark251-1-kilit-kaldir-tahsilat-sil-yeniden-02-02.json",
+   "kip": "2.4.9",
+   "eski_hata": "KeyError('kayit')",
+   "yeni_hata": null
+  },
+  {
+   "senaryo": "k41-03-c5c-s-fark251-1-kilit-kaldir-tahsilat-sil-yeniden-02-02.json",
+   "kip": "2.4.6",
+   "eski_hata": "KeyError('kayit')",
+   "yeni_hata": null
+  },
+  {
+   "senaryo": "k41-03-c5c-s-fark251-1-kilit-kaldir-tahsilat-sil-yeniden-02-02.json",
+   "kip": "2.4.5",
+   "eski_hata": "KeyError('kayit')",
+   "yeni_hata": null
+  },
+  {
+   "senaryo": "k41-03-c5c-s-fark251-1-kilit-kaldir-tahsilat-sil-yeniden-02-02.json",
+   "kip": "2.4.4",
+   "eski_hata": "KeyError('kayit')",
+   "yeni_hata": null
+  },
+  {
+   "senaryo": "k41-05-c5c-e6-d-kendi-kart-tahsilati-kilitli-02-04.json",
+   "kip": "2.5.0",
+   "eski_hata": "KeyError('kayit')",
+   "yeni_hata": null
+  },
+  {
+   "senaryo": "k41-05-c5c-e6-d-kendi-kart-tahsilati-kilitli-02-04.json",
+   "kip": "2.4.9",
+   "eski_hata": "KeyError('kayit')",
+   "yeni_hata": null
+  },
+  {
+   "senaryo": "k41-05-c5c-e6-d-kendi-kart-tahsilati-kilitli-02-04.json",
+   "kip": "2.4.6",
+   "eski_hata": "KeyError('kayit')",
+   "yeni_hata": null
+  },
+  {
+   "senaryo": "k41-05-c5c-e6-d-kendi-kart-tahsilati-kilitli-02-04.json",
+   "kip": "2.4.5",
+   "eski_hata": "KeyError('kayit')",
+   "yeni_hata": null
+  },
+  {
+   "senaryo": "k41-05-c5c-e6-d-kendi-kart-tahsilati-kilitli-02-04.json",
+   "kip": "2.4.4",
+   "eski_hata": "KeyError('kayit')",
+   "yeni_hata": null
+  },
+  {
+   "senaryo": "k41-06-c5c-e6-d-kendi-kart-tahsilati-kilitsiz-02-04.json",
+   "kip": "2.5.0",
+   "eski_hata": "KeyError('kayit')",
+   "yeni_hata": null
+  },
+  {
+   "senaryo": "k41-06-c5c-e6-d-kendi-kart-tahsilati-kilitsiz-02-04.json",
+   "kip": "2.4.9",
+   "eski_hata": "KeyError('kayit')",
+   "yeni_hata": null
+  },
+  {
+   "senaryo": "k41-06-c5c-e6-d-kendi-kart-tahsilati-kilitsiz-02-04.json",
+   "kip": "2.4.6",
+   "eski_hata": "KeyError('kayit')",
+   "yeni_hata": null
+  },
+  {
+   "senaryo": "k41-06-c5c-e6-d-kendi-kart-tahsilati-kilitsiz-02-04.json",
+   "kip": "2.4.5",
+   "eski_hata": "KeyError('kayit')",
+   "yeni_hata": null
+  },
+  {
+   "senaryo": "k41-06-c5c-e6-d-kendi-kart-tahsilati-kilitsiz-02-04.json",
+   "kip": "2.4.4",
+   "eski_hata": "KeyError('kayit')",
+   "yeni_hata": null
+  },
+  {
+   "senaryo": "k41-07-c5c-ks39-1-kilit-geri-sonra-tahsilat-ile-iade-arasina.json",
+   "kip": "2.5.0",
+   "anahtar": [
+    [
+     "k1:fatura:F2:acik",
+     "YOK",
+     0
+    ],
+    [
+     "k1:fatura:F2:gosterilen",
+     "YOK",
+     0
+    ],
+    [
+     "k1:fatura:F2:liste:gosterilen",
+     "YOK",
+     0
+    ],
+    [
+     "k1:hareket:i2:beklenen",
+     "YOK",
+     ""
+    ],
+    [
+     "k1:hareket:i2:kalan",
+     "YOK",
+     10000
+    ],
+    [
+     "k1:hareket:i2:vade",
+     "YOK",
+     ""
+    ],
+    [
+     "k1:hareket:i2:var",
+     "YOK",
+     true
+    ],
+    [
+     "k1:projeksiyon:cari",
+     "YOK",
+     1
+    ],
+    [
+     "k1:projeksiyon:hareket:i2",
+     "YOK",
+     {
+      "amount": 10000,
+      "date": "2026-11-05",
+      "direction": "in"
+     }
+    ],
+    [
+     "k1:takvim:cariKalemSayisi",
+     "YOK",
+     1
+    ],
+    [
+     "k1:takvim:fatura:F2",
+     "YOK",
+     "yok"
+    ],
+    [
+     "k1:takvim:hareket:i2",
+     "YOK",
+     {
+      "amount": 10000,
+      "dueDate": "2026-11-05",
+      "direction": "in",
+      "label": "Tahsil Edilecek Borç",
+      "state": "overdue",
+      "days": -1,
+      "cari": "E",
+      "person": "Kb41 Kilit Değişen"
+     }
+    ],
+    [
+     "k1:vadeTakip:hareket:i2",
+     "YOK",
+     {
+      "amount": 10000,
+      "date": "2026-11-05",
+      "direction": "in"
+     }
+    ]
+   ],
+   "belirsiz_kalkan": [
+    "adım i2: cari E Y39-2 (c) — ayrı kaleme dönmüş POS iadesinin tahsilatı (2026-10-05) kilit geri alınınca kilit dışına çıktı (kalem kalktı), kilit SONRA yeniden tahsilatı kapsayan güne (2026-11-01) getirildi — kalemin geri dönüp dönmeyeceği i"
+   ],
+   "belirsiz_yeni": []
+  },
+  {
+   "senaryo": "k41-07-c5c-ks39-1-kilit-geri-sonra-tahsilat-ile-iade-arasina.json",
+   "kip": "2.4.9",
+   "anahtar": [
+    [
+     "k1:fatura:F2:acik",
+     "YOK",
+     0
+    ],
+    [
+     "k1:hareket:i2:beklenen",
+     "YOK",
+     ""
+    ],
+    [
+     "k1:hareket:i2:kalan",
+     "YOK",
+     10000
+    ],
+    [
+     "k1:hareket:i2:vade",
+     "YOK",
+     ""
+    ],
+    [
+     "k1:hareket:i2:var",
+     "YOK",
+     true
+    ],
+    [
+     "k1:takvim:fatura:F2",
+     "YOK",
+     "yok"
+    ],
+    [
+     "k1:vadeTakip:hareket:i2",
+     "YOK",
+     "yok"
+    ]
+   ],
+   "belirsiz_kalkan": [
+    "adım i2: cari E Y39-2 (c) — ayrı kaleme dönmüş POS iadesinin tahsilatı (2026-10-05) kilit geri alınınca kilit dışına çıktı (kalem kalktı), kilit SONRA yeniden tahsilatı kapsayan güne (2026-11-01) getirildi — kalemin geri dönüp dönmeyeceği i"
+   ],
+   "belirsiz_yeni": []
+  },
+  {
+   "senaryo": "k41-07-c5c-ks39-1-kilit-geri-sonra-tahsilat-ile-iade-arasina.json",
+   "kip": "2.4.6",
+   "anahtar": [
+    [
+     "k1:fatura:F2:acik",
+     "YOK",
+     0
+    ],
+    [
+     "k1:hareket:i2:beklenen",
+     "YOK",
+     ""
+    ],
+    [
+     "k1:hareket:i2:kalan",
+     "YOK",
+     10000
+    ],
+    [
+     "k1:hareket:i2:vade",
+     "YOK",
+     ""
+    ],
+    [
+     "k1:hareket:i2:var",
+     "YOK",
+     true
+    ],
+    [
+     "k1:takvim:fatura:F2",
+     "YOK",
+     "yok"
+    ],
+    [
+     "k1:vadeTakip:hareket:i2",
+     "YOK",
+     "yok"
+    ]
+   ],
+   "belirsiz_kalkan": [
+    "adım i2: cari E Y39-2 (c) — ayrı kaleme dönmüş POS iadesinin tahsilatı (2026-10-05) kilit geri alınınca kilit dışına çıktı (kalem kalktı), kilit SONRA yeniden tahsilatı kapsayan güne (2026-11-01) getirildi — kalemin geri dönüp dönmeyeceği i"
+   ],
+   "belirsiz_yeni": []
+  },
+  {
+   "senaryo": "k41-07-c5c-ks39-1-kilit-geri-sonra-tahsilat-ile-iade-arasina.json",
+   "kip": "2.4.5",
+   "anahtar": [
+    [
+     "k1:fatura:F2:acik",
+     "YOK",
+     0
+    ],
+    [
+     "k1:hareket:i2:beklenen",
+     "YOK",
+     ""
+    ],
+    [
+     "k1:hareket:i2:kalan",
+     "YOK",
+     10000
+    ],
+    [
+     "k1:hareket:i2:vade",
+     "YOK",
+     ""
+    ],
+    [
+     "k1:hareket:i2:var",
+     "YOK",
+     true
+    ],
+    [
+     "k1:takvim:fatura:F2",
+     "YOK",
+     "yok"
+    ],
+    [
+     "k1:vadeTakip:hareket:i2",
+     "YOK",
+     "yok"
+    ]
+   ],
+   "belirsiz_kalkan": [
+    "adım i2: cari E Y39-2 (c) — ayrı kaleme dönmüş POS iadesinin tahsilatı (2026-10-05) kilit geri alınınca kilit dışına çıktı (kalem kalktı), kilit SONRA yeniden tahsilatı kapsayan güne (2026-11-01) getirildi — kalemin geri dönüp dönmeyeceği i"
+   ],
+   "belirsiz_yeni": []
+  },
+  {
+   "senaryo": "k41-07-c5c-ks39-1-kilit-geri-sonra-tahsilat-ile-iade-arasina.json",
+   "kip": "2.4.4",
+   "anahtar": [
+    [
+     "k1:fatura:F2:acik",
+     "YOK",
+     0
+    ],
+    [
+     "k1:hareket:i2:beklenen",
+     "YOK",
+     ""
+    ],
+    [
+     "k1:hareket:i2:kalan",
+     "YOK",
+     10000
+    ],
+    [
+     "k1:hareket:i2:vade",
+     "YOK",
+     ""
+    ],
+    [
+     "k1:hareket:i2:var",
+     "YOK",
+     true
+    ],
+    [
+     "k1:takvim:fatura:F2",
+     "YOK",
+     "yok"
+    ],
+    [
+     "k1:vadeTakip:hareket:i2",
+     "YOK",
+     "yok"
+    ]
+   ],
+   "belirsiz_kalkan": [
+    "adım i2: cari E Y39-2 (c) — ayrı kaleme dönmüş POS iadesinin tahsilatı (2026-10-05) kilit geri alınınca kilit dışına çıktı (kalem kalktı), kilit SONRA yeniden tahsilatı kapsayan güne (2026-11-01) getirildi — kalemin geri dönüp dönmeyeceği i"
+   ],
+   "belirsiz_yeni": []
+  },
+  {
+   "senaryo": "k41-08-c5c-y41-1-kayit-tek-kaynak-bagsiz-sonra-tam-iade-kilit-kalkar.json",
+   "kip": "2.5.0",
+   "anahtar": [
+    [
+     "k2:fatura:IKP:acik",
+     30000,
+     0
+    ],
+    [
+     "k2:fatura:IKP:gosterilen",
+     30000,
+     0
+    ],
+    [
+     "k2:fatura:IKP:liste:gosterilen",
+     30000,
+     0
+    ],
+    [
+     "k2:kart:fatura:FKP:toplam",
+     30000,
+     0
+    ]
+   ],
+   "belirsiz_kalkan": [],
+   "belirsiz_yeni": []
+  },
+  {
+   "senaryo": "rastgele-k40-t1",
+   "kip": "2.5.0",
+   "anahtar": [
+    [
+     "k1:fatura:KI1:acik",
+     30000,
+     "YOK"
+    ],
+    [
+     "k1:fatura:KI1:gosterilen",
+     30000,
+     "YOK"
+    ],
+    [
+     "k1:fatura:KI1:liste:gosterilen",
+     30000,
+     "YOK"
+    ],
+    [
+     "k1:fatura:KI6:acik",
+     160000,
+     "YOK"
+    ],
+    [
+     "k1:fatura:KI6:gosterilen",
+     160000,
+     "YOK"
+    ],
+    [
+     "k1:fatura:KI6:liste:gosterilen",
+     160000,
+     "YOK"
+    ],
+    [
+     "k1:fatura:KI8:acik",
+     20000,
+     "YOK"
+    ],
+    [
+     "k1:fatura:KI8:gosterilen",
+     20000,
+     "YOK"
+    ],
+    [
+     "k1:fatura:KI8:liste:gosterilen",
+     20000,
+     "YOK"
+    ],
+    [
+     "k2:fatura:KI1:acik",
+     30000,
+     0
+    ],
+    [
+     "k2:fatura:KI1:gosterilen",
+     30000,
+     0
+    ],
+    [
+     "k2:fatura:KI1:liste:gosterilen",
+     30000,
+     0
+    ],
+    [
+     "k2:fatura:KI6:acik",
+     160000,
+     0
+    ],
+    [
+     "k2:fatura:KI6:gosterilen",
+     160000,
+     0
+    ],
+    [
+     "k2:fatura:KI6:liste:gosterilen",
+     160000,
+     0
+    ],
+    [
+     "k2:fatura:KI8:acik",
+     20000,
+     0
+    ],
+    [
+     "k2:fatura:KI8:gosterilen",
+     20000,
+     0
+    ],
+    [
+     "k2:fatura:KI8:liste:gosterilen",
+     20000,
+     0
+    ],
+    [
+     "k2b:fatura:KI1:acik",
+     30000,
+     0
+    ],
+    [
+     "k2b:fatura:KI1:gosterilen",
+     30000,
+     0
+    ],
+    [
+     "k2b:fatura:KI1:liste:gosterilen",
+     30000,
+     0
+    ],
+    [
+     "k2b:fatura:KI6:acik",
+     160000,
+     0
+    ],
+    [
+     "k2b:fatura:KI6:gosterilen",
+     160000,
+     0
+    ],
+    [
+     "k2b:fatura:KI6:liste:gosterilen",
+     160000,
+     0
+    ],
+    [
+     "k3:fatura:KI1:acik",
+     30000,
+     "YOK"
+    ],
+    [
+     "k3:fatura:KI1:gosterilen",
+     30000,
+     "YOK"
+    ],
+    [
+     "k3:fatura:KI1:liste:gosterilen",
+     30000,
+     "YOK"
+    ],
+    [
+     "k3:fatura:KI6:acik",
+     160000,
+     "YOK"
+    ],
+    [
+     "k3:fatura:KI6:gosterilen",
+     160000,
+     "YOK"
+    ],
+    [
+     "k3:fatura:KI6:liste:gosterilen",
+     160000,
+     "YOK"
+    ]
+   ],
+   "belirsiz_kalkan": [
+    "1.6 ADAYI — kilit adımı r047: küçülme planı yazıldığı an ↔ kilidin kalktığı an; kilitli hâlde dağılım: yazıldığı anki taksit ↔ o anki en eski açık taksit: 'yazıldığı an' (yazılan değer) ↔ karşılaştırma okuması farklı: k2:fatura:KF11:liste:t"
+   ],
+   "belirsiz_yeni": [
+    "KS41-1: kilit varken yazılmış taksitli faturanın iadesinin L_b açığını aşan artanı iade belgesinde açık mı (C13.4 (10)) carinin avansı mı (S-D82-1 = A genellemesi) — iki okumada farklı çıkan denetimler yazılmadı: k1:fatura:KI1:acik,k1:fatur"
+   ]
+  }
+ ]
+}

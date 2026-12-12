@@ -1,14 +1,127 @@
-{"dil": "destekofis-cari/3", "ad": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi", "bugun": "2027-01-15", "aciklama": "2.5.2 bakım 37 (KARARLAR.md §49 Y37-7; girdi 1.7 BAŞ MİMAR): fazla ödenmiş taksitli faturanın (Bu Satışı Taksitlendir) iadesi — P: iade kilit YOKKEN (sonra kilit), R: iade kilit VARKEN. Elle tablo (kâhin koşulmadan): her cari TF 900 (3 taksit), 10.12 bağsız 950 → TF kapanır, 50 avans; 10.01 iade 300 (faturanın açık kısmı yok) → iade belgesi 300 açık (biz borçluyuz); bakiye 900 − 950 − 300 = −350; gecikmiş 0 (alacak yönlü). P değerle; R: kilitten sonra kilitli taksitli faturanın KENDİ kartına iade → cari R tanımsız (Y35-13 (c) / C13.4 (11)) ama bakiye her okumada −350; TF gösterimi iki caride Y23-6 (ii) SUS. Bakım 40 (KARARLAR §52 Y40-1 / Y40-2): R artık DEĞERLE — kilitten sonraki iade TFR'nin kendi kartının taksitlerini L itibarıyla açık kısmı (0) kadar kapatır, artanı 300 bağsız (SIR açık 300 — S-D82-1 = A alanı P ile aynı okuma, dokunulmadı), gecikmiş 0; TF'lerin kendi açığı 0 → gösterilen 0 / kartta 0 (iki okuma aynı), 'Taksitte' SUS. Ders 59: iadeyi ödenmiş karta yazıp kaybeden kod → SIP açık 0 → kırmızı; avansı iadeyle birleştirip TF'yi yeniden açan kod → TFP açık ≠ 0 → kırmızı; R'yi değerle yazan kod (SUS kuralının mutantı) → elleYok / elleBelirsiz kırmızı. Düzenle (300 → 200) dilde YOK → DENENMEYEN.", "dayanak": "KARARLAR.md §49 Y37-7; §47 Y35-13 (c); §35 Y23-6 (ii)", "adimlar": [
-{"id": "c-p", "islem": "cari_ac", "ad": "P", "isim": "Pınar Fazla Ödeme", "tarih": "2026-09-01"},
-{"id": "c-r", "islem": "cari_ac", "ad": "R", "isim": "Rıza Fazla Ödeme", "tarih": "2026-09-01"},
-{"id": "tfp", "islem": "fatura", "ad": "TFP", "cari": "P", "tutar": "900", "adet": 3, "tarih": "2026-12-01", "taksit": {"sayi": 3, "ilkVade": "2027-02-01"}},
-{"id": "tfr", "islem": "fatura", "ad": "TFR", "cari": "R", "tutar": "900", "adet": 3, "tarih": "2026-12-01", "taksit": {"sayi": 3, "ilkVade": "2027-02-01"}},
-{"id": "stp", "islem": "tahsilat", "cari": "P", "tutar": "950", "tarih": "2026-12-10"},
-{"id": "str", "islem": "tahsilat", "cari": "R", "tutar": "950", "tarih": "2026-12-10"},
-{"id": "sip", "islem": "iade", "ad": "SIP", "fatura": "TFP", "adet": 1, "tarih": "2027-01-10"},
-{"id": "kilit", "islem": "donem_kilitle", "tarih": "2026-12-31"},
-{"id": "sir", "islem": "iade", "ad": "SIR", "fatura": "TFR", "adet": 1, "tarih": "2027-01-10"},
-{"id": "k1", "islem": "kontrol", "gecikmis": true}],
-"elleBeklenen": {"adim:sip:durum": "ok", "adim:sir:durum": "ok", "k1:cari:P:bakiye": -35000, "k1:cari:P:gecikmis": 0, "k1:fatura:SIP:acik": 30000, "k1:fatura:TFP:acik": 0, "k1:cari:R:bakiye": -35000,
- "k1:cari:R:gecikmis": 0, "k1:fatura:SIR:acik": 30000, "k1:fatura:TFR:acik": 0, "k1:fatura:TFP:gosterilen": 0, "k1:fatura:TFP:kartta": 0, "k1:fatura:TFR:gosterilen": 0, "k1:fatura:TFR:kartta": 0},
-"elleBelirsiz": [["fatura TFP", "Y23-6 (ii)"], ["fatura TFR", "Y23-6 (ii)"]]}
+{
+ "dil": "destekofis-cari/3",
+ "ad": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi",
+ "bugun": "2027-01-15",
+ "aciklama": "2.5.2 bakım 37 (KARARLAR.md §49 Y37-7; girdi 1.7 BAŞ MİMAR): fazla ödenmiş taksitli faturanın (Bu Satışı Taksitlendir) iadesi — P: iade kilit YOKKEN (sonra kilit), R: iade kilit VARKEN. Elle tablo (kâhin koşulmadan): her cari TF 900 (3 taksit), 10.12 bağsız 950 → TF kapanır, 50 avans; 10.01 iade 300 (faturanın açık kısmı yok) → iade belgesi 300 açık (biz borçluyuz); bakiye 900 − 950 − 300 = −350; gecikmiş 0 (alacak yönlü). P değerle; R: kilitten sonra kilitli taksitli faturanın KENDİ kartına iade → cari R tanımsız (Y35-13 (c) / C13.4 (11)) ama bakiye her okumada −350; TF gösterimi iki caride Y23-6 (ii) SUS. Bakım 40 (KARARLAR §52 Y40-1 / Y40-2): R artık DEĞERLE — kilitten sonraki iade TFR'nin kendi kartının taksitlerini L itibarıyla açık kısmı (0) kadar kapatır, artanı 300 bağsız (SIR açık 300 — S-D82-1 = A alanı P ile aynı okuma, dokunulmadı), gecikmiş 0; TF'lerin kendi açığı 0 → gösterilen 0 / kartta 0 (iki okuma aynı), 'Taksitte' SUS. Ders 59: iadeyi ödenmiş karta yazıp kaybeden kod → SIP açık 0 → kırmızı; avansı iadeyle birleştirip TF'yi yeniden açan kod → TFP açık ≠ 0 → kırmızı; R'yi değerle yazan kod (SUS kuralının mutantı) → elleYok / elleBelirsiz kırmızı. Düzenle (300 → 200) dilde YOK → DENENMEYEN. · Bakım 41 (KARARLAR §53 Y41-4 / Y41-6; S-D82-1 = A'nın tek okuması): P (iade kilit YOKKEN): taksitli faturanın kendi kartında S234 fazlası (300) carinin AVANSI — iade belgesi SIP açık 0 (önceden 300); bakiye −350 ve gecikmiş 0 AYNEN. R (iade kilit VARKEN — kldk2): artanın iade belgesinde mi avansta mı göründüğü İKİ OKUMA (KS41-1) → SIR açık / gösterilen SUS; bakiye −350 her okumada aynı. TFP kendi kart Toplam'ı (fazla var, kartta ödenmiş kısım var) SUS (Y41-6 — 1.6 KULLANICIYA SORULMALI). Ders 59: fazlayı iade belgesinde açık gösteren kod (475) SIP 300 → kırmızı; KS41-1'i değerle yazan (480) ve 1.6'yı değerle yazan (479) elleYok / elleBelirsiz kırmızı.",
+ "dayanak": "KARARLAR.md §49 Y37-7; §47 Y35-13 (c); §35 Y23-6 (ii); §53 Y41-4, Y41-6",
+ "adimlar": [
+  {
+   "id": "c-p",
+   "islem": "cari_ac",
+   "ad": "P",
+   "isim": "Pınar Fazla Ödeme",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-r",
+   "islem": "cari_ac",
+   "ad": "R",
+   "isim": "Rıza Fazla Ödeme",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "tfp",
+   "islem": "fatura",
+   "ad": "TFP",
+   "cari": "P",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "tfr",
+   "islem": "fatura",
+   "ad": "TFR",
+   "cari": "R",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "stp",
+   "islem": "tahsilat",
+   "cari": "P",
+   "tutar": "950",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "str",
+   "islem": "tahsilat",
+   "cari": "R",
+   "tutar": "950",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "sip",
+   "islem": "iade",
+   "ad": "SIP",
+   "fatura": "TFP",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "kilit",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "sir",
+   "islem": "iade",
+   "ad": "SIR",
+   "fatura": "TFR",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:sip:durum": "ok",
+  "adim:sir:durum": "ok",
+  "k1:cari:P:bakiye": -35000,
+  "k1:cari:P:gecikmis": 0,
+  "k1:fatura:SIP:acik": 0,
+  "k1:fatura:TFP:acik": 0,
+  "k1:cari:R:bakiye": -35000,
+  "k1:cari:R:gecikmis": 0,
+  "k1:fatura:TFR:acik": 0,
+  "k1:fatura:TFP:gosterilen": 0,
+  "k1:fatura:TFP:kartta": 0,
+  "k1:fatura:TFR:gosterilen": 0,
+  "k1:fatura:TFR:kartta": 0
+ },
+ "elleBelirsiz": [
+  [
+   "fatura TFP",
+   "Y23-6 (ii)"
+  ],
+  [
+   "fatura TFR",
+   "Y23-6 (ii)"
+  ],
+  [
+   "KS41-1",
+   "SIR"
+  ],
+  [
+   "TFP",
+   "1.6"
+  ]
+ ],
+ "elleYok": [
+  "k1:fatura:SIR:acik",
+  "k1:fatura:SIR:gosterilen",
+  "k1:kart:fatura:TFP:toplam"
+ ]
+}

@@ -1,0 +1,158 @@
+{
+  "ad": "kb1-oz-ist",
+  "komut": "python3 -I -B test/bagimsiz/cari/oz-test.py",
+  "commit": "7a999bd971d994722e65f984a9576f3ff1a7f33f",
+  "dal": "worktree-agent-af506df67dffe97d9",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T05:11:19.608Z",
+  "sure_sn": 502.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 21097,
+    "gecen": 21040,
+    "basarisiz": 57,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 57 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "k40-02-c5c-c7b-kilitsiz-iade-15-01.json k1:kart:fatura:FAB2:toplam elle 30000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-02-c5c-c7b-kilitsiz-iade-15-01.json k1:kart:fatura:FAB3:toplam elle 30000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-02-c5c-c7b-kilitsiz-iade-15-01.json k1:fatura:IAB3:acik elle 10000 · kâhin 0",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-03-c5c-c7b-kilitsiz-iade-15-02.json k1:kart:fatura:FAB2:toplam elle 30000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-03-c5c-c7b-kilitsiz-iade-15-02.json k1:kart:fatura:FAB3:toplam elle 30000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-03-c5c-c7b-kilitsiz-iade-15-02.json k1:fatura:IAB3:acik elle 10000 · kâhin 0",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-04-c5c-c7b-kilitsiz-iade-15-03.json k1:kart:fatura:FAB2:toplam elle 30000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-04-c5c-c7b-kilitsiz-iade-15-03.json k1:kart:fatura:FAB3:toplam elle 30000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-04-c5c-c7b-kilitsiz-iade-15-03.json k1:fatura:IAB3:acik elle 10000 · kâhin 0",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-05-c5c-kilitten-sonra-iade-15-01.json k1:fatura:ILB3:acik elle 10000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-06-c5c-kilitten-sonra-iade-15-02.json k1:fatura:ILB3:acik elle 10000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-07-c5c-kilitten-sonra-iade-15-03.json k1:fatura:ILB3:acik elle 10000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-08-c5c-kilitten-sonra-iade-15-04.json k1:fatura:ILB3:acik elle 10000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k41-02-c5c-s-fark251-1-kart-tahsilati-silinir-02-02.json G1 seriden numara alan belgeler tarih sırasıyla f-DSC 2026-11-01 < 2026-12-01",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40 tohum 1 k2 cari K1: kilit faturayı kapsamıyor → kilitsiz kopya ile aynı (Y40-3) kart:fatura:KF1:toplam 30000 ↔ YOK",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40 tohum 1 k2 cari K6: kilit faturayı kapsamıyor → kilitsiz kopya ile aynı (Y40-3) kart:fatura:KF6:toplam 160000 ↔ YOK",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40 tohum 1 k2 cari K8: kilit faturayı kapsamıyor → kilitsiz kopya ile aynı (Y40-3) kart:fatura:KF8:toplam 20000 ↔ YOK",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40 tohum 2 k2 cari K4: kilit faturayı kapsamıyor → kilitsiz kopya ile aynı (Y40-3) kart:fatura:KF4:toplam 60000 ↔ YOK",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40 tohum 2 k2 cari K9: kilit faturayı kapsamıyor → kilitsiz kopya ile aynı (Y40-3) kart:fatura:KF9:toplam 40000 ↔ YOK",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40 tohum 2 k2 cari K11: kilit faturayı kapsamıyor → kilitsiz kopya ile aynı (Y40-3) kart:fatura:KF11:toplam 40000 ↔ YOK",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40 tohum 2 k2 cari K12: kilit faturayı kapsamıyor → kilitsiz kopya ile aynı (Y40-3) kart:fatura:KF12:toplam 120000 ↔ YOK",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40 tohum 4 k2 cari K5: kilit faturayı kapsamıyor → kilitsiz kopya ile aynı (Y40-3) kart:fatura:KF5:toplam 70000 ↔ YOK",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40 tohum 4 k2 cari K10: kilit faturayı kapsamıyor → kilitsiz kopya ile aynı (Y40-3) kart:fatura:KF10:toplam 30000 ↔ YOK",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40 tohum 4 k2 cari K13: kilit faturayı kapsamıyor → kilitsiz kopya ile aynı (Y40-3) kart:fatura:KF13:toplam 200000 ↔ YOK",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40 tohum 5 k2 cari K3: kilit faturayı kapsamıyor → kilitsiz kopya ile aynı (Y40-3) kart:fatura:KF3:toplam 30000 ↔ YOK",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb1/kanit/2026-12-12/kb1-oz-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-af506df67dffe97d9",
+  "ham_cikti_sha256": "b45d8b7e26351070491d334649c46bd095c53cb9e232232976636fa1e21e4e50",
+  "ham_cikti_bayt": 73667
+}

@@ -1,0 +1,42 @@
+=== TZ=UTC (eski kâhin: t253-taban 2b3282a3a)
+k41-01-c5c-s-dkud4586e-1-iki-iade-kilit- mut 0 KIRMIZI k1:cari:A3:gecikmis elle=130000 kahin=ANAHTAR YOK k2:cari:A3:gecikmis elle=130000 kahin=ANAHTAR YOK k3:cari:A3:gecikmis elle=130000 kahin=ANAHTAR YOK 
+KeyError: 'kayit' 
+KeyError: 'kayit' 
+k41-04-c5c-s-fark251-1-kilit-geri-al-ile mut 0 yeşil 
+KeyError: 'kayit' 
+KeyError: 'kayit' 
+k41-07-c5c-ks39-1-kilit-geri-sonra-tahsi mut 0 KIRMIZI k1:fatura:F2:acik elle=0 kahin=ANAHTAR YOK k1:hareket:i2:var elle=True kahin=ANAHTAR YOK 
+k41-08-c5c-y41-1-kayit-tek-kaynak-bagsiz mut 0 KIRMIZI k2:kart:fatura:FKP:toplam elle=0 kahin=30000 
+k40-02-c5c-c7b-kilitsiz-iade-15-01.json mut 0 KIRMIZI k1:fatura:IAB3:acik elle=0 kahin=10000 YOK olmalı k1:kart:fatura:FAB2:toplam=30000 YOK olmalı k1:kart:fatura:FAB3:toplam=30000 belirsiz yok: ['FAB2', '1.6'] belirsiz yok: ['FAB3', '1.6'] 
+k40-03-c5c-c7b-kilitsiz-iade-15-02.json mut 0 KIRMIZI k1:fatura:IAB3:acik elle=0 kahin=10000 YOK olmalı k1:kart:fatura:FAB2:toplam=30000 YOK olmalı k1:kart:fatura:FAB3:toplam=30000 belirsiz yok: ['FAB2', '1.6'] belirsiz yok: ['FAB3', '1.6'] 
+k40-04-c5c-c7b-kilitsiz-iade-15-03.json mut 0 KIRMIZI k1:fatura:IAB3:acik elle=0 kahin=10000 YOK olmalı k1:kart:fatura:FAB2:toplam=30000 YOK olmalı k1:kart:fatura:FAB3:toplam=30000 belirsiz yok: ['FAB2', '1.6'] belirsiz yok: ['FAB3', '1.6'] 
+k40-05-c5c-kilitten-sonra-iade-15-01.jso mut 0 KIRMIZI YOK olmalı k1:fatura:ILB3:acik=10000 belirsiz yok: ['KS41-1', 'ILB3'] 
+k40-06-c5c-kilitten-sonra-iade-15-02.jso mut 0 KIRMIZI YOK olmalı k1:fatura:ILB3:acik=10000 belirsiz yok: ['KS41-1', 'ILB3'] 
+k40-07-c5c-kilitten-sonra-iade-15-03.jso mut 0 KIRMIZI YOK olmalı k1:fatura:ILB3:acik=10000 belirsiz yok: ['KS41-1', 'ILB3'] 
+k40-08-c5c-kilitten-sonra-iade-15-04.jso mut 0 KIRMIZI YOK olmalı k1:fatura:ILB3:acik=10000 belirsiz yok: ['KS41-1', 'ILB3'] 
+k40-22-c5c-s-dkud4586e-1-iki-iade-ilki-i mut 0 KIRMIZI k1:cari:PK3:gecikmis elle=130000 kahin=ANAHTAR YOK 
+k40-23-c5c-s-dkud4586e-1-iki-iade-ilki-i mut 0 KIRMIZI k1:cari:PK2:gecikmis elle=130000 kahin=ANAHTAR YOK 
+k40-24-c5c-1-6-adayi-iadeden-sonra-bagsi mut 0 yeşil 
+d82-c5c-fazla-odeme-taksitli-fatura-iade mut 0 KIRMIZI k1:fatura:SIP:acik elle=0 kahin=30000 YOK olmalı k1:fatura:SIR:acik=30000 YOK olmalı k1:fatura:SIR:gosterilen=30000 YOK olmalı k1:kart:fatura:TFP:toplam=90000 belirsiz yok: ['KS41-1', 'SIR'] belirsiz yok: ['TFP', '1.6'] 
+d94-c5c-ks38-2-kilit-geri-sonra-ileri.js mut 0 KIRMIZI k1:fatura:F2:acik elle=0 kahin=ANAHTAR YOK k1:hareket:i2:var elle=True kahin=ANAHTAR YOK 
+=== TZ=Europe/Istanbul (eski kâhin: t253-taban 2b3282a3a)
+k41-01-c5c-s-dkud4586e-1-iki-iade-kilit- mut 0 KIRMIZI k1:cari:A3:gecikmis elle=130000 kahin=ANAHTAR YOK k2:cari:A3:gecikmis elle=130000 kahin=ANAHTAR YOK k3:cari:A3:gecikmis elle=130000 kahin=ANAHTAR YOK 
+KeyError: 'kayit' 
+KeyError: 'kayit' 
+k41-04-c5c-s-fark251-1-kilit-geri-al-ile mut 0 yeşil 
+KeyError: 'kayit' 
+KeyError: 'kayit' 
+k41-07-c5c-ks39-1-kilit-geri-sonra-tahsi mut 0 KIRMIZI k1:fatura:F2:acik elle=0 kahin=ANAHTAR YOK k1:hareket:i2:var elle=True kahin=ANAHTAR YOK 
+k41-08-c5c-y41-1-kayit-tek-kaynak-bagsiz mut 0 KIRMIZI k2:kart:fatura:FKP:toplam elle=0 kahin=30000 
+k40-02-c5c-c7b-kilitsiz-iade-15-01.json mut 0 KIRMIZI k1:fatura:IAB3:acik elle=0 kahin=10000 YOK olmalı k1:kart:fatura:FAB2:toplam=30000 YOK olmalı k1:kart:fatura:FAB3:toplam=30000 belirsiz yok: ['FAB2', '1.6'] belirsiz yok: ['FAB3', '1.6'] 
+k40-03-c5c-c7b-kilitsiz-iade-15-02.json mut 0 KIRMIZI k1:fatura:IAB3:acik elle=0 kahin=10000 YOK olmalı k1:kart:fatura:FAB2:toplam=30000 YOK olmalı k1:kart:fatura:FAB3:toplam=30000 belirsiz yok: ['FAB2', '1.6'] belirsiz yok: ['FAB3', '1.6'] 
+k40-04-c5c-c7b-kilitsiz-iade-15-03.json mut 0 KIRMIZI k1:fatura:IAB3:acik elle=0 kahin=10000 YOK olmalı k1:kart:fatura:FAB2:toplam=30000 YOK olmalı k1:kart:fatura:FAB3:toplam=30000 belirsiz yok: ['FAB2', '1.6'] belirsiz yok: ['FAB3', '1.6'] 
+k40-05-c5c-kilitten-sonra-iade-15-01.jso mut 0 KIRMIZI YOK olmalı k1:fatura:ILB3:acik=10000 belirsiz yok: ['KS41-1', 'ILB3'] 
+k40-06-c5c-kilitten-sonra-iade-15-02.jso mut 0 KIRMIZI YOK olmalı k1:fatura:ILB3:acik=10000 belirsiz yok: ['KS41-1', 'ILB3'] 
+k40-07-c5c-kilitten-sonra-iade-15-03.jso mut 0 KIRMIZI YOK olmalı k1:fatura:ILB3:acik=10000 belirsiz yok: ['KS41-1', 'ILB3'] 
+k40-08-c5c-kilitten-sonra-iade-15-04.jso mut 0 KIRMIZI YOK olmalı k1:fatura:ILB3:acik=10000 belirsiz yok: ['KS41-1', 'ILB3'] 
+k40-22-c5c-s-dkud4586e-1-iki-iade-ilki-i mut 0 KIRMIZI k1:cari:PK3:gecikmis elle=130000 kahin=ANAHTAR YOK 
+k40-23-c5c-s-dkud4586e-1-iki-iade-ilki-i mut 0 KIRMIZI k1:cari:PK2:gecikmis elle=130000 kahin=ANAHTAR YOK 
+k40-24-c5c-1-6-adayi-iadeden-sonra-bagsi mut 0 yeşil 
+d82-c5c-fazla-odeme-taksitli-fatura-iade mut 0 KIRMIZI k1:fatura:SIP:acik elle=0 kahin=30000 YOK olmalı k1:fatura:SIR:acik=30000 YOK olmalı k1:fatura:SIR:gosterilen=30000 YOK olmalı k1:kart:fatura:TFP:toplam=90000 belirsiz yok: ['KS41-1', 'SIR'] belirsiz yok: ['TFP', '1.6'] 
+d94-c5c-ks38-2-kilit-geri-sonra-ileri.js mut 0 KIRMIZI k1:fatura:F2:acik elle=0 kahin=ANAHTAR YOK k1:hareket:i2:var elle=True kahin=ANAHTAR YOK 
