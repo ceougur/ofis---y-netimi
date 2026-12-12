@@ -1,0 +1,81 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar",
+ "bugun": "2027-03-02",
+ "aciklama": "2.5.3 bakım 43 (KARARLAR §55 Y43-2 — kararların söylemediği alt hâl, KULLANICIYA SORULMALI KS43-2): kapsayan Mevcut Borç kartının kilitli iadeli sınıfında 'Fazlasını Avans Yaz'lı aşan Taksit Tahsilatından SONRA kilit kaldırılır (sınıf biter: kart §52 Y40-3 ile küçülür) — fazlanın ölçüsü yazıldığı andaki görünen Kalan'dan mı, sınıfsız hâlin S118 B sınırından mı kararda yok → carinin kuyruğu SUS; adımın durumu ve bakiye (iki okumada aynı: 900 − 300 − 700 = −100) DEĞERLE. Kurgu: F 01.12.2026 900 (3 adet), Mevcut Borç kartı 900 (02.12), kilit 31.12.2026, 10.01 iade 1 adet 300, 20.01 700 'Fazlasını Avans Yaz' (KABUL), 25.01 kilit kaldırılır. Beklenenler ELLE. DERS 59: SUS kuralının mutantı yok; elleBelirsiz satırı SUS'un sessizce atlanmadığını, elleYok kart Kalan'ının yazılmadığını tutar.",
+ "dayanak": "KARARLAR §55 Y43-2 (KS43-2 — SUS)",
+ "adimlar": [
+  {
+   "id": "c-S1",
+   "islem": "cari_ac",
+   "ad": "S1",
+   "isim": "Kb43 S1",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f-FS1",
+   "islem": "fatura",
+   "ad": "FS1",
+   "cari": "S1",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3
+  },
+  {
+   "id": "kt-KS1",
+   "islem": "kart_ac",
+   "ad": "KS1",
+   "cari": "S1",
+   "tutar": "900",
+   "taksit": 3,
+   "ilkVade": "2027-02-01",
+   "tarih": "2026-12-02",
+   "mevcut": true
+  },
+  {
+   "id": "kilit",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "i-IS1",
+   "islem": "iade",
+   "ad": "IS1",
+   "fatura": "FS1",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "t-S1",
+   "islem": "kart_tahsilat",
+   "kayit": "KS1",
+   "tutar": "700",
+   "tarih": "2027-01-20",
+   "fazlasiniAvansYaz": true
+  },
+  {
+   "id": "kilit0",
+   "islem": "donem_kilitle",
+   "tarih": ""
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:t-S1:durum": "ok",
+  "k1:cari:S1:bakiye": -10000
+ },
+ "elleYok": [
+  "k1:kart:KS1:kalan",
+  "k1:fatura:IS1:acik"
+ ],
+ "elleBelirsiz": [
+  [
+   "KS43-2",
+   "KS1"
+  ]
+ ]
+}

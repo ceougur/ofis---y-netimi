@@ -2,8 +2,8 @@
  "dil": "destekofis-cari/3",
  "ad": "k42-03-c5c-ks42-sus-siniflari",
  "bugun": "2027-03-02",
- "aciklama": "2.5.3 bakım 42 (KARARLAR §54 Y42-2 (b) / (c), Y42-5 (c)): kararların söylemediği alt hâller — kâhin SUSAR (KULLANICIYA SORULMALI). Kurgu (KARARLAR §54 'Elle sayılar'): F 01.12.2026 900 (3 adet × 300; t1 01.02, t2 01.03, t3 01.04.2027); Dönem Kilidi 31.12.2026; iade 10.01.2027 F'ye bağlı. Beklenenler ELLE (kâhin koşulmadan). M4 (KS42-1): Mevcut Borç kartı KM4 900, kilit 31.12, 05.01 kart seçilmeden 100 (S50 payı kartın t1'ine), 10.01 iade 300 (kldk2; kart küçülmez) → görünen Kalan 900 − 100 − 300 = 500, '2.5.1'deki gibi' sınır 900 − 300 = 600; 20.01 Taksit Tahsilatı 550 iki sayının ARASINDA → adım kabul / adım yok dünyaları; farklı çıkan denetimler (M4 bakiye, kart, Kasa, adımın durumu) yazılmaz. M5 (KS42-2): görünen Kalan 600, 20.01 700 'Fazlasını Avans Yaz' ile → KABUL (iki okumada), fazlanın ölçüsü iki okumalı → carinin kuyruğu tanımsız; bakiye 900 − 300 − 700 = −100 ve adımın durumu (ok) DEĞERLE. K4 (KS42-3): taksitli F 900'ün kendi kartı Kartı Kapat, sonra Yeniden Aç; 20.01 kendi kartına 300 → 'Kartı Kapat görmüş' ↔ '(kart kapalı) — açık' iki okuma → carinin kuyruğu tanımsız (bakım 41'in SUS'u AYNEN). DERS 59: SUS kuralının mutantı yok (yeni SUS bakım 41'in SUS'larının alt kümesi); elleBelirsiz satırları SUS'un sessizce atlanmadığını, elleBeklenen M5 bakiyesi / adım durumu değerle yazıldığını tutar.",
- "dayanak": "KARARLAR §54 Y42-2 (b) / (c), Y42-5 (c)",
+ "aciklama": "2.5.3 bakım 42'nin SUS sınıfları (KARARLAR §54 Y42-2 (b) / (c), Y42-5 (c)) bakım 43'te KULLANICI kararlarıyla DEĞERLE (§55 Y43-1 KS42-1 = A, Y43-2 KS42-2 = A, Y43-3 KS42-3 = A); adımlar bakım 42 ile AYNEN. Kurgu (KARARLAR §55 'Elle sayılar'): F 01.12.2026 900 (3 adet × 300); Mevcut Borç kartı 900 (02.12; t1 01.02, t2 01.03, t3 01.04.2027); Dönem Kilidi 31.12.2026; iade 10.01.2027 1 adet 300 F'ye bağlı (kart küçülmez). Beklenenler ELLE (kâhin koşulmadan). M4 (KS42-1 kendi örneği): 05.01 kart seçilmeden 100 (kartın t1'ine), iade 300 → görünen Kalan 900 − 100 − 300 = 500 ('2.5.1'deki gibi' 600); 20.01 Taksit Tahsilatı 550 > 500 → RET ('Kalanı Aşan Tutar'); bakiye 500; Kalan 500; açık t2 200 + t3 300 → bugün 02.03 gecikmiş 200 (t2 01.03); kart Ödenen 100 (iade sayılmaz — S158). M5 (KS42-2 kendi örneği): görünen Kalan 600; 20.01 700 'Fazlasını Avans Yaz' → KABUL: 600 karta (t1 300, t2 300 — k42-02 M2'nin yerleşimi; iade t3'te), 100 carinin avansı (başka açık borç yok — bakiyede); bakiye −100; Kalan 0; iade belgesi IM5 açık 0; gecikmiş 0; 'Tahsil Edilen' S144 = C ile yazılmaz (KULLANICIYA SORULMALI KS43-1), FM5 belge açığı S141 = C ile yazılmaz (BİLİNEN SINIR). K4 (KS42-3): taksitli FK4 900'ün kendi kartı 11.01 Kartı Kapat, 12.01 Yeniden Aç; 20.01 kendi kartına 300 → KABUL (K 900) → t1; bakiye 600; kendi kart Kalan 600; 02.03 gecikmiş t2 300. Kasa 100 + 700 + 300 = 1.100. DERS 59 — hangi yanlış kod bu testi geçerdi? Sınırı '2.5.1'deki gibi' (600) okuyan (491) M4'ün 550'sini KABUL eder (bakiye −50, Kasa 1.650) → kırmızı; tamamı önce karta (492, şık B) M5'te IM5 açık 100, KM5 taksit3 Ödenen 100 → kırmızı; Yeniden Aç görmüş karta RET eden (493) K4 bakiye 900, gecikmiş 600, Kasa 800 → kırmızı; bakım 42'nin iki dünyasında susan kâhin (eski) bu anahtarları yazmaz → kırmızı (SUS — değer yok). Ayırt edemediği: yok.",
+ "dayanak": "KARARLAR §55 Y43-1 / Y43-2 / Y43-3 (KS42-1 / KS42-2 / KS42-3 = A); §54 Y42-2 (b) / (c), Y42-5 (c)",
  "adimlar": [
   {
    "id": "c-M4",
@@ -149,31 +149,40 @@
   }
  ],
  "elleBeklenen": {
+  "adim:t-M4:durum": "ret",
+  "k1:cari:M4:bakiye": 50000,
+  "k1:cari:M4:gecikmis": 20000,
+  "k1:kart:KM4:toplam": 90000,
+  "k1:kart:KM4:kalan": 50000,
+  "k1:kart:KM4:odenen": 10000,
   "adim:t-M5:durum": "ok",
   "k1:cari:M5:bakiye": -10000,
-  "k1:cari:K4:bakiye": 60000
+  "k1:cari:M5:gecikmis": 0,
+  "k1:kart:KM5:toplam": 90000,
+  "k1:kart:KM5:kalan": 0,
+  "k1:fatura:IM5:acik": 0,
+  "k1:kart:KM5:taksit1:odenen": 30000,
+  "k1:kart:KM5:taksit2:odenen": 30000,
+  "k1:kart:KM5:taksit3:odenen": 0,
+  "adim:t-K4:durum": "ok",
+  "k1:cari:K4:bakiye": 60000,
+  "k1:cari:K4:gecikmis": 30000,
+  "k1:kart:fatura:FK4:kalan": 60000,
+  "k1:kart:fatura:FK4:kapali": false,
+  "k1:kasa": 110000
  },
  "elleYok": [
-  "adim:t-M4:durum",
-  "k1:cari:M4:bakiye",
-  "k1:kart:KM4:kalan",
-  "k1:kasa",
-  "k1:kart:KM5:kalan",
-  "k1:fatura:IM5:acik",
-  "k1:kart:fatura:FK4:kalan"
+  "k1:kart:KM5:odenen",
+  "k1:fatura:FM5:acik"
  ],
  "elleBelirsiz": [
   [
-   "KS42-1",
-   "KM4"
-  ],
-  [
-   "KS42-2",
+   "S144",
    "KM5"
   ],
   [
-   "KS42-3",
-   "FK4"
+   "S141",
+   "KM5"
   ]
  ]
 }

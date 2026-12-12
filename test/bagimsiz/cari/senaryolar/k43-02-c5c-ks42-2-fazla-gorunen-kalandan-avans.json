@@ -1,0 +1,160 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans",
+ "bugun": "2027-03-02",
+ "aciklama": "2.5.3 bakım 43 (KARARLAR §55 Y43-2; KULLANICI KS42-2 = A): kapsayan Mevcut Borç kartının kilitli iadeli sınıfında 'Fazlasını Avans Yaz'lı, görünen Kalan'ı aşan Taksit Tahsilatı — fazla = tutar − görünen Kalan, carinin avansı (S118 B tek kuyruk sırasıyla açık borçlara); kart görünen Kalan kadar tahsilatla kapanır, iade kartta kalır, iade belgesi açık 0. Kurgu (KARARLAR §55 'Elle sayılar'): F 01.12.2026 900 (3 adet), Mevcut Borç kartı 900 (02.12; 3 × 300 — 01.02 / 01.03 / 01.04.2027), Dönem Kilidi 31.12.2026, 10.01 iade 1 adet 300. Beklenenler ELLE (kâhin koşulmadan). A1: görünen Kalan 600; kartın açılışından SONRA iki vadeli borç DA1 60 (15.01, vade 15.04.2027), DA2 60 (16.01, vade 20.02.2027); 20.01 700 'Fazlasını Avans Yaz' → KABUL: 600 karta (vadesi ilk gelen taksitlerden: t1 300, t2 300 — k42-02 M2'nin yerleşimi; iade t3'te), 100 avans tek kuyruk sırasıyla (vadesi önce gelen) → DA2 60, DA1 40 → DA1 açık 20 (vadesi gelmedi); bakiye 900 + 120 − 300 − 700 = 20; bugün 02.03 gecikmiş 0; kart Kalan 0, taksit Ödenen 300 / 300 / 0; IA1 açık 0. A2: 05.01 kart seçilmeden 100 → görünen Kalan 500 (B sınırı 600); 20.01 700 'Fazlasını Avans Yaz' → KABUL: 500 karta, 200 avans; bakiye 900 − 100 − 300 − 700 = −200; kart Kalan 0; IA2 açık 0; gecikmiş 0. Kasa 700 + 100 + 700 = 1.500. 'Tahsil Edilen' (kart Ödenen) S144 = C ile yazılmaz (KULLANICIYA SORULMALI KS43-1); satış faturalarının belge açığı S141 = C ile yazılmaz (bugünkü BİLİNEN SINIRLAR). DERS 59 — hangi yanlış kod bu testi geçerdi? Tamamını önce karta yazan (492, şık B) A1'de taksit Ödenen t3 100 (A: 0) ve kart 'Tahsil Edilen' 700 yazar → kırmızı (iadenin artanı 100 bu caride açık borçlara aynı sırayla gittiği için DA1 / DA2 ve IA1 açığı iki yolda AYNI — iade belgesi açığını ayıran k42-03 M5'tir); A2'de 492 kartı 700 ile doldurur, iade 200 + kart dışı pay 100 sığmaz → IA2 açık > 0 → kırmızı; sınırı '2.5.1'deki gibi' (600) okuyan (491) A2'de 600'ü karta bağlar → iade 100 sığmaz → IA2 açık 100 → kırmızı; avansı vade yerine belge gününe göre dağıtan yol (önce DA1) DA2'yi 20 açık bırakır → gecikmiş 20 → kırmızı; avans yerine fazlayı karttan düşen yol bakiye / Kalan → kırmızı. Ayırt edemediği: A1'de 492 (iade belgesi açığı ve gecikmiş iki yolda aynı) — taksit Ödenen t3 ayırır; k42-03 M5 iade belgesi açığıyla ayırır.",
+ "dayanak": "KARARLAR §55 Y43-2 (KS42-2 = A); §54 Y42-2 (c); §28 S118 B",
+ "adimlar": [
+  {
+   "id": "c-A1",
+   "islem": "cari_ac",
+   "ad": "A1",
+   "isim": "Kb43 A1",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-A2",
+   "islem": "cari_ac",
+   "ad": "A2",
+   "isim": "Kb43 A2",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f-FA1",
+   "islem": "fatura",
+   "ad": "FA1",
+   "cari": "A1",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3
+  },
+  {
+   "id": "f-FA2",
+   "islem": "fatura",
+   "ad": "FA2",
+   "cari": "A2",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3
+  },
+  {
+   "id": "kt-KA1",
+   "islem": "kart_ac",
+   "ad": "KA1",
+   "cari": "A1",
+   "tutar": "900",
+   "taksit": 3,
+   "ilkVade": "2027-02-01",
+   "tarih": "2026-12-02",
+   "mevcut": true
+  },
+  {
+   "id": "kt-KA2",
+   "islem": "kart_ac",
+   "ad": "KA2",
+   "cari": "A2",
+   "tutar": "900",
+   "taksit": 3,
+   "ilkVade": "2027-02-01",
+   "tarih": "2026-12-02",
+   "mevcut": true
+  },
+  {
+   "id": "kilit",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "b-A2",
+   "islem": "tahsilat",
+   "cari": "A2",
+   "tutar": "100",
+   "tarih": "2027-01-05"
+  },
+  {
+   "id": "i-IA1",
+   "islem": "iade",
+   "ad": "IA1",
+   "fatura": "FA1",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "i-IA2",
+   "islem": "iade",
+   "ad": "IA2",
+   "fatura": "FA2",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "h-DA1",
+   "islem": "borc",
+   "cari": "A1",
+   "tutar": "60",
+   "tarih": "2027-01-15",
+   "vade": "2027-04-15"
+  },
+  {
+   "id": "h-DA2",
+   "islem": "borc",
+   "cari": "A1",
+   "tutar": "60",
+   "tarih": "2027-01-16",
+   "vade": "2027-02-20"
+  },
+  {
+   "id": "t-A1",
+   "islem": "kart_tahsilat",
+   "kayit": "KA1",
+   "tutar": "700",
+   "tarih": "2027-01-20",
+   "fazlasiniAvansYaz": true
+  },
+  {
+   "id": "t-A2",
+   "islem": "kart_tahsilat",
+   "kayit": "KA2",
+   "tutar": "700",
+   "tarih": "2027-01-20",
+   "fazlasiniAvansYaz": true
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:t-A1:durum": "ok",
+  "adim:t-A2:durum": "ok",
+  "k1:cari:A1:bakiye": 2000,
+  "k1:cari:A1:gecikmis": 0,
+  "k1:fatura:IA1:acik": 0,
+  "k1:kart:KA1:toplam": 90000,
+  "k1:kart:KA1:kalan": 0,
+  "k1:kart:KA1:taksit1:odenen": 30000,
+  "k1:kart:KA1:taksit2:odenen": 30000,
+  "k1:kart:KA1:taksit3:odenen": 0,
+  "k1:cari:A2:bakiye": -20000,
+  "k1:cari:A2:gecikmis": 0,
+  "k1:fatura:IA2:acik": 0,
+  "k1:kart:KA2:toplam": 90000,
+  "k1:kart:KA2:kalan": 0,
+  "k1:kasa": 150000
+ },
+ "elleYok": [
+  "k1:kart:KA1:odenen",
+  "k1:kart:KA2:odenen"
+ ],
+ "elleBelirsiz": [
+  [
+   "S144",
+   "KA1"
+  ],
+  [
+   "S144",
+   "KA2"
+  ]
+ ]
+}
