@@ -2,7 +2,7 @@
 
 ANA YANIT HAZIR: d75d67423 (05:32 UTC; başlangıç 04:50 UTC — hedef 90 dk içinde)
 
-SÜREN KOŞU: yok (öz test iki TZ bitti; önceki satır: 05:11 UTC'de başlamıştı)
+SÜREN KOŞU: öz test kb1-oz3-utc (commit 411c0b5; 05:40 UTC başladı; yük 7,7 — bir kez beklendi, iki TZ SIRAYLA)
 
 ## İlerleme
 - 04:50 UTC başlangıç; taban t253-taban (2b3282a3a), kâhin klasörünün son commit'i 5f2a549f9 (bakım 40) — doğrulandı.
@@ -71,3 +71,32 @@ Dil eki: `kart_tahsilat {fatura}` (faturanın KENDİ kartına Taksit Tahsilatı,
 | k40-22, -23 | KIRMIZI | gecikmiş ANAHTAR YOK (eski SUS) |
 | k40-24 | yeşil | beklenen: değişen yalnız etiket (eski "1.6 ADAYI" satırı yazar; elle tablo değer denetler) — etiketin kalkışı öz testin rastgele k40 denetiminde ('1.6 ADAYI satırı 0') |
 | d82 | KIRMIZI | SIP 300; SIR / TFP değerle |
+
+## KULLANICIYA SORULMALI (TEK liste; önceki bakımlarda sorulanlar YİNELENMEDİ; kâhin bu alanlarda SUSAR; "Yaygın programlarda nasıl": hiçbirinde belge / ekran OKUNMADI — dayanak yazılmaz)
+**KS41-1 — Kilit VARKEN yazılmış taksitli fatura iadesinin, faturanın kilit tarihindeki açığını aşan kısmı nerede görünür?** (para gösterimi — ders 43)
+En küçük örnek (k40-05 LB3): taksitli satış F 900 TL (01.12.2026; 3 × 300, vade 01.02 / 01.03 / 01.04.2027), eski borç D 200 TL (11.12), 10.12 bağsız tahsilat 300 TL (F'nin 1. taksitini kapatır), Dönem Kilidi 31.12, 10.01.2027 F'nin TAMAMI iade (900 TL). İade önce F'nin kilit günündeki açığını (600) kapatır, artan 300 önce D'yi (200) kapatır, 100 kalır.
+- A: kalan 100 iade belgesinde AÇIK görünür (biz borçluyuz; mevcut C13.4 (10) "faturanın açığını aşan iade" kuralı — taksitsiz faturada böyle).
+- B (ÖNERİ): kalan 100 carinin AVANSI (iade belgesi açık 0) — kilitsiz hâlin kararıyla (S-D82-1 = A) aynı; kilit kalkınca da gösterim değişmez.
+- C (uç durum): böyle kalsın — kâhin susar, BİLİNEN SINIR olarak yazılır.
+Her okumada AYNI: cari bakiye −100, gecikmiş 0, F açık 0, D açık 0, kart Toplam 900 / Kalan 0. AYIRAN: iade belgesinin açık sütunu (A 100 / B 0) ve Açık Kalemlerde 100'ün durduğu belge.
+
+**KS41-2 — Faturanın tamamını içine alan Mevcut Borç kartı, kilit varken yazılan iade ve karttan Taksit Tahsilatı sınırı** (para / kapama — ders 43; BAŞ MİMAR'ın 1.5 değerlendirmesi kullanıcının S-KLDK-2 = A örneğiyle çelişiyor, kâhin değiştirilmedi)
+En küçük örnek (k40-16 M): satış F 900 TL (01.12.2026), F'nin tamamını içine alan Mevcut Borç kartı 900 TL (02.12; 3 × 300, vade 01.02 / 01.03 / 01.04.2027), Dönem Kilidi 31.12, 10.01.2027 F'nin 1 adedi iade (300 TL), kilit sürerken 20.01 karttan Taksit Tahsilatı 700 TL.
+- A (kâhin bugün; S-KLDK-2 = A'nın kendi cümlesi + "kartın kendi kalanı = kart tutarı − karttan alınan para" sınırı): kart küçülmez (Toplam 900, iade kartın 300'ünü kapatır, Kalan 600); 700 KABUL (sınır 900); bakiye −100, 15.03 gecikmiş 0, Kasa +700.
+- B (ÖNERİ): kart küçülmez (Toplam 900, Kalan 600 — S-KLDK-2 = A'nın örneği "kart ödenen 0 / kalan 600" AYNEN) ama tahsilat sınırı görünen Kalan'dır (600; K8 "kilitli hâlde tahsilat sınırı 2.5.1'deki gibi" bu karta da) → 700 "Kalanı Aşan Tutar", yanıtsız RET; bakiye 600, 15.03 gecikmiş 300 (2. taksit), Kasa 0. Programla para sonuçları AYNI, yalnız kart Toplam'ı 900 (program 600).
+- C (BAŞ MİMAR / program / 2.5.1): kart 2.5.1'deki gibi küçülür (Toplam 600, Kalan 600); 700 RET; bakiye 600, gecikmiş 300, Kasa 0. S-KLDK-2 = A'nın örneğiyle (kart küçülmez) çelişir.
+- D (uç durum): böyle kalsın (BİLİNEN SINIR).
+
+**KS41-3 (1.6'nın soru taslağı) — Kilit yokken yazılan iadenin küçültmesi taksit kartının açık kalanını aşarsa, ödenmiş taksit kartta kalır mı?** (yalnız gösterim — para sayıları iki okumada aynı)
+En küçük örnek (k40-02 AB2): taksitli satış F 900 TL (01.12.2026; 3 × 300, vade 01.02 / 01.03 / 01.04.2027), 10.12 bağsız tahsilat 300 TL (1. taksit kapanır), eski borç D 1.000 TL (11.12), kilit yok, 10.01.2027 F'nin tamamı iade (900).
+- A (ÖNERİ — kâhinin bugünkü okuması): ödenmiş 1. taksit kartta kalır — kart Toplam 300, Ödenen 300, Kalan 0; iadenin açık taksitleri aşan 300'ü carinin avansı → D'yi kapatır.
+- B (program / 2.5.1): kart iade kadar kesilir — Toplam 0, Ödenen 0, Kalan 0; 1. taksite yatan 300 bağsız sayılır → D'yi kapatır.
+- C (uç durum): böyle kalsın — kâhin bu sütunda susar (BİLİNEN SINIR).
+Her okumada AYNI: cari bakiye 700 (1.000 + 900 − 300 − 900), 15.01 gecikmiş 700 (D), F açık 0, D açık 700, kart Kalan 0. 'Taksitte' sütunu iki okumada da kâhinde SUS (Y23-6 (ii), ayrı BAŞ MİMAR maddesi). AYIRAN: kartın Toplam / Ödenen sütunları.
+
+**KS41-4 — Faturanın kendi taksit kartına kalanı aşan Taksit Tahsilatında "Fazlasını Avans Yaz"** (uç; kâhin SUS / DENENMEYEN): örnek k41-06'nın 20.01 adımı (kartın kendi kalanı 300, tahsilat 700). A (ÖNERİ): Mevcut Borç kartındaki S118 B kuralı AYNEN — 300 kartı kapatır, 400 carinin avansı; B: tamamı karta yazılır (kart eksiye düşer); C (uç durum): böyle kalsın (BİLİNEN SINIR). Bakiye her okumada aynı (tahsilat kabul edildikten sonra −700); AYIRAN: kart Kalan'ı ve avans satırı.
+
+**KS41-5 — Kartı Kapat ya da Düzenle görmüş taksitli faturanın kendi kartına Taksit Tahsilatı** (uç; kâhin SUS / DENENMEYEN): kartın "kendi kalanı" kapanmış / düzenlenmiş karta göre mi okunur? A (ÖNERİ): Kartı Kapat görmüş karta Taksit Tahsilatı girilemez (kart kapalı); Düzenle görmüş kartta sınır düzenlenmiş tutara göre; B: her iki durumda ilk tutara göre; C (uç durum): böyle kalsın (BİLİNEN SINIR).
+
+## BAŞ MİMAR KARARI GEREKİYOR
+- Yok (mimari seçim gerektiren yeni madde çıkmadı). Not: 1.5'teki BAŞ MİMAR değerlendirmesi kullanıcı kararıyla çeliştiği için para kuralı olarak KS41-2'ye taşındı (ders 43 — baş mimar vermez).
