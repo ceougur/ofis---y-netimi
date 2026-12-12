@@ -1,0 +1,209 @@
+test_s205_b21_devirsiz_adimsiz_ocak_mahsubu_aralik_artigini_icermez (test_model.ElleSenaryolar.test_s205_b21_devirsiz_adimsiz_ocak_mahsubu_aralik_artigini_icermez) ... ok
+test_s206_b21_k2_mahsuplu_ay_azalis_devri_durdurur (test_model.ElleSenaryolar.test_s206_b21_k2_mahsuplu_ay_azalis_devri_durdurur) ... FAIL
+test_s207_b21_kalemsiz_iade_bolme_matrah_once (test_model.ElleSenaryolar.test_s207_b21_kalemsiz_iade_bolme_matrah_once) ... ok
+test_s208_b21_k_aralik_mahsubu_yok_onceki_yil_artigi (test_model.ElleSenaryolar.test_s208_b21_k_aralik_mahsubu_yok_onceki_yil_artigi) ... ok
+test_s208d_b21_k_aralik_mahsubu_yok_onceki_yil_artigi_devirsiz (test_model.ElleSenaryolar.test_s208d_b21_k_aralik_mahsubu_yok_onceki_yil_artigi_devirsiz) ... ok
+test_s209_b21_uc_bag_kilit_olcusu (test_model.ElleSenaryolar.test_s209_b21_uc_bag_kilit_olcusu) ... FAIL
+test_s209k_b21_kart_tahsilati_guncel_kilit (test_model.ElleSenaryolar.test_s209k_b21_kart_tahsilati_guncel_kilit) ... FAIL
+test_s210a_b21_mahsup_acik_siniri_once_bagsiz (test_model.ElleSenaryolar.test_s210a_b21_mahsup_acik_siniri_once_bagsiz) ... FAIL
+test_s210b_b21_mahsup_once_sonra_geriye_tarihli_bagsiz (test_model.ElleSenaryolar.test_s210b_b21_mahsup_once_sonra_geriye_tarihli_bagsiz) ... ok
+test_s210c_b21_mahsup_karsi_belge_bagsiz_odemeyle_kapali (test_model.ElleSenaryolar.test_s210c_b21_mahsup_karsi_belge_bagsiz_odemeyle_kapali) ... FAIL
+test_B21_K2_azalis_K1_araligi_devirde_susar (test_model.BakimB21.test_B21_K2_azalis_K1_araligi_devirde_susar) ... FAIL
+test_B21_K2_azalis_dusen_fis_K_araligi_susar (test_model.BakimB21.test_B21_K2_azalis_dusen_fis_K_araligi_susar) ... FAIL
+test_B21_kalemsiz_iade_bolme_matrah_once (test_model.BakimB21.test_B21_kalemsiz_iade_bolme_matrah_once) ... ERROR
+test_B21_kalemsiz_iade_degismezi_elle_senaryolarda (test_model.BakimB21.test_B21_kalemsiz_iade_degismezi_elle_senaryolarda) ... ERROR
+test_B21_mahsup_acik_siniri_girildigi_an (test_model.BakimB21.test_B21_mahsup_acik_siniri_girildigi_an) ... FAIL
+
+======================================================================
+ERROR: test_B21_kalemsiz_iade_bolme_matrah_once (test_model.BakimB21.test_B21_kalemsiz_iade_bolme_matrah_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/kb2b/eski-kirmizi/test_model.py", line 2330, in test_B21_kalemsiz_iade_bolme_matrah_once
+    self.assertEqual(M.kalemsiz_iade_bol(top, oran), bek, (top, oran))
+                     ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'model' has no attribute 'kalemsiz_iade_bol'
+
+======================================================================
+ERROR: test_B21_kalemsiz_iade_degismezi_elle_senaryolarda (test_model.BakimB21.test_B21_kalemsiz_iade_degismezi_elle_senaryolarda)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/kb2b/eski-kirmizi/test_model.py", line 2341, in test_B21_kalemsiz_iade_degismezi_elle_senaryolarda
+    self.assertTrue(any(M.kalemsiz_iade_bol(M_ + K_, r) == (M_, K_) for r in M.KDV_ORANLARI), (s["ad"], x.get("id"), M_, K_))
+                                                                             ^^^^^^^^^^^^^^
+AttributeError: module 'model' has no attribute 'KDV_ORANLARI'. Did you mean: 'KDV_HESAPLARI'?
+
+======================================================================
+FAIL: test_s206_b21_k2_mahsuplu_ay_azalis_devri_durdurur (test_model.ElleSenaryolar.test_s206_b21_k2_mahsuplu_ay_azalis_devri_durdurur)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/kb2b/eski-kirmizi/test_model.py", line 1863, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/kb2b/eski-kirmizi/model.py", line 5168, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/kb2b/eski-kirmizi/model.py", line 3293, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/kb2b/eski-kirmizi/model.py", line 3313, in uygula
+    return self.devir(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/kb2b/eski-kirmizi/model.py", line 4151, in devir
+    nedenler = self._devir_on_denetim(canli, K, o.get("bugun"))
+  File "/root/destek-ortam/kb2b/eski-kirmizi/model.py", line 4226, in _devir_on_denetim
+    raise AssertionError(f"senaryo hatası: İ20-3 — K−2 ve öncesinin mahsuplu ayında düşülmemiş İndirilecek KDV azalışı ({sorted(cok_eski)}); karar yalnız K−1'i söyler — "
+                         "KULLANICIYA SORULMALI, kâhin susar (README İ20-3)")
+AssertionError: senaryo hatası: İ20-3 — K−2 ve öncesinin mahsuplu ayında düşülmemiş İndirilecek KDV azalışı (['2024-12']); karar yalnız K−1'i söyler — KULLANICIYA SORULMALI, kâhin susar (README İ20-3)
+
+======================================================================
+FAIL: test_s209_b21_uc_bag_kilit_olcusu (test_model.ElleSenaryolar.test_s209_b21_uc_bag_kilit_olcusu)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/kb2b/eski-kirmizi/test_model.py", line 1866, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'k': 'tahsilat:KP', 'tur': 'tahsilat', 'kalan': -10000, '[39 chars]12'}] != [{'k': 'tahsilat:KT', 'tur': 'tahsilat', 'kalan': -10000, '[39 chars]05'}]
+
+First differing element 0:
+{'k': 'tahsilat:KP', 'tur': 'tahsilat', 'kalan': -10000, '[38 chars]-12'}
+{'k': 'tahsilat:KT', 'tur': 'tahsilat', 'kalan': -10000, '[38 chars]-05'}
+
+- [{'k': 'tahsilat:KP',
+?                   ^
+
++ [{'k': 'tahsilat:KT',
+?                   ^
+
+    'kalan': -10000,
+-   'tarih': '2027-01-12',
+?                   ^ ^^
+
++   'tarih': '2027-02-05',
+?                   ^ ^^
+
+    'tur': 'tahsilat',
+-   'vade': '2027-01-12'}]
+?                  ^ ^^
+
++   'vade': '2027-02-05'}]
+?                  ^ ^^
+ : s209-b21-uc-bag-kilit-olcusu [A] ak3b
+
+======================================================================
+FAIL: test_s209k_b21_kart_tahsilati_guncel_kilit (test_model.ElleSenaryolar.test_s209k_b21_kart_tahsilati_guncel_kilit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/kb2b/eski-kirmizi/test_model.py", line 1866, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'k': 'tahsilat:KP', 'tur': 'tahsilat', 'kalan': -15000, '[39 chars]12'}] != [{'k': 'tahsilat:KT', 'tur': 'tahsilat', 'kalan': -15000, '[39 chars]05'}]
+
+First differing element 0:
+{'k': 'tahsilat:KP', 'tur': 'tahsilat', 'kalan': -15000, '[38 chars]-12'}
+{'k': 'tahsilat:KT', 'tur': 'tahsilat', 'kalan': -15000, '[38 chars]-05'}
+
+- [{'k': 'tahsilat:KP',
+?                   ^
+
++ [{'k': 'tahsilat:KT',
+?                   ^
+
+    'kalan': -15000,
+-   'tarih': '2027-01-12',
+?                   ^ ^^
+
++   'tarih': '2027-02-05',
+?                   ^ ^^
+
+    'tur': 'tahsilat',
+-   'vade': '2027-01-12'}]
+?                  ^ ^^
+
++   'vade': '2027-02-05'}]
+?                  ^ ^^
+ : s209k-b21-kart-tahsilati-guncel-kilit [A] akb
+
+======================================================================
+FAIL: test_s210a_b21_mahsup_acik_siniri_once_bagsiz (test_model.ElleSenaryolar.test_s210a_b21_mahsup_acik_siniri_once_bagsiz)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/kb2b/eski-kirmizi/test_model.py", line 1866, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['MAHSUP_ACIK_ASIMI']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'MAHSUP_ACIK_ASIMI'
+
+- []
++ ['MAHSUP_ACIK_ASIMI'] : s210a-b21-mahsup-acik-siniri-once-bagsiz [A] redler
+
+======================================================================
+FAIL: test_s210c_b21_mahsup_karsi_belge_bagsiz_odemeyle_kapali (test_model.ElleSenaryolar.test_s210c_b21_mahsup_karsi_belge_bagsiz_odemeyle_kapali)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/kb2b/eski-kirmizi/test_model.py", line 1866, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['MAHSUP_ACIK_ASIMI']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'MAHSUP_ACIK_ASIMI'
+
+- []
++ ['MAHSUP_ACIK_ASIMI'] : s210c-b21-mahsup-karsi-belge-bagsiz-odemeyle-kapali [A] redler
+
+======================================================================
+FAIL: test_B21_K2_azalis_K1_araligi_devirde_susar (test_model.BakimB21.test_B21_K2_azalis_K1_araligi_devirde_susar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/kb2b/eski-kirmizi/test_model.py", line 2317, in test_B21_K2_azalis_K1_araligi_devirde_susar
+    with self.assertRaises(AssertionError) as c:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+======================================================================
+FAIL: test_B21_K2_azalis_dusen_fis_K_araligi_susar (test_model.BakimB21.test_B21_K2_azalis_dusen_fis_K_araligi_susar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/kb2b/eski-kirmizi/test_model.py", line 2310, in test_B21_K2_azalis_dusen_fis_K_araligi_susar
+    with self.assertRaises(AssertionError) as c:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+======================================================================
+FAIL: test_B21_mahsup_acik_siniri_girildigi_an (test_model.BakimB21.test_B21_mahsup_acik_siniri_girildigi_an)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/kb2b/eski-kirmizi/test_model.py", line 2349, in test_B21_mahsup_acik_siniri_girildigi_an
+    self.assertEqual([x["kod"] for x in r["redler"]], ["MAHSUP_ACIK_ASIMI"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['MAHSUP_ACIK_ASIMI']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'MAHSUP_ACIK_ASIMI'
+
+- []
++ ['MAHSUP_ACIK_ASIMI']
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.030s
+
+FAILED (failures=8, errors=2)
+# tests 15
+# pass 5
+# fail 10
+KIRMIZI test_s206_b21_k2_mahsuplu_ay_azalis_devri_durdurur :: File "/root/destek-ortam/kb2b/eski-kirmizi/model.py", line 4151, in devir | nedenler = self._devir_on_denetim(canli, K, o.get("bugun")) | File "/root/destek-ortam/kb2b/eski-kirmizi/model.py", line 4226, in _devir_on_denetim | raise AssertionError(f"senaryo hatası: İ20-3 — K−2 ve öncesinin mahsuplu ayında düşülmemiş İndirilecek KDV azalışı ({sorted(cok_eski)}); karar yalnız K−1'i söyler — " | "KULLANICIYA SORULMALI, kâhin susar (README İ20-3)") | AssertionError: senaryo hatası: İ20-3 — K−2 ve öncesinin mahsuplu ayında düşülmemiş İndirilecek KDV azalışı (['2024-12']); karar yalnız K−1'i söyler — KULLANICIYA SORULMALI, kâhin susar (README İ20-3)
+KIRMIZI test_s209_b21_uc_bag_kilit_olcusu :: -   'vade': '2027-01-12'}] | ?                  ^ ^^ |  | +   'vade': '2027-02-05'}] | ?                  ^ ^^ | : s209-b21-uc-bag-kilit-olcusu [A] ak3b
+KIRMIZI test_s209k_b21_kart_tahsilati_guncel_kilit :: -   'vade': '2027-01-12'}] | ?                  ^ ^^ |  | +   'vade': '2027-02-05'}] | ?                  ^ ^^ | : s209k-b21-kart-tahsilati-guncel-kilit [A] akb
+KIRMIZI test_s210a_b21_mahsup_acik_siniri_once_bagsiz :: Second list contains 1 additional elements. | First extra element 0: | 'MAHSUP_ACIK_ASIMI' |  | - [] | + ['MAHSUP_ACIK_ASIMI'] : s210a-b21-mahsup-acik-siniri-once-bagsiz [A] redler
+KIRMIZI test_s210c_b21_mahsup_karsi_belge_bagsiz_odemeyle_kapali :: Second list contains 1 additional elements. | First extra element 0: | 'MAHSUP_ACIK_ASIMI' |  | - [] | + ['MAHSUP_ACIK_ASIMI'] : s210c-b21-mahsup-karsi-belge-bagsiz-odemeyle-kapali [A] redler
+KIRMIZI test_B21_K2_azalis_K1_araligi_devirde_susar :: Traceback (most recent call last): | File "/root/destek-ortam/kb2b/eski-kirmizi/test_model.py", line 2317, in test_B21_K2_azalis_K1_araligi_devirde_susar | with self.assertRaises(AssertionError) as c: | ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^ | AssertionError: AssertionError not raised
+KIRMIZI test_B21_K2_azalis_dusen_fis_K_araligi_susar :: Traceback (most recent call last): | File "/root/destek-ortam/kb2b/eski-kirmizi/test_model.py", line 2310, in test_B21_K2_azalis_dusen_fis_K_araligi_susar | with self.assertRaises(AssertionError) as c: | ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^ | AssertionError: AssertionError not raised
+KIRMIZI test_B21_mahsup_acik_siniri_girildigi_an :: Second list contains 1 additional elements. | First extra element 0: | 'MAHSUP_ACIK_ASIMI' |  | - [] | + ['MAHSUP_ACIK_ASIMI']
+KIRMIZI test_B21_kalemsiz_iade_bolme_matrah_once :: Traceback (most recent call last): | File "/root/destek-ortam/kb2b/eski-kirmizi/test_model.py", line 2330, in test_B21_kalemsiz_iade_bolme_matrah_once | self.assertEqual(M.kalemsiz_iade_bol(top, oran), bek, (top, oran)) | ^^^^^^^^^^^^^^^^^^^ | AttributeError: module 'model' has no attribute 'kalemsiz_iade_bol'
+KIRMIZI test_B21_kalemsiz_iade_degismezi_elle_senaryolarda :: Traceback (most recent call last): | File "/root/destek-ortam/kb2b/eski-kirmizi/test_model.py", line 2341, in test_B21_kalemsiz_iade_degismezi_elle_senaryolarda | self.assertTrue(any(M.kalemsiz_iade_bol(M_ + K_, r) == (M_, K_) for r in M.KDV_ORANLARI), (s["ad"], x.get("id"), M_, K_)) | ^^^^^^^^^^^^^^ | AttributeError: module 'model' has no attribute 'KDV_ORANLARI'. Did you mean: 'KDV_HESAPLARI'?
+
+[kanit] kb2b-eski-kirmizi-UTC: ÇELİŞKİ (çıkış 0 ama özet: 10 başarısız, 0 iptal) · çıkış 0 · 5/15 geçti, 10 başarısız, 0 iptal, 0 atlanan · commit 2e47d21 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
