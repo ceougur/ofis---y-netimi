@@ -1,13 +1,14 @@
 # KB-2b raporu — muhasebe / devir kâhini bakımı 21 / K-D 9 (2.5.3; kodu görmeyen ajan; taslak, adım adım commit'lenir)
 
-ANA YANIT HAZIR: bf7d66eb6 (model + elle senaryolar + öz test; kanıt b65d83567) (09:20 UTC)
+ANA YANIT HAZIR: bf7d66eb6 (model + elle senaryolar + öz test; kanıt b65d83567) (09:20 UTC). SON HÂL: 75e185963 (kapsam düzeltmesi c3caebc02 + B199 çapası 133517759; öz test iki TZ 422 / 422, kanıt 738847cec) (15:55 UTC)
 
 **Sonuç (ana yanıt):** Kararlar kb2-1 … kb2-6 ve S-KSEML-1 = A modele işlendi; kb2-1, kb2-3, kb2-5 "zaten var" (yeni senaryolarla belgelendi), kb2-2'nin DURMA'sı, kb2-4'ün bölme kuralı
 (yardımcı + değişmez), kb2-6'nın güncel kilidi (yalnız Kapatılacak Fatura ve kart tahsilatı bağında) ve Mahsup Et açık sınırı (RET `MAHSUP_ACIK_ASIMI`) kodlandı. Öz test iki TZ'de 418 / 418 yeşil;
 eski kâhinde yeni testlerin 10 / 15'i kırmızı (beklenen nedenlerle), 5'i "zaten var" yeşili. Değişen eski beklentiler elle yeniden hesaplandı: s67, s73, s160 (güncel kilit), s138a / s138b /
 s149a / s149b / s149c / s159 (Mahsup Et RET); G3'te başka değişen anahtar yok (257 ortak senaryo). Tek açık okuma: kb2-2'de K−2 azalışını DÜŞEN FİŞ (KULLANICIYA SORULMALI 1; o alanda SUS); ayrıca
-s160'ın bakım 15 beklentisi (S-K3-2 = A, 280) yeni kararla 408 oldu — teyit (KULLANICIYA SORULMALI 2). Yeni mutant aralığı (467:482, 15 mutant) BAŞLATILDI ama ana oturumun hız ölçümü ölçüm
-kilidini ~08:40'tan beri özel tuttuğu için henüz koşmadı (ders 52) — sonuç bu dosyaya eklenecek.
+s160'ın bakım 15 beklentisi (S-K3-2 = A, 280) yeni kararla 408 oldu — teyit (KULLANICIYA SORULMALI 2). Yeni mutantlar (B190 … B19F, 16) iki TZ'de öldü; TAM mutasyon (UTC, 482) 479 öldü, sağ
+kalan 3 (KD2-03, KD3-05, B149b) bu bakımın kendi kapsam kaybıydı → s211a / s211b + iki birim testi eklendi, üçü de öldü (p7). Bu sırada yedekten gelen açığı aşan Mahsup Et'in kararda
+olmadığı görüldü → SUS (İ21-7 × S20) + KULLANICIYA SORULMALI 3.
 
 Başlangıç: 12.12.2026 08:09 UTC. Taban 974436858 (kâhin klasörünün son commit'i 9b1c6e319 — doğrulandı). Ortam: yük 0,39 / 4 çekirdek, bellek boş 14 GB, disk boş 16 GB.
 
@@ -18,7 +19,11 @@ Başlangıç: 12.12.2026 08:09 UTC. Taban 974436858 (kâhin klasörünün son co
 - İş 1: model değişiklikleri + eski beklentilerin elle yeniden hesabı (bf7d66eb6); öz test iki TZ 418 / 418.
 - Yeni mutant aralığı 467:482 iki TZ: 15 / 15 öldü (5e5f4f3e3); G3 elle + rastgele bitti (94e390d4b).
 - TAM mutasyon UTC 5 parça bitti (2f4171ab2 … f06912e2d): 482 mutantın 479'u öldü; sağ kalan 3 (KD2-03, KD3-05, B149b) bu bakımın kendi kapsam kaybı → s211a / s211b + iki B21 testi + yedek SUS'u (İ21-7 × S20) ve mutant B19F eklendi (c3caebc02).
-- SÜREN KOŞU (c3caebc02 üstünde, 11:2x UTC başladı): öz test iki TZ (422 test) + hedefli mutantlar UTC 348, 372:374, 431, 482 + 482 İstanbul → kanıt `kb2b-oz-test-son-*`, `kb2b-mutasyon-p6-*`.
+- Öz test c3caebc02 iki TZ 422 / 422 (kanıt 738847cec; İstanbul koşusu sürerken yalnız rapor dosyası commit'lendi — kanıttaki commit 96f9670). Hedefli mutant denemesi p6 KOŞMADI: B199'un çapası
+  yeni `yedek` bağımsız değişkeniyle eskimişti (araç baştan reddetti) → 133517759 ile düzeltildi (anlamı aynı; bütün 483 çapa tek tek denetlendi); p7: KD2-03, KD3-05, KD3-05b, B149b, B199, B19F UTC +
+  B19F İstanbul — hepsi ÖLDÜ (75e185963).
+- DURAKLATILDI (kullanıcı, kullanım sınırı) ~12:30 – 15:53 UTC; koşular bitmişti, kayıp yok; DEVAM'da kanıt commit'lendi.
+- SÜREN KOŞU: yok.
 
 ## 2. Madde madde yorum (README İ21-1 … İ21-9 + "Kod sırasında netleşen")
 - **1.1 kb2-1 = A — zaten var** (M8-4 / §4 (10)); model değişmedi. Yeni s205 (devirsiz, adımsız: Aralık mahsubundan sonra Aralık alışı İPTAL, Ocak mahsubu): Ocak 360 alacak 40,00, 191 bakiyesi −60,00. TEK okuma.
@@ -105,8 +110,10 @@ README "SÜRÜCÜ İÇİN (bakım 21)" 1–5: kalemsiz iade bölmesi sürücüde
 ```
 cd <worktree> && TZ=UTC python3 -I -B test/bagimsiz/muhasebe/test_model.py
 cd <worktree> && TZ=Europe/Istanbul python3 -I -B test/bagimsiz/muhasebe/test_model.py
-cd <worktree> && TZ=UTC MUTASYON_ARALIK=467:482 MUTASYON_HIZLI=1 python3 -I -B test/bagimsiz/muhasebe/mutasyon.py
-cd <worktree> && TZ=Europe/Istanbul MUTASYON_ARALIK=467:482 MUTASYON_HIZLI=1 python3 -I -B test/bagimsiz/muhasebe/mutasyon.py
+cd <worktree> && TZ=UTC MUTASYON_ARALIK=467:483 MUTASYON_HIZLI=1 python3 -I -B test/bagimsiz/muhasebe/mutasyon.py
+cd <worktree> && TZ=Europe/Istanbul MUTASYON_ARALIK=467:483 MUTASYON_HIZLI=1 python3 -I -B test/bagimsiz/muhasebe/mutasyon.py
+cd <worktree> && TZ=UTC MUTASYON_ARALIK=348:349 MUTASYON_HIZLI=1 python3 -I -B test/bagimsiz/muhasebe/mutasyon.py   # aynı biçimde 372:374, 431:432
+cd <worktree> && TZ=Europe/Istanbul MUTASYON_HIZLI=1 python3 -I -B test/bagimsiz/muhasebe/mutasyon.py   # TAM mutasyon İstanbul (ana oturum; 483 mutant)
 python3 -I -B test/bagimsiz/muhasebe/uret_beklenen.py --denetle
 ```
 
@@ -139,6 +146,25 @@ ayırmıyor — S-T2-1 = B bozuluyor); B197 → s160 (yazılış kilidi 280); B1
 B19B / B19D → ST21 birim testi (S-K3-1 sırası RET'e düşüyor / TYK net açığı 0); B19C → Mahsup Et sınırı birim testi (30.11 tahsilatı); B19E → B16 kısmen açık testi (SUS yok).
 Eski mutantların çapası (B180 / B181 / B184 / B185 / B187) taşındı; anlamları aynı — TAM mutasyonda koşar. Kanıt: docs/kanit/2026-12-12/kb2b-mutasyon-yeni-*.
 
+**TAM mutasyon (UTC, MUTASYON_PARALEL=3, HIZLI=1; modeli bf7d66eb6, senaryolar parça 5'te s211 eklenirken):**
+| Parça | Aralık | Çıkış | Sağ kalan | Kanıt |
+|---|---|---|---|---|
+| 1 | 0:100 | 0 | — | 2f4171ab2 |
+| 2 | 100:200 | 0 | — | 4f0baab19 |
+| 3 | 200:300 | 0 | — | 87e98f05d |
+| 4 | 300:400 | 1 | KD2-03 (348), KD3-05 (372) — tek öldürücüleri s138a / s149a idi, ikisi RET'e dönünce kapsam kalktı | 571922184 |
+| 5 | 400:482 | 1 | B149b (431) — İ16-13 SUS'unun tek yolu, yeni KD3-AF SUS'u önüne geçti | f06912e2d |
+
+**Kapatma (c3caebc02) ve hedefli yeniden koşu p7 (UTC; B19F ayrıca İstanbul):**
+| Mutant | Sonuç | Öldüren test |
+|---|---|---|
+| KD2-03 (348) | ÖLDÜ | test_s211b_b21_sk31_sirasi_satis_devirli |
+| KD3-05 (372) / KD3-05b (373) | ÖLDÜ | s211a / test_ST21_bakiyesi_sifir_… |
+| B149b (431) | ÖLDÜ | test_B21_mahsup_devirden_once_kabul_devirde_I16_13_susar |
+| B199 (476; çapa düzeltildi) | ÖLDÜ | test_KD3_rastgele_tohum_ekleri |
+| B19F (482; yeni — İ21-7 × S20 tersi) | ÖLDÜ (iki TZ) | test_B21_mahsup_acik_siniri_yedekten_susar |
+TAM mutasyon c3caebc02 üstünde bütünüyle YENİDEN koşulmadı (DENENMEYEN; değişiklik yeni senaryo / test + modelde tek SUS dalı; ana oturum isterse komut §16).
+
 ## 7. Eski kâhin kırmızısı (eski model 974436858 + yeni senaryolar / testler; iki TZ AYNI; kanıt docs/kanit/2026-12-12/kb2b-eski-kirmizi-*)
 | Test | Eski kâhinde | Neden |
 |---|---|---|
@@ -166,4 +192,39 @@ Toplam 15 test, 10 kırmızı, 5 yeşil; çıkış 1 (iki TZ).
   FATURA ile kapanmış — fatura görünümünde açık) değişmedi.
 - **Rastgele (tohum 1–20, yoğunluk 3, devirli + devirsiz = 40 koşu):** değişen 2 — t13 devirsiz (iki RET: ST21S1 açık 0, ST21S2 açık 50; başka alan değişmedi), t19 devirli (koştu → SUS "İ21-7 ×
   KD3-AF": B16A1 devirli açık 0, devirsiz 150). Eski ve yenide aynı SUS'lar: t5, t11, t13 (devirli), t16, t17.
+- **s211a / s211b (c3caebc02, yeni):** G3 ölçüsünde yalnız yeni senaryo (eski kâhinde aynı beklentiler s138a / s149a'nın K-D 2 / K-D 3 sayıları — ELLE; eski kâhinde koşturulmadı, DENENMEYEN).
 - **SUS'tan çıkan:** s206 sınıfı (yeni). **SUS'a dönen:** t19 devirli (rastgele), `test_B16_devirli_mahsup_kismen_acik_belge_susar` (önceden de SUS — neden değişti).
+
+## 14. Commit listesi (taban 974436858 → yedek dalı claude/ajan-253-kb2b; eskiden yeniye)
+- b1a62bea2 Kâhin bakımı 21 / K-D 9: kural başına yorum (İ21-1 … İ21-9) — koddan önce (ders 40)
+- 2e47d2150 Kâhin bakımı 21: yeni elle senaryolar s205–s210 ve BakimB21 birim testleri — beklenenler ELLE, model değişmeden önce
+- dff4040a4 Kanıt: KB-2b eski kâhin kırmızısı (iki TZ; 15 test, 10 kırmızı)
+- bf7d66eb6 Kâhin bakımı 21 / K-D 9: model — K−2 azalışı devri durdurur, kalemsiz iade bölme yardımcısı, Kapatılacak Fatura / kart tahsilatı bağında güncel kilit, Mahsup Et açık sınırı
+- ab8795e1f KB-2b: README kod sırasında netleşen + SÜRÜCÜ İÇİN (bakım 21); rapor taslağı durum
+- 43567fc03 KB-2b: SÜRÜCÜ İÇİN bölme örnekleri düzeltildi
+- 55152d6b2 KB-2b: rapor taslağı §2–§4; README S24 notu
+- 63e28459a KB-2b: rapor taslağı §5 (ders 59 tablosu); SÜREN KOŞU ölçüm kilidi bekliyor
+- b65d83567 Kanıt: KB-2b öz test iki TZ (418/418) + G3 elle ara döküm
+- 80507caef KB-2b: ANA YANIT HAZIR (mutant aralığı ölçüm kilidini bekliyor)
+- 9e9229830 KB-2b: SÜREN KOŞU satırı
+- 313274753 KB-2b: rapor taslağı §9–§13, §16, §17
+- a8c2a84f0 KB-2b: README bakım 21 KULLANICIYA SORULMALI / DENENMEYEN / BİLİNEN SINIRLAR
+- 5e5f4f3e3 Kanıt: KB-2b yeni mutant aralığı 467:482 iki TZ (15/15 öldü)
+- 1c3e309dc KB-2b: rapor §6 mutant tablosu
+- 94e390d4b Kanıt: KB-2b G3 rastgele (tohum 1–20 devirli / devirsiz; 2 koşu değişti) + elle döküm adı
+- 2565e02a2 KB-2b: rapor §7 eski kırmızı, §8 G3; SÜREN KOŞU tam mutasyon
+- 2f4171ab2 Kanıt: KB-2b TAM mutasyon UTC parça 1 (0:100)
+- 4f0baab19 Kanıt: KB-2b TAM mutasyon UTC parça 2 (100:200)
+- 87e98f05d Kanıt: KB-2b TAM mutasyon UTC parça 3 (200:300)
+- 571922184 Kanıt: KB-2b TAM mutasyon UTC parça 4 (300:400)
+- f06912e2d Kanıt: KB-2b TAM mutasyon UTC parça 5 (400:482)
+- c3caebc02 Muhasebe kâhini bakımı 21: TAM mutasyonun kapsam kaybı kapatıldı (s211a/b, İ16-13 erişimi), İ21-7 × S20 SUS'u + B19F
+- 3e22c70b2 KB-2b: rapor — tam mutasyon sonucu, s211, İ21-7 × S20, KULLANICIYA SORULMALI 3; SÜREN KOŞU son koşular
+- 96f96709e KB-2b: rapor — KULLANICIYA SORULMALI 3 örneği birim testinin verisiyle
+- 133517759 Muhasebe kâhini bakımı 21: B199 çapası Mahsup Et sınırı çağrısının yeni yedek bağımsız değişkenine uyarlandı (anlamı aynı)
+- 738847cec Kanıt: KB-2b öz test iki TZ 422/422 (c3caebc02; İstanbul koşusu sırasında yalnız rapor commit'lendi) + p6 hedefli mutant denemesi (B199 çapası eskimiş — koşmadı, 133517759 ile düzeltildi)
+- 75e185963 Kanıt: KB-2b hedefli mutantlar p7 (UTC: KD2-03, KD3-05, KD3-05b, B149b, B199, B19F; İstanbul: B19F) — hepsi öldü (133517759 / 738847cec)
+- (bu rapor commit'i)
+
+## 15. Yedek dalının ucu
+Bu rapor commit'i; `git ls-remote origin claude/ajan-253-kb2b` çıktısı SubagentHandback iletisinde.
