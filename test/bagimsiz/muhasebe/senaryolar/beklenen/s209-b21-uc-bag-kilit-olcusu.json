@@ -1,0 +1,219 @@
+{
+ "ad": "s209-b21-uc-bag-kilit-olcusu",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "af2": [
+     {
+      "fatura": "S1",
+      "kalan": 40000,
+      "tarih": "2027-01-05",
+      "vade": "2027-01-20"
+     },
+     {
+      "fatura": "S2",
+      "kalan": 15000,
+      "tarih": "2027-01-12",
+      "vade": "2027-02-28"
+     }
+    ],
+    "ak2": [
+     {
+      "k": "fatura:S1",
+      "kalan": 40000,
+      "tarih": "2027-01-05",
+      "tur": "fatura",
+      "vade": "2027-01-20"
+     },
+     {
+      "k": "fatura:S2",
+      "kalan": 15000,
+      "tarih": "2027-01-12",
+      "tur": "fatura",
+      "vade": "2027-02-28"
+     }
+    ],
+    "ak3a": [
+     {
+      "k": "tahsilat:KP",
+      "kalan": -10000,
+      "tarih": "2027-01-12",
+      "tur": "tahsilat",
+      "vade": "2027-01-12"
+     }
+    ],
+    "ak3b": [
+     {
+      "k": "tahsilat:KT",
+      "kalan": -10000,
+      "tarih": "2027-02-05",
+      "tur": "tahsilat",
+      "vade": "2027-02-05"
+     }
+    ],
+    "g1": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 20000,
+       "kalem": "kart:KS",
+       "vade": "2027-02-01"
+      }
+     ],
+     "gecikmis": 20000,
+     "supheli": 0,
+     "tarih": "2027-02-10"
+    },
+    "g2": {
+     "cari": "C2",
+     "detay": [
+      {
+       "kalan": 40000,
+       "kalem": "fatura:S1",
+       "vade": "2027-01-20"
+      }
+     ],
+     "gecikmis": 40000,
+     "supheli": 0,
+     "tarih": "2027-02-10"
+    },
+    "kt1": {
+     "KS": {
+      "kapali": false,
+      "taksitler": [
+       {
+        "kalan": 20000,
+        "tutar": 20000,
+        "vade": "2027-02-01"
+       },
+       {
+        "kalan": 20000,
+        "tutar": 20000,
+        "vade": "2027-03-01"
+       },
+       {
+        "kalan": 20000,
+        "tutar": 20000,
+        "vade": "2027-04-01"
+       }
+      ]
+     }
+    },
+    "mz": {
+     "ana": {
+      "102": {
+       "alacak": 0,
+       "bakiye": 50000,
+       "borc": 50000,
+       "devir": 0
+      },
+      "120": {
+       "alacak": 95000,
+       "bakiye": 105000,
+       "borc": 200000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 200000,
+       "bakiye": -200000,
+       "borc": 0,
+       "devir": 0
+      },
+      "610": {
+       "alacak": 0,
+       "bakiye": 30000,
+       "borc": 30000,
+       "devir": 0
+      },
+      "770": {
+       "alacak": 0,
+       "bakiye": 15000,
+       "borc": 15000,
+       "devir": 0
+      }
+     },
+     "bas": "2026-01-01",
+     "satirlar": {
+      "102.B1": {
+       "alacak": 0,
+       "bakiye": 50000,
+       "borc": 50000,
+       "devir": 0
+      },
+      "120|C1": {
+       "alacak": 60000,
+       "bakiye": 60000,
+       "borc": 120000,
+       "devir": 0
+      },
+      "120|C2": {
+       "alacak": 15000,
+       "bakiye": 55000,
+       "borc": 70000,
+       "devir": 0
+      },
+      "120|C3": {
+       "alacak": 20000,
+       "bakiye": -10000,
+       "borc": 10000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 200000,
+       "bakiye": -200000,
+       "borc": 0,
+       "devir": 0
+      },
+      "610": {
+       "alacak": 0,
+       "bakiye": 30000,
+       "borc": 30000,
+       "devir": 0
+      },
+      "770": {
+       "alacak": 0,
+       "bakiye": 15000,
+       "borc": 15000,
+       "devir": 0
+      }
+     },
+     "son": "2027-12-31",
+     "toplam": {
+      "alacak": 295000,
+      "bakiye": 0,
+      "borc": 295000,
+      "devir": 0
+     }
+    },
+    "not3a": [],
+    "not3b": [
+     {
+      "hedef": "fatura:KF1",
+      "kaynak": "KT",
+      "tarih": "2027-02-05",
+      "tutar": 10000
+     }
+    ]
+   },
+   "redler": []
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

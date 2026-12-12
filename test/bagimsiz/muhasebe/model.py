@@ -268,6 +268,17 @@ def yuvarla(x):
     return -int(math.floor(-x + Fraction(1, 2)))
 
 
+# bakım 21 — kb2-4 = A (KULLANICI; README İ21-4): kalemsiz iadenin KDV dahil tutarı önce MATRAHA bölünür, matrah G-1 ile (yarım yukarı) kuruşa yuvarlanır, KDV = toplam − matrah.
+# Dilde bölme yolu yok (§5 — yeni alan eklenmez); kural bu yardımcıda ve öz testte DEĞİŞMEZ olarak (her elle kalemsiz iadenin (M, K)'si bir yasal orana uyar).
+KDV_ORANLARI = (0, 1, 8, 10, 18, 20)
+
+
+def kalemsiz_iade_bol(toplam, oran):
+    """kb2-4 = A: (matrah, KDV) — matrah = yuvarla(toplam ÷ (1 + oran/100)), KDV = toplam − matrah (kuruş)."""
+    m = yuvarla(Fraction(toplam) / (1 + Fraction(oran, 100)))
+    return m, toplam - m
+
+
 def ana(h):
     return h.split(".")[0]
 
@@ -1719,6 +1730,10 @@ class Kuyruk:
         """Karar (2) + (3): hedefin bağsız kapanmış kısmı bu bağa ayrılsın (sonraki turda); kilitli dönemdeki kapanış geri alınmaz.
         S19 A (README Y12): kilit = bağın YAZILDIĞI andaki kilit (sonradan ilerleyen kilit kararı değiştirmez)."""
         L = self.kilit_of(kaynak) if (self.kilit_of is not None and kaynak) else self.kilit
+        if x is not None and x.get("tur") in ("tahsilat", "odeme") and (x.get("link") or "").startswith(("fatura:", "kart:")) and not x["k"].startswith("excel_odenen:"):
+            # bakım 21 — kb2-6 = B + BAŞ MİMAR KARARI 12.12 (README İ21-6): Kapatılacak Fatura bağı ve kart tahsilatı (taksit kartı) bağında kilit = GÜNCEL kilit (bakış anı);
+            # iade bağı (ayırma / küçültme), Mahsup Et, fatura kartı açılışı, S19 yazılış kilidinde AYNEN
+            L = self.kilit
         kilitli_bag = L is not None and self.simdi > L
         self.son_kilitli = 0                         # bakım 15 (S-K3-1): bu çağrıda kilit nedeniyle geri alınmayan tutar
         for y in hed:
@@ -3362,6 +3377,8 @@ class Model:
 
     def _denetle(self, tur, tarih, v, d, yedek=False):
         """Olay anında reddedilmesi gereken istekler (program 4xx)."""
+        if tur == "mahsup":
+            self._mahsup_acik_siniri(tarih, v, d)
         ia = v.get("indirim_ayi")
         if ia and (ia < tarih[:7] or ia > f"{int(tarih[:4]) + 1}-12"):
             # bakım 13 — A3 KG-7 (KAPSAM + EK-1 M8 1.1; README Ü8): KDV İndirim Dönemi belge ayından önce ya da izleyen yılın Aralık'ından sonra olamaz
@@ -3436,6 +3453,37 @@ class Model:
             onceki = sum(x.v["tutar"] for x in hav.values() if x.tur == "pos_iade" and x.durum == "aktif" and x.v.get("tahsilat") == v["tahsilat"])
             if tk is not None and onceki + v["tutar"] > tk.v["tutar"]:
                 raise Red("POS_IADE_ASIMI", f"POS iadeleri {onceki + v['tutar']} > tahsilat {tk.v['tutar']}")
+
+    def _mahsup_acik_siniri(self, tarih, v, d):
+        """Bakım 21 — S-KSEML-1 = A (KULLANICI) + BAŞ MİMAR KARARI 04.12 (README İ21-7): Mahsup Et GİRİLDİĞİ ANDA (o ana kadar yazılmış bütün kayıtlarla; Mahsup Et'in kendisi
+        yokken) tutar, Açık Faturalar görünümündeki (fatura görünümü, karar (5)) iki belgenin her birinin açığını aşamaz → RET MAHSUP_ACIK_ASIMI. Kabul edilen Mahsup Et'in
+        kuyruk kuralı (karar (2) / (3), S-K3-1, S-T2-1 = B) DEĞİŞMEZ."""
+        def cari_of(fid):
+            for dd in [d] + list(self.arsivler):
+                k = dd.kaynaklar.get(fid)
+                if k is not None and k.v.get("cari"):
+                    return k.v["cari"]
+            return None
+        t = max([tarih] + [k.tarih for k in d.kaynaklar.values() if k.durum == "aktif"])
+
+        def acik_of(af, fid):
+            return next((abs(r["kalan"]) for r in af if r["fatura"] == fid), 0)
+        for fid in (v["fatura1"], v["fatura2"]):
+            c = cari_of(fid)
+            if c is None:
+                continue
+            acik = acik_of(d.acik_faturalar(c, t), fid)
+            ret = v["tutar"] > acik
+            # Açık Faturalar görünümünün kendisi iki okumalıysa (KD3-17 (iv) KD3-AF: devirli ≠ devirsiz; S213: Değersiz yazılmış şüpheli fatura) ve okumalar RET / KABUL'de
+            # ayrışıyorsa kâhin SUSAR (iki okuma — görünümün sorusu açık)
+            alt = [acik_of(devirsiz_dosya(arsiv, d, did).acik_faturalar(c, t), fid) for did, (arsiv, K) in sorted(d.st21.items()) if t > K]
+            if any((v["tutar"] > a) != ret for a in alt):
+                raise AssertionError(f"senaryo hatası: İ21-7 × KD3-AF — Mahsup Et {fid} açığı devirli ({acik}) ve devirsiz ({alt}) Açık Faturalar'da RET / KABUL ayrışıyor; "
+                                     "görünüm iki okuma (KD3-17 (iv)) — kâhin susar (README İ21-7)")
+            if d.s213_ayrisma(c, t):
+                raise AssertionError(f"senaryo hatası: İ21-7 × S213 — Değersiz yazılmış şüpheli faturalı caride ({c}) Açık Faturalar'daki açık kararda yok — kâhin susar (README İ21-7)")
+            if ret:
+                raise Red("MAHSUP_ACIK_ASIMI", f"{v['tutar']} > {fid} açığı {acik} (Mahsup Et girildiği an)")
 
     def _gider_denetle(self, d, tarih, v):
         """Bakım 15 (README İ15-1 (c); G9, S-PG-1 = A, S-PG-4 = A): Gider Ödemesi işaretinin RET'leri; şüpheli kayıtlı caride kâhin SUSAR (İ15-1 (d))."""
@@ -3905,6 +3953,10 @@ class Model:
         # mahsubu olan aylarının eksi 191 artığını (mahsuptan sonra İndirilecek KDV azalışı) kendi dönem etiketiyle içerir (İ azalır, ödenecek artar). Öbür aylar V-01 / M8-2
         # (yalnız kendi etiketi; §4 (10) — Ocak mahsubu dönemi ≤ Aralık satırı içermez) AYNEN
         onceki = mahsuplu_azalislar(d, t, lambda dn: dn[:4] == str(yil(t) - 1)) if ay[5:] == "12" else {}
+        if ay[5:] == "12" and mahsuplu_azalislar(d, t, lambda dn: dn[:4] < str(yil(t) - 1)):
+            # bakım 21 — İ21-2 (ii) (s1): Y−2 ve öncesinin düşülmemiş mahsuplu azalışını hangi Aralık mahsubu düşer — İKİ OKUMA (devredilen yılın / izleyen yılın) → kâhin susar
+            raise AssertionError("senaryo hatası: İ21-2 (s1) — Aralık mahsubu yazılırken Y−2 ve öncesinin düşülmemiş İndirilecek KDV azalışı var; düşen fiş iki okuma — "
+                                 "KULLANICIYA SORULMALI, kâhin susar (README İ21-2)")
         It = I + sum(onceki.values())
         net = It + D - H
         satirlar = [Bo("391", H, donem=ay), Al("191", I, donem=ay)] + [Al("191", r, donem=m) for m, r in sorted(onceki.items())]
@@ -4220,11 +4272,13 @@ class Model:
         # azaltan eş de yukarıdaki İ16-1 ölçüsüyle durdurur (artan eşle aynı neden). S-KDVB-1 = A (README İ20-2): K+1 mahsubu K'nin artığını hiç düşmez (M8-4) — "karşılama" yok.
         # bakım 20 — S-O1K-1 = A (KULLANICI 11.12; README İ20-3 (i)): K−1 yılının kendi etkin mahsubu olan ayında düşülmemiş İndirilecek KDV azalışı (191 etiketi eksi) devri
         # DURDURUR; `aylar` azalışın ayını taşır (karar kaydı "ileti azalışın ayını ve tutarını söyler"). Mahsupsuz önceki yıl ayı İ16-2 (bilgi) AYNEN
-        aylar = sorted(set(aylar) | set(mahsuplu_azalislar(canli, K, lambda dn: dn[:4] == str(yil(K) - 1))))
-        cok_eski = mahsuplu_azalislar(canli, K, lambda dn: dn[:4] < str(yil(K) - 1))
-        if cok_eski:
-            raise AssertionError(f"senaryo hatası: İ20-3 — K−2 ve öncesinin mahsuplu ayında düşülmemiş İndirilecek KDV azalışı ({sorted(cok_eski)}); karar yalnız K−1'i söyler — "
-                                 "KULLANICIYA SORULMALI, kâhin susar (README İ20-3)")
+        # bakım 21 — kb2-2 = A (KULLANICI; README İ21-2 (i)): K−2 ve ÖNCESİNİN mahsuplu ayındaki düşülmemiş azalış da AYNI nedenle durdurur (İ20-3 SUS'u kalktı); `aylar` tek listede
+        aylar = sorted(set(aylar) | set(mahsuplu_azalislar(canli, K, lambda dn: dn[:4] < K[:4])))
+        # bakım 21 — İ21-2 (ii) (s2): düşen fiş İKİ OKUMA — K'den önceki bir yılın etkin Aralık mahsubu önceki yıl azalışı içeriyorsa (K−1 Aralık'ı K−2 azalışını düşmüş olabilir;
+        # bakım 20'de K−1'in Aralık'ı K−2'yi düşebiliyordu) kâhin SUSAR — KULLANICIYA SORULMALI
+        if any(f.tur == "kdv_mahsup" and f.ters is None and yil(f.tarih) < yil(K) and f.ek.get("onceki_yil_azalis") for f in canli.fisler):
+            raise AssertionError("senaryo hatası: İ21-2 (s2) — K'den önceki yılın Aralık mahsubu önceki yıl azalışını düşmüş; düşen fiş iki okuma (K'nin ya da azalışın izleyen yılının "
+                                 "Aralık mahsubu) — KULLANICIYA SORULMALI, kâhin susar (README İ21-2)")
         if aylar:
             out["DEVIR_KDV_MAHSUBU"] = ",".join(aylar)
         fark = canli.kural_farki_yillik()

@@ -107,13 +107,12 @@
    "g1d2/gecikmis": 10000,
    "g1d3/gecikmis": 10000,
    "g2a/gecikmis": 10000,
-   "g2b/gecikmis": 10000,
+   "g2b/gecikmis": 0,
    "g2d/gecikmis": 0,
    "g3a/gecikmis": 10000,
    "g3d/gecikmis": 10000,
    "hat_b/elle": {},
    "hat_b/otomatik": {
-    "C2": 10000,
     "C3": 10000
    },
    "hat_b/supheli_etiketli": [],

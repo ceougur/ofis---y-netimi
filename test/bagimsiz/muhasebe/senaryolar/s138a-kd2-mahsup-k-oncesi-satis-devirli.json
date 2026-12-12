@@ -40,16 +40,33 @@
  "dil": "muhasebe-kahin/1",
  "elle": {
   "A": {
-   "af": [],
+   "af": [
+    {
+     "fatura": "S3",
+     "kalan": 10000,
+     "tarih": "2026-12-01",
+     "vade": "2026-12-15"
+    },
+    {
+     "fatura": "A2",
+     "kalan": -15000,
+     "tarih": "2027-01-08",
+     "vade": "2027-02-28"
+    }
+   ],
+   "ak/0/k": "fatura:A2",
    "ak/0/kalan": -5000,
-   "ak/0/vade": "2026-12-10",
-   "devir/acilis/acik_kalemler/0/k": "fatura:S1",
-   "devir/acilis/acik_kalemler/0/kalan": 15000,
-   "devir/acilis/cariler/C3/acilis": -5000,
+   "ak/0/vade": "2027-02-28",
+   "devir/acilis/acik_kalemler/0/k": "fatura:S3",
+   "devir/acilis/acik_kalemler/0/kalan": 10000,
+   "devir/acilis/cariler/C3/acilis": 0,
+   "devir/s19_devir": [],
    "devir/yeni_acilis/120|C3": 10000,
    "g1/gecikmis": 10000,
    "g2/gecikmis": 0,
-   "redler": []
+   "redler": [
+    "MAHSUP_ACIK_ASIMI"
+   ]
   }
  },
  "kapsam": [

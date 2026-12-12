@@ -56,7 +56,14 @@
     }
    ],
    "raporlar": {
-    "af": [],
+    "af": [
+     {
+      "fatura": "A2",
+      "kalan": -15000,
+      "tarih": "2027-01-08",
+      "vade": "2027-01-08"
+     }
+    ],
     "ak1": [
      {
       "k": "fatura:A2",
@@ -68,11 +75,11 @@
     ],
     "ak2": [
      {
-      "k": "devir_net:C3",
+      "k": "fatura:A2",
       "kalan": -15000,
-      "tarih": "2026-12-10",
-      "tur": "devir_net",
-      "vade": "2026-12-10"
+      "tarih": "2027-01-08",
+      "tur": "fatura",
+      "vade": "2027-01-08"
      }
     ],
     "devir": {
@@ -82,50 +89,11 @@
        "519": 40000,
        "590": -40000
       },
-      "acik_kalemler": [
-       {
-        "belge_tarihi": "2026-11-05",
-        "cari": "C3",
-        "k": "fatura:S1",
-        "kalan": 15000,
-        "tur": "fatura",
-        "vade": "2026-11-30"
-       }
-      ],
-      "cariler": {
-       "C3": {
-        "acilis": -15000,
-        "bakiye": 0
-       }
-      },
+      "acik_kalemler": [],
+      "cariler": {},
       "eksi_stok": [],
-      "ekstre": {
-       "C3": {
-        "Devir Bakiyesi": -15000,
-        "acik_kalemler": 1,
-        "satirlar": [
-         {
-          "aciklama": "Devir Bakiyesi",
-          "alacak": 15000,
-          "bakiye": -15000,
-          "borc": 0,
-          "tarih": "2027-01-01",
-          "vade": null
-         },
-         {
-          "aciklama": "Devir: S1 (2026-11-05)",
-          "alacak": 0,
-          "bakiye": 0,
-          "borc": 15000,
-          "tarih": "2027-01-01",
-          "vade": "2026-11-30"
-         }
-        ]
-       }
-      },
-      "ekstre_cariler": [
-       "C3"
-      ],
+      "ekstre": {},
+      "ekstre_cariler": [],
       "kartlar": {},
       "stok": {},
       "supheli": {}
@@ -163,9 +131,7 @@
       "onceki_yil": {},
       "sonuc": 40000
      },
-     "s19_devir": [
-      "k4"
-     ],
+     "s19_devir": [],
      "secenek": "sadece_bakiye",
      "yeni_acilis": {
       "102.B1": 40000,
@@ -180,7 +146,14 @@
      "tarih": "2027-01-20"
     }
    },
-   "redler": []
+   "redler": [
+    {
+     "kod": "MAHSUP_ACIK_ASIMI",
+     "neden": "15000 > S1 açığı 0 (Mahsup Et girildiği an)",
+     "olay": 4,
+     "tur": "mahsup"
+    }
+   ]
   }
  },
  "dil": "muhasebe-kahin/1"

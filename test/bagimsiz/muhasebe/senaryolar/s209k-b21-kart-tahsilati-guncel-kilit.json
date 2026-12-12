@@ -1,0 +1,192 @@
+{
+ "aciklama": "Bakım 21 İ21-6 (kb2-6 = B): kart tahsilatı bağı da GÜNCEL kilitle — kilit kapanış gününü kapsayıp bağdan önce kalınca bağ kapanışı geri almaz.",
+ "ad": "s209k-b21-kart-tahsilati-guncel-kilit",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "aka": [
+    {
+     "k": "tahsilat:KP",
+     "kalan": -15000,
+     "tarih": "2027-01-12",
+     "tur": "tahsilat",
+     "vade": "2027-01-12"
+    }
+   ],
+   "akb": [
+    {
+     "k": "tahsilat:KT",
+     "kalan": -15000,
+     "tarih": "2027-02-05",
+     "tur": "tahsilat",
+     "vade": "2027-02-05"
+    }
+   ],
+   "g/gecikmis": 0,
+   "mz/satirlar/120|C1/bakiye": -15000,
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "kb2-6 = B",
+  "BAŞ MİMAR 12.12",
+  "M1e",
+  "karar (2)",
+  "karar (3)"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "tarih": "2026-12-31",
+   "tur": "donem_kilitle"
+  },
+  {
+   "K": 0,
+   "M": 30000,
+   "cari": "C1",
+   "id": "SKF",
+   "tarih": "2027-01-03",
+   "tur": "satis_faturasi"
+  },
+  {
+   "cari": "C1",
+   "fatura": "SKF",
+   "id": "KS",
+   "kaynak": "fatura",
+   "taksitler": [
+    {
+     "tutar": 15000,
+     "vade": "2027-01-20"
+    },
+    {
+     "tutar": 15000,
+     "vade": "2027-02-20"
+    }
+   ],
+   "tarih": "2027-01-03",
+   "toplam": 30000,
+   "tur": "taksit_karti"
+  },
+  {
+   "banka": "B1",
+   "cari": "C1",
+   "id": "KP",
+   "tarih": "2027-01-12",
+   "tur": "tahsilat",
+   "tutar": 15000,
+   "yol": "havale"
+  },
+  {
+   "banka": "B1",
+   "cari": "C1",
+   "id": "KT",
+   "taksit_karti": "KS",
+   "tarih": "2027-02-05",
+   "tur": "tahsilat",
+   "tutar": 30000,
+   "yol": "havale"
+  },
+  {
+   "ad": "aka",
+   "cari": "C1",
+   "rapor": "acik_kalemler",
+   "tarih": "2027-02-10",
+   "tur": "rapor"
+  },
+  {
+   "tarih": "2027-01-31",
+   "tur": "donem_kilitle"
+  },
+  {
+   "ad": "akb",
+   "cari": "C1",
+   "rapor": "acik_kalemler",
+   "tarih": "2027-02-10",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2027-02-10",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mz",
+   "bas": "2027-01-01",
+   "rapor": "mizan",
+   "son": "2027-02-28",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

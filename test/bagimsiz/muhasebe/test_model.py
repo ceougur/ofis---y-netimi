@@ -1645,10 +1645,13 @@ class BakimKD2(unittest.TestCase):
     def test_ST21_bakiyesi_sifir_carinin_ayrilmis_kalemleri_devir_satirinda(self):
         # S-T2-1 × M12 — K-D 3: S-T5-1 = A (KULLANICI KARARI 27.11 20:12; README KD3-5; K-D 2'de kâhin burada SUSUYORDU): Kasım satışı 400 Aralık'ta bağsız tahsilatla
         # kapandı (K'de bakiye 0); Ocak alışıyla K öncesi satış 150 mahsup → açık satış kalemi 150 taşınır, avans 150 NET DEVİR SATIRINDA (Devir Bakiyesi alacak 150); bakiye 0
+        # bakım 21 (README İ21-7, S-KSEML-1 = A): eski sıra (bağsız tahsilat ÖNCE yazılmış) artık RET → sınıfı korumak için S-K3-1 = A sırası: Mahsup Et ÖNCE (S1 400 açık → kabul),
+        # 10.12 bağsız tahsilat SONRA (geriye tarihli); kuyruk tarih sırasıyla oynatıldığından sayılar aynı (yalnız yazılış sırası değişti)
         m, r = self.model([o("satis_faturasi", "2026-11-05", id="S1", cari="C3", M=40000, K=0, vade="2026-11-30"),
-                           o("tahsilat", "2026-12-10", cari="C3", yol="nakit", tutar=40000),
                            o("alis_faturasi", "2027-01-08", id="A2", cari="C3", fatura_turu="gider", gider_turu="genel", M=15000, K=0),
-                           o("mahsup", "2027-01-12", fatura1="S1", fatura2="A2", tutar=15000), o("devir", K="2026-12-31", secenek="sadece_bakiye", ad="d")])
+                           o("mahsup", "2027-01-12", fatura1="S1", fatura2="A2", tutar=15000),
+                           o("tahsilat", "2026-12-10", cari="C3", yol="nakit", tutar=40000), o("devir", K="2026-12-31", secenek="sadece_bakiye", ad="d")])
+        self.assertEqual(r["redler"], [])
         a = r["raporlar"]["d"]["acilis"]
         self.assertEqual((a["cariler"]["C3"], [(x["k"], x["kalan"]) for x in a["acik_kalemler"]], a["ekstre"]["C3"]["Devir Bakiyesi"]),
                          ({"bakiye": 0, "acilis": -15000}, [("fatura:S1", 15000)], -15000))
@@ -1771,16 +1774,19 @@ class BakimKD3(unittest.TestCase):
     def test_KD3_rastgele_tohum_ekleri(self):
         # KD3-15: rastgele tohum S-T2-1 ekleriyle (C6 bakiyesi 0 — S-T5-1; C7 bakiyeli), düşük yoğunluk: red yok, değişmezler, devirsiz eşle son bilanço ve gecikmiş aynı;
         # ayırma gerçekten oluşuyor (C6'nın açık satış kalemi 15000, avans net satırda; C7'nin satış kalemi 10000)
+        # bakım 21 (README İ21-7, S-KSEML-1 = A; ELLE): üreticinin iki eki Mahsup Et'i bağsız tahsilattan SONRA girer → C6: ST21S1 400 − ST21T1 400 = açık 0 < 150 → RET;
+        # C7: ST21S2 500 − ST21T2 450 = açık 50 < 100 → RET. K'de C6 bakiyesi 0, açık kalemi yok (devirde yok); C7 ST21S2 50 açık kalem, bakiye 50, net satır yok. Ayırma
+        # (S-T5-1) bu tohumda artık OLUŞMAZ — sınıf elle s136 / s137 ve test_ST21_… (S-K3-1 sırası) ile sınanır. Üretici bu bakıma girmez (§4)
         s = U.uret(U.KD3_TOHUMLAR[0], yogunluk=1)
         r = M.kos(s)
-        self.assertEqual([x["kod"] for x in r["redler"]], [])
+        self.assertEqual([x["kod"] for x in r["redler"]], ["MAHSUP_ACIK_ASIMI", "MAHSUP_ACIK_ASIMI"])
         self.assertTrue(M.tumu_tuttu(r["degismezler"]), r["degismezler"])
         self.assertTrue(M.tumu_tuttu(r["devirler"][0]["degismezler"]), r["devirler"][0]["degismezler"])
         a = r["raporlar"]["devir"]["acilis"]
-        self.assertEqual(sorted((x["cari"], x["k"], x["kalan"]) for x in a["acik_kalemler"] if x["cari"] in ("C6", "C7")),
-                         [("C6", "fatura:ST21S1", 15000), ("C7", "fatura:ST21S2", 10000)])
-        self.assertEqual((a["cariler"]["C6"], a["cariler"]["C7"]), ({"bakiye": 0, "acilis": -15000}, {"bakiye": 5000, "acilis": -5000}))
+        self.assertEqual(sorted((x["cari"], x["k"], x["kalan"]) for x in a["acik_kalemler"] if x["cari"] in ("C6", "C7")), [("C7", "fatura:ST21S2", 5000)])
+        self.assertEqual((a["cariler"].get("C6"), a["cariler"]["C7"]), (None, {"bakiye": 5000, "acilis": 0}))
         r2 = M.kos(U.devirsiz(s))
+        self.assertEqual([x["kod"] for x in r2["redler"]], ["MAHSUP_ACIK_ASIMI", "MAHSUP_ACIK_ASIMI"])
         self.assertEqual(r["raporlar"]["bil_yeni"]["aktif"], r2["raporlar"]["bil_yeni"]["aktif"])
         self.assertEqual(r["raporlar"]["gec_ocak"], r2["raporlar"]["gec_ocak"])
         self.assertEqual(r["raporlar"]["gec_son"], r2["raporlar"]["gec_son"])
@@ -2129,6 +2135,13 @@ class BakimB16(unittest.TestCase):
         # Mahsup Et; red yok, değişmezler, devirsiz eşle son bilanço ve gecikmiş aynı; C8'in gecikmişi İKİ OKUMA → susma kaydı
         s = U.uret(U.B16_TOHUMLAR[0], yogunluk=1)
         self.assertEqual(sum(1 for x in s["olaylar"] if x["tur"] == "kdv_mahsup" and x.get("ay") == "2026-04"), 0)
+        # bakım 21 (README İ21-7 × KD3-17 (iv)): C8'in Mahsup Et'inde (B16S2 ↔ B16A1 150) karşı belge B16A1 devirli Açık Faturalar'da 0 (devir TYK net kalanıyla taşır —
+        # B16S1 400 ↔ B16A1 150), devirsizde 150 (yalnız karşı yönlü fatura, ödeme yok) → S-KSEML-1 = A'nın açık ölçüsü RET / KABUL'de iki okuma → kâhin SUSAR (dişi: susmayan kod
+        # devirli RET verir). Tohumun öbür sınıfları (İ16-3 Sırayla Mahsup Et) için o Mahsup Et çıkarılarak AYNI denetimler
+        with self.assertRaises(AssertionError) as cm:
+            M.kos(s)
+        self.assertIn("İ21-7 × KD3-AF", str(cm.exception))
+        s = dict(s, olaylar=[x for x in s["olaylar"] if x.get("id") != "B16M1"])
         r = M.kos(s)
         self.assertEqual([x["kod"] for x in r["redler"]], [])
         self.assertTrue(M.tumu_tuttu(r["degismezler"]), r["degismezler"])
@@ -2162,6 +2175,7 @@ class BakimB16(unittest.TestCase):
 
     def test_B16_devirli_mahsup_kismen_acik_belge_susar(self):
         # İ16-13: devirli dosyada arşivdeki alış K'de KISMEN açık (S1 100 < A1 150 → A1'in 50'si açık) ve Mahsup Et tutarı K kalanından büyük — kâhin kurmadı → SUS
+        # bakım 21: SUS artık Mahsup Et girilirken İ21-7 × KD3-AF ile (devirli Açık Faturalar A1 50 → RET, devirsiz A1 150 → KABUL; iki okuma) — sonuç yine SUS
         with self.assertRaises(AssertionError):
             M.kos(senaryo([o("satis_faturasi", "2026-12-05", id="S1", cari="C1", M=10000, K=0, vade="2026-12-20"),
                            o("alis_faturasi", "2026-12-10", id="A1", cari="C1", fatura_turu="gider", gider_turu="genel", M=15000, K=0),
