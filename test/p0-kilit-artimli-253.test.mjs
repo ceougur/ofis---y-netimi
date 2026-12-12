@@ -386,7 +386,8 @@ describe("2.5.3 P0 (B 268) — Dönem Kilidi değişiminde yalnız durumu deği�
         const ids = await kurSenaryo(api);
         const isaret = () => store.get("SELECT value FROM settings WHERE key = 'invoices.relockBond'")?.value ?? null;
         const p = app.context.plans;
-        const asil = { shrinkPlan: p.shrinkPlan, growForInvoice: p.growForInvoice };
+        // 2.5.3 P1: kilit kalkınca kart iadenin kesim kaydından da küçülür (shrinkListed) — kart yazımı üç yoldan.
+        const asil = { shrinkPlan: p.shrinkPlan, growForInvoice: p.growForInvoice, shrinkListed: p.shrinkListed };
         // Kilit değişimi: ikinci kart yazımında düşer.
         let n = 0;
         const boz = fn => (...args) => {
@@ -397,6 +398,7 @@ describe("2.5.3 P0 (B 268) — Dönem Kilidi değişiminde yalnız durumu deği�
         const once = { ham: ham(store), isaret: isaret(), kilit: store.get("SELECT value FROM settings WHERE key = 'ledger.lockedUntil'")?.value };
         p.shrinkPlan = boz(asil.shrinkPlan);
         p.growForInvoice = boz(asil.growForInvoice);
+        p.shrinkListed = boz(asil.shrinkListed);
         const res = await api.put("/api/admin/period-lock", { lockedUntil: "2026-11-30", force: true });
         Object.assign(p, asil);
         t.diagnostic(`kesilen kilit değişimi: ${res.status} ${JSON.stringify(res.data).slice(0, 160)} · yazım denemesi ${n}`);
@@ -413,6 +415,7 @@ describe("2.5.3 P0 (B 268) — Dönem Kilidi değişiminde yalnız durumu deği�
         n = 0;
         p.shrinkPlan = boz(asil.shrinkPlan);
         p.growForInvoice = boz(asil.growForInvoice);
+        p.shrinkListed = boz(asil.shrinkListed);
         assert.throws(() => app.context.invoices.relockOwnCards(null, {}), /yarıda kesilme/);
         Object.assign(p, asil);
         assert.equal(ham(store), once2.ham, "kesilen açılış kurması kartlara hiçbir şey yazmadı");
@@ -473,14 +476,18 @@ describe("2.5.3 P0 (B 268) — Dönem Kilidi değişiminde yalnız durumu deği�
     }
   });
 
-  it(`(4) tohumlu rastgele eşdeğerlik (B 159): ${TOHUMLAR.length} tohum × ${ISLEM} işlem — her adımdan sonra artımlı = baştan kurma; ilk tohum 2.5.2'nin gerçek koduyla`, { timeout: 1_800_000 }, async t => {
+  it(`(4) tohumlu rastgele eşdeğerlik (B 159): ${TOHUMLAR.length} tohum × ${ISLEM} işlem — her adımdan sonra artımlı = baştan kurma; ilk tohum 2.5.2'nin gerçek koduyla (para sayıları — P1)`, { timeout: 1_800_000 }, async t => {
     for (const [index, seed] of TOHUMLAR.entries()) {
       const yeni = await rastgele(CURRENT, seed, t);
       assert.ok(yeni.sayac.kilit >= 5, `tohum ${seed}: en az 5 kilit değişimi (${yeni.sayac.kilit})`);
       if (index === 0 && tagCommit(TABAN)) {
         const taban = await rastgele(TABAN, seed, t, { kahin: false });
         assert.deepEqual(yeni.sayac.durumlar, taban.sayac.durumlar, `tohum ${seed}: istek sonuçları 2.5.2 ile aynı`);
-        assert.deepEqual(yeni.son, taban.son, `tohum ${seed}: son durum (kartlar, ödenen, kalan, açık, bakiye, gecikmiş) 2.5.2 (${TABAN}) ile aynı`);
+        // 2.5.3 P1 (S-DKUD4586E-1 öneri A, S-FARK251-1 = B — BM-SORU-40 / BM-SORU-42): kilitten sonra yazılmış iadenin kestiği taksit artık KAYITTAN (2.5.1'deki gibi) — kartın taksitleri,
+        // Toplam'ı ve gecikmiş borç bu ailede 2.5.2'den BİLEREK farklı olabilir (2.5.1 karşılaştırması: test/p1-v251-karsilastirma-253.test.mjs; fark testinin 22 tohumu ana oturumda). Para
+        // sayıları (faturanın açığı, cari bakiye) ve istek sonuçları 2.5.2 ile AYNI kalır.
+        const para = son => Object.fromEntries(Object.entries(son || {}).map(([key, value]) => [key, key.startsWith("F") ? { acik: value.acik } : { bakiye: value.bakiye }]));
+        assert.deepEqual(para(yeni.son), para(taban.son), `tohum ${seed}: son durum (faturanın açığı, bakiye) 2.5.2 (${TABAN}) ile aynı`);
       }
     }
   });
