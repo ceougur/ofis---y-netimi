@@ -327,18 +327,23 @@ describe("2.5.2 KDV-7 — DÜŞÜK (1) yıl sonu: 31.12.2026 Aralık mahsuplu, K
   });
   after(() => h?.close());
 
-  it("31.12: Bu Yıl (2026) 700, not 'Ocak 2027: 500,00 TL (Kasım 2026)'; Ocak 2027 raporu 0 / 500 / 0 = ön izleme; 01.01.2027 Bu Yıl (2027) 500 + özet satırı (Kasım 2026)", async () => {
+  // 2.5.3 P2 (KB2-1 = A: yılın düşülmemiş azalışı sonraki yılın Aralık dışı mahsubuna KATILMAZ — Kasım 2026'nın azalışı Aralık 2026 fişi yeniden yapılarak 2026'da
+  // düşülür; Aralık 'güncel değil', KDV Özeti'nde bugünkü hesaptan — S-M1K3-1 = A). Önce: Bu Yıl (2026) 700 + 'Düşülecek Ay: Ocak 2027 500 (Kasım 2026)' notu, Ocak 2027
+  // 500, Bu Yıl (2027) 500 + özet satırı; sonra: Bu Yıl (2026) 1.200 = 391 − 191 (Aralık 700), not yok, Ocak 2027 0 / 0 / 0, Bu Yıl (2027) 0, özet satırı yok.
+  it("31.12: Bu Yıl (2026) 1.200 = 391 − 191 (Aralık 'güncel değil' — KB2-1 = A), 'Düşülecek Ay' notu yok; Ocak 2027 raporu 0 / 0 / 0 = ön izleme; 01.01.2027 Bu Yıl (2027) 0, özet satırı yok", async () => {
     const year = await h.report("001", { preset: "thisYear" }, "Bu Yıl 2026 (31.12)");
-    assert.deepEqual([year.h391, year.h191, ...year.three], [120000, 0, 0, 70000, 0], "Bu Yıl 2026 Ödenecek 700 (fişler); 391 − 191 = 1.200");
-    assert.ok(String(year.summary[LATER]).startsWith("Ocak 2027: 500,00 TL (Kasım 2026) "), `yıl sonu notu ${JSON.stringify(year.data.summary)}`);
+    assert.deepEqual([year.h391, year.h191, ...year.three], [120000, 0, 0, 120000, 0], `Bu Yıl 2026 Ödenecek 1.200 = Kasım 500 (fiş) + Aralık 700 (bugünkü hesap; önce 700 = fişler) ${JSON.stringify(year.data.summary)}`);
+    balanced(year, "Bu Yıl 2026 (31.12)");
+    assert.ok(!(LATER in year.summary), `yıl sonu 'Düşülecek Ay' notu yok (önce 'Ocak 2027: 500,00 TL (Kasım 2026)') ${JSON.stringify(year.data.summary)}`);
+    assert.ok(String(year.summary["Mahsuptan Sonra Değişen Ay"] || "").includes("Aralık 2026 (mahsup fişi güncel değil"), `Aralık 'güncel değil' notu ${JSON.stringify(year.data.summary)}`);
     const jan = await h.report("001", monthRange("2027-01"), "Ocak 2027");
     assert.deepEqual(jan.three, (await h.preview("001", "2027-01")).three, "Ocak 2027 raporu = ön izleme");
-    assert.deepEqual(jan.three, [0, 50000, 0], "Ocak 2027 0 / 500 / 0");
+    assert.deepEqual(jan.three, [0, 0, 0], "Ocak 2027 0 / 0 / 0 (önce 0 / 500 / 0 — azalış yılı geçmez)");
     h.ctx.server.clock.set("2027-01-01T09:00:00+03:00");
     const next = await h.report("001", { preset: "thisYear" }, "Bu Yıl 2027 (01.01)");
-    assert.deepEqual(next.three, [0, 50000, 0], "Bu Yıl 2027: Ocak 500");
-    assert.deepEqual(next.reduction, [[`${R} (Kasım 2026)`, "500,00 TL"]], "aralık öncesinden gelen azalış özette");
-    balanced(next, "Bu Yıl 2027", 50000);
+    assert.deepEqual(next.three, [0, 0, 0], "Bu Yıl 2027: 0 (önce Ocak 500)");
+    assert.deepEqual(next.reduction, [], "aralık öncesinden gelen azalış satırı yok (önce '(Kasım 2026)' 500)");
+    balanced(next, "Bu Yıl 2027");
   });
 });
 
@@ -580,7 +585,10 @@ describe("2.5.2 KDV-7 tur 2 — S-KDV7-1 = B yıl dönümü: Aralık 2026 kayıt
   });
   after(() => h?.close());
 
-  it("Aralık 0 / 0 / 0 (taban 500); Ocak 2027 0 / 200 / 0 = fiş, not yok; Şubat 2027 0 / 500 / 0 = ön izleme; Bu Yıl (2027) 700 (taban 200); 2026 yılı 900 = 2026 fişleri; Tüm Zamanlar 1.600 (DEĞİŞMEDİ)", async () => {
+  // 2.5.3 P2 (KB2-1 = A: Ekim 2026'nın düşülmemiş azalışı 2027'nin Aralık dışı mahsubuna KATILMAZ; 2026'nın son fişi (Kasım — Aralık mahsupsuz ve hareketsiz) yeniden yapılarak
+  // 2026'da düşülür → Kasım 'güncel değil', KDV Özeti'nde bugünkü hesaptan 900 — S-M1K3-1 = A). Önce: Şubat 2027 500 + özet satırı (Ekim 2026), Bu Yıl (2027) 700, 2026 yılı 900;
+  // sonra: Şubat 2027 0 / 0 / 0 (satır yok), Bu Yıl (2027) 200, 2026 yılı 1.400; Tüm Zamanlar 1.600 ve mizan AYNEN.
+  it("Aralık 0 / 0 / 0; Ocak 2027 0 / 200 / 0 = fiş, not yok; Şubat 2027 0 / 0 / 0 = ön izleme (KB2-1 = A); Bu Yıl (2027) 200; 2026 yılı 1.400 (Kasım 'güncel değil'); Tüm Zamanlar 1.600 (DEĞİŞMEDİ)", async () => {
     assert.deepEqual(["2026-10", "2026-11", "2027-01"].map(m => fis[m]), [[0, 50000, 0], [0, 40000, 0], [0, 20000, 0]], "fişler Ekim 500, Kasım 400, Ocak 200");
     const dec = await h.report("001", monthRange("2026-12"), "Y1 Aralık");
     assert.deepEqual(dec.three, [0, 0, 0], `Y1 Aralık (kayıtsız; sonrasında Ocak 2027 fişi) 0 / 0 / 0 ${JSON.stringify(dec.data.summary)}`);
@@ -589,14 +597,16 @@ describe("2.5.2 KDV-7 tur 2 — S-KDV7-1 = B yıl dönümü: Aralık 2026 kayıt
     noChainNotes(jan, "Y1 Ocak 2027");
     const feb = await h.report("001", monthRange("2027-02"), "Y1 Şubat 2027");
     const p = await h.preview("001", "2027-02");
-    assert.deepEqual([feb.three, p.three], [[0, 50000, 0], [0, 50000, 0]], "Y1 Şubat 2027 raporu = ön izleme 500");
-    assert.deepEqual(feb.reduction, [[`${R} (Ekim 2026)`, "500,00 TL"]], "Y1 Şubat 2027 özet satırı (Ekim 2026)");
+    assert.deepEqual([feb.three, p.three], [[0, 0, 0], [0, 0, 0]], "Y1 Şubat 2027 raporu = ön izleme 0 (önce 500 — azalış yılı geçmez)");
+    assert.deepEqual(feb.reduction, [], "Y1 Şubat 2027 özet satırı yok (önce '(Ekim 2026)' 500)");
     const year = await h.report("001", { preset: "thisYear" }, "Y1 Bu Yıl (2027)");
-    assert.deepEqual([year.h391, year.h191, ...year.three], [20000, 0, 0, 70000, 0], `Y1 Bu Yıl (2027) Ödenecek 700 = Ocak 200 + Şubat 500 ${JSON.stringify(year.data.summary)}`);
-    balanced(year, "Y1 Bu Yıl (2027)", 50000);
+    assert.deepEqual([year.h391, year.h191, ...year.three], [20000, 0, 0, 20000, 0], `Y1 Bu Yıl (2027) Ödenecek 200 = Ocak 200 (önce 700) ${JSON.stringify(year.data.summary)}`);
+    balanced(year, "Y1 Bu Yıl (2027)");
     noChainNotes(year, "Y1 Bu Yıl (2027)");
     const y2026 = await h.report("001", { from: "2026-01-01", to: "2026-12-31" }, "Y1 2026 yılı");
-    assert.deepEqual(y2026.three, [0, 90000, 0], "Y1 2026 yılı Ödenecek 900 = Ekim 500 + Kasım 400 (fişler)");
+    assert.deepEqual([y2026.h391, y2026.h191, ...y2026.three], [140000, 0, 0, 140000, 0], `Y1 2026 yılı Ödenecek 1.400 = Ekim 500 (fiş) + Kasım 900 (bugünkü hesap; önce 900 = fişler) ${JSON.stringify(y2026.data.summary)}`);
+    balanced(y2026, "Y1 2026 yılı");
+    assert.ok(String(y2026.summary["Mahsuptan Sonra Değişen Ay"] || "").includes("Kasım 2026 (mahsup fişi güncel değil"), `Kasım 'güncel değil' notu ${JSON.stringify(y2026.data.summary)}`);
     noChainNotes(y2026, "Y1 2026 yılı");
     const all = await h.report("001", { preset: "all" }, "Y1 Tüm Zamanlar");
     assert.deepEqual([all.h391, all.h191, ...all.three], [160000, 0, 0, 160000, 0], "Y1 Tüm Zamanlar 1.600 = 391 − 191");

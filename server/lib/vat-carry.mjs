@@ -81,15 +81,20 @@ function apply(state, month, delta) {
  * [{ month, inMinor, … }] (sıra önemsiz). Dönüş:
  *  - steps: Map ay → { delta, before (fişten önceki taşıma: singleMinor, prev [{ period, minor }], prevMinor, carriedMinor), prevTaken [{ period, minor > 0 }],
  *           redo (fiş yeniden yapılmalı: Aralık fişinden sonra önceki yılın azalışı kaldı ya da — yıl devredilecek yıl ya da sonrasıysa (closingYear) ve sonraki yılın Aralık fişi
- *           yokken — kendi yılının azalışı kaldı; daha eski yılın artığını sonraki yılın Aralık mahsubu düşer (KB2-5 = A), o yılın Aralık fişi işaretlenmez) }
- * closingYear: devredilecek yıl (liste: bugünün yılı − 1); verilmezse her yıl.
+ *           yokken — kendi yılının azalışı kaldı; daha eski yılın artığını sonraki yılın Aralık mahsubu düşer (KB2-5 = A), o yılın Aralık fişi işaretlenmez. Devredilecek yılın
+ *           (closingYear — bitmiş yıl) Aralık'ı mahsupsuz ve hareketsizse yılın SON fişi aynı kuralla işaretlenir — devir ön denetiminin yeniden yapılacak mahsubuyla aynı fiş) }
+ * closingYear: devredilecek yıl (liste: bugünün yılı − 1); verilmezse her yıl. busyMonths: KDV hareketi (391 ya da 191) olan aylar — devredilecek yılın son fişinden sonra mahsupsuz
+ * hareketli ay varsa azalışı o ayın mahsubu düşer, son fiş işaretlenmez (ön denetimin 'mahsup yapılmamış ay' maddesi).
  *  - at(month): ayın mahsubundan ÖNCEKİ taşıma (o aydan önceki etkin fişlerle; ön izleme ve mahsupsuz ay)
  *  - leftover(year, { until }): ay sonu ≤ until olan fişlerden sonra, 'year' yılının işinde düşülmemiş kalan azalışlar — { own, prev, old } her biri [{ month, minor < 0 }]
  */
-export function vatCarryWalk(inputOf, offsets = [], { closingYear = null } = {}) {
+export function vatCarryWalk(inputOf, offsets = [], { closingYear = null, busyMonths = [] } = {}) {
   const list = offsets.filter(item => MONTH.test(String(item.month))).map(item => ({ ...item, month: String(item.month) })).sort(byMonth);
   const delta = item => (Number(inputOf(item.month)) || 0) - (Number(item.inMinor) || 0);
   const decYears = new Set(list.filter(item => isDecember(item.month)).map(item => yearOf(item.month)));
+  const offsetMonths = new Set(list.map(item => item.month));
+  const lastOfYear = item => !list.some(other => other.month > item.month && yearOf(other.month) === yearOf(item.month));
+  const busyAfter = item => busyMonths.some(month => MONTH.test(String(month)) && month > item.month && yearOf(month) === yearOf(item.month) && !offsetMonths.has(month));
   const steps = new Map();
   const run = (stop, until = null) => {
     const state = createState();
@@ -102,7 +107,8 @@ export function vatCarryWalk(inputOf, offsets = [], { closingYear = null } = {})
       const prevTaken = apply(state, item.month, d);
       if (!stop && !until) {
         const remainPrev = isDecember(item.month) && state.items.some(left => isPrev(state, left));
-        const remainOwn = isDecember(item.month) && (closingYear === null || state.year >= closingYear) && !decYears.has(state.year + 1) && state.items.some(left => left.origin === state.year);
+        const closingLast = closingYear !== null && state.year === closingYear && lastOfYear(item) && !busyAfter(item);
+        const remainOwn = (isDecember(item.month) || closingLast) && (closingYear === null || state.year >= closingYear) && !decYears.has(state.year + 1) && state.items.some(left => left.origin === state.year);
         steps.set(item.month, { delta: d, before, prevTaken, redo: remainPrev || remainOwn });
       }
     }

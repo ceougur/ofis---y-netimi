@@ -277,38 +277,47 @@ describe("2.5.1 M1 küçük tur 8 — yıl dönümü (Aralık azalışı Ocak'ta
   });
   after(() => h?.close());
 
-  it("001 yıl dönümü: Ocak 2027 kayıtsız 0 / 200 / 0 = ön izleme, satır '(Aralık 2026)'; Kasım 2026 – Ocak 2027 1.200 = 391 − 191; Şubat 2027 (Bu Ay) Mahsup Edilmemiş Ay notuyla", async () => {
+  // 2.5.3 P2 (KB2-1 = A: yılın düşülmemiş azalışı sonraki yılın Aralık dışı mahsubuna KATILMAZ — S-DKM1-1 = A'nın 'azalma 2027 Ocak'ta' kısmını değiştirir; Aralık 2026'nın
+  // azalışı Aralık fişi yeniden yapılarak 2026'da düşülür → Aralık 'güncel değil', KDV Özeti'nde bugünkü hesaptan — S-M1K3-1 = A). Önce: Ocak 2027 0 / 200 / 0 + satır
+  // '(Aralık 2026)', Şubat 'Mahsup Edilmemiş Ay: Ocak 2027', 2026 yılı 1.000; sonra: Ocak 2027 0 / 0 / 0 (satır yok), not yok, 2026 yılı 1.200; Kasım–Ocak 1.200 AYNEN.
+  it("001 yıl dönümü: Ocak 2027 kayıtsız 0 / 0 / 0 = ön izleme, satır yok (KB2-1 = A); Kasım 2026 – Ocak 2027 1.200 = 391 − 191; Şubat 2027 (Bu Ay) notsuz; 2026 yılı 1.200 (Aralık 'güncel değil')", async () => {
     assert.deepEqual(await h.offset("001", "2026-11"), [0, 60000, 0], "Kasım fişi 600");
     assert.deepEqual(await h.offset("001", "2026-12"), [0, 40000, 0], "Aralık fişi 400");
     await h.cancel("001", ids.d);
     const preview = await h.preview("001", "2027-01");
-    assert.deepEqual(preview, [0, 20000, 0], "Ocak 2027 ön izlemesi 200 (DEĞİŞMEDİ)");
+    assert.deepEqual(preview, [0, 0, 0], "Ocak 2027 ön izlemesi 0 (önce 200 — azalış yılı geçmez)");
     const jan = await h.report("001", monthRange("2027-01"), "Ocak 2027");
-    assert.deepEqual(jan.three, preview, `Ocak 2027 raporu = ön izleme (taban 0 / 0 / 0) ${JSON.stringify(jan.data.summary)}`);
-    assert.deepEqual(jan.reduction, [[`${R} (Aralık 2026)`, "200,00 TL"]], "yılıyla ay adı");
+    assert.deepEqual(jan.three, preview, `Ocak 2027 raporu = ön izleme ${JSON.stringify(jan.data.summary)}`);
+    assert.deepEqual(jan.reduction, [], "Ocak 2027 özet satırı yok (önce '(Aralık 2026)' 200)");
     const span = await h.report("001", { from: "2026-11-01", to: "2027-01-31" }, "Kasım–Ocak");
-    assert.deepEqual([span.h391, span.h191, ...span.three], [160000, 40000, 0, 120000, 0], "Kasım 2026 – Ocak 2027: 1.200 = 391 1.600 − 191 400 (taban 1.000)");
+    assert.deepEqual([span.h391, span.h191, ...span.three], [160000, 40000, 0, 120000, 0], "Kasım 2026 – Ocak 2027: 1.200 = 391 1.600 − 191 400 (DEĞİŞMEDİ)");
     balanced(span, "Kasım–Ocak");
-    assert.deepEqual(span.lines.filter(line => line[0] === "Ocak 2027"), [["Ocak 2027", `${R} (Aralık 2026)`, 20000], ["Ocak 2027", "Ödenecek KDV", 20000]], "Ocak 2027 satırları");
+    assert.deepEqual(span.lines.filter(line => line[0] === "Aralık 2026"), [["Aralık 2026", "Ödenecek KDV", 60000]], "Aralık 2026 satırı bugünkü hesaptan 600 (önce fişten 400)");
+    assert.ok(!span.lines.some(line => line[0] === "Ocak 2027" && line[1].startsWith(R)), "Ocak 2027'de azalış satırı yok (önce '(Aralık 2026)' 200)");
+    assert.ok(String(span.summary[CHANGED] || "").includes("Aralık 2026 (mahsup fişi güncel değil"), `Aralık 'güncel değil' notu ${JSON.stringify(span.data.summary)}`);
     const feb = await h.report("001", { preset: "thisMonth" }, "Şubat 2027");
     assert.deepEqual(feb.three, [0, 0, 0], "Şubat 2027 0");
-    assert.ok(String(feb.summary[PENDING] || "").startsWith("Ocak 2027 ("), `Mahsup Edilmemiş Ay: Ocak 2027 (${feb.summary[PENDING]})`);
+    assert.ok(!(PENDING in feb.summary), `Ocak 2027 hareketsiz ve taşınan azalış yok — 'Mahsup Edilmemiş Ay' notu yok (önce 'Ocak 2027') ${JSON.stringify(feb.data.summary)}`);
     const year26 = await h.report("001", { from: "2026-01-01", to: "2026-12-31" }, "2026");
-    assert.deepEqual(year26.three, [0, 100000, 0], "2026 yılı 1.000 (S-DKM1-1 = A: Aralık fişten, azalma 2027 Ocak'ta)");
+    assert.deepEqual(year26.three, [0, 120000, 0], "2026 yılı 1.200 = Kasım 600 + Aralık 600 (önce 1.000 — S-DKM1-1 = A: Aralık fişten, azalma 2027 Ocak'ta)");
+    balanced(year26, "2026");
   });
 
-  it("002 iki azalış ayı (Ekim + Kasım, sonraki fişler önce kesilmiş): Ocak 2027 400, satır '(Ekim 2026, Kasım 2026)'; Eylül–Ocak = 391 − 191; tek ay ve kısmi aralıkta özet satırı yalnız aralıktan önceki azalış", async () => {
+  it("002 iki azalış ayı (Ekim + Kasım, sonraki fişler önce kesilmiş): Aralık 2026 'güncel değil' 1.200, satır '(Ekim 2026, Kasım 2026)'; Ocak 2027 0 (KB2-1 = A); Eylül–Ocak = 391 − 191; tek ay ve kısmi aralıkta özet satırı yalnız aralıktan önceki azalış", async () => {
     for (const m of ["2026-09", "2026-10", "2026-11", "2026-12"]) assert.deepEqual(await h.offset("002", m), [0, 80000, 0], `${m} fişi 800`);
     await h.cancel("002", ids["b2026-10"]);
     await h.cancel("002", ids["b2026-11"]);
+    // 2.5.3 P2 (KB2-1 = A): Ekim ve Kasım 2026'nın azalışı 2027'ye geçmez — Aralık 2026 fişi yeniden yapılarak düşülür (Aralık 'güncel değil', bugünkü hesaptan 1.200).
+    // Önce: Ocak 2027 400 + satır '(Ekim 2026, Kasım 2026)' + 'Düşülen Ay' notu; sonra: Ocak 2027 0 / 0 / 0, satır ve not yok; aralık toplamları AYNEN.
     const jan = await h.report("002", monthRange("2027-01"), "002 Ocak 2027");
     assert.deepEqual(jan.three, await h.preview("002", "2027-01"), "Ocak 2027 raporu = ön izleme");
-    assert.deepEqual(jan.three, [0, 40000, 0], "Ocak 2027 400");
-    assert.deepEqual(jan.reduction, [[`${R} (Ekim 2026, Kasım 2026)`, "400,00 TL"]], "iki ay birlikte");
-    assert.equal(jan.summary[NOTE], `Ocak 2027: 400,00 TL (Ekim 2026, Kasım 2026) ${NOTE_TAIL_ONE}`, "not");
+    assert.deepEqual(jan.three, [0, 0, 0], "Ocak 2027 0 (önce 400)");
+    assert.deepEqual(jan.reduction, [], "Ocak 2027 özet satırı yok");
+    assert.ok(!(NOTE in jan.summary), `Ocak 2027 'Düşülen Ay' notu yok ${JSON.stringify(jan.data.summary)}`);
     const span = await h.report("002", { from: "2026-09-01", to: "2027-01-31" }, "Eylül–Ocak");
     assert.deepEqual([span.h391, span.h191, ...span.three], [400000, 40000, 0, 360000, 0], "Eylül–Ocak 3.600 = 391 4.000 − 191 400 (taban 3.200)");
     assert.ok(!span.reduction.length, "iki azalış da aralıkta — özet tutar satırı yok");
+    assert.deepEqual(span.lines.filter(line => line[0] === "Aralık 2026"), [["Aralık 2026", `${R} (Ekim 2026, Kasım 2026)`, 40000], ["Aralık 2026", "Ödenecek KDV", 120000]], "iki azalış Aralık 2026'da (bugünkü hesap; önce Ocak 2027'de)");
     // Kasım–Ocak: Ekim'in azalışı aralıktan ÖNCE (özet satırı 200), Kasım'ınki aralıkta (191'de).
     const part = await h.report("002", { from: "2026-11-01", to: "2027-01-31" }, "Kasım–Ocak");
     assert.deepEqual(part.reduction, [[`${R} (Ekim 2026)`, "200,00 TL"]], "yalnız aralıktan önceki ayın azalışı");

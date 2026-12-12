@@ -270,7 +270,7 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
   }
   function listOf(table, rows) {
     const active = rows.filter(item => item.status === "active");
-    const walk = vatCarryWalk(month => table.of(month).input, active, { closingYear: Number(today().slice(0, 4)) - 1 });
+    const walk = vatCarryWalk(month => table.of(month).input, active, { closingYear: Number(today().slice(0, 4)) - 1, busyMonths: table.months().filter(month => table.of(month).out || table.of(month).input) });
     return rows.map(row => {
       const now = table.of(row.month);
       const step = row.status === "active" ? walk.steps.get(row.month) : null;
@@ -569,8 +569,14 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
      * bugünkü hesap; değilse fişin sayıları — İ fişten küçükse (azaltan fark) sonuç yine fişten, fark sonraki mahsupta. "reduced" yalnız ayın KENDİ İ'si fişin saklı İ'sinden
      * küçükse (saklı İ = o anki İ + S4 taşıması ≤ o anki İ; bu yüzden kesin): önceki ayların azalması bu ayın kaydı değişmiş gibi yazılmaz.
      */
+    // 2.5.3 P2 — B 241 + KB2-1 = A (BAŞ MİMAR OKUMASI — rapor P2 §6, S-P2-OZET-1): KDV Mahsup Fişi listesinin 'Mahsuptan Sonra Değişti' dediği YENİDEN YAPILACAK mahsup (yılın
+    // Aralık'ı ya da Aralık'ı mahsupsuz ve hareketsiz bitmiş yılın son mahsubu — yılın düşülmemiş azalışını yalnız o düşebilir, yeni yılın mahsubuna geçmez) raporda da 'güncel
+    // değil' ay gibi BUGÜNKÜ hesapla (S-M1K2-1 = A / S-M1K3-1 = A — aralık toplamı 391 − 191); fişin sayıları yeniden mahsupta yazılacak sayılardan ayrılır, not söyler. Liste ve
+    // devir ön denetimiyle AYNI yürüyüş (tek hesap).
+    const redoMonths = new Set([...vatCarryWalk(month => table.of(month).input, active, { closingYear: Number(today().slice(0, 4)) - 1, busyMonths: months.filter(month => table.of(month).out || table.of(month).input) }).steps].filter(([, step]) => step.redo).map(([month]) => month));
     const settle = (month, step, offset) => {
       const storedIn = Number(offset.inMinor);
+      if (redoMonths.has(month)) return { ...shape(month, step), offsetState: "stale" };
       if (step.input > storedIn || (step.out !== Number(offset.outMinor) && step.input === storedIn)) return { ...shape(month, step), offsetState: "stale" };
       if (step.out !== Number(offset.outMinor)) {
         // S-M1K-1 = A: İ fişten (azalan kısım sonraki mahsupta), 391 bugünkü kayıtlardan, devreden fişin (zincirdeki fişte = zincirin) devredeni.
@@ -608,15 +614,21 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
         if (diff < 0) owed.push({ month, minor: -diff });
         const parts = [];
         let rest = Math.max(0, diff);
-        while (rest > 0 && owed.length) {
-          const take = Math.min(rest, owed[0].minor);
-          const same = parts.find(part => part.month === owed[0].month);
+        // 2.5.3 P2 (KB2-1 = A, KB2-5 = A — ortak yürüyüşle aynı sıra): önceki yılın azalışını yalnız Aralık düşer (önce o), öbür ay yalnız kendi yılının (ve iki yıldan eski — KB2-2
+        // bugünkü gibi) azalışını; her grup içinde eski olandan başlayarak.
+        const year = Number(month.slice(0, 4));
+        const prevYear = item => Number(item.month.slice(0, 4)) === year - 1;
+        const order = month.endsWith("-12") ? [...owed.filter(prevYear), ...owed.filter(item => !prevYear(item))] : owed.filter(item => !prevYear(item));
+        for (const item of order) {
+          if (rest <= 0) break;
+          const take = Math.min(rest, item.minor);
+          const same = parts.find(part => part.month === item.month);
           if (same) same.minor += take;
-          else parts.push({ month: owed[0].month, minor: take });
-          owed[0].minor -= take;
+          else parts.push({ month: item.month, minor: take });
+          item.minor -= take;
           rest -= take;
-          if (!owed[0].minor) owed.shift();
         }
+        for (let index = owed.length - 1; index >= 0; index -= 1) if (!owed[index].minor) owed.splice(index, 1);
         done.push({ month, inMinor });
         return { reducedMinor: Math.max(0, diff), reducedFrom: parts.map(part => part.month), reducedParts: parts };
       };

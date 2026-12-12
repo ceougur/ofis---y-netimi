@@ -265,25 +265,28 @@ describe("2.5.1 M1 küçük tur 2 — KDV Özeti karma ay: devreden yönde, yön
     await integrityOk(h.api, "001 onarım");
   });
 
-  it("002 yön dönmesi + yıl dönümü: Aralık 200 − 500 → sonraki 300 (taban: ödenecek 200); Ocak 2027 mahsupsuz 300 devredenle 400; Aralık–Ocak 400 = 391; Bu Yıl önceki 300; Ocak fişi sonra kesilirse uyuşmazlık; onarım", async () => {
+  // 2.5.3 P2 (KB2-1 = A + B 241; rapor §'KDV Özeti' BAŞ MİMAR OKUMASI): Aralık'ın azalışı (−500) Ocak 2027'ye GEÇMEZ; Aralık 2026 yeniden yapılacak mahsup ('Mahsuptan Sonra
+  // Değişti') → raporda 'güncel değil' ay gibi bugünkü hesap (S-M1K2-1 / S-M1K3-1 = A): Aralık 200 − 0 = 200, Ocak 2027 200; aralık toplamı yine 391 − 191 = 400. Önceki beklenti:
+  // Aralık 0 / 0 / 300 (karma, İ fişten) + Ocak 300 / 400 / 0 (S4 yıl aşan taşıma), Ocak ön izlemesi ve fişi 700, Ocak fişinden sonra 'Zincirle Uyuşmayan' notu.
+  it("002 yön dönmesi + yıl dönümü: Aralık 2026 yeniden yapılacak mahsup — rapor bugünkü hesap 200 (2.5.3 P2; önceden karma 0 / 0 / 300); Ocak 2027 200; Aralık–Ocak 400 = 391; Ocak fişi 200, uyuşmazlık yok; onarım", async () => {
     const dec = await h.report("002", monthRange("2026-12"), "002 Aralık");
-    assert.deepEqual(dec.three, [0, 0, 30000], `Aralık: 391 bugünkü 200, İ fişten 500 → devreden 300 ${JSON.stringify(dec.data.summary)}`);
-    assert.equal(dec.summary[CHANGED], `Aralık 2026 ${MIXED_TEXT}`, "Aralık karma notu");
+    assert.deepEqual(dec.three, [0, 20000, 0], `Aralık: bugünkü hesap — 391 200, İ 0 → ödenecek 200 ${JSON.stringify(dec.data.summary)}`);
+    assert.equal(dec.summary[CHANGED], `Aralık 2026 ${STALE_TEXT}`, "Aralık 'güncel değil' notu");
     const jan = await h.report("002", monthRange("2027-01"), "002 Ocak 2027");
-    assert.deepEqual(jan.three, [30000, 40000, 0], `Ocak 2027: 200 + 500 (S4) − 300 = 400 (taban: 0 / 700) ${JSON.stringify(jan.data.summary)}`);
+    assert.deepEqual(jan.three, [0, 20000, 0], `Ocak 2027: 200 (Aralık'ın azalışı yıl sınırını geçmez — KB2-1 = A) ${JSON.stringify(jan.data.summary)}`);
     assert.ok(!(PENDING in jan.summary), "Ocak 2027: önceki ay mahsuplu — 'Mahsup Edilmemiş Ay' yok");
     const cross = await h.report("002", { from: "2026-12-01", to: "2027-01-31" }, "002 Aralık–Ocak");
     assert.deepEqual(cross.three, [0, 40000, 0], `Aralık–Ocak 400 (taban 900) ${JSON.stringify(cross.data.summary)}`);
     assert.deepEqual([cross.h391, cross.h191], [40000, 0], "391 400 − 191 0");
-    assert.deepEqual((await h.report("002", { preset: "thisYear" }, "002 Bu Yıl")).three, [30000, 40000, 0], "Bu Yıl (2027): önceki 300, ödenecek 400");
-    assert.deepEqual((await h.report("002", { from: "2026-01-01", to: "2026-12-31" }, "002 2026")).three, [0, 0, 30000], "2026 yılı: sonraki döneme devreden 300 (azalma 2027 Ocak'ta düşülür)");
+    assert.deepEqual((await h.report("002", { preset: "thisYear" }, "002 Bu Yıl")).three, [0, 20000, 0], "Bu Yıl (2027): ödenecek 200 (önceden önceki 300, ödenecek 400)");
+    assert.deepEqual((await h.report("002", { from: "2026-01-01", to: "2026-12-31" }, "002 2026")).three, [0, 20000, 0], "2026 yılı: Aralık bugünkü hesap 200 (önceden devreden 300 — azalma Ocak'ta)");
     await h.sameFiles("002", { from: "2026-12-01", to: "2027-01-31" }, "002 Aralık–Ocak");
-    // Ocak 2027 fişi ön izlemeyle (defterin devredeni 0) kesilir → 700; rapor zinciri gösterir (400) + uyuşmazlık notu; toplam aynı.
-    assert.deepEqual(await h.preview("002", "2027-01"), [0, 70000, 0], "Ocak 2027 ön izlemesi (DEĞİŞMEDİ)");
-    assert.deepEqual(await h.offset("002", "2027-01"), [0, 70000, 0], "Ocak 2027 fişi 700");
+    // Ocak 2027 fişi ön izlemeyle kesilir → 200 (Aralık'ın azalışı yok — KB2-1 = A); rapor = fiş, uyuşmazlık notu yok; toplam aynı.
+    assert.deepEqual(await h.preview("002", "2027-01"), [0, 20000, 0], "Ocak 2027 ön izlemesi 200 (önceden 700)");
+    assert.deepEqual(await h.offset("002", "2027-01"), [0, 20000, 0], "Ocak 2027 fişi 200");
     const after1 = await h.report("002", { from: "2026-12-01", to: "2027-01-31" }, "002 Ocak fişli");
     assert.deepEqual(after1.three, [0, 40000, 0], "Ocak fişinden sonra da 400");
-    assert.equal(after1.summary[MISMATCH], `Ocak 2027 fişi 0,00 TL devredenle kesilmiş, sırayla mahsupta 300,00 TL olmalıydı${mismatchTail("Aralık 2026")}`, "Ocak 2027 uyuşmazlık notu");
+    assert.ok(!(MISMATCH in after1.summary), "Ocak 2027 fişi zincirle uyuşur (önceden uyuşmazlık notu)");
     // Onarım: Ocak ve Aralık geri alınır, sırayla → 200 / 200 (toplam 400).
     await h.reverse("002", "2027-01");
     await h.reverse("002", "2026-12");
