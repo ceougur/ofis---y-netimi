@@ -172,7 +172,8 @@ const saveSettingsUi = async (page, values) => {
   await sleep(300);
   return res.status();
 };
-const makePlanApi = async (description, extra = {}) => must(`plan ${description}`, api.post("/api/workspace/bank/plans", { type: "other_out", accountId: ziraat.id, amount: "1.000", plannedDate: TODAY, repeat: "none", description, ...extra }));
+let planNo = 0;
+const makePlanApi = async (description, extra = {}) => must(`plan ${description}`, api.post("/api/workspace/bank/plans", { type: "other_out", accountId: ziraat.id, amount: `1.${String(100 + (planNo += 1)).padStart(3, "0")}`, plannedDate: TODAY, repeat: "none", description, ...extra }));
 const openPlanned = async page => {
   await openBank(page);
   const on = await page.$eval(`${bankWin} [data-act="mv-planned"]`, node => node.getAttribute("aria-pressed") === "true").catch(() => false);
@@ -190,6 +191,12 @@ const openRun = async (page, planId) => {
 const submitTop = async page => {
   await page.click(`${top} form button[type="submit"]`);
   await sleep(1200);
+  const again = page.locator(modal, { hasText: "Yine de" }).locator('[data-answer="yes"]');
+  if (await again.count()) {
+    log("not", null, "benzer işlem sorusu çıktı → Yine de Kaydet");
+    await again.last().click();
+    await sleep(1200);
+  }
 };
 const DEF = { otherExpense: "659", otherIncome: "649" };
 
@@ -442,7 +449,7 @@ try {
       await close(admin);
       const want = `Hesap: ${code} · ${meta.glNames[code]}`;
       if (lt !== want) bad.push(`${code}: "${lt}" ≠ "${want}"`);
-      await api.delete(`/api/workspace/bank/plans/${p.id}`);
+      await api.del(`/api/workspace/bank/plans/${p.id}`);
     }
     log("U", bad.length === 0, `${list.length} hesap (${list.map(x => x[1]).join(",")}) için Gerçekleştir satırı = "Hesap: <kod> · <hesap planı adı>"${bad.length ? `; AYKIRI: ${bad.join(" | ")}` : ""}`);
     await setGl(DEF);
@@ -555,9 +562,13 @@ try {
     // (f) Görünüm: Gerçekleştir penceresi açık / koyu, masaüstü / 390 px; hesaplanmış stil (satır ↔ giriş metni).
     const pV = await makePlanApi("V gorunum plan aylik", { gl: "653", repeat: "monthly" });
     for (const [name, opts] of [["masaustu-acik", {}], ["masaustu-koyu", { scheme: "dark" }], ["telefon-390", { width: 390, height: 844 }], ["telefon-390-koyu", { width: 390, height: 844, scheme: "dark" }]]) {
-      const p = await newPage(opts);
+      const p = await newPage({ ...opts, width: 1360, height: 900 });
       await login(p, "admin", PASS);
       await openRun(p, pV.id);
+      if (opts.width) {
+        await p.setViewportSize({ width: opts.width, height: opts.height });
+        await sleep(400);
+      }
       const info = await p.$eval(top, node => {
         const line = node.querySelector("[data-plan-gl]");
         const lead = line?.previousElementSibling;

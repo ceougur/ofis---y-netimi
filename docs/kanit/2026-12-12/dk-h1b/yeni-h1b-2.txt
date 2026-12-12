@@ -1,0 +1,45 @@
+· [U] API'den hesapsız Diğer Gider planı: yük {"anchorDay":20}
+· [U] hesapsız plan Gerçekleştir (ayar 770): satır "yok"; defter BNK-2026-000002:active:expense:770:D:110100
+· [U] API'den hesap alanı HTML olan plan: 400 {"ok":false,"error":"<img src=x hesabı Diğer Gider satırına yazılamaz. İzinli: 653, 656, 659, 770, 780.","code":"bank-gl-forbidden","field":"gl","gl":"<img src=
+✓ [U] 8 hesap (653,656,659,770,780,642,646,649) için Gerçekleştir satırı = "Hesap: <kod> · <hesap planı adı>"
+✓ [D] voucher-meta düşerken (önbellek boşaltıldı) Gerçekleştir: pencere açıldı=true; satır "Hesap: 653 · Komisyon Giderleri"
+✓ [D] yavaş meta + çift tık: açık Gerçekleştir penceresi 1; gönderim yanıtları 200; defterde kayıt 1
+✓ [G] temiz form: yeni süzgeç temiz, 646/656 false; İşlem Türü'ne sahte "Kambiyo İşlemi" seçeneği: yeni süzgeç Kambiyo, eski süzgeç görmedi; hesap kutusunda 646 seçili → yeni süzgeç 646 sayar=true
+✓ [I] Muhasebe: Diğer Gider 659; Gerçekleştir satırı "Hesap: 653 · Komisyon Giderleri"; defter BNK-2026-000004:active:expense:653:D:111200; sayfa hatası yok
+✓ [V] masaustu-acik: "Hesap: 653 · Komisyon Giderleri" stil satır ["DM Sans" 13px rgb(100, 118, 111) 400 -4px 16px] ↔ giriş ["DM Sans" 13px rgb(100, 118, 111) 400 -4px 16px]; aralık 12px; yatay taşma false
+✓ [V] masaustu-koyu: "Hesap: 653 · Komisyon Giderleri" stil satır ["DM Sans" 13px rgb(100, 118, 111) 400 -4px 16px] ↔ giriş ["DM Sans" 13px rgb(100, 118, 111) 400 -4px 16px]; aralık 12px; yatay taşma false
+✗ [HATA] beklenmeyen: page.click: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('#hof-sidecard [data-action="bank"]')[22m
+[2m    - locator resolved to <button type="button" data-action="bank" class="hof-side-item" data-requires="bank.view">…</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - element is outside of the viewport[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - element is outside of the viewport[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    28 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - element is outside of the viewport[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at openBank (/home/user/ofis---y-netimi/.claude/worktrees/agent-ac746b42a4331db5e/docs/kanit/2026-12-12/dk-h1b/dar-h1b.mjs:125:16)
+    at async openPlanned (/home/user/ofis---y-netimi/.claude/worktrees/agent-ac746b42a4331db5e/docs/kanit/2026-12-12/dk-h1b/dar-h1b.mjs:178:3)
+    at async openRun (/home/user/ofis---y-netimi/.claude/worktrees/agent-ac746b42a4331db5e/docs/kanit/2026-12-12/dk-h1b/dar-h1b.mjs:185:3)
+    at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-ac746b42a4331db5e/docs/kanit/2026-12-12/dk-h1b/dar-h1b.mjs:567:7
+· [SON] admin sayfa hatası: yok
+
+DK-H1b (/home/user/ofis---y-netimi/.claude/worktrees/agent-ac746b42a4331db5e): 7 uygun, 1 aykırı
+CIKIS=0

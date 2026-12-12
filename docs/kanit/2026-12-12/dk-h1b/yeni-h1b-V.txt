@@ -1,0 +1,8 @@
+✓ [V] masaustu-acik: "Hesap: 653 · Komisyon Giderleri" stil satır ["DM Sans" 13px rgb(100, 118, 111) 400 -4px 16px] ↔ giriş ["DM Sans" 13px rgb(100, 118, 111) 400 -4px 16px]; aralık 12px; yatay taşma false
+✓ [V] masaustu-koyu: "Hesap: 653 · Komisyon Giderleri" stil satır ["DM Sans" 13px rgb(100, 118, 111) 400 -4px 16px] ↔ giriş ["DM Sans" 13px rgb(100, 118, 111) 400 -4px 16px]; aralık 12px; yatay taşma false
+✓ [V] telefon-390: "Hesap: 653 · Komisyon Giderleri" stil satır ["DM Sans" 13px rgb(100, 118, 111) 400 -4px 16px] ↔ giriş ["DM Sans" 13px rgb(100, 118, 111) 400 -4px 16px]; aralık 12px; yatay taşma false
+✓ [V] telefon-390-koyu: "Hesap: 653 · Komisyon Giderleri" stil satır ["DM Sans" 13px rgb(100, 118, 111) 400 -4px 16px] ↔ giriş ["DM Sans" 13px rgb(100, 118, 111) 400 -4px 16px]; aralık 12px; yatay taşma false
+· [SON] admin sayfa hatası: yok
+
+DK-H1b (/home/user/ofis---y-netimi/.claude/worktrees/agent-ac746b42a4331db5e): 4 uygun, 0 aykırı
+CIKIS=0
