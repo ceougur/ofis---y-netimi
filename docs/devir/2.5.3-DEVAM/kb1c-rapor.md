@@ -1,4 +1,4 @@
-ANA YANIT HAZIR: 56bf09e46 (11:00 UTC) — öz test o anda BEKLİYORDU (ortam yükü 9–10 / 4 çekirdek; aşağıda 'SÜREN KOŞU')
+ANA YANIT HAZIR: b00fb1151 (10:58 UTC) — öz test o anda BEKLİYORDU (ortam yükü 9–10 / 4 çekirdek; aşağıda 'SÜREN KOŞU')
 
 # Cari kâhini bakımı 43 — rapor (2.5.3, kb1c)
 

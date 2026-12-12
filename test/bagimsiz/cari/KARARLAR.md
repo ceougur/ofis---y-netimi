@@ -7952,3 +7952,13 @@ Gecikmiş = Σ (vade < bugün) açık, en çok bakiye. Kart 'Ödenen' / taksit '
   avans 100 → D1 60, D2 40 → D2 açık **20**, gecikmiş (bugün > 16.01) **20**, bakiye 900 + 120 − 300 − 700 = **20**.
 - **1.3 (KS42-3 — k42-03 K4):** taksitli F 900, 11.01 Kartı Kapat, 12.01 Yeniden Aç, 20.01 kendi kartına 300 → KABUL (K = 900); bakiye **600**, kendi kart Kalan **600**, 02.03 gecikmiş t2 (01.03) **300**
   (t1 tahsilatla kapalı). B'de (493) RET: bakiye 900, Kalan 900, gecikmiş 600. Yeniden Aç'tan ÖNCE (kart kapalı) tahsilat → RET (§54 Y42-5 (a) AYNEN; 489 KABUL eder).
+
+### Kod sırasında netleşen (bakım 43; yorum tablosu DEĞİŞMEDİ — ders 40)
+- Y43-2'nin kodlanmış biçimi: sınıfta avanslı aşan tahsilatın kaydına yazıldığı andaki görünen Kalan (`k42cap`) yazılır; kuyrukta karta en çok bu kadarı bağlanır, kalanı kendi gününde 'd' havuzunda bağsız (kartfazla — S118 B yolu).
+  Sonuç kartın içinde k42-02 M2 (eşit tutar) ile aynı yerleşim (t1 300, t2 300; iade t3'te). Kartın 'Tahsil Edilen'i kartfazla olduğu için §26 Y15-14 S144 = C ile YAZILMAZ (KS43-1), faturanın belge açığı S141 = C ile yazılmaz (bugünkü BİLİNEN SINIRLAR).
+- KS43-2 SUS'unun kodlanmış tanımı: kaydında `k42cap` olan tahsilatın kartı kontrol anında artık sınıfta değilse (kilit kalktı, iade iptal) cari tanımsız (C13.4 (11) nedeni). Kilit kaldırma örneğinde iki okuma aynı sayıyı verir; SUS yine de konur (iptal + başka açık borçta ayrışır).
+- Mutant 492'nin (B) A1'de gecikmişi 0 → 20 değiştirdiği görüldü (iadenin artanı 'i' havuzunda iade gününe göre dağılır) — ek ayırıcı.
+
+### DENENMEYEN / BİLİNEN SINIRLAR (bakım 43)
+- DENENMEYEN: rastgele üretici 1.1 / 1.2 / 1.3 sınıflarını KURMUYOR (girdi §3) — bu sınıflar yalnız elle senaryolarla (k42-03, k43-01 … k43-04, k42-02, k40-16 / k40-17) denetli; muhasebe kâhini tarafı okunmadı; devirli dosya kapsam dışı (Y41-3 AYNEN).
+- BİLİNEN SINIRLAR: KS43-1 (sınıftaki avanslı kartın 'Tahsil Edilen'i — S144 = C SUS) ve KS43-2 (avanslı tahsilattan sonra sınıf biterse carinin kuyruğu SUS) kullanıcı yanıtına kadar; K1 > K2 olan seyrek kurgu (iadenin ve kart dışı payın karta düşeni küçülmeden az) elle senaryoda kurulmadı (iki sınırda da sonuç RET olan örnek bulundu — ayırt edici değil).
