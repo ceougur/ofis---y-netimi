@@ -85,8 +85,8 @@
 31. Bakım 39 (§51; KS38-1 = A, KS38-2 = B, KS38-3 = A): d85 (SUS'lar kalktı — değerle), d88 / d89 (bağsız POS iadesi ayrı kalem, 08.01 / 20.01), d90 / d91 (taksit kartlı POS), d92 / d93 / d94
    (kilit kaldırılır / araya alınır / geri alınıp yeniden ileri — sonuncusu SUS KS39-1), d81 / d86 / d87 / d95 (kilitsiz iadede 'bağlar önce' — kart küçülmez); mutantlar 455–457 DEĞERLE, 458 SUS kuralı.
 32. Bakım 41 (§53; S-DKUD4586E-1 → A, S-FARK251-1 → A, S-D82-1 = A, KS39-1 = A; DİL EKİ kart_tahsilat {fatura} + kart_tahsilat_sil): k40-22 / k40-23 (SUS kalktı — değerle), k40-24 (1.6 ADAYI etiketi kalktı),
-   d82 (SIP avans — 0; SIR KS41-1 SUS; TFP Toplam 1.6 SUS), d94 (kalem döner — değerle), k41-01 … k41-07 (iki iade + kilit kaldır / koy; kart tahsilatı silinir; kilit geri al / ileri al; E6-D kilitli ↔ kilitsiz + K8;
-   KS39-1 = A); mutantlar 470–478, 481 DEĞERLE, 479 / 480 SUS kuralı; 458 / 468 KALKTI.
+   d82 (SIP avans — 0; SIR KS41-1 SUS; TFP Toplam 1.6 SUS), d94 (kalem döner — değerle), k40-02 … k40-04 (IAB3 avans — 0; FAB2 / FAB3 Toplam 1.6 SUS), k40-05 … k40-08 (ILB3 KS41-1 SUS), k41-01 … k41-08 (iki iade + kilit kaldır / koy; kart tahsilatı
+   silinir; kilit geri al / ileri al; E6-D kilitli ↔ kilitsiz + K8; KS39-1 = A; kilit kalkınca küçülme kayıttan); §15 Y40-3 değişmezinde yalnız 'değer ↔ SUS (1.6)' Toplam'ı kabul; '1.6 ADAYI' satırı 0; mutantlar 470–478, 481 DEĞERLE, 479 / 480 SUS kuralı; 458 / 468 KALKTI.
 Çıktı: TAP benzeri sayılar + son satır "N/M denetim geçti". Çıkış 0 yalnız hepsi geçerse.
 """
 import importlib.util
@@ -912,7 +912,7 @@ def main():
     #     kilitten SONRA yazılmış iadenin taksitli faturasının kendi kartı küçülmez (Toplam = fatura tutarı — S-KS35-2 = A); (d) k2'de kilit faturayı kapsamıyorsa carinin bütün anahtarları
     #     kilitsiz KOPYA ile aynı ("iade hiç kilitli olmamış gibi" — Y40-3); (e) k3 (aynı kilit yeniden): iptalsiz caride k1 ile aynı (Y40-4), iadesi kilit kalkıkken iptal edilen caride iade +
     #     iptal çıkarılmış KOPYA'nın k3'ü ile aynı ("iadesiz carideki gibi"); (f) 1.6'nın sınıfı (S-DKUD4586E-1) kurulmaz → BİLİNEN SINIF satırı 0; "1.6 ADAYI" satırları SAYILIR ve yazılır.
-    k40_say, k40_aday = 0, []
+    k40_say, k40_aday, k40_16 = 0, [], 0
     def _sahip(sen_):
         s_ = {}
         for a in sen_["adimlar"]:
@@ -967,7 +967,11 @@ def main():
             if F and (not X or X < F["tarih"]):
                 k40_say += 1
                 a_, b_ = _cari_anahtar(out, sahip, "k2", c), _cari_anahtar(out_k, sahip, "k2", c)
-                fark = sorted(k for k in set(a_) | set(b_) if a_.get(k, "YOK") != b_.get(k, "YOK"))
+                # bakım 41 (§53 Y41-6; girdi 1.6 'KÂHİNE DÜŞEN'): kilitsiz kopyada iade S234 ile yazılır → kendi kartın Toplam'ı 1.6 sınıfında SUS; kilitli dünyada iade kilit VARKEN yazılıp kilit
+                # faturanın gerisine alındıysa (kilit kalkmış) Toplam 1.2'nin kuralıyla (kayıttan küçülme) DEĞERLE — bu tek anahtar 'değer ↔ SUS (1.6)' olarak kabul edilir, öbür bütün anahtarlar AYNEN
+                sus16_ = {"kart:fatura:%s:toplam" % F["ad"]} if any(b.startswith("k2: taksitli fatura %s kendi kartının Toplam gösterimi" % F["ad"]) for b in _mk.son_belirsiz) else set()
+                fark = sorted(k for k in set(a_) | set(b_) if a_.get(k, "YOK") != b_.get(k, "YOK") and not (k in sus16_ and k not in b_ and k in a_))
+                k40_16 += len([k for k in sus16_ if k in a_ and k not in b_])
                 denetle("k40 tohum %d k2 cari %s: kilit faturayı kapsamıyor → kilitsiz kopya ile aynı (Y40-3)" % (t, c), not fark, "; ".join("%s %s ↔ %s" % (k, a_.get(k, "YOK"), b_.get(k, "YOK")) for k in fark[:4]))
             k40_say += 1
             if c in iptal_c:
@@ -982,9 +986,10 @@ def main():
                 ne_ = "aynı kilit yeniden → k1 ile aynı (Y40-4)"
             fark = sorted(k for k in set(a_) | set(b_) if a_.get(k, "YOK") != b_.get(k, "YOK"))
             denetle("k40 tohum %d k3 cari %s: %s" % (t, c, ne_), not fark, "; ".join("%s %s ↔ %s" % (k, a_.get(k, "YOK"), b_.get(k, "YOK")) for k in fark[:4]))
-    print("  K40 (bakım 40): rastgele k40 tohum 1–20 × 60 — %d değişmez denetimi; 1.6 ADAYI satırı %d" % (k40_say, len(k40_aday)))
+    print("  K40 (bakım 40): rastgele k40 tohum 1–20 × 60 — %d değişmez denetimi; 1.6 ADAYI satırı %d; Y40-3'te 'değer ↔ SUS (1.6)' kabul edilen Toplam %d" % (k40_say, len(k40_aday), k40_16))
     for b in k40_aday:
         print("    1.6 ADAYI · " + b[:600])
+    denetle("bakım 41 (§53 Y41-2 (b)): '1.6 ADAYI' etiketi kalktı — rastgele k40'ta satır yok", not k40_aday, "; ".join(k40_aday[:2])[:300])
     denetle("bakım 40 K40 denetimi boş değil", k40_say >= 200, str(k40_say))
     toplam = gecen + kalan
     if satirlar:

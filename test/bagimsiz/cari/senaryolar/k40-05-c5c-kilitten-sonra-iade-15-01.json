@@ -2,8 +2,8 @@
  "dil": "destekofis-cari/3",
  "ad": "k40-05-c5c-kilitten-sonra-iade-15-01",
  "bugun": "2027-01-15",
- "aciklama": "2.5.2 bakım 40 (KARARLAR §52 Y40-2; S-KS35-2 = A + S-UD4586-1 = A + BAŞ MİMAR): kilit 31.12.2026, iade 10.01.2027 (kilitten sonra) — taksitli faturanın KENDİ kartı KÜÇÜLMEZ (900); iade kendi kartının taksitlerini vadesi en önce gelen açıktan L itibarıyla açık kısmı kadar kapatır, artanı bağsız (D). LK1 = S-KS35-2'nin örneği (t3 300 açık, bakiye 300); LB2 = S-UD4586-1'in B2'si (gecikmiş 700, fatura açığı 0). LI3 = K3, kilit dururken iade 12.01 iptal (iade hiç olmamış gibi — Y40-4). Ders 59: kartı küçülten (443) LK2 kart 600; bağsız dağıtan (459) LK3 15.01 700; en yeniden kapatan (460) LK3 15.02 1.300; artanı düşen (461) LB2 1.000. Kurgu (KARARLAR §52 Y40-10): F 01.12.2026 900 (3 × 300; vade 01.02 / 01.03 / 01.04.2027); 'kart tahsilatı 300' dilde YOK → 10.12 bağsız 300 + eski borç D 11.12 (tahsilsiz kurguda D 01.11); iade 10.01.2027 F'ye bağlı. Beklenenler ELLE (§52 'Elle sayılar'), kâhin koşulmadan.",
- "dayanak": "KARARLAR §52 Y40-2 / Y40-4; §44 Y32-4",
+ "aciklama": "2.5.2 bakım 40 (KARARLAR §52 Y40-2; S-KS35-2 = A + S-UD4586-1 = A + BAŞ MİMAR): kilit 31.12.2026, iade 10.01.2027 (kilitten sonra) — taksitli faturanın KENDİ kartı KÜÇÜLMEZ (900); iade kendi kartının taksitlerini vadesi en önce gelen açıktan L itibarıyla açık kısmı kadar kapatır, artanı bağsız (D). LK1 = S-KS35-2'nin örneği (t3 300 açık, bakiye 300); LB2 = S-UD4586-1'in B2'si (gecikmiş 700, fatura açığı 0). LI3 = K3, kilit dururken iade 12.01 iptal (iade hiç olmamış gibi — Y40-4). Ders 59: kartı küçülten (443) LK2 kart 600; bağsız dağıtan (459) LK3 15.01 700; en yeniden kapatan (460) LK3 15.02 1.300; artanı düşen (461) LB2 1.000. Kurgu (KARARLAR §52 Y40-10): F 01.12.2026 900 (3 × 300; vade 01.02 / 01.03 / 01.04.2027); 'kart tahsilatı 300' dilde YOK → 10.12 bağsız 300 + eski borç D 11.12 (tahsilsiz kurguda D 01.11); iade 10.01.2027 F'ye bağlı. Beklenenler ELLE (§52 'Elle sayılar'), kâhin koşulmadan. · Bakım 41 (KARARLAR §53 Y41-4): LB3'te kilit VARKEN yazılmış tam iadenin L_b açığını aşan artanı (D 200'ü kapattıktan sonra kalan 100) iade belgesinde açık mı (C13.4 (10)) carinin avansı mı (S-D82-1 = A genellemesi) — İKİ OKUMA → ILB3 açık SUS (KULLANICIYA SORULMALI KS41-1); bakiye −100, gecikmiş 0, FLB3 / DLB3 açık 0 iki okumada aynı (değerle). Ders 59: KS41-1'i değerle yazan kod (480) elleYok / elleBelirsiz kırmızı.",
+ "dayanak": "KARARLAR §52 Y40-2 / Y40-4; §44 Y32-4; §53 Y41-4",
  "adimlar": [
   {
    "id": "c-LK1",
@@ -321,7 +321,6 @@
   "k1:kart:fatura:FLB3:kalan": 0,
   "k1:fatura:FLB3:acik": 0,
   "k1:fatura:DLB3:acik": 0,
-  "k1:fatura:ILB3:acik": 10000,
   "k1:cari:LI3:bakiye": 190000,
   "k1:cari:LI3:gecikmis": 100000,
   "k1:kart:fatura:FLI3:toplam": 90000,
@@ -336,5 +335,14 @@
   "adim:i-LB3:durum": "ok",
   "adim:i-LI3:durum": "ok",
   "adim:x-LI3:durum": "ok"
- }
+ },
+ "elleYok": [
+  "k1:fatura:ILB3:acik"
+ ],
+ "elleBelirsiz": [
+  [
+   "KS41-1",
+   "ILB3"
+  ]
+ ]
 }

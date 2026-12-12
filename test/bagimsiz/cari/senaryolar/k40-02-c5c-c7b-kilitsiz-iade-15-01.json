@@ -2,8 +2,8 @@
  "dil": "destekofis-cari/3",
  "ad": "k40-02-c5c-c7b-kilitsiz-iade-15-01",
  "bugun": "2027-01-15",
- "aciklama": "2.5.2 bakım 40 (KARARLAR §52 Y40-1; Ç7b açılır — 2B-S3 = A, S238 = A): Dönem Kilidi HİÇ yok. AK2 / AK3 / AB2 / AB3 = kurgu K2 / K3 / B2 / B3; iade yazıldığı anda taksitli faturanın KENDİ kartı vadesi en önce gelen AÇIK taksitten küçülür, fazlası avans (bağsız → en eski açık borç D). AI2 / AI3 = K2 / K3 + 20.01 iade iptali (S238: aynı taksitlere geri büyür). Ders 59: son taksitten küçülen (335) AK3 15.02 1.300; iptalde son taksite (337) AI3 15.02 1.000 / AI2 15.03 1.000; fazlasını kartta borç bırakan (466) AB2 1.000. Kurgu (KARARLAR §52 Y40-10): F 01.12.2026 900 (3 × 300; vade 01.02 / 01.03 / 01.04.2027); 'kart tahsilatı 300' dilde YOK → 10.12 bağsız 300 + eski borç D 11.12 (tahsilsiz kurguda D 01.11); iade 10.01.2027 F'ye bağlı. Beklenenler ELLE (§52 'Elle sayılar'), kâhin koşulmadan.",
- "dayanak": "KARARLAR §52 Y40-1; §36 Y24-4 / Y24-5",
+ "aciklama": "2.5.2 bakım 40 (KARARLAR §52 Y40-1; Ç7b açılır — 2B-S3 = A, S238 = A): Dönem Kilidi HİÇ yok. AK2 / AK3 / AB2 / AB3 = kurgu K2 / K3 / B2 / B3; iade yazıldığı anda taksitli faturanın KENDİ kartı vadesi en önce gelen AÇIK taksitten küçülür, fazlası avans (bağsız → en eski açık borç D). AI2 / AI3 = K2 / K3 + 20.01 iade iptali (S238: aynı taksitlere geri büyür). Ders 59: son taksitten küçülen (335) AK3 15.02 1.300; iptalde son taksite (337) AI3 15.02 1.000 / AI2 15.03 1.000; fazlasını kartta borç bırakan (466) AB2 1.000. Kurgu (KARARLAR §52 Y40-10): F 01.12.2026 900 (3 × 300; vade 01.02 / 01.03 / 01.04.2027); 'kart tahsilatı 300' dilde YOK → 10.12 bağsız 300 + eski borç D 11.12 (tahsilsiz kurguda D 01.11); iade 10.01.2027 F'ye bağlı. Beklenenler ELLE (§52 'Elle sayılar'), kâhin koşulmadan. · Bakım 41 (KARARLAR §53 Y41-4 / Y41-6): kilitsiz tam iadede (AB2 / AB3) S234 fazlası 300 carinin AVANSI — AB3'te D 200'ü kapatır, artan 100 avans (bakiye −100 AYNEN); iade belgesi IAB3 açık 0 (önceden 100). FAB2 / FAB3 kendi kart Toplam'ı (fazla var, t1 ödenmiş) 1.6 sınıfı → SUS (KULLANICIYA SORULMALI — 'ödenmiş taksit kartta kalır' 300 ↔ '2.5.1'deki gibi kesilir' 0); Kalan 0, açık, bakiye, gecikmiş iki okumada aynı. Ders 59: fazlayı iade belgesinde açık gösteren kod (475) IAB3 100 → kırmızı.",
+ "dayanak": "KARARLAR §52 Y40-1; §36 Y24-4 / Y24-5; §53 Y41-4, Y41-6",
  "adimlar": [
   {
    "id": "c-AK2",
@@ -191,20 +191,32 @@
   "k1:fatura:DAK3:acik": 100000,
   "k1:cari:AB2:bakiye": 70000,
   "k1:cari:AB2:gecikmis": 70000,
-  "k1:kart:fatura:FAB2:toplam": 30000,
   "k1:kart:fatura:FAB2:kalan": 0,
   "k1:fatura:FAB2:acik": 0,
   "k1:fatura:DAB2:acik": 70000,
   "k1:cari:AB3:bakiye": -10000,
   "k1:cari:AB3:gecikmis": 0,
-  "k1:kart:fatura:FAB3:toplam": 30000,
   "k1:kart:fatura:FAB3:kalan": 0,
   "k1:fatura:FAB3:acik": 0,
   "k1:fatura:DAB3:acik": 0,
-  "k1:fatura:IAB3:acik": 10000,
+  "k1:fatura:IAB3:acik": 0,
   "adim:i-AK2:durum": "ok",
   "adim:i-AK3:durum": "ok",
   "adim:i-AB2:durum": "ok",
   "adim:i-AB3:durum": "ok"
- }
+ },
+ "elleYok": [
+  "k1:kart:fatura:FAB2:toplam",
+  "k1:kart:fatura:FAB3:toplam"
+ ],
+ "elleBelirsiz": [
+  [
+   "FAB2",
+   "1.6"
+  ],
+  [
+   "FAB3",
+   "1.6"
+  ]
+ ]
 }

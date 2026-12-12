@@ -7844,3 +7844,12 @@ tahsilatı artık dilde VAR (Y41-2 (c)) → K1 / K2 / B2 / B3 kurgusu AYNEN kuru
   (bakım 40'ın 100'ü); bakiye 200 + 900 − 300 − 900 = −100; gecikmiş 0.
 - **1.7 örneği (d94):** F2 500 (vade 20.09), 05.10 bağlı POS 500, kilit 31.10, 05.11 iade 100 → ayrı kalem; kilit 03.10 → kalem kalkar, F2 100 açık; kilit yeniden 31.10 → kalem döner, F2 **0**,
   ayrı kalem 100 (05.11); bakiye 100, gecikmiş (02.12) 100.
+
+### Kod sırasında netleşen (bakım 41; yorum tablosu DEĞİŞMEDİ — ders 40)
+- Y41-4 / Y41-6'nın bakım 40 elle tablolarına etkisi (öz test gösterdi; yorumun doğrudan sonucu, yeni kural değil): k40-02 … k40-04 (kilitsiz tam iade AB2 / AB3) — IAB3 açık 100 → **0** (fazla carinin avansı),
+  FAB2 / FAB3 kendi kart Toplam'ı 300 → **SUS** (1.6 sınıfı: fazla var, t1 ödenmiş); k40-05 … k40-08 (kilit VARKEN tam iade LB3) — ILB3 açık 100 → **SUS** (KS41-1). Bakiye, Kalan, açık ve gecikmiş AYNEN.
+- Girdi 1.6 'KÂHİNE DÜŞEN' istisnası ↔ bakım 40'ın Y40-3 değişmezi: kilitsiz KOPYADA iade S234 ile yazılır → Toplam 1.6 SUS; kilitli dünyada iade kilit varken yazılıp kilit faturanın gerisine alınınca
+  Toplam 1.2'nin kuralıyla (kayıttan) DEĞERLE. Öz testin §15 değişmezi yalnız bu anahtarda 'değer ↔ SUS (1.6)' kabul eder (öbür bütün anahtarlar AYNEN); kabul edilen sayısı öz test çıktısında.
+- Mutant 476 (kilit kalkınca küçülme kayıt yerine yazıldığı anki kilitsiz plandan) çoğu kurguda sayıca eşdeğer (bağsız tahsilat açık kümeyi aynı bırakır); AYIRT EDEN veri: kilitten sonra bağsız tahsilat t1'i
+  kapatır, sonra TAM iade → kayıt L itibarıyla açık 900, plan o anda açık 600 → kilit kalkınca Toplam 0 ↔ 300 (k41-08). Eski kâhin (bakım 40) 300 verir.
+- k41-02: seriden numara alan faturalar tarih sırasıyla yazılır (öz testin G1 denetimi) — eski borç D adımı F'lerin önüne alındı (sayılar değişmedi).

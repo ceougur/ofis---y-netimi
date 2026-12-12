@@ -27,6 +27,14 @@
    "tarih": "2026-09-01"
   },
   {
+   "id": "f-DSC",
+   "islem": "fatura",
+   "ad": "DSC",
+   "cari": "SC",
+   "tutar": "1000",
+   "tarih": "2026-11-01"
+  },
+  {
    "id": "f-FSA",
    "islem": "fatura",
    "ad": "FSA",
@@ -51,14 +59,6 @@
     "sayi": 3,
     "ilkVade": "2027-02-01"
    }
-  },
-  {
-   "id": "f-DSC",
-   "islem": "fatura",
-   "ad": "DSC",
-   "cari": "SC",
-   "tutar": "1000",
-   "tarih": "2026-11-01"
   },
   {
    "id": "f-FSC",
