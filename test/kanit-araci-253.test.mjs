@@ -181,7 +181,9 @@ describe("B 265 — atlanan grup (describe) görülür, hüküm BELİRSİZ", () 
 });
 
 // ---- B 139: yayın kapısı git ortam değişkenleriyle başka depoyu okumaz ----
-const cleanGit = (cwd, ...args) => spawnSync("git", args, { cwd, encoding: "utf8", env: { ...temizGitOrtami(), GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" } });
+// Testin kendi git'i aracın temizleyicisine dayanmaz (eski kodda o işlev yok; ders 54: teste ana deponun git değişkeni verilmez).
+const ownEnv = () => Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^GIT_/i.test(key)));
+const cleanGit = (cwd, ...args) => spawnSync("git", args, { cwd, encoding: "utf8", env: { ...ownEnv(), GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" } });
 const rootHead = cleanGit(ROOT, "rev-parse", "HEAD");
 const rootIsRepo = rootHead.status === 0;
 
@@ -209,8 +211,8 @@ console.log(JSON.stringify({ seen, yapim: y.problems.filter(p => /commit'ten oku
       const out = spawnSync(process.execPath, ["--input-type=module", "-e", code], { cwd: ROOT, encoding: "utf8", env });
       assert.equal(out.status, 0, out.stderr);
       const result = JSON.parse(out.stdout.trim().split(/\r?\n/).pop());
-      assert.equal(result.seen, rootHead.stdout.trim(), "kapı başka deponun HEAD'ini okudu");
-      assert.deepEqual(result.yapim, [], "YAPIM AŞAMASI listesi başka depodan okunmaya çalışıldı");
+      // İkisi birlikte: eski kodda farkta hem başka deponun HEAD'i hem 'commit'ten okunamadı' görünür.
+      assert.deepEqual(result, { seen: rootHead.stdout.trim(), yapim: [] }, "kapı başka deponun HEAD'ini / YAPIM AŞAMASI listesini okudu");
     } finally {
       rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
     }
