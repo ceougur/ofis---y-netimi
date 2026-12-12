@@ -80,6 +80,9 @@ describe("DZ1 M2 / M4 — 2.5.2'nin SAKLI Devir Raporu okunurken Türkçe (ekran
     // Ekran (/rapor)
     const got = (await must("saklı rapor", api.get(`/api/admin/devir/rapor?${Q}`))).rapor;
     assert.equal(got.rows.length, rows.length, "satır sayısı aynı");
+    // Önce M2'nin iddiası tek başına (kırmızının nedeni okunur — ders 38): Hareketler Kod sütunu = yeni raporların eşlemesi.
+    const hareketBeklenen = rows.filter(row => row[0] === "Hareketler").map(row => (INTERNAL.test(row[1]) ? report.tableName(row[1]) : row[1]));
+    assert.deepEqual(got.rows.filter(row => row[0] === "Hareketler").map(row => row[1]), hareketBeklenen, "saklı rapor: Hareketler Kod sütunu Türkçe (yeni raporla aynı eşleme)");
     let cevrilen = 0;
     got.rows.forEach((row, i) => {
       const was = rows[i];

@@ -209,7 +209,7 @@ try {
       const r = document.querySelector("#adm-devir [data-devir-rapor]")?.textContent || "";
       if (/Devir Denetimi Tutmadı/.test(r)) {
         iz.birlikte += 1;
-        iz.ornek ||= (r.match(/Devri Durduran Neden[^·|]{0,80}/) || [""])[0].replace(/\s+/g, " ");
+        iz.ornek ||= (r.replace(/\s+/g, " ").match(/.{0,40}Devir Denetimi Tutmadı.{0,40}/) || [""])[0];
       }
     };
     new MutationObserver(bak).observe(document.querySelector("#adm-devir"), { childList: true, subtree: true, characterData: true });
