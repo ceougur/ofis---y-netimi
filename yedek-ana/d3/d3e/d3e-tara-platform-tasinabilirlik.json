@@ -1,0 +1,32 @@
+{
+  "ad": "d3e-tara-platform-tasinabilirlik",
+  "komut": "node --test test/platform-tasinabilirlik.test.mjs",
+  "commit": "5ec8fb376ba44c8a79c771e8bc9f86d531472bd1",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 19,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T08:34:49.402Z",
+  "sure_sn": 1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 8,
+    "gecen": 8,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/d3e-tara-platform-tasinabilirlik.log",
+  "klasor": "/root/destek-ortam/ana-yk/d3e",
+  "ham_cikti_sha256": "663c2dde19cf81bc2a3bf8f395abd4008714d23b32f2b641a2067ccf201a7947",
+  "ham_cikti_bayt": 2752
+}

@@ -1,0 +1,32 @@
+{
+  "ad": "d3e-mobil-yazma-utc",
+  "komut": "npm run -s test:kahin-mobil-yazma -- --haric E02-es-havale-pos-mobil,E02-es-havale-pos-masaustu",
+  "commit": "73765e6e87eca559b828d691fc790d3e5dbbbc09",
+  "dal": "HEAD",
+  "kirli": 88,
+  "izlenmeyen": 15,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T08:27:33.127Z",
+  "sure_sn": 157.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 56,
+    "gecen": 56,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/d3e-mobil-yazma-utc.log",
+  "klasor": "/root/destek-ortam/ana-yk/d3e",
+  "ham_cikti_sha256": "7a49a8d21c911cc08aa6dfd5ffcdfcda93436b26283e84e6338c7395b94a7e54",
+  "ham_cikti_bayt": 3031
+}

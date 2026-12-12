@@ -6,3 +6,23 @@
 08:07:08 BİTTİ yapim yük 2.67 4.36 3.68
 08:24:51 BAŞLA yük 0.08 0.19 1.21 HEAD 73765e6e8 MERGE_HEAD 974436858 siniflama 8bc6903e5b15
 08:25:09 d3e-surucu-alt çıkış 1 yük 0.72 0.33 1.24
+08:27:28 BAŞLA tara yük 3.83 1.25 1.43 HEAD 73765e6e8 MERGE_HEAD 974436858
+08:27:28 d3e-tara-lisans-servisi-izolasyonu TZ=Europe/Istanbul çıkış 0
+08:27:29 d3e-tara-platform-tasinabilirlik TZ=Europe/Istanbul çıkış 0
+08:27:30 d3e-tara-yazim-duzeni TZ=Europe/Istanbul çıkış 0
+08:27:30 d3e-tara-ci-kapi-listesi TZ=Europe/Istanbul çıkış 1
+08:27:32 d3e-tara-kanit-araci TZ=Europe/Istanbul çıkış 0
+08:27:32 BİTTİ tara yük 4.09 1.35 1.46
+08:27:32 BAŞLA mobil yük 4.09 1.35 1.46 HEAD 73765e6e8 MERGE_HEAD 974436858
+08:30:10 d3e-mobil-yazma-utc TZ=UTC çıkış 0
+08:32:45 d3e-mobil-yazma-ist TZ=Europe/Istanbul çıkış 0
+08:32:45 BİTTİ mobil yük 3.70 3.56 2.44
+08:33:50 BAŞLA yük 2.23 3.12 2.36 HEAD 73765e6e8 MERGE_HEAD 974436858 siniflama 220e85c75499
+08:34:16 d3e-surucu-alt çıkış 1 yük 3.65 3.40 2.48
+08:34:48 BAŞLA tara yük 2.39 3.12 2.41 HEAD 5ec8fb376 MERGE_HEAD 
+08:34:49 d3e-tara-lisans-servisi-izolasyonu TZ=Europe/Istanbul çıkış 0
+08:34:50 d3e-tara-platform-tasinabilirlik TZ=Europe/Istanbul çıkış 0
+08:34:50 d3e-tara-yazim-duzeni TZ=Europe/Istanbul çıkış 0
+08:34:50 d3e-tara-ci-kapi-listesi TZ=Europe/Istanbul çıkış 0
+08:34:52 d3e-tara-kanit-araci TZ=Europe/Istanbul çıkış 0
+08:34:52 BİTTİ tara yük 3.40 3.31 2.48

@@ -1,0 +1,32 @@
+{
+  "ad": "d3e-tara-lisans-servisi-izolasyonu",
+  "komut": "node --test test/lisans-servisi-izolasyonu.test.mjs",
+  "commit": "5ec8fb376ba44c8a79c771e8bc9f86d531472bd1",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 19,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T08:34:48.934Z",
+  "sure_sn": 0.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5,
+    "gecen": 5,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/d3e-tara-lisans-servisi-izolasyonu.log",
+  "klasor": "/root/destek-ortam/ana-yk/d3e",
+  "ham_cikti_sha256": "7a86493d84f91f063145c32a52a108a0443f49de2bb9d72c6371f988734490a4",
+  "ham_cikti_bayt": 1484
+}
