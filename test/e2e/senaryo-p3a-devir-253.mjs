@@ -12,6 +12,11 @@
 //   - Kartı dar ekranda sabit genişlikte bırakan kod (taban 522 px): belge genişliği 390'ı geçmez beklenir.
 //   - Yedek adını ham dosya adıyla ya da iki saatle yazan kod: 'Z-devir-oncesi' YOK, tek HH:MM beklenir.
 //   - Arşivde hatırlatmayı süzmeyen kod: 'gecikti' / 'ödeme yapılmadı' bandı YOK beklenir (veri: 2026'da vadesi geçmiş açık borç VAR — ön koşul API'den).
+//   - Denetim bitince ESKİ ön izlemeyle çizip tazelemeyi sonra yapan kod (t253-d3b; P3A-YU-1): ön izleme yanıtı test içinden geciktirilir; 'Denetim Tamam' ile eski neden
+//     aynı DOM hâlinde görülürse kırmızı. Tazelemeyi hiç yapmayan kod: eski neden kalkmaz → 'kalktı' adımı kırmızı. Ayırt edemediği: gecikmesiz koşuda yarış nadiren görünür
+//     (bu yüzden gecikme zorla verilir).
+//   - Geri Al penceresinde yedeği alan kişiyi düşüren kod (t253-d3b; DKB DÜŞÜK-2) ya da başlık metnini ayrıştırıp saati sunucunun TZ'siyle yazan kod: metin TAM eşitlikle
+//     '<bu bilgisayarın saati> — Devir Öncesi Yedek (2026) · <API'nin alan alanı>' beklenir.
 // Çalıştırma: LANG=tr_TR.UTF-8 node test/e2e/senaryo-p3a-devir-253.mjs   (EKRAN_DIR=<klasör>; DEPO=<eski kod kopyası> — ÖNCE görüntüleri için)
 import "../fixtures/surec-saati-sabah.mjs";
 import fs, { mkdtempSync, writeFileSync } from "node:fs";
@@ -186,11 +191,42 @@ try {
   await page.setViewportSize({ width: 1366, height: 960 });
 
   // ---------- Devir (kanca boş) ----------
+  // 2.5.3 DZ1 (P3A-YU-1; ders 20 — kırmızı ZORLA üretilir, K5): ön izlemenin yeniden okunması (GET …/preview/<id>; rapor.pdf / .xlsx değil) TEST İÇİNDEN 2,5 sn geciktirilir.
+  // Ekran 'Denetim Tamam'ı çizdiği HER an (MutationObserver — boyamadan önce, her DOM hâli) rapor kutusunda eski 'Devir Denetimi Tutmadı' var mı kaydedilir.
+  // Tazelemeyi beklemeden çizen kod (t253-d3b) gecikme boyunca ikisini BİRLİKTE gösterir → kırmızı; tazeleyip sonra çizen kod hiç göstermez → yeşil (aynı gecikmeyle).
+  let tazelemeIstegi = 0;
+  const geciktir = async route => {
+    tazelemeIstegi += 1;
+    await new Promise(resolve => setTimeout(resolve, 2500));
+    await route.continue().catch(() => {});
+  };
+  await page.route("**/api/admin/devir/preview/*", geciktir);
+  await page.evaluate(() => {
+    const iz = (window.__dz1Iz = { tamam: 0, birlikte: 0, ornek: "" });
+    const bak = () => {
+      if (!/Denetim Tamam/.test(document.querySelector("#adm-devir [data-devir-dene-sonuc]")?.textContent || "")) return;
+      iz.tamam += 1;
+      const r = document.querySelector("#adm-devir [data-devir-rapor]")?.textContent || "";
+      if (/Devir Denetimi Tutmadı/.test(r)) {
+        iz.birlikte += 1;
+        iz.ornek ||= (r.match(/Devri Durduran Neden[^·|]{0,80}/) || [""])[0].replace(/\s+/g, " ");
+      }
+    };
+    new MutationObserver(bak).observe(document.querySelector("#adm-devir"), { childList: true, subtree: true, characterData: true });
+  });
   await page.click("#adm-devir [data-devir-dene]");
   await page.click(`${TOP} [data-answer="yes"]`);
   await page.waitForFunction(() => /Denetim Tamam/.test(document.querySelector("#adm-devir [data-devir-dene-sonuc]")?.textContent || ""), null, { timeout: 120000 });
-  const rapor2 = await text("#adm-devir [data-devir-rapor]");
-  ok(!/Devir Denetimi Tutmadı/.test(rapor2), "ikinci Denetle tamam → rapordan eski neden kalktı");
+  // 'Eski neden kalktı' KOŞULLA beklenir (süre uzatılmaz): rapor kutusu eski nedeni bırakınca; bırakmazsa bu adım kırmızı.
+  const kalkti = await page
+    .waitForFunction(() => !/Devir Denetimi Tutmadı/.test(document.querySelector("#adm-devir [data-devir-rapor]")?.textContent || ""), null, { timeout: 30000 })
+    .then(() => true)
+    .catch(() => false);
+  await page.unroute("**/api/admin/devir/preview/*", geciktir);
+  const iz = await page.evaluate(() => window.__dz1Iz);
+  ok(tazelemeIstegi >= 1, `ön koşul: ön izleme yeniden okundu ve geciktirildi (${tazelemeIstegi} istek × 2,5 sn)`);
+  ok(iz.tamam >= 1 && iz.birlikte === 0, `'Denetim Tamam' görünürken eski 'Devir Denetimi Tutmadı' nedeni hiç görünmez (Denetim Tamam çizimi ${iz.tamam}, eski nedenle birlikte ${iz.birlikte}${iz.ornek ? `; görülen: “${iz.ornek}”` : ""})`);
+  ok(kalkti, "ikinci Denetle tamam → rapordan eski neden kalktı");
   await page.click("#adm-devir [data-devir-ileri]");
   await page.waitForSelector('#adm-devir [data-devir-sihirbaz][data-adim="5"]');
   await page.click("#adm-devir [data-devir-ileri]");
@@ -252,6 +288,17 @@ try {
   const yedek = (pencere.match(/Dönülecek Yedek.{0,120}/) || [""])[0];
   alintila("geri-al-yedek", yedek);
   ok(/Dönülecek Yedek/.test(pencere) && (yedek.match(/\d{2}:\d{2}/g) || []).length === 1 && !/Z-devir-oncesi/.test(yedek), `Geri Al: yedek tek saatle, okunur (“${yedek}”)`);
+  // 2.5.3 DZ1 (M3 — DKB DÜŞÜK-2; K3): yedeği ALAN KİŞİ yeniden görünür — beklenen ad sunucunun YAPILANDIRILMIŞ alanından (API), saat bu bilgisayarın saati (B 225; tarayıcı TZ'si).
+  const onBilgiYedek = (await must("geri al ön bilgi", api("GET", "/api/admin/devir/geri-al/on-bilgi?company=sirket-001&year=2026"))).yedek || {};
+  const saat = new Intl.DateTimeFormat("tr-TR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(onBilgiYedek.alindi || 0));
+  const yedekMetni = await text(`${TOP} [data-devir-yedek-baslik]`);
+  ok(Boolean(onBilgiYedek.alan) && yedekMetni === `${saat} — Devir Öncesi Yedek (2026) · ${onBilgiYedek.alan}`, `Geri Al: yedeği alan kişi görünür (“${yedekMetni}” = “${saat} — Devir Öncesi Yedek (2026) · ${onBilgiYedek.alan || "?"}”)`);
+  // Ders 57: kişi aynı <b> içinde — 'Dönülecek Yedek' değeri komşu satırın ('Şirket') değeriyle aynı yazı ailesi / punto.
+  const dd = sel => page.$eval(sel, node => { const s = getComputedStyle(node); return { aile: s.fontFamily, punto: s.fontSize }; });
+  const ddYedek = await dd(`${TOP} [data-devir-on-bilgi] [data-devir-yedek-baslik]`);
+  const ddSirket = await dd(`${TOP} [data-devir-on-bilgi] dd`);
+  console.log(`  [stil] Dönülecek Yedek ${JSON.stringify(ddYedek)} | Şirket ${JSON.stringify(ddSirket)}`);
+  ok(ddYedek.aile === ddSirket.aile && ddYedek.punto === ddSirket.punto, "ders 57: 'Dönülecek Yedek' değeri komşusu 'Şirket' ile aynı yazı ailesi / punto");
   await page.screenshot({ path: path.join(OUT, "07-masaustu-geri-al.png") });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(400);

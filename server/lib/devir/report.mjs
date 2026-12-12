@@ -62,6 +62,36 @@ export const TABLE_NAMES = Object.freeze({
   mobile_sessions: "Mobil Oturumlar",
 });
 export const tableName = table => TABLE_NAMES[table] || "Diğer Kayıtlar";
+/**
+ * 2.5.3 DZ1 (M4 — DKB DÜŞÜK-3; BAŞ MİMAR KARARI K2): 'Modüller'in stok satırının Kod hücresi. Stok Kodu olan ürün 'Stok · <kod>' (değişmez); Stok Kodu olmayan üründe programın iç
+ * kimliği ('stock-…') HİÇBİR yerde görünmez — öbür stok raporlarındaki gösterim (Stok Durumu, Stok Listesi, Dönem Stok Değeri: kodsuz ürünün Stok Kodu hücresi BOŞ, ad yan sütunda)
+ * gibi Kod 'Stok' kalır, ürün adı zaten Ad sütununda.
+ */
+const stockCode = code => (code ? `Stok · ${code}` : "Stok");
+const INTERNAL_NAME = /^[a-z]+(?:_[a-z]+)*$/;
+const INTERNAL_STOCK_CODE = /^Stok · stock-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const LINK_LABELS = new Set(["Bağı Arşiv Başvurusuna Çevrilen Ödeme", "Bağı Açık Kaleme Yönelen Ödeme"]);
+/**
+ * 2.5.3 DZ1 (M2 / M4 — DKB DÜŞÜK-1 / -3; BAŞ MİMAR KARARI K1): SAKLI Devir Raporu (arsiv/<yıl>/devir-raporu.json) OKUNURKEN — 2.5.2 ve önceki sürümlerin yazdığı raporda
+ * 'Hareketler'in Kod sütunu ve 'Listeler'in bağ satırları programın iç tablo adını, kodsuz ürünün stok satırı iç kimliği taşır. Okuma anında, yeni raporların kullandığı AYNI eşleme
+ * (TABLE_NAMES / tableName, stockCode) ile çevrilir; saklı dosya DEĞİŞMEZ. Satır sayısı, sırası ve tutar hücreleri AYNEN; yeni sürümün yazdığı (zaten Türkçe) rapor aynen döner.
+ * Ekran (/rapor), PDF ve Excel aynı çıktıyı kullanır. Dönüş YENİ nesne (girdi değişmez).
+ */
+export function readableStoredReport(rapor) {
+  if (!rapor || !Array.isArray(rapor.rows)) return rapor;
+  const rows = rapor.rows.map(row => {
+    if (!Array.isArray(row)) return row;
+    const [section, code, name] = row;
+    if (section === "Hareketler" && typeof code === "string" && INTERNAL_NAME.test(code)) return [section, tableName(code), ...row.slice(2)];
+    if (section === "Modüller" && typeof code === "string" && INTERNAL_STOCK_CODE.test(code)) return [section, stockCode(""), ...row.slice(2)];
+    if (section === "Listeler" && LINK_LABELS.has(code) && typeof name === "string") {
+      const m = /^([a-z]+(?:_[a-z]+)*) /.exec(name);
+      if (m) return [section, code, `${tableName(m[1])}${name.slice(m[1].length)}`, ...row.slice(3)];
+    }
+    return row;
+  });
+  return { ...rapor, rows };
+}
 
 /** Rapor tablosunun kolonları (ekran = PDF = Excel). */
 export const REPORT_HEADERS = Object.freeze(["Bölüm", "Kod", "Ad", "Arşiv (Kesim Günü)", "Yeni Yıl (Açılış Günü)", "Fark"]);
@@ -275,7 +305,7 @@ export function devirReport(plan, preflight = null, { companyLabel = "", measure
     byState.set(key, acc);
   }
   for (const [key, acc] of [...byState.entries()].sort(([a], [b]) => (a < b ? -1 : 1))) moduleRow("Çek / Senet", `${key} (${count(acc.adet)} Adet)`, acc.minor);
-  for (const item of plan.newYear.stok) moduleRow(`Stok · ${item.kod || item.urun}`, `${item.ad} — ${String(item.miktar).replace(".", ",")} ${item.birim}${item.eksi ? " (Eksi Stok)" : ""}`, item.degerMinor);
+  for (const item of plan.newYear.stok) moduleRow(stockCode(item.kod), `${item.ad} — ${String(item.miktar).replace(".", ",")} ${item.birim}${item.eksi ? " (Eksi Stok)" : ""}`, item.degerMinor);
   for (const item of plan.newYear.vergi) moduleRow(item.hesap, `${accountName(item.hesap)}${item.donem ? ` — ${monthText(item.donem)}` : ""}`, item.minor);
   for (const item of plan.newYear.supheli) moduleRow("Şüpheli Alacak", `${partyLabel(item.cari)} — Karşılık ${tl(item.karsilikMinor)}`, item.kalanMinor);
   for (const item of plan.newYear.digerAltDefter || []) moduleRow(`${item.hesap}${item.alt ? ` · ${item.alt}` : ""}`, item.neden === "kayit-tahsilati" ? "Kayıt Tahsilatları (Carisiz)" : `${accountName(item.hesap)} (Carisiz)`, item.minor);

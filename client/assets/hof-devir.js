@@ -377,10 +377,20 @@
       const at = new Date(iso);
       return `${Number.isNaN(at.getTime()) ? "" : `${anMetni.format(at)} — `}${YEDEK_TURU[m[8]]} (${m[9]})`;
     }
+    // 2.5.3 DZ1 (M3 — DKB DÜŞÜK-2; K3): Geri Al penceresinin 'Dönülecek Yedek' metni — okunur ad (B 223 biçimi, bu bilgisayarın saati — B 225) + yedeği ALAN KİŞİ (sunucunun
+    // yapılandırılmış 'alan' alanı; başlık metni ayrıştırılmaz): "12.12.2026 08:29 — Devir Öncesi Yedek (2026) · Ofis yöneticisi". Ad tanınmazsa sunucunun başlığı (kişi zaten içinde).
+    function geriAlYedekMetni(yedek) {
+      const y = yedek && typeof yedek === "object" ? yedek : {};
+      const ham = String(y.ad || "");
+      const okunur = yedekAdi(ham, { alindi: y.alindi });
+      if (okunur === ham) return String(y.baslik || ham);
+      const alan = String(y.alan || "").trim();
+      return alan ? `${okunur} · ${alan}` : okunur;
+    }
     // 2.5.3 P3a (B 224): program yeniden başlatılınca uygulanacak işlemin adı (sunucu archives[].yenile.bekleyen) — durum bandı 'Devri Yenile: …' yerine o işlemin adıyla.
     const BEKLEYEN_ISLEM = { "devri-geri-al": "Devri Geri Al", "devri-yenile": "Devri Yenile", devir: "Yıl Sonu Devri" };
 
-    return { yedekAdi, BEKLEYEN_ISLEM, esc, gun, sayi, ASAMALAR, asamaAdi, asamaOrani, yoklamaAraligi, yenileYoklamaAraligi, yonelmeEki, gunEki, saatKadar, HEDEFLER, hedefOf, hedefAdresi, iletiHtml, nedenlerHtml, hataNedenleri, raporHtml, ADIMLAR, ileriDurumu, devirYillari, arsivNotu, geriAlDurumu, yenileDurumu, cakismaHtml, sifirlaKilitCumlesi, yenileDugmesi, yenileSonucu, yenile001Sonucu, acilisBildirimi };
+    return { yedekAdi, geriAlYedekMetni, BEKLEYEN_ISLEM, esc, gun, sayi, ASAMALAR, asamaAdi, asamaOrani, yoklamaAraligi, yenileYoklamaAraligi, yonelmeEki, gunEki, saatKadar, HEDEFLER, hedefOf, hedefAdresi, iletiHtml, nedenlerHtml, hataNedenleri, raporHtml, ADIMLAR, ileriDurumu, devirYillari, arsivNotu, geriAlDurumu, yenileDurumu, cakismaHtml, sifirlaKilitCumlesi, yenileDugmesi, yenileSonucu, yenile001Sonucu, acilisBildirimi };
   })();
   /* D5-SAF-BITIS */
 
@@ -1140,28 +1150,35 @@
   }
   async function deneYokla() {
     if (!S.dene?.id) return;
+    let sonraki;
     try {
-      S.dene = await HOF.api(`/api/admin/devir/uygula-dene/${encodeURIComponent(S.dene.id)}`);
+      sonraki = await HOF.api(`/api/admin/devir/uygula-dene/${encodeURIComponent(S.dene.id)}`);
     } catch (error) {
       if (error.status === 0) return poll(deneYokla);
-      S.dene = { state: "stopped", nedenler: D5.hataNedenleri(error) };
+      sonraki = { state: "stopped", nedenler: D5.hataNedenleri(error) };
     }
+    if (sonraki.state === "running") {
+      S.dene = sonraki;
+      if (S.adim === 4) ciz();
+      return poll(deneYokla);
+    }
+    // 2.5.3 DZ1 (P3A-YU-1): denetim bitince ön izleme ÖNCE tazelenir, ekran SONRA çizilir — durunca rapor nedenle gelir; sonraki deneme tamam bitince önceki durmanın
+    // nedeni ('Devir Denetimi Tutmadı') 'Denetim Tamam' ile aynı anda bir an bile görünmez (tazeleme bitene dek ekranda 'sürüyor' kalır).
+    if (sonraki.state === "stopped" || S.preview?.durmaRaporu) await onizlemeTazele({ tamam: sonraki.state === "done" });
+    S.dene = sonraki;
     if (S.adim === 4) ciz();
-    if (S.dene.state === "running") poll(deneYokla);
-    // Durunca raporu nedenle tazele; sonraki deneme bitince (önceki durmanın nedeni raporda kaldıysa) nedensiz hâle döndür.
-    else if (S.dene.state === "stopped" || S.preview?.durmaRaporu) onizlemeTazele();
   }
   // 2.5.3 P3a (B 211 (1)): devir (Denetle / Devri Başlat) ön denetimden SONRA durunca ön izlemenin Devir Raporu durduran nedenleri de taşır (sunucu durmaRaporu) — ön izleme bir kez
-  // yeniden okunur. Okunamazsa (program yeniden başladı) ekrandaki rapor olduğu gibi kalır; yeni ön izleme BAŞLATILMAZ.
-  async function onizlemeTazele() {
+  // yeniden okunur; ÇİZMEZ (çağıran çizer). Okunamazsa (program yeniden başladı) rapor olduğu gibi kalır — yalnız tamam biten denetimden sonra önceki durmanın nedeni düşer (sunucu
+  // her yeni denemenin başında o nedenleri siler); yeni ön izleme BAŞLATILMAZ.
+  async function onizlemeTazele({ tamam = false } = {}) {
     if (!S.preview?.id || S.preview.state !== "done") return;
     try {
       const data = await HOF.api(`/api/admin/devir/preview/${encodeURIComponent(S.preview.id)}`);
       if (data?.state === "done") S.preview = data;
     } catch {
-      return;
+      if (tamam && S.preview.durmaRaporu) S.preview = { ...S.preview, durmaRaporu: undefined };
     }
-    if (S.adim === 4) ciz();
   }
 
   // ---------- Devir (takaslı uç) ----------
@@ -1214,7 +1231,7 @@
       ciz();
       return yenidenBaslamaBekle(() => arsivdenSonuc(S.job));
     }
-    if (S.job.state === "stopped") onizlemeTazele();
+    if (S.job.state === "stopped") onizlemeTazele().then(() => S.adim === 4 && ciz());
     bitir();
   }
   // Program yeniden başladı mı: (1) sağlık yanıtının çalışma süresi küçüldü (süreç yeniden açıldı; yanıt { ok, data } sarılı), ya da (2) sunucu yanıt veriyor ve bu şirketin bakım
@@ -1647,7 +1664,7 @@
           <div><dt>Geri Alınacak Yıl</dt><dd>${esc(onBilgi.yil || "—")}</dd></div>
           <div><dt>Son İşlem Tarihi</dt><dd>${esc(gun(onBilgi.kesim) || "—")}</dd></div>
           <div><dt>Devir Anı</dt><dd>${onBilgi.devirAni ? esc(HOF.formatDateTime(onBilgi.devirAni)) : "—"}</dd></div>
-          <div><dt>Dönülecek Yedek</dt><dd>${onBilgi.yedek ? `<b data-devir-yedek-baslik title="${esc(onBilgi.yedek.ad)}">${esc(D5.yedekAdi(onBilgi.yedek.ad, { alindi: onBilgi.yedek.alindi }) !== String(onBilgi.yedek.ad || "") ? D5.yedekAdi(onBilgi.yedek.ad, { alindi: onBilgi.yedek.alindi }) : onBilgi.yedek.baslik || onBilgi.yedek.ad)}</b><small>${esc(boyut(onBilgi.yedek.boy))}</small>` : "Bulunamadı"}</dd></div>
+          <div><dt>Dönülecek Yedek</dt><dd>${onBilgi.yedek ? `<b data-devir-yedek-baslik title="${esc(onBilgi.yedek.ad)}">${esc(D5.geriAlYedekMetni(onBilgi.yedek))}</b><small>${esc(boyut(onBilgi.yedek.boy))}</small>` : "Bulunamadı"}</dd></div>
         </dl>
         ${yenilendi ? `<p class="hof-devir-bilgi" data-devir-geri-al-yenilendi>${esc(`Bu devir ${HOF.formatDateTime(yenilendi)} tarihinde yenilendi. Geri alınca şirket ilk devirden önceki yedeğe döner; yenilemede yapılan düzeltmeler de geri alınır.`)}</p>` : ""}
         ${onBilgi.yenidenBaslatma ? '<p class="hof-devir-bilgi" data-devir-yeniden-baslatma>Program yeniden başlatılacak (ilk şirket, 001); açık pencereler kendiliğinden yenilenir.</p>' : ""}

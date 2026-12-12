@@ -30,7 +30,7 @@ import { reportFileBase } from "../lib/report-files.mjs";
 import { ROOT_COMPANY_ID } from "../lib/companies.mjs";
 import { resolveDbPath } from "../lib/db-path.mjs";
 import { checkCutoff, DEVIR_OPTIONS } from "../lib/devir/plan.mjs";
-import { devirReportPdf, devirReportXlsx, withStopReasons } from "../lib/devir/report.mjs";
+import { devirReportPdf, devirReportXlsx, readableStoredReport, withStopReasons } from "../lib/devir/report.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { runPreview } from "../lib/devir/plan-worker.mjs";
 import { bakimKapisiIletisi, beklenmeyenHataIletisi, degismezFarklari, devirIletisi, devirTakasIletisi, devirUygulamaIletisi, DEVIR_TARGETS, onIzlemeBayatIletisi, onIzlemeReddiIletisi } from "../lib/devir/iletiler.mjs";
@@ -242,6 +242,8 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       throw refuse(404, devirIletisi({ kod: "devir-rapor-okunamadi", baslik: "Devir Raporu Okunamadı", neOldu: `${year} devrinin raporu arşiv klasöründe bulunamadı ya da okunamadı`, neden: "Rapor dosyası taşınmış ya da bozulmuş olabilir; devrin sayıları arşivde ve yeni yılda duruyor", neYapmali: ["Arşivi Doğrula'yı çalıştırın", "Sorun sürerse destek ekibine iletin"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" }));
     }
     const onceki = readdirSync(dir).filter(name => /^devir-raporu-devir-\d{4}-[a-z0-9-]+\.json$/.test(name)).sort();
+    // 2.5.3 DZ1 (K1): eski sürümün sakladığı raporda iç tablo adı / iç stok kimliği okuma anında Türkçeye çevrilir (dosya değişmez) — /rapor, rapor.pdf, rapor.xlsx aynı.
+    if (data && typeof data === "object" && data.rapor) data = { ...data, rapor: readableStoredReport(data.rapor) };
     return { company, year, data, onceki };
   };
   // 2.5.3 P3a (B 221 — F-8 (b) = A, kullanıcı 11.12.2026 AYNEN: "Muhasebe rolü Devir Raporu'nu okur"): uygulanmış devrin Devir Raporu (ekran / PDF / Excel) YALNIZ OKUMA için
@@ -964,7 +966,8 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       kesim: facts.entry?.cutoff || "",
       devirAni: facts.entry?.createdAt || "",
       devirCalisma: facts.entry?.runId || "",
-      yedek: facts.backup ? { ad: facts.backup.name, baslik: facts.backup.title || devirBackupTitle(facts.backup), alindi: facts.backup.createdAt || "", boy: facts.backup.size || 0 } : null,
+      // 2.5.3 DZ1 (M3 — DKB DÜŞÜK-2; K3): yedeği ALAN KİŞİ yapılandırılmış alanda ('alan'; bildirgenin createdBy.name'i) — pencere başlık metnini ayrıştırmaz.
+      yedek: facts.backup ? { ad: facts.backup.name, baslik: facts.backup.title || devirBackupTitle(facts.backup), alindi: facts.backup.createdAt || "", alan: facts.backup.createdBy?.name || "", boy: facts.backup.size || 0 } : null,
       // 2.5.2 D4c TUR 2 (D (3)): son Devri Geri Al (canlı dosyanın devir.lastUndo izi; yoksa null).
       sonGeriAl: lastUndoOf(company),
       sonrakiKayit: facts.sonrakiKayit,
