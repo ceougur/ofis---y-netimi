@@ -11,12 +11,19 @@ if [ ! -f $E/model.py ]; then
   mkdir -p $EK && git -C $AN archive 974436858 $M | tar -x -C $EK || exit 1
   cp $K/$M/test_model.py $E/test_model.py && cp -r $K/$M/senaryolar/. $E/senaryolar/ || exit 1
 fi
+# (20:40 UTC düzeltme) ajanın yöntemi yeni senaryolar_elle.py'yi de taşır (_S206, _S210, ElleSenaryolar test_s2…_b21_); ilk koşuda eksikti → 7 test (15 değil).
+cmp -s $K/$M/senaryolar_elle.py $E/senaryolar_elle.py || cp $K/$M/senaryolar_elle.py $E/senaryolar_elle.py || exit 1
 kos() { local ad=$1 tz=$2; shift 2
   ( cd "$K" && TZ=$tz KANIT_DIR="$O/kanit" node tools/kanit.mjs kos "$ad" -- "$@" ) > "$O/$ad.out" 2>&1
   local c=$?; echo "$(date -u +%H:%M:%S) $ad TZ=$tz çıkış $c · $(grep -m1 '\[kanit\]' "$O/$ad.out" | cut -c1-200)" >> "$O/ozet.txt"; return 0; }
 [ "$(git -C $K rev-parse HEAD)" = "094811db106cbba795966dfe324b5f51c9ba0c88" ] || { echo "kb2b HEAD beklenen değil" >> $O/ozet.txt; exit 1; }
 echo "$(date -u +%H:%M:%S) BAŞLA $* yük $(cut -d' ' -f1-3 /proc/loadavg)" >> $O/ozet.txt
 case "$1" in
+eski)
+  for tz in UTC Europe/Istanbul; do s=$( [ $tz = UTC ] && echo utc || echo ist )
+    ( cd $E && TZ=$tz python3 -I -B $K/docs/kanit/2026-12-12/kb2b-eski-kirmizi-kos.py $E ) > $O/kb2b-yk-eski2-$s.txt 2>&1
+    echo "$(date -u +%H:%M:%S) kb2b-yk-eski2-$s çıkış $? · $(grep -E '^# (tests|pass|fail)' $O/kb2b-yk-eski2-$s.txt | tr '\n' ' ')" >> $O/ozet.txt
+  done;;
 ana)
   kos kb2b-yk-oz-utc UTC python3 -I -B $M/test_model.py
   kos kb2b-yk-oz-ist Europe/Istanbul python3 -I -B $M/test_model.py

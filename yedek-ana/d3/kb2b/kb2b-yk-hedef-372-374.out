@@ -1,0 +1,9 @@
+temel (bozulmamış model): 416 test, 0 kırmızı
+aralık 372:374: 2 / 483 mutant
+KD3-05 S-T5-1: bakiyesi 0 carinin ayrılmış devir kalemleri yeni yıl kuyruğuna yüklenmez ÖLDÜ       (1/320 test kırmızı: test_s211a_b21_sk31_sirasi_bakiye_sifir_devirli)
+KD3-05b S-T5-1: Devir Raporu bakiyesi 0 carinin ayrılmış kalemini / net satırını yazmaz ÖLDÜ       (1/97 test kırmızı: test_ST21_bakiyesi_sifir_carinin_ayrilmis_kalemleri_devir_satirinda)
+# tests 2
+# pass 2
+# fail 0
+
+[kanit] kb2b-yk-hedef-372-374: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 094811d +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5

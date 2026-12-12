@@ -1,0 +1,32 @@
+{
+  "ad": "kb2b-yk-hedef-348-349",
+  "komut": "python3 -I -B test/bagimsiz/muhasebe/mutasyon.py",
+  "commit": "094811db106cbba795966dfe324b5f51c9ba0c88",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T16:32:19.885Z",
+  "sure_sn": 114.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1,
+    "gecen": 1,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/kb2b/kanit/2026-12-12/kb2b-yk-hedef-348-349.log",
+  "klasor": "/root/destek-ortam/ana-yk/kb2b",
+  "ham_cikti_sha256": "11a71f40c71b6c7c2fd76ba9d1a1bfacf0dd0526df266b52edd2ac4e3efe14c3",
+  "ham_cikti_bayt": 310
+}

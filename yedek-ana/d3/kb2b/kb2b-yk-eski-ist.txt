@@ -1,0 +1,75 @@
+test_B21_K2_azalis_K1_araligi_devirde_susar (test_model.BakimB21.test_B21_K2_azalis_K1_araligi_devirde_susar) ... ERROR
+test_B21_K2_azalis_dusen_fis_K_araligi_susar (test_model.BakimB21.test_B21_K2_azalis_dusen_fis_K_araligi_susar) ... ERROR
+test_B21_kalemsiz_iade_bolme_matrah_once (test_model.BakimB21.test_B21_kalemsiz_iade_bolme_matrah_once) ... ERROR
+test_B21_kalemsiz_iade_degismezi_elle_senaryolarda (test_model.BakimB21.test_B21_kalemsiz_iade_degismezi_elle_senaryolarda) ... ERROR
+test_B21_mahsup_acik_siniri_girildigi_an (test_model.BakimB21.test_B21_mahsup_acik_siniri_girildigi_an) ... ERROR
+test_B21_mahsup_acik_siniri_yedekten_susar (test_model.BakimB21.test_B21_mahsup_acik_siniri_yedekten_susar) ... FAIL
+test_B21_mahsup_devirden_once_kabul_devirde_I16_13_susar (test_model.BakimB21.test_B21_mahsup_devirden_once_kabul_devirde_I16_13_susar) ... ok
+
+======================================================================
+ERROR: test_B21_K2_azalis_K1_araligi_devirde_susar (test_model.BakimB21.test_B21_K2_azalis_K1_araligi_devirde_susar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/ana-yk/kb2b-eski/test/bagimsiz/muhasebe/test_model.py", line 2332, in test_B21_K2_azalis_K1_araligi_devirde_susar
+    M.kos(senaryo(E._S206 + [o("kdv_mahsup", ay="2025-12"), o("devir", K="2026-12-31", bugun="2027-02-05", ad="d")]))
+                  ^^^^^^^
+AttributeError: module 'senaryolar_elle' has no attribute '_S206'. Did you mean: '_S200'?
+
+======================================================================
+ERROR: test_B21_K2_azalis_dusen_fis_K_araligi_susar (test_model.BakimB21.test_B21_K2_azalis_dusen_fis_K_araligi_susar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/ana-yk/kb2b-eski/test/bagimsiz/muhasebe/test_model.py", line 2325, in test_B21_K2_azalis_dusen_fis_K_araligi_susar
+    M.kos(senaryo(E._S206 + [o("kdv_mahsup_geri_al", ay="2026-12"), o("kdv_mahsup", ay="2026-12")]))
+                  ^^^^^^^
+AttributeError: module 'senaryolar_elle' has no attribute '_S206'. Did you mean: '_S200'?
+
+======================================================================
+ERROR: test_B21_kalemsiz_iade_bolme_matrah_once (test_model.BakimB21.test_B21_kalemsiz_iade_bolme_matrah_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/ana-yk/kb2b-eski/test/bagimsiz/muhasebe/test_model.py", line 2344, in test_B21_kalemsiz_iade_bolme_matrah_once
+    self.assertEqual(M.kalemsiz_iade_bol(top, oran), bek, (top, oran))
+                     ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'model' has no attribute 'kalemsiz_iade_bol'
+
+======================================================================
+ERROR: test_B21_kalemsiz_iade_degismezi_elle_senaryolarda (test_model.BakimB21.test_B21_kalemsiz_iade_degismezi_elle_senaryolarda)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/ana-yk/kb2b-eski/test/bagimsiz/muhasebe/test_model.py", line 2355, in test_B21_kalemsiz_iade_degismezi_elle_senaryolarda
+    self.assertTrue(any(M.kalemsiz_iade_bol(M_ + K_, r) == (M_, K_) for r in M.KDV_ORANLARI), (s["ad"], x.get("id"), M_, K_))
+                                                                             ^^^^^^^^^^^^^^
+AttributeError: module 'model' has no attribute 'KDV_ORANLARI'. Did you mean: 'KDV_HESAPLARI'?
+
+======================================================================
+ERROR: test_B21_mahsup_acik_siniri_girildigi_an (test_model.BakimB21.test_B21_mahsup_acik_siniri_girildigi_an)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/ana-yk/kb2b-eski/test/bagimsiz/muhasebe/test_model.py", line 2385, in test_B21_mahsup_acik_siniri_girildigi_an
+    mf, ma = E._S210[0], E._S210[2]
+             ^^^^^^^
+AttributeError: module 'senaryolar_elle' has no attribute '_S210'. Did you mean: '_S200'?
+
+======================================================================
+FAIL: test_B21_mahsup_acik_siniri_yedekten_susar (test_model.BakimB21.test_B21_mahsup_acik_siniri_yedekten_susar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/ana-yk/kb2b-eski/test/bagimsiz/muhasebe/test_model.py", line 2376, in test_B21_mahsup_acik_siniri_yedekten_susar
+    with self.assertRaises(AssertionError) as cm:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.006s
+
+FAILED (failures=1, errors=5)
+# tests 7
+# pass 1
+# fail 6
+KIRMIZI test_B21_mahsup_acik_siniri_yedekten_susar :: Traceback (most recent call last): | File "/root/destek-ortam/ana-yk/kb2b-eski/test/bagimsiz/muhasebe/test_model.py", line 2376, in test_B21_mahsup_acik_siniri_yedekten_susar | with self.assertRaises(AssertionError) as cm: | ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^ | AssertionError: AssertionError not raised
+KIRMIZI test_B21_K2_azalis_K1_araligi_devirde_susar :: Traceback (most recent call last): | File "/root/destek-ortam/ana-yk/kb2b-eski/test/bagimsiz/muhasebe/test_model.py", line 2332, in test_B21_K2_azalis_K1_araligi_devirde_susar | M.kos(senaryo(E._S206 + [o("kdv_mahsup", ay="2025-12"), o("devir", K="2026-12-31", bugun="2027-02-05", ad="d")])) | ^^^^^^^ | AttributeError: module 'senaryolar_elle' has no attribute '_S206'. Did you mean: '_S200'?
+KIRMIZI test_B21_K2_azalis_dusen_fis_K_araligi_susar :: Traceback (most recent call last): | File "/root/destek-ortam/ana-yk/kb2b-eski/test/bagimsiz/muhasebe/test_model.py", line 2325, in test_B21_K2_azalis_dusen_fis_K_araligi_susar | M.kos(senaryo(E._S206 + [o("kdv_mahsup_geri_al", ay="2026-12"), o("kdv_mahsup", ay="2026-12")])) | ^^^^^^^ | AttributeError: module 'senaryolar_elle' has no attribute '_S206'. Did you mean: '_S200'?
+KIRMIZI test_B21_kalemsiz_iade_bolme_matrah_once :: Traceback (most recent call last): | File "/root/destek-ortam/ana-yk/kb2b-eski/test/bagimsiz/muhasebe/test_model.py", line 2344, in test_B21_kalemsiz_iade_bolme_matrah_once | self.assertEqual(M.kalemsiz_iade_bol(top, oran), bek, (top, oran)) | ^^^^^^^^^^^^^^^^^^^ | AttributeError: module 'model' has no attribute 'kalemsiz_iade_bol'
+KIRMIZI test_B21_kalemsiz_iade_degismezi_elle_senaryolarda :: Traceback (most recent call last): | File "/root/destek-ortam/ana-yk/kb2b-eski/test/bagimsiz/muhasebe/test_model.py", line 2355, in test_B21_kalemsiz_iade_degismezi_elle_senaryolarda | self.assertTrue(any(M.kalemsiz_iade_bol(M_ + K_, r) == (M_, K_) for r in M.KDV_ORANLARI), (s["ad"], x.get("id"), M_, K_)) | ^^^^^^^^^^^^^^ | AttributeError: module 'model' has no attribute 'KDV_ORANLARI'. Did you mean: 'KDV_HESAPLARI'?
+KIRMIZI test_B21_mahsup_acik_siniri_girildigi_an :: Traceback (most recent call last): | File "/root/destek-ortam/ana-yk/kb2b-eski/test/bagimsiz/muhasebe/test_model.py", line 2385, in test_B21_mahsup_acik_siniri_girildigi_an | mf, ma = E._S210[0], E._S210[2] | ^^^^^^^ | AttributeError: module 'senaryolar_elle' has no attribute '_S210'. Did you mean: '_S200'?

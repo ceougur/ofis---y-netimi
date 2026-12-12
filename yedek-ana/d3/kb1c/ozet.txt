@@ -1,0 +1,23 @@
+16:06:01 BAŞLA ana yük 1.18 1.43 1.83
+16:13:22 kb1c-yk-oz-utc TZ=UTC çıkış 0 · [kanit] kb1c-yk-oz-utc: GEÇTİ · çıkış 0 · 21539/21539 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 22cd507 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+16:20:44 kb1c-yk-oz-ist TZ=Europe/Istanbul çıkış 0 · [kanit] kb1c-yk-oz-ist: GEÇTİ · çıkış 0 · 21539/21539 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 22cd507 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+16:20:58 kb1c-yk-mut-utc TZ=UTC çıkış 0 · [kanit] kb1c-yk-mut-utc: GEÇTİ · çıkış 0 · 8/8 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 22cd507 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+16:20:59 kb1c-yk-eski-utc TZ=UTC çıkış 0 · [kanit] kb1c-yk-eski-utc: GEÇTİ · çıkış 0 · 5/5 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 22cd507 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+16:21:10 kb1c-yk-mut-ist TZ=Europe/Istanbul çıkış 0 · [kanit] kb1c-yk-mut-ist: GEÇTİ · çıkış 0 · 8/8 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 22cd507 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+16:21:11 kb1c-yk-eski-ist TZ=Europe/Istanbul çıkış 0 · [kanit] kb1c-yk-eski-ist: GEÇTİ · çıkış 0 · 5/5 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 22cd507 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+16:21:30 kb1c-yk-g3 çıkış 0 (döküm elle okunur)
+16:21:30 BİTTİ ana yük 3.00 3.47 3.17
+16:38:28 BAŞLA tam yük 1.01 1.86 2.65
+16:39:01 kb1c-yk-tam-utc-p1 TZ=UTC çıkış 0 · [kanit] kb1c-yk-tam-utc-p1: GEÇTİ · çıkış 0 · 38/38 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 22cd507 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+16:39:33 kb1c-yk-tam-utc-p2 TZ=UTC çıkış 0 · [kanit] kb1c-yk-tam-utc-p2: GEÇTİ · çıkış 0 · 38/38 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 22cd507 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+16:40:07 kb1c-yk-tam-utc-p3 TZ=UTC çıkış 0 · [kanit] kb1c-yk-tam-utc-p3: GEÇTİ · çıkış 0 · 38/38 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 22cd507 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+16:40:38 kb1c-yk-tam-utc-p4 TZ=UTC çıkış 0 · [kanit] kb1c-yk-tam-utc-p4: GEÇTİ · çıkış 0 · 38/38 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 22cd507 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+16:41:10 kb1c-yk-tam-utc-p5 TZ=UTC çıkış 0 · [kanit] kb1c-yk-tam-utc-p5: GEÇTİ · çıkış 0 · 37/37 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 22cd507 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+16:41:40 kb1c-yk-tam-utc-p6 TZ=UTC çıkış 0 · [kanit] kb1c-yk-tam-utc-p6: GEÇTİ · çıkış 0 · 37/37 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 22cd507 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+16:42:16 kb1c-yk-tam-utc-p7 TZ=UTC çıkış 0 · [kanit] kb1c-yk-tam-utc-p7: GEÇTİ · çıkış 0 · 37/37 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 22cd507 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+16:42:48 kb1c-yk-tam-utc-p8 TZ=UTC çıkış 0 · [kanit] kb1c-yk-tam-utc-p8: GEÇTİ · çıkış 0 · 37/37 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 22cd507 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+16:43:19 kb1c-yk-tam-utc-p9 TZ=UTC çıkış 0 · [kanit] kb1c-yk-tam-utc-p9: GEÇTİ · çıkış 0 · 37/37 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 22cd507 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+16:43:56 kb1c-yk-tam-utc-p10 TZ=UTC çıkış 0 · [kanit] kb1c-yk-tam-utc-p10: GEÇTİ · çıkış 0 · 37/37 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 22cd507 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+16:44:25 kb1c-yk-tam-utc-p11 TZ=UTC çıkış 0 · [kanit] kb1c-yk-tam-utc-p11: GEÇTİ · çıkış 0 · 37/37 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 22cd507 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+16:44:56 kb1c-yk-tam-utc-p12 TZ=UTC çıkış 0 · [kanit] kb1c-yk-tam-utc-p12: GEÇTİ · çıkış 0 · 37/37 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 22cd507 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+16:44:56 BİTTİ tam yük 1.01 1.27 2.10
