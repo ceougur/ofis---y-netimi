@@ -1,0 +1,30 @@
+B 218 gerçek aday listesi (10.12.2026 birleşik koşusu: origin/claude/ajan-252-ana:yedek-ana/d2/birlesik/komsu-aday.txt, 587 satır)
+Eski süzgeç  grep -E '^test/.*\.mjs$'  : 587 yol, *.test.mjs olmayan 26
+Yeni araç  node tools/komsu-listesi.mjs --aday <liste>  : 560 yol, *.test.mjs olmayan 0; elenen 27 (26 test dosyası değil + 1 bu ağaçta dosya yok)
+Eski süzgecin aldığı test dışı yollar:
+test/c7b-tur3-yoklama.mjs
+test/excel-denetim/denetim.mjs
+test/excel-denetim/ekran-hafta.mjs
+test/excel-denetim/rapor-al.mjs
+test/excel-denetim/saldiri.mjs
+test/guvenilirlik/defter-olgulari.mjs
+test/guvenilirlik/iade-onarim-veri.mjs
+test/guvenilirlik/kapama-k1-fark.mjs
+test/guvenilirlik/kapama-k1-oncesi.mjs
+test/guvenilirlik/kirmizi-r1-r2.mjs
+test/guvenilirlik/m30-fark.mjs
+test/guvenilirlik/m30-uretici.mjs
+test/guvenilirlik/onarim-dokum.mjs
+test/guvenilirlik/onarim-hiz-veri.mjs
+test/guvenilirlik/uretici.mjs
+test/helpers.mjs
+test/kilit2-pos-olcum.mjs
+test/mali-musavir-217.mjs
+test/mutabakat/motor.mjs
+test/qa/qa-fatura.mjs
+test/r2-249/cesit-hazirla.mjs
+test/r2-249/mutasyon.mjs
+test/r2-249/sql-suzme-deneme.mjs
+test/s229-en-kucuk.mjs
+test/tyk-mutasyon-250.mjs
+test/whatsapp-w1a-goc-250.mjs
