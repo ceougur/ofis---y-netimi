@@ -1,0 +1,2827 @@
+TAP version 13
+# Subtest: Doğrulama Kapısı — beklenen liste ↔ CI adımları
+    # Subtest: ci.yml'de koşan her kanıt kaydı kapının --beklenen listesinde, listede koşmayan ad yok
+    ok 1 - ci.yml'de koşan her kanıt kaydı kapının --beklenen listesinde, listede koşmayan ad yok
+      ---
+      duration_ms: 1.751382
+      type: 'test'
+      ...
+    # Subtest: yayın iş akışı CI'nin koştuğu her arayüz senaryosunu koşar
+    ok 2 - yayın iş akışı CI'nin koştuğu her arayüz senaryosunu koşar
+      ---
+      duration_ms: 0.434142
+      type: 'test'
+      ...
+    1..2
+ok 1 - Doğrulama Kapısı — beklenen liste ↔ CI adımları
+  ---
+  duration_ms: 2.873665
+  type: 'suite'
+  ...
+# Subtest: Bağımsız kâhinler iş akışında koşar
+    # Subtest: her test:kahin-* betiği ci.yml ya da uzun-dogrulama.yml'de kanit.mjs kos ile koşar ve kapı listesinde
+    ok 1 - her test:kahin-* betiği ci.yml ya da uzun-dogrulama.yml'de kanit.mjs kos ile koşar ve kapı listesinde
+      ---
+      duration_ms: 1.703821
+      type: 'test'
+      ...
+    1..1
+ok 2 - Bağımsız kâhinler iş akışında koşar
+  ---
+  duration_ms: 1.787487
+  type: 'suite'
+  ...
+# Subtest: Uzun Doğrulama Kapısı — beklenen liste ↔ matris
+    # Subtest: mutabakat ve güvenilirlik matrislerinin her kaydı kapıda bekleniyor, fazlası yok; plan alt sınırı karşılanıyor
+    ok 1 - mutabakat ve güvenilirlik matrislerinin her kaydı kapıda bekleniyor, fazlası yok; plan alt sınırı karşılanıyor
+      ---
+      duration_ms: 1.050597
+      type: 'test'
+      ...
+    1..1
+ok 3 - Uzun Doğrulama Kapısı — beklenen liste ↔ matris
+  ---
+  duration_ms: 1.132216
+  type: 'suite'
+  ...
+# (node:26868) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D3 tur 3 — (a)(b)(e) API verisiyle bütün durdurma nedenleri birlikte: dört alan, veriyle aynı değerler, kararlı sıra, Devir Raporu'nda iki başlık
+    # Subtest: (a) her DURDURUR nedeni dört alanlı; sayı / belge no / tarih veri tabanıyla aynı
+    ok 1 - (a) her DURDURUR nedeni dört alanlı; sayı / belge no / tarih veri tabanıyla aynı
+      ---
+      duration_ms: 3.401619
+      type: 'test'
+      ...
+    # Subtest: (a) UYARIR maddeleri de dört alanlı; uyarılar durdururla karışmaz
+    ok 2 - (a) UYARIR maddeleri de dört alanlı; uyarılar durdururla karışmaz
+      ---
+      duration_ms: 0.260248
+      type: 'test'
+      ...
+    # Subtest: (b) iki ön izleme: nedenler ve sıraları bayt bayt aynı
+    ok 3 - (b) iki ön izleme: nedenler ve sıraları bayt bayt aynı
+      ---
+      duration_ms: 0.19441
+      type: 'test'
+      ...
+    # Subtest: (e) Devir Raporu: 'Devri Durduran Nedenler' ve 'Uyarılar' ayrı başlıklar; ekran = Excel = PDF aynı cümleler
+    ok 4 - (e) Devir Raporu: 'Devri Durduran Nedenler' ve 'Uyarılar' ayrı başlıklar; ekran = Excel = PDF aynı cümleler
+      ---
+      duration_ms: 56.934635
+      type: 'test'
+      ...
+    1..4
+ok 4 - D3 tur 3 — (a)(b)(e) API verisiyle bütün durdurma nedenleri birlikte: dört alan, veriyle aynı değerler, kararlı sıra, Devir Raporu'nda iki başlık
+  ---
+  duration_ms: 997.630175
+  type: 'suite'
+  ...
+# Subtest: D3 tur 3 — (a) Defter Mutabakatı (kural kancası; ön izlemenin aynı işlevi, iş parçacığısız)
+    # Subtest: Defter Mutabakatı DURDURUR (120 farkı 500,00 TL; dört alan)
+    ok 1 - Defter Mutabakatı DURDURUR (120 farkı 500,00 TL; dört alan)
+      ---
+      duration_ms: 0.45004
+      type: 'test'
+      ...
+    1..1
+ok 5 - D3 tur 3 — (a) Defter Mutabakatı (kural kancası; ön izlemenin aynı işlevi, iş parçacığısız)
+  ---
+  duration_ms: 317.07064
+  type: 'suite'
+  ...
+# Subtest: D3 tur 3 — (a) planın kendi sorunları (program tutarlı veride üretmez — OLGU düzeyinde, her sorun türü): cari adı, hesap, iki tutar
+    # Subtest: her plan sorunu ve değişmez dört alanlı; tutarlar sorundaki sayılarla aynı
+    ok 1 - her plan sorunu ve değişmez dört alanlı; tutarlar sorundaki sayılarla aynı
+      ---
+      duration_ms: 1.991572
+      type: 'test'
+      ...
+    1..1
+ok 6 - D3 tur 3 — (a) planın kendi sorunları (program tutarlı veride üretmez — OLGU düzeyinde, her sorun türü): cari adı, hesap, iki tutar
+  ---
+  duration_ms: 2.114499
+  type: 'suite'
+  ...
+# Subtest: D3 tur 3 — (a)(c) ön izleme reddi ve beklenmeyen hata: Türkçe dört alan + 'Verileriniz değişmedi.'; yalnız uyarı varken geçilebilir
+    # Subtest: (c) temiz şirket: DURDURUR yok, yalnız uyarı (Aralık mahsubu, 001) → geçilebilir
+    ok 1 - (c) temiz şirket: DURDURUR yok, yalnız uyarı (Aralık mahsubu, 001) → geçilebilir
+      ---
+      duration_ms: 216.295762
+      type: 'test'
+      ...
+    # Subtest: ret: 31.12 olmayan tarih / bu yıl / geçersiz seçenek → 400, kod makine alanında, ileti dört alanlı
+    ok 2 - ret: 31.12 olmayan tarih / bu yıl / geçersiz seçenek → 400, kod makine alanında, ileti dört alanlı
+      ---
+      duration_ms: 6.287501
+      type: 'test'
+      ...
+    # Subtest: beklenmeyen hata (okuyucunun okuduğu sütun yok — ham veri): Türkçe cümle + 'Verileriniz değişmedi.'; ham ileti yanıta girmez; veri aynı
+    ok 3 - beklenmeyen hata (okuyucunun okuduğu sütun yok — ham veri): Türkçe cümle + 'Verileriniz değişmedi.'; ham ileti yanıta girmez; veri aynı
+      ---
+      duration_ms: 235.417032
+      type: 'test'
+      ...
+    1..3
+ok 7 - D3 tur 3 — (a)(c) ön izleme reddi ve beklenmeyen hata: Türkçe dört alan + 'Verileriniz değişmedi.'; yalnız uyarı varken geçilebilir
+  ---
+  duration_ms: 738.139364
+  type: 'suite'
+  ...
+# Subtest: D3 tur 3 — (d) kaynak tarayan denetim: durdurma / uyarı / ret yolu ileti yardımcısını atlayamaz (satır bölme /\\r?\\n/ — ders 27)
+    # Subtest: preflight.mjs: stop / warn listesine yalnız devirIletisi ya da problemIletisi girer; ham 'metin:' yok
+    ok 1 - preflight.mjs: stop / warn listesine yalnız devirIletisi ya da problemIletisi girer; ham 'metin:' yok
+      ---
+      duration_ms: 2.162297
+      type: 'test'
+      ...
+    # Subtest: routes/devir.mjs ön izleme bölümü: HttpError yalnız refuse() ile; başarısız işin iletisi ham hata iletisi değil
+    ok 2 - routes/devir.mjs ön izleme bölümü: HttpError yalnız refuse() ile; başarısız işin iletisi ham hata iletisi değil
+      ---
+      duration_ms: 1.595292
+      type: 'test'
+      ...
+    # Subtest: devir modüllerinde iletiler.mjs dışında seviye / metin nesnesi kurulmaz
+    ok 3 - devir modüllerinde iletiler.mjs dışında seviye / metin nesnesi kurulmaz
+      ---
+      duration_ms: 4.975881
+      type: 'test'
+      ...
+    # Subtest: iletiDenetimi yasak kalıpları yakalar (dişi)
+    ok 4 - iletiDenetimi yasak kalıpları yakalar (dişi)
+      ---
+      duration_ms: 0.394607
+      type: 'test'
+      ...
+    1..4
+ok 8 - D3 tur 3 — (d) kaynak tarayan denetim: durdurma / uyarı / ret yolu ileti yardımcısını atlayamaz (satır bölme /\\r?\\n/ — ders 27)
+  ---
+  duration_ms: 9.300354
+  type: 'suite'
+  ...
+# (node:26883) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 14 İş S — devir kaleminin Alacak Yaşlandırma dilimi asıl hareket gününden (devirli = devirsiz)
+    # Subtest: Borç Yaz kalemleri hareket gününden, fatura kalemi vadesinden; satırlar ve özet devirsizle aynı
+    ok 1 - Borç Yaz kalemleri hareket gününden, fatura kalemi vadesinden; satırlar ve özet devirsizle aynı
+      ---
+      duration_ms: 1479.573164
+      type: 'test'
+      ...
+    1..1
+ok 9 - D4a TUR 14 İş S — devir kaleminin Alacak Yaşlandırma dilimi asıl hareket gününden (devirli = devirsiz)
+  ---
+  duration_ms: 1480.256741
+  type: 'suite'
+  ...
+# (node:26906) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 6 — İş 4 (a): 'Hesabı Atanmamış Banka Bakiyesi Var' yalnız tanımı bulunamayan alt hesabın gerçeğini söyler
+    # Subtest: NE OLDU: kesim günü, alt hesaplar, yönlü tutar; 'POS' / 'Eski Hareketler' yok
+    ok 1 - NE OLDU: kesim günü, alt hesaplar, yönlü tutar; 'POS' / 'Eski Hareketler' yok
+      ---
+      duration_ms: 0.510315
+      type: 'test'
+      ...
+    # Subtest: NEDEN ve NE YAPMALI: tanım bulunamıyor; yeniden tanımlayıp bakiyeyi aktarın ya da kapatın; gidilecek yer Banka › Hesaplar
+    ok 2 - NEDEN ve NE YAPMALI: tanım bulunamıyor; yeniden tanımlayıp bakiyeyi aktarın ya da kapatın; gidilecek yer Banka › Hesaplar
+      ---
+      duration_ms: 1.307431
+      type: 'test'
+      ...
+    # Subtest: tek alt hesapta tekil cümle
+    ok 3 - tek alt hesapta tekil cümle
+      ---
+      duration_ms: 0.359456
+      type: 'test'
+      ...
+    1..3
+ok 10 - D4a TUR 6 — İş 4 (a): 'Hesabı Atanmamış Banka Bakiyesi Var' yalnız tanımı bulunamayan alt hesabın gerçeğini söyler
+  ---
+  duration_ms: 2.81346
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 6 — İş 4 (b): 'Devir Denetimi Tutmadı' — ilk 3 fark (hesap, beklenen, bulunan); Mutabakat adımı yalnız canlıda kırmızı varsa
+    # Subtest: fark listesi: tutmayan değişmezlerin farkları sırayla (tutanınki yok)
+    ok 1 - fark listesi: tutmayan değişmezlerin farkları sırayla (tutanınki yok)
+      ---
+      duration_ms: 0.266758
+      type: 'test'
+      ...
+    # Subtest: canlı YEŞİL: NE OLDU'da ilk 3 fark (+ 've 1 fark daha'); Mutabakat Testi adımı YOK; gidilecek yer Devir Raporu
+    ok 2 - canlı YEŞİL: NE OLDU'da ilk 3 fark (+ 've 1 fark daha'); Mutabakat Testi adımı YOK; gidilecek yer Devir Raporu
+      ---
+      duration_ms: 1.076009
+      type: 'test'
+      ...
+    # Subtest: canlı KIRMIZI: Mutabakat Testi adımı canlının kırmızı maddeleriyle; gidilecek yer Mutabakat Testi
+    ok 3 - canlı KIRMIZI: Mutabakat Testi adımı canlının kırmızı maddeleriyle; gidilecek yer Mutabakat Testi
+      ---
+      duration_ms: 0.379455
+      type: 'test'
+      ...
+    # Subtest: canlı ÖLÇÜLEMEDİ (null): adım eskisi gibi (ders 4 — okunamayan 'yeşil' sayılmaz)
+    ok 4 - canlı ÖLÇÜLEMEDİ (null): adım eskisi gibi (ders 4 — okunamayan 'yeşil' sayılmaz)
+      ---
+      duration_ms: 0.174284
+      type: 'test'
+      ...
+    1..4
+ok 11 - D4a TUR 6 — İş 4 (b): 'Devir Denetimi Tutmadı' — ilk 3 fark (hesap, beklenen, bulunan); Mutabakat adımı yalnız canlıda kırmızı varsa
+  ---
+  duration_ms: 2.135503
+  type: 'suite'
+  ...
+# İLETİ {"baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın hesap bakiyeleri devir yapılmamış hâliyle tutmadı, yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı ve yeni yılın Mutabakat Testi kırmızı çıktı. İlk 3 fark: Yeni yılda 100 Kasa (Nakit): beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL; Yeni yılda 519 Eşleştirilecek Açılış Bakiyeleri: beklenen 0,00 TL, bulunan alacak yönünde 1,00 TL; Yeni yılda Mutabakat Testi'nin “İşlem Başlığı (kopya = satır)” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":"Devir Raporu"}
+# Subtest: D4a TUR 6 — İş 4 (b): programın KENDİ takası değişmez tutmayınca (kopyada kasa açılışı bozuk; canlı yeşil) ileti farkı ve canlının yeşilini söyler
+    # Subtest: NE OLDU: 100 Kasa beklenen 50,00 / bulunan 51,00; Mutabakat Testi adımı yok; canlının Mutabakat'ı ölçüldü (kırmızısız)
+    ok 1 - NE OLDU: 100 Kasa beklenen 50,00 / bulunan 51,00; Mutabakat Testi adımı yok; canlının Mutabakat'ı ölçüldü (kırmızısız)
+      ---
+      duration_ms: 1074.378036
+      type: 'test'
+      ...
+# (node:26906) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: KURU KOŞU da aynı nedenle durur ('stopped', 'degismez'; 'done' DEĞİL)
+    ok 2 - KURU KOŞU da aynı nedenle durur ('stopped', 'degismez'; 'done' DEĞİL)
+      ---
+      duration_ms: 952.463778
+      type: 'test'
+      ...
+    1..2
+ok 12 - D4a TUR 6 — İş 4 (b): programın KENDİ takası değişmez tutmayınca (kopyada kasa açılışı bozuk; canlı yeşil) ileti farkı ve canlının yeşilini söyler
+  ---
+  duration_ms: 2053.408018
+  type: 'suite'
+  ...
+# (node:26917) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c tur 1 — Devri Geri Al'ın iletileri (DEVİR NEDEN DURDU)
+    # Subtest: kataloğun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'
+    ok 1 - kataloğun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'
+      ---
+      duration_ms: 6.852562
+      type: 'test'
+      ...
+    # Subtest: bakım kapısı: Geri Al'ın bakımı ve 001'in Geri Al bekleyişi kendi cümlesiyle (devrin cümleleri aynen)
+    ok 2 - bakım kapısı: Geri Al'ın bakımı ve 001'in Geri Al bekleyişi kendi cümlesiyle (devrin cümleleri aynen)
+      ---
+      duration_ms: 0.383905
+      type: 'test'
+      ...
+    # Subtest: KAYNAK TARAMASI: Geri Al'ın kodundaki her neden (devirGeriAlIletisi / undoRefuse / geriAlNeden / kod:) kataloğun anahtarı; katalog kaynağı = DEVIR_GERI_AL_KODLARI
+    ok 3 - KAYNAK TARAMASI: Geri Al'ın kodundaki her neden (devirGeriAlIletisi / undoRefuse / geriAlNeden / kod:) kataloğun anahtarı; katalog kaynağı = DEVIR_GERI_AL_KODLARI
+      ---
+      duration_ms: 4.651488
+      type: 'test'
+      ...
+    1..3
+ok 13 - D4c tur 1 — Devri Geri Al'ın iletileri (DEVİR NEDEN DURDU)
+  ---
+  duration_ms: 12.511728
+  type: 'suite'
+  ...
+# Subtest: D4c tur 1 — Geri Al'ın saf yardımcıları (yalnız son devir; yedek seçimi; onay sözcüğü)
+    # Subtest: undoTargetOf: iki yıllık zincirde öncekinin Geri Al'ı 'son-devir-degil'; kayıt ↔ canlı çalışma farkı 'devir-tutarsiz'; yıl verilmezse son
+    ok 1 - undoTargetOf: iki yıllık zincirde öncekinin Geri Al'ı 'son-devir-degil'; kayıt ↔ canlı çalışma farkı 'devir-tutarsiz'; yıl verilmezse son
+      ---
+      duration_ms: 5.677158
+      type: 'test'
+      ...
+    # Subtest: pickDevirBackup: kayıttaki ad; yoksa aynı yılın devir-öncesi etiketli + AYNI çalışmalı yedeği; yarım → bozuk; başka devrin → başka
+    ok 2 - pickDevirBackup: kayıttaki ad; yoksa aynı yılın devir-öncesi etiketli + AYNI çalışmalı yedeği; yarım → bozuk; başka devrin → başka
+      ---
+      duration_ms: 0.382535
+      type: 'test'
+      ...
+    1..2
+ok 14 - D4c tur 1 — Geri Al'ın saf yardımcıları (yalnız son devir; yedek seçimi; onay sözcüğü)
+  ---
+  duration_ms: 6.175174
+  type: 'suite'
+  ...
+# (node:26927) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c TUR 2 — D: D5 TUR 2'nin sunucu girdileri
+    # Subtest: (1) yönetici olmayan kullanıcı arşiv bilgisini okur (yalnız görebildiği şirketler, dosya yolu yok); yönetici ucu ona kapalı
+    ok 1 - (1) yönetici olmayan kullanıcı arşiv bilgisini okur (yalnız görebildiği şirketler, dosya yolu yok); yönetici ucu ona kapalı
+      ---
+      duration_ms: 70.474702
+      type: 'test'
+      ...
+    # Subtest: (2) çek yanıtında arşiv künyesi: devirli dosyada collection.archive (Arşiv 2026 + tahsil fişinin no'su + asıl gün); devirsizde alan YOK
+    ok 2 - (2) çek yanıtında arşiv künyesi: devirli dosyada collection.archive (Arşiv 2026 + tahsil fişinin no'su + asıl gün); devirsizde alan YOK
+      ---
+      duration_ms: 46.222923
+      type: 'test'
+      ...
+    # Subtest: (3) uygulanmış devrin Devir Raporu ucu (ekran / PDF / Excel) — program yeniden açılınca da; son Geri Al bilgisi
+    ok 3 - (3) uygulanmış devrin Devir Raporu ucu (ekran / PDF / Excel) — program yeniden açılınca da; son Geri Al bilgisi
+      ---
+      duration_ms: 296.708888
+      type: 'test'
+      ...
+    # Subtest: (5) arşiv örneğinde yazma bayrakları KAPALI (sunucu); aynı uç canlıda açık bayrak verir; arşive yazma 403
+    ok 4 - (5) arşiv örneğinde yazma bayrakları KAPALI (sunucu); aynı uç canlıda açık bayrak verir; arşive yazma 403
+      ---
+      duration_ms: 26.481659
+      type: 'test'
+      ...
+    # Subtest: (6) Kapatılacak Fatura seçicisi: devirli dosyada devir kalemi (eski no, tarih, kalan); devirsizde alan YOK
+    ok 5 - (6) Kapatılacak Fatura seçicisi: devirli dosyada devir kalemi (eski no, tarih, kalan); devirsizde alan YOK
+      ---
+      duration_ms: 4.410353
+      type: 'test'
+      ...
+    # Subtest: (7) devir yedeğinin satırı: ham klasör adı yerine iş adı · yıl · gün saat · alan
+    ok 6 - (7) devir yedeğinin satırı: ham klasör adı yerine iş adı · yıl · gün saat · alan
+      ---
+      duration_ms: 191.071869
+      type: 'test'
+      ...
+    1..6
+ok 15 - D4c TUR 2 — D: D5 TUR 2'nin sunucu girdileri
+  ---
+  duration_ms: 2128.506045
+  type: 'suite'
+  ...
+# (node:26955) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c TUR 2 — Devri Yenile: açılışlar devirsiz devirle aynı (kâhin)
+    # Subtest: ön koşul (ders 59): yenilemeden önceki açılışlar kâhinden FARKLI (cari, stok, KDV)
+    ok 1 - ön koşul (ders 59): yenilemeden önceki açılışlar kâhinden FARKLI (cari, stok, KDV)
+      ---
+      duration_ms: 0.969884
+      type: 'test'
+      ...
+    # Subtest: oturum: düzeltme ekranları oturum kopyasına yazar; canlı ve arşiv oturum boyunca DEĞİŞMEZ; izinsiz uç 403
+    ok 2 - oturum: düzeltme ekranları oturum kopyasına yazar; canlı ve arşiv oturum boyunca DEĞİŞMEZ; izinsiz uç 403
+      ---
+      duration_ms: 129.170496
+      type: 'test'
+      ...
+    # Subtest: Bitir: yeni yılın açılışları kâhinle AYNI; Ocak tahsilatının bağı korunur; yeni çalışma; önceki rapor saklı
+    ok 3 - Bitir: yeni yılın açılışları kâhinle AYNI; Ocak tahsilatının bağı korunur; yeni çalışma; önceki rapor saklı
+      ---
+      duration_ms: 484.855879
+      type: 'test'
+      ...
+    # Subtest: arşiv: düzeltilmiş Aralık arşivde (yeni fatura ve 900,00 borç), Ocak kaydı arşivde yok
+    ok 4 - arşiv: düzeltilmiş Aralık arşivde (yeni fatura ve 900,00 borç), Ocak kaydı arşivde yok
+      ---
+      duration_ms: 4.185579
+      type: 'test'
+      ...
+# (node:26955) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26955) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Yenile → Geri Al: İLK devrin öncesine döner (düzeltmeler gider, devir yok)
+    ok 5 - Yenile → Geri Al: İLK devrin öncesine döner (düzeltmeler gider, devir yok)
+      ---
+      duration_ms: 822.904179
+      type: 'test'
+      ...
+    1..5
+ok 16 - D4c TUR 2 — Devri Yenile: açılışlar devirsiz devirle aynı (kâhin)
+  ---
+  duration_ms: 4130.251218
+  type: 'suite'
+  ...
+# Subtest: D4c TUR 2 — Devri Yenile iletileri (DEVİR NEDEN DURDU: dört alan, Türkçe, iç kod / ISO tarih / dosya adı yok)
+    # Subtest: her neden ayrıntılı ve ayrıntısız üretilir, iletiDenetimi temiz; tablo adı ve İngilizce yok
+    ok 1 - her neden ayrıntılı ve ayrıntısız üretilir, iletiDenetimi temiz; tablo adı ve İngilizce yok
+      ---
+      duration_ms: 4.823007
+      type: 'test'
+      ...
+    1..1
+ok 17 - D4c TUR 2 — Devri Yenile iletileri (DEVİR NEDEN DURDU: dört alan, Türkçe, iç kod / ISO tarih / dosya adı yok)
+  ---
+  duration_ms: 5.012179
+  type: 'suite'
+  ...
+# Subtest: D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı değişmez)
+    # Subtest: S-YEN-1: kalem bağlı tutarın altına inerse DURUR, liste cümleyle; canlı ve arşiv bayt bayt aynı
+    ok 1 - S-YEN-1: kalem bağlı tutarın altına inerse DURUR, liste cümleyle; canlı ve arşiv bayt bayt aynı
+      ---
+      duration_ms: 635.018341
+      type: 'test'
+      ...
+    # Subtest: K sonrası değişiklik oturumda DURDURUR (yeni yılın kaydı oturumda düzeltilmez)
+    ok 2 - K sonrası değişiklik oturumda DURDURUR (yeni yılın kaydı oturumda düzeltilmez)
+      ---
+      duration_ms: 306.742552
+      type: 'test'
+      ...
+    # Subtest: Vazgeç: oturum kapanır, canlı ve arşiv bayt bayt aynı, bakım kipi kalkar; ikinci Vazgeç reddedilir
+    ok 3 - Vazgeç: oturum kapanır, canlı ve arşiv bayt bayt aynı, bakım kipi kalkar; ikinci Vazgeç reddedilir
+      ---
+      duration_ms: 146.752277
+      type: 'test'
+      ...
+    # Subtest: süre aşımı: oturum kendiliğinden kapanır (Vazgeç gibi)
+    ok 4 - süre aşımı: oturum kendiliğinden kapanır (Vazgeç gibi)
+      ---
+      duration_ms: 414.663345
+      type: 'test'
+      ...
+    # Subtest: başlatma redleri: 001, gerekçe, uyarı; tek kilit (oturum açıkken devir / Geri Al / ikinci Yenile 409)
+    ok 5 - başlatma redleri: 001, gerekçe, uyarı; tek kilit (oturum açıkken devir / Geri Al / ikinci Yenile 409)
+      ---
+      duration_ms: 275.108821
+      type: 'test'
+      ...
+    # Subtest: tek kilit şirketler arası: Yenile işi bakım kipini açmayı beklerken 001'in devri ve Geri Al'ı 409 (devir sürüyor)
+    ok 6 - tek kilit şirketler arası: Yenile işi bakım kipini açmayı beklerken 001'in devri ve Geri Al'ı 409 (devir sürüyor)
+      ---
+      duration_ms: 75.418653
+      type: 'test'
+      ...
+    # Subtest: ikinci onay: 30.04.2027'de onaysız başlar; 01.05.2027'de ikinci onaysız durur, onayla başlar
+    ok 7 - ikinci onay: 30.04.2027'de onaysız başlar; 01.05.2027'de ikinci onaysız durur, onayla başlar
+      ---
+      duration_ms: 394.341106
+      type: 'test'
+      ...
+    1..7
+ok 18 - D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı değişmez)
+  ---
+  duration_ms: 3531.439709
+  type: 'suite'
+  ...
+# (node:26967) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26967) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26967) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c TUR 3 — 001'in Devri Yenile'si: yeniden başlatmada uygulanır, açılışlar devirsiz eşdeğerle aynı (kâhin)
+    # Subtest: ön koşul (ders 59): yenilemeden önceki açılışlar ve cari bakiyeleri kâhinden FARKLI
+    ok 1 - ön koşul (ders 59): yenilemeden önceki açılışlar ve cari bakiyeleri kâhinden FARKLI
+      ---
+      duration_ms: 1.183363
+      type: 'test'
+      ...
+    # Subtest: durum yanıtı: 001 arşivi yenilenebilir (yenile.mumkun, neden yok); oturum sürerken 'suruyor' + iş kimliği
+    ok 2 - durum yanıtı: 001 arşivi yenilenebilir (yenile.mumkun, neden yok); oturum sürerken 'suruyor' + iş kimliği
+      ---
+      duration_ms: 78.585285
+      type: 'test'
+      ...
+# (node:26967) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: oturumda düzeltme canlıya ve arşive dokunmaz; Bitir → done + yeniden başlatma uyarısı; canlı yeniden başlatmaya kadar AYNEN, hazırlık yenile alanlı
+    ok 3 - oturumda düzeltme canlıya ve arşive dokunmaz; Bitir → done + yeniden başlatma uyarısı; canlı yeniden başlatmaya kadar AYNEN, hazırlık yenile alanlı
+      ---
+      duration_ms: 979.036591
+      type: 'test'
+      ...
+    # Subtest: yeniden başlatma: yeni yılın açılışları, bağ ve cari bakiyeleri kâhinle BİREBİR; iz, sonuç, kip kalktı; ikinci açılış hiçbir şeyi değiştirmez
+    ok 4 - yeniden başlatma: yeni yılın açılışları, bağ ve cari bakiyeleri kâhinle BİREBİR; iz, sonuç, kip kalktı; ikinci açılış hiçbir şeyi değiştirmez
+      ---
+      duration_ms: 247.09103
+      type: 'test'
+      ...
+# (node:26967) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Yenile → Geri Al: ilk devrin yedeğine döner (001: yeniden başlatmalı); arşiv kaydı kalkar, Aralık ilk hâlinde
+    ok 5 - Yenile → Geri Al: ilk devrin yedeğine döner (001: yeniden başlatmalı); arşiv kaydı kalkar, Aralık ilk hâlinde
+      ---
+      duration_ms: 866.744384
+      type: 'test'
+      ...
+    1..5
+ok 19 - D4c TUR 3 — 001'in Devri Yenile'si: yeniden başlatmada uygulanır, açılışlar devirsiz eşdeğerle aynı (kâhin)
+  ---
+  duration_ms: 4837.542087
+  type: 'suite'
+  ...
+# Subtest: D4c TUR 3 — 001 Yenile: Vazgeç / başlatma redleri
+    # Subtest: Vazgeç: canlı ve arşiv BAYT BAYT aynı, hazırlık yok, kip kalktı
+    ok 1 - Vazgeç: canlı ve arşiv BAYT BAYT aynı, hazırlık yok, kip kalktı
+      ---
+      duration_ms: 105.329576
+      type: 'test'
+      ...
+    # Subtest: bekleyen başka 001 hazırlığı varken: 409 yenile:bekleyen-hazirlik (dört alan); durum yanıtı 'engel'
+    ok 2 - bekleyen başka 001 hazırlığı varken: 409 yenile:bekleyen-hazirlik (dört alan); durum yanıtı 'engel'
+      ---
+      duration_ms: 67.815726
+      type: 'test'
+      ...
+    1..2
+ok 20 - D4c TUR 3 — 001 Yenile: Vazgeç / başlatma redleri
+  ---
+  duration_ms: 1415.788268
+  type: 'suite'
+  ...
+# (node:27160) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D5 saf — sunucunun ileti kataloğu ekranda dört alanla
+    # Subtest: katalog boş değil (gerçek kurucular)
+    ok 1 - katalog boş değil (gerçek kurucular)
+      ---
+      duration_ms: 0.704968
+      type: 'test'
+      ...
+    # Subtest: Hesabı Atanmamış Banka Bakiyesi Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 2 - Hesabı Atanmamış Banka Bakiyesi Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.546525
+      type: 'test'
+      ...
+    # Subtest: Bankaya Geçmemiş POS Tahsilatı Yeni Yıla Taşınamıyor: dört alan, iç kod yok, Nereye bağlantı
+    ok 3 - Bankaya Geçmemiş POS Tahsilatı Yeni Yıla Taşınamıyor: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.126298
+      type: 'test'
+      ...
+    # Subtest: Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 4 - Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.115911
+      type: 'test'
+      ...
+    # Subtest: Açılışı Henüz Yazılamayan Kalem Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 5 - Açılışı Henüz Yazılamayan Kalem Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.093447
+      type: 'test'
+      ...
+    # Subtest: Devir Dosyası Kullanımda: dört alan, iç kod yok, Nereye bağlantı
+    ok 6 - Devir Dosyası Kullanımda: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.091049
+      type: 'test'
+      ...
+    # Subtest: Devir Yerine Konurken Kesildi: dört alan, iç kod yok, Nereye bağlantı
+    ok 7 - Devir Yerine Konurken Kesildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.129872
+      type: 'test'
+      ...
+    # Subtest: Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı
+    ok 8 - Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.124963
+      type: 'test'
+      ...
+    # Subtest: Arşiv Kaydı Diskten Tanındı: dört alan, iç kod yok, Nereye bağlantı
+    ok 9 - Arşiv Kaydı Diskten Tanındı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.130123
+      type: 'test'
+      ...
+    # Subtest: Devir Raporu Kaydedilemedi: dört alan, iç kod yok, Nereye bağlantı
+    ok 10 - Devir Raporu Kaydedilemedi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.278734
+      type: 'test'
+      ...
+    # Subtest: Devir Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 11 - Devir Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.091995
+      type: 'test'
+      ...
+    # Subtest: Geri Alınacak Devir Yok: dört alan, iç kod yok, Nereye bağlantı
+    ok 12 - Geri Alınacak Devir Yok: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.06497
+      type: 'test'
+      ...
+    # Subtest: Yalnız Son Devir Geri Alınır: dört alan, iç kod yok, Nereye bağlantı
+    ok 13 - Yalnız Son Devir Geri Alınır: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.055431
+      type: 'test'
+      ...
+    # Subtest: Devir Kaydı Tutarsız: dört alan, iç kod yok, Nereye bağlantı
+    ok 14 - Devir Kaydı Tutarsız: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.055738
+      type: 'test'
+      ...
+    # Subtest: Devir Öncesi Yedek Bulunamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 15 - Devir Öncesi Yedek Bulunamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.051681
+      type: 'test'
+      ...
+    # Subtest: Devir Öncesi Yedek Bozuk: dört alan, iç kod yok, Nereye bağlantı
+    ok 16 - Devir Öncesi Yedek Bozuk: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.051276
+      type: 'test'
+      ...
+    # Subtest: Yedek Bu Devrin Değil: dört alan, iç kod yok, Nereye bağlantı
+    ok 17 - Yedek Bu Devrin Değil: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.061947
+      type: 'test'
+      ...
+    # Subtest: Onay Eksik: dört alan, iç kod yok, Nereye bağlantı
+    ok 18 - Onay Eksik: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.050885
+      type: 'test'
+      ...
+    # Subtest: Gerekçe Yazılmadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 19 - Gerekçe Yazılmadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.047985
+      type: 'test'
+      ...
+    # Subtest: Parola Doğrulanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 20 - Parola Doğrulanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.046946
+      type: 'test'
+      ...
+    # Subtest: Devirden Sonra Kayıt Girilmiş: dört alan, iç kod yok, Nereye bağlantı
+    ok 21 - Devirden Sonra Kayıt Girilmiş: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.049865
+      type: 'test'
+      ...
+    # Subtest: Başka Bir Devir İşlemi Sürüyor: dört alan, iç kod yok, Nereye bağlantı
+    ok 22 - Başka Bir Devir İşlemi Sürüyor: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.062863
+      type: 'test'
+      ...
+    # Subtest: Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 23 - Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.055147
+      type: 'test'
+      ...
+    # Subtest: Geri Al Öncesi Yedek Alınamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 24 - Geri Al Öncesi Yedek Alınamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.05093
+      type: 'test'
+      ...
+    # Subtest: Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı
+    ok 25 - Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 1.863542
+      type: 'test'
+      ...
+    # Subtest: Onaydan Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı
+    ok 26 - Onaydan Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.087484
+      type: 'test'
+      ...
+    # Subtest: Dosya Kullanımda: dört alan, iç kod yok, Nereye bağlantı
+    ok 27 - Dosya Kullanımda: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.055103
+      type: 'test'
+      ...
+    # Subtest: Devri Geri Alma Yarıda Kesildi: dört alan, iç kod yok, Nereye bağlantı
+    ok 28 - Devri Geri Alma Yarıda Kesildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.048396
+      type: 'test'
+      ...
+    # Subtest: Devri Geri Alma Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 29 - Devri Geri Alma Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.046291
+      type: 'test'
+      ...
+    # Subtest: Devri Geri Alma Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 30 - Devri Geri Alma Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.048558
+      type: 'test'
+      ...
+    # Subtest: Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı
+    ok 31 - Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.050078
+      type: 'test'
+      ...
+    # Subtest: Arşiv Klasörü Taşınamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 32 - Arşiv Klasörü Taşınamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.047523
+      type: 'test'
+      ...
+    # Subtest: Bazı Belgeler Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 33 - Bazı Belgeler Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.04229
+      type: 'test'
+      ...
+    # Subtest: Geri Alma Program Açılırken Tamamlanacak: dört alan, iç kod yok, Nereye bağlantı
+    ok 34 - Geri Alma Program Açılırken Tamamlanacak: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.043205
+      type: 'test'
+      ...
+    # Subtest: Önce Ön İzleme Gerekli: dört alan, iç kod yok, Nereye bağlantı
+    ok 35 - Önce Ön İzleme Gerekli: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.096168
+      type: 'test'
+      ...
+    # Subtest: Ön Denetim Devri Durdurdu: dört alan, iç kod yok, Nereye bağlantı
+    ok 36 - Ön Denetim Devri Durdurdu: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.054329
+      type: 'test'
+      ...
+    # Subtest: Başka Bir Devir Sürüyor: dört alan, iç kod yok, Nereye bağlantı
+    ok 37 - Başka Bir Devir Sürüyor: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.043218
+      type: 'test'
+      ...
+    # Subtest: Şirket Bakımda: dört alan, iç kod yok, Nereye bağlantı
+    ok 38 - Şirket Bakımda: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.039543
+      type: 'test'
+      ...
+    # Subtest: Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı
+    ok 39 - Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.041109
+      type: 'test'
+      ...
+    # Subtest: Devir Denetimi Tutmadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 40 - Devir Denetimi Tutmadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.083683
+      type: 'test'
+      ...
+    # Subtest: Yenilenen Yeni Yıl Devirle Tutmadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 41 - Yenilenen Yeni Yıl Devirle Tutmadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.056453
+      type: 'test'
+      ...
+    # Subtest: Devir Yarıda Kesildi: dört alan, iç kod yok, Nereye bağlantı
+    ok 42 - Devir Yarıda Kesildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.074524
+      type: 'test'
+      ...
+    # Subtest: Açılış Kayıtları Yazılamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 43 - Açılış Kayıtları Yazılamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.059284
+      type: 'test'
+      ...
+    # Subtest: Devir Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 44 - Devir Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.046334
+      type: 'test'
+      ...
+    # Subtest: Şirket Bakımda: dört alan, iç kod yok, Nereye bağlantı
+    ok 45 - Şirket Bakımda: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.043896
+      type: 'test'
+      ...
+    # Subtest: Program Yeniden Başlatılmayı Bekliyor: dört alan, iç kod yok, Nereye bağlantı
+    ok 46 - Program Yeniden Başlatılmayı Bekliyor: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.042147
+      type: 'test'
+      ...
+    # Subtest: Son İşlem Tarihi Yıl Sonu Değil: dört alan, iç kod yok, Nereye bağlantı
+    ok 47 - Son İşlem Tarihi Yıl Sonu Değil: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.042245
+      type: 'test'
+      ...
+    # Subtest: Yıl Henüz Bitmedi: dört alan, iç kod yok, Nereye bağlantı
+    ok 48 - Yıl Henüz Bitmedi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.039581
+      type: 'test'
+      ...
+    # Subtest: Cari Bakiye Tipi Seçilmedi: dört alan, iç kod yok, Nereye bağlantı
+    ok 49 - Cari Bakiye Tipi Seçilmedi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.05917
+      type: 'test'
+      ...
+    # Subtest: Hesap Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 50 - Hesap Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.041348
+      type: 'test'
+      ...
+    # Subtest: Hesap Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 51 - Hesap Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.079551
+      type: 'test'
+      ...
+    # Subtest: Ön İzlemeden Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı
+    ok 52 - Ön İzlemeden Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.053013
+      type: 'test'
+      ...
+    # Subtest: KDV Mahsubu Yapılmamış Ay Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 53 - KDV Mahsubu Yapılmamış Ay Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.054724
+      type: 'test'
+      ...
+    # Subtest: Mahsuptan Sonra Değişen KDV Ayı Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 54 - Mahsuptan Sonra Değişen KDV Ayı Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.056189
+      type: 'test'
+      ...
+    # Subtest: Önceki Yıl KDV Mahsubundan Sonra Değişiklik Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 55 - Önceki Yıl KDV Mahsubundan Sonra Değişiklik Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.056474
+      type: 'test'
+      ...
+    # Subtest: DEVIR_TARGETS'in her hedefi istemcide eşlenmiş (bağlantısız Nereye kalmaz)
+    ok 56 - DEVIR_TARGETS'in her hedefi istemcide eşlenmiş (bağlantısız Nereye kalmaz)
+      ---
+      duration_ms: 0.498227
+      type: 'test'
+      ...
+    # Subtest: ana ekran hedefinin adresi /?devirGit, yönetim hedefi /admin.html\#sekme, sihirbaz adressiz
+    ok 57 - ana ekran hedefinin adresi /?devirGit, yönetim hedefi /admin.html\#sekme, sihirbaz adressiz
+      ---
+      duration_ms: 0.138803
+      type: 'test'
+      ...
+    # Subtest: bilinmeyen hedef bağlantısız ekran adı; dört alansız ileti sunucunun cümlesi; boşsa Türkçe genel cümle
+    ok 58 - bilinmeyen hedef bağlantısız ekran adı; dört alansız ileti sunucunun cümlesi; boşsa Türkçe genel cümle
+      ---
+      duration_ms: 0.127512
+      type: 'test'
+      ...
+    # Subtest: nedenler ve uyarılar iki ayrı başlık, sayılarıyla; hepsi birlikte
+    ok 59 - nedenler ve uyarılar iki ayrı başlık, sayılarıyla; hepsi birlikte
+      ---
+      duration_ms: 0.613159
+      type: 'test'
+      ...
+    # Subtest: hata yanıtından nedenler: ileti.nedenler > nedenler > tek ileti > ileti metni
+    ok 60 - hata yanıtından nedenler: ileti.nedenler > nedenler > tek ileti > ileti metni
+      ---
+      duration_ms: 0.161013
+      type: 'test'
+      ...
+    1..60
+ok 21 - D5 saf — sunucunun ileti kataloğu ekranda dört alanla
+  ---
+  duration_ms: 9.540222
+  type: 'suite'
+  ...
+# Subtest: D5 saf — adımlar ve İleri düğmesi
+    # Subtest: Başlangıç: yıl seçilmeden kapalı
+    ok 1 - Başlangıç: yıl seçilmeden kapalı
+      ---
+      duration_ms: 0.202396
+      type: 'test'
+      ...
+    # Subtest: Ön Denetim: sürerken / hatalıyken / 1 neden varken kapalı, nedeni ayrı cümle; neden yoksa açık
+    ok 2 - Ön Denetim: sürerken / hatalıyken / 1 neden varken kapalı, nedeni ayrı cümle; neden yoksa açık
+      ---
+      duration_ms: 0.200697
+      type: 'test'
+      ...
+    # Subtest: Seçenekler: Cari Bakiye Tipi seçilmeden kapalı; Ön İzleme: Denetle sürerken kapalı
+    ok 3 - Seçenekler: Cari Bakiye Tipi seçilmeden kapalı; Ön İzleme: Denetle sürerken kapalı
+      ---
+      duration_ms: 0.072052
+      type: 'test'
+      ...
+    # Subtest: Onay: kutudaki kod şirket koduyla aynı değilse kapalı; aynıysa ön denetim koşulu yine geçerli
+    ok 4 - Onay: kutudaki kod şirket koduyla aynı değilse kapalı; aynıysa ön denetim koşulu yine geçerli
+      ---
+      duration_ms: 0.115294
+      type: 'test'
+      ...
+    # Subtest: devredilecek yıllar: son arşivden sonraki geçmiş yıl sonları, en çok üç, en yenisi önce
+    ok 5 - devredilecek yıllar: son arşivden sonraki geçmiş yıl sonları, en çok üç, en yenisi önce
+      ---
+      duration_ms: 0.137597
+      type: 'test'
+      ...
+    # Subtest: adım adları yazım düzeninde ve beş adım
+    ok 6 - adım adları yazım düzeninde ve beş adım
+      ---
+      duration_ms: 0.040044
+      type: 'test'
+      ...
+    # Subtest: aşama adları: bilinen aşama Türkçe, bilinmeyen genel cümle (iç ad ekrana çıkmaz); oran artan
+    ok 7 - aşama adları: bilinen aşama Türkçe, bilinmeyen genel cümle (iç ad ekrana çıkmaz); oran artan
+      ---
+      duration_ms: 0.182118
+      type: 'test'
+      ...
+    # Subtest: yoklama: görünür sekmede 1 sn, gizli sekmede 5 sn
+    ok 8 - yoklama: görünür sekmede 1 sn, gizli sekmede 5 sn
+      ---
+      duration_ms: 0.044038
+      type: 'test'
+      ...
+    1..8
+ok 22 - D5 saf — adımlar ve İleri düğmesi
+  ---
+  duration_ms: 1.111637
+  type: 'suite'
+  ...
+# Subtest: D5 saf — 'bu dönem arşivde' notu (K = 31.12.2026)
+    # Subtest: devirsiz dosyada ve arşiv kipinde hiç not yok
+    ok 1 - devirsiz dosyada ve arşiv kipinde hiç not yok
+      ---
+      duration_ms: 0.138683
+      type: 'test'
+      ...
+    # Subtest: dönemin başı K'den sonra → not yok; K'nin kendisi → not var (K dahil)
+    ok 2 - dönemin başı K'den sonra → not yok; K'nin kendisi → not var (K dahil)
+      ---
+      duration_ms: 0.11785
+      type: 'test'
+      ...
+    # Subtest: dönemin tamamı K ve öncesi → 'hareketleri arşivde' cümlesi
+    ok 3 - dönemin tamamı K ve öncesi → 'hareketleri arşivde' cümlesi
+      ---
+      duration_ms: 0.088375
+      type: 'test'
+      ...
+    # Subtest: K'yi aşan dönem → kısmi cümle (yalnız devir açılışı görünür)
+    ok 4 - K'yi aşan dönem → kısmi cümle (yalnız devir açılışı görünür)
+      ---
+      duration_ms: 0.053884
+      type: 'test'
+      ...
+    # Subtest: iki arşiv varken dönemin yılının arşivi (2025 dönemi → 2025 arşivi), Tümü → son arşiv
+    ok 5 - iki arşiv varken dönemin yılının arşivi (2025 dönemi → 2025 arşivi), Tümü → son arşiv
+      ---
+      duration_ms: 0.087087
+      type: 'test'
+      ...
+    1..5
+ok 23 - D5 saf — 'bu dönem arşivde' notu (K = 31.12.2026)
+  ---
+  duration_ms: 0.553873
+  type: 'suite'
+  ...
+# Subtest: D5 saf — Devri Geri Al düğmesi
+    # Subtest: nedenler varken kapalı
+    ok 1 - nedenler varken kapalı
+      ---
+      duration_ms: 0.11598
+      type: 'test'
+      ...
+    # Subtest: kod, GERİ AL (Türkçe büyük harf), parola, gerekçe sırayla istenir
+    ok 2 - kod, GERİ AL (Türkçe büyük harf), parola, gerekçe sırayla istenir
+      ---
+      duration_ms: 0.139404
+      type: 'test'
+      ...
+    # Subtest: devirden sonra kayıt varsa ikinci onay (sayısıyla); yoksa istenmez
+    ok 3 - devirden sonra kayıt varsa ikinci onay (sayısıyla); yoksa istenmez
+      ---
+      duration_ms: 0.179482
+      type: 'test'
+      ...
+    1..3
+ok 24 - D5 saf — Devri Geri Al düğmesi
+  ---
+  duration_ms: 0.494429
+  type: 'suite'
+  ...
+# Subtest: D5 saf — Devir Raporu tablosu (ekran = PDF = Excel satırları)
+    # Subtest: her satır ve hücre ekranda, sıra aynı; uzun hücre kendi kaydırılabilir kutusunda; TOPLAM satırı işaretli
+    ok 1 - her satır ve hücre ekranda, sıra aynı; uzun hücre kendi kaydırılabilir kutusunda; TOPLAM satırı işaretli
+      ---
+      duration_ms: 0.341867
+      type: 'test'
+      ...
+    # Subtest: rapor yoksa Türkçe cümle
+    ok 2 - rapor yoksa Türkçe cümle
+      ---
+      duration_ms: 0.047357
+      type: 'test'
+      ...
+    1..2
+ok 25 - D5 saf — Devir Raporu tablosu (ekran = PDF = Excel satırları)
+  ---
+  duration_ms: 0.435959
+  type: 'suite'
+  ...
+# Subtest: D5 — arşiv kipinin istek adresi (hof-core.js HOF.apiUrl)
+    # Subtest: arşivsiz pencerede adres eskisi gibi (şirket parametresi yoksa dokunulmaz)
+    ok 1 - arşivsiz pencerede adres eskisi gibi (şirket parametresi yoksa dokunulmaz)
+      ---
+      duration_ms: 1.324181
+      type: 'test'
+      ...
+    # Subtest: /?arsiv=2026 → her şirket isteğine hofArchive=2026; ortak yollara değil; yetki okuma listesine iner
+    ok 2 - /?arsiv=2026 → her şirket isteğine hofArchive=2026; ortak yollara değil; yetki okuma listesine iner
+      ---
+      duration_ms: 0.660007
+      type: 'test'
+      ...
+    # Subtest: geçersiz yıl ya da Yönetim sayfası → arşiv kipi yok
+    ok 3 - geçersiz yıl ya da Yönetim sayfası → arşiv kipi yok
+      ---
+      duration_ms: 1.167003
+      type: 'test'
+      ...
+    # Subtest: arşivde arşive giden yanıtların yazma bayrakları false (okuma bayrağı ve ortak yol yanıtı aynen); arşivsiz pencerede yanıt hiç değişmez
+    ok 4 - arşivde arşive giden yanıtların yazma bayrakları false (okuma bayrağı ve ortak yol yanıtı aynen); arşivsiz pencerede yanıt hiç değişmez
+      ---
+      duration_ms: 1.063531
+      type: 'test'
+      ...
+    # Subtest: arşivin okuma yetkileri sunucunun yetki listesinde var ve hiçbiri yazma yetkisi değil
+    ok 5 - arşivin okuma yetkileri sunucunun yetki listesinde var ve hiçbiri yazma yetkisi değil
+      ---
+      duration_ms: 0.726771
+      type: 'test'
+      ...
+    1..5
+ok 26 - D5 — arşiv kipinin istek adresi (hof-core.js HOF.apiUrl)
+  ---
+  duration_ms: 5.070252
+  type: 'suite'
+  ...
+# (node:27167) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D5 TUR 2 saf — Devri Yenile iletileri dört alanla
+    # Subtest: yenile:bekleyen-hazirlik dört alan, kod gizli
+    ok 1 - yenile:bekleyen-hazirlik dört alan, kod gizli
+      ---
+      duration_ms: 1.300781
+      type: 'test'
+      ...
+    # Subtest: yenile:yeniden-baslatma dört alan, kod gizli
+    ok 2 - yenile:yeniden-baslatma dört alan, kod gizli
+      ---
+      duration_ms: 0.246646
+      type: 'test'
+      ...
+    # Subtest: yenile:yeniden-baslatma-bekliyor dört alan, kod gizli
+    ok 3 - yenile:yeniden-baslatma-bekliyor dört alan, kod gizli
+      ---
+      duration_ms: 0.186306
+      type: 'test'
+      ...
+    # Subtest: yenile:hazirlik-uygulanmadi dört alan, kod gizli
+    ok 4 - yenile:hazirlik-uygulanmadi dört alan, kod gizli
+      ---
+      duration_ms: 0.265501
+      type: 'test'
+      ...
+    # Subtest: yenile:arsiv-yok dört alan, kod gizli
+    ok 5 - yenile:arsiv-yok dört alan, kod gizli
+      ---
+      duration_ms: 0.198429
+      type: 'test'
+      ...
+    # Subtest: yenile:son-devir-degil dört alan, kod gizli
+    ok 6 - yenile:son-devir-degil dört alan, kod gizli
+      ---
+      duration_ms: 0.134386
+      type: 'test'
+      ...
+    # Subtest: yenile:devir-tutarsiz dört alan, kod gizli
+    ok 7 - yenile:devir-tutarsiz dört alan, kod gizli
+      ---
+      duration_ms: 0.164861
+      type: 'test'
+      ...
+    # Subtest: yenile:devir-suruyor dört alan, kod gizli
+    ok 8 - yenile:devir-suruyor dört alan, kod gizli
+      ---
+      duration_ms: 0.160672
+      type: 'test'
+      ...
+    # Subtest: yenile:uyari-onayi dört alan, kod gizli
+    ok 9 - yenile:uyari-onayi dört alan, kod gizli
+      ---
+      duration_ms: 0.367756
+      type: 'test'
+      ...
+    # Subtest: yenile:ikinci-onay dört alan, kod gizli
+    ok 10 - yenile:ikinci-onay dört alan, kod gizli
+      ---
+      duration_ms: 0.307134
+      type: 'test'
+      ...
+    # Subtest: yenile:gerekce-eksik dört alan, kod gizli
+    ok 11 - yenile:gerekce-eksik dört alan, kod gizli
+      ---
+      duration_ms: 0.109916
+      type: 'test'
+      ...
+    # Subtest: yenile:kural-farki dört alan, kod gizli
+    ok 12 - yenile:kural-farki dört alan, kod gizli
+      ---
+      duration_ms: 0.090365
+      type: 'test'
+      ...
+    # Subtest: yenile:sema-farki dört alan, kod gizli
+    ok 13 - yenile:sema-farki dört alan, kod gizli
+      ---
+      duration_ms: 0.065872
+      type: 'test'
+      ...
+    # Subtest: yenile:kaynak-yok dört alan, kod gizli
+    ok 14 - yenile:kaynak-yok dört alan, kod gizli
+      ---
+      duration_ms: 1.728185
+      type: 'test'
+      ...
+    # Subtest: yenile:oturum-yok dört alan, kod gizli
+    ok 15 - yenile:oturum-yok dört alan, kod gizli
+      ---
+      duration_ms: 0.183664
+      type: 'test'
+      ...
+    # Subtest: yenile:oturum-durumu dört alan, kod gizli
+    ok 16 - yenile:oturum-durumu dört alan, kod gizli
+      ---
+      duration_ms: 0.068798
+      type: 'test'
+      ...
+    # Subtest: yenile:k-sonrasi dört alan, kod gizli
+    ok 17 - yenile:k-sonrasi dört alan, kod gizli
+      ---
+      duration_ms: 0.228343
+      type: 'test'
+      ...
+    # Subtest: yenile:cakisma dört alan, kod gizli
+    ok 18 - yenile:cakisma dört alan, kod gizli
+      ---
+      duration_ms: 0.141679
+      type: 'test'
+      ...
+    # Subtest: yenile:tasinan-kalem dört alan, kod gizli
+    ok 19 - yenile:tasinan-kalem dört alan, kod gizli
+      ---
+      duration_ms: 0.086656
+      type: 'test'
+      ...
+    # Subtest: yenile:iki-yerde dört alan, kod gizli
+    ok 20 - yenile:iki-yerde dört alan, kod gizli
+      ---
+      duration_ms: 0.0992
+      type: 'test'
+      ...
+    # Subtest: yenile:fis-ters dört alan, kod gizli
+    ok 21 - yenile:fis-ters dört alan, kod gizli
+      ---
+      duration_ms: 0.069078
+      type: 'test'
+      ...
+    # Subtest: yenile:mutabakat dört alan, kod gizli
+    ok 22 - yenile:mutabakat dört alan, kod gizli
+      ---
+      duration_ms: 0.069342
+      type: 'test'
+      ...
+    # Subtest: yenile:sure-doldu dört alan, kod gizli
+    ok 23 - yenile:sure-doldu dört alan, kod gizli
+      ---
+      duration_ms: 0.052476
+      type: 'test'
+      ...
+    # Subtest: yenile:vazgecildi dört alan, kod gizli
+    ok 24 - yenile:vazgecildi dört alan, kod gizli
+      ---
+      duration_ms: 0.048051
+      type: 'test'
+      ...
+    # Subtest: yenile:kilitli-dosya dört alan, kod gizli
+    ok 25 - yenile:kilitli-dosya dört alan, kod gizli
+      ---
+      duration_ms: 0.056484
+      type: 'test'
+      ...
+    # Subtest: yenile:takas-kesildi dört alan, kod gizli
+    ok 26 - yenile:takas-kesildi dört alan, kod gizli
+      ---
+      duration_ms: 0.055215
+      type: 'test'
+      ...
+    # Subtest: yenile:beklenmeyen dört alan, kod gizli
+    ok 27 - yenile:beklenmeyen dört alan, kod gizli
+      ---
+      duration_ms: 0.049871
+      type: 'test'
+      ...
+    1..27
+ok 27 - D5 TUR 2 saf — Devri Yenile iletileri dört alanla
+  ---
+  duration_ms: 7.462728
+  type: 'suite'
+  ...
+# Subtest: D5 TUR 2 saf — yenilemenin aşamaları adıyla
+    # Subtest: kaynaktan okunan aşama listesi dolu
+    ok 1 - kaynaktan okunan aşama listesi dolu
+      ---
+      duration_ms: 0.111014
+      type: 'test'
+      ...
+    # Subtest: aşama basladi genel cümleye düşmez
+    ok 2 - aşama basladi genel cümleye düşmez
+      ---
+      duration_ms: 0.122371
+      type: 'test'
+      ...
+    # Subtest: aşama oturum genel cümleye düşmez
+    ok 3 - aşama oturum genel cümleye düşmez
+      ---
+      duration_ms: 0.0284
+      type: 'test'
+      ...
+    # Subtest: aşama bitir genel cümleye düşmez
+    ok 4 - aşama bitir genel cümleye düşmez
+      ---
+      duration_ms: 0.025528
+      type: 'test'
+      ...
+    # Subtest: aşama kopya genel cümleye düşmez
+    ok 5 - aşama kopya genel cümleye düşmez
+      ---
+      duration_ms: 0.072999
+      type: 'test'
+      ...
+    # Subtest: aşama plan genel cümleye düşmez
+    ok 6 - aşama plan genel cümleye düşmez
+      ---
+      duration_ms: 0.02941
+      type: 'test'
+      ...
+    # Subtest: aşama arsiv genel cümleye düşmez
+    ok 7 - aşama arsiv genel cümleye düşmez
+      ---
+      duration_ms: 0.025266
+      type: 'test'
+      ...
+    # Subtest: aşama yeni-yil genel cümleye düşmez
+    ok 8 - aşama yeni-yil genel cümleye düşmez
+      ---
+      duration_ms: 0.049637
+      type: 'test'
+      ...
+    # Subtest: aşama degismez genel cümleye düşmez
+    ok 9 - aşama degismez genel cümleye düşmez
+      ---
+      duration_ms: 0.026805
+      type: 'test'
+      ...
+    # Subtest: aşama yenile-fark genel cümleye düşmez
+    ok 10 - aşama yenile-fark genel cümleye düşmez
+      ---
+      duration_ms: 0.024255
+      type: 'test'
+      ...
+    # Subtest: aşama yenile-onceki-plan genel cümleye düşmez
+    ok 11 - aşama yenile-onceki-plan genel cümleye düşmez
+      ---
+      duration_ms: 0.028588
+      type: 'test'
+      ...
+    # Subtest: aşama yenile-yeni-yil genel cümleye düşmez
+    ok 12 - aşama yenile-yeni-yil genel cümleye düşmez
+      ---
+      duration_ms: 0.02535
+      type: 'test'
+      ...
+    # Subtest: aşama yenile-takas-kapat genel cümleye düşmez
+    ok 13 - aşama yenile-takas-kapat genel cümleye düşmez
+      ---
+      duration_ms: 0.072043
+      type: 'test'
+      ...
+    # Subtest: aşama yenile-takas-eski-arsiv genel cümleye düşmez
+    ok 14 - aşama yenile-takas-eski-arsiv genel cümleye düşmez
+      ---
+      duration_ms: 0.031961
+      type: 'test'
+      ...
+    # Subtest: aşama yenile-takas-arsiv genel cümleye düşmez
+    ok 15 - aşama yenile-takas-arsiv genel cümleye düşmez
+      ---
+      duration_ms: 0.02558
+      type: 'test'
+      ...
+    # Subtest: aşama yenile-takas-canli genel cümleye düşmez
+    ok 16 - aşama yenile-takas-canli genel cümleye düşmez
+      ---
+      duration_ms: 0.024399
+      type: 'test'
+      ...
+    # Subtest: bilinmeyen aşama iç adı göstermez
+    ok 17 - bilinmeyen aşama iç adı göstermez
+      ---
+      duration_ms: 0.070282
+      type: 'test'
+      ...
+    # Subtest: yoklama: oturum 15 sn / gizli 60 sn; bitirme sürerken devrin aralığı
+    ok 18 - yoklama: oturum 15 sn / gizli 60 sn; bitirme sürerken devrin aralığı
+      ---
+      duration_ms: 0.48776
+      type: 'test'
+      ...
+    1..18
+ok 28 - D5 TUR 2 saf — yenilemenin aşamaları adıyla
+  ---
+  duration_ms: 1.459967
+  type: 'suite'
+  ...
+# Subtest: D5 TUR 2 saf — Türkçe yönelme eki
+    # Subtest: 1'e
+    ok 1 - 1'e
+      ---
+      duration_ms: 0.150537
+      type: 'test'
+      ...
+    # Subtest: 2'ye
+    ok 2 - 2'ye
+      ---
+      duration_ms: 0.025157
+      type: 'test'
+      ...
+    # Subtest: 3'e
+    ok 3 - 3'e
+      ---
+      duration_ms: 0.04574
+      type: 'test'
+      ...
+    # Subtest: 4'e
+    ok 4 - 4'e
+      ---
+      duration_ms: 0.023836
+      type: 'test'
+      ...
+    # Subtest: 5'e
+    ok 5 - 5'e
+      ---
+      duration_ms: 0.020349
+      type: 'test'
+      ...
+    # Subtest: 6'ya
+    ok 6 - 6'ya
+      ---
+      duration_ms: 0.020215
+      type: 'test'
+      ...
+    # Subtest: 7'ye
+    ok 7 - 7'ye
+      ---
+      duration_ms: 0.020477
+      type: 'test'
+      ...
+    # Subtest: 8'e
+    ok 8 - 8'e
+      ---
+      duration_ms: 0.020087
+      type: 'test'
+      ...
+    # Subtest: 9'a
+    ok 9 - 9'a
+      ---
+      duration_ms: 0.02155
+      type: 'test'
+      ...
+    # Subtest: 10'a
+    ok 10 - 10'a
+      ---
+      duration_ms: 0.064263
+      type: 'test'
+      ...
+    # Subtest: 20'ye
+    ok 11 - 20'ye
+      ---
+      duration_ms: 0.026357
+      type: 'test'
+      ...
+    # Subtest: 30'a
+    ok 12 - 30'a
+      ---
+      duration_ms: 0.028329
+      type: 'test'
+      ...
+    # Subtest: 40'a
+    ok 13 - 40'a
+      ---
+      duration_ms: 0.0261
+      type: 'test'
+      ...
+    # Subtest: 50'ye
+    ok 14 - 50'ye
+      ---
+      duration_ms: 0.022501
+      type: 'test'
+      ...
+    # Subtest: 60'a
+    ok 15 - 60'a
+      ---
+      duration_ms: 0.020978
+      type: 'test'
+      ...
+    # Subtest: 70'e
+    ok 16 - 70'e
+      ---
+      duration_ms: 0.021578
+      type: 'test'
+      ...
+    # Subtest: 80'e
+    ok 17 - 80'e
+      ---
+      duration_ms: 0.020773
+      type: 'test'
+      ...
+    # Subtest: 90'a
+    ok 18 - 90'a
+      ---
+      duration_ms: 0.019469
+      type: 'test'
+      ...
+    # Subtest: 100'e
+    ok 19 - 100'e
+      ---
+      duration_ms: 0.01962
+      type: 'test'
+      ...
+    # Subtest: 2000'e
+    ok 20 - 2000'e
+      ---
+      duration_ms: 0.019178
+      type: 'test'
+      ...
+    # Subtest: 2020'ye
+    ok 21 - 2020'ye
+      ---
+      duration_ms: 0.0196
+      type: 'test'
+      ...
+    # Subtest: 2026'ya
+    ok 22 - 2026'ya
+      ---
+      duration_ms: 0.020726
+      type: 'test'
+      ...
+    # Subtest: 2027'ye
+    ok 23 - 2027'ye
+      ---
+      duration_ms: 0.019529
+      type: 'test'
+      ...
+    # Subtest: 2029'a
+    ok 24 - 2029'a
+      ---
+      duration_ms: 0.019375
+      type: 'test'
+      ...
+    # Subtest: 2030'a
+    ok 25 - 2030'a
+      ---
+      duration_ms: 0.019882
+      type: 'test'
+      ...
+    # Subtest: 0'a
+    ok 26 - 0'a
+      ---
+      duration_ms: 0.02018
+      type: 'test'
+      ...
+    # Subtest: gün eki yılın okunuşuna göre
+    ok 27 - gün eki yılın okunuşuna göre
+      ---
+      duration_ms: 0.068765
+      type: 'test'
+      ...
+    # Subtest: saat: dakika 00 değilse dakikanın, 00 ise saatin okunuşu (yerel saat)
+    ok 28 - saat: dakika 00 değilse dakikanın, 00 ise saatin okunuşu (yerel saat)
+      ---
+      duration_ms: 0.282471
+      type: 'test'
+      ...
+    1..28
+ok 29 - D5 TUR 2 saf — Türkçe yönelme eki
+  ---
+  duration_ms: 1.397277
+  type: 'suite'
+  ...
+# Subtest: D5 TUR 2 saf — C1: Denetle durunca İleri / Devri Başlat kapalı
+    # Subtest: dene stopped: 4. ve 5. adımda kapalı, nedeni görünür
+    ok 1 - dene stopped: 4. ve 5. adımda kapalı, nedeni görünür
+      ---
+      duration_ms: 0.19788
+      type: 'test'
+      ...
+    # Subtest: dene failed: 4. ve 5. adımda kapalı, nedeni görünür
+    ok 2 - dene failed: 4. ve 5. adımda kapalı, nedeni görünür
+      ---
+      duration_ms: 0.034482
+      type: 'test'
+      ...
+    # Subtest: Denetle hiç yapılmadıysa ya da tamamsa açık (Denetle isteğe bağlı)
+    ok 3 - Denetle hiç yapılmadıysa ya da tamamsa açık (Denetle isteğe bağlı)
+      ---
+      duration_ms: 0.047695
+      type: 'test'
+      ...
+    # Subtest: Denetle sürerken eski cümle
+    ok 4 - Denetle sürerken eski cümle
+      ---
+      duration_ms: 0.034077
+      type: 'test'
+      ...
+    1..4
+ok 30 - D5 TUR 2 saf — C1: Denetle durunca İleri / Devri Başlat kapalı
+  ---
+  duration_ms: 0.404283
+  type: 'suite'
+  ...
+# Subtest: D5 TUR 2 saf — F: Şirket Verisini Sıfırla'nın kilit cümlesi kilidin SON hâlini söyler
+    # Subtest: devirli: kilit devir tabanına indi
+    ok 1 - devirli: kilit devir tabanına indi
+      ---
+      duration_ms: 0.095031
+      type: 'test'
+      ...
+    # Subtest: devirli: kilit zaten tabandaydı → hiçbir şey
+    ok 2 - devirli: kilit zaten tabandaydı → hiçbir şey
+      ---
+      duration_ms: 0.029378
+      type: 'test'
+      ...
+    # Subtest: devirsiz: kilit kalktı → kaldırıldı (eski cümle)
+    ok 3 - devirsiz: kilit kalktı → kaldırıldı (eski cümle)
+      ---
+      duration_ms: 0.032869
+      type: 'test'
+      ...
+    # Subtest: kilit yoktu, yok → hiçbir şey
+    ok 4 - kilit yoktu, yok → hiçbir şey
+      ---
+      duration_ms: 0.027369
+      type: 'test'
+      ...
+    1..4
+ok 31 - D5 TUR 2 saf — F: Şirket Verisini Sıfırla'nın kilit cümlesi kilidin SON hâlini söyler
+  ---
+  duration_ms: 0.234341
+  type: 'suite'
+  ...
+# Subtest: D5 TUR 2 saf — Devri Yenile başlatma düğmesi
+    # Subtest: gerekçe kısa → kapalı
+    ok 1 - gerekçe kısa → kapalı
+      ---
+      duration_ms: 0.079524
+      type: 'test'
+      ...
+    # Subtest: uyarı onaysız → kapalı
+    ok 2 - uyarı onaysız → kapalı
+      ---
+      duration_ms: 0.033542
+      type: 'test'
+      ...
+    # Subtest: ikinci onay gerekirken yok → kapalı
+    ok 3 - ikinci onay gerekirken yok → kapalı
+      ---
+      duration_ms: 0.031264
+      type: 'test'
+      ...
+    # Subtest: hepsi tamam → açık
+    ok 4 - hepsi tamam → açık
+      ---
+      duration_ms: 0.079739
+      type: 'test'
+      ...
+    1..4
+ok 32 - D5 TUR 2 saf — Devri Yenile başlatma düğmesi
+  ---
+  duration_ms: 0.275421
+  type: 'suite'
+  ...
+# Subtest: D5 TUR 2 saf — çakışma listesi (sunucunun renewConflicts çıktısı)
+    # Subtest: iki çakışma (tutar düştü, kalem kalmadı)
+    ok 1 - iki çakışma (tutar düştü, kalem kalmadı)
+      ---
+      duration_ms: 0.10233
+      type: 'test'
+      ...
+    # Subtest: kimlik ekrana çıkmaz
+    ok 2 - kimlik ekrana çıkmaz
+      ---
+      duration_ms: 0.057887
+      type: 'test'
+      ...
+    # Subtest: tutarlar, türler, tarihler ve nedenler
+    ok 3 - tutarlar, türler, tarihler ve nedenler
+      ---
+      duration_ms: 0.048005
+      type: 'test'
+      ...
+    # Subtest: boş liste → hiçbir şey
+    ok 4 - boş liste → hiçbir şey
+      ---
+      duration_ms: 0.035673
+      type: 'test'
+      ...
+    1..4
+ok 33 - D5 TUR 2 saf — çakışma listesi (sunucunun renewConflicts çıktısı)
+  ---
+  duration_ms: 0.299811
+  type: 'suite'
+  ...
+# Subtest: D5 TUR 2 saf — Nereye: Şüpheli Alacaklar cari kartının bölümüne iner
+    # Subtest: accounts:doubtful
+    ok 1 - accounts:doubtful
+      ---
+      duration_ms: 0.058652
+      type: 'test'
+      ...
+    1..1
+ok 34 - D5 TUR 2 saf — Nereye: Şüpheli Alacaklar cari kartının bölümüne iner
+  ---
+  duration_ms: 0.0837
+  type: 'suite'
+  ...
+# Subtest: D5 TUR 2 — düzeltme oturumu kipi (hof-core.js)
+    # Subtest: oturum adresi tanınır; yıl ve şirket adresten
+    ok 1 - oturum adresi tanınır; yıl ve şirket adresten
+      ---
+      duration_ms: 0.822568
+      type: 'test'
+      ...
+    # Subtest: istekler oturuma gider; ortak yollar ve başka arşiv yılı değişmez
+    ok 2 - istekler oturuma gider; ortak yollar ve başka arşiv yılı değişmez
+      ---
+      duration_ms: 0.718706
+      type: 'test'
+      ...
+    # Subtest: oturumda yazma yetkileri kalır (sunucu yine süzer); yazma bayrakları düşürülmez
+    ok 3 - oturumda yazma yetkileri kalır (sunucu yine süzer); yazma bayrakları düşürülmez
+      ---
+      duration_ms: 0.530233
+      type: 'test'
+      ...
+    # Subtest: salt okunur arşivde yazma yetkisi yok, yenile parametresi yok; şirket adresten (&sirket=)
+    ok 4 - salt okunur arşivde yazma yetkisi yok, yenile parametresi yok; şirket adresten (&sirket=)
+      ---
+      duration_ms: 0.654587
+      type: 'test'
+      ...
+    # Subtest: geçersiz oturum kimliği, eksik şirket ya da Yönetim sayfası → oturum yok
+    ok 5 - geçersiz oturum kimliği, eksik şirket ya da Yönetim sayfası → oturum yok
+      ---
+      duration_ms: 0.983826
+      type: 'test'
+      ...
+    # Subtest: arşivsiz pencerede adres BAYT BAYT eskisi gibi
+    ok 6 - arşivsiz pencerede adres BAYT BAYT eskisi gibi
+      ---
+      duration_ms: 0.46644
+      type: 'test'
+      ...
+    1..6
+ok 35 - D5 TUR 2 — düzeltme oturumu kipi (hof-core.js)
+  ---
+  duration_ms: 4.319037
+  type: 'suite'
+  ...
+# Subtest: D5 TUR 3 — Devri Yenile düğmesi durum alanından
+    # Subtest: mumkun === true → açık, cümle ve neden yok (şirket kodundan bağımsız)
+    ok 1 - mumkun === true → açık, cümle ve neden yok (şirket kodundan bağımsız)
+      ---
+      duration_ms: 0.976345
+      type: 'test'
+      ...
+    # Subtest: her 'mumkun: false' hâli → kapalı, 'Devri Yenile: <başlık>.' cümlesi, dört alanlı neden; dönüş yalnız 'suruyor' + is
+    ok 2 - her 'mumkun: false' hâli → kapalı, 'Devri Yenile: <başlık>.' cümlesi, dört alanlı neden; dönüş yalnız 'suruyor' + is
+      ---
+      duration_ms: 1.695566
+      type: 'test'
+      ...
+    # Subtest: 'yeniden-baslatma-bekliyor' nedeni 'Neden Önemli' (uyarı) başlığıyla; durduran neden 'Neden Duruyor'
+    ok 3 - 'yeniden-baslatma-bekliyor' nedeni 'Neden Önemli' (uyarı) başlığıyla; durduran neden 'Neden Duruyor'
+      ---
+      duration_ms: 0.320224
+      type: 'test'
+      ...
+    # Subtest: mumkun yalnız === true açar ('false' metni, 1, eksik → kapalı)
+    ok 4 - mumkun yalnız === true açar ('false' metni, 1, eksik → kapalı)
+      ---
+      duration_ms: 0.151941
+      type: 'test'
+      ...
+    # Subtest: bilinmeyen durum / bozuk neden ekranı düşürmez: kapalı + genel cümle
+    ok 5 - bilinmeyen durum / bozuk neden ekranı düşürmez: kapalı + genel cümle
+      ---
+      duration_ms: 0.116104
+      type: 'test'
+      ...
+    # Subtest: alan yoksa (eski sunucu): bakımda kapalı + cümle, değilse açık
+    ok 6 - alan yoksa (eski sunucu): bakımda kapalı + cümle, değilse açık
+      ---
+      duration_ms: 0.06568
+      type: 'test'
+      ...
+    1..6
+ok 36 - D5 TUR 3 — Devri Yenile düğmesi durum alanından
+  ---
+  duration_ms: 4.014135
+  type: 'suite'
+  ...
+# Subtest: D5 TUR 3 — 001 Bitir: bekleme cümlesi (başarı değil) ve yeniden başlatmadan sonraki sonuç
+    # Subtest: istendi true / false: iki ayrı cümle, ikisi de 'yeniden başlayınca devreye girer'
+    ok 1 - istendi true / false: iki ayrı cümle, ikisi de 'yeniden başlayınca devreye girer'
+      ---
+      duration_ms: 0.229925
+      type: 'test'
+      ...
+    # Subtest: yalnız sonuc.yenidenBaslatma.gerekli (aşama adı farklı) da bekleme; 002'nin done'ı ve süren iş bekleme DEĞİL
+    ok 2 - yalnız sonuc.yenidenBaslatma.gerekli (aşama adı farklı) da bekleme; 002'nin done'ı ve süren iş bekleme DEĞİL
+      ---
+      duration_ms: 0.215786
+      type: 'test'
+      ...
+    # Subtest: yenile001Sonucu: aynı çalışma ok → tamam; ok false → uygulanamadı (sunucunun dört alanlı iletisi); başka çalışma → bekliyor / bilinmiyor
+    ok 3 - yenile001Sonucu: aynı çalışma ok → tamam; ok false → uygulanamadı (sunucunun dört alanlı iletisi); başka çalışma → bekliyor / bilinmiyor
+      ---
+      duration_ms: 0.323534
+      type: 'test'
+      ...
+    1..3
+ok 37 - D5 TUR 3 — 001 Bitir: bekleme cümlesi (başarı değil) ve yeniden başlatmadan sonraki sonuç
+  ---
+  duration_ms: 0.938848
+  type: 'suite'
+  ...
+# Subtest: D5 TUR 3 — açılış bildirimi (işaret yalnız bu tarayıcıda, eşleşince bir kez)
+    # Subtest: işaret yok / bozuk / 7 günden eski → sil; 6 gün 23 saat → durur
+    ok 1 - işaret yok / bozuk / 7 günden eski → sil; 6 gün 23 saat → durur
+      ---
+      duration_ms: 0.268661
+      type: 'test'
+      ...
+    # Subtest: eşleşen ok → tamam cümlesi; ok false → uygulanamadı iletisi; eşleşmeyen / okunamayan → bekle
+    ok 2 - eşleşen ok → tamam cümlesi; ok false → uygulanamadı iletisi; eşleşmeyen / okunamayan → bekle
+      ---
+      duration_ms: 0.219253
+      type: 'test'
+      ...
+    1..2
+ok 38 - D5 TUR 3 — açılış bildirimi (işaret yalnız bu tarayıcıda, eşleşince bir kez)
+  ---
+  duration_ms: 0.545365
+  type: 'suite'
+  ...
+# Subtest: D5 TUR 3 — Yıl Sonu Devri açılışında Devri Yenile ucuna istek yok (kaynak taraması)
+    # Subtest: yukle() Yenile ucunu ve ön denetimi çağırmaz; ön denetim yalnız Devri Yenile penceresinde
+    ok 1 - yukle() Yenile ucunu ve ön denetimi çağırmaz; ön denetim yalnız Devri Yenile penceresinde
+      ---
+      duration_ms: 0.645878
+      type: 'test'
+      ...
+    1..1
+ok 39 - D5 TUR 3 — Yıl Sonu Devri açılışında Devri Yenile ucuna istek yok (kaynak taraması)
+  ---
+  duration_ms: 0.688318
+  type: 'suite'
+  ...
+# (node:27181) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27181) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTB (d)(a) — v2.5.1'in GERÇEK verisinde devirli Alacak Yaşlandırma = devirsiz (iki seçenek)
+    # Subtest: ön koşul: devirsiz dosyada yaşlandırmada en az iki borçlu cari ve 90+ dışında dolu dilim var (veri boş değil)
+    ok 1 - ön koşul: devirsiz dosyada yaşlandırmada en az iki borçlu cari ve 90+ dışında dolu dilim var (veri boş değil)
+      ---
+      duration_ms: 34.941189
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz
+    ok 2 - borc-alacak: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz
+      ---
+      duration_ms: 19.675405
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı
+    ok 3 - borc-alacak: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı
+      ---
+      duration_ms: 292.757222
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz
+    ok 4 - sadece-bakiye: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz
+      ---
+      duration_ms: 12.819253
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı
+    ok 5 - sadece-bakiye: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı
+      ---
+      duration_ms: 259.09501
+      type: 'test'
+      ...
+    1..5
+ok 40 - KTB (d)(a) — v2.5.1'in GERÇEK verisinde devirli Alacak Yaşlandırma = devirsiz (iki seçenek)
+  ---
+  duration_ms: 4891.09324
+  type: 'suite'
+  ...
+# (node:27181) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27181) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTB (d)(b) — Nakit Akış Projeksiyonu 'Faturasız Cari Alacağı' AYIRT EDİCİ veriyle devirli = devirsiz
+    # Subtest: devirsiz (kâhin: programın devirsiz sayısı + elle hesap): F1 satırları 28.12 / 700 ve 01.10 / 1.400 — satır ÇIKIYOR (ders 59 ön koşulu)
+    ok 1 - devirsiz (kâhin: programın devirsiz sayısı + elle hesap): F1 satırları 28.12 / 700 ve 01.10 / 1.400 — satır ÇIKIYOR (ders 59 ön koşulu)
+      ---
+      duration_ms: 68.29105
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı
+    ok 2 - borc-alacak: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı
+      ---
+      duration_ms: 294.785659
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı
+    ok 3 - sadece-bakiye: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı
+      ---
+      duration_ms: 755.049556
+      type: 'test'
+      ...
+    1..3
+ok 41 - KTB (d)(b) — Nakit Akış Projeksiyonu 'Faturasız Cari Alacağı' AYIRT EDİCİ veriyle devirli = devirsiz
+  ---
+  duration_ms: 5131.365139
+  type: 'suite'
+  ...
+# (node:27188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P3a B 211 (2) — 'Hareketler' Kod sütunu Türkçe tablo adı
+    # Subtest: planın B / A / O sınıfındaki (raporda görünen) her tablonun Türkçe adı var; ad iç ad değil
+    ok 1 - planın B / A / O sınıfındaki (raporda görünen) her tablonun Türkçe adı var; ad iç ad değil
+      ---
+      duration_ms: 1.229094
+      type: 'test'
+      ...
+    1..1
+ok 42 - P3a B 211 (2) — 'Hareketler' Kod sütunu Türkçe tablo adı
+  ---
+  duration_ms: 1.78689
+  type: 'suite'
+  ...
+# (node:27188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# P3A-DURMA {"ozet":"1 neden (Devri Durduran Nedenler bölümünde)","kutu":"1","neden":["Ne Oldu: Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın hesap bakiyeleri devir yapılmamış hâliyle tutmadı, yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı ve yeni yılın Mutabakat Testi kırmızı çıktı. İlk 3 fark: Yeni yılda 100 Kasa (Nakit): beklenen borç yönünde 45,00 TL, bulunan borç yönünde 46,00 TL; Yeni yılda 519 Eşleştirilecek Açılış Bakiyeleri: beklenen 0,00 TL, bulunan alacak yönünde 1,00 TL; Yeni yılda Mutabakat Testi'nin “İşlem Başlığı (kopya = satır)” maddesi 1 kayıtta tutmadı.","Neden Duruyor: Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır. Verileriniz değişmedi; hazırlanan kopyalar silindi.","Ne Yapmalı: (1) Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur. (2) Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.","Nereye: Devir Raporu"]}
+# Subtest: P3a B 211 (1) — devir SON DENETİMDE durunca Devir Raporu nedeni gösterir (ekran = PDF = Excel; tutar satırları aynen)
+    # Subtest: Denetle son denetimde durur → ön izlemenin raporu 1 neden; Özet 'Yok' değil; öbür satırlar BİREBİR; ikinci başarılı Denetle'de neden kalkar
+    ok 1 - Denetle son denetimde durur → ön izlemenin raporu 1 neden; Özet 'Yok' değil; öbür satırlar BİREBİR; ikinci başarılı Denetle'de neden kalkar
+      ---
+      duration_ms: 1335.030192
+      type: 'test'
+      ...
+    1..1
+ok 43 - P3a B 211 (1) — devir SON DENETİMDE durunca Devir Raporu nedeni gösterir (ekran = PDF = Excel; tutar satırları aynen)
+  ---
+  duration_ms: 1352.287871
+  type: 'suite'
+  ...
+# (node:27188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# P3A-YETKI
+# admin GET /api/admin/devir/rapor 200
+# muhasebe GET /api/admin/devir/rapor 200
+# avukat GET /api/admin/devir/rapor 403
+# personel GET /api/admin/devir/rapor 403
+# admin GET /api/admin/devir/rapor.pdf 200
+# muhasebe GET /api/admin/devir/rapor.pdf 200
+# avukat GET /api/admin/devir/rapor.pdf 403
+# personel GET /api/admin/devir/rapor.pdf 403
+# admin GET /api/admin/devir/rapor.xlsx 200
+# muhasebe GET /api/admin/devir/rapor.xlsx 200
+# avukat GET /api/admin/devir/rapor.xlsx 403
+# personel GET /api/admin/devir/rapor.xlsx 403
+# muhasebe POST /api/admin/devir/preview 403
+# muhasebe POST /api/admin/devir/uygula-dene 403
+# muhasebe POST /api/admin/devir/uygula 403
+# muhasebe POST /api/admin/devir/geri-al 403
+# muhasebe POST /api/admin/devir/yenile 403
+# muhasebe POST /api/admin/devir/archives/verify 403
+# muhasebe POST /api/admin/devir/backups/verify 403
+# muhasebe GET /api/admin/devir/backups 403
+# muhasebe GET /api/admin/devir/archives 403
+# muhasebe GET /api/admin/devir/geri-al/on-bilgi?company=sirket-001 403
+# Subtest: P3a B 221 (F-8 (b) = A) — Muhasebe rolü Devir Raporu'nu okur; devir işlemleri kapalı
+    # Subtest: iki rol × uç tablosu: yönetici ve Muhasebe rapor / PDF / Excel 200; Avukat / Personel 403; Muhasebe yazma uçlarında 403
+    ok 1 - iki rol × uç tablosu: yönetici ve Muhasebe rapor / PDF / Excel 200; Avukat / Personel 403; Muhasebe yazma uçlarında 403
+      ---
+      duration_ms: 1220.76136
+      type: 'test'
+      ...
+    1..1
+ok 44 - P3a B 221 (F-8 (b) = A) — Muhasebe rolü Devir Raporu'nu okur; devir işlemleri kapalı
+  ---
+  duration_ms: 1230.189821
+  type: 'suite'
+  ...
+# (node:27188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# P3A-BANT {"once":"Devri Yenile: Program Yeniden Başlatılınca Uygulanacak.","sonra":"Devri Geri Al: Program Yeniden Başlatılınca Uygulanacak."}
+# Subtest: P3a B 224 — Geri Al'dan sonra bekleyen işlem 'Devri Geri Al' adıyla (yalnız etiket; ileti aynen)
+    # Subtest: 001: devir → yeniden başlat → Geri Al hazırlandı → archives[].yenile.bekleyen = 'devri-geri-al'; düğme cümlesi 'Devri Geri Al: …'
+    ok 1 - 001: devir → yeniden başlat → Geri Al hazırlandı → archives[].yenile.bekleyen = 'devri-geri-al'; düğme cümlesi 'Devri Geri Al: …'
+      ---
+      duration_ms: 2100.299212
+      type: 'test'
+      ...
+    # Subtest: saf: bekleyen alanı yoksa / bilinmiyorsa eski cümle (Devri Yenile: …) aynen
+    ok 2 - saf: bekleyen alanı yoksa / bilinmiyorsa eski cümle (Devri Yenile: …) aynen
+      ---
+      duration_ms: 5.44507
+      type: 'test'
+      ...
+    1..2
+ok 45 - P3a B 224 — Geri Al'dan sonra bekleyen işlem 'Devri Geri Al' adıyla (yalnız etiket; ileti aynen)
+  ---
+  duration_ms: 2125.98576
+  type: 'suite'
+  ...
+# Subtest: P3a B 223 / B 225 — okunur yedek adı, TEK saat (bu sürecin saat dilimi)
+    # Subtest: UTC: '2026-12-11T00-21-27-882Z-devir-oncesi-2026' → '<gün.ay.yıl SS:DD> — Devir Öncesi Yedek (2026)'
+    ok 1 - UTC: '2026-12-11T00-21-27-882Z-devir-oncesi-2026' → '<gün.ay.yıl SS:DD> — Devir Öncesi Yedek (2026)'
+      ---
+      duration_ms: 1.812041
+      type: 'test'
+      ...
+    1..1
+ok 46 - P3a B 223 / B 225 — okunur yedek adı, TEK saat (bu sürecin saat dilimi)
+  ---
+  duration_ms: 2.016694
+  type: 'suite'
+  ...
+# P3A-ETIKET {"devirsiz":["P3a Müşteri|2027-01-20|1200|in|Satış faturası FIS2026000000001","P3a Tedarikçi|2027-01-25|800|out|Alış faturası TED2026000000077"],"devirli":["P3a Müşteri|2027-01-20|1200|in|Satış faturası FIS2026000000001","P3a Tedarikçi|2027-01-25|800|out|Alış faturası TED2026000000077"]}
+# Subtest: P3a B 207 (1) — yönetici gözünde devir fatura kaleminin etiketi devirsizdekiyle aynı (Nakit Akış)
+    # Subtest: K'de açık satış ve alış faturası: devirli 'Satış faturası <no>' / 'Alış faturası <no>' (devirsizdeki gibi); tarih / tutar / yön aynen
+    ok 1 - K'de açık satış ve alış faturası: devirli 'Satış faturası <no>' / 'Alış faturası <no>' (devirsizdeki gibi); tarih / tutar / yön aynen
+      ---
+      duration_ms: 2173.80958
+      type: 'test'
+      ...
+    1..1
+ok 47 - P3a B 207 (1) — yönetici gözünde devir fatura kaleminin etiketi devirsizdekiyle aynı (Nakit Akış)
+  ---
+  duration_ms: 2198.425782
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: özet satırları
+    # Subtest: node:test TAP ve spec biçimleri; son özet alınır
+    ok 1 - node:test TAP ve spec biçimleri; son özet alınır
+      ---
+      duration_ms: 1.587857
+      type: 'test'
+      ...
+    # Subtest: projedeki arayüz senaryosu biçimleri
+    ok 2 - projedeki arayüz senaryosu biçimleri
+      ---
+      duration_ms: 1.0255
+      type: 'test'
+      ...
+    # Subtest: mutabakat ve güvenilirlik koşucuları; yarıda kalan tohum iptal sayılır
+    ok 3 - mutabakat ve güvenilirlik koşucuları; yarıda kalan tohum iptal sayılır
+      ---
+      duration_ms: 0.339175
+      type: 'test'
+      ...
+    # Subtest: defter kâhini (test:kahin-defter): fark, atlanan/reddedilen olay ve yakalanmayan mutasyon başarısız sayılır
+    ok 4 - defter kâhini (test:kahin-defter): fark, atlanan/reddedilen olay ve yakalanmayan mutasyon başarısız sayılır
+      ---
+      duration_ms: 0.37857
+      type: 'test'
+      ...
+    # Subtest: tanınmayan ya da boş çıktı özet sayılmaz
+    ok 5 - tanınmayan ya da boş çıktı özet sayılmaz
+      ---
+      duration_ms: 0.134982
+      type: 'test'
+      ...
+    1..5
+ok 48 - kanıt aracı: özet satırları
+  ---
+  duration_ms: 9.80804
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: hüküm
+    # Subtest: GEÇTİ yalnız çıkış 0 + özet temiz + en az bir test
+    ok 1 - GEÇTİ yalnız çıkış 0 + özet temiz + en az bir test
+      ---
+      duration_ms: 0.094652
+      type: 'test'
+      ...
+    # Subtest: çıkış kodu ile özet çelişirse ÇELİŞKİ (geçmedi)
+    ok 2 - çıkış kodu ile özet çelişirse ÇELİŞKİ (geçmedi)
+      ---
+      duration_ms: 0.146629
+      type: 'test'
+      ...
+    # Subtest: başarısız, yarıda, başlatılamayan
+    ok 3 - başarısız, yarıda, başlatılamayan
+      ---
+      duration_ms: 0.214854
+      type: 'test'
+      ...
+    1..3
+ok 49 - kanıt aracı: hüküm
+  ---
+  duration_ms: 0.579944
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: komut kabuksuz çalışır (Windows'ta argüman bölünmez)
+    # Subtest: Linux/macOS: komut olduğu gibi
+    ok 1 - Linux/macOS: komut olduğu gibi
+      ---
+      duration_ms: 0.221001
+      type: 'test'
+      ...
+    # Subtest: Windows: node → bu Node; npm/npx → bu Node'un npm-cli.js/npx-cli.js'i; .cmd/.bat reddedilir
+    ok 2 - Windows: node → bu Node; npm/npx → bu Node'un npm-cli.js/npx-cli.js'i; .cmd/.bat reddedilir
+      ---
+      duration_ms: 0.705063
+      type: 'test'
+      ...
+    # Subtest: gerçek: bu platformda npm aracın içinden çalışır (çıkış 0; özet olmadığı için BELİRSİZ)
+    ok 3 - gerçek: bu platformda npm aracın içinden çalışır (çıkış 0; özet olmadığı için BELİRSİZ)
+      ---
+      duration_ms: 218.54146
+      type: 'test'
+      ...
+    1..3
+ok 50 - kanıt aracı: komut kabuksuz çalışır (Windows'ta argüman bölünmez)
+  ---
+  duration_ms: 219.636202
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: gerçek koşu kaydı
+    # Subtest: alt klasörlü ad: klasör yoksa açılır, kayıt ve ham çıktı alt klasöre yazılır
+    ok 1 - alt klasörlü ad: klasör yoksa açılır, kayıt ve ham çıktı alt klasöre yazılır
+      ---
+      duration_ms: 183.456118
+      type: 'test'
+      ...
+    # Subtest: geçen komut: çıkış 0, kayıt GEÇTİ, ham çıktı ve sha256 yazılır
+    ok 2 - geçen komut: çıkış 0, kayıt GEÇTİ, ham çıktı ve sha256 yazılır
+      ---
+      duration_ms: 171.583556
+      type: 'test'
+      ...
+    # Subtest: özetinde başarısız olan ama 0 ile çıkan komut GEÇMEZ (çelişki), araç 1 döner
+    ok 3 - özetinde başarısız olan ama 0 ile çıkan komut GEÇMEZ (çelişki), araç 1 döner
+      ---
+      duration_ms: 161.658418
+      type: 'test'
+      ...
+    # Subtest: özetsiz 0 çıkış BELİRSİZ; 3 ile çıkan komut BAŞARISIZ ve gerçek kodu kaydedilir
+    ok 4 - özetsiz 0 çıkış BELİRSİZ; 3 ile çıkan komut BAŞARISIZ ve gerçek kodu kaydedilir
+      ---
+      duration_ms: 332.500419
+      type: 'test'
+      ...
+    # Subtest: kapı kanıt klasöründeki kayıt olmayan JSON'u (kâhin fark/ham çıktısı) yok sayar, çökmez (Uzun Doğrulama 19.10.2026)
+    ok 5 - kapı kanıt klasöründeki kayıt olmayan JSON'u (kâhin fark/ham çıktısı) yok sayar, çökmez (Uzun Doğrulama 19.10.2026)
+      ---
+      duration_ms: 208.670904
+      type: 'test'
+      ...
+    1..5
+ok 51 - kanıt aracı: gerçek koşu kaydı
+  ---
+  duration_ms: 1058.179237
+  type: 'suite'
+  ...
+# Subtest: yalnız belge değişen commit (ci.yml paths-ignore, kullanıcı kararı 13.10.2026)
+    # Subtest: yalnız CLAUDE.md değişen commit: hüküm koşusu olan ata commit'ten (YEŞİL)
+    ok 1 - yalnız CLAUDE.md değişen commit: hüküm koşusu olan ata commit'ten (YEŞİL)
+      ---
+      duration_ms: 0.728492
+      type: 'test'
+      ...
+    # Subtest: ata commit kırmızıysa yalnız belge commit'i de KIRMIZI
+    ok 2 - ata commit kırmızıysa yalnız belge commit'i de KIRMIZI
+      ---
+      duration_ms: 0.201421
+      type: 'test'
+      ...
+    # Subtest: kod değişen commit'in koşusu yoksa ata kullanılmaz (BELİRSİZ)
+    ok 3 - kod değişen commit'in koşusu yoksa ata kullanılmaz (BELİRSİZ)
+      ---
+      duration_ms: 0.066075
+      type: 'test'
+      ...
+    # Subtest: testlerin okuduğu plan/kanıt belgesi yalnız belge sayılmaz
+    ok 4 - testlerin okuduğu plan/kanıt belgesi yalnız belge sayılmaz
+      ---
+      duration_ms: 0.07707
+      type: 'test'
+      ...
+    # Subtest: ci.yml push paths-ignore listesi BELGE_YOLLARI ile aynı; pull_request süzgeçsiz
+    ok 5 - ci.yml push paths-ignore listesi BELGE_YOLLARI ile aynı; pull_request süzgeçsiz
+      ---
+      duration_ms: 0.271591
+      type: 'test'
+      ...
+    1..5
+ok 52 - yalnız belge değişen commit (ci.yml paths-ignore, kullanıcı kararı 13.10.2026)
+  ---
+  duration_ms: 1.494157
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: CI okuma (yalnız ci.yml, kapı işi şart)
+    # Subtest: bütün işler başarılı ve kapı işi var → YEŞİL
+    ok 1 - bütün işler başarılı ve kapı işi var → YEŞİL
+      ---
+      duration_ms: 0.151526
+      type: 'test'
+      ...
+    # Subtest: Windows işi kırmızı → KIRMIZI (Linux yeşili yetmez)
+    ok 2 - Windows işi kırmızı → KIRMIZI (Linux yeşili yetmez)
+      ---
+      duration_ms: 0.113933
+      type: 'test'
+      ...
+    # Subtest: atlanan iş yeşil sayılmaz
+    ok 3 - atlanan iş yeşil sayılmaz
+      ---
+      duration_ms: 0.140096
+      type: 'test'
+      ...
+    # Subtest: kapı işi olmayan (eski) commit YEŞİL değil
+    ok 4 - kapı işi olmayan (eski) commit YEŞİL değil
+      ---
+      duration_ms: 0.069462
+      type: 'test'
+      ...
+    # Subtest: koşu sürüyorsa, listedeki işler yeşil olsa da BEKLİYOR
+    ok 5 - koşu sürüyorsa, listedeki işler yeşil olsa da BEKLİYOR
+      ---
+      duration_ms: 0.054747
+      type: 'test'
+      ...
+    # Subtest: aynı commit'in ikinci koşusu kırmızıysa YEŞİL değil
+    ok 6 - aynı commit'in ikinci koşusu kırmızıysa YEŞİL değil
+      ---
+      duration_ms: 0.085087
+      type: 'test'
+      ...
+    # Subtest: başka iş akışlarının koşuları (ör. yayın) hükme girmez
+    ok 7 - başka iş akışlarının koşuları (ör. yayın) hükme girmez
+      ---
+      duration_ms: 0.077496
+      type: 'test'
+      ...
+    # Subtest: GitHub okunamazsa ya da koşu yoksa BELİRSİZ (asla YEŞİL değil)
+    ok 8 - GitHub okunamazsa ya da koşu yoksa BELİRSİZ (asla YEŞİL değil)
+      ---
+      duration_ms: 0.082401
+      type: 'test'
+      ...
+    1..8
+ok 53 - doğrulama kapısı: CI okuma (yalnız ci.yml, kapı işi şart)
+  ---
+  duration_ms: 0.876677
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: CI'deki kapı işinin hükmü
+    # Subtest: dört platform + e2e, aynı sayı, bu commit → geçer
+    ok 1 - dört platform + e2e, aynı sayı, bu commit → geçer
+      ---
+      duration_ms: 0.357282
+      type: 'test'
+      ...
+    # Subtest: Windows kaydı yoksa geçmez
+    ok 2 - Windows kaydı yoksa geçmez
+      ---
+      duration_ms: 0.098613
+      type: 'test'
+      ...
+    # Subtest: çelişkili kayıt (çıkış 0, özette başarısız) geçmez
+    ok 3 - çelişkili kayıt (çıkış 0, özette başarısız) geçmez
+      ---
+      duration_ms: 0.128889
+      type: 'test'
+      ...
+    # Subtest: Windows Linux'tan az test koştuysa geçmez
+    ok 4 - Windows Linux'tan az test koştuysa geçmez
+      ---
+      duration_ms: 0.097348
+      type: 'test'
+      ...
+    # Subtest: atlanan test varsa geçmez (o platformda doğrulanmadı)
+    ok 5 - atlanan test varsa geçmez (o platformda doğrulanmadı)
+      ---
+      duration_ms: 0.063558
+      type: 'test'
+      ...
+    # Subtest: başka commit'te ya da değişmiş ağaçta koşan kayıt geçmez
+    ok 6 - başka commit'te ya da değişmiş ağaçta koşan kayıt geçmez
+      ---
+      duration_ms: 0.087652
+      type: 'test'
+      ...
+    # Subtest: işin kendisi kırmızıysa (needs) kayıtlar temiz olsa da geçmez
+    ok 7 - işin kendisi kırmızıysa (needs) kayıtlar temiz olsa da geçmez
+      ---
+      duration_ms: 0.044555
+      type: 'test'
+      ...
+    # Subtest: aynı adla iki kayıt (biri eski) geçmez
+    ok 8 - aynı adla iki kayıt (biri eski) geçmez
+      ---
+      duration_ms: 0.044778
+      type: 'test'
+      ...
+    1..8
+ok 54 - doğrulama kapısı: CI'deki kapı işinin hükmü
+  ---
+  duration_ms: 1.025139
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: Stop kancası ve imzalı paket kapısı
+    # Subtest: her şey yeşilse kanca durdurmaz
+    ok 1 - her şey yeşilse kanca durdurmaz
+      ---
+      duration_ms: 0.232063
+      type: 'test'
+      ...
+    # Subtest: CI sürerken/kırmızıyken kanca yanıtı BİR KEZ durdurur ve gerçek durumu verir
+    ok 2 - CI sürerken/kırmızıyken kanca yanıtı BİR KEZ durdurur ve gerçek durumu verir
+      ---
+      duration_ms: 0.180359
+      type: 'test'
+      ...
+    # Subtest: CI yeşil ama gönderilmemiş commit ya da değişmiş dosya varsa kanca durdurur
+    ok 3 - CI yeşil ama gönderilmemiş commit ya da değişmiş dosya varsa kanca durdurur
+      ---
+      duration_ms: 0.160266
+      type: 'test'
+      ...
+    # Subtest: imzalı paket kapısı: değişmiş/izlenmeyen dosya ya da yeşil olmayan CI → ret; temiz + YEŞİL → izin
+    ok 4 - imzalı paket kapısı: değişmiş/izlenmeyen dosya ya da yeşil olmayan CI → ret; temiz + YEŞİL → izin
+      ---
+      duration_ms: 0.12258
+      type: 'test'
+      ...
+    # Subtest: tools/release.mjs CI/git okunamayınca anahtarı okumadan reddeder (atlatma seçeneği yok)
+    ok 5 - tools/release.mjs CI/git okunamayınca anahtarı okumadan reddeder (atlatma seçeneği yok)
+      ---
+      duration_ms: 43.901211
+      type: 'test'
+      ...
+    1..5
+ok 55 - doğrulama kapısı: Stop kancası ve imzalı paket kapısı
+  ---
+  duration_ms: 44.75521
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: kanca komutu (Stop / SubagentStop)
+    # Subtest: kancayı tetikleyen klasör (ajanın worktree'si) git deposu değilse durdurur ve nedenini yazar; ikinci denemede bırakır
+    ok 1 - kancayı tetikleyen klasör (ajanın worktree'si) git deposu değilse durdurur ve nedenini yazar; ikinci denemede bırakır
+      ---
+      duration_ms: 94.101266
+      type: 'test'
+      ...
+    # Subtest: depodaki .claude/settings.json Stop ve SubagentStop kancasını bu komuta bağlar
+    ok 2 - depodaki .claude/settings.json Stop ve SubagentStop kancasını bu komuta bağlar
+      ---
+      duration_ms: 0.372997
+      type: 'test'
+      ...
+    1..2
+ok 56 - doğrulama kapısı: kanca komutu (Stop / SubagentStop)
+  ---
+  duration_ms: 94.574784
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: çağrıldığı klasörde koşar (başka worktree'den çağrılınca ana depo değil)
+    # Subtest: komut ve commit, aracın deposu değil çağrılan klasörün deposu
+    ok 1 - komut ve commit, aracın deposu değil çağrılan klasörün deposu
+      ---
+      duration_ms: 160.127532
+      type: 'test'
+      ...
+    1..1
+ok 57 - kanıt aracı: çağrıldığı klasörde koşar (başka worktree'den çağrılınca ana depo değil)
+  ---
+  duration_ms: 160.229593
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: başarısız testlerin adı, yeri ve hatası
+    # Subtest: gerçek node --test (tap): yalnız en içteki düşen testler, üst grup adıyla; yer ve hata; çıktının sonunda
+    ok 1 - gerçek node --test (tap): yalnız en içteki düşen testler, üst grup adıyla; yer ve hata; çıktının sonunda
+      ---
+      duration_ms: 119.008797
+      type: 'test'
+      ...
+    # Subtest: gerçek node --test (spec): yalnız en içteki düşen testler, üst grup adıyla; yer ve hata; çıktının sonunda
+    ok 2 - gerçek node --test (spec): yalnız en içteki düşen testler, üst grup adıyla; yer ve hata; çıktının sonunda
+      ---
+      duration_ms: 132.810263
+      type: 'test'
+      ...
+    # Subtest: Windows yolu kısaltılır; senaryo koşucusunun ✗ satırları; geçen koşuda liste boş
+    ok 3 - Windows yolu kısaltılır; senaryo koşucusunun ✗ satırları; geçen koşuda liste boş
+      ---
+      duration_ms: 0.976569
+      type: 'test'
+      ...
+    # Subtest: kapı özeti başarısız testleri adıyla yazar
+    ok 4 - kapı özeti başarısız testleri adıyla yazar
+      ---
+      duration_ms: 53.941273
+      type: 'test'
+      ...
+    1..4
+ok 58 - kanıt aracı: başarısız testlerin adı, yeri ve hatası
+  ---
+  duration_ms: 306.933274
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: ci --bekle push'tan hemen sonra koşunun oluşmasını bekler
+    # Subtest: sürüyor ya da henüz koşu yok → bekle; GitHub okunamadı, YEŞİL, KIRMIZI → bekleme
+    ok 1 - sürüyor ya da henüz koşu yok → bekle; GitHub okunamadı, YEŞİL, KIRMIZI → bekleme
+      ---
+      duration_ms: 0.159203
+      type: 'test'
+      ...
+    1..1
+ok 59 - kanıt aracı: ci --bekle push'tan hemen sonra koşunun oluşmasını bekler
+  ---
+  duration_ms: 0.207916
+  type: 'suite'
+  ...
+# Subtest: gerçek programı ayrı süreçte açan her test ve araç (test/ + tools/) lisans servisini yerel ölü adrese yönlendirir
+ok 60 - gerçek programı ayrı süreçte açan her test ve araç (test/ + tools/) lisans servisini yerel ölü adrese yönlendirir
+  ---
+  duration_ms: 7.119845
+  type: 'test'
+  ...
+# Subtest: aynı süreçte gerçek programı açan her createApp çağrısı (test/ + tools/) lisans servisine deneme atamaz
+ok 61 - aynı süreçte gerçek programı açan her createApp çağrısı (test/ + tools/) lisans servisine deneme atamaz
+  ---
+  duration_ms: 108.97605
+  type: 'test'
+  ...
+# Subtest: gerçek kurulum paketini kuran/servisi başlatan her iş akışı işi lisans servisini önce engeller, nöbetçiyle kanıtlar
+ok 62 - gerçek kurulum paketini kuran/servisi başlatan her iş akışı işi lisans servisini önce engeller, nöbetçiyle kanıtlar
+  ---
+  duration_ms: 1.524934
+  type: 'test'
+  ...
+# Subtest: iş akışlarında lisans servisi adresi gerçek servise çevrilmez
+ok 63 - iş akışlarında lisans servisi adresi gerçek servise çevrilmez
+  ---
+  duration_ms: 0.30653
+  type: 'test'
+  ...
+# Subtest: lisans servisi adresi yalnız yerel ölü adres ya da yerel sahte servistir
+ok 64 - lisans servisi adresi yalnız yerel ölü adres ya da yerel sahte servistir
+  ---
+  duration_ms: 0.803554
+  type: 'test'
+  ...
+# (node:28164) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Nakit Akış / Vade Takip: ileri tarihli satırın kaynağı yoluna göre (gerçek v2.0.23 verisi)
+    # Subtest: B1+B2 API: nakit 'Kasa (ileri tarihli)', hesapsız eski havale 'Hesabı Atanmamış (ileri tarihli)'; her satır bir kez; toplamlar bağımsız defterle
+    ok 1 - B1+B2 API: nakit 'Kasa (ileri tarihli)', hesapsız eski havale 'Hesabı Atanmamış (ileri tarihli)'; her satır bir kez; toplamlar bağımsız defterle
+      ---
+      duration_ms: 0.966611
+      type: 'test'
+      ...
+    # Subtest: B1 PDF ve Excel: Kaynak kolonu ekranla aynı ad (Kasa yalnız nakitte)
+    ok 2 - B1 PDF ve Excel: Kaynak kolonu ekranla aynı ad (Kasa yalnız nakitte)
+      ---
+      duration_ms: 33.778949
+      type: 'test'
+      ...
+    # Subtest: B1 ekran: istemcinin satır adı sunucuyla aynı ('Hesabı Atanmamış (ileri tarihli)'; Kasa kutusu süzgeci değişmez)
+    ok 3 - B1 ekran: istemcinin satır adı sunucuyla aynı ('Hesabı Atanmamış (ileri tarihli)'; Kasa kutusu süzgeci değişmez)
+      ---
+      duration_ms: 0.404744
+      type: 'test'
+      ...
+    # Subtest: B4 Vade Takip (komşu): aynı satırlar aynı adla; Kasa süzgeci Kasa'nın satırlarını ve hesapsız eski satırları ayrı adla verir
+    ok 4 - B4 Vade Takip (komşu): aynı satırlar aynı adla; Kasa süzgeci Kasa'nın satırlarını ve hesapsız eski satırları ayrı adla verir
+      ---
+      duration_ms: 6.136968
+      type: 'test'
+      ...
+    # Subtest: B3 tutarlılık: D+11'de eski satırlar hesaba atanınca başlangıç = D0 projeksiyonunun dönem sonu (11.700)
+    ok 5 - B3 tutarlılık: D+11'de eski satırlar hesaba atanınca başlangıç = D0 projeksiyonunun dönem sonu (11.700)
+      ---
+      duration_ms: 28.661083
+      type: 'test'
+      ...
+    1..5
+ok 65 - Nakit Akış / Vade Takip: ileri tarihli satırın kaynağı yoluna göre (gerçek v2.0.23 verisi)
+  ---
+  duration_ms: 839.398424
+  type: 'suite'
+  ...
+# Subtest: Nakit Akış: hesaba atanmış ileri tarihli banka ve kurumsal kart satırı (ham veri)
+    # Subtest: B5 dönem sonu = Nakit 2.000 + Ziraat (10.000 − 700) = 11.300; havale bir kez, kart borcu hiç
+    ok 1 - B5 dönem sonu = Nakit 2.000 + Ziraat (10.000 − 700) = 11.300; havale bir kez, kart borcu hiç
+      ---
+      duration_ms: 8.568266
+      type: 'test'
+      ...
+    1..1
+ok 66 - Nakit Akış: hesaba atanmış ileri tarihli banka ve kurumsal kart satırı (ham veri)
+  ---
+  duration_ms: 552.205134
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: Windows'ta kırılan kalıplar kaynakta yok
+    # Subtest: taranan dosya var
+    ok 1 - taranan dosya var
+      ---
+      duration_ms: 0.460438
+      type: 'test'
+      ...
+    # Subtest: import(path.join/resolve(…)) yerine import(pathToFileURL(…).href)
+    ok 2 - import(path.join/resolve(…)) yerine import(pathToFileURL(…).href)
+      ---
+      duration_ms: 139.241888
+      type: 'test'
+      ...
+    # Subtest: new URL(…, import.meta.url).pathname yerine fileURLToPath(…)
+    ok 3 - new URL(…, import.meta.url).pathname yerine fileURLToPath(…)
+      ---
+      duration_ms: 132.536937
+      type: 'test'
+      ...
+    # Subtest: signal === "SIGKILL" iddiası Windows kolu olmadan (process.platform === "win32")
+    ok 4 - signal === "SIGKILL" iddiası Windows kolu olmadan (process.platform === "win32")
+      ---
+      duration_ms: 150.642001
+      type: 'test'
+      ...
+    # Subtest: path.relative(…) bir alana ayırıcısı çevrilmeden atanmaz (.split(path.sep).join("/"))
+    ok 5 - path.relative(…) bir alana ayırıcısı çevrilmeden atanmaz (.split(path.sep).join("/"))
+      ---
+      duration_ms: 334.896021
+      type: 'test'
+      ...
+    1..5
+ok 67 - platform taşınabilirliği: Windows'ta kırılan kalıplar kaynakta yok
+  ---
+  duration_ms: 758.833255
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: depodaki dosya adları Windows'ta açılır
+    # Subtest: dosya adlarında < > : " | ? * yok, ad boşluk ya da noktayla bitmiyor
+    ok 1 - dosya adlarında < > : " | ? * yok, ad boşluk ya da noktayla bitmiyor
+      ---
+      duration_ms: 77.012688
+      type: 'test'
+      ...
+    1..1
+ok 68 - platform taşınabilirliği: depodaki dosya adları Windows'ta açılır
+  ---
+  duration_ms: 77.103342
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33)
+    # Subtest: sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz
+    ok 1 - sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz
+      ---
+      duration_ms: 0.410818
+      type: 'test'
+      ...
+    # Subtest: depodaki (izlenen) adlarda harf büyüklüğü çakışması yok
+    ok 2 - depodaki (izlenen) adlarda harf büyüklüğü çakışması yok
+      ---
+      duration_ms: 123.149886
+      type: 'test'
+      ...
+    1..2
+ok 69 - platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33)
+  ---
+  duration_ms: 123.745873
+  type: 'suite'
+  ...
+# (node:28207) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: son-mm1 (g) — Devri Yenile durma iletileri
+    # Subtest: ön denetim: özet Yenile cümleleriyle (n neden = neden satırı sayısı), neden satırında yalnız RESTART → Bitir, güvence açık oturumun
+    ok 1 - ön denetim: özet Yenile cümleleriyle (n neden = neden satırı sayısı), neden satırında yalnız RESTART → Bitir, güvence açık oturumun
+      ---
+      duration_ms: 3.359839
+      type: 'test'
+      ...
+    # Subtest: RESTART seçimi tam eşitlikle: öbür 'Ön İzleme' adımları AYNEN
+    ok 2 - RESTART seçimi tam eşitlikle: öbür 'Ön İzleme' adımları AYNEN
+      ---
+      duration_ms: 0.125855
+      type: 'test'
+      ...
+    # Subtest: iş parçacığının öbür durma kodları: Yenile cümleleri, açık oturumun güvencesi, temiz
+    ok 3 - iş parçacığının öbür durma kodları: Yenile cümleleri, açık oturumun güvencesi, temiz
+      ---
+      duration_ms: 1.265734
+      type: 'test'
+      ...
+    # Subtest: Yenile kataloğu: oturum açık bağlamında (RENEW_STOP + beklenmeyen) açık oturumun güvencesi; takas bağlamında 'aktarılamadı'; her bağlamda temiz; bağlamsız AYNEN
+    ok 4 - Yenile kataloğu: oturum açık bağlamında (RENEW_STOP + beklenmeyen) açık oturumun güvencesi; takas bağlamında 'aktarılamadı'; her bağlamda temiz; bağlamsız AYNEN
+      ---
+      duration_ms: 11.112834
+      type: 'test'
+      ...
+    # Subtest: olağan devrin iletileri DEĞİŞMEDİ (taban metinleri)
+    ok 5 - olağan devrin iletileri DEĞİŞMEDİ (taban metinleri)
+      ---
+      duration_ms: 0.257513
+      type: 'test'
+      ...
+    1..5
+ok 70 - son-mm1 (g) — Devri Yenile durma iletileri
+  ---
+  duration_ms: 16.849128
+  type: 'suite'
+  ...
+# Subtest: son-mm1 (h) — UX-13: başlıktaki sayı özet satırını saymaz
+    # Subtest: Yenile: özet + 1 neden → başlık 1 = özetin sayısı; özet sırasız ve en üstte
+    ok 1 - Yenile: özet + 1 neden → başlık 1 = özetin sayısı; özet sırasız ve en üstte
+      ---
+      duration_ms: 0.879581
+      type: 'test'
+      ...
+    # Subtest: olağan devir (kopyada ön denetim; özet kodu 'on-denetim', işaretsiz): aynı sayım
+    ok 2 - olağan devir (kopyada ön denetim; özet kodu 'on-denetim', işaretsiz): aynı sayım
+      ---
+      duration_ms: 3.427836
+      type: 'test'
+      ...
+    # Subtest: özetsiz liste: her ileti sayılır; boş liste 0
+    ok 3 - özetsiz liste: her ileti sayılır; boş liste 0
+      ---
+      duration_ms: 0.500098
+      type: 'test'
+      ...
+    1..3
+ok 71 - son-mm1 (h) — UX-13: başlıktaki sayı özet satırını saymaz
+  ---
+  duration_ms: 4.97779
+  type: 'suite'
+  ...
+# (node:28214) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: son-mm1 (a) — 001: Bitir ön denetimde durur, oturum AÇIK; oturumda giderilir → yenilenir; açılışlar kâhinle birebir
+    # Subtest: 001 akışı
+    ok 1 - 001 akışı
+      ---
+      duration_ms: 3319.018319
+      type: 'test'
+      ...
+    1..1
+ok 72 - son-mm1 (a) — 001: Bitir ön denetimde durur, oturum AÇIK; oturumda giderilir → yenilenir; açılışlar kâhinle birebir
+  ---
+  duration_ms: 3319.614798
+  type: 'suite'
+  ...
+# Subtest: son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma
+    # Subtest: hazırlık: 002 devri
+    ok 1 - hazırlık: 002 devri
+      ---
+      duration_ms: 1817.06693
+      type: 'test'
+      ...
+    # Subtest: (e) + (c): üst üste iki durma → oturum açık, düzeltme duruyor, nedenler birikmez; sonra Vazgeç → canlı ve arşiv aynı, klasör silinir, bakım kapanır
+    ok 2 - (e) + (c): üst üste iki durma → oturum açık, düzeltme duruyor, nedenler birikmez; sonra Vazgeç → canlı ve arşiv aynı, klasör silinir, bakım kapanır
+      ---
+      duration_ms: 1044.660954
+      type: 'test'
+      ...
+    # Subtest: (d): durmadan sonra süre TAM süreyle yeniden başlar ve dolunca oturum 'sure-doldu' ile kapanır
+    ok 3 - (d): durmadan sonra süre TAM süreyle yeniden başlar ve dolunca oturum 'sure-doldu' ile kapanır
+      ---
+      duration_ms: 10345.460704
+      type: 'test'
+      ...
+    # Subtest: K sonrası değişiklikte de oturum açık; ileti oturumda yapılacakları söyler
+    ok 4 - K sonrası değişiklikte de oturum açık; ileti oturumda yapılacakları söyler
+      ---
+      duration_ms: 289.812796
+      type: 'test'
+      ...
+    # Subtest: (f): takas aşamasında kesilen Bitir → oturum kapanır; ileti düzeltmelerin aktarılamadığını söyler; canlı ve arşiv aynı
+    ok 5 - (f): takas aşamasında kesilen Bitir → oturum kapanır; ileti düzeltmelerin aktarılamadığını söyler; canlı ve arşiv aynı
+      ---
+      duration_ms: 565.73906
+      type: 'test'
+      ...
+    # Subtest: (i): durmadan sonra oturum açıkken program yeniden başlarsa bugünkü gibi — oturum bulunamaz, bakım kalkar, canlı ve arşiv aynı, Yenile yeniden açılır
+    ok 6 - (i): durmadan sonra oturum açıkken program yeniden başlarsa bugünkü gibi — oturum bulunamaz, bakım kalkar, canlı ve arşiv aynı, Yenile yeniden açılır
+      ---
+      duration_ms: 544.986022
+      type: 'test'
+      ...
+    # Subtest: (b): 002 kısa eşi — durma → oturumda giderilir → Bitir → yenilenir; açılışlar kâhinle birebir
+    ok 7 - (b): 002 kısa eşi — durma → oturumda giderilir → Bitir → yenilenir; açılışlar kâhinle birebir
+      ---
+      duration_ms: 2089.054544
+      type: 'test'
+      ...
+    1..7
+ok 73 - son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma
+  ---
+  duration_ms: 16697.428606
+  type: 'suite'
+  ...
+# Subtest: son-mm1 (j) — çıktı bırakan durma üst üste; çıktılar silinemezse iş asılı kalmaz
+    # Subtest: 002: çakışma → (silinemez) çakışma, beklenmeyen → (engel kalktı) çakışma, çakışma; canlı / arşiv aynı; Vazgeç
+    ok 1 - 002: çakışma → (silinemez) çakışma, beklenmeyen → (engel kalktı) çakışma, çakışma; canlı / arşiv aynı; Vazgeç
+      ---
+      duration_ms: 7004.982093
+      type: 'test'
+      ...
+    1..1
+ok 74 - son-mm1 (j) — çıktı bırakan durma üst üste; çıktılar silinemezse iş asılı kalmaz
+  ---
+  duration_ms: 7005.249615
+  type: 'suite'
+  ...
+# (node:28221) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: uyarı ufku: her sayfanın son tarihi yalnız 7 gün kala uyarır
+    # Subtest: çalışıyor mu: 1. sayfadayken açık ve öbür sayfanın son tarihleri aynı kuralla (5, 7 gün ve gecikmiş var; 8 ve 42 gün yok)
+    ok 1 - çalışıyor mu: 1. sayfadayken açık ve öbür sayfanın son tarihleri aynı kuralla (5, 7 gün ve gecikmiş var; 8 ve 42 gün yok)
+      ---
+      duration_ms: 25.341328
+      type: 'test'
+      ...
+    # Subtest: nasıl bozarım: 2. sayfaya geçince bu kez 1. sayfanın 42 günlük kaydı uyarmaz (kural iki yönde)
+    ok 2 - nasıl bozarım: 2. sayfaya geçince bu kez 1. sayfanın 42 günlük kaydı uyarmaz (kural iki yönde)
+      ---
+      duration_ms: 17.731529
+      type: 'test'
+      ...
+    # Subtest: nasıl bozarım: saat ilerleyince (35 gün sonra) 42 günlük kayıt 7 gün kala her iki sayfada uyarır
+    ok 3 - nasıl bozarım: saat ilerleyince (35 gün sonra) 42 günlük kayıt 7 gün kala her iki sayfada uyarır
+      ---
+      duration_ms: 14.865955
+      type: 'test'
+      ...
+    # Subtest: değişmez: Vade Takip raporu öbür sayfanın 42 günlük kaydını yine gösterir (ileriye bir yıl)
+    ok 4 - değişmez: Vade Takip raporu öbür sayfanın 42 günlük kaydını yine gösterir (ileriye bir yıl)
+      ---
+      duration_ms: 15.785632
+      type: 'test'
+      ...
+    1..4
+ok 75 - uyarı ufku: her sayfanın son tarihi yalnız 7 gün kala uyarır
+  ---
+  duration_ms: 454.365641
+  type: 'suite'
+  ...
+# (node:28239) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: m2 Vade Takip kaynak adları: istemci sunucuyla aynı (fatura dahil)
+    # Subtest: sunucunun her kaynağının istemcide adı var; 'invoice' adı PDF/Excel'deki gibi
+    ok 1 - sunucunun her kaynağının istemcide adı var; 'invoice' adı PDF/Excel'deki gibi
+      ---
+      duration_ms: 1.037872
+      type: 'test'
+      ...
+    1..1
+ok 76 - m2 Vade Takip kaynak adları: istemci sunucuyla aynı (fatura dahil)
+  ---
+  duration_ms: 1.591189
+  type: 'suite'
+  ...
+# Subtest: m6 + m7 Nakit Akış PDF alt başlığı ve Vade Takip banka satırı yetkisi (gerçek v2.0.23 verisi)
+    # Subtest: ön koşul: yönetici Vade Takip'te nakit ve hesapsız eski banka satırını görür (bağımsız defter)
+    ok 1 - ön koşul: yönetici Vade Takip'te nakit ve hesapsız eski banka satırını görür (bağımsız defter)
+      ---
+      duration_ms: 6.470785
+      type: 'test'
+      ...
+    # Subtest: m7 API: banka yetkisiz kişi Kasa satırını görür, hesapsız eski banka satırını görmez (süzgeçli ve süzgeçsiz)
+    ok 2 - m7 API: banka yetkisiz kişi Kasa satırını görür, hesapsız eski banka satırını görmez (süzgeçli ve süzgeçsiz)
+      ---
+      duration_ms: 16.533607
+      type: 'test'
+      ...
+    # Subtest: m7 PDF ve Excel: banka yetkisiz kişinin dışa aktarımında da eski banka satırı yok
+    ok 3 - m7 PDF ve Excel: banka yetkisiz kişinin dışa aktarımında da eski banka satırı yok
+      ---
+      duration_ms: 21.56702
+      type: 'test'
+      ...
+    # Subtest: m7 aşırı düzeltme yok: banka yetkili avukat eski banka satırını görür; Nakit Akış ucu banka yetkisiz kişiye kapalı kalır
+    ok 4 - m7 aşırı düzeltme yok: banka yetkili avukat eski banka satırını görür; Nakit Akış ucu banka yetkisiz kişiye kapalı kalır
+      ---
+      duration_ms: 3.676134
+      type: 'test'
+      ...
+    # Subtest: m6 Nakit Akış PDF alt başlığı kesilmez (başlangıç tanımı tam)
+    ok 5 - m6 Nakit Akış PDF alt başlığı kesilmez (başlangıç tanımı tam)
+      ---
+      duration_ms: 29.583893
+      type: 'test'
+      ...
+    1..5
+ok 77 - m6 + m7 Nakit Akış PDF alt başlığı ve Vade Takip banka satırı yetkisi (gerçek v2.0.23 verisi)
+  ---
+  duration_ms: 750.861724
+  type: 'suite'
+  ...
+# Subtest: yazım düzeni: başlıklarda her sözcüğün ilk harfi büyük
+    # Subtest: arayüz dosyalarında kurala uymayan ad yok
+    ok 1 - arayüz dosyalarında kurala uymayan ad yok
+      ---
+      duration_ms: 50.229878
+      type: 'test'
+      ...
+    # Subtest: hareket türü adları ve programın varsayılan adları kurala uyuyor
+    ok 2 - hareket türü adları ve programın varsayılan adları kurala uyuyor
+      ---
+      duration_ms: 3.053064
+      type: 'test'
+      ...
+    # Subtest: derlenmiş arayüz paketinde (React) alan etiketleri ve başlıklar kurala uyuyor
+    ok 3 - derlenmiş arayüz paketinde (React) alan etiketleri ve başlıklar kurala uyuyor
+      ---
+      duration_ms: 1.524526
+      type: 'test'
+      ...
+    # Subtest: Maliyet Hesap Kartı şablonunun adları kurala uyuyor
+    ok 4 - Maliyet Hesap Kartı şablonunun adları kurala uyuyor
+      ---
+      duration_ms: 2.708219
+      type: 'test'
+      ...
+    # Subtest: mobil görünümde (client/mobil) kurala uymayan ad yok
+    ok 5 - mobil görünümde (client/mobil) kurala uymayan ad yok
+      ---
+      duration_ms: 2.039336
+      type: 'test'
+      ...
+    # Subtest: rapor, PDF ve Excel başlıklarında kurala uymayan ad yok
+    ok 6 - rapor, PDF ve Excel başlıklarında kurala uymayan ad yok
+      ---
+      duration_ms: 28.761222
+      type: 'test'
+      ...
+    1..6
+ok 78 - yazım düzeni: başlıklarda her sözcüğün ilk harfi büyük
+  ---
+  duration_ms: 89.110415
+  type: 'suite'
+  ...
+# (node:28262) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.4.3 H9: Muhasebe Finans Raporları'nı varsayılan olarak görür
+    # Subtest: rol matrisi: muhasebe overview.view taşır; ANLIK DURUM kartı yalnız yöneticide; personel ve avukat değişmez
+    ok 1 - rol matrisi: muhasebe overview.view taşır; ANLIK DURUM kartı yalnız yöneticide; personel ve avukat değişmez
+      ---
+      duration_ms: 0.721915
+      type: 'test'
+      ...
+    # Subtest: ekrandan: muhasebe mizan, Vade Takip ve Rapor Merkezi'ni açar; yönetici kaldırınca 403; personel 403
+    ok 2 - ekrandan: muhasebe mizan, Vade Takip ve Rapor Merkezi'ni açar; yönetici kaldırınca 403; personel 403
+      ---
+      duration_ms: 147.236514
+      type: 'test'
+      ...
+    1..2
+ok 79 - 2.4.3 H9: Muhasebe Finans Raporları'nı varsayılan olarak görür
+  ---
+  duration_ms: 448.168755
+  type: 'suite'
+  ...
+1..79
+# tests 368
+# suites 74
+# pass 368
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 50868.149237

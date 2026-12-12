@@ -30,7 +30,8 @@ import { reportFileBase } from "../lib/report-files.mjs";
 import { ROOT_COMPANY_ID } from "../lib/companies.mjs";
 import { resolveDbPath } from "../lib/db-path.mjs";
 import { checkCutoff, DEVIR_OPTIONS } from "../lib/devir/plan.mjs";
-import { devirReportPdf, devirReportXlsx } from "../lib/devir/report.mjs";
+import { devirReportPdf, devirReportXlsx, withStopReasons } from "../lib/devir/report.mjs";
+import { canUser } from "../lib/permissions.mjs";
 import { runPreview } from "../lib/devir/plan-worker.mjs";
 import { bakimKapisiIletisi, beklenmeyenHataIletisi, degismezFarklari, devirIletisi, devirTakasIletisi, devirUygulamaIletisi, DEVIR_TARGETS, onIzlemeBayatIletisi, onIzlemeReddiIletisi } from "../lib/devir/iletiler.mjs";
 import { CHART } from "../lib/general-ledger.mjs";
@@ -187,7 +188,8 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
   function renewStatusOf(company, row, yearsOf) {
     const label = `${company.code} · ${company.name}`;
     const no = (durum, neden, extra = {}) => ({ mumkun: false, durum, neden, ...extra });
-    if (restartPending.has(company.id)) return no("yeniden-baslatma-bekliyor", devirYenileIletisi("yeniden-baslatma-bekliyor", { sirket: label }));
+    // 2.5.3 P3a (B 224): hangi işlem bekliyor (devir / devri-geri-al / devri-yenile) — ekran durum bandını o işlemin adıyla yazar (iletinin metni AYNEN).
+    if (restartPending.has(company.id)) return no("yeniden-baslatma-bekliyor", devirYenileIletisi("yeniden-baslatma-bekliyor", { sirket: label }), { bekleyen: restartPending.get(company.id)?.reason || "devir" });
     if (devirIsi) {
       const own = devirIsi.companyId === company.id && renews.get(devirIsi.id) === devirIsi;
       return no(own ? "suruyor" : "engel", devirYenileIletisi("devir-suruyor", { sirket: devirIsi.label }), own ? { is: devirIsi.id } : {});
@@ -242,21 +244,29 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     const onceki = readdirSync(dir).filter(name => /^devir-raporu-devir-\d{4}-[a-z0-9-]+\.json$/.test(name)).sort();
     return { company, year, data, onceki };
   };
+  // 2.5.3 P3a (B 221 — F-8 (b) = A, kullanıcı 11.12.2026 AYNEN: "Muhasebe rolü Devir Raporu'nu okur"): uygulanmış devrin Devir Raporu (ekran / PDF / Excel) YALNIZ OKUMA için
+  // Finans Raporları yetkisiyle (overview.view — Muhasebe rolünde varsayılan; yönetici kişiden kaldırabilir) de açılır. Devir başlatma / geri alma / yenileme, ön izleme, arşiv doğrulama
+  // ve devir yedekleri system.manage'da KALIR. Şirket görme yetkisi (companyFor) aynen.
+  const requireReportReader = req => {
+    const user = auth.requireUser(req);
+    if (!canUser(user, "system.manage") && !canUser(user, "overview.view")) throw new HttpError(403, "Bu işlem için yetkiniz yok.", { code: "FORBIDDEN", permission: "overview.view" });
+    return user;
+  };
   router.get("/api/admin/devir/rapor", async ({ req, res, url }) => {
-    const admin = auth.requirePermission(req, "system.manage");
+    const admin = requireReportReader(req);
     const { company, year, data, onceki } = appliedReportOf(admin, url);
     const entry = companies.archiveOf(company.id, year);
     ok(res, { company: company.id, yil: year, kesim: data.kesim || entry.cutoff || "", runId: data.runId || "", secenek: data.secenek || "", an: data.an || "", yapan: data.yapan || null, yedek: data.yedek || "", yenilenen: entry.renewedFrom || [], oncekiRaporlar: onceki, rapor: data.rapor || null, sonGeriAl: lastUndoOf(company) });
   });
   const appliedReportCtx = (admin, company) => ({ now: clockNow(), companyLabel: `${company.code} · ${company.name}`, userName: admin.display_name || admin.username || "" });
   router.get("/api/admin/devir/rapor.pdf", async ({ req, res, url }) => {
-    const admin = auth.requirePermission(req, "system.manage");
+    const admin = requireReportReader(req);
     const { company, data } = appliedReportOf(admin, url);
     if (!data.rapor) throw new HttpError(404, "Devir Raporu bu devirde saklanmamış.");
     sendBuffer(res, devirReportPdf(data.rapor, appliedReportCtx(admin, company)), { type: "application/pdf", name: `${reportFileBase(data.rapor.title, String(data.an || "").slice(0, 10))}.pdf`, inline: url.searchParams.get("download") !== "1" });
   });
   router.get("/api/admin/devir/rapor.xlsx", async ({ req, res, url }) => {
-    const admin = auth.requirePermission(req, "system.manage");
+    const admin = requireReportReader(req);
     const { company, data } = appliedReportOf(admin, url);
     if (!data.rapor) throw new HttpError(404, "Devir Raporu bu devirde saklanmamış.");
     sendBuffer(res, devirReportXlsx(data.rapor, appliedReportCtx(admin, company)), { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", name: `${reportFileBase(data.rapor.title, String(data.an || "").slice(0, 10))}.xlsx` });
@@ -327,9 +337,18 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     ...(job.error ? { error: job.error } : {}),
   });
   // Sonuç önceden JSON'a çevrilmiş metindir (iş parçacığında): gövdeye metin olarak eklenir — büyük sonuç her yoklamada yeniden çevrilmez (lib/http.mjs sendBody deseni).
+  // 2.5.3 P3a (B 211 (1); DEVİR NEDEN DURDU): bu ön izlemeyle başlatılan devir (Denetle / Devri Başlat) SONRADAN durduysa (son denetim, disk …) ön izlemenin Devir Raporu durduran nedenleri
+  // de taşır (report.mjs withStopReasons; tutar satırları aynen). Metne bir kez çevrilir (durunca; her yoklamada değil). Ekran ("durmaRaporu") = PDF = Excel aynı veri.
+  const stoppedReportJson = job => {
+    if (!job.durma?.nedenler?.length || !job.raporJson) return "";
+    if (!job.durmaRaporJson) job.durmaRaporJson = JSON.stringify(withStopReasons(JSON.parse(job.raporJson), job.durma.nedenler));
+    return job.durmaRaporJson;
+  };
   const sendJob = (res, job) => {
     const head = JSON.stringify({ ok: true, data: publicJob(job) });
-    sendBody(res, 200, job.resultJson ? `${head.slice(0, -2)},"result":${job.resultJson}}}` : head);
+    const stopped = stoppedReportJson(job);
+    const extra = `${stopped ? `,"durmaRaporu":${stopped}` : ""}${job.resultJson ? `,"result":${job.resultJson}` : ""}`;
+    sendBody(res, 200, extra ? `${head.slice(0, -2)}${extra}}}` : head);
   };
   const keepRecent = () => {
     const done = [...previews.values()].filter(job => job.state !== "running").sort((a, b) => (a.finishedAt < b.finishedAt ? -1 : 1));
@@ -413,7 +432,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     if (entry.state !== "done" || !entry.raporJson) {
       throw refuse(409, devirIletisi({ kod: "devir-preview-running", baslik: "Ön İzleme Henüz Bitmedi", neOldu: entry.state === "failed" ? "Ön izleme tamamlanamadığı için Devir Raporu üretilemedi" : "Ön izleme hâlâ hesaplanıyor", neden: "Devir Raporu ön izlemenin sonucundan üretilir", neYapmali: [entry.state === "failed" ? "Ön İzleme'yi yeniden başlatın" : "Ön izleme bitince Devir Raporu'nu yeniden isteyin"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" }));
     }
-    return { entry, data: JSON.parse(entry.raporJson), ctx: { now: clockNow(), companyLabel: entry.label, userName: admin.display_name || admin.username || "" } };
+    return { entry, data: JSON.parse(stoppedReportJson(entry) || entry.raporJson), ctx: { now: clockNow(), companyLabel: entry.label, userName: admin.display_name || admin.username || "" } };
   };
   router.get("/api/admin/devir/preview/:id/report.pdf", async ({ req, res, params, url }) => {
     const admin = auth.requirePermission(req, "system.manage");
@@ -628,6 +647,12 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
         entry.canli.sonra = "";
       }
       entry.finishedAt = clockNow().toISOString();
+      // 2.5.3 P3a (B 211 (1)): ön izlemenin Devir Raporu bu nedenleri de taşır (sendJob / reportFile).
+      const preview = previews.get(entry.previewId);
+      if (preview && entry.nedenler.length) {
+        preview.durma = { nedenler: entry.nedenler, an: entry.finishedAt, mode: entry.mode };
+        preview.durmaRaporJson = "";
+      }
       entry.state = "stopped";
     } finally {
       if (entered && !keepMaintenance) await maintenance.exit(company.id, { runId: entry.runId }).catch(error => log?.error?.("Bakım kipi kapatılamadı", error));
@@ -804,8 +829,11 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     if (!target.config?.dbPath || target.config.dbPath === ":memory:") throw refuse(503, devirUygulamaIletisi("beklenmeyen"));
     const dataDir = companies.dirsOf(company).dataDir;
     const runId = newRunId(cutoff.slice(0, 4));
+    // 2.5.3 P3a (B 211 (1)): yeni deneme ön izlemenin önceki durma nedenlerini siler (rapor yeniden yalnız ön denetimi taşır; yine durursa yenileri yazılır).
+    preview.durma = null;
+    preview.durmaRaporJson = "";
     const entry = {
-      id: `uygula-${randomUUID()}`, companyId: company.id, label, cutoff, option, runId, mode, state: "running", asama: "basladi", startedAt: clockNow().toISOString(), finishedAt: "",
+      id: `uygula-${randomUUID()}`, previewId: preview.id, companyId: company.id, label, cutoff, option, runId, mode, state: "running", asama: "basladi", startedAt: clockNow().toISOString(), finishedAt: "",
       workDir: workDirOf(dataDir, runId), onIzlemeAni: preview.finishedAt, canli: { once: "", sonra: "", ayni: null }, sonuc: null, takas: null, nedenler: [], uyarilar: [], yedek: "",
     };
     // Önceki kuru koşunun çalışma dosyaları yeni denemeden önce silinir.

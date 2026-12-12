@@ -1,0 +1,88 @@
+{
+  "ad": "p3a-e2e-eski-taban",
+  "komut": "node test/e2e/senaryo-p3a-devir-253.mjs",
+  "commit": "a6f2aad2293c5e523ac6a088a249ee91bd059633",
+  "dal": "worktree-agent-af71943e52ef96f4b",
+  "kirli": 1,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T04:54:35.568Z",
+  "sure_sn": 44.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 23,
+    "gecen": 12,
+    "basarisiz": 11,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 11 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "rapor kutusunda 'Devir Denetimi Tutmadı'",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Özet satırı nedeni sayar (“Devri Durduran NedenYokUyarı3Dönem Net Kârı (Zararı)1.750,00 TLNot590 / 591 verg”)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Hareketler: iç tablo adı yok",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Hareketler: 'Kasa Hareketleri'",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Devir Tamamlandı: okunur yedek adı (“10:00 YapanOfis yöneticisi Devir Öncesi Yedek2026-12-12T03-00-23-140Z-devir-oncesi-2026 PDFExcel Devir Raporu31”)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "arşiv şeridi: 'Devir Raporu' bağlantısı",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "arşivde ödeme hatırlatma bandı yok (₺ TAHSİLAT ALINMADI · 355 GÜN GECİKTİ Gama Yapı Tahsil Edilecek Borç · Ocak borcu · vade 15.01.2026 · ₺750,00 Cariyi Aç × 1/1 | TAHSİLAT ALINMADI · 355 GÜN GECİKTİ)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "390 px Yıl Sonu Devri (arşivli durum): sayfa yana taşmaz (belge genişliği 503)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Geri Al: yedek tek saatle, okunur (“Dönülecek YedekDevir Öncesi Yedek · 2026 · 12.12.2026 06:00 · Ofis yöneticisi12.12.2026 06:00 · 1,5 MB Program yeniden başlatılacak (il”)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Muhasebe: Devir Raporu okunur (403)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Muhasebe: arşiv şeridinde 'Devir Raporu'",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-12/p3a-e2e-eski-taban.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-af71943e52ef96f4b",
+  "ham_cikti_sha256": "c7a508f835274c049609740f56a8f71daf097ae99dad11e2a04ae08fb4826445",
+  "ham_cikti_bayt": 4258
+}
