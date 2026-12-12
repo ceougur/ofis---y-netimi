@@ -100,4 +100,4 @@ ANA YANIT HAZIR: b00fb1151 (10:58 UTC) — öz test o anda BEKLİYORDU (ortam y�
 - (yazılacak — öz test / TAM mutasyon durumu)
 
 ## SÜREN KOŞU
-- Öz test (iki TZ) — ortam yükü 9–10 (> 4) nedeniyle BAŞLATILMADI; yük düşünce koşulacak.
+- Öz test kb1c-oz-test-utc, ardından kb1c-oz-test-ist — başladı 11:03 UTC (yük 3,98'e inince); kanıt docs/kanit/2026-12-12/kb1c-oz-test-*.
