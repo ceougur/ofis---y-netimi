@@ -1,0 +1,10 @@
+import { oturum, api } from './ortak.mjs';
+const { browser, page } = await oturum();
+const r = await api(page, 'POST', '/api/workspace/accounts', {"partyKind":"company","taxOffice":"Kadıköy","country":"Türkiye","eInvoice":false,"registeredOn":"2026-02-01","openingSide":"auto","fields":[], name:'Epsilon Gıda Ltd.', type:'customer', taxNo:'5234567895'});
+console.log(r.status, r.text.slice(0,120));
+const r2 = await api(page, 'POST', '/api/workspace/accounts', {"partyKind":"company","taxOffice":"Kadıköy","country":"Türkiye","eInvoice":false,"registeredOn":"2026-02-01","openingSide":"auto","fields":[], name:'Gama Tedarik Ltd.', type:'supplier', taxNo:'3234567893'});
+console.log(r2.status, r2.text.slice(0,120));
+const gid = JSON.parse(r2.text).data.id;
+const r3 = await api(page, 'POST', '/api/workspace/invoices', {"kind":"purchase","scenario":"expense_purchase","accountId":gid,"originalId":"","issueDate":"2026-02-11","issueTime":"10:00","profile":"KAGIT","currency":"TRY","rate":"","pricesIncludeVat":false,"discountRate":"0","number":"GT-0201","paperNo":"","orderNo":"","orderDate":"","despatchNo":"","despatchDate":"","vatPeriod":"","note":"","lines":[{"itemId":"","name":"Bakım onarım","code":"","description":"","serialNo":"","lotNo":"","unit":"Adet","qty":"1","unitPrice":"2.000","discountRate":"0","vatRate":"20","withholdingCode":"","exemptionCode":"","expenseCode":"repair","originLineId":""}],"payments":[]});
+console.log(r3.status, r3.text.slice(0,120));
+await browser.close();

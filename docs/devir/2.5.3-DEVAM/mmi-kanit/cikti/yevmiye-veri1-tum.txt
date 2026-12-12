@@ -1,0 +1,110 @@
+Yevmiye Defteri
+
+Aralıktaki her işlemin çift yönlü kaydı: hangi hesap borçlandı, hangi hesap alacaklandı (Kasa, Banka, Cari, Stok, Çek/Senet, Taksit).
+
+01.01.2026 – 31.12.2026
+PDF
+Excel
+Bu Ay
+Geçen Ay
+Son 30 Gün
+Bu Yıl
+Tüm Zamanlar
+Başlangıç
+Bitiş
+Ön İzle
+Madde
+30
+Satır
+82
+TARİH	İŞLEM	AÇIKLAMA	HESAP	BORÇ	ALACAK
+01.03.2026	Banka fişi	Açılış Bakiyesi · Örnek Bankası · Vadesiz TL	102.01	₺50.000,00	
+01.03.2026	Banka fişi	Açılış Bakiyesi · Örnek Bankası · Vadesiz TL	519		₺50.000,00
+08.03.2026	Satış faturası	FIS2026000000002	120	₺10.080,00	
+08.03.2026	Satış faturası	FIS2026000000002	600		₺8.400,00
+08.03.2026	Satış faturası	FIS2026000000002	391		₺1.680,00
+10.03.2026	Şüpheli Alacağa Al	Dava · Esas no 2026/123	128	₺10.080,00	
+10.03.2026	Şüpheli Alacağa Al	Dava · Esas no 2026/123	120		₺10.080,00
+12.03.2026	Karşılık Ayır	Dava · Esas no 2026/123	654	₺6.000,00	
+12.03.2026	Karşılık Ayır	Dava · Esas no 2026/123	129		₺6.000,00
+12.03.2026	Cari (borç yaz)	Ek hizmet bedeli farkı	120	₺3.250,00	
+12.03.2026	Cari (borç yaz)	Ek hizmet bedeli farkı	602.90		₺3.250,00
+15.03.2026	Cari (alacak yaz)	Fiyat indirimi	770.90	₺1.750,00	
+15.03.2026	Cari (alacak yaz)	Fiyat indirimi	120		₺1.750,00
+16.03.2026	Cari (alacak yaz)	Nakliye hizmeti	770.90	₺2.480,00	
+16.03.2026	Cari (alacak yaz)	Nakliye hizmeti	320		₺2.480,00
+17.03.2026	Cari (borç yaz)	Tedarikçiden alınan prim	320	₺640,00	
+17.03.2026	Cari (borç yaz)	Tedarikçiden alınan prim	602.90		₺640,00
+18.03.2026	Alış faturası	GT-0001	770	₺9.000,00	
+18.03.2026	Alış faturası	GT-0001	191	₺1.800,00	
+18.03.2026	Alış faturası	GT-0001	320		₺10.800,00
+19.03.2026	Alış faturası	GT-0101	770	₺1.010,00	
+19.03.2026	Alış faturası	GT-0101	191	₺202,00	
+19.03.2026	Alış faturası	GT-0101	320		₺1.212,00
+19.03.2026	Alış faturası	GT-0102	770	₺1.020,00	
+19.03.2026	Alış faturası	GT-0102	191	₺204,00	
+19.03.2026	Alış faturası	GT-0102	320		₺1.224,00
+19.03.2026	Alış faturası	GT-0103	770	₺1.030,00	
+19.03.2026	Alış faturası	GT-0103	191	₺206,00	
+19.03.2026	Alış faturası	GT-0103	320		₺1.236,00
+19.03.2026	Alış faturası	GT-0104	770	₺1.040,00	
+19.03.2026	Alış faturası	GT-0104	191	₺208,00	
+19.03.2026	Alış faturası	GT-0104	320		₺1.248,00
+19.03.2026	Alış faturası	GT-0105	770	₺1.050,00	
+19.03.2026	Alış faturası	GT-0105	191	₺210,00	
+19.03.2026	Alış faturası	GT-0105	320		₺1.260,00
+19.03.2026	Alış faturası	GT-0106	770	₺1.060,00	
+19.03.2026	Alış faturası	GT-0106	191	₺212,00	
+19.03.2026	Alış faturası	GT-0106	320		₺1.272,00
+19.03.2026	Alış faturası	GT-0107	770	₺1.070,00	
+19.03.2026	Alış faturası	GT-0107	191	₺214,00	
+19.03.2026	Alış faturası	GT-0107	320		₺1.284,00
+19.03.2026	Alış faturası	GT-0108	770	₺1.080,00	
+19.03.2026	Alış faturası	GT-0108	191	₺216,00	
+19.03.2026	Alış faturası	GT-0108	320		₺1.296,00
+19.03.2026	Alış faturası	GT-0109	770	₺1.090,00	
+19.03.2026	Alış faturası	GT-0109	191	₺218,00	
+19.03.2026	Alış faturası	GT-0109	320		₺1.308,00
+19.03.2026	Alış faturası	GT-0110	770	₺1.100,00	
+19.03.2026	Alış faturası	GT-0110	191	₺220,00	
+19.03.2026	Alış faturası	GT-0110	320		₺1.320,00
+19.03.2026	Alış faturası	GT-0111	770	₺1.110,00	
+19.03.2026	Alış faturası	GT-0111	191	₺222,00	
+19.03.2026	Alış faturası	GT-0111	320		₺1.332,00
+19.03.2026	Alış faturası	GT-0112	760	₺1.120,00	
+19.03.2026	Alış faturası	GT-0112	191	₺224,00	
+19.03.2026	Alış faturası	GT-0112	320		₺1.344,00
+19.03.2026	Alış faturası	GT-0113	760	₺1.130,00	
+19.03.2026	Alış faturası	GT-0113	191	₺226,00	
+19.03.2026	Alış faturası	GT-0113	320		₺1.356,00
+19.03.2026	Alış faturası	GT-0114	255	₺1.140,00	
+19.03.2026	Alış faturası	GT-0114	191	₺228,00	
+19.03.2026	Alış faturası	GT-0114	320		₺1.368,00
+19.03.2026	Alış faturası	GT-0115	770	₺1.150,00	
+19.03.2026	Alış faturası	GT-0115	191	₺230,00	
+19.03.2026	Alış faturası	GT-0115	320		₺1.380,00
+19.03.2026	Alış faturası	GT-0116	653	₺1.160,00	
+19.03.2026	Alış faturası	GT-0116	191	₺232,00	
+19.03.2026	Alış faturası	GT-0116	320		₺1.392,00
+19.03.2026	Alış faturası	GT-0117	770	₺1.170,00	
+19.03.2026	Alış faturası	GT-0117	191	₺234,00	
+19.03.2026	Alış faturası	GT-0117	320		₺1.404,00
+19.03.2026	Alış faturası	GT-0118	770	₺1.180,00	
+19.03.2026	Alış faturası	GT-0118	191	₺236,00	
+19.03.2026	Alış faturası	GT-0118	320		₺1.416,00
+19.03.2026	Alış faturası	GT-0119	770	₺1.190,00	
+19.03.2026	Alış faturası	GT-0119	191	₺238,00	
+19.03.2026	Alış faturası	GT-0119	320		₺1.428,00
+19.03.2026	Banka fişi	Mart ofis kirası (faturasız)	653	₺9.000,00	
+19.03.2026	Banka fişi	Mart ofis kirası (faturasız)	102.01		₺9.000,00
+20.03.2026	Değersiz Alacak	Değersiz alacak	129	₺6.000,00	
+20.03.2026	Değersiz Alacak	Değersiz alacak	659	₺4.080,00	
+20.03.2026	Değersiz Alacak	Değersiz alacak	128		₺10.080,00
+TOPLAM				₺139.240,00	₺139.240,00
+
+82 satır. PDF en çok 20.000 satır yazar; Excel sınırsızdır.
+GET /api/workspace/ledger/lock?hofCompany=sirket-001&hofPage=dataset%3A%2F%2Fofis
+GET /api/workspace/report-center?hofCompany=sirket-001&hofPage=dataset%3A%2F%2Fofis
+GET /api/workspace/report-center/mizan?from=2026-01-01&to=2026-12-31&hofCompany=sirket-001&hofPage=dataset%3A%2F%2Fofis
+GET /api/workspace/report-center/yevmiye?from=2026-01-01&to=2026-12-31&hofCompany=sirket-001&hofPage=dataset%3A%2F%2Fofis
+GET /api/workspace/report-center/yevmiye?from=2026-01-01&to=2026-12-31&hofCompany=sirket-001&hofPage=dataset%3A%2F%2Fofis

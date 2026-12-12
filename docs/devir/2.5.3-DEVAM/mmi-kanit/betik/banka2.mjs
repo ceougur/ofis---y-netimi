@@ -1,0 +1,18 @@
+import { oturum, menu, ust, alanlar } from './ortak.mjs';
+const { browser, page, istekler } = await oturum();
+await menu(page, 'Banka');
+await page.waitForTimeout(1500);
+const d = ust(page);
+console.log(await alanlar(d));
+const ins = d.locator('input:visible');
+await d.locator('input').nth(0).fill('Örnek Bankası');
+await d.locator('input').nth(1).fill('Vadesiz TL');
+await d.locator('input[type=date]').first().fill('2026-03-01');
+const bak = d.locator('input[type=text]:visible').last();
+await bak.fill('50.000');
+await page.screenshot({ path: '/root/destek-ortam/mmi/ekran/banka2-form.png' });
+await d.getByRole('button', { name: 'Kaydet ve İlerle' }).click();
+await page.waitForTimeout(2000);
+console.log((await ust(page).innerText()).slice(0, 1500));
+console.log(istekler.filter(x => /^(POST|PUT)/.test(x) && !x.includes('expiry') && !x.includes('login')).join('\n'));
+await browser.close();
