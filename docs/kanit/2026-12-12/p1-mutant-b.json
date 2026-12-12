@@ -1,0 +1,53 @@
+{
+  "ad": "p1-mutant-b",
+  "komut": "node --test test/p1-iade-kesim-kaydi-253.test.mjs test/p1-v251-karsilastirma-253.test.mjs",
+  "commit": "a1098f39a270bf7f0bcedc3832632b6f0add3220",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T08:04:04.510Z",
+  "sure_sn": 5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 8,
+    "gecen": 4,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P1 — iade yazıldığı anda kestiği taksitleri tutar (S-DKUD4586E-1 öneri A, S-FARK251-1 = B) › (H1) hayalet7 kilit hiç değişmeden: R1 iptal → kalan R2 yazıldığı andaki taksitte (01.03) kalır; 15.02 gecikmiş 1.300; kaldır → kart kayıttan küçülür; 31.12 → geri; kayıt hiç değişmez",
+      "konum": "test/p1-iade-kesim-kaydi-253.test.mjs:92:33",
+      "hata": "kilit dururken R1 iptal {\"toplam\":90000,\"taksit\":\"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000\",\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"kalan\":60000,\"f\":60000,\"bakiye\":160000,\"gecikmis\":100000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1 — iade yazıldığı anda kestiği taksitleri tutar (S-DKUD4586E-1 öneri A, S-FARK251-1 = B) › (H2) hayalet7 kaldır → R1 iptal → 31.12 → kaldır: her adımda açık 01.02 + 01.04 ve 15.02 gecikmiş 1.300 (2.5.1 ile aynı); kapat → aç aynı",
+      "konum": "test/p1-iade-kesim-kaydi-253.test.mjs:92:33",
+      "hata": "→ 31.12 {\"toplam\":90000,\"taksit\":\"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000\",\"acikTaksit\":\"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000\",\"kalan\":90000,\"f\":90000,\"bakiye\":160000,\"gecikmis\":100000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1 — v2.5.1 ile aynı sonuç (iade yazıldığı anda kestiği taksitte kalır) › (V1) hayalet7 kilit dururken R1 iptal → 15.02: açık 01.02 + 01.04, gecikmiş 1.300; kaldır → aynı ve kart Toplam 600",
+      "konum": "test/p1-v251-karsilastirma-253.test.mjs:71:33",
+      "hata": "kilit dururken R1 iptal {\"toplam\":90000,\"taksit\":\"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000\",\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"kalan\":60000,\"f\":60000,\"bakiye\":160000,\"gecikmis\":100000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1 — v2.5.1 ile aynı sonuç (iade yazıldığı anda kestiği taksitte kalır) › (V2) hayalet7 kaldır → R1 iptal → 31.12 → kaldır: her adımda açık 01.02 + 01.04, gecikmiş 1.300",
+      "konum": "test/p1-v251-karsilastirma-253.test.mjs:71:33",
+      "hata": "2026-12-31 {\"toplam\":90000,\"taksit\":\"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000\",\"acikTaksit\":\"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000\",\"kalan\":90000,\"f\":90000,\"bakiye\":160000,\"gecikmis\":100000} · + actual - expected · { (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-12/p1-mutant-b.log",
+  "klasor": "/root/destek-ortam/p1/mut",
+  "ham_cikti_sha256": "35e5bcb743dd4abb15f1a7c3a69be78e3a984f24f9af1226726858d0fedf8aea",
+  "ham_cikti_bayt": 17635
+}
