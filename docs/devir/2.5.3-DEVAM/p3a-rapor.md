@@ -47,7 +47,7 @@ Birim / API testi (UTC): 7/7 KIRMIZI, nedenler beklenen:
 - (B 220 doğrulama testi tabanda da yeşil — kod değişmedi; eklenme amacı gerileme bekçisi.)
 Ekran senaryosu tabanda (DEPO=eski kopya, Europe/Istanbul): 11 kırmızı — rapor 'Devir Denetimi Tutmadı' yok, Özet 'Yok', 'Kasa Hareketleri' yok (iç ad), ham yedek adı, arşiv şeridinde bağlantı yok, arşivde bant 'TAHSİLAT ALINMADI · 355 GÜN GECİKTİ Gama Yapı …' + zil 2, Geri Al'da iki saat, Muhasebe rapor 403, Muhasebe şeritte bağlantı yok, 390 px arşivli durum belge 503 px.
 
-Yeni kodda: birim / API testi UTC 8/8 ve Europe/Istanbul 8/8 yeşil (B 220 dahil); ekran senaryosu 25/25 (UTC ve Europe/Istanbul).
+Yeni kodda: birim / API testi UTC 8/8 ve Europe/Istanbul 8/8 yeşil (B 220 dahil); ekran senaryosu 25/25 (UTC ve Europe/Istanbul). Tabanda birim / API: 8 testten 7'si kırmızı (B 220 doğrulaması tabanda da yeşil), ekran: 23 denetimden 11'i kırmızı.
 
 ## 4. Kabul sayıları
 - Eşdeğerlik (B 211 (1)): durma raporunun 'Devri Durduran Nedenler' bölümü ve Özet'in 'Devri Durduran Neden' satırı DIŞINDAKİ bütün satırları, başlıkları ve öbür özet kutuları ön izlemenin raporuyla `deepEqual` (programın kendi verisi; kasa 50 + Ocak gideri 5). Özet kutusu '1' (taban gösterimi 'Yok'). Excel neden satırları ekranla birebir, PDF'te her cümle.
@@ -126,7 +126,20 @@ S-P3A-1 (B 220, eski arşivler) — Defter türü devir anında şirketin ayarı
 - Arşiv: "Arşivi açınca üstteki şeritte Devir Raporu düğmesi o yılın devrinin raporunu açar. Muhasebe kullanıcıları da raporu görür; devir işlemlerini yalnız yönetici yapar."
 
 ## 15. Commit listesi ve yedek dalı
-(son bölümde güncellenir)
+- f31b1bd51 kod + çekirdek test (ANA YANIT)
+- e49a9fbc7 rapor taslağı (ANA YANIT HAZIR)
+- 696c1c623 dar ekran (B 222) + ekran senaryosu + ikinci Denetle'de rapor tazeleme
+- a6f2aad22 rapor taslağı (bütün bölümler)
+- fb25d820e B 220 doğrulama testi
+- 31303c9ae Kanıt
+- (bu commit) rapor son hâli
+Yedek dalı: claude/ajan-253-p3a (ucu bu raporun commit'i; `git ls-remote origin claude/ajan-253-p3a`).
+
+## Kanıt (docs/kanit/2026-12-12/)
+- p3a-dar-UTC / p3a-dar-Europe-Istanbul: 23 dosya (devir-p3a-rapor-253, devir-d5-saf, devir-d5t2-saf, devir-d5t3-saf, devir-d3-ileti, devir-d4a6-iletiler, devir-d4c1-ileti, devir-d4c2-d5-girdileri, devir-d4c2-yenile, devir-d4c3-001-yenile, son-mm1-ileti, son-mm1-yenile-durma, devir-ktb-tur11-kabul, devir-d4a14-is-s, yetki-243-muhasebe-finans, nakit-akis-ileri-tarihli-yol, vade-takip-kaynak-yetki-210, uyari-ufku-225 + kaynak tarayıcılar lisans-servisi-izolasyonu, platform-tasinabilirlik, yazim-duzeni, ci-kapi-listesi, kanit-araci) — UTC 368/368, Istanbul 369/369 (Istanbul koşusu B 220 testi eklenirken başladı: 'kirli 1' yalnız o test dosyası; commit 696c1c623'teki kod), çıkış 0, iptal / atlanan 0.
+- p3a-rapor-UTC / -Europe-Istanbul: fb25d820e, 8/8, kirli 0. p3a-rapor-eski-taban-UTC: 2b3282a3a (t253-taban), 1 geçti (B 220) / 7 başarısız, çıkış 1.
+- p3a-e2e-UTC / -Europe-Istanbul: 696c1c623 kodu, 25/25 (kirli 1 = yalnız B 220 test dosyası). p3a-e2e-eski-taban: DEPO = t253-taban kopyası, 12 geçti / 11 başarısız (§3).
+- Ekran görüntüleri: p3a-ekran/once, p3a-ekran/sonra (Europe/Istanbul koşusu).
 
 ## 16. Ana oturumun yeniden koşacağı komutlar
 - `TZ=UTC HUKUK_LICENSE_URL=http://127.0.0.1:9 node --test test/devir-p3a-rapor-253.test.mjs` ve `TZ=Europe/Istanbul …` (8/8)
