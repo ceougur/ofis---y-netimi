@@ -98,3 +98,27 @@ python3 -I -B test/bagimsiz/muhasebe/uret_beklenen.py --denetle
 - `.github/workflows/ci.yml` (adım `kahin-muhasebe-model` → test_model.py; adım `kahin-muhasebe-mutasyon` → mutasyon.py), `.github/workflows/uzun-dogrulama.yml` (mutasyon).
 - `package.json` → `npm run test:surucu-muhasebe` (`test/bagimsiz/muhasebe-surucu/kos.mjs`, `karsilastir.py`, `devir_yeniden_uret.py`, `program.mjs` — senaryo / beklenen dosyalarını okur; değişen 10 senaryo + 10 yeni senaryo) ve `npm run test:kahin-defter`.
 - `test/bagimsiz/cari/KARARLAR.md` yalnız metin anıyor (kod komşusu değil).
+
+## 6. Mutant tablosu (yeni aralık 467:482 — MUTASYON_HIZLI=1, ilk kırmızıda durur; UTC ve Europe/Istanbul sonuçları satır satır AYNI)
+| Mutant | Bozduğu kural | UTC | İstanbul | İlk kırmızı test (beklenen neden) |
+|---|---|---|---|---|
+| B190 | İ21-2 (i) tersi: K−2 ve öncesinin mahsuplu azalışında kâhin yine SUSAR (bakım 20 İ20-3 SUS geri) | ÖLDÜ | ÖLDÜ | test_s206_b21_k2_mahsuplu_ay_azalis_devri_durdurur |
+| B191 | İ21-2 (i) tersi: durdurma yalnız K−1'e — K−2 ve öncesinin azalışı devri durdurmaz (yalnız bilgi / sessiz) | ÖLDÜ | ÖLDÜ | test_s206_b21_k2_mahsuplu_ay_azalis_devri_durdurur |
+| B192 | İ21-2 (ii) (s1) tersi: Y−2 azalışı varken Aralık mahsubu SUSMAZ (düşen fişi kâhin seçer: azalış hiç düşülmez) | ÖLDÜ | ÖLDÜ | test_B21_K2_azalis_dusen_fis_K_araligi_susar |
+| B193 | İ21-2 (ii) (s2) tersi: K'den önceki yılın Aralık mahsubu önceki yıl azalışını düşmüşken devir SUSMAZ | ÖLDÜ | ÖLDÜ | test_B21_K2_azalis_K1_araligi_devirde_susar |
+| B194 | İ21-4 tersi (şık B): kalemsiz iadede KDV önce yuvarlanır, matrah = toplam − KDV | ÖLDÜ | ÖLDÜ | test_B21_kalemsiz_iade_bolme_matrah_once |
+| B195 | İ21-4 tersi: bölmede matrahın yarım kuruşu AŞAĞI yuvarlanır | ÖLDÜ | ÖLDÜ | test_B21_kalemsiz_iade_bolme_matrah_once |
+| B196 | İ21-6 tersi (şık A): güncel kilit HER bağda (iade ayırması / küçültmesi, Mahsup Et, fatura kartı açılışı dahil) | ÖLDÜ | ÖLDÜ | test_ST21_bakiyesi_sifir_carinin_ayrilmis_kalemleri_devir_satirinda |
+| B197 | İ21-6 tersi: güncel kilit HİÇBİR bağda (Kapatılacak Fatura / kart tahsilatı da yazılış kilidinde — bakım 20) | ÖLDÜ | ÖLDÜ | test_s160_b15_sk32_geri_alinmamis_kilit |
+| B198 | İ21-6 tersi: kart tahsilatı (taksit kartı) bağı yazılış kilidinde — güncel kilit yalnız Kapatılacak Fatura bağında | ÖLDÜ | ÖLDÜ | test_s209k_b21_kart_tahsilati_guncel_kilit |
+| B199 | İ21-7 tersi ("bağlar önce" — S-KSEML-1 B): Mahsup Et'e açık sınırı yok | ÖLDÜ | ÖLDÜ | test_KD3_rastgele_tohum_ekleri |
+| B19A | İ21-7 tersi: açık sınırı yalnız SATIŞ belgesinde (alış / karşı belge denetlenmez) | ÖLDÜ | ÖLDÜ | test_B16_rastgele_tohum_ekleri |
+| B19B | İ21-7 tersi: S-K3-1 sırasında da RET — sırayı görmeyen kod (sonradan yazılan geriye tarihli tahsilat / ödeme önceki Mahsup Et'i düşürür) | ÖLDÜ | ÖLDÜ | test_ST21_bakiyesi_sifir_carinin_ayrilmis_kalemleri_devir_satirinda |
+| B19C | İ21-7 tersi: açık Mahsup Et'in TARİHİNDEKİ görünümle (girildiği andaki bütün kayıtlarla değil; sonra tarihli ama önce yazılmış bağsız tahsilat sayılmaz) | ÖLDÜ | ÖLDÜ | test_B21_mahsup_acik_siniri_girildigi_an |
+| B19D | İ21-7 tersi: açık TYK (net) görünümüyle — karşı yönlü fatura bağsız kapatmış sayılır (karar (5) fatura görünümü değil) | ÖLDÜ | ÖLDÜ | test_ST21_bakiyesi_sifir_carinin_ayrilmis_kalemleri_devir_satirinda |
+| B19E | İ21-7 × KD3-AF tersi: devirli ↔ devirsiz Açık Faturalar ayrışınca kâhin SUSMAZ (devirli görünüm kesin) | ÖLDÜ | ÖLDÜ | test_B16_devirli_mahsup_kismen_acik_belge_susar |
+
+Nedenler: B190 / B191 → s206 (devir durmuyor ya da SUS); B192 / B193 → (s1) / (s2) SUS birim testleri; B194 / B195 → bölme birim testi; B196 → ST21 birim testi (Mahsup Et güncel kilitle K'de
+ayırmıyor — S-T2-1 = B bozuluyor); B197 → s160 (yazılış kilidi 280); B198 → s209k; B199 → KD3 tohum 13 (RET yok); B19A → B16 tohum 19 (alış tarafı denetlenmeyince KD3-AF SUS'u yok);
+B19B / B19D → ST21 birim testi (S-K3-1 sırası RET'e düşüyor / TYK net açığı 0); B19C → Mahsup Et sınırı birim testi (30.11 tahsilatı); B19E → B16 kısmen açık testi (SUS yok).
+Eski mutantların çapası (B180 / B181 / B184 / B185 / B187) taşındı; anlamları aynı — TAM mutasyonda koşar. Kanıt: docs/kanit/2026-12-12/kb2b-mutasyon-yeni-*.
