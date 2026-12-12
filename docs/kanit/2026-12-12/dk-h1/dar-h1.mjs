@@ -448,6 +448,37 @@ try {
     await must("ayar geri", api.put("/api/workspace/bank/settings", { values: { gl: { otherExpense: "659", otherIncome: "649" } } }));
   }
 
+  if (PARTS.has("N")) {
+    // (i) Komşu formlar: Masraf, Faiz (Gelir / Gider), Transfer — hesap kutusu görünmez; (H1-d) form açılışı ve 6 tür değişiminde giden API istekleri.
+    const seen = [];
+    const onReq = request => { if (new URL(request.url()).pathname.startsWith("/api/")) seen.push(`${request.method()} ${new URL(request.url()).pathname}`); };
+    for (const [act, type] of [["v-fee", ""], ["v-interest", "interest_in"], ["v-interest", "interest_out"], ["v-transfer", ""]]) {
+      await openBank(admin);
+      await admin.click(`${bankWin} [data-act="${act}"]`).catch(() => null);
+      const opened = await admin.waitForSelector(`${F} [name="amount"]`, { timeout: 5000 }).then(() => true, () => false);
+      if (!opened) {
+        log("N", null, `${act}: form açılmadı`);
+        continue;
+      }
+      if (type) await setType(admin, type);
+      const vis = await admin.$eval(`${F} [name="gl"]`, node => node.closest(".hof-field").offsetParent !== null).catch(() => "yok");
+      const note = await admin.$eval(`${F} [data-gl-note]`, node => node.textContent.trim()).catch(() => "");
+      log("N", vis === false, `${act}${type ? ` ${type}` : ""}: hesap kutusu görünür=${vis}; Gelişmiş notu "${note.slice(0, 90)}"`);
+      await close(admin);
+    }
+    await openBank(admin);
+    admin.on("request", onReq);
+    await admin.click(`${bankWin} [data-act="v-other"]`);
+    await admin.waitForSelector(`${F} [name="type"]`);
+    await sleep(800);
+    const atOpen = seen.length;
+    for (const t of ["other_out", "card_payment", "other_in", "loan_draw", "other_out", "other_in"]) await setType(admin, t);
+    await sleep(500);
+    admin.off("request", onReq);
+    log("N", null, `form açılışında ${atOpen} API isteği (${seen.slice(0, atOpen).join(", ")}); 6 tür değişiminde ${seen.length - atOpen} istek (${seen.slice(atOpen).join(", ")})`);
+    await close(admin);
+  }
+
   if (PARTS.has("S")) {
     // Ay / yıl dönümü: sahte saat 1 Ocak — Diğer Gider varsayılanı ve kayıt tarihi (yalnız tarih alanı; hesap kuralı tarihten bağımsız olmalı).
     log("S", null, "atlandı (hesap kuralı tarihe bağlı değil; kodda tarih okunmuyor)");
