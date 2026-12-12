@@ -1,0 +1,5 @@
+HIZ D3 · taban 2b3282a3a · yeni 5ec8fb376 · N 200 · k8:1:taban k8:2:yeni k8:3:yeni k8:4:taban p4b:1:yeni p4b:2:taban p4b:3:taban p4b:4:yeni · 08:36:43 · bellek boş 14 GB · disk boş 16G
+özel kilit alındı 08:37:34 · bekleme 51 sn · yük 2.12 2.75 2.39
+=== k8 1 taban · 08:38:24 · başta yük 0.96 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · iade kabul 200/200 · işaretli 2532 · geçerli evet · yük başta 0.96 2.34 2.27 · sonda 1.09 1.25 1.69 · sonda yük 1.09 1.25 1.69
+  dış süreçler (işlemci > %5, ölçüm dışı): 
