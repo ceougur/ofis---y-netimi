@@ -26,3 +26,13 @@
 08:34:50 d3e-tara-ci-kapi-listesi TZ=Europe/Istanbul çıkış 0
 08:34:52 d3e-tara-kanit-araci TZ=Europe/Istanbul çıkış 0
 08:34:52 BİTTİ tara yük 3.40 3.31 2.48
+09:50:20 BAŞLA defter yük 3.60 4.35 3.45 HEAD 5ec8fb376 MERGE_HEAD 
+09:50:24 d3e-kahin-defter TZ=Europe/Istanbul çıkış 0
+09:50:24 BİTTİ defter yük 3.60 4.35 3.45
+09:50:54 BAŞLA birlesim-tara yük 4.07 4.37 3.48 HEAD 8fe723bc3
+09:50:55 birlesim-tara-lisans-servisi-izolasyonu çıkış 0
+09:50:56 birlesim-tara-platform-tasinabilirlik çıkış 0
+09:50:56 birlesim-tara-yazim-duzeni çıkış 0
+09:50:57 birlesim-tara-ci-kapi-listesi çıkış 0
+09:50:59 birlesim-tara-kanit-araci çıkış 0
+09:50:59 BİTTİ birlesim-tara yük 4.06 4.36 3.48; ana ağaç durumu: 0 satır

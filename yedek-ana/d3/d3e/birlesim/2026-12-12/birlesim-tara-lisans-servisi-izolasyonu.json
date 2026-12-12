@@ -1,0 +1,32 @@
+{
+  "ad": "birlesim-tara-lisans-servisi-izolasyonu",
+  "komut": "node --test test/lisans-servisi-izolasyonu.test.mjs",
+  "commit": "8fe723bc3a1d1872302aec22a2a8ad713d361ca5",
+  "dal": "claude/epic-thompson-w0lc2l",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T09:50:54.505Z",
+  "sure_sn": 0.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5,
+    "gecen": 5,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../root/destek-ortam/ana-yedek/yedek-ana/d3/d3e/birlesim/2026-12-12/birlesim-tara-lisans-servisi-izolasyonu.log",
+  "klasor": "/home/user/ofis---y-netimi",
+  "ham_cikti_sha256": "41eabd8ac0490e2dd3a33ed6f9dee825c44acfd29b8fcf12f1be54973fe0c50a",
+  "ham_cikti_bayt": 1484
+}

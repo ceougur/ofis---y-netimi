@@ -1,0 +1,32 @@
+{
+  "ad": "birlesim-tara-ci-kapi-listesi",
+  "komut": "node --test test/ci-kapi-listesi.test.mjs",
+  "commit": "8fe723bc3a1d1872302aec22a2a8ad713d361ca5",
+  "dal": "claude/epic-thompson-w0lc2l",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T09:50:56.949Z",
+  "sure_sn": 0.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 7,
+    "gecen": 7,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../root/destek-ortam/ana-yedek/yedek-ana/d3/d3e/birlesim/2026-12-12/birlesim-tara-ci-kapi-listesi.log",
+  "klasor": "/home/user/ofis---y-netimi",
+  "ham_cikti_sha256": "5b57ee1e2d152bb98d8ff37339a71d7fbc682d40bbfb3e79b8a6f2ce674782eb",
+  "ham_cikti_bayt": 2872
+}

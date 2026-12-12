@@ -1,0 +1,32 @@
+{
+  "ad": "d3e-kahin-defter",
+  "komut": "npm run -s test:kahin-defter",
+  "commit": "5ec8fb376ba44c8a79c771e8bc9f86d531472bd1",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 19,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T09:50:20.844Z",
+  "sure_sn": 3.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "kahin-defter",
+    "toplam": 187,
+    "gecen": 187,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/d3e-kahin-defter.log",
+  "klasor": "/root/destek-ortam/ana-yk/d3e",
+  "ham_cikti_sha256": "aba6aad3ebce0dea227fe07a580c0346160bf44ff088e35e6eddad2733ca0ae9",
+  "ham_cikti_bayt": 2741
+}
