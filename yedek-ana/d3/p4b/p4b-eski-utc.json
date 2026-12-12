@@ -1,0 +1,43 @@
+{
+  "ad": "p4b-eski-utc",
+  "komut": "node --test test/p4b-devirli-raporlar-253.test.mjs",
+  "commit": "2b3282a3a45c665cf8ef1ff890afff939455a216",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T04:52:57.225Z",
+  "sure_sn": 4.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 3,
+    "gecen": 1,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "P4b — devirli dosyada Açık Faturalar (Fatura Tutarı), Stok (Dönem Başı) ve cari silme devirsizle AYNI › borc-alacak devri: Açık Faturalar (Fatura Tutarı özgün, TOPLAM satırları), Stok Özeti, Stok Değerleme sütunları, silme yanıtı devirli = devirsiz; bakiye / gecikmiş / Mutabakat / Gelir Tablosu maliyeti aynı",
+      "konum": "test/p4b-devirli-raporlar-253.test.mjs:172:3",
+      "hata": "Açık Faturalar satırları (Fatura Tutarı dahil) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P4b — devirli dosyada Açık Faturalar (Fatura Tutarı), Stok (Dönem Başı) ve cari silme devirsizle AYNI › sadece-bakiye devri: Açık Faturalar ve Stok sütunları devirli = devirsiz; Cari Listesi Borç / Alacak yalnız ölçülür (günlükte)",
+      "konum": "test/p4b-devirli-raporlar-253.test.mjs:186:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines"
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-12/p4b-eski-utc.log",
+  "klasor": "/root/destek-ortam/ana-yk/p4b-eski",
+  "ham_cikti_sha256": "1f9754704f89d550df11f65235c933566a16552b7a576decc36b595c0c80ae86",
+  "ham_cikti_bayt": 13762
+}

@@ -1,0 +1,4 @@
+04:52:52 p4b-yk-utc TZ=UTC çıkış 0
+04:52:56 p4b-yk-ist TZ=Europe/Istanbul çıkış 0
+04:53:02 p4b-eski-utc TZ=UTC çıkış 1
+04:53:07 p4b-eski-ist TZ=Europe/Istanbul çıkış 1
