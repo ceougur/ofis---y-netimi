@@ -1148,7 +1148,8 @@
     }
     if (S.adim === 4) ciz();
     if (S.dene.state === "running") poll(deneYokla);
-    else if (S.dene.state === "stopped") onizlemeTazele();
+    // Durunca raporu nedenle tazele; sonraki deneme bitince (önceki durmanın nedeni raporda kaldıysa) nedensiz hâle döndür.
+    else if (S.dene.state === "stopped" || S.preview?.durmaRaporu) onizlemeTazele();
   }
   // 2.5.3 P3a (B 211 (1)): devir (Denetle / Devri Başlat) ön denetimden SONRA durunca ön izlemenin Devir Raporu durduran nedenleri de taşır (sunucu durmaRaporu) — ön izleme bir kez
   // yeniden okunur. Okunamazsa (program yeniden başladı) ekrandaki rapor olduğu gibi kalır; yeni ön izleme BAŞLATILMAZ.
