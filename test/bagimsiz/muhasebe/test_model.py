@@ -2248,6 +2248,60 @@ class BakimB18(unittest.TestCase):
             self.assertEqual("391" in sp, kg2 == "B")          # KG-2 B: U1 %20 iç yüzde → 391 −200; A: KDV ayrılmaz
 
 
+
+# ------------------------------------------------------------------------------------------------ kâhin bakımı 20 / K-D 8 (README İ20-1, İ20-9 5.2, İ20-11 §7)
+class BakimB20(unittest.TestCase):
+    def test_B20_rastgele_mahsuptan_sonra_iptal_adimlarla(self):
+        # §7 rastgele bölümü (İ20-1): B20 tohumları (düşük yoğunluk) — Aralık alışı Aralık mahsubundan SONRA iptal, Aralık Geri Al → yeniden mahsup; devir geçer, değişmezler,
+        # devirsiz eşle son bilanço ve gecikmiş aynı
+        for t in U.B20_TOHUMLAR:
+            s = U.uret(t, yogunluk=1)
+            ol = s["olaylar"]
+            mah = [i for i, x in enumerate(ol) if x["tur"] == "kdv_mahsup" and x.get("ay") == "2026-12"]
+            ipt = next(i for i, x in enumerate(ol) if x["tur"] == "iptal" and x.get("kaynak") == "B20A1")
+            self.assertTrue(len(mah) == 2 and mah[0] < ipt < mah[1], (t, mah, ipt))      # iptal ilk Aralık mahsubundan SONRA, yeniden mahsuptan ÖNCE
+            r = M.kos(s)
+            self.assertEqual([x["kod"] for x in r["redler"]], [], t)
+            self.assertTrue(M.tumu_tuttu(r["degismezler"]), r["degismezler"])
+            self.assertTrue(M.tumu_tuttu(r["devirler"][0]["degismezler"]), r["devirler"][0]["degismezler"])
+            r2 = M.kos(U.devirsiz(s))
+            self.assertEqual([x["kod"] for x in r2["redler"]], [], t)
+            self.assertEqual(r["raporlar"]["bil_yeni"]["aktif"], r2["raporlar"]["bil_yeni"]["aktif"], t)
+            self.assertEqual(r["raporlar"]["gec_son"], r2["raporlar"]["gec_son"], t)
+
+    def test_B20_rastgele_adimsiz_devir_durur(self):
+        # İ20-1: aynı tohumlar Geri Al + yeniden mahsup ADIMSIZ → devir RET DEVIR_KDV_MAHSUBU, aylar ["2026-12"] (azalışın ayı)
+        for t in U.B20_TOHUMLAR:
+            s = U.uret(t, yogunluk=1, adimsiz=True)
+            k = next(i for i, x in enumerate(s["olaylar"]) if x["tur"] == "devir")
+            s["olaylar"] = s["olaylar"][:k + 1]
+            r = M.kos(s)
+            self.assertEqual([(x["kod"], x.get("aylar")) for x in r["redler"]], [("DEVIR_KDV_MAHSUBU", ["2026-12"])], t)
+
+    def test_KG12_cok_yilli_arsiv_degismezi(self):
+        # girdi 5.2 (DEVIR-PLANI KG-12 = A): çok yıllı devir zincirinde (iki devir) her arşiv yılı kendi içinde denk (aktif = pasif, mizan dengesi), arşivin kapanışı sonraki
+        # yılın açılışına eşit, arşivde 6 / 7 sıfır, devir yapılmamış önceki yılların sonucu M4 / KG-12 A ile (m4_m6_kapanis)
+        zincir = 0
+        for sen in E.SENARYOLAR:
+            x = dict(sen)
+            x.update(copy.deepcopy(E.TANIM))
+            for et in M.dal_etiketleri(x):
+                try:
+                    r = M.kos(x, M.Kurallar.etiketten(et))
+                except AssertionError:
+                    continue                                  # kâhinin SUS'u (senaryo hatası sınıfı)
+                if len(r["devirler"]) < 2:
+                    continue
+                zincir += 1
+                for ad, dg in r["degismezler"].items():
+                    if ad.startswith("arsiv:"):
+                        self.assertEqual((dg["aktif_pasif"], dg["mizan_dengesi"]), ([], []), (sen["ad"], ad))
+                for dv in r["devirler"]:
+                    d = dv["degismezler"]
+                    self.assertEqual((d["kapanis_acilis"], d["m4_m6_kapanis"], d["arsiv_6_7_sifir"]), ([], [], []), (sen["ad"], dv["K"]))
+        self.assertGreaterEqual(zincir, 4)                    # s134, s135, s142, s156 (+ bakım 20'nin iki devirli senaryoları)
+
+
 # ------------------------------------------------------------------------------------------------ diskteki dosyalar (mutasyonda koşmaz)
 class Dosyalar(unittest.TestCase):
     def test_senaryo_ve_beklenen_dosyalari_guncel(self):

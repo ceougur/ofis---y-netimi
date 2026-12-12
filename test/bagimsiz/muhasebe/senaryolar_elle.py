@@ -5592,13 +5592,16 @@ S("s175-b17-kilitsiz-iade-kilit-duzenle", ["S-K4B4-1", "S-KLDK-2", "S19", "R4"],
 }}, aciklama="Bakım 17 (1.2 (b)): S-K4B4-1 = A — kilitsizken yazılıp kilitten sonra Düzenlenen iade kartı küçültmeye devam eder (kart 300, bakiye 0).")
 
 # ------------------------------------------------------------------------------------------------ S176 — İ17-7 (1.5): açık (kapanmamış) iade devirde AYRI kalem olarak taşınır — alıştan ve satıştan iade
+# bakım 20 (README İ20-9 (a); girdi 5.1 (a) — senaryo hijyeni, konu numara DEĞİL): alıştan iade belgesi satış belgeleriyle AYNI numara serisinden numaralanır ("NUMARA" sıra-tarih
+# kuralı — serideki sonraki belge öncekinden eski tarihli olamaz); eski sırada AI (05.12) S1'den (10.11) ÖNCE yazılıyordu. Satış tarafı öne alındı (S1 10.11 → SI 05.12 → AI 05.12);
+# iki taraf ayrı cari ve ayrı belge — beklenenler DEĞİŞMEZ
 _S176 = [
-    o("alis_faturasi", "2026-11-10", id="A1", cari="T1", fatura_turu="gider", gider_turu="genel", M=50000, K=0),
-    o("odeme", "2026-11-20", cari="T1", yol="havale", banka="B1", tutar=50000, fatura="A1"),
-    o("alis_iade_faturasi", "2026-12-05", id="AI", cari="T1", fatura_turu="gider", M=12000, K=0, asil_fatura="A1"),
     o("satis_faturasi", "2026-11-10", id="S1", cari="C2", M=50000, K=0),
     o("tahsilat", "2026-11-20", cari="C2", yol="havale", banka="B1", tutar=50000, fatura="S1"),
     o("satis_iade_faturasi", "2026-12-05", id="SI", cari="C2", M=12000, K=0, asil_fatura="S1"),
+    o("alis_faturasi", "2026-11-10", id="A1", cari="T1", fatura_turu="gider", gider_turu="genel", M=50000, K=0),
+    o("odeme", "2026-11-20", cari="T1", yol="havale", banka="B1", tutar=50000, fatura="A1"),
+    o("alis_iade_faturasi", "2026-12-05", id="AI", cari="T1", fatura_turu="gider", M=12000, K=0, asil_fatura="A1"),
 ]
 _S176b = [o("tahsilat", "2027-01-10", cari="T1", yol="havale", banka="B1", tutar=5000), o("odeme", "2027-01-10", cari="C2", yol="havale", banka="B1", tutar=4000)]
 _R176 = [R("akT", "acik_kalemler", cari="T1", tarih="2027-01-20"), R("akC", "acik_kalemler", cari="C2", tarih="2027-01-20"),

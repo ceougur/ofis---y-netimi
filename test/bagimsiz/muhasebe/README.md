@@ -3116,3 +3116,27 @@ kodu iade eşinde susar → kırmızı; her senaryoda "adımlardan sonra da durd
   Programın iletisi "azalışın ayı ve tutarı"nı söyler; sürücü `aylar`ı azalışın ayıyla eşler.
 - K'nin Aralık KDV mahsup fişi K−1'in eksi 191 artığını ayrı satırla içerebilir (dönem etiketi azalışın ayı) — sürücü fiş satırlarını hesap + tutar toplamıyla eşler.
 - Bakım 18'in İ18-6 SUS'u kalktı: mahsuptan sonra alış iadesi artık RET (`aylar` = iadenin belge ayı). KS39-1 SUS kalktı (s193d artık değerle).
+
+### Ana yanıttan sonra — girdi §5.1 / 5.2 ve §7 rastgele bölümü (bakım 20)
+- **5.1 (a) s176a / s176b (numara hijyeni):** senaryonun konusu numara DEĞİL (açık iade kalemi) → "NUMARA" sıra-tarih kuralına takılmayacak biçimde olay sırası düzeltildi: satış tarafı
+  (S1 10.11 → SI 05.12) alıştan iadenin (AI 05.12) ÖNÜNE alındı; ayrı cari / ayrı belge — beklenenler DEĞİŞMEDİ (G3: yalnız senaryo dosyası).
+- **5.1 (b) s169 `donem_kilidi_ac {yedekten: true}`:** tanım README İ16-9'da VAR (2.5.1'de — eski sürümde — yapılmış kilit açma; S-KD2-3 / S-KLDK-1 reddi o sürümde yoktu; yalnız senaryo
+  kurulumu). Güncel kuralla (S-KLDK-1 = A, İ15-4) aynı adım — etkin fiş varken TARİHSİZ Kilidi Aç — RED (`KILIDI_AC_DUZELTME_FISI`); bu yol s157 / KD2-8 ailesinde zaten sınanıyor.
+  Kâhin DEĞİŞMEDİ. SÜRÜCÜ İÇİN: `yedekten: true` kilit açma yalnız 2.5.1'in gerçek koduyla üretilmiş veride kurulabilir; kurulamıyorsa s169 DENENMEYEN.
+- **5.1 (c) BM35-1 (bağ / iade / Mahsup Et için GÜNCEL kilit):** KODLANMADI — KULLANICIYA SORULMALI + BAŞ MİMAR KARARI GEREKİYOR. Gerekçe (ders 40 / 43): baş mimar kararı iki KULLANICI
+  kararıyla çelişiyor — S-K4B3-2 = B (İ17-2: iade küçültmesinin ölçüsü iadenin ASIL YAZILIŞ kilidi) ve S-T2-1 = B (KD2-1 (ii): devirsiz eşte Mahsup Et yazılış kilidiyle kalır); ayrıca
+  KS38-2 = B (POS iadesi `min`) ile örtüşüyor. DENEY (kodlanmadı, ayrı kopyada; yalnız bilgi): bağ ayırmasının kilidi güncel kilide çevrilince öz testin 18 testi kırmızı — s67, s73,
+  s136a, s137a, s137c, s138a, s149a, s149b, s155, s156, s160, s162, s197, ST21 (iki), KD3_AF, KD3 rastgele, Dosyalar. Değişen beklentiler bu sınıflarda olur (G3'te bugün 0).
+- **5.1 (d) s186a / s186b (kalemsiz iadede bölme yuvarlaması):** kitap G-1 bölme sırasını yazmıyor → İKİ OKUMA (İ20-12) → KULLANICIYA SORULMALI (kb2-4). s186'nın kalemsiz iadeleri (I0 150 =
+  125,00 + 25,00; I4 300 KDV 0) iki okumada AYNI kuruşu verir (bölme tam) → SUS gerekmez, beklenen DEĞİŞMEDİ. Programda kuruş farkı görülüyorsa nedeni bölme sırası değil — DOĞRULANMADI
+  (kâhin programı koşmaz; ana oturum farkın satırını okumalı). SÜRÜCÜ İÇİN: kâhin kalemsiz iadenin M / K'sini senaryodan alır.
+- **5.1 (e) s138b / s149c ↔ s138a / s149a / s149b / s159 ("S-KSEML-1 = A — eski kayıtla mahsup"):** kâhin bu altı senaryonun HİÇBİRİNDE red vermiyor (hepsinde `redler` []); hepsi aynı
+  aile (K sonrası, devirden önce / sonra Mahsup Et ↔ K öncesi belge; S-T2-1 = B, KD2-1 / KD3-15) ve kâhinde KABUL. "S-KSEML-1" metni kâhinin kaynaklarında YOK (girdi yalnız adını
+  veriyor) → kural kodlanamaz, DOĞRULANMADI; red programın (sürücünün) tarafında görülüyorsa kâhin ↔ program ayrışmasıdır — metin bir sonraki bakıma girdi olarak verilmeli.
+- **5.2 KG-12 çok yıllı arşiv değişmezi:** zincir VAR (s134, s135, s142, s156 + bakım 20'nin iki devirli senaryoları). Değişmezler zaten her koşuda: her arşiv yılının `aktif_pasif` /
+  `mizan_dengesi`, her devrin `kapanis_acilis` (arşiv kapanışı = sonraki açılış), `arsiv_6_7_sifir`, `m4_m6_kapanis` (KG-12 A + M4). Öz teste açık test eklendi:
+  `BakimB20.test_KG12_cok_yilli_arsiv_degismezi` (zincirli her koşuda bu beş alan boş; en az 4 zincir).
+- **§7 rastgele bölümü:** `uretici.B20_TOHUMLAR = (23, 29)` (yalnız `BakimB20`'de, düşük yoğunluk; rastgele sayı tüketmez — ana tohumlar DEĞİŞMEZ): Aralık alışı (B20A1, T2, 300 + 60)
+  Aralık mahsubundan SONRA iptal → Aralık Geri Al → yeniden mahsup (GERİYE TARİHLİ GİRİŞ — yerinde) → devir geçer, devirli = devirsiz; `adimsiz=True` → devir RET ["2026-12"]. Tohum 23:
+  462 olay (452 işlem), 29: 477 olay (467 işlem). KAPSANMAYAN (DENENMEYEN — rastgele üretici tek yıl kurar): K+1 mahsubu devirden önce yolu, K−1 ayı (elle s198 / s199 / s200 / s202e4'te),
+  çok kalemli şüpheli carinin devri (elle s204 / s50), kilit geri alınıp yeniden konunca kilitli POS iadesi (elle s193d).
