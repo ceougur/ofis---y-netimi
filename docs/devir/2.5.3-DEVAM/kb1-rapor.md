@@ -2,7 +2,7 @@
 
 ANA YANIT HAZIR: d75d67423 (05:32 UTC; başlangıç 04:50 UTC — hedef 90 dk içinde)
 
-SÜREN KOŞU: öz test kb1-oz3-ist + G3 kb1-g3-utc (05:52 UTC başladı; kb1-oz3-utc GEÇTİ 21213/21213)
+SÜREN KOŞU: öz test kb1-oz4-ist + tam mutasyon kb1-mut-utc-p1 (3 parçanın 1.si) — 06:03 UTC; model 40b287c
 
 ## İlerleme
 - 04:50 UTC başlangıç; taban t253-taban (2b3282a3a), kâhin klasörünün son commit'i 5f2a549f9 (bakım 40) — doğrulandı.
@@ -100,3 +100,25 @@ Her okumada AYNI: cari bakiye 700 (1.000 + 900 − 300 − 900), 15.01 gecikmiş
 
 ## BAŞ MİMAR KARARI GEREKİYOR
 - Yok (mimari seçim gerektiren yeni madde çıkmadı). Not: 1.5'teki BAŞ MİMAR değerlendirmesi kullanıcı kararıyla çeliştiği için para kuralı olarak KS41-2'ye taşındı (ders 43 — baş mimar vermez).
+
+## ANA YANITTAN SONRA — koşular (açıkça)
+- 05:40 UTC öz test kb1-oz3-utc (commit 411c0b5 — rastgele k40'a bakım 41 yolları + §15 K41 değişmezleri): 21213/21213; 05:52 kb1-oz3-ist: 21213/21213 (çıktı satır satır aynı). Yük 05:37'de 8,4 → bir kez beklendi (150 sn), 7,7 → iki TZ SIRAYLA koşuldu (paralel değil).
+- 05:52 UTC G3 ilk koşu (kb1-g3-utc): 945 karşılaştırma, 44 farklı; sınıflayıcı 8 BEKLENMEYEN buldu — yeni kâhin k41-02 / k41-03'te ESKİ kiplerde (2.4.4 … 2.4.9) `SystemExit` ile çöküyordu (`kart_tahsilat {fatura}` ≤ 2.4.9'da `ret`, ardından `kart_tahsilat_sil` bulamadığı tahsilatı senaryo hatası sayıyordu). DÜZELTİLDİ (commit 40b287c: `kart_tahsilat_sil` ≤ 2.4.9'da `ret` — yazma adımının aynası). İlk koşunun ham çıktısı `kb1-kanit/g3-ilk-kosu-*`. (İlk G3 koşusunun `kanit` kaydı "özet satırı tanınmadı" — araç özet basmıyordu; sınıflayıcı eklendi.)
+- 06:02 UTC öz test kb1-oz4-utc (commit 40b287c — SON model): 21213/21213. G3 kb1-g3b-utc (40b287c): **945/945, BEKLENMEYEN 0**.
+
+## G3 özeti (bakım 40 kâhini t253-taban ↔ bakım 41; 189 senaryo [184 elle + 5 rastgele tohum 1 — rastgele girdi ESKİ üreticiden] × 5 kip = 945; `kb1-kanit/g3-son.json`, sınıflama `kb1-arac/g3-sinif.py`)
+- Aynı 901 · farklı 44, HEPSİ girdi maddesine bağlı:
+  - §3 dil eki — k41-02 / -03 / -05 / -06 × 5 kip (20): eski kâhin `KeyError: 'kayit'` (adım yok), yeni kâhin çökmez.
+  - 1.7 KS39-1 = A — d94 ve k41-07 × 5 kip (10): 2.5.0'da 13, eski kiplerde 7 anahtar SUS → değer (F2 açık 0, kalem i2 var / kalan 100, takvim / projeksiyon / vade takip satırı). ESKİ KİPLERDE DE değişmesinin nedeni: bakım 39'un Y39-2 (c) dalı kipten bağımsızdı (eski kâhin KS39-1 SUS satırını 2.4.x kiplerinde de yazıyordu); KS39-1 = A aynı dalı değere çevirir. ANA OTURUMA NOT: eski kiplerin "bayt bayt aynı" ilkesinden bu tek sapma bilinçlidir.
+  - 1.4 / 1.6 / KS41-1 — d82 (7 anahtar), k40-02 … -04 (5'er), k40-05 … -08 (3'er); 1.1 — k40-22, k40-23 (1'er), k41-01 (3); 1.2 (b) — k40-24 (yalnız etiket); 1.1 (d) + 1.4 — k41-08 (4); rastgele k40 t1 (30 anahtar: kilitli hâlde iade belgesi açığı SUS — KS41-1; kilit kalkmış hâlde 0 — Y41-4 avansı; '1.6 ADAYI' kalktı).
+- Rastgele c5c / m28 / s1 / m2 tohum 1 ve bütün öbür elle senaryolar: 5 kipte AYNI.
+
+## Rastgele bölüm (İş 6; `uretici.py --tur k40`, öz test §15 tohum 1–20 × 60; iki TZ)
+- Bakım 41 yolları AYRI rastgele diziyle (eski adımlar ve sıraları 20 tohumda AYNEN — denetlendi): kilit VARKEN aynı faturaya ikinci iade (+ ara sıra ilk iadenin kilitliyken iptali), faturanın kendi kartına Taksit Tahsilatı (toplam iade adedi ≤ n − 1 → K8'in içinde), kilit kalktıktan sonra silinmesi.
+- 20 tohumda: kendi karta Taksit Tahsilatı **66**, silinen **30**, iki iadeli fatura **11**; değişmez denetimi 1743 (K40) + K41 (her kendi kart tahsilatı `ok`; Kasa silmede silinen kadar düşer; bakım 41 yollu caride k3 bakiye = k1 + silinen + kilit kalkıkken iptal edilen iade); Y40-3'te 'değer ↔ SUS (1.6)' kabulü 47; '1.6 ADAYI' satırı 0.
+- Tohum başına işlem sayısı 60 (+ bakım 41'in ek adımları, tohum başına 2–9); öz testin tamamı ≈ 6–7 dk / TZ (rastgele bölümün ayrı süresi ölçülmedi — öz test tek koşu).
+
+## İş 8 (iç bakım)
+- (a) YAPILDI: KARARLAR §47 'Birlikte okunan' — `kos.mjs` "okunmadı" olarak düzeltildi (geçmiş metin korunarak not).
+- (b) YAPILMADI → SONRAKİ SÜRÜME: öz teste bölüm seçeneği (varsayılanın AYNEN kaldığını göstermek için iki TZ'de bir tam öz test daha gerekir — süre).
+- (c) YAPILDI: Y37-3 / -5 / -6 / -8 için yalnız dil tasarım notu (KARARLAR §53 sonu; adım eklenmedi; iade Düzenle için kayıt sorusu kullanıcı kararı ister).
