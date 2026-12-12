@@ -1,0 +1,8 @@
+B 195 önce / sonra klasör sayımı (12.12.2026, TZ=UTC, ayrı TMPDIR'ler)
+Örnek küme (sunucuyu app.close() ile kapatan 7 test dosyası, --test-concurrency=1):
+  test/acilis-519-250.test.mjs test/banka-210-yetki-matrisi.test.mjs
+  test/birlesik-d-eiv-pos-bag-252.test.mjs test/createapp-acilis-geri-alma-249.test.mjs
+  test/devir-d2-arsiv-250.test.mjs test/devir-d2-yedek-250.test.mjs test/devir-d4b2-dosya.test.mjs
+Eski kod (t253-taban, ayrı worktree): öncesi 0, sonrası 16 'destekofis-test-' klasörü (76K); koşu 94/94 GEÇTİ
+Yeni kod (3a219c0cd): öncesi 0, sonrası 0 klasör; koşu 94/94 GEÇTİ
+Sayım komutu: ls $TMPDIR | grep -c '^destekofis-test-'

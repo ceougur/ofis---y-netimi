@@ -1,0 +1,6 @@
+test/bagimsiz/whatsapp-248/sahte-meta/sunucu.test.mjs
+test/ci-kapi-listesi.test.mjs
+test/edm-gercek-duzenek.test.mjs
+test/kanit-araci-253.test.mjs
+test/kanit-araci.test.mjs
+test/yapim-asamasi-kapisi.test.mjs
