@@ -1,3 +1,5 @@
+DURAKLATILDI (kullanıcı): yapılan / kalan iş — YAPILAN: bütün NE ARA maddeleri (a)–(i), baş mimar yorumları, eski kod kırmızısı, v2.5.2 verisi; rapor TAMAM (YÜKSEK / ORTA yok, DÜŞÜK 2). KALAN: yok (DENENMEYEN listesindekiler bilerek bırakıldı); süren koşu yok.
+
 # DAR KONTROL H1b — rapor (2.5.3)
 
 Fark: `git diff t253-d3e..t253-h1b -- . ':!docs'` (uç cd71d84aa, taban 5ec8fb376). Değişen dosyalar: `client/assets/hof-bank.js`, `test/e2e/senaryo-banka-h1-253.mjs`,
