@@ -58,3 +58,10 @@ t252-ud4586e-son f7beac70c
 # 2.5.3 sınama etiketleri (aynı biçim; 12.12.2026'dan)
 # t253-taban = 2.5.3 Dalga 0 tabanı: v2.5.2 kodu + yalnız belge commit'leri (görev metinleri, CLAUDE.md temizliği; D BM-253-0)
 t253-taban 2b3282a3a
+# Dalga 0 paket uçları (yedek dallarının uçları) ve birleşik sınama ağaçları (D BM-253-D0-R); d3a / d3b birleşim commit'leri YEREL — kopmada yedek dallarından yeniden birleştirilir (sıra P0, P3a, P4b, sonra P00; çakışmasız)
+t253-p0 38e7ed2e3
+t253-p3a 8d827cabe
+t253-p4b 201e4dc6b
+t253-p00 c4d5bab93
+t253-d3a 79adadee2
+t253-d3b 42982336d
