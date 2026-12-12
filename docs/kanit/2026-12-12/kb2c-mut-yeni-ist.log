@@ -1,0 +1,12 @@
+temel (bozulmamış model): 421 test, 0 kırmızı
+aralık 479:486: 7 / 486 mutant
+B1A0 İ22-1 tersi (bakım 21 hâli): K−2 ve öncesinin azalışını K'nin Aralık mahsubu düşmez (yalnız K−1) — devir RET kalır ÖLDÜ       (3/421 test kırmızı: test_B22_K2_azalis_K_araligi_duser, test_s212a_b22_k2_azalis_k_araligi_duser_devirli, test_s212d_b22_k2_azalis_k_araligi_duser_devirsiz)
+B1A1 İ22-1 tersi (S-K2DUS-1 şık B): K−2 azalışını K−1'in Aralık mahsubu düşmüş sayılır — K'nin Aralık fişi düşmez, devir yine geçer ÖLDÜ       (4/421 test kırmızı: test_B22_K2_azalis_K_araligi_duser, test_s206_b21_k2_mahsuplu_ay_azalis_devri_durdurur, test_s212a_b22_k2_azalis_k_araligi_duser_devirli …)
+B1A2 İ22-1 tersi: azalış K'nin Aralık mahsubundan SONRA olsa da devir geçer (etkin K Aralık mahsubu varken K'den önceki yılların azalışı durdurmaz) ÖLDÜ       (3/421 test kırmızı: test_s200_b20_onceki_yil_azalis_k_mahsuplarindan_sonra, test_s206_b21_k2_mahsuplu_ay_azalis_devri_durdurur, test_s212a_b22_k2_azalis_k_araligi_duser_devirli)
+B1A3 İ22-3 tersi (S-KSEML-S20 şık A): yedekten gelen açığı aşan Mahsup Et de reddedilir ÖLDÜ       (2/421 test kırmızı: test_B22_mahsup_acik_siniri_yedekten_aynen, test_s213_b22_yedekten_mahsup_acigi_asar_aynen)
+B1A4 İ22-4 tersi (S-KSEML-S20b şık B): yedekten gelen Mahsup Et'in fazlası satış faturasında EKSİ görünür ÖLDÜ       (2/421 test kırmızı: test_B22_mahsup_acik_siniri_yedekten_aynen, test_s213_b22_yedekten_mahsup_acigi_asar_aynen)
+B1A5 İ22-5 tersi (bakım 21 hâli): devir açık faturayı TYK (açık kalem) kalanıyla taşır — fatura görünümü devrin TYK kalemlerinden (kâhin denetimleri kapalı) ÖLDÜ       (4/421 test kırmızı: test_KD3_AF_kismi_mahsup_acik_faturalar_devirli_ayni, test_B16_devirli_mahsup_kismen_acik_belge_susar, test_B16_rastgele_tohum_ekleri …)
+B1A6 İ22-5 tersi: fatura görünümü kalanı ile açık kalem kalanı arasındaki fark (satış yönü) carinin devir bakiyesine yansır ÖLDÜ       (19/421 test kırmızı: test_KD2_rastgele_tohum_ekleri, test_ST21_devirsiz_es_mahsubu_K_kilidine_cekerse_m2_yakalar, test_KD3_AF_kismi_mahsup_acik_faturalar_devirli_ayni …)
+# tests 7
+# pass 7
+# fail 0
