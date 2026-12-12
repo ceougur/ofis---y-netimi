@@ -1,4 +1,4 @@
-ANA YANIT HAZIR: 512a5d462 (21:00 UTC)
+ANA YANIT HAZIR: 512a5d462 (20:57 UTC)
 
 # KB-2c — Muhasebe / devir kâhini bakımı 22 / K-D 10 — rapor (2.5.3)
 
@@ -48,14 +48,14 @@ SÜREN KOŞU: tam mutasyon (yalnız UTC, parçalı) — durumu aşağıda "TAM M
 ## 6. Mutant tablosu (yeni ve çapası taşınan; dar koşu, kanıt `kb2c-mut-yeni-*`, `kb2c-mut-tasinan-*`)
 | Mutant | Kural tersi | UTC | İstanbul | Yakalayan (beklenen neden) |
 |---|---|---|---|---|
-| B1A0 | K−2 azalışı düşülmez | ÖLDÜ 3/421 | (aşağıda) | B22_K2, s212a, s212d |
-| B1A1 | şık B — K−1 Aralık düşmüş sayılır | ÖLDÜ 4/421 | | B22_K2, s206, s212a, … |
-| B1A2 | azalış sonra olsa da devir geçer | ÖLDÜ 3/421 | | s200, s206, s212a |
-| B1A3 | yedekten Mahsup Et RET | ÖLDÜ 2/421 | | B22 yedekten, s213 |
-| B1A4 | yedekten Mahsup Et'te F1 eksi | ÖLDÜ 2/421 | | B22 yedekten, s213 |
-| B1A5 | devir TYK kalanıyla | ÖLDÜ 4/421 | | KD3_AF, B16 (iki test), … |
-| B1A6 | fark cari bakiyesine | ÖLDÜ 19/421 | | KD2 rastgele, ST21, KD3_AF, … |
-| B180 / B181 / B184 / B186 / B187 | çapası taşındı (anlam aynı) | (aşağıda) | | |
+| B1A0 | K−2 azalışı düşülmez | ÖLDÜ 3/421 | ÖLDÜ 3/421 | B22_K2, s212a, s212d |
+| B1A1 | şık B — K−1 Aralık düşmüş sayılır | ÖLDÜ 4/421 | ÖLDÜ 4/421 | B22_K2, s206, s212a, … |
+| B1A2 | azalış sonra olsa da devir geçer | ÖLDÜ 3/421 | ÖLDÜ 3/421 | s200, s206, s212a |
+| B1A3 | yedekten Mahsup Et RET | ÖLDÜ 2/421 | ÖLDÜ 2/421 | B22 yedekten, s213 |
+| B1A4 | yedekten Mahsup Et'te F1 eksi | ÖLDÜ 2/421 | ÖLDÜ 2/421 | B22 yedekten, s213 |
+| B1A5 | devir TYK kalanıyla | ÖLDÜ 4/421 | ÖLDÜ 4/421 | KD3_AF, B16 (iki test), … |
+| B1A6 | fark cari bakiyesine | ÖLDÜ 19/421 | ÖLDÜ 19/421 | KD2 rastgele, ST21, KD3_AF, … |
+| B180 / B181 / B184 / B186 / B187 (+ aralıktaki B182 / B183 / B185) | çapası taşındı (anlam aynı) | 8/8 ÖLDÜ | 8/8 ÖLDÜ | B186: 9 test (B22 K / K1 dahil), B187: 12 test |
 Kalkanlar: B192 / B193 ((s1) / (s2) SUS tersi), B19E (KD3-AF SUS tersi), B19F (S20 SUS tersi — yerine B1A3). Toplam mutant 486.
 
 ## 7. Eski kâhin kırmızısı (eski model + yeni senaryo / test; iki TZ aynı; kanıt `kb2c-eski-kirmizi-utc/ist`, commit ad71e3b6f)
