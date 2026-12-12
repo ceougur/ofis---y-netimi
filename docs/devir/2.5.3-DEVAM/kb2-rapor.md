@@ -2,14 +2,15 @@ ANA YANIT HAZIR: faf2d57d1 (kâhin: model + senaryolar + mutantlar + README) / 5
 
 # KB-2 — Muhasebe / devir kâhini bakımı 20 / K-D 8 — rapor
 
-SÜREN KOŞU: TAM mutasyon, yalnız TZ=UTC, 5 parça (0:90 … 360:467), başlangıç 06:03 UTC; her parça bitince 'Kanıt:' commit'i.
+SÜREN KOŞU: yok — bütün işler bitti (son koşu: TAM mutasyon UTC, 5 parça, 06:03–06:59 UTC, 467 / 467 öldü).
 
 ## Sonuç (5–6 cümle)
 Girdinin dört kuralı kâhine işlendi: mahsuptan sonra alış iadesinin (azaltan eş) SUS'u kalktı, artık RET (İ20-1); "K+1 mahsubu karşıladı" istisnası kâhinde hiç yoktu, yeni senaryolarla tutuldu (İ20-2);
 K−1'in mahsuplu ayında düşülmemiş İndirilecek KDV azalışı devri durdurur ve K'nin Aralık mahsubu bu artığı düşer (İ20-3, yeni kural); KS39-1 SUS'u kalktı, s193d artık değerle (İ20-7).
 Açık iade kaleminin belge günü (İ20-5) ve şüphelinin kalem kalem devri (İ20-6) kâhinde ZATEN vardı; kararın verisiyle yeni senaryolar eklendi. 20 yeni elle senaryo + s193d güncellemesi;
 kâhin testi iki saat diliminde 400/400. Yeni 10 mutant (B180–B189) iki TZ'de 10/10 BEKLENEN senaryolarla öldü; eski kâhinde (t253-taban) yeni senaryoların 5'i kırmızı (beklenen nedenle),
-16'sı "zaten var". Para kuralı ayrışması kodlanmadı: 5 soru KULLANICIYA SORULMALI'da (biri programla bilinen bir ayrışma — kb2-1).
+16'sı "zaten var". Ana yanıttan sonra: G3'te yalnız s193d değişti (rastgele tohum 1–20 değişmedi); §5.1 / 5.2 ve §7 rastgele bölümü işlendi (öz test 403/403 iki TZ);
+TAM mutasyon (UTC) 467 / 467 öldü. Para / kilit kuralı ayrışması kodlanmadı: 6 soru KULLANICIYA SORULMALI'da (kb2-1 programla bilinen ayrışma; kb2-6 BM35-1 ↔ iki kullanıcı kararı).
 
 ## Madde madde yorum (ayrıntı: `test/bagimsiz/muhasebe/README.md` "Kâhin bakımı 20 / K-D 8", İ20-1 … İ20-12 — koddan önce, commit 68e2b4a6c)
 - **1.1 S-DKSON-1 = A (İ20-1):** İ16-1'in bakiye ölçüsü azalışı zaten durduruyordu (iptal kolu bugün de RET); yalnız İ18-6 SUS'u alış iadesi kolunu örtüyordu → SUS kalktı. `BakimB18.test_B18_mahsuptan_sonra_alis_iadesi_susar`
@@ -37,9 +38,10 @@ kâhin testi iki saat diliminde 400/400. Yeni 10 mutant (B180–B189) iki TZ'de 
   mahsubunda Aralık artığını DÜŞMEZ (Ocak 40, Aralık 191 −60 kalır). Yeni senaryolar bu ara durumu bilerek adımlarla (Geri Al + yeniden) kapatır; adımsız devirsiz dosyada karşılaştırma bu sınıfta
   fark verir — kb2-1 yanıtına kadar adıyla ayrılmalı.
 
-## SUS'tan ÇIKAN / SUS'a DÖNEN anahtarlar (G3 ana yanıttan sonra tam döküm; şimdilik koddan)
+## SUS'tan ÇIKAN / SUS'a DÖNEN anahtarlar (G3 tam dökümüyle doğrulandı — aşağıda)
 - SUS'tan ÇIKAN: İ18-6 sınıfı (K yılının mahsuplu ayına mahsup fişinden sonra alış iadesi + devir) — `redler`, sonraki devir dalının bütün alanları (B18 testi; s201b). KS39-1: s193d `g` (gecikmiş), `af` (Açık Faturalar), yeni ara rapor `af1`.
-- SUS'a DÖNEN: devirde K−2 ve öncesinin mahsuplu ayında eksi 191 artığı (yeni; senaryo yok — kb2-2).
+- SUS'a DÖNEN: devirde K−2 ve öncesinin mahsuplu ayında eksi 191 artığı (yeni; senaryo yok — kb2-2). G3'te SUS'a dönen kayıtlı koşu 0.
+- Tam liste (G3): s193d:A — `raporlar/g` (cari, tarih, gecikmiş 10000, şüpheli 0, detay/0 kalem `odeme:PI2` vade 2026-11-05 kalan 10000), `raporlar/af` ([]), `susmalar/0` ve `susmalar/1` (KD3-1a, af / g) kalktı. Başka anahtar yok.
 
 ## Yeni senaryolar ve DERS 59 TABLOSU
 | Senaryo | Kural | Elle beklenen (özet) | Hangi yanlış kod geçerdi → kırmızı |
@@ -72,6 +74,16 @@ kâhin testi iki saat diliminde 400/400. Yeni 10 mutant (B180–B189) iki TZ'de 
 | B188 şüpheli tek satır | ÖLDÜ | ÖLDÜ | s204a, s50 |
 | B189 açık iade günü devir günü | ÖLDÜ | ÖLDÜ | s203a |
 Kaldırılanlar (gerekçe `mutasyon.py` satır içinde): B158 (parçası — KS39-1 raise'i — kalktı; kalan PosIadeSus senaryo hatası yolu, eşdeğer), B171 (İ18-6 SUS'u kalktı; tersi B180), B175 (KS39-1 SUS'suz yol kural oldu; tersleri B182 / B183). Liste 460 → 467.
+
+## TAM mutasyon (yalnız UTC; `MUTASYON_HIZLI=1`, `MUTASYON_PARALEL=3`; kanıt `kb2-mutasyon-tam-utc-p1 … p5`)
+| Parça | Süre · çıkış · sonuç |
+|---|---|
+| p1 0:90 | 918 sn · 0 · 90 / 90 öldü |
+| p2 90:180 | 632 sn · 0 · 90 / 90 öldü |
+| p3 180:270 | 489 sn · 0 · 90 / 90 öldü |
+| p4 270:360 | 373 sn · 0 · 90 / 90 öldü |
+| p5 360:467 | 994 sn · 0 · 107 / 107 öldü |
+Toplam 467 / 467 öldü, yaşayan 0 (temel: 397 test, 0 kırmızı; yük 6–7 / 4 çekirdek — başka ajanların koşuları). İstanbul'da tam mutasyon koşulmadı (görev: yalnız UTC); yeni 10 mutant iki TZ'de koşuldu.
 
 ## Eski kâhin kırmızısı (t253-taban modeli + yeni senaryolar; iki TZ çıktısı AYNI; kanıt `kb2-eski-kirmizi-{utc,ist}`, betik `kb2-eski-kirmizi-betik.py`)
 | Senaryo | Eski kâhinde | Neden (okundu) |
@@ -126,13 +138,21 @@ Eski kâhin kırmızısı: B20 rastgele testleri eski üreticide `B20_TOHUMLAR` 
 - "S-KSEML-1 = A" metni kâhine verilmedi (5.1 (e)): bir sonraki bakım girdisine metin olarak eklenmeli.
 
 ## SONRAKİ SÜRÜME
-- (ana yanıttan sonra doldurulacak)
+- Rastgele üreticiye çok yıllı (K−1) akış: K−1 mahsuplu ayın azalışı ve K+1 mahsubunun devirden önce yazıldığı yol yalnız elle senaryolarda (programı etkilemez — test kapsamı).
+- Rastgele üreticiye çok kalemli şüpheli devri ve kilit geri alınıp yeniden konan POS iadesi (elle s204 / s50 / s193d'de var).
+- B20 rastgele testleri yeni kuralın dişi değil (eski kâhinde de RET / geçer — regresyon); diş B180–B189'da.
 
 ## DOĞRULANMADI
 - Programın adımlardan önceki K+1 (Ocak) ara mahsup tutarı (kb2-1 ile aynı sınıf) — kâhin programı koşmaz.
+- 5.1 (d): programdaki s186 kuruş farkının nedeni (kâhinin iki okuması s186'da aynı kuruşu verir).
+- 5.1 (e): "S-KSEML-1 = A" metni yok — s138b / s149c'nin programdaki reddi kâhinle karşılaştırılamadı.
+- 5.1 (c) BM35-1 deneyi ayrı kopyada yalnız bilgi (18 test); kodlanmadı, kanıt kaydı alınmadı.
 
 ## DENENMEYEN
 - Ana oturuma bırakılanlar: tam npm test, `npm run test:kahin-defter` / `test:surucu-muhasebe` (kâhin ↔ program), komşu taraması.
+- Komşu listesi (`git grep` — yalnız ad): `.github/workflows/ci.yml`, `package.json`, `test/bagimsiz/muhasebe-surucu/{kos.mjs, program.mjs, karsilastir.py, devir_yeniden_uret.py}`, `test/bagimsiz/cari/KARARLAR.md` (okunmadı; yalnız adı).
+- Devir ret iletisinin dört alanı (kâhinde yalnız `aylar`), K−2 azalışı (SUS, kb2-2), K'nin Aralık mahsubu olmayan sınıf (kb2-5), Alacak Yaşlandırma / Mutabakat Testi (§6), tam mutasyon İstanbul TZ'de.
+- s169 `yedekten` kilit açması sürücüde ancak 2.5.1'in gerçek koduyla kurulabilir.
 
 ## Commit listesi
 - 68e2b4a6c yorum tablosu (İ20-1 … İ20-12)
@@ -140,13 +160,24 @@ Eski kâhin kırmızısı: B20 rastgele testleri eski üreticide `B20_TOHUMLAR` 
 - 514c12ab1 Kanıt: test (iki TZ) + eski kırmızı
 - 3a4465c7f rapor taslağı
 - 5077f3e01 Kanıt: yeni mutantlar
-- (bu rapor commit'i)
+- 0d57ffd6f rapor: ANA YANIT HAZIR
+- 02bd80e8e Kanıt: G3
+- 2077b8d5d §5.1 / 5.2 ve §7 (s176 sırası, BakimB20, uretici B20, README)
+- b1dd471fd Kanıt: test 403/403 + rastgele
+- 75642160e rapor: G3, §5, §7, kb2-6
+- 2a6ebabec, e60570c0a, 109d839b7, 833c3f89c, 0e13c9e94 Kanıt: tam mutasyon p1–p5
+- 9b1c6e319 README kanıt özeti + DENENMEYEN / BİLİNEN SINIRLAR
+- (bu rapor commit'i — ucu aşağıda)
 
 ## Ana oturumun yeniden koşacağı komutlar
 ```
 TZ=UTC python3 -I -B test/bagimsiz/muhasebe/test_model.py
 TZ=Europe/Istanbul python3 -I -B test/bagimsiz/muhasebe/test_model.py
 MUTASYON_ARALIK=457:467 TZ=UTC python3 -I -B test/bagimsiz/muhasebe/mutasyon.py
+MUTASYON_HIZLI=1 MUTASYON_PARALEL=3 MUTASYON_ARALIK=0:90 TZ=UTC python3 -I -B test/bagimsiz/muhasebe/mutasyon.py   # … 90:180, 180:270, 270:360, 360:467
+python3 -I -B test/bagimsiz/muhasebe/uret_beklenen.py --denetle
+TZ=UTC python3 -I -B docs/kanit/2026-12-12/kb2-rastgele-b20-betik.py test/bagimsiz/muhasebe
+# G3: eski klasörde ve yenide kb2-g3-dok-betik.py <klasör> <çıktı.json> 1 … 20, sonra kb2-g3-karsilastir-betik.py <eski.json> <yeni.json>
 # eski kırmızı: git archive t253-taban test/bagimsiz/muhasebe | tar -x -C <ayrı klasör>; yeni senaryolar_elle.py'yi o klasöre kopyala;
 python3 -I -B docs/kanit/2026-12-12/kb2-eski-kirmizi-betik.py <klasör>/test/bagimsiz/muhasebe s193d s198 s199 s200 s201 s202 s203 s204
 ```
