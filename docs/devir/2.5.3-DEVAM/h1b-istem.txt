@@ -1,0 +1,108 @@
+# Görev: H1b — banka önbelleği (H1-DK-1) + Gerçekleştir formunda planın hesabı (S-H1DK2-1 = A) + 210-temel test süzgeci (H1-DK-3) (2.5.3; ajan adı: h1b)
+Sen DestekOfis'in 2.5.3 sürümünde H1b küçük düzeltme turunu yapan düzeltme ajanısın (deftere giden hesap — kural DEĞİŞMEZ; ekran yolu kurala uydurulur). Kullanıcı 2.5.3 planını 12.12.2026'da onayladı (AYNEN: "2.5.3 planını onaylıyorum, tek isteğim mümkünse tüm ajanlarla önce düzeltme işlerini başlatman, bir birini bekleyen iş yoksa. ajan kapsamlarını özeleştirine uygun başlat"). S-H1DK2-1 = A kullanıcı kararıdır (12.12.2026, D BM-253-SORU-2, AYNEN: "önerini uygula"). Bu tur baş mimar kararıyla (D BM-253-DKH1-R (7)) TEK turdur: bulgu başına tur açılmaz.
+
+## Hatalar ve karar (girdi §2–§3 — ana oturum H1-DK-1 ve H1-DK-2'yi yeniden üretti)
+1. H1-DK-1 (ORTA): Banka Ayarları → Hesap Eşlemeleri'nde Diğer Gider / Diğer Gelir varsayılanı değiştirilip kaydedilince AYNI SEKMEDE açılan + Diğer İşlem
+   (ve aynı kullanıcının ÖBÜR sekmesi) eski varsayılanı kurar; kayıt deftere o hesapla gider. Kök neden (girdi §2): istemcideki banka meta önbelleği ayar
+   kaydında ve sıfırlamada boşaltılmıyor; canlı ayar bildirimi değişikliği yapan kullanıcının kendisine gitmiyor. v2.5.2'de de var (gerileme değil).
+2. S-H1DK2-1 = A (kullanıcı kararı): 2.5.2'den kalan aylık planlı 'Diğer Gider' işlemleri DEĞİŞMEZ; Gerçekleştir formunda planın hesabı YAZIYLA görünür.
+3. H1-DK-3 (DÜŞÜK, test düzeni): `senaryo-banka-210-temel` adım 4'teki gevşetme seçilmemiş seçenekleri BÜTÜN açılır listelerden siliyor; hesap kutusuyla
+   sınırlanmalı.
+
+## Maddeler (yalnız bunlar)
+1. ÖNBELLEK (H1-DK-1): Banka Ayarları kaydı ve ayarların sıfırlanması BAŞARIYLA dönünce banka meta önbelleği (ve aynı ayardan beslenen öbür istemci
+   önbellekleri — `git grep` ile çıkar) boşalır; aynı sekmede SAYFA YENİLENMEDEN açılan + Diğer İşlem ve + Planlı İşlem formu AYARDAKİ varsayılanı kurar
+   (Gelir ve Gider kutusu ikisi de). Aynı kullanıcının ÖBÜR sekmesi: ayar başka sekmede değişmişse form açılırken ayardaki değer gelir — yolu sen seç (form
+   açılırken meta tazelenir ya da canlı bildirim kendi kullanıcının öbür sekmelerinde de önbelleği boşaltır), ama SUNUCUYA DOKUNMADAN; yalnız sunucu
+   değişikliğiyle çözülebiliyorsa DUR — 'BAŞ MİMAR KARARI GEREKİYOR'. Form açılışına istek eklersen sayısını ve yükünü rapora yaz (ana oturum büyük veride
+   önce / sonra ölçer — ders 53). Komşu (girdi §2 H1-DK-1 son cümlesi): Masraf / Faiz formunun Gelişmiş notundaki hesap da aynı önbellekten — düzeltmeden
+   sonra güncel hesabı göstermeli (testle göster).
+2. GERÇEKLEŞTİR'DE HESAP (S-H1DK2-1 = A): Planlı İşlemler → Gerçekleştir formunda, planın kayıtlı yükünde hesap varsa (Diğer Gelir / Diğer Gider; hesap
+   taşıyan öbür plan türleri varsa onlar da — `git grep` ile çıkar, listesini rapora yaz) planın hesabı formun girişinde 'Hesap: <kod> · <hesap planındaki
+   adı>' biçiminde YAZIYLA görünür (düzenlenemez; açılır kutu değil). Plan yükü, gerçekleşen kaydın hesabı ve sunucu DEĞİŞMEZ (göç YOK): 653 taşıyan plan
+   Gerçekleştir'de 'Hesap: 653 · Komisyon Giderleri' gösterir ve defter B 653 yazar (kullanıcı yanlışsa planı Sil + yeniden planlar — S-H1DK2-1 A'nın sözü).
+   Hesap taşımayan türlerin Gerçekleştir formunda bu satır GÖRÜNMEZ. Etiket yazım düzenine uyar (her sözcüğün ilk harfi büyük).
+3. TEST SÜZGECİ (H1-DK-3): `test/e2e/senaryo-banka-210-temel.mjs` adım 4'te seçilmemiş seçeneklerin silinmesi YALNIZ hesap kutusuyla sınırlanır (girdi §2
+   H1-DK-3'ün en küçük düzeltmesi); İşlem Türü ve öbür açılır listelerin seçenekleri yine sayılır, adımın amacı (Standart pakette ertelenen adlar formda
+   görünmez) aynen korunur. Testin dişi (ders 7): İşlem Türü listesine ertelenen bir adın (ör. 'Avans') eklendiği bir KOPYADA dar süzgeçli adım kırmızı,
+   eski geniş süzgeçli adım yeşil — iki koşunun iletisi rapora.
+
+## YAPILMAZ (dar kapsam)
+Sunucu (`server/**`), plan yüklerinin ya da eski kayıtların göçü (S-MMI-H1 = A, S-H1DK2-1 = A), hesap listeleri ve varsayılanları, Banka Ayarları'nın
+alanları, H1'in maddeleri (girdi §4 — AYNEN korunur; bozulursa o senin hatandır), sürüm notu ve kılavuz (cümleleri ana oturum yazar; önerin rapora).
+Bunlardan biri gerekirse DUR, raporda 'BAŞ MİMAR KARARI GEREKİYOR'.
+
+## Alan
+`client/assets/hof-bank.js` (ve gerekiyorsa aynı formun stil dosyası); önbelleği boşaltan satır başka bir istemci dosyasındaysa o dosya (`git grep` ile;
+rapora gerekçesiyle); `test/e2e/senaryo-banka-210-temel.mjs`, `test/e2e/senaryo-banka-h1-253.mjs` (yeni adımlar TERCİHEN buraya — CI listesinde) ve
+beklentisi değişen öbür testler. YASAK: `server/**`, `test/bagimsiz/**`, `tools/**`, `.github/**`, `package.json`, göçler, `client/assets/hof-tax.js`
+(başka paketin alanı — girdi §5).
+
+## Kabul (kâhin — ders 5 / 40: beklenen kural metninden, programdan değil)
+Her adımda deftere giden hesap VERİ TABANINDAN okunur (banka hareketinin gider / gelir satırı) ve kayıt isteğinin gövdesiyle birlikte rapora yazılır:
+(a) Ayarlar → Diğer Gider 770, Diğer Gelir 642 → kaydet → SAYFA YENİLENMEDEN + Diğer İşlem: Gelir kutusu 642; tür Diğer Gider → 770; Kaydet → defter 770
+(önbellek daha önce DOLMUŞ olmalı: ayardan önce form bir kez açılıp kapatılır — yoksa adım hatayı göremez; ders 59).
+(b) Aynı veride ayarlar sıfırlanır → yenilemeden + Diğer İşlem: Gelir 649 / Gider 659 (sıfırlanmış ayarın değerleri).
+(c) Aynı kullanıcı İKİ sekme (aynı tarayıcı bağlamında iki sayfa): sekme 1'de form bir kez açılır; sekme 2'de Diğer Gider 770 kaydedilir; sekme 1'de
+yenilemeden + Diğer İşlem → Diğer Gider 770, defter 770.
+(d) + Planlı İşlem formunda (a)'nın aynısı → Planla → Gerçekleştir → defter 770 ve Gerçekleştir formunda 'Hesap: 770 · <adı>'.
+(e) Masraf / Faiz formunun Gelişmiş notu: ayar değişince yenilemeden güncel hesap.
+(f) Planın hesabı: ekrandan 653 elle seçilerek kurulmuş aylık Diğer Gider planı (bilinçli 653 — S-MMI-H1'e göre ayırt edilemez) → Gerçekleştir formunda
+'Hesap: 653 · Komisyon Giderleri', defter B 653, sonraki dönemin planı yine 653; 659'lu Diğer Gider planında 'Hesap: 659 · <adı>', defter 659; ayar 649
+iken elle 642 seçilerek kurulmuş Diğer Gelir planında 'Hesap: 642 · <adı>', defter 642; hesap taşımayan bir tür planında satır YOK.
+(g) ESKİ SÜRÜMÜN GERÇEK VERİSİ (ders 17; bir kez, kanıt için — kalıcı teste girmez): v2.5.2'nin GERÇEK koduyla (`t253-taban`; AYRI kopya — `git worktree add
+--detach`) ekrandan kaydedilmiş aylık Diğer Gider planı (yük 653) yeni kodla açılınca (f)'deki gibi görünür ve yazar. Dar kontrolün betiği yol gösterir:
+`git show def644fac:docs/kanit/2026-12-12/dk-h1/eski-veri.mjs` (FAZ=1 eski kodla veri, FAZ=2 kopyayla yeni kod) — kendi klasörüne al, gerekeni uyarla.
+Ders 59 TABLOSU: önbelleği yalnız sayfa yenilemede boşaltan, yalnız Gider kutusunu tazeleyen, yalnız aynı sekmeyi düzelten, Gerçekleştir'de ayardaki
+varsayılanı (planın hesabı yerine) gösteren, 659'u sabit yazan yanlış kodların her biri en az bir adımda kırmızı — satır satır yazılı yanıt.
+ESKİ KOD KIRMIZISI: aynı senaryolar eski kopyada (t253-d3e; AYRI kopya) (a)'da Gider 659 / defter 659 ile ve (f)'de hesap satırı yok ile BEKLENEN NEDENLE
+kırmızı (iletisi okunur — ders 38).
+GÖRÜNÜM (ders 57): Gerçekleştir formundaki hesap satırı komşu satırla (planın özeti) yazı ailesi / punto / renk bakımından karşılaştırılır; masaüstü ve 390 px
+ekran görüntüleri ÖNCE / SONRA alınır ve BAKILIR; e2e'de hesaplanmış stil denetimi. Klavye (ders 12): (a)'da tür değişikliği klavyeyle de.
+
+## Etkilenen mevcut testler
+`test/e2e/senaryo-banka-h1-253.mjs`, `test/e2e/senaryo-banka-210-temel.mjs`, `test/e2e/senaryo-banka-210.mjs` ve banka formunu / Planlı İşlem'i / Banka
+Ayarları'nı süren öteki e2e / birim testleri (`git grep` ile çıkar): beklentisi değişen her senaryoyu güncelle ve KENDİN KOŞ (ders 28 — yalnız değişen
+senaryolar; uçtan uca yığını ana oturumun). Yeni e2e dosyası açarsan ci.yml'ye EKLEME — raporda 'CI listesine eklenecek'.
+
+## Kılavuz ve sürüm notu
+Kılavuza ve sürüm notuna DOKUNMA; Gerçekleştir formundaki hesap satırı için kısa 'nasıl yapılır' cümlesi ve S-MMI-H1 sürüm notu cümlesine eklenecek
+'planlı işlemler' eki için öneri metnini rapora yaz.
+
+## Hazırlık
+1. Kendi ağacında (kendi commit'in YOKKEN) `git reset --hard t253-d3e`; `git log --oneline -1` ile doğrula (etiket t253-d3e = 2.5.2 + Dalga 0 + DZ1 + H1 + KB-2 + sürücü bakımı 9 — 2.5.3 sınama ağacı (H1 bu ağaçta; H1'in yeni e2e senaryosu CI listesinde)); değilse DUR ve bildir. `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK). Tarayıcı gerekiyorsa `PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194` (`playwright install` YOK). Çalışma klasörün `/root/destek-ortam/h1b` (yoksa aç); geçici dosyalar `/root/destek-ortam/h1b/tmp`.
+2. ÖNCE oku: `CLAUDE.md` (anayasa, test kuralı, dersler 1–60, yazım düzeni, kalıcı ürün kararları), `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` ve paketinin girdi dosyası `docs/devir/2.5.3-DEVAM/h1b-girdi.md` (planın C.0'ı ve kendi paket bölümü, iş listesinin B satırları ve ilgili karar kayıtları AYNEN). İş listelerinin BAŞKA bölümleri ve başka paketlerin maddeleri OKUNMAZ, yapılmaz (dar kapsam). Kâhin MODEL dosyaları OKUNMAZ, `test/bagimsiz/**` YAZILMAZ.
+
+KULLANICI KURALI — ÖNERİYİ UYGULA (14.11, AYNEN: "bana sorun varsa önerilerini uygula"): soru öneriyle yazılır; para / kapama / "kime kaç kez" kuralı dışındaki sorularda öneri uygulanır. Para / kapama / defter kuralı ayrışması KODLANMAZ, sorulur (ders 43).
+KULLANICI KURALI — SORU DÜZENİ (06.11, AYNEN: "bana soru sorduğunda eğer çok uç durumsa konu; seçeneklere uç durum böyle kalmasında sorun yok maddesi de ekle"): uç / seyrek durumda üçüncü seçenek 'Uç durum böyle kalsın (BİLİNEN SINIR)'.
+KULLANICI KURALI — DÖNGÜYE GİRME (20.11, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım"): programın davranışını, sayılarını, hızını ya da kullanıcının gördüğünü DEĞİŞTİRMEYEN her husus (test düzeni, araç, ölçüm nüansı, doğrulanmamış kuşku, sayıları doğru görünüm ayrıntısı) KOVALANMAZ; raporun 'SONRAKİ SÜRÜME' başlığına yazılır (2.5.3'te de aynen). Kalite kapıları AYNEN.
+KULLANICI KURALI — ÖZ ELEŞTİRİ (10.12, AYNEN: "önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut"): (3) ajan işi DAR — yalnız kendi paketinin maddeleri; (4) önerdiğin YENİ denetim / uyarı / özellik bu sürümde YAPILMAZ, raporun 'SONRAKİ SÜRÜME' başlığına yazılır (para / veri hatasını kapatıyorsa 'KULLANICIYA SORULMALI').
+KULLANICI KURALI — REFERANS PROGRAMLAR (12.11): yaygın muhasebe programları referans alınabilir; bir programın davranışı ancak belgesi / ekranı okunmuşsa dayanak yazılır, hafızadan 'şu program böyle yapar' denmez.
+DERS 57 (kullanıcı 30.11.2026 onayı): yeni ya da değişen her düğme / kutu / seçici aynı satırdaki komşusuyla yazı ailesi, punto, yükseklik, çerçeve bakımından ekran görüntüsünde karşılaştırılır ve e2e'de hesaplanmış stil denetimiyle tutulur.
+DERS 58 (kullanıcı 04.12.2026 03:51 UTC onayı): yeni test / araç / uçtan uca dosyası ekleyen her işin dar testine kaynak tarayan testler girer (`test/lisans-servisi-izolasyonu.test.mjs`, `test/platform-tasinabilirlik.test.mjs`, `test/yazim-duzeni.test.mjs`, `test/ci-kapi-listesi.test.mjs`, `test/kanit-araci.test.mjs`); seyrek kopyaya `.claude` de alınır. Yeni uçtan uca dosyası CI listesinde olmadığı için `ci-kapi-listesi` kırmızı olursa nedeni okunur ve raporun CI LİSTESİ bölümüne yazılır — listeyi ana oturum ekler; öbür kırmızılar senin işin.
+DERS 59 (kullanıcı 04.12.2026 08:08 UTC onayı, AYNEN: "önerini uygula"): KABUL TESTİNİN VERİSİ AYIRT EDİCİ SEÇİLİR — beklenen her sayı, olası yanlış yolların (dağıtım sırası, tarih yerine vade ya da devir günü, yuvarlama, yanlış seçenek dalı, yanlış yıl) her birinde FARKLI çıkacak veriyle seçilir; tek veriyle ayırt edilemiyorsa ikinci veri eklenir; kalıcı kabul testi yazılırken 'hangi yanlış kod bu testi geçerdi?' sorusu yazılı yanıtlanır (testin başında kısa yorum + raporda DERS 59 TABLOSU: test · beklenen sayı · ayırt ettiği yanlış yollar · ayırt edemediği varsa neden).
+
+## Ortak kurallar
+- Yanıtın ve raporun TÜRKÇE. Her bitmiş adımı (kod + testi + kanıtı) HEMEN commit et; commit'e yalnız kendi yolların (`git add <yol>`; `-A` / `-u` / `commit -a` YOK — ders 44). Zamanlanmış görev KURMA. Kendi arka plan işin sürerken rapor vermeden BİTİRME — turun biterse ajan DURUR; arka plan işi bitince kendiliğinden yeniden uyanman GARANTİ DEĞİL ve o arada raporun yarım görünür ('bildirim gelince tamamlarım' deyip durma). Uzun koşuyu arka planda başlattıysan bitişini ÖN PLANDA bekle: `timeout 580 tail --pid=<pid> -f /dev/null` (gerekirse art arda; bu boş döngü sayılmaz), sonra sonucu oku; bekleme için `sleep`li boş döngü kurma.
+- ANA YANIT ≤ 90 dk (plan C.0): düzeltme + çekirdek testleri + eski kod kırmızısı commit'lenip yedek dalına gönderilir ve rapor taslağının EN BAŞINA 'ANA YANIT HAZIR: <commit> (<saat UTC>)' satırı yazılır (commit + yedek dalı); ana oturum o commit'ten yeniden koşuya paralel başlar. Kalan maddeler süre hedefiyle sürer; ana oturum 'bitir ve raporla' derse o an yarım kalanı DENENMEYEN'e yazıp raporlarsın (ders 46).
+- AJAN KOŞAR, yalnız (plan C.0): değişen alanın testleri; eski kodda kırmızı (ders 7; eski kod AYRI kopyada — ders 23 / 51); para çekirdeğinde 3–5 mutant. AJANA VERİLMEZ (ana oturum / CI koşar): tam `npm test`, uçtan uca YIĞINI (yalnız kendi yeni / değişen senaryon koşulur), komşu taraması (KOMŞU LİSTESİNİ `git grep` ile çıkarıp rapora yazarsın — ders 10 / 60; koşan ana oturum), ikinci saat diliminde geniş koşu, tohum / mutabakat koşusu, kâhin karşılaştırması, gerçek veri, hız ölçümü.
+- YEDEK DALI (kullanıcı 02.12.2026, AYNEN: "ortam kopmasına karşı çalışacak ajanlar iş bitince hep yüklesin"; 2.5.3'te BM-SORU-45 ile aynen): HER commit'ten sonra ve iş bitince (rapor commit'i dahil) KENDİ yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-253-h1b`; ağ hatasında 2 / 4 / 8 / 16 sn bekleyip en çok 4 kez yeniden dene; reddedilirse ZORLAMA (`-f` / `--force` YOK) — raporda yaz. Çalışma dalına (`claude/epic-thompson-w0lc2l`), master'a ve etiketlere PUSH YOK; birleştirme ana oturumda (yedek dalında CI koşmaz — ci.yml bu dalları dışarıda bırakır). Commit iletisine `[uzun-dogrulama]` YAZILMAZ. Raporda yedek dalının son commit'i (`git ls-remote origin claude/ajan-253-h1b`) yazılır.
+- KESİNTİYE KARŞI (kullanıcı 03.12.2026, AYNEN: "oertam kopması tam bir baş belası, bu yüzden ajanların biten işleri hemen kaydetmesi çok önemli değil mi"): (a) rapor taslağına yazdığın HER bölüm / tablo hemen commit + yedek dalı — taslak commit'siz beklemez; (b) /dev/shm KULLANILMAZ (aşağıdaki BELLEK GRUBU); üretmesi uzun süren veri ve her koşunun ham çıktısı `/root/destek-ortam/h1b/` altına yazılır, kanıt olacak olanı biter bitmez commit edilir; (c) uzun koşu (≤ ~30 dk'lık parça) başlatmadan ÖNCE o ana kadarki her şey commit + yedek dalında olur; (d) rapor taslağında 'SÜREN KOŞU' satırı (koşu adı, başlangıç saati, kanıt yolu) koşu başlarken yazılır, bitince sonuçla değiştirilir.
+- GEÇİCİ DOSYA (kullanıcı 04.12.2026 06:18 UTC, S-DISK-3 = A, AYNEN: "önerini uygula"): her test / araç / sunucu koşusunu `TMPDIR=/root/destek-ortam/h1b/tmp` ile başlat (klasörü önce aç); kök diskteki `/tmp`'ye test artığı bırakma; işin bitince yalnız KENDİ `/root/destek-ortam/h1b/tmp` klasörünü TAM yoluyla sil. Başkasının klasörüne dokunma.
+- BELLEK GRUBU: ana oturumun ve BÜTÜN ajanların kabuk süreçleri TEK bellek grubunu paylaşır (sınır ~13,7 GB); `/dev/shm` bu sınıra SAYILIR → eski kod kopyaları, sınama ağaçları, veri kopyaları ve geçici klasörler DİSKTE (`/root/destek-ortam/h1b/...`); kopyalar `git worktree add --detach` ile (etiketler görünür — `git archive` kopyasında v2.5.1 etiketi yok, testlerin v2.5.1 bölümleri SESSİZ atlanır); ağır koşudan önce grubun boşluğu okunur — `CG=/sys/fs/cgroup/memory$(grep ':memory:' /proc/self/cgroup | cut -d: -f3); echo $(( ($(cat $CG/memory.limit_in_bytes) - $(awk '/^total_rss /{print $2}' $CG/memory.stat) - $(awk '/^total_shmem /{print $2}' $CG/memory.stat)) / 1048576 )) MB` — 2048 MB'ın altındaysa ağır koşu BAŞLATILMAZ; öldürülen koşu (sinyal 9, 'Killed') BELİRSİZ sayılır ve yeniden koşulur (ders 2).
+- GIT_DIR / GIT_WORK_TREE VERME (ders 54). `pkill` / `killall` / joker `rm` YOK; yalnız kendi oluşturduğun TAM yol silinir (ders 36). Disk 5 GB'ın altına düşmez (`df -h /`). İşin bitince kendi eski kod kopyalarını `git worktree remove --force <tam yol>` ile kaldır.
+- Para / kapama / defter kuralı ayrışması ya da kararların söylemediği durum çıkarsa KODLAMA — raporda 'KULLANICIYA SORULMALI' (iki seçenek + öneri + her okumada hangi sayı ne olur; uç durumsa üçüncü seçenek). Mimari seçimse 'BAŞ MİMAR KARARI GEREKİYOR'.
+- Rapor taslağını adım adım `docs/devir/2.5.3-DEVAM/h1b-rapor.md`'ye yaz ve commit et; SON İLETİN bu raporun kendisidir.
+- Commit iletisi sonunda TAM olarak şu iki satır (model adı HİÇBİR yerde yazılmaz — kod, yorum, commit, belge):
+  Co-Authored-By: Claude <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og
+- Her yeni test: eski kodda (taban; AYRI kopya — `git worktree add --detach /root/destek-ortam/h1b/eski-<kısa> t253-d3e` — DİSKTE; ders 23, 25, 51) BEKLENEN NEDENLE kırmızı (iletisi okunur — ders 7, 38), yeni kodda yeşil; YENİ / DEĞİŞEN testlerin iki saat diliminde (TZ=UTC ve TZ=Europe/Istanbul); göreli tarih + sahte saat (ders 13; "bugün"ü okuyan ekran testi `test/fixtures/surec-saati-sabah.mjs`'i İLK içe aktarır — ders 22). Sayılar VERİ TABANINDAN / yanıt gövdesinden okunur (ders 3, 12). Eski kopyaya yalnız YENİ test dosyaları girer.
+- Koşular `HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=<kendi klasörün> node tools/kanit.mjs kos h1b-<ad> -- <komut>`; BÜTÜN test koşuların `bash /root/destek-ortam/yuk-kilit.sh <komut...>` sarıcısıyla (ölçüm kilidini PAYLAŞILAN alır, bekleyen ölçüme yol verir; düz `flock -s -w` KULLANMA); her arka plan koşusu `timeout -k 5 <sn>` (parçanın ölçülen süresinin 1,5 katından kısa olmasın — ders 55); önce `cat /proc/loadavg`, 4'ün üstündeyse tek seferlik bekle.
+- TEST BÖLME (kullanıcı 02.12.2026, AYNEN: "kapsayıcı kopmasına önlem olarak sen ve ajanlar 30 dakikayı geçecek testleri bölerek yapın"): 30 dakikayı aşacak HER koşu ≤ ~30 dk'lık PARÇALARA bölünür; her parça kendi `kanit.mjs kos` kaydıyla (`-p<n>`) AYRI koşulur, biter bitmez kanıtı commit + yedek dalı. Eksik ya da yarım parça varsa sonuç BELİRSİZ (ders 2).
+- Kanıt (ham çıktılar) `docs/kanit/<bugünün tarihi>/h1b-*` altında, ayrı 'Kanıt:' commit'iyle. Dosya adında Windows'ta açılmayan karakter olmaz (ders 33). Kaynak tarayan test `/\r?\n/` ile böler (ders 27).
+- Dosyaya dokunan (silen / taşıyan / kilitleyen) her yeni test Windows'ta da geçecek biçimde yazılır (ders 48); Windows koşusu ana oturumda CI ile okunur.
+- Kılavuza DOKUNMA (son adayda toplu güncellenir); kılavuz için önerdiğin kısa 'nasıl yapılır' metnini rapora yaz. `.github/**`, `package.json`, `tools/**`, göç dosyaları (migrations) YASAK (görev metnin açıkça izin vermedikçe) — gerekiyorsa DUR, raporda 'BAŞ MİMAR KARARI GEREKİYOR'. Yeni ekran senaryosu açabilirsin; ci.yml'ye EKLEME — raporda 'CI listesine eklenecek'.
+- Kullanıcıya görünen adlar YAZIM DÜZENİ'ne uyar (pencere / düğme / sütun / seçenek adlarında her sözcüğün ilk harfi büyük; cümleler cümle düzeninde); ekran = PDF = Excel; raporda alt TOPLAM satırı. Ekrana dokunan her değişiklikte ekran görüntüsü alınır ve BAKILIR (ders 57).
+
+## Rapor (son iletin; Türkçe)
+EN BAŞTA 'ANA YANIT HAZIR' satırı ve değişen her gözlenebilir davranış (önce → sonra; ekran adıyla, örnek sayılarla); değişen dosyalar; madde tablosu (B satırı · yapılan · test · durum); yeni / değişen testlerin eski kodda kırmızı NEDENİ + yeni kodda yeşili (iki TZ); kabul koşullarının sayıları; DERS 59 TABLOSU; mutant tablosu (varsa); KOMŞU LİSTESİ (ana oturum koşacak; `git grep` komutuyla); ekran görüntülerinin yolları; KULLANICIYA SORULMALI; BAŞ MİMAR KARARI GEREKİYOR; SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; 'CI listesine eklenecek'; kılavuz metni önerisi; commit listesi; yedek dalının ucu; ana oturumun yeniden koşacağı komutlar.
