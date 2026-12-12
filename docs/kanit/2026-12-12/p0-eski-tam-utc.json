@@ -1,0 +1,48 @@
+{
+  "ad": "p0-eski-tam-utc",
+  "komut": "node --test test/p0-kilit-artimli-253.test.mjs",
+  "commit": "2b3282a3a45c665cf8ef1ff890afff939455a216",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T04:51:41.332Z",
+  "sure_sn": 48.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 1,
+    "basarisiz": 3,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 3 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P0 (B 268) — Dönem Kilidi değişiminde yalnız durumu değişen kartlar; açılışta kilit değişmediyse hiçbir kart › (1) eşdeğerlik + sayaç: kilit geri / ileri / kaldır / yeniden koy / aynı gün; açılış (değişmedi / kapalıyken değişti) — para 2.5.2 ile birebir, kurulan küme beklenen",
+      "konum": "test/p0-kilit-artimli-253.test.mjs:366:3",
+      "hata": "31.12 → 30.11 (geri): yeniden kurulan kartlar YALNIZ kurala girişi değişenler · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P0 (B 268) — Dönem Kilidi değişiminde yalnız durumu değişen kartlar; açılışta kilit değişmediyse hiçbir kart › (2) yarıda kesilme: kilit değişiminin ve açılış kurmasının ortasında hata → hiçbir şey yazılmaz (işaret dahil); sonraki deneme / açılış doğru tamamlar",
+      "konum": "test/p0-kilit-artimli-253.test.mjs:382:3",
+      "hata": "yarıda kesilen kurmadan sonra açılış kurala girişi değişen 5 kartı kurar · undefined !== 5"
+    },
+    {
+      "ad": "2.5.3 P0 (B 268) — Dönem Kilidi değişiminde yalnız durumu değişen kartlar; açılışta kilit değişmediyse hiçbir kart › (3) iki kullanıcı aynı anda (biri kilidi değiştirirken öteki iade yazar / iptal eder), kilit dururken iade iptali, yedekten geri yükleme — baştan kurma değiştirmez",
+      "konum": "test/p0-kilit-artimli-253.test.mjs:434:3",
+      "hata": "işaret yedekle döndü: açılışta kart kurulmaz · undefined !== 0"
+    }
+  ],
+  "ham_cikti": "../../../../home/user/ofis---y-netimi/.claude/worktrees/agent-af351fabe0023d587/docs/kanit/2026-12-12/p0-eski-tam-utc.log",
+  "klasor": "/root/destek-ortam/p0/eski-taban",
+  "ham_cikti_sha256": "17ff7d5c36a71f3419bb2cc1763ca2b03e15565f3dde5a5a90544b3c8e986f3a",
+  "ham_cikti_bayt": 24118
+}
