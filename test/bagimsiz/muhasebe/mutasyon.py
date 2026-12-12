@@ -797,7 +797,7 @@ MUTANTLAR = [
     ("KD3-12 BM-6: ödeme rolündeki açık kalemin devir vadesi K+1 (asıl gün değil)",
      [('            ayri.append({"k": o["k"], "tur": o["tur"], "taraf": o["taraf"], "kalan": o["kalan"], "tarih": o["tarih"],\n                         "vade": o["vade"],',
        '            ayri.append({"k": o["k"], "tur": o["tur"], "taraf": o["taraf"], "kalan": o["kalan"], "tarih": o["tarih"],\n                         "vade": t if o["tur"] == "odeme" else o["vade"],')]),
-    ("KD3-14 KD3-17 (iv): devirli Açık Faturalar ayrışmasında susma yok", [('        if r == "acik_faturalar" and d.af_devir_ayrisma(o["cari"], o["tarih"], x):', "        if False:")]),
+    # KD3-14 (KD3-17 (iv) susmasının tersi) bakım 22'de kalktı: susma yok (İ22-5 — ayrışma kâhin hatası); kuralı B1A5 / B1A6 tutar
     ("KD3-15 KD3-17 (iii): POS hesabı düzeyindeki Devir Kapanışı sınıra girmez",
      [("        hepsi = [x for x in self.d.kaynaklar.values() if x.tur == tur]", '        hepsi = [x for x in self.d.kaynaklar.values() if x.tur == tur and not x.v.get("pos")]')]),
     ("KD3-17 S-UZ-1 / 03.10.2026: Excel'den gelen önceden ödenen tahsilat toplamına girmez",
@@ -985,6 +985,7 @@ MUTANTLAR = [
     # ---------------------------------------------------------------------------------------------- kâhin bakımı 22 / K-D 10 (README İ22-1 … İ22-8; her yeni / değişen kuralın tersi)
     # B180 / B181 / B184 / B187'nin çapası ((s2) SUS satırı İ22-1 ile kalktı) aynı yere — `if aylar:` satırının ÖNÜNE — taşındı; B186'nın çapası yeni süzgeç. Anlamları değişmedi.
     # B192 / B193 ((s1) / (s2) SUS'u), B19E (İ21-7 × KD3-AF SUS'u) ve B19F (İ21-7 × S20 SUS'u) kalktı: tersledikleri SUS'lar yok — yerlerine B1A0 … B1A6.
+    # KD3-14 de kalktı (tam mutasyon p4'te SAĞ KALDI: tersi olduğu KD3-AF susması yok, kapattığı şey artık kâhinin öz denetimi).
     ("B1A0 İ22-1 tersi (bakım 21 hâli): K−2 ve öncesinin azalışını K'nin Aralık mahsubu düşmez (yalnız K−1) — devir RET kalır",
      [('lambda dn: dn[:4] < str(yil(t))) if ay[5:] == "12" else {}', 'lambda dn: dn[:4] == str(yil(t) - 1)) if ay[5:] == "12" else {}')]),
     ("B1A1 İ22-1 tersi (S-K2DUS-1 şık B): K−2 azalışını K−1'in Aralık mahsubu düşmüş sayılır — K'nin Aralık fişi düşmez, devir yine geçer",

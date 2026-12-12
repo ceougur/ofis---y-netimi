@@ -4,7 +4,7 @@ ANA YANIT HAZIR: 512a5d462 (20:57 UTC)
 
 Girdi: `docs/devir/2.5.3-DEVAM/kb2c-kararlar.md` (tek yeni karar kaynağı). Yedek dalı `claude/ajan-253-kb2c`. Kapsayıcı 20:32 UTC'de yeniden başladı; kesilen koşular baştan koşuldu.
 
-SÜREN KOŞU: tam mutasyon (yalnız UTC, parçalı) — durumu aşağıda "TAM MUTASYON" bölümünde.
+SÜREN KOŞU: yok (tam mutasyon 22:36 UTC'de bitti).
 
 ## 1. Madde madde yorum (README "Kâhin bakımı 22 / K-D 10", İ22-1 … İ22-8)
 - **İ22-1 (1.1 S-K2DUS-1 = A):** birleşik kural — Y yılının Aralık mahsubu, yazıldığı anda düşülmemiş BÜTÜN önceki yılların (Y−1, Y−2, …) mahsuplu azalışını ayrı satırla düşer. (s1) / (s2) SUS'ları kalktı.
@@ -58,6 +58,18 @@ SÜREN KOŞU: tam mutasyon (yalnız UTC, parçalı) — durumu aşağıda "TAM M
 | B180 / B181 / B184 / B186 / B187 (+ aralıktaki B182 / B183 / B185) | çapası taşındı (anlam aynı) | 8/8 ÖLDÜ | 8/8 ÖLDÜ | B186: 9 test (B22 K / K1 dahil), B187: 12 test |
 Kalkanlar: B192 / B193 ((s1) / (s2) SUS tersi), B19E (KD3-AF SUS tersi), B19F (S20 SUS tersi — yerine B1A3). Toplam mutant 486.
 
+## 6b. TAM MUTASYON (yalnız UTC, MUTASYON_HIZLI=1, 5 parça; kanıt `kb2c-mut-tam-utc-p1` … `p5`, her parça ayrı commit)
+| Parça | Aralık | Süre | Sonuç |
+|---|---|---|---|
+| p1 | 0:100 | 20,6 dk | 100/100 ÖLDÜ |
+| p2 | 100:200 | ~19 dk | 100/100 ÖLDÜ |
+| p3 | 200:300 | ~12 dk | 100/100 ÖLDÜ |
+| p4 | 300:400 | ~10 dk | 99/100 — SAĞ: KD3-14 |
+| p5 | 400:486 | ~15 dk | 86/86 ÖLDÜ |
+Toplam 486 mutantın 485'i ÖLDÜ. SAĞ KALAN KD3-14 ("KD3-17 (iv): devirli Açık Faturalar ayrışmasında susma yok") bu bakımda ANLAMINI YİTİRDİ: tersi olduğu KD3-AF susması İ22-5 ile kalktı, kapattığı satır artık
+kâhinin öz denetimi (ayrışma = AssertionError); kâhin doğruyken öz denetimi kapatan mutant sağ kalır (eksik test değil). B19E ile aynı gerekçeyle listeden çıkarıldı (commit aşağıda); kuralı B1A5 / B1A6 tutar
+(iki TZ'de ÖLDÜ). Liste şimdi 485 mutant; parça aralıkları 486'lık listeye göredir.
+
 ## 7. Eski kâhin kırmızısı (eski model + yeni senaryo / test; iki TZ aynı; kanıt `kb2c-eski-kirmizi-utc/ist`, commit ad71e3b6f)
 11 test: 9 kırmızı, 2 yeşil. Kırmızı: B16 rastgele (İ21-7 × KD3-AF SUS), B22 K1 ((s2) SUS), B22 K ((s1) SUS), B22 yedekten (S20 SUS), KD3_AF (350,00 ≠ 400,00), s212a, s212d ((s1) SUS), s213 (S20 SUS), s214a (KD3-AF SUS).
 Yeşil: s214d (devirsiz yol değişmedi — elle sayılarımı doğruladı), s120 (konu dışı; ad süzgeci eşleşti).
@@ -86,7 +98,7 @@ Yok.
 - Program koşulmadı (kâhin kodu görmez).
 
 ## 15. Commit listesi
-77e87a433 (README yorum tablosu, koddan önce) · 26b9f3bb4 (elle senaryolar + testler, model değişmeden önce) · ad71e3b6f (eski kâhin kırmızısı kanıtı) · ebbb2b5ae (model + beklenenler) · 512a5d462 (mutantlar, README, öz test kanıtı).
+77e87a433 (README yorum tablosu, koddan önce) · 26b9f3bb4 (elle senaryolar + testler, model değişmeden önce) · ad71e3b6f (eski kâhin kırmızısı kanıtı) · ebbb2b5ae (model + beklenenler) · 512a5d462 (mutantlar, README, öz test kanıtı) · a69b19e2a / 35d216728 (rapor) · 7a8fac425 (dar mutasyon kanıtı) · 410eafac4, p2, 79f1e68c9, e24749d3b, 36647426f (tam mutasyon parçaları) · son commit: KD3-14 çıkarıldı + rapor son hâli.
 
 ## 16. Ana oturumun yeniden koşacağı komutlar
 ```
