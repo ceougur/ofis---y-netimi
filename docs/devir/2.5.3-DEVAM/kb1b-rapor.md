@@ -1,15 +1,18 @@
 # kb1b — Cari kâhini bakımı 42 (2.5.3) — rapor
 
-ANA YANIT HAZIR: (bekliyor — koşular ölçüm kilidinin arkasında)
+ANA YANIT HAZIR: 7318c5da0 (09:51 UTC) — başlangıç ~09:13 UTC, ~98 dk (hedef ≤ 90 dk; aşımın nedeni: ölçüm kilidi 09:18–~09:37 UTC başka
+bir sürecin özel kilidindeydi, zincir 09:28'de kuyruğa girip kilit boşalınca koştu).
 
-SÜREN KOŞU: zincir1 (eski kâhin kırmızısı + yeni mutantlar UTC / İstanbul, sonra öz test UTC / İstanbul) — başlangıç 09:28 UTC; ölçüm kilidi
-(`/root/destek-ortam/olcum.lock`, başka bir sürecin `flock -x`'i, 09:18 UTC'den beri dolu) boşalınca yuk-kilit ile sırayla koşar; kanıt
-`/root/destek-ortam/kb1b/kanit` → koşu bitince `docs/kanit/2026-12-12/kb1b-*`. Yerel tekil geliştirme denetimleri (her biri < 1 sn, tek
-senaryo) kilitsiz koştu ve YEŞİL (aşağıda); bunlar kanıt sayılmaz, kanıt zincir1'dir.
+SÜREN KOŞU: İş 5 (G3) ve İş 6 (tam mutasyon, tamamlayıcı tarama) — sırayla, yuk-kilit altında; kanıt `docs/kanit/2026-12-12/kb1b-*`.
 
 ## Sonuç (kısa)
 
-(koşular bitince yazılacak)
+Beş kararın (KS41-1 B, KS41-2 B, KS41-3 A, KS41-4 A, KS41-5 A) dördü kâhinde TEK okumayla değere çevrildi; bakım 41'in KS41-1 iki dünyası,
+1.6 Toplam SUS'u ve kendi kart 'Fazlasını Avans Yaz' / Kartı Kapat / Düzenle SUS'ları kalktı. Kararların söylemediği üç dar alt hâl (kart
+dışı pay varken görünen Kalan ↔ 2.5.1 sınırı, 'Fazlasını Avans Yaz'lı aşanın ölçüsü, Kartı Kapat → Yeniden Aç görmüş kart) iki okumalı
+olduğu için SUS + KULLANICIYA SORULMALI KS42-1 / 2 / 3 oldu. Öz test iki saat diliminde 21416 / 21416 geçti; yeni mutantlar 482, 483, 484,
+486, 487, 488, 489, 490 ve şık C (443) iki saat diliminde 9 / 9 değerle yakalandı; bakım 41 kâhini yeni / değişen 16 senaryonun 16'sında
+kırmızı (iki TZ; nedenler beklenen). Yeni dil adımı / alanı yok; muhasebe kâhini ve rastgele üretici dokunulmadı.
 
 ## Madde madde yorum (kb1b-kararlar.md §1–§4)
 
@@ -83,7 +86,22 @@ Toplam yeni + değişen = 16 senaryo dosyası.
 
 ## Mutantlar
 
-(koşu bitince — iki TZ; yeni 482, 483, 484, 486, 487, 488, 489, 490 + şık C = var olan 443; 479 / 480 KALKTI)
+479 / 480 KALKTI (ikisi de artık kural). Kanıt `docs/kanit/2026-12-12/kb1b-yeni-mutant-utc.log` / `-ist.log` (136 elle senaryo, her mutant
+ayrı; çıktılar iki TZ'de satır satır AYNI) + öz testin mutasyon bölümü (`kb1b-oz-test-*.log`).
+
+| Mutant | Ters kural | UTC | İstanbul | Yakalayan elle senaryo (ilk anahtar) |
+|---|---|---|---|---|
+| 482 | Y42-1 (şık A — belgede açık) | YAKALANDI (6) | YAKALANDI (6) | d82 SIR açık 0 → 30000; k40-05 … 07 ILB3 0 → 10000; k42-01 |
+| 483 | Y42-1 (kilit kalkınca belgeye) | YAKALANDI (1) | YAKALANDI (1) | k42-01 k2 ILB3 0 → 10000 |
+| 484 | Y42-2 (bakım 41 sınırı) | YAKALANDI (4) | YAKALANDI (4) | k40-16 / 17 kt-M2 ret → ok; k42-02 M1 / M3; k42-03 SUS kayboluyor |
+| 443 | Y42-2 şık C (kart küçülür) | YAKALANDI (24) | YAKALANDI (24) | d71 KIK Toplam 90000 → 60000; d79; d80; k40-05 FLK* … |
+| 486 | Y42-2 sınır kenarı (eşit RET) | YAKALANDI (1) | YAKALANDI (1) | k42-02 t-M2 ok → ret |
+| 487 | Y42-3 (şık B — kart kesilir) | YAKALANDI (5) | YAKALANDI (5) | d82 TFP 90000 → 60000; k40-02 … 04 FAB2 / FAB3 30000 → 0; k42-04 |
+| 488 | Y42-4 (şık B — tamamı karta) | YAKALANDI (1) | YAKALANDI (1) | k42-05 FE açık 0 → −40000, DE 60000 → 100000 |
+| 489 | Y42-5 (a) (kapalı karta kabul) | YAKALANDI (1) | YAKALANDI (1) | k42-06 t-K1 / t-K1b ret → ok, Kasa 160000 → 290000 |
+| 490 | Y42-5 (b) (şık B — ilk tutar) | YAKALANDI (1) | YAKALANDI (1) | k42-06 t-K2 ret → ok, t-K2b ok → ret, t-K3 ok → ret |
+
+(Öz testin kendi sayımı 443 için 23 elle senaryo — kip kümesi farkı; yakalama hükmü aynı.)
 
 Geliştirme sırasında (tek senaryo, kilitsiz, UTC — kanıt değil): 482 kırmızı (k42-01 k1 / k3 ILB3 10000), 483 kırmızı (k2 ILB3 10000), 484
 kırmızı (k42-02 M1 / M3 ok; k42-03 SUS kayboluyor), 443 kırmızı (KM Toplam 60000; FLB3 Toplam 30000), 486 kırmızı (M2 ret), 487 kırmızı
@@ -92,7 +110,21 @@ K3 ret, bakiye 120000) — nedenler beklenen.
 
 ## Eski kâhin kırmızısı
 
-(koşu bitince — iki TZ, senaryo başına ayrı süreç, bakım 41 kâhini `git archive 36a812c1d` kopyasında; beklenen 16 / 16)
+Bakım 41 kâhini (`git archive 36a812c1d` → `/root/destek-ortam/kb1b/eski`), senaryo başına AYRI süreç, iki TZ: **16 / 16 kırmızı**
+(koşulan = yeni 6 + değişen 10). Kanıt `docs/kanit/2026-12-12/kb1b-eski-kirmizi-utc.log` / `-ist.log` (iki TZ satır satır aynı).
+
+| Senaryo | Neden (eski kâhinde) |
+|---|---|
+| d82 | SIR açık / gösterilen SUS; TFP Toplam SUS (1.1 / 1.3) |
+| k40-02 / 03 / 04 | FAB2 / FAB3 Toplam SUS (1.3) |
+| k40-05 / 06 / 07 / 08 | ILB3 açık SUS (1.1) |
+| k40-16 / 17 | kt-M2 ok (elle ret), M bakiye −10000 (elle 60000), gecikmiş 0, KM Kalan 0 (1.2) |
+| k42-01 | k1 / k3 ILB3 açık SUS (k2 — kilit kalkmış — iki kâhinde aynı, beklenen) |
+| k42-02 | t-M1 / t-M3 ok (elle ret), M1 bakiye −10000, M3 −1, Kasa 190001 (elle 60000) |
+| k42-03 | eski kâhin KS42 alt hâllerinde değer yazıyor (7 anahtar), KS42-1 / 2 / 3 belirsiz satırı yok |
+| k42-04 | FAB2 / FAB4 / FAB5 Toplam SUS (1.3) |
+| k42-05 | E / E2 cari kuyruğu SUS (9 anahtar; 1.4) |
+| k42-06 | t-K1 / t-K1b ok (elle ret), K1 bakiye −40000, Kasa 290000; K2 / K3 kuyruğu SUS (1.5) |
 
 ## G3 özeti
 
@@ -145,6 +177,8 @@ K3 ret, bakiye 120000) — nedenler beklenen.
 - c1c150803 İş 0 — §54 kural başına yorum (KODDAN ÖNCE)
 - 623fe6cd7 model + senaryolar + mutantlar + öz test
 - 16e4cf099 kanıt araçları (eski kâhin kırmızısı, yeni mutantlar)
+- 3ba568786 rapor taslağı + G3 döküm aracı
+- 7318c5da0 Kanıt: ana yanıt (öz test, yeni mutantlar, eski kâhin kırmızısı; iki TZ)
 
 ## Komşu listesi (ana oturum koşar; `git grep -l "bagimsiz/cari"`)
 
