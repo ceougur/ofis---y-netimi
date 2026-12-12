@@ -1,0 +1,15 @@
+ server/lib/vat-carry.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/server/lib/vat-carry.mjs b/server/lib/vat-carry.mjs
+index 60ddda201..55b3199ab 100644
+--- a/server/lib/vat-carry.mjs
++++ b/server/lib/vat-carry.mjs
+@@ -39,7 +39,7 @@ function advance(state, year) {
+ const isPrev = (state, item) => item.origin === state.year - 1;
+ function snapshot(state, month) {
+   const single = state.items.filter(item => !isPrev(state, item)).reduce((sum, item) => sum + item.minor, 0) + state.credit;
+-  const prev = isDecember(month) ? grouped(state.items.filter(item => isPrev(state, item))) : [];
++  const prev = grouped(state.items.filter(item => isPrev(state, item))); // MUTANT c: Aralık dışı mahsup K−1 artığını düşer
+   const singleMinor = Math.min(0, single);
+   const prevMinor = prev.reduce((sum, part) => sum + part.minor, 0);
+   return { singleMinor, prev, prevMinor, carriedMinor: singleMinor + prevMinor };

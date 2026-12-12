@@ -1,0 +1,9 @@
+(node:9809) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"kod":"v2.5.2","surum":67,"kimlikler":{"M":"account-1575ffb0-31a7-4598-83c5-6cc9aff0bd47","T":"account-71e58ab2-6847-4c4c-86b3-1210593c9bc6","kasimSatis":"invoice-95938d2f-8101-4120-aad2-ee6b40516f4c","aralikSatis":"invoice-7c736f88-7f33-4827-bea8-6e1c588aa150","a1":"invoice-4d1be754-c013-4111-81a4-1a0b47e3709f","ocakSatis":"invoice-40284b1e-bf89-46a4-bf16-36f9fdabea88"},"mahsuplar":{"2026-11":20000,"2026-12":4000,"2027-01":10000},"ocakIndirilecek":-6000,"mutabakat":true}
+2.5.2 ön izleme başladı: 200
+(node:9809) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+2.5.2 devir: devir-2026-686cdfc0 [{"year":"2026","cutoff":"2026-12-31","runId":"devir-2026-686cdfc0","at":"2027-02-05T07:00:00.000Z"}]
+b-devirli: /root/destek-ortam/p2/v252-uret/cikti/b-devirli
+rc 0
