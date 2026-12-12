@@ -55,3 +55,6 @@ t252-ud4586-taban 93335e958
 t252-ud4586d-son 4a40408b3
 # t252-ud4586e-son = ud4586e son hali: ajanin yedek dali ucu 3b52f4ddc (claude/ajan-252-ud4586e) + ana oturumun kaynak taramasi izin listesi degisikligi f7beac70c (yama ana yedek dali yedek-ana/d2/ud4586e/ud4586e-son-tyk.patch; yerel, 11.12 13:24 UTC; D BM-UD4586E-TYK)
 t252-ud4586e-son f7beac70c
+# 2.5.3 sınama etiketleri (aynı biçim; 12.12.2026'dan)
+# t253-taban = 2.5.3 Dalga 0 tabanı: v2.5.2 kodu + yalnız belge commit'leri (görev metinleri, CLAUDE.md temizliği; D BM-253-0)
+t253-taban 2b3282a3a
