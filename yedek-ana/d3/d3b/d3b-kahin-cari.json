@@ -1,0 +1,32 @@
+{
+  "ad": "d3b-kahin-cari",
+  "komut": "npm run -s test:kahin-cari",
+  "commit": "42982336dcc2166bb08031dcdb8945a0b7af13da",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 31,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T05:51:52.283Z",
+  "sure_sn": 822.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 33895,
+    "gecen": 33895,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/d3b-kahin-cari.log",
+  "klasor": "/root/destek-ortam/ana-yk/d3a",
+  "ham_cikti_sha256": "a6c39d48642aae405a5fbd7d8b2ae8570f751cc4c2e96b189f5f757717c33479",
+  "ham_cikti_bayt": 670021
+}

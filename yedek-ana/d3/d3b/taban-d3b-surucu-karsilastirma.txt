@@ -1,0 +1,9 @@
+SAYILAR taban-surucu-muhasebe.out {'tests': 25902, 'pass': 24838, 'fail': 328, 'cancelled': 0, 'skipped': 736, 'todo': 0}
+SAYILAR d3b-surucu-muhasebe.out {'tests': 25860, 'pass': 24797, 'fail': 327, 'cancelled': 0, 'skipped': 736, 'todo': 0}
+öz denetim satırı: 482 481 · yalnız A 1 · yalnız B 0
+  yalnız A ('s103-s79-olagan-bag-cari', 'UTC')
+öz denetimi FARKLI senaryo: 0
+"→" satırı: 200 199 · yalnız A 2 · yalnız B 1
+  yalnız A: s103-s79-olagan-bag-cari [UTC] OLAY #21 duzenle (api_yok) → P: taksit kartı bağı programda tek kayıt düzeltmesi olarak yok (S44 = A / S79 = A — bağ düzeltmesi kabul)
+  yalnız A: s103-s79-olagan-bag-cari [UTC] OLAY #25 duzenle (api_yok) → P: taksit kartı bağı programda tek kayıt düzeltmesi olarak yok (S44 = A / S79 = A — bağ düzeltmesi kabul)
+  yalnız B: s176a-b17-acik-iade-devirli [UTC] devir ekstre_satirlar:C2 program 2027-01-01,0,50000,,-50000 · kâhin 2027-01-01,50000,0,,50000,2027-01-01,0,50000,,0,2027-01-01,0,12000,2026-12-05,-12000 · bugün — → K
