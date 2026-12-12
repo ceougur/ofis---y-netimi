@@ -2,7 +2,7 @@
 
 ANA YANIT HAZIR: d75d67423 (05:32 UTC; başlangıç 04:50 UTC — hedef 90 dk içinde)
 
-SÜREN KOŞU: öz test kb1-oz3-utc (commit 411c0b5; 05:40 UTC başladı; yük 7,7 — bir kez beklendi, iki TZ SIRAYLA)
+SÜREN KOŞU: öz test kb1-oz3-ist + G3 kb1-g3-utc (05:52 UTC başladı; kb1-oz3-utc GEÇTİ 21213/21213)
 
 ## İlerleme
 - 04:50 UTC başlangıç; taban t253-taban (2b3282a3a), kâhin klasörünün son commit'i 5f2a549f9 (bakım 40) — doğrulandı.
