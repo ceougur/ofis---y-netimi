@@ -495,7 +495,22 @@ try {
     }
     await page.click(`${bankWin} [data-act="v-other"]`).catch(() => null);
     if (await page.waitForSelector("form.hof-bank-voucher", { timeout: 5000 }).catch(() => null)) {
-      const formText = await visibleText("form.hof-bank-voucher .hof-field");
+      // 2.5.3 H1 (F-7 = A; MM-İ H-1): Gelir / Gider Hesabı kutusu Gelişmiş Seçenekler'den formun ana alanlarına geldi. Açılır listenin SEÇİLMEMİŞ
+      // seçenekleri sayılmaz (Ayarlar adımındaki kuralın aynısı: Diğer Gelir / Diğer Gider listesinde plan §3.11 beyaz listesindeki 646 Kambiyo Kârları ve
+      // 656 Kambiyo Zararları bulunur — Banka Fişi'nin karşı hesabıdır, döviz modülü değildir); kutunun seçili değeri ve bütün öbür görünen metin sayılır.
+      const formText = await page
+        .$$eval("form.hof-bank-voucher .hof-field", nodes =>
+          nodes
+            .filter(node => node.offsetParent !== null)
+            .map(node => {
+              const copy = node.cloneNode(true);
+              const picked = new Map([...node.querySelectorAll("select")].map((select, index) => [index, select.selectedIndex]));
+              copy.querySelectorAll("select").forEach((select, index) => [...select.options].forEach((option, i) => i !== picked.get(index) && option.remove()));
+              return copy.textContent.replace(/\s+/g, " ").trim();
+            })
+            .join(" | "),
+        )
+        .catch(() => "");
       ok(!laterIn(formText).length && !/\b646\b|\b656\b/.test(formText), `Diğer İşlem formunda Kambiyo/Elle Banka Fişi yok${laterIn(formText).length ? `: ${laterIn(formText).join(", ")}` : ""}`);
       await shot("diger-islem-formu");
       await escClose(page);

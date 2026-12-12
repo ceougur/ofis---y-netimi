@@ -2,7 +2,7 @@
 
 ANA YANIT HAZIR: 725eed802 (07:05 UTC) — düzeltme 3ac9059bc + senaryo 8afe4989f + kanıt 725eed802; yedek dalı claude/ajan-253-h1.
 
-SÜREN KOŞU: yok (sıradaki: etkilenen mevcut e2e'lerin güncellenmesi ve koşusu — senaryo-banka-210, senaryo-banka-210-temel).
+SÜREN KOŞU: h1-banka-210 (senaryo-banka-210, güncellenmiş 23b) — başlangıç 07:14 UTC, kanıt docs/kanit/2026-12-12/h1-banka-210.*. senaryo-banka-210-temel GEÇTİ 80/80 (h1-banka-210-temel).
 
 ## Değişen gözlenebilir davranış (önce → sonra)
 - Banka → Hareketler → + Diğer İşlem, İşlem Türü Diğer Gelir → Diğer Gider (klavye ya da fare), Tutar 1.101 → Kaydet:
