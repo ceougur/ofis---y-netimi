@@ -16,6 +16,52 @@ const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz"
 const monthText = ym => (ym ? `${MONTHS[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}` : "");
 const STATES = Object.freeze({ portfolio: "Portföyde", bank: "Tahsilde", endorsed: "Ciro Edildi", bounced: "Karşılıksız", pending: "Ödenmedi" });
 const TABLE_CLASS = Object.freeze({ B: "Budanır", A: "Açık Olan Kalır", D: "Dokunulmaz" });
+/**
+ * 2.5.3 P3a (B 211 (2)): Devir Raporu'nun 'Hareketler' bölümünde (ve 'Listeler'in bağ satırlarında) programın iç tablo adı yerine Türkçe ad (yazım düzeni). Sayılar ve satır sırası
+ * AYNEN (sıra planın tablo sırası). Bilinmeyen tablo iç adıyla değil "Diğer Kayıtlar" diye yazılır; devirde budanan / taşınan her tablonun adı burada olmalı (test/devir-p3a-rapor-253).
+ */
+export const TABLE_NAMES = Object.freeze({
+  payments: "Kayıt Tahsilatları",
+  cash_entries: "Kasa Hareketleri",
+  account_entries: "Cari Hareketleri",
+  stock_moves: "Stok Hareketleri",
+  plan_entries: "Taksit Ödemeleri",
+  plan_imports: "Taksit Yüklemeleri",
+  fin_events: "Banka Hareketleri",
+  bank_lines: "Banka Hareketi Satırları",
+  vat_offsets: "KDV Mahsupları",
+  invoice_offsets: "Fatura Mahsupları",
+  invoices: "Faturalar",
+  invoice_lines: "Fatura Satırları",
+  ledger_vouchers: "Muhasebe Fişleri",
+  ledger_voucher_lines: "Muhasebe Fişi Satırları",
+  vat_openings: "KDV Açılışları",
+  payment_openings: "Kayıt Tahsilatı Açılışları",
+  vat_invoice_openings: "KDV Özeti Açılışları",
+  ledger_snapshots: "Dönem Kilidi Defter Satırları",
+  ledger_snapshot_runs: "Dönem Kilidi Kayıtları",
+  ledger_valuation_cards: "Dönem Kilidi Stok Değerlemeleri",
+  pos_sales: "POS Tahsilatları",
+  pos_items: "POS Valör Kalemleri",
+  bank_plans: "Planlı Banka İşlemleri",
+  bank_jobs: "Banka İş Listesi",
+  trash: "Silinenler",
+  cheques: "Çek / Senetler",
+  cheque_events: "Çek / Senet Hareketleri",
+  cheque_collections: "Çek / Senet Tahsil Kayıtları",
+  doubtful_receivables: "Şüpheli Alacaklar",
+  doubtful_provisions: "Şüpheli Alacak Karşılıkları",
+  plans: "Taksit Kartları",
+  plan_items: "Taksitler",
+  users: "Kullanıcılar",
+  roles: "Roller",
+  sessions: "Oturumlar",
+  mobile_access: "Mobil Erişim",
+  mobile_codes: "Mobil Bağlantı Kodları",
+  mobile_devices: "Mobil Cihazlar",
+  mobile_sessions: "Mobil Oturumlar",
+});
+export const tableName = table => TABLE_NAMES[table] || "Diğer Kayıtlar";
 
 /** Rapor tablosunun kolonları (ekran = PDF = Excel). */
 export const REPORT_HEADERS = Object.freeze(["Bölüm", "Kod", "Ad", "Arşiv (Kesim Günü)", "Yeni Yıl (Açılış Günü)", "Fark"]);
@@ -54,6 +100,56 @@ export function plannedOpenings(plan) {
   return out;
 }
 
+/** Bir nedenin / uyarının rapor satırları ([Kod, Ad]) — dört alan ayrı satırlarda (Ne Oldu, Neden, Ne Yapmalı, Nereye) + varsa tam liste. Ön denetimin ve (2.5.3 P3a) devri sonradan
+ *  durduran nedenin AYNI biçimi (iletiler.mjs cümleleri aynen; iç kod yazılmaz). */
+function reasonLines(item) {
+  const lines = [
+    [item.baslik, `Ne Oldu: ${item.neOldu}`],
+    [item.baslik, `${item.seviye === "uyarir" ? "Neden Önemli" : "Neden Duruyor"}: ${item.neden}${item.guvence ? ` ${item.guvence}` : ""}`],
+    [item.baslik, `Ne Yapmalı: ${(item.neYapmali || []).map((step, index) => `(${index + 1}) ${step}`).join(" ")}`],
+    [item.baslik, `Nereye: ${item.nereye?.ekran || "Yıl Sonu Devri"}`],
+  ];
+  // 2.5.2 D4a TUR 9 (BM-D4A8-3 (3)): kısaltılmış listenin tamamı (ör. KDV mahsubu yapılmamış 49 ay) — ekranda madde kısa, raporda eksiksiz.
+  if (item.tamListe) lines.push([item.baslik, `Ayrıntı: ${item.tamListe}`]);
+  // Dört alanı olmayan ileti (eski / beklenmeyen hata): birleşik cümlesi tek satırda (boş "Ne Oldu: undefined" yazılmaz).
+  if (!item.neOldu && !item.neden && !(item.neYapmali || []).length) return [[item.baslik || "Devri Durduran Neden", item.metin || item.message || "Devir durdu."]];
+  return lines;
+}
+
+const STOP_SECTION = "Devri Durduran Nedenler";
+const stopSummaryText = n => (n ? `${count(n)} neden (${STOP_SECTION} bölümünde)` : "Yok");
+
+/**
+ * 2.5.3 P3a (B 211 (1); DEVİR NEDEN DURDU — kullanıcı 27.11.2026 11:39): ön denetimden geçip SONRADAN duran devir (Denetle ya da Devri Başlat — son denetim 'Devir Denetimi Tutmadı', disk,
+ * yedek …) için ön izlemenin Devir Raporu: durduran nedenler 'Devri Durduran Nedenler' bölümüne ön denetiminkiyle AYNI satır biçiminde eklenir; Özet'in ve başlık kutusunun 'Devri Durduran
+ * Neden' alanı bunları da sayar ('Yok' kalmaz); alt başlığa 'Devir Durdu'. Tutar satırları (Hesaplar, Kapanış, Modüller, Bekleyen POS, Hareketler, Listeler) DOKUNULMADAN aynen kalır.
+ * rapor: devirReport() çıktısı (metne çevrilip geri okunmuş); nedenler: dört alanlı iletiler. Dönüş YENİ nesne (girdi değişmez). Neden yoksa girdi aynen döner.
+ */
+export function withStopReasons(rapor, nedenler = []) {
+  const list = (Array.isArray(nedenler) ? nedenler : []).filter(item => item && typeof item === "object");
+  if (!rapor || !Array.isArray(rapor.rows) || !list.length) return rapor;
+  const width = (rapor.headers || REPORT_HEADERS).length;
+  const pad = cells => [...cells, ...Array(Math.max(0, width - cells.length)).fill("")];
+  const isStop = row => row[0] === STOP_SECTION;
+  const existing = rapor.rows.filter(row => isStop(row) && String(row[2] ?? "").startsWith("Ne Oldu: ")).length;
+  const added = list.flatMap(reasonLines).map(([kod, ad]) => pad([STOP_SECTION, kod, ad]));
+  const total = existing + list.length;
+  // 'Yok' satırı nedenlerle değişir; yoksa nedenler bölümün son satırından sonra (bölüm yoksa — beklenmez — sona) girer.
+  const lastStop = rapor.rows.reduce((last, row, index) => (isStop(row) ? index : last), -1);
+  const rows = [];
+  rapor.rows.forEach((row, index) => {
+    if (isStop(row) && row[1] === "Yok") rows.push(...added);
+    else rows.push(row[0] === "Özet" && row[1] === "Devri Durduran Neden" ? [row[0], row[1], stopSummaryText(total), ...row.slice(3)] : row);
+    if (index === lastStop && !(isStop(row) && row[1] === "Yok")) rows.push(...added);
+  });
+  if (lastStop < 0) rows.push(...added);
+  const removedYok = rapor.rows.some(row => isStop(row) && row[1] === "Yok") ? 1 : 0;
+  const sections = (rapor.sections || []).map(section => (section.kod === "durduranlar" ? { ...section, satirSayisi: section.satirSayisi - removedYok + added.length } : section));
+  const summary = (rapor.summary || []).map(([label, value]) => (label === "Devri Durduran Neden" ? [label, count(total)] : [label, value]));
+  const subtitle = rapor.subtitle && !rapor.subtitle.endsWith(" · Devir Durdu") ? `${rapor.subtitle} · Devir Durdu` : rapor.subtitle;
+  return { ...rapor, subtitle, rows, sections, summary };
+}
+
 /**
  * Devir Raporu. plan: buildDevirPlan(); preflight: devirPreflight() (UYARIR listesi rapora yazılır); options: { companyLabel, partyName: (kimlik) → ad, measured: Map(hesap|alt|cari → kuruş) — D4 }.
  * Dönüş: { title, subtitle, headers, types, rows (metin), footers, summary, sections: [{ kod, ad, satirSayisi }] } — lib/report-files.mjs reportPdf / reportXlsx biçimi.
@@ -86,14 +182,7 @@ export function devirReport(plan, preflight = null, { companyLabel = "", measure
   const reasons = (kod, ad, list, none) => {
     open(kod, ad);
     if (!list.length) return textRow("Yok", none);
-    for (const item of list) {
-      textRow(item.baslik, `Ne Oldu: ${item.neOldu}`);
-      textRow(item.baslik, `${item.seviye === "uyarir" ? "Neden Önemli" : "Neden Duruyor"}: ${item.neden}${item.guvence ? ` ${item.guvence}` : ""}`);
-      textRow(item.baslik, `Ne Yapmalı: ${(item.neYapmali || []).map((step, index) => `(${index + 1}) ${step}`).join(" ")}`);
-      textRow(item.baslik, `Nereye: ${item.nereye?.ekran || "Yıl Sonu Devri"}`);
-      // 2.5.2 D4a TUR 9 (BM-D4A8-3 (3)): kısaltılmış listenin tamamı (ör. KDV mahsubu yapılmamış 49 ay) — ekranda madde kısa, raporda eksiksiz.
-      if (item.tamListe) textRow(item.baslik, `Ayrıntı: ${item.tamListe}`);
-    }
+    for (const item of list) for (const [label, text] of reasonLines(item)) textRow(label, text);
   };
   // D3 tur 4 — uzman görüşü (6) → BAŞ MİMAR KARARI 27.11: raporun BAŞINDA ön izlemeyi hazırlayan, aktarılan kalem sayıları ve uyarılar / istisnalar. Ekran = PDF = Excel: "Özet" bölümünün
   // satırları (PDF'te hücre sarılır, kesilmez — özet kutularında uzun değer kesilirdi); kısa olanlar ayrıca başlık kutularında (summary).
@@ -110,7 +199,7 @@ export function devirReport(plan, preflight = null, { companyLabel = "", measure
     const local = new Date(at.getTime() - at.getTimezoneOffset() * 60_000).toISOString();
     return `${dayText(local.slice(0, 10))} saat ${local.slice(11, 16)}`; // "saat": Excel üreticisi tarih-saat metnini tarih hücresine çevirmesin (ekran = PDF = Excel aynı metin)
   })() : "";
-  const stopText = stopCount ? `${count(stopCount)} neden (Devri Durduran Nedenler bölümünde)` : "Yok";
+  const stopText = stopSummaryText(stopCount);
   const warnText = warnCount ? `${count(warnCount)} uyarı (Uyarılar bölümünde)` : "Yok";
   const head = [
     ["Ön İzlemeyi Hazırlayan", preparedBy || "Bilinmiyor"],
@@ -130,7 +219,7 @@ export function devirReport(plan, preflight = null, { companyLabel = "", measure
   ];
   open("ozet", "Özet");
   for (const [label, value] of head) textRow(label, value);
-  reasons("durduranlar", "Devri Durduran Nedenler", preflight?.durdurur || [], "Devri durduran neden yok.");
+  reasons("durduranlar", STOP_SECTION, preflight?.durdurur || [], "Devri durduran neden yok.");
   reasons("uyarilar", "Uyarılar", preflight?.uyarir || [], "Uyarı yok.");
   const planned = plannedOpenings(plan);
   const opening = measured || planned;
@@ -226,14 +315,14 @@ export function devirReport(plan, preflight = null, { companyLabel = "", measure
   let gt = 0;
   for (const item of plan.newYear.budama) {
     if (item.sinif === "D") continue;
-    row(item.table, `${TABLE_CLASS[item.sinif] || item.sinif} — Devir Öncesi ${count(item.toplam)}`, item.kOncesi, item.kSonrasi, item.toplam - item.kOncesi - item.kSonrasi, false);
+    row(tableName(item.table), `${TABLE_CLASS[item.sinif] || item.sinif} — Devir Öncesi ${count(item.toplam)}`, item.kOncesi, item.kSonrasi, item.toplam - item.kOncesi - item.kSonrasi, false);
     le += item.kOncesi;
     gt += item.kSonrasi;
   }
   row("TOPLAM", "Kesim Günü ve Öncesi / Sonrası", le, gt, 0, false);
   // 5. Listeler: arşiv başvurusuna çevrilen bağlar, taşınan şablonlar, eksi stoklu ürünler (ön denetimin maddeleri D3 tur 3'ten beri en başta, kendi iki başlığında).
   open("listeler", "Listeler");
-  for (const link of plan.newYear.baglar) textRow(link.tur === "arsiv-basvurusu" ? "Bağı Arşiv Başvurusuna Çevrilen Ödeme" : "Bağı Açık Kaleme Yönelen Ödeme", `${link.tablo} ${link.satir} (${dayText(link.tarih)}) → ${link.tur === "arsiv-basvurusu" ? `${link.arsiv.yil} Arşivi ${link.arsiv.no} (${dayText(link.arsiv.tarih)})` : link.yeniHedef}`);
+  for (const link of plan.newYear.baglar) textRow(link.tur === "arsiv-basvurusu" ? "Bağı Arşiv Başvurusuna Çevrilen Ödeme" : "Bağı Açık Kaleme Yönelen Ödeme", `${tableName(link.tablo)} ${link.satir} (${dayText(link.tarih)}) → ${link.tur === "arsiv-basvurusu" ? `${link.arsiv.yil} Arşivi ${link.arsiv.no} (${dayText(link.arsiv.tarih)})` : link.yeniHedef}`);
   for (const item of plan.newYear.sablonlar) textRow("Taşınan Tekrarlayan Fatura Şablonu", `${item.sablonNo || item.sablon} — sonraki ${dayText(item.sonrakiTarih)}`);
   for (const item of plan.newYear.stok.filter(stock => stock.eksi)) textRow("Eksi Stokla Devreden Ürün", `${item.ad}: ${String(item.miktar).replace(".", ",")} ${item.birim} (değer 0)`);
   textRow("Bilgi", "590 Dönem Net Kârı / 591 Dönem Net Zararı vergi öncesi dönem sonucudur; vergi karşılığı ve kâr dağıtımı mali müşavirin işidir.");
