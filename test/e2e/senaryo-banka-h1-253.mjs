@@ -20,7 +20,24 @@
 //  H  Görünürlük: Gelişmiş Seçenekler KAPALIYKEN kutu görünür (hesaplanmış stil + kapalı details'in içinde değil); ipucu yalnız Diğer Gider'de;
 //     Kart Borcu / Kredi / Masraf türlerinde kutu yok; kutu komşusuyla aynı yazı ailesi / punto / yükseklik / çerçeve (ders 57).
 //  K  Kasa (komşu): "− Ödeme" ve "+ Tahsilat" formlarında hesap kutusu ve İşlem Türü seçicisi YOK (hata yolu yok).
-// Eski kodda (t253-d3c) A, B, E, F, G, H kırmızıdır; DEPO=<eski kopya> ile koşulur. H1_EKRAN=<klasör> verilirse masaüstü ve 390 px ekran görüntüleri yazılır.
+//
+// 2.5.3 H1b (dar kontrol H1-DK-1 ORTA; S-H1DK2-1 = A kullanıcı kararı 12.12.2026 "önerini uygula"; H1-DK-3): Banka Ayarları EKRANDAN değişince
+// SAYFA YENİLENMEDEN açılan formlar ayardaki hesabı kurar (önbellek önceden DOLU — form ayardan önce bir kez açılır; yoksa adım hatayı göremez);
+// Gerçekleştir formunda planın kayıtlı hesabı yazıyla görünür ("Hesap: <kod> · <hesap planındaki adı>"), deftere o hesap gider. Beklenen kural metninden
+// (K-12: varsayılan 659 / 649, ayarda değiştirilmişse ayardaki; S-H1DK2-1 = A: plan kendi hesabını taşır, değişmez); hesap adları Tekdüzen Hesap Planı'ndan.
+//  Ia Ayar ekrandan Diğer Gider 770 / Diğer Gelir 642 → yenilemeden + Diğer İşlem: Gelir 642, Gider (klavye) 770, defter 770. "Önbelleği yalnız sayfa
+//     yenilemede boşaltan" kod 649 / 659 ile, "yalnız Gider kutusunu tazeleyen" kod Gelir 649 ile, "659'u sabit yazan" kod 659 ile kırmızı.
+//  Ie Aynı kayıtta Banka Masrafları 653, Faiz Geliri 649 → Masraf ve Faiz formunun Gelişmiş notu yenilemeden 653 / 649 (eski not 770 / 642).
+//  Ib Ayarlar ekrandan sıfırlanır (önbellek 770 / 642 ile DOLU) → yenilemeden Gelir 649, Gider 659, defter 659: sıfırlamada boşaltmayan kod 642 / 770.
+//  Id + Planlı İşlem'de Ia'nın aynısı → Planla → Gerçekleştir: satır "Hesap: 770 · Genel Yönetim Giderleri", defter 770.
+//  Ic Aynı kullanıcı İKİ sekme: sekme 1'de form bir kez açılır; sekme 2'de Diğer Gider 770 kaydedilir; sekme 1 yenilemeden 770, defter 770. "Yalnız aynı
+//     sekmeyi düzelten" kod 659 ile kırmızı.
+//  If Plan kendi hesabıyla (ayar 659 / 649 iken): elle 653 seçilmiş AYLIK Diğer Gider planı → Gerçekleştir'de "Hesap: 653 · Komisyon Giderleri", defter B 653,
+//     sonraki dönemin planı yine 653; elle 642 seçilmiş Diğer Gelir planı → "Hesap: 642 · Faiz Gelirleri", defter A 642; Masraf planında satır YOK. "Gerçekleştir'de
+//     ayardaki varsayılanı gösteren" kod 659 / 649 ile, "her planda satır gösteren" kod Masraf planında kırmızı. F adımı 659 planında "Hesap: 659 · …".
+//     AYIRT EDEMEDİĞİ: satır ile defter ayrı kaynaktan (satır planın yükünden, defter sunucudan) — satırın yanlış yazılıp defterin doğru olduğu kod If'de kırmızı;
+//     ikisinin birlikte yanlış olması sunucu değişikliği ister (sunucu bu turda değişmez).
+// Eski kodda (t253-d3c) A, B, E, F, G, H kırmızıdır (t253-d3e'de H1 var: Ia, Ib, Ic, Id, Ie, If ve F'nin satırı kırmızı); DEPO=<eski kopya> ile koşulur. H1_EKRAN=<klasör> verilirse masaüstü ve 390 px ekran görüntüleri yazılır.
 // Çıkış: "N geçti, M kaldı".
 import { mkdtempSync, mkdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -74,6 +91,18 @@ const planPayload = description => {
     handle.close();
   }
 };
+
+// Planın satırı (sonraki dönem: tarih ve yük).
+const planRow = description => {
+  const handle = db();
+  try {
+    const row = handle.prepare("SELECT id, status, planned_date AS date, payload_json AS payload FROM bank_plans WHERE description = ?").get(description);
+    return row ? { id: row.id, status: row.status, date: row.date, payload: JSON.parse(row.payload || "{}") } : null;
+  } finally {
+    handle.close();
+  }
+};
+const storedGl = async () => (await must("ayar oku", api.get("/api/workspace/bank/settings"))).values.gl;
 
 const browser = await chromium.launch();
 const context = await browser.newContext({ viewport: { width: 1360, height: 900 }, locale: "tr-TR" });
@@ -198,6 +227,81 @@ const hintText = () =>
     const style = getComputedStyle(small);
     return { text: small.textContent.trim(), shown: !small.hidden && style.display !== "none" && small.getBoundingClientRect().height > 0 };
   }).catch(() => ({ text: "", shown: false }));
+// 2.5.3 H1b: Gerçekleştir formu — planın hesap satırı (metin, görünür mü, düzenlenebilir denetim var mı) ve komşu satırın (planın özeti) hesaplanmış stili (ders 57).
+const runInfo = () =>
+  page.$eval(top, node => {
+    const line = node.querySelector("[data-plan-gl]");
+    const lead = [...node.querySelectorAll(".hof-modal-text")].find(item => item !== line) || null;
+    const pick = el => {
+      const s = getComputedStyle(el);
+      return { family: s.fontFamily, size: s.fontSize, color: s.color, weight: s.fontWeight, lineHeight: s.lineHeight };
+    };
+    return { line: line ? line.textContent.trim() : "", shown: Boolean(line && line.getBoundingClientRect().height > 0 && getComputedStyle(line).display !== "none"), editable: Boolean(line && line.querySelector("input, select, textarea, [contenteditable]")), inForm: Boolean(line && line.closest("form")), look: line ? pick(line) : null, lead: lead ? pick(lead) : null };
+  }).catch(() => ({ line: "", shown: false, editable: false, inForm: false, look: null, lead: null }));
+const submitRun = async () => {
+  await page.click(`${top} form button[type="submit"]`);
+  await page.waitForFunction(() => !document.querySelector(".hof-modal-backdrop.is-visible form [name='date']") || document.querySelectorAll(".hof-modal-backdrop.is-visible").length === 1, null, { timeout: 10000 });
+  await sleep(800);
+};
+const openRun = async planId => {
+  await page.waitForSelector(`${bankWin} [data-act="plan-run"][data-plan="${planId}"]`, { timeout: 10000 });
+  await page.click(`${bankWin} [data-act="plan-run"][data-plan="${planId}"]`);
+  await page.waitForSelector(`${top} form [name="date"]`);
+  await sleep(300);
+};
+// + Planlı İşlem (ekrandan): tür fareyle, hesap elle (verildiyse), tekrar, tutar, açıklama → Planla.
+const makePlan = async ({ type, gl = "", repeat = "none", amount, description }) => {
+  await openBank();
+  await page.click(`${bankWin} [data-act="plan-new"]`);
+  await page.waitForSelector(`${F} [name="type"]`);
+  await sleep(300);
+  await typeByMouse(type);
+  if (gl) await pickGl(gl);
+  await page.selectOption(`${F} [name="accountId"]`, ziraat.id);
+  await page.selectOption(`${F} [name="repeat"]`, repeat);
+  await page.fill(`${F} [name="plannedDate"]`, TODAY);
+  await page.fill(`${F} [name="amount"]`, amount);
+  await page.fill(`${F} [name="description"]`, description);
+  await sleep(150);
+  await page.click(`${F} button[type="submit"]`);
+  await page.waitForSelector(F, { state: "detached", timeout: 10000 });
+  await sleep(300);
+  return { body: lastBody(), plan: planRow(description) };
+};
+const glNote = () => page.$eval(`${F} [data-gl-note]`, node => node.textContent.trim()).catch(() => "");
+const openForm = async act => {
+  await openBank();
+  await page.click(`${bankWin} [data-act="${act}"]`);
+  await page.waitForSelector(`${F} [name="amount"]`);
+  await sleep(300);
+};
+// Banka Ayarları → (Gelişmiş Ayarları Göster) → Hesap Eşlemeleri EKRANDAN → Ayarları Kaydet; sunucunun yanıtı okunur (ders 3). target: sekme (page).
+const settingsTab = async target => {
+  if (!(await target.$(bankWin))) {
+    await target.click('#hof-sidecard [data-action="bank"]');
+    await target.waitForSelector(`${bankWin} .hof-bank-tabs`);
+  }
+  await target.click(`${bankWin} .hof-bank-tabs [data-tab="settings"]`);
+  await target.waitForSelector(`${bankWin} [data-set="gl.otherExpense"]`, { state: "attached" });
+  if (!(await target.$eval(`${bankWin} [data-set="gl.otherExpense"]`, node => node.offsetParent !== null))) await target.click(`${bankWin} [data-act="advanced"]`);
+  await target.waitForSelector(`${bankWin} [data-set="gl.otherExpense"]`, { state: "visible" });
+};
+const saveSettingsUi = async (target, values) => {
+  await settingsTab(target);
+  for (const [key, value] of Object.entries(values)) await target.selectOption(`${bankWin} [data-set="gl.${key}"]`, value);
+  const [res] = await Promise.all([target.waitForResponse(r => r.request().method() === "PUT" && new URL(r.url()).pathname === "/api/workspace/bank/settings"), target.click(`${bankWin} [data-act="save-settings"]`)]);
+  await sleep(400);
+  return res.status();
+};
+const resetSettingsUi = async () => {
+  await settingsTab(page);
+  await page.click(`${bankWin} [data-act="reset-all"]`);
+  const yes = page.locator(modal, { hasText: "Tümünü Varsayılanlara Dön" }).locator('[data-answer="yes"]');
+  await yes.last().waitFor({ timeout: 5000 });
+  const [res] = await Promise.all([page.waitForResponse(r => r.request().method() === "POST" && new URL(r.url()).pathname === "/api/workspace/bank/settings/reset"), yes.last().click()]);
+  await sleep(400);
+  return res.status();
+};
 
 try {
   await installPageClock(page, app.config.now);
@@ -337,9 +441,10 @@ try {
     await page.waitForSelector(`${bankWin} [data-act="plan-run"][data-plan="${plan.id}"]`, { timeout: 10000 });
     await page.click(`${bankWin} [data-act="plan-run"][data-plan="${plan.id}"]`);
     await page.waitForSelector(`${top} form [name="date"]`);
-    await page.click(`${top} form button[type="submit"]`);
-    await page.waitForFunction(() => !document.querySelector(".hof-modal-backdrop.is-visible form [name='date']") || document.querySelectorAll(".hof-modal-backdrop.is-visible").length === 1, null, { timeout: 10000 });
-    await sleep(800);
+    await sleep(200);
+    const lineF = await runInfo();
+    ok(lineF.line === "Hesap: 659 · Diğer Olağan Gider ve Zararlar", `F Gerçekleştir formunda planın hesabı: "${lineF.line || "satır yok"}" (beklenen "Hesap: 659 · Diğer Olağan Gider ve Zararlar")`);
+    await submitRun();
     expectGl("F Gerçekleştir", "H1-F plan", lastBody(), { role: "expense", gl: "659", side: "D", minor: 550_100 });
   }
 
@@ -389,6 +494,175 @@ try {
   body = await fillAndSave({ amount: "7.702", description: "H1-E gelir" });
   expectGl("E gelir", "H1-E gelir", body, { role: "income", gl: "642", side: "C", minor: 770_200 });
   await must("ayar geri", api.put("/api/workspace/bank/settings", { values: { gl: { otherExpense: "659", otherIncome: "649" } } }));
+
+  console.log("I) 2.5.3 H1b — ayar EKRANDAN değişir, SAYFA YENİLENMEDEN açılan formlar ayardaki hesabı kurar (önbellek önceden dolu)");
+  await page.reload({ waitUntil: "load" });
+  await page.waitForSelector("#hof-sidecard", { timeout: 60000 });
+  // Önbellek DOLAR: formlar ayardan önce bir kez açılır (ayar 659 / 649, Masraf 770, Faiz Geliri 642).
+  await openOther();
+  const preIn = await glValue();
+  await typeByMouse("other_out");
+  const preOut = await glValue();
+  await close();
+  await openForm("v-fee");
+  const preFee = await glNote();
+  await close();
+  await openForm("v-interest");
+  const preInterest = await glNote();
+  await close();
+  ok(preIn === "649" && preOut === "659" && preFee.startsWith("Hesap: 770 · ") && preInterest.startsWith("Hesap: 642 · "), `ön koşul (önbellek dolu): Gelir ${preIn}, Gider ${preOut}; Masraf notu "${preFee}"; Faiz notu "${preInterest.slice(0, 40)}"`);
+  const statusA = await saveSettingsUi(page, { otherExpense: "770", otherIncome: "642", fee: "653", interestIncome: "649" });
+  const glA = await storedGl();
+  ok(statusA === 200 && glA.otherExpense === "770" && glA.otherIncome === "642" && glA.fee === "653" && glA.interestIncome === "649", `ekrandan Ayarları Kaydet ${statusA}: sunucuda Diğer Gider ${glA.otherExpense}, Diğer Gelir ${glA.otherIncome}, Banka Masrafları ${glA.fee}, Faiz Geliri ${glA.interestIncome}`);
+  await shot("h1b-ayar-kaydedildi");
+  console.log("  Ie) Masraf / Faiz formunun Gelişmiş notu (yenilemeden)");
+  await openForm("v-fee");
+  const feeNote = await glNote();
+  ok(feeNote.startsWith("Hesap: 653 · Komisyon Giderleri"), `Masraf formu Gelişmiş notu: "${feeNote}" (beklenen "Hesap: 653 · Komisyon Giderleri …")`);
+  await close();
+  await openForm("v-interest");
+  const interestNote = await glNote();
+  ok(interestNote.startsWith("Hesap: 649 · Diğer Olağan Gelir ve Kârlar"), `Faiz formu Gelişmiş notu: "${interestNote.slice(0, 80)}" (beklenen "Hesap: 649 · Diğer Olağan Gelir ve Kârlar …")`);
+  await close();
+  console.log("  Ia) + Diğer İşlem (yenilemeden): Gelir 642; klavyeyle Diğer Gider → 770; Kaydet → defter 770");
+  await openOther();
+  ok((await glValue()) === "642", `Ia: açılış Diğer Gelir kutusu ayardaki 642 (${await glValue()})`);
+  await typeByKeyboard("other_out");
+  ok((await glValue()) === "770", `Ia: klavyeyle Gelir → Gider kutusu ayardaki 770 (${await glValue()})`);
+  await shot("h1b-ayardan-sonra-diger-gider");
+  body = await fillAndSave({ amount: "8.101", description: "H1b-Ia" });
+  expectGl("Ia", "H1b-Ia", body, { role: "expense", gl: "770", side: "D", minor: 810_100 });
+
+  console.log("  Ib) Ayarlar ekrandan sıfırlanır (önbellek 770 / 642 ile dolu) → yenilemeden Gelir 649, Gider 659, defter 659");
+  await openOther();
+  const refill = await glValue();
+  await close();
+  ok(refill === "642", `ön koşul: kayıttan sonra açılan form önbelleği yeniden doldurdu (Gelir ${refill})`);
+  const statusB = await resetSettingsUi();
+  const glB = await storedGl();
+  ok(statusB === 200 && glB.otherExpense === "659" && glB.otherIncome === "649", `Tümünü Varsayılanlara Dön ${statusB}: sunucuda Diğer Gider ${glB.otherExpense}, Diğer Gelir ${glB.otherIncome}`);
+  await openOther();
+  ok((await glValue()) === "649", `Ib: açılış Diğer Gelir kutusu 649 (${await glValue()})`);
+  await typeByMouse("other_out");
+  ok((await glValue()) === "659", `Ib: Gelir → Gider kutusu 659 (${await glValue()})`);
+  body = await fillAndSave({ amount: "8.201", description: "H1b-Ib" });
+  expectGl("Ib", "H1b-Ib", body, { role: "expense", gl: "659", side: "D", minor: 820_100 });
+
+  console.log("  Id) + Planlı İşlem (yenilemeden): ayar 770 / 642 → Gelir 642, Gider 770 → Planla → Gerçekleştir 'Hesap: 770 · Genel Yönetim Giderleri', defter 770");
+  await openBank();
+  await page.click(`${bankWin} [data-act="plan-new"]`);
+  await page.waitForSelector(`${F} [name="type"]`);
+  await sleep(300);
+  await typeByMouse("other_in");
+  const prePlan = await glValue();
+  await close();
+  ok(prePlan === "649", `ön koşul: plan formu önbelleği doldurdu (Gelir ${prePlan})`);
+  const statusD = await saveSettingsUi(page, { otherExpense: "770", otherIncome: "642" });
+  ok(statusD === 200, `ekrandan Ayarları Kaydet ${statusD}`);
+  await openBank();
+  await page.click(`${bankWin} [data-act="plan-new"]`);
+  await page.waitForSelector(`${F} [name="type"]`);
+  await sleep(300);
+  await typeByMouse("other_in");
+  ok((await glValue()) === "642", `Id: plan formu Diğer Gelir 642 (${await glValue()})`);
+  await typeByKeyboard("other_out");
+  ok((await glValue()) === "770", `Id: plan formu Gelir → Gider 770 (${await glValue()})`);
+  await page.selectOption(`${F} [name="accountId"]`, ziraat.id);
+  await page.fill(`${F} [name="plannedDate"]`, TODAY);
+  await page.fill(`${F} [name="amount"]`, "8.401");
+  await page.fill(`${F} [name="description"]`, "H1b-Id plan");
+  await page.click(`${F} button[type="submit"]`);
+  await page.waitForSelector(F, { state: "detached", timeout: 10000 });
+  await sleep(300);
+  const planD = planRow("H1b-Id plan");
+  ok(planD && planD.payload.gl === "770", `Id plan kaydı: hesap ${planD?.payload?.gl ?? "—"} (beklenen 770) · istek gövdesi gl=${lastBody()?.body?.gl ?? "—"}`);
+  if (planD) {
+    await openRun(planD.id);
+    const lineD = await runInfo();
+    ok(lineD.line === "Hesap: 770 · Genel Yönetim Giderleri", `Id Gerçekleştir formunda: "${lineD.line || "satır yok"}" (beklenen "Hesap: 770 · Genel Yönetim Giderleri")`);
+    await submitRun();
+    expectGl("Id Gerçekleştir", "H1b-Id plan", lastBody(), { role: "expense", gl: "770", side: "D", minor: 840_100 });
+  }
+  await must("ayar geri", api.put("/api/workspace/bank/settings", { values: { gl: { otherExpense: "659", otherIncome: "649" } } }));
+  await sleep(800);
+
+  console.log("  Ic) Aynı kullanıcı iki sekme: sekme 2'de Diğer Gider 770 kaydedilir; sekme 1 yenilemeden 770, defter 770");
+  await openOther();
+  await typeByMouse("other_out");
+  const preTab = await glValue();
+  await close();
+  ok(preTab === "659", `ön koşul: sekme 1'de form bir kez açıldı (Gider ${preTab})`);
+  const page2 = await context.newPage();
+  page2.setDefaultTimeout(15000);
+  page2.on("pageerror", error => errors.push(`sekme 2: ${error.message}`));
+  await installPageClock(page2, app.config.now);
+  await page2.goto(`${BASE}/`);
+  if (await page2.waitForSelector("#hof-auth input[name=username]", { timeout: 3000 }).then(() => true, () => false)) {
+    await page2.fill("#hof-auth input[name=username]", "admin");
+    await page2.fill("#hof-auth input[name=password]", PASS);
+    await Promise.all([page2.waitForEvent("load"), page2.click('#hof-auth button[type="submit"]')]);
+  }
+  await page2.waitForSelector("#hof-sidecard", { timeout: 60000 });
+  await sleep(1000);
+  // Sekme 1: banka türlü canlı ANLIK DURUM olayının gelişi beklenir (kullanıcının sekmeye dönmesi) — form ancak ondan sonra açılır.
+  await page.evaluate(() => {
+    window.__h1bBank = new Promise(resolve => window.HOF.on("live:overview.changed", detail => (!detail?.kinds || detail.kinds.includes("bank")) && resolve(detail?.kinds || ["?"])));
+  });
+  const statusC = await saveSettingsUi(page2, { otherExpense: "770" });
+  const glC = await storedGl();
+  ok(statusC === 200 && glC.otherExpense === "770", `sekme 2 ekrandan Ayarları Kaydet ${statusC}: sunucuda Diğer Gider ${glC.otherExpense}`);
+  const arrived = await page.evaluate(() => Promise.race([window.__h1bBank, new Promise(resolve => setTimeout(() => resolve(null), 10000))]));
+  ok(Array.isArray(arrived), `sekme 1'e canlı olay geldi (${arrived ? arrived.join(", ") : "gelmedi"})`);
+  await page.bringToFront();
+  await openOther();
+  await typeByMouse("other_out");
+  ok((await glValue()) === "770", `Ic: sekme 1 (yenilemeden) Gelir → Gider kutusu 770 (${await glValue()})`);
+  body = await fillAndSave({ amount: "8.301", description: "H1b-Ic" });
+  expectGl("Ic", "H1b-Ic", body, { role: "expense", gl: "770", side: "D", minor: 830_100 });
+  await page2.close();
+  await must("ayar geri", api.put("/api/workspace/bank/settings", { values: { gl: { otherExpense: "659", otherIncome: "649" } } }));
+  await sleep(800);
+
+  console.log("  If) Plan kendi hesabıyla (ayar 659 / 649): 653 aylık Diğer Gider, 642 Diğer Gelir; Masraf planında satır yok");
+  const p653 = await makePlan({ type: "other_out", gl: "653", repeat: "monthly", amount: "2.500", description: "H1b-If 653" });
+  ok(p653.plan && p653.plan.payload.gl === "653" && p653.plan.date === TODAY, `If ön koşul: aylık plan yükü gl=${p653.plan?.payload?.gl ?? "—"}, tarih ${p653.plan?.date ?? "—"} · istek gövdesi gl=${p653.body?.body?.gl ?? "—"}`);
+  if (p653.plan) {
+    await openRun(p653.plan.id);
+    const line653 = await runInfo();
+    ok(line653.line === "Hesap: 653 · Komisyon Giderleri" && line653.shown && !line653.editable && !line653.inForm, `If Gerçekleştir formunda: "${line653.line || "satır yok"}" (beklenen "Hesap: 653 · Komisyon Giderleri"; görünür ${line653.shown}, düzenlenebilir ${line653.editable}, formun içinde ${line653.inForm})`);
+    ok(line653.look && line653.lead && line653.look.family === line653.lead.family && line653.look.size === line653.lead.size && line653.look.color === line653.lead.color && line653.look.weight === line653.lead.weight, `ders 57: hesap satırı ↔ planın özeti: ${JSON.stringify(line653.look)} · ${JSON.stringify(line653.lead)}`);
+    await shot("h1b-gerceklestir-masaustu");
+    if (SHOTS) {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await sleep(300);
+      await shot("h1b-gerceklestir-390");
+      await page.setViewportSize({ width: 1360, height: 900 });
+      await sleep(300);
+    }
+    await submitRun();
+    expectGl("If 653 Gerçekleştir", "H1b-If 653", lastBody(), { role: "expense", gl: "653", side: "D", minor: 250_000 });
+    const next653 = planRow("H1b-If 653");
+    ok(next653 && next653.status === "planned" && next653.date === "2026-04-20" && next653.payload.gl === "653", `If sonraki dönem: ${next653?.status ?? "—"} ${next653?.date ?? "—"} yük gl=${next653?.payload?.gl ?? "—"} (beklenen planned 2026-04-20 gl=653)`);
+  }
+  const p642 = await makePlan({ type: "other_in", gl: "642", amount: "2.600", description: "H1b-If 642" });
+  ok(p642.plan && p642.plan.payload.gl === "642", `If ön koşul: Diğer Gelir plan yükü gl=${p642.plan?.payload?.gl ?? "—"} (ayar ${(await storedGl()).otherIncome})`);
+  if (p642.plan) {
+    await openRun(p642.plan.id);
+    const line642 = await runInfo();
+    ok(line642.line === "Hesap: 642 · Faiz Gelirleri", `If Diğer Gelir Gerçekleştir formunda: "${line642.line || "satır yok"}" (beklenen "Hesap: 642 · Faiz Gelirleri")`);
+    await submitRun();
+    expectGl("If 642 Gerçekleştir", "H1b-If 642", lastBody(), { role: "income", gl: "642", side: "C", minor: 260_000 });
+  }
+  const pFee = await makePlan({ type: "fee", amount: "2.700", description: "H1b-If masraf" });
+  ok(pFee.plan && !pFee.plan.payload.gl, `If ön koşul: Masraf planı (yükte hesap yok: ${pFee.plan ? JSON.stringify(pFee.plan.payload) : "plan yok"})`);
+  if (pFee.plan) {
+    await openRun(pFee.plan.id);
+    const lineFee = await runInfo();
+    const formOk = await page.$(`${top} form [name="amount"]`).then(Boolean);
+    ok(formOk && !lineFee.line, `If Masraf planının Gerçekleştir formunda hesap satırı YOK (${lineFee.line || "yok"})`);
+    await page.keyboard.press("Escape");
+    await sleep(400);
+  }
 
   console.log("K) Kasa (komşu): − Ödeme ve + Tahsilat formlarında hesap kutusu ve İşlem Türü seçicisi yok");
   if (await page.$(bankWin)) await close();
