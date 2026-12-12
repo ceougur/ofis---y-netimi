@@ -1,0 +1,26 @@
+satır yeni/eski 99 99
+farklı hücre sütuna göre {1: 36, 2: 3}
+  KOD DIŞI FARK (94, 2, 'account_entries aentry-b95dfc0c-636c-4af4-be02-7ef675ded7ae (03.01.2027) → devir-2026-kalem-inv:invoice-6e81c3e2-3591-48ab-bf5c-4673a6a58477', 'Cari Hareketleri aentry-b95dfc0c-636c-4af4-be02-7ef675ded7ae (03.01.2027) → devir-2026-kalem-inv:invoice-6e81c3e2-3591-48ab-bf5c-4673a6a58477')
+  KOD DIŞI FARK (95, 2, 'cheque_events cevent-23408e3b-9533-4e91-ab47-b5651fc01b7b (05.01.2027) → devir-2026-kalem-inv:invoice-5b06fb95-4de6-4e1c-ad2d-fb3f1462d20e', 'Çek / Senet Hareketleri cevent-23408e3b-9533-4e91-ab47-b5651fc01b7b (05.01.2027) → devir-2026-kalem-inv:invoice-5b06fb95-4de6-4e1c-ad2d-fb3f1462d20e')
+  KOD DIŞI FARK (96, 2, 'invoices invoice-2bccb17c-b48d-4ef7-a4cf-fa28ea82ef44 (04.01.2027) → devir-2026-kalem-inv:invoice-185013e8-092e-4921-8306-98a068985eb2', 'Faturalar invoice-2bccb17c-b48d-4ef7-a4cf-fa28ea82ef44 (04.01.2027) → devir-2026-kalem-inv:invoice-185013e8-092e-4921-8306-98a068985eb2')
+özet aynı True altlık aynı True
+ekran iç ad yeni/eski 0 32
+ekran iç stok kimliği yeni/eski 0 4
+PDF iç ad geçen (yeni) []
+PDF iç ad geçen (eski) 32
+PDF stock- yeni/eski 0 4
+Excel iç ad hücre yeni/eski 0 32
+Excel stock- yeni/eski 0 4
+Diğer Kayıtlar yeni 0
+Excel Hareketler Kod = ekran True 33
+Excel Modüller Kod = ekran True
+  YENİ ['Modüller', 'Stok', 'Vida — 2,5 Kg']
+  YENİ ['Modüller', 'Stok', 'Vida — 3 Adet']
+  YENİ ['Modüller', 'Stok', 'Eksi Ürün — Özel <b>&" — -3 Adet (Eksi Stok)']
+  YENİ ['Modüller', 'Stok', 'Devir Ürünü Bir — 7 Adet']
+  YENİ ['Modüller', 'Stok · K-1', 'Kodlu Ürün — 4 Adet']
+  YENİ ['Listeler', 'Bağı Açık Kaleme Yönelen Ödeme', 'Cari Hareketleri aentry-b95dfc0c-636c-4af4-be02-7ef675ded7ae (03.01.2027) → devir-2026-kalem-inv:invoice-6e81c3e2-3591-48ab-bf5c-4673a6a58477']
+  YENİ ['Listeler', 'Bağı Açık Kaleme Yönelen Ödeme', 'Çek / Senet Hareketleri cevent-23408e3b-9533-4e91-ab47-b5651fc01b7b (05.01.2027) → devir-2026-kalem-inv:invoice-5b06fb95-4de6-4e1c-ad2d-fb3f1462d20e']
+  YENİ ['Listeler', 'Bağı Açık Kaleme Yönelen Ödeme', 'Faturalar invoice-2bccb17c-b48d-4ef7-a4cf-fa28ea82ef44 (04.01.2027) → devir-2026-kalem-inv:invoice-185013e8-092e-4921-8306-98a068985eb2']
+  YENİ ['Listeler', 'Eksi Stokla Devreden Ürün', 'Eksi Ürün — Özel <b>&": -3 Adet (değer 0)']
+  YENİ ['Listeler', 'Bilgi', '590 Dönem Net Kârı / 591 Dönem Net Zararı vergi öncesi dönem sonucudur; vergi karşılığı ve kâr dağıtımı mali müşavirin işidir.']
