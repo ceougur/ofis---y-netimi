@@ -1,0 +1,151 @@
+{
+  "ad": "kb1b-g3",
+  "komut": "python3 -I -B docs/kanit/2026-12-12/kb1b-g3.py /root/destek-ortam/kb1b/eski/test/bagimsiz/cari/model.py test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar test/bagimsiz/cari/uretici.py",
+  "commit": "e914bbee23ef98c2797b058f05059146178a89aa",
+  "dal": "worktree-agent-ad8bfa02934dcbe51",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T09:52:15.330Z",
+  "sure_sn": 18.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": null,
+  "hukum": "BELİRSİZ",
+  "neden": "özet satırı tanınmadı",
+  "basarisiz_testler": [
+    {
+      "ad": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi.json · 2.5.0 (6 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-02-c5c-c7b-kilitsiz-iade-15-01.json · 2.5.0 (4 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-03-c5c-c7b-kilitsiz-iade-15-02.json · 2.5.0 (4 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-04-c5c-c7b-kilitsiz-iade-15-03.json · 2.5.0 (4 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-05-c5c-kilitten-sonra-iade-15-01.json · 2.5.0 (4 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-06-c5c-kilitten-sonra-iade-15-02.json · 2.5.0 (4 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-07-c5c-kilitten-sonra-iade-15-03.json · 2.5.0 (4 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-08-c5c-kilitten-sonra-iade-15-04.json · 2.5.0 (4 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03.json · 2.5.0 (20 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04.json · 2.5.0 (20 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k42-01-c5c-ks41-1-kilitli-iade-artani-avans-kilit-kalkar.json · 2.5.0 (7 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri.json · 2.5.0 (36 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k42-03-c5c-ks42-sus-siniflari.json · 2.5.0 (41 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k42-04-c5c-ks41-3-odenmis-taksit-kartta-kalir.json · 2.5.0 (6 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k42-05-c5c-ks41-4-kendi-kart-fazlasini-avans-yaz.json · 2.5.0 (49 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart.json · 2.5.0 (22 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "rastgele-k40-1 · 2.5.0 (16 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "rastgele-k40-2 · 2.5.0 (23 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "rastgele-k40-3 · 2.5.0 (21 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "rastgele-k40-4 · 2.5.0 (16 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "rastgele-k40-6 · 2.5.0 (10 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "rastgele-k40-7 · 2.5.0 (33 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "rastgele-k40-8 · 2.5.0 (4 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "rastgele-k40-9 · 2.5.0 (10 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "rastgele-k40-10 · 2.5.0 (7 fark)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb1b/kanit/2026-12-12/kb1b-g3.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ad8bfa02934dcbe51",
+  "ham_cikti_sha256": "90ea8e0338dc3a85b4de1b95ea53468435cabae549d73a19c59e0e6209f51a3b",
+  "ham_cikti_bayt": 156594
+}
