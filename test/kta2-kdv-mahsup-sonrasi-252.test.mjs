@@ -68,7 +68,8 @@ describe("KTA-2 (b) — mahsuptan sonra değişmiş KDV ayı (S-DKD2-2 = A)", ()
   });
   it("kilitli ay ve sonraki mahsup: önce kilit, sonra en yeniden geri alma", () => {
     const ileti = fn("kdvMahsupSonrasiIletisi");
-    const s = ileti([{ ...ROW, ay: "2026-11", kilitli: true, sonrakiMahsuplar: ["2026-12"] }]);
+    // 2.5.3 P2: satırın yeniden yapılacak mahsubu kendi ayı (Kasım) — ROW'un Aralık'ı taşınmasın.
+    const s = ileti([{ ...ROW, ay: "2026-11", yenidenMahsup: ["2026-11"], kilitli: true, sonrakiMahsuplar: ["2026-12"] }]);
     assert.match(s.neYapmali[0], /Kasım 2026 Dönem Kilidi içinde; önce Yönetim › Sistem › Dönem Kilidi'nde .*31\.10\.2026/);
     assert.match(s.neYapmali[1], /Sonraki ayın mahsubu yapılmış \(Aralık 2026\)/);
   });

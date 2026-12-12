@@ -80,7 +80,7 @@ export const __devirUygulamaTest = { kes: "", diskDolu: "", bosBayt: null, boz: 
 /** Devir Raporu'nun kalıcı yeri: arsiv/<yıl>/devir-raporu.json (tasarım §4.1 adım 9). */
 export const DEVIR_REPORT_FILE = "devir-raporu.json";
 // Takas şartı (tasarım notu §2): açılışı bu sürümde yazılamayan PARA kalemleri (apply.mjs writeOpenings "yazilmadi"). Şablon taslağı ve arşiv başvurusu para değildir.
-const UNWRITTEN_MONEY = Object.freeze({ vergi: "KDV ve Vergi Açılışı", "diger-alt-defter": "Öbür Alt Defter Açılışı", "mahsup-ayirimi": "Mahsup Ayırımı", banka: "Banka Hesabı Açılışı (Döviz ya da Bulunamayan Hesap)", "banka-atanmamis": "Hesabı Atanmamış Banka Bakiyesi", pos: "Bekleyen POS Tahsilatı" });
+const UNWRITTEN_MONEY = Object.freeze({ vergi: "KDV ve Vergi Açılışı", "diger-alt-defter": "Öbür Alt Defter Açılışı", banka: "Banka Hesabı Açılışı (Döviz ya da Bulunamayan Hesap)", "banka-atanmamis": "Hesabı Atanmamış Banka Bakiyesi", pos: "Bekleyen POS Tahsilatı" });
 export function unwrittenMoney(list) {
   const byType = new Map();
   for (const row of list || []) {
