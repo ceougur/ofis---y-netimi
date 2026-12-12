@@ -970,14 +970,17 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     if (!card) return;
     const ordered = [...card.installments].sort(s2);
     if (!lockCaps && !link.ownLockPushed) for (const inst of ordered) lockLinks.push({ id: `${link.id}:${inst.key}`, targetKey: inst.key, lock });
+    // 2.5.3 P1: kayıtlı iadenin kaydındaki taksiti kartta artık YOKSA (Otomatik Dağıt / taksit silme yeni taksitler yazdı) o kısım kaydı olmayan iade gibi en eski açıktan (heldMissing).
+    let cap = link.heldDone ? link.heldMissing || 0 : Infinity;
     for (const inst of ordered) {
-      if (!(link.from.left > 0)) break;
-      const free = Math.min(inst.left, link.from.left);
+      if (!(link.from.left > 0) || !(cap > 0)) break;
+      const free = Math.min(inst.left, link.from.left, cap);
       if (!(free > 0)) continue;
       const id = `${link.id}:${inst.key}`;
       const take = lockCaps?.has(id) ? Math.min(free, ownReturnCap(id, inst)) : free;
       close(inst, link.from, take, "linked");
       lockTook(id, inst, take);
+      cap -= take;
       if (take < free) link.from.lockFreed = true;
     }
   };
@@ -991,7 +994,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       if (!target && order === 4 && link.archive) {
         // Devirli dosyada K'de kapanmış faturaya iade ('' + arşiv başvurusu): kapatılacak kalem YOK; yalnız uzantı (aynı kural ve ölçü — aşağıdaki sıra 4 dalı).
         const lock = link.lockable && returnWrittenLocked(link, { date: originDay }) ? bondLock(link.from.date) : "";
-        if (lock && originDay <= lock && link.writeLock === undefined && !link.heldDone) ownReturnLinks(link, ownCardOf(link, null), lock);
+        if (lock && originDay <= lock && link.writeLock === undefined && (!link.heldDone || link.heldMissing > 0)) ownReturnLinks(link, ownCardOf(link, null), lock);
         continue;
       }
       if (!target || target === link.from) continue;
@@ -1018,7 +1021,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       // giren iade (işaretli — returnBondGate işaret 1 → writeLock yok; asıl fatura ≤ L; güncel kilit zinciri — yukarıdaki `lock`) faturanın kalemi kapandıktan sonra faturanın KENDİ
       // kartının açık taksitlerini kapatır (ownReturnLinks). Kart küçülmediği için (routes/invoices.mjs ownTarget) iadenin kart kısmı kaleme sığmıyordu: müşterinin daha eski açık
       // borcu varsa önce o kapanıyor, faturada hayalet açık taksit kalıyordu (K2: gecikmiş 1.000 → 700; B2: 700 → 400).
-      if (order === 4 && lock && originDay <= lock && link.writeLock === undefined && !link.heldDone) ownReturnLinks(link, ownCardOf(link, target), lock);
+      if (order === 4 && lock && originDay <= lock && link.writeLock === undefined && (!link.heldDone || link.heldMissing > 0)) ownReturnLinks(link, ownCardOf(link, target), lock);
       // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d) (karar 28 = A "program bunu KAYITTA yazar"): faturaya bağlı ödemenin (sıra 3) kilit sınırıyla KESİLEN kısmı hem ödeme satırında hem bağlanan
       // faturada izlenir (yalnız sınırlı geçişte — ölçüm geçişi bağı serbest bırakır; kesinti = alabileceği − aldığı).
       if (order === 3 && take < avail && lockCaps?.get(link.id) !== null && lockCaps?.has(link.id)) {
@@ -1042,7 +1045,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   // 2.5.3 P1 — S-DKUD4586E-1 öneri A (2.5.3 kuralı; KB-1 'SÜRÜCÜ İÇİN' / 1.1) + S-FARK251-1 = B: kuralına giren iadenin KESİM KAYDI (iade belgesinin ödeme alanı heldCutItems —
   // { [kart]: [{ id, take }] }; iade YAZILDIĞI ANDA routes/invoices.mjs captureHeld yazar, iptal / tahsilat silme / kilit değişimi DEĞİŞTİRMEZ). Dağıtım sırası: kayıtlı iadeler (kaydın
   // taksitlerine, yazım sırasıyla) → kartın kendi tahsilatları (1c) → kaydı olmayan iade (sıra 4 uzantısı, en eski açık). Kayıtlı iadenin kaydını aşan kısmı uzantıya GİRMEZ (tek kaynak, geri
-  // düşme yok — artan faturaya / bağsız). Kilit ölçüsü uzantıyla AYNI (bağ kimliği, ownReturnCap; ölçüm geçişinde kartın bütün taksitleri yazılır). Kural yalnız GÜNCEL kilitle (kilit kalkınca kart
+  // düşme yok — artan faturaya / bağsız); YALNIZ kayıttaki taksit kartta artık yoksa (Otomatik Dağıt / taksit silme yeni taksit yazdı — heldMissing) o kısım kaydı olmayan iade gibi en eski açıktan. Kilit ölçüsü uzantıyla AYNI (bağ kimliği, ownReturnCap; ölçüm geçişinde kartın bütün taksitleri yazılır). Kural yalnız GÜNCEL kilitle (kilit kalkınca kart
   // kayıttan küçülür — routes/invoices.mjs relockOwnCards; uzantı ve bu geçiş yok).
   const heldOf = link => {
     if (link.order !== 4) return null;
@@ -1073,10 +1076,14 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       link.ownLockPushed = true;
     }
     const byItem = new Map(card.installments.filter(inst => inst.itemId).map(inst => [inst.itemId, inst]));
+    link.heldMissing = 0;
     for (const row of list) {
       if (!(link.from.left > 0)) break;
       const inst = byItem.get(String(row?.id || ""));
-      if (!inst) continue;
+      if (!inst) {
+        link.heldMissing += cents(row?.take);
+        continue;
+      }
       const free = Math.min(inst.left, link.from.left, cents(row.take));
       if (!(free > 0)) continue;
       const id = `${link.id}:${inst.key}`;

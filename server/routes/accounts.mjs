@@ -415,6 +415,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       }
     }
     const planMap = plans()?.summariesByAccount ? plans().summariesByAccount(ids, { queue: tykAll }) : new Map();
+    // 2.5.3 P1 — B 259 (S-BITIS-1 = A): kilit varken yazılmış iadenin kartta tuttuğu payı olan kartlar (tek sorgu; yoksa boş) — planOwnRemaining onlarda kartın KENDİ kalanı (Toplam − tutulan
+    // iade payı − ödenen; BM-UD4586E-K8 — K8 ve kart penceresinin ownRemaining'iyle aynı hesap: routes/plans.mjs heldOwnRemaining).
+    const keptPlans = invoiceModule()?.keptPlanIds ? invoiceModule().keptPlanIds() : null;
     // 2.5.2 D4a TUR 3 (BM-D4A2-1 (1); tasarım d4a3 §2): devir kartı (açılış izi `devir-<yıl>-kart-`, lib/accounts.mjs isDevirCardEntry) carinin bakiyesine accountLedger'daki gibi girer —
     // kartın K'deki kalanı devrin net satırında: kart toplamı borç değil, devir açılışı alacak değil (yalnız K sonrası tahsilatlar); K'de kapanmış kartın kalanı da devrin satırlarında (vazgeçme yok).
     // Birincil anahtar aralığıyla okunur (devirsiz dosyada boş; tarama yok).
@@ -465,7 +468,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
           // S129 = A: "Taksitten Kalan" (liste, PDF, Excel) kart penceresinin Kalan'ıyla aynı — kullanıcı isteğinde kuyruktan; iç çağıranlarda (kuyruk okunmaz) kartın kendi hesabı.
           const view = tykAll && plans()?.shownTotalsOf ? plans().shownTotalsOf(plan, tykAll.get(row.id)) : null;
           planRemaining += view ? Math.max(0, view.remaining) : Math.max(0, total - paid);
-          planOwnRemaining += Math.max(0, total - paid);
+          const held = keptPlans?.has(plan.id) && plans()?.heldOwnRemaining ? plans().heldOwnRemaining(plan.id) : null;
+          planOwnRemaining += Math.max(0, held ?? total - paid);
           overdue += plan.totals.overdue || 0;
           overdueCount += plan.totals.overdueCount || 0;
           // Birleşik tur 8 (S142 = A): satırın "N geciken" ve sıradaki taksiti kart penceresiyle aynı hesaptan (kullanıcı isteğinde kuyruk görünümü; iç çağıranlarda kartın kendi hesabı).

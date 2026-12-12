@@ -2483,7 +2483,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (!planId) return null;
     const row = store.get(`SELECT i.id FROM invoices i WHERE i.plan_id = ? AND i.status = 'issued' AND EXISTS (SELECT 1 FROM invoices r WHERE r.original_id = i.id AND r.kind = 'sale_return'
       AND r.status = 'issued' AND (CASE WHEN json_valid(r.payment_json) THEN json_type(r.payment_json, '$.${LOCK_AWARE}') END) = 'true') LIMIT 1`, planId);
-    if (!row || !lockKeptReturns(row.id).size) return null;
+    if (!row) return archivedCardHeld(planId);
+    if (!lockKeptReturns(row.id).size) return null;
     const state = coverState(row.id);
     if (!state) return null;
     const kept = lockKept(state);
@@ -2500,6 +2501,37 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       return { id: part.id, date: String(order.get(part.id)?.date || ""), amount, ...(items ? { items } : {}) };
     });
     return { invoiceId: row.id, held, returns: returns.filter(item => item.amount > 0.005) };
+  }
+  // 2.5.3 P1 — B 259: işaretli (lockAwareReturn: true) etkin iadesi olan etkin faturaların kartları — tek sorgu (cari listesi kartın kendi kalanını yalnız bunlarda tutulan payla okur).
+  function keptPlanIds() {
+    return new Set(store.all(`SELECT DISTINCT i.plan_id AS planId FROM invoices i JOIN invoices r ON r.original_id = i.id WHERE i.status = 'issued' AND i.plan_id <> '' AND r.kind = 'sale_return'
+      AND r.status = 'issued' AND r.payment_json LIKE '%"${LOCK_AWARE}":true%'`).map(row => row.planId));
+  }
+  // 2.5.3 P1 — B 261 (BAŞ MİMAR KARARI, dk-ud4586e B-1; devirli = devirsiz — BM-UD4586-DVR-1 = A): devirli dosyada kartın faturası arşivde (canlı dosyada satırı yok) → tutulan pay arşivdeki
+  // faturaya yazılmış işaretli etkin iadelerden (archive_refs; asıl faturanın günü başvurunun doc_date'i): kuralı GÜNCEL kilitle (asıl fatura ≤ iadenin gününden önceki kilit — devirsizdeki
+  // lockKeptReturns ölçüsü). Arşivdeki fatura canlı dosyada kapatılmadığı için iadenin tamamı (parası geri verilen kısmı düşülerek — refundOf; geri ödeme borcu düşürmez) kartın payıdır;
+  // heldLedger kartın kalanıyla sınırlar. Önceden pay yoktu: K8 kartın kendi kalanını aşan tahsilatı kabul ediyor, fazlası eski borcu kapatıyordu.
+  function archivedCardHeld(planId) {
+    let ref = null;
+    try {
+      ref = store.get("SELECT archive_id AS a FROM archive_refs WHERE src_table = 'plans' AND src_id = ? AND field = 'invoice_id' AND archive_id <> ''", planId);
+      if (!ref) return null;
+      const rows = store.all(`SELECT i.id, i.issue_date AS date, i.payable_total AS amount, i.payment_json AS j, r.doc_date AS originDay FROM archive_refs r JOIN invoices i ON i.id = r.src_id
+        WHERE r.src_table = 'invoices' AND r.field = 'original_id' AND r.archive_id = ? AND i.kind = 'sale_return' AND i.status = 'issued' ORDER BY i.rowid`, ref.a);
+      const bond = bondLockNow();
+      const returns = [];
+      for (const ret of rows) {
+        if (!lockAwareOf(ret.j) || !underLock(bond, String(ret.originDay || ""), ret.date)) continue;
+        const amount = roundMoney(Math.max(0, (Number(ret.amount) || 0) - refundOf(ret.id)));
+        if (!(amount > 0.005)) continue;
+        const items = heldOf(ret.j, planId);
+        returns.push({ id: ret.id, date: String(ret.date || ""), amount, ...(items ? { items } : {}) });
+      }
+      if (!returns.length) return null;
+      return { invoiceId: ref.a, held: roundMoney(returns.reduce((sum, ret) => sum + ret.amount, 0)), returns };
+    } catch {
+      return null;
+    }
   }
   // 2.5.0 İzleyen küçük tur (S238 = A; tasarım §19.3): log — kesilen taksitler (iade belgesine ownCutItems olarak yazılır); restore — iade iptalinde o iadenin kestiği taksitler (aynı taksitlere geri).
   function ownCard(user, original, touched, note, { log = null, restore = null } = {}) {
@@ -2960,6 +2992,27 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify({ ...payment, [HELD_KEY]: { [original.planId]: list } }), returnId);
     return list;
   }
+  // Devirli dosya: arşivdeki faturanın yeni yıla taşınan kartı (archive_refs 'plans' / 'invoice_id' — lib/devir/archive-invoices.mjs archiveReturnLinksOf ile aynı bağ) ve o faturaya yazılmış
+  // iadeler ('invoices' / 'original_id'). Tablo yoksa (göç öncesi kopya) boş.
+  const archivedCardOf = archiveId => {
+    try {
+      return store.get("SELECT r.src_id AS planId FROM archive_refs r JOIN plans p ON p.id = r.src_id AND p.deleted_at IS NULL WHERE r.src_table = 'plans' AND r.field = 'invoice_id' AND r.archive_id = ?", archiveId)?.planId || "";
+    } catch {
+      return "";
+    }
+  };
+  function captureArchivedHeld(returnId) {
+    const row = store.get("SELECT account_id AS accountId, payment_json AS j FROM invoices WHERE id = ?", returnId);
+    if (!row || !lockAwareOf(row.j)) return null;
+    let archiveId = "";
+    try {
+      archiveId = store.get("SELECT archive_id AS a FROM archive_refs WHERE src_table = 'invoices' AND src_id = ? AND field = 'original_id'", returnId)?.a || "";
+    } catch {
+      archiveId = "";
+    }
+    const planId = archiveId ? archivedCardOf(archiveId) : "";
+    return planId ? captureHeld({ planId, accountId: row.accountId }, returnId) : null;
+  }
   const heldOf = (json, planId) => {
     const items = parseJson(json, {})[HELD_KEY];
     return items && typeof items === "object" && Array.isArray(items[planId]) ? items[planId] : null;
@@ -3387,6 +3440,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // 2.5.2 KİLİT TUR 4b-3 — BM 2 (S-K4B2-3 = A): yeni iade işaretlenir; Düzenle'de işaret ESKİ belgeden (2.5.1'in yazdığı iade işaretsiz kalır — kartı geri büyümez).
       // KİLİT TUR 4b-4 (S-K4B3-2 = B): yeni iadenin işareti yazım anındaki kilitle (true / false); Düzenle ilk yazılışın işaretini taşır.
       if (doc.kind === "sale_return") retarget(user, before, touched, `İade ${number}`, invoiceId, { lockMark: edit ? lockMarkOf(edit.paymentJson) : "yeni" });
+      // 2.5.3 P1 (devirli = devirsiz — BM-UD4586-DVR-1 = A): arşivdeki faturaya yazılan işaretli iadenin kesim kaydı (retarget arşivdeki faturada çalışmaz — kartı yeni yıla taşınan kopyadır).
+      if (doc.kind === "sale_return" && doc.original?.archived) captureArchivedHeld(invoiceId);
       // 2.2.0 (plan §4.3/4): POS komisyon faturası taslağı kaydedilince o ayın KDV'li kesinti ve iade satırları bu faturaya bağlanır (aynı işlem).
       if (id && !edit) bankModule?.()?.pos?.invoiceIssued?.(user, invoiceId);
       if (!edit) audit(user, id ? "invoice.issued" : "invoice.created", invoiceId, { kind: doc.kind, number, accountId: doc.account.id, payable: c2(money.payable), currency: doc.currency, date: doc.date, originalId: doc.original?.id || "", payment: { cash: payment.cash.length, cheques: payment.cheques.length, endorse: payment.endorse.length, mode: payment.mode } });
@@ -6265,5 +6320,5 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     doc.paymentDraft = {};
     return writeDraft(user, doc);
   }
-  return { openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
+  return { openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
 }
