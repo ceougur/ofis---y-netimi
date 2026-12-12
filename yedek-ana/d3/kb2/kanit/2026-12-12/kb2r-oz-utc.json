@@ -1,0 +1,32 @@
+{
+  "ad": "kb2r-oz-utc",
+  "komut": "python3 -I -B test/bagimsiz/muhasebe/test_model.py",
+  "commit": "974436858c1065863f3d32e65a6338a6c9ad8405",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T07:04:07.461Z",
+  "sure_sn": 97.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 403,
+    "gecen": 403,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/kb2/kanit/2026-12-12/kb2r-oz-utc.log",
+  "klasor": "/root/destek-ortam/ana-yk/kb2",
+  "ham_cikti_sha256": "8b1bbdb76ca232c1837d6f5f629a0767311abeb570ebf8d4c074afa65d46429e",
+  "ham_cikti_bayt": 556
+}

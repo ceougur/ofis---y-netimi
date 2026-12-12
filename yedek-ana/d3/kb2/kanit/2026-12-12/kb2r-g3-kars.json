@@ -1,0 +1,32 @@
+{
+  "ad": "kb2r-g3-kars",
+  "komut": "python3 -I -B /root/destek-ortam/ana-yk/kb2/docs/kanit/2026-12-12/kb2-g3-karsilastir-betik.py /root/destek-ortam/ana-yedek/yedek-ana/d3/kb2/g3-eski.json /root/destek-ortam/ana-yedek/yedek-ana/d3/kb2/g3-yeni.json",
+  "commit": "974436858c1065863f3d32e65a6338a6c9ad8405",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T07:21:07.384Z",
+  "sure_sn": 0.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 293,
+    "gecen": 293,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/kb2/kanit/2026-12-12/kb2r-g3-kars.log",
+  "klasor": "/root/destek-ortam/ana-yk/kb2",
+  "ham_cikti_sha256": "7f8bde52bc99448238b74447843f7315823d7516848bda7b2cf5ed39c2df4ac2",
+  "ham_cikti_bayt": 2267
+}
