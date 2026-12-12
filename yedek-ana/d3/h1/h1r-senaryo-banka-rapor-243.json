@@ -1,0 +1,32 @@
+{
+  "ad": "h1r-senaryo-banka-rapor-243",
+  "komut": "node test/e2e/senaryo-banka-rapor-243.mjs",
+  "commit": "d715b3cf24d9b9c0e33ecdbcf6ba1ceb7df2e795",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 17,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T07:34:50.717Z",
+  "sure_sn": 37.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 38,
+    "gecen": 38,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/h1r-senaryo-banka-rapor-243.log",
+  "klasor": "/root/destek-ortam/ana-yk/h1",
+  "ham_cikti_sha256": "a7d19d58c8fce9ac21a4e5402fcf75cb6d5cba5dc6605d6eafb8ec0b585bfda4",
+  "ham_cikti_bayt": 5870
+}

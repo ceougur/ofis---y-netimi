@@ -1,0 +1,17 @@
+07:23:02 BAŞLA yeni yük 1.35 2.27 3.23 yeni d715b3cf2 eski 1a078e9a9
+07:23:34 h1r-yeni-utc TZ=UTC çıkış 0 · 
+07:24:10 h1r-yeni-ist TZ=Europe/Istanbul çıkış 0 · 
+07:24:46 h1r-eski-ist TZ=Europe/Istanbul çıkış 1 · 
+07:24:46 BİTTİ yeni yük 2.76 2.48 3.19
+07:24:46 BAŞLA komsu yük 2.76 2.48 3.19 yeni d715b3cf2 eski 1a078e9a9
+07:29:29 h1r-senaryo-banka-210 TZ=Europe/Istanbul çıkış 0 · 
+07:30:30 h1r-senaryo-banka-210-temel TZ=Europe/Istanbul çıkış 0 · 
+07:31:53 h1r-senaryo-banka-210b TZ=Europe/Istanbul çıkış 0 · 
+07:33:07 h1r-banka-210-planli-yaris TZ=Europe/Istanbul çıkış 0 · 
+07:34:19 h1r-banka-210-daha-fazla-yaris TZ=Europe/Istanbul çıkış 0 · 
+07:34:50 h1r-banka-230-hareket-yaris TZ=Europe/Istanbul çıkış 0 · 
+07:35:28 h1r-senaryo-banka-rapor-243 TZ=Europe/Istanbul çıkış 0 · 
+07:35:39 h1r-senaryo-kart-faizi-250 TZ=Europe/Istanbul çıkış 0 · 
+07:38:42 h1r-ui-ux-217 TZ=Europe/Istanbul çıkış 0 · 
+07:41:56 h1r-senaryo-form-izolasyon-243 TZ=Europe/Istanbul çıkış 0 · 
+07:41:56 BİTTİ komsu yük 2.43 2.55 2.72

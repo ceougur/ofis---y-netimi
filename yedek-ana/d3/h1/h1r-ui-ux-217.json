@@ -1,0 +1,32 @@
+{
+  "ad": "h1r-ui-ux-217",
+  "komut": "node test/e2e/ui-ux-217.mjs",
+  "commit": "d715b3cf24d9b9c0e33ecdbcf6ba1ceb7df2e795",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 21,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T07:35:39.199Z",
+  "sure_sn": 183,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 407,
+    "gecen": 407,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/h1r-ui-ux-217.log",
+  "klasor": "/root/destek-ortam/ana-yk/h1",
+  "ham_cikti_sha256": "3134e496377c253c755cf3b0bf95bd49f8511ae3347957d5cd61f2f38f1823f6",
+  "ham_cikti_bayt": 4134
+}

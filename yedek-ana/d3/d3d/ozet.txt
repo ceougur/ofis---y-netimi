@@ -9,3 +9,6 @@
 07:33:56 d3d-kahin-cari-yapim TZ=Europe/Istanbul çıkış 1
 07:33:56 BİTTİ yapim yük 1.79 2.12 2.69
 07:33:56 BAŞLA mobil yük 1.79 2.12 2.69 HEAD 1a078e9a9 MERGE_HEAD 36a812c1d
+07:35:24 BAŞLA kahin-utc yük 1.94 2.07 2.62 HEAD 2410878c0 MERGE_HEAD 
+07:36:13 d3d-mobil-yazma-utc TZ=UTC çıkış 1
+07:38:35 d3d-mobil-yazma-ist TZ=Europe/Istanbul çıkış 1

@@ -1,0 +1,85 @@
+(node:20801) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+H) Görünürlük: Diğer Gelir / Diğer Gider'de hesap kutusu Gelişmiş Seçenekler KAPALIYKEN görünür; ipucu yalnız Diğer Gider'de
+  ✓ açılış: tür Diğer Gelir, hesap 649 (other_in · 649)
+  ✓ Gelişmiş Seçenekler kapalı
+  ✗ Diğer Gelir: Gelir Hesabı kutusu görünür (Gelişmiş kapalıyken)
+  ✓ Diğer Gelir: kutunun adı "Gelir Hesabı" (Gelir Hesabı)
+  ✓ Diğer Gelir: ipucu görünmez (yok)
+  ✗ Diğer Gider: Gider Hesabı kutusu görünür (Gelişmiş kapalıyken)
+  ✓ Diğer Gider: kutunun adı "Gider Hesabı" (Gider Hesabı)
+  ✗ Diğer Gider: ipucu görünür ve AYNEN "Kira, elektrik gibi genel giderlerde 770 seçin" (görünmüyor)
+  ✓ ders 57: Gider Hesabı ↔ amount: {"name":"gl","family":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"14px","height":44,"border":"1px solid rgb(195, 216, 203)","radius":"10px"} · {"name":"amount","family":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"14px","height":44,"border":"1px solid rgb(195, 216, 203)","radius":"10px"}
+  ✓ card_payment: hesap kutusu ve ipucu görünmez
+  ✓ loan_draw: hesap kutusu ve ipucu görünmez
+  ✓ loan_repay: hesap kutusu ve ipucu görünmez
+  ✓ Gelişmiş Seçenekler boş değil: "Hesap: 780 · Finansman Giderleri (Banka Ayarları → Hesap Eşlemeleri)."
+  ✓ Banka Masrafı formunda hesap kutusu görünmez
+A) Diğer Gelir → Diğer Gider → Kaydet: 659 (klavye ve fare)
+  ✗ klavye: Gelir → Gider hesap kutusu 659 (653)
+  ✗ A klavye: defterde expense 653 D 1101.00 (beklenen expense 659 D 1101.00) · istek gövdesi gl=653
+  ✗ fare: Gelir → Gider hesap kutusu 659 (653)
+  ✗ A fare: defterde expense 653 D 1102.00 (beklenen expense 659 D 1102.00) · istek gövdesi gl=653
+B) Diğer Gider → Diğer Gelir → Kaydet: 649
+  ✗ Gider → Gelir hesap kutusu 649 (642)
+  ✗ B: defterde income 642 C 2201.00 (beklenen income 649 C 2201.00) · istek gövdesi gl=642
+C) Gider (elle 770) → Kart Borcu Ödemesi → Gider: 659; Gelir → Kredi Kullanımı → Gider: 659
+  ✓ Gider(770) → Kart Borcu Ödemesi → Gider: 659 (659)
+  ✓ C kart: defterde expense 659 D 3301.00 (beklenen expense 659 D 3301.00) · istek gövdesi gl=659
+  ✓ Gelir → Kredi Kullanımı → Gider: 659 (659)
+  ✓ C kredi: defterde expense 659 D 3302.00 (beklenen expense 659 D 3302.00) · istek gövdesi gl=659
+D) Diğer Gider'de elle 770 (başka alanlar sonra değişir) → Kaydet: 770
+  ✓ elle seçilen 770 öbür alanlar değişince korunur (770)
+  ✓ D: defterde expense 770 D 4401.00 (beklenen expense 770 D 4401.00) · istek gövdesi gl=770
+F) Planlı İşlem formu: Gelir → Gider → Planla → Gerçekleştir: 659
+  ✓ plan: Diğer Gelir 649 (649)
+  ✗ plan: Gelir → Gider 659 (653)
+  ✗ plan kaydı: hesap 653 (beklenen 659) · istek gövdesi gl=653
+  ✗ F Gerçekleştir: defterde expense 653 D 5501.00 (beklenen expense 659 D 5501.00) · istek gövdesi gl=—
+G) Eski 653 Diğer Gider ve 646 Diğer Gelir kaydının Düzelt'i kaydın kendi hesabıyla açılır ve yazar
+  ✓ ön koşul: eski kayıt BNK-2026-000011 defterde 653
+  ✗ Düzelt (other_out) kaydın kendi hesabıyla açılır: 659 (beklenen 653)
+  ✗ Düzelt (other_out): hesap kutusu görünür
+  ✗ Düzelt ve Kaydet sonrası yeni kayıt: BNK-2026-000013 659 D 6602.00 (beklenen 653) · istek gövdesi gl=659
+  ✓ ön koşul: eski kayıt BNK-2026-000014 defterde 646
+  ✗ Düzelt (other_in) kaydın kendi hesabıyla açılır: 649 (beklenen 646)
+  ✗ Düzelt (other_in): hesap kutusu görünür
+  ✗ Düzelt ve Kaydet sonrası yeni kayıt: BNK-2026-000016 649 C 6702.00 (beklenen 646) · istek gövdesi gl=649
+E) Ayarda Diğer Gider 770, Diğer Gelir 642: Gelir → Gider 770; Gider → Gelir 642
+  ✓ ön koşul: ayar Diğer Gider 770, Diğer Gelir 642
+  ✓ açılış Diğer Gelir: ayardaki 642 (642)
+  ✗ Gelir → Gider: ayardaki 770 (653)
+  ✗ E gider: defterde expense 653 D 7701.00 (beklenen expense 770 D 7701.00) · istek gövdesi gl=653
+  ✓ Gider → Gelir: ayardaki 642 (642)
+  ✓ E gelir: defterde income 642 C 7702.00 (beklenen income 642 C 7702.00) · istek gövdesi gl=642
+K) Kasa (komşu): − Ödeme ve + Tahsilat formlarında hesap kutusu ve İşlem Türü seçicisi yok
+  ✓ Kasa − Ödeme: hesap kutusu / tür seçicisi yok (alanlar: input:amount, input:date, input:description, input:methodLabel)
+  ✓ Kasa + Tahsilat: hesap kutusu / tür seçicisi yok (alanlar: input:amount, input:date, input:description, input:methodLabel)
+  ✓ sayfa hatası yok
+
+✗ senaryo-banka-h1-253: 27 geçti, 20 kaldı
+
+[kanit] başarısız testler (21):
+  ✖ Diğer Gelir: Gelir Hesabı kutusu görünür (Gelişmiş kapalıyken)
+  ✖ Diğer Gider: Gider Hesabı kutusu görünür (Gelişmiş kapalıyken)
+  ✖ Diğer Gider: ipucu görünür ve AYNEN "Kira, elektrik gibi genel giderlerde 770 seçin" (görünmüyor)
+  ✖ klavye: Gelir → Gider hesap kutusu 659 (653)
+  ✖ A klavye: defterde expense 653 D 1101.00 (beklenen expense 659 D 1101.00) · istek gövdesi gl=653
+  ✖ fare: Gelir → Gider hesap kutusu 659 (653)
+  ✖ A fare: defterde expense 653 D 1102.00 (beklenen expense 659 D 1102.00) · istek gövdesi gl=653
+  ✖ Gider → Gelir hesap kutusu 649 (642)
+  ✖ B: defterde income 642 C 2201.00 (beklenen income 649 C 2201.00) · istek gövdesi gl=642
+  ✖ plan: Gelir → Gider 659 (653)
+  ✖ plan kaydı: hesap 653 (beklenen 659) · istek gövdesi gl=653
+  ✖ F Gerçekleştir: defterde expense 653 D 5501.00 (beklenen expense 659 D 5501.00) · istek gövdesi gl=—
+  ✖ Düzelt (other_out) kaydın kendi hesabıyla açılır: 659 (beklenen 653)
+  ✖ Düzelt (other_out): hesap kutusu görünür
+  ✖ Düzelt ve Kaydet sonrası yeni kayıt: BNK-2026-000013 659 D 6602.00 (beklenen 653) · istek gövdesi gl=659
+  ✖ Düzelt (other_in) kaydın kendi hesabıyla açılır: 649 (beklenen 646)
+  ✖ Düzelt (other_in): hesap kutusu görünür
+  ✖ Düzelt ve Kaydet sonrası yeni kayıt: BNK-2026-000016 649 C 6702.00 (beklenen 646) · istek gövdesi gl=649
+  ✖ Gelir → Gider: ayardaki 770 (653)
+  ✖ E gider: defterde expense 653 D 7701.00 (beklenen expense 770 D 7701.00) · istek gövdesi gl=653
+  ✖ senaryo-banka-h1-253: 27 geçti, 20 kaldı
+
+[kanit] h1r-eski-ist: BAŞARISIZ (çıkış 1; 20 başarısız, 0 iptal) · çıkış 1 · 27/47 geçti, 20 başarısız, 0 iptal, 0 atlanan · commit 1a078e9 +2 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5

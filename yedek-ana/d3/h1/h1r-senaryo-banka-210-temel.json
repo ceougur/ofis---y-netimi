@@ -1,0 +1,32 @@
+{
+  "ad": "h1r-senaryo-banka-210-temel",
+  "komut": "node test/e2e/senaryo-banka-210-temel.mjs",
+  "commit": "d715b3cf24d9b9c0e33ecdbcf6ba1ceb7df2e795",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T07:29:29.633Z",
+  "sure_sn": 61,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 80,
+    "gecen": 80,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/h1r-senaryo-banka-210-temel.log",
+  "klasor": "/root/destek-ortam/ana-yk/h1",
+  "ham_cikti_sha256": "96cf902b1b549d97d167c1a38b633a865e67e0c0b70cb8b6a4883927b4568be2",
+  "ham_cikti_bayt": 13078
+}
