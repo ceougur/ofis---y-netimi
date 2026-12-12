@@ -1,0 +1,32 @@
+{
+  "ad": "p1-yeni-testler-UTC",
+  "komut": "node --test test/p1-devirli-253.test.mjs test/p1-goc68-253.test.mjs test/p1-iade-kesim-kaydi-253.test.mjs test/p1-komsu-hucre-253.test.mjs test/p1-motor-k8-253.test.mjs test/p1-v251-karsilastirma-253.test.mjs",
+  "commit": "ee444dab8a4b7411263e05c3eade76a0107071f0",
+  "dal": "worktree-agent-a5b712a09502cac36",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T08:26:47.362Z",
+  "sure_sn": 11.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 24,
+    "gecen": 24,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p1/kanit/2026-12-12/p1-yeni-testler-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5b712a09502cac36",
+  "ham_cikti_sha256": "ec5fb7bfa1f19db599e3a8d1e62941d63553f3decf9d823876e4705a934983f4",
+  "ham_cikti_bayt": 28634
+}

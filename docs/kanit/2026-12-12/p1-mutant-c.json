@@ -1,7 +1,7 @@
 {
   "ad": "p1-mutant-c",
   "komut": "node --test test/p1-iade-kesim-kaydi-253.test.mjs test/p1-v251-karsilastirma-253.test.mjs",
-  "commit": "a1098f39a270bf7f0bcedc3832632b6f0add3220",
+  "commit": "097ee1e70dbcc4616b12937355b0daafdb1856d8",
   "dal": "HEAD",
   "kirli": 2,
   "izlenmeyen": 1,
@@ -9,8 +9,8 @@
   "node": "v22.23.5",
   "cpu": 4,
   "bellek_gb": 16,
-  "basladi": "2026-12-12T08:04:09.861Z",
-  "sure_sn": 5.4,
+  "basladi": "2026-12-12T08:35:40.556Z",
+  "sure_sn": 3.9,
   "cikis_kodu": 1,
   "sinyal": null,
   "zaman_asimi": false,
@@ -48,6 +48,6 @@
   ],
   "ham_cikti": "../kanit/2026-12-12/p1-mutant-c.log",
   "klasor": "/root/destek-ortam/p1/mut",
-  "ham_cikti_sha256": "c2e95a9c23f678366bb223cefe159336ffa70f629001ee0228fbfa6cc7bdc4aa",
-  "ham_cikti_bayt": 17218
+  "ham_cikti_sha256": "2c18bb8c1135dc46b30210f165f59fef2770ad4310c3aba1901e69e774e36c9c",
+  "ham_cikti_bayt": 17404
 }

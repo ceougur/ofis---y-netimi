@@ -1,0 +1,38 @@
+{
+  "ad": "p1-mutant-g",
+  "komut": "node --test test/p1-komsu-hucre-253.test.mjs",
+  "commit": "097ee1e70dbcc4616b12937355b0daafdb1856d8",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T08:35:19.421Z",
+  "sure_sn": 3.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 3,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P1 — kesim kaydının komşuları (Otomatik Dağıt, B 263, B 259, B 257 / B 213) › (KH2) B 263 — kilit kalkıkken kart yeniden dağıtıldı (2 × 300, 01.03 / 01.04), kilit yeniden konunca kayıttaki taksit (01.02) geri gelir: çift sıra no YOK; açık 01.03 + 01.04",
+      "konum": "test/p1-komsu-hucre-253.test.mjs:71:28",
+      "hata": "kartta aynı sıra no iki taksitte: 2027-02-01#1 2027-03-01#1 2027-04-01#2 · '1×2' !== '' (beklenen , gelen 1×2)"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-12/p1-mutant-g.log",
+  "klasor": "/root/destek-ortam/p1/mut",
+  "ham_cikti_sha256": "e681ae9c18720104a975669fe7ce53fbae00ba37e5d3b9c1ba6217764c6e512c",
+  "ham_cikti_bayt": 5974
+}
