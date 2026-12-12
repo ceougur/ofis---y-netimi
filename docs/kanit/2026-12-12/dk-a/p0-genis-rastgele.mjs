@@ -41,7 +41,7 @@ async function kos(version) {
   const r = rng(SEED);
   const pick = list => list[Math.floor(r() * list.length)];
   const st = { cari: [], f: [], ret: [], pay: [], kilit: "", gun: "2026-10-01" };
-  const log = { durumlar: {}, hatalar: {}, kayit: [], bastan: [], acilis: [] };
+  const log = { durumlar: {}, hatalar: {}, kayit: [], bastan: [], acilis: [], sayac: { cagri: 0, kurulan: 0, aday: 0, dokunulan: 0 } };
   const ilerle = () => {
     st.gun = gunEkle(st.gun, Math.floor(r() * 3));
     if (st.gun > "2027-03-14") st.gun = "2027-03-14";
@@ -159,7 +159,9 @@ async function kos(version) {
       if (!p) return;
       if (sonuc("tahsilat sil", await api.del(`/api/workspace/plans/${p.planId}/entries/${p.id}?cashForce=1`))) p.aktif = false;
     } else if (x < 0.64) {
-      sonuc("bağsız tahsilat", await api.post(`/api/workspace/accounts/${pick(st.cari)}/entries`, { kind: "in", amount: String(pick([150, 400])), date: ilerle(), method: "cash", cashForce: true, similarOk: true, note: "bağsız" }));
+      // P0_ODEME=1: bağsız ÖDEME (müşteriye çıkış — iadenin örtük geri ödemesi olabilir) de karışır.
+      const out = process.env.P0_ODEME === "1" && r() < 0.5;
+      sonuc(out ? "bağsız ödeme" : "bağsız tahsilat", await api.post(`/api/workspace/accounts/${pick(st.cari)}/entries`, { kind: out ? "out" : "in", amount: String(pick([150, 400])), date: ilerle(), method: "cash", cashForce: true, similarOk: true, note: "bağsız" }));
     } else if (x < 0.66) {
       const f = pick(st.f.filter(item => item.aktif));
       if (!f) return;
@@ -205,13 +207,25 @@ async function kos(version) {
         const api = await a.login();
         const app = a.app;
         dbPath = app.config.dbPath;
+        // Sayaç (yalnız bilgi): kilit değişiminde artımlı yolun kurduğu / aday sayısı.
+        const asil = app.context.invoices.relockOwnCards;
+        app.context.invoices.relockOwnCards = (...args) => {
+          const res = asil(...args);
+          if (args[1]?.full !== true) {
+            log.sayac.cagri += 1;
+            log.sayac.kurulan += Number(res?.rebuilt) || 0;
+            log.sayac.aday = Math.max(log.sayac.aday, Number(res?.candidates) || 0);
+            log.sayac.dokunulan += (res?.touched || []).length;
+          }
+          return res;
+        };
         if (!ilk) {
           log.acilis.push(app.context.ownCardRelock ? { rebuilt: app.context.ownCardRelock.rebuilt, mode: app.context.ownCardRelock.mode, touched: (app.context.ownCardRelock.touched || []).length } : null);
           kaydet(`açılış ${log.acilis.length}`, app);
           bastanKontrol(app, `açılış ${log.acilis.length}`);
         }
         if (ilk) {
-          for (const ad of ["R1", "R2", "R3"]) st.cari.push((await api.post("/api/workspace/accounts", { name: `DKA Rastgele ${ad}`, type: "customer", registeredOn: "2026-09-01" })).data.id);
+          for (const ad of ["R1", "R2", "R3"].slice(0, Number(process.env.P0_CARI || 3))) st.cari.push((await api.post("/api/workspace/accounts", { name: `DKA Rastgele ${ad}`, type: "customer", registeredOn: "2026-09-01" })).data.id);
           await api.post("/api/workspace/invoices", { kind: "sale", accountId: st.cari[0], issueDate: "2026-09-15", lines: [{ name: "Eski Hizmet", qty: 1, unitPrice: 1000, discountRate: 0, vatRate: 0 }], payment: pay, force: true, cashForce: true });
           ilk = false;
         }
@@ -253,4 +267,5 @@ for (let i = 0; i < n; i += 1) {
 }
 const istekAyni = JSON.stringify(yeni.durumlar) === JSON.stringify(Object.fromEntries(Object.keys(yeni.durumlar).map(k => [k, taban.durumlar[k]]))) && Object.keys(yeni.durumlar).length === Object.keys(taban.durumlar).length;
 console.log(JSON.stringify({ tohum: SEED, islem: ISLEM, tz: process.env.TZ || "", istekler: { yeni: yeni.durumlar, taban: taban.durumlar, ayni: istekAyni, hatalarYeni: yeni.hatalar }, kayitSayisi: [yeni.kayit.length, taban.kayit.length], acilisYeni: yeni.acilis, bastanFark: yeni.bastan, surumFarki: farklar }, null, 1));
+console.log(`SAYAC yeni=${JSON.stringify(yeni.sayac)} taban=${JSON.stringify(taban.sayac)}`);
 console.log(`OZET tohum=${SEED} tz=${process.env.TZ || ""} kayit=${yeni.kayit.length}/${taban.kayit.length} istekAyni=${istekAyni} surumFarki=${farklar.length} bastanFark=${yeni.bastan.length} acilis=${JSON.stringify(yeni.acilis.map(item => item?.rebuilt))}`);

@@ -1,0 +1,31 @@
+    ok 1 - devirsiz eş (kâhin sayıları): Açık Faturalar dört satır, Açık Alacak 700 / Açık Borç 520; stok Dönem Başı U 7 / N −3; Q silinmez, R silinir
+    not ok 2 - borc-alacak devri: Açık Faturalar (Fatura Tutarı özgün, TOPLAM satırları), Stok Özeti, Stok Değerleme sütunları, silme yanıtı devirli = devirsiz; bakiye / gecikmiş / Mutabakat / Gelir Tablosu maliyeti aynı
+    not ok 3 - sadece-bakiye devri: Açık Faturalar ve Stok sütunları devirli = devirsiz; Cari Listesi Borç / Alacak yalnız ölçülür (günlükte)
+not ok 1 - P4b — devirli dosyada Açık Faturalar (Fatura Tutarı), Stok (Dönem Başı) ve cari silme devirsizle AYNI
+# tests 3
+# pass 1
+# fail 2
+    not ok 2 - borc-alacak devri: Açık Faturalar (Fatura Tutarı özgün, TOPLAM satırları), Stok Özeti, Stok Değerleme sütunları, silme yanıtı devirli = devirsiz; bakiye / gecikmiş / Mutabakat / Gelir Tablosu maliyeti aynı
+      ---
+      duration_ms: 2636.118023
+      type: 'test'
+      location: '/root/destek-ortam/dk-a/eski/test/p4b-devirli-raporlar-253.test.mjs:172:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Açık Faturalar satırları (Fatura Tutarı dahil)
+        + actual - expected
+        
+          [
+        +   '10.12.2026 | Alacak (Satış) | Kısmi Müşteri | 20.11.2026 | 300,00 TL | 300,00 TL | 1–30 Gün',
+        +   '16.12.2026 | Borç (Satıştan İade) | İadeli Müşteri | 16.12.2026 | 70,00 TL | 70,00 TL | 1–30 Gün',
+        +   '22.12.2026 | Borç (Alış) | Kısmi Tedarikçi | 02.12.2026 | 450,00 TL | 450,00 TL | 1–30 Gün',
+        -   '10.12.2026 | Alacak (Satış) | Kısmi Müşteri | 20.11.2026 | 800,00 TL | 300,00 TL | 1–30 Gün',
+        -   '16.12.2026 | Borç (Satıştan İade) | İadeli Müşteri | 16.12.2026 | 120,00 TL | 70,00 TL | 1–30 Gün',
+        -   '22.12.2026 | Borç (Alış) | Kısmi Tedarikçi | 02.12.2026 | 700,00 TL | 450,00 TL | 1–30 Gün',
+            '28.12.2026 | Alacak (Satış) | Açık Müşteri | 12.12.2026 | 600,00 TL | 400,00 TL | 1–30 Gün'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '10.12.2026 | Alacak (Satış) | Kısmi Müşteri | 20.11.2026 | 800,00 TL | 300,00 TL | 1–30 Gün'
