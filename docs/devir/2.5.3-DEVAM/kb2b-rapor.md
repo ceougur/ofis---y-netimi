@@ -16,7 +16,8 @@ Başlangıç: 12.12.2026 08:09 UTC. Taban 974436858 (kâhin klasörünün son co
 - İş 2: elle senaryolar s205 … s210c + BakimB21, beklenenler model değişmeden ÖNCE (2e47d2150).
 - İş 4 (eski kâhin kırmızısı, iki TZ): 15 test, 10 kırmızı, 5 yeşil ("zaten var") — kanıt dff4040a4.
 - İş 1: model değişiklikleri + eski beklentilerin elle yeniden hesabı (bf7d66eb6); öz test iki TZ 418 / 418.
-- SÜREN KOŞU: yeni mutant aralığı 467:482 iki TZ + G3 rastgele (tohum 1–20, devirli / devirsiz) — 09:24 UTC yeniden başlatıldı (kilit bekleme sınırı 3 saat); ölçüm kilidini ana oturumun hız ölçümü tutuyor.
+- Yeni mutant aralığı 467:482 iki TZ: 15 / 15 öldü (5e5f4f3e3); G3 elle + rastgele bitti (94e390d4b).
+- SÜREN KOŞU: TAM mutasyon, yalnız UTC, 5 parça (0:100, 100:200, 200:300, 300:400, 400:482; MUTASYON_PARALEL=3, HIZLI=1) — 09:50 UTC başladı; her parça kendi kanıt commit'iyle.
 
 ## 2. Madde madde yorum (README İ21-1 … İ21-9 + "Kod sırasında netleşen")
 - **1.1 kb2-1 = A — zaten var** (M8-4 / §4 (10)); model değişmedi. Yeni s205 (devirsiz, adımsız: Aralık mahsubundan sonra Aralık alışı İPTAL, Ocak mahsubu): Ocak 360 alacak 40,00, 191 bakiyesi −60,00. TEK okuma.
@@ -122,3 +123,32 @@ Nedenler: B190 / B191 → s206 (devir durmuyor ya da SUS); B192 / B193 → (s1) 
 ayırmıyor — S-T2-1 = B bozuluyor); B197 → s160 (yazılış kilidi 280); B198 → s209k; B199 → KD3 tohum 13 (RET yok); B19A → B16 tohum 19 (alış tarafı denetlenmeyince KD3-AF SUS'u yok);
 B19B / B19D → ST21 birim testi (S-K3-1 sırası RET'e düşüyor / TYK net açığı 0); B19C → Mahsup Et sınırı birim testi (30.11 tahsilatı); B19E → B16 kısmen açık testi (SUS yok).
 Eski mutantların çapası (B180 / B181 / B184 / B185 / B187) taşındı; anlamları aynı — TAM mutasyonda koşar. Kanıt: docs/kanit/2026-12-12/kb2b-mutasyon-yeni-*.
+
+## 7. Eski kâhin kırmızısı (eski model 974436858 + yeni senaryolar / testler; iki TZ AYNI; kanıt docs/kanit/2026-12-12/kb2b-eski-kirmizi-*)
+| Test | Eski kâhinde | Neden |
+|---|---|---|
+| s206 | KIRMIZI | İ20-3 "K−2 ve öncesi" SUS (AssertionError) |
+| s209 | KIRMIZI | ak3b vade 2027-01-12 ↔ beklenen 2027-02-05 (yazılış kilidi: KP kalır) |
+| s209k | KIRMIZI | akb aynı neden |
+| s210a | KIRMIZI | redler [] ↔ ["MAHSUP_ACIK_ASIMI"] |
+| s210c | KIRMIZI | redler [] ↔ ["MAHSUP_ACIK_ASIMI"] |
+| B21 K−1 Aralık devirde SUS | KIRMIZI | AssertionError beklenirken yok |
+| B21 düşen fiş K Aralık SUS | KIRMIZI | AssertionError beklenirken yok |
+| B21 Mahsup Et sınırı girildiği an | KIRMIZI | redler [] ↔ ["MAHSUP_ACIK_ASIMI"] |
+| B21 bölme matrah önce | KIRMIZI | `kalemsiz_iade_bol` yok |
+| B21 kalemsiz iade değişmezi | KIRMIZI | `KDV_ORANLARI` yok |
+| s205, s207, s208, s208d, s210b | YEŞİL | "zaten var" (kb2-1, kb2-4'ün senaryo sayıları, kb2-5, S-K3-1 sırası) |
+Toplam 15 test, 10 kırmızı, 5 yeşil; çıkış 1 (iki TZ).
+
+## 8. G3 (eski 974436858 ↔ yeni; kanıt docs/kanit/2026-12-12/kb2b-g3-*)
+- **Elle:** 257 ortak senaryo; değişen (senaryo × dal) 9 — s67 (g2b, not2b), s73 (g2b, hat_b C2), s160 (af / g TF2 280 → 408) [1.6]; s138a, s138b, s149a, s149b, s149c, s159 (redler RET +
+  af / ak / devir açılışı) [§2]. Girdinin alanları dışında beklenmeyen fark 0. Yeni senaryolar 10 (s205 … s210c).
+- **1.6 sınıfı — bakım 20 deneyinin 18 testi:** DEĞİŞEN s67, s73, s160 (Kapatılacak Fatura bağı); DEĞİŞMEYEN s136a, s137a, s137c, s155, s156, s162, s197, ST21 (S-T2-1 = B m2), KD3_AF (iade /
+  Mahsup Et / karşılıksız sınıfı); s138a, s149a, s149b ve KD3 rastgele DEĞİŞTİ ama 1.6'dan değil §2'den (Mahsup Et RET); ST21 (bakiye 0) birim testi S-K3-1 sırasına alındı (sayılar aynı); Dosyalar
+  yeniden üretildi.
+- **1.2 sınıfı (K−2):** eski elle senaryolarda K−2 mahsuplu azalış yok → değişen yok; yalnız s206 (yeni) ve B21 birim testleri.
+- **§2 altı senaryo:** s138a / s138b / s149a / s149b / s149c / s159 — hepsi "bağsız tahsilat Mahsup Et'ten ÖNCE yazılmış" sırasında → KABUL → RET. s136 / s137 / s156 (karşı belge yalnız karşı yönlü
+  FATURA ile kapanmış — fatura görünümünde açık) değişmedi.
+- **Rastgele (tohum 1–20, yoğunluk 3, devirli + devirsiz = 40 koşu):** değişen 2 — t13 devirsiz (iki RET: ST21S1 açık 0, ST21S2 açık 50; başka alan değişmedi), t19 devirli (koştu → SUS "İ21-7 ×
+  KD3-AF": B16A1 devirli açık 0, devirsiz 150). Eski ve yenide aynı SUS'lar: t5, t11, t13 (devirli), t16, t17.
+- **SUS'tan çıkan:** s206 sınıfı (yeni). **SUS'a dönen:** t19 devirli (rastgele), `test_B16_devirli_mahsup_kismen_acik_belge_susar` (önceden de SUS — neden değişti).
