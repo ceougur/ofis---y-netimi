@@ -17,7 +17,8 @@ Başlangıç: 12.12.2026 08:09 UTC. Taban 974436858 (kâhin klasörünün son co
 - İş 4 (eski kâhin kırmızısı, iki TZ): 15 test, 10 kırmızı, 5 yeşil ("zaten var") — kanıt dff4040a4.
 - İş 1: model değişiklikleri + eski beklentilerin elle yeniden hesabı (bf7d66eb6); öz test iki TZ 418 / 418.
 - Yeni mutant aralığı 467:482 iki TZ: 15 / 15 öldü (5e5f4f3e3); G3 elle + rastgele bitti (94e390d4b).
-- SÜREN KOŞU: TAM mutasyon, yalnız UTC, 5 parça (0:100, 100:200, 200:300, 300:400, 400:482; MUTASYON_PARALEL=3, HIZLI=1) — 09:50 UTC başladı; her parça kendi kanıt commit'iyle.
+- TAM mutasyon UTC 5 parça bitti (2f4171ab2 … f06912e2d): 482 mutantın 479'u öldü; sağ kalan 3 (KD2-03, KD3-05, B149b) bu bakımın kendi kapsam kaybı → s211a / s211b + iki B21 testi + yedek SUS'u (İ21-7 × S20) ve mutant B19F eklendi (c3caebc02).
+- SÜREN KOŞU (c3caebc02 üstünde, 11:2x UTC başladı): öz test iki TZ (422 test) + hedefli mutantlar UTC 348, 372:374, 431, 482 + 482 İstanbul → kanıt `kb2b-oz-test-son-*`, `kb2b-mutasyon-p6-*`.
 
 ## 2. Madde madde yorum (README İ21-1 … İ21-9 + "Kod sırasında netleşen")
 - **1.1 kb2-1 = A — zaten var** (M8-4 / §4 (10)); model değişmedi. Yeni s205 (devirsiz, adımsız: Aralık mahsubundan sonra Aralık alışı İPTAL, Ocak mahsubu): Ocak 360 alacak 40,00, 191 bakiyesi −60,00. TEK okuma.
@@ -34,6 +35,7 @@ README "SÜRÜCÜ İÇİN (bakım 21)" 1–5: kalemsiz iade bölmesi sürücüde
 
 ## 4. SUS'tan çıkan / SUS'a dönen anahtarlar
 - **SUS'tan ÇIKAN:** devirde K−2 ve öncesinin mahsuplu ayında düşülmemiş azalış (bakım 20 İ20-3 SUS (2)) → `redler` (`DEVIR_KDV_MAHSUBU`), `redler/0/aylar` (s206: ["2024-12"]).
+- **SUS'a DÖNEN (yeni, c3caebc02):** "İ21-7 × S20" — yedekten (`yedekten`) gelen, girildiği anki açığı aşan Mahsup Et (bundan önce RET veriyordu; S20 A "eski veri aynen" ile çelişki → KULLANICIYA SORULMALI 3). Açığı aşmayan yedek kaydı KABUL.
 - **SUS'a DÖNEN (yeni):** (s1) Y−2 ve öncesinin düşülmemiş mahsuplu azalışı varken Aralık mahsubu (fiş ve sonrası); (s2) devirde K'den önceki yılın etkin Aralık mahsubu `onceki_yil_azalis` taşıyorsa (devir ve sonrası); Mahsup Et: devirli ↔ devirsiz Açık Faturalar RET / KABUL'de ayrışıyorsa ("İ21-7 × KD3-AF") ya da Değersiz yazılmış şüpheli faturalı caride ("İ21-7 × S213"). Rastgele tohum B16 (19) ve `test_B16_devirli_mahsup_kismen_acik_belge_susar` SUS'u bu yoldan (önceki İ16-13 SUS'unun yerine).
 
 ## 5. Yeni / değişen elle senaryolar ve DERS 59 TABLOSU
@@ -51,6 +53,9 @@ README "SÜRÜCÜ İÇİN (bakım 21)" 1–5: kalemsiz iade bölmesi sürücüde
 | B21 birim testleri | (s1) / (s2) SUS; bölme örnekleri; değişmez n ≥ 40; Mahsup Et 30.11 tahsilatı → RET, 40 + 60 → KABUL, 60,01 → RET | B192 / B193 (SUS yok); B194 / B195; B19C (tarih görünümü) | — |
 | s67 / s73 (değişen) | g2b 100 → 0, not2b [T2 → F2 100]; s73 hat_b C2 çıkar | yazılış kilidi (B197) | güncel kilit her bağda (B196) bu veride aynı sayı — s209 ayırır |
 | s160 (değişen) | Açık Faturalar / gecikmiş TF2 280 → 408 | yazılış kilidi (B197) | — (KULLANICIYA SORULMALI 2 — teyit) |
+| s211a (s149a verisi, S-K3-1 sırası) | KABUL; ak1 A2 −150 (08.01); devirde açık kalem S1 150 (vade 30.11), cari C3 bakiye 0 / açılış −150, net satır C3 −150, ekstre iki satır | sırayı görmeyen sınır (B19B: RET); ayırmayan devir (KD3-05 / KD3-05b) | — |
+| s211b (s138a verisi, S-K3-1 sırası) | KABUL; g1 100, g2 0; ak A2 −50 (10.12); devir açık kalem S1 150, 120|C3 100, açılış −50 | B19B; yeni yıl kuyruğunda ayırmayan kod (KD2-03) | — |
+| B21 devirden önce Mahsup Et / yedek | devirsiz gecikmiş 250,00, redler []; devirli İ16-13 SUS; yedekte açığı aşan → SUS, aşmayan → KABUL | B149b (İ16-13 susmaz), B19F (yedek RET) | — |
 | s138a / s138b / s149a / s149b / s149c / s159 (değişen) | RET; s138: Açık Faturalar [S3 100, A2 −150], açık kalem A2 −50; s149: A2 −150, devirde C3 yok; s159: Açık Faturalar MHF3 100 | sınır yok (B199) | — |
 
 ## 9. KULLANICIYA SORULMALI
@@ -69,14 +74,22 @@ README "SÜRÜCÜ İÇİN (bakım 21)" 1–5: kalemsiz iade bölmesi sürücüde
    - C: Uç durum böyle kalsın (BİLİNEN SINIR).
    Yaygın programlarda: okunmadı. Not: BAŞ MİMAR KARARI 12.12 s160'ı "daraltılmış kuralla yeniden okunacak" testler arasında saydı; kâhin A'yı uyguladı.
 
+3. **S-KSEML-S20 (Mahsup Et açık sınırı × yedekten / eski sürümden gelen veri — KAPAMA, uç durum).** S-KSEML-1 = A Mahsup Et'i girildiği anda açığı aşıyorsa reddediyor; S20 A (Y15) yedekten /
+   eski sürümden gelen veriyi "aynen" kabul ediyor. Örnek (B21 birim testi): F1 100,00 satış, A1 150,00 alış aynı caride; 20.11 bağsız tahsilat F1'i 100,00 kapatmış; yedekte 20.11 tarihli 100,00'lık
+   Mahsup Et (F1 ↔ A1) var → F1'in açığı 0, Mahsup Et açığı 100,00 aşıyor.
+   - A: yedekteki bu Mahsup Et de reddedilir (geri yükleme o kaydı almaz ya da durur — "Mahsup Et açığı aşıyor" cümlesiyle); F1 açık 0, A1 −150.
+   - B (ÖNERİ): yedek aynen korunur (S20 A); kural yalnız yeni girilen Mahsup Et'te; F1 −100 (fazla kapanış görünür), A1 −50.
+   - C: Uç durum böyle kalsın (BİLİNEN SINIR) — kâhin bu alanda susar.
+   Gerekçe (B): eski sürümde kurala tabi olmadan girilmiş veriyi geri yüklemede reddetmek kullanıcının yedeğini açılmaz kılar; yaygın programlar: okunmadı. Kâhin şimdi: SUS.
+
 ## 10. BAŞ MİMAR KARARI GEREKİYOR
 - (değerlendirmeye) İ21-7 × KD3-AF: Mahsup Et sınırını devirli dosyada Açık Faturalar'ın devirli ↔ devirsiz ayrışmasında SUSTURDUM (KD3-17 (iv) açık sorusu çözülmeden ölçü iki okumalı). KD3-17 (iv) yanıtlanınca
   (öneri a: devir açık faturayı fatura görünümü kalanıyla taşır) SUS kalkar. Başka mimari seçim yok.
 
 ## 11. SONRAKİ SÜRÜME
+- (kapandı, c3caebc02) s149a / s138a'nın S-K3-1 sıralı eşi eklendi (s211a / s211b).
 - Rastgele üreticinin S-T2-1 ekleri (KD3 tohum 13) artık Mahsup Et'i bağsız tahsilattan SONRA girdiği için RET'e düşüyor — S-T5-1 ayırması rastgele akışta oluşmuyor; üretici §4 gereği değişmedi
   (ek S-K3-1 sırasına alınabilir). Programın davranışını değiştirmez.
-- s149a / s149b'nin S-T5-1 sınıfı elle senaryoda artık oluşmuyor (birim testi `test_ST21_…` S-K3-1 sırasıyla koruyor); S-K3-1 sıralı elle eşi eklenebilir.
 
 ## 12. DOĞRULANMADI
 - Cari kâhininin Y34-4 satırlarında devirli dosya sınıfı (KD3-AF karşılığı) var mı — satırların dışını okumadım.
@@ -84,7 +97,8 @@ README "SÜRÜCÜ İÇİN (bakım 21)" 1–5: kalemsiz iade bölmesi sürücüde
 
 ## 13. DENENMEYEN
 - kb2-5 ileti metni; ödeme yönlü kart tahsilatı bağının ayrı senaryosu; fatura kartı açılışının güncel / yazılış ayrımı ayrı senaryoda (kod yolu iade / Mahsup Et ile ortak — B196 sınar);
-  (s1) / (s2) SUS'larının elle senaryosu (birim testleri var); Mahsup Et sınırının S213 SUS'u (senaryo yok — Değersiz yazılmış şüpheli fatura + Mahsup Et).
+  (s1) / (s2) SUS'larının elle senaryosu (birim testleri var); Mahsup Et sınırının S213 SUS'u (senaryo yok — Değersiz yazılmış şüpheli fatura + Mahsup Et); TAM mutasyonun İstanbul TZ'si (ana oturum);
+  TAM mutasyon c3caebc02 üstünde yeniden koşulmadı — yalnız sağ kalan 3 mutant + B19F hedefli (değişiklik yalnız yeni senaryo / test ve modelde yedek SUS dalı; öbür mutantların öldürücü testleri değişmedi).
 
 ## 16. Ana oturumun yeniden koşacağı komutlar
 ```
