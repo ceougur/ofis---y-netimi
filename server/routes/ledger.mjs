@@ -706,7 +706,8 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
   // değişmediyse (aynı güne yeniden kaydetme) iş yok. Hata işlemi geri alır (kilit de yazılmaz — kart ile kilit ayrışmaz).
   const relockCards = (user, previous, next) => {
     if (String(previous || "") === String(next || "")) return;
-    invoices?.relockOwnCards?.(user, { log });
+    // 2.5.3 P0 (B 268): kilidin bu değişimden önceki günü de verilir — yalnız kurala girişi değişen kartlar yeniden kurulur (routes/invoices.mjs relockOwnCards; işaret + önceki kilit).
+    invoices?.relockOwnCards?.(user, { log, previous: String(previous || "") });
   };
   const beforeLock = (target, force = false) => {
     if (target) pos()?.beforeLock?.(String(target), force === true);
