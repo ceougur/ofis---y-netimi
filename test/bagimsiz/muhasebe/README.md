@@ -3235,3 +3235,11 @@ sırayı görmeyen kod iki sırada aynı sonucu verir.
    sürücü programı aynı yazılış sırasıyla sürmeli (S-K3-1 sırası: Mahsup Et önce, geriye tarihli bağsız tahsilat sonra → KABUL).
 5. **SUS'a giren yeni alanlar:** (s1) Y−2 ve öncesinin düşülmemiş mahsuplu azalışı varken Aralık mahsubu; (s2) K'den önceki yılın Aralık mahsubu önceki yıl azalışını düşmüşken devir; Mahsup Et'te devirli
    ↔ devirsiz Açık Faturalar RET / KABUL'de ayrışıyorsa (KD3-AF) ya da Değersiz yazılmış şüpheli faturalı caride (S213) — sürücü bu senaryoları karşılaştırmaz.
+
+### KULLANICIYA SORULMALI / DENENMEYEN / BİLİNEN SINIRLAR (bakım 21)
+- **KULLANICIYA SORULMALI 1 (kb2-2 düşen fiş):** K−2 azalışını (A) devredilen yılın Aralık mahsubu mu, (B) azalışın izleyen yılının Aralık mahsubu mu düşer — o alanda SUS ((s1), (s2)). Öneri A.
+- **KULLANICIYA SORULMALI 2 (teyit — s160):** kb2-6 = B ile bakım 15 S-K3-2 = A'nın beklentisi 280 → 408 (güncel kilit 30.06 bağın gününü kapsar). Kâhin A'yı (güncel kilit) uyguladı.
+- **DENENMEYEN:** kb2-5 ileti metni; ödeme yönlü kart tahsilatı bağı ayrı senaryoda; fatura kartı açılışının ölçüsü ayrı senaryoda (kod yolu iade / Mahsup Et ile ortak — mutant B196);
+  (s1) / (s2) elle senaryosu (birim testi var); Mahsup Et × S213 SUS'u.
+- **BİLİNEN SINIR:** devirli dosyada Açık Faturalar devirsizden ayrışınca (KD3-17 (iv) açık) Mahsup Et sınırı SUSAR; rastgele üreticinin S-T2-1 ekleri artık RET'e düşer (S-T5-1 ayırması rastgele
+  akışta oluşmaz — üretici bu bakımda değişmedi, §4).
