@@ -2,7 +2,7 @@
 
 ANA YANIT HAZIR: ec176d8c0 (16:15 UTC)
 
-SÜREN KOŞU: — (G3 ve TAM mutasyon ana yanıttan sonra; aşağıda)
+SÜREN KOŞU: kb1d-tam-mutasyon-p1 … p4 (yalnız TZ=UTC; başlangıç 16:19 UTC; kanıt docs/kanit/2026-12-12/kb1d-tam-mutasyon-p*.{log,json})
 
 ## Sonuç
 - İki karar (KS43-1 = A, KS43-2 = A) TEK okumayla kodlandı; KARARLAR §56 koddan ÖNCE ayrı commit'te (68e0e1ad6).
