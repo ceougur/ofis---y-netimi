@@ -75,10 +75,11 @@ README "SÜRÜCÜ İÇİN (bakım 21)" 1–5: kalemsiz iade bölmesi sürücüde
    Yaygın programlarda: okunmadı. Not: BAŞ MİMAR KARARI 12.12 s160'ı "daraltılmış kuralla yeniden okunacak" testler arasında saydı; kâhin A'yı uyguladı.
 
 3. **S-KSEML-S20 (Mahsup Et açık sınırı × yedekten / eski sürümden gelen veri — KAPAMA, uç durum).** S-KSEML-1 = A Mahsup Et'i girildiği anda açığı aşıyorsa reddediyor; S20 A (Y15) yedekten /
-   eski sürümden gelen veriyi "aynen" kabul ediyor. Örnek (B21 birim testi): F1 100,00 satış, A1 150,00 alış aynı caride; 20.11 bağsız tahsilat F1'i 100,00 kapatmış; yedekte 20.11 tarihli 100,00'lık
-   Mahsup Et (F1 ↔ A1) var → F1'in açığı 0, Mahsup Et açığı 100,00 aşıyor.
-   - A: yedekteki bu Mahsup Et de reddedilir (geri yükleme o kaydı almaz ya da durur — "Mahsup Et açığı aşıyor" cümlesiyle); F1 açık 0, A1 −150.
-   - B (ÖNERİ): yedek aynen korunur (S20 A); kural yalnız yeni girilen Mahsup Et'te; F1 −100 (fazla kapanış görünür), A1 −50.
+   eski sürümden gelen veriyi "aynen" kabul ediyor. Örnek (B21 birim testi, ELLE): C1'e F1 100,00 satış (01.11), 10.11 bağsız nakit tahsilat 100,00 (F1'i kapatır), A1 100,00 alış (12.11);
+   yedekte 20.11 tarihli 100,00'lık Mahsup Et (F1 ↔ A1) var → yazıldığı anda F1'in açığı 0, Mahsup Et 100,00 açığı aşıyor.
+   - A: yedekteki bu Mahsup Et de reddedilir (geri yükleme o kaydı almaz ya da durup "Mahsup Et açığı aşıyor" cümlesini yazar); A1 100,00 açık kalır.
+   - B (ÖNERİ): yedek aynen korunur (S20 A); kural yalnız yeni girilen Mahsup Et'te; A1 Mahsup Et'le kapanır. F1 tarafının görünümü (tahsilat 100,00 bağsız artık mı, F1 fazla kapanış mı) kararda
+     yok — B seçilirse o da sorulur.
    - C: Uç durum böyle kalsın (BİLİNEN SINIR) — kâhin bu alanda susar.
    Gerekçe (B): eski sürümde kurala tabi olmadan girilmiş veriyi geri yüklemede reddetmek kullanıcının yedeğini açılmaz kılar; yaygın programlar: okunmadı. Kâhin şimdi: SUS.
 
