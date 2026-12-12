@@ -6,3 +6,15 @@
 11:03:38 kb1b-yk-eski-ist TZ=Europe/Istanbul çıkış 0 · [kanit] kb1b-yk-eski-ist: GEÇTİ · çıkış 0 · 16/16 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit afbdac7 +8 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
 11:04:01 kb1b-yk-g3 çıkış 0 (TAP özeti basmaz — döküm elle okunur)
 11:04:01 BİTTİ ana yük 7.38 7.04 6.83
+15:38:53 BAŞLA tam 1 yük 6.32 4.46 1.96
+15:40:17 kb1b-yk-tam-utc-p1 TZ=UTC çıkış 0 · [kanit] kb1b-yk-tam-utc-p1: GEÇTİ · çıkış 0 · 112/112 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit afbdac7 +10 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+15:40:17 BİTTİ tam 1 yük 3.52 4.17 2.09
+15:40:26 BAŞLA tam 2 yük 3.13 4.07 2.08
+15:41:50 kb1b-yk-tam-utc-p2 TZ=UTC çıkış 0 · [kanit] kb1b-yk-tam-utc-p2: GEÇTİ · çıkış 0 · 111/111 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit afbdac7 +12 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+15:41:50 BİTTİ tam 2 yük 1.54 3.32 1.98
+15:41:51 BAŞLA tam 3 yük 1.54 3.32 1.98
+15:43:10 kb1b-yk-tam-utc-p3 TZ=UTC çıkış 0 · [kanit] kb1b-yk-tam-utc-p3: GEÇTİ · çıkış 0 · 111/111 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit afbdac7 +14 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+15:43:10 BİTTİ tam 3 yük 5.30 4.37 2.48
+15:43:10 BAŞLA tam 4 yük 5.30 4.37 2.48
+15:44:30 kb1b-yk-tam-utc-p4 TZ=UTC çıkış 0 · [kanit] kb1b-yk-tam-utc-p4: GEÇTİ · çıkış 0 · 111/111 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit afbdac7 +16 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+15:44:30 BİTTİ tam 4 yük 2.47 3.66 2.38
