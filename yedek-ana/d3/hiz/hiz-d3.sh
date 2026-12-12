@@ -20,6 +20,9 @@
 #    YANIT ÖZETİ (sha) BEKLENEN: devirsiz okumaların HEPSİ aynı; devirli-acikFaturalar FARKLI (Fatura Tutarı özgün), devirli-stokOzetBuYil FARKLI (Dönem Başı), devirli-stokDegerleme FARKLI
 #    (ayrıntı sütunları), devirli-nakitAkisi FARKLI olabilir (devir kaleminin etiketi — vadesi aralıktaysa), devirli-cariKartiHareketsiz* FARKLI olabilir (arşivde hareketi varsa Sil nedeni),
 #    devirli-kaliciDevirRaporu FARKLI (Hareketler bölümünde Türkçe tablo adı); öbür devirli okumalar (stokOzet2026, stokOzetTum, gelirTablosu, bilanco, cariListesi, cariKartiBuyuk) AYNI.
+# GÜNCELLEME 12.12.2026 ~08:40 UTC (koşudan ÖNCE; ana oturum): YENİ = t253-d3e (5ec8fb376 = d3b + DZ1 + KB-1 + H1 + KB-2 + CI listesi). Kâhin dışı kod farkı d3b'ye göre DZ1 (devir raporunun
+#  saklanması) ve H1 (Banka Diğer İşlem formunun hesap kutusu). BEKLENEN / BÜTÇE AYNEN; DZ1 için devir adımları (ön izleme, kuru koşu, takas) ±%10 ve devirli-kaliciDevirRaporu FARKLI (yukarıdaki gibi).
+#  H1'in tek değişen isteği (formun ayar okuması) bu betiklerde yok — DENENMEYEN (tek küçük ayar okuması).
 T=${1:?kullanım: hiz-d3.sh <tür:i:ad> ...}
 ANA=/home/user/ofis---y-netimi
 Y2=/root/destek-ortam/ana-yedek
@@ -38,7 +41,7 @@ kopya() {  # $1 ref $2 ad → ayrı git worktree (ders 23 / 54); node_modules an
   echo "$e"
 }
 TABAN=$(kopya t253-taban taban) || exit 1
-YENI=$(kopya t253-d3b d3b) || exit 1
+YENI=$(kopya t253-d3e d3e) || exit 1
 veri() { rm -rf "$B/veri" && mkdir -p "$B/veri/backups" && cp -a /root/destek-ortam/temiz-100k/data "$B/veri/data" && sync; }
 yuk() { echo "yük $(cut -d' ' -f1-3 /proc/loadavg)"; }
 yedekle() {
