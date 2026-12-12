@@ -913,6 +913,7 @@ def main():
     #     kilitsiz KOPYA ile aynı ("iade hiç kilitli olmamış gibi" — Y40-3); (e) k3 (aynı kilit yeniden): iptalsiz caride k1 ile aynı (Y40-4), iadesi kilit kalkıkken iptal edilen caride iade +
     #     iptal çıkarılmış KOPYA'nın k3'ü ile aynı ("iadesiz carideki gibi"); (f) 1.6'nın sınıfı (S-DKUD4586E-1) kurulmaz → BİLİNEN SINIF satırı 0; "1.6 ADAYI" satırları SAYILIR ve yazılır.
     k40_say, k40_aday, k40_16 = 0, [], 0
+    k41_yol = [0, 0, 0]
     def _sahip(sen_):
         s_ = {}
         for a in sen_["adimlar"]:
@@ -950,7 +951,22 @@ def main():
         iptal_iade = {a["fatura"] for a in A if a["islem"] == "fatura_iptal"}
         _mi, out_i = calistir(dict(sen, adimlar=[a for a in A if not (a["islem"] == "fatura_iptal" or (a["islem"] == "iade" and a["ad"] in iptal_iade))]))
         bel = m_.son_belirsiz
-        denetle("k40 tohum %d: S-DKUD4586E-1 BİLİNEN SINIF kurulmadı (üretici aynı faturaya tek iade yazar)" % t, not any("BİLİNEN SINIF" in b and "S-DKUD4586E-1" in b for b in bel), "")
+        denetle("k40 tohum %d: S-DKUD4586E-1 BİLİNEN SINIF satırı yok (bakım 41: sınıf kural oldu)" % t, not any("BİLİNEN SINIF" in b and "S-DKUD4586E-1" in b for b in bel), "")
+        # bakım 41 (§53; girdi §3): kendi karta Taksit Tahsilatı, silinmesi, aynı faturaya ikinci iade — bu yolları taşıyan cariler (ek41)
+        kt41 = {a["id"]: a for a in A if a["islem"] == "kart_tahsilat" and a.get("fatura")}
+        sil41 = [a for a in A if a["islem"] == "kart_tahsilat_sil"]
+        iade_say = defaultdict(int)
+        for a in A:
+            if a["islem"] == "iade":
+                iade_say[a["fatura"]] += 1
+        ek41 = {sahip.get(a["fatura"]) for a in kt41.values()} | {sahip.get(f_) for f_, n_ in iade_say.items() if n_ >= 2}
+        k41_yol[0] += len(kt41); k41_yol[1] += len(sil41); k41_yol[2] += sum(1 for n_ in iade_say.values() if n_ >= 2)
+        for id_ in kt41:
+            denetle("k40 tohum %d %s: kendi karta Taksit Tahsilatı K8 sınırının içinde → kabul (§53 Y41-2 (c))" % (t, id_), out.get("adim:%s:durum" % id_, {}).get("b") == "ok", str(out.get("adim:%s:durum" % id_)))
+        i_k2, i_k2b = next(i for i, a in enumerate(A) if a.get("id") == "k2"), next(i for i, a in enumerate(A) if a.get("id") == "k2b")
+        sil_kasa = sum(M.kurus(kt41[a["tahsilat"]]["tutar"]) for a in A[i_k2:i_k2b] if a["islem"] == "kart_tahsilat_sil")
+        denetle("k40 tohum %d: Taksit Tahsilatı silinince Kasa silinen tutar kadar düşer (k2 → k2b)" % t,
+                out.get("k2b:kasa", {}).get("b") == (out.get("k2:kasa", {}).get("b") or 0) - sil_kasa, "%s → %s (silinen %d)" % (out.get("k2:kasa", {}).get("b"), out.get("k2b:kasa", {}).get("b"), sil_kasa))
         k40_aday += ["tohum %d: %s" % (t, b) for b in bel if "1.6 ADAYI" in b]
         faturalar = {a["ad"]: a for a in A if a["islem"] == "fatura"}
         for c in cariler:
@@ -974,6 +990,18 @@ def main():
                 k40_16 += len([k for k in sus16_ if k in a_ and k not in b_])
                 denetle("k40 tohum %d k2 cari %s: kilit faturayı kapsamıyor → kilitsiz kopya ile aynı (Y40-3)" % (t, c), not fark, "; ".join("%s %s ↔ %s" % (k, a_.get(k, "YOK"), b_.get(k, "YOK")) for k in fark[:4]))
             k40_say += 1
+            if c in ek41:
+                # bakım 41: kayıt TEK kaynak (Y41-1) — 'iadesiz kopya' ile anahtar eşitliği artık BEKLENMEZ (kalan iadenin kaydı iptal edilen iadeye göre kurulmuştur); SAF bakiye farkı:
+                # k3 − k1 = kilit kalkıkken silinen Taksit Tahsilatları + kilit kalkıkken iptal edilen iadeler (kilit değişiklikleri bakiyeyi değiştirmez)
+                fark_b = sum(M.kurus(kt41[a["tahsilat"]]["tutar"]) for a in A[i_k2:i_k2b] if a["islem"] == "kart_tahsilat_sil" and kt41[a["tahsilat"]]["cari"] == c)
+                for a in A[i_k2:i_k2b]:
+                    if a["islem"] == "fatura_iptal" and sahip.get(a["fatura"]) == c:
+                        ia_ = next(x for x in A if x["islem"] == "iade" and x["ad"] == a["fatura"])
+                        f_ = faturalar[ia_["fatura"]]
+                        fark_b += M.kurus(f_["tutar"]) * ia_["adet"] // f_["adet"]
+                b1, b3 = out.get("k1:cari:%s:bakiye" % c, {}).get("b"), out.get("k3:cari:%s:bakiye" % c, {}).get("b")
+                denetle("k40 tohum %d k3 cari %s: bakım 41 yolu — bakiye k1 + silinen + iptal edilen iade (%d)" % (t, c, fark_b), b1 is not None and b3 == b1 + fark_b, "%s → %s" % (b1, b3))
+                continue
             if c in iptal_c:
                 a_, b_ = _cari_anahtar(out, sahip, "k3", c), _cari_anahtar(out_i, sahip, "k3", c)
                 # yalnız iki koşuda da yazılan anahtarlar (iptal edilen iade belgesinin kendi satırı ve iadenin görünür kıldığı kendi kart satırları kopyada yok — değer karşılaştırması değil)
@@ -987,6 +1015,8 @@ def main():
             fark = sorted(k for k in set(a_) | set(b_) if a_.get(k, "YOK") != b_.get(k, "YOK"))
             denetle("k40 tohum %d k3 cari %s: %s" % (t, c, ne_), not fark, "; ".join("%s %s ↔ %s" % (k, a_.get(k, "YOK"), b_.get(k, "YOK")) for k in fark[:4]))
     print("  K40 (bakım 40): rastgele k40 tohum 1–20 × 60 — %d değişmez denetimi; 1.6 ADAYI satırı %d; Y40-3'te 'değer ↔ SUS (1.6)' kabul edilen Toplam %d" % (k40_say, len(k40_aday), k40_16))
+    print("  K41 (bakım 41): kendi karta Taksit Tahsilatı %d, silinen %d, iki iadeli fatura %d" % tuple(k41_yol))
+    denetle("bakım 41 K41 yolları kuruldu (her biri > 0)", all(x > 0 for x in k41_yol), str(k41_yol))
     for b in k40_aday:
         print("    1.6 ADAYI · " + b[:600])
     denetle("bakım 41 (§53 Y41-2 (b)): '1.6 ADAYI' etiketi kalktı — rastgele k40'ta satır yok", not k40_aday, "; ".join(k40_aday[:2])[:300])

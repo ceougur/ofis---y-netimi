@@ -1,4 +1,4 @@
-"""KB-1 (cari kâhini bakım 41) — G3: bakım 40 kâhini (t253-taban kopyası) ↔ bakım 41 kâhini, bütün elle senaryolar × kural kipleri + rastgele üreticilerin tohum 1'i.
+"""KB-1 (cari kâhini bakım 41) — G3: bakım 40 kâhini (t253-taban kopyası) ↔ bakım 41 kâhini, bütün elle senaryolar × kural kipleri + rastgele üreticilerin tohum 1'i (girdi ESKİ üreticiden — iki kâhine aynı, eski dilde çalışan girdi; bakım 41'in yeni dil adımları elle senaryolarda).
 Kullanım: python3 -I -B g3.py <eski kâhin klasörü> <yeni kâhin klasörü> > g3.json   (kâhinin kendi aracı; program değeri taşımaz)"""
 import importlib.util, json, os, subprocess, sys, glob
 
@@ -22,7 +22,7 @@ for p in sorted(glob.glob(os.path.join(YENI, "senaryolar", "*.json"))):
     with open(p, encoding="utf-8") as f:
         senaryolar.append((os.path.basename(p), json.load(f)))
 for tur, n in (("c5c", 120), ("m28", 120), ("k40", 60), ("s1", 60), ("m2", 120)):
-    r = subprocess.run([sys.executable, "-I", os.path.join(YENI, "uretici.py"), "--tur", tur, "--tohum", "1", "--islem", str(n)], capture_output=True, check=True)
+    r = subprocess.run([sys.executable, "-I", os.path.join(ESKI, "uretici.py"), "--tur", tur, "--tohum", "1", "--islem", str(n)], capture_output=True, check=True)
     senaryolar.append(("rastgele-%s-t1" % tur, json.loads(r.stdout)))
 out = {"ozet": {}, "fark": []}
 aynı = farkli = 0
