@@ -1,0 +1,32 @@
+{
+  "ad": "h1b-k-210-temel-ist",
+  "komut": "node test/e2e/senaryo-banka-210-temel.mjs",
+  "commit": "cd71d84aa9ba6576744be579bbb611ec54f010fa",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T10:32:45.610Z",
+  "sure_sn": 69.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 80,
+    "gecen": 80,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/h1b/kanit/2026-12-12/h1b-k-210-temel-ist.log",
+  "klasor": "/root/destek-ortam/ana-yk/h1b",
+  "ham_cikti_sha256": "a661b245beb0068674e7ed52097499a09dcc557a9c6862c6a19de7c3c79d51be",
+  "ham_cikti_bayt": 13078
+}

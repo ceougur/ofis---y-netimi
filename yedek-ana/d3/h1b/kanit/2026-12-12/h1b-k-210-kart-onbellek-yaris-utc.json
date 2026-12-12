@@ -1,0 +1,32 @@
+{
+  "ad": "h1b-k-210-kart-onbellek-yaris-utc",
+  "komut": "node test/e2e/banka-210-kart-onbellek-yaris.mjs",
+  "commit": "cd71d84aa9ba6576744be579bbb611ec54f010fa",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T10:41:03.300Z",
+  "sure_sn": 77.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 49,
+    "gecen": 49,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/h1b/kanit/2026-12-12/h1b-k-210-kart-onbellek-yaris-utc.log",
+  "klasor": "/root/destek-ortam/ana-yk/h1b",
+  "ham_cikti_sha256": "e5636c48aa8864aae0f2f38362760dc0ac270a1d2cf568d029db9fc4f96a5487",
+  "ham_cikti_bayt": 5486
+}

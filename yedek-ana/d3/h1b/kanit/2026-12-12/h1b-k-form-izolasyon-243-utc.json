@@ -1,0 +1,32 @@
+{
+  "ad": "h1b-k-form-izolasyon-243-utc",
+  "komut": "node test/e2e/senaryo-form-izolasyon-243.mjs",
+  "commit": "cd71d84aa9ba6576744be579bbb611ec54f010fa",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T10:42:21.254Z",
+  "sure_sn": 203.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 188,
+    "gecen": 188,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/h1b/kanit/2026-12-12/h1b-k-form-izolasyon-243-utc.log",
+  "klasor": "/root/destek-ortam/ana-yk/h1b",
+  "ham_cikti_sha256": "cbdc42036cde170d2ee94615b9b1300e0e34e09d362e46bc3dbf6bd00f1e6eef",
+  "ham_cikti_bayt": 30539
+}
