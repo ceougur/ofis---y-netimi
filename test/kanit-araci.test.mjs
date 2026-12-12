@@ -190,7 +190,7 @@ describe("kanıt aracı: gerçek koşu kaydı", () => {
 });
 
 // ---- Doğrulama kapısı (10.10.2026; kullanıcı: "yapmadığı işi yapılmış, doğrulamadığı sonucu doğrulanmış gösteremeyen süreç") ----
-const { ciState, gateVerdict, machineState, hookDecision, releaseGate, GATE_JOB, BELGE_YOLLARI, yalnizBelge } = await import(pathToFileURL(TOOL).href);
+const { ciState, gateVerdict, machineState, hookDecision, releaseGate, GATE_JOB, BELGE_YOLLARI, yalnizBelge, belgeDeseni } = await import(pathToFileURL(TOOL).href);
 const SHA = "a".repeat(40);
 const fakeGit = (over = {}) => (...args) => {
   const key = args.join(" ");
@@ -255,6 +255,35 @@ describe("yalnız belge değişen commit (ci.yml paths-ignore, kullanıcı karar
     assert.equal(yalnizBelge(["docs/2.5.1-IS-LISTESI-KAYIT.md"]), true); // 2.5.1 madde 0a (kayıt ayrı dosyada)
     assert.equal(yalnizBelge(["docs/2.5.2-IS-LISTESI.md"]), true); // 2.5.2 madde 0a
     assert.equal(yalnizBelge(["docs/2.5.2-IS-LISTESI-KAYIT.md"]), true); // 2.5.2 madde 0a (kayıt ayrı dosyada)
+    // 2.5.3 P00 (BAŞ MİMAR KARARI 12.12.2026): sürüm iş listeleri genel desenle — yeni sürüm kod değişikliği istemez.
+    assert.equal(yalnizBelge(["docs/2.5.3-IS-LISTESI.md"]), true);
+    assert.equal(yalnizBelge(["docs/2.5.3-IS-LISTESI-KAYIT.md"]), true);
+    assert.equal(yalnizBelge(["docs/2.6.0-IS-LISTESI.md", "docs/2.10.12-IS-LISTESI-KAYIT.md"]), true);
+  });
+  it("sürüm iş listesi deseni YANLIŞ dosyayı kapsamaz (testlerin okuduğu belge, kanıt, eski kopya, büyük/küçük harf)", () => {
+    for (const file of [
+      "docs/2.5.3-IS-LISTESI-ESKI.md", // ad iş listesi gibi başlıyor ama sürüm iş listesi değil
+      "docs/2.5.3-IS-LISTESI-KAYIT-ESKI.md",
+      "docs/kanit/2.5.3-IS-LISTESI.md", // `*` bölüyü geçmez
+      "docs/kanit/2026-12-12/p00-2.5.3-IS-LISTESI.md",
+      "docs/IS-LISTESI.md", // sürüm yok
+      "docs/v2.5.3-IS-LISTESI.md", // rakamla başlamıyor
+      "docs/2.5.3-IS-LISTESI.md.bak",
+      "docs/2.5.3-IS-LISTESIXmd", // nokta harfi harfine
+      "docs/2.5.3-is-listesi.md",
+      "test/2.5.3-IS-LISTESI.md",
+      "2.5.3-IS-LISTESI.md",
+      "docs/devir", // klasörün kendisi değil, içi
+      "docs/BANKA-MODULU-PLAN.md",
+    ]) assert.equal(yalnizBelge([file]), false, file);
+    // Belge ile kod birlikte: yalnız belge değil.
+    assert.equal(yalnizBelge(["docs/2.5.3-IS-LISTESI.md", "tools/kanit.mjs"]), false);
+  });
+  it("desen yalnız GitHub'ın aynı anlama geldiği alt kümeyi kullanır (`?`, `+`, `!` başka anlam — reddedilir)", () => {
+    for (const pattern of BELGE_YOLLARI) assert.doesNotThrow(() => belgeDeseni(pattern), pattern);
+    for (const pattern of ["docs/2.5.?-IS-LISTESI.md", "docs/[0-9]+-IS-LISTESI.md", "!docs/x.md", "docs/[0-9-IS.md", "docs/[.]x.md"]) assert.throws(() => belgeDeseni(pattern), /desteklenmiyor/, pattern);
+    assert.equal(belgeDeseni("docs/devir/**").test("docs/devir/2.5.3-DEVAM/p00-rapor.md"), true);
+    assert.equal(belgeDeseni("docs/[0-9]*-IS-LISTESI.md").test("docs/2.5.3-DEVAM/x-IS-LISTESI.md"), false);
   });
   it("ci.yml push paths-ignore listesi BELGE_YOLLARI ile aynı; pull_request süzgeçsiz", () => {
     const yml = readFileSync(path.join(ROOT, ".github", "workflows", "ci.yml"), "utf8");
