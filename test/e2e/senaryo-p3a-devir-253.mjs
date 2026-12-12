@@ -227,6 +227,8 @@ try {
   ok(tazelemeIstegi >= 1, `ön koşul: ön izleme yeniden okundu ve geciktirildi (${tazelemeIstegi} istek × 2,5 sn)`);
   ok(iz.tamam >= 1 && iz.birlikte === 0, `'Denetim Tamam' görünürken eski 'Devir Denetimi Tutmadı' nedeni hiç görünmez (Denetim Tamam çizimi ${iz.tamam}, eski nedenle birlikte ${iz.birlikte}${iz.ornek ? `; görülen: “${iz.ornek}”` : ""})`);
   ok(kalkti, "ikinci Denetle tamam → rapordan eski neden kalktı");
+  await page.$eval("#adm-devir [data-devir-dene-sonuc]", node => node.scrollIntoView({ block: "start" }));
+  await shot("01b-masaustu-denetim-tamam");
   await page.click("#adm-devir [data-devir-ileri]");
   await page.waitForSelector('#adm-devir [data-devir-sihirbaz][data-adim="5"]');
   await page.click("#adm-devir [data-devir-ileri]");
