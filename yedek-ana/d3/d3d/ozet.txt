@@ -1,0 +1,6 @@
+06:52:45 BAŞLA yapim yük 3.08 3.59 4.14 HEAD 1a078e9a9 MERGE_HEAD 36a812c1d
+06:56:22 d3d-kahin-cari-yapim TZ=Europe/Istanbul çıkış 1
+06:56:22 BİTTİ yapim yük 4.74 4.15 4.24
+07:00:26 BAŞLA yapim yük 1.59 3.10 3.81 HEAD 1a078e9a9 MERGE_HEAD 36a812c1d
+07:14:35 d3d-kahin-cari-yapim TZ=Europe/Istanbul çıkış 1
+07:14:35 BİTTİ yapim yük 4.69 5.16 4.34

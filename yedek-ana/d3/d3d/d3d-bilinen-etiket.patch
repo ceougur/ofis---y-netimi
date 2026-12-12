@@ -1,0 +1,332 @@
+diff --git a/test/bagimsiz/cari/BILINEN.json b/test/bagimsiz/cari/BILINEN.json
+index 16784d86a..a0a9f2b81 100644
+--- a/test/bagimsiz/cari/BILINEN.json
++++ b/test/bagimsiz/cari/BILINEN.json
+@@ -5625,45 +5625,6 @@
+    "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
+    "kahinKurali": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
+   },
+-  {
+-   "senaryo": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi",
+-   "anahtar": "k1:fatura:SIP:acik",
+-   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ (liste başlığındaki 'kâhin doğru kalır' varsayımının istisnası).",
+-   "beklenen": 30000,
+-   "program": 0,
+-   "neden": "Fazla ödenmiş taksitli faturaya kilit yokken yazılan iadenin belgesi açık kalemlerde görünmez (program ve 2.5.1); kâhin 300 açık bekliyor; bakiye iki tarafta doğru.",
+-   "dogrulama": "ana oturum 10.12.2026: B2 sınama ağacı (birleşik ağaç 7244baf60 + KC-39 a06d68e4d birleşimi + koşucu eşlemesi) varsayılan koşu (kos.mjs --yapim-asamasi-yaz, TZ=UTC, 22:35–22:48 UTC) değerleri AYNEN; paket farkı yapim-fark.py ile okundu (kapanan 6, yeni 6, değeri değişen 0); iki TZ kâhin koşusu t252-b2'de",
+-   "kural": "2.5.0",
+-   "paket": "Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi)",
+-   "sinif": "İNCELE AJAN · SINIF DIŞI",
+-   "kahinKurali": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)"
+-  },
+-  {
+-   "senaryo": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi",
+-   "anahtar": "k1:fatura:SIP:gosterilen",
+-   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ (liste başlığındaki 'kâhin doğru kalır' varsayımının istisnası).",
+-   "beklenen": 30000,
+-   "program": 0,
+-   "neden": "Fazla ödenmiş taksitli faturaya kilit yokken yazılan iadenin belgesi açık kalemlerde görünmez (program ve 2.5.1); kâhin 300 açık bekliyor; bakiye iki tarafta doğru.",
+-   "dogrulama": "ana oturum 10.12.2026: B2 sınama ağacı (birleşik ağaç 7244baf60 + KC-39 a06d68e4d birleşimi + koşucu eşlemesi) varsayılan koşu (kos.mjs --yapim-asamasi-yaz, TZ=UTC, 22:35–22:48 UTC) değerleri AYNEN; paket farkı yapim-fark.py ile okundu (kapanan 6, yeni 6, değeri değişen 0); iki TZ kâhin koşusu t252-b2'de",
+-   "kural": "2.5.0",
+-   "paket": "Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi)",
+-   "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
+-   "kahinKurali": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+-  },
+-  {
+-   "senaryo": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi",
+-   "anahtar": "k1:fatura:SIP:liste:gosterilen",
+-   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ (liste başlığındaki 'kâhin doğru kalır' varsayımının istisnası).",
+-   "beklenen": 30000,
+-   "program": 0,
+-   "neden": "Fazla ödenmiş taksitli faturaya kilit yokken yazılan iadenin belgesi açık kalemlerde görünmez (program ve 2.5.1); kâhin 300 açık bekliyor; bakiye iki tarafta doğru.",
+-   "dogrulama": "ana oturum 10.12.2026: B2 sınama ağacı (birleşik ağaç 7244baf60 + KC-39 a06d68e4d birleşimi + koşucu eşlemesi) varsayılan koşu (kos.mjs --yapim-asamasi-yaz, TZ=UTC, 22:35–22:48 UTC) değerleri AYNEN; paket farkı yapim-fark.py ile okundu (kapanan 6, yeni 6, değeri değişen 0); iki TZ kâhin koşusu t252-b2'de",
+-   "kural": "2.5.0",
+-   "paket": "Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi)",
+-   "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
+-   "kahinKurali": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+-  },
+   {
+    "senaryo": "d83-c5c-s-kc37-1-pos-iade-ayri-kalem-08-01",
+    "anahtar": "k1:hareket:i1:kalan",
+@@ -9035,214 +8996,6 @@
+    "sinif": "BİLİNEN DEĞİŞTİ KULLANICI · KC-40",
+    "kahinKurali": "B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c)) · BİLİNEN listesinde program 30000 / kâhin 90000 (2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır.) — liste ya da ürün yeniden incelenmeli"
+   },
+-  {
+-   "senaryo": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi",
+-   "anahtar": "k1:kart:fatura:TFP:toplam",
+-   "kaynak": "BAŞ MİMAR (11.12.2026 16:44 UTC; BM-KC40-K2, kullanıcıya gösterilir): taksitli faturanın KENDİ kartının iadeden sonra gösterdiği Toplam — kâhin ödenmiş taksidi kartta bırakıyor, program kartı 2.5.1'deki gibi kesiyor; Kalan, Ödenen dışı sayılar, cari bakiyesi ve gecikmiş iki tarafta aynı (yalnız gösterim). Kullanıcının bu gösterim için ayrı kararı yok (BM-KC40-K1 (1) Y23-6 (ii) ile aynı aile) — karar 2.5.3'ün toplu kâhin bakımında; kâhin DEĞİŞTİRİLMEDİ (ders 40).",
+-   "beklenen": 90000,
+-   "program": 60000,
+-   "neden": "Taksitli faturanın kendi kartının Toplam'ı iadeden sonra (kilitsiz ya da kilit kalkmış / kilit faturadan önce) — program 2.5.1 gibi; yalnız gösterim.",
+-   "dogrulama": "ana oturum 11.12.2026 16:44 UTC: aday 3 (fef57a73a = f7beac70c + KC-40) + koşucu eşlemesi (taksitli faturanın kendi kartı her faturada okunur); kos.mjs alt kümesi TZ=UTC aday ve KAHIN_PROGRAM_KOKU=v251-k (2.5.1'in gerçek kodu) — aday değeri 2.5.1 ile BİREBİR (62 / 62); ham çıktı ana yedek dalı yedek-ana/d2/kc40-esle/cikti-UTC (esle, esle-v251, deney2-aday, deney2-v251)",
+-   "kural": "2.5.0",
+-   "paket": "Kendi kart Toplam gösterimi (2.5.3 kâhin)",
+-   "sinif": "BULGU BAŞ MİMAR · KC-40",
+-   "kahinKurali": "S99 faturanın kendi kartı = fatura tutarı"
+-  },
+-  {
+-   "senaryo": "k40-02-c5c-c7b-kilitsiz-iade-15-01",
+-   "anahtar": "k1:fatura:IAB3:acik",
+-   "kaynak": "KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. KC-40'ın yeni senaryolarında aynı sınıf (kilitsiz / iadesi açığını aşan taksitli faturanın iade belgesi). BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ.",
+-   "beklenen": 10000,
+-   "program": 0,
+-   "neden": "İadenin faturanın açığını aşan kısmı iade belgesinde açık görünmez (program ve 2.5.1); kâhin açık bekliyor; bakiye iki tarafta doğru.",
+-   "dogrulama": "ana oturum 11.12.2026 16:44 UTC: aday 3 (fef57a73a = f7beac70c + KC-40) + koşucu eşlemesi (taksitli faturanın kendi kartı her faturada okunur); kos.mjs alt kümesi TZ=UTC aday ve KAHIN_PROGRAM_KOKU=v251-k (2.5.1'in gerçek kodu) — aday değeri 2.5.1 ile BİREBİR (62 / 62); ham çıktı ana yedek dalı yedek-ana/d2/kc40-esle/cikti-UTC (esle, esle-v251, deney2-aday, deney2-v251)",
+-   "kural": "2.5.0",
+-   "paket": "S-D82-1 (2.5.3 kâhin)",
+-   "sinif": "İNCELE AJAN · KC-40",
+-   "kahinKurali": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)"
+-  },
+-  {
+-   "senaryo": "k40-02-c5c-c7b-kilitsiz-iade-15-01",
+-   "anahtar": "k1:fatura:IAB3:gosterilen",
+-   "kaynak": "KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. KC-40'ın yeni senaryolarında aynı sınıf (kilitsiz / iadesi açığını aşan taksitli faturanın iade belgesi). BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ.",
+-   "beklenen": 10000,
+-   "program": 0,
+-   "neden": "İadenin faturanın açığını aşan kısmı iade belgesinde açık görünmez (program ve 2.5.1); kâhin açık bekliyor; bakiye iki tarafta doğru.",
+-   "dogrulama": "ana oturum 11.12.2026 16:44 UTC: aday 3 (fef57a73a = f7beac70c + KC-40) + koşucu eşlemesi (taksitli faturanın kendi kartı her faturada okunur); kos.mjs alt kümesi TZ=UTC aday ve KAHIN_PROGRAM_KOKU=v251-k (2.5.1'in gerçek kodu) — aday değeri 2.5.1 ile BİREBİR (62 / 62); ham çıktı ana yedek dalı yedek-ana/d2/kc40-esle/cikti-UTC (esle, esle-v251, deney2-aday, deney2-v251)",
+-   "kural": "2.5.0",
+-   "paket": "S-D82-1 (2.5.3 kâhin)",
+-   "sinif": "İNCELE AJAN · KC-40",
+-   "kahinKurali": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+-  },
+-  {
+-   "senaryo": "k40-02-c5c-c7b-kilitsiz-iade-15-01",
+-   "anahtar": "k1:fatura:IAB3:liste:gosterilen",
+-   "kaynak": "KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. KC-40'ın yeni senaryolarında aynı sınıf (kilitsiz / iadesi açığını aşan taksitli faturanın iade belgesi). BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ.",
+-   "beklenen": 10000,
+-   "program": 0,
+-   "neden": "İadenin faturanın açığını aşan kısmı iade belgesinde açık görünmez (program ve 2.5.1); kâhin açık bekliyor; bakiye iki tarafta doğru.",
+-   "dogrulama": "ana oturum 11.12.2026 16:44 UTC: aday 3 (fef57a73a = f7beac70c + KC-40) + koşucu eşlemesi (taksitli faturanın kendi kartı her faturada okunur); kos.mjs alt kümesi TZ=UTC aday ve KAHIN_PROGRAM_KOKU=v251-k (2.5.1'in gerçek kodu) — aday değeri 2.5.1 ile BİREBİR (62 / 62); ham çıktı ana yedek dalı yedek-ana/d2/kc40-esle/cikti-UTC (esle, esle-v251, deney2-aday, deney2-v251)",
+-   "kural": "2.5.0",
+-   "paket": "S-D82-1 (2.5.3 kâhin)",
+-   "sinif": "İNCELE AJAN · KC-40",
+-   "kahinKurali": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+-  },
+-  {
+-   "senaryo": "k40-02-c5c-c7b-kilitsiz-iade-15-01",
+-   "anahtar": "k1:kart:fatura:FAB2:toplam",
+-   "kaynak": "BAŞ MİMAR (11.12.2026 16:44 UTC; BM-KC40-K2, kullanıcıya gösterilir): taksitli faturanın KENDİ kartının iadeden sonra gösterdiği Toplam — kâhin ödenmiş taksidi kartta bırakıyor, program kartı 2.5.1'deki gibi kesiyor; Kalan, Ödenen dışı sayılar, cari bakiyesi ve gecikmiş iki tarafta aynı (yalnız gösterim). Kullanıcının bu gösterim için ayrı kararı yok (BM-KC40-K1 (1) Y23-6 (ii) ile aynı aile) — karar 2.5.3'ün toplu kâhin bakımında; kâhin DEĞİŞTİRİLMEDİ (ders 40).",
+-   "beklenen": 30000,
+-   "program": 0,
+-   "neden": "Taksitli faturanın kendi kartının Toplam'ı iadeden sonra (kilitsiz ya da kilit kalkmış / kilit faturadan önce) — program 2.5.1 gibi; yalnız gösterim.",
+-   "dogrulama": "ana oturum 11.12.2026 16:44 UTC: aday 3 (fef57a73a = f7beac70c + KC-40) + koşucu eşlemesi (taksitli faturanın kendi kartı her faturada okunur); kos.mjs alt kümesi TZ=UTC aday ve KAHIN_PROGRAM_KOKU=v251-k (2.5.1'in gerçek kodu) — aday değeri 2.5.1 ile BİREBİR (62 / 62); ham çıktı ana yedek dalı yedek-ana/d2/kc40-esle/cikti-UTC (esle, esle-v251, deney2-aday, deney2-v251)",
+-   "kural": "2.5.0",
+-   "paket": "Kendi kart Toplam gösterimi (2.5.3 kâhin)",
+-   "sinif": "BULGU BAŞ MİMAR · KC-40",
+-   "kahinKurali": "S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü"
+-  },
+-  {
+-   "senaryo": "k40-02-c5c-c7b-kilitsiz-iade-15-01",
+-   "anahtar": "k1:kart:fatura:FAB3:toplam",
+-   "kaynak": "BAŞ MİMAR (11.12.2026 16:44 UTC; BM-KC40-K2, kullanıcıya gösterilir): taksitli faturanın KENDİ kartının iadeden sonra gösterdiği Toplam — kâhin ödenmiş taksidi kartta bırakıyor, program kartı 2.5.1'deki gibi kesiyor; Kalan, Ödenen dışı sayılar, cari bakiyesi ve gecikmiş iki tarafta aynı (yalnız gösterim). Kullanıcının bu gösterim için ayrı kararı yok (BM-KC40-K1 (1) Y23-6 (ii) ile aynı aile) — karar 2.5.3'ün toplu kâhin bakımında; kâhin DEĞİŞTİRİLMEDİ (ders 40).",
+-   "beklenen": 30000,
+-   "program": 0,
+-   "neden": "Taksitli faturanın kendi kartının Toplam'ı iadeden sonra (kilitsiz ya da kilit kalkmış / kilit faturadan önce) — program 2.5.1 gibi; yalnız gösterim.",
+-   "dogrulama": "ana oturum 11.12.2026 16:44 UTC: aday 3 (fef57a73a = f7beac70c + KC-40) + koşucu eşlemesi (taksitli faturanın kendi kartı her faturada okunur); kos.mjs alt kümesi TZ=UTC aday ve KAHIN_PROGRAM_KOKU=v251-k (2.5.1'in gerçek kodu) — aday değeri 2.5.1 ile BİREBİR (62 / 62); ham çıktı ana yedek dalı yedek-ana/d2/kc40-esle/cikti-UTC (esle, esle-v251, deney2-aday, deney2-v251)",
+-   "kural": "2.5.0",
+-   "paket": "Kendi kart Toplam gösterimi (2.5.3 kâhin)",
+-   "sinif": "BULGU BAŞ MİMAR · KC-40",
+-   "kahinKurali": "S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü"
+-  },
+-  {
+-   "senaryo": "k40-03-c5c-c7b-kilitsiz-iade-15-02",
+-   "anahtar": "k1:fatura:IAB3:acik",
+-   "kaynak": "KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. KC-40'ın yeni senaryolarında aynı sınıf (kilitsiz / iadesi açığını aşan taksitli faturanın iade belgesi). BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ.",
+-   "beklenen": 10000,
+-   "program": 0,
+-   "neden": "İadenin faturanın açığını aşan kısmı iade belgesinde açık görünmez (program ve 2.5.1); kâhin açık bekliyor; bakiye iki tarafta doğru.",
+-   "dogrulama": "ana oturum 11.12.2026 16:44 UTC: aday 3 (fef57a73a = f7beac70c + KC-40) + koşucu eşlemesi (taksitli faturanın kendi kartı her faturada okunur); kos.mjs alt kümesi TZ=UTC aday ve KAHIN_PROGRAM_KOKU=v251-k (2.5.1'in gerçek kodu) — aday değeri 2.5.1 ile BİREBİR (62 / 62); ham çıktı ana yedek dalı yedek-ana/d2/kc40-esle/cikti-UTC (esle, esle-v251, deney2-aday, deney2-v251)",
+-   "kural": "2.5.0",
+-   "paket": "S-D82-1 (2.5.3 kâhin)",
+-   "sinif": "İNCELE AJAN · KC-40",
+-   "kahinKurali": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)"
+-  },
+-  {
+-   "senaryo": "k40-03-c5c-c7b-kilitsiz-iade-15-02",
+-   "anahtar": "k1:fatura:IAB3:gosterilen",
+-   "kaynak": "KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. KC-40'ın yeni senaryolarında aynı sınıf (kilitsiz / iadesi açığını aşan taksitli faturanın iade belgesi). BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ.",
+-   "beklenen": 10000,
+-   "program": 0,
+-   "neden": "İadenin faturanın açığını aşan kısmı iade belgesinde açık görünmez (program ve 2.5.1); kâhin açık bekliyor; bakiye iki tarafta doğru.",
+-   "dogrulama": "ana oturum 11.12.2026 16:44 UTC: aday 3 (fef57a73a = f7beac70c + KC-40) + koşucu eşlemesi (taksitli faturanın kendi kartı her faturada okunur); kos.mjs alt kümesi TZ=UTC aday ve KAHIN_PROGRAM_KOKU=v251-k (2.5.1'in gerçek kodu) — aday değeri 2.5.1 ile BİREBİR (62 / 62); ham çıktı ana yedek dalı yedek-ana/d2/kc40-esle/cikti-UTC (esle, esle-v251, deney2-aday, deney2-v251)",
+-   "kural": "2.5.0",
+-   "paket": "S-D82-1 (2.5.3 kâhin)",
+-   "sinif": "İNCELE AJAN · KC-40",
+-   "kahinKurali": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+-  },
+-  {
+-   "senaryo": "k40-03-c5c-c7b-kilitsiz-iade-15-02",
+-   "anahtar": "k1:fatura:IAB3:liste:gosterilen",
+-   "kaynak": "KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. KC-40'ın yeni senaryolarında aynı sınıf (kilitsiz / iadesi açığını aşan taksitli faturanın iade belgesi). BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ.",
+-   "beklenen": 10000,
+-   "program": 0,
+-   "neden": "İadenin faturanın açığını aşan kısmı iade belgesinde açık görünmez (program ve 2.5.1); kâhin açık bekliyor; bakiye iki tarafta doğru.",
+-   "dogrulama": "ana oturum 11.12.2026 16:44 UTC: aday 3 (fef57a73a = f7beac70c + KC-40) + koşucu eşlemesi (taksitli faturanın kendi kartı her faturada okunur); kos.mjs alt kümesi TZ=UTC aday ve KAHIN_PROGRAM_KOKU=v251-k (2.5.1'in gerçek kodu) — aday değeri 2.5.1 ile BİREBİR (62 / 62); ham çıktı ana yedek dalı yedek-ana/d2/kc40-esle/cikti-UTC (esle, esle-v251, deney2-aday, deney2-v251)",
+-   "kural": "2.5.0",
+-   "paket": "S-D82-1 (2.5.3 kâhin)",
+-   "sinif": "İNCELE AJAN · KC-40",
+-   "kahinKurali": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+-  },
+-  {
+-   "senaryo": "k40-03-c5c-c7b-kilitsiz-iade-15-02",
+-   "anahtar": "k1:kart:fatura:FAB2:toplam",
+-   "kaynak": "BAŞ MİMAR (11.12.2026 16:44 UTC; BM-KC40-K2, kullanıcıya gösterilir): taksitli faturanın KENDİ kartının iadeden sonra gösterdiği Toplam — kâhin ödenmiş taksidi kartta bırakıyor, program kartı 2.5.1'deki gibi kesiyor; Kalan, Ödenen dışı sayılar, cari bakiyesi ve gecikmiş iki tarafta aynı (yalnız gösterim). Kullanıcının bu gösterim için ayrı kararı yok (BM-KC40-K1 (1) Y23-6 (ii) ile aynı aile) — karar 2.5.3'ün toplu kâhin bakımında; kâhin DEĞİŞTİRİLMEDİ (ders 40).",
+-   "beklenen": 30000,
+-   "program": 0,
+-   "neden": "Taksitli faturanın kendi kartının Toplam'ı iadeden sonra (kilitsiz ya da kilit kalkmış / kilit faturadan önce) — program 2.5.1 gibi; yalnız gösterim.",
+-   "dogrulama": "ana oturum 11.12.2026 16:44 UTC: aday 3 (fef57a73a = f7beac70c + KC-40) + koşucu eşlemesi (taksitli faturanın kendi kartı her faturada okunur); kos.mjs alt kümesi TZ=UTC aday ve KAHIN_PROGRAM_KOKU=v251-k (2.5.1'in gerçek kodu) — aday değeri 2.5.1 ile BİREBİR (62 / 62); ham çıktı ana yedek dalı yedek-ana/d2/kc40-esle/cikti-UTC (esle, esle-v251, deney2-aday, deney2-v251)",
+-   "kural": "2.5.0",
+-   "paket": "Kendi kart Toplam gösterimi (2.5.3 kâhin)",
+-   "sinif": "BULGU BAŞ MİMAR · KC-40",
+-   "kahinKurali": "S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü"
+-  },
+-  {
+-   "senaryo": "k40-03-c5c-c7b-kilitsiz-iade-15-02",
+-   "anahtar": "k1:kart:fatura:FAB3:toplam",
+-   "kaynak": "BAŞ MİMAR (11.12.2026 16:44 UTC; BM-KC40-K2, kullanıcıya gösterilir): taksitli faturanın KENDİ kartının iadeden sonra gösterdiği Toplam — kâhin ödenmiş taksidi kartta bırakıyor, program kartı 2.5.1'deki gibi kesiyor; Kalan, Ödenen dışı sayılar, cari bakiyesi ve gecikmiş iki tarafta aynı (yalnız gösterim). Kullanıcının bu gösterim için ayrı kararı yok (BM-KC40-K1 (1) Y23-6 (ii) ile aynı aile) — karar 2.5.3'ün toplu kâhin bakımında; kâhin DEĞİŞTİRİLMEDİ (ders 40).",
+-   "beklenen": 30000,
+-   "program": 0,
+-   "neden": "Taksitli faturanın kendi kartının Toplam'ı iadeden sonra (kilitsiz ya da kilit kalkmış / kilit faturadan önce) — program 2.5.1 gibi; yalnız gösterim.",
+-   "dogrulama": "ana oturum 11.12.2026 16:44 UTC: aday 3 (fef57a73a = f7beac70c + KC-40) + koşucu eşlemesi (taksitli faturanın kendi kartı her faturada okunur); kos.mjs alt kümesi TZ=UTC aday ve KAHIN_PROGRAM_KOKU=v251-k (2.5.1'in gerçek kodu) — aday değeri 2.5.1 ile BİREBİR (62 / 62); ham çıktı ana yedek dalı yedek-ana/d2/kc40-esle/cikti-UTC (esle, esle-v251, deney2-aday, deney2-v251)",
+-   "kural": "2.5.0",
+-   "paket": "Kendi kart Toplam gösterimi (2.5.3 kâhin)",
+-   "sinif": "BULGU BAŞ MİMAR · KC-40",
+-   "kahinKurali": "S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü"
+-  },
+-  {
+-   "senaryo": "k40-04-c5c-c7b-kilitsiz-iade-15-03",
+-   "anahtar": "k1:fatura:IAB3:acik",
+-   "kaynak": "KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. KC-40'ın yeni senaryolarında aynı sınıf (kilitsiz / iadesi açığını aşan taksitli faturanın iade belgesi). BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ.",
+-   "beklenen": 10000,
+-   "program": 0,
+-   "neden": "İadenin faturanın açığını aşan kısmı iade belgesinde açık görünmez (program ve 2.5.1); kâhin açık bekliyor; bakiye iki tarafta doğru.",
+-   "dogrulama": "ana oturum 11.12.2026 16:44 UTC: aday 3 (fef57a73a = f7beac70c + KC-40) + koşucu eşlemesi (taksitli faturanın kendi kartı her faturada okunur); kos.mjs alt kümesi TZ=UTC aday ve KAHIN_PROGRAM_KOKU=v251-k (2.5.1'in gerçek kodu) — aday değeri 2.5.1 ile BİREBİR (62 / 62); ham çıktı ana yedek dalı yedek-ana/d2/kc40-esle/cikti-UTC (esle, esle-v251, deney2-aday, deney2-v251)",
+-   "kural": "2.5.0",
+-   "paket": "S-D82-1 (2.5.3 kâhin)",
+-   "sinif": "İNCELE AJAN · KC-40",
+-   "kahinKurali": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)"
+-  },
+-  {
+-   "senaryo": "k40-04-c5c-c7b-kilitsiz-iade-15-03",
+-   "anahtar": "k1:fatura:IAB3:gosterilen",
+-   "kaynak": "KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. KC-40'ın yeni senaryolarında aynı sınıf (kilitsiz / iadesi açığını aşan taksitli faturanın iade belgesi). BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ.",
+-   "beklenen": 10000,
+-   "program": 0,
+-   "neden": "İadenin faturanın açığını aşan kısmı iade belgesinde açık görünmez (program ve 2.5.1); kâhin açık bekliyor; bakiye iki tarafta doğru.",
+-   "dogrulama": "ana oturum 11.12.2026 16:44 UTC: aday 3 (fef57a73a = f7beac70c + KC-40) + koşucu eşlemesi (taksitli faturanın kendi kartı her faturada okunur); kos.mjs alt kümesi TZ=UTC aday ve KAHIN_PROGRAM_KOKU=v251-k (2.5.1'in gerçek kodu) — aday değeri 2.5.1 ile BİREBİR (62 / 62); ham çıktı ana yedek dalı yedek-ana/d2/kc40-esle/cikti-UTC (esle, esle-v251, deney2-aday, deney2-v251)",
+-   "kural": "2.5.0",
+-   "paket": "S-D82-1 (2.5.3 kâhin)",
+-   "sinif": "İNCELE AJAN · KC-40",
+-   "kahinKurali": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+-  },
+-  {
+-   "senaryo": "k40-04-c5c-c7b-kilitsiz-iade-15-03",
+-   "anahtar": "k1:fatura:IAB3:liste:gosterilen",
+-   "kaynak": "KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. KC-40'ın yeni senaryolarında aynı sınıf (kilitsiz / iadesi açığını aşan taksitli faturanın iade belgesi). BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ.",
+-   "beklenen": 10000,
+-   "program": 0,
+-   "neden": "İadenin faturanın açığını aşan kısmı iade belgesinde açık görünmez (program ve 2.5.1); kâhin açık bekliyor; bakiye iki tarafta doğru.",
+-   "dogrulama": "ana oturum 11.12.2026 16:44 UTC: aday 3 (fef57a73a = f7beac70c + KC-40) + koşucu eşlemesi (taksitli faturanın kendi kartı her faturada okunur); kos.mjs alt kümesi TZ=UTC aday ve KAHIN_PROGRAM_KOKU=v251-k (2.5.1'in gerçek kodu) — aday değeri 2.5.1 ile BİREBİR (62 / 62); ham çıktı ana yedek dalı yedek-ana/d2/kc40-esle/cikti-UTC (esle, esle-v251, deney2-aday, deney2-v251)",
+-   "kural": "2.5.0",
+-   "paket": "S-D82-1 (2.5.3 kâhin)",
+-   "sinif": "İNCELE AJAN · KC-40",
+-   "kahinKurali": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+-  },
+-  {
+-   "senaryo": "k40-04-c5c-c7b-kilitsiz-iade-15-03",
+-   "anahtar": "k1:kart:fatura:FAB2:toplam",
+-   "kaynak": "BAŞ MİMAR (11.12.2026 16:44 UTC; BM-KC40-K2, kullanıcıya gösterilir): taksitli faturanın KENDİ kartının iadeden sonra gösterdiği Toplam — kâhin ödenmiş taksidi kartta bırakıyor, program kartı 2.5.1'deki gibi kesiyor; Kalan, Ödenen dışı sayılar, cari bakiyesi ve gecikmiş iki tarafta aynı (yalnız gösterim). Kullanıcının bu gösterim için ayrı kararı yok (BM-KC40-K1 (1) Y23-6 (ii) ile aynı aile) — karar 2.5.3'ün toplu kâhin bakımında; kâhin DEĞİŞTİRİLMEDİ (ders 40).",
+-   "beklenen": 30000,
+-   "program": 0,
+-   "neden": "Taksitli faturanın kendi kartının Toplam'ı iadeden sonra (kilitsiz ya da kilit kalkmış / kilit faturadan önce) — program 2.5.1 gibi; yalnız gösterim.",
+-   "dogrulama": "ana oturum 11.12.2026 16:44 UTC: aday 3 (fef57a73a = f7beac70c + KC-40) + koşucu eşlemesi (taksitli faturanın kendi kartı her faturada okunur); kos.mjs alt kümesi TZ=UTC aday ve KAHIN_PROGRAM_KOKU=v251-k (2.5.1'in gerçek kodu) — aday değeri 2.5.1 ile BİREBİR (62 / 62); ham çıktı ana yedek dalı yedek-ana/d2/kc40-esle/cikti-UTC (esle, esle-v251, deney2-aday, deney2-v251)",
+-   "kural": "2.5.0",
+-   "paket": "Kendi kart Toplam gösterimi (2.5.3 kâhin)",
+-   "sinif": "BULGU BAŞ MİMAR · KC-40",
+-   "kahinKurali": "S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü"
+-  },
+-  {
+-   "senaryo": "k40-04-c5c-c7b-kilitsiz-iade-15-03",
+-   "anahtar": "k1:kart:fatura:FAB3:toplam",
+-   "kaynak": "BAŞ MİMAR (11.12.2026 16:44 UTC; BM-KC40-K2, kullanıcıya gösterilir): taksitli faturanın KENDİ kartının iadeden sonra gösterdiği Toplam — kâhin ödenmiş taksidi kartta bırakıyor, program kartı 2.5.1'deki gibi kesiyor; Kalan, Ödenen dışı sayılar, cari bakiyesi ve gecikmiş iki tarafta aynı (yalnız gösterim). Kullanıcının bu gösterim için ayrı kararı yok (BM-KC40-K1 (1) Y23-6 (ii) ile aynı aile) — karar 2.5.3'ün toplu kâhin bakımında; kâhin DEĞİŞTİRİLMEDİ (ders 40).",
+-   "beklenen": 30000,
+-   "program": 0,
+-   "neden": "Taksitli faturanın kendi kartının Toplam'ı iadeden sonra (kilitsiz ya da kilit kalkmış / kilit faturadan önce) — program 2.5.1 gibi; yalnız gösterim.",
+-   "dogrulama": "ana oturum 11.12.2026 16:44 UTC: aday 3 (fef57a73a = f7beac70c + KC-40) + koşucu eşlemesi (taksitli faturanın kendi kartı her faturada okunur); kos.mjs alt kümesi TZ=UTC aday ve KAHIN_PROGRAM_KOKU=v251-k (2.5.1'in gerçek kodu) — aday değeri 2.5.1 ile BİREBİR (62 / 62); ham çıktı ana yedek dalı yedek-ana/d2/kc40-esle/cikti-UTC (esle, esle-v251, deney2-aday, deney2-v251)",
+-   "kural": "2.5.0",
+-   "paket": "Kendi kart Toplam gösterimi (2.5.3 kâhin)",
+-   "sinif": "BULGU BAŞ MİMAR · KC-40",
+-   "kahinKurali": "S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü"
+-  },
+   {
+    "senaryo": "k40-09-c5c-kilit-a-kaldirilir-15-01",
+    "anahtar": "k1:kart:fatura:FUB2:toplam",
+diff --git a/test/bagimsiz/cari/kos.mjs b/test/bagimsiz/cari/kos.mjs
+index ca148fe76..ecbd4a319 100644
+--- a/test/bagimsiz/cari/kos.mjs
++++ b/test/bagimsiz/cari/kos.mjs
+@@ -153,7 +153,7 @@ async function kos(senaryo) {
+   const P = {};
+   const ham = {};
+   const hatalar = [];
+-  const ids = { cari: {}, fatura: {}, faturaTutar: {}, faturaAdet: {}, faturaCari: {}, faturaTur: {}, kart: {}, evrak: {}, seri: {}, aktar: {}, anahtar: {}, hareket: {}, kartHareket: {}, kayitOdeme: {}, yedek: {}, giris: {}, mizan: {}, anahtarSimdi: senaryo.anahtar };
++  const ids = { cari: {}, fatura: {}, faturaTutar: {}, faturaAdet: {}, faturaCari: {}, faturaTur: {}, kart: {}, evrak: {}, seri: {}, aktar: {}, anahtar: {}, hareket: {}, kartHareket: {}, kartTahsilat: {}, kayitOdeme: {}, yedek: {}, giris: {}, mizan: {}, anahtarSimdi: senaryo.anahtar };
+   let urun = null;
+   let seri = 0;
+   const durum = (adim, r) => {
+@@ -735,12 +735,40 @@ async function kos(senaryo) {
+             pos = await posKur();
+             if (!pos) break;
+           }
+-          const kartId = ids.kart[a.kayit]?.id;
+-          const planlar = kartId ? [] : (await api("GET", "/api/workspace/plans")).data?.plans || [];
+-          const pl = kartId ? { id: kartId } : planlar.find(x => x.caseKey === ids.anahtar[a.kayit]);
++          // 2.5.3 KB-1 eşlemesi (ana oturum, d3d birleşimi; yalnız eşleme — KB-1 raporu 'SÜRÜCÜ İÇİN', dil eki §3 (a)): `fatura` alanı → taksitli satış faturasının KENDİ kartından
++          // Taksit Tahsilatı; kart kimliği adım anında fatura ayrıntısının GÜNCEL `planId`'sinden (kart_kapat yoklama 4 ve KC-40 okumasıyla aynı yol — iade / kilit değişimi kartı
++          // yeniden kurabilir). Hareketin kimliği (yanıtın entryId'si) kart_tahsilat_sil için ADIM kimliğiyle saklanır (ids.kartTahsilat). `fatura` yoksa istek eskisi gibi.
++          let pl;
++          if (a.fatura) {
++            const pid = (await api("GET", `/api/workspace/invoices/${ids.fatura[a.fatura]}`)).data?.planId || null;
++            if (!pid) hatalar.push(`${a.id}: faturanın kendi kartının kimliği okunamadı (${a.fatura})`);
++            pl = { id: pid };
++          } else {
++            const kartId = ids.kart[a.kayit]?.id;
++            const planlar = kartId ? [] : (await api("GET", "/api/workspace/plans")).data?.plans || [];
++            pl = kartId ? { id: kartId } : planlar.find(x => x.caseKey === ids.anahtar[a.kayit]);
++          }
+           const r = await api("POST", `/api/workspace/plans/${pl?.id}/entries`, { kind: "in", amount: tlMetin(kurusOf(a.tutar)), date: t, method: pos ? "card" : "cash", ...(pos ? { posId: pos, installments: 1 } : {}), cashForce: true, similarOk: true, ...(a.fazlasiniAvansYaz ? { overpay: true } : {}) });
+           durum(a, r);
+-          if (pos && r.status === 200) ids.kartHareket[a.id] = { cari: ids.kart[a.kayit]?.cari, id: r.data?.entryId ?? null };
++          if (pos && r.status === 200) ids.kartHareket[a.id] = { cari: a.fatura ? ids.faturaCari[a.fatura] : ids.kart[a.kayit]?.cari, id: r.data?.entryId ?? null };
++          if (r.status === 200) ids.kartTahsilat[a.id] = { fatura: a.fatura ?? null, plan: pl?.id ?? null, id: r.data?.entryId ?? null };
++          break;
++        }
++        case "kart_tahsilat_sil": {
++          // 2.5.3 KB-1 eşlemesi (ana oturum; yalnız eşleme — KB-1 raporu 'SÜRÜCÜ İÇİN', dil eki §3 (b)): Taksitler'de kartın Hareketler satırından "Sil" (istemci hof-plans.js
++          // deleteEntry) = DELETE /api/workspace/plans/:id/entries/:entryId. Hareket `kart_tahsilat` adımının yanıtından (ids.kartTahsilat; tutarla / sırayla değil). Kart: faturalı
++          // tahsilatta silme anındaki GÜNCEL planId (kart yeniden kurulmuş olabilir), değilse tahsilat anındaki kart. Kasa sorusu cashForce=1 ile geçilir (hareket_sil /
++          // kayit_tahsilat_sil ile aynı; kâhin dilinde Kasa sorusu yok — ders 34). Hareket o kartta yoksa KOŞUCU HATASI, istek gönderilmez (sessiz 'ret' kâhinin 'ret'iyle
++          // yanlışlıkla tutmasın — ders 4).
++          const kt = ids.kartTahsilat[a.tahsilat];
++          let pid = kt?.plan ?? null;
++          if (kt?.fatura) pid = (await api("GET", `/api/workspace/invoices/${ids.fatura[kt.fatura]}`)).data?.planId || pid;
++          const pr = pid ? await api("GET", `/api/workspace/plans/${pid}`) : null;
++          if (!kt?.id || !(pr?.data?.entries || []).some(e => e.id === kt.id)) {
++            hatalar.push(`${a.id}: silinecek taksit tahsilatı kartta bulunamadı (${a.tahsilat}; kart ${pid ?? "yok"}, hareket ${kt?.id ?? "yok"})`);
++            break;
++          }
++          durum(a, await api("DELETE", `/api/workspace/plans/${pid}/entries/${kt.id}?cashForce=1`));
+           break;
+         }
+         case "geri_al": {
+@@ -1373,7 +1401,7 @@ const YAPIM_UYGULANIR = !LEGACY && KURAL === "2.5.0";
+ const YAPIM_YAZ = argv.includes("--yapim-asamasi-yaz");
+ if (YAPIM_YAZ && !(YAPIM_UYGULANIR && VARSAYILAN)) throw new Error("--yapim-asamasi-yaz yalnız varsayılan koşuda (senaryo / tohum / --kural / --legacy verilmeden) çalışır");
+ const YAPIM_YOLU = process.env.KAHIN_YAPIM_ASAMASI || path.join(HERE, "YAPIM-ASAMASI.json"); // KAHIN_YAPIM_ASAMASI: yalnız mekanizmanın kendi denemesi için başka liste
+-const YAPIM_PAKETLER = ["Ç5-A", "Ç5-B tur 2", "Ç5-C", "eşleme", "Ç7b", "S255 izleyen tur 4", "Değersiz sınırı tur 2", "Kilit paketi", "Cari kâhini 34", "Mahsup Et sınırı (soru)", "Cari kâhini 35", "K1–K5 birleşik tur", "Gider Ödemesi (GÖ)", "KİLİT TUR 4b-2: S-KLDK-2", "KİLİT TUR 4b-2: S-K3-1", "Cari kâhini 36", "KTA-2 — S-K4B3-2 = B borç sırası (d81)", "KC-38 — d81 kart gösterimi", "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)", "Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi)", "AYRIŞTIRILMADI"]; // 2.5.2 7. adım (BM-S7C-KAHIN): ayrı POS iadesi kaleminin Kalan'ı ve d82 gerilemesi birleşik düzeltme turuna; 2.5.2 KC-37 birleşimi (BM-KC37-D81): d81'in iki paketi — program hatası KTA-2'ye, kart toplamı kâhin kalıntısı KC-38'e; 2.5.2 birleşimi (2.5.1 BM-KS-1; "Cari kâhini 35" — BM-252-YA-2: SK-63 = C susması bakım 35'te; "K1–K5 birleşik tur" — 2.5.1 BM-KS-2: d71 taksit kartı Toplam / Ödenen kilit tur 2 kodunda da sürüyor): "Değersiz sınırı tur 2", "Kilit paketi", "Cari kâhini 34", "Mahsup Et sınırı (soru)" — sürücü eşlemesinin ayrım etiketleri (docs/kanit/2026-11-28/kseml-arac/etiketle.py); bakım 24: "Ç7b" — S234 / S237 kart küçülmesinin programda henüz yapılmayan kısmı (girdi §1 (e) / (f)); bakım 28: "S255 izleyen tur 4" — S255 = A'nın kodu (ayrı kod turu; görev metni)
++const YAPIM_PAKETLER = ["Ç5-A", "Ç5-B tur 2", "Ç5-C", "eşleme", "Ç7b", "S255 izleyen tur 4", "Değersiz sınırı tur 2", "Kilit paketi", "Cari kâhini 34", "Mahsup Et sınırı (soru)", "Cari kâhini 35", "K1–K5 birleşik tur", "Gider Ödemesi (GÖ)", "KİLİT TUR 4b-2: S-KLDK-2", "KİLİT TUR 4b-2: S-K3-1", "Cari kâhini 36", "KTA-2 — S-K4B3-2 = B borç sırası (d81)", "KC-38 — d81 kart gösterimi", "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)", "Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi)", "2.5.3 P1 — iadenin kestiği taksit kaydı (KS41)", "2.5.3 G1 — ayrı POS iadesi kaleminin Kalan'ı (plan 212 (3))", "AYRIŞTIRILMADI"]; // 2.5.3 d3d birleşimi (ana oturum, D BM-253-YAPIM-D3D): KB-1 bakımının (41) yeni farkları — KS41 kuralının gecikmiş farkları P1'e, KS39-1 = A ile susması kalkan ayrı POS iadesi kaleminin Kalan'ı G1'e (aynı sınıfın 2.5.2 kayıtları BILINEN'de); // 2.5.2 7. adım (BM-S7C-KAHIN): ayrı POS iadesi kaleminin Kalan'ı ve d82 gerilemesi birleşik düzeltme turuna; 2.5.2 KC-37 birleşimi (BM-KC37-D81): d81'in iki paketi — program hatası KTA-2'ye, kart toplamı kâhin kalıntısı KC-38'e; 2.5.2 birleşimi (2.5.1 BM-KS-1; "Cari kâhini 35" — BM-252-YA-2: SK-63 = C susması bakım 35'te; "K1–K5 birleşik tur" — 2.5.1 BM-KS-2: d71 taksit kartı Toplam / Ödenen kilit tur 2 kodunda da sürüyor): "Değersiz sınırı tur 2", "Kilit paketi", "Cari kâhini 34", "Mahsup Et sınırı (soru)" — sürücü eşlemesinin ayrım etiketleri (docs/kanit/2026-11-28/kseml-arac/etiketle.py); bakım 24: "Ç7b" — S234 / S237 kart küçülmesinin programda henüz yapılmayan kısmı (girdi §1 (e) / (f)); bakım 28: "S255 izleyen tur 4" — S255 = A'nın kodu (ayrı kod turu; görev metni)
+ const OKUMA_ONEKI = "OKUMA HATASI: ";
+ const YAPIM_ALANLAR = ["senaryo", "anahtar", "beklenen", "program", "sinif", "kural", "paket"];
+ function yapimYukle() {

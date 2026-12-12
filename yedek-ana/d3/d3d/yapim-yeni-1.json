@@ -1,0 +1,29 @@
+{
+ "aciklama": "Cari kâhini ↔ program YAPIM AŞAMASI listesi (S100 = A, KULLANICI KARARI 10.11.2026 17:54 UTC; docs/2.5.0-IS-LISTESI.md D). Ç5 paket paket ana dala girerken bugünkü farklar kararı / bekleyen paketiyle sabitlenir; kâhinin beklentisi DEĞİŞMEZ. Listede OLMAYAN fark, değeri DEĞİŞEN fark ve KAPANDIĞI hâlde listede duran kayıt kırmızıdır (liste yalnız küçülür). Yayın adayında liste BOŞ olmalı (tools/release.mjs). BİLİNEN.json'dan (kullanıcının ERTELEDİĞİ farklar) AYRIDIR.",
+ "kural": "2.5.0",
+ "uretim": "node test/bagimsiz/cari/kos.mjs --yapim-asamasi-yaz (varsayılan koşu: bütün elle senaryolar + rastgele tohum 1–2 × 60 işlem)",
+ "paketler": [
+  "Ç5-A",
+  "Ç5-B tur 2",
+  "Ç5-C",
+  "eşleme",
+  "Ç7b",
+  "S255 izleyen tur 4",
+  "Değersiz sınırı tur 2",
+  "Kilit paketi",
+  "Cari kâhini 34",
+  "Mahsup Et sınırı (soru)",
+  "Cari kâhini 35",
+  "K1–K5 birleşik tur",
+  "Gider Ödemesi (GÖ)",
+  "KİLİT TUR 4b-2: S-KLDK-2",
+  "KİLİT TUR 4b-2: S-K3-1",
+  "Cari kâhini 36",
+  "KTA-2 — S-K4B3-2 = B borç sırası (d81)",
+  "KC-38 — d81 kart gösterimi",
+  "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)",
+  "Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi)",
+  "AYRIŞTIRILMADI"
+ ],
+ "kayitlar": []
+}

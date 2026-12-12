@@ -1,0 +1,151 @@
+{
+  "ad": "d3d-kahin-cari-yapim",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos.mjs --yapim-asamasi-yaz",
+  "commit": "1a078e9a962df87b9c54ae078bedde0ac8857a1a",
+  "dal": "HEAD",
+  "kirli": 69,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T07:00:27.070Z",
+  "sure_sn": 848.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": null,
+  "hukum": "BAŞARISIZ",
+  "neden": "özet satırı tanınmadı",
+  "basarisiz_testler": [
+    {
+      "ad": "[BİLİNEN KAPANDI BİLİNEN] k1:fatura:SIP:acik: program \"tuttu\" · kâhin 30000 (BİLİNEN KAPANDI — listeden çıkar (2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: '",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BİLİNEN KAPANDI BİLİNEN] k1:fatura:SIP:gosterilen: program \"tuttu\" · kâhin 30000 (BİLİNEN KAPANDI — listeden çıkar (2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — ku",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BİLİNEN KAPANDI BİLİNEN] k1:fatura:SIP:liste:gosterilen: program \"tuttu\" · kâhin 30000 (BİLİNEN KAPANDI — listeden çıkar (2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BİLİNEN KAPANDI BİLİNEN] k1:kart:fatura:TFP:toplam: program \"denetim yok\" · kâhin 90000 (BİLİNEN KAPANDI — listeden çıkar (BAŞ MİMAR (11.12.2026 16:44 UTC; BM-KC40-K2, kullanıcıya gösterilir): taksitli faturanın KENDİ kartının iadeden sonra gösterdiği Toplam — kâhin ödenmiş taksidi kartta bırakıyor",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR · SINIF DIŞI] k1:hareket:i2:kalan: program \"alan yok\" · kâhin 10000 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BİLİNEN KAPANDI BİLİNEN] k1:fatura:IAB3:acik: program \"tuttu\" · kâhin 10000 (BİLİNEN KAPANDI — listeden çıkar (KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. KC-40'ın yeni senaryolarında ayn",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BİLİNEN KAPANDI BİLİNEN] k1:fatura:IAB3:gosterilen: program \"tuttu\" · kâhin 10000 (BİLİNEN KAPANDI — listeden çıkar (KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. KC-40'ın yeni senaryoların",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BİLİNEN KAPANDI BİLİNEN] k1:fatura:IAB3:liste:gosterilen: program \"tuttu\" · kâhin 10000 (BİLİNEN KAPANDI — listeden çıkar (KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. KC-40'ın yeni senary",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BİLİNEN KAPANDI BİLİNEN] k1:kart:fatura:FAB2:toplam: program \"denetim yok\" · kâhin 30000 (BİLİNEN KAPANDI — listeden çıkar (BAŞ MİMAR (11.12.2026 16:44 UTC; BM-KC40-K2, kullanıcıya gösterilir): taksitli faturanın KENDİ kartının iadeden sonra gösterdiği Toplam — kâhin ödenmiş taksidi kartta bırakıyo",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BİLİNEN KAPANDI BİLİNEN] k1:kart:fatura:FAB3:toplam: program \"denetim yok\" · kâhin 30000 (BİLİNEN KAPANDI — listeden çıkar (BAŞ MİMAR (11.12.2026 16:44 UTC; BM-KC40-K2, kullanıcıya gösterilir): taksitli faturanın KENDİ kartının iadeden sonra gösterdiği Toplam — kâhin ödenmiş taksidi kartta bırakıyo",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BİLİNEN KAPANDI BİLİNEN] k1:fatura:IAB3:acik: program \"tuttu\" · kâhin 10000 (BİLİNEN KAPANDI — listeden çıkar (KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. KC-40'ın yeni senaryolarında ayn",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BİLİNEN KAPANDI BİLİNEN] k1:fatura:IAB3:gosterilen: program \"tuttu\" · kâhin 10000 (BİLİNEN KAPANDI — listeden çıkar (KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. KC-40'ın yeni senaryoların",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BİLİNEN KAPANDI BİLİNEN] k1:fatura:IAB3:liste:gosterilen: program \"tuttu\" · kâhin 10000 (BİLİNEN KAPANDI — listeden çıkar (KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. KC-40'ın yeni senary",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BİLİNEN KAPANDI BİLİNEN] k1:kart:fatura:FAB2:toplam: program \"denetim yok\" · kâhin 30000 (BİLİNEN KAPANDI — listeden çıkar (BAŞ MİMAR (11.12.2026 16:44 UTC; BM-KC40-K2, kullanıcıya gösterilir): taksitli faturanın KENDİ kartının iadeden sonra gösterdiği Toplam — kâhin ödenmiş taksidi kartta bırakıyo",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BİLİNEN KAPANDI BİLİNEN] k1:kart:fatura:FAB3:toplam: program \"denetim yok\" · kâhin 30000 (BİLİNEN KAPANDI — listeden çıkar (BAŞ MİMAR (11.12.2026 16:44 UTC; BM-KC40-K2, kullanıcıya gösterilir): taksitli faturanın KENDİ kartının iadeden sonra gösterdiği Toplam — kâhin ödenmiş taksidi kartta bırakıyo",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BİLİNEN KAPANDI BİLİNEN] k1:fatura:IAB3:acik: program \"tuttu\" · kâhin 10000 (BİLİNEN KAPANDI — listeden çıkar (KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. KC-40'ın yeni senaryolarında ayn",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BİLİNEN KAPANDI BİLİNEN] k1:fatura:IAB3:gosterilen: program \"tuttu\" · kâhin 10000 (BİLİNEN KAPANDI — listeden çıkar (KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. KC-40'ın yeni senaryoların",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BİLİNEN KAPANDI BİLİNEN] k1:fatura:IAB3:liste:gosterilen: program \"tuttu\" · kâhin 10000 (BİLİNEN KAPANDI — listeden çıkar (KULLANICI 10.12.2026 21:14 UTC S-D82-1 = A (BM-SORU-29), AYNEN: \"önerini uygula\" — program 2.5.1 gibi kalır, kâhinin beklentisi 2.5.3 bakımında düzeltilir. KC-40'ın yeni senary",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BİLİNEN KAPANDI BİLİNEN] k1:kart:fatura:FAB2:toplam: program \"denetim yok\" · kâhin 30000 (BİLİNEN KAPANDI — listeden çıkar (BAŞ MİMAR (11.12.2026 16:44 UTC; BM-KC40-K2, kullanıcıya gösterilir): taksitli faturanın KENDİ kartının iadeden sonra gösterdiği Toplam — kâhin ödenmiş taksidi kartta bırakıyo",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BİLİNEN KAPANDI BİLİNEN] k1:kart:fatura:FAB3:toplam: program \"denetim yok\" · kâhin 30000 (BİLİNEN KAPANDI — listeden çıkar (BAŞ MİMAR (11.12.2026 16:44 UTC; BM-KC40-K2, kullanıcıya gösterilir): taksitli faturanın KENDİ kartının iadeden sonra gösterdiği Toplam — kâhin ödenmiş taksidi kartta bırakıyo",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:cari:PK3:gecikmis: program 100000 · kâhin 130000 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:cari:PK2:gecikmis: program 100000 · kâhin 130000 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:cari:A3:gecikmis: program 100000 · kâhin 130000 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A),",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k2:cari:A3:gecikmis: program 100000 · kâhin 130000 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A),",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k3:cari:A3:gecikmis: program 100000 · kâhin 130000 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A),",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-12/d3d-kahin-cari-yapim.log",
+  "klasor": "/root/destek-ortam/ana-yk/d3d",
+  "ham_cikti_sha256": "a0fe245b572f24efb524464db00f553da7f343146e42d843e5b098d1e21d979b",
+  "ham_cikti_bayt": 596750
+}
