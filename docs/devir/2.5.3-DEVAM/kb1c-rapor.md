@@ -102,4 +102,4 @@ DURAKLATILDI (kullanıcı, ~11:10 UTC — kullanım sınırı) → DEVAM (15:40 
 
 ## SÜREN KOŞU
 - Öz test BİTTİ: kb1c-oz-test-utc (11:02 UTC, 423 sn) ve kb1c-oz-test-ist (11:09 UTC, 402 sn) — ikisi de GEÇTİ, 21539 / 21539, çıkış 0, commit 7352e00; kanıt docs/kanit/2026-12-12/kb1c-oz-test-* (c90bff582).
-- TAM mutasyon: henüz başlamadı (DEVAM 15:42 UTC'de yük 7,7 / 4 çekirdek — yük 4'ün altına inince).
+- TAM mutasyon (TZ=UTC, 12 parça, model 565531717 ile aynı): kb1c-tam-mutasyon-p1 başladı 15:44 UTC (yük 3,4); kanıt docs/kanit/2026-12-12/kb1c-tam-mutasyon-p*.
