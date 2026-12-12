@@ -1,0 +1,53 @@
+{
+  "ad": "p1-kirmizi-v251",
+  "komut": "node --test test/p1-iade-kesim-kaydi-253.test.mjs test/p1-v251-karsilastirma-253.test.mjs",
+  "commit": "2525b2f988fd6ddb843091416a5be85736a15dd5",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T08:03:01.549Z",
+  "sure_sn": 4.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 8,
+    "gecen": 4,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P1 — iade yazıldığı anda kestiği taksitleri tutar (S-DKUD4586E-1 öneri A, S-FARK251-1 = B) › (H1) hayalet7 kilit hiç değişmeden: R1 iptal → kalan R2 yazıldığı andaki taksitte (01.03) kalır; 15.02 gecikmiş 1.300; kaldır → kart kayıttan küçülür; 31.12 → geri; kayıt hiç değişmez",
+      "konum": "test/p1-iade-kesim-kaydi-253.test.mjs:92:33",
+      "hata": "R1 yazıldığı anda t1'i keser · + actual - expected · + null (beklenen 2027-02-01:30000, gelen ~)"
+    },
+    {
+      "ad": "2.5.3 P1 — iade yazıldığı anda kestiği taksitleri tutar (S-DKUD4586E-1 öneri A, S-FARK251-1 = B) › (H2) hayalet7 kaldır → R1 iptal → 31.12 → kaldır: her adımda açık 01.02 + 01.04 ve 15.02 gecikmiş 1.300 (2.5.1 ile aynı); kapat → aç aynı",
+      "konum": "test/p1-iade-kesim-kaydi-253.test.mjs:92:33",
+      "hata": "→ 31.12 {\"toplam\":60000,\"taksit\":\"2027-02-01:30000 2027-04-01:30000\",\"acikTaksit\":\"2027-02-01:30000 2027-04-01:30000\",\"kalan\":60000,\"f\":60000,\"bakiye\":160000,\"gecikmis\":130000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1 — iade yazıldığı anda kestiği taksitleri tutar (S-DKUD4586E-1 öneri A, S-FARK251-1 = B) › (H3) k41-02: kart tahsilatı silinir — SA (tahsilat iadeden önce: kayıt t2, silince t1 açık, 02.02 gecikmiş 300), SB (sonra: kayıt t1), SC (kayıtlı iade tahsilattan önce)",
+      "konum": "test/p1-iade-kesim-kaydi-253.test.mjs:92:33",
+      "hata": "SA: iade yazıldığında t1 tahsilatla kapalı → kayıt t2 · + actual - expected · + null (beklenen 2027-03-01:30000, gelen ~)"
+    },
+    {
+      "ad": "2.5.3 P1 — iade yazıldığı anda kestiği taksitleri tutar (S-DKUD4586E-1 öneri A, S-FARK251-1 = B) › (H4) k41-03 KR: tahsilat t1, iade (kayıt t2), kilit kaldır (kart kayıttan 600), tahsilat sil, yeniden 31.12 → kart 900, açık t1 + t3, 02.02 gecikmiş 300",
+      "konum": "test/p1-iade-kesim-kaydi-253.test.mjs:92:33",
+      "hata": "KR: kayıt t2 · + actual - expected · + null (beklenen 2027-03-01:30000, gelen ~)"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-12/p1-kirmizi-v251.log",
+  "klasor": "/root/destek-ortam/p1/v251",
+  "ham_cikti_sha256": "4bc18c270d0cda52768f06d4a76df42de5b8eab9a0d18715dc16ae42301bc41b",
+  "ham_cikti_bayt": 13264
+}

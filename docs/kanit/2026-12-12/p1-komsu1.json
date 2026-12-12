@@ -1,0 +1,43 @@
+{
+  "ad": "p1-komsu1",
+  "komut": "node --test test/ud4586b-iade-kart-252.test.mjs test/ud4586c-devirli-iade-252.test.mjs test/ud4586d-kilit-degisimi-252.test.mjs test/ud4586e-kilit-kaydi-252.test.mjs test/kilit4b3-iade-kart-252.test.mjs test/kilit4b4-iade-kart-252.test.mjs test/p0-kilit-artimli-253.test.mjs",
+  "commit": "e370fbe29fafd05a70d847791c44c0a2b6168a51",
+  "dal": "worktree-agent-a5b712a09502cac36",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T07:59:30.218Z",
+  "sure_sn": 96.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 88,
+    "gecen": 86,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P0 (B 268) — Dönem Kilidi değişiminde yalnız durumu değişen kartlar; açılışta kilit değişmediyse hiçbir kart › (2) yarıda kesilme: kilit değişiminin ve açılış kurmasının ortasında hata → hiçbir şey yazılmaz (işaret dahil); sonraki deneme / açılış doğru tamamlar",
+      "konum": "test/p0-kilit-artimli-253.test.mjs:382:3",
+      "hata": "kesilen kilit değişimi reddedilmeli: 200 (beklenen true, gelen false)"
+    },
+    {
+      "ad": "2.5.3 P0 (B 268) — Dönem Kilidi değişiminde yalnız durumu değişen kartlar; açılışta kilit değişmediyse hiçbir kart › (4) tohumlu rastgele eşdeğerlik (B 159): 3 tohum × 150 işlem — her adımdan sonra artımlı = baştan kurma; ilk tohum 2.5.2'nin gerçek koduyla",
+      "konum": "test/p0-kilit-artimli-253.test.mjs:476:3",
+      "hata": "tohum 253: son durum (kartlar, ödenen, kalan, açık, bakiye, gecikmiş) 2.5.2 (t253-taban) ile aynı · + actual - expected · ... Skipped lines"
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/p1/kanit/2026-12-12/p1-komsu1.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5b712a09502cac36",
+  "ham_cikti_sha256": "35eb2615102d235b0c3847a74f95a5261e29e5b78007e51dad077d5cb805dffe",
+  "ham_cikti_bayt": 114996
+}
