@@ -12,3 +12,5 @@
 07:35:24 BAŞLA kahin-utc yük 1.94 2.07 2.62 HEAD 2410878c0 MERGE_HEAD 
 07:36:13 d3d-mobil-yazma-utc TZ=UTC çıkış 1
 07:38:35 d3d-mobil-yazma-ist TZ=Europe/Istanbul çıkış 1
+07:49:18 d3d-kahin-cari-utc TZ=UTC çıkış 0
+07:49:18 BİTTİ kahin-utc yük 1.11 1.39 2.07

@@ -1,0 +1,8 @@
+07:52:57 BAŞLA surucu yük 0.22 0.77 1.67 HEAD 73765e6e8 MERGE_HEAD 974436858
+07:52:57 BAŞLA yapim yük 0.22 0.77 1.67 HEAD 73765e6e8 MERGE_HEAD 974436858
+08:06:25 d3e-surucu-muhasebe TZ=Europe/Istanbul çıkış 1
+08:06:25 BİTTİ surucu yük 3.95 4.80 3.79
+08:07:08 d3e-kahin-cari-yapim TZ=Europe/Istanbul çıkış 1
+08:07:08 BİTTİ yapim yük 2.67 4.36 3.68
+08:24:51 BAŞLA yük 0.08 0.19 1.21 HEAD 73765e6e8 MERGE_HEAD 974436858 siniflama 8bc6903e5b15
+08:25:09 d3e-surucu-alt çıkış 1 yük 0.72 0.33 1.24

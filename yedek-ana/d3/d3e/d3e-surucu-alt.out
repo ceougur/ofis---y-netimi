@@ -1,0 +1,103 @@
+s176a-b17-acik-iade-devirli [TZ=Europe/Istanbul]: 17 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s176a-b17-acik-iade-devirli [Europe/Istanbul] öz denetim TAMAM · AYNI 73 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s176a-b17-acik-iade-devirli [TZ=UTC]: 17 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s176a-b17-acik-iade-devirli [UTC] öz denetim TAMAM · AYNI 73 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s176b-b17-acik-iade-devirsiz [TZ=UTC]: 18 olay · yapıldı 13 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s176b-b17-acik-iade-devirsiz [UTC] öz denetim TAMAM · AYNI 20 · U 2 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s176b-b17-acik-iade-devirsiz [TZ=Europe/Istanbul]: 18 olay · yapıldı 13 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 28 ms
+    s176b-b17-acik-iade-devirsiz [Europe/Istanbul] öz denetim TAMAM · AYNI 20 · U 2 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s193d-b19-kilit-geri-sonra-ileri-sus [TZ=UTC]: 15 olay · yapıldı 11 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 25 ms
+    s193d-b19-kilit-geri-sonra-ileri-sus [UTC] öz denetim TAMAM · AYNI 12 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 2 (sınıfsız 2)  (2 sn + 0 sn)
+s193d-b19-kilit-geri-sonra-ileri-sus [TZ=Europe/Istanbul]: 15 olay · yapıldı 11 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 25 ms
+    s193d-b19-kilit-geri-sonra-ileri-sus [Europe/Istanbul] öz denetim TAMAM · AYNI 12 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 2 (sınıfsız 2)  (1 sn + 0 sn)
+s198a1-b20-ocak-mahsup-sonra-azalis-buyuk-alis [TZ=UTC]: 23 olay · yapıldı 16 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 20 ms
+    s198a1-b20-ocak-mahsup-sonra-azalis-buyuk-alis [UTC] öz denetim TAMAM · AYNI 8 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s198a1-b20-ocak-mahsup-sonra-azalis-buyuk-alis [TZ=Europe/Istanbul]: 23 olay · yapıldı 16 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 21 ms
+    s198a1-b20-ocak-mahsup-sonra-azalis-buyuk-alis [Europe/Istanbul] öz denetim TAMAM · AYNI 8 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s198a2-b20-ocak-mahsup-sonra-azalis-kucuk-alis [TZ=UTC]: 23 olay · yapıldı 20 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s198a2-b20-ocak-mahsup-sonra-azalis-kucuk-alis [UTC] öz denetim TAMAM · AYNI 71 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s198a2-b20-ocak-mahsup-sonra-azalis-kucuk-alis [TZ=Europe/Istanbul]: 23 olay · yapıldı 20 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 19 ms
+    s198a2-b20-ocak-mahsup-sonra-azalis-kucuk-alis [Europe/Istanbul] öz denetim TAMAM · AYNI 71 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s199b1-b20-azalis-ocak-mahsubundan-once [TZ=UTC]: 22 olay · yapıldı 15 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 19 ms
+    s199b1-b20-azalis-ocak-mahsubundan-once [UTC] öz denetim TAMAM · AYNI 3 · U 0 · P 2 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 1 (sınıfsız 0)  (1 sn + 0 sn)
+s199b1-b20-azalis-ocak-mahsubundan-once [TZ=Europe/Istanbul]: 22 olay · yapıldı 15 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 19 ms
+    s199b1-b20-azalis-ocak-mahsubundan-once [Europe/Istanbul] öz denetim TAMAM · AYNI 3 · U 0 · P 2 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 1 (sınıfsız 0)  (1 sn + 0 sn)
+s199b1d-b20-azalis-ocak-mahsubundan-once-devirsiz [TZ=Europe/Istanbul]: 20 olay · yapıldı 19 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 21 ms
+    s199b1d-b20-azalis-ocak-mahsubundan-once-devirsiz [Europe/Istanbul] öz denetim TAMAM · AYNI 8 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 2 (sınıfsız 0)  (1 sn + 0 sn)
+s199b1d-b20-azalis-ocak-mahsubundan-once-devirsiz [TZ=UTC]: 20 olay · yapıldı 19 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 21 ms
+    s199b1d-b20-azalis-ocak-mahsubundan-once-devirsiz [UTC] öz denetim TAMAM · AYNI 8 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 2 (sınıfsız 0)  (1 sn + 0 sn)
+s199b2-b20-azalis-ocak-mahsubundan-once-gec-alis [TZ=UTC]: 23 olay · yapıldı 16 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 19 ms
+    s199b2-b20-azalis-ocak-mahsubundan-once-gec-alis [UTC] öz denetim TAMAM · AYNI 6 · U 0 · P 2 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 1 (sınıfsız 0)  (1 sn + 0 sn)
+s199b2-b20-azalis-ocak-mahsubundan-once-gec-alis [TZ=Europe/Istanbul]: 23 olay · yapıldı 16 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 25 ms
+    s199b2-b20-azalis-ocak-mahsubundan-once-gec-alis [Europe/Istanbul] öz denetim TAMAM · AYNI 6 · U 0 · P 2 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 1 (sınıfsız 0)  (1 sn + 0 sn)
+s199b2d-b20-azalis-ocak-mahsubundan-once-gec-alis-devirsiz [TZ=UTC]: 21 olay · yapıldı 20 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s199b2d-b20-azalis-ocak-mahsubundan-once-gec-alis-devirsiz [UTC] öz denetim TAMAM · AYNI 14 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 2 (sınıfsız 0)  (1 sn + 0 sn)
+s199b2d-b20-azalis-ocak-mahsubundan-once-gec-alis-devirsiz [TZ=Europe/Istanbul]: 21 olay · yapıldı 20 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s199b2d-b20-azalis-ocak-mahsubundan-once-gec-alis-devirsiz [Europe/Istanbul] öz denetim TAMAM · AYNI 14 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 2 (sınıfsız 0)  (1 sn + 0 sn)
+s200-b20-onceki-yil-azalis-k-mahsuplarindan-sonra [TZ=UTC]: 25 olay · yapıldı 23 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 18 ms
+    s200-b20-onceki-yil-azalis-k-mahsuplarindan-sonra [UTC] öz denetim TAMAM · AYNI 101 · U 0 · P 4 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s200-b20-onceki-yil-azalis-k-mahsuplarindan-sonra [TZ=Europe/Istanbul]: 25 olay · yapıldı 23 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 21 ms
+    s200-b20-onceki-yil-azalis-k-mahsuplarindan-sonra [Europe/Istanbul] öz denetim TAMAM · AYNI 101 · U 0 · P 4 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s200d-b20-onceki-yil-azalis-devirsiz [TZ=UTC]: 23 olay · yapıldı 22 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 21 ms
+    s200d-b20-onceki-yil-azalis-devirsiz [UTC] öz denetim TAMAM · AYNI 14 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s200d-b20-onceki-yil-azalis-devirsiz [TZ=Europe/Istanbul]: 23 olay · yapıldı 22 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s200d-b20-onceki-yil-azalis-devirsiz [Europe/Istanbul] öz denetim TAMAM · AYNI 14 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s202e4-b20-onceki-yil-azalis-k-mahsuplarindan-once [TZ=UTC]: 22 olay · yapıldı 21 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 21 ms
+    s202e4-b20-onceki-yil-azalis-k-mahsuplarindan-once [UTC] öz denetim TAMAM · AYNI 101 · U 0 · P 4 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 2 (sınıfsız 0)  (1 sn + 0 sn)
+s202e4-b20-onceki-yil-azalis-k-mahsuplarindan-once [TZ=Europe/Istanbul]: 22 olay · yapıldı 21 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 25 ms
+    s202e4-b20-onceki-yil-azalis-k-mahsuplarindan-once [Europe/Istanbul] öz denetim TAMAM · AYNI 101 · U 0 · P 4 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 2 (sınıfsız 0)  (1 sn + 0 sn)
+
+AYNI 862 · U 4 · P 32 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara adım 0) · red farkı 0 · uygulanamayan olay 0 · sınıfsız adım farkı 4 · değişmez 0 · öz denetim bozuk 0 · koşu hatası 0
+Ölçüm (olay döngüsü en çok, ms): s176b-b17-acik-iade-devirsiz [Europe/Istanbul] 28 (koşu 1 sn; GET ledger ort 4 / en çok 5 ms) · s176b-b17-acik-iade-devirsiz [UTC] 27 (koşu 1 sn; GET ledger ort 4 / en çok 8 ms) · s176a-b17-acik-iade-devirli [UTC] 26 (koşu 1 sn; GET ledger ort 4 / en çok 6 ms) · s199b2d-b20-azalis-ocak-mahsubundan-once-gec-alis-devirsiz [UTC] 26 (koşu 1 sn; GET ledger ort 4 / en çok 7 ms) · s193d-b19-kilit-geri-sonra-ileri-sus [Europe/Istanbul] 25 (koşu 1 sn; GET ledger ort 5 / en çok 10 ms)
+DEVİR: karşılaştırılan devir satırı 652 · BEKLEYEN OLAY (devirden sonra, program devri uygulamıyor — U) 52
+ÖN DENETİM DURDURUR maddeleri (programın cümlesi → gidilecek yer):
+  kdv-mahsup-sonrasi-degisti · Mahsuptan Sonra Değişen KDV Ayı Var · Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 20,00 TL oldu (40,00 TL azaldı). İndirilecek KDV'yi azaltan fark KDV Mahsup Fişi listesinde 'Mahsuptan Sonra Değişti' olarak görünmez, bir sonraki mahsupta düşülür; bu aydan sonra devir kesim gününe kadar mahsubu yapılacak ay olmadığı için fark düşülmeden yeni yıla geçer. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor. Yapılacaklar: (1) Sonraki ayın mahsubu yapılmış (Ocak 2027); Geri Al yalnız en son mahsupta açıktır, önce bu mahsubu geri alın. (2) Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin. (3) Aralık 2026'yı yeniden mahsup edin. (4) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. Gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur. Verileriniz değişmedi. → Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur  [s198a2-b20-ocak-mahsup-sonra-azalis-kucuk-alis:d1, s198a2-b20-ocak-mahsup-sonra-azalis-kucuk-alis:d1@sadece_bakiye]
+  kdv-mahsup-sonrasi-degisti · Mahsuptan Sonra Değişen KDV Ayı Var · Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 50,00 TL oldu (10,00 TL azaldı). İndirilecek KDV'yi azaltan fark KDV Mahsup Fişi listesinde 'Mahsuptan Sonra Değişti' olarak görünmez, bir sonraki mahsupta düşülür; bu aydan sonra devir kesim gününe kadar mahsubu yapılacak ay olmadığı için fark düşülmeden yeni yıla geçer. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor. Yapılacaklar: (1) Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin. (2) Aralık 2026'yı yeniden mahsup edin. (3) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. Gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur. Verileriniz değişmedi. → Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur  [s200-b20-onceki-yil-azalis-k-mahsuplarindan-sonra:d1, s200-b20-onceki-yil-azalis-k-mahsuplarindan-sonra:d1@sadece_bakiye]
+BEKLEYEN KURAL FARKLARI (kimlik: senaryo / denetim [UTC]): D4-IKINCI-DEVIR (KD2 / KD24; S-1 aktarım) 3/3 · D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt) 4/14 · D4-YENI-YIL-RAPOR (yeni yıl dosyası) 5/9 · GÖRÜNÜM-YOK (açık kalemler: programda okunacak uç yok) 1/2
+U etiketleri: 
+
+FARKLAR (36; ilk 200):
+  s193d-b19-kilit-geri-sonra-ileri-sus [Europe/Istanbul] ADIM 4 pos_iade PI2 {"alt":{"102.B1":10000,"108.POS1":-10000},"ana":{"102":10000,"108":-10000}} → SINIFLANMADI
+  s193d-b19-kilit-geri-sonra-ileri-sus [Europe/Istanbul] ADIM 6g gun→rapor  {"alt":{"102.B1":-10000,"108.POS1":10000},"ana":{"102":-10000,"108":10000}} → SINIFLANMADI
+  s193d-b19-kilit-geri-sonra-ileri-sus [UTC] ADIM 4 pos_iade PI2 {"alt":{"102.B1":10000,"108.POS1":-10000},"ana":{"102":10000,"108":-10000}} → SINIFLANMADI
+  s193d-b19-kilit-geri-sonra-ileri-sus [UTC] ADIM 6g gun→rapor  {"alt":{"102.B1":-10000,"108.POS1":10000},"ana":{"102":-10000,"108":10000}} → SINIFLANMADI
+  s198a1-b20-ocak-mahsup-sonra-azalis-buyuk-alis [Europe/Istanbul] RED #10 devir: kâhin DEVIR_KDV_MAHSUBU · program kabul → P
+  s198a1-b20-ocak-mahsup-sonra-azalis-buyuk-alis [UTC] RED #10 devir: kâhin DEVIR_KDV_MAHSUBU · program kabul → P
+  s199b1-b20-azalis-ocak-mahsubundan-once [Europe/Istanbul] RED #9 devir: kâhin DEVIR_KDV_MAHSUBU · program kabul → P
+  s199b1-b20-azalis-ocak-mahsubundan-once [Europe/Istanbul] son ana:191 program 0 · kâhin -6000 · bugün -6000 → P
+  s199b1-b20-azalis-ocak-mahsubundan-once [Europe/Istanbul] son ana:360 program -34000 · kâhin -28000 · bugün -28000 → P
+  s199b1-b20-azalis-ocak-mahsubundan-once [UTC] RED #9 devir: kâhin DEVIR_KDV_MAHSUBU · program kabul → P
+  s199b1-b20-azalis-ocak-mahsubundan-once [UTC] son ana:191 program 0 · kâhin -6000 · bugün -6000 → P
+  s199b1-b20-azalis-ocak-mahsubundan-once [UTC] son ana:360 program -34000 · kâhin -28000 · bugün -28000 → P
+  s199b2-b20-azalis-ocak-mahsubundan-once-gec-alis [Europe/Istanbul] RED #10 devir: kâhin DEVIR_KDV_MAHSUBU · program kabul → P
+  s199b2-b20-azalis-ocak-mahsubundan-once-gec-alis [Europe/Istanbul] son ana:191 program 2000 · kâhin -4000 · bugün -4000 → P
+  s199b2-b20-azalis-ocak-mahsubundan-once-gec-alis [Europe/Istanbul] son ana:360 program -34000 · kâhin -28000 · bugün -28000 → P
+  s199b2-b20-azalis-ocak-mahsubundan-once-gec-alis [UTC] RED #10 devir: kâhin DEVIR_KDV_MAHSUBU · program kabul → P
+  s199b2-b20-azalis-ocak-mahsubundan-once-gec-alis [UTC] son ana:191 program 2000 · kâhin -4000 · bugün -4000 → P
+  s199b2-b20-azalis-ocak-mahsubundan-once-gec-alis [UTC] son ana:360 program -34000 · kâhin -28000 · bugün -28000 → P
+  s200-b20-onceki-yil-azalis-k-mahsuplarindan-sonra [Europe/Istanbul] RED #12 devir: kâhin DEVIR_KDV_MAHSUBU · program 409 DEVIR_KDV_MAHSUBU → P
+  s200-b20-onceki-yil-azalis-k-mahsuplarindan-sonra [Europe/Istanbul] d2 N13:191@2025-12 program -1000 · kâhin 0 · bugün — → P
+  s200-b20-onceki-yil-azalis-k-mahsuplarindan-sonra [Europe/Istanbul] d2 N13:191@2026-12 program 1000 · kâhin 0 · bugün — → P
+  s200-b20-onceki-yil-azalis-k-mahsuplarindan-sonra [Europe/Istanbul] d2@sadece_bakiye N13:191@2025-12 program -1000 · kâhin 0 · bugün — → P
+  s200-b20-onceki-yil-azalis-k-mahsuplarindan-sonra [Europe/Istanbul] d2@sadece_bakiye N13:191@2026-12 program 1000 · kâhin 0 · bugün — → P
+  s200-b20-onceki-yil-azalis-k-mahsuplarindan-sonra [UTC] RED #12 devir: kâhin DEVIR_KDV_MAHSUBU · program 409 DEVIR_KDV_MAHSUBU → P
+  s200-b20-onceki-yil-azalis-k-mahsuplarindan-sonra [UTC] d2 N13:191@2025-12 program -1000 · kâhin 0 · bugün — → P
+  s200-b20-onceki-yil-azalis-k-mahsuplarindan-sonra [UTC] d2 N13:191@2026-12 program 1000 · kâhin 0 · bugün — → P
+  s200-b20-onceki-yil-azalis-k-mahsuplarindan-sonra [UTC] d2@sadece_bakiye N13:191@2025-12 program -1000 · kâhin 0 · bugün — → P
+  s200-b20-onceki-yil-azalis-k-mahsuplarindan-sonra [UTC] d2@sadece_bakiye N13:191@2026-12 program 1000 · kâhin 0 · bugün — → P
+  s202e4-b20-onceki-yil-azalis-k-mahsuplarindan-once [Europe/Istanbul] d1 N13:191@2025-12 program -1000 · kâhin 0 · bugün — → P
+  s202e4-b20-onceki-yil-azalis-k-mahsuplarindan-once [Europe/Istanbul] d1 N13:191@2026-11 program 1000 · kâhin 0 · bugün — → P
+  s202e4-b20-onceki-yil-azalis-k-mahsuplarindan-once [Europe/Istanbul] d1@sadece_bakiye N13:191@2025-12 program -1000 · kâhin 0 · bugün — → P
+  s202e4-b20-onceki-yil-azalis-k-mahsuplarindan-once [Europe/Istanbul] d1@sadece_bakiye N13:191@2026-11 program 1000 · kâhin 0 · bugün — → P
+  s202e4-b20-onceki-yil-azalis-k-mahsuplarindan-once [UTC] d1 N13:191@2025-12 program -1000 · kâhin 0 · bugün — → P
+  s202e4-b20-onceki-yil-azalis-k-mahsuplarindan-once [UTC] d1 N13:191@2026-11 program 1000 · kâhin 0 · bugün — → P
+  s202e4-b20-onceki-yil-azalis-k-mahsuplarindan-once [UTC] d1@sadece_bakiye N13:191@2025-12 program -1000 · kâhin 0 · bugün — → P
+  s202e4-b20-onceki-yil-azalis-k-mahsuplarindan-once [UTC] d1@sadece_bakiye N13:191@2026-11 program 1000 · kâhin 0 · bugün — → P
+
+# tests 902
+# pass 866
+# fail 36
+# cancelled 0
+# skipped 0
+# todo 0
+Çıktı: /root/destek-ortam/ana-yk/tmp-d3e/sur-alt
