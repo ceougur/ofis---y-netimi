@@ -1,5 +1,10 @@
 # P2 — KDV devir ön denetimi ve iletileri (rapor taslağı)
 
+DURAKLATILDI (kullanıcı, kullanım sınırı — koordinatör iletisi ~11:05 UTC): YAPILAN — madde 1–5, 7, 8 (a), 9 ve 8 (b) ölçümü; KDV Özeti yıl sınırı okuması (§2, S-P2-OZET-1) + yıl dönümü
+beklentileri; son kod 2926fd89c + test abc4d4d42 + kanıt a15c216f1; koşular yeşil (UTC alan listesi + kaynak tarayıcılar 440 / 440, Europe/Istanbul 104 / 104, yeni yıl bilen sıra testi 23 / 23
+iki TZ); eski kod kırmızıları okundu; mutantlar a–h öldü. KALAN — (1) mutant i'nin abc4d4d42'deki yeni testle YENİDEN koşusu (öldürmesi beklenir; eski kodda aynı test kırmızı);
+(2) worktree temizliği (v252, eski-d3e, mut) ve /root/destek-ortam/p2/tmp silinmesi; (3) son SubagentHandback. Kod / test yazımı DURDU; 'devam'da (1)–(3).
+
 ANA YANIT HAZIR: 43fc40edc (kod) + 74981e8bd (kanıt) (09:51 UTC; başlangıç 09:04 → 47 dk) — çekirdek (madde 1) + KABUL TABLOSU X = 80, X = 20, Y = 0 / Y = 20, adımsız devirsiz + s200 + s202e4 + BEKÇİ +
 2.5.2 verisi (a) + B 242 / B 245 / B 244 testleri; eski kod (t253-d3e) kırmızısı 11 testin 10'u (BEKÇİ eski kodda da yeşil — bekçi testi; dişi mutant f); mutantlar a, a2, b, c, d, e, f HEPSİ
 öldü; değişen beklentili testler (son-o1, kta2, son-mm1) UTC'de yeşil. Ana oturum yeniden koşusu: bkz. §12.
@@ -34,7 +39,7 @@ taşımış Ocak mahsubu ne olsun?
 - C: Uç durum böyle kalsın (BİLİNEN SINIR) — bugünkü hâl: işaret görünür, uyulursa 60 TL 191'de açık kalır (kullanıcı elle düzeltir).
 Yaygın programlarda: okunmadı. Yanıta kadar (b)'ye özel kod YAZILMADI.
 
-SÜREN KOŞU: mutantlar son kodda (2926fd89c) — a, a2, b, c, d, e, f (3 dosya) + g, h, i (3 dosya + 8 KDV Özeti dosyası); sonra değişen KDV Özeti testlerinin eski kod kırmızısı.
+SÜREN KOŞU: YOK (duraklatıldı). Bekleyen tek koşu: mutant i, abc4d4d42 testiyle (kalan iş (1)).
 
 ## 0. Durum günlüğü (UTC)
 - 09:04 başladı; taban t253-d3e (5ec8fb376). Ortam: yük 1,2 / 4 çekirdek, bellek boş ~12 GB, disk boş ~13 GB.
@@ -150,7 +155,10 @@ Beklentisi DEĞİŞMEMESİ gereken hiçbir test kırmızıya dönmedi (alan list
   X = 20 "40,00 TL azaldı"; Y Ocak 10000 (4000 değil); s200 ay 2026-12; s202e4 Kasım 17000 (16000 değil); 2.5.2 verisi durmuyor; B 242 alan biçimi (azalis / tutarMinor yok — davranış aynı,
   SONRAKİ SÜRÜME); B 245 indirilecek 2000; B 244 eski metin. BEKÇİ eski kodda da yeşil (bekçi testi — dişi mutant f). 12. test (B 245 ortak yürüyüş) eski kodda dosya yok (vat-carry.mjs
   YENİ) → yüklenemez. Kanıt docs/kanit/2026-12-12/p2-eski-kod-kirmizi-utc.log.
-- Beklentisi değişen KDV Özeti testleri eski kodda: §6a (son koşu).
+- Beklentisi değişen KDV Özeti testleri (+ yeni 'yıl bilen sıra' testi) eski kodda (t253-d3e, UTC; p2-eski-kod-kirmizi-ozet-utc.log): 69 test, 9 KIRMIZI + 1 İPTAL, nedenler okundu —
+  c7b (4) Şubat [0, −30000] (yıl aşan taşıma); karma 002 Aralık fişten; kayitsiz-atlama yıl sonu Bu Yıl 700; Y1 Şubat 2027 500; kayitsiz-ay 001 Ocak 2027 ön izlemesi 200, 002 Ocak 2027 400;
+  mahsup-sonrasi 001 Aralık 400; s4 002 Şubat 2027 ön izlemesi 500; uyusmazlik 002 kısa not var; 'yıl bilen sıra' testinin kurulumu 'Mart 2026 fişi 100' yerine 600 (2025 azalışı yıl aşıp
+  Mart 2026'da düşülüyordu) → test iptal. Hepsi beklenen neden (KB2-1 = A öncesi davranış).
 - Yeni kod yeşili (son kod 2926fd89c): UTC alan listesi 33 dosya + 6 kaynak tarayıcı 440 / 440 (p2-alan-utc); UTC değişen yıl dönümü dosyaları 68 / 68; rastgele + yeni + son-o1 + kta2 31 / 31;
   Europe/Istanbul değişen 11 dosya 104 / 104 (p2-son-ist).
 
@@ -176,7 +184,20 @@ rastgele yıl dönümü tohumlarıyla. AYIRT EDİLEMEYEN: §1'deki göçsüz tü
 
 ## 9. Mutant tablosu
 İlk tur (1ea7f692b; 3 dosya: yeni test + son-o1 + kta2), UTC: a 28 / 4 kırmızı, a2 28 / 1 (B 245 ortak yürüyüş), b 27 / 9, c 27 / 7, d 27 / 3 (s200, s202e4, f2), e 27 / 4 (s200, d, f2, kta2),
-f 27 / 5 (BEKÇİ, c, c2, d, kta2) — HEPSİ öldü. Son kod (2926fd89c): §9a.
+f 27 / 5 (BEKÇİ, c, c2, d, kta2) — HEPSİ öldü.
+Son kod (2926fd89c), UTC (betik p2-mutant-betik-kos2.sh.txt + mutantlar.py.txt; günlükler p2-mutant-son-*.log):
+| Mutant | Ne bozar | Küme (test) | Kırmızı | Sonuç / öldürenler |
+|---|---|---|---|---|
+| a | ön denetime 2.5.2 karşılama terimi | 3 dosya (28) | 4 | ÖLDÜ — X = 80, X = 20, 2.5.2 verisi, B 245 |
+| a2 | yürüyüşte karşılama | 28 | 1 | ÖLDÜ — B 245 (ortak yürüyüş) |
+| b | yıl aşan taşıma (önceki yıl ayrımı yok) | 28 | 10 | ÖLDÜ — X = 20, Y, adımsız devirsiz, s200, s202e4, 2.5.2 verisi, B 245 yürüyüş, son-o1 (a)(f2)(j) |
+| c | Aralık dışı mahsup K−1 artığını düşer | 28 | 8 | ÖLDÜ — X = 20, Y, adımsız, s202e4, 2.5.2 verisi, B 245 yürüyüş, son-o1 (a)(j) |
+| d | K−1 artığı Aralık'ta tek satır | 28 | 3 | ÖLDÜ — s200, s202e4, son-o1 (f2) |
+| e | reddin ayı = yeniden yapılacak ay | 28 | 4 | ÖLDÜ — s200, son-o1 (d)(f2), kta2 |
+| f | yıl içinde düşülmüş azalış düşülmemiş sayılır | 28 | 5 | ÖLDÜ — BEKÇİ, son-o1 (c)(c2)(d), kta2 |
+| g | bitmiş yılın son fişi yeniden yapılacak sayılmaz | 3 + 8 KDV Özeti (99) | 2 | ÖLDÜ — kayitsiz-atlama 'S-KDV7-1 = B yıl dönümü', rastgele yıl dönümü |
+| h | yeniden yapılacak mahsup KDV Özeti'nde fişten | 99 | 7 | ÖLDÜ — karma 002, kayitsiz-atlama yıl sonu + Y1, kayitsiz-ay 001 + 002, mahsup-sonrasi 001, rastgele yıl dönümü |
+| i | KDV Özeti zinciri yılı bilmeden düşer (yalnız satır ADI — tutarlar aynı) | 99 | 0 | YAŞADI → eksik test eklendi (abc4d4d42, kayitsiz-atlama 'yıl bilen sıra'; yeni kodda iki TZ yeşil, eski kodda kırmızı); yeniden koşu KALAN İŞ (1) |
 
 ## 10. KOMŞU LİSTESİ (ders 10 / 58 / 60 — ana oturum koşar)
 Komut: `git grep -lE "vat-offset|vatOffset|vat_offsets|vat-carry|kdvMahsupSonrasi|yenileAdimi|vatOffsetLines|kdv-mahsup-sonrasi|mahsup-ayirimi|POS_KISMI|kdvMahsupsuzAylar|vatOffsetPrev|kdv-ozeti|Mahsuptan Sonra Değişti" -- server client test tools | grep -v "^test/bagimsiz/"`
