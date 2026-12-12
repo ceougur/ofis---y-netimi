@@ -1,0 +1,32 @@
+{
+  "ad": "h1-banka-210",
+  "komut": "npm run -s test:senaryo-banka-210",
+  "commit": "7f7754e139386b756f1f95cc89a2f7b932d0c10e",
+  "dal": "worktree-agent-a5998f20e06fcdf9a",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T07:09:25.500Z",
+  "sure_sn": 341,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 430,
+    "gecen": 430,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/h1-banka-210.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5998f20e06fcdf9a",
+  "ham_cikti_sha256": "6caf1adade990536e773abd839cbe0a3af0573fee6da2a77fe277f4f14c7bbc1",
+  "ham_cikti_bayt": 48482
+}
