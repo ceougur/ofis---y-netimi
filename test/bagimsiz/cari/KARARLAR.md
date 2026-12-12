@@ -7992,3 +7992,15 @@ Kurgu (bakım 42 / 43 ile AYNI): F 01.12.2026 900 (3 adet × 300); Mevcut Borç 
   A: bölünme DEĞİŞMEZ → kart t3 300 AÇIK, Kalan **300**, taksit Ödenen **300 / 300 / 0**; avans 100 D'yi (vade 15.02, t3'ten önce) kapatır → D açık 50; bakiye 900 + 150 − 700 = **350**; bugün 16.02 gecikmiş = D 50 (vade 15.02 < 16.02) + t1 0 = **50**; Kasa **700**.
   B (495): 700 karta (sınıfsız sınır 900 − 0 = 900 ≥ 700) → t1 300, t2 300, t3 100 → Kalan **200**, t3 Ödenen 100; D açık 150 → gecikmiş **150**; bakiye 350 (AYNI). Girdinin A sayıları ("avans önce o borcu kapatır, kartta 300 açık") ✓; B sayıları ("700 karta, Kalan 200, borç açık") ✓.
   Gün sınırı: bugün = D'nin vadesinden BİR gün sonra — 'bugün'ü bir gün geri okuyan yol gecikmişi 0 verir (iki okumada da) → ayırt eder (ders 13).
+
+### Kod sırasında netleşen (bakım 44; yorum tablosu DEĞİŞMEDİ — ders 40)
+- Y44-1'in kodlanmış biçimi: sınıfın avanslı kolunda kart, sınıfsız kolun 'tutar > K' dalıyla aynı işareti alır (S101 payı yoksa S154 B; varsa S144 = C SUS AYNEN). Gösterge, karttaki tahsilatın kuyruktaki
+  fazlası ('kartfazla') olduğu sürece S154 B değeriyle (karttan alınan paranın tamamı) yazılır.
+- Y44-2'nin kodlanmış biçimi: bakım 43'ün `k42cap` bölünmesi sınıf bitse de uygulanır; KS43-2 tanımsızlık nedeni silindi. KS44-1 SUS'unun tanımı: kartta `k42cap`'li tahsilat var, kart artık sınıfta değil ve
+  kartın Kalan'ı > 0 → yalnız 'Tahsil Edilen' yazılmaz (belirsiz satırı 'KS44-1'); öbür alanlar değerle. Kart kapalıysa (k43-04) Y44-1 ve S154 B aynı sayıyı söyler — değerle.
+- Elle sayıların hepsi (k42-03 M5, k43-02 KA1 / KA2, k43-04, k44-01) model koşulmadan yazıldı ve ilk koşuda tuttu.
+
+### DENENMEYEN / BİLİNEN SINIRLAR (bakım 44)
+- DENENMEYEN: rastgele üretici 1.1 / 1.2 sınıflarını KURMUYOR (girdi §3) — yalnız elle senaryolarla (k42-03, k43-02, k43-04, k44-01) denetli; 1.2 (c) (sınıf biter, kilit yeniden konur) için ayrı elle senaryo
+  kurulmadı (kural metni aynı — bölünme değişmez); D'nin vadesi kartın açık taksitinden SONRA olan hâl kurulmadı (tek kuyruk sırası — avans önce kart taksitine); muhasebe kâhini tarafı okunmadı; devirli dosya kapsam dışı (Y41-3 AYNEN).
+- BİLİNEN SINIRLAR: KS44-1 (sınıfı bitmiş, yeniden açık kartın 'Tahsil Edilen'i — SUS) kullanıcı yanıtına kadar; mutant 495 kilit kaldırma örneğinde (k43-04) ayırt edilemez (girdi 1.2: iki okuma aynı sayı) — k44-01 tutar.
