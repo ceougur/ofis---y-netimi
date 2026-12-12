@@ -1,0 +1,32 @@
+{
+  "ad": "d3a-p3a-ist",
+  "komut": "node --test test/devir-p3a-rapor-253.test.mjs",
+  "commit": "79adadee2e5edcd79d63d5ca470bb96a5bc2c287",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T05:01:33.370Z",
+  "sure_sn": 7.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 8,
+    "gecen": 8,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/d3a-p3a-ist.log",
+  "klasor": "/root/destek-ortam/ana-yk/d3a",
+  "ham_cikti_sha256": "56507cf781b9cf370a3ff2f71bf4c0f9f2ee06d6d0c5277d1ee0e3ac7459bfd3",
+  "ham_cikti_bayt": 8385
+}

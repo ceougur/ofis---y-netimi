@@ -2,3 +2,6 @@
 04:52:56 p4b-yk-ist TZ=Europe/Istanbul çıkış 0
 04:53:02 p4b-eski-utc TZ=UTC çıkış 1
 04:53:07 p4b-eski-ist TZ=Europe/Istanbul çıkış 1
+05:07:43 p4b-kahin-cari TZ=Europe/Istanbul çıkış 0
+05:21:50 p4b-surucu-muhasebe TZ=Europe/Istanbul çıkış 1
+05:21:54 p4b-kahin-defter TZ=Europe/Istanbul çıkış 0

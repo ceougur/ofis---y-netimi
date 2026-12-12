@@ -1,0 +1,31 @@
+p0 38e7ed2e3c01f05f03a34e72061387c73ea3221b
+p3a 8d827cabe63ffb6a3edc4c130843602cecb1aaf3
+p4b 201e4dc6b4f922078c5f3843ff59272e364ae093
+d3a HEAD 79adadee2e5edcd79d63d5ca470bb96a5bc2c287
+ client/assets/hof-alerts.js     |   5 +-
+ client/assets/hof-devir.css     |  13 ++++-
+ client/assets/hof-devir.js      |  69 +++++++++++++++++++-----
+ server/lib/devir/open-items.mjs |  62 +++++++++++++++++++++-
+ server/lib/devir/report.mjs     | 113 +++++++++++++++++++++++++++++++++++-----
+ server/lib/stock-valuation.mjs  |  23 ++++++--
+ server/routes/accounts.mjs      |  22 +++++++-
+ server/routes/devir.mjs         |  44 +++++++++++++---
+ server/routes/invoices.mjs      |  97 +++++++++++++++++++++++++++++++---
+ server/routes/ledger.mjs        |   3 +-
+ server/routes/overview.mjs      |  12 ++++-
+ server/routes/report-center.mjs |  27 +++++++---
+ 12 files changed, 432 insertions(+), 58 deletions(-)
+eski kopyalar hazır (t253-taban + yeni test)
+05:00:28 d3a-p0-utc TZ=UTC çıkış 0
+05:01:25 d3a-p0-ist TZ=Europe/Istanbul çıkış 0
+05:01:33 d3a-p3a-utc TZ=UTC çıkış 0
+05:01:40 d3a-p3a-ist TZ=Europe/Istanbul çıkış 0
+05:01:46 d3a-p4b-utc TZ=UTC çıkış 0
+05:01:52 d3a-p4b-ist TZ=Europe/Istanbul çıkış 0
+05:02:43 d3a-p0-eski-utc TZ=UTC çıkış 1
+05:03:35 d3a-p0-eski-ist TZ=Europe/Istanbul çıkış 1
+05:03:42 d3a-p3a-eski-utc TZ=UTC çıkış 1
+05:03:48 d3a-p3a-eski-ist TZ=Europe/Istanbul çıkış 1
+05:04:09 d3a-e2e-p3a-utc TZ=UTC çıkış 1
+05:04:30 d3a-e2e-p3a-ist TZ=Europe/Istanbul çıkış 1
+05:05:15 d3a-e2e-p3a-eski-utc TZ=UTC çıkış 1

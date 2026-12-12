@@ -1,0 +1,38 @@
+{
+  "ad": "d3a-e2e-p3a-ist",
+  "komut": "node test/e2e/senaryo-p3a-devir-253.mjs",
+  "commit": "79adadee2e5edcd79d63d5ca470bb96a5bc2c287",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 15,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T05:04:09.879Z",
+  "sure_sn": 20.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 25,
+    "gecen": 24,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "ikinci Denetle tamam → rapordan eski neden kalktı",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-12/d3a-e2e-p3a-ist.log",
+  "klasor": "/root/destek-ortam/ana-yk/d3a",
+  "ham_cikti_sha256": "28bcd41c5e29830d9e1fcbc238c2553c8141b26a28df4b08e5fc41faccec6ee8",
+  "ham_cikti_bayt": 4563
+}

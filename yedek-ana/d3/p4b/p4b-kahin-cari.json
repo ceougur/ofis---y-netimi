@@ -1,0 +1,32 @@
+{
+  "ad": "p4b-kahin-cari",
+  "komut": "npm run test:kahin-cari",
+  "commit": "201e4dc6b4f922078c5f3843ff59272e364ae093",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T04:54:09.350Z",
+  "sure_sn": 813.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 33895,
+    "gecen": 33895,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/p4b-kahin-cari.log",
+  "klasor": "/root/destek-ortam/ana-yk/p4b",
+  "ham_cikti_sha256": "aa01697d5de015dddc38540fa26cb8a5f8a5a7d0b95817e4d40c94a02d92f62f",
+  "ham_cikti_bayt": 670101
+}

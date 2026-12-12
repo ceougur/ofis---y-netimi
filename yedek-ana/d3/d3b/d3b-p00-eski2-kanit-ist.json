@@ -1,0 +1,93 @@
+{
+  "ad": "d3b-p00-eski2-kanit-ist",
+  "komut": "node --test test/kanit-araci-yeni.test.mjs test/kanit-araci-253.test.mjs",
+  "commit": "2b3282a3a45c665cf8ef1ff890afff939455a216",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T05:20:41.495Z",
+  "sure_sn": 1.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 63,
+    "gecen": 51,
+    "basarisiz": 12,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 12 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "B 234 — yalnız belge commit'inde hüküm koşusu olan İLK atadan; 30 adım sınırı yok › 31 ardışık yalnız belge commit'i → hüküm 32. commit'in (kod, koşusu YEŞİL) koşusundan; daha eski KIRMIZI ata okunmaz",
+      "konum": "test/kanit-araci-253.test.mjs:62:3",
+      "hata": "bu commit için CI koşusu yok (gönderilmemiş olabilir) · + actual - expected · + 'BELİRSİZ' (beklenen YEŞİL, gelen BELİRSİZ)"
+    },
+    {
+      "ad": "B 234 — yalnız belge commit'inde hüküm koşusu olan İLK atadan; 30 adım sınırı yok › çok uzun belge zincirinde de (300) ilk koşulu ata bulunur",
+      "konum": "test/kanit-araci-253.test.mjs:72:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'BELİRSİZ' (beklenen KIRMIZI, gelen BELİRSİZ)"
+    },
+    {
+      "ad": "B 234 — yalnız belge commit'inde hüküm koşusu olan İLK atadan; 30 adım sınırı yok › arama sınırına varınca BELİRSİZ ve nedeni yazılır (asla YEŞİL değil); varsayılan sınır 30'dan büyük",
+      "konum": "test/kanit-araci-253.test.mjs:80:3",
+      "hata": "ATA_SINIRI undefined (beklenen true, gelen false)"
+    },
+    {
+      "ad": "B 265 — atlanan grup (describe) görülür, hüküm BELİRSİZ › TAP: atlanan grup sayılır, atlanan test ikinci kez sayılmaz",
+      "konum": "test/kanit-araci-253.test.mjs:146:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "B 265 — atlanan grup (describe) görülür, hüküm BELİRSİZ › spec (Windows CI biçimi): '﹣' satırları − skipped = grup",
+      "konum": "test/kanit-araci-253.test.mjs:149:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "B 265 — atlanan grup (describe) görülür, hüküm BELİRSİZ › aynı çıktıda iki koşu: yalnız SON özetin bölümü sayılır",
+      "konum": "test/kanit-araci-253.test.mjs:152:3",
+      "hata": "Expected values to be strictly equal: · undefined !== 1"
+    },
+    {
+      "ad": "B 265 — atlanan grup (describe) görülür, hüküm BELİRSİZ › hüküm: çıkış 0 ve başarısız yok ama grup atlandıysa BELİRSİZ (GEÇTİ değil); atlanan grup yoksa eski hüküm aynen",
+      "konum": "test/kanit-araci-253.test.mjs:158:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'GEÇTİ' (beklenen BELİRSİZ, gelen GEÇTİ)"
+    },
+    {
+      "ad": "B 265 — atlanan grup (describe) görülür, hüküm BELİRSİZ › gerçek node:test koşusu: atlanan grup kanıt kaydında BELİRSİZ, çıkış 1, atlanan sayıda görünür",
+      "konum": "test/kanit-araci-253.test.mjs:168:3",
+      "hata": "TAP version 13 · # Subtest: atlanan grup · ok 1 - atlanan grup # SKIP etiket yok"
+    },
+    {
+      "ad": "B 139 — yayın kapısının git'i deponun yerini değiştiren ortam değişkenlerini almaz › temizGitOrtami deponun yerini değiştiren değişkenleri siler, öbürlerini korur",
+      "konum": "test/kanit-araci-253.test.mjs:191:3",
+      "hata": "temizGitOrtami is not a function"
+    },
+    {
+      "ad": "B 139 — yayın kapısının git'i deponun yerini değiştiren ortam değişkenlerini almaz › GIT_DIR / GIT_WORK_TREE / GIT_INDEX_FILE başka depoyu gösterirken kapı yine KENDİ deposunun HEAD'ini ve YAPIM AŞAMASI listesini okur",
+      "konum": "test/kanit-araci-253.test.mjs:196:3",
+      "hata": "kapı başka deponun HEAD'ini / YAPIM AŞAMASI listesini okudu · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "yalnız belge değişen commit (ci.yml paths-ignore, kullanıcı kararı 13.10.2026) › testlerin okuduğu plan/kanıt belgesi yalnız belge sayılmaz",
+      "konum": "test/kanit-araci-yeni.test.mjs:240:3",
+      "hata": "Expected values to be strictly equal: · false !== true (beklenen true, gelen false)"
+    },
+    {
+      "ad": "yalnız belge değişen commit (ci.yml paths-ignore, kullanıcı kararı 13.10.2026) › desen yalnız GitHub'ın aynı anlama geldiği alt kümeyi kullanır (`?`, `+`, `!` başka anlam — reddedilir)",
+      "konum": "test/kanit-araci-yeni.test.mjs:282:3",
+      "hata": "belgeDeseni is not a function"
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-12/d3b-p00-eski2-kanit-ist.log",
+  "klasor": "/root/destek-ortam/ana-yk/p00-eski",
+  "ham_cikti_sha256": "a35d1ea294426c0242059217940fe27392621726eecf189eb29e579d6a0e7271",
+  "ham_cikti_bayt": 33788
+}

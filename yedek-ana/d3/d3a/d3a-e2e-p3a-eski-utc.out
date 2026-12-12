@@ -1,0 +1,53 @@
+(node:8543) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  [ölçüm] 390 px Yıl Sonu Devri (devirsiz durum): belge 390 / görünür 390; taşanlar: yok
+  ✓ 390 px Yıl Sonu Devri (devirsiz durum): sayfa yana taşmaz (belge genişliği 390)
+CUMLE {"tz":"UTC","yer":"secenek-metinleri","metin":"1Başlangıç2Ön Denetim3Seçenekler4Ön İzleme5Onay Seçenekler Cari Bakiye Tipi Borç ve Alacakları AktarHer carinin açık kalemleri (fatura, taksit, borç kaydı) asıl tarihleri ve vadeleriyle yeni yıla geçer; yaşlandırma ve vade takibi sürer. Sadece Bakiyeyi AktarHer cari için tek açılış satırı geçer (kesim gününün bakiyesi); açık kalemlerin ayrıntısı arşivde kalır. Stok DeğeriAğırlıklı Ortalama Alış Fiyatı — stoklar kesim günündeki miktarı ve değeriyle, kuruşu kuruşuna yeni yıla geçer. Vazgeç Geri İleri"}
+  ✓ ön koşul: Denetle'den önce rapor 'Devri Durduran Neden: Yok'
+(node:8543) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+CUMLE {"tz":"UTC","yer":"rapor-ozet-durma","metin":"Devri Durduran NedenYokUyarı3Dönem Net Kârı (Zararı)1.750,00 TLNot590 / 591 verg"}
+  ✗ rapor kutusunda 'Devir Denetimi Tutmadı'
+  ✗ Özet satırı nedeni sayar (“Devri Durduran NedenYokUyarı3Dönem Net Kârı (Zararı)1.750,00 TLNot590 / 591 verg”)
+  ✗ Hareketler: iç tablo adı yok
+  ✗ Hareketler: 'Kasa Hareketleri'
+  [ölçüm] 390 px adım 4: belge 390 / görünür 390; taşanlar: table.hof-table.is-dense sağ=755 · thead sağ=755 · tr sağ=755 · th sağ=562 · th.num sağ=631 · th.num sağ=703
+  ✓ 390 px adım 4: sayfa yana taşmaz (belge genişliği 390)
+  ✓ ikinci Denetle tamam → rapordan eski neden kalktı
+  ✓ devir tamam, program bir kez yeniden başladı (1)
+CUMLE {"tz":"UTC","yer":"devir-tamam-yedek","metin":"07:00 YapanOfis yöneticisi Devir Öncesi Yedek2026-12-12T06-00-23-424Z-devir-oncesi-2026 PDFExcel Devir Raporu31"}
+  ✗ Devir Tamamlandı: okunur yedek adı (“07:00 YapanOfis yöneticisi Devir Öncesi Yedek2026-12-12T06-00-23-424Z-devir-oncesi-2026 PDFExcel Devir Raporu31”)
+  [ölçüm] 390 px sonuç: belge 390; taşanlar: table.hof-table.is-dense sağ=755 · thead sağ=755 · tr sağ=755 · th sağ=463 · th.num sağ=522 · th.num sağ=594
+  ✓ 390 px Devir Tamamlandı: sayfa yana taşmaz (390)
+  ✓ ön koşul: arşiv okunuyor
+  ✗ arşiv şeridi: 'Devir Raporu' bağlantısı
+  [arşiv] bant: “₺ TAHSİLAT ALINMADI · 355 GÜN GECİKTİ Gama Yapı Tahsil Edilecek Borç · Ocak borcu · vade 15.01.2026 · ₺750,00 Cariyi Aç × 1/1 | TAHSİLAT ALINMADI · 355 GÜN GECİKTİ”; zil rozeti: “2”
+  ✗ arşivde ödeme hatırlatma bandı yok (₺ TAHSİLAT ALINMADI · 355 GÜN GECİKTİ Gama Yapı Tahsil Edilecek Borç · Ocak borcu · vade 15.01.2026 · ₺750,00 Cariyi Aç × 1/1 | TAHSİLAT ALINMADI · 355 GÜN GECİKTİ)
+  [ölçüm] 390 px Yıl Sonu Devri (arşivli durum): belge 503 / görünür 390; taşanlar: section.adm-card.hof-devir-durum[data-devir-durum] sağ=503 · h2 sağ=484 · p sağ=484 · div.adm-table-wrap sağ=484 · table.hof-table sağ=484 · thead sağ=484
+  ✗ 390 px Yıl Sonu Devri (arşivli durum): sayfa yana taşmaz (belge genişliği 503)
+CUMLE {"tz":"UTC","yer":"geri-al-yedek","metin":"Dönülecek YedekDevir Öncesi Yedek · 2026 · 12.12.2026 06:00 · Ofis yöneticisi12.12.2026 06:00 · 1,5 MB Program yeniden başlatılacak (il"}
+  ✗ Geri Al: yedek tek saatle, okunur (“Dönülecek YedekDevir Öncesi Yedek · 2026 · 12.12.2026 06:00 · Ofis yöneticisi12.12.2026 06:00 · 1,5 MB Program yeniden başlatılacak (il”)
+  ✗ Muhasebe: Devir Raporu okunur (403)
+  ✓ Muhasebe: GET /api/admin/devir/archives → 403
+  ✓ Muhasebe: POST /api/admin/devir/preview → 403
+  ✓ Muhasebe: POST /api/admin/devir/geri-al → 403
+  ✓ Muhasebe: GET /api/admin/devir/backups → 403
+  ✗ Muhasebe: arşiv şeridinde 'Devir Raporu'
+  ✓ sayfa hatası yok ()
+
+senaryo-p3a-devir-253: 12 denetim geçti, 11 başarısız
+
+[kanit] başarısız testler (11):
+  ✖ rapor kutusunda 'Devir Denetimi Tutmadı'
+  ✖ Özet satırı nedeni sayar (“Devri Durduran NedenYokUyarı3Dönem Net Kârı (Zararı)1.750,00 TLNot590 / 591 verg”)
+  ✖ Hareketler: iç tablo adı yok
+  ✖ Hareketler: 'Kasa Hareketleri'
+  ✖ Devir Tamamlandı: okunur yedek adı (“07:00 YapanOfis yöneticisi Devir Öncesi Yedek2026-12-12T06-00-23-424Z-devir-oncesi-2026 PDFExcel Devir Raporu31”)
+  ✖ arşiv şeridi: 'Devir Raporu' bağlantısı
+  ✖ arşivde ödeme hatırlatma bandı yok (₺ TAHSİLAT ALINMADI · 355 GÜN GECİKTİ Gama Yapı Tahsil Edilecek Borç · Ocak borcu · vade 15.01.2026 · ₺750,00 Cariyi Aç × 1/1 | TAHSİLAT ALINMADI · 355 GÜN GECİKTİ)
+  ✖ 390 px Yıl Sonu Devri (arşivli durum): sayfa yana taşmaz (belge genişliği 503)
+  ✖ Geri Al: yedek tek saatle, okunur (“Dönülecek YedekDevir Öncesi Yedek · 2026 · 12.12.2026 06:00 · Ofis yöneticisi12.12.2026 06:00 · 1,5 MB Program yeniden başlatılacak (il”)
+  ✖ Muhasebe: Devir Raporu okunur (403)
+  ✖ Muhasebe: arşiv şeridinde 'Devir Raporu'
+
+[kanit] d3a-e2e-p3a-eski-utc: BAŞARISIZ (çıkış 1; 11 başarısız, 0 iptal) · çıkış 1 · 12/23 geçti, 11 başarısız, 0 iptal, 0 atlanan · commit 79adade +17 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5

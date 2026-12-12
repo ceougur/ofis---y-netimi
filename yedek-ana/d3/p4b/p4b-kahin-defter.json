@@ -1,0 +1,32 @@
+{
+  "ad": "p4b-kahin-defter",
+  "komut": "npm run test:kahin-defter",
+  "commit": "201e4dc6b4f922078c5f3843ff59272e364ae093",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 9,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T05:21:50.796Z",
+  "sure_sn": 3.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "kahin-defter",
+    "toplam": 187,
+    "gecen": 187,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/p4b-kahin-defter.log",
+  "klasor": "/root/destek-ortam/ana-yk/p4b",
+  "ham_cikti_sha256": "c3cb099335606b47e19cfd0d1ad05244882e78cd4a50b321e2f47768bc1fbede",
+  "ham_cikti_bayt": 2825
+}

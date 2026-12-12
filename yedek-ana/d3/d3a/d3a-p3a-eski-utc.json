@@ -1,0 +1,68 @@
+{
+  "ad": "d3a-p3a-eski-utc",
+  "komut": "node --test test/devir-p3a-rapor-253.test.mjs",
+  "commit": "2b3282a3a45c665cf8ef1ff890afff939455a216",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T05:03:35.514Z",
+  "sure_sn": 6.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 8,
+    "gecen": 1,
+    "basarisiz": 7,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 7 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "P3a B 211 (2) — 'Hareketler' Kod sütunu Türkçe tablo adı › planın B / A / O sınıfındaki (raporda görünen) her tablonun Türkçe adı var; ad iç ad değil",
+      "konum": "test/devir-p3a-rapor-253.test.mjs:53:3",
+      "hata": "report.tableName yok · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "P3a B 211 (1) — devir SON DENETİMDE durunca Devir Raporu nedeni gösterir (ekran = PDF = Excel; tutar satırları aynen) › Denetle son denetimde durur → ön izlemenin raporu 1 neden; Özet 'Yok' değil; öbür satırlar BİREBİR; ikinci başarılı Denetle'de neden kalkar",
+      "konum": "test/devir-p3a-rapor-253.test.mjs:73:3",
+      "hata": "durmaRaporu yok: id,company,cutoff,option,state,asama,startedAt,finishedAt,stale,result"
+    },
+    {
+      "ad": "P3a B 221 (F-8 (b) = A) — Muhasebe rolü Devir Raporu'nu okur; devir işlemleri kapalı › iki rol × uç tablosu: yönetici ve Muhasebe rapor / PDF / Excel 200; Avukat / Personel 403; Muhasebe yazma uçlarında 403",
+      "konum": "test/devir-p3a-rapor-253.test.mjs:152:3",
+      "hata": "muhasebe /api/admin/devir/rapor · 403 !== 200 (beklenen 200, gelen 403)"
+    },
+    {
+      "ad": "P3a B 224 — Geri Al'dan sonra bekleyen işlem 'Devri Geri Al' adıyla (yalnız etiket; ileti aynen) › 001: devir → yeniden başlat → Geri Al hazırlandı → archives[].yenile.bekleyen = 'devri-geri-al'; düğme cümlesi 'Devri Geri Al: …'",
+      "konum": "test/devir-p3a-rapor-253.test.mjs:203:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + undefined"
+    },
+    {
+      "ad": "P3a B 224 — Geri Al'dan sonra bekleyen işlem 'Devri Geri Al' adıyla (yalnız etiket; ileti aynen) › saf: bekleyen alanı yoksa / bilinmiyorsa eski cümle (Devri Yenile: …) aynen",
+      "konum": "test/devir-p3a-rapor-253.test.mjs:227:3",
+      "hata": "devir: Devri Yenile: Program Yeniden Başlatılınca Uygulanacak. (beklenen true, gelen false)"
+    },
+    {
+      "ad": "P3a B 223 / B 225 — okunur yedek adı, TEK saat (bu sürecin saat dilimi) › UTC: '2026-12-11T00-21-27-882Z-devir-oncesi-2026' → '<gün.ay.yıl SS:DD> — Devir Öncesi Yedek (2026)'",
+      "konum": "test/devir-p3a-rapor-253.test.mjs:239:3",
+      "hata": "D5.yedekAdi yok · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "P3a B 207 (1) — yönetici gözünde devir fatura kaleminin etiketi devirsizdekiyle aynı (Nakit Akış) › K'de açık satış ve alış faturası: devirli 'Satış faturası <no>' / 'Alış faturası <no>' (devirsizdeki gibi); tarih / tutar / yön aynen",
+      "konum": "test/devir-p3a-rapor-253.test.mjs:266:3",
+      "hata": "devirli yönetici gözü (gün / tutar / yön / etiket) = devirsiz · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-12/d3a-p3a-eski-utc.log",
+  "klasor": "/root/destek-ortam/ana-yk/p3a-eski",
+  "ham_cikti_sha256": "17c936471aa41e3af2a2e8de71278d2ce975fb3992e8a930d351c20c06a70fd7",
+  "ham_cikti_bayt": 13145
+}
