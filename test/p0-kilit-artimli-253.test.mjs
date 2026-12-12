@@ -227,6 +227,141 @@ async function senaryo(version, t, { kahin = true } = {}) {
 }
 
 
+// ---------- (4) Tohumlu rastgele eşdeğerlik (B 159 iskeleti) ----------
+// Tohumlu dizi: taksitli fatura, açık hesap fatura, iade (kilit altında / dışında — işaret yazım anındaki kilitten), iade iptali, kart tahsilatı, tahsilat silme, bağsız tahsilat, kilit ileri /
+// geri / kaldır / aynı gün / fatura günüyle aynı gün, kapat → aç. Her adımdan sonra: artımlı sonuç = baştan kurma (aynı kod, 2.5.2 yolu). Taban etiketi varsa ilk tohum 2.5.2'nin gerçek
+// koduyla da koşulur, son durum ad ad karşılaştırılır. Reddedilen istek (kilitli döneme yazım, fazla tahsilat …) adım sayılır ama durum değiştirmez; yanıt kodu kayda girer (ders 3).
+const TOHUMLAR = (process.env.P0_TOHUMLAR || "253,2531,25302").split(",").map(Number);
+const ISLEM = Number(process.env.P0_ISLEM || 150);
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const gunEkle = (day, n) => {
+  const d = new Date(`${day}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+};
+async function rastgele(version, seed, t, { kahin = true } = {}) {
+  const o = ortam(version);
+  const r = rng(seed);
+  const pick = list => list[Math.floor(r() * list.length)];
+  const st = { cari: [], f: [], ret: [], pay: [], kilit: "", gun: "2026-10-01" };
+  const sayac = { adim: 0, red: 0, kilit: 0, kurulan: 0, acilis: [], durumlar: {} };
+  const ilerle = () => {
+    st.gun = gunEkle(st.gun, Math.floor(r() * 3));
+    if (st.gun > "2027-03-14") st.gun = "2027-03-14";
+    return st.gun;
+  };
+  const kayit = (label, res) => {
+    sayac.adim += 1;
+    if (!(res.status >= 200 && res.status < 300)) sayac.red += 1;
+    sayac.durumlar[`${label}:${res.status}`] = (sayac.durumlar[`${label}:${res.status}`] || 0) + 1;
+    return res.status >= 200 && res.status < 300 ? res.data : null;
+  };
+  const adim = async (api, app) => {
+    const x = r();
+    if (x < 0.16 || st.f.length < 2) {
+      const gun = ilerle();
+      const data = kayit("taksitli", await api.post("/api/workspace/invoices", { kind: "sale", accountId: pick(st.cari), issueDate: gun, lines: [{ name: "Rastgele Hizmet", qty: 3, unitPrice: 300, discountRate: 0, vatRate: 0 }], payment: { ...pay, rest: "installments", installments: { count: 3, firstDue: gunEkle(gun, 20 + Math.floor(r() * 40)) } }, force: true, cashForce: true }));
+      if (data?.planId || data?.plan?.id) st.f.push({ id: data.id, planId: data.planId || data.plan.id, line: data.lines?.[0]?.id || (await api.get(`/api/workspace/invoices/${data.id}`)).data.lines[0].id, cari: data.accountId || app.store.get("SELECT account_id AS a FROM invoices WHERE id = ?", data.id).a, kalan: 3 });
+    } else if (x < 0.21) {
+      kayit("açık hesap", await api.post("/api/workspace/invoices", { kind: "sale", accountId: pick(st.cari), issueDate: ilerle(), lines: [{ name: "Açık Hizmet", qty: 1, unitPrice: 250 + Math.floor(r() * 5) * 50, discountRate: 0, vatRate: 0 }], payment: pay, force: true, cashForce: true }));
+    } else if (x < 0.39) {
+      const f = pick(st.f.filter(item => item.kalan > 0).concat(st.f.length ? [] : []));
+      if (!f) return;
+      const data = kayit("iade", await api.post("/api/workspace/invoices", { kind: "sale_return", accountId: f.cari, originalId: f.id, issueDate: ilerle(), lines: [{ originLineId: f.line, qty: 1 }], payment: {}, force: true, cashForce: true }));
+      if (data?.id) {
+        f.kalan -= 1;
+        st.ret.push({ id: data.id, f, aktif: true });
+      }
+    } else if (x < 0.45) {
+      const ret = pick(st.ret.filter(item => item.aktif));
+      if (!ret) return;
+      if (kayit("iade iptal", await api.post(`/api/workspace/invoices/${ret.id}/cancel`, { reason: "p0 rastgele" }))) {
+        ret.aktif = false;
+        ret.f.kalan += 1;
+      }
+    } else if (x < 0.57) {
+      const f = pick(st.f);
+      const data = kayit("kart tahsilatı", await api.post(`/api/workspace/plans/${f.planId}/entries`, { kind: "in", amount: String(pick([100, 200, 300])), method: "cash", date: ilerle(), cashForce: true }));
+      if (data?.entryId) st.pay.push({ planId: f.planId, id: data.entryId, aktif: true });
+    } else if (x < 0.62) {
+      const pay_ = pick(st.pay.filter(item => item.aktif));
+      if (!pay_) return;
+      if (kayit("tahsilat sil", await api.del(`/api/workspace/plans/${pay_.planId}/entries/${pay_.id}?cashForce=1`))) pay_.aktif = false;
+    } else if (x < 0.67) {
+      kayit("bağsız tahsilat", await api.post(`/api/workspace/accounts/${pick(st.cari)}/entries`, { kind: "in", amount: String(pick([150, 400])), date: ilerle(), method: "cash", cashForce: true, similarOk: true, note: "bağsız" }));
+    } else if (x < 0.92) {
+      // Kilit: kaldır / ay sonu / bir faturanın GÜNÜ (sınır) / aynı gün; yazılabilir günden ileri değil.
+      const gunler = ["", "2026-10-31", "2026-11-30", "2026-12-31", "2027-01-31", st.kilit, ...st.f.map(item => app.store.get("SELECT issue_date AS d FROM invoices WHERE id = ?", item.id)?.d || "")].filter(day => day === "" || day < st.gun);
+      const gun = pick(gunler);
+      const adayPlan = new Set(st.f.map(item => item.planId));
+      let res;
+      const gorulen = await sayarak(app, adayPlan, async () => {
+        res = await api.put("/api/admin/period-lock", { lockedUntil: gun, force: true });
+      });
+      if (kayit("kilit", res)) {
+        st.kilit = gun;
+        sayac.kilit += 1;
+        sayac.kurulan += gorulen.size;
+      }
+    } else {
+      return "ac";
+    }
+  };
+  try {
+    let dbPath = "";
+    let kalan = ISLEM;
+    let acilis = null;
+    let son = null;
+    while (kalan > 0) {
+      const sonuc = await o.acik(async (api, store, app) => {
+        dbPath = app.config.dbPath;
+        if (acilis !== null) {
+          sayac.acilis.push(app.context.ownCardRelock?.rebuilt);
+          if (kahin) bastanKurmaAyni(app, `tohum ${seed} · açılış ${sayac.acilis.length}`);
+        }
+        if (!st.cari.length) {
+          for (const ad of ["R1", "R2", "R3"]) st.cari.push((await okOf(`cari ${ad}`, api.post("/api/workspace/accounts", { name: `P0 Rastgele ${ad}`, type: "customer", registeredOn: "2026-09-01" }))).id);
+          await okOf("eski borç", api.post("/api/workspace/invoices", { kind: "sale", accountId: st.cari[0], issueDate: "2026-09-15", lines: [{ name: "Eski Hizmet", qty: 1, unitPrice: 1000, discountRate: 0, vatRate: 0 }], payment: pay, force: true, cashForce: true }));
+        }
+        while (kalan > 0) {
+          kalan -= 1;
+          const ne = await adim(api, app);
+          if (kahin) bastanKurmaAyni(app, `tohum ${seed} · adım ${ISLEM - kalan}`);
+          if (ne === "ac") return "ac";
+        }
+        son = {};
+        for (const [index, f] of st.f.entries()) {
+          const plan = (await api.get(`/api/workspace/plans/${f.planId}`)).data;
+          const totals = plan.totals || plan.plan?.totals || {};
+          const inv = (await api.get(`/api/workspace/invoices/${f.id}`)).data;
+          son[`F${index}`] = { taksit: store.all("SELECT due_date AS d, amount FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq", f.planId).map(row => `${row.d}:${kurus(row.amount)}`).join(" "), kart: [kurus(totals.total), kurus(totals.paid), kurus(totals.remaining)], acik: kurus("ownOpen" in inv ? inv.ownOpen : inv.open) };
+        }
+        for (const [index, id] of st.cari.entries()) {
+          const acc = (await api.get(`/api/workspace/accounts/${id}`)).data.totals;
+          son[`R${index + 1}`] = { bakiye: kurus(acc.balance), gecikmis: kurus(acc.overdueDebt) };
+        }
+        return "bitti";
+      });
+      acilis = sonuc;
+    }
+    assert.ok(dbPath);
+    const adaySayisi = st.f.length;
+    t.diagnostic(`${version} · tohum ${seed}: ${sayac.adim} adım (${sayac.red} reddedildi), ${sayac.kilit} kilit değişimi, toplam kurulan ${sayac.kurulan}, açılış kurulan ${JSON.stringify(sayac.acilis)}, taksitli ${adaySayisi}, iade ${st.ret.length} · ${JSON.stringify(sayac.durumlar)}`);
+    return { son, sayac };
+  } finally {
+    o.sil();
+  }
+}
+
 describe("2.5.3 P0 (B 268) — Dönem Kilidi değişiminde yalnız durumu değişen kartlar; açılışta kilit değişmediyse hiçbir kart", () => {
   it("(1) eşdeğerlik + sayaç: kilit geri / ileri / kaldır / yeniden koy / aynı gün; açılış (değişmedi / kapalıyken değişti) — para 2.5.2 ile birebir, kurulan küme beklenen", { timeout: 600_000 }, async t => {
     const yeni = await senaryo(CURRENT, t);
@@ -337,5 +472,16 @@ describe("2.5.3 P0 (B 268) — Dönem Kilidi değişiminde yalnız durumu deği�
       o.sil();
     }
   });
-});
 
+  it(`(4) tohumlu rastgele eşdeğerlik (B 159): ${TOHUMLAR.length} tohum × ${ISLEM} işlem — her adımdan sonra artımlı = baştan kurma; ilk tohum 2.5.2'nin gerçek koduyla`, { timeout: 1_800_000 }, async t => {
+    for (const [index, seed] of TOHUMLAR.entries()) {
+      const yeni = await rastgele(CURRENT, seed, t);
+      assert.ok(yeni.sayac.kilit >= 5, `tohum ${seed}: en az 5 kilit değişimi (${yeni.sayac.kilit})`);
+      if (index === 0 && tagCommit(TABAN)) {
+        const taban = await rastgele(TABAN, seed, t, { kahin: false });
+        assert.deepEqual(yeni.sayac.durumlar, taban.sayac.durumlar, `tohum ${seed}: istek sonuçları 2.5.2 ile aynı`);
+        assert.deepEqual(yeni.son, taban.son, `tohum ${seed}: son durum (kartlar, ödenen, kalan, açık, bakiye, gecikmiş) 2.5.2 (${TABAN}) ile aynı`);
+      }
+    }
+  });
+});
