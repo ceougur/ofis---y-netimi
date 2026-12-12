@@ -2,7 +2,7 @@ ANA YANIT HAZIR: d2ac1d97c (10:06 UTC) — kod 64d523805 + testler 02c1c3f0b / d
 
 # H1b raporu — banka önbelleği (H1-DK-1) + Gerçekleştir'de planın hesabı (S-H1DK2-1 = A) + 210-temel süzgeci (H1-DK-3)
 
-SÜREN KOŞU: h1b-210-komsu-utc (senaryo-banka-210, komşu; 10:2x UTC başladı; kanıt /root/destek-ortam/h1b/kanit/2026-12-12/h1b-210-komsu-utc.log) — sonuç aşağıda yazılınca bu satır güncellenir.
+SÜREN KOŞU: yok (son koşu: mutantlar, 10:4x UTC bitti).
 
 Taban: t253-d3e (5ec8fb376) doğrulandı (`git log --oneline -1`). Ortam (10:05 UTC): yük 4,6–5,2 / 4 çekirdek (başka ajanlar), bellek boş ~14 GB (available), disk boş 8,1–11 GB.
 
@@ -56,8 +56,9 @@ Hesap taşıyan plan türleri (`git grep`): sunucuda plan yükü `PLAN_FIELDS` i
 | h1b-dis-avans-genis | t253-d3e kopyası + İşlem Türü'ne "Avans" seçeneği, ESKİ (geniş) süzgeç | 80/80 GEÇTİ (Avans'ı görmedi) | h1b-dis-avans-genis.log, h1b-dis-avans-kopya-farki.diff.txt |
 | h1b-dis-avans-dar | aynı kopya, YENİ (dar) süzgeç | 79/80; "✗ Diğer İşlem formunda Kambiyo/Elle Banka Fişi yok: Avans" | h1b-dis-avans-dar.log |
 | h1b-g-faz1-v252 / faz2-yeni | (g) eski sürüm verisi | 2/2, 5/5 GEÇTİ | h1b-g-faz*.log, h1b-betik-g-eski-veri.mjs.txt |
-| h1b-kaynak-tarayicilar | yazim-duzeni, platform-tasinabilirlik, lisans-servisi-izolasyonu, ci-kapi-listesi, kanit-araci | 78/78 | /root/destek-ortam/h1b/kanit (commit'lenmedi — dar test) |
-| h1b-hof-bank-kaynak | hof-bank.js kaynağını tarayan 5 birim testi | 32/32 | aynı |
+| h1b-kaynak-tarayicilar | yazim-duzeni, platform-tasinabilirlik, lisans-servisi-izolasyonu, ci-kapi-listesi, kanit-araci | 78/78 | h1b-kaynak-tarayicilar.log |
+| h1b-hof-bank-kaynak | hof-bank.js kaynağını tarayan 5 birim testi (banka-210-arayuz-hareket, banka-210-arayuz, banka-alt-hesap-aciklama, hakem-k7-kmh, liste-kapisi-daha-fazla) | 32/32 | h1b-hof-bank-kaynak.log |
+| h1b-210-komsu-utc | senaryo-banka-210 (adım 24d: Gerçekleştir giriş metni kaçışlı — introHtml'e geçişin komşusu) | 430/430 GEÇTİ | h1b-210-komsu-utc.log |
 
 Not: kanit aracının "commit" alanı koşuyu başlatan ağacın commit'idir (eski kopya ve Avans kopyası koşularında f97d855 yazar; koşulan kod DEPO / kopya yolundadır).
 İlk (g) FAZ 1 denemesi betik klasöründe `playwright` bulunamadığı için koşmadı (ERR_MODULE_NOT_FOUND; betik node_modules bağlı klasöre taşındı, aynı adla yeniden koşuldu).
@@ -105,8 +106,14 @@ Klavye (ders 12): Ia'da tür değişikliği klavyeyle (odak + ok tuşları). Hes
 | F 659 | "Hesap: 659 · Diğer Olağan Gider ve Zararlar" | kod / ad biçimi yanlış (ör. ad yok, "·" yok) | plan = ayar (659) → yalnız biçimi denetler |
 | 210-temel adım 4 | Avans görülürse kırmızı | bütün listelerden seçenek silen geniş süzgeç (Avans kopyasında yeşil kalır) | — |
 
-## 7. Mutant tablosu
-(aşağıda — koşu sürüyor)
+## 7. Mutant tablosu (istemci; para çekirdeği değil — yine de ders 59 tablosunu sınamak için; betik h1b-betik-mutant-kos.py.txt; dosya her mutanttan sonra geri yazıldı, `git status` temiz)
+| Mutant | Değişiklik | Sonuç | Yakalayan |
+|---|---|---|---|
+| m1-canli-dinleyici-yok | overview.changed dinleyicisi boş | ÖLDÜ (80/82) | Ic: kutu 659, defter 659 |
+| m2-satir-ayardan | Gerçekleştir satırı ayardaki varsayılandan | ÖLDÜ (80/82) | If: "Hesap: 659 · …" (beklenen 653), "Hesap: 649 · …" (beklenen 642) |
+| m3-her-planda-satir | tür denetimi yok, hesapsız planda ayardaki Masraf hesabı | ÖLDÜ (81/82) | If Masraf: "Hesap: 770 · Genel Yönetim Giderleri" |
+| m4-kayitta-bosaltma-yok | saveSettings'te settingsChanged() yok (canlı dinleyici duruyor) | YAŞADI (82/82) | — EŞDEĞERE YAKIN: aynı sekmeye de ~250 ms içinde overview.changed gelir ve önbelleği boşaltır; test formu kayıt yanıtından 400 ms sonra açar. Fark yalnız kayıttan sonraki ilk ~250 ms (canlı bağlantı kopuksa daha uzun). SONRAKİ SÜRÜME (test düzeni; 20.11 kuralı) |
+Ortam notu: mutant koşusu başlarken yük 6,76 / 4 çekirdek idi (başka ajanlar); görev kuralı 'tek seferlik bekle' dedi, beklenmeden başlatıldı — sonuçlar geçti / kaldı sayısıdır, süre ölçümü değil; yine de kural sapması olarak yazıldı.
 
 ## 8. KOMŞU LİSTESİ (ana oturum koşar — ders 10 / 60)
 Komut: `git grep -l -e 'voucher-meta' -e 'v-other' -e 'plan-run' -e 'save-settings' -e 'reset-all' -e 'data-set="gl\.' -e 'hof-bank-voucher' -- test` ve
@@ -117,7 +124,7 @@ Komut: `git grep -l -e 'voucher-meta' -e 'v-other' -e 'plan-run' -e 'save-settin
 - birim: banka-210-arayuz-hareket, banka-210-arayuz, banka-210-ertelenen, banka-210-fis, banka-210-transfer, banka-210-yetki-matrisi, banka-alt-hesap-aciklama,
   hakem-k7-kmh, liste-kapisi-daha-fazla; test/mutabakat/motor.mjs (mutabakat — ders 60 gereği para çekirdeğine dokunulmasa da listede; bu tur sunucuya / para
   çekirdeğine DOKUNMADI, yalnız istemci formu ve önbellek).
-- Bu turda koşulan komşular: senaryo-banka-210-temel (80/80), senaryo-banka-210 (aşağıda), hof-bank kaynak birimleri (32/32), kaynak tarayıcılar (78/78).
+- Bu turda koşulan komşular: senaryo-banka-210-temel (80/80), senaryo-banka-210 (430/430), hof-bank kaynak birimleri (32/32), kaynak tarayıcılar (78/78).
 
 ## 9. Ekran görüntüleri (bakıldı)
 - ÖNCE: docs/kanit/2026-12-12/h1b/ekran-once/h1b-gerceklestir-masaustu.png, h1b-gerceklestir-390.png (satır yok), h1b-ayardan-sonra-diger-gider.png (Gider Hesabı 659), h1b-ayar-kaydedildi.png.

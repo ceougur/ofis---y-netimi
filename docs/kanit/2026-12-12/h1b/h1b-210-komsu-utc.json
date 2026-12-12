@@ -1,0 +1,32 @@
+{
+  "ad": "h1b-210-komsu-utc",
+  "komut": "node test/e2e/senaryo-banka-210.mjs",
+  "commit": "26497a5f80c2c9f4a0e407910e9d736ffd72c7d9",
+  "dal": "worktree-agent-a32c79cd593b393a0",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T10:11:53.437Z",
+  "sure_sn": 333.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 430,
+    "gecen": 430,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/h1b/kanit/2026-12-12/h1b-210-komsu-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a32c79cd593b393a0",
+  "ham_cikti_sha256": "96e6fe1f765c51f14ed205fffdc3329746f667759d20787f9a9f64733ed36b45",
+  "ham_cikti_bayt": 50003
+}

@@ -1,0 +1,20 @@
+import subprocess, sys, os, shutil
+W="/home/user/ofis---y-netimi/.claude/worktrees/agent-a32c79cd593b393a0"
+P=W+"/client/assets/hof-bank.js"
+orig=open(P,encoding="utf-8").read()
+M={
+ "m1-canli-dinleyici-yok": ('if (!detail?.kinds || detail.kinds.includes("bank")) settingsChanged();','void detail;'),
+ "m2-satir-ayardan": ('const code = PLAN_GL_KINDS.has(plan.kind) ? String(plan.spec?.gl || "") : "";','const code = PLAN_GL_KINDS.has(plan.kind) ? String((plan.kind === "other_in" ? view.meta?.defaults?.otherIncome : view.meta?.defaults?.otherExpense) || plan.spec?.gl || "") : "";'),
+ "m3-her-planda-satir": ('const code = PLAN_GL_KINDS.has(plan.kind) ? String(plan.spec?.gl || "") : "";','const code = String(plan.spec?.gl || view.meta?.defaults?.fee || "");'),
+ "m4-kayitta-bosaltma-yok": ('view.settings = await api("/settings", { method: "PUT", body: { values: collectSettings(form) } });\n      settingsChanged();','view.settings = await api("/settings", { method: "PUT", body: { values: collectSettings(form) } });'),
+}
+env=dict(os.environ, TZ="UTC")
+try:
+  for name,(a,b) in M.items():
+    assert orig.count(a)==1, name
+    open(P,"w",encoding="utf-8").write(orig.replace(a,b))
+    r=subprocess.run(["node","tools/kanit.mjs","kos","h1b-mutant-"+name,"--","node","test/e2e/senaryo-banka-h1-253.mjs"],cwd=W,env=env,capture_output=True,text=True)
+    lines=[l for l in r.stdout.splitlines() if "✗" in l or "[kanit] h1b" in l]
+    print("== "+name+" çıkış "+str(r.returncode)); print("\n".join(lines[:12])); sys.stdout.flush()
+finally:
+  open(P,"w",encoding="utf-8").write(orig)

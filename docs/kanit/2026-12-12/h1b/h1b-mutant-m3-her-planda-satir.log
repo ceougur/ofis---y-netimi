@@ -1,0 +1,102 @@
+(node:30392) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+H) Görünürlük: Diğer Gelir / Diğer Gider'de hesap kutusu Gelişmiş Seçenekler KAPALIYKEN görünür; ipucu yalnız Diğer Gider'de
+  ✓ açılış: tür Diğer Gelir, hesap 649 (other_in · 649)
+  ✓ Gelişmiş Seçenekler kapalı
+  ✓ Diğer Gelir: Gelir Hesabı kutusu görünür (Gelişmiş kapalıyken)
+  ✓ Diğer Gelir: kutunun adı "Gelir Hesabı" (Gelir Hesabı)
+  ✓ Diğer Gelir: ipucu görünmez (yok)
+  ✓ Diğer Gider: Gider Hesabı kutusu görünür (Gelişmiş kapalıyken)
+  ✓ Diğer Gider: kutunun adı "Gider Hesabı" (Gider Hesabı)
+  ✓ Diğer Gider: ipucu görünür ve AYNEN "Kira, elektrik gibi genel giderlerde 770 seçin" (Kira, elektrik gibi genel giderlerde 770 seçin)
+  ✓ ders 57: Gider Hesabı ↔ description (aynı satır): {"name":"gl","family":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"14px","height":44,"border":"1px solid rgb(195, 216, 203)","radius":"10px"} · {"name":"description","family":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"14px","height":44,"border":"1px solid rgb(195, 216, 203)","radius":"10px"}
+  ✓ card_payment: hesap kutusu ve ipucu görünmez
+  ✓ loan_draw: hesap kutusu ve ipucu görünmez
+  ✓ loan_repay: hesap kutusu ve ipucu görünmez
+  ✓ Gelişmiş Seçenekler boş değil: "Hesap: 780 · Finansman Giderleri (Banka Ayarları → Hesap Eşlemeleri)."
+  ✓ Banka Masrafı formunda hesap kutusu görünmez
+A) Diğer Gelir → Diğer Gider → Kaydet: 659 (klavye ve fare)
+  ✓ klavye: Gelir → Gider hesap kutusu 659 (659)
+  ✓ A klavye: defterde expense 659 D 1101.00 (beklenen expense 659 D 1101.00) · istek gövdesi gl=659
+  ✓ fare: Gelir → Gider hesap kutusu 659 (659)
+  ✓ A fare: defterde expense 659 D 1102.00 (beklenen expense 659 D 1102.00) · istek gövdesi gl=659
+B) Diğer Gider → Diğer Gelir → Kaydet: 649
+  ✓ Gider → Gelir hesap kutusu 649 (649)
+  ✓ B: defterde income 649 C 2201.00 (beklenen income 649 C 2201.00) · istek gövdesi gl=649
+C) Gider (elle 770) → Kart Borcu Ödemesi → Gider: 659; Gelir → Kredi Kullanımı → Gider: 659
+  ✓ Gider(770) → Kart Borcu Ödemesi → Gider: 659 (659)
+  ✓ C kart: defterde expense 659 D 3301.00 (beklenen expense 659 D 3301.00) · istek gövdesi gl=659
+  ✓ Gelir → Kredi Kullanımı → Gider: 659 (659)
+  ✓ C kredi: defterde expense 659 D 3302.00 (beklenen expense 659 D 3302.00) · istek gövdesi gl=659
+D) Diğer Gider'de elle 770 (başka alanlar sonra değişir) → Kaydet: 770
+  ✓ elle seçilen 770 öbür alanlar değişince korunur (770)
+  ✓ D: defterde expense 770 D 4401.00 (beklenen expense 770 D 4401.00) · istek gövdesi gl=770
+F) Planlı İşlem formu: Gelir → Gider → Planla → Gerçekleştir: 659
+  ✓ plan: Diğer Gelir 649 (649)
+  ✓ plan: Gelir → Gider 659 (659)
+  ✓ plan kaydı: hesap 659 (beklenen 659) · istek gövdesi gl=659
+  ✓ F Gerçekleştir formunda planın hesabı: "Hesap: 659 · Diğer Olağan Gider ve Zararlar" (beklenen "Hesap: 659 · Diğer Olağan Gider ve Zararlar")
+  ✓ F Gerçekleştir: defterde expense 659 D 5501.00 (beklenen expense 659 D 5501.00) · istek gövdesi gl=—
+G) Eski 653 Diğer Gider ve 646 Diğer Gelir kaydının Düzelt'i kaydın kendi hesabıyla açılır ve yazar
+  ✓ ön koşul: eski kayıt BNK-2026-000011 defterde 653
+  ✓ Düzelt (other_out) kaydın kendi hesabıyla açılır: 653 (beklenen 653)
+  ✓ Düzelt (other_out): hesap kutusu görünür
+  ✓ Düzelt ve Kaydet sonrası yeni kayıt: BNK-2026-000013 653 D 6602.00 (beklenen 653) · istek gövdesi gl=653
+  ✓ ön koşul: eski kayıt BNK-2026-000014 defterde 646
+  ✓ Düzelt (other_in) kaydın kendi hesabıyla açılır: 646 (beklenen 646)
+  ✓ Düzelt (other_in): hesap kutusu görünür
+  ✓ Düzelt ve Kaydet sonrası yeni kayıt: BNK-2026-000016 646 C 6702.00 (beklenen 646) · istek gövdesi gl=646
+E) Ayarda Diğer Gider 770, Diğer Gelir 642: Gelir → Gider 770; Gider → Gelir 642
+  ✓ ön koşul: ayar Diğer Gider 770, Diğer Gelir 642
+  ✓ açılış Diğer Gelir: ayardaki 642 (642)
+  ✓ Gelir → Gider: ayardaki 770 (770)
+  ✓ E gider: defterde expense 770 D 7701.00 (beklenen expense 770 D 7701.00) · istek gövdesi gl=770
+  ✓ Gider → Gelir: ayardaki 642 (642)
+  ✓ E gelir: defterde income 642 C 7702.00 (beklenen income 642 C 7702.00) · istek gövdesi gl=642
+I) 2.5.3 H1b — ayar EKRANDAN değişir, SAYFA YENİLENMEDEN açılan formlar ayardaki hesabı kurar (önbellek önceden dolu)
+  ✓ ön koşul (önbellek dolu): Gelir 649, Gider 659; Masraf notu "Hesap: 770 · Genel Yönetim Giderleri (Banka Ayarları → Hesap Eşlemeleri)."; Faiz notu "Hesap: 642 · Faiz Gelirleri (Banka Ayarl"
+  ✓ ekrandan Ayarları Kaydet 200: sunucuda Diğer Gider 770, Diğer Gelir 642, Banka Masrafları 653, Faiz Geliri 649
+  Ie) Masraf / Faiz formunun Gelişmiş notu (yenilemeden)
+  ✓ Masraf formu Gelişmiş notu: "Hesap: 653 · Komisyon Giderleri (Banka Ayarları → Hesap Eşlemeleri)." (beklenen "Hesap: 653 · Komisyon Giderleri …")
+  ✓ Faiz formu Gelişmiş notu: "Hesap: 649 · Diğer Olağan Gelir ve Kârlar (Banka Ayarları → Hesap Eşlemeleri). S" (beklenen "Hesap: 649 · Diğer Olağan Gelir ve Kârlar …")
+  Ia) + Diğer İşlem (yenilemeden): Gelir 642; klavyeyle Diğer Gider → 770; Kaydet → defter 770
+  ✓ Ia: açılış Diğer Gelir kutusu ayardaki 642 (642)
+  ✓ Ia: klavyeyle Gelir → Gider kutusu ayardaki 770 (770)
+  ✓ Ia: defterde expense 770 D 8101.00 (beklenen expense 770 D 8101.00) · istek gövdesi gl=770
+  Ib) Ayarlar ekrandan sıfırlanır (önbellek 770 / 642 ile dolu) → yenilemeden Gelir 649, Gider 659, defter 659
+  ✓ ön koşul: kayıttan sonra açılan form önbelleği yeniden doldurdu (Gelir 642)
+  ✓ Tümünü Varsayılanlara Dön 200: sunucuda Diğer Gider 659, Diğer Gelir 649
+  ✓ Ib: açılış Diğer Gelir kutusu 649 (649)
+  ✓ Ib: Gelir → Gider kutusu 659 (659)
+  ✓ Ib: defterde expense 659 D 8201.00 (beklenen expense 659 D 8201.00) · istek gövdesi gl=659
+  Id) + Planlı İşlem (yenilemeden): ayar 770 / 642 → Gelir 642, Gider 770 → Planla → Gerçekleştir 'Hesap: 770 · Genel Yönetim Giderleri', defter 770
+  ✓ ön koşul: plan formu önbelleği doldurdu (Gelir 649)
+  ✓ ekrandan Ayarları Kaydet 200
+  ✓ Id: plan formu Diğer Gelir 642 (642)
+  ✓ Id: plan formu Gelir → Gider 770 (770)
+  ✓ Id plan kaydı: hesap 770 (beklenen 770) · istek gövdesi gl=770
+  ✓ Id Gerçekleştir formunda: "Hesap: 770 · Genel Yönetim Giderleri" (beklenen "Hesap: 770 · Genel Yönetim Giderleri")
+  ✓ Id Gerçekleştir: defterde expense 770 D 8401.00 (beklenen expense 770 D 8401.00) · istek gövdesi gl=—
+  Ic) Aynı kullanıcı iki sekme: sekme 2'de Diğer Gider 770 kaydedilir; sekme 1 yenilemeden 770, defter 770
+  ✓ ön koşul: sekme 1'de form bir kez açıldı (Gider 659)
+  ✓ sekme 2 ekrandan Ayarları Kaydet 200: sunucuda Diğer Gider 770
+  ✓ sekme 1'e canlı olay geldi (bank)
+  ✓ Ic: sekme 1 (yenilemeden) Gelir → Gider kutusu 770 (770)
+  ✓ Ic: defterde expense 770 D 8301.00 (beklenen expense 770 D 8301.00) · istek gövdesi gl=770
+  If) Plan kendi hesabıyla (ayar 659 / 649): 653 aylık Diğer Gider, 642 Diğer Gelir; Masraf planında satır yok
+  ✓ If ön koşul: aylık plan yükü gl=653, tarih 2026-03-20 · istek gövdesi gl=653
+  ✓ If Gerçekleştir formunda: "Hesap: 653 · Komisyon Giderleri" (beklenen "Hesap: 653 · Komisyon Giderleri"; görünür true, düzenlenebilir false, formun içinde false)
+  ✓ ders 57: hesap satırı ↔ planın özeti: {"family":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","color":"rgb(100, 118, 111)","weight":"400","lineHeight":"20.15px"} · {"family":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","color":"rgb(100, 118, 111)","weight":"400","lineHeight":"20.15px"}
+  ✓ If 653 Gerçekleştir: defterde expense 653 D 2500.00 (beklenen expense 653 D 2500.00) · istek gövdesi gl=—
+  ✓ If sonraki dönem: planned 2026-04-20 yük gl=653 (beklenen planned 2026-04-20 gl=653)
+  ✓ If ön koşul: Diğer Gelir plan yükü gl=642 (ayar 649)
+  ✓ If Diğer Gelir Gerçekleştir formunda: "Hesap: 642 · Faiz Gelirleri" (beklenen "Hesap: 642 · Faiz Gelirleri")
+  ✓ If 642 Gerçekleştir: defterde income 642 C 2600.00 (beklenen income 642 C 2600.00) · istek gövdesi gl=—
+  ✓ If ön koşul: Masraf planı (yükte hesap yok: {"anchorDay":20,"feeType":"eft","tax":"bsmv_incl","taxRate":"5"})
+  ✗ If Masraf planının Gerçekleştir formunda hesap satırı YOK (Hesap: 770 · Genel Yönetim Giderleri)
+K) Kasa (komşu): − Ödeme ve + Tahsilat formlarında hesap kutusu ve İşlem Türü seçicisi yok
+  ✓ Kasa − Ödeme: hesap kutusu / tür seçicisi yok (alanlar: input:amount, input:date, input:description, input:methodLabel)
+  ✓ Kasa + Tahsilat: hesap kutusu / tür seçicisi yok (alanlar: input:amount, input:date, input:description, input:methodLabel)
+  ✓ sayfa hatası yok
+
+✗ senaryo-banka-h1-253: 81 geçti, 1 kaldı

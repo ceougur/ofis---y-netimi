@@ -1,0 +1,43 @@
+{
+  "ad": "h1b-mutant-m3-her-planda-satir",
+  "komut": "node test/e2e/senaryo-banka-h1-253.mjs",
+  "commit": "8a5a3a60b8ec819e46ee14a97f4760089a8dd958",
+  "dal": "worktree-agent-a32c79cd593b393a0",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T10:20:20.225Z",
+  "sure_sn": 80,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 82,
+    "gecen": 81,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "If Masraf planının Gerçekleştir formunda hesap satırı YOK (Hesap: 770 · Genel Yönetim Giderleri)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "senaryo-banka-h1-253: 81 geçti, 1 kaldı",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/h1b/kanit/2026-12-12/h1b-mutant-m3-her-planda-satir.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a32c79cd593b393a0",
+  "ham_cikti_sha256": "2f77739158d1c6bcc8bf5e49078490e06f847e12f054876c33ac13f9d8c05687",
+  "ham_cikti_bayt": 9334
+}
