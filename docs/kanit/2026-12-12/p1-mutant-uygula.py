@@ -26,6 +26,12 @@ elif ad == "c":
     yama("server/routes/invoices.mjs", '  const HELD_KEY = "heldCutItems";', RE)
     yama("server/routes/invoices.mjs", "relockOwnCards, ownCardHeld,", "relockOwnCards, ownCardHeld, reheldPlan,")
     yama("server/routes/plans.mjs", '        store.run("DELETE FROM plan_entries WHERE id = ?", previous.id);', '        store.run("DELETE FROM plan_entries WHERE id = ?", previous.id);\n        invoices()?.reheldPlan?.(params.id);')
+elif ad == "d1":
+    # göç iptal edilmiş iadeleri hiç görmez (yalnız bugün yürürlükte olanlarla kurar — hayalet7'de 1.000)
+    yama("server/lib/held-replay.mjs", "const sorted = returns.slice().sort(", "const sorted = returns.filter(row => row.status === \"issued\").sort(")
+elif ad == "d2":
+    # göç iptal ANINI yok sayar (iptal edilen iade her zaman yürürlükte)
+    yama("server/lib/held-replay.mjs", "cancel: cancel ? cancel.seq : Infinity,", "cancel: Infinity,")
 else:
     raise SystemExit("bilinmeyen mutant " + ad)
 print("uygulandı", ad)
