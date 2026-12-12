@@ -72,3 +72,5 @@ t253-d3d 2410878c0
 t253-d3e 5ec8fb376
 # d3f = 8fe723bc3 (çalışma dalı; kodu t253-d3e) + P1 d1a8a0c15 — YEREL sınama birleşimi, 12.12.2026 (yeniden kurmak: worktree 8fe723bc3 + git merge --no-ff d1a8a0c15)
 t253-d3f 567a44fbc
+# h1b = H1b paketinin yedek dalı ucu claude/ajan-253-h1b (taban t253-d3e; YEREL etiket, 12.12.2026) — dar kontrol dk-h1b'nin farkı t253-d3e..t253-h1b
+t253-h1b cd71d84aa
