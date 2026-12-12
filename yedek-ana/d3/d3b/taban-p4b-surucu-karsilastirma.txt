@@ -1,0 +1,5 @@
+SAYILAR taban-surucu-muhasebe.out {'tests': 25902, 'pass': 24838, 'fail': 328, 'cancelled': 0, 'skipped': 736, 'todo': 0}
+SAYILAR p4b-surucu-muhasebe.out {'tests': 25902, 'pass': 24838, 'fail': 328, 'cancelled': 0, 'skipped': 736, 'todo': 0}
+öz denetim satırı: 482 482 · yalnız A 0 · yalnız B 0
+öz denetimi FARKLI senaryo: 0
+"→" satırı: 200 200 · yalnız A 0 · yalnız B 0
