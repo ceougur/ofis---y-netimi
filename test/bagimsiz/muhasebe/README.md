@@ -3285,3 +3285,30 @@ KODDAN ÖNCE commit'lendi (ders 40); kod sırasında netleşen yer ayrı alt bö
 durdurur (`redler` 2 RET) ve devirsiz eşte 360 −22.000 yerine −21.000, fiş satırları 2024-12 satırı olmadan; düşmeyen (bakım 20) kod aynı. s206 — azalış K Aralık'tan sonra olsa da devri geçiren kod `redler` [] verir.
 s213 — S20 şık A (yedek Mahsup Et reddedilir) `redler` ["MAHSUP_ACIK_ASIMI"], Açık Faturalar [A1 −100]; S20b şık B (F1 −100) Açık Faturalar [F1 −100]; cari bakiye iki yanlışta da aynı (bilerek: ayırıcı alan Açık Faturalar /
 açık kalemler). s214a — TYK kalanıyla taşıyan (bakım 21) kod devirli Açık Faturalar'da [S1 250 …] ve M1'de RET verir; farkı cari bakiyesine yansıtan kod yeni açılış 120|C1'de 25.000 dışı sayı verir.
+
+### Kod sırasında netleşen (bakım 22; tablo değiştirilmedi)
+- **İ22-5 × S-T2-1 = B (K sonrası Mahsup Et ayırması fatura görünümünde de).** Devir kalemlerini fatura görünümüne arşivin AYRILMAMIŞ K fatura görünümü kuyruğundan yüklemek s211a / s211b'de
+  (S-K3-1 sırası: Mahsup Et devirden önce kabul edilmiş, K öncesi belgenin K'deki bağsız kapanışını geri alıyor) devirli Açık Faturalar'ı devirsizden ayırdı (C3 20.01.2027: devirli [A2 −150], devirsiz []).
+  TYK'deki kural (KD2-1 (iii): "t'ye kadar etkin K sonrası Mahsup Et tam geçmişin kuyruğunda K öncesi bir öğeyi ayırıyorsa kalemler ayrılmış K durumundan") fatura görünümüne AYNEN uygulandı
+  (`_devir_fg_kalemleri_did`, `st21_kuyruk(..., fg=True)`, `kuyruk_ek(..., fg=True)`). Yeni kural değil — KD2-1 (iii)'nin fatura görünümündeki eşi; bütün elle senaryolarda devirli = devirsiz
+  (ayrışma artık kâhin hatasıdır — Model.rapor ve `_mahsup_acik_siniri`'nde AssertionError).
+- **Başarısız Devri Yenile'den sonra st21.** Reddedilen Yenile canlının st21 kaydını düzeltilmiş (geri konmayan) arşiv nesnesinde bırakıyordu; s45'te bu, KD3-AF susmasının tek nedeniydi (yanlış
+  pozitif). Geri konan yedeğe bakacak biçimde düzeltildi; s45'in sayıları değişmedi, yalnız susması kalktı.
+- **İ22-1 düşen satırın yönü (girdinin istediği fark kaydı).** İ20-3 (ii) düzeni: eksi artık −10,00 → `Al("191", −1000)` = 191 **BORÇ** 10,00 satırı (dönem 2024-12), 360 alacağı 10,00 artar
+  (mahsuptan sonra iptal edilen alışın 191 alacak artığını kapatır). Şıktaki "Al 191 10,00" sözcük sözcük okunursa 191 ALACAK 10,00 olur → düzenle ÇELİŞİR; girdi gereği DÜZENİN yönü geçti
+  (191 borç). Fişte satır "191 borç 10,00 (dönem 2024-12)" (s212d `yev26`).
+- **İ22-4 fazlanın yeri.** Tek okuma: karar (2) gereği tahsilat T'nin 10.11 bağsız kapanışı geri alınır, T 10.11 tarihli açık avans kalemi (ak [tahsilat:T −100,00]); 120|C1 bakiyesi −100,00
+  (alacaklı müşteri → bilançoda III.D 340 tarafı, M05). Cari bakiyesi Mahsup Et öncesiyle aynı (s213).
+
+### SÜRÜCÜ İÇİN (bakım 22)
+- Yeni dil adımı / alanı YOK (girdi §5).
+- `kdv_mahsup` (ay = Y-12): fiş, Y'den önceki BÜTÜN yılların (Y−1, Y−2, …) mahsuplu ayındaki düşülmemiş İndirilecek KDV azalışını ayrı satırla (191 borç, kendi dönem etiketiyle) içerebilir
+  (önceden yalnız Y−1). Program ekranında: KDV Mahsup Fişi (Aralık).
+- `acik_faturalar` (devirli dosya): devirsiz eşiyle AYNI satırlar / kalanlar (açık fatura fatura görünümü kalanıyla devreder). Program ekranında: Açık Faturalar.
+- `mahsup {yedekten: true}`: açık sınırına girmez, RET yok; aşan kısım satış faturasında 0, fazla carinin avans açık kalemi (Açık Kalemler / ekstre).
+
+### DENENMEYEN / BİLİNEN SINIRLAR (bakım 22)
+- Şık B (K−1'in Aralık mahsubu düşer) mutantı (B1A1) K−1'in fişini YENİDEN yazmaz — yalnız K tarafını (K'nin Aralık fişi ve devir denetimi) bozar; K−1 fişindeki sayı farkı mutantla değil s212d'nin
+  `yev25` beklentisiyle (2025-12 fişi 2024-12 satırı içermez) tutulur.
+- Fatura görünümü devir kalemlerinde kart taksiti / şüpheli kuyruğu ayırma birleşimi (st21_susma'nın fatura görünümü eşi) ayrı denenmedi — elle senaryolarda böyle bir birleşim yok.
+- Rastgele üretici bu bakımda değişmedi (girdi §4): yeni kurallar yalnız elle senaryolar ve birim testleriyle.
