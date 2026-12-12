@@ -1,0 +1,32 @@
+{
+  "ad": "d3c-birim-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test test/devir-dz1-253.test.mjs test/devir-p3a-rapor-253.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
+  "commit": "1a078e9a962df87b9c54ae078bedde0ac8857a1a",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T06:29:26.927Z",
+  "sure_sn": 7.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 91,
+    "gecen": 91,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/d3c-birim-UTC.log",
+  "klasor": "/root/destek-ortam/ana-yk/d3c",
+  "ham_cikti_sha256": "cde7d9224cbcb4d8282af232862ad21380f092fecfbace7484bf0c318c711d2f",
+  "ham_cikti_bayt": 33366
+}

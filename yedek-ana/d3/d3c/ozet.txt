@@ -1,0 +1,10 @@
+06:29:26 BAŞLA yük 1.90 4.68 5.72
+06:29:34 d3c-birim-UTC TZ=UTC çıkış 0
+06:29:37 dz1-eski-birim-UTC TZ=UTC çıkış 1
+06:30:00 d3c-e2e-p3a-UTC TZ=UTC çıkış 0
+06:30:24 dz1-eski-e2e-p3a-UTC TZ=UTC çıkış 1
+06:30:34 d3c-birim-Istanbul TZ=Europe/Istanbul çıkış 0
+06:30:38 dz1-eski-birim-Istanbul TZ=Europe/Istanbul çıkış 1
+06:31:02 d3c-e2e-p3a-Istanbul TZ=Europe/Istanbul çıkış 0
+06:31:27 dz1-eski-e2e-p3a-Istanbul TZ=Europe/Istanbul çıkış 1
+06:31:27 BİTTİ yük 4.29 4.60 5.55

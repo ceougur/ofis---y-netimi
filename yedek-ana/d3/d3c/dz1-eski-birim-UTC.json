@@ -1,0 +1,58 @@
+{
+  "ad": "dz1-eski-birim-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test test/devir-dz1-253.test.mjs",
+  "commit": "42982336dcc2166bb08031dcdb8945a0b7af13da",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T06:29:34.664Z",
+  "sure_sn": 3.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5,
+    "gecen": 0,
+    "basarisiz": 5,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 5 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "DZ1 M2 / M4 — 2.5.2'nin SAKLI Devir Raporu okunurken Türkçe (ekran = PDF = Excel); saklı dosya ve sayılar aynen › 2.5.2 biçimli saklı rapor: 32 iç tablo adı + 1 iç stok kimliği → /rapor, rapor.pdf, rapor.xlsx'te YOK; Türkçe ad tableName ile aynı; satır / tutar BİREBİR",
+      "konum": "test/devir-dz1-253.test.mjs:65:3",
+      "hata": "saklı rapor: Hareketler Kod sütunu Türkçe (yeni raporla aynı eşleme) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "DZ1 M2 / M4 — 2.5.2'nin SAKLI Devir Raporu okunurken Türkçe (ekran = PDF = Excel); saklı dosya ve sayılar aynen › saf işlev: yeni sürümün raporu aynen döner (deepEqual); bağ satırındaki iç tablo adı da çevrilir; girdi değişmez",
+      "konum": "test/devir-dz1-253.test.mjs:128:3",
+      "hata": "report.readableStoredReport is not a function"
+    },
+    {
+      "ad": "DZ1 M4 — yeni Devir Raporu: kodsuz üründe iç kimlik yok, kodlu ürün aynen (ekran = PDF = Excel) › iki ürün (Stok Kodu 'DZ1-KOD' ve kodsuz): Kod 'Stok · DZ1-KOD' ve 'Stok'; 'stock-' hiçbir çıktıda yok",
+      "konum": "test/devir-dz1-253.test.mjs:144:3",
+      "hata": "Modüller stok satırları · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "DZ1 M3 — Geri Al penceresinin 'Dönülecek Yedek' metni: okunur ad + bu bilgisayarın saati + yedeği ALAN KİŞİ › UTC: ön bilgide yapılandırılmış 'alan'; pencere metni '<gün.ay.yıl SS:DD> — Devir Öncesi Yedek (2026) · <kişi>'",
+      "konum": "test/devir-dz1-253.test.mjs:175:3",
+      "hata": "ön bilgi: yedeği alan kişi yapılandırılmış alanda · + actual - expected · + undefined"
+    },
+    {
+      "ad": "DZ1 M3 — Geri Al penceresinin 'Dönülecek Yedek' metni: okunur ad + bu bilgisayarın saati + yedeği ALAN KİŞİ › saf işlev: kişi yoksa yalnız okunur ad; ad tanınmazsa sunucunun başlığı (kişi zaten içinde) — kişi iki kez yazılmaz",
+      "konum": "test/devir-dz1-253.test.mjs:196:3",
+      "hata": "D5.geriAlYedekMetni is not a function"
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-12/dz1-eski-birim-UTC.log",
+  "klasor": "/root/destek-ortam/ana-yk/dz1-eski",
+  "ham_cikti_sha256": "0e78f0dcb146d40a7e47cfb775e019a37f5b58c8168bb937d877a94a31e50785",
+  "ham_cikti_bayt": 12678
+}

@@ -1,0 +1,334 @@
+TAP version 13
+# Subtest: DZ1 M2 / M4 — 2.5.2'nin SAKLI Devir Raporu okunurken Türkçe (ekran = PDF = Excel); saklı dosya ve sayılar aynen
+    # Subtest: 2.5.2 biçimli saklı rapor: 32 iç tablo adı + 1 iç stok kimliği → /rapor, rapor.pdf, rapor.xlsx'te YOK; Türkçe ad tableName ile aynı; satır / tutar BİREBİR
+    not ok 1 - 2.5.2 biçimli saklı rapor: 32 iç tablo adı + 1 iç stok kimliği → /rapor, rapor.pdf, rapor.xlsx'te YOK; Türkçe ad tableName ile aynı; satır / tutar BİREBİR
+      ---
+      duration_ms: 1301.651854
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/dz1-eski/test/devir-dz1-253.test.mjs:65:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        saklı rapor: Hareketler Kod sütunu Türkçe (yeni raporla aynı eşleme)
+        + actual - expected
+        
+          [
+        +   'account_entries',
+        +   'bank_jobs',
+        +   'bank_lines',
+        +   'bank_plans',
+        +   'cash_entries',
+        +   'cheque_collections',
+        +   'cheque_events',
+        +   'cheques',
+        +   'doubtful_provisions',
+        +   'doubtful_receivables',
+        +   'fin_events',
+        +   'invoice_lines',
+        +   'invoice_offsets',
+        +   'invoices',
+        +   'ledger_snapshot_runs',
+        +   'ledger_snapshots',
+        +   'ledger_valuation_cards',
+        +   'ledger_voucher_lines',
+        +   'ledger_vouchers',
+        +   'payment_openings',
+        +   'payments',
+        +   'plan_entries',
+        +   'plan_imports',
+        +   'plan_items',
+        +   'plans',
+        +   'pos_items',
+        +   'pos_sales',
+        +   'stock_moves',
+        +   'trash',
+        +   'vat_invoice_openings',
+        +   'vat_offsets',
+        +   'vat_openings',
+        -   'Cari Hareketleri',
+        -   'Banka İş Listesi',
+        -   'Banka Hareketi Satırları',
+        -   'Planlı Banka İşlemleri',
+        -   'Kasa Hareketleri',
+        -   'Çek / Senet Tahsil Kayıtları',
+        -   'Çek / Senet Hareketleri',
+        -   'Çek / Senetler',
+        -   'Şüpheli Alacak Karşılıkları',
+        -   'Şüpheli Alacaklar',
+        -   'Banka Hareketleri',
+        -   'Fatura Satırları',
+        -   'Fatura Mahsupları',
+        -   'Faturalar',
+        -   'Dönem Kilidi Kayıtları',
+        -   'Dönem Kilidi Defter Satırları',
+        -   'Dönem Kilidi Stok Değerlemeleri',
+        -   'Muhasebe Fişi Satırları',
+        -   'Muhasebe Fişleri',
+        -   'Kayıt Tahsilatı Açılışları',
+        -   'Kayıt Tahsilatları',
+        -   'Taksit Ödemeleri',
+        -   'Taksit Yüklemeleri',
+        -   'Taksitler',
+        -   'Taksit Kartları',
+        -   'POS Valör Kalemleri',
+        -   'POS Tahsilatları',
+        -   'Stok Hareketleri',
+        -   'Silinenler',
+        -   'KDV Özeti Açılışları',
+        -   'KDV Mahsupları',
+        -   'KDV Açılışları',
+            'TOPLAM'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'Cari Hareketleri'
+        1: 'Banka İş Listesi'
+        2: 'Banka Hareketi Satırları'
+        3: 'Planlı Banka İşlemleri'
+        4: 'Kasa Hareketleri'
+        5: 'Çek / Senet Tahsil Kayıtları'
+        6: 'Çek / Senet Hareketleri'
+        7: 'Çek / Senetler'
+        8: 'Şüpheli Alacak Karşılıkları'
+        9: 'Şüpheli Alacaklar'
+        10: 'Banka Hareketleri'
+        11: 'Fatura Satırları'
+        12: 'Fatura Mahsupları'
+        13: 'Faturalar'
+        14: 'Dönem Kilidi Kayıtları'
+        15: 'Dönem Kilidi Defter Satırları'
+        16: 'Dönem Kilidi Stok Değerlemeleri'
+        17: 'Muhasebe Fişi Satırları'
+        18: 'Muhasebe Fişleri'
+        19: 'Kayıt Tahsilatı Açılışları'
+        20: 'Kayıt Tahsilatları'
+        21: 'Taksit Ödemeleri'
+        22: 'Taksit Yüklemeleri'
+        23: 'Taksitler'
+        24: 'Taksit Kartları'
+        25: 'POS Valör Kalemleri'
+        26: 'POS Tahsilatları'
+        27: 'Stok Hareketleri'
+        28: 'Silinenler'
+        29: 'KDV Özeti Açılışları'
+        30: 'KDV Mahsupları'
+        31: 'KDV Açılışları'
+        32: 'TOPLAM'
+      actual:
+        0: 'account_entries'
+        1: 'bank_jobs'
+        2: 'bank_lines'
+        3: 'bank_plans'
+        4: 'cash_entries'
+        5: 'cheque_collections'
+        6: 'cheque_events'
+        7: 'cheques'
+        8: 'doubtful_provisions'
+        9: 'doubtful_receivables'
+        10: 'fin_events'
+        11: 'invoice_lines'
+        12: 'invoice_offsets'
+        13: 'invoices'
+        14: 'ledger_snapshot_runs'
+        15: 'ledger_snapshots'
+        16: 'ledger_valuation_cards'
+        17: 'ledger_voucher_lines'
+        18: 'ledger_vouchers'
+        19: 'payment_openings'
+        20: 'payments'
+        21: 'plan_entries'
+        22: 'plan_imports'
+        23: 'plan_items'
+        24: 'plans'
+        25: 'pos_items'
+        26: 'pos_sales'
+        27: 'stock_moves'
+        28: 'trash'
+        29: 'vat_invoice_openings'
+        30: 'vat_offsets'
+        31: 'vat_openings'
+        32: 'TOPLAM'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/dz1-eski/test/devir-dz1-253.test.mjs:85:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: saf işlev: yeni sürümün raporu aynen döner (deepEqual); bağ satırındaki iç tablo adı da çevrilir; girdi değişmez
+    not ok 2 - saf işlev: yeni sürümün raporu aynen döner (deepEqual); bağ satırındaki iç tablo adı da çevrilir; girdi değişmez
+      ---
+      duration_ms: 0.285855
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/dz1-eski/test/devir-dz1-253.test.mjs:128:3'
+      failureType: 'testCodeFailure'
+      error: 'report.readableStoredReport is not a function'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/dz1-eski/test/devir-dz1-253.test.mjs:131:24)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..2
+not ok 1 - DZ1 M2 / M4 — 2.5.2'nin SAKLI Devir Raporu okunurken Türkçe (ekran = PDF = Excel); saklı dosya ve sayılar aynen
+  ---
+  duration_ms: 1302.982216
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/dz1-eski/test/devir-dz1-253.test.mjs:64:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: DZ1 M4 — yeni Devir Raporu: kodsuz üründe iç kimlik yok, kodlu ürün aynen (ekran = PDF = Excel)
+    # Subtest: iki ürün (Stok Kodu 'DZ1-KOD' ve kodsuz): Kod 'Stok · DZ1-KOD' ve 'Stok'; 'stock-' hiçbir çıktıda yok
+    not ok 1 - iki ürün (Stok Kodu 'DZ1-KOD' ve kodsuz): Kod 'Stok · DZ1-KOD' ve 'Stok'; 'stock-' hiçbir çıktıda yok
+      ---
+      duration_ms: 497.565925
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/dz1-eski/test/devir-dz1-253.test.mjs:144:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Modüller stok satırları
+        + actual - expected
+        
+          [
+            [
+              'Stok · DZ1-KOD',
+              'Kodlu Ürün',
+              '100,00 TL'
+            ],
+            [
+        +     'Stok · stock-4845e31e-f92d-4167-ae49-63e37a2b2c77',
+        -     'Stok',
+              'Kodsuz Ürün',
+              '210,00 TL'
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'Stok · DZ1-KOD'
+          1: 'Kodlu Ürün'
+          2: '100,00 TL'
+        1:
+          0: 'Stok'
+          1: 'Kodsuz Ürün'
+          2: '210,00 TL'
+      actual:
+        0:
+          0: 'Stok · DZ1-KOD'
+          1: 'Kodlu Ürün'
+          2: '100,00 TL'
+        1:
+          0: 'Stok · stock-4845e31e-f92d-4167-ae49-63e37a2b2c77'
+          1: 'Kodsuz Ürün'
+          2: '210,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/dz1-eski/test/devir-dz1-253.test.mjs:156:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 2 - DZ1 M4 — yeni Devir Raporu: kodsuz üründe iç kimlik yok, kodlu ürün aynen (ekran = PDF = Excel)
+  ---
+  duration_ms: 497.882601
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/dz1-eski/test/devir-dz1-253.test.mjs:143:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: DZ1 M3 — Geri Al penceresinin 'Dönülecek Yedek' metni: okunur ad + bu bilgisayarın saati + yedeği ALAN KİŞİ
+    # Subtest: Europe/Istanbul: ön bilgide yapılandırılmış 'alan'; pencere metni '<gün.ay.yıl SS:DD> — Devir Öncesi Yedek (2026) · <kişi>'
+    not ok 1 - Europe/Istanbul: ön bilgide yapılandırılmış 'alan'; pencere metni '<gün.ay.yıl SS:DD> — Devir Öncesi Yedek (2026) · <kişi>'
+      ---
+      duration_ms: 1226.068406
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/dz1-eski/test/devir-dz1-253.test.mjs:175:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön bilgi: yedeği alan kişi yapılandırılmış alanda
+        + actual - expected
+        
+        + undefined
+        - 'Ofis yöneticisi'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Ofis yöneticisi'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/dz1-eski/test/devir-dz1-253.test.mjs:182:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: saf işlev: kişi yoksa yalnız okunur ad; ad tanınmazsa sunucunun başlığı (kişi zaten içinde) — kişi iki kez yazılmaz
+    not ok 2 - saf işlev: kişi yoksa yalnız okunur ad; ad tanınmazsa sunucunun başlığı (kişi zaten içinde) — kişi iki kez yazılmaz
+      ---
+      duration_ms: 8.08943
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/dz1-eski/test/devir-dz1-253.test.mjs:196:3'
+      failureType: 'testCodeFailure'
+      error: 'D5.geriAlYedekMetni is not a function'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/dz1-eski/test/devir-dz1-253.test.mjs:199:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 3 - DZ1 M3 — Geri Al penceresinin 'Dönülecek Yedek' metni: okunur ad + bu bilgisayarın saati + yedeği ALAN KİŞİ
+  ---
+  duration_ms: 1234.602117
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/dz1-eski/test/devir-dz1-253.test.mjs:174:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..3
+# tests 5
+# suites 3
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3385.041642
+
+[kanit] başarısız testler (5):
+  ✖ DZ1 M2 / M4 — 2.5.2'nin SAKLI Devir Raporu okunurken Türkçe (ekran = PDF = Excel); saklı dosya ve sayılar aynen › 2.5.2 biçimli saklı rapor: 32 iç tablo adı + 1 iç stok kimliği → /rapor, rapor.pdf, rapor.xlsx'te YOK; Türkçe ad tableName ile aynı; satır / tutar BİREBİR [test/devir-dz1-253.test.mjs:65:3] — saklı rapor: Hareketler Kod sütunu Türkçe (yeni raporla aynı eşleme) · + actual - expected · [ (beklenen , gelen )
+  ✖ DZ1 M2 / M4 — 2.5.2'nin SAKLI Devir Raporu okunurken Türkçe (ekran = PDF = Excel); saklı dosya ve sayılar aynen › saf işlev: yeni sürümün raporu aynen döner (deepEqual); bağ satırındaki iç tablo adı da çevrilir; girdi değişmez [test/devir-dz1-253.test.mjs:128:3] — report.readableStoredReport is not a function
+  ✖ DZ1 M4 — yeni Devir Raporu: kodsuz üründe iç kimlik yok, kodlu ürün aynen (ekran = PDF = Excel) › iki ürün (Stok Kodu 'DZ1-KOD' ve kodsuz): Kod 'Stok · DZ1-KOD' ve 'Stok'; 'stock-' hiçbir çıktıda yok [test/devir-dz1-253.test.mjs:144:3] — Modüller stok satırları · + actual - expected · [ (beklenen , gelen )
+  ✖ DZ1 M3 — Geri Al penceresinin 'Dönülecek Yedek' metni: okunur ad + bu bilgisayarın saati + yedeği ALAN KİŞİ › Europe/Istanbul: ön bilgide yapılandırılmış 'alan'; pencere metni '<gün.ay.yıl SS:DD> — Devir Öncesi Yedek (2026) · <kişi>' [test/devir-dz1-253.test.mjs:175:3] — ön bilgi: yedeği alan kişi yapılandırılmış alanda · + actual - expected · + undefined
+  ✖ DZ1 M3 — Geri Al penceresinin 'Dönülecek Yedek' metni: okunur ad + bu bilgisayarın saati + yedeği ALAN KİŞİ › saf işlev: kişi yoksa yalnız okunur ad; ad tanınmazsa sunucunun başlığı (kişi zaten içinde) — kişi iki kez yazılmaz [test/devir-dz1-253.test.mjs:196:3] — D5.geriAlYedekMetni is not a function
+
+[kanit] dz1-eski-birim-Istanbul: BAŞARISIZ (çıkış 1; 5 başarısız, 0 iptal) · çıkış 1 · 0/5 geçti, 5 başarısız, 0 iptal, 0 atlanan · commit 4298233 +5 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
