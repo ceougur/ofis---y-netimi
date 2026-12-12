@@ -1,0 +1,19 @@
+// DZ1 eşdeğerlik: aynı veriyle (basicScenario + kodlu / kodsuz iki ürün) ön izlemenin Devir Raporu satırları JSON'a yazılır.
+// Kullanım: node esdeger.mjs <kod kökü> <çıktı.json>
+import path from "node:path";
+import { writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+const [root, out] = process.argv.slice(2);
+const imp = rel => import(pathToFileURL(path.join(root, rel)).href);
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const { previewOf } = await imp("test/fixtures/devir-d4b1-ortak.mjs");
+const { NOW, basicScenario } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+const side = await boot({ now: NOW });
+const api = side.api;
+await basicScenario(api);
+const kodlu = (await must("kodlu", api.post("/api/workspace/stock", { name: "Kodlu Ürün", code: "DZ1-KOD", unit: "Adet" }))).id;
+await must("kodlu giriş", api.post(`/api/workspace/stock/${kodlu}/moves`, { pay: "none", kind: "in", qty: "4", unitPrice: "25", date: "2026-06-01" }));
+const p = await previewOf(api);
+writeFileSync(out, JSON.stringify({ state: p.state, headers: p.result?.rapor?.headers, rows: p.result?.rapor?.rows, summary: p.result?.rapor?.summary }, null, 1));
+console.log(root, p.state, "satır", p.result?.rapor?.rows?.length);
+await side.server.app.close();
