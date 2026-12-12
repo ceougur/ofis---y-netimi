@@ -12,10 +12,12 @@ T00="test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.m
 T0="test/p0-kilit-artimli-253.test.mjs test/ud4586d-kilit-degisimi-252.test.mjs test/ud4586e-kilit-kaydi-252.test.mjs"
 T3=test/devir-p3a-rapor-253.test.mjs
 T4="test/p4b-devirli-raporlar-253.test.mjs test/donmus-defter-250.test.mjs"
-mkdir -p "$O/tmp"
+# TMPDIR git ağacının DIŞINDA (ilk koşuda $O/tmp ana yedek deposunun içindeydi → kanca testi 'git deposu değil' klasörünü bulamadı: d3b 116/117 ve eski 50/63 — D BM-253-D0-R (7))
+TD=/root/destek-ortam/ana-yk/tmp-d3b
+mkdir -p "$TD"
 kos() { # $1 klasör  $2 ad  $3 TZ  geri kalan: komut
   local k=$1 ad=$2 tz=$3; shift 3
-  ( cd "$k" && TMPDIR=$O/tmp TZ=$tz node tools/kanit.mjs kos "$ad" -- "$@" ) > "$O/$ad.out" 2>&1
+  ( cd "$k" && TMPDIR=$TD TZ=$tz node tools/kanit.mjs kos "$ad" -- "$@" ) > "$O/$ad.out" 2>&1
   local c=$?; echo "$(date -u +%H:%M:%S) $ad TZ=$tz çıkış $c" >> "$O/ozet.txt"
   cp -f "$k"/docs/kanit/*/"$ad".* "$O/" 2>/dev/null
   return 0
@@ -44,9 +46,17 @@ case "$1" in
       kos $E00 d3b-p00-eski-kanit-$s $tz node --test test/kanit-araci-yeni.test.mjs test/kanit-araci-253.test.mjs
       kos $E00 d3b-p00-eski-klasor-$s $tz node --test test/test-gecici-klasor-253.test.mjs test/test-temizlik-243.test.mjs
     done ;;
+  kanit)   # yalnız kanıt aracı testleri, TMPDIR git dışında (ilk koşunun kanca testi sapmasını yeniden üretmek için)
+    for tz in UTC Europe/Istanbul; do
+      s=$( [ $tz = UTC ] && echo utc || echo ist )
+      kos $K d3b-kanit2-$s $tz node --test test/kanit-araci.test.mjs test/kanit-araci-253.test.mjs
+      kos $E00 d3b-p00-eski2-kanit-$s $tz node --test test/kanit-araci-yeni.test.mjs test/kanit-araci-253.test.mjs
+    done
+    ( cd $K && node tools/komsu-listesi.mjs --aday $O/b218-aday.txt ) > $O/b218-liste-stdout.txt 2> $O/b218-liste-stderr.txt
+    echo "B 218 araç sonrası (yalnız standart çıktı): .test.mjs olmayan $(grep -cv '\.test\.mjs$' $O/b218-liste-stdout.txt) (P00: 0); satır $(wc -l < $O/b218-liste-stdout.txt); elenen $(grep -c elendi $O/b218-liste-stderr.txt)" >> $O/ozet.txt ;;
   kahin)
     for a in "kahin-cari test:kahin-cari" "surucu-muhasebe test:surucu-muhasebe" "kahin-defter test:kahin-defter"; do
       set -- $a; kos $K d3b-$1 Europe/Istanbul npm run -s $2
     done ;;
-  *) echo "kip: yk | eski | kahin"; exit 1 ;;
+  *) echo "kip: yk | eski | kanit | kahin"; exit 1 ;;
 esac

@@ -1,0 +1,32 @@
+{
+  "ad": "d3b-p0p3ap4b-ist",
+  "komut": "node --test test/p0-kilit-artimli-253.test.mjs test/ud4586d-kilit-degisimi-252.test.mjs test/ud4586e-kilit-kaydi-252.test.mjs test/devir-p3a-rapor-253.test.mjs test/p4b-devirli-raporlar-253.test.mjs test/donmus-defter-250.test.mjs",
+  "commit": "42982336dcc2166bb08031dcdb8945a0b7af13da",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 25,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T05:17:24.636Z",
+  "sure_sn": 107.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 48,
+    "gecen": 48,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/d3b-p0p3ap4b-ist.log",
+  "klasor": "/root/destek-ortam/ana-yk/d3a",
+  "ham_cikti_sha256": "1fe9f17cadedc22d89836e8b0b4d5382770a386c3af56d91d13674ef534a1e9a",
+  "ham_cikti_bayt": 75027
+}

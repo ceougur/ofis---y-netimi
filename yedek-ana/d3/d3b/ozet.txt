@@ -1,0 +1,13 @@
+d3b HEAD 42982336dcc2166bb08031dcdb8945a0b7af13da
+ci.yml ayrıştı; işler: test, e2e, kahin-mutasyon, kapi, package
+05:15:38 d3b-p00-utc TZ=UTC çıkış 1
+05:17:14 d3b-p0p3ap4b-utc TZ=UTC çıkış 0
+05:17:24 d3b-p00-ist TZ=Europe/Istanbul çıkış 1
+05:19:11 d3b-p0p3ap4b-ist TZ=Europe/Istanbul çıkış 0
+B 218 aday: test/*.mjs olup .test.mjs olmayan 26 (P00: 26)
+B 218 araç sonrası: .test.mjs olmayan 28 (P00: 0); satır 588
+p00-eski hazır (t253-taban + yeni testler; kanit-araci.test.mjs → kanit-araci-yeni.test.mjs)
+05:19:22 d3b-p00-eski-kanit-utc TZ=UTC çıkış 1
+05:19:30 d3b-p00-eski-klasor-utc TZ=UTC çıkış 1
+05:19:34 d3b-p00-eski-kanit-ist TZ=Europe/Istanbul çıkış 1
+05:19:41 d3b-p00-eski-klasor-ist TZ=Europe/Istanbul çıkış 1

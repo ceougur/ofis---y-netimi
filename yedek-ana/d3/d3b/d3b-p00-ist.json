@@ -1,0 +1,38 @@
+{
+  "ad": "d3b-p00-ist",
+  "komut": "node --test test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs test/kanit-araci-253.test.mjs test/komsu-listesi-253.test.mjs test/test-gecici-klasor-253.test.mjs test/test-temizlik-243.test.mjs test/yapim-asamasi-kapisi.test.mjs",
+  "commit": "42982336dcc2166bb08031dcdb8945a0b7af13da",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 23,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T05:17:15.070Z",
+  "sure_sn": 9.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 117,
+    "gecen": 116,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "doğrulama kapısı: kanca komutu (Stop / SubagentStop) › kancayı tetikleyen klasör (ajanın worktree'si) git deposu değilse durdurur ve nedenini yazar; ikinci denemede bırakır",
+      "konum": "test/kanit-araci.test.mjs:382:3",
+      "hata": "The input did not match the regular expression /git durumu okunamadı/. Input: · 'KANIT KAPISI (makine durumu, kanca tarafından): HEAD f7d0ce4 · CI BELİRSİZ (bu commit için CI koşusu yok (gönderilmemiş olabilir)) · 42 değişmiş/izlenmeyen dosya · uzak dal yok (gönderilmemiş)\\n' + · 'Bu durumda yanıtta hiçbir iş \"doğrulandı\", \"geçti\", \"yeşil\" ya da \"tamamlandı\" diye bildirilemez. Yanıta bu durumu olduğu gibi\\n' + (beklenen , gelen |-)"
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-12/d3b-p00-ist.log",
+  "klasor": "/root/destek-ortam/ana-yk/d3a",
+  "ham_cikti_sha256": "3cccdbb207dc0a73b05b7204973dbbd4a15262fa144989b44838e564fd6b8e27",
+  "ham_cikti_bayt": 38788
+}
