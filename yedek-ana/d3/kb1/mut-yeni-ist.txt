@@ -1,0 +1,16 @@
+mutasyon 443: YAKALANDI d71-c5c-mahsup-kilit-komsular.json [2.5.0]
+mutasyon 470: YAKALANDI k40-22-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-02.json [2.5.0]
+mutasyon 471: YAKALANDI k40-05-c5c-kilitten-sonra-iade-15-01.json [2.5.0]
+mutasyon 472: YAKALANDI k41-02-c5c-s-fark251-1-kart-tahsilati-silinir-02-02.json [2.5.0]
+mutasyon 473: YAKALANDI k41-01-c5c-s-dkud4586e-1-iki-iade-kilit-kaldir-yeniden-02-02.json [2.5.0]
+mutasyon 474: YAKALANDI k41-02-c5c-s-fark251-1-kart-tahsilati-silinir-02-02.json [2.5.0]
+mutasyon 475: YAKALANDI d82-c5c-fazla-odeme-taksitli-fatura-iadesi.json [2.5.0]
+mutasyon 476: YAKALANDI k41-08-c5c-y41-1-kayit-tek-kaynak-bagsiz-sonra-tam-iade-kilit-kalkar.json [2.5.0]
+mutasyon 477: YAKALANDI d94-c5c-ks38-2-kilit-geri-sonra-ileri.json [2.5.0]
+mutasyon 478: YAKALANDI k41-05-c5c-e6-d-kendi-kart-tahsilati-kilitli-02-04.json [2.5.0]
+mutasyon 479: YAKALANDI d82-c5c-fazla-odeme-taksitli-fatura-iadesi.json [2.5.0]
+mutasyon 480: YAKALANDI d82-c5c-fazla-odeme-taksitli-fatura-iadesi.json [2.5.0]
+mutasyon 481: YAKALANDI k41-02-c5c-s-fark251-1-kart-tahsilati-silinir-02-02.json [2.5.0]
+# tests 13
+# pass 13
+# fail 0

@@ -1,0 +1,107 @@
+d82-c5c-fazla-odeme-taksitli-fatura-iade
+  mut
+  0
+  KIRMIZI
+  k1:fatura:SIP:acik elle=0 kahin=30000
+  YOK olmalı k1:fatura:SIR:acik=30000
+  YOK olmalı k1:fatura:SIR:gosterilen=30000
+  YOK olmalı k1:kart:fatura:TFP:toplam=90000
+  belirsiz yok: ['KS41-1', 'SIR']
+  belirsiz yok: ['TFP', '1.6']
+  belirsiz: ["k1: fatura TFP 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii) / §52 Y40-1 (b)): taksitli faturanın kendi kartı — Y23-3 mü Y23-4 mü okunur, kararda yok (BAŞ MİMAR KARARI GEREKİYOR)", "k1: fatura TFR 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii) / §52 Y40-1 (b)): taksitli faturanın kendi kartı — Y23-3 mü Y23-4 mü okunur, kararda yok (BAŞ MİMAR KARARI GEREKİYOR)"]
+d94-c5c-ks38-2-kilit-geri-sonra-ileri.js
+  mut
+  0
+  KIRMIZI
+  k1:fatura:F2:acik elle=0 kahin=ANAHTAR YOK
+  k1:hareket:i2:var elle=True kahin=ANAHTAR YOK
+  belirsiz: ['adım i2: cari E Y39-2 (c) — ayrı kaleme dönmüş POS iadesinin tahsilatı (2026-10-05) kilit geri alınınca kilit dışına çıktı (kalem kalktı), kilit SONRA yeniden tahsilatı kapsayan güne (2026-10-31) getirildi — kalemin geri dönüp dönmeyeceği iki okumalı; iki okumada farklı çıkan denetimler yazılmadı: KULLANICIYA SORULMALI KS39-1 (§51 Y39-2)']
+k40-02-c5c-c7b-kilitsiz-iade-15-01.json
+  mut
+  0
+  KIRMIZI
+  k1:fatura:IAB3:acik elle=0 kahin=10000
+  YOK olmalı k1:kart:fatura:FAB2:toplam=30000
+  YOK olmalı k1:kart:fatura:FAB3:toplam=30000
+  belirsiz yok: ['FAB2', '1.6']
+  belirsiz yok: ['FAB3', '1.6']
+  belirsiz: ["k1: fatura FAK2 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı", "k1: fatura FAK3 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı", "k1: fatura FAB2 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii) / §52 Y40-1 (b)): taksitli faturanın kendi kartı — Y23-3 mü Y23-4 mü okunur, kararda yok (BAŞ MİMAR KARARI GEREKİYOR)"]
+k40-03-c5c-c7b-kilitsiz-iade-15-02.json
+  mut
+  0
+  KIRMIZI
+  k1:fatura:IAB3:acik elle=0 kahin=10000
+  YOK olmalı k1:kart:fatura:FAB2:toplam=30000
+  YOK olmalı k1:kart:fatura:FAB3:toplam=30000
+  belirsiz yok: ['FAB2', '1.6']
+  belirsiz yok: ['FAB3', '1.6']
+  belirsiz: ["k1: fatura FAK2 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı", "k1: fatura FAK3 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı", "k1: fatura FAB2 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii) / §52 Y40-1 (b)): taksitli faturanın kendi kartı — Y23-3 mü Y23-4 mü okunur, kararda yok (BAŞ MİMAR KARARI GEREKİYOR)"]
+k40-04-c5c-c7b-kilitsiz-iade-15-03.json
+  mut
+  0
+  KIRMIZI
+  k1:fatura:IAB3:acik elle=0 kahin=10000
+  YOK olmalı k1:kart:fatura:FAB2:toplam=30000
+  YOK olmalı k1:kart:fatura:FAB3:toplam=30000
+  belirsiz yok: ['FAB2', '1.6']
+  belirsiz yok: ['FAB3', '1.6']
+  belirsiz: ["k1: fatura FAK2 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı", "k1: fatura FAK3 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı", "k1: fatura FAB2 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii) / §52 Y40-1 (b)): taksitli faturanın kendi kartı — Y23-3 mü Y23-4 mü okunur, kararda yok (BAŞ MİMAR KARARI GEREKİYOR)"]
+k40-05-c5c-kilitten-sonra-iade-15-01.jso
+  mut
+  0
+  KIRMIZI
+  YOK olmalı k1:fatura:ILB3:acik=10000
+  belirsiz yok: ['KS41-1', 'ILB3']
+  belirsiz: ["k1: fatura FLK1 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı", "k1: fatura FLK2 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı", "k1: fatura FLK3 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı"]
+k40-06-c5c-kilitten-sonra-iade-15-02.jso
+  mut
+  0
+  KIRMIZI
+  YOK olmalı k1:fatura:ILB3:acik=10000
+  belirsiz yok: ['KS41-1', 'ILB3']
+  belirsiz: ["k1: fatura FLK1 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı", "k1: fatura FLK2 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı", "k1: fatura FLK3 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı"]
+k40-07-c5c-kilitten-sonra-iade-15-03.jso
+  mut
+  0
+  KIRMIZI
+  YOK olmalı k1:fatura:ILB3:acik=10000
+  belirsiz yok: ['KS41-1', 'ILB3']
+  belirsiz: ["k1: fatura FLK1 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı", "k1: fatura FLK2 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı", "k1: fatura FLK3 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı"]
+k40-08-c5c-kilitten-sonra-iade-15-04.jso
+  mut
+  0
+  KIRMIZI
+  YOK olmalı k1:fatura:ILB3:acik=10000
+  belirsiz yok: ['KS41-1', 'ILB3']
+  belirsiz: ["k1: fatura FLK1 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı", "k1: fatura FLK2 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı", "k1: fatura FLK3 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı"]
+k40-22-c5c-s-dkud4586e-1-iki-iade-ilki-i
+  mut
+  0
+  KIRMIZI
+  k1:cari:PK3:gecikmis elle=130000 kahin=ANAHTAR YOK
+  belirsiz: ["k1: fatura FPK3 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı", "k1: fatura FPK2 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı", "S-DKUD4586E-1 = B — BİLİNEN SINIF: aynı faturaya (FPK2,FPK3) kilitten sonra iki iade, biri iptal — 'yazıldığı anki taksit' ↔ 'o anki en eski açık taksit' okumalarında farklı çıkan denetimler yazılmadı: k1:cari:PK3:gecikmis (§52 Y40-6)"]
+k40-23-c5c-s-dkud4586e-1-iki-iade-ilki-i
+  mut
+  0
+  KIRMIZI
+  k1:cari:PK2:gecikmis elle=130000 kahin=ANAHTAR YOK
+  belirsiz: ["k1: fatura FPK3 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı", "k1: fatura FPK2 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı", "S-DKUD4586E-1 = B — BİLİNEN SINIF: aynı faturaya (FPK2,FPK3) kilitten sonra iki iade, biri iptal — 'yazıldığı anki taksit' ↔ 'o anki en eski açık taksit' okumalarında farklı çıkan denetimler yazılmadı: k1:cari:PK2:gecikmis (§52 Y40-6)"]
+k40-24-c5c-1-6-adayi-iadeden-sonra-bagsi mut 0 yeşil
+k41-01-c5c-s-dkud4586e-1-iki-iade-kilit-
+  mut
+  0
+  KIRMIZI
+  k1:cari:A3:gecikmis elle=130000 kahin=ANAHTAR YOK
+  k2:cari:A3:gecikmis elle=130000 kahin=ANAHTAR YOK
+  k3:cari:A3:gecikmis elle=130000 kahin=ANAHTAR YOK
+  belirsiz: ["k1: fatura FA3 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı", "k2: fatura FA3 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı", "k3: fatura FA3 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı"]
+Traceback (most recent call last):
+  File "/root/destek-ortam/ana-yk/kb1/docs/kanit/2026-12-12/kb1-arac/tek.py", line 7, in <module>
+    m = M.Model(sen, mut, "2.5.0"); s = m.kos(); out = s["denetimler"]
+                                        ~~~~~^^
+  File "/root/destek-ortam/ana-yk/p0-eski/test/bagimsiz/cari/model.py", line 8068, in kos
+    sonuc = fn(a)
+  File "/root/destek-ortam/ana-yk/p0-eski/test/bagimsiz/cari/model.py", line 5546, in kart_tahsilat
+    kt = self.kartlar.get(a["kayit"])
+                          ~^^^^^^^^^
+KeyError: 'kayit'

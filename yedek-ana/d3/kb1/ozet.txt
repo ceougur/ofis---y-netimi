@@ -1,0 +1,9 @@
+06:33:56 BAŞLA yük 3.12 3.99 5.18
+06:33:57 eski-kirmizi UTC çıkış 0
+06:33:57 eski-kirmizi Europe/Istanbul çıkış 0
+06:34:04 g3 çıkış 0
+06:34:04 g3-sinif çıkış 0
+06:41:07 kb1-oz-utc TZ=UTC çıkış 0
+06:48:02 kb1-oz-ist TZ=Europe/Istanbul çıkış 0
+06:48:29 mut-yeni-ist çıkış 0
+06:48:29 BİTTİ yük 4.71 4.24 4.47
