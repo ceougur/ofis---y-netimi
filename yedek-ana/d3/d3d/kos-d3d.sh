@@ -1,7 +1,7 @@
 #!/bin/bash
 # 2.5.3 sınama ağacı d3d = t253-d3c (1a078e9a9; Dalga 0 + DZ1) + KB-1 (cari kâhini bakımı 41; 36a812c1d) — birleşim commit'siz (/root/destek-ortam/ana-yk/d3d).
 # YAPIM AŞAMASI LİSTESİ (CLAUDE.md SÜREN ESASLAR): kâhin bakımı birleşiminde liste AYNI commit'te yeniden üretilir; eski listeyle farkı dökülür.
-# Kullanım: bash kos-d3d.sh <yapim|mobil>   — her adım tools/kanit.mjs kos ile; ham çıktı bu klasöre, özet ozet.txt.
+# Kullanım: bash kos-d3d.sh <yapim|mobil|kahin-utc>   — her adım tools/kanit.mjs kos ile; ham çıktı bu klasöre, özet ozet.txt.
 D=/root/destek-ortam/ana-yk; K=$D/d3d
 O=/root/destek-ortam/ana-yedek/yedek-ana/d3/d3d
 export HUKUK_LICENSE_URL=http://127.0.0.1:9
@@ -25,6 +25,8 @@ case "$1" in
       s=$( [ $tz = UTC ] && echo utc || echo ist )
       kos d3d-mobil-yazma-$s $tz npm run -s test:kahin-mobil-yazma
     done ;;
-  *) echo "kip: yapim | mobil"; exit 1 ;;
+  kahin-utc) # birleşim commit'inde (2410878c0) varsayılan kâhin ↔ program koşusu, ikinci saat dilimi (İstanbul hükmü yazım koşusundan: aynı kod, aynı değerler)
+    kos d3d-kahin-cari-utc UTC npm run -s test:kahin-cari ;;
+  *) echo "kip: yapim | mobil | kahin-utc"; exit 1 ;;
 esac
 echo "$(date -u +%H:%M:%S) BİTTİ $1 yük $(cut -d' ' -f1-3 /proc/loadavg)" >> $O/ozet.txt

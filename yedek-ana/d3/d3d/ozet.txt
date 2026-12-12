@@ -4,3 +4,8 @@
 07:00:26 BAŞLA yapim yük 1.59 3.10 3.81 HEAD 1a078e9a9 MERGE_HEAD 36a812c1d
 07:14:35 d3d-kahin-cari-yapim TZ=Europe/Istanbul çıkış 1
 07:14:35 BİTTİ yapim yük 4.69 5.16 4.34
+07:20:11 yeniden: BILINEN 19 kayıt çıktı + 2.5.3 etiketleri
+07:20:14 BAŞLA yapim yük 1.40 2.87 3.57 HEAD 1a078e9a9 MERGE_HEAD 36a812c1d
+07:33:56 d3d-kahin-cari-yapim TZ=Europe/Istanbul çıkış 1
+07:33:56 BİTTİ yapim yük 1.79 2.12 2.69
+07:33:56 BAŞLA mobil yük 1.79 2.12 2.69 HEAD 1a078e9a9 MERGE_HEAD 36a812c1d
