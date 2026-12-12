@@ -977,7 +977,7 @@ MUTANTLAR = [
     ("B198 İ21-6 tersi: kart tahsilatı (taksit kartı) bağı yazılış kilidinde — güncel kilit yalnız Kapatılacak Fatura bağında",
      [('(x.get("link") or "").startswith(("fatura:", "kart:"))', '(x.get("link") or "").startswith(("fatura:",))')]),
     ("B199 İ21-7 tersi (\"bağlar önce\" — S-KSEML-1 B): Mahsup Et'e açık sınırı yok",
-     [('        if tur == "mahsup":\n            self._mahsup_acik_siniri(tarih, v, d)', '        if False:\n            self._mahsup_acik_siniri(tarih, v, d)')]),
+     [('        if tur == "mahsup":\n            self._mahsup_acik_siniri(tarih, v, d, yedek)', '        if False:\n            self._mahsup_acik_siniri(tarih, v, d, yedek)')]),
     ("B19A İ21-7 tersi: açık sınırı yalnız SATIŞ belgesinde (alış / karşı belge denetlenmez)",
      [('            c = cari_of(fid)\n            if c is None:\n                continue', '            c = cari_of(fid)\n            if c is None or any(dd.kaynaklar.get(fid) is not None and dd.kaynaklar[fid].tur != "satis_faturasi" for dd in [d] + list(self.arsivler)):\n                continue')]),
     ("B19B İ21-7 tersi: S-K3-1 sırasında da RET — sırayı görmeyen kod (sonradan yazılan geriye tarihli tahsilat / ödeme önceki Mahsup Et'i düşürür)",
