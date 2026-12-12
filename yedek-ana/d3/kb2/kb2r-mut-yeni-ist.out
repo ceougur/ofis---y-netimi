@@ -1,0 +1,17 @@
+temel (bozulmamış model): 397 test, 0 kırmızı
+aralık 457:467: 10 / 467 mutant
+B180 İ20-1 S-DKSON-1 tersi: mahsuptan sonra alış iadesi (azaltan eş) yine SUS (bakım 18 İ18-6) ÖLDÜ       (2/397 test kırmızı: test_B18_mahsuptan_sonra_alis_iadesi_susar, test_s201b_b20_aralik_azalis_alis_iadesi)
+B181 İ20-2 S-KDVB-1 tersi (karşılama): K+1'e etkin mahsup yazıldıysa K'nin eksi artığı devri durdurmaz ÖLDÜ       (4/397 test kırmızı: test_s198a1_b20_ocak_mahsup_sonra_azalis_buyuk_alis, test_s198a2_b20_ocak_mahsup_sonra_azalis_kucuk_alis, test_s199b1_b20_azalis_ocak_mahsubundan_once …)
+B182 İ20-7 KS39-1 tersi: bakım 19'un SUS'u geri (kilit dışına çıkıp yeniden kapsayınca kâhin susar) ÖLDÜ       (1/397 test kırmızı: test_s193d_b19_kilit_geri_sonra_ileri_sus)
+B183 İ20-7 KS39-1 = B okuması: bir kez kalkan ayrı kalem kalıcı (kilit yeniden kapsayınca geri dönmez) ÖLDÜ       (1/397 test kırmızı: test_s193d_b19_kilit_geri_sonra_ileri_sus)
+B184 İ20-2 tersi: K+1'e mahsuptan sonra gelen İndirilecek artışı K'nin eksi artığını karşılarsa devir geçer ÖLDÜ       (2/397 test kırmızı: test_B20_rastgele_adimsiz_devir_durur, test_s198a1_b20_ocak_mahsup_sonra_azalis_buyuk_alis)
+B185 İ20-3 (i) tersi: K−1'in mahsuplu ayındaki azalış yalnız bilgi (eski İ16-2) — devir durmaz ÖLDÜ       (1/397 test kırmızı: test_s200_b20_onceki_yil_azalis_k_mahsuplarindan_sonra)
+B186 İ20-3 (ii) tersi: K'nin Aralık mahsubu K−1'in eksi 191 artığını düşmez    ÖLDÜ       (3/397 test kırmızı: test_s200_b20_onceki_yil_azalis_k_mahsuplarindan_sonra, test_s200d_b20_onceki_yil_azalis_devirsiz, test_s202e4_b20_onceki_yil_azalis_k_mahsuplarindan_once)
+B187 İ20-1 / İ20-3 tersi: mahsubu geri alınmış K ayı (Geri Al + yeniden mahsup adımlarından sonra da) devri durdurur ÖLDÜ       (10/397 test kırmızı: test_s188_b18_mahsuptan_sonra_degisen_ay, test_s198a1_b20_ocak_mahsup_sonra_azalis_buyuk_alis, test_s198a2_b20_ocak_mahsup_sonra_azalis_kucuk_alis …)
+B188 İ20-6 S-BRLD-2 tersi: şüpheli devir satırı tek kalem (en eski kalemin günüyle, toplam tutar) ÖLDÜ       (2/397 test kırmızı: test_s204a_b20_supheli_kalem_kalem_devirli, test_s50_m13_supheli_devir)
+B189 İ20-5 S-BRLD-1 tersi: devirde açık iade kaleminin belge günü devir günü (K) ÖLDÜ       (1/397 test kırmızı: test_s203a_b20_acik_alis_iadesi_belge_gunu_devirli)
+# tests 10
+# pass 10
+# fail 0
+
+[kanit] kb2r-mut-yeni-ist: GEÇTİ · çıkış 0 · 10/10 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 9744368 · linux 6.18.44-fc-v1607 x64 · Node v22.23.5

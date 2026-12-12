@@ -1,0 +1,11 @@
+07:04:02 BAŞLA yük 2.21 2.61 3.46
+07:05:44 kb2r-oz-utc TZ=UTC çıkış 0 · # tests 403 # pass 403 # fail 0 
+07:07:24 kb2r-oz-ist TZ=Europe/Istanbul çıkış 0 · # tests 403 # pass 403 # fail 0 
+07:07:46 kb2r-denetle TZ=UTC çıkış 1 · 
+07:14:28 kb2r-mut-yeni-ist TZ=Europe/Istanbul çıkış 0 · # tests 10 # pass 10 # fail 0 
+07:14:28 kb2r-eski-utc TZ=UTC çıkış 0 · # tests 21 # pass 21 # fail 0 
+07:14:28 kb2r-eski-ist TZ=Europe/Istanbul çıkış 0 · # tests 21 # pass 21 # fail 0 
+07:17:47 kb2r-g3-eski TZ=UTC çıkış 1 · 
+07:21:07 kb2r-g3-yeni TZ=UTC çıkış 1 · 
+07:21:07 kb2r-g3-kars TZ=UTC çıkış 0 · # tests 293 # pass 293 # fail 0 
+07:21:07 BİTTİ yük 1.82 2.75 3.49
