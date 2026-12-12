@@ -1,6 +1,13 @@
 # KB-2b raporu — muhasebe / devir kâhini bakımı 21 / K-D 9 (2.5.3; kodu görmeyen ajan; taslak, adım adım commit'lenir)
 
-ANA YANIT HAZIR: (henüz değil)
+ANA YANIT HAZIR: bf7d66eb6 (model + elle senaryolar + öz test; kanıt b65d83567) (09:20 UTC)
+
+**Sonuç (ana yanıt):** Kararlar kb2-1 … kb2-6 ve S-KSEML-1 = A modele işlendi; kb2-1, kb2-3, kb2-5 "zaten var" (yeni senaryolarla belgelendi), kb2-2'nin DURMA'sı, kb2-4'ün bölme kuralı
+(yardımcı + değişmez), kb2-6'nın güncel kilidi (yalnız Kapatılacak Fatura ve kart tahsilatı bağında) ve Mahsup Et açık sınırı (RET `MAHSUP_ACIK_ASIMI`) kodlandı. Öz test iki TZ'de 418 / 418 yeşil;
+eski kâhinde yeni testlerin 10 / 15'i kırmızı (beklenen nedenlerle), 5'i "zaten var" yeşili. Değişen eski beklentiler elle yeniden hesaplandı: s67, s73, s160 (güncel kilit), s138a / s138b /
+s149a / s149b / s149c / s159 (Mahsup Et RET); G3'te başka değişen anahtar yok (257 ortak senaryo). Tek açık okuma: kb2-2'de K−2 azalışını DÜŞEN FİŞ (KULLANICIYA SORULMALI 1; o alanda SUS); ayrıca
+s160'ın bakım 15 beklentisi (S-K3-2 = A, 280) yeni kararla 408 oldu — teyit (KULLANICIYA SORULMALI 2). Yeni mutant aralığı (467:482, 15 mutant) BAŞLATILDI ama ana oturumun hız ölçümü ölçüm
+kilidini ~08:40'tan beri özel tuttuğu için henüz koşmadı (ders 52) — sonuç bu dosyaya eklenecek.
 
 Başlangıç: 12.12.2026 08:09 UTC. Taban 974436858 (kâhin klasörünün son commit'i 9b1c6e319 — doğrulandı). Ortam: yük 0,39 / 4 çekirdek, bellek boş 14 GB, disk boş 16 GB.
 
