@@ -51,3 +51,50 @@ README "SÜRÜCÜ İÇİN (bakım 21)" 1–5: kalemsiz iade bölmesi sürücüde
 | s67 / s73 (değişen) | g2b 100 → 0, not2b [T2 → F2 100]; s73 hat_b C2 çıkar | yazılış kilidi (B197) | güncel kilit her bağda (B196) bu veride aynı sayı — s209 ayırır |
 | s160 (değişen) | Açık Faturalar / gecikmiş TF2 280 → 408 | yazılış kilidi (B197) | — (KULLANICIYA SORULMALI 2 — teyit) |
 | s138a / s138b / s149a / s149b / s149c / s159 (değişen) | RET; s138: Açık Faturalar [S3 100, A2 −150], açık kalem A2 −50; s149: A2 −150, devirde C3 yok; s159: Açık Faturalar MHF3 100 | sınır yok (B199) | — |
+
+## 9. KULLANICIYA SORULMALI
+1. **S-K2DUS-1 (kb2-2 düşen fiş — KAPAMA / KDV, ders 43).** K−2 ve öncesinin mahsuplu ayında düşülmemiş İndirilecek KDV azalışı devri durduruyor (kb2-2 = A, kodlandı). Azalışı hangi mahsup
+   DÜŞER? Örnek (s206 verisi): 2024 Aralık mahsubundan SONRA 2024 Aralık'ının alış faturası (KDV 10,00) iptal edildi → 2024-12 dönemli 191 artığı −10,00; 2026 devri RET ["2024-12"].
+   - A (ÖNERİ): devredilen yılın (2026) Aralık mahsubu düşer — fişe "Al 191 10,00 (dönem 2024-12)" eklenir, 2026 Aralık'ın ödenecek KDV'si (360) 10,00 artar; 2025 fişleri değişmez.
+     Gerekçe: S-O1K-1 = A'nın kendi sözü "devredilen yılın son mahsubunda düşülür"; tek düzeltme yeri, kilitli 2025'e dokunmaz.
+   - B: azalışın izleyen yılının (2025) Aralık mahsubu düşer — 2025 Aralık fişine aynı satır, 2025'in 360'ı 10,00 artar (2025 kilitliyse önce kilit açılır); 2026 Aralık fişi değişmez.
+   - C: Uç durum böyle kalsın (BİLİNEN SINIR) — kâhin bu alanda susar (devir durur, düşen fiş karşılaştırılmaz).
+   Yaygın programlarda: okunmadı. Kâhin şimdi: devir RET kesin; (s1) / (s2) alanlarında SUS.
+2. **S-K32-TEYIT (s160 — kb2-6 = B'nin bakım 15 kararına etkisi; KAPAMA, teyit).** Veri: TF 350,40 (01.03), Borç TB 1.245,40 (05.03, vade 19.02.2027), iade 175,20, 15.03 bağsız tahsilat 175,20, TF2 408,00
+   (22.03); kilit 31.03; 15.05 Kapatılacak Fatura (TF) bağlı tahsilat 128,00; kilit 31.12'ye ilerler, sonra 30.06'ya geri alınır. 15.01.2027 Açık Faturalar / gecikmiş:
+   - A (ÖNERİ; kodlandı — kb2-6 = B "güncel kilit"): güncel kilit 30.06 bağın gününü kapsar → bağ 15.03 bağsız kapanıştan 128'i geri alır; serbest kalan 128 15.03'te Borç TB'ye → TF2 408,00 açık,
+     gecikmiş 408,00.
+   - B (bakım 15 S-K3-2 = A'nın sayısı): bağın sınırı geri alınmamış en eski kilit (31.03) → 128 bağsız gibi TF2'ye → TF2 280,00, gecikmiş 280,00.
+   - C: Uç durum böyle kalsın (BİLİNEN SINIR).
+   Yaygın programlarda: okunmadı. Not: BAŞ MİMAR KARARI 12.12 s160'ı "daraltılmış kuralla yeniden okunacak" testler arasında saydı; kâhin A'yı uyguladı.
+
+## 10. BAŞ MİMAR KARARI GEREKİYOR
+- (değerlendirmeye) İ21-7 × KD3-AF: Mahsup Et sınırını devirli dosyada Açık Faturalar'ın devirli ↔ devirsiz ayrışmasında SUSTURDUM (KD3-17 (iv) açık sorusu çözülmeden ölçü iki okumalı). KD3-17 (iv) yanıtlanınca
+  (öneri a: devir açık faturayı fatura görünümü kalanıyla taşır) SUS kalkar. Başka mimari seçim yok.
+
+## 11. SONRAKİ SÜRÜME
+- Rastgele üreticinin S-T2-1 ekleri (KD3 tohum 13) artık Mahsup Et'i bağsız tahsilattan SONRA girdiği için RET'e düşüyor — S-T5-1 ayırması rastgele akışta oluşmuyor; üretici §4 gereği değişmedi
+  (ek S-K3-1 sırasına alınabilir). Programın davranışını değiştirmez.
+- s149a / s149b'nin S-T5-1 sınıfı elle senaryoda artık oluşmuyor (birim testi `test_ST21_…` S-K3-1 sırasıyla koruyor); S-K3-1 sıralı elle eşi eklenebilir.
+
+## 12. DOĞRULANMADI
+- Cari kâhininin Y34-4 satırlarında devirli dosya sınıfı (KD3-AF karşılığı) var mı — satırların dışını okumadım.
+- Programın kalemsiz iade bölmesi (dilde yol yok) — sürücüde.
+
+## 13. DENENMEYEN
+- kb2-5 ileti metni; ödeme yönlü kart tahsilatı bağının ayrı senaryosu; fatura kartı açılışının güncel / yazılış ayrımı ayrı senaryoda (kod yolu iade / Mahsup Et ile ortak — B196 sınar);
+  (s1) / (s2) SUS'larının elle senaryosu (birim testleri var); Mahsup Et sınırının S213 SUS'u (senaryo yok — Değersiz yazılmış şüpheli fatura + Mahsup Et).
+
+## 16. Ana oturumun yeniden koşacağı komutlar
+```
+cd <worktree> && TZ=UTC python3 -I -B test/bagimsiz/muhasebe/test_model.py
+cd <worktree> && TZ=Europe/Istanbul python3 -I -B test/bagimsiz/muhasebe/test_model.py
+cd <worktree> && TZ=UTC MUTASYON_ARALIK=467:482 MUTASYON_HIZLI=1 python3 -I -B test/bagimsiz/muhasebe/mutasyon.py
+cd <worktree> && TZ=Europe/Istanbul MUTASYON_ARALIK=467:482 MUTASYON_HIZLI=1 python3 -I -B test/bagimsiz/muhasebe/mutasyon.py
+python3 -I -B test/bagimsiz/muhasebe/uret_beklenen.py --denetle
+```
+
+## 17. Komşu listesi (`git grep -l "bagimsiz/muhasebe"`, kâhin klasörü ve docs dışında; ana oturum koşar)
+- `.github/workflows/ci.yml` (adım `kahin-muhasebe-model` → test_model.py; adım `kahin-muhasebe-mutasyon` → mutasyon.py), `.github/workflows/uzun-dogrulama.yml` (mutasyon).
+- `package.json` → `npm run test:surucu-muhasebe` (`test/bagimsiz/muhasebe-surucu/kos.mjs`, `karsilastir.py`, `devir_yeniden_uret.py`, `program.mjs` — senaryo / beklenen dosyalarını okur; değişen 10 senaryo + 10 yeni senaryo) ve `npm run test:kahin-defter`.
+- `test/bagimsiz/cari/KARARLAR.md` yalnız metin anıyor (kod komşusu değil).
