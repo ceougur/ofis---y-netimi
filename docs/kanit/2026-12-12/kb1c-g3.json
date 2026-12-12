@@ -1,0 +1,51 @@
+{
+  "ad": "kb1c-g3",
+  "komut": "python3 -I -B docs/kanit/2026-12-12/kb1c-g3.py /root/destek-ortam/kb1c/eski/test/bagimsiz/cari/model.py test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar test/bagimsiz/cari/uretici.py",
+  "commit": "c21c2c23f75796bf78ff39097d27dfb57c056889",
+  "dal": "worktree-agent-a25a47029a73c1cbd",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T10:56:25.661Z",
+  "sure_sn": 30.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": null,
+  "hukum": "BELİRSİZ",
+  "neden": "özet satırı tanınmadı",
+  "basarisiz_testler": [
+    {
+      "ad": "k42-03-c5c-ks42-sus-siniflari.json · 2.5.0 (40 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay.json · 2.5.0 (55 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans.json · 2.5.0 (28 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k43-03-c5c-ks42-3-yeniden-acilmis-kendi-kart.json · 2.5.0 (10 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar.json · 2.5.0 (2 fark)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb1c/kanit/2026-12-12/kb1c-g3.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a25a47029a73c1cbd",
+  "ham_cikti_sha256": "aa428d5a9e297ab94ac29ab8a21f35df23637a9b078904269b62b1f9aff59608",
+  "ham_cikti_bayt": 85063
+}
