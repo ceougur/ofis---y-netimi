@@ -1,0 +1,32 @@
+{
+  "ad": "kb2b-mutasyon-yeni-Europe-Istanbul",
+  "komut": "python3 -I -B test/bagimsiz/muhasebe/mutasyon.py",
+  "commit": "a8c2a84f0e22e42e0d1411c3e92ed234e80199d6",
+  "dal": "worktree-agent-a7540fc2adb9fbf97",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T09:37:12.836Z",
+  "sure_sn": 378.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 15,
+    "gecen": 15,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb2b/kanit/2026-12-12/kb2b-mutasyon-yeni-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7540fc2adb9fbf97",
+  "ham_cikti_sha256": "f0d8f94c3216bb25576f267820f64ded5592b6bcc4486faf6ebf2d405a958bae",
+  "ham_cikti_bayt": 3250
+}
