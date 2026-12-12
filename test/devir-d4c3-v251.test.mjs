@@ -114,7 +114,7 @@ describe("D4c TUR 3 — İş 5 (a): v2.5.1'in GERÇEK verisinde (001 + 002) devi
 
   it("ön koşul: iki şirket şema 67, Mutabakat yeşil; devir açılışları kâhinden FARKLI (ders 59: stok ve cari)", () => {
     for (const key of [ROOT, "002"]) {
-      assert.equal(once[key].surum, 67, `${key} şema`); // KTA-POS2: BEKLENTİ BİLEREK DEĞİŞTİ (göç 67 — bekleyen POS izinin rolü)
+      assert.equal(once[key].surum, 68, `${key} şema`); // KTA-POS2: BEKLENTİ BİLEREK DEĞİŞTİ (göç 67 — bekleyen POS izinin rolü) — 2.5.3 P1: BEKLENTİ BİLEREK DEĞİŞTİ (göç 68).
       assert.deepEqual(once[key].mutabakat, [], `${key} Mutabakat`);
       assert.ok(once[key].acilis.cari.length > 0 && once[key].acilis.stok.length > 0, `${key} açılış var`);
       assert.notDeepEqual(once[key].acilis.stok, kahin[key].stok, `${key} stok`);

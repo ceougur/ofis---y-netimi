@@ -24,7 +24,8 @@ import { loginAdmin, startTestServer } from "./helpers.mjs";
 // (lib/obligation-input.mjs ile AYNI ifade; öbür alanlar ve sıra aynen).
 // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.0 İzleyen tur 2 — S241 = A, tasarım §20.1): fatura satırları Düzenle azalış kaydını (editCuts) da taşır — hakem aynı ifadeyi okur.
 // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.2 KTA-2 (a) — S-K4B3-2 = B, BM-KC37-D81): iade satırları yazım anı işaretini (lockMark — payment_json.lockAwareReturn) da taşır — hakem aynı ifadeyi okur.
-const COVER_CUTS = "CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%coverCuts%' THEN json_extract(payment_json, '$.coverCuts') END AS coverCuts, CASE WHEN kind IN ('sale', 'smm') AND status = 'issued' AND payment_json LIKE '%editCuts%' THEN json_extract(payment_json, '$.editCuts') END AS editCuts, CASE WHEN kind IN ('sale_return', 'purchase_return') AND payment_json LIKE '%lockAwareReturn%' THEN json_extract(payment_json, '$.lockAwareReturn') END AS lockMark";
+// BEKLENTİ BİLEREK DEĞİŞTİ (2.5.3 P1 — S-DKUD4586E-1 öneri A, S-FARK251-1 = B): iade satırları kestiği taksit kaydını (heldCuts — payment_json.heldCutItems) da taşır — hakem aynı ifadeyi okur.
+const COVER_CUTS = "CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%coverCuts%' THEN json_extract(payment_json, '$.coverCuts') END AS coverCuts, CASE WHEN kind IN ('sale', 'smm') AND status = 'issued' AND payment_json LIKE '%editCuts%' THEN json_extract(payment_json, '$.editCuts') END AS editCuts, CASE WHEN kind IN ('sale_return', 'purchase_return') AND payment_json LIKE '%lockAwareReturn%' THEN json_extract(payment_json, '$.lockAwareReturn') END AS lockMark, CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%heldCutItems%' THEN json_extract(payment_json, '$.heldCutItems') END AS heldCuts";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const HAKEM = path.join(HERE, "fixtures", "t3hiz-esdegerlik-250-hakem.json");
@@ -86,7 +87,8 @@ function plain(value, seen = new WeakSet()) {
     // değer atlanır, dolu değer dökümde kalır (kesinti varsa fark görünür).
     // İzleyen tur 2 (S241 = A, §20.1): editCuts sütunu da aynı kuralla (kaydı olmayan belgede null — atlanır).
     // 2.5.2 KTA-2 (a): lockMark sütunu da aynı kuralla (işareti olmayan belgede null — atlanır; dolu işaret dökümde kalır).
-    for (const k of Object.keys(value)) if (!((k === "coverCuts" || k === "editCuts" || k === "lockMark") && value[k] === null)) result[k] = plain(value[k], seen);
+    // 2.5.3 P1 — BEKLENTİ BİLEREK DEĞİŞTİ: heldCuts sütunu (iadenin kestiği taksit kaydı) da aynı kuralla (kaydı olmayan belgede null — atlanır; dolu kayıt dökümde kalır).
+    for (const k of Object.keys(value)) if (!((k === "coverCuts" || k === "editCuts" || k === "lockMark" || k === "heldCuts") && value[k] === null)) result[k] = plain(value[k], seen);
   }
   seen.delete(value);
   return result;
