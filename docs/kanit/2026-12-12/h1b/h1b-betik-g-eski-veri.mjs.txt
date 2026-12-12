@@ -1,0 +1,123 @@
+// 2.5.3 H1b (g) — ESKİ SÜRÜMÜN GERÇEK VERİSİ (ders 17; bir kez, kanıt için — kalıcı teste girmez). Dar kontrol H1'in eski-veri.mjs betiğinden uyarlandı.
+// FAZ=1 DEPO=<v2.5.2 kopyası (t253-taban)> VERI=<klasör>: v2.5.2 EKRANINDAN + Planlı İşlem: Diğer Gelir → Diğer Gider (o sürümde kutu 653'e düşer),
+//   Tekrar Aylık, 2.500, planlı tarih 19.03.2026 → Planla. Plan yükü veri tabanından okunur.
+// FAZ=2 DEPO=<yeni kod> VERI=<FAZ 1 klasörünün KOPYASI>: Hareketler → Planlı İşlemler → Gerçekleştir: formda "Hesap: 653 · Komisyon Giderleri" (S-H1DK2-1 = A);
+//   defter B 653 2.500,00; plan sonraki dönem (19.04.2026) yine yük gl=653. EKRAN=<klasör> verilirse ekran görüntüsü.
+import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { pathToFileURL } from "node:url";
+import { chromium } from "playwright";
+
+const ROOT = path.resolve(process.env.DEPO);
+const DATA = path.resolve(process.env.VERI);
+const FAZ = process.env.FAZ;
+const SHOTS = process.env.EKRAN ? path.resolve(process.env.EKRAN) : "";
+const { createApp } = await import(pathToFileURL(path.join(ROOT, "server", "app.mjs")).href);
+const { createClient, installPageClock } = await import(pathToFileURL(path.join(ROOT, "test", "helpers.mjs")).href);
+const PASS = "Prova-Admin-2026!";
+const NOW = FAZ === "1" ? "2026-03-18T12:00:00+03:00" : "2026-03-20T12:00:00+03:00";
+const app = createApp({ dataDir: path.join(DATA, "data"), backupDir: path.join(DATA, "backups"), logLevel: "warn", scheduleBackups: false, now: NOW, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0", HUKUK_LICENSE_URL: "http://127.0.0.1:9" }, license: { enforce: false, machineId: "a1b2c3d4e5f60718293a4b5c6d7e8f46" }, startLicenseTimers: false });
+const { port } = await app.listen(0, "127.0.0.1");
+const BASE = `http://127.0.0.1:${port}`;
+const unwrap = r => (r.data && typeof r.data === "object" && "ok" in r.data ? (r.data.ok ? r.data.data : r.data) : r.data);
+const api = createClient(BASE);
+await api.login("admin", PASS);
+const must = async (label, promise) => {
+  const res = await promise;
+  if (res.status !== 200) throw new Error(`${label}: ${res.status} ${JSON.stringify(res.data).slice(0, 300)}`);
+  return unwrap(res);
+};
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const planRow = () => {
+  const handle = new DatabaseSync(app.config.dbPath, { readOnly: true });
+  try {
+    const row = handle.prepare("SELECT id, status, planned_date AS d, payload_json AS p FROM bank_plans WHERE description = ?").get("Eski plan kira");
+    return row ? { id: row.id, status: row.status, date: row.d, gl: JSON.parse(row.p || "{}").gl || "" } : null;
+  } finally {
+    handle.close();
+  }
+};
+let failed = 0;
+let passed = 0;
+const ok = (cond, what) => {
+  if (!cond) failed += 1;
+  else passed += 1;
+  console.log(`  ${cond ? "✓" : "✗"} ${what}`);
+};
+const browser = await chromium.launch();
+const context = await browser.newContext({ viewport: { width: 1360, height: 900 }, locale: "tr-TR" });
+await context.addInitScript(() => document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" }))));
+const page = await context.newPage();
+page.setDefaultTimeout(15000);
+const errors = [];
+page.on("pageerror", error => errors.push(error.message));
+await installPageClock(page, app.config.now);
+await page.goto(`${BASE}/`);
+await page.fill("#hof-auth input[name=username]", "admin");
+await page.fill("#hof-auth input[name=password]", PASS);
+await Promise.all([page.waitForEvent("load"), page.click('#hof-auth button[type="submit"]')]);
+await page.waitForSelector("#hof-sidecard", { timeout: 60000 });
+const bankWin = ".hof-bank-modal";
+const F = "form.hof-bank-voucher";
+const top = ".hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible)";
+const openBank = async () => {
+  if (!(await page.$(bankWin))) {
+    await page.click('#hof-sidecard [data-action="bank"]');
+    await page.waitForSelector(`${bankWin} .hof-bank-tabs`);
+  }
+  await page.click(`${bankWin} .hof-bank-tabs [data-tab="movements"]`);
+  await page.waitForSelector(`${bankWin} [data-act="v-other"]`);
+};
+try {
+  if (FAZ === "1") {
+    await must("kurulum geç", api.post("/api/workspace/bank/setup/dismiss", {}));
+    const acc = await must("hesap", api.post("/api/workspace/bank/accounts", { bankName: "Ziraat Bankası", name: "Ana TL Hesabı", kind: "demand", opening: { date: "2026-03-01", amount: "100.000", confirmed: true } }));
+    await openBank();
+    await page.click(`${bankWin} [data-act="plan-new"]`);
+    await page.waitForSelector(`${F} [name="type"]`);
+    await sleep(300);
+    await page.selectOption(`${F} [name="type"]`, "other_in");
+    await page.selectOption(`${F} [name="type"]`, "other_out");
+    await page.selectOption(`${F} [name="accountId"]`, acc.id);
+    await page.selectOption(`${F} [name="repeat"]`, "monthly");
+    await page.fill(`${F} [name="plannedDate"]`, "2026-03-19");
+    await page.fill(`${F} [name="amount"]`, "2.500");
+    await page.fill(`${F} [name="description"]`, "Eski plan kira");
+    await page.click(`${F} button[type="submit"]`);
+    await page.waitForSelector(F, { state: "detached", timeout: 10000 });
+    await sleep(500);
+    const plan = planRow();
+    ok(plan && plan.gl === "653", `FAZ 1 (v2.5.2 ekranı): aylık Diğer Gider planı yükü gl=${plan?.gl ?? "yok"}, tarih ${plan?.date ?? "—"} (ön koşul: o sürümün hatasıyla 653)`);
+  } else {
+    const plan = planRow();
+    ok(plan && plan.gl === "653" && plan.status === "planned", `FAZ 2 açılış: v2.5.2 verisindeki plan ${plan?.status ?? "—"} ${plan?.date ?? "—"} yük gl=${plan?.gl ?? "yok"}`);
+    await openBank();
+    await page.click(`${bankWin} [data-act="mv-planned"]`);
+    await page.waitForSelector(`${bankWin} [data-act="plan-run"][data-plan="${plan.id}"]`, { timeout: 10000 });
+    await page.click(`${bankWin} [data-act="plan-run"][data-plan="${plan.id}"]`);
+    await page.waitForSelector(`${top} form [name='date']`);
+    await sleep(400);
+    const line = await page.$eval(top, node => node.querySelector("[data-plan-gl]")?.textContent.trim() || "").catch(() => "");
+    const formText = await page.$eval(top, node => node.innerText.replace(/\s+/g, " ").trim());
+    ok(line === "Hesap: 653 · Komisyon Giderleri", `Gerçekleştir formunda planın hesabı: "${line || "satır yok"}" (beklenen "Hesap: 653 · Komisyon Giderleri")`);
+    console.log(`  Gerçekleştir formu metni: ${formText.slice(0, 300)}`);
+    if (SHOTS) await page.screenshot({ path: path.join(SHOTS, "g-eski-plan-gerceklestir.png") });
+    await page.click(`${top} form button[type='submit']`);
+    await sleep(1500);
+    const h2 = new DatabaseSync(app.config.dbPath, { readOnly: true });
+    const rows = h2.prepare("SELECT e.no, e.date, l.role, l.gl, l.side, l.try_minor AS minor FROM fin_events e JOIN bank_lines l ON l.event_id = e.id WHERE e.description = ? AND l.role = 'expense'").all("Eski plan kira").map(r => ({ ...r }));
+    h2.close();
+    const next = planRow();
+    ok(rows.length === 1 && rows[0].gl === "653" && rows[0].side === "D" && rows[0].minor === 250_000, `defter: ${rows.map(r => `${r.no} ${r.date} ${r.role} ${r.gl} ${r.side} ${(r.minor / 100).toFixed(2)}`).join(" ; ") || "satır yok"} (beklenen B 653 2.500,00)`);
+    ok(next && next.status === "planned" && next.date === "2026-04-19" && next.gl === "653", `plan sonraki dönem: ${next?.status} ${next?.date} yük gl=${next?.gl} (beklenen planned 2026-04-19 gl=653)`);
+  }
+  ok(errors.length === 0, `sayfa hatası yok${errors.length ? `: ${errors.join(" | ")}` : ""}`);
+} catch (error) {
+  failed += 1;
+  console.log(`✗ beklenmeyen: ${error.stack || error.message}`);
+} finally {
+  console.log(`\n${failed ? "✗" : "✓"} h1b-g FAZ ${FAZ}: ${passed} geçti, ${failed} kaldı`);
+  await browser.close();
+  await app.close();
+  process.exitCode = failed ? 1 : 0;
+}
