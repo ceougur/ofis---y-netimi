@@ -15,6 +15,7 @@ const freezeDelayHook = () => ({ fn: phase => (phase === "before-done" ? new Pro
 
 export async function startTestServer(options = {}) {
   const root = mkdtempSync(path.join(tmpdir(), "destekofis-test-"));
+  trackTestDir(root);
   const dataDir = options.dataDir || path.join(root, "data");
   const backupDir = options.backupDir || path.join(root, "backups");
   if (options.prepare) options.prepare({ dataDir, backupDir });
@@ -115,7 +116,7 @@ export async function startTestServer(options = {}) {
     client: () => createClient(base),
     async close() {
       await app.close();
-      removeTestDir(root);
+      if (removeTestDir(root)) TEST_DIRS.delete(root);
     },
   };
 }
@@ -134,6 +135,41 @@ export function removeTestDir(dir, { rm = rmSync, platform = process.platform, w
     throw error;
   }
   return true;
+}
+
+// 2.5.3 P00 (B 195; S-DISK-3, 04.12.2026: /tmp altında ~10.090 'destekofis-test-…' klasörü, ~7,5 GB): sunucuyu `close()` yerine yalnız `app.close()` ile kapatan ya
+// da kapatmadan biten / düşen testler geçici klasörü bırakıyordu (kâhin sürücüleri dahil). Süreç biterken (process 'exit') bu süreçte açılıp hâlâ duran HER test
+// klasörü silinir. İnceleme için bırakma: HOF_TEST_KLASOR_BIRAK=basarisiz (süreç başarısız biterse bırakır) ya da =hep. Temizlik hatası koşunun sonucunu ve
+// çıkış kodunu DEĞİŞTİRMEZ (ders 21): Windows'ta kilitli dosya removeTestDir'in yeniden denemesinden sonra da silinmezse uyarıyla bırakılır (ders 48).
+const TEST_DIRS = new Set();
+let exitHookInstalled = false;
+function trackTestDir(dir) {
+  TEST_DIRS.add(dir);
+  if (exitHookInstalled) return;
+  exitHookInstalled = true;
+  process.on("exit", code => cleanupTestDirs({ exitCode: code }));
+}
+export function cleanupTestDirs({ dirs = TEST_DIRS, exitCode = process.exitCode, keep = process.env.HOF_TEST_KLASOR_BIRAK, remove = removeTestDir, warn = console.warn } = {}) {
+  const mode = String(keep || "").trim().toLowerCase();
+  const failed = Boolean(exitCode) && exitCode !== 0;
+  const result = { silinen: [], birakilan: [] };
+  for (const dir of [...dirs]) {
+    if (mode === "hep" || (mode === "basarisiz" && failed)) {
+      warn(`[test] geçici klasör inceleme için bırakıldı (HOF_TEST_KLASOR_BIRAK=${mode}): ${dir}`);
+      result.birakilan.push(dir);
+      continue;
+    }
+    try {
+      if (remove(dir, { warn })) {
+        dirs.delete(dir);
+        result.silinen.push(dir);
+      } else result.birakilan.push(dir);
+    } catch (error) {
+      warn(`[test] geçici klasör silinemedi (${error?.code || error?.message}), bırakıldı: ${dir}`);
+      result.birakilan.push(dir);
+    }
+  }
+  return result;
 }
 
 export function createClient(base) {
