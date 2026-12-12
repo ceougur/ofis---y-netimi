@@ -1,0 +1,6 @@
+temel (bozulmamış model): 416 test, 0 kırmızı
+aralık 482:483: 1 / 483 mutant
+B19F İ21-7 × S20 tersi: yedekten gelen açığı aşan Mahsup Et kâhin SUSMADAN reddedilir (eski veri aynen kuralı yok sayılır) ÖLDÜ       (1/130 test kırmızı: test_B21_mahsup_acik_siniri_yedekten_susar)
+# tests 1
+# pass 1
+# fail 0
