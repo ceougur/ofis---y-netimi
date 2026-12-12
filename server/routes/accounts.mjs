@@ -6,6 +6,7 @@
 // Hesap kuralı server/lib/accounts.mjs içinde (saf, testli); burada doğrulama, kayıt ve yetki vardır.
 import { assertNotDevirRow, devirRunOf } from "../lib/devir/kurallar.mjs";
 import { DEVIR_TARGETS, devirIletisi } from "../lib/devir/iletiler.mjs";
+import { archiveYearsOf, withArchiveDb } from "../lib/devir/archive-invoices.mjs";
 import { createHash, randomUUID } from "node:crypto";
 import { methodInput } from "../lib/pay-method.mjs";
 import { doubtfulKeepOf, doubtfulSkipOf } from "../lib/doubtful-gl.mjs";
@@ -59,7 +60,7 @@ const collator = new Intl.Collator("tr", { numeric: true, sensitivity: "base" })
 
 const MONEY_FORMAT = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export function registerAccountRoutes(router, { store, bank, auth, audit, events, trash, config = {}, dataset = null, cash = null, period = null, plans = () => null, cheques = () => null, invoices = () => null, bankModule = () => null, doubtful = () => null, now: clock = systemClock }) {
+export function registerAccountRoutes(router, { store, bank, auth, audit, events, trash, config = {}, dataset = null, cash = null, period = null, plans = () => null, cheques = () => null, invoices = () => null, bankModule = () => null, doubtful = () => null, now: clock = systemClock, companies = null, companyId = "" }) {
   const invoiceModule = () => (typeof invoices === "function" ? invoices() : invoices) || null;
   // İş saati (v2.1.0): context.now (config.now); sahte saatli testlerde de tek kaynak.
   const now = () => clock().toISOString();
@@ -1008,6 +1009,14 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       guvence: "Verileriniz değişmedi",
     });
   }
+  /** Carinin hareketi olan arşiv yılları (artan; arşiv yoksa / okunamazsa boş). */
+  function archivedMovementYears(accountId) {
+    const years = [];
+    for (const entry of archiveYearsOf(companies, companyId)) {
+      if (withArchiveDb(entry.file, db => accountMovements(db, accountId).total > 0) === true) years.push(String(entry.year));
+    }
+    return years.sort();
+  }
   function deleteBlock(account) {
     const found = accountMovements(store, account.id);
     if (found.total > 0) {
@@ -1020,6 +1029,17 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         return { message: ileti.metin, extra: { code: "account-has-movements", counts: found.counts, passive, devirYillari: years, ileti } };
       }
       return { message: movementBlockText(found.counts, { passive }), extra: { code: "account-has-movements", counts: found.counts, passive } };
+    }
+    // 2.5.3 P4b — B 209 (devirli = devirsiz; dar kontrol dk-s7 B1): devredilen yılda YALNIZ para hareketi olmayan izi (iptal edilmiş / taslak fatura) olan cari yeni yıl dosyasında hiç iz
+    // bırakmaz (fatura arşive ayrılır ve budanır; devrin 1b işareti yalnız ≤K borç / alacak hareketi olan cariye yazılır) → devirsizde 409 olan silme devirlide geçiyordu. Yeni yılda hareketi
+    // OLMAYAN carinin arşiv yılları salt okunur ve AYNI tanımla (lib/account-movements.mjs) sayılır — arşivde hareketi varsa devrin ret cümlesiyle (yukarıdaki KTA-2 (g) dört alanı; kod
+    // devirsizdeki gibi account-has-movements). Arşiv yılı başına bir salt okunur açılış, yalnız bu cari için (ders 47 — toplu yol yok); devirsiz dosyada arşiv yok → hiçbir şey okunmaz.
+    // Açılamayan arşiv bugünkü gibi sayılmaz (ret yazılmaz).
+    const archived = archivedMovementYears(account.id);
+    if (archived.length) {
+      const passive = account.status === "passive";
+      const ileti = devirliCariSilmeIletisi(account, archived, passive);
+      return { message: ileti.metin, extra: { code: "account-has-movements", counts: found.counts, passive, devirYillari: archived, ileti } };
     }
     // Savunma (yeni kuralda erişilmez: kilitli dönem denetiminin baktığı satırlar ve kartlar yukarıda zaten hareket sayılır).
     try {

@@ -88,7 +88,9 @@ export function loadValuationInput(store) {
     const cls = classifyMove(row);
     const sign = row.kind === "out" ? -1 : 1;
     const valueMinor = cls === MOVE_CLASS.opening ? toMinor(stockOpeningValue(row)) : cls === MOVE_CLASS.quantity ? 0 : toMinor(row.amount);
-    moves.push({ itemId: row.itemId, date: String(row.date), cls, qtyMilli: sign * toMilli(row.qty), valueMinor });
+    // 2.5.3 P4b — B 208: devrin stok açılışı (devir izli açılış satırı; giriş ya da eksi stokta çıkış yönlü) işaretlenir — ayrıntılı okumada 'Dönem Başı' (DBS) sütununa yazılır (aşağıda stateAt).
+    const devir = Number(row.opening) === 1 && Boolean(row.devirRun) ? { devir: true } : {};
+    moves.push({ itemId: row.itemId, date: String(row.date), cls, qtyMilli: sign * toMilli(row.qty), valueMinor, ...devir });
   }
   if (!frozen.runs.length) return { items, moves };
   const runs = frozen.runs.map(run => ({
@@ -188,9 +190,19 @@ export function createStockValuation({ items = [], moves = [], frozen = null } =
       }
       const acc = emptyYear();
       let qMilli = before.qMilli;
+      // 2.5.3 P4b — B 208 (devirli = devirsiz; S-LIMIT-2 = A'nın BİLİNEN SINIRI, 2.5.3'e): devrin stok açılışı K'nin yıl sonu stokudur — devirsiz dosyada aynı miktar ve değer önceki yılın sonundan
+      // 'Dönem Başı' (dbsQty / dbsMinor) gelir. AYRINTILI okumada (Stok Değerleme — ürün sütunları ve toplamı) devir açılışı Dönem Başı'na yazılır, 'Açılış' sütununa değil. Birim maliyet ve
+      // dönem sonu değeri AYNI formülle (açılış değeri ortalamanın payında, miktarı paydasında — devirsizde önceki yıl sonu gibi; eksi devir miktar sınıfında, değeri 0 — M5 / KG-9 A).
+      // Ayrıntısız okuma (Gelir Tablosu / Bilanço / devir planının toplamları) AYNEN: satışların maliyetinin stok-153 karşılaştırması (financial-statements.mjs estimatedCost) açılışı dönemin
+      // stok hareketinde sayar — devir açılış fişi 153'e o yılda yazılır; DBS'ye alınsaydı fark uyarısı doğardı.
+      const devirDbs = { qMilli: 0, vMinor: 0 };
       for (const move of byItem.get(item.id)?.get(year) || []) {
         if (move.date > day) break;
         qMilli += move.qtyMilli;
+        if (detail && move.devir) {
+          devirDbs.qMilli += move.qtyMilli;
+          if (move.cls === MOVE_CLASS.opening) devirDbs.vMinor += move.valueMinor;
+        }
         if (move.cls === MOVE_CLASS.opening) {
           acc.openQ += move.qtyMilli;
           acc.openV += move.valueMinor;
@@ -204,8 +216,8 @@ export function createStockValuation({ items = [], moves = [], frozen = null } =
       }
       const value = valueOf(item, qMilli, acc, before, day);
       state.set(item.id, { qMilli, vMinor: value.vMinor });
-      totals.dbsMinor += before.vMinor;
-      totals.openingMinor += acc.openV;
+      totals.dbsMinor += before.vMinor + devirDbs.vMinor;
+      totals.openingMinor += acc.openV - devirDbs.vMinor;
       totals.purchaseMinor += acc.buyV;
       totals.returnMinor += acc.retV;
       totals.dssMinor += value.vMinor;
@@ -218,7 +230,10 @@ export function createStockValuation({ items = [], moves = [], frozen = null } =
       if (value.clippedMinor) clipped.push({ ...name, clippedMinor: value.clippedMinor });
       if (active && qMilli > 0 && value.deleted) warnings.push({ ...name, type: "silinmis-urun", deletedDay: item.deletedDay });
       if (products && active) {
-        products.push({ ...name, dbsQty: Math.max(0, before.qMilli) / QTY_SCALE, dbsMinor: before.vMinor, openingQty: acc.openQ / QTY_SCALE, openingMinor: acc.openV, purchaseQty: acc.buyQ / QTY_SCALE,
+        // dbsQty: eksi dönem başı 0 gösterilir (M5) — devir açılışı da önceki yıl sonu gibi (eksi devir miktarı Dönem Başı'nda 0, değeri 0).
+        const dbsQtyMilli = Math.max(0, before.qMilli + devirDbs.qMilli);
+        const devirOpenQ = devirDbs.qMilli > 0 ? devirDbs.qMilli : 0;
+        products.push({ ...name, dbsQty: dbsQtyMilli / QTY_SCALE, dbsMinor: before.vMinor + devirDbs.vMinor, openingQty: (acc.openQ - devirOpenQ) / QTY_SCALE, openingMinor: acc.openV - devirDbs.vMinor, purchaseQty: acc.buyQ / QTY_SCALE,
           purchaseMinor: acc.buyV, returnQty: acc.retQ / QTY_SCALE, returnMinor: acc.retV, unitCost: Math.round(value.unitCost * 10000) / 10000, basis: value.basis, valueMinor: value.vMinor,
           deleted: value.deleted, ...(value.clippedMinor ? { kirpilanMinor: value.clippedMinor } : {}) });
       }

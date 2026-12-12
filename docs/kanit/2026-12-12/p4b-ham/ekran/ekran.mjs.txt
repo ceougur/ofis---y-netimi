@@ -1,0 +1,115 @@
+// 2.5.3 P4b — ekran görüntüsü (ÖNCE / SONRA): test/p4b-devirli-raporlar-253.test.mjs'in AYNI verisi (veri / sonra işlevleri o dosyadan kelimesi kelimesine), borc-alacak devri,
+// devirli dosyada Rapor Merkezi › Açık Faturalar ve Stok Hareket Özeti ekrandan okunur ve görüntülenir. Çalıştırma: DEPO=<kod kopyası> EKRAN_DIR=<klasör> ETIKET=<once|sonra> node ekran.mjs
+import "node:process";
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const ROOT = path.resolve(process.env.DEPO);
+const imp = rel => import(pathToFileURL(path.join(ROOT, rel)).href);
+await imp("test/fixtures/surec-saati-sabah.mjs");
+const { NOW, boot, must, restart, takas } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+const { ADMIN_PASSWORD } = await imp("test/helpers.mjs");
+const { chromium } = createRequire(path.join(ROOT, "package.json"))("playwright");
+const OUT = path.resolve(process.env.EKRAN_DIR);
+const TAG = process.env.ETIKET || "x";
+fs.mkdirSync(OUT, { recursive: true });
+const MODAL = ".hof-modal-backdrop.is-visible";
+const TOP = `${MODAL}:nth-last-child(1 of ${MODAL})`;
+const open = { cash: [], cheques: [], endorse: [], rest: "open" };
+const pesin = { cash: [{ amount: 240, method: "cash" }], cheques: [], endorse: [], rest: "none" };
+const DAY = "2027-01-05";
+
+/** Veri (2026; aynı kod iki dosyada): kısmen ödenmiş / tam açık / K'den sonra ödenen satışlar, kısmen ödenmiş alış, kısmen tükenmiş iade, iptalli cari, hareketsiz cari, stok (artı ve eksi). */
+async function veri(api) {
+  const ids = {};
+  const post = (label, url, body) => must(label, api.post(url, body));
+  await post("kasa", "/api/workspace/cash/opening", { amount: "20000", date: "2026-01-01" });
+  const cari = async (name, type) => (await post(name, "/api/workspace/accounts", { name, type })).id;
+  ids.K1 = await cari("Kısmi Müşteri", "customer");
+  ids.K2 = await cari("Açık Müşteri", "customer");
+  ids.K3 = await cari("Sonra Ödeyen Müşteri", "customer");
+  ids.T1 = await cari("Kısmi Tedarikçi", "supplier");
+  ids.M3 = await cari("İadeli Müşteri", "customer");
+  ids.Q = await cari("İptalli Cari", "customer");
+  ids.R = await cari("Hareketsiz Cari", "customer");
+  const fatura = (kind, accountId, issueDate, dueDate, amount, number) =>
+    post(`${kind} ${amount}`, "/api/workspace/invoices", { kind, ...(number ? { number } : {}), accountId, issueDate, lines: [{ name: "Hizmet", qty: 1, unitPrice: amount, discountRate: 0, vatRate: 0 }], payment: { ...open, dueDate }, force: true, cashForce: true });
+  // Satış serisi tarih sırasıyla yazılır (numara ↔ tarih sırası — 'chronology').
+  // Q: tek işi iptal edilmiş fatura (01.11).
+  const iptal = await fatura("sale", ids.Q, "2026-11-01", "2026-11-30", 100);
+  await post("Q iptal", `/api/workspace/invoices/${iptal.id}/cancel`, { reason: "P4b deneme", cashForce: true });
+  // K1: 800 (vade 10.12), K'den önce 500 tahsil (bağsız → en eski vadeli fatura) → Kalan 300.
+  await fatura("sale", ids.K1, "2026-11-20", "2026-12-10", 800);
+  await post("K1 tahsilat 500", `/api/workspace/accounts/${ids.K1}/entries`, { kind: "in", amount: "500", date: "2026-12-05", method: "cash", cashForce: true });
+  // T1: alış 700 (vade 22.12), K'den önce 250 ödendi → Kalan 450 (Borç (Alış)).
+  await fatura("purchase", ids.T1, "2026-12-02", "2026-12-22", 700, "ALS-P4B-1");
+  await post("T1 ödeme 250", `/api/workspace/accounts/${ids.T1}/entries`, { kind: "out", amount: "250", date: "2026-12-08", method: "cash", cashForce: true });
+  // M3 (dk-son f'in M3'ü): peşin satış 240 (06.12) → açık satıştan iade 120 (16.12) + açık satış 50 (18.12, vade 20.12) → iade Kalan 70 (devirde iade cari satırı kalemi — 'line' yolu).
+  const satis = await post("M3 peşin satış", "/api/workspace/invoices", { kind: "sale", accountId: ids.M3, issueDate: "2026-12-06", lines: [{ name: "Parça", qty: 2, unitPrice: 100, discountRate: 0, vatRate: 20 }], payment: pesin, force: true, cashForce: true });
+  // K2: 600 tam açık (vade 28.12); K'den sonra 200 → Kalan 400.
+  await fatura("sale", ids.K2, "2026-12-12", "2026-12-28", 600);
+  // K3: 1.000 açık (vade 15.01.2027); K'den sonra tamamı ödenir → listede yok.
+  await fatura("sale", ids.K3, "2026-12-15", "2027-01-15", 1000);
+  const det = await must("det", api.get(`/api/workspace/invoices/${satis.id}`));
+  await post("M3 iade", "/api/workspace/invoices", { kind: "sale_return", originalId: satis.id, issueDate: "2026-12-16", lines: [{ originLineId: det.lines[0].id, qty: 1 }], payment: open, force: true, cashForce: true });
+  await fatura("sale", ids.M3, "2026-12-18", "2026-12-20", 50);
+  // Stok: U (10 alış @100 Haziran, 3 çıkış Temmuz → K'de 7); N (1 alış @50, 4 çıkış → K'de −3). Ocak: U 2 alış @130.
+  const urun = async name => (await post(name, "/api/workspace/stock", { name, unit: "Adet", minQty: "", unitPrice: "", openingQty: "", openingCash: false, openingDate: "" })).id;
+  ids.U = await urun("P4b Ürün Artı");
+  ids.N = await urun("P4b Ürün Eksi");
+  const hareket = (item, body) => post(`stok ${body.kind}`, `/api/workspace/stock/${item}/moves`, { note: "p4b", ...body });
+  await hareket(ids.U, { kind: "in", qty: "10", unitPrice: "100", date: "2026-06-01", pay: "cash", cashForce: true });
+  await hareket(ids.U, { kind: "out", qty: "3", date: "2026-07-01", pay: "none" });
+  await hareket(ids.N, { kind: "in", qty: "1", unitPrice: "50", date: "2026-06-02", pay: "cash", cashForce: true });
+  await hareket(ids.N, { kind: "out", qty: "4", date: "2026-07-02", pay: "none", force: true, allowNegative: true });
+  await post("KDV Aralık", "/api/workspace/tax/vat-offset", { month: "2026-12" });
+  return ids;
+}
+/** K sonrası (iki dosyada aynı): K2 tahsilat 200, K3 tahsilat 1.000, U alış 2 @130. */
+async function sonra(api, ids) {
+  const post = (label, url, body) => must(label, api.post(url, body));
+  await post("K2 200", `/api/workspace/accounts/${ids.K2}/entries`, { kind: "in", amount: "200", date: "2027-01-03", method: "cash", cashForce: true });
+  await post("K3 1000", `/api/workspace/accounts/${ids.K3}/entries`, { kind: "in", amount: "1000", date: "2027-01-04", method: "cash", cashForce: true });
+  await post("U Ocak", `/api/workspace/stock/${ids.U}/moves`, { note: "p4b", kind: "in", qty: "2", unitPrice: "130", date: "2027-01-03", pay: "cash", cashForce: true });
+}
+
+let side = await boot({ now: NOW });
+const ids = await veri(side.api);
+const { job } = await takas(side.api, { option: "borc-alacak" });
+if (job.state !== "done") throw new Error("devir: " + JSON.stringify(job).slice(0, 600));
+side = await restart(side, { now: NOW });
+await sonra(side.api, ids);
+const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
+await context.clock.setFixedTime(new Date("2027-01-05T10:00:00+03:00"));
+await context.addInitScript(() => {
+  document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+});
+const page = await context.newPage();
+page.setDefaultTimeout(30000);
+const errors = [];
+page.on("pageerror", error => errors.push(error.message));
+const base = side.server.base;
+await page.goto(`${base}/`);
+await page.fill("#hof-auth input[name=username]", "admin");
+await page.fill("#hof-auth input[name=password]", ADMIN_PASSWORD);
+await Promise.all([page.waitForEvent("load"), page.click('#hof-auth button[type="submit"]')]);
+await page.waitForFunction(() => Boolean(window.HOF?.reportCenter?.open), null, { timeout: 60000 });
+async function rapor(id) {
+  for (let i = 0; i < 5 && (await page.$(MODAL)); i += 1) { await page.keyboard.press("Escape"); await page.waitForTimeout(250); }
+  await page.evaluate(reportId => window.HOF.reportCenter.open(reportId), id);
+  await page.waitForFunction(sel => { const main = document.querySelector(`${sel} [data-rc-main]`); return main && main.getAttribute("aria-busy") !== "true" && main.querySelector(".hof-rc-table, .hof-empty") && !/Rapor hazırlanıyor/.test(main.innerText); }, MODAL, { timeout: 30000 });
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: path.join(OUT, `${TAG}-${id}.png`) });
+  return page.$eval(`${TOP} [data-rc-main]`, main => {
+    const cells = row => [...row.querySelectorAll("th, td")].map(cell => cell.innerText.replace(/\s+/g, " ").trim()).join(" | ");
+    const table = main.querySelector(".hof-rc-table");
+    return { basliklar: table ? cells(table.querySelector("thead tr")) : "", satirlar: table ? [...table.querySelectorAll("tbody tr")].map(cells) : [], toplam: table ? [...table.querySelectorAll("tfoot tr")].map(cells) : [] };
+  });
+}
+const sonuc = { acik: await rapor("acik-faturalar"), stok: await rapor("stok-ozet"), errors };
+console.log(JSON.stringify(sonuc, null, 1));
+await browser.close();
+await side.server.app.close();
