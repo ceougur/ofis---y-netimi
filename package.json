@@ -129,6 +129,8 @@
     "test:senaryo-kta2-ileti-252": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-kta2-ileti-252.mjs",
     "test:senaryo-ktb-sirayla-mahsup-252": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-ktb-sirayla-mahsup-252.mjs",
     "test:senaryo-ktaiade-iade-devir-252": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-ktaiade-iade-devir-252.mjs",
+    "test:senaryo-p3a-devir-253": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-p3a-devir-253.mjs",
+    "test:senaryo-banka-h1-253": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-banka-h1-253.mjs",
     "test:senaryo-ui251-gorunum": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-ui251-gorunum.mjs",
     "test:senaryo-mi1-251": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-mi1-251.mjs",
     "test:senaryo-mi2-251": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-mi2-251.mjs",
