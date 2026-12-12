@@ -1,0 +1,32 @@
+{
+  "ad": "h1-kaynak-tarayicilar",
+  "komut": "node --test test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
+  "commit": "7f7754e139386b756f1f95cc89a2f7b932d0c10e",
+  "dal": "worktree-agent-a5998f20e06fcdf9a",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T07:09:34.998Z",
+  "sure_sn": 5.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 78,
+    "gecen": 78,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/h1-kaynak-tarayicilar.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5998f20e06fcdf9a",
+  "ham_cikti_sha256": "b37782257f31763ccfd6741971215a0326d2ab3672ae5839bebbf3985869ab9e",
+  "ham_cikti_bayt": 23293
+}

@@ -1898,6 +1898,8 @@
     interest: { title: "Faiz", types: ["interest_in", "interest_out"] },
     other: { title: "Diğer İşlem", types: ["other_in", "other_out", "card_payment", "loan_draw", "loan_repay"] },
   };
+  // F-7 = A (kullanıcı kararı 11.12.2026; plan F-7 A metni AYNEN): Diğer Gider'in hesap kutusunun altındaki ipucu.
+  const GL_HINT = "Kira, elektrik gibi genel giderlerde 770 seçin";
   const ALL_TYPES = ["fee", "interest_in", "interest_out", "other_in", "other_out", "card_payment", "loan_draw", "loan_repay", "transfer"];
   const TYPE_NAMES = { transfer: "Bankalar Arası Transfer", fee: "Banka Masrafı", interest_in: "Faiz Geliri", interest_out: "Faiz Gideri", other_in: "Diğer Gelir", other_out: "Diğer Gider", card_payment: "Kart Borcu Ödemesi", loan_draw: "Kredi Kullanımı", loan_repay: "Kredi Geri Ödemesi" };
   // 2.5.0 Ç7a (kural kitabı D-07): Faiz Gideri kredi kartı hesabına da girilir (kart ekstresindeki faiz, gecikme bedeli: B 780 / A 309.k); Planlı İşlem'de kart seçilmez
@@ -1971,6 +1973,9 @@
       { name: "taxRate", label: "BSMV Oranı (%)", value: form0.taxRate || "", inputmode: "decimal" },
       { name: "invoiceNo", label: "Fatura No", value: form0.invoiceNo || "", maxlength: 40, placeholder: "Bankanın kestiği masraf faturasının numarası" },
       { name: "amount", label: "Tutar", required: true, value: form0.amount || "", inputmode: "decimal", placeholder: "ör. 1.250,00" },
+      // 2.5.3 H1 (MM-İ H-1; F-7 = A): Diğer Gelir / Diğer Gider'in hesabı formun ana alanlarında görünür (önceden kapalı Gelişmiş Seçenekler'deydi;
+      // kullanıcı hangi hesaba yazıldığını görmüyordu). İpucu yalnız Diğer Gider'de (wireVoucher); seçenekler ve değer türe göre wireVoucher'da kurulur.
+      { name: "gl", label: "Gelir Hesabı", type: "select", value: form0.gl || "", options: [], help: GL_HINT },
       { name: "feeAmount", label: "Ücret", value: form0.feeAmount && form0.feeAmount !== "0" && form0.feeAmount !== "0,00" ? form0.feeAmount : "", inputmode: "decimal", placeholder: "Bankanın kestiği EFT / havale ücreti; yoksa boş", help: "Ücret gönderen hesaptan ayrıca düşer ve Banka Masrafları'na (770) yazılır." },
       { name: "feeTax", label: "Ücret Vergisi", type: "select", value: form0.feeTax || meta.transferFeeTax || "bsmv_incl", options: (meta.transferFeeTaxes || []).map(item => ({ value: item.key, label: item.label })) },
       { name: "feeRate", label: "BSMV Oranı (%)", value: form0.feeRate || "", inputmode: "decimal", placeholder: "5" },
@@ -1981,7 +1986,7 @@
       { name: "reference", label: "Referans", value: form0.reference || "", maxlength: 100, placeholder: "Dekont ya da talimat no" },
     ].filter(Boolean);
     const hiddenType = types.length === 1 && mode !== "correct" ? `<input type="hidden" name="type" value="${esc(initialType)}">` : "";
-    const extraHtml = `${hiddenType}<details class="hof-bank-adv" data-adv><summary>Gelişmiş Seçenekler</summary><div class="hof-bank-adv-body">${HOF.fieldHtml({ name: "gl", label: "Gelir Hesabı", type: "select", value: form0.gl || "", options: [] })}<p class="hof-rep-note" data-gl-note></p></div></details><p class="hof-bank-preview-line" data-voucher-preview aria-live="polite"></p>`;
+    const extraHtml = `${hiddenType}<details class="hof-bank-adv" data-adv><summary>Gelişmiş Seçenekler</summary><div class="hof-bank-adv-body"><p class="hof-rep-note" data-gl-note></p></div></details><p class="hof-bank-preview-line" data-voucher-preview aria-live="polite"></p>`;
     let formNode = null;
     let picker = null;
     const rateTouched = { value: Boolean(form0.taxRate) };
@@ -2011,7 +2016,7 @@
         const feeTaxBox = field("feeTax")?.closest(".hof-field");
         const feeTypeBox = field("feeType")?.closest(".hof-field");
         if (initialType === "transfer" && feeTaxBox && feeTypeBox) feeTaxBox.after(feeTypeBox);
-        wireVoucher(formNode, { meta, accounts, initialType, accountId: accountId || form0.accountId || "", defaultTax, rateTouched, glLabel, picker, mode });
+        wireVoucher(formNode, { meta, accounts, initialType, accountId: accountId || form0.accountId || "", initialGl: form0.gl || "", defaultTax, rateTouched, glLabel, picker, mode });
       },
       onSubmit: async data => {
         const kind = data.type || initialType;
@@ -2119,7 +2124,7 @@
     node.focus?.();
   }
   /** Türe ve vergiye göre alanları açar/kapatır, hesap listesini kurar, önizlemeyi günceller (yalnız gösterir; kural sunucuda). */
-  function wireVoucher(form, { meta, accounts, initialType, accountId, defaultTax, rateTouched, glLabel, picker, mode }) {
+  function wireVoucher(form, { meta, accounts, initialType, accountId, initialGl = "", defaultTax, rateTouched, glLabel, picker, mode }) {
     const field = name => form.querySelector(`[name="${name}"]`);
     const show = (name, visible) => {
       const node = name === "partyId" ? picker || form.querySelector("[data-party-note]") : field(name)?.closest(".hof-field");
@@ -2152,9 +2157,14 @@
         const gl = field("gl");
         const options = kind === "other_in" ? meta.gl?.income || [] : kind === "other_out" ? meta.gl?.expense || [] : [];
         if (gl) {
-          const wanted = gl.value || (kind === "other_in" ? meta.defaults.otherIncome : meta.defaults.otherExpense);
+          // 2.5.3 H1 (MM-İ H-1; K-12, F-7 = A): tür değişince hesap YENİ türün Banka Ayarları'ndaki varsayılanına kurulur (Diğer Gelir 649, Diğer Gider 659
+          // ya da Hesap Eşlemeleri'nde seçilen). Önceden önceki türün değeri "istenen" sayılıyordu; yeni listede olmayınca tarayıcı ilk seçeneği (653) seçiyor,
+          // "listede mi" denetimi de onu geçerli görüp varsayılana dönmüyordu. Yalnız ilk kurulumda kaydın kendi hesabı (Düzelt) korunur; aynı tür içinde
+          // kullanıcının elle seçtiği hesaba dokunulmaz (liste yalnız tür değişince kurulur).
+          const fallback = kind === "other_in" ? meta.defaults.otherIncome : kind === "other_out" ? meta.defaults.otherExpense : "";
+          const wanted = !lastType && initialGl && options.includes(initialGl) ? initialGl : fallback;
           gl.innerHTML = options.map(code => `<option value="${esc(code)}" ${code === wanted ? "selected" : ""}>${esc(glLabel(code))}</option>`).join("");
-          if (!options.includes(gl.value)) gl.value = kind === "other_in" ? meta.defaults.otherIncome : meta.defaults.otherExpense;
+          gl.value = options.includes(wanted) ? wanted : "";
         }
         lastType = kind;
       }
@@ -2191,6 +2201,9 @@
       const glNode = field("gl")?.closest(".hof-field");
       if (glNode) glNode.hidden = !(kind === "other_in" || kind === "other_out");
       label("gl", kind === "other_in" ? "Gelir Hesabı" : "Gider Hesabı");
+      // F-7 = A: ipucu yalnız Diğer Gider'de.
+      const glHint = glNode?.querySelector(":scope > small");
+      if (glHint) glHint.hidden = kind !== "other_out";
       const note = form.querySelector("[data-gl-note]");
       if (note) {
         const feeType = (meta.feeTypes || []).find(item => item.key === field("feeType")?.value);

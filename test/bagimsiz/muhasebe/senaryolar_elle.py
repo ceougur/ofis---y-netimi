@@ -5592,13 +5592,16 @@ S("s175-b17-kilitsiz-iade-kilit-duzenle", ["S-K4B4-1", "S-KLDK-2", "S19", "R4"],
 }}, aciklama="Bakım 17 (1.2 (b)): S-K4B4-1 = A — kilitsizken yazılıp kilitten sonra Düzenlenen iade kartı küçültmeye devam eder (kart 300, bakiye 0).")
 
 # ------------------------------------------------------------------------------------------------ S176 — İ17-7 (1.5): açık (kapanmamış) iade devirde AYRI kalem olarak taşınır — alıştan ve satıştan iade
+# bakım 20 (README İ20-9 (a); girdi 5.1 (a) — senaryo hijyeni, konu numara DEĞİL): alıştan iade belgesi satış belgeleriyle AYNI numara serisinden numaralanır ("NUMARA" sıra-tarih
+# kuralı — serideki sonraki belge öncekinden eski tarihli olamaz); eski sırada AI (05.12) S1'den (10.11) ÖNCE yazılıyordu. Satış tarafı öne alındı (S1 10.11 → SI 05.12 → AI 05.12);
+# iki taraf ayrı cari ve ayrı belge — beklenenler DEĞİŞMEZ
 _S176 = [
-    o("alis_faturasi", "2026-11-10", id="A1", cari="T1", fatura_turu="gider", gider_turu="genel", M=50000, K=0),
-    o("odeme", "2026-11-20", cari="T1", yol="havale", banka="B1", tutar=50000, fatura="A1"),
-    o("alis_iade_faturasi", "2026-12-05", id="AI", cari="T1", fatura_turu="gider", M=12000, K=0, asil_fatura="A1"),
     o("satis_faturasi", "2026-11-10", id="S1", cari="C2", M=50000, K=0),
     o("tahsilat", "2026-11-20", cari="C2", yol="havale", banka="B1", tutar=50000, fatura="S1"),
     o("satis_iade_faturasi", "2026-12-05", id="SI", cari="C2", M=12000, K=0, asil_fatura="S1"),
+    o("alis_faturasi", "2026-11-10", id="A1", cari="T1", fatura_turu="gider", gider_turu="genel", M=50000, K=0),
+    o("odeme", "2026-11-20", cari="T1", yol="havale", banka="B1", tutar=50000, fatura="A1"),
+    o("alis_iade_faturasi", "2026-12-05", id="AI", cari="T1", fatura_turu="gider", M=12000, K=0, asil_fatura="A1"),
 ]
 _S176b = [o("tahsilat", "2027-01-10", cari="T1", yol="havale", banka="B1", tutar=5000), o("odeme", "2027-01-10", cari="C2", yol="havale", banka="B1", tutar=4000)]
 _R176 = [R("akT", "acik_kalemler", cari="T1", tarih="2027-01-20"), R("akC", "acik_kalemler", cari="C2", tarih="2027-01-20"),
@@ -6056,9 +6059,15 @@ S("s193b-b19-kilit-kaldirilir", ["KS38-2", "S-SUR-1", "EK-2B 28"], _S193 + [o("d
 S("s193c-b19-kilit-araya-alinir", ["KS38-2", "S-SUR-1"], _S193 + [o("donem_kilidi_ac", tarih="2026-10-20")] + _R193,
   {"A": {"redler": [], "g/gecikmis": 10000, "af": [], "mz/satirlar/120|C1/bakiye": 10000}},
   aciklama="Bakım 19 İ19-2 (c): kilit tahsilatla iade arasına geri alınır — tahsilat kilitli dönemde kalır, ayrı kalem kalır.")
-S("s193d-b19-kilit-geri-sonra-ileri-sus", ["KS38-2", "KS39-1"], _S193 + [o("donem_kilidi_ac", tarih="2026-10-03"), o("donem_kilitle", tarih="2026-10-31")] + _R193,
-  {"A": {"redler": [], "g": None, "af": None, "mz/satirlar/120|C1/bakiye": 10000}},
-  aciklama="Bakım 19 İ19-2 (ç): kilit geri alınıp yeniden tahsilatı kapsayan güne getirilir — KULLANICIYA SORULMALI KS39-1, kâhin o carinin kalem raporlarında susar.")
+# bakım 20 — KS39-1 = A (KULLANICI 11.12; README İ20-7): SUS KALKTI. ELLE: kilit 03.10'dayken (ara rapor af1) tahsilat (05.10) kilitli dönemde değil → kalem kalkar, F2 100 açık (vade 20.09);
+#   kilit yeniden 31.10 → tahsilat yine kilitli dönemde → ayrı kalem GERİ DÖNER (durum yalnız güncel kilide bakar — `min`): Açık Faturalar boş, gecikmiş 100 (kalem vadesi 05.11 < 02.12);
+#   120|C1 100 (defter üç seçenekte aynı).
+# Ders 59 — hangi yanlış kod geçerdi: "bir kez kalkan kalem kalıcı" (KS39-1 = B; mutant B183) son `af`'ı [F2 100] verir → kırmızı (gecikmiş AYIRMAZ: iki okumada 100 — F2 vadesi 20.09 da
+#   02.12'den önce); kilidi hiç izlemeyen (yazılış kilidinde kalan — B174) kod ara `af1`'i [] verir → kırmızı; bakım 19'un SUS'u (B182) `g` / `af`'ı None verir → kırmızı.
+S("s193d-b19-kilit-geri-sonra-ileri-sus", ["KS38-2", "KS39-1"],
+  _S193 + [o("donem_kilidi_ac", tarih="2026-10-03"), R("af1", "acik_faturalar", cari="C1", tarih="2026-12-02"), o("donem_kilitle", tarih="2026-10-31")] + _R193,
+  {"A": {"redler": [], "af1": _F2A, "g/gecikmis": 10000, "af": [], "mz/satirlar/120|C1/bakiye": 10000}},
+  aciklama="Bakım 19 İ19-2 (ç) / bakım 20 İ20-7: kilit geri alınıp yeniden tahsilatı kapsayan güne getirilir — KS39-1 = A: ayrı kalem geri döner, fatura açık görünmez.")
 
 # ------------------------------------------------------------------------------------------------ S194 — İ19-3 (1.5 S-KTAPOS-1 = B): devirli dosyada POS iadesinin üst sınırı kaydın bütünü
 _S194 = [o("satis_faturasi", "2026-10-15", id="F1", cari="C1", M=120000, K=0),
@@ -6149,3 +6158,195 @@ _E197 = {"redler": [], "g15/gecikmis": 30000, "g0302/gecikmis": 40000, "g1503/ge
 # g15 0 → kırmızı.
 S("s197-b19-kilitsiz-iade-baglar-once", ["KS38-3", "S-K4B3-2", "karar (2)", "karar (4)"], _S197 + [o("donem_kilitle", tarih="2026-12-31")] + _R197 + [R("kt", "kartlar", cari="C1", tarih="2027-01-15")],
   {"A": dict(_E197)}, aciklama="Bakım 19 İ19-6: kilitsiz yazılan iadede bağ hedefin bağsız kapanmış kısmını kart küçülmesinden önce geri alır — kart küçülmez, bağsız para taksitlere kayar.")
+
+
+# ================================================================================================ kâhin bakımı 20 / K-D 8 (2.5.3; README İ20-1 … İ20-7)
+# Beklenenler ELLE (model koşulmadan; hesap yorumlarda). K = 2026, devir günü 05.02.2027 (girdi 1.4). İki saat dilimi: tarihler saat taşımaz (dil gün düzeyinde); ay / yıl dönümü
+# günleri (31.12, 01.01) bilerek kullanıldı (ders 13).
+_K11 = [o("satis_faturasi", "2026-11-10", id="F1", cari="C1", M=100000, K=20000), o("kdv_mahsup", ay="2026-11")]
+_K12 = [o("satis_faturasi", "2026-12-05", id="F2", cari="C1", M=50000, K=10000),
+        o("alis_faturasi", "2026-12-06", id="A1", cari="T1", fatura_turu="gider", gider_turu="genel", M=30000, K=6000),
+        o("kdv_mahsup", ay="2026-12")]
+_F3 = o("satis_faturasi", "2027-01-10", id="F3", cari="C1", M=20000, K=4000)
+_ADIM_K1 = [o("kdv_mahsup_geri_al", ay="2027-01"), o("kdv_mahsup_geri_al", ay="2026-12"), o("kdv_mahsup", ay="2026-12"), o("kdv_mahsup", ay="2027-01")]
+_D1 = o("devir", K="2026-12-31", bugun="2027-02-05", ad="d1")
+_D2 = o("devir", K="2026-12-31", bugun="2027-02-05", ad="d2")
+_MZ27 = MZ("mz", "2027-01-01", "2027-02-05")
+# K kapanışı (iptal eşlerinde): Kasım H 200 → 360 200. Aralık ilk mahsup H 100, İ 60 → 360 40. A1 İPTAL (kayıt türetmeden düşer; mahsup fişinin A 191 60'ı kalır) → Aralık 191 etiketi −60.
+# Adımlardan sonra Aralık yeniden mahsup: H 100, İ 0, D 0 → 360 100. K'de 360 −300, 191 / 391 / 190 0; 120|C1 1.200 + 600 = 1.800; 320|T1 0 (A1 iptal); 590 −(1.000 + 500) = −1.500.
+_YA_IPTAL = {"120|C1": 180000, "360": -30000, "590": -150000}
+
+# ------------------------------------------------------------------------------------------------ S198 — İ20-2 (1.2 S-KDVB-1 / S-DKDUZ-1 yolu (a)): Ocak mahsubu devirden önce, SONRA Aralık
+# azalışı, SONRA Ocak'a mahsuptan sonra alış. ELLE (a1, alış 400 + 80): Ocak ilk mahsup H 40, İ 0 → 360 40 (Ocak etiketi; Aralık artığını DÜŞMEZ — M8-4 / §4 (10)). A1 iptal → Aralık 191 −60
+#   → devir d1 RET DEVIR_KDV_MAHSUBU ["2026-12"] (İ16-1; Ocak'ın +80'i K+1 ayıdır, ölçüye girmez, "karşılama" YOK). Adımlar: Ocak Geri Al → Aralık Geri Al → Aralık yeniden (360 100) → Ocak
+#   yeniden (H 40, İ 80, D 0 → net +40 → 190 borç 40 — devreden 40, ödenecek 0) → d2 GEÇER. Yeni yıl (devirli = devirsiz): 360 −300 (Ocak 0), 190 40, 191 / 391 0 (dönem etiketli artık yok),
+#   120|C1 1.800 + 240 = 2.040, 320|T1 −480. Net KDV 300 − 40 = 260 = Hesaplanan 340 − İndirilecek 80 (girdinin S-DKDUZ-1 A sayısı).
+#   (a2, alış 100 + 20): Ocak yeniden H 40, İ 20 → 360 +20 (ödenecek 20, devreden 0) → 360 −320, 190 0, 320|T1 −120.
+# Ders 59 — hangi yanlış kod geçerdi: "K+1'e mahsuptan sonra gelen artış azalışı karşılar" kodu (B184) a1'de (80 ≥ 60) d1'i geçirir → redler kırmızı; a2'de (20 < 60) durdurur → a2 o kodu
+#   AYIRMAZ (bilerek: a1 ↔ a2 o ölçüyü ayırır). "K+1 mahsubu varsa karşılandı" kodu (B181) ikisinde de d1'i geçirir. Adımlardan sonra da durduran kod (B187) d2'yi reddeder → redler kırmızı.
+#   190 40 ↔ 360 −320: devreden ↔ ödenecek ayrımı (net / D formülü).
+_S198 = _K11 + _K12 + [_F3, o("kdv_mahsup", ay="2027-01"), o("iptal", kaynak="A1")]
+_YA198 = dict(_YA_IPTAL)
+S("s198a1-b20-ocak-mahsup-sonra-azalis-buyuk-alis", ["S-KDVB-1", "S-DKDUZ-1", "S-DKSON-1", "İ16-1", "M8-4"],
+  _S198 + [o("alis_faturasi", "2027-01-20", id="A2", cari="T1", fatura_turu="gider", gider_turu="genel", M=40000, K=8000), _D1] + _ADIM_K1 + [_D2, _MZ27],
+  {"A": {"redler": ["DEVIR_KDV_MAHSUBU"], "redler/0/aylar": ["2026-12"], "d2/yeni_acilis": _YA198, "d2/arsiv_kapanis": _YA198,
+         "mz/satirlar/360/bakiye": -30000, "mz/satirlar/190/bakiye": 4000, "mz/satirlar/191/bakiye": 0, "mz/satirlar/391/bakiye": 0,
+         "mz/satirlar/120|C1/bakiye": 204000, "mz/satirlar/320|T1/bakiye": -48000}},
+  aciklama="Bakım 20 İ20-2 (a1): K+1 mahsubundan sonra Aralık azalışı + Ocak'a büyük alış — devir durur; adımlardan sonra devirli = devirsiz, yeni yılda Aralık artığı yok.")
+S("s198a1d-b20-ocak-mahsup-sonra-azalis-buyuk-alis-devirsiz", ["S-KDVB-1", "S-DKDUZ-1"],
+  _S198 + [o("alis_faturasi", "2027-01-20", id="A2", cari="T1", fatura_turu="gider", gider_turu="genel", M=40000, K=8000)] + _ADIM_K1 + [_MZ27],
+  {"A": {"redler": [], "mz/satirlar/360/bakiye": -30000, "mz/satirlar/190/bakiye": 4000, "mz/satirlar/191/bakiye": 0, "mz/satirlar/391/bakiye": 0,
+         "mz/satirlar/120|C1/bakiye": 204000, "mz/satirlar/320|T1/bakiye": -48000}},
+  aciklama="Bakım 20 İ20-2 (a1): s198a1'in devirsiz eşi (aynı adımlar, devir yok).")
+S("s198a2-b20-ocak-mahsup-sonra-azalis-kucuk-alis", ["S-KDVB-1", "S-DKDUZ-1", "S-DKSON-1", "İ16-1", "M8-4"],
+  _S198 + [o("alis_faturasi", "2027-01-20", id="A2", cari="T1", fatura_turu="gider", gider_turu="genel", M=10000, K=2000), _D1] + _ADIM_K1 + [_D2, _MZ27],
+  {"A": {"redler": ["DEVIR_KDV_MAHSUBU"], "redler/0/aylar": ["2026-12"], "d2/yeni_acilis": _YA198, "d2/arsiv_kapanis": _YA198,
+         "mz/satirlar/360/bakiye": -32000, "mz/satirlar/190/bakiye": 0, "mz/satirlar/191/bakiye": 0, "mz/satirlar/391/bakiye": 0,
+         "mz/satirlar/120|C1/bakiye": 204000, "mz/satirlar/320|T1/bakiye": -12000}},
+  aciklama="Bakım 20 İ20-2 (a2): s198a1'in küçük alışlı eşi (azalıştan küçük artış) — devir durur; adımlardan sonra Ocak ödenecek 20.")
+S("s198a2d-b20-ocak-mahsup-sonra-azalis-kucuk-alis-devirsiz", ["S-KDVB-1", "S-DKDUZ-1"],
+  _S198 + [o("alis_faturasi", "2027-01-20", id="A2", cari="T1", fatura_turu="gider", gider_turu="genel", M=10000, K=2000)] + _ADIM_K1 + [_MZ27],
+  {"A": {"redler": [], "mz/satirlar/360/bakiye": -32000, "mz/satirlar/190/bakiye": 0, "mz/satirlar/191/bakiye": 0, "mz/satirlar/391/bakiye": 0,
+         "mz/satirlar/120|C1/bakiye": 204000, "mz/satirlar/320|T1/bakiye": -12000}},
+  aciklama="Bakım 20 İ20-2 (a2): s198a2'nin devirsiz eşi.")
+
+# ------------------------------------------------------------------------------------------------ S199 — İ20-2 (1.2 S-KDVB-1 yolu (b)): Aralık azalışı Ocak mahsubundan ÖNCE
+# ELLE (b1): A1 iptal (Aralık mahsubundan sonra) → Aralık 191 −60; Ocak mahsubu H 40, İ 0 → 360 40 (Aralık artığını düşmez — M8-4; programın "Ocak'ta düşüldü / karşılandı" ölçümü kural değil)
+#   → d1 RET ["2026-12"] (girdinin "bugün devir geçiyor" beklentisi → A'da DURUR). Adımlar → Aralık 100, Ocak 40 → d2 geçer. 360 −340 (= girdinin devirsiz sayısı), 190 0, 191 / 391 0.
+#   (b2): Ocak mahsubundan sonra 01.01.2027 alış 100 + 20 (ay / yıl dönümü günü) → Ocak yeniden H 40, İ 20 → 360 +20 → 360 −320; 320|T1 −120.
+# Ders 59: karşılama istisnası (B181 — "K+1 mahsubu yazıldıysa K'nin eksi artığı durdurmaz") b1 / b2'de d1'i geçirir → kırmızı; adımlardan sonra da durduran kod (B187) d2'yi reddeder.
+_S199 = _K11 + _K12 + [o("iptal", kaynak="A1"), _F3, o("kdv_mahsup", ay="2027-01")]
+S("s199b1-b20-azalis-ocak-mahsubundan-once", ["S-KDVB-1", "S-DKSON-1", "İ16-1", "M8-4"], _S199 + [_D1] + _ADIM_K1 + [_D2, _MZ27],
+  {"A": {"redler": ["DEVIR_KDV_MAHSUBU"], "redler/0/aylar": ["2026-12"], "d2/yeni_acilis": _YA_IPTAL, "d2/arsiv_kapanis": _YA_IPTAL,
+         "mz/satirlar/360/bakiye": -34000, "mz/satirlar/190/bakiye": 0, "mz/satirlar/191/bakiye": 0, "mz/satirlar/391/bakiye": 0, "mz/satirlar/120|C1/bakiye": 204000}},
+  aciklama="Bakım 20 İ20-2 (b1): Aralık azalışını Ocak mahsubu 'karşılasa' da devir durur; adımlardan sonra devirli = devirsiz.")
+S("s199b1d-b20-azalis-ocak-mahsubundan-once-devirsiz", ["S-KDVB-1"], _S199 + _ADIM_K1 + [_MZ27],
+  {"A": {"redler": [], "mz/satirlar/360/bakiye": -34000, "mz/satirlar/190/bakiye": 0, "mz/satirlar/191/bakiye": 0, "mz/satirlar/391/bakiye": 0, "mz/satirlar/120|C1/bakiye": 204000}},
+  aciklama="Bakım 20 İ20-2 (b1): s199b1'in devirsiz eşi.")
+S("s199b2-b20-azalis-ocak-mahsubundan-once-gec-alis", ["S-KDVB-1", "S-DKSON-1", "İ16-1"],
+  _S199 + [o("alis_faturasi", "2027-01-01", id="A2", cari="T1", fatura_turu="gider", gider_turu="genel", M=10000, K=2000), _D1] + _ADIM_K1 + [_D2, _MZ27],
+  {"A": {"redler": ["DEVIR_KDV_MAHSUBU"], "redler/0/aylar": ["2026-12"], "d2/yeni_acilis": _YA_IPTAL,
+         "mz/satirlar/360/bakiye": -32000, "mz/satirlar/190/bakiye": 0, "mz/satirlar/191/bakiye": 0, "mz/satirlar/391/bakiye": 0, "mz/satirlar/320|T1/bakiye": -12000}},
+  aciklama="Bakım 20 İ20-2 (b2): s199b1 + Ocak mahsubundan sonra 01.01 tarihli alış — devir durur; adımlardan sonra Ocak ödenecek 20.")
+S("s199b2d-b20-azalis-ocak-mahsubundan-once-gec-alis-devirsiz", ["S-KDVB-1"],
+  _S199 + [o("alis_faturasi", "2027-01-01", id="A2", cari="T1", fatura_turu="gider", gider_turu="genel", M=10000, K=2000)] + _ADIM_K1 + [_MZ27],
+  {"A": {"redler": [], "mz/satirlar/360/bakiye": -32000, "mz/satirlar/190/bakiye": 0, "mz/satirlar/191/bakiye": 0, "mz/satirlar/391/bakiye": 0, "mz/satirlar/320|T1/bakiye": -12000}},
+  aciklama="Bakım 20 İ20-2 (b2): s199b2'nin devirsiz eşi.")
+
+# ------------------------------------------------------------------------------------------------ S200 — İ20-3 (1.3 S-O1K-1 = A): K−1 ayının azalışı K mahsuplarından SONRA
+# 2025: A0 gider 100 (2025 kârı 0 — kâhinin iki yıllık dosya sınırı, bakım 17), F0 100 + 20, A00 gider 50 + 10, Aralık 2025 mahsubu (H 20, İ 10 → 360 10). 2026: Kasım F1 1.000 + 200,
+# A1 200 + 40 (H 200, İ 40 → 360 160); Aralık F2 500 + 100, A2 300 + 60 (H 100, İ 60 → 360 40). SONRA A00 İPTAL → 2025-12 191 etiketi −10 (2025-12'nin etkin mahsubu var).
+# ELLE: d1 RET DEVIR_KDV_MAHSUBU, aylar ["2025-12"] (azalışın ayı — karar kaydı). Adımlar: Aralık 2026 mahsubu Geri Al → yeniden: H 100, İ 60 + 2025-12 artığı (−10) = 50, D 0 → 360 50
+#   (fiş B 191 10 / dönem 2025-12 satırını içerir; "azalış devredilen yılın son mahsubunda düşülür") → 2025-12 191 0 → d2 GEÇER, bilgi satırı YOK.
+#   K: 120|C1 120 + 1.200 + 600 = 1.920; 320|T1 −(100 + 240 + 360) = −700; 360 −(10 + 160 + 50) = −220; 590 −(1.500 − 500) = −1.000; 191 / 391 / 190 0 (açılışta dönem etiketli 191 yok).
+# Ders 59 — hangi yanlış kod geçerdi: K−1 ayını yalnız bilgi sayan eski İ16-2 (B185) d1'i geçirir (bilgi ["2025-12"]) → redler kırmızı; Aralık mahsubu artığı düşmeyen kod (B186) d2'yi de
+#   reddeder → redler kırmızı; artığı yeni yıla taşıyan (durdurmayan + düşmeyen) kod yeni açılışta 191 −10 ve 360 −210 verir → d2/yeni_acilis kırmızı. `aylar`'a yeniden yapılacak
+#   mahsubun ayını (2026-12) yazan okuma redler/0/aylar'da kırmızı (İ20-12: tek okuma azalışın ayı).
+_S200 = [o("alis_faturasi", "2025-12-01", id="A0", cari="T1", fatura_turu="gider", gider_turu="genel", M=10000, K=0),
+         o("satis_faturasi", "2025-12-10", id="F0", cari="C1", M=10000, K=2000),
+         o("alis_faturasi", "2025-12-11", id="A00", cari="T1", fatura_turu="gider", gider_turu="genel", M=5000, K=1000),
+         o("kdv_mahsup", ay="2025-12"),
+         o("satis_faturasi", "2026-11-10", id="F1", cari="C1", M=100000, K=20000),
+         o("alis_faturasi", "2026-11-12", id="A1", cari="T1", fatura_turu="gider", gider_turu="genel", M=20000, K=4000),
+         o("kdv_mahsup", ay="2026-11"),
+         o("satis_faturasi", "2026-12-05", id="F2", cari="C1", M=50000, K=10000),
+         o("alis_faturasi", "2026-12-06", id="A2", cari="T1", fatura_turu="gider", gider_turu="genel", M=30000, K=6000),
+         o("kdv_mahsup", ay="2026-12"),
+         o("iptal", kaynak="A00")]
+_YA200 = {"120|C1": 192000, "320|T1": -70000, "360": -22000, "590": -100000}
+S("s200-b20-onceki-yil-azalis-k-mahsuplarindan-sonra", ["S-O1K-1", "S-DKSON-1", "S-D4A8-2", "İ16-2", "V-01"],
+  _S200 + [_D1, o("kdv_mahsup_geri_al", ay="2026-12"), o("kdv_mahsup", ay="2026-12"), _D2],
+  {"A": {"redler": ["DEVIR_KDV_MAHSUBU"], "redler/0/aylar": ["2025-12"], "d2/yeni_acilis": _YA200, "d2/arsiv_kapanis": _YA200, "d2/bilgi": 0}},
+  aciklama="Bakım 20 İ20-3: önceki yılın mahsuplu ayında K mahsuplarından sonra İndirilecek KDV azalışı devri durdurur; K'nin Aralık mahsubu yeniden yapılınca düşülür, devir geçer.")
+S("s200d-b20-onceki-yil-azalis-devirsiz", ["S-O1K-1", "V-01"],
+  _S200 + [o("kdv_mahsup_geri_al", ay="2026-12"), o("kdv_mahsup", ay="2026-12"), MZ("mz", "2026-01-01", "2026-12-31")],
+  {"A": {"redler": [], "mz/satirlar/360/bakiye": -22000, "mz/satirlar/191/bakiye": 0, "mz/satirlar/391/bakiye": 0, "mz/satirlar/190/bakiye": 0,
+         "mz/satirlar/120|C1/bakiye": 192000, "mz/satirlar/320|T1/bakiye": -70000}},
+  aciklama="Bakım 20 İ20-3: s200'ün devirsiz eşi (K Aralık mahsubu yeniden — 2025-12 azalışı düşülür).")
+
+# ------------------------------------------------------------------------------------------------ S201 — İ20-1 (1.1 S-DKSON-1 = A, temel yol (d)): Ocak mahsubu YOK
+# (a) iptal eşi: A1 iptal (Aralık mahsubundan sonra) → Aralık 191 −60 → d1 RET ["2026-12"] (İ16-1 — bakım 19'da da RET). Geri Al → yeniden (360 100) → d2 geçer: _YA_IPTAL.
+# (b) ALIŞ İADESİ eşi (bakım 18'in İ18-6 SUS'lu kolu): 31.12.2026 alıştan iade R1 100 + 20 (A1'e bağlı; Aralık mahsubundan SONRA yazıldı; belge ayı Aralık) → Aralık 191 +60 − 60 − 20 = −20
+#   → d1 RET ["2026-12"]. Geri Al → yeniden: H 100, İ 60 − 20 = 40 → 360 60 → K 360 −260; 320|T1 −360 + 120 = −240; 590 −(1.500 − 300 + 100) = −1.300.
+# Ders 59: azaltan eşte SUS (B180 — bakım 18) (b)'de AssertionError → kırmızı; (a) AYIRMAZ (iptal kolu bakım 18'de de RET'ti). Adımlardan sonra da durduran kod (B187) d2'de kırmızı.
+#   Yeniden mahsupta iadeyi saymayan kod 360 −280 → kırmızı.
+S("s201a-b20-aralik-azalis-iptal", ["S-DKSON-1", "İ16-1", "R-03"], _K11 + _K12 + [o("iptal", kaynak="A1"), _D1, o("kdv_mahsup_geri_al", ay="2026-12"), o("kdv_mahsup", ay="2026-12"), _D2],
+  {"A": {"redler": ["DEVIR_KDV_MAHSUBU"], "redler/0/aylar": ["2026-12"], "d2/yeni_acilis": _YA_IPTAL, "d2/arsiv_kapanis": _YA_IPTAL}},
+  aciklama="Bakım 20 İ20-1: Aralık mahsubundan sonra Aralık alışı iptal — devir durur; Geri Al + yeniden mahsup sonrası devir geçer.")
+_YA201B = {"120|C1": 180000, "320|T1": -24000, "360": -26000, "590": -130000}
+S("s201b-b20-aralik-azalis-alis-iadesi", ["S-DKSON-1", "İ16-1", "İ18-6", "R-03", "F-09"],
+  _K11 + _K12 + [o("alis_iade_faturasi", "2026-12-31", id="R1", cari="T1", fatura_turu="gider", M=10000, K=2000, asil_fatura="A1"), _D1,
+                 o("kdv_mahsup_geri_al", ay="2026-12"), o("kdv_mahsup", ay="2026-12"), _D2],
+  {"A": {"redler": ["DEVIR_KDV_MAHSUBU"], "redler/0/aylar": ["2026-12"], "d2/yeni_acilis": _YA201B, "d2/arsiv_kapanis": _YA201B}},
+  aciklama="Bakım 20 İ20-1: Aralık mahsubundan sonra 31.12 alış iadesi (bakım 18'de SUS) — devir durur; adımlardan sonra devirli = devirsiz.")
+
+# ------------------------------------------------------------------------------------------------ S202 — İ20-1 / İ20-3 karşı örnekler (e)
+# (e1) ARTIŞ: Aralık mahsubundan sonra 31.12 alış 100 + 20 (İndirilecek ARTAR, 191 Aralık +20) → d1 RET ["2026-12"] (S-DKD2-2 = A — bugünkü gibi; s188 Hesaplanan artışı); adımlar → H 100, İ 80
+#   → 360 20 → K 360 −220, 320|T1 −360 − 120 = −480, 590 −(1.500 − 300 − 100) = −1.100.
+# (e2) azalış mahsuptan ÖNCE: A1 iptal, SONRA Aralık mahsubu (H 100, İ 0 → 360 100) → devir GEÇER, ret yok; _YA_IPTAL.
+# (e3) mahsupsuz önceki yıl ayı (İ16-2 — DEĞİŞMEZ): 2025-12 F0 100 + 20 ve A0 gider 100, mahsup YOK → devir geçer, bilgi ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS ["2025-12"];
+#   açılışta 391 −20 dönem etiketli (N-13, M8-3).
+# (e4) önceki yılın mahsuplu ayında azalış K'nin Aralık mahsubundan ÖNCE: s200'ün 2025'i; A00 iptal 2026 Kasım mahsubundan önce → Kasım mahsubu (Aralık değil) 2025-12 artığını DÜŞMEZ (V-01 /
+#   M8-2); Aralık mahsubu düşer: H 100, İ 60 − 10 = 50 → 360 50 → devir GEÇER, ret yok, bilgi yok; K 360 −220 (s200 ile aynı son durum, adımsız).
+# Ders 59: (e2) "azalışı mahsuptan önce de durduran" (her iptali sayan) kod redler kırmızı; (e3) "K−1'in mahsupsuz ayını da durduran" (B170) redler kırmızı; (e4) Aralık mahsubunun düşmesini
+#   yalnız Geri Al'dan sonraki yeniden mahsuba bağlayan kod 2025-12 −10'u açılışa taşır / devri durdurur → kırmızı; "K−1 artığını her K mahsubu düşer" okuması (Kasım düşer) burada yıl
+#   sonunda AYNI sayıyı verir — AYIRAMAZ (aylık 360 dağılımı mizanda görünmez; bilerek).
+S("s202e1-b20-aralik-artis", ["S-DKD2-2", "İ16-1"],
+  _K11 + _K12 + [o("alis_faturasi", "2026-12-31", id="A3", cari="T1", fatura_turu="gider", gider_turu="genel", M=10000, K=2000), _D1,
+                 o("kdv_mahsup_geri_al", ay="2026-12"), o("kdv_mahsup", ay="2026-12"), _D2],
+  {"A": {"redler": ["DEVIR_KDV_MAHSUBU"], "redler/0/aylar": ["2026-12"], "d2/yeni_acilis": {"120|C1": 180000, "320|T1": -48000, "360": -22000, "590": -110000}}},
+  aciklama="Bakım 20 İ20-1 karşı örnek: mahsuptan sonra İndirilecek ARTIŞI devri durdurur (S-DKD2-2 = A, bugünkü gibi).")
+S("s202e2-b20-azalis-mahsuptan-once", ["S-DKSON-1", "İ16-1"],
+  _K11 + _K12[:2] + [o("iptal", kaynak="A1"), o("kdv_mahsup", ay="2026-12"), _D1],
+  {"A": {"redler": [], "d1/yeni_acilis": _YA_IPTAL}},
+  aciklama="Bakım 20 İ20-1 karşı örnek: azalış mahsuptan ÖNCE — devir durmaz.")
+S("s202e3-b20-mahsupsuz-onceki-yil-bilgi", ["S-D4A8-2", "İ16-2"],
+  [o("alis_faturasi", "2025-12-01", id="A0", cari="T1", fatura_turu="gider", gider_turu="genel", M=10000, K=0),
+   o("satis_faturasi", "2025-12-10", id="F0", cari="C1", M=10000, K=2000)] + _K11 + _K12 + [_D1],
+  {"A": {"redler": [], "d1/bilgi/0/kod": "ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS", "d1/bilgi/0/aylar": ["2025-12"],
+         "d1/yeni_acilis": {"120|C1": 192000, "320|T1": -46000, "391": -2000, "360": -24000, "590": -120000}}},
+  aciklama="Bakım 20 İ20-3 karşı örnek: mahsupsuz önceki yıl ayı devri durdurmaz — bilgi (İ16-2 aynen).")
+S("s202e4-b20-onceki-yil-azalis-k-mahsuplarindan-once", ["S-O1K-1", "V-01", "M8-2"],
+  _S200[:4] + [o("iptal", kaynak="A00")] + _S200[4:10] + [_D1],
+  {"A": {"redler": [], "d1/yeni_acilis": _YA200, "d1/bilgi": 0}},
+  aciklama="Bakım 20 İ20-3 karşı örnek: önceki yılın mahsuplu ayındaki azalış K'nin Aralık mahsubundan önce — Aralık mahsubunda düşülür, devir geçer.")
+
+# ------------------------------------------------------------------------------------------------ S203 — İ20-5 (2 S-BRLD-1 = A): K'de açık ALIŞTAN İADE kaleminin günü belge günü
+# ELLE (kararın verisi; KDV 0 — KDV ayı devri durdurmasın): A1 alış 1.000 (01.12), 02.12 havale 1.000 A1'e bağlı (kapalı); 16.12 alıştan iade R1 120 A1'e bağlı → A1'in kendi açığı 0, 120 bağsız
+#   fazla, T1'de açık borç yok → açık İADE kalemi (borç yönlü: tedarikçi bize 120 borçlu; vade = belge günü 16.12 — S1 A). Devir açık kalemi `iade:R1` belge_tarihi 2026-12-16, vade 2026-12-16;
+#   320|T1 +120. 05.01.2027 (rapor günü): açık kalemler [iade:R1 120, 16.12], gecikmiş 120 (vade 16.12 < 05.01); devirli = devirsiz.
+# Ders 59 — hangi yanlış kod geçerdi: açık iade kaleminin gününü devir günü / rapor günü yazan kod (B189) belge_tarihi ve ak/0/tarih'te 2027-01-01 / 2027-01-05 → kırmızı; iade kalemini net satıra
+#   katan kod (B179) k "devir_net:T1" → kırmızı; vadesini rapor gününe düşüren okuma gecikmişi 0 verir → kırmızı.
+_S203 = [o("banka_acilis", "2026-01-01", banka="B1", tutar=500000),
+         o("alis_faturasi", "2026-12-01", id="A1", cari="T1", fatura_turu="gider", gider_turu="genel", M=100000, K=0),
+         o("odeme", "2026-12-02", cari="T1", yol="havale", banka="B1", tutar=100000, fatura="A1"),
+         o("alis_iade_faturasi", "2026-12-16", id="R1", cari="T1", fatura_turu="gider", M=12000, K=0, asil_fatura="A1")]
+_R203 = [R("ak", "acik_kalemler", cari="T1", tarih="2027-01-05"), R("g", "gecikmis", cari="T1", tarih="2027-01-05")]
+_E203 = {"ak": [{"k": "iade:R1", "tur": "iade", "kalan": 12000, "vade": "2026-12-16", "tarih": "2026-12-16"}], "g/gecikmis": 12000}
+S("s203a-b20-acik-alis-iadesi-belge-gunu-devirli", ["S-BRLD-1", "İ16-15", "İ17-7", "EK-1 M2"], _S203 + [o("devir", K="2026-12-31", bugun="2027-01-05", ad="devir")] + _R203,
+  {"A": dict(_E203, **{"redler": [], "devir/acilis/acik_kalemler": [{"cari": "T1", "k": "iade:R1", "tur": "iade", "kalan": 12000, "vade": "2026-12-16", "belge_tarihi": "2026-12-16"}],
+                       "devir/yeni_acilis/320|T1": 12000})},
+  aciklama="Bakım 20 İ20-5: K'de açık alıştan iade belgesi devirde kendi belge günüyle açık kalem; devirli = devirsiz.")
+S("s203b-b20-acik-alis-iadesi-belge-gunu-devirsiz", ["S-BRLD-1"], _S203 + _R203, {"A": dict(_E203, redler=[])},
+  aciklama="Bakım 20 İ20-5: s203a'nın devirsiz eşi.")
+
+# ------------------------------------------------------------------------------------------------ S204 — İ20-6 (2 S-BRLD-2 = A): şüpheli devir satırı KALEM KALEM
+# ELLE (kararın verisi): F1 1.000 (20.08, vade 20.08), F2 1.000 (20.11, vade 20.11); 01.12 Şüpheliye Al 1.500 → M13 (EK-1 M13 A: M1 (a) sırası — vadesi ilk gelen önce): F1 1.000 tamamı + F2 500
+#   şüpheli kuyruğuna; CH'de F2 500. Devir: şüpheli kalemleri [F1 1.000 (20.08), F2 500 (20.11)] (toplam 1.500 = şüpheli tutarı), CH açık kalemi F2 500 (20.11); 128|C1 1.500, 120|C1 500.
+#   05.01.2027: gecikmiş 500 (F2), şüpheli 1.500; devirli = devirsiz.
+# Ders 59 — hangi yanlış kod geçerdi: tek satırlı şüpheli devri (en eski kalemin günüyle; B188) kalemler/1 yok → kırmızı; orantılı dağılım (750 / 750) ve en yeni önce (F2 1.000 + F1 500)
+#   kalemler kalanlarında kırmızı; şüpheliyi CH açık kalemi olarak da taşıyan kod (M13 B) 120|C1 2.000 → kırmızı.
+_S204 = [o("satis_faturasi", "2026-08-20", id="F1", cari="C1", M=100000, K=0, vade="2026-08-20"),
+         o("satis_faturasi", "2026-11-20", id="F2", cari="C1", M=100000, K=0, vade="2026-11-20"),
+         o("supheliye_al", "2026-12-01", id="S1", cari="C1", tutar=150000)]
+_R204 = [R("g", "gecikmis", cari="C1", tarih="2027-01-05")]
+S("s204a-b20-supheli-kalem-kalem-devirli", ["S-BRLD-2", "M13", "N-12", "J-01"], _S204 + [o("devir", K="2026-12-31", bugun="2027-01-05", ad="devir")] + _R204,
+  {"A": {"redler": [], "g/gecikmis": 50000, "g/supheli": 150000,
+         "devir/acilis/supheli/C1/tutar": 150000,
+         "devir/acilis/supheli/C1/kalemler": [{"k": "fatura:F1", "kalan": 100000, "vade": "2026-08-20", "tarih": "2026-08-20"},
+                                             {"k": "fatura:F2", "kalan": 50000, "vade": "2026-11-20", "tarih": "2026-11-20"}],
+         "devir/acilis/acik_kalemler": [{"cari": "C1", "k": "fatura:F2", "tur": "fatura", "kalan": 50000, "vade": "2026-11-20", "belge_tarihi": "2026-11-20"}],
+         "devir/yeni_acilis/120|C1": 50000, "devir/yeni_acilis/128|C1": 150000}},
+  aciklama="Bakım 20 İ20-6: şüpheli kısım devirde kalem kalem (her kalem kendi belge günü ve tutarıyla; dağılım vadesi ilk gelenden).")
+S("s204b-b20-supheli-kalem-kalem-devirsiz", ["S-BRLD-2", "M13"], _S204 + _R204, {"A": {"redler": [], "g/gecikmis": 50000, "g/supheli": 150000}},
+  aciklama="Bakım 20 İ20-6: s204a'nın devirsiz eşi.")

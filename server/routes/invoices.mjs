@@ -29,7 +29,7 @@ import { invoicePdf } from "../lib/invoice-pdf.mjs";
 import { jpegInfo } from "../lib/pdf-write.mjs";
 import { CURRENCIES, EXEMPTIONS, EXPENSES, INVOICE_KINDS, InvoiceInputError, SCENARIOS, STOPPAGE_DEFAULT, VAT_RATES, WITHHOLDING, amountInWords, cents, computeInvoice, exclusiveParts, lineAccount, priceForNetFee, toTry, typeCode } from "../lib/invoice-math.mjs";
 import { PAY_STATES, settleInvoices } from "../lib/invoice-settle.mjs";
-import { CLOSER_MODES, bondLockOf, buildObligations, devirSideOf } from "../lib/obligation-queue.mjs";
+import { CLOSER_MODES, bondLockOf, buildObligations, devirSideOf, lockChainOf } from "../lib/obligation-queue.mjs";
 import { planInLabel, planItemNumbers } from "../lib/plan-item-no.mjs";
 import { createObligationInput, lockPrintOf } from "../lib/obligation-input.mjs";
 import { editCutsOf } from "../lib/cover-scope.mjs";
@@ -2712,26 +2712,101 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     }
     return out;
   }
-  function relockOwnCards(user = null, { log = null, note = "Dönem Kilidi değişti", logText = "Dönem Kilidi değişti: kilit altında yazılmış iadenin taksit kartları yeniden kuruldu" } = {}) {
+  // 2.5.3 P0 (B 268 — S-HIZ-K8-1 = B, BM-SORU-43, BM-HIZ-K8-1; ders 47): kilit değişiminde YALNIZ durumu değişen kartlar, açılışta kilit değişmediyse HİÇBİR kart yeniden kurulur. PARA SONUCU AYNEN
+  // (2.5.2'nin baştan kurmasıyla birebir — test/p0-kilit-artimli-253.test.mjs). Dayanak (koddan): kartın hedefi (ownTarget) kapamanın durumundan (settledFor — lib/invoice-settle.mjs Dönem Kilidi'ni
+  // OKUMAZ) ve faturanın KURALINA GİREN işaretli iadeleri kümesinden (lockKeptReturns — iadenin günü, asıl faturanın günü, bondLockOf zinciri) oluşur; kilit yalnız bu kümeyi değiştirebilir.
+  // DURUM İŞARETİ: kartların EN SON hangi kilit zincirine göre kurulduğu (bondLockOf'un etkin zinciri — günler, artan) ayarlarda `invoices.relockBond` = { v: 1, chain } (veri tabanının içinde;
+  // yedekle birlikte taşınır; göç yok). İşaret kart yeniden kurmayla AYNI veri tabanı işleminde yazılır (yarıda kesilen değişim hiçbir şey yazmaz; açılış eski işaretle farkı yeniden bulur).
+  // Seçim (tek geçiş, toplu SQL; O(işaretli iade) bellek + O(değişen kart) kart işi): işaretli her iadenin kurala girişi eski zincirlerle (işaret + kilidin bu değişimden önceki hâli) ve
+  // güncel zincirle hesaplanır; girişi farklı olan iadenin faturası seçilir. Ayrıca: kuralına giren ve kesim kaydı (ownCutItems) taşıyan iadenin faturası (2.5.2 her kurmada kaydı geri yazıp
+  // siliyordu — aynı), ve bu geçişte kartı YAZILAN faturanın carisindeki SONRAKİ adaylar (kapama durumu o cariler için değişti — 2.5.2'nin sırası rowid; repairOwnCards'ın dirty kuralı).
+  // İşaret yoksa (2.5.2'den gelen ilk açılış, bozuk değer) ya da full: true (test kapısı — baştan kurma) 2.5.2'nin yolu: bütün adaylar. Seçilen kartta iş 2.5.2'yle AYNI (ownCard + kayıt).
+  // Dönüş: { touched, rebuilt (yeniden kurulan aday sayısı), candidates, mode: "tam" | "artimli" }.
+  const RELOCK_KEY = "invoices.relockBond";
+  const LOCK_DAY = /^\d{4}-\d{2}-\d{2}$/;
+  const lockDayOf = value => (LOCK_DAY.test(String(value || "")) ? String(value) : "");
+  // bondLockNow ile AYNI zincir (izdeki zincir + verilen güncel gün); gün boşsa kilit yok.
+  const bondChainOf = day => (day ? lockChainOf([...(lockResolver().chain || []), day]) : []);
+  const bondOfChain = chain => (chain.length ? bondLockOf({ lockAt: Object.assign(() => "", { chain: chain.slice(0, -1) }), lockNow: chain[chain.length - 1] }) : () => "");
+  const relockMarkOf = chain => JSON.stringify({ v: 1, chain });
+  function relockStored() {
+    let raw = null;
+    try {
+      raw = store.get("SELECT value FROM settings WHERE key = ?", RELOCK_KEY)?.value ?? null;
+    } catch {
+      raw = null;
+    }
+    if (raw === null) return { raw: null, chain: null };
+    try {
+      const value = JSON.parse(raw);
+      if (value?.v === 1 && Array.isArray(value.chain) && value.chain.every(day => LOCK_DAY.test(String(day)))) return { raw, chain: value.chain.map(String) };
+    } catch {
+      // bozuk değer: baştan kurulur
+    }
+    return { raw, chain: null };
+  }
+  function relockPick(rows, bonds, bondNow) {
+    const planOf = new Map(rows.map(row => [row.id, row.planId]));
+    const pick = new Set();
+    const marked = store.all(`SELECT r.id, r.original_id AS originalId, r.issue_date AS date, o.issue_date AS originalDay, r.payment_json AS j FROM invoices r JOIN invoices o ON o.id = r.original_id
+      WHERE r.kind = 'sale_return' AND r.status = 'issued' AND (CASE WHEN json_valid(r.payment_json) THEN json_type(r.payment_json, '$.${LOCK_AWARE}') END) = 'true'`);
+    for (const ret of marked) {
+      if (!planOf.has(ret.originalId) || pick.has(ret.originalId)) continue;
+      const day = String(ret.originalDay || "");
+      const now = underLock(bondNow, day, ret.date);
+      if (bonds.some(bond => underLock(bond, day, ret.date) !== now)) pick.add(ret.originalId);
+      else if (now && String(ret.j || "").includes("ownCutItems") && ownCutsOf(ret.j, planOf.get(ret.originalId))) pick.add(ret.originalId);
+    }
+    return pick;
+  }
+  function relockOwnCards(user = null, { log = null, note = "Dönem Kilidi değişti", logText = "Dönem Kilidi değişti: kilit altında yazılmış iadenin taksit kartları yeniden kuruldu", previous = undefined, full = false } = {}) {
     const p = plans();
-    if (!p?.shrinkPlan || !p.leftOf) return { touched: [] };
+    if (!p?.shrinkPlan || !p.leftOf) return { touched: [], rebuilt: 0, candidates: 0, mode: "yok" };
     const actor = user || { id: "system", role: "admin", display_name: "Dönem Kilidi" };
-    const rows = store.all(`SELECT DISTINCT i.id, i.plan_id AS planId, i.payment_json AS paymentJson FROM invoices i
+    let nowDay = "";
+    try {
+      nowDay = lockDayOf(store.get("SELECT value FROM settings WHERE key = 'ledger.lockedUntil'")?.value);
+    } catch {
+      nowDay = "";
+    }
+    const nowChain = bondChainOf(nowDay);
+    const mark = relockMarkOf(nowChain);
+    const stored = relockStored();
+    const rows = store.all(`SELECT DISTINCT i.id, i.plan_id AS planId, i.payment_json AS paymentJson, i.account_id AS accountId, i.rowid AS rid FROM invoices i
       JOIN invoices r ON r.original_id = i.id AND r.kind = 'sale_return' AND r.status = 'issued'
         AND (CASE WHEN json_valid(r.payment_json) THEN json_type(r.payment_json, '$.${LOCK_AWARE}') END) = 'true'
       JOIN plans pl ON pl.id = i.plan_id AND pl.deleted_at IS NULL
       WHERE i.status = 'issued' AND i.plan_id <> '' ORDER BY i.rowid`);
-    if (!rows.length) return { touched: [] };
+    const incremental = !full && stored.chain !== null;
+    let pick = null;
+    if (rows.length && incremental) {
+      const bonds = [bondOfChain(stored.chain)];
+      if (previous !== undefined) bonds.push(bondOfChain(bondChainOf(lockDayOf(previous))));
+      pick = relockPick(rows, bonds, bondOfChain(nowChain));
+    }
+    const keepMark = () => {
+      if (stored.raw !== mark) store.setSetting(RELOCK_KEY, mark);
+    };
     const touched = { plans: new Set() };
+    let rebuilt = 0;
+    const mode = incremental ? "artimli" : "tam";
+    if (!rows.length || (pick && !pick.size)) {
+      if (stored.raw !== mark) store.tx(keepMark);
+      return { touched: [], rebuilt, candidates: rows.length, mode };
+    }
     store.tx(() => {
+      const dirty = new Set();
       for (const row of rows) {
+        if (pick && !pick.has(row.id) && !dirty.has(row.accountId)) continue;
+        rebuilt += 1;
+        const mine = { plans: new Set() };
         const marked = store.all("SELECT id, payment_json AS j FROM invoices WHERE kind = 'sale_return' AND status = 'issued' AND original_id = ? ORDER BY rowid", row.id).filter(ret => lockAwareOf(ret.j));
         const inRule = lockKeptReturns(row.id);
         const back = marked.filter(ret => inRule.has(ret.id) && ownCutsOf(ret.j, row.planId));
         const takers = marked.filter(ret => !inRule.has(ret.id) && !ownCutsOf(ret.j, row.planId));
         const restore = back.length ? back.flatMap(ret => ownCutsOf(ret.j, row.planId)) : null;
         const cutLog = [];
-        ownCard(actor, row, touched, note, { log: cutLog, restore });
+        ownCard(actor, row, mine, note, { log: cutLog, restore });
         if (cutLog.length && takers.length) {
           const state = coverState(row.id);
           const caps = new Map(state ? keptParts(state, takers.map(ret => ret.id)).map(part => [part.id, roundMoney(part.closed + part.over)]) : []);
@@ -2741,10 +2816,18 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
           });
         }
         for (const ret of back) putOwnCuts(ret.id, row.planId, null);
+        for (const planId of mine.plans) {
+          touched.plans.add(planId);
+          // Kartı yazılan planın carisi ve planı taşıyan faturaların carileri: sonraki adayların kapama durumu değişmiş olabilir (2.5.2 onları bu durumla kurardı).
+          if (!pick) continue;
+          dirty.add(store.get("SELECT account_id AS accountId FROM plans WHERE id = ?", planId)?.accountId || "");
+          for (const owner of store.all("SELECT DISTINCT account_id AS accountId FROM invoices WHERE plan_id = ?", planId)) dirty.add(owner.accountId || "");
+        }
       }
+      keepMark();
     });
     if (touched.plans.size) log?.info?.(logText, { plans: touched.plans.size });
-    return { touched: [...touched.plans] };
+    return { touched: [...touched.plans], rebuilt, candidates: rows.length, mode };
   }
   function retarget(user, pre, touched, note, returnId, { lockMark = null } = {}) {
     if (!pre) return;

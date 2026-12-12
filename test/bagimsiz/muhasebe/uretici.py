@@ -42,6 +42,10 @@ KD3_TOHUMLAR = (13,)   # tohum 10 tarih sırasında geçersiz Değersiz Yaz (SUP
 # SONRA Ocak satışı + Mahsup Et (alış ↔ yeni satış) — devirli dosyada kilitli kapanmış alışın kesilen kısmı (İ16-13, M2); `devirsiz()` kilidi K sonrası ilk kaydın önüne koyar →
 # eşte de Mahsup Et K kilidi altında yazılır. Ana akışın tohumları (1–3, 7, 4, 9, 13) DEĞİŞMEZ.
 B16_TOHUMLAR = (19,)   # tohum 17: ana akışta "kuyruk yakınsamadı" (C4; eklerden bağımsız — README K-D SONRAYA 1 sınıfı), 18 / 21 SUPHELI_YOK — 19
+# Kâhin bakımı 20 / K-D 8 (README İ20-1, İ20-9 §7): B20 tohumları (yalnız BakimB20'de, düşük yoğunluk) rastgele sayı TÜKETMEYEN eklerle: K ayının (Aralık) alışı Aralık KDV
+# mahsubundan SONRA iptal edilir (mahsup fişinin 191 satırı kalır → Aralık 191 etiketi eksi — İ16-1 / İ20-1 devri durdurur); devirden önce kullanıcının adımları: Aralık mahsubu
+# Geri Al → yeniden mahsup (S4 A). Olaylar GERİYE TARİHLİ GİRİŞ sınıfında yerinde kalır (tarih_sirasi). `adimsiz=True` adımları koymaz (öz test: devir DURUR). Ana akışın tohumları DEĞİŞMEZ.
+B20_TOHUMLAR = (23, 29)
 
 # Kâhin bakımı 4 (S21 A, README Y19–Y23): resmî tatil takvimi model.py'de (2429; tatil_turu). Sabit tam gün tatile düşen valör artık SERBEST (model sonraki
 # iş gününe kaydırır; bakım 3'ün kaçınması kalktı). BELİRSİZ günlerden (doğrulanmamış dinî bayram penceresi, arife dahil) kaçınma sürer: kâhin orada kural
@@ -436,6 +440,17 @@ class Uretici:
         self.ekle("alis_faturasi", f"{yil}-12-10", id="B16A1", cari="C8", fatura_turu="gider", gider_turu="genel", M=15000, K=0, vade=f"{yil + 1}-03-31")
         self.ekle("kdv_sirayla_mahsup", bugun=f"{yil + 1}-01-01")
 
+    def b20_alis(self, yil):
+        """Bakım 20 (README İ20-1): Aralık alışı (KDV'li; Aralık mahsubundan ÖNCE — tarih sırasıyla ay sonu mahsubunun önünde). Rastgele sayı tüketmez."""
+        self.ekle("alis_faturasi", f"{yil}-12-10", id="B20A1", cari="T2", fatura_turu="gider", gider_turu="genel", M=30000, K=6000)
+
+    def b20_iptal_ve_adimlar(self, yil, adimsiz=False):
+        """Bakım 20 (README İ20-1): Aralık mahsubundan SONRA B20A1 iptal (GERİYE TARİHLİ GİRİŞ — yerinde); adımlar: Aralık Geri Al → yeniden mahsup. Rastgele sayı tüketmez."""
+        self.ekle("iptal", kaynak="B20A1", geriye_tarihli=True)
+        if not adimsiz:
+            self.ekle("kdv_mahsup_geri_al", ay=f"{yil}-12", geriye_tarihli=True)
+            self.ekle("kdv_mahsup", ay=f"{yil}-12", geriye_tarihli=True)
+
     def b16_ekleri_k_sonrasi(self, yil):
         """Bakım 16 (README İ16-13): devirden SONRA C8'e Ocak satışı + Mahsup Et (K'de kapanmış alış ↔ yeni satış). Rastgele sayı tüketmez."""
         self.ekle("satis_faturasi", f"{yil + 1}-01-25", id="B16S2", cari="C8", M=30000, K=0, vade=f"{yil + 1}-02-05")
@@ -537,13 +552,15 @@ class Uretici:
             g = sonraki
 
 
-def uret(tohum, yil=2026, yogunluk=3):
+def uret(tohum, yil=2026, yogunluk=3, adimsiz=False):
     u = Uretici(tohum, yil, yogunluk)
     K = f"{yil}-12-31"
     u.acilislar(f"{yil}-01-01")
     u.gunler(f"{yil}-01-02", f"{yil}-06-30")
     u.supheli_akisi(f"{yil}-07-01", f"{yil}-08-15", f"{yil}-11-20")
     u.gunler(f"{yil}-07-01", K)
+    if tohum in B20_TOHUMLAR:
+        u.b20_alis(yil)                                         # kâhin bakımı 20 (İ20-1)
     if tohum in EKLI_TOHUMLAR:
         u.devir_ekleri(yil)                                     # kâhin bakımı K-D
     if tohum in KD2_TOHUMLAR:
@@ -552,6 +569,8 @@ def uret(tohum, yil=2026, yogunluk=3):
         u.kd3_ekleri(yil)                                       # kâhin bakımı K-D 3 (S-T2-1 / S-T5-1)
     if tohum in B16_TOHUMLAR:
         u.b16_ekleri_k_oncesi(yil)                              # kâhin bakımı 16 (İ16-3, İ16-13)
+    if tohum in B20_TOHUMLAR:
+        u.b20_iptal_ve_adimlar(yil, adimsiz)                    # kâhin bakımı 20 (İ20-1): mahsuptan sonra iptal (+ Geri Al → yeniden mahsup)
     u.gunler(f"{yil + 1}-01-01", f"{yil + 1}-01-20")           # K sonrası, devirden önce girilen Ocak kayıtları
     u.s11_karsiliksiz(K, f"{yil + 1}-01-20")                    # kâhin bakımı 3: kilitli dönemin evrakı kilitten sonra karşılıksız (S11)
     rap = [

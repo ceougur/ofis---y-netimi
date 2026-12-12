@@ -1,0 +1,32 @@
+{
+  "ad": "p0-tam-ist",
+  "komut": "node --test test/p0-kilit-artimli-253.test.mjs",
+  "commit": "8d22eefd34cccf22862567ba72cdba6fd4307048",
+  "dal": "worktree-agent-af351fabe0023d587",
+  "kirli": 0,
+  "izlenmeyen": 13,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T04:50:50.621Z",
+  "sure_sn": 50.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 4,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/p0-tam-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-af351fabe0023d587",
+  "ham_cikti_sha256": "33540668631e14cf28c9d7a3f49d7ef8c05e779f530528b0ed44483ccc3e98f0",
+  "ham_cikti_bayt": 21101
+}

@@ -1,0 +1,32 @@
+{
+  "ad": "kb1-oz2-utc",
+  "komut": "python3 -I -B test/bagimsiz/cari/oz-test.py",
+  "commit": "a6ee38ba46d1387f114e7ed808a190fcc587de22",
+  "dal": "worktree-agent-af506df67dffe97d9",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T05:22:37.845Z",
+  "sure_sn": 490.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 21126,
+    "gecen": 21126,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb1/kanit/2026-12-12/kb1-oz2-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-af506df67dffe97d9",
+  "ham_cikti_sha256": "2db95de42252af6afb060c2ab6adf78dc36d73f1a71b6b4e7c80ec34806a63e4",
+  "ham_cikti_bayt": 66542
+}

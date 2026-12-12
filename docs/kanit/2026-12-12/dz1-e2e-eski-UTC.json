@@ -1,0 +1,43 @@
+{
+  "ad": "dz1-e2e-eski-UTC",
+  "komut": "node test/e2e/senaryo-p3a-devir-253.mjs",
+  "commit": "60392b2b978b0b495dc67eb6871b1061487ca89b",
+  "dal": "worktree-agent-adf82bf02bda3cce4",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T06:06:08.177Z",
+  "sure_sn": 30.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 29,
+    "gecen": 27,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "'Denetim Tamam' görünürken eski 'Devir Denetimi Tutmadı' nedeni hiç görünmez (Denetim Tamam çizimi 2, eski nedenle birlikte 1; görülen: “Devri Durduran Neden1Uyarı3Dönem Net Kârı (Zararı)1.750,00 TLNot590 / 591 vergi öncesi dönem sonucud”)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Geri Al: yedeği alan kişi görünür (“12.12.2026 06:00 — Devir Öncesi Yedek (2026)” = “12.12.2026 06:00 — Devir Öncesi Yedek (2026) · ?”)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/dz1/kanit/2026-12-12/dz1-e2e-eski-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-adf82bf02bda3cce4",
+  "ham_cikti_sha256": "e42317f56375066a796b3fc6f860d5e6fd468fd51bb7e1edf4de3cba27416618",
+  "ham_cikti_bayt": 5366
+}

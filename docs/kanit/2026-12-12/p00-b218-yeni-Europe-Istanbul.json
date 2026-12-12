@@ -1,0 +1,32 @@
+{
+  "ad": "p00-b218-yeni-Europe-Istanbul",
+  "komut": "node --test test/komsu-listesi-253.test.mjs",
+  "commit": "e19e6420c98968503a435d2a1917d1a3dbf9e487",
+  "dal": "worktree-agent-a105f2259e5215396",
+  "kirli": 6,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T04:57:25.046Z",
+  "sure_sn": 0.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 4,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p00/kanit-ham/2026-12-12/p00-b218-yeni-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a105f2259e5215396",
+  "ham_cikti_sha256": "a631b5f3cf17585d565ce08955c7b53899324788b6caf2322a4f3f142e0ceedb",
+  "ham_cikti_bayt": 1350
+}

@@ -1,0 +1,167 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k41-02-c5c-s-fark251-1-kart-tahsilati-silinir-02-02",
+ "bugun": "2027-02-02",
+ "aciklama": "2.5.3 bakım 41 (KARARLAR §53 Y41-1 (c), Y41-2 (a) / (c) / (ç); S-FARK251-1 tetikleyici (1) — kart tahsilatının silinmesi; DİL EKİ `kart_tahsilat {fatura}` + `kart_tahsilat_sil`): Kurgu (girdi SENARYO AİLESİ): F 01.12.2026 900 (3 adet × 300, 'Bu Satışı Taksitlendir'; t1 01.02, t2 01.03, t3 01.04.2027); Dönem Kilidi 31.12.2026; iade F'ye bağlı; 'eski borç' D 01.11.2026 açık hesap satış faturası. Beklenenler ELLE (KARARLAR §53 'Elle sayılar'), kâhin koşulmadan. SA (iadeden ÖNCE yazılmış tahsilat silinir): 05.01 F'nin kendi kartına kart tahsilatı 300 (> L bağ; t1'in L açığı 300 → t1), 10.01 iade → o anda t1 kapalı → kayıt t2; 20.01 tahsilat silinir (Kasa −300) → t1 açık, t2 iadeyle kapalı, t3 açık: bakiye 900 − 300 = 600, gecikmiş 300 (t1), F açık 600. SB (iadeden SONRA yazılmış tahsilat silinir): 10.01 iade → t1 (kayıt), 20.01 kart tahsilatı 300 → t2, 25.01 silinir → açık t2 + t3: bakiye 600, gecikmiş 0 (t2 vadesi 01.03), F açık 600. SC (sıra — kayıtlı iade tahsilattan önce): D 1.000; 10.01 iade → t1 (kayıt); 20.01 kart tahsilatı 300 → t2 (t1 iadenin) → açık D 1.000 + t3 300: bakiye 1.000 + 900 − 300 − 300 = 1.300, gecikmiş 1.000, F açık 300. Kasa: SA 0, SB 0, SC 300 → 300. Ders 59 — hangi yanlış kod geçerdi: silinince kaydı en eski açığa kaydıran (472) SA'da iade t1'e → gecikmiş 0 → kırmızı; tahsilatı kayıtlı iadeden ÖNCE dağıtan (481) SC'de tahsilat t1'i alır, iadenin 300'ü bağsız kalıp D'yi kapatır → gecikmiş 700, F açık 600 → kırmızı; kendi kart hedefini yok sayan (474) SC'de tahsilat bağsız → D 700 → kırmızı. SB yalnız tetikleyicinin kendisi (kayıt korunur; ayırt etmez — bkz. rapor DERS 59 TABLOSU).",
+ "dayanak": "KARARLAR §53 Y41-1 (c), Y41-2 (a) / (c) / (ç); girdi 1.2 KÂHİNE DÜŞEN (a), §3 (a) / (b)",
+ "adimlar": [
+  {
+   "id": "c-SA",
+   "islem": "cari_ac",
+   "ad": "SA",
+   "isim": "Kb41 SA",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-SB",
+   "islem": "cari_ac",
+   "ad": "SB",
+   "isim": "Kb41 SB",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-SC",
+   "islem": "cari_ac",
+   "ad": "SC",
+   "isim": "Kb41 SC",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f-DSC",
+   "islem": "fatura",
+   "ad": "DSC",
+   "cari": "SC",
+   "tutar": "1000",
+   "tarih": "2026-11-01"
+  },
+  {
+   "id": "f-FSA",
+   "islem": "fatura",
+   "ad": "FSA",
+   "cari": "SA",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-FSB",
+   "islem": "fatura",
+   "ad": "FSB",
+   "cari": "SB",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-FSC",
+   "islem": "fatura",
+   "ad": "FSC",
+   "cari": "SC",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "kilit",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "ta",
+   "islem": "kart_tahsilat",
+   "cari": "SA",
+   "fatura": "FSA",
+   "tutar": "300",
+   "tarih": "2027-01-05"
+  },
+  {
+   "id": "ia",
+   "islem": "iade",
+   "ad": "ISA",
+   "fatura": "FSA",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "ib",
+   "islem": "iade",
+   "ad": "ISB",
+   "fatura": "FSB",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "ic",
+   "islem": "iade",
+   "ad": "ISC",
+   "fatura": "FSC",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "sa",
+   "islem": "kart_tahsilat_sil",
+   "tahsilat": "ta"
+  },
+  {
+   "id": "tb",
+   "islem": "kart_tahsilat",
+   "cari": "SB",
+   "fatura": "FSB",
+   "tutar": "300",
+   "tarih": "2027-01-20"
+  },
+  {
+   "id": "tc",
+   "islem": "kart_tahsilat",
+   "cari": "SC",
+   "fatura": "FSC",
+   "tutar": "300",
+   "tarih": "2027-01-20"
+  },
+  {
+   "id": "sb",
+   "islem": "kart_tahsilat_sil",
+   "tahsilat": "tb"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:ta:durum": "ok",
+  "adim:tb:durum": "ok",
+  "adim:tc:durum": "ok",
+  "adim:sa:durum": "ok",
+  "adim:sb:durum": "ok",
+  "k1:cari:SA:bakiye": 60000,
+  "k1:cari:SA:gecikmis": 30000,
+  "k1:fatura:FSA:acik": 60000,
+  "k1:kart:fatura:FSA:toplam": 90000,
+  "k1:kart:fatura:FSA:kalan": 60000,
+  "k1:cari:SB:bakiye": 60000,
+  "k1:cari:SB:gecikmis": 0,
+  "k1:fatura:FSB:acik": 60000,
+  "k1:kart:fatura:FSB:kalan": 60000,
+  "k1:cari:SC:bakiye": 130000,
+  "k1:cari:SC:gecikmis": 100000,
+  "k1:fatura:FSC:acik": 30000,
+  "k1:fatura:DSC:acik": 100000,
+  "k1:kart:fatura:FSC:kalan": 30000,
+  "k1:kasa": 30000
+ }
+}

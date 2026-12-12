@@ -33,7 +33,7 @@
 // 22. Yetki: bank.cancel ve Fatura Yönetimi kaldırılan muhasebe (Ters Kaydet pasif + yetki nedeni; KDV'li seçenek yok); bank.move yokken
 //     + Masraf ve + Planlı İşlem yok.
 // 23. Mobil (390 px): Hareketler, İşlem Kartı, Masraf formu; Hesap Detayı'nda hesabın hareketleri ve + Masraf (hesap seçili).
-// 23b. Diğer Gelir (Gelişmiş Seçenekler'de gelir hesabı 646), Faiz Gideri + BSMV/KKDF, Kart Borcu Ödemesi, Kredi Kullanımı ve Geri Ödemesi
+// 23b. Diğer Gelir (2.5.3 H1: Gelir Hesabı ana alanlarda, Gelişmiş Seçenekler kapalıyken; 646 seçilir), Faiz Gideri + BSMV/KKDF, Kart Borcu Ödemesi, Kredi Kullanımı ve Geri Ödemesi
 //     (faizli) EKRANDAN; önizleme; alt hesaplar (102.02, 309.k, 300.k) ve 646/780 modelle.
 // 24. Son durum bağımsız modelle (alt hesaplar, kart, kredi, 770, 191, 193, 642, 646, 659, 780); mutabakat ok.
 // 25. Yazım düzeni: gezilen her banka ekranında adlar başlık yazımıyla; kalemle ad (side.bank) menüde ve pencere başlığında.
@@ -1325,7 +1325,7 @@ try {
 
   let CARD = null;
   let LOAN = null;
-  await step("23b. Diğer Gelir (Gelişmiş: 646), Faiz Gideri (BSMV/KKDF), Kart Borcu Ödemesi, Kredi Kullanımı ve Geri Ödemesi EKRANDAN; alt hesaplar modelle", async () => {
+  await step("23b. Diğer Gelir (Gelir Hesabı: 646), Faiz Gideri (BSMV/KKDF), Kart Borcu Ödemesi, Kredi Kullanımı ve Geri Ödemesi EKRANDAN; alt hesaplar modelle", async () => {
     // Kurumsal kart (açılış borcu 5.000) ve kredi hesabı (açılış 0) — hesap formu bölüm 1'de sınandı; burada API'den, açılışları modele.
     CARD = await must("kart", api.post("/api/workspace/bank/accounts", { bankName: "Garanti BBVA", name: "Şirket Kartı", kind: "card", creditLimit: "50.000", opening: { date: "2026-10-01", amount: "5.000", confirmed: true } }));
     LOAN = await must("kredi", api.post("/api/workspace/bank/accounts", { bankName: "Garanti BBVA", name: "Ticari Kredi", kind: "loan", opening: { date: "2026-10-01", amount: "0", confirmed: true } }));
@@ -1334,14 +1334,14 @@ try {
     await tab(admin, "movements");
     await admin.waitForSelector(`${bankWin} [data-act="v-other"]`);
     const sub = async () => subTrial();
-    // 1) Diğer Gelir 250 → Gelişmiş Seçenekler'de gelir hesabı 646 (varsayılan 649 değil).
+    // 1) Diğer Gelir 250 → gelir hesabı 646 (varsayılan 649 değil). 2.5.3 H1 (F-7 = A; MM-İ H-1): Gelir Hesabı kutusu formun ana alanlarında,
+    // Gelişmiş Seçenekler AÇILMADAN görünür ve seçilir (önceden kapalı bölmedeydi).
     await admin.click(`${bankWin} [data-act="v-other"]`);
     await admin.waitForSelector("form.hof-bank-voucher [name=\"type\"]");
     const types = await admin.$$eval("form.hof-bank-voucher [name=\"type\"] option", list => list.map(node => node.textContent.trim()));
     ok(["Diğer Gelir", "Diğer Gider", "Kart Borcu Ödemesi", "Kredi Kullanımı", "Kredi Geri Ödemesi"].every(name => types.includes(name)), `Diğer İşlem türleri: ${types.join(", ")}`);
     await fillVoucher(admin, { type: "other_in", accountId: GARANTI.id, amount: "250", description: "Kur farkı geliri" });
-    await admin.click("form.hof-bank-voucher details[data-adv] summary");
-    await admin.waitForTimeout(200);
+    ok(!(await admin.$eval("form.hof-bank-voucher details[data-adv]", node => node.open)) && (await admin.$eval("form.hof-bank-voucher [name=\"gl\"]", node => !node.closest("details") && node.closest(".hof-field").offsetParent !== null)), "Gelir Hesabı kutusu Gelişmiş Seçenekler kapalıyken görünür (bölmenin dışında)");
     const glOptions = await admin.$$eval("form.hof-bank-voucher [name=\"gl\"] option", list => list.map(node => node.value));
     ok(glOptions.join(",") === "642,646,649" && (await admin.$eval("form.hof-bank-voucher [name=\"gl\"]", node => node.value)) === "649", `Gelir Hesabı seçenekleri beyaz listeden (${glOptions.join(", ")}), varsayılan 649`);
     await fillVoucher(admin, { gl: "646" });

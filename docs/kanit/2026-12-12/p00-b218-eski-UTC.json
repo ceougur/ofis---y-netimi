@@ -1,0 +1,38 @@
+{
+  "ad": "p00-b218-eski-UTC",
+  "komut": "node --test test/komsu-listesi-253.test.mjs",
+  "commit": "2b3282a3a45c665cf8ef1ff890afff939455a216",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T04:54:52.770Z",
+  "sure_sn": 0.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1,
+    "gecen": 0,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "test/komsu-listesi-253.test.mjs",
+      "konum": "test/komsu-listesi-253.test.mjs:1:1",
+      "hata": "test failed"
+    }
+  ],
+  "ham_cikti": "../kanit-ham/2026-12-12/p00-b218-eski-UTC.log",
+  "klasor": "/root/destek-ortam/p00/eski-taban",
+  "ham_cikti_sha256": "d54c4189cb74d57a3fe2394d57138a1a0d240c2de584b17399fcff4991d24ebb",
+  "ham_cikti_bayt": 1617
+}

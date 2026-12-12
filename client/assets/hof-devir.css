@@ -5,6 +5,9 @@
 .hof-devir h4 { margin: 0 0 6px; font-size: 0.95rem; }
 .hof-devir-durum p { margin: 6px 0; }
 .hof-devir-durum-dugmeler { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+/* 2.5.3 P3a (B 222 / UX-1): dar ekranda (390 px) kart sayfayı yana taşırmaz — kart içeriğin en geniş satırına göre büyümez, arşiv tablosu kendi kutusunda kayar. */
+#adm-devir, #adm-devir > *, .hof-devir-durum { min-width: 0; max-width: 100%; }
+.hof-devir-durum .adm-table-wrap { max-width: 100%; overflow-x: auto; }
 .hof-devir-bakim { padding: 8px 10px; border-radius: var(--do-radius-small, 8px); background: var(--do-warn-soft, #fff6e0); color: var(--do-ink); }
 .hof-devir-neden-yazi { margin: 8px 0 0; color: var(--do-danger, #b42318); font-size: 0.9rem; text-align: right; }
 
@@ -62,7 +65,9 @@
 .hof-devir-rapor header small { display: block; color: var(--do-muted); }
 .hof-devir-tablo { max-width: 100%; overflow-x: auto; }
 .hof-devir-tablo table { min-width: 720px; }
-.hof-devir-tablo td { vertical-align: top; overflow-wrap: anywhere; }
+/* 2.5.3 P3a (B 222): sözcük ortadan bölünmez ('Ön İzle / mey / i'); Kod sütunu okunur genişlikte. Çok uzun tek parça (sürüm özeti) yine satıra sığar. */
+.hof-devir-tablo td { vertical-align: top; overflow-wrap: break-word; }
+.hof-devir-tablo td:nth-child(2) { min-width: 140px; }
 .hof-devir-tablo td:nth-child(3) { min-width: 260px; }
 /* Sayı sütunlarının başlığı sayıyla aynı hizada (sağda) — programın öbür tablolarındaki gibi (hof-rep-table / hof-cash-table th.num). */
 .hof-devir .hof-table th.num, table[data-devir-sonraki] th.num { text-align: right; }
@@ -76,6 +81,8 @@
 /* Şerit sayfanın üstünde sabit; sabit kenar çubuğu (.sidebar) ve sayfa şeridin altından başlar (yükseklik hof-devir.js'te --hof-arsiv-serit ile). Pencereler (z 99980) şeridin üstündedir. */
 .hof-devir-arsiv-serit { position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 16px; background: var(--do-gold-soft, #fff4d6); color: var(--do-ink, #1d2a24); border-bottom: 1px solid var(--do-gold, #c9a227); font-size: 0.92rem; }
 .hof-devir-arsiv-serit a { margin-left: auto; }
+/* 2.5.3 P3a: 'Devir Raporu' bağlantısı 'Çalışma Yılına Dön'ün yanında (ikisi birlikte sağda). */
+.hof-devir-arsiv-serit [data-archive-devir-rapor] ~ a { margin-left: 0; }
 html.hof-has-archive-bar body { padding-top: var(--hof-arsiv-serit, 44px); }
 html.hof-has-archive-bar .sidebar { top: var(--hof-arsiv-serit, 44px); }
 .hof-devir-arsiv-uyari { color: var(--do-danger, #b42318); font-weight: 600; }
@@ -98,6 +105,10 @@ html.hof-has-archive-bar .sidebar { top: var(--hof-arsiv-serit, 44px); }
   .hof-devir-alt { flex-wrap: wrap; }
   .hof-devir-arsiv-serit a { margin-left: 0; }
   .hof-devir-oturum-serit [data-renew-finish] { margin-left: 0; }
+  /* 2.5.3 P3a (B 222): Devir Raporu tablosu dar ekranda daha az yana kayar; açıklama sütunu okunur genişlikte kalır. */
+  .hof-devir-tablo table { min-width: 600px; }
+  .hof-devir-tablo td:nth-child(2) { min-width: 120px; }
+  .hof-devir-tablo td:nth-child(3) { min-width: 220px; }
 }
 @media (prefers-color-scheme: dark) {
   html[data-theme="dark"] .hof-devir-arsiv-serit, html[data-theme="dark"] .hof-devir-arsiv-not { color: var(--do-ink); }

@@ -1,0 +1,78 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k41-08-c5c-y41-1-kayit-tek-kaynak-bagsiz-sonra-tam-iade-kilit-kalkar",
+ "bugun": "2027-02-02",
+ "aciklama": "2.5.3 bakım 41 (KARARLAR §53 Y41-1 (d) — kilit kalkınca küçülme KAYITTAN; girdi 1.6 'KÂHİNE DÜŞEN' istisnası: 1.2'nin kuralı alanın değerini belirler → Toplam DEĞERLE): F 01.12.2026 900 (3 × 300; vade 01.02 / 01.03 / 01.04.2027); Dönem Kilidi 31.12.2026; 05.01 bağsız tahsilat 300 (o anda yalnız t1 açık önce → t1); 10.01 tam iade (3 adet, 900) kilit VARKEN → kendi kartın taksitlerini L itibarıyla açık kısmı kadar kapatır: L'de t1 + t2 + t3 = 900 açık → kayıt {t1 300, t2 300, t3 300}; bağsız 300 yerinden çıkar → avans. k1 (kilitli): Toplam 900 (S-KS35-2 = A — küçülmez), Kalan 0, F açık 0, bakiye 900 − 300 − 900 = −300, gecikmiş 0. 12.01 kilit kaldırılır → k2: kart KAYITTAN küçülür (900) → Toplam 0, Kalan 0, F açık 0, bakiye −300, gecikmiş 0. Ders 59 — hangi yanlış kod geçerdi: kilit kalkınca küçülmeyi yazıldığı anki kilitsiz plandan (o anda açık 600 — t2 + t3) kuran kod (476) Toplam 300 → kırmızı; kilit kalkınca küçültmeyen kod (Y40-3'ün tersi) Toplam 900 → kırmızı; kilitliyken küçülten (443) k1 Toplam 0 → kırmızı. Kalan / bakiye / gecikmiş her okumada aynı (ayırt etmez — alan Toplam). Beklenenler ELLE, kâhin koşulmadan.",
+ "dayanak": "KARARLAR §53 Y41-1 (d), Y41-6; girdi 1.1 / 1.6 KÂHİNE DÜŞEN",
+ "adimlar": [
+  {
+   "id": "c-KP",
+   "islem": "cari_ac",
+   "ad": "KP",
+   "isim": "Kb41 KP",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f-KP",
+   "islem": "fatura",
+   "ad": "FKP",
+   "cari": "KP",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "kilit",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "t-KP",
+   "islem": "tahsilat",
+   "cari": "KP",
+   "tutar": "300",
+   "tarih": "2027-01-05"
+  },
+  {
+   "id": "i-KP",
+   "islem": "iade",
+   "ad": "IKP",
+   "fatura": "FKP",
+   "adet": 3,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "kilit0",
+   "islem": "donem_kilitle",
+   "tarih": ""
+  },
+  {
+   "id": "k2",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:i-KP:durum": "ok",
+  "adim:kilit0:durum": "ok",
+  "k1:cari:KP:bakiye": -30000,
+  "k1:cari:KP:gecikmis": 0,
+  "k1:kart:fatura:FKP:toplam": 90000,
+  "k1:kart:fatura:FKP:kalan": 0,
+  "k1:fatura:FKP:acik": 0,
+  "k2:cari:KP:bakiye": -30000,
+  "k2:cari:KP:gecikmis": 0,
+  "k2:kart:fatura:FKP:toplam": 0,
+  "k2:kart:fatura:FKP:kalan": 0,
+  "k2:fatura:FKP:acik": 0
+ }
+}

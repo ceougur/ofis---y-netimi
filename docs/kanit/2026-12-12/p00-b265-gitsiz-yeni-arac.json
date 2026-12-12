@@ -1,0 +1,33 @@
+{
+  "ad": "p00-b265-gitsiz-yeni-arac",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/ud4586b-iade-kart-252.test.mjs test/ud4586c-devirli-iade-252.test.mjs test/ud4586d-kilit-degisimi-252.test.mjs test/ud4586e-kilit-kaydi-252.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T04:43:45.042Z",
+  "sure_sn": 68.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 73,
+    "gecen": 73,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 2,
+    "atlanan_grup": 2
+  },
+  "hukum": "BELİRSİZ",
+  "neden": "2 test grubu (describe) atlandı — içindeki testler koşmadı ve toplama girmedi",
+  "basarisiz_testler": [],
+  "ham_cikti": "../kanit-ham/2026-12-12/p00-b265-gitsiz-yeni-arac.log",
+  "klasor": "/root/destek-ortam/p00/arsiv-taban",
+  "ham_cikti_sha256": "555e1cce81b2e697f917006d4844e277b6a350a50fb8368e0697fe19b7a4b227",
+  "ham_cikti_bayt": 52585
+}

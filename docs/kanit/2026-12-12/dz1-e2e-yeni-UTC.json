@@ -1,0 +1,32 @@
+{
+  "ad": "dz1-e2e-yeni-UTC",
+  "komut": "node test/e2e/senaryo-p3a-devir-253.mjs",
+  "commit": "60392b2b978b0b495dc67eb6871b1061487ca89b",
+  "dal": "worktree-agent-adf82bf02bda3cce4",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T06:05:36.704Z",
+  "sure_sn": 31.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 29,
+    "gecen": 29,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/dz1/kanit/2026-12-12/dz1-e2e-yeni-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-adf82bf02bda3cce4",
+  "ham_cikti_sha256": "d2dd6f2b3229f080b47c83768fd8cc075ccc03c6a0f568ffc74794223455add2",
+  "ham_cikti_bayt": 5279
+}

@@ -569,12 +569,22 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
     ref: { type: "invoice", id: item.id },
   });
   // 2.4.5 madde 6: carinin vadeli borç kaydı → vade takip kalemi (etiket, tarih ve tutar zil / takvimle aynı; tıklanınca cari kartı açılır).
+  // 2.5.3 P3a (B 207 (1); yalnız görünüm): devirli dosyada K'de açık kalan FATURANIN yeni yıldaki devir kalemi (account_entries 'devir-<yıl>-kalem-inv:…', açıklaması 'Devir: <no> (<gün>)')
+  // Cari görme yetkisi olan kişinin Nakit Akış / Vade Takip'inde de devirsizdeki ve yetkisiz gözdeki (invoiceFlow) gibi 'Satış / Alış faturası <no>' adıyla görünür; '(kalan)' eki yetkisiz
+  // gözdekiyle aynı kuraldan (kalemin kendi tutarından az kaldıysa). Tarih, tutar, yön, kimlik ve kaynak AYNEN (yalnız etiket). Tanınmayan açıklama: etiket değişmez.
+  const DEVIR_INVOICE_ENTRY = /^devir-\d{4}-kalem-inv:/;
+  const DEVIR_INVOICE_NOTE = /^Devir: (.+) \((\d{2})\.(\d{2})\.(\d{4})\)$/;
+  const dueLabelOf = item => {
+    const note = DEVIR_INVOICE_ENTRY.test(String(item.entryId || "")) ? DEVIR_INVOICE_NOTE.exec(String(item.note || "")) : null;
+    if (!note || / (Alıştan|Satıştan) İade$/.test(note[1])) return item.label;
+    return `${item.direction === "in" ? "Satış" : "Alış"} faturası ${note[1]}${item.partial ? " (kalan)" : ""}${/ \(Ödeme Sözü\)$/.test(String(item.label || "")) ? " (Ödeme Sözü)" : ""}`;
+  };
   const accountDueFlow = item => ({
     date: item.dueDate,
     direction: item.direction,
     amount: item.amount,
     source: "account",
-    label: item.label,
+    label: dueLabelOf(item),
     party: item.person,
     phone: item.phone || "",
     detail: [item.note || "", `Kayıt ${dayText(item.entryDate)} · ${tl(item.entryAmount)}`, item.expectedDate && item.entryDueDate ? `Vade ${dayText(item.entryDueDate)}` : "", item.partial ? "kalan" : ""].filter(Boolean).join(" · "),

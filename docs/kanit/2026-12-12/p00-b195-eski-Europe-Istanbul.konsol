@@ -1,0 +1,218 @@
+TAP version 13
+# (node:23266) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B 195 — test sunucusunun geçici klasörü süreç biterken silinir
+    # Subtest: yalnız app.close() ile kapatılan sunucunun klasörü süreç bitince yok (eski kodda kalıyordu)
+    not ok 1 - yalnız app.close() ile kapatılan sunucunun klasörü süreç bitince yok (eski kodda kalıyordu)
+      ---
+      duration_ms: 530.679856
+      type: 'test'
+      location: '/root/destek-ortam/p00/eski-taban/test/test-gecici-klasor-253.test.mjs:39:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        klasör kaldı: /root/destek-ortam/p00/tmp/b195e/destekofis-test-GzyXYk
+        
+        true !== false
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: false
+      actual: true
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p00/eski-taban/test/test-gecici-klasor-253.test.mjs:43:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: close() ile kapatılan sunucunun klasörü yine silinir (eski davranış aynen)
+    ok 2 - close() ile kapatılan sunucunun klasörü yine silinir (eski davranış aynen)
+      ---
+      duration_ms: 531.039287
+      type: 'test'
+      ...
+    # Subtest: başarısız süreç (çıkış 1): klasör yine silinir, çıkış kodu 1 kalır
+    not ok 3 - başarısız süreç (çıkış 1): klasör yine silinir, çıkış kodu 1 kalır
+      ---
+      duration_ms: 527.983607
+      type: 'test'
+      location: '/root/destek-ortam/p00/eski-taban/test/test-gecici-klasor-253.test.mjs:57:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        true !== false
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: false
+      actual: true
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p00/eski-taban/test/test-gecici-klasor-253.test.mjs:61:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: HOF_TEST_KLASOR_BIRAK=basarisiz: başarısız süreçte klasör inceleme için kalır ve yolu yazılır; başarılı süreçte silinir
+    not ok 4 - HOF_TEST_KLASOR_BIRAK=basarisiz: başarısız süreçte klasör inceleme için kalır ve yolu yazılır; başarılı süreçte silinir
+      ---
+      duration_ms: 1057.198431
+      type: 'test'
+      location: '/root/destek-ortam/p00/eski-taban/test/test-gecici-klasor-253.test.mjs:66:3'
+      failureType: 'testCodeFailure'
+      error: ''
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p00/eski-taban/test/test-gecici-klasor-253.test.mjs:72:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: HOF_TEST_KLASOR_BIRAK=hep: başarılı süreçte de kalır
+    ok 5 - HOF_TEST_KLASOR_BIRAK=hep: başarılı süreçte de kalır
+      ---
+      duration_ms: 518.483096
+      type: 'test'
+      ...
+    # Subtest: klasörde açık (kilitli) dosya: çıkış kodu değişmez; silinemezse (Windows) uyarı yazılır
+    not ok 6 - klasörde açık (kilitli) dosya: çıkış kodu değişmez; silinemezse (Windows) uyarı yazılır
+      ---
+      duration_ms: 540.628373
+      type: 'test'
+      location: '/root/destek-ortam/p00/eski-taban/test/test-gecici-klasor-253.test.mjs:89:3'
+      failureType: 'testCodeFailure'
+      error: 'klasör kaldı ve uyarı yok: '
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p00/eski-taban/test/test-gecici-klasor-253.test.mjs:93:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..6
+not ok 1 - B 195 — test sunucusunun geçici klasörü süreç biterken silinir
+  ---
+  duration_ms: 3781.580454
+  type: 'suite'
+  location: '/root/destek-ortam/p00/eski-taban/test/test-gecici-klasor-253.test.mjs:38:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: B 195 — cleanupTestDirs (birim)
+    # Subtest: silme hatası yükselmez: her klasör denenir, hata uyarıyla bildirilir
+    not ok 1 - silme hatası yükselmez: her klasör denenir, hata uyarıyla bildirilir
+      ---
+      duration_ms: 0.22815
+      type: 'test'
+      location: '/root/destek-ortam/p00/eski-taban/test/test-gecici-klasor-253.test.mjs:102:3'
+      failureType: 'testCodeFailure'
+      error: 'cleanupTestDirs is not a function'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p00/eski-taban/test/test-gecici-klasor-253.test.mjs:106:20)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: gerçek klasör: silinir; bilinmeyen bırakma değeri silmeyi engellemez
+    not ok 2 - gerçek klasör: silinir; bilinmeyen bırakma değeri silmeyi engellemez
+      ---
+      duration_ms: 0.313428
+      type: 'test'
+      location: '/root/destek-ortam/p00/eski-taban/test/test-gecici-klasor-253.test.mjs:112:3'
+      failureType: 'testCodeFailure'
+      error: 'cleanupTestDirs is not a function'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p00/eski-taban/test/test-gecici-klasor-253.test.mjs:114:20)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..2
+not ok 2 - B 195 — cleanupTestDirs (birim)
+  ---
+  duration_ms: 0.933544
+  type: 'suite'
+  location: '/root/destek-ortam/p00/eski-taban/test/test-gecici-klasor-253.test.mjs:101:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:23338) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Windows'ta EPERM: temizlik uyarı yazar, hata yükseltmez
+ok 3 - Windows'ta EPERM: temizlik uyarı yazar, hata yükseltmez
+  ---
+  duration_ms: 0.650986
+  type: 'test'
+  ...
+# Subtest: Başka platformda ve başka hatada hata yükselir (gerçek sorun gizlenmez)
+ok 4 - Başka platformda ve başka hatada hata yükselir (gerçek sorun gizlenmez)
+  ---
+  duration_ms: 0.26415
+  type: 'test'
+  ...
+# Subtest: Yeniden deneme ayarı verilir ve gerçek klasör silinir
+ok 5 - Yeniden deneme ayarı verilir ve gerçek klasör silinir
+  ---
+  duration_ms: 0.730758
+  type: 'test'
+  ...
+1..5
+# tests 11
+# suites 2
+# pass 5
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4270.240996
+
+[kanit] başarısız testler (6):
+  ✖ B 195 — test sunucusunun geçici klasörü süreç biterken silinir › yalnız app.close() ile kapatılan sunucunun klasörü süreç bitince yok (eski kodda kalıyordu) [test/test-gecici-klasor-253.test.mjs:39:3] — klasör kaldı: /root/destek-ortam/p00/tmp/b195e/destekofis-test-GzyXYk · true !== false (beklenen false, gelen true)
+  ✖ B 195 — test sunucusunun geçici klasörü süreç biterken silinir › başarısız süreç (çıkış 1): klasör yine silinir, çıkış kodu 1 kalır [test/test-gecici-klasor-253.test.mjs:57:3] — Expected values to be strictly equal: · true !== false (beklenen false, gelen true)
+  ✖ B 195 — test sunucusunun geçici klasörü süreç biterken silinir › HOF_TEST_KLASOR_BIRAK=basarisiz: başarısız süreçte klasör inceleme için kalır ve yolu yazılır; başarılı süreçte silinir [test/test-gecici-klasor-253.test.mjs:66:3] — testCodeFailure (beklenen true, gelen false)
+  ✖ B 195 — test sunucusunun geçici klasörü süreç biterken silinir › klasörde açık (kilitli) dosya: çıkış kodu değişmez; silinemezse (Windows) uyarı yazılır [test/test-gecici-klasor-253.test.mjs:89:3] — klasör kaldı ve uyarı yok:  (beklenen true, gelen false)
+  ✖ B 195 — cleanupTestDirs (birim) › silme hatası yükselmez: her klasör denenir, hata uyarıyla bildirilir [test/test-gecici-klasor-253.test.mjs:102:3] — cleanupTestDirs is not a function
+  ✖ B 195 — cleanupTestDirs (birim) › gerçek klasör: silinir; bilinmeyen bırakma değeri silmeyi engellemez [test/test-gecici-klasor-253.test.mjs:112:3] — cleanupTestDirs is not a function
+
+[kanit] p00-b195-eski-Europe-Istanbul: BAŞARISIZ (çıkış 1; 6 başarısız, 0 iptal) · çıkış 1 · 5/11 geçti, 6 başarısız, 0 iptal, 0 atlanan · commit 2b3282a +4 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
