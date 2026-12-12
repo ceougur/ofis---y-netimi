@@ -1,0 +1,32 @@
+{
+  "ad": "kb1c-ders58-kaynak-tarayan",
+  "komut": "node --test test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
+  "commit": "840d860db85c5ac03f67b52d968f5dd56aaed5a0",
+  "dal": "worktree-agent-a25a47029a73c1cbd",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T15:52:01.365Z",
+  "sure_sn": 5.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 73,
+    "gecen": 73,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb1c/kanit/2026-12-12/kb1c-ders58-kaynak-tarayan.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a25a47029a73c1cbd",
+  "ham_cikti_sha256": "51bd0c8ea18b2a428972474cfea90f25f767ee519825cfad726d6c9fa34358e2",
+  "ham_cikti_bayt": 21564
+}
