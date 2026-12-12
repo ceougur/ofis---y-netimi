@@ -94,6 +94,8 @@
 34. Bakım 43 (§55; KS42-1 = A, KS42-2 = A, KS42-3 = A, KS42-4 = A): k42-03 SUS → değer (görünen Kalan sınırı; fazla = tutar − görünen Kalan avans; Yeniden Aç görmüş kart açık), k43-01 (kart dışı paylı
    sınıfta görünen Kalan — eşit / arası / bir kuruş fazlası), k43-02 (avansın sırası; kart dışı paylı hâlde fazla), k43-03 (Kartı Kapat → RET → Yeniden Aç → KABUL; Kapat → Düzenle açık kurulur),
    k43-04 (KS43-2 SUS); §15 Y40-3 değişmezinin 'değer ↔ değer (1.3 ↔ Y41-1 (d))' kabulü KS42-4 = A ile tutarlı; mutantlar 491–493 (+ 486) DEĞERLE.
+35. Bakım 44 (§56; KS43-1 = A, KS43-2 = A): k42-03 M5 / k43-02 KA1 / KA2 'Tahsil Edilen' SUS → değer (karttan alınan paranın tamamı); k43-04 (kilit kalkınca bölünme değişmez — SUS → değer),
+   k44-01 (iade İPTALİ + başka açık borç — yazıldığı andaki bölünme; 'Tahsil Edilen' KS44-1 SUS); mutantlar 494–495 DEĞERLE.
 Çıktı: TAP benzeri sayılar + son satır "N/M denetim geçti". Çıkış 0 yalnız hepsi geçerse.
 """
 import importlib.util
