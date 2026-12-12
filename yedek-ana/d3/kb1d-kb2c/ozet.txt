@@ -1,0 +1,15 @@
+22:38:58 BAŞLA ana yük 1.05 2.45 3.60
+22:47:53 kb1d-yk-oz-utc TZ=UTC çıkış 0 · [kanit] kb1d-yk-oz-utc: GEÇTİ · çıkış 0 · 21560/21560 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 8d7e09a +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+22:47:57 kb1d-yk-mut-utc TZ=UTC çıkış 0 · # tests 2 # pass 2 # fail 0 
+22:47:57 kb1d-yk-eski-utc TZ=UTC çıkış 0 · # tests 4 # pass 4 # fail 0 
+22:50:13 kb2c-yk-oz-utc TZ=UTC çıkış 0 · [kanit] kb2c-yk-oz-utc: GEÇTİ · çıkış 0 · 427/427 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 7487e0a +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+22:55:23 kb2c-yk-mut-utc çıkış 0 · [kanit] kb2c-yk-mut-utc: GEÇTİ · çıkış 0 · 7/7 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 7487e0a +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+22:55:26 kb2c-yk-eski-utc TZ=UTC çıkış 1 · # pass 2 # fail 9 # skipped 0 
+23:03:59 kb1d-yk-oz-ist TZ=Europe/Istanbul çıkış 0 · [kanit] kb1d-yk-oz-ist: GEÇTİ · çıkış 0 · 21560/21560 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 8d7e09a +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+23:04:03 kb1d-yk-mut-ist TZ=Europe/Istanbul çıkış 0 · # tests 2 # pass 2 # fail 0 
+23:04:03 kb1d-yk-eski-ist TZ=Europe/Istanbul çıkış 0 · # tests 4 # pass 4 # fail 0 
+23:06:11 kb2c-yk-oz-ist TZ=Europe/Istanbul çıkış 0 · [kanit] kb2c-yk-oz-ist: GEÇTİ · çıkış 0 · 427/427 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 7487e0a +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+23:11:22 kb2c-yk-mut-ist çıkış 0 · [kanit] kb2c-yk-mut-ist: GEÇTİ · çıkış 0 · 7/7 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 7487e0a +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+23:11:25 kb2c-yk-eski-ist TZ=Europe/Istanbul çıkış 1 · # pass 2 # fail 9 # skipped 0 
+23:11:48 kb1d-yk-g3 TZ=UTC çıkış 0 · #   k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar.json: 2.5.0 #   k44-01-c5c-ks43-2-iade-iptal-baska-acik-borc.json: 2.5.0 # SINIF: DEĞER 0 · ÇIKAN 17 · DÖNEN 0 · ETİKET 12 · BELİR
+23:11:48 BİTTİ ana yük 1.86 1.98 1.88
