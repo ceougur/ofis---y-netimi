@@ -290,3 +290,33 @@ describe("P3a B 207 (1) — yönetici gözünde devir fatura kaleminin etiketi d
     console.log(`P3A-ETIKET ${JSON.stringify({ devirsiz: want, devirli: got })}`);
   });
 });
+
+// B 220 — F-8 (a) = A ("devirde defter türü şirket ayarından arşive"): DOĞRULAMA (kod değişmedi). Hangi yanlış kod geçerdi? Defter türünü sabit 'Seçilmedi' yazan ya da arşive
+// taşımayan kod: şirkette 'Bilanço Esası' seçiliyken rapor kutusu ve arşivin ayarı 'Bilanço Esası' / 'balance' beklenir; seçilmemişse 'Seçilmedi' (sessiz çıkarım yok).
+describe("P3a B 220 — defter türü şirket ayarından Devir Raporu'na ve arşive", () => {
+  const opened = [];
+  after(async () => {
+    for (const side of opened) await side.server.close().catch(() => {});
+  });
+  it("Fatura Ayarları'nda 'Bilanço Esası' → ön izleme raporu, uygulanan rapor ve 2026 arşivinin ayarı 'Bilanço Esası'", async () => {
+    const first = await boot({ now: NOW });
+    opened.push(first);
+    const api = first.api;
+    await api.post("/api/workspace/bank/setup/dismiss", {});
+    await must("kasa açılışı", api.post("/api/workspace/cash/opening", { amount: "1000", date: "2026-01-01" }));
+    const before = await must("ayarlar", api.get("/api/workspace/invoices/settings"));
+    assert.equal(before.bookType, "unset", "ön koşul: seçilmemiş");
+    const put = await api.put("/api/workspace/invoices/settings", { bookType: "balance" });
+    assert.equal(put.status, 200, JSON.stringify(put.data).slice(0, 300));
+    assert.equal((await must("ayarlar", api.get("/api/workspace/invoices/settings"))).bookType, "balance");
+    const { preview, job } = await takas(api, { company: ROOT });
+    assert.equal(job.state, "done", JSON.stringify(job.nedenler || []).slice(0, 600));
+    assert.equal(preview.result.rapor.summary.find(([label]) => label === "Defter Türü (Arşivin)")[1], "Bilanço Esası");
+    const side = await restart(first);
+    opened.push(side);
+    const applied = await must("uygulanan rapor", side.api.get(`/api/admin/devir/rapor?company=${ROOT}&year=2026`));
+    assert.equal(applied.rapor.summary.find(([label]) => label === "Defter Türü (Arşivin)")[1], "Bilanço Esası");
+    assert.equal((await must("arşiv ayarı", side.api.get("/api/workspace/invoices/settings?hofArchive=2026"))).bookType, "balance", "arşiv şirketin defter türünü taşır");
+    assert.equal((await must("yeni yıl ayarı", side.api.get("/api/workspace/invoices/settings"))).bookType, "balance", "yeni yıl da aynı ayarla sürer");
+  });
+});
