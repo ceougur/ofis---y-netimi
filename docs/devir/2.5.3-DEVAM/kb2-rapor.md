@@ -167,7 +167,8 @@ Eski kâhin kırmızısı: B20 rastgele testleri eski üreticide `B20_TOHUMLAR` 
 - 75642160e rapor: G3, §5, §7, kb2-6
 - 2a6ebabec, e60570c0a, 109d839b7, 833c3f89c, 0e13c9e94 Kanıt: tam mutasyon p1–p5
 - 9b1c6e319 README kanıt özeti + DENENMEYEN / BİLİNEN SINIRLAR
-- (bu rapor commit'i — ucu aşağıda)
+- fec6fd334 rapor son hâl
+- Yedek dalı `claude/ajan-253-kb2` ucu: bu satırı ekleyen commit (`git ls-remote origin claude/ajan-253-kb2` ile okunur; bir önceki uç fec6fd334).
 
 ## Ana oturumun yeniden koşacağı komutlar
 ```
