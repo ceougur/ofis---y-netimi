@@ -3,7 +3,7 @@
 ANA YANIT HAZIR: 7318c5da0 (09:51 UTC) — başlangıç ~09:13 UTC, ~98 dk (hedef ≤ 90 dk; aşımın nedeni: ölçüm kilidi 09:18–~09:37 UTC başka
 bir sürecin özel kilidindeydi, zincir 09:28'de kuyruğa girip kilit boşalınca koştu).
 
-SÜREN KOŞU: İş 6 TAM mutasyon (UTC, 4 parça, zincir2, başlangıç ~10:00 UTC, her parça ≤ 1800 sn; kanıt `/root/destek-ortam/kb1b/kanit` → `docs/kanit/2026-12-12/kb1b-tam-mutasyon-utc-p<n>.*`). G3 bitti (aşağıda).
+SÜREN KOŞU: yok (bütün koşular bitti; TAM mutasyon ORTAM YÜKÜ yüzünden başlatılmadı — DENENMEYEN'de).
 
 ## Sonuç (kısa)
 
@@ -126,6 +126,14 @@ ayrı; çıktılar iki TZ'de satır satır AYNI) + öz testin mutasyon bölümü
 
 (Öz testin kendi sayımı 443 için 23 elle senaryo — kip kümesi farkı; yakalama hükmü aynı.)
 
+Öz testin mutasyon bölümü (iki TZ, elle senaryolar): 279 mutant satırının hepsi YAKALANDI (YAKALANMADI satırı 0). Taban (bakım 41) öz testi
+aynı makinede TZ=UTC 21213 / 21213; bakım 42 öz testi 21416 / 21416 (UTC ve İstanbul).
+
+**TAM mutasyon (girdi §2, yalnız UTC, parçalı) + bakım 41'in tamamlayıcı taraması: KOŞULMADI** — araç hazır ve gönderildi
+(`docs/kanit/2026-12-12/kb1b-tam-mutasyon.py`: 445 mutantın tamamı, elle + öz testin rastgele kümeleri, koşucunun kip kuralı; yakalanmayanda her
+senaryo × beş kip). Neden: 09:55–10:32 UTC boyunca yük 4,6–7,2 / 4 çekirdek (başka ajanların muhasebe mutasyonu ve node testleri); kural "yük > 4
+ise yeni yük başlatılmaz" — ~37 dk beklendi, düşmedi. Ana oturum yük düşünce koşar (komut aşağıda; dört parça, her biri ≤ 30 dk beklenir).
+
 Geliştirme sırasında (tek senaryo, kilitsiz, UTC — kanıt değil): 482 kırmızı (k42-01 k1 / k3 ILB3 10000), 483 kırmızı (k2 ILB3 10000), 484
 kırmızı (k42-02 M1 / M3 ok; k42-03 SUS kayboluyor), 443 kırmızı (KM Toplam 60000; FLB3 Toplam 30000), 486 kırmızı (M2 ret), 487 kırmızı
 (Toplam 0 × 3), 488 kırmızı (FE Kalan −40000, DE 100000, DE2a 30000), 489 kırmızı (K1 ok, Kasa 290000), 490 kırmızı (K2 700 ok / 600 ret;
@@ -189,15 +197,24 @@ satırı basmayan döküm aracı (çıkış 0); döküm elle okundu.
 
 ## SONRAKİ SÜRÜME
 
-- (koşu bitince doldurulacak)
+- Rastgele üreticiye 1.2 sınıfı (kapsayan kart + kilitli iade + karttan Taksit Tahsilatı) ile 1.4 / 1.5 adımlarını kurmak (bu bakımda üretici
+  değişmedi — girdi §3; sınıflar yalnız elle senaryolarla denetli). Programın davranışını değiştirmez → 20.11 kuralı.
+- G3 döküm aracının TAP özet satırı basması (kanıt aracı 'BELİRSİZ — özet tanınmadı' yazdı; döküm elle okundu).
 
 ## DOĞRULANMADI
 
-- Program ile karşılaştırma (sürücü) bu bakımda koşulmadı — ana oturumun işi.
+- Program ile karşılaştırma (sürücü) bu bakımda koşulmadı — ana oturumun işi (`npm run test:kahin-cari`).
+- 1.2'nin "görünen Kalan"ının programdaki tanımı (kart ekranındaki Kalan, iadenin kapattığı dahil mi) kâhinde şıkkın sözünden okundu; program
+  görmeden doğrulanamaz — sürücü k42-02 / k40-16 / k40-17'de ayrışırsa önce bu tanım okunmalı.
+- Yaygın programların (Mikro, Netsis, Logo, Akınsoft) bu hâllerdeki davranışı: okunmadı.
 
 ## DENENMEYEN
 
-- (koşu bitince doldurulacak)
+- TAM mutasyon (UTC, parçalı) ve tamamlayıcı tarama — ortam yükü (yukarıda); öz testin mutasyon bölümü (279 mutant, iki TZ) yeşil.
+- KS42-1 / KS42-2 / KS42-3 alt hâlleri (SUS — sorulana kadar programla karşılaştırılmaz).
+- Rastgele bölümde 1.2 / 1.4 / 1.5 sınıfları (üretici kurmuyor).
+- Muhasebe kâhini (girdi §3); devirli dosya (Y41-3 AYNEN).
+- Ders 58 kaynak tarayan testler ve komşu listesi — ana oturum (aşağıda).
 
 ## Commit listesi
 
@@ -206,6 +223,12 @@ satırı basmayan döküm aracı (çıkış 0); döküm elle okundu.
 - 16e4cf099 kanıt araçları (eski kâhin kırmızısı, yeni mutantlar)
 - 3ba568786 rapor taslağı + G3 döküm aracı
 - 7318c5da0 Kanıt: ana yanıt (öz test, yeni mutantlar, eski kâhin kırmızısı; iki TZ)
+- e914bbee2 rapor: ANA YANIT HAZIR
+- 81e517454 Kanıt: G3
+- 89ea4187e tam mutasyon aracı (parçalı, tamamlayıcı taramalı)
+- 29e0d4cee rapor: G3 özeti, SUS'tan çıkan / dönen
+- 70bdaaa9f KARARLAR §54 kod sırasında netleşen + DENENMEYEN / BİLİNEN SINIRLAR (İş 7)
+- (son) rapor son hâli — tam liste `git log --oneline 36a812c1d..origin/claude/ajan-253-kb1b`
 
 ## Komşu listesi (ana oturum koşar; `git grep -l "bagimsiz/cari"`)
 
@@ -225,6 +248,7 @@ TZ=UTC python3 -I -B docs/kanit/2026-12-12/kb1b-yeni-mutant.py test/bagimsiz/car
 git archive 36a812c1d test/bagimsiz/cari | tar -x -C <eski kopya>
 TZ=UTC python3 -I -B docs/kanit/2026-12-12/kb1b-eski-kirmizi.py <eski kopya>/test/bagimsiz/cari/model.py $(git diff --name-only 36a812c1d HEAD -- test/bagimsiz/cari/senaryolar)
 python3 -I -B docs/kanit/2026-12-12/kb1b-g3.py <eski kopya>/test/bagimsiz/cari/model.py test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar test/bagimsiz/cari/uretici.py
+for p in 1 2 3 4; do TZ=UTC bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 1800 node tools/kanit.mjs kos kb1b-tam-mutasyon-utc-p$p -- python3 -I -B docs/kanit/2026-12-12/kb1b-tam-mutasyon.py test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar test/bagimsiz/cari/uretici.py $p 4; done
 ```
 
 ## Okunan dosyalar (ders 5 beyanı)
