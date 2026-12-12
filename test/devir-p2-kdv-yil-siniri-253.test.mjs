@@ -396,6 +396,16 @@ describe("P2 — saf: B 242 (tek satırda iki değişim), B 245 (sonraki ayın a
       assert.match(pf.kdvMahsupSonrasiIletisi(rows).neOldu, /İndirilecek KDV 60,00 TL iken 0,00 TL oldu \(60,00 TL azaldı\)/);
     }
   });
+  // Ders 59: K+1'in KENDİ artışı (Ocak fişinden sonra gelen alış) K'nin düşülmemiş azalışını yürüyüşün içinde de 'karşılamaz' — azalış K+1 Aralık'ına kadar önceki yıl artığı
+  // olarak bekler (KB2-5 = A); yürüyüşte her artı farkı her yılın azalışına sayan kod (karşılama terimi) Aralık 2027'de önceki yıl satırını yok eder → kırmızı.
+  it("B 245 (ortak yürüyüş): Ocak 2027'nin kendi artışı (80) Aralık 2026'nın azalışını (60) düşmez — Aralık 2027'nin ayrı satırı olarak bekler; Şubat'a tek satır taşıma yok", async () => {
+    const { vatCarryWalk } = await import("../server/lib/vat-carry.mjs");
+    const input = { "2026-12": 0, "2027-01": 8000 };
+    const walk = vatCarryWalk(month => input[month] || 0, [{ month: "2026-12", inMinor: 6000 }, { month: "2027-01", inMinor: 0 }]);
+    assert.deepEqual(walk.at("2027-12").prev, [{ period: "2026-12", minor: -6000 }]);
+    assert.equal(walk.at("2027-02").carriedMinor, 0);
+    assert.deepEqual(walk.leftover(2026, { until: "2026-12-31" }).own, [{ month: "2026-12", minor: -6000 }]);
+  });
   it("B 244: Devri Yenile'de 'ne yapmalı' oturumun diliyle — '… sonra devri yeniden başlatın' ve '… Ön İzleme'yi yeniden başlatın' → '… Bitir'e yeniden basın'; başka biçimler AYNEN", async () => {
     const pf = await import("../server/lib/devir/preflight.mjs");
     const want = {
