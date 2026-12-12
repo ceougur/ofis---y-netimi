@@ -1,0 +1,31 @@
+(node:27885) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✓ [T] Diğer İşlem: other_in(elle 646) → other_out: kutu 659 (beklenen 659) seçenekler 653/656/659/770/780
+✓ [T] Diğer İşlem: other_out(elle 770) → other_in: kutu 649 (beklenen 649) seçenekler 642/646/649
+✓ [T] Diğer İşlem: card_payment → other_in: kutu 649 (beklenen 649) seçenekler 642/646/649
+✓ [T] Diğer İşlem: card_payment → other_out: kutu 659 (beklenen 659) seçenekler 653/656/659/770/780
+✓ [T] Diğer İşlem: loan_draw → other_in: kutu 649 (beklenen 649) seçenekler 642/646/649
+✓ [T] Diğer İşlem: loan_draw → other_out: kutu 659 (beklenen 659) seçenekler 653/656/659/770/780
+✓ [T] Diğer İşlem: loan_repay → other_in: kutu 649 (beklenen 649) seçenekler 642/646/649
+✓ [T] Diğer İşlem: loan_repay → other_out: kutu 659 (beklenen 659) seçenekler 653/656/659/770/780
+✓ [T] Planlı İşlem: fee → other_in: kutu 649 (beklenen 649) seçenekler 642/646/649
+✓ [T] Planlı İşlem: fee → other_out: kutu 659 (beklenen 659) seçenekler 653/656/659/770/780
+✓ [T] Planlı İşlem: interest_in → other_in: kutu 649 (beklenen 649) seçenekler 642/646/649
+✓ [T] Planlı İşlem: interest_in → other_out: kutu 659 (beklenen 659) seçenekler 653/656/659/770/780
+✓ [T] Planlı İşlem: interest_out → other_in: kutu 649 (beklenen 649) seçenekler 642/646/649
+✓ [T] Planlı İşlem: interest_out → other_out: kutu 659 (beklenen 659) seçenekler 653/656/659/770/780
+✓ [T] Planlı İşlem: other_in(elle 646) → other_out: kutu 659 (beklenen 659) seçenekler 653/656/659/770/780
+✓ [T] Planlı İşlem: other_out(elle 770) → other_in: kutu 649 (beklenen 649) seçenekler 642/646/649
+✓ [T] Planlı İşlem: card_payment → other_in: kutu 649 (beklenen 649) seçenekler 642/646/649
+✓ [T] Planlı İşlem: card_payment → other_out: kutu 659 (beklenen 659) seçenekler 653/656/659/770/780
+✓ [T] Planlı İşlem: loan_draw → other_in: kutu 649 (beklenen 649) seçenekler 642/646/649
+✓ [T] Planlı İşlem: loan_draw → other_out: kutu 659 (beklenen 659) seçenekler 653/656/659/770/780
+✓ [T] Planlı İşlem: loan_repay → other_in: kutu 649 (beklenen 649) seçenekler 642/646/649
+✓ [T] Planlı İşlem: loan_repay → other_out: kutu 659 (beklenen 659) seçenekler 653/656/659/770/780
+✓ [T] Planlı İşlem: transfer → other_in: kutu 649 (beklenen 649) seçenekler 642/646/649
+✓ [T] Planlı İşlem: transfer → other_out: kutu 659 (beklenen 659) seçenekler 653/656/659/770/780
+✓ [T] Gider(elle 780) → Gelir → Gider: kutu 659; defter BNK-2026-000005:expense:659:D:111100; gövde gl=659 
+✓ [T] Planlı İşlem Gelir → Masraf → Gider kaydı: plan yükü gl=659
+✓ [SON] admin sayfa hatası: yok
+
+DK-H1 (/home/user/ofis---y-netimi/.claude/worktrees/agent-a68eb8c4e782f748f): 27 uygun, 0 aykırı
