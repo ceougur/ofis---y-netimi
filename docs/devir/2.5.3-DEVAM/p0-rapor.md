@@ -146,3 +146,4 @@ tarayıcılar), + bu rapor commit'i.
 - Eski kod kırmızısı: `git worktree add --detach <yol> t253-taban`, yeni test dosyasını kopyala, aynı komut → (1)–(3) sayaçla kırmızı, (4) yeşil.
 
 ## Yedek dalının ucu
+237218188 (rapor commit'i; `git ls-remote origin claude/ajan-253-p0` → 237218188ab4cadb0b44264b284d5aac0426dfa5). Bu satırı ekleyen commit de yedek dalına gönderildi.
