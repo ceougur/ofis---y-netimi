@@ -20,7 +20,8 @@ const TEST_DOSYASI = /^test\/(?:[^/]+\/)*[^/]+\.test\.mjs$/;
 export const NEDEN = {
   bos: "boş satır",
   testDisi: "test/ altında değil",
-  modul: "test dosyası değil (*.test.mjs değil; node --test'e verilince test gibi koşar)",
+  modul: "test dosyası değil (.mjs ama *.test.mjs değil; node --test'e verilince test gibi koşar)",
+  mjsDegil: "test dosyası değil (.mjs değil)",
   nodeModules: "node_modules altında",
   yok: "dosya yok",
 };
@@ -46,6 +47,7 @@ export function komsuSuz(adaylar, { varMi }) {
     let neden = null;
     if (!yol.startsWith("test/")) neden = NEDEN.testDisi;
     else if (yol.split("/").includes("node_modules")) neden = NEDEN.nodeModules;
+    else if (!yol.endsWith(".mjs")) neden = NEDEN.mjsDegil;
     else if (!TEST_DOSYASI.test(yol)) neden = NEDEN.modul;
     else if (!varMi(yol)) neden = NEDEN.yok;
     if (neden) elenen.push({ yol, neden });

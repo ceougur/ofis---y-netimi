@@ -52,7 +52,7 @@ describe("B 218 — komşu listesi yalnız *.test.mjs alır", () => {
       "test/guvenilirlik/uretici.mjs": NEDEN.modul,
       "test/mutabakat/motor.mjs": NEDEN.modul,
       "test/silinmis.test.mjs": NEDEN.yok,
-      "test/a.test.mjs.bak": NEDEN.modul,
+      "test/a.test.mjs.bak": NEDEN.mjsDegil,
       "test/atest.mjs": NEDEN.modul,
       "test/node_modules/x/y.test.mjs": NEDEN.nodeModules,
       "docs/x.test.mjs": NEDEN.testDisi,
