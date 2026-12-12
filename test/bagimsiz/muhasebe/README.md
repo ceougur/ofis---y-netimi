@@ -3223,7 +3223,12 @@ sırayı görmeyen kod iki sırada aynı sonucu verir.
 - **İ21-2 uygulanışı:** devir ön denetimi `mahsuplu_azalislar` süzgeci "K'nin yılından önceki her yıl"; (s1) `_o_kdv_mahsup` Aralık'ta Y−2 ve öncesinin azalışı varsa SUS; (s2) devirde canlı dosyada K'den
   önceki yılın etkin `kdv_mahsup` fişinin `onceki_yil_azalis`'ı doluysa SUS. Hiçbir eski elle senaryo bu yollara düşmedi (G3).
 - **İ21-4:** `KDV_ORANLARI` ve `kalemsiz_iade_bol` modülde; değişmez yalnız öz testte (elle senaryoların 40 kalemsiz iadesi — 39 eski + s207 — bir yasal orana uyuyor).
-- **mutasyon.py:** B180 / B181 / B184 / B187'nin çapası (kalkan `cok_eski` satırı) aynı yere, (s2) SUS satırının önüne taşındı; B185'in çapası yeni süzgeç. Anlamları değişmedi. Yeni B190 … B19E.
+- **mutasyon.py:** B180 / B181 / B184 / B187'nin çapası (kalkan `cok_eski` satırı) aynı yere, (s2) SUS satırının önüne taşındı; B185'in çapası yeni süzgeç. Anlamları değişmedi. Yeni B190 … B19F.
+- **TAM mutasyonun gösterdiği kapsam kaybı (bakım 21 içinde kapatıldı):** s138a / s149a RET'e dönünce KD2-03 ve KD3-05'in (S-T5-1 devir satırı) ve B149b'nin (İ16-13 SUS'u — yeni KD3-AF SUS'u önüne geçti)
+  tek öldürücüsü gitti. Eklenen: **s211a / s211b** — s149a / s138a'nın AYNI verisi S-K3-1 sırasıyla (Mahsup Et önce, bağsız tahsilat sonra; KABUL), beklentiler bakım 19 / 20'nin K-D 2 / K-D 3 sayıları
+  (ELLE, değişmedi); `test_B21_mahsup_devirden_once_kabul_devirde_I16_13_susar` (Mahsup Et devirden ÖNCE girilir → KABUL; devirde İ16-13 SUS'u hâlâ erişilir; devirsiz gecikmiş 250,00).
+- **İ21-7 × S20 (yedekten gelen veri):** S20 A (Y15) "yedekten / eski sürümden gelen veri aynen" ↔ S-KSEML-1 = A: geri yüklenen Mahsup Et açığı aşıyorsa reddedilir mi korunur mu kararda yok → kâhin SUSAR
+  (`yedekten` işaretli Mahsup Et; açığı aşmayan yedek kaydı AYNEN kabul). `test_B21_mahsup_acik_siniri_yedekten_susar`; mutant B19F. KULLANICIYA SORULMALI 3.
 
 ### SÜRÜCÜ İÇİN (bakım 21)
 1. **Kalemsiz iade bölmesi (kb2-4 = A):** kâhinin dilinde KDV dahil tutardan bölme yolu YOK; sürücü programın kalemsiz iade bölmesini ayrıca sınamalı: matrah = toplam ÷ (1 + oran) G-1 yarım YUKARI kuruşa,
@@ -3239,6 +3244,8 @@ sırayı görmeyen kod iki sırada aynı sonucu verir.
 ### KULLANICIYA SORULMALI / DENENMEYEN / BİLİNEN SINIRLAR (bakım 21)
 - **KULLANICIYA SORULMALI 1 (kb2-2 düşen fiş):** K−2 azalışını (A) devredilen yılın Aralık mahsubu mu, (B) azalışın izleyen yılının Aralık mahsubu mu düşer — o alanda SUS ((s1), (s2)). Öneri A.
 - **KULLANICIYA SORULMALI 2 (teyit — s160):** kb2-6 = B ile bakım 15 S-K3-2 = A'nın beklentisi 280 → 408 (güncel kilit 30.06 bağın gününü kapsar). Kâhin A'yı (güncel kilit) uyguladı.
+- **KULLANICIYA SORULMALI 3 (S20 × Mahsup Et — yedekten gelen veri):** geri yüklenen / eski sürümden gelen, girildiği anki açığı aşan Mahsup Et (A) reddedilir mi (yedek reddedilir ya da o kayıt
+  düşer), (B) aynen korunur mu (S20 A), (C) uç durum böyle kalsın — o alanda SUS. Öneri B.
 - **DENENMEYEN:** kb2-5 ileti metni; ödeme yönlü kart tahsilatı bağı ayrı senaryoda; fatura kartı açılışının ölçüsü ayrı senaryoda (kod yolu iade / Mahsup Et ile ortak — mutant B196);
   (s1) / (s2) elle senaryosu (birim testi var); Mahsup Et × S213 SUS'u.
 - **BİLİNEN SINIR:** devirli dosyada Açık Faturalar devirsizden ayrışınca (KD3-17 (iv) açık) Mahsup Et sınırı SUSAR; rastgele üreticinin S-T2-1 ekleri artık RET'e düşer (S-T5-1 ayırması rastgele

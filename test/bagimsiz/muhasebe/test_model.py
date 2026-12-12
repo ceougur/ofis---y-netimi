@@ -2355,6 +2355,30 @@ class BakimB21(unittest.TestCase):
                     self.assertTrue(any(M.kalemsiz_iade_bol(M_ + K_, r) == (M_, K_) for r in M.KDV_ORANLARI), (s["ad"], x.get("id"), M_, K_))
         self.assertGreaterEqual(n, 40)
 
+    def test_B21_mahsup_devirden_once_kabul_devirde_I16_13_susar(self):
+        # bakım 21 (README İ21-7; tam mutasyonda B149b sağ kaldı): Mahsup Et devirden ÖNCE girilir (devirsiz fatura görünümünde A1 150 açık → KABUL); devirden sonra arşivde A1'in K kalanı
+        # 50 < 150 → İ16-13 SUS'u bu sırada hâlâ erişilir (devirden SONRA girilen aynı Mahsup Et İ21-7 × KD3-AF ile susar). ELLE devirsiz: A1 150'nin tamamı Mahsup Et'le S2'ye
+        # bağlı (bağlar önce) → S1 100 (vade 20.12) + S2 300 − 150 = 150 (vade 10.01) açık, ikisi de 01.02'de vadesi geçmiş → gecikmiş 250,00
+        ols = [o("satis_faturasi", "2026-12-05", id="S1", cari="C1", M=10000, K=0, vade="2026-12-20"),
+               o("alis_faturasi", "2026-12-10", id="A1", cari="C1", fatura_turu="gider", gider_turu="genel", M=15000, K=0),
+               o("donem_kilitle", tarih="2026-12-31"), o("satis_faturasi", "2027-01-10", id="S2", cari="C1", M=30000, K=0),
+               o("mahsup", "2027-01-17", id="M1", fatura1="S2", fatura2="A1", tutar=15000)]
+        r = M.kos(senaryo(ols + [E.R("g", "gecikmis", cari="C1", tarih="2027-02-01")]))
+        self.assertEqual((r["redler"], r["raporlar"]["g"]["gecikmis"]), ([], 25000))
+        with self.assertRaises(AssertionError) as cm:
+            M.kos(senaryo(ols + [o("devir", K="2026-12-31", ad="devir"), E.R("g", "gecikmis", cari="C1", tarih="2027-02-01")]))
+        self.assertIn("İ16-13", str(cm.exception))
+
+    def test_B21_mahsup_acik_siniri_yedekten_susar(self):
+        # bakım 21 (README İ21-7 × S20): yedekten gelen (eski sürüm verisi) açığı aşan Mahsup Et — RET mi korunur mu kararda yok → SUS; açığı aşmayan yedek Mahsup Et kabul
+        ols = [o("satis_faturasi", "2026-11-01", id="F1", cari="C1", M=10000, K=0), o("tahsilat", "2026-11-10", cari="C1", yol="nakit", tutar=10000),
+               o("alis_faturasi", "2026-11-12", id="A1", cari="C1", fatura_turu="gider", gider_turu="genel", M=10000, K=0)]
+        with self.assertRaises(AssertionError) as cm:
+            M.kos(senaryo(ols + [dict(o("mahsup", "2026-11-20", id="MM", fatura1="F1", fatura2="A1", tutar=10000), yedekten=True)]))
+        self.assertIn("İ21-7 × S20", str(cm.exception))
+        r = M.kos(senaryo([ols[0], ols[2], dict(o("mahsup", "2026-11-20", id="MM", fatura1="F1", fatura2="A1", tutar=10000), yedekten=True)]))
+        self.assertEqual(r["redler"], [])
+
     def test_B21_mahsup_acik_siniri_girildigi_an(self):
         # İ21-7 "girildiği an" TEK OKUMA: Mahsup Et'in TARİHİNDEN sonra tarihli ama ondan ÖNCE yazılmış bağsız tahsilat da açığı düşürür → RET (o ana kadar yazılmış bütün kayıtlar).
         # ELLE: MF1 01.11 100, MA1 25.11 100, MT 30.11 bağsız 100 (yazıldı), Mahsup Et 28.11 → MF1 açığı 0 → RET; tutar açığa eşitse KABUL, bir kuruş fazlası RET.

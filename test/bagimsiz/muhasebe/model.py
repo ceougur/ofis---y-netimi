@@ -3378,7 +3378,7 @@ class Model:
     def _denetle(self, tur, tarih, v, d, yedek=False):
         """Olay anında reddedilmesi gereken istekler (program 4xx)."""
         if tur == "mahsup":
-            self._mahsup_acik_siniri(tarih, v, d)
+            self._mahsup_acik_siniri(tarih, v, d, yedek)
         ia = v.get("indirim_ayi")
         if ia and (ia < tarih[:7] or ia > f"{int(tarih[:4]) + 1}-12"):
             # bakım 13 — A3 KG-7 (KAPSAM + EK-1 M8 1.1; README Ü8): KDV İndirim Dönemi belge ayından önce ya da izleyen yılın Aralık'ından sonra olamaz
@@ -3454,7 +3454,7 @@ class Model:
             if tk is not None and onceki + v["tutar"] > tk.v["tutar"]:
                 raise Red("POS_IADE_ASIMI", f"POS iadeleri {onceki + v['tutar']} > tahsilat {tk.v['tutar']}")
 
-    def _mahsup_acik_siniri(self, tarih, v, d):
+    def _mahsup_acik_siniri(self, tarih, v, d, yedek=False):
         """Bakım 21 — S-KSEML-1 = A (KULLANICI) + BAŞ MİMAR KARARI 04.12 (README İ21-7): Mahsup Et GİRİLDİĞİ ANDA (o ana kadar yazılmış bütün kayıtlarla; Mahsup Et'in kendisi
         yokken) tutar, Açık Faturalar görünümündeki (fatura görünümü, karar (5)) iki belgenin her birinin açığını aşamaz → RET MAHSUP_ACIK_ASIMI. Kabul edilen Mahsup Et'in
         kuyruk kuralı (karar (2) / (3), S-K3-1, S-T2-1 = B) DEĞİŞMEZ."""
@@ -3482,6 +3482,10 @@ class Model:
                                      "görünüm iki okuma (KD3-17 (iv)) — kâhin susar (README İ21-7)")
             if d.s213_ayrisma(c, t):
                 raise AssertionError(f"senaryo hatası: İ21-7 × S213 — Değersiz yazılmış şüpheli faturalı caride ({c}) Açık Faturalar'daki açık kararda yok — kâhin susar (README İ21-7)")
+            if ret and yedek:
+                # S20 A (README Y15) "yedekten gelen eski sürüm verisi aynen" ↔ S-KSEML-1 = A: geri yüklenen / göç verisindeki açığı aşan Mahsup Et'in yeri kararda yok → SUS
+                raise AssertionError(f"senaryo hatası: İ21-7 × S20 — yedekten gelen Mahsup Et {fid} açığını ({acik}) aşıyor; eski veri reddedilir mi korunur mu kararda yok — "
+                                     "KULLANICIYA SORULMALI, kâhin susar (README İ21-7)")
             if ret:
                 raise Red("MAHSUP_ACIK_ASIMI", f"{v['tutar']} > {fid} açığı {acik} (Mahsup Et girildiği an)")
 

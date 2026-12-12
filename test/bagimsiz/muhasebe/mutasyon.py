@@ -988,6 +988,8 @@ MUTANTLAR = [
      [('            acik = acik_of(d.acik_faturalar(c, t), fid)', '            acik = sum(o_["kalan"] for o_ in d.kuyruk(c, t).ogeler if o_["k"] == "fatura:" + fid)')]),
     ("B19E İ21-7 × KD3-AF tersi: devirli ↔ devirsiz Açık Faturalar ayrışınca kâhin SUSMAZ (devirli görünüm kesin)",
      [('            if any((v["tutar"] > a) != ret for a in alt):', '            if False:')]),
+    ("B19F İ21-7 × S20 tersi: yedekten gelen açığı aşan Mahsup Et kâhin SUSMADAN reddedilir (eski veri aynen kuralı yok sayılır)",
+     [('            if ret and yedek:', '            if False:')]),
 ]
 
 

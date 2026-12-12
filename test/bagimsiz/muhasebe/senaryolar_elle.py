@@ -6555,3 +6555,25 @@ S("s210c-b21-mahsup-karsi-belge-bagsiz-odemeyle-kapali", ["S-KSEML-1 = A", "BAŞ
    o("odeme", "2026-11-10", id="MO", cari="C1", yol="havale", banka="B1", tutar=10000), _S210[3], _R210[0]],
   {"A": {"redler": ["MAHSUP_ACIK_ASIMI"], "af": [{"fatura": "MF1", "kalan": 10000, "vade": "2026-11-01", "tarih": "2026-11-01"}]}},
   aciklama="Bakım 21 İ21-7: Mahsup Et'in karşı belgesi (alış) bağsız ödemeyle kapanmış — RET (sınır iki belgede).")
+
+# ------------------------------------------------------------------------------------------------ S211 — bakım 21: S-T2-1 / S-T5-1 sınıfı S-K3-1 SIRASIYLA (tam mutasyonda KD2-03 / KD3-05 sağ kaldı)
+# s138a / s149a İ21-7 ile RET'e düştüğü için devirli dosyada "K sonrası Mahsup Et × K öncesi bağsız kapanmış satış" ayırması elle senaryoda kalmamıştı. AYNI veri, yalnız YAZILIŞ SIRASI
+# S-K3-1 = A'nınki (BAŞ MİMAR KARARI 04.12: Mahsup Et ÖNCE kabul, geriye tarihli bağsız tahsilat SONRA): Mahsup Et girildiği anda S1 400 ve A2 150 açık → KABUL. Kuyruk tarih sırasıyla
+# oynatıldığından beklenenler s138a / s149a'nın K-D 2 / K-D 3 ELLE hesabının AYNISI (README KD2-1, KD3-5; hesap o senaryoların yorumlarında): ders 59 — sınırı "sırayı görmeden" uygulayan kod
+# (mutant B19B) RET verir; ayırmayı yapmayan kod (KD2-03 / KD3-05) açık kalemleri / net satırı bozar.
+S("s211a-b21-sk31-sirasi-bakiye-sifir-devirli", ["S-K3-1", "S-KSEML-1 = A", "S-T5-1", "S-T2-1", "EK-1 M2", "M12", "M3"],
+  [_S149[0], _S149[2], _S149[3], _S149[1], o("devir", K="2026-12-31", bugun="2027-02-01", secenek="sadece_bakiye", ad="devir")] + _R149, {"A": {
+      "ak1": [{"k": "fatura:A2", "tur": "fatura", "kalan": -15000, "vade": "2027-01-08", "tarih": "2027-01-08"}],
+      "ak2/0/k": "devir_net:C3", "ak2/0/kalan": -15000, "ak2/0/vade": "2026-12-10", "af": [], "g/gecikmis": 0, "redler": [],
+      "devir/acilis/acik_kalemler": [{"cari": "C3", "k": "fatura:S1", "tur": "fatura", "kalan": 15000, "vade": "2026-11-30", "belge_tarihi": "2026-11-05"}],
+      "devir/acilis/cariler/C3": {"bakiye": 0, "acilis": -15000}, "devir/yeni_acilis/120|C3": 0,
+      "devir/acilis/ekstre/C3": {"Devir Bakiyesi": -15000, "acik_kalemler": 1, "satirlar": [
+          {"tarih": "2027-01-01", "aciklama": "Devir Bakiyesi", "borc": 0, "alacak": 15000, "vade": None, "bakiye": -15000},
+          {"tarih": "2027-01-01", "aciklama": "Devir: S1 (2026-11-05)", "borc": 15000, "alacak": 0, "vade": "2026-11-30", "bakiye": 0}]}}},
+  aciklama="Bakım 21: s149a'nın verisi S-K3-1 sırasıyla (Mahsup Et önce, geriye tarihli bağsız tahsilat sonra) — kabul; bakiyesi 0 caride ayrılmış açık satış kalemi ve avans net satırı.")
+S("s211b-b21-sk31-sirasi-satis-devirli", ["S-K3-1", "S-KSEML-1 = A", "S-T2-1", "F-16", "M2", "M3", "G2"],
+  [_S138[0], _S138[1], _S138[3], _S138[4], _S138[2], o("devir", K="2026-12-31", bugun="2027-02-01", ad="devir")] + _R138, {"A": {
+      "g1/gecikmis": 10000, "g2/gecikmis": 0, "af": [], "ak/0/kalan": -5000, "ak/0/vade": "2026-12-10", "redler": [],
+      "devir/yeni_acilis/120|C3": 10000, "devir/acilis/acik_kalemler/0/k": "fatura:S1", "devir/acilis/acik_kalemler/0/kalan": 15000,
+      "devir/acilis/cariler/C3/acilis": -5000}},
+  aciklama="Bakım 21: s138a'nın verisi S-K3-1 sırasıyla — kabul; devir S1'in 150'sini ayrılı açık kalem, T1'in artan 50'sini net satır taşır.")
