@@ -10,12 +10,15 @@
 //   KH2: geri gelen taksiti eski sıra numarasıyla yazan kod (B 263) → kartta iki taksit aynı sıra no (kırmızı). Geri gelen taksiti kayıttaki yerine değil son taksite yazan kod → 01.02 yok (kırmızı).
 //   KH3: kartın kendi kalanında tutulan payı düşmeyen liste (B 259) → planOwnRemaining 900 (kırmızı; doğrusu 600 = planRemaining).
 //   KH4: alışa taksit kartı açtıran kod (n3 mutantının tek ön koşulu: alış faturasının KENDİ kartı) → 400 beklenir (kırmızı); alış iadesine işaret / kayıt yazan kod → kırmızı;
-//        kilit kaldır / koy ile alış tarafını değiştiren kod → kırmızı. n3 (uzantıda yazım kilidi koşulunu düşüren mutant) API ile kurulabilen veride EŞDEĞERDİR: alışın kendi kartı yoktur.
+//        kilit kaldır / koy ile alış tarafını değiştiren kod → kırmızı.
+//   KH5: geri ödenen kısmı kesimden düşmeyen kod → kayıt t1 300 (t1 kapanır), gecikmiş 1.000 (kırmızı; doğrusu t1 100, gecikmiş 1.200); yalnız nakit geri ödemeyi düşen kod → banka
+//        carisinde kayıt 300 (kırmızı — iki cari aynı olmalı); kilit kalkınca kayıttan küçülmeyen kod → Toplam 900 (kırmızı; doğrusu 800). n3 (uzantıda yazım kilidi koşulunu düşüren mutant) API ile kurulabilen veride EŞDEĞERDİR: alışın kendi kartı yoktur.
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, rmSync } from "node:fs";
 import path from "node:path";
 import { tmpdir } from "node:os";
 import { describe, it } from "node:test";
+import { ZIRAAT_IBAN } from "./banka-210-hesap-ortak.mjs";
 import { CURRENT, bootVersion } from "./guvenilirlik/surumler.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
@@ -33,10 +36,15 @@ const lockTo = async (api, day) => {
   await okOf(`kilit ${day || "kaldır"}`, api.put("/api/admin/period-lock", { lockedUntil: day, force: true }));
   await bekle();
 };
-async function kur(api, { ad, diger = 0, kind = "sale" }) {
+async function kur(api, { ad, diger = 0, kind = "sale", once = null, yalnizD = false }) {
+  if (once) return kurF(api, once, { ad, kind });
   const ids = { R: [] };
   ids.C = (await okOf("cari", api.post("/api/workspace/accounts", { name: ad, type: kind === "sale" ? "customer" : "supplier", registeredOn: "2026-09-01" }))).id;
   if (diger) ids.D = (await okOf("D", api.post("/api/workspace/invoices", { kind, accountId: ids.C, issueDate: "2026-11-01", ...(kind === "purchase" ? { number: `A-${ad.length}-D` } : {}), lines: [{ name: "Eski Hizmet", qty: 1, unitPrice: diger, discountRate: 0, vatRate: 0 }], payment: { ...pay }, force: true, cashForce: true }))).id;
+  if (yalnizD) return ids;
+  return kurF(api, ids, { ad, kind });
+}
+async function kurF(api, ids, { ad, kind = "sale" }) {
   const f = await okOf("taksitli fatura", api.post("/api/workspace/invoices", {
     kind, accountId: ids.C, issueDate: "2026-12-01", ...(kind === "purchase" ? { number: `A-${ad.length}-F` } : {}), lines: [{ name: "Hizmet", qty: 3, unitPrice: 300, discountRate: 0, vatRate: 0 }],
     payment: { ...pay, rest: "installments", installments: { count: 3, firstDue: "2027-02-01" } }, force: true, cashForce: true,
@@ -149,5 +157,31 @@ describe("2.5.3 P1 — kesim kaydının komşuları (Otomatik Dağıt, B 263, B 
     await lockTo(api, "");
     await lockTo(api, "2026-12-31");
     assert.deepEqual(await okuS(), once, "kilit kaldır / koy alış tarafını değiştirmez");
+  });
+  cell("(KH5) B 254 (4) — kilit altında iade 300'ün 200'ü BANKADAN (havale) geri ödenir: kayıt t1 100; kart 900 / 100 / 800, 15.02 gecikmiş 1.200, bakiye 1.800 — nakit geri ödemeli eşiyle AYNI; kaldır → kart 800", async (api, store, t) => {
+    await api.post("/api/workspace/bank/setup/dismiss", {});
+    const banka = await okOf("banka hesabı", api.post("/api/workspace/bank/accounts", { bankName: "Ziraat Bankası", name: "Ana TL Hesabı", kind: "demand", currency: "TRY", iban: ZIRAAT_IBAN, opening: { date: "2026-10-01", amount: "100.000", confirmed: true } }));
+    const sonuc = {};
+    const yollar = [["nakit", { method: "cash" }], ["banka", { method: "bank", bankAccountId: banka.id }]];
+    const kurulan = {};
+    for (const [ad] of yollar) kurulan[ad] = await kur(api, { ad: `P1 KH5 ${ad}`, diger: 1000, yalnizD: true }); // belge sırası: önce iki D (01.11), sonra iki F (01.12)
+    for (const [ad] of yollar) kurulan[ad] = await kur(api, { ad: `P1 KH5 ${ad}`, once: kurulan[ad] });
+    await lockTo(api, "2026-12-31");
+    for (const [ad, yol] of yollar) {
+      const ids = kurulan[ad];
+      const r = (await okOf(`iade (${ad} geri ödeme 200)`, api.post("/api/workspace/invoices", { kind: "sale_return", accountId: ids.C, originalId: ids.F, issueDate: "2027-01-10", lines: [{ originLineId: ids.line, qty: 1 }], payment: { cash: [{ amount: "200", ...yol }], cheques: [], endorse: [], rest: "none" }, force: true, cashForce: true }))).id;
+      const kayit = JSON.parse(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", r)?.j || "{}").heldCutItems?.[ids.P] || [];
+      sonuc[ad] = { ids, kayit: kayit.map(row => `${row.dueDate}:${kurus(row.take)}`).join(" "), ...(await oku(api, store, ids)) };
+    }
+    t.diagnostic(JSON.stringify(Object.fromEntries(Object.entries(sonuc).map(([k, v]) => [k, { ...v, ids: undefined }]))));
+    for (const ad of ["nakit", "banka"]) {
+      const v = sonuc[ad];
+      assert.deepEqual([v.kayit, v.toplam, v.acikTaksit, v.kalan, v.bakiye, v.gecikmis], ["2027-02-01:10000", 90000, "2027-02-01:20000 2027-03-01:30000 2027-04-01:30000", 80000, 180000, 120000], `${ad} ${JSON.stringify(v)}`);
+    }
+    await lockTo(api, "");
+    for (const ad of ["nakit", "banka"]) {
+      const v = await oku(api, store, sonuc[ad].ids);
+      assert.deepEqual([v.toplam, v.acikTaksit, v.gecikmis], [80000, "2027-02-01:20000 2027-03-01:30000 2027-04-01:30000", 120000], `kaldır ${ad} ${JSON.stringify(v)}`);
+    }
   });
 });
