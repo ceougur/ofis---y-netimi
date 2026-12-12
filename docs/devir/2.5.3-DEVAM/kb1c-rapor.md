@@ -1,4 +1,5 @@
-ANA YANIT HAZIR: b00fb1151 (10:58 UTC) — öz test o anda BEKLİYORDU (ortam yükü 9–10 / 4 çekirdek; aşağıda 'SÜREN KOŞU')
+ANA YANIT HAZIR: b00fb1151 (10:58 UTC); öz test iki TZ 21539 / 21539 GEÇTİ (7352e00, kanıt c90bff582)
+DURAKLATILDI (kullanıcı, ~11:10 UTC — kullanım sınırı) → DEVAM (15:40 UTC): yapılan = İş 0–5 + G3 + öz test iki TZ + İş 7 (KULLANICIYA SORULMALI); kalan = TAM mutasyon (UTC, parçalı), ders 58 kaynak tarayan testler, DENENMEYEN / commit listesi / yedek dalı ucu, eski kopya ve tmp temizliği.
 
 # Cari kâhini bakımı 43 — rapor (2.5.3, kb1c)
 
@@ -100,4 +101,5 @@ ANA YANIT HAZIR: b00fb1151 (10:58 UTC) — öz test o anda BEKLİYORDU (ortam y�
 - (yazılacak — öz test / TAM mutasyon durumu)
 
 ## SÜREN KOŞU
-- Öz test kb1c-oz-test-utc, ardından kb1c-oz-test-ist — başladı 11:03 UTC (yük 3,98'e inince); kanıt docs/kanit/2026-12-12/kb1c-oz-test-*.
+- Öz test BİTTİ: kb1c-oz-test-utc (11:02 UTC, 423 sn) ve kb1c-oz-test-ist (11:09 UTC, 402 sn) — ikisi de GEÇTİ, 21539 / 21539, çıkış 0, commit 7352e00; kanıt docs/kanit/2026-12-12/kb1c-oz-test-* (c90bff582).
+- TAM mutasyon: henüz başlamadı (DEVAM 15:42 UTC'de yük 7,7 / 4 çekirdek — yük 4'ün altına inince).
