@@ -3140,3 +3140,30 @@ kodu iade eşinde susar → kırmızı; her senaryoda "adımlardan sonra da durd
   Aralık mahsubundan SONRA iptal → Aralık Geri Al → yeniden mahsup (GERİYE TARİHLİ GİRİŞ — yerinde) → devir geçer, devirli = devirsiz; `adimsiz=True` → devir RET ["2026-12"]. Tohum 23:
   462 olay (452 işlem), 29: 477 olay (467 işlem). KAPSANMAYAN (DENENMEYEN — rastgele üretici tek yıl kurar): K+1 mahsubu devirden önce yolu, K−1 ayı (elle s198 / s199 / s200 / s202e4'te),
   çok kalemli şüpheli carinin devri (elle s204 / s50), kilit geri alınıp yeniden konunca kilitli POS iadesi (elle s193d).
+
+### DENENMEYEN / BİLİNEN SINIRLAR (bakım 20)
+- DENENMEYEN: devir ret iletisinin dört alanı (fark tutarı, adım metni — "yeniden yapılacak mahsubun ayı") — kâhinde yalnız `aylar` (dil eki yok, §7); K−2 ve öncesinin mahsuplu azalışı
+  (SUS, kb2-2); "K'nin Aralık mahsubu yok" sınıfı (kb2-5; kâhin Aralık mahsubunu bekler); K−1'in mahsuplu ayında Hesaplanan değişimi / İndirilecek artışı (bilgi kalır, kb2-3); rastgele
+  üreticide K+1 mahsubu devirden önce yolu, K−1 ayı, çok kalemli şüpheli devri, kilit geri alınıp yeniden konan POS iadesi (elle senaryolarda var); Alacak Yaşlandırma dilimi ve Mutabakat
+  Testi (modelde yok — §6).
+- BİLİNEN AYRIŞMA (kb2-1): devirsiz dosyada mahsuptan sonra azalan Aralık İndirilecek KDV'si — kâhin Ocak mahsubunda DÜŞMEZ (M8-4 / §4 (10)), program (girdi 1.1'in ölçümü) Ocak'a ekliyor;
+  karşılaştırmada adıyla ayrılmalı (yanıta kadar).
+- BİLİNEN AYRIŞMA (kb2-6 / BM35-1): bağ / iade / Mahsup Et kilit ölçüsü — kâhin yazılış kilidinde (S19 A, S-K4B3-2 = B, S-T2-1 = B); cari kâhini kontrol anı (S-T4-1-K = A).
+- 5.1 (d) yuvarlama sırası iki okuma (kb2-4): kâhinde bölmeye bağlı alan yok.
+
+### Kanıt (bakım 20; ham çıktılar `docs/kanit/2026-12-12/kb2-*`)
+- Öz test: ana yanıtta UTC / İstanbul 400 / 400; §5 / §7'den sonra 403 / 403 (çıkış 0). Eski kâhin kırmızısı (t253-taban modeli + yeni senaryolar, iki TZ aynı): 21 senaryo × dalın 5'i kırmızı
+  (s193d, s200, s200d, s201b, s202e4 — nedenler okundu), 16'sı "zaten var".
+- Yeni mutantlar (457:467 = B180–B189; tam takım, failfast yok): UTC 10 / 10, İstanbul 10 / 10 öldü — her biri kendi kuralının senaryosunda.
+- TAM mutasyon (467; yalnız UTC, `MUTASYON_HIZLI=1`, `MUTASYON_PARALEL=3`, her parça 1800 s sınırıyla, bitince commit + yedek dalı):
+
+| Parça | UTC (süre · çıkış · sonuç) |
+|---|---|
+| 0:90 | 918 sn · 0 · 90 / 90 öldü |
+| 90:180 | 632 sn · 0 · 90 / 90 öldü |
+| 180:270 | 489 sn · 0 · 90 / 90 öldü |
+| 270:360 | 373 sn · 0 · 90 / 90 öldü |
+| 360:467 | 994 sn · 0 · 107 / 107 öldü |
+
+  Toplam 467 / 467 öldü, yaşayan 0 (yük 6–7 / 4 çekirdek — başka ajanların koşuları; süreler bu yükle).
+- G3 (eski ↔ yeni, 293 ortak koşu + rastgele tohum 1–20 devirli / devirsiz): yalnız s193d değişti (KD3-1a susmaları kalktı; gecikmiş 100, Açık Faturalar []).
