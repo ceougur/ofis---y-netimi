@@ -1,15 +1,15 @@
 {
   "ad": "p00-b218-yeni-UTC",
   "komut": "node --test test/komsu-listesi-253.test.mjs",
-  "commit": "b12c283d8053c3448664773d04362ce0fc83419c",
+  "commit": "e19e6420c98968503a435d2a1917d1a3dbf9e487",
   "dal": "worktree-agent-a105f2259e5215396",
-  "kirli": 0,
-  "izlenmeyen": 3,
+  "kirli": 4,
+  "izlenmeyen": 7,
   "platform": "linux 6.18.44-fc-v1607 x64",
   "node": "v22.23.5",
   "cpu": 4,
   "bellek_gb": 16,
-  "basladi": "2026-12-12T04:54:43.986Z",
+  "basladi": "2026-12-12T04:57:24.590Z",
   "sure_sn": 0.3,
   "cikis_kodu": 0,
   "sinyal": null,
@@ -27,6 +27,6 @@
   "basarisiz_testler": [],
   "ham_cikti": "../../../../../../root/destek-ortam/p00/kanit-ham/2026-12-12/p00-b218-yeni-UTC.log",
   "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a105f2259e5215396",
-  "ham_cikti_sha256": "16a79eb516703af46b4722ae3a3cc324d21ef5a2d2af68dab30c0e48bfeb87a8",
-  "ham_cikti_bayt": 1350
+  "ham_cikti_sha256": "7707f14e3c4795a97d97ea6fc379c84279c47afe9997c5d4869bf2e249bc6c35",
+  "ham_cikti_bayt": 1349
 }
