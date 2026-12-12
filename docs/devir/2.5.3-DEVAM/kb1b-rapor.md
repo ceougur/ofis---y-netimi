@@ -1,0 +1,174 @@
+# kb1b — Cari kâhini bakımı 42 (2.5.3) — rapor
+
+ANA YANIT HAZIR: (bekliyor — koşular ölçüm kilidinin arkasında)
+
+SÜREN KOŞU: zincir1 (eski kâhin kırmızısı + yeni mutantlar UTC / İstanbul, sonra öz test UTC / İstanbul) — başlangıç 09:28 UTC; ölçüm kilidi
+(`/root/destek-ortam/olcum.lock`, başka bir sürecin `flock -x`'i, 09:18 UTC'den beri dolu) boşalınca yuk-kilit ile sırayla koşar; kanıt
+`/root/destek-ortam/kb1b/kanit` → koşu bitince `docs/kanit/2026-12-12/kb1b-*`. Yerel tekil geliştirme denetimleri (her biri < 1 sn, tek
+senaryo) kilitsiz koştu ve YEŞİL (aşağıda); bunlar kanıt sayılmaz, kanıt zincir1'dir.
+
+## Sonuç (kısa)
+
+(koşular bitince yazılacak)
+
+## Madde madde yorum (kb1b-kararlar.md §1–§4)
+
+Ayrıntı ve dayanaklar `test/bagimsiz/cari/KARARLAR.md` §54 (Y42-1 … Y42-8), KODDAN ÖNCE ayrı commit'te (c1c150803).
+
+- **1.1 KS41-1 = B — TEK OKUMA.** Kilit VARKEN yazılmış taksitli fatura iadesinin, faturanın kilit günündeki açığını ve kaydın taksitlerini
+  aşan artanı carinin AVANSI: iade belgesi açık 0; aynı gün tek kuyruk sırasıyla açık borçlara dağılır (kilitsiz hâlin S-D82-1 = A /
+  Y41-4 yoluyla aynı). Kilit kalkınca gösterim DEĞİŞMEZ (kilit kalkmış hâl zaten S234 'fazla'sını avans yazıyordu), kilit yeniden konunca
+  da avans. Bakım 41'in iki okuma dünyası (KS41-1) KALKTI. Taksitsiz faturanın açığını aşan iade (C13.4 (10)) DEĞİŞMEDİ.
+- **1.2 KS41-2 = B — TEK OKUMA (ana sınıf), İKİ alt sınıfta İKİ OKUMA.** Kapsayan Mevcut Borç kartı küçülmez (Toplam 900) AYNEN; kilit
+  faturayı HÂLÂ kapsarken karttan Taksit Tahsilatının sınırı kartın GÖRÜNEN Kalan'ı (iadenin kapattığı dahil): aşan → 'Kalanı Aşan
+  Tutar', yanıtsız RET, satır yok; eşit → KABUL; bir kuruş fazla → RET. Bakım 41'in sınırı (kart tutarı − karttan alınan) bu sınıfta
+  geçersiz. Alt hâller: (a) Kalan'ı yalnız karttan alınan para + sınıfın iadesi düşürmüşse görünen Kalan = "2.5.1'deki gibi" sınır → TEK;
+  (b) kart seçilmeden alınan paranın S50 payı da düşürmüşse iki sayı ayrışır → tutar ARALARINDAYSA İKİ OKUMA → SUS + KS42-1; (c)
+  'Fazlasını Avans Yaz'lı aşan tutar → adım KABUL (iki okumada da), fazlanın ÖLÇÜSÜ iki okumalı → carinin kuyruğu SUS (bakiye / Kasa /
+  adım durumu değerle) + KS42-2; (d) kilit KALKTIKTAN sonra: kart küçülür, S118 B + S165 A AYNEN (sorunun konusu değil; tek okuma, kural değişmedi).
+- **1.3 KS41-3 = A — TEK OKUMA.** Kilitsiz iadenin küçültmesi açık kalanı aşarsa ödenmiş taksit kartta kalır: kendi kart Toplam'ı DEĞERLE
+  (S234'ün küçülttüğü plan); aşan kısım avans (Y41-4 AYNEN). 'Taksitte' SUS AYNEN. **1.6 sınıfında kalan alt hâl: YOK** — S234 yalnız AÇIK
+  kısmı küçültür, ödenmiş kısım her alt hâlde (bağsız tahsilatla, kendi kart tahsilatıyla, kısmen ödenmiş taksit, kilit faturadan önce,
+  birden çok iade) kartta kalır; Toplam tek sayı.
+- **1.4 KS41-4 = A — dilde VAR, TEK OKUMA.** `kart_tahsilat {fatura, fazlasiniAvansYaz: true}` S118 B AYNEN: kartın kendi kalanı kadarı
+  kartı kapatır, artanı avans (tek kuyruk sırasıyla açık borçlara). Bakım 41'in SUS'u kalktı.
+- **1.5 KS41-5 = A — dilde VAR.** (a) Kartı Kapat görmüş (Yeniden Aç görmemiş) kendi karta Taksit Tahsilatı RET (seçenekle de RET), satır
+  yok; (b) Düzenle ile yeniden kurulmuş kendi kartta sınır düzenlenmiş plan tutarı — TEK OKUMA; (c) Kartı Kapat → Yeniden Aç görmüş kart:
+  "Kartı Kapat görmüş karta girilemez" ↔ "(kart kapalı)" — İKİ OKUMA → SUS AYNEN + KS42-3 (uç); (ç) Düzenle'nin kendi kartı tanımsız
+  kolları (SK-47 / 49 / 51) SUS AYNEN.
+- §2: G3 tam dökümü, TAM mutasyon (UTC, parçalı), bakım 41'in tamamlayıcı taraması — aşağıda. §3: muhasebe kâhini okunmadı / yazılmadı;
+  rastgele üretici DEĞİŞMEDİ. §4: yeni dil adımı / alanı YOK.
+
+### Okuma tek / iki — gerekçe
+
+- Tek: 1.1 (şık B'nin cümlesi hem kilitli hem kilit kalkmış hâli söylüyor), 1.2 ana sınıf ve (a) / (d), 1.3 (S234 tanımı alt hâlleri tek
+  sayıya indiriyor), 1.4, 1.5 (a) / (b).
+- İki: 1.2 (b) — şıkkın sözü "görünen Kalan" ile gerekçesi "K8 — 2.5.1'deki gibi" (2.5.1'de S165 A: kart dışı pay sınırı küçültmez) yalnız
+  kart dışı pay varken ayrışır; 1.2 (c) — "aşan RET" cümlesi seçenekli adımı söylemiyor; S118 B kabul eder ama fazlanın ölçüsü (görünen
+  Kalan'a göre ↔ tek kuyruk bağ sırasına göre) iade belgesi açığını / taksit Ödenen'ini / avansı ayrıştırır; 1.5 (c) — şıkkın cümlesi ile
+  parantezi Yeniden Aç görmüş kartta ayrışır.
+
+## SÜRÜCÜ İÇİN
+
+- Yeni alan / adım YOK; var olan alanların ANLAMI değişmedi. Değişen yalnız sonuç:
+  - `kN:fatura:<iade>:acik` / `gosterilen`: kilit varken yazılmış taksitli iadenin artanı için 0 (bakım 41'de SUS).
+  - `adim:<id>:durum` — `kart_tahsilat {kayit}` (Mevcut Borç kartı) kilit faturayı kapsarken GÖRÜNEN Kalan'a göre ok / ret (bakım 41'de
+    kart tutarı − karttan alınan).
+  - `kN:kart:fatura:<F>:toplam`: kilitsiz iade küçültmesi açık kalanı aşınca DEĞERLE (bakım 41'de SUS).
+  - `kart_tahsilat {cari, fatura, fazlasiniAvansYaz: true}` kendi kartında KABUL, carinin anahtarları değerle (bakım 41'de SUS).
+  - `kart_tahsilat {cari, fatura}` Kartı Kapat görmüş kendi karta RET; Düzenle görmüş kartta sınır düzenlenmiş plan.
+- Kâhinin susacağı yeni yer: KS42-1 (belirsiz metni "KULLANICIYA SORULMALI KS42-1"), KS42-2, KS42-3 — sürücü bu anahtarlarda programın
+  ne gösterdiğini yalnız RAPORLAR, karşılaştırmaz.
+
+## SUS'tan çıkan / SUS'a dönen anahtarlar — TAM liste
+
+(G3 dökümünden — koşu bitince)
+
+## Yeni / değişen senaryolar ve DERS 59 tablosu
+
+Yeni: k42-01 … k42-06 (elle, kâhin koşulmadan; üretici `/root/destek-ortam/kb1b/uret/senaryo42.py` yalnız JSON yazdı, beklenen sayılar
+KARARLAR §54 'Elle sayılar'dan). Değişen elle tablolar: k40-02 / 03 / 04 (FAB2 / FAB3 Toplam SUS → 30000), k40-05 … k40-08 (ILB3 açık
+SUS → 0), k40-16 / k40-17 (kt-M2 ok → ret, M bakiye 60000, KM Kalan 60000), d82 (SIR açık / gösterilen SUS → 0, TFP Toplam → 90000).
+Toplam yeni + değişen = 16 senaryo dosyası.
+
+| Test | Beklenen sayı (kuruş) | Ayırt ettiği yanlış yollar | Ayırt edemediği |
+|---|---|---|---|
+| k42-01 LB3 / LB4 (KS41-1 B, kilit kalkar / yeniden) | ILB3 açık 0 (k1, k2, k3); LB3 bakiye −10000, gecikmiş 0; LB4 DLB4a 0, DLB4b 20000, gecikmiş 20000; Kasa 60000 | 482 (A: belgede 10000), 483 (kilit kalkınca belgeye — k2), avansı en yeni borçtan dağıtan (DLB4a / b), 461 (artanı düşen) | LB4'te artan tamamen harcandığı için A ile B aynı — LB3 ayırır |
+| k42-02 M1 / M2 / M3 (KS41-2 B sınırı) | M1 700 ret, M2 600 ok, M3 600,01 ret; M1 / M3 bakiye 60000, gecikmiş 30000, KM Toplam 90000, Kalan 60000; M2 bakiye 0; Kasa 60000 | 484 (bakım 41 sınırı 900 → M1 kabul), 443 (şık C, kart küçülür → Toplam 60000), 486 (eşit RET), '>' ↔ '≥' karışması (M3) | yok |
+| k42-03 M4 / M5 / K4 (KS42-1 / 2 / 3) | elleBelirsiz KS42-1 KM4, KS42-2 KM5, KS42-3 FK4; M5 bakiye −10000, adım ok | SUS'u sessizce atlayan / bir okumayı seçen kod (elleYok anahtarları değer üretirse kırmızı) | SUS kuralının mutantı yok |
+| k42-04 AB2 / AB4 / AB5 (KS41-3 A) | Toplam AB2 30000, AB4 15000, AB5 30000; bakiye AB2 70000, AB4 85000; Kasa 75000 | 487 (şık B: Toplam 0), 466 (fazlayı kartta borç bırakan), 475 (fazlayı belgede açık) | bakiye / gecikmiş A ile B'de aynı — yalnız Toplam ayırır |
+| k42-05 E / E2 (KS41-4 A) | E bakiye 60000, DE 60000, FE Toplam 60000 Kalan 0; E2 DE2a 0, DE2b 90000; Kasa 200000 | 488 (şık B: Kalan −40000, DE 100000), bakım 41'in seçeneksiz ret yolu, avansı en yeni borçtan dağıtan (E2) | 478 (sınırı yok sayan) — seçenekli adımda kabul iki yolda aynı; k41-06 tutar |
+| k42-06 K1 / K2 / K3 (KS41-5 A) | K1 iki adım ret, bakiye 90000; K2 700 ret, 600 ok; K3 1000 ok, bakiye 20000, Kalan 20000; Kasa 160000 | 489 (kapalı karta kabul), 490 (şık B: ilk tutar 900 sınırı — K2 ve K3'te iki yönde) | yok |
+| k40-02 … 04, k40-05 … 08, k40-16 / 17, d82 (değişen) | yukarıdaki değerler | 482 / 483 / 484 / 487 / 443 | — |
+
+## Mutantlar
+
+(koşu bitince — iki TZ; yeni 482, 483, 484, 486, 487, 488, 489, 490 + şık C = var olan 443; 479 / 480 KALKTI)
+
+Geliştirme sırasında (tek senaryo, kilitsiz, UTC — kanıt değil): 482 kırmızı (k42-01 k1 / k3 ILB3 10000), 483 kırmızı (k2 ILB3 10000), 484
+kırmızı (k42-02 M1 / M3 ok; k42-03 SUS kayboluyor), 443 kırmızı (KM Toplam 60000; FLB3 Toplam 30000), 486 kırmızı (M2 ret), 487 kırmızı
+(Toplam 0 × 3), 488 kırmızı (FE Kalan −40000, DE 100000, DE2a 30000), 489 kırmızı (K1 ok, Kasa 290000), 490 kırmızı (K2 700 ok / 600 ret;
+K3 ret, bakiye 120000) — nedenler beklenen.
+
+## Eski kâhin kırmızısı
+
+(koşu bitince — iki TZ, senaryo başına ayrı süreç, bakım 41 kâhini `git archive 36a812c1d` kopyasında; beklenen 16 / 16)
+
+## G3 özeti
+
+(koşu bitince)
+
+## KULLANICIYA SORULMALI
+
+1. **KS42-1 — Kapsayan Mevcut Borç kartında, kart seçilmeden alınan paranın karta düşen payı varken Taksit Tahsilatı sınırı.**
+   Örnek (k42-03 M4): satış F 900 (3 × 300), Mevcut Borç kartı 900, Dönem Kilidi 31.12; 05.01 kart seçilmeden 100 tahsilat (kartın 1.
+   taksitine düşer); 10.01 F'ye 300 iade (kilit varken; kart küçülmez). Kartın görünen Kalan'ı 900 − 100 − 300 = **500**; "2.5.1'deki gibi"
+   sınır (kart dışı pay sınırı küçültmez) 900 − 300 = **600**. 20.01 karttan 550 Taksit Tahsilatı:
+   - A) Görünen Kalan sınırdır (500) → 550 'Kalanı Aşan Tutar', RET; bakiye 500.
+   - B) Kart dışı pay sınırı küçültmez (600) → 550 KABUL; bakiye −50 (50 avans).
+   - C) Uç durum böyle kalsın (BİLİNEN SINIR olarak yazılır) — kâhin susar.
+   ÖNERİ: A (kullanıcının KS41-2'de seçtiği "görünen Kalan" cümlesi; ekranda görünen sayıyla tutarlı). Yaygın programlarda nasıl: okunmadı.
+2. **KS42-2 — Aynı sınıfta 'Fazlasını Avans Yaz'lı aşan tutarda fazlanın ölçüsü.** Örnek (k42-03 M5): kart 900, iade 300 (görünen Kalan
+   600), karttan 700 'Fazlasını Avans Yaz':
+   - A) Fazla = tutar − görünen Kalan = 100 avans; kart 600 tahsilatla kapanır, iade kartta kalır; iade belgesi açık 0.
+   - B) Tek kuyruk bağ sırası: 700 kartın taksitlerine önce (kart dolar, Ödenen 700), iadenin karta sığmayan 100'ü iade belgesinde açık.
+   - C) Uç durum böyle kalsın (BİLİNEN SINIR).
+   Bakiye (−100), Kasa, kart Kalan iki yolda AYNI; ayrışan iade belgesi açığı, taksit Ödenen'i, avans. ÖNERİ: A (KS41-1 B ile tutarlı: kilitli
+   iadenin artanı avans, belgede açık yok). Yaygın programlarda nasıl: okunmadı.
+3. **KS42-3 — Kartı Kapat görmüş, sonra Yeniden Aç ile açılmış kendi karta Taksit Tahsilatı (uç).**
+   - A) Kart artık açık → normal sınırla KABUL (S165 A).
+   - B) Kartı Kapat görmüş karta hiç girilemez → RET.
+   - C) Uç durum böyle kalsın (BİLİNEN SINIR) — kâhin susar.
+   ÖNERİ: A (şıkkın parantezi "(kart kapalı)" nedeni söylüyor; yeniden açılmış kartta neden kalkar). Yaygın programlarda nasıl: okunmadı.
+
+## BAŞ MİMAR KARARI GEREKİYOR
+
+- 1.3 ile Y41-1 (d) arasındaki komşuluk: KS41-3 A "ödenmiş taksit kartta kalır" kilit YOKKEN yazılan iade için; kilit sonradan KALKMIŞ
+  hâlde (Y41-1 (d), bakım 41 kararı) kayıttan küçülme ödenmiş taksiti karttan çıkarabiliyor (k41-08 Toplam 0). Kâhin Y41-1 (d)'yi AYNEN
+  tuttu (soru kapsamı dışı; öz testin Y40-3 değişmezi bu iki değeri 'değer ↔ değer' kabul eder). İki hâlin aynı olması isteniyorsa kullanıcıya
+  sorulmalı (para kuralı — ders 43); kâhinde kodlanmadı.
+
+## SONRAKİ SÜRÜME
+
+- (koşu bitince doldurulacak)
+
+## DOĞRULANMADI
+
+- Program ile karşılaştırma (sürücü) bu bakımda koşulmadı — ana oturumun işi.
+
+## DENENMEYEN
+
+- (koşu bitince doldurulacak)
+
+## Commit listesi
+
+- c1c150803 İş 0 — §54 kural başına yorum (KODDAN ÖNCE)
+- 623fe6cd7 model + senaryolar + mutantlar + öz test
+- 16e4cf099 kanıt araçları (eski kâhin kırmızısı, yeni mutantlar)
+
+## Komşu listesi (ana oturum koşar; `git grep -l "bagimsiz/cari"`)
+
+package.json (`test:kahin-cari`), .github/workflows/ci.yml, .github/workflows/uzun-dogrulama.yml, tools/kanit.mjs,
+test/yapim-asamasi-kapisi.test.mjs, test/izt-izleyen-tur-250.test.mjs, test/supheli-degersiz-s264-250.test.mjs,
+test/supheli-degersiz-siniri-m2-251.test.mjs, test/mutabakat/motor.mjs, test/fixtures/kilit3-zincir.mjs, test/fixtures/m2-degersiz-senaryo.mjs,
+test/r2-249/komsu-zincir.sh, test/bagimsiz/mobil-yazma/ (kahin.py, kahin_test.py, senaryolar.py). Ders 58: yeni kanıt araçları
+(docs/kanit/2026-12-12/kb1b-*.py) → kaynak tarayan testler test/lisans-servisi-izolasyonu, test/platform-tasinabilirlik, test/yazim-duzeni,
+test/ci-kapi-listesi, test/kanit-araci komşu (ana oturum koşar). Ders 60 (para çekirdeği değil, kâhin bakımı; yine de) `npm run test:kahin-cari`
+programla karşılaştırma — ana oturum.
+
+## Ana oturumun yeniden koşacağı komutlar
+
+```
+cd <ağaç> && for tz in UTC Europe/Istanbul; do TZ=$tz python3 -I -B test/bagimsiz/cari/oz-test.py; done
+TZ=UTC python3 -I -B docs/kanit/2026-12-12/kb1b-yeni-mutant.py test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar 482 483 484 443 486 487 488 489 490
+git archive 36a812c1d test/bagimsiz/cari | tar -x -C <eski kopya>
+TZ=UTC python3 -I -B docs/kanit/2026-12-12/kb1b-eski-kirmizi.py <eski kopya>/test/bagimsiz/cari/model.py $(git diff --name-only 36a812c1d HEAD -- test/bagimsiz/cari/senaryolar)
+python3 -I -B docs/kanit/2026-12-12/kb1b-g3.py <eski kopya>/test/bagimsiz/cari/model.py test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar test/bagimsiz/cari/uretici.py
+```
+
+## Okunan dosyalar (ders 5 beyanı)
+
+kb1b-istem.txt, kb1b-kararlar.md, test/bagimsiz/cari/ (KARARLAR.md, model.py, oz-test.py, uretici.py, senaryolar/, kos.mjs yalnız eşleme
+için — KOŞULMADI), test/bagimsiz/SENARYO-DILI.md, /root/destek-ortam/yuk-kilit.sh. KURAL KAYMASI (açıkça): `tools/kanit.mjs`'in yalnız
+kullanım başlığı (ilk ~40 satır) kullanım biçimini görmek için okundu — istem yalnız ÇALIŞTIRILMASINA izin veriyordu; kâhin kodu buna göre
+değişmedi (araç programın para kuralı içermiyor). `git grep -l` çıktısı yalnız dosya ADLARI (komşu listesi için), içerik okunmadı.
