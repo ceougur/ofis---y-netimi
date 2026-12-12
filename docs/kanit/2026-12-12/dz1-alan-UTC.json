@@ -1,0 +1,32 @@
+{
+  "ad": "dz1-alan-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/devir-p3a-rapor-253.test.mjs test/devir-d5-saf.test.mjs test/devir-d5t2-saf.test.mjs test/devir-d5t3-saf.test.mjs test/devir-d3-ileti.test.mjs test/son-mm1-ileti.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
+  "commit": "e952d2af8ec4bfd41bbe0a8b6035035061036875",
+  "dal": "worktree-agent-adf82bf02bda3cce4",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T06:17:56.355Z",
+  "sure_sn": 19.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 298,
+    "gecen": 298,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/dz1/kanit/2026-12-12/dz1-alan-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-adf82bf02bda3cce4",
+  "ham_cikti_sha256": "fabbf224e2c3f52d2349fd17c180f4bb74295e2402fc7cd81e6a9c159e4ec057",
+  "ham_cikti_bayt": 81834
+}

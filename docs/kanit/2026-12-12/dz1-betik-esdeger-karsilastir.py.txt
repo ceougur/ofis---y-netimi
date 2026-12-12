@@ -1,18 +1,29 @@
+# DZ1 eşdeğerlik karşılaştırması. Stok satırları plan.mjs'te ürün KİMLİĞİNE (rastgele UUID) göre sıralı — iki koşuda sıra rastgele değişebilir;
+# bu yüzden 'Modüller' stok satırları ürün adına (Ad sütununun ' — ' öncesi) göre eşlenir, kalan satırlar sırayla.
 import json, re, sys
 a = json.load(open(sys.argv[1], encoding="utf-8")); b = json.load(open(sys.argv[2], encoding="utf-8"))
 ra, rb = a["rows"], b["rows"]
 print("satır sayısı eski", len(ra), "yeni", len(rb), "aynı" if len(ra) == len(rb) else "FARKLI")
+stok = lambda r: r[0] == "Modüller" and str(r[1]).startswith("Stok")
+key = lambda r: str(r[2]).split(" — ")[0]
+sa = {key(r): r for r in ra if stok(r)}; sb = {key(r): r for r in rb if stok(r)}
+oa = [r for r in ra if not stok(r)]; ob = [r for r in rb if not stok(r)]
 fark = []
-for i, (x, y) in enumerate(zip(ra, rb)):
+for i, (x, y) in enumerate(zip(oa, ob)):
     for c, (p, q) in enumerate(zip(x, y)):
-        if p != q:
-            fark.append((i, c, p, q))
-tutar = [f for f in fark if f[1] >= 3]
-print("tutar hücresi farkı:", len(tutar))
-print("Kod (sütun 1) farkı:", len([f for f in fark if f[1] == 1]))
-print("Ad (sütun 2) farkı:", len([f for f in fark if f[1] == 2]))
+        if p != q: fark.append(("satır", i, c, p, q))
+print("stok ürünleri eski", sorted(sa), "yeni", sorted(sb))
+for k in sorted(set(sa) | set(sb)):
+    x, y = sa.get(k), sb.get(k)
+    if x is None or y is None: fark.append(("stok-eksik", k, x, y)); continue
+    for c, (p, q) in enumerate(zip(x, y)):
+        if p != q: fark.append(("stok", k, c, p, q))
 for f in fark: print("  fark", f)
-idsiz = [f for f in fark if not (f[1] == 1 and re.match(r"^Stok · stock-[0-9a-f-]{36}$", f[2]) and f[3] == "Stok")]
-print("beklenen dışı fark:", len(idsiz))
-print("özet aynı:", a["summary"] == b["summary"] or [(x, y) for x, y in zip(a["summary"], b["summary"]) if x != y])
-sys.exit(1 if idsiz or len(ra) != len(rb) else 0)
+tutar = [f for f in fark if f[0] in ("satır", "stok") and f[2] >= 3]
+print("tutar hücresi farkı:", len(tutar))
+beklenen = [f for f in fark if f[0] == "stok" and f[2] == 1 and re.match(r"^Stok · stock-[0-9a-f-]{36}$", f[3]) and f[4] == "Stok"]
+print("beklenen fark (kodsuz ürünün Kod hücresi 'Stok · stock-…' → 'Stok'):", len(beklenen))
+disi = [f for f in fark if f not in beklenen]
+print("beklenen dışı fark:", len(disi))
+print("özet aynı:", a["summary"] == b["summary"])
+sys.exit(1 if disi or len(ra) != len(rb) or len(beklenen) != 1 else 0)

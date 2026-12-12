@@ -1,0 +1,711 @@
+{
+ "state": "done",
+ "headers": [
+  "Bölüm",
+  "Kod",
+  "Ad",
+  "Arşiv (Kesim Günü)",
+  "Yeni Yıl (Açılış Günü)",
+  "Fark"
+ ],
+ "rows": [
+  [
+   "Özet",
+   "Ön İzlemeyi Hazırlayan",
+   "Ofis yöneticisi",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Özet",
+   "Ön İzlemenin Hazırlandığı An",
+   "05.01.2027 saat 07:00",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Özet",
+   "Aktarılan Cari",
+   "0 cari (1 cari kartı yeni yıla geçer)",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Özet",
+   "Açık Fatura",
+   "0 satış (0,00 TL) · 0 alış (0,00 TL)",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Özet",
+   "Fatura Dışı Açık Kalem",
+   "0 kalem",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Özet",
+   "Taksit Kartı",
+   "0 açık (0,00 TL) · 0 kapalı",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Özet",
+   "Çek / Senet",
+   "0 evrak",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Özet",
+   "Banka Hesabı",
+   "0 hesap",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Özet",
+   "Stok Kalemi",
+   "2 ürün (800,00 TL)",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Özet",
+   "Şüpheli Alacak",
+   "0 kayıt",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Özet",
+   "Taşınan Hareket",
+   "6 hareket yeni yılda kalır · 10 hareket arşivde kalır",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Özet",
+   "Devri Durduran Neden",
+   "Yok",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Özet",
+   "Uyarı",
+   "3 uyarı (Uyarılar bölümünde)",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Özet",
+   "İstisnalar",
+   "Yok",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Devri Durduran Nedenler",
+   "Yok",
+   "Devri durduran neden yok.",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Uyarılar",
+   "Önce Aralık Mahsubunu Yapın",
+   "Ne Oldu: Aralık 2026 KDV Mahsup Fişi yapılmamış.",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Uyarılar",
+   "Önce Aralık Mahsubunu Yapın",
+   "Neden Önemli: Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2026 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez.",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Uyarılar",
+   "Önce Aralık Mahsubunu Yapın",
+   "Ne Yapmalı: (1) Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık mahsubunu yapın. (2) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın.",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Uyarılar",
+   "Önce Aralık Mahsubunu Yapın",
+   "Nereye: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Uyarılar",
+   "Program Yeniden Başlatılacak",
+   "Ne Oldu: İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir.",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Uyarılar",
+   "Program Yeniden Başlatılacak",
+   "Neden Önemli: Devir sırasında öbür kullanıcıların bağlantısı kesilir.",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Uyarılar",
+   "Program Yeniden Başlatılacak",
+   "Ne Yapmalı: (1) Devirden önce öbür kullanıcılara haber verin.",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Uyarılar",
+   "Program Yeniden Başlatılacak",
+   "Nereye: Yönetim › Yıl Sonu Devri",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Uyarılar",
+   "Aralık Belgeleri Tamamlandı mı?",
+   "Ne Oldu: Son işlem tarihinin üzerinden 5 gün geçti.",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Uyarılar",
+   "Aralık Belgeleri Tamamlandı mı?",
+   "Neden Önemli: Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir.",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Uyarılar",
+   "Aralık Belgeleri Tamamlandı mı?",
+   "Ne Yapmalı: (1) Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin.",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Uyarılar",
+   "Aralık Belgeleri Tamamlandı mı?",
+   "Nereye: Faturalar",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Hesaplar",
+   "100",
+   "Kasa (Nakit)",
+   "50.975,00 TL",
+   "50.975,00 TL",
+   "0,00 TL"
+  ],
+  [
+   "Hesaplar",
+   "153",
+   "Ticari Mallar (Stok Alımları)",
+   "800,00 TL",
+   "800,00 TL",
+   "0,00 TL"
+  ],
+  [
+   "Hesaplar",
+   "519",
+   "Eşleştirilecek Açılış Bakiyeleri",
+   "-50.000,00 TL",
+   "-50.000,00 TL",
+   "0,00 TL"
+  ],
+  [
+   "Hesaplar",
+   "590",
+   "Dönem Net Kârı",
+   "-1.775,00 TL",
+   "-1.775,00 TL",
+   "0,00 TL"
+  ],
+  [
+   "Hesaplar",
+   "TOPLAM",
+   "Borç Bakiyeli Hesaplar",
+   "51.775,00 TL",
+   "51.775,00 TL",
+   "0,00 TL"
+  ],
+  [
+   "Hesaplar",
+   "TOPLAM",
+   "Alacak Bakiyeli Hesaplar",
+   "51.775,00 TL",
+   "51.775,00 TL",
+   "0,00 TL"
+  ],
+  [
+   "Hesaplar",
+   "TOPLAM",
+   "519 Eşleştirilecek Açılış Bakiyeleri",
+   "-50.000,00 TL",
+   "-50.000,00 TL",
+   "0,00 TL"
+  ],
+  [
+   "Kapanış",
+   "153",
+   "Ticari Mallar (Stok Alımları) — Kapanış Öncesi / Sonrası",
+   "0,00 TL",
+   "800,00 TL",
+   "-800,00 TL"
+  ],
+  [
+   "Kapanış",
+   "590",
+   "Dönem Net Kârı — Kapanış Öncesi / Sonrası",
+   "0,00 TL",
+   "-1.775,00 TL",
+   "1.775,00 TL"
+  ],
+  [
+   "Kapanış",
+   "602 · 602.90",
+   "Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları) — Kapanış Öncesi / Sonrası",
+   "-1.000,00 TL",
+   "0,00 TL",
+   "-1.000,00 TL"
+  ],
+  [
+   "Kapanış",
+   "621",
+   "Satılan Ticari Mallar Maliyeti — Kapanış Öncesi / Sonrası",
+   "0,00 TL",
+   "0,00 TL",
+   "0,00 TL"
+  ],
+  [
+   "Kapanış",
+   "632",
+   "Genel Yönetim Giderleri — Kapanış Öncesi / Sonrası",
+   "0,00 TL",
+   "0,00 TL",
+   "0,00 TL"
+  ],
+  [
+   "Kapanış",
+   "690",
+   "Dönem Kârı veya Zararı — Kapanış Öncesi / Sonrası",
+   "0,00 TL",
+   "0,00 TL",
+   "0,00 TL"
+  ],
+  [
+   "Kapanış",
+   "692",
+   "Dönem Net Kârı veya Zararı — Kapanış Öncesi / Sonrası",
+   "0,00 TL",
+   "0,00 TL",
+   "0,00 TL"
+  ],
+  [
+   "Kapanış",
+   "770 · 770.90",
+   "Genel Yönetim Giderleri — Kapanış Öncesi / Sonrası",
+   "25,00 TL",
+   "0,00 TL",
+   "25,00 TL"
+  ],
+  [
+   "Kapanış",
+   "771",
+   "Genel Yönetim Giderleri Yansıtma Hesabı — Kapanış Öncesi / Sonrası",
+   "0,00 TL",
+   "0,00 TL",
+   "0,00 TL"
+  ],
+  [
+   "Kapanış",
+   "TOPLAM",
+   "Dönem Net Kârı (Zararı) 2026 — Vergi Öncesi",
+   "1.775,00 TL",
+   "1.775,00 TL",
+   "0,00 TL"
+  ],
+  [
+   "Modüller",
+   "Kasa",
+   "Kasa (Nakit)",
+   "50.975,00 TL",
+   "50.975,00 TL",
+   "0,00 TL"
+  ],
+  [
+   "Modüller",
+   "Stok",
+   "Devir Ürünü Bir — 7 Adet",
+   "700,00 TL",
+   "700,00 TL",
+   "0,00 TL"
+  ],
+  [
+   "Modüller",
+   "Stok · DZ1-KOD",
+   "Kodlu Ürün — 4 Adet",
+   "100,00 TL",
+   "100,00 TL",
+   "0,00 TL"
+  ],
+  [
+   "Hareketler",
+   "Cari Hareketleri",
+   "Budanır — Devir Öncesi 4",
+   "2",
+   "2",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Banka İş Listesi",
+   "Açık Olan Kalır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Banka Hareketi Satırları",
+   "Budanır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Planlı Banka İşlemleri",
+   "Açık Olan Kalır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Kasa Hareketleri",
+   "Budanır — Devir Öncesi 3",
+   "2",
+   "1",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Çek / Senet Tahsil Kayıtları",
+   "Açık Olan Kalır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Çek / Senet Hareketleri",
+   "Açık Olan Kalır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Çek / Senetler",
+   "Açık Olan Kalır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Şüpheli Alacak Karşılıkları",
+   "Açık Olan Kalır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Şüpheli Alacaklar",
+   "Açık Olan Kalır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Banka Hareketleri",
+   "Budanır — Devir Öncesi 5",
+   "3",
+   "2",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Fatura Satırları",
+   "Budanır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Fatura Mahsupları",
+   "Budanır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Faturalar",
+   "Budanır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Dönem Kilidi Kayıtları",
+   "Budanır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Dönem Kilidi Defter Satırları",
+   "Budanır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Dönem Kilidi Stok Değerlemeleri",
+   "Budanır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Muhasebe Fişi Satırları",
+   "Budanır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Muhasebe Fişleri",
+   "Budanır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Kayıt Tahsilatı Açılışları",
+   "Budanır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Kayıt Tahsilatları",
+   "Budanır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Taksit Ödemeleri",
+   "Budanır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Taksit Yüklemeleri",
+   "Budanır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Taksitler",
+   "Açık Olan Kalır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Taksit Kartları",
+   "Açık Olan Kalır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "POS Valör Kalemleri",
+   "Açık Olan Kalır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "POS Tahsilatları",
+   "Açık Olan Kalır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Stok Hareketleri",
+   "Budanır — Devir Öncesi 4",
+   "3",
+   "1",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "Silinenler",
+   "Açık Olan Kalır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "KDV Özeti Açılışları",
+   "Budanır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "KDV Mahsupları",
+   "Budanır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "KDV Açılışları",
+   "Budanır — Devir Öncesi 0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "Hareketler",
+   "TOPLAM",
+   "Kesim Günü ve Öncesi / Sonrası",
+   "10",
+   "6",
+   "0"
+  ],
+  [
+   "Listeler",
+   "Bilgi",
+   "590 Dönem Net Kârı / 591 Dönem Net Zararı vergi öncesi dönem sonucudur; vergi karşılığı ve kâr dağıtımı mali müşavirin işidir.",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "summary": [
+  [
+   "Şirket",
+   "001 · Şirket 1"
+  ],
+  [
+   "Ön İzlemeyi Hazırlayan",
+   "Ofis yöneticisi"
+  ],
+  [
+   "Devir İçin Son İşlem Tarihi",
+   "31.12.2026"
+  ],
+  [
+   "Yeni Yılın Açılış Günü",
+   "01.01.2027"
+  ],
+  [
+   "Cari Bakiye Tipi",
+   "Borç ve Alacakları Aktar"
+  ],
+  [
+   "Defter Türü (Arşivin)",
+   "Seçilmedi"
+  ],
+  [
+   "Devir Çalışma Kimliği",
+   "devir-2026"
+  ],
+  [
+   "Veri Sürümü",
+   "c047ec298534542b573833b8"
+  ],
+  [
+   "Devri Durduran Neden",
+   "Yok"
+  ],
+  [
+   "Uyarı",
+   "3"
+  ],
+  [
+   "Dönem Net Kârı (Zararı)",
+   "1.775,00 TL"
+  ],
+  [
+   "Not",
+   "590 / 591 vergi öncesi dönem sonucudur."
+  ]
+ ]
+}
