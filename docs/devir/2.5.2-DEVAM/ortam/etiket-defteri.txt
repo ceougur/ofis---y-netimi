@@ -70,3 +70,5 @@ t253-h1 d715b3cf2
 t253-d3d 2410878c0
 # d3e = d3d + KB-2 (974436858) + H1 + ana oturumun muhasebe sürücüsü bakımı 9 + release.yml iki uçtan uca senaryo (YEREL birleşim, 12.12.2026; P2'nin yedek dalı claude/ajan-253-p2 bu tabandan uzağa çıkar)
 t253-d3e 5ec8fb376
+# d3f = 8fe723bc3 (çalışma dalı; kodu t253-d3e) + P1 d1a8a0c15 — YEREL sınama birleşimi, 12.12.2026 (yeniden kurmak: worktree 8fe723bc3 + git merge --no-ff d1a8a0c15)
+t253-d3f 567a44fbc
