@@ -1,0 +1,14 @@
+== .
+· [P] aynı kullanıcı (API oturumu) ayarı 770 yaptı: 1,5 sn içinde gelen olaylar [overview.changed(bank)]; sonra form Gider 770; voucher-meta isteği 1
+· [P] Muhasebe (API) ayarı 770 yaptı: 1,5 sn içinde gelen olaylar [workspace.changed(bank,settings) overview.changed(bank)]; sonra form Gider 770; voucher-meta isteği 1
+· [P] KOPUK: events istekleri [FAILED 1&hofPage=dataset%3A%2F%2Fofis FAILED 1&hofPage=dataset%3A%2F%2Fofis FAILED 1&hofPage=dataset%3A%2F%2Fofis FAILED]; bağlı=false; gelen olaylar []; form Gider 659; voucher-meta isteği 0
+· [SON] admin sayfa hatası: yok
+
+DK-H1b (/home/user/ofis---y-netimi/.claude/worktrees/agent-ac746b42a4331db5e): 0 uygun, 0 aykırı
+== /root/destek-ortam/dk-h1b/eski
+· [P] aynı kullanıcı (API oturumu) ayarı 770 yaptı: 1,5 sn içinde gelen olaylar [overview.changed(bank)]; sonra form Gider 659; voucher-meta isteği 0
+· [P] Muhasebe (API) ayarı 770 yaptı: 1,5 sn içinde gelen olaylar [workspace.changed(bank,settings) overview.changed(bank)]; sonra form Gider 770; voucher-meta isteği 1
+· [P] KOPUK: events istekleri [FAILED 1&hofPage=dataset%3A%2F%2Fofis FAILED 1&hofPage=dataset%3A%2F%2Fofis FAILED 1&hofPage=dataset%3A%2F%2Fofis FAILED]; bağlı=false; gelen olaylar []; form Gider 770; voucher-meta isteği 0
+· [SON] admin sayfa hatası: yok
+
+DK-H1b (/root/destek-ortam/dk-h1b/eski): 0 uygun, 0 aykırı

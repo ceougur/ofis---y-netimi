@@ -413,6 +413,57 @@ try {
     await sleep(800);
   }
 
+  if (PARTS.has("P")) {
+    // Sonda: aynı kullanıcının başka oturumu (API) ayarı değiştirir; sekmeye hangi canlı olaylar gelir, form açılışında voucher-meta isteği gider mi.
+    await reload(admin);
+    await admin.evaluate(() => {
+      window.__ev = [];
+      for (const name of ["live:workspace.changed", "live:overview.changed", "live:resync", "live:hello"]) window.HOF.on(name, d => window.__ev.push(`${name.slice(5)}${d?.kind ? `(${d.kind}${d.settings ? ",settings" : ""})` : d?.kinds ? `(${d.kinds})` : ""}`));
+    });
+    const metaReq = [];
+    admin.on("request", req => new URL(req.url()).pathname.endsWith("/voucher-meta") && metaReq.push(Date.now()));
+    for (const [label, who] of [["aynı kullanıcı (API oturumu)", api], ["Muhasebe (API)", mapi]]) {
+      await setGl(DEF);
+      await sleep(1500);
+      await openOther(admin);
+      await close(admin);
+      await admin.evaluate(() => (window.__ev = []));
+      const n0 = metaReq.length;
+      await must("sonda ayar", who.put("/api/workspace/bank/settings", { values: { gl: { otherExpense: "770" } } }));
+      await sleep(1500);
+      const ev = await admin.evaluate(() => window.__ev.join(" "));
+      await openOther(admin);
+      await setType(admin, "other_out");
+      const v = await glValue(admin);
+      await close(admin);
+      log("P", null, `${label} ayarı 770 yaptı: 1,5 sn içinde gelen olaylar [${ev}]; sonra form Gider ${v}; voucher-meta isteği ${metaReq.length - n0}`);
+    }
+    // Kopuk bağlantı: /api/events engellenir, bağlantı yeniden kurulmaya zorlanır — engel gerçekten tutuyor mu.
+    await setGl(DEF);
+    await sleep(1500);
+    await openOther(admin);
+    await close(admin);
+    const evReq = [];
+    admin.on("request", req => new URL(req.url()).pathname.startsWith("/api/events") && evReq.push(`${req.url().slice(-30)}`));
+    admin.on("requestfailed", req => new URL(req.url()).pathname.startsWith("/api/events") && evReq.push(`FAILED`));
+    await admin.route("**/api/events**", route => route.abort());
+    await admin.evaluate(() => window.HOF.live.reconnect());
+    await sleep(1500);
+    await admin.evaluate(() => (window.__ev = []));
+    const n1 = metaReq.length;
+    await must("sonda ayar kopuk", mapi.put("/api/workspace/bank/settings", { values: { gl: { otherExpense: "770" } } }));
+    await sleep(3000);
+    const ev2 = await admin.evaluate(() => window.__ev.join(" "));
+    const conn = await admin.evaluate(() => window.HOF.live.connected());
+    await openOther(admin);
+    await setType(admin, "other_out");
+    const v2 = await glValue(admin);
+    await close(admin);
+    log("P", null, `KOPUK: events istekleri [${evReq.join(" ")}]; bağlı=${conn}; gelen olaylar [${ev2}]; form Gider ${v2}; voucher-meta isteği ${metaReq.length - n1}`);
+    await admin.unroute("**/api/events**");
+    await setGl(DEF);
+  }
+
   if (PARTS.has("U")) {
     // (c, H1b-c) Planlı işlem satırı: hesapsız plan (API), kaçış, Masraf planı.
     await setGl({ otherExpense: "770" });
@@ -503,6 +554,47 @@ try {
     }
     log("D", eventCount("D cift") <= 1, `yavaş meta + çift tık: açık Gerçekleştir penceresi ${forms}; gönderim yanıtları ${statuses.join(", ")}; defterde kayıt ${eventCount("D cift")}`);
     await admin.keyboard.press("Escape").catch(() => null);
+  }
+
+  if (PARTS.has("E")) {
+    // (d) zorla çift tık: önbellek boş + voucher-meta 1,5 sn gecikmeli; düğmeye AYNI anda iki kez basılır (eşzamanlı click()). Kaç pencere, kaç kayıt.
+    for (const repeat of ["none", "monthly"]) {
+      const desc = `E cift ${repeat}`;
+      const pE = await makePlanApi(desc, { gl: "653", repeat });
+      await reload(admin);
+      await openPlanned(admin);
+      await admin.waitForSelector(`${bankWin} [data-act="plan-run"][data-plan="${pE.id}"]`);
+      await admin.route("**/api/workspace/bank/voucher-meta", async route => {
+        await sleep(1500);
+        await route.continue();
+      });
+      await admin.evaluate(id => {
+        window.HOF.emit("live:resync");
+        const btn = document.querySelector(`.hof-bank-modal [data-act="plan-run"][data-plan="${id}"]`);
+        btn.click();
+        btn.click();
+      }, pE.id);
+      await sleep(3000);
+      const forms = await admin.$$eval(`${modal} form [name="date"]`, list => list.length);
+      await admin.unroute("**/api/workspace/bank/voucher-meta");
+      const got = [];
+      const onRes = res => /\/plans\/[^/]+\/execute$/.test(new URL(res.url()).pathname) && got.push(res.status());
+      admin.on("response", onRes);
+      for (let i = 0; i < forms; i += 1) {
+        await admin.click(`${top} form button[type="submit"]`).catch(() => null);
+        await sleep(1500);
+        const err = await admin.$eval(`${top} .hof-form-error`, node => node.textContent.trim()).catch(() => "");
+        if (err) {
+          got.push(`hata:"${err.slice(0, 90)}"`);
+          await close(admin);
+        }
+      }
+      admin.off("response", onRes);
+      const pr = planRow(desc);
+      log("E", eventCount(desc) === 1, `${repeat}: eşzamanlı iki tık → açık Gerçekleştir penceresi ${forms}; gönderimler ${got.join(", ")}; defterde kayıt ${eventCount(desc)}; plan ${pr?.status} ${pr?.date}`);
+      await admin.keyboard.press("Escape").catch(() => null);
+      await sleep(300);
+    }
   }
 
   if (PARTS.has("G")) {

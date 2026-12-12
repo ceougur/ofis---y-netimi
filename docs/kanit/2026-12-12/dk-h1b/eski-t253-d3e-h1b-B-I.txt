@@ -1,0 +1,9 @@
+✗ [B] aynı kullanıcı sekme 2 ekrandan kaydetti (200); sekme 1 (yenilemeden) Gider 659; defter BNK-2026-000002:active:expense:659:D:410100
+· [B] yarış: ayar değişir değişmez (olay gelmeden) açılan form Gider 770; defter BNK-2026-000003:active:expense:770:D:410200 (gövde 770) — formun ayar değişikliğinden ÖNCE açılmasıyla eşdeğer
+✓ [B] canlı bağlantı kesikken başka kullanıcı ayarı 770 yaptı; sekme 1 Gider 770; defter BNK-2026-000004:active:expense:770:D:410300 (gövde 770)
+· [B] bağlantı engeli kalkınca (tarayıcı kendisi yeniden bağlanır): 1.9s:770; 770 görüldü 1.9 sn; bağlı=false
+✓ [B] Muhasebe ekrandan Diğer Gelir 642 kaydetti (200); admin (yenilemeden) Gelir 642
+✗ [I] Muhasebe: Diğer Gider 659; Gerçekleştir satırı ""; defter BNK-2026-000005:active:expense:653:D:110100; sayfa hatası yok
+· [SON] admin sayfa hatası: yok
+
+DK-H1b (/root/destek-ortam/dk-h1b/eski): 2 uygun, 2 aykırı

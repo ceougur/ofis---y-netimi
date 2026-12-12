@@ -1,0 +1,8 @@
+yeni kodla açılmadan önce planlar:
+other_out planned 2026-03-19 gl=653 Eski plan kira
+other_in planned 2026-03-19 gl=649 Eski plan gelir
+other_out planned 2026-03-19 gl=659 Eski <b>"özel"</b> & 'kira'
+✓ Eski plan kira (yük gl=653): satır "Hesap: 653 · Komisyon Giderleri"; açıklama alanı "Eski plan kira"; giriş metninde <b> düğümü 0; defter BNK-2026-000002 2026-03-19 expense 653 D 250000; sonraki planned 2026-04-19 gl=653
+✓ Eski plan gelir (yük gl=649): satır "Hesap: 649 · Diğer Olağan Gelir ve Kârlar"; açıklama alanı "Eski plan gelir"; giriş metninde <b> düğümü 0; defter BNK-2026-000003 2026-03-19 income 649 C 120000; sonraki planned 2026-04-19 gl=649
+✓ Eski <b>"özel"</b> & 'kira' (yük gl=659): satır "Hesap: 659 · Diğer Olağan Gider ve Zararlar"; açıklama alanı "Eski <b>"özel"</b> & 'kira'"; giriş metninde <b> düğümü 0; defter BNK-2026-000004 2026-03-19 expense 659 D 130000; sonraki planned 2026-04-19 gl=659
+sayfa hatası: yok

@@ -1,0 +1,12 @@
+== .
+✓ [E] none: eşzamanlı iki tık → açık Gerçekleştir penceresi 2; gönderimler 200, 409, hata:"Bu planlı işlem zaten gerçekleşti."; defterde kayıt 1; plan done 2026-03-20
+✓ [E] monthly: eşzamanlı iki tık → açık Gerçekleştir penceresi 2; gönderimler 200, 409, hata:"Bu planlı işlem bu arada ilerledi (20.03.2026 → 20.04.2026); ikinci kez işlenmedi. Liste y"; defterde kayıt 1; plan planned 2026-04-20
+· [SON] admin sayfa hatası: yok
+
+DK-H1b (/home/user/ofis---y-netimi/.claude/worktrees/agent-ac746b42a4331db5e): 2 uygun, 0 aykırı
+== /root/destek-ortam/dk-h1b/eski
+✓ [E] none: eşzamanlı iki tık → açık Gerçekleştir penceresi 2; gönderimler 200, 409, hata:"Bu planlı işlem zaten gerçekleşti."; defterde kayıt 1; plan done 2026-03-20
+✓ [E] monthly: eşzamanlı iki tık → açık Gerçekleştir penceresi 2; gönderimler 200, 409, hata:"Bu planlı işlem bu arada ilerledi (20.03.2026 → 20.04.2026); ikinci kez işlenmedi. Liste y"; defterde kayıt 1; plan planned 2026-04-20
+· [SON] admin sayfa hatası: yok
+
+DK-H1b (/root/destek-ortam/dk-h1b/eski): 2 uygun, 0 aykırı
