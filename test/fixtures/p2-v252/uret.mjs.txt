@@ -1,0 +1,78 @@
+// 2.5.3 P2 — ESKİ VERİ (BM-253-P2-OKU (6)): v2.5.2'nin GERÇEK koduyla (git worktree add --detach <klasör> v2.5.2; ders 17, 23, 54 — GIT_DIR / GIT_WORK_TREE verilmez), programın
+// KENDİ API'siyle (elle kayıt yok) KABUL TABLOSU'nun Y verisi (p-kusku-b, Y = 0) üretilir:
+//   'KDV Müşterisi' (Müşteri): 10.11.2026 satış 1.000 + KDV %20; 10.12.2026 satış 500 + KDV %20; 03.01.2027 satış 200 + KDV %20 (açık).
+//   'KDV Tedarikçisi' (Tedarikçi): 11.12.2026 alış A1 300 + KDV %20 (açık).
+//   Kasım 2026 mahsubu (01.12.2026; ödenecek 200), Aralık 2026 mahsubu (02.01.2027; ödenecek 40); 05.01.2027 A1 iptal (Aralık mahsubundan SONRA);
+//   Ocak 2027 mahsubu (01.02.2027) — 2.5.2 Aralık'ın 60 TL azalışını Ocak'a TAŞIR (ödenecek 100; 2.5.3 KB2-1 = A ile taşımaz).
+// Çıktı (a): OUT/fixture/oncesi.sqlite.gz + v252.json — devirden ÖNCEKİ dosya (test/fixtures/p2-v252/ altına kopyalanır; kalıcı test).
+// Çıktı (b): DEVIRLI=1 ise ayrıca 2.5.2'nin kendi devriyle (05.02.2027, kesim 31.12.2026) yeni yıl dosyası: OUT/b-devirli/ (yalnız ölçüm; depoya girmez).
+// Kullanım (bu dosyayı .mjs adıyla kopyalayıp): ROOT=<v2.5.2 kökü> OUT=<boş klasör> HUKUK_LICENSE_URL=http://127.0.0.1:9 node uret.mjs
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
+import { DatabaseSync } from "node:sqlite";
+
+const { ROOT, OUT } = process.env;
+const imp = rel => import(pathToFileURL(path.join(ROOT, rel)).href);
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const side = await boot({ now: { time: "2026-11-10T10:00:00+03:00", fixed: true }, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+const api = side.api;
+let current = "2026-11-10";
+const at = day => {
+  if (day <= current) return;
+  current = day;
+  side.server.clock.set(`${day}T10:00:00+03:00`);
+};
+const ids = {};
+const inv = async (key, kind, accountId, issueDate, price, name, number) => {
+  at(issueDate);
+  ids[key] = (await must(`${key} fatura`, api.post("/api/workspace/invoices", { kind, accountId, number, issueDate, lines: [{ name, qty: 1, unitPrice: price, discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2027-03-31" }, force: true }))).id;
+};
+const offset = async month => (await must(`mahsup ${month}`, api.post("/api/workspace/tax/vat-offset", { month }))).offset;
+ids.M = (await must("müşteri", api.post("/api/workspace/accounts", { name: "KDV Müşterisi", type: "customer" }))).id;
+ids.T = (await must("tedarikçi", api.post("/api/workspace/accounts", { name: "KDV Tedarikçisi", type: "supplier" }))).id;
+await inv("kasimSatis", "sale", ids.M, "2026-11-10", 1000, "Kasım");
+at("2026-12-01");
+const kasim = await offset("2026-11");
+await inv("aralikSatis", "sale", ids.M, "2026-12-10", 500, "Aralık");
+await inv("a1", "purchase", ids.T, "2026-12-11", 300, "Aralık alış", "A-2026-12-11");
+at("2027-01-02");
+const aralik = await offset("2026-12");
+await inv("ocakSatis", "sale", ids.M, "2027-01-03", 200, "Ocak");
+at("2027-01-05");
+await must("A1 iptal", api.del(`/api/workspace/invoices/${ids.a1}?reason=hata&force=1&cashForce=1`));
+at("2027-02-01");
+const ocak = await offset("2027-01");
+at("2027-02-05");
+const integrity = await must("Mutabakat", api.get("/api/workspace/ledger/integrity"));
+const out = path.join(OUT, "fixture");
+mkdirSync(out, { recursive: true });
+const file = path.join(OUT, "oncesi.sqlite");
+side.server.app.db.exec(`VACUUM INTO '${file.replaceAll("'", "''")}'`);
+const db = new DatabaseSync(file);
+const facts = {
+  kod: "v2.5.2",
+  surum: db.prepare("PRAGMA user_version").get().user_version,
+  kimlikler: ids,
+  mahsuplar: { "2026-11": kasim?.payableMinor ?? null, "2026-12": aralik?.payableMinor ?? null, "2027-01": ocak?.payableMinor ?? null },
+  ocakIndirilecek: ocak?.inMinor ?? null,
+  mutabakat: Boolean(integrity.ok),
+};
+db.close();
+writeFileSync(path.join(out, "oncesi.sqlite.gz"), gzipSync(readFileSync(file)));
+writeFileSync(path.join(out, "v252.json"), `${JSON.stringify(facts, null, 2)}\n`);
+console.log(JSON.stringify(facts));
+if (process.env.DEVIRLI === "1") {
+  const { devirliKur } = await imp("test/fixtures/devir-d4a-yeni-yil.mjs");
+  const view = await api.post("/api/admin/devir/preview", { company: "sirket-001", cutoff: "2026-12-31", option: "borc-alacak" });
+  console.log("2.5.2 ön izleme başladı:", view.status);
+  const d = await devirliKur(side, { K: "2026-12-31", now: { time: "2027-02-05T10:00:00+03:00", fixed: true } });
+  const years = d.store.setting("devir.years", "[]");
+  console.log("2.5.2 devir:", d.run, years);
+  await d.server.close?.();
+  cpSync(d.root, path.join(OUT, "b-devirli"), { recursive: true });
+  console.log("b-devirli:", path.join(OUT, "b-devirli"));
+}
+await side.server.close?.();
+process.exit(0);

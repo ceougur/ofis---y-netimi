@@ -261,7 +261,8 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
   }
   function linesView(row, prevParts = []) {
     const names = { 391: "Hesaplanan KDV", 191: "İndirilecek KDV", 190: "Devreden KDV", 360: "Ödenecek Vergi ve Fonlar" };
-    return vatOffsetLines({ ...row, prevParts }).map(line => ({ account: line.account, name: names[line.account] || line.account, debitMinor: line.debit, creditMinor: line.credit, ...(line.period ? { period: line.period } : {}) }));
+    // 2.5.3 P2: önceki yıl azalışının ayrı satırı adında dönemini taşır (ör. "İndirilecek KDV (Aralık 2025)").
+    return vatOffsetLines({ ...row, prevParts }).map(line => ({ account: line.account, name: line.period ? `${names[line.account]} (${monthLabel(line.period)})` : names[line.account] || line.account, debitMinor: line.debit, creditMinor: line.credit, ...(line.period ? { period: line.period } : {}) }));
   }
   function offsetList() {
     const entries = ledger()?.build ? ledger().build() : [];

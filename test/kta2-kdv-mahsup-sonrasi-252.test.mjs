@@ -19,7 +19,8 @@ const fn = name => {
 };
 const K = "2026-12-31";
 const months = rows => new Map(Object.entries(rows));
-const ROW = { ay: "2026-12", eskiHesaplananMinor: 10000, hesaplananMinor: 12000, eskiIndirilecekMinor: 6000, indirilecekMinor: 6000, kilitli: false, sonrakiMahsuplar: [] };
+// 2.5.3 P2 (B 215 D-2, B 241): satır yeniden yapılacak mahsubu da taşır (yenidenMahsup — değişen ayın kendisi; azalışta düşecek mahsup).
+const ROW = { ay: "2026-12", eskiHesaplananMinor: 10000, hesaplananMinor: 12000, eskiIndirilecekMinor: 6000, indirilecekMinor: 6000, kilitli: false, sonrakiMahsuplar: [], yenidenMahsup: ["2026-12"] };
 
 describe("KTA-2 (b) — mahsuptan sonra değişmiş KDV ayı (S-DKD2-2 = A)", () => {
   it("ölçü KDV ekranınınkiyle aynı: Hesaplanan değişti / İ arttı → var; İ azaldı ve K'ye kadar karşılanmadı → azalış satırı (O-1, S-DKSON-1 = A); karşılanmış azalış, mahsupsuz ay ve K sonrası ay → yok", () => {
@@ -30,11 +31,14 @@ describe("KTA-2 (b) — mahsuptan sonra değişmiş KDV ayı (S-DKD2-2 = A)", ()
     assert.deepEqual(aylar({ months: months({ "2026-11": { out: 20000, input: 0 }, "2026-12": { out: 10000, input: 9000 } }), active, K }).map(r => [r.ay, r.indirilecekMinor]), [["2026-12", 9000]], "geç alış (İ arttı)");
     // 2.5.2 son-o1 (O-1; S-DKSON-1 = A — kullanıcı 11.12.2026 03:47 UTC, AYNEN: "önerilerini uygula"): ekran 'Etkin' der (S4 sonraki aya taşır) ama Aralık devredilen yılın SON mahsubu —
     // azalış K'ye kadar hiçbir mahsupta düşülmez, devri DURDURUR (önceki beklenti [] bu kararla değişti). Beklenen elle: İ 6.000 → 4.000.
-    assert.deepEqual(aylar({ months: months({ "2026-11": { out: 20000, input: 0 }, "2026-12": { out: 10000, input: 4000 } }), active, K }), [{ ...ROW, hesaplananMinor: 10000, indirilecekMinor: 4000, azalis: true }], "İ AZALDI ve K'ye kadar karşılanmadı: azalış satırı");
+    // 2.5.3 P2 (B 243): azalış satırı azalışın TAM tutarını da taşır (tutarMinor).
+    assert.deepEqual(aylar({ months: months({ "2026-11": { out: 20000, input: 0 }, "2026-12": { out: 10000, input: 4000 } }), active, K }), [{ ...ROW, hesaplananMinor: 10000, indirilecekMinor: 4000, azalis: true, tutarMinor: 2000 }], "İ AZALDI ve K'ye kadar karşılanmadı: azalış satırı");
     assert.deepEqual(aylar({ months: months({ "2026-11": { out: 18000, input: 0 }, "2026-12": { out: 10000, input: 6000 } }), active, K }).map(r => [r.ay, r.eskiHesaplananMinor, r.hesaplananMinor]), [["2026-11", 20000, 18000]], "Hesaplanan AZALDI da değişikliktir");
     // S4: Kasım'ın İ'si mahsuptan sonra 1.000 azaldı → Aralık'ın İ'sinden düşülür; Aralık'a sonradan 500 İ girdi → 6.000 + 500 − 1.000 = 5.500 ≤ 6.000 → 'değişti' (artış) satırı YOK;
     // ama 500 TL karşılanmamış azalış Aralık'ta (son mahsup) kalır → son-o1 (S-DKSON-1 = A) azalış satırı 5.500 (önceki beklenti [] bu kararla değişti).
-    assert.deepEqual(aylar({ months: months({ "2026-11": { out: 20000, input: 4000 }, "2026-12": { out: 10000, input: 6500 } }), active: [{ month: "2026-11", outMinor: 20000, inMinor: 5000 }, { month: "2026-12", outMinor: 10000, inMinor: 6000 }], K }).map(r => [r.ay, r.indirilecekMinor, r.azalis]), [["2026-12", 5500, true]], "S4 taşıması düşülür; kalan 500 azalış");
+    // 2.5.3 P2 (S-O1K-1 = A, BM-253-P2-OKU (2) — 'reddin ay listesi azalışın ayıdır'): satırın ayı AZALIŞIN ayı (Kasım), İ'si fişteki 5.000 − düşülmemiş 500 = 4.500, yeniden Aralık
+    // (önceki beklenti [["2026-12", 5500, true]] — L'nin satırı — bu kararla değişti).
+    assert.deepEqual(aylar({ months: months({ "2026-11": { out: 20000, input: 4000 }, "2026-12": { out: 10000, input: 6500 } }), active: [{ month: "2026-11", outMinor: 20000, inMinor: 5000 }, { month: "2026-12", outMinor: 10000, inMinor: 6000 }], K }).map(r => [r.ay, r.indirilecekMinor, r.azalis, r.tutarMinor, r.yenidenMahsup]), [["2026-11", 4500, true, 500, ["2026-12"]]], "S4 taşıması düşülür; kalan 500 azalış");
     // Karşılanmış azalış: Kasım'ın 1.000 azalışı Aralık mahsubunda düşülmüş (fişte 5.000, ayın kendi İ'si 6.000) → satır yok.
     assert.deepEqual(aylar({ months: months({ "2026-11": { out: 20000, input: 4000 }, "2026-12": { out: 10000, input: 6000 } }), active: [{ month: "2026-11", outMinor: 20000, inMinor: 5000 }, { month: "2026-12", outMinor: 10000, inMinor: 5000 }], K }), [], "karşılanmış azalış");
     assert.deepEqual(aylar({ months: months({ "2027-01": { out: 500, input: 0 } }), active: [{ month: "2027-01", outMinor: 0, inMinor: 0 }], K }), [], "K'den sonraki ay");

@@ -23,7 +23,22 @@ const RESTART = "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın";
  * 'Düzeltme oturumunda Bitir'e yeniden basın' olur; öbür adımlar AYNEN. Ön denetimin koşulları / kodları / sayıları değişmez (iletiler plan-worker.mjs'te üretilir; dönüşüm durma
  * iletisi kurulurken — routes/devir.mjs runRenew).
  */
-export const yenileAdimi = step => (String(step ?? "").trim().replace(/\.$/, "") === RESTART ? YENILE_BITIR_ADIMI : step);
+// 2.5.3 P2 — B 244 (DEVİR NEDEN DURDU — 'ne yapmalı' Devri Yenile bağlamında): olağan devrin '… sonra devri yeniden başlatın' ve '… Ön İzleme'yi yeniden başlatın' adımları da oturumun
+// diliyle ('Düzeltme oturumunda …, sonra Bitir'e yeniden basın'); 'Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın' gibi başka biçimler AYNEN.
+const lowerFirst = text => (text ? `${text.charAt(0).toLocaleLowerCase("tr-TR")}${text.slice(1)}` : text);
+export const yenileAdimi = step => {
+  const text = String(step ?? "").trim().replace(/\.$/, "");
+  if (text === RESTART) return YENILE_BITIR_ADIMI;
+  const before = text.match(/^Devirden önce (.+), sonra devri yeniden başlatın$/);
+  if (before) return `Düzeltme oturumunda ${before[1]}, sonra Bitir'e yeniden basın`;
+  const orElse = text.match(/^Ya da (.+), sonra devri yeniden başlatın$/);
+  if (orElse) return `Ya da düzeltme oturumunda ${orElse[1]}, sonra Bitir'e yeniden basın`;
+  const then = text.match(/^(.+), sonra devri yeniden başlatın$/);
+  if (then) return `Düzeltme oturumunda ${lowerFirst(then[1])}, sonra Bitir'e yeniden basın`;
+  const preview = text.match(/^(.+) Ön İzleme'yi yeniden başlatın$/);
+  if (preview) return `${preview[1]} düzeltme oturumunda Bitir'e yeniden basın`;
+  return step;
+};
 const sampleText = (rows = [], max = 3) => {
   // Belgenin numarası (yoksa "numarasız"), carisi, tarihi ve tutarı — kullanıcı belgeyi listede bulabilsin.
   const shown = rows.slice(0, max).map(row => `${row.number || "numarasız belge"} — ${[row.cari, dayText(row.date), Number.isFinite(row.tutarMinor) ? tlText(row.tutarMinor) : ""].filter(Boolean).join(", ")}`);
@@ -705,15 +720,17 @@ const ONCEKI_YIL_NEDEN = "Geçen yılın mahsubundan sonra girilen azalışı ya
  * 2.5.3 P2 (B 215 D-2, B 243, B 241): azalış satırı azalışın AYINI ve TAM tutarını söyler; adımlar yeniden yapılacak mahsubu ve ondan sonra mahsubu yapılmış HER ayı adıyla söyler —
  * önce hepsi en yeniden başlayarak Geri Al (Geri Al yalnız en son mahsupta açıktır), sonra geri alınan her ay en eskiden başlayarak sırayla yeniden mahsup (K'nin Aralık mahsubu yoksa
  * 'Aralık mahsubunu yapın' — Aralık'ta KDV hareketi olmasa da yapılabilir); kilitli ay için önce kilit. KDV Mahsup Fişi listesi aynı mahsupları 'Mahsuptan Sonra Değişti' gösterir.
- * Dönüşün ayrinti'si satırlar; yenidenMahsupAylari = geri alınıp yeniden yapılacak etkin mahsupların ayları (liste ↔ ileti aynı ayları söyler).
+ * Dönüşün ayrinti'si satırlar; yenidenMahsupAylari = yeniden yapılması gereken (devredilen yılın) etkin mahsuplarının ayları — KDV Mahsup Fişi listesi bu ayları 'Mahsuptan Sonra Değişti'
+ * gösterir (B 241; sonraki aylar yalnız Geri Al sırası için geri alınır).
  */
 export function kdvMahsupSonrasiIletisi(rows = [], { onceki = false } = {}) {
   const list = [...rows].sort((a, b) => (a.ay < b.ay ? -1 : a.ay > b.ay ? 1 : 0));
   const where = DEVIR_TARGETS.kdvMahsup.ekran;
+  const redoOf = row => row.yenidenMahsup || (row.aralikYok ? [] : [row.ay]);
   const line = row => {
     const parts = [changeText("Hesaplanan KDV", row.eskiHesaplananMinor, row.hesaplananMinor), changeText("İndirilecek KDV", row.eskiIndirilecekMinor, row.indirilecekMinor)].filter(Boolean);
     if (row.azalis) {
-      const target = row.yenidenMahsup?.length ? listText(row.yenidenMahsup.map(monthText)) : row.aralikYok ? monthText(row.aralikYok) : "";
+      const target = redoOf(row).length ? listText(redoOf(row).map(monthText)) : row.aralikYok ? monthText(row.aralikYok) : "";
       const where2 = row.oncekiYil ? (row.aralikYok ? `; ${target} mahsubu yapılmadığı için düşülmedi` : `; ${target} mahsubu bu kayıttan önce yapıldığı için düşülmedi`) : target && target !== monthText(row.ay) ? `; ${target} mahsubunda düşülür` : "";
       // KB2-2 (YANITI BEKLİYOR): iki yıldan eski artık bugünkü gibi K'nin son mahsubunun satırında ('bu aya ya da önceki aylara').
       return `${monthText(row.ay)} KDV mahsubundan sonra bu aya${row.ikiYilOnce ? " ya da önceki aylara" : ""} İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi)${parts.length ? `: ${parts.join(", ")}` : ""}${where2}`;
@@ -721,7 +738,8 @@ export function kdvMahsupSonrasiIletisi(rows = [], { onceki = false } = {}) {
     return `${monthText(row.ay)} KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti${parts.length ? `: ${parts.join(", ")}` : ""}`;
   };
   // Yeniden yapılacak mahsuplar: satırların yeniden mahsubu + K'nin olmayan Aralık mahsubu; en eskisinden sonraki BÜTÜN etkin mahsuplar da geri alınır (Geri Al yalnız en sonda açık).
-  const redo = [...new Set(list.flatMap(row => row.yenidenMahsup || []))].sort();
+  // Satırın yeniden mahsubu (redoOf): yenidenMahsup; yoksa (eski olgu) satırın kendi ayı; K'nin Aralık mahsubu yoksa boş.
+  const redo = [...new Set(list.flatMap(redoOf))].sort();
   const missing = [...new Set(list.map(row => row.aralikYok).filter(Boolean))].sort();
   const first = [...redo, ...missing].sort()[0] || "";
   const after = [...new Set(list.flatMap(row => row.sonrakiMahsuplar || []))].filter(month => first && month > first && !redo.includes(month));
@@ -729,7 +747,7 @@ export function kdvMahsupSonrasiIletisi(rows = [], { onceki = false } = {}) {
   const lockedRows = list.filter(row => row.kilitli);
   const steps = [];
   if (onceki) steps.push("Bu ayın vergisi program dışında düzeltildiyse bir şey yapmanız gerekmez; devir sürer");
-  if (lockedRows.length && first) steps.push(`${listText([...new Set(lockedRows.flatMap(row => (row.yenidenMahsup?.length ? row.yenidenMahsup : [row.ay])))].sort().map(monthText))} Dönem Kilidi içinde; önce Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${dayText(dayBefore(`${first}-01`))} yazıp Kilitle'yi seçin (kilit geriye alınır)`);
+  if (lockedRows.length && first) steps.push(`${listText([...new Set(lockedRows.flatMap(row => (redoOf(row).length ? redoOf(row) : [row.ay])))].sort().map(monthText))} Dönem Kilidi içinde; önce Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${dayText(dayBefore(`${first}-01`))} yazıp Kilitle'yi seçin (kilit geriye alınır)`);
   if (after.length) steps.push(`Sonraki ay${after.length > 1 ? "ların" : "ın"} mahsubu yapılmış (${listText(after.map(monthText))}); Geri Al yalnız en son mahsupta açıktır, önce ${after.length > 1 ? "bu mahsupları en yeniden başlayarak" : "bu mahsubu"} geri alın`);
   if (redo.length) steps.push(`${onceki ? "Düzeltmek isterseniz devirden önce " : ""}${where} penceresinin mahsup listesinde ${listText(redo.map(monthText))} satır${redo.length > 1 ? "larında" : "ında"} Geri Al'ı seçin${redo.length > 1 ? " (en yeniden başlayarak)" : ""}`);
   // B 215 D-2: geri alınan HER ay (yeniden yapılacak mahsup ve ondan sonraki mahsuplar) — en eskiden başlayarak sırayla yeniden mahsup.
@@ -751,7 +769,7 @@ export function kdvMahsupSonrasiIletisi(rows = [], { onceki = false } = {}) {
     neYapmali: steps,
     nereye: DEVIR_TARGETS.kdvMahsup,
     ayrinti: list,
-    yenidenMahsupAylari: [...new Set([...redo, ...after])].sort(),
+    yenidenMahsupAylari: redo,
     ...(onceki ? {} : { guvence: "Verileriniz değişmedi" }),
   });
 }
