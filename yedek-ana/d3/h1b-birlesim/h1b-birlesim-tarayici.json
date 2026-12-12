@@ -1,0 +1,32 @@
+{
+  "ad": "h1b-birlesim-tarayici",
+  "komut": "node --test test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
+  "commit": "849432d520c267e0ac10b851e798718c6d5b0ec4",
+  "dal": "claude/epic-thompson-w0lc2l",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T15:38:32.185Z",
+  "sure_sn": 7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 78,
+    "gecen": 78,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/h1b-birlesim-tarayici.log",
+  "klasor": "/home/user/ofis---y-netimi",
+  "ham_cikti_sha256": "6193c51629908bab025d6a4da3af2942c8b7176bc1a129f071210be22ce1f748",
+  "ham_cikti_bayt": 23277
+}
