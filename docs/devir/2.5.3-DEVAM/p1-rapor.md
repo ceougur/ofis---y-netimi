@@ -1,9 +1,9 @@
 ANA YANIT HAZIR: e370fbe29 (çekirdek + hücreler) · 5cf9b5941 (v2.5.1 karşılaştırma + P0 uyarlaması) · kanıt a1098f39a, 6ae4e0b53 (08:06 UTC)
-SON DURUM: bütün maddeler commit + yedek dalında; uç 7d35be965 + bu rapor commit'i (aşağıda "Commit listesi" ve "Yedek dalı").
+SON DURUM (09:50 UTC): bütün maddeler commit + yedek dalında (aşağıda "Commit listesi" ve "Yedek dalı").
 
 # 2.5.3 P1 — İadenin Kestiği Taksit Kaydı — rapor (p1)
 
-SÜREN KOŞU: p1-komsu-5 (KH5 eklenmiş komşu hücre dosyası; ölçüm kilidinde ÖZEL kilit bekleyen olduğu için iki kez 590 sn'de kilit beklerken kesildi — test BAŞLAMADI; arka planda `timeout 3700` ile yeniden kuyrukta). Sonucu aşağıda "KH5" satırında.
+SÜREN KOŞU: yok. (Not: ~09:00–09:35 UTC arası ölçüm kilidinde özel kilit bekleyen vardı; iki koşu kilit beklerken 590 sn'de kesildi — test başlamadı, sonra yeniden koşuldu.)
 
 ## 1. Gözlenebilir davranış (önce → sonra)
 
@@ -55,7 +55,7 @@ ORTAK ALANA YAZIM (ders 10 — ana oturum şema kapısı + geri yükleme koşar)
 | 5 B 259 | Cari Listesi planOwnRemaining kartın kendi kalanı | KH3 | YEŞİL |
 | 6 B 264 | iki iadeli kurgu kalıcı hücre (ilkinin iptali; kilit dururken ve kaldırılıp) | H1, H2, V1, V2, G1, G2, DV2 | YEŞİL |
 | 6 B 257 | alış iadesi + kilit; alışın kendi kartı API'de AÇILAMAZ ("Taksitlendirme yalnız satışta") → n3 mutantının ön koşulu kurulamaz, n3 EŞDEĞER (aşağıda) | KH4 | YEŞİL (davranış sabitleme) |
-| 6 B 254 (4) banka geri ödemeli iade | nakit ↔ banka geri ödemeli iade aynı kayıt / sayılar | KH5 | SÜREN KOŞU (bkz. başlık) |
+| 6 B 254 (4) banka geri ödemeli iade | nakit ↔ banka (havale) geri ödemeli iade aynı kayıt (t1 100) ve sayılar (kart 900 / 100 / 800, gecikmiş 1.200, bakiye 1.800; kaldır → 800) | KH5 | YEŞİL (iki TZ) |
 | 6 B 254 (2) kapanmış karta kart tahsilatı | 2.5.3'te kilitli tam iadeli kartta K8 'plan-paid' reddi (artık kabul edilmiyor) | p1-motor-k8 (program ↔ motor: tam iadeli kart 100 TL 'plan-paid') | YEŞİL |
 | 6 B 254 m4 | — | — | DENENMEYEN (bkz.) |
 | 6 B 213 | alış iadesine işaret / kayıt yazılmaz (KH4); arşiv iadesinde işaret ÖLÇÜLDÜ: 2.5.2 kodu arşivli asıl faturaya yazılan iadeyi işaretliyor (UD4586 DVR-1); boş olan KAYITtı → captureArchivedHeld ile kapandı | KH4, DV2, DV3 | YEŞİL |
@@ -70,9 +70,9 @@ ORTAK ALANA YAZIM (ders 10 — ana oturum şema kapısı + geri yükleme koşar)
 | p1-goc68 (G1–G7) | G1–G6 kırmızı — neden: göç 68 yok, kayıt null; G7 yeşil (2.5.1 dosyası değişmez — beklenen) | — | 7/7 | 7/7 |
 | p1-motor-k8 | (motor eski) mutant e ile kırmızı | — | 2/2 | 2/2 |
 | p1-devirli (DV1–DV3) | 0/3 — DV1: devirli ["kabul","plan-paid"] ↔ devirsiz ["plan-overpay","kabul"], bakiye 700 ↔ 1.000; DV2 / DV3: devirli kayıt null, açık 01.03 + 01.04, gecikmiş 1.000 | 7872caf'te 0/3 (aynı nedenler) | 3/3 | 3/3 |
-| p1-komsu-hucre KH1–KH4 | KH1 YEŞİL (2.5.2 de en eski açık — KH1 P1'in kendi gerilemesini tutar), KH2 kırmızı ("kartta aynı sıra no iki taksitte: 2027-02-01#1 2027-03-01#1" — '1×2'), KH3 kırmızı (planOwnRemaining 900), KH4 yeşil (davranış sabitleme) | 7872caf'te KH1 kırmızı (dağıtımdan sonra iade hiç düşmüyor: açık 3 taksit, Kalan 900), KH2, KH3 kırmızı | 4/4 | 4/4 |
+| p1-komsu-hucre KH1–KH5 | KH5 kırmızı (kayıt boş; sayılar 2.5.2'de de aynı — fark yalnız kayıt), KH1 YEŞİL (2.5.2 de en eski açık — KH1 P1'in kendi gerilemesini tutar), KH2 kırmızı ("kartta aynı sıra no iki taksitte: 2027-02-01#1 2027-03-01#1" — '1×2'), KH3 kırmızı (planOwnRemaining 900), KH4 yeşil (davranış sabitleme) | 7872caf'te KH1 kırmızı (dağıtımdan sonra iade hiç düşmüyor: açık 3 taksit, Kalan 900), KH2, KH3 kırmızı | 5/5 | 5/5 |
 
-Kanıt (docs/kanit/2026-12-12/): p1-kirmizi-eski-d3d, p1-kirmizi-v251, p1-goc68-1, p1-goc68-kirmizi-eski-d3d, p1-motor-k8-1, p1-devirli-1, p1-komsu-1, p1-komsu-kirmizi-7872caf, p1-komsu-kirmizi-eski-d3d, p1-yeni-testler-UTC, p1-yeni-testler-Europe-Istanbul (6 dosya, 24/24 her TZ).
+Kanıt (docs/kanit/2026-12-12/): p1-kirmizi-eski-d3d, p1-kirmizi-v251, p1-goc68-1, p1-goc68-kirmizi-eski-d3d, p1-motor-k8-1, p1-devirli-1, p1-komsu-1, p1-komsu-5 (+ -Europe-Istanbul), p1-komsu-kirmizi-7872caf, p1-komsu-kirmizi-eski-d3d, p1-komsu5-kirmizi-eski-d3d, p1-yeni-testler-UTC, p1-yeni-testler-Europe-Istanbul (6 dosya, 24/24 her TZ).
 
 KABUL HEDEFLERİ (girdi §10; kâhin ↔ program karşılaştırması ANA OTURUMUN — `npm run test:kahin-cari`, iki TZ):
 | Kayıt | kâhin | t253-d3d program | P1 hücresindeki karşılığı |
@@ -111,7 +111,7 @@ KABUL HEDEFLERİ (girdi §10; kâhin ↔ program karşılaştırması ANA OTURUM
 | d1 göç yalnız yürürlükteki iadeleri görür | G1, G2 | d123b86a8'de (held-replay o tarihten beri değişmedi) |
 | d2 göçte iptal anı yok sayılır | G3 | aynı |
 | e motor K8 tutulan payı düşmez | p1-motor-k8 0/2 | 7872caf |
-| f heldMissing yok (kayıt tek kaynak) | KH1 | 3/4 |
+| f heldMissing yok (kayıt tek kaynak) | KH1 | 3/4 (KH5 eklenmeden önce koşuldu) |
 | g B 263 eski sıra no | KH2 | 3/4 |
 | h B 259 pay düşülmez | KH3 | 3/4 |
 | n3 (B 257) uzantıda yazım kilidi koşulu düşer | — YAŞADI (p1-komsu, kilit4b3, kilit4b4: 25/25) | EŞDEĞER: koşul yalnız işaretsiz alış iadesinde (writeLock tanımlı) anlam taşır; alış faturası kendi taksit kartını açamaz (400 payment.rest) → ownCardOf null → ownReturnLinks hiç çalışmaz. Dişli test ancak elle yazılmış veriyle (alışa bağlı kart) kurulabilir — test kuralı gereği yapılmadı |
@@ -173,7 +173,7 @@ Yok — yeni dosyalar `test/**/*.test.mjs` deseniyle npm test'e girer (ci-kapi-l
 "Güncellemeden sonra Mutabakat Günlüğü'nde 'Açılış Onarımı' satırı görürseniz: satırdaki iade için taksit kartını açın, iadenin kapattığı taksiti denetleyin; başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın."
 
 ## 17. Commit listesi (t253-d3d..)
-e370fbe29 çekirdek · 5cf9b5941 v2.5.1 karşılaştırma + P0 uyarlaması · a1098f39a / 6ae4e0b53 kanıt · 22d13c822 taslak · 3a1f17d25 göç 68 · d123b86a8 kanıt · 7872caf6c B 269 · ee444dab8 devirli + heldMissing + B 263 + B 259 · 7560ee786 komşu hücreler · 097ee1e70 BEKLENTİ BİLEREK DEĞİŞTİ (göç 68, t3hiz) · 7d35be965 kanıt · (rapor commit'leri)
+e370fbe29 çekirdek · 5cf9b5941 v2.5.1 karşılaştırma + P0 uyarlaması · a1098f39a / 6ae4e0b53 kanıt · 22d13c822 taslak · 3a1f17d25 göç 68 · d123b86a8 kanıt · 7872caf6c B 269 · ee444dab8 devirli + heldMissing + B 263 + B 259 · 7560ee786 komşu hücreler · 097ee1e70 BEKLENTİ BİLEREK DEĞİŞTİ (göç 68, t3hiz) · 7d35be965 kanıt · a55a4c04e rapor · 32dc36167 KH5 (B 254 (4)) · 9f9aa1e20 kanıt · (son rapor commit'i)
 
 ## 18. Yedek dalı
 `git ls-remote origin claude/ajan-253-p1` → bu rapor commit'inden sonra okunan uç teslim iletisinde.
