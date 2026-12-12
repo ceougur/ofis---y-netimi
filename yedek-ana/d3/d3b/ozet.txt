@@ -16,3 +16,4 @@ p00-eski hazır (t253-taban + yeni testler; kanit-araci.test.mjs → kanit-araci
 05:20:41 d3b-kanit2-ist TZ=Europe/Istanbul çıkış 0
 05:20:43 d3b-p00-eski2-kanit-ist TZ=Europe/Istanbul çıkış 1
 B 218 araç sonrası (yalnız standart çıktı): .test.mjs olmayan 0 (P00: 0); satır 560; elenen 28
+05:51:52 kahin üçlüsü BAŞLA yük 2.04 4.13 5.23
