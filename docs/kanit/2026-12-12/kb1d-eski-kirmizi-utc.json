@@ -1,0 +1,32 @@
+{
+  "ad": "kb1d-eski-kirmizi-utc",
+  "komut": "python3 -I -B docs/kanit/2026-12-12/kb1d-eski-kirmizi.py /root/destek-ortam/kb1d/eski/test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar/k42-03-c5c-ks42-sus-siniflari.json test/bagimsiz/cari/senaryolar/k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans.json test/bagimsiz/cari/senaryolar/k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar.json test/bagimsiz/cari/senaryolar/k44-01-c5c-ks43-2-iade-iptal-baska-acik-borc.json",
+  "commit": "4f073362e29d68b16caacc655c22f072aada945d",
+  "dal": "worktree-agent-a92b67ae0e6b7d48c",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T16:06:10.835Z",
+  "sure_sn": 0.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 4,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb1d/kanit/2026-12-12/kb1d-eski-kirmizi-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a92b67ae0e6b7d48c",
+  "ham_cikti_sha256": "3af5401ee28adc12795d8778d764be81f01605b4484969b4584ee0db169bfebf",
+  "ham_cikti_bayt": 1696
+}
