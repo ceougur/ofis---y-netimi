@@ -65,7 +65,30 @@ Ayrıntı ve dayanaklar `test/bagimsiz/cari/KARARLAR.md` §54 (Y42-1 … Y42-8),
 
 ## SUS'tan çıkan / SUS'a dönen anahtarlar — TAM liste
 
-(G3 dökümünden — koşu bitince)
+Kaynak: G3 dökümü `docs/kanit/2026-12-12/kb1b-g3.log` (bakım 41 kâhini ↔ bakım 42 kâhini, aynı girdi). Fark YALNIZ 2.5.0 kipinde; 2.4.4 / 2.4.5 /
+2.4.6 / 2.4.9 kiplerinde 0 fark.
+
+**SUS'tan ÇIKAN (bakım 41'de anahtar yok + belirsiz satırı → bakım 42'de değer):**
+
+| Karar | Anahtar sınıfı | Var olan elle senaryolar | Rastgele k40 (tohum 1–20) |
+|---|---|---|---|
+| 1.1 Y42-1 | `kN:fatura:<kilitli taksitli iade>:acik` / `gosterilen` / `liste:gosterilen` → 0 | d82 SIR; k40-05 / 06 / 07 / 08 ILB3 | k1 49 · k2 10 · k2b 6 · k3 32 (her biri × 3 anahtar), hepsi 0 |
+| 1.3 Y42-3 | `kN:kart:fatura:<F>:toplam` → S234 küçülmüş plan | d82 TFP 90000; k40-02 / 03 / 04 FAB2 / FAB3 30000 | KF2 40000, KF4 / KF7 / KF8 / KF12 20000, KF11 10000 (k1 / k2 / k2b / k3) |
+| 1.4 Y42-4 | `kart_tahsilat {fatura, fazlasiniAvansYaz}` carisinin kuyruğu (gecikmiş, fatura açıkları, kendi kart Kalan) | — (yeni k42-05: 45 anahtar) | — (üretici seçenek kurmuyor) |
+| 1.5 Y42-5 (b) | Düzenle görmüş kendi kartın carisi (gecikmiş, kendi kart Kalan) | — (yeni k42-06) | — |
+
+Kalkan belirsiz satırları (BELİRSİZ−): KS41-1 (d82, k40-05 … 08, rastgele 19), '1.6 — kendi kart Toplam gösterimi' (d82, k40-02 … 04, rastgele 22),
+§35 Y23-6 (i) 'Taksitte' (k40-16 / 17 — kt-M2 artık RET, kart açık; FM `taksitte` true değerle), §53 Y41-2 (c) kendi kart SUS'ları (k42-05 / 06).
+
+**DEĞER ↔ DEĞER (var olan senaryolarda):** yalnız k40-16 / k40-17 (1.2 — kt-M2 ok → ret ve onun zinciri: M bakiye −10000 → 60000, gecikmiş
+0 → 30000 / 60000, FM açık / kartta 0 → 60000, IM açık / gösterilen 10000 → 0, KM Kalan 0 → 60000, KM Ödenen 70000 → 0, taksit Ödenen'leri → 0,
+Kasa / Kasa raporu / mizan 100 −70000, mizan 120 +70000). Rastgele bölümde DEĞER farkı 0.
+
+**SUS'a DÖNEN (bakım 41'de değer → bakım 42'de SUS):** var olan senaryolarda **0**; rastgele bölümde **0**. Yalnız yeni k42-03'te (36 anahtar,
+bilerek): M4 (KS42-1), M5 (KS42-2), K4 (KS42-3). DİKKAT (ana oturum için): bakım 41 kâhini Kartı Kapat → Yeniden Aç görmüş kendi karta Taksit
+Tahsilatını DEĞERLE okuyordu (SUS koşulu yalnız 'şu an kapalı'ydı; reopen sonrası normal sınır S165 A). Bakım 42 bu hâli KS42-3 ile SUS'a
+aldı (§54 Y42-5 (c): şıkkın "Kartı Kapat görmüş" sözü ↔ "(kart kapalı)" parantezi). KS42-3'ün önerisi (A) bakım 41'in değeriyle aynı; kullanıcı A
+derse SUS kalkar, sayı bakım 41'deki gibi.
 
 ## Yeni / değişen senaryolar ve DERS 59 tablosu
 
@@ -128,7 +151,11 @@ Bakım 41 kâhini (`git archive 36a812c1d` → `/root/destek-ortam/kb1b/eski`), 
 
 ## G3 özeti
 
-(koşu bitince)
+Taban bakım 41 (36a812c1d), 234 senaryo (190 elle + 44 rastgele: s1 1–8, ux18 1–3, m2 1–3, c5c 1–5, m28 1–5, k40 1–20) × 5 kip = 1170 koşu.
+Fark: 35 senaryo, hepsi 2.5.0 kipinde (16 değişen / yeni elle + rastgele k40'ın 19 tohumu). Sınıf: DEĞER 71 · ÇIKAN 406 · DÖNEN 36 · ETİKET 4 ·
+BELİRSİZ+ 8 · BELİRSİZ− 68 · ÇÖKÜŞ 0. DÖNEN ve BELİRSİZ+ yalnız yeni k42-03 / 05 / 06'da. **Beklenmeyen fark: 0** (her fark §54 sınıflarından
+birine ya da onun zincirine düşüyor — tablo yukarıda). Kanıt aracı bu döküm için 'BELİRSİZ (özet satırı tanınmadı)' hükmü yazdı: araç TAP özet
+satırı basmayan döküm aracı (çıkış 0); döküm elle okundu.
 
 ## KULLANICIYA SORULMALI
 
