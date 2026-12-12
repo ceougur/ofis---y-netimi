@@ -659,3 +659,35 @@ describe("2.5.2 KDV-7 tur 2 — S-KDV7-1 = B ayın son günü (31.08): Temmuz ka
     }
   });
 });
+
+// 2.5.3 P2 — KDV Özeti zincirinin YIL BİLEN azalış sırası (mutant i yaşıyordu — bu test onu öldürür). KB2-1 = A + KB2-5 = A: önceki yılın (2025) düşülmemiş azalışını yalnız 2026'nın
+// Aralık'ı düşer (ayrı, '(Aralık 2025)' adlı satır); Nisan 2026 yalnız kendi yılının azalışını (Mart 2026) düşer ve satırı onunla adlanır. Bugün 03.02.2027: devredilecek yıl 2026 —
+// Aralık 2025 fişi yeniden yapılacak sayılmaz. EL HESABI (KDV %20): 2025 Aralık 391 1.000 / 191 500 (fiş 500), alış sonra İptal Et → 2025 azalışı 500; Mart 2026 391 200 / 191 100
+// (fiş 100), alış sonra İptal Et → 2026 azalışı 100; Nisan 2026 391 200 ve Aralık 2026 391 200 mahsupsuz. Nisan = 200 + 100 = 300 ('(Mart 2026)'); Aralık 2026 = 200 + 500 = 700
+// ('(Aralık 2025)'). DERS 59 — yılı bilmeden eski olandan düşen kod Nisan'ın satırını '(Aralık 2025)', Aralık'ınkini '(Aralık 2025, Mart 2026)' adlandırır (sayılar aynı) → kırmızı.
+describe("2.5.3 P2 — KDV Özeti: önceki yılın azalışı yalnız Aralık'ta, yılın kendi azalışı sonraki ayda — azalış satırının adı (yıl bilen sıra)", () => {
+  let h;
+  before(async () => {
+    h = await program("2027-02-03T12:00:00+03:00", "YB");
+    await h.sell("001", "2025-12-05", 5000);
+    const a25 = await h.buy("001", "2025-12-10", 2500);
+    assert.deepEqual(await h.offset("001", "2025-12"), [0, 50000, 0], "Aralık 2025 fişi 500");
+    await h.cancel("001", a25);
+    await h.sell("001", "2026-03-05", 1000);
+    const a26 = await h.buy("001", "2026-03-10", 500);
+    assert.deepEqual(await h.offset("001", "2026-03"), [0, 10000, 0], "Mart 2026 fişi 100");
+    await h.cancel("001", a26);
+    await h.sell("001", "2026-04-05", 1000);
+    await h.sell("001", "2026-12-05", 1000);
+  });
+  after(() => h?.close());
+
+  it("Nisan 2026 300 = 200 + Mart 2026'nın 100'ü (satır '(Mart 2026)'); Aralık 2026 700 = 200 + Aralık 2025'in 500'ü (satır '(Aralık 2025)'); 2026 yılı 1.100 = 391 600 − 191 0 + 500", async () => {
+    const year = await h.report("001", { from: "2026-01-01", to: "2026-12-31" }, "YB 2026");
+    assert.deepEqual(year.lines.filter(line => line[0] === "Nisan 2026"), [["Nisan 2026", `${R} (Mart 2026)`, 10000], ["Nisan 2026", "Ödenecek KDV", 30000]], `Nisan satırları ${JSON.stringify(year.lines)}`);
+    assert.deepEqual(year.lines.filter(line => line[0] === "Aralık 2026"), [["Aralık 2026", `${R} (Aralık 2025)`, 50000], ["Aralık 2026", "Ödenecek KDV", 70000]], `Aralık 2026 satırları ${JSON.stringify(year.lines)}`);
+    assert.deepEqual([year.h391, year.h191, ...year.three], [60000, 0, 0, 110000, 0], "2026 yılı Ödenecek 1.100 = Mart 100 (fiş) + Nisan 300 + Aralık 700");
+    balanced(year, "YB 2026", 50000);
+    assert.deepEqual((await h.preview("001", "2026-04")).three, [0, 30000, 0], "Nisan 2026 ön izlemesi 300 = rapor");
+  });
+});
