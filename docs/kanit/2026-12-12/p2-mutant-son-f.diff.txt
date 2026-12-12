@@ -1,0 +1,15 @@
+ server/lib/vat-carry.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/server/lib/vat-carry.mjs b/server/lib/vat-carry.mjs
+index 67f526213..c0c89f163 100644
+--- a/server/lib/vat-carry.mjs
++++ b/server/lib/vat-carry.mjs
+@@ -65,7 +65,7 @@ function apply(state, month, delta) {
+     for (const part of grouped(parts)) taken.push(part);
+   }
+   if (rest > 0) {
+-    consume(item => !isPrev(state, item), null);
++    // MUTANT f: yıl içinde düşülmüş azalış düşülmemiş sayılır
+     state.credit += rest;
+   } else if (rest < 0) {
+     const used = Math.min(state.credit, -rest);

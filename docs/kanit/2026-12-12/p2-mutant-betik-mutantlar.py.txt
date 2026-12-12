@@ -7,4 +7,7 @@ M = {
  "d": ("server/lib/vat-carry.mjs", "    for (const part of grouped(parts)) taken.push(part);\n", "    void parts; // MUTANT d: Aralık K−1 artığını tek satırla düşer (ayrı satır yok)\n"),
  "e": ("server/lib/devir/preflight.mjs", "  const add = (month, minor, extra) => {\n", "  const add = (month0, minor, extra) => {\n    const month = extra.yenidenMahsup[0] || month0; // MUTANT e: reddin ay listesi = yeniden yapılacak ay\n"),
  "f": ("server/lib/vat-carry.mjs", "    consume(item => !isPrev(state, item), null);\n", "    // MUTANT f: yıl içinde düşülmüş azalış düşülmemiş sayılır\n"),
+ "g": ("server/lib/vat-carry.mjs", "    const closingLast = closingYear !== null && state.year === closingYear && lastOfYear(item) && !busyAfter(item);\n", "    const closingLast = false; // MUTANT g: Aralık'ı mahsupsuz bitmiş yılın son fişi yeniden yapılacak sayılmaz\n"),
+ "h": ("server/routes/tax.mjs", "      if (redoMonths.has(month)) return { ...shape(month, step), offsetState: \"stale\" };\n", "      // MUTANT h: yeniden yapılacak mahsup KDV Özeti'nde fişten (güncel değil sayılmaz)\n"),
+ "i": ("server/routes/tax.mjs", "        const order = month.endsWith(\"-12\") ? [...owed.filter(prevYear), ...owed.filter(item => !prevYear(item))] : owed.filter(item => !prevYear(item));\n", "        const order = owed; // MUTANT i: KDV Özeti zinciri yılı bilmeden düşer\n"),
 }
