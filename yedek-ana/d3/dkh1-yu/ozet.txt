@@ -1,0 +1,8 @@
+1a4437e64edeb584a501f938eff20739d6e5c3516fb31f7f97d7df68359b3772  /root/destek-ortam/ana-yk/dkh1-yu/dar-h1.mjs
+9f2b5f0d97b2088ffc0b7ab1787f40bed192ac39d5bd58b36d9bd0da25c4149f  /root/destek-ortam/ana-yk/dkh1-yu/eski-veri.mjs
+08:11:35 BAŞLA yük 0.05 1.79 2.76 d3e 73765e6e8 p0-eski 2b3282a3a
+A yeni çıkış 0
+A eski (v2.5.2) çıkış 0
+faz1 (v2.5.2) çıkış 0
+faz2 (yeni) çıkış 0
+08:13:21 BİTTİ yük 0.17 1.35 2.50

@@ -1,0 +1,7 @@
+(node:8401) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✗ [A] ilk açılışta Gider kutusu 653; ekrandan kaydedilen ayar Diğer Gider 770 / Diğer Gelir 642; sonra + Diğer İşlem: Gelir kutusu 649 (beklenen 642), Gider kutusu 653 (beklenen 770); defter BNK-2026-000005:expense:653:D:432100 (gövde 653)
+· [A] bir kayıttan sonra yeniden açılan formda Gider kutusu 653
+✓ [SON] admin sayfa hatası: yok
+
+DK-H1 (/root/destek-ortam/ana-yk/p0-eski): 1 uygun, 1 aykırı

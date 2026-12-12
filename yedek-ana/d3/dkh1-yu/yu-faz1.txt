@@ -1,0 +1,12 @@
+(node:8524) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAZ1 v2.5.2 kayıtları:
+BNK-2026-000002|active|Eski API 653|expense|653|D|165300
+BNK-2026-000002|active|Eski API 653|bank|102|C|165300
+BNK-2026-000003|active|Eski API 770|expense|770|D|177000
+BNK-2026-000003|active|Eski API 770|bank|102|C|177000
+BNK-2026-000004|active|Eski API 646|bank|102|D|164600
+BNK-2026-000004|active|Eski API 646|income|646|C|164600
+BNK-2026-000005|active|Eski ekran kira|expense|653|D|900000
+BNK-2026-000005|active|Eski ekran kira|bank|102|C|900000
+plan yükü gl=653
