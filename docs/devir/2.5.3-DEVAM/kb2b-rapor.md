@@ -9,7 +9,7 @@ Başlangıç: 12.12.2026 08:09 UTC. Taban 974436858 (kâhin klasörünün son co
 - İş 2: elle senaryolar s205 … s210c + BakimB21, beklenenler model değişmeden ÖNCE (2e47d2150).
 - İş 4 (eski kâhin kırmızısı, iki TZ): 15 test, 10 kırmızı, 5 yeşil ("zaten var") — kanıt dff4040a4.
 - İş 1: model değişiklikleri + eski beklentilerin elle yeniden hesabı (bf7d66eb6); öz test iki TZ 418 / 418.
-- SÜREN KOŞU: yeni mutant aralığı 467:482 (15 mutant) iki TZ'de — başlatıldı, ölçüm kilidinin (özel kilit, başka işin ölçümü) bırakılmasını bekliyor (08:41 UTC).
+- SÜREN KOŞU: yeni mutant aralığı 467:482 (15 mutant) iki TZ'de — başlatıldı (08:38 UTC), ölçüm kilidinin bırakılmasını bekliyor: özel kilidi ana oturumun hız ölçümü (hiz-d3.sh, 8 parça) tutuyor (08:51 UTC'de hâlâ; ders 52 gereği yük başlatılmıyor).
 
 ## 2. Madde madde yorum (README İ21-1 … İ21-9 + "Kod sırasında netleşen")
 - **1.1 kb2-1 = A — zaten var** (M8-4 / §4 (10)); model değişmedi. Yeni s205 (devirsiz, adımsız: Aralık mahsubundan sonra Aralık alışı İPTAL, Ocak mahsubu): Ocak 360 alacak 40,00, 191 bakiyesi −60,00. TEK okuma.
@@ -27,3 +27,20 @@ README "SÜRÜCÜ İÇİN (bakım 21)" 1–5: kalemsiz iade bölmesi sürücüde
 ## 4. SUS'tan çıkan / SUS'a dönen anahtarlar
 - **SUS'tan ÇIKAN:** devirde K−2 ve öncesinin mahsuplu ayında düşülmemiş azalış (bakım 20 İ20-3 SUS (2)) → `redler` (`DEVIR_KDV_MAHSUBU`), `redler/0/aylar` (s206: ["2024-12"]).
 - **SUS'a DÖNEN (yeni):** (s1) Y−2 ve öncesinin düşülmemiş mahsuplu azalışı varken Aralık mahsubu (fiş ve sonrası); (s2) devirde K'den önceki yılın etkin Aralık mahsubu `onceki_yil_azalis` taşıyorsa (devir ve sonrası); Mahsup Et: devirli ↔ devirsiz Açık Faturalar RET / KABUL'de ayrışıyorsa ("İ21-7 × KD3-AF") ya da Değersiz yazılmış şüpheli faturalı caride ("İ21-7 × S213"). Rastgele tohum B16 (19) ve `test_B16_devirli_mahsup_kismen_acik_belge_susar` SUS'u bu yoldan (önceki İ16-13 SUS'unun yerine).
+
+## 5. Yeni / değişen elle senaryolar ve DERS 59 TABLOSU
+| Test | Beklenen (ELLE) | Ayırt ettiği yanlış yollar | Ayırt edemediği ve nedeni |
+|---|---|---|---|
+| s205 (devirsiz, adımsız) | Ocak mahsubu sonrası 360 alacak 40,00, bakiye −280,00; 191 bakiye −60,00; 391 / 190 0 | kb2-1 B (Ocak mahsubu Aralık'ın azalan artığını ekler: 360 alacağı 100,00, 191 0) | Aralık mahsubunu Geri Al'ıp yeniden yapan yol (senaryo o adımı içermez — S4 A zaten başka senaryoda) |
+| s206 | devir RET `DEVIR_KDV_MAHSUBU`, aylar ["2024-12"] | K−1'e sınırlı durdurma (redler [] — B191); bakım 20 SUS'u (AssertionError — B190) | düşen fiş (devir durduğu için fiş yazılmıyor; iki okuma SUS — s1 / s2 birim testleri) |
+| s207 | mizan 610 borç 833,33; 191 borç 166,66; 120 alacak 999,99; devir açılışı 120 1.400,01, 360 −233,34, 590 −1.166,67; açık kalemler F1 200,01, F2 1.200,00 | KDV önce yuvarlanan bölme (833,32 + 166,67 — B194) ve yarım kuruş aşağı (B195): değişmez testinde s207'nin (M, K)'si hiçbir orana uymaz | kâhin dilinde bölme yok — programın kendi bölmesi sürücüde (SÜRÜCÜ İÇİN 1) |
+| s208 / s208d | önce RET ["2025-12"]; hareketsiz Aralık mahsubundan sonra devir geçer; açılış 120 1.320, 320 −340, 360 −180, 590 −800 | kb2-5 B (K'nin son yapılmış mahsubu — Kasım — K−1 artığını düşer: ilk devir geçer) | ileti metni (kâhinde alan yok) |
+| s209 (üç bağ) | C3 (Kapatılacak Fatura, güncel kilit): 31.01 kilidinden sonra açık kalem KT −100 (05.02) + kilit notu KT → KF1 100; C1 (iade küçültmesi, yazılış): gecikmiş 200, kart 3 × 200 kalan 200; C2 (Mahsup Et, yazılış): açık S1 400 + S2 150, gecikmiş 400 | yazılış kilidi Kapatılacak Fatura'da da (B197 — ak3b KP kalır, not yok); güncel kilit her bağda (B196 — C1 kartı / C2 Mahsup Et değişir) | fatura kartı açılışının ölçüsü ayrı senaryoda değil (iade ve Mahsup Et sınıfıyla aynı kod yolu) |
+| s209k (kart tahsilatı) | 31.01 kilidinden sonra açık kalem KT −150 (05.02), gecikmiş 0, 120|C1 −150 | kart bağı yazılış kilidinde (B198) | ödeme yönlü kart bağı ayrı senaryoda değil (aynı kod yolu; tek okuma) |
+| s210a | RET `MAHSUP_ACIK_ASIMI`; Açık Faturalar MA1 −100; açık kalem MA1 −100 | sınır yok / "bağlar önce" (B199 — kabul, MA1 0) | Mahsup Et'in tarihindeki görünüm (B19C) — bu veride tahsilat Mahsup Et'ten önce tarihli; birim testi (30.11 tahsilatı) ayırır |
+| s210b | KABUL; Açık Faturalar []; açık kalem MT −100 (20.11) | sırayı görmeyen kod (B19B — sonradan yazılan tahsilat Mahsup Et'i düşürür: RET) | — |
+| s210c | RET; Açık Faturalar MF1 100 | sınır yalnız satış belgesinde (B19A — alış tarafı denetlenmez: kabul) | — |
+| B21 birim testleri | (s1) / (s2) SUS; bölme örnekleri; değişmez n ≥ 40; Mahsup Et 30.11 tahsilatı → RET, 40 + 60 → KABUL, 60,01 → RET | B192 / B193 (SUS yok); B194 / B195; B19C (tarih görünümü) | — |
+| s67 / s73 (değişen) | g2b 100 → 0, not2b [T2 → F2 100]; s73 hat_b C2 çıkar | yazılış kilidi (B197) | güncel kilit her bağda (B196) bu veride aynı sayı — s209 ayırır |
+| s160 (değişen) | Açık Faturalar / gecikmiş TF2 280 → 408 | yazılış kilidi (B197) | — (KULLANICIYA SORULMALI 2 — teyit) |
+| s138a / s138b / s149a / s149b / s149c / s159 (değişen) | RET; s138: Açık Faturalar [S3 100, A2 −150], açık kalem A2 −50; s149: A2 −150, devirde C3 yok; s159: Açık Faturalar MHF3 100 | sınır yok (B199) | — |
