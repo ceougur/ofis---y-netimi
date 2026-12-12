@@ -1,0 +1,32 @@
+{
+  "ad": "kb1b-yk-eski-ist",
+  "komut": "python3 -I -B docs/kanit/2026-12-12/kb1b-eski-kirmizi.py /root/destek-ortam/ana-yk/kb1b-eski/test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar/d82-c5c-fazla-odeme-taksitli-fatura-iadesi.json test/bagimsiz/cari/senaryolar/k40-02-c5c-c7b-kilitsiz-iade-15-01.json test/bagimsiz/cari/senaryolar/k40-03-c5c-c7b-kilitsiz-iade-15-02.json test/bagimsiz/cari/senaryolar/k40-04-c5c-c7b-kilitsiz-iade-15-03.json test/bagimsiz/cari/senaryolar/k40-05-c5c-kilitten-sonra-iade-15-01.json test/bagimsiz/cari/senaryolar/k40-06-c5c-kilitten-sonra-iade-15-02.json test/bagimsiz/cari/senaryolar/k40-07-c5c-kilitten-sonra-iade-15-03.json test/bagimsiz/cari/senaryolar/k40-08-c5c-kilitten-sonra-iade-15-04.json test/bagimsiz/cari/senaryolar/k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03.json test/bagimsiz/cari/senaryolar/k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04.json test/bagimsiz/cari/senaryolar/k42-01-c5c-ks41-1-kilitli-iade-artani-avans-kilit-kalkar.json test/bagimsiz/cari/senaryolar/k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri.json test/bagimsiz/cari/senaryolar/k42-03-c5c-ks42-sus-siniflari.json test/bagimsiz/cari/senaryolar/k42-04-c5c-ks41-3-odenmis-taksit-kartta-kalir.json test/bagimsiz/cari/senaryolar/k42-05-c5c-ks41-4-kendi-kart-fazlasini-avans-yaz.json test/bagimsiz/cari/senaryolar/k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart.json",
+  "commit": "afbdac74d7cf7ece6f53211324deaf3bb9a912a3",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 8,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T11:03:35.382Z",
+  "sure_sn": 3.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 16,
+    "gecen": 16,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/kb1b-yk-eski-ist.log",
+  "klasor": "/root/destek-ortam/ana-yk/kb1b",
+  "ham_cikti_sha256": "b2a27aa6e5b6de9d3ae4920012aa94b9afd9c019d8b938ec5ede38eb8d368c49",
+  "ham_cikti_bayt": 6825
+}

@@ -1,0 +1,32 @@
+{
+  "ad": "kb1b-yk-mut-utc",
+  "komut": "python3 -I -B docs/kanit/2026-12-12/kb1b-yeni-mutant.py test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar 482 483 484 443 486 487 488 489 490",
+  "commit": "afbdac74d7cf7ece6f53211324deaf3bb9a912a3",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 4,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T11:03:15.469Z",
+  "sure_sn": 16.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 9,
+    "gecen": 9,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/kb1b-yk-mut-utc.log",
+  "klasor": "/root/destek-ortam/ana-yk/kb1b",
+  "ham_cikti_sha256": "8640027e83ef5df1431d913bfe97c7ab419e35be3db5abc419b96af0904b9789",
+  "ham_cikti_bayt": 5576
+}
