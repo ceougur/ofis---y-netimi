@@ -1,0 +1,158 @@
+{
+  "ad": "p2-eski-d3e-utc",
+  "komut": "node --test test/devir-p2-kdv-yil-siniri-253.test.mjs test/devir-son-o1-kdv-azalis-252.test.mjs test/kta2-kdv-mahsup-sonrasi-252.test.mjs test/son-mm1-ileti.test.mjs test/c7b-kdv-donemi-250.test.mjs test/kdv-ozeti-karma-251.test.mjs test/kdv-ozeti-kayitsiz-atlama-252.test.mjs test/kdv-ozeti-kayitsiz-ay-251.test.mjs test/kdv-ozeti-mahsup-sonrasi-251.test.mjs test/kdv-ozeti-s4-guncel-degil-251.test.mjs test/kdv-ozeti-uyusmazlik-yonu-251.test.mjs test/kdv-ozeti-rastgele-251.test.mjs",
+  "commit": "5ec8fb376ba44c8a79c771e8bc9f86d531472bd1",
+  "dal": "HEAD",
+  "kirli": 10,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T15:55:29.360Z",
+  "sure_sn": 446.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 108,
+    "gecen": 79,
+    "basarisiz": 28,
+    "iptal": 1,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 28 başarısız, 1 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Ç7b KG-7 — alış faturasında KDV İndirim Dönemi › (4) dönemi yıl sınırının ötesine alınan KDV: Aralık 2026 mahsubu 'Mahsuptan Sonra Değişti' (KB2-1 = A), Şubat'a taşınmaz; yıl içinde (Ocak → Şubat) S4 taşıması; İptal Et dönem ayından düşer",
+      "konum": "test/c7b-kdv-donemi-250.test.mjs:129:3",
+      "hata": "Şubat: kendi 300 − taşınan 100 (KB2-1 = A) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2 — KABUL TABLOSU: yeni yılın mahsubu devredilen yılın azalışını karşılamaz, taşımaz › X = 80 (s198a1): d1 RET ['2026-12'] '60,00 TL azaldı'; liste Aralık 2026 ve Ocak 2027 'Mahsuptan Sonra Değişti'; dört adım (Aralık 100, Ocak 0 / devreden 40) → d2 GEÇER; yeni yılda 360 −300, 190 +40, 191 0 — devirsiz eş aynı",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:156:3",
+      "hata": "durdurur [] · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "P2 — KABUL TABLOSU: yeni yılın mahsubu devredilen yılın azalışını karşılamaz, taşımaz › X = 20 (s198a2): d1 RET ['2026-12'] '60,00 TL azaldı' (2.5.2: '40,00 TL azaldı' — B 243); dört adımdan sonra Ocak 20; 360 −320, 190 0, 191 0 — devirsiz eş aynı",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:185:3",
+      "hata": "The input did not match the regular expression /İndirilecek KDV 60,00 TL iken 0,00 TL oldu \\(60,00 TL azaldı\\)/. Input: · \"Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 20,00 TL oldu (40,00 TL azaldı).\" (beklenen , gelen Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 20,00 TL oldu (40,00 TL azaldı).)"
+    },
+    {
+      "ad": "P2 — KABUL TABLOSU: yeni yılın mahsubu devredilen yılın azalışını karşılamaz, taşımaz › Y = 0 (s199b1) ve Y = 20: Ocak mahsubu Aralık'ın 60'ını DÜŞMEZ (ödenecek 40; 2.5.2'de 100); d1 RET ['2026-12'], d1 anında 191 −60 / 360 −280; dört adım (Aralık 100, Ocak 40) → d2; 360 −340, 191 0; Y = 20 → Ocak 20, 360 −320 — devirli = devirsiz",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:204:3",
+      "hata": "KB2-1 = A: Ocak 40 · 10000 !== 4000 (beklenen 4000, gelen 10000)"
+    },
+    {
+      "ad": "P2 — KABUL TABLOSU: yeni yılın mahsubu devredilen yılın azalışını karşılamaz, taşımaz › ADIMSIZ DEVİRSİZ (KB2-1 = A; Y verisi, adımlar YAPILMADAN): Ocak 40 kalır, 191 −60 açık; listede Aralık 2026 'Mahsuptan Sonra Değişti'",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:235:3",
+      "hata": "Expected values to be strictly equal: · 10000 !== 4000 (beklenen 4000, gelen 10000)"
+    },
+    {
+      "ad": "P2 — önceki yılın (K−1) artığı yalnız K'nin Aralık mahsubunda, ayrı satırla (KB2-5 = A, S-O1K-1 = A) › s200: d1 RET ['2025-12'] '10,00 TL azaldı'; Aralık 2026 yeniden: H 100, İ 60 + AYRI satır (B 191 10, dönem 2025-12) → ödenecek 50; d2 GEÇER, bilgi yok; açılışta dönem etiketli 191 YOK, 360 −220 — devirsiz eş aynı",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:270:3",
+      "hata": "reddin ay listesi = azalışın ayı · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2 — önceki yılın (K−1) artığı yalnız K'nin Aralık mahsubunda, ayrı satırla (KB2-5 = A, S-O1K-1 = A) › s202e4: A00 iptali 2026 mahsuplarından ÖNCE — Kasım düşmez (160), Aralık ayrı satırla düşer (50); d1 GEÇER; açılış s200 ile aynı — devirsiz eş aynı",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:296:3",
+      "hata": "Aralık DIŞI mahsup önceki yılın artığını düşmez · 17000 !== 16000 (beklenen 16000, gelen 17000)"
+    },
+    {
+      "ad": "P2 — ESKİ VERİ (a): 2.5.2'nin taşıdığı Ocak mahsubu › 2.5.2 verisi → ön izleme DURUR ['2026-12']; adımlar izlenince Aralık 100, Ocak 40; devir; yeni yılda 360 −340, 191 0",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:357:3",
+      "hata": "durdurur [] · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "P2 — saf: B 242 (tek satırda iki değişim), B 245 (sonraki ayın artışı karşılamaz), B 244 (Devri Yenile adımları) › B 242: aynı ayda Hesaplanan değişimi + düşülmemiş İndirilecek azalışı → TEK satır, iletide ikisi de",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:382:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2 — saf: B 242 (tek satırda iki değişim), B 245 (sonraki ayın artışı karşılamaz), B 244 (Devri Yenile adımları) › B 245: Aralık azalışı (60) Aralık ve Ocak mahsuplarından SONRA; Ocak'ın KENDİ mahsubundan sonraki artışı (20 ya da 80) azalışı KARŞILAMAZ — satır Aralık, tutar 60",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:391:3",
+      "hata": "Ocak artışı 2000 · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2 — saf: B 242 (tek satırda iki değişim), B 245 (sonraki ayın artışı karşılamaz), B 244 (Devri Yenile adımları) › B 245 (ortak yürüyüş): Ocak 2027'nin kendi artışı (80) Aralık 2026'nın azalışını (60) düşmez — Aralık 2027'nin ayrı satırı olarak bekler; Şubat'a tek satır taşıma yok",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:401:3",
+      "hata": "Cannot find module '/root/destek-ortam/ana-yk/p2-eski/server/lib/vat-carry.mjs' imported from /root/destek-ortam/ana-yk/p2-eski/test/devir-p2-kdv-yil-siniri-253.test.mjs"
+    },
+    {
+      "ad": "P2 — saf: B 242 (tek satırda iki değişim), B 245 (sonraki ayın artışı karşılamaz), B 244 (Devri Yenile adımları) › B 244: Devri Yenile'de 'ne yapmalı' oturumun diliyle — '… sonra devri yeniden başlatın' ve '… Ön İzleme'yi yeniden başlatın' → '… Bitir'e yeniden basın'; başka biçimler AYNEN",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:409:3",
+      "hata": "Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Kasım 2026'yı mahsup edin, sonra devri yeniden başlatın · + actual - expected · + \"Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Kasım 2026'yı mahsup edin, sonra devri yeniden başlatın\" (beklenen Düzeltme oturumunda Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Kasım 2026'yı mahsup edin, sonra Bitir'e yeniden basın, gelen Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Kasım 2026'yı mahsup edin, sonra devri yeniden başlatın)"
+    },
+    {
+      "ad": "son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A) › (a) Aralık alışı mahsuptan sonra iptal: DURDURUR ('60,00 TL azaldı'); adımlar izlenince Aralık 100, devir; yeni yılda 191 = 0, Ocak 40, 360 −340 — devirsiz eş aynı adımlarla aynı, adımsız Ocak 40 / 191 −60 (2.5.3 P2, KB2-1 = A)",
+      "konum": "test/devir-son-o1-kdv-azalis-252.test.mjs:173:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + \"Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 0,00 TL oldu (60,00 TL azaldı).\" (beklenen Aralık 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 0,00 TL oldu (60,00 TL azaldı)., gelen Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 0,00 TL oldu (60,00 TL azaldı).)"
+    },
+    {
+      "ad": "son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A) › (d) iki ayda azalış (Kasım ve Aralık alışları Aralık mahsubundan SONRA iptal): iki ay ayrı satır (Kasım 40, Aralık 60 — 2.5.3 P2); adımlar yürür; Aralık 140, yeni yılda 191 = 0, 360 −340 — devirsiz eş aynı",
+      "konum": "test/devir-son-o1-kdv-azalis-252.test.mjs:240:3",
+      "hata": "The input did not match the regular expression /^Kasım 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt .*: İndirilecek KDV 40,00 TL iken 0,00 TL oldu \\(40,00 TL azaldı\\); Aralık 2026 mahsubunda düşülür; Aralık 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt .*: İndirilecek KDV 60,00 TL iken 0,00 TL oldu \\(60,00 TL azaldı\\)\\.$/. Input: · \"Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken -40,00 TL oldu (100,00 TL azaldı).\" (beklenen , gelen Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken -40,00 TL oldu (100,00 TL azaldı).)"
+    },
+    {
+      "ad": "son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A) › (f) önceki yılın ayının azalışı (2025 Aralık mahsubundan sonra 2025 alışı iptal; 2026'da KDV yok): DURDURUR ('10,00 TL azaldı'; 2.5.3 P2), 'Aralık 2026'yı mahsup edin' → devir yapılır",
+      "konum": "test/devir-son-o1-kdv-azalis-252.test.mjs:270:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A) › (f2) BAŞ MİMAR KARARI GEREKİYOR noktası — önceki yılın ayı, devredilen yılın mahsuplarından SONRA azalırsa: azalış devredilen yılın son mahsubunda (Aralık 2026) düşülecek tutar sayılır → DURDURUR ('10,00 TL azaldı')",
+      "konum": "test/devir-son-o1-kdv-azalis-252.test.mjs:288:3",
+      "hata": "The input did not match the regular expression /^Aralık 2025 .*: İndirilecek KDV 10,00 TL iken 0,00 TL oldu \\(10,00 TL azaldı\\); Aralık 2026 mahsubu bu kayıttan önce yapıldığı için düşülmedi\\.$/. Input: · \"Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 50,00 TL oldu (10,00 TL azaldı).\" (beklenen , gelen Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 50,00 TL oldu (10,00 TL azaldı).)"
+    },
+    {
+      "ad": "son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A) › (j) devirden ÖNCE Ocak mahsubu yapılmış: Ocak 40 (azalışı düşmez); DURUR; dört adım → devirli = devirsiz (Ocak 40, 191 0, 360 −340)",
+      "konum": "test/devir-son-o1-kdv-azalis-252.test.mjs:318:3",
+      "hata": "Expected values to be strictly equal: · 10000 !== 4000 (beklenen 4000, gelen 10000)"
+    },
+    {
+      "ad": "son-o1 (g) — 2.5.1'in gerçek koduyla üretilmiş veri: mahsuptan sonra silinmiş Aralık alışı devri durdurur › (g) 2.5.1 verisi → ön izleme DURUR ('60,00 TL azaldı'); adımlar izlenince Aralık 100, devir; yeni yılda 191 = 0, Ocak 40, 360 −340",
+      "konum": "test/devir-son-o1-kdv-azalis-252.test.mjs:361:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + \"Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 0,00 TL oldu (60,00 TL azaldı).\" (beklenen Aralık 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 0,00 TL oldu (60,00 TL azaldı)., gelen Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 0,00 TL oldu (60,00 TL azaldı).)"
+    },
+    {
+      "ad": "2.5.1 M1 küçük tur 2 — KDV Özeti karma ay: devreden yönde, yön dönmesi ve yıl dönümü › 002 yön dönmesi + yıl dönümü: Aralık 2026 yeniden yapılacak mahsup — rapor bugünkü hesap 200 (2.5.3 P2; önceden karma 0 / 0 / 300); Ocak 2027 200; Aralık–Ocak 400 = 391; Ocak fişi 200, uyuşmazlık yok; onarım",
+      "konum": "test/kdv-ozeti-karma-251.test.mjs:271:3",
+      "hata": "Aralık: bugünkü hesap — 391 200, İ 0 → ödenecek 200 [[\"Hesaplanan KDV (391) (İadeler Düşülmüş)\",\"200,00 TL\"],[\"İndirilecek KDV (191) (İadeler Düşülmüş)\",\"0,00 TL\"],[\"Alıcı Olarak Kesilen Tevkifat (2 No.lu)\",\"0,00 TL\"],[\"Önceki Dönemden Devreden KDV\",\"0,00 TL\"],[\"Ödenecek KDV\",\"0,00 TL\"],[\"Sonraki Döneme Devreden KDV\",\"300,00 TL\"],[\"KDV Mahsup Fişi\",\"Aralık 2026\"],[\"Mahsuptan Sonra Değişen Ay\",\"Aralık 2026 (mahsup fişi güncel değil — Hesaplanan KDV bugünkü kayıtlardan, İndirilecek KDV kesilmiş mahsup fişinden alındı, azalma sonraki mahsupta düşülür; mahsubu geri alıp yeniden mahsup edin)\"]] · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.2 KDV-7 — DÜŞÜK (1) yıl sonu: 31.12.2026 Aralık mahsuplu, Kasım alışı İptal Et → azalış Ocak 2027'de › 31.12: Bu Yıl (2026) 1.200 = 391 − 191 (Aralık 'güncel değil' — KB2-1 = A), 'Düşülecek Ay' notu yok; Ocak 2027 raporu 0 / 0 / 0 = ön izleme; 01.01.2027 Bu Yıl (2027) 0, özet satırı yok",
+      "konum": "test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:333:3",
+      "hata": "Bu Yıl 2026 Ödenecek 1.200 = Kasım 500 (fiş) + Aralık 700 (bugünkü hesap; önce 700 = fişler) [[\"Hesaplanan KDV (391) (İadeler Düşülmüş)\",\"1.200,00 TL\"],[\"İndirilecek KDV (191) (İadeler Düşülmüş)\",\"0,00 TL\"],[\"Alıcı Olarak Kesilen Tevkifat (2 No.lu)\",\"0,00 TL\"],[\"Önceki Dönemden Devreden KDV\",\"0,00 TL\"],[\"Ödenecek KDV\",\"700,00 TL\"],[\"Sonraki Döneme Devreden KDV\",\"0,00 TL\"],[\"KDV Mahsup Fişi\",\"Kasım 2026, Aralık 2026\"],[\"Mahsuptan Sonra Değişen Ay\",\"Kasım 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)\"],[\"İndirilecek KDV Azalışı Düşülecek Ay\",\"Ocak 2027: 500,00 TL (Kasım 2026) (mahsubu kesilmiş aylardan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar sonraki ayın mahsubunda düşülür; bu aralığın ödenecek ve devreden KDV'sine girmedi)\"]] · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.2 KDV-7 tur 2 — S-KDV7-1 = B yıl dönümü: Aralık 2026 kayıtsız, Ocak 2027 mahsup, SONRA Ekim alışı İptal Et (bugün 03.02.2027) › Aralık 0 / 0 / 0; Ocak 2027 0 / 200 / 0 = fiş, not yok; Şubat 2027 0 / 0 / 0 = ön izleme (KB2-1 = A); Bu Yıl (2027) 200; 2026 yılı 1.400 (Kasım 'güncel değil'); Tüm Zamanlar 1.600 (DEĞİŞMEDİ)",
+      "konum": "test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:591:3",
+      "hata": "Y1 Şubat 2027 raporu = ön izleme 0 (önce 500 — azalış yılı geçmez) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P2 — KDV Özeti: önceki yılın azalışı yalnız Aralık'ta, yılın kendi azalışı sonraki ayda — azalış satırının adı (yıl bilen sıra) › Nisan 2026 300 = 200 + Mart 2026'nın 100'ü (satır '(Mart 2026)'); Aralık 2026 700 = 200 + Aralık 2025'in 500'ü (satır '(Aralık 2025)'); 2026 yılı 1.100 = 391 600 − 191 0 + 500",
+      "konum": "test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:685:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "2.5.3 P2 — KDV Özeti: önceki yılın azalışı yalnız Aralık'ta, yılın kendi azalışı sonraki ayda — azalış satırının adı (yıl bilen sıra)",
+      "konum": "test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:668:1",
+      "hata": "Mart 2026 fişi 100 · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.1 M1 küçük tur 8 — yıl dönümü (Aralık azalışı Ocak'ta), iki azalış ayı, 27.11 B (hareketsiz sonraki ay tek başına) › 001 yıl dönümü: Ocak 2027 kayıtsız 0 / 0 / 0 = ön izleme, satır yok (KB2-1 = A); Kasım 2026 – Ocak 2027 1.200 = 391 − 191; Şubat 2027 (Bu Ay) notsuz; 2026 yılı 1.200 (Aralık 'güncel değil')",
+      "konum": "test/kdv-ozeti-kayitsiz-ay-251.test.mjs:283:3",
+      "hata": "Ocak 2027 ön izlemesi 0 (önce 200 — azalış yılı geçmez) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.1 M1 küçük tur 8 — yıl dönümü (Aralık azalışı Ocak'ta), iki azalış ayı, 27.11 B (hareketsiz sonraki ay tek başına) › 002 iki azalış ayı (Ekim + Kasım, sonraki fişler önce kesilmiş): Aralık 2026 'güncel değil' 1.200, satır '(Ekim 2026, Kasım 2026)'; Ocak 2027 0 (KB2-1 = A); Eylül–Ocak = 391 − 191; tek ay ve kısmi aralıkta özet satırı yalnız aralıktan önceki azalış",
+      "konum": "test/kdv-ozeti-kayitsiz-ay-251.test.mjs:306:3",
+      "hata": "Ocak 2027 0 (önce 400) · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/p2/kanit/2026-12-12/p2-eski-d3e-utc.log",
+  "klasor": "/root/destek-ortam/ana-yk/p2-eski",
+  "ham_cikti_sha256": "1486e0f54040f2d2952356e97970b0fc2584f98af95e5cac4c40b495e110b5f8",
+  "ham_cikti_bayt": 109259
+}

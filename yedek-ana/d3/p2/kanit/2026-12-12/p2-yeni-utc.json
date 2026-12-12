@@ -1,0 +1,32 @@
+{
+  "ad": "p2-yeni-utc",
+  "komut": "node --test test/devir-p2-kdv-yil-siniri-253.test.mjs test/devir-son-o1-kdv-azalis-252.test.mjs test/kta2-kdv-mahsup-sonrasi-252.test.mjs test/son-mm1-ileti.test.mjs",
+  "commit": "6ef66b7cc56e3c83270c5bf0958d3cdfa640da69",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T15:46:34.895Z",
+  "sure_sn": 38.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 36,
+    "gecen": 36,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/p2/kanit/2026-12-12/p2-yeni-utc.log",
+  "klasor": "/root/destek-ortam/ana-yk/p2-yk",
+  "ham_cikti_sha256": "83b110648c2b982b9003088abb75a07ff4fc882b409ea1a457f272aff49e6661",
+  "ham_cikti_bayt": 24206
+}

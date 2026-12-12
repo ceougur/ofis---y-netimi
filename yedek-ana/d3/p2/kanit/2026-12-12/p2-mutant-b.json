@@ -1,0 +1,83 @@
+{
+  "ad": "p2-mutant-b",
+  "komut": "node --test test/devir-p2-kdv-yil-siniri-253.test.mjs test/devir-son-o1-kdv-azalis-252.test.mjs test/kta2-kdv-mahsup-sonrasi-252.test.mjs",
+  "commit": "6ef66b7cc56e3c83270c5bf0958d3cdfa640da69",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T16:11:39.737Z",
+  "sure_sn": 38.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 28,
+    "gecen": 18,
+    "basarisiz": 10,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 10 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "P2 — KABUL TABLOSU: yeni yılın mahsubu devredilen yılın azalışını karşılamaz, taşımaz › X = 20 (s198a2): d1 RET ['2026-12'] '60,00 TL azaldı' (2.5.2: '40,00 TL azaldı' — B 243); dört adımdan sonra Ocak 20; 360 −320, 190 0, 191 0 — devirsiz eş aynı",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:185:3",
+      "hata": "listenin bütün 'Mahsuptan Sonra Değişti' satırları · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2 — KABUL TABLOSU: yeni yılın mahsubu devredilen yılın azalışını karşılamaz, taşımaz › Y = 0 (s199b1) ve Y = 20: Ocak mahsubu Aralık'ın 60'ını DÜŞMEZ (ödenecek 40; 2.5.2'de 100); d1 RET ['2026-12'], d1 anında 191 −60 / 360 −280; dört adım (Aralık 100, Ocak 40) → d2; 360 −340, 191 0; Y = 20 → Ocak 20, 360 −320 — devirli = devirsiz",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:204:3",
+      "hata": "KB2-1 = A: Ocak 40 · 10000 !== 4000 (beklenen 4000, gelen 10000)"
+    },
+    {
+      "ad": "P2 — KABUL TABLOSU: yeni yılın mahsubu devredilen yılın azalışını karşılamaz, taşımaz › ADIMSIZ DEVİRSİZ (KB2-1 = A; Y verisi, adımlar YAPILMADAN): Ocak 40 kalır, 191 −60 açık; listede Aralık 2026 'Mahsuptan Sonra Değişti'",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:235:3",
+      "hata": "Expected values to be strictly equal: · 10000 !== 4000 (beklenen 4000, gelen 10000)"
+    },
+    {
+      "ad": "P2 — önceki yılın (K−1) artığı yalnız K'nin Aralık mahsubunda, ayrı satırla (KB2-5 = A, S-O1K-1 = A) › s200: d1 RET ['2025-12'] '10,00 TL azaldı'; Aralık 2026 yeniden: H 100, İ 60 + AYRI satır (B 191 10, dönem 2025-12) → ödenecek 50; d2 GEÇER, bilgi yok; açılışta dönem etiketli 191 YOK, 360 −220 — devirsiz eş aynı",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:270:3",
+      "hata": "KDV Mahsup Fişi listesi aynı ayları 'Mahsuptan Sonra Değişti' gösterir (B 241 — tek hesap) · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "P2 — önceki yılın (K−1) artığı yalnız K'nin Aralık mahsubunda, ayrı satırla (KB2-5 = A, S-O1K-1 = A) › s202e4: A00 iptali 2026 mahsuplarından ÖNCE — Kasım düşmez (160), Aralık ayrı satırla düşer (50); d1 GEÇER; açılış s200 ile aynı — devirsiz eş aynı",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:296:3",
+      "hata": "Aralık DIŞI mahsup önceki yılın artığını düşmez · 17000 !== 16000 (beklenen 16000, gelen 17000)"
+    },
+    {
+      "ad": "P2 — ESKİ VERİ (a): 2.5.2'nin taşıdığı Ocak mahsubu › 2.5.2 verisi → ön izleme DURUR ['2026-12']; adımlar izlenince Aralık 100, Ocak 40; devir; yeni yılda 360 −340, 191 0",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:357:3",
+      "hata": "listenin bütün 'Mahsuptan Sonra Değişti' satırları · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2 — saf: B 242 (tek satırda iki değişim), B 245 (sonraki ayın artışı karşılamaz), B 244 (Devri Yenile adımları) › B 245 (ortak yürüyüş): Ocak 2027'nin kendi artışı (80) Aralık 2026'nın azalışını (60) düşmez — Aralık 2027'nin ayrı satırı olarak bekler; Şubat'a tek satır taşıma yok",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:401:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A) › (a) Aralık alışı mahsuptan sonra iptal: DURDURUR ('60,00 TL azaldı'); adımlar izlenince Aralık 100, devir; yeni yılda 191 = 0, Ocak 40, 360 −340 — devirsiz eş aynı adımlarla aynı, adımsız Ocak 40 / 191 −60 (2.5.3 P2, KB2-1 = A)",
+      "konum": "test/devir-son-o1-kdv-azalis-252.test.mjs:173:3",
+      "hata": "devirsiz eş, adımsız (KB2-1 = A: Ocak 40) · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A) › (f2) BAŞ MİMAR KARARI GEREKİYOR noktası — önceki yılın ayı, devredilen yılın mahsuplarından SONRA azalırsa: azalış devredilen yılın son mahsubunda (Aralık 2026) düşülecek tutar sayılır → DURDURUR ('10,00 TL azaldı')",
+      "konum": "test/devir-son-o1-kdv-azalis-252.test.mjs:288:3",
+      "hata": "191 açılışları: [[\"2025-12\",-1000],[\"2026-12\",1000]] · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A) › (j) devirden ÖNCE Ocak mahsubu yapılmış: Ocak 40 (azalışı düşmez); DURUR; dört adım → devirli = devirsiz (Ocak 40, 191 0, 360 −340)",
+      "konum": "test/devir-son-o1-kdv-azalis-252.test.mjs:318:3",
+      "hata": "Expected values to be strictly equal: · 10000 !== 4000 (beklenen 4000, gelen 10000)"
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/p2/kanit/2026-12-12/p2-mutant-b.log",
+  "klasor": "/root/destek-ortam/ana-yk/p2-mut",
+  "ham_cikti_sha256": "c1f56d72eef3ed99349633a0687d7ccde1cb21cc998641b252a8d3127c14386a",
+  "ham_cikti_bayt": 29231
+}

@@ -1,0 +1,53 @@
+{
+  "ad": "p2-mutant-a",
+  "komut": "node --test test/devir-p2-kdv-yil-siniri-253.test.mjs test/devir-son-o1-kdv-azalis-252.test.mjs test/kta2-kdv-mahsup-sonrasi-252.test.mjs",
+  "commit": "6ef66b7cc56e3c83270c5bf0958d3cdfa640da69",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T16:09:56.448Z",
+  "sure_sn": 48.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 28,
+    "gecen": 24,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "P2 — KABUL TABLOSU: yeni yılın mahsubu devredilen yılın azalışını karşılamaz, taşımaz › X = 80 (s198a1): d1 RET ['2026-12'] '60,00 TL azaldı'; liste Aralık 2026 ve Ocak 2027 'Mahsuptan Sonra Değişti'; dört adım (Aralık 100, Ocak 0 / devreden 40) → d2 GEÇER; yeni yılda 360 −300, 190 +40, 191 0 — devirsiz eş aynı",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:156:3",
+      "hata": "durdurur [] · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "P2 — KABUL TABLOSU: yeni yılın mahsubu devredilen yılın azalışını karşılamaz, taşımaz › X = 20 (s198a2): d1 RET ['2026-12'] '60,00 TL azaldı' (2.5.2: '40,00 TL azaldı' — B 243); dört adımdan sonra Ocak 20; 360 −320, 190 0, 191 0 — devirsiz eş aynı",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:185:3",
+      "hata": "The input did not match the regular expression /İndirilecek KDV 60,00 TL iken 0,00 TL oldu \\(60,00 TL azaldı\\)/. Input: · \"Aralık 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 20,00 TL oldu (40,00 TL azaldı).\" (beklenen , gelen Aralık 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 20,00 TL oldu (40,00 TL azaldı).)"
+    },
+    {
+      "ad": "P2 — ESKİ VERİ (a): 2.5.2'nin taşıdığı Ocak mahsubu › 2.5.2 verisi → ön izleme DURUR ['2026-12']; adımlar izlenince Aralık 100, Ocak 40; devir; yeni yılda 360 −340, 191 0",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:357:3",
+      "hata": "durdurur [] · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "P2 — saf: B 242 (tek satırda iki değişim), B 245 (sonraki ayın artışı karşılamaz), B 244 (Devri Yenile adımları) › B 245: Aralık azalışı (60) Aralık ve Ocak mahsuplarından SONRA; Ocak'ın KENDİ mahsubundan sonraki artışı (20 ya da 80) azalışı KARŞILAMAZ — satır Aralık, tutar 60",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:391:3",
+      "hata": "Ocak artışı 2000 · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/p2/kanit/2026-12-12/p2-mutant-a.log",
+  "klasor": "/root/destek-ortam/ana-yk/p2-mut",
+  "ham_cikti_sha256": "6415e816517314a6b7c5ff0170ab78f89dfb6e5469f86b87a060b4b2aaed0800",
+  "ham_cikti_bayt": 26540
+}

@@ -1,0 +1,26 @@
+15:44:48 BAŞLA hepsi yük 2.14 3.53 2.36
+15:47:13 p2-yeni-utc TZ=UTC çıkış 0 · [kanit] p2-yeni-utc: GEÇTİ · çıkış 0 · 36/36 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 6ef66b7 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 ·
+15:55:23 p2-yeni-ist TZ=Europe/Istanbul çıkış 0 · [kanit] p2-yeni-ist: GEÇTİ · çıkış 0 · 108/108 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 6ef66b7 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 
+16:02:56 p2-eski-d3e-utc TZ=UTC çıkış 1 · [kanit] p2-eski-d3e-utc: BAŞARISIZ (çıkış 1; 28 başarısız, 1 iptal) · çıkış 1 · 79/108 geçti, 28 başarısız, 1 iptal, 0 atlanan · commit 5ec8f
+16:09:51 p2-eski-d3e-ist TZ=Europe/Istanbul çıkış 1 · [kanit] p2-eski-d3e-ist: BAŞARISIZ (çıkış 1; 28 başarısız, 1 iptal) · çıkış 1 · 79/108 geçti, 28 başarısız, 1 iptal, 0 atlanan · commit 5ec8f
+uygulandı a
+16:10:44 p2-mutant-a TZ=UTC çıkış 1 · [kanit] p2-mutant-a: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 24/28 geçti, 4 başarısız, 0 iptal, 0 atlanan · commit 6ef66b7 +1 d
+uygulandı a2
+16:11:39 p2-mutant-a2 TZ=UTC çıkış 1 · [kanit] p2-mutant-a2: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 27/28 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 6ef66b7 +1 
+uygulandı b
+16:12:18 p2-mutant-b TZ=UTC çıkış 1 · [kanit] p2-mutant-b: BAŞARISIZ (çıkış 1; 10 başarısız, 0 iptal) · çıkış 1 · 18/28 geçti, 10 başarısız, 0 iptal, 0 atlanan · commit 6ef66b7 +1
+uygulandı c
+16:13:04 p2-mutant-c TZ=UTC çıkış 1 · [kanit] p2-mutant-c: BAŞARISIZ (çıkış 1; 8 başarısız, 0 iptal) · çıkış 1 · 20/28 geçti, 8 başarısız, 0 iptal, 0 atlanan · commit 6ef66b7 +1 d
+uygulandı d
+16:13:52 p2-mutant-d TZ=UTC çıkış 1 · [kanit] p2-mutant-d: BAŞARISIZ (çıkış 1; 3 başarısız, 0 iptal) · çıkış 1 · 25/28 geçti, 3 başarısız, 0 iptal, 0 atlanan · commit 6ef66b7 +1 d
+uygulandı e
+16:14:39 p2-mutant-e TZ=UTC çıkış 1 · [kanit] p2-mutant-e: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 24/28 geçti, 4 başarısız, 0 iptal, 0 atlanan · commit 6ef66b7 +1 d
+uygulandı f
+16:15:07 p2-mutant-f TZ=UTC çıkış 1 · [kanit] p2-mutant-f: BAŞARISIZ (çıkış 1; 5 başarısız, 0 iptal) · çıkış 1 · 23/28 geçti, 5 başarısız, 0 iptal, 0 atlanan · commit 6ef66b7 +1 d
+uygulandı g
+16:22:28 p2-mutant-g TZ=UTC çıkış 1 · [kanit] p2-mutant-g: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 98/100 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit 6ef66b7 +1 
+uygulandı h
+16:29:53 p2-mutant-h TZ=UTC çıkış 1 · [kanit] p2-mutant-h: BAŞARISIZ (çıkış 1; 7 başarısız, 0 iptal) · çıkış 1 · 93/100 geçti, 7 başarısız, 0 iptal, 0 atlanan · commit 6ef66b7 +1 
+uygulandı i
+16:30:41 p2-mutant-i TZ=UTC çıkış 1 · [kanit] p2-mutant-i: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 50/51 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 6ef66b7 +1 d
+16:30:41 BİTTİ hepsi yük 4.72 3.75 3.35

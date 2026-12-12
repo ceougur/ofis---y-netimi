@@ -1,0 +1,43 @@
+{
+  "ad": "p2-mutant-g",
+  "komut": "node --test test/devir-p2-kdv-yil-siniri-253.test.mjs test/devir-son-o1-kdv-azalis-252.test.mjs test/kta2-kdv-mahsup-sonrasi-252.test.mjs test/c7b-kdv-donemi-250.test.mjs test/kdv-ozeti-karma-251.test.mjs test/kdv-ozeti-kayitsiz-atlama-252.test.mjs test/kdv-ozeti-kayitsiz-ay-251.test.mjs test/kdv-ozeti-mahsup-sonrasi-251.test.mjs test/kdv-ozeti-s4-guncel-degil-251.test.mjs test/kdv-ozeti-uyusmazlik-yonu-251.test.mjs test/kdv-ozeti-rastgele-251.test.mjs",
+  "commit": "6ef66b7cc56e3c83270c5bf0958d3cdfa640da69",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T16:15:08.014Z",
+  "sure_sn": 440.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 100,
+    "gecen": 98,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.2 KDV-7 tur 2 — S-KDV7-1 = B yıl dönümü: Aralık 2026 kayıtsız, Ocak 2027 mahsup, SONRA Ekim alışı İptal Et (bugün 03.02.2027) › Aralık 0 / 0 / 0; Ocak 2027 0 / 200 / 0 = fiş, not yok; Şubat 2027 0 / 0 / 0 = ön izleme (KB2-1 = A); Bu Yıl (2027) 200; 2026 yılı 1.400 (Kasım 'güncel değil'); Tüm Zamanlar 1.600 (DEĞİŞMEDİ)",
+      "konum": "test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:591:3",
+      "hata": "Y1 2026 yılı Ödenecek 1.400 = Ekim 500 (fiş) + Kasım 900 (bugünkü hesap; önce 900 = fişler) [[\"Hesaplanan KDV (391) (İadeler Düşülmüş)\",\"1.400,00 TL\"],[\"İndirilecek KDV (191) (İadeler Düşülmüş)\",\"0,00 TL\"],[\"Alıcı Olarak Kesilen Tevkifat (2 No.lu)\",\"0,00 TL\"],[\"Önceki Dönemden Devreden KDV\",\"0,00 TL\"],[\"Ödenecek KDV\",\"900,00 TL\"],[\"Sonraki Döneme Devreden KDV\",\"0,00 TL\"],[\"KDV Mahsup Fişi\",\"Ekim 2026, Kasım 2026\"],[\"Mahsuptan Sonra Değişen Ay\",\"Ekim 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)\"]] · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.1 M1 küçük tur 5 — KDV Özeti rastgele sıra: aralık toplamı 391 − 191 (S-DKM1K-1 = A) › yıl dönümü Eylül 2026 – Mart 2027, 150 tohum: sapma 0 (taban t251-m1k4: 2)",
+      "konum": "test/kdv-ozeti-rastgele-251.test.mjs:287:3",
+      "hata": "150 tohumda 9 sapma: · tohum 7: 2. evre 2026-09..2027-04: Ödenecek − Sonraki + Önceki 510000 ≠ 391 − 191 600000 (aralık 0 / 510000 / 0) | fiş 2026-09 [0,80000,0]; fiş 2026-10 [0,0,30000]; fiş 2026-11 [30000,220000,0]; alış iptal 2027-02; 2. evre fiş 2026-09 [0,80000,0]; 2. evre fiş 2026-10 [0,0,30000]; 2. evre fiş 2026-11 [30000,220000,0]; 2. evre fiş 2026-12 RED 409; 2. evre fiş 2027-01 [0,200000,0]; 2. evre fiş 2027-02 [0,0,0]; 2. evre fiş 2027-03 [0,10000,0]; 2. evre alış iptal 2026-11 · tohum 24: 2. evre 2026-09..2027-04: Ödenecek − Sonraki + Önceki 370000 ≠ 391 − 191 400000 (aralık 0 / 370000 / 0) | fiş 2026-09 [0,310000,0]; fiş 2026-10 [0,40000,0]; atla 2026-11; fiş 2026-12 RED 409; fiş 2027-01 [0,0,130000]; satış iptal 2026-09; alış ekle 2026-09; alış iptal 2026-11; alış iptal 2027-01; 2. evre fiş 2026-09 [0,120000,0]; 2. evre fiş 2026-10 [0,40000,0]; 2. evre fiş 2026-11 [0,150000,0]; 2. evre fiş 2026-12 RED 409; 2. evre fiş 2027-01 [0,0,50000]; 2. evre fiş 2027-02 [50000,50000,0]; 2. evre fiş 2027-03 [0,10000,0]; 2. evre alış iptal 2026-11 (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/p2/kanit/2026-12-12/p2-mutant-g.log",
+  "klasor": "/root/destek-ortam/ana-yk/p2-mut",
+  "ham_cikti_sha256": "1569e610c93c389fcaf85bc3583afd3cbf8f63e18ed9b64036f7e05f303b8365",
+  "ham_cikti_bayt": 89711
+}
