@@ -147,8 +147,11 @@ function trackTestDir(dir) {
   TEST_DIRS.add(dir);
   if (exitHookInstalled) return;
   exitHookInstalled = true;
-  process.on("exit", code => cleanupTestDirs({ exitCode: code }));
+  // Süreç sonunda bu sürecin hâlâ açık tuttuğu dosya (kapatılmamış veri tabanı) Windows'ta zaten silinemez; uzun yeniden deneme (10 × artan 200 ms ≈ 11 sn)
+  // her süreç sonunu boşuna uzatırdı. Kısa deneme (3 × artan 100 ms ≈ 0,6 sn) anlık tutmaya (virüs tarayıcı) yeter; silinemeyen klasör uyarıyla kalır.
+  process.on("exit", code => cleanupTestDirs({ exitCode: code, remove: exitRemove }));
 }
+const exitRemove = (dir, { warn } = {}) => removeTestDir(dir, { warn, rm: (target, options) => rmSync(target, { ...options, maxRetries: 3, retryDelay: 100 }) });
 export function cleanupTestDirs({ dirs = TEST_DIRS, exitCode = process.exitCode, keep = process.env.HOF_TEST_KLASOR_BIRAK, remove = removeTestDir, warn = console.warn } = {}) {
   const mode = String(keep || "").trim().toLowerCase();
   const failed = Boolean(exitCode) && exitCode !== 0;
