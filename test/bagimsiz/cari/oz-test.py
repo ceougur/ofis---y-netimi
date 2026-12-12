@@ -91,6 +91,9 @@
    kartı küçülmez, sınır görünen Kalan; sınır kenarı), k42-03 (KS42-1 / KS42-2 / KS42-3 SUS), k42-04 (ödenmiş taksit kartta kalır — Toplam değerle), k42-05 (kendi kartına 'Fazlasını Avans Yaz'), k42-06
    (kapalı kendi kartına ret; Düzenle görmüş kartta sınır düzenlenmiş tutar); k40-02 … k40-08, k40-16 / k40-17, d82 elle tabloları SUS → değer; §15 Y40-3 değişmezinde yalnız 'değer ↔ değer (1.3 ↔ Y41-1 (d))'
    Toplam'ı kabul; mutantlar 482–484, 486–490 DEĞERLE; 479 / 480 KALKTI.
+34. Bakım 43 (§55; KS42-1 = A, KS42-2 = A, KS42-3 = A, KS42-4 = A): k42-03 SUS → değer (görünen Kalan sınırı; fazla = tutar − görünen Kalan avans; Yeniden Aç görmüş kart açık), k43-01 (kart dışı paylı
+   sınıfta görünen Kalan — eşit / arası / bir kuruş fazlası), k43-02 (avansın sırası; kart dışı paylı hâlde fazla), k43-03 (Kartı Kapat → RET → Yeniden Aç → KABUL; Kapat → Düzenle açık kurulur),
+   k43-04 (KS43-2 SUS); §15 Y40-3 değişmezinin 'değer ↔ değer (1.3 ↔ Y41-1 (d))' kabulü KS42-4 = A ile tutarlı; mutantlar 491–493 (+ 486) DEĞERLE.
 Çıktı: TAP benzeri sayılar + son satır "N/M denetim geçti". Çıkış 0 yalnız hepsi geçerse.
 """
 import importlib.util
