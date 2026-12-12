@@ -3,3 +3,6 @@ HIZ D3 · taban 2b3282a3a · yeni 5ec8fb376 · N 200 · k8:1:taban k8:2:yeni k8:
 === k8 1 taban · 08:38:24 · başta yük 0.96 · GEÇERLİ (başta yük ≤ 2)
 çıkış 0 · bitti · iade kabul 200/200 · işaretli 2532 · geçerli evet · yük başta 0.96 2.34 2.27 · sonda 1.09 1.25 1.69 · sonda yük 1.09 1.25 1.69
   dış süreçler (işlemci > %5, ölçüm dışı): 
+=== k8 2 yeni · 08:48:45 · başta yük 0.85 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · iade kabul 200/200 · işaretli 2532 · geçerli evet · yük başta 0.85 1.19 1.66 · sonda 1.37 1.20 1.52 · sonda yük 1.37 1.20 1.52
+  dış süreçler (işlemci > %5, ölçüm dışı): 
