@@ -587,6 +587,10 @@ try {
   await sleep(800);
 
   console.log("  Ic) Aynı kullanıcı iki sekme: sekme 2'de Diğer Gider 770 kaydedilir; sekme 1 yenilemeden 770, defter 770");
+  // Sekme 1'in önbelleği 659 ile DOLAR (yenileme yalnız sekme 2'deki değişiklikten ÖNCE): önceki adımların 770'i önbellekte kalırsa eski kod da 770 gösterip
+  // adımı rastlantıyla geçerdi (ilk eski kod koşusunda görüldü).
+  await page.reload({ waitUntil: "load" });
+  await page.waitForSelector("#hof-sidecard", { timeout: 60000 });
   await openOther();
   await typeByMouse("other_out");
   const preTab = await glValue();
