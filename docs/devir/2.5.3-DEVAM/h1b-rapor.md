@@ -165,8 +165,18 @@ Yeni e2e dosyası açılmadı (yeni adımlar CI listesindeki senaryo-banka-h1-25
 - Sürüm notu (S-MMI-H1 cümlesine ek): "... Banka → Diğer Gider ile girilmiş eski giderler ve **planlı işlemler** Komisyon Giderleri (653) hesabında görünebilir; planlı
   işlemin hesabı Gerçekleştir penceresinde yazar — mali müşavirinizle kontrol edin."
 
-## 17. Commit listesi
-(aşağıda)
+## 17. Commit listesi (t253-d3e..; bu rapor commit'i en sonda)
+- 64d523805 2.5.3 H1b: banka ayarı kaydı / sıfırlamasında form önbellekleri boşalır (H1-DK-1); Gerçekleştir'de planın hesabı yazıyla (S-H1DK2-1 = A)
+- 02c1c3f0b 2.5.3 H1b: senaryo-banka-h1-253'e ayar ekrandan / yenilemeden (Ia, Ib, Ic iki sekme, Id plan, Ie Gelişmiş notu) ve planın hesabı (If, F) adımları
+- d2795cf41 2.5.3 H1b: senaryo-banka-210-temel adım 4'te seçenek silme yalnız hesap kutusunda (H1-DK-3)
+- 8d61bc262 2.5.3 H1b: Ic adımında sekme 1'in önbelleği değişiklikten önce 659 ile dolar (eski kodda rastlantıyla geçmesin)
+- e4f713030 2.5.3 H1b: rapor taslağı (süren koşu)
+- d2ac1d97c Kanıt: 2.5.3 H1b — senaryo-banka-h1-253 yeni kodda iki TZ 82/82, eski kopyada (t253-d3e) 19 beklenen kırmızı; 210-temel 80/80; ekran önce / sonra
+- f97d8557e 2.5.3 H1b: ANA YANIT HAZIR
+- 26497a5f8 Kanıt: 2.5.3 H1b — 210-temel dişi (Avans kopyası: geniş süzgeç yeşil, dar süzgeç kırmızı); (g) v2.5.2 ekranından kurulan 653'lü aylık plan yeni kodla Gerçekleştir
+- 8a5a3a60b 2.5.3 H1b: rapor taslağı (bölümler 1–18)
+- ef33f6950 Kanıt: 2.5.3 H1b — mutantlar (3 öldü, 1 eşdeğere yakın yaşadı), senaryo-banka-210 komşu 430/430, kaynak tarayıcılar 78/78; rapor güncel
+- (bu rapor commit'i) — yedek dalı ucu raporun son satırında
 
 ## 18. Ana oturumun yeniden koşacağı komutlar
 ```
@@ -178,3 +188,5 @@ TZ=UTC node test/e2e/senaryo-banka-210-temel.mjs
 # dişi: kopyada docs/kanit/2026-12-12/h1b/h1b-dis-avans-kopya-farki.diff.txt uygulanır; kopyanın kendi 210-temel'i yeşil, yeni 210-temel kırmızı (Avans)
 # (g): docs/kanit/2026-12-12/h1b/h1b-betik-g-eski-veri.mjs.txt (.mjs olarak node_modules bağlı klasöre) — FAZ=1 DEPO=<t253-taban kopyası> VERI=<v>; cp -a <v> <v2>; FAZ=2 DEPO=<yeni> VERI=<v2>
 ```
+
+Ortam (bitiş 10:5x UTC): yük 6,1 / 4 çekirdek (başka ajanlar), bellek available 14 GB, disk boş 34 GB. Eski kod kopyaları (eski-d3e, eski-taban) `git worktree remove --force` ile kaldırıldı; /root/destek-ortam/h1b/tmp ve (g) veri klasörleri silindi.
