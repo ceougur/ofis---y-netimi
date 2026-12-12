@@ -5676,6 +5676,8 @@ class Model:
     def kart_tahsilat_sil(self, a):
         """Bakım 41 (§53 Y41-2 (ç)) DİL EKİ (girdi §3 (b)) `kart_tahsilat_sil {tahsilat: <id>}`: faturanın kendi kartına yazılmış kart tahsilatının silinmesi — kayıt aktif değil, nakitse Kasa'dan düşer.
         Kilitli dönemdeki (tarih ≤ güncel kilit) tahsilatın ve kart_ac kartının tahsilatının silinmesi bu kâhinin alanı DEĞİL (senaryo kurulmaz). Mutant 472: iadelerin kaydı yeniden hesaplanır."""
+        if not self.k250:
+            return ("ret", "YAYGIN")  # dil eki yalnız 2.5.0 kural setinde (kart_tahsilat {fatura} ≤ 2.4.9'da ret — silinecek tahsilat yok)
         t = self.tahsilatlar.get(a["tahsilat"])
         if not t or not t.get("fkart"):
             raise SystemExit("kart_tahsilat_sil yalnız faturanın kendi kartına yazılmış kart tahsilatı (senaryo kurmaz): %s" % a["tahsilat"])
