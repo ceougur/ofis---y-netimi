@@ -16,7 +16,7 @@ Başlangıç: 12.12.2026 08:09 UTC. Taban 974436858 (kâhin klasörünün son co
 - İş 2: elle senaryolar s205 … s210c + BakimB21, beklenenler model değişmeden ÖNCE (2e47d2150).
 - İş 4 (eski kâhin kırmızısı, iki TZ): 15 test, 10 kırmızı, 5 yeşil ("zaten var") — kanıt dff4040a4.
 - İş 1: model değişiklikleri + eski beklentilerin elle yeniden hesabı (bf7d66eb6); öz test iki TZ 418 / 418.
-- SÜREN KOŞU: yeni mutant aralığı 467:482 (15 mutant) iki TZ'de — başlatıldı (08:38 UTC), ölçüm kilidinin bırakılmasını bekliyor: özel kilidi ana oturumun hız ölçümü (hiz-d3.sh, 8 parça) tutuyor (08:51 UTC'de hâlâ; ders 52 gereği yük başlatılmıyor).
+- SÜREN KOŞU: yeni mutant aralığı 467:482 iki TZ + G3 rastgele (tohum 1–20, devirli / devirsiz) — 09:24 UTC yeniden başlatıldı (kilit bekleme sınırı 3 saat); ölçüm kilidini ana oturumun hız ölçümü tutuyor.
 
 ## 2. Madde madde yorum (README İ21-1 … İ21-9 + "Kod sırasında netleşen")
 - **1.1 kb2-1 = A — zaten var** (M8-4 / §4 (10)); model değişmedi. Yeni s205 (devirsiz, adımsız: Aralık mahsubundan sonra Aralık alışı İPTAL, Ocak mahsubu): Ocak 360 alacak 40,00, 191 bakiyesi −60,00. TEK okuma.
