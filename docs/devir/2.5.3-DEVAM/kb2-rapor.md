@@ -2,7 +2,7 @@ ANA YANIT HAZIR: faf2d57d1 (kâhin: model + senaryolar + mutantlar + README) / 5
 
 # KB-2 — Muhasebe / devir kâhini bakımı 20 / K-D 8 — rapor
 
-SÜREN KOŞU: yok (ana yanıttan sonraki işler sırayla: G3 dökümü → §5.1 / 5.2 → §7 rastgele → tam mutasyon (yalnız UTC, parçalı)).
+SÜREN KOŞU: TAM mutasyon, yalnız TZ=UTC, 5 parça (0:90 … 360:467), başlangıç 06:03 UTC; her parça bitince 'Kanıt:' commit'i.
 
 ## Sonuç (5–6 cümle)
 Girdinin dört kuralı kâhine işlendi: mahsuptan sonra alış iadesinin (azaltan eş) SUS'u kalktı, artık RET (İ20-1); "K+1 mahsubu karşıladı" istisnası kâhinde hiç yoktu, yeni senaryolarla tutuldu (İ20-2);
@@ -83,8 +83,30 @@ Kaldırılanlar (gerekçe `mutasyon.py` satır içinde): B158 (parçası — KS3
 | s202e4 | KIRMIZI | eski: açılışta 191 −10 + bilgi ["2025-12"] |
 | s198a1/a1d/a2/a2d, s199b1/b1d/b2/b2d, s201a, s202e1/e2/e3, s203a/b, s204a/b | YEŞİL | zaten var (İ16-1 + M8-4; İ16-15 / İ17-7; M13 / s50) — ders 59 dişleri mutantlarla gösterildi |
 
-## G3 özeti / §5.1–5.2 / rastgele bölüm
-(ana yanıttan sonra — aşağıya eklenecek)
+## G3 özeti (eski t253-taban kâhini ↔ yeni; bütün elle senaryolar × dallar + rastgele tohum 1–20 devirli / devirsiz; kanıt `kb2-g3`, betikler `kb2-g3-dok-betik.py` / `kb2-g3-karsilastir-betik.py`)
+- Ortak koşu 293: bütünüyle SUS'tan çıkan 0, SUS'a dönen 0, değeri değişen YALNIZ s193d (23 yaprak): `raporlar/g` None → gecikmiş 100 (kalem `odeme:PI2`, vade 05.11), `raporlar/af` None → [],
+  `susmalar` KD3-1a × 2 (af, g) KALKTI; `raporlar/af1` (yeni ara rapor — senaryo eki, model değişikliği değil).
+- Rastgele tohum 1–20 (devirli + devirsiz, 40 koşu): HİÇBİR yaprak değişmedi — yeni kurallar (İ20-3 düşme / durma) rastgele akışta emilim yaratmıyor.
+- Yalnız yeni: 20 yeni senaryo (yukarıdaki tablo). Bakım 18'in İ18-6 SUS'lu sınıfının kayıtlı senaryosu yoktu (yalnız B18 birim testi) → G3'te 0 satır.
+- Ana yanıttan sonraki değişiklik (s176 olay sırası) beklenenleri değiştirmedi (tek.py: s176a / s176b TAMAM).
+
+## §5.1 / 5.2 (ayrıntı README "Ana yanıttan sonra — girdi §5.1 / 5.2 ve §7")
+- (a) s176a / s176b: konu numara değil → olay sırası düzeltildi (satış tarafı önde); beklenen DEĞİŞMEDİ.
+- (b) s169 `yedekten: true`: tanım VAR (İ16-9 — 2.5.1'de yapılmış kilit açma, yalnız kurulum). Güncel kuralla (S-KLDK-1 = A) aynı adım RED (`KILIDI_AC_DUZELTME_FISI`; s157 / KD2-8 ailesi). Kâhin değişmedi; SÜRÜCÜ: yalnız 2.5.1'in gerçek koduyla kurulabilir, yoksa DENENMEYEN.
+- (c) BM35-1: KODLANMADI — iki KULLANICI kararıyla çelişiyor (S-K4B3-2 = B: iade küçültmesi ASIL yazılış kilidi; S-T2-1 = B (ii): devirsiz eşte Mahsup Et yazılış kilidiyle) → kb2-6 + BAŞ MİMAR KARARI GEREKİYOR. Ayrı kopyada DENEY (yalnız bilgi): bağ kilidi güncel kilide çevrilince 18 test kırmızı (s67, s73, s136a, s137a, s137c, s138a, s149a, s149b, s155, s156, s160, s162, s197, ST21 × 2, KD3_AF, KD3 rastgele, Dosyalar).
+- (d) s186a / s186b: iki okuma s186'nın kalemsiz iadelerinde AYNI kuruş (150 = 125,00 + 25,00; bölme tam) → SUS gerekmez, beklenen değişmedi; programdaki kuruş farkının nedeni bölme sırası değil — DOĞRULANMADI. Kural sorusu kb2-4.
+- (e) s138b / s149c: kâhin altı senaryonun hiçbirinde red vermiyor; hepsi aynı aile (K sonrası Mahsup Et ↔ K öncesi belge; S-T2-1 = B) ve KABUL. "S-KSEML-1" metni kâhinin kaynaklarında YOK → DOĞRULANMADI; red programda görülüyorsa ayrışma, metin sonraki bakıma girdi.
+- 5.2 KG-12: zincir VAR (s134, s135, s142, s156 + yeni iki devirli senaryolar); değişmezler zaten her koşuda; açık öz test eklendi `BakimB20.test_KG12_cok_yilli_arsiv_degismezi`.
+
+## §7 rastgele bölümü (kanıt `kb2-rastgele-b20-{utc,ist}`, betik `kb2-rastgele-b20-betik.py`; öz test `BakimB20`)
+| Tohum | Yol | Olay (işlem) | Süre UTC / İstanbul | Sonuç |
+|---|---|---|---|---|
+| 23 | adımlı (iptal → Geri Al → yeniden mahsup → devir) | 462 (452) | 2,4 / 2,3 sn (devirli + devirsiz) | geçti, devirli = devirsiz |
+| 23 | adımsız (devire kadar) | 428 | 0,9 / 0,9 sn | RET DEVIR_KDV_MAHSUBU ["2026-12"] |
+| 29 | adımlı | 477 (467) | 9,6 / 9,2 sn | geçti, devirli = devirsiz |
+| 29 | adımsız | 433 | 3,5 / 3,4 sn | RET DEVIR_KDV_MAHSUBU ["2026-12"] |
+Kapsanmayan (DENENMEYEN — üretici tek yıl kurar): K+1 mahsubu devirden önce yolu, K−1 ayı, çok kalemli şüpheli devri, kilit geri alınıp yeniden konan POS iadesi (hepsi elle senaryolarda).
+Eski kâhin kırmızısı: B20 rastgele testleri eski üreticide `B20_TOHUMLAR` olmadığı için koşamaz; kural olarak eski modelde de iptal kolu RET'ti (İ16-1) — bu testler regresyon / akış testidir, yeni kuralın dişi değil (dişler B180–B189). Kâhin testi 403/403 iki TZ (`kb2-test2-{utc,ist}`).
 
 ## KULLANICIYA SORULMALI (kâhin bu durumlarda SUSAR ya da kodlamadı; para kuralı — ders 43)
 1. **kb2-1 — Devirsiz dosyada mahsuptan sonra azalan Aralık İndirilecek KDV'si Ocak mahsubuna eklenir mi?** (girdi 1.1'in ölçümüne göre program ekliyor: Ocak ödenecek 100; kâhinin yazılı kuralı EK-1 M8-4 / §4 (10): Ocak mahsubu dönemi ≤ Aralık satırı içermez → Ocak 40, Aralık 191 −60 kalır.)
@@ -93,9 +115,15 @@ Kaldırılanlar (gerekçe `mutasyon.py` satır içinde): B158 (parçası — KS3
 3. **kb2-3 — K−1'in mahsuplu ayında mahsuptan sonra Hesaplanan KDV değişimi ya da İndirilecek ARTIŞI** (karar yalnız azalışı söyler; kâhinde bugün yalnız bilgi — s189 aynen). A: K'deki gibi devri durdurur (S-DKD2-2 = A simetrisi). B (ÖNERİ): bilgi kalır (karar yalnız azalışı durdurdu). C: Uç durum böyle kalsın (BİLİNEN SINIR). Yaygın programlarda: okunmadı.
 4. **kb2-4 — Kalemsiz iadede KDV dahil tutarın bölünmesi (5.1 (d)).** Örnek 999,99 TL %20: A (ÖNERİ): matrah önce yuvarlanır, KDV = toplam − matrah (833,33 + 166,66). B: KDV önce yuvarlanır (833,32 + 166,67). C: Uç durum böyle kalsın (BİLİNEN SINIR). Yaygın programlarda: okunmadı.
 5. **kb2-5 — K'nin Aralık mahsubu yoksa K−1 artığını hangi mahsup düşer?** A (ÖNERİ): kâhindeki gibi yalnız Aralık mahsubu (Aralık hareketi yoksa da yapılabilir); devir iletisi "Aralık mahsubunu yapın" der. B: K'nin son yapılmış mahsubu düşer. C: Uç durum böyle kalsın (BİLİNEN SINIR). Yaygın programlarda: okunmadı.
+6. **kb2-6 — Bağ / iade / Mahsup Et'in kilit ölçüsü (BM35-1 ↔ S-K4B3-2 = B ve S-T2-1 = B (ii)).** Baş mimar kararı BM35-1 "bağ / iade / Mahsup Et için GÜNCEL kilit" diyor; kullanıcının
+   S-K4B3-2 = B kararı iade küçültmesinde ASIL YAZILIŞ kilidini, S-T2-1 = B (ii) devirsiz eşte Mahsup Et'in yazılış kilidini söylüyor. A: GÜNCEL kilit her bağda (iade küçültmesi ve Mahsup Et
+   dahil; iki eski karar bu ölçüde değişir — 18 öz test beklentisi yeniden hesaplanır). B (ÖNERİ): GÜNCEL kilit yalnız Kapatılacak Fatura / kart tahsilatı bağında; iade küçültmesi
+   (S-K4B3-2 = B) ve Mahsup Et (S-T2-1 = B) yazılış kilidinde kalır; S19 karşılıksız yazım anında. C: Uç durum böyle kalsın (BİLİNEN SINIR) — iki kâhin bu sınıfta farklı sayı verir (KS35-1 / BM35-1 aynen).
+   Yaygın programlarda: okunmadı. (Kâhin bugün yazılış kilidinde — DEĞİŞMEDİ.)
 
 ## BAŞ MİMAR KARARI GEREKİYOR
-- yok (şimdilik).
+- BM35-1 kâhine uygulanamadı: iki kullanıcı kararıyla çelişiyor (kb2-6). Baş mimar ya BM35-1'i daraltır (öneri B) ya da soruyu kullanıcıya götürür; yanıta kadar kâhin yazılış kilidinde.
+- "S-KSEML-1 = A" metni kâhine verilmedi (5.1 (e)): bir sonraki bakım girdisine metin olarak eklenmeli.
 
 ## SONRAKİ SÜRÜME
 - (ana yanıttan sonra doldurulacak)
