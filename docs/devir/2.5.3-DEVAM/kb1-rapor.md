@@ -1,6 +1,6 @@
 # KB-1 — Cari kâhini bakımı 41 — rapor taslağı (2.5.3)
 
-ANA YANIT HAZIR: (henüz değil)
+ANA YANIT HAZIR: d75d67423 (05:32 UTC; başlangıç 04:50 UTC — hedef 90 dk içinde)
 
 SÜREN KOŞU: yok (öz test iki TZ bitti; önceki satır: 05:11 UTC'de başlamıştı)
 
