@@ -1,8 +1,124 @@
-# KB-2 — Muhasebe / devir kâhini bakımı 20 / K-D 8 — rapor (TASLAK)
+ANA YANIT HAZIR: faf2d57d1 (kâhin: model + senaryolar + mutantlar + README) / 5077f3e01 (kanıt) (05:46 UTC)
 
-SÜREN KOŞU: yeni mutantlar B180–B189 (`MUTASYON_ARALIK=457:467`), TZ=UTC sonra Europe/Istanbul — başlangıç 05:32 UTC.
+# KB-2 — Muhasebe / devir kâhini bakımı 20 / K-D 8 — rapor
 
-## Yapılanlar (şu ana kadar)
-- İş 0: yorum tablosu (İ20-1 … İ20-12) koddan önce — commit 68e2b4a6c.
-- İş 1–2: model + 20 yeni elle senaryo + s193d + B18 testi + README (netleşen, SÜRÜCÜ İÇİN, S7B1-B cümlesi) — commit faf2d57d1.
-- Kâhin testi iki TZ'de 400/400 (kanıt `docs/kanit/2026-12-12/kb2-test-{utc,ist}`); eski kâhin kırmızısı iki TZ'de 21 senaryo × dalda 5 kırmızı — commit 514c12ab1.
+SÜREN KOŞU: yok (ana yanıttan sonraki işler sırayla: G3 dökümü → §5.1 / 5.2 → §7 rastgele → tam mutasyon (yalnız UTC, parçalı)).
+
+## Sonuç (5–6 cümle)
+Girdinin dört kuralı kâhine işlendi: mahsuptan sonra alış iadesinin (azaltan eş) SUS'u kalktı, artık RET (İ20-1); "K+1 mahsubu karşıladı" istisnası kâhinde hiç yoktu, yeni senaryolarla tutuldu (İ20-2);
+K−1'in mahsuplu ayında düşülmemiş İndirilecek KDV azalışı devri durdurur ve K'nin Aralık mahsubu bu artığı düşer (İ20-3, yeni kural); KS39-1 SUS'u kalktı, s193d artık değerle (İ20-7).
+Açık iade kaleminin belge günü (İ20-5) ve şüphelinin kalem kalem devri (İ20-6) kâhinde ZATEN vardı; kararın verisiyle yeni senaryolar eklendi. 20 yeni elle senaryo + s193d güncellemesi;
+kâhin testi iki saat diliminde 400/400. Yeni 10 mutant (B180–B189) iki TZ'de 10/10 BEKLENEN senaryolarla öldü; eski kâhinde (t253-taban) yeni senaryoların 5'i kırmızı (beklenen nedenle),
+16'sı "zaten var". Para kuralı ayrışması kodlanmadı: 5 soru KULLANICIYA SORULMALI'da (biri programla bilinen bir ayrışma — kb2-1).
+
+## Madde madde yorum (ayrıntı: `test/bagimsiz/muhasebe/README.md` "Kâhin bakımı 20 / K-D 8", İ20-1 … İ20-12 — koddan önce, commit 68e2b4a6c)
+- **1.1 S-DKSON-1 = A (İ20-1):** İ16-1'in bakiye ölçüsü azalışı zaten durduruyordu (iptal kolu bugün de RET); yalnız İ18-6 SUS'u alış iadesi kolunu örtüyordu → SUS kalktı. `BakimB18.test_B18_mahsuptan_sonra_alis_iadesi_susar`
+  beklentisi SUS → RET `DEVIR_KDV_MAHSUBU` ["2026-12"] (test adı aynen).
+- **1.2 S-KDVB-1 = A (İ20-2):** zaten var (V-01 yalnız kendi ayı; EK-1 M8-4 / §4 (10)). Yeni senaryolar (a1, a2, b1, b2) + devirsiz eşleri.
+- **1.3 S-O1K-1 = A (İ20-3):** (i) K−1 yılının kendi etkin mahsup fişi olan ayında 191 dönem etiketi EKSİ → RET, `aylar` = azalışın ayı (K aylarıyla tek listede, artan); (ii) Y yılının ARALIK mahsubu
+  Y−1'in bu artığını ayrı satırla (A 191, dönem = azalışın ayı) düşer; (iii) mahsupsuz önceki yıl ayı ve K−1'in 391 / artı 191 artıkları DEĞİŞMEZ (bilgi). K−2 ve öncesi SUS.
+- **2 S-BRLD-1 / S-BRLD-2 = A (İ20-5 / İ20-6):** zaten var; kararın verisiyle s203a/b, s204a/b.
+- **3 KS39-1 = A (İ20-7):** SUS kalktı; `etkin_kilit` (min) aynen → ayrı kalem geri döner.
+- **4 S7B1-B (İ20-8):** yalnız cümle, üç yerde (İ19-5, BİLİNEN SINIFLAR, SÜRÜCÜ İÇİN bakım 19 — üçüncüsü "aynı anlamdaki söz"). G3'te 0 satır.
+
+**Okuma sayıları:** 1.3 ileti ayı TEK (karar kaydı AYNEN "ileti azalışın ayını ve tutarını söyler" → `aylar` azalışın ayı); 2 şüpheli dağılımı TEK (EK-1 M13 A — M1 (a) sırası, vadesi ilk gelen önce);
+5.1 (d) yuvarlama İKİ (kitap G-1 bölmeyi konusu dışında sayar; matrah önce 833,33 + 166,66 ↔ KDV önce 833,32 + 166,67 — 999,99 TL %20) → KULLANICIYA SORULMALI kb2-4, kâhinde bölmeye bağlı alan yok.
+
+**Kod sırasında netleşen (README'de ayrı alt bölüm; tablo değişmedi — ders 40):** yorum tablosunun yeni SUS (1)'i ("Aralık dışı mahsup") KODLANMADI — düşme kuralı yalnız ARALIK mahsubuna bağlı
+(Aralık dışı ay V-01 / M8-2 / §4 (10) — tek okuma); SUS'a bağlansaydı 1.2'nin Ocak mahsuplu senaryoları (s198 / s199) SUS'a düşerdi. "K'nin son mahsubu Aralık değil" uç durumu kb2-5'te soruldu.
+
+## SÜRÜCÜ İÇİN
+- `DEVIR_KDV_MAHSUBU` reddinin `aylar` alanı K−1'in mahsuplu azalış ayını da taşır (azalışın ayı; ör. "2025-12"). Programın iletisindeki "yeniden yapılacak mahsubun ayı" (K'nin Aralık'ı) adım
+  bilgisidir — kâhinde alan yok.
+- K'nin Aralık KDV mahsup fişi K−1'in eksi 191 artığını ayrı satırla içerebilir (dönem etiketi azalışın ayı); fiş satırları hesap + tutar toplamıyla eşlenmeli.
+- İ18-6 SUS'u ve KS39-1 SUS'u kalktı: sürücüde bu iki sınıf için "kâhin susar" ayrımı varsa kaldırılmalı (s201b sınıfı RET; s193d değerle).
+- 5.1 (d): kâhin kalemsiz iadenin M / K'sini senaryodan alır; bölme yuvarlamasına bağlı alan yok — program ↔ kâhin karşılaştırmasında bu sınıf adıyla ayrılmalı (kb2-4 yanıtına kadar).
+- BİLİNEN AYRIŞMA (kb2-1): girdi 1.1'in ölçümüne göre program devirsiz dosyada mahsuptan sonraki Aralık azalışını Ocak mahsubuna ekliyor ("Ocak ödenecek 100"); kâhin EK-1 M8-4 / §4 (10) ile Ocak
+  mahsubunda Aralık artığını DÜŞMEZ (Ocak 40, Aralık 191 −60 kalır). Yeni senaryolar bu ara durumu bilerek adımlarla (Geri Al + yeniden) kapatır; adımsız devirsiz dosyada karşılaştırma bu sınıfta
+  fark verir — kb2-1 yanıtına kadar adıyla ayrılmalı.
+
+## SUS'tan ÇIKAN / SUS'a DÖNEN anahtarlar (G3 ana yanıttan sonra tam döküm; şimdilik koddan)
+- SUS'tan ÇIKAN: İ18-6 sınıfı (K yılının mahsuplu ayına mahsup fişinden sonra alış iadesi + devir) — `redler`, sonraki devir dalının bütün alanları (B18 testi; s201b). KS39-1: s193d `g` (gecikmiş), `af` (Açık Faturalar), yeni ara rapor `af1`.
+- SUS'a DÖNEN: devirde K−2 ve öncesinin mahsuplu ayında eksi 191 artığı (yeni; senaryo yok — kb2-2).
+
+## Yeni senaryolar ve DERS 59 TABLOSU
+| Senaryo | Kural | Elle beklenen (özet) | Hangi yanlış kod geçerdi → kırmızı |
+|---|---|---|---|
+| s193d (güncel) | İ20-7 | ara `af1` [F2 100]; son g/gecikmiş 100, af [], 120\|C1 100 | B182 (SUS geri) g/af None; B183 (kalkan kalem kalıcı) son af [F2 100]; B174 (yazılış kilidi) af1 [] |
+| s198a1 / a1d | İ20-2 (a) | d1 RET ["2026-12"]; adımlardan sonra 360 −300, 190 40, 320\|T1 −480 | B181 (K+1 mahsubu karşılar), B184 (artış 80 ≥ 60 karşılar) d1'i geçirir; B187 d2'yi reddeder |
+| s198a2 / a2d | İ20-2 (a) | d1 RET; adımlardan sonra 360 −320, 190 0, 320\|T1 −120 | B181; B184 AYIRMAZ (20 < 60 — bilerek, a1 ↔ a2 ölçüyü ayırır); B187 |
+| s199b1 / b1d, b2 / b2d | İ20-2 (b) | d1 RET ["2026-12"]; 360 −340 (b1) / −320 (b2) | B181; B187 |
+| s200 / s200d | İ20-3 (i)(ii) | d1 RET ["2025-12"]; Aralık yeniden → 360 50; d2 geçer, bilgi yok; 360 −220 | B185 (yalnız bilgi) d1'i geçirir; B186 (Aralık düşmez) d2 reddi / 191 −10; `aylar`a 2026-12 yazan okuma |
+| s201a | İ20-1 (iptal) | d1 RET; d2 _YA_IPTAL | B187; (B180 AYIRMAZ — iptal kolu bakım 18'de de RET'ti) |
+| s201b | İ20-1 (alış iadesi) | d1 RET; adımlardan sonra 360 −260, 320\|T1 −240 | B180 (SUS) AssertionError; B187 |
+| s202e1 | karşı örnek (artış) | RET; 360 −220 | B187 |
+| s202e2 | karşı örnek (azalış mahsuptan önce) | ret yok | her iptali sayan kod |
+| s202e3 | karşı örnek (mahsupsuz önceki yıl) | bilgi ["2025-12"], 391 −20 açılışta | B170 |
+| s202e4 | İ20-3 (ii) adımsız | ret yok, bilgi yok, 360 −220 | B186; "Kasım düşer" okuması AYIRAMAZ (yıl sonu aynı — bilerek) |
+| s203a / s203b | İ20-5 | açık kalem `iade:R1` belge_tarihi 2026-12-16, gecikmiş 120 | B189 (devir günü); B179 (net satıra katar) |
+| s204a / s204b | İ20-6 | şüpheli kalemler [F1 1.000 20.08, F2 500 20.11]; gecikmiş 500 | B188 (tek satır); orantılı / en yeni önce kalemler kırmızı |
+
+## Mutant tablosu (yeni B180–B189; iki TZ, `MUTASYON_ARALIK=457:467`; kanıt `docs/kanit/2026-12-12/kb2-mutasyon-yeni-{utc,ist}`)
+| Mutant | UTC | İstanbul | Öldüren testler (beklenen) |
+|---|---|---|---|
+| B180 azaltan eşte SUS | ÖLDÜ | ÖLDÜ | test_B18_mahsuptan_sonra_alis_iadesi_susar, s201b |
+| B181 karşılama | ÖLDÜ | ÖLDÜ | s198a1, s198a2, s199b1, s199b2 |
+| B182 KS39-1 SUS geri | ÖLDÜ | ÖLDÜ | s193d |
+| B183 KS39-1 = B (kalıcı) | ÖLDÜ | ÖLDÜ | s193d |
+| B184 sonradan artış karşılar | ÖLDÜ | ÖLDÜ | s198a1 (a2 bilerek ayırmaz) |
+| B185 K−1 yalnız bilgi | ÖLDÜ | ÖLDÜ | s200 |
+| B186 Aralık K−1 artığını düşmez | ÖLDÜ | ÖLDÜ | s200, s200d, s202e4 |
+| B187 adımlardan sonra da durdurur | ÖLDÜ | ÖLDÜ | 9 test (s188, s198a1, s198a2, …) |
+| B188 şüpheli tek satır | ÖLDÜ | ÖLDÜ | s204a, s50 |
+| B189 açık iade günü devir günü | ÖLDÜ | ÖLDÜ | s203a |
+Kaldırılanlar (gerekçe `mutasyon.py` satır içinde): B158 (parçası — KS39-1 raise'i — kalktı; kalan PosIadeSus senaryo hatası yolu, eşdeğer), B171 (İ18-6 SUS'u kalktı; tersi B180), B175 (KS39-1 SUS'suz yol kural oldu; tersleri B182 / B183). Liste 460 → 467.
+
+## Eski kâhin kırmızısı (t253-taban modeli + yeni senaryolar; iki TZ çıktısı AYNI; kanıt `kb2-eski-kirmizi-{utc,ist}`, betik `kb2-eski-kirmizi-betik.py`)
+| Senaryo | Eski kâhinde | Neden (okundu) |
+|---|---|---|
+| s193d | KIRMIZI | g / af None — KS39-1 SUS (eski kural) |
+| s200 | KIRMIZI | eski: d1 geçer (K−1 yalnız bilgi), sonra Geri Al kilitli dönem RET — yeni kuralın yokluğu |
+| s200d | KIRMIZI | eski: 360 −210, 191 −10 (Aralık mahsubu K−1 artığını düşmez) |
+| s201b | KIRMIZI | AssertionError İ18-6 SUS |
+| s202e4 | KIRMIZI | eski: açılışta 191 −10 + bilgi ["2025-12"] |
+| s198a1/a1d/a2/a2d, s199b1/b1d/b2/b2d, s201a, s202e1/e2/e3, s203a/b, s204a/b | YEŞİL | zaten var (İ16-1 + M8-4; İ16-15 / İ17-7; M13 / s50) — ders 59 dişleri mutantlarla gösterildi |
+
+## G3 özeti / §5.1–5.2 / rastgele bölüm
+(ana yanıttan sonra — aşağıya eklenecek)
+
+## KULLANICIYA SORULMALI (kâhin bu durumlarda SUSAR ya da kodlamadı; para kuralı — ders 43)
+1. **kb2-1 — Devirsiz dosyada mahsuptan sonra azalan Aralık İndirilecek KDV'si Ocak mahsubuna eklenir mi?** (girdi 1.1'in ölçümüne göre program ekliyor: Ocak ödenecek 100; kâhinin yazılı kuralı EK-1 M8-4 / §4 (10): Ocak mahsubu dönemi ≤ Aralık satırı içermez → Ocak 40, Aralık 191 −60 kalır.)
+   A (ÖNERİ): eklenmez — düzeltme yalnız o ayın mahsubunu Geri Al + yeniden mahsupla (S4 A); devirli ve devirsiz dosya aynı kuralla. B: eklenir (programın bugünkü devirsiz davranışı) — kâhinin M8-4'ü değişir. C: Uç durum böyle kalsın (BİLİNEN SINIR). Yaygın programlarda: okunmadı.
+2. **kb2-2 — Devirde K−2 ve öncesinin mahsuplu ayında düşülmemiş İndirilecek KDV azalışı.** A (ÖNERİ): K−1 gibi devri durdurur (aynı neden; düşen fiş — o yılın Aralık mahsubu kilitli olabilir, adım yolu yazılmalı). B: yalnız bilgi. C: Uç durum böyle kalsın (BİLİNEN SINIR). Yaygın programlarda: okunmadı. (Kâhin bugün SUSAR.)
+3. **kb2-3 — K−1'in mahsuplu ayında mahsuptan sonra Hesaplanan KDV değişimi ya da İndirilecek ARTIŞI** (karar yalnız azalışı söyler; kâhinde bugün yalnız bilgi — s189 aynen). A: K'deki gibi devri durdurur (S-DKD2-2 = A simetrisi). B (ÖNERİ): bilgi kalır (karar yalnız azalışı durdurdu). C: Uç durum böyle kalsın (BİLİNEN SINIR). Yaygın programlarda: okunmadı.
+4. **kb2-4 — Kalemsiz iadede KDV dahil tutarın bölünmesi (5.1 (d)).** Örnek 999,99 TL %20: A (ÖNERİ): matrah önce yuvarlanır, KDV = toplam − matrah (833,33 + 166,66). B: KDV önce yuvarlanır (833,32 + 166,67). C: Uç durum böyle kalsın (BİLİNEN SINIR). Yaygın programlarda: okunmadı.
+5. **kb2-5 — K'nin Aralık mahsubu yoksa K−1 artığını hangi mahsup düşer?** A (ÖNERİ): kâhindeki gibi yalnız Aralık mahsubu (Aralık hareketi yoksa da yapılabilir); devir iletisi "Aralık mahsubunu yapın" der. B: K'nin son yapılmış mahsubu düşer. C: Uç durum böyle kalsın (BİLİNEN SINIR). Yaygın programlarda: okunmadı.
+
+## BAŞ MİMAR KARARI GEREKİYOR
+- yok (şimdilik).
+
+## SONRAKİ SÜRÜME
+- (ana yanıttan sonra doldurulacak)
+
+## DOĞRULANMADI
+- Programın adımlardan önceki K+1 (Ocak) ara mahsup tutarı (kb2-1 ile aynı sınıf) — kâhin programı koşmaz.
+
+## DENENMEYEN
+- Ana oturuma bırakılanlar: tam npm test, `npm run test:kahin-defter` / `test:surucu-muhasebe` (kâhin ↔ program), komşu taraması.
+
+## Commit listesi
+- 68e2b4a6c yorum tablosu (İ20-1 … İ20-12)
+- faf2d57d1 model, elle senaryolar, mutantlar, README
+- 514c12ab1 Kanıt: test (iki TZ) + eski kırmızı
+- 3a4465c7f rapor taslağı
+- 5077f3e01 Kanıt: yeni mutantlar
+- (bu rapor commit'i)
+
+## Ana oturumun yeniden koşacağı komutlar
+```
+TZ=UTC python3 -I -B test/bagimsiz/muhasebe/test_model.py
+TZ=Europe/Istanbul python3 -I -B test/bagimsiz/muhasebe/test_model.py
+MUTASYON_ARALIK=457:467 TZ=UTC python3 -I -B test/bagimsiz/muhasebe/mutasyon.py
+# eski kırmızı: git archive t253-taban test/bagimsiz/muhasebe | tar -x -C <ayrı klasör>; yeni senaryolar_elle.py'yi o klasöre kopyala;
+python3 -I -B docs/kanit/2026-12-12/kb2-eski-kirmizi-betik.py <klasör>/test/bagimsiz/muhasebe s193d s198 s199 s200 s201 s202 s203 s204
+```
