@@ -1,0 +1,10 @@
+ACILIS {"tur":"other_in","gl":"649","metin":"649 · Diğer Olağan Gelir ve Kârlar","gorunur":true}
+DIGER GIDER SECILINCE {"tur":"other_out","gl":"653","metin":"653 · Komisyon Giderleri","gorunur":true}
+YAZILAN İSTEKLER:
+POST /api/workspace/whatsapp/connection/expiry-notice?hofCompany=sirket-001&hofPage=dataset%3A%2F%2Fofis {}
+POST /api/workspace/bank/vouchers?hofCompany=sirket-001&hofPage=dataset%3A%2F%2Fofis {"type":"other_out","accountId":"bacc-238af017-1e34-4fbc-ae8f-40f95c745a8c","amount":"1.234,56","description":"H1 yeniden üretim (ana oturum)","reference":"","date":"2026-03-19","gl":"653"}
+betik çıkış 0
+VERİ TABANI (1.234,56 TL'lik kaydın satırları):
+   ('ev-0mxk1vyu20000-580aa481-2f09-4122', 1, 'expense', '653', 'D', 123456)
+   ('ev-0mxk1vyu20000-580aa481-2f09-4122', 2, 'bank', '102', 'C', 123456)
+MUHASEBE FİŞİ:
