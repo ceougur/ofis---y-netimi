@@ -1,0 +1,156 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart",
+ "bugun": "2027-02-02",
+ "aciklama": "2.5.3 bakım 42 (KARARLAR §54 Y42-5 (a) / (b); KULLANICI KS41-5 = A): Kartı Kapat görmüş (kapalı) taksitli faturanın kendi kartına Taksit Tahsilatı girilemez (RET, hiçbir satır yazılmaz); Düzenle ile yeniden kurulmuş kendi kartında sınır düzenlenmiş tutara göre. Kurgu (KARARLAR §54 'Elle sayılar'): F 01.12.2026 900 (3 adet × 300; t1 01.02, t2 01.03, t3 01.04.2027); Dönem Kilidi YOK; iade yok. Beklenenler ELLE (kâhin koşulmadan). K1: 05.01 Kartı Kapat 'Borçta Kalsın' → 20.01 kendi kartına 300 RET; 1.000 'Fazlasını Avans Yaz' ile de RET (kart kapalı — sınır sorusu doğmaz); bakiye 900, Kasa'ya girmez. K2: 05.01 Düzenle 3 → 2 adet (600; S249 — kart 3 × 200, 01.02 / 01.03 / 01.04) → sınır 600: 20.01 700 RET; 21.01 600 KABUL → bakiye 0, Toplam 600, Kalan 0, gecikmiş 0. K3: 05.01 Düzenle 3 → 4 adet (1.200; S246 — kart 3 × 400) → sınır 1.200: 20.01 1.000 KABUL → t1 400, t2 400, t3 200 → bakiye 200, Toplam 1.200, Kalan 200, 02.02 gecikmiş 0 (t1 kapalı). Kasa 600 + 1.000 = 1.600. Bugün 02.02 = t1 vadesinin ertesi günü. DERS 59 — hangi yanlış kod bu testi geçerdi? Kapalı karta tahsilatı kabul eden (489) K1 adımları ok, bakiye 600 / −100, Kasa 2.900 → kırmızı; sınırı ilk tutara (900) göre okuyan (490, şık B) K2 700'ü KABUL (bakiye 200 → sonraki 600 ret) ve K3 1.000'i RET (bakiye 1.200, gecikmiş 400) → iki yönde kırmızı (tutarlar iki sınırın ARASINDA: 600 < 700 ≤ 900, 900 < 1.000 ≤ 1.200). Ayırt edemediği: yok.",
+ "dayanak": "KARARLAR §54 Y42-5; §36 Y24-1; §38 Y26-1; §39 Y27-1",
+ "adimlar": [
+  {
+   "id": "c-K1",
+   "islem": "cari_ac",
+   "ad": "K1",
+   "isim": "Kb42 K1",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-K2",
+   "islem": "cari_ac",
+   "ad": "K2",
+   "isim": "Kb42 K2",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-K3",
+   "islem": "cari_ac",
+   "ad": "K3",
+   "isim": "Kb42 K3",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f-K1",
+   "islem": "fatura",
+   "ad": "FK1",
+   "cari": "K1",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3,
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-K2",
+   "islem": "fatura",
+   "ad": "FK2",
+   "cari": "K2",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3,
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-K3",
+   "islem": "fatura",
+   "ad": "FK3",
+   "cari": "K3",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3,
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "kk-K1",
+   "islem": "kart_kapat",
+   "fatura": "FK1",
+   "tarih": "2027-01-05"
+  },
+  {
+   "id": "dz-K2",
+   "islem": "fatura_duzenle",
+   "fatura": "FK2",
+   "adet": 2,
+   "tarih": "2027-01-05"
+  },
+  {
+   "id": "dz-K3",
+   "islem": "fatura_duzenle",
+   "fatura": "FK3",
+   "adet": 4,
+   "tarih": "2027-01-05"
+  },
+  {
+   "id": "t-K1",
+   "islem": "kart_tahsilat",
+   "cari": "K1",
+   "fatura": "FK1",
+   "tutar": "300",
+   "tarih": "2027-01-20"
+  },
+  {
+   "id": "t-K1b",
+   "islem": "kart_tahsilat",
+   "cari": "K1",
+   "fatura": "FK1",
+   "tutar": "1000",
+   "tarih": "2027-01-20",
+   "fazlasiniAvansYaz": true
+  },
+  {
+   "id": "t-K2",
+   "islem": "kart_tahsilat",
+   "cari": "K2",
+   "fatura": "FK2",
+   "tutar": "700",
+   "tarih": "2027-01-20"
+  },
+  {
+   "id": "t-K2b",
+   "islem": "kart_tahsilat",
+   "cari": "K2",
+   "fatura": "FK2",
+   "tutar": "600",
+   "tarih": "2027-01-21"
+  },
+  {
+   "id": "t-K3",
+   "islem": "kart_tahsilat",
+   "cari": "K3",
+   "fatura": "FK3",
+   "tutar": "1000",
+   "tarih": "2027-01-20"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:kk-K1:durum": "ok",
+  "adim:t-K1:durum": "ret",
+  "adim:t-K1b:durum": "ret",
+  "k1:cari:K1:bakiye": 90000,
+  "k1:kart:fatura:FK1:kapali": true,
+  "adim:dz-K2:durum": "ok",
+  "adim:t-K2:durum": "ret",
+  "adim:t-K2b:durum": "ok",
+  "k1:cari:K2:bakiye": 0,
+  "k1:cari:K2:gecikmis": 0,
+  "k1:kart:fatura:FK2:toplam": 60000,
+  "k1:kart:fatura:FK2:kalan": 0,
+  "adim:dz-K3:durum": "ok",
+  "adim:t-K3:durum": "ok",
+  "k1:cari:K3:bakiye": 20000,
+  "k1:cari:K3:gecikmis": 0,
+  "k1:kart:fatura:FK3:toplam": 120000,
+  "k1:kart:fatura:FK3:kalan": 20000,
+  "k1:kasa": 160000
+ }
+}

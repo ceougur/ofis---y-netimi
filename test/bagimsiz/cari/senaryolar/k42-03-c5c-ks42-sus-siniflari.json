@@ -1,0 +1,179 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k42-03-c5c-ks42-sus-siniflari",
+ "bugun": "2027-03-02",
+ "aciklama": "2.5.3 bakım 42 (KARARLAR §54 Y42-2 (b) / (c), Y42-5 (c)): kararların söylemediği alt hâller — kâhin SUSAR (KULLANICIYA SORULMALI). Kurgu (KARARLAR §54 'Elle sayılar'): F 01.12.2026 900 (3 adet × 300; t1 01.02, t2 01.03, t3 01.04.2027); Dönem Kilidi 31.12.2026; iade 10.01.2027 F'ye bağlı. Beklenenler ELLE (kâhin koşulmadan). M4 (KS42-1): Mevcut Borç kartı KM4 900, kilit 31.12, 05.01 kart seçilmeden 100 (S50 payı kartın t1'ine), 10.01 iade 300 (kldk2; kart küçülmez) → görünen Kalan 900 − 100 − 300 = 500, '2.5.1'deki gibi' sınır 900 − 300 = 600; 20.01 Taksit Tahsilatı 550 iki sayının ARASINDA → adım kabul / adım yok dünyaları; farklı çıkan denetimler (M4 bakiye, kart, Kasa, adımın durumu) yazılmaz. M5 (KS42-2): görünen Kalan 600, 20.01 700 'Fazlasını Avans Yaz' ile → KABUL (iki okumada), fazlanın ölçüsü iki okumalı → carinin kuyruğu tanımsız; bakiye 900 − 300 − 700 = −100 ve adımın durumu (ok) DEĞERLE. K4 (KS42-3): taksitli F 900'ün kendi kartı Kartı Kapat, sonra Yeniden Aç; 20.01 kendi kartına 300 → 'Kartı Kapat görmüş' ↔ '(kart kapalı) — açık' iki okuma → carinin kuyruğu tanımsız (bakım 41'in SUS'u AYNEN). DERS 59: SUS kuralının mutantı yok (yeni SUS bakım 41'in SUS'larının alt kümesi); elleBelirsiz satırları SUS'un sessizce atlanmadığını, elleBeklenen M5 bakiyesi / adım durumu değerle yazıldığını tutar.",
+ "dayanak": "KARARLAR §54 Y42-2 (b) / (c), Y42-5 (c)",
+ "adimlar": [
+  {
+   "id": "c-M4",
+   "islem": "cari_ac",
+   "ad": "M4",
+   "isim": "Kb42 M4",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-M5",
+   "islem": "cari_ac",
+   "ad": "M5",
+   "isim": "Kb42 M5",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-K4",
+   "islem": "cari_ac",
+   "ad": "K4",
+   "isim": "Kb42 K4",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f-M4",
+   "islem": "fatura",
+   "ad": "FM4",
+   "cari": "M4",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3
+  },
+  {
+   "id": "f-M5",
+   "islem": "fatura",
+   "ad": "FM5",
+   "cari": "M5",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3
+  },
+  {
+   "id": "f-K4",
+   "islem": "fatura",
+   "ad": "FK4",
+   "cari": "K4",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3,
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "kt-M4",
+   "islem": "kart_ac",
+   "ad": "KM4",
+   "cari": "M4",
+   "tutar": "900",
+   "taksit": 3,
+   "ilkVade": "2027-02-01",
+   "tarih": "2026-12-02",
+   "mevcut": true
+  },
+  {
+   "id": "kt-M5",
+   "islem": "kart_ac",
+   "ad": "KM5",
+   "cari": "M5",
+   "tutar": "900",
+   "taksit": 3,
+   "ilkVade": "2027-02-01",
+   "tarih": "2026-12-02",
+   "mevcut": true
+  },
+  {
+   "id": "kilit",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "b-M4",
+   "islem": "tahsilat",
+   "cari": "M4",
+   "tutar": "100",
+   "tarih": "2027-01-05"
+  },
+  {
+   "id": "i-M4",
+   "islem": "iade",
+   "ad": "IM4",
+   "fatura": "FM4",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "i-M5",
+   "islem": "iade",
+   "ad": "IM5",
+   "fatura": "FM5",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "kk-K4",
+   "islem": "kart_kapat",
+   "fatura": "FK4",
+   "tarih": "2027-01-11"
+  },
+  {
+   "id": "ky-K4",
+   "islem": "kart_yeniden_ac",
+   "fatura": "FK4",
+   "tarih": "2027-01-12"
+  },
+  {
+   "id": "t-M4",
+   "islem": "kart_tahsilat",
+   "kayit": "KM4",
+   "tutar": "550",
+   "tarih": "2027-01-20"
+  },
+  {
+   "id": "t-M5",
+   "islem": "kart_tahsilat",
+   "kayit": "KM5",
+   "tutar": "700",
+   "tarih": "2027-01-20",
+   "fazlasiniAvansYaz": true
+  },
+  {
+   "id": "t-K4",
+   "islem": "kart_tahsilat",
+   "cari": "K4",
+   "fatura": "FK4",
+   "tutar": "300",
+   "tarih": "2027-01-20"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:t-M5:durum": "ok",
+  "k1:cari:M5:bakiye": -10000,
+  "k1:cari:K4:bakiye": 60000
+ },
+ "elleYok": [
+  "adim:t-M4:durum",
+  "k1:cari:M4:bakiye",
+  "k1:kart:KM4:kalan",
+  "k1:kasa",
+  "k1:kart:KM5:kalan",
+  "k1:fatura:IM5:acik",
+  "k1:kart:fatura:FK4:kalan"
+ ],
+ "elleBelirsiz": [
+  [
+   "KS42-1",
+   "KM4"
+  ],
+  [
+   "KS42-2",
+   "KM5"
+  ],
+  [
+   "KS42-3",
+   "FK4"
+  ]
+ ]
+}
