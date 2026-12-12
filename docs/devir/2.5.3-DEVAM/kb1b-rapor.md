@@ -3,7 +3,7 @@
 ANA YANIT HAZIR: 7318c5da0 (09:51 UTC) — başlangıç ~09:13 UTC, ~98 dk (hedef ≤ 90 dk; aşımın nedeni: ölçüm kilidi 09:18–~09:37 UTC başka
 bir sürecin özel kilidindeydi, zincir 09:28'de kuyruğa girip kilit boşalınca koştu).
 
-SÜREN KOŞU: İş 5 (G3) ve İş 6 (tam mutasyon, tamamlayıcı tarama) — sırayla, yuk-kilit altında; kanıt `docs/kanit/2026-12-12/kb1b-*`.
+SÜREN KOŞU: İş 6 TAM mutasyon (UTC, 4 parça, zincir2, başlangıç ~10:00 UTC, her parça ≤ 1800 sn; kanıt `/root/destek-ortam/kb1b/kanit` → `docs/kanit/2026-12-12/kb1b-tam-mutasyon-utc-p<n>.*`). G3 bitti (aşağıda).
 
 ## Sonuç (kısa)
 
