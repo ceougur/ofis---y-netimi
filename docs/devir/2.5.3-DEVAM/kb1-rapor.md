@@ -2,10 +2,72 @@
 
 ANA YANIT HAZIR: (henüz değil)
 
-SÜREN KOŞU: öz test TZ=UTC ve TZ=Europe/Istanbul (kb1-oz-utc / kb1-oz-ist), 05:11 UTC'de başlıyor
+SÜREN KOŞU: yok (öz test iki TZ bitti; önceki satır: 05:11 UTC'de başlamıştı)
 
 ## İlerleme
 - 04:50 UTC başlangıç; taban t253-taban (2b3282a3a), kâhin klasörünün son commit'i 5f2a549f9 (bakım 40) — doğrulandı.
 - İş 0 (kural başına yorum, KODDAN ÖNCE): KARARLAR §53 — commit 48a9d3923.
 - 05:11 UTC — İş 1 (model) + İş 2 (elle senaryolar k41-01 … k41-07; k40-22 / k40-23 / k40-24 / d82 / d94 güncellendi) + öz test SUSMA kümesi: her yeni senaryo elle sayılarla yeşil; mutantlar 470–478, 481 k41 / d82 / d94 / k40-22'de beklenen nedenle kırmızı (iki TZ), 479 / 480 d82'de elleYok / elleBelirsiz ile; 475 yalnız d82'de; 476 henüz yakalanmadı (öz testte bakılacak).
 - Taban öz test (t253-taban, TZ=UTC): 20923/20923, 407 sn (yalnız süre bilgisi).
+- 05:23 UTC — ilk öz test (kb1-oz-utc / -ist, commit 7a999bd): 21040/21097, 57 başarısız (iki TZ aynı). Nedenler okundu (ders 38): (1) k40-02 … k40-08 elle tabloları Y41-4 / Y41-6'nın doğrudan sonucu — güncellendi;
+  (2) öz test §15 Y40-3 değişmezi ↔ girdi 1.6 istisnası (kilit kalkmış hâlde Toplam DEĞERLE, kilitsiz kopyada SUS) — değişmez yalnız bu anahtarda daraltıldı; (3) k41-02 adım sırası (G1 numara sırası) — düzeltildi.
+  476 için ayırt edici k41-08 eklendi. Commit a6ee38b.
+- 05:31 UTC — ikinci öz test (kb1-oz2-utc / -ist, commit a6ee38b): **21126/21126 GEÇTİ, iki TZ** (≈ 7 dk / koşu).
+
+## SONUÇ (ANA YANIT)
+Bakım 41 kodlandı: S-DKUD4586E-1'in kuralı TEK beklenti (iade başına kestiği taksit kaydı; iptalde yalnız o iadenin taksitleri geri yazılır; kayıt kart tahsilatı silme, kilit kaldır + yeniden koy, kilit geri al + yeniden ileri alda DEĞİŞMEZ), "1.6 ADAYI" ve "S-DKUD4586E-1 = B — BİLİNEN SINIF" etiketleri kalktı, KS39-1 = A (kalem geri döner) değerle.
+Dil eki: `kart_tahsilat {fatura}` (faturanın KENDİ kartına Taksit Tahsilatı, K8 sınırı) ve `kart_tahsilat_sil {tahsilat}`. 1.4 kilitsiz / kilit kalkmış hâl TEK okuma (S234 fazlası carinin avansı); kilit VARKEN yazılmış iadenin artanı İKİ OKUMA → SUS (KS41-1).
+1.5 tek okuma, DEĞİŞMEZ — ama BAŞ MİMAR'ın bu maddedeki beklentisi kullanıcının S-KLDK-2 = A örneğiyle çelişiyor → KULLANICIYA SORULMALI KS41-2. 1.6 kendi kart Toplam'ı (kilitsiz fazla + ödenmiş kısım) SUS; kilit kalkmış hâlde 1.2'nin kuralıyla DEĞERLE.
+Öz test iki TZ'de 21126/21126; yeni mutantlar 470–481'in HEPSİ iki TZ'de DEĞERLE ve beklenen anahtarla yakalandı (458 / 468 kalktı); eski kâhin yeni / değişen 19 elle tablonun 17'sinde beklenen nedenle kırmızı (2'si ayırt etmez — aşağıda).
+
+## 1.1–1.8 madde madde (ayrıntı KARARLAR §53 Y41-1 … Y41-10; commit 48a9d39 — KODDAN ÖNCE)
+- 1.1 (S-DKUD4586E-1 → A'nın kuralı): iki dünya + SUS + etiket KALKTI. İade yazıldığı anda kestiği taksitleri KAYDEDER (tek kaynak, geri düşme yok, artan bağsız). Dağıtım sırası: kayıtlı iadeler → kendi kart tahsilatları → kaydı henüz kurulmamış iade. İptal edilen iade kuyruktan çıkar; kestiği taksitler geri açılır, öbür iadenin kaydı yerinde kalır. Kilit kalkınca küçülme KAYITTAN (bakım 40'ta yazıldığı anki kilitsiz plandandı — k41-08 farkı).
+- 1.2 (S-FARK251-1): üç tetikleyicide (tahsilat silme; kilit kaldır + koy; kilit geri al + ileri al) kayıt DEĞİŞMEZ; "1.6 ADAYI" kalktı. Dil eki §3 (a) / (b) eklendi (SÜRÜCÜ İÇİN). E6-D kilitten bağımsız (k41-05 ↔ k41-06 aynı sayılar, yalnız Toplam kilitli 900 / kilitsiz 600). "Fazlasını Avans Yaz" ile kendi karta aşan tahsilat → SUS / DENENMEYEN.
+- 1.3 (devirli dosya + K8): kapsam dışı — devir adımı dilde yok (BAŞ MİMAR kararıyla).
+- 1.4 (S-D82-1 = A): OKUMA TEK (kilitsiz ya da kilit kalkmış taksitli kendi kart): S234 fazlası carinin AVANSI, iade belgesinde açık görünmez (d82 SIP 300 → 0; k40-02 … k40-04 IAB3 100 → 0). Gerekçe: kararın örneği aynen bu hâl ve bakiye / gecikmiş iki gösterimde aynı; tek fark belgenin açık sütunu, karar onu avans diyor. Taksitsiz fatura iadesi DEĞİŞMEZ (C13.4 (10) / KS8 — kullanıcı kuralı). Kilit VARKEN yazılmış iadenin L_b açığını aşan artanı İKİ OKUMA (C13.4 (10) "iade belgesinde açık" ↔ S-D82-1 genellemesi "avans") → SUS, KS41-1.
+- 1.5 (kapsayan Mevcut Borç kartı): OKUMA TEK, DEĞİŞMEZ — S-KLDK-2 = A'nın kullanıcı örneği zaten kapsayan Mevcut Borç kartıdır ("kart ödenen 0 / kalan 600"); BAŞ MİMAR'ın "kendi kuralıyla yeniden okuma" beklentisi bu örnekle çelişiyor → kâhin programa / beklentiye uydurulmadı (ders 40), KULLANICIYA SORULMALI KS41-2. Tersinin mutantı 443 (27 elle senaryoda yakalanıyor).
+- 1.6 (kendi kart gösterimi): kendi kartın Toplam'ı SUS — kilitsiz yazılmış iadenin küçülmesi açık kalanı aştı VE kartta ödenmiş kısım var (d82 TFP, k40-02 … k40-04 FAB2 / FAB3); kilit kalkmış hâlde 1.2'nin kuralıyla (kayıttan) DEĞERLE (girdinin istisnası). 'Taksitte' Y23-6 (ii) SUS AYNEN. Soru taslağı aşağıda (toplu sorular bölümünde).
+- 1.7 (KS39-1 = A): kalem GERİ DÖNER — d94 F2 açık 0, ayrı kalem var; yeni k41-07 (kilit 01.11) aynı.
+- 1.8 / §2 satırları: değişmeyenler AYNEN (Y41-8 … Y41-10).
+
+## SÜRÜCÜ İÇİN (programın ekranındaki karşılık)
+- YENİ ADIM `kart_tahsilat {cari?, fatura: <taksitli satış faturası>, tutar, tarih, yol?}`: faturanın KENDİ taksit kartından "Taksit Tahsilatı" (kart seçimi = o faturanın kartı). Tutar kartın kendi kalanını (kart tutarı − bu karta doğrudan alınan tahsilatlar − kilitli hâlde kayıtlı iadenin kestiği) aşarsa program "Kalanı Aşan Tutar" sorar; yanıtsız → adım `ret`, hiçbir satır yazılmaz. `fazlasiniAvansYaz: true` → kâhin SUS (DENENMEYEN). Eski `kart_tahsilat {kayit}` AYNEN.
+- YENİ ADIM `kart_tahsilat_sil {tahsilat: <adım id>}`: o Taksit Tahsilatının silinmesi (Kasa'dan düşer). Kilitli dönemdeki tahsilat ve Mevcut Borç (kart_ac) kartının tahsilatı için senaryo KURULMAZ (kâhin `SystemExit`).
+- ANLAMI DEĞİŞEN: kilit varken yazılmış iade → kilit kalkınca kart iadenin KAYDETTİĞİ taksitler kadar küçülür (bakım 40'ta "yazıldığı anki açık taksitler"); kilitsiz iadenin küçülme fazlası "avans" (iade belgesi açık 0).
+- YENİ alan yok (denetim anahtarları aynı adlarla).
+
+## SUS'tan / etiketten ÇIKAN ve SUS'a DÖNEN anahtarlar (elle tablolar; G3 tam liste aşağıda)
+- ÇIKAN (değerle): k40-22 `k1:cari:PK3:gecikmis` = 130000; k40-23 `k1:cari:PK2:gecikmis` = 130000; d94 `k1:fatura:F2:acik` = 0, `k1:hareket:i2:var` = true. Etiket kalkan: k40-22 / k40-23 "S-DKUD4586E-1 = B" (BİLİNEN SINIF), k40-24 "1.6 ADAYI", d94 "KS39-1 / Y39-2".
+- DÖNEN (SUS): d82 `k1:fatura:SIR:acik`, `k1:fatura:SIR:gosterilen`, `k1:fatura:SIR:liste:gosterilen` (KS41-1), `k1:kart:fatura:TFP:toplam` (1.6); k40-02 / -03 / -04 `k1:kart:fatura:FAB2:toplam`, `k1:kart:fatura:FAB3:toplam` (1.6); k40-05 / -06 / -07 / -08 `k1:fatura:ILB3:acik`, `:gosterilen`, `:liste:gosterilen` (KS41-1).
+- DEĞERİ DEĞİŞEN: d82 `k1:fatura:SIP:acik` 30000 → 0; k40-02 / -03 / -04 `k1:fatura:IAB3:acik` 10000 → 0 (Y41-4).
+
+## Elle senaryolar ve DERS 59 TABLOSU (beklenenler ELLE, KARARLAR §53 'Elle sayılar'; tarih seçimi: ayırt eden taksit vadesinin ERTESİ — gece yarısı İstanbul ↔ UTC kayması bir gün öne alsa vade günü olur, gecikmiş değişir → kırmızı)
+| Senaryo | Ne denenir | Hangi yanlış kod geçerdi? (yanıt) | Yakalayan |
+|---|---|---|---|
+| k41-01 (02.02) | iki iade, ilki kilitliyken iptal; kilit kaldır / yeniden koy | iade2'yi en eski açığa kaydıran → gecikmiş 1.000 ≠ 1.300; iptalde geri yazmayan → F açık 300; kilit kalkınca en eskiden küçülten → k2 gecikmiş 1.000 | 470, 471, 473 |
+| k41-02 (02.02) | SA iadeden önceki kart tahsilatı silinir; SB sonraki silinir; SC sıra | silmede kaydı yeniden kuran → SA gecikmiş 0; tahsilatı kayıtlı iadeden önce dağıtan → SC 700 / F 600; kendi kartı yok sayan → SC D 700. SB yalnız tetikleyici (ayırt etmez) | 472, 474, 481 |
+| k41-03 (02.02) | kilit kaldır → tahsilat sil → kilit yeniden | yeniden kilitte kaydı yeniden kuran → k3 gecikmiş 0; geri büyümeyen → Toplam 600 | 473, 474, 464 |
+| k41-04 (02.03) | kilit geri al (30.11) + ileri al | geri almada küçültmeyen / ileri almada geri büyümeyen. Kayıt = en eski açık bu kurguda AYNI → 470 / 473'ü AYIRT ETMEZ (yalnız tetikleyici; eski kâhinde de yeşil) | 462 / 463 / 464 (öz test) |
+| k41-05 / k41-06 (02.04) | E6-D kilitli ↔ kilitsiz; K8 sınırı (700 RET, 100 kabul) | kendi kart hedefini yok sayan → F 600 / D 600; sınırsız kabul → 700 `ok`; tahsilatı iadeden önce sayan → F 300 | 474, 478, 481 |
+| k41-07 (06.11) | KS39-1 = A, kilit 01.11 | kalemi kalıcı kaldıran → F2 100, kalem yok (gecikmiş AYIRT ETMEZ — F2 vadesi 20.09) | 477 |
+| k41-08 (02.02) | bağsız t1'i kapatır, sonra tam iade, kilit kalkar | küçülmeyi yazıldığı anki plandan kuran → Toplam 300 ≠ 0; kilitliyken küçülten → k1 Toplam ≠ 900 | 476, 443 |
+| k40-22 / k40-23 (15.02 / 15.03) | eski SUS → değer | iade2'yi en eski açığa kaydıran → 1.000 ≠ 1.300 (PK3'te 15.02, PK2'de 15.03 ayırt eder) | 470 |
+| d82, k40-02 … -08 | 1.4 / 1.6 / KS41-1 | fazlayı belgede açık gösteren → 300 / 100; SUS'u değerle yazan → elleYok / elleBelirsiz | 475, 479, 480 |
+| d94 | KS39-1 = A | kalemi kalıcı kaldıran | 477 |
+
+## Mutant tablosu (öz test içinde, iki TZ AYNI — `kb1-kanit/kb1-oz2-{utc,ist}.log`)
+470 (5 elle; ilk k40-22 PK3 gecikmiş) · 471 (7; k40-05 FLI3 Toplam) · 472 (2; k41-02 SA gecikmiş) · 473 (2; k41-01 k3 gecikmiş) · 474 (4; k41-02 SA) · 475 (4; d82 SIP açık) · 476 (1; k41-08 k2 Toplam) · 477 (2; d94 F2 açık) · 478 (2; k41-05 t7 durum) · 479 SUS kuralı (4; d82 TFP Toplam) · 480 SUS kuralı (5; d82 SIR açık) · 481 (2; k41-02 SC gecikmiş) — HEPSİ DEĞERLE / beklenen anahtarla. Zorunlu mutant eşlemesi: "kalan iade iptalden sonra en eski açığı kapatır" = 470; "iptal edilen iadenin taksitleri geri yazılmaz" = 471; "tahsilat silinince kayıt kayar" = 472; "kilit kaldır + koyda yeniden hesap" = 473; "kart tahsilatı kendi kart hedefini yok sayar" = 474; "1.4'te iade belgesi açık" = 475; "1.5'te kapsayan kart küçülmez (okuma tek)" = tersinin mutantı 443 (27 elle; 1.5 DEĞİŞMEZ, bkz. KS41-2); "1.7'de kalem kalıcı kalkar" = 477. Eski mutantlar 443, 460–467, 469 da iki TZ'de yakalanıyor; 458 / 468 KALKTI (kural oldu). Tam mutasyon taraması (UTC, parçalı) EN SONDA — aşağıda.
+
+## Eski kâhin kırmızısı (t253-taban 2b3282a kopyası `git archive` ile — öz testin git / etiket bağımlılığı yok; iki TZ AYNI; `kb1-kanit/eski-kahin-kirmizi-iki-tz.txt`)
+| Tablo | Eski kâhin | Neden (okundu) |
+|---|---|---|
+| k41-01 | KIRMIZI | A3 gecikmiş ANAHTAR YOK — eski S-DKUD4586E-1 = B SUS |
+| k41-02, -03, -05, -06 | KIRMIZI (çöker) | `KeyError: 'kayit'` — dil eki `kart_tahsilat {fatura}` eskide yok |
+| k41-04 | yeşil | beklenen: kayıt = en eski açık bu kurguda aynı (ayırt etmez — yalnız tetikleyici) |
+| k41-07, d94 | KIRMIZI | F2 açık / kalem ANAHTAR YOK — eski KS39-1 SUS |
+| k41-08 | KIRMIZI | Toplam 300 — eski kilit kalkınca yazıldığı anki plan (Y41-1 (d) farkı) |
+| k40-02 … -04 | KIRMIZI | IAB3 100 (eski: belgede açık) + FAB2 / FAB3 Toplam değerle (eski: 1.6 SUS yok) |
+| k40-05 … -08 | KIRMIZI | ILB3 açık 100 değerle (eski: KS41-1 yok) |
+| k40-22, -23 | KIRMIZI | gecikmiş ANAHTAR YOK (eski SUS) |
+| k40-24 | yeşil | beklenen: değişen yalnız etiket (eski "1.6 ADAYI" satırı yazar; elle tablo değer denetler) — etiketin kalkışı öz testin rastgele k40 denetiminde ('1.6 ADAYI satırı 0') |
+| d82 | KIRMIZI | SIP 300; SIR / TFP değerle |
