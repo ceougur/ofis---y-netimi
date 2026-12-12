@@ -3227,9 +3227,8 @@ sırayı görmeyen kod iki sırada aynı sonucu verir.
 
 ### SÜRÜCÜ İÇİN (bakım 21)
 1. **Kalemsiz iade bölmesi (kb2-4 = A):** kâhinin dilinde KDV dahil tutardan bölme yolu YOK; sürücü programın kalemsiz iade bölmesini ayrıca sınamalı: matrah = toplam ÷ (1 + oran) G-1 yarım YUKARI kuruşa,
-   KDV = toplam − matrah (999,99 / %20 → 833,33 + 166,66; 100,00 / %1 → 99,01 + 0,99 değil — 100 ÷ 1,01 = 99,0099 → 99,01, KDV 0,99; 10,01 / %10 → 9,10 + 0,91 değil: 10,01 ÷ 1,1 = 9,1 → 9,10, KDV
-   0,91 — kâhinin birim testindeki kuruş örnekleri: (99999, 20) → (83333, 16666), (15000, 20) → (12500, 2500), (10001, 10) → (9092, 909), (3, 20) → (3, 0), (100, 1) → (99, 1)). Program kalemsiz iadeyi
-   (M, K) diye yazıyorsa kâhin senaryosuna bu (M, K) girilir.
+   KDV = toplam − matrah. Kâhinin birim testindeki örnekler (TL): 999,99 / %20 → 833,33 + 166,66; 150,00 / %20 → 125,00 + 25,00; 100,01 / %10 → 90,92 + 9,09; 0,03 / %20 → 0,03 + 0,00; 1,00 / %1 → 0,99
+   + 0,01; 50,00 / %0 → 50,00 + 0,00. Program kalemsiz iadeyi (M, K) diye yazıyorsa kâhin senaryosuna bu (M, K) girilir.
 2. **kb2-5 ileti metni ("Aralık mahsubunu yapın"):** kâhinde ileti alanı yok — durdurma nedeni (`DEVIR_KDV_MAHSUBU`, `aylar`) karşılaştırılır; metin sürücüde / ekranda okunur.
 3. **Kart tahsilatı bağı (kb2-6):** kâhinin dilinde tahsilat / ödeme olayının `taksit_karti` alanı (ödeme yönü dahil); fatura kartı açılışı (`taksit_karti` olayı, `kaynak: fatura`) bağ sayılmaz — yazılış kilidinde.
 4. **Mahsup Et açık sınırı (S-KSEML-1 = A):** RET kodu `MAHSUP_ACIK_ASIMI` (programın ileti metni kâhinde yok). "Girildiği an" = Mahsup Et'ten önce YAZILMIŞ bütün kayıtlar (tarihleri sonra olsa da);
