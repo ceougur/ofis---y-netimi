@@ -1,0 +1,10 @@
+import { oturum, menu, metin, ust, alanlar } from './ortak.mjs';
+const { browser, page, istekler } = await oturum();
+await menu(page, 'Cari');
+await ust(page).getByRole('button', { name: '+ Yeni Cari' }).click();
+await page.waitForTimeout(1200);
+const d = ust(page);
+await page.screenshot({ path: '/root/destek-ortam/mmi/ekran/k2-yenicari.png' });
+console.log((await d.innerText()).slice(0,2500));
+console.log(await alanlar(d));
+await browser.close();

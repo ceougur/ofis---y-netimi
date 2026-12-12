@@ -1,0 +1,17 @@
+import { oturum, menu, ust } from './ortak.mjs';
+const { browser, page, istekler } = await oturum();
+await menu(page, 'Cari');
+await ust(page).getByRole('button', { name: '+ Yeni Cari' }).click();
+await page.waitForTimeout(1000);
+const d = ust(page);
+await d.locator('input[name=name]').pressSequentially('Alfa Ticaret A.Ş.', { delay: 30 });
+await d.locator('select[name=partyKind]').selectOption({ label: 'Tüzel Kişi (Şirket)' });
+await d.locator('input[name=taxNo]').fill('1234567890');
+await d.locator('input[name=taxOffice]').fill('Kadıköy');
+await d.getByRole('button', { name: 'Cariyi Aç' }).click();
+await page.waitForTimeout(2000);
+await page.screenshot({ path: '/root/destek-ortam/mmi/ekran/k3-sonra.png' });
+console.log(istekler.filter(x => x.startsWith('POST') || x.startsWith('PUT')).join('\n'));
+const r = await page.evaluate(async () => (await fetch('/api/workspace/accounts?hofCompany=sirket-001')).text());
+console.log(r.slice(0, 1500));
+await browser.close();

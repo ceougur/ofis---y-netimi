@@ -1,0 +1,24 @@
+import { oturum, menu, ust } from './ortak.mjs';
+const [no, etiket] = process.argv.slice(2);
+const { browser, page, istekler } = await oturum();
+await menu(page, 'Fatura');
+await ust(page).getByText('Tüm Zamanlar', { exact: true }).first().click().catch(()=>{});
+await page.waitForTimeout(1000);
+await ust(page).getByText(no).first().click();
+await page.waitForTimeout(1500);
+await ust(page).getByRole('button', { name: 'İptal Et', exact: true }).click();
+await page.waitForTimeout(1500);
+const d = ust(page);
+console.log('IPTAL PENCERESI:\n' + (await d.innerText()).slice(0, 2000));
+await page.screenshot({ path: `/root/destek-ortam/mmi/ekran/iptal-${etiket}-pencere.png` });
+const inputs = d.locator('textarea, input[type=text]');
+if (await inputs.count()) { await inputs.first().fill('Müşteri siparişi iptal etti'); }
+const btns = await d.getByRole('button').allInnerTexts();
+console.log('DUGMELER', btns);
+const onay = d.getByRole('button', { name: /İptal Et|Faturayı İptal Et|Onayla/ }).last();
+await onay.click();
+await page.waitForTimeout(2500);
+console.log('SONRA:\n' + (await ust(page).innerText()).slice(0, 1500));
+await page.screenshot({ path: `/root/destek-ortam/mmi/ekran/iptal-${etiket}-sonra.png` });
+console.log(istekler.filter(x => /^(POST|PUT|PATCH|DELETE)/.test(x) && !x.includes('expiry') && !x.includes('login')).join('\n'));
+await browser.close();
