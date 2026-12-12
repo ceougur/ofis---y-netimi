@@ -495,17 +495,19 @@ try {
     }
     await page.click(`${bankWin} [data-act="v-other"]`).catch(() => null);
     if (await page.waitForSelector("form.hof-bank-voucher", { timeout: 5000 }).catch(() => null)) {
-      // 2.5.3 H1 (F-7 = A; MM-İ H-1): Gelir / Gider Hesabı kutusu Gelişmiş Seçenekler'den formun ana alanlarına geldi. Açılır listenin SEÇİLMEMİŞ
+      // 2.5.3 H1 (F-7 = A; MM-İ H-1): Gelir / Gider Hesabı kutusu Gelişmiş Seçenekler'den formun ana alanlarına geldi. HESAP KUTUSUNUN SEÇİLMEMİŞ
       // seçenekleri sayılmaz (Ayarlar adımındaki kuralın aynısı: Diğer Gelir / Diğer Gider listesinde plan §3.11 beyaz listesindeki 646 Kambiyo Kârları ve
       // 656 Kambiyo Zararları bulunur — Banka Fişi'nin karşı hesabıdır, döviz modülü değildir); kutunun seçili değeri ve bütün öbür görünen metin sayılır.
+      // 2.5.3 H1b (dar kontrol H1-DK-3): seçenek silme YALNIZ hesap kutusunda — İşlem Türü ve öbür açılır listelerin BÜTÜN seçenekleri yine sayılır
+      // (Standart'ta ertelenen bir tür — Avans, Kambiyo, Elle Banka Fişi — listeye girerse bu adım görür).
       const formText = await page
         .$$eval("form.hof-bank-voucher .hof-field", nodes =>
           nodes
             .filter(node => node.offsetParent !== null)
             .map(node => {
               const copy = node.cloneNode(true);
-              const picked = new Map([...node.querySelectorAll("select")].map((select, index) => [index, select.selectedIndex]));
-              copy.querySelectorAll("select").forEach((select, index) => [...select.options].forEach((option, i) => i !== picked.get(index) && option.remove()));
+              const picked = node.querySelector('select[name="gl"]')?.selectedIndex ?? -1;
+              copy.querySelectorAll('select[name="gl"]').forEach(select => [...select.options].forEach((option, i) => i !== picked && option.remove()));
               return copy.textContent.replace(/\s+/g, " ").trim();
             })
             .join(" | "),
