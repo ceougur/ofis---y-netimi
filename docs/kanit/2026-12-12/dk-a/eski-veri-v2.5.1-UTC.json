@@ -1,0 +1,48 @@
+{
+ "uretici": "v2.5.1",
+ "tz": "UTC",
+ "isaretliIade": 0,
+ "acilisYeni": {
+  "rebuilt": 0,
+  "mode": "tam",
+  "touched": 0
+ },
+ "yenidenAcilisYeni": {
+  "rebuilt": 0,
+  "mode": "artimli"
+ },
+ "fark": [
+  {
+   "step": "açılış",
+   "ayni": true
+  },
+  {
+   "step": "kilit 2026-11-30",
+   "ayni": true
+  },
+  {
+   "step": "kilit 2026-12-10",
+   "ayni": true
+  },
+  {
+   "step": "kilit kaldır",
+   "ayni": true
+  },
+  {
+   "step": "kilit 2026-12-31",
+   "ayni": true
+  },
+  {
+   "step": "yeniden açılış",
+   "ayni": true
+  }
+ ],
+ "yeniIlk": {
+  "A": "60000|2027-02-01:30000 2027-04-01:30000",
+  "B": "30000|2027-02-01:30000",
+  "C": "60000|2027-02-01:30000 2027-04-01:30000",
+  "D": "45000|2027-02-01:30000 2027-04-01:15000",
+  "E": "60000|2027-02-01:30000 2027-04-01:30000"
+ }
+}
+OZET uretici=v2.5.1 tz=UTC isaretli=0 adim=6 farkli=0 acilis={"rebuilt":0,"mode":"tam","touched":0} yenidenAcilis={"rebuilt":0,"mode":"artimli"}

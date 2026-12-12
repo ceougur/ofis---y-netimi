@@ -1,0 +1,48 @@
+{
+ "uretici": "t253-taban",
+ "tz": "Europe/Istanbul",
+ "isaretliIade": 7,
+ "acilisYeni": {
+  "rebuilt": 5,
+  "mode": "tam",
+  "touched": 0
+ },
+ "yenidenAcilisYeni": {
+  "rebuilt": 0,
+  "mode": "artimli"
+ },
+ "fark": [
+  {
+   "step": "açılış",
+   "ayni": true
+  },
+  {
+   "step": "kilit 2026-11-30",
+   "ayni": true
+  },
+  {
+   "step": "kilit 2026-12-10",
+   "ayni": true
+  },
+  {
+   "step": "kilit kaldır",
+   "ayni": true
+  },
+  {
+   "step": "kilit 2026-12-31",
+   "ayni": true
+  },
+  {
+   "step": "yeniden açılış",
+   "ayni": true
+  }
+ ],
+ "yeniIlk": {
+  "A": "90000|2027-02-01:30000 2027-03-01:30000 2027-04-01:30000",
+  "B": "90000|2027-02-01:30000 2027-03-01:30000 2027-04-01:30000",
+  "C": "90000|2027-02-01:30000 2027-03-01:30000 2027-04-01:30000",
+  "D": "90000|2027-02-01:30000 2027-03-01:30000 2027-04-01:30000",
+  "E": "90000|2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"
+ }
+}
+OZET uretici=t253-taban tz=Europe/Istanbul isaretli=7 adim=6 farkli=0 acilis={"rebuilt":5,"mode":"tam","touched":0} yenidenAcilis={"rebuilt":0,"mode":"artimli"}
