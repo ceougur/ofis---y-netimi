@@ -3203,3 +3203,36 @@ kod sırasında netleşen yer ayrı alt bölümde, tablo değiştirilmez.
 kod devri geçirir (`redler` []); bakım 20 kodu SUS (AssertionError); s207 — KDV'yi önce yuvarlayan bölme 833,32 + 166,67 (değişmezde ve programda); yarım kuruşu aşağı yuvarlayan 833,32 + 166,67; s208 — kb2-5 B
 (K'nin son yapılmış mahsubu düşer) ilk devri GEÇİRİR; s209 — her bağa güncel kilit (iade küçültmesi / Mahsup Et dahil) ya da hiçbir bağa güncel kilit farklı sayı verir; s210 — "bağlar önce" (şık B) ya da
 sırayı görmeyen kod iki sırada aynı sonucu verir.
+
+### Kod sırasında netleşen (bakım 21; yorum tablosu DEĞİŞMEDİ — ders 40)
+- **İ21-6 uygulanışı:** karar (3)'ün kilidi `Kuyruk._ayir_iste`'de, kuyruk kalemi tahsilat / ödeme ve bağı `fatura:` ya da `kart:` iken (Excel'in önceden ödenen kalemi `excel_odenen:` HARİÇ — o bir bağ
+  değil, kartın kendi açılışı) GÜNCEL kilit (`Kuyruk.kilit` = bakış anındaki dosya kilidi); öbür her çağrı (iade ayırması, Mahsup Et, fatura kartı açılışı) `etkin_kilit` (yazılış) AYNEN; iade küçültmesi
+  `kucultme_kilidi` AYNEN; S19 karşılıksız AYNEN. Değişen eski beklentiler (ELLE, senaryo yorumlarında): **s67** g2b 10000 → 0 + not2b [T2 → F2 10000, 10.01]; **s73** g2b 10000 → 0, hat_b'den C2 çıkar
+  (devirden sonraki g2d ile aynı sayı); **s160** Açık Faturalar / gecikmiş TF2 280 → 408 (güncel kilit 30.06 bağın gününü kapsar → karar (2); 15.03 tahsilatının serbest kalan 128'i KENDİ gününde TB'ye,
+  TF2 o gün yok). s67 / s73'ün eski yorumları "güncel kilitle okunsaydı …" sayısını zaten yazıyordu — yeni sayı o yorumun sayısıdır. Bakım 20 deneyinin öbür 15 testi (s136a, s137a, s137c, s138a,
+  s149a, s149b, s155, s156, s162, s197, ST21 × 2, KD3_AF, KD3 rastgele, Dosyalar) bu daraltılmış kuralla DEĞİŞMEDİ (iade / Mahsup Et sınıfı); s138a / s149a / s149b ve KD3 rastgele İ21-7 ile değişti
+  (aşağıda). Devir Raporu S24 listesi (`s19_devir`) DEĞİŞMEDİ: S24 A'nın ölçütü kaydın yazıldığı andaki kilit (s73'te T2 hâlâ listede) — KULLANICIYA SORULMALI 3.
+- **İ21-7 uygulanışı:** `Model._mahsup_acik_siniri` (`_denetle`, tur `mahsup`): bakış tarihi t = Mahsup Et tarihi ile dosyadaki etkin kayıtların EN GEÇ tarihinin büyüğü (o ana kadar yazılmış bütün kayıtlar);
+  her iki belge için cari = belgenin kaydı (canlı ya da arşiv); açık = `acik_faturalar(c, t)` satırındaki |kalan| (yoksa 0). **İki okuma koruması (kod sırasında çıktı):** devirli dosyada Açık Faturalar'ın
+  kendisi KD3-17 (iv) sorusunu taşır (devir açık faturayı TYK kalanıyla taşır); devirsiz eşin Açık Faturalar'ı RET / KABUL'de ayrışırsa kâhin SUSAR ("İ21-7 × KD3-AF"); S213 (Değersiz yazılmış şüpheli
+  fatura) caride de SUSAR. Bu koruma rastgele tohum B16'yı (C8: B16S2 ↔ B16A1 150; devirli A1 açığı 0, devirsiz 150) ve `test_B16_devirli_mahsup_kismen_acik_belge_susar`'ı (İ16-13 SUS'undan önce)
+  susturur. Değişen eski beklentiler (ELLE): **s138a / s138b** RET; Açık Faturalar [S3 100, A2 −150]; açık kalem A2 −50 (vade 28.02); s138a devirde açık kalem S3 100, net satır yok, S24 listesi boş;
+  **s149a / s149b / s149c** RET; açık kalem ve Açık Faturalar A2 −150; devirde C3 HİÇ yok (S-T5-1 sınıfı bu veride oluşmaz); **s159** RET; Açık Faturalar MHF3 100 (MHA fatura görünümünde Borç'u
+  kapatır); gecikmiş 0. `test_ST21_bakiyesi_sifir_…` aynı sınıfı korumak için S-K3-1 sırasına alındı (Mahsup Et önce, 10.12 tahsilatı sonra; sayılar aynı). KD3 rastgele tohum 13: iki RET (C6 açık 0,
+  C7 açık 50 < 100); C6 devirde yok, C7 açık kalem ST21S2 50, net satır yok.
+- **İ21-2 uygulanışı:** devir ön denetimi `mahsuplu_azalislar` süzgeci "K'nin yılından önceki her yıl"; (s1) `_o_kdv_mahsup` Aralık'ta Y−2 ve öncesinin azalışı varsa SUS; (s2) devirde canlı dosyada K'den
+  önceki yılın etkin `kdv_mahsup` fişinin `onceki_yil_azalis`'ı doluysa SUS. Hiçbir eski elle senaryo bu yollara düşmedi (G3).
+- **İ21-4:** `KDV_ORANLARI` ve `kalemsiz_iade_bol` modülde; değişmez yalnız öz testte (elle senaryoların 40 kalemsiz iadesi — 39 eski + s207 — bir yasal orana uyuyor).
+- **mutasyon.py:** B180 / B181 / B184 / B187'nin çapası (kalkan `cok_eski` satırı) aynı yere, (s2) SUS satırının önüne taşındı; B185'in çapası yeni süzgeç. Anlamları değişmedi. Yeni B190 … B19E.
+
+### SÜRÜCÜ İÇİN (bakım 21)
+1. **Kalemsiz iade bölmesi (kb2-4 = A):** kâhinin dilinde KDV dahil tutardan bölme yolu YOK; sürücü programın kalemsiz iade bölmesini ayrıca sınamalı: matrah = toplam ÷ (1 + oran) G-1 yarım YUKARI kuruşa,
+   KDV = toplam − matrah (999,99 / %20 → 833,33 + 166,66; 100,00 / %1 → 99,01 + 0,99 değil — 100 ÷ 1,01 = 99,0099 → 99,01, KDV 0,99; 10,01 / %10 → 9,10 + 0,91 değil: 10,01 ÷ 1,1 = 9,1 → 9,10, KDV
+   0,91 — kâhinin birim testindeki kuruş örnekleri: (99999, 20) → (83333, 16666), (15000, 20) → (12500, 2500), (10001, 10) → (9092, 909), (3, 20) → (3, 0), (100, 1) → (99, 1)). Program kalemsiz iadeyi
+   (M, K) diye yazıyorsa kâhin senaryosuna bu (M, K) girilir.
+2. **kb2-5 ileti metni ("Aralık mahsubunu yapın"):** kâhinde ileti alanı yok — durdurma nedeni (`DEVIR_KDV_MAHSUBU`, `aylar`) karşılaştırılır; metin sürücüde / ekranda okunur.
+3. **Kart tahsilatı bağı (kb2-6):** kâhinin dilinde tahsilat / ödeme olayının `taksit_karti` alanı (ödeme yönü dahil); fatura kartı açılışı (`taksit_karti` olayı, `kaynak: fatura`) bağ sayılmaz — yazılış kilidinde.
+4. **Mahsup Et açık sınırı (S-KSEML-1 = A):** RET kodu `MAHSUP_ACIK_ASIMI` (programın ileti metni kâhinde yok). "Girildiği an" = Mahsup Et'ten önce YAZILMIŞ bütün kayıtlar (tarihleri sonra olsa da);
+   sürücü programı aynı yazılış sırasıyla sürmeli (S-K3-1 sırası: Mahsup Et önce, geriye tarihli bağsız tahsilat sonra → KABUL).
+5. **SUS'a giren yeni alanlar:** (s1) Y−2 ve öncesinin düşülmemiş mahsuplu azalışı varken Aralık mahsubu; (s2) K'den önceki yılın Aralık mahsubu önceki yıl azalışını düşmüşken devir; Mahsup Et'te devirli
+   ↔ devirsiz Açık Faturalar RET / KABUL'de ayrışıyorsa (KD3-AF) ya da Değersiz yazılmış şüpheli faturalı caride (S213) — sürücü bu senaryoları karşılaştırmaz.
