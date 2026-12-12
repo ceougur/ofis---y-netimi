@@ -7,7 +7,8 @@
 //   - Numara ve belge tarihi kalemin açıklamasından ("Devir: <no> (<gg.aa.yyyy>)" — plan.mjs itemText), vade kalemin asıl vadesi (due_date), yön kalemin yönünden
 //     (borç → satış / alacak tarafı, alacak → alış / borç tarafı).
 // Devirsiz dosyada (devir satırı yok) TEK satırlık yoklama (kısmi dizin idx_account_entries_devir_run) → boş dizi: çağıranların sonucu AYNEN.
-// BİLİNEN SINIR (rapor d4c3 'BİLİNEN SINIRLAR'): 'Fatura Tutarı' devredilen tutardır (K'den önce kısmen ödenmiş faturada asıl toplam arşivde).
+// BİLİNEN SINIR (rapor d4c3 'BİLİNEN SINIRLAR'): 'Fatura Tutarı' devredilen tutardır (K'den önce kısmen ödenmiş faturada asıl toplam arşivde) — 2.5.3 P4b (B 214): Açık Faturalar raporu
+// özgün tutarı arşivden okur (aşağıda withOriginalPayables); bu yardımcının kendi çıktısı AYNEN devredilen tutardır.
 // 2.5.2 D4a TUR 14 düzeltmesi (d4c3'ün ikinci cümlesi yanlıştı — ölçüldü, docs/kanit/2026-12-05/d4a14-iade/): K'de açık İADE BELGESİ fatura kalemi DEĞİLDİR — devir onu
 // `devir-<yıl>-kalem-line:<iadenin cari satırı>` (ödeme rolü, "Devir: Cari Kalemi (<gün>)"; alıştan iade) olarak yazar ya da (satıştan iade) carinin net satırına katar; bu yardımcı
 // onu hiç vermez → devirli Açık Faturalar'da satır yok, Açık Alacak / Açık Borç 0 (devirsiz: 'Alacak (Alıştan İade)' / 'Borç (Satıştan İade)' Kalan 120). Cari bakiyesi iki dosyada
@@ -17,6 +18,8 @@
 // 'Borç (Satıştan İade)'), isReturn: true; Kalan tek borç sırasının fatura durumu geçişinden (kalem − bağlı geri ödemeler). Devirsiz invoices().openItems iade belgesini YALNIZ `returns: true`
 // ile verir (Açık Faturalar); Genel Bakış ve Alacak Yaşlandırma iadeyi okumaz — varsayılan (returns verilmezse) bu yüzden AYNEN (iade kalemi dönmez).
 // BİLİNEN SINIR (AYNEN): "Devirli dosyada iade belgesinin Fatura Tutarı devredilen (açık) tutardır; belgenin asıl toplamı arşiv yılındadır."
+
+import { withArchiveDb } from "./archive-invoices.mjs";
 
 const DEVIR_INVOICE_ITEM = "devir-____-kalem-inv:%";
 const DEVIR_LINE_ITEM = "devir-____-kalem-line:%";
@@ -122,4 +125,61 @@ export function devirOpenInvoiceItems(store, day, { entryStates, returns = false
     });
   }
   return out;
+}
+
+// 2.5.3 P4b — B 214 (S-BITIS-1 (2); BİLİNEN SINIR 2.5.2: "2.5.3: özgün tutar arşivden okunur ya da neden cümlesi yazılır"): devirli dosyada Açık Faturalar'ın 'Fatura Tutarı' sütunu K'de kısmen
+// ödenmiş faturada devredilen açığı (kalemin tutarı) gösteriyordu (800'lük faturanın 500'ü K'den önce ödenmiş → devirli 300, devirsiz 800). Yeni yıl dosyası belgenin özgün tutarını TAŞIMAZ
+// (≤K fatura arşive ayrılır ve yeni yılda budanır — lib/devir/apply.mjs APPLY_RULES invoices; kalemin satırında yalnız açıklama "Devir: <no> (<gün>)" ve devredilen tutar; vat_invoice_openings
+// yalnız KDV günü K'den sonra olan faturaların satırlarını taşır, archive_refs açık kaleme bağ yazmaz) → özgün tutar ARŞİVDEN okunur. Okuma YOLU (ders 47 — öğe başına arşiv açılmaz): kalem
+// kimliğinden (`devir-<yıl>-kalem-inv:<fatura>` / `devir-<yıl>-kalem-line:<iadenin cari satırı>`) yıl ve kaynak çıkar; her arşiv yılı İÇİN BİR KEZ salt okunur açılır (withArchiveDb), o yılın
+// bütün kalemleri TEK sorguyla (json_each) okunur: fatura kalemi → invoices.try_payable (devirsiz invoices().openItems'ın 'payable'ı ile aynı alan), iade kalemi → iadenin cari satırının
+// kaynağı olan belgenin try_payable'ı. Yalnız gösterim: Kalan (open), vade, gün, yön, özet ve bakiye DEĞİŞMEZ; arşiv bulunamaz / açılamaz / belge yoksa kalemin tutarı kalır (bugünkü davranış).
+// BİLİNEN SINIR: iki ardışık devirde K₁'den gelen kalemin ikinci devri (kimlik `devir-<yıl₂>-kalem-line:devir-<yıl₁>-…`) özgün belgeye bağlanmaz — devredilen tutar kalır.
+const KALEM_ID = /^devir-(\d{4})-kalem-(inv|line):(.+)$/;
+/**
+ * items: devirOpenInvoiceItems çıktısı (ya da onunla karışık liste — devir kalemi olmayan öğe AYNEN döner). archives: [{ year, file }] (lib/devir/archive-invoices.mjs archiveYearsOf).
+ * Dönüş: yeni dizi; özgün tutarı arşivde bulunan devir kaleminin 'payable'ı belgenin özgün tutarıdır ('state' ona göre — kısmi / açık).
+ */
+export function withOriginalPayables(items, archives = []) {
+  if (!Array.isArray(items) || !items.length || !archives?.length) return items;
+  const wanted = new Map();
+  for (const item of items) {
+    if (!item?.devirKalemi) continue;
+    const match = KALEM_ID.exec(String(item.id || ""));
+    if (!match) continue;
+    const [, year, kind, source] = match;
+    if (!wanted.has(year)) wanted.set(year, { inv: new Map(), line: new Map() });
+    const bucket = wanted.get(year)[kind];
+    if (!bucket.has(source)) bucket.set(source, []);
+    bucket.get(source).push(item.id);
+  }
+  if (!wanted.size) return items;
+  const fileOf = new Map(archives.map(entry => [String(entry.year), entry.file]));
+  const found = new Map();
+  for (const [year, want] of wanted) {
+    const file = fileOf.get(year);
+    if (!file) continue;
+    withArchiveDb(file, db => {
+      const take = rows => {
+        for (const row of rows) for (const id of (row.kind === "inv" ? want.inv : want.line).get(row.id) || []) found.set(id, Number(row.payable) || 0);
+      };
+      if (want.inv.size) take(db.all("SELECT id, 'inv' AS kind, try_payable AS payable FROM invoices WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify([...want.inv.keys()])));
+      if (want.line.size) {
+        take(db.all(
+          "SELECT e.id, 'line' AS kind, i.try_payable AS payable FROM account_entries e JOIN invoices i ON i.id = e.source_id WHERE e.source = 'invoice' AND e.id IN (SELECT value FROM json_each(?))",
+          JSON.stringify([...want.line.keys()]),
+        ));
+      }
+      return true;
+    });
+  }
+  if (!found.size) return items;
+  return items.map(item => {
+    if (!found.has(item.id)) return item;
+    const payableMinor = Math.abs(cents(found.get(item.id)));
+    const openMinor = cents(item.open);
+    // Özgün tutar devredilen açıktan küçük olamaz (arşivde başka belge / bozuk satır) — o durumda kalemin tutarı kalır.
+    if (!(payableMinor >= openMinor)) return item;
+    return { ...item, payable: payableMinor / 100, state: item.days < 0 ? "overdue" : openMinor < payableMinor ? "partial" : "open" };
+  });
 }
