@@ -1,5 +1,5 @@
 {
- "aciklama": "Bakım 19 İ19-2 (ç): kilit geri alınıp yeniden tahsilatı kapsayan güne getirilir — KULLANICIYA SORULMALI KS39-1, kâhin o carinin kalem raporlarında susar.",
+ "aciklama": "Bakım 19 İ19-2 (ç) / bakım 20 İ20-7: kilit geri alınıp yeniden tahsilatı kapsayan güne getirilir — KS39-1 = A: ayrı kalem geri döner, fatura açık görünmez.",
  "ad": "s193d-b19-kilit-geri-sonra-ileri-sus",
  "bankalar": {
   "B1": {
@@ -40,8 +40,16 @@
  "dil": "muhasebe-kahin/1",
  "elle": {
   "A": {
-   "af": null,
-   "g": null,
+   "af": [],
+   "af1": [
+    {
+     "fatura": "F2",
+     "kalan": 10000,
+     "tarih": "2026-09-20",
+     "vade": "2026-09-20"
+    }
+   ],
+   "g/gecikmis": 10000,
    "mz/satirlar/120|C1/bakiye": 10000,
    "redler": []
   }
@@ -98,6 +106,13 @@
   {
    "tarih": "2026-10-03",
    "tur": "donem_kilidi_ac"
+  },
+  {
+   "ad": "af1",
+   "cari": "C1",
+   "rapor": "acik_faturalar",
+   "tarih": "2026-12-02",
+   "tur": "rapor"
   },
   {
    "tarih": "2026-10-31",

@@ -2208,11 +2208,11 @@ class BakimB18(unittest.TestCase):
            o("alis_faturasi", "2026-12-06", id="A1", cari="T1", fatura_turu="gider", gider_turu="genel", M=30000, K=6000), o("kdv_mahsup", ay="2026-12")]
 
     def test_B18_mahsuptan_sonra_alis_iadesi_susar(self):
-        # İ18-6 YENİ SUS (girdi 2.1 "azaltan eş — SUS, DENENMEYEN"): Aralık mahsubundan SONRA Aralık tarihli alış iadesi (indirilecek KDV'yi azaltır) → devir ön denetiminde kâhin susar
-        with self.assertRaises(AssertionError) as c:
-            M.kos(senaryo(self.MAH + [o("alis_iade_faturasi", "2026-12-28", id="R1", cari="T1", fatura_turu="gider", M=5000, K=1000, asil_fatura="A1"),
+        # İ18-6 SUS'u bakım 20'de KALKTI (S-DKSON-1 = A; README İ20-1): Aralık mahsubundan SONRA Aralık tarihli alış iadesi (indirilecek KDV'yi azaltır) → İ16-1 ölçüsüyle
+        # RET DEVIR_KDV_MAHSUBU [2026-12] (ELLE: Aralık 191 etiketi 60 − 60 − 10 = −10 ≠ 0). (Test adı G3 / kanıt sürekliliği için aynen.)
+        r = M.kos(senaryo(self.MAH + [o("alis_iade_faturasi", "2026-12-28", id="R1", cari="T1", fatura_turu="gider", M=5000, K=1000, asil_fatura="A1"),
                                       o("devir", K="2026-12-31", ad="d")]))
-        self.assertIn("İ18-6", str(c.exception))
+        self.assertEqual([(x["kod"], x.get("aylar")) for x in r["redler"]], [("DEVIR_KDV_MAHSUBU", ["2026-12"])])
         # ELLE: aynı iade mahsuptan ÖNCE (mahsup onu içerir: H 100, İ 60 − 10 = 50 → 360 +50) → 191 / 391 Aralık etiketleri 0 → devir geçer
         r = M.kos(senaryo(self.MAH[:4] + [o("alis_iade_faturasi", "2026-12-28", id="R1", cari="T1", fatura_turu="gider", M=5000, K=1000, asil_fatura="A1"),
                                           o("kdv_mahsup", ay="2026-12"), o("devir", K="2026-12-31", ad="d")]))
