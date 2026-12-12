@@ -132,6 +132,13 @@ const typeByMouse = async target => {
   await page.selectOption(`${F} [name="type"]`, target);
   await sleep(200);
 };
+// Elle hesap seçimi (fareyle). Kutu kapalı bölmedeyse (eski kod) kullanıcının yapacağı gibi önce Gelişmiş Seçenekler açılır — eski kod
+// kopyasında koşu bu adımda kesilmesin, sonraki adımların kırmızısı da okunsun.
+const pickGl = async value => {
+  if (!(await visible(`${F} [name="gl"]`))) await page.click(`${F} details[data-adv] summary`);
+  await page.selectOption(`${F} [name="gl"]`, value);
+  await sleep(150);
+};
 const openBank = async () => {
   if (!(await page.$(bankWin))) {
     await page.click('#hof-sidecard [data-action="bank"]');
@@ -285,7 +292,7 @@ try {
   console.log("C) Gider (elle 770) → Kart Borcu Ödemesi → Gider: 659; Gelir → Kredi Kullanımı → Gider: 659");
   await openOther();
   await typeByMouse("other_out");
-  await page.selectOption(`${F} [name="gl"]`, "770");
+  await pickGl("770");
   await typeByKeyboard("card_payment");
   await typeByKeyboard("other_out");
   ok((await glValue()) === "659", `Gider(770) → Kart Borcu Ödemesi → Gider: 659 (${await glValue()})`);
@@ -301,7 +308,7 @@ try {
   console.log("D) Diğer Gider'de elle 770 (başka alanlar sonra değişir) → Kaydet: 770");
   await openOther();
   await typeByKeyboard("other_out");
-  await page.selectOption(`${F} [name="gl"]`, "770");
+  await pickGl("770");
   await page.fill(`${F} [name="amount"]`, "4.401");
   await page.fill(`${F} [name="reference"]`, "Dekont 77");
   ok((await glValue()) === "770", `elle seçilen 770 öbür alanlar değişince korunur (${await glValue()})`);
@@ -348,7 +355,7 @@ try {
     await page.click(`${bankWin} .hof-bank-moves tbody tr[data-event="${old.id}"]`);
     await page.waitForSelector(`${bankWin} [data-act="ev-correct"]:not([disabled])`, { timeout: 10000 });
     await page.click(`${bankWin} [data-act="ev-correct"]`);
-    await page.waitForSelector(`${F} [name="gl"]`);
+    await page.waitForSelector(`${F} [name="gl"]`, { state: "attached" });
     await sleep(300);
     ok((await glValue()) === gl, `Düzelt (${type}) kaydın kendi hesabıyla açılır: ${await glValue()} (beklenen ${gl})`);
     ok(await visible(`${F} [name="gl"]`), `Düzelt (${type}): hesap kutusu görünür`);
