@@ -2,7 +2,7 @@
 
 ANA YANIT HAZIR: d75d67423 (05:32 UTC; başlangıç 04:50 UTC — hedef 90 dk içinde)
 
-SÜREN KOŞU: öz test kb1-oz4-ist + tam mutasyon kb1-mut-utc-p1 (3 parçanın 1.si) — 06:03 UTC; model 40b287c
+SÜREN KOŞU: yok (bütün koşular bitti — 06:25 UTC)
 
 ## İlerleme
 - 04:50 UTC başlangıç; taban t253-taban (2b3282a3a), kâhin klasörünün son commit'i 5f2a549f9 (bakım 40) — doğrulandı.
@@ -56,7 +56,7 @@ Dil eki: `kart_tahsilat {fatura}` (faturanın KENDİ kartına Taksit Tahsilatı,
 | d94 | KS39-1 = A | kalemi kalıcı kaldıran | 477 |
 
 ## Mutant tablosu (öz test içinde, iki TZ AYNI — `kb1-kanit/kb1-oz2-{utc,ist}.log`)
-470 (5 elle; ilk k40-22 PK3 gecikmiş) · 471 (7; k40-05 FLI3 Toplam) · 472 (2; k41-02 SA gecikmiş) · 473 (2; k41-01 k3 gecikmiş) · 474 (4; k41-02 SA) · 475 (4; d82 SIP açık) · 476 (1; k41-08 k2 Toplam) · 477 (2; d94 F2 açık) · 478 (2; k41-05 t7 durum) · 479 SUS kuralı (4; d82 TFP Toplam) · 480 SUS kuralı (5; d82 SIR açık) · 481 (2; k41-02 SC gecikmiş) — HEPSİ DEĞERLE / beklenen anahtarla. Zorunlu mutant eşlemesi: "kalan iade iptalden sonra en eski açığı kapatır" = 470; "iptal edilen iadenin taksitleri geri yazılmaz" = 471; "tahsilat silinince kayıt kayar" = 472; "kilit kaldır + koyda yeniden hesap" = 473; "kart tahsilatı kendi kart hedefini yok sayar" = 474; "1.4'te iade belgesi açık" = 475; "1.5'te kapsayan kart küçülmez (okuma tek)" = tersinin mutantı 443 (27 elle; 1.5 DEĞİŞMEZ, bkz. KS41-2); "1.7'de kalem kalıcı kalkar" = 477. Eski mutantlar 443, 460–467, 469 da iki TZ'de yakalanıyor; 458 / 468 KALKTI (kural oldu). Tam mutasyon taraması (UTC, parçalı) EN SONDA — aşağıda.
+470 (5 elle; ilk k40-22 PK3 gecikmiş) · 471 (7; k40-05 FLI3 Toplam) · 472 (2; k41-02 SA gecikmiş) · 473 (2; k41-01 k3 gecikmiş) · 474 (4; k41-02 SA) · 475 (4; d82 SIP açık) · 476 (1; k41-08 k2 Toplam) · 477 (2; d94 F2 açık) · 478 (2; k41-05 t7 durum) · 479 SUS kuralı (4; d82 TFP Toplam) · 480 SUS kuralı (5; d82 SIR açık) · 481 (2; k41-02 SC gecikmiş) — HEPSİ DEĞERLE / beklenen anahtarla. Zorunlu mutant eşlemesi: "kalan iade iptalden sonra en eski açığı kapatır" = 470; "iptal edilen iadenin taksitleri geri yazılmaz" = 471; "tahsilat silinince kayıt kayar" = 472; "kilit kaldır + koyda yeniden hesap" = 473; "kart tahsilatı kendi kart hedefini yok sayar" = 474; "1.4'te iade belgesi açık" = 475; "1.5'te kapsayan kart küçülmez (okuma tek)" = tersinin mutantı 443 (27 elle; 1.5 DEĞİŞMEZ, bkz. KS41-2); "1.7'de kalem kalıcı kalkar" = 477. Eski mutantlar 443, 460–467, 469 da iki TZ'de yakalanıyor; 458 / 468 KALKTI (kural oldu). Tam mutasyon taraması (UTC, parçalı) EN SONDA — 'Tam mutasyon' bölümünde.
 
 ## Eski kâhin kırmızısı (t253-taban 2b3282a kopyası `git archive` ile — öz testin git / etiket bağımlılığı yok; iki TZ AYNI; `kb1-kanit/eski-kahin-kirmizi-iki-tz.txt`)
 | Tablo | Eski kâhin | Neden (okundu) |
@@ -122,3 +122,34 @@ Her okumada AYNI: cari bakiye 700 (1.000 + 900 − 300 − 900), 15.01 gecikmiş
 - (a) YAPILDI: KARARLAR §47 'Birlikte okunan' — `kos.mjs` "okunmadı" olarak düzeltildi (geçmiş metin korunarak not).
 - (b) YAPILMADI → SONRAKİ SÜRÜME: öz teste bölüm seçeneği (varsayılanın AYNEN kaldığını göstermek için iki TZ'de bir tam öz test daha gerekir — süre).
 - (c) YAPILDI: Y37-3 / -5 / -6 / -8 için yalnız dil tasarım notu (KARARLAR §53 sonu; adım eklenmedi; iade Düzenle için kayıt sorusu kullanıcı kararı ister).
+
+## Tam mutasyon (EN SONDA, bir kez, YALNIZ TZ=UTC — İstanbul'u ana oturum koşar; model 40b287c; `kb1-arac/mutasyon-tara.py`; kanıt `kb1-kanit/mut-utc-*`)
+| Parça | Kayıt | Dosya | Bu parçada yakalanan | Süre |
+|---|---|---|---|---|
+| p1 | kb1-mut-utc-p1 GEÇTİ (koştu) | 63 | 300 / 439 | ≈ 8 dk |
+| p2 | kb1-mut-utc-p2 GEÇTİ (koştu) | 62 | 290 / 439 | ≈ 5 dk |
+| p3 | kb1-mut-utc-p3 GEÇTİ (koştu) | 62 | 298 / 439 | ≈ 4 dk |
+- Birleştirme (`mut-utc-birlestir.txt`, çıkış 1): 439 mutant, 428 yakalandı, **11 YAŞAYAN** — 27, 38, 39, 41, 42, 44, 48, 49, 50, 55, 99 (HEPSİ 200'ün altı; bakım 41'in mutantları 470–481'in hepsi yakalandı).
+- NEDEN OKUNDU (ders 38): aracımın kip eşlemesi dardı (dil/3 → 2.5.0 + 2.4.9, dil/2 → 2.4.6 + 2.4.5, dil/1 → 2.4.4); bu 11'i yakalayan senaryolar 2.4.4 / 2.4.5 kipinde. Tamamlayıcı tarama `kb1-arac/yasayan-yeniden.py` (bütün elle senaryolar × 5 kip): yeni kâhinde **11/11 YAKALANDI** (kb1-yasayan-yeni-utc), eski kâhinde de 11/11 (kb1-yasayan-eski-utc) → bakım 41 öncesinden kalan bir eksik DEĞİL, araç kip seçimi. **Birleşik sonuç: 439/439, YAŞAYAN 0.**
+- Parçaların `kanit` kaydındaki "1/1" yalnız "parça koştu, çıkış 0" demektir (araç parça başına özet satırı basar, yaşayan hükmü birleştirmede).
+
+## Komşular (yalnız `git grep` ile ad listesi — içerik okunmadı; ana oturum koşar)
+`package.json` (`test:kahin-cari` → `test/bagimsiz/cari/kos.mjs`), `test/mutabakat/motor.mjs`, `test/fixtures/kilit3-zincir.mjs`, `test/fixtures/m2-degersiz-senaryo.mjs`, `test/izt-izleyen-tur-250.test.mjs`, `test/supheli-degersiz-s264-250.test.mjs`,
+`test/supheli-degersiz-siniri-m2-251.test.mjs`, `test/yapim-asamasi-kapisi.test.mjs`, `tools/kanit.mjs`, `.github/workflows/ci.yml`, `.github/workflows/uzun-dogrulama.yml`; **mobil-yazma kâhini** (`test/bagimsiz/mobil-yazma/kahin.py`, `kahin_test.py`, `senaryolar.py`) cari kâhinine başvuruyor — model değiştiği için onun testleri de koşulmalı.
+
+## SONRAKİ SÜRÜME (programı / kullanıcıyı etkilemez)
+- İş 8 (b) öz teste bölüm seçeneği (varsayılanın aynı kaldığını göstermek iki TZ'de bir tam öz test daha ister).
+- Tam mutasyon aracının kip seçimi: her senaryo × 5 kip (bu bakımda tamamlayıcı taramayla kapatıldı).
+- Rastgele bölümün K41 değişmezlerinin mutant dişi (öz testin rastgele bölümü mutant koşmuyor); bakım 41 yollu carilerde §15 (e) yalnız bakiye farkını denetliyor — kaydın değişmezliği için çıktıdan daha zengin SAF değişmez önerisi.
+- Rapor / araç: `kanit.mjs` parça kayıtlarına gerçek parça özeti (yakalanan / toplam) yazan biçim.
+
+## DOĞRULANMADI
+- Kâhin ↔ program (`npm run test:kahin-cari`) — ana oturumun işi; program kodu görülmedi.
+- KS41-2'nin B / C ve KS41-3'ün B sütunundaki sayılar sorunun okumalarından ELLE türetildi (kodlanmadı); programın ekranı görülmedi.
+- "Yaygın programlarda nasıl": hiçbir soruda belge / ekran okunmadı.
+- İkinci saat diliminde G3 ve tam mutasyon (ana oturum).
+
+## DENENMEYEN
+- Kendi karta Taksit Tahsilatında "Fazlasını Avans Yaz" (SUS — KS41-4), Kartı Kapat / Düzenle görmüş faturanın kendi kartına tahsilat (SUS — KS41-5), kilitli dönemdeki kendi kart tahsilatının ve Mevcut Borç kartı tahsilatının silinmesi (senaryo kurulmaz), POS yoluyla kendi karta tahsilat (model destekler, elle senaryosu yok), iade Düzenle / devir / Alacak Yaşlandırma / Kural Farkı (dilde yok — İş 8 (c) tasarım notu).
+- Tam `npm test`, e2e, komşu koşusu, tohum / mutabakat, kâhin ↔ program, gerçek veri, hız ölçümü (görev metnine göre ajana verilmedi).
+- YÜK KURALI SAPMALARI (açıkça): 05:52'de öz test İstanbul ile G3 paralel (yük 3,6'dan başladı), 06:19'da 3. parça yük 6,2 iken beklemeden, 06:24'te tamamlayıcı tarama yük 8,3 iken beklemeden başlatıldı. Koşular başka ajanların yüküyle birlikte sürdü; hiçbiri öldürülmedi, hepsi çıkış 0 / beklenen sonuçla bitti.
