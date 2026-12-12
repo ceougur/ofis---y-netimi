@@ -7898,3 +7898,20 @@ Kurgu: F 01.12.2026 900 (3 adet × 300; t1 01.02, t2 01.03, t3 01.04.2027); eski
 - **1.3 (k40-02 AB2):** F 900, 10.12 bağsız 300 → t1; D 1.000 (11.12); kilit yok; 10.01 tam iade 900 → S234: açık t2 + t3 600 küçülür, fazla 300 avans → D'yi kapatır. Kendi kart Toplam **300** (B'de 0), Kalan 0; bakiye 1.000 + 900 − 300 − 900 = **700**; 15.01 gecikmiş D 700 (vade 11.12) = **700**; F açık 0; D açık 700.
 - **1.4 (k41-06 E, 20.01 seçenekli):** D 1.000 (01.11), F 900 (01.12), 10.12 kendi kartına 300 → t1, 10.01 iade 1 adet (kilitsiz) → S234 t2 küçülür (Toplam 600), 20.01 kendi kartına 700 'Fazlasını Avans Yaz' → K = 600 − 300 = 300 < 700 → KABUL: 300 t3'ü kapatır, 400 avans → D 1.000 → **600**. Bakiye 1.000 + 900 − 300 − 300 − 700 = **600**; kart Toplam 600, Kalan **0**; 02.04 gecikmiş D 600 = **600**; Kasa 300 + 700 = **1.000**. B (488): Kalan −400, D açık 1.000.
 - **1.5:** (a) F 900 kendi kartı 10.01'de Kartı Kapat → 20.01 kendi kartına 300 → **RET** (kart kapalı); bakiye 900, Kasa 0. (b) F 900, 05.01 Düzenle 3 → 2 adet (600; S249 — kart 3 × 200) → sınır 600: 20.01 700 → **RET** (B'de 900 sınırla KABUL); 600 → KABUL. Artırma: F 900, Düzenle 3 → 4 adet (1.200; S246 — kart 3 × 400) → 1.000 → **KABUL** (B'de 900 sınırla RET).
+
+### Kod sırasında netleşen (bakım 42; yorum tablosu DEĞİŞMEDİ — ders 40)
+- Y42-2 sınıfının kodlanmış tanımı: Mevcut Borç kartı + aynı carinin, kartın içine aldığı faturaya kilit VARKEN yazılmış (`kldk2`) iadesi + kilit o faturayı hâlâ kapsıyor (kilit kalkmış iz yok) + iadenin kilitsiz planı bu kartı küçültecekti.
+  İki sınır: K1 = görünen Kalan (kart tutarı − kartın taksitlerinden tek kuyrukta kapanan bütün kısım, iadenin kapattığı dahil); K2 = "2.5.1'deki gibi" (kart tutarı − iadenin kilitsiz küçülmesi − karttan alınan).
+  Tutar ≤ küçük sınır → KABUL; seçeneksiz ve > büyük sınır → RET ('Kalanı Aşan Tutar'); seçeneksiz ve arada → SUS (KS42-1); seçenekli ve > küçük sınır → KABUL + carinin kuyruğu SUS (KS42-2).
+  Kart dışı pay yoksa K1 = K2 (k42-02 / k40-16 / k40-17 — tek okuma).
+- k40-16 / k40-17'nin zinciri (yorumun doğrudan sonucu, yeni kural değil): kt-M2 RET olunca M'nin kuyruğu yeniden kurulur — FM açık / kartta 60000, IM açık 0, KM taksit Ödenen'leri 0, Kasa ve mizan 100 −70000, mizan 120 +70000; FM 'Taksitte' (kart açık) değerle.
+- Y42-3 ↔ §53 Y41-1 (d) komşuluğu: kilit SONRADAN kalkmış hâlde kayıttan küçülme ödenmiş taksiti karttan çıkarabilir (k41-08 Toplam 0) — Y41-1 (d) AYNEN (sorunun kapsamı kilit YOKKEN yazılan iade);
+  öz testin §15 Y40-3 değişmezi bu anahtarda 'değer ↔ değer (1.3 ↔ Y41-1 (d))' kabul eder, kabul sayısı öz test çıktısında. İki hâlin aynı olması isteniyorsa kullanıcıya sorulur (ders 43) — kodlanmadı.
+- Y42-5 (c): bakım 41 kâhini Kartı Kapat → Yeniden Aç görmüş kendi karta Taksit Tahsilatını değerle okuyordu (SUS yalnız 'şu an kapalı'da); bakım 42'de SUS (KS42-3). G3: var olan senaryolarda SUS'a dönen 0; yalnız yeni k42-03.
+
+### DENENMEYEN / BİLİNEN SINIRLAR (bakım 42)
+- DENENMEYEN: KS42-1 / KS42-2 / KS42-3 alt hâlleri (SUS — programla karşılaştırılmaz); rastgele üretici 1.2 sınıfını (kapsayan kart + kilitli iade + karttan tahsilat) ve 1.4 / 1.5 adımlarını
+  KURMUYOR (üretici değişmedi — girdi §3) → bu sınıflar yalnız elle senaryolarla (k42-01 … k42-06, k40-16 / k40-17) denetli; muhasebe kâhini tarafı okunmadı (mizan anahtarları cari kâhininin kendi hesabı);
+  devirli dosya kapsam dışı (Y41-3 AYNEN).
+- BİLİNEN SINIRLAR: 1.3 (kilitsiz yazılan iade — ödenmiş taksit kartta kalır) ile Y41-1 (d) (kilit sonradan kalkmış — kayıttan küçülme) aynı kurguda farklı Toplam verebilir; mutant 478 (kendi kart sınırını
+  yok sayan) seçenekli adımda ayırt edilemez — seçeneksiz k41-06 tutar.
