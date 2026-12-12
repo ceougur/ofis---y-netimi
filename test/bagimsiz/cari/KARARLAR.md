@@ -7228,7 +7228,8 @@ senaryolarda yok). **Bu bölümün ilk commit'i yalnız YORUMDUR (ders 40 — ö
 - **Birlikte okunan:** CLAUDE.md, `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md`; bu dosyanın başlıkları, §44 / §45 / §46 (bütünü), 'POS', 'Excel', 'Alacak Yaz', 'avans', 'iade', 'Mahsup Et', 'Tablodan Aktar' geçen
   bölümler (aramayla); `model.py` (`odeme`, `tahsilat`, `borc`, `hareket_sil`, `hareket_geri_yukle`, `hareket_duzenle`, `donem_kilitle`, `_zincir250`, `_zincir250_ii`, `_lb`, `_m28_adaylar`, `_sk65_bag`,
   `_borc_tarafi_250`, `_avans_kalemleri250`, `iade`, `_s234_plan`, `aktar`, `kart_ac`, `bakiye`, `kos`, kontrolün avans kalemi, SK-63 susması, `MUTASYONLAR` sonu), `oz-test.py`, `senaryolar/` d66 / d72 / d75,
-  `kos.mjs` (yalnız eşleme görmek için — koşulmadı, değişmedi). Muhasebe kâhininin README'si (bakım 14, K-D 2, K-D 3 — kâhinin öbür yarısı; cari kurallarına kaynak SAYILMADI).
+  `kos.mjs` — DÜZELTME (2.5.3 bakım 41, İş 8 (a)): bu bakımın araç kaydında `kos.mjs` okuması YOK; önceki metin "yalnız eşleme görmek için" okunduğunu yazıyordu — gerçeğe göre: OKUNMADI, koşulmadı,
+  değişmedi. Muhasebe kâhininin README'si (bakım 14, K-D 2, K-D 3 — kâhinin öbür yarısı; cari kurallarına kaynak SAYILMADI).
 - **Okunmayan:** `server/**`, `client/**`, `bulut/**`, `packaging/**`, `tools/**` (yalnız `kanit.mjs` çalıştırılır), programın `test/*.test.mjs`, `test/e2e/`, `test/mutabakat/`, `test/bagimsiz/muhasebe-surucu/`, öbür
   kâhinler (WhatsApp dahil), `YAPIM-ASAMASI.json` / `BILINEN.json`, `docs/2.5.0-IS-LISTESI*` / `2.5.1-IS-LISTESI*` / `2.5.2-IS-LISTESI*`, `docs/devir/**` (girdi ve kendi raporum dışında), `docs/erp/*-TASARIM.md`,
   başka ajanların `docs/kanit/**` dosyaları, git geçmişinin içeriği. Program koşulmadı.
@@ -7853,3 +7854,12 @@ tahsilatı artık dilde VAR (Y41-2 (c)) → K1 / K2 / B2 / B3 kurgusu AYNEN kuru
 - Mutant 476 (kilit kalkınca küçülme kayıt yerine yazıldığı anki kilitsiz plandan) çoğu kurguda sayıca eşdeğer (bağsız tahsilat açık kümeyi aynı bırakır); AYIRT EDEN veri: kilitten sonra bağsız tahsilat t1'i
   kapatır, sonra TAM iade → kayıt L itibarıyla açık 900, plan o anda açık 600 → kilit kalkınca Toplam 0 ↔ 300 (k41-08). Eski kâhin (bakım 40) 300 verir.
 - k41-02: seriden numara alan faturalar tarih sırasıyla yazılır (öz testin G1 denetimi) — eski borç D adımı F'lerin önüne alındı (sayılar değişmedi).
+
+### Dil tasarım notu — Y37-3 / Y37-5 / Y37-6 / Y37-8 (2.5.3 İş 8 (c); YALNIZ TASARIM — adım EKLENMEDİ, girdi §3)
+- **Y37-3 iade Düzenle** — öneri `iade_duzenle {iade, adet? | tutar?, tarih}`: iade belgesinin adet / tutarını değiştirir (numara aynı). Kâhinde açık uç: Y41-1'in kaydı (yazıldığı anda kestiği taksitler)
+  düzenlemede KORUNUR mu (azalışta kayıttan hangi taksit geri açılır — S238 "aynı taksitlere" mi, son taksitten mi; artışta artan kısım o anki en eski açığa mı) → adım eklenmeden ÖNCE kullanıcı kararı (para kuralı — ders 43).
+- **Y37-5 / Y37-6 devir** — öneri `devir {kesim}` + çıktı anahtarları `devir:cari:<c>:acilis`, `devir:fatura:<f>:tasinan`, `devir:durdu:<neden>`: yöntem DEVIR-PLANI (kesim tarihinde ikiye ayır); cari tarafı açılış bakiyesi ve
+  taşınan açık kalemler. 'Devir neden durdu' cümleleri (ürün kuralı) kâhinde yalnız neden SINIFI olarak (metin programın). Alacak Yaşlandırma (`kontrol {yaslandirma: true}` → `kN:yaslandirma:<c>:<dilim>`), Excel / Sheets
+  kartı (`kart_ac {kaynak: "excel"}` — bugünkü `kart_ac` ile aynı alanlar + satır no) ve kilit kural sürümü (`donem_kilitle {surum}`) aynı ilkeyle; her biri kendi kararı gelince.
+- **Y37-8 Kural Farkı / KDV mahsubu / POS valörü** — CARİ dilinde adım GEREKMEZ (cari bakiyesini, açık kalemleri, gecikmişi değiştirmezler; muhasebe kâhininin alanı — İ17-10 … İ17-13). POS valörü cariye
+  yalnız tahsilat tarihiyle değer; valör banka tarafıdır. Cari etkisi doğarsa (ör. Kural Farkı cariye borç / alacak yazarsa) `kural_farki {cari, tutar, yon, tarih}` tek adımı yeter.
