@@ -1,0 +1,32 @@
+{
+  "ad": "h1b-g-faz1-v252",
+  "komut": "node /root/destek-ortam/h1b/betik/g-eski-veri.mjs",
+  "commit": "f97d8557e6a8460692833a39ef1c10c2ce6d0081",
+  "dal": "worktree-agent-a32c79cd593b393a0",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T10:10:07.146Z",
+  "sure_sn": 4.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 2,
+    "gecen": 2,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/h1b/kanit/2026-12-12/h1b-g-faz1-v252.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a32c79cd593b393a0",
+  "ham_cikti_sha256": "de5e96506820ebbfd8f5c46e17361ca2668c081b03533f034807c356dd9259d8",
+  "ham_cikti_bayt": 361
+}

@@ -1,0 +1,32 @@
+{
+  "ad": "h1b-yeni-ist",
+  "komut": "node test/e2e/senaryo-banka-h1-253.mjs",
+  "commit": "8d61bc2621abe4ee7c3587b19606327b0548a153",
+  "dal": "worktree-agent-a32c79cd593b393a0",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T10:04:42.719Z",
+  "sure_sn": 90.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 82,
+    "gecen": 82,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/h1b/kanit/2026-12-12/h1b-yeni-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a32c79cd593b393a0",
+  "ham_cikti_sha256": "b6e5da2a4778e9aaccfd80d49d0c4de6c7f4b191bd401574b0ed522bace595e7",
+  "ham_cikti_bayt": 9299
+}

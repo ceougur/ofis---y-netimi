@@ -744,6 +744,16 @@
     }
     return values;
   }
+  /**
+   * 2.5.3 H1b (dar kontrol H1-DK-1): ayar kaydı / sıfırlaması BAŞARIYLA dönünce ayardan beslenen istemci önbellekleri boşalır — fiş formunun
+   * varsayılan hesapları (Diğer Gelir / Diğer Gider, Masraf / Faiz hesabı; voucher-meta) ve seçicilerin varsayılan hesabı / POS'u (choices).
+   * Önceden yalnız banka yazımında ya da BAŞKA kullanıcının canlı değişikliğinde boşalıyordu: aynı sekmede açılan + Diğer İşlem eski varsayılanı
+   * kuruyor, kayıt deftere o hesapla gidiyordu. Aynı kullanıcının öbür sekmeleri canlı "overview.changed" olayıyla boşaltır (aşağıda).
+   */
+  function settingsChanged() {
+    metaCache = null;
+    choicesCache = null;
+  }
   async function saveSettings(form) {
     const error = form.querySelector(".hof-form-error");
     error.textContent = "";
@@ -752,6 +762,7 @@
     button.disabled = true;
     try {
       view.settings = await api("/settings", { method: "PUT", body: { values: collectSettings(form) } });
+      settingsChanged();
       view.dirty = false;
       render();
       HOF.toast("Banka ayarları kaydedildi.", { type: "success" });
@@ -776,6 +787,7 @@
     }
     try {
       view.settings = await api("/settings/reset", { method: "POST", body: all ? {} : { section } });
+      settingsChanged();
       view.dirty = false;
       render();
       HOF.toast(all ? "Bütün banka ayarları varsayılana döndü." : "Bölüm varsayılana döndü.", { type: "success" });
@@ -2410,13 +2422,20 @@
 
   // ---------- Planlı İşlemler (K3; §3.7 #23) ----------
   const planOf = id => moves.plans.find(plan => plan.id === id) || null;
-  function planRunForm(plan) {
+  // 2.5.3 H1b (S-H1DK2-1 = A, kullanıcı kararı 12.12.2026): hesabını planın içinde taşıyan türler — Diğer Gelir / Diğer Gider (hesap kutusunun
+  // seçimi plana yazılır ve Gerçekleştir'de AYNEN deftere gider). Masraf / Faiz / Kredi planları hesabı Gerçekleştir anında Banka Ayarları'ndan alır.
+  const PLAN_GL_KINDS = new Set(["other_in", "other_out"]);
+  async function planRunForm(plan) {
     const today = HOF.localToday();
     const requestId = HOF.requestId();
+    // Planın hesabı yazıyla (düzenlenemez): "Hesap: 653 · Komisyon Giderleri". Plan yükü değişmez (göç yok); hesap yanlışsa plan silinip yeniden kurulur.
+    const code = PLAN_GL_KINDS.has(plan.kind) ? String(plan.spec?.gl || "") : "";
+    const names = code ? (await voucherMeta().catch(() => view.meta))?.glNames || {} : {};
+    const glLine = code ? `<p class="hof-modal-text" data-plan-gl>Hesap: ${esc(code)}${names[code] ? ` · ${esc(names[code])}` : ""}</p>` : "";
     HOF.formModal({
       title: "Planlı İşlemi Gerçekleştir",
       eyebrow: plan.typeLabel.toLocaleUpperCase("tr-TR"),
-      intro: `${esc(plan.accountLabel)}${plan.toAccountLabel ? ` → ${esc(plan.toAccountLabel)}` : ""} · ${esc(fmt(plan.amountMinor))} · planlı tarih ${esc(dateText(plan.plannedDate))}. Bankada gerçekleşen tarih ve tutarla kaydedin.${plan.repeat !== "none" ? " Plan bir sonraki döneme geçer." : ""}`,
+      introHtml: `<p class="hof-modal-text">${esc(plan.accountLabel)}${plan.toAccountLabel ? ` → ${esc(plan.toAccountLabel)}` : ""} · ${esc(fmt(plan.amountMinor))} · planlı tarih ${esc(dateText(plan.plannedDate))}. Bankada gerçekleşen tarih ve tutarla kaydedin.${plan.repeat !== "none" ? " Plan bir sonraki döneme geçer." : ""}</p>${glLine}`,
       fields: [
         { name: "date", label: "İşlem Tarihi", type: "date", required: true, max: "today", value: plan.plannedDate <= today ? plan.plannedDate : today },
         { name: "amount", label: "Tutar", required: true, value: amountInput(plan.amountMinor), inputmode: "decimal" },
@@ -3372,6 +3391,14 @@
     choicesCache = null;
     refreshPickers();
   });
+  // 2.5.3 H1b (H1-DK-1): aynı kullanıcının ÖBÜR sekmesi. Ayar değişikliğinin canlı olayı (workspace.changed) değişikliği yapan kullanıcıya gitmez;
+  // ANLIK DURUM olayı (overview.changed, banka türüyle) ise herkese — işlemi yapan dahil, her sekmesine — gider. Banka değişince form önbellekleri
+  // HEMEN (beklemesiz) boşalır; sonraki form açılışı varsayılanları sunucudan yeniden okur (ek istek yalnız değişiklikten sonraki ilk açılışta).
+  // Yeniden bağlanmada kaçırılan olaylar gönderilemediyse (live:resync) de boşalır.
+  HOF.on("live:overview.changed", detail => {
+    if (!detail?.kinds || detail.kinds.includes("bank")) settingsChanged();
+  });
+  HOF.on("live:resync", settingsChanged);
   HOF.whenReady(() => {
     // Canlı yenileme (v2.0.22 kuralı): başka bilgisayardaki banka değişikliği ve para gösteren modüllerin değişikliği açık pencereyi tek
     // yenileme kapısından yeniler; bu penceredeki banka yazımı zaten kendini yeniler.
