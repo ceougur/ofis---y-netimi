@@ -1,0 +1,34 @@
+satır yeni/eski 99 99
+farklı hücre (kimlikler <id>): 27
+   (32, 2, 'Alıcılar (Müşteri Carileri) · Bağ Bir', 'Alıcılar (Müşteri Carileri) · Bağ Beş')
+   (32, 3, '1.000,00 TL', '400,00 TL')
+   (32, 4, '1.000,00 TL', '400,00 TL')
+   (32, 6, '1.000,00 TL', '400,00 TL')
+   (34, 2, 'Alıcılar (Müşteri Carileri) · Bağ Beş', 'Alıcılar (Müşteri Carileri) · Bağ Bir')
+   (34, 3, '400,00 TL', '1.000,00 TL')
+   (34, 4, '400,00 TL', '1.000,00 TL')
+   (34, 6, '400,00 TL', '1.000,00 TL')
+   (53, 2, 'Bağ Bir — 1 Açık Kalem (1.000,00 TL)', 'Bağ Beş — 1 Açık Kalem (400,00 TL)')
+   (53, 3, '1.000,00 TL', '400,00 TL')
+   (53, 4, '1.000,00 TL', '400,00 TL')
+   (55, 2, 'Bağ Beş — 1 Açık Kalem (400,00 TL)', 'Bağ Bir — 1 Açık Kalem (1.000,00 TL)')
+   (55, 3, '400,00 TL', '1.000,00 TL')
+   (55, 4, '400,00 TL', '1.000,00 TL')
+   (56, 1, 'Stok · stock-<id>', 'Stok')
+   (56, 2, 'Vida — 3 Adet', 'Devir Ürünü Bir — 7 Adet')
+   (56, 3, '210,00 TL', '700,00 TL')
+   (56, 4, '210,00 TL', '700,00 TL')
+   (57, 1, 'Stok · stock-<id>', 'Stok')
+   (57, 2, 'Devir Ürünü Bir — 7 Adet', 'Vida — 3 Adet')
+   (57, 3, '700,00 TL', '210,00 TL')
+   (57, 4, '700,00 TL', '210,00 TL')
+   (58, 1, 'Stok · K-1', 'Stok')
+   (58, 2, 'Kodlu Ürün — 4 Adet', 'Vida — 2,5 Kg')
+   (59, 1, 'Stok · stock-<id>', 'Stok · K-1')
+   (59, 2, 'Vida — 2,5 Kg', 'Kodlu Ürün — 4 Adet')
+   (60, 1, 'Stok · stock-<id>', 'Stok')
+özet (kimlik/an/hazırlayan hariç) farkı: []
+altlık aynı True
+--- SIRASIZ karşılaştırma (eski kodda kodsuz stok Kod= "Stok"ya indirgenmiş) ---
+yalnız yenide: 0
+yalnız eskide: 0
