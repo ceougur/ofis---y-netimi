@@ -310,14 +310,8 @@
     },
     "g2b": {
      "cari": "C2",
-     "detay": [
-      {
-       "kalan": 10000,
-       "kalem": "fatura:F5",
-       "vade": "2027-01-05"
-      }
-     ],
-     "gecikmis": 10000,
+     "detay": [],
+     "gecikmis": 0,
      "supheli": 0,
      "tarih": "2027-02-01"
     },
@@ -357,7 +351,6 @@
     "hat_b": {
      "elle": {},
      "otomatik": {
-      "C2": 10000,
       "C3": 10000
      },
      "supheli_etiketli": [],

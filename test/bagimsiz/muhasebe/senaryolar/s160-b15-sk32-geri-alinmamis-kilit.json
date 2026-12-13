@@ -1,5 +1,5 @@
 {
- "aciklama": "Bakım 15 İ15-8: S-K3-2 = A — 31.03 kilidinden sonra yazılmış 15.05 bağı; kilit 31.12'ye alınıp 30.06'ya geri alınınca sınır yine 31.03 (S19 A — yazılış anı).",
+ "aciklama": "Bakım 15 İ15-8 verisi; bakım 21 kb2-6 = B: Kapatılacak Fatura bağı GÜNCEL kilitle (30.06 bağın gününü kapsar → karar (2)); S-K3-2 = A'nın 280'i 408 olur.",
  "ad": "s160-b15-sk32-geri-alinmamis-kilit",
  "bankalar": {
   "B1": {
@@ -43,12 +43,12 @@
    "af": [
     {
      "fatura": "TF2",
-     "kalan": 28000,
+     "kalan": 40800,
      "tarih": "2026-03-22",
      "vade": "2026-03-22"
     }
    ],
-   "g/gecikmis": 28000,
+   "g/gecikmis": 40800,
    "mz/satirlar/120|C1/bakiye": 152540,
    "redler": []
   }

@@ -20,14 +20,27 @@
    },
    "devirler": [],
    "raporlar": {
-    "af": [],
+    "af": [
+     {
+      "fatura": "S3",
+      "kalan": 10000,
+      "tarih": "2026-12-01",
+      "vade": "2026-12-15"
+     },
+     {
+      "fatura": "A2",
+      "kalan": -15000,
+      "tarih": "2027-01-08",
+      "vade": "2027-02-28"
+     }
+    ],
     "ak": [
      {
-      "k": "tahsilat:T1",
+      "k": "fatura:A2",
       "kalan": -5000,
-      "tarih": "2026-12-10",
-      "tur": "tahsilat",
-      "vade": "2026-12-10"
+      "tarih": "2027-01-08",
+      "tur": "fatura",
+      "vade": "2027-02-28"
      }
     ],
     "g1": {
@@ -51,7 +64,14 @@
      "tarih": "2027-01-10"
     }
    },
-   "redler": []
+   "redler": [
+    {
+     "kod": "MAHSUP_ACIK_ASIMI",
+     "neden": "15000 > S1 açığı 0 (Mahsup Et girildiği an)",
+     "olay": 5,
+     "tur": "mahsup"
+    }
+   ]
   }
  },
  "dil": "muhasebe-kahin/1"

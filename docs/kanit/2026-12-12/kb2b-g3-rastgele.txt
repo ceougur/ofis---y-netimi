@@ -1,0 +1,111 @@
+t1 [A] koştu (eski: koştu) fark 0
+t1-devirsiz [A] koştu (eski: koştu) fark 0
+t2 [A] koştu (eski: koştu) fark 0
+t2-devirsiz [A] koştu (eski: koştu) fark 0
+t3 [A] koştu (eski: koştu) fark 0
+t3-devirsiz [A] koştu (eski: koştu) fark 0
+t4 [A] koştu (eski: koştu) fark 0
+t4-devirsiz [A] koştu (eski: koştu) fark 0
+t5 [A] SUS (eski: SUS) fark 0
+t5-devirsiz [A] SUS (eski: SUS) fark 0
+t6 [A] koştu (eski: koştu) fark 0
+t6-devirsiz [A] koştu (eski: koştu) fark 0
+t7 [A] koştu (eski: koştu) fark 0
+t7-devirsiz [A] koştu (eski: koştu) fark 0
+t8 [A] koştu (eski: koştu) fark 0
+t8-devirsiz [A] koştu (eski: koştu) fark 0
+t9 [A] koştu (eski: koştu) fark 0
+t9-devirsiz [A] koştu (eski: koştu) fark 0
+t10 [A] koştu (eski: koştu) fark 0
+t10-devirsiz [A] koştu (eski: koştu) fark 0
+t11 [A] SUS (eski: SUS) fark 0
+t11-devirsiz [A] SUS (eski: SUS) fark 0
+t12 [A] koştu (eski: koştu) fark 0
+t12-devirsiz [A] koştu (eski: koştu) fark 0
+t13 [A] SUS (eski: SUS) fark 0
+t13-devirsiz [A] koştu (eski: koştu) fark 9
+   redler: [] -> "<YOK>"
+   redler/0/kod: "<YOK>" -> "MAHSUP_ACIK_ASIMI"
+   redler/0/neden: "<YOK>" -> "15000 > ST21S1 açığı 0 (Mahsup Et girildiği an)"
+   redler/0/olay: "<YOK>" -> 763
+   redler/0/tur: "<YOK>" -> "mahsup"
+   redler/1/kod: "<YOK>" -> "MAHSUP_ACIK_ASIMI"
+   redler/1/neden: "<YOK>" -> "10000 > ST21S2 açığı 5000 (Mahsup Et girildiği an)"
+   redler/1/olay: "<YOK>" -> 765
+   redler/1/tur: "<YOK>" -> "mahsup"
+t14 [A] koştu (eski: koştu) fark 0
+t14-devirsiz [A] koştu (eski: koştu) fark 0
+t15 [A] koştu (eski: koştu) fark 0
+t15-devirsiz [A] koştu (eski: koştu) fark 0
+t16 [A] SUS (eski: SUS) fark 0
+t16-devirsiz [A] SUS (eski: SUS) fark 0
+t17 [A] SUS (eski: SUS) fark 0
+t17-devirsiz [A] SUS (eski: SUS) fark 0
+t18 [A] koştu (eski: koştu) fark 0
+t18-devirsiz [A] koştu (eski: koştu) fark 0
+t19 [A] SUS (eski: koştu) fark 3066
+   __SUS__: "<YOK>" -> "senaryo hatası: İ21-7 × KD3-AF — Mahsup Et B16A1 açığı devirli (0) ve devirsiz ([15000]) Açık Faturalar'da RET / KABUL ayrışıyor; görünüm iki okuma (KD3-17 (iv
+   acilis_olabilir: [] -> "<YOK>"
+   degismezler/arsiv:0/aktif_pasif: [] -> "<YOK>"
+   degismezler/arsiv:0/buyuk_defter_mizan: [] -> "<YOK>"
+   degismezler/arsiv:0/gt_bilanco_kar: [] -> "<YOK>"
+   degismezler/arsiv:0/kasa_acilis_ilk: [] -> "<YOK>"
+   degismezler/arsiv:0/kdv_mahsup: [] -> "<YOK>"
+   degismezler/arsiv:0/madde_dengesi: [] -> "<YOK>"
+   degismezler/arsiv:0/mizan_dengesi: [] -> "<YOK>"
+   degismezler/arsiv:0/modul_defter: [] -> "<YOK>"
+   degismezler/arsiv:0/s127_tek_yazim: [] -> "<YOK>"
+   degismezler/arsiv:0/tyk: [] -> "<YOK>"
+   degismezler/canli/aktif_pasif: [] -> "<YOK>"
+   degismezler/canli/buyuk_defter_mizan: [] -> "<YOK>"
+   degismezler/canli/devir_tabani: [] -> "<YOK>"
+   degismezler/canli/gt_bilanco_kar: [] -> "<YOK>"
+   degismezler/canli/kasa_acilis_ilk: [] -> "<YOK>"
+   degismezler/canli/kdv_mahsup: [] -> "<YOK>"
+   degismezler/canli/madde_dengesi: [] -> "<YOK>"
+   degismezler/canli/mizan_dengesi: [] -> "<YOK>"
+   degismezler/canli/modul_defter: [] -> "<YOK>"
+   degismezler/canli/s127_tek_yazim: [] -> "<YOK>"
+   degismezler/canli/tahmini_aylik_toplam: [] -> "<YOK>"
+   degismezler/canli/tyk: [] -> "<YOK>"
+   devirler/0/K: "2026-12-31" -> "<YOK>"
+   devirler/0/degismezler/arsiv_153_dss: [] -> "<YOK>"
+   devirler/0/degismezler/arsiv_6_7_sifir: [] -> "<YOK>"
+   devirler/0/degismezler/g_eslesme: [] -> "<YOK>"
+   devirler/0/degismezler/kapanis_acilis: [] -> "<YOK>"
+   devirler/0/degismezler/m12_k_oncesi_satir: [] -> "<YOK>"
+   devirler/0/degismezler/m13_ayri: [] -> "<YOK>"
+   devirler/0/degismezler/m27_net_satir: [] -> "<YOK>"
+   devirler/0/degismezler/m2_gecikmis_ayni: [] -> "<YOK>"
+   devirler/0/degismezler/m3_tek_satir: [] -> "<YOK>"
+   devirler/0/degismezler/m4_m6_kapanis: [] -> "<YOK>"
+   devirler/0/degismezler/m5_miktar: [] -> "<YOK>"
+   devirler/0/degismezler/modul_defter_arsiv: [] -> "<YOK>"
+   devirler/0/degismezler/modul_esitligi: [] -> "<YOK>"
+   devirler/0/degismezler/tek_acilis_fisi: [] -> "<YOK>"
+   devirler/0/degismezler/yeni_gt_sifir: [] -> "<YOK>"
+   devirler/0/id: "devir-2026-1" -> "<YOK>"
+   raporlar/bil_arsiv/aktif/I.A: 11225847 -> "<YOK>"
+   raporlar/bil_arsiv/aktif/I.C: 6558616 -> "<YOK>"
+   raporlar/bil_arsiv/aktif/I.E: 4167495 -> "<YOK>"
+   raporlar/bil_arsiv/aktif/I.H: 200 -> "<YOK>"
+   raporlar/bil_arsiv/aktif/II.D: 683700 -> "<YOK>"
+   raporlar/bil_arsiv/aktif_toplam: 22635858 -> "<YOK>"
+   raporlar/bil_arsiv/bilgi: [] -> "<YOK>"
+   raporlar/bil_arsiv/bilgi_amacli: false -> "<YOK>"
+   raporlar/bil_arsiv/detay/I.A/100: 678220 -> "<YOK>"
+   raporlar/bil_arsiv/detay/I.A/101.02: 1084741 -> "<YOK>"
+   raporlar/bil_arsiv/detay/I.A/102.B1: 4153432 -> "<YOK>"
+   raporlar/bil_arsiv/detay/I.A/102.B2: 5333304 -> "<YOK>"
+   raporlar/bil_arsiv/detay/I.A/103: -49624 -> "<YOK>"
+   raporlar/bil_arsiv/detay/I.A/108.POS1: 25774 -> "<YOK>"
+   raporlar/bil_arsiv/detay/I.C/120|C1: 2437594 -> "<YOK>"
+   raporlar/bil_arsiv/detay/I.C/120|C2: 2232464 -> "<YOK>"
+   raporlar/bil_arsiv/detay/I.C/120|C3: 130700 -> "<YOK>"
+   raporlar/bil_arsiv/detay/I.C/120|C4: 184780 -> "<YOK>"
+   raporlar/bil_arsiv/detay/I.C/120|C5: 1246618 -> "<YOK>"
+t19-devirsiz [A] koştu (eski: koştu) fark 0
+t20 [A] koştu (eski: koştu) fark 0
+t20-devirsiz [A] koştu (eski: koştu) fark 0
+# rastgele 40 koşu; değişen 2
+g3 rastgele cikis 0

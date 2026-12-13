@@ -1,0 +1,2 @@
+temel (bozulmamış model): 416 test, 0 kırmızı
+mutant parçası kaynakta 0 kez geçiyor (1 olmalı): '        if tur == "mahsup":\n            self._mahsup_acik_siniri(tarih, v, d)'
