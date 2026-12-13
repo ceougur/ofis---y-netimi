@@ -354,7 +354,7 @@ try {
   console.log(`RAPOR-UYARILARI ${JSON.stringify({ tz: TZ, raporUyari })}`);
   await page.waitForSelector("#adm-devir [data-devir-kalici-rapor] [data-devir-rapor] tbody tr");
   const rapor = await must("yenilenmiş rapor", api.get(`/api/admin/devir/rapor?company=${R}&year=${YIL}`));
-  ok((await page.$$eval("#adm-devir [data-devir-kalici-rapor] [data-devir-rapor] tbody tr", rows => rows.length)) === rapor.rapor.rows.length && (await text(page, "#adm-devir [data-devir-kalici-rapor] code")) === rapor.yedek, `yenilenmiş Devir Raporu ekranda (yedek ${rapor.yedek})`);
+  ok((await page.$$eval("#adm-devir [data-devir-kalici-rapor] [data-devir-rapor] tbody tr", rows => rows.length)) === rapor.rapor.rows.length && (await page.$eval("#adm-devir [data-devir-kalici-rapor] [data-devir-yedek-adi]", el => el.getAttribute("title"))) === rapor.yedek, `yenilenmiş Devir Raporu ekranda (yedek ${rapor.yedek})`);
   ok((await text(page, "#adm-devir [data-devir-onceki-rapor]")).startsWith("1 rapor"), "önceki rapor saklı (1)");
   ok(!(await isaretOf(page)), "sonuç görüldü: açılış işareti silindi");
   ok(restarts === 2, `program bir kez daha yeniden başladı (${restarts})`);

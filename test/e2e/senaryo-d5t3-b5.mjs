@@ -224,14 +224,15 @@ try {
     ok(r.satirlar.filter(cells => cells.join(" | ").includes("TDR2026000000042")).length === 1, `${tag}: alış kalemi bir kez`);
     gozlem(`iade-satiri-${tag}`, satirIcerir(r.satirlar, "İade Tedarikçisi") ? r.satirlar.filter(cells => cells.join(" | ").includes("İade Tedarikçisi")) : null);
   }
-  // İade görmüş alış (K'den önce 240 → iade 120 → açık 120): D4c TUR 3'ün BİLİNEN SINIRI ('Fatura Tutarı' devredilen tutardır) ekranda da görünür — devirsiz 240 / 120,
-  // devirli 120 / 120; Kalan, vade, gecikme ve dilim AYNI. Bu satır dışındaki bütün satırlar ve özet birebir; TOPLAM Borç'un yalnız Fatura Tutarı 120 eksik (960 → 840).
+  // İade görmüş alış (K'den önce 240 → iade 120 → açık 120): 2.5.2'de D4c TUR 3'ün BİLİNEN SINIRI ('Fatura Tutarı' devredilen tutar: devirli 120 / 120) vardı;
+  // 2.5.3 P4b (B 214) devirli Açık Faturalar'da özgün tutarı gösterir → devirsiz 240 / 120 = devirli 240 / 120; Kalan, vade, gecikme ve dilim AYNI.
   const iadeOnce = satirIcerir(once.acik.satirlar, "IAD2026000000007");
   const iadeSonra = satirIcerir(sonra.acik.satirlar, "IAD2026000000007");
   ok(Boolean(iadeOnce) && sutun(once.acik, "Fatura Tutarı", iadeOnce) === "₺240,00" && sutun(once.acik, "Kalan", iadeOnce) === "₺120,00", `devirsiz iade görmüş alış: Fatura Tutarı 240, Kalan 120 (${JSON.stringify(iadeOnce)})`);
-  ok(Boolean(iadeSonra) && sutun(sonra.acik, "Fatura Tutarı", iadeSonra) === "₺120,00" && sutun(sonra.acik, "Kalan", iadeSonra) === "₺120,00", `devirli iade görmüş alış: Fatura Tutarı 120 (BİLİNEN SINIR: devredilen tutar), Kalan 120 (${JSON.stringify(iadeSonra)})`);
+  ok(Boolean(iadeSonra) && sutun(sonra.acik, "Fatura Tutarı", iadeSonra) === "₺240,00" && sutun(sonra.acik, "Kalan", iadeSonra) === "₺120,00", `devirli iade görmüş alış: Fatura Tutarı 240 (= devirsiz; 2.5.3 P4b B 214: özgün tutar), Kalan 120 (${JSON.stringify(iadeSonra)})`);
   const fTutarSiz = (r, rows) => rows.map(cells => cells.filter((_, i) => i !== r.basliklar.map(head => head.toLocaleUpperCase("tr-TR")).indexOf("FATURA TUTARI")));
   ok(JSON.stringify(fTutarSiz(once.acik, once.acik.satirlar)) === JSON.stringify(fTutarSiz(sonra.acik, sonra.acik.satirlar)), "Açık Faturalar satırları (Fatura Tutarı dışında) devirden önce = sonra (iade görmüş alış dahil)");
+  ok(JSON.stringify(once.acik.satirlar) === JSON.stringify(sonra.acik.satirlar) && JSON.stringify(once.acik.toplam) === JSON.stringify(sonra.acik.toplam), `Açık Faturalar satırları ve TOPLAM Fatura Tutarı dahil devirden önce = sonra (P4b B 214) (${JSON.stringify(once.acik.toplam)} · ${JSON.stringify(sonra.acik.toplam)})`);
   ok(JSON.stringify(once.acik.satirlar.filter(cells => cells !== iadeOnce)) === JSON.stringify(sonra.acik.satirlar.filter(cells => cells !== iadeSonra)), "iade görmemiş satırlar Fatura Tutarı dahil birebir");
   ok(JSON.stringify(fTutarSiz(once.acik, once.acik.toplam)) === JSON.stringify(fTutarSiz(sonra.acik, sonra.acik.toplam)) && JSON.stringify(once.acik.ozet) === JSON.stringify(sonra.acik.ozet), `Açık Faturalar Kalan toplamları ve özet önce = sonra (${JSON.stringify(sonra.acik.ozet)})`);
   ok(sonra.acik.ozet.join(" ").includes("800,00") && sonra.acik.ozet.join(" ").includes("Açık Borç"), `devirli Açık Alacak 800 görünür (${sonra.acik.ozet.join(" ")})`);
