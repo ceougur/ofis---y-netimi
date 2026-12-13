@@ -1,0 +1,58 @@
+=== ac TZ=UTC KIP=V1 KOD=yeni
+vat_openings: [["191","2025-12",1000],["191","2026-12",-6000],["360","",-24000]]
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"etkin"]]
+mizan önce: {"m191":1000,"m190":0,"m360":-34000,"m391":0}
+Ocak ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-6000,-6000,10000,true]
+Ocak yeniden [H, İ, ödenecek]: [4000,-6000,10000]
+liste sonra: [["2027-01",4000,-6000,10000,0,"etkin"]]
+mizan sonra: {"m191":1000,"m190":0,"m360":-34000,"m391":0}
+Şubat ön izleme [H, İ, taşınan, ödenecek]: [0,0,0,0]
+=== ac TZ=UTC KIP=V2 KOD=yeni
+vat_openings: [["191","2025-12",8000],["191","2026-12",-6000],["360","",-24000]]
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"etkin"]]
+mizan önce: {"m191":8000,"m190":0,"m360":-34000,"m391":0}
+Ocak ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-6000,-6000,10000,true]
+Ocak yeniden [H, İ, ödenecek]: [4000,-6000,10000]
+liste sonra: [["2027-01",4000,-6000,10000,0,"etkin"]]
+mizan sonra: {"m191":8000,"m190":0,"m360":-34000,"m391":0}
+Şubat ön izleme [H, İ, taşınan, ödenecek]: [0,0,0,0]
+=== ac TZ=UTC KIP=E1 KOD=yeni
+vat_openings: [["191","2025-11",2000],["191","2025-12",-2000],["191","2026-12",-6000],["360","",-24000]]
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"etkin"]]
+mizan önce: {"m191":0,"m190":0,"m360":-34000,"m391":0}
+Ocak ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-8000,-8000,12000,true]
+Ocak yeniden [H, İ, ödenecek]: [4000,-8000,12000]
+liste sonra: [["2027-01",4000,-8000,12000,0,"etkin"]]
+mizan sonra: {"m191":2000,"m190":0,"m360":-36000,"m391":0}
+Şubat ön izleme [H, İ, taşınan, ödenecek]: [0,0,0,0]
+=== ac TZ=UTC KIP=E2 KOD=yeni
+vat_openings: [["191","2025-10",-1000],["191","2025-11",1000],["191","2026-01",1000],["191","2026-12",-6000],["360","",-28000]]
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"DEGISTI"]]
+mizan önce: {"m191":1000,"m190":0,"m360":-38000,"m391":0}
+Ocak ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-5000,-5000,9000,true]
+Ocak yeniden [H, İ, ödenecek]: [4000,-5000,9000]
+liste sonra: [["2027-01",4000,-5000,9000,0,"etkin"]]
+mizan sonra: {"m191":0,"m190":0,"m360":-37000,"m391":0}
+Şubat ön izleme [H, İ, taşınan, ödenecek]: [0,0,0,0]
+=== uret-c TZ=UTC KIP=C1 KOD=yeni
+Kasım mahsubu: [20000,0,20000]
+Aralık mahsubu: [10000,0,10000]
+KIP: "C1"
+vat_openings (devirli): [["191","2025-11",2000],["191","2025-12",-2000],["360","",-30000]]
+devirli: Ocak 2027 ön izleme [H, İ, taşınan, ödenecek]: [4000,-2000,-2000,6000]
+devirli: Ocak 2027 mahsubu [H, İ, ödenecek]: [4000,-2000,6000]
+devirli: liste: [["2027-01",4000,-2000,6000,0,"etkin"]]
+devirli: mizan 01.01–28.02.2027: {"m191":2000,"m190":0,"m360":-36000,"m391":0}
+devirsiz eş (kaynak dosya): Ocak 2027 mahsubu [H, İ, ödenecek]: [4000,0,4000]
+devirsiz eş: mizan 01.01.2025–28.02.2027: {"m191":0,"m190":0,"m360":-34000,"m391":0}
+=== uret-c TZ=UTC KIP=C1 KOD=eski
+Kasım mahsubu: [20000,0,20000]
+Aralık mahsubu: [10000,0,10000]
+KIP: "C1"
+vat_openings (devirli): [["191","2025-11",2000],["191","2025-12",-2000],["360","",-30000]]
+devirli: Ocak 2027 ön izleme [H, İ, taşınan, ödenecek]: [4000,0,0,4000]
+devirli: Ocak 2027 mahsubu [H, İ, ödenecek]: [4000,0,4000]
+devirli: liste: [["2027-01",4000,0,4000,0,"etkin"]]
+devirli: mizan 01.01–28.02.2027: {"m191":0,"m190":0,"m360":-34000,"m391":0}
+devirsiz eş (kaynak dosya): Ocak 2027 mahsubu [H, İ, ödenecek]: [4000,0,4000]
+devirsiz eş: mizan 01.01.2025–28.02.2027: {"m191":0,"m190":0,"m360":-34000,"m391":0}

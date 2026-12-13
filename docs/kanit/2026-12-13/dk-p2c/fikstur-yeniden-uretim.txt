@@ -1,0 +1,16 @@
+# dk-p2c (f): test/fixtures/p2c-v252/uret.mjs.txt kopyası /root/destek-ortam/dk-p2c/uret-fikstur/kod/uret.mjs, ROOT=/root/destek-ortam/dk-p2c/v252 (t253-taban = v2.5.2 sunucu kodu), TZ=Europe/Istanbul; üretilen JSON ↔ depodaki fikstür JSON
+== V3
+kod AYNI
+surum AYNI
+kdvAcilislari AYNI
+mahsuplarOnce AYNI
+mahsuplar AYNI
+== V4
+kod AYNI
+surum AYNI
+kdvAcilislari AYNI
+mahsuplarOnce AYNI
+mahsuplar AYNI
+== V1 / V2 depodaki kdvAcilislari (uret-v252-cikti.txt'teki kendi üretimle aynı)
+V1 [['191', '2025-12', 1000], ['191', '2026-12', -6000], ['360', '', -24000]] [['2027-01', 4000, -6000, 10000, 'active']]
+V2 [['191', '2025-12', 8000], ['191', '2026-12', -6000], ['360', '', -24000]] [['2027-01', 4000, -6000, 10000, 'active']]
