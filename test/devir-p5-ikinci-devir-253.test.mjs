@@ -13,6 +13,8 @@
 //   · Önceki yılın açılışını hiç saymayan ama yıl içi fişi sayan: V1 / V3 kırmızı. Yıl içi fişi (virman) saymayan, yalnız açılışı sayan: V1 yeşil, V3 'beklenen −6.200 bulunan −1.200' kırmızı.
 //   · Kapanış fişinin kendisini de 'fiş' sayan (denetimi her zaman tutturan): V1–V4 yeşil — bu yanlışı yalnız mutant (kapanış fişinin 590 tutarı bozulur) ayırır (rapor mutant tablosu).
 //   · 590 / 591'i ayrı ayrı değil toplam ölçen denetim V2'de ayırt edilemez (denetim toplamı ölçer — tasarım); ayrı hesaplar V2'nin Mizan / açılış beklentisiyle tutulur.
+//   · DİŞ (son describe; değişmezin kendisi programın gerçek defteri ve fiş tablosuyla): denetimi kapatan (her zaman 'tuttu') kod 'kapanış 1.200 yazdı, plan 1.201 diyor' ve 'fiş dışı yoldan
+//     590'a 100' durumlarında yeşil kalırdı — kırmızı; kapanış fişini de 'fiş' sayan kod V1 sayılarında kırmızı; yıl içi fişi saymayan kod virman durumunda kırmızı.
 import "./fixtures/surec-saati-sabah.mjs";
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
@@ -24,6 +26,7 @@ import { yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { bitir001 } from "./fixtures/d4c3-ortak.mjs";
 import { geriAl } from "./fixtures/devir-d4c1-ortak.mjs";
 import { removeTestDir } from "./helpers.mjs";
+import { measureInvariants } from "../server/lib/devir/apply.mjs";
 
 const NOW2 = { time: "2028-01-05T10:00:00+03:00", fixed: true };
 const NOW3 = { time: "2029-01-05T10:00:00+03:00", fixed: true };
@@ -322,5 +325,44 @@ describe("2.5.3 P5 — Devri Yenile ve Devri Geri Al ikinci yılda (V1 üzerinde
     s.side = track(await restart(s.side, { now: NOW2 }));
     assert.deepEqual(pick(acilisFisi(s.side.server.app.store, "2028-01-01")), { 590: -TL(6200) });
     assert.deepEqual(await integrityOk(s.side.api), { ok: true, red: [] });
+  });
+});
+
+// DİŞ (V5): değişmez programın GERÇEK defteri (book) ve fiş tablosuyla ölçülür — kapanış fişi yanlış tutar yazarsa ya da 590'a fiş DIŞI bir yoldan tutar girerse denetim YİNE tutmaz.
+describe("2.5.3 P5 — V5 diş: 'Arşiv 590 / 591 = Planın Dönem Sonucu' yalnız bu devrin kapanış fişinin yazdığını ölçer; yanlış tutar ve fiş dışı 590 yine durdurur", () => {
+  let side;
+  const olc = (result, extra = []) => {
+    const ledger = side.server.app.ledger;
+    const arsiv = { store: side.server.app.store, entries: [...ledger.book({ live: ledger.build() }), ...extra], period: { lockedUntil: () => K2, devirBase: () => K2 }, snapshots: { coverage: () => K2 }, integrity: { checks: [] } };
+    const rows = measureInvariants({
+      K: K2, plan: { archive: { donemSonucuMinor: result, kapanisBakiyeleri: [] }, newYear: { stok: [] } },
+      live: { balances: new Map(), balancesK: new Map(), counts: {}, stockQty: new Map(), lock: K2 }, arsiv, yeniYil: arsiv,
+    });
+    const row = rows.find(item => item.kod === "arsiv-donem-sonucu");
+    return { ok: row?.ok, ayrinti: row?.ayrinti || null };
+  };
+  before(async () => {
+    side = track(await boot({ now: NOW2 }));
+    const user = side.server.app.store.get("SELECT * FROM users WHERE username = 'admin'");
+    const post = (type, cls, date, key, lines) => side.server.app.ledger.vouchers.post(user, { type, cls, date, description: key, requestKey: `p5-dis-${key}-0001`, lines });
+    // Önceki devrin açılışı (590 OLDUĞU GİBİ 5.000 alacak; karşı hesap modül dışı — 100 gibi alt defter hesabı fişle yazılmaz) + bu devrin kapanışı (692 → 590, 1.200).
+    post("opening", "opening", "2027-01-01", "acilis", [{ account: "500", debit: TL(5000) }, { account: "590", credit: TL(5000) }]);
+    post("closing", "closing", K2, "kapanis", [{ account: "692", debit: TL(1200) }, { account: "590", credit: TL(1200) }]);
+  });
+  it("doğru tutar tutar (590 = 6.200 alacak; açılış 5.000 beklenene eklenir); plan 1.201 derken kapanış 1.200 yazdıysa DURUR (beklenen −6.201, bulunan −6.200)", () => {
+    const dogru = olc(TL(1200));
+    const yanlis = olc(TL(1201));
+    console.log("# P5 V5 dis", JSON.stringify({ dogru, yanlis }));
+    assert.deepEqual(dogru, { ok: true, ayrinti: null });
+    assert.deepEqual(yanlis, { ok: false, ayrinti: { beklenenMinor: -TL(6201), bulunanMinor: -TL(6200) } });
+  });
+  it("yıl içi Mahsup Fişi 590 borç 5.000 / 570 alacak 5.000 sayılmaz (tutar); fiş DIŞI bir maddeyle 590'a 100 alacak girerse DURUR", () => {
+    const user = side.server.app.store.get("SELECT * FROM users WHERE username = 'admin'");
+    side.server.app.ledger.vouchers.post(user, { type: "manual", date: "2027-05-20", description: "virman", requestKey: "p5-dis-virman-0001", lines: [{ account: "590", debit: TL(5000) }, { account: "570", credit: TL(5000) }] });
+    const virman = olc(TL(1200));
+    const fisDisi = olc(TL(1200), [{ id: "cash:p5-dis", date: "2027-06-01", lines: [{ account: "100", debit: TL(100), credit: 0 }, { account: "590", debit: 0, credit: TL(100) }] }]);
+    console.log("# P5 V5 virman", JSON.stringify({ virman, fisDisi }));
+    assert.deepEqual(virman, { ok: true, ayrinti: null });
+    assert.deepEqual(fisDisi, { ok: false, ayrinti: { beklenenMinor: -TL(1200), bulunanMinor: -TL(1300) } });
   });
 });
