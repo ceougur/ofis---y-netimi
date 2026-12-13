@@ -2,7 +2,7 @@
 
 ANA YANIT HAZIR: 80834b78f (03:58 UTC)
 
-SÜREN KOŞU: yok. Öz test BİTTİ: UTC 21576/21576 (çıkış 0, 03:47–03:57), İstanbul 21576/21576 (çıkış 0, 03:48–03:58) — `docs/kanit/2026-12-13/kb1e-oz-test-{utc,ist}.*` (bakım 44: 21560; +16 = iki senaryonun denetimleri + mutant 496).
+SÜREN KOŞU: kb1e-tam-mutasyon-p1 … p4 (TZ=UTC, 04:00 UTC başladı; kanıt `docs/kanit/2026-12-13/kb1e-tam-mutasyon-p*`). Öz test BİTTİ: UTC 21576/21576 (çıkış 0, 03:47–03:57), İstanbul 21576/21576 (çıkış 0, 03:48–03:58) — `docs/kanit/2026-12-13/kb1e-oz-test-{utc,ist}.*` (bakım 44: 21560; +16 = iki senaryonun denetimleri + mutant 496).
 
 ## Sonuç (kısa)
 - KS44-1 = A işlendi: sınıfı bitmiş (iade iptal edilmiş), yeniden açık kartın 'Tahsil Edilen'i = karttan alınan paranın TAMAMI. SUS kalktı.
