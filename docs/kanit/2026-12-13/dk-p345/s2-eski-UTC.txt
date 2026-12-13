@@ -1,0 +1,13 @@
+(node:23956) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+# KART []
+(node:23956) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+# PARCALAR [["",2000,"2026-09-01","Devir: Şüpheli Alacak (Kayıt 10.12.2026)"]]
+# DEVIRLI KART SATIRLARI [{"date":"2027-01-01","kind":"in","amount":0,"devir":1}]
+# DEVIRSIZ Vade Gecikme (Gün)=107 | Vadesi Gelmemiş=0,00 TL | 1–30 Gün=0,00 TL | 31–60 Gün=1.000,00 TL | 61–90 Gün=1.000,00 TL | 90+ Gün=1.000,00 TL | Şüpheli Alacak (dilimlere dahil)=2.000,00 TL | Toplam Gecikmiş=3.000,00 TL | Toplam=3.000,00 TL
+# DEVIRSIZ KART bakiye=3000 gecikmis=1000
+# DEVIRSIZ MIZAN 120=1000 127=undefined 128=2000
+# DEVIRLI Vade Gecikme (Gün)=126 | Vadesi Gelmemiş=0,00 TL | 1–30 Gün=0,00 TL | 31–60 Gün=1.000,00 TL | 61–90 Gün=0,00 TL | 90+ Gün=2.000,00 TL | Faturasız Alacak (dilimlere dahil)=2.000,00 TL | Şüpheli Alacak (dilimlere dahil)=2.000,00 TL | Toplam Gecikmiş=3.000,00 TL | Toplam=3.000,00 TL
+# DEVIRLI KART bakiye=3000 gecikmis=1000
+# DEVIRLI MIZAN 120=1000 127=undefined 128=2000
