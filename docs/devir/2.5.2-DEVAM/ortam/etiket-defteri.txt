@@ -76,3 +76,4 @@ t253-d3f 567a44fbc
 t253-h1b cd71d84aa
 t253-k1-taban 09193c481 (çalışma dalı: KB-1d / KB-2c doğrulandı)
 t253-k1 2f069fa3c (küçük düzeltme turu 1: UI11 Devir Raporu - PDF + d5t2-yenile beklentisi; yedek dalı claude/ajan-253-ana-k1)
+t253-p2b-taban 1bf0d226b (çalışma dalı 72e090251 + P2 6ef66b7cc + KB-2c 7487e0a26)
