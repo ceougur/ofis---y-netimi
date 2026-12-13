@@ -13,7 +13,7 @@ import { createStockValuation, loadValuationInput } from "../stock-valuation.mjs
 import { closingDayOf } from "../financial-statements.mjs";
 import { bookTypeOf } from "../book-type.mjs";
 import { LEDGER_RULE_VERSION, localDayOf, reconcile, trialBalance } from "../general-ledger.mjs";
-import { vatCarryWalk } from "../vat-carry.mjs";
+import { vatCarryWalk, vatOpeningResidue } from "../vat-carry.mjs";
 import { CLOSE_RULE_WAIVE, closeDaySql } from "../accounts.mjs";
 import { postedRuleDiffCorrections, ruleDiffCorrectionPlan, ruleDiffCorrectionYear } from "../ledger-opening.mjs";
 import { INVOICE_KINDS } from "../invoice-math.mjs";
@@ -626,7 +626,7 @@ function preflightFacts({ store, ledger, live, K, today, accountList, names = ne
   const kdvTablo = {};
   facts.kdvMahsupsuz = kdvMahsupsuzAylar({ store, live, K, tablo: kdvTablo });
   // 2.5.2 KTA-2 (b) — S-DKD2-2 = A: mahsuptan sonra değişmiş aylar (preflight.mjs kdvMahsupSonrasiAylar; aynı ay tablosu).
-  facts.kdvMahsupSonrasi = kdvMahsupSonrasiAylar({ months: kdvTablo.months, active: kdvTablo.active, K, lock: kdvTablo.lock });
+  facts.kdvMahsupSonrasi = kdvMahsupSonrasiAylar({ months: kdvTablo.months, active: kdvTablo.active, K, lock: kdvTablo.lock, opening: kdvTablo.opening });
   // 2.5.3 P2 (KB2-5 = A, S-O1K-1 = A): Aralık mahsubunun ayrı satırla düştüğü önceki yıl payları — planın 191 dönem etiketi (plan.mjs vatCells) bu payları azalışın ayına yazar.
   facts.vatOffsetPrev = new Map();
   if (kdvTablo.months && kdvTablo.active?.length) {
@@ -693,9 +693,11 @@ export function kdvMahsupsuzAylar({ store, live, K, tablo = null }) {
   const active = has(store, "vat_offsets") ? store.all("SELECT month, in_minor AS inMinor FROM vat_offsets WHERE status = 'active' ORDER BY month") : [];
   const offsetMonths = new Set(active.map(row => row.month));
   const lock = store.get("SELECT value FROM settings WHERE key = 'ledger.lockedUntil'")?.value || "";
-  if (tablo) Object.assign(tablo, { months, lock, active: has(store, "vat_offsets") ? store.all("SELECT id, month, out_minor AS outMinor, in_minor AS inMinor FROM vat_offsets WHERE status = 'active' ORDER BY month") : [] });
+  // 2.5.3 P2b (S-P2-ESKI-B = A): 2.5.2 devrinin açılışındaki dönem etiketli 191 artığı yılın ilk mahsubunun taşıması (KDV Mahsup Fişi ile aynı işlev — lib/vat-carry.mjs).
+  const opening = vatOpeningResidue(live);
+  if (tablo) Object.assign(tablo, { months, lock, opening, active: has(store, "vat_offsets") ? store.all("SELECT id, month, out_minor AS outMinor, in_minor AS inMinor FROM vat_offsets WHERE status = 'active' ORDER BY month") : [] });
   // 2.5.3 P2 (KB2-1 = A, KB2-5 = A): taşıma KDV Mahsup Fişi'nin yürüyüşüyle (lib/vat-carry.mjs — yıl içinde S4, önceki yılın artığı yalnız Aralık'ta).
-  const walk = vatCarryWalk(month => months.get(month)?.input || 0, active);
+  const walk = vatCarryWalk(month => months.get(month)?.input || 0, active, { opening });
   const out = [];
   for (const [ay, own] of [...months].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     if (!/^\d{4}-\d{2}$/.test(ay)) continue;

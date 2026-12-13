@@ -7,7 +7,11 @@
  *    δ = ayın bugünkü İ'si − fişteki İ birikir; yalnız eksi birikim taşınır). Artıran fark (geç gelen alış) taşınmaz — o ay 'Mahsuptan Sonra Değişti'.
  *  - KB2-1 = A (YIL SINIRI): bir yılın düşülmemiş azalışı sonraki yılın Aralık DIŞI mahsuplarına KATILMAZ; artı birikim de yıl aşmaz.
  *  - KB2-5 = A + S-O1K-1 = A: önceki yılın (Y−1) düşülmemiş azalışını YALNIZ Y'nin Aralık mahsubu düşer, AYRI satırla (dönem etiketi = azalışın ayı).
- *  - KB2-2 (K−2 ve öncesi — KULLANICI / KB-2b YANITI BEKLİYOR, P2'de kodlanmadı): iki yıldan eski artık BUGÜNKÜ gibi bir sonraki mahsupta (tek satır) düşülür.
+ *  - 2.5.3 P2b — KB2-2 = A + S-K2DUS-1 = A (kullanıcı 12.12.2026 07:57 / 15:58 UTC, "hepsinde önerin"): iki yıl ve daha önceki yılların (K−2 ve öncesi) düşülmemiş azalışı da
+ *    K−1'inki gibi YALNIZ sonraki bir yılın Aralık mahsubunca, AYRI satırla (dönem etiketi = azalışın ayı) düşülür; Aralık dışı mahsuplara katılmaz. Birden çok sonraki Aralık fişi
+ *    varsa artığı (artı farkı olan) ilk Aralık fişi düşer; fiş yeniden yapılacaksa yalnız EN SON Aralık fişi işaretlenir (kilitli ara yılın Aralık'ına dokunulmaz — S-K2DUS-1 = A).
+ *  - 2.5.3 P2b — S-P2-ESKI-B = A (kullanıcı 12.12.2026 15:43 UTC, "hepsinde önerin"): 2.5.2 ile devredilmiş yeni yıl dosyasında devrin vergi açılışındaki dönem etiketli 191 artığı
+ *    (dönem açılış ayından önce — ≤ K; net alacak) yılın İLK mahsubunun taşıması sayılır (opening): yılın başında kendi yılının azalışı gibi bekler, ilk mahsup onu düşer.
  *
  * Fişte ayrı satırın tutarı saklanmaz (vat_offsets'te sütun yok; göç bu pakette yasak): Aralık fişinin düştüğü önceki yıl payı, fişin bugünkü artı farkından ESKİDEN BAŞLAYARAK
  * çıkarılır (önceki yıl artığı önce, sonra yılın kendi azalışları). Bütün sayılar tutarlıyken (devrin geçtiği her durum) kesin; aynı Aralık fişi hem önceki yılın hem kendi yılının
@@ -26,17 +30,17 @@ function grouped(items) {
 
 /**
  * Yürüyüş durumu. items: düşülmemiş azalışlar [{ origin: yıl, month, minor (< 0) }] (eskiden yeniye); credit: yılın düşülmemiş artı birikimi (≥ 0; yalnız aynı yılın azalışını karşılar).
- * Havuzlar (durumun yılına göre): kendi yılı ve iki yıldan eski (KB2-2 — bugünkü gibi) = 'tek satır'; bir önceki yıl = 'önceki yıl' (yalnız Aralık, ayrı satır).
+ * Havuzlar (durumun yılına göre): kendi yılı = 'tek satır'; önceki yıllar (K−1 ve — 2.5.3 P2b, KB2-2 = A — K−2 ve öncesi) = 'önceki yıl' (yalnız Aralık, ayrı satır).
  */
 function createState() {
-  return { year: null, items: [], credit: 0 };
+  return { year: null, items: [], credit: 0, opened: 0 };
 }
 function advance(state, year) {
   if (state.year === year) return;
   if (state.year !== null && year > state.year) state.credit = 0;
   state.year = year;
 }
-const isPrev = (state, item) => item.origin === state.year - 1;
+const isPrev = (state, item) => item.origin < state.year;
 function snapshot(state, month) {
   const single = state.items.filter(item => !isPrev(state, item)).reduce((sum, item) => sum + item.minor, 0) + state.credit;
   const prev = isDecember(month) ? grouped(state.items.filter(item => isPrev(state, item))) : [];
@@ -88,10 +92,21 @@ function apply(state, month, delta) {
  *  - at(month): ayın mahsubundan ÖNCEKİ taşıma (o aydan önceki etkin fişlerle; ön izleme ve mahsupsuz ay)
  *  - leftover(year, { until }): ay sonu ≤ until olan fişlerden sonra, 'year' yılının işinde düşülmemiş kalan azalışlar — { own, prev, old } her biri [{ month, minor < 0 }]
  */
-export function vatCarryWalk(inputOf, offsets = [], { closingYear = null, busyMonths = [] } = {}) {
+export function vatCarryWalk(inputOf, offsets = [], { closingYear = null, busyMonths = [], opening = [] } = {}) {
   const list = offsets.filter(item => MONTH.test(String(item.month))).map(item => ({ ...item, month: String(item.month) })).sort(byMonth);
   const delta = item => (Number(inputOf(item.month)) || 0) - (Number(item.inMinor) || 0);
   const decYears = new Set(list.filter(item => isDecember(item.month)).map(item => yearOf(item.month)));
+  // 2.5.3 P2b (S-K2DUS-1 = A): yılın Aralık fişinden SONRA bir Aralık fişi daha varsa önceki yılların artığını o (en son) fiş düşer — bu fiş 'yeniden yapılacak' sayılmaz.
+  const laterDecember = year => [...decYears].some(other => other > year);
+  // 2.5.3 P2b (S-P2-ESKI-B = A): 2.5.2 devrinin açılışındaki dönem etiketli 191 artığı — yılı gelince kendi yılının azalışı gibi bekler (yılın ilk mahsubu düşer).
+  const openings = (Array.isArray(opening) ? opening : []).filter(item => Number.isInteger(item?.year) && Number(item.minor) < 0).sort((a, b) => a.year - b.year);
+  const inject = (state, year) => {
+    while (state.opened < openings.length && openings[state.opened].year <= year) {
+      const item = openings[state.opened];
+      state.items.push({ origin: item.year, month: String(item.month || ""), minor: Number(item.minor) });
+      state.opened += 1;
+    }
+  };
   const offsetMonths = new Set(list.map(item => item.month));
   const lastOfYear = item => !list.some(other => other.month > item.month && yearOf(other.month) === yearOf(item.month));
   const busyAfter = item => busyMonths.some(month => MONTH.test(String(month)) && month > item.month && yearOf(month) === yearOf(item.month) && !offsetMonths.has(month));
@@ -102,11 +117,13 @@ export function vatCarryWalk(inputOf, offsets = [], { closingYear = null, busyMo
       if (stop && item.month >= stop) break;
       if (until && monthLastDay(item.month) > until) break;
       advance(state, yearOf(item.month));
+      inject(state, state.year);
       const before = snapshot(state, item.month);
       const d = delta(item);
       const prevTaken = apply(state, item.month, d);
       if (!stop && !until) {
-        const remainPrev = isDecember(item.month) && state.items.some(left => isPrev(state, left));
+        // 2.5.3 P2b (KB2-2 = A, S-K2DUS-1 = A): önceki yılların (K−1 ve öncesi) artığı kaldıysa yeniden yapılacak fiş yalnız devredilecek yılın (ya da sonrasının) EN SON Aralık fişi.
+        const remainPrev = isDecember(item.month) && (closingYear === null || state.year >= closingYear) && !laterDecember(state.year) && state.items.some(left => isPrev(state, left));
         const closingLast = closingYear !== null && state.year === closingYear && lastOfYear(item) && !busyAfter(item);
         const remainOwn = (isDecember(item.month) || closingLast) && (closingYear === null || state.year >= closingYear) && !decYears.has(state.year + 1) && state.items.some(left => left.origin === state.year);
         steps.set(item.month, { delta: d, before, prevTaken, redo: remainPrev || remainOwn });
@@ -120,11 +137,13 @@ export function vatCarryWalk(inputOf, offsets = [], { closingYear = null, busyMo
     at(month) {
       const state = run(month);
       advance(state, yearOf(month));
+      inject(state, state.year);
       return snapshot(state, month);
     },
     leftover(year, { until = null } = {}) {
       const state = run(null, until);
       advance(state, year);
+      inject(state, year);
       const pick = test => state.items.filter(test).map(item => ({ month: item.month, minor: item.minor }));
       return { own: pick(item => item.origin === year), prev: pick(item => item.origin === year - 1), old: pick(item => item.origin < year - 1) };
     },
@@ -132,8 +151,46 @@ export function vatCarryWalk(inputOf, offsets = [], { closingYear = null, busyMo
 }
 
 /** Ayın mahsubundan önceki taşıma (ön izleme, KDV Özeti zinciri, mahsupsuz ay): yürüyüşün at(month)'u — tek çağrılık kısa yol. */
-export function vatCarryAt(inputOf, offsets, month) {
-  return vatCarryWalk(inputOf, offsets).at(month);
+export function vatCarryAt(inputOf, offsets, month, options = {}) {
+  return vatCarryWalk(inputOf, offsets, options).at(month);
+}
+
+/**
+ * 2.5.3 P2b (S-P2-ESKI-B = A): devrin vergi açılışındaki (`voucher-open:devir-vat:<devir>:<dönem>`) dönem etiketli 191'in, dönemi açılış ayından ÖNCE (≤ K) olan NET alacak bakiyesi —
+ * 2.5.2'nin devrinde Aralık artığı açılışa böyle geçiyordu ve yılın ilk (devirden önce yapılmış) mahsubu onu taşımıştı. Yalnız net EKSİ (alacak) tutar döner; dönem başına artı / eksi
+ * hücreler (yıl içi S4 taşıması) birbirini götürür — 2.5.3'ün devri bu durumda durur, açılışta net artık doğmaz. Dönüş: [{ year (açılışın yılı), month (artığın dönemi), minor < 0 }]
+ * (net tutar eksi dönem hücrelerine en yeniden başlayarak dağıtılır). KDV Mahsup Fişi (routes/tax.mjs figureTable) ve devir ön denetimi (plan-reader kdvMahsupsuzAylar) AYNI işlevi okur.
+ */
+export function vatOpeningResidue(entries = []) {
+  const prefix = "voucher-open:devir-vat:";
+  const byYear = new Map();
+  for (const entry of entries) {
+    const id = String(entry?.id || "");
+    if (!id.startsWith(prefix)) continue;
+    const period = id.slice(prefix.length).split(":").at(-1);
+    const month = String(entry.date || "").slice(0, 7);
+    if (!MONTH.test(period) || !MONTH.test(month) || period >= month) continue;
+    for (const line of entry.lines || []) {
+      if (String(line.account) !== "191") continue;
+      const cells = byYear.get(yearOf(month)) || new Map();
+      cells.set(period, (cells.get(period) || 0) + (Number(line.debit) || 0) - (Number(line.credit) || 0));
+      byYear.set(yearOf(month), cells);
+    }
+  }
+  const out = [];
+  for (const [year, cells] of [...byYear].sort((a, b) => a[0] - b[0])) {
+    let rest = [...cells.values()].reduce((sum, minor) => sum + minor, 0);
+    if (rest >= 0) continue;
+    const parts = [];
+    for (const [month, minor] of [...cells].filter(([, minor]) => minor < 0).sort((a, b) => (a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0))) {
+      if (rest >= 0) break;
+      const take = Math.max(rest, minor);
+      parts.push({ year, month, minor: take });
+      rest -= take;
+    }
+    out.push(...parts.reverse());
+  }
+  return out;
 }
 
 export function monthLastDay(ym) {
