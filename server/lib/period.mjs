@@ -46,7 +46,7 @@ export function periodLockedIletisi({ date, lock, what = "Bu hareket", bond = fa
       : "Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır",
     neYapmali: [
       ...(bond ? [] : [`Kaydı ${dayText(shiftDay(lock, 1))} ya da sonraki bir tarihle girin`]),
-      `Kilitli dönemde değişiklik gerekiyorsa yönetici Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${dayText(shiftDay(date, -1))} yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden ${dayText(lock)} gününe almalı`,
+      `Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${dayText(shiftDay(date, -1))} yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden ${dayText(lock)} gününe almalı`,
     ],
     nereye: DEVIR_TARGETS.donemKilidi,
     guvence: "Verileriniz değişmedi",
