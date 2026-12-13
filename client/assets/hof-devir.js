@@ -522,10 +522,11 @@
         node.hidden = false;
       }
       // 2.5.3 P3a (B 221 — F-8 (b) = A, "Muhasebe rolü Devir Raporu'nu okur"): bu yılın Devir Raporu (PDF; yalnız okuma) — yönetici ya da Finans Raporları yetkisi olan kişiye. Düğme
-      // komşusu 'Çalışma Yılına Dön' ile aynı sınıf (ders 57). Sunucu yetkiyi yine kendisi denetler (yetkisize 403).
+      // belge çıktısı olduğu için dışa aktarım ailesinden (UI11: HOF.outputButton, adlı "Devir Raporu - PDF" — "Cari Ekstre - PDF" gibi); komşusu 'Çalışma Yılına Dön' ile aynı
+      // yükseklik ve hizada (ders 57; e2e senaryo-p3a-devir-253). Sunucu yetkiyi yine kendisi denetler (yetkisize 403).
       if ((yetkiliMi("system.manage") || yetkiliMi("overview.view")) && !bar.querySelector("[data-archive-devir-rapor]")) {
         const q = new URLSearchParams({ company: HOF.companyId, year: HOF.archiveYear });
-        bar.querySelector("[data-working-year]")?.insertAdjacentHTML("beforebegin", `<a class="hof-button hof-button-small" href="/api/admin/devir/rapor.pdf?${esc(q.toString())}" target="_blank" rel="noopener" data-archive-devir-rapor>Devir Raporu</a>`);
+        bar.querySelector("[data-working-year]")?.insertAdjacentHTML("beforebegin", HOF.outputButton({ kind: "pdf", label: "Devir Raporu - PDF", href: `/api/admin/devir/rapor.pdf?${q.toString()}`, tip: "Bu yılın Devir Raporu PDF olarak açılır", attrs: 'target="_blank" rel="noopener" data-archive-devir-rapor' }));
       }
       olc();
     });
