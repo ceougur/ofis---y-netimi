@@ -1,0 +1,8 @@
+=== G7 v2.5.2
+KOK: "/root/destek-ortam/dk-p2d/v252"
+KIP: "G7 KUYRUK=std V252=1"
+kaynak fişler [ay, H, İ, ödenecek]: [["2025-12",10000,2000,8000],["2026-11",20000,0,20000],["2026-12",10000,6000,4000],["2027-01",4000,-8000,12000]]
+kaynak liste: [["2025-12",10000,2000,8000,0,"etkin"],["2026-11",20000,0,20000,0,"etkin"],["2026-12",10000,6000,4000,0,"etkin"],["2027-01",4000,-8000,12000,0,"etkin"]]
+kaynak devir ön izleme: {"state":"done","durdurur":[],"digerDurdurur":[],"kdvUyarir":[]}
+vat_openings (devirli): [["191","2025-12",-2000],["191","2026-12",-6000],["360","",-32000]]
+kopya: "/root/destek-ortam/dk-p2d/veri/v252/G7"

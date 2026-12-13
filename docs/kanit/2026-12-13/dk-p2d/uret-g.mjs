@@ -10,13 +10,16 @@
 //       eski yönlü iadesi (191 −20, Aralık 2025 mahsupsuz); KUYRUK=std.
 //   G4  G3 + 20.11.2026 tarihli alış 50 (+10) Kasım 2026 mahsubundan SONRA (05.12.2026) girilir (devredilen yılda mahsuptan sonra ARTAN ay) — eski yıl eksisiyle 'eşleşir' mi?
 //   G5  yalnız 20.11.2026 alışı (G4'ün eski yılsız denetim eşi).
+//   G7  önceki yılın MAHSUPLU ayına ait alışın devirden önce (05.01.2027) iptali: Aralık 2025 satış 500, alış P2 100 (+20); Aralık 2025 mahsubu (02.01.2026); KUYRUK=std;
+//       05.01.2027 P2 iptal (2025-12 −20; yıl aşan çifti YOK) — S-KDVB-1'in (A1) önceki yıl faturasıyla eşi.
+//   IPTAL=1 (V252=0 iken): geç iptaller (A1 + G2 / G7'nin P2'si) 05.01.2027'de devirden ÖNCE yapılır, Ocak mahsubu devirden sonra.
 //   G6  V3 benzeri önceki yıl S4 çifti (Aralık 2024 mahsubundan sonra azalış −10, Ocak 2025 mahsubu taşır) + G5'in mahsuptan sonra artan Kasım 2026'sı.
 import path from "node:path";
 import { cpSync, rmSync } from "node:fs";
 import { KOK, boot, must, devirliKur, ENV, vatOpen, offsetRaw, listView, preview, kdvRows, mizan, ozet, out } from "./ortak.mjs";
 const { OUT, KIP = "G1", V252 = "0" } = process.env;
 const KUYRUK = process.env.KUYRUK || (KIP === "G1" ? "bos" : "std");
-const start = { G1: "2025-10-01", G1b: "2025-10-01", G2: "2025-12-01", G3: "2025-10-01", G4: "2025-10-01", G5: "2026-11-01", G6: "2024-12-01" }[KIP];
+const start = { G1: "2025-10-01", G1b: "2025-10-01", G2: "2025-12-01", G7: "2025-12-01", G3: "2025-10-01", G4: "2025-10-01", G5: "2026-11-01", G6: "2024-12-01" }[KIP];
 const side = await boot({ now: { time: `${start}T10:00:00+03:00`, fixed: true }, env: ENV });
 const api = side.api;
 let cur = start;
@@ -47,6 +50,12 @@ if (KIP === "G2") {
   await offset("2026-02-01", "2026-01");
   late.push(p2);
 }
+if (KIP === "G7") {
+  await inv("sale", M, "2025-12-05", 500, "Aralık 2025 satış");
+  const p2 = await inv("purchase", T, "2025-12-07", 100, "P2");
+  await offset("2026-01-02", "2025-12");
+  late.push(p2);
+}
 if (KIP === "G3" || KIP === "G4") {
   side.store.run("INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES ('ledger.ruleShiftThrough', '2025-12-31', '2025-10-01T07:00:00.000Z')");
   await inv("sale", M, "2025-10-05", 200, "Ekim 2025 satış");
@@ -72,11 +81,11 @@ if (KUYRUK === "std") {
   await offset("2027-01-02", "2026-12");
 }
 await inv("sale", M, "2027-01-03", 200, "Ocak");
-if (V252 === "1") {
+if (V252 === "1" || process.env.IPTAL === "1") {
   if (a1) await cancel("2027-01-05", a1);
   for (const id of late) await cancel("2027-01-05", id);
-  await offset("2027-02-01", "2027-01");
 }
+if (V252 === "1") await offset("2027-02-01", "2027-01");
 at("2027-02-05");
 out("KOK", KOK); out("KIP", `${KIP} KUYRUK=${KUYRUK} V252=${V252}`);
 out("kaynak fişler [ay, H, İ, ödenecek]", fis);

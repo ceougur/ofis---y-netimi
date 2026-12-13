@@ -1,0 +1,53 @@
+=== G1 v2.5.2
+KOK: "/root/destek-ortam/dk-p2d/v252"
+KIP: "G1 KUYRUK=bos V252=1"
+kaynak fişler [ay, H, İ, ödenecek]: [["2025-10",2000,1000,1000],["2027-01",4000,-1000,5000]]
+kaynak liste: [["2025-10",2000,1000,1000,0,"etkin"],["2027-01",4000,-1000,5000,0,"etkin"]]
+kaynak devir ön izleme: {"state":"done","durdurur":[],"digerDurdurur":[],"kdvUyarir":[]}
+vat_openings (devirli): [["191","2025-10",-1000],["360","",-1000]]
+kopya: "/root/destek-ortam/dk-p2d/veri/v252/G1"
+=== G1b v2.5.2
+KOK: "/root/destek-ortam/dk-p2d/v252"
+KIP: "G1b KUYRUK=std V252=1"
+kaynak fişler [ay, H, İ, ödenecek]: [["2025-10",2000,1000,1000],["2026-11",20000,-1000,21000],["2026-12",10000,6000,4000],["2027-01",4000,-6000,10000]]
+kaynak liste: [["2025-10",2000,1000,1000,0,"etkin"],["2026-11",20000,-1000,21000,0,"etkin"],["2026-12",10000,6000,4000,0,"etkin"],["2027-01",4000,-6000,10000,0,"etkin"]]
+kaynak devir ön izleme: {"state":"done","durdurur":[],"digerDurdurur":[],"kdvUyarir":[]}
+vat_openings (devirli): [["191","2025-10",-1000],["191","2026-11",1000],["191","2026-12",-6000],["360","",-26000]]
+kopya: "/root/destek-ortam/dk-p2d/veri/v252/G1b"
+=== G2 v2.5.2
+KOK: "/root/destek-ortam/dk-p2d/v252"
+KIP: "G2 KUYRUK=std V252=1"
+kaynak fişler [ay, H, İ, ödenecek]: [["2025-12",10000,3000,7000],["2026-01",2000,-1000,3000],["2026-11",20000,0,20000],["2026-12",10000,6000,4000],["2027-01",4000,-8000,12000]]
+kaynak liste: [["2025-12",10000,3000,7000,0,"etkin"],["2026-01",2000,-1000,3000,0,"etkin"],["2026-11",20000,0,20000,0,"etkin"],["2026-12",10000,6000,4000,0,"etkin"],["2027-01",4000,-8000,12000,0,"etkin"]]
+kaynak devir ön izleme: {"state":"done","durdurur":[],"digerDurdurur":[],"kdvUyarir":[]}
+vat_openings (devirli): [["191","2025-12",-3000],["191","2026-01",1000],["191","2026-12",-6000],["360","",-34000]]
+kopya: "/root/destek-ortam/dk-p2d/veri/v252/G2"
+=== G3 v2.5.2
+KOK: "/root/destek-ortam/dk-p2d/v252"
+KIP: "G3 KUYRUK=std V252=1"
+kaynak fişler [ay, H, İ, ödenecek]: [["2025-10",4000,2000,2000],["2026-11",20000,0,20000],["2026-12",10000,6000,4000],["2027-01",4000,-6000,10000]]
+kaynak liste: [["2025-10",4000,2000,2000,0,"etkin"],["2026-11",20000,0,20000,0,"etkin"],["2026-12",10000,6000,4000,0,"etkin"],["2027-01",4000,-6000,10000,0,"etkin"]]
+kaynak devir ön izleme: {"state":"done","durdurur":[],"digerDurdurur":[],"kdvUyarir":[["onceki-yil-kdv-mahsubu",["2025-12"],"2025 yılında KDV mahsubu yapılmamış 1 ay var — 2025: 1 ay (Hesaplanan KDV 0,00 TL, İndirilecek KDV -20,00 TL). Aylar: Aralık 2025 (Hesaplanan KDV 0,00 TL, İndirilecek KDV -20,00 TL)."]]}
+vat_openings (devirli): [["191","2025-12",-2000],["191","2026-12",-6000],["360","",-26000]]
+kopya: "/root/destek-ortam/dk-p2d/veri/v252/G3"
+=== G4 v2.5.2
+KOK: "/root/destek-ortam/dk-p2d/v252"
+KIP: "G4 KUYRUK=std V252=1"
+kaynak fişler [ay, H, İ, ödenecek]: [["2025-10",4000,2000,2000],["2026-11",20000,0,20000],["2026-12",10000,6000,4000],["2027-01",4000,-5000,9000]]
+kaynak liste: [["2025-10",4000,2000,2000,0,"etkin"],["2026-11",20000,0,20000,0,"DEGISTI"],["2026-12",10000,6000,4000,0,"etkin"],["2027-01",4000,-5000,9000,0,"etkin"]]
+kaynak devir ön izleme: {"state":"done","durdurur":[{"kod":"kdv-mahsup-sonrasi-degisti","ayrinti":["2026-11"],"neOldu":"Kasım 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: İndirilecek KDV 0,00 TL iken 10,00 TL oldu (10,00 TL arttı).","neden":"Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.","neYapmali":["Sonraki ayların mahsubu yapılmış (Aralık 2026 ve Ocak 2027); Geri Al yalnız en son mahsupta açıktır, önce bu mahsupları en yeniden başlayarak geri alın.","Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Kasım 2026 satırında Geri Al'ı seçin.","Kasım 2026'yı yeniden mahsup edin.","Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."]}],"digerDurdurur":[],"kdvUyarir":[["onceki-yil-kdv-mahsubu",["2025-12"],"2025 yılında KDV mahsubu yapılmamış 1 ay var — 2025: 1 ay (Hesaplanan KDV 0,00 TL, İndirilecek KDV -20,00 TL). Aylar: Aralık 2025 (Hesaplanan KDV 0,00 TL, İndirilecek KDV -20,00 TL)."]]}
+DEVİR DURDU: "kuru koşu: 409 {\"ok\":false,\"error\":\"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön İzleme'yi yeniden başlatın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"on-denetim\",\"ileti\":{\"kod\":\"on-denetim\",\"seviye\":\"durdurur\",\"baslik\":\"Ön Denetim Devri Durdurdu\",\"neOldu\":\"Ön denetimde devri durduran 1 neden v\n\n409 !== 200\n"
+=== G5 v2.5.2
+KOK: "/root/destek-ortam/dk-p2d/v252"
+KIP: "G5 KUYRUK=std V252=1"
+kaynak fişler [ay, H, İ, ödenecek]: [["2026-11",20000,0,20000],["2026-12",10000,6000,4000],["2027-01",4000,-5000,9000]]
+kaynak liste: [["2026-11",20000,0,20000,0,"DEGISTI"],["2026-12",10000,6000,4000,0,"etkin"],["2027-01",4000,-5000,9000,0,"etkin"]]
+kaynak devir ön izleme: {"state":"done","durdurur":[{"kod":"kdv-mahsup-sonrasi-degisti","ayrinti":["2026-11"],"neOldu":"Kasım 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: İndirilecek KDV 0,00 TL iken 10,00 TL oldu (10,00 TL arttı).","neden":"Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.","neYapmali":["Sonraki ayların mahsubu yapılmış (Aralık 2026 ve Ocak 2027); Geri Al yalnız en son mahsupta açıktır, önce bu mahsupları en yeniden başlayarak geri alın.","Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Kasım 2026 satırında Geri Al'ı seçin.","Kasım 2026'yı yeniden mahsup edin.","Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."]}],"digerDurdurur":[],"kdvUyarir":[]}
+DEVİR DURDU: "kuru koşu: 409 {\"ok\":false,\"error\":\"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön İzleme'yi yeniden başlatın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"on-denetim\",\"ileti\":{\"kod\":\"on-denetim\",\"seviye\":\"durdurur\",\"baslik\":\"Ön Denetim Devri Durdurdu\",\"neOldu\":\"Ön denetimde devri durduran 1 neden v\n\n409 !== 200\n"
+=== G6 v2.5.2
+KOK: "/root/destek-ortam/dk-p2d/v252"
+KIP: "G6 KUYRUK=std V252=1"
+kaynak fişler [ay, H, İ, ödenecek]: [["2024-12",2000,1000,1000],["2025-01",2000,-1000,3000],["2026-11",20000,0,20000],["2026-12",10000,6000,4000],["2027-01",4000,-5000,9000]]
+kaynak liste: [["2024-12",2000,1000,1000,0,"etkin"],["2025-01",2000,-1000,3000,0,"etkin"],["2026-11",20000,0,20000,0,"DEGISTI"],["2026-12",10000,6000,4000,0,"etkin"],["2027-01",4000,-5000,9000,0,"etkin"]]
+kaynak devir ön izleme: {"state":"done","durdurur":[{"kod":"kdv-mahsup-sonrasi-degisti","ayrinti":["2026-11"],"neOldu":"Kasım 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: İndirilecek KDV 0,00 TL iken 10,00 TL oldu (10,00 TL arttı).","neden":"Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.","neYapmali":["Sonraki ayların mahsubu yapılmış (Aralık 2026 ve Ocak 2027); Geri Al yalnız en son mahsupta açıktır, önce bu mahsupları en yeniden başlayarak geri alın.","Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Kasım 2026 satırında Geri Al'ı seçin.","Kasım 2026'yı yeniden mahsup edin.","Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."]}],"digerDurdurur":[],"kdvUyarir":[]}
+DEVİR DURDU: "kuru koşu: 409 {\"ok\":false,\"error\":\"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön İzleme'yi yeniden başlatın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"on-denetim\",\"ileti\":{\"kod\":\"on-denetim\",\"seviye\":\"durdurur\",\"baslik\":\"Ön Denetim Devri Durdurdu\",\"neOldu\":\"Ön denetimde devri durduran 1 neden v\n\n409 !== 200\n"
