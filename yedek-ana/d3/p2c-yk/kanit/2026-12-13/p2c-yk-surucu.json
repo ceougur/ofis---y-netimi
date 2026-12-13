@@ -1,0 +1,32 @@
+{
+  "ad": "p2c-yk-surucu",
+  "komut": "npm run test:surucu-muhasebe",
+  "commit": "81a708429ec2202f4ca6707b4be9d730596889fd",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T07:52:22.500Z",
+  "sure_sn": 1089.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 29344,
+    "gecen": 28378,
+    "basarisiz": 228,
+    "iptal": 0,
+    "atlanan": 738
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 228 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/p2c-yk/kanit/2026-12-13/p2c-yk-surucu.log",
+  "klasor": "/root/destek-ortam/ana-yk/p2c-yk",
+  "ham_cikti_sha256": "5bab9d19ead3ca51b559f71d1eeee390c4ead20a498fd290a2cf963abc16842a",
+  "ham_cikti_bayt": 300395
+}

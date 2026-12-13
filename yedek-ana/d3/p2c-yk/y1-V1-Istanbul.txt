@@ -1,0 +1,8 @@
+vat_openings: [["191","2025-12",1000],["191","2026-12",-6000],["360","",-24000]]
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"etkin"]]
+mizan önce: {"m191":1000,"m190":0,"m360":-34000,"m391":0}
+KDV Özeti Ocak önce [devreden, ödenecek, sonraki] + notlar: {"devreden_odenecek_sonraki":["0,00 TL","100,00 TL","0,00 TL"],"notes":[],"mahsupNotu":null,"zincir":null}
+Ocak ön izleme [H, İ, taşınan, ödenecek] + uyarı: [[4000,-6000,-6000,10000],["Önceki ayların mahsubundan sonra girilen, indirilecek KDV'yi azaltan kayıtlar (60,00 TL) bu ayın İndirilecek KDV'sinden düşüldü."]]
+Ocak yeniden [H, İ, ödenecek]: [4000,-6000,10000]
+liste sonra: [["2027-01",4000,-6000,10000,0,"etkin"]]
+mizan sonra: {"m191":1000,"m190":0,"m360":-34000,"m391":0}

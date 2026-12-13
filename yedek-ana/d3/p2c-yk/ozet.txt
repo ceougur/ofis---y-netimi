@@ -1,0 +1,17 @@
+07:48:38 BAŞLA yük 1.77 1.87 1.57
+07:49:42 p2c-yk-yeni-UTC TZ=UTC çıkış 0 · [kanit] p2c-yk-yeni-UTC: GEÇTİ · çıkış 0 · 54/54 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 81a7084 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+07:50:30 p2c-yk-eski-UTC TZ=UTC çıkış 1 · [kanit] başarısız testler (11):
+07:51:22 p2c-yk-yeni-Istanbul TZ=Europe/Istanbul çıkış 0 · [kanit] p2c-yk-yeni-Istanbul: GEÇTİ · çıkış 0 · 54/54 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 81a7084 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+07:52:03 p2c-yk-eski-Istanbul TZ=Europe/Istanbul çıkış 1 · [kanit] başarısız testler (11):
+07:52:03 y1 V0 UTC çıkış 0 · liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"etkin"]] Ocak yeniden [H, İ, ödenecek]: [4000,-6000,10000] liste sonra: [["2027-01",4000,-6000,10000,0,"etkin"]] 
+07:52:04 y1 V0 Europe/Istanbul çıkış 0 · liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"etkin"]] Ocak yeniden [H, İ, ödenecek]: [4000,-6000,10000] liste sonra: [["2027-01",4000,-6000,10000,0,"etkin"]] 
+07:52:04 y1 V1 UTC çıkış 0 · liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"etkin"]] Ocak yeniden [H, İ, ödenecek]: [4000,-6000,10000] liste sonra: [["2027-01",4000,-6000,10000,0,"etkin"]] 
+07:52:05 y1 V1 Europe/Istanbul çıkış 0 · liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"etkin"]] Ocak yeniden [H, İ, ödenecek]: [4000,-6000,10000] liste sonra: [["2027-01",4000,-6000,10000,0,"etkin"]] 
+07:52:06 y1 V2 UTC çıkış 0 · liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"etkin"]] Ocak yeniden [H, İ, ödenecek]: [4000,-6000,10000] liste sonra: [["2027-01",4000,-6000,10000,0,"etkin"]] 
+07:52:06 y1 V2 Europe/Istanbul çıkış 0 · liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"etkin"]] Ocak yeniden [H, İ, ödenecek]: [4000,-6000,10000] liste sonra: [["2027-01",4000,-6000,10000,0,"etkin"]] 
+07:52:10 mutant a çıkış 1 · # pass 14 # fail 5  · ilk: not ok 1 - P2c — 2.5.2 ile devredilmiş dosya: açılış artığı yalnız 2.5.2'nin taşıdığı tutar (S-P2-ESKI-B = A, S-D4A8-2 = B) — KABUL TABLOSU   ---   duration_ms: 1390.701457   type: '
+07:52:13 mutant c çıkış 1 · # pass 10 # fail 9  · ilk: not ok 1 - P2c — 2.5.2 ile devredilmiş dosya: açılış artığı yalnız 2.5.2'nin taşıdığı tutar (S-P2-ESKI-B = A, S-D4A8-2 = B) — KABUL TABLOSU   ---   duration_ms: 1418.932199   type: '
+07:52:17 mutant d2 çıkış 1 · # pass 17 # fail 2  · ilk: not ok 1 - P2c — 2.5.2 ile devredilmiş dosya: açılış artığı yalnız 2.5.2'nin taşıdığı tutar (S-P2-ESKI-B = A, S-D4A8-2 = B) — KABUL TABLOSU   ---   duration_ms: 1384.887358   type: '
+07:52:22 kahin-defter çıkış 0 · [kanit] p2c-yk-kahin-defter: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 81a7084 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+08:10:31 surucu çıkış 1 · [kanit] p2c-yk-surucu: BAŞARISIZ (çıkış 1; 228 başarısız, 0 iptal) · çıkış 1 · 28378/29344 geçti, 228 başarısız, 0 iptal, 738 atlanan · commit 81a7084 +1 izlenmeyen · linux 6.18.44
+08:10:31 BİTTİ yük 2.48 2.47 2.24
