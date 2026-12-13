@@ -1,8 +1,8 @@
-# Cari kâhini bakımı 45 (kb1e) — rapor taslağı
+# Cari kâhini bakımı 45 (kb1e) — rapor
 
-ANA YANIT HAZIR: 80834b78f (03:58 UTC)
+ANA YANIT HAZIR: 80834b78f (03:58 UTC) — model / senaryolar 5161377bc'den beri DEĞİŞMEDİ
 
-SÜREN KOŞU: kb1e-tam-mutasyon-p1 … p4 (TZ=UTC, 04:00 UTC başladı; kanıt `docs/kanit/2026-12-13/kb1e-tam-mutasyon-p*`). Öz test BİTTİ: UTC 21576/21576 (çıkış 0, 03:47–03:57), İstanbul 21576/21576 (çıkış 0, 03:48–03:58) — `docs/kanit/2026-12-13/kb1e-oz-test-{utc,ist}.*` (bakım 44: 21560; +16 = iki senaryonun denetimleri + mutant 496).
+SÜREN KOŞU: yok (hepsi bitti). Öz test BİTTİ: UTC 21576/21576 (çıkış 0, 03:47–03:57), İstanbul 21576/21576 (çıkış 0, 03:48–03:58) — `docs/kanit/2026-12-13/kb1e-oz-test-{utc,ist}.*` (bakım 44: 21560; +16 = iki senaryonun denetimleri + mutant 496).
 
 ## Sonuç (kısa)
 - KS44-1 = A işlendi: sınıfı bitmiş (iade iptal edilmiş), yeniden açık kartın 'Tahsil Edilen'i = karttan alınan paranın TAMAMI. SUS kalktı.
@@ -63,3 +63,81 @@ Kanıt: `docs/kanit/2026-12-13/kb1e-eski-kirmizi-{utc,ist}.*`.
 
 ## Komşu listesi (ders 10 / 60 — `git grep`, koşan ana oturum)
 `package.json` `test:kahin-cari` (kos.mjs), `test/bagimsiz/cari/kos.mjs`, `test/bagimsiz/SENARYO-DILI.md`, `test/bagimsiz/defter/KARARLAR.md` (yalnız ad geçiyor), uretici.py (değişmedi). Programın testleri kâhini çağırmıyor (git grep: test/ altında başka eşleşme yok).
+
+## G3 (taban 8d7e09aef — bakım 44)
+- 240 elle senaryo + rastgele kümeler × 5 kip = 1200 koşu. Farklı senaryo 2 (yalnız 2.5.0 kipinde).
+- SINIF: DEĞER 0 · ÇIKAN 2 · DÖNEN 0 · ETİKET 8 · BELİRSİZ+ 0 · BELİRSİZ− 2 · ÇÖKÜŞ 0.
+- ÇIKAN: k44-01 `k1:kart:KP1:odenen` → 70000; k45-01 `k1:kart:KQ1:odenen` → 70000 (yeni senaryo, eski modelde SUS). BELİRSİZ−: iki senaryoda 'KS44-1' satırı.
+- ETİKET 8: k44-01 / k45-01'in Kalan + üç taksit Ödenen etiketine S154 B notu eklendi (değer aynı; ayrı betikle tek tek doğrulandı).
+- Girdinin maddesinin alanı DIŞINDA BEKLENMEYEN fark: **0**. Kanıt `docs/kanit/2026-12-13/kb1e-g3.*` (araç döküm aracı — kanit özeti 'BELİRSİZ (özet satırı tanınmadı)', bakım 44'teki gibi).
+
+## TAM mutasyon (yalnız TZ=UTC, 4 parça)
+| Parça | Sonuç | Süre |
+|---|---|---|
+| p1 | 113/113 yakalandı | ~80 sn |
+| p2 | 113/113 | ~80 sn |
+| p3 | 113/113 (496 burada — k44-01 [2.5.0]) | ~80 sn |
+| p4 | 112/112 | ~80 sn |
+Toplam 451/451; tamamlayıcı tarama (her elle senaryo × beş kip) yalnız ilk geçişte yakalanmayana koşar — yakalanmayan 0 olduğu için boş. **YAŞAYAN: 0.** Kanıt `docs/kanit/2026-12-13/kb1e-tam-mutasyon-p{1..4}.*`.
+
+## Ders 58 kaynak tarayan testler
+`node --test` lisans-servisi-izolasyonu, platform-tasinabilirlik, yazim-duzeni, ci-kapi-listesi, kanit-araci → 73/73 GEÇTİ (`docs/kanit/2026-12-13/kb1e-ders58-kaynak-tarayan.*`). CI LİSTESİ: yeni uçtan uca dosyası yok — eklenecek bir şey yok.
+
+## KULLANICIYA SORULMALI
+Yok. Kararın söylemediği alt durum bulunmadı (S101 kolu Y44-1'den AYNEN; sınıf yeniden başlarsa Y44-1, kart sonra kapanırsa S154 B — üçü de aynı sayı).
+
+## BAŞ MİMAR KARARI GEREKİYOR
+Yok.
+
+## SONRAKİ SÜRÜME
+- Rastgele üreticiye kilitli iadeli sınıf + 'Fazlasını Avans Yaz' + iade iptali kurgusu (bakım 44'ün maddesi AYNEN; girdi §3 bu bakımda dokunulmaz).
+- G3 döküm aracının ETİKET farklarını adıyla dökmesi (bugün yalnız sayıyor).
+
+## DOĞRULANMADI
+Yok.
+
+## DENENMEYEN
+- Yeniden açık hâlin S101 kolu (tahsilat yazılırken kart avansla ödenmiş sayılan kısım taşıyor) elle senaryoda kurulmadı (kural Y44-1'den AYNEN).
+- Kartın başka yolla yeniden açılması (ör. tahsilat silme) kurulmadı. Kilit kaldırma yolu bu kurguda kartı kapatır (k43-04 — değerle).
+- Rastgele üretici sınıfı kurmuyor (girdi §3). Muhasebe kâhini okunmadı. Devirli dosya kapsam dışı.
+- Kâhin ↔ program karşılaştırması (`npm run test:kahin-cari`) ANA OTURUMUN.
+
+## Commit listesi (8d7e09aef..)
+- 781ff64cf KARARLAR §57 yorum (koddan önce)
+- 5161377bc model + mutant 496 + k44-01 / k45-01 + kb1e araçları
+- b5ea9a98e Kanıt: yeni mutant + eski kâhin kırmızısı (iki TZ)
+- 04f5a439e rapor taslağı
+- 80834b78f Kanıt: öz test iki TZ
+- ebdd661e6 rapor: ANA YANIT HAZIR
+- e75d23f3d Kanıt: G3
+- 3022888d7 rapor: SÜREN KOŞU
+- 92c9baa1f Kanıt: TAM mutasyon 4 parça
+- f99750c2f KARARLAR §57 kod sırasında netleşen + DENENMEYEN / BİLİNEN SINIRLAR
+- 1eebf11e3 Kanıt: ders 58
+- (bu rapor commit'i)
+
+## Ana oturumun yeniden koşacağı komutlar (depo kökünden)
+```
+# eski kopya (benzersiz klasör, diskte)
+mkdir -p <ESKI> && git archive 8d7e09aef test/bagimsiz/cari | tar -x -C <ESKI>
+# öz test, iki TZ
+TZ=UTC node tools/kanit.mjs kos kb1e-oz-test-utc -- python3 -I -B test/bagimsiz/cari/oz-test.py
+TZ=Europe/Istanbul node tools/kanit.mjs kos kb1e-oz-test-ist -- python3 -I -B test/bagimsiz/cari/oz-test.py
+# yeni mutant (496) + 494 / 495, iki TZ
+TZ=UTC python3 -I -B docs/kanit/2026-12-13/kb1e-yeni-mutant.py test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar 496 494 495
+# eski kâhin kırmızısı, iki TZ (2 senaryo)
+TZ=UTC python3 -I -B docs/kanit/2026-12-13/kb1e-eski-kirmizi.py <ESKI>/test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar/k44-01-c5c-ks43-2-iade-iptal-baska-acik-borc.json test/bagimsiz/cari/senaryolar/k45-01-c5c-ks44-1-iade-iptal-kart-disi-pay-avans-karta-doner.json
+# G3
+TZ=UTC python3 -I -B docs/kanit/2026-12-13/kb1e-g3.py <ESKI>/test/bagimsiz/cari/model.py test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar test/bagimsiz/cari/uretici.py
+# TAM mutasyon, 4 parça (yalnız UTC)
+for i in 1 2 3 4; do TZ=UTC python3 -I -B docs/kanit/2026-12-13/kb1e-tam-mutasyon.py test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar test/bagimsiz/cari/uretici.py $i 4; done
+```
+
+## Okunan dosyalar (ders 5 beyanı)
+- Okundu: CLAUDE.md (oturumla yüklendi), `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` (ilk 80 satır — tamamı), girdi `kb1e-kararlar.md` (tamamı); `test/bagimsiz/cari/KARARLAR.md` (başlıklar, §55, §56 tamamı); `model.py` (KS44-1 / k42cap / S154 B / S101 'onceden' / sınıf tanımı / mutant listesi çevresi); `oz-test.py` (başı, mutant döngüsü); senaryolar k44-01, k43-02, k43-04 (adımlar); kendi araçlarım `docs/kanit/2026-12-12/kb1d-{yeni-mutant,eski-kirmizi,g3,tam-mutasyon}.py` (baş kısımları) ve kb1d kanıt JSON'larının komut / süre alanları; `/root/destek-ortam/yuk-kilit.sh`.
+- `git grep -l` ile yalnız dosya ADLARI listelendi (komşu listesi) — içerik okunmadı.
+- Koşuldu ama okunmadı: `tools/kanit.mjs`, ders 58'in beş program testi.
+- OKUNMADI: server/, client/, bulut/, packaging/, tools/ kaynakları, programın testleri, e2e, mutabakat, güvenilirlik, fixtures, öbür kâhinler (muhasebe dahil), YAPIM-ASAMASI.json, BILINEN.json, kos.mjs, iş listeleri, docs/devir altında girdi ve bu rapor dışında hiçbir dosya, bakım 44 raporu. Kural kayması: YOK.
+
+## Ortam
+Yük en çok ~4,2 (1 dk, G3 sırasında; başka süreçlerle) / 4 çekirdek; bellek boş ~14 GB; disk boş 13 GB. Geçici klasör `/root/destek-ortam/kb1e/tmp` ve eski kopya `/root/destek-ortam/kb1e/eski` iş bitince TAM yoluyla silindi.
