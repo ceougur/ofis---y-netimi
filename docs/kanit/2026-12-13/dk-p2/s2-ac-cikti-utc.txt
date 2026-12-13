@@ -1,0 +1,21 @@
+KOK /root/destek-ortam/dk-p2/v252 KIP V2 mahsuplar [20000,4000,[-6000,10000]]
+2.5.2 devir run: devir-2026-d6deb676 vat_openings: [["191","2025-12",8000],["191","2026-12",-6000],["360","",-24000]]
+kopya: /root/destek-ortam/dk-p2/s2/V2
+=== V1 yeni UTC
+vat_openings: [["191","2025-12",1000],["191","2026-12",-6000],["360","",-24000]]
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"DEGISTI"]]
+mizan önce: {"m191":1000,"m190":0,"m360":-34000,"m391":0}
+KDV Özeti Ocak önce [devreden, ödenecek, sonraki] + notlar: {"devreden_odenecek_sonraki":["0,00 TL","90,00 TL","0,00 TL"],"notes":[],"notlar":null}
+Ocak ön izleme [H, İ, taşınan, ödenecek] + uyarı: [[4000,-5000,-5000,9000],["Önceki ayların mahsubundan sonra girilen, indirilecek KDV'yi azaltan kayıtlar (50,00 TL) bu ayın İndirilecek KDV'sinden düşüldü."]]
+Ocak yeniden [H, İ, ödenecek]: [4000,-5000,9000]
+liste sonra: [["2027-01",4000,-5000,9000,0,"etkin"]]
+mizan sonra: {"m191":0,"m190":0,"m360":-33000,"m391":0}
+=== V2 yeni UTC
+vat_openings: [["191","2025-12",8000],["191","2026-12",-6000],["360","",-24000]]
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"DEGISTI"]]
+mizan önce: {"m191":8000,"m190":0,"m360":-34000,"m391":0}
+KDV Özeti Ocak önce [devreden, ödenecek, sonraki] + notlar: {"devreden_odenecek_sonraki":["0,00 TL","40,00 TL","0,00 TL"],"notes":[],"notlar":null}
+Ocak ön izleme [H, İ, taşınan, ödenecek] + uyarı: [[4000,0,0,4000],[]]
+Ocak yeniden [H, İ, ödenecek]: [4000,0,4000]
+liste sonra: [["2027-01",4000,0,4000,0,"etkin"]]
+mizan sonra: {"m191":2000,"m190":0,"m360":-28000,"m391":0}
