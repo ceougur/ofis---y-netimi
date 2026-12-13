@@ -705,11 +705,14 @@ export function kdvMahsupSonrasiAylar({ months, active = [], K = "", lock = "", 
   if (!decPending) for (const item of older) add(item.month, item.minor, { ...(decOffset ? { yenidenMahsup: [decOffset] } : { yenidenMahsup: [], aralikYok: december }), oncekiYil: true, ...(item.two ? { ikiYilOnce: true } : {}) });
   return out.sort((a, b) => (a.ay < b.ay ? -1 : a.ay > b.ay ? 1 : 0));
 }
-const changeText = (label, before, after) => (before === after ? "" : `${label} ${tlText(before)} iken ${tlText(after)} oldu (${tlText(Math.abs(after - before))} ${after > before ? "arttı" : "azaldı"})`);
+// 2.5.3 P2c (madde 2; DEVİR NEDEN DURDU): eksi tutar "-60,00 TL" biçiminde yazılmaz — "eksi 60,00 TL" (İndirilecek KDV, önceki ayların düşülen azalışı ayın kendi İ'sinden büyükse eksidir).
+const signedText = minor => (Number(minor) < 0 ? `eksi ${tlText(-Number(minor))}` : tlText(minor));
+const changeText = (label, before, after) => (before === after ? "" : `${label} ${signedText(before)} iken ${signedText(after)} oldu (${tlText(Math.abs(after - before))} ${after > before ? "arttı" : "azaldı"})`);
 
 // 2.5.3 P2 (S-KDVB-1 = A, KB2-1 = A, KB2-5 = A, S-O1K-1 = A): azalış satırlarının Neden'i — liste ve ön izleme aynı yürüyüşü okur (lib/vat-carry.mjs).
 const AZALIS_NEDEN = "İndirilecek KDV'yi azaltan fark yalnız aynı yılın sonraki mahsubunda düşülür, yeni yılın mahsubuna geçmez";
-const ONCEKI_YIL_NEDEN = "Geçen yılın mahsubundan sonra girilen azalışı yalnız bu yılın Aralık mahsubu ayrı satırla düşer";
+// 2.5.3 P2c (DÜŞÜK-3; DEVİR NEDEN DURDU): göreli yıl adı ("geçen yıl / bu yıl") yerine yıl sayısı — ileti yeni yılda okunur ("geçen yıl" devredilen yıl sanılıyordu).
+const onceKiYilNeden = (fromYear, december) => `${fromYear} yılının mahsubundan sonra girilen azalışı yalnız ${monthText(december)} mahsubu ayrı satırla düşer`;
 // 2.5.3 P2b (KB2-2 = A, S-K2DUS-1 = A): iki yıl ve daha önceki yılların artığı — kilitli ara yıla dokunulmaz.
 const IKI_YIL_NEDEN = "Önceki yılların mahsubundan sonra girilen azalışı yalnız devredilen yılın Aralık mahsubu ayrı satırla düşer; aradaki yılların mahsuplarına dokunulmaz";
 /**
@@ -728,11 +731,17 @@ export function kdvMahsupSonrasiIletisi(rows = [], { onceki = false } = {}) {
     const parts = [changeText("Hesaplanan KDV", row.eskiHesaplananMinor, row.hesaplananMinor), changeText("İndirilecek KDV", row.eskiIndirilecekMinor, row.indirilecekMinor)].filter(Boolean);
     if (row.azalis) {
       const target = redoOf(row).length ? listText(redoOf(row).map(monthText)) : row.aralikYok ? monthText(row.aralikYok) : "";
-      const where2 = row.oncekiYil ? (row.aralikYok ? `; ${target} mahsubu yapılmadığı için düşülmedi` : `; ${target} mahsubu bu kayıttan önce yapıldığı için düşülmedi`) : target && target !== monthText(row.ay) ? `; ${target} mahsubunda düşülür` : "";
+      // 2.5.3 P2c (DÜŞÜK-3): Aralık DIŞI kendi yıl azalışında neden düşülmediği de yazılır (yeniden yapılacak mahsup azalıştan ÖNCE yapıldı — sonra yapılsaydı yürüyüş düşmüş olurdu).
+      const where2 = row.oncekiYil ? (row.aralikYok ? `; ${target} mahsubu yapılmadığı için düşülmedi` : `; ${target} mahsubu bu kayıttan önce yapıldığı için düşülmedi`) : target && target !== monthText(row.ay) ? `; ${target} mahsubu bu kayıttan önce yapıldığı için düşülmedi, yeniden mahsupta düşülür` : "";
       // 2.5.3 P2b (KB2-2 = A): iki yıldan eski artık da kendi ayının satırında, azalışın ayı ve tutarıyla ('ya da önceki aylara' genel cümlesi kalktı).
       return `${monthText(row.ay)} KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi)${parts.length ? `: ${parts.join(", ")}` : ""}${where2}`;
     }
-    return `${monthText(row.ay)} KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti${parts.length ? `: ${parts.join(", ")}` : ""}`;
+    // 2.5.3 P2c (madde 2; DEVİR NEDEN DURDU — 'kayıt girildi' yalnız kayıt girildiyse): ayın İndirilecek KDV'si önceki ayların mahsubundan sonra girilen azalışları da içerir (S4);
+    // önceki ayın azalışı geri gelince (ör. iptal edilen alış yeniden girildi) bu ayın İ'si bu aya kayıt girilmeden artar. Fişte ayın kendi payı saklanmadığından hangisi olduğu
+    // ayrılamaz → İndirilecek KDV değiştiyse cümle iki yolu da söyler; yalnız Hesaplanan KDV değiştiyse (391 taşınmaz) bugünkü gibi 'bu aya'.
+    const inputChanged = Number(row.eskiIndirilecekMinor) !== Number(row.indirilecekMinor);
+    const cause = inputChanged ? "bu aya ya da aynı yılın önceki aylarına KDV'li kayıt girildi ya da değişti (bu ayın İndirilecek KDV'si önceki ayların mahsubundan sonra girilen azalışları da içerir)" : "bu aya KDV'li kayıt girildi ya da değişti";
+    return `${monthText(row.ay)} KDV mahsubundan sonra ${cause}${parts.length ? `: ${parts.join(", ")}` : ""}`;
   };
   // Yeniden yapılacak mahsuplar: satırların yeniden mahsubu + K'nin olmayan Aralık mahsubu; en eskisinden sonraki BÜTÜN etkin mahsuplar da geri alınır (Geri Al yalnız en sonda açık).
   // Satırın yeniden mahsubu (redoOf): yenidenMahsup; yoksa (eski olgu) satırın kendi ayı; K'nin Aralık mahsubu yoksa boş.
@@ -754,7 +763,10 @@ export function kdvMahsupSonrasiIletisi(rows = [], { onceki = false } = {}) {
     steps.push(`${onceki && !redo.length ? "Düzeltmek isterseniz devirden önce " : ""}${listText(again.map(monthAccusative))} ${again.length > 1 ? "en eskiden başlayarak sırayla " : ""}${onlyNew ? "" : missing.length && again.length === 1 ? "" : "yeniden "}mahsup edin${note}`);
   }
   if (!onceki) steps.push(RESTART);
-  const reasons = [list.some(row => row.azalis && !row.oncekiYil) ? AZALIS_NEDEN : "", list.some(row => row.oncekiYil) ? (list.some(row => row.ikiYilOnce) ? IKI_YIL_NEDEN : ONCEKI_YIL_NEDEN) : ""].filter(Boolean);
+  // DÜŞÜK-3: K−1 artığının Neden'i yıl sayısıyla (azalışın yılı → K'nin Aralık'ı: yeniden yapılacak ya da yapılmamış Aralık mahsubu).
+  const prevRow = list.find(row => row.oncekiYil && !row.ikiYilOnce);
+  const prevDecember = prevRow ? (redoOf(prevRow)[0] || prevRow.aralikYok || `${Number(prevRow.ay.slice(0, 4)) + 1}-12`) : "";
+  const reasons = [list.some(row => row.azalis && !row.oncekiYil) ? AZALIS_NEDEN : "", list.some(row => row.oncekiYil) ? (list.some(row => row.ikiYilOnce) ? IKI_YIL_NEDEN : onceKiYilNeden(prevRow.ay.slice(0, 4), prevDecember)) : ""].filter(Boolean);
   return devirIletisi({
     kod: onceki ? "onceki-yil-kdv-mahsup-sonrasi" : "kdv-mahsup-sonrasi-degisti",
     seviye: onceki ? "uyarir" : "durdurur",

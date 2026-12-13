@@ -242,7 +242,8 @@ describe("son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1
     const row = (await previewOf(side.api)).durdurur.find(item => item.kod === KOD);
     assert.ok(row, "durdurmalı");
     // 2.5.3 P2 (S-O1K-1 = A, BM-253-P2-OKU (2) — 'reddin ay listesi azalışın ayıdır'): iki ay ayrı satır (önceki beklenti tek satır Aralık '100,00 TL azaldı').
-    assert.match(row.neOldu, /^Kasım 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt .*: İndirilecek KDV 40,00 TL iken 0,00 TL oldu \(40,00 TL azaldı\); Aralık 2026 mahsubunda düşülür; Aralık 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt .*: İndirilecek KDV 60,00 TL iken 0,00 TL oldu \(60,00 TL azaldı\)\.$/);
+    // 2.5.3 P2c (DÜŞÜK-3, DEVİR NEDEN DURDU): Aralık dışı azalışın nedeni yazılır (önceki beklenti '; Aralık 2026 mahsubunda düşülür').
+    assert.match(row.neOldu, /^Kasım 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt .*: İndirilecek KDV 40,00 TL iken 0,00 TL oldu \(40,00 TL azaldı\); Aralık 2026 mahsubu bu kayıttan önce yapıldığı için düşülmedi, yeniden mahsupta düşülür; Aralık 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt .*: İndirilecek KDV 60,00 TL iken 0,00 TL oldu \(60,00 TL azaldı\)\.$/);
     assert.deepEqual(row.ayrinti.map(item => item.ay), ["2026-11", "2026-12"]);
     assert.deepEqual(row.yenidenMahsupAylari, ["2026-12"]);
     const again = await adimlariIzle(side.api, row);

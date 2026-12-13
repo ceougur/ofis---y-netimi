@@ -165,3 +165,93 @@ describe("P2c — saf: açılış artığının ölçüsü (vatOpeningResidue) k
     assert.deepEqual(vatOpeningResidue([open("2026-12", -3000, "2027-01-01")]), [{ year: 2027, month: "2026-12", minor: -3000 }]);
   });
 });
+
+// MADDE 2 — İKİNCİ DEVİRİN CÜMLESİ / 'kayıt girildi' yalnız kayıt girildiyse (DEVİR NEDEN DURDU). Madde 1'den sonra V1'in ikinci devri durmaz (yukarıda). İndirilecek KDV'nin bu aya kayıt
+// girilmeden ARTTIĞI ret hâlâ mümkün: önceki ayın mahsuptan sonraki azalışı (iptal edilen Ekim alışı) Kasım mahsubunca düşülmüşken alış Ekim'e YENİDEN girilir → Ekim değişmemiş görünür,
+// Kasım'ın taşıması kalkar, Kasım'ın İ'si −20'den 0'a ÇIKAR — Kasım'a kayıt girilmedi. Beklenen cümle iki yolu da söyler; eksi tutar 'eksi 20,00 TL' (P2b kodunda '-20,00 TL' ve 'bu aya
+// KDV'li kayıt girildi' → kırmızı). Adımlar (Kasım Geri Al → yeniden mahsup) izlenince Kasım ödenecek 200 (H 200, İ 0), ikinci ön izleme temiz.
+const RESTART = "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın.";
+describe("P2c — madde 2: İndirilecek KDV bu aya kayıt girilmeden arttığında ileti gerçeği söyler", () => {
+  it("Ekim alışı Ekim mahsubundan sonra iptal → Kasım mahsubu −20 taşır → alış Ekim'e yeniden girilir: ret Kasım 2026, 'bu aya ya da aynı yılın önceki aylarına', 'eksi 20,00 TL iken 0,00 TL'", async () => {
+    const side = await boot({ now: { time: "2026-10-10T10:00:00+03:00", fixed: true }, env: ENV });
+    sides.push(side);
+    const api = side.api;
+    const at = day => side.server.clock.set(`${day}T10:00:00+03:00`);
+    const pay = { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2027-03-31" };
+    let n = 0;
+    const inv = async (kind, accountId, issueDate, price, name) => (await must(name, api.post("/api/workspace/invoices", { kind, accountId, number: kind === "purchase" ? `A-${(n += 1)}` : undefined, issueDate, lines: [{ name, qty: 1, unitPrice: price, discountRate: 0, vatRate: 20 }], payment: pay, force: true }))).id;
+    const M = (await must("m", api.post("/api/workspace/accounts", { name: "Müşteri", type: "customer" }))).id;
+    const T = (await must("t", api.post("/api/workspace/accounts", { name: "Tedarikçi", type: "supplier" }))).id;
+    await inv("sale", M, "2026-10-10", 400, "Ekim satış");
+    at("2026-10-11");
+    const alis = await inv("purchase", T, "2026-10-11", 100, "Ekim alış");
+    at("2026-11-01");
+    assert.equal((await offset(api, "2026-10")).payableMinor, 6000);
+    at("2026-11-02");
+    await must("Ekim alışı iptal", api.del(`/api/workspace/invoices/${alis}?reason=hata&force=1&cashForce=1`));
+    at("2026-11-10");
+    await inv("sale", M, "2026-11-10", 1000, "Kasım satış");
+    at("2026-12-01");
+    const kasim = await offset(api, "2026-11");
+    assert.deepEqual([kasim.inMinor, kasim.payableMinor], [-2000, 22000], "ön koşul: Kasım Ekim'in 20 TL azalışını düştü");
+    at("2026-12-02");
+    await inv("purchase", T, "2026-10-11", 100, "Ekim alış (yeniden girildi)");
+    at("2027-02-05");
+    const stale = (await activeOffsets(api)).filter(row => row.stale).map(row => row.month);
+    assert.deepEqual(stale, ["2026-11"], "Kasım 'Mahsuptan Sonra Değişti' (Ekim değil)");
+    const view = await devirOnIzleme(api, "2026-12-31");
+    const kdv = view.durdurur.filter(row => /kdv/.test(row.kod));
+    assert.deepEqual(kdv.map(row => [row.kod, row.ayrinti.map(item => item.ay)]), [["kdv-mahsup-sonrasi-degisti", ["2026-11"]]]);
+    assert.equal(kdv[0].neOldu, "Kasım 2026 KDV mahsubundan sonra bu aya ya da aynı yılın önceki aylarına KDV'li kayıt girildi ya da değişti (bu ayın İndirilecek KDV'si önceki ayların mahsubundan sonra girilen azalışları da içerir): İndirilecek KDV eksi 20,00 TL iken 0,00 TL oldu (20,00 TL arttı).");
+    assert.deepEqual(kdv[0].neYapmali, ["Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Kasım 2026 satırında Geri Al'ı seçin.", "Kasım 2026'yı yeniden mahsup edin.", RESTART]);
+    await reverse(api, "2026-11");
+    const again = await offset(api, "2026-11");
+    assert.deepEqual([again.outMinor, again.inMinor, again.payableMinor], [20000, 0, 20000], "Kasım yeniden: 200");
+    assert.deepEqual((await devirOnIzleme(api, "2026-12-31")).durdurur.filter(row => /kdv/.test(row.kod)), [], "adımlardan sonra KDV nedeni kalmaz");
+  });
+});
+
+// MADDE 3 — DÜŞÜK-3 (DEVİR NEDEN DURDU) + girdi §5'in DEĞİŞMEYEN cümleleri (bekçi). Satırlar ön denetimin (kdvMahsupSonrasiAylar) ürettiği biçimde; cümleler gerçek programın
+// çıktısından (dk-p2, girdi §5 AYNEN) — değişen ikisi önce → sonra raporda.
+describe("P2c — madde 3: iletinin yıl sayısı ve Aralık dışı azalışın nedeni; değişmeyen cümleler (girdi §5)", () => {
+  const row = extra => ({ eskiHesaplananMinor: 0, hesaplananMinor: 0, kilitli: false, sonrakiMahsuplar: [], azalis: true, ...extra });
+  it("K−1 artığı (Aralık 2026 mahsuplu): Neden yıl sayısıyla — '2025 yılının … yalnız Aralık 2026 mahsubu …'", async () => {
+    const pf = await import("../server/lib/devir/preflight.mjs");
+    const ileti = pf.kdvMahsupSonrasiIletisi([row({ ay: "2025-12", eskiIndirilecekMinor: 1000, indirilecekMinor: 0, yenidenMahsup: ["2026-12"], oncekiYil: true, tutarMinor: 1000 })]);
+    assert.equal(ileti.neden, "2025 yılının mahsubundan sonra girilen azalışı yalnız Aralık 2026 mahsubu ayrı satırla düşer. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.");
+  });
+  it("K−1 artığı, Aralık 2026 hareketsiz ve mahsupsuz (girdi §5 aralikyok): neOldu ve adımlar AYNEN; Neden yıl sayısıyla", async () => {
+    const pf = await import("../server/lib/devir/preflight.mjs");
+    const ileti = pf.kdvMahsupSonrasiIletisi([row({ ay: "2025-12", eskiIndirilecekMinor: 1000, indirilecekMinor: 0, yenidenMahsup: [], aralikYok: "2026-12", oncekiYil: true, tutarMinor: 1000 })]);
+    assert.equal(ileti.neOldu, "Aralık 2025 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 10,00 TL iken 0,00 TL oldu (10,00 TL azaldı); Aralık 2026 mahsubu yapılmadığı için düşülmedi.");
+    assert.match(ileti.neden, /^2025 yılının mahsubundan sonra girilen azalışı yalnız Aralık 2026 mahsubu ayrı satırla düşer\. /);
+    assert.deepEqual(ileti.neYapmali, ["Aralık 2026'yı mahsup edin (Aralık 2026 ayında KDV hareketi olmasa da mahsup yapılabilir).", RESTART]);
+  });
+  it("kendi yıl, Aralık DIŞI azalış (girdi §5 ekim): neOldu nedeni söyler ('… mahsubu bu kayıttan önce yapıldığı için düşülmedi, yeniden mahsupta düşülür'); Neden ve adımlar AYNEN", async () => {
+    const pf = await import("../server/lib/devir/preflight.mjs");
+    const ileti = pf.kdvMahsupSonrasiIletisi([row({ ay: "2026-10", eskiHesaplananMinor: 8000, hesaplananMinor: 8000, eskiIndirilecekMinor: 2000, indirilecekMinor: 0, yenidenMahsup: ["2026-12"], tutarMinor: 2000 })]);
+    assert.equal(ileti.neOldu, "Ekim 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 20,00 TL iken 0,00 TL oldu (20,00 TL azaldı); Aralık 2026 mahsubu bu kayıttan önce yapıldığı için düşülmedi, yeniden mahsupta düşülür.");
+    assert.equal(ileti.neden, "İndirilecek KDV'yi azaltan fark yalnız aynı yılın sonraki mahsubunda düşülür, yeni yılın mahsubuna geçmez. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.");
+    assert.deepEqual(ileti.neYapmali, ["Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin.", "Aralık 2026'yı yeniden mahsup edin.", RESTART]);
+  });
+  it("iki ayda azalış + sonraki ay mahsuplu (girdi §5 s5): adımlar AYNEN; kilitli Aralık (girdi §5 kilit): kilit adımı AYNEN", async () => {
+    const pf = await import("../server/lib/devir/preflight.mjs");
+    const s5 = pf.kdvMahsupSonrasiIletisi([
+      row({ ay: "2026-10", eskiIndirilecekMinor: 2000, indirilecekMinor: 0, yenidenMahsup: ["2026-12"], sonrakiMahsuplar: ["2026-11", "2026-12", "2027-01"], tutarMinor: 2000 }),
+      row({ ay: "2026-12", eskiIndirilecekMinor: 6000, indirilecekMinor: 0, yenidenMahsup: ["2026-12"], sonrakiMahsuplar: ["2027-01"], tutarMinor: 6000 }),
+    ]);
+    assert.deepEqual(s5.neYapmali, [
+      "Sonraki ayın mahsubu yapılmış (Ocak 2027); Geri Al yalnız en son mahsupta açıktır, önce bu mahsubu geri alın.",
+      "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin.",
+      "Aralık 2026'yı ve Ocak 2027'yi en eskiden başlayarak sırayla yeniden mahsup edin.",
+      RESTART,
+    ]);
+    const kilit = pf.kdvMahsupSonrasiIletisi([row({ ay: "2026-10", eskiIndirilecekMinor: 2000, indirilecekMinor: 0, yenidenMahsup: ["2026-12"], kilitli: true, tutarMinor: 2000 })]);
+    assert.equal(kilit.neYapmali[0], "Aralık 2026 Dönem Kilidi içinde; önce Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.11.2026 yazıp Kilitle'yi seçin (kilit geriye alınır).");
+  });
+  it("yalnız Hesaplanan KDV değiştiyse cümle bugünkü gibi 'bu aya KDV'li kayıt girildi ya da değişti'; artı tutar eksi yazılmaz", async () => {
+    const pf = await import("../server/lib/devir/preflight.mjs");
+    const ileti = pf.kdvMahsupSonrasiIletisi([{ ay: "2026-12", eskiHesaplananMinor: 10000, hesaplananMinor: 12000, eskiIndirilecekMinor: 0, indirilecekMinor: 0, kilitli: false, sonrakiMahsuplar: [], yenidenMahsup: ["2026-12"] }]);
+    assert.equal(ileti.neOldu, "Aralık 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: Hesaplanan KDV 100,00 TL iken 120,00 TL oldu (20,00 TL arttı).");
+  });
+});

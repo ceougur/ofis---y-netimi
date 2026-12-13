@@ -273,7 +273,8 @@ describe("P2 — önceki yılın (K−1) artığı yalnız K'nin Aralık mahsubu
       const { side, api, kasim, aralik } = await kur200("s200");
       assert.deepEqual([kasim.payableMinor, aralik.payableMinor], [16000, 4000]);
       const row = await d1(api, { aylar: ["2025-12"], tutar: "Aralık 2025 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 10,00 TL iken 0,00 TL oldu (10,00 TL azaldı); Aralık 2026 mahsubu bu kayıttan önce yapıldığı için düşülmedi", yeniden: ["2026-12"] });
-      assert.match(row.neden, /Geçen yılın mahsubundan sonra girilen azalışı yalnız bu yılın Aralık mahsubu ayrı satırla düşer/);
+      // 2.5.3 P2c (DÜŞÜK-3): göreli yıl adı yerine yıl sayısı (önceki beklenti 'Geçen yılın mahsubundan … yalnız bu yılın Aralık mahsubu …').
+      assert.match(row.neden, /^2025 yılının mahsubundan sonra girilen azalışı yalnız Aralık 2026 mahsubu ayrı satırla düşer\. /);
       const written = await adimlariIzle(api, row);
       const dec = written["2026-12"];
       assert.deepEqual([dec.outMinor, dec.inMinor, dec.payableMinor], [10000, 5000, 5000], "Aralık 2026 yeniden: ödenecek 50");
