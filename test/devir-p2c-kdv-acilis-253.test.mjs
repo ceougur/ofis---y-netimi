@@ -154,7 +154,9 @@ describe("P2c — saf: açılış artığının ölçüsü (vatOpeningResidue) k
   it("önceki yılın mahsupsuz ayı, önceki yılın S4 çiftinden SONRA (çift önce kapanır, mahsupsuz artı sayılmaz)", () => {
     assert.deepEqual(vatOpeningResidue([open("2025-03", -500), open("2025-04", 500), open("2025-06", 3000), open("2026-12", -6000)]), [{ year: 2027, month: "2026-12", minor: -6000 }]);
   });
-  it("önceki yıl hücresi eksi ve sonrasında karşılayan artı yok (2.5.2'nin taşıdığı önceki yıl azalışı — devredilen yılda mahsup yokken): artığa girer (eskiden başlayarak dağıtılır)", () => {
+  // 2.5.3 P2d: beklenti DEĞİŞTİ — önceki yıl eksisi tek başına değil, eşlemeden sonra NET EKSİ kalan eski yıl BLOĞU olarak okunur (önceki mahsupsuz artıyla netleşir: 'artı önce, eksi sonra'
+  // artık doğurmaz — test/devir-p2d-kdv-acilis-253.test.mjs C1 / E1). Net eksi blok dalı kullanıcı kararı bekliyor (p2d raporu 'KULLANICIYA SORULMALI'); o dalda P2c'nin ölçüsü sürer.
+  it("önceki yıl bloğu NET EKSİ (tek eksi hücre, önce de sonra da karşılayan artı yok): karar bekleyen dal — P2c'nin ölçüsüyle artığa girer (eskiden başlayarak dağıtılır)", () => {
     assert.deepEqual(vatOpeningResidue([open("2025-12", -1000)]), [{ year: 2027, month: "2025-12", minor: -1000 }]);
   });
   it("devredilen yılda karşılanmamış artı (2.5.2'de mahsuptan sonra artmış ay) önceki gibi nete girer", () => {
