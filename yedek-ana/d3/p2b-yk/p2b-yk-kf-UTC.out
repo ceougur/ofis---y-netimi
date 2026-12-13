@@ -1,0 +1,81 @@
+TAP version 13
+# (node:4704) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4704) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4704) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4704) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4704) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P2b madde 4 — Kapatılacak Fatura bağı GÜNCEL kilitle (KB2-6 = B, S-K32-TEYIT = A; s160)
+    # Subtest: kilit 31.03 → 31.12 → 30.06'ya GERİ (bağın günü 15.05 güncel kilidin içinde): Açık Faturalar TF2 408,00; Gecikmiş C1 408,00 — P1b'YE (lib/obligation-queue.mjs bondLockOf); P1b'ye kadar KIRMIZI
+    not ok 1 - kilit 31.03 → 31.12 → 30.06'ya GERİ (bağın günü 15.05 güncel kilidin içinde): Açık Faturalar TF2 408,00; Gecikmiş C1 408,00 — P1b'YE (lib/obligation-queue.mjs bondLockOf); P1b'ye kadar KIRMIZI
+      ---
+      duration_ms: 1133.947508
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/p2b-yk/test/kf-guncel-kilit-253.p1b-bekliyor.mjs:58:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   gecikmis: 28000,
+        +   tf2: 28000
+        -   gecikmis: 40800,
+        -   tf2: 40800
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        tf2: 40800
+        gecikmis: 40800
+      actual:
+        tf2: 28000
+        gecikmis: 28000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/p2b-yk/test/kf-guncel-kilit-253.p1b-bekliyor.mjs:59:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:4704) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4704) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit geri alınmadan (yalnız 31.03 + 31.12): TF2 280,00; Gecikmiş 280,00 (bağ 31.03 kilidiyle — bugünkü gibi)
+    ok 2 - kilit geri alınmadan (yalnız 31.03 + 31.12): TF2 280,00; Gecikmiş 280,00 (bağ 31.03 kilidiyle — bugünkü gibi)
+      ---
+      duration_ms: 910.50874
+      type: 'test'
+      ...
+    1..2
+not ok 1 - P2b madde 4 — Kapatılacak Fatura bağı GÜNCEL kilitle (KB2-6 = B, S-K32-TEYIT = A; s160)
+  ---
+  duration_ms: 2045.693923
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/p2b-yk/test/kf-guncel-kilit-253.p1b-bekliyor.mjs:57:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2453.892849
+
+[kanit] başarısız testler (1):
+  ✖ P2b madde 4 — Kapatılacak Fatura bağı GÜNCEL kilitle (KB2-6 = B, S-K32-TEYIT = A; s160) › kilit 31.03 → 31.12 → 30.06'ya GERİ (bağın günü 15.05 güncel kilidin içinde): Açık Faturalar TF2 408,00; Gecikmiş C1 408,00 — P1b'YE (lib/obligation-queue.mjs bondLockOf); P1b'ye kadar KIRMIZI [test/kf-guncel-kilit-253.p1b-bekliyor.mjs:58:3] — Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )
+
+[kanit] p2b-yk-kf-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 5323a7d +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5

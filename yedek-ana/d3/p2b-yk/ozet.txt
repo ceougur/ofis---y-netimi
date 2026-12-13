@@ -1,0 +1,12 @@
+04:44:04 BAŞLA yük 0.57 0.93 1.85
+04:44:39 p2b-yk-yeni-UTC TZ=UTC çıkış 0 · [kanit] p2b-yk-yeni-UTC: GEÇTİ · çıkış 0 · 25/25 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5323a7d +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+04:44:44 p2b-yk-eski-UTC TZ=UTC çıkış 1 · [kanit] başarısız testler (10):
+04:45:15 p2b-yk-yeni-Istanbul TZ=Europe/Istanbul çıkış 0 · [kanit] p2b-yk-yeni-Istanbul: GEÇTİ · çıkış 0 · 25/25 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5323a7d +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+04:45:19 p2b-yk-eski-Istanbul TZ=Europe/Istanbul çıkış 1 · [kanit] başarısız testler (10):
+04:45:22 p2b-yk-kf-UTC TZ=UTC çıkış 1 · [kanit] başarısız testler (1):
+04:45:29 mutant a çıkış 1 · # pass 6 # fail 7  · ilk: not ok 1 - P2b — K−2 azalışı (KB2-2 = A, S-K2DUS-1 = A): KABUL TABLOSU   ---   duration_ms: 6712.695522   type: 'suite' 
+04:45:44 mutant b çıkış 1 · # pass 9 # fail 4  · ilk: not ok 1 - P2b — K−2 azalışı (KB2-2 = A, S-K2DUS-1 = A): KABUL TABLOSU   ---   duration_ms: 13467.333979   type: 'suite' 
+04:46:01 mutant e çıkış 1 · # pass 11 # fail 2  · ilk: not ok 5 - P2b madde 3 — kalemsiz iadede KDV dahil tutarın bölünmesi (KB2-4 = A: matrah önce yuvarlanır, KDV = toplam − matrah)   ---   duration_ms: 550.583993   type: 'suite' 
+04:46:06 kahin-defter çıkış 0 · [kanit] p2b-yk-kahin-defter: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5323a7d +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+05:03:21 surucu çıkış 1 · [kanit] p2b-yk-surucu: BAŞARISIZ (çıkış 1; 228 başarısız, 0 iptal) · çıkış 1 · 28378/29344 geçti, 228 başarısız, 0 iptal, 738 atlanan · commit 5323a7d +1 izlenmeyen · linux 6.18.44
+05:03:21 BİTTİ yük 2.29 2.31 2.18
