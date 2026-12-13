@@ -1,0 +1,393 @@
+TAP version 13
+# (node:13316) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P2 — KABUL TABLOSU: yeni yılın mahsubu devredilen yılın azalışını karşılamaz, taşımaz
+    # Subtest: X = 80 (s198a1): d1 RET ['2026-12'] '60,00 TL azaldı'; liste Aralık 2026 ve Ocak 2027 'Mahsuptan Sonra Değişti'; dört adım (Aralık 100, Ocak 0 / devreden 40) → d2 GEÇER; yeni yılda 360 −300, 190 +40, 191 0 — devirsiz eş aynı
+    not ok 1 - X = 80 (s198a1): d1 RET ['2026-12'] '60,00 TL azaldı'; liste Aralık 2026 ve Ocak 2027 'Mahsuptan Sonra Değişti'; dört adım (Aralık 100, Ocak 0 / devreden 40) → d2 GEÇER; yeni yılda 360 −300, 190 +40, 191 0 — devirsiz eş aynı
+      ---
+      duration_ms: 730.590838
+      type: 'test'
+      location: '/root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:156:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        durdurur []
+        + actual - expected
+        
+        + []
+        - [
+        -   'kdv-mahsup-sonrasi-degisti'
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'kdv-mahsup-sonrasi-degisti'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        d1 (file:///root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:137:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:161:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: X = 20 (s198a2): d1 RET ['2026-12'] '60,00 TL azaldı' (2.5.2: '40,00 TL azaldı' — B 243); dört adımdan sonra Ocak 20; 360 −320, 190 0, 191 0 — devirsiz eş aynı
+    not ok 2 - X = 20 (s198a2): d1 RET ['2026-12'] '60,00 TL azaldı' (2.5.2: '40,00 TL azaldı' — B 243); dört adımdan sonra Ocak 20; 360 −320, 190 0, 191 0 — devirsiz eş aynı
+      ---
+      duration_ms: 592.078329
+      type: 'test'
+      location: '/root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:185:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /İndirilecek KDV 60,00 TL iken 0,00 TL oldu \(60,00 TL azaldı\)/. Input:
+        
+        "Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 20,00 TL oldu (40,00 TL azaldı)."
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: "Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 20,00 TL oldu (40,00 TL azaldı)."
+      operator: 'match'
+      stack: |-
+        d1 (file:///root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:140:21)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:189:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y = 0 (s199b1) ve Y = 20: Ocak mahsubu Aralık'ın 60'ını DÜŞMEZ (ödenecek 40; 2.5.2'de 100); d1 RET ['2026-12'], d1 anında 191 −60 / 360 −280; dört adım (Aralık 100, Ocak 40) → d2; 360 −340, 191 0; Y = 20 → Ocak 20, 360 −320 — devirli = devirsiz
+    not ok 3 - Y = 0 (s199b1) ve Y = 20: Ocak mahsubu Aralık'ın 60'ını DÜŞMEZ (ödenecek 40; 2.5.2'de 100); d1 RET ['2026-12'], d1 anında 191 −60 / 360 −280; dört adım (Aralık 100, Ocak 40) → d2; 360 −340, 191 0; Y = 20 → Ocak 20, 360 −320 — devirli = devirsiz
+      ---
+      duration_ms: 344.011984
+      type: 'test'
+      location: '/root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:204:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        KB2-1 = A: Ocak 40
+        
+        10000 !== 4000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 4000
+      actual: 10000
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:208:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:13316) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13316) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: ADIMSIZ DEVİRSİZ (KB2-1 = A; Y verisi, adımlar YAPILMADAN): Ocak 40 kalır, 191 −60 açık; listede Aralık 2026 'Mahsuptan Sonra Değişti'
+    not ok 4 - ADIMSIZ DEVİRSİZ (KB2-1 = A; Y verisi, adımlar YAPILMADAN): Ocak 40 kalır, 191 −60 açık; listede Aralık 2026 'Mahsuptan Sonra Değişti'
+      ---
+      duration_ms: 631.847419
+      type: 'test'
+      location: '/root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:235:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        10000 !== 4000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 4000
+      actual: 10000
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:239:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 1 - P2 — KABUL TABLOSU: yeni yılın mahsubu devredilen yılın azalışını karşılamaz, taşımaz
+  ---
+  duration_ms: 2299.530441
+  type: 'suite'
+  location: '/root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:155:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: P2 — önceki yılın (K−1) artığı yalnız K'nin Aralık mahsubunda, ayrı satırla (KB2-5 = A, S-O1K-1 = A)
+    # Subtest: s200: d1 RET ['2025-12'] '10,00 TL azaldı'; Aralık 2026 yeniden: H 100, İ 60 + AYRI satır (B 191 10, dönem 2025-12) → ödenecek 50; d2 GEÇER, bilgi yok; açılışta dönem etiketli 191 YOK, 360 −220 — devirsiz eş aynı
+    not ok 1 - s200: d1 RET ['2025-12'] '10,00 TL azaldı'; Aralık 2026 yeniden: H 100, İ 60 + AYRI satır (B 191 10, dönem 2025-12) → ödenecek 50; d2 GEÇER, bilgi yok; açılışta dönem etiketli 191 YOK, 360 −220 — devirsiz eş aynı
+      ---
+      duration_ms: 590.879897
+      type: 'test'
+      location: '/root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:270:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        reddin ay listesi = azalışın ayı
+        + actual - expected
+        
+          [
+        +   '2026-12'
+        -   '2025-12'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '2025-12'
+      actual:
+        0: '2026-12'
+      operator: 'deepStrictEqual'
+      stack: |-
+        d1 (file:///root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:139:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:275:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: s202e4: A00 iptali 2026 mahsuplarından ÖNCE — Kasım düşmez (160), Aralık ayrı satırla düşer (50); d1 GEÇER; açılış s200 ile aynı — devirsiz eş aynı
+    not ok 2 - s202e4: A00 iptali 2026 mahsuplarından ÖNCE — Kasım düşmez (160), Aralık ayrı satırla düşer (50); d1 GEÇER; açılış s200 ile aynı — devirsiz eş aynı
+      ---
+      duration_ms: 384.536597
+      type: 'test'
+      location: '/root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:296:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Aralık DIŞI mahsup önceki yılın artığını düşmez
+        
+        17000 !== 16000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 16000
+      actual: 17000
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:300:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:13316) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13316) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13316) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13316) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: BEKÇİ (BM-253-P2-OKU (7)): K−1'de YIL İÇİNDE düşülmüş azalış (Kasım 2025 alışı Kasım mahsubundan sonra iptal, Aralık 2025 mahsubu düştü) sonraki devri DURDURMAZ — devirli ve devirsiz
+    ok 3 - BEKÇİ (BM-253-P2-OKU (7)): K−1'de YIL İÇİNDE düşülmüş azalış (Kasım 2025 alışı Kasım mahsubundan sonra iptal, Aralık 2025 mahsubu düştü) sonraki devri DURDURMAZ — devirli ve devirsiz
+      ---
+      duration_ms: 2968.420207
+      type: 'test'
+      ...
+    1..3
+not ok 2 - P2 — önceki yılın (K−1) artığı yalnız K'nin Aralık mahsubunda, ayrı satırla (KB2-5 = A, S-O1K-1 = A)
+  ---
+  duration_ms: 3944.295468
+  type: 'suite'
+  location: '/root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:269:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: P2 — ESKİ VERİ (a): 2.5.2'nin taşıdığı Ocak mahsubu
+    # Subtest: 2.5.2 verisi → ön izleme DURUR ['2026-12']; adımlar izlenince Aralık 100, Ocak 40; devir; yeni yılda 360 −340, 191 0
+    not ok 1 - 2.5.2 verisi → ön izleme DURUR ['2026-12']; adımlar izlenince Aralık 100, Ocak 40; devir; yeni yılda 360 −340, 191 0
+      ---
+      duration_ms: 288.926477
+      type: 'test'
+      location: '/root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:357:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        durdurur []
+        + actual - expected
+        
+        + []
+        - [
+        -   'kdv-mahsup-sonrasi-degisti'
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'kdv-mahsup-sonrasi-degisti'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        d1 (file:///root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:137:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:368:17)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 3 - P2 — ESKİ VERİ (a): 2.5.2'nin taşıdığı Ocak mahsubu
+  ---
+  duration_ms: 289.175419
+  type: 'suite'
+  location: '/root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:356:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: P2 — saf: B 242 (tek satırda iki değişim), B 245 (sonraki ayın artışı karşılamaz), B 244 (Devri Yenile adımları)
+    # Subtest: B 242: aynı ayda Hesaplanan değişimi + düşülmemiş İndirilecek azalışı → TEK satır, iletide ikisi de
+    not ok 1 - B 242: aynı ayda Hesaplanan değişimi + düşülmemiş İndirilecek azalışı → TEK satır, iletide ikisi de
+      ---
+      duration_ms: 1.003934
+      type: 'test'
+      location: '/root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:382:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+              '2026-12',
+              10000,
+              12000,
+              6000,
+              0,
+        +     undefined,
+        +     undefined
+        -     true,
+        -     6000
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: '2026-12'
+          1: 10000
+          2: 12000
+          3: 6000
+          4: 0
+          5: true
+          6: 6000
+      actual:
+        0:
+          0: '2026-12'
+          1: 10000
+          2: 12000
+          3: 6000
+          4: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:385:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B 245: Aralık azalışı (60) Aralık ve Ocak mahsuplarından SONRA; Ocak'ın KENDİ mahsubundan sonraki artışı (20 ya da 80) azalışı KARŞILAMAZ — satır Aralık, tutar 60
+    not ok 2 - B 245: Aralık azalışı (60) Aralık ve Ocak mahsuplarından SONRA; Ocak'ın KENDİ mahsubundan sonraki artışı (20 ya da 80) azalışı KARŞILAMAZ — satır Aralık, tutar 60
+      ---
+      duration_ms: 0.630414
+      type: 'test'
+      location: '/root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:391:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Ocak artışı 2000
+        + actual - expected
+        
+          [
+            [
+              '2026-12',
+        +     2000,
+        -     0,
+              true,
+        +     undefined,
+        +     undefined,
+        -     6000,
+              [
+        -       '2026-12'
+        -     ],
+        -     [
+                '2027-01'
+              ]
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: '2026-12'
+          1: 0
+          2: true
+          3: 6000
+          4:
+            0: '2026-12'
+          5:
+            0: '2027-01'
+      actual:
+        0:
+          0: '2026-12'
+          1: 2000
+          2: true
+          5:
+            0: '2027-01'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:395:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B 244: Devri Yenile'de 'ne yapmalı' oturumun diliyle — '… sonra devri yeniden başlatın' ve '… Ön İzleme'yi yeniden başlatın' → '… Bitir'e yeniden basın'; başka biçimler AYNEN
+    not ok 3 - B 244: Devri Yenile'de 'ne yapmalı' oturumun diliyle — '… sonra devri yeniden başlatın' ve '… Ön İzleme'yi yeniden başlatın' → '… Bitir'e yeniden basın'; başka biçimler AYNEN
+      ---
+      duration_ms: 0.484743
+      type: 'test'
+      location: '/root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:399:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Kasım 2026'yı mahsup edin, sonra devri yeniden başlatın
+        + actual - expected
+        
+        + "Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Kasım 2026'yı mahsup edin, sonra devri yeniden başlatın"
+        - "Düzeltme oturumunda Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Kasım 2026'yı mahsup edin, sonra Bitir'e yeniden basın"
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: "Düzeltme oturumunda Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Kasım 2026'yı mahsup edin, sonra Bitir'e yeniden basın"
+      actual: "Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Kasım 2026'yı mahsup edin, sonra devri yeniden başlatın"
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:410:65)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 4 - P2 — saf: B 242 (tek satırda iki değişim), B 245 (sonraki ayın artışı karşılamaz), B 244 (Devri Yenile adımları)
+  ---
+  duration_ms: 2.329805
+  type: 'suite'
+  location: '/root/destek-ortam/p2/eski-d3e/test/devir-p2-kdv-yil-siniri-253.test.mjs:379:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..4
+# tests 11
+# suites 4
+# pass 1
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7002.200209

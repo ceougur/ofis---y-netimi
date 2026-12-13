@@ -1,0 +1,14 @@
+ server/lib/devir/preflight.mjs | 1 +
+ 1 file changed, 1 insertion(+)
+diff --git a/server/lib/devir/preflight.mjs b/server/lib/devir/preflight.mjs
+index 2bd46b4a4..e7c49bb30 100644
+--- a/server/lib/devir/preflight.mjs
++++ b/server/lib/devir/preflight.mjs
+@@ -681,6 +681,7 @@ export function kdvMahsupSonrasiAylar({ months, active = [], K = "", lock = "" }
+   const upToK = valid.filter(item => monthLastDay(item.month) <= K);
+   const last = upToK.at(-1);
+   const left = walk.leftover(year, { until: K });
++  { let cover = valid.filter(item => monthLastDay(item.month) > K).reduce((sum, item) => sum + Math.max(0, walk.steps.get(item.month)?.delta || 0), 0); for (const item of left.own) { const take = Math.min(cover, -item.minor); item.minor += take; cover -= take; } left.own = left.own.filter(item => item.minor < 0); } // MUTANT a: 2.5.2 karşılama terimi (K sonrası mahsupların artı farkı K'nin azalışını karşılar)
+   const offsetMonths = new Set(valid.map(item => item.month));
+   const busyUnoffset = month => !offsetMonths.has(month) && Boolean(of(month).out || of(month).input);
+   const unoffsetBetween = last ? [...months].some(([month]) => /^\d{4}-\d{2}$/.test(month) && month > last.month && monthLastDay(month) <= K && busyUnoffset(month)) : false;

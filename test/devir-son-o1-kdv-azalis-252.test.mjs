@@ -10,6 +10,9 @@
 //   'yalnız K'ye kadarki mahsuplar' (devirden önce yapılmış Ocak mahsubunu saymaz): (j) durdurur → kırmızı. 'önceki yıl azalışı da durdurur': (f) durdurur → kırmızı.
 //   'ileti arttı / tutar yanlış': (a) '60,00 TL azaldı', (d) '100,00 TL azaldı' (iki ayın toplamı — ay ay ayrı yazan kod 40 / 60 yazar), (i) '0,01 TL azaldı' → kırmızı.
 //   'eşik 1 TL / yuvarlama': (i) 0,01 TL → kırmızı. 'kilit adımı yok': (e) ilk adım kilit → kırmızı.
+// 2.5.3 P2 — DEĞİŞEN BEKLENTİLER (S-KDVB-1 = A / B 251, KB2-1 = A, KB2-5 = A, S-O1K-1 = A — BM-253-P2-OKU): satırın ayı AZALIŞIN ayı ('bu aya'); KDV Mahsup Fişi listesi yeniden yapılacak
+// Aralık'ı 'Mahsuptan Sonra Değişti' gösterir (B 241); adımsız devirsizde Ocak Aralık'ın azalışını DÜŞMEZ (Ocak 40, 191 −60); (d) iki ay ayrı satır; (f) önceki yılın artığı DURDURUR,
+// 'Aralık 2026'yı mahsup edin'; (j) devirden önce yapılmış Ocak mahsubu azalışı karşılamaz — DURUR. Her değişiklik satırında '2.5.3 P2' notu.
 import "./fixtures/surec-saati-sabah.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -105,7 +108,8 @@ async function kur(kip, { now = OCAK } = {}) {
 
 /** İletinin adımlarını YAZILDIĞI GİBİ izler (kilit → sonraki mahsupları geri al → ayı Geri Al → yeniden mahsup). Her adımın metni önce iddia edilir. */
 async function adimlariIzle(api, row) {
-  const ay = row.ayrinti.at(-1).ay;
+  // 2.5.3 P2: yeniden yapılacak mahsup iletinin yenidenMahsupAylari'ndan (satırın ayı azalışın ayıdır — önceki yılın azalışında Aralık 2026 yeniden yapılır).
+  const ay = row.yenidenMahsupAylari?.at(-1) || row.ayrinti.at(-1).ay;
   let i = 0;
   if (row.ayrinti.some(item => item.kilitli)) {
     assert.match(row.neYapmali[i], /Dönem Kilidi'nde Son Kapalı Gün \(Dahil\) alanına (\d{2})\.(\d{2})\.(\d{4}) yazıp Kilitle'yi seçin/);
@@ -113,7 +117,7 @@ async function adimlariIzle(api, row) {
     await must("kilit geri", api.put("/api/admin/period-lock", { lockedUntil: `${y}-${a}-${g}`, force: true }));
     i += 1;
   }
-  const later = row.ayrinti.flatMap(item => item.sonrakiMahsuplar || []).filter(month => month > ay);
+  const later = [...new Set(row.ayrinti.flatMap(item => item.sonrakiMahsuplar || []))].filter(month => month > ay);
   if (later.length) {
     assert.match(row.neYapmali[i], /Sonraki ay.* mahsubu yapılmış .*geri alın/);
     for (const month of [...new Set(later)].sort().reverse()) {
@@ -128,6 +132,8 @@ async function adimlariIzle(api, row) {
   i += 1;
   assert.match(row.neYapmali[i], /yeniden mahsup edin/);
   const again = await offset(api, ay);
+  // 2.5.3 P2 (B 215 D-2): geri alınan sonraki aylar da sırayla yeniden mahsup edilir (adım metninde adıyla).
+  for (const month of [...new Set(later)].sort()) await offset(api, month);
   i += 1;
   assert.equal(row.neYapmali[i], RESTART);
   return again;
@@ -164,21 +170,22 @@ async function devirli(side, m, { now = OCAK, ocakVar = false } = {}) {
 }
 
 describe("son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A)", () => {
-  it("(a) Aralık alışı mahsuptan sonra iptal: DURDURUR ('60,00 TL azaldı'); adımlar izlenince Aralık 100, devir; yeni yılda 191 = 0, Ocak 40, 360 −340 — devirsiz eş aynı adımlarla aynı, adımsız S4 Ocak 100", async () => {
+  it("(a) Aralık alışı mahsuptan sonra iptal: DURDURUR ('60,00 TL azaldı'); adımlar izlenince Aralık 100, devir; yeni yılda 191 = 0, Ocak 40, 360 −340 — devirsiz eş aynı adımlarla aynı, adımsız Ocak 40 / 191 −60 (2.5.3 P2, KB2-1 = A)", async () => {
     const { side, m } = await kur("ind-azalis");
     const view = await previewOf(side.api);
     assert.deepEqual(kdvKodlari(view.durdurur), [KOD], `durdurur ${JSON.stringify(view.durdurur.map(row => row.kod))}`);
     const row = view.durdurur.find(item => item.kod === KOD);
     assert.equal(row.seviye, "durdurur");
     assert.equal(row.baslik, "Mahsuptan Sonra Değişen KDV Ayı Var");
-    assert.equal(row.neOldu, "Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 0,00 TL oldu (60,00 TL azaldı).");
-    assert.match(row.neden, /^İndirilecek KDV'yi azaltan fark KDV Mahsup Fişi listesinde 'Mahsuptan Sonra Değişti' olarak görünmez, bir sonraki mahsupta düşülür; .* fark düşülmeden yeni yıla geçer\. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor\.$/);
+    // 2.5.3 P2 (S-O1K-1 = A: ileti azalışın AYINI söyler): 'bu aya ya da önceki aylara' → 'bu aya'; Neden yıl sınırını söyler (KB2-1 = A).
+    assert.equal(row.neOldu, "Aralık 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 0,00 TL oldu (60,00 TL azaldı).");
+    assert.match(row.neden, /^İndirilecek KDV'yi azaltan fark yalnız aynı yılın sonraki mahsubunda düşülür, yeni yılın mahsubuna geçmez\. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor\.$/);
     assert.deepEqual(row.neYapmali, ["Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin.", "Aralık 2026'yı yeniden mahsup edin.", RESTART]);
     assert.deepEqual(row.ayrinti.map(item => [item.ay, item.eskiIndirilecekMinor, item.indirilecekMinor, item.azalis]), [["2026-12", 6000, 0, true]]);
     assert.deepEqual(iletiDenetimi(row), []);
     assert.doesNotMatch(JSON.stringify(row), /arttı/);
-    // KDV Mahsup Fişi listesi DEĞİŞMEZ (S4): Aralık 'Mahsuptan Sonra Değişti' görünmez.
-    assert.equal((await activeOffsets(side.api)).find(item => item.month === "2026-12").stale, false);
+    // 2.5.3 P2 — B 241: KDV Mahsup Fişi listesi yeniden yapılacak Aralık'ı 'Mahsuptan Sonra Değişti' gösterir (önceki beklenti: görünmez — S4 düzeni).
+    assert.equal((await activeOffsets(side.api)).find(item => item.month === "2026-12").stale, true);
     await assert.rejects(devirliKur(side, { K, now: OCAK }), /"code":"on-denetim"/, "durdurmalı");
     const again = await adimlariIzle(side.api, row);
     assert.equal(again.payableMinor, 10000, "Aralık yeniden mahsubu: ödenecek 100,00");
@@ -186,7 +193,8 @@ describe("son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1
     const d = await devirli(side, m);
     assert.deepEqual(d, { kdv191: [], ocakOdenecek: 4000, m191: 0, m360: -34000 });
     assert.deepEqual(await devirsizEs("ind-azalis", { adimli: true }), { ocakOdenecek: 4000, m191: 0, m360: -34000 }, "devirsiz eş, aynı adımlarla");
-    assert.deepEqual(await devirsizEs("ind-azalis"), { ocakOdenecek: 10000, m191: 0, m360: -34000 }, "devirsiz eş, adımsız (S4: Ocak 100)");
+    // 2.5.3 P2 (KB2-1 = A): adımsız devirsizde Ocak Aralık'ın azalışını DÜŞMEZ — Ocak 40, 191 −60 açık, 360 −280 (önceki beklenti S4 yıl aşan taşımasıyla Ocak 100, 191 0, 360 −340).
+    assert.deepEqual(await devirsizEs("ind-azalis"), { ocakOdenecek: 4000, m191: -6000, m360: -28000 }, "devirsiz eş, adımsız (KB2-1 = A: Ocak 40)");
   });
 
   it("(b) dört yön: Hesaplanan artışı / azalışı, İndirilecek artışı / azalışı — dördü de DURDURUR (tabanda azalış kolu durdurmuyordu)", async () => {
@@ -229,12 +237,14 @@ describe("son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1
     assert.deepEqual(d, { kdv191: [["2026-11", -4000], ["2026-12", 4000]], ocakOdenecek: 4000, m191: 0, m360: -28000 });
   });
 
-  it("(d) iki ayda azalış (Kasım ve Aralık alışları Aralık mahsubundan SONRA iptal): tutar iki ayın toplamı 100,00; adımlar yürür; Aralık 140, yeni yılda 191 = 0, 360 −340 — devirsiz eş aynı", async () => {
+  it("(d) iki ayda azalış (Kasım ve Aralık alışları Aralık mahsubundan SONRA iptal): iki ay ayrı satır (Kasım 40, Aralık 60 — 2.5.3 P2); adımlar yürür; Aralık 140, yeni yılda 191 = 0, 360 −340 — devirsiz eş aynı", async () => {
     const { side, m } = await kur("iki-ay");
     const row = (await previewOf(side.api)).durdurur.find(item => item.kod === KOD);
     assert.ok(row, "durdurmalı");
-    assert.match(row.neOldu, /^Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt .*: İndirilecek KDV 60,00 TL iken -40,00 TL oldu \(100,00 TL azaldı\)\.$/);
-    assert.deepEqual(row.ayrinti.map(item => item.ay), ["2026-12"]);
+    // 2.5.3 P2 (S-O1K-1 = A, BM-253-P2-OKU (2) — 'reddin ay listesi azalışın ayıdır'): iki ay ayrı satır (önceki beklenti tek satır Aralık '100,00 TL azaldı').
+    assert.match(row.neOldu, /^Kasım 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt .*: İndirilecek KDV 40,00 TL iken 0,00 TL oldu \(40,00 TL azaldı\); Aralık 2026 mahsubunda düşülür; Aralık 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt .*: İndirilecek KDV 60,00 TL iken 0,00 TL oldu \(60,00 TL azaldı\)\.$/);
+    assert.deepEqual(row.ayrinti.map(item => item.ay), ["2026-11", "2026-12"]);
+    assert.deepEqual(row.yenidenMahsupAylari, ["2026-12"]);
     const again = await adimlariIzle(side.api, row);
     assert.equal(again.payableMinor, 14000, "Aralık yeniden: 100 − (0 − 40) = 140");
     assert.deepEqual(kdvKodlari((await previewOf(side.api)).durdurur), []);
@@ -255,15 +265,20 @@ describe("son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1
     assert.deepEqual(await devirli(side, m), { kdv191: [], ocakOdenecek: 4000, m191: 0, m360: -34000 });
   });
 
-  it("(f) önceki yılın ayının azalışı (2025 Aralık mahsubundan sonra 2025 alışı iptal; 2026'da KDV yok): UYARIR ('10,00 TL azaldı'), durdurmaz, devir yapılır", async () => {
+  // 2.5.3 P2 (S-O1K-1 = A + KB2-5 = A — önceki beklenti UYARIR idi): önceki yılın mahsuplu ayındaki düşülmemiş azalış DURDURUR; K'nin Aralık mahsubu yok → 'Aralık 2026'yı mahsup edin'
+  // (Aralık'ta KDV hareketi olmasa da yapılabilir); Aralık 2026 mahsubu artığı ayrı satırla düşer (ödenecek 10) → devir yapılır.
+  it("(f) önceki yılın ayının azalışı (2025 Aralık mahsubundan sonra 2025 alışı iptal; 2026'da KDV yok): DURDURUR ('10,00 TL azaldı'; 2.5.3 P2), 'Aralık 2026'yı mahsup edin' → devir yapılır", async () => {
     const { side } = await kur("onceki-yalniz");
     const view = await previewOf(side.api);
-    assert.deepEqual(kdvKodlari(view.durdurur), []);
-    const warn = view.uyarir.find(item => item.kod === ONCEKI);
-    assert.ok(warn, `uyarır ${JSON.stringify(view.uyarir.map(item => item.kod))}`);
-    assert.equal(warn.seviye, "uyarir");
-    assert.match(warn.neOldu, /^Aralık 2025 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt .*: İndirilecek KDV 10,00 TL iken 0,00 TL oldu \(10,00 TL azaldı\)\.$/);
-    assert.deepEqual(iletiDenetimi(warn), []);
+    assert.deepEqual(kdvKodlari(view.durdurur), [KOD]);
+    assert.deepEqual(kdvKodlari(view.uyarir), []);
+    const row = view.durdurur.find(item => item.kod === KOD);
+    assert.match(row.neOldu, /^Aralık 2025 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt .*: İndirilecek KDV 10,00 TL iken 0,00 TL oldu \(10,00 TL azaldı\); Aralık 2026 mahsubu yapılmadığı için düşülmedi\.$/);
+    assert.deepEqual(row.neYapmali, ["Aralık 2026'yı mahsup edin (Aralık 2026 ayında KDV hareketi olmasa da mahsup yapılabilir).", RESTART]);
+    assert.deepEqual(iletiDenetimi(row), []);
+    const dec = await offset(side.api, "2026-12");
+    assert.deepEqual([dec.inMinor, dec.payableMinor], [-1000, 1000], "Aralık 2026 (hareketsiz): önceki yılın 10 TL'si ayrı satırla → ödenecek 10");
+    assert.deepEqual(kdvKodlari((await previewOf(side.api)).durdurur), []);
     const d = await devirliKur(side, { K, now: OCAK });
     sides.push(d);
     roots.push(d.root);
@@ -275,13 +290,17 @@ describe("son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1
     const view = await previewOf(side.api);
     const row = view.durdurur.find(item => item.kod === KOD);
     assert.ok(row, `durdurur ${JSON.stringify(view.durdurur.map(item => item.kod))}`);
-    assert.match(row.neOldu, /^Aralık 2026 .*: İndirilecek KDV 60,00 TL iken 50,00 TL oldu \(10,00 TL azaldı\)\.$/);
+    // 2.5.3 P2 (S-O1K-1 = A): satır azalışın ayı (Aralık 2025), tutar 10; yeniden yapılacak Aralık 2026 (önceki beklenti: 'Aralık 2026 … 60,00 TL iken 50,00 TL').
+    assert.match(row.neOldu, /^Aralık 2025 .*: İndirilecek KDV 10,00 TL iken 0,00 TL oldu \(10,00 TL azaldı\); Aralık 2026 mahsubu bu kayıttan önce yapıldığı için düşülmedi\.$/);
+    assert.deepEqual(row.ayrinti.map(item => item.ay), ["2025-12"]);
+    assert.deepEqual(row.yenidenMahsupAylari, ["2026-12"]);
     // Adımlar izlenince (elle): Aralık 2026 yeniden mahsup — İ 60 − 10 (2025 azalışı S4 ile) = 50 → ödenecek 100 − 50 = 50; devir; Ocak 40; Şubat sonu 191 = 0,
     // 360 = −(2025 Aralık 10 + Kasım 200 + Aralık 50 + Ocak 40) = −300 — devirsiz eş aynı adımlarla aynı (B seçeneği devirli 191 −10, 360 −290 bırakırdı).
     const again = await adimlariIzle(side.api, row);
     assert.equal(again.payableMinor, 5000);
     const sonuc = await devirli(side, m);
-    assert.equal(sonuc.kdv191.reduce((sum, [, minor]) => sum + minor, 0), 0, `191 açılışları net 0: ${JSON.stringify(sonuc.kdv191)}`);
+    // 2.5.3 P2 (KB2-5 = A): Aralık 2026 fişinin ayrı satırı dönem 2025-12 → açılışta dönem etiketli 191 artığı YOK (önceki: 2025-12 −10 / 2026-12 +10, net 0).
+    assert.deepEqual(sonuc.kdv191, [], `191 açılışları: ${JSON.stringify(sonuc.kdv191)}`);
     assert.deepEqual([sonuc.ocakOdenecek, sonuc.m191, sonuc.m360], [4000, 0, -30000]);
     const es = await devirsizEs("onceki-K", { adimli: true });
     assert.deepEqual([es.ocakOdenecek, es.m191, es.m360], [4000, 0, -30000], "devirsiz eş aynı adımlarla aynı");
@@ -294,13 +313,22 @@ describe("son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1
     assert.match(row.neOldu, /İndirilecek KDV 60,01 TL iken 60,00 TL oldu \(0,01 TL azaldı\)\.$/);
   });
 
-  it("(j) devirden ÖNCE Ocak mahsubu yapılmış (azalış Ocak mahsubunda düşüldü): DURMAZ; devirli = devirsiz (Ocak 100, 191 0, 360 −340)", async () => {
+  // 2.5.3 P2 — B 251 (S-KDVB-1 = A, KB2-1 = A; önceki beklenti: DURMAZ, Ocak 100, devirli 191 @ 2026-12 −60): Ocak mahsubu Aralık'ın azalışını düşmez (Ocak 40) → devir DURUR;
+  // adımlar (Ocak Geri Al → Aralık Geri Al → Aralık yeniden 100 → Ocak yeniden 40) → devirli = devirsiz (Ocak 40, 191 0, 360 −340).
+  it("(j) devirden ÖNCE Ocak mahsubu yapılmış: Ocak 40 (azalışı düşmez); DURUR; dört adım → devirli = devirsiz (Ocak 40, 191 0, 360 −340)", async () => {
     const { side, m } = await kur("ocak-once", { now: SUBAT });
-    const view = await previewOf(side.api);
-    assert.deepEqual(kdvKodlari(view.durdurur), []);
-    const want = { ocakOdenecek: 10000, m191: 0, m360: -34000 };
-    assert.deepEqual(await devirli(side, m, { now: SUBAT, ocakVar: true }), { kdv191: [["2026-12", -6000]], ...want });
-    assert.deepEqual(await devirsizEs("ocak-once", { now: SUBAT, ocakVar: true }), want);
+    assert.equal((await activeOffsets(side.api)).find(item => item.month === "2027-01").payableMinor, 4000);
+    const row = (await previewOf(side.api)).durdurur.find(item => item.kod === KOD);
+    assert.ok(row, "durdurmalı");
+    assert.deepEqual(row.ayrinti.map(item => item.ay), ["2026-12"]);
+    assert.match(row.neYapmali[0], /^Sonraki ayın mahsubu yapılmış \(Ocak 2027\)/);
+    assert.equal(row.neYapmali[2], "Aralık 2026'yı ve Ocak 2027'yi en eskiden başlayarak sırayla yeniden mahsup edin.");
+    const again = await adimlariIzle(side.api, row);
+    assert.equal(again.payableMinor, 10000);
+    assert.deepEqual(kdvKodlari((await previewOf(side.api)).durdurur), []);
+    const want = { ocakOdenecek: 4000, m191: 0, m360: -34000 };
+    assert.deepEqual(await devirli(side, m, { now: SUBAT, ocakVar: true }), { kdv191: [], ...want });
+    assert.deepEqual(await devirsizEs("ocak-once", { adimli: true, now: SUBAT, ocakVar: true }), want);
   });
 });
 
@@ -344,7 +372,8 @@ describe("son-o1 (g) — 2.5.1'in gerçek koduyla üretilmiş veri: mahsuptan so
     const view = await previewOf(side.api);
     assert.deepEqual(kdvKodlari(view.durdurur), [KOD], JSON.stringify(view.durdurur).slice(0, 900));
     const row = view.durdurur.find(item => item.kod === KOD);
-    assert.equal(row.neOldu, "Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 0,00 TL oldu (60,00 TL azaldı).");
+    // 2.5.3 P2 (S-O1K-1 = A): 'bu aya' (önceki: 'bu aya ya da önceki aylara').
+    assert.equal(row.neOldu, "Aralık 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 0,00 TL oldu (60,00 TL azaldı).");
     assert.deepEqual(iletiDenetimi(row), [], row.metin);
     const again = await adimlariIzle(side.api, row);
     assert.equal(again.payableMinor, 10000, "Aralık yeniden: 100 ödenecek");

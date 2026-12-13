@@ -1,0 +1,32 @@
+{
+  "ad": "p2-yil-utc",
+  "komut": "node --test --test-reporter=tap test/c7b-kdv-donemi-250.test.mjs test/kdv-ozeti-karma-251.test.mjs test/kdv-ozeti-kayitsiz-atlama-252.test.mjs test/kdv-ozeti-kayitsiz-ay-251.test.mjs test/kdv-ozeti-mahsup-sonrasi-251.test.mjs test/kdv-ozeti-s4-guncel-degil-251.test.mjs test/kdv-ozeti-uyusmazlik-yonu-251.test.mjs",
+  "commit": "1370a102ba6a8e50d055fb5600404e110be86694",
+  "dal": "worktree-agent-a5a356539fad27834",
+  "kirli": 10,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T10:22:05.510Z",
+  "sure_sn": 18.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 68,
+    "gecen": 68,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p2/kanit/2026-12-12/p2-yil-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5a356539fad27834",
+  "ham_cikti_sha256": "ff9b7dd8cb1d37708be7fe743b0992c424b7228e2f5303c2539e8bdfb64c6452",
+  "ham_cikti_bayt": 40147
+}

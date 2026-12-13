@@ -1,0 +1,15 @@
+ server/routes/tax.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/server/routes/tax.mjs b/server/routes/tax.mjs
+index ec46620ac..725461ba5 100644
+--- a/server/routes/tax.mjs
++++ b/server/routes/tax.mjs
+@@ -576,7 +576,7 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
+     const redoMonths = new Set([...vatCarryWalk(month => table.of(month).input, active, { closingYear: Number(today().slice(0, 4)) - 1, busyMonths: months.filter(month => table.of(month).out || table.of(month).input) }).steps].filter(([, step]) => step.redo).map(([month]) => month));
+     const settle = (month, step, offset) => {
+       const storedIn = Number(offset.inMinor);
+-      if (redoMonths.has(month)) return { ...shape(month, step), offsetState: "stale" };
++      // MUTANT h: yeniden yapılacak mahsup KDV Özeti'nde fişten (güncel değil sayılmaz)
+       if (step.input > storedIn || (step.out !== Number(offset.outMinor) && step.input === storedIn)) return { ...shape(month, step), offsetState: "stale" };
+       if (step.out !== Number(offset.outMinor)) {
+         // S-M1K-1 = A: İ fişten (azalan kısım sonraki mahsupta), 391 bugünkü kayıtlardan, devreden fişin (zincirdeki fişte = zincirin) devredeni.
