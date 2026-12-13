@@ -444,7 +444,8 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
     const doubtfulOpen = doubtfulApi()?.openByAccount ? doubtfulApi().openByAccount().byAccount : new Map();
     const held = id => roundMoney((doubtfulOpen.get(id)?.openMinor || 0) / 100);
     const live = accounts().list({ id: "", role: "admin" }, { status: "all" }).accounts.map(account => ({ id: account.id, name: account.name, balance: roundMoney(account.balance + (owed.get(account.id) || 0) - held(account.id)) }));
-    return reconcileReceivables(store, { accounts: live, items, day, skip })
+    // 2.5.3 P4a: bakiye açık şüpheliyi DÜŞER → devrin şüpheli parçaları kalem sayılmaz (doubtfulInBalance: false — bugünkü gibi yalnız gün dayanağı; lib/receivable-aging.mjs).
+    return reconcileReceivables(store, { accounts: live, items, day, skip, doubtfulInBalance: false })
       .unbilled.map(item => ({ date: item.date, direction: "in", amount: item.amount, source: "unbilled", label: "Faturasız Cari Alacağı", party: item.name, ref: { type: "account", id: item.accountId } }));
   }
   // Nakit akış başlangıcı (v2.1.0, K10; plan §8.9 ve karar 32): "Bugünkü Nakit ve Banka" = Nakit Kasa (bugüne kadar) + Gerçek Banka (Σ 102,

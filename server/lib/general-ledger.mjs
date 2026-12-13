@@ -523,7 +523,8 @@ export function journal(rows) {
     const control = CONTROL[row.accountType] || CONTROL.customer;
     const id = `account:${row.id}`;
     if (row.devir === 1 && row.source !== "cheque" && (row.kind === "debt" || row.kind === "credit")) {
-      const doubtfulOf = /^devir-\d{4}-supheli-(.+)$/.exec(String(row.id));
+      // 2.5.3 P4a (S-BRLD-2 = A): satır kalemlere bölünmüş olabilir (kimlik eki `:<sıra><k|f>` — lib/devir/plan.mjs DOUBTFUL_PIECE_LINE); kayıt kimliği ekten önceki kısım. Her parça nete girmez.
+      const doubtfulOf = /^devir-\d{4}-supheli-([^:]+)(?::\d+[kf])?$/.exec(String(row.id));
       if (doubtfulOf) {
         devirDoubtful.add(doubtfulOf[1]);
         continue;

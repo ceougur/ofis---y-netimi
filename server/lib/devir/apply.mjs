@@ -758,8 +758,15 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
       const note = `Devir: Şüpheli Alacak (Kayıt ${String(row.kayitTarihi || "").split("-").reverse().join(".")})`;
       // 2.5.2 birleşik tur D (4) — BM-KTB-R (a): vade = planın asıl günü (borcun devirsiz yaşlandırmadaki günü) — Alacak Yaşlandırma devir satırını vadesiyle okur (devirli = devirsiz);
       // şüpheli pay gecikmişe girmez (borç sırası şüpheliyi düşer), bakiye / defter değişmez. Eski plan (vade yok) eskisi gibi boş.
-      insertEntry.run(row.kimlik, row.cari, "debt", row.kalanMinor / 100, row.tarih || next, note, row.vade || "", "", 1, by, dayStart, runId, "");
-      written.cari += 1;
+      // 2.5.3 P4a (B 236 / B 228 — S-BRLD-2 = A, KULLANICI 11.12.2026 19:56 UTC F-4 = A): satır KALEMLERE BÖLÜNÜR — planın parçaları (lib/devir/plan.mjs doubtfulPieces: kalem başına
+      // pay, kalemin asıl günü Vade Tarihi'nde, kimlik `<kimlik>:<sıra><k|f>`); toplamı kaydın K'deki açık tutarı (devir_open_minor) — bakiye / defter DEĞİŞMEZ (defter kaydın açılışından,
+      // lib/general-ledger.mjs satırı nete katmaz). Birden çok parçada açıklamaya kalemin günü eklenir. Parçasız plan (eski biçim) eskisi gibi tek satır.
+      const pieces = Array.isArray(row.parcalar) && row.parcalar.length ? row.parcalar : [{ kimlik: row.kimlik, vade: row.vade || "", minor: row.kalanMinor }];
+      for (const piece of pieces) {
+        const text = pieces.length > 1 && piece.vade ? `${note.slice(0, -1)} · Kalem ${piece.vade.split("-").reverse().join(".")})` : note;
+        insertEntry.run(piece.kimlik, row.cari, "debt", piece.minor / 100, row.tarih || next, text, piece.vade || "", "", 1, by, dayStart, runId, "");
+        written.cari += 1;
+      }
     }
     written.supheli += 1;
   }

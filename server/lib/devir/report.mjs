@@ -307,7 +307,9 @@ export function devirReport(plan, preflight = null, { companyLabel = "", measure
   for (const [key, acc] of [...byState.entries()].sort(([a], [b]) => (a < b ? -1 : 1))) moduleRow("Çek / Senet", `${key} (${count(acc.adet)} Adet)`, acc.minor);
   for (const item of plan.newYear.stok) moduleRow(stockCode(item.kod), `${item.ad} — ${String(item.miktar).replace(".", ",")} ${item.birim}${item.eksi ? " (Eksi Stok)" : ""}`, item.degerMinor);
   for (const item of plan.newYear.vergi) moduleRow(item.hesap, `${accountName(item.hesap)}${item.donem ? ` — ${monthText(item.donem)}` : ""}`, item.minor);
-  for (const item of plan.newYear.supheli) moduleRow("Şüpheli Alacak", `${partyLabel(item.cari)} — Karşılık ${tl(item.karsilikMinor)}`, item.kalanMinor);
+  // 2.5.3 P4a (S-BRLD-2 = A): şüpheli devir satırı kalemlere bölündüyse kırılım adda ("Kalemler: <tutar> (<gün>), …" — yeni yılda yazılan parçalarla aynı); tutar sütunları ve toplam AYNEN.
+  const piecesText = item => ((item.parcalar || []).length > 1 ? ` — Kalemler: ${item.parcalar.map(piece => `${tl(piece.minor)}${piece.vade ? ` (${dayText(piece.vade)})` : ""}`).join(", ")}` : "");
+  for (const item of plan.newYear.supheli) moduleRow("Şüpheli Alacak", `${partyLabel(item.cari)} — Karşılık ${tl(item.karsilikMinor)}${piecesText(item)}`, item.kalanMinor);
   for (const item of plan.newYear.digerAltDefter || []) moduleRow(`${item.hesap}${item.alt ? ` · ${item.alt}` : ""}`, item.neden === "kayit-tahsilati" ? "Kayıt Tahsilatları (Carisiz)" : `${accountName(item.hesap)} (Carisiz)`, item.minor);
   // 3a. KTA-POS (S-KTAX-1 = A): "Bekleyen POS" bölümü — K'de bankaya geçmemiş, yeni yıla taşınan POS tahsilatları — POS başına brüt, K'ye kadar yazılan komisyon (yeni yılda ters satırla açılır; ödeme
   // kuruluşunda 0) ve bankaya geçecek net; valör aralığı adda. Alt TOPLAM üç satır. Ekran = PDF = Excel aynı satırlar. Taşınan kayıt yoksa bölüm YOK (öbür raporlar aynen).
