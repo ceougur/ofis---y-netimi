@@ -1,8 +1,8 @@
 # Cari kâhini bakımı 45 (kb1e) — rapor taslağı
 
-ANA YANIT HAZIR: (öz test iki TZ bitince yazılacak)
+ANA YANIT HAZIR: 80834b78f (03:58 UTC)
 
-SÜREN KOŞU: kb1e-oz-test-utc (03:47 UTC), kb1e-oz-test-ist (03:48 UTC) — kanıt `/root/destek-ortam/kb1e/kanit/2026-12-13/` → `docs/kanit/2026-12-13/kb1e-oz-test-*`
+SÜREN KOŞU: yok. Öz test BİTTİ: UTC 21576/21576 (çıkış 0, 03:47–03:57), İstanbul 21576/21576 (çıkış 0, 03:48–03:58) — `docs/kanit/2026-12-13/kb1e-oz-test-{utc,ist}.*` (bakım 44: 21560; +16 = iki senaryonun denetimleri + mutant 496).
 
 ## Sonuç (kısa)
 - KS44-1 = A işlendi: sınıfı bitmiş (iade iptal edilmiş), yeniden açık kartın 'Tahsil Edilen'i = karttan alınan paranın TAMAMI. SUS kalktı.
