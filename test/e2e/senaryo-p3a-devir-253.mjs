@@ -5,7 +5,7 @@
 //   B 223 / B 225: Devir Tamamlandı'da ve Geri Al penceresinde yedek okunur adla, TEK saatle.
 //   B 233: salt okunur arşivde ödeme / tahsilat hatırlatma bandı yok.
 //   B 221: Muhasebe kullanıcısı arşiv şeridinde 'Devir Raporu' bağlantısını görür, rapor 200 açılır; devir işlemleri 403.
-//   Ders 57: arşiv şeridindeki yeni 'Devir Raporu' bağlantısı komşusu 'Çalışma Yılına Dön' ile aynı yazı ailesi / punto / yükseklik / çerçeve (hesaplanmış stil).
+//   Ders 57 + UI11: arşiv şeridindeki 'Devir Raporu - PDF' dışa aktarım ailesinde (öbür PDF düğmeleriyle aynı yazı / köşe), komşusu 'Çalışma Yılına Dön' ile aynı yükseklik / hiza / çerçeve (hesaplanmış stil).
 // Sayılar API'den / veri tabanından (ders 3); sahte saat 05.01.2027 (ders 13); lisans servisi yok (ders 30); en üstteki pencere (ders 39).
 // DERS 59 — HANGİ YANLIŞ KOD BU TESTİ GEÇERDİ?
 //   - Nedeni yalnız Denetle sonuç kutusunda gösterip raporu ön denetimle bırakan kod (taban): rapor kutusunda 'Devir Denetimi Tutmadı' aranır, Özet satırında 'Yok' YOK beklenir.
@@ -259,11 +259,14 @@ try {
   const link = await arsiv.$("#hof-archive-bar [data-archive-devir-rapor]");
   ok(Boolean(link), "arşiv şeridi: 'Devir Raporu' bağlantısı");
   if (link) {
-    const style = sel => arsiv.$eval(sel, node => { const s = getComputedStyle(node); const r = node.getBoundingClientRect(); return { aile: s.fontFamily, punto: s.fontSize, kalinlik: s.fontWeight, yukseklik: Math.round(r.height), cerceve: `${s.borderTopWidth} ${s.borderTopStyle}`, radius: s.borderTopLeftRadius, ust: Math.round(r.top) }; });
+    const style = sel => arsiv.$eval(sel, node => { const s = getComputedStyle(node); const r = node.getBoundingClientRect(); return { sinif: node.className, metin: node.textContent.replace(/\s+/g, " ").trim(), aile: s.fontFamily, punto: s.fontSize, kalinlik: s.fontWeight, yukseklik: Math.round(r.height), cerceve: `${s.borderTopWidth} ${s.borderTopStyle}`, radius: s.borderTopLeftRadius, ust: Math.round(r.top) }; });
     const a = await style("#hof-archive-bar [data-archive-devir-rapor]");
     const b = await style("#hof-archive-bar [data-working-year]");
     console.log(`  [stil] Devir Raporu ${JSON.stringify(a)} | Çalışma Yılına Dön ${JSON.stringify(b)}`);
-    ok(a.aile === b.aile && a.punto === b.punto && a.kalinlik === b.kalinlik && Math.abs(a.yukseklik - b.yukseklik) <= 1 && a.cerceve === b.cerceve && a.radius === b.radius && Math.abs(a.ust - b.ust) <= 2, "ders 57: 'Devir Raporu' komşusuyla aynı görünür");
+    // UI11 (kullanıcı kararı 21.10.2026) + ders 57: belge çıktısı dışa aktarım ailesinde ("Devir Raporu - PDF"; ailenin yazısı, köşesi) — komşusuyla aynı yükseklik ve hizada.
+    ok(a.sinif.includes("hof-rep-out") && a.sinif.includes("is-pdf") && a.metin === "Devir Raporu - PDF" && Math.abs(a.yukseklik - b.yukseklik) <= 1 && Math.abs(a.ust - b.ust) <= 2 && a.cerceve === b.cerceve, "ders 57 / UI11: 'Devir Raporu - PDF' dışa aktarım ailesinde, komşusuyla aynı yükseklik / hiza / çerçeve");
+    const aile = await arsiv.evaluate(() => { const n = document.createElement("a"); n.className = "hof-rep-out is-pdf"; n.textContent = "PDF"; document.body.append(n); const s = getComputedStyle(n); const r = { aile: s.fontFamily, punto: s.fontSize, kalinlik: s.fontWeight, radius: s.borderTopLeftRadius }; n.remove(); return r; });
+    ok(a.aile === aile.aile && a.punto === aile.punto && a.kalinlik === aile.kalinlik && a.radius === aile.radius, `UI11: şeritteki düğme ailenin öbür PDF düğmeleriyle aynı yazı / köşe (${JSON.stringify(aile)})`);
     const href = await link.getAttribute("href");
     const pdf = await arsiv.evaluate(async url => (await fetch(url)).status, href);
     ok(pdf === 200, `şeritteki Devir Raporu açılır (${pdf})`);

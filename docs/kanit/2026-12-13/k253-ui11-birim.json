@@ -1,0 +1,32 @@
+{
+  "ad": "k253-ui11-birim",
+  "komut": "node --test test/disa-aktarim-dugmeleri.test.mjs test/yazim-duzeni.test.mjs",
+  "commit": "09193c481c5e5b7999b45054b3ad87c4eb58006e",
+  "dal": "claude/epic-thompson-w0lc2l",
+  "kirli": 3,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T03:23:26.281Z",
+  "sure_sn": 0.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 10,
+    "gecen": 10,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-13/k253-ui11-birim.log",
+  "klasor": "/home/user/ofis---y-netimi",
+  "ham_cikti_sha256": "2425e7b921f0c018b256917e942d7319f03d1da008d1fe178586f22cb97b4f73",
+  "ham_cikti_bayt": 2752
+}
