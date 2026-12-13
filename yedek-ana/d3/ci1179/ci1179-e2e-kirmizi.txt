@@ -1,0 +1,188 @@
+1845:2026-12-13T08:42:20.7104141Z   mutasyon 398 (2.5.1 C44 (Y32-4 (b) B): kilit kaldırılınca da kural sürer (son konan kilit)): YAKALANDI (d66-c5c-m28-kilit-siniri-bag, d71-c5c-mahsup-kilit-komsu
+1859:2026-12-13T08:42:20.7122356Z   mutasyon 412 (2.5.1 C45 (S-DKM2-2 — Değersiz silme): Değersiz satırının silinmesi satırı kaldırmaz (silindikten sonra da ret)): YAKALANDI (d69-c5c-dkm2-2-
+1863:2026-12-13T08:42:20.7127854Z   mutasyon 416 (2.5.1 C45 (Y33-1 (b)): 'karta girmiş' kalem dışarıda kaldığı için işaretlenen (O = T) kart S110 elle kolu sayılır — çok kalemli kartın 
+1872:2026-12-13T08:42:20.7138163Z   mutasyon 425 (2.5.1 C46 (SK-65 SUS yok): kaldırma / geri almadan sonra ileri kurulan zincirde okuma (i) değerle yazılır — SUS kuralı): YAKALANDI (d75-c5c-kil
+1898:2026-12-13T08:42:20.7168696Z   mutasyon 456 (2.5.2 C51 (Y39-2, KS38-2 = A okuması): kilit kaldırılınca / tahsilattan önceye alınınca ayrı borç kalemi KALIR): YAKALANDI (d85-c5c-s-kc37-1-
+1913:2026-12-13T08:42:20.7194188Z   mutasyon 473 (2.5.3 C53 (Y41-2 (a) / Y41-1 (d)): kilit kaldırılıp yeniden konunca iadenin kaydı yeniden hesaplanır (o anki en eski açık)): YAKALANDI (k41-01-
+2550:2026-12-13T08:52:29.3238929Z   ✓ deneme süresi dolunca program durur: şerit, açıklama, yazma engeli; lisans anahtarıyla kaldığı yerden devam eder (3370 ms)
+2602:2026-12-13T08:53:14.0091520Z   ✓ seçim yapılınca o değerin uyarısı kalktı (1 uyarı kaldı: xyz)
+2667:2026-12-13T08:53:42.4407967Z Senaryo 2.0.19: 74 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo-219
+2720:2026-12-13T08:54:33.9511316Z Senaryo 2.0.20: 25 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo-220
+2783:2026-12-13T08:54:43.2357128Z   ✓ Yönetim sayfası kaldırılan Drive uçlarını çağırmaz — Yedek Al, Geri Yükle, Şirketler boyunca (0 istek)
+2786:2026-12-13T08:54:43.3216302Z Senaryo 2.0.20 (yedek): 38 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo-220-yedek
+2838:2026-12-13T08:54:49.1537450Z Senaryo 2.0.21: 28 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo-221
+2857:2026-12-13T08:54:56.5030069Z   ✓ ekran yanıtı alamadığını söyledi (form açık kaldı)
+2885:2026-12-13T08:55:38.4885289Z   ✓ listede yalnız Müşteri 07 kaldı (arama sonucu arka plan yenilemesinde kaybolmadı)
+2896:2026-12-13T08:55:51.8078767Z   ✓ açık kartın yenilemesi başarısız oldu, kullanıcı kartta kaldı (listeye atılmadı)
+2920:2026-12-13T08:56:23.3224704Z   ✓ Fatura: kullanıcı B (FIS2026000000005) kartında kaldı, A'nın hatası gösterilmedi
+2942:2026-12-13T08:56:45.8191440Z Senaryo 2.0.22: 60 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo-222
+2958:2026-12-13T08:56:56.0652876Z   ✓ alanlar yazıldığı gibi kaldı (240 · 2027-02-15 · S-K-1 · Ziraat)
+2963:2026-12-13T08:57:03.1909537Z   ✓ vade ve banka kaldı (100 · 2027-02-15 · S-K-2 · Ziraat)
+2968:2026-12-13T08:57:09.7966787Z   ✓ Vade Tarihi'ne gidildi ve tarih kaldı (odak dueDate, değer 2027-02-15)
+2972:2026-12-13T08:57:17.1140441Z   ✓ peşin tutar kaldı (264)
+2976:2026-12-13T08:57:24.5624666Z   ✓ peşin tutar kaldı (264)
+2996:2026-12-13T08:57:51.3626764Z   ✓ cari seçimi kaldı ("Kapama Müşteri")
+3001:2026-12-13T08:57:54.9397514Z   ✓ süzgeç kaldı ("Başka Müşteri")
+3087:2026-12-13T08:58:45.4029262Z   ✓ kilit ekrandan kaldırıldı (Kilitli dönem yok; tüm geçmiş tarihlere hareket girilebilir.)
+3160:2026-12-13T08:59:28.6464259Z   ✓ sayfa silindi; tek sayfa kaldı
+3163:2026-12-13T08:59:29.9325249Z   ✓ silinmiş sayfanın uyarısında Kayda Git: “Bu uyarının sayfası silinmiş; uyarı listeden kaldırılıyor.Kopyala×”
+3201:2026-12-13T08:59:35.3891809Z Senaryo 2.0.25: 57 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo-225
+3328:2026-12-13T09:01:59.9771409Z Senaryo 2.4.9 S1 (yedeksiz sil): 33 geçti, 0 kaldı. Ekranlar: /home/runner/work/ofis---y-netimi/ofis---y-netimi/test/e2e/artifacts/senaryo-yedeksiz-sil-249
+3422:2026-12-13T09:02:29.5103104Z SONUÇ: 21 geçti, 0 kaldı
+3465:2026-12-13T09:02:42.5251000Z SONUÇ: 21 geçti, 0 kaldı
+3704:2026-12-13T09:04:11.9232012Z ■ 22. Yetki: bank.cancel ve Fatura Yönetimi kaldırılan muhasebe → Ters Kaydet pasif + yetki nedeni, KDV'li seçenek yok; bank.move kaldırılınca + Masraf yok
+4167:2026-12-13T09:08:39.8177120Z   ✓ seçilen kart alanda kaldı (yeniden çizilmedi)
+4189:2026-12-13T09:08:47.2414486Z ✓ senaryo-banka-210b: 90 geçti, 0 kaldı · ekran görüntüleri /home/runner/work/ofis---y-netimi/ofis---y-netimi/test/e2e/artifacts/senaryo-banka-210b
+4259:2026-12-13T09:09:10.1209125Z   ✓ çek kartında Bankaya Tahsile Ver düğmesi var (× OPERASYON Çek / Senet ← Liste Alınan Çek No TMP-1 Portföyde ABC Ltd. Tutar ₺1.000,00 VADE 05.11.202
+4308:2026-12-13T09:09:33.6686213Z ✓ senaryo-banka-210-temel: 80 geçti, 0 kaldı · ekran görüntüleri /home/runner/work/ofis---y-netimi/ofis---y-netimi/test/e2e/artifacts/senaryo-banka-210-temel
+4369:2026-12-13T09:10:12.4068756Z ✓ senaryo-banka-210-eski-satir: 29 geçti, 0 kaldı · ekran görüntüleri /home/runner/work/ofis---y-netimi/ofis---y-netimi/test/e2e/artifacts/senaryo-banka-210-e
+4499:2026-12-13T09:11:19.9633834Z ✓ senaryo-banka-220: 76 geçti, 0 kaldı · ekran görüntüleri /home/runner/work/ofis---y-netimi/ofis---y-netimi/test/e2e/artifacts/senaryo-banka-220
+4664:2026-12-13T09:13:03.8216576Z ✓ senaryo-pos-220: 113 geçti, 0 kaldı · ekran görüntüleri /home/runner/work/ofis---y-netimi/ofis---y-netimi/test/e2e/artifacts/senaryo-pos-220
+4724:2026-12-13T09:15:30.4579632Z ✓ kart borcu 1.500 kaldı: -1500
+5903:2026-12-13T09:15:43.6209730Z   ✓ kartta tahsil bilgisi: Vade31.10.2026 23 gün kaldı Alış Tarihi05.10.2026 CariABC Ltd. Bankada TahsildeZiraat Bankası · Çek Tahsil · 08.10.2026 · BNK-20
+5961:2026-12-13T09:16:06.2998029Z   ✓ senet portföyde kaldı
+6023:2026-12-13T09:16:39.2980172Z   ✓ tarih 07.10: Hesap Seçin | Ziraat Bankası · Çek Tahsil (ZIR-TL) — ₺10.000,00 | Garanti BBVA · Senet Tahsil (GAR-TL) — ₺0,00; seçim Garanti'de kald
+6038:2026-12-13T09:16:44.4611068Z ✓ senaryo-tahsile-ver-220: 140 geçti, 0 kaldı · ekran görüntüleri /home/runner/work/ofis---y-netimi/ofis---y-netimi/test/e2e/artifacts/senaryo-tahsile-ver-220
+6075:2026-12-13T09:16:55.3009385Z ✓ senaryo-k8-230: 17 geçti, 0 kaldı
+6142:2026-12-13T09:17:25.7726773Z ✓ senaryo-iz32-230: 41 geçti, 0 kaldı · ekran görüntüleri /home/runner/work/ofis---y-netimi/ofis---y-netimi/test/e2e/artifacts/senaryo-iz32-230
+6218:2026-12-13T09:17:48.2481065Z   ✓ “Tahsilat” düğmesi pasif, nedeni görünür: “Kaydedilemez: Kredi Kartına İade için önce bir kredi kartı tanımlayın (ya da işareti kaldırın / 
+6221:2026-12-13T09:17:50.0371998Z   ✓ kutu kaldırılınca düğme etkin, not yok, POS alanı görünür (false, “”, görünür)
+6240:2026-12-13T09:17:57.5045058Z   ✓ “Kaydet” pasif, neden: “Kaydedilemez: Kredi Kartına İade için önce bir kredi kartı tanımlayın (ya da işareti kaldırın / yolu değiştirin).”
+6243:2026-12-13T09:17:58.7058843Z   ✓ satır POS'ta kaldı (hesapsıza yazılmadı): {"id":"aentry-916e28f9-e31b-480b-9257-811c92eb4127","kind":"in","amount":50,"method":"card","finRef":"pos-fdd37d9
+6374:2026-12-13T09:18:48.8876861Z ■ [1 kart] T12 (DÜŞÜK-1) eski Kredi Kartına İade satırı ✎ kutu kaldırılır → POS tahsilatı
+6377:2026-12-13T09:18:50.8850166Z   ✓ kutu kaldırıldı: kart seçicisi gizli, POS alanı görünür (gizli, görünür: “Ziraat Fiziki POS POS'una yazılır. POS Taksit Sayı”)
+6416:2026-12-13T09:19:06.3711296Z ■ [1 kart] T13 (DÜŞÜK-1) T11 iadesi ✎ kutu kaldırılır, yol Nakit → nakit tahsilat
+6564:2026-12-13T09:19:55.1879550Z ■ [2 kart] T12 (DÜŞÜK-1) eski Kredi Kartına İade satırı ✎ kutu kaldırılır → POS tahsilatı
+6567:2026-12-13T09:19:57.2498768Z   ✓ kutu kaldırıldı: kart seçicisi gizli, POS alanı görünür (gizli, görünür: “Ziraat Fiziki POS POS'una yazılır. POS Taksit Sayı”)
+6608:2026-12-13T09:20:13.4493986Z ■ [2 kart] T13 (DÜŞÜK-1) T11 iadesi ✎ kutu kaldırılır, yol Nakit → nakit tahsilat
+6652:2026-12-13T09:20:27.9790145Z ■ [2 kart] T14 (DÜŞÜK-1, 2 POS) kartla ödemeli müşterinin Kredi Kartına İade satırı ✎ kutu kaldırılır, POS2 seçilir
+6654:2026-12-13T09:20:30.0505193Z   ✓ kutu kaldırıldı: POS seçici görünür (görünür: “POS * POS Seçin Ziraat Fiziki POS · Ziraat Bankası Ziraat Sa”)
+6670:2026-12-13T09:20:32.0351678Z ✓ senaryo-pos-kart-249: 383 geçti, 0 kaldı · ekran görüntüleri /home/runner/work/ofis---y-netimi/ofis---y-netimi/test/e2e/artifacts/senaryo-pos-kart-249
+6699:2026-12-13T09:20:44.1270662Z SONUÇ: 8 geçti, 0 kaldı
+6797:2026-12-13T09:21:19.0710775Z SONUÇ: 51 geçti, 0 kaldı
+6880:2026-12-13T09:21:50.7190882Z   ✓ normal cariye: şüphelide 2.000 kaldı, 128 = 3500, bakiye 2200 (2.500 − 300)
+6892:2026-12-13T09:21:55.7172018Z ✓ senaryo-supheli-230: 67 geçti, 0 kaldı
+6953:2026-12-13T09:22:21.7319321Z   ✓ sunucuda 2 not kaldı
+6966:2026-12-13T09:22:28.3183351Z SONUÇ: 44 geçti, 0 kaldı
+7092:2026-12-13T09:23:31.8273238Z ✓ senaryo-entegrator-240: 81 geçti, 0 kaldı
+7140:2026-12-13T09:24:15.1018729Z 21 geçti, 0 kaldı
+7166:2026-12-13T09:24:27.9204426Z   ✓ işaretli kutu elle kaldırılabilir
+7168:2026-12-13T09:24:28.8556553Z ■ 3 Mükellef Sorgula işareti kaldırır → aynı fatura e-Arşiv (TEA)
+7181:2026-12-13T09:24:33.2964027Z 20 geçti, 0 kaldı
+7223:2026-12-13T09:25:19.6565790Z   ✓ C5 F5: tarayıcı ayrılmayı sordu, form kaldı (beforeunload)
+7543:2026-12-13T09:27:54.0305588Z 188 geçti, 0 kaldı
+7588:2026-12-13T09:28:24.7302528Z   ✓ Esc sonrası posta kutusu boş kaldı
+7589:2026-12-13T09:28:24.7320685Z   ✓ ileti "seçilmedi" (e-Fatura mükellefi: ÇOKLU A.Ş. Posta kutusu seçilmedi; etiket boş kaldı. e-Fatura kesmeden önce Mükellef Sorgula ile posta kutusunu 
+7594:2026-12-13T09:28:31.0941173Z   ✓ bildirim numarasız Gönderilecekler der: e-Fatura mükellefi: ÇOKLU A.Ş. Posta kutusu seçilmedi; etiket boş kaldı. e-Fatura kesmeden önce Mükellef Sorgu
+7644:2026-12-13T09:28:54.5188520Z 61 geçti, 0 kaldı
+7756:2026-12-13T09:29:54.9123545Z 70 geçti, 0 kaldı
+7880:2026-12-13T09:30:32.4022767Z ✓ senaryo-personel-244: 84 geçti, 0 kaldı · depo /home/runner/work/ofis---y-netimi/ofis---y-netimi · ekran görüntüleri /home/runner/work/ofis---y-netimi/ofis
+7937:2026-12-13T09:30:43.7148891Z   ✓ beklenmeyen dış istek yok (—)
+7940:2026-12-13T09:30:43.7454828Z ✓ senaryo-portal-244: 32 geçti, 0 kaldı · depo /home/runner/work/ofis---y-netimi/ofis---y-netimi · ekran görüntüleri /home/runner/work/ofis---y-netimi/ofis--
+8019:2026-12-13T09:31:00.9550964Z 47 geçti, 0 kaldı
+8041:2026-12-13T09:31:07.9075378Z   ✓ şeritte: ["₺ Vade Müşteri Tahsil Edilecek Borç · 23.10.2026 · ₺1.250,00 3 gün kaldı"]
+8043:2026-12-13T09:31:07.9476451Z   ✓ zilde: ["3 gün kaldıVade MüşteriTahsil Edilecek Borç · Ekim hizmet bedeli · vade 23.10.2026 · ₺1.250,00✕Tahsilat GirCariyi Aç"]
+8066:2026-12-13T09:31:17.9533521Z   ✓ form açık kaldı
+8074:2026-12-13T09:31:23.5444152Z   ✓ şeritte: ["₺ Vade Açılış Firması Tahsil Edilecek Borç · 22.10.2026 · ₺4.000,00 2 gün kaldı"]
+8096:2026-12-13T09:31:26.4533911Z 45 geçti, 0 kaldı
+8236:2026-12-13T09:32:17.4950897Z 89 geçti, 0 kaldı
+8348:2026-12-13T09:32:33.8998479Z 77 geçti, 0 kaldı
+8406:2026-12-13T09:32:44.2274906Z   ✓ telefonda "Cihaz Eşli Değil": Bu simge eşli değil ya da eşlemesi kaldırıldı. Karekodu Okut'a dokunup
+8409:2026-12-13T09:32:44.2951301Z ■ E6 izni kaldır (onaylı) → kişinin cihazları düşer
+8411:2026-12-13T09:32:44.6452340Z   ✓ izin kaldırıldı
+8414:2026-12-13T09:32:44.8759925Z 38 geçti, 0 kaldı
+8464:2026-12-13T09:32:58.0614250Z   ✓ ileti: Bu simge eşli değil ya da eşlemesi kaldırıldı. Karekodu Okut'a dokunup bilgisayardaki DestekOfis karekodunu okutun.
+8480:2026-12-13T09:32:58.4325868Z 34 geçti, 0 kaldı
+8585:2026-12-13T09:33:11.7296670Z   ✓ listeden kaldırıldı
+8595:2026-12-13T09:33:15.2649740Z 74 geçti, 0 kaldı
+8632:2026-12-13T09:33:34.7408385Z 15 geçti, 0 kaldı
+8707:2026-12-13T09:33:45.2250069Z 45 geçti, 0 kaldı
+8754:2026-12-13T09:34:00.3817021Z 28 geçti, 0 kaldı
+8775:2026-12-13T09:34:09.8791054Z   ✓ Cari: form açık kaldı (yazılan açıklama formda)
+8792:2026-12-13T09:34:23.7282291Z   ✓ Stok: form açık kaldı (yazılan açıklama formda)
+8809:2026-12-13T09:34:37.2309231Z   ✓ Taksit: form açık kaldı (yazılan açıklama formda)
+8826:2026-12-13T09:34:51.2540371Z   ✓ Kasa: form açık kaldı (yazılan açıklama formda)
+8843:2026-12-13T09:35:06.2537122Z   ✓ Transfer: form açık kaldı (yazılan açıklama formda)
+8867:2026-12-13T09:35:21.1511237Z 79 geçti, 0 kaldı
+8889:2026-12-13T09:35:28.7133685Z   ✓ Açılış: form açık kaldı
+8906:2026-12-13T09:35:40.0298934Z   ✓ Açılış Uyar: form açık kaldı
+8922:2026-12-13T09:35:47.4111023Z   ✓ Kasa hareketi Uyar: form açık kaldı
+8934:2026-12-13T09:35:55.9624088Z   ✓ Taksit: form açık kaldı
+8948:2026-12-13T09:36:06.4479890Z   ✓ Kart: form açık kaldı
+8961:2026-12-13T09:36:17.3189525Z   ✓ Stok kartı: form açık kaldı
+8977:2026-12-13T09:36:26.9132390Z   ✓ Eksi stok onayı: form açık kaldı
+8986:2026-12-13T09:36:30.8437374Z   ✓ Taksit: form açık kaldı
+8995:2026-12-13T09:36:34.8875171Z   ✓ Kart: form açık kaldı
+9003:2026-12-13T09:36:38.2611567Z   ✓ Stok kartı: form açık kaldı
+9014:2026-12-13T09:36:46.2539245Z   ✓ Stok kartı (B arada): form açık kaldı
+9023:2026-12-13T09:36:48.5381732Z 110 geçti, 0 kaldı
+9097:2026-12-13T09:37:07.2862389Z ✓ senaryo-c7b-kabul-250: 39 geçti, 0 kaldı
+9142:2026-12-13T09:37:25.6169358Z ✓ senaryo-kdv-donemi-250: 23 geçti, 0 kaldı
+9187:2026-12-13T09:39:47.0534720Z   ✓ belge kesilmiş kaldı (veri tabanı)
+9207:2026-12-13T09:40:57.2002643Z ✓ senaryo-c7b-tur3-250: 39 geçti, 0 kaldı
+9252:2026-12-13T09:41:47.3478213Z Senaryo Ç7b taksit küçük turu (P7): 21 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo-c7bt-ayni-ad-250
+9282:2026-12-13T09:42:15.7996026Z   ✓ kaldırılır cümlesi YOK
+9284:2026-12-13T09:42:17.7565482Z   ✓ eski kapalı kart kaldırıldı (veri tabanı — bugünkü davranış)
+9288:2026-12-13T09:42:18.0409326Z ■ C) S235 = B — Düzenle'de Açık Hesap seçilince onay kartın kaldırılacağını söyler; Vazgeç → kart kapalı kalır
+9290:2026-12-13T09:42:40.4445431Z   ✓ onayda: "Bu faturanın kapatılmış taksit kartı kaldırılır; kalan borç faturanın vadesiyle açık hesapta izlenir." —  × ONAY Değişiklikler Kaydedi
+9292:2026-12-13T09:42:42.1369396Z   ✓ Vazgeç: kart kapalı kaldı (veri tabanı)
+9305:2026-12-13T09:43:10.2162087Z ✓ senaryo-dkfix-250: 21 geçti, 0 kaldı
+9350:2026-12-13T09:45:14.1867413Z ✓ senaryo-izt-250: 20 geçti, 0 kaldı
+9391:2026-12-13T09:48:21.2924756Z   ✓ kart penceresinde iki taksit satırı ₺300,00: 1.10.10.2026₺300,00₺300,00₺0,00Ödendi✎× | 2.10.12.202663 gün kaldı₺300,00₺300,00Bekliyor₺✎�
+9397:2026-12-13T09:48:21.5704198Z ✓ senaryo-izt2-250: 24 geçti, 0 kaldı
+9441:2026-12-13T09:48:43.3808688Z ✓ senaryo-izt3-250: 18 geçti, 0 kaldı
+9493:2026-12-13T09:49:37.4234138Z Senaryo S223 (Türkçe harf katlamalı kişi adı): 26 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo-s223-250
+9539:2026-12-13T09:50:29.0418148Z Senaryo S231 (grup adı Türkçe harf katlamalı; çek penceresi metni): 22 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo-s231-250
+9561:2026-12-13T09:50:36.8897697Z   ✓ Taksitler liste satırı: 1Ekran İzt4 Fatura Tahsilatı KartıGrupsuz · kayıt 02.09.2026₺600,00₺300,00₺300,0005.11.20262. taksit · 16 gün kaldıDevam
+9578:2026-12-13T09:50:45.6053023Z ✓ senaryo-izt4-250: 21 geçti, 0 kaldı
+9623:2026-12-13T09:51:22.1914551Z   ✓ kaldırma bildirimi: ["Dönem kilidi kaldırıldı.×"]
+9624:2026-12-13T09:51:22.1915985Z   ✓ kilit kaldırılınca "donduruldu" bildirimi çıkmadı: ["Dönem kilidi kaldırıldı.×"]
+9638:2026-12-13T09:51:33.2542945Z senaryo-donem-kilidi-ilerleme-250: 39 geçti, 0 kaldı
+9927:2026-12-13T09:52:24.9680232Z ✓ senaryo-supheli-kuyruk-250: 15 geçti, 0 kaldı
+10009:2026-12-13T09:52:40.6660871Z ✓ senaryo-kdv-devreden-251: 14 geçti, 0 kaldı
+10039:2026-12-13T09:52:46.7298837Z ✓ senaryo-kdv-zincir-251: 12 geçti, 0 kaldı
+10124:2026-12-13T09:53:12.8060392Z ✓ senaryo-kdv-mahsup-sonrasi-251: 57 geçti, 0 kaldı
+10164:2026-12-13T09:53:25.7095914Z ✓ senaryo-kdv-kayitsiz-atlama-252: 22 geçti, 0 kaldı
+10250:2026-12-13T09:54:07.5510172Z Senaryo Mİ-2 (d) (Rapor Merkezi gruba göre rapor): 50 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo-grup-raporu-252
+10298:2026-12-13T09:54:51.7253755Z D) WhatsApp DÜŞÜK-1 — Grup Özeti'nde 'Bu Dönemde Ödeme Yapanlar' kaldırılıp Liste'ye geçilince, yanıt gelene kadar 'Tümüne WhatsApp' yok
+10313:2026-12-13T09:55:05.0582921Z 43 geçti, 0 kaldı
+10356:2026-12-13T09:55:33.7599006Z 23 geçti, 0 kaldı
+10403:2026-12-13T09:58:54.1641367Z 30 geçti, 0 kaldı
+10444:2026-12-13T09:59:36.8420868Z   ✓ yazılan kutularda kaldı: 2026-11-28 – 2026-12-08
+10508:2026-12-13T10:01:06.2691064Z Senaryo BKT-2 F1 (Rapor Merkezi yazılan tarih aralığı): 48 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo-bkt2-rapor-merkezi-252
+10527:2026-12-13T10:01:38.4621341Z   ✓ (a0) eşitleme (live:resync) 0 (beklenen 0); her yenileme kaldığı yerden: true
+10538:2026-12-13T10:01:56.5364206Z   ✓ eşitleme (live:resync) 0 (beklenen 0); her yenileme kaldığı yerden: true
+10554:2026-12-13T10:02:18.0090062Z Senaryo BKT-2 F2 (canlı bağlantı yenilemesi): 13 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo-bkt2-canli-252
+10571:2026-12-13T10:02:45.7282808Z ■ K) Anlık Durum: B 500 TL nakit tahsilat girer; A'nın kart isteği kısa kopuklukta düşer; ağ gelir → planlı (kaldığı yerden süren) yenileme
+10574:2026-12-13T10:02:56.2487912Z   ✓ yeniden bağlanma kaldığı yerden sürdü (resumed): [true]
+10585:2026-12-13T10:03:38.9054972Z   ✓ planlı yenileme 3 (≥ 3), hepsi kaldığı yerden: [true,true,true]
+10611:2026-12-13T10:04:17.7546877Z SONUÇ: 19 geçti, 0 kaldı
+10648:2026-12-13T10:05:33.9190521Z Senaryo D4a TUR 11 İş R (Rapor Merkezi düşen ön izleme): 23 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo-d4a11-rapor-merkezi-252
+10678:2026-12-13T10:07:23.7966066Z 14 geçti, 0 kaldı
+10696:2026-12-13T10:07:26.5084959Z   neden: Kilidi Kaldır kullanılamıyor: Fiş 2026-000001 (01.01.2026, 22.300,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (31.12.2025 ve öncesi)
+10763:2026-12-13T10:07:39.2374373Z   ✓ Tülin'in Borç kalemi: "Tülin Kilit Zinciri · Cari No 1 · Tahsil Edilecek Borç · 19.01.2027 · ₺1.245,40 · 4 gün kaldı"
+10772:2026-12-13T10:07:42.3345815Z   ✓ Tülin'in Borç kalemi: "Tülin Kilit Zinciri · Cari No 1 · Tahsil Edilecek Borç · 19.01.2027 · ₺1.117,40 · 4 gün kaldı"
+10798:2026-12-13T10:07:47.4428585Z   neden: Kilidi Kaldır kullanılamıyor: Fiş 2026-000001 (01.01.2026, 22.300,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (31.12.2025 ve öncesi)
+10870:2026-12-13T10:07:57.2025740Z   kart: Kilidi Kaldır kullanılamıyor: Kural Farkı Düzeltme Fişleri kilitli dönemlerin Kural Değişikliği Farkını düzeltiyor: Fiş 2026-000001 (01.01.2026
+10910:2026-12-13T10:08:05.3155409Z   kart: Kilidi Kaldır kullanılamıyor: Fiş 2025-000001 (01.11.2025, 1.100,00 TL) ve Fiş 2026-000001 (01.01.2026, 22.300,00 TL) numaralı Kural Farkı Düzeltme F
+10961:2026-12-13T10:08:12.1865652Z 2.5.1 verisi (kilitsiz): Fiş 2026-000001 2026-01-01 22300 TL; 2.5.1'de kilit kaldırılmış
+10971:2026-12-13T10:08:14.1983201Z   Mutabakat Testi: Kilitli dönemde düzeltilecek kural farkı kalmadı (kilit kaldırıldı ya da dönem güncel kuralla yeniden dondu); Kural Farkı Düzeltme Fiş
+10986:2026-12-13T10:08:16.1585357Z 2.5.1 verisi (kilit 30.09.2025): Fiş 2026-000001 2026-01-01 22300 TL; 2.5.1'de kilit kaldırılmış; 2.5.2'de ekrandan 30.09.2025 gününe kilitlenir
+11013:2026-12-13T10:08:20.7844580Z 2.5.1 verisi (kilit 30.12.2025): Fiş 2026-000001 2026-01-01 22300 TL; 2.5.1'de kilit kaldırılmış; 2.5.2'de ekrandan 30.12.2025 gününe kilitlenir
+11040:2026-12-13T10:08:25.3831107Z 2.5.1 verisi (kilit 31.12.2025): Fiş 2026-000001 2026-01-01 22300 TL; 2.5.1'de kilit kaldırılmış; 2.5.2'de ekrandan 31.12.2025 gününe kilitlenir
+11046:2026-12-13T10:08:27.9505111Z   ekran: Kilitli dönemde düzeltilecek kural farkı kalmadı (kilit kaldırıldı ya da dönem güncel kuralla yeniden dondu). Kural Farkı Düzeltme Fişi (Fiş 20
+11052:2026-12-13T10:08:27.9662820Z   Mutabakat Testi: Kilitli dönemde düzeltilecek kural farkı kalmadı (kilit kaldırıldı ya da dönem güncel kuralla yeniden dondu); Kural Farkı Düzeltme Fiş
+11091:2026-12-13T10:08:33.8528550Z   satırlar: [["1.","01.02.2027","₺300,00","₺300,00","₺0,00","Ödendi","✎×"],["2.","01.03.2027","₺300,00","₺300,00","₺0,00","Ödendi","✎×"],["3.","
+11094:2026-12-13T10:08:34.0183027Z   ✓ taksit 3 (01.04.2027) kalan 300,00 (01.04.202776 gün kaldı · kalan ₺300,00)
+11119:2026-12-13T10:08:46.0943141Z   satırlar: [["1.","01.02.2027","₺300,00","₺300,00","₺0,00","Ödendi","✎×"],["2.","01.04.202776 gün kaldı","₺300,00","₺150,00","₺150,00","Kısmen �
+11123:2026-12-13T10:08:46.2645385Z   ✓ taksit 2 (01.04.2027) kalan 150,00 (01.04.202776 gün kaldı · kalan ₺150,00)
+11131:2026-12-13T10:08:46.5680537Z SONUÇ: 22 geçti, 0 kaldı · ekran görüntüleri /home/runner/work/ofis---y-netimi/ofis---y-netimi/test/e2e/artifacts/senaryo-kilit4b3-252
+11176:2026-12-13T10:08:59.9487415Z   ✓ Ocak tahsilatı devir kalemine bağlı kaldı
+11367:2026-12-13T10:10:08.0584470Z 2026-12-13T06:00:28.872Z [WARN] Önceki çalışmada bakım kipi yarıda kaldı (001 · Şirket 1: devir yenileniyor); canlı veri değişmedi, kip kaldırıldı.
+11379:2026-12-13T10:10:11.1457406Z   ✓ EKRAN: cari kartında açılış 1.100 kaldı (₺1.100,00)
+11420:2026-12-13T10:10:24.5558851Z 2026-12-13T06:00:07.490Z [WARN] Önceki çalışmada bakım kipi yarıda kaldı (002 · Yarış Şirketi: devir yenileniyor); canlı veri değişmedi, kip kaldırıl
+11625:2026-12-13T10:11:28.4566212Z ✓ senaryo-ktb-sirayla-mahsup-252: 19 geçti, 0 kaldı
+11797:2026-12-13T10:13:08.6741375Z ✗ beklenmeyen hata: page.waitForSelector: Timeout 15000ms exceeded.
+11807:2026-12-13T10:13:08.6746542Z ✗ senaryo-banka-h1-253: 59 geçti, 1 kaldı
+11810:2026-12-13T10:13:09.0586693Z   ✖ beklenmeyen hata: page.waitForSelector: Timeout 15000ms exceeded.
+11811:2026-12-13T10:13:09.0587127Z   ✖ senaryo-banka-h1-253: 59 geçti, 1 kaldı
