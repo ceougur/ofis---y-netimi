@@ -1,0 +1,60 @@
+07:07:25 e2e-senaryo-d5t3-bekleme-252 çıkış 0 15 sn · [kanit] e2e-senaryo-d5t3-bekleme-252: GEÇTİ · çıkış 0 · 21/21 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.4
+07:07:54 e2e-senaryo-d5t3-b5-252 çıkış 1 29 sn · [kanit] e2e-senaryo-d5t3-b5-252: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 26/27 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 
+07:08:11 e2e-senaryo-kta-x-pos-devir-252 çıkış 0 17 sn · [kanit] e2e-senaryo-kta-x-pos-devir-252: GEÇTİ · çıkış 0 · 23/23 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.1
+07:08:20 e2e-senaryo-ktapos-devir-252 çıkış 0 9 sn · [kanit] e2e-senaryo-ktapos-devir-252: GEÇTİ · çıkış 0 · 18/18 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.4
+07:08:33 e2e-senaryo-kta2-ileti-252 çıkış 0 13 sn · [kanit] e2e-senaryo-kta2-ileti-252: GEÇTİ · çıkış 0 · 13/13 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-
+07:08:42 e2e-senaryo-ktb-sirayla-mahsup-252 çıkış 0 9 sn · [kanit] e2e-senaryo-ktb-sirayla-mahsup-252: GEÇTİ · çıkış 0 · 19/19 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 
+07:08:58 e2e-senaryo-ktaiade-iade-devir-252 çıkış 0 16 sn · [kanit] e2e-senaryo-ktaiade-iade-devir-252: GEÇTİ · çıkış 0 · 19/19 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 
+07:09:25 e2e-senaryo-p3a-devir-253 çıkış 0 27 sn · [kanit] e2e-senaryo-p3a-devir-253: GEÇTİ · çıkış 0 · 30/30 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-f
+07:10:50 e2e-senaryo-banka-h1-253 çıkış 0 85 sn · [kanit] e2e-senaryo-banka-h1-253: GEÇTİ · çıkış 0 · 82/82 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc
+07:11:38 e2e-senaryo-ui251-gorunum çıkış 0 48 sn · [kanit] e2e-senaryo-ui251-gorunum: GEÇTİ · çıkış 0 · 72/72 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-f
+07:12:23 e2e-senaryo-mi1-251 çıkış 0 45 sn · [kanit] e2e-senaryo-mi1-251: GEÇTİ · çıkış 0 · 12/12 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-v160
+07:13:46 e2e-senaryo-mi2-251 çıkış 0 83 sn · [kanit] e2e-senaryo-mi2-251: GEÇTİ · çıkış 0 · 42/42 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-v160
+07:14:14 e2e-senaryo-degersiz-siniri-m2-251 çıkış 0 28 sn · [kanit] e2e-senaryo-degersiz-siniri-m2-251: GEÇTİ · çıkış 0 · 24/24 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 
+07:14:39 e2e-senaryo-degersiz-iptal-m2t2-251 çıkış 0 25 sn · [kanit] e2e-senaryo-degersiz-iptal-m2t2-251: GEÇTİ · çıkış 0 · 41/41 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux
+07:15:41 e2e-senaryo-whatsapp-ayar-248 çıkış 0 62 sn · [kanit] e2e-senaryo-whatsapp-ayar-248: GEÇTİ · çıkış 0 · 157/157 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.1
+07:15:57 e2e-senaryo-whatsapp-donem-248 çıkış 0 16 sn · [kanit] e2e-senaryo-whatsapp-donem-248: GEÇTİ · çıkış 0 · 37/37 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18
+07:16:04 e2e-senaryo-whatsapp-sablon-248 çıkış 0 7 sn · [kanit] e2e-senaryo-whatsapp-sablon-248: GEÇTİ · çıkış 0 · 50/50 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.1
+07:17:46 e2e-senaryo-whatsapp-gonder-248 çıkış 0 102 sn · [kanit] e2e-senaryo-whatsapp-gonder-248: GEÇTİ · çıkış 0 · 189/189 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6
+07:17:58 e2e-senaryo-whatsapp-kvkk-250 çıkış 0 12 sn · [kanit] e2e-senaryo-whatsapp-kvkk-250: GEÇTİ · çıkış 0 · 20/20 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.
+07:18:50 e2e-senaryo-kayit-bag-31e çıkış 0 52 sn · [kanit] e2e-senaryo-kayit-bag-31e: GEÇTİ · çıkış 0 · 43/43 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-f
+07:19:26 e2e-senaryo-pil-karti-245 çıkış 0 36 sn · [kanit] e2e-senaryo-pil-karti-245: GEÇTİ · çıkış 0 · 85/85 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-f
+07:19:32 e2e-senaryo-serit-sira-245 çıkış 0 6 sn · [kanit] e2e-senaryo-serit-sira-245: GEÇTİ · çıkış 0 · 7/7 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc
+07:19:42 e2e-senaryo-ekstre-ayrinti-245 çıkış 0 10 sn · [kanit] e2e-senaryo-ekstre-ayrinti-245: GEÇTİ · çıkış 0 · 37/37 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18
+07:19:55 e2e-senaryo-ekstre-ayrinti-247 çıkış 0 13 sn · [kanit] e2e-senaryo-ekstre-ayrinti-247: GEÇTİ · çıkış 0 · 34/34 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18
+07:20:06 e2e-senaryo-iade-246 çıkış 0 11 sn · [kanit] e2e-senaryo-iade-246: GEÇTİ · çıkış 0 · 26/26 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-v16
+07:20:39 e2e-senaryo-netten-brute-244 çıkış 0 33 sn · [kanit] e2e-senaryo-netten-brute-244: GEÇTİ · çıkış 0 · 43/43 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.4
+07:20:53 e2e-senaryo-ux18-244 çıkış 0 14 sn · [kanit] e2e-senaryo-ux18-244: GEÇTİ · çıkış 0 · 27/27 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-v16
+07:21:37 e2e-senaryo-banka-rapor-243 çıkış 0 44 sn · [kanit] e2e-senaryo-banka-rapor-243: GEÇTİ · çıkış 0 · 38/38 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44
+07:22:07 e2e-senaryo-defter-243 çıkış 0 30 sn · [kanit] e2e-senaryo-defter-243: GEÇTİ · çıkış 0 · 33/33 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-v
+07:22:13 e2e-banka-210-saat çıkış 0 6 sn · [kanit] e2e-banka-210-saat: GEÇTİ · çıkış 0 · 12/12 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-v1607
+07:23:28 e2e-banka-210-kart-onbellek çıkış 0 75 sn · [kanit] e2e-banka-210-kart-onbellek: GEÇTİ · çıkış 0 · 49/49 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44
+07:24:45 e2e-banka-210-daha-fazla çıkış 0 77 sn · [kanit] e2e-banka-210-daha-fazla: GEÇTİ · çıkış 0 · 31/31 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc
+07:25:23 e2e-banka-230-hareket-yaris çıkış 0 38 sn · [kanit] e2e-banka-230-hareket-yaris: GEÇTİ · çıkış 0 · 37/37 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44
+07:26:15 e2e-acilis-yanit-yaris çıkış 0 52 sn · [kanit] e2e-acilis-yanit-yaris: GEÇTİ · çıkış 0 · 12/12 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-v
+07:26:26 e2e-banka-210-ekran-aciklama çıkış 0 11 sn · [kanit] e2e-banka-210-ekran-aciklama: GEÇTİ · çıkış 0 · 11/11 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.4
+07:30:28 e2e-guncelleme-gercek çıkış 0 242 sn · [kanit] e2e-guncelleme-gercek: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-v1
+07:30:42 e2e-hiz-243-arka-plan çıkış 0 14 sn · [kanit] e2e-hiz-243-arka-plan: GEÇTİ · çıkış 0 · 13/13 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-v1
+07:31:34 e2e-fatura-243-daha-fazla-yaris çıkış 0 52 sn · [kanit] e2e-fatura-243-daha-fazla-yaris: GEÇTİ · çıkış 0 · 9/9 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.
+07:33:27 e2e-suzgec-cubugu-yaris çıkış 0 113 sn · [kanit] e2e-suzgec-cubugu-yaris: GEÇTİ · çıkış 0 · 19/19 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-
+07:41:50 e2e-suzgec-tarih-yazim çıkış 1 503 sn · [kanit] e2e-suzgec-tarih-yazim: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 59/60 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 7
+07:42:04 e2e-fatura-243-duzen-kaymasi çıkış 0 14 sn · [kanit] e2e-fatura-243-duzen-kaymasi: GEÇTİ · çıkış 0 · 7/7 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-
+07:42:34 e2e-gg243-arka-plan-yazma çıkış 0 30 sn · [kanit] e2e-gg243-arka-plan-yazma: GEÇTİ · çıkış 0 · 13/13 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-f
+07:42:42 e2e-gg243-odak-dugme çıkış 0 8 sn · [kanit] e2e-gg243-odak-dugme: GEÇTİ · çıkış 0 · 11/11 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-v16
+07:42:49 e2e-gg243-kopyala çıkış 0 7 sn · [kanit] e2e-gg243-kopyala: GEÇTİ · çıkış 0 · 28/28 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-v1607 
+07:42:56 e2e-gg243-odak-kalem-sil çıkış 0 7 sn · [kanit] e2e-gg243-odak-kalem-sil: GEÇTİ · çıkış 0 · 16/16 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc
+07:43:52 e2e-gg243-tumunu-gonder çıkış 0 56 sn · [kanit] e2e-gg243-tumunu-gonder: GEÇTİ · çıkış 0 · 17/17 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-
+07:44:11 e2e-gg244-secilenleri-gonder çıkış 0 19 sn · [kanit] e2e-gg244-secilenleri-gonder: GEÇTİ · çıkış 0 · 45/45 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.4
+07:45:20 e2e-gg244-esmm-gonder çıkış 0 69 sn · [kanit] e2e-gg244-esmm-gonder: GEÇTİ · çıkış 0 · 66/66 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-v1
+07:46:13 e2e-gg244-numara-tarih-onay çıkış 0 53 sn · [kanit] e2e-gg244-numara-tarih-onay: GEÇTİ · çıkış 0 · 40/40 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44
+07:46:43 e2e-gg243-odak-silme-diger çıkış 0 30 sn · [kanit] e2e-gg243-odak-silme-diger: GEÇTİ · çıkış 0 · 61/61 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-
+07:46:50 e2e-gg243-banka-kart-aciklama çıkış 0 7 sn · [kanit] e2e-gg243-banka-kart-aciklama: GEÇTİ · çıkış 0 · 11/11 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.
+07:47:00 e2e-gg243-dar2-ekran çıkış 0 10 sn · [kanit] e2e-gg243-dar2-ekran: GEÇTİ · çıkış 0 · 21/21 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-v16
+07:47:42 e2e-uiux-a-243 çıkış 0 42 sn · [kanit] e2e-uiux-a-243: GEÇTİ · çıkış 0 · 51/51 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-v1607 x64
+07:48:34 e2e-uiux-b-243 çıkış 0 52 sn · [kanit] e2e-uiux-b-243: GEÇTİ · çıkış 0 · 58/58 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-v1607 x64
+07:49:45 e2e-uiux-244-ux9-ux10 çıkış 0 71 sn · [kanit] e2e-uiux-244-ux9-ux10: GEÇTİ · çıkış 0 · 74/74 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-v1
+07:49:58 e2e-uiux-ui11-244 çıkış 0 13 sn · [kanit] e2e-uiux-ui11-244: GEÇTİ · çıkış 0 · 153/153 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-v160
+07:50:02 e2e-sirket-canli-yetki-244 çıkış 0 4 sn · [kanit] e2e-sirket-canli-yetki-244: GEÇTİ · çıkış 0 · 8/8 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc
+07:50:08 e2e-sema-kapisi-bs7 çıkış 0 5 sn · [kanit] e2e-sema-kapisi-bs7: GEÇTİ · çıkış 0 · 12/12 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-v160
+07:50:35 e2e-baslarken-244 çıkış 0 27 sn · [kanit] e2e-baslarken-244: GEÇTİ · çıkış 0 · 60/60 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 72e0902 +5 izlenmeyen · linux 6.18.44-fc-v1607 
+BİTTİ 07:50:35
