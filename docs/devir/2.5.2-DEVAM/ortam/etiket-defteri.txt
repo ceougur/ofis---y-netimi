@@ -77,3 +77,7 @@ t253-h1b cd71d84aa
 t253-k1-taban 09193c481 (çalışma dalı: KB-1d / KB-2c doğrulandı)
 t253-k1 2f069fa3c (küçük düzeltme turu 1: UI11 Devir Raporu - PDF + d5t2-yenile beklentisi; yedek dalı claude/ajan-253-ana-k1)
 t253-p2b-taban 1bf0d226b (çalışma dalı 72e090251 + P2 6ef66b7cc + KB-2c 7487e0a26)
+# kucuk1 = çalışma dalının kodu (küçük düzeltme turu 1; 13.12.2026) — dar kontrol dk-p2'nin farkının tabanı
+t253-kucuk1 72e090251
+# p2b = P2b paketinin yedek dalı ucu claude/ajan-253-p2b (taban t253-p2b-taban; YEREL etiket, 13.12.2026) — dk-p2 farkı t253-kucuk1..t253-p2b
+t253-p2b 5323a7d62
