@@ -26,6 +26,16 @@ export function devirBaseOf(raw) {
   return base;
 }
 
+/**
+ * 2.5.3 P3b (B 219 / B 230 — MM-2 / UX-9; ÖNERİ uygulandı): devredilmiş yılı düzeltmenin iki yolu, HER kilit reddinde AYNI sırayla — önce Devri Yenile (geç gelen belge), sonra
+ * Devri Geri Al (devrin kendisinde yapısal hata). Önceden devredilmiş güne kayıt reddi yalnız Devri Yenile'yi, kilidi kaldırma reddi (routes/ledger.mjs devirLockBlock) yalnız Devri Geri
+ * Al'ı öneriyordu. Tek tanım: iki ret iletisi bunu okur (kural değişmedi; yalnız ileti).
+ */
+export const devirDuzeltmeAdimlari = year => [
+  `${year} yılına ait geç gelen bir belge girilecekse yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı`,
+  `Devrin kendisinde yapısal bir hata varsa yönetici Yıl Sonu Devri'nden Devri Geri Al'ı kullanmalı`,
+];
+
 /** Tabanın Türkçe iletisi (devirIletisi alanları). what: "Hareket", "Bu fatura" … (cümle başı). */
 export function devirClosedIletisi({ date, base, what = "Bu kayıt" }) {
   const year = base.slice(0, 4);
@@ -35,7 +45,7 @@ export function devirClosedIletisi({ date, base, what = "Bu kayıt" }) {
     baslik: "Devredilmiş Yıl Değiştirilemez",
     neOldu: `${what} ${dayText(date)} tarihli; bu şirketin ${year} yılı ${dayText(base)} tarihinde yıl sonu devriyle arşive ayrıldı`,
     neden: `${dayText(base)} ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer)`,
-    neYapmali: [`Kaydı ${dayText(nextDay(base))} ya da sonraki bir tarihle girin`, `${year} yılında düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı`],
+    neYapmali: [`Kaydı ${dayText(nextDay(base))} ya da sonraki bir tarihle girin`, ...devirDuzeltmeAdimlari(year)],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Verileriniz değişmedi",
   });
