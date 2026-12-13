@@ -1,0 +1,98 @@
+# Görev: P2c — 2.5.2 ile devredilmiş dosyada açılış artığının sınırı + devir iletisi netliği (2.5.3; ajan adı: p2c; PARA / KDV ÇEKİRDEĞİ; DAR KAPSAM)
+Sen DestekOfis'in 2.5.3 sürümünde P2c düzeltme turunu yapan ajansın. Kullanıcı 2.5.3 planını 12.12.2026'da onayladı (AYNEN: "2.5.3 planını onaylıyorum, tek isteğim mümkünse tüm ajanlarla önce düzeltme işlerini başlatman, bir birini bekleyen iş yoksa. ajan kapsamlarını özeleştirine uygun başlat"). P2 ve P2b (KDV devir) bitti ve ana oturumca doğrulandı; dar kontrolleri bir YÜKSEK bulgu (Y-1) verdi, ana oturum yeniden üretti. Bu tur YALNIZ onu ve bir ileti netliğini kapatır. Kural sorusu yok: beklenen sayılar S-P2-ESKI-B = A ve S-D4A8-2 = B'den çıkıyor (girdi §1). Şu an başka kod ajanı ÇALIŞMIYOR; P1 (iade / taksit) ayrı dalda bekliyor — P1'in dosyalarına (Alan) DOKUNMA.
+
+## Amaç
+2.5.2 ile devredilmiş yeni yıl dosyasında, devirden önce yapılmış Ocak mahsubunun taşıdığı artık (S-P2-ESKI-B = A) bugün açılışın O YILA ait BÜTÜN dönem hücrelerinin
+net toplamı olarak okunuyor; önceki yılın mahsupsuz ayının 191 hücresi (S-D4A8-2 = B ile açılışa dönem etiketiyle yazılan) artığı yiyor (girdi §2). Düzeltme sonrası
+önceki yıl hücresi olan dosya (V1, V2) önceki yıl hücresi olmayanla (V0) AYNI davranır; önceki yılın mahsupsuz 191'i yerinde kalır.
+
+## Maddeler (her biri raporun madde tablosunda)
+1. ÇEKİRDEK (Y-1): açılış artığının ölçüsü düzeltilir. Dar kontrolün önerisi (girdi §2 'En küçük düzeltme önerisi'): artık, yılın ilk (devirden önce yazılmış) mahsup
+   fişinde SAKLI taşıma ile sınırlanır (fişteki İndirilecek KDV − o ayın bugünkü İndirilecek KDV'si, eksiyse; açılışın eksi hücreleri üst sınır). UYARI: yalnız 'devredilen
+   yılın hücreleri' ile kesmek YETMEZ — 2.5.2'nin yıl aşan S4 çifti (ör. 2025-12 −X / 2026-01 +X) iki yıla yayılır ve bozulur. Başka bir ölçü seçersen raporda gerekçesiyle
+   ve aşağıdaki bütün kabul satırlarını geçtiğini göstererek. Artığın BÜTÜN okuyucuları (girdi §2'nin saydığı liste, KDV Özeti, mahsup listesi, ön izleme, yeniden mahsup,
+   ikinci devrin ön denetimi) AYNI ölçüyü kullanır — tek hesap (bir yerde düzeltip ötekinde eski toplamı bırakma; `git grep` ile bütün çağıranlar).
+2. İKİNCİ DEVİRİN CÜMLESİ (girdi §2 'İKİNCİ DEVİR HAKSIZ DURUR'): madde 1'den sonra V1'de ikinci devir DURMAZ. Ayrıca, İndirilecek KDV'nin ARTTIĞI ya da 'kayıt girilmeden'
+   değiştiği bir ret hâlâ mümkünse iletisi gerçeği söylemeli (eksi tutar '-60,00 TL' biçiminde gösterilmez; 'kayıt girildi' yalnız kayıt girildiyse). Mümkün değilse raporda
+   neden (hangi koşulda bu dal çalışır) yaz; uydurma veri kurma.
+3. DÜŞÜK-3 (girdi §4; DEVİR NEDEN DURDU): K−1 artığının 'Neden' cümlesinde göreli yıl adı yerine yıl SAYISI ('2025 mahsubundan sonra girilen azalışı yalnız 2026 Aralık mahsubu
+   ayrı satırla düşer' gibi); Aralık DIŞI kendi yıl azalışında cümle neden düşülmediğini söyler (mahsup azalıştan önce yapıldığı için). Değişen her cümle raporda önce → sonra.
+   Öbür iletiler (girdi §5) DEĞİŞMEZ — testle bekçi.
+
+## KABUL TABLOSU (ana oturumun hesabı — kararlardan; programın kodundan TÜRETİLMEDİ; veri girdi §2'nin S-KDVB-1 yolu, v2.5.2'nin GERÇEK koduyla devredilmiş)
+- V0 (önceki yıl hücresi yok): Ocak 2027 listede Etkin; KDV Özeti Ocak Ödenecek 100,00; Geri Al → ön izleme İ −60 / ödenecek 100; yeniden mahsup 100; mizan 360 −340, 191 0.
+  (Bugün de böyle — gerileme bekçisi.)
+- V1 (05.12.2025 alış 50 + KDV 10, 2025'te mahsup yok): V0 ile AYNI (Etkin, 100, −60 / 100, 100, 360 −340) VE mizan 191 = +10,00 (2025'in bilinen farkı yerinde; S-D4A8-2 = B).
+  İkinci devir (bugün 05.02.2028, K 31.12.2027, Ocak 2027'ye dokunmadan) KDV mahsubu yüzünden DURMAZ.
+- V2 (aynı alış 400 + KDV 80): V0 ile AYNI; mizan 191 = +80,00.
+- Yıl içi S4 çifti (girdi §3, s3 'ekim': açılış 191 @ 2026-10 −20 / @ 2026-12 +20, net 0): bugünkü sayılar DEĞİŞMEZ.
+- Yıl aşan S4 çifti (2.5.2 ile; ör. 2025-12 −X / 2026-01 +X) olan dosya: bugünkü sayılar DEĞİŞMEZ (eksik verin varsa kur — v2.5.2'nin gerçek koduyla).
+- 2.5.3'ün kendi devrinde aynı veri: ön denetim bugünkü gibi DURUR (P2'nin kuralı — değişmez).
+DERS 59 TABLOSU: her satırın hangi yanlış kodda FARKLI çıktığı (bütün hücreleri netleştiren bugünkü kod; yalnız K yılı hücreleri; yalnız eksi hücreler; fiş taşımasını
+sınırsız alan; artığı hiç saymayan). Aynı sayıyı veren iki yanlış yol varsa ikinci veri ekle. Bugünkü kalıcı testin 2.5.2 fikstüründe önceki yıl hücresi YOK — fikstüre V1 ve
+V2 EKLENİR (ders 59).
+
+## Beklenen (kâhin — ders 5 / 40)
+Kullanıcı kararları (girdi §1) ve KABUL TABLOSU. Birbirini tutmazsa KODLAMA, raporda 'KULLANICIYA SORULMALI'. v2.5.2'nin GERÇEK kodu: `git worktree add --detach /root/destek-ortam/p2c/v252 v2.5.2`
+(DİSKTE; ders 23); veri üretimi için dar kontrolün betikleri yedek dalındadır: `git show 8a7212582:docs/kanit/2026-12-13/dk-p2/<ad>` (ortak.mjs, s2-uret-v252.mjs, s2-ac.mjs,
+s2b-ikinci-devir.mjs, s3-yil-siniri.mjs) — kalıcı teste uyarlayarak kullanabilirsin. Kâhin ↔ program karşılaştırmasını ANA OTURUM koşar.
+
+## Alan
+`server/lib/vat-carry.mjs`, `server/routes/tax.mjs`, `server/lib/devir/plan-reader.mjs`, `server/lib/devir/preflight.mjs`, `server/lib/devir/iletiler.mjs` (YALNIZ madde 1–3'ün
+gerektirdiği yerler), testler `test/**` (`test/bagimsiz/**` HARİÇ — okuma da yazma da YOK) ve 2.5.2 fikstürleri (`test/fixtures/p2b-v252/` vb.; fikstür v2.5.2'nin gerçek koduyla
+üretilir, elle yazılmaz). YASAK: P1'in dosyaları (`server/routes/invoices.mjs`, `server/routes/plans.mjs`, `server/routes/accounts.mjs`, `server/lib/migrations.mjs`,
+`server/lib/obligation-queue.mjs`, `server/lib/obligation-input.mjs`, `server/lib/held-replay.mjs`, `server/app.mjs`), `server/lib/general-ledger.mjs` (gerekiyorsa DUR —
+'BAŞ MİMAR KARARI GEREKİYOR'), `apply.mjs`, `report.mjs`, göç, `.github/**`. DÜŞÜK-1 ve DÜŞÜK-2 bu turda KODLANMAZ (SONRAKİ SÜRÜME).
+
+## Testler ve mutantlar
+- KABUL TABLOSU'nun her satırı kalıcı testte (devirli dosya v2.5.2 fikstüründen; iki saat dilimi). Değişen ileti cümleleri birebir metinle.
+- MUTANTLAR (4): (a) bütün dönem hücrelerini netleştir (bugünkü kod); (b) yalnız K yılının hücreleri; (c) fiş taşımasını üst sınırsız al; (d) okuyuculardan birinde eski toplam
+  (ör. yalnız ön denetimde). Ölmeyen mutant = eksik test. Tablo: mutant · öldüren test · ileti.
+- DEĞİŞEN BEKLENTİ: beklentisi değişen her eski test raporda test · önce → sonra · dayanak kararı; beklentisi değişmeyecek testi kırmızıya düşürüyorsan DUR.
+
+## Kenar durumlar
+Ocak mahsubu Geri Al edilmiş hâlde gelen 2.5.2 dosyası; Ocak'tan sonra Şubat da mahsuplu; önceki yılda hem mahsupsuz ay hem yıl aşan S4 çifti; önceki yıl hücresi eksi (azalış)
+olan dosya; iki önceki yıl (2024 ve 2025) hücresi; 01.01 / 31.12 tarihli belge (ders 13).
+
+## Bölme ve süre
+ANA YANIT ≤ 60 dk = madde 1 + V0 / V1 / V2 kabulü + eski kod kırmızısı + mutant (a) ve (b). Sonra madde 2, 3, kalan satırlar ve mutantlar. Toplam hedef 2–3 saat.
+
+## Hazırlık
+1. Kendi ağacında (kendi commit'in YOKKEN) `git reset --hard t253-p2b`; `git log --oneline -1` ile doğrula (etiket t253-p2b = 2.5.3 çalışma dalının kodu (t253-kucuk1) + P2 + P2b (KDV devir) — 2.5.3 sınama ağacı); değilse DUR ve bildir. `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK). Tarayıcı gerekiyorsa `PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194` (`playwright install` YOK). Çalışma klasörün `/root/destek-ortam/p2c` (yoksa aç); geçici dosyalar `/root/destek-ortam/p2c/tmp`.
+2. ÖNCE oku: `CLAUDE.md` (anayasa, test kuralı, dersler 1–60, yazım düzeni, kalıcı ürün kararları), `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` ve paketinin girdi dosyası `docs/devir/2.5.3-DEVAM/p2c-girdi.md` (planın C.0'ı ve kendi paket bölümü, iş listesinin B satırları ve ilgili karar kayıtları AYNEN). İş listelerinin BAŞKA bölümleri ve başka paketlerin maddeleri OKUNMAZ, yapılmaz (dar kapsam). Kâhin MODEL dosyaları OKUNMAZ, `test/bagimsiz/**` YAZILMAZ.
+
+KULLANICI KURALI — ÖNERİYİ UYGULA (14.11, AYNEN: "bana sorun varsa önerilerini uygula"): soru öneriyle yazılır; para / kapama / "kime kaç kez" kuralı dışındaki sorularda öneri uygulanır. Para / kapama / defter kuralı ayrışması KODLANMAZ, sorulur (ders 43).
+KULLANICI KURALI — SORU DÜZENİ (06.11, AYNEN: "bana soru sorduğunda eğer çok uç durumsa konu; seçeneklere uç durum böyle kalmasında sorun yok maddesi de ekle"): uç / seyrek durumda üçüncü seçenek 'Uç durum böyle kalsın (BİLİNEN SINIR)'.
+KULLANICI KURALI — DÖNGÜYE GİRME (20.11, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım"): programın davranışını, sayılarını, hızını ya da kullanıcının gördüğünü DEĞİŞTİRMEYEN her husus (test düzeni, araç, ölçüm nüansı, doğrulanmamış kuşku, sayıları doğru görünüm ayrıntısı) KOVALANMAZ; raporun 'SONRAKİ SÜRÜME' başlığına yazılır (2.5.3'te de aynen). Kalite kapıları AYNEN.
+KULLANICI KURALI — ÖZ ELEŞTİRİ (10.12, AYNEN: "önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut"): (3) ajan işi DAR — yalnız kendi paketinin maddeleri; (4) önerdiğin YENİ denetim / uyarı / özellik bu sürümde YAPILMAZ, raporun 'SONRAKİ SÜRÜME' başlığına yazılır (para / veri hatasını kapatıyorsa 'KULLANICIYA SORULMALI').
+KULLANICI KURALI — REFERANS PROGRAMLAR (12.11): yaygın muhasebe programları referans alınabilir; bir programın davranışı ancak belgesi / ekranı okunmuşsa dayanak yazılır, hafızadan 'şu program böyle yapar' denmez.
+DERS 57 (kullanıcı 30.11.2026 onayı): yeni ya da değişen her düğme / kutu / seçici aynı satırdaki komşusuyla yazı ailesi, punto, yükseklik, çerçeve bakımından ekran görüntüsünde karşılaştırılır ve e2e'de hesaplanmış stil denetimiyle tutulur.
+DERS 58 (kullanıcı 04.12.2026 03:51 UTC onayı): yeni test / araç / uçtan uca dosyası ekleyen her işin dar testine kaynak tarayan testler girer (`test/lisans-servisi-izolasyonu.test.mjs`, `test/platform-tasinabilirlik.test.mjs`, `test/yazim-duzeni.test.mjs`, `test/ci-kapi-listesi.test.mjs`, `test/kanit-araci.test.mjs`); seyrek kopyaya `.claude` de alınır. Yeni uçtan uca dosyası CI listesinde olmadığı için `ci-kapi-listesi` kırmızı olursa nedeni okunur ve raporun CI LİSTESİ bölümüne yazılır — listeyi ana oturum ekler; öbür kırmızılar senin işin.
+DERS 59 (kullanıcı 04.12.2026 08:08 UTC onayı, AYNEN: "önerini uygula"): KABUL TESTİNİN VERİSİ AYIRT EDİCİ SEÇİLİR — beklenen her sayı, olası yanlış yolların (dağıtım sırası, tarih yerine vade ya da devir günü, yuvarlama, yanlış seçenek dalı, yanlış yıl) her birinde FARKLI çıkacak veriyle seçilir; tek veriyle ayırt edilemiyorsa ikinci veri eklenir; kalıcı kabul testi yazılırken 'hangi yanlış kod bu testi geçerdi?' sorusu yazılı yanıtlanır (testin başında kısa yorum + raporda DERS 59 TABLOSU: test · beklenen sayı · ayırt ettiği yanlış yollar · ayırt edemediği varsa neden).
+
+KULLANICI KURALI — DEVİR NEDEN DURDU (27.11.2026 11:39 UTC, AYNEN: "devir yapılırken bir sebeple duruyorya, nedenini kullanıcıya açıkça türkçe yazsın program, önerilerine ek olarak bunuda uygula."): devri durduran HER neden kullanıcıya açık Türkçe cümleyle yazılır — ne oldu (kayıt / cari / tutar / tarih), devir neden duruyor, ne yapmalı, nereye gidilecek; iç kod / İngilizce ileti gösterilmez; birden çok neden birlikte listelenir; Devir Raporu'nda da yer alır. Devire dokunan değişiklikte bu cümleler bozulmaz; değişen cümle raporda önce → sonra yazılır.
+
+## Ortak kurallar
+- Yanıtın ve raporun TÜRKÇE. Her bitmiş adımı (kod + testi + kanıtı) HEMEN commit et; commit'e yalnız kendi yolların (`git add <yol>`; `-A` / `-u` / `commit -a` YOK — ders 44). Zamanlanmış görev KURMA. Kendi arka plan işin sürerken rapor vermeden BİTİRME — turun biterse ajan DURUR; arka plan işi bitince kendiliğinden yeniden uyanman GARANTİ DEĞİL ve o arada raporun yarım görünür ('bildirim gelince tamamlarım' deyip durma). Uzun koşuyu arka planda başlattıysan bitişini ÖN PLANDA bekle: `timeout 580 tail --pid=<pid> -f /dev/null` (gerekirse art arda; bu boş döngü sayılmaz), sonra sonucu oku; bekleme için `sleep`li boş döngü kurma.
+- ANA YANIT ≤ 60 dk (plan C.0): düzeltme + çekirdek testleri + eski kod kırmızısı commit'lenip yedek dalına gönderilir ve rapor taslağının EN BAŞINA 'ANA YANIT HAZIR: <commit> (<saat UTC>)' satırı yazılır (commit + yedek dalı); ana oturum o commit'ten yeniden koşuya paralel başlar. Kalan maddeler süre hedefiyle sürer; ana oturum 'bitir ve raporla' derse o an yarım kalanı DENENMEYEN'e yazıp raporlarsın (ders 46).
+- AJAN KOŞAR, yalnız (plan C.0): değişen alanın testleri; eski kodda kırmızı (ders 7; eski kod AYRI kopyada — ders 23 / 51); para çekirdeğinde 3–5 mutant. AJANA VERİLMEZ (ana oturum / CI koşar): tam `npm test`, uçtan uca YIĞINI (yalnız kendi yeni / değişen senaryon koşulur), komşu taraması (KOMŞU LİSTESİNİ `git grep` ile çıkarıp rapora yazarsın — ders 10 / 60; koşan ana oturum), ikinci saat diliminde geniş koşu, tohum / mutabakat koşusu, kâhin karşılaştırması, gerçek veri, hız ölçümü.
+- YEDEK DALI (kullanıcı 02.12.2026, AYNEN: "ortam kopmasına karşı çalışacak ajanlar iş bitince hep yüklesin"; 2.5.3'te BM-SORU-45 ile aynen): HER commit'ten sonra ve iş bitince (rapor commit'i dahil) KENDİ yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-253-p2c`; ağ hatasında 2 / 4 / 8 / 16 sn bekleyip en çok 4 kez yeniden dene; reddedilirse ZORLAMA (`-f` / `--force` YOK) — raporda yaz. Çalışma dalına (`claude/epic-thompson-w0lc2l`), master'a ve etiketlere PUSH YOK; birleştirme ana oturumda (yedek dalında CI koşmaz — ci.yml bu dalları dışarıda bırakır). Commit iletisine `[uzun-dogrulama]` YAZILMAZ. Raporda yedek dalının son commit'i (`git ls-remote origin claude/ajan-253-p2c`) yazılır.
+- KESİNTİYE KARŞI (kullanıcı 03.12.2026, AYNEN: "oertam kopması tam bir baş belası, bu yüzden ajanların biten işleri hemen kaydetmesi çok önemli değil mi"): (a) rapor taslağına yazdığın HER bölüm / tablo hemen commit + yedek dalı — taslak commit'siz beklemez; (b) /dev/shm KULLANILMAZ (aşağıdaki BELLEK GRUBU); üretmesi uzun süren veri ve her koşunun ham çıktısı `/root/destek-ortam/p2c/` altına yazılır, kanıt olacak olanı biter bitmez commit edilir; (c) uzun koşu (≤ ~30 dk'lık parça) başlatmadan ÖNCE o ana kadarki her şey commit + yedek dalında olur; (d) rapor taslağında 'SÜREN KOŞU' satırı (koşu adı, başlangıç saati, kanıt yolu) koşu başlarken yazılır, bitince sonuçla değiştirilir.
+- GEÇİCİ DOSYA (kullanıcı 04.12.2026 06:18 UTC, S-DISK-3 = A, AYNEN: "önerini uygula"): her test / araç / sunucu koşusunu `TMPDIR=/root/destek-ortam/p2c/tmp` ile başlat (klasörü önce aç); kök diskteki `/tmp`'ye test artığı bırakma; işin bitince yalnız KENDİ `/root/destek-ortam/p2c/tmp` klasörünü TAM yoluyla sil. Başkasının klasörüne dokunma.
+- BELLEK GRUBU: ana oturumun ve BÜTÜN ajanların kabuk süreçleri TEK bellek grubunu paylaşır (sınır ~13,7 GB); `/dev/shm` bu sınıra SAYILIR → eski kod kopyaları, sınama ağaçları, veri kopyaları ve geçici klasörler DİSKTE (`/root/destek-ortam/p2c/...`); kopyalar `git worktree add --detach` ile (etiketler görünür — `git archive` kopyasında v2.5.1 etiketi yok, testlerin v2.5.1 bölümleri SESSİZ atlanır); ağır koşudan önce grubun boşluğu okunur — `CG=/sys/fs/cgroup/memory$(grep ':memory:' /proc/self/cgroup | cut -d: -f3); echo $(( ($(cat $CG/memory.limit_in_bytes) - $(awk '/^total_rss /{print $2}' $CG/memory.stat) - $(awk '/^total_shmem /{print $2}' $CG/memory.stat)) / 1048576 )) MB` — 2048 MB'ın altındaysa ağır koşu BAŞLATILMAZ; öldürülen koşu (sinyal 9, 'Killed') BELİRSİZ sayılır ve yeniden koşulur (ders 2).
+- GIT_DIR / GIT_WORK_TREE VERME (ders 54). `pkill` / `killall` / joker `rm` YOK; yalnız kendi oluşturduğun TAM yol silinir (ders 36). Disk 5 GB'ın altına düşmez (`df -h /`). İşin bitince kendi eski kod kopyalarını `git worktree remove --force <tam yol>` ile kaldır.
+- Para / kapama / defter kuralı ayrışması ya da kararların söylemediği durum çıkarsa KODLAMA — raporda 'KULLANICIYA SORULMALI' (iki seçenek + öneri + her okumada hangi sayı ne olur; uç durumsa üçüncü seçenek). Mimari seçimse 'BAŞ MİMAR KARARI GEREKİYOR'.
+- Rapor taslağını adım adım `docs/devir/2.5.3-DEVAM/p2c-rapor.md`'ye yaz ve commit et; SON İLETİN bu raporun kendisidir.
+- Commit iletisi sonunda TAM olarak şu iki satır (model adı HİÇBİR yerde yazılmaz — kod, yorum, commit, belge):
+  Co-Authored-By: Claude <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og
+- Her yeni test: eski kodda (taban; AYRI kopya — `git worktree add --detach /root/destek-ortam/p2c/eski-<kısa> t253-p2b` — DİSKTE; ders 23, 25, 51) BEKLENEN NEDENLE kırmızı (iletisi okunur — ders 7, 38), yeni kodda yeşil; YENİ / DEĞİŞEN testlerin iki saat diliminde (TZ=UTC ve TZ=Europe/Istanbul); göreli tarih + sahte saat (ders 13; "bugün"ü okuyan ekran testi `test/fixtures/surec-saati-sabah.mjs`'i İLK içe aktarır — ders 22). Sayılar VERİ TABANINDAN / yanıt gövdesinden okunur (ders 3, 12). Eski kopyaya yalnız YENİ test dosyaları girer.
+- Koşular `HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=<kendi klasörün> node tools/kanit.mjs kos p2c-<ad> -- <komut>`; BÜTÜN test koşuların `bash /root/destek-ortam/yuk-kilit.sh <komut...>` sarıcısıyla (ölçüm kilidini PAYLAŞILAN alır, bekleyen ölçüme yol verir; düz `flock -s -w` KULLANMA); her arka plan koşusu `timeout -k 5 <sn>` (parçanın ölçülen süresinin 1,5 katından kısa olmasın — ders 55); önce `cat /proc/loadavg`, 4'ün üstündeyse tek seferlik bekle.
+- TEST BÖLME (kullanıcı 02.12.2026, AYNEN: "kapsayıcı kopmasına önlem olarak sen ve ajanlar 30 dakikayı geçecek testleri bölerek yapın"): 30 dakikayı aşacak HER koşu ≤ ~30 dk'lık PARÇALARA bölünür; her parça kendi `kanit.mjs kos` kaydıyla (`-p<n>`) AYRI koşulur, biter bitmez kanıtı commit + yedek dalı. Eksik ya da yarım parça varsa sonuç BELİRSİZ (ders 2).
+- Kanıt (ham çıktılar) `docs/kanit/<bugünün tarihi>/p2c-*` altında, ayrı 'Kanıt:' commit'iyle. Dosya adında Windows'ta açılmayan karakter olmaz (ders 33). Kaynak tarayan test `/\r?\n/` ile böler (ders 27).
+- Dosyaya dokunan (silen / taşıyan / kilitleyen) her yeni test Windows'ta da geçecek biçimde yazılır (ders 48); Windows koşusu ana oturumda CI ile okunur.
+- Kılavuza DOKUNMA (son adayda toplu güncellenir); kılavuz için önerdiğin kısa 'nasıl yapılır' metnini rapora yaz. `.github/**`, `package.json`, `tools/**`, göç dosyaları (migrations) YASAK (görev metnin açıkça izin vermedikçe) — gerekiyorsa DUR, raporda 'BAŞ MİMAR KARARI GEREKİYOR'. Yeni ekran senaryosu açabilirsin; ci.yml'ye EKLEME — raporda 'CI listesine eklenecek'.
+- Kullanıcıya görünen adlar YAZIM DÜZENİ'ne uyar (pencere / düğme / sütun / seçenek adlarında her sözcüğün ilk harfi büyük; cümleler cümle düzeninde); ekran = PDF = Excel; raporda alt TOPLAM satırı. Ekrana dokunan her değişiklikte ekran görüntüsü alınır ve BAKILIR (ders 57).
+
+## Rapor (son iletin; Türkçe)
+EN BAŞTA 'ANA YANIT HAZIR' satırı ve değişen her gözlenebilir davranış (önce → sonra; ekran adıyla, örnek sayılarla); değişen dosyalar; madde tablosu (B satırı · yapılan · test · durum); yeni / değişen testlerin eski kodda kırmızı NEDENİ + yeni kodda yeşili (iki TZ); kabul koşullarının sayıları; DERS 59 TABLOSU; mutant tablosu (varsa); KOMŞU LİSTESİ (ana oturum koşacak; `git grep` komutuyla); ekran görüntülerinin yolları; KULLANICIYA SORULMALI; BAŞ MİMAR KARARI GEREKİYOR; SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; 'CI listesine eklenecek'; kılavuz metni önerisi; commit listesi; yedek dalının ucu; ana oturumun yeniden koşacağı komutlar.
