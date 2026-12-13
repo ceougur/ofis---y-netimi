@@ -1,0 +1,584 @@
+TAP version 13
+# (node:8535) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P2c — 2.5.2 ile devredilmiş dosya: açılış artığı yalnız 2.5.2'nin taşıdığı tutar (S-P2-ESKI-B = A, S-D4A8-2 = B) — KABUL TABLOSU
+    # Subtest: V0: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00; Geri Al → ön izleme İ −60 / 100; yeniden mahsup 100; mizan 191 0 / 360 -340 (önce = sonra)
+    ok 1 - V0: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00; Geri Al → ön izleme İ −60 / 100; yeniden mahsup 100; mizan 191 0 / 360 -340 (önce = sonra)
+      ---
+      duration_ms: 1198.179545
+      type: 'test'
+      ...
+    # Subtest: V1: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00; Geri Al → ön izleme İ −60 / 100; yeniden mahsup 100; mizan 191 10 / 360 -340 (önce = sonra)
+    ok 2 - V1: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00; Geri Al → ön izleme İ −60 / 100; yeniden mahsup 100; mizan 191 10 / 360 -340 (önce = sonra)
+      ---
+      duration_ms: 173.796473
+      type: 'test'
+      ...
+    # Subtest: V2: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00; Geri Al → ön izleme İ −60 / 100; yeniden mahsup 100; mizan 191 80 / 360 -340 (önce = sonra)
+    ok 3 - V2: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00; Geri Al → ön izleme İ −60 / 100; yeniden mahsup 100; mizan 191 80 / 360 -340 (önce = sonra)
+      ---
+      duration_ms: 171.120964
+      type: 'test'
+      ...
+    # Subtest: V3: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00; Geri Al → ön izleme İ −60 / 100; yeniden mahsup 100; mizan 191 0 / 360 -420 (önce = sonra)
+    ok 4 - V3: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00; Geri Al → ön izleme İ −60 / 100; yeniden mahsup 100; mizan 191 0 / 360 -420 (önce = sonra)
+      ---
+      duration_ms: 165.698499
+      type: 'test'
+      ...
+    # Subtest: V1 ikinci devir (bugün 05.02.2028, K 31.12.2027; Ocak 2027 mahsubuna DOKUNULMADAN): KDV mahsubu yüzünden DURMAZ
+    ok 5 - V1 ikinci devir (bugün 05.02.2028, K 31.12.2027; Ocak 2027 mahsubuna DOKUNULMADAN): KDV mahsubu yüzünden DURMAZ
+      ---
+      duration_ms: 382.484551
+      type: 'test'
+      ...
+    # Subtest: V4: Ocak mahsubundan SONRA Ocak alışı iptal (20 azalış) → Ocak Etkin (değişmedi sayılmaz), azalış Şubat'ın mahsubunda düşülür (S4): Şubat İ −20, ödenecek 20
+    ok 6 - V4: Ocak mahsubundan SONRA Ocak alışı iptal (20 azalış) → Ocak Etkin (değişmedi sayılmaz), azalış Şubat'ın mahsubunda düşülür (S4): Şubat İ −20, ödenecek 20
+      ---
+      duration_ms: 144.383527
+      type: 'test'
+      ...
+    1..6
+ok 1 - P2c — 2.5.2 ile devredilmiş dosya: açılış artığı yalnız 2.5.2'nin taşıdığı tutar (S-P2-ESKI-B = A, S-D4A8-2 = B) — KABUL TABLOSU
+  ---
+  duration_ms: 2237.004952
+  type: 'suite'
+  ...
+# Subtest: P2c — saf: açılış artığının ölçüsü (vatOpeningResidue) kenar durumları
+    # Subtest: yıl içi S4 çifti (2026-10 −20 / 2026-12 +20): artık yok — bugünkü gibi
+    ok 1 - yıl içi S4 çifti (2026-10 −20 / 2026-12 +20): artık yok — bugünkü gibi
+      ---
+      duration_ms: 0.265131
+      type: 'test'
+      ...
+    # Subtest: yıl aşan S4 çifti (2025-12 −X / 2026-01 +X) tek başına: artık yok; artıkla birlikte: yalnız artık (−60)
+    ok 2 - yıl aşan S4 çifti (2025-12 −X / 2026-01 +X) tek başına: artık yok; artıkla birlikte: yalnız artık (−60)
+      ---
+      duration_ms: 0.213811
+      type: 'test'
+      ...
+    # Subtest: iki önceki yıl (2024 ve 2025) mahsupsuz alış hücreleri (artı): artığı yemez
+    ok 3 - iki önceki yıl (2024 ve 2025) mahsupsuz alış hücreleri (artı): artığı yemez
+      ---
+      duration_ms: 0.124467
+      type: 'test'
+      ...
+    # Subtest: önceki yılın mahsupsuz ayı, önceki yılın S4 çiftinden SONRA (çift önce kapanır, mahsupsuz artı sayılmaz)
+    ok 4 - önceki yılın mahsupsuz ayı, önceki yılın S4 çiftinden SONRA (çift önce kapanır, mahsupsuz artı sayılmaz)
+      ---
+      duration_ms: 0.17275
+      type: 'test'
+      ...
+    # Subtest: önceki yıl bloğu NET EKSİ (tek eksi hücre, önce de sonra da karşılayan artı yok): karar bekleyen dal — P2c'nin ölçüsüyle artığa girer (eskiden başlayarak dağıtılır)
+    ok 5 - önceki yıl bloğu NET EKSİ (tek eksi hücre, önce de sonra da karşılayan artı yok): karar bekleyen dal — P2c'nin ölçüsüyle artığa girer (eskiden başlayarak dağıtılır)
+      ---
+      duration_ms: 0.056989
+      type: 'test'
+      ...
+    # Subtest: devredilen yılda karşılanmamış artı (2.5.2'de mahsuptan sonra artmış ay) önceki gibi nete girer
+    ok 6 - devredilen yılda karşılanmamış artı (2.5.2'de mahsuptan sonra artmış ay) önceki gibi nete girer
+      ---
+      duration_ms: 0.054613
+      type: 'test'
+      ...
+    # Subtest: 31.12 / 01.01 sınırı: dönemi açılış ayı (2027-01) olan hücre artık değil; açılış 01.01.2027'de, dönem 31.12.2026'nın ayı
+    ok 7 - 31.12 / 01.01 sınırı: dönemi açılış ayı (2027-01) olan hücre artık değil; açılış 01.01.2027'de, dönem 31.12.2026'nın ayı
+      ---
+      duration_ms: 0.044581
+      type: 'test'
+      ...
+    1..7
+ok 2 - P2c — saf: açılış artığının ölçüsü (vatOpeningResidue) kenar durumları
+  ---
+  duration_ms: 1.186434
+  type: 'suite'
+  ...
+# Subtest: P2c — madde 2: İndirilecek KDV bu aya kayıt girilmeden arttığında ileti gerçeği söyler
+    # Subtest: Ekim alışı Ekim mahsubundan sonra iptal → Kasım mahsubu −20 taşır → alış Ekim'e yeniden girilir: ret Kasım 2026, 'bu aya ya da aynı yılın önceki aylarına', 'eksi 20,00 TL iken 0,00 TL'
+    ok 1 - Ekim alışı Ekim mahsubundan sonra iptal → Kasım mahsubu −20 taşır → alış Ekim'e yeniden girilir: ret Kasım 2026, 'bu aya ya da aynı yılın önceki aylarına', 'eksi 20,00 TL iken 0,00 TL'
+      ---
+      duration_ms: 1029.628711
+      type: 'test'
+      ...
+    1..1
+ok 3 - P2c — madde 2: İndirilecek KDV bu aya kayıt girilmeden arttığında ileti gerçeği söyler
+  ---
+  duration_ms: 1029.804288
+  type: 'suite'
+  ...
+# Subtest: P2c — madde 3: iletinin yıl sayısı ve Aralık dışı azalışın nedeni; değişmeyen cümleler (girdi §5)
+    # Subtest: K−1 artığı (Aralık 2026 mahsuplu): Neden yıl sayısıyla — '2025 yılının … yalnız Aralık 2026 mahsubu …'
+    ok 1 - K−1 artığı (Aralık 2026 mahsuplu): Neden yıl sayısıyla — '2025 yılının … yalnız Aralık 2026 mahsubu …'
+      ---
+      duration_ms: 1.615277
+      type: 'test'
+      ...
+    # Subtest: K−1 artığı, Aralık 2026 hareketsiz ve mahsupsuz (girdi §5 aralikyok): neOldu ve adımlar AYNEN; Neden yıl sayısıyla
+    ok 2 - K−1 artığı, Aralık 2026 hareketsiz ve mahsupsuz (girdi §5 aralikyok): neOldu ve adımlar AYNEN; Neden yıl sayısıyla
+      ---
+      duration_ms: 0.507254
+      type: 'test'
+      ...
+    # Subtest: kendi yıl, Aralık DIŞI azalış (girdi §5 ekim): neOldu nedeni söyler ('… mahsubu bu kayıttan önce yapıldığı için düşülmedi, yeniden mahsupta düşülür'); Neden ve adımlar AYNEN
+    ok 3 - kendi yıl, Aralık DIŞI azalış (girdi §5 ekim): neOldu nedeni söyler ('… mahsubu bu kayıttan önce yapıldığı için düşülmedi, yeniden mahsupta düşülür'); Neden ve adımlar AYNEN
+      ---
+      duration_ms: 0.211443
+      type: 'test'
+      ...
+    # Subtest: iki ayda azalış + sonraki ay mahsuplu (girdi §5 s5): adımlar AYNEN; kilitli Aralık (girdi §5 kilit): kilit adımı AYNEN
+    ok 4 - iki ayda azalış + sonraki ay mahsuplu (girdi §5 s5): adımlar AYNEN; kilitli Aralık (girdi §5 kilit): kilit adımı AYNEN
+      ---
+      duration_ms: 0.555365
+      type: 'test'
+      ...
+    # Subtest: yalnız Hesaplanan KDV değiştiyse cümle bugünkü gibi 'bu aya KDV'li kayıt girildi ya da değişti'; artı tutar eksi yazılmaz
+    ok 5 - yalnız Hesaplanan KDV değiştiyse cümle bugünkü gibi 'bu aya KDV'li kayıt girildi ya da değişti'; artı tutar eksi yazılmaz
+      ---
+      duration_ms: 0.193543
+      type: 'test'
+      ...
+    1..5
+ok 4 - P2c — madde 3: iletinin yıl sayısı ve Aralık dışı azalışın nedeni; değişmeyen cümleler (girdi §5)
+  ---
+  duration_ms: 3.299616
+  type: 'suite'
+  ...
+# (node:8536) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P2d — 2.5.2 ile devredilmiş dosya: önceki yılların mahsupsuz hareketi artığa girmez, yıl aşan S4 en yakın eksiyle eşleşir — KABUL TABLOSU
+    # Subtest: E1: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00 TL; Geri Al → ön izleme İ -60 / 100; yeniden mahsup 100; mizan 191 0 / 360 -340 önce = sonra
+    not ok 1 - E1: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00 TL; Geri Al → ön izleme İ -60 / 100; yeniden mahsup 100; mizan 191 0 / 360 -340 önce = sonra
+      ---
+      duration_ms: 1107.459337
+      type: 'test'
+      location: '/root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:92:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        KDV Özeti Ocak 2027 (Geri Al'dan sonra)
+        + actual - expected
+        
+          [
+        +   undefined,
+        +   '120,00 TL'
+        -   '60,00 TL',
+        -   '100,00 TL'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '60,00 TL'
+        1: '100,00 TL'
+      actual:
+        1: '120,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:101:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: E2: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00 TL; Geri Al → ön izleme İ -60 / 100; yeniden mahsup 100; mizan 191 10 / 360 -380 önce = sonra
+    not ok 2 - E2: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00 TL; Geri Al → ön izleme İ -60 / 100; yeniden mahsup 100; mizan 191 10 / 360 -380 önce = sonra
+      ---
+      duration_ms: 113.372663
+      type: 'test'
+      location: '/root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:92:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Ocak 2027 (2.5.2'nin yazdığı) 'Mahsuptan Sonra Değişti' DEĞİL
+        + actual - expected
+        
+          [
+            4000,
+            -6000,
+            10000,
+        +   true
+        -   false
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 4000
+        1: -6000
+        2: 10000
+        3: false
+      actual:
+        0: 4000
+        1: -6000
+        2: 10000
+        3: true
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:96:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: E3: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00 TL; Geri Al → ön izleme İ -60 / 100; yeniden mahsup 100; mizan 191 20 / 360 -340 önce = sonra
+    ok 3 - E3: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00 TL; Geri Al → ön izleme İ -60 / 100; yeniden mahsup 100; mizan 191 20 / 360 -340 önce = sonra
+      ---
+      duration_ms: 174.535531
+      type: 'test'
+      ...
+    # Subtest: E5: Ocak 2027 Etkin, KDV Özeti Ödenecek 120,00 TL; Geri Al → ön izleme İ -80 / 120; yeniden mahsup 120; mizan 191 10 / 360 -340 önce = sonra
+    ok 4 - E5: Ocak 2027 Etkin, KDV Özeti Ödenecek 120,00 TL; Geri Al → ön izleme İ -80 / 120; yeniden mahsup 120; mizan 191 10 / 360 -340 önce = sonra
+      ---
+      duration_ms: 166.489778
+      type: 'test'
+      ...
+    # Subtest: E1 ikinci devir (bugün 05.02.2028, K 31.12.2027; Ocak 2027 mahsubuna DOKUNULMADAN): KDV mahsubu yüzünden DURMAZ, 'kayıt girildi' cümlesi çıkmaz
+    not ok 5 - E1 ikinci devir (bugün 05.02.2028, K 31.12.2027; Ocak 2027 mahsubuna DOKUNULMADAN): KDV mahsubu yüzünden DURMAZ, 'kayıt girildi' cümlesi çıkmaz
+      ---
+      duration_ms: 122.574714
+      type: 'test'
+      location: '/root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:113:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        liste: Ocak 2027 'Mahsuptan Sonra Değişti' değil
+        + actual - expected
+        
+        + [
+        +   '2027-01'
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0: '2027-01'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:115:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: E2 ikinci devir (bugün 05.02.2028, K 31.12.2027; Ocak 2027 mahsubuna DOKUNULMADAN): KDV mahsubu yüzünden DURMAZ, 'kayıt girildi' cümlesi çıkmaz
+    not ok 6 - E2 ikinci devir (bugün 05.02.2028, K 31.12.2027; Ocak 2027 mahsubuna DOKUNULMADAN): KDV mahsubu yüzünden DURMAZ, 'kayıt girildi' cümlesi çıkmaz
+      ---
+      duration_ms: 115.567476
+      type: 'test'
+      location: '/root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:113:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        liste: Ocak 2027 'Mahsuptan Sonra Değişti' değil
+        + actual - expected
+        
+        + [
+        +   '2027-01'
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0: '2027-01'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:115:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..6
+not ok 5 - P2d — 2.5.2 ile devredilmiş dosya: önceki yılların mahsupsuz hareketi artığa girmez, yıl aşan S4 en yakın eksiyle eşleşir — KABUL TABLOSU
+  ---
+  duration_ms: 1801.387428
+  type: 'suite'
+  location: '/root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:90:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:8536) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P2d — 2.5.3'ün KENDİ devri: açılışta dönem etiketli artık doğmaz (devirli = devirsiz eş)
+    # Subtest: C0: devirli Ocak 2027 ödenecek 40 = devirsiz; mizan 191 0 / 360 −340 = devirsiz
+    ok 1 - C0: devirli Ocak 2027 ödenecek 40 = devirsiz; mizan 191 0 / 360 −340 = devirsiz
+      ---
+      duration_ms: 2400.605903
+      type: 'test'
+      ...
+    # Subtest: C1: devirli Ocak 2027 ödenecek 40 = devirsiz; mizan 191 0 / 360 −340 = devirsiz
+    not ok 2 - C1: devirli Ocak 2027 ödenecek 40 = devirsiz; mizan 191 0 / 360 −340 = devirsiz
+      ---
+      duration_ms: 2379.375373
+      type: 'test'
+      location: '/root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:180:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli Ocak 2027 ön izleme: taşınan azalış yok
+        + actual - expected
+        
+          [
+            4000,
+        +   -2000,
+        +   -2000,
+        +   6000
+        -   0,
+        -   0,
+        -   4000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 4000
+        1: 0
+        2: 0
+        3: 4000
+      actual:
+        0: 4000
+        1: -2000
+        2: -2000
+        3: 6000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:186:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: C2: devirli Ocak 2027 ödenecek 40 = devirsiz; mizan 191 10 / 360 −340 = devirsiz
+    ok 3 - C2: devirli Ocak 2027 ödenecek 40 = devirsiz; mizan 191 10 / 360 −340 = devirsiz
+      ---
+      duration_ms: 2364.662894
+      type: 'test'
+      ...
+    # Subtest: C3: devirli Ocak 2027 ödenecek 40 = devirsiz; mizan 191 10 / 360 −340 = devirsiz
+    not ok 4 - C3: devirli Ocak 2027 ödenecek 40 = devirsiz; mizan 191 10 / 360 −340 = devirsiz
+      ---
+      duration_ms: 2398.337506
+      type: 'test'
+      location: '/root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:180:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli Ocak 2027 ön izleme: taşınan azalış yok
+        + actual - expected
+        
+          [
+            4000,
+        +   -1000,
+        +   -1000,
+        +   5000
+        -   0,
+        -   0,
+        -   4000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 4000
+        1: 0
+        2: 0
+        3: 4000
+      actual:
+        0: 4000
+        1: -1000
+        2: -1000
+        3: 5000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:186:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 6 - P2d — 2.5.3'ün KENDİ devri: açılışta dönem etiketli artık doğmaz (devirli = devirsiz eş)
+  ---
+  duration_ms: 9543.628439
+  type: 'suite'
+  location: '/root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:178:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: P2d — saf: ölçünün kenar durumları (vatOpeningResidue)
+    # Subtest: önceki yılın mahsupsuz ayları 'artı önce, eksi sonra' (C1 / E1 deseni): net sıfır → artık yok; artıkla birlikte yalnız artık
+    not ok 1 - önceki yılın mahsupsuz ayları 'artı önce, eksi sonra' (C1 / E1 deseni): net sıfır → artık yok; artıkla birlikte yalnız artık
+      ---
+      duration_ms: 0.688819
+      type: 'test'
+      location: '/root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:206:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + [
+        +   {
+        +     minor: -2000,
+        +     month: '2025-12',
+        +     year: 2027
+        +   }
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0:
+          year: 2027
+          month: '2025-12'
+          minor: -2000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:207:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: azalış ile onu karşılayan devredilen yıl mahsubu arasında mahsupsuz artı ay (E2): artık −60
+    not ok 2 - azalış ile onu karşılayan devredilen yıl mahsubu arasında mahsupsuz artı ay (E2): artık −60
+      ---
+      duration_ms: 0.452702
+      type: 'test'
+      location: '/root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:210:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            {
+        +     minor: -5000,
+        -     minor: -6000,
+              month: '2026-12',
+              year: 2027
+            }
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          year: 2027
+          month: '2026-12'
+          minor: -6000
+      actual:
+        0:
+          year: 2027
+          month: '2026-12'
+          minor: -5000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:211:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: devredilen yılın artısı en YAKIN eksiyle eşleşir (ilk eksiyle değil): 2025-11 +10 / 2025-12 −10 / 2026-03 −20 / 2026-04 +20 / 2026-12 −60 → −60
+    not ok 3 - devredilen yılın artısı en YAKIN eksiyle eşleşir (ilk eksiyle değil): 2025-11 +10 / 2025-12 −10 / 2026-03 −20 / 2026-04 +20 / 2026-12 −60 → −60
+      ---
+      duration_ms: 0.319481
+      type: 'test'
+      location: '/root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:213:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            {
+        +     minor: -1000,
+        +     month: '2026-03',
+        +     year: 2027
+        +   },
+        +   {
+              minor: -6000,
+              month: '2026-12',
+              year: 2027
+            }
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          year: 2027
+          month: '2026-12'
+          minor: -6000
+      actual:
+        0:
+          year: 2027
+          month: '2026-03'
+          minor: -1000
+        1:
+          year: 2027
+          month: '2026-12'
+          minor: -6000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:214:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: aynı ayda hem artı hem eksi hücre (iki açılış maddesi) tek hücre olarak netleşir
+    ok 4 - aynı ayda hem artı hem eksi hücre (iki açılış maddesi) tek hücre olarak netleşir
+      ---
+      duration_ms: 0.103477
+      type: 'test'
+      ...
+    # Subtest: kısmi yıl aşan çift (−30 / +10): eksinin kalanı (−20) eski yıl bloğunda NET EKSİ kalır — karar bekleyen dal, P2c'nin bugünkü ölçüsü (artığa girer)
+    ok 5 - kısmi yıl aşan çift (−30 / +10): eksinin kalanı (−20) eski yıl bloğunda NET EKSİ kalır — karar bekleyen dal, P2c'nin bugünkü ölçüsü (artığa girer)
+      ---
+      duration_ms: 0.069966
+      type: 'test'
+      ...
+    # Subtest: kısmi yıl aşan çift (−10 / +30): artının kalanı (+20) devredilen yılda nete girer → −40
+    ok 6 - kısmi yıl aşan çift (−10 / +30): artının kalanı (+20) devredilen yılda nete girer → −40
+      ---
+      duration_ms: 0.151905
+      type: 'test'
+      ...
+    # Subtest: devredilen yılın artısı önce kendi yılındaki en yakın eksiyi, kalanı bir önceki eksiyi karşılar: 2025-12 −10 / 2026-02 −20 / 2026-03 +30 / 2026-12 −60 → −60
+    ok 7 - devredilen yılın artısı önce kendi yılındaki en yakın eksiyi, kalanı bir önceki eksiyi karşılar: 2025-12 −10 / 2026-02 −20 / 2026-03 +30 / 2026-12 −60 → −60
+      ---
+      duration_ms: 0.089828
+      type: 'test'
+      ...
+    1..7
+not ok 7 - P2d — saf: ölçünün kenar durumları (vatOpeningResidue)
+  ---
+  duration_ms: 2.135321
+  type: 'suite'
+  location: '/root/destek-ortam/p2d/mut/test/devir-p2d-kdv-acilis-253.test.mjs:202:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..7
+# tests 36
+# suites 7
+# pass 27
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12032.879824
