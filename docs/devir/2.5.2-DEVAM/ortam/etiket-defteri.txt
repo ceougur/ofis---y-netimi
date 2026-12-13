@@ -74,3 +74,5 @@ t253-d3e 5ec8fb376
 t253-d3f 567a44fbc
 # h1b = H1b paketinin yedek dalı ucu claude/ajan-253-h1b (taban t253-d3e; YEREL etiket, 12.12.2026) — dar kontrol dk-h1b'nin farkı t253-d3e..t253-h1b
 t253-h1b cd71d84aa
+t253-k1-taban 09193c481 (çalışma dalı: KB-1d / KB-2c doğrulandı)
+t253-k1 2f069fa3c (küçük düzeltme turu 1: UI11 Devir Raporu - PDF + d5t2-yenile beklentisi; yedek dalı claude/ajan-253-ana-k1)
