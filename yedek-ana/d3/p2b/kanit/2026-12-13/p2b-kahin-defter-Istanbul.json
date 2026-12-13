@@ -1,0 +1,32 @@
+{
+  "ad": "p2b-kahin-defter-Istanbul",
+  "komut": "npm run test:kahin-defter",
+  "commit": "1bf0d226b39ae7ce1d0ce516e208a618e9fe227e",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T03:59:28.017Z",
+  "sure_sn": 5.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "kahin-defter",
+    "toplam": 187,
+    "gecen": 187,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/p2b/kanit/2026-12-13/p2b-kahin-defter-Istanbul.log",
+  "klasor": "/root/destek-ortam/ana-yk/p2b-taban",
+  "ham_cikti_sha256": "5b985839324fe93856874cbfab3b4ba28d1fe42a3fdf5b2be609e8fcef99052f",
+  "ham_cikti_bayt": 2825
+}

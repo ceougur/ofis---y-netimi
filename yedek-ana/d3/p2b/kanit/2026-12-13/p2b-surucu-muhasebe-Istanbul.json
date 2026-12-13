@@ -1,0 +1,32 @@
+{
+  "ad": "p2b-surucu-muhasebe-Istanbul",
+  "komut": "npm run test:surucu-muhasebe",
+  "commit": "1bf0d226b39ae7ce1d0ce516e208a618e9fe227e",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T03:59:33.760Z",
+  "sure_sn": 1203.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 29356,
+    "gecen": 28378,
+    "basarisiz": 240,
+    "iptal": 0,
+    "atlanan": 738
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 240 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/p2b/kanit/2026-12-13/p2b-surucu-muhasebe-Istanbul.log",
+  "klasor": "/root/destek-ortam/ana-yk/p2b-taban",
+  "ham_cikti_sha256": "28ae6a8d5bda76347f2c13c6cfeeae8fc7d8f914eea4b519c57822330f7da0b2",
+  "ham_cikti_bayt": 300075
+}

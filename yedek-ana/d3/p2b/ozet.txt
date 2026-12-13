@@ -1,0 +1,4 @@
+03:40:35 kahin-defter UTC çıkış 0 · [kanit] p2b-kahin-defter-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1bf0d22 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+03:59:27 surucu-muhasebe UTC çıkış 1 · [kanit] p2b-surucu-muhasebe-UTC: BAŞARISIZ (çıkış 1; 240 başarısız, 0 iptal) · çıkış 1 · 28378/29356 geçti, 240 başarısız, 0 iptal, 738 atlanan · commit 1bf0d22 +1 izlenmeyen · lin
+03:59:33 kahin-defter Europe/Istanbul çıkış 0 · [kanit] p2b-kahin-defter-Istanbul: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1bf0d22 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+04:19:37 surucu-muhasebe Europe/Istanbul çıkış 1 · [kanit] p2b-surucu-muhasebe-Istanbul: BAŞARISIZ (çıkış 1; 240 başarısız, 0 iptal) · çıkış 1 · 28378/29356 geçti, 240 başarısız, 0 iptal, 738 atlanan · commit 1bf0d22 +1 izlenmeyen �
