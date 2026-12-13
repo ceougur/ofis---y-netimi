@@ -96,6 +96,8 @@
    k43-04 (KS43-2 SUS); §15 Y40-3 değişmezinin 'değer ↔ değer (1.3 ↔ Y41-1 (d))' kabulü KS42-4 = A ile tutarlı; mutantlar 491–493 (+ 486) DEĞERLE.
 35. Bakım 44 (§56; KS43-1 = A, KS43-2 = A): k42-03 M5 / k43-02 KA1 / KA2 'Tahsil Edilen' SUS → değer (karttan alınan paranın tamamı); k43-04 (kilit kalkınca bölünme değişmez — SUS → değer),
    k44-01 (iade İPTALİ + başka açık borç — yazıldığı andaki bölünme; 'Tahsil Edilen' KS44-1 SUS); mutantlar 494–495 DEĞERLE.
+36. Bakım 45 (§57; KS44-1 = A): k44-01 'Tahsil Edilen' SUS → değer (sınıfı bitmiş, yeniden açık kart — karttan alınan paranın tamamı), k45-01 (iade İPTALİ + kart seçilmeden alınan para;
+   avans kartın kendi taksitine döner — 'Tahsil Edilen' 700); mutant 496 DEĞERLE.
 Çıktı: TAP benzeri sayılar + son satır "N/M denetim geçti". Çıkış 0 yalnız hepsi geçerse.
 """
 import importlib.util
