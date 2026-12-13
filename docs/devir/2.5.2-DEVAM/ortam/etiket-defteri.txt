@@ -88,3 +88,4 @@ t253-p2-brl 4b225c04b — P2 ailesi birleşim adayı (çalışma dalı dce6dcef8
 t253-p4a 6ab9a4963  2.5.3 P4a ucu (yedek dalı claude/ajan-253-p4a; taban t253-p2-brl) — P5 tabanı
 t253-p3b 18a89ca30  2.5.3 P3b ucu (yedek dalı claude/ajan-253-p3b; taban t253-p2-brl)
 t253-p34 a6026ada0  2.5.3 P4a + P3b birleşim adayı (t253-p4a + t253-p3b; çakışmasız)
+t253-p5 b6ee629b4  2.5.3 P5 ucu — ikinci devir dönem sonucu denetimi (yedek dalı claude/ajan-253-p5; taban t253-p4a)
