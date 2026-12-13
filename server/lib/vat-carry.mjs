@@ -156,10 +156,17 @@ export function vatCarryAt(inputOf, offsets, month, options = {}) {
 }
 
 /**
- * 2.5.3 P2b (S-P2-ESKI-B = A): devrin vergi açılışındaki (`voucher-open:devir-vat:<devir>:<dönem>`) dönem etiketli 191'in, dönemi açılış ayından ÖNCE (≤ K) olan NET alacak bakiyesi —
- * 2.5.2'nin devrinde Aralık artığı açılışa böyle geçiyordu ve yılın ilk (devirden önce yapılmış) mahsubu onu taşımıştı. Yalnız net EKSİ (alacak) tutar döner; dönem başına artı / eksi
- * hücreler (yıl içi S4 taşıması) birbirini götürür — 2.5.3'ün devri bu durumda durur, açılışta net artık doğmaz. Dönüş: [{ year (açılışın yılı), month (artığın dönemi), minor < 0 }]
- * (net tutar eksi dönem hücrelerine en yeniden başlayarak dağıtılır). KDV Mahsup Fişi (routes/tax.mjs figureTable) ve devir ön denetimi (plan-reader kdvMahsupsuzAylar) AYNI işlevi okur.
+ * 2.5.3 P2b (S-P2-ESKI-B = A): devrin vergi açılışındaki (`voucher-open:devir-vat:<devir>:<dönem>`) dönem etiketli 191'in, dönemi açılış ayından ÖNCE (≤ K) olan EKSİ (alacak) artığı —
+ * 2.5.2'nin devrinde Aralık artığı açılışa böyle geçiyordu ve yılın ilk (devirden önce yapılmış) mahsubu onu taşımıştı. Dönüş: [{ year (açılışın yılı), month (artığın dönemi), minor < 0 }]
+ * (tutar eksi dönem hücrelerine en yeniden başlayarak dağıtılır). KDV Mahsup Fişi (routes/tax.mjs figureTable — liste, ön izleme, yazım, KDV Özeti zinciri) ve devir ön denetimi
+ * (plan-reader kdvMahsupsuzAylar → preflight kdvMahsupSonrasiAylar) AYNI işlevi okur (tek ölçü).
+ * 2.5.3 P2c (Y-1; S-P2-ESKI-B = A + S-D4A8-2 = B): 2.5.2'nin taşıdığı artık = devirden önce mahsubu YAPILMIŞ ayların hücrelerinin (azalış ve onu karşılayan sonraki mahsubun artı yarısı —
+ * S4 çifti, yıl aşsa da) neti. Önceki yılların MAHSUPSUZ ayının 191'i (S-D4A8-2 = B: dönem etiketiyle açılışa geçen, yeni yılda mahsup edilemeyen bilinen fark — artı hücre) artığı
+ * YEMEZ. Hücreler dönem sırasıyla okunur: eksi hücre bekleyen azalıştır; artı hücre önce bekleyen azalışı karşılar (S4 çiftinin ikinci yarısı — yıl içi ya da yıl aşan); karşılayacak
+ * azalış kalmayan artı kısım önceki yıllarda (dönemi açılışın yılından en az iki yıl önce) mahsupsuz ayın 191'idir — sayılmaz; devredilen yılda (açılışın yılı − 1; 2.5.2'nin devrinde
+ * mahsupsuz ayı devri durdurduğundan bütün ayları mahsupludur) önceki gibi nete girer. Önceden (P2b) yılın BÜTÜN hücreleri netleşiyordu: önceki yılın mahsupsuz alışı (ör. 2025-12 +10)
+ * artığı (2026-12 −60) −50'ye indiriyor, Ocak mahsubu 'Mahsuptan Sonra Değişti' görünüyor ve yeniden mahsupta 10 TL eksik taşınıyordu.
+ * BİLİNEN SINIR: önceki yılın mahsupsuz ayı NET EKSİ (yalnız alıştan iade gibi) ve ondan sonra onu karşılayacak artı hücre yoksa o eksi tutar da artığa girer (P2b'de de böyleydi).
  */
 export function vatOpeningResidue(entries = []) {
   const prefix = "voucher-open:devir-vat:";
@@ -179,10 +186,22 @@ export function vatOpeningResidue(entries = []) {
   }
   const out = [];
   for (const [year, cells] of [...byYear].sort((a, b) => a[0] - b[0])) {
-    let rest = [...cells.values()].reduce((sum, minor) => sum + minor, 0);
+    const sorted = [...cells].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+    let waiting = 0;
+    let kept = 0;
+    for (const [period, minor] of sorted) {
+      if (minor < 0) {
+        waiting += minor;
+        continue;
+      }
+      const matched = Math.min(minor, -waiting);
+      waiting += matched;
+      if (yearOf(period) >= year - 1) kept += minor - matched;
+    }
+    let rest = waiting + kept;
     if (rest >= 0) continue;
     const parts = [];
-    for (const [month, minor] of [...cells].filter(([, minor]) => minor < 0).sort((a, b) => (a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0))) {
+    for (const [month, minor] of sorted.filter(([, minor]) => minor < 0).reverse()) {
       if (rest >= 0) break;
       const take = Math.max(rest, minor);
       parts.push({ year, month, minor: take });
