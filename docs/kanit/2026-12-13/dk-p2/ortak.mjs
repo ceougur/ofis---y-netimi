@@ -52,7 +52,7 @@ export const ozet = async (api, from, to) => {
   const S = Object.fromEntries(d.summary);
   const pick = ["Önceki Dönemden Devreden KDV", "Ödenecek KDV", "Sonraki Döneme Devreden KDV"].map(n => S[n]);
   const notes = d.rows.filter(r => !["Satış", "Serbest Meslek Makbuzu", "Satıştan İade", "Alış", "Alıştan İade"].includes(r[g])).map(r => [r[0], r[g], r[k]]);
-  return { devreden_odenecek_sonraki: pick, notes, notlar: d.notes || d.note || null };
+  return { devreden_odenecek_sonraki: pick, notes, mahsupNotu: S["Mahsuptan Sonra Değişen Ay"] || null, zincir: S["Zincirle Uyuşmayan Mahsup Fişi"] || null };
 };
 export const sides = [];
 export async function kapat() { for (const s of sides.reverse()) await s.server?.close?.().catch?.(() => {}); }

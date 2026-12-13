@@ -1,0 +1,72 @@
+##### ekim agent-af69e9d7f5f504ce3 UTC
+devirli liste önce: [["2026-10",8000,2000,6000,0,"etkin"],["2026-11",20000,0,20000,0,"etkin"],["2026-12",10000,6000,4000,0,"DEGISTI"]]
+devirli ön izleme 1 durdurur: [{"kod":"kdv-mahsup-sonrasi-degisti","ayrinti":["2026-10"],"yeniden":["2026-12"],"neOldu":"Ekim 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 20,00 TL iken 0,00 TL oldu (20,00 TL azaldı); Aralık 2026 mahsubunda düşülür.","neden":"İndirilecek KDV'yi azaltan fark yalnız aynı yılın sonraki mahsubunda düşülür, yeni yılın mahsubuna geçmez. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.","neYapmali":["Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin.","Aralık 2026'yı yeniden mahsup edin.","Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."]}]
+devirli ön izleme 1 uyarır: []
+devirli adımlar: ["geri 2026-12","mahsup 2026-12 → 200 [10000,4000,6000,0,[[0,4000,\"\"]]]"]
+devirli liste adımlardan sonra: [["2026-10",8000,2000,6000,0,"etkin"],["2026-11",20000,0,20000,0,"etkin"],["2026-12",10000,4000,6000,0,"etkin"]]
+devirli ön izleme 2 durdurur: []
+devirli vat_openings: [["191","2026-10",-2000],["191","2026-12",2000],["360","",-32000]]
+devirli yeni yıl KDV penceresi oncekiYilMahsupsuz: {"var":true,"aylar":["2026-10","2026-12"]}
+devirli: {"ocak":[4000,0,4000,0],"mizan":{"m191":0,"m190":0,"m360":-36000,"m391":0}}
+devirsiz liste önce: [["2026-10",8000,2000,6000,0,"etkin"],["2026-11",20000,0,20000,0,"etkin"],["2026-12",10000,6000,4000,0,"DEGISTI"]]
+devirsiz ön izleme 1 durdurur: [{"kod":"kdv-mahsup-sonrasi-degisti","ayrinti":["2026-10"],"yeniden":["2026-12"],"neOldu":"Ekim 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 20,00 TL iken 0,00 TL oldu (20,00 TL azaldı); Aralık 2026 mahsubunda düşülür.","neden":"İndirilecek KDV'yi azaltan fark yalnız aynı yılın sonraki mahsubunda düşülür, yeni yılın mahsubuna geçmez. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.","neYapmali":["Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin.","Aralık 2026'yı yeniden mahsup edin.","Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."]}]
+devirsiz ön izleme 1 uyarır: []
+devirsiz adımlar: ["geri 2026-12","mahsup 2026-12 → 200 [10000,4000,6000,0,[[0,4000,\"\"]]]"]
+devirsiz liste adımlardan sonra: [["2026-10",8000,2000,6000,0,"etkin"],["2026-11",20000,0,20000,0,"etkin"],["2026-12",10000,4000,6000,0,"etkin"]]
+devirsiz ön izleme 2 durdurur: []
+devirsiz: {"ocak":[4000,0,4000,0],"mizan":{"m191":0,"m190":0,"m360":-36000,"m391":0}}
+SONUÇ devirli = devirsiz: true
+##### aralikyok agent-af69e9d7f5f504ce3 UTC
+devirli liste önce: [["2025-12",2000,1000,1000,0,"etkin"],["2026-11",20000,4000,16000,0,"etkin"]]
+devirli ön izleme 1 durdurur: [{"kod":"kdv-mahsup-sonrasi-degisti","ayrinti":["2025-12"],"yeniden":[],"neOldu":"Aralık 2025 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 10,00 TL iken 0,00 TL oldu (10,00 TL azaldı); Aralık 2026 mahsubu yapılmadığı için düşülmedi.","neden":"Geçen yılın mahsubundan sonra girilen azalışı yalnız bu yılın Aralık mahsubu ayrı satırla düşer. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.","neYapmali":["Aralık 2026'yı mahsup edin (Aralık 2026 ayında KDV hareketi olmasa da mahsup yapılabilir).","Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."]}]
+devirli ön izleme 1 uyarır: []
+devirli adımlar: ["mahsup 2026-12 → 200 [0,-1000,1000,0,[[1000,0,\"2025-12\"]]]"]
+devirli liste adımlardan sonra: [["2025-12",2000,1000,1000,0,"etkin"],["2026-11",20000,4000,16000,0,"etkin"],["2026-12",0,-1000,1000,0,"etkin"]]
+devirli ön izleme 2 durdurur: []
+devirli vat_openings: [["360","",-18000]]
+devirli yeni yıl KDV penceresi oncekiYilMahsupsuz: {"var":false,"aylar":[]}
+devirli: {"ocak":[4000,0,4000,0],"mizan":{"m191":0,"m190":0,"m360":-22000,"m391":0}}
+devirsiz liste önce: [["2025-12",2000,1000,1000,0,"etkin"],["2026-11",20000,4000,16000,0,"etkin"]]
+devirsiz ön izleme 1 durdurur: [{"kod":"kdv-mahsup-sonrasi-degisti","ayrinti":["2025-12"],"yeniden":[],"neOldu":"Aralık 2025 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 10,00 TL iken 0,00 TL oldu (10,00 TL azaldı); Aralık 2026 mahsubu yapılmadığı için düşülmedi.","neden":"Geçen yılın mahsubundan sonra girilen azalışı yalnız bu yılın Aralık mahsubu ayrı satırla düşer. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.","neYapmali":["Aralık 2026'yı mahsup edin (Aralık 2026 ayında KDV hareketi olmasa da mahsup yapılabilir).","Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."]}]
+devirsiz ön izleme 1 uyarır: []
+devirsiz adımlar: ["mahsup 2026-12 → 200 [0,-1000,1000,0,[[1000,0,\"2025-12\"]]]"]
+devirsiz liste adımlardan sonra: [["2025-12",2000,1000,1000,0,"etkin"],["2026-11",20000,4000,16000,0,"etkin"],["2026-12",0,-1000,1000,0,"etkin"]]
+devirsiz ön izleme 2 durdurur: []
+devirsiz: {"ocak":[4000,0,4000,0],"mizan":{"m191":0,"m190":0,"m360":-22000,"m391":0}}
+SONUÇ devirli = devirsiz: true
+##### ekim eski UTC
+devirli liste önce: [["2026-10",8000,2000,6000,0,"etkin"],["2026-11",20000,0,20000,0,"etkin"],["2026-12",10000,6000,4000,0,"etkin"]]
+devirli ön izleme 1 durdurur: [{"kod":"kdv-mahsup-sonrasi-degisti","ayrinti":["2026-12"],"neOldu":"Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 40,00 TL oldu (20,00 TL azaldı).","neden":"İndirilecek KDV'yi azaltan fark KDV Mahsup Fişi listesinde 'Mahsuptan Sonra Değişti' olarak görünmez, bir sonraki mahsupta düşülür; bu aydan sonra devir kesim gününe kadar mahsubu yapılacak ay olmadığı için fark düşülmeden yeni yıla geçer. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.","neYapmali":["Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin.","Aralık 2026'yı yeniden mahsup edin.","Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."]}]
+devirli ön izleme 1 uyarır: []
+devirli adımlar: ["geri 2026-12","mahsup 2026-12 → 200 [10000,4000,6000,0,[[0,4000,\"\"]]]"]
+devirli liste adımlardan sonra: [["2026-10",8000,2000,6000,0,"etkin"],["2026-11",20000,0,20000,0,"etkin"],["2026-12",10000,4000,6000,0,"etkin"]]
+devirli ön izleme 2 durdurur: []
+devirli vat_openings: [["191","2026-10",-2000],["191","2026-12",2000],["360","",-32000]]
+devirli yeni yıl KDV penceresi oncekiYilMahsupsuz: {"var":true,"aylar":["2026-10","2026-12"]}
+devirli: {"ocak":[4000,0,4000,0],"mizan":{"m191":0,"m190":0,"m360":-36000,"m391":0}}
+devirsiz liste önce: [["2026-10",8000,2000,6000,0,"etkin"],["2026-11",20000,0,20000,0,"etkin"],["2026-12",10000,6000,4000,0,"etkin"]]
+devirsiz ön izleme 1 durdurur: [{"kod":"kdv-mahsup-sonrasi-degisti","ayrinti":["2026-12"],"neOldu":"Aralık 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 40,00 TL oldu (20,00 TL azaldı).","neden":"İndirilecek KDV'yi azaltan fark KDV Mahsup Fişi listesinde 'Mahsuptan Sonra Değişti' olarak görünmez, bir sonraki mahsupta düşülür; bu aydan sonra devir kesim gününe kadar mahsubu yapılacak ay olmadığı için fark düşülmeden yeni yıla geçer. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.","neYapmali":["Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin.","Aralık 2026'yı yeniden mahsup edin.","Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."]}]
+devirsiz ön izleme 1 uyarır: []
+devirsiz adımlar: ["geri 2026-12","mahsup 2026-12 → 200 [10000,4000,6000,0,[[0,4000,\"\"]]]"]
+devirsiz liste adımlardan sonra: [["2026-10",8000,2000,6000,0,"etkin"],["2026-11",20000,0,20000,0,"etkin"],["2026-12",10000,4000,6000,0,"etkin"]]
+devirsiz ön izleme 2 durdurur: []
+devirsiz: {"ocak":[4000,0,4000,0],"mizan":{"m191":0,"m190":0,"m360":-36000,"m391":0}}
+SONUÇ devirli = devirsiz: true
+##### aralikyok eski UTC
+devirli liste önce: [["2025-12",2000,1000,1000,0,"etkin"],["2026-11",20000,4000,16000,0,"etkin"]]
+devirli ön izleme 1 durdurur: [{"kod":"kdv-mahsup-sonrasi-degisti","ayrinti":["2026-11"],"neOldu":"Kasım 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 40,00 TL iken 30,00 TL oldu (10,00 TL azaldı).","neden":"İndirilecek KDV'yi azaltan fark KDV Mahsup Fişi listesinde 'Mahsuptan Sonra Değişti' olarak görünmez, bir sonraki mahsupta düşülür; bu aydan sonra devir kesim gününe kadar mahsubu yapılacak ay olmadığı için fark düşülmeden yeni yıla geçer. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.","neYapmali":["Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Kasım 2026 satırında Geri Al'ı seçin.","Kasım 2026'yı yeniden mahsup edin.","Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."]}]
+devirli ön izleme 1 uyarır: []
+devirli adımlar: ["geri 2026-11","mahsup 2026-11 → 200 [20000,3000,17000,0,[[0,3000,\"\"]]]"]
+devirli liste adımlardan sonra: [["2025-12",2000,1000,1000,0,"etkin"],["2026-11",20000,3000,17000,0,"etkin"]]
+devirli ön izleme 2 durdurur: []
+devirli vat_openings: [["191","2025-12",-1000],["191","2026-11",1000],["360","",-18000]]
+devirli yeni yıl KDV penceresi oncekiYilMahsupsuz: {"var":true,"aylar":["2025-12","2026-11"]}
+devirli: {"ocak":[4000,0,4000,0],"mizan":{"m191":0,"m190":0,"m360":-22000,"m391":0}}
+devirsiz liste önce: [["2025-12",2000,1000,1000,0,"etkin"],["2026-11",20000,4000,16000,0,"etkin"]]
+devirsiz ön izleme 1 durdurur: [{"kod":"kdv-mahsup-sonrasi-degisti","ayrinti":["2026-11"],"neOldu":"Kasım 2026 KDV mahsubundan sonra bu aya ya da önceki aylara İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 40,00 TL iken 30,00 TL oldu (10,00 TL azaldı).","neden":"İndirilecek KDV'yi azaltan fark KDV Mahsup Fişi listesinde 'Mahsuptan Sonra Değişti' olarak görünmez, bir sonraki mahsupta düşülür; bu aydan sonra devir kesim gününe kadar mahsubu yapılacak ay olmadığı için fark düşülmeden yeni yıla geçer. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.","neYapmali":["Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Kasım 2026 satırında Geri Al'ı seçin.","Kasım 2026'yı yeniden mahsup edin.","Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."]}]
+devirsiz ön izleme 1 uyarır: []
+devirsiz adımlar: ["geri 2026-11","mahsup 2026-11 → 200 [20000,3000,17000,0,[[0,3000,\"\"]]]"]
+devirsiz liste adımlardan sonra: [["2025-12",2000,1000,1000,0,"etkin"],["2026-11",20000,3000,17000,0,"etkin"]]
+devirsiz ön izleme 2 durdurur: []
+devirsiz: {"ocak":[4000,0,4000,0],"mizan":{"m191":0,"m190":0,"m360":-22000,"m391":0}}
+SONUÇ devirli = devirsiz: true
