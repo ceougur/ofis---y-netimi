@@ -8031,3 +8031,15 @@ Kurgu (bakım 42–44 ile AYNI): F 01.12.2026 900 (3 adet × 300); Mevcut Borç 
   Tek kuyruk (bağlar önce, vadesi ilk gelen açık taksitten): karta bağlı 500 → t1 300, t2 200; bağsız 05.01 100 → t2 100; avans 200 (20.01) → t3 200 → Kalan 900 − 500 − 100 − 200 = **100**; taksit Ödenen **300 / 300 / 200** (sıra 05.01 önce okunsa da aynı toplamlar);
   bakiye 900 − 100 − 700 = **100**; Kasa 100 + 700 = **800**; bugün 02.04.2027 gecikmiş = t3 açık 100 (vade 01.04 < 02.04), en çok bakiye → **100** ('bugün'ü bir gün geri okuyan yol 0 — ders 13).
   'Tahsil Edilen' = karttan alınan **700** (B / 496: 500 — karta bağlanan; kart seçilmeden 100'ü sayan ya da 'Tahsil Edilen' + Kalan = Toplam diyen yol: 800; kart tutarı: 900).
+
+### Kod sırasında netleşen (bakım 45; yorum tablosu DEĞİŞMEDİ — ders 40)
+- Y45-1'in kodlanmış biçimi: bakım 44'ün KS44-1 dalı (kartta yazıldığı andaki görünen Kalan kaydı olan tahsilat, kart sınıfta değil, Kalan > 0 → 'Tahsil Edilen' SUS) kaldırıldı; kart, kartın kendi tahsilatının fazlası ('kartfazla') olduğundan
+  S154 B dalından geçer (S101 payı yoksa karttan alınan paranın tamamı; varsa S144 = C SUS AYNEN). Belirsiz satırı 'KS44-1' artık üretilmez. Bu dal kartın Kalan / taksit Ödenen etiketine S154 B notunu ekler (değer aynı — G3'te ETİKET 8: k44-01 / k45-01'in Kalan + üç taksit Ödenen).
+- Mutant 494 yalnız sınıf içindeki ya da kapanmış kartta (bakım 44 anlamı AYNEN); 496 yalnız sınıfı bitmiş, yeniden açık kartta.
+- k45-01'de mutant 495 (sınıf bitince yeniden bölme) Kalan / taksit Ödenen'i değiştirmez, 'Tahsil Edilen'i 800 (kuyruktaki ödenen — kartta fazla kalmaz) yapar — ek ayırıcı (495'in asıl ayırıcısı k44-01).
+- Elle sayıların hepsi (k44-01, k45-01) model koşulmadan yazıldı ve ilk koşuda tuttu; k45-01'de 'bugün' 01.04 okunursa gecikmiş 0 (elle denendi — ders 13 ayırıcısı).
+
+### DENENMEYEN / BİLİNEN SINIRLAR (bakım 45)
+- DENENMEYEN: rastgele üretici bu sınıfı KURMUYOR (girdi §3) — yalnız elle senaryolarla (k44-01, k45-01; sınıf içi / kapanmış hâl k42-03, k43-02, k43-04) denetli; yeniden açık hâlin S101 kolu (tahsilat yazılırken kart avansla ödenmiş sayılan kısım taşıyor — S144 = C SUS AYNEN) elle senaryoda kurulmadı;
+  kartın başka yolla (ör. kart tahsilatı silme) yeniden açılması kurulmadı (kural metni aynı — 'sınıfın bitmesi göstergeyi küçültmez'); kilit kaldırma yolu bu kurguda kartı kapatır (k43-04 — değerle); muhasebe kâhini tarafı okunmadı; devirli dosya kapsam dışı (Y41-3 AYNEN).
+- BİLİNEN SINIRLAR: KS44-1 kalktı; kâhinde bu alt hâlden kalan SUS yok. Sınıfın avanslı kartında faturanın belge açığı S141 = C ile yazılmaz (bugünkü BİLİNEN SINIR — DEĞİŞMEDİ).
