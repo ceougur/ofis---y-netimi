@@ -1,0 +1,6 @@
+=== V0
+liste: [["2027-01",4000,-6000,10000,0,"etkin"]]
+ikinci devir ön izleme: {"state":"done","kdvDurdurur":[],"digerDurdurur":[],"kdvUyarir":[]}
+=== V1
+liste: [["2027-01",4000,-6000,10000,0,"DEGISTI"]]
+ikinci devir ön izleme: {"state":"done","kdvDurdurur":[{"kod":"kdv-mahsup-sonrasi-degisti","ayrinti":["2027-01"],"yeniden":["2027-01"],"neOldu":"Ocak 2027 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: İndirilecek KDV -60,00 TL iken -50,00 TL oldu (10,00 TL arttı).","neden":"Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.","neYapmali":["Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Ocak 2027 satırında Geri Al'ı seçin.","Ocak 2027'yi yeniden mahsup edin.","Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."]}],"digerDurdurur":[],"kdvUyarir":[]}
