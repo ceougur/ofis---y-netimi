@@ -1,0 +1,32 @@
+#!/bin/bash
+# P3b ikinci koşu: d4a9 iki TZ, ders 58 kaynak tarayıcıları, e2e (İstanbul), gg244 ve açılış-düzeni e2e, mutantlar.
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a94e6b96d79368dd7
+M=/root/destek-ortam/p3b/mut
+export TMPDIR=/root/destek-ortam/p3b/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194
+cd "$W" || exit 1
+kos() { # ad tz sure komut...
+  local ad=$1 tz=$2 sn=$3; shift 3
+  TZ=$tz KANIT_DIR=docs/kanit timeout -k 5 "$sn" bash /root/destek-ortam/yuk-kilit.sh node tools/kanit.mjs kos "$ad" -- "$@"
+  echo "$ad exit $?"
+}
+kos p3b-d4a9-utc UTC 600 node --test test/devir-d4a9-ileti.test.mjs
+kos p3b-d4a9-ist Europe/Istanbul 600 node --test test/devir-d4a9-ileti.test.mjs
+kos p3b-kaynak-tarayici UTC 900 node --test test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs
+CIKTI=/root/destek-ortam/p3b/ekran-yeni-ist kos p3b-e2e-kilit-iletileri-ist Europe/Istanbul 900 node --disable-warning=ExperimentalWarning test/e2e/senaryo-kilit-iletileri-253.mjs
+kos p3b-e2e-gg244-numara-tarih-onay UTC 900 node --disable-warning=ExperimentalWarning test/e2e/gg244-numara-tarih-onay.mjs
+kos p3b-e2e-acilis-duzeni-250 UTC 900 node --disable-warning=ExperimentalWarning test/e2e/senaryo-acilis-duzeni-250.mjs
+
+# Mutantlar (kendi kopyam $M; her mutant sonrası dosya geri alınır)
+mutant() { # ad dosya python-degisim
+  local ad=$1 f=$2 py=$3
+  ( cd "$M" && python3 -I -c "$py" "$f" ) || { echo "$ad UYGULANAMADI"; return; }
+  ( cd "$M" && git diff --stat -- "$f" )
+  ( cd "$M" && TZ=UTC timeout -k 5 600 bash /root/destek-ortam/yuk-kilit.sh node --test test/kilit-iletileri-p3b-253.test.mjs > /root/destek-ortam/p3b/$ad.log 2>&1 )
+  echo "$ad exit $? $(grep -E '^# (pass|fail)' /root/destek-ortam/p3b/$ad.log | tr '\n' ' ') kirmizi: $(grep -E '^not ok|^    not ok' /root/destek-ortam/p3b/$ad.log | tr '\n' '|')"
+  ( cd "$M" && git checkout -- "$f" )
+}
+mutant p3b-mut1-sira server/lib/devir/kurallar.mjs 'import sys;p=sys.argv[1];s=open(p,encoding="utf-8").read();a="  `${year} yılına ait geç gelen bir belge girilecekse yönetici Yıl Sonu Devri'"'"'nden Devri Yenile ile devri yeniden yapmalı`,\n";b="  `Devrin kendisinde yapısal bir hata varsa yönetici Yıl Sonu Devri'"'"'nden Devri Geri Al'"'"'ı kullanmalı`,\n";assert s.count(a+b)==1;open(p,"w",encoding="utf-8").write(s.replace(a+b,b+a))'
+mutant p3b-mut2-kilit-blok server/routes/ledger.mjs 'import sys;p=sys.argv[1];s=open(p,encoding="utf-8").read();a="...devirDuzeltmeAdimlari(base.slice(0, 4))]";assert s.count(a)==1;open(p,"w",encoding="utf-8").write(s.replace(a,"\"Devrin kendisi düzeltilecekse yönetici Yıl Sonu Devri'"'"'nden Devri Geri Al'"'"'ı kullanmalı\"]"))'
+mutant p3b-mut3-gun server/lib/ledger-snapshots.mjs 'import sys;p=sys.argv[1];s=open(p,encoding="utf-8").read();a="            return cover && (!day || day > cover) ? cover : day;";assert s.count(a)==1;open(p,"w",encoding="utf-8").write(s.replace(a,"            return cover || day;"))'
+( cd "$M" && git status -s )
+echo BITTI
