@@ -86,3 +86,4 @@ t253-p2d 157cd19ef  2.5.3 P2d — açılış artığı ölçüsü (yedek dalı c
 t253-p2e bb49c6207  2.5.3 P2e — S-P2D-1 = A (ana oturum; t253-p2d + P2d raporu üstüne; yedek dalı claude/ajan-253-p2e)
 t253-p2-brl 4b225c04b — P2 ailesi birleşim adayı (çalışma dalı dce6dcef8 + t253-p2e)
 t253-p4a 6ab9a4963  2.5.3 P4a ucu (yedek dalı claude/ajan-253-p4a; taban t253-p2-brl) — P5 tabanı
+t253-p3b 18a89ca30  2.5.3 P3b ucu (yedek dalı claude/ajan-253-p3b; taban t253-p2-brl)
