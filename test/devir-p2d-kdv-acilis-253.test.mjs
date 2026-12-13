@@ -217,8 +217,8 @@ describe("P2d — saf: ölçünün kenar durumları (vatOpeningResidue)", () => 
     const cells = [open("2025-12", 2000), open("2025-12", -2000), open("2026-12", -6000)];
     assert.deepEqual(vatOpeningResidue(cells), only("2026-12", -6000));
   });
-  it("kısmi yıl aşan çift (−30 / +10): eksinin kalanı (−20) eski yıl bloğunda NET EKSİ kalır — karar bekleyen dal, P2c'nin bugünkü ölçüsü (artığa girer)", () => {
-    assert.deepEqual(r([["2025-12", -3000], ["2026-01", 1000], ["2026-12", -6000]]), [{ year: 2027, month: "2025-12", minor: -2000 }, { year: 2027, month: "2026-12", minor: -6000 }]);
+  it("kısmi yıl aşan çift (−30 / +10): eksinin kalanı (−20) eski yıl bloğunda NET EKSİ kalır — artığa girmez (S-P2D-1 = A; önce −20 da giriyordu)", () => {
+    assert.deepEqual(r([["2025-12", -3000], ["2026-01", 1000], ["2026-12", -6000]]), only("2026-12", -6000));
   });
   it("kısmi yıl aşan çift (−10 / +30): artının kalanı (+20) devredilen yılda nete girer → −40", () => {
     assert.deepEqual(r([["2025-12", -1000], ["2026-01", 3000], ["2026-12", -6000]]), only("2026-12", -4000));

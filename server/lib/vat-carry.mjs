@@ -172,8 +172,8 @@ export function vatCarryAt(inputOf, offsets, month, options = {}) {
  *      artının kalanı bir önceki eksiye geçer, eksinin kalanı sonraki artıyı bekler);
  *  (2) eşlenmeyen daha eski yıl hücreleri (artı ve eksi) SIRADAN BAĞIMSIZ tek blok olarak netleşir; blok net artı ya da sıfırsa atılır (önceki yılların mahsupsuz ayı 191'de yerinde kalır);
  *  (3) artık = devredilen yılın eşlenmeyen eksileri + eşlenmeyen artıları (önceki gibi nete girer).
- * NET EKSİ kalan eski yıl bloğu (ör. önceki yılın mahsuplu ayının alışı mahsupsuz ayda eski yönde iade edilmiş): bu dalın kuralı kullanıcı kararı bekliyor (ders 43 — rapor p2d
- * 'KULLANICIYA SORULMALI'); o yılın artığı P2c'nin bugünkü ölçüsüyle (residueOfYearP2c) okunur — davranış değişmez.
+ * NET EKSİ kalan eski yıl bloğu (ör. önceki yılın mahsuplu ayının alışı mahsupsuz ayda eski yönde iade edilmiş) da atılır — S-P2D-1 = A (kullanıcı 13.12.2026, ders 43):
+ * yeni yılın ilk mahsubunda düşülmez, 191'de yerinde kalır (devirli = devirsiz; vergisi önceki yılın beyannamesinde, program dışında düzeltilir).
  */
 export function vatOpeningResidue(entries = []) {
   const prefix = "voucher-open:devir-vat:";
@@ -194,8 +194,7 @@ export function vatOpeningResidue(entries = []) {
   const out = [];
   for (const [year, cells] of [...byYear].sort((a, b) => a[0] - b[0])) {
     const sorted = [...cells].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
-    const measured = residueOfYear(sorted, year);
-    let rest = measured === null ? residueOfYearP2c(sorted, year) : measured;
+    let rest = residueOfYear(sorted, year);
     if (rest >= 0) continue;
     const parts = [];
     for (const [month, minor] of sorted.filter(([, minor]) => minor < 0).reverse()) {
@@ -209,21 +208,17 @@ export function vatOpeningResidue(entries = []) {
   return out;
 }
 
-/** P2d ölçüsü (yukarıda): açılış yılının artığı (≤ 0 artık; > 0 yok). Eşlemeden sonra eski yıl bloğu NET EKSİYSE null (karar bekleyen dal — çağıran P2c ölçüsünü kullanır). */
+/** P2d ölçüsü (yukarıda): açılış yılının artığı (≤ 0 artık; > 0 yok). Eşlemeden sonra kalan eski yıl hücreleri işareti ne olursa olsun sayılmaz (S-D4A8-2 = B, S-P2D-1 = A). */
 function residueOfYear(sorted, year) {
   const closing = year - 1;
   const open = [];
   let kept = 0;
-  let oldPlus = 0;
   for (const [period, minor] of sorted) {
     if (minor < 0) {
       open.push({ period, minor });
       continue;
     }
-    if (yearOf(period) < closing) {
-      oldPlus += minor;
-      continue;
-    }
+    if (yearOf(period) < closing) continue;
     let left = minor;
     while (left > 0 && open.length) {
       const near = open[open.length - 1];
@@ -234,26 +229,7 @@ function residueOfYear(sorted, year) {
     }
     kept += left;
   }
-  const oldBlock = open.filter(cell => yearOf(cell.period) < closing).reduce((sum, cell) => sum + cell.minor, oldPlus);
-  if (oldBlock < 0) return null;
   return open.filter(cell => yearOf(cell.period) >= closing).reduce((sum, cell) => sum + cell.minor, kept);
-}
-
-/** P2c ölçüsü (2.5.3 P2c — DEĞİŞMEDİ; yalnız eski yıl bloğu net eksi kalan dalda): hücreler dönem sırasıyla, artı önce bekleyen azalışı karşılar; karşılayacak azalışı kalmayan
- * eski yıl (açılışın yılından en az iki yıl önce) artısı sayılmaz, devredilen yılınki nete girer. */
-function residueOfYearP2c(sorted, year) {
-  let waiting = 0;
-  let kept = 0;
-  for (const [period, minor] of sorted) {
-    if (minor < 0) {
-      waiting += minor;
-      continue;
-    }
-    const matched = Math.min(minor, -waiting);
-    waiting += matched;
-    if (yearOf(period) >= year - 1) kept += minor - matched;
-  }
-  return waiting + kept;
 }
 
 export function monthLastDay(ym) {
