@@ -1,0 +1,30 @@
+=== TOHUM 2 ESKI
+TOHUM: "2"
+devirli Ocak / devirsiz Ocak: [[4000,-1000,5000],[4000,0,4000]]
+mizan devirli / devirsiz: [{"m191":0,"m190":0,"m360":-34000,"m391":-10000},{"m191":-1000,"m190":0,"m360":-33000,"m391":-10000}]
+SONUÇ: "FARKLI"
+=== TOHUM 3 ESKI
+TOHUM: "3"
+devirli Ocak / devirsiz Ocak: [[4000,0,4000],[4000,0,4000]]
+mizan devirli / devirsiz: [{"m191":0,"m190":0,"m360":-39000,"m391":-8000},{"m191":0,"m190":0,"m360":-39000,"m391":-8000}]
+SONUÇ: "AYNI"
+=== TOHUM 5 ESKI
+TOHUM: "5"
+devirli Ocak / devirsiz Ocak: [[4000,-3000,7000],[4000,0,4000]]
+mizan devirli / devirsiz: [{"m191":0,"m190":0,"m360":-38000,"m391":-10000},{"m191":-3000,"m190":0,"m360":-35000,"m391":-10000}]
+SONUÇ: "FARKLI"
+=== TOHUM 10 ESKI
+TOHUM: "10"
+devirli Ocak / devirsiz Ocak: [[4000,-3000,7000],[4000,0,4000]]
+mizan devirli / devirsiz: [{"m191":0,"m190":0,"m360":-41000,"m391":-4000},{"m191":-3000,"m190":0,"m360":-38000,"m391":-4000}]
+SONUÇ: "FARKLI"
+=== TOHUM 23 ESKI
+TOHUM: "23"
+devirli Ocak / devirsiz Ocak: [[4000,-3000,7000],[4000,0,4000]]
+mizan devirli / devirsiz: [{"m191":0,"m190":0,"m360":-36000,"m391":-6000},{"m191":-3000,"m190":0,"m360":-33000,"m391":-6000}]
+SONUÇ: "FARKLI"
+=== TOHUM 30 ESKI
+TOHUM: "30"
+devirli Ocak / devirsiz Ocak: [[4000,-3000,7000],[4000,0,4000]]
+mizan devirli / devirsiz: [{"m191":3000,"m190":0,"m360":-45000,"m391":-8000},{"m191":0,"m190":0,"m360":-42000,"m391":-8000}]
+SONUÇ: "FARKLI"

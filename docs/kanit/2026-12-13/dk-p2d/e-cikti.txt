@@ -1,0 +1,58 @@
+=== E2 ADIM=1 v2.5.2
+v2.5.2 sonrası liste: []
+=== E2 ADIM=1 YENI
+liste: []
+2027-01 ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-6000,-6000,10000,true]
+2027-02 ön izleme [H, İ, taşınan, ödenecek, izin]: [0,-6000,-6000,6000,true]
+KDV Özeti Ocak: {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"60,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"100,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 60,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+mizan 01.01–31.03.2027: {"m191":-5000,"m190":0,"m360":-28000,"m391":-4000}
+=== E2 ADIM=1 ESKI
+liste: []
+2027-01 ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-5000,-5000,9000,true]
+2027-02 ön izleme [H, İ, taşınan, ödenecek, izin]: [0,-5000,-5000,5000,true]
+KDV Özeti Ocak: {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"50,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"90,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 50,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+mizan 01.01–31.03.2027: {"m191":-5000,"m190":0,"m360":-28000,"m391":-4000}
+=== E2 ADIM=2 v2.5.2
+v2.5.2 Şubat mahsubu [H, İ, ödenecek]: [2000,0,2000]
+v2.5.2 sonrası liste: [["2027-01",4000,-6000,10000,0,"DEGISTI"],["2027-02",2000,0,2000,0,"etkin"]]
+=== E2 ADIM=2 YENI
+liste: [["2027-01",4000,-6000,10000,0,"etkin"],["2027-02",2000,0,2000,0,"etkin"]]
+2027-01 ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-6000,-6000,10000,false]
+2027-02 ön izleme [H, İ, taşınan, ödenecek, izin]: [2000,0,0,2000,false]
+KDV Özeti Ocak: {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"60,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"100,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","KDV Mahsup Fişi":"Ocak 2027","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 60,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+mizan 01.01–31.03.2027: {"m191":1000,"m190":0,"m360":-40000,"m391":0}
+=== E2 ADIM=2 ESKI
+liste: [["2027-01",4000,-6000,10000,0,"DEGISTI"],["2027-02",2000,0,2000,0,"etkin"]]
+2027-01 ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-5000,-5000,9000,false]
+2027-02 ön izleme [H, İ, taşınan, ödenecek, izin]: [2000,0,0,2000,false]
+KDV Özeti Ocak: {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"50,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"90,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","KDV Mahsup Fişi":"Ocak 2027","Mahsuptan Sonra Değişen Ay":"Ocak 2027 (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin)","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 50,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+mizan 01.01–31.03.2027: {"m191":1000,"m190":0,"m360":-40000,"m391":0}
+=== G7 ADIM=1 v2.5.2
+v2.5.2 sonrası liste: []
+=== G7 ADIM=1 YENI
+liste: []
+2027-01 ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-6000,-6000,10000,true]
+2027-02 ön izleme [H, İ, taşınan, ödenecek, izin]: [0,-6000,-6000,6000,true]
+KDV Özeti Ocak: {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"60,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"100,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 60,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+mizan 01.01–31.03.2027: {"m191":-8000,"m190":0,"m360":-32000,"m391":-4000}
+=== G7 ADIM=1 ESKI
+liste: []
+2027-01 ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-8000,-8000,12000,true]
+2027-02 ön izleme [H, İ, taşınan, ödenecek, izin]: [0,-8000,-8000,8000,true]
+KDV Özeti Ocak: {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2025, Aralık 2026)":"80,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"120,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 80,00 TL (Aralık 2025, Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+mizan 01.01–31.03.2027: {"m191":-8000,"m190":0,"m360":-32000,"m391":-4000}
+=== G7 ADIM=2 v2.5.2
+v2.5.2 Şubat mahsubu [H, İ, ödenecek]: [2000,0,2000]
+v2.5.2 sonrası liste: [["2027-01",4000,-8000,12000,0,"DEGISTI"],["2027-02",2000,0,2000,0,"etkin"]]
+=== G7 ADIM=2 YENI
+liste: [["2027-01",4000,-8000,12000,0,"DEGISTI"],["2027-02",2000,0,2000,0,"etkin"]]
+2027-01 ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-6000,-6000,10000,false]
+2027-02 ön izleme [H, İ, taşınan, ödenecek, izin]: [2000,0,0,2000,false]
+KDV Özeti Ocak: {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"60,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"100,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","KDV Mahsup Fişi":"Ocak 2027","Mahsuptan Sonra Değişen Ay":"Ocak 2027 (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin)","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 60,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+mizan 01.01–31.03.2027: {"m191":0,"m190":0,"m360":-46000,"m391":0}
+=== G7 ADIM=2 ESKI
+liste: [["2027-01",4000,-8000,12000,0,"etkin"],["2027-02",2000,0,2000,0,"etkin"]]
+2027-01 ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-8000,-8000,12000,false]
+2027-02 ön izleme [H, İ, taşınan, ödenecek, izin]: [2000,0,0,2000,false]
+KDV Özeti Ocak: {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2025, Aralık 2026)":"80,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"120,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","KDV Mahsup Fişi":"Ocak 2027","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 80,00 TL (Aralık 2025, Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+mizan 01.01–31.03.2027: {"m191":0,"m190":0,"m360":-46000,"m391":0}
