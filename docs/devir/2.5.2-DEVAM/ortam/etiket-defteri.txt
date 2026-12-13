@@ -81,3 +81,4 @@ t253-p2b-taban 1bf0d226b (çalışma dalı 72e090251 + P2 6ef66b7cc + KB-2c 7487
 t253-kucuk1 72e090251
 # p2b = P2b paketinin yedek dalı ucu claude/ajan-253-p2b (taban t253-p2b-taban; YEREL etiket, 13.12.2026) — dk-p2 farkı t253-kucuk1..t253-p2b
 t253-p2b 5323a7d62
+t253-p2c 81a708429 — P2c ucu (P2 + P2b + P2c; 13.12.2026)
