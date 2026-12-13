@@ -1,0 +1,113 @@
+{
+  "ad": "p5-mutant-M5",
+  "komut": "node --test --test-concurrency=1 test/devir-p5-ikinci-devir-253.test.mjs",
+  "commit": "db76df4aa57f1f16a5bf9aad81e0a7d6d46cbc76",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T17:36:13.342Z",
+  "sure_sn": 16.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 12,
+    "gecen": 0,
+    "basarisiz": 3,
+    "iptal": 9,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 3 başarısız, 9 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P5 — V1 KÂR: 2026 kârı 5.000 (590 açılışla gelir), 2027 kârı 1.200 → ikinci devir tamamlanır; 590 = 6.200 alacak; V4 üçüncü devir › ön koşul: programın 2026 Mizan'ında dönem sonucu kâr 5.000 (6 / 7 net alacak); ilk devrin arşivinde 590 = 5.000 alacak; 2027 açılışında 590 = 5.000 alacak (olduğu gibi)",
+      "konum": "test/devir-p5-ikinci-devir-253.test.mjs:160:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "2.5.3 P5 — V1 KÂR: 2026 kârı 5.000 (590 açılışla gelir), 2027 kârı 1.200 → ikinci devir tamamlanır; 590 = 6.200 alacak; V4 üçüncü devir › ikinci devir (K 31.12.2027) tamamlanır; değişmez 'Arşiv 590 / 591 = Planın Dönem Sonucu' yeşil",
+      "konum": "test/devir-p5-ikinci-devir-253.test.mjs:166:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "2.5.3 P5 — V1 KÂR: 2026 kârı 5.000 (590 açılışla gelir), 2027 kârı 1.200 → ikinci devir tamamlanır; 590 = 6.200 alacak; V4 üçüncü devir › 2027 arşivi 590 = 6.200 alacak, 6 / 7 sınıfı sıfır; 2028 açılış fişi ve Mizan'ı 590 = 6.200 alacak; devirsiz kâhinle aynı; Mutabakat yeşil",
+      "konum": "test/devir-p5-ikinci-devir-253.test.mjs:169:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "2.5.3 P5 — V1 KÂR: 2026 kârı 5.000 (590 açılışla gelir), 2027 kârı 1.200 → ikinci devir tamamlanır; 590 = 6.200 alacak; V4 üçüncü devir › V4 üçüncü devir: 2028'de satış 700 → K 31.12.2028 devri tamamlanır; 2028 arşivi ve 2029 açılışı 590 = 6.900 alacak (birikir)",
+      "konum": "test/devir-p5-ikinci-devir-253.test.mjs:179:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "2.5.3 P5 — V1 KÂR: 2026 kârı 5.000 (590 açılışla gelir), 2027 kârı 1.200 → ikinci devir tamamlanır; 590 = 6.200 alacak; V4 üçüncü devir",
+      "konum": "test/devir-p5-ikinci-devir-253.test.mjs:150:1",
+      "hata": "`devirliKur: kuru koşu bitmedi: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 10.000,00 TL, bulunan alacak yönünde 5.000,00 TL.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.\",\"neYapmali\":[\"Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.\",\"Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 10.000,00 TL, bulunan alacak yönünde 5.000,00 TL. Denetimden geçmeyen de`"
+    },
+    {
+      "ad": "2.5.3 P5 — V2 ZARAR: 2026 zararı 3.000 (591), 2027 kârı 1.000 → tamamlanır; arşiv ve 2028 açılışı 591 borç 3.000 + 590 alacak 1.000 › ön koşul (programın gösterim kuralı ilk devrin arşivinden): 2026 zarar 3.000 → arşivde 591 = 3.000 borç; 2027 açılışında 591 = 3.000 borç",
+      "konum": "test/devir-p5-ikinci-devir-253.test.mjs:209:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "2.5.3 P5 — V2 ZARAR: 2026 zararı 3.000 (591), 2027 kârı 1.000 → tamamlanır; arşiv ve 2028 açılışı 591 borç 3.000 + 590 alacak 1.000 › ikinci devir tamamlanır; 2027 arşivi ve 2028 açılışı 591 borç 3.000 + 590 alacak 1.000 (kâr zararla netleşmez — 590 / 591 olduğu gibi); devirsiz kâhinle aynı",
+      "konum": "test/devir-p5-ikinci-devir-253.test.mjs:215:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "2.5.3 P5 — V2 ZARAR: 2026 zararı 3.000 (591), 2027 kârı 1.000 → tamamlanır; arşiv ve 2028 açılışı 591 borç 3.000 + 590 alacak 1.000",
+      "konum": "test/devir-p5-ikinci-devir-253.test.mjs:199:1",
+      "hata": "`devirliKur: kuru koşu bitmedi: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen borç yönünde 6.000,00 TL, bulunan borç yönünde 3.000,00 TL.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.\",\"neYapmali\":[\"Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.\",\"Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen borç yönünde 6.000,00 TL, bulunan borç yönünde 3.000,00 TL. Denetimden geçmeyen devir arşivi`"
+    },
+    {
+      "ad": "2.5.3 P5 — V3 MALİ MÜŞAVİR VİRMANI: V1 + 2027'de Mahsup Fişi 590 borç 5.000 / 570 alacak 5.000 → tamamlanır; 590 = 1.200, 570 = 5.000 alacak › ikinci devir tamamlanır; 2027 arşivi ve 2028 açılışı 590 = 1.200 alacak, 570 = 5.000 alacak (program 570'e kendiliğinden aktarım yapmaz); devirsiz kâhinle aynı",
+      "konum": "test/devir-p5-ikinci-devir-253.test.mjs:240:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "2.5.3 P5 — V3 MALİ MÜŞAVİR VİRMANI: V1 + 2027'de Mahsup Fişi 590 borç 5.000 / 570 alacak 5.000 → tamamlanır; 590 = 1.200, 570 = 5.000 alacak",
+      "konum": "test/devir-p5-ikinci-devir-253.test.mjs:227:1",
+      "hata": "`devirliKur: kuru koşu bitmedi: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 10.000,00 TL, bulunan alacak yönünde 5.000,00 TL.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.\",\"neYapmali\":[\"Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.\",\"Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 10.000,00 TL, bulunan alacak yönünde 5.000,00 TL. Denetimden geçmeyen de`"
+    },
+    {
+      "ad": "2.5.3 P5 — V0 (eski = yeni verisi): 2026 sonucu SIFIR, 2027 kârı 1.200 — tabanda da tamamlanır; çıktılar '\\# P5 V0 ozet' satırında karşılaştırılır › ikinci devir tamamlanır; açılış fişi, arşiv / yeni yıl Mizan'ı, Bilanço, Gelir Tablosu ve Devir Raporu'nun dönem sonucu satırları yazılır",
+      "konum": "test/devir-p5-ikinci-devir-253.test.mjs:262:3",
+      "hata": "V0: [\"Devir Denetimi Tutmadı: Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 2.400,00 TL, bulunan alacak yönünde 1.200,00 TL.\"] · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    },
+    {
+      "ad": "2.5.3 P5 — Devri Yenile ve Devri Geri Al ikinci yılda (V1 üzerinde) › Devri Yenile (oturumda 2027 Aralık satışı 300): yenilenmiş 2027 arşivi ve 2028 açılışı 590 = 6.500 alacak",
+      "konum": "test/devir-p5-ikinci-devir-253.test.mjs:294:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "2.5.3 P5 — Devri Yenile ve Devri Geri Al ikinci yılda (V1 üzerinde) › Devri Geri Al (2027 devri): dosya devir öncesine döner (590 = 5.000 alacak açılıştan, 2027 satışı 1.200 kapanmamış); ikinci devir yeniden yapılır ve tamamlanır (590 = 6.200)",
+      "konum": "test/devir-p5-ikinci-devir-253.test.mjs:313:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "2.5.3 P5 — Devri Yenile ve Devri Geri Al ikinci yılda (V1 üzerinde)",
+      "konum": "test/devir-p5-ikinci-devir-253.test.mjs:286:1",
+      "hata": "`devirliKur: kuru koşu bitmedi: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 10.000,00 TL, bulunan alacak yönünde 5.000,00 TL.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.\",\"neYapmali\":[\"Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.\",\"Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 10.000,00 TL, bulunan alacak yönünde 5.000,00 TL. Denetimden geçmeyen de`"
+    },
+    {
+      "ad": "2.5.3 P5 — V5 diş: 'Arşiv 590 / 591 = Planın Dönem Sonucu' yalnız bu devrin kapanış fişinin yazdığını ölçer; yanlış tutar ve fiş dışı 590 yine durdurur › doğru tutar tutar (590 = 6.200 alacak; açılış 5.000 beklenene eklenir); plan 1.201 derken kapanış 1.200 yazdıysa DURUR (beklenen −6.201, bulunan −6.200)",
+      "konum": "test/devir-p5-ikinci-devir-253.test.mjs:352:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P5 — V5 diş: 'Arşiv 590 / 591 = Planın Dönem Sonucu' yalnız bu devrin kapanış fişinin yazdığını ölçer; yanlış tutar ve fiş dışı 590 yine durdurur › yıl içi Mahsup Fişi 590 borç 5.000 / 570 alacak 5.000 sayılmaz (tutar); fiş DIŞI bir maddeyle 590'a 100 alacak girerse DURUR",
+      "konum": "test/devir-p5-ikinci-devir-253.test.mjs:359:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-13/p5-mutant-M5.log",
+  "klasor": "/root/destek-ortam/p5/mut",
+  "ham_cikti_sha256": "10d6de6f09a6f32d8a9ddc0f5a006259984f9db6a56a05242d58bad05b8ed5a6",
+  "ham_cikti_bayt": 23065
+}

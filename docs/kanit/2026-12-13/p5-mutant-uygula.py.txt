@@ -1,0 +1,29 @@
+# 2.5.3 P5 mutantları: python3 -I uygula.py <ağaç> <M1..M6>. Her mutant TEK değişiklik; dosya önce git checkout ile tabana döner (çağıran yapar).
+import sys
+root, m = sys.argv[1], sys.argv[2]
+def rep(rel, old, new):
+    p = f"{root}/{rel}"
+    s = open(p, encoding="utf-8").read()
+    assert s.count(old) == 1, (m, rel, s.count(old))
+    open(p, "w", encoding="utf-8").write(s.replace(old, new))
+AP = "server/lib/devir/apply.mjs"
+WHERE = """     WHERE l.account IN ('590', '591') AND v.date <= ? AND v.type NOT IN ('closing', 'prior-year-result')
+       AND NOT (v.type = 'reversal' AND v.reversal_of IN (SELECT id FROM ledger_vouchers WHERE type IN ('closing', 'prior-year-result')))`,"""
+if m == "M1":  # PROGRAM: ikinci ve sonraki devirde kapanış fişi (N-07, kâr) 590'a 100,00 TL eksik yazar (590 borç 100 / 570 alacak 100 aynı fişte; 6 / 7 ve plan kapanış bakiyeleri tutarlı kalır)
+    rep("server/lib/devir/plan.mjs",
+        """  if (net692 < 0) push("N-07", "closing", "closing", "Dönem Net Kârının 590 Hesabına Devri", [voucherLine("692", "", -net692), voucherLine("590", "", net692)]);""",
+        """  if (net692 < 0) push("N-07", "closing", "closing", "Dönem Net Kârının 590 Hesabına Devri", [voucherLine("692", "", -net692), voucherLine("590", "", net692), ...(year >= 2027 ? [voucherLine("590", "", 10000), voucherLine("570", "", -10000)] : [])]);""")
+elif m == "M2":  # DENETİM: yalnız Açılış Eşleştirme'yi sayan (eski — 'bütün 590 hareketini bu yılın sonucu sayan')
+    rep(AP, WHERE, """     WHERE l.account IN ('590', '591') AND v.date <= ?
+       AND (v.type = 'opening-match' OR (v.type = 'reversal' AND v.reversal_of IN (SELECT id FROM ledger_vouchers WHERE type = 'opening-match')))`,""")
+elif m == "M3":  # DENETİM: önceki yılın açılışını (Devir Açılış Fişi) hiç saymayan
+    rep(AP, WHERE, WHERE.replace("AND v.type NOT IN ('closing', 'prior-year-result')", "AND v.type NOT IN ('closing', 'prior-year-result', 'opening')"))
+elif m == "M4":  # DENETİM: yıl içi Mahsup Fişi'ni (virman) saymayan, yalnız açılışı sayan
+    rep(AP, WHERE, WHERE.replace("AND v.type NOT IN ('closing', 'prior-year-result')", "AND v.type NOT IN ('closing', 'prior-year-result', 'manual')"))
+elif m == "M5":  # DENETİM: kapanış fişini de 'fiş' sayan
+    rep(AP, WHERE, """     WHERE l.account IN ('590', '591') AND v.date <= ?`,""")
+elif m == "M6":  # DENETİM: kapatılmış (her zaman tuttu)
+    rep(AP, """push("arsiv-donem-sonucu", "Arşiv 590 / 591 = Planın Dönem Sonucu", "arsiv", true, got === want,""", """push("arsiv-donem-sonucu", "Arşiv 590 / 591 = Planın Dönem Sonucu", "arsiv", true, true,""")
+else:
+    raise SystemExit("bilinmeyen mutant")
+print("uygulandı", m)

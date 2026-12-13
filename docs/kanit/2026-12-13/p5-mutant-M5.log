@@ -1,0 +1,318 @@
+TAP version 13
+# (node:17797) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17797) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P5 — V1 KÂR: 2026 kârı 5.000 (590 açılışla gelir), 2027 kârı 1.200 → ikinci devir tamamlanır; 590 = 6.200 alacak; V4 üçüncü devir
+    # Subtest: ön koşul: programın 2026 Mizan'ında dönem sonucu kâr 5.000 (6 / 7 net alacak); ilk devrin arşivinde 590 = 5.000 alacak; 2027 açılışında 590 = 5.000 alacak (olduğu gibi)
+    not ok 1 - ön koşul: programın 2026 Mizan'ında dönem sonucu kâr 5.000 (6 / 7 net alacak); ilk devrin arşivinde 590 = 5.000 alacak; 2027 açılışında 590 = 5.000 alacak (olduğu gibi)
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:160:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: ikinci devir (K 31.12.2027) tamamlanır; değişmez 'Arşiv 590 / 591 = Planın Dönem Sonucu' yeşil
+    not ok 2 - ikinci devir (K 31.12.2027) tamamlanır; değişmez 'Arşiv 590 / 591 = Planın Dönem Sonucu' yeşil
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:166:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 2027 arşivi 590 = 6.200 alacak, 6 / 7 sınıfı sıfır; 2028 açılış fişi ve Mizan'ı 590 = 6.200 alacak; devirsiz kâhinle aynı; Mutabakat yeşil
+    not ok 3 - 2027 arşivi 590 = 6.200 alacak, 6 / 7 sınıfı sıfır; 2028 açılış fişi ve Mizan'ı 590 = 6.200 alacak; devirsiz kâhinle aynı; Mutabakat yeşil
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:169:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: V4 üçüncü devir: 2028'de satış 700 → K 31.12.2028 devri tamamlanır; 2028 arşivi ve 2029 açılışı 590 = 6.900 alacak (birikir)
+    not ok 4 - V4 üçüncü devir: 2028'de satış 700 → K 31.12.2028 devri tamamlanır; 2028 arşivi ve 2029 açılışı 590 = 6.900 alacak (birikir)
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:179:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    1..4
+not ok 1 - 2.5.3 P5 — V1 KÂR: 2026 kârı 5.000 (590 açılışla gelir), 2027 kârı 1.200 → ikinci devir tamamlanır; 590 = 6.200 alacak; V4 üçüncü devir
+  ---
+  duration_ms: 2898.686708
+  type: 'suite'
+  location: '/root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:150:1'
+  failureType: 'hookFailed'
+  error: `devirliKur: kuru koşu bitmedi: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 10.000,00 TL, bulunan alacak yönünde 5.000,00 TL.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 10.000,00 TL, bulunan alacak yönünde 5.000,00 TL. Denetimden geçmeyen de`
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    devirliKur (file:///root/destek-ortam/p5/mut/test/fixtures/devir-d4a-yeni-yil.mjs:59:41)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async senaryo (file:///root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:114:25)
+    async SuiteContext.<anonymous> (file:///root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:154:9)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+    async Suite.runHook (node:internal/test_runner/test:965:9)
+    async Suite.run (node:internal/test_runner/test:1436:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# (node:17797) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P5 — V2 ZARAR: 2026 zararı 3.000 (591), 2027 kârı 1.000 → tamamlanır; arşiv ve 2028 açılışı 591 borç 3.000 + 590 alacak 1.000
+    # Subtest: ön koşul (programın gösterim kuralı ilk devrin arşivinden): 2026 zarar 3.000 → arşivde 591 = 3.000 borç; 2027 açılışında 591 = 3.000 borç
+    not ok 1 - ön koşul (programın gösterim kuralı ilk devrin arşivinden): 2026 zarar 3.000 → arşivde 591 = 3.000 borç; 2027 açılışında 591 = 3.000 borç
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:209:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: ikinci devir tamamlanır; 2027 arşivi ve 2028 açılışı 591 borç 3.000 + 590 alacak 1.000 (kâr zararla netleşmez — 590 / 591 olduğu gibi); devirsiz kâhinle aynı
+    not ok 2 - ikinci devir tamamlanır; 2027 arşivi ve 2028 açılışı 591 borç 3.000 + 590 alacak 1.000 (kâr zararla netleşmez — 590 / 591 olduğu gibi); devirsiz kâhinle aynı
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:215:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    1..2
+not ok 2 - 2.5.3 P5 — V2 ZARAR: 2026 zararı 3.000 (591), 2027 kârı 1.000 → tamamlanır; arşiv ve 2028 açılışı 591 borç 3.000 + 590 alacak 1.000
+  ---
+  duration_ms: 2613.132121
+  type: 'suite'
+  location: '/root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:199:1'
+  failureType: 'hookFailed'
+  error: `devirliKur: kuru koşu bitmedi: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen borç yönünde 6.000,00 TL, bulunan borç yönünde 3.000,00 TL.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen borç yönünde 6.000,00 TL, bulunan borç yönünde 3.000,00 TL. Denetimden geçmeyen devir arşivi`
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    devirliKur (file:///root/destek-ortam/p5/mut/test/fixtures/devir-d4a-yeni-yil.mjs:59:41)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async senaryo (file:///root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:114:25)
+    async SuiteContext.<anonymous> (file:///root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:203:9)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+    async Suite.runHook (node:internal/test_runner/test:965:9)
+    async Suite.run (node:internal/test_runner/test:1436:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 2.5.3 P5 — V3 MALİ MÜŞAVİR VİRMANI: V1 + 2027'de Mahsup Fişi 590 borç 5.000 / 570 alacak 5.000 → tamamlanır; 590 = 1.200, 570 = 5.000 alacak
+    # Subtest: ikinci devir tamamlanır; 2027 arşivi ve 2028 açılışı 590 = 1.200 alacak, 570 = 5.000 alacak (program 570'e kendiliğinden aktarım yapmaz); devirsiz kâhinle aynı
+    not ok 1 - ikinci devir tamamlanır; 2027 arşivi ve 2028 açılışı 590 = 1.200 alacak, 570 = 5.000 alacak (program 570'e kendiliğinden aktarım yapmaz); devirsiz kâhinle aynı
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:240:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    1..1
+not ok 3 - 2.5.3 P5 — V3 MALİ MÜŞAVİR VİRMANI: V1 + 2027'de Mahsup Fişi 590 borç 5.000 / 570 alacak 5.000 → tamamlanır; 590 = 1.200, 570 = 5.000 alacak
+  ---
+  duration_ms: 2347.809741
+  type: 'suite'
+  location: '/root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:227:1'
+  failureType: 'hookFailed'
+  error: `devirliKur: kuru koşu bitmedi: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 10.000,00 TL, bulunan alacak yönünde 5.000,00 TL.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 10.000,00 TL, bulunan alacak yönünde 5.000,00 TL. Denetimden geçmeyen de`
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    devirliKur (file:///root/destek-ortam/p5/mut/test/fixtures/devir-d4a-yeni-yil.mjs:59:41)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async senaryo (file:///root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:114:25)
+    async SuiteContext.<anonymous> (file:///root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:231:9)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+    async Suite.runHook (node:internal/test_runner/test:965:9)
+    async Suite.run (node:internal/test_runner/test:1436:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# \# P5 V0 ikinci devir {"durum":"stopped","degismez":{"kod":"arsiv-donem-sonucu","ad":"Arşiv 590 / 591 = Planın Dönem Sonucu","dosya":"arsiv","kabul":true,"ok":false,"ayrinti":{"beklenenMinor":-240000,"bulunanMinor":-120000}},"neden":["Devir Denetimi Tutmadı: Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 2.400,00 TL, bulunan alacak yönünde 1.200,00 TL."]}
+# Subtest: 2.5.3 P5 — V0 (eski = yeni verisi): 2026 sonucu SIFIR, 2027 kârı 1.200 — tabanda da tamamlanır; çıktılar '\# P5 V0 ozet' satırında karşılaştırılır
+    # Subtest: ikinci devir tamamlanır; açılış fişi, arşiv / yeni yıl Mizan'ı, Bilanço, Gelir Tablosu ve Devir Raporu'nun dönem sonucu satırları yazılır
+    not ok 1 - ikinci devir tamamlanır; açılış fişi, arşiv / yeni yıl Mizan'ı, Bilanço, Gelir Tablosu ve Devir Raporu'nun dönem sonucu satırları yazılır
+      ---
+      duration_ms: 2.895301
+      type: 'test'
+      location: '/root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:262:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        V0: ["Devir Denetimi Tutmadı: Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 2.400,00 TL, bulunan alacak yönünde 1.200,00 TL."]
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        ikinciDevirTamam (file:///root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:140:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:264:5)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 4 - 2.5.3 P5 — V0 (eski = yeni verisi): 2026 sonucu SIFIR, 2027 kârı 1.200 — tabanda da tamamlanır; çıktılar '\# P5 V0 ozet' satırında karşılaştırılır
+  ---
+  duration_ms: 5174.7391
+  type: 'suite'
+  location: '/root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:251:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.3 P5 — Devri Yenile ve Devri Geri Al ikinci yılda (V1 üzerinde)
+    # Subtest: Devri Yenile (oturumda 2027 Aralık satışı 300): yenilenmiş 2027 arşivi ve 2028 açılışı 590 = 6.500 alacak
+    not ok 1 - Devri Yenile (oturumda 2027 Aralık satışı 300): yenilenmiş 2027 arşivi ve 2028 açılışı 590 = 6.500 alacak
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:294:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: Devri Geri Al (2027 devri): dosya devir öncesine döner (590 = 5.000 alacak açılıştan, 2027 satışı 1.200 kapanmamış); ikinci devir yeniden yapılır ve tamamlanır (590 = 6.200)
+    not ok 2 - Devri Geri Al (2027 devri): dosya devir öncesine döner (590 = 5.000 alacak açılıştan, 2027 satışı 1.200 kapanmamış); ikinci devir yeniden yapılır ve tamamlanır (590 = 6.200)
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:313:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    1..2
+not ok 5 - 2.5.3 P5 — Devri Yenile ve Devri Geri Al ikinci yılda (V1 üzerinde)
+  ---
+  duration_ms: 2243.96368
+  type: 'suite'
+  location: '/root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:286:1'
+  failureType: 'hookFailed'
+  error: `devirliKur: kuru koşu bitmedi: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 10.000,00 TL, bulunan alacak yönünde 5.000,00 TL.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 10.000,00 TL, bulunan alacak yönünde 5.000,00 TL. Denetimden geçmeyen de`
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    devirliKur (file:///root/destek-ortam/p5/mut/test/fixtures/devir-d4a-yeni-yil.mjs:59:41)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async senaryo (file:///root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:114:25)
+    async SuiteContext.<anonymous> (file:///root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:289:9)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+    async Suite.runHook (node:internal/test_runner/test:965:9)
+    async Suite.run (node:internal/test_runner/test:1436:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# \# P5 V5 dis {"dogru":{"ok":false,"ayrinti":{"beklenenMinor":-740000,"bulunanMinor":-620000}},"yanlis":{"ok":false,"ayrinti":{"beklenenMinor":-740100,"bulunanMinor":-620000}}}
+# \# P5 V5 virman {"virman":{"ok":false,"ayrinti":{"beklenenMinor":-240000,"bulunanMinor":-120000}},"fisDisi":{"ok":false,"ayrinti":{"beklenenMinor":-240000,"bulunanMinor":-130000}}}
+# Subtest: 2.5.3 P5 — V5 diş: 'Arşiv 590 / 591 = Planın Dönem Sonucu' yalnız bu devrin kapanış fişinin yazdığını ölçer; yanlış tutar ve fiş dışı 590 yine durdurur
+    # Subtest: doğru tutar tutar (590 = 6.200 alacak; açılış 5.000 beklenene eklenir); plan 1.201 derken kapanış 1.200 yazdıysa DURUR (beklenen −6.201, bulunan −6.200)
+    not ok 1 - doğru tutar tutar (590 = 6.200 alacak; açılış 5.000 beklenene eklenir); plan 1.201 derken kapanış 1.200 yazdıysa DURUR (beklenen −6.201, bulunan −6.200)
+      ---
+      duration_ms: 30.934624
+      type: 'test'
+      location: '/root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:352:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   ayrinti: {
+        +     beklenenMinor: -740000,
+        +     bulunanMinor: -620000
+        +   },
+        +   ok: false
+        -   ayrinti: null,
+        -   ok: true
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        ok: true
+        ayrinti: ~
+      actual:
+        ok: false
+        ayrinti:
+          beklenenMinor: -740000
+          bulunanMinor: -620000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:356:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yıl içi Mahsup Fişi 590 borç 5.000 / 570 alacak 5.000 sayılmaz (tutar); fiş DIŞI bir maddeyle 590'a 100 alacak girerse DURUR
+    not ok 2 - yıl içi Mahsup Fişi 590 borç 5.000 / 570 alacak 5.000 sayılmaz (tutar); fiş DIŞI bir maddeyle 590'a 100 alacak girerse DURUR
+      ---
+      duration_ms: 27.88006
+      type: 'test'
+      location: '/root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:359:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   ayrinti: {
+        +     beklenenMinor: -240000,
+        +     bulunanMinor: -120000
+        +   },
+        +   ok: false
+        -   ayrinti: null,
+        -   ok: true
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        ok: true
+        ayrinti: ~
+      actual:
+        ok: false
+        ayrinti:
+          beklenenMinor: -240000
+          bulunanMinor: -120000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:365:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 6 - 2.5.3 P5 — V5 diş: 'Arşiv 590 / 591 = Planın Dönem Sonucu' yalnız bu devrin kapanış fişinin yazdığını ölçer; yanlış tutar ve fiş dışı 590 yine durdurur
+  ---
+  duration_ms: 611.766394
+  type: 'suite'
+  location: '/root/destek-ortam/p5/mut/test/devir-p5-ikinci-devir-253.test.mjs:332:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..6
+# tests 12
+# suites 6
+# pass 0
+# fail 3
+# cancelled 9
+# skipped 0
+# todo 0
+# duration_ms 16704.102572
