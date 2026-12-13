@@ -1,0 +1,2 @@
+dk-p2d (f): test/fixtures/p2c-v252/uret.mjs.txt KIP=E2, ROOT=/root/destek-ortam/dk-p2d/v252 (t253-taban; server/ farkı v2.5.2 ile BOŞ), TZ=Europe/Istanbul.
+Üretilen v252-E2.json ↔ depodaki test/fixtures/p2c-v252/v252-E2.json (runId / at hariç): kod, kip, surum, uretici, devir, kdvAcilislari, mahsuplarOnce, mahsuplar — HEPSİ AYNI (True).

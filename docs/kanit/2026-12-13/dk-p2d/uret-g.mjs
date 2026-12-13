@@ -12,6 +12,7 @@
 //   G5  yalnız 20.11.2026 alışı (G4'ün eski yılsız denetim eşi).
 //   G7  önceki yılın MAHSUPLU ayına ait alışın devirden önce (05.01.2027) iptali: Aralık 2025 satış 500, alış P2 100 (+20); Aralık 2025 mahsubu (02.01.2026); KUYRUK=std;
 //       05.01.2027 P2 iptal (2025-12 −20; yıl aşan çifti YOK) — S-KDVB-1'in (A1) önceki yıl faturasıyla eşi.
+//   IPTAL=2: yalnız G2 / G7'nin P2'si (A1 iptal edilmez).
 //   IPTAL=1 (V252=0 iken): geç iptaller (A1 + G2 / G7'nin P2'si) 05.01.2027'de devirden ÖNCE yapılır, Ocak mahsubu devirden sonra.
 //   G6  V3 benzeri önceki yıl S4 çifti (Aralık 2024 mahsubundan sonra azalış −10, Ocak 2025 mahsubu taşır) + G5'in mahsuptan sonra artan Kasım 2026'sı.
 import path from "node:path";
@@ -81,8 +82,8 @@ if (KUYRUK === "std") {
   await offset("2027-01-02", "2026-12");
 }
 await inv("sale", M, "2027-01-03", 200, "Ocak");
-if (V252 === "1" || process.env.IPTAL === "1") {
-  if (a1) await cancel("2027-01-05", a1);
+if (V252 === "1" || process.env.IPTAL === "1" || process.env.IPTAL === "2") {
+  if (a1 && process.env.IPTAL !== "2") await cancel("2027-01-05", a1);
   for (const id of late) await cancel("2027-01-05", id);
 }
 if (V252 === "1") await offset("2027-02-01", "2027-01");
