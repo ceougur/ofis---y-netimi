@@ -82,7 +82,7 @@ export function problemIletisi(problem, { names = new Map(), K = "" } = {}) {
       return devirIletisi({ ...base, baslik: "Program Güncellemesi Gerekiyor", neOldu: "Veri dosyasında devirde ne olacağı bu sürümde tanımlı olmayan bir tablo var", neden: "Tanımsız tablonun kayıtları devirde kaybolabilir ya da iki yılda birden kalabilir", neYapmali: ["Programı en son sürüme güncelleyin", RESTART, support], nereye: DEVIR_TARGETS.yilSonuDevri });
     case "degismez": {
       const where = INVARIANT_TARGETS[problem.kod2] || (/^vergi-/.test(problem.kod2 || "") ? "kdvMahsup" : "defterMutabakati");
-      const first = where === "stok" ? "Stok'ta bu ürünlerin kesim günü ve öncesindeki hareketlerini denetleyin" : where === "kdvMahsup" ? "Raporlar › KDV Özeti'nde bu hesabın dönemlerini denetleyin" : "Defter Mutabakatı'nı açıp farkı gösteren hesabı bulun";
+      const first = where === "stok" ? "Stok'ta bu ürünlerin kesim günü ve öncesindeki hareketlerini denetleyin" : where === "kdvMahsup" ? "Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) raporunda bu hesabın dönemlerini denetleyin" : "Defter Mutabakatı'nı açıp farkı gösteren hesabı bulun";
       return devirIletisi({ ...base, kod: `degismez-${problem.kod2 || "denetim"}`, baslik: "Devir Denetimi Tutmuyor", neOldu: invariantText(problem), neden, neYapmali: steps(first, "Mutabakat Testi'ni çalıştırın"), nereye: DEVIR_TARGETS[where] });
     }
     default:
@@ -436,7 +436,8 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
     const vouchers = rule.yeniYilFisleri;
     byDecision(decisions.S3, {
       kod: "kural-farki-fis-yeni-yilda", baslik: "Kural Farkı Fişi Yeni Yılda",
-      neOldu: `Kural Farkı Düzeltme Fişi ${listText(vouchers.map(row => `${row.no} (${dayText(row.tarih)}, ${tlText(row.tutarMinor)})`))} yeni yılın içinde yazılmış; düzelttiği fark ${year} ve öncesindeki kayıtlara ait`,
+      // 2.5.3 P3b (B 212 (4)): numara metni 'Fiş …' ile başlar — 'Kural Farkı Düzeltme Fişi Fiş …' yinelenmesi kalktı (kilit rehberinin 'Fiş … numaralı … Fişi' düzeni).
+      neOldu: `${listText(vouchers.map(row => `${row.no} (${dayText(row.tarih)}, ${tlText(row.tutarMinor)})`))} numaralı Kural Farkı Düzeltme ${vouchers.length > 1 ? "Fişleri" : "Fişi"} yeni yılın içinde yazılmış; düzelttiği fark ${year} ve öncesindeki kayıtlara ait`,
       neden: `Fark ait olduğu yılda olmalı; fiş yeni yılda kalırsa ${year} yılının kârı yanlış devreder${profitText ? `. Fiş ${year} içinde yazılınca ${profitText}` : ""}`,
       // İş 4 (K): ters kayıt adımları Dönem Kilidi iletisinden (kilitli dönemdeki fiş için önce kilit fişin düzelttiği güne) — plan yoksa bugünkü adım.
       neYapmali: [...(rule.kilitPlani ? reverseFirst("", dayBefore(K)) : ["Yönetim › Sistem › Kural Farkı Düzeltme'de bu fişi Ters Kaydet ile geri alın"]), ...lockSteps(dayBefore(K)).filter(step => !step.startsWith("Dondurma")), "Dondurma bitince Ön İzleme'yi yeniden başlatın"].filter((step, index, all) => all.indexOf(step) === index),
@@ -487,7 +488,8 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
       kod: "aralik-mahsubu", baslik: "Önce Aralık Mahsubunu Yapın",
       neOldu: `${monthText(offset.ay)} KDV Mahsup Fişi yapılmamış`,
       neden: `Devirden sonra yalnız Devri Yenile ile yapılabilir; ${monthText(offset.ay)} indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez`,
-      neYapmali: ["Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık mahsubunu yapın", RESTART],
+      // 2.5.3 P3b (B 229): yol DEVIR_TARGETS.kdvMahsup'tan (Tüm Raporlar basamağı ve raporun tam adı; ikinci yazılmış kopya kalktı).
+      neYapmali: [`${DEVIR_TARGETS.kdvMahsup.ekran} ile Aralık mahsubunu yapın`, RESTART],
       nereye: DEVIR_TARGETS.kdvMahsup, belirgin: true,
     });
   }

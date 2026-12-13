@@ -121,7 +121,8 @@ export const DEVIR_TARGETS = Object.freeze({
   acilisOlabilir: { ekran: "Yönetim › Sistem › Açılış Olabilir Kayıtlar", hedef: "admin:opening-review" },
   kuralFarki: { ekran: "Yönetim › Sistem › Kural Farkı Düzeltme Fişi", hedef: "admin:rule-diff" },
   // 2.5.2 D4a TUR 9 (BM-D4A8-2): programdaki gerçek yol — KDV Mahsup Fişi Raporlar › KDV Özeti'nin iş düğmesidir (önceden "Vergi › KDV Mahsup Fişi" — böyle bir menü yok).
-  kdvMahsup: { ekran: "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur", hedef: "tax:vat-offset" },
+  // 2.5.3 P3b (B 229 — UX-8): ekrandaki yolun 'Tüm Raporlar' basamağı ve raporun TAM adı (Rapor Merkezi kataloğu: 'KDV Özeti (Beyanname Hazırlığı)'; ekrandan okundu).
+  kdvMahsup: { ekran: "Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur", hedef: "tax:vat-offset" },
   donemKilidi: { ekran: "Yönetim › Sistem › Dönem Kilidi", hedef: "admin:period-lock" },
   taksitler: { ekran: "Taksitler", hedef: "plans" },
   stok: { ekran: "Stok", hedef: "stock" },

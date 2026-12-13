@@ -161,7 +161,7 @@ describe("P2 — KABUL TABLOSU: yeni yılın mahsubu devredilen yılın azalış
       const row = await d1(api, { aylar: ["2026-12"], tutar: "İndirilecek KDV 60,00 TL iken 0,00 TL oldu (60,00 TL azaldı)", yeniden: ["2026-12"], liste: ["2026-12", "2027-01"] });
       assert.deepEqual(row.neYapmali, [
         "Sonraki ayın mahsubu yapılmış (Ocak 2027); Geri Al yalnız en son mahsupta açıktır, önce bu mahsubu geri alın.",
-        "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin.",
+        "Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin.",
         "Aralık 2026'yı ve Ocak 2027'yi en eskiden başlayarak sırayla yeniden mahsup edin.",
         RESTART,
       ]);
@@ -411,8 +411,8 @@ describe("P2 — saf: B 242 (tek satırda iki değişim), B 245 (sonraki ayın a
     const pf = await import("../server/lib/devir/preflight.mjs");
     const want = {
       "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın": "Düzeltme oturumunda Bitir'e yeniden basın",
-      "Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Kasım 2026'yı mahsup edin, sonra devri yeniden başlatın": "Düzeltme oturumunda Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Kasım 2026'yı mahsup edin, sonra Bitir'e yeniden basın",
-      "Ya da Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresindeki Sırayla Mahsup Et düğmesiyle 2026 yılının mahsubu yapılmamış aylarını ilk aydan başlayarak tek seferde mahsup edin, sonra devri yeniden başlatın": "Ya da düzeltme oturumunda Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresindeki Sırayla Mahsup Et düğmesiyle 2026 yılının mahsubu yapılmamış aylarını ilk aydan başlayarak tek seferde mahsup edin, sonra Bitir'e yeniden basın",
+      "Devirden önce Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur ile Kasım 2026'yı mahsup edin, sonra devri yeniden başlatın": "Düzeltme oturumunda Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur ile Kasım 2026'yı mahsup edin, sonra Bitir'e yeniden basın",
+      "Ya da Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur penceresindeki Sırayla Mahsup Et düğmesiyle 2026 yılının mahsubu yapılmamış aylarını ilk aydan başlayarak tek seferde mahsup edin, sonra devri yeniden başlatın": "Ya da düzeltme oturumunda Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur penceresindeki Sırayla Mahsup Et düğmesiyle 2026 yılının mahsubu yapılmamış aylarını ilk aydan başlayarak tek seferde mahsup edin, sonra Bitir'e yeniden basın",
       "Dondurma bitince Ön İzleme'yi yeniden başlatın": "Dondurma bitince düzeltme oturumunda Bitir'e yeniden basın",
       "Düzeltmeden sonra Ön İzleme'yi yeniden başlatın.": "Düzeltmeden sonra düzeltme oturumunda Bitir'e yeniden basın",
       "Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın": "Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın",

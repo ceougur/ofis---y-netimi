@@ -59,7 +59,7 @@ describe("KTA-2 (b) — mahsuptan sonra değişmiş KDV ayı (S-DKD2-2 = A)", ()
     assert.match(s.neYapmali[0], /KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al/);
     assert.match(s.neYapmali[1], /Aralık 2026'yı yeniden mahsup edin/);
     assert.match(s.neYapmali[2], /Ön İzleme'yi yeniden başlatın/);
-    assert.equal(s.nereye.ekran, "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur");
+    assert.equal(s.nereye.ekran, "Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur");
     assert.deepEqual(iletiDenetimi(s), [], "iç kod / İngilizce / undefined / NaN yok");
     const w = warn[0];
     assert.match(w.neOldu, /Aralık 2025 .*Hesaplanan KDV 20,00 TL iken 30,00 TL oldu \(10,00 TL arttı\)/);

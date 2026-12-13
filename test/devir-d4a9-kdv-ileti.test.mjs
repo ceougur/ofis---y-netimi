@@ -1,5 +1,5 @@
 // 2.5.2 D4a TUR 9 — İş 4 (BM-D4A8-2 / BM-D4A8-3 (2) ve (3) AYNEN; DEVİR NEDEN DURDU): KDV mahsubu yapılmamış ay iletisi.
-// (2) gidilecek yer 'Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur' (programdaki gerçek yol; 'aralik-mahsubu' uyarısı dahil — önceden "Vergi › KDV Mahsup Fişi", böyle menü yok).
+// (2) gidilecek yer 'Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur' (programdaki gerçek yol; 'aralik-mahsubu' uyarısı dahil — önceden "Vergi › KDV Mahsup Fişi", böyle menü yok).
 // (3) uzun ay listesinde 'ne oldu' ilk üç ay + 've N ay daha', tam liste Devir Raporu'nun ayrıntısında; 'ne yapmalı' ilk ve son ayı söyler.
 // 1 / 2 / 3 / 4 / 49 aylık durumlar; beklenen cümleler ELLE (ders 5). Tabanda (D4a TUR 8 ucu) BEKLENEN NEDENLE kırmızı: yer "Vergi › KDV Mahsup Fişi", 4 ve 49 ayda bütün aylar 'ne oldu'da.
 import assert from "node:assert/strict";
@@ -8,7 +8,7 @@ import { kdvMahsupsuzIletisi } from "../server/lib/devir/preflight.mjs";
 import { DEVIR_TARGETS, iletiDenetimi } from "../server/lib/devir/iletiler.mjs";
 import { devirReport } from "../server/lib/devir/report.mjs";
 
-const YER = "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur";
+const YER = "Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur";
 /** n ay: Aralık 2026'dan geriye (en eski önce). Her ay Hesaplanan 100,00, İndirilecek 0,00. */
 const aylar = (n, extra = {}) => Array.from({ length: n }, (_, i) => {
   const at = new Date(Date.UTC(2026, 11 - (n - 1 - i), 1));
@@ -17,7 +17,7 @@ const aylar = (n, extra = {}) => Array.from({ length: n }, (_, i) => {
 const satir = ay => `${ay} KDV mahsubu yapılmamış (Hesaplanan KDV 100,00 TL, İndirilecek KDV 0,00 TL)`;
 
 describe("D4a TUR 9 — İş 4: KDV mahsubu yapılmamış ay iletisi (yer + uzun liste)", () => {
-  it("gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur (DEVIR_TARGETS ve ileti)", () => {
+  it("gidilecek yer: Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur (DEVIR_TARGETS ve ileti)", () => {
     assert.equal(DEVIR_TARGETS.kdvMahsup.ekran, YER);
     assert.equal(kdvMahsupsuzIletisi(aylar(1)).nereye.ekran, YER);
   });

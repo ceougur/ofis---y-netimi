@@ -215,7 +215,9 @@ describe("D3 tur 3 — S-KD-2 = A: kilit K'de / K'yi aşıyorken ≤K farkının
       const row = items[0];
       cleanFields(row, row.kod);
       const no = s.ctx.app.store.get("SELECT year, no FROM ledger_vouchers WHERE id = ?", voucher.id);
-      assert.match(row.neOldu, new RegExp(`^Kural Farkı Düzeltme Fişi Fiş ${no.year}-${String(no.no).padStart(6, "0")} \\(01\\.01\\.2027, 3\\.000,00 TL\\) yeni yılın içinde yazılmış`));
+      // 2.5.3 P3b (B 212 (4)): BEKLENTİ BİLEREK DEĞİŞTİ — 'Kural Farkı Düzeltme Fişi Fiş …' yinelenmesi kalktı.
+      assert.doesNotMatch(row.neOldu, /Fişi Fiş/);
+      assert.match(row.neOldu, new RegExp(`^Fiş ${no.year}-${String(no.no).padStart(6, "0")} \\(01\\.01\\.2027, 3\\.000,00 TL\\) numaralı Kural Farkı Düzeltme Fişi yeni yılın içinde yazılmış`));
       // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.2 D4c TUR 4 — İş 4 (K; S-DKK4A-1 = A)): ters kayıt adımı Dönem Kilidi'nin KENDİ iletisinden (lib/lock-guide.mjs) — fiş numarasıyla ve ters kaydın
       // tarihiyle; önceki genel cümle ('bu fişi Ters Kaydet ile geri alın') ön denetimin kendi kopyasıydı.
       assert.equal(row.neYapmali[0], `Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş ${no.year}-${String(no.no).padStart(6, "0")} için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.01.2027).`);

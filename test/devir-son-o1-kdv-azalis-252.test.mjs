@@ -180,7 +180,7 @@ describe("son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1
     // 2.5.3 P2 (S-O1K-1 = A: ileti azalışın AYINI söyler): 'bu aya ya da önceki aylara' → 'bu aya'; Neden yıl sınırını söyler (KB2-1 = A).
     assert.equal(row.neOldu, "Aralık 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 0,00 TL oldu (60,00 TL azaldı).");
     assert.match(row.neden, /^İndirilecek KDV'yi azaltan fark yalnız aynı yılın sonraki mahsubunda düşülür, yeni yılın mahsubuna geçmez\. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor\.$/);
-    assert.deepEqual(row.neYapmali, ["Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin.", "Aralık 2026'yı yeniden mahsup edin.", RESTART]);
+    assert.deepEqual(row.neYapmali, ["Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin.", "Aralık 2026'yı yeniden mahsup edin.", RESTART]);
     assert.deepEqual(row.ayrinti.map(item => [item.ay, item.eskiIndirilecekMinor, item.indirilecekMinor, item.azalis]), [["2026-12", 6000, 0, true]]);
     assert.deepEqual(iletiDenetimi(row), []);
     assert.doesNotMatch(JSON.stringify(row), /arttı/);

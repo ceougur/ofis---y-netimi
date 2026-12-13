@@ -10,6 +10,7 @@ import { HttpError, ok, readJson, text } from "../lib/http.mjs";
 import { VOUCHER_TYPES, createLedgerVouchers, voucherJournalRows } from "../lib/ledger-vouchers.mjs";
 import { DEVIR_TARGETS, dayText as devirDay, devirIletisi } from "../lib/devir/iletiler.mjs";
 import { correctedThrough, createLockGuide } from "../lib/lock-guide.mjs";
+import { devirDuzeltmeAdimlari } from "../lib/devir/kurallar.mjs";
 import { createLedgerSnapshots, ruleDiffOverState } from "../lib/ledger-snapshots.mjs";
 import { createHash } from "node:crypto";
 import { nextDayOf, oldRulePinnedPlans, openingMatchBalance, openingMatchPlan, openingMatchTargets, postedRuleDiffCorrections, ruleDiffCorrectionPlan, ruleDiffCorrectionYear } from "../lib/ledger-opening.mjs";
@@ -799,7 +800,8 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       baslik: "Kilit Devredilmiş Yılın Altına İnemez",
       neOldu: `${base.slice(0, 4)} yılı ${devirDay(base)} kesim günüyle devredildi; o yılın hareketleri arşiv dosyasında, bu dosyada ${devirDay(base)} ve öncesi kapalı`,
       neden: `Kilit ${target ? `${devirDay(target)} gününe alınırsa` : "kaldırılırsa"} devredilmiş yılın günleri bu dosyada açık görünür; oysa o günlere kayıt yazılamaz ve arşivle yeni yıl ayrı tutulmalıdır`,
-      neYapmali: [`Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${devirDay(base)} ya da sonrasını yazın`, `Devredilmiş yılda düzeltme gerekiyorsa ${DEVIR_TARGETS.yilSonuDevri.ekran}'nden Devri Geri Al'ı kullanın`],
+      // 2.5.3 P3b (B 219 — MM-2): düzeltme yolları devredilmiş güne kayıt reddiyle AYNI sırada (önce Devri Yenile, sonra Devri Geri Al — lib/devir/kurallar.mjs devirDuzeltmeAdimlari).
+      neYapmali: [`Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${devirDay(base)} ya da sonrasını yazın`, ...devirDuzeltmeAdimlari(base.slice(0, 4))],
       nereye: DEVIR_TARGETS.yilSonuDevri,
       guvence: "Dönem Kilidi değişmedi",
     });

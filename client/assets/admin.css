@@ -955,6 +955,9 @@ td.adm-row-actions > .hof-button + .hof-button {
 /* Dönem kilidi ve mutabakat (2.0.13) */
 .adm-period { margin-bottom: 16px; }
 .adm-period .adm-inline { align-items: end; flex-wrap: wrap; }
+/* 2.5.3 P3b (B 232 — UX-11; B 186 (c); DERS 57): Dönem Kilidi'nin tarih kutusu tarayıcının takvim simgesiyle 46 px'e uzuyordu — sayfanın öbür form kutularıyla (Ofis Adı, Eksi Bakiye
+   seçicisi: 44 px, 14 px) aynı boy; yazı ailesi, punto, çerçeve ve köşe .hof-field'den aynen. Yanındaki düğmeler 40 px (Ofis Adı satırındaki düzen). */
+#adm-period-date { height: 44px; }
 .adm-error-text { color: var(--do-danger); }
 .adm-warn-text { color: var(--do-warn); }
 .adm-negative { margin-bottom: 16px; }

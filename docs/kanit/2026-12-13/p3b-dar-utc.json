@@ -1,0 +1,38 @@
+{
+  "ad": "p3b-dar-utc",
+  "komut": "node --test --test-concurrency=2 test/kilit-iletileri-p3b-253.test.mjs test/devir-d3-kural.test.mjs test/fatura-244-numara-tarih-onay.test.mjs test/silinenler-donem-kilidi-244.test.mjs test/devir-d3-plan.test.mjs test/devir-d4a8-kdv-mahsup.test.mjs test/devir-d4a9-kdv-ileti.test.mjs test/devir-ktb-sirayla-mahsup.test.mjs test/devir-p2-kdv-yil-siniri-253.test.mjs test/devir-p2b-kdv-k2-253.test.mjs test/devir-p2c-kdv-acilis-253.test.mjs test/devir-son-o1-kdv-azalis-252.test.mjs test/kta2-kdv-mahsup-sonrasi-252.test.mjs test/s160-iptal-yollari-250.test.mjs test/s160-kilitli-tahsilat-bagi-250.test.mjs test/cari-hareket-249.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4a12-is5.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-kta-ks362-tur.test.mjs test/inceleme-226-2.test.mjs test/kta2-devirli-cari-silme-252.test.mjs test/devir-d4a2-eksik-yol.test.mjs test/kilit4a-s-kldk-1-252.test.mjs test/kilit4b1-tablo-252.test.mjs test/devir-d3-ileti.test.mjs test/devir-d4c1-ileti.test.mjs",
+  "commit": "8f159804f93f15721d76bd34242bac4380d67390",
+  "dal": "worktree-agent-a94e6b96d79368dd7",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T17:10:19.865Z",
+  "sure_sn": 166.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 350,
+    "gecen": 349,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 9 — İş 2: BULGU-1 — devirli dosyada cari / kart yollarında DEVİR iletisi (kilit iletisi değil) › devirsiz dosyada (kilit K) tür değiştirme ve kart aktarımı bugünkü kilit iletisi (DEĞİŞMEZ)",
+      "konum": "test/devir-d4a9-ileti.test.mjs:75:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + \"Bu kartın Kayıt Tarihi 01.11.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Kaydı 01.01.2027 ya da sonraki bir tarihle girin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.10.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 31.12.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.\" (beklenen Bu kartın Kayıt Tarihi 01.11.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı., gelen Bu kartın Kayıt Tarihi 01.11.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Kaydı 01.01.2027 ya da sonraki bir tarihle girin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.10.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 31.12.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.)"
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-13/p3b-dar-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a94e6b96d79368dd7",
+  "ham_cikti_sha256": "3dfa168afe3ce2fac225ff20a87bd83cd15b57d5ef952d922c6ff1c7c017ff34",
+  "ham_cikti_bayt": 215678
+}

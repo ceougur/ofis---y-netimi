@@ -26,8 +26,9 @@ const LOCK = "2026-09-30";
 const LOCKED_DAY = "2026-09-15";
 const OPEN_DAY = "2026-10-05";
 const day = iso => iso.split("-").reverse().join(".");
+// 2.5.3 P3b (B 219 / B 230): BEKLENTİ BİLEREK DEĞİŞTİ — Dönem Kilidi reddi dört alanlı (ne oldu / neden / yapılacaklar / gidilecek yer + güvence); ilk cümle aynen.
 // Öbür kolların (period.assertOpen) ileti kalıbı: "Bu <ne> GG.AA.YYYY tarihli; 30.09.2026 ve öncesi kapatılmış (kilitli) dönemdir. …"
-const LOCK_TEXT = new RegExp(`^Bu .+ \\d{2}\\.\\d{2}\\.\\d{4} tarihli; ${day(LOCK).replace(/\./g, "\\.")} ve öncesi kapatılmış \\(kilitli\\) dönemdir\\. Değişiklik için yönetici dönem kilidini açmalı\\.$`);
+const LOCK_TEXT = new RegExp(`^Bu .+ \\d{2}\\.\\d{2}\\.\\d{4} tarihli; ${day(LOCK).replace(/\./g, "\\.")} ve öncesi kapatılmış \\(kilitli\\) dönemdir\\. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; .* Yapılacaklar: \\(1\\) Kaydı 01\\.10\\.2026 ya da sonraki bir tarihle girin\\. \\(2\\) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: .* Gidilecek yer: Yönetim › Sistem › Dönem Kilidi\\. Verileriniz değişmedi\\.$`);
 const LINE = [{ name: "Danışmanlık", qty: 1, unitPrice: 500, vatRate: 20 }];
 const REASON = encodeURIComponent("G1 deneme");
 
