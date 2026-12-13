@@ -20,3 +20,9 @@
 23:18:35 kb1d-yk-tam-utc-p4 TZ=UTC çıkış 0 · # pass 112 # fail 0 # yakalanan (koşucu kipleri) 112 · yalnız tamamlayıcı taramada 0 · yakalanmayan 0 
 23:59:35 kb2c-yk-tam-ist-0:100 çıkış 0 · [kanit] kb2c-yk-tam-ist-0-100: GEÇTİ · çıkış 0 · 100/100 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 7487e0a +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
 00:45:57 kb2c-yk-tam-ist-100:200 çıkış 0 · [kanit] kb2c-yk-tam-ist-100-200: GEÇTİ · çıkış 0 · 100/100 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 7487e0a +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+01:11:00 BAŞLA kalan 200:300 yük 2.73 3.70 3.83
+01:57:10 kb2c-yk-tam-ist-200:300 çıkış 0 · [kanit] kb2c-yk-tam-ist-200-300: GEÇTİ · çıkış 0 · 100/100 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 7487e0a +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+01:57:14 BAŞLA kalan 300:400 yük 2.68 3.67 3.89
+02:41:49 kb2c-yk-tam-ist-300:400 çıkış 0 · [kanit] kb2c-yk-tam-ist-300-400: GEÇTİ · çıkış 0 · 100/100 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 7487e0a +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+02:41:53 BAŞLA kalan 400:485 yük 2.18 3.49 3.82
+03:20:57 kb2c-yk-tam-ist-400:485 çıkış 0 · [kanit] kb2c-yk-tam-ist-400-485: GEÇTİ · çıkış 0 · 85/85 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 7487e0a +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5

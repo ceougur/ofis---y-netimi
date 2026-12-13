@@ -1,0 +1,32 @@
+{
+  "ad": "kb2c-yk-tam-ist-400-485",
+  "komut": "python3 -I -B test/bagimsiz/muhasebe/mutasyon.py",
+  "commit": "7487e0a26835d374039695ee70e0b0a189b9a188",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T02:41:53.454Z",
+  "sure_sn": 2344,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 85,
+    "gecen": 85,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/kb1d-kb2c/kanit/2026-12-13/kb2c-yk-tam-ist-400-485.log",
+  "klasor": "/root/destek-ortam/ana-yk/kb2c",
+  "ham_cikti_sha256": "6609ca73854b8312d5b44cc311962837421c377a8ef5f117643541483a4f1ae7",
+  "ham_cikti_bayt": 20636
+}
