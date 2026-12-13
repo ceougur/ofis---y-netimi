@@ -1,8 +1,8 @@
 # P2b — KDV devir: K−2 azalışı, 2.5.2 ile devredilmiş dosya, kalemsiz iade bölmesi, Kapatılacak Fatura bağının kilidi — RAPOR (taslak, adım adım)
 
-ANA YANIT HAZIR: (yazılacak)
+ANA YANIT HAZIR: 47449cd33 (kod) + f88120ed3 (madde 3/4 testleri) (04:40 UTC) — yeni testler iki TZ'de 14/15 (tek kırmızı: P1b'yi bekleyen 408 testi, bilerek npm deseni dışında); alan testleri UTC 405/405.
 
-SÜREN KOŞU: alan testleri UTC (39 dosya; başladı 04:27 UTC; ham /root/destek-ortam/p2b/ham/alan-utc.txt; kanıt docs/kanit/2026-12-13/p2b-alan-utc.*)
+SÜREN KOŞU: yok (alan testleri UTC ve iki TZ yeni/eski koşuları bitti; sonuçlar §4).
 
 ## 1. Değişen gözlenebilir davranış (önce → sonra)
 - Yıl Sonu Devri › Ön İzleme, 'Mahsuptan Sonra Değişen KDV Ayı Var' (s206: Aralık 2024 mahsubundan sonra Aralık 2024 alışı A00 (KDV 10) iptal; K 31.12.2026):
