@@ -1,0 +1,12 @@
+(node:26189) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26189) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+# 2027 ACILIS MIZAN {"590":-500000}
+# VIRMAN {"no":"Fiş 2027-000002"}
+# IKINCI DEVIR done []
+# DEGISMEZ {"kod":"arsiv-donem-sonucu","ad":"Arşiv 590 / 591 = Planın Dönem Sonucu","dosya":"arsiv","kabul":true,"ok":true}
+# 2027 ARSIV {"570":-200000,"590":-300000,"591":80000}
+# 2028 MIZAN {"570":-200000,"590":-300000,"591":80000}
+# 2028 ACILIS FISI [{"account":"570","n":-200000},{"account":"590","n":-300000},{"account":"591","n":80000}]
+# MUTABAKAT true

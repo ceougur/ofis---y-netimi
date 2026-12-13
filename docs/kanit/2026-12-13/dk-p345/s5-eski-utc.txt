@@ -1,0 +1,10 @@
+(node:26239) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26239) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+# 2027 ACILIS MIZAN {"590":-500000}
+# VIRMAN {"no":"Fiş 2027-000002"}
+(node:26239) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+# IKINCI DEVIR stopped ["Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen borç yönünde 800,00 TL, bulunan alacak yönünde 2.200,00 TL. Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır. Yapılacaklar: (1) Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur. (2) Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde. Gidilecek yer: Devir Raporu. Verileriniz değişmedi; hazırlanan kopyalar silindi."]
+# DEGISMEZ {"kod":"arsiv-donem-sonucu","ad":"Arşiv 590 / 591 = Planın Dönem Sonucu","dosya":"arsiv","kabul":true,"ok":false,"ayrinti":{"beklenenMinor":80000,"bulunanMinor":-220000}}

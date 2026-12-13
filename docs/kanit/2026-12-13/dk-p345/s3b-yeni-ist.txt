@@ -1,0 +1,15 @@
+(node:25760) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+# YENI KOD ACTI DILIM {"T1":[0,120,0,0,0,120,0,120],"T2":[0,0,200,0,0,200,0,200],"T3":[0,100,300,0,0,400,0,400],"M1":[0,0,500,0,0,0,0,500],"M2":[0,0,0,700,0,0,0,700],"M3":[0,0,0,0,300,300,0,300],"D1":[0,0,500,0,1500,2000,1500,2000],"D2":[0,0,500,0,1500,1500,1500,2000],"D3":[0,0,1000,600,1400,1400,1400,3000]}
+# YENI KOD ACTI OZET [["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","220,00 TL"],["31–60 gün","3.000,00 TL"],["61–90 gün","1.300,00 TL"],["90+ gün","4.700,00 TL"],["Toplam Gecikmiş","9.220,00 TL"],["Toplam","9.220,00 TL"],["Faturasız Alacak (dilimlere dahil)","5.920,00 TL"],["Şüpheli Alacak (dilimlere dahil)","4.400,00 TL"]]
+# YENI KOD ACTI MIZAN {"120":4100,"128":4400,"129":null}
+# YENI KOD ACTI SATIRLAR [["6b1991",1400,"2026-07-15"],["3cf265",1500,"2026-08-20"],["11919a",1500,"2026-08-20"]]
+# YENI KOD ACTI MUTABAKAT ok=true []
+# RAPOR 200 ["Şüpheli Alacak | 3 kayıt","Şüpheli Alacak | Şüpheli İki Borç — Karşılık 0,00 TL","Şüpheli Alacak | Şüpheli Üç Fatura — Karşılık 0,00 TL","Şüpheli Alacak | Şüpheli İki Fatura — Karşılık 0,00 TL"]
+# YENILE done []
+# YENILE SONRASI DILIM {"T1":[0,120,0,0,0,120,0,120],"T2":[0,0,200,0,0,200,0,200],"T3":[0,100,300,0,0,400,0,400],"M1":[0,0,500,0,0,0,0,500],"M2":[0,0,0,700,0,0,0,700],"M3":[0,0,0,0,300,300,0,300],"D1":[0,0,1000,0,1000,2000,1500,2000],"D2":[0,0,1000,0,1000,0,1500,2000],"D3":[0,0,1000,1000,1000,0,1400,3000]}
+# YENILE SONRASI OZET [["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","220,00 TL"],["31–60 gün","4.000,00 TL"],["61–90 gün","1.700,00 TL"],["90+ gün","3.300,00 TL"],["Toplam Gecikmiş","9.220,00 TL"],["Toplam","9.220,00 TL"],["Faturasız Alacak (dilimlere dahil)","3.020,00 TL"],["Şüpheli Alacak (dilimlere dahil)","4.400,00 TL"]]
+# YENILE SONRASI MIZAN {"120":4100,"128":4400,"129":null}
+# YENILE SONRASI SATIRLAR [["991:1k",1000,"2026-07-15"],["991:2k",400,"2026-10-20"],["265:1f",1000,"2026-08-20"],["265:2f",500,"2026-11-20"],["19a:1k",1000,"2026-08-20"],["19a:2k",500,"2026-11-20"]]
+# YENILE SONRASI MUTABAKAT ok=true []
+# RAPOR2 200 ["Şüpheli Alacak | 3 kayıt","Şüpheli Alacak | Şüpheli İki Borç — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (20.08.2026), 500,00 TL (20.11.2026)","Şüpheli Alacak | Şüpheli Üç Fatura — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (15.07.2026), 400,00 TL (20.10.2026)","Şüpheli Alacak | Şüpheli İki Fatura — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (20.08.2026), 500,00 TL (20.11.2026)"]

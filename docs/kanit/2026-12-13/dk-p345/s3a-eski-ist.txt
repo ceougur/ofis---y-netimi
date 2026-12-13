@@ -1,0 +1,15 @@
+(node:24612) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+(node:24612) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24612) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24612) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24612) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+# ESKI DEVIRLI {"T1":[0,120,0,0,0,120,0,120],"T2":[0,0,200,0,0,200,0,200],"T3":[0,100,300,0,0,400,0,400],"M1":[0,0,500,0,0,0,0,500],"M2":[0,0,0,700,0,0,0,700],"M3":[0,0,0,0,300,300,0,300],"D1":[0,0,500,0,1500,2000,1500,2000],"D2":[0,0,500,0,1500,1500,1500,2000],"D3":[0,0,1000,600,1400,1400,1400,3000]}
+# ESKI SATIRLAR [{"id":"devir-2026-supheli-dbt-ca292778-1a7e-4f7c-9b17-ab88b03cf265","amount":1500,"due_date":"2026-08-20"},{"id":"devir-2026-supheli-dbt-4203f20c-09c9-4a7e-b32b-76e2916b1991","amount":1400,"due_date":"2026-07-15"},{"id":"devir-2026-supheli-dbt-e5b96448-ac0c-4c47-9f1a-90502511919a","amount":1500,"due_date":"2026-08-20"}]
+# DATA /root/destek-ortam/dk-p345/tmp/d4a1-devirli-RgklWx/data /root/destek-ortam/dk-p345/tmp/d4a1-devirli-RgklWx/backups
+# IDS {"T1":"account-1dbb7e95-71ed-4667-8c70-50d364a6fffb","T2":"account-525fecd6-0401-4dd8-b271-824e997a56fb","T3":"account-32ad6ddb-48dc-4d4d-8b69-b4ee267c22cd","M1":"account-33b55162-dd8f-4f33-8a49-f7544cb26cf7","M2":"account-87f613e3-1f04-41f1-a101-81c80457d45e","M3":"account-e80557f9-fab8-4c1c-9ec2-548e0931746b","D1":"account-2f040e24-fb7a-4c4d-87d0-6c4372dd0913","D2":"account-33495547-d1a4-406d-82e6-1a5d4154c25c","D3":"account-32e6f538-0b86-4a0d-9368-afbc5e07167f"}

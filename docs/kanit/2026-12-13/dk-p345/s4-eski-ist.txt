@@ -1,0 +1,22 @@
+(node:25893) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+# NAKIT {"rows":[],"overdue":["2026-09-25 in 120 account"],"opening":4000,"closing":4300,"n":1}
+# YASLANDIRMA T ["Cari / Kişi=Peşin Tedarikçi","Vadesi Gelmemiş=120,00 TL","1–30 Gün=0,00 TL","31–60 Gün=0,00 TL","61–90 Gün=0,00 TL","90+ Gün=0,00 TL","Faturasız Alacak (dilimlere dahil)=120,00 TL","Toplam Gecikmiş=0,00 TL","Toplam=120,00 TL"]
+(node:25893) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25893) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+# YOL hareket ekle (15.09) :: 409 code=period-locked lockedUntil=2026-09-30 date= db=6/3/1->6/3/1 ileti=yok
+#   METIN Hareket 15.09.2026 tarihli; 30.09.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı.
+# YOL hareket sil (15.09) :: 404 code=undefined lockedUntil=undefined date= db=6/3/1->6/3/1 ileti=yok
+#   METIN Hareket bulunamadı. Başka biri silmiş olabilir.
+# YOL fatura kaydet (12.09) :: 409 code=period-locked lockedUntil=2026-09-30 date= db=6/3/1->6/3/1 ileti=yok
+#   METIN Fatura 12.09.2026 tarihli; 30.09.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı.
+# YOL fatura iptal (bağlı kilitli tahsilat) :: 409 code=period-locked lockedUntil=2026-09-30 date= db=6/3/1->6/3/1 ileti=yok
+#   METIN Bu fatura 10.09.2026 tarihli; 30.09.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı.
+# YOL kasa hareketi (10.09) :: 409 code=period-locked lockedUntil=2026-09-30 date= db=6/3/1->6/3/1 ileti=yok
+#   METIN Hareket 10.09.2026 tarihli; 30.09.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı.
+# YOL kart aktarımı :: 409 code=period-locked lockedUntil=2026-09-30 date= db=6/3/1->6/3/1 ileti=yok
+#   METIN Bu kartın Kayıt Tarihi 05.09.2026 tarihli; 30.09.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı.
+# YOL cari türü değiştir :: 409 code=period-locked lockedUntil=2026-09-30 date= db=6/3/1->6/3/1 ileti=yok
+#   METIN Bu carinin 30.09.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidini açmalı.

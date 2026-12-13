@@ -1,0 +1,22 @@
+// s3a (P4a-c): ESKİ kod (t253-p2-brl — şüpheli devir satırı tek satır, 2.5.2 biçimi) ile P4a testinin veri()'siyle devir; devirli veri klasörü yazılır (s3b yeni kodla açar).
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+process.env.HUKUK_LICENSE_URL = "http://127.0.0.1:9";
+const ROOT = path.resolve(process.env.ROOT);
+const NEW = path.resolve(process.env.NEWROOT);
+const imp = rel => import(pathToFileURL(path.join(ROOT, rel)).href);
+await imp("test/fixtures/surec-saati-sabah.mjs");
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const { K, NOW } = await imp("test/fixtures/devir-d4b1-ortak.mjs");
+const { devirliKur } = await imp("test/fixtures/devir-d4a-yeni-yil.mjs");
+const { veri, oku, ADLAR, dilim } = await import(pathToFileURL(path.join(NEW, "test/devir-p4a-yaslandirma-253.test.mjs")).href);
+const devirsiz = await boot({ now: NOW });
+const ids = await veri(devirsiz.api);
+const devirli = await devirliKur(devirsiz, { K, now: NOW });
+const o = await oku(devirli, ids);
+console.log("# ESKI DEVIRLI", JSON.stringify(Object.fromEntries(Object.keys(ADLAR).map(k => [k, dilim(o.satir[k]).map(v => v / 100)]))));
+console.log("# ESKI SATIRLAR", JSON.stringify(devirli.store.all("SELECT id, amount, due_date FROM account_entries WHERE id LIKE 'devir-%-supheli-%'")));
+console.log(`# DATA ${devirli.server.dataDir} ${devirli.server.backupDir}`);
+console.log(`# IDS ${JSON.stringify(ids)}`);
+await devirli.server.app.close();
+process.exit(0);
