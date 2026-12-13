@@ -15,7 +15,7 @@
 //   (c) fişin saklı taşıması (fişteki İ − ayın bugünkü İ'si, açılışın eksi hücreleriyle sınırlı — dar kontrolün önerisi): V4'te Ocak alışı iptal edilince −40 + 0 = −40 → Ocak fişi artığın
 //       tamamını düşmüş sayılır, Ocak'ın 20 TL azalışı Şubat'a TAŞINMAZ (Şubat İ 0, ödenecek 40; beklenen İ −20, ödenecek 20) → kırmızı.
 //   (d) okuyuculardan birinde eski toplam (ör. yalnız devir ön denetiminde): V1 ikinci devir (K 31.12.2027) 'kdv-mahsup-sonrasi-degisti' ile durur → kırmızı; yalnız KDV Özeti'nde: Ocak
-//       Ödenecek 90 → kırmızı; yalnız ön izlemede: İ −50 / 90 → kırmızı.
+//       Geri Al'dan sonraki 'Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)' 50,00 (Ödenecek yine 100 — sayı fişten / ön izlemeden) → kırmızı; yalnız ön izlemede: İ −50 / 90 → kırmızı.
 //   (e) artığı hiç saymayan (P2 tabanı): V0 Ocak değişti / 40 → kırmızı.
 //   AYIRT EDİLEMEYEN: mizan 360 bütün kiplerde aynı yanlış yolu söylemez (yalnız yeniden mahsuptan sonra ayrışır — ayrıca okunur).
 import "./fixtures/surec-saati-sabah.mjs";
@@ -75,10 +75,8 @@ const mizan = async (api, from = "2027-01-01", to = "2027-02-28") => {
   const bal = code => Math.round((Number(trial.find(row => String(row.code) === code)?.balance) || 0) * 100);
   return { m191: bal("191"), m360: bal("360") };
 };
-const ozetOdenecek = async (api, from, to) => {
-  const report = await must("KDV Özeti", api.get(`/api/workspace/report-center/kdv-ozeti?from=${from}&to=${to}`));
-  return Object.fromEntries(report.summary)["Ödenecek KDV"];
-};
+const ozetOf = async (api, from, to) => Object.fromEntries((await must("KDV Özeti", api.get(`/api/workspace/report-center/kdv-ozeti?from=${from}&to=${to}`))).summary);
+const ozetOdenecek = async (api, from, to) => (await ozetOf(api, from, to))["Ödenecek KDV"];
 async function devirOnIzleme(api, cutoff) {
   const started = await api.post("/api/admin/devir/preview", { company: "sirket-001", cutoff, option: "borc-alacak" });
   assert.equal(started.status, 200, `ön izleme başlamadı: ${JSON.stringify(started.data).slice(0, 400)}`);
@@ -108,6 +106,8 @@ describe("P2c — 2.5.2 ile devredilmiş dosya: açılış artığı yalnız 2.5
       assert.equal(await ozetOdenecek(api, "2027-01-01", "2027-01-31"), "100,00 TL", "KDV Özeti Ocak 2027 Ödenecek KDV");
       assert.deepEqual(await mizan(api), { m191: want.m191, m360: want.m360 }, "mizan önce");
       await reverse(api, "2027-01");
+      const zincir = await ozetOf(api, "2027-01-01", "2027-01-31");
+      assert.deepEqual([zincir["Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)"], zincir["Ödenecek KDV"]], ["60,00 TL", "100,00 TL"], "KDV Özeti Ocak 2027 (Geri Al'dan sonra — mahsupsuz ay, zincir)");
       const view = await previewOf(api, "2027-01");
       assert.deepEqual([view.outMinor, view.inMinor, view.carriedInMinor, view.payableMinor, view.allowed], [4000, -6000, -6000, 10000, true], "Geri Al → ön izleme: artık yine Ocak'a taşınır");
       const again = await offset(api, "2027-01");
