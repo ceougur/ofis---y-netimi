@@ -84,3 +84,4 @@ t253-p2b 5323a7d62
 t253-p2c 81a708429 — P2c ucu (P2 + P2b + P2c; 13.12.2026)
 t253-p2d 157cd19ef  2.5.3 P2d — açılış artığı ölçüsü (yedek dalı claude/ajan-253-p2d ucu 9865205d9)
 t253-p2e bb49c6207  2.5.3 P2e — S-P2D-1 = A (ana oturum; t253-p2d + P2d raporu üstüne; yedek dalı claude/ajan-253-p2e)
+t253-p2-brl 4b225c04b — P2 ailesi birleşim adayı (çalışma dalı dce6dcef8 + t253-p2e)
