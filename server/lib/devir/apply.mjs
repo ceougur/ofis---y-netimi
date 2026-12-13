@@ -892,13 +892,21 @@ export function balancesOf(entries, { from = "", to = "" } = {}) {
   return out;
 }
 const accountOfKey = key => key.split("|")[0];
-/** S-DKDV-1 = B: K ve öncesi tarihli Açılış Eşleştirme fişlerinin (ve ters kayıtlarının) 590 / 591 net borcu (kuruş; tek toplu sorgu — ders 47). */
-function openingMatchResultOf(store, K) {
+/**
+ * K ve öncesi tarihli, KAPANIŞ FİŞİ (Kapanış Fişi / Önceki Yıl Sonucu Fişi — yalnız devrin kapanış akışı yazar) DIŞINDAKİ fişlerin ve ters kayıtlarının 590 / 591 net borcu (kuruş; tek
+ * toplu sorgu — ders 47):
+ *   · S-DKDV-1 = B (kullanıcı 03.12.2026): Açılış Eşleştirme fişiyle yıl içinde 590 / 591'e yazılan tutar;
+ *   · DEVİR PLANI §11 karar 1 (kullanıcı 20.10.2026): önceki devrin Devir Açılış Fişi'yle 590 / 591'in OLDUĞU GİBİ açılan tutarı (ikinci ve sonraki devirlerde);
+ *   · yıl içinde fişle yapılan 590 / 591 hareketleri (ör. mali müşavirin 590 → 570 virmanı — 570 / 580'e aktarım mali müşavirin işi, program yapmaz).
+ * 2.5.3 P5: bunlar 'bu yılın dönem sonucu' DEĞİLDİR — denetim yalnız bu devrin kapanış fişlerinin 590 / 591'e yazdığını planın dönem sonucuyla karşılaştırır. Fiş DIŞI
+ * bir yoldan (modül kaydı) 590 / 591'e yazılan tutar sayılmaz — denetim yine durdurur.
+ */
+function voucherResultOf(store, K) {
   if (!has(store, "ledger_vouchers") || !has(store, "ledger_voucher_lines")) return 0;
   return Number(store.get(
     `SELECT COALESCE(SUM(l.debit_minor - l.credit_minor), 0) AS n FROM ledger_vouchers v CROSS JOIN ledger_voucher_lines l ON l.voucher_id = v.id
-     WHERE l.account IN ('590', '591') AND v.date <= ?
-       AND (v.type = 'opening-match' OR (v.type = 'reversal' AND v.reversal_of IN (SELECT id FROM ledger_vouchers WHERE type = 'opening-match')))`,
+     WHERE l.account IN ('590', '591') AND v.date <= ? AND v.type NOT IN ('closing', 'prior-year-result')
+       AND NOT (v.type = 'reversal' AND v.reversal_of IN (SELECT id FROM ledger_vouchers WHERE type IN ('closing', 'prior-year-result')))`,
     K,
   ).n) || 0;
 }
@@ -958,8 +966,9 @@ export function measureInvariants({ K, plan, live, arsiv, yeniYil, writtenRows =
   if (result !== null && result !== undefined) {
     const got = (arsivBal.get("590||") || 0) + (arsivBal.get("591||") || 0);
     // S-DKDV-1 = B (kullanıcı 03.12.2026, BM-SORU-1): Açılış Eşleştirme ile yıl içinde 590 / 591'e yazılan tutar YILIN kârının parçasıdır — arşivde 590'da kalır, denetim planın dönem
-    // sonucunu bu açılışla BİRLİKTE karşılaştırır (ters kaydı dahil). Başka yoldan 590 / 591'e yazılan tutar yine tutmaz (yalnız Açılış Eşleştirme fişi).
-    const want = -result + openingMatchResultOf(arsiv.store, K);
+    // sonucunu bu açılışla BİRLİKTE karşılaştırır (ters kaydı dahil). 2.5.3 P5 (DEVİR PLANI §11.1): önceki devrin açılış fişiyle gelen 590 / 591 ve yıl içinde fişle yapılan 590 / 591
+    // hareketleri de arşivde 590 / 591'de kalır (beklenene eklenir) — ölçülen yalnız bu devrin kapanış fişlerinin yazdığı tutardır (voucherResultOf). Fiş dışı yoldan yazılan tutar yine tutmaz.
+    const want = -result + voucherResultOf(arsiv.store, K);
     push("arsiv-donem-sonucu", "Arşiv 590 / 591 = Planın Dönem Sonucu", "arsiv", true, got === want, got === want ? null : { beklenenMinor: want, bulunanMinor: got });
   }
   const planClosing = new Map((plan.archive?.kapanisBakiyeleri || []).map(row => [`${row.hesap}|${row.alt || ""}|${row.cari || ""}`, row.minor]));

@@ -1,0 +1,32 @@
+{
+  "ad": "p5-yeni-UTC",
+  "komut": "node --test --test-concurrency=1 test/devir-p5-ikinci-devir-253.test.mjs",
+  "commit": "db76df4aa57f1f16a5bf9aad81e0a7d6d46cbc76",
+  "dal": "worktree-agent-a43440321660717b0",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T17:29:32.514Z",
+  "sure_sn": 33.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 12,
+    "gecen": 12,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p5/kanit/2026-12-13/p5-yeni-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a43440321660717b0",
+  "ham_cikti_sha256": "28ab3a2f2b84c888463500cc62ee7f58a2485332722eeff73d432953eadfd07b",
+  "ham_cikti_bayt": 12918
+}

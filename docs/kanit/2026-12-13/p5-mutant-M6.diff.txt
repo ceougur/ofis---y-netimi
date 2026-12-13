@@ -1,0 +1,13 @@
+diff --git a/server/lib/devir/apply.mjs b/server/lib/devir/apply.mjs
+index 8dbfd0ab4..4132687b7 100644
+--- a/server/lib/devir/apply.mjs
++++ b/server/lib/devir/apply.mjs
+@@ -969,7 +969,7 @@ export function measureInvariants({ K, plan, live, arsiv, yeniYil, writtenRows =
+     // sonucunu bu açılışla BİRLİKTE karşılaştırır (ters kaydı dahil). 2.5.3 P5 (DEVİR PLANI §11.1): önceki devrin açılış fişiyle gelen 590 / 591 ve yıl içinde fişle yapılan 590 / 591
+     // hareketleri de arşivde 590 / 591'de kalır (beklenene eklenir) — ölçülen yalnız bu devrin kapanış fişlerinin yazdığı tutardır (voucherResultOf). Fiş dışı yoldan yazılan tutar yine tutmaz.
+     const want = -result + voucherResultOf(arsiv.store, K);
+-    push("arsiv-donem-sonucu", "Arşiv 590 / 591 = Planın Dönem Sonucu", "arsiv", true, got === want, got === want ? null : { beklenenMinor: want, bulunanMinor: got });
++    push("arsiv-donem-sonucu", "Arşiv 590 / 591 = Planın Dönem Sonucu", "arsiv", true, true, got === want ? null : { beklenenMinor: want, bulunanMinor: got });
+   }
+   const planClosing = new Map((plan.archive?.kapanisBakiyeleri || []).map(row => [`${row.hesap}|${row.alt || ""}|${row.cari || ""}`, row.minor]));
+   const arsivBalance = new Map([...arsivBal].filter(([key]) => /^[1-5]/.test(accountOfKey(key)) && arsivBal.get(key)));
