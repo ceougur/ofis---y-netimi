@@ -1,0 +1,465 @@
+{
+ "kod": "/root/destek-ortam/ana-yk/hiz-p2/kod-yeni",
+ "yukBasta": "0.95 1.14 1.37",
+ "olcum": {
+  "acilisDevirsiz": {
+   "ms": [
+    92913
+   ],
+   "medyan": 92913,
+   "donguEnCok": 71
+  },
+  "mahsupsuz-kdvOzetiTum": {
+   "status": 200,
+   "ms": [
+    2987,
+    2472,
+    2876
+   ],
+   "ilk": 2987,
+   "medyan": 2876,
+   "donguEnCok": 2982,
+   "ozet": "29af0e5e45e1e9cf",
+   "satir": 200,
+   "url": "/api/workspace/report-center/kdv-ozeti?preset=all"
+  },
+  "mahsupsuz-kdvOzeti2026": {
+   "status": 200,
+   "ms": [
+    2852,
+    2810,
+    2659
+   ],
+   "ilk": 2852,
+   "medyan": 2810,
+   "donguEnCok": 2659,
+   "ozet": "21226a56e8771dbe",
+   "satir": 132,
+   "url": "/api/workspace/report-center/kdv-ozeti?from=2026-01-01&to=2026-12-31"
+  },
+  "mahsupsuz-vergiOdemesi": {
+   "status": 200,
+   "ms": [
+    1976,
+    2478,
+    2385
+   ],
+   "ilk": 1976,
+   "medyan": 2385,
+   "donguEnCok": 2384,
+   "ozet": "694468ddd13b63f3",
+   "satir": null,
+   "url": "/api/workspace/tax"
+  },
+  "mahsupsuz-mahsupListesi": {
+   "status": 200,
+   "ms": [
+    2017,
+    2592,
+    2203
+   ],
+   "ilk": 2017,
+   "medyan": 2203,
+   "donguEnCok": 2592,
+   "ozet": "ab4173f2ef939c72",
+   "satir": null,
+   "url": "/api/workspace/tax/vat-offset"
+  },
+  "mahsupsuz-mahsupOnIzleme202612": {
+   "status": 200,
+   "ms": [
+    4236,
+    5397,
+    4278
+   ],
+   "ilk": 4236,
+   "medyan": 4278,
+   "donguEnCok": 4234,
+   "ozet": "adbe883d6a509ec5",
+   "satir": null,
+   "url": "/api/workspace/tax/vat-offset?month=2026-12"
+  },
+  "mahsupsuz-mahsupOnIzleme202701": {
+   "status": 200,
+   "ms": [
+    5279,
+    4956,
+    4337
+   ],
+   "ilk": 5279,
+   "medyan": 4956,
+   "donguEnCok": 0,
+   "ozet": "e27c490fa7e86a7a",
+   "satir": null,
+   "url": "/api/workspace/tax/vat-offset?month=2027-01"
+  },
+  "mahsupsuz-siraylaPlan2026": {
+   "status": 200,
+   "ms": [
+    4063,
+    3866,
+    2955
+   ],
+   "ilk": 4063,
+   "medyan": 3866,
+   "donguEnCok": 4062,
+   "ozet": "369cd68a25d97b32",
+   "satir": null,
+   "url": "/api/workspace/tax/vat-offset/sequential?year=2026"
+  },
+  "mahsupYazimi": {
+   "ms": [
+    2467,
+    2807,
+    3040,
+    2049,
+    1917,
+    1958,
+    2337,
+    2741,
+    2628,
+    2797,
+    2202,
+    1872,
+    2251,
+    2014,
+    2095,
+    2849,
+    2175,
+    2129,
+    2098,
+    1925,
+    1989,
+    4074,
+    3691,
+    3699,
+    4028,
+    3729,
+    3683,
+    3942,
+    3674,
+    3682,
+    3793,
+    4053,
+    3696,
+    3973,
+    3766,
+    3685,
+    3755,
+    3860,
+    3693,
+    3933,
+    3651,
+    3710,
+    4008,
+    3679,
+    3725,
+    4024,
+    3729,
+    3999,
+    3969,
+    3764,
+    4153,
+    3925,
+    3905,
+    4099,
+    3850,
+    4048,
+    4173,
+    4156,
+    4515,
+    4170,
+    4094,
+    4285,
+    4066,
+    4161,
+    4587,
+    4330,
+    4325,
+    4764,
+    4656,
+    4354,
+    4493,
+    4267
+   ],
+   "toplam": 252383,
+   "medyan": 3764,
+   "enCok": 4764,
+   "donguEnCok": 4589,
+   "kodlar": {
+    "200": 51,
+    "409": 21
+   }
+  },
+  "mahsuplu-kdvOzetiTum": {
+   "status": 200,
+   "ms": [
+    2390,
+    2404,
+    2639
+   ],
+   "ilk": 2390,
+   "medyan": 2404,
+   "donguEnCok": 0,
+   "ozet": "979dc9a73cfe2bb3",
+   "satir": 200,
+   "url": "/api/workspace/report-center/kdv-ozeti?preset=all"
+  },
+  "mahsuplu-kdvOzeti2026": {
+   "status": 200,
+   "ms": [
+    2289,
+    2227,
+    2613
+   ],
+   "ilk": 2289,
+   "medyan": 2289,
+   "donguEnCok": 0,
+   "ozet": "ff8ef02678777ef5",
+   "satir": 136,
+   "url": "/api/workspace/report-center/kdv-ozeti?from=2026-01-01&to=2026-12-31"
+  },
+  "mahsuplu-vergiOdemesi": {
+   "status": 200,
+   "ms": [
+    2436,
+    2845,
+    3073
+   ],
+   "ilk": 2436,
+   "medyan": 2845,
+   "donguEnCok": 3072,
+   "ozet": "a20e93c42a71fb29",
+   "satir": null,
+   "url": "/api/workspace/tax"
+  },
+  "mahsuplu-mahsupListesi": {
+   "status": 200,
+   "ms": [
+    2139,
+    2276,
+    2374
+   ],
+   "ilk": 2139,
+   "medyan": 2276,
+   "donguEnCok": 2275,
+   "ozet": "b140a93f18fe3d84",
+   "satir": null,
+   "url": "/api/workspace/tax/vat-offset"
+  },
+  "mahsuplu-mahsupOnIzleme202612": {
+   "status": 200,
+   "ms": [
+    4630,
+    4721,
+    4359
+   ],
+   "ilk": 4630,
+   "medyan": 4630,
+   "donguEnCok": 4723,
+   "ozet": "9b0e90b6035b1412",
+   "satir": null,
+   "url": "/api/workspace/tax/vat-offset?month=2026-12"
+  },
+  "mahsuplu-mahsupOnIzleme202701": {
+   "status": 200,
+   "ms": [
+    4765,
+    4566,
+    4263
+   ],
+   "ilk": 4765,
+   "medyan": 4566,
+   "donguEnCok": 4756,
+   "ozet": "7a031df329e01fb5",
+   "satir": null,
+   "url": "/api/workspace/tax/vat-offset?month=2027-01"
+  },
+  "mahsuplu-siraylaPlan2026": {
+   "status": 200,
+   "ms": [
+    1977,
+    2499,
+    2276
+   ],
+   "ilk": 1977,
+   "medyan": 2276,
+   "donguEnCok": 2275,
+   "ozet": "9a5a113c88b8bc38",
+   "satir": null,
+   "url": "/api/workspace/tax/vat-offset/sequential?year=2026"
+  },
+  "onIzleme1": {
+   "ms": [
+    21175
+   ],
+   "donguEnCok": 177,
+   "state": "done",
+   "durdurur": []
+  },
+  "kuruKosu": {
+   "ms": [
+    57664
+   ],
+   "donguEnCok": 737,
+   "state": "done",
+   "kirmizi": []
+  },
+  "onIzleme2": {
+   "ms": [
+    17142
+   ],
+   "donguEnCok": 156,
+   "state": "done",
+   "durdurur": []
+  },
+  "onIzlemeDevirRaporuPdf": {
+   "status": 200,
+   "ms": [
+    1862,
+    2041,
+    1774
+   ],
+   "ilk": 1862,
+   "medyan": 1862,
+   "donguEnCok": 2037,
+   "ozet": "200:2627243 bayt",
+   "satir": null,
+   "url": "/api/admin/devir/preview/onizleme-f5111941-a61f-4d58-9d0f-a8ea0c5dfccf/report.pdf"
+  },
+  "onIzlemeDevirRaporuXlsx": {
+   "status": 200,
+   "ms": [
+    261,
+    246,
+    240
+   ],
+   "ilk": 261,
+   "medyan": 246,
+   "donguEnCok": 238,
+   "ozet": "200:439481 bayt",
+   "satir": null,
+   "url": "/api/admin/devir/preview/onizleme-f5111941-a61f-4d58-9d0f-a8ea0c5dfccf/report.xlsx"
+  },
+  "takas": {
+   "ms": [
+    54719
+   ],
+   "donguEnCok": 562,
+   "state": "done",
+   "nedenler": null
+  },
+  "acilisDevirli": {
+   "ms": [
+    6495
+   ],
+   "medyan": 6495,
+   "donguEnCok": 45
+  },
+  "devirli-kdvOzetiTum": {
+   "status": 200,
+   "ms": [
+    618,
+    602,
+    636
+   ],
+   "ilk": 618,
+   "medyan": 618,
+   "donguEnCok": 600,
+   "ozet": "027fb8f1be4daca7",
+   "satir": 0,
+   "url": "/api/workspace/report-center/kdv-ozeti?preset=all"
+  },
+  "devirli-kdvOzeti2026": {
+   "status": 200,
+   "ms": [
+    604,
+    571,
+    599
+   ],
+   "ilk": 604,
+   "medyan": 599,
+   "donguEnCok": 0,
+   "ozet": "b351fb2c93732462",
+   "satir": 0,
+   "url": "/api/workspace/report-center/kdv-ozeti?from=2026-01-01&to=2026-12-31"
+  },
+  "devirli-vergiOdemesi": {
+   "status": 200,
+   "ms": [
+    593,
+    613,
+    581
+   ],
+   "ilk": 593,
+   "medyan": 593,
+   "donguEnCok": 0,
+   "ozet": "694468ddd13b63f3",
+   "satir": null,
+   "url": "/api/workspace/tax"
+  },
+  "devirli-mahsupListesi": {
+   "status": 200,
+   "ms": [
+    610,
+    612,
+    600
+   ],
+   "ilk": 610,
+   "medyan": 610,
+   "donguEnCok": 0,
+   "ozet": "1271dbdb63af42b1",
+   "satir": null,
+   "url": "/api/workspace/tax/vat-offset"
+  },
+  "devirli-mahsupOnIzleme202612": {
+   "status": 200,
+   "ms": [
+    1241,
+    1253,
+    1244
+   ],
+   "ilk": 1241,
+   "medyan": 1244,
+   "donguEnCok": 0,
+   "ozet": "e7274a3a4a564af4",
+   "satir": null,
+   "url": "/api/workspace/tax/vat-offset?month=2026-12"
+  },
+  "devirli-mahsupOnIzleme202701": {
+   "status": 200,
+   "ms": [
+    1266,
+    1303,
+    1372
+   ],
+   "ilk": 1266,
+   "medyan": 1303,
+   "donguEnCok": 0,
+   "ozet": "171a4c2e7fcd7606",
+   "satir": null,
+   "url": "/api/workspace/tax/vat-offset?month=2027-01"
+  },
+  "devirli-siraylaPlan2026": {
+   "status": 409,
+   "ms": [
+    696,
+    735,
+    654
+   ],
+   "ilk": 696,
+   "medyan": 696,
+   "donguEnCok": 0,
+   "ozet": "2a129e1247bd2ca6",
+   "satir": null,
+   "url": "/api/workspace/tax/vat-offset/sequential?year=2026"
+  }
+ },
+ "taslak": {
+  "sayi": 954,
+  "basarisiz": 0
+ },
+ "mahsup": 51,
+ "yukSonda": "1.23 1.22 1.25",
+ "gecerli": "evet"
+}

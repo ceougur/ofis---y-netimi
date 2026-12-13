@@ -1,0 +1,15 @@
+HIZ P2 · taban 72e090251 · yeni 5323a7d62 · N 200 · p2:1:taban p2:2:yeni p2:3:yeni p2:4:taban · 05:09:00 · bellek boş 14 GB · disk boş 16G
+özel kilit alındı 05:09:00 · bekleme 0 sn · yük 0.33 1.01 1.63
+=== p2 1 taban · 05:09:05 · başta yük 0.43 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · geçerli evet · yük başta 0.43 1.01 1.62 · sonda 1.22 1.20 1.39 · sonda yük 1.22 1.20 1.39
+  dış süreçler (işlemci > %5, ölçüm dışı): 
+=== p2 2 yeni · 05:20:58 · başta yük 0.95 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · geçerli evet · yük başta 0.95 1.14 1.37 · sonda 1.23 1.22 1.25 · sonda yük 1.23 1.22 1.25
+  dış süreçler (işlemci > %5, ölçüm dışı): 
+=== p2 3 yeni · 05:33:00 · başta yük 0.95 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · geçerli evet · yük başta 0.95 1.16 1.23 · sonda 1.36 1.21 1.19 · sonda yük 1.36 1.21 1.19
+  dış süreçler (işlemci > %5, ölçüm dışı): 
+=== p2 4 taban · 05:44:47 · başta yük 0.80 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · geçerli evet · yük başta 0.80 1.09 1.15 · sonda 1.33 1.26 1.18 · sonda yük 1.33 1.26 1.18
+  dış süreçler (işlemci > %5, ölçüm dışı): 
+bitti 05:55:46
