@@ -1,0 +1,13 @@
+04:09:16 BAŞLA yük 2.24 2.79 3.05
+04:19:58 kb1e-yk-oz-utc TZ=UTC çıkış 0 · [kanit] kb1e-yk-oz-utc: GEÇTİ · çıkış 0 · 21576/21576 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 0645324 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+04:20:03 kb1e-yk-mut-utc TZ=UTC çıkış 0 · # tests 3 # pass 3 # fail 0 
+04:20:03 kb1e-yk-eski-utc TZ=UTC çıkış 0 · # tests 2 # pass 2 # fail 0 
+04:28:59 kb1e-yk-oz-ist TZ=Europe/Istanbul çıkış 0 · [kanit] kb1e-yk-oz-ist: GEÇTİ · çıkış 0 · 21576/21576 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 0645324 +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+04:29:04 kb1e-yk-mut-ist TZ=Europe/Istanbul çıkış 0 · # tests 3 # pass 3 # fail 0 
+04:29:04 kb1e-yk-eski-ist TZ=Europe/Istanbul çıkış 0 · # tests 2 # pass 2 # fail 0 
+04:29:27 kb1e-yk-g3 TZ=UTC çıkış 0 · #   k44-01-c5c-ks43-2-iade-iptal-baska-acik-borc.json: 2.5.0 #   k45-01-c5c-ks44-1-iade-iptal-kart-disi-pay-avans-karta-doner.json: 2.5.0 # SINIF: DEĞER 0 · ÇIKAN 2 · DÖNEN 0 · ETİKET 8 · BELİRSİZ+ 0 · BELİRS
+04:30:59 kb1e-yk-tam-utc-p1 TZ=UTC çıkış 0 · # pass 113 # fail 0 # yakalanan (koşucu kipleri) 113 · yalnız tamamlayıcı taramada 0 · yakalanmayan 0 
+04:32:39 kb1e-yk-tam-utc-p2 TZ=UTC çıkış 0 · # pass 113 # fail 0 # yakalanan (koşucu kipleri) 113 · yalnız tamamlayıcı taramada 0 · yakalanmayan 0 
+04:34:15 kb1e-yk-tam-utc-p3 TZ=UTC çıkış 0 · # pass 113 # fail 0 # yakalanan (koşucu kipleri) 113 · yalnız tamamlayıcı taramada 0 · yakalanmayan 0 
+04:35:52 kb1e-yk-tam-utc-p4 TZ=UTC çıkış 0 · # pass 112 # fail 0 # yakalanan (koşucu kipleri) 112 · yalnız tamamlayıcı taramada 0 · yakalanmayan 0 
+04:35:52 BİTTİ yük 2.18 2.47 2.70
