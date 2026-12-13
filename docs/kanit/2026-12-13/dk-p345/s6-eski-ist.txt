@@ -1,0 +1,35 @@
+(node:26735) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26735) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26735) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26735) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+# DEVIRSIZ EKSTRE D2 {"anahtar":["from","to","account","opening","lines","debit","credit","closing","side"],"satirlar":[]}
+# DEVIRSIZ EKSTRE.pdf D2 200
+# DEVIRSIZ EKSTRE.xlsx D2 200
+# DEVIRSIZ KART D2 bakiye=2000 gecikmis=500 supheli=150000
+# DEVIRSIZ EKSTRE D1 {"anahtar":["from","to","account","opening","lines","debit","credit","closing","side"],"satirlar":[]}
+# DEVIRSIZ EKSTRE.pdf D1 200
+# DEVIRSIZ EKSTRE.xlsx D1 200
+# DEVIRSIZ KART D1 bakiye=2000 gecikmis=500 supheli=150000
+# DEVIRSIZ CARI MIZANI [["Şüpheli İki Fatura",2000,0,0,2000],["Şüpheli İki Borç",2000,0,0,2000]]
+# DEVIRSIZ CARI LISTESI [["Şüpheli İki Fatura",2000,null,null],["Şüpheli İki Borç",2000,null,null]]
+# DEVIRSIZ VADE TAKIP 200 {"in":{"overdue":{"count":2,"amount":1000},"today":{"count":0,"amount":0},"upcoming":{"count":0,"amount":0},"total":{"count":2,"amount":1000}},"out":{"overdue":{"count":0,"amount":0},"today":{"count":0,"amount":0},"upcoming":{"count":0,"amount":0},"total":{"count":0,"amount":0}},"noAmount":0,"count"
+# DEVIRSIZ ACIK FATURA 404 []
+# DEVIRLI EKSTRE D2 {"anahtar":["from","to","account","opening","lines","debit","credit","closing","side"],"satirlar":[["2027-01-01","Borç",1500,0,1500],["2027-01-01","Alacak",0,1500,0],["2027-01-01","Borç",500,0,500],["2027-01-01","Borç",1500,0,2000]]}
+# DEVIRLI EKSTRE.pdf D2 200
+# DEVIRLI EKSTRE.xlsx D2 200
+# DEVIRLI KART D2 bakiye=2000 gecikmis=500 supheli=150000
+# DEVIRLI EKSTRE D1 {"anahtar":["from","to","account","opening","lines","debit","credit","closing","side"],"satirlar":[["2027-01-01","Borç",1500,0,1500],["2027-01-01","Alacak",0,1500,0],["2027-01-01","Borç",500,0,500],["2027-01-01","Borç",1500,0,2000]]}
+# DEVIRLI EKSTRE.pdf D1 200
+# DEVIRLI EKSTRE.xlsx D1 200
+# DEVIRLI KART D1 bakiye=2000 gecikmis=500 supheli=150000
+# DEVIRLI CARI MIZANI [["Şüpheli İki Fatura",2000,0,0,2000],["Şüpheli İki Borç",2000,0,0,2000]]
+# DEVIRLI CARI LISTESI [["Şüpheli İki Fatura",2000,null,null],["Şüpheli İki Borç",2000,null,null]]
+# DEVIRLI VADE TAKIP 200 {"in":{"overdue":{"count":2,"amount":1000},"today":{"count":0,"amount":0},"upcoming":{"count":0,"amount":0},"total":{"count":2,"amount":1000}},"out":{"overdue":{"count":0,"amount":0},"today":{"count":0,"amount":0},"upcoming":{"count":0,"amount":0},"total":{"count":0,"amount":0}},"noAmount":0,"count"
+# DEVIRLI ACIK FATURA 404 []
+# DEVIR RAPORU 200 ["[\"Özet\",\"Şüpheli Alacak\",\"2 kayıt\",\"\",\"\",\"\",\"\",\"\"]","[\"Hesaplar\",\"120\",\"Alıcılar (Müşteri Carileri) · Şüpheli İki Borç\",\"500,00 TL\",\"500,00 TL\",\"0,00 TL\",\"500,00 TL\",\"0,00 TL\"]","[\"Hesaplar\",\"120\",\"Alıcılar (Müşteri Carileri) · Şüpheli İki Fatura\",\"500,00 TL\",\"500,00 TL\",\"0,00 TL\",\"500,00 TL\",\"0,00 TL\"]","[\"Hesaplar\",\"128\",\"Şüpheli Ticari Alacaklar · Şüpheli İki Borç\",\"1.500,00 TL\",\"1.500,00 TL\",\"0,00 TL\",\"1.500,00 TL\",\"0,00 TL\"]","[\"Hesaplar\",\"128\",\"Şüpheli Ticari Alacaklar · Şüpheli İki Fatura\",\"1.500,00 TL\",\"1.500,00 TL\",\"0,00 TL\",\"1.500,00 TL\",\"0,00 TL\"]","[\"Modüller\",\"Cari · 120\",\"Şüpheli İki Borç — 1 Açık Kalem (500,00 TL) · Şüpheli 1.500,00 TL\",\"500,00 TL\",\"500,00 TL\",\"0,00 TL\",\"\",\"\"]","[\"Modüller\",\"Cari · 120\",\"Şüpheli İki Fatura — 1 Açık Kalem (500,00 TL) · Şüpheli 1.500,00 TL\",\"500,00 TL\",\"500,00 TL\",\"0,00 TL\",\"\",\"\"]","[\"Modüller\",\"Şüpheli Alacak\",\"Şüpheli İki Borç — Karşılık 0,00 TL\",\"1.500,00 TL\",\"1.500,00 TL\",\"0,00 TL\",\"\",\"\"]","[\"Modüller\",\"Şüpheli Alacak\",\"Şüpheli İki Fatura — Karşılık 0,00 TL\",\"1.500,00 TL\",\"1.500,00 TL\",\"0,00 TL\",\"\",\"\"]","[\"Hareketler\",\"Şüpheli Alacak Karşılıkları\",\"Açık Olan Kalır — Devir Öncesi 0\",\"0\",\"0\",\"0\",\"\",\"\"]","[\"Hareketler\",\"Şüpheli Alacaklar\",\"Açık Olan Kalır — Devir Öncesi 2\",\"2\",\"0\",\"0\",\"\",\"\"]"]
+# DEVIR RAPORU.pdf 200 44119
+# DEVIR RAPORU.xlsx 200 7992
