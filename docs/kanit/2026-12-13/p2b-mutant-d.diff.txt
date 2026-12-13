@@ -1,0 +1,13 @@
+diff --git a/server/lib/vat-carry.mjs b/server/lib/vat-carry.mjs
+index bece6ec7e..1774c4863 100644
+--- a/server/lib/vat-carry.mjs
++++ b/server/lib/vat-carry.mjs
+@@ -180,7 +180,7 @@ export function vatOpeningResidue(entries = []) {
+   const out = [];
+   for (const [year, cells] of [...byYear].sort((a, b) => a[0] - b[0])) {
+     let rest = [...cells.values()].reduce((sum, minor) => sum + minor, 0);
+-    if (rest >= 0) continue;
++    if (rest >= 0 || true) continue;
+     const parts = [];
+     for (const [month, minor] of [...cells].filter(([, minor]) => minor < 0).sort((a, b) => (a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0))) {
+       if (rest >= 0) break;

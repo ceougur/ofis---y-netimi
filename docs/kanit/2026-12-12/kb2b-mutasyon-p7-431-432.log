@@ -1,0 +1,6 @@
+temel (bozulmamış model): 416 test, 0 kırmızı
+aralık 431:432: 1 / 483 mutant
+B149b İ16-13: devirli kurulmayan birleşimde susmaz                             ÖLDÜ       (1/131 test kırmızı: test_B21_mahsup_devirden_once_kabul_devirde_I16_13_susar)
+# tests 1
+# pass 1
+# fail 0

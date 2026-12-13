@@ -1,0 +1,15 @@
+ server/lib/vat-carry.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/server/lib/vat-carry.mjs b/server/lib/vat-carry.mjs
+index 67f526213..d3d220c07 100644
+--- a/server/lib/vat-carry.mjs
++++ b/server/lib/vat-carry.mjs
+@@ -36,7 +36,7 @@ function advance(state, year) {
+   if (state.year !== null && year > state.year) state.credit = 0;
+   state.year = year;
+ }
+-const isPrev = (state, item) => item.origin === state.year - 1;
++const isPrev = () => false; // MUTANT b: yıl aşan taşıma geri
+ function snapshot(state, month) {
+   const single = state.items.filter(item => !isPrev(state, item)).reduce((sum, item) => sum + item.minor, 0) + state.credit;
+   const prev = isDecember(month) ? grouped(state.items.filter(item => isPrev(state, item))) : [];

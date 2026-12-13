@@ -1,0 +1,32 @@
+== /home/user/ofis---y-netimi/.claude/worktrees/agent-aaf988953240e964d ekim
+devirli ön izleme 2 durdurur: []
+devirli vat_openings: [["191","2026-10",-2000],["191","2026-12",2000],["360","",-32000]]
+devirli yeni yıl KDV penceresi oncekiYilMahsupsuz: {"var":true,"aylar":["2026-10","2026-12"]}
+devirli: {"ocak":[4000,0,4000,0],"mizan":{"m191":0,"m190":0,"m360":-36000,"m391":0}}
+devirsiz ön izleme 2 durdurur: []
+devirsiz: {"ocak":[4000,0,4000,0],"mizan":{"m191":0,"m190":0,"m360":-36000,"m391":0}}
+SONUÇ devirli = devirsiz: true
+== /home/user/ofis---y-netimi/.claude/worktrees/agent-aaf988953240e964d aralikyok
+devirli ön izleme 2 durdurur: []
+devirli vat_openings: [["360","",-18000]]
+devirli yeni yıl KDV penceresi oncekiYilMahsupsuz: {"var":false,"aylar":[]}
+devirli: {"ocak":[4000,0,4000,0],"mizan":{"m191":0,"m190":0,"m360":-22000,"m391":0}}
+devirsiz ön izleme 2 durdurur: []
+devirsiz: {"ocak":[4000,0,4000,0],"mizan":{"m191":0,"m190":0,"m360":-22000,"m391":0}}
+SONUÇ devirli = devirsiz: true
+== /root/destek-ortam/p2c/eski-p2b ekim
+devirli ön izleme 2 durdurur: []
+devirli vat_openings: [["191","2026-10",-2000],["191","2026-12",2000],["360","",-32000]]
+devirli yeni yıl KDV penceresi oncekiYilMahsupsuz: {"var":true,"aylar":["2026-10","2026-12"]}
+devirli: {"ocak":[4000,0,4000,0],"mizan":{"m191":0,"m190":0,"m360":-36000,"m391":0}}
+devirsiz ön izleme 2 durdurur: []
+devirsiz: {"ocak":[4000,0,4000,0],"mizan":{"m191":0,"m190":0,"m360":-36000,"m391":0}}
+SONUÇ devirli = devirsiz: true
+== /root/destek-ortam/p2c/eski-p2b aralikyok
+devirli ön izleme 2 durdurur: []
+devirli vat_openings: [["360","",-18000]]
+devirli yeni yıl KDV penceresi oncekiYilMahsupsuz: {"var":false,"aylar":[]}
+devirli: {"ocak":[4000,0,4000,0],"mizan":{"m191":0,"m190":0,"m360":-22000,"m391":0}}
+devirsiz ön izleme 2 durdurur: []
+devirsiz: {"ocak":[4000,0,4000,0],"mizan":{"m191":0,"m190":0,"m360":-22000,"m391":0}}
+SONUÇ devirli = devirsiz: true

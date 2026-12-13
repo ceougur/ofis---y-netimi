@@ -1,0 +1,20 @@
+temel (bozulmamış model): 412 test, 0 kırmızı
+aralık 467:482: 15 / 482 mutant
+B190 İ21-2 (i) tersi: K−2 ve öncesinin mahsuplu azalışında kâhin yine SUSAR (bakım 20 İ20-3 SUS geri) ÖLDÜ       (1/308 test kırmızı: test_s206_b21_k2_mahsuplu_ay_azalis_devri_durdurur)
+B191 İ21-2 (i) tersi: durdurma yalnız K−1'e — K−2 ve öncesinin azalışı devri durdurmaz (yalnız bilgi / sessiz) ÖLDÜ       (1/308 test kırmızı: test_s206_b21_k2_mahsuplu_ay_azalis_devri_durdurur)
+B192 İ21-2 (ii) (s1) tersi: Y−2 azalışı varken Aralık mahsubu SUSMAZ (düşen fişi kâhin seçer: azalış hiç düşülmez) ÖLDÜ       (1/126 test kırmızı: test_B21_K2_azalis_dusen_fis_K_araligi_susar)
+B193 İ21-2 (ii) (s2) tersi: K'den önceki yılın Aralık mahsubu önceki yıl azalışını düşmüşken devir SUSMAZ ÖLDÜ       (1/125 test kırmızı: test_B21_K2_azalis_K1_araligi_devirde_susar)
+B194 İ21-4 tersi (şık B): kalemsiz iadede KDV önce yuvarlanır, matrah = toplam − KDV ÖLDÜ       (1/127 test kırmızı: test_B21_kalemsiz_iade_bolme_matrah_once)
+B195 İ21-4 tersi: bölmede matrahın yarım kuruşu AŞAĞI yuvarlanır               ÖLDÜ       (1/127 test kırmızı: test_B21_kalemsiz_iade_bolme_matrah_once)
+B196 İ21-6 tersi (şık A): güncel kilit HER bağda (iade ayırması / küçültmesi, Mahsup Et, fatura kartı açılışı dahil) ÖLDÜ       (1/97 test kırmızı: test_ST21_bakiyesi_sifir_carinin_ayrilmis_kalemleri_devir_satirinda)
+B197 İ21-6 tersi: güncel kilit HİÇBİR bağda (Kapatılacak Fatura / kart tahsilatı da yazılış kilidinde — bakım 20) ÖLDÜ       (1/221 test kırmızı: test_s160_b15_sk32_geri_alinmamis_kilit)
+B198 İ21-6 tersi: kart tahsilatı (taksit kartı) bağı yazılış kilidinde — güncel kilit yalnız Kapatılacak Fatura bağında ÖLDÜ       (1/313 test kırmızı: test_s209k_b21_kart_tahsilati_guncel_kilit)
+B199 İ21-7 tersi ("bağlar önce" — S-KSEML-1 B): Mahsup Et'e açık sınırı yok    ÖLDÜ       (1/101 test kırmızı: test_KD3_rastgele_tohum_ekleri)
+B19A İ21-7 tersi: açık sınırı yalnız SATIŞ belgesinde (alış / karşı belge denetlenmez) ÖLDÜ       (1/115 test kırmızı: test_B16_rastgele_tohum_ekleri)
+B19B İ21-7 tersi: S-K3-1 sırasında da RET — sırayı görmeyen kod (sonradan yazılan geriye tarihli tahsilat / ödeme önceki Mahsup Et'i düşürür) ÖLDÜ       (1/97 test kırmızı: test_ST21_bakiyesi_sifir_carinin_ayrilmis_kalemleri_devir_satirinda)
+B19C İ21-7 tersi: açık Mahsup Et'in TARİHİNDEKİ görünümle (girildiği andaki bütün kayıtlarla değil; sonra tarihli ama önce yazılmış bağsız tahsilat sayılmaz) ÖLDÜ       (1/129 test kırmızı: test_B21_mahsup_acik_siniri_girildigi_an)
+B19D İ21-7 tersi: açık TYK (net) görünümüyle — karşı yönlü fatura bağsız kapatmış sayılır (karar (5) fatura görünümü değil) ÖLDÜ       (1/97 test kırmızı: test_ST21_bakiyesi_sifir_carinin_ayrilmis_kalemleri_devir_satirinda)
+B19E İ21-7 × KD3-AF tersi: devirli ↔ devirsiz Açık Faturalar ayrışınca kâhin SUSMAZ (devirli görünüm kesin) ÖLDÜ       (1/111 test kırmızı: test_B16_devirli_mahsup_kismen_acik_belge_susar)
+# tests 15
+# pass 15
+# fail 0

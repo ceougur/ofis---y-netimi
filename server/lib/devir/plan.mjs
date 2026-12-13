@@ -584,12 +584,23 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
   for (const entry of entries) {
     const offsetMonth = facts.vatOffsetMonths?.get(entry.id) || "";
     const month = String(entry.date).slice(0, 7);
+    // 2.5.3 P2 (KB2-5 = A, S-O1K-1 = A): Aralık mahsubunun düştüğü önceki yıl azalışı kendi dönem etiketine (azalışın ayı) — yeni yıl açılışında dönem başına 191 artığı kalmaz.
+    // Defterin maddesi tek 191 satırı taşır (tutar aynı); pay yalnız etiketlenir.
+    const prevParts = facts.vatOffsetPrev?.get?.(entry.id) || [];
     for (const line of entry.lines) {
       const account = String(line.account);
       if (!["190", "191", "193", "360", "391"].includes(account)) continue;
       const period = account === "191" ? offsetMonth || facts.vatPeriods?.get(entry.id) || month : account === "391" ? offsetMonth || month : "";
+      let minor = (Number(line.debit) || 0) - (Number(line.credit) || 0);
+      if (account === "191" && prevParts.length) {
+        for (const part of prevParts) {
+          const key = `191|${part.period}`;
+          vatCells.set(key, (vatCells.get(key) || 0) + part.minor);
+          minor -= part.minor;
+        }
+      }
       const key = `${account}|${period}`;
-      vatCells.set(key, (vatCells.get(key) || 0) + (Number(line.debit) || 0) - (Number(line.credit) || 0));
+      vatCells.set(key, (vatCells.get(key) || 0) + minor);
     }
   }
   const vat = [];

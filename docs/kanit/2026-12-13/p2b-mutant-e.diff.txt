@@ -1,0 +1,15 @@
+diff --git a/server/lib/invoice-math.mjs b/server/lib/invoice-math.mjs
+index 1f7712c08..da6aa0865 100644
+--- a/server/lib/invoice-math.mjs
++++ b/server/lib/invoice-math.mjs
+@@ -209,8 +209,8 @@ export function computeLine(input, { pricesIncludeVat = false, index = 0, extraD
+   let net;
+   let vat;
+   if (pricesIncludeVat) {
+-    net = mulDiv(after, 100, 100 + vatRate);
+-    vat = after - net;
++    vat = mulDiv(after, vatRate, 100 + vatRate);
++    net = after - vat;
+   } else {
+     net = after;
+     vat = mulDiv(net, vatRate, 100);

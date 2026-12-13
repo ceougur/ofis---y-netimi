@@ -1,0 +1,13 @@
+#!/bin/bash
+# kullanım: kos.sh <mutant adları...>  — her mutant temiz ağaçta tek başına; yeni test dosyası UTC
+cd /root/destek-ortam/p2b/mut || exit 1
+export TMPDIR=/root/destek-ortam/p2b/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 TZ=UTC
+for m in "$@"; do
+  git checkout -q -- server || exit 1
+  python3 -I /root/destek-ortam/p2b/mutasyon/mutantlar.py /root/destek-ortam/p2b/mut "$m" || exit 1
+  git diff > /root/destek-ortam/p2b/mutasyon/mutant-$m.diff.txt
+  bash /root/destek-ortam/yuk-kilit.sh node --test --test-reporter=tap test/devir-p2b-kdv-k2-253.test.mjs ${EK_TEST} > /root/destek-ortam/p2b/mutasyon/mutant-$m.log 2>&1
+  echo "rc=$?" >> /root/destek-ortam/p2b/mutasyon/mutant-$m.log
+  echo "$m: $(grep -E '^# (pass|fail)' /root/destek-ortam/p2b/mutasyon/mutant-$m.log | tr '\n' ' ')"
+done
+git checkout -q -- server

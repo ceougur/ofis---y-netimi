@@ -1,0 +1,20 @@
+// V1'de Ocak Geri Al'dan sonra KDV Özeti (Ocak 2027) — satırlar ve özet (mutant d2 ↔ yeni kod karşılaştırması için).
+import "/root/destek-ortam/p2c/mut/test/fixtures/surec-saati-sabah.mjs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { gunzipSync } from "node:zlib";
+const R = process.env.R;
+const { boot, must } = await import(path.join(R, "test/banka-210-ortak.mjs"));
+const root = mkdtempSync(path.join(process.env.TMPDIR, "probe-"));
+mkdirSync(path.join(root, "data"));
+writeFileSync(path.join(root, "data", "destekofis.sqlite"), gunzipSync(readFileSync(path.join(R, "test/fixtures/p2c-v252/V1-sonrasi.sqlite.gz"))));
+const side = await boot({ dataDir: path.join(root, "data"), backupDir: path.join(root, "b"), now: { time: "2027-02-10T10:00:00+03:00", fixed: true }, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+const api = side.api;
+const t = ((await must("l", api.get("/api/workspace/tax/vat-offset"))).offsets || []).find(r => r.month === "2027-01" && r.status === "active");
+await must("geri", api.post(`/api/workspace/tax/vat-offset/${t.id}/reverse`, {}));
+for (const [f, to] of [["2027-01-01", "2027-01-31"], ["2027-01-01", "2027-12-31"]]) {
+  const d = await must("ö", api.get(`/api/workspace/report-center/kdv-ozeti?from=${f}&to=${to}`));
+  console.log(f, to, JSON.stringify(d.summary), JSON.stringify(d.rows.filter(r => !/^(Satış|Alış)$/.test(String(r[1])))).slice(0, 1500), JSON.stringify(d.notes || d.note || "").slice(0, 600));
+}
+await side.server.close();
+process.exit(0);

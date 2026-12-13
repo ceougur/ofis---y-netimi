@@ -195,7 +195,7 @@ describe("2.5.1 M1 küçük tur 5 — S-DKM1K-1 = A: 'güncel değil' (İ artmı
     await h.sameFiles("001", monthRange("2026-04"), "001 Nisan");
   });
 
-  it("002 yıl dönümü: Bu Yıl (2027) 1.400 = 391 − 191 (Şubat 2027 700); 2026 yılı 200; Kasım–Şubat 1.600; 001 etkilenmez", async () => {
+  it("002 yıl dönümü: Bu Yıl (2027) 1.400 = 391 − 191 (Şubat 2027 700 = ön izleme — KB2-1 = A); 2026 yılı 200; Kasım–Şubat 1.600; 001 etkilenmez", async () => {
     const year = await h.report("002", { preset: "thisYear" }, "002 Bu Yıl");
     assert.deepEqual(year.three, [0, 140000, 0], `Bu Yıl (2027): Ocak 700 (fiş) + Şubat 700 (taban 500) ${JSON.stringify(year.data.summary)}`);
     assert.deepEqual([year.h391, year.h191], [150000, 10000], "2027: 391 1.500, 191 100");
@@ -210,7 +210,9 @@ describe("2.5.1 M1 küçük tur 5 — S-DKM1K-1 = A: 'güncel değil' (İ artmı
     const span = await h.report("002", { from: "2026-11-01", to: "2027-02-28" }, "002 Kasım–Şubat");
     assert.deepEqual(span.three, [0, 160000, 0], `Kasım–Şubat 1.600 (taban 1.400) ${JSON.stringify(span.data.summary)}`);
     balanced(span, "002 Kasım–Şubat");
-    assert.deepEqual(await h.preview("002", "2027-02"), [0, 50000, 0], "Şubat 2027 ön izlemesi 500 (DEĞİŞMEDİ)");
+    // 2.5.3 P2 (KB2-1 = A: artı birikim de yıl aşmaz — Aralık 2026'nın sonradan artan İ'si (+300) Ocak 2027'nin azalışını (−200) karşılamaz). Önce: ön izleme 500 (rapordan
+    // ayrı); sonra: ön izleme 700 = rapor.
+    assert.deepEqual(await h.preview("002", "2027-02"), [0, 70000, 0], "Şubat 2027 ön izlemesi 700 = rapor (önce 500)");
     await h.sameFiles("002", { preset: "thisYear" }, "002 Bu Yıl");
     assert.deepEqual((await h.report("001", { from: "2026-01-01", to: "2026-04-30" }, "001 Ocak–Nisan")).three, [0, 160000, 0], "001 aynı (şirketler ayrı)");
   });

@@ -324,9 +324,14 @@ export function vatOffsetLines(row) {
   const p = Math.round(Number(row.carryInMinor ?? row.carry_in_minor) || 0);
   const payable = Math.round(Number(row.payableMinor ?? row.payable_minor) || 0);
   const carry = Math.round(Number(row.carryOutMinor ?? row.carry_out_minor) || 0);
+  // 2.5.3 P2 (KB2-5 = A, S-O1K-1 = A): Aralık mahsubunun düştüğü önceki yıl azalışı AYRI 191 borç satırı (dönem etiketi = azalışın ayı); kalan i + Σ pay ayın kendi 191 satırı.
+  // prevParts yalnız KDV Mahsup Fişi penceresinden gelir (routes/tax.mjs); defterin satırları (journal) tek satır kalır — tutar ve denge aynı.
+  const prevParts = (Array.isArray(row.prevParts) ? row.prevParts : []).map(part => ({ period: String(part.period || ""), minor: Math.round(Number(part.minor) || 0) })).filter(part => part.minor > 0);
+  const own = i + prevParts.reduce((sum, part) => sum + part.minor, 0);
   const lines = [
     { account: "391", debit: Math.max(o, 0), credit: Math.max(-o, 0) },
-    { account: "191", debit: Math.max(-i, 0), credit: Math.max(i, 0) },
+    { account: "191", debit: Math.max(-own, 0), credit: Math.max(own, 0) },
+    ...prevParts.map(part => ({ account: "191", debit: part.minor, credit: 0, period: part.period })),
     { account: "190", debit: carry, credit: 0 },
     { account: "190", debit: 0, credit: p },
     { account: "360", debit: 0, credit: payable },

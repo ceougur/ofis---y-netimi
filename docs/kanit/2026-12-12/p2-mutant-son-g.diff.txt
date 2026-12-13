@@ -1,0 +1,15 @@
+ server/lib/vat-carry.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/server/lib/vat-carry.mjs b/server/lib/vat-carry.mjs
+index 67f526213..6310d6af9 100644
+--- a/server/lib/vat-carry.mjs
++++ b/server/lib/vat-carry.mjs
+@@ -107,7 +107,7 @@ export function vatCarryWalk(inputOf, offsets = [], { closingYear = null, busyMo
+       const prevTaken = apply(state, item.month, d);
+       if (!stop && !until) {
+         const remainPrev = isDecember(item.month) && state.items.some(left => isPrev(state, left));
+-        const closingLast = closingYear !== null && state.year === closingYear && lastOfYear(item) && !busyAfter(item);
++        const closingLast = false; // MUTANT g: Aralık'ı mahsupsuz bitmiş yılın son fişi yeniden yapılacak sayılmaz
+         const remainOwn = (isDecember(item.month) || closingLast) && (closingYear === null || state.year >= closingYear) && !decYears.has(state.year + 1) && state.items.some(left => left.origin === state.year);
+         steps.set(item.month, { delta: d, before, prevTaken, redo: remainPrev || remainOwn });
+       }

@@ -1,0 +1,38 @@
+{
+  "ad": "p2b-yeni-utc",
+  "komut": "node --test --test-reporter=tap test/devir-p2b-kdv-k2-253.test.mjs test/p2b-kalemsiz-iade-bolme-253.test.mjs test/kf-guncel-kilit-253.p1b-bekliyor.mjs",
+  "commit": "f88120ed316e58f56af8b7be55cdf6ffc8bc4893",
+  "dal": "worktree-agent-ace6a6ad351f2cd65",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T04:38:08.027Z",
+  "sure_sn": 20.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 15,
+    "gecen": 14,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "P2b madde 4 — Kapatılacak Fatura bağı GÜNCEL kilitle (KB2-6 = B, S-K32-TEYIT = A; s160) › kilit 31.03 → 31.12 → 30.06'ya GERİ (bağın günü 15.05 güncel kilidin içinde): Açık Faturalar TF2 408,00; Gecikmiş C1 408,00 — P1b'YE (lib/obligation-queue.mjs bondLockOf); P1b'ye kadar KIRMIZI",
+      "konum": "test/kf-guncel-kilit-253.p1b-bekliyor.mjs:58:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/p2b/kanit/2026-12-13/p2b-yeni-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ace6a6ad351f2cd65",
+  "ham_cikti_sha256": "f12872a8b4943169d27643f1082a86d30c6fba3448ab13610fe56bd6b15c75cf",
+  "ham_cikti_bayt": 13034
+}
