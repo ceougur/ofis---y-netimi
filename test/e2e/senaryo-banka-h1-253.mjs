@@ -283,8 +283,10 @@ const settingsTab = async target => {
   }
   await target.click(`${bankWin} .hof-bank-tabs [data-tab="settings"]`);
   await target.waitForSelector(`${bankWin} [data-set="gl.otherExpense"]`, { state: "attached" });
-  if (!(await target.$eval(`${bankWin} [data-set="gl.otherExpense"]`, node => node.offsetParent !== null))) await target.click(`${bankWin} [data-act="advanced"]`);
-  await target.waitForSelector(`${bankWin} [data-set="gl.otherExpense"]`, { state: "visible" });
+  // Gelişmiş Ayarlar'ın açık olup olmadığı düğmenin kendi durumundan (aria-expanded) okunur; görünürlükten (offsetParent) değil — sekme içeriği çizilirken
+  // form bir an görünmez olabilir, açık bölüm kapatılırdı (CI #1179; zorla: test/e2e/banka-ayar-yaris-zorla.mjs, ders 20).
+  if ((await target.getAttribute(`${bankWin} [data-act="advanced"]`, "aria-expanded")) !== "true") await target.click(`${bankWin} [data-act="advanced"]`);
+  await target.waitForSelector(`${bankWin} [data-advanced]:not([hidden]) [data-set="gl.otherExpense"]`, { state: "visible" });
 };
 const saveSettingsUi = async (target, values) => {
   await settingsTab(target);
