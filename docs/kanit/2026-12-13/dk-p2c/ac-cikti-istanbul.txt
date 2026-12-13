@@ -1,0 +1,168 @@
+=== TZ=Europe/Istanbul KIP=V0 KOD=yeni
+vat_openings: [["191","2026-12",-6000],["360","",-24000]]
+açılış maddeleri: "okunamadı: no such table: ledger_lines"
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"etkin"]]
+mizan önce: {"m191":0,"m190":0,"m360":-34000,"m391":0}
+KDV Özeti Ocak önce: {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"60,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"100,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","KDV Mahsup Fişi":"Ocak 2027","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 60,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+KDV Özeti Ocak (Geri Al'dan sonra): {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"60,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"100,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 60,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+Ocak ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-6000,-6000,10000,true]
+Ocak yeniden [H, İ, ödenecek]: [4000,-6000,10000]
+liste sonra: [["2027-01",4000,-6000,10000,0,"etkin"]]
+mizan sonra: {"m191":0,"m190":0,"m360":-34000,"m391":0}
+Şubat ön izleme [H, İ, taşınan, ödenecek]: [0,0,0,0]
+=== TZ=Europe/Istanbul KIP=V0 KOD=eski
+vat_openings: [["191","2026-12",-6000],["360","",-24000]]
+açılış maddeleri: "okunamadı: no such table: ledger_lines"
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"etkin"]]
+mizan önce: {"m191":0,"m190":0,"m360":-34000,"m391":0}
+KDV Özeti Ocak önce: {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"60,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"100,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","KDV Mahsup Fişi":"Ocak 2027","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 60,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+KDV Özeti Ocak (Geri Al'dan sonra): {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"60,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"100,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 60,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+Ocak ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-6000,-6000,10000,true]
+Ocak yeniden [H, İ, ödenecek]: [4000,-6000,10000]
+liste sonra: [["2027-01",4000,-6000,10000,0,"etkin"]]
+mizan sonra: {"m191":0,"m190":0,"m360":-34000,"m391":0}
+Şubat ön izleme [H, İ, taşınan, ödenecek]: [0,0,0,0]
+=== TZ=Europe/Istanbul KIP=V1 KOD=yeni
+vat_openings: [["191","2025-12",1000],["191","2026-12",-6000],["360","",-24000]]
+açılış maddeleri: "okunamadı: no such table: ledger_lines"
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"etkin"]]
+mizan önce: {"m191":1000,"m190":0,"m360":-34000,"m391":0}
+KDV Özeti Ocak önce: {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"60,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"100,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","KDV Mahsup Fişi":"Ocak 2027","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 60,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+KDV Özeti Ocak (Geri Al'dan sonra): {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"60,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"100,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 60,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+Ocak ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-6000,-6000,10000,true]
+Ocak yeniden [H, İ, ödenecek]: [4000,-6000,10000]
+liste sonra: [["2027-01",4000,-6000,10000,0,"etkin"]]
+mizan sonra: {"m191":1000,"m190":0,"m360":-34000,"m391":0}
+Şubat ön izleme [H, İ, taşınan, ödenecek]: [0,0,0,0]
+=== TZ=Europe/Istanbul KIP=V1 KOD=eski
+vat_openings: [["191","2025-12",1000],["191","2026-12",-6000],["360","",-24000]]
+açılış maddeleri: "okunamadı: no such table: ledger_lines"
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"DEGISTI"]]
+mizan önce: {"m191":1000,"m190":0,"m360":-34000,"m391":0}
+KDV Özeti Ocak önce: {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"50,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"90,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","KDV Mahsup Fişi":"Ocak 2027","Mahsuptan Sonra Değişen Ay":"Ocak 2027 (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin)","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 50,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+KDV Özeti Ocak (Geri Al'dan sonra): {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"50,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"90,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 50,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+Ocak ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-5000,-5000,9000,true]
+Ocak yeniden [H, İ, ödenecek]: [4000,-5000,9000]
+liste sonra: [["2027-01",4000,-5000,9000,0,"etkin"]]
+mizan sonra: {"m191":0,"m190":0,"m360":-33000,"m391":0}
+Şubat ön izleme [H, İ, taşınan, ödenecek]: [0,0,0,0]
+=== TZ=Europe/Istanbul KIP=V2 KOD=yeni
+vat_openings: [["191","2025-12",8000],["191","2026-12",-6000],["360","",-24000]]
+açılış maddeleri: "okunamadı: no such table: ledger_lines"
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"etkin"]]
+mizan önce: {"m191":8000,"m190":0,"m360":-34000,"m391":0}
+KDV Özeti Ocak önce: {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"60,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"100,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","KDV Mahsup Fişi":"Ocak 2027","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 60,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+KDV Özeti Ocak (Geri Al'dan sonra): {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"60,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"100,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 60,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+Ocak ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-6000,-6000,10000,true]
+Ocak yeniden [H, İ, ödenecek]: [4000,-6000,10000]
+liste sonra: [["2027-01",4000,-6000,10000,0,"etkin"]]
+mizan sonra: {"m191":8000,"m190":0,"m360":-34000,"m391":0}
+Şubat ön izleme [H, İ, taşınan, ödenecek]: [0,0,0,0]
+=== TZ=Europe/Istanbul KIP=V2 KOD=eski
+vat_openings: [["191","2025-12",8000],["191","2026-12",-6000],["360","",-24000]]
+açılış maddeleri: "okunamadı: no such table: ledger_lines"
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"DEGISTI"]]
+mizan önce: {"m191":8000,"m190":0,"m360":-34000,"m391":0}
+KDV Özeti Ocak önce: {"Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"40,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","KDV Mahsup Fişi":"Ocak 2027","Mahsuptan Sonra Değişen Ay":"Ocak 2027 (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin)"}
+KDV Özeti Ocak (Geri Al'dan sonra): {"Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"40,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL"}
+Ocak ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,0,0,4000,true]
+Ocak yeniden [H, İ, ödenecek]: [4000,0,4000]
+liste sonra: [["2027-01",4000,0,4000,0,"etkin"]]
+mizan sonra: {"m191":2000,"m190":0,"m360":-28000,"m391":0}
+Şubat ön izleme [H, İ, taşınan, ödenecek]: [0,0,0,0]
+=== TZ=Europe/Istanbul KIP=E1 KOD=yeni
+vat_openings: [["191","2025-11",2000],["191","2025-12",-2000],["191","2026-12",-6000],["360","",-24000]]
+açılış maddeleri: "okunamadı: no such table: ledger_lines"
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"etkin"]]
+mizan önce: {"m191":0,"m190":0,"m360":-34000,"m391":0}
+KDV Özeti Ocak önce: {"Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Aralık 2025, Aralık 2026)":"60,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"100,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","KDV Mahsup Fişi":"Ocak 2027","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 60,00 TL (Aralık 2025, Aralık 2026; mahsup fişi ile bugünkü İndirilecek KDV farkı) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+KDV Özeti Ocak (Geri Al'dan sonra): {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2025, Aralık 2026)":"80,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"120,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 80,00 TL (Aralık 2025, Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+Ocak ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-8000,-8000,12000,true]
+Ocak yeniden [H, İ, ödenecek]: [4000,-8000,12000]
+liste sonra: [["2027-01",4000,-8000,12000,0,"etkin"]]
+mizan sonra: {"m191":2000,"m190":0,"m360":-36000,"m391":0}
+Şubat ön izleme [H, İ, taşınan, ödenecek]: [0,0,0,0]
+=== TZ=Europe/Istanbul KIP=E1 KOD=eski
+vat_openings: [["191","2025-11",2000],["191","2025-12",-2000],["191","2026-12",-6000],["360","",-24000]]
+açılış maddeleri: "okunamadı: no such table: ledger_lines"
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"etkin"]]
+mizan önce: {"m191":0,"m190":0,"m360":-34000,"m391":0}
+KDV Özeti Ocak önce: {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"60,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"100,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","KDV Mahsup Fişi":"Ocak 2027","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 60,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+KDV Özeti Ocak (Geri Al'dan sonra): {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"60,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"100,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 60,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+Ocak ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-6000,-6000,10000,true]
+Ocak yeniden [H, İ, ödenecek]: [4000,-6000,10000]
+liste sonra: [["2027-01",4000,-6000,10000,0,"etkin"]]
+mizan sonra: {"m191":0,"m190":0,"m360":-34000,"m391":0}
+Şubat ön izleme [H, İ, taşınan, ödenecek]: [0,0,0,0]
+=== TZ=Europe/Istanbul KIP=E2 KOD=yeni
+vat_openings: [["191","2025-10",-1000],["191","2025-11",1000],["191","2026-01",1000],["191","2026-12",-6000],["360","",-28000]]
+açılış maddeleri: "okunamadı: no such table: ledger_lines"
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"DEGISTI"]]
+mizan önce: {"m191":1000,"m190":0,"m360":-38000,"m391":0}
+KDV Özeti Ocak önce: {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"50,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"90,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","KDV Mahsup Fişi":"Ocak 2027","Mahsuptan Sonra Değişen Ay":"Ocak 2027 (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin)","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 50,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+KDV Özeti Ocak (Geri Al'dan sonra): {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"50,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"90,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 50,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+Ocak ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-5000,-5000,9000,true]
+Ocak yeniden [H, İ, ödenecek]: [4000,-5000,9000]
+liste sonra: [["2027-01",4000,-5000,9000,0,"etkin"]]
+mizan sonra: {"m191":0,"m190":0,"m360":-37000,"m391":0}
+Şubat ön izleme [H, İ, taşınan, ödenecek]: [0,0,0,0]
+=== TZ=Europe/Istanbul KIP=E2 KOD=eski
+vat_openings: [["191","2025-10",-1000],["191","2025-11",1000],["191","2026-01",1000],["191","2026-12",-6000],["360","",-28000]]
+açılış maddeleri: "okunamadı: no such table: ledger_lines"
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"DEGISTI"]]
+mizan önce: {"m191":1000,"m190":0,"m360":-38000,"m391":0}
+KDV Özeti Ocak önce: {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"50,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"90,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","KDV Mahsup Fişi":"Ocak 2027","Mahsuptan Sonra Değişen Ay":"Ocak 2027 (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin)","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 50,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+KDV Özeti Ocak (Geri Al'dan sonra): {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"50,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"90,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 50,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+Ocak ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-5000,-5000,9000,true]
+Ocak yeniden [H, İ, ödenecek]: [4000,-5000,9000]
+liste sonra: [["2027-01",4000,-5000,9000,0,"etkin"]]
+mizan sonra: {"m191":0,"m190":0,"m360":-37000,"m391":0}
+Şubat ön izleme [H, İ, taşınan, ödenecek]: [0,0,0,0]
+=== TZ=Europe/Istanbul KIP=E3 KOD=yeni
+vat_openings: [["191","2024-06",1000],["191","2025-12",1000],["191","2026-12",-6000],["360","",-24000]]
+açılış maddeleri: "okunamadı: no such table: ledger_lines"
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"etkin"]]
+mizan önce: {"m191":2000,"m190":0,"m360":-34000,"m391":0}
+KDV Özeti Ocak önce: {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"60,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"100,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","KDV Mahsup Fişi":"Ocak 2027","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 60,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+KDV Özeti Ocak (Geri Al'dan sonra): {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"60,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"100,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 60,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+Ocak ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-6000,-6000,10000,true]
+Ocak yeniden [H, İ, ödenecek]: [4000,-6000,10000]
+liste sonra: [["2027-01",4000,-6000,10000,0,"etkin"]]
+mizan sonra: {"m191":2000,"m190":0,"m360":-34000,"m391":0}
+Şubat ön izleme [H, İ, taşınan, ödenecek]: [0,0,0,0]
+=== TZ=Europe/Istanbul KIP=E3 KOD=eski
+vat_openings: [["191","2024-06",1000],["191","2025-12",1000],["191","2026-12",-6000],["360","",-24000]]
+açılış maddeleri: "okunamadı: no such table: ledger_lines"
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-6000,10000,0,"DEGISTI"]]
+mizan önce: {"m191":2000,"m190":0,"m360":-34000,"m391":0}
+KDV Özeti Ocak önce: {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"40,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"80,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","KDV Mahsup Fişi":"Ocak 2027","Mahsuptan Sonra Değişen Ay":"Ocak 2027 (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin)","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 40,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+KDV Özeti Ocak (Geri Al'dan sonra): {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)":"40,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"80,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 40,00 TL (Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+Ocak ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-4000,-4000,8000,true]
+Ocak yeniden [H, İ, ödenecek]: [4000,-4000,8000]
+liste sonra: [["2027-01",4000,-4000,8000,0,"etkin"]]
+mizan sonra: {"m191":0,"m190":0,"m360":-32000,"m391":0}
+Şubat ön izleme [H, İ, taşınan, ödenecek]: [0,0,0,0]
+=== TZ=Europe/Istanbul KIP=E5 KOD=yeni
+vat_openings: [["191","2025-12",1000],["191","2026-11",-2000],["191","2026-12",-6000],["360","",-22000]]
+açılış maddeleri: "okunamadı: no such table: ledger_lines"
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-8000,12000,0,"etkin"]]
+mizan önce: {"m191":1000,"m190":0,"m360":-34000,"m391":0}
+KDV Özeti Ocak önce: {"Önceki Dönem İndirilecek KDV Azalışı (Kasım 2026, Aralık 2026)":"80,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"120,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","KDV Mahsup Fişi":"Ocak 2027","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 80,00 TL (Kasım 2026, Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+KDV Özeti Ocak (Geri Al'dan sonra): {"Önceki Dönem İndirilecek KDV Azalışı (Kasım 2026, Aralık 2026)":"80,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"120,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 80,00 TL (Kasım 2026, Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+Ocak ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-8000,-8000,12000,true]
+Ocak yeniden [H, İ, ödenecek]: [4000,-8000,12000]
+liste sonra: [["2027-01",4000,-8000,12000,0,"etkin"]]
+mizan sonra: {"m191":1000,"m190":0,"m360":-34000,"m391":0}
+Şubat ön izleme [H, İ, taşınan, ödenecek]: [0,0,0,0]
+=== TZ=Europe/Istanbul KIP=E5 KOD=eski
+vat_openings: [["191","2025-12",1000],["191","2026-11",-2000],["191","2026-12",-6000],["360","",-22000]]
+açılış maddeleri: "okunamadı: no such table: ledger_lines"
+liste [ay, H, İ, ödenecek, devreden, durum]: [["2027-01",4000,-8000,12000,0,"DEGISTI"]]
+mizan önce: {"m191":1000,"m190":0,"m360":-34000,"m391":0}
+KDV Özeti Ocak önce: {"Önceki Dönem İndirilecek KDV Azalışı (Kasım 2026, Aralık 2026)":"70,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"110,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","KDV Mahsup Fişi":"Ocak 2027","Mahsuptan Sonra Değişen Ay":"Ocak 2027 (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin)","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 70,00 TL (Kasım 2026, Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+KDV Özeti Ocak (Geri Al'dan sonra): {"Önceki Dönem İndirilecek KDV Azalışı (Kasım 2026, Aralık 2026)":"70,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"110,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 70,00 TL (Kasım 2026, Aralık 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+Ocak ön izleme [H, İ, taşınan, ödenecek, izin]: [4000,-7000,-7000,11000,true]
+Ocak yeniden [H, İ, ödenecek]: [4000,-7000,11000]
+liste sonra: [["2027-01",4000,-7000,11000,0,"etkin"]]
+mizan sonra: {"m191":0,"m190":0,"m360":-33000,"m391":0}
+Şubat ön izleme [H, İ, taşınan, ödenecek]: [0,0,0,0]

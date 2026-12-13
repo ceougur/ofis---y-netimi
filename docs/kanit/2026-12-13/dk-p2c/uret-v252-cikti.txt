@@ -1,0 +1,48 @@
+=== V0
+(node:4252) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+KOK /root/destek-ortam/dk-p2c/v252 KIP V0 fişler (devirsiz eş — aynı dosya) [["2026-11",20000,0,20000],["2026-12",10000,6000,4000],["2027-01",4000,-6000,10000]] vat_offsets [["2026-11",20000,0,20000,"active"],["2026-12",10000,6000,4000,"active"],["2027-01",4000,-6000,10000,"active"]]
+devir run: devir-2026-80c5c475 vat_openings: [["191","2026-12",-6000],["360","",-24000]]
+kopya: /root/destek-ortam/dk-p2c/veri/V0
+=== V1
+(node:4277) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+KOK /root/destek-ortam/dk-p2c/v252 KIP V1 fişler (devirsiz eş — aynı dosya) [["2026-11",20000,0,20000],["2026-12",10000,6000,4000],["2027-01",4000,-6000,10000]] vat_offsets [["2026-11",20000,0,20000,"active"],["2026-12",10000,6000,4000,"active"],["2027-01",4000,-6000,10000,"active"]]
+devir run: devir-2026-a7e309bb vat_openings: [["191","2025-12",1000],["191","2026-12",-6000],["360","",-24000]]
+kopya: /root/destek-ortam/dk-p2c/veri/V1
+=== V2
+(Use `node --trace-warnings ...` to show where the warning was created)
+KOK /root/destek-ortam/dk-p2c/v252 KIP V2 fişler (devirsiz eş — aynı dosya) [["2026-11",20000,0,20000],["2026-12",10000,6000,4000],["2027-01",4000,-6000,10000]] vat_offsets [["2026-11",20000,0,20000,"active"],["2026-12",10000,6000,4000,"active"],["2027-01",4000,-6000,10000,"active"]]
+(node:4302) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+devir run: devir-2026-ef4b64a8 vat_openings: [["191","2025-12",8000],["191","2026-12",-6000],["360","",-24000]]
+kopya: /root/destek-ortam/dk-p2c/veri/V2
+=== E1
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  code: 'ERR_SQLITE_ERROR',
+  errcode: 1299,
+  errstr: 'constraint failed'
+}
+Node.js v22.23.5
+=== E2
+(node:4343) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+KOK /root/destek-ortam/dk-p2c/v252 KIP E2 fişler (devirsiz eş — aynı dosya) [["2025-10",2000,1000,1000],["2026-01",2000,-1000,3000],["2026-11",20000,0,20000],["2026-12",10000,6000,4000],["2027-01",4000,-6000,10000]] vat_offsets [["2025-10",2000,1000,1000,"active"],["2026-01",2000,-1000,3000,"active"],["2026-11",20000,0,20000,"active"],["2026-12",10000,6000,4000,"active"],["2027-01",4000,-6000,10000,"active"]]
+devir run: devir-2026-70a89368 vat_openings: [["191","2025-10",-1000],["191","2025-11",1000],["191","2026-01",1000],["191","2026-12",-6000],["360","",-28000]]
+kopya: /root/destek-ortam/dk-p2c/veri/E2
+=== E3
+(Use `node --trace-warnings ...` to show where the warning was created)
+KOK /root/destek-ortam/dk-p2c/v252 KIP E3 fişler (devirsiz eş — aynı dosya) [["2026-11",20000,0,20000],["2026-12",10000,6000,4000],["2027-01",4000,-6000,10000]] vat_offsets [["2026-11",20000,0,20000,"active"],["2026-12",10000,6000,4000,"active"],["2027-01",4000,-6000,10000,"active"]]
+(node:4381) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+devir run: devir-2026-0104582d vat_openings: [["191","2024-06",1000],["191","2025-12",1000],["191","2026-12",-6000],["360","",-24000]]
+kopya: /root/destek-ortam/dk-p2c/veri/E3
+=== E5
+(node:4413) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+KOK /root/destek-ortam/dk-p2c/v252 KIP E5 fişler (devirsiz eş — aynı dosya) [["2026-11",20000,2000,18000],["2026-12",10000,6000,4000],["2027-01",4000,-8000,12000]] vat_offsets [["2026-11",20000,2000,18000,"active"],["2026-12",10000,6000,4000,"active"],["2027-01",4000,-8000,12000,"active"]]
+devir run: devir-2026-70fcdc1b vat_openings: [["191","2025-12",1000],["191","2026-11",-2000],["191","2026-12",-6000],["360","",-22000]]
+kopya: /root/destek-ortam/dk-p2c/veri/E5
+KOK /root/destek-ortam/dk-p2c/v252 KIP E1 fişler (devirsiz eş — aynı dosya) [["2026-11",20000,0,20000],["2026-12",10000,6000,4000],["2027-01",4000,-6000,10000]] vat_offsets [["2026-11",20000,0,20000,"active"],["2026-12",10000,6000,4000,"active"],["2027-01",4000,-6000,10000,"active"]]
+devir run: devir-2026-dd8198d0 vat_openings: [["191","2025-11",2000],["191","2025-12",-2000],["191","2026-12",-6000],["360","",-24000]]
+kopya: /root/destek-ortam/dk-p2c/veri/E1

@@ -1,0 +1,72 @@
+=== TZ=Europe/Istanbul KIP=C0 KOD=yeni
+Kasım mahsubu: [20000,0,20000]
+Aralık mahsubu: [10000,0,10000]
+KIP: "C0"
+vat_openings (devirli): [["360","",-30000]]
+devirli: Ocak 2027 ön izleme [H, İ, taşınan, ödenecek]: [4000,0,0,4000]
+devirli: KDV Özeti Ocak (mahsuptan önce): {"Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"40,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL"}
+devirli: Ocak 2027 mahsubu [H, İ, ödenecek]: [4000,0,4000]
+devirli: liste: [["2027-01",4000,0,4000,0,"etkin"]]
+devirli: mizan 01.01–28.02.2027: {"m191":0,"m190":0,"m360":-34000,"m391":0}
+devirsiz eş (kaynak dosya): Ocak 2027 mahsubu [H, İ, ödenecek]: [4000,0,4000]
+devirsiz eş: mizan 01.01.2025–28.02.2027: {"m191":0,"m190":0,"m360":-34000,"m391":0}
+=== TZ=Europe/Istanbul KIP=C0 KOD=eski
+Kasım mahsubu: [20000,0,20000]
+Aralık mahsubu: [10000,0,10000]
+KIP: "C0"
+vat_openings (devirli): [["360","",-30000]]
+devirli: Ocak 2027 ön izleme [H, İ, taşınan, ödenecek]: [4000,0,0,4000]
+devirli: KDV Özeti Ocak (mahsuptan önce): {"Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"40,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL"}
+devirli: Ocak 2027 mahsubu [H, İ, ödenecek]: [4000,0,4000]
+devirli: liste: [["2027-01",4000,0,4000,0,"etkin"]]
+devirli: mizan 01.01–28.02.2027: {"m191":0,"m190":0,"m360":-34000,"m391":0}
+devirsiz eş (kaynak dosya): Ocak 2027 mahsubu [H, İ, ödenecek]: [4000,0,4000]
+devirsiz eş: mizan 01.01.2025–28.02.2027: {"m191":0,"m190":0,"m360":-34000,"m391":0}
+=== TZ=Europe/Istanbul KIP=C1 KOD=yeni
+Kasım mahsubu: [20000,0,20000]
+Aralık mahsubu: [10000,0,10000]
+KIP: "C1"
+vat_openings (devirli): [["191","2025-11",2000],["191","2025-12",-2000],["360","",-30000]]
+devirli: Ocak 2027 ön izleme [H, İ, taşınan, ödenecek]: [4000,-2000,-2000,6000]
+devirli: KDV Özeti Ocak (mahsuptan önce): {"Önceki Dönem İndirilecek KDV Azalışı (Aralık 2025)":"20,00 TL","Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"60,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL","İndirilecek KDV Azalışı Düşülen Ay":"Ocak 2027: 20,00 TL (Aralık 2025) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"}
+devirli: Ocak 2027 mahsubu [H, İ, ödenecek]: [4000,-2000,6000]
+devirli: liste: [["2027-01",4000,-2000,6000,0,"etkin"]]
+devirli: mizan 01.01–28.02.2027: {"m191":2000,"m190":0,"m360":-36000,"m391":0}
+devirsiz eş (kaynak dosya): Ocak 2027 mahsubu [H, İ, ödenecek]: [4000,0,4000]
+devirsiz eş: mizan 01.01.2025–28.02.2027: {"m191":0,"m190":0,"m360":-34000,"m391":0}
+=== TZ=Europe/Istanbul KIP=C1 KOD=eski
+Kasım mahsubu: [20000,0,20000]
+Aralık mahsubu: [10000,0,10000]
+KIP: "C1"
+vat_openings (devirli): [["191","2025-11",2000],["191","2025-12",-2000],["360","",-30000]]
+devirli: Ocak 2027 ön izleme [H, İ, taşınan, ödenecek]: [4000,0,0,4000]
+devirli: KDV Özeti Ocak (mahsuptan önce): {"Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"40,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL"}
+devirli: Ocak 2027 mahsubu [H, İ, ödenecek]: [4000,0,4000]
+devirli: liste: [["2027-01",4000,0,4000,0,"etkin"]]
+devirli: mizan 01.01–28.02.2027: {"m191":0,"m190":0,"m360":-34000,"m391":0}
+devirsiz eş (kaynak dosya): Ocak 2027 mahsubu [H, İ, ödenecek]: [4000,0,4000]
+devirsiz eş: mizan 01.01.2025–28.02.2027: {"m191":0,"m190":0,"m360":-34000,"m391":0}
+=== TZ=Europe/Istanbul KIP=C2 KOD=yeni
+Kasım mahsubu: [20000,0,20000]
+Aralık mahsubu: [10000,0,10000]
+KIP: "C2"
+vat_openings (devirli): [["191","2025-12",1000],["360","",-30000]]
+devirli: Ocak 2027 ön izleme [H, İ, taşınan, ödenecek]: [4000,0,0,4000]
+devirli: KDV Özeti Ocak (mahsuptan önce): {"Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"40,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL"}
+devirli: Ocak 2027 mahsubu [H, İ, ödenecek]: [4000,0,4000]
+devirli: liste: [["2027-01",4000,0,4000,0,"etkin"]]
+devirli: mizan 01.01–28.02.2027: {"m191":1000,"m190":0,"m360":-34000,"m391":0}
+devirsiz eş (kaynak dosya): Ocak 2027 mahsubu [H, İ, ödenecek]: [4000,0,4000]
+devirsiz eş: mizan 01.01.2025–28.02.2027: {"m191":1000,"m190":0,"m360":-34000,"m391":0}
+=== TZ=Europe/Istanbul KIP=C2 KOD=eski
+Kasım mahsubu: [20000,0,20000]
+Aralık mahsubu: [10000,0,10000]
+KIP: "C2"
+vat_openings (devirli): [["191","2025-12",1000],["360","",-30000]]
+devirli: Ocak 2027 ön izleme [H, İ, taşınan, ödenecek]: [4000,0,0,4000]
+devirli: KDV Özeti Ocak (mahsuptan önce): {"Önceki Dönemden Devreden KDV":"0,00 TL","Ödenecek KDV":"40,00 TL","Sonraki Döneme Devreden KDV":"0,00 TL"}
+devirli: Ocak 2027 mahsubu [H, İ, ödenecek]: [4000,0,4000]
+devirli: liste: [["2027-01",4000,0,4000,0,"etkin"]]
+devirli: mizan 01.01–28.02.2027: {"m191":1000,"m190":0,"m360":-34000,"m391":0}
+devirsiz eş (kaynak dosya): Ocak 2027 mahsubu [H, İ, ödenecek]: [4000,0,4000]
+devirsiz eş: mizan 01.01.2025–28.02.2027: {"m191":1000,"m190":0,"m360":-34000,"m391":0}
