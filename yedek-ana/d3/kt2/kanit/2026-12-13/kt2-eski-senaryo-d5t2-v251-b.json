@@ -1,0 +1,38 @@
+{
+  "ad": "kt2-eski-senaryo-d5t2-v251-b",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-d5t2-v251.mjs",
+  "commit": "2b3282a3a45c665cf8ef1ff890afff939455a216",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T08:25:05.909Z",
+  "sure_sn": 14.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 9,
+    "gecen": 8,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "beklenmeyen: page.$eval: Failed to find element matching selector \"#adm-devir [data-devir-kalici-rapor] [data-devir-yedek-adi]\"",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../ana-yedek/yedek-ana/d3/kt2/kanit/2026-12-13/kt2-eski-senaryo-d5t2-v251-b.log",
+  "klasor": "/root/destek-ortam/ana-yk/hiz-d3/kod-taban",
+  "ham_cikti_sha256": "bd3622d6c6473ecddbf8f2f61e19a25a1636bc7cc9c5f06737162063daf25040",
+  "ham_cikti_bayt": 597
+}

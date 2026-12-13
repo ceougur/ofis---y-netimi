@@ -1,0 +1,48 @@
+  ✓ 001 devri: program yeniden başladı (1)
+  ✓ devirden sonra açılış 700 ([700])
+ISTEK-SAYISI {"tz":"","yer":"yil-sonu-devri-001-hazir","toplam":5,"yenile":0,"devir":["GET /api/admin/devir/archives","GET /api/admin/maintenance"],"sureMs":1476}
+  ✓ açılışta Devri Yenile ucuna istek yok (0; GET /api/admin/devir/archives)
+  ✓ sunucu: 001 hazır ({"mumkun":true,"durum":"hazir","neden":null})
+  ✓ 001: Devri Yenile AÇIK (şirket koduna bakılmaz)
+  ✓ 001 hazır: neden yazısı yok
+  ✓ ders 57: Devri Yenile komşusu Doğrula ile aynı
+  ✓ oturum açıkken açılışta da POST yenile yok
+  ✓ sunucu: suruyor + is ({"durum":"suruyor","is":"yenile-2026-06dc1ca8"})
+  ✓ oturum açık: Devri Yenile PASİF
+CUMLE {"tz":"","yer":"oturum-acik-neden","metin":"Devri Yenile: Başka Bir Devir İşlemi Sürüyor."}
+  ✓ neden cümlesi sunucunun başlığıyla: Devri Yenile: Başka Bir Devir İşlemi Sürüyor.
+CUMLE {"tz":"","yer":"oturum-acik-kart","metin":"Başka Bir Devir İşlemi Sürüyor Ne Oldu“001 · Şirket 1” şirketinde bir devir, devri geri alma ya da devri yenileme işlemi sürüyor. Neden DuruyorAynı anda yalnız bir devir işlemi yapılır. Verileriniz değişmedi. Ne YapmalıSüren işlemin bitmesini bekleyin.Sonra Devri Yenile'yi yeniden başlatın. NereyeYönetim › Yıl Sonu Devri"}
+  ✓ dört alanlı neden: Başka Bir Devir İşlemi Sürüyor Ne Oldu“001 · Şirket 1” şirketinde bir devir, devri geri alma ya da devri yenileme işlemi sürüyor. Neden DuruyorAynı anda yalnız 
+  ✓ Oturuma Dön bu işe döner
+  ✓ tek dönüş düğmesi (bakım satırındaki 'Oturumu Göster' yinelenmez)
+  ✓ ders 57: Oturuma Dön komşu düğmelerle aynı
+  ✓ Oturuma Dön → oturum ekranı
+  ✓ oturumda Aralık mahsubu geri alındı (200 )
+  ✓ oturumda Aralık mahsubu yeniden (200 )
+CUMLE {"tz":"","yer":"bitir-001-istendi","metin":"2026 yılının devri düzeltmelerle yeniden hazırlandı; düzeltilmiş açılışlar program yeniden başlayınca devreye girer. Program şimdi kendiliğinden yeniden başlatılıyor; hazır olunca bu ekran kendiliğinden yenilenir."}
+  ✓ istendi = true bekleme cümlesi: 2026 yılının devri düzeltmelerle yeniden hazırlandı; düzeltilmiş açılışlar program yeniden başlayınca devreye girer. Program şimdi kendiliğinden yeniden başlatılıyor; hazır olunca bu ekran kendiliğinden yenilenir.
+  ✓ bekleme anında başarı cümlesi YOK
+  ✓ yeniden başlatmadan önce canlının açılışı 700 ([700])
+CUMLE {"tz":"","yer":"bitir-001-uyari","metin":"Program Yeniden Başlatılacak Ne Oldu“001 · Şirket 1” şirketinin 2026 yılı devri yenilendi; düzeltilmiş arşiv yerine kondu, düzeltilmiş açılışlarla yeni yıl dosyası program yeniden başlarken devreye girer. Neden Önemliİlk şirketin (001) dosyası kullanıcı ve oturum bilgileriyle birlikte tutulduğu için çalışırken değiştirilemez; yeniden başlatmaya kadar bu şirkette kayıt girilemez. Program yeniden başlayana kadar şirketin dosyası yenilemeden önceki hâlinde; yenilemeden önce alınan yedek Yönetim › Yedekler › Devir Yedekleri'nde. Ne YapmalıProgram birkaç saniye içinde kendiliğinden yeniden başlayacak; sonra yeniden giriş yapın.Açılışta Devir Raporu'nu inceleyin ve Mutabakat Testi'ni çalıştırın. NereyeYönetim › Yıl Sonu Devri"}
+  ✓ uyarı (istendi'ye göre): Program Yeniden Başlatılacak Ne Oldu“001 · Şirket 1” şirketinin 2026 yılı devri yenilendi; düzeltilmiş arşiv yerine kondu, düzeltilmiş açılışlarla yeni yıl dosy
+  ✓ açılış işareti bu tarayıcıda yazıldı
+  ✓ bekleme sırasında 001'e yazma 503 (503)
+CUMLE {"tz":"","yer":"bekleme-503-ileti","metin":"“001 · Şirket 1” şirketinde yıl sonu devri hazırlandı, program yeniden başlatılmayı bekliyor; bu sırada kayıt girilemez. Yeni yıl dosyası program yeniden başlarken devreye girer; şimdi girilen kayıt o dosyada olmazdı. Yapılacaklar: (1) Programın yeniden başlamasını bekleyin; kendiliğinden başlamazsa programı kapatıp yeniden açın. (2) Sonra kaydı yeniden girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı."}
+  ✓ 503 iletisi Türkçe ve ne yapmalı: “001 · Şirket 1” şirketinde yıl sonu devri hazırlandı, program yeniden başlatılmayı bekliyor; bu sırada kayıt girilemez. Yeni yıl dosyası program yeniden başlarken devreye girer; şimdi girilen kayıt o dosyada olmazdı. Yapılacaklar: (1) Programın yeniden başlamasını bekleyin; kendiliğinden başlamazsa programı kapatıp yeniden açın. (2) Sonra kaydı yeniden girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.
+CUMLE {"tz":"","yer":"bekleme-503-pencere","metin":"Program Yeniden Başlatılmayı Bekliyor | Devri Durduran Neden Ne Oldu“001 · Şirket 1” şirketinde yıl sonu devri hazırlandı, program yeniden başlatılmayı bekliyor; bu sırada kayıt girilemez. Neden DuruyorYeni yıl dosyası program yeniden başlarken devreye girer; şimdi girilen kayıt o dosyada olmazdı. Bu istekle hiçbir kayıt yazılmadı. Ne YapmalıProgramın yeniden başlamasını bekleyin; kendiliğinden başlamazsa programı kapatıp yeniden açın.Sonra kaydı yeniden girin. NereyeYönetim › Yıl Sonu Devri"}
+  ✓ bakım penceresi: Program Yeniden Başlatılmayı Bekliyor | Devri Durduran Neden Ne Oldu“001 · Şirket 1” şirketinde yıl sonu devri hazırlandı, program yeniden başlatılmayı bekliyor; bu sırada kayıt gi
+  ✓ 503: kayıt yazılmadı (veri tabanı)
+2026-12-13T06:00:16.188Z [WARN] Yarıda kalan devri yenileme (2026) açılışta tamamlandı.
+CUMLE {"tz":"","yer":"yenilendi-001","metin":"2026 yılının devri düzeltmelerle yeniden yapıldı: 2026 arşivi ve 2027 yılının açılışları yenilendi. Düzeltilmiş açılışlar program açılırken devreye girdi. Önceki Devir Raporu arşivde saklı."}
+  ✓ sonuç: 2026 yılının devri düzeltmelerle yeniden yapıldı: 2026 arşivi ve 2027 yılının açılışları yenilendi. Düzeltilmiş açılışlar program açılırken devreye girdi. Önceki Devir Raporu arşivde saklı.
+  ✓ yeniden başlatmadan sonra sonuç kartında 'yeniden başlatılacak' uyarısı yok (Devir Yenilendi 2026 yılının devri düzeltmelerle yeniden yapıldı: 2026 arşivi ve 2027 yılının açılışları yenilendi. Düzeltilmiş açılışlar program açılırken devreye girdi. Önceki Devir Raporu arşivde s)
+RAPOR-UYARILARI {"tz":"","raporUyari":[]}
+  ✗ beklenmeyen: page.$eval: Failed to find element matching selector "#adm-devir [data-devir-kalici-rapor] [data-devir-yedek-adi]"
+    at /root/destek-ortam/ana-yk/hiz-d3/kod-taban/test/e2e/senaryo-d5t3-001.mjs:357:158
+
+senaryo-d5t3-001: 29 denetim geçti, 1 başarısız
+
+[kanit] başarısız testler (1):
+  ✖ beklenmeyen: page.$eval: Failed to find element matching selector "#adm-devir [data-devir-kalici-rapor] [data-devir-yedek-adi]"
+
+[kanit] kt2-eski-senaryo-d5t3-001: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 29/30 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 2b3282a +3 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5

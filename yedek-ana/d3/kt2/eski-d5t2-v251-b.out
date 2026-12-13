@@ -1,0 +1,17 @@
+  ✓ veri üreten program v2.5.1
+  ✓ 2.5.1'de Ege 2.100 (2100)
+  ✓ göçten sonra Ege 2.100 (2100)
+  ✓ 002 devri (2.5.1 verisi) tamam (done)
+  ✓ 2.5.1 verisi: kalıcı Devir Raporu ekran 70 = API 70
+  ✓ 002 (2.5.1 verisi): Devri Yenile açık
+  ✓ gerekçe + onay (klavye): düğme açık
+  ✓ oturum şeridi
+  ✗ beklenmeyen: page.$eval: Failed to find element matching selector "#adm-devir [data-devir-kalici-rapor] [data-devir-yedek-adi]"
+    at /root/destek-ortam/ana-yk/hiz-d3/kod-taban/test/e2e/senaryo-d5t2-v251.mjs:205:18
+
+senaryo-d5t2-v251: 8 denetim geçti, 1 başarısız
+
+[kanit] başarısız testler (1):
+  ✖ beklenmeyen: page.$eval: Failed to find element matching selector "#adm-devir [data-devir-kalici-rapor] [data-devir-yedek-adi]"
+
+[kanit] kt2-eski-senaryo-d5t2-v251-b: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 8/9 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 2b3282a +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5

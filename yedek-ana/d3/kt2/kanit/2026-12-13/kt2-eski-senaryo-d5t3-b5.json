@@ -1,0 +1,43 @@
+{
+  "ad": "kt2-eski-senaryo-d5t3-b5",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-d5t3-b5.mjs",
+  "commit": "2b3282a3a45c665cf8ef1ff890afff939455a216",
+  "dal": "HEAD",
+  "kirli": 3,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T08:21:39.507Z",
+  "sure_sn": 32.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 28,
+    "gecen": 26,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "devirli iade görmüş alış: Fatura Tutarı 240 (= devirsiz; 2.5.3 P4b B 214: özgün tutar), Kalan 120 ([\"05.02.2027\",\"IAD2026000000007\",\"Borç (Alış)\",\"İade Tedarikçisi\",\"05.12.2026\",\"₺120,00\",\"₺120,00\",\"\",\"Vadesi Gelmemiş\"])",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Açık Faturalar satırları ve TOPLAM Fatura Tutarı dahil devirden önce = sonra (P4b B 214) ([[\"\",\"\",\"TOPLAM Alacak\",\"\",\"\",\"₺1.200,00\",\"₺800,00\",\"\",\"\"],[\"\",\"\",\"TOPLAM Borç\",\"\",\"\",\"₺960,00\",\"₺840,00\",\"\",\"\"],[\"\",\"\",\"Net (Borç Fazlası)\",\"\",\"\",\"\",\"₺40,00\",\"\",\"\"]] · [[\"\",\"\",\"TOPLAM Alacak\",\"\",\"\",\"₺1.200,00\"",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../ana-yedek/yedek-ana/d3/kt2/kanit/2026-12-13/kt2-eski-senaryo-d5t3-b5.log",
+  "klasor": "/root/destek-ortam/ana-yk/hiz-d3/kod-taban",
+  "ham_cikti_sha256": "c8a14d477367686f5da074f6e925ac6e7d4f04091296bae193b696fee1cc8046",
+  "ham_cikti_bayt": 11709
+}
