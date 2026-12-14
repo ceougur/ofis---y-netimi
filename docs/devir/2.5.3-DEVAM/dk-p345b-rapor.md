@@ -1,0 +1,18 @@
+# DAR KONTROL P345b — RAPOR (TASLAK)
+
+SÜREN KOŞU: yok (madde 1 betiği iki TZ × eski / yeni bitti; madde 2 / 3 incelemesi sürüyor).
+
+Fark: `t253-p345 (d1e6a4dd3) .. t253-p345b (e2689048a)`, program: server/lib/devir/plan.mjs, server/lib/period.mjs, server/lib/devir/kurallar.mjs.
+
+## Bulgu ORTA-1 (madde 1; NE ARA (a), (c)) — GERİLEME: kısmen şüpheli taksitte devirli dosyanın borç sırası şüpheli payı devir parçası yerine KARTIN taksitine koyuyor; Vade Takip / takvim ve Nakit Akış'ta "3. taksit" yerine "Tahsil Edilecek Borç" (cari) görünüyor
+
+- Dosya:satır: server/lib/devir/plan.mjs:252-253 (parça günü artık taksitin vadesi) ↔ server/lib/obligation-queue.mjs:1416-1440 (holdDoubtful, S2 sırası: vade ↑ → belge tarihi ↑).
+- Betik: docs/kanit/2026-12-14/dk-p345b/p1-taksit-kenar.mjs (SONDA=A,B,C,E); çıktılar p1-yeni-UTC.txt, p1-yeni-Europe-Istanbul.txt, p1-eski-UTC.txt, p1-eski-Europe-Istanbul.txt (iki TZ aynı).
+- Veri (cari A): taksit kartı 3.000 (Kayıt 01.09.2026; 20.09 / 20.10 / 20.11, 1.000'er), taksit tahsilatı 500 (25.09), şüpheli 2.000 (10.12); rapor günü 05.01.2027.
+- Devirsiz: borç sırası 1. taksit 500 (şüpheli 500), 2. taksit 1.000 (şüpheli 1.000), 3. taksit 1.000 (şüpheli 500) → açık şüphesiz 500 = 3. taksit. Takvim: "20.11.2026 500 3. taksit"; Nakit Akış gecikmiş: "A kart 20.11.2026 500 plan 3. taksit (kalan)".
+- Devirli YENİ (t253-p345b): parçalar :1k 500 (20.09), :2k 1.000 (20.10), :3k 500 (20.11) — doğru. AMA yeni yılın borç sırasında 20.11 vadesinde kartın 3. taksiti (belge tarihi 01.09.2026) ile devir parçası :3k (belge tarihi 10.12.2026) eşit vadeli; S2 belge tarihine bakınca şüpheli pay KARTIN 3. taksitine (şüpheli 500) düşüyor, devir parçası :3k 500 şüphesiz AÇIK kalıyor. Sonuç: takvim "20.11.2026 500 Tahsil Edilecek Borç" (3. taksit YOK); Nakit Akış gecikmiş "A 20.11.2026 500 account Tahsil Edilecek Borç" (taksit satırı YOK).
+- Devirli ESKİ (t253-p345): parça tek (:1k 2.000, 01.09.2026 — kart günü); bütün şüpheli pay parçada, kartın 3. taksiti açık 500 → takvim ve Nakit Akış devirsizle AYNI ("3. taksit"). Yani bu kalemde GERİLEME (eski: yaşlandırma yanlış, takvim / Nakit Akış doğru; yeni: yaşlandırma doğru, takvim / Nakit Akış kalemin türü yanlış).
+- Aynı kalan: tutar (500), gün (20.11.2026), cari bakiye (2.500), Gecikmiş (500), Alacak Yaşlandırma (devirli = devirsiz), Mizan 120 / 128 / 129, Geciken Taksitler ve Taksit Kartları satırları (eski = yeni).
+- Kullanıcıya etkisi: Vade Takip / Tahsilat Takvimi'nde kalem taksit kartından değil cariden gelir (Tahsil Et kartın taksiti yerine carinin bağsız tahsilatına götürür; taksit hatırlatmasından düşer), Nakit Akış'ta kaynak "Taksit" yerine "Cari". Para sayısı değişmiyor → ORTA.
+- Kök neden: eskiden parça günü kartın KAYIT günüydü (bütün taksit vadelerinden önce) → yeni yılın şüpheli kuyruğu her zaman önce parçayı tutuyordu. Artık parça günü = taksit vadesi; kart yeni yıla kendi belge tarihiyle (≤K) taşındığı için eşit vadede kart taksiti parçadan (belge tarihi = şüpheli kayıt günü) ÖNCE sıralanıyor. Faturada / Borç Yaz'da sorun yok (yeni yıl kalemi K+1 tarihli, parçadan sonra). Aynı vadeli iki taksitten biri şüpheli, öbürü şüphesizse de aynı kök.
+- En küçük düzeltme önerisi: yeni yılın şüpheli kuyruğunda (holdDoubtful) devrin şüpheli parça satırları (`devir-<yıl>-supheli-…`) eşit vadede kart taksitinden ÖNCE tutulsun (ya da parça satırının S2 belge tarihi kartın gününden sonra olmayacak biçimde — ör. parçanın kalemin kendi belge tarihini taşıması). Para çekirdeğine (borç sırası) dokunur: komşu listesine mutabakat / güvenilirlik (ders 60). Kural sorusu DEĞİL (karar metni zaten "devirli = devirsiz").
