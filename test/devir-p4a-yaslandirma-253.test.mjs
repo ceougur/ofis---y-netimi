@@ -338,3 +338,130 @@ describe("2.5.3 P4a — ikinci devir: şüpheli kırılımı yıl 3'e taşınır
     assert.deepEqual(b.ozet, a.ozet);
   });
 });
+
+// 2.5.3 P345b (dar kontrol dk-p345 YÜKSEK-1; S-BRLD-2 = A, F-4 = A): TAKSİT KARTINDAKİ şüpheli payı da kalemlere bölünür, her parça kendi TAKSİT VADESİYLE (kartın Kayıt Tarihi DEĞİL).
+// Hangi taksitin şüpheli payına girdiği programın KENDİ borç sırasından okunur (test seçmez); beklenen dilimler elle (kalem vadesi → rapor günü 05.01.2027).
+// TABANDA BEKLENEN KIRMIZI (t253-p345): S1 devirli 90+ 2.000 / 61–90 0 (tek parça, kartın kayıt günü 01.09.2026; Vade Gecikme 126).
+// DERS 59 — hangi yanlış kod bu testi geçerdi? (S1 = girdinin örneği; S2 = ikinci veri: aynı caride kart + fatura, şüpheli payı ikisine yayılıyor)
+//   · Kartın KAYIT gününü alan (eski): S1 90+ 2.000 / 31–60 1.000 (VG 126); S2 90+ 1.500 / 61–90 1.000 / 31–60 500 (VG 218) — kırmızı.
+//   · Bütün kart payını İLK taksitin vadesine koyan: S1 90+ 2.000 / 31–60 1.000 (VG 107 — dilim kırmızı); S2 90+ 1.500 / 61–90 1.000 / 31–60 500 (VG 179) — kırmızı.
+//   · SON taksitin vadesine koyan: S1 31–60 3.000 (VG 46); S2 61–90 1.000 / 31–60 2.000 — kırmızı.
+//   · Kaydın bütün payını TEK parçada (en eski kalemin günüyle) birleştiren: S1 90+ 2.000 (ilk taksitle aynı — S1 ayırt edemez); S2 90+ 2.500 / 31–60 500 (fatura payı da 90+'ya) — kırmızı.
+//   Ayırt edilemeyen: S1'de 'ilk taksit' ile 'tek parça (en eski gün)' aynı dilimi verir — S2 ayırır (ders 59: ikinci veri).
+const ADLAR_T = { S1: "Taksitli Şüpheli", S2: "Taksit ve Fatura Şüpheli" };
+export async function taksitVeri(api) {
+  const ids = {};
+  await must("kasa açılış", api.post("/api/workspace/cash/opening", { amount: "10000", date: "2026-01-01" }));
+  for (const key of Object.keys(ADLAR_T)) ids[key] = await cari(api, ADLAR_T[key]);
+  // S1 — girdinin örneği: kart 3.000 (Kayıt Tarihi 01.09.2026; taksitler 20.09 / 20.10 / 20.11, 1.000'er), şüpheli 2.000 (10.12.2026).
+  const k1 = await must("S1 kart", api.post("/api/workspace/plans", { accountId: ids.S1, name: ADLAR_T.S1, total: "3.000", mode: "auto", count: 3, firstDue: "2026-09-20", registeredOn: "2026-09-01" }));
+  ids.S1kart = k1.id || k1.plan?.id;
+  // S2 — ikinci veri: kart 2.000 (Kayıt Tarihi 01.06.2026; elle taksitler 10.07 / 25.11, 1.000'er) + satış faturası 1.000 (belge 01.09, vade 20.10); şüpheli 2.500 (10.12.2026).
+  const k2 = await must("S2 kart", api.post("/api/workspace/plans", { accountId: ids.S2, name: ADLAR_T.S2, total: "2000", mode: "manual", registeredOn: "2026-06-01" }));
+  ids.S2kart = k2.id || k2.plan?.id;
+  await must("S2 taksit 1", api.post(`/api/workspace/plans/${ids.S2kart}/items`, { dueDate: "2026-07-10", amount: "1000" }));
+  await must("S2 taksit 2", api.post(`/api/workspace/plans/${ids.S2kart}/items`, { dueDate: "2026-11-25", amount: "1000" }));
+  await inv(api, "S2 satış", { kind: "sale", accountId: ids.S2, issueDate: "2026-09-01", lines: hizmet(1000), payment: { ...open, dueDate: "2026-10-20" } });
+  await must("S1 şüpheli", api.post(`/api/workspace/accounts/${ids.S1}/doubtful`, { amount: "2000", date: "2026-12-10", reason: "lawsuit", note: "Dava" }));
+  await must("S2 şüpheli", api.post(`/api/workspace/accounts/${ids.S2}/doubtful`, { amount: "2500", date: "2026-12-10", reason: "lawsuit", note: "Dava" }));
+  return ids;
+}
+const VG = "Vade Gecikme (Gün)";
+async function okuT(side, ids) {
+  const ay = await must("Alacak Yaşlandırma", side.api.get("/api/workspace/report-center/alacak-yaslandirma"));
+  const satir = {};
+  const kart = {};
+  for (const [key, ad] of Object.entries(ADLAR_T)) {
+    const row = ay.rows.find(r => r[0] === ad);
+    satir[key] = row ? Object.fromEntries(ay.headers.map((h, i) => [h, row[i]])) : null;
+    const card = await must("kart", side.api.get(`/api/workspace/accounts/${ids[key]}`));
+    kart[key] = [Math.round(Number(card.totals?.balance ?? card.balance) * 100), Math.round(Number(card.totals?.overdueDebt) * 100)];
+  }
+  return { satir, ozet: ay.summary, kart };
+}
+// ELLE (kalem vadesi → 05.01.2027): [VG, 1–30, 31–60, 61–90, 90+, Faturasız, Şüpheli, Toplam] + Vade Gecikme (Gün).
+export const BEKLENEN_T = {
+  S1: { dilim: [0, 0, 1000, 1000, 1000, 0, 2000, 3000], gecikme: "107" }, // 20.09 → 107 (90+), 20.10 → 77 (61–90), 20.11 → 46 (31–60)
+  S2: { dilim: [0, 0, 1000, 1000, 1000, 0, 2500, 3000], gecikme: "179" }, // taksit 10.07 → 179 (90+), fatura vadesi 20.10 → 77 (61–90), taksit 25.11 → 41 (31–60: 500 şüpheli + 500)
+};
+const parcaT = (store, id) => store.all("SELECT id, amount, due_date AS vade FROM account_entries WHERE id LIKE 'devir-%-supheli-%' AND account_id = ? ORDER BY id", id)
+  .map(r => [r.id.replace(/^devir-\d{4}-supheli-[^:]+/, ""), Math.round(r.amount * 100) / 100, r.vade]);
+
+describe("2.5.3 P345b — taksit kartındaki şüpheli payı kalemlere bölünür (taksit vadesiyle); devirli Alacak Yaşlandırma = devirsiz", () => {
+  let devirsiz;
+  let devirli;
+  let ids;
+  let once;
+  let rapor;
+  before(async () => {
+    devirsiz = await boot({ now: NOW });
+    tracked.push(devirsiz);
+    ids = await taksitVeri(devirsiz.api);
+    devirli = await devirliKur(devirsiz, { K, now: NOW });
+    tracked.push(devirli);
+    await must("Dönem Kilidi K", devirsiz.api.put("/api/admin/period-lock", { lockedUntil: K, force: true }));
+    once = { devirsiz: await okuT(devirsiz, ids), devirli: await okuT(devirli, ids) };
+    rapor = supheliRapor(await must("Devir Raporu", devirli.api.get("/api/admin/devir/rapor?company=sirket-001&year=2026")));
+    console.log("# P345b devirsiz", JSON.stringify(Object.fromEntries(Object.keys(ADLAR_T).map(k => [k, [dilim(once.devirsiz.satir[k]).map(v => v / 100), once.devirsiz.satir[k]?.[VG]]]))));
+    console.log("# P345b devirli", JSON.stringify(Object.fromEntries(Object.keys(ADLAR_T).map(k => [k, [dilim(once.devirli.satir[k]).map(v => v / 100), once.devirli.satir[k]?.[VG]]]))));
+  });
+
+  it("devirsiz dosya elle yazılmış dilimlerde (taksit kendi vadesiyle)", () => {
+    for (const key of Object.keys(ADLAR_T)) {
+      assert.ok(once.devirsiz.satir[key], `${key} satırı var`);
+      assert.deepEqual([dilim(once.devirsiz.satir[key]), once.devirsiz.satir[key][VG]], [BEKLENEN_T[key].dilim.map(TL), BEKLENEN_T[key].gecikme], `devirsiz ${key}`);
+    }
+  });
+  it("devirli dilimler ve Vade Gecikme elle yazılmış değerlerde; bütün sütunlar, özet ve cari kartı devirsizle BİREBİR", () => {
+    for (const key of Object.keys(ADLAR_T)) assert.deepEqual([dilim(once.devirli.satir[key]), once.devirli.satir[key]?.[VG]], [BEKLENEN_T[key].dilim.map(TL), BEKLENEN_T[key].gecikme], `devirli ${key} dilimleri`);
+    for (const key of Object.keys(ADLAR_T)) assert.deepEqual(once.devirli.satir[key], once.devirsiz.satir[key], `devirli ${key} bütün sütunlar`);
+    assert.deepEqual(once.devirli.ozet, once.devirsiz.ozet, "özet");
+    assert.deepEqual(once.devirli.kart, once.devirsiz.kart, "cari kartı bakiye / gecikmiş");
+  });
+  it("devirli veri tabanı: şüpheli devir satırı taksit / fatura kalemlerine bölünmüş, her parça kalemin vadesiyle (kartın kayıt günü YOK)", () => {
+    assert.deepEqual(parcaT(devirli.store, ids.S1), [[":1k", 1000, "2026-09-20"], [":2k", 1000, "2026-10-20"]], "S1 iki taksit");
+    assert.deepEqual(parcaT(devirli.store, ids.S2), [[":1k", 1000, "2026-07-10"], [":2k", 1000, "2026-10-20"], [":3k", 500, "2026-11-25"]], "S2 taksit + fatura + taksit (kısmen)");
+  });
+  it("Devir Raporu şüpheli satırında aynı kırılım (kalem vadeleri)", () => {
+    console.log("# P345b rapor", JSON.stringify(rapor));
+    const s1 = rapor.find(r => r.includes(ADLAR_T.S1)) || "";
+    const s2 = rapor.find(r => r.includes(ADLAR_T.S2)) || "";
+    assert.match(s1, /Kalemler: 1\.000,00 TL \(20\.09\.2026\), 1\.000,00 TL \(20\.10\.2026\)/, JSON.stringify(rapor));
+    assert.match(s2, /Kalemler: 1\.000,00 TL \(10\.07\.2026\), 1\.000,00 TL \(20\.10\.2026\), 500,00 TL \(25\.11\.2026\)/, JSON.stringify(rapor));
+  });
+  it("Mizan 120 / 128 / 129 iki dosyada aynı", async () => {
+    const m = async s => {
+      const rows = (await hesapMizani(s.api, "2027-01-01", "2027-12-31")).rows;
+      return Object.fromEntries(["120", "128", "129"].map(code => [code, rows[code]?.balance ?? null]));
+    };
+    const a = await m(devirsiz);
+    console.log("# P345b mizan", JSON.stringify(a));
+    assert.deepEqual(await m(devirli), a);
+  });
+  it("Devri Yenile (oturumda S1 Aralık tahsilatı 500): yenilenmiş parçalar taksit vadeleriyle; yaşlandırma devirsiz eşle aynı; Devir Raporu aynı kırılım", async () => {
+    // Devirsiz eşte aynı düzeltme (kilit geçici açılır, sonra yeniden K — d4c2 kâhin düzeni: devirsiz eş = devirden önce düzeltilmiş dosya).
+    await must("devirsiz eş kilit aç", devirsiz.api.put("/api/admin/period-lock", { lockedUntil: "", force: true }));
+    await must("devirsiz eşte Aralık düzeltmesi", devirsiz.api.post(`/api/workspace/accounts/${ids.S1}/entries`, { kind: "in", amount: "500", date: "2026-12-20", method: "cash", cashForce: true }));
+    await must("devirsiz eş Dönem Kilidi K", devirsiz.api.put("/api/admin/period-lock", { lockedUntil: K, force: true }));
+    const ilkS2 = parcaT(devirli.store, ids.S2);
+    let side = { server: devirli.server, api: devirli.api };
+    const job = await yenileBaslat(side.api, "sirket-001");
+    await must("oturumda Aralık tahsilatı", side.api.post(oturumOf(`/api/workspace/accounts/${ids.S1}/entries`, "sirket-001", job), { kind: "in", amount: "500", date: "2026-12-20", method: "cash", cashForce: true }));
+    const done = await bitir001(side.api, job);
+    assert.equal(done.state, "done", JSON.stringify(done.nedenler || done).slice(0, 900));
+    side = await restart(side, { now: NOW });
+    tracked.push(side);
+    const [a, b] = [await okuT(devirsiz, ids), await okuT(side, ids)];
+    const yeni = { S1: parcaT(side.server.app.store, ids.S1), S2: parcaT(side.server.app.store, ids.S2) };
+    const rapor2 = supheliRapor(await must("Devir Raporu (yenilenmiş)", side.api.get("/api/admin/devir/rapor?company=sirket-001&year=2026")));
+    console.log("# P345b yenile", JSON.stringify({ yeni, s1: [dilim(a.satir.S1).map(v => v / 100), a.satir.S1?.[VG]], rapor2 }));
+    for (const key of Object.keys(ADLAR_T)) assert.deepEqual(b.satir[key], a.satir[key], `yenilenmiş ${key}`);
+    assert.deepEqual(b.ozet, a.ozet);
+    assert.deepEqual(b.kart, a.kart);
+    for (const [, , gun] of yeni.S1) assert.ok(["2026-09-20", "2026-10-20", "2026-11-20"].includes(gun), `S1 parça günü taksit vadesi: ${gun}`);
+    assert.equal(Math.round(yeni.S1.reduce((t, p) => t + p[1], 0) * 100), dilim(a.satir.S1)[6], "parçaların toplamı = devirsiz şüpheli");
+    assert.deepEqual(yeni.S2, ilkS2, "S2 değişmedi");
+    const s1 = rapor2.find(r => r.includes(ADLAR_T.S1)) || "";
+    for (const [, tutar, gun] of yeni.S1) assert.ok(s1.includes(`${tutar.toLocaleString("tr-TR", { minimumFractionDigits: 2 })} TL (${gun.split("-").reverse().join(".")})`), `rapor ${s1}`);
+  });
+});

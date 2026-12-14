@@ -45,7 +45,9 @@ export function periodLockedIletisi({ date, lock, what = "Bu hareket", bond = fa
       ? "Kilitli dönemdeki tahsilatın fatura bağı değişirse o dönemin cari ve fatura kapanışları değişir; kilitli dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır"
       : "Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır",
     neYapmali: [
-      ...(bond ? [] : [`Kaydı ${dayText(shiftDay(lock, 1))} ya da sonraki bir tarihle girin`]),
+      // 2.5.3 P345b (dar kontrol dk-p345 ORTA-2; ÖNERİ uygulandı — baş mimar kararı): 1. adım NÖTR — assertOpen'ı çağıran yolun yeni kayıt mı var olan kaydı değiştirme mi
+      // (iptal, aktarım, geri getirme, düzenleme, silme) olduğu bilinmez; önceki 'Kaydı … ya da sonraki bir tarihle girin' değiştirme yollarında yanlış yöne gönderiyordu. Kural, kod AYNEN.
+      ...(bond ? [] : [`Yeni bir kayıt giriyorsanız tarihini ${dayText(shiftDay(lock, 1))} ya da sonraki bir gün seçin`]),
       `Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${dayText(shiftDay(date, -1))} yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden ${dayText(lock)} gününe almalı`,
     ],
     nereye: DEVIR_TARGETS.donemKilidi,

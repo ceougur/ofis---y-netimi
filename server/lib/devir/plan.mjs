@@ -237,8 +237,8 @@ const ITEM_LABELS = Object.freeze({ fatura: "", elle: "", karsiliksiz: "Karşıl
 // Kayıt kimliği ekten önceki kısımdır (lib/general-ledger.mjs, lib/obligation-input.mjs aynı kalıbı okur). Göç yok: ek kimlikte, gün satırın Vade Tarihi'nde (due_date).
 export const DOUBTFUL_PIECE_LINE = /^devir-\d{4}-supheli-[^:]+(?::\d+([kf]))?$/;
 /**
- * Bir carinin borç sırasındaki şüpheli payları (item.doubtful > 0), kalem sırasıyla: [{ gun, minor, kalem }]. gun: kalemin devirsiz yaşlandırmadaki günü — faturada vadesi; önceki devrin
- * şüpheli parçasında ve fatura kaleminde (Vade Tarihi asıl gündür) vadesi; öbür faturasız harekette hareket günü (2.5.2 BM-KTB-R (a) kuralı AYNEN).
+ * Bir carinin borç sırasındaki şüpheli payları (item.doubtful > 0), kalem sırasıyla: [{ gun, minor, kalem }]. gun: kalemin devirsiz yaşlandırmadaki günü — faturada vadesi; taksit kartında
+ * taksitin vadesi; önceki devrin şüpheli parçasında ve fatura kaleminde (Vade Tarihi asıl gündür) vadesi; öbür faturasız harekette hareket günü (2.5.2 BM-KTB-R (a) kuralı AYNEN).
  */
 function doubtfulShares(items) {
   const out = [];
@@ -247,8 +247,11 @@ function doubtfulShares(items) {
     if (!(minor > 0)) continue;
     const piece = DOUBTFUL_PIECE_LINE.exec(String(item.lineId || ""));
     const invoiceItem = String(item.key || "").startsWith("inv:");
-    const gun = item.invoiceId || invoiceItem || piece ? item.vade || item.date : item.date;
-    const kalem = piece ? piece[1] === "k" : Boolean(item.invoiceId || item.planId || invoiceItem);
+    // 2.5.3 P345b (dar kontrol dk-p345 YÜKSEK-1; S-BRLD-2 = A): taksit kartının kalemi (item.planId — taksit, kart kalanı, taksit iadesi) de kendi VADESİYLE (taksitin vadesi; devirsiz
+    // Alacak Yaşlandırma taksiti vadesinden yaşlandırır) — önceden kartın KAYIT gününü (item.date) alıyor, aynı günlü paylar tek parçada birleşiyordu (devirli ≠ devirsiz).
+    const kalemli = Boolean(item.invoiceId || item.planId || invoiceItem);
+    const gun = kalemli || piece ? item.vade || item.date : item.date;
+    const kalem = piece ? piece[1] === "k" : kalemli;
     out.push({ gun: gun || "", minor, kalem });
   }
   // Sıra: gün ↑ (eşitse borç sırasının kendi sırası — dizi sırası; ders 31).

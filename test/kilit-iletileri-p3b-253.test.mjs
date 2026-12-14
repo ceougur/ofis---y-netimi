@@ -105,7 +105,8 @@ describe("P3b — devirli dosyada kilit reddi yolları (Y1–Y4)", () => {
       const ileti = fourFields(data, "Y4");
       assert.equal(ileti.neOldu, "Hareket 02.01.2027 tarihli; 03.01.2027 ve öncesi kapatılmış (kilitli) dönemdir.");
       assert.equal(ileti.nereye.ekran, "Yönetim › Sistem › Dönem Kilidi");
-      assert.match(ileti.neYapmali[0], /^Kaydı 04\.01\.2027 ya da sonraki bir tarihle girin/);
+      // 2.5.3 P345b (dar kontrol dk-p345 ORTA-2): BEKLENTİ BİLEREK DEĞİŞTİ — 1. adım nötr (var olan kaydı değiştiren yolda da doğru yön); kod, lockedUntil, ret AYNEN.
+      assert.match(ileti.neYapmali[0], /^Yeni bir kayıt giriyorsanız tarihini 04\.01\.2027 ya da sonraki bir gün seçin/);
       assert.match(ileti.neYapmali[1], /alanına 01\.01\.2027 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 03\.01\.2027 gününe almalı/);
       assert.equal(yenileIndex(ileti.neYapmali), -1, "Y4: yeni yılın kilidi devri önermez");
       assert.equal(cashCount(), before, "Y4: veri tabanı — kasa satırı yazılmadı");
