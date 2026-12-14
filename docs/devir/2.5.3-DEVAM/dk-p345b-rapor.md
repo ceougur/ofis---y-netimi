@@ -1,6 +1,8 @@
-# DAR KONTROL P345b — RAPOR (TASLAK)
+# DAR KONTROL P345b — RAPOR
 
-SÜREN KOŞU: yok (madde 1 betiği iki TZ × eski / yeni bitti; madde 2 / 3 incelemesi sürüyor).
+SONUÇ (üç cümle): Madde 1 karar metnine uyuyor — altı ayrı veride (kısmen ödenmiş taksit, K'den sonra vadeli taksit, kısmen şüpheli kart, kart + fatura + Borç Yaz, şüpheliden sonra Borç Yaz) devirli Alacak Yaşlandırma, Vade Gecikme, cari kartı, özet ve Mizan 120 / 128 / 129 devirsizle birebir ve iki saat diliminde aynı (eski kodda altısında da dilimler farklıydı). Ama bir GERİLEME var (ORTA-1): taksitin bir kısmı şüpheli, bir kısmı şüphesizse devirli dosyanın yeni yıl borç sırası şüpheli payı devir parçası yerine kartın taksitine koyuyor; tutar ve gün aynı kalıyor, ama Vade Takip / takvim ve Nakit Akış'ta o kalem "3. taksit" yerine carinin "Tahsil Edilecek Borç"u olarak görünüyor (eski kodda doğruydu). Madde 2 / 3 iletileri yalnız 1. adımda değişti; yanıt kodu, code, lockedUntil / devirBase, öbür adımlar, 'Nereye' ve ret kararı eski = yeni; fatura formunun Toplamlar kutusunda taşma yok — YÜKSEK YOK, ORTA 1.
+
+SÜREN KOŞU: yok.
 
 Fark: `t253-p345 (d1e6a4dd3) .. t253-p345b (e2689048a)`, program: server/lib/devir/plan.mjs, server/lib/period.mjs, server/lib/devir/kurallar.mjs.
 
@@ -16,3 +18,36 @@ Fark: `t253-p345 (d1e6a4dd3) .. t253-p345b (e2689048a)`, program: server/lib/dev
 - Kullanıcıya etkisi: Vade Takip / Tahsilat Takvimi'nde kalem taksit kartından değil cariden gelir (Tahsil Et kartın taksiti yerine carinin bağsız tahsilatına götürür; taksit hatırlatmasından düşer), Nakit Akış'ta kaynak "Taksit" yerine "Cari". Para sayısı değişmiyor → ORTA.
 - Kök neden: eskiden parça günü kartın KAYIT günüydü (bütün taksit vadelerinden önce) → yeni yılın şüpheli kuyruğu her zaman önce parçayı tutuyordu. Artık parça günü = taksit vadesi; kart yeni yıla kendi belge tarihiyle (≤K) taşındığı için eşit vadede kart taksiti parçadan (belge tarihi = şüpheli kayıt günü) ÖNCE sıralanıyor. Faturada / Borç Yaz'da sorun yok (yeni yıl kalemi K+1 tarihli, parçadan sonra). Aynı vadeli iki taksitten biri şüpheli, öbürü şüphesizse de aynı kök.
 - En küçük düzeltme önerisi: yeni yılın şüpheli kuyruğunda (holdDoubtful) devrin şüpheli parça satırları (`devir-<yıl>-supheli-…`) eşit vadede kart taksitinden ÖNCE tutulsun (ya da parça satırının S2 belge tarihi kartın gününden sonra olmayacak biçimde — ör. parçanın kalemin kendi belge tarihini taşıması). Para çekirdeğine (borç sırası) dokunur: komşu listesine mutabakat / güvenilirlik (ders 60). Kural sorusu DEĞİL (karar metni zaten "devirli = devirsiz").
+
+## Önceden var olan bulgu (GERİLEME DEĞİL) — ÖNCE-1 (madde 1 komşusu; NE ARA (a)) — sınıf YÜKSEK ölçüsüne giriyor (cari kartında Gecikmiş farklı), t253-p345'te de AYNI
+
+- Betik: p1-taksit-kenar.mjs, "K SONRASI" bölümü (iki dosyaya aynı işlem: C kartına 04.01.2027 taksit tahsilatı 400).
+- Veri (cari C): kart 2.000 (Kayıt 01.10.2026; 20.11.2026 / 20.01.2027, 1.000'er), şüpheli 1.000 (10.12) — pay 20.11 taksitinde.
+- Devirsiz: tahsilat 20.11 taksitine (şüpheli) düşer → Yaşlandırma VG 1.000 · 31–60 600 · Şüpheli 600; cari kartı Gecikmiş 0.
+- Devirli (ESKİ ve YENİ aynı): kartta yalnız 20.01.2027 taksiti taşındığından tahsilat ona düşer → VG 600 · 31–60 1.000 · Şüpheli 600; cari kartı Gecikmiş 400; takvim / Nakit Akış'ta 400 "Tahsil Edilecek Borç" (eski: gün 01.10.2026, yeni: 20.11.2026). Toplam (1.600) ve bakiye aynı.
+- Kök neden: devir şüpheli taksitleri karttan 128 parçasına alıyor; yeni yılda karta gelen taksit tahsilatı artık şüpheli taksiti bulamıyor. Bu farkın kapsamı dışında, eski kodda da var → ana oturumun kararına (yeni tur mu, BİLİNEN SINIR mı). Para / kapama sırası kuralına dokunur (taksit tahsilatı devirli dosyada hangi kalemi kapatır) → KULLANICIYA SORULMALI: A) devirli dosyada karta gelen taksit tahsilatı önce kartın devirle 128'e alınmış (şüpheli) taksit parçasını kapatsın (devirli = devirsiz; öneri — F-4 = A ile aynı yön); B) kartın taşınan taksitini kapatsın (bugünkü). Uç durum seçeneği: 'Uç durum böyle kalsın (BİLİNEN SINIR)'. Yaygın programlarda: okunmadı.
+
+## NE ARA
+- (a) DENENDİ — p1-taksit-kenar.mjs, iki TZ × eski / yeni (p1-yeni-UTC / -Europe-Istanbul, p1-eski-…). A–F altı cari: YENİ devirli = devirsiz (yaşlandırma 6 / 6, kart 6 / 6, özet, Mizan 120 4.400 · 128 9.000 · 129 boş); ESKİ 6 / 6 FARKLI (ör. A VG 126 / 90+ 2.000; B VG 96 / 90+ 2.000). Bulgu ORTA-1 (gerileme), ÖNCE-1 (eski).
+- (b) DENENDİ — p2-kilit-yollari.mjs iki TZ × eski / yeni: Dönem Kilidi (yeni kasa, fatura iptali, taksit tahsilatı) 409 period-locked lockedUntil 2026-11-30; devirli (yeni kasa, taksit tahsilatı) 409 devir-closed devirBase 2026-12-31; ret yazım yapmadı (sayılar değişmedi); 1. adım dışında her alan eski = yeni. Ekran: p2-ekran-gg244-kilit.mjs (gg244 aynen + görüntü; 40 geçti 0 kaldı), p2-toplamlar-kilit.png — Toplamlar kutusunda taşma yok (scrollWidth 534 = clientWidth 534), metin okunur. Çağıranlar `git grep` ile: period.mjs assertOpen / bond kolu, ledger-vouchers.mjs:397/400, routes/plans.mjs:924 — hepsi aynı iki kurucuyu kullanıyor (metin tek kaynaktan). Var olan cari hareketini silme yolu betikte 404 verdi (betiğin kimlik okuması — tetiklenemedi; DENENMEYEN).
+- (c) KISMEN — Alacak Yaşlandırma, cari kartı, Nakit Akış, takvim (dues), Geciken Taksitler, Taksit Kartları, taksit kartı ekranı, Mizan, Devir Raporu (JSON) denendi. Ekstre, Cari Mizanı, mobil özet, Devir Raporu PDF / Excel, Devri Yenile, Geri Al, ikinci devir bu turda koşulmadı (Devri Yenile ve Devir Raporu farkın kendi testinde var — ana oturum koşuyor).
+- (d) KISMEN — farkın testleri yeniden koşulmadı (görev: ana oturumda). Programda eski kod davranışı betikle görüldü (A: eski devirli VG 126 / 90+ 2.000 — testin 'tabanda beklenen kırmızı' nedeniyle aynı sınıf). Ders 59: testin S2'si (25.11 taksiti 500 şüpheli + 500 şüphesiz) ORTA-1'in eşit vade durumunu İÇERİYOR ama test takvimi / Nakit Akış'ı okumuyor — ORTA-1'i yakalayamaz (hangi yanlış kod geçerdi: şüpheli payı kart taksitine koyan kuyruk). Beklentisi değişen 6 test dosyasındaki değişiklik yalnız 1. adım cümlesi — karar metniyle birebir.
+
+## BAŞ MİMAR YORUMLARI
+- (1-a) Borç sırasından okuma: parçalar doğru (A: 500 / 1.000 / 500 = devirsizdeki taksit başına şüpheli pay). Kısmen ödenmiş taksit, kart + fatura + Borç Yaz: dilimler, Vade Gecikme, Mizan eski = yeni toplam, devirli = devirsiz. AMA yeni yılın borç sırasında payın parçada mı kart taksitinde mi tutulduğu değişti (ORTA-1). Taksit iadesi ve kart kalanı ('plan-rest', 'Taksit İadesi') kodda vade = kendi günü — davranış değişmez; programda tetiklenmedi (DENENMEYEN). İkinci devir ve 2.5.2 ile devredilmiş dosya: DENENMEYEN.
+- (1-b) K'den sonra vadeli taksit (B): parça 20.01.2027, Yaşlandırma 'Vadesi Gelmemiş' 1.000 — devirsizle aynı; Devir Raporu 'Kalemler: 1.000,00 TL (20.11.2026), 1.000,00 TL (20.01.2027)'. Devri Yenile bu veride koşulmadı.
+- (2-a) Nötr cümle yeni kayıt, fatura iptali, taksit tahsilatı yollarında anlamlı; bağlı tahsilat (bond) kolunda 1. adım yine yok (kod yapısı değişmedi); kod / code / lockedUntil eski = yeni.
+- (3-a) Devredilmiş yıl reddi: 1. adım nötr, öbür iki adım (Devri Yenile / Devri Geri Al) ve 'Nereye: Yönetim › Yıl Sonu Devri' eski = yeni. Devirli dosyada ≤K kaydı zaten arşivde (var olan kaydı değiştirme yolu 404) — cümle yeni kayıt ve taşınan kart yolunda doğru yönlendiriyor.
+
+## DOĞRULANMADI
+- ORTA-1'in WhatsApp / taksit hatırlatmasına etkisi (kart taksiti şüpheli tutulunca hatırlatmadan düşer mi) — okunmadı.
+
+## DENENMEYEN
+- Taksit iadesi ve kart kalanı ('plan-rest') şüpheli payı; ikinci devir; 2.5.2 ile devredilmiş dosya (v2.5.2 kopyası kurulmadı — süre); Ekstre, Cari Mizanı, mobil özet, Devir Raporu PDF / Excel; Dönem Kilidi kartının ekran görüntüsü (bu fark o kartın metnine dokunmuyor); var olan cari hareketini silme ve geri getirme yolları (betik 404).
+
+## SONRAKİ SÜRÜME
+- Farkın testine (S2) takvim / Nakit Akış kaynağı denetimi eklenmesi (ORTA-1 düzeltilirse o turda gerekir).
+- Devir Raporu'nda tek parçalı şüpheli satırın gününün gösterilmesi (C / E: 'Kalemler' yalnız birden çok parçada yazılıyor; gün görünmüyor) — görünüm.
+
+## OKUNAN DOSYALAR
+CLAUDE.md, docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md, docs/devir/2.5.3-DEVAM/dk-p345b-girdi.md, bu görev metni; fark (server/lib/devir/plan.mjs, server/lib/period.mjs, server/lib/devir/kurallar.mjs ve 7 test dosyası); server/lib/receivable-aging.mjs, server/lib/obligation-queue.mjs (holdDoubtful, kart taksitleri, kart iadesi), server/routes/report-center.mjs (Alacak Yaşlandırma, Taksit raporları), server/routes/overview.mjs (Nakit Akış), server/routes/dues.mjs (başı), test/fixtures (devir-d4b1-ortak, devir-d4a-yeni-yil, devir-d4a9-ortak, banka-210-ortak), test/e2e/gg244-numara-tarih-onay.mjs.
