@@ -90,3 +90,4 @@ t253-p3b 18a89ca30  2.5.3 P3b ucu (yedek dalı claude/ajan-253-p3b; taban t253-p
 t253-p34 a6026ada0  2.5.3 P4a + P3b birleşim adayı (t253-p4a + t253-p3b; çakışmasız)
 t253-p5 b6ee629b4  2.5.3 P5 ucu — ikinci devir dönem sonucu denetimi (yedek dalı claude/ajan-253-p5; taban t253-p4a)
 t253-p345 d1e6a4dd3  2.5.3 P4a + P3b + P5 birleşim adayı (t253-p34 + t253-p5 = 1ba9f169a + senaryo-kilit-iletileri-253 CI / kapı / yayın listesi)
+t253-p345b e2689048a P345b (ac1f4a88a) + devir-closed nötr cümle (ana oturum)
