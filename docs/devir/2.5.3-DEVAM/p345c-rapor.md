@@ -2,7 +2,7 @@ ANA YANIT HAZIR: 5ab63fd00 (04:05 UTC) — düzeltme c90cc688b + kalıcı test a
 
 # P345c — dar kontrol dk-p345b'nin iki bulgusu (2.5.3) — RAPOR TASLAĞI
 
-SÜREN KOŞU: yok (değişen alanın testleri ve mutantlar sırada).
+SÜREN KOŞU: değişen alanın testleri (175 dosya, 3 parça × UTC / Europe-Istanbul; /root/destek-ortam/p345c/kos-alan.sh; başlangıç 04:05 UTC; kanıt docs/kanit/2026-12-14/p345c-alan-*).
 
 ## Değişen gözlenebilir davranış (önce → sonra; yalnız DEVİRLİ dosya, rapor günü 05.01.2027)
 - Madde 1 (ORTA-1): kart 3.000 (20.09 / 20.10 / 20.11), 25.09 tahsilat 500, 10.12 şüpheli 2.000.
