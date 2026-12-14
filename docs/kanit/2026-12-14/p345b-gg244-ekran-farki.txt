@@ -1,0 +1,11 @@
+--- /home/user/ofis---y-netimi/.claude/worktrees/agent-afdb0496b894a3cb5/test/e2e/gg244-numara-tarih-onay.mjs	2026-12-14 00:30:29.722039822 +0000
++++ test/e2e/gg244-ekran.mjs	2026-12-14 00:37:04.301572991 +0000
+@@ -289,6 +289,8 @@
+   // 2.5.3 P345b (dar kontrol dk-p345 ORTA-2): BEKLENTİ BİLEREK DEĞİŞTİ — 1. adım nötr ('Yeni bir kayıt giriyorsanız tarihini … seçin'); kod, ret, öbür adımlar AYNEN.
+   const lockText = `Fatura ${dayText(day(-12))} tarihli; ${dayText(day(-10))} ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini ${dayText(day(-9))} ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${dayText(day(-13))} yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden ${dayText(day(-10))} gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.`;
+   ok((await totals()).includes(lockText), `dönem kilidi uyarısı (${(await totals()).slice(-200)})`);
++  await page.locator(`${pageInv} [data-totals]`).screenshot({ path: path.join(process.env.EKRAN_DIR, "p345b-kilit-iletisi-fatura.png") });
++  await page.screenshot({ path: path.join(process.env.EKRAN_DIR, "p345b-kilit-iletisi-fatura-tam.png") });
+   await page.click(`${pageInv} [data-act="issue"]`);
+   const shownL = await confirmOpen();
+   ok(!shownL, "Kaydet: onay açılmadı (kilitli dönem)");
