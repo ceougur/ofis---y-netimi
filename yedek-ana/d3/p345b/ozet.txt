@@ -1,0 +1,20 @@
+01:05:46 yeni UTC çıkış 0 · # tests 57 # pass 57 # fail 0 # cancelled 0 # skipped 0 
+01:06:24 eski UTC çıkış 1 · # tests 57 # pass 41 # fail 16 # cancelled 0 # skipped 0 
+01:07:18 gg244-yeni UTC çıkış 0 ·   ✓ sayfa hatası yok  ✓ gg244-numara-tarih-onay: 40 geçti, 0 kaldı 
+01:08:11 gg244-eski UTC çıkış 0 ·   ✓ sayfa hatası yok  ✗ gg244-numara-tarih-onay: 39 geçti, 1 kaldı 
+01:08:50 yeni Europe/Istanbul çıkış 0 · # tests 57 # pass 57 # fail 0 # cancelled 0 # skipped 0 
+01:09:27 eski Europe/Istanbul çıkış 1 · # tests 57 # pass 41 # fail 16 # cancelled 0 # skipped 0 
+01:10:19 gg244-yeni Europe/Istanbul çıkış 0 ·   ✓ sayfa hatası yok  ✓ gg244-numara-tarih-onay: 40 geçti, 0 kaldı 
+01:11:11 gg244-eski Europe/Istanbul çıkış 0 ·   ✓ sayfa hatası yok  ✗ gg244-numara-tarih-onay: 39 geçti, 1 kaldı 
+komşu dosya sayısı: 191
+01:39:25 komsu UTC çıkış 0 · # tests 1615 # pass 1615 # fail 0 # cancelled 0 # skipped 0 
+02:06:11 komsu Europe/Istanbul çıkış 0 · # tests 1615 # pass 1615 # fail 0 # cancelled 0 # skipped 0 
+02:06:49 senaryo-supheli-230 Europe/Istanbul çıkış 0 ·   ✓ sayfa hatası yok  ✓ senaryo-supheli-230: 67 geçti, 0 kaldı 
+02:07:14 senaryo-d5t3-b5-252 Europe/Istanbul çıkış 0 ·   ✓ C sayfa hatası yok ()  senaryo-d5t3-b5: 28 denetim geçti, 0 başarısız 
+02:07:19 senaryo-kilit-iletileri-253 Europe/Istanbul çıkış 0 ·   ✓ sayfa hatası yok ()  SONUÇ: 24 geçti, 0 kaldı (çıktı /root/destek-ortam/ana-yk/p345b/test/e2e/artifacts/senaryo-kilit-iletileri-253) 
+02:07:55 d5-devir-252 IST çıkış 0 ·   ✓ sayfa hatası yok ()  senaryo-d5-devir-252: 76 denetim geçti, 0 başarısız 
+02:25:18 kâhin cari UTC çıkış 0 · ÖZET [2.5.0]: 176 senaryo, 34418 denetim, 0 fark (BULGU 0), 671 bilinen sınır (BILINEN.json; başarısız sayılmaz), 9 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: 2.5.3 G1 — ayrı POS
+02:25:23 kâhin defter UTC çıkış 0 · ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /tmp/kahin-defter-zRxCpO
+02:42:50 kâhin cari Europe/Istanbul çıkış 0 · ÖZET [2.5.0]: 176 senaryo, 34418 denetim, 0 fark (BULGU 0), 671 bilinen sınır (BILINEN.json; başarısız sayılmaz), 9 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: 2.5.3 G1 — ayrı POS
+02:42:55 kâhin defter Europe/Istanbul çıkış 0 · ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /tmp/kahin-defter-qTJWHl
+02:42:55 BİTTİ
