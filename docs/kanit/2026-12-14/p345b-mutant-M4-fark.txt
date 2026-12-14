@@ -1,0 +1,15 @@
+ server/lib/devir/plan.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/server/lib/devir/plan.mjs b/server/lib/devir/plan.mjs
+index 432da08f4..c51258b37 100644
+--- a/server/lib/devir/plan.mjs
++++ b/server/lib/devir/plan.mjs
+@@ -263,7 +263,7 @@ function doubtfulPieces(kimlik, remainingMinor, queue, oldest) {
+   let rest = Math.max(0, Number(remainingMinor) || 0);
+   const push = (gun, minor, kalem) => {
+     const last = pieces[pieces.length - 1];
+-    if (last && last.vade === gun && last.kalem === kalem) last.minor += minor;
++    if (last && last.kalem === kalem) last.minor += minor;
+     else pieces.push({ vade: gun, minor, kalem });
+   };
+   while (rest > 0 && queue.length) {

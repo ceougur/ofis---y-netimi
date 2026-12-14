@@ -1,0 +1,15 @@
+ server/lib/devir/plan.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/server/lib/devir/plan.mjs b/server/lib/devir/plan.mjs
+index 432da08f4..ba24b3065 100644
+--- a/server/lib/devir/plan.mjs
++++ b/server/lib/devir/plan.mjs
+@@ -250,7 +250,7 @@ function doubtfulShares(items) {
+     // 2.5.3 P345b (dar kontrol dk-p345 YÜKSEK-1; S-BRLD-2 = A): taksit kartının kalemi (item.planId — taksit, kart kalanı, taksit iadesi) de kendi VADESİYLE (taksitin vadesi; devirsiz
+     // Alacak Yaşlandırma taksiti vadesinden yaşlandırır) — önceden kartın KAYIT gününü (item.date) alıyor, aynı günlü paylar tek parçada birleşiyordu (devirli ≠ devirsiz).
+     const kalemli = Boolean(item.invoiceId || item.planId || invoiceItem);
+-    const gun = kalemli || piece ? item.vade || item.date : item.date;
++    const gun = item.planId ? item.date : kalemli || piece ? item.vade || item.date : item.date;
+     const kalem = piece ? piece[1] === "k" : kalemli;
+     out.push({ gun: gun || "", minor, kalem });
+   }
