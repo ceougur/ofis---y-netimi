@@ -196,6 +196,9 @@ const DEVIR_INVOICE_ITEM = /^devir-\d{4}-kalem-inv:/;
 // K'de "Borçta Kalsın" ile kapanmış kartın taksit kalanları devirde taksit başına açık kalemdir (plan sınıfı 'kart-kalani', kimlik `devir-<yıl>-kalem-plan:<kart>:<taksit | rest>`); devirsiz dosyada
 // bu kalanlar kartın taksitlerinde durur (kapalı kart kuyruktan açık gibi gösterilir — S205). Ön geçiş kalemi karta geri taşır: kalem tutarsız, kartın açılışı o kadar az.
 const DEVIR_CARD_ITEM = /^devir-\d{4}-kalem-plan:([^:]+):/;
+// 2.5.3 P345c: devrin şüpheli açılış satırı (lib/devir/plan.mjs DOUBTFUL_PIECE_LINE — eksiz 2.5.2 satırı ya da parça) ve onun KALEM payı parçası (ek `k`; taksit / fatura kaleminin payı).
+const DEVIR_DOUBTFUL_LINE = /^devir-\d{4}-supheli-/;
+const DEVIR_DOUBTFUL_KALEM = /^devir-\d{4}-supheli-[^:]+:\d+k$/;
 export function withDevir(input) {
   const lines = input?.lines || [];
   if (!lines.some(line => line.devirCard || line.devirOpening || String(line.id || "").startsWith("devir-"))) return input;
@@ -217,9 +220,9 @@ export function withDevir(input) {
     for (const row of rows) {
       const amount = Math.max(0, Math.min(cents(row.amount), room));
       room -= amount;
-      if (amount > 0) own.push({ planId: card.planId, vade: row.dueDate || card.date, date: card.date, at: String(card.at || ""), sub: sub++, amount });
+      if (amount > 0) own.push({ planId: card.planId, itemId: row.id || "", vade: row.dueDate || card.date, date: card.date, at: String(card.at || ""), sub: sub++, amount });
     }
-    if (room > 0) own.push({ planId: card.planId, vade: card.date, date: card.date, at: String(card.at || ""), sub: sub++, amount: room });
+    if (room > 0) own.push({ planId: card.planId, itemId: "", vade: card.date, date: card.date, at: String(card.at || ""), sub: sub++, amount: room });
     for (const piece of own) {
       const cut = Math.min(piece.amount, paid);
       paid -= cut;
@@ -245,7 +248,37 @@ export function withDevir(input) {
       if (!(keep > 0)) break;
       const take = Math.min(piece.amount, keep);
       keep -= take;
+      piece.kept = take;
       retained.set(piece.planId, (retained.get(piece.planId) || 0) + take);
+    }
+    // (2b) 2.5.3 P345c (S-DKP345B-1 = A, KULLANICI 14.12.2026 AYNEN: "Önerini uygula"; F-4 = A "devirli = devirsiz"): kartın K'de açık olup net satırda TUTULMAYAN taksit payı
+    // (yukarıdaki sıranın erken ucu) devirde karttan ya şüpheliye (128 — devrin şüpheli KALEM parçası `devir-<yıl>-supheli-<kayıt>:<sıra>k`, vadesi taksitin vadesi) alınmış ya da K'de
+    // bağsız parayla kapanmıştır. Aynı vadeli kalem parçası o payın şüpheli kısmıdır: kartın tutulmayan payına geç uçtan (şüpheli pay bağsız kapanandan sonra, tutulandan önce gelir)
+    // eşlenir ve karta yazılır (card.devirParts: [{ key, itemId, minor }]) — yeni yılda karta gelen taksit tahsilatı ÖNCE bu parçayı kapatır (devirsiz dosyada tahsilat kartın şüpheli
+    // taksitini kapatır). Eksiz (2.5.2) şüpheli satırı ve faturasız parça (`f`) eşlenmez (bugünkü gibi). Yalnız kuyruğun girdisi — defter / satırlar değişmez.
+    const kalemParts = new Map();
+    for (const line of next) {
+      if (!DEVIR_DOUBTFUL_KALEM.test(String(line.id)) || !(cents(line.debit) > 0)) continue;
+      const vade = input.dueDates?.get(line.id) || "";
+      if (!vade) continue;
+      if (!kalemParts.has(vade)) kalemParts.set(vade, []);
+      kalemParts.get(vade).push({ id: line.id, left: cents(line.debit) });
+    }
+    if (kalemParts.size) {
+      const byCard = new Map();
+      for (const piece of [...pieces].sort(order).reverse()) {
+        let free = piece.amount - (piece.kept || 0);
+        for (const part of kalemParts.get(piece.vade) || []) {
+          if (!(free > 0)) break;
+          const take = Math.min(part.left, free);
+          if (!(take > 0)) continue;
+          part.left -= take;
+          free -= take;
+          if (!byCard.has(piece.planId)) byCard.set(piece.planId, []);
+          byCard.get(piece.planId).push({ key: `line:${part.id}`, itemId: piece.itemId, minor: take });
+        }
+      }
+      for (const card of cardLines) if (byCard.has(card.planId)) card.devirParts = byCard.get(card.planId);
     }
     net -= [...retained.entries()].reduce((sum, [planId, value]) => sum + value - (fromItems.get(planId) || 0), 0);
     for (const card of cardLines) {
@@ -273,8 +306,13 @@ export function withDevir(input) {
 }
 
 // S2 anahtarı: vade ↑ → belge tarihi ↑ → kayıt anı ↑ → yazım sırası ↑ → alt sıra (taksit no).
+// 2.5.3 P345c (dar kontrol dk-p345b ORTA-1; S-BRLD-2 = A / F-4 = A "devirli = devirsiz"): EŞİT VADEDE devrin şüpheli satırı (`devir-<yıl>-supheli-…` — item.lead) önce. Parça, devirsiz
+// dosyada şüpheli kuyruğunun TUTTUĞU payın yeridir: devirsizde eşit vadede tutulan pay her zaman tutulmayandan önce gelir (tutulan kalem belge tarihi ≤ kaydın günü; tutulmayan
+// aynı kalemin kalanı ya da sonra doğan kalem). Parçanın belge tarihi şüpheli kaydın günü olduğundan yeni yıla kendi (≤K) günüyle taşınan kartın aynı vadeli taksiti onu geçiyor,
+// şüpheli pay kartın taksitine düşüyor, parça şüphesiz açık kalıyordu (takvim / Nakit Akış'ta "3. taksit" yerine "Tahsil Edilecek Borç"). Devirsiz dosyada lead yok — sıra DEĞİŞMEZ.
 const s2 = (a, b) =>
   a.vade !== b.vade ? (a.vade < b.vade ? -1 : 1)
+  : (a.lead || 0) !== (b.lead || 0) ? (b.lead || 0) - (a.lead || 0)
   : a.date !== b.date ? (a.date < b.date ? -1 : 1)
   : a.at !== b.at ? (a.at < b.at ? -1 : 1)
   : a.rank !== b.rank ? a.rank - b.rank
@@ -720,7 +758,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
           continue;
         }
         // Ayrı kart (Yeni Borç / Excel / Tablodan Aktar): kartın borç satırı kartça tüketilir; kuyruğa taksitler girer.
-        const card = cardOf(line.planId, "separate", { date: line.date, at, rank: r });
+        const card = cardOf(line.planId, "separate", { date: line.date, at, rank: r, ...(line.devirParts ? { devirParts: line.devirParts } : {}) });
         card.consumed = amount;
         addInstallments(card, amount, { date: line.date, at, rankValue: r });
         continue;
@@ -737,7 +775,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     const vade = kind === "invoice" ? byId.get(line.sourceId)?.dueDate || line.date : kind === "entry" ? dueDates.get(line.id) || line.date : line.date;
     // recorded: borcun DOĞDUĞU an (v2.0.23; fatura için kaydedildiği an, öbürleri satırın kaydı) — Mevcut Borç kartı yalnız kendisinden önce doğmuş borcu tüketir.
     const recorded = String((kind === "invoice" ? byId.get(line.sourceId)?.issuedAt : "") || at || "");
-    const item = add({ ...base, key: kind === "invoice" ? `inv:${line.sourceId}` : line.devirKey || `line:${line.id}`, kind, invoiceId: kind === "invoice" ? line.sourceId : "", role, side: sideOfRole(role), due, amount, vade, cls: due ? 0 : 2, promise: promises.get(line.id) || "", recorded });
+    const item = add({ ...base, key: kind === "invoice" ? `inv:${line.sourceId}` : line.devirKey || `line:${line.id}`, kind, invoiceId: kind === "invoice" ? line.sourceId : "", role, side: sideOfRole(role), due, amount, vade, cls: due ? 0 : 2, promise: promises.get(line.id) || "", recorded, ...(sign > 0 && DEVIR_DOUBTFUL_LINE.test(String(line.id)) ? { lead: 1 } : {}) });
     if (kind === "invoice") {
       const invoice = byId.get(line.sourceId);
       if (invoice?.planId) {
@@ -1048,12 +1086,35 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     // tahsilatlarıyla vade sırasına girer (kartın kendi hesabı lib/plans.mjs allocate ile aynı sıra). Önceden kuyruk bağı yok sayıyordu: kart ekranı (GET) bağlı tahsilattan
     // sonra seçilen taksiti açık, ilk taksiti kapalı gösteriyordu (yazım yanıtı kartın kendi hesabıydı — O-2).
     const byItem = new Map(card.installments.filter(inst => inst.itemId).map(inst => [inst.itemId, inst]));
+    // 2.5.3 P345c (S-DKP345B-1 = A; withDevir (2b)): devir kartının şüpheliye alınmış taksit payı devrin şüpheli kalem parçasındadır — yeni yılda karta gelen taksit tahsilatı (devir açılışı
+    // değil) ÖNCE o parçayı kapatır ("Hangi Taksite" bağlıysa yalnız o taksitin parçasını), artanı bugünkü gibi kartın taksitlerine. Devirsiz dosyada devirParts yok — DEĞİŞMEZ.
+    const devirParts = (card.devirParts || []).map(row => ({ ...row, target: itemByKey.get(row.key) })).filter(row => row.target).sort((a, b) => s2(a.target, b.target));
+    const toParts = (p, budget, rows) => {
+      if (!rows.length || !(budget > 0)) return 0;
+      const payer = { key: `card-devir:${card.planId}:${p.line.id}`, lineId: `card:${card.planId}`, line: { id: p.line.id, date: p.line.date, label: p.line.label || "Taksit Tahsilatı", note: p.line.note || "", method: p.line.method || "" }, left: budget, closures: [], date: p.line.date };
+      const lock = bondLock(p.line.date);
+      for (const row of rows) {
+        if (!(payer.left > 0)) break;
+        let take = Math.min(row.target.left, row.minor - (row.used || 0), payer.left);
+        const linkId = `card:${card.planId}:${row.key}:${p.line.id}`;
+        if (lock && row.target.date <= lock) {
+          if (lockCaps?.has(linkId)) take = Math.min(take, linkCap({ id: linkId }, row.target));
+          else if (!lockCaps) lockLinks.push({ id: linkId, targetKey: row.key, lock });
+        }
+        if (!(take > 0)) continue;
+        close(row.target, payer, take, "linked");
+        lockTook(linkId, row.target, take);
+        row.used = (row.used || 0) + take;
+      }
+      return budget - payer.left;
+    };
     const targets = [];
     for (const p of card.payments) {
       const inst = p.amount > 0 && p.line.itemId ? byItem.get(p.line.itemId) : null;
       if (!inst) continue;
       const own = { key: `card:${card.planId}:${p.line.id}`, lineId: `card:${card.planId}`, line: { id: p.line.id, date: p.line.date, label: p.line.label || "Taksit Tahsilatı", note: p.line.note || "", method: p.line.method || "" }, left: p.amount, closures: [], date: p.line.date };
-      let take = Math.min(inst.left, p.amount);
+      if (devirParts.length && !p.line.devirOpening) p.viaParts = toParts(p, p.amount, devirParts.filter(row => row.itemId === p.line.itemId));
+      let take = Math.min(inst.left, p.amount - (p.viaParts || 0));
       const lock = bondLock(p.line.date);
       const linkId = `card:${card.planId}:${inst.key}:${p.line.id}`;
       if (lock && inst.date <= lock) {
@@ -1065,7 +1126,13 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       p.targeted = take;
       targets.push({ p, inst, own });
     }
-    let net = card.payments.reduce((sum, p) => sum + p.amount - (p.targeted || 0), 0);
+    if (devirParts.length) {
+      for (const p of card.payments) {
+        if (p.line.devirOpening || !(p.amount > 0)) continue;
+        p.viaParts = (p.viaParts || 0) + toParts(p, p.amount - (p.targeted || 0) - (p.viaParts || 0), devirParts);
+      }
+    }
+    let net = card.payments.reduce((sum, p) => sum + p.amount - (p.targeted || 0) - (p.viaParts || 0), 0);
     // Ç5-B tur 2a (komşu cheques-overview "karşılıksız çek taksiti yeniden açar"): kartın tahsilat havuzu eksiye düşerse (iade / karşılıksız çekin ters kaydı bağlı
     // tahsilattan çok) bağlı paylar EN YENİ taksitten geriye azalır — lib/plans.mjs allocate kural 3 ile aynı; kalan eksi Taksit İadesi kalemidir.
     if (net < 0 && targets.length) {
