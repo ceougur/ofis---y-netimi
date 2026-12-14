@@ -74,20 +74,33 @@ t253-d3e 5ec8fb376
 t253-d3f 567a44fbc
 # h1b = H1b paketinin yedek dalı ucu claude/ajan-253-h1b (taban t253-d3e; YEREL etiket, 12.12.2026) — dar kontrol dk-h1b'nin farkı t253-d3e..t253-h1b
 t253-h1b cd71d84aa
-t253-k1-taban 09193c481 (çalışma dalı: KB-1d / KB-2c doğrulandı)
-t253-k1 2f069fa3c (küçük düzeltme turu 1: UI11 Devir Raporu - PDF + d5t2-yenile beklentisi; yedek dalı claude/ajan-253-ana-k1)
-t253-p2b-taban 1bf0d226b (çalışma dalı 72e090251 + P2 6ef66b7cc + KB-2c 7487e0a26)
+# t253-k1-taban: (çalışma dalı: KB-1d / KB-2c doğrulandı)
+t253-k1-taban 09193c481
+# t253-k1: (küçük düzeltme turu 1: UI11 Devir Raporu - PDF + d5t2-yenile beklentisi; yedek dalı claude/ajan-253-ana-k1)
+t253-k1 2f069fa3c
+# t253-p2b-taban: (çalışma dalı 72e090251 + P2 6ef66b7cc + KB-2c 7487e0a26)
+t253-p2b-taban 1bf0d226b
 # kucuk1 = çalışma dalının kodu (küçük düzeltme turu 1; 13.12.2026) — dar kontrol dk-p2'nin farkının tabanı
 t253-kucuk1 72e090251
 # p2b = P2b paketinin yedek dalı ucu claude/ajan-253-p2b (taban t253-p2b-taban; YEREL etiket, 13.12.2026) — dk-p2 farkı t253-kucuk1..t253-p2b
 t253-p2b 5323a7d62
-t253-p2c 81a708429 — P2c ucu (P2 + P2b + P2c; 13.12.2026)
-t253-p2d 157cd19ef  2.5.3 P2d — açılış artığı ölçüsü (yedek dalı claude/ajan-253-p2d ucu 9865205d9)
-t253-p2e bb49c6207  2.5.3 P2e — S-P2D-1 = A (ana oturum; t253-p2d + P2d raporu üstüne; yedek dalı claude/ajan-253-p2e)
-t253-p2-brl 4b225c04b — P2 ailesi birleşim adayı (çalışma dalı dce6dcef8 + t253-p2e)
-t253-p4a 6ab9a4963  2.5.3 P4a ucu (yedek dalı claude/ajan-253-p4a; taban t253-p2-brl) — P5 tabanı
-t253-p3b 18a89ca30  2.5.3 P3b ucu (yedek dalı claude/ajan-253-p3b; taban t253-p2-brl)
-t253-p34 a6026ada0  2.5.3 P4a + P3b birleşim adayı (t253-p4a + t253-p3b; çakışmasız)
-t253-p5 b6ee629b4  2.5.3 P5 ucu — ikinci devir dönem sonucu denetimi (yedek dalı claude/ajan-253-p5; taban t253-p4a)
-t253-p345 d1e6a4dd3  2.5.3 P4a + P3b + P5 birleşim adayı (t253-p34 + t253-p5 = 1ba9f169a + senaryo-kilit-iletileri-253 CI / kapı / yayın listesi)
-t253-p345b e2689048a P345b (ac1f4a88a) + devir-closed nötr cümle (ana oturum)
+# t253-p2c: — P2c ucu (P2 + P2b + P2c; 13.12.2026)
+t253-p2c 81a708429
+# t253-p2d: 2.5.3 P2d — açılış artığı ölçüsü (yedek dalı claude/ajan-253-p2d ucu 9865205d9)
+t253-p2d 157cd19ef
+# t253-p2e: 2.5.3 P2e — S-P2D-1 = A (ana oturum; t253-p2d + P2d raporu üstüne; yedek dalı claude/ajan-253-p2e)
+t253-p2e bb49c6207
+# t253-p2-brl: — P2 ailesi birleşim adayı (çalışma dalı dce6dcef8 + t253-p2e)
+t253-p2-brl 4b225c04b
+# t253-p4a: 2.5.3 P4a ucu (yedek dalı claude/ajan-253-p4a; taban t253-p2-brl) — P5 tabanı
+t253-p4a 6ab9a4963
+# t253-p3b: 2.5.3 P3b ucu (yedek dalı claude/ajan-253-p3b; taban t253-p2-brl)
+t253-p3b 18a89ca30
+# t253-p34: 2.5.3 P4a + P3b birleşim adayı (t253-p4a + t253-p3b; çakışmasız)
+t253-p34 a6026ada0
+# t253-p5: 2.5.3 P5 ucu — ikinci devir dönem sonucu denetimi (yedek dalı claude/ajan-253-p5; taban t253-p4a)
+t253-p5 b6ee629b4
+# t253-p345: 2.5.3 P4a + P3b + P5 birleşim adayı (t253-p34 + t253-p5 = 1ba9f169a + senaryo-kilit-iletileri-253 CI / kapı / yayın listesi)
+t253-p345 d1e6a4dd3
+# t253-p345b: P345b (ac1f4a88a) + devir-closed nötr cümle (ana oturum)
+t253-p345b e2689048a
