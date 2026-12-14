@@ -345,7 +345,7 @@ describe("2.5.3 P4a — ikinci devir: şüpheli kırılımı yıl 3'e taşınır
 // DERS 59 — hangi yanlış kod bu testi geçerdi? (S1 = girdinin örneği; S2 = ikinci veri: aynı caride kart + fatura, şüpheli payı ikisine yayılıyor)
 //   · Kartın KAYIT gününü alan (eski): S1 90+ 2.000 / 31–60 1.000 (VG 126); S2 90+ 1.500 / 61–90 1.000 / 31–60 500 (VG 218) — kırmızı.
 //   · Bütün kart payını İLK taksitin vadesine koyan: S1 90+ 2.000 / 31–60 1.000 (VG 107 — dilim kırmızı); S2 90+ 1.500 / 61–90 1.000 / 31–60 500 (VG 179) — kırmızı.
-//   · SON taksitin vadesine koyan: S1 31–60 3.000 (VG 46); S2 61–90 1.000 / 31–60 2.000 — kırmızı.
+//   · SON taksitin vadesine koyan: şüpheli paylı son taksit (mutant M3) S1 61–90 2.000 (VG 77); S2 61–90 1.000 / 31–60 2.000 (VG 77); kartın son taksiti (20.11) S1 31–60 3.000 — kırmızı.
 //   · Kaydın bütün payını TEK parçada (en eski kalemin günüyle) birleştiren: S1 90+ 2.000 (ilk taksitle aynı — S1 ayırt edemez); S2 90+ 2.500 / 31–60 500 (fatura payı da 90+'ya) — kırmızı.
 //   Ayırt edilemeyen: S1'de 'ilk taksit' ile 'tek parça (en eski gün)' aynı dilimi verir — S2 ayırır (ders 59: ikinci veri).
 const ADLAR_T = { S1: "Taksitli Şüpheli", S2: "Taksit ve Fatura Şüpheli" };
