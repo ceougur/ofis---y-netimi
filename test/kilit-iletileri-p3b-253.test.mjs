@@ -75,7 +75,7 @@ describe("P3b — devirli dosyada kilit reddi yolları (Y1–Y4)", () => {
     const data = expect409(await api.post("/api/workspace/cash", { kind: "in", amount: "50", date: "2026-12-31", description: "geç belge" }), "devir-closed", "Y1");
     const ileti = fourFields(data, "Y1");
     devirOrder(ileti, "Y1");
-    assert.match(ileti.neYapmali[0], /^Kaydı 01\.01\.2027 ya da sonraki bir tarihle girin/);
+    assert.match(ileti.neYapmali[0], /^Yeni bir kayıt giriyorsanız tarihini 01\.01\.2027 ya da sonraki bir gün seçin/);
     assert.equal(cashCount(), before, "Y1: veri tabanı — kasa satırı yazılmadı");
   });
 

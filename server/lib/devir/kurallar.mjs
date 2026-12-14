@@ -45,7 +45,8 @@ export function devirClosedIletisi({ date, base, what = "Bu kayıt" }) {
     baslik: "Devredilmiş Yıl Değiştirilemez",
     neOldu: `${what} ${dayText(date)} tarihli; bu şirketin ${year} yılı ${dayText(base)} tarihinde yıl sonu devriyle arşive ayrıldı`,
     neden: `${dayText(base)} ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer)`,
-    neYapmali: [`Kaydı ${dayText(nextDay(base))} ya da sonraki bir tarihle girin`, ...devirDuzeltmeAdimlari(year)],
+    // 2.5.3 P345b (BAŞ MİMAR KARARI — dk-p345 ORTA-2'nin komşusu): 1. adım NÖTR, Dönem Kilidi iletisiyle aynı cümle; değiştirme / iptal / aktarım yolunda 'Kaydı … girin' yanlış yöne gönderiyordu. Kural AYNEN.
+    neYapmali: [`Yeni bir kayıt giriyorsanız tarihini ${dayText(nextDay(base))} ya da sonraki bir gün seçin`, ...devirDuzeltmeAdimlari(year)],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Verileriniz değişmedi",
   });
