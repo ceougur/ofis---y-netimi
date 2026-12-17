@@ -1,0 +1,19 @@
+s6 yeni UTC çıkış 0
+s6 eski UTC çıkış 0
+s8 yeni UTC çıkış 0
+s8 eski UTC çıkış 0
+s10 yeni UTC çıkış 0
+s10 eski UTC çıkış 0
+s12a UTC çıkış 0
+s12c yeni UTC çıkış 0
+s12c eski UTC çıkış 0
+s6 yeni Europe-Istanbul çıkış 0
+s6 eski Europe-Istanbul çıkış 0
+s8 yeni Europe-Istanbul çıkış 0
+s8 eski Europe-Istanbul çıkış 0
+s10 yeni Europe-Istanbul çıkış 0
+s10 eski Europe-Istanbul çıkış 0
+s12a Europe-Istanbul çıkış 0
+s12c yeni Europe-Istanbul çıkış 0
+s12c eski Europe-Istanbul çıkış 0
+BİTTİ
