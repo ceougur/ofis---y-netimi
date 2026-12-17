@@ -1,0 +1,4 @@
+02:54:49 kâhin cari Europe/Istanbul çıkış 0 · ÖZET [2.5.0]: 176 senaryo, 34418 denetim, 0 fark (BULGU 0), 671 bilinen sınır (BILINEN.json; başarısız sayılmaz), 9 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: 2.5.3 G1 — ayrı POS
+02:54:51 kâhin cari UTC çıkış 0 · ÖZET [2.5.0]: 176 senaryo, 34418 denetim, 0 fark (BULGU 0), 671 bilinen sınır (BILINEN.json; başarısız sayılmaz), 9 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: 2.5.3 G1 — ayrı POS
+02:54:55 kâhin defter Europe/Istanbul çıkış 0 · ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /tmp/kahin-defter-R01L7t
+02:54:56 kâhin defter UTC çıkış 0 · ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /tmp/kahin-defter-zUeLXu
