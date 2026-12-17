@@ -1,0 +1,4 @@
+n yeni utc çıkış 0 16:38
+n yeni ist çıkış 0 16:38
+n eski utc çıkış 0 16:39
+n eski ist çıkış 0 16:39

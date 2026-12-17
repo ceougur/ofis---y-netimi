@@ -1,0 +1,17 @@
+# DAR KONTROL P345e — RAPOR (TASLAK; t253-p345d..t253-p345e)
+
+SÜREN KOŞU: yok (n-matris yeni / eski × UTC / İstanbul bitti; sıradaki: kilit, 2.5.2 dosyası, testin dişi).
+
+## BULGU YÜKSEK-A (GERİLEME) — yorum (2) / (7), NE ARA (a)(c): şüphesiz devir kartında (K'de kart tahsilatı var, şüpheli parça YOK) yeni yılda bağlı tahsilat + Taksit İadesi — devirli ≠ devirsiz (cari kartı Gecikmiş dahil)
+- Dosya:satır: server/lib/obligation-queue.mjs:1186 `if (targets.length && (devirParts.length || card.payments.some(p => p.line.devirOpening)))` — yeni 'reserve' bloğu parçası OLMAYAN devir kartında da çalışıyor; :1187 `neg` açılışı (K'de kartın GERÇEK tahsilatı) dışarıda bırakıyor, iade önce bağlı payı (targeted) TAMAMEN geri alıyor. Devirsizde (lib/plans.mjs allocate kural 3) iade önce bağsız havuzdan (K'deki kart tahsilatı dahil) düşer, yalnız artan eksi bağlı payı keser.
+- Betik: docs/kanit/2026-12-17/dk-p345e/n-matris.mjs (SADECE=N45,N47); çıktı out/n2-{yeni,eski}-{utc,ist}.json (iki TZ aynı). Bütün adımlar 200.
+- N45: kart 2.000 (Kayıt 01.10.2026; 20.11.2026 / 20.01.2027, 1.000'er), K'de karta 500 (01.12.2026, bağsız); ŞÜPHELİ YOK. 2027: 2. taksite BAĞLI 300 (03.01), Taksit İadesi 600 (04.01).
+  - Devirsiz (yeni = eski): Alacak Yaşlandırma [VG 800 · 31–60 1.000]; cari kartı Gecikmiş 1.000; kart 200 / 1.800 (1. taksit ödenen 0 · kalan 1.000; 2. taksit ödenen 200 · kalan 800); Nakit Akış 20.11.2026 1.000 + 20.01.2027 800.
+  - Devirli ESKİ (t253-p345d): devirsizle AYNI (fark yok).
+  - Devirli YENİ (t253-p345e): [VG 1.000 · 31–60 800]; cari kartı Gecikmiş 800; kart 200 / 1.800 ama 1. taksit 200 / 800, 2. taksit 0 / 1.000; Nakit Akış 20.11.2026 800 + 20.01.2027 1.000; Geciken Taksitler 1. taksit Ödenen 200 (devirsiz 0).
+- N47: aynı kart, K'de 500; 2027: 2. taksite bağlı 400 (02.01), 1. taksite bağlı 200 (03.01), iade 300 (04.01). Devirsiz (= eski devirli): [VG 600 · 31–60 600], Gecikmiş 600, taksitler 400/600 · 400/600. YENİ devirli: [VG 900 · 31–60 300], Gecikmiş 300, taksitler 700/300 · 100/900.
+- 2028 (ikinci devir 31.12.2027): N45 / N47 Nakit Akış ve takvim günleri hiç ≠ iki (N45 hiç 20.11.2026 1.000 + 20.01.2027 800 · iki 800 + 1.000); eski kodda AYNI.
+- Kök neden: P345e'nin YÜKSEK-1 düzeltmesi (iade bağlı payı en yeniden geri alır, açılış dokunulmaz) şüpheli parçası olan kart için yazıldı; koşul `|| card.payments.some(p => p.line.devirOpening)` HER devir kartını (yıl sonunda kısmen ödenmiş her kart) bu yola sokuyor. Parçasız kartta açılış K'deki gerçek tahsilattır; devirsizde iade o havuzdan da düşer.
+- Kullanıcıya etkisi: yıl sonunda kısmen ödenmiş HERHANGİ bir taksit kartında yeni yılda "Hangi Taksite" bağlı tahsilattan sonra Taksit İadesi (ya da bağlı çekin karşılıksız çıkması — aynı havuz; DOĞRULANMADI) girilince cari kartı Gecikmiş, Alacak Yaşlandırma dilimleri, Nakit Akış, Geciken Taksitler ve taksit satırları devirsizden farklı. Bakiye, Toplam, Mizan aynı. Şüpheli alacak gerekmez — yaygın bir iş akışı.
+- Eski kodda: YOK → GERİLEME (bu farkla).
+- En küçük düzeltme önerisi: 'reserve' bloğunun koşulunu yalnız şüpheli parçası olan karta daralt (`if (targets.length && devirParts.length)`); parçasız devir kartı eski yoldan (net < 0 → kural 3) gitsin. Parçalı kartta da `neg`, açılışın K'deki GERÇEK tahsilat payını (şüpheliye alınan pay hariç) havuza katmalı (aşağıdaki YÜKSEK-C ile birlikte düşünülmeli). Para çekirdeği → komşulara mutabakat ve güvenilirlik (ders 60). Kural sorusu değil (karar: devirli = devirsiz).

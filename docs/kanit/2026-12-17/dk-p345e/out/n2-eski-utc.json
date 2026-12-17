@@ -1,0 +1,2052 @@
+{
+ "root": "/root/destek-ortam/dk-p345e/eski",
+ "tz": "UTC",
+ "parca": [
+  [
+   "N33",
+   ":1t",
+   700,
+   "2026-11-20"
+  ],
+  [
+   "N33",
+   ":2t",
+   300,
+   "2027-12-20"
+  ],
+  [
+   "N34",
+   ":1t",
+   700,
+   "2026-11-20"
+  ],
+  [
+   "N34",
+   ":2t",
+   300,
+   "2027-12-20"
+  ],
+  [
+   "N37",
+   ":1t",
+   700,
+   "2026-11-20"
+  ],
+  [
+   "N37",
+   ":2t",
+   300,
+   "2027-12-20"
+  ],
+  [
+   "N38",
+   ":1t",
+   700,
+   "2026-11-20"
+  ],
+  [
+   "N38",
+   ":2t",
+   300,
+   "2027-01-20"
+  ],
+  [
+   "N39",
+   ":1t",
+   700,
+   "2026-11-20"
+  ],
+  [
+   "N39",
+   ":2t",
+   300,
+   "2027-01-20"
+  ]
+ ],
+ "log": {
+  "devirsiz": {
+   "N33": [
+    [
+     "bağlı 1. taksit 500",
+     200,
+     ""
+    ],
+    [
+     "iade 500",
+     200,
+     ""
+    ]
+   ],
+   "N34": [
+    [
+     "bağlı 1. taksit 500",
+     200,
+     ""
+    ]
+   ],
+   "N38": [
+    [
+     "kart 200",
+     200,
+     ""
+    ],
+    [
+     "iade 400",
+     200,
+     ""
+    ]
+   ],
+   "N39": [
+    [
+     "iade 200",
+     200,
+     ""
+    ]
+   ],
+   "N45": [
+    [
+     "bağlı 2. taksit 300",
+     200,
+     ""
+    ],
+    [
+     "iade 600",
+     200,
+     ""
+    ]
+   ],
+   "N46": [
+    [
+     "bağlı 1. taksit 300",
+     200,
+     ""
+    ],
+    [
+     "iade 500",
+     200,
+     ""
+    ]
+   ],
+   "N47": [
+    [
+     "bağlı 2. taksit 400",
+     200,
+     ""
+    ],
+    [
+     "bağlı 1. taksit 200",
+     200,
+     ""
+    ],
+    [
+     "iade 300",
+     200,
+     ""
+    ]
+   ]
+  },
+  "devirli": {
+   "N33": [
+    [
+     "bağlı 1. taksit 500",
+     200,
+     ""
+    ],
+    [
+     "iade 500",
+     200,
+     ""
+    ]
+   ],
+   "N34": [
+    [
+     "bağlı 1. taksit 500",
+     200,
+     ""
+    ]
+   ],
+   "N38": [
+    [
+     "kart 200",
+     200,
+     ""
+    ],
+    [
+     "iade 400",
+     200,
+     ""
+    ]
+   ],
+   "N39": [
+    [
+     "iade 200",
+     200,
+     ""
+    ]
+   ],
+   "N45": [
+    [
+     "bağlı 2. taksit 300",
+     200,
+     ""
+    ],
+    [
+     "iade 600",
+     200,
+     ""
+    ]
+   ],
+   "N46": [
+    [
+     "bağlı 1. taksit 300",
+     200,
+     ""
+    ],
+    [
+     "iade 500",
+     200,
+     ""
+    ]
+   ],
+   "N47": [
+    [
+     "bağlı 2. taksit 400",
+     200,
+     ""
+    ],
+    [
+     "bağlı 1. taksit 200",
+     200,
+     ""
+    ],
+    [
+     "iade 300",
+     200,
+     ""
+    ]
+   ]
+  }
+ },
+ "fark27": {
+  "N33": {
+   "dilim": {
+    "devirsiz": [
+     1000,
+     0,
+     700,
+     0,
+     0,
+     0,
+     500,
+     1700
+    ],
+    "devirli": [
+     1000,
+     300,
+     400,
+     0,
+     0,
+     300,
+     500,
+     1700
+    ]
+   },
+   "cari": {
+    "devirsiz": [
+     1700,
+     200
+    ],
+    "devirli": [
+     1700,
+     0
+    ]
+   },
+   "kartlar": {
+    "devirsiz": {
+     "kart": {
+      "odenen": 300,
+      "kalan": 1700,
+      "taksit": [
+       "2026-11-20 1000 300 700 0 overdue",
+       "2027-12-20 1000 0 1000 0 open"
+      ]
+     }
+    },
+    "devirli": {
+     "kart": {
+      "odenen": 600,
+      "kalan": 1400,
+      "taksit": [
+       "2026-11-20 1000 600 400 0 overdue",
+       "2027-12-20 1000 0 1000 0 open"
+      ]
+     }
+    }
+   },
+   "nakit": {
+    "devirsiz": [
+     "2026-11-20 200"
+    ],
+    "devirli": []
+   },
+   "takvim": {
+    "devirsiz": [
+     "2026-11-20 200"
+    ],
+    "devirli": []
+   },
+   "geciken": {
+    "devirsiz": [
+     "20.11.2026 | N33 kart | N33 K Bagli Ikinci Gec Bagli Iade |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"
+    ],
+    "devirli": [
+     "20.11.2026 | N33 kart | N33 K Bagli Ikinci Gec Bagli Iade |  | 1. taksit | 1.000,00 TL | 600,00 TL | 400,00 TL | 46 gün gecikti"
+    ]
+   }
+  },
+  "N38": {
+   "dilim": {
+    "devirsiz": [
+     1000,
+     0,
+     900,
+     0,
+     0,
+     0,
+     800,
+     1900
+    ],
+    "devirli": [
+     1000,
+     200,
+     700,
+     0,
+     0,
+     200,
+     800,
+     1900
+    ]
+   },
+   "cari": {
+    "devirsiz": [
+     1900,
+     100
+    ],
+    "devirli": [
+     1900,
+     0
+    ]
+   },
+   "kartlar": {
+    "devirsiz": {
+     "kart": {
+      "odenen": 100,
+      "kalan": 1900,
+      "taksit": [
+       "2026-11-20 1000 100 900 0 overdue",
+       "2027-01-20 1000 0 1000 0 open"
+      ]
+     }
+    },
+    "devirli": {
+     "kart": {
+      "odenen": 300,
+      "kalan": 1700,
+      "taksit": [
+       "2026-11-20 1000 300 700 0 overdue",
+       "2027-01-20 1000 0 1000 0 open"
+      ]
+     }
+    }
+   },
+   "nakit": {
+    "devirsiz": [
+     "2026-11-20 100",
+     "2027-01-20 1000"
+    ],
+    "devirli": [
+     "2027-01-20 200",
+     "2027-01-20 900"
+    ]
+   },
+   "takvim": {
+    "devirsiz": [
+     "2026-11-20 100"
+    ],
+    "devirli": []
+   },
+   "geciken": {
+    "devirsiz": [
+     "20.11.2026 | N38 kart | N38 K Bagli Kart 200 Iade 400 |  | 1. taksit | 1.000,00 TL | 100,00 TL | 900,00 TL | 46 gün gecikti"
+    ],
+    "devirli": [
+     "20.11.2026 | N38 kart | N38 K Bagli Kart 200 Iade 400 |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"
+    ]
+   }
+  },
+  "N39": {
+   "dilim": {
+    "devirsiz": [
+     1000,
+     0,
+     900,
+     0,
+     0,
+     0,
+     1000,
+     1900
+    ],
+    "devirli": [
+     1000,
+     200,
+     700,
+     0,
+     0,
+     200,
+     1000,
+     1900
+    ]
+   },
+   "kartlar": {
+    "devirsiz": {
+     "kart": {
+      "odenen": 100,
+      "kalan": 1900,
+      "taksit": [
+       "2026-11-20 1000 100 900 0 overdue",
+       "2027-01-20 1000 0 1000 0 open"
+      ]
+     }
+    },
+    "devirli": {
+     "kart": {
+      "odenen": 300,
+      "kalan": 1700,
+      "taksit": [
+       "2026-11-20 1000 300 700 0 overdue",
+       "2027-01-20 1000 0 1000 0 open"
+      ]
+     }
+    }
+   },
+   "nakit": {
+    "devirsiz": [
+     "2027-01-20 900"
+    ],
+    "devirli": [
+     "2027-01-20 200",
+     "2027-01-20 700"
+    ]
+   },
+   "geciken": {
+    "devirsiz": [
+     "20.11.2026 | N39 kart | N39 K Bagli Yalniz Iade 200 |  | 1. taksit | 1.000,00 TL | 100,00 TL | 900,00 TL | 46 gün gecikti"
+    ],
+    "devirli": [
+     "20.11.2026 | N39 kart | N39 K Bagli Yalniz Iade 200 |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"
+    ]
+   }
+  }
+ },
+ "degismez27": {},
+ "ozet27": {
+  "devirsiz": [
+   [
+    "Vadesi Gelmemiş",
+    "7.400,00 TL"
+   ],
+   [
+    "1–30 gün",
+    "0,00 TL"
+   ],
+   [
+    "31–60 gün",
+    "5.700,00 TL"
+   ],
+   [
+    "61–90 gün",
+    "0,00 TL"
+   ],
+   [
+    "90+ gün",
+    "0,00 TL"
+   ],
+   [
+    "Toplam Gecikmiş",
+    "5.700,00 TL"
+   ],
+   [
+    "Toplam",
+    "13.100,00 TL"
+   ],
+   [
+    "Faturasız Alacak (dilimlere dahil)",
+    "0,00 TL"
+   ],
+   [
+    "Şüpheli Alacak (dilimlere dahil)",
+    "3.800,00 TL"
+   ]
+  ],
+  "devirli": [
+   [
+    "Vadesi Gelmemiş",
+    "7.400,00 TL"
+   ],
+   [
+    "1–30 gün",
+    "700,00 TL"
+   ],
+   [
+    "31–60 gün",
+    "5.000,00 TL"
+   ],
+   [
+    "61–90 gün",
+    "0,00 TL"
+   ],
+   [
+    "90+ gün",
+    "0,00 TL"
+   ],
+   [
+    "Toplam Gecikmiş",
+    "5.700,00 TL"
+   ],
+   [
+    "Toplam",
+    "13.100,00 TL"
+   ],
+   [
+    "Faturasız Alacak (dilimlere dahil)",
+    "700,00 TL"
+   ],
+   [
+    "Şüpheli Alacak (dilimlere dahil)",
+    "3.800,00 TL"
+   ]
+  ]
+ },
+ "mizan27": null,
+ "hucre27": {
+  "devirsiz": {
+   "hucre": {
+    "N33": {
+     "dilim": [
+      1000,
+      0,
+      700,
+      0,
+      0,
+      0,
+      500,
+      1700
+     ],
+     "cari": [
+      1700,
+      200
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 300,
+       "kalan": 1700,
+       "taksit": [
+        "2026-11-20 1000 300 700 0 overdue",
+        "2027-12-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 200"
+     ],
+     "nakitTam": [
+      "2026-11-20 200 plan 1. taksit (kalan)"
+     ],
+     "takvim": [
+      "2026-11-20 200"
+     ],
+     "geciken": [
+      "20.11.2026 | N33 kart | N33 K Bagli Ikinci Gec Bagli Iade |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 700
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 700
+      },
+      "balance": 1700,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 500
+      }
+     }
+    },
+    "N34": {
+     "dilim": [
+      1000,
+      0,
+      200,
+      0,
+      0,
+      0,
+      500,
+      1200
+     ],
+     "cari": [
+      1200,
+      0
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 800,
+       "kalan": 1200,
+       "taksit": [
+        "2026-11-20 1000 800 200 0 overdue",
+        "2027-12-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [],
+     "nakitTam": [],
+     "takvim": [],
+     "geciken": [
+      "20.11.2026 | N34 kart | N34 K Bagli Ikinci Gec Bagli |  | 1. taksit | 1.000,00 TL | 800,00 TL | 200,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 200
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 200
+      },
+      "balance": 1200,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 500
+      }
+     }
+    },
+    "N37": {
+     "dilim": [
+      1000,
+      0,
+      700,
+      0,
+      0,
+      0,
+      1000,
+      1700
+     ],
+     "cari": [
+      1700,
+      0
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 300,
+       "kalan": 1700,
+       "taksit": [
+        "2026-11-20 1000 300 700 0 overdue",
+        "2027-12-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [],
+     "nakitTam": [],
+     "takvim": [],
+     "geciken": [
+      "20.11.2026 | N37 kart | N37 K Bagli Ikinci Gec Islemsiz |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 700
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 700
+      },
+      "balance": 1700,
+      "last": {
+       "date": "2026-11-25",
+       "amount": 300
+      }
+     }
+    },
+    "N38": {
+     "dilim": [
+      1000,
+      0,
+      900,
+      0,
+      0,
+      0,
+      800,
+      1900
+     ],
+     "cari": [
+      1900,
+      100
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 100,
+       "kalan": 1900,
+       "taksit": [
+        "2026-11-20 1000 100 900 0 overdue",
+        "2027-01-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 100",
+      "2027-01-20 1000"
+     ],
+     "nakitTam": [
+      "2026-11-20 100 plan 1. taksit (kalan)",
+      "2027-01-20 1000 plan 2. taksit"
+     ],
+     "takvim": [
+      "2026-11-20 100"
+     ],
+     "geciken": [
+      "20.11.2026 | N38 kart | N38 K Bagli Kart 200 Iade 400 |  | 1. taksit | 1.000,00 TL | 100,00 TL | 900,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 900
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 900
+      },
+      "balance": 1900,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 200
+      }
+     }
+    },
+    "N39": {
+     "dilim": [
+      1000,
+      0,
+      900,
+      0,
+      0,
+      0,
+      1000,
+      1900
+     ],
+     "cari": [
+      1900,
+      0
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 100,
+       "kalan": 1900,
+       "taksit": [
+        "2026-11-20 1000 100 900 0 overdue",
+        "2027-01-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2027-01-20 900"
+     ],
+     "nakitTam": [
+      "2027-01-20 900 plan 2. taksit (kalan)"
+     ],
+     "takvim": [],
+     "geciken": [
+      "20.11.2026 | N39 kart | N39 K Bagli Yalniz Iade 200 |  | 1. taksit | 1.000,00 TL | 100,00 TL | 900,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 900
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 900
+      },
+      "balance": 1900,
+      "last": {
+       "date": "2026-11-25",
+       "amount": 300
+      }
+     }
+    },
+    "N45": {
+     "dilim": [
+      800,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      0,
+      1800
+     ],
+     "cari": [
+      1800,
+      1000
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 200,
+       "kalan": 1800,
+       "taksit": [
+        "2026-11-20 1000 0 1000 0 overdue",
+        "2027-01-20 1000 200 800 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 1000",
+      "2027-01-20 800"
+     ],
+     "nakitTam": [
+      "2026-11-20 1000 plan 1. taksit",
+      "2027-01-20 800 plan 2. taksit (kalan)"
+     ],
+     "takvim": [
+      "2026-11-20 1000"
+     ],
+     "geciken": [
+      "20.11.2026 | N45 kart | N45 Supheliz Kart Bagli Iade Fazla |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 1000
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 1000
+      },
+      "balance": 1800,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 300
+      }
+     }
+    },
+    "N46": {
+     "dilim": [
+      1000,
+      0,
+      700,
+      0,
+      0,
+      0,
+      0,
+      1700
+     ],
+     "cari": [
+      1700,
+      700
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 300,
+       "kalan": 1700,
+       "taksit": [
+        "2026-11-20 1000 300 700 0 overdue",
+        "2027-01-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 700",
+      "2027-01-20 1000"
+     ],
+     "nakitTam": [
+      "2026-11-20 700 plan 1. taksit (kalan)",
+      "2027-01-20 1000 plan 2. taksit"
+     ],
+     "takvim": [
+      "2026-11-20 700"
+     ],
+     "geciken": [
+      "20.11.2026 | N46 kart | N46 Supheliz Kart Bagli Birinci Iade |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 700
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 700
+      },
+      "balance": 1700,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 300
+      }
+     }
+    },
+    "N47": {
+     "dilim": [
+      600,
+      0,
+      600,
+      0,
+      0,
+      0,
+      0,
+      1200
+     ],
+     "cari": [
+      1200,
+      600
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 800,
+       "kalan": 1200,
+       "taksit": [
+        "2026-11-20 1000 400 600 0 overdue",
+        "2027-01-20 1000 400 600 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 600",
+      "2027-01-20 600"
+     ],
+     "nakitTam": [
+      "2026-11-20 600 plan 1. taksit (kalan)",
+      "2027-01-20 600 plan 2. taksit (kalan)"
+     ],
+     "takvim": [
+      "2026-11-20 600"
+     ],
+     "geciken": [
+      "20.11.2026 | N47 kart | N47 Supheliz Kart Iki Bagli Iade |  | 1. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 600
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 600
+      },
+      "balance": 1200,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 200
+      }
+     }
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "7.400,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "5.700,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "0,00 TL"
+    ],
+    [
+     "90+ gün",
+     "0,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "5.700,00 TL"
+    ],
+    [
+     "Toplam",
+     "13.100,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "3.800,00 TL"
+    ]
+   ],
+   "mizan": {
+    "120": 9300,
+    "128": 3800,
+    "129": null
+   }
+  },
+  "devirli": {
+   "hucre": {
+    "N33": {
+     "dilim": [
+      1000,
+      300,
+      400,
+      0,
+      0,
+      300,
+      500,
+      1700
+     ],
+     "cari": [
+      1700,
+      0
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 600,
+       "kalan": 1400,
+       "taksit": [
+        "2026-11-20 1000 600 400 0 overdue",
+        "2027-12-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [],
+     "nakitTam": [],
+     "takvim": [],
+     "geciken": [
+      "20.11.2026 | N33 kart | N33 K Bagli Ikinci Gec Bagli Iade |  | 1. taksit | 1.000,00 TL | 600,00 TL | 400,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 700
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 700
+      },
+      "balance": 1700,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 500
+      }
+     }
+    },
+    "N34": {
+     "dilim": [
+      1000,
+      0,
+      200,
+      0,
+      0,
+      0,
+      500,
+      1200
+     ],
+     "cari": [
+      1200,
+      0
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 800,
+       "kalan": 1200,
+       "taksit": [
+        "2026-11-20 1000 800 200 0 overdue",
+        "2027-12-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [],
+     "nakitTam": [],
+     "takvim": [],
+     "geciken": [
+      "20.11.2026 | N34 kart | N34 K Bagli Ikinci Gec Bagli |  | 1. taksit | 1.000,00 TL | 800,00 TL | 200,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 200
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 200
+      },
+      "balance": 1200,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 500
+      }
+     }
+    },
+    "N37": {
+     "dilim": [
+      1000,
+      0,
+      700,
+      0,
+      0,
+      0,
+      1000,
+      1700
+     ],
+     "cari": [
+      1700,
+      0
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 300,
+       "kalan": 1700,
+       "taksit": [
+        "2026-11-20 1000 300 700 0 overdue",
+        "2027-12-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [],
+     "nakitTam": [],
+     "takvim": [],
+     "geciken": [
+      "20.11.2026 | N37 kart | N37 K Bagli Ikinci Gec Islemsiz |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 700
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 700
+      },
+      "balance": 1700,
+      "last": {
+       "date": "2027-01-01",
+       "amount": 0
+      }
+     }
+    },
+    "N38": {
+     "dilim": [
+      1000,
+      200,
+      700,
+      0,
+      0,
+      200,
+      800,
+      1900
+     ],
+     "cari": [
+      1900,
+      0
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 300,
+       "kalan": 1700,
+       "taksit": [
+        "2026-11-20 1000 300 700 0 overdue",
+        "2027-01-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2027-01-20 200",
+      "2027-01-20 900"
+     ],
+     "nakitTam": [
+      "2027-01-20 200 unbilled Faturasız Cari Alacağı",
+      "2027-01-20 900 plan 2. taksit (kalan)"
+     ],
+     "takvim": [],
+     "geciken": [
+      "20.11.2026 | N38 kart | N38 K Bagli Kart 200 Iade 400 |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 900
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 900
+      },
+      "balance": 1900,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 200
+      }
+     }
+    },
+    "N39": {
+     "dilim": [
+      1000,
+      200,
+      700,
+      0,
+      0,
+      200,
+      1000,
+      1900
+     ],
+     "cari": [
+      1900,
+      0
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 300,
+       "kalan": 1700,
+       "taksit": [
+        "2026-11-20 1000 300 700 0 overdue",
+        "2027-01-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2027-01-20 200",
+      "2027-01-20 700"
+     ],
+     "nakitTam": [
+      "2027-01-20 200 unbilled Faturasız Cari Alacağı",
+      "2027-01-20 700 plan 2. taksit (kalan)"
+     ],
+     "takvim": [],
+     "geciken": [
+      "20.11.2026 | N39 kart | N39 K Bagli Yalniz Iade 200 |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 900
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 900
+      },
+      "balance": 1900,
+      "last": {
+       "date": "2027-01-01",
+       "amount": 0
+      }
+     }
+    },
+    "N45": {
+     "dilim": [
+      800,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      0,
+      1800
+     ],
+     "cari": [
+      1800,
+      1000
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 200,
+       "kalan": 1800,
+       "taksit": [
+        "2026-11-20 1000 0 1000 0 overdue",
+        "2027-01-20 1000 200 800 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 1000",
+      "2027-01-20 800"
+     ],
+     "nakitTam": [
+      "2026-11-20 1000 plan 1. taksit",
+      "2027-01-20 800 plan 2. taksit (kalan)"
+     ],
+     "takvim": [
+      "2026-11-20 1000"
+     ],
+     "geciken": [
+      "20.11.2026 | N45 kart | N45 Supheliz Kart Bagli Iade Fazla |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 1000
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 1000
+      },
+      "balance": 1800,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 300
+      }
+     }
+    },
+    "N46": {
+     "dilim": [
+      1000,
+      0,
+      700,
+      0,
+      0,
+      0,
+      0,
+      1700
+     ],
+     "cari": [
+      1700,
+      700
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 300,
+       "kalan": 1700,
+       "taksit": [
+        "2026-11-20 1000 300 700 0 overdue",
+        "2027-01-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 700",
+      "2027-01-20 1000"
+     ],
+     "nakitTam": [
+      "2026-11-20 700 plan 1. taksit (kalan)",
+      "2027-01-20 1000 plan 2. taksit"
+     ],
+     "takvim": [
+      "2026-11-20 700"
+     ],
+     "geciken": [
+      "20.11.2026 | N46 kart | N46 Supheliz Kart Bagli Birinci Iade |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 700
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 700
+      },
+      "balance": 1700,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 300
+      }
+     }
+    },
+    "N47": {
+     "dilim": [
+      600,
+      0,
+      600,
+      0,
+      0,
+      0,
+      0,
+      1200
+     ],
+     "cari": [
+      1200,
+      600
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 800,
+       "kalan": 1200,
+       "taksit": [
+        "2026-11-20 1000 400 600 0 overdue",
+        "2027-01-20 1000 400 600 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 600",
+      "2027-01-20 600"
+     ],
+     "nakitTam": [
+      "2026-11-20 600 plan 1. taksit (kalan)",
+      "2027-01-20 600 plan 2. taksit (kalan)"
+     ],
+     "takvim": [
+      "2026-11-20 600"
+     ],
+     "geciken": [
+      "20.11.2026 | N47 kart | N47 Supheliz Kart Iki Bagli Iade |  | 1. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 600
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 600
+      },
+      "balance": 1200,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 200
+      }
+     }
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "7.400,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "700,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "5.000,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "0,00 TL"
+    ],
+    [
+     "90+ gün",
+     "0,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "5.700,00 TL"
+    ],
+    [
+     "Toplam",
+     "13.100,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "700,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "3.800,00 TL"
+    ]
+   ],
+   "mizan": {
+    "120": 9300,
+    "128": 3800,
+    "129": null
+   }
+  }
+ },
+ "devir2": {
+  "durum": "done",
+  "durdurur": [],
+  "uyarir": [
+   "Aralık 2027 KDV Mahsup Fişi yapılmamış. Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2027 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez. Yapılacaklar: (1) Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur ile Aralık mahsubunu yapın. (2) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. Gidilecek yer: Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur.",
+   "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir. Devir sırasında öbür kullanıcıların bağlantısı kesilir. Yapılacak: Devirden önce öbür kullanıcılara haber verin. Gidilecek yer: Yönetim › Yıl Sonu Devri.",
+   "Son işlem tarihinin üzerinden 5 gün geçti. Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir. Yapılacak: Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin. Gidilecek yer: Faturalar."
+  ],
+  "nedenler": null
+ },
+ "parca2": [
+  [
+   "N33",
+   "kalem-line:devir-2026-supheli:2t",
+   200,
+   "2027-12-20"
+  ],
+  [
+   "N33",
+   "supheli:1t",
+   400,
+   "2026-11-20"
+  ],
+  [
+   "N33",
+   "supheli:2t",
+   100,
+   "2027-12-20"
+  ],
+  [
+   "N34",
+   "supheli:1t",
+   200,
+   "2026-11-20"
+  ],
+  [
+   "N34",
+   "supheli:2t",
+   300,
+   "2027-12-20"
+  ],
+  [
+   "N37",
+   "supheli:1t",
+   700,
+   "2026-11-20"
+  ],
+  [
+   "N37",
+   "supheli:2t",
+   300,
+   "2027-12-20"
+  ],
+  [
+   "N38",
+   "kalem-line:devir-2026-supheli:2t",
+   200,
+   "2027-01-20"
+  ],
+  [
+   "N38",
+   "supheli:1t",
+   700,
+   "2026-11-20"
+  ],
+  [
+   "N38",
+   "supheli:2t",
+   100,
+   "2027-01-20"
+  ],
+  [
+   "N39",
+   "supheli:1t",
+   700,
+   "2026-11-20"
+  ],
+  [
+   "N39",
+   "supheli:2t",
+   300,
+   "2027-01-20"
+  ]
+ ],
+ "fark28": {
+  "N33": {
+   "dilim": {
+    "hic": [
+     0,
+     1000,
+     0,
+     0,
+     700,
+     0,
+     500,
+     1700
+    ],
+    "iki": [
+     0,
+     1100,
+     0,
+     0,
+     600,
+     200,
+     500,
+     1700
+    ]
+   },
+   "nakit": {
+    "hic": [
+     "2026-11-20 200",
+     "2027-12-20 1000"
+    ],
+    "iki": [
+     "2027-12-20 1000",
+     "2027-12-20 200"
+    ]
+   },
+   "takvim": {
+    "hic": [
+     "2026-11-20 200",
+     "2027-12-20 1000"
+    ],
+    "iki": [
+     "2027-12-20 1000",
+     "2027-12-20 200"
+    ]
+   }
+  },
+  "N38": {
+   "dilim": {
+    "hic": [
+     0,
+     0,
+     0,
+     0,
+     1900,
+     0,
+     800,
+     1900
+    ],
+    "iki": [
+     0,
+     0,
+     0,
+     0,
+     1900,
+     200,
+     800,
+     1900
+    ]
+   },
+   "nakit": {
+    "hic": [
+     "2026-11-20 100",
+     "2027-01-20 1000"
+    ],
+    "iki": [
+     "2027-01-20 200",
+     "2027-01-20 900"
+    ]
+   },
+   "takvim": {
+    "hic": [
+     "2026-11-20 100",
+     "2027-01-20 1000"
+    ],
+    "iki": [
+     "2027-01-20 200",
+     "2027-01-20 900"
+    ]
+   }
+  },
+  "N39": {
+   "dilim": {
+    "hic": [
+     0,
+     0,
+     0,
+     0,
+     1900,
+     0,
+     1000,
+     1900
+    ],
+    "iki": [
+     0,
+     200,
+     0,
+     0,
+     1700,
+     200,
+     1000,
+     1900
+    ]
+   }
+  },
+  "N45": {
+   "nakit": {
+    "hic": [
+     "2026-11-20 1000",
+     "2027-01-20 800"
+    ],
+    "iki": [
+     "2026-11-20 800",
+     "2027-01-20 1000"
+    ]
+   },
+   "takvim": {
+    "hic": [
+     "2026-11-20 1000",
+     "2027-01-20 800"
+    ],
+    "iki": [
+     "2026-11-20 800",
+     "2027-01-20 1000"
+    ]
+   }
+  },
+  "N47": {
+   "nakit": {
+    "hic": [
+     "2026-11-20 600",
+     "2027-01-20 600"
+    ],
+    "iki": [
+     "2026-11-20 200",
+     "2027-01-20 1000"
+    ]
+   },
+   "takvim": {
+    "hic": [
+     "2026-11-20 600",
+     "2027-01-20 600"
+    ],
+    "iki": [
+     "2026-11-20 200",
+     "2027-01-20 1000"
+    ]
+   }
+  }
+ },
+ "ozet28": {
+  "hic": [
+   [
+    "Vadesi Gelmemiş",
+    "0,00 TL"
+   ],
+   [
+    "1–30 gün",
+    "3.000,00 TL"
+   ],
+   [
+    "31–60 gün",
+    "0,00 TL"
+   ],
+   [
+    "61–90 gün",
+    "0,00 TL"
+   ],
+   [
+    "90+ gün",
+    "10.100,00 TL"
+   ],
+   [
+    "Toplam Gecikmiş",
+    "13.100,00 TL"
+   ],
+   [
+    "Toplam",
+    "13.100,00 TL"
+   ],
+   [
+    "Faturasız Alacak (dilimlere dahil)",
+    "0,00 TL"
+   ],
+   [
+    "Şüpheli Alacak (dilimlere dahil)",
+    "3.800,00 TL"
+   ]
+  ],
+  "iki": [
+   [
+    "Vadesi Gelmemiş",
+    "0,00 TL"
+   ],
+   [
+    "1–30 gün",
+    "3.300,00 TL"
+   ],
+   [
+    "31–60 gün",
+    "0,00 TL"
+   ],
+   [
+    "61–90 gün",
+    "0,00 TL"
+   ],
+   [
+    "90+ gün",
+    "9.800,00 TL"
+   ],
+   [
+    "Toplam Gecikmiş",
+    "13.100,00 TL"
+   ],
+   [
+    "Toplam",
+    "13.100,00 TL"
+   ],
+   [
+    "Faturasız Alacak (dilimlere dahil)",
+    "600,00 TL"
+   ],
+   [
+    "Şüpheli Alacak (dilimlere dahil)",
+    "3.800,00 TL"
+   ]
+  ]
+ },
+ "mizan28": "aynı",
+ "hucre28": {
+  "N33": {
+   "hic": [
+    [
+     0,
+     1000,
+     0,
+     0,
+     700,
+     0,
+     500,
+     1700
+    ],
+    [
+     1700,
+     1200
+    ]
+   ],
+   "iki": [
+    [
+     0,
+     1100,
+     0,
+     0,
+     600,
+     200,
+     500,
+     1700
+    ],
+    [
+     1700,
+     1200
+    ]
+   ]
+  },
+  "N34": {
+   "hic": [
+    [
+     0,
+     1000,
+     0,
+     0,
+     200,
+     0,
+     500,
+     1200
+    ],
+    [
+     1200,
+     700
+    ]
+   ],
+   "iki": [
+    [
+     0,
+     1000,
+     0,
+     0,
+     200,
+     0,
+     500,
+     1200
+    ],
+    [
+     1200,
+     700
+    ]
+   ]
+  },
+  "N37": {
+   "hic": [
+    [
+     0,
+     1000,
+     0,
+     0,
+     700,
+     0,
+     1000,
+     1700
+    ],
+    [
+     1700,
+     700
+    ]
+   ],
+   "iki": [
+    [
+     0,
+     1000,
+     0,
+     0,
+     700,
+     0,
+     1000,
+     1700
+    ],
+    [
+     1700,
+     700
+    ]
+   ]
+  },
+  "N38": {
+   "hic": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1900,
+     0,
+     800,
+     1900
+    ],
+    [
+     1900,
+     1100
+    ]
+   ],
+   "iki": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1900,
+     200,
+     800,
+     1900
+    ],
+    [
+     1900,
+     1100
+    ]
+   ]
+  },
+  "N39": {
+   "hic": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1900,
+     0,
+     1000,
+     1900
+    ],
+    [
+     1900,
+     900
+    ]
+   ],
+   "iki": [
+    [
+     0,
+     200,
+     0,
+     0,
+     1700,
+     200,
+     1000,
+     1900
+    ],
+    [
+     1900,
+     900
+    ]
+   ]
+  },
+  "N45": {
+   "hic": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1800,
+     0,
+     0,
+     1800
+    ],
+    [
+     1800,
+     1800
+    ]
+   ],
+   "iki": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1800,
+     0,
+     0,
+     1800
+    ],
+    [
+     1800,
+     1800
+    ]
+   ]
+  },
+  "N46": {
+   "hic": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1700,
+     0,
+     0,
+     1700
+    ],
+    [
+     1700,
+     1700
+    ]
+   ],
+   "iki": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1700,
+     0,
+     0,
+     1700
+    ],
+    [
+     1700,
+     1700
+    ]
+   ]
+  },
+  "N47": {
+   "hic": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1200,
+     0,
+     0,
+     1200
+    ],
+    [
+     1200,
+     1200
+    ]
+   ],
+   "iki": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1200,
+     0,
+     0,
+     1200
+    ],
+    [
+     1200,
+     1200
+    ]
+   ]
+  }
+ }
+}
