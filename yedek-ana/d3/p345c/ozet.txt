@@ -1,0 +1,16 @@
+00:33:05 yeni UTC çıkış 0 · # tests 23 # pass 23 # fail 0 # cancelled 0 # skipped 0 
+00:33:32 eski UTC çıkış 1 · # tests 23 # pass 19 # fail 4 # cancelled 0 # skipped 0 
+00:33:38 dk-betik yeni UTC çıkış 0
+00:33:43 dk-betik eski UTC çıkış 0
+00:34:08 yeni Europe/Istanbul çıkış 0 · # tests 23 # pass 23 # fail 0 # cancelled 0 # skipped 0 
+00:34:33 eski Europe/Istanbul çıkış 1 · # tests 23 # pass 19 # fail 4 # cancelled 0 # skipped 0 
+00:34:37 dk-betik yeni Europe/Istanbul çıkış 0
+00:34:41 dk-betik eski Europe/Istanbul çıkış 0
+komşu dosya sayısı: 530 (ders 60 kümesi 191 + içe aktaran / ekran taraması)
+00:57:46 komsu1 Europe/Istanbul çıkış 0 · # tests 1824 # pass 1824 # fail 0 # cancelled 0 # skipped 0 
+01:20:13 komsu2 Europe/Istanbul çıkış 0 · # tests 1788 # pass 1788 # fail 0 # cancelled 0 # skipped 0 
+01:40:46 komsu3 Europe/Istanbul çıkış 0 · # tests 1830 # pass 1830 # fail 0 # cancelled 0 # skipped 0 
+02:11:45 komsuA UTC çıkış 0 · # tests 1621 # pass 1621 # fail 0 # cancelled 0 # skipped 0 
+02:12:28 senaryo-supheli-230 Europe/Istanbul çıkış 0 ·   ✓ sayfa hatası yok  ✓ senaryo-supheli-230: 67 geçti, 0 kaldı 
+02:12:58 senaryo-d5t3-b5-252 Europe/Istanbul çıkış 0 ·   ✓ C sayfa hatası yok ()  senaryo-d5t3-b5: 28 denetim geçti, 0 başarısız 
+02:13:39 d5-devir-252 IST çıkış 0 ·   ✓ sayfa hatası yok ()  senaryo-d5-devir-252: 76 denetim geçti, 0 başarısız 
