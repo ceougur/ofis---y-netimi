@@ -1,5 +1,6 @@
 ANA YANIT HAZIR: kod 11d8965f2 (bu turun son kod değişikliği; sonrası yalnız test ve rapor), test son hâli 22401d5f4 — matris İKİ TZ 17 / 17 yeşil, test/devir-p4a-yaslandirma-253.test.mjs İKİ TZ 30 / 30, değişen alan (384 dosya) İKİ TZ yeşil, 20 mutantın 20'si öldü. Üç YÜKSEK kapandı; ÖNCEDEN VAR iki sınıf BİLİNEN FARK olarak testte iddia edildi (BAŞ MİMAR KARARI GEREKİYOR).
-SÜREN KOŞU: değişen alan testleri Europe/Istanbul p03–p05 + beş kaynak tarayıcı (iki TZ), ardından son kanıt koşuları (matris yeni / t253-p345d / t253-p345c, iki TZ, test 22401d5f4) — 11:35 UTC başladı; /root/destek-ortam/p345e/kanit/kos-alan-zincir.out ve kos2.out.
+SÜREN KOŞU: yok — bütün koşular bitti (12:06 UTC). Temizlik: kendi dört kopyam (v252, eski-p345d, eski-p345c, mut) `git worktree remove --force` ile kaldırıldı, /root/destek-ortam/p345e/tmp silindi; ham çıktılar /root/destek-ortam/p345e/{kanit, dokum, alan, dk, arac} altında kaldı (34 MB; kanıt olanlar depoda).
+Ortam (rapor anı, 12:2x UTC): yük 0,06 / 4 çekirdek, bellek boş 13 GB, disk boş 33 GB.
 
 # 2.5.3 P345e — rapor (son)
 
@@ -51,7 +52,7 @@ Yasak dosyalara (apply.mjs, period.mjs, kurallar.mjs, vat-carry.mjs, routes/invo
 | WhatsApp son tahsilat, hiç ödemesi olmayan cari (9 hücre) | kapatılmadı (alan dışı dosya) | farklar(): SON_TAHSILAT_BILINEN — açık iddia | BAŞ MİMAR KARARI GEREKİYOR (2) |
 | dk-p345d DÜŞÜK (Devir Raporu kalem satırı) ve kilitli dönemde taksit silme | — | — | SONRAKİ SÜRÜME (görev metni) |
 
-## 4. Matris (kalıcı test `test/devir-p345e-matris-253.test.mjs`, 17 test / 4 bölüm; tek TZ ≈ 27 sn — bölünmedi)
+## 4. Matris (kalıcı test `test/devir-p345e-matris-253.test.mjs`, 17 test / 4 bölüm; tek TZ ≈ 25 sn — bölünmedi)
 
 - Ana: 67 hücre (M01–M73; M29, M39, M58, M59, M68, M69 kullanılmadı), satır = 2026 durumu r1–r10, sütun = 2027 işlemi; hücre listesi testin başında tablo. Her hücre ayrı cari; aynı veri iki dosyada
   (devirsiz + Dönem Kilidi K; devirli = programın kendi devri), aynı işlemler aynı günlerle programın API'sinden (her yanıt kodu okunur). Karşılaştırılan: Alacak Yaşlandırma satırı ve rapor toplamları;
@@ -70,7 +71,30 @@ Yasak dosyalara (apply.mjs, period.mjs, kurallar.mjs, vat-carry.mjs, routes/invo
 
 ## 5. Eski kodda kırmızı NEDENİ ve yeni kodda yeşil (iki TZ)
 
-ESKI_KIRMIZI_TABLOSU
+| Bölüm · test | t253-p345d (taban) — kırmızı NEDENİ (ham çıktıdan) | Yeni kod UTC / Europe/Istanbul |
+|---|---|---|
+| Ana · yanıt kodları (ders 3) | yeşil (işlemler iki dosyada kabul) | yeşil / yeşil |
+| Ana · ELLE Y1 / Y9 / K1 / Y3 | KIRMIZI — M08 devirli [600 · 400 · 1.000 · …] (beklenen [1.000 · 0 · 1.000 · …]; hayalet 'Faturasız' 400) | yeşil / yeşil |
+| Ana · Tutar = Ödenen + Kalan | KIRMIZI — 'devirli M08 kart 2026-11-20: tutar 1000 ≠ ödenen + kalan 1400', M09 1.200 … | yeşil / yeşil |
+| Ana · her hücre | KIRMIZI — 'M08 yaşlandırma: devirsiz [1000,0,1000,0,0,0,600,2000] · devirli [600,400,1000,0,0,400,600,2000]', Taksit Kartları … | yeşil / yeşil |
+| Ana · rapor toplamları + Mizan | KIRMIZI — Vadesi Gelmemiş 51.300 ≠ 56.000, 1–30 9.500 ≠ 6.100 … (Mizan aynı) | yeşil / yeşil |
+| 2028 · ikinci devir durmaz, ön denetim boş | yeşil | yeşil / yeşil |
+| 2028 · alt küme (11 hücre) | KIRMIZI — M17 iki [0,400,0,0,1300,400,…] ≠ hiç [0,0,0,0,1700,0,…]; M43 'Faturasız' 400 … | yeşil / yeşil |
+| 2028 · bütün hücreler + rapor toplamları (bu tur eklendi) | KIRMIZI — 25 cari (M07 'Faturasız' 400, M10 400 …), rapor 'Faturasız' 11.700 ≠ 2.500 | yeşil / yeşil |
+| 2028 · ELLE M73 | KIRMIZI — '31–60 Gün' 600 (1.000 beklenir), '90+' 400 | yeşil / yeşil |
+| BİLİNEN · kabul, yanıt kodu, Tutar = Ödenen + Kalan | yeşil | yeşil / yeşil |
+| BİLİNEN · AYNI kalanlar | KIRMIZI — rapor 'Faturasız' 800 ≠ 0 (M74 500 + M75 300) | yeşil / yeşil |
+| BİLİNEN · sayılar | KIRMIZI — M74 devirli [0,500,2000,500,0,500,…] (bu kodun sayısı [0,0,2500,500,0,0,…]) | yeşil / yeşil |
+| BİLİNEN · ikinci devir | KIRMIZI — 2028 M74 iki [0,500,0,0,2500,500,…] ≠ hiç | yeşil / yeşil |
+| 2.5.2 · ön koşul (v2.5.2, EKSİZ) | yeşil | yeşil / yeşil |
+| 2.5.2 · genel defter B 128 / A 519 (bu tur eklendi) | yeşil — genel defter bu turda değişmedi; bekçi (dişi: MUT-18 kırmızı) | yeşil / yeşil |
+| 2.5.2 · 2027 ekranları | yeşil | yeşil / yeşil |
+| 2.5.2 · ikinci devir `:1f`, 2028 'Faturasız' 3.500 | KIRMIZI — `:1k` (`:1f` beklenir), 2028 'Faturasız' 1.200 | yeşil / yeşil |
+
+Toplam (kanıt p345e-kos, -son koşuları; test 22401d5f4 ile aynı içerik d7a10273e'de): yeni kod 17 / 17 UTC (25,4 sn) ve Europe/Istanbul (23,5 sn); taban t253-p345d 6 geçti / 11 KIRMIZI (iki TZ aynı);
+t253-p345c 10 geçti / 7 KIRMIZI (ELLE, her hücre, toplamlar, alt küme, bütün hücreler 2028, ELLE M73, BİLİNEN sayılar — Tutar = Ödenen + Kalan ve `:1f` p345c'de yeşil → o ikisi p345d ile gelen GERİLEME).
+Bu tur eklenen ve tabanda YEŞİL kalan iddialar (değişmeyen davranışın bekçisi; dişleri mutantla): M48 / M49 alt kümede (MUT-16), genel defter (MUT-18), WhatsApp son tahsilat BİLİNEN FARK (fark
+değişirse kırmızı).
 
 Taban (t253-p345d) kırmızı ayrıntısı (UTC; devirsiz → taban devirli): üç bulgunun hücreleri girdi §1b'nin sayılarıyla: M08 / M12 [1.000 · 0 · 1.000 · 0 · 0 · 0 · 600 · 2.000] → [600 · 400 · 1.000 · 0 · 0 · **400** · …],
 kart 0 / 2.000 → 400 / 1.600; M34 'Faturasız' **500**; M17 'Faturasız' **100**, kart 300 / 1.700 → 400 / 1.600; 2.5.2 `:1k`, 2028 'Faturasız' **1.200**. Öbürleri: M09 [1.000 · 0 · 600 · … · 400 · 1.600] → [800 · 200 · 600 · … · 200 · …];
@@ -85,7 +109,15 @@ M43 (2028), M56 (Tutar ≠), M57 (yaşlandırma), M62 (Tutar ≠, yaşlandırma)
 
 ## 6. Kabul koşullarının sayıları
 
-KABUL_SAYILARI
+- Taban beklenen nedenle kırmızı (ders 7 / 38): Y1 / K1 'Faturasız' 400, Y9 500, Y3 100; E1–E3 `:1k` ve 2028 'Faturasız' 1.200 — EVET, iki TZ (bölüm 5). t253-p345c sınıflaması bölüm 5'te.
+- Yeni kodda matrisin TAMAMI iki TZ: 17 / 17 UTC, 17 / 17 Europe/Istanbul; 0 başarısız / iptal / atlanan.
+- test/devir-p4a-yaslandirma-253.test.mjs (bütün bölümler): 30 / 30 UTC, 30 / 30 Europe/Istanbul (5607e6663; kod aynı).
+- Değişen alan (384 dosya; 6 parça, her biri ≤ 3 dk): UTC 4.084 / 4.084, Europe/Istanbul 4.086 / 4.086 (fark: Istanbul p04 matrisin son hâlini koştu — iki test fazla); 0 başarısız / iptal / atlanan.
+  Beş kaynak tarayıcı (ders 58): 78 / 78 iki TZ. Not: koşu sürerken matris dosyası düzenlendi — UTC p02 / p03 / p05 ve Istanbul p00 'kirli 1' (yalnız o dosya); matrisin son hâlinin kanıtı -son koşuları.
+- ÖNCEDEN VAR: kapandı M16 / M18 / M19 (taksit silme) / M27 / M28 / M45 / M53; kapanmadı M74 / M75 ve WhatsApp son tahsilat (9 hücre) → testte açık BİLİNEN FARK, bölüm 12.
+- Mutantlar: 20 (görev ≥ 8) — 20'si de öldü (MUT-17 mevcut test/devir-d4a9-kg17.test.mjs'te; matriste bakiyede eşdeğer); önce yaşayan üçü (MUT-03a, MUT-16, MUT-18) yeni hücre / iddiayla öldü.
+- Kilit (senaryo-9): Dönem Kilidi altında tahsilat düzenleme / silme reddi eski = yeni, iki TZ.
+- DEVİRSİZ DEĞİŞMEZ: iki TZ (bölüm 13). HIZ: bölüm 13 (ölçüm ana oturumda).
 
 ## 7. BİLİNEN FARK — M74 / M75 (ÖNCEDEN VAR; testte açık adıyla; BAŞ MİMAR KARARI GEREKİYOR (1))
 
@@ -199,7 +231,7 @@ Test sürümleri: MUT-01–15 3cd418ac2'nin testiyle ('son' koşusu, 15 / 15 öl
 
 ## 13. Öbür kanıtlar
 
-- DEVİRSİZ DEĞİŞMEZ: DEVIRSIZ_SATIRI
+- DEVİRSİZ DEĞİŞMEZ: aynı matris dosyasının (22401d5f4) yeni ve taban koşularının dökümleriyle, İKİ TZ: 2027 devirsiz 67 hücre, özet, Mizan, işlem yanıtları AYNI; 2028 hiç devredilmemiş 67 hücre, özet, Mizan AYNI; devirli Mizan taban ↔ yeni AYNI (120 66.800 / 128 52.200 / 129 yok) (kanıt p345e-devirsiz).
 - Kilit (senaryo-9; dar kontrolün betiği): Dönem Kilidi altında tahsilat düzenleme / silme reddi eski = yeni, iki TZ (kanıt p345e-kilit).
 - dk-p345d senaryoları (1, 4, 5, 6, 7, 8, 10, 11, 12, p1-taksit-kenar; UTC): yeni kodda izinli sınıf dışında devirli ≠ devirsiz YOK; tabandaki farklar (senaryo-6 / 8 / 10 / 11: Y1, Y3, Y6, Y9, K1 cari / Nakit Akış /
   takvim / özet) kapandı; senaryo-4 (ikinci devir ön izlemesi), senaryo-7 (Yenile / Geri Al, Devir Raporu), p1-taksit-kenar yeni = eski (kimlik ve sıra dışında) (kanıt p345e-dk).
@@ -221,7 +253,7 @@ Yok — Mizan / muhasebe fişi değişmedi; para kuralı değiştirilmedi. (Böl
 
 ## 17. DOĞRULANMADI
 - Kartlar arası kayma (C) ve M74 / M75 dışında aynı sınıfın başka biçimleri (üç ve daha çok devir kartı).
-- dk senaryoları ve DEVİRSİZ DEĞİŞMEZ'in hücre hücre dökümü DEVIRSIZ_TZ_NOTU; matris iki TZ.
+- dk-p345d senaryoları yalnız UTC'de koşuldu (DEVİRSİZ DEĞİŞMEZ ve matris iki TZ).
 - K öncesi son ödemesi olan caride WhatsApp {Son Ödeme} (matriste yok).
 - Obligation-input'un eksiz biçimi mutantla ayrıştırılmadı (2.5.2 bölümünün 2027 sayılarıyla tutuluyor).
 
@@ -239,7 +271,25 @@ raporlarda devir yapılmamış gibi görünür."
 
 ## 21. Commit listesi ve yedek dalı
 
-COMMIT_LISTESI
+Taban 18d883ebd (t253-p345d). Commit'ler (UTC saatiyle, eskiden yeniye):
+
+- `1d9e07428` 07:10 — P345e: işlem matrisi (devirli = devirsiz) + YÜKSEK-3 (eksiz satır faturasız) + YÜKSEK-1 (iade bağlı payı geri alır) — ara
+- `08337c67d` 10:45 — P345e: YÜKSEK-2 — parça kartın GÜNCEL taksitlerine eşlenir (kendi kalemi, artan en yeni boş paya, yerleşmeyen eşlenmez); taksit başına kapanış payı; iade kuralı açılışlı her devir kartında
+- `f60d6cc44` 10:46 — P345e: rapor taslağı — ANA YANIT HAZIR (08337c67d), taban kırmızı tablosu ve sınıflama
+- `11d8965f2` 10:58 — P345e: ikinci devirde kalem payı parçasının şüphesiz kalanı kalem okunur (Alacak Yaşlandırma) + matris M73 (vade ↔ açıklama günü ayrışır)
+- `ead0d569a` 10:59 — P345e: rapor taslağı — ikinci devir kalem payı kalanı (M43 / M45 / M73), iki TZ sonuç
+- `3cd418ac2` 11:27 — P345e: matris — BİLİNEN FARK bölümü (M74 / M75: iki devir kartı, devirden sonra kart B'nin vadesi kart A'nın önüne; ÖNCEDEN VAR, BAŞ MİMAR KARARI GEREKİYOR)
+- `5607e6663` 11:28 — P345e: rapor taslağı — BİLİNEN FARK M74 / M75 (sayılar dört sürümde), ANA YANIT HAZIR 3cd418ac2
+- `dccac94f5` 11:39 — P345e: rapor taslağı — SÜREN KOŞU (kanıt + değişen alan zinciri), mutantlar bitti
+- `3de1ae2c7` 11:46 — P345e: matris — ikinci devir alt kümesine önceki devrin `:<n>f` parçası (M48 / M49; yaşayan mutant MUT-16 ölür)
+- `ce0e3ee6b` 11:50 — P345e: matris — WhatsApp son tahsilatı: hiç tahsilatı olmayan caride fark BİLİNEN FARK olarak açıkça iddia edilir (ÖNCEDEN VAR; sessiz atlama yok, ders 34)
+- `3392da74a` 11:53 — P345e: matris — 2.5.2 dosyası: genel defter eksiz şüpheli satırını da şüpheli okur (açılış B 128 / A 519, KG-17 A; üç biçimin eksizi — yaşayan mutant MUT-18 ölür)
+- `22401d5f4` 11:56 — P345e: matris — ikinci devir: BÜTÜN hücreler ve rapor toplamları 2028'de iki kez = hiç (alt küme ayrıca)
+- `d7a10273e` 11:59 — P345e: rapor — son biçim (bölümler; koşu sonuçları gelince doldurulur)
+- `54f1798f6` 12:07 — Kanıt: P345e — matris son koşuları (yeni / t253-p345d / t253-p345c, iki TZ), p4a, değişen alan 384 dosya iki TZ + kaynak tarayıcılar, 20 mutant, devirsiz değişmez, kilit, dk senaryoları, v2.5.2 üretimi, araçlar
+- (+ bu raporun son commit'i)
+
+Kod commit'leri: 1d9e07428, 08337c67d, 11d8965f2. Test: 1d9e07428 … 22401d5f4. Kanıt: 54f1798f6. Yedek dalı `claude/ajan-253-p345e` — ucu: bu raporun son commit'i (hash teslim iletisinde; `git ls-remote origin claude/ajan-253-p345e`). Çalışma dalına, master'a ve etiketlere gönderim YOK.
 
 ## 22. Ana oturumun yeniden koşacağı komutlar
 
@@ -248,6 +298,7 @@ cd <ağaç> && git log --oneline -1                      # 22401d5f4 ya da sonra
 for tz in UTC Europe/Istanbul; do TZ=$tz HUKUK_LICENSE_URL=http://127.0.0.1:9 node tools/kanit.mjs kos p345e-matris-${tz//\//-} -- node --test test/devir-p345e-matris-253.test.mjs; done
 for tz in UTC Europe/Istanbul; do TZ=$tz HUKUK_LICENSE_URL=http://127.0.0.1:9 node tools/kanit.mjs kos p345e-p4a-${tz//\//-} -- node --test test/devir-p4a-yaslandirma-253.test.mjs; done
 # eski kod kırmızısı (ayrı kopya): git worktree add --detach <yol> t253-p345d; cp test/devir-p345e-matris-253.test.mjs <yol>/test/; cp -r test/fixtures/p345e-v252 <yol>/test/fixtures/; aynı komut <yol>'da
-# mutantlar: python3 -I docs/kanit/2026-12-17/p345e-arac/mutant.py hepsi  (SRC / MUT yolları betiğin başında)
+# mutantlar: önce kendi kopyan (git worktree add --detach <mut-yolu> HEAD; node_modules bağı), betiğin başındaki SRC / MUT / OUT yollarını kendi yollarına çevir;
+#   python3 -I docs/kanit/2026-12-17/p345e-arac/mutant.py hepsi   (MUT-17 için ayrıca P345E_MUT_TEST=test/devir-d4a9-kg17.test.mjs; benim /root/destek-ortam/p345e/mut kopyam kaldırıldı)
 # değişen alan: docs/kanit/2026-12-17/p345e-arac/alan-liste-p00…p05.txt (iki TZ); para çekirdeği komşuları bölüm 11
 ```
