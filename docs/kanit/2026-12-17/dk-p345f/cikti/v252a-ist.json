@@ -1,0 +1,70 @@
+{
+ "root": "/root/destek-ortam/dk-p345f/v252",
+ "dataDir": "/root/destek-ortam/dk-p345f/tmp/d4a1-devirli-wTE9ql/data",
+ "backupDir": "/root/destek-ortam/dk-p345f/tmp/d4a1-devirli-wTE9ql/backups",
+ "twinData": "/root/destek-ortam/dk-p345f/tmp/dkp345f-v252-esi-BNQzdt/data",
+ "twinBackup": "/root/destek-ortam/dk-p345f/tmp/dkp345f-v252-esi-BNQzdt/backups",
+ "ids": {
+  "E1": "account-af437742-04df-4d5a-9cac-f06ea53c76cb",
+  "E2": "account-a8643927-c6ee-44f9-8e11-e7a7dc4b7b7e",
+  "E3": "account-a2a35f7c-33a5-4458-b2c5-1c1e4951cea0",
+  "E4": "account-6d86c0e5-30f4-49e1-bf84-5aa1a7ce7233",
+  "E5": "account-f6b392e4-336f-47a7-b276-65c518c8a3dd",
+  "E6": "account-2af92d70-6836-483a-b00b-0a5d2f2ce538",
+  "E7": "account-2b3a923c-1100-4d47-ae45-aeca92bc4833",
+  "E1kart": "plan-0db209b3-d7cc-42d3-9251-f20b0d5e1753",
+  "E2kart": "plan-9e755ef0-c7dc-451d-abe6-f366f68c4c24",
+  "E3kart": "plan-a91c3f39-7e5e-459d-a7b2-76544ceb2702",
+  "E4kart": "plan-df2dda5d-554c-4501-8722-a6e69288ad7e",
+  "E5kart": "plan-742b04e6-0e80-4784-a5b9-b3f952a1bc0b",
+  "E6kart": "plan-f195c4da-5669-4174-97fb-371fdbe21d23",
+  "E7kart": "plan-b8da9c92-d415-4ac6-b6c8-468844b1d6da"
+ },
+ "adlar": {
+  "E1": "E1 Kart Supheli",
+  "E2": "E2 Kart Fatura",
+  "E3": "E3 Bagli Iade",
+  "E4": "E4 Ikinci Taksit 2027 Sonu",
+  "E5": "E5 Supheliz K Odemeli",
+  "E6": "E6 Taksit Bolunur",
+  "E7": "E7 Bagli Ikinci Iade"
+ },
+ "satir": [
+  [
+   "E4",
+   "devir-2026-supheli-*",
+   1500,
+   "2026-10-01"
+  ],
+  [
+   "E6",
+   "devir-2026-supheli-*",
+   1000,
+   "2026-10-01"
+  ],
+  [
+   "E1",
+   "devir-2026-supheli-*",
+   1000,
+   "2026-10-01"
+  ],
+  [
+   "E2",
+   "devir-2026-supheli-*",
+   1500,
+   "2026-09-01"
+  ],
+  [
+   "E7",
+   "devir-2026-supheli-*",
+   2000,
+   "2026-09-01"
+  ],
+  [
+   "E3",
+   "devir-2026-supheli-*",
+   1000,
+   "2026-10-01"
+  ]
+ ]
+}

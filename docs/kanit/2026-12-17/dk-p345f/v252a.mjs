@@ -1,0 +1,52 @@
+// dk-p345e v252a — 2.5.2'nin GERÇEK koduyla (git worktree v2.5.2) iki dosya üretir: (1) DEVİRSİZ eş (aynı 2026 verisi, devir yok), (2) 2.5.2 devriyle devredilmiş dosya (eksiz şüpheli satırı).
+//   ROOT=<v2.5.2 kopyası> TZ=<tz> TMPDIR=/root/destek-ortam/dk-p345e/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 node v252a.mjs > v252a.json
+import path from "node:path";
+import { mkdirSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { pathToFileURL } from "node:url";
+const ROOT = process.env.ROOT;
+const imp = rel => import(pathToFileURL(path.join(ROOT, rel)).href);
+await imp("test/fixtures/surec-saati-sabah.mjs");
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const { K, NOW } = await imp("test/fixtures/devir-d4b1-ortak.mjs");
+const { devirliKur } = await imp("test/fixtures/devir-d4a-yeni-yil.mjs");
+const { hesapMizani } = await imp("test/fixtures/devir-d4a9-ortak.mjs");
+const open = { cash: [], cheques: [], endorse: [], rest: "open" };
+const cari = async (api, name) => (await must(name, api.post("/api/workspace/accounts", { name, type: "customer", registeredOn: "2026-01-01" }))).id;
+const kart = async (api, label, accountId, registeredOn, total, items) => {
+  const r = await must(label, api.post("/api/workspace/plans", { accountId, name: label, total: String(total), mode: "manual", registeredOn }));
+  const id = r.id || r.plan?.id;
+  for (const [dueDate, amount] of items) await must(`${label} taksit`, api.post(`/api/workspace/plans/${id}/items`, { dueDate, amount: String(amount) }));
+  return id;
+};
+const src = await boot({ now: NOW });
+const api = src.api;
+await must("kasa", api.post("/api/workspace/cash/opening", { amount: "50000", date: "2026-01-01" }));
+const ADLAR = { E1: "E1 Kart Supheli", E2: "E2 Kart Fatura", E3: "E3 Bagli Iade", E4: "E4 Ikinci Taksit 2027 Sonu", E5: "E5 Supheliz K Odemeli", E6: "E6 Taksit Bolunur", E7: "E7 Bagli Ikinci Iade" };
+const ids = {};
+for (const [k, ad] of Object.entries(ADLAR)) ids[k] = await cari(api, ad);
+ids.E1kart = await kart(api, "E1 kart", ids.E1, "2026-10-01", 2000, [["2026-11-20", 1000], ["2027-01-20", 1000]]);
+ids.E2kart = await kart(api, "E2 kart", ids.E2, "2026-09-01", 2000, [["2026-11-20", 1000], ["2027-01-20", 1000]]);
+ids.E3kart = await kart(api, "E3 kart", ids.E3, "2026-10-01", 2000, [["2026-11-20", 1000], ["2027-01-20", 1000]]);
+ids.E4kart = await kart(api, "E4 kart", ids.E4, "2026-10-01", 2000, [["2026-11-20", 1000], ["2027-12-20", 1000]]);
+ids.E5kart = await kart(api, "E5 kart", ids.E5, "2026-10-01", 2000, [["2026-11-20", 1000], ["2027-01-20", 1000]]);
+ids.E6kart = await kart(api, "E6 kart", ids.E6, "2026-10-01", 2000, [["2026-11-20", 1000], ["2027-01-20", 1000]]);
+ids.E7kart = await kart(api, "E7 kart", ids.E7, "2026-09-01", 3000, [["2026-09-20", 1000], ["2026-10-20", 1000], ["2027-02-20", 1000]]);
+await must("E5 K kart 500", api.post(`/api/workspace/plans/${ids.E5kart}/entries`, { kind: "in", amount: "500", date: "2026-12-01", method: "cash", cashForce: true }));
+await must("E2 satış", api.post("/api/workspace/invoices", { payment: { ...open, dueDate: "2026-11-20" }, force: true, cashForce: true, kind: "sale", accountId: ids.E2, issueDate: "2026-10-01", lines: [{ name: "Hizmet", qty: 1, unitPrice: 1000, discountRate: 0, vatRate: 0 }] }));
+for (const [k, t] of [["E1", 1000], ["E2", 1500], ["E3", 1000], ["E4", 1500], ["E6", 1000], ["E7", 2000]]) await must(`${k} şüpheli`, api.post(`/api/workspace/accounts/${ids[k]}/doubtful`, { amount: String(t), date: "2026-12-10", reason: "lawsuit", note: "Dava" }));
+const rows = (await hesapMizani(api, "2026-01-01", "2026-12-31")).rows;
+const net = Object.entries(rows).filter(([code]) => /^[67]/.test(code)).reduce((t, [, r]) => t + Math.round(Number(r.balance || 0) * 100), 0);
+if (net) await must("dönem sonucu sıfır", api.post("/api/workspace/cash", { kind: net < 0 ? "out" : "in", amount: String(Math.abs(net) / 100), date: "2026-12-30", description: "Dönem sonucu sıfırlama" }));
+// Devirsiz eş: canlı dosyanın kopyası (devirden ÖNCE).
+const twinRoot = mkdtempSync(path.join(tmpdir(), "dkp345f-v252-esi-"));
+const twinData = path.join(twinRoot, "data");
+mkdirSync(twinData, { recursive: true });
+src.server.app.db.exec(`VACUUM INTO '${path.join(twinData, path.basename(src.server.app.config.dbPath)).replaceAll("'", "''")}'`);
+const devirli = await devirliKur(src, { K, now: NOW });
+const satir = devirli.store.all("SELECT account_id, id, amount, due_date FROM account_entries WHERE id LIKE 'devir-%-supheli-%' ORDER BY id").map(r => [Object.entries(ids).find(([, v]) => v === r.account_id)?.[0], r.id.replace(/supheli-[^:]+/, "supheli-*"), r.amount, r.due_date]);
+const { dataDir, backupDir } = devirli.server;
+await devirli.server.app.close();
+await src.server.app.close().catch(() => {});
+console.log(JSON.stringify({ root: ROOT, dataDir, backupDir, twinData, twinBackup: path.join(twinRoot, "backups"), ids, adlar: ADLAR, satir }, null, 1));
+process.exit(0);

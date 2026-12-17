@@ -1,0 +1,24 @@
+deneme f utc çıkış 0 18:15
+deneme f utc çıkış 0 18:16
+deneme f utc çıkış 0 18:16
+m f utc çıkış 0 18:17
+m f ist çıkış 0 18:17
+m d utc çıkış 0 18:18
+m d ist çıkış 0 18:18
+m e utc çıkış 0 18:19
+m e ist çıkış 0 18:19
+v252a utc çıkış 0 18:21
+v252b f utc çıkış 0 18:21
+v252b d utc çıkış 0 18:21
+v252b e utc çıkış 0 18:21
+v252a ist çıkış 0 18:22
+v252b f ist çıkış 0 18:22
+v252b d ist çıkış 0 18:22
+v252b e ist çıkış 0 18:22
+m2 f utc çıkış 0 18:22
+m2 f ist çıkış 0 18:22
+m2 d utc çıkış 0 18:23
+m2 d ist çıkış 0 18:23
+m2 e utc çıkış 0 18:24
+m2 e ist çıkış 0 18:24
+v252m v252 utc çıkış 0 18:26
