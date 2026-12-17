@@ -1,5 +1,5 @@
 ANA YANIT HAZIR: 3cd418ac2 (11:27 UTC; kod 11d8965f2 ile aynı) — matris (ana 67 hücre + BİLİNEN FARK bölümü M74 / M75) + üç düzeltme + ikinci devirde kalem payı kalanı; matris İKİ TZ 15 / 15 yeşil, test/devir-p4a-yaslandirma-253.test.mjs İKİ TZ 30 / 30 (11d8965f2). Kalan: mutant tablosu (son test), kanıt koşuları, değişen alan testleri, rapor.
-SÜREN KOŞU: 15 mutant son testle (11:26 UTC başladı; /root/destek-ortam/p345e/kanit/mutant/kos-son.out).
+SÜREN KOŞU: kanıt koşuları (matris yeni / eski p345d / p345c + p4a yeni; iki TZ) ve ardından değişen alan testleri (384 dosya, 6 parça × iki TZ + beş kaynak tarayıcı) — 11:35 UTC başladı; /root/destek-ortam/p345e/kanit/kos-alan-zincir.out, kanıt /root/destek-ortam/p345e/kanit/kos ve /root/destek-ortam/p345e/kanit/alan. (15 mutant son testle BİTTİ: 15 / 15 öldü — bkz. mutant tablosu.)
 
 # 2.5.3 P345e — rapor (TASLAK; bölümler bittikçe eklenir)
 
