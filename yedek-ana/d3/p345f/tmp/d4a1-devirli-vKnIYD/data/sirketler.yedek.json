@@ -1,0 +1,27 @@
+{
+  "companies": [
+    {
+      "id": "sirket-001",
+      "code": "001",
+      "name": "Şirket 1",
+      "dir": "",
+      "createdAt": "2026-12-17T19:58:00.053Z",
+      "createdBy": "",
+      "archives": [
+        {
+          "year": "2026",
+          "cutoff": "2026-12-31",
+          "runId": "devir-2026-2fe8a802",
+          "sha256": "4796e2c81d857fe3d20d91dcb26652b747b03f93aec8ac80eb6e7d8164a8233a",
+          "size": 1581056,
+          "schemaVersion": 67,
+          "createdAt": "2027-01-05T07:00:00.000Z",
+          "createdBy": "Ofis yöneticisi",
+          "backup": "2026-12-17T19-58-01-103Z-devir-oncesi-2026",
+          "ledgerRule": "2.5.0-defter",
+          "dir": "arsiv/2026"
+        }
+      ]
+    }
+  ]
+}

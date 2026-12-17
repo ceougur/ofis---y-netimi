@@ -30,3 +30,5 @@ komşu dosya sayısı: 557 (ders 60 kümesi 192)
 19:37:10 e2e vade245 tekrar Y çıkış 0 · 18 geçti, 24 kaldı
 19:38:47 e2e vade245 tekrar E çıkış 0 · 18 geçti, 24 kaldı
 19:39:36 e2e vade245 LANG'sız İST Y çıkış 0 · 45 geçti, 0 kaldı
+21:05:27 tam npm test UTC çıkış 1 · # tests 8049 # pass 8048 # fail 1 # cancelled 0 # skipped 0 
+21:05:48 tam test tek kırmızısı (kanca, TMPDIR git deposu içinde) git dışı TMPDIR ile: 52/52 çıkış 0

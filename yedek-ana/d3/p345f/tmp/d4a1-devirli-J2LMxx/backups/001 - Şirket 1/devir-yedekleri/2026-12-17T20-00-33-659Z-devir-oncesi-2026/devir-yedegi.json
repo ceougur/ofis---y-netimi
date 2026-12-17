@@ -1,0 +1,28 @@
+{
+  "kind": "devir-yedegi",
+  "version": 1,
+  "name": "2026-12-17T20-00-33-659Z-devir-oncesi-2026",
+  "label": "devir-oncesi-2026",
+  "year": "2026",
+  "runId": "devir-2026-d8f6f979",
+  "company": {
+    "id": "sirket-001",
+    "code": "001",
+    "name": "Şirket 1"
+  },
+  "createdAt": "2026-12-17T20:00:33.687Z",
+  "createdBy": {
+    "id": "user-137786bc-85e9-44ad-91fe-d59bdc9d6e45",
+    "name": "Ofis yöneticisi"
+  },
+  "database": "destekofis-001-2026-12-17T20-00-33-659Z-devir-oncesi-2026.sqlite",
+  "included": [],
+  "files": [
+    {
+      "path": "destekofis-001-2026-12-17T20-00-33-659Z-devir-oncesi-2026.sqlite",
+      "size": 1601536,
+      "sha256": "c6b9862455248fe2d562b34026f5a1597a0d37db86e29cc58539a69ed856933c"
+    }
+  ],
+  "size": 1601536
+}
