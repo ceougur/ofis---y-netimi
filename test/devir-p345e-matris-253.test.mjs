@@ -32,6 +32,10 @@
 //   r9 parçadan eski vadeli şüphesiz kalem: M60 X1 (bağsız 300) · M61 RA / X3 (kart 300) · M62 bağlı 1. taksit 400 + İade 400 · M63 dk-p345b E · M64 dk-p345b F · M65 dk-p345b B · M66 B + kart 400
 //     M67 s6 Y7 (tek taksit 10.01.2027 + sonraki fatura 500; bağsız 300)
 //   r10 yalnız fatura (kartsız): M70 s6 Y6 (bağsız 300) · M71 şüpheli 600 + bağsız 300 · M72 bağsız 400 + para iadesi 400
+//   r11 BİLİNEN FARK (AYRI bölüm, kendi dosya çifti; ÖNCEDEN VAR — t253-p345c ve t253-p345d'de de kırmızı, başka sayılarla; BAŞ MİMAR KARARI GEREKİYOR): M47'nin kurulumu (iki devir
+//     kartı + aynı vadeli fatura, şüpheli 1.500), devirden SONRA kart B'nin taksit vadesi 20.10.2026'ya alınır (kart A'nın vadesinin önüne): M74 yalnız vade · M75 + kart A 200.
+//     Devirsiz dosyada şüpheli kayıt açık taksitleri EN ESKİDEN tutar — tutulan pay kart A'dan kart B'ye geçer; devirli dosyada parça kendi kartına bağlı (kartlar arası kayma
+//     YENİ KURAL olur — bu turda konmaz). Bölüm farkları SAYILARIYLA iddia eder (sessiz atlama yok — ders 34).
 // NOT: "Kapatılacak Fatura" ile K öncesi faturayı seçmek devirli dosyada YAPILAMAZ (404 "Kapatılacak fatura bu caride bulunamadı." — eski yılın faturası yeni dosyada yok; devrin
 // tasarımı, bu turun konusu değil) → iki dosyada aynı işlem olmadığından M46 / M71 bağsız cari tahsilatıyla kuruldu (raporda DENENMEYEN).
 // İKİNCİ DEVİR (S-P345D-1 = A; 31.12.2027): İKİ_DEVIR alt kümesi (R9 / W3 benzeri, bağlı + iade, bölünen taksit, `t.<kart>`, iki parça + iade, çek) — iki kez devredilmiş = hiç devredilmemiş;
@@ -46,6 +50,8 @@
 //   · Kartta parçaya giden tahsilatı göstermeyen: M02 / M26 kart Ödenen — kırmızı. Parçayı her zaman öne alan: M60 Nakit Akış — kırmızı. Belge gününe göre sıralayan: M44 / M48 — kırmızı.
 //   · İkinci devirde KALEM payı parçasının şüphesiz kalanını FATURASIZ sayan (taban): M43 / M45 / M73 2028 Faturasız 400 — kırmızı. Kalanı açıklamadaki günle (10.12.2026) yaşlandıran:
 //     M73 2028 '90+ Gün' 400 ('31–60 Gün' yerine) — kırmızı (M43 / M45'te iki gün de 90+ — ayırt etmez).
+//   · Kısmen yerleşen parçayı eşlemede BIRAKAN (adım (c) yok — mutant MUT-03a): M74 / M75 devirli 'Faturasız' 500 + '1–30 Gün' 500, 2028 iki ≠ hiç — kırmızı (BİLİNEN FARK bölümü
+//     devirli sayıları TAM iddia eder; ana matriste bu yol ayırt edilemiyordu).
 //   AYIRT EDİLEMEYEN: M01 / M30 / M50 (işlem yok) bütün doğru kodlarda ve tabanda aynı — yalnız taban durumunun bekçisi.
 import "./fixtures/surec-saati-sabah.mjs";
 import assert from "node:assert/strict";
@@ -306,7 +312,34 @@ export const HUCRELER = [
   },
 ];
 const KODLAR = HUCRELER.map(c => c.kod);
-const kodOf = s => KODLAR.find(k => String(s || "").startsWith(`${k} `));
+// BİLİNEN FARK hücreleri (r11; ayrı bölüm ve dosya çifti — ana matrisin rapor toplamı karşılaştırmasına girmez).
+const BILINEN_HUCRELER = [
+  {
+    kod: "M74", ad: "Iki Kart Vade Degisir",
+    kur: async (api, c) => {
+      c.k = await kart(api, c, "kart", "2026-09-01", 1000, [["2026-11-20", 1000]]);
+      c.kB = await kart(api, c, "kart B", "2026-09-02", 1000, [["2026-11-20", 1000]]);
+    },
+    fatura: [["f", "2026-10-01", 1000, "2026-11-20"]],
+    supheli: 1500,
+    isle: async (api, c, adim) => adim("kart B vade 20.10.2026", taksitDegis(api, { ...c, k: c.kB }, "2026-11-20", { dueDate: "2026-10-20" })),
+  },
+  {
+    kod: "M75", ad: "Iki Kart Vade Degisir Tahsilat",
+    kur: async (api, c) => {
+      c.k = await kart(api, c, "kart", "2026-09-01", 1000, [["2026-11-20", 1000]]);
+      c.kB = await kart(api, c, "kart B", "2026-09-02", 1000, [["2026-11-20", 1000]]);
+    },
+    fatura: [["f", "2026-10-01", 1000, "2026-11-20"]],
+    supheli: 1500,
+    isle: async (api, c, adim) => {
+      await adim("kart B vade 20.10.2026", taksitDegis(api, { ...c, k: c.kB }, "2026-11-20", { dueDate: "2026-10-20" }));
+      await adim("kart A 200", tahsil(api, c.k, 200, "2027-01-03"));
+    },
+  },
+];
+const TUM_KODLAR = [...KODLAR, ...BILINEN_HUCRELER.map(c => c.kod)];
+const kodOf = s => TUM_KODLAR.find(k => String(s || "").startsWith(`${k} `));
 // İkinci devrin alt kümesi (S-P345D-1 = A): R9 / W3 benzeri (M43, M45, M73), bağlı + iade (M08, M34), çek (M12), bölünen taksit (M17), `t.<kart>` (M51, M53).
 const IKI_DEVIR = ["M08", "M12", "M17", "M34", "M43", "M45", "M51", "M53", "M73"];
 // ELLE (2028; rapor günü 05.01.2028 — devirsizin kuralından elle: fatura 1.000 vade 15.11.2027 → 51 gün '31–60 Gün'; 2. taksit kalanı 600 vade 20.12.2027 → 16 gün '1–30 Gün'; şüpheli 600
@@ -341,6 +374,8 @@ export const NAKIT_IZIN = [
   ["M70", "2026-12-15", 200, IZIN_GEREKCE],
   ["M70", "2027-01-10", 300, IZIN_GEREKCE],
   ["M71", "2026-11-20", 400, IZIN_GEREKCE],
+  ["M74", "2026-11-20", 1000, IZIN_GEREKCE],
+  ["M75", "2026-11-20", 1000, IZIN_GEREKCE],
 ];
 
 const SUTUN = ["Vadesi Gelmemiş", "1–30 Gün", "31–60 Gün", "61–90 Gün", "90+ Gün", "Faturasız Alacak (dilimlere dahil)", "Şüpheli Alacak (dilimlere dahil)", "Toplam"];
@@ -351,25 +386,25 @@ const kurus = cell => {
 const dilim = row => (row ? SUTUN.map(h => kurus(row[h]) / 100) : null);
 const tl = value => Math.round(Number(value || 0) * 100) / 100;
 
-async function kur(api) {
+async function kur(api, liste = HUCRELER) {
   await must("kasa açılış", api.post("/api/workspace/cash/opening", { amount: "500000", date: "2026-01-01" }));
   const hucre = {};
-  for (const def of HUCRELER) {
+  for (const def of liste) {
     const c = { kod: def.kod, t: {}, kartlar: [] };
     c.id = (await must(def.kod, api.post("/api/workspace/accounts", { name: `${def.kod} ${def.ad}`, type: "customer", registeredOn: "2026-01-01" }))).id;
     if (def.kur) await def.kur(api, c);
     hucre[def.kod] = c;
   }
-  const satislar = list => HUCRELER.flatMap(def => (def[list] || []).map(([key, issueDate, price, dueDate]) => ({ def, key, issueDate, price, dueDate }))).sort((a, b) => (a.issueDate < b.issueDate ? -1 : a.issueDate > b.issueDate ? 1 : 0));
+  const satislar = list => liste.flatMap(def => (def[list] || []).map(([key, issueDate, price, dueDate]) => ({ def, key, issueDate, price, dueDate }))).sort((a, b) => (a.issueDate < b.issueDate ? -1 : a.issueDate > b.issueDate ? 1 : 0));
   for (const x of satislar("fatura")) hucre[x.def.kod][x.key] = await satis(api, `${x.def.kod} satış ${x.key}`, hucre[x.def.kod].id, x.issueDate, x.price, x.dueDate);
-  for (const def of HUCRELER) if (def.supheli) await supheli(api, `${def.kod} şüpheli`, hucre[def.kod].id, def.supheli);
+  for (const def of liste) if (def.supheli) await supheli(api, `${def.kod} şüpheli`, hucre[def.kod].id, def.supheli);
   for (const x of satislar("faturaSonra")) hucre[x.def.kod][x.key] = await satis(api, `${x.def.kod} satış ${x.key}`, hucre[x.def.kod].id, x.issueDate, x.price, x.dueDate);
-  for (const def of HUCRELER) if (def.kurSon) await def.kurSon(api, hucre[def.kod]);
+  for (const def of liste) if (def.kurSon) await def.kurSon(api, hucre[def.kod]);
   return hucre;
 }
-async function isle(api, hucre) {
+async function isle(api, hucre, liste = HUCRELER) {
   const log = {};
-  for (const def of HUCRELER) {
+  for (const def of liste) {
     if (!def.isle) continue;
     const c = hucre[def.kod];
     log[def.kod] = [];
@@ -382,7 +417,7 @@ async function isle(api, hucre) {
   }
   return log;
 }
-async function oku(side, hucre, { from }) {
+async function oku(side, hucre, { from }, liste = HUCRELER) {
   const api = side.api;
   const ay = await must("Alacak Yaşlandırma", api.get("/api/workspace/report-center/alacak-yaslandirma"));
   const na = await must("Nakit Akış", api.get(`/api/workspace/overview/nakit-akisi?from=${from}&to=${from.slice(0, 4)}-06-30&overdue=1`));
@@ -394,7 +429,7 @@ async function oku(side, hucre, { from }) {
   const nakitSatir = [...(na.rows || []), ...(na.overdue?.items || na.overdue?.rows || (Array.isArray(na.overdue) ? na.overdue : []))];
   const takvimSatir = [...(du.items || []), ...(du.overdue || []), ...(du.rows || [])];
   const out = { hucre: {}, ozet: ay.summary, mizan: Object.fromEntries(["120", "128", "129"].map(code => [code, miz[code]?.balance ?? null])) };
-  for (const def of HUCRELER) {
+  for (const def of liste) {
     const c = hucre[def.kod];
     const ad = `${def.kod} ${def.ad}`;
     const row = ay.rows.find(r => r[0] === ad);
@@ -582,6 +617,100 @@ describe("2.5.3 P345e — İKİNCİ DEVİR (31.12.2027; S-P345D-1 = A): iki kez 
     for (const [kod, want] of Object.entries(BEKLENEN_2028)) {
       for (const taraf of ["hic", "iki"]) assert.deepEqual([s28[taraf].hucre[kod].dilim, s28[taraf].hucre[kod].cari], [want.dilim, want.cari], `${taraf} ${kod}`);
     }
+  });
+});
+
+// BİLİNEN FARK (r11 — ÖNCEDEN VAR; kök neden bu turun düzeltmelerinden AYRI; BAŞ MİMAR KARARI GEREKİYOR; sessiz atlama YOK — ders 34). İki devir kartlı caride devirden sonra bir kartın taksit
+// vadesi öbür kartın vadesinin önüne alınınca devirsiz dosyada şüpheli kaydın tuttuğu pay kartlar arasında yer değiştirir (şüpheli kayıt açık taksitleri EN ESKİDEN tutar); devirli dosyada
+// şüpheli parça (`t.<taksit>`) kendi kartına bağlıdır — kartlar arası kayma YENİ KURAL olur, bu turda konmaz. AYNI kalanlar: bakiye, Gecikmiş, Şüpheli, Toplam (satır ve rapor), Mizan
+// 120 / 128 / 129, WhatsApp hedefi, ikinci devir (2028). FARKLI: yaşlandırma dilimleri, Taksit Kartları (Ödenen / Kalan), Geciken Taksitler; M75'te Nakit Akış ve takvim günü de.
+// Sayılar TAM iddia edilir — değişirse test kırmızı (ya fark kapandı ya başka bir yol bozuldu; ikisinde de sayılar yeniden okunur, karar yeniden verilir).
+// DEVİRSİZ sayılar ELLE (rapor günü 05.01.2027): kart B 1.000 vade 20.10.2026 → 77 gün '61–90 Gün'; kart A 1.000 + fatura 1.000 vade 20.11.2026 → 46 gün '31–60 Gün'; şüpheli 1.500
+// (M75: kart A'ya 200'den sonra 1.300) dilimlere dahil; Gecikmiş = bakiye − şüpheli; Nakit Akış = bakiye − şüpheli: şüpheli önce kart B'nin 1.000'ini, sonra kart A'yı tutar → fatura
+// 1.000 + kart A 500 (ikisi 20.11.2026). DEVİRLİ sayılar bu turun kodunun okuduğu (t253-p345d'de M74 [0·500·2.000·500·0·500·1.500·3.000], kart A 0 / 1.000, kart B 500 / 500 —
+// hayalet 'Faturasız' 500; ayrıntı raporda). Karşılaştırma alanları ana matrisle aynı (farklar).
+const BILINEN_FARK = {
+  M74: {
+    devirsiz: { dilim: [0, 0, 2000, 1000, 0, 0, 1500, 3000], cari: [3000, 1500], kart: { kart: [0, 1000], "kart B": [0, 1000] }, nakit: ["2026-11-20 1000", "2026-11-20 500"] },
+    devirli: { dilim: [0, 0, 2500, 500, 0, 0, 1500, 3000], cari: [3000, 1500], kart: { kart: [500, 500], "kart B": [500, 500] }, nakit: ["2026-11-20 1000", "2026-11-20 500"] },
+    alanlar: ["yaşlandırma", "Taksit Kartları", "Geciken Taksitler"],
+  },
+  M75: {
+    devirsiz: { dilim: [0, 0, 1800, 1000, 0, 0, 1300, 2800], cari: [2800, 1500], kart: { kart: [200, 800], "kart B": [0, 1000] }, nakit: ["2026-11-20 1000", "2026-11-20 500"] },
+    devirli: { dilim: [0, 0, 2300, 500, 0, 0, 1300, 2800], cari: [2800, 1500], kart: { kart: [700, 300], "kart B": [500, 500] }, nakit: ["2026-10-20 200", "2026-11-20 1000", "2026-11-20 300"] },
+    alanlar: ["yaşlandırma", "Taksit Kartları", "Nakit Akış (gün, tutar)", "Nakit Akış (tür / kaynak / ad)", "takvim (gün, tutar)", "Geciken Taksitler"],
+  },
+};
+// 2028 (ikinci devir 31.12.2027; ELLE: bütün vadeler 2026'da → '90+ Gün'; Gecikmiş = bakiye − şüpheli) — hiç ve iki kez devredilmiş dosyada AYNI.
+const BILINEN_2028 = { M74: { dilim: [0, 0, 0, 0, 3000, 0, 1500, 3000], cari: [3000, 1500] }, M75: { dilim: [0, 0, 0, 0, 2800, 0, 1300, 2800], cari: [2800, 1500] } };
+const BILINEN_KODLAR = BILINEN_HUCRELER.map(c => c.kod);
+const TOPLAM_ADLARI = ["Toplam Gecikmiş", "Toplam", "Faturasız Alacak (dilimlere dahil)", "Şüpheli Alacak (dilimlere dahil)"];
+describe("2.5.3 P345e — BİLİNEN FARK (ÖNCEDEN VAR; BAŞ MİMAR KARARI GEREKİYOR): iki devir kartı, devirden sonra kart B'nin vadesi kart A'nın önüne (M74 / M75) — farklar sayılarıyla", () => {
+  let bh;
+  let blog;
+  let b27;
+  let b28;
+  let bsonuc;
+  before(async () => {
+    const a = await boot({ now: NOW });
+    tracked.push(a);
+    bh = await kur(a.api, BILINEN_HUCRELER);
+    const rows = (await hesapMizani(a.api, "2026-01-01", "2026-12-31")).rows;
+    const net = Object.entries(rows).filter(([code]) => /^[67]/.test(code)).reduce((t, [, r]) => t + Math.round(Number(r.balance || 0) * 100), 0);
+    if (net) await must("Aralık kasa kaydı (dönem sonucu sıfır)", a.api.post("/api/workspace/cash", { kind: net < 0 ? "out" : "in", amount: String(Math.abs(net) / 100), date: "2026-12-30", description: "Dönem sonucu sıfırlama" }));
+    const b = await devirliKur(a, { K, now: NOW });
+    tracked.push(b);
+    await must("Dönem Kilidi K", a.api.put("/api/admin/period-lock", { lockedUntil: K, force: true }));
+    blog = { devirsiz: await isle(a.api, bh, BILINEN_HUCRELER), devirli: await isle(b.api, bh, BILINEN_HUCRELER) };
+    b27 = { devirsiz: await oku(a, bh, { from: "2027-01-05" }, BILINEN_HUCRELER), devirli: await oku(b, bh, { from: "2027-01-05" }, BILINEN_HUCRELER) };
+    for (const kod of BILINEN_KODLAR) console.log(`# P345e BİLİNEN ${kod}`, JSON.stringify({ devirsiz: b27.devirsiz.hucre[kod], devirli: b27.devirli.hucre[kod] }));
+    const hic = await restart(a, { now: NOW2 });
+    tracked.push(hic);
+    const bir = await restart(b, { now: NOW2 });
+    tracked.push(bir);
+    bsonuc = await devirYap(bir.api, K2);
+    const iki = bsonuc.job.state === "done" ? await restart(bir, { now: NOW2 }) : bir;
+    if (iki !== bir) tracked.push(iki);
+    await must("Dönem Kilidi K2", hic.api.put("/api/admin/period-lock", { lockedUntil: K2, force: true }));
+    b28 = { hic: await oku(hic, bh, { from: "2028-01-05" }, BILINEN_HUCRELER), iki: await oku(iki, bh, { from: "2028-01-05" }, BILINEN_HUCRELER) };
+    for (const kod of BILINEN_KODLAR) console.log(`# P345e BİLİNEN 2028 ${kod}`, JSON.stringify({ hic: [b28.hic.hucre[kod].dilim, b28.hic.hucre[kod].cari], iki: [b28.iki.hucre[kod].dilim, b28.iki.hucre[kod].cari] }));
+  });
+  it("her işlem iki dosyada kabul, yanıt kodu aynı (ders 3); her taksitte Tutar = Ödenen + Kalan", () => {
+    const bozuk = [];
+    for (const kod of BILINEN_KODLAR) {
+      blog.devirsiz[kod].forEach(([label, status, hata], index) => {
+        const other = blog.devirli[kod][index]?.[1];
+        if (status !== other || status >= 300) bozuk.push(`${kod} ${label}: devirsiz ${status} · devirli ${other} ${hata || blog.devirli[kod][index]?.[2] || ""}`);
+      });
+      bozuk.push(...degismezBozuk(kod, b27.devirsiz.hucre[kod], "devirsiz"), ...degismezBozuk(kod, b27.devirli.hucre[kod], "devirli"));
+    }
+    assert.deepEqual(bozuk, []);
+  });
+  it("AYNI kalanlar: bakiye, Gecikmiş, Şüpheli, Toplam (satır ve rapor), Mizan 120 / 128 / 129", () => {
+    for (const kod of BILINEN_KODLAR) {
+      const [x, y] = [b27.devirsiz.hucre[kod], b27.devirli.hucre[kod]];
+      assert.deepEqual([y.cari, y.dilim[6], y.dilim[7]], [x.cari, x.dilim[6], x.dilim[7]], `${kod} bakiye / Gecikmiş / Şüpheli / Toplam`);
+    }
+    const toplam = o => (o || []).filter(([ad]) => TOPLAM_ADLARI.includes(ad));
+    assert.deepEqual(toplam(b27.devirli.ozet), toplam(b27.devirsiz.ozet), "rapor toplamları");
+    assert.equal(toplam(b27.devirsiz.ozet).length, TOPLAM_ADLARI.length, "rapor toplamları okundu");
+    assert.deepEqual(b27.devirli.mizan, b27.devirsiz.mizan, "Mizan");
+  });
+  it("BİLİNEN FARK sayıları: devirsiz ELLE, devirli bu kodun okuduğu; farklı alanlar YALNIZ bunlar", () => {
+    const ozetle = (kod, x) => ({ dilim: x.dilim, cari: x.cari, kart: Object.fromEntries(Object.entries(x.kartlar).map(([ad, k]) => [ad.slice(kod.length + 1), [k.odenen, k.kalan]])), nakit: coklu(x.nakit.map(n => `${n.gun} ${n.tutar}`)) });
+    for (const [kod, want] of Object.entries(BILINEN_FARK)) {
+      assert.deepEqual(ozetle(kod, b27.devirsiz.hucre[kod]), want.devirsiz, `${kod} devirsiz (ELLE)`);
+      assert.deepEqual(ozetle(kod, b27.devirli.hucre[kod]), want.devirli, `${kod} devirli (BİLİNEN FARK)`);
+      const alanlar = farklar(kod, b27.devirsiz.hucre[kod], b27.devirli.hucre[kod]).map(f => f.slice(kod.length + 1).split(":")[0]);
+      assert.deepEqual(alanlar, want.alanlar, `${kod} farklı alanlar`);
+    }
+  });
+  it("ikinci devir (31.12.2027) durmaz; 2028: iki kez devredilmiş = hiç devredilmemiş (ELLE) ve Mizan aynı", () => {
+    assert.equal(bsonuc.job.state, "done", JSON.stringify(bsonuc.job.nedenler || bsonuc.job.error || bsonuc.job).slice(0, 1200));
+    for (const [kod, want] of Object.entries(BILINEN_2028)) {
+      for (const taraf of ["hic", "iki"]) assert.deepEqual([b28[taraf].hucre[kod].dilim, b28[taraf].hucre[kod].cari], [want.dilim, want.cari], `${taraf} ${kod} 2028`);
+    }
+    assert.deepEqual(b28.iki.mizan, b28.hic.mizan, "Mizan 2028");
   });
 });
 
