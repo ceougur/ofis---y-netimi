@@ -26,6 +26,16 @@ export function devirBaseOf(raw) {
   return base;
 }
 
+/**
+ * 2.5.3 P3b (B 219 / B 230 — MM-2 / UX-9; ÖNERİ uygulandı): devredilmiş yılı düzeltmenin iki yolu, HER kilit reddinde AYNI sırayla — önce Devri Yenile (geç gelen belge), sonra
+ * Devri Geri Al (devrin kendisinde yapısal hata). Önceden devredilmiş güne kayıt reddi yalnız Devri Yenile'yi, kilidi kaldırma reddi (routes/ledger.mjs devirLockBlock) yalnız Devri Geri
+ * Al'ı öneriyordu. Tek tanım: iki ret iletisi bunu okur (kural değişmedi; yalnız ileti).
+ */
+export const devirDuzeltmeAdimlari = year => [
+  `${year} yılına ait geç gelen bir belge girilecekse yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı`,
+  `Devrin kendisinde yapısal bir hata varsa yönetici Yıl Sonu Devri'nden Devri Geri Al'ı kullanmalı`,
+];
+
 /** Tabanın Türkçe iletisi (devirIletisi alanları). what: "Hareket", "Bu fatura" … (cümle başı). */
 export function devirClosedIletisi({ date, base, what = "Bu kayıt" }) {
   const year = base.slice(0, 4);
@@ -35,7 +45,8 @@ export function devirClosedIletisi({ date, base, what = "Bu kayıt" }) {
     baslik: "Devredilmiş Yıl Değiştirilemez",
     neOldu: `${what} ${dayText(date)} tarihli; bu şirketin ${year} yılı ${dayText(base)} tarihinde yıl sonu devriyle arşive ayrıldı`,
     neden: `${dayText(base)} ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer)`,
-    neYapmali: [`Kaydı ${dayText(nextDay(base))} ya da sonraki bir tarihle girin`, `${year} yılında düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı`],
+    // 2.5.3 P345b (BAŞ MİMAR KARARI — dk-p345 ORTA-2'nin komşusu): 1. adım NÖTR, Dönem Kilidi iletisiyle aynı cümle; değiştirme / iptal / aktarım yolunda 'Kaydı … girin' yanlış yöne gönderiyordu. Kural AYNEN.
+    neYapmali: [`Yeni bir kayıt giriyorsanız tarihini ${dayText(nextDay(base))} ya da sonraki bir gün seçin`, ...devirDuzeltmeAdimlari(year)],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Verileriniz değişmedi",
   });
@@ -48,14 +59,21 @@ export function devirClosedError(date, base, what = "Bu kayıt") {
 }
 
 /** Devir satırı iletisi. what: "Bu cari hareketi", "Bu kasa hareketi" … date / amountMinor isteğe bağlı. */
-export function devirRowIletisi({ what = "Bu kayıt", date = "", amountMinor = null, action = "değiştirilemez" } = {}) {
+// 2.5.3 P3b (B 208): rol "pos" — satır açılış değil, K'de bankaya geçmemiş POS kaydının devirle yeni yılda bırakılan İZİ (göç 67 devir_role 'pos'; lib/devir/apply.mjs keepPosTrace).
+// Önceden bu iz için de 'devir açılış satırıdır' yazıyordu. Kural ve kod (409 devir-row) aynen; yalnız ne oldu / neden cümlesi.
+export function devirRowIletisi({ what = "Bu kayıt", date = "", amountMinor = null, action = "değiştirilemez", rol = "" } = {}) {
   const amount = amountMinor === null || amountMinor === undefined ? "" : ` (${tlText(amountMinor)})`;
+  const iz = rol === "pos";
   return devirIletisi({
     kod: DEVIR_ROW_CODE,
     seviye: "durdurur",
-    baslik: "Devir Açılış Satırı",
-    neOldu: `${what}${date ? ` ${dayText(date)} tarihli` : ""} devir açılış satırıdır${amount}; ${action}`,
-    neden: "Devir açılış satırları yıl sonu devrinin arşivdeki kayıtlardan hesapladığı bakiyelerdir; elle değiştirilirse yeni yılın açılışı arşivle tutmaz",
+    baslik: iz ? "Devirle Taşınan POS İzi" : "Devir Açılış Satırı",
+    neOldu: iz
+      ? `${what}${date ? ` ${dayText(date)} tarihli` : ""}${amount} açılış satırı değil; kesim gününde bankaya geçmemiş bir POS kaydının yıl sonu devriyle yeni yılda bırakılan izidir; ${action}`
+      : `${what}${date ? ` ${dayText(date)} tarihli` : ""} devir açılış satırıdır${amount}; ${action}`,
+    neden: iz
+      ? "İz, bekleyen POS tutarının yeni yılda bankaya aktarılabilmesi için tutulur; miktarı ve tutarı devrin açılışında sayıldı, elle değiştirilirse yeni yılın açılışı arşivle tutmaz"
+      : "Devir açılış satırları yıl sonu devrinin arşivdeki kayıtlardan hesapladığı bakiyelerdir; elle değiştirilirse yeni yılın açılışı arşivle tutmaz",
     neYapmali: ["Açılış tutarı yanlışsa eski yılın kaydını düzeltmek için yönetici Yıl Sonu Devri'nden Devri Yenile'yi kullanmalı", "Yeni yılda bir fark kapatılacaksa ayrı bir düzeltme hareketi girin"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Verileriniz değişmedi",
@@ -86,6 +104,16 @@ export function devirCarriedAccountRun(store, row) {
 }
 
 /** Satırın devir satırı olup olmadığı (tablo + kimlik; tek sorgu). Göç 56 öncesi dosyada (sütun yok) her zaman "". */
+/** 2.5.3 P3b (B 208): satırın devir rolü (göç 62 / 67 devir_role; 'pos' = bekleyen POS izi). Sütun yoksa (eski dosya) "". */
+export function devirRoleOf(store, table, id) {
+  if (!id) return "";
+  try {
+    return String(store.get(`SELECT devir_role AS r FROM ${table} WHERE id = ?`, id)?.r || "");
+  } catch {
+    return "";
+  }
+}
+
 export function devirRunOf(store, table, id) {
   if (!id) return "";
   try {

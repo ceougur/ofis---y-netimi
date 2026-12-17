@@ -1,0 +1,32 @@
+{
+  "ad": "p345b-alan-p3-UTC",
+  "komut": "node --test test/devir-d4c1-geri-al.test.mjs test/devir-d4c1-ileti.test.mjs test/devir-d4c1-kesinti.test.mjs test/devir-d4c1-whatsapp.test.mjs test/devir-d4c2-b1-bag.test.mjs test/devir-d4c2-d5-girdileri.test.mjs test/devir-d4c2-geri-al-sayim.test.mjs test/devir-d4c2-yenile-kesinti.test.mjs test/devir-d4c2-yenile.test.mjs test/devir-d4c3-001-yenile-kesinti.test.mjs test/devir-d4c3-001-yenile.test.mjs test/devir-d4c3-b5.test.mjs test/devir-d4c3-g.test.mjs test/devir-d4c3-v251.test.mjs test/devir-d4c3-yaris.test.mjs test/devir-d4c4-b1.test.mjs test/devir-d4c4-cakisma.test.mjs test/devir-d4c4-k1-ozet.test.mjs test/devir-d4c4-kdv.test.mjs test/devir-d4c4-kilit-tek-yer.test.mjs test/devir-d4c4-neden.test.mjs test/devir-d4c4-sifirla-kilit.test.mjs test/devir-d4on-belge-temizligi-251.test.mjs test/devir-d4on-yedek-tasima-251.test.mjs test/devir-d4on-yol-251.test.mjs test/devir-d5-saf.test.mjs test/devir-d5t2-saf.test.mjs test/devir-d5t3-saf.test.mjs test/devir-dz1-253.test.mjs test/devir-hiz-onizleme.test.mjs test/devir-hiz-yedek.test.mjs test/devir-kta-is9-mahsup.test.mjs test/devir-kta-ks362-tur.test.mjs test/devir-kta-v251.test.mjs test/devir-kta-x-pos.test.mjs test/devir-kta-yenile-geri-al.test.mjs test/devir-ktaiade-a-acik.test.mjs test/devir-ktaiade-b-alis.test.mjs test/devir-ktaiade-b-iade.test.mjs test/devir-ktaiade-b-v251.test.mjs test/devir-ktaiade-b-yenile.test.mjs test/devir-ktaiade-c-iade-kalemi.test.mjs test/devir-ktapos.test.mjs test/devir-ktapos2-goc.test.mjs test/devir-ktapos2.test.mjs test/devir-ktb-o2-iki-sirket.test.mjs",
+  "commit": "c6634e6d74a6c91ee78e32cc07126b6ebbee968e",
+  "dal": "worktree-agent-afdb0496b894a3cb5",
+  "kirli": 0,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-14T00:40:05.074Z",
+  "sure_sn": 135.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 489,
+    "gecen": 489,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-14/p345b-alan-p3-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-afdb0496b894a3cb5",
+  "ham_cikti_sha256": "3c9f17ba8b2f1a2fcad0a49f69055b772019df2d72a1e188b5eef18cba7c970b",
+  "ham_cikti_bayt": 229291
+}

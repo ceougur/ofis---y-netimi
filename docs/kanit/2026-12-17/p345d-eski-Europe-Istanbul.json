@@ -1,0 +1,63 @@
+{
+  "ad": "p345d-eski-Europe-Istanbul",
+  "komut": "node --test --test-name-pattern=P345d test/devir-p4a-yaslandirma-253.test.mjs",
+  "commit": "d9d8a93c762a9f882febe5ef29e6e3714af521f6",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v2771 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-17T03:50:03.671Z",
+  "sure_sn": 5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 7,
+    "gecen": 1,
+    "basarisiz": 6,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 6 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahsilatın artanı; yaşlandırmada parçanın kuyruk kalanı; parça kartın taksitinde (devirli = devirsiz) › madde 1 (YÜKSEK-1) — fatura payının parçası karta eşlenmez: R9 Gecikmiş 400, VG 600 · 31–60 1.000, kart 1.400 / 600; devirli = devirsiz",
+      "konum": "test/devir-p4a-yaslandirma-253.test.mjs:831:3",
+      "hata": "R9 cari kartı (bakiye, Gecikmiş): [160000,0] · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahsilatın artanı; yaşlandırmada parçanın kuyruk kalanı; parça kartın taksitinde (devirli = devirsiz) › madde 2 (YÜKSEK-2) — bağlı tahsilatın artanı önce kartın öbür parçasına; yaşlandırma parçanın kuyruk kalanıyla: R6 Gecikmiş 0, VG 1.000 · 90+ 800; X2 61–90 500 · 90+ 1.000",
+      "konum": "test/devir-p4a-yaslandirma-253.test.mjs:840:3",
+      "hata": "R6 cari kartı: [180000,20000] · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahsilatın artanı; yaşlandırmada parçanın kuyruk kalanı; parça kartın taksitinde (devirli = devirsiz) › madde 3 (ORTA-1) — parçanın şüphesiz kalanı kart taksiti: R7 '2. taksit (kalan)' 300, X1 '1. taksit (kalan)' 300; 'Tahsil Edilecek Borç' YOK",
+      "konum": "test/devir-p4a-yaslandirma-253.test.mjs:848:3",
+      "hata": "R7 Nakit Akış: [\"R7 2026-10-20 300 account Tahsil Edilecek Borç\",\"R7 kart 2027-02-20 700 plan 3. taksit (kalan)\"] · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahsilatın artanı; yaşlandırmada parçanın kuyruk kalanı; parça kartın taksitinde (devirli = devirsiz) › madde 4 (ORTA-2, S-DKP345C-1 = A) — Taksit Kartları devirsiz gibi: Ödenen / Kalan, taksit satırları ve durum; Geciken Taksitler aynı",
+      "konum": "test/devir-p4a-yaslandirma-253.test.mjs:860:3",
+      "hata": "R8 Taksit Kartı Ödenen / Kalan · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahsilatın artanı; yaşlandırmada parçanın kuyruk kalanı; parça kartın taksitinde (devirli = devirsiz) › bütün cariler devirli = devirsiz (yaşlandırma satırı, cari kartı, takvim, Nakit Akış — kart satırları); Mizan 120 / 128 / 129 ve özet aynı",
+      "konum": "test/devir-p4a-yaslandirma-253.test.mjs:867:3",
+      "hata": "sonra R6 yaşlandırma satırı · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahsilatın artanı; yaşlandırmada parçanın kuyruk kalanı; parça kartın taksitinde (devirli = devirsiz) › devrin parça kimliği: kart kaleminin payı `t.<taksit>` (o taksitin kimliği), fatura payı `k`",
+      "konum": "test/devir-p4a-yaslandirma-253.test.mjs:880:3",
+      "hata": "R6 iki taksit parçası · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-17/p345d-eski-Europe-Istanbul.log",
+  "klasor": "/root/destek-ortam/p345d/eski-p345c",
+  "ham_cikti_sha256": "3cca8588adb5793be92a66a433e67685d2a0c625e47cb7360ddb2e35a64dc8b5",
+  "ham_cikti_bayt": 24329
+}

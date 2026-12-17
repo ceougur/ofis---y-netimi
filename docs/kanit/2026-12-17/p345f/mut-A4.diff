@@ -1,0 +1,19 @@
+--- /root/destek-ortam/p345f/oq-aday.mjs	2026-12-17 17:18:38.240315953 +0000
++++ /home/user/ofis---y-netimi/.claude/worktrees/agent-a96d7d0295c487404/server/lib/obligation-queue.mjs	2026-12-17 17:19:59.184107273 +0000
+@@ -1227,6 +1227,8 @@
+       }
+     }
+     let net = card.payments.reduce((sum, p) => sum + p.amount - (p.targeted || 0) - (p.viaParts || 0), 0);
++    const opnM = devirParts.length ? 0 : card.payments.reduce((t, p) => t + (p.line.devirOpening ? p.amount : 0), 0);
++    net -= opnM;
+     // Ç5-B tur 2a (komşu cheques-overview "karşılıksız çek taksiti yeniden açar"): kartın tahsilat havuzu eksiye düşerse (iade / karşılıksız çekin ters kaydı bağlı
+     // tahsilattan çok) bağlı paylar EN YENİ taksitten geriye azalır — lib/plans.mjs allocate kural 3 ile aynı; kalan eksi Taksit İadesi kalemidir.
+     if (net < 0 && targets.length) {
+@@ -1248,6 +1250,7 @@
+         net += cut;
+       }
+     }
++    net += opnM;
+     const last = card.payments.filter(p => p.amount > 0).at(-1)?.line || card.payments.at(-1).line;
+     // Bağlı tahsilatın kilitle kesilen ya da taksitini aşan payı kartın öbür tahsilatlarına katılır. 2.5.1 S-T4-1-K = A: havuzun bağ günü havuzdaki en geç tahsilatın TARİHİ (önceden
+     // en geç yazım / bağ anı).

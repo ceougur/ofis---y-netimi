@@ -1,0 +1,53 @@
+# P2c mutantları: MUT ortam değişkenine göre /root/destek-ortam/p2c/mut ağacında dosyaları değiştirir (önce git checkout ile temizlenir).
+import os, pathlib, subprocess, sys
+root = pathlib.Path("/root/destek-ortam/p2c/mut")
+subprocess.run(["git", "-C", str(root), "checkout", "--", "server"], check=True)
+mut = sys.argv[1]
+vc = root / "server/lib/vat-carry.mjs"
+s = vc.read_text()
+loop_old = s[s.index("    let waiting = 0;"):s.index("    let rest = waiting + kept;")]
+def setloop(body):
+    global s
+    s = s.replace(loop_old, body)
+if mut == "a":  # bütün hücreleri netleştir (P2b tabanı)
+    setloop("    let waiting = [...cells.values()].reduce((sum, minor) => sum + minor, 0);\n    let kept = 0;\n")
+elif mut == "b":  # yalnız devredilen yılın (K) hücreleri
+    setloop("    let waiting = sorted.filter(([period]) => yearOf(period) === year - 1).reduce((sum, [, minor]) => sum + minor, 0);\n    let kept = 0;\n")
+elif mut == "b2":  # önceki yılların bütün artı hücrelerini at (eşleştirmesiz)
+    setloop("    let waiting = sorted.filter(([period, minor]) => minor < 0 || yearOf(period) >= year - 1).reduce((sum, [, minor]) => sum + minor, 0);\n    let kept = 0;\n")
+elif mut == "c":  # dar kontrolün önerisi: fişin saklı taşıması (fişteki İ − ayın bugünkü İ'si), açılışın eksi hücreleri üst sınır
+    setloop("    let waiting = sorted.filter(([, minor]) => minor < 0).reduce((sum, [, minor]) => sum + minor, 0);\n    let kept = 0;\n")
+    old = "      const item = openings[state.opened];\n      state.items.push({ origin: item.year, month: String(item.month || \"\"), minor: Number(item.minor) });"
+    assert old in s
+    new = ("      const item = openings[state.opened];\n"
+           "      const neg = openings.filter(other => other.year === item.year).reduce((sum, other) => sum + Number(other.minor), 0);\n"
+           "      const first = list.find(other => yearOf(other.month) === item.year);\n"
+           "      const fis = first ? Math.min(0, (Number(first.inMinor) || 0) - (Number(inputOf(first.month)) || 0)) : 0;\n"
+           "      const cap = Math.max(neg, fis);\n"
+           "      const share = neg ? Math.round(Number(item.minor) * cap / neg) : 0;\n"
+           "      if (share < 0) state.items.push({ origin: item.year, month: String(item.month || \"\"), minor: share });")
+    s = s.replace(old, new)
+elif mut in ("d", "d2"):
+    pass
+else:
+    raise SystemExit("bilinmeyen mutant")
+vc.write_text(s)
+OLD = ("function vatOpeningResidueOld(entries = []) {\n  const prefix = \"voucher-open:devir-vat:\";\n  const byYear = new Map();\n  for (const entry of entries) {\n    const id = String(entry?.id || \"\");\n    if (!id.startsWith(prefix)) continue;\n"
+       "    const period = id.slice(prefix.length).split(\":\").at(-1);\n    const month = String(entry.date || \"\").slice(0, 7);\n    if (!/^\\d{4}-\\d{2}$/.test(period) || !/^\\d{4}-\\d{2}$/.test(month) || period >= month) continue;\n"
+       "    for (const line of entry.lines || []) {\n      if (String(line.account) !== \"191\") continue;\n      const y = Number(month.slice(0, 4));\n      const cells = byYear.get(y) || new Map();\n      cells.set(period, (cells.get(period) || 0) + (Number(line.debit) || 0) - (Number(line.credit) || 0));\n      byYear.set(y, cells);\n    }\n  }\n"
+       "  const out = [];\n  for (const [year, cells] of [...byYear].sort((a, b) => a[0] - b[0])) {\n    let rest = [...cells.values()].reduce((sum, minor) => sum + minor, 0);\n    if (rest >= 0) continue;\n    const parts = [];\n"
+       "    for (const [month, minor] of [...cells].filter(([, minor]) => minor < 0).sort((a, b) => (a[0] < b[0] ? 1 : -1))) {\n      if (rest >= 0) break;\n      const take = Math.max(rest, minor);\n      parts.push({ year, month, minor: take });\n      rest -= take;\n    }\n    out.push(...parts.reverse());\n  }\n  return out;\n}\n")
+if mut == "d":  # yalnız devir ön denetimi eski toplamı okur
+    pr = root / "server/lib/devir/plan-reader.mjs"
+    t = pr.read_text()
+    assert "  const opening = vatOpeningResidue(live);" in t
+    t = t.replace("  const opening = vatOpeningResidue(live);", "  const opening = vatOpeningResidueOld(live);") + "\n" + OLD
+    pr.write_text(t)
+if mut == "d2":  # yalnız KDV Özeti (rapor zinciri) eski toplamı okur
+    tx = root / "server/routes/tax.mjs"
+    t = tx.read_text()
+    old = "      const owed = table.opening().map("
+    assert old in t
+    t = t.replace(old, "      const owed = vatOpeningResidueOld(entries).map(") + "\n" + OLD
+    tx.write_text(t)
+print("mutant", mut, "uygulandı")

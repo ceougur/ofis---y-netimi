@@ -1,0 +1,32 @@
+{
+  "ad": "p2-son-o1-utc",
+  "komut": "node --test --test-reporter=tap test/devir-son-o1-kdv-azalis-252.test.mjs",
+  "commit": "f1739cea9d9cbd600b5d734c09d11f9505810634",
+  "dal": "worktree-agent-a5a356539fad27834",
+  "kirli": 3,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T09:43:54.176Z",
+  "sure_sn": 31.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 12,
+    "gecen": 12,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p2/kanit/2026-12-12/p2-son-o1-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5a356539fad27834",
+  "ham_cikti_sha256": "44fcca4e487d7b32711e7c5e480045701cf777ccd6722076e516498717ecd0e1",
+  "ham_cikti_bayt": 8728
+}

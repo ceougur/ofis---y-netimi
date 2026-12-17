@@ -1,0 +1,973 @@
+TAP version 13
+# (node:22545) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Ç7b KG-7 — alış faturasında KDV İndirim Dönemi
+    # Subtest: (1) sınırlar: belge ayı (boş saklanır) … izleyen yılın Aralık'ı; dışı 400 ve ileti; satışta / iadede / biçim dışı 400
+    ok 1 - (1) sınırlar: belge ayı (boş saklanır) … izleyen yılın Aralık'ı; dışı 400 ve ileti; satışta / iadede / biçim dışı 400
+      ---
+      duration_ms: 170.638627
+      type: 'test'
+      ...
+    # Subtest: (2) Aralık faturası Ocak dönemine: Aralık mahsubunda YOK, Ocak'ta VAR; defter maddesi belge tarihinde (191 Aralık sonunda 400)
+    ok 2 - (2) Aralık faturası Ocak dönemine: Aralık mahsubunda YOK, Ocak'ta VAR; defter maddesi belge tarihinde (191 Aralık sonunda 400)
+      ---
+      duration_ms: 676.958447
+      type: 'test'
+      ...
+    # Subtest: (3) Düzenle: dönemi mahsubu yapılmış aya almak ARTIRAN fark (Güncel Değil); geri almak temizler; aralık dışı tarih 400; kilit / mahsup engeli YOK (M8 (6))
+    ok 3 - (3) Düzenle: dönemi mahsubu yapılmış aya almak ARTIRAN fark (Güncel Değil); geri almak temizler; aralık dışı tarih 400; kilit / mahsup engeli YOK (M8 (6))
+      ---
+      duration_ms: 376.216343
+      type: 'test'
+      ...
+    # Subtest: (4) dönemi yıl sınırının ötesine alınan KDV: Aralık 2026 mahsubu 'Mahsuptan Sonra Değişti' (KB2-1 = A), Şubat'a taşınmaz; yıl içinde (Ocak → Şubat) S4 taşıması; İptal Et dönem ayından düşer
+    not ok 4 - (4) dönemi yıl sınırının ötesine alınan KDV: Aralık 2026 mahsubu 'Mahsuptan Sonra Değişti' (KB2-1 = A), Şubat'a taşınmaz; yıl içinde (Ocak → Şubat) S4 taşıması; İptal Et dönem ayından düşer
+      ---
+      duration_ms: 111.177807
+      type: 'test'
+      location: '/root/destek-ortam/p2/eski-d3e/test/c7b-kdv-donemi-250.test.mjs:129:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Şubat: kendi 300 − taşınan 100 (KB2-1 = A)
+        + actual - expected
+        
+          [
+        +   0,
+        +   -30000
+        -   20000,
+        -   -10000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 20000
+        1: -10000
+      actual:
+        0: 0
+        1: -30000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2/eski-d3e/test/c7b-kdv-donemi-250.test.mjs:135:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (5) alıştan iade faturasında alan yok (400); iade kendi ayında
+    ok 5 - (5) alıştan iade faturasında alan yok (400); iade kendi ayında
+      ---
+      duration_ms: 35.362723
+      type: 'test'
+      ...
+    1..5
+not ok 1 - Ç7b KG-7 — alış faturasında KDV İndirim Dönemi
+  ---
+  duration_ms: 2820.386386
+  type: 'suite'
+  location: '/root/destek-ortam/p2/eski-d3e/test/c7b-kdv-donemi-250.test.mjs:29:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:22551) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.1 M1 küçük tur 2 — KDV Özeti karma ay (S-M1K-1 = A): kararın örneği AYNEN, satış silinmesi + alış iptali, iki şirket
+    # Subtest: 001 kararın örneği: Ocak 600 (İ fişten 500, 391 bugünkü 1.100), Şubat 700, Ocak–Şubat 1.300 = 391; karma notu; fişler, ön izleme ve defter değişmez; ekran = PDF = Excel
+    ok 1 - 001 kararın örneği: Ocak 600 (İ fişten 500, 391 bugünkü 1.100), Şubat 700, Ocak–Şubat 1.300 = 391; karma notu; fişler, ön izleme ve defter değişmez; ekran = PDF = Excel
+      ---
+      duration_ms: 434.141455
+      type: 'test'
+      ...
+    # Subtest: 001 aralıklar: Mart fişi 400 → Ocak–Mart 1.700, Şubat–Mart 1.100 (notsuz), Bu Yıl ve Tüm Zamanlar 1.700 — hepsi 391 − 191
+    ok 2 - 001 aralıklar: Mart fişi 400 → Ocak–Mart 1.700, Şubat–Mart 1.100 (notsuz), Bu Yıl ve Tüm Zamanlar 1.700 — hepsi 391 − 191
+      ---
+      duration_ms: 194.337196
+      type: 'test'
+      ...
+    # Subtest: 002 satış silinmesi + alış iptali (391 azaldı, İ azaldı): Ocak 400 (900 − 500 fişten), Şubat 700, Ocak–Şubat 1.100 = 391; karma notu; 001 etkilenmez
+    ok 3 - 002 satış silinmesi + alış iptali (391 azaldı, İ azaldı): Ocak 400 (900 − 500 fişten), Şubat 700, Ocak–Şubat 1.100 = 391; karma notu; 001 etkilenmez
+      ---
+      duration_ms: 327.884303
+      type: 'test'
+      ...
+    1..3
+ok 2 - 2.5.1 M1 küçük tur 2 — KDV Özeti karma ay (S-M1K-1 = A): kararın örneği AYNEN, satış silinmesi + alış iptali, iki şirket
+  ---
+  duration_ms: 3489.002916
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 2 — KDV Özeti karma ay: devreden yönde, yön dönmesi ve yıl dönümü
+    # Subtest: 001 devreden yönde karma: Mart 300 − 1.000 → sonraki 700 (taban 300); Nisan zincirde 700 devredenle 700 + 'Zincirle Uyuşmayan' (fiş 800'le); Mart–Nisan 700 = 391 − 191; onarımda aynı
+    ok 1 - 001 devreden yönde karma: Mart 300 − 1.000 → sonraki 700 (taban 300); Nisan zincirde 700 devredenle 700 + 'Zincirle Uyuşmayan' (fiş 800'le); Mart–Nisan 700 = 391 − 191; onarımda aynı
+      ---
+      duration_ms: 303.694882
+      type: 'test'
+      ...
+    # Subtest: 002 yön dönmesi + yıl dönümü: Aralık 2026 yeniden yapılacak mahsup — rapor bugünkü hesap 200 (2.5.3 P2; önceden karma 0 / 0 / 300); Ocak 2027 200; Aralık–Ocak 400 = 391; Ocak fişi 200, uyuşmazlık yok; onarım
+    not ok 2 - 002 yön dönmesi + yıl dönümü: Aralık 2026 yeniden yapılacak mahsup — rapor bugünkü hesap 200 (2.5.3 P2; önceden karma 0 / 0 / 300); Ocak 2027 200; Aralık–Ocak 400 = 391; Ocak fişi 200, uyuşmazlık yok; onarım
+      ---
+      duration_ms: 20.907998
+      type: 'test'
+      location: '/root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-karma-251.test.mjs:271:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Aralık: bugünkü hesap — 391 200, İ 0 → ödenecek 200 [["Hesaplanan KDV (391) (İadeler Düşülmüş)","200,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","0,00 TL"],["Sonraki Döneme Devreden KDV","300,00 TL"],["KDV Mahsup Fişi","Aralık 2026"],["Mahsuptan Sonra Değişen Ay","Aralık 2026 (mahsup fişi güncel değil — Hesaplanan KDV bugünkü kayıtlardan, İndirilecek KDV kesilmiş mahsup fişinden alındı, azalma sonraki mahsupta düşülür; mahsubu geri alıp yeniden mahsup edin)"]]
+        + actual - expected
+        
+          [
+            0,
+        -   20000,
+            0,
+        +   30000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 20000
+        2: 0
+      actual:
+        0: 0
+        1: 0
+        2: 30000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-karma-251.test.mjs:273:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 3 - 2.5.1 M1 küçük tur 2 — KDV Özeti karma ay: devreden yönde, yön dönmesi ve yıl dönümü
+  ---
+  duration_ms: 3415.943229
+  type: 'suite'
+  location: '/root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-karma-251.test.mjs:216:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 2 — KDV Özeti tutarlılık tablosu: yalnız azalma / yalnız 391 / ikisi birden / hiçbiri / İ arttı (her biri ayrı şirkette)
+    # Subtest: hiçbiri + yalnız İ azaldı (S-DKM1-1 = A)
+        # Subtest: 001 hiçbiri: Ocak 500, Ocak–Şubat 700 = 391 − 191; not; onarımda fişler 500 / 200 (toplam = rapor)
+        ok 1 - 001 hiçbiri: Ocak 500, Ocak–Şubat 700 = 391 − 191; not; onarımda fişler 500 / 200 (toplam = rapor)
+          ---
+          duration_ms: 131.609808
+          type: 'test'
+          ...
+        # Subtest: 002 yalnız İ azaldı (S-DKM1-1 = A): Ocak 500, Ocak–Şubat 900 = 391 − 191; not; onarımda fişler 700 / 200 (toplam = rapor)
+        ok 2 - 002 yalnız İ azaldı (S-DKM1-1 = A): Ocak 500, Ocak–Şubat 900 = 391 − 191; not; onarımda fişler 700 / 200 (toplam = rapor)
+          ---
+          duration_ms: 135.170527
+          type: 'test'
+          ...
+        1..2
+    ok 1 - hiçbiri + yalnız İ azaldı (S-DKM1-1 = A)
+      ---
+      duration_ms: 2648.265717
+      type: 'suite'
+      ...
+    # Subtest: yalnız 391 değişti (S-M1-3 = C) + ikisi birden (S-M1K-1 = A)
+        # Subtest: 001 yalnız 391 değişti (S-M1-3 = C): Ocak 600, Ocak–Şubat 800 = 391 − 191; not; onarımda fişler 600 / 200 (toplam = rapor)
+        ok 1 - 001 yalnız 391 değişti (S-M1-3 = C): Ocak 600, Ocak–Şubat 800 = 391 − 191; not; onarımda fişler 600 / 200 (toplam = rapor)
+          ---
+          duration_ms: 130.252034
+          type: 'test'
+          ...
+        # Subtest: 002 ikisi birden (S-M1K-1 = A): Ocak 600, Ocak–Şubat 1000 = 391 − 191; not; onarımda fişler 800 / 200 (toplam = rapor)
+        ok 2 - 002 ikisi birden (S-M1K-1 = A): Ocak 600, Ocak–Şubat 1000 = 391 − 191; not; onarımda fişler 800 / 200 (toplam = rapor)
+          ---
+          duration_ms: 111.570123
+          type: 'test'
+          ...
+        1..2
+    ok 2 - yalnız 391 değişti (S-M1-3 = C) + ikisi birden (S-M1K-1 = A)
+      ---
+      duration_ms: 2919.16619
+      type: 'suite'
+      ...
+    # Subtest: İ arttı + 391 değişti (S-M1-3 = C)
+        # Subtest: 001 İ arttı + 391 değişti (S-M1-3 = C): Ocak 500, Ocak–Şubat 700 = 391 − 191; not; onarımda fişler 500 / 200 (toplam = rapor)
+        ok 1 - 001 İ arttı + 391 değişti (S-M1-3 = C): Ocak 500, Ocak–Şubat 700 = 391 − 191; not; onarımda fişler 500 / 200 (toplam = rapor)
+          ---
+          duration_ms: 124.397302
+          type: 'test'
+          ...
+        1..1
+    ok 3 - İ arttı + 391 değişti (S-M1-3 = C)
+      ---
+      duration_ms: 2104.94784
+      type: 'suite'
+      ...
+    1..3
+ok 4 - 2.5.1 M1 küçük tur 2 — KDV Özeti tutarlılık tablosu: yalnız azalma / yalnız 391 / ikisi birden / hiçbiri / İ arttı (her biri ayrı şirkette)
+  ---
+  duration_ms: 7672.779806
+  type: 'suite'
+  ...
+# (node:22554) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.2 KDV-7 — S-DKA-1 öneri A: Temmuz (kayıtsız) atlanır, Ağustos mahsup; arada Şubat alışı İptal Et (bugün 03.09.2026)
+    # Subtest: fişler (veri tabanı): Ocak–Haziran 1.000 / 500 / 200 / 500 / 300 / 100; Ağustos 0 / 700 / 0 (391 200 − (191 0 − 500)); mizan 360 alacak 3.300 (fiş / defter DEĞİŞMEDİ)
+    ok 1 - fişler (veri tabanı): Ocak–Haziran 1.000 / 500 / 200 / 500 / 300 / 100; Ağustos 0 / 700 / 0 (391 200 − (191 0 − 500)); mizan 360 alacak 3.300 (fiş / defter DEĞİŞMEDİ)
+      ---
+      duration_ms: 36.25138
+      type: 'test'
+      ...
+    # Subtest: rapor = fiş: Temmuz 0 / 0 / 0 (adım yok — taban 0 / 500 / 0), Ağustos 0 / 700 / 0 + 'Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)' 500 (taban 200); not yok
+    ok 2 - rapor = fiş: Temmuz 0 / 0 / 0 (adım yok — taban 0 / 500 / 0), Ağustos 0 / 700 / 0 + 'Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)' 500 (taban 200); not yok
+      ---
+      duration_ms: 240.413948
+      type: 'test'
+      ...
+    # Subtest: dönem seçenekleri: Temmuz–Ağustos 700, Üçüncü Çeyrek 700, Bu Yıl 3.300 = 391 4.600 − 191 1.300, Tüm Zamanlar 3.300; satır Ağustos'ta; ekran = PDF = Excel
+    ok 3 - dönem seçenekleri: Temmuz–Ağustos 700, Üçüncü Çeyrek 700, Bu Yıl 3.300 = 391 4.600 − 191 1.300, Tüm Zamanlar 3.300; satır Ağustos'ta; ekran = PDF = Excel
+      ---
+      duration_ms: 309.903616
+      type: 'test'
+      ...
+# (node:22554) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22554) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Dönem Kilidi Temmuz'u kapsıyor (31.07): sayılar AYNEN; Ağustos Ters Kaydet → Temmuz azalışı alır (zincirde son fişten sonraki ilk ay) → Ağustos yeniden mahsup 700 = önce
+    ok 4 - Dönem Kilidi Temmuz'u kapsıyor (31.07): sayılar AYNEN; Ağustos Ters Kaydet → Temmuz azalışı alır (zincirde son fişten sonraki ilk ay) → Ağustos yeniden mahsup 700 = önce
+      ---
+      duration_ms: 840.12563
+      type: 'test'
+      ...
+    # Subtest: 002: iki ardışık kayıtsız ay (Mart, Nisan) atlanır → Mayıs fişi 0 / 700 / 0 = rapor; Mart ve Nisan 0 / 0 / 0; 001'e karışmaz
+    ok 5 - 002: iki ardışık kayıtsız ay (Mart, Nisan) atlanır → Mayıs fişi 0 / 700 / 0 = rapor; Mart ve Nisan 0 / 0 / 0; 001'e karışmaz
+      ---
+      duration_ms: 64.936766
+      type: 'test'
+      ...
+    1..5
+ok 5 - 2.5.2 KDV-7 — S-DKA-1 öneri A: Temmuz (kayıtsız) atlanır, Ağustos mahsup; arada Şubat alışı İptal Et (bugün 03.09.2026)
+  ---
+  duration_ms: 5061.617548
+  type: 'suite'
+  ...
+# Subtest: 2.5.2 KDV-7 — DÜŞÜK (1): ayın son günü (31.08) bütün aylar mahsuplu, sonra Şubat alışı İptal Et
+    # Subtest: fişler Ocak–Ağustos 1.000 / 500 / 200 / 500 / 300 / 100 / 500 / 200 (Ağustos mahsubu 31.08'de)
+    ok 1 - fişler Ocak–Ağustos 1.000 / 500 / 200 / 500 / 300 / 100 / 500 / 200 (Ağustos mahsubu 31.08'de)
+      ---
+      duration_ms: 1.670882
+      type: 'test'
+      ...
+    # Subtest: 31.08: Bu Yıl Ödenecek 3.800 = 391 5.100 − 191 1.300 (taban 3.300 — ertesi güne kadar eksik); Eylül satırı 500 = Eylül ön izlemesi
+    ok 2 - 31.08: Bu Yıl Ödenecek 3.800 = 391 5.100 − 191 1.300 (taban 3.300 — ertesi güne kadar eksik); Eylül satırı 500 = Eylül ön izlemesi
+      ---
+      duration_ms: 137.518091
+      type: 'test'
+      ...
+    # Subtest: 31.08: Tüm Zamanlar (bugüne kadar) ve Bu Ay 3.300 / 200 — sayılar AYNEN; 'İndirilecek KDV Azalışı Düşülecek Ay' notu Eylül 500'ü söyler
+    ok 3 - 31.08: Tüm Zamanlar (bugüne kadar) ve Bu Ay 3.300 / 200 — sayılar AYNEN; 'İndirilecek KDV Azalışı Düşülecek Ay' notu Eylül 500'ü söyler
+      ---
+      duration_ms: 68.675387
+      type: 'test'
+      ...
+    # Subtest: ertesi gün (01.09): Bu Yıl ve Tüm Zamanlar 3.800, not yok — eskisi gibi
+    ok 4 - ertesi gün (01.09): Bu Yıl ve Tüm Zamanlar 3.800, not yok — eskisi gibi
+      ---
+      duration_ms: 15.425498
+      type: 'test'
+      ...
+    1..4
+ok 6 - 2.5.2 KDV-7 — DÜŞÜK (1): ayın son günü (31.08) bütün aylar mahsuplu, sonra Şubat alışı İptal Et
+  ---
+  duration_ms: 3033.939984
+  type: 'suite'
+  ...
+# Subtest: 2.5.2 KDV-7 — DÜŞÜK (1) yıl sonu: 31.12.2026 Aralık mahsuplu, Kasım alışı İptal Et → azalış Ocak 2027'de
+    # Subtest: 31.12: Bu Yıl (2026) 1.200 = 391 − 191 (Aralık 'güncel değil' — KB2-1 = A), 'Düşülecek Ay' notu yok; Ocak 2027 raporu 0 / 0 / 0 = ön izleme; 01.01.2027 Bu Yıl (2027) 0, özet satırı yok
+    not ok 1 - 31.12: Bu Yıl (2026) 1.200 = 391 − 191 (Aralık 'güncel değil' — KB2-1 = A), 'Düşülecek Ay' notu yok; Ocak 2027 raporu 0 / 0 / 0 = ön izleme; 01.01.2027 Bu Yıl (2027) 0, özet satırı yok
+      ---
+      duration_ms: 12.811569
+      type: 'test'
+      location: '/root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:333:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Bu Yıl 2026 Ödenecek 1.200 = Kasım 500 (fiş) + Aralık 700 (bugünkü hesap; önce 700 = fişler) [["Hesaplanan KDV (391) (İadeler Düşülmüş)","1.200,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","700,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Kasım 2026, Aralık 2026"],["Mahsuptan Sonra Değişen Ay","Kasım 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)"],["İndirilecek KDV Azalışı Düşülecek Ay","Ocak 2027: 500,00 TL (Kasım 2026) (mahsubu kesilmiş aylardan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar sonraki ayın mahsubunda düşülür; bu aralığın ödenecek ve devreden KDV'sine girmedi)"]]
+        + actual - expected
+        
+          [
+            120000,
+            0,
+            0,
+        +   70000,
+        -   120000,
+            0
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 120000
+        1: 0
+        2: 0
+        3: 120000
+        4: 0
+      actual:
+        0: 120000
+        1: 0
+        2: 0
+        3: 70000
+        4: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:335:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 7 - 2.5.2 KDV-7 — DÜŞÜK (1) yıl sonu: 31.12.2026 Aralık mahsuplu, Kasım alışı İptal Et → azalış Ocak 2027'de
+  ---
+  duration_ms: 2132.704217
+  type: 'suite'
+  location: '/root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:317:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.2 KDV-7 — DÜŞÜK (2): Haziran fişinden SONRA Şubat alışı İptal Et (−500) ve Haziran'a alış KDV +300 — azalış satırının adı
+    # Subtest: Haziran 0 / 100 / 0 (fiş DEĞİŞMEDİ) satırı 'Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026)' 300 (taban 'Önceki Dönem …'); Temmuz 'Önceki Dönem … (Şubat 2026)' 200 = ön izleme
+    ok 1 - Haziran 0 / 100 / 0 (fiş DEĞİŞMEDİ) satırı 'Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026)' 300 (taban 'Önceki Dönem …'); Temmuz 'Önceki Dönem … (Şubat 2026)' 200 = ön izleme
+      ---
+      duration_ms: 111.988331
+      type: 'test'
+      ...
+    1..1
+ok 8 - 2.5.2 KDV-7 — DÜŞÜK (2): Haziran fişinden SONRA Şubat alışı İptal Et (−500) ve Haziran'a alış KDV +300 — azalış satırının adı
+  ---
+  duration_ms: 2579.630941
+  type: 'suite'
+  ...
+# Subtest: 2.5.2 KDV-7 tur 2 — S-KDV7-1 = B: V3 (azalış Ağustos fişinden SONRA) ve V6 (kısmen önce / kısmen sonra); bugün 03.09.2026
+    # Subtest: fişler ve mizan (veri tabanı; DEĞİŞMEDİ): 001 Ağustos 0 / 200 / 0, mizan 31.08 360 alacak 2.800, 191 alacak 500; 002 Şubat 300, Ağustos 700, 360 alacak 3.100
+    ok 1 - fişler ve mizan (veri tabanı; DEĞİŞMEDİ): 001 Ağustos 0 / 200 / 0, mizan 31.08 360 alacak 2.800, 191 alacak 500; 002 Şubat 300, Ağustos 700, 360 alacak 3.100
+      ---
+      duration_ms: 21.765436
+      type: 'test'
+      ...
+    # Subtest: V3: Temmuz 0 / 0 / 0 (taban 0 / 500 / 0); Ağustos 0 / 200 / 0 = fiş, not yok (taban 'Zincirle Uyuşmayan'); Eylül 0 / 500 / 0 = Eylül ön izlemesi (taban 0)
+    ok 2 - V3: Temmuz 0 / 0 / 0 (taban 0 / 500 / 0); Ağustos 0 / 200 / 0 = fiş, not yok (taban 'Zincirle Uyuşmayan'); Eylül 0 / 500 / 0 = Eylül ön izlemesi (taban 0)
+      ---
+      duration_ms: 60.066686
+      type: 'test'
+      ...
+    # Subtest: V3 dönem seçenekleri: Temmuz–Ağustos 200 (taban 700), Üçüncü Çeyrek 700, Bu Yıl ve Tüm Zamanlar 3.300 = 391 4.600 − 191 1.300 (DEĞİŞMEDİ); satırlar Eylül'de; ekran = PDF = Excel
+    ok 3 - V3 dönem seçenekleri: Temmuz–Ağustos 200 (taban 700), Üçüncü Çeyrek 700, Bu Yıl ve Tüm Zamanlar 3.300 = 391 4.600 − 191 1.300 (DEĞİŞMEDİ); satırlar Eylül'de; ekran = PDF = Excel
+      ---
+      duration_ms: 194.393628
+      type: 'test'
+      ...
+# (node:22554) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22554) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22554) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22554) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: V3 + Dönem Kilidi 31.07 (atlanan ay) ve 31.08 (fiş ayı da): sayılar AYNEN; Eylül ön izlemesi kilit dışında
+    ok 4 - V3 + Dönem Kilidi 31.07 (atlanan ay) ve 31.08 (fiş ayı da): sayılar AYNEN; Eylül ön izlemesi kilit dışında
+      ---
+      duration_ms: 1156.324988
+      type: 'test'
+      ...
+    # Subtest: V6: Temmuz 0 / 0 / 0 (taban 700); Ağustos 0 / 700 / 0 = fiş (taban 200; satır 'Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026)' 500); Eylül 0 / 200 / 0 = ön izleme; Bu Yıl 3.300
+    ok 5 - V6: Temmuz 0 / 0 / 0 (taban 700); Ağustos 0 / 700 / 0 = fiş (taban 200; satır 'Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026)' 500); Eylül 0 / 200 / 0 = ön izleme; Bu Yıl 3.300
+      ---
+      duration_ms: 116.577556
+      type: 'test'
+      ...
+    # Subtest: V3 Ters Kaydet: Ağustos geri alınınca Temmuz azalışı alır (sonrasında fiş yok — AYNEN) → Ağustos yeniden mahsup 700; Temmuz 0, Ağustos 700 = fiş, Eylül 0 = ön izleme
+    ok 6 - V3 Ters Kaydet: Ağustos geri alınınca Temmuz azalışı alır (sonrasında fiş yok — AYNEN) → Ağustos yeniden mahsup 700; Temmuz 0, Ağustos 700 = fiş, Eylül 0 = ön izleme
+      ---
+      duration_ms: 132.21741
+      type: 'test'
+      ...
+    1..6
+ok 9 - 2.5.2 KDV-7 tur 2 — S-KDV7-1 = B: V3 (azalış Ağustos fişinden SONRA) ve V6 (kısmen önce / kısmen sonra); bugün 03.09.2026
+  ---
+  duration_ms: 5040.221777
+  type: 'suite'
+  ...
+# Subtest: 2.5.2 KDV-7 tur 2 — S-KDV7-1 = B: iki ardışık kayıtsız ay + fişten sonra azalış; sonrasında hiç fiş olmayan atlanan ay (AYNEN); bugün 03.09.2026
+    # Subtest: 001: Mart ve Nisan 0 / 0 / 0 (taban Mart 500); Mayıs 0 / 200 / 0 = fiş, not yok; Haziran 0 / 500 / 0 = Haziran ön izlemesi; Bu Yıl 2.200 = 391 3.200 − 191 1.000
+    ok 1 - 001: Mart ve Nisan 0 / 0 / 0 (taban Mart 500); Mayıs 0 / 200 / 0 = fiş, not yok; Haziran 0 / 500 / 0 = Haziran ön izlemesi; Bu Yıl 2.200 = 391 3.200 − 191 1.000
+      ---
+      duration_ms: 77.310357
+      type: 'test'
+      ...
+    # Subtest: 002 (sonrasında fiş yok — AYNEN): Temmuz 0 / 500 / 0 = Temmuz ön izlemesi (engelsiz); Ağustos 200; Bu Yıl 3.300
+    ok 2 - 002 (sonrasında fiş yok — AYNEN): Temmuz 0 / 500 / 0 = Temmuz ön izlemesi (engelsiz); Ağustos 200; Bu Yıl 3.300
+      ---
+      duration_ms: 43.028233
+      type: 'test'
+      ...
+    1..2
+ok 10 - 2.5.2 KDV-7 tur 2 — S-KDV7-1 = B: iki ardışık kayıtsız ay + fişten sonra azalış; sonrasında hiç fiş olmayan atlanan ay (AYNEN); bugün 03.09.2026
+  ---
+  duration_ms: 2108.281395
+  type: 'suite'
+  ...
+# Subtest: 2.5.2 KDV-7 tur 2 — S-KDV7-1 = B yıl dönümü: Aralık 2026 kayıtsız, Ocak 2027 mahsup, SONRA Ekim alışı İptal Et (bugün 03.02.2027)
+    # Subtest: Aralık 0 / 0 / 0; Ocak 2027 0 / 200 / 0 = fiş, not yok; Şubat 2027 0 / 0 / 0 = ön izleme (KB2-1 = A); Bu Yıl (2027) 200; 2026 yılı 1.400 (Kasım 'güncel değil'); Tüm Zamanlar 1.600 (DEĞİŞMEDİ)
+    not ok 1 - Aralık 0 / 0 / 0; Ocak 2027 0 / 200 / 0 = fiş, not yok; Şubat 2027 0 / 0 / 0 = ön izleme (KB2-1 = A); Bu Yıl (2027) 200; 2026 yılı 1.400 (Kasım 'güncel değil'); Tüm Zamanlar 1.600 (DEĞİŞMEDİ)
+      ---
+      duration_ms: 45.848094
+      type: 'test'
+      location: '/root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:591:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Y1 Şubat 2027 raporu = ön izleme 0 (önce 500 — azalış yılı geçmez)
+        + actual - expected
+        
+          [
+            [
+              0,
+        +     50000,
+              0,
+        -     0
+            ],
+            [
+              0,
+        +     50000,
+              0,
+        -     0
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 0
+          1: 0
+          2: 0
+        1:
+          0: 0
+          1: 0
+          2: 0
+      actual:
+        0:
+          0: 0
+          1: 50000
+          2: 0
+        1:
+          0: 0
+          1: 50000
+          2: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:600:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 11 - 2.5.2 KDV-7 tur 2 — S-KDV7-1 = B yıl dönümü: Aralık 2026 kayıtsız, Ocak 2027 mahsup, SONRA Ekim alışı İptal Et (bugün 03.02.2027)
+  ---
+  duration_ms: 1491.74811
+  type: 'suite'
+  location: '/root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:574:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.2 KDV-7 tur 2 — S-KDV7-1 = B ayın son günü (31.08): Temmuz kayıtsız, Ağustos 31.08'de mahsup, SONRA Şubat alışı İptal Et
+    # Subtest: 31.08: Temmuz 0 / 0 / 0 (taban 500); Bu Ay (Ağustos) 200 = fiş + 'Düşülecek Ay' notu; Bu Yıl 3.300 (Eylül satırları); Tüm Zamanlar 2.800 + not (taban 3.300, not yok)
+    ok 1 - 31.08: Temmuz 0 / 0 / 0 (taban 500); Bu Ay (Ağustos) 200 = fiş + 'Düşülecek Ay' notu; Bu Yıl 3.300 (Eylül satırları); Tüm Zamanlar 2.800 + not (taban 3.300, not yok)
+      ---
+      duration_ms: 43.07153
+      type: 'test'
+      ...
+    # Subtest: ertesi gün (01.09): Bu Yıl ve Tüm Zamanlar 3.300, Eylül 500, not yok
+    ok 2 - ertesi gün (01.09): Bu Yıl ve Tüm Zamanlar 3.300, Eylül 500, not yok
+      ---
+      duration_ms: 20.893923
+      type: 'test'
+      ...
+    1..2
+ok 12 - 2.5.2 KDV-7 tur 2 — S-KDV7-1 = B ayın son günü (31.08): Temmuz kayıtsız, Ağustos 31.08'de mahsup, SONRA Şubat alışı İptal Et
+  ---
+  duration_ms: 1397.607941
+  type: 'suite'
+  ...
+# Subtest: 2.5.3 P2 — KDV Özeti: önceki yılın azalışı yalnız Aralık'ta, yılın kendi azalışı sonraki ayda — azalış satırının adı (yıl bilen sıra)
+    # Subtest: Nisan 2026 300 = 200 + Mart 2026'nın 100'ü (satır '(Mart 2026)'); Aralık 2026 700 = 200 + Aralık 2025'in 500'ü (satır '(Aralık 2025)'); 2026 yılı 1.100 = 391 600 − 191 0 + 500
+    not ok 1 - Nisan 2026 300 = 200 + Mart 2026'nın 100'ü (satır '(Mart 2026)'); Aralık 2026 700 = 200 + Aralık 2025'in 500'ü (satır '(Aralık 2025)'); 2026 yılı 1.100 = 391 600 − 191 0 + 500
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:685:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    1..1
+not ok 13 - 2.5.3 P2 — KDV Özeti: önceki yılın azalışı yalnız Aralık'ta, yılın kendi azalışı sonraki ayda — azalış satırının adı (yıl bilen sıra)
+  ---
+  duration_ms: 1094.760147
+  type: 'suite'
+  location: '/root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:668:1'
+  failureType: 'hookFailed'
+  error: |-
+    Mart 2026 fişi 100
+    + actual - expected
+    
+      [
+        0,
+    +   60000,
+    -   10000,
+        0
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 0
+    1: 10000
+    2: 0
+  actual:
+    0: 0
+    1: 60000
+    2: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    SuiteContext.<anonymous> (file:///root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:678:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+    async Suite.runHook (node:internal/test_runner/test:965:9)
+    async Suite.run (node:internal/test_runner/test:1436:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# (node:22598) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.1 M1 küçük tur 8 — ORTA-1 AYNEN (ana oturumun orta1 vakası; bugün 03.08.2026) + fişsiz hareketsiz ay (dar kontrol tohum 86 sınıfı, 002)
+    # Subtest: 001 fişler (veri tabanı) ve iptalden önce Bu Yıl 1.500 = 391 3.900 − 191 2.400 (satır / not yok)
+    ok 1 - 001 fişler (veri tabanı) ve iptalden önce Bu Yıl 1.500 = 391 3.900 − 191 2.400 (satır / not yok)
+      ---
+      duration_ms: 65.141557
+      type: 'test'
+      ...
+    # Subtest: 001 Şubat alışı İptal Et: Bu Yıl Ödenecek 2.000 = 391 3.900 − 191 1.900 (taban 1.500 — 500 KAYIP); Temmuz satırı 'Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)' 500 + not
+    ok 2 - 001 Şubat alışı İptal Et: Bu Yıl Ödenecek 2.000 = 391 3.900 − 191 1.900 (taban 1.500 — 500 KAYIP); Temmuz satırı 'Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)' 500 + not
+      ---
+      duration_ms: 270.671545
+      type: 'test'
+      ...
+    # Subtest: 001 Temmuz kayıtsız: rapor 0 / 500 / 0 = ön izleme (taban rapor 0 / 0 / 0); özet satırı 500; Geçen Ay / Son 30 Gün / aralık sonu bugünden sonra; Ağustos (Bu Ay) Mahsup Edilmemiş Ay notuyla
+    ok 3 - 001 Temmuz kayıtsız: rapor 0 / 500 / 0 = ön izleme (taban rapor 0 / 0 / 0); özet satırı 500; Geçen Ay / Son 30 Gün / aralık sonu bugünden sonra; Ağustos (Bu Ay) Mahsup Edilmemiş Ay notuyla
+      ---
+      duration_ms: 159.849958
+      type: 'test'
+      ...
+    # Subtest: 001 Temmuz'a satış KDV 100: rapor 600 = ön izleme, satır + not açıklar (100 + 500); Bu Yıl 2.100 = 391 − 191; Temmuz mahsubu = rapor, sonra Ağustos = ön izleme; defter
+    ok 4 - 001 Temmuz'a satış KDV 100: rapor 600 = ön izleme, satır + not açıklar (100 + 500); Bu Yıl 2.100 = 391 − 191; Temmuz mahsubu = rapor, sonra Ağustos = ön izleme; defter
+      ---
+      duration_ms: 137.11199
+      type: 'test'
+      ...
+    # Subtest: 002 fişsiz hareketsiz Mart (tohum 86 sınıfı): azalıştan önce zincire girmez; Şubat alışı İptal Et → Mart raporu 0 / 300 / 0 = ön izleme (taban 0 / 0 / 0) + satır; Nisan notla
+    ok 5 - 002 fişsiz hareketsiz Mart (tohum 86 sınıfı): azalıştan önce zincire girmez; Şubat alışı İptal Et → Mart raporu 0 / 300 / 0 = ön izleme (taban 0 / 0 / 0) + satır; Nisan notla
+      ---
+      duration_ms: 105.849359
+      type: 'test'
+      ...
+    1..5
+ok 14 - 2.5.1 M1 küçük tur 8 — ORTA-1 AYNEN (ana oturumun orta1 vakası; bugün 03.08.2026) + fişsiz hareketsiz ay (dar kontrol tohum 86 sınıfı, 002)
+  ---
+  duration_ms: 3602.716755
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 8 — yıl dönümü (Aralık azalışı Ocak'ta), iki azalış ayı, 27.11 B (hareketsiz sonraki ay tek başına)
+    # Subtest: 001 yıl dönümü: Ocak 2027 kayıtsız 0 / 0 / 0 = ön izleme, satır yok (KB2-1 = A); Kasım 2026 – Ocak 2027 1.200 = 391 − 191; Şubat 2027 (Bu Ay) notsuz; 2026 yılı 1.200 (Aralık 'güncel değil')
+    not ok 1 - 001 yıl dönümü: Ocak 2027 kayıtsız 0 / 0 / 0 = ön izleme, satır yok (KB2-1 = A); Kasım 2026 – Ocak 2027 1.200 = 391 − 191; Şubat 2027 (Bu Ay) notsuz; 2026 yılı 1.200 (Aralık 'güncel değil')
+      ---
+      duration_ms: 121.927594
+      type: 'test'
+      location: '/root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-kayitsiz-ay-251.test.mjs:283:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Ocak 2027 ön izlemesi 0 (önce 200 — azalış yılı geçmez)
+        + actual - expected
+        
+          [
+            0,
+        +   20000,
+            0,
+        -   0
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 0
+        2: 0
+      actual:
+        0: 0
+        1: 20000
+        2: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-kayitsiz-ay-251.test.mjs:288:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 002 iki azalış ayı (Ekim + Kasım, sonraki fişler önce kesilmiş): Aralık 2026 'güncel değil' 1.200, satır '(Ekim 2026, Kasım 2026)'; Ocak 2027 0 (KB2-1 = A); Eylül–Ocak = 391 − 191; tek ay ve kısmi aralıkta özet satırı yalnız aralıktan önceki azalış
+    not ok 2 - 002 iki azalış ayı (Ekim + Kasım, sonraki fişler önce kesilmiş): Aralık 2026 'güncel değil' 1.200, satır '(Ekim 2026, Kasım 2026)'; Ocak 2027 0 (KB2-1 = A); Eylül–Ocak = 391 − 191; tek ay ve kısmi aralıkta özet satırı yalnız aralıktan önceki azalış
+      ---
+      duration_ms: 221.723178
+      type: 'test'
+      location: '/root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-kayitsiz-ay-251.test.mjs:306:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Ocak 2027 0 (önce 400)
+        + actual - expected
+        
+          [
+            0,
+        +   40000,
+            0,
+        -   0
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 0
+        2: 0
+      actual:
+        0: 0
+        1: 40000
+        2: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-kayitsiz-ay-251.test.mjs:314:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 27.11 B: 'güncel değil' ayın (İ arttı) bugünkü devredeni hareketsiz sonraki aya — o ay tek başına seçilince rapor ön izlemeden ayrılır VE 'Güncel Olmayan Önceki Fiş' notu çıkar
+    ok 3 - 27.11 B: 'güncel değil' ayın (İ arttı) bugünkü devredeni hareketsiz sonraki aya — o ay tek başına seçilince rapor ön izlemeden ayrılır VE 'Güncel Olmayan Önceki Fiş' notu çıkar
+      ---
+      duration_ms: 2234.008364
+      type: 'test'
+      ...
+    1..3
+not ok 15 - 2.5.1 M1 küçük tur 8 — yıl dönümü (Aralık azalışı Ocak'ta), iki azalış ayı, 27.11 B (hareketsiz sonraki ay tek başına)
+  ---
+  duration_ms: 5105.994622
+  type: 'suite'
+  location: '/root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-kayitsiz-ay-251.test.mjs:262:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:22625) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.1 M1 küçük tur — KDV Özeti: fişten sonra azalan İndirilecek KDV (S-DKM1-1 = A) ve S4 emilimiyle kopuk fiş (dar kontrol L)
+    # Subtest: 001 kararın örneği: Ocak 500 / Şubat 700 / Mart 400 (fişten), Ocak–Mart Ödenecek 1.600 = fişler = 391; Ocak'ta not; ön izleme ve defter değişmez; ekran = PDF = Excel
+    ok 1 - 001 kararın örneği: Ocak 500 / Şubat 700 / Mart 400 (fişten), Ocak–Mart Ödenecek 1.600 = fişler = 391; Ocak'ta not; ön izleme ve defter değişmez; ekran = PDF = Excel
+      ---
+      duration_ms: 117.20196
+      type: 'test'
+      ...
+    # Subtest: 001 aralığın kenarları: Ocak–Şubat 1.200, Şubat–Mart 1.100 (notsuz), Tüm Zamanlar 1.600, Mart–Nisan önceki 0; gelecek ay devreden 0
+    ok 2 - 001 aralığın kenarları: Ocak–Şubat 1.200, Şubat–Mart 1.100 (notsuz), Tüm Zamanlar 1.600, Mart–Nisan önceki 0; gelecek ay devreden 0
+      ---
+      duration_ms: 56.746724
+      type: 'test'
+      ...
+    # Subtest: 002 mahsupsuz Şubat İndirilecek KDV'deki azalmayı zincirde düşer (S4 emilimi): Şubat 700, Mart 400, Şubat–Mart 1.100 — Mart ikinci kez düşmez
+    ok 3 - 002 mahsupsuz Şubat İndirilecek KDV'deki azalmayı zincirde düşer (S4 emilimi): Şubat 700, Mart 400, Şubat–Mart 1.100 — Mart ikinci kez düşmez
+      ---
+      duration_ms: 28.503206
+      type: 'test'
+      ...
+    # Subtest: 002 dar kontrol L: Şubat atlanıp Mart fişi defter sırasıyla (azalmayı yeniden düşerek) 900 kesilir → rapor zinciri gösterir (Mart 400, Ocak–Mart 1.600) + 'Zincirle Uyuşmayan Mahsup Fişi'; onarım
+    ok 4 - 002 dar kontrol L: Şubat atlanıp Mart fişi defter sırasıyla (azalmayı yeniden düşerek) 900 kesilir → rapor zinciri gösterir (Mart 400, Ocak–Mart 1.600) + 'Zincirle Uyuşmayan Mahsup Fişi'; onarım
+      ---
+      duration_ms: 127.380184
+      type: 'test'
+      ...
+    # Subtest: 001 mahsubu geri alınan ay: Mart, Şubat, Ocak sırayla geri alınır — toplam her adımda 1.600; Ocak geri alınınca Ocak 1.000 / Şubat 200 (bugünkü kayıtlar), not kalkar; yeniden kesilince 1.000 / 200 / 400
+    ok 5 - 001 mahsubu geri alınan ay: Mart, Şubat, Ocak sırayla geri alınır — toplam her adımda 1.600; Ocak geri alınınca Ocak 1.000 / Şubat 200 (bugünkü kayıtlar), not kalkar; yeniden kesilince 1.000 / 200 / 400
+      ---
+      duration_ms: 142.388728
+      type: 'test'
+      ...
+    1..5
+ok 16 - 2.5.1 M1 küçük tur — KDV Özeti: fişten sonra azalan İndirilecek KDV (S-DKM1-1 = A) ve S4 emilimiyle kopuk fiş (dar kontrol L)
+  ---
+  duration_ms: 2952.970781
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 küçük tur — KDV Özeti: yön notu (S-M1-2), yıl dönümünde azalan ay, sonraki fişten sonra gelen azalma, 'Mahsup Edilmemiş Ay' 6 ay sınırı
+    # Subtest: 001 S-M1-2: fiş 'sonraki döneme devreden 1.000', zincir 'ödenecek 800' → rapor zinciri (200 / 800 / 0) gösterir, not yön farkını da yazar; ön izleme değişmez
+    ok 1 - 001 S-M1-2: fiş 'sonraki döneme devreden 1.000', zincir 'ödenecek 800' → rapor zinciri (200 / 800 / 0) gösterir, not yön farkını da yazar; ön izleme değişmez
+      ---
+      duration_ms: 104.789178
+      type: 'test'
+      ...
+    # Subtest: 001 yıl dönümü: Aralık 2026 fişi (ödenecek 400), Aralık alışı Ocak'ta iptal → Aralık 600 (bugünkü hesap, 'güncel değil' notu — KB2-1 = A); Ocak 2027 200; Bu Yıl 200; 2026 yılı 1.400; Aralık–Ocak 800 = 391
+    not ok 2 - 001 yıl dönümü: Aralık 2026 fişi (ödenecek 400), Aralık alışı Ocak'ta iptal → Aralık 600 (bugünkü hesap, 'güncel değil' notu — KB2-1 = A); Ocak 2027 200; Bu Yıl 200; 2026 yılı 1.400; Aralık–Ocak 800 = 391
+      ---
+      duration_ms: 167.265116
+      type: 'test'
+      location: '/root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-mahsup-sonrasi-251.test.mjs:286:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Aralık bugünkü hesaptan 600 (önce: fişten 400) [["Hesaplanan KDV (391) (İadeler Düşülmüş)","600,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","400,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Aralık 2026"],["Mahsuptan Sonra Değişen Ay","Aralık 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)"]]
+        + actual - expected
+        
+          [
+            0,
+        +   40000,
+        -   60000,
+            0
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 60000
+        2: 0
+      actual:
+        0: 0
+        1: 40000
+        2: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-mahsup-sonrasi-251.test.mjs:294:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 002 azalma sonraki ayın fişinden SONRA: Ocak 500 (fişten, not), Şubat 200 (fişten, NOT YOK — Şubat'ın kaydı değişmedi), Mart 900 (zincirde, azalmayı düşer); Ocak–Mart 1.600
+    ok 3 - 002 azalma sonraki ayın fişinden SONRA: Ocak 500 (fişten, not), Şubat 200 (fişten, NOT YOK — Şubat'ın kaydı değişmedi), Mart 900 (zincirde, azalmayı düşer); Ocak–Mart 1.600
+      ---
+      duration_ms: 38.043058
+      type: 'test'
+      ...
+    # Subtest: 002 'Mahsup Edilmemiş Ay' en çok 6 ay: Ekim (6 ay: Nisan–Eylül, eksiksiz) ve Kasım (7 ay: 6 ay + 've 1 ay daha')
+    ok 4 - 002 'Mahsup Edilmemiş Ay' en çok 6 ay: Ekim (6 ay: Nisan–Eylül, eksiksiz) ve Kasım (7 ay: 6 ay + 've 1 ay daha')
+      ---
+      duration_ms: 24.135613
+      type: 'test'
+      ...
+    1..4
+not ok 17 - 2.5.1 M1 küçük tur — KDV Özeti: yön notu (S-M1-2), yıl dönümünde azalan ay, sonraki fişten sonra gelen azalma, 'Mahsup Edilmemiş Ay' 6 ay sınırı
+  ---
+  duration_ms: 2629.135057
+  type: 'suite'
+  location: '/root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-mahsup-sonrasi-251.test.mjs:241:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:22636) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.1 M1 küçük tur 5 — S-DKM1K-1 = A: 'güncel değil' (İ artmış) aydan sonra azalan ay — kararın örneği AYNEN, yan etki (Nisan mahsubu), onarım, yıl dönümü
+    # Subtest: 001 kararın örneği: Nisan 700, Ocak–Nisan 1.600 = 391 3.500 − 191 1.900; Şubat 'güncel değil' notu durur; fiş / ön izleme / defter değişmez; ekran = PDF = Excel
+    ok 1 - 001 kararın örneği: Nisan 700, Ocak–Nisan 1.600 = 391 3.500 − 191 1.900; Şubat 'güncel değil' notu durur; fiş / ön izleme / defter değişmez; ekran = PDF = Excel
+      ---
+      duration_ms: 257.879345
+      type: 'test'
+      ...
+    # Subtest: 002 yıl dönümü: Bu Yıl (2027) 1.400 = 391 − 191 (Şubat 2027 700 = ön izleme — KB2-1 = A); 2026 yılı 200; Kasım–Şubat 1.600; 001 etkilenmez
+    not ok 2 - 002 yıl dönümü: Bu Yıl (2027) 1.400 = 391 − 191 (Şubat 2027 700 = ön izleme — KB2-1 = A); 2026 yılı 200; Kasım–Şubat 1.600; 001 etkilenmez
+      ---
+      duration_ms: 49.708763
+      type: 'test'
+      location: '/root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-s4-guncel-degil-251.test.mjs:198:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Şubat 2027 ön izlemesi 700 = rapor (önce 500)
+        + actual - expected
+        
+          [
+            0,
+        +   50000,
+        -   70000,
+            0
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 70000
+        2: 0
+      actual:
+        0: 0
+        1: 50000
+        2: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-s4-guncel-degil-251.test.mjs:215:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 001 yan etki: Nisan ön izlemeyle (500) mahsup edilirse fiş zincirle uyuşmaz, rapor 700 ve 1.600 kalır; onarımda (geri al + sırayla) rapor = fişler = 391 − 191
+    ok 3 - 001 yan etki: Nisan ön izlemeyle (500) mahsup edilirse fiş zincirle uyuşmaz, rapor 700 ve 1.600 kalır; onarımda (geri al + sırayla) rapor = fişler = 391 − 191
+      ---
+      duration_ms: 219.722696
+      type: 'test'
+      ...
+    1..3
+not ok 18 - 2.5.1 M1 küçük tur 5 — S-DKM1K-1 = A: 'güncel değil' (İ artmış) aydan sonra azalan ay — kararın örneği AYNEN, yan etki (Nisan mahsubu), onarım, yıl dönümü
+  ---
+  duration_ms: 3029.709679
+  type: 'suite'
+  location: '/root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-s4-guncel-degil-251.test.mjs:125:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 5 — S-DKM1K-1 = A: iki ardışık 'güncel değil' ay; devreden yönlü 'güncel değil' ay + araya zincirle uyuşmayan ay
+    # Subtest: 001 iki ardışık 'güncel değil': Mayıs 700, Ocak–Mayıs 2.300 = 391 4.500 − 191 2.200 (taban 2.100); notlar; Mayıs ön izlemesi 500 (DEĞİŞMEDİ)
+    ok 1 - 001 iki ardışık 'güncel değil': Mayıs 700, Ocak–Mayıs 2.300 = 391 4.500 − 191 2.200 (taban 2.100); notlar; Mayıs ön izlemesi 500 (DEĞİŞMEDİ)
+      ---
+      duration_ms: 73.352841
+      type: 'test'
+      ...
+    # Subtest: 002 devreden yönlü 'güncel değil' + uyuşmayan Mart: Mayıs 700, Ocak–Mayıs 2.400 = 391 4.500 − 191 2.100 (taban 2.200); Mart uyuşmazlık notu
+    ok 2 - 002 devreden yönlü 'güncel değil' + uyuşmayan Mart: Mayıs 700, Ocak–Mayıs 2.400 = 391 4.500 − 191 2.100 (taban 2.200); Mart uyuşmazlık notu
+      ---
+      duration_ms: 46.212771
+      type: 'test'
+      ...
+    1..2
+ok 19 - 2.5.1 M1 küçük tur 5 — S-DKM1K-1 = A: iki ardışık 'güncel değil' ay; devreden yönlü 'güncel değil' ay + araya zincirle uyuşmayan ay
+  ---
+  duration_ms: 2075.076888
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 5 — DEĞİŞMEYENLER (tabanda da yeşil): yalnız İ artışı (azalma yok); azalan ay ÖNCE, 'güncel değil' ay SONRA
+    # Subtest: 001 yalnız İ artışı: Nisan 500, Ocak–Nisan 1.400 = 391 3.500 − 191 2.100 (artış bir kez)
+    ok 1 - 001 yalnız İ artışı: Nisan 500, Ocak–Nisan 1.400 = 391 3.500 − 191 2.100 (artış bir kez)
+      ---
+      duration_ms: 22.123629
+      type: 'test'
+      ...
+    # Subtest: 002 azalan ay önce, 'güncel değil' sonra: Mart azalmayı kendisi düşer (700), Nisan 500; Ocak–Nisan 1.700 = 391 3.500 − 191 1.800
+    ok 2 - 002 azalan ay önce, 'güncel değil' sonra: Mart azalmayı kendisi düşer (700), Nisan 500; Ocak–Nisan 1.700 = 391 3.500 − 191 1.800
+      ---
+      duration_ms: 26.222309
+      type: 'test'
+      ...
+    1..2
+ok 20 - 2.5.1 M1 küçük tur 5 — DEĞİŞMEYENLER (tabanda da yeşil): yalnız İ artışı (azalma yok); azalan ay ÖNCE, 'güncel değil' ay SONRA
+  ---
+  duration_ms: 1648.507127
+  type: 'suite'
+  ...
+# (node:22668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.1 M1 küçük tur 6 — (a) uyuşmazlığın yönü + onarım, (b) aralık dışındaki 'güncel değil' fiş için kısa not: kararın örneği (A) ve 'Nisan fişi önce' (B)
+    # Subtest: 001 (b) Nisan fişsiz: Nisan tek ay 700 + kısa not (Şubat 2026); Mart–Nisan 'bu aralığın'; Şubat'ı içeren aralıkta, Mart tek ayda ve Tüm Zamanlar'da kısa not YOK; ekran = PDF = Excel
+    ok 1 - 001 (b) Nisan fişsiz: Nisan tek ay 700 + kısa not (Şubat 2026); Mart–Nisan 'bu aralığın'; Şubat'ı içeren aralıkta, Mart tek ayda ve Tüm Zamanlar'da kısa not YOK; ekran = PDF = Excel
+      ---
+      duration_ms: 248.612119
+      type: 'test'
+      ...
+    # Subtest: 001 (a) Nisan ön izlemeyle (500) mahsup edilir: uyuşmazlık notu eksi yönde — 'azalmayı düşmemiş' + Şubat'tan onarım; yalnız Nisan'ı geri alıp yeniden kesmek notu kaldırmaz; notun adımlarıyla not kalkar, rapor = fişler = 391 − 191
+    ok 2 - 001 (a) Nisan ön izlemeyle (500) mahsup edilir: uyuşmazlık notu eksi yönde — 'azalmayı düşmemiş' + Şubat'tan onarım; yalnız Nisan'ı geri alıp yeniden kesmek notu kaldırmaz; notun adımlarıyla not kalkar, rapor = fişler = 391 − 191
+      ---
+      duration_ms: 308.70139
+      type: 'test'
+      ...
+    # Subtest: 002 B — Nisan fişi değişikliklerden ÖNCE sırayla kesilmiş: aynı eksi yönlü not (Şubat); Mayıs tek ayda kısa not YOK (araya Nisan fişi girer); notun adımlarıyla not kalkar, Ocak–Mayıs 2.100
+    ok 3 - 002 B — Nisan fişi değişikliklerden ÖNCE sırayla kesilmiş: aynı eksi yönlü not (Şubat); Mayıs tek ayda kısa not YOK (araya Nisan fişi girer); notun adımlarıyla not kalkar, Ocak–Mayıs 2.100
+      ---
+      duration_ms: 110.998009
+      type: 'test'
+      ...
+    1..3
+ok 21 - 2.5.1 M1 küçük tur 6 — (a) uyuşmazlığın yönü + onarım, (b) aralık dışındaki 'güncel değil' fiş için kısa not: kararın örneği (A) ve 'Nisan fişi önce' (B)
+  ---
+  duration_ms: 2886.693726
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 6 — iki ardışık 'güncel değil' ay (onarım İLK aydan) ve yıl dönümü (Aralık 2026 → Bu Yıl 2027)
+    # Subtest: 001 iki 'güncel değil' ay: Mayıs tek ay kısa not (Şubat 2026, Mart 2026); Mayıs fişi ön izlemeyle → not İLK aydan (Şubat 2026); notun adımlarıyla kalkar, Ocak–Mayıs 2.300
+    ok 1 - 001 iki 'güncel değil' ay: Mayıs tek ay kısa not (Şubat 2026, Mart 2026); Mayıs fişi ön izlemeyle → not İLK aydan (Şubat 2026); notun adımlarıyla kalkar, Ocak–Mayıs 2.300
+      ---
+      duration_ms: 93.890642
+      type: 'test'
+      ...
+    # Subtest: 002 yıl dönümü: Bu Yıl (2027) kısa not YOK (KB2-1 = A — Aralık 2026 fişi 2027'yi etkilemez); 2026 yılında YOK; Şubat 2027 fişi ön izlemeyle 700 = zincir; Aralık 2026 onarımıyla notlar kalkar
+    not ok 2 - 002 yıl dönümü: Bu Yıl (2027) kısa not YOK (KB2-1 = A — Aralık 2026 fişi 2027'yi etkilemez); 2026 yılında YOK; Şubat 2027 fişi ön izlemeyle 700 = zincir; Aralık 2026 onarımıyla notlar kalkar
+      ---
+      duration_ms: 4.498053
+      type: 'test'
+      location: '/root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-uyusmazlik-yonu-251.test.mjs:308:3'
+      failureType: 'testCodeFailure'
+      error: `Bu Yıl kısa not yok (önce '(Aralık 2026)') [["Hesaplanan KDV (391) (İadeler Düşülmüş)","1.500,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","100,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","1.400,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Ocak 2027"],["Mahsuptan Sonra Değişen Ay","Ocak 2027 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)"],["Güncel Olmayan Önceki Fiş","Önceki aylarda güncel olmayan mahsup fişi var (Aralık 2026); bu aralığın sayıları mahsup ön izlemesinden ayrılır"],["İndirilecek KDV Azalışı Düşülen Ay","Şubat 2027: 200,00 TL (Ocak 2027) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)"]]`
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-uyusmazlik-yonu-251.test.mjs:311:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 22 - 2.5.1 M1 küçük tur 6 — iki ardışık 'güncel değil' ay (onarım İLK aydan) ve yıl dönümü (Aralık 2026 → Bu Yıl 2027)
+  ---
+  duration_ms: 1765.534632
+  type: 'suite'
+  location: '/root/destek-ortam/p2/eski-d3e/test/kdv-ozeti-uyusmazlik-yonu-251.test.mjs:245:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 6 — (b) kısa not yalnız ETKİLİYORSA: devreden yönde yalnız satış KDV'si değişen ay (etkiler) / ödenecek yönde yalnız 391 ya da yalnız İ artışı (etkilemez)
+    # Subtest: 001 devreden yönde 'güncel değil' Şubat: Mart tek ay Önceki 300 · Ödenecek 700 (ön izleme 500 devredenle 500) → kısa not (Şubat 2026)
+    ok 1 - 001 devreden yönde 'güncel değil' Şubat: Mart tek ay Önceki 300 · Ödenecek 700 (ön izleme 500 devredenle 500) → kısa not (Şubat 2026)
+      ---
+      duration_ms: 37.789202
+      type: 'test'
+      ...
+    # Subtest: 002 ödenecek yönde 'güncel değil' Şubat (yalnız 391, sonra İ artışı da): Mart tek ay 1.000 = ön izleme → kısa not YOK
+    ok 2 - 002 ödenecek yönde 'güncel değil' Şubat (yalnız 391, sonra İ artışı da): Mart tek ay 1.000 = ön izleme → kısa not YOK
+      ---
+      duration_ms: 38.176349
+      type: 'test'
+      ...
+    1..2
+ok 23 - 2.5.1 M1 küçük tur 6 — (b) kısa not yalnız ETKİLİYORSA: devreden yönde yalnız satış KDV'si değişen ay (etkiler) / ödenecek yönde yalnız 391 ya da yalnız İ artışı (etkilemez)
+  ---
+  duration_ms: 802.035495
+  type: 'suite'
+  ...
+1..23
+# tests 69
+# suites 26
+# pass 59
+# fail 9
+# cancelled 1
+# skipped 0
+# todo 0
+# duration_ms 25682.787203
+rc=1

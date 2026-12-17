@@ -1,0 +1,32 @@
+{
+  "ad": "p4a-son-Europe-Istanbul",
+  "komut": "node --test test/devir-p4a-yaslandirma-253.test.mjs test/birlesik-d-ktb-supheli-252.test.mjs",
+  "commit": "72d63bfe8fa9510c6bb93b7f13e84479082a702c",
+  "dal": "worktree-agent-a5195d3d94daf8dcb",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T17:03:48.339Z",
+  "sure_sn": 20.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 17,
+    "gecen": 17,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p4a/kanit/2026-12-13/p4a-son-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5195d3d94daf8dcb",
+  "ham_cikti_sha256": "14934762a533ea5e814f01d469906534a944d011d863071239176f0e8365087b",
+  "ham_cikti_bayt": 18037
+}

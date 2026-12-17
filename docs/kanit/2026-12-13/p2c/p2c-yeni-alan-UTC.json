@@ -1,0 +1,32 @@
+{
+  "ad": "p2c-yeni-alan-UTC",
+  "komut": "node --test test/devir-p2c-kdv-acilis-253.test.mjs test/devir-son-o1-kdv-azalis-252.test.mjs test/devir-p2-kdv-yil-siniri-253.test.mjs test/devir-p2b-kdv-k2-253.test.mjs test/birlesik-d-kdv-olgu-252.test.mjs",
+  "commit": "4abd74c430cd099936770062e650a339e3269797",
+  "dal": "worktree-agent-aaf988953240e964d",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T07:40:00.776Z",
+  "sure_sn": 60.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 58,
+    "gecen": 58,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p2c/kanit/2026-12-13/p2c-yeni-alan-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aaf988953240e964d",
+  "ham_cikti_sha256": "522de0eaa4d176cfea4c0ec5da2cd149d1fbf89852f706cdafea5cc67d7f49a3",
+  "ham_cikti_bayt": 39320
+}

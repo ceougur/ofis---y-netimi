@@ -1,0 +1,158 @@
+{
+ "kod": "/root/destek-ortam/p2/v252",
+ "acilis": {
+  "liste": [
+   {
+    "ay": "2027-01",
+    "hesaplanan": 4000,
+    "indirilecek": -6000,
+    "odenecek": 10000,
+    "devreden": 0,
+    "degisti": true,
+    "satirlar": [
+     [
+      "391",
+      4000,
+      0,
+      ""
+     ],
+     [
+      "191",
+      6000,
+      0,
+      ""
+     ],
+     [
+      "360",
+      0,
+      10000,
+      ""
+     ]
+    ]
+   }
+  ],
+  "mizan": {
+   "m191": 0,
+   "m190": 0,
+   "m360": -34000
+  },
+  "kdvAcilislari": [
+   [
+    "191",
+    "2026-12",
+    -6000
+   ],
+   [
+    "360",
+    "",
+    -24000
+   ]
+  ],
+  "ocakOnIzleme": {
+   "hesaplanan": 4000,
+   "indirilecek": 0,
+   "odenecek": 4000,
+   "devreden": 0,
+   "uyarilar": [],
+   "engeller": [
+    "Ocak 2027 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın."
+   ],
+   "satirlar": [
+    [
+     "391",
+     4000,
+     0,
+     ""
+    ],
+    [
+     "360",
+     0,
+     4000,
+     ""
+    ]
+   ]
+  }
+ },
+ "geriAlindi": {
+  "ocakOnIzleme": {
+   "hesaplanan": 4000,
+   "indirilecek": 0,
+   "odenecek": 4000,
+   "devreden": 0,
+   "uyarilar": [],
+   "engeller": [],
+   "satirlar": [
+    [
+     "391",
+     4000,
+     0,
+     ""
+    ],
+    [
+     "360",
+     0,
+     4000,
+     ""
+    ]
+   ]
+  },
+  "mizan": {
+   "m191": -6000,
+   "m190": 0,
+   "m360": -24000
+  }
+ },
+ "y0": {
+  "durum": 200,
+  "ocak": {
+   "indirilecek": 0,
+   "odenecek": 4000,
+   "devreden": 0
+  },
+  "liste": [
+   {
+    "ay": "2027-01",
+    "hesaplanan": 4000,
+    "indirilecek": 0,
+    "odenecek": 4000,
+    "devreden": 0,
+    "degisti": false,
+    "satirlar": [
+     [
+      "391",
+      4000,
+      0,
+      ""
+     ],
+     [
+      "360",
+      0,
+      4000,
+      ""
+     ]
+    ]
+   }
+  ],
+  "mizan": {
+   "m191": -6000,
+   "m190": 0,
+   "m360": -28000
+  }
+ },
+ "y20Once": {
+  "ocakDegisti": true
+ },
+ "y20": {
+  "durum": 200,
+  "ocak": {
+   "indirilecek": 2000,
+   "odenecek": 2000,
+   "devreden": 0
+  },
+  "mizan": {
+   "m191": -6000,
+   "m190": 0,
+   "m360": -26000
+  }
+ }
+}

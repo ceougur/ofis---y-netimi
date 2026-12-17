@@ -1,0 +1,58 @@
+// P345b ekran görüntüsü (yalnız kanıt; depoya girmez): taksit kartı şüpheli verisi (S1 / S2) — devirsiz ve devirli dosyada Rapor Merkezi › Alacak Yaşlandırma.
+import "../fixtures/surec-saati-sabah.mjs";
+import { writeFileSync, mkdtempSync } from "node:fs";
+import path from "node:path";
+import { chromium } from "playwright";
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const { boot, must } = await import("../banka-210-ortak.mjs");
+const { K, NOW } = await import("../fixtures/devir-d4b1-ortak.mjs");
+const { devirliKur } = await import("../fixtures/devir-d4a-yeni-yil.mjs");
+const { ADMIN_PASSWORD } = await import("../helpers.mjs");
+const { buildXlsx } = await import("../../server/lib/xlsx-write.mjs");
+const OUT = process.env.EKRAN_DIR;
+const MODAL = ".hof-modal-backdrop.is-visible";
+const TOP = `${MODAL}:nth-last-child(1 of ${MODAL})`;
+const open = { cash: [], cheques: [], endorse: [], rest: "open" };
+const devirsiz = await boot({ now: NOW });
+const api = devirsiz.api;
+await must("kasa", api.post("/api/workspace/cash/opening", { amount: "10000", date: "2026-01-01" }));
+const cari = async name => (await must(name, api.post("/api/workspace/accounts", { name, type: "customer", registeredOn: "2026-01-01" }))).id;
+const s1 = await cari("Taksitli Şüpheli");
+const s2 = await cari("Taksit ve Fatura Şüpheli");
+await must("S1 kart", api.post("/api/workspace/plans", { accountId: s1, name: "Taksitli Şüpheli", total: "3.000", mode: "auto", count: 3, firstDue: "2026-09-20", registeredOn: "2026-09-01" }));
+const k2 = await must("S2 kart", api.post("/api/workspace/plans", { accountId: s2, name: "Taksit ve Fatura Şüpheli", total: "2000", mode: "manual", registeredOn: "2026-06-01" }));
+for (const [d, a] of [["2026-07-10", "1000"], ["2026-11-25", "1000"]]) await must("taksit", api.post(`/api/workspace/plans/${k2.id || k2.plan?.id}/items`, { dueDate: d, amount: a }));
+await must("S2 satış", api.post("/api/workspace/invoices", { payment: { ...open, dueDate: "2026-10-20" }, force: true, cashForce: true, kind: "sale", accountId: s2, issueDate: "2026-09-01", lines: [{ name: "Hizmet", qty: 1, unitPrice: 1000, discountRate: 0, vatRate: 0 }] }));
+await must("S1 şüpheli", api.post(`/api/workspace/accounts/${s1}/doubtful`, { amount: "2000", date: "2026-12-10", reason: "lawsuit", note: "Dava" }));
+await must("S2 şüpheli", api.post(`/api/workspace/accounts/${s2}/doubtful`, { amount: "2500", date: "2026-12-10", reason: "lawsuit", note: "Dava" }));
+const devirli = await devirliKur(devirsiz, { K, now: NOW });
+await must("kilit", api.put("/api/admin/period-lock", { lockedUntil: K, force: true }));
+const xlsx = path.join(mkdtempSync(path.join(process.env.TMPDIR, "p345b-ekran-")), "baslangic.xlsx");
+writeFileSync(xlsx, buildXlsx([{ name: "Kayıtlar", columns: ["Ad Soyad", "Telefon"], rows: [{ "Ad Soyad": "Örnek Kişi", Telefon: "0532 000 00 09" }] }], { title: "Kayıtlar" }));
+const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+for (const [tag, side] of [["devirsiz", devirsiz], ["devirli", devirli]]) {
+  const context = await browser.newContext({ viewport: { width: 1500, height: 900 }, locale: "tr-TR", deviceScaleFactor: 1 });
+  await context.clock.setFixedTime(new Date(NOW.time));
+  const page = await context.newPage();
+  page.setDefaultTimeout(30000);
+  await page.goto(`${side.server.base}/`);
+  await page.fill("#hof-auth input[name=username]", "admin");
+  await page.fill("#hof-auth input[name=password]", ADMIN_PASSWORD);
+  await Promise.all([page.waitForEvent("load"), page.click('#hof-auth button[type="submit"]')]);
+  if (await page.$("#hof-start .hof-drop")) {
+    await (await page.$("#hof-start .hof-drop input[type=file]")).setInputFiles(xlsx);
+    await page.waitForSelector(`${MODAL} .hof-mapping`, { timeout: 30000 });
+    await Promise.all([page.waitForEvent("load", { timeout: 30000 }), page.click(`${MODAL} [data-mode="replace"]`)]);
+  }
+  await page.waitForSelector("#hof-sidecard", { timeout: 60000 });
+  await page.evaluate(() => window.HOF.reportCenter.open("alacak-yaslandirma"));
+  await page.waitForFunction(sel => { const m = document.querySelector(`${sel} [data-rc-main]`); return m && m.getAttribute("aria-busy") !== "true" && m.querySelector(".hof-rc-table") && !/Rapor hazırlanıyor/.test(m.innerText); }, MODAL, { timeout: 30000 });
+  const rows = await page.$eval(`${TOP} [data-rc-main]`, main => [...main.querySelectorAll(".hof-rc-table thead tr, .hof-rc-table tbody tr, .hof-rc-table tfoot tr")].map(tr => [...tr.querySelectorAll("th, td")].map(c => c.innerText.replace(/\s+/g, " ").trim()).join(" | ")));
+  console.log(`EKRAN ${tag}\n${rows.join("\n")}`);
+  await page.locator(`${TOP} .hof-modal`).first().screenshot({ path: path.join(OUT, `p345b-alacak-yaslandirma-${tag}.png`) }).catch(async () => page.screenshot({ path: path.join(OUT, `p345b-alacak-yaslandirma-${tag}.png`) }));
+  await context.close();
+}
+await browser.close();
+await devirli.server.close();
+await devirsiz.server.close();
+process.exit(0);

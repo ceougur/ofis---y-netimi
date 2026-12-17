@@ -1,0 +1,32 @@
+{
+  "ad": "p4a-yeni-UTC",
+  "komut": "node --test test/devir-p4a-yaslandirma-253.test.mjs test/birlesik-d-ktb-supheli-252.test.mjs",
+  "commit": "e1dbfa8e3baf4ea536880c6c2ecc39559820b421",
+  "dal": "worktree-agent-a5195d3d94daf8dcb",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T13:09:05.763Z",
+  "sure_sn": 13.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 13,
+    "gecen": 13,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p4a/kanit/2026-12-13/p4a-yeni-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5195d3d94daf8dcb",
+  "ham_cikti_sha256": "723a86b9406650682fee92a39b22a90ae6a91076cb2786d040731fc4e297c8fb",
+  "ham_cikti_bayt": 13567
+}

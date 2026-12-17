@@ -1,0 +1,57 @@
+// 2.5.3 P2 — ESKİ VERİ (b) ölçümü (BM-253-P2-OKU (6) (b)): 2.5.2'nin GERÇEK koduyla devredilmiş yeni yıl dosyası (b-devirli; v2.5.2 üreticisi DEVIRLI=1) KOPYASI,
+// ROOT'taki kodla açılır; liste / mizan / açılış okunur; sonra Ocak Geri Al + yeniden mahsup (Y = 0), sonra 20.01.2027 alış 100 + 20 ve Ocak yeniden (Y = 20).
+// Kullanım: ROOT=<kod kökü> KAYNAK=<b-devirli> TMPDIR=... HUKUK_LICENSE_URL=http://127.0.0.1:9 node olc.mjs
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { cpSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+
+const { ROOT, KAYNAK } = process.env;
+const imp = rel => import(pathToFileURL(path.join(ROOT, rel)).href);
+const { startTestServer, loginAdmin } = await imp("test/helpers.mjs");
+const { apiOf } = await imp("test/banka-210-ortak.mjs");
+const must = async (label, promise) => {
+  const res = await promise;
+  if (res.status !== 200) throw new Error(`${label}: ${res.status} ${JSON.stringify(res.data).slice(0, 600)}`);
+  return res.data;
+};
+const copy = mkdtempSync(path.join(tmpdir(), "p2-eski-b-"));
+cpSync(KAYNAK, copy, { recursive: true });
+const server = await startTestServer({ dataDir: path.join(copy, "data"), backupDir: path.join(copy, "backups"), now: { time: "2027-02-05T10:00:00+03:00", fixed: true }, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+const api = apiOf(await loginAdmin(server));
+const out = { kod: ROOT };
+const list = async () => (await must("liste", api.get("/api/workspace/tax/vat-offset"))).offsets.filter(row => row.status === "active").map(row => ({ ay: row.month, hesaplanan: row.outMinor, indirilecek: row.inMinor, odenecek: row.payableMinor, devreden: row.carryOutMinor, degisti: Boolean(row.stale), satirlar: (row.lines || []).map(line => [line.account, line.debitMinor ?? line.debit, line.creditMinor ?? line.credit, line.period || ""]) }));
+const mizan = async () => {
+  const trial = (await must("mizan", api.get("/api/workspace/ledger?from=2027-01-01&to=2027-02-28"))).trial?.accounts || [];
+  const bal = code => Math.round((Number(trial.find(row => String(row.code) === code)?.balance) || 0) * 100);
+  return { m191: bal("191"), m190: bal("190"), m360: bal("360") };
+};
+const acilis = () => server.app.store.all("SELECT account, period, minor FROM vat_openings WHERE minor <> 0 ORDER BY account, period").map(row => [row.account, row.period, row.minor]);
+const preview = async month => {
+  const view = (await must("ön izleme", api.get(`/api/workspace/tax/vat-offset?month=${month}`))).preview;
+  return { hesaplanan: view.outMinor, indirilecek: view.inMinor, odenecek: view.payableMinor, devreden: view.carryOutMinor, uyarilar: view.warnings || [], engeller: view.blocks || [], satirlar: (view.lines || []).map(line => [line.account, line.debitMinor ?? line.debit, line.creditMinor ?? line.credit, line.period || ""]) };
+};
+out.acilis = { liste: await list(), mizan: await mizan(), kdvAcilislari: acilis(), ocakOnIzleme: await preview("2027-01") };
+const ocak = (await must("liste", api.get("/api/workspace/tax/vat-offset"))).offsets.find(row => row.month === "2027-01" && row.status === "active");
+if (ocak) {
+  await must("Ocak Geri Al", api.post(`/api/workspace/tax/vat-offset/${ocak.id}/reverse`, {}));
+  out.geriAlindi = { ocakOnIzleme: await preview("2027-01"), mizan: await mizan() };
+  const again = await api.post("/api/workspace/tax/vat-offset", { month: "2027-01" });
+  out.y0 = { durum: again.status, ocak: again.data?.offset ? { indirilecek: again.data.offset.inMinor, odenecek: again.data.offset.payableMinor, devreden: again.data.offset.carryOutMinor } : again.data, liste: await list(), mizan: await mizan() };
+  // Y = 20: 20.01.2027 alış 100 + 20 (devirden sonra), Ocak yeniden.
+  server.clock?.set?.("2027-02-05T10:00:00+03:00");
+  const accs = await must("cariler", api.get("/api/workspace/accounts"));
+  const pool = Array.isArray(accs) ? accs : accs.items || accs.accounts || accs.rows || [];
+  const t = pool.find(row => row.name === "KDV Tedarikçisi");
+  if (t) {
+    await must("Ocak alış", api.post("/api/workspace/invoices", { kind: "purchase", accountId: t.id, number: "A-2027-01-20", issueDate: "2027-01-20", lines: [{ name: "Ocak alış", qty: 1, unitPrice: 100, discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2027-03-31" }, force: true }));
+    const cur = (await must("liste", api.get("/api/workspace/tax/vat-offset"))).offsets.find(row => row.month === "2027-01" && row.status === "active");
+    out.y20Once = { ocakDegisti: Boolean(cur?.stale) };
+    if (cur) await must("Ocak Geri Al (Y20)", api.post(`/api/workspace/tax/vat-offset/${cur.id}/reverse`, {}));
+    const y20 = await api.post("/api/workspace/tax/vat-offset", { month: "2027-01" });
+    out.y20 = { durum: y20.status, ocak: y20.data?.offset ? { indirilecek: y20.data.offset.inMinor, odenecek: y20.data.offset.payableMinor, devreden: y20.data.offset.carryOutMinor } : y20.data, mizan: await mizan() };
+  } else out.y20 = "tedarikçi bulunamadı";
+}
+console.log(JSON.stringify(out, null, 1));
+await server.close?.();
+process.exit(0);

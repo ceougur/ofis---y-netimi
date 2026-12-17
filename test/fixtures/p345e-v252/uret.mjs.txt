@@ -1,0 +1,52 @@
+// 2.5.3 P345e — 2.5.2 VERİSİ (İŞLEM MATRİSİ E hücreleri; dk-p345d YÜKSEK-3): v2.5.2'nin GERÇEK koduyla (git worktree add --detach <klasör> v2.5.2; ders 17, 23, 54 — GIT_DIR /
+// GIT_WORK_TREE verilmez), programın KENDİ API'siyle (elle kayıt yok) üç cari kurulur ve 2.5.2'nin KENDİ takaslı devriyle (test/fixtures/devir-d4a-yeni-yil.mjs devirliKur; K 31.12.2026,
+// sahte saat 05.01.2027) yeni yıl dosyası üretilir. 2.5.2'nin şüpheli açılış satırı EKSİZDİR (`devir-2026-supheli-<kayıt>` — kalem / taksit eki yok):
+//   E1 'E1 Kart Supheli'  : kart 2.000 (01.10.2026; 20.11.2026 / 20.01.2027), şüpheli 1.000 (10.12.2026).
+//   E2 'E2 Kart Fatura'   : kart 2.000 (01.09.2026; 20.11.2026 / 20.01.2027) + satış 1.000 (01.10.2026, vade 20.11.2026), şüpheli 1.500 (10.12.2026).
+//   E3 'E3 Bagli Iade'    : kart 2.000 (01.10.2026; 20.11.2026 / 20.01.2027), şüpheli 1.000 (10.12.2026).
+// Çıktı: OUT/sonrasi.sqlite.gz (2.5.2 ile devredilmiş yeni yıl dosyası; VACUUM INTO) + OUT/v252e.json (kimlikler, şüpheli satırları, sürüm). test/fixtures/p345e-v252/ altına kopyalanır
+// (kalıcı test: test/devir-p345e-matris-253.test.mjs — CI'de v2.5.2 kökü olmadan da koşar).
+// Kullanım (bu dosyayı .mjs adıyla kopyalayıp): ROOT=<v2.5.2 kökü> OUT=<boş klasör> TZ=<tz> HUKUK_LICENSE_URL=http://127.0.0.1:9 node uret.mjs
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
+import { DatabaseSync } from "node:sqlite";
+
+const { ROOT, OUT } = process.env;
+const imp = rel => import(pathToFileURL(path.join(ROOT, rel)).href);
+await imp("test/fixtures/surec-saati-sabah.mjs");
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const { K, NOW } = await imp("test/fixtures/devir-d4b1-ortak.mjs");
+const { devirliKur } = await imp("test/fixtures/devir-d4a-yeni-yil.mjs");
+const open = { cash: [], cheques: [], endorse: [], rest: "open" };
+const cari = async (api, name) => (await must(name, api.post("/api/workspace/accounts", { name, type: "customer", registeredOn: "2026-01-01" }))).id;
+const kart = async (api, label, accountId, registeredOn, total, items) => {
+  const r = await must(label, api.post("/api/workspace/plans", { accountId, name: label, total: String(total), mode: "manual", registeredOn }));
+  const id = r.id || r.plan?.id;
+  for (const [dueDate, amount] of items) await must(`${label} taksit`, api.post(`/api/workspace/plans/${id}/items`, { dueDate, amount: String(amount) }));
+  return id;
+};
+const src = await boot({ now: NOW, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+const api = src.api;
+await must("kasa", api.post("/api/workspace/cash/opening", { amount: "20000", date: "2026-01-01" }));
+const ids = { E1: await cari(api, "E1 Kart Supheli"), E2: await cari(api, "E2 Kart Fatura"), E3: await cari(api, "E3 Bagli Iade") };
+ids.E1kart = await kart(api, "E1 kart", ids.E1, "2026-10-01", 2000, [["2026-11-20", 1000], ["2027-01-20", 1000]]);
+ids.E2kart = await kart(api, "E2 kart", ids.E2, "2026-09-01", 2000, [["2026-11-20", 1000], ["2027-01-20", 1000]]);
+ids.E3kart = await kart(api, "E3 kart", ids.E3, "2026-10-01", 2000, [["2026-11-20", 1000], ["2027-01-20", 1000]]);
+await must("E2 satış", api.post("/api/workspace/invoices", { payment: { ...open, dueDate: "2026-11-20" }, force: true, cashForce: true, kind: "sale", accountId: ids.E2, issueDate: "2026-10-01", lines: [{ name: "Hizmet", qty: 1, unitPrice: 1000, discountRate: 0, vatRate: 0 }] }));
+for (const [k, t] of [["E1", 1000], ["E2", 1500], ["E3", 1000]]) await must(`${k} şüpheli`, api.post(`/api/workspace/accounts/${ids[k]}/doubtful`, { amount: String(t), date: "2026-12-10", reason: "lawsuit", note: "Dava" }));
+const devirli = await devirliKur(src, { K, now: NOW });
+const satir = devirli.store.all("SELECT account_id, id, amount, due_date FROM account_entries WHERE id LIKE 'devir-%-supheli-%' ORDER BY id").map(r => [Object.entries(ids).find(([, v]) => v === r.account_id)?.[0], r.id.replace(/supheli-[^:]+/, "supheli-*"), r.amount, r.due_date]);
+mkdirSync(OUT, { recursive: true });
+const file = path.join(OUT, "sonrasi.sqlite");
+devirli.server.app.db.exec(`VACUUM INTO '${file.replaceAll("'", "''")}'`);
+const db = new DatabaseSync(file);
+const facts = { kod: "v2.5.2", surum: db.prepare("PRAGMA user_version").get().user_version, tz: process.env.TZ || "", ids, satir, yillar: devirli.store.setting("devir.years", "[]") };
+db.close();
+writeFileSync(path.join(OUT, "sonrasi.sqlite.gz"), gzipSync(readFileSync(file)));
+writeFileSync(path.join(OUT, "v252e.json"), `${JSON.stringify(facts, null, 2)}\n`);
+console.log(JSON.stringify(facts));
+await devirli.server.app.close?.().catch?.(() => {});
+await src.server.app.close?.().catch?.(() => {});
+process.exit(0);

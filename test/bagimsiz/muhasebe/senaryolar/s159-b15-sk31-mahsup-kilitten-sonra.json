@@ -1,5 +1,5 @@
 {
- "aciklama": "Bakım 15 İ15-7: S-K3-1 = A — kilitten sonra yazılan Mahsup Et'in satış tarafı (kilit anında kapanmış fatura) bağsız gibi en eski açık alacağa.",
+ "aciklama": "Bakım 15 İ15-7 verisi; bakım 21 S-KSEML-1 = A: bağsız tahsilatla ÖNCEDEN kapanmış faturaya sonradan girilen Mahsup Et RET.",
  "ad": "s159-b15-sk31-mahsup-kilitten-sonra",
  "bankalar": {
   "B1": {
@@ -40,10 +40,19 @@
  "dil": "muhasebe-kahin/1",
  "elle": {
   "A": {
-   "af": [],
+   "af": [
+    {
+     "fatura": "MHF3",
+     "kalan": 1000000,
+     "tarih": "2027-01-05",
+     "vade": "2027-01-05"
+    }
+   ],
    "g/gecikmis": 0,
    "mz/satirlar/120|C1/bakiye": 1000000,
-   "redler": []
+   "redler": [
+    "MAHSUP_ACIK_ASIMI"
+   ]
   }
  },
  "kapsam": [

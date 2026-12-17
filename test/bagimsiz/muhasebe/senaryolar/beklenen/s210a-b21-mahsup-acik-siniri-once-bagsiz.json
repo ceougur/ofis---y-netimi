@@ -1,0 +1,52 @@
+{
+ "ad": "s210a-b21-mahsup-acik-siniri-once-bagsiz",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "af": [
+     {
+      "fatura": "MA1",
+      "kalan": -10000,
+      "tarih": "2026-11-25",
+      "vade": "2026-11-25"
+     }
+    ],
+    "ak": [
+     {
+      "k": "fatura:MA1",
+      "kalan": -10000,
+      "tarih": "2026-11-25",
+      "tur": "fatura",
+      "vade": "2026-11-25"
+     }
+    ]
+   },
+   "redler": [
+    {
+     "kod": "MAHSUP_ACIK_ASIMI",
+     "neden": "10000 > MF1 açığı 0 (Mahsup Et girildiği an)",
+     "olay": 4,
+     "tur": "mahsup"
+    }
+   ]
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

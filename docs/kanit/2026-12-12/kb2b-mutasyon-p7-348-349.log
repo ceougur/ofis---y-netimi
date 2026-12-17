@@ -1,0 +1,6 @@
+temel (bozulmamış model): 416 test, 0 kırmızı
+aralık 348:349: 1 / 483 mutant
+KD2-03 S-T2-1: yeni yıl kuyruğu ayrılmış durumu mahsubun gününden önce de yükler (t itibarıyla okuma bozulur) ÖLDÜ       (1/321 test kırmızı: test_s211b_b21_sk31_sirasi_satis_devirli)
+# tests 1
+# pass 1
+# fail 0

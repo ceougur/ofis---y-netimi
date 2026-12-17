@@ -1,0 +1,43 @@
+{
+ "ad": "s210c-b21-mahsup-karsi-belge-bagsiz-odemeyle-kapali",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "af": [
+     {
+      "fatura": "MF1",
+      "kalan": 10000,
+      "tarih": "2026-11-01",
+      "vade": "2026-11-01"
+     }
+    ]
+   },
+   "redler": [
+    {
+     "kod": "MAHSUP_ACIK_ASIMI",
+     "neden": "10000 > MA1 açığı 0 (Mahsup Et girildiği an)",
+     "olay": 4,
+     "tur": "mahsup"
+    }
+   ]
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

@@ -1,0 +1,32 @@
+{
+  "ad": "p345b-alan-p2-Europe-Istanbul",
+  "komut": "node --test test/devir-d4a14-iade-kart.test.mjs test/devir-d4a14-is-s.test.mjs test/devir-d4a2-defter.test.mjs test/devir-d4a2-eksik-yol.test.mjs test/devir-d4a2-goc.test.mjs test/devir-d4a2-ice-aktarma.test.mjs test/devir-d4a3-kuyruk.test.mjs test/devir-d4a3-takas.test.mjs test/devir-d4a4-bekleyen.test.mjs test/devir-d4a4-evrak-tahsil.test.mjs test/devir-d4a4-is-parcacigi.test.mjs test/devir-d4a4-kapi.test.mjs test/devir-d4a4-kilit-istisna.test.mjs test/devir-d4a5-atanmamis.test.mjs test/devir-d4a5-donem-sonucu.test.mjs test/devir-d4a5-evrak.test.mjs test/devir-d4a5-supheli.test.mjs test/devir-d4a6-iletiler.test.mjs test/devir-d4a6-kayit-tahsilati.test.mjs test/devir-d4a6-kdv-ozeti.test.mjs test/devir-d4a6-odeme-rolu.test.mjs test/devir-d4a6-stok-degeri.test.mjs test/devir-d4a6-tablodan-aktar.test.mjs test/devir-d4a6-v251-zincir.test.mjs test/devir-d4a7-bekleyen-sinifi.test.mjs test/devir-d4a7-evrak-kunye.test.mjs test/devir-d4a7-kural-farki-etkin-fis.test.mjs test/devir-d4a7-odeme-sozu.test.mjs test/devir-d4a7-on-izleme-nedenleri.test.mjs test/devir-d4a7-yenile-okuyucu.test.mjs test/devir-d4a8-kdv-mahsup.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-d4a9-kdv-devreden.test.mjs test/devir-d4a9-kdv-ileti.test.mjs test/devir-d4a9-kg17.test.mjs test/devir-d4a9-sur7.test.mjs test/devir-d4b1-durma.test.mjs test/devir-d4b1-sinif.test.mjs test/devir-d4b1-uygula.test.mjs test/devir-d4b2-dosya.test.mjs test/devir-d4b2-ileti.test.mjs test/devir-d4b2-kesinti.test.mjs test/devir-d4b2-takas.test.mjs test/devir-d4c1-geri-al-yollar.test.mjs",
+  "commit": "c6634e6d74a6c91ee78e32cc07126b6ebbee968e",
+  "dal": "worktree-agent-afdb0496b894a3cb5",
+  "kirli": 0,
+  "izlenmeyen": 13,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-14T00:48:29.833Z",
+  "sure_sn": 89.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 283,
+    "gecen": 283,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-14/p345b-alan-p2-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-afdb0496b894a3cb5",
+  "ham_cikti_sha256": "174db379355ddefd65e69c92a45c5cebe7d0176d3525f0e2480e9919b6d62f8f",
+  "ham_cikti_bayt": 138896
+}

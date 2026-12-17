@@ -1,0 +1,14 @@
+diff --git a/server/lib/vat-carry.mjs b/server/lib/vat-carry.mjs
+index bece6ec7e..110f9ef00 100644
+--- a/server/lib/vat-carry.mjs
++++ b/server/lib/vat-carry.mjs
+@@ -65,7 +65,8 @@ function apply(state, month, delta) {
+   };
+   if (rest > 0 && isDecember(month)) {
+     const parts = [];
+-    consume(item => isPrev(state, item), parts);
++    consume(item => isPrev(state, item) && item.origin === state.year - 1, parts);
++    consume(item => isPrev(state, item), null);
+     for (const part of grouped(parts)) taken.push(part);
+   }
+   if (rest > 0) {

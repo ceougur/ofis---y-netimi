@@ -1,0 +1,811 @@
+TAP version 13
+# (node:2145) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2145) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-KTB devirsiz {"tz":"UTC","esi":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli Faturalı":["Şüpheli Faturalı","46","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","0,00 TL","","600,00 TL","1.000,00 TL","1.000,00 TL"],"Şüpheli Faturasız":["Şüpheli Faturasız","77","0,00 TL","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","1.000,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.000,00 TL"],["61–90 gün","1.000,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","1.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.200,00 TL"]],"kart":{"S1":[100000,40000],"S2":[100000,40000]}}}
+# Subtest: KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır: devirli Alacak Yaşlandırma = devirsiz (faturasız + faturalı şüpheli)
+    # Subtest: devirsiz eş: Şüpheli Faturasız 61–90 Gün 1.000 (hareket 20.10); Şüpheli Faturalı 31–60 Gün 1.000 (vade 20.11); şüpheli sütunu 600 / 600
+    ok 1 - devirsiz eş: Şüpheli Faturasız 61–90 Gün 1.000 (hareket 20.10); Şüpheli Faturalı 31–60 Gün 1.000 (vade 20.11); şüpheli sütunu 600 / 600
+      ---
+      duration_ms: 1032.100293
+      type: 'test'
+      ...
+# BIRLESIK-D-KTB devirli {"tz":"UTC","option":"borc-alacak","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli Faturalı":["Şüpheli Faturalı","46","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","0,00 TL","600,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"],"Şüpheli Faturasız":["Şüpheli Faturasız","77","0,00 TL","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","1.000,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.000,00 TL"],["61–90 gün","1.000,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","1.600,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.200,00 TL"]],"kart":{"S1":[100000,40000],"S2":[100000,40000]},"supheli":[["S1","2027-01-01","2026-10-20",600],["S2","2027-01-01","2026-11-20",600]]}}
+    # Subtest: borc-alacak: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+    not ok 2 - borc-alacak: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+      ---
+      duration_ms: 1766.977346
+      type: 'test'
+      location: '/root/destek-ortam/p4a/eski-taban/test/birlesik-d-ktb-supheli-252.test.mjs:89:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          [
+            'Şüpheli Faturalı',
+            '46',
+            '0,00 TL',
+            '0,00 TL',
+        ...
+            '0,00 TL',
+        -   '',
+            '600,00 TL',
+        +   '600,00 TL',
+            '1.000,00 TL',
+            '1.000,00 TL'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'Şüpheli Faturalı'
+        1: '46'
+        2: '0,00 TL'
+        3: '0,00 TL'
+        4: '1.000,00 TL'
+        5: '0,00 TL'
+        6: '0,00 TL'
+        7: ''
+        8: '600,00 TL'
+        9: '1.000,00 TL'
+        10: '1.000,00 TL'
+      actual:
+        0: 'Şüpheli Faturalı'
+        1: '46'
+        2: '0,00 TL'
+        3: '0,00 TL'
+        4: '1.000,00 TL'
+        5: '0,00 TL'
+        6: '0,00 TL'
+        7: '600,00 TL'
+        8: '600,00 TL'
+        9: '1.000,00 TL'
+        10: '1.000,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p4a/eski-taban/test/birlesik-d-ktb-supheli-252.test.mjs:96:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:2145) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-KTB devirli {"tz":"UTC","option":"sadece-bakiye","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli Faturalı":["Şüpheli Faturalı","46","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","0,00 TL","600,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"],"Şüpheli Faturasız":["Şüpheli Faturasız","77","0,00 TL","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","1.000,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.000,00 TL"],["61–90 gün","1.000,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","1.600,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.200,00 TL"]],"kart":{"S1":[100000,40000],"S2":[100000,40000]},"supheli":[["S1","2027-01-01","2026-10-20",600],["S2","2027-01-01","2026-11-20",600]]}}
+    # Subtest: sadece-bakiye: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+    not ok 3 - sadece-bakiye: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+      ---
+      duration_ms: 1851.023589
+      type: 'test'
+      location: '/root/destek-ortam/p4a/eski-taban/test/birlesik-d-ktb-supheli-252.test.mjs:89:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          [
+            'Şüpheli Faturalı',
+            '46',
+            '0,00 TL',
+            '0,00 TL',
+        ...
+            '0,00 TL',
+        -   '',
+            '600,00 TL',
+        +   '600,00 TL',
+            '1.000,00 TL',
+            '1.000,00 TL'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'Şüpheli Faturalı'
+        1: '46'
+        2: '0,00 TL'
+        3: '0,00 TL'
+        4: '1.000,00 TL'
+        5: '0,00 TL'
+        6: '0,00 TL'
+        7: ''
+        8: '600,00 TL'
+        9: '1.000,00 TL'
+        10: '1.000,00 TL'
+      actual:
+        0: 'Şüpheli Faturalı'
+        1: '46'
+        2: '0,00 TL'
+        3: '0,00 TL'
+        4: '1.000,00 TL'
+        5: '0,00 TL'
+        6: '0,00 TL'
+        7: '600,00 TL'
+        8: '600,00 TL'
+        9: '1.000,00 TL'
+        10: '1.000,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p4a/eski-taban/test/birlesik-d-ktb-supheli-252.test.mjs:96:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 1 - KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır: devirli Alacak Yaşlandırma = devirsiz (faturasız + faturalı şüpheli)
+  ---
+  duration_ms: 4651.625018
+  type: 'suite'
+  location: '/root/destek-ortam/p4a/eski-taban/test/birlesik-d-ktb-supheli-252.test.mjs:76:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:2145) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2145) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-KTB-IKI devirsiz {"tz":"UTC","esi":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli İki Kalem":["Şüpheli İki Kalem","138","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","1.000,00 TL","2.000,00 TL","1.500,00 TL","2.000,00 TL","2.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.000,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","1.000,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","2.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.500,00 TL"]],"kart":{"S3":[200000,50000]}}}
+# Subtest: KTB (a) + P4a B 236 — şüpheli pay iki kalemde: şüpheli satırı kalemlere bölünür; dilimler devirli = devirsiz
+    # Subtest: devirsiz eş: Şüpheli İki Kalem 90+ 1.000, 31–60 1.000; şüpheli 1.500; kart 2.000 / gecikmiş 500
+    ok 1 - devirsiz eş: Şüpheli İki Kalem 90+ 1.000, 31–60 1.000; şüpheli 1.500; kart 2.000 / gecikmiş 500
+      ---
+      duration_ms: 802.252502
+      type: 'test'
+      ...
+# BIRLESIK-D-KTB-IKI devirli {"tz":"UTC","option":"borc-alacak","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli İki Kalem":["Şüpheli İki Kalem","138","0,00 TL","0,00 TL","500,00 TL","0,00 TL","1.500,00 TL","2.000,00 TL","1.500,00 TL","2.000,00 TL","2.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","500,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","1.500,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","2.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.500,00 TL"]],"kart":{"S3":[200000,50000]},"supheli":[["S3","2027-01-01","2026-08-20",1500]]}}
+    # Subtest: borc-alacak: şüpheli satırı iki kaleme bölünür (1.000 vade 20.08 + 500 vade 20.11); 90+ 1.000, 31–60 1.000; bütün sütunlar ve kart devirli = devirsiz
+    not ok 2 - borc-alacak: şüpheli satırı iki kaleme bölünür (1.000 vade 20.08 + 500 vade 20.11); 90+ 1.000, 31–60 1.000; bütün sütunlar ve kart devirli = devirsiz
+      ---
+      duration_ms: 1584.641637
+      type: 'test'
+      location: '/root/destek-ortam/p4a/eski-taban/test/birlesik-d-ktb-supheli-252.test.mjs:118:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+              'S3',
+              '2027-01-01',
+        -     '2026-11-20',
+        -     500
+        -   ],
+        -   [
+        -     'S3',
+        -     '2027-01-01',
+              '2026-08-20',
+        +     1500
+        -     1000
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'S3'
+          1: '2027-01-01'
+          2: '2026-11-20'
+          3: 500
+        1:
+          0: 'S3'
+          1: '2027-01-01'
+          2: '2026-08-20'
+          3: 1000
+      actual:
+        0:
+          0: 'S3'
+          1: '2027-01-01'
+          2: '2026-08-20'
+          3: 1500
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p4a/eski-taban/test/birlesik-d-ktb-supheli-252.test.mjs:122:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# BIRLESIK-D-KTB-IKI devirli {"tz":"UTC","option":"sadece-bakiye","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli İki Kalem":["Şüpheli İki Kalem","138","0,00 TL","0,00 TL","500,00 TL","0,00 TL","1.500,00 TL","2.000,00 TL","1.500,00 TL","2.000,00 TL","2.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","500,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","1.500,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","2.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.500,00 TL"]],"kart":{"S3":[200000,50000]},"supheli":[["S3","2027-01-01","2026-08-20",1500]]}}
+    # Subtest: sadece-bakiye: şüpheli satırı iki kaleme bölünür (1.000 vade 20.08 + 500 vade 20.11); 90+ 1.000, 31–60 1.000; bütün sütunlar ve kart devirli = devirsiz
+    not ok 3 - sadece-bakiye: şüpheli satırı iki kaleme bölünür (1.000 vade 20.08 + 500 vade 20.11); 90+ 1.000, 31–60 1.000; bütün sütunlar ve kart devirli = devirsiz
+      ---
+      duration_ms: 2174.633079
+      type: 'test'
+      location: '/root/destek-ortam/p4a/eski-taban/test/birlesik-d-ktb-supheli-252.test.mjs:118:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+              'S3',
+              '2027-01-01',
+        -     '2026-11-20',
+        -     500
+        -   ],
+        -   [
+        -     'S3',
+        -     '2027-01-01',
+              '2026-08-20',
+        +     1500
+        -     1000
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'S3'
+          1: '2027-01-01'
+          2: '2026-11-20'
+          3: 500
+        1:
+          0: 'S3'
+          1: '2027-01-01'
+          2: '2026-08-20'
+          3: 1000
+      actual:
+        0:
+          0: 'S3'
+          1: '2027-01-01'
+          2: '2026-08-20'
+          3: 1500
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p4a/eski-taban/test/birlesik-d-ktb-supheli-252.test.mjs:122:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 2 - KTB (a) + P4a B 236 — şüpheli pay iki kalemde: şüpheli satırı kalemlere bölünür; dilimler devirli = devirsiz
+  ---
+  duration_ms: 4562.104285
+  type: 'suite'
+  location: '/root/destek-ortam/p4a/eski-taban/test/birlesik-d-ktb-supheli-252.test.mjs:107:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:2146) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2146) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2146) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P4a devirsiz {"T1":[120,0,0,0,0,120,0,120],"T2":[0,0,200,0,0,200,0,200],"T3":[0,0,400,0,0,400,0,400],"M1":[0,0,500,0,0,0,0,500],"M2":[0,0,0,700,0,0,0,700],"M3":[0,0,0,0,300,300,0,300],"D1":[0,0,1000,0,1000,2000,1500,2000],"D2":[0,0,1000,0,1000,0,1500,2000],"D3":[0,0,1000,1000,1000,0,1400,3000]}
+# \# P4a devirli {"T1":[0,120,0,0,0,120,0,120],"T2":[0,0,200,0,0,200,0,200],"T3":[0,100,300,0,0,400,0,400],"M1":[0,0,500,0,0,0,0,500],"M2":[0,0,0,700,0,0,0,700],"M3":[0,0,0,0,300,300,0,300],"D1":[0,0,500,0,1500,2000,1500,2000],"D2":[0,0,500,0,1500,1500,1500,2000],"D3":[0,0,1000,600,1400,1400,1400,3000]}
+# Subtest: 2.5.3 P4a — devirli Alacak Yaşlandırma = devirsiz (B 235 iade belge günü, B 236 şüpheli kalemlere bölünür, B 228 Faturasız sütunu)
+    # Subtest: devirsiz dosya elle yazılmış dilimlerde (madde 1: alıştan iade belge gününden; komşular değişmez)
+    not ok 1 - devirsiz dosya elle yazılmış dilimlerde (madde 1: alıştan iade belge gününden; komşular değişmez)
+      ---
+      duration_ms: 2.618575
+      type: 'test'
+      location: '/root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:151:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirsiz T1 İade Tedarikçisi Peşin
+        + actual - expected
+        
+          [
+        -   0,
+            12000,
+            0,
+            0,
+            0,
+        +   0,
+            12000,
+            0,
+            12000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 12000
+        2: 0
+        3: 0
+        4: 0
+        5: 12000
+        6: 0
+        7: 12000
+      actual:
+        0: 12000
+        1: 0
+        2: 0
+        3: 0
+        4: 0
+        5: 12000
+        6: 0
+        7: 12000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:154:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: devirli (borç / alacak devri) satırlar, özet ve cari kartı devirsizle BİREBİR (madde 1, 2, 3)
+    not ok 2 - devirli (borç / alacak devri) satırlar, özet ve cari kartı devirsizle BİREBİR (madde 1, 2, 3)
+      ---
+      duration_ms: 0.475785
+      type: 'test'
+      location: '/root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:158:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        borç / alacak devri D1 Şüpheli İki Borç dilimleri
+        + actual - expected
+        
+          [
+            0,
+            0,
+        +   50000,
+        -   100000,
+            0,
+        +   150000,
+        -   100000,
+            200000,
+            150000,
+            200000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 0
+        2: 100000
+        3: 0
+        4: 100000
+        5: 200000
+        6: 150000
+        7: 200000
+      actual:
+        0: 0
+        1: 0
+        2: 50000
+        3: 0
+        4: 150000
+        5: 200000
+        6: 150000
+        7: 200000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:160:42)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: devirli (yalnız bakiye devri) satırlar, özet ve cari kartı devirsizle BİREBİR (madde 1, 2, 3)
+    not ok 3 - devirli (yalnız bakiye devri) satırlar, özet ve cari kartı devirsizle BİREBİR (madde 1, 2, 3)
+      ---
+      duration_ms: 0.411685
+      type: 'test'
+      location: '/root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:158:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yalnız bakiye devri D1 Şüpheli İki Borç dilimleri
+        + actual - expected
+        
+          [
+            0,
+            0,
+        +   50000,
+        -   100000,
+            0,
+        +   150000,
+        -   100000,
+            200000,
+            150000,
+            200000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 0
+        2: 100000
+        3: 0
+        4: 100000
+        5: 200000
+        6: 150000
+        7: 200000
+      actual:
+        0: 0
+        1: 0
+        2: 50000
+        3: 0
+        4: 150000
+        5: 200000
+        6: 150000
+        7: 200000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:160:42)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: madde 3 (B 228): faturalı şüphelinin payı devirli dosyada 'Faturasız Alacak' sütununda YOK (devirsiz gibi boş); faturasız şüpheli sütunda kalır
+    not ok 4 - madde 3 (B 228): faturalı şüphelinin payı devirli dosyada 'Faturasız Alacak' sütununda YOK (devirsiz gibi boş); faturasız şüpheli sütunda kalır
+      ---
+      duration_ms: 0.250518
+      type: 'test'
+      location: '/root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:166:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli: faturalı şüpheli
+        + actual - expected
+        
+          [
+        +   150000,
+        +   140000
+        -   0,
+        -   0
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 0
+      actual:
+        0: 150000
+        1: 140000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:169:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: devirli veri tabanı: şüpheli devir satırı kalemlere bölünmüş (pay sırası programın kendi kalem payından); toplam = şüpheli kalan
+    not ok 5 - devirli veri tabanı: şüpheli devir satırı kalemlere bölünmüş (pay sırası programın kendi kalem payından); toplam = şüpheli kalan
+      ---
+      duration_ms: 0.943549
+      type: 'test'
+      location: '/root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:173:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        D1 faturasız kalemler
+        + actual - expected
+        
+          [
+            [
+        +     '',
+        +     1500,
+        -     ':1f',
+        -     1000,
+              '2026-08-20'
+            ],
+        -   [
+        -     ':2f',
+        -     500,
+        -     '2026-11-20'
+        -   ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: ':1f'
+          1: 1000
+          2: '2026-08-20'
+        1:
+          0: ':2f'
+          1: 500
+          2: '2026-11-20'
+      actual:
+        0:
+          0: ''
+          1: 1500
+          2: '2026-08-20'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:176:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# \# P4a mizan {"120":4100,"128":4400,"129":null}
+    # Subtest: Mizan 120 / 128 / 129 ve cari bakiyeleri iki dosyada aynı
+    ok 6 - Mizan 120 / 128 / 129 ve cari bakiyeleri iki dosyada aynı
+      ---
+      duration_ms: 27.435327
+      type: 'test'
+      ...
+# \# P4a D3 sonrası [0,0,1000,1000,700,0,1100,2700]
+    # Subtest: K'den sonra bağsız tahsilat (D3 300, 03.01.2027) iki dosyada aynı dilime düşer
+    not ok 7 - K'den sonra bağsız tahsilat (D3 300, 03.01.2027) iki dosyada aynı dilime düşer
+      ---
+      duration_ms: 744.326403
+      type: 'test'
+      location: '/root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:191:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        borç / alacak T1
+        + actual - expected
+        
+          {
+        +   '1–30 Gün': '120,00 TL',
+        -   '1–30 Gün': '0,00 TL',
+            '31–60 Gün': '0,00 TL',
+            '61–90 Gün': '0,00 TL',
+            '90+ Gün': '0,00 TL',
+            'Cari / Kişi': 'İade Tedarikçisi Peşin',
+            'Faturasız Alacak (dilimlere dahil)': '120,00 TL',
+        +   'Toplam Gecikmiş': '120,00 TL',
+        +   'Vade Gecikme (Gün)': '20',
+        +   'Vadesi Gelmemiş': '0,00 TL',
+        -   'Toplam Gecikmiş': '0,00 TL',
+        -   'Vade Gecikme (Gün)': '',
+        -   'Vadesi Gelmemiş': '120,00 TL',
+            'Şüpheli Alacak (dilimlere dahil)': '',
+            Toplam: '120,00 TL'
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        Cari / Kişi: 'İade Tedarikçisi Peşin'
+        Vade Gecikme (Gün): ''
+        Vadesi Gelmemiş: '120,00 TL'
+        1–30 Gün: '0,00 TL'
+        31–60 Gün: '0,00 TL'
+        61–90 Gün: '0,00 TL'
+        90+ Gün: '0,00 TL'
+        Faturasız Alacak (dilimlere dahil): '120,00 TL'
+        Şüpheli Alacak (dilimlere dahil): ''
+        Toplam Gecikmiş: '0,00 TL'
+        Toplam: '120,00 TL'
+      actual:
+        Cari / Kişi: 'İade Tedarikçisi Peşin'
+        Vade Gecikme (Gün): '20'
+        Vadesi Gelmemiş: '0,00 TL'
+        1–30 Gün: '120,00 TL'
+        31–60 Gün: '0,00 TL'
+        61–90 Gün: '0,00 TL'
+        90+ Gün: '0,00 TL'
+        Faturasız Alacak (dilimlere dahil): '120,00 TL'
+        Şüpheli Alacak (dilimlere dahil): ''
+        Toplam Gecikmiş: '120,00 TL'
+        Toplam: '120,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:197:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..7
+not ok 3 - 2.5.3 P4a — devirli Alacak Yaşlandırma = devirsiz (B 235 iade belge günü, B 236 şüpheli kalemlere bölünür, B 228 Faturasız sütunu)
+  ---
+  duration_ms: 7943.163456
+  type: 'suite'
+  location: '/root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:131:1'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:2146) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2146) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2146) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P4a ilk devir {"parca":[["2026",1500,"2026-08-20"]],"rapor":["Şüpheli Alacak | 3 kayıt","Şüpheli Alacak | Şüpheli Üç Fatura — Karşılık 0,00 TL","Şüpheli Alacak | Şüpheli İki Borç — Karşılık 0,00 TL","Şüpheli Alacak | Şüpheli İki Fatura — Karşılık 0,00 TL"]}
+# Subtest: 2.5.3 P4a — Devir Raporu ve Devri Yenile aynı kırılımı gösterir
+    # Subtest: ilk devrin Devir Raporu şüpheli satırında kalem kırılımı (veri tabanındaki parçalarla aynı tutar / gün); tutar sütunu kayıt kalanı
+    not ok 1 - ilk devrin Devir Raporu şüpheli satırında kalem kırılımı (veri tabanındaki parçalarla aynı tutar / gün); tutar sütunu kayıt kalanı
+      ---
+      duration_ms: 1.092849
+      type: 'test'
+      location: '/root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:249:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+              '2026',
+        +     1500,
+        -     1000,
+              '2026-08-20'
+            ],
+        -   [
+        -     '2026',
+        -     500,
+        -     '2026-11-20'
+        -   ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: '2026'
+          1: 1000
+          2: '2026-08-20'
+        1:
+          0: '2026'
+          1: 500
+          2: '2026-11-20'
+      actual:
+        0:
+          0: '2026'
+          1: 1500
+          2: '2026-08-20'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:251:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# \# P4a yenile {"yeni":[["2026",1300,"2026-08-20"]],"d1":[0,0,1000,0,800,1800,1300,1800],"rapor":["Şüpheli Alacak | 3 kayıt","Şüpheli Alacak | Şüpheli Üç Fatura — Karşılık 0,00 TL","Şüpheli Alacak | Şüpheli İki Borç — Karşılık 0,00 TL","Şüpheli Alacak | Şüpheli İki Fatura — Karşılık 0,00 TL"]}
+    # Subtest: Devri Yenile (oturumda D1 Aralık tahsilatı 200): yenilenmiş parçalar ve yaşlandırma devirsiz eşle aynı; Devir Raporu aynı kırılım
+    not ok 2 - Devri Yenile (oturumda D1 Aralık tahsilatı 200): yenilenmiş parçalar ve yaşlandırma devirsiz eşle aynı; Devir Raporu aynı kırılım
+      ---
+      duration_ms: 6670.58777
+      type: 'test'
+      location: '/root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:258:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenilenmiş T1
+        + actual - expected
+        
+          {
+        +   '1–30 Gün': '120,00 TL',
+        -   '1–30 Gün': '0,00 TL',
+            '31–60 Gün': '0,00 TL',
+            '61–90 Gün': '0,00 TL',
+            '90+ Gün': '0,00 TL',
+            'Cari / Kişi': 'İade Tedarikçisi Peşin',
+            'Faturasız Alacak (dilimlere dahil)': '120,00 TL',
+        +   'Toplam Gecikmiş': '120,00 TL',
+        +   'Vade Gecikme (Gün)': '20',
+        +   'Vadesi Gelmemiş': '0,00 TL',
+        -   'Toplam Gecikmiş': '0,00 TL',
+        -   'Vade Gecikme (Gün)': '',
+        -   'Vadesi Gelmemiş': '120,00 TL',
+            'Şüpheli Alacak (dilimlere dahil)': '',
+            Toplam: '120,00 TL'
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        Cari / Kişi: 'İade Tedarikçisi Peşin'
+        Vade Gecikme (Gün): ''
+        Vadesi Gelmemiş: '120,00 TL'
+        1–30 Gün: '0,00 TL'
+        31–60 Gün: '0,00 TL'
+        61–90 Gün: '0,00 TL'
+        90+ Gün: '0,00 TL'
+        Faturasız Alacak (dilimlere dahil): '120,00 TL'
+        Şüpheli Alacak (dilimlere dahil): ''
+        Toplam Gecikmiş: '0,00 TL'
+        Toplam: '120,00 TL'
+      actual:
+        Cari / Kişi: 'İade Tedarikçisi Peşin'
+        Vade Gecikme (Gün): '20'
+        Vadesi Gelmemiş: '0,00 TL'
+        1–30 Gün: '120,00 TL'
+        31–60 Gün: '0,00 TL'
+        61–90 Gün: '0,00 TL'
+        90+ Gün: '0,00 TL'
+        Faturasız Alacak (dilimlere dahil): '120,00 TL'
+        Şüpheli Alacak (dilimlere dahil): ''
+        Toplam Gecikmiş: '120,00 TL'
+        Toplam: '120,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:272:40)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 4 - 2.5.3 P4a — Devir Raporu ve Devri Yenile aynı kırılımı gösterir
+  ---
+  duration_ms: 13769.899362
+  type: 'suite'
+  location: '/root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:232:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:2146) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P4a ikinci devir veri {"net":-500000,"sonra":0,"durum":"done","neden":[]}
+# Subtest: 2.5.3 P4a — ikinci devir: şüpheli kırılımı yıl 3'e taşınır; yaşlandırma devirsiz eşle aynı
+    # Subtest: ikinci devir durmaz (2026 dönem sonucu sıfır)
+    ok 1 - ikinci devir durmaz (2026 dönem sonucu sıfır)
+      ---
+      duration_ms: 0.868358
+      type: 'test'
+      ...
+# \# P4a ikinci devir {"d1":[[1500,"2026-12-10"]],"d3":[[1400,"2026-12-05"]],"a":[[0,0,0,0,200000,200000,150000,200000],[0,0,0,0,300000,0,140000,300000]],"b":[[0,0,0,0,200000,200000,150000,200000],[0,0,0,0,300000,140000,140000,300000]]}
+    # Subtest: yıl 3'te şüpheli parçaları kalem günleriyle (kırılım taşındı); Alacak Yaşlandırma devirli = devirsiz
+    not ok 2 - yıl 3'te şüpheli parçaları kalem günleriyle (kırılım taşındı); Alacak Yaşlandırma devirli = devirsiz
+      ---
+      duration_ms: 40.965
+      type: 'test'
+      location: '/root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:330:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        D1
+        + actual - expected
+        
+          [
+            [
+        +     1500,
+        +     '2026-12-10'
+        -     1000,
+        -     '2026-08-20'
+            ],
+        -   [
+        -     500,
+        -     '2026-11-20'
+        -   ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 1000
+          1: '2026-08-20'
+        1:
+          0: 500
+          1: '2026-11-20'
+      actual:
+        0:
+          0: 1500
+          1: '2026-12-10'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:335:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 5 - 2.5.3 P4a — ikinci devir: şüpheli kırılımı yıl 3'e taşınır; yaşlandırma devirsiz eşle aynı
+  ---
+  duration_ms: 15047.669799
+  type: 'suite'
+  location: '/root/destek-ortam/p4a/eski-taban/test/devir-p4a-yaslandirma-253.test.mjs:300:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..5
+# tests 17
+# suites 5
+# pass 4
+# fail 13
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 39666.236404

@@ -1,0 +1,25 @@
+ server/lib/devir/plan.mjs | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+diff --git a/server/lib/devir/plan.mjs b/server/lib/devir/plan.mjs
+index 432da08f4..48158d3e8 100644
+--- a/server/lib/devir/plan.mjs
++++ b/server/lib/devir/plan.mjs
+@@ -242,6 +242,9 @@ export const DOUBTFUL_PIECE_LINE = /^devir-\d{4}-supheli-[^:]+(?::\d+([kf]))?$/;
+  */
+ function doubtfulShares(items) {
+   const out = [];
++  const ilk = new Map();
++  const son = new Map();
++  for (const it of items) if (it.planId && minorOf(it.doubtful) > 0) { if (!ilk.has(it.planId)) ilk.set(it.planId, it.vade); son.set(it.planId, it.vade); }
+   for (const item of items) {
+     const minor = minorOf(item.doubtful);
+     if (!(minor > 0)) continue;
+@@ -250,7 +253,7 @@ function doubtfulShares(items) {
+     // 2.5.3 P345b (dar kontrol dk-p345 YÜKSEK-1; S-BRLD-2 = A): taksit kartının kalemi (item.planId — taksit, kart kalanı, taksit iadesi) de kendi VADESİYLE (taksitin vadesi; devirsiz
+     // Alacak Yaşlandırma taksiti vadesinden yaşlandırır) — önceden kartın KAYIT gününü (item.date) alıyor, aynı günlü paylar tek parçada birleşiyordu (devirli ≠ devirsiz).
+     const kalemli = Boolean(item.invoiceId || item.planId || invoiceItem);
+-    const gun = kalemli || piece ? item.vade || item.date : item.date;
++    const gun = item.planId ? son.get(item.planId) : kalemli || piece ? item.vade || item.date : item.date;
+     const kalem = piece ? piece[1] === "k" : kalemli;
+     out.push({ gun: gun || "", minor, kalem });
+   }

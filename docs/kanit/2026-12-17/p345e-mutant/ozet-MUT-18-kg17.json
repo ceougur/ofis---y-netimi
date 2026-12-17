@@ -1,0 +1,18 @@
+[
+ {
+  "mutant": "MUT-18",
+  "aciklama": "Üç biçim (genel defter): EKSİZ (2.5.2) kimliği şüpheli SAYMA (yalnız ekli)",
+  "dosya": "server/lib/general-ledger.mjs",
+  "matris_cikis": 0,
+  "matris": {
+   "tests": 5,
+   "pass": 5,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0
+  },
+  "kirmizi_testler": [],
+  "kirmizi_hucreler": [],
+  "sure_sn": 3.1
+ }
+]

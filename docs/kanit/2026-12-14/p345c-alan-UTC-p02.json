@@ -1,0 +1,32 @@
+{
+  "ad": "p345c-alan-UTC-p02",
+  "komut": "node --test test/devir-d4on-yol-251.test.mjs test/devir-d5-saf.test.mjs test/devir-d5t2-saf.test.mjs test/devir-d5t3-saf.test.mjs test/devir-dz1-253.test.mjs test/devir-hiz-onizleme.test.mjs test/devir-hiz-yedek.test.mjs test/devir-kta-is9-mahsup.test.mjs test/devir-kta-ks362-tur.test.mjs test/devir-kta-v251.test.mjs test/devir-kta-x-pos.test.mjs test/devir-kta-yenile-geri-al.test.mjs test/devir-ktaiade-a-acik.test.mjs test/devir-ktaiade-b-alis.test.mjs test/devir-ktaiade-b-iade.test.mjs test/devir-ktaiade-b-v251.test.mjs test/devir-ktaiade-b-yenile.test.mjs test/devir-ktaiade-c-iade-kalemi.test.mjs test/devir-ktapos.test.mjs test/devir-ktapos2-goc.test.mjs test/devir-ktapos2.test.mjs test/devir-ktb-o2-iki-sirket.test.mjs test/devir-ktb-sirayla-mahsup.test.mjs test/devir-ktb-tur11-kabul.test.mjs test/devir-p2-kdv-yil-siniri-253.test.mjs test/devir-p2b-kdv-k2-253.test.mjs test/devir-p2c-kdv-acilis-253.test.mjs test/devir-p2d-kdv-acilis-253.test.mjs test/devir-p3a-rapor-253.test.mjs test/devir-p4a-yaslandirma-253.test.mjs test/devir-p5-ikinci-devir-253.test.mjs test/devir-son-o1-kdv-azalis-252.test.mjs test/mi1-taksit-no-251.test.mjs test/obligation-input-250.test.mjs test/supheli-230-ayni-gun-degersiz.test.mjs test/supheli-230-elestirmen.test.mjs test/supheli-230-karar.test.mjs test/supheli-230-kontrol2.test.mjs test/supheli-230-sil-cakisma.test.mjs test/supheli-230-yargic.test.mjs test/supheli-240-k4-iptal.test.mjs test/supheli-degersiz-hiz-m2t2-251.test.mjs test/supheli-degersiz-iptal-iade-m2t2-251.test.mjs test/supheli-degersiz-m2t3-251.test.mjs test/supheli-degersiz-m2t4-251.test.mjs test/supheli-degersiz-m2t5-251.test.mjs test/supheli-degersiz-m2t6-251.test.mjs test/supheli-degersiz-s264-250.test.mjs test/supheli-degersiz-siniri-m2-251.test.mjs test/supheli-degersiz-siniri-m2-v249-251.test.mjs test/supheli-etiket-pay-250.test.mjs test/supheli-ileti-b8-250.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/tyk-kilit-taksitli-250.test.mjs test/yaslandirma-carisiz-evrak-250.test.mjs",
+  "commit": "7752c11a7eda6440b7cc8a4ef081f178fd4ae0a3",
+  "dal": "worktree-agent-acf9a2e4867ce5df9",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-14T04:10:00.001Z",
+  "sure_sn": 175.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 671,
+    "gecen": 671,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p345c/kanit/2026-12-14/p345c-alan-UTC-p02.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-acf9a2e4867ce5df9",
+  "ham_cikti_sha256": "38e9f0146b307503fa95bf16ebdf7c47ad7586f104ca649bc122512a874a3f3c",
+  "ham_cikti_bayt": 334740
+}

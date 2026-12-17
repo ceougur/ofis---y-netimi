@@ -1,0 +1,63 @@
+{
+  "ad": "p345f-yeni1-utc",
+  "komut": "node --test --test-concurrency=1 test/devir-p345e-matris-253.test.mjs",
+  "commit": "fe8a64cd7cba2f8fae84a609a7b6301ca2a68771",
+  "dal": "worktree-agent-a96d7d0295c487404",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v2771 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-17T17:15:12.833Z",
+  "sure_sn": 42.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 23,
+    "gecen": 17,
+    "basarisiz": 6,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 6 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P345e — İŞLEM MATRİSİ: devirli dosya devirsiz eşiyle aynı görünür ve aynı kapanır (05.01.2027) › her hücre: devirli = devirsiz (yaşlandırma, cari kartı, Taksit Kartları, Nakit Akış, takvim, Geciken Taksitler, WhatsApp hedefi)",
+      "konum": "test/devir-p345e-matris-253.test.mjs:604:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345e — İŞLEM MATRİSİ: devirli dosya devirsiz eşiyle aynı görünür ve aynı kapanır (05.01.2027) › rapor toplamları (Toplam Gecikmiş, Faturasız, Şüpheli, Toplam) ve Mizan 120 / 128 / 129 devirli = devirsiz",
+      "konum": "test/devir-p345e-matris-253.test.mjs:608:3",
+      "hata": "Alacak Yaşlandırma özeti · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "2.5.3 P345f — PARÇASIZ DEVİR KARTI (dk-p345e YÜKSEK-A; S-DKP345E-FREN = A): şüphesiz devir kartında bağlı tahsilat + iade / karşılıksız — devirli = devirsiz › ELLE devirsiz sayılar (girdi §1 / §1b; N45 Gecikmiş 1.000, N48 900, N53 800) — devirsiz ve devirli dosyada; L03 kilitten sonra N53 ile aynı",
+      "konum": "test/devir-p345e-matris-253.test.mjs:832:3",
+      "hata": "devirli P01 · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345f — PARÇASIZ DEVİR KARTI (dk-p345e YÜKSEK-A; S-DKP345E-FREN = A): şüphesiz devir kartında bağlı tahsilat + iade / karşılıksız — devirli = devirsiz › her hücre: devirli = devirsiz (yaşlandırma, cari kartı, Taksit Kartları, Nakit Akış, takvim, Geciken Taksitler, WhatsApp hedefi) — kilitten önce ve sonra",
+      "konum": "test/devir-p345e-matris-253.test.mjs:849:3",
+      "hata": "kilitten önce · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345f — PARÇASIZ DEVİR KARTI (dk-p345e YÜKSEK-A; S-DKP345E-FREN = A): şüphesiz devir kartında bağlı tahsilat + iade / karşılıksız — devirli = devirsiz › rapor toplamları ve Mizan 120 / 128 / 129 devirli = devirsiz (kilitten önce ve sonra)",
+      "konum": "test/devir-p345e-matris-253.test.mjs:853:3",
+      "hata": "Alacak Yaşlandırma özeti · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "2.5.3 P345f — PARÇASIZ DEVİR KARTI (dk-p345e YÜKSEK-A; S-DKP345E-FREN = A): şüphesiz devir kartında bağlı tahsilat + iade / karşılıksız — devirli = devirsiz › ikinci devir (31.12.2027) durmaz; 2028 her hücre iki kez devredilmiş = hiç devredilmemiş (Nakit Akış ve takvim dahil), rapor toplamları ve Mizan aynı",
+      "konum": "test/devir-p345e-matris-253.test.mjs:859:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/p345f/kanit/2026-12-17/p345f-yeni1-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a96d7d0295c487404",
+  "ham_cikti_sha256": "2da991dd0fe0a4a6b305a74944bd9341574ed17bd084b2facf291c8bb88ba01b",
+  "ham_cikti_bayt": 212925
+}

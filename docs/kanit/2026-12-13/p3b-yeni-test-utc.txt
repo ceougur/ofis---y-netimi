@@ -1,0 +1,99 @@
+TAP version 13
+# (node:3758) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P3b — devirli dosyada kilit reddi yolları (Y1–Y4)
+    # Subtest: Y1 devredilmiş güne kayıt: 409 devir-closed (eski = yeni); adımlar önce Devri Yenile, sonra Devri Geri Al
+    ok 1 - Y1 devredilmiş güne kayıt: 409 devir-closed (eski = yeni); adımlar önce Devri Yenile, sonra Devri Geri Al
+      ---
+      duration_ms: 16.989629
+      type: 'test'
+      ...
+    # Subtest: Y2 kilidi kaldırma: 409 devir-base-lock; adımlar önce Devri Yenile, sonra Devri Geri Al
+    ok 2 - Y2 kilidi kaldırma: 409 devir-base-lock; adımlar önce Devri Yenile, sonra Devri Geri Al
+      ---
+      duration_ms: 13.672777
+      type: 'test'
+      ...
+    # Subtest: Y3 kilidi tabanın altına alma: 409 devir-base-lock; aynı sıra
+    ok 3 - Y3 kilidi tabanın altına alma: 409 devir-base-lock; aynı sıra
+      ---
+      duration_ms: 9.484274
+      type: 'test'
+      ...
+# (node:3758) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Y4 kilit devir gününden ileri (03.01.2027) → 02.01.2027 kaydı: 409 period-locked DÖRT ALANLI; adım günü 01.01.2027 (tarihin bir önceki günü)
+    ok 4 - Y4 kilit devir gününden ileri (03.01.2027) → 02.01.2027 kaydı: 409 period-locked DÖRT ALANLI; adım günü 01.01.2027 (tarihin bir önceki günü)
+      ---
+      duration_ms: 515.583408
+      type: 'test'
+      ...
+    1..4
+ok 1 - P3b — devirli dosyada kilit reddi yolları (Y1–Y4)
+  ---
+  duration_ms: 1207.71872
+  type: 'suite'
+  ...
+# (node:3758) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P3b — devirsiz dosyada kilit reddi (Y5) ve fatura bağı reddi (Y6)
+    # Subtest: Y5 devirsiz: 15.09.2026 kaydı 409 period-locked DÖRT ALANLI (eski kısa biçim kalmadı)
+    ok 1 - Y5 devirsiz: 15.09.2026 kaydı 409 period-locked DÖRT ALANLI (eski kısa biçim kalmadı)
+      ---
+      duration_ms: 8.344896
+      type: 'test'
+      ...
+    # Subtest: Y6 kilitli tahsilatın fatura bağı (assertBondOpen): 409 period-locked-bond DÖRT ALANLI; makine alanları (lockedUntil, date) aynen
+    ok 2 - Y6 kilitli tahsilatın fatura bağı (assertBondOpen): 409 period-locked-bond DÖRT ALANLI; makine alanları (lockedUntil, date) aynen
+      ---
+      duration_ms: 0.731631
+      type: 'test'
+      ...
+    1..2
+ok 2 - P3b — devirsiz dosyada kilit reddi (Y5) ve fatura bağı reddi (Y6)
+  ---
+  duration_ms: 716.646309
+  type: 'suite'
+  ...
+# Subtest: P3b — B 208: stok izi reddi 'devir açılış satırıdır' demez (bekleyen POS izi)
+    # Subtest: devir_role 'pos' stok hareketi: 409 devir-row (eski = yeni); ileti iz olduğunu söyler; rolsüz devir satırı eski cümleyi korur
+    ok 1 - devir_role 'pos' stok hareketi: 409 devir-row (eski = yeni); ileti iz olduğunu söyler; rolsüz devir satırı eski cümleyi korur
+      ---
+      duration_ms: 83.669445
+      type: 'test'
+      ...
+    1..1
+ok 3 - P3b — B 208: stok izi reddi 'devir açılış satırıdır' demez (bekleyen POS izi)
+  ---
+  duration_ms: 559.82079
+  type: 'suite'
+  ...
+# (node:3758) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3758) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3758) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# AD: Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2025 ve Öncesi) — Düzeltildi (Fiş 2026-000001) · ok true · count 9 · fark 22300
+# Subtest: P3b — B 186 (b): Mutabakat 'Düzeltildi' adı fişin DÜZELTTİĞİ günle (izinli geri almadan sonra)
+    # Subtest: kilit 31.12.2025 → fiş 01.01.2026 → kilit 31.03.2026 → izinli geri alma 31.01.2026: ad 'Kilitli Dönem: 31.12.2025 ve Öncesi — Düzeltildi (Fiş 2026-000001)'; ok ve fark sayısı aynen
+    ok 1 - kilit 31.12.2025 → fiş 01.01.2026 → kilit 31.03.2026 → izinli geri alma 31.01.2026: ad 'Kilitli Dönem: 31.12.2025 ve Öncesi — Düzeltildi (Fiş 2026-000001)'; ok ve fark sayısı aynen
+      ---
+      duration_ms: 1070.115577
+      type: 'test'
+      ...
+    1..1
+ok 4 - P3b — B 186 (b): Mutabakat 'Düzeltildi' adı fişin DÜZELTTİĞİ günle (izinli geri almadan sonra)
+  ---
+  duration_ms: 1070.536431
+  type: 'suite'
+  ...
+1..4
+# tests 8
+# suites 4
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4091.531172

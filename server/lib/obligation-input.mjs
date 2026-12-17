@@ -209,8 +209,10 @@ export function createObligationInput({ store }) {
   function devirDoubtfulOf(accountId = null) {
     const out = new Map();
     try {
-      const sql = `SELECT e.id, d.date FROM account_entries e JOIN doubtful_receivables d ON d.id = substr(e.id, instr(e.id, '-supheli-') + 9)
-        WHERE e.id >= 'devir-' AND e.id < 'devir.' AND instr(e.id, '-supheli-') > 0 AND e.devir_run <> ''${accountId ? " AND e.account_id = ?" : ""}`;
+      // 2.5.3 P4a (S-BRLD-2 = A): kalemlere bölünmüş satırın kimliği ek taşır (`<kayıt>:<sıra><k|f>`) — kayıt kimliği ekten önceki kısım; her parça kaydın gününde doğmuş sayılır.
+      const sql = `SELECT e.id, d.date FROM (SELECT id, substr(id, instr(id, '-supheli-') + 9) AS rest FROM account_entries
+          WHERE id >= 'devir-' AND id < 'devir.' AND instr(id, '-supheli-') > 0 AND devir_run <> ''${accountId ? " AND account_id = ?" : ""}) e
+        JOIN doubtful_receivables d ON d.id = CASE WHEN instr(e.rest, ':') > 0 THEN substr(e.rest, 1, instr(e.rest, ':') - 1) ELSE e.rest END`;
       for (const row of store.all(sql, ...(accountId ? [accountId] : []))) out.set(row.id, row.date);
     } catch {
       return out; // şüpheli tablosu / devir sütunu yoksa (göç öncesi kopya)

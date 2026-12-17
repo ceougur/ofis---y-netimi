@@ -1,0 +1,32 @@
+{
+  "ad": "kb2c-eski-kirmizi-ist",
+  "komut": "python3 -I -B /root/destek-ortam/kb2c/eski-yeni/test_model.py -k s212 -k s213 -k s214 -k KD3_AF -k B16_rastgele -k B22",
+  "commit": "26b9f3bb4a5bf3778555dea0703b3e1f3795f6b3",
+  "dal": "worktree-agent-a199644480bb63549",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T16:40:18.003Z",
+  "sure_sn": 2.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 11,
+    "gecen": 2,
+    "basarisiz": 9,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 9 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb2c/kanit/2026-12-12/kb2c-eski-kirmizi-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a199644480bb63549",
+  "ham_cikti_sha256": "629b85753f086b7f78974abaddce4791253d231e06cc2fa3940ddd58ede0fc6b",
+  "ham_cikti_bayt": 14796
+}

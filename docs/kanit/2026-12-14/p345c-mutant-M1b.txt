@@ -1,0 +1,66 @@
+TAP version 13
+# (node:4821) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4821) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4821) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4821) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P345c önce devirsiz {"dilim":{"Q1":[0,0,1000,1000,500,0,2000,2500],"Q2":[0,0,2000,0,0,0,1000,2000],"Q4":[0,0,1000,1000,500,0,2000,2500],"Q5":[1000,0,1000,0,0,0,1000,2000],"Q6":[1000,0,1000,0,0,0,1000,2000],"Q7":[1000,0,1000,0,0,0,1000,2000],"Q8":[0,0,0,1000,500,500,800,1500],"Q9":[0,0,1500,0,0,0,1000,1500]},"kart":{"Q1":[250000,50000],"Q2":[200000,100000],"Q4":[250000,50000],"Q5":[200000,0],"Q6":[200000,0],"Q7":[200000,0],"Q8":[150000,70000],"Q9":[150000,50000]},"nakit":["Q5 kart 2027-01-20 1000 plan 2. taksit","Q6 kart 2027-01-20 1000 plan 2. taksit","Q7 kart 2027-01-20 1000 plan 2. taksit","Q1 kart 2026-11-20 500 plan 3. taksit (kalan)","Q2 Y kart 2026-11-20 1000 plan 1. taksit","Q4 kart 2026-11-20 500 plan 3. taksit (kalan)","Q8 2026-10-20 700 invoice Satış faturası FIS2026000000001 (kalan)","Q9 Y kart 2026-11-20 500 plan 1. taksit (kalan)"],"takvim":["Q1 2026-11-20 500 3. taksit","Q2 2026-11-20 1000 1. taksit","Q4 2026-11-20 500 3. taksit","Q8 2026-10-20 700 Tahsil Edilecek Fatura FIS2026000000001","Q9 2026-11-20 500 1. taksit"],"mizan":{"120":6200,"128":9800,"129":null}}
+# \# P345c önce devirli {"dilim":{"Q1":[0,0,1000,1000,500,0,2000,2500],"Q2":[0,0,2000,0,0,0,1000,2000],"Q4":[0,0,1000,1000,500,0,2000,2500],"Q5":[1000,0,1000,0,0,0,1000,2000],"Q6":[1000,0,1000,0,0,0,1000,2000],"Q7":[1000,0,1000,0,0,0,1000,2000],"Q8":[0,0,0,1000,500,500,800,1500],"Q9":[0,0,1500,0,0,0,1000,1500]},"kart":{"Q1":[250000,50000],"Q2":[200000,100000],"Q4":[250000,50000],"Q5":[200000,0],"Q6":[200000,0],"Q7":[200000,0],"Q8":[150000,70000],"Q9":[150000,50000]},"nakit":["Q5 kart 2027-01-20 1000 plan 2. taksit","Q6 kart 2027-01-20 1000 plan 2. taksit","Q7 kart 2027-01-20 1000 plan 2. taksit","Q1 kart 2026-11-20 500 plan 3. taksit (kalan)","Q2 Y kart 2026-11-20 1000 plan 1. taksit","Q4 kart 2026-11-20 500 plan 3. taksit (kalan)","Q8 2026-10-20 700 account Satış faturası FIS2026000000001","Q9 Y kart 2026-11-20 500 plan 1. taksit (kalan)"],"takvim":["Q1 2026-11-20 500 3. taksit","Q2 2026-11-20 1000 1. taksit","Q4 2026-11-20 500 3. taksit","Q8 2026-10-20 700 Tahsil Edilecek Borç","Q9 2026-11-20 500 1. taksit"],"mizan":{"120":6200,"128":9800,"129":null}}
+# \# P345c sonra devirsiz {"dilim":{"Q1":[0,0,1000,1000,200,0,1700,2200],"Q2":[0,0,2000,0,0,0,1000,2000],"Q4":[0,0,700,0,0,0,200,700],"Q5":[1000,0,600,0,0,0,600,1600],"Q6":[700,0,0,0,0,0,0,700],"Q7":[1000,0,600,0,0,0,600,1600],"Q8":[0,100,0,1000,500,500,800,1600],"Q9":[0,0,1200,0,0,0,700,1200]},"kart":{"Q1":[220000,50000],"Q2":[200000,100000],"Q4":[70000,50000],"Q5":[160000,0],"Q6":[70000,0],"Q7":[160000,0],"Q8":[160000,80000],"Q9":[120000,50000]},"nakit":["Q5 kart 2027-01-20 1000 plan 2. taksit","Q6 kart 2027-01-20 700 plan 2. taksit (kalan)","Q7 kart 2027-01-20 1000 plan 2. taksit","Q1 kart 2026-11-20 500 plan 3. taksit (kalan)","Q2 Y kart 2026-11-20 1000 plan 1. taksit","Q4 kart 2026-11-20 500 plan 3. taksit (kalan)","Q8 2026-10-20 700 invoice Satış faturası FIS2026000000001 (kalan)","Q8 2027-01-02 100 invoice Satış faturası FIS2027000000001 (kalan)","Q9 Y kart 2026-11-20 500 plan 1. taksit (kalan)"],"takvim":["Q1 2026-11-20 500 3. taksit","Q2 2026-11-20 1000 1. taksit","Q4 2026-11-20 500 3. taksit","Q8 2026-10-20 700 Tahsil Edilecek Fatura FIS2026000000001","Q8 2027-01-02 100 Tahsil Edilecek Fatura FIS2027000000001","Q9 2026-11-20 500 1. taksit"],"mizan":{"120":6000,"128":5600,"129":null}}
+# \# P345c sonra devirli {"dilim":{"Q1":[0,0,1000,1000,200,0,1700,2200],"Q2":[0,0,2000,0,0,0,1000,2000],"Q4":[0,0,700,0,0,0,200,700],"Q5":[1000,0,600,0,0,0,600,1600],"Q6":[700,0,0,0,0,0,0,700],"Q7":[1000,0,600,0,0,0,600,1600],"Q8":[0,100,0,1000,500,500,800,1600],"Q9":[0,0,1200,0,0,0,700,1200]},"kart":{"Q1":[220000,50000],"Q2":[200000,100000],"Q4":[70000,50000],"Q5":[160000,0],"Q6":[70000,0],"Q7":[160000,0],"Q8":[160000,80000],"Q9":[120000,50000]},"nakit":["Q5 kart 2027-01-20 1000 plan 2. taksit","Q6 kart 2027-01-20 700 plan 2. taksit (kalan)","Q7 kart 2027-01-20 1000 plan 2. taksit","Q1 kart 2026-11-20 500 plan 3. taksit (kalan)","Q2 Y kart 2026-11-20 1000 plan 1. taksit","Q4 kart 2026-11-20 500 plan 3. taksit (kalan)","Q8 2026-10-20 700 account Satış faturası FIS2026000000001","Q8 2027-01-02 100 invoice Satış faturası FIS2027000000001 (kalan)","Q9 Y kart 2026-11-20 500 plan 1. taksit (kalan)"],"takvim":["Q1 2026-11-20 500 3. taksit","Q2 2026-11-20 1000 1. taksit","Q4 2026-11-20 500 3. taksit","Q8 2026-10-20 700 Tahsil Edilecek Borç","Q8 2027-01-02 100 Tahsil Edilecek Fatura FIS2027000000001","Q9 2026-11-20 500 1. taksit"],"mizan":{"120":6000,"128":5600,"129":null}}
+# \# P345c parçalar {"Q1":[[":1k",500,"2026-09-20"],[":2k",1000,"2026-10-20"],[":3k",500,"2026-11-20"]],"Q2":[[":1k",1000,"2026-11-20"]],"Q5":[[":1k",1000,"2026-11-20"]],"Q6":[[":1k",1000,"2026-11-20"]]}
+# Subtest: 2.5.3 P345c — devirli borç sırası: eşit vadede şüpheli parça önce; karta gelen taksit tahsilatı önce şüpheli parçayı kapatır (devirli = devirsiz)
+    # Subtest: devirsiz dosya elle yazılmış dilimlerde ve cari kartında (kâhin)
+    ok 1 - devirsiz dosya elle yazılmış dilimlerde ve cari kartında (kâhin)
+      ---
+      duration_ms: 1.42421
+      type: 'test'
+      ...
+    # Subtest: madde 1 — kısmen şüpheli / aynı vadeli taksit: Nakit Akış ve takvimde kalem KART TAKSİTİ ('3. taksit (kalan)', '1. taksit'); devirli = devirsiz
+    ok 2 - madde 1 — kısmen şüpheli / aynı vadeli taksit: Nakit Akış ve takvimde kalem KART TAKSİTİ ('3. taksit (kalan)', '1. taksit'); devirli = devirsiz
+      ---
+      duration_ms: 0.448282
+      type: 'test'
+      ...
+    # Subtest: madde 2 — devirden sonra karta gelen taksit tahsilatı önce şüpheli parçayı kapatır: Gecikmiş 0, Nakit Akış'ta 400 'Tahsil Edilecek Borç' YOK; devirli = devirsiz
+    ok 3 - madde 2 — devirden sonra karta gelen taksit tahsilatı önce şüpheli parçayı kapatır: Gecikmiş 0, Nakit Akış'ta 400 'Tahsil Edilecek Borç' YOK; devirli = devirsiz
+      ---
+      duration_ms: 0.387283
+      type: 'test'
+      ...
+    # Subtest: madde 1 ikinci veri (Q4): eşit vadeye uzanan bağsız tahsilattan sonra açık şüphesiz 500 kart taksitinde ('3. taksit (kalan)'); devirli = devirsiz
+    ok 4 - madde 1 ikinci veri (Q4): eşit vadeye uzanan bağsız tahsilattan sonra açık şüphesiz 500 kart taksitinde ('3. taksit (kalan)'); devirli = devirsiz
+      ---
+      duration_ms: 0.158078
+      type: 'test'
+      ...
+    # Subtest: komşu yollar (Q1 bağsız tahsilat, Q8 faturaya bağlı tahsilat) eski = yeni: devirli = devirsiz
+    ok 5 - komşu yollar (Q1 bağsız tahsilat, Q8 faturaya bağlı tahsilat) eski = yeni: devirli = devirsiz
+      ---
+      duration_ms: 0.212836
+      type: 'test'
+      ...
+    # Subtest: Mizan 120 / 128 / 129 ve Alacak Yaşlandırma özeti iki dosyada aynı (önce ve K sonrası)
+    ok 6 - Mizan 120 / 128 / 129 ve Alacak Yaşlandırma özeti iki dosyada aynı (önce ve K sonrası)
+      ---
+      duration_ms: 0.216113
+      type: 'test'
+      ...
+    1..6
+ok 1 - 2.5.3 P345c — devirli borç sırası: eşit vadede şüpheli parça önce; karta gelen taksit tahsilatı önce şüpheli parçayı kapatır (devirli = devirsiz)
+  ---
+  duration_ms: 4722.204264
+  type: 'suite'
+  ...
+1..1
+# tests 6
+# suites 1
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5136.145681

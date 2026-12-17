@@ -1,0 +1,8 @@
+#!/bin/bash
+cd /home/user/ofis---y-netimi/.claude/worktrees/agent-a94e6b96d79368dd7 || exit 1
+T="test/kilit-iletileri-p3b-253.test.mjs test/devir-d3-kural.test.mjs test/fatura-244-numara-tarih-onay.test.mjs test/silinenler-donem-kilidi-244.test.mjs test/devir-d3-plan.test.mjs test/devir-d4a8-kdv-mahsup.test.mjs test/devir-d4a9-kdv-ileti.test.mjs test/devir-ktb-sirayla-mahsup.test.mjs test/devir-p2-kdv-yil-siniri-253.test.mjs test/devir-p2b-kdv-k2-253.test.mjs test/devir-p2c-kdv-acilis-253.test.mjs test/devir-son-o1-kdv-azalis-252.test.mjs test/kta2-kdv-mahsup-sonrasi-252.test.mjs test/s160-iptal-yollari-250.test.mjs test/s160-kilitli-tahsilat-bagi-250.test.mjs test/cari-hareket-249.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4a12-is5.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-kta-ks362-tur.test.mjs test/inceleme-226-2.test.mjs test/kta2-devirli-cari-silme-252.test.mjs test/devir-d4a2-eksik-yol.test.mjs test/kilit4a-s-kldk-1-252.test.mjs test/kilit4b1-tablo-252.test.mjs test/devir-d3-ileti.test.mjs test/devir-d4c1-ileti.test.mjs"
+for tz in UTC Europe/Istanbul; do
+  ad=p3b-dar-$( [ $tz = UTC ] && echo utc || echo ist )
+  TZ=$tz TMPDIR=/root/destek-ortam/p3b/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=docs/kanit timeout -k 5 1700 bash /root/destek-ortam/yuk-kilit.sh node tools/kanit.mjs kos $ad -- node --test --test-concurrency=2 $T
+  echo "$ad exit $?"
+done

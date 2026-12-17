@@ -207,8 +207,8 @@ describe("KTB (a) — 'Sırayla Mahsup Et' (S-D4A8-2 = C, S-D4A11-1 = A)", () =>
     const [item] = preview.result.onDenetim.durdurur.filter(row => row.kod === "kdv-mahsup-yapilmamis");
     assert.ok(item, preview.result.onDenetim.durdurur.map(row => row.kod).join(", "));
     assert.deepEqual(item.neYapmali, [
-      "Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Mart 2026'yı, Nisan 2026'yı ve Haziran 2026'yı sırayla mahsup edin, sonra devri yeniden başlatın.",
-      "Ya da Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresindeki Sırayla Mahsup Et düğmesiyle 2026 yılının mahsubu yapılmamış aylarını ilk aydan başlayarak tek seferde mahsup edin, sonra devri yeniden başlatın.",
+      "Devirden önce Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur ile Mart 2026'yı, Nisan 2026'yı ve Haziran 2026'yı sırayla mahsup edin, sonra devri yeniden başlatın.",
+      "Ya da Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur penceresindeki Sırayla Mahsup Et düğmesiyle 2026 yılının mahsubu yapılmamış aylarını ilk aydan başlayarak tek seferde mahsup edin, sonra devri yeniden başlatın.",
     ]);
     assert.deepEqual(iletiDenetimi(item), []);
     // Düğmenin yılı devredilen yıl değilse (bugün 2028, devredilen 2026): adım yazılmaz (düğme 2027'yi mahsup ederdi).

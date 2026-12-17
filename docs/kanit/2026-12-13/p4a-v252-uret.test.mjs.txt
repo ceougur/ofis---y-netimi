@@ -1,0 +1,24 @@
+// 2.5.3 P4a — v2.5.2'nin GERÇEK koduyla devirsiz + devirli dosya üretir (yalnız bu ayrı kopyada; yeni kodla açılış denetimi için).
+import "./fixtures/surec-saati-sabah.mjs";
+import { cpSync } from "node:fs";
+import { describe, it } from "node:test";
+import { boot } from "./banka-210-ortak.mjs";
+import { K, NOW } from "./fixtures/devir-d4b1-ortak.mjs";
+import { devirliKur } from "./fixtures/devir-d4a-yeni-yil.mjs";
+import { veri } from "./devir-p4a-yaslandirma-253.test.mjs";
+const OUT = "/root/destek-ortam/p4a/v252-out";
+describe("p4a v252 uret", () => {
+  it("p4a v252 uret", async () => {
+    const s = await boot({ now: NOW });
+    const ids = await veri(s.api);
+    const d = await devirliKur(s, { K, now: NOW });
+    const json = JSON.stringify(ids);
+    await d.server.app.close();
+    cpSync(d.root, `${OUT}/devirli`, { recursive: true });
+    await s.server.app.close();
+    cpSync(s.server.root, `${OUT}/devirsiz`, { recursive: true });
+    const { writeFileSync } = await import("node:fs");
+    writeFileSync(`${OUT}/ids.json`, json);
+    console.log("URETILDI", json);
+  });
+});

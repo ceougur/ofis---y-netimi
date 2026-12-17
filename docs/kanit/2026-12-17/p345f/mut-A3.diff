@@ -1,0 +1,11 @@
+--- /root/destek-ortam/p345f/oq-aday.mjs	2026-12-17 17:18:38.240315953 +0000
++++ /home/user/ofis---y-netimi/.claude/worktrees/agent-a96d7d0295c487404/server/lib/obligation-queue.mjs	2026-12-17 17:19:18.582065691 +0000
+@@ -1183,7 +1183,7 @@
+     // 128 aynı) ve taksitin o kadarı açılıştan AYRILIR (reserve: açılış o taksitin bu payını kapatmaz) — devirsizde iade bağlı tahsilatı geri alır, taksit yeniden açılır.
+     // Yalnız devir kartında (açılışı ya da şüpheli parçası olan — M45: K'de cari tahsilatıyla kapanmış taksit açılışta, parça yok); devirsiz dosyada DEĞİŞMEZ.
+     const reserve = new Map();
+-    if (targets.length && devirParts.length) {
++    if (targets.length && card.payments.some(p => p.line.devirOpening)) {
+       let neg = card.payments.reduce((sum, p) => sum + (p.line.devirOpening ? 0 : p.amount - (p.targeted || 0) - (p.viaParts || 0)), 0);
+       if (neg < 0) {
+         const pos = new Map(ordered.map((inst, index) => [inst, index]));

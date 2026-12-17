@@ -1,0 +1,43 @@
+(node:5037) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5037) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ ön koşul: kilit 31.12.2025 (2025-12-31)
+  ✓ ön koşul: Kural Farkı Düzeltme Fişi Fiş 2026-000001 2026-01-01
+(node:5037) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ ön koşul: kilit 2026-03-31 (200)
+  ✓ ön koşul: kilit 2026-01-31 (200)
+  ✓ ön koşul (veri tabanı): kilit 31.01.2026 — izinli geri alma (2026-01-31)
+
+■ B 186 (b): Mutabakat 'Bilgi' satırı fişin düzelttiği günle (31.12.2025), şimdiki kilitle (31.01.2026) değil
+  Mutabakat: Mutabakat: 66 denetim tamam — ana defter ile Kasa, Cari, Stok ve Taksit kuruşu kuruşuna tutarlı. Bilgi: Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2025 ve Öncesi) — Düzeltildi (Fiş 2026-000001); kilitli dönemin farkı ilk açık güne alındı.
+  ✓ Bilgi satırında 31.12.2025 ve Öncesi
+  ✓ şimdiki kilit (31.01.2026) dönem olarak yazılmıyor
+
+■ B 232 / B 186 (c) — DERS 57: tarih kutusu komşularıyla aynı boy ve yazı
+  DERS 57 TABLOSU: tarih {"h":44,"fs":14,"ff":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","fw":"500","border":"1px solid rgb(195, 216, 203)","radius":"10px"} · Kilitle {"h":40,"fs":13,"ff":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","fw":"700","border":"1px solid rgba(0, 0, 0, 0)","radius":"10px"} · Ofis Adı {"h":44.3,"fs":14,"ff":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","fw":"500","border":"1px solid rgb(195, 216, 203)","radius":"10px"} · Nakit Kasa seçici {"h":44,"fs":14,"ff":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","fw":"500","border":"1px solid rgb(195, 216, 203)","radius":"10px"}
+  ✓ tarih kutusu yüksekliği 40–44 px (44)
+  ✓ sayfanın öbür form kutularıyla aynı (44.3 / 44)
+  ✓ yazı 13–14 px (14)
+  ✓ yazı ailesi komşularla aynı
+  ✓ çerçeve ve köşe öbür kutularla aynı (1px solid rgb(195, 216, 203) 10px)
+
+■ B 186 (a): Kilitle 30.11.2025 = RET → kartta TEK paragraf (ret yazısı, 'Kilidi Kaldır da aynı nedenle kullanılamıyor'); Kilidi Kaldır'ın ayrı nedeni gizli
+  ✓ ret öncesi: Kilidi Kaldır nedeni görünür (Kilidi Kaldır kullanılamıyor: Fiş 2026-000001 (01.01.2026, 22.300,00 TL) numaral…)
+  ✓ ret bildirimi: Fiş 2026-000001 (01.01.2026, 22.300,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (31.12.2025 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit…
+  ✓ veri tabanı: kilit değişmedi (2026-01-31)
+  ret yazısı: Kilit 30.11.2025 gününe alınamadı (Kilidi Kaldır da aynı nedenle kullanılamıyor): Fiş 2026-000001 (01.01.2026, 22.300,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (31.12.2025 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit 30.11.2025 gününe alınırsa fişin düzelttiği dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez sayılır, defter tutmaz. Kilit, fiş yerinde kalarak en erken 31.12.2025 gününe geri alınabilir. Yapılacaklar: (1) Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2025 yazıp Kilitle'yi seçin (fişin düzelttiği gün; fiş yerinde kalır). (2) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.01.2026). (3) Sonra Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.11.2025 yazıp Kilitle'yi seçin; o dönemde fark hâlâ varsa program yeni düzeltme fişini önerir. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi.
+  ✓ ret yazısı tek paragrafta iki durumu söylüyor
+  ✓ Kilidi Kaldır'ın ayrı neden paragrafı gizli
+  ✓ kartta fişi anlatan görünür paragraf sayısı 1 (1)
+  ✓ Kilidi Kaldır yine pasif
+
+■ B 190 (d): başka türde hata (gelecek tarih, 400) → önceki ret yazısı kartta KALMAZ; Kilidi Kaldır nedeni geri gelir
+  ✓ bildirim: Gelecekteki bir dönem kilitlenemez.Kopyala×
+  ✓ veri tabanı: kilit değişmedi (2026-01-31)
+  ✓ eski ret yazısı kalmadı ()
+  ✓ Kilidi Kaldır nedeni yeniden görünür
+  ✓ sayfa hatası yok ()
+
+SONUÇ: 24 geçti, 0 kaldı (çıktı /root/destek-ortam/p3b/ekran-yeni)

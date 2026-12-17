@@ -1,0 +1,63 @@
+{
+  "ad": "p345b-eski-m2-UTC",
+  "komut": "node --test test/kilit-iletileri-p3b-253.test.mjs test/devir-d4a9-ileti.test.mjs test/fatura-244-numara-tarih-onay.test.mjs test/silinenler-donem-kilidi-244.test.mjs",
+  "commit": "d1e6a4dd39cfc476cfc6e08cebb4757ef98bd74a",
+  "dal": "HEAD",
+  "kirli": 6,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-14T00:33:24.659Z",
+  "sure_sn": 8.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 32,
+    "gecen": 26,
+    "basarisiz": 6,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 6 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 9 — İş 2: BULGU-1 — devirli dosyada cari / kart yollarında DEVİR iletisi (kilit iletisi değil) › devirsiz dosyada (kilit K) tür değiştirme ve kart aktarımı bugünkü kilit iletisi (DEĞİŞMEZ)",
+      "konum": "test/devir-d4a9-ileti.test.mjs:75:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + \"Bu kartın Kayıt Tarihi 01.11.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Kaydı 01.01.2027 ya da sonraki bir tarihle girin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.10.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 31.12.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.\" (beklenen Bu kartın Kayıt Tarihi 01.11.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.01.2027 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.10.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 31.12.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi., gelen Bu kartın Kayıt Tarihi 01.11.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Kaydı 01.01.2027 ya da sonraki bir tarihle girin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.10.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 31.12.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.)"
+    },
+    {
+      "ad": "2.4.4 UX15: numara / tarih çakışması kayıttan ÖNCE (ön hesap = kayıttaki denetim) › 7 dönem kilidi: kilitli güne yeni belge ve Düzenle'de kilitli güne taşıma ön hesapta söylenir; kilidin ertesi günü serbest",
+      "konum": "test/fatura-244-numara-tarih-onay.test.mjs:178:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P3b — devirli dosyada kilit reddi yolları (Y1–Y4) › Y4 kilit devir gününden ileri (03.01.2027) → 02.01.2027 kaydı: 409 period-locked DÖRT ALANLI; adım günü 01.01.2027 (tarihin bir önceki günü)",
+      "konum": "test/kilit-iletileri-p3b-253.test.mjs:98:3",
+      "hata": "The input did not match the regular expression /^Yeni bir kayıt giriyorsanız tarihini 04\\.01\\.2027 ya da sonraki bir gün seçin/. Input: · 'Kaydı 04.01.2027 ya da sonraki bir tarihle girin.' (beklenen , gelen Kaydı 04.01.2027 ya da sonraki bir tarihle girin.)"
+    },
+    {
+      "ad": "G1 — Silinenler'den geri yükleme kapanmış (kilitli) döneme belge döndürmez (test kipi: kapı eşdeğerlik denetimi açık) › kilitli tarihli kaydedilmiş belge (satış, peşin satış, alış, satıştan iade, iptal edilmiş, kilit günü) → 409 period-locked, öbür kollarla aynı ileti; Silinenler'de kalır",
+      "konum": "test/silinenler-donem-kilidi-244.test.mjs:138:3",
+      "hata": "sale: ileti öbür kollarla aynı kalıpta (beklenen , gelen Bu satış faturası 15.09.2026 tarihli; 30.09.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Kaydı 01.10.2026 ya da sonraki bir tarihle girin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 14.09.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 30.09.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.)"
+    },
+    {
+      "ad": "G1 — Silinenler'den geri yükleme kapanmış (kilitli) döneme belge döndürmez (test kipi: kapı eşdeğerlik denetimi açık) › öbür kollar aynı sırayla (sil → kilit → geri yükle): Kasa, kayıt tahsilatı, cari hareketi, stok hareketi, taksit hareketi, çek/senet, taksit kartı → 409 aynı ileti kalıbıyla",
+      "konum": "test/silinenler-donem-kilidi-244.test.mjs:165:3",
+      "hata": "Kasa hareketi: ileti kalıbı (cash) (beklenen , gelen Bu kasa hareketi 15.09.2026 tarihli; 30.09.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Kaydı 01.10.2026 ya da sonraki bir tarihle girin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 14.09.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 30.09.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.)"
+    },
+    {
+      "ad": "G1 — üretim kipi (kapı eşdeğerlik denetimi kapalı) › kilitli tarihli silinmiş satış → 409 period-locked; Mutabakat Testi temiz; sonraki Kasa girişi 200",
+      "konum": "test/silinenler-donem-kilidi-244.test.mjs:205:3",
+      "hata": "The input did not match the regular expression /^Bu .+ \\d{2}\\.\\d{2}\\.\\d{4} tarihli; 30\\.09\\.2026 ve öncesi kapatılmış \\(kilitli\\) dönemdir\\. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; .* Yapılacaklar: \\(1\\) Yeni bir kayıt giriyorsanız tarihini 01\\.10\\.2026 ya da sonraki bir gün seçin\\. \\(2\\) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: .* Gidilecek yer: Yönetim › Sistem › Dönem Kilidi\\. Verileriniz değişmedi\\.$/. Input: · \"Bu satış faturası 15.09.2026 tarihli; 30.09.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Kaydı 01.10.2026 ya da sonraki bir tarihle girin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 14.09.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 30.09.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.\" (beklenen , gelen Bu satış faturası 15.09.2026 tarihli; 30.09.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Kaydı 01.10.2026 ya da sonraki bir tarihle girin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 14.09.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 30.09.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.)"
+    }
+  ],
+  "ham_cikti": "../../../../home/user/ofis---y-netimi/.claude/worktrees/agent-afdb0496b894a3cb5/docs/kanit/2026-12-14/p345b-eski-m2-UTC.log",
+  "klasor": "/root/destek-ortam/p345b/eski-p345",
+  "ham_cikti_sha256": "9dc1994fe8906c8dd6b30445c725b8aa773c309e48b10adc29223c69ba99701b",
+  "ham_cikti_bayt": 33242
+}

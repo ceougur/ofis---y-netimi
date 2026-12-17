@@ -285,7 +285,9 @@ try {
   await settle();
   ok(!(await totals()).includes("zaten kayıtlı"), "numara düzelince uyarı kalktı");
   await setDate(day(-12));
-  const lockText = `Fatura ${dayText(day(-12))} tarihli; ${dayText(day(-10))} ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı.`;
+  // 2.5.3 P3b (B 219 / B 230): BEKLENTİ BİLEREK DEĞİŞTİ — Dönem Kilidi reddi dört alanlı (ne oldu / neden / yapılacaklar / gidilecek yer + güvence); ilk cümle aynen.
+  // 2.5.3 P345b (dar kontrol dk-p345 ORTA-2): BEKLENTİ BİLEREK DEĞİŞTİ — 1. adım nötr ('Yeni bir kayıt giriyorsanız tarihini … seçin'); kod, ret, öbür adımlar AYNEN.
+  const lockText = `Fatura ${dayText(day(-12))} tarihli; ${dayText(day(-10))} ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini ${dayText(day(-9))} ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${dayText(day(-13))} yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden ${dayText(day(-10))} gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.`;
   ok((await totals()).includes(lockText), `dönem kilidi uyarısı (${(await totals()).slice(-200)})`);
   await page.click(`${pageInv} [data-act="issue"]`);
   const shownL = await confirmOpen();
