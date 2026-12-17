@@ -1,0 +1,21 @@
+[
+ {
+  "mutant": "MUT-18",
+  "aciklama": "Üç biçim (genel defter): EKSİZ (2.5.2) kimliği şüpheli SAYMA (yalnız ekli)",
+  "dosya": "server/lib/general-ledger.mjs",
+  "matris_cikis": 1,
+  "matris": {
+   "tests": 16,
+   "pass": 15,
+   "fail": 1,
+   "cancelled": 0,
+   "skipped": 0
+  },
+  "kirmizi_testler": [
+   "genel defter: eksiz satırın şüpheli açılışı B 128 / A 519 (KG-17 A; kontrol hesabından geçmez) — E1 1.000 · E2 1.500 · E3 1.000 (ELLE: ön koşulun tutarları)",
+   "2.5.3 P345e — 2.5.2 ile devredilmiş dosya: eksiz şüpheli satırı faturasız; ikinci devir parçayı `:1f` yazar (dk-p345d YÜKSEK-3)"
+  ],
+  "kirmizi_hucreler": [],
+  "sure_sn": 27.3
+ }
+]

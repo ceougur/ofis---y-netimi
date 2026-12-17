@@ -1,0 +1,32 @@
+{
+  "ad": "p345e-alan-Europe-Istanbul-p03",
+  "komut": "node --test test/acilis-sinir-250.test.mjs test/banka-210-eslesmis.test.mjs test/banka-210-gg3-eski-satir.test.mjs test/banka-210-kurumsal-kart.test.mjs test/banka-210-sira.test.mjs test/banka-220-pos-moduller.test.mjs test/banka-230-k8-taksit.test.mjs test/birlesik-d-ktaiade-252.test.mjs test/bkt2-grup-tahsilat-acilis-252.test.mjs test/c7b-eski-surum-sinif-250.test.mjs test/cari-243.test.mjs test/defter-213.test.mjs test/devir-d2-bakim-250.test.mjs test/devir-d3-damga.test.mjs test/devir-d3-ileti-tum.test.mjs test/devir-d3-mahsup.test.mjs test/devir-d3-tarih.test.mjs test/devir-d4a1-modul.test.mjs test/devir-d4a10-sur7.test.mjs test/devir-d4a13-sifirla-kapsam.test.mjs test/devir-d4a2-ice-aktarma.test.mjs test/devir-d4a4-kapi.test.mjs test/devir-d4a6-iletiler.test.mjs test/devir-d4a6-v251-zincir.test.mjs test/devir-d4a7-yenile-okuyucu.test.mjs test/devir-d4a9-sur7.test.mjs test/devir-d4b2-kesinti.test.mjs test/devir-d4c1-whatsapp.test.mjs test/devir-d4c3-001-yenile-kesinti.test.mjs test/devir-d4c4-b1.test.mjs test/devir-d4c4-sifirla-kilit.test.mjs test/devir-d5t3-saf.test.mjs test/devir-kta-v251.test.mjs test/devir-ktaiade-b-v251.test.mjs test/devir-ktb-o2-iki-sirket.test.mjs test/devir-p2d-kdv-acilis-253.test.mjs test/dkfix-s234-kapali-kart-250.test.mjs test/ekstre-ayrinti-245.test.mjs test/guvenilirlik-221-tatbikat.test.mjs test/iade-210.test.mjs test/ice-alma-sayi-hucre-api.test.mjs test/kalan-borc-satir-31d.test.mjs test/kapi-uyari-245.test.mjs test/kasa-acilis-silinenler-ozet-b8-250.test.mjs test/kilit-s-kd3-1-251.test.mjs test/kilit4b2-iade-mahsup-252.test.mjs test/kta2-kc37-pos-iade-252.test.mjs test/mi2-kuyruk-girdisi-251.test.mjs test/nakit-akis-kasa-mm6.test.mjs test/plan-transfer.test.mjs test/raporlar-210-banka.test.mjs test/s229-acik-fatura-kart-payi-250.test.mjs test/supheli-230-elestirmen.test.mjs test/supheli-degersiz-hiz-m2t2-251.test.mjs test/supheli-degersiz-s264-250.test.mjs test/t3hiz-esdegerlik-250.test.mjs test/tablo-raporlari-u3-244.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs test/tyk-kapanis-dis-250.test.mjs test/tyk-tur2a-250.test.mjs test/ud4586e-kilit-kaydi-252.test.mjs test/vade-takip-gecikmis-b8b-250.test.mjs test/whatsapp-elle-alici-249.test.mjs test/whatsapp-w3-saklama-250.test.mjs",
+  "commit": "22401d5f447113d287fc7fcf648de281b0df2a81",
+  "dal": "worktree-agent-ac9bc557a60a488e4",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v2771 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-17T11:58:49.363Z",
+  "sure_sn": 119.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 573,
+    "gecen": 573,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p345e/kanit/alan/2026-12-17/p345e-alan-Europe-Istanbul-p03.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ac9bc557a60a488e4",
+  "ham_cikti_sha256": "50a52038e9d11a186decb3a0841d83487f703f7f19aaf1ffee68974751bb7f0e",
+  "ham_cikti_bayt": 273712
+}

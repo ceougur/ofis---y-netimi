@@ -1,0 +1,32 @@
+{
+  "ad": "p345e-alan-UTC-p05",
+  "komut": "node --test test/banka-210-altin.test.mjs test/banka-210-gg-turler.test.mjs test/banka-210-kabul-mizan.test.mjs test/banka-210-post.test.mjs test/banka-210-yargic.test.mjs test/banka-220-tahsile-ver-dogrulama.test.mjs test/banka-230-supheli-bozma.test.mjs test/birlesik-tur1-yaris-250.test.mjs test/bs2-kart-iade-ekstre-250.test.mjs test/c7b-kitap-turetme-250.test.mjs test/cari-hareket-249.test.mjs test/defter-kaynak-iz-250.test.mjs test/devir-d3-acik.test.mjs test/devir-d3-eski-kapali-kart.test.mjs test/devir-d3-kart-tarihi.test.mjs test/devir-d3-plan.test.mjs test/devir-d3-uzman.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4a11-yaslandirma.test.mjs test/devir-d4a14-is-s.test.mjs test/devir-d4a3-takas.test.mjs test/devir-d4a5-atanmamis.test.mjs test/devir-d4a6-kdv-ozeti.test.mjs test/devir-d4a7-evrak-kunye.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-d4b1-sinif.test.mjs test/devir-d4c1-geri-al-yollar.test.mjs test/devir-d4c2-d5-girdileri.test.mjs test/devir-d4c3-b5.test.mjs test/devir-d4c4-k1-ozet.test.mjs test/devir-d4on-yedek-tasima-251.test.mjs test/devir-hiz-onizleme.test.mjs test/devir-kta-yenile-geri-al.test.mjs test/devir-ktaiade-c-iade-kalemi.test.mjs test/devir-ktb-tur11-kabul.test.mjs test/devir-p3a-rapor-253.test.mjs test/donmus-defter-250.test.mjs test/fatura-217.test.mjs test/hiz-243-arka-plan.test.mjs test/iade-geri-odeme-246.test.mjs test/inceleme-226.test.mjs test/kapali-kart-ekstre-tarihi-250.test.mjs test/kart-iade-musteri-249.test.mjs test/kayit-bag-31e.test.mjs test/kilit2-s-sur-1-251.test.mjs test/kilit4b3-iade-kart-252.test.mjs test/kural-farki-kapi-disi-250.test.mjs test/mi2d-grup-raporu-252.test.mjs test/obligation-input-250.test.mjs test/projeksiyon-vade-246.test.mjs test/raporlar-230-banka.test.mjs test/schema-flex.test.mjs test/supheli-230-kontrol2.test.mjs test/supheli-degersiz-m2t3-251.test.mjs test/supheli-degersiz-siniri-m2-v249-251.test.mjs test/table-columns.test.mjs test/takvim-govde-250.test.mjs test/tyk-fark-v249-250.test.mjs test/tyk-kilit-olcum-250.test.mjs test/tyk-tur2b2-250.test.mjs test/uiux-a-243.test.mjs test/vade-takip-soz-b7-250.test.mjs test/whatsapp-t2-6-248.test.mjs test/yetki-243-muhasebe-finans.test.mjs",
+  "commit": "3de1ae2c709a4ac4e4593bbb02f1df9afb2bf2a3",
+  "dal": "worktree-agent-ac9bc557a60a488e4",
+  "kirli": 1,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v2771 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-17T11:50:26.865Z",
+  "sure_sn": 101.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 618,
+    "gecen": 618,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p345e/kanit/alan/2026-12-17/p345e-alan-UTC-p05.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ac9bc557a60a488e4",
+  "ham_cikti_sha256": "d67107c63aba22109f5f75a635008be1f945baff51a0bd21cc33e44d231c7faf",
+  "ham_cikti_bayt": 309370
+}

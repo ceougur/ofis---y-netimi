@@ -1,0 +1,30 @@
+[
+ {
+  "mutant": "MUT-16",
+  "aciklama": "YÜKSEK-3 komşusu (ikinci devir): önceki devrin `:<n>f` parçasını KALEM say",
+  "dosya": "server/lib/devir/plan.mjs",
+  "matris_cikis": 0,
+  "matris": {
+   "tests": 15,
+   "pass": 15,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0
+  },
+  "kirmizi_testler": [],
+  "kirmizi_hucreler": [],
+  "sure_sn": 29.2,
+  "p4a_cikis": 1,
+  "p4a": {
+   "tests": 30,
+   "pass": 29,
+   "fail": 1,
+   "cancelled": 0,
+   "skipped": 0
+  },
+  "p4a_kirmizi": [
+   "yıl 3'te şüpheli parçaları kalem günleriyle (kırılım taşındı); Alacak Yaşlandırma devirli = devirsiz",
+   "2.5.3 P4a — ikinci devir: şüpheli kırılımı yıl 3'e taşınır; yaşlandırma devirsiz eşle aynı"
+  ]
+ }
+]

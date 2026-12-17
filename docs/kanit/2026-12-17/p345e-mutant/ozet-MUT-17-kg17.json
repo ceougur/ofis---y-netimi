@@ -1,0 +1,22 @@
+[
+ {
+  "mutant": "MUT-17",
+  "aciklama": "Üç biçim (genel defter): ekli parça kimliğini (`:<n>k|f|t.`) şüpheli SAYMA (yalnız eksiz)",
+  "dosya": "server/lib/general-ledger.mjs",
+  "matris_cikis": 1,
+  "matris": {
+   "tests": 5,
+   "pass": 3,
+   "fail": 2,
+   "cancelled": 0,
+   "skipped": 0
+  },
+  "kirmizi_testler": [
+   "yeni yıl Hesap Planı Mizanı: 120 / 320 / 336 cari başına net (borçlu borçta, alacaklı alacakta), 128 şüpheli payı, 519 karşısı",
+   "devir gününün Yevmiye Defteri: cari başına TEK madde (A, B, T, O, S — Z yok); şüpheli açılışı B 128 / A 519",
+   "D4a TUR 9 — İş 1: KG-17 A — yeni yıl defterinde cari başına NET tek devir maddesi"
+  ],
+  "kirmizi_hucreler": [],
+  "sure_sn": 2.9
+ }
+]
