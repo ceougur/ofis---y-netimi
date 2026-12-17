@@ -644,6 +644,13 @@ function buildApp(overrides, opening) {
     } catch (error) {
       log.error?.("Taksit kartı açılış onarımı çalışmadı", error);
     }
+    // 2.5.3 P1 (F-5 = A — göç 68'in B'ye düşüşü): işlem geçmişinden yeniden kurulamayan işaretli iadenin kesim kaydı açılıştaki dağıtımdan; cümlesi Mutabakat Günlüğü'ne. Kartların kilide göre
+    // kurulmasından ÖNCE (kayıt kurulumun girdisi). Başarısız olsa da program açılır; bekleyen iade sonraki açılışta yeniden denenir.
+    try {
+      context.heldLegacy = context.invoices.settleLegacyHeld({ log });
+    } catch (error) {
+      log.error?.("İade kesim kaydı açılış tamamlaması çalışmadı", error);
+    }
     // 2.5.2 UD #4586 devam 3 (S-UD4586-3 = A; KS35-1 = A): kilit altında yazılmış iadenin faturasının kartı güncel kilide göre (önceki sürümün kilit değişiminde kurulmamış kart dahil).
     // ud4586e (C1; dar kontrol dk-ud4586d DÜŞÜK): açılışın kendi notu / günlük satırı (kilit değişmeden yapılan onarım "Dönem Kilidi değişti" yazmaz).
     try {

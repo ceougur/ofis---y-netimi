@@ -1,0 +1,163 @@
+TAP version 13
+# (node:10727) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10727) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10727) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10727) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1 — kesim kaydının komşuları (Otomatik Dağıt, B 263, B 259, B 257 / B 213)
+    # Subtest: (KH1) kilit altında Otomatik Dağıt (kaydın taksiti silinir, yeni taksitler yazılır): iade en eski açığı kapatmayı sürdürür — açık 01.03 + 01.04, gecikmiş 1.000; kaldır → kart 600; 31.12 → 900
+    ok 1 - (KH1) kilit altında Otomatik Dağıt (kaydın taksiti silinir, yeni taksitler yazılır): iade en eski açığı kapatmayı sürdürür — açık 01.03 + 01.04, gecikmiş 1.000; kaldır → kart 600; 31.12 → 900
+      ---
+      duration_ms: 1625.54733
+      type: 'test'
+      ...
+    # dağıt: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","kalan":60000,"bakiye":160000,"gecikmis":100000}
+    # kaldır: {"toplam":60000,"taksit":"2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","kalan":60000,"bakiye":160000,"gecikmis":100000}
+    # 31.12: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","kalan":60000,"bakiye":160000,"gecikmis":100000}
+# (node:10727) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10727) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10727) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (KH2) B 263 — kilit kalkıkken kart yeniden dağıtıldı (2 × 300, 01.03 / 01.04), kilit yeniden konunca kayıttaki taksit (01.02) geri gelir: çift sıra no YOK; açık 01.03 + 01.04
+    not ok 2 - (KH2) B 263 — kilit kalkıkken kart yeniden dağıtıldı (2 × 300, 01.03 / 01.04), kilit yeniden konunca kayıttaki taksit (01.02) geri gelir: çift sıra no YOK; açık 01.03 + 01.04
+      ---
+      duration_ms: 1415.524995
+      type: 'test'
+      location: '/root/destek-ortam/p1/eski-d3d/test/p1-komsu-hucre-253.test.mjs:79:28'
+      failureType: 'testCodeFailure'
+      error: |-
+        kartta aynı sıra no iki taksitte: 2027-02-01#1 2027-03-01#1 2027-04-01#2
+        
+        '1×2' !== ''
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ''
+      actual: '1×2'
+      operator: 'strictEqual'
+      stack: |-
+        file:///root/destek-ortam/p1/eski-d3d/test/p1-komsu-hucre-253.test.mjs:123:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/p1/eski-d3d/test/p1-komsu-hucre-253.test.mjs:85:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # 31.12: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","kalan":60000,"bakiye":60000,"gecikmis":0} · sıra 2027-02-01\#1 2027-03-01\#1 2027-04-01\#2
+# (node:10727) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (KH3) B 259 — carinin kart listesi: kilit altında iade 300 → planOwnRemaining (kartın kendi kalanı) = planRemaining = 600
+    not ok 3 - (KH3) B 259 — carinin kart listesi: kilit altında iade 300 → planOwnRemaining (kartın kendi kalanı) = planRemaining = 600
+      ---
+      duration_ms: 879.793536
+      type: 'test'
+      location: '/root/destek-ortam/p1/eski-d3d/test/p1-komsu-hucre-253.test.mjs:79:28'
+      failureType: 'testCodeFailure'
+      error: |-
+        liste {"id":"account-a0b239da-72ca-4d6f-948e-6903908f2a8e","refNo":"1","type":"customer","name":"P1 KH3 Liste","phone":"","email":"","address":"","note":"","registeredOn":"2026-09-01","groupId":null,"subgroupId":null,"groupName":"","subgroupName":"","caseKey":"","caseSource":"","caseTitle":"","status":"ac
+        + actual - expected
+        
+          [
+            60000,
+        +   90000
+        -   60000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 60000
+        1: 60000
+      actual:
+        0: 60000
+        1: 90000
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/p1/eski-d3d/test/p1-komsu-hucre-253.test.mjs:134:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/p1/eski-d3d/test/p1-komsu-hucre-253.test.mjs:85:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # planRemaining 600 · planOwnRemaining 900
+# (node:10727) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10727) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (KH4) B 257 / B 213 — alış faturası kendi taksit kartını AÇAMAZ (kilit uzantısının ön koşulu yok); alış iadesi + Dönem Kilidi: iadeye yazım anı işareti / kesim kaydı yazılmaz, tedarikçi bakiyesi −600, kilit kaldır / koy sayıları değiştirmez
+    ok 4 - (KH4) B 257 / B 213 — alış faturası kendi taksit kartını AÇAMAZ (kilit uzantısının ön koşulu yok); alış iadesi + Dönem Kilidi: iadeye yazım anı işareti / kesim kaydı yazılmaz, tedarikçi bakiyesi −600, kilit kaldır / koy sayıları değiştirmez
+      ---
+      duration_ms: 1275.94264
+      type: 'test'
+      ...
+    # alış: {"bakiye":-60000,"acik":60000}
+# (node:10727) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (KH5) B 254 (4) — kilit altında iade 300'ün 200'ü BANKADAN (havale) geri ödenir: kayıt t1 100; kart 900 / 100 / 800, 15.02 gecikmiş 1.200, bakiye 1.800 — nakit geri ödemeli eşiyle AYNI; kaldır → kart 800
+    not ok 5 - (KH5) B 254 (4) — kilit altında iade 300'ün 200'ü BANKADAN (havale) geri ödenir: kayıt t1 100; kart 900 / 100 / 800, 15.02 gecikmiş 1.200, bakiye 1.800 — nakit geri ödemeli eşiyle AYNI; kaldır → kart 800
+      ---
+      duration_ms: 1027.907178
+      type: 'test'
+      location: '/root/destek-ortam/p1/eski-d3d/test/p1-komsu-hucre-253.test.mjs:79:28'
+      failureType: 'testCodeFailure'
+      error: |-
+        nakit {"ids":{"R":[],"C":"account-896109f6-1a86-4c01-ac8b-88da0739c0c1","D":"invoice-ac465780-5d77-484d-abf8-cac7a44524b1","F":"invoice-c9dde0b9-f4fc-4bfd-9005-20f8482227d0","P":"plan-bf661147-0211-461d-aa55-701b09d21070","line":"iline-301d7848-b790-4b63-9ad1-d4572d3faa79"},"kayit":"","toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:20000 2027-03-01:30000 2027-04-01:30000","kalan":80000,"bakiye":180000,"gecikmis":120000}
+        + actual - expected
+        
+          [
+        +   '',
+        -   '2027-02-01:10000',
+            90000,
+            '2027-02-01:20000 2027-03-01:30000 2027-04-01:30000',
+            80000,
+            180000,
+            120000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '2027-02-01:10000'
+        1: 90000
+        2: '2027-02-01:20000 2027-03-01:30000 2027-04-01:30000'
+        3: 80000
+        4: 180000
+        5: 120000
+      actual:
+        0: ''
+        1: 90000
+        2: '2027-02-01:20000 2027-03-01:30000 2027-04-01:30000'
+        3: 80000
+        4: 180000
+        5: 120000
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/p1/eski-d3d/test/p1-komsu-hucre-253.test.mjs:179:14
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/p1/eski-d3d/test/p1-komsu-hucre-253.test.mjs:85:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"nakit":{"kayit":"","toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:20000 2027-03-01:30000 2027-04-01:30000","kalan":80000,"bakiye":180000,"gecikmis":120000},"banka":{"kayit":"","toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:20000 2027-03-01:30000 2027-04-01:30000","kalan":80000,"bakiye":180000,"gecikmis":120000}}
+    1..5
+not ok 1 - 2.5.3 P1 — kesim kaydının komşuları (Otomatik Dağıt, B 263, B 259, B 257 / B 213)
+  ---
+  duration_ms: 6225.941866
+  type: 'suite'
+  location: '/root/destek-ortam/p1/eski-d3d/test/p1-komsu-hucre-253.test.mjs:92:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 5
+# suites 1
+# pass 2
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6646.21089

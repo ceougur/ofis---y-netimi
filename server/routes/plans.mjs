@@ -453,6 +453,17 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       const open = new Map(allocate({ total: 0 }, virtual, before, { today: today() }).items.map(item => [item.id, item.remaining]));
       const byDue = [...virtual].sort((a, b) => (a.dueDate === b.dueDate ? a.seq - b.seq : a.dueDate < b.dueDate ? -1 : 1));
       let rest = cut;
+      // 2.5.3 P1 (S-DKUD4586E-1 öneri A, S-FARK251-1 = B): iadenin KESİM KAYDI varsa (yazıldığı anda kestiği taksitler — invoices.ownCardHeld `items`) kendi hesap o taksitleri keser
+      // (tahsilat silinse de, önceki iade iptal edilse de kayıttaki taksit); kaydı olmayan iade (ve kaydı aşan pay) bugünkü gibi en eski açık taksitten.
+      for (const rec of Array.isArray(part.items) ? part.items : []) {
+        if (!(rest > 0.005)) break;
+        const item = virtual.find(row => row.id === rec?.id);
+        if (!item) continue;
+        const take = roundMoney(Math.min(rest, Number(rec.take) || 0, item.amount));
+        if (!(take > 0.005)) continue;
+        item.amount = roundMoney(item.amount - take);
+        rest = roundMoney(rest - take);
+      }
       for (const item of byDue) {
         if (!(rest > 0.005)) break;
         const take = roundMoney(Math.min(rest, open.get(item.id) || 0, item.amount));
@@ -486,6 +497,15 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       totals: { ...view.totals, ownRemaining: own.ledger.totals.remaining, extra: own.ledger.totals.extra },
       ownNext: own.ledger.next || null,
     };
+  }
+  // 2.5.3 P1 — B 259: kartın KENDİ kalanı tutulan iade payıyla (withHeld'in ownRemaining'i; tutulan pay yoksa null — çağıran Toplam − ödenen kullanır).
+  function heldOwnRemaining(planId) {
+    const plan = store.get("SELECT id, total, status FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
+    const held = plan ? invoices()?.ownCardHeld?.(plan.id) : null;
+    if (!held) return null;
+    const entries = entriesOf(plan.id);
+    const own = heldLedger(plan, itemsOf(plan.id), entries, entries, held);
+    return own ? roundMoney(own.ledger.totals.remaining) : null;
   }
   const detailView = (id, user) => {
     const plan = planRow(id);
@@ -824,6 +844,36 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const cut = roundMoney(Math.min(Number(amount) || 0, left));
     if (!(cut > 0.005)) return 0;
     cutPlan(plan, cut, user, { accountId: row.accountId, reason: note || "İade", order, log });
+    return cut;
+  }
+  // 2.5.3 P1 (S-DKUD4586E-1 öneri A, S-FARK251-1 = B; KB-1 'SÜRÜCÜ İÇİN': "kilit kalkınca kart iadenin KAYDETTİĞİ taksitler kadar küçülür"): kartı iadenin KESİM KAYDINDAKİ taksitlerden keser
+  // (list: [{ id, take }] — iadenin yazıldığı anda kestiği; routes/invoices.mjs heldCutItems). Her taksitten en çok kaydın payı ve taksitin tutarı; toplam en çok `amount` ve kartın kalanı
+  // (shrinkPlan'ın sınırı). Taksit satırı cutPlan'daki gibi silinir ya da (tahsilat bağlıysa) sıfırlanır; log cutPlan'ın biçimiyle (yeniden konmada aynı taksitlere geri büyüme — growForInvoice).
+  // Kesilen tutarı döndürür; kayıttaki taksit kartta yoksa (silinmiş) atlanır — artanı çağıran bugünkü yolla (shrinkPlan) keser.
+  function shrinkListed(user, planId, list, amount, note = "", { log = null } = {}) {
+    const row = store.get("SELECT id, name, total, status, close_rule AS closeRule, account_id AS accountId FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
+    if (!shrinkable(row) || !Array.isArray(list) || !list.length) return 0;
+    const total = Number(row.total) || 0;
+    let rest = roundMoney(Math.min(Number(amount) || 0, Math.max(0, total - Math.max(0, netPaid(row.id)))));
+    let cut = 0;
+    for (const rec of list) {
+      if (!(rest > 0.005)) break;
+      const item = store.get("SELECT id, seq, due_date AS dueDate, note, amount FROM plan_items WHERE id = ? AND plan_id = ?", String(rec?.id || ""), row.id);
+      if (!item) continue;
+      const take = roundMoney(Math.min(rest, Number(rec.take) || 0, Number(item.amount) || 0));
+      if (!(take > 0.005)) continue;
+      if (log) log.push({ id: item.id, seq: item.seq, dueDate: item.dueDate, note: item.note || "", take });
+      const left = roundMoney((Number(item.amount) || 0) - take);
+      const linked = store.get("SELECT 1 AS found FROM plan_entries WHERE item_id = ?", item.id);
+      if (left <= 0.005 && !linked) store.run("DELETE FROM plan_items WHERE id = ?", item.id);
+      else store.run("UPDATE plan_items SET amount = ?, updated_at = ? WHERE id = ?", left, now(), item.id);
+      cut = roundMoney(cut + take);
+      rest = roundMoney(rest - take);
+    }
+    if (!(cut > 0.005)) return 0;
+    const next = roundMoney(total - cut);
+    store.run(`UPDATE plans SET ${FREEZE_CLOSE}, total = ?, updated_by = ?, updated_at = ? WHERE id = ?`, next, user.id, now(), row.id);
+    audit(user, "plan.trimmed", row.id, { accountId: row.accountId, from: total, to: next, reason: note || "İade" });
     return cut;
   }
   function leftOf(planId) {
@@ -2011,7 +2061,14 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       const found = store.get("SELECT id, plan_id AS planId, amount FROM plan_items WHERE id = ?", row.id);
       if (found && found.planId !== plan.id) continue;
       if (found) store.run("UPDATE plan_items SET amount = ?, updated_at = ? WHERE id = ?", roundMoney((Number(found.amount) || 0) + back), stamp, found.id);
-      else store.run("INSERT INTO plan_items (id, plan_id, seq, due_date, amount, note, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", row.id, plan.id, Number(row.seq) || 1, String(row.dueDate || today()), back, String(row.note || ""), stamp, stamp);
+      else {
+        // 2.5.3 P1 — B 263 (BAŞ MİMAR KARARI, dk-ud4586e B-4): geri gelen taksit eski sıra numarasıyla yazılır; kart o arada yeniden dağıtılmış / taksit eklenmişse (Otomatik Dağıt
+        // 1…n, Taksit Ekle en büyük + 1) o numara başka taksitte olabilir → kartın en büyük numarasının bir fazlası (görünen numara vade sırasından — lib/plan-item-no.mjs; tutar ve vade aynen).
+        const wanted = Number(row.seq) || 1;
+        const taken = store.get("SELECT 1 AS found FROM plan_items WHERE plan_id = ? AND seq = ?", plan.id, wanted);
+        const seq = taken ? (store.get("SELECT COALESCE(MAX(seq), 0) AS n FROM plan_items WHERE plan_id = ?", plan.id)?.n || 0) + 1 : wanted;
+        store.run("INSERT INTO plan_items (id, plan_id, seq, due_date, amount, note, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", row.id, plan.id, seq, String(row.dueDate || today()), back, String(row.note || ""), stamp, stamp);
+      }
       rest = roundMoney(rest - back);
     }
     const last = rest > 0.005 ? store.get("SELECT id, amount FROM plan_items WHERE plan_id = ? ORDER BY due_date DESC, seq DESC LIMIT 1", plan.id) : null;
@@ -2187,5 +2244,5 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // ikinci kez saymaz; aktarma "kartı var" der.
   const linkedCases = source => new Set(store.all("SELECT case_key AS k FROM plans WHERE deleted_at IS NULL AND case_key <> '' AND case_source = ?", source || "").map(row => row.k));
 
-  return { shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, assertRestorable, assertCloseOpen, assertRoom, closeDayOf, trimCovers, shrinkPlan, cutTargets, settleCoverOnCancel, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
+  return { shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, assertRestorable, assertCloseOpen, assertRoom, closeDayOf, trimCovers, shrinkPlan, shrinkListed, heldOwnRemaining, cutTargets, settleCoverOnCancel, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
 }
