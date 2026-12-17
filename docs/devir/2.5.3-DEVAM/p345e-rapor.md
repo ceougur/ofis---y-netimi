@@ -1,5 +1,5 @@
-ANA YANIT HAZIR: 08337c67d (10:47 UTC) — matris + taban kırmızı tablosu + üç düzeltme; 2027'nin bütün hücreleri UTC'de yeşil. Açık: ikinci devir alt kümesinde M43 / M45 (2028 'Faturasız' 400), ikinci TZ, eski kod kırmızısı (iki TZ), değişen alan testleri, mutantlar, kilit denetimi.
-SÜREN KOŞU: yok (10:47 UTC).
+ANA YANIT HAZIR: 11d8965f2 (10:59 UTC) — matris (73 hücre) + üç düzeltme + ikinci devirde kalem payı kalanı; matris İKİ TZ 11 / 11 yeşil, test/devir-p4a-yaslandirma-253.test.mjs İKİ TZ 30 / 30. Kalan: eski kod kırmızısının kanıt koşusu (iki TZ), değişen alan testleri, mutantlar, kilit denetimi, rapor.
+SÜREN KOŞU: yok (10:59 UTC).
 
 # 2.5.3 P345e — rapor (TASLAK; bölümler bittikçe eklenir)
 
@@ -45,5 +45,19 @@ ve p345c'nin hemen her kart hücresindeki Taksit Kartları / Geciken Taksitler f
 
 2027: bütün hücreler yeşil (ELLE sayılar, değişmez, her hücre, özet + Mizan). ÖNCEDEN VAR M18 / M19 (taksit silme) — kapandı; M16 / M27 / M28 / M45 / M53 — kapandı.
 2.5.2: `:1f` (E1 600 · E2 1.100 · E3 600), 2028 Faturasız 3.500, Toplam 6.200, Şüpheli 2.300; 2027 ekranları eski kodla aynı.
-İkinci devir: durmaz, ön denetim boş; alt kümede M08 / M12 / M17 / M34 / M51 / M53 yeşil, M43 / M45 kırmızı (2028 'Faturasız' 400 — inceleniyor).
-test/devir-p4a-yaslandirma-253.test.mjs (UTC): 30 / 30 geçti.
+İkinci devir: durmaz, ön denetim boş; 08337c67d'de alt kümede M08 / M12 / M17 / M34 / M51 / M53 yeşil, M43 / M45 kırmızı (2028 'Faturasız' 400) → bölüm 4.
+
+## 4. İkinci devir — kalem payı parçasının şüphesiz kalanı (M43 / M45 / M73; 11d8965f2)
+
+Kök neden (yeniden üretildi; satırlar dökülerek): ilk devir şüpheli faturanın payını `:1k` parçası yazar (1.000). 2027'de karta 400 (M43) ya da bağlı 400 + iade (M45) şüpheliyi
+600'e düşürür; parça 1.000 kalır (600 şüpheli + 400 şüphesiz — 2027 ekranında parçanın tamamı kalem). İkinci devir bunu `:1k` 600 + `devir-2027-kalem-line:<parça>` 400
+("Devir: Borç Yaz (10.12.2026)") yazar; 2028 Alacak Yaşlandırma o 400'ü FATURASIZ hareket sayıp açıklamadaki günle (10.12.2026) yaşlandırıyordu. Devirsizde o 400 faturanın
+kalanıdır (kalem; vadesiyle). Sınıf: M45 p345c'de de kırmızı → ÖNCEDEN VAR. M43 p345c'de 'yeşil' görünüyordu çünkü 2027'si yanlıştı (kart tahsilatı parçaya gidiyor, şüphesiz kalan
+oluşmuyordu — p345c M43 2027: kart 1.000 / 1.000, devirsiz 1.400 / 600); p345d 2027'yi düzeltince aynı kök neden M43'te görünür oldu → 'GERİLEME görünümü, kök neden ÖNCEDEN VAR'.
+Düzeltme (yalnız okuma — server/lib/receivable-aging.mjs): `devir-<yıl>-kalem-line:<…:<n>k | :<n>t.<kalem>>` satırı kalem payı parçası gibi kalem döner (tek borç sırasındaki açık
+kalanıyla), kalemin vadesiyle (due_date) yaşlanır. `f` / eksiz parçanın kalanı AYNEN faturasız. Veri, devir planı, defter (Mizan) ve devirsiz dosya değişmez (devirsizde devir satırı yok →
+dal hiç çalışmaz; sorgu aynı). Nakit Akış Projeksiyonu bu dala girmez (doubtfulInBalance false — bugünkü gibi).
+DERS 59 için yeni hücre M73 (M43'ün eşi; fatura vadesi 15.11.2027, 2. taksit 20.12.2027): 2028'de devirsiz fatura '31–60 Gün' → 'kalanı açıklama günüyle yaşlandıran' yanlış kod '90+'
+yazar (M43 / M45'te iki gün de 90+). 2028 sayıları ELLE de yazıldı: [0·600·1000·0·0·0·600·1600] · [1600, 1000].
+Taban (t253-p345d) M73 2028 iki kez devredilmiş: [0·600·600·0·400·**400**·600·1600] (faturasız, 90+) — beklenen nedenle kırmızı; p345c'de de aynı → ÖNCEDEN VAR — kapandı.
+Sonuç (11d8965f2): matris UTC 11 / 11, Europe/Istanbul 11 / 11 (0 fail / 0 cancelled / 0 skipped); test/devir-p4a-yaslandirma-253.test.mjs UTC 30 / 30, Europe/Istanbul 30 / 30.
