@@ -1181,9 +1181,10 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     // açılışın kapattığı EN ESKİ taksit yeniden açılıyor, bağlı tahsilat taksitinde (ya da parçasında) kalıyordu (Y1 / Y9 / K1: hayalet 'Faturasız' + 1–30 gün, Tutar ≠ Ödenen + Kalan).
     // Bağlı payın taksitin kendi açık kalanını kapatan kısmı (targeted) geri alınır; şüpheli PARÇASINI kapatan kısmı (viaParts) parçada KALIR (şüpheli kaydın tahsilatı — defter ve
     // 128 aynı) ve taksitin o kadarı açılıştan AYRILIR (reserve: açılış o taksitin bu payını kapatmaz) — devirsizde iade bağlı tahsilatı geri alır, taksit yeniden açılır.
-    // Yalnız devir kartında (açılışı ya da şüpheli parçası olan — M45: K'de cari tahsilatıyla kapanmış taksit açılışta, parça yok); devirsiz dosyada DEĞİŞMEZ.
+    // Yalnız şüpheli PARÇASI olan devir kartında (S-P345F-1 = A): parçasız devir kartı kural 3'ten gider (K'de karta bağsız tahsilatta devirsizle aynı — dk-p345e YÜKSEK-A);
+    // açılış K parasının türünü tutmadığı için K'de taksite bağlı / cari tahsilatıyla kapanmış kartta (P01 / M45) fark BİLİNEN SINIR (2.5.4). Devirsiz dosyada DEĞİŞMEZ.
     const reserve = new Map();
-    if (targets.length && (devirParts.length || card.payments.some(p => p.line.devirOpening))) {
+    if (targets.length && devirParts.length) {
       let neg = card.payments.reduce((sum, p) => sum + (p.line.devirOpening ? 0 : p.amount - (p.targeted || 0) - (p.viaParts || 0)), 0);
       if (neg < 0) {
         const pos = new Map(ordered.map((inst, index) => [inst, index]));

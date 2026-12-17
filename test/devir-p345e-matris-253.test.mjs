@@ -487,6 +487,38 @@ const coklu = list => [...list].sort();
 // olmayan caride devirsiz dosya son tahsilatı 'yok' (null) okur, devirli dosya devir kartının açılış satırını (K+1, 0,00 TL) son tahsilat sayar — WhatsApp {Son Ödeme}
 // '01.01.2027 · 0,00 TL'. Sessiz atlama yok (ders 34): K sonrası tahsilatı olan hücrede iki dosya AYNI; olmayanda fark YALNIZ bu biçimde ve YALNIZ bu hücrelerde.
 const SON_TAHSILAT_BILINEN = ["M01", "M24", "M30", "M49", "M50", "M63", "M64", "M65", "M74"];
+// BİLİNEN FARK — S-P345F-1 = A (kullanıcı 17.12.2026, "Önerini uygula"): devir, kartın K'de kapanmış payını tek açılış tutarı olarak yazar; o paranın türünü
+// (karta bağsız / taksite bağlı / cari tahsilatı) tutmaz. Yeni yıl iade / karşılıksız netlemesi yalnız şüpheli parçalı kartta çalışır (dk-p345e YÜKSEK-A); parçasız kartta
+// K'de TAKSİTE BAĞLI tahsilat (P01) ve K'de cari tahsilatıyla kapanmış taksit (M45) t253-p345d'deki hâlinde kalır: Gecikmiş ve dilim devirsizden farklı, bakiye / Mizan /
+// rapor Toplam aynı. Tam çözüm (açılışı türüyle yazmak) 2.5.4. Sessiz atlama yok (ders 34): iki taraf da ELLE; farklar yalnız bu hücrelerde ve yalnız bu sayılarla.
+const ACIK_FARK = {
+  M45: {
+    devirsiz: { dilim: [1000, 0, 1000, 0, 0, 0, 600, 2000], cari: [2000, 400], taksit: ["2026-11-20 1000 1000 0", "2027-01-20 1000 0 1000"], nakit: ["2026-11-20 400", "2027-01-20 1000"] },
+    devirli: { dilim: [600, 0, 1400, 0, 0, 0, 600, 2000], cari: [2000, 800], taksit: ["2026-11-20 1000 600 400", "2027-01-20 1000 400 600"], nakit: ["2026-11-20 400", "2026-11-20 400", "2027-01-20 600"] },
+  },
+  P01: {
+    devirsiz: { dilim: [1000, 0, 800, 0, 0, 0, 0, 1800], cari: [1800, 800], taksit: ["2026-11-20 1000 200 800", "2027-01-20 1000 0 1000"], nakit: ["2026-11-20 800", "2027-01-20 1000"] },
+    devirli: { dilim: [800, 0, 1000, 0, 0, 0, 0, 1800], cari: [1800, 1000], taksit: ["2026-11-20 1000 0 1000", "2027-01-20 1000 200 800"], nakit: ["2026-11-20 1000", "2027-01-20 800"] },
+  },
+};
+// Rapor toplamlarında yalnız bu hücrelerin farkı (devirli − devirsiz, TL): M45 400 · P01 200 vadesi gelmemişten '31–60 gün'e.
+const ACIK_OZET = { ana: { "Vadesi Gelmemiş": -400, "31–60 gün": 400, "Toplam Gecikmiş": 400 }, parcasiz: { "Vadesi Gelmemiş": -200, "31–60 gün": 200, "Toplam Gecikmiş": 200 } };
+const acikGorunum = x => ({ dilim: x.dilim, cari: x.cari, taksit: Object.values(x.kartlar)[0].taksit, nakit: coklu(x.nakit.map(n => `${n.gun} ${n.tutar}`)) });
+function acikFark(kod, a, b) {
+  const out = [];
+  const want = ACIK_FARK[kod];
+  for (const [taraf, x] of [["devirsiz", a], ["devirli", b]]) {
+    const got = acikGorunum(x);
+    const exp = { ...want[taraf], nakit: coklu(want[taraf].nakit) };
+    if (JSON.stringify(got) !== JSON.stringify(exp)) out.push(`${kod} BİLİNEN FARK ${taraf}: ${JSON.stringify(got)} ≠ ELLE ${JSON.stringify(exp)}`);
+  }
+  return out;
+}
+const hucreFark = (kod, a, b) => (ACIK_FARK[kod] ? acikFark(kod, a, b) : farklar(kod, a, b));
+function ozetFark(a, b) {
+  assert.deepEqual(b.map(([k]) => k), a.map(([k]) => k), "özet satırları");
+  return Object.fromEntries(b.map(([k, v], i) => [k, (kurus(v) - kurus(a[i][1])) / 100]).filter(([, d]) => d));
+}
 function farklar(kod, a, b, { lastPayment = true } = {}) {
   const out = [];
   const esit = (ad, x, y) => {
@@ -602,11 +634,11 @@ describe("2.5.3 P345e — İŞLEM MATRİSİ: devirli dosya devirsiz eşiyle ayn�
     assert.deepEqual(bozuk, []);
   });
   it("her hücre: devirli = devirsiz (yaşlandırma, cari kartı, Taksit Kartları, Nakit Akış, takvim, Geciken Taksitler, WhatsApp hedefi)", () => {
-    const bozuk = KODLAR.flatMap(kod => farklar(kod, s27.devirsiz.hucre[kod], s27.devirli.hucre[kod]));
+    const bozuk = KODLAR.flatMap(kod => hucreFark(kod, s27.devirsiz.hucre[kod], s27.devirli.hucre[kod]));
     assert.deepEqual(bozuk, []);
   });
-  it("rapor toplamları (Toplam Gecikmiş, Faturasız, Şüpheli, Toplam) ve Mizan 120 / 128 / 129 devirli = devirsiz", () => {
-    assert.deepEqual(s27.devirli.ozet, s27.devirsiz.ozet, "Alacak Yaşlandırma özeti");
+  it("rapor toplamları (Toplam Gecikmiş, Faturasız, Şüpheli, Toplam) ve Mizan 120 / 128 / 129 devirli = devirsiz (yalnız BİLİNEN FARK M45'in 400'ü)", () => {
+    assert.deepEqual(ozetFark(s27.devirsiz.ozet, s27.devirli.ozet), ACIK_OZET.ana, "Alacak Yaşlandırma özeti");
     assert.deepEqual(s27.devirli.mizan, s27.devirsiz.mizan, "Mizan");
   });
 });
@@ -835,7 +867,8 @@ describe("2.5.3 P345f — PARÇASIZ DEVİR KARTI (dk-p345e YÜKSEK-A; S-DKP345E-
         for (const taraf of ["devirsiz", "devirli"]) {
           const x = kaynak[taraf].hucre[kod];
           const k = Object.values(x.kartlar)[0];
-          assert.deepEqual({ dilim: x.dilim, cari: x.cari, kart: [k.odenen, k.kalan], taksit: k.taksit, ...(want.nakit ? { nakit: coklu(x.nakit.map(n => `${n.gun} ${n.tutar}`)) } : {}) }, want, `${taraf} ${kod}${ek}`);
+          const exp = taraf === "devirli" && ACIK_FARK[kod] ? { ...want, ...ACIK_FARK[kod].devirli, nakit: coklu(ACIK_FARK[kod].devirli.nakit) } : want;
+          assert.deepEqual({ dilim: x.dilim, cari: x.cari, kart: [k.odenen, k.kalan], taksit: k.taksit, ...(exp.nakit ? { nakit: coklu(x.nakit.map(n => `${n.gun} ${n.tutar}`)) } : {}) }, exp, `${taraf} ${kod}${ek}`);
         }
       }
     };
@@ -847,18 +880,26 @@ describe("2.5.3 P345f — PARÇASIZ DEVİR KARTI (dk-p345e YÜKSEK-A; S-DKP345E-
     assert.deepEqual(bozuk, []);
   });
   it("her hücre: devirli = devirsiz (yaşlandırma, cari kartı, Taksit Kartları, Nakit Akış, takvim, Geciken Taksitler, WhatsApp hedefi) — kilitten önce ve sonra", () => {
-    assert.deepEqual(PZ_KODLAR.flatMap(kod => farklar(kod, p27.devirsiz.hucre[kod], p27.devirli.hucre[kod])), [], "kilitten önce");
-    assert.deepEqual(PZ_KODLAR.flatMap(kod => farklar(kod, p27k.devirsiz.hucre[kod], p27k.devirli.hucre[kod])), [], "kilitten sonra");
+    assert.deepEqual(PZ_KODLAR.flatMap(kod => hucreFark(kod, p27.devirsiz.hucre[kod], p27.devirli.hucre[kod])), [], "kilitten önce");
+    assert.deepEqual(PZ_KODLAR.flatMap(kod => hucreFark(kod, p27k.devirsiz.hucre[kod], p27k.devirli.hucre[kod])), [], "kilitten sonra");
   });
-  it("rapor toplamları ve Mizan 120 / 128 / 129 devirli = devirsiz (kilitten önce ve sonra)", () => {
+  it("rapor toplamları ve Mizan 120 / 128 / 129 devirli = devirsiz (kilitten önce ve sonra; yalnız BİLİNEN FARK P01'in 200'ü)", () => {
     for (const s of [p27, p27k]) {
-      assert.deepEqual(s.devirli.ozet, s.devirsiz.ozet, "Alacak Yaşlandırma özeti");
+      assert.deepEqual(ozetFark(s.devirsiz.ozet, s.devirli.ozet), ACIK_OZET.parcasiz, "Alacak Yaşlandırma özeti");
       assert.deepEqual(s.devirli.mizan, s.devirsiz.mizan, "Mizan");
     }
   });
-  it("ikinci devir (31.12.2027) durmaz; 2028 her hücre iki kez devredilmiş = hiç devredilmemiş (Nakit Akış ve takvim dahil), rapor toplamları ve Mizan aynı", () => {
+  // BİLİNEN FARK — S-P345F-2 (kullanıcı 17.12.2026; ÖNCEDEN VAR: t253-p345d ve t253-p345e'de de): parçasız kartta 2027 bağlı tahsilat + iade / karşılıksızdan sonra ikinci devir
+  // açılışı yine tek tutar yazar; 2028'de Taksit Kartları / takvim / Nakit Akış / Geciken Taksitler / WhatsApp sıradaki taksitin hangi taksitte durduğu hiç devredilmemişten farklı.
+  // Yaşlandırma, cari kartı (bakiye, Gecikmiş), rapor toplamları ve Mizan AYNI kalmalı; fark yalnız bu hücrelerde ve yalnız bu görünümlerde (2.5.4).
+  it("ikinci devir (31.12.2027) durmaz; 2028 yaşlandırma, cari kartı, rapor toplamları ve Mizan iki kez devredilmiş = hiç devredilmemiş; taksit dağılımı farkı yalnız BİLİNEN FARK hücrelerinde (S-P345F-2)", () => {
     assert.equal(psonuc.job.state, "done", JSON.stringify(psonuc.job.nedenler || psonuc.job.error || psonuc.job).slice(0, 1200));
-    assert.deepEqual(PZ_KODLAR.flatMap(kod => farklar(kod, p28.hic.hucre[kod], p28.iki.hucre[kod], { lastPayment: false })), []);
+    const IZINLI = ["Taksit Kartları", "Nakit Akış (gün, tutar)", "Nakit Akış (tür / kaynak / ad)", "takvim (gün, tutar)", "Geciken Taksitler", "WhatsApp sıradaki / gecikmiş"];
+    const KODLAR_2028 = ["L03", "N45", "N47", "N48", "N49", "N53"];
+    const fark = PZ_KODLAR.flatMap(kod => farklar(kod, p28.hic.hucre[kod], p28.iki.hucre[kod], { lastPayment: false }));
+    const ad = f => f.slice(f.indexOf(" ") + 1, f.indexOf(":"));
+    assert.deepEqual(fark.filter(f => !(KODLAR_2028.includes(f.slice(0, 3)) && IZINLI.includes(ad(f)))), [], "izin dışı 2028 farkı");
+    assert.deepEqual([...new Set(fark.map(f => f.slice(0, 3)))].sort(), KODLAR_2028, "2028 BİLİNEN FARK hücreleri");
     assert.deepEqual(p28.iki.ozet, p28.hic.ozet, "rapor toplamları 2028");
     assert.deepEqual(p28.iki.mizan, p28.hic.mizan, "Mizan 2028");
   });
