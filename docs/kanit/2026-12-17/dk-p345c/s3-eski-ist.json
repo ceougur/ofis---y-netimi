@@ -1,0 +1,1119 @@
+{
+ "root": "/root/destek-ortam/dk-p345c/eski",
+ "tz": "Europe/Istanbul",
+ "log": {
+  "devirsiz": [
+   [
+    "V1 bağsız 300",
+    200,
+    ""
+   ],
+   [
+    "V2 taksit tahsilatı 400",
+    200,
+    ""
+   ],
+   [
+    "V3 Y taksit tahsilatı 300",
+    200,
+    ""
+   ],
+   [
+    "V4 bağsız 300",
+    200,
+    ""
+   ]
+  ],
+  "devirli": [
+   [
+    "V1 bağsız 300",
+    200,
+    ""
+   ],
+   [
+    "V2 taksit tahsilatı 400",
+    200,
+    ""
+   ],
+   [
+    "V3 Y taksit tahsilatı 300",
+    200,
+    ""
+   ],
+   [
+    "V4 bağsız 300",
+    200,
+    ""
+   ]
+  ]
+ },
+ "parca": [
+  {
+   "account_id": "account-01583d3c-caf2-4dbb-b496-84249dc34581",
+   "id": "devir-2026-supheli-dbt-4891af6d-69d8-4a3b-97c2-4bc880d7bd6e",
+   "amount": 1000,
+   "due_date": "2026-10-01",
+   "date": "2027-01-01"
+  },
+  {
+   "account_id": "account-055a7665-f40f-44de-b3db-6955d5e3d1b7",
+   "id": "devir-2026-supheli-dbt-2ffa493a-c007-418e-8971-30b64a6e11b6",
+   "amount": 1000,
+   "due_date": "2026-09-01",
+   "date": "2027-01-01"
+  },
+  {
+   "account_id": "account-5bee79a0-87f1-41d4-8b17-6e211fa23dac",
+   "id": "devir-2026-supheli-dbt-91611982-a488-41f3-b6f9-863febf31d0d",
+   "amount": 2000,
+   "due_date": "2026-09-01",
+   "date": "2027-01-01"
+  },
+  {
+   "account_id": "account-e1918efc-aa0e-4373-94ef-04ff1f607351",
+   "id": "devir-2026-supheli-dbt-d92d1105-a8b2-4e4c-af6c-435255081ee5",
+   "amount": 1500,
+   "due_date": "2026-08-20",
+   "date": "2027-01-01"
+  }
+ ],
+ "fark": {
+  "once V1 cari": {
+   "devirsiz": {
+    "dilim": [
+     0,
+     0,
+     1000,
+     1000,
+     500,
+     0,
+     2000,
+     2500
+    ],
+    "bakiye": 2500,
+    "gecikmis": 500
+   },
+   "devirli": {
+    "dilim": [
+     0,
+     0,
+     500,
+     0,
+     2000,
+     2000,
+     2000,
+     2500
+    ],
+    "bakiye": 2500,
+    "gecikmis": 500
+   }
+  },
+  "once V2 cari": {
+   "devirsiz": {
+    "dilim": [
+     1000,
+     0,
+     1000,
+     0,
+     0,
+     0,
+     1000,
+     2000
+    ],
+    "bakiye": 2000,
+    "gecikmis": 0
+   },
+   "devirli": {
+    "dilim": [
+     1000,
+     0,
+     0,
+     0,
+     1000,
+     1000,
+     1000,
+     2000
+    ],
+    "bakiye": 2000,
+    "gecikmis": 0
+   }
+  },
+  "once V3 cari": {
+   "devirsiz": {
+    "dilim": [
+     0,
+     0,
+     2000,
+     0,
+     0,
+     0,
+     1000,
+     2000
+    ],
+    "bakiye": 2000,
+    "gecikmis": 1000
+   },
+   "devirli": {
+    "dilim": [
+     0,
+     0,
+     1000,
+     0,
+     1000,
+     1000,
+     1000,
+     2000
+    ],
+    "bakiye": 2000,
+    "gecikmis": 1000
+   }
+  },
+  "once V4 cari": {
+   "devirsiz": {
+    "dilim": [
+     0,
+     0,
+     1000,
+     0,
+     1000,
+     2000,
+     1500,
+     2000
+    ],
+    "bakiye": 2000,
+    "gecikmis": 500
+   },
+   "devirli": {
+    "dilim": [
+     0,
+     0,
+     500,
+     0,
+     1500,
+     2000,
+     1500,
+     2000
+    ],
+    "bakiye": 2000,
+    "gecikmis": 500
+   }
+  },
+  "once ozet": {
+   "devirsiz": [
+    [
+     "Vadesi Gelmemiş",
+     "1.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "5.000,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "1.000,00 TL"
+    ],
+    [
+     "90+ gün",
+     "1.500,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "7.500,00 TL"
+    ],
+    [
+     "Toplam",
+     "8.500,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "2.000,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "5.500,00 TL"
+    ]
+   ],
+   "devirli": [
+    [
+     "Vadesi Gelmemiş",
+     "1.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "2.000,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "0,00 TL"
+    ],
+    [
+     "90+ gün",
+     "5.500,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "7.500,00 TL"
+    ],
+    [
+     "Toplam",
+     "8.500,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "6.000,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "5.500,00 TL"
+    ]
+   ]
+  },
+  "sonra V1 cari": {
+   "devirsiz": {
+    "dilim": [
+     0,
+     0,
+     1000,
+     1000,
+     200,
+     0,
+     1700,
+     2200
+    ],
+    "bakiye": 2200,
+    "gecikmis": 500
+   },
+   "devirli": {
+    "dilim": [
+     0,
+     0,
+     500,
+     0,
+     1700,
+     1700,
+     1700,
+     2200
+    ],
+    "bakiye": 2200,
+    "gecikmis": 500
+   }
+  },
+  "sonra V2 cari": {
+   "devirsiz": {
+    "dilim": [
+     1000,
+     0,
+     600,
+     0,
+     0,
+     0,
+     600,
+     1600
+    ],
+    "bakiye": 1600,
+    "gecikmis": 0
+   },
+   "devirli": {
+    "dilim": [
+     600,
+     0,
+     0,
+     0,
+     1000,
+     1000,
+     600,
+     1600
+    ],
+    "bakiye": 1600,
+    "gecikmis": 400
+   }
+  },
+  "sonra V2 nakit": {
+   "devirsiz": [
+    "V2 V2 kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "devirli": [
+    "V2 V2 Supheli Taksite Tahsilat 2026-10-01 400 account Tahsil Edilecek Borç",
+    "V2 V2 kart 2027-01-20 600 plan 2. taksit (kalan)"
+   ]
+  },
+  "sonra V2 takvim": {
+   "devirsiz": [],
+   "devirli": [
+    "V2 2026-10-01 400 Tahsil Edilecek Borç date"
+   ]
+  },
+  "sonra V3 cari": {
+   "devirsiz": {
+    "dilim": [
+     0,
+     0,
+     1700,
+     0,
+     0,
+     0,
+     700,
+     1700
+    ],
+    "bakiye": 1700,
+    "gecikmis": 1000
+   },
+   "devirli": {
+    "dilim": [
+     0,
+     0,
+     700,
+     0,
+     1000,
+     1000,
+     700,
+     1700
+    ],
+    "bakiye": 1700,
+    "gecikmis": 1000
+   }
+  },
+  "sonra V3 nakit": {
+   "devirsiz": [
+    "V3 V3 X kart 2026-11-20 300 plan 1. taksit (kalan)",
+    "V3 V3 Y kart 2026-11-20 700 plan 1. taksit (kalan)"
+   ],
+   "devirli": [
+    "V3 V3 Ayni Vadeli Iki Kart 2026-09-01 300 account Tahsil Edilecek Borç",
+    "V3 V3 Y kart 2026-11-20 700 plan 1. taksit (kalan)"
+   ]
+  },
+  "sonra V3 takvim": {
+   "devirsiz": [
+    "V3 2026-11-20 300 1. taksit date",
+    "V3 2026-11-20 700 1. taksit date"
+   ],
+   "devirli": [
+    "V3 2026-09-01 300 Tahsil Edilecek Borç date",
+    "V3 2026-11-20 700 1. taksit date"
+   ]
+  },
+  "sonra V4 cari": {
+   "devirsiz": {
+    "dilim": [
+     0,
+     0,
+     1000,
+     0,
+     700,
+     1700,
+     1200,
+     1700
+    ],
+    "bakiye": 1700,
+    "gecikmis": 500
+   },
+   "devirli": {
+    "dilim": [
+     0,
+     0,
+     500,
+     0,
+     1200,
+     1700,
+     1200,
+     1700
+    ],
+    "bakiye": 1700,
+    "gecikmis": 500
+   }
+  },
+  "sonra ozet": {
+   "devirsiz": [
+    [
+     "Vadesi Gelmemiş",
+     "1.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "4.300,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "1.000,00 TL"
+    ],
+    [
+     "90+ gün",
+     "900,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "6.200,00 TL"
+    ],
+    [
+     "Toplam",
+     "7.200,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "1.700,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "4.200,00 TL"
+    ]
+   ],
+   "devirli": [
+    [
+     "Vadesi Gelmemiş",
+     "600,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "1.700,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "0,00 TL"
+    ],
+    [
+     "90+ gün",
+     "4.900,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "6.600,00 TL"
+    ],
+    [
+     "Toplam",
+     "7.200,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "5.400,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "4.200,00 TL"
+    ]
+   ]
+  }
+ },
+ "once": {
+  "devirsiz": {
+   "cari": {
+    "V1": {
+     "dilim": [
+      0,
+      0,
+      1000,
+      1000,
+      500,
+      0,
+      2000,
+      2500
+     ],
+     "bakiye": 2500,
+     "gecikmis": 500
+    },
+    "V2": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "V3": {
+     "dilim": [
+      0,
+      0,
+      2000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 1000
+    },
+    "V4": {
+     "dilim": [
+      0,
+      0,
+      1000,
+      0,
+      1000,
+      2000,
+      1500,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 500
+    }
+   },
+   "nakit": [
+    "V1 V1 kart 2026-11-20 500 plan 3. taksit (kalan)",
+    "V2 V2 kart 2027-01-20 1000 plan 2. taksit",
+    "V3 V3 Y kart 2026-11-20 1000 plan 1. taksit",
+    "V4 V4 Iki Borc Yaz 2026-11-20 500 account Tahsil Edilecek Borç"
+   ],
+   "takvim": [
+    "V1 2026-11-20 500 3. taksit date",
+    "V3 2026-11-20 1000 1. taksit date",
+    "V4 2026-11-20 500 Tahsil Edilecek Borç date"
+   ],
+   "geciken": [],
+   "kartlar": {
+    "V1kart": {
+     "paid": 500,
+     "remaining": 2500,
+     "items": [
+      "2026-09-20 1000 500 500 ",
+      "2026-10-20 1000 0 1000 ",
+      "2026-11-20 1000 0 1000 "
+     ]
+    },
+    "V2kart": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "V3x": {
+     "paid": 0,
+     "remaining": 1000,
+     "items": [
+      "2026-11-20 1000 0 1000 "
+     ]
+    },
+    "V3y": {
+     "paid": 0,
+     "remaining": 1000,
+     "items": [
+      "2026-11-20 1000 0 1000 "
+     ]
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "1.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "5.000,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "1.000,00 TL"
+    ],
+    [
+     "90+ gün",
+     "1.500,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "7.500,00 TL"
+    ],
+    [
+     "Toplam",
+     "8.500,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "2.000,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "5.500,00 TL"
+    ]
+   ],
+   "mizan": {
+    "100": 20500,
+    "120": 3000,
+    "128": 5500,
+    "129": null
+   }
+  },
+  "devirli": {
+   "cari": {
+    "V1": {
+     "dilim": [
+      0,
+      0,
+      500,
+      0,
+      2000,
+      2000,
+      2000,
+      2500
+     ],
+     "bakiye": 2500,
+     "gecikmis": 500
+    },
+    "V2": {
+     "dilim": [
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      1000,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "V3": {
+     "dilim": [
+      0,
+      0,
+      1000,
+      0,
+      1000,
+      1000,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 1000
+    },
+    "V4": {
+     "dilim": [
+      0,
+      0,
+      500,
+      0,
+      1500,
+      2000,
+      1500,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 500
+    }
+   },
+   "nakit": [
+    "V1 V1 kart 2026-11-20 500 plan 3. taksit (kalan)",
+    "V2 V2 kart 2027-01-20 1000 plan 2. taksit",
+    "V3 V3 Y kart 2026-11-20 1000 plan 1. taksit",
+    "V4 V4 Iki Borc Yaz 2026-11-20 500 account Tahsil Edilecek Borç"
+   ],
+   "takvim": [
+    "V1 2026-11-20 500 3. taksit date",
+    "V3 2026-11-20 1000 1. taksit date",
+    "V4 2026-11-20 500 Tahsil Edilecek Borç date"
+   ],
+   "geciken": [],
+   "kartlar": {
+    "V1kart": {
+     "paid": 2500,
+     "remaining": 500,
+     "items": [
+      "2026-09-20 1000 1000 0 ",
+      "2026-10-20 1000 1000 0 ",
+      "2026-11-20 1000 500 500 "
+     ]
+    },
+    "V2kart": {
+     "paid": 1000,
+     "remaining": 1000,
+     "items": [
+      "2026-11-20 1000 1000 0 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "V3x": {
+     "paid": 1000,
+     "remaining": 0,
+     "items": [
+      "2026-11-20 1000 1000 0 "
+     ]
+    },
+    "V3y": {
+     "paid": 0,
+     "remaining": 1000,
+     "items": [
+      "2026-11-20 1000 0 1000 "
+     ]
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "1.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "2.000,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "0,00 TL"
+    ],
+    [
+     "90+ gün",
+     "5.500,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "7.500,00 TL"
+    ],
+    [
+     "Toplam",
+     "8.500,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "6.000,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "5.500,00 TL"
+    ]
+   ],
+   "mizan": {
+    "100": 20500,
+    "120": 3000,
+    "128": 5500,
+    "129": null
+   }
+  }
+ },
+ "son": {
+  "devirsiz": {
+   "cari": {
+    "V1": {
+     "dilim": [
+      0,
+      0,
+      1000,
+      1000,
+      200,
+      0,
+      1700,
+      2200
+     ],
+     "bakiye": 2200,
+     "gecikmis": 500
+    },
+    "V2": {
+     "dilim": [
+      1000,
+      0,
+      600,
+      0,
+      0,
+      0,
+      600,
+      1600
+     ],
+     "bakiye": 1600,
+     "gecikmis": 0
+    },
+    "V3": {
+     "dilim": [
+      0,
+      0,
+      1700,
+      0,
+      0,
+      0,
+      700,
+      1700
+     ],
+     "bakiye": 1700,
+     "gecikmis": 1000
+    },
+    "V4": {
+     "dilim": [
+      0,
+      0,
+      1000,
+      0,
+      700,
+      1700,
+      1200,
+      1700
+     ],
+     "bakiye": 1700,
+     "gecikmis": 500
+    }
+   },
+   "nakit": [
+    "V1 V1 kart 2026-11-20 500 plan 3. taksit (kalan)",
+    "V2 V2 kart 2027-01-20 1000 plan 2. taksit",
+    "V3 V3 X kart 2026-11-20 300 plan 1. taksit (kalan)",
+    "V3 V3 Y kart 2026-11-20 700 plan 1. taksit (kalan)",
+    "V4 V4 Iki Borc Yaz 2026-11-20 500 account Tahsil Edilecek Borç"
+   ],
+   "takvim": [
+    "V1 2026-11-20 500 3. taksit date",
+    "V3 2026-11-20 300 1. taksit date",
+    "V3 2026-11-20 700 1. taksit date",
+    "V4 2026-11-20 500 Tahsil Edilecek Borç date"
+   ],
+   "geciken": [],
+   "kartlar": {
+    "V1kart": {
+     "paid": 800,
+     "remaining": 2200,
+     "items": [
+      "2026-09-20 1000 800 200 ",
+      "2026-10-20 1000 0 1000 ",
+      "2026-11-20 1000 0 1000 "
+     ]
+    },
+    "V2kart": {
+     "paid": 400,
+     "remaining": 1600,
+     "items": [
+      "2026-11-20 1000 400 600 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "V3x": {
+     "paid": 0,
+     "remaining": 1000,
+     "items": [
+      "2026-11-20 1000 0 1000 "
+     ]
+    },
+    "V3y": {
+     "paid": 300,
+     "remaining": 700,
+     "items": [
+      "2026-11-20 1000 300 700 "
+     ]
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "1.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "4.300,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "1.000,00 TL"
+    ],
+    [
+     "90+ gün",
+     "900,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "6.200,00 TL"
+    ],
+    [
+     "Toplam",
+     "7.200,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "1.700,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "4.200,00 TL"
+    ]
+   ],
+   "mizan": {
+    "100": 21800,
+    "120": 3000,
+    "128": 4200,
+    "129": null
+   }
+  },
+  "devirli": {
+   "cari": {
+    "V1": {
+     "dilim": [
+      0,
+      0,
+      500,
+      0,
+      1700,
+      1700,
+      1700,
+      2200
+     ],
+     "bakiye": 2200,
+     "gecikmis": 500
+    },
+    "V2": {
+     "dilim": [
+      600,
+      0,
+      0,
+      0,
+      1000,
+      1000,
+      600,
+      1600
+     ],
+     "bakiye": 1600,
+     "gecikmis": 400
+    },
+    "V3": {
+     "dilim": [
+      0,
+      0,
+      700,
+      0,
+      1000,
+      1000,
+      700,
+      1700
+     ],
+     "bakiye": 1700,
+     "gecikmis": 1000
+    },
+    "V4": {
+     "dilim": [
+      0,
+      0,
+      500,
+      0,
+      1200,
+      1700,
+      1200,
+      1700
+     ],
+     "bakiye": 1700,
+     "gecikmis": 500
+    }
+   },
+   "nakit": [
+    "V1 V1 kart 2026-11-20 500 plan 3. taksit (kalan)",
+    "V2 V2 Supheli Taksite Tahsilat 2026-10-01 400 account Tahsil Edilecek Borç",
+    "V2 V2 kart 2027-01-20 600 plan 2. taksit (kalan)",
+    "V3 V3 Ayni Vadeli Iki Kart 2026-09-01 300 account Tahsil Edilecek Borç",
+    "V3 V3 Y kart 2026-11-20 700 plan 1. taksit (kalan)",
+    "V4 V4 Iki Borc Yaz 2026-11-20 500 account Tahsil Edilecek Borç"
+   ],
+   "takvim": [
+    "V1 2026-11-20 500 3. taksit date",
+    "V2 2026-10-01 400 Tahsil Edilecek Borç date",
+    "V3 2026-09-01 300 Tahsil Edilecek Borç date",
+    "V3 2026-11-20 700 1. taksit date",
+    "V4 2026-11-20 500 Tahsil Edilecek Borç date"
+   ],
+   "geciken": [],
+   "kartlar": {
+    "V1kart": {
+     "paid": 2500,
+     "remaining": 500,
+     "items": [
+      "2026-09-20 1000 1000 0 ",
+      "2026-10-20 1000 1000 0 ",
+      "2026-11-20 1000 500 500 "
+     ]
+    },
+    "V2kart": {
+     "paid": 1400,
+     "remaining": 600,
+     "items": [
+      "2026-11-20 1000 1000 0 ",
+      "2027-01-20 1000 400 600 "
+     ]
+    },
+    "V3x": {
+     "paid": 1000,
+     "remaining": 0,
+     "items": [
+      "2026-11-20 1000 1000 0 "
+     ]
+    },
+    "V3y": {
+     "paid": 300,
+     "remaining": 700,
+     "items": [
+      "2026-11-20 1000 300 700 "
+     ]
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "600,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "1.700,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "0,00 TL"
+    ],
+    [
+     "90+ gün",
+     "4.900,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "6.600,00 TL"
+    ],
+    [
+     "Toplam",
+     "7.200,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "5.400,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "4.200,00 TL"
+    ]
+   ],
+   "mizan": {
+    "100": 21800,
+    "120": 3000,
+    "128": 4200,
+    "129": null
+   }
+  }
+ }
+}
