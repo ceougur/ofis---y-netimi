@@ -38,7 +38,7 @@
 //     YENİ KURAL olur — bu turda konmaz). Bölüm farkları SAYILARIYLA iddia eder (sessiz atlama yok — ders 34).
 // NOT: "Kapatılacak Fatura" ile K öncesi faturayı seçmek devirli dosyada YAPILAMAZ (404 "Kapatılacak fatura bu caride bulunamadı." — eski yılın faturası yeni dosyada yok; devrin
 // tasarımı, bu turun konusu değil) → iki dosyada aynı işlem olmadığından M46 / M71 bağsız cari tahsilatıyla kuruldu (raporda DENENMEYEN).
-// İKİNCİ DEVİR (S-P345D-1 = A; 31.12.2027): İKİ_DEVIR alt kümesi (R9 / W3 benzeri, bağlı + iade, bölünen taksit, `t.<kart>`, iki parça + iade, çek) — iki kez devredilmiş = hiç devredilmemiş;
+// İKİNCİ DEVİR (S-P345D-1 = A; 31.12.2027): İKİ_DEVIR alt kümesi (R9 / W3 benzeri, bağlı + iade, bölünen taksit, `t.<kart>`, iki parça + iade, çek, önceki devrin `:<n>f` parçası M48 / M49) — iki kez devredilmiş = hiç devredilmemiş;
 // M73'ün 2028 sayıları ayrıca ELLE (BEKLENEN_2028).
 // 2.5.2 DOSYASI: v2.5.2'nin GERÇEK koduyla üretilmiş devirli dosya (test/fixtures/p345e-v252; üretici uret.mjs.txt) — ikinci devrin şüpheli satırı `:1f`, 2028 'Faturasız Alacak' 3.500.
 //
@@ -52,6 +52,8 @@
 //     M73 2028 '90+ Gün' 400 ('31–60 Gün' yerine) — kırmızı (M43 / M45'te iki gün de 90+ — ayırt etmez).
 //   · Kısmen yerleşen parçayı eşlemede BIRAKAN (adım (c) yok — mutant MUT-03a): M74 / M75 devirli 'Faturasız' 500 + '1–30 Gün' 500, 2028 iki ≠ hiç — kırmızı (BİLİNEN FARK bölümü
 //     devirli sayıları TAM iddia eder; ana matriste bu yol ayırt edilemiyordu).
+//   · İkinci devirde önceki devrin `:<n>f` parçasını KALEM okuyan (mutant MUT-16): M48 / M49 2028 iki kez devredilmişte 'Faturasız' 200 / 500 → 0 — kırmızı (alt kümeye
+//     M48 / M49 bu yüzden girdi; önceki alt kümede bu yol ayırt edilemiyordu).
 //   AYIRT EDİLEMEYEN: M01 / M30 / M50 (işlem yok) bütün doğru kodlarda ve tabanda aynı — yalnız taban durumunun bekçisi.
 import "./fixtures/surec-saati-sabah.mjs";
 import assert from "node:assert/strict";
@@ -340,8 +342,9 @@ const BILINEN_HUCRELER = [
 ];
 const TUM_KODLAR = [...KODLAR, ...BILINEN_HUCRELER.map(c => c.kod)];
 const kodOf = s => TUM_KODLAR.find(k => String(s || "").startsWith(`${k} `));
-// İkinci devrin alt kümesi (S-P345D-1 = A): R9 / W3 benzeri (M43, M45, M73), bağlı + iade (M08, M34), çek (M12), bölünen taksit (M17), `t.<kart>` (M51, M53).
-const IKI_DEVIR = ["M08", "M12", "M17", "M34", "M43", "M45", "M51", "M53", "M73"];
+// İkinci devrin alt kümesi (S-P345D-1 = A): R9 / W3 benzeri (M43, M45, M73), bağlı + iade (M08, M34), çek (M12), bölünen taksit (M17), `t.<kart>` (M51, M53), önceki devrin `:<n>f`
+// parçası (M48, M49 — ikinci devir onu faturasız okur; dk-p345d YÜKSEK-3'ün üç biçim denetimi: eksiz 2.5.2 bölümünde, `:<n>k` M43 / M45 / M73, `t.` öbürleri).
+const IKI_DEVIR = ["M08", "M12", "M17", "M34", "M43", "M45", "M48", "M49", "M51", "M53", "M73"];
 // ELLE (2028; rapor günü 05.01.2028 — devirsizin kuralından elle: fatura 1.000 vade 15.11.2027 → 51 gün '31–60 Gün'; 2. taksit kalanı 600 vade 20.12.2027 → 16 gün '1–30 Gün'; şüpheli 600
 // dahil; Gecikmiş = 1.600 − 600 şüpheli): [VG, 1–30, 31–60, 61–90, 90+, Faturasız, Şüpheli, Toplam], cari kartı [bakiye, Gecikmiş]. Hiç ve iki kez devredilmiş dosyada.
 const BEKLENEN_2028 = { M73: { dilim: [0, 600, 1000, 0, 0, 0, 600, 1600], cari: [1600, 1000] } };
@@ -605,7 +608,7 @@ describe("2.5.3 P345e — İKİNCİ DEVİR (31.12.2027; S-P345D-1 = A): iki kez 
     assert.equal(sonuc.job.state, "done", JSON.stringify(sonuc.job.nedenler || sonuc.job.error || sonuc.job).slice(0, 1200));
     assert.deepEqual(sonuc.preview?.result?.onDenetim?.durdurur || [], []);
   });
-  it("alt küme (R9 / W3 benzeri, bağlı + iade, çek, bölünen taksit, `t.<kart>`): yaşlandırma (dilim, Faturasız, Şüpheli), Gecikmiş, bakiye aynı; Mizan 120 / 128 / 129 aynı", () => {
+  it("alt küme (R9 / W3 benzeri, bağlı + iade, çek, bölünen taksit, `t.<kart>`, `:<n>f` parçası): yaşlandırma (dilim, Faturasız, Şüpheli), Gecikmiş, bakiye aynı; Mizan 120 / 128 / 129 aynı", () => {
     const bozuk = IKI_DEVIR.flatMap(kod => {
       const [a, b] = [s28.hic.hucre[kod], s28.iki.hucre[kod]];
       return JSON.stringify([a.dilim, a.cari]) === JSON.stringify([b.dilim, b.cari]) ? [] : [`${kod}: hiç ${JSON.stringify([a.dilim, a.cari])} · iki ${JSON.stringify([b.dilim, b.cari])}`];
