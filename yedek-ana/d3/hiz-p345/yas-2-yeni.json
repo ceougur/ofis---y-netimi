@@ -1,0 +1,35 @@
+{
+  "kod": "/root/destek-ortam/ana-yk/hiz-p345/kod-p345f",
+  "yukBasta": "0.97 1.08 1.10",
+  "olcum": {
+    "acilisDevirsiz": {
+      "ms": [
+        65443
+      ],
+      "medyan": 65443,
+      "donguEnCok": 42
+    },
+    "yas": {
+      "ms": [
+        2432,
+        1718,
+        1429,
+        1393,
+        1559,
+        1497,
+        1579,
+        1489,
+        1531,
+        1473,
+        1442,
+        1583,
+        1443,
+        1436,
+        1403
+      ],
+      "medyan": 1489,
+      "donguEnCok": 2426,
+      "ozet": "6b2c7053cbde6396"
+    }
+  }
+}

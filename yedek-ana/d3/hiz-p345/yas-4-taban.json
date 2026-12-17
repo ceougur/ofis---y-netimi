@@ -1,0 +1,35 @@
+{
+  "kod": "/root/destek-ortam/ana-yk/hiz-p345/kod-taban",
+  "yukBasta": "0.79 0.98 1.06",
+  "olcum": {
+    "acilisDevirsiz": {
+      "ms": [
+        61199
+      ],
+      "medyan": 61199,
+      "donguEnCok": 48
+    },
+    "yas": {
+      "ms": [
+        2254,
+        1457,
+        1409,
+        1313,
+        1307,
+        1403,
+        1585,
+        1338,
+        1347,
+        1304,
+        1393,
+        1619,
+        1371,
+        1318,
+        1344
+      ],
+      "medyan": 1371,
+      "donguEnCok": 2250,
+      "ozet": "6b2c7053cbde6396"
+    }
+  }
+}
