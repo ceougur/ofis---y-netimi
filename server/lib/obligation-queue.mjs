@@ -258,25 +258,54 @@ export function withDevir(input) {
     // 2.5.3 P345d (dar kontrol dk-p345c YÜKSEK-1 GERİLEME): eşleme VADEYLE değil parçanın KALEM KİMLİĞİYLE (ek `t.<kalem>`; lib/devir/plan.mjs) — aynı vadeli faturanın / Borç Yaz'ın
     // şüpheli payı (`k` / `f`) karta hiç eşlenmez; K'de bağsız parayla kapanmış kart payı parçasız kalır (tutulmayan sayılmaz). Kimliksiz (`k`, eksiz 2.5.2) parça bugünkü gibi
     // carinin kalemidir. Yalnız kuyruğun girdisi — defter / satırlar değişmez.
-    const cardParts = new Map();
+    // 2.5.3 P345e (dar kontrol dk-p345d YÜKSEK-2; S-DKP345B-1 = A, F-4 = A "devirli = devirsiz"): parça kartın GÜNCEL taksitlerine eşlenir — devirsiz dosyada şüpheli kayıt kartın
+    // açık taksitlerini SIRAYLA (en eskiden) tutar; taksit devirden sonra küçültülür / bölünür / silinir / vadesi değişirse tutulan pay güncel taksitlere kayar. Önceden parça yalnız kendi
+    // taksitinin boş payına kadar eşleniyor, artanı hiçbir yere yazılmıyor, parçanın tamamı kartta gizlendiği için artan GÖRÜNMEZ oluyordu (Y3: 'Faturasız' 100 + 1–30 gün, kart 400 / 1.600).
+    // (a) önce kendi kalemine (taksit kimliği; bölünmemiş kalanda kart kimliği) boş payı kadar; (b) artan AYNI kartın boş paylarına EN YENİDEN geriye (K'de tutulan net pay en yenidir —
+    // hemen altındaki boş pay K'de şüpheliye alınmış paydır; en eski boş pay K'de bağsız parayla kapanmıştır — oraya yazılmaz); kalemin kartı güncel planda yoksa (taksit silinmiş)
+    // carinin boş payı olan TEK devir kartı; (c) tümüyle yerleşmeyen parça hiç eşlenmez — carinin kalemi olarak kalır (görünmez ya da iki kez sayılmaz). Yalnız kuyruğun girdisi.
+    const cardParts = [];
     for (const line of next) {
       const ref = DEVIR_DOUBTFUL_CARD.exec(String(line.id))?.[1];
       if (!ref || !(cents(line.debit) > 0)) continue;
-      if (!cardParts.has(ref)) cardParts.set(ref, []);
-      cardParts.get(ref).push({ id: line.id, left: cents(line.debit) });
+      cardParts.push({ id: line.id, ref, vade: String(line.dueDate || line.date || ""), left: cents(line.debit), rows: [] });
     }
-    if (cardParts.size) {
+    if (cardParts.length) {
+      const sorted = [...pieces].sort(order);
+      const free = new Map(sorted.map(piece => [piece, piece.amount - (piece.kept || 0)]));
+      const take = (part, piece) => {
+        const amount = Math.min(part.left, free.get(piece));
+        if (!(amount > 0)) return;
+        part.left -= amount;
+        free.set(piece, free.get(piece) - amount);
+        part.rows.push({ piece, minor: amount });
+      };
+      for (const part of cardParts) for (const piece of sorted) if ((piece.itemId || piece.planId) === part.ref) take(part, piece);
+      const cardOfRef = new Map();
+      for (const card of cardLines) {
+        cardOfRef.set(card.planId, card.planId);
+        for (const row of input.schedules?.get(card.planId) || []) if (row.id) cardOfRef.set(String(row.id), card.planId);
+      }
+      const spare = [...new Set(sorted.filter(piece => free.get(piece) > 0).map(piece => piece.planId))];
+      const cmpText = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
+      for (const part of [...cardParts].sort((x, y) => cmpText(y.vade, x.vade) || cmpText(y.id, x.id))) {
+        if (!(part.left > 0)) continue;
+        const planId = cardOfRef.get(part.ref) || (spare.length === 1 ? spare[0] : "");
+        if (!planId) continue;
+        for (const piece of [...sorted].reverse()) {
+          if (!(part.left > 0)) break;
+          if (piece.planId === planId) take(part, piece);
+        }
+      }
       const byCard = new Map();
-      for (const piece of [...pieces].sort(order).reverse()) {
-        let free = piece.amount - (piece.kept || 0);
-        for (const part of cardParts.get(piece.itemId || piece.planId) || []) {
-          if (!(free > 0)) break;
-          const take = Math.min(part.left, free);
-          if (!(take > 0)) continue;
-          part.left -= take;
-          free -= take;
-          if (!byCard.has(piece.planId)) byCard.set(piece.planId, []);
-          byCard.get(piece.planId).push({ key: `line:${part.id}`, itemId: piece.itemId, minor: take });
+      for (const part of cardParts) {
+        if (part.left > 0) {
+          for (const row of part.rows) free.set(row.piece, free.get(row.piece) + row.minor);
+          continue;
+        }
+        for (const row of part.rows) {
+          if (!byCard.has(row.piece.planId)) byCard.set(row.piece.planId, []);
+          byCard.get(row.piece.planId).push({ key: `line:${part.id}`, itemId: row.piece.itemId, minor: row.minor });
         }
       }
       for (const card of cardLines) if (byCard.has(card.planId)) card.devirParts = byCard.get(card.planId);
@@ -1089,7 +1118,13 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     const byItem = new Map(card.installments.filter(inst => inst.itemId).map(inst => [inst.itemId, inst]));
     // 2.5.3 P345c (S-DKP345B-1 = A; withDevir (2b)): devir kartının şüpheliye alınmış taksit payı devrin şüpheli kalem parçasındadır — yeni yılda karta gelen taksit tahsilatı (devir açılışı
     // değil) ÖNCE o parçayı kapatır ("Hangi Taksite" bağlıysa yalnız o taksitin parçasını), artanı bugünkü gibi kartın taksitlerine. Devirsiz dosyada devirParts yok — DEĞİŞMEZ.
-    const devirParts = (card.devirParts || []).map(row => ({ ...row, target: itemByKey.get(row.key) })).filter(row => row.target).sort((a, b) => s2(a.target, b.target));
+    // 2.5.3 P345e (YÜKSEK-2): bir parça birden çok taksite eşlenebilir — satırlar TAKSİTİN sırasıyla (devirsizde kart tahsilatı kartın açık taksitlerini en eskiden kapatır), eşitse parçanın
+    // sırasıyla. Satırın kullanımı (used) kartta kalır (card.devirRows) — görünüm taksit başına bundan okur (assemble).
+    const instPos = new Map(ordered.map((inst, index) => [inst, index]));
+    const restInst = ordered.find(inst => !inst.itemId);
+    const posOf = row => instPos.get(row.itemId ? byItem.get(row.itemId) : restInst) ?? ordered.length;
+    const devirParts = (card.devirParts || []).map(row => ({ ...row, target: itemByKey.get(row.key) })).filter(row => row.target).sort((a, b) => posOf(a) - posOf(b) || s2(a.target, b.target));
+    if (devirParts.length) card.devirRows = devirParts;
     const toParts = (p, budget, rows) => {
       if (!rows.length || !(budget > 0)) return 0;
       const payer = { key: `card-devir:${card.planId}:${p.line.id}`, lineId: `card:${card.planId}`, line: { id: p.line.id, date: p.line.date, label: p.line.label || "Taksit Tahsilatı", note: p.line.note || "", method: p.line.method || "" }, left: budget, closures: [], date: p.line.date };
@@ -1146,9 +1181,9 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     // açılışın kapattığı EN ESKİ taksit yeniden açılıyor, bağlı tahsilat taksitinde (ya da parçasında) kalıyordu (Y1 / Y9 / K1: hayalet 'Faturasız' + 1–30 gün, Tutar ≠ Ödenen + Kalan).
     // Bağlı payın taksitin kendi açık kalanını kapatan kısmı (targeted) geri alınır; şüpheli PARÇASINI kapatan kısmı (viaParts) parçada KALIR (şüpheli kaydın tahsilatı — defter ve
     // 128 aynı) ve taksitin o kadarı açılıştan AYRILIR (reserve: açılış o taksitin bu payını kapatmaz) — devirsizde iade bağlı tahsilatı geri alır, taksit yeniden açılır.
-    // Yalnız şüpheli parçası olan devir kartında; devirsiz dosyada ve parçasız kartta DEĞİŞMEZ.
+    // Yalnız devir kartında (açılışı ya da şüpheli parçası olan — M45: K'de cari tahsilatıyla kapanmış taksit açılışta, parça yok); devirsiz dosyada DEĞİŞMEZ.
     const reserve = new Map();
-    if (devirParts.length && targets.length) {
+    if (targets.length && (devirParts.length || card.payments.some(p => p.line.devirOpening))) {
       let neg = card.payments.reduce((sum, p) => sum + (p.line.devirOpening ? 0 : p.amount - (p.targeted || 0) - (p.viaParts || 0)), 0);
       if (neg < 0) {
         const pos = new Map(ordered.map((inst, index) => [inst, index]));
@@ -1167,6 +1202,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
             t.own.left += cut;
             t.p.targeted -= cut;
             neg += cut;
+            // Kilit duyarlı bağın bu geçişte yazdığı (lockTook) da geri alınır — yoksa açılışın taksiti kapatması bayat sınırla kesiliyordu (2.5.2 dosyası E3: 400 açık kalıyordu).
+            if (lockCaps?.has(`card:${card.planId}:${t.inst.key}:${t.p.line.id}`)) t.inst.lockTaken = Math.max(0, (t.inst.lockTaken || 0) - cut);
           }
           const held = Math.min((t.p.viaParts || 0) - (t.p.reserved || 0), -neg);
           if (held > 0) {
@@ -1760,27 +1797,59 @@ function assemble(input, side, net) {
     if (!card.devirParts?.length) continue;
     const map = installments.get(card.planId);
     if (!map) continue;
+    const minor = value => Math.round((Number(value) || 0) * 100);
+    // 2.5.3 P345e (dar kontrol dk-p345d YÜKSEK-2): parça birden çok taksite eşlenebilir (withDevir (2b)) — parçanın kapanışı satırlara bölünür: kartın tahsilatının kapattığı pay satırın
+    // kendi kullanımından (queueOnce card.devirRows — used), öbür kapanışlar (cari tahsilatı, iade vb.) taksitlerin sırasıyla en eskiden; şüpheli kısım da en eskiden (devirsizde şüpheli
+    // kayıt açık taksitleri en eskiden tutar). Önceden her satır parçanın TAMAMININ açığını ve şüphelisini alıyordu (tek satırda sonuç aynı).
+    const used = new Map((card.devirRows || []).map(row => [`${row.key}|${row.itemId}`, row.used || 0]));
+    const groups = new Map();
     for (const row of card.devirParts) {
       const piece = net.itemByKey.get(row.key);
       const slot = piece ? map.get(row.itemId || "rest") : null;
       if (!slot) continue;
-      const share = Math.min(row.minor, piece.amount);
-      const open = Math.min(piece.left, share);
-      const sum = list => Math.min(share - open, list.reduce((total, c) => total + c.amount, 0));
-      const paidBy = piece.closures.filter(c => !c.reverse && !c.payer?.due);
-      const collected = sum(paidBy.filter(c => !isReturnPayer(c.payer)));
-      const returned = sum(paidBy.filter(c => isReturnPayer(c.payer)));
-      const byAccount = sum(paidBy.filter(c => c.mode !== "linked"));
-      const minor = value => Math.round((Number(value) || 0) * 100);
-      slot.remaining = tl(minor(slot.remaining) + open);
-      slot.doubtful = tl(minor(slot.doubtful) + Math.min(open, held.get(piece.key) || 0));
-      slot.paid = tl(Math.max(0, minor(slot.paid) - open));
-      // 2.5.3 P345e (YÜKSEK-1): açılışın payı (share) taksitin kapanışından TOPLAMDA düşer — iade açılışın kapattığını azalttıysa parçaya gelen tahsilat o kadar geri alınmış sayılır
-      // (önceden fark sıfırda kesiliyor, iade kayboluyordu: Ödenen 400 ↔ devirsiz 0).
-      slot.collected = tl(Math.max(0, minor(slot.collected) - share + collected));
-      slot.returned = tl(minor(slot.returned) + returned);
-      slot.byAccount = tl(minor(slot.byAccount) + byAccount);
-      const view = open > 0 ? viewItems.find(item => item.key === piece.key) : null;
+      if (!groups.has(piece)) groups.set(piece, []);
+      groups.get(piece).push({ row, slot });
+    }
+    const cardKey = `card-devir:${card.planId}:`;
+    for (const [piece, list] of groups) {
+      list.sort((a, b) => (a.slot.vade < b.slot.vade ? -1 : a.slot.vade > b.slot.vade ? 1 : (a.slot.seq || 0) - (b.slot.seq || 0)));
+      const others = piece.closures.filter(c => !c.reverse && !String(c.payer?.key || "").startsWith(cardKey)).map(c => ({ c, left: c.amount }));
+      let heldLeft = held.get(piece.key) || 0;
+      let anyOpen = false;
+      let pieceLeft = piece.amount;
+      for (const { row, slot } of list) {
+        const share = Math.min(row.minor, pieceLeft);
+        pieceLeft -= share;
+        const own = Math.min(share, used.get(`${row.key}|${row.itemId}`) || 0);
+        let room = share - own;
+        let collected = own;
+        let returned = 0;
+        let byAccount = 0;
+        for (const other of others) {
+          if (!(room > 0)) break;
+          const amount = Math.min(other.left, room);
+          if (!(amount > 0)) continue;
+          other.left -= amount;
+          room -= amount;
+          if (other.c.payer?.due) continue;
+          if (isReturnPayer(other.c.payer)) returned += amount;
+          else collected += amount;
+          if (other.c.mode !== "linked") byAccount += amount;
+        }
+        const open = room;
+        const heldRow = Math.min(open, heldLeft);
+        heldLeft -= heldRow;
+        if (open > 0) anyOpen = true;
+        slot.remaining = tl(minor(slot.remaining) + open);
+        slot.doubtful = tl(minor(slot.doubtful) + heldRow);
+        slot.paid = tl(Math.max(0, minor(slot.paid) - open));
+        // 2.5.3 P345e (YÜKSEK-1): açılışın payı (share) taksitin kapanışından TOPLAMDA düşer — iade açılışın kapattığını azalttıysa parçaya gelen tahsilat o kadar geri alınmış sayılır
+        // (önceden fark sıfırda kesiliyor, iade kayboluyordu: Ödenen 400 ↔ devirsiz 0).
+        slot.collected = tl(Math.max(0, minor(slot.collected) - share + collected));
+        slot.returned = tl(minor(slot.returned) + returned);
+        slot.byAccount = tl(minor(slot.byAccount) + byAccount);
+      }
+      const view = anyOpen ? viewItems.find(item => item.key === piece.key) : null;
       if (view) view.devirCard = card.planId;
     }
   }
