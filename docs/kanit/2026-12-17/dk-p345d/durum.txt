@@ -1,0 +1,12 @@
+s1 yeni utc çıkış 0
+s1 yeni ist çıkış 0
+s1 eski utc çıkış 0
+s1 eski ist çıkış 0
+s5 yeni utc çıkış 0
+s5 yeni ist çıkış 0
+s5 eski utc çıkış 0
+s5 eski ist çıkış 0
+s6 yeni utc çıkış 0
+s6 yeni ist çıkış 0
+s6 eski utc çıkış 0
+s6 eski ist çıkış 0
