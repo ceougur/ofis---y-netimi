@@ -15,7 +15,8 @@ import { buildObligations } from "./obligation-queue.mjs";
 const cents = value => Math.round((Number(value) || 0) * 100);
 const columnOf = (store, table, column) => store.all(`PRAGMA table_info(${table})`).some(row => row.name === column);
 // 2.5.3 P4a: devrin şüpheli satırının KALEM payı parçası (lib/devir/plan.mjs DOUBTFUL_PIECE_LINE, ek `k`).
-const KALEM_PIECE = /^devir-\d{4}-supheli-[^:]+:\d+k$/;
+// 2.5.3 P345d: kart kaleminin payı ek `t.<kalem>` taşır (kalem payıdır).
+const KALEM_PIECE = /^devir-\d{4}-supheli-[^:]+:\d+(?:k|t\.[^:]+)$/;
 
 /**
  * 2.5.3 P4a (B 235 — S-BRLD-1 = A): borçlu (bakiyesi artı) carilerin AÇIK alıştan iade belgelerinin cari satırları → açık tutar (kuruş). Açık kısım programın tek borç sırasından (cari kartı,
@@ -99,11 +100,26 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
       if (skip?.has(row.id)) continue;
       if (returnOpen.has(row.id)) row.amount = returnOpen.get(row.id) / 100;
       if (names && hasDevirRows && KALEM_PIECE.test(row.id)) {
-        if (names.has(row.accountId)) pieceItems.push({ accountId: row.accountId, key: row.accountId, name: names.get(row.accountId), date: row.date, amount: row.amount, doubtfulPiece: true });
+        if (names.has(row.accountId)) pieceItems.push({ accountId: row.accountId, key: row.accountId, name: names.get(row.accountId), date: row.date, amount: row.amount, doubtfulPiece: true, lineId: row.id });
         continue;
       }
       if (!moves.has(row.accountId)) moves.set(row.accountId, []);
       moves.get(row.accountId).push(row);
+    }
+  }
+  // 2.5.3 P345d (dar kontrol dk-p345c YÜKSEK-2 (b); F-4 = A "devirli = devirsiz"): parça kalemi veri tabanı tutarıyla değil TEK BORÇ SIRASINDAKİ açık kalanıyla girer (kalan 0 ise kalem yok) —
+  // önceden tahsilatın kapattığı parça tam tutarıyla sayılıyor, fazlası "en eski kalemden" düşülüyordu (X2: 2. taksite bağlı 500 en eski parçadan düşüyordu). Kartın taksitine eşlenmiş
+  // parça (devirCard) kartın taksit kaleminde (yukarıdaki kalemler — plans openItems) — burada atlanır. Sıra yalnız parçası olan carilerde kurulur (ders 47; devirsiz dosyada parça yok).
+  if (pieceItems.length) {
+    const input = createObligationInput({ store });
+    const views = new Map();
+    for (const accountId of new Set(pieceItems.map(item => item.accountId))) {
+      for (const view of buildObligations(input.accountInput(accountId, day)).items) if (view.lineId) views.set(view.lineId, view);
+    }
+    for (let index = pieceItems.length - 1; index >= 0; index -= 1) {
+      const view = views.get(pieceItems[index].lineId);
+      if (!view || view.devirCard || !(view.remaining > 0.005)) pieceItems.splice(index, 1);
+      else pieceItems[index].amount = view.remaining;
     }
   }
   for (const item of pieceItems) {

@@ -524,7 +524,8 @@ export function journal(rows) {
     const id = `account:${row.id}`;
     if (row.devir === 1 && row.source !== "cheque" && (row.kind === "debt" || row.kind === "credit")) {
       // 2.5.3 P4a (S-BRLD-2 = A): satır kalemlere bölünmüş olabilir (kimlik eki `:<sıra><k|f>` — lib/devir/plan.mjs DOUBTFUL_PIECE_LINE); kayıt kimliği ekten önceki kısım. Her parça nete girmez.
-      const doubtfulOf = /^devir-\d{4}-supheli-([^:]+)(?::\d+[kf])?$/.exec(String(row.id));
+      // 2.5.3 P345d: kart kaleminin payı ek `:<sıra>t.<kalem>` (yalnız ek okunur — defter DEĞİŞMEZ).
+      const doubtfulOf = /^devir-\d{4}-supheli-([^:]+)(?::\d+(?:[kf]|t\.[^:]+))?$/.exec(String(row.id));
       if (doubtfulOf) {
         devirDoubtful.add(doubtfulOf[1]);
         continue;

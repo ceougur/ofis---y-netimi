@@ -235,7 +235,15 @@ const ITEM_LABELS = Object.freeze({ fatura: "", elle: "", karsiliksiz: "Karşıl
 // kimliği `devir-<yıl>-supheli-<kayıt>` + parça eki `:<sıra><k|f>` — k: kalem payı (fatura / taksit kartı / devrin fatura kalemi — devirsiz Alacak Yaşlandırma'da kalemin sütunlarında),
 // f: faturasız pay (Borç Yaz, karşılıksız evrak, cari kalemi — devirsizde 'Faturasız Alacak' sütununda) ya da kalemlere düşmeyen artık. Eksiz kimlik (2.5.2'nin tek satırı) faturasız okunur.
 // Kayıt kimliği ekten önceki kısımdır (lib/general-ledger.mjs, lib/obligation-input.mjs aynı kalıbı okur). Göç yok: ek kimlikte, gün satırın Vade Tarihi'nde (due_date).
-export const DOUBTFUL_PIECE_LINE = /^devir-\d{4}-supheli-[^:]+(?::\d+([kf]))?$/;
+// 2.5.3 P345d (dar kontrol dk-p345c YÜKSEK-1; S-DKP345B-1 = A, F-4 = A "devirli = devirsiz"): TAKSİT KARTININ kaleminin (taksit ya da taksitlere bölünmemiş kalan) payı ek `t.<kalem>`
+// taşır — kalem: taksitin kimliği (plan_items.id), bölünmemiş kalanda kartın kimliği. Yeni yılın borç sırası parçayı karta VADEYLE değil bu kimlikle eşler (lib/obligation-queue.mjs withDevir
+// (2b)); fatura / Borç Yaz payı (`k` / `f`) karta hiç eşlenmez. Kimlikte ':' olan (beklenmez) kalem `k` yazılır. Göç yok: P4a'nın `k` parçaları 2.5.3 öncesi yayımlanmadı; 2.5.2'nin eksiz satırı aynen.
+export const DOUBTFUL_PIECE_LINE = /^devir-\d{4}-supheli-[^:]+(?::\d+([kf]|t\.[^:]+))?$/;
+const cardRefOf = item => {
+  if (!item.planId || item.invoiceId) return "";
+  const ref = item.itemId || (item.kind === "plan-rest" ? item.planId : "");
+  return ref && !String(ref).includes(":") ? String(ref) : "";
+};
 /**
  * Bir carinin borç sırasındaki şüpheli payları (item.doubtful > 0), kalem sırasıyla: [{ gun, minor, kalem }]. gun: kalemin devirsiz yaşlandırmadaki günü — faturada vadesi; taksit kartında
  * taksitin vadesi; önceki devrin şüpheli parçasında ve fatura kaleminde (Vade Tarihi asıl gündür) vadesi; öbür faturasız harekette hareket günü (2.5.2 BM-KTB-R (a) kuralı AYNEN).
@@ -251,8 +259,10 @@ function doubtfulShares(items) {
     // Alacak Yaşlandırma taksiti vadesinden yaşlandırır) — önceden kartın KAYIT gününü (item.date) alıyor, aynı günlü paylar tek parçada birleşiyordu (devirli ≠ devirsiz).
     const kalemli = Boolean(item.invoiceId || item.planId || invoiceItem);
     const gun = kalemli || piece ? item.vade || item.date : item.date;
-    const kalem = piece ? piece[1] === "k" : kalemli;
-    out.push({ gun: gun || "", minor, kalem });
+    const kalem = piece ? piece[1] !== "f" : kalemli;
+    // 2.5.3 P345d: kartın kalemi (ya da önceki devrin kart parçası `t.<kalem>`) kimliğini taşır — parça ayrı yazılır, karta kimlikle eşlenir.
+    const card = piece ? (String(piece[1]).startsWith("t.") ? String(piece[1]).slice(2) : "") : cardRefOf(item);
+    out.push({ gun: gun || "", minor, kalem, card });
   }
   // Sıra: gün ↑ (eşitse borç sırasının kendi sırası — dizi sırası; ders 31).
   return out.map((share, index) => ({ share, index })).sort((a, b) => cmp(a.share.gun, b.share.gun) || a.index - b.index).map(({ share }) => share);
@@ -261,21 +271,21 @@ function doubtfulShares(items) {
 function doubtfulPieces(kimlik, remainingMinor, queue, oldest) {
   const pieces = [];
   let rest = Math.max(0, Number(remainingMinor) || 0);
-  const push = (gun, minor, kalem) => {
+  const push = (gun, minor, kalem, card = "") => {
     const last = pieces[pieces.length - 1];
-    if (last && last.vade === gun && last.kalem === kalem) last.minor += minor;
-    else pieces.push({ vade: gun, minor, kalem });
+    if (last && last.vade === gun && last.kalem === kalem && (last.card || "") === card) last.minor += minor;
+    else pieces.push({ vade: gun, minor, kalem, card });
   };
   while (rest > 0 && queue.length) {
     const head = queue[0];
     const take = Math.min(head.minor, rest);
-    push(head.gun, take, head.kalem);
+    push(head.gun, take, head.kalem, head.card || "");
     head.minor -= take;
     rest -= take;
     if (!(head.minor > 0)) queue.shift();
   }
   if (rest > 0) push(oldest, rest, false);
-  return pieces.map((piece, index) => ({ kimlik: `${kimlik}:${index + 1}${piece.kalem ? "k" : "f"}`, vade: piece.vade, minor: piece.minor, kalem: piece.kalem }));
+  return pieces.map((piece, index) => ({ kimlik: `${kimlik}:${index + 1}${piece.card ? `t.${piece.card}` : piece.kalem ? "k" : "f"}`, vade: piece.vade, minor: piece.minor, kalem: piece.kalem }));
 }
 
 // 2.5.2 KTA-IADE (c) — D4a TUR 14 İş 3 (BAŞ MİMAR NETLEŞTİRMESİ (1)): K'de açık İADE BELGESİNİN cari satırı (tek borç sırasında ödeme rolünde vadesiz kalem — 'diger' sınıfı) belge
