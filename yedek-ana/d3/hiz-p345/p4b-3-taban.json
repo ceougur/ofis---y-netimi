@@ -1,0 +1,473 @@
+{
+ "kod": "/root/destek-ortam/ana-yk/hiz-p345/kod-taban",
+ "yukBasta": "0.96 1.20 1.10",
+ "olcum": {
+  "acilisDevirsiz": {
+   "ms": [
+    66307
+   ],
+   "medyan": 66307,
+   "donguEnCok": 46
+  },
+  "devirsiz-acikFaturalar": {
+   "status": 200,
+   "ms": [
+    1476,
+    609,
+    581
+   ],
+   "ilk": 1476,
+   "medyan": 609,
+   "donguEnCok": 1471,
+   "ozet": "5674d7eaa0681054",
+   "satir": 200,
+   "url": "/api/workspace/report-center/acik-faturalar"
+  },
+  "devirsiz-stokOzetBuYil": {
+   "status": 200,
+   "ms": [
+    280,
+    249,
+    246
+   ],
+   "ilk": 280,
+   "medyan": 249,
+   "donguEnCok": 0,
+   "ozet": "b32ea2b829b60418",
+   "satir": 200,
+   "url": "/api/workspace/report-center/stok-ozet?preset=thisYear"
+  },
+  "devirsiz-stokOzet2026": {
+   "status": 200,
+   "ms": [
+    263,
+    247,
+    245
+   ],
+   "ilk": 263,
+   "medyan": 247,
+   "donguEnCok": 244,
+   "ozet": "5e70569876488e6e",
+   "satir": 200,
+   "url": "/api/workspace/report-center/stok-ozet?from=2026-01-01&to=2026-12-31"
+  },
+  "devirsiz-stokOzetTum": {
+   "status": 200,
+   "ms": [
+    260,
+    257,
+    264
+   ],
+   "ilk": 260,
+   "medyan": 260,
+   "donguEnCok": 259,
+   "ozet": "01801eac577aaa00",
+   "satir": 200,
+   "url": "/api/workspace/report-center/stok-ozet?preset=all"
+  },
+  "devirsiz-stokDegerleme": {
+   "status": 200,
+   "ms": [
+    551,
+    5,
+    4
+   ],
+   "ilk": 551,
+   "medyan": 5,
+   "donguEnCok": 8,
+   "ozet": "1e455d81596f5492",
+   "satir": null,
+   "url": "/api/workspace/financial-statements/stock-valuation"
+  },
+  "devirsiz-gelirTablosu": {
+   "status": 200,
+   "ms": [
+    2245,
+    2,
+    1
+   ],
+   "ilk": 2245,
+   "medyan": 2,
+   "donguEnCok": 14,
+   "ozet": "21017b5d5d24af5c",
+   "satir": 10,
+   "url": "/api/workspace/financial-statements/income-statement?from=2027-01-01&to=2027-01-10"
+  },
+  "devirsiz-bilanco": {
+   "status": 200,
+   "ms": [
+    3595,
+    3,
+    3
+   ],
+   "ilk": 3595,
+   "medyan": 3,
+   "donguEnCok": 8,
+   "ozet": "84af95b57513961b",
+   "satir": null,
+   "url": "/api/workspace/financial-statements/balance-sheet?date=2027-01-10"
+  },
+  "devirsiz-nakitAkisi": {
+   "status": 200,
+   "ms": [
+    3737,
+    3339,
+    3068
+   ],
+   "ilk": 3737,
+   "medyan": 3339,
+   "donguEnCok": 3636,
+   "ozet": "32f664e7d62190a7",
+   "satir": 189,
+   "url": "/api/workspace/overview/nakit-akisi?preset=next30&overdue=1"
+  },
+  "devirsiz-cariListesi": {
+   "status": 200,
+   "ms": [
+    548,
+    529,
+    533
+   ],
+   "ilk": 548,
+   "medyan": 533,
+   "donguEnCok": 542,
+   "ozet": "983a0e03365fad68",
+   "satir": null,
+   "url": "/api/workspace/accounts"
+  },
+  "devirsiz-alacakYaslandirma": {
+   "status": 200,
+   "ms": [
+    1612,
+    1415,
+    1425
+   ],
+   "ilk": 1612,
+   "medyan": 1425,
+   "donguEnCok": 1612,
+   "ozet": "6b2c7053cbde6396",
+   "satir": 200,
+   "url": "/api/workspace/report-center/alacak-yaslandirma"
+  },
+  "devirsiz-takvim": {
+   "status": 200,
+   "ms": [
+    1499,
+    250,
+    214
+   ],
+   "ilk": 1499,
+   "medyan": 250,
+   "donguEnCok": 125,
+   "ozet": "85b289f8c012e57e",
+   "satir": 37488,
+   "url": "/api/workspace/dues"
+  },
+  "devirsiz-cariKartiBuyuk": {
+   "status": 200,
+   "ms": [
+    130,
+    125,
+    112
+   ],
+   "ilk": 130,
+   "medyan": 125,
+   "donguEnCok": 124,
+   "ozet": "824dcc8a4e93a23e",
+   "satir": null,
+   "url": "/api/workspace/accounts/account-7377c48f-b750-41f3-a39e-61a732935357"
+  },
+  "onIzleme1": {
+   "ms": [
+    14296
+   ],
+   "donguEnCok": 93,
+   "state": "done",
+   "durdurur": []
+  },
+  "kuruKosu": {
+   "ms": [
+    45522
+   ],
+   "donguEnCok": 660,
+   "state": "done",
+   "kirmizi": []
+  },
+  "onIzleme2": {
+   "ms": [
+    15683
+   ],
+   "donguEnCok": 88,
+   "state": "done",
+   "durdurur": []
+  },
+  "onIzlemeDevirRaporuPdf": {
+   "status": 200,
+   "ms": [
+    1721,
+    1603,
+    1587
+   ],
+   "ilk": 1721,
+   "medyan": 1603,
+   "donguEnCok": 1702,
+   "ozet": "200:2627243 bayt",
+   "satir": null,
+   "url": "/api/admin/devir/preview/onizleme-2de8ebf4-005f-4932-8091-f11293d28e5e/report.pdf"
+  },
+  "onIzlemeDevirRaporuXlsx": {
+   "status": 200,
+   "ms": [
+    218,
+    221,
+    216
+   ],
+   "ilk": 218,
+   "medyan": 218,
+   "donguEnCok": 0,
+   "ozet": "200:439481 bayt",
+   "satir": null,
+   "url": "/api/admin/devir/preview/onizleme-2de8ebf4-005f-4932-8091-f11293d28e5e/report.xlsx"
+  },
+  "takas": {
+   "ms": [
+    45507
+   ],
+   "donguEnCok": 525,
+   "state": "done",
+   "nedenler": null
+  },
+  "acilisDevirli": {
+   "ms": [
+    5165
+   ],
+   "medyan": 5165,
+   "donguEnCok": 39
+  },
+  "devirli-acikFaturalar": {
+   "status": 200,
+   "ms": [
+    307,
+    95,
+    82
+   ],
+   "ilk": 307,
+   "medyan": 95,
+   "donguEnCok": 306,
+   "ozet": "2984123cbc3dd0e1",
+   "satir": 200,
+   "url": "/api/workspace/report-center/acik-faturalar"
+  },
+  "devirli-stokOzetBuYil": {
+   "status": 200,
+   "ms": [
+    17,
+    18,
+    16
+   ],
+   "ilk": 17,
+   "medyan": 17,
+   "donguEnCok": 0,
+   "ozet": "b32ea2b829b60418",
+   "satir": 200,
+   "url": "/api/workspace/report-center/stok-ozet?preset=thisYear"
+  },
+  "devirli-stokOzet2026": {
+   "status": 200,
+   "ms": [
+    12,
+    12,
+    14
+   ],
+   "ilk": 12,
+   "medyan": 12,
+   "donguEnCok": 0,
+   "ozet": "3d789dcbaf7373ca",
+   "satir": 0,
+   "url": "/api/workspace/report-center/stok-ozet?from=2026-01-01&to=2026-12-31"
+  },
+  "devirli-stokOzetTum": {
+   "status": 200,
+   "ms": [
+    14,
+    15,
+    17
+   ],
+   "ilk": 14,
+   "medyan": 15,
+   "donguEnCok": 0,
+   "ozet": "45edae50799ef0e9",
+   "satir": 200,
+   "url": "/api/workspace/report-center/stok-ozet?preset=all"
+  },
+  "devirli-stokDegerleme": {
+   "status": 200,
+   "ms": [
+    176,
+    6,
+    4
+   ],
+   "ilk": 176,
+   "medyan": 6,
+   "donguEnCok": 6,
+   "ozet": "d7c02fafdf7627a3",
+   "satir": null,
+   "url": "/api/workspace/financial-statements/stock-valuation"
+  },
+  "devirli-gelirTablosu": {
+   "status": 200,
+   "ms": [
+    708,
+    2,
+    1
+   ],
+   "ilk": 708,
+   "medyan": 2,
+   "donguEnCok": 6,
+   "ozet": "26637fa60a403923",
+   "satir": 10,
+   "url": "/api/workspace/financial-statements/income-statement?from=2027-01-01&to=2027-01-10"
+  },
+  "devirli-bilanco": {
+   "status": 200,
+   "ms": [
+    1176,
+    3,
+    5
+   ],
+   "ilk": 1176,
+   "medyan": 5,
+   "donguEnCok": 9,
+   "ozet": "0ff26fd03f45f8bf",
+   "satir": null,
+   "url": "/api/workspace/financial-statements/balance-sheet?date=2027-01-10"
+  },
+  "devirli-nakitAkisi": {
+   "status": 200,
+   "ms": [
+    1756,
+    1670,
+    1809
+   ],
+   "ilk": 1756,
+   "medyan": 1756,
+   "donguEnCok": 1663,
+   "ozet": "234103c71e24c48f",
+   "satir": 189,
+   "url": "/api/workspace/overview/nakit-akisi?preset=next30&overdue=1"
+  },
+  "devirli-cariListesi": {
+   "status": 200,
+   "ms": [
+    603,
+    425,
+    405
+   ],
+   "ilk": 603,
+   "medyan": 425,
+   "donguEnCok": 597,
+   "ozet": "28e6cd41075b277e",
+   "satir": null,
+   "url": "/api/workspace/accounts"
+  },
+  "devirli-alacakYaslandirma": {
+   "status": 200,
+   "ms": [
+    920,
+    928,
+    919
+   ],
+   "ilk": 920,
+   "medyan": 920,
+   "donguEnCok": 917,
+   "ozet": "6b2c7053cbde6396",
+   "satir": 200,
+   "url": "/api/workspace/report-center/alacak-yaslandirma"
+  },
+  "devirli-takvim": {
+   "status": 200,
+   "ms": [
+    1018,
+    156,
+    194
+   ],
+   "ilk": 1018,
+   "medyan": 194,
+   "donguEnCok": 48,
+   "ozet": "36b1f788a8b421ef",
+   "satir": 37170,
+   "url": "/api/workspace/dues"
+  },
+  "devirli-cariKartiBuyuk": {
+   "status": 200,
+   "ms": [
+    53,
+    14,
+    13
+   ],
+   "ilk": 53,
+   "medyan": 14,
+   "donguEnCok": 52,
+   "ozet": "26f5fe32eecb041e",
+   "satir": null,
+   "url": "/api/workspace/accounts/account-7377c48f-b750-41f3-a39e-61a732935357"
+  },
+  "devirli-kaliciDevirRaporu": {
+   "status": 200,
+   "ms": [
+    51,
+    45,
+    46
+   ],
+   "ilk": 51,
+   "medyan": 46,
+   "donguEnCok": 34,
+   "ozet": "2dacd99892fbde99",
+   "satir": null,
+   "url": "/api/admin/devir/rapor?company=sirket-001&year=2026"
+  },
+  "devirli-kaliciDevirRaporuPdf": {
+   "status": 200,
+   "ms": [
+    1437,
+    1372,
+    1372
+   ],
+   "ilk": 1437,
+   "medyan": 1372,
+   "donguEnCok": 1434,
+   "ozet": "200:3110226 bayt",
+   "satir": null,
+   "url": "/api/admin/devir/rapor.pdf?company=sirket-001&year=2026"
+  },
+  "devirli-kaliciDevirRaporuXlsx": {
+   "status": 200,
+   "ms": [
+    228,
+    220,
+    224
+   ],
+   "ilk": 228,
+   "medyan": 224,
+   "donguEnCok": 0,
+   "ozet": "200:446036 bayt",
+   "satir": null,
+   "url": "/api/admin/devir/rapor.xlsx?company=sirket-001&year=2026"
+  }
+ },
+ "devirsizCariler": {
+  "big": "account-7377c48f-b750-41f3-a39e-61a732935357",
+  "zero": []
+ },
+ "taslak": {
+  "sayi": 954,
+  "basarisiz": 0
+ },
+ "mahsup": 51,
+ "devirliCariler": {
+  "big": "account-7377c48f-b750-41f3-a39e-61a732935357",
+  "zero": []
+ },
+ "yukSonda": "1.54 1.28 1.15",
+ "gecerli": "evet"
+}

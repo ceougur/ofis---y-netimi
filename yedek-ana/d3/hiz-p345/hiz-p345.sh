@@ -45,6 +45,8 @@ for is in "$@"; do tur=${is%%:*}; r=${is#*:}; i=${r%%:*}; ad=${r#*:}; [ "$ad" = 
   echo "=== $tur $i $ad · $(date -u +%H:%M:%S) · başta yük $onc · $gec" >> "$OUT"
   if [ "$tur" = k8 ]; then
     ( cd "$R" && timeout -k 5 2400 node --disable-warning=ExperimentalWarning "$S/olc-k8.mjs" "$R" "$B/veri" "$S/k8-$i-$ad.json" "$N" ) > "$S/k8-$i-$ad.log" 2>&1
+  elif [ "$tur" = yas ]; then
+    ( cd "$R" && timeout -k 5 1200 node --disable-warning=ExperimentalWarning "$S/olc-yas.mjs" "$R" "$B/veri" "$S/yas-$i-$ad.json" ) > "$S/yas-$i-$ad.log" 2>&1
   else
     ( cd "$R" && timeout -k 5 1800 node --disable-warning=ExperimentalWarning "$S/olc-p345.mjs" "$R" "$B/veri" "$S/p4b-$i-$ad.json" ) > "$S/p4b-$i-$ad.log" 2>&1
   fi

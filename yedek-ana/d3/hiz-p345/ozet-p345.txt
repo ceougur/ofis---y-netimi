@@ -1,0 +1,50 @@
+== k8: taban 2 koşu, yeni 2 koşu
+acilisBos                                 64189.1    60905.0   0.95 İÇİNDE
+iadeYaz                                     154.7      157.9   1.02 İÇİNDE
+kilitIleri                                 5004.6     5006.2   1.00 İÇİNDE
+kilitKaldir                               27232.0    27519.2   1.01 İÇİNDE
+kilitYenidenKoy                           25652.3    25573.0   1.00 İÇİNDE
+kartGorunumu                                 38.2       36.4   0.95 İÇİNDE
+kartListesi                                1358.7     1326.8   0.98 İÇİNDE
+cariKarti                                    67.9       66.2   0.97 İÇİNDE
+kilitliTaksitTahsilati                     1027.3     1002.8   0.98 İÇİNDE
+acilisIsaretli                            21361.2    21980.0   1.03 İÇİNDE
+kartGorunumuAcilisSonrasi                    89.4       93.7   1.05 İÇİNDE
+-- k8: bütçe dışı 0
+== p4b: taban 2 koşu, yeni 2 koşu
+acilisDevirsiz                            66472.0    68492.0   1.03 İÇİNDE · özet AYNI (beklenen AYNI)
+devirsiz-acikFaturalar                      617.0      609.0   0.99 İÇİNDE · özet AYNI (beklenen AYNI)
+devirsiz-stokOzetBuYil                      259.0      282.5   1.09 İÇİNDE · özet AYNI (beklenen AYNI)
+devirsiz-stokOzet2026                       255.5      270.5   1.06 İÇİNDE · özet AYNI (beklenen AYNI)
+devirsiz-stokOzetTum                        264.5      270.0   1.02 İÇİNDE · özet AYNI (beklenen AYNI)
+devirsiz-stokDegerleme                        5.5        7.0   1.27 İÇİNDE · özet AYNI (beklenen AYNI)
+devirsiz-gelirTablosu                         2.5        4.0   1.60 İÇİNDE · özet AYNI (beklenen AYNI)
+devirsiz-bilanco                              3.0        3.5   1.17 İÇİNDE · özet AYNI (beklenen AYNI)
+devirsiz-nakitAkisi                        3370.5     3530.0   1.05 İÇİNDE · özet AYNI (beklenen AYNI)
+devirsiz-cariListesi                        520.0      552.5   1.06 İÇİNDE · özet AYNI (beklenen AYNI)
+devirsiz-alacakYaslandirma                 1437.0     1619.0   1.13 AŞTI (tek sırada) · özet AYNI (beklenen AYNI)
+devirsiz-takvim                             243.0      234.0   0.96 İÇİNDE · özet AYNI (beklenen AYNI)
+devirsiz-cariKartiBuyuk                     121.5      115.5   0.95 İÇİNDE · özet AYNI (beklenen AYNI)
+onIzleme1                                 14129.5    14875.0   1.05 İÇİNDE · özet AYNI (beklenen AYNI)
+kuruKosu                                  45494.5    46419.5   1.02 İÇİNDE · özet AYNI (beklenen AYNI)
+onIzleme2                                 14984.0    14796.0   0.99 İÇİNDE · özet AYNI (beklenen AYNI)
+onIzlemeDevirRaporuPdf                     1635.0     1627.0   1.00 İÇİNDE · özet AYNI (beklenen AYNI)
+onIzlemeDevirRaporuXlsx                     222.0      224.0   1.01 İÇİNDE · özet AYNI (beklenen AYNI)
+takas                                     45672.0    46500.0   1.02 İÇİNDE · özet AYNI (beklenen AYNI)
+acilisDevirli                              5197.5     5276.0   1.02 İÇİNDE · özet AYNI (beklenen AYNI)
+devirli-acikFaturalar                        91.0       90.5   0.99 İÇİNDE · özet AYNI (beklenen AYNI)
+devirli-stokOzetBuYil                        16.5       15.5   0.94 İÇİNDE · özet AYNI (beklenen AYNI)
+devirli-stokOzet2026                         11.5       11.0   0.96 İÇİNDE · özet AYNI (beklenen AYNI)
+devirli-stokOzetTum                          15.0       14.0   0.93 İÇİNDE · özet AYNI (beklenen AYNI)
+devirli-stokDegerleme                         5.5        4.5   0.82 İÇİNDE · özet AYNI (beklenen AYNI)
+devirli-gelirTablosu                          2.0        1.5   0.75 İÇİNDE · özet AYNI (beklenen AYNI)
+devirli-bilanco                               4.0        3.0   0.75 İÇİNDE · özet AYNI (beklenen AYNI)
+devirli-nakitAkisi                         1757.5     1724.5   0.98 İÇİNDE · özet AYNI (beklenen FARKLI OLABİLİR)
+devirli-cariListesi                         420.0      420.0   1.00 İÇİNDE · özet AYNI (beklenen FARKLI OLABİLİR)
+devirli-alacakYaslandirma                   921.0      954.0   1.04 İÇİNDE · özet AYNI (beklenen FARKLI OLABİLİR)
+devirli-takvim                              212.0      236.5   1.12 İÇİNDE · özet AYNI (beklenen FARKLI OLABİLİR)
+devirli-cariKartiBuyuk                       15.0       14.0   0.93 İÇİNDE · özet AYNI (beklenen FARKLI OLABİLİR)
+devirli-kaliciDevirRaporu                    50.0       49.5   0.99 İÇİNDE · özet FARKLI (beklenen FARKLI OLABİLİR)
+devirli-kaliciDevirRaporuPdf               1420.0     1397.5   0.98 İÇİNDE · özet AYNI (beklenen FARKLI OLABİLİR)
+devirli-kaliciDevirRaporuXlsx               234.5      231.5   0.99 İÇİNDE · özet AYNI (beklenen FARKLI OLABİLİR)
+-- p4b: bütçe dışı 1

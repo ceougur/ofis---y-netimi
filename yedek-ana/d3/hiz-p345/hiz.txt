@@ -1,0 +1,27 @@
+HIZ P345 · taban 4b225c04b · yeni ef3c373cc · N 200 · k8:1:taban k8:2:yeni k8:3:yeni k8:4:taban p4b:1:yeni p4b:2:taban p4b:3:taban p4b:4:yeni · 21:23:44 · bellek boş 15 GB · disk boş 18G
+özel kilit alındı 21:23:44 · bekleme 0 sn · yük 0.50 0.11 0.04
+=== k8 1 taban · 21:23:49 · başta yük 0.54 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · iade kabul 200/200 · işaretli 2532 · geçerli evet · yük başta 0.54 0.13 0.04 · sonda 1.09 0.77 0.36 · sonda yük 1.09 0.77 0.36
+  dış süreçler (işlemci > %5, ölçüm dışı): 
+=== k8 2 yeni · 21:29:35 · başta yük 0.85 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · iade kabul 200/200 · işaretli 2532 · geçerli evet · yük başta 0.85 0.73 0.36 · sonda 1.26 1.07 0.63 · sonda yük 1.26 1.07 0.63
+  dış süreçler (işlemci > %5, ölçüm dışı): 
+=== k8 3 yeni · 21:35:27 · başta yük 0.98 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · iade kabul 200/200 · işaretli 2532 · geçerli evet · yük başta 0.98 1.02 0.62 · sonda 1.12 1.08 0.79 · sonda yük 1.12 1.08 0.79
+  dış süreçler (işlemci > %5, ölçüm dışı): 
+=== k8 4 taban · 21:41:27 · başta yük 0.87 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · iade kabul 200/200 · işaretli 2532 · geçerli evet · yük başta 0.87 1.03 0.78 · sonda 1.59 1.30 0.98 · sonda yük 1.59 1.30 0.98
+  dış süreçler (işlemci > %5, ölçüm dışı): 
+=== p4b 1 yeni · 21:47:53 · başta yük 0.96 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · geçerli evet · yük başta 0.96 1.17 0.95 · sonda 1.18 1.20 1.06 · sonda yük 1.18 1.20 1.06
+  dış süreçler (işlemci > %5, ölçüm dışı): 
+=== p4b 2 taban · 21:56:25 · başta yük 0.92 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · geçerli evet · yük başta 0.92 1.14 1.04 · sonda 2.03 1.40 1.16 · sonda yük 2.03 1.40 1.16
+  dış süreçler (işlemci > %5, ölçüm dışı): 
+=== p4b 3 taban · 22:05:15 · başta yük 0.96 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · geçerli evet · yük başta 0.96 1.20 1.10 · sonda 1.54 1.28 1.15 · sonda yük 1.54 1.28 1.15
+  dış süreçler (işlemci > %5, ölçüm dışı): 
+=== p4b 4 yeni · 22:13:54 · başta yük 0.93 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · geçerli evet · yük başta 0.93 1.15 1.11 · sonda 1.37 1.27 1.17 · sonda yük 1.37 1.27 1.17
+  dış süreçler (işlemci > %5, ölçüm dışı): 
+bitti 22:21:57
