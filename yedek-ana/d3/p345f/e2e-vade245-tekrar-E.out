@@ -1,0 +1,62 @@
+
+■ V1 Borç Yaz: tutar insan hızında + Tab, Vade Tarihi → due_date; Hareketler'de Vade ve Kalan
+  ✓ Borç Yaz formunda Vade Tarihi ve Beklenen Ödeme Tarihi alanları
+  ✓ alan adları yazım düzeninde: Tarih | Tarih | Vade Tarihiİsteğe bağlı. Kalan tutar bu tarihte Tahsilat Takvimi'nde ve zilde görünür. | Vade Tarihi | Beklenen Ödeme Tarihiİsteğe bağlı (ödeme 
+  ✗ Vade Tarihi klavyeyle yazıldı
+  ✗ veri tabanı: []
+  ✗ Hareketler'de: “”
+
+■ V2 Tahsilat Takvimi şeridinde ve zilde kalem (Tahsil Edilecek Borç, Kalan)
+  ✗ şeritte: []
+  ✗ takvim kalemi: undefined
+  ✗ zilde: []
+
+■ V3 Düzelt → Beklenen Ödeme Tarihi: kalem o güne kayar, "(Ödeme Sözü)"
+  ✗ adım yarıda kaldı: page.click: Timeout 15000ms exceeded.
+
+■ V4 + Tahsilat (kısmi): kalem tutarı küçülür; Hareketler'de Kalan
+  ✗ bilgi notu: “”
+  ✓ tahsilat 500, tarih alanı yok: [{"amount":500,"dueDate":""}]
+  ✗ Hareketler'de: “”
+  ✗ şeritte 750,00: []
+  ✗ takvim kalemi 750 (kısmen): undefined
+
+■ V5 yalnız Vade Tarihi yazılmış Borç Yaz formu Esc'te sorar; hiçbir şey yazılmaz
+  ✗ Vade Tarihi klavyeyle yazıldı: 52026-02-10
+  ✓ Kaydedilmemiş Değişiklik soruldu (Kaydetmeden Kapat ile kapandı)
+  ✓ hiçbir satır yazılmadı (1 → 1)
+
+■ V6 Vade Tarihi kaydın tarihinden önce: form açık kalır, ileti görünür, hiçbir şey yazılmaz
+  ✗ kaydın tarihinden önceki gün klavyeyle yazıldı
+  ✗ form açık kaldı
+  ✗ ileti: “Yönetici parolanızı unutursanız programa kurtarma anahtarıyla girersiniz. Henüz oluşturmadınız.Oluştur× | Borç Yaz kaydedildi. Bakiye ₺200,00 Alacaklı.×”
+  ✗ hiçbir satır yazılmadı (1 → 2)
+
+■ V7 Yeni Cari: Açılış Bakiyesi + Vade Tarihi → açılış satırında due_date; şeritte kalem; Düzenle'de dolu
+  ✓ Yeni Cari'de açılışın Vade Tarihi ve Beklenen Ödeme Tarihi
+  ✗ açılışın Vade Tarihi klavyeyle yazıldı
+  ✗ açılış satırı: []
+  ✗ şeritte: []
+  ✗ adım yarıda kaldı: Cannot read properties of undefined (reading 'id')
+
+■ V8 Raporlar → Nakit Akış: carinin vadeli borçları kendi gününde (Cari (vadeli)), takvimdeki tutarla; faturasız alacak olarak ikinci kez yok
+  ✓ takvimde gecikmiş kalem: {"state":"overdue","amount":300}
+  ✗ Vade Müşteri: 21.10.2026 · Tahsil Edilecek Borç (Ödeme Sözü) · 750,00 satırı: []
+  ✗ Vade Açılış Firması: 22.10.2026 · Tahsil Edilecek Borç · 4.000,00 satırı: []
+  ✗ ekrandaki cari satırları = takvim kalemleri (gün, kişi, tutar): takvim []
+  ✓ aynı borç faturasız alacak / gecikmiş olarak ikinci kez yok: [] Vadesi geçmiş, kapanmamış: ₺300,00 alacak · ₺0,00 ödeme (1 kalem) — tahmine dahil değil17.10.2026Cari (vadeli)Tahsil Edilecek BorçVade Gecikmiş Müşteri₺300,00
+  ✓ gecikmiş cari kalemi "Vadesi geçmiş, kapanmamış" bölümünde: ["17.10.2026","Cari (vadeli)","Tahsil Edilecek BorçVade Gecikmiş Müşteri","₺300,00",""]
+  ✓ gecikmiş borç faturasız alacak olarak ikinci kez yok
+  ✓ ipucu kaynakları sayar: “Kaynaklar: açık taksitler, vadeli faturalar, carideki vadeli borç ve alacaklar (Beklenen Ödeme Tarihi varsa o gün), faturasız cari alacağı, portföydeki ve ödenecek çek/senet, planlı banka işlemleri, K”
+  ✗ adım yarıda kaldı: page.waitForSelector: Timeout 15000ms exceeded.
+
+■ V9 Ç5-B: gecikmiş borç bütün ekranlarda aynı (cari kartı = cari listesi = Vade Takip = API)
+  ✓ API cari kartı: gecikmiş 300, 1 kalem (300, 1)
+  ✓ API cari listesi (Gecikmiş Borcu Olanlar): aynı cari 300
+  ✓ Vade Takip (vadesi geçmiş) aynı cari 300 (300)
+  ✓ ekranda cari kartı: “₺300,00Gecikmiş Borç · 1 kalem”
+  ✓ ekranda cari listesi (Gecikmiş Borcu Olanlar): “2Vade Gecikmiş Müşteri Grupsuz · 0532 245 00 09₺300,00₺0,00₺300,00BorçluGecikmiş ₺300,00—”
+  ✓ ekrandaki satır sayısı = API (1 / 1)
+  ✓ sayfa hatası yok
+
+18 geçti, 24 kaldı
