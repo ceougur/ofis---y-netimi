@@ -83,4 +83,4 @@ SÜREN KOŞU: yok (bütün koşular bitti; çıkış kodları `docs/kanit/2026-1
 CLAUDE.md (oturum yüklemesi), docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md, docs/devir/2.5.3-DEVAM/dk-p345f-istem.txt, docs/devir/2.5.3-DEVAM/dk-p345f-girdi.md, `git diff t253-p345e..t253-p345f` (program + test), `git diff t253-p345d..t253-p345f -- server client`, server/lib/obligation-queue.mjs (withDevir, queueOnce'un ilgili bölümleri, itemByKey), server/routes/plans.mjs (liste ucu 633–639), server/lib/mobile.mjs (uç eşlemesi 80–100), test/devir-p345e-matris-253.test.mjs (fark bölümleri), dk-p345e betikleri `git show 6fa9ebcca:docs/kanit/2026-12-17/dk-p345e/{n-matris.mjs,v252a.mjs,v252b.mjs,kos.sh}`, test/fixtures içe aktarımları (yalnız dışa aktarılan adlar), `git grep` çıktıları.
 
 ## Yedek dalı
-(son satır aşağıda güncellenir)
+`git ls-remote origin claude/ajan-253-dk-p345f` → e0913e4c0 (rapor + betikler + ham çıktılar); bu satırın commit'i de aynı dala gönderildi.
