@@ -1,0 +1,405 @@
+{
+ "root": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a30d4c35e70a90650",
+ "tz": "UTC",
+ "parca": [],
+ "log": {
+  "devirsiz": {
+   "N53": [
+    [
+     "bağlı 2. taksit 300",
+     200,
+     ""
+    ],
+    [
+     "iade 300",
+     200,
+     ""
+    ]
+   ]
+  },
+  "devirli": {
+   "N53": [
+    [
+     "bağlı 2. taksit 300",
+     200,
+     ""
+    ],
+    [
+     "iade 300",
+     200,
+     ""
+    ]
+   ]
+  }
+ },
+ "fark27": {
+  "N53": {
+   "dilim": {
+    "devirsiz": [
+     700,
+     0,
+     800,
+     0,
+     0,
+     0,
+     0,
+     1500
+    ],
+    "devirli": [
+     1000,
+     0,
+     500,
+     0,
+     0,
+     0,
+     0,
+     1500
+    ]
+   },
+   "cari": {
+    "devirsiz": [
+     1500,
+     800
+    ],
+    "devirli": [
+     1500,
+     500
+    ]
+   },
+   "kartlar": {
+    "devirsiz": {
+     "kart": {
+      "odenen": 500,
+      "kalan": 1500,
+      "taksit": [
+       "2026-11-20 1000 200 800 0 overdue",
+       "2027-01-20 1000 300 700 0 open"
+      ]
+     }
+    },
+    "devirli": {
+     "kart": {
+      "odenen": 500,
+      "kalan": 1500,
+      "taksit": [
+       "2026-11-20 1000 500 500 0 overdue",
+       "2027-01-20 1000 0 1000 0 open"
+      ]
+     }
+    }
+   },
+   "nakit": {
+    "devirsiz": [
+     "2026-11-20 800",
+     "2027-01-20 700"
+    ],
+    "devirli": [
+     "2026-11-20 500",
+     "2027-01-20 1000"
+    ]
+   },
+   "takvim": {
+    "devirsiz": [
+     "2026-11-20 800"
+    ],
+    "devirli": [
+     "2026-11-20 500"
+    ]
+   },
+   "geciken": {
+    "devirsiz": [
+     "20.11.2026 | N53 kart | N53 Supheliz Kart Bagli Esit Iade |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 46 gün gecikti"
+    ],
+    "devirli": [
+     "20.11.2026 | N53 kart | N53 Supheliz Kart Bagli Esit Iade |  | 1. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 46 gün gecikti"
+    ]
+   }
+  }
+ },
+ "degismez27": {},
+ "ozet27": {
+  "devirsiz": [
+   [
+    "Vadesi Gelmemiş",
+    "700,00 TL"
+   ],
+   [
+    "1–30 gün",
+    "0,00 TL"
+   ],
+   [
+    "31–60 gün",
+    "800,00 TL"
+   ],
+   [
+    "61–90 gün",
+    "0,00 TL"
+   ],
+   [
+    "90+ gün",
+    "0,00 TL"
+   ],
+   [
+    "Toplam Gecikmiş",
+    "800,00 TL"
+   ],
+   [
+    "Toplam",
+    "1.500,00 TL"
+   ],
+   [
+    "Faturasız Alacak (dilimlere dahil)",
+    "0,00 TL"
+   ],
+   [
+    "Şüpheli Alacak (dilimlere dahil)",
+    "0,00 TL"
+   ]
+  ],
+  "devirli": [
+   [
+    "Vadesi Gelmemiş",
+    "1.000,00 TL"
+   ],
+   [
+    "1–30 gün",
+    "0,00 TL"
+   ],
+   [
+    "31–60 gün",
+    "500,00 TL"
+   ],
+   [
+    "61–90 gün",
+    "0,00 TL"
+   ],
+   [
+    "90+ gün",
+    "0,00 TL"
+   ],
+   [
+    "Toplam Gecikmiş",
+    "500,00 TL"
+   ],
+   [
+    "Toplam",
+    "1.500,00 TL"
+   ],
+   [
+    "Faturasız Alacak (dilimlere dahil)",
+    "0,00 TL"
+   ],
+   [
+    "Şüpheli Alacak (dilimlere dahil)",
+    "0,00 TL"
+   ]
+  ]
+ },
+ "mizan27": null,
+ "hucre27": {
+  "devirsiz": {
+   "hucre": {
+    "N53": {
+     "dilim": [
+      700,
+      0,
+      800,
+      0,
+      0,
+      0,
+      0,
+      1500
+     ],
+     "cari": [
+      1500,
+      800
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 500,
+       "kalan": 1500,
+       "taksit": [
+        "2026-11-20 1000 200 800 0 overdue",
+        "2027-01-20 1000 300 700 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 800",
+      "2027-01-20 700"
+     ],
+     "nakitTam": [
+      "2026-11-20 800 plan 1. taksit (kalan)",
+      "2027-01-20 700 plan 2. taksit (kalan)"
+     ],
+     "takvim": [
+      "2026-11-20 800"
+     ],
+     "geciken": [
+      "20.11.2026 | N53 kart | N53 Supheliz Kart Bagli Esit Iade |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 800
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 800
+      },
+      "balance": 1500,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 300
+      }
+     }
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "700,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "800,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "0,00 TL"
+    ],
+    [
+     "90+ gün",
+     "0,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "800,00 TL"
+    ],
+    [
+     "Toplam",
+     "1.500,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ]
+   ],
+   "mizan": {
+    "120": 1500,
+    "128": null,
+    "129": null
+   }
+  },
+  "devirli": {
+   "hucre": {
+    "N53": {
+     "dilim": [
+      1000,
+      0,
+      500,
+      0,
+      0,
+      0,
+      0,
+      1500
+     ],
+     "cari": [
+      1500,
+      500
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 500,
+       "kalan": 1500,
+       "taksit": [
+        "2026-11-20 1000 500 500 0 overdue",
+        "2027-01-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 500",
+      "2027-01-20 1000"
+     ],
+     "nakitTam": [
+      "2026-11-20 500 plan 1. taksit (kalan)",
+      "2027-01-20 1000 plan 2. taksit"
+     ],
+     "takvim": [
+      "2026-11-20 500"
+     ],
+     "geciken": [
+      "20.11.2026 | N53 kart | N53 Supheliz Kart Bagli Esit Iade |  | 1. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 800
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 800
+      },
+      "balance": 1500,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 300
+      }
+     }
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "1.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "500,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "0,00 TL"
+    ],
+    [
+     "90+ gün",
+     "0,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "500,00 TL"
+    ],
+    [
+     "Toplam",
+     "1.500,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ]
+   ],
+   "mizan": {
+    "120": 1500,
+    "128": null,
+    "129": null
+   }
+  }
+ }
+}

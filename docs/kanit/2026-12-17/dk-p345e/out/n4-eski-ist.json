@@ -1,0 +1,523 @@
+{
+ "root": "/root/destek-ortam/dk-p345e/eski",
+ "tz": "Europe/Istanbul",
+ "parca": [],
+ "log": {
+  "devirsiz": {
+   "N48": [
+    [
+     "bağlı çek 2. taksit 400",
+     200,
+     ""
+    ],
+    [
+     "karşılıksız",
+     200,
+     ""
+    ]
+   ],
+   "N49": [
+    [
+     "bağlı 1. taksit 200",
+     200,
+     ""
+    ],
+    [
+     "bağlı çek 2. taksit 400",
+     200,
+     ""
+    ],
+    [
+     "karşılıksız",
+     200,
+     ""
+    ]
+   ],
+   "N53": [
+    [
+     "bağlı 2. taksit 300",
+     200,
+     ""
+    ],
+    [
+     "iade 300",
+     200,
+     ""
+    ]
+   ]
+  },
+  "devirli": {
+   "N48": [
+    [
+     "bağlı çek 2. taksit 400",
+     200,
+     ""
+    ],
+    [
+     "karşılıksız",
+     200,
+     ""
+    ]
+   ],
+   "N49": [
+    [
+     "bağlı 1. taksit 200",
+     200,
+     ""
+    ],
+    [
+     "bağlı çek 2. taksit 400",
+     200,
+     ""
+    ],
+    [
+     "karşılıksız",
+     200,
+     ""
+    ]
+   ],
+   "N53": [
+    [
+     "bağlı 2. taksit 300",
+     200,
+     ""
+    ],
+    [
+     "iade 300",
+     200,
+     ""
+    ]
+   ]
+  }
+ },
+ "fark27": {},
+ "degismez27": {},
+ "ozet27": null,
+ "mizan27": null,
+ "hucre27": {
+  "devirsiz": {
+   "hucre": {
+    "N48": {
+     "dilim": [
+      600,
+      0,
+      900,
+      0,
+      0,
+      0,
+      0,
+      1500
+     ],
+     "cari": [
+      1500,
+      900
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 500,
+       "kalan": 1500,
+       "taksit": [
+        "2026-11-20 1000 100 900 0 overdue",
+        "2027-01-20 1000 400 600 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 900",
+      "2027-01-20 600"
+     ],
+     "nakitTam": [
+      "2026-11-20 900 plan 1. taksit (kalan)",
+      "2027-01-20 600 plan 2. taksit (kalan)"
+     ],
+     "takvim": [
+      "2026-11-20 900"
+     ],
+     "geciken": [
+      "20.11.2026 | N48 kart | N48 Supheliz Kart Bagli Cek Karsiliksiz |  | 1. taksit | 1.000,00 TL | 100,00 TL | 900,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 900
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 900
+      },
+      "balance": 1500,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 400
+      }
+     }
+    },
+    "N49": {
+     "dilim": [
+      600,
+      0,
+      700,
+      0,
+      0,
+      0,
+      0,
+      1300
+     ],
+     "cari": [
+      1300,
+      700
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 700,
+       "kalan": 1300,
+       "taksit": [
+        "2026-11-20 1000 300 700 0 overdue",
+        "2027-01-20 1000 400 600 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 700",
+      "2027-01-20 600"
+     ],
+     "nakitTam": [
+      "2026-11-20 700 plan 1. taksit (kalan)",
+      "2027-01-20 600 plan 2. taksit (kalan)"
+     ],
+     "takvim": [
+      "2026-11-20 700"
+     ],
+     "geciken": [
+      "20.11.2026 | N49 kart | N49 Supheliz Kart Bagli Cek Nakit Karsiliksiz |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 700
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 700
+      },
+      "balance": 1300,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 400
+      }
+     }
+    },
+    "N53": {
+     "dilim": [
+      700,
+      0,
+      800,
+      0,
+      0,
+      0,
+      0,
+      1500
+     ],
+     "cari": [
+      1500,
+      800
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 500,
+       "kalan": 1500,
+       "taksit": [
+        "2026-11-20 1000 200 800 0 overdue",
+        "2027-01-20 1000 300 700 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 800",
+      "2027-01-20 700"
+     ],
+     "nakitTam": [
+      "2026-11-20 800 plan 1. taksit (kalan)",
+      "2027-01-20 700 plan 2. taksit (kalan)"
+     ],
+     "takvim": [
+      "2026-11-20 800"
+     ],
+     "geciken": [
+      "20.11.2026 | N53 kart | N53 Supheliz Kart Bagli Esit Iade |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 800
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 800
+      },
+      "balance": 1500,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 300
+      }
+     }
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "1.900,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "2.400,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "0,00 TL"
+    ],
+    [
+     "90+ gün",
+     "0,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "2.400,00 TL"
+    ],
+    [
+     "Toplam",
+     "4.300,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ]
+   ],
+   "mizan": {
+    "120": 4300,
+    "128": null,
+    "129": null
+   }
+  },
+  "devirli": {
+   "hucre": {
+    "N48": {
+     "dilim": [
+      600,
+      0,
+      900,
+      0,
+      0,
+      0,
+      0,
+      1500
+     ],
+     "cari": [
+      1500,
+      900
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 500,
+       "kalan": 1500,
+       "taksit": [
+        "2026-11-20 1000 100 900 0 overdue",
+        "2027-01-20 1000 400 600 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 900",
+      "2027-01-20 600"
+     ],
+     "nakitTam": [
+      "2026-11-20 900 plan 1. taksit (kalan)",
+      "2027-01-20 600 plan 2. taksit (kalan)"
+     ],
+     "takvim": [
+      "2026-11-20 900"
+     ],
+     "geciken": [
+      "20.11.2026 | N48 kart | N48 Supheliz Kart Bagli Cek Karsiliksiz |  | 1. taksit | 1.000,00 TL | 100,00 TL | 900,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 900
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 900
+      },
+      "balance": 1500,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 400
+      }
+     }
+    },
+    "N49": {
+     "dilim": [
+      600,
+      0,
+      700,
+      0,
+      0,
+      0,
+      0,
+      1300
+     ],
+     "cari": [
+      1300,
+      700
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 700,
+       "kalan": 1300,
+       "taksit": [
+        "2026-11-20 1000 300 700 0 overdue",
+        "2027-01-20 1000 400 600 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 700",
+      "2027-01-20 600"
+     ],
+     "nakitTam": [
+      "2026-11-20 700 plan 1. taksit (kalan)",
+      "2027-01-20 600 plan 2. taksit (kalan)"
+     ],
+     "takvim": [
+      "2026-11-20 700"
+     ],
+     "geciken": [
+      "20.11.2026 | N49 kart | N49 Supheliz Kart Bagli Cek Nakit Karsiliksiz |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 700
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 700
+      },
+      "balance": 1300,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 400
+      }
+     }
+    },
+    "N53": {
+     "dilim": [
+      700,
+      0,
+      800,
+      0,
+      0,
+      0,
+      0,
+      1500
+     ],
+     "cari": [
+      1500,
+      800
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 500,
+       "kalan": 1500,
+       "taksit": [
+        "2026-11-20 1000 200 800 0 overdue",
+        "2027-01-20 1000 300 700 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 800",
+      "2027-01-20 700"
+     ],
+     "nakitTam": [
+      "2026-11-20 800 plan 1. taksit (kalan)",
+      "2027-01-20 700 plan 2. taksit (kalan)"
+     ],
+     "takvim": [
+      "2026-11-20 800"
+     ],
+     "geciken": [
+      "20.11.2026 | N53 kart | N53 Supheliz Kart Bagli Esit Iade |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 800
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 800
+      },
+      "balance": 1500,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 300
+      }
+     }
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "1.900,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "2.400,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "0,00 TL"
+    ],
+    [
+     "90+ gün",
+     "0,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "2.400,00 TL"
+    ],
+    [
+     "Toplam",
+     "4.300,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ]
+   ],
+   "mizan": {
+    "120": 4300,
+    "128": null,
+    "129": null
+   }
+  }
+ }
+}

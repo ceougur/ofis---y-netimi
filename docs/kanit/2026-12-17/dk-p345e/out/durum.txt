@@ -2,3 +2,7 @@ n yeni utc çıkış 0 16:38
 n yeni ist çıkış 0 16:38
 n eski utc çıkış 0 16:39
 n eski ist çıkış 0 16:39
+v252b yeni ist çıkış 0 16:49
+v252b eski ist çıkış 0 16:49
+n4 yeni ist çıkış 0 16:52
+n4 eski ist çıkış 0 16:52

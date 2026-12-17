@@ -1,0 +1,1216 @@
+{
+ "root": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a30d4c35e70a90650",
+ "tz": "Europe/Istanbul",
+ "parca": [
+  [
+   "L01",
+   ":1t",
+   1000,
+   "2026-11-20"
+  ],
+  [
+   "L02",
+   ":1t",
+   700,
+   "2026-11-20"
+  ],
+  [
+   "L02",
+   ":2t",
+   300,
+   "2027-01-20"
+  ],
+  [
+   "L04",
+   ":1t",
+   1000,
+   "2026-11-20"
+  ],
+  [
+   "L05",
+   ":1t",
+   1000,
+   "2026-11-20"
+  ]
+ ],
+ "log": {
+  "devirsiz": {
+   "L01": [
+    [
+     "bağlı 1. taksit 400",
+     200,
+     ""
+    ],
+    [
+     "— kilit 03.01.2027 —",
+     200,
+     ""
+    ],
+    [
+     "iade 400",
+     200,
+     ""
+    ],
+    [
+     "kilitli bağlı düzenle 300",
+     409,
+     "Bu taksit hareketi 03.01.2027 tarihli; 03.01.2027 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 04.01.2027 ya da sonraki b"
+    ],
+    [
+     "kilitli bağlı sil",
+     409,
+     "Bu taksit hareketi 03.01.2027 tarihli; 03.01.2027 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 04.01.2027 ya da sonraki b"
+    ],
+    [
+     "kilitli güne yeni tahsilat",
+     409,
+     "Hareket 02.01.2027 tarihli; 03.01.2027 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 04.01.2027 ya da sonraki bir gün seçi"
+    ]
+   ],
+   "L02": [
+    [
+     "bağlı 1. taksit 500",
+     200,
+     ""
+    ],
+    [
+     "— kilit 03.01.2027 —",
+     200,
+     ""
+    ],
+    [
+     "iade 500",
+     200,
+     ""
+    ]
+   ],
+   "L03": [
+    [
+     "bağlı 2. taksit 300",
+     200,
+     ""
+    ],
+    [
+     "— kilit 03.01.2027 —",
+     200,
+     ""
+    ],
+    [
+     "iade 300",
+     200,
+     ""
+    ]
+   ],
+   "L04": [
+    [
+     "bağlı 1. taksit 400",
+     200,
+     ""
+    ],
+    [
+     "kart 300",
+     200,
+     ""
+    ],
+    [
+     "— kilit 03.01.2027 —",
+     200,
+     ""
+    ],
+    [
+     "iade 600",
+     200,
+     ""
+    ]
+   ],
+   "L05": [
+    [
+     "bağlı 2. taksit 400",
+     200,
+     ""
+    ],
+    [
+     "— kilit 03.01.2027 —",
+     200,
+     ""
+    ],
+    [
+     "iade 400",
+     200,
+     ""
+    ]
+   ],
+   "L06": [
+    [
+     "bağlı 1. taksit 300",
+     200,
+     ""
+    ],
+    [
+     "— kilit 03.01.2027 —",
+     200,
+     ""
+    ],
+    [
+     "iade 300",
+     200,
+     ""
+    ]
+   ]
+  },
+  "devirli": {
+   "L01": [
+    [
+     "bağlı 1. taksit 400",
+     200,
+     ""
+    ],
+    [
+     "— kilit 03.01.2027 —",
+     200,
+     ""
+    ],
+    [
+     "iade 400",
+     200,
+     ""
+    ],
+    [
+     "kilitli bağlı düzenle 300",
+     409,
+     "Bu taksit hareketi 03.01.2027 tarihli; 03.01.2027 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 04.01.2027 ya da sonraki b"
+    ],
+    [
+     "kilitli bağlı sil",
+     409,
+     "Bu taksit hareketi 03.01.2027 tarihli; 03.01.2027 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 04.01.2027 ya da sonraki b"
+    ],
+    [
+     "kilitli güne yeni tahsilat",
+     409,
+     "Hareket 02.01.2027 tarihli; 03.01.2027 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 04.01.2027 ya da sonraki bir gün seçi"
+    ]
+   ],
+   "L02": [
+    [
+     "bağlı 1. taksit 500",
+     200,
+     ""
+    ],
+    [
+     "— kilit 03.01.2027 —",
+     200,
+     ""
+    ],
+    [
+     "iade 500",
+     200,
+     ""
+    ]
+   ],
+   "L03": [
+    [
+     "bağlı 2. taksit 300",
+     200,
+     ""
+    ],
+    [
+     "— kilit 03.01.2027 —",
+     200,
+     ""
+    ],
+    [
+     "iade 300",
+     200,
+     ""
+    ]
+   ],
+   "L04": [
+    [
+     "bağlı 1. taksit 400",
+     200,
+     ""
+    ],
+    [
+     "kart 300",
+     200,
+     ""
+    ],
+    [
+     "— kilit 03.01.2027 —",
+     200,
+     ""
+    ],
+    [
+     "iade 600",
+     200,
+     ""
+    ]
+   ],
+   "L05": [
+    [
+     "bağlı 2. taksit 400",
+     200,
+     ""
+    ],
+    [
+     "— kilit 03.01.2027 —",
+     200,
+     ""
+    ],
+    [
+     "iade 400",
+     200,
+     ""
+    ]
+   ],
+   "L06": [
+    [
+     "bağlı 1. taksit 300",
+     200,
+     ""
+    ],
+    [
+     "— kilit 03.01.2027 —",
+     200,
+     ""
+    ],
+    [
+     "iade 300",
+     200,
+     ""
+    ]
+   ]
+  },
+  "kilit": {
+   "devirsiz": [
+    200,
+    ""
+   ],
+   "devirli": [
+    200,
+    ""
+   ]
+  }
+ },
+ "fark27": {
+  "L03": {
+   "dilim": {
+    "devirsiz": [
+     700,
+     0,
+     800,
+     0,
+     0,
+     0,
+     0,
+     1500
+    ],
+    "devirli": [
+     1000,
+     0,
+     500,
+     0,
+     0,
+     0,
+     0,
+     1500
+    ]
+   },
+   "cari": {
+    "devirsiz": [
+     1500,
+     800
+    ],
+    "devirli": [
+     1500,
+     500
+    ]
+   },
+   "kartlar": {
+    "devirsiz": {
+     "kart": {
+      "odenen": 500,
+      "kalan": 1500,
+      "taksit": [
+       "2026-11-20 1000 200 800 0 overdue",
+       "2027-01-20 1000 300 700 0 open"
+      ]
+     }
+    },
+    "devirli": {
+     "kart": {
+      "odenen": 500,
+      "kalan": 1500,
+      "taksit": [
+       "2026-11-20 1000 500 500 0 overdue",
+       "2027-01-20 1000 0 1000 0 open"
+      ]
+     }
+    }
+   },
+   "nakit": {
+    "devirsiz": [
+     "2026-11-20 800",
+     "2027-01-20 700"
+    ],
+    "devirli": [
+     "2026-11-20 500",
+     "2027-01-20 1000"
+    ]
+   },
+   "takvim": {
+    "devirsiz": [
+     "2026-11-20 800"
+    ],
+    "devirli": [
+     "2026-11-20 500"
+    ]
+   },
+   "geciken": {
+    "devirsiz": [
+     "20.11.2026 | L03 kart | L03 Kilit Supheliz Bagli Iade |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 46 gün gecikti"
+    ],
+    "devirli": [
+     "20.11.2026 | L03 kart | L03 Kilit Supheliz Bagli Iade |  | 1. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 46 gün gecikti"
+    ]
+   }
+  }
+ },
+ "degismez27": {},
+ "ozet27": {
+  "devirsiz": [
+   [
+    "Vadesi Gelmemiş",
+    "5.700,00 TL"
+   ],
+   [
+    "1–30 gün",
+    "0,00 TL"
+   ],
+   [
+    "31–60 gün",
+    "4.900,00 TL"
+   ],
+   [
+    "61–90 gün",
+    "0,00 TL"
+   ],
+   [
+    "90+ gün",
+    "0,00 TL"
+   ],
+   [
+    "Toplam Gecikmiş",
+    "4.900,00 TL"
+   ],
+   [
+    "Toplam",
+    "10.600,00 TL"
+   ],
+   [
+    "Faturasız Alacak (dilimlere dahil)",
+    "0,00 TL"
+   ],
+   [
+    "Şüpheli Alacak (dilimlere dahil)",
+    "2.000,00 TL"
+   ]
+  ],
+  "devirli": [
+   [
+    "Vadesi Gelmemiş",
+    "6.000,00 TL"
+   ],
+   [
+    "1–30 gün",
+    "0,00 TL"
+   ],
+   [
+    "31–60 gün",
+    "4.600,00 TL"
+   ],
+   [
+    "61–90 gün",
+    "0,00 TL"
+   ],
+   [
+    "90+ gün",
+    "0,00 TL"
+   ],
+   [
+    "Toplam Gecikmiş",
+    "4.600,00 TL"
+   ],
+   [
+    "Toplam",
+    "10.600,00 TL"
+   ],
+   [
+    "Faturasız Alacak (dilimlere dahil)",
+    "0,00 TL"
+   ],
+   [
+    "Şüpheli Alacak (dilimlere dahil)",
+    "2.000,00 TL"
+   ]
+  ]
+ },
+ "mizan27": null,
+ "hucre27": {
+  "devirsiz": {
+   "hucre": {
+    "L01": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      600,
+      2000
+     ],
+     "cari": [
+      2000,
+      400
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 0,
+       "kalan": 2000,
+       "taksit": [
+        "2026-11-20 1000 0 1000 0 overdue",
+        "2027-01-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 400",
+      "2027-01-20 1000"
+     ],
+     "nakitTam": [
+      "2026-11-20 400 plan 1. taksit (kalan)",
+      "2027-01-20 1000 plan 2. taksit"
+     ],
+     "takvim": [
+      "2026-11-20 400"
+     ],
+     "geciken": [
+      "20.11.2026 | L01 kart | L01 Kilit Bagli Sonra Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 1000
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 1000
+      },
+      "balance": 2000,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 400
+      }
+     }
+    },
+    "L02": {
+     "dilim": [
+      1000,
+      0,
+      700,
+      0,
+      0,
+      0,
+      500,
+      1700
+     ],
+     "cari": [
+      1700,
+      200
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 300,
+       "kalan": 1700,
+       "taksit": [
+        "2026-11-20 1000 300 700 0 overdue",
+        "2027-01-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 200",
+      "2027-01-20 1000"
+     ],
+     "nakitTam": [
+      "2026-11-20 200 plan 1. taksit (kalan)",
+      "2027-01-20 1000 plan 2. taksit"
+     ],
+     "takvim": [
+      "2026-11-20 200"
+     ],
+     "geciken": [
+      "20.11.2026 | L02 kart | L02 Kilit K Bagli Bagli Sonra Iade |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 700
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 700
+      },
+      "balance": 1700,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 500
+      }
+     }
+    },
+    "L03": {
+     "dilim": [
+      700,
+      0,
+      800,
+      0,
+      0,
+      0,
+      0,
+      1500
+     ],
+     "cari": [
+      1500,
+      800
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 500,
+       "kalan": 1500,
+       "taksit": [
+        "2026-11-20 1000 200 800 0 overdue",
+        "2027-01-20 1000 300 700 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 800",
+      "2027-01-20 700"
+     ],
+     "nakitTam": [
+      "2026-11-20 800 plan 1. taksit (kalan)",
+      "2027-01-20 700 plan 2. taksit (kalan)"
+     ],
+     "takvim": [
+      "2026-11-20 800"
+     ],
+     "geciken": [
+      "20.11.2026 | L03 kart | L03 Kilit Supheliz Bagli Iade |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 800
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 800
+      },
+      "balance": 1500,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 300
+      }
+     }
+    },
+    "L04": {
+     "dilim": [
+      1000,
+      0,
+      900,
+      0,
+      0,
+      0,
+      300,
+      1900
+     ],
+     "cari": [
+      1900,
+      600
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 100,
+       "kalan": 1900,
+       "taksit": [
+        "2026-11-20 1000 100 900 0 overdue",
+        "2027-01-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 600",
+      "2027-01-20 1000"
+     ],
+     "nakitTam": [
+      "2026-11-20 600 plan 1. taksit (kalan)",
+      "2027-01-20 1000 plan 2. taksit"
+     ],
+     "takvim": [
+      "2026-11-20 600"
+     ],
+     "geciken": [
+      "20.11.2026 | L04 kart | L04 Kilit Bagli Bagsiz Iade |  | 1. taksit | 1.000,00 TL | 100,00 TL | 900,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 900
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 900
+      },
+      "balance": 1900,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 300
+      }
+     }
+    },
+    "L05": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      600,
+      2000
+     ],
+     "cari": [
+      2000,
+      400
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 0,
+       "kalan": 2000,
+       "taksit": [
+        "2026-11-20 1000 0 1000 0 overdue",
+        "2027-01-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 400",
+      "2027-01-20 1000"
+     ],
+     "nakitTam": [
+      "2026-11-20 400 plan 1. taksit (kalan)",
+      "2027-01-20 1000 plan 2. taksit"
+     ],
+     "takvim": [
+      "2026-11-20 400"
+     ],
+     "geciken": [
+      "20.11.2026 | L05 kart | L05 Kilit Bagli Ikinci Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 1000
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 1000
+      },
+      "balance": 2000,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 400
+      }
+     }
+    },
+    "L06": {
+     "dilim": [
+      1000,
+      0,
+      500,
+      0,
+      0,
+      0,
+      0,
+      1500
+     ],
+     "cari": [
+      1500,
+      500
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 500,
+       "kalan": 1500,
+       "taksit": [
+        "2026-11-20 1000 500 500 0 overdue",
+        "2027-01-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 500",
+      "2027-01-20 1000"
+     ],
+     "nakitTam": [
+      "2026-11-20 500 plan 1. taksit (kalan)",
+      "2027-01-20 1000 plan 2. taksit"
+     ],
+     "takvim": [
+      "2026-11-20 500"
+     ],
+     "geciken": [
+      "20.11.2026 | L06 kart | L06 Kilit Supheliz Bagli Birinci Iade |  | 1. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 500
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 500
+      },
+      "balance": 1500,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 300
+      }
+     }
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "5.700,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "4.900,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "0,00 TL"
+    ],
+    [
+     "90+ gün",
+     "0,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "4.900,00 TL"
+    ],
+    [
+     "Toplam",
+     "10.600,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "2.000,00 TL"
+    ]
+   ],
+   "mizan": {
+    "120": 8600,
+    "128": 2000,
+    "129": null
+   }
+  },
+  "devirli": {
+   "hucre": {
+    "L01": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      600,
+      2000
+     ],
+     "cari": [
+      2000,
+      400
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 0,
+       "kalan": 2000,
+       "taksit": [
+        "2026-11-20 1000 0 1000 0 overdue",
+        "2027-01-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 400",
+      "2027-01-20 1000"
+     ],
+     "nakitTam": [
+      "2026-11-20 400 plan 1. taksit (kalan)",
+      "2027-01-20 1000 plan 2. taksit"
+     ],
+     "takvim": [
+      "2026-11-20 400"
+     ],
+     "geciken": [
+      "20.11.2026 | L01 kart | L01 Kilit Bagli Sonra Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 1000
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 1000
+      },
+      "balance": 2000,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 400
+      }
+     }
+    },
+    "L02": {
+     "dilim": [
+      1000,
+      0,
+      700,
+      0,
+      0,
+      0,
+      500,
+      1700
+     ],
+     "cari": [
+      1700,
+      200
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 300,
+       "kalan": 1700,
+       "taksit": [
+        "2026-11-20 1000 300 700 0 overdue",
+        "2027-01-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 200",
+      "2027-01-20 1000"
+     ],
+     "nakitTam": [
+      "2026-11-20 200 plan 1. taksit (kalan)",
+      "2027-01-20 1000 plan 2. taksit"
+     ],
+     "takvim": [
+      "2026-11-20 200"
+     ],
+     "geciken": [
+      "20.11.2026 | L02 kart | L02 Kilit K Bagli Bagli Sonra Iade |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 700
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 700
+      },
+      "balance": 1700,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 500
+      }
+     }
+    },
+    "L03": {
+     "dilim": [
+      1000,
+      0,
+      500,
+      0,
+      0,
+      0,
+      0,
+      1500
+     ],
+     "cari": [
+      1500,
+      500
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 500,
+       "kalan": 1500,
+       "taksit": [
+        "2026-11-20 1000 500 500 0 overdue",
+        "2027-01-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 500",
+      "2027-01-20 1000"
+     ],
+     "nakitTam": [
+      "2026-11-20 500 plan 1. taksit (kalan)",
+      "2027-01-20 1000 plan 2. taksit"
+     ],
+     "takvim": [
+      "2026-11-20 500"
+     ],
+     "geciken": [
+      "20.11.2026 | L03 kart | L03 Kilit Supheliz Bagli Iade |  | 1. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 800
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 800
+      },
+      "balance": 1500,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 300
+      }
+     }
+    },
+    "L04": {
+     "dilim": [
+      1000,
+      0,
+      900,
+      0,
+      0,
+      0,
+      300,
+      1900
+     ],
+     "cari": [
+      1900,
+      600
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 100,
+       "kalan": 1900,
+       "taksit": [
+        "2026-11-20 1000 100 900 0 overdue",
+        "2027-01-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 600",
+      "2027-01-20 1000"
+     ],
+     "nakitTam": [
+      "2026-11-20 600 plan 1. taksit (kalan)",
+      "2027-01-20 1000 plan 2. taksit"
+     ],
+     "takvim": [
+      "2026-11-20 600"
+     ],
+     "geciken": [
+      "20.11.2026 | L04 kart | L04 Kilit Bagli Bagsiz Iade |  | 1. taksit | 1.000,00 TL | 100,00 TL | 900,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 900
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 900
+      },
+      "balance": 1900,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 300
+      }
+     }
+    },
+    "L05": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      600,
+      2000
+     ],
+     "cari": [
+      2000,
+      400
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 0,
+       "kalan": 2000,
+       "taksit": [
+        "2026-11-20 1000 0 1000 0 overdue",
+        "2027-01-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 400",
+      "2027-01-20 1000"
+     ],
+     "nakitTam": [
+      "2026-11-20 400 plan 1. taksit (kalan)",
+      "2027-01-20 1000 plan 2. taksit"
+     ],
+     "takvim": [
+      "2026-11-20 400"
+     ],
+     "geciken": [
+      "20.11.2026 | L05 kart | L05 Kilit Bagli Ikinci Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 1000
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 1000
+      },
+      "balance": 2000,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 400
+      }
+     }
+    },
+    "L06": {
+     "dilim": [
+      1000,
+      0,
+      500,
+      0,
+      0,
+      0,
+      0,
+      1500
+     ],
+     "cari": [
+      1500,
+      500
+     ],
+     "kartlar": {
+      "kart": {
+       "odenen": 500,
+       "kalan": 1500,
+       "taksit": [
+        "2026-11-20 1000 500 500 0 overdue",
+        "2027-01-20 1000 0 1000 0 open"
+       ]
+      }
+     },
+     "nakit": [
+      "2026-11-20 500",
+      "2027-01-20 1000"
+     ],
+     "nakitTam": [
+      "2026-11-20 500 plan 1. taksit (kalan)",
+      "2027-01-20 1000 plan 2. taksit"
+     ],
+     "takvim": [
+      "2026-11-20 500"
+     ],
+     "geciken": [
+      "20.11.2026 | L06 kart | L06 Kilit Supheliz Bagli Birinci Iade |  | 1. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 46 gün gecikti"
+     ],
+     "wa": {
+      "next": {
+       "dueDate": "2026-11-20",
+       "amount": 500
+      },
+      "overdue": {
+       "count": 1,
+       "amount": 500
+      },
+      "balance": 1500,
+      "last": {
+       "date": "2027-01-03",
+       "amount": 300
+      }
+     }
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "6.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "4.600,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "0,00 TL"
+    ],
+    [
+     "90+ gün",
+     "0,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "4.600,00 TL"
+    ],
+    [
+     "Toplam",
+     "10.600,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "2.000,00 TL"
+    ]
+   ],
+   "mizan": {
+    "120": 8600,
+    "128": 2000,
+    "129": null
+   }
+  }
+ }
+}

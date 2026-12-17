@@ -128,6 +128,14 @@ export const HUCRELER = [
   { kod: "N48", ad: "Supheliz Kart Bagli Cek Karsiliksiz", kur: async (api, c) => { c.k = await kart(api, c, "kart", "2026-10-01", 2000, [["2026-11-20", 1000], ["2027-01-20", 1000]]); await must(`${c.kod} K kart 500`, tahsil(api, c.k, 500, "2026-12-01")); }, isle: async (api, c, adim) => { const ch = await adim("bağlı çek 2. taksit 400", cek(api, c, 1, { itemId: i2(c) })); await adim("karşılıksız", karsiliksiz(api, ch)); } },
   { kod: "N49", ad: "Supheliz Kart Bagli Cek Nakit Karsiliksiz", kur: async (api, c) => { c.k = await kart(api, c, "kart", "2026-10-01", 2000, [["2026-11-20", 1000], ["2027-01-20", 1000]]); await must(`${c.kod} K kart 500`, tahsil(api, c.k, 500, "2026-12-01")); }, isle: async (api, c, adim) => { await adim("bağlı 1. taksit 200", tahsil(api, c.k, 200, "2027-01-02", { itemId: i1(c) })); const ch = await adim("bağlı çek 2. taksit 400", cek(api, c, 1, { itemId: i2(c) })); await adim("karşılıksız", karsiliksiz(api, ch)); } },
   { kod: "N52", ad: "Supheliz Kart Bagsiz Iade", kur: async (api, c) => { c.k = await kart(api, c, "kart", "2026-10-01", 2000, [["2026-11-20", 1000], ["2027-01-20", 1000]]); await must(`${c.kod} K kart 500`, tahsil(api, c.k, 500, "2026-12-01")); }, isle: async (api, c, adim) => { await adim("kart 300", tahsil(api, c.k, 300, "2027-01-03")); await adim("iade 600", iade(api, c.k, 600, "2027-01-04")); } },
+  // (b) KİLİT: 2027 bağlı tahsilattan sonra Dönem Kilidi 03.01.2027'ye (iki dosyada), sonra iade / düzenle / sil (isle2)
+  { kod: "L01", ad: "Kilit Bagli Sonra Iade", ...R1, isle: async (api, c, adim) => { (c.e ||= new Map()).set(api.get, await adim("bağlı 1. taksit 400", tahsil(api, c.k, 400, "2027-01-03", { itemId: i1(c) }))); }, isle2: async (api, c, adim) => { const e = c.e.get(api.get); await adim("iade 400", iade(api, c.k, 400, "2027-01-04")); await adim("kilitli bağlı düzenle 300", api.put(`/api/workspace/plans/${c.k}/entries/${e?.entryId}`, { kind: "in", amount: "300", date: "2027-01-03", method: "cash", cashForce: true, itemId: i1(c) })); await adim("kilitli bağlı sil", sil(api, c.k, e)); await adim("kilitli güne yeni tahsilat", tahsil(api, c.k, 100, "2027-01-02")); } },
+  { kod: "L02", ad: "Kilit K Bagli Bagli Sonra Iade", ...R3, isle: async (api, c, adim) => { await adim("bağlı 1. taksit 500", tahsil(api, c.k, 500, "2027-01-03", { itemId: i1(c) })); }, isle2: async (api, c, adim) => { await adim("iade 500", iade(api, c.k, 500, "2027-01-04")); } },
+  { kod: "L03", ad: "Kilit Supheliz Bagli Iade", kur: async (api, c) => { c.k = await kart(api, c, "kart", "2026-10-01", 2000, [["2026-11-20", 1000], ["2027-01-20", 1000]]); await must(`${c.kod} K kart 500`, tahsil(api, c.k, 500, "2026-12-01")); }, isle: async (api, c, adim) => { await adim("bağlı 2. taksit 300", tahsil(api, c.k, 300, "2027-01-03", { itemId: i2(c) })); }, isle2: async (api, c, adim) => { await adim("iade 300", iade(api, c.k, 300, "2027-01-04")); } },
+  { kod: "L04", ad: "Kilit Bagli Bagsiz Iade", ...R1, isle: async (api, c, adim) => { await adim("bağlı 1. taksit 400", tahsil(api, c.k, 400, "2027-01-02", { itemId: i1(c) })); await adim("kart 300", tahsil(api, c.k, 300, "2027-01-03")); }, isle2: async (api, c, adim) => { await adim("iade 600", iade(api, c.k, 600, "2027-01-04")); } },
+  { kod: "L05", ad: "Kilit Bagli Ikinci Iade", ...R1, isle: async (api, c, adim) => { await adim("bağlı 2. taksit 400", tahsil(api, c.k, 400, "2027-01-03", { itemId: i2(c) })); }, isle2: async (api, c, adim) => { await adim("iade 400", iade(api, c.k, 400, "2027-01-04")); } },
+  { kod: "L06", ad: "Kilit Supheliz Bagli Birinci Iade", kur: async (api, c) => { c.k = await kart(api, c, "kart", "2026-10-01", 2000, [["2026-11-20", 1000], ["2027-01-20", 1000]]); await must(`${c.kod} K kart 500`, tahsil(api, c.k, 500, "2026-12-01")); }, isle: async (api, c, adim) => { await adim("bağlı 1. taksit 300", tahsil(api, c.k, 300, "2027-01-03", { itemId: i1(c) })); }, isle2: async (api, c, adim) => { await adim("iade 300", iade(api, c.k, 300, "2027-01-04")); } },
+  { kod: "N53", ad: "Supheliz Kart Bagli Esit Iade", kur: async (api, c) => { c.k = await kart(api, c, "kart", "2026-10-01", 2000, [["2026-11-20", 1000], ["2027-01-20", 1000]]); await must(`${c.kod} K kart 500`, tahsil(api, c.k, 500, "2026-12-01")); }, isle: async (api, c, adim) => { await adim("bağlı 2. taksit 300", tahsil(api, c.k, 300, "2027-01-03", { itemId: i2(c) })); await adim("iade 300", iade(api, c.k, 300, "2027-01-04")); } },
   // r8 K öncesi bağsız kapanmış
   { kod: "N35", ad: "K Oncesi Kapanan Buyur", ...R8, isle: async (api, c, adim) => { await adim("2. taksit 1200", taksitDegis(api, c.k, "2026-11-20", { amount: 1200 })); await adim("kart 300", tahsil(api, c.k, 300, "2027-01-03")); } },
   { kod: "N36", ad: "K Oncesi Kapanan Bagli Birinci Iade", ...R8, isle: async (api, c, adim) => { await adim("bağlı 1. taksit 300", tahsil(api, c.k, 300, "2027-01-03", { itemId: c.t["kart@2026-10-20"], overpay: true })); await adim("iade 300", iade(api, c.k, 300, "2027-01-04")); } },
@@ -243,6 +251,17 @@ await must("kilit", devirsiz.api.put("/api/admin/period-lock", { lockedUntil: K,
 const kodById = Object.fromEntries(Object.values(hucre).map(c => [c.id, c.kod]));
 const parca = devirli.store.all("SELECT account_id AS a, id, amount, due_date AS vade FROM account_entries WHERE id LIKE 'devir-%-supheli-%' ORDER BY id").map(r => [kodById[r.a], r.id.replace(/^devir-\d{4}-supheli-[^:]+/, "").replace(/t\.[^:]+$/, "t"), r.amount, r.vade]).sort();
 const log = { devirsiz: await isle(devirsiz.api, hucre, liste), devirli: await isle(devirli.api, hucre, liste) };
+const liste2 = liste.filter(d => d.isle2).map(d => ({ ...d, isle: d.isle2 }));
+if (liste2.length) {
+  const kilit = {};
+  for (const [ad, side] of [["devirsiz", devirsiz], ["devirli", devirli]]) {
+    const r = await side.api.put("/api/admin/period-lock", { lockedUntil: "2027-01-03", force: true });
+    kilit[ad] = [r.status, r.status >= 300 ? JSON.stringify(r.data).slice(0, 300) : ""];
+    const l2 = await isle(side.api, hucre, liste2);
+    for (const [k, v] of Object.entries(l2)) log[ad][k] = [...(log[ad][k] || []), ["— kilit 03.01.2027 —", r.status, ""], ...v];
+  }
+  log.kilit = kilit;
+}
 const s27 = { devirsiz: await oku(devirsiz, hucre, "2027-01-05", liste), devirli: await oku(devirli, hucre, "2027-01-05", liste) };
 const sonuc = { root: ROOT, tz: process.env.TZ, parca, log, fark27: {}, degismez27: {}, ozet27: null, mizan27: null, hucre27: s27 };
 for (const def of liste) {
